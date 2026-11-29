@@ -205,7 +205,11 @@ class TestFilterPortlet:
         assert (result["show_reset"], result["min"], result["max"]) == (True, "2.00", "4.00")
 
     def test_lists_the_manufacturers_of_the_category_with_their_product_counts(self, shirts):
+        unfiltered = get_manufacturer_filters(shirts.category, {}, None, [])
         result = get_manufacturer_filters(shirts.category, {}, None, [shirts.zeta.pk])
+
+        assert unfiltered["show_reset"] is False
+        assert not any(i["selected"] for i in unfiltered["items"])
 
         assert result["show_reset"] is True
         assert [(i["obj"].name, i["obj"].products_count, i["selected"]) for i in result["items"]] == [
@@ -231,6 +235,14 @@ class TestFilterPortlet:
         assert properties["Colour"] == (False, [("Red", 1, False), ("Blue", 0, False)])
         (numbers,) = result["number_fields"]
         assert [(i["title"], i["items"]) for i in numbers["items"]] == [("Length", {"min": "10.00", "max": "20.00"})]
+
+    def test_values_without_matching_products_come_last(self, shirts):
+        product_filter = {"select-filter": {f"{shirts.group.pk}_{shirts.size.pk}": select(shirts, shirts.size, "M")}}
+
+        (group,) = get_product_filters(shirts.category, product_filter, None, None, None)["select_fields"]
+
+        colour = next(p for p in group["properties"] if p["title"] == "Colour")
+        assert [(i["name"], i["quantity"]) for i in colour["items"]] == [("Blue", 1), ("Red", 0)]
 
     def test_writes_nothing_to_the_console(self, shirts, capsys):
         product_filter = {"select-filter": {f"{shirts.group.pk}_{shirts.size.pk}": select(shirts, shirts.size, "S")}}
