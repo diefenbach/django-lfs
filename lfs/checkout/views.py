@@ -568,9 +568,10 @@ def _save_country(request, customer):
     """ """
     # Update country for address that is marked as 'same as invoice' or 'same as shipping'
     if CHECKOUT_NOT_REQUIRED_ADDRESS == "shipping":
+        # Without a different shipping address (no_shipping), the order is shipped to the invoice address.
         country_iso = request.POST.get("shipping-country", None)
 
-        if request.POST.get("no_shipping") == "on":
+        if request.POST.get("no_shipping") != "on":
             country_iso = request.POST.get("invoice-country", None)
 
         if country_iso is not None:
