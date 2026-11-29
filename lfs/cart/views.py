@@ -475,9 +475,9 @@ def refresh_cart(request):
                 amount = 0
 
             if amount == 0:
-                message = _("Sorry, but '%(product)s' is not available anymore." % {"product": item.product.name})
+                message = _("Sorry, but '%(product)s' is not available anymore.") % {"product": item.product.name}
             elif amount == 1:
-                message = _("Sorry, but '%(product)s' is only one time available." % {"product": item.product.name})
+                message = _("Sorry, but '%(product)s' is only one time available.") % {"product": item.product.name}
             else:
                 message = _("Sorry, but '%(product)s' is only %(amount)s times available.") % {
                     "product": item.product.name,

@@ -332,6 +332,7 @@ class TestRefreshing:
     @pytest.mark.parametrize(
         "stock, message",
         [
+            (1, "Es tut uns leid, 'Spade' ist nur noch einmal im Lager."),
             (2, "Es tut uns leid, 'Spade' ist nur noch 2.0 Mal im Lager."),
         ],
     )
