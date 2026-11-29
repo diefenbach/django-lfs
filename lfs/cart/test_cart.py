@@ -214,6 +214,14 @@ class TestAdding:
 
         assert items_of(the_cart()) == [("Spade", 1), ("Rake", 2)]
 
+    @pytest.mark.parametrize("change", [{"active": False}, {"deliverable": False}])
+    def test_an_accessory_that_is_not_for_sale_is_left_out(self, client, product, tax, change):
+        rake = Product.objects.create(name="Rake", slug="rake", price=5, tax=tax, **({"active": True} | change))
+
+        add(client, product, 1, **{f"accessory-{rake.pk}": "on", f"quantity-{rake.pk}": 2})
+
+        assert items_of(the_cart()) == [("Spade", 1)]
+
     def test_keeps_the_added_items_for_the_tracking(self, client, product):
         add(client, product, 2)
 
@@ -246,6 +254,16 @@ class TestAddedToCart:
 
         assert items_of(the_cart()) == [("Spade", 1), ("Rake", 3)]
         assert response.context["total"] == 25.0
+
+    @pytest.mark.parametrize("change", [{"active": False}, {"deliverable": False}])
+    def test_an_accessory_that_is_not_for_sale_cannot_be_added_from_there(self, client, product, tax, change):
+        rake = Product.objects.create(name="Rake", slug="rake", price=5, tax=tax, **({"active": True} | change))
+        add(client, product)
+
+        response = client.post(reverse("lfs_add_accessory_to_cart", args=[rake.pk]), {"quantity": 3})
+
+        assert response.status_code == 404
+        assert items_of(the_cart()) == [("Spade", 1)]
 
 
 class TestTheCart:
