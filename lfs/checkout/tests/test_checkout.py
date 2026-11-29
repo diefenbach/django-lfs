@@ -420,8 +420,18 @@ class TestUpdatesWhileFillingIn:
     def test_a_country_chosen_in_the_cart_carries_into_the_checkout(self, customer_client, customer):
         item = Cart.objects.get(user=customer.user).get_items()[0]
 
-        customer_client.post(reverse("lfs_refresh_cart"), {"country": "at", f"amount-cart-item_{item.id}": 1})
+        # The cart form always sends the chosen shipping and payment method along.
+        response = customer_client.post(
+            reverse("lfs_refresh_cart"),
+            {
+                "country": "at",
+                f"amount-cart-item_{item.id}": 1,
+                "shipping_method": customer.selected_shipping_method.pk,
+                "payment_method": customer.selected_payment_method.pk,
+            },
+        )
 
         customer = Customer.objects.get(pk=customer.pk)
+        assert response.status_code == 200
         assert customer.selected_shipping_address.country.code == "at"
         assert customer.selected_invoice_address.country.code == "at"
