@@ -232,6 +232,13 @@ class TestFilterPortlet:
         (numbers,) = result["number_fields"]
         assert [(i["title"], i["items"]) for i in numbers["items"]] == [("Length", {"min": "10.00", "max": "20.00"})]
 
+    def test_writes_nothing_to_the_console(self, shirts, capsys):
+        product_filter = {"select-filter": {f"{shirts.group.pk}_{shirts.size.pk}": select(shirts, shirts.size, "S")}}
+
+        get_product_filters(shirts.category, product_filter, None, None, None)
+
+        assert capsys.readouterr().out == ""
+
     def test_a_category_without_properties_has_no_property_filters(self, shirts):
         empty = Category.objects.create(name="Empty", slug="empty")
         empty.products.add(Product.objects.create(name="Plain", slug="plain", price=1, active=True))
