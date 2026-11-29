@@ -1,446 +1,427 @@
-from django.contrib.auth.models import User
-from django.urls import reverse
-from django.conf import settings
-from django.core import mail
-from django.test import TestCase
+"""The checkout through real requests: where the dispatcher sends a customer, logging in or registering on the way,
+the three steps (addresses, payment and shipping, check and pay) and the one page checkout, vouchers, the thank you
+page, and the ajax requests that update the customer while they fill in the forms."""
 
-from lfs.catalog.models import Product
-from lfs.cart.models import Cart
-from lfs.cart.models import CartItem
-from lfs.core.models import Country
-from lfs.core.utils import get_default_shop
-from lfs.customer.models import Customer
+import json
+
+import pytest
+from django.contrib.auth.models import User
+from django.core import mail
+from django.urls import reverse
+
 from lfs.addresses.models import Address
+from lfs.cart.models import Cart
+from lfs.checkout.settings import CHECKOUT_TYPE_ANON, CHECKOUT_TYPE_AUTH
+from lfs.core.models import Country
+from lfs.customer.forms import sign_form_start
+from lfs.customer.models import Customer
 from lfs.order.models import Order
 from lfs.payment.models import PaymentMethod
-from lfs.payment.settings import BY_INVOICE
+from lfs.payment.settings import BY_INVOICE, CASH_ON_DELIVERY
 from lfs.shipping.models import ShippingMethod
-from lfs.tax.models import Tax
+from lfs.voucher.models import Voucher
+from lfs.voucher.settings import ABSOLUTE
 
-from postal.library import form_factory
-
+import datetime
 import time
 
-from lfs.customer.forms import sign_form_start
+pytestmark = pytest.mark.django_db
 
-# A registration form shown ten seconds ago, as a person would send it.
-FORM_STARTED = sign_form_start(time.time() - 10)
+TODAY = datetime.date.today()
 
 
-class CheckoutTestCase(TestCase):
-    """ """
+def set_checkout_type(shop, checkout_type: int) -> None:
+    shop.checkout_type = checkout_type
+    shop.save()
 
-    fixtures = ["lfs_shop.xml"]
 
-    def setUp(self):
-        """ """
-        gb = Country.objects.get(code="gb")
-        fr = Country.objects.get(code="fr")
-        nl = Country.objects.get(code="nl")
+def address_data(prefix: str, country: str = "DE", **fields) -> dict[str, str]:
+    """POST data of the invoice or shipping address form, as the checkout pages send it."""
+    values = {
+        "firstname": "Bob",
+        "lastname": "Builder",
+        "line1": "Main Street 1",
+        "city": "Hamburg",
+        "code": "20095",
+        "country": country,
+        "email": "bob@example.com",
+        "phone": "040 1234",
+    }
+    values.update(fields)
+    return {f"{prefix}-{key}": value for key, value in values.items()}
 
-        shop = get_default_shop()
 
-        for ic in Country.objects.all():
-            shop.invoice_countries.add(ic)
+# The one page checkout always sends the shipping address form, hidden unless "Different shipping address"
+# (no_shipping) is ticked, filled with the customer's current shipping address.
+HIDDEN_SHIPPING = address_data("shipping", firstname="Jane", line1="Garden Way 1", city="Berlin", code="10115")
 
-        shop.shipping_countries.add(nl)
-        shop.save()
 
-        tax = Tax.objects.create(rate=19)
+def json_of(response) -> dict:
+    return json.loads(response.content)
 
-        shipping_method = ShippingMethod.objects.create(name="Standard", active=True, price=1.0, tax=tax)
 
-        self.by_invoice = PaymentMethod.objects.get(pk=BY_INVOICE)
+class TestDispatcher:
+    url = reverse("lfs_checkout_dispatcher")
 
-        address1 = Address.objects.create(
-            firstname="John",
-            lastname="Doe",
-            company_name="Doe Ltd.",
-            line1="Street 42",
-            city="2342",
-            state="Gotham City",
-            country=gb,
+    def test_an_empty_cart_shows_the_empty_checkout_page(self, client, shop):
+        response = client.get(self.url)
+
+        assert response.status_code == 200
+        assert response.context["shopping_url"] == reverse("lfs_shop_view")
+
+    def test_a_cart_without_items_shows_the_empty_checkout_page(self, client, shop):
+        Cart.objects.create(session=client.session.session_key)
+
+        assert client.get(self.url).context["shopping_url"] == reverse("lfs_shop_view")
+
+    def test_a_visitor_is_asked_to_log_in_first(self, visitor_client, shop):
+        assert visitor_client.get(self.url)["Location"] == reverse("lfs_checkout_login")
+
+    def test_a_visitor_goes_straight_to_the_addresses_in_a_shop_for_anonymous_checkout(self, visitor_client, shop):
+        set_checkout_type(shop, CHECKOUT_TYPE_ANON)
+
+        assert visitor_client.get(self.url)["Location"] == reverse("lfs_checkout_addresses")
+
+    def test_a_logged_in_customer_goes_straight_to_the_addresses(self, customer_client):
+        assert customer_client.get(self.url)["Location"] == reverse("lfs_checkout_addresses")
+
+    def test_keeps_the_cart_for_the_begin_checkout_tracking(self, customer_client):
+        customer_client.get(self.url)
+
+        tracking = customer_client.session["begin_checkout_tracking"]
+        assert [(i["name"], i["quantity"]) for i in tracking["line_items"]] == [("Spade", 1)]
+        assert tracking["currency"] == "EUR"
+
+
+class TestLogin:
+    url = reverse("lfs_checkout_login")
+
+    def test_a_logged_in_customer_is_sent_on_to_the_checkout(self, customer_client):
+        assert customer_client.get(self.url)["Location"] == reverse("lfs_checkout")
+
+    def test_a_shop_for_anonymous_checkout_skips_the_login(self, client, shop):
+        set_checkout_type(shop, CHECKOUT_TYPE_ANON)
+
+        assert client.get(self.url)["Location"] == reverse("lfs_checkout")
+
+    def test_offers_anonymous_checkout_unless_the_shop_requires_an_account(self, client, shop):
+        assert client.get(self.url).context["anonymous_checkout"] is True
+
+        set_checkout_type(shop, CHECKOUT_TYPE_AUTH)
+
+        assert client.get(self.url).context["anonymous_checkout"] is False
+
+    def test_logging_in_keeps_the_visitors_cart_and_goes_on_to_the_addresses(self, visitor_client):
+        user = User.objects.create_user(username="joe@example.com", email="joe@example.com", password="secret")
+
+        response = visitor_client.post(
+            self.url, {"action": "login", "username": "joe@example.com", "password": "secret"}
         )
 
-        address2 = Address.objects.create(
-            firstname="Jane",
-            lastname="Doe",
-            company_name="Doe Ltd.",
-            line1="Street 43",
-            city="2443",
-            state="Smallville",
-            country=fr,
-        )
+        assert response["Location"] == reverse("lfs_checkout_addresses")
+        assert int(visitor_client.session["_auth_user_id"]) == user.pk
+        assert [i.product.name for i in Cart.objects.get(user=user).get_items()] == ["Spade"]
 
-        self.username = "joe"
-        self.password = "bloggs"
+    def test_a_wrong_password_logs_nobody_in(self, visitor_client):
+        User.objects.create_user(username="joe@example.com", email="joe@example.com", password="secret")
 
-        new_user = User(username=self.username)
-        new_user.set_password(self.password)
-        new_user.save()
-        self.user = new_user
+        response = visitor_client.post(self.url, {"action": "login", "username": "joe@example.com", "password": "no"})
 
-        self.customer = Customer.objects.create(
-            user=new_user,
-            selected_shipping_method=shipping_method,
-            selected_payment_method=self.by_invoice,
-            selected_shipping_address=address1,
-            selected_invoice_address=address2,
-            default_shipping_address=address1,
-            default_invoice_address=address2,
-        )
+        assert response.status_code == 200
+        assert response.context["login_form"].errors
+        assert "_auth_user_id" not in visitor_client.session
 
-        self.PRODUCT1_NAME = "Surfboard"
-        p1 = Product.objects.create(
-            name=self.PRODUCT1_NAME,
-            slug="product-1",
-            sku="sku-1",
-            price=1.1,
-            tax=tax,
-            stock_amount=100,
-            active=True,
-        )
-
-        p2 = Product.objects.create(
-            name="Product 2",
-            slug="product-2",
-            sku="sku-2",
-            price=2.2,
-            tax=tax,
-            stock_amount=50,
-            active=True,
-        )
-
-        cart = Cart.objects.create(user=new_user)
-
-        self.item1 = CartItem.objects.create(
-            cart=cart,
-            product=p1,
-            amount=2,
-        )
-
-        self.item2 = CartItem.objects.create(
-            cart=cart,
-            product=p2,
-            amount=3,
-        )
-
-    def test_login(self):
-        """Tests the login view."""
-        from lfs.checkout.views import login
-        from lfs.checkout.settings import CHECKOUT_TYPE_ANON
-
-        from lfs.tests.utils import create_request
-
-        request = create_request()
-
-        # Anonymous
-        from django.contrib.auth.models import AnonymousUser
-
-        request.user = AnonymousUser()
-
-        result = login(request)
-        self.assertEqual(result.status_code, 200)
-
-        # Set checkout_type
-        shop = get_default_shop()
-        shop.checkout_type = CHECKOUT_TYPE_ANON
-        shop.save()
-
-        # Fake a new reuqest
-        request.shop = shop
-
-        result = login(request)
-        self.assertEqual(result.status_code, 302)
-
-        # Authenticated
-        request.user = self.user
-        result = login(request)
-
-        self.assertEqual(result.status_code, 302)
-
-    def test_register(self):
-        """Tests the regiser view."""
-        email = "testverylongemailaddressthatislongerthanusername1@example.com"
-        self.client.post(
-            reverse("lfs_checkout_login"),
-            {"email": email, "action": "register", "started": FORM_STARTED, "password_1": "test", "password_2": "test"},
-        )
-        self.assertEqual(User.objects.filter(email=email).count(), 1)
-        self.client.logout()
-
-        email2 = "testverylongemailaddressthatislongerthanusername2@example.com"
-        self.client.post(
-            reverse("lfs_checkout_login"),
+    def test_registering_creates_the_account_logs_in_and_keeps_the_cart(self, visitor_client):
+        response = visitor_client.post(
+            self.url,
             {
-                "email": email2,
                 "action": "register",
-                "started": FORM_STARTED,
-                "password_1": "test",
-                "password_2": "test",
-            },
-        )
-        self.assertEqual(User.objects.filter(email=email2).count(), 1)
-
-    def dump_response(self, http_response):
-        fo = open("tests_checkout.html", "w")
-        fo.write(str(http_response))
-        fo.close()
-
-    def test_checkout_page(self):
-        """Tests that checkout page gets populated with correct details"""
-        # login as our customer
-        logged_in = self.client.login(username=self.username, password=self.password)
-        self.assertEqual(logged_in, True)
-
-        cart_response = self.client.get(reverse("lfs_cart"))
-        self.assertContains(cart_response, self.PRODUCT1_NAME, status_code=200)
-
-        checkout_response = self.client.get(reverse("lfs_checkout"))
-        self.assertContains(checkout_response, "Smallville", status_code=200)
-
-    def test_checkout_country_after_cart_country_change(self):
-        """Tests that checkout page gets populated with correct details"""
-        # login as our customer
-        logged_in = self.client.login(username=self.username, password=self.password)
-        self.assertEqual(logged_in, True)
-
-        cart_response = self.client.get(reverse("lfs_cart"))
-        self.assertContains(cart_response, self.PRODUCT1_NAME, status_code=200)
-        user = User.objects.get(username=self.username)
-        customer = Customer.objects.get(user=user)
-        Country.objects.get(code="fr")
-        self.assertEqual(customer.selected_invoice_address.country.code, "fr")
-
-        # change the country in the cart
-        de = Country.objects.get(code="de")
-        cart_response = self.client.post(
-            reverse("lfs_refresh_cart"),
-            {
-                "country": de.code.lower(),
-                "amount-cart-item_%s" % self.item1.id: 1,
-                "amount-cart-item_%s" % self.item2.id: 1,
+                "email": "new@example.com",
+                "password_1": "secret",
+                "password_2": "secret",
+                "started": sign_form_start(time.time() - 10),
             },
         )
 
-        customer = Customer.objects.get(user=user)
-        self.assertEqual(customer.selected_shipping_address.country.code.lower(), "de")
-        self.assertEqual(customer.selected_invoice_address.country.code.lower(), "de")
+        user = User.objects.get(email="new@example.com")
+        assert response["Location"] == reverse("lfs_checkout_addresses")
+        assert int(visitor_client.session["_auth_user_id"]) == user.pk
+        assert [i.product.name for i in Cart.objects.get(user=user).get_items()] == ["Spade"]
 
-        cart_response = self.client.get(reverse("lfs_cart"))
-        self.assertContains(cart_response, self.PRODUCT1_NAME, status_code=200)
 
-        checkout_response = self.client.get(reverse("lfs_checkout"))
-        self.assertContains(checkout_response, b'<option value="DE" selected>Deutschland</option>', status_code=200)
+class TestAddresses:
+    url = reverse("lfs_checkout_addresses")
 
-    def _test_order_phone_email_set_after_checkout(self):
-        # login as our customer
-        logged_in = self.client.login(username=self.username, password=self.password)
-        self.assertEqual(logged_in, True)
+    def test_without_a_cart_goes_back_to_the_cart(self, client, shop):
+        assert client.get(self.url)["Location"] == reverse("lfs_cart")
 
-        # check initial database quantities
-        self.assertEqual(Address.objects.count(), 2)
-        self.assertEqual(Customer.objects.count(), 1)
-        self.assertEqual(Order.objects.count(), 0)
+    def test_a_visitor_must_log_in_when_the_shop_requires_an_account(self, visitor_client, shop):
+        set_checkout_type(shop, CHECKOUT_TYPE_AUTH)
 
-        # check we have no invoice or shipping phone or email prior to checkout
-        our_customer = Customer.objects.all()[0]
-        self.assertEqual(our_customer.selected_invoice_address.phone, None)
-        self.assertEqual(our_customer.selected_invoice_address.email, None)
-        self.assertEqual(our_customer.selected_shipping_address.phone, None)
-        self.assertEqual(our_customer.selected_shipping_address.email, None)
+        assert visitor_client.get(self.url)["Location"] == reverse("lfs_checkout_login")
+        assert visitor_client.post(self.url, address_data("invoice"))["Location"] == reverse("lfs_checkout_login")
 
-        checkout_data = {
-            "invoice-firstname": "bob",
-            "invoice-lastname": "builder",
-            "invoice-line1": "de company",
-            "invoice-line2": "de street",
-            "invoice-city": "de area",
-            "invoice-state": "de town",
-            "invoice-code": "cork",
-            "invoice-country": "IE",
-            "invoice-email": "a@a.com",
-            "invoice-phone": "1234567",
-            "shipping-firstname": "hans",
-            "shipping-lastname": "schmidt",
-            "shipping-line1": "orianenberger strasse",
-            "shipping-line2": "de town",
-            "shipping-city": "stuff",
-            "shipping-state": "BE",
-            "shipping-code": "12345",
-            "shipping-country": "DE",
-            "shipping-email": "b@b.com",
-            "shipping-phone": "7654321",
-            "valid_customer": "1",
-            "payment_method": self.by_invoice.id,
-        }
+    def test_the_invoice_address_is_also_the_shipping_address(self, customer_client, customer):
+        response = customer_client.post(self.url, address_data("invoice", city="Hamburg"))
 
-        checkout_post_response = self.client.post(reverse("lfs_checkout"), checkout_data)
-        self.assertRedirects(
-            checkout_post_response,
-            reverse("lfs_thank_you"),
-            status_code=302,
-            target_status_code=200,
+        customer = Customer.objects.get(pk=customer.pk)
+        invoice, shipping = customer.selected_invoice_address, customer.selected_shipping_address
+        assert response["Location"] == reverse("lfs_checkout_payment_and_shipping")
+        assert (invoice.firstname, invoice.city, invoice.zip_code, invoice.email) == (
+            "Bob",
+            "Hamburg",
+            "20095",
+            "bob@example.com",
+        )
+        assert shipping.pk != invoice.pk
+        assert (shipping.firstname, shipping.city) == ("Bob", "Hamburg")
+
+    def test_a_different_shipping_address_is_kept(self, customer_client, customer):
+        data = address_data("invoice") | address_data("shipping", firstname="Alice", city="Munich", code="80331")
+
+        customer_client.post(self.url, data | {"no_shipping": "on"})
+
+        customer = Customer.objects.get(pk=customer.pk)
+        assert customer.selected_invoice_address.city == "Hamburg"
+        shipping = customer.selected_shipping_address
+        assert (shipping.firstname, shipping.city, shipping.zip_code) == ("Alice", "Munich", "80331")
+
+    def test_an_incomplete_address_stays_on_the_page_and_saves_nothing(self, customer_client, customer):
+        response = customer_client.post(self.url, address_data("invoice", lastname=""))
+
+        customer = Customer.objects.get(pk=customer.pk)
+        assert response.status_code == 200
+        assert customer.selected_invoice_address.lastname == "Doe"
+
+    def test_shows_the_begin_checkout_tracking_once(self, customer_client):
+        customer_client.get(reverse("lfs_checkout_dispatcher"))
+
+        response = customer_client.get(self.url)
+
+        assert [i["name"] for i in response.context["begin_checkout_tracking"]["line_items"]] == ["Spade"]
+        assert "begin_checkout_tracking" not in customer_client.session
+
+    def test_an_incomplete_address_does_not_track_the_begin_of_the_checkout_again(self, customer_client):
+        response = customer_client.post(self.url, address_data("invoice", lastname=""))
+
+        assert response.context["begin_checkout_tracking"] is None
+
+
+class TestPaymentAndShipping:
+    url = reverse("lfs_checkout_payment_and_shipping")
+
+    def test_lists_the_shipping_and_payment_methods(self, customer_client):
+        response = customer_client.get(self.url)
+
+        assert "Standard" in response.context["shipping_inline"]
+        assert "By invoice" in response.context["payment_inline"]
+
+    def test_goes_on_to_check_and_pay(self, customer_client):
+        assert customer_client.post(self.url)["Location"] == reverse("lfs_checkout_check_and_pay")
+
+
+class TestCheckAndPay:
+    url = reverse("lfs_checkout_check_and_pay")
+
+    def test_shows_the_customers_addresses_and_methods(self, customer_client, customer):
+        response = customer_client.get(self.url)
+
+        assert response.context["invoice_address"] == customer.selected_invoice_address
+        assert response.context["shipping_address"] == customer.selected_shipping_address
+        assert response.context["shipping_method"].name == "Standard"
+        assert response.context["payment_method"].pk == BY_INVOICE
+
+    def test_places_the_order_with_copies_of_the_addresses_and_empties_the_cart(self, customer_client, customer):
+        response = customer_client.post(self.url, {"message": "Ring twice"})
+
+        order = Order.objects.get()
+        assert response["Location"] == reverse("lfs_thank_you")
+        assert (order.user, order.price, order.message) == (customer.user, 101.0, "Ring twice")
+        assert [i.product_name for i in order.items.all()] == ["Spade"]
+        assert order.invoice_address.pk != customer.selected_invoice_address.pk
+        assert (order.invoice_address.firstname, order.shipping_address.firstname) == ("John", "Jane")
+        assert not Cart.objects.filter(user=customer.user).exists()
+        assert [m.to for m in mail.outbox] == [["joe@example.com"]]
+
+
+class TestVouchers:
+    @pytest.fixture
+    def voucher(self, shop):
+        return Voucher.objects.create(
+            number="TEN", kind_of=ABSOLUTE, value=10, start_date=TODAY, end_date=TODAY, active=True
         )
 
-        # check that an order email got sent
-        self.assertEqual(getattr(settings, "LFS_SEND_ORDER_MAIL_ON_CHECKOUT", True), True)
-        self.assertEqual(getattr(settings, "LFS_SEND_ORDER_MAIL_ON_PAYMENT", False), False)
-        self.assertEqual(len(mail.outbox), 1)
+    def test_a_valid_voucher_lowers_the_price_of_the_order(self, customer_client, voucher):
+        response = customer_client.post(reverse("lfs_set_voucher"), {"voucher": "TEN"})
+        customer_client.post(reverse("lfs_checkout_check_and_pay"))
 
-        # check database quantities post-checkout
-        self.assertEqual(Address.objects.count(), 4)
-        self.assertEqual(Customer.objects.count(), 1)
-        self.assertEqual(Order.objects.count(), 1)
+        order = Order.objects.get()
+        assert json_of(response)["is_valid_voucher"] is True
+        assert (order.voucher_number, order.voucher_price, order.price) == ("TEN", 10.0, 91.0)
+        voucher.refresh_from_db()
+        assert voucher.used_amount == 1
 
-        # check our customer details post checkout
-        our_customer = Customer.objects.all()[0]
-        self.assertEqual(our_customer.selected_invoice_address.phone, "1234567")
-        self.assertEqual(our_customer.selected_invoice_address.email, "a@a.com")
-        self.assertEqual(our_customer.selected_shipping_address.phone, "7654321")
-        self.assertEqual(our_customer.selected_shipping_address.email, "b@b.com")
+    def test_an_unknown_voucher_is_refused(self, customer_client, voucher):
+        response = customer_client.post(reverse("lfs_set_voucher"), {"voucher": "NONE"})
+        customer_client.post(reverse("lfs_checkout_check_and_pay"))
 
-    def test_checkout_with_4_line_shipping_address(self):
-        # login as our customer
-        logged_in = self.client.login(username=self.username, password=self.password)
-        self.assertEqual(logged_in, True)
+        assert json_of(response)["is_valid_voucher"] is False
+        assert "voucher" not in customer_client.session
+        assert Order.objects.get().price == 101.0
 
-        # test that our Netherlands form has only 4 address line fields
-        nl_form_class = form_factory("NL")
-        nl_form = nl_form_class()
-        self.assertEqual("state" in nl_form.fields, False)
-        self.assertEqual("code" in nl_form.fields, True)
+    def test_a_removed_voucher_no_longer_counts(self, customer_client, voucher):
+        customer_client.post(reverse("lfs_set_voucher"), {"voucher": "TEN"})
 
-        # check initial database quantities
-        self.assertEqual(Address.objects.count(), 2)
-        self.assertEqual(Customer.objects.count(), 1)
-        self.assertEqual(Order.objects.count(), 0)
+        customer_client.get(reverse("lfs_delete_voucher"))
+        customer_client.post(reverse("lfs_checkout_check_and_pay"))
 
-        # check we have no invoice or shipping phone or email prior to checkout
-        our_customer = Customer.objects.all()[0]
-        self.assertEqual(our_customer.selected_invoice_address.phone, None)
-        self.assertEqual(our_customer.selected_invoice_address.email, None)
-        self.assertEqual(our_customer.selected_shipping_address.phone, None)
-        self.assertEqual(our_customer.selected_shipping_address.email, None)
+        assert Order.objects.get().price == 101.0
 
-        checkout_data = {
-            "invoice-firstname": "bob",
-            "invoice-lastname": "builder",
-            "invoice-line1": "de company",
-            "invoice-line2": "de street",
-            "invoice-city": "city",
-            "invoice-state": "de town",
-            "invoice-code": "1012 PL",
-            "invoice-country": "NL",
-            "invoice-email": "a@a.com",
-            "invoice-phone": "1234567",
-            "shipping-firstname": "bob",
-            "shipping-lastname": "builder",
-            "shipping-line1": "de company",
-            "shipping-line2": "de street",
-            "shipping-city": "city",
-            "shipping-state": "de town",
-            "shipping-code": "1012 PL",
-            "shipping-country": "NL",
-            "shipping-email": "b@b.com",
-            "shipping-phone": "7654321",
-            "no_shipping": "on",  # the "Different shipping address" checkbox
-            "valid_customer": "1",
-            "payment_method": self.by_invoice.id,
-        }
+    def test_the_one_page_checkout_refuses_an_expired_voucher(self, customer_client, voucher):
+        voucher.end_date = TODAY - datetime.timedelta(days=1)
+        voucher.save()
+        data = address_data("invoice") | HIDDEN_SHIPPING | {"payment_method": BY_INVOICE, "voucher": "TEN"}
 
-        checkout_post_response = self.client.post(reverse("lfs_checkout"), checkout_data)
+        response = customer_client.post(reverse("lfs_checkout"), data)
 
-        self.assertRedirects(
-            checkout_post_response,
-            reverse("lfs_thank_you"),
-            status_code=302,
-            target_status_code=200,
+        assert response.status_code == 200
+        assert not Order.objects.exists()
+
+    def test_the_one_page_checkout_refuses_an_unknown_voucher(self, customer_client):
+        data = address_data("invoice") | HIDDEN_SHIPPING | {"payment_method": BY_INVOICE, "voucher": "NONE"}
+
+        response = customer_client.post(reverse("lfs_checkout"), data)
+
+        assert response.status_code == 200
+        assert not Order.objects.exists()
+
+
+class TestThankYou:
+    def test_shows_the_order_once_and_forgets_the_voucher(self, customer_client):
+        customer_client.post(reverse("lfs_checkout_check_and_pay"))
+        session = customer_client.session
+        session["voucher"] = "TEN"
+        session.save()
+
+        first = customer_client.get(reverse("lfs_thank_you"))
+        second = customer_client.get(reverse("lfs_thank_you"))
+
+        assert first.context["order"] == Order.objects.get()
+        assert first.context["order_tracking"]["value"] == Order.objects.get().price
+        assert second.context["order"] is None
+        assert "voucher" not in customer_client.session
+
+
+class TestOnePageCheckout:
+    url = reverse("lfs_checkout")
+
+    def test_without_a_cart_goes_back_to_the_cart(self, client, shop):
+        assert client.get(self.url)["Location"] == reverse("lfs_cart")
+
+    def test_a_visitor_must_log_in_when_the_shop_requires_an_account(self, visitor_client, shop):
+        set_checkout_type(shop, CHECKOUT_TYPE_AUTH)
+
+        assert visitor_client.get(self.url)["Location"] == reverse("lfs_checkout_login")
+
+    def test_shows_the_address_forms_of_the_customers_countries(self, customer_client, customer):
+        customer.selected_invoice_address.country = Country.objects.get(code="us")
+        customer.selected_invoice_address.save()
+        customer.selected_shipping_address.country = Country.objects.get(code="ie")
+        customer.selected_shipping_address.save()
+
+        response = customer_client.get(self.url)
+
+        assert "Washington" in response.context["invoice_address_inline"]  # a US state
+        assert "Offaly" in response.context["shipping_address_inline"]  # an Irish county
+
+    @pytest.mark.parametrize(
+        "country, postal",
+        [
+            ("DE", {"code": "20095"}),
+            ("NL", {"code": "1012 PL"}),  # no state
+            ("IE", {"state": "carlow"}),  # no postal code
+        ],
+    )
+    def test_places_the_order_in_countries_with_different_address_forms(self, customer_client, country, postal):
+        data = (
+            address_data("invoice", country, phone="111", email="a@example.com", **postal)
+            | HIDDEN_SHIPPING
+            | {"payment_method": BY_INVOICE}
         )
 
-        # check database quantities post-checkout
-        self.assertEqual(Address.objects.count(), 4)
-        self.assertEqual(Customer.objects.count(), 1)
-        self.assertEqual(Order.objects.count(), 1)
+        response = customer_client.post(self.url, data)
 
-        # check our customer details post checkout
-        our_customer = Customer.objects.all()[0]
-        self.assertEqual(our_customer.selected_invoice_address.phone, "1234567")
-        self.assertEqual(our_customer.selected_invoice_address.email, "a@a.com")
-        self.assertEqual(our_customer.selected_shipping_address.phone, "7654321")
-        self.assertEqual(our_customer.selected_shipping_address.email, "b@b.com")
+        assert response["Location"] == reverse("lfs_thank_you")
+        invoice = Order.objects.get().invoice_address
+        assert (invoice.country.code, invoice.phone, invoice.email) == (country.lower(), "111", "a@example.com")
 
-    def test_checkout_for_ireland(self):
-        """Ireland doesn't have zip_code"""
+    def test_without_a_shipping_address_ships_to_the_invoice_address(self, customer_client, customer):
+        data = address_data("invoice", city="Hamburg") | HIDDEN_SHIPPING | {"payment_method": BY_INVOICE}
 
-        ie = Country.objects.get(code="ie")
-        shop = get_default_shop()
-        shop.shipping_countries.add(ie)
-        shop.save()
+        customer_client.post(self.url, data)
 
-        # login as our customer
-        logged_in = self.client.login(username=self.username, password=self.password)
-        self.assertEqual(logged_in, True)
+        customer = Customer.objects.get(pk=customer.pk)
+        shipping = customer.selected_shipping_address
+        assert shipping.pk != customer.selected_invoice_address.pk
+        assert (shipping.firstname, shipping.city) == ("Bob", "Hamburg")
+        assert Order.objects.get().shipping_address.city == "Hamburg"
 
-        # test that our Netherlands form has only 4 address line fields
-        ie_form_class = form_factory("IE")
-        ie_form = ie_form_class()
+    def test_an_incomplete_address_places_no_order(self, customer_client):
+        data = address_data("invoice", city="") | HIDDEN_SHIPPING | {"payment_method": BY_INVOICE}
 
-        self.assertEqual("zip_code" in ie_form.fields, False)
-        self.assertEqual("city" in ie_form.fields, True)
+        response = customer_client.post(self.url, data)
 
-        # check initial database quantities
-        self.assertEqual(Address.objects.count(), 2)
-        self.assertEqual(Customer.objects.count(), 1)
-        self.assertEqual(Order.objects.count(), 0)
+        assert response.status_code == 200
+        assert not Order.objects.exists()
 
-        # check we have no invoice or shipping phone or email prior to checkout
-        our_customer = Customer.objects.all()[0]
-        self.assertEqual(our_customer.selected_invoice_address.phone, None)
-        self.assertEqual(our_customer.selected_invoice_address.email, None)
-        self.assertEqual(our_customer.selected_shipping_address.phone, None)
-        self.assertEqual(our_customer.selected_shipping_address.email, None)
 
-        checkout_data = {
-            "invoice-firstname": "bob",
-            "invoice-lastname": "builder",
-            "invoice-line1": "ie street",
-            "invoice-line2": "ie area",
-            "invoice-city": "ie city",
-            "invoice-state": "carlow",
-            "invoice-country": "IE",
-            "invoice-email": "a@a.com",
-            "invoice-phone": "1234567",
-            "shipping-firstname": "hans",
-            "shipping-lastname": "schmidt",
-            "shipping-line1": "orianenberger strasse",
-            "shipping-line2": "ie area",
-            "shipping-city": "ie city",
-            "shipping-state": "carlow",
-            "shipping-country": "IE",
-            "shipping-email": "b@b.com",
-            "shipping-phone": "7654321",
-            "no_shipping": "on",  # the "Different shipping address" checkbox
-            "valid_customer": "1",
-            "payment_method": self.by_invoice.id,
-        }
+class TestUpdatesWhileFillingIn:
+    def test_changing_the_invoice_country_changes_the_selected_address(self, customer_client, customer):
+        addresses = Address.objects.count()
 
-        checkout_post_response = self.client.post(reverse("lfs_checkout"), checkout_data)
-        self.assertRedirects(
-            checkout_post_response,
-            reverse("lfs_thank_you"),
-            status_code=302,
-            target_status_code=200,
+        response = customer_client.post(reverse("lfs_changed_invoice_country"), {"invoice-country": "ie"})
+
+        customer = Customer.objects.get(pk=customer.pk)
+        assert customer.selected_invoice_address.country.code == "ie"
+        assert Address.objects.count() == addresses
+        assert "Offaly" in json_of(response)["invoice_address"]
+
+    def test_changing_the_shipping_country_changes_the_selected_address(self, customer_client, customer):
+        addresses = Address.objects.count()
+
+        response = customer_client.post(reverse("lfs_changed_shipping_country"), {"shipping-country": "ie"})
+
+        customer = Customer.objects.get(pk=customer.pk)
+        assert customer.selected_shipping_address.country.code == "ie"
+        assert Address.objects.count() == addresses
+        assert "Offaly" in json_of(response)["shipping_address"]
+
+    def test_the_chosen_shipping_and_payment_methods_are_kept(self, customer_client, customer, tax):
+        express = ShippingMethod.objects.create(name="Express", active=True, price=10, tax=tax)
+
+        response = customer_client.post(
+            reverse("lfs_changed_checkout"),
+            {"shipping-method": express.pk, "payment_method": CASH_ON_DELIVERY, "shipping-country": "de"},
         )
 
-        # check database quantities post-checkout
-        self.assertEqual(Address.objects.count(), 4)
-        self.assertEqual(Customer.objects.count(), 1)
-        self.assertEqual(Order.objects.count(), 1)
+        customer = Customer.objects.get(pk=customer.pk)
+        assert (customer.selected_shipping_method, customer.selected_payment_method_id) == (express, CASH_ON_DELIVERY)
+        assert set(json_of(response)) == {"shipping", "payment", "cart"}
 
-        # check our customer details post checkout
-        our_customer = Customer.objects.all()[0]
-        self.assertEqual(our_customer.selected_invoice_address.phone, "1234567")
-        self.assertEqual(our_customer.selected_invoice_address.email, "a@a.com")
-        self.assertEqual(our_customer.selected_shipping_address.phone, "7654321")
-        self.assertEqual(our_customer.selected_shipping_address.email, "b@b.com")
+    def test_a_method_that_cannot_be_used_is_replaced_by_a_valid_one(self, customer_client, customer):
+        PaymentMethod.objects.filter(pk=CASH_ON_DELIVERY).update(active=False)
+
+        customer_client.post(reverse("lfs_changed_checkout"), {"payment_method": CASH_ON_DELIVERY})
+
+        customer = Customer.objects.get(pk=customer.pk)
+        assert customer.selected_payment_method_id != CASH_ON_DELIVERY
+        assert customer.selected_payment_method.active
+
+    def test_a_country_chosen_in_the_cart_carries_into_the_checkout(self, customer_client, customer):
+        item = Cart.objects.get(user=customer.user).get_items()[0]
+
+        customer_client.post(reverse("lfs_refresh_cart"), {"country": "at", f"amount-cart-item_{item.id}": 1})
+
+        customer = Customer.objects.get(pk=customer.pk)
+        assert customer.selected_shipping_address.country.code == "at"
+        assert customer.selected_invoice_address.country.code == "at"
