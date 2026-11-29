@@ -318,6 +318,11 @@ class TestFilterViews:
 
         assert self.session_filter(client, "number-filter") == {}
 
+    def test_resetting_a_number_filter_that_is_not_set_goes_back_to_the_category(self, client, shirts):
+        response = client.get(reverse("lfs_reset_number_filter", args=["shirts", shirts.group.pk, shirts.length.pk]))
+
+        assert response["Location"] == reverse("lfs_category", args=["shirts"])
+
     def test_resetting_all_filters(self, client, shirts):
         client.get(reverse("lfs_set_product_filter", args=["shirts", shirts.group.pk, shirts.size.pk, "S"]))
         client.get(reverse("lfs_set_price_filter", args=["shirts"]), {"min": "1", "max": "2"})
