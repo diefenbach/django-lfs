@@ -178,7 +178,15 @@ class TestFileDownload:
         response = client.get(reverse("lfs_file", args=[file.pk]))
 
         assert b"".join(response) == b"%PDF-1.4 content"
-        assert response["Content-Disposition"] == "attachment; filename=Datasheet"
+        assert response["Content-Disposition"] == 'attachment; filename="Datasheet"'
+
+    def test_a_title_with_spaces_or_umlauts_reaches_the_browser_as_the_file_name(self, client):
+        file = File.objects.create(title="Pflegeanleitung Öl", slug="oil")
+        file.file.save("oil.pdf", ContentFile(b"%PDF-1.4"))
+
+        response = client.get(reverse("lfs_file", args=[file.pk]))
+
+        assert response["Content-Disposition"] == "attachment; filename*=utf-8''Pflegeanleitung%20%C3%96l"
 
     def test_an_unknown_file_is_not_found(self, client):
         assert client.get(reverse("lfs_file", args=[999])).status_code == 404
