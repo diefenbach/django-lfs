@@ -1,5 +1,4 @@
 import json
-from decimal import Decimal
 
 from django.contrib.auth.models import AnonymousUser
 from django.contrib.sessions.backends.file import SessionStore
@@ -151,4 +150,3 @@ class ProductViewItemTrackingTestCase(TestCase):
         self.assertContains(response, "view_item")
         self.assertContains(response, "view-item-event")
         self.assertContains(response, '"item_id": "SKU-V1"')
-
