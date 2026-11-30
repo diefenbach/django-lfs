@@ -71,3 +71,20 @@ class ManufacturersTestCase(TestCase):
         url = reverse("lfs_product", kwargs={"slug": self.p1.slug})
         response = self.client.get(url)
         self.assertContains(response, self.c1.name)
+
+
+def test_manufacturer_page_sorts_products_by_the_shops_default_sorting(client, db, settings):
+    """The page used to sort by name, whatever LFS_PRODUCTS_SORTING said, until the customer chose a sorting."""
+    from django.core.cache import cache
+    from django.core.management import call_command
+
+    call_command("loaddata", "lfs_shop.xml", verbosity=0)
+    cache.clear()
+    settings.LFS_PRODUCTS_SORTING = "-effective_price"
+    manufacturer = Manufacturer.objects.create(name="Acme", slug="acme")
+    Product.objects.create(name="Anchor", slug="anchor", price=1, active=True, manufacturer=manufacturer)
+    Product.objects.create(name="Bucket", slug="bucket", price=5, active=True, manufacturer=manufacturer)
+
+    content = client.get(reverse("lfs_manufacturer", kwargs={"slug": "acme"})).content.decode()
+
+    assert content.index("Bucket") < content.index("Anchor")

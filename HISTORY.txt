@@ -4,6 +4,12 @@ HISTORY
 Unreleased
 ==========
 
+Changed
+* A manufacturer's page sorts its products by ``LFS_PRODUCTS_SORTING`` (by default ``effective_price``, the cheapest
+  first) until the customer chooses a sorting, as the documentation says and as categories do. Before, it always
+  sorted by name. A shop that wants the old order sets ``LFS_PRODUCTS_SORTING = "name"``, which also applies to
+  categories.
+
 Fixed
 * Management: saving an action works again; its form posted to a URL that does not exist.
 * Management: the Add and Delete buttons on a static block's page open their dialog again.
