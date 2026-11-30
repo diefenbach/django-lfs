@@ -23,3 +23,8 @@ lfs.db
 uv.lock
 /.claude/worktrees/
 /.claude/skills/test-cleanup
+
+# Coverage
+.coverage
+.coverage.*
+coverage.json

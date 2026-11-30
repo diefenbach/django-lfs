@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    outputs:
+      coverage: ${{ steps.coverage.outputs.percent }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: pyproject.toml
+      - run: uv sync --all-groups
+      - run: bin/test --cov --cov-report=term:skip-covered --cov-report=json
+      - name: Coverage
+        id: coverage
+        run: |
+          percent=$(python3 -c "import json; print(round(json.load(open('coverage.json'))['totals']['percent_covered']))")
+          echo "percent=$percent" >> "$GITHUB_OUTPUT"
+          echo "Coverage: ${percent}%" >> "$GITHUB_STEP_SUMMARY"
+      - run: uv run --group e2e playwright install --with-deps chromium
+      - run: bin/test-e2e
+
+  coverage-badge:
+    # After a push to main: publish the coverage as a Shields.io endpoint file on the branch "badges", which the
+    # README badge reads. The branch holds only that one file and is replaced on every run.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      PERCENT: ${{ needs.test.outputs.coverage }}
+      TOKEN: ${{ github.token }}
+      REPOSITORY: ${{ github.repository }}
+    steps:
+      - run: |
+          if [ "$PERCENT" -ge 90 ]; then color=brightgreen; elif [ "$PERCENT" -ge 80 ]; then color=green; elif [ "$PERCENT" -ge 70 ]; then color=yellow; else color=red; fi
+          mkdir badges && cd badges
+          git init -q -b badges
+          printf '{"schemaVersion": 1, "label": "coverage", "message": "%s%%", "color": "%s"}\n' "$PERCENT" "$color" > coverage.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add coverage.json
+          git commit -q -m "Coverage ${PERCENT}%"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPOSITORY}.git" badges

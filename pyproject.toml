@@ -56,6 +56,7 @@ include = ["lfs*"]
 dev = [
     "lfs-theme>=1.0,<2",
     "pytest>=9.2,<10",
+    "pytest-cov>=7,<8",
     "pytest-django>=4.14,<5",
     "pytest-mock>=3.17,<4",
     "pytest-xdist>=3.8,<4",
@@ -70,3 +71,7 @@ pythonpath = ["."]
 testpaths = ["lfs"]
 python_files = ["tests.py", "test_*.py"]
 python_classes = ["Test*", "*Test", "*TestCase", "*Tests"]
+
+[tool.coverage.run]
+source = ["lfs"]
+omit = ["*/tests/*", "*/migrations/*"]
