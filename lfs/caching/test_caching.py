@@ -1,0 +1,174 @@
+"""The object cache of the shop (lfs_get_object, lfs_get_object_or_404) and the helpers around it: an object is read
+from the database once, a change or deletion shows at once, and lookups by different fields do not mix up objects."""
+
+import hashlib
+
+import pytest
+from django.core.cache import cache
+from django.core.files.base import ContentFile
+from django.core.management import call_command
+from django.http import Http404
+
+from lfs.addresses.models import Address
+from lfs.caching.utils import (
+    clear_cache,
+    delete_cache,
+    get_cache_group_id,
+    invalidate_cache_group_id,
+    lfs_get_object,
+    lfs_get_object_or_404,
+)
+from lfs.catalog.models import Category, File, Product
+from lfs.manufacturer.models import Manufacturer
+from lfs.order.models import Order, OrderItem
+from lfs.order.settings import PAID
+from lfs.page.models import Page
+
+pytestmark = pytest.mark.django_db
+
+
+@pytest.fixture(autouse=True)
+def shop(settings, tmp_path):
+    settings.MEDIA_ROOT = str(tmp_path)
+    cache.clear()
+    call_command("loaddata", "lfs_shop.xml", verbosity=0)
+
+
+class TestLookup:
+    def test_an_object_is_read_from_the_database_once(self, django_assert_num_queries):
+        product = Product.objects.create(name="Spade", slug="spade")
+        assert lfs_get_object_or_404(Product, slug="spade") == product
+
+        with django_assert_num_queries(0):
+            assert lfs_get_object_or_404(Product, slug="spade") == product
+            assert lfs_get_object(Product, slug="spade") == product
+
+    def test_a_missing_object_is_none_or_404(self):
+        assert lfs_get_object(Product, slug="zażółćgęśląjaźń") is None
+        with pytest.raises(Http404):
+            lfs_get_object_or_404(Product, slug="zażółćgęśląjaźń")
+
+    def test_lookups_by_id_and_by_slug_do_not_mix_up_objects(self):
+        first = Product.objects.create(name="First", slug="first")
+        numbered = Product.objects.create(name="Numbered", slug=str(first.pk))
+
+        assert lfs_get_object_or_404(Product, pk=first.pk) == first
+        assert lfs_get_object_or_404(Product, slug=str(first.pk)) == numbered
+        assert lfs_get_object(Product, slug=str(first.pk)) == numbered
+
+
+class TestChangesShowAtOnce:
+    def test_a_changed_manufacturer(self):
+        maker = Manufacturer.objects.create(name="Maker", slug="maker")
+        lfs_get_object_or_404(Manufacturer, slug="maker")
+
+        maker.name = "Renamed"
+        maker.save()
+
+        assert lfs_get_object_or_404(Manufacturer, slug="maker").name == "Renamed"
+        assert lfs_get_object_or_404(Manufacturer, pk=maker.pk).name == "Renamed"
+
+    def test_an_order_paid_outside_the_management(self):
+        order = Order.objects.create(
+            invoice_address=Address.objects.create(), shipping_address=Address.objects.create()
+        )
+        lfs_get_object_or_404(Order, pk=order.pk)
+
+        order.state = PAID
+        order.save()
+
+        assert lfs_get_object_or_404(Order, pk=order.pk).state == PAID
+
+    def test_a_replaced_download_file(self):
+        manual = File.objects.create(title="Manual", slug="manual")
+        manual.file.save("v1.pdf", ContentFile(b"%PDF 1"))
+        lfs_get_object_or_404(File, pk=manual.pk)
+
+        manual.file.save("v2.pdf", ContentFile(b"%PDF 2"))
+
+        assert lfs_get_object_or_404(File, pk=manual.pk).file.name == manual.file.name
+
+    def test_a_deleted_page_is_gone(self):
+        page = Page.objects.create(title="Imprint", slug="imprint", active=True)
+        lfs_get_object_or_404(Page, slug="imprint")
+
+        page.delete()
+
+        with pytest.raises(Http404):
+            lfs_get_object_or_404(Page, slug="imprint")
+
+    @pytest.mark.parametrize(
+        "model, fields",
+        [
+            (Product, {"name": "Spade"}),
+            (Category, {"name": "Tools"}),
+            (Manufacturer, {"name": "Maker"}),
+            (Page, {"title": "Imprint", "active": True}),
+        ],
+    )
+    def test_the_old_slug_of_a_renamed_object_is_gone(self, model, fields):
+        obj = model.objects.create(slug="old", **fields)
+        lfs_get_object_or_404(model, slug="old")
+
+        obj.slug = "new"
+        obj.save()
+
+        with pytest.raises(Http404):
+            lfs_get_object_or_404(model, slug="old")
+        assert lfs_get_object_or_404(model, slug="new") == obj
+
+
+class TestTopsellerCache:
+    def test_an_order_item_clears_the_topsellers_of_its_products_categories(self, settings):
+        prefix = settings.CACHE_MIDDLEWARE_KEY_PREFIX
+        tools = Category.objects.create(name="Tools", slug="tools")
+        spade = Product.objects.create(name="Spade", slug="spade")
+        tools.products.add(spade)
+        order = Order.objects.create(
+            invoice_address=Address.objects.create(), shipping_address=Address.objects.create()
+        )
+        cache.set("%s-topseller" % prefix, ["old"])
+        cache.set("%s-topseller-%s" % (prefix, tools.id), ["old"])
+
+        OrderItem.objects.create(order=order, product=spade)
+
+        assert cache.get("%s-topseller" % prefix) is None
+        assert cache.get("%s-topseller-%s" % (prefix, tools.id)) is None
+
+    def test_an_order_item_whose_product_is_gone_clears_the_topsellers(self, settings):
+        prefix = settings.CACHE_MIDDLEWARE_KEY_PREFIX
+        order = Order.objects.create(
+            invoice_address=Address.objects.create(), shipping_address=Address.objects.create()
+        )
+        cache.set("%s-topseller" % prefix, ["old"])
+
+        OrderItem.objects.create(order=order, product=None, product_name="Deleted")
+
+        assert cache.get("%s-topseller" % prefix) is None
+
+
+class TestHelpers:
+    def test_delete_cache_deletes_the_plain_and_the_hashed_key(self):
+        hashed = hashlib.md5(b"prefix-thing").hexdigest()
+        cache.set("prefix-thing", 1)
+        cache.set(hashed, 2)
+
+        delete_cache("prefix-thing")
+
+        assert (cache.get("prefix-thing"), cache.get(hashed)) == (None, None)
+
+    def test_clear_cache_empties_the_cache(self):
+        cache.set("a", 1)
+
+        clear_cache()
+
+        assert cache.get("a") is None
+
+    def test_invalidating_a_group_gives_it_a_new_id(self):
+        first = get_cache_group_id("properties-1")
+        assert get_cache_group_id("properties-1") == first
+
+        invalidate_cache_group_id("properties-1")
+
+        assert get_cache_group_id("properties-1") == first + 1
+        assert get_cache_group_id("properties-2") == 1

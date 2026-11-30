@@ -6,12 +6,11 @@ from django.db.models.signals import pre_save
 from django.db.models.signals import pre_delete
 from django.dispatch import receiver
 
-from lfs.caching.utils import clear_cache, delete_cache, invalidate_cache_group_id
+from lfs.caching.utils import has_slug, clear_cache, delete_cache, delete_object_cache, invalidate_cache_group_id
 from lfs.cart.models import Cart
 from lfs.catalog.models import Category
 from lfs.catalog.models import Product
 from lfs.catalog.models import StaticBlock
-from lfs.core.models import Shop
 from lfs.core.signals import cart_changed
 from lfs.core.signals import product_changed
 from lfs.core.signals import category_changed
@@ -38,6 +37,25 @@ from lfs.shipping.utils import active_shipping_methods_cache_key
 from lfs.tax.models import Tax
 
 from reviews.signals import review_added
+
+
+# Any object the shop looks up with lfs_get_object(_or_404)
+@receiver(pre_save)
+def object_slug_changed_listener(sender, instance, raw=False, **kwargs):
+    """Deletes the object kept under its old slug when its slug changes, so that the old URL is gone at once."""
+    if raw or instance.pk is None or not has_slug(sender):
+        return
+    old_slug = sender._default_manager.filter(pk=instance.pk).values_list("slug", flat=True).first()
+    if old_slug is not None and old_slug != instance.slug:
+        delete_object_cache(instance, slug=old_slug)
+
+
+@receiver(post_save)
+@receiver(post_delete)
+def object_changed_listener(sender, instance, raw=False, **kwargs):
+    """Deletes a saved or deleted object from the object cache, so that the shop shows the change at once."""
+    if not raw:
+        delete_object_cache(instance)
 
 
 # Shop
@@ -108,17 +126,15 @@ def order_item_listener(sender, instance, **kwargs):
     that.
     """
     delete_cache("%s-topseller" % settings.CACHE_MIDDLEWARE_KEY_PREFIX)
-    try:
+    # An order item keeps its name when its product is deleted.
+    if instance.product is not None:
         for category in instance.product.get_categories(with_parents=True):
             delete_cache("%s-topseller-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, category.id))
-    except:
-        pass  # fail silently
 
 
 # Page
 @receiver(post_save, sender=Page)
 def page_saved_listener(sender, instance, **kwargs):
-    delete_cache("%s-page-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, instance.slug))
     delete_cache("%s-pages" % settings.CACHE_MIDDLEWARE_KEY_PREFIX)
 
 
@@ -134,26 +150,6 @@ def product_saved_listener(sender, instance, **kwargs):
     update_category_cache(instance)
 
 
-@receiver(post_save, sender=Product)
-def product_pre_saved_listener(sender, instance, **kwargs):
-    """If product slug was changed we should have cleared slug based product cache"""
-    # check if product already exists in database
-    if instance.pk:
-        if instance.is_variant():
-            parent = instance.parent
-        else:
-            parent = instance
-
-        delete_cache("%s-product-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, parent.id))
-
-        try:
-            old_product = Product.objects.get(pk=parent.pk)
-        except Product.DoesNotExist:
-            pass
-        else:
-            delete_cache("%s-product-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, old_product.slug))
-
-
 # Shipping Method
 @receiver(post_save, sender=ShippingMethod)
 def shipping_method_saved_listener(sender, instance, **kwargs):
@@ -165,12 +161,6 @@ def shipping_method_saved_listener(sender, instance, **kwargs):
 @receiver(post_delete, sender=ShippingMethod)
 def shipping_method_deleted_listener(sender, instance, **kwargs):
     delete_cache(active_shipping_methods_cache_key())
-
-
-# Shop
-@receiver(post_save, sender=Shop)
-def shop_saved_listener(sender, instance, **kwargs):
-    delete_cache("%s-shop-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, instance.id))
 
 
 # Static blocks
@@ -234,32 +224,6 @@ def update_category_cache(instance):
     # Otherwise is lasts to long when the a category has a lot of products
     # (1000s) and the shop admin changes a category.
     clear_cache()
-    return
-    delete_cache("%s-category-breadcrumbs-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, instance.slug))
-    delete_cache("%s-category-products-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, instance.slug))
-    delete_cache("%s-category-all-products-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, instance.slug))
-    delete_cache("%s-category-categories-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, instance.slug))
-
-    for category in Category.objects.all():
-        delete_cache("%s-categories-portlet-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, category.slug))
-
-    delete_cache("%s-category-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, instance.id))
-    delete_cache("%s-category-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, instance.slug))
-
-    delete_cache("%s-category-all-children-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, instance.id))
-    delete_cache("%s-category-children-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, instance.id))
-    delete_cache("%s-category-parents-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, instance.id))
-    delete_cache("%s-category-products-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, instance.id))
-    delete_cache("%s-category-all-products-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, instance.id))
-
-    # Note: As this is called "pre-saved" newly created categories don't have
-    # the many-to-many attribute "products", hence we have to take care of it
-    # here.
-    try:
-        for product in instance.products.all():
-            update_product_cache(product)
-    except ValueError:
-        pass
 
 
 def update_product_cache(instance):
@@ -271,8 +235,7 @@ def update_product_cache(instance):
         parent = instance
 
     invalidate_cache_group_id("properties-%s" % parent.id)
-    delete_cache("%s-product-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, parent.id))
-    delete_cache("%s-product-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, parent.slug))
+    delete_object_cache(parent)
     delete_cache("%s-product-images-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, parent.id))
     delete_cache("%s-related-products-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, parent.id))
     delete_cache("%s-product-categories-%s-False" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, parent.id))
@@ -282,16 +245,8 @@ def update_product_cache(instance):
         delete_cache("%s-manufacturer-all-products-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, parent.manufacturer.pk))
         delete_cache("%s-manufacturer-products-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, parent.manufacturer.slug))
 
-    try:
-        c = cache.get("%s-shipping-delivery-time" % settings.CACHE_MIDDLEWARE_KEY_PREFIX)
-        del c["%s-product-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, parent.slug)]
-        cache.set("%s-shipping-delivery-time" % settings.CACHE_MIDDLEWARE_KEY_PREFIX, c)
-    except (KeyError, TypeError):
-        pass
-
     for variant in parent.get_variants():
-        delete_cache("%s-product-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, variant.id))
-        delete_cache("%s-product-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, parent.slug))
+        delete_object_cache(variant)
         delete_cache("%s-product-images-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, variant.id))
         delete_cache("%s-related-products-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, variant.id))
         delete_cache("%s-product-categories-%s-False" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, variant.id))
