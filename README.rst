@@ -2,6 +2,30 @@
 django-lfs
 ==========
 
+|ci| |coverage| |pypi| |python| |django| |docs| |website|
+
+.. |ci| image:: https://github.com/diefenbach/django-lfs/actions/workflows/ci.yml/badge.svg?branch=main
+   :target: https://github.com/diefenbach/django-lfs/actions/workflows/ci.yml
+   :alt: CI
+.. |coverage| image:: https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdiefenbach%2Fdjango-lfs%2Fbadges%2Fcoverage.json
+   :target: https://github.com/diefenbach/django-lfs/actions/workflows/ci.yml
+   :alt: Coverage
+.. |pypi| image:: https://img.shields.io/pypi/v/django-lfs
+   :target: https://pypi.org/project/django-lfs/
+   :alt: PyPI
+.. |python| image:: https://img.shields.io/pypi/pyversions/django-lfs
+   :target: https://pypi.org/project/django-lfs/
+   :alt: Python versions
+.. |django| image:: https://img.shields.io/pypi/frameworkversions/django/django-lfs
+   :target: https://pypi.org/project/django-lfs/
+   :alt: Django versions
+.. |docs| image:: https://img.shields.io/website?url=https%3A%2F%2Fdocs.django-lfs.com&label=docs&up_message=docs.django-lfs.com
+   :target: https://docs.django-lfs.com
+   :alt: Documentation
+.. |website| image:: https://img.shields.io/website?url=https%3A%2F%2Fdjango-lfs.com&label=website&up_message=django-lfs.com
+   :target: https://django-lfs.com
+   :alt: Website
+
 **LFS (Lightning Fast Shop) is an open source online shop built on Python and Django.**
 
 It covers the whole way from the catalog to the paid order and comes with its own
