@@ -1,6 +1,6 @@
 """Discounts against real carts: which discounts apply (active, criteria, products in the cart), how much they are
-worth (absolute, a percentage of the cart or of the discounted products' lines), how their tax is split off, and how
-discounts that sum up and those that do not are combined."""
+worth (absolute, a percentage of the cart or of the discounted products' lines), how their tax is split off, how
+discounts that sum up and those that do not are combined, and how they reach the order."""
 
 import pytest
 from django.contrib.auth.models import AnonymousUser
@@ -13,9 +13,11 @@ from lfs.cart import utils as cart_utils
 from lfs.cart.models import CartItem
 from lfs.catalog.models import Product
 from lfs.criteria.models import CartPriceCriterion
+from lfs.customer import utils as customer_utils
 from lfs.discounts.models import Discount
 from lfs.discounts.settings import DISCOUNT_TYPE_ABSOLUTE, DISCOUNT_TYPE_PERCENTAGE
 from lfs.discounts.utils import get_discounts_data, get_valid_discounts
+from lfs.order.utils import add_order
 from lfs.tax.models import Tax
 
 ABSOLUTE, PERCENTAGE = DISCOUNT_TYPE_ABSOLUTE, DISCOUNT_TYPE_PERCENTAGE
@@ -152,3 +154,30 @@ class TestCombiningDiscounts:
 
         assert (data["max_value"], [d["name"] for d in data["max_discounts"]]) == (12.0, ["Large"])
         assert data["summed_up_value"] == 0.0
+
+
+class TestDiscountsInTheOrder:
+    def test_a_percentage_discount_without_own_tax_takes_its_share_of_the_carts_tax(self, request_):
+        cart = cart_utils.create_cart(request_)
+        taxed = Product.objects.create(
+            name="Taxed", slug="taxed", price=119.0, tax=Tax.objects.create(rate=19), active=True
+        )
+        CartItem.objects.create(cart=cart, product=taxed, amount=1)
+        discount(value=10.0, type=PERCENTAGE)
+
+        summer = valid(request_)["Summer"]
+
+        assert (summer["price_gross"], summer["tax"], summer["price_net"]) == pytest.approx((11.9, 1.9, 10.0))
+
+    def test_the_order_lists_each_discount_as_a_negative_item(self, request_):
+        add_to_cart(request_, 100.0)
+        discount(value=11.9, tax=Tax.objects.create(rate=19))
+        customer = customer_utils.get_or_create_customer(request_)
+        customer.selected_invoice_address.email = "jane@example.com"
+        customer.selected_invoice_address.save()
+
+        order = add_order(request_)
+
+        item = order.items.get(product_name="Summer")
+        assert (item.price_gross, item.price_net, item.tax) == pytest.approx((-11.9, -10.0, -1.9))
+        assert order.price == pytest.approx(100.0 - 11.9)
