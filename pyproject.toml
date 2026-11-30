@@ -72,6 +72,10 @@ e2e = [
 # The code is written to 120 columns; without this, ruff format wraps it at 88.
 line-length = 120
 
+[tool.ruff.lint]
+# Ruff's former default rules: errors and likely bugs, no style checks. More groups are added one at a time.
+select = ["E4", "E7", "E9", "F"]
+
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "tests.settings"
 pythonpath = ["."]
