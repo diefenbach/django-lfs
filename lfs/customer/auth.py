@@ -16,8 +16,6 @@ class EmailBackend(ModelBackend):
         self, request: HttpRequest | None, username: str | None = None, password: str | None = None, **kwargs: object
     ) -> User | None:
         """Returns the active user with the e-mail ``username`` (any case) and the password, or None."""
-        if not username or password is None:
-            return None
         for user in User.objects.filter(email__iexact=username).order_by("pk"):
             if user.check_password(password) and self.user_can_authenticate(user):
                 return user

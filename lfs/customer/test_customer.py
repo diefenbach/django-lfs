@@ -417,6 +417,14 @@ class TestEmailBackend:
 
         assert authenticate(username="joe@example.com", password="secret") is None
 
+    def test_a_user_with_only_a_name_and_no_email_still_logs_in_with_the_name(self, client):
+        # As recommended in the installation docs and set in tests/settings.py: EmailBackend, then ModelBackend.
+        user = User.objects.create_user(username="doe", email="", password="secret")
+
+        client.post(reverse("lfs_login"), {"action": "login", "username": "doe", "password": "secret"})
+
+        assert logged_in_user(client) == user
+
     def test_a_customer_logs_in_on_the_login_page_with_another_case(self, client):
         user = User.objects.create_user(username="Joe@Example.com", email="Joe@Example.com", password="secret")
 
