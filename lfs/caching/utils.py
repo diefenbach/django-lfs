@@ -1,40 +1,14 @@
-# django imports
+"""The shop's object cache (lfs_get_object, lfs_get_object_or_404) and helpers to delete cache entries."""
+
 import hashlib
 
 from django.core.exceptions import FieldDoesNotExist
 from django.db import models
-from django.db.models.query import QuerySet
 from django.conf import settings
 from django.core.cache import cache
 from django.http import Http404
 from django.shortcuts import _get_queryset
 from django.utils.encoding import force_str
-
-
-def key_from_instance(instance):
-    opts = instance._meta
-    return "%s.%s:%s" % (opts.app_label, opts.module_name, instance.pk)
-
-
-class SimpleCacheQuerySet(QuerySet):
-    def filter(self, *args, **kwargs):
-        pk = None
-        for val in ("pk", "pk__exact", "id", "id__exact"):
-            if val in kwargs:
-                pk = kwargs[val]
-                break
-        if pk is not None:
-            opts = self.model._meta
-            key = "%s.%s.%s:%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, opts.app_label, opts.module_name, pk)
-            obj = cache.get(key)
-            if obj is not None:
-                self._result_cache = [obj]
-        return super(SimpleCacheQuerySet, self).filter(*args, **kwargs)
-
-
-class SimpleCacheManager(models.Manager):
-    def get_query_set(self):
-        return SimpleCacheQuerySet(self.model)
 
 
 def object_cache_key(model: type[models.Model], **lookup: object) -> str:
@@ -100,32 +74,13 @@ def lfs_get_object_or_404(klass, **kwargs):
     return object
 
 
-def clear_cache():
+def clear_cache() -> None:
     """Clears the complete cache."""
-    # memcached
-    try:
-        cache._cache.flush_all()
-    except AttributeError:
-        pass
-    else:
-        return
-
-    try:
-        cache._cache.clear()
-    except AttributeError:
-        pass
-    try:
-        cache._expire_info.clear()
-    except AttributeError:
-        pass
-
-    try:
-        cache.clear()
-    except AttributeError:
-        pass
+    cache.clear()
 
 
-def delete_cache(cache_key):
+def delete_cache(cache_key: str) -> None:
+    """Deletes ``cache_key`` and its md5 hash, as some entries are kept under the hash of their key."""
     cache.delete(cache_key)
     cache.delete(hashlib.md5(cache_key.encode("utf-8")).hexdigest())
 
