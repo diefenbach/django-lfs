@@ -154,7 +154,9 @@ class TestFilters:
 class TestPayLink:
     @pytest.fixture
     def order(self, request_):
-        payment_method = PaymentMethod.objects.create(name="Test", module="lfs.core.test_lfs_tags.PayLinkProcessor")
+        payment_method = PaymentMethod.objects.create(
+            name="Test", module="lfs.core.tests.test_lfs_tags.PayLinkProcessor"
+        )
         address = Address.objects.create(country=Country.objects.get(code="de"))
         return Order.objects.create(
             payment_method=payment_method, invoice_address=address, shipping_address=address, state=SUBMITTED
