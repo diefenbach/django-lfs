@@ -86,3 +86,20 @@ def test_the_shop_image_gets_only_the_sizes_of_its_own_field():
 
     assert all(os.path.exists(path) for path in thumbnails(shop.image, own_sizes).values())
     assert not any(os.path.exists(path) for path in thumbnails(shop.image, other_sizes).values())
+
+
+def test_an_image_missing_on_disk_is_reported_and_the_others_are_still_regenerated():
+    category = Category.objects.create(name="Shirts", slug="shirts")
+    category.image.save("shirts.jpg", jpeg())
+    for path in [category.image.path, *thumbnails(category.image, THUMBNAIL_SIZES).values()]:
+        os.remove(path)
+    image = Image(title="Photo")
+    image.image.save("photo.jpg", jpeg())
+    files = thumbnails(image.image, THUMBNAIL_SIZES).values()
+    for path in files:
+        os.remove(path)
+
+    _, err = regenerate()
+
+    assert "shirts.jpg" in err
+    assert all(os.path.exists(path) for path in files)

@@ -9,7 +9,10 @@ class Command(BaseCommand):
     help = "Regenerate thumbnails for Shop, Category and Image models if they are missing."
 
     def handle(self, *args: str, **options: object) -> None:
-        """Walks all shops, categories and product images and writes each missing thumbnail to the field's storage."""
+        """Walks all shops, categories and product images and writes each missing thumbnail to the field's storage.
+
+        An image whose original file is missing is reported on stderr and skipped, so the others are still done.
+        """
         from lfs.catalog.models import Category, Image
         from lfs.core.fields import thumbs
         from lfs.core.models import Shop
@@ -19,6 +22,9 @@ class Command(BaseCommand):
             for obj in model.objects.all():
                 img_file = obj.image
                 if not img_file.name:
+                    continue
+                if not img_file.storage.exists(img_file.name):
+                    self.stderr.write("Missing %s, skipped" % img_file.name)
                     continue
 
                 self.stdout.write("Converting %s" % img_file.name)
