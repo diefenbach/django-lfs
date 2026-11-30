@@ -86,12 +86,8 @@ def _manufacturer_products(request, slug, start=1, template_name="lfs/manufactur
         if "price-filter" in request.session:
             del request.session["price-filter"]
 
-    try:
-        default_sorting = settings.LFS_PRODUCTS_SORTING
-    except AttributeError:
-        default_sorting = "price"
-
-    sorting = request.session.get("sorting", "name")
+    default_sorting = getattr(settings, "LFS_PRODUCTS_SORTING", "effective_price")
+    sorting = request.session.get("sorting", default_sorting)
     product_filter = request.session.get("product-filter", {})
     product_filter = product_filter.items()
 
