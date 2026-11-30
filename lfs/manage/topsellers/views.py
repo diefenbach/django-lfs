@@ -5,7 +5,6 @@ from django.core.paginator import EmptyPage, Paginator
 from django.db.models import Q
 from django.http import HttpResponse
 from django.shortcuts import redirect
-from django.utils.translation import gettext_lazy as _
 from django.views.generic.base import RedirectView, TemplateView, View
 
 from lfs.caching.utils import lfs_get_object_or_404

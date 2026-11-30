@@ -389,7 +389,6 @@ class VariantDataForm(forms.ModelForm):
                     field.widget.attrs["class"] = field.widget.attrs.get("class", "") + " form-select"
                 elif widget_class in ["CheckboxInput"]:
                     field.widget.attrs["class"] = field.widget.attrs.get("class", "") + " form-check-input"
-        choices = [(ord, d["name"]) for (ord, d) in enumerate(PRODUCT_TEMPLATES)]
 
     def clean(self):
         if self.instance:

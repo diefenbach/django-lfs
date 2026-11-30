@@ -139,7 +139,7 @@ class DeliveryTimeCreateView(PermissionRequiredMixin, CreateView):
         return context
 
     def form_valid(self, form):
-        response = super().form_valid(form)
+        super().form_valid(form)
         messages.success(self.request, _("Delivery time has been added."))
         # Always redirect to the created delivery time to avoid blank HTMX renders
         return HttpResponseRedirect(self.get_success_url())

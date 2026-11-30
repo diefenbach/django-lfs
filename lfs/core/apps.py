@@ -6,4 +6,3 @@ class LfsCoreAppConfig(AppConfig):
 
     def ready(self):
         from . import listeners  # NOQA
-        from . import views

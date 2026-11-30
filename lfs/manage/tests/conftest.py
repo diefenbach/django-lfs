@@ -586,13 +586,6 @@ def inactive_page(db):
     )
 
 
-@pytest.fixture
-def page_with_file(db, tmp_path):
-    """Page with attached file for testing."""
-
-    # Create a temporary file
-
-
 # Portlet-related fixtures
 
 
