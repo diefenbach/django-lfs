@@ -34,6 +34,7 @@ from lfs.marketing.models import Topseller
 from lfs.order.models import OrderItem
 from lfs.page.models import Page
 from lfs.shipping.models import ShippingMethod
+from lfs.shipping.utils import active_shipping_methods_cache_key
 from lfs.tax.models import Tax
 
 from reviews.signals import review_added
@@ -158,12 +159,12 @@ def product_pre_saved_listener(sender, instance, **kwargs):
 def shipping_method_saved_listener(sender, instance, **kwargs):
     delete_cache("%s-shipping-delivery-time" % settings.CACHE_MIDDLEWARE_KEY_PREFIX)
     delete_cache("%s-shipping-delivery-time-cart" % settings.CACHE_MIDDLEWARE_KEY_PREFIX)
-    delete_cache("all_active_shipping_methods")
+    delete_cache(active_shipping_methods_cache_key())
 
 
 @receiver(post_delete, sender=ShippingMethod)
 def shipping_method_deleted_listener(sender, instance, **kwargs):
-    delete_cache("all_active_shipping_methods")
+    delete_cache(active_shipping_methods_cache_key())
 
 
 # Shop

@@ -29,6 +29,8 @@ Security
 * Addresses in a country the shop does not invoice or ship to are refused, also from a forged form.
 
 Shop
+* A shipping method added, deactivated or deleted in the management shows in the shop at once; the cache of
+  active shipping methods was cleared under the wrong key.
 * Sending the last checkout step again after the order (double click, back button) leads to the thank-you
   page instead of an error, without a second order or payment.
 * Changing the e-mail in the account keeps the whole address as login and refuses one in use, instead of failing;
