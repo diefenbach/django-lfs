@@ -59,26 +59,28 @@ def get_topseller(limit=5):
 
 
 def get_topseller_for_category(category, limit=5):
-    """Returns products with the most sales withing given category. Limited by
-    given limit.
+    """Returns the active products with the most sales within ``category`` and its subcategories, each once, with
+    the explicit topsellers of these categories placed at their positions. Limited by ``limit``.
+
+    The cache holds the list with the limit it was computed for; a call with a larger limit computes it again. The
+    cache listeners delete it when orders or topsellers change.
     """
-    # TODO: Check Django 1.1's aggregation
-
     cache_key = "%s-topseller-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, category.id)
-    topseller = cache.get(cache_key)
-    if topseller is not None:
-        return topseller
+    cached = cache.get(cache_key)
+    # An entry of an older version is a plain list: compute it again.
+    if isinstance(cached, dict) and cached["limit"] >= limit:
+        return cached["products"][:limit]
 
-    # 1. Get all sub catgegories of passed category
-    categories = [category]
-    categories.extend(category.get_all_children())
-    category_ids = [c.id for c in categories]
+    category_ids = [category.id] + [c.id for c in category.get_all_children()]
 
-    # Get all the most saled products for this categories
-    pss = ProductSales.objects.filter(product__categories__in=category_ids).order_by("-sales")[:limit]
+    pss = (
+        ProductSales.objects.filter(product__categories__in=category_ids, product__active=True)
+        .distinct()
+        .order_by("-sales")[:limit]
+    )
 
     objects = [ps.product for ps in pss]
-    for explicit_ts in Topseller.objects.filter(product__categories__in=category_ids):
+    for explicit_ts in Topseller.objects.filter(product__categories__in=category_ids).distinct():
         if explicit_ts.product.is_active():
             # Remove explicit_ts if it's already in the object list
             if explicit_ts.product in objects:
@@ -90,5 +92,6 @@ def get_topseller_for_category(category, limit=5):
                 position = 0
             objects.insert(position, explicit_ts.product)
 
-    cache.set(cache_key, objects)
-    return objects[:limit]
+    objects = objects[:limit]
+    cache.set(cache_key, {"limit": limit, "products": objects})
+    return objects
