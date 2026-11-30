@@ -22,7 +22,8 @@ class ProductSitemap(Sitemap):
         return Product.objects.filter(active=True).exclude(sub_type=2)
 
     def lastmod(self, obj):
-        return obj.creation_date
+        """The product's last change, so that search engines fetch it again after an edit."""
+        return obj.modification_date
 
 
 class CategorySitemap(Sitemap):
