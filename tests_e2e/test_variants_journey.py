@@ -27,7 +27,8 @@ from lfs.tax.models import Tax
 
 
 def shirt_with_sizes(tax: Tax, display_type: int) -> Product:
-    """A shirt for 20.00 with the variants "Shirt M" (the shirt's price) and "Shirt L" (25.00)."""
+    """A shirt for 20.00 with the variants "Shirt M" (the shirt's price) and "Shirt L" (25.00); "Shirt L" comes first
+    by position, so the product page starts with it."""
     shirt = Product.objects.create(
         name="Shirt",
         slug="shirt",
@@ -39,7 +40,7 @@ def shirt_with_sizes(tax: Tax, display_type: int) -> Product:
     )
     size = Property.objects.create(name="Size", title="Size", type=PROPERTY_SELECT_FIELD, position=10)
     ProductsPropertiesRelation.objects.create(product=shirt, property=size, position=1)
-    for name, option, price in (("Shirt M", "M", None), ("Shirt L", "L", 25)):
+    for name, option, price, position in (("Shirt M", "M", None, 2), ("Shirt L", "L", 25, 1)):
         variant = Product.objects.create(
             name=name,
             slug=name.lower().replace(" ", "-"),
@@ -49,6 +50,7 @@ def shirt_with_sizes(tax: Tax, display_type: int) -> Product:
             active_name=True,
             price=price or 0,
             active_price=price is not None,
+            variant_position=position,
         )
         ProductPropertyValue.objects.create(
             product=variant,

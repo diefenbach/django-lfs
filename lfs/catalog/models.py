@@ -1731,8 +1731,9 @@ class Product(models.Model):
         Returns the default variant, which is supposed to be displayed within
         the product view.
 
-        This is either a selected variant or the first added variant. If the
-        product has no variants it is None.
+        This is either the selected variant or the first active variant by its position (``variant_position``), then
+        its name, then its id. Variants often have no name of their own, so ordering by name alone (the model's
+        default) left the choice to the database. If the product has no active variants it is None.
         """
         cache_key = "%s-default-variant-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, self.id)
         default_variant = cache.get(cache_key)
@@ -1744,7 +1745,7 @@ class Product(models.Model):
             default_variant = self.default_variant
         elif self.is_product_with_variants():
             try:
-                default_variant = self.variants.filter(active=True)[0]
+                default_variant = self.variants.filter(active=True).order_by("variant_position", "name", "id")[0]
             except IndexError:
                 return None
 
