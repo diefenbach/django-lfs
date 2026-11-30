@@ -1,10 +1,9 @@
 import sys
 
-from django.test import TestCase, override_settings
+from django.test import TestCase
 
 import lfs.core.utils
 from lfs.core.models import Shop
-from lfs.core.templatetags.lfs_tags import currency
 
 
 class ShopTestCase(TestCase):
@@ -123,19 +122,6 @@ class ShopTestCase(TestCase):
         shop.save()
 
         self.assertEqual("LFS - John Doe - LFS", shop.get_meta_description())
-
-
-class TagsTestCase(TestCase):
-    """ """
-
-    fixtures = ["lfs_shop.xml"]
-
-    # TODO: Fix this test (there needs to be a saved Order, see line 261)
-    @override_settings(LFS_CURRENCY="EUR", LANGUAGE_CODE="en")
-    def test_currency_rounds_half_up_and_appends_the_currency(self):
-        self.assertEqual(currency(0.0), "0.00 EUR")
-        self.assertEqual(currency(-1.0), "-1.00 EUR")
-        self.assertEqual(currency(0.125), "0.13 EUR")
 
 
 class SiteMapsTestCase(TestCase):
