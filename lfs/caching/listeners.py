@@ -96,8 +96,6 @@ def manufacturer_changed_listener(sender, **kwargs):
     delete_cache("%s-manufacturer-products-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, sender.slug))
     # list of all manufacturer products
     delete_cache("%s-manufacturer-all-products-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, sender.pk))
-    # if manufacturer assignment was changed then product navigation might be different too
-    invalidate_cache_group_id("product_navigation")
 
 
 # OrderItem
@@ -271,8 +269,6 @@ def update_product_cache(instance):
     else:
         parent = instance
 
-    # if product was changed then we have to clear all product_navigation caches
-    invalidate_cache_group_id("product_navigation")
     invalidate_cache_group_id("properties-%s" % parent.id)
     delete_cache("%s-product-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, parent.id))
     delete_cache("%s-product-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, parent.slug))

@@ -1,6 +1,21 @@
 HISTORY
 =======
 
+Unreleased
+==========
+
+Removed
+* Template tags and filters of ``lfs_tags`` that neither lfs-theme nor the add-ons use: ``product_navigation``,
+  ``cheapest_variant``, ``top_level_categories``, ``top_level_category``, ``cart_information``,
+  ``current_category``, ``come_from_page``, ``category_product_prices``, ``category_product_prices_net``,
+  ``sub_type_name``, ``option_name``, ``option_name_for_property_value``, ``get_price_net``,
+  ``get_standard_price_net``, ``get_standard_price_gross``, ``get_for_sale_price_net``, ``get_for_sale_price_gross``,
+  ``get_base_price``, ``get_base_price_net``, ``get_base_packing_price``, ``get_base_packing_price_net`` and
+  ``get_base_packing_price_gross``. A theme that still uses one of them can copy it into its own template tags.
+* ``lfs.core.utils.get_redirect_for``, ``get_start_day`` and ``get_end_day``, ``lfs.core.views.server_error``, and the
+  deprecated ``lfs.criteria.utils.is_valid``, ``get_criteria`` and ``save_criteria``.
+* The management command ``hig_cleanup_addresses``, which belonged to a single shop.
+
 1.1.0 (2026-11-28)
 ==================
 

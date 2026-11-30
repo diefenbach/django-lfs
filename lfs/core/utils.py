@@ -1,4 +1,3 @@
-import datetime
 import json
 import sys
 import time
@@ -181,16 +180,6 @@ def get_current_categories(request, object):
     return current_categories
 
 
-def get_redirect_for(path):
-    """Returns redirect path for the passed path."""
-    try:
-        redirect = Redirect.objects.get(old_path=path)
-    except Redirect.DoesNotExist:
-        return ""
-    else:
-        return redirect.new_path
-
-
 def set_redirect_for(old_path, new_path):
     """Sets redirect path for the passed path."""
     try:
@@ -219,32 +208,6 @@ def set_category_levels():
     for category in Category.objects.all():
         category.level = len(category.get_parents()) + 1
         category.save()
-
-
-def get_start_day(date):
-    """Takes a string such as ``2009-07-23`` and returns datetime object of
-    this day.
-    """
-    try:
-        year, month, day = date.split("-")
-        start = datetime.datetime(int(year), int(month), int(day))
-    except ValueError:
-        return None
-    return start
-
-
-def get_end_day(date):
-    """Takes a string such as ``2009-07-23`` and returns a datetime object with
-    last valid second of this day: 23:59:59.
-    """
-    try:
-        year, month, day = date.split("-")
-    except ValueError:
-        return None
-    end = datetime.datetime(int(year), int(month), int(day))
-    end = end + datetime.timedelta(1) - datetime.timedelta(microseconds=1)
-
-    return end
 
 
 def getLOL(objects, objects_per_row=3):
