@@ -26,21 +26,6 @@ def get_product_delivery_time(request, product, for_cart=False):
     shipping method is valid for the given product this one is taken, if not
     the default one - the default one is the first valid shipping method.
     """
-    # TODO: Need a reasonable chaching here
-    if for_cart:
-        cache_key = "%s-shipping-delivery-time-cart-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, request.user.id)
-    else:
-        cache_key = "%s-shipping-delivery-time" % settings.CACHE_MIDDLEWARE_KEY_PREFIX
-
-    shippings = None  # cache.get(cache_key)
-    if shippings is None:
-        shippings = {}
-
-    product_key = "product-%s" % product.id
-    shipping = shippings.get(product_key)
-    if shipping is not None:
-        return shipping
-
     # if the product is a product with variants we switch to the default
     # variant to calculate the delivery time. Please note that in this case
     # the default variant is also displayed.
@@ -98,11 +83,7 @@ def get_product_delivery_time(request, product, for_cart=False):
         delivery_time += order_time_left
         delivery_time = delivery_time.as_reasonable_unit()
 
-    delivery_time = delivery_time.round()
-    shippings[product_key] = delivery_time
-    cache.set(cache_key, shippings)
-
-    return delivery_time
+    return delivery_time.round()
 
 
 def update_to_valid_shipping_method(request, customer, save=False):
