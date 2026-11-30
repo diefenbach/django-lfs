@@ -32,6 +32,10 @@ Removed
   deprecated ``lfs.criteria.utils.is_valid``, ``get_criteria`` and ``save_criteria``.
 * The management command ``hig_cleanup_addresses``, which belonged to a single shop.
 * ``lfs.customer.utils.create_unique_username``, which nothing called.
+* From ``lfs.utils``, which nothing used or which no longer worked: the profiling and AJAX middlewares (Python 2),
+  the ``sql`` template tags, the test views, ``SelectImage`` (a plain ``Select``), the generators
+  ``generate_shipping``/``generate_categories``, ``scale_to_min_size``/``scale_to_width``/``scale_to_height``, and
+  the management command ``lfs_get_customers_without_address`` (a debugging leftover that changed customer 1).
 * ``lfs.payment.utils.get_pay_link``, deprecated since 0.8; use ``Order.get_pay_link``.
 * ``lfs.caching.utils.SimpleCacheQuerySet``, ``SimpleCacheManager`` and ``key_from_instance``, which did not work
   with current Django. ``lfs_get_object`` and ``lfs_get_object_or_404`` take keyword arguments only.

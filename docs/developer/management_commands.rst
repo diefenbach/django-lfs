@@ -20,7 +20,9 @@ lfs_regenerate_thumbs
     :ref:`LFS_THUMBNAIL_SIZES <settings_miscellaneous>` has been changed.
 
 lfs_generate_products
-    Creates 20 products with generated data, for development and tests. Do not run it in a shop in production.
+    Deletes all products, categories, images and properties and creates sample data for development and tests:
+    seven clothing categories and 19 products with images in each of four of them. Do not run it in a shop in
+    production.
 
 Cleanup
 =======

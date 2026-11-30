@@ -4,7 +4,6 @@ from django.utils.translation import gettext_lazy as _
 from lfs.catalog.models import Category, StaticBlock
 from lfs.catalog.settings import CATEGORY_TEMPLATES
 from lfs.core.widgets.image import LFSImageInput
-from lfs.utils.widgets import SelectImage
 
 
 class CategoryAddForm(forms.ModelForm):
@@ -48,7 +47,7 @@ class CategoryViewForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         choices = [(ord, d["name"]) for (ord, d) in enumerate(CATEGORY_TEMPLATES)]
-        self.fields["template"].widget = SelectImage(choices=choices)
+        self.fields["template"].widget = forms.Select(choices=choices)
 
     class Meta:
         model = Category
