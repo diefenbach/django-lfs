@@ -136,8 +136,9 @@ class TestCategories:
 
     def test_the_tree_expands_the_current_categories_only(self, tree):
         clothes, shirts, polos, shoes = tree
+        Category.objects.create(name="Boots", slug="boots", parent=shoes, level=2)
 
-        result = utils.CategoryTree(currents=[shirts, clothes], start_level=1, expand_level=1).get_category_tree()
+        result = utils.CategoryTree(currents=[shirts, clothes], start_level=1, expand_level=0).get_category_tree()
 
         assert [(e["category"], e["is_current"]) for e in result] == [(clothes, True), (shoes, False)]
         assert [(e["category"], e["level"]) for e in result[0]["children"]] == [(shirts, 1)]
