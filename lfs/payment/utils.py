@@ -7,10 +7,6 @@ from lfs.customer import utils as customer_utils
 from lfs.payment.models import PaymentMethod
 from lfs.payment.settings import PM_ORDER_IMMEDIATELY
 
-import logging
-
-logger = logging.getLogger(__name__)
-
 
 def update_to_valid_payment_method(request, customer, save=False):
     """
@@ -85,13 +81,21 @@ def get_payment_costs(request, payment_method):
 
 def process_payment(request):
     """
-    Processes the payment depending on the selected payment method. Returns a
-    dictionary with the success state, the next url and a optional error
-    message.
+    Processes the payment of the cart with the selected payment method and returns the response for the
+    customer: the payment module's (e.g. a redirect to the provider) or a redirect to the thank-you page.
+
+    A payment module that creates the order immediately gets the order, otherwise the cart. Without a cart
+    (the form sent again after the order) nothing is ordered or paid.
     """
     from lfs.core.utils import import_symbol
     from lfs.order.utils import add_order
     from lfs.cart.utils import get_cart
+
+    # Without a cart the order has been placed already, e.g. the form was sent twice: no second order, no
+    # payment for nothing; the customer gets the thank-you page of the first one.
+    cart = get_cart(request)
+    if cart is None:
+        return redirect(reverse("lfs_thank_you"))
 
     payment_method = get_selected_payment_method(request)
 
@@ -102,8 +106,6 @@ def process_payment(request):
         create_order_time = payment_instance.get_create_order_time()
         if create_order_time == PM_ORDER_IMMEDIATELY:
             order = add_order(request)
-            if order is None:
-                return {"accepted": True, "next_url": reverse("lfs_shop_view")}
             payment_instance.order = order
             result = payment_instance.process()
             if result.get("order_state"):
@@ -112,35 +114,9 @@ def process_payment(request):
             order_submitted.send(sender=order, request=request)
             return result
         else:
-            cart = get_cart(request)
             payment_instance.cart = cart
             return payment_instance.process()
     else:
         order = add_order(request)
         order_submitted.send(sender=order, request=request)
         return redirect(reverse("lfs_thank_you"))
-
-
-# DEPRECATED 0.8
-def get_pay_link(request, payment_method, order):
-    """
-    Creates a pay link for the passed payment_method and order.
-
-    This can be used to display the link within the order mail and/or the
-    thank you page after a customer has payed.
-    """
-    from lfs.core.utils import import_symbol
-
-    logger.info(
-        "Decprecated: lfs.payment.utils.get_pay_link: this function is deprecated. Please use Order.get_pay_link instead."
-    )
-
-    if payment_method.module:
-        payment_class = import_symbol(payment_method.module)
-        payment_instance = payment_class(request=request, order=order)
-        try:
-            return payment_instance.get_pay_link()
-        except AttributeError:
-            return ""
-    else:
-        return ""

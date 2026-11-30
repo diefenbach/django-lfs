@@ -21,6 +21,7 @@ Removed
   deprecated ``lfs.criteria.utils.is_valid``, ``get_criteria`` and ``save_criteria``.
 * The management command ``hig_cleanup_addresses``, which belonged to a single shop.
 * ``lfs.customer.utils.create_unique_username``, which nothing called.
+* ``lfs.payment.utils.get_pay_link``, deprecated since 0.8; use ``Order.get_pay_link``.
 
 Security
 * After login and registration, ``next`` URLs that browsers open as another site (``https:evil.example``) are
@@ -30,6 +31,8 @@ Security
 Shop
 * A shipping method added, deactivated or deleted in the management shows in the shop at once; the cache of
   active shipping methods was cleared under the wrong key.
+* Sending the last checkout step again after the order (double click, back button) leads to the thank-you
+  page instead of an error, without a second order or payment.
 * Changing the e-mail in the account keeps the whole address as login and refuses one in use, instead of failing;
   registration and the account compare addresses in use without regard to case.
 * Customers log in with their e-mail address in any case. Of several users with the same address (older shops
