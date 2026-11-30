@@ -45,11 +45,11 @@ def test_manager_creates_first_static_block(manager_page: Page, shop) -> None:
     dialog.get_by_label("Name").fill("Shipping info")
     dialog.get_by_role("button", name="Add Static Block").click()
 
-    static_block = StaticBlock.objects.get(name="Shipping info")
-    expect(manager_page).to_have_url(
-        re.compile(rf"/manage/static-block/{static_block.id}/data$")
-    )
+    # Wait for the browser to arrive before looking into the database: the click returns before the server has saved.
+    expect(manager_page).to_have_url(re.compile(r"/manage/static-block/\d+/data$"))
     expect(manager_page.get_by_role("dialog")).to_be_hidden()
+    static_block = StaticBlock.objects.get(name="Shipping info")
+    assert manager_page.url.endswith(f"/manage/static-block/{static_block.id}/data")
 
 
 def test_manager_adds_another_static_block(
