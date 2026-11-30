@@ -67,6 +67,10 @@ e2e = [
     "pytest-playwright>=0.10,<0.11",
 ]
 
+[tool.ruff]
+# The code is written to 120 columns; without this, ruff format wraps it at 88.
+line-length = 120
+
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "tests.settings"
 pythonpath = ["."]
