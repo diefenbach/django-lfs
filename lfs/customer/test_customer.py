@@ -183,6 +183,29 @@ class TestAccountPages:
         assert client.get(reverse("lfs_my_order", args=[own.id])).context["current_order"] == own
         assert client.get(reverse("lfs_my_order", args=[foreign.id])).status_code == 404
 
+    def test_changing_the_email_changes_the_login_too(self, client, jane):
+        email = "a-very-long-address-longer-than-thirty-characters@example.com"
+
+        client.post(reverse("lfs_my_email"), {"email": email, "action": "email"})
+
+        jane.user.refresh_from_db()
+        assert (jane.user.email, jane.user.username) == (email, email)
+        assert authenticate(username=email, password="secret") == jane.user
+
+    def test_the_email_of_another_customer_is_refused(self, client, jane):
+        User.objects.create_user(username="joe@example.com", email="joe@example.com", password="x")
+
+        response = client.post(reverse("lfs_my_email"), {"email": "joe@example.com", "action": "email"})
+
+        jane.user.refresh_from_db()
+        assert "email" in response.context["email_form"].errors
+        assert jane.user.email == "jane@example.com"
+
+    def test_saving_the_own_email_again_is_fine(self, client, jane):
+        response = client.post(reverse("lfs_my_email"), {"email": "jane@example.com", "action": "email"})
+
+        assert response["Location"] == reverse("lfs_my_email")
+
     def test_changing_the_password(self, client, jane):
         response = client.post(
             reverse("lfs_my_password"),

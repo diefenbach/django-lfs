@@ -94,9 +94,23 @@ class CreditCardForm(forms.ModelForm):
 
 
 class EmailForm(forms.Form):
-    """Form to edit email address"""
+    """Form to edit the e-mail address of ``user``, which is also the login; one in use by another user is refused."""
 
     email = forms.EmailField(label=_("E-mail"), max_length=75)
+
+    def __init__(self, *args, user: User | None = None, **kwargs) -> None:
+        super().__init__(*args, **kwargs)
+        self.user = user
+
+    def clean_email(self) -> str:
+        """Refuses an address that another user has as e-mail or login, as both would log in with it."""
+        email = self.cleaned_data["email"]
+        others = User.objects.filter(Q(email=email) | Q(username=email))
+        if self.user is not None:
+            others = others.exclude(pk=self.user.pk)
+        if others.exists():
+            raise forms.ValidationError(_("That email address is already in use."))
+        return email
 
 
 class CustomerAuthenticationForm(AuthenticationForm):

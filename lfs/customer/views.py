@@ -254,14 +254,15 @@ def addresses(request, template_name="lfs/customer/addresses.html"):
 def email(request, template_name="lfs/customer/email.html"):
     """Saves the email address from the data form."""
     if request.method == "POST":
-        email_form = EmailForm(initial={"email": request.user.email}, data=request.POST)
+        email_form = EmailForm(initial={"email": request.user.email}, data=request.POST, user=request.user)
         if email_form.is_valid():
-            request.user.username = email_form.cleaned_data.get("email")[:30]
-            request.user.email = email_form.cleaned_data.get("email")
+            # The e-mail is the login, as at the registration.
+            request.user.username = email_form.cleaned_data["email"]
+            request.user.email = email_form.cleaned_data["email"]
             request.user.save()
             return lfs.core.utils.set_message_cookie(reverse("lfs_my_email"), msg=_("Your e-mail has been changed."))
     else:
-        email_form = EmailForm(initial={"email": request.user.email})
+        email_form = EmailForm(initial={"email": request.user.email}, user=request.user)
 
     return render(request, template_name, {"email_form": email_form, "current": "email"})
 
