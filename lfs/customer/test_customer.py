@@ -311,6 +311,13 @@ class TestCustomerOfARequest:
         assert customer_utils.get_customer(request_for(user=jane.user)) == jane
         assert customer_utils.get_customer(request_for()) is None
 
+    def test_a_user_without_customer_gets_one_of_the_account(self):
+        user = User.objects.create_user(username="joe", password="x")
+
+        customer = customer_utils.get_or_create_customer(request_for(user=user))
+
+        assert Customer.objects.get(user=user) == customer
+
     def test_of_several_customers_of_one_session_one_is_kept(self):
         request = request_for()
         Customer.objects.create(session=request.session.session_key)
