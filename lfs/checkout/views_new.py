@@ -9,6 +9,7 @@ from lfs.addresses.utils import AddressManagement
 from lfs.checkout.settings import CHECKOUT_TYPE_AUTH, ONE_PAGE_CHECKOUT_FORM
 from lfs.checkout.views import cart_inline, payment_inline, shipping_inline, terms_confirmed, voucher_inline
 from lfs.voucher.models import Voucher
+from lfs.voucher.settings import MESSAGES
 from lfs.voucher.utils import set_current_voucher_number
 
 
@@ -146,7 +147,8 @@ def check_and_pay(request, template_name="lfs/checkout/new_check_and_pay.html"):
 
 
 def set_voucher(request):
-    """ """
+    """Applies the voucher with the posted number to the cart, if it is effective, and returns the updated cart and
+    voucher snippets with a message in the shop's language as JSON."""
     voucher_number = request.POST.get("voucher")
     cart = lfs.cart.utils.get_cart(request)
 
@@ -154,13 +156,12 @@ def set_voucher(request):
         voucher = Voucher.objects.get(number=voucher_number)
     except Voucher.DoesNotExist:
         is_valid_voucher = False
-        message = "Dieser Gutschein ist nicht gültig."
+        message = MESSAGES[6]
     else:
         is_valid_voucher, message = voucher.is_effective(request, cart)
 
     if is_valid_voucher:
         set_current_voucher_number(request, voucher_number)
-        message = "Ihr Gutschein wurde erfolgreich eingelöst."
 
     return JsonResponse(
         {

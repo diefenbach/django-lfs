@@ -269,6 +269,24 @@ class TestVouchers:
         assert "voucher" not in customer_client.session
         assert Order.objects.get().price == 101.0
 
+    @pytest.mark.parametrize(
+        "language, unknown, valid",
+        [
+            ("en", "The voucher doesn't exist.", "The voucher is valid."),
+            ("de", "Dieser Gutschein existiert nicht", "Der Gutschein ist gültig."),
+        ],
+    )
+    def test_the_voucher_messages_are_in_the_shops_language(
+        self, customer_client, voucher, settings, language, unknown, valid
+    ):
+        """They used to be German in every shop."""
+        settings.LANGUAGE_CODE = language
+
+        refused = customer_client.post(reverse("lfs_set_voucher"), {"voucher": "NONE"})
+        accepted = customer_client.post(reverse("lfs_set_voucher"), {"voucher": "TEN"})
+
+        assert (json_of(refused)["message"], json_of(accepted)["message"]) == (unknown, valid)
+
     def test_a_removed_voucher_no_longer_counts(self, customer_client, voucher):
         customer_client.post(reverse("lfs_set_voucher"), {"voucher": "TEN"})
 
