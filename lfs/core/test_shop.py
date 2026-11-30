@@ -25,6 +25,7 @@ def shop():
         "john@doe.com\njane@doe.com",
         "john@doe.com\r\njane@doe.com",
         "john@doe.com,,,,\n\n\n\njane@doe.com",
+        " john@doe.com,\njane@doe.com\n",
     ],
 )
 def test_notification_emails_are_split_at_commas_and_line_breaks(shop, value):

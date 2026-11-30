@@ -265,11 +265,10 @@ class Shop(models.Model):
         return default_country
 
     def get_notification_emails(self):
-        """Returns the notification e-mail addresses as list"""
+        """Returns the notification e-mail addresses as list, split at commas and whitespace, without empty ones."""
         import re
 
-        adresses = re.split(r"[\s,]+", self.notification_emails)
-        return adresses
+        return [address for address in re.split(r"[\s,]+", self.notification_emails) if address]
 
     def get_parent_for_portlets(self):
         """Implements contract for django-portlets. Returns always None as there
