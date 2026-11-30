@@ -21,6 +21,7 @@ from lfs.catalog.models import Product
 from lfs.customer.models import Customer
 from lfs.core.models import Country, Shop
 from lfs.core.utils import get_default_shop
+from lfs.shipping.models import ShippingMethod
 from lfs.tax.models import Tax
 
 # The live server answers in milliseconds; a step that waits longer than this has failed.
@@ -123,3 +124,9 @@ def customer(shop) -> Customer:
         country=Country.objects.get(code="de"),
     )
     return Customer.objects.create(user=user, selected_invoice_address=invoice, selected_shipping_address=shipping)
+
+
+@pytest.fixture
+def standard_shipping(tax: Tax) -> ShippingMethod:
+    """The only shipping method, for 4.90 (gross); the cart can only be changed when there is one."""
+    return ShippingMethod.objects.create(name="Standard", active=True, price=4.9, tax=tax)
