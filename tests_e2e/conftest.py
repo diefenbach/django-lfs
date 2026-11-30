@@ -20,6 +20,9 @@ from lfs.core.models import Country, Shop
 from lfs.core.utils import get_default_shop
 from lfs.tax.models import Tax
 
+# The live server answers in milliseconds; a step that waits longer than this has failed.
+TIMEOUT_MS = 5000
+
 # Playwright's sync API runs an event loop in the test thread; without this Django refuses ORM calls from it.
 os.environ.setdefault("DJANGO_ALLOW_ASYNC_UNSAFE", "true")
 
@@ -65,6 +68,7 @@ def manager_page(browser: Browser, live_server, manager: User) -> Iterator[Page]
     client = Client()
     client.force_login(manager)
     context = browser.new_context(base_url=live_server.url)
+    context.set_default_timeout(TIMEOUT_MS)
     context.add_cookies(
         [
             {
@@ -83,6 +87,7 @@ def manager_page(browser: Browser, live_server, manager: User) -> Iterator[Page]
 def visitor_page(browser: Browser, live_server, shop: Shop) -> Iterator[Page]:
     """A browser page of a visitor who is not logged in, with its own cookies."""
     context = browser.new_context(base_url=live_server.url)
+    context.set_default_timeout(TIMEOUT_MS)
     page = context.new_page()
     yield page
     context.close()
