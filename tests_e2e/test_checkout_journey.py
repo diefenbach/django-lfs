@@ -10,9 +10,7 @@ from django.contrib.auth.models import User
 from django.core import mail
 from playwright.sync_api import Page, expect
 
-from lfs.addresses.models import Address
 from lfs.catalog.models import Product
-from lfs.core.models import Country
 from lfs.customer.models import Customer
 from lfs.order.models import Order
 from lfs.shipping.models import ShippingMethod
@@ -25,23 +23,6 @@ from lfs.voucher.settings import ABSOLUTE
 def standard_shipping(tax: Tax) -> ShippingMethod:
     """The only shipping method, for 4.90 (gross)."""
     return ShippingMethod.objects.create(name="Standard", active=True, price=4.9, tax=tax)
-
-
-@pytest.fixture
-def customer(rose_bush: Product) -> Customer:
-    """A registered customer, jane@example.com with password "Secret-pass-42", with a saved invoice address."""
-    user = User.objects.create_user(username="jane", email="jane@example.com", password="Secret-pass-42")
-    address = Address.objects.create(
-        firstname="Jane",
-        lastname="Doe",
-        line1="Garden Way 1",
-        zip_code="10115",
-        city="Berlin",
-        country=Country.objects.get(code="de"),
-        phone="030 1234",
-        email="jane@example.com",
-    )
-    return Customer.objects.create(user=user, selected_invoice_address=address, selected_shipping_address=address)
 
 
 def start_checkout(page: Page) -> None:
@@ -171,7 +152,7 @@ def test_visitor_registers_during_checkout_and_orders(
 
 
 def test_customer_logs_in_during_checkout_and_finds_the_order_in_the_account(
-    visitor_page: Page, customer: Customer, standard_shipping
+    visitor_page: Page, rose_bush: Product, customer: Customer, standard_shipping
 ) -> None:
     start_checkout(visitor_page)
     login = checkout_form(visitor_page, "Login")
@@ -195,7 +176,9 @@ def test_customer_logs_in_during_checkout_and_finds_the_order_in_the_account(
     expect(visitor_page.get_by_role("row", name=re.compile(r"^1 .* 17\.40 EUR Submitted$"))).to_be_visible()
 
 
-def test_login_with_wrong_password_is_refused(visitor_page: Page, customer: Customer, standard_shipping) -> None:
+def test_login_with_wrong_password_is_refused(
+    visitor_page: Page, rose_bush: Product, customer: Customer, standard_shipping
+) -> None:
     start_checkout(visitor_page)
     login = checkout_form(visitor_page, "Login")
     login.get_by_label("E-mail:").fill("jane@example.com")
