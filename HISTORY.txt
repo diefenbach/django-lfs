@@ -25,6 +25,8 @@ Security
 Shop
 * Changing the e-mail in the account keeps the whole address as login and refuses one in use, instead of failing;
   registration and the account compare addresses in use without regard to case.
+* Customers log in with their e-mail address in any case. Of several users with the same address (older shops
+  have some), the one whose password matches logs in; deactivated users are refused.
 
 1.1.0 (2026-11-28)
 ==================
