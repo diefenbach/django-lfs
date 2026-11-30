@@ -2158,10 +2158,7 @@ class Product(models.Model):
             return self.parent
         else:
             # TODO Return the current category
-            try:
-                return self.categories.all()[0]
-            except:
-                return None
+            return self.categories.first()
 
     def get_template_name(self):
         """

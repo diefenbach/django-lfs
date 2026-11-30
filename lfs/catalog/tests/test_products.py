@@ -382,6 +382,14 @@ class TestCategoriesAndRelations:
         shirt.product.categories.clear()
         assert reload(shirt.red_m).get_category() is None
 
+    def test_portlets_come_from_the_first_category_or_for_a_variant_from_its_parent(self, shirt):
+        assert shirt.product.get_parent_for_portlets() is None
+        sale = Category.objects.create(name="Sale", slug="sale")
+        shirt.product.categories.set([sale])
+
+        assert reload(shirt.product).get_parent_for_portlets() == sale
+        assert shirt.red_m.get_parent_for_portlets() == shirt.product
+
     def test_related_products(self, shirt):
         tie = Product.objects.create(name="Tie", slug="tie", active=True)
         shirt.product.related_products.add(tie)
