@@ -242,6 +242,10 @@ def add_accessory_to_cart(request, product_id):
         else:
             return HttpResponse(added_to_cart_items(request))
 
+    # Like any product, an accessory must be for sale.
+    if not (product.is_active() and product.is_deliverable()):
+        raise Http404()
+
     quantity = product.get_clean_quantity_value(request.POST.get("quantity", 1))
 
     session_cart_items = request.session.get("cart_items", [])
@@ -384,6 +388,10 @@ def add_to_cart(request, product_id=None):
                 else:
                     continue
 
+            # Like the product itself, an accessory must be for sale.
+            if not (accessory.is_active() and accessory.is_deliverable()):
+                continue
+
             # Get quantity
             quantity = request.POST.get("quantity-%s" % accessory_id, 0)
             quantity = accessory.get_clean_quantity_value(quantity)
@@ -475,9 +483,9 @@ def refresh_cart(request):
                 amount = 0
 
             if amount == 0:
-                message = _("Sorry, but '%(product)s' is not available anymore." % {"product": item.product.name})
+                message = _("Sorry, but '%(product)s' is not available anymore.") % {"product": item.product.name}
             elif amount == 1:
-                message = _("Sorry, but '%(product)s' is only one time available." % {"product": item.product.name})
+                message = _("Sorry, but '%(product)s' is only one time available.") % {"product": item.product.name}
             else:
                 message = _("Sorry, but '%(product)s' is only %(amount)s times available.") % {
                     "product": item.product.name,
