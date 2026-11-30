@@ -60,6 +60,9 @@ dev = [
     "pytest-mock>=3.17,<4",
     "pytest-xdist>=3.8,<4",
 ]
+e2e = [
+    "pytest-playwright>=0.10,<0.11",
+]
 
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "tests.settings"
@@ -67,4 +70,3 @@ pythonpath = ["."]
 testpaths = ["lfs"]
 python_files = ["tests.py", "test_*.py"]
 python_classes = ["Test*", "*Test", "*TestCase", "*Tests"]
-addopts = "--ignore=lfs/manage/tests_e2e"

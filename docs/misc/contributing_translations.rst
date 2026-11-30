@@ -22,7 +22,7 @@ Update and translate the catalog of django-lfs
 
     $ cd lfs
     $ ln -s core/locale locale
-    $ uv run django-admin makemessages -l de --ignore "*/tests/*" --ignore "tests_e2e/*" --ignore "node_modules/*"
+    $ uv run django-admin makemessages -l de --ignore "*/tests/*" --ignore "node_modules/*"
     $ rm locale
 
    Replace ``de`` with your language. New texts get an empty ``msgstr``; changed ones are marked ``fuzzy``.
