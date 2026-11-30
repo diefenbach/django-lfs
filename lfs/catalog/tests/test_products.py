@@ -270,6 +270,15 @@ class TestVariants:
 
         assert fence.get_default_variant().slug == "fence-10"
 
+    def test_variants_at_the_same_position_are_ordered_by_name(self):
+        fence = Product.objects.create(name="Fence", slug="fence", sub_type=PRODUCT_WITH_VARIANTS, active=True)
+        for name in ("Fence M", "Fence L"):
+            Product.objects.create(
+                name=name, slug=name.lower().replace(" ", "-"), sub_type=VARIANT, parent=fence, active=True
+            )
+
+        assert fence.get_default_variant().name == "Fence L"
+
     def test_a_variant_knows_its_options(self, shirt):
         assert shirt.red_m.get_option(shirt.colour.pk) == str(shirt.red.pk)
         assert shirt.red_m.get_option(999) is None
