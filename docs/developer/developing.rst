@@ -73,8 +73,9 @@ If you consider to contribute code to LFS, please read the following statements 
    <https://en.wikipedia.org/wiki/BSD_licenses>`_ like BSD, otherwise we can't add it. Code under the GPL or another
    `copyleft license <https://en.wikipedia.org/wiki/Copyleft>`_ won't be added to the core.
 
-#. Python code follows `PEP 8 <https://peps.python.org/pep-0008/>`_, with lines of up to 120 characters. Check it
-   with ``uvx ruff check --line-length 120 <your files>``.
+#. Python code follows `PEP 8 <https://peps.python.org/pep-0008/>`_, with lines of up to 120 characters. Format and
+   check the files you change with ``uv run ruff format <your files>`` and ``uv run ruff check <your files>``; the
+   settings are in ``pyproject.toml``.
 
 #. Every new feature and every bug fix comes with tests and, where users notice it, documentation.
 
