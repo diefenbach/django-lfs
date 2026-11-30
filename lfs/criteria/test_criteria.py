@@ -9,6 +9,7 @@ from django.contrib.sessions.backends.db import SessionStore
 from django.core.cache import cache
 from django.core.management import call_command
 from django.test import RequestFactory
+from django.utils import translation
 
 from lfs.cart import utils as cart_utils
 from lfs.cart.models import CartItem
@@ -98,26 +99,38 @@ OPERATOR_CASES = [
 
 class TestNumberOperators:
     @pytest.mark.parametrize("operator,expected", OPERATOR_CASES)
-    def test_cart_price_at_the_boundary(self, request_, method, operator, expected):
-        add_to_cart(request_, price=500.0)
+    @pytest.mark.parametrize(
+        "criterion_class, product_fields",
+        [
+            (CartPriceCriterion, {"price": 500.0}),
+            (WeightCriterion, {"weight": 500.0}),
+            (HeightCriterion, {"height": 500.0}),
+            (WidthCriterion, {"width": 500.0}),
+            (LengthCriterion, {"length": 500.0}),
+            (CombinedLengthAndGirthCriterion, {"length": 500.0}),  # 2 × width 0 + 2 × height 0 + length 500
+        ],
+    )
+    def test_each_number_criterion_at_the_boundary(
+        self, request_, method, criterion_class, product_fields, operator, expected
+    ):
+        add_to_cart(request_, **product_fields)
 
         results = [
-            holds(CartPriceCriterion.objects.create(content=method, operator=operator, value=v), request_)
+            holds(criterion_class.objects.create(content=method, operator=operator, value=v), request_)
             for v in (499, 500, 501)
         ]
 
         assert results == expected
 
-    @pytest.mark.parametrize("operator,expected", OPERATOR_CASES)
-    def test_weight_at_the_boundary(self, request_, method, operator, expected):
-        add_to_cart(request_, weight=500.0)
+    @pytest.mark.parametrize(
+        "criterion_class", [CartPriceCriterion, WeightCriterion, HeightCriterion, WidthCriterion, LengthCriterion]
+    )
+    def test_an_operator_that_does_not_compare_numbers_never_holds(self, request_, method, criterion_class):
+        add_to_cart(request_, price=500.0, weight=500.0, height=500.0, width=500.0, length=500.0)
 
-        results = [
-            holds(WeightCriterion.objects.create(content=method, operator=operator, value=v), request_)
-            for v in (499, 500, 501)
-        ]
-
-        assert results == expected
+        assert not holds(
+            criterion_class.objects.create(content=method, operator=Criterion.IS_SELECTED, value=500), request_
+        )
 
 
 class TestCartAgainstProduct:
@@ -239,6 +252,38 @@ class TestSelectedMethods:
         assert holds(criterion, request_)
         assert not holds(other, request_)
 
+    def test_a_payment_method_is_valid_when_the_named_payment_methods_are(self, request_, shop):
+        """A discount only when paying by invoice is possible, which it is only above a cart of 100."""
+        invoice = PaymentMethod.objects.create(name="Invoice", active=True)
+        CartPriceCriterion.objects.create(content=invoice, operator=GT, value=100)
+        holder = ShippingMethod.objects.create(name="Standard", active=True)
+        valid = PaymentMethodCriterion.objects.create(content=holder, operator=Criterion.IS_VALID)
+        valid.value.set([invoice])
+        not_valid = PaymentMethodCriterion.objects.create(content=holder, operator=Criterion.IS_NOT_VALID)
+        not_valid.value.set([invoice])
+
+        add_to_cart(request_, price=50.0)
+        assert (holds(valid, request_), holds(not_valid, request_)) == (False, True)
+
+        cache.clear()
+        add_to_cart(request_, price=80.0)
+        assert (holds(valid, request_), holds(not_valid, request_)) == (True, False)
+
+    def test_a_method_cannot_depend_on_which_method_of_its_own_kind_is_selected(self, request_, shop):
+        """Choosing a payment method needs the valid payment methods first, so "is selected" never holds there."""
+        invoice = PaymentMethod.objects.create(name="Invoice", active=True)
+        cod = PaymentMethod.objects.create(name="Cash on delivery", active=True)
+        express = ShippingMethod.objects.create(name="Express", active=True)
+        customer = customer_utils.get_or_create_customer(request_)
+        customer.selected_payment_method, customer.selected_shipping_method = invoice, express
+        customer.save()
+        on_payment = PaymentMethodCriterion.objects.create(content=cod, operator=Criterion.IS_SELECTED)
+        on_payment.value.set([invoice])
+        on_shipping = ShippingMethodCriterion.objects.create(content=express, operator=Criterion.IS_SELECTED)
+        on_shipping.value.set([express])
+
+        assert (holds(on_payment, request_), holds(on_shipping, request_)) == (False, False)
+
     def test_is_valid_and_is_not_valid_follow_the_criteria_of_the_named_method(self, request_, shop):
         """Cash on delivery only when express shipping is valid, which it is only above a cart of 100."""
         express = ShippingMethod.objects.create(name="Express", active=True)
@@ -297,6 +342,69 @@ class TestSavingCriteria:
 
         [criterion] = method.get_criteria()
         assert (type(criterion), criterion.operator, criterion.value) == (CartPriceCriterion, LT, 500.0)
+
+    def test_replaces_the_existing_criteria(self, method):
+        CartPriceCriterion.objects.create(content=method, operator=GT, value=100, position=1)
+        WeightCriterion.objects.create(content=method, operator=GT, value=5, position=2)
+
+        method.save_criteria(
+            self.post(
+                {
+                    "type-1": "lfs.criteria.models.WidthCriterion",
+                    "operator-1": str(LT),
+                    "position-1": "10",
+                    "value-1": "30",
+                }
+            )
+        )
+
+        assert [(type(c), c.value) for c in method.get_criteria()] == [(WidthCriterion, 30.0)]
+
+    def test_an_empty_value_keeps_the_value_the_criterion_had(self, method):
+        CartPriceCriterion.objects.create(content=method, operator=GT, value=100, position=10)
+
+        method.save_criteria(
+            self.post(
+                {
+                    "type-1": "lfs.criteria.models.CartPriceCriterion",
+                    "operator-1": str(LT),
+                    "position-1": "10",
+                    "value-1": "",
+                }
+            )
+        )
+
+        [criterion] = method.get_criteria()
+        assert (criterion.operator, criterion.value) == (LT, 100.0)
+
+    @pytest.mark.parametrize("entered, stored", [("12,5", 12.5), ("1.234,56", 1234.56), ("abc", 0.0)])
+    def test_reads_numbers_as_a_german_manager_types_them(self, method, entered, stored):
+        with translation.override("de"):
+            method.save_criteria(
+                self.post(
+                    {
+                        "type-1": "lfs.criteria.models.CartPriceCriterion",
+                        "operator-1": str(LT),
+                        "position-1": "10",
+                        "value-1": entered,
+                    }
+                )
+            )
+
+        assert method.get_criteria()[0].value == stored
+
+    def test_saves_the_chosen_countries(self, method):
+        de, at = Country.objects.get(code="de"), Country.objects.get(code="at")
+        data = {
+            "type-1": "lfs.criteria.models.CountryCriterion",
+            "operator-1": str(Criterion.IS_SELECTED),
+            "position-1": "10",
+        }
+        request = RequestFactory().post("/", {**data, "value-1": [de.pk, at.pk]})
+
+        method.save_criteria(request)
+
+        assert set(method.get_criteria()[0].value.all()) == {de, at}
 
     @pytest.mark.parametrize("type_", ["lfs.catalog.models.Product", "lfs.criteria.models.Criterion"])
     def test_ignores_a_type_that_is_not_listed(self, method, type_: str):
