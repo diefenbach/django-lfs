@@ -612,12 +612,13 @@ def decimal_l10n(value, digits=2):
 def quantity(quantity):
     """Removes the decimal places when they are zero.
 
-    Means "1.0" is transformed to "1", whereas "1.1" is not transformed at all.
+    Means "1.0" is transformed to "1", whereas "1.1" and "1.05" are not transformed at all.
     """
-    if str(quantity).find(".0") == -1:
+    try:
+        number = float(quantity)
+    except (TypeError, ValueError):
         return quantity
-    else:
-        return int(float(quantity))
+    return int(number) if number.is_integer() else quantity
 
 
 @register.filter

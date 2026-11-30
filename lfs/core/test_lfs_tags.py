@@ -90,7 +90,9 @@ class TestFilters:
     def test_decimal_l10n_leaves_a_value_that_is_no_number(self):
         assert lfs_tags.decimal_l10n("n/a") == "n/a"
 
-    @pytest.mark.parametrize("value, expected", [(1.0, "1"), ("2.0", "2"), (10.0, "10"), (2.5, "2.5"), (3, "3")])
+    @pytest.mark.parametrize(
+        "value, expected", [(1.0, "1"), ("2.0", "2"), (10.0, "10"), (2.5, "2.5"), (1.05, "1.05"), (3, "3")]
+    )
     def test_quantity_drops_only_zero_decimal_places(self, value, expected):
         assert render("{{ value|quantity }}", value=value) == expected
 
