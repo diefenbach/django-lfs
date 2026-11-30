@@ -11,22 +11,9 @@ from PIL import Image as PILImage
 
 from lfs.catalog.models import Image, Product
 
-pytestmark = pytest.mark.django_db
+pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("media_root")]
 
 LIST = reverse("lfs_manage_images_list")
-
-
-@pytest.fixture(autouse=True)
-def media_root(settings, tmp_path):
-    """Store uploaded files in a temporary folder."""
-    settings.MEDIA_ROOT = str(tmp_path)
-
-
-@pytest.fixture
-def manager(client, admin_user, shop):
-    """A test client logged in as a shop manager."""
-    client.force_login(admin_user)
-    return client
 
 
 def png(name: str = "photo.png") -> SimpleUploadedFile:

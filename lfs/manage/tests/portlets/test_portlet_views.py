@@ -28,13 +28,6 @@ def text_portlets():
 
 
 @pytest.fixture
-def manager(client, admin_user, shop):
-    """A test client logged in as a shop manager."""
-    client.force_login(admin_user)
-    return client
-
-
-@pytest.fixture
 def page():
     Page.objects.get_or_create(pk=1, defaults={"title": "Root", "slug": "root"})
     return Page.objects.create(title="Imprint", slug="imprint")

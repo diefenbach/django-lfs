@@ -14,13 +14,6 @@ pytestmark = pytest.mark.django_db
 CART_PRICE = "lfs.criteria.models.CartPriceCriterion"
 
 
-@pytest.fixture
-def manager(client, admin_user, shop):
-    """A test client logged in as a shop manager."""
-    client.force_login(admin_user)
-    return client
-
-
 def messages_of(response) -> list[str]:
     """Return the messages the request added for the manager."""
     return [str(m) for m in get_messages(response.wsgi_request)]

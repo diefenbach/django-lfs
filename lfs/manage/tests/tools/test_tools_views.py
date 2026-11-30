@@ -14,13 +14,6 @@ from lfs.addresses.models import Address
 pytestmark = pytest.mark.django_db
 
 
-@pytest.fixture
-def manager(client, admin_user, shop):
-    """A test client logged in as a shop manager."""
-    client.force_login(admin_user)
-    return client
-
-
 def run_tool(manager, url_name: str) -> list[str]:
     """Run a tool and return the messages; the tool must return to the tools page."""
     response = manager.get(reverse(url_name))

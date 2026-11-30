@@ -17,13 +17,6 @@ from lfs.tax.models import Tax
 pytestmark = pytest.mark.django_db
 
 
-@pytest.fixture
-def manager(client, admin_user, shop):
-    """A test client logged in as a shop manager."""
-    client.force_login(admin_user)
-    return client
-
-
 def cart_with(*lines: tuple[str, float, int], session: str = "s1", user=None, modified=None) -> Cart:
     """Create a cart with lines of (product name, gross price, amount)."""
     cart = Cart.objects.create(session=session, user=user)

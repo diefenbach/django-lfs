@@ -17,13 +17,6 @@ from lfs.order.settings import CLOSED, SUBMITTED
 pytestmark = pytest.mark.django_db
 
 
-@pytest.fixture
-def manager(client, admin_user, shop):
-    """A test client logged in as a shop manager."""
-    client.force_login(admin_user)
-    return client
-
-
 def dashboard(manager) -> dict:
     return manager.get(reverse("lfs_manage_dashboard")).context
 

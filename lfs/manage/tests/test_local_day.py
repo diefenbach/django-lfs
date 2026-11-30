@@ -24,13 +24,6 @@ def berlin_just_after_midnight(monkeypatch, settings):
     monkeypatch.setattr(timezone, "now", lambda: NOW)
 
 
-@pytest.fixture
-def manager(client, admin_user, shop):
-    """A test client logged in as a shop manager."""
-    client.force_login(admin_user)
-    return client
-
-
 EXPECTED_START = [("today", "2026-12-01"), ("week", "2026-11-25"), ("month", "2026-12-01")]
 
 

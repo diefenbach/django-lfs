@@ -18,13 +18,6 @@ def no_shipping_methods(db):
 
 
 @pytest.fixture
-def manager(client, admin_user, shop):
-    """A test client logged in as a shop manager."""
-    client.force_login(admin_user)
-    return client
-
-
-@pytest.fixture
 def express(db) -> ShippingMethod:
     """A shipping method "Express"."""
     return ShippingMethod.objects.create(name="Express", price=5.0, active=True)

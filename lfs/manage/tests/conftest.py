@@ -36,15 +36,6 @@ from lfs.portlet.models import TextPortlet
 User = get_user_model()
 
 
-@pytest.fixture(autouse=True)
-def empty_cache():
-    """Start every test with an empty cache. LFS caches by primary key (cart items, products, ...), and SQLite
-    hands out the same keys again after a test's rollback, so a test could see the cached data of an earlier one."""
-    from django.core.cache import cache
-
-    cache.clear()
-
-
 @pytest.fixture
 def request_factory():
     """Django RequestFactory for creating test requests."""
@@ -330,6 +321,13 @@ def shop(db, default_country, delivery_time):
 def admin_user(db):
     """Create an admin user for testing."""
     return User.objects.create_user(username="admin", password="testpass123", is_staff=True, is_superuser=True)
+
+
+@pytest.fixture
+def manager(client, admin_user, shop):
+    """A test client logged in as a shop manager."""
+    client.force_login(admin_user)
+    return client
 
 
 @pytest.fixture

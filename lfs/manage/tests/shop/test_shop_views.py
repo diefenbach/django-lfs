@@ -14,7 +14,7 @@ from lfs.core.models import Country, Shop
 from lfs.core.utils import get_default_shop
 from lfs_order_numbers.models import OrderNumberGenerator
 
-pytestmark = pytest.mark.django_db
+pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("media_root")]
 
 
 def png() -> bytes:
@@ -22,19 +22,6 @@ def png() -> bytes:
     buffer = io.BytesIO()
     Image.new("RGB", (2, 2), "red").save(buffer, "PNG")
     return buffer.getvalue()
-
-
-@pytest.fixture(autouse=True)
-def media_root(settings, tmp_path):
-    """Store uploaded files in a temporary folder."""
-    settings.MEDIA_ROOT = str(tmp_path)
-
-
-@pytest.fixture
-def manager(client, admin_user, shop):
-    """A test client logged in as a shop manager."""
-    client.force_login(admin_user)
-    return client
 
 
 def messages_of(response) -> list[str]:
