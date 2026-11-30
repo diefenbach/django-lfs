@@ -1,7 +1,6 @@
 from django.conf import settings
 from django.urls import reverse
 from django.shortcuts import render
-from django.core.cache import cache
 from django.core.paginator import Paginator, EmptyPage, InvalidPage
 from django.template.loader import render_to_string
 
@@ -75,42 +74,12 @@ def manufacturer_products(request, slug, start=1, template_name="lfs/manufacture
 
 
 def _manufacturer_products(request, slug, start=1, template_name="lfs/manufacturers/products.html"):
-    # Resets the product filters if the user navigates to another manufacturer.
-    # TODO: Is this what a customer would expect?
-    last_manufacturer_id = request.session.get("last_manufacturer")
-    last_manufacturer = Manufacturer.objects.filter(id=last_manufacturer_id).first()
+    """Returns the HTML and the pagination of a manufacturer's active products, sorted by the customer's sorting or
+    the shop's default.
 
-    if (last_manufacturer is None) or (last_manufacturer.slug != slug):
-        if "product-filter" in request.session:
-            del request.session["product-filter"]
-        if "price-filter" in request.session:
-            del request.session["price-filter"]
-
-    default_sorting = getattr(settings, "LFS_PRODUCTS_SORTING", "effective_price")
-    sorting = request.session.get("sorting", default_sorting)
-    product_filter = request.session.get("product-filter", {})
-    product_filter = product_filter.items()
-
-    cache_key = "%s-manufacturer-products-with-pagination-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, slug)
-    sub_cache_key = "%s-start-%s-sorting-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, start, sorting)
-
-    filter_key = ["%s-%s" % (i[0], i[1]) for i in product_filter]
-    if filter_key:
-        sub_cache_key += "-%s" % "-".join(filter_key)
-
-    price_filter = request.session.get("price-filter")
-    if price_filter:
-        sub_cache_key += "-%s-%s" % (price_filter["min"], price_filter["max"])
-
-    temp = cache.get(cache_key)
-    if temp is not None:
-        try:
-            return temp[sub_cache_key]
-        except KeyError:
-            pass
-    else:
-        temp = dict()
-
+    The filters of category pages do not apply here: the page offers no way to see or reset them.
+    """
+    sorting = request.session.get("sorting") or getattr(settings, "LFS_PRODUCTS_SORTING", "effective_price")
     manufacturer = lfs_get_object_or_404(Manufacturer, slug=slug)
 
     # Calculates parameters for display.
@@ -124,7 +93,7 @@ def _manufacturer_products(request, slug, start=1, template_name="lfs/manufactur
     amount_of_cols = format_info["product_cols"]
     amount = amount_of_rows * amount_of_cols
 
-    all_products = manufacturer.get_filtered_products(product_filter, price_filter, sorting)
+    all_products = manufacturer.get_all_products().order_by(sorting)
 
     # prepare paginator
     paginator = Paginator(all_products, amount)
@@ -185,7 +154,4 @@ def _manufacturer_products(request, slug, start=1, template_name="lfs/manufactur
         },
     )
 
-    result = {"html": html, "pagination": pagination_data}
-    temp[sub_cache_key] = result
-    cache.set(cache_key, temp)
-    return result
+    return {"html": html, "pagination": pagination_data}
