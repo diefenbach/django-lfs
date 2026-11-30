@@ -1,0 +1,100 @@
+"""A shop manager works on an order: changes its state, which mails the customer and shows in the customer's
+account, and sends the order confirmation again."""
+
+import pytest
+from django.contrib.auth.models import User
+from django.core import mail
+from playwright.sync_api import Page, expect
+
+from lfs.addresses.models import Address
+from lfs.core.models import Country, Shop
+from lfs.order.models import Order, OrderItem
+from lfs.order.settings import PAID, SENT
+from tests_e2e.test_account_journey import log_in
+
+
+@pytest.fixture
+def order(shop: Shop) -> Order:
+    """A submitted order of the customer jane@example.com (password "Secret-pass-42") for a rose bush."""
+    user = User.objects.create_user(username="jane", email="jane@example.com", password="Secret-pass-42")
+    address = Address.objects.create(
+        firstname="Jane",
+        lastname="Doe",
+        line1="Garden Way 1",
+        zip_code="10115",
+        city="Berlin",
+        country=Country.objects.get(code="de"),
+        email="jane@example.com",
+    )
+    order = Order.objects.create(
+        user=user,
+        invoice_address=address,
+        shipping_address=address,
+        customer_firstname="Jane",
+        customer_lastname="Doe",
+        customer_email="jane@example.com",
+        price=17.40,
+    )
+    OrderItem.objects.create(
+        order=order, product_name="Rose Bush", product_amount=1, product_price_gross=12.5, price_gross=12.5
+    )
+    return order
+
+
+def change_state(page: Page, order: Order, state: str) -> None:
+    """Sets the order's state on its page in the management interface."""
+    page.goto(f"/manage/order/{order.id}/")
+    # The state field has no label; it is the only select field next to the "Change" button.
+    page.get_by_role("main").get_by_role("combobox").select_option(label=state)
+    page.get_by_role("button", name="Change").click()
+    expect(page.get_by_text("Order state has been changed")).to_be_visible()
+
+
+def test_marking_an_order_as_sent_mails_the_customer_and_shows_in_the_account(
+    manager_page: Page, visitor_page: Page, order: Order
+) -> None:
+    change_state(manager_page, order, "Sent")
+
+    expect(manager_page.get_by_role("row", name="State: Sent")).to_be_visible()
+    order.refresh_from_db()
+    assert order.state == SENT
+    assert [(m.to, m.subject) for m in mail.outbox] == [(["jane@example.com"], "Your order has been sent")]
+
+    log_in(visitor_page, "jane@example.com", "Secret-pass-42")
+    visitor_page.goto("/my-orders/")
+    expect(visitor_page.get_by_role("main").get_by_role("cell", name="Sent")).to_be_visible()
+
+
+def test_marking_an_order_as_paid_mails_the_customer(manager_page: Page, order: Order) -> None:
+    change_state(manager_page, order, "Paid")
+
+    order.refresh_from_db()
+    assert order.state == PAID
+    assert [(m.to, m.subject) for m in mail.outbox] == [(["jane@example.com"], "Your order has been paid.")]
+
+
+def test_other_states_send_no_mail(manager_page: Page, order: Order) -> None:
+    change_state(manager_page, order, "Prepared")
+
+    expect(manager_page.get_by_role("row", name="State: Prepared")).to_be_visible()
+    assert mail.outbox == []
+
+
+def test_manager_sends_the_order_confirmation_again(manager_page: Page, order: Order) -> None:
+    manager_page.goto(f"/manage/order/{order.id}/")
+    manager_page.once("dialog", lambda dialog: dialog.accept())
+    manager_page.get_by_role("button", name="Resend Order").click()
+
+    expect(manager_page.get_by_text("Order has been sent.")).to_be_visible()
+    assert [m.to for m in mail.outbox] == [["jane@example.com"]]
+    assert "Rose Bush" in mail.outbox[0].body
+
+
+def test_the_confirmation_is_not_sent_again_when_the_manager_cancels(manager_page: Page, order: Order) -> None:
+    manager_page.goto(f"/manage/order/{order.id}/")
+    manager_page.once("dialog", lambda dialog: dialog.dismiss())
+    manager_page.get_by_role("button", name="Resend Order").click()
+    manager_page.wait_for_load_state("networkidle")
+
+    expect(manager_page.get_by_text("Order has been sent.")).to_have_count(0)
+    assert mail.outbox == []
