@@ -54,6 +54,8 @@ Security
 * Addresses in a country the shop does not invoice or ship to are refused, also from a forged form.
 
 Shop
+* The topsellers of a category leave out inactive products, list a product in two subcategories once and keep
+  the limit also when taken from the cache.
 * A manufacturer's page shows all its active products; a price or property filter set in a category no longer
   narrows it without a way to see or reset it.
 * The search lists a product once, also when its variants match, and finds nothing through a variant of an
