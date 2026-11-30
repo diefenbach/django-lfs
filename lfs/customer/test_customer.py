@@ -399,6 +399,31 @@ class TestEmailBackend:
         assert authenticate(username="joe@example.com", password="secret") == user
         assert authenticate(username="joe@example.com", password="wrong") is None
 
+    def test_the_email_may_be_typed_in_any_case(self):
+        user = User.objects.create_user(username="joe", email="Joe.Doe@Example.com", password="secret")
+
+        assert authenticate(username="joe.doe@example.com", password="secret") == user
+        assert authenticate(username="JOE.DOE@EXAMPLE.COM", password="secret") == user
+
+    def test_of_two_users_with_the_same_email_each_logs_in_with_the_own_password(self):
+        first = User.objects.create_user(username="first", email="joe@example.com", password="one")
+        second = User.objects.create_user(username="second", email="Joe@Example.com", password="two")
+
+        assert authenticate(username="joe@example.com", password="one") == first
+        assert authenticate(username="joe@example.com", password="two") == second
+
+    def test_a_deactivated_user_cannot_log_in(self):
+        User.objects.create_user(username="joe", email="joe@example.com", password="secret", is_active=False)
+
+        assert authenticate(username="joe@example.com", password="secret") is None
+
+    def test_a_customer_logs_in_on_the_login_page_with_another_case(self, client):
+        user = User.objects.create_user(username="Joe@Example.com", email="Joe@Example.com", password="secret")
+
+        client.post(reverse("lfs_login"), {"action": "login", "username": "joe@example.com", "password": "secret"})
+
+        assert logged_in_user(client) == user
+
 
 class TestCleanup:
     def test_unregistered_customers_without_cart_or_order_are_removed_with_their_addresses(self, jane):
