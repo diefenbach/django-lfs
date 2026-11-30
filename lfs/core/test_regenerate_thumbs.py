@@ -12,6 +12,7 @@ from PIL import Image as PILImage
 
 from lfs.catalog.models import Category, Image
 from lfs.catalog.settings import THUMBNAIL_SIZES
+from lfs.core.models import Shop
 
 pytestmark = pytest.mark.django_db
 
@@ -72,3 +73,16 @@ def test_existing_thumbnails_are_left_alone():
     with open(existing, "rb") as f:
         assert f.read() == b"kept"
     assert "Size 100x100 already exists" in out
+
+
+def test_the_shop_image_gets_only_the_sizes_of_its_own_field():
+    shop = Shop.objects.get()
+    shop.image.save("logo.jpg", jpeg())
+    own_sizes = shop._meta.get_field("image").sizes
+    other_sizes = [size for size in THUMBNAIL_SIZES if size not in own_sizes]
+    assert other_sizes
+
+    regenerate()
+
+    assert all(os.path.exists(path) for path in thumbnails(shop.image, own_sizes).values())
+    assert not any(os.path.exists(path) for path in thumbnails(shop.image, other_sizes).values())

@@ -1,31 +1,34 @@
-import os
+"""Management command that creates the missing thumbnails of the shop, category and product images."""
+
 from django.core.management.base import BaseCommand
 
 
 class Command(BaseCommand):
+    """Creates the thumbnails that are missing in storage, in the sizes of each image field; keeps existing ones."""
+
     help = "Regenerate thumbnails for Shop, Category and Image models if they are missing."
 
-    def handle(self, *args, **options):
-        from django.conf import settings
-        from lfs.core.models import Shop
+    def handle(self, *args: str, **options: object) -> None:
+        """Walks all shops, categories and product images and writes each missing thumbnail to the field's storage."""
+        from lfs.catalog.models import Category, Image
         from lfs.core.fields import thumbs
-        from lfs.catalog.settings import THUMBNAIL_SIZES
-        from lfs.catalog.models import Category
-        from lfs.catalog.models import Image
+        from lfs.core.models import Shop
 
-        for m in [Shop, Category, Image]:
-            for o in m.objects.all():
-                img_file = getattr(o, "image")
-                if img_file.name:
-                    self.stdout.write("Converting %s" % img_file.name)
-                    for size in THUMBNAIL_SIZES:
-                        (w, h) = size
-                        split = img_file.name.rsplit(".", 1)
-                        thumb_name = "%s.%sx%s.%s" % (split[0], w, h, split[1])
-                        if os.path.isfile("%s/%s" % (settings.MEDIA_ROOT, thumb_name)):
-                            self.stdout.write("\tSize %sx%s already exists" % (w, h))
-                            continue
+        for model in [Shop, Category, Image]:
+            sizes = model._meta.get_field("image").sizes
+            for obj in model.objects.all():
+                img_file = obj.image
+                if not img_file.name:
+                    continue
 
-                        thumb_content = thumbs.generate_thumb(img_file, size, split[1])
-                        img_file.storage.save(thumb_name, thumb_content)
-                        self.stdout.write("\tSize %sx%s created" % (w, h))
+                self.stdout.write("Converting %s" % img_file.name)
+                for w, h in sizes:
+                    split = img_file.name.rsplit(".", 1)
+                    thumb_name = "%s.%sx%s.%s" % (split[0], w, h, split[1])
+                    if img_file.storage.exists(thumb_name):
+                        self.stdout.write("\tSize %sx%s already exists" % (w, h))
+                        continue
+
+                    thumb_content = thumbs.generate_thumb(img_file, (w, h), split[1])
+                    img_file.storage.save(thumb_name, thumb_content)
+                    self.stdout.write("\tSize %sx%s created" % (w, h))
