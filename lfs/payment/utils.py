@@ -7,10 +7,6 @@ from lfs.customer import utils as customer_utils
 from lfs.payment.models import PaymentMethod
 from lfs.payment.settings import PM_ORDER_IMMEDIATELY
 
-import logging
-
-logger = logging.getLogger(__name__)
-
 
 def update_to_valid_payment_method(request, customer, save=False):
     """
@@ -124,28 +120,3 @@ def process_payment(request):
         order = add_order(request)
         order_submitted.send(sender=order, request=request)
         return redirect(reverse("lfs_thank_you"))
-
-
-# DEPRECATED 0.8
-def get_pay_link(request, payment_method, order):
-    """
-    Creates a pay link for the passed payment_method and order.
-
-    This can be used to display the link within the order mail and/or the
-    thank you page after a customer has payed.
-    """
-    from lfs.core.utils import import_symbol
-
-    logger.info(
-        "Decprecated: lfs.payment.utils.get_pay_link: this function is deprecated. Please use Order.get_pay_link instead."
-    )
-
-    if payment_method.module:
-        payment_class = import_symbol(payment_method.module)
-        payment_instance = payment_class(request=request, order=order)
-        try:
-            return payment_instance.get_pay_link()
-        except AttributeError:
-            return ""
-    else:
-        return ""
