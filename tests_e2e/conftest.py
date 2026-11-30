@@ -16,7 +16,9 @@ from django.core.management import call_command
 from django.test import Client
 from playwright.sync_api import Browser, Page
 
+from lfs.addresses.models import Address
 from lfs.catalog.models import Product
+from lfs.customer.models import Customer
 from lfs.core.models import Country, Shop
 from lfs.core.utils import get_default_shop
 from lfs.tax.models import Tax
@@ -96,3 +98,28 @@ def visitor_page(browser: Browser, live_server, shop: Shop) -> Iterator[Page]:
 def rose_bush(tax: Tax) -> Product:
     """An active product that costs 12.50 (gross)."""
     return Product.objects.create(name="Rose Bush", slug="rose-bush", sku="rose", price=12.5, tax=tax, active=True)
+
+
+@pytest.fixture
+def customer(shop) -> Customer:
+    """jane@example.com with the password "Secret-pass-42" and one address for invoice and shipping."""
+    user = User.objects.create_user(username="jane", email="jane@example.com", password="Secret-pass-42")
+    invoice = Address.objects.create(
+        firstname="Jane",
+        lastname="Doe",
+        line1="Garden Way 1",
+        zip_code="10115",
+        city="Berlin",
+        country=Country.objects.get(code="de"),
+        phone="030 1234",
+        email="jane@example.com",
+    )
+    shipping = Address.objects.create(
+        firstname="Jane",
+        lastname="Doe",
+        line1="Garden Way 1",
+        zip_code="10115",
+        city="Berlin",
+        country=Country.objects.get(code="de"),
+    )
+    return Customer.objects.create(user=user, selected_invoice_address=invoice, selected_shipping_address=shipping)
