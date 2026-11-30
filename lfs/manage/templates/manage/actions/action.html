@@ -88,7 +88,7 @@
                         id="data-content" 
                         role="tabpanel" 
                         aria-labelledby="data-tab">
-                    <form action="." method="post">
+                    <form action="{% url 'lfs_manage_action' action.pk %}" method="post">
                         {% csrf_token %}
                         <input type="hidden" name="q" value="{{ search_query }}" id="search-query" hx-swap-oob="true">
                         {{ form|crispy }}
