@@ -2,6 +2,7 @@
 the context, otherwise called with real products, carts and orders."""
 
 import pytest
+from django import forms
 from django.contrib.auth.models import AnonymousUser
 from django.contrib.sessions.backends.db import SessionStore
 from django.core.cache import cache
@@ -341,3 +342,28 @@ class TestOtherTags:
         output = render("{% render_address address 'invoice' %}", address=address, request=request_)
 
         assert "Jane" in output and "Doe" in output
+
+    def test_category_tree_expands_the_current_categories(self, clothes, request_):
+        clothes_, shirts, _ = clothes
+        Category.objects.filter(pk=clothes_.pk).update(level=1)
+        Category.objects.filter(pk=shirts.pk).update(level=2)
+        Category.objects.create(name="Shoes", slug="shoes", level=1, position=2000)
+
+        result = lfs_tags.category_tree({"request": request_, "current_object": shirts})
+
+        assert [(e["category"].name, e["is_current"]) for e in result["category_tree"]] == [
+            ("Clothes", True),
+            ("Shoes", False),
+        ]
+        assert [e["category"].name for e in result["category_tree"][0]["children"]] == ["Shirts"]
+
+    def test_lfs_form_renders_a_form_or_single_fields(self):
+        class ContactForm(forms.Form):
+            name = forms.CharField()
+
+        form = ContactForm()
+
+        whole = lfs_tags.lfs_form(Context({}), form)
+        assert whole["lfs_form"] is form and whole["lfs_form_is_form"] is True
+        single = lfs_tags.lfs_form(Context({}), form["name"])
+        assert [f.name for f in single["lfs_form"]] == ["name"] and single["lfs_form_is_form"] is False
