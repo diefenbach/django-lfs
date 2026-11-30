@@ -4,6 +4,11 @@ HISTORY
 Unreleased
 ==========
 
+Fixed
+* Management: saving an action works again; its form posted to a URL that does not exist.
+* Management: the Add and Delete buttons on a static block's page open their dialog again.
+* Management: adding a static block opens its page instead of showing the whole page inside the dialog.
+
 Removed
 * Template tags and filters of ``lfs_tags`` that neither lfs-theme nor the add-ons use: ``product_navigation``,
   ``cheapest_variant``, ``top_level_categories``, ``top_level_category``, ``cart_information``,
