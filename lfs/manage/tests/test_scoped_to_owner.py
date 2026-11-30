@@ -12,13 +12,6 @@ pytestmark = pytest.mark.django_db
 
 
 @pytest.fixture
-def manager(client, admin_user, shop):
-    """A test client logged in as a shop manager."""
-    client.force_login(admin_user)
-    return client
-
-
-@pytest.fixture
 def products(shop) -> tuple[Product, Product]:
     """The product being edited and another one."""
     return Product.objects.create(name="Lamp", slug="lamp"), Product.objects.create(name="Chair", slug="chair")

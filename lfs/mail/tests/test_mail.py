@@ -8,16 +8,13 @@ from django.contrib.auth.models import AnonymousUser, User
 from django.contrib.contenttypes.models import ContentType
 from django.contrib.sessions.backends.db import SessionStore
 from django.core import mail
-from django.core.cache import cache
 from django.core.mail.backends.base import BaseEmailBackend
-from django.core.management import call_command
 from django.test import RequestFactory
 from reviews.models import Review
 
 from lfs.addresses.models import Address
 from lfs.catalog.models import Product
 from lfs.core.signals import customer_added, order_paid, order_sent, order_submitted
-from lfs.core.utils import get_default_shop
 from lfs.order.models import Order
 from reviews.signals import review_added
 
@@ -34,10 +31,8 @@ class FailingBackend(BaseEmailBackend):
 
 
 @pytest.fixture(autouse=True)
-def shop():
-    cache.clear()
-    call_command("loaddata", "lfs_shop.xml", verbosity=0)
-    shop = get_default_shop()
+def shop(shop):
+    """The default shop, sending from and notifying fixed addresses."""
     shop.from_email = "shop@example.com"
     shop.notification_emails = "owner@example.com, staff@example.com"
     shop.save()

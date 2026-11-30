@@ -4,10 +4,7 @@ or maximum against the product's own value, the country of the customer, the sel
 method, and an object with several criteria that applies only when all of them hold."""
 
 import pytest
-from django.contrib.auth.models import AnonymousUser
-from django.contrib.sessions.backends.db import SessionStore
 from django.core.cache import cache
-from django.core.management import call_command
 from django.test import RequestFactory
 from django.utils import translation
 
@@ -31,6 +28,8 @@ from lfs.customer import utils as customer_utils
 from lfs.payment.models import PaymentMethod
 from lfs.shipping.models import ShippingMethod
 
+pytestmark = pytest.mark.usefixtures("shop")
+
 EQ, LT, LTE, GT, GTE = (
     Criterion.EQUAL,
     Criterion.LESS_THAN,
@@ -40,29 +39,12 @@ EQ, LT, LTE, GT, GTE = (
 )
 
 
-@pytest.fixture(autouse=True)
-def empty_cache():
-    """Start every test with an empty cache: criteria and carts are cached by id, and SQLite hands out the same ids
-    again after a test's rollback."""
-    cache.clear()
-
-
 @pytest.fixture
-def shop(db):
+def shop(shop):
     """The default shop of LFS's fixture, without its payment and shipping methods."""
-    call_command("loaddata", "lfs_shop.xml", verbosity=0)
     PaymentMethod.objects.all().delete()
     ShippingMethod.objects.all().delete()
-
-
-@pytest.fixture
-def request_(shop):
-    """A request of an anonymous visitor with a session."""
-    request = RequestFactory().get("/")
-    request.user = AnonymousUser()
-    request.session = SessionStore()
-    request.session.save()
-    return request
+    return shop
 
 
 @pytest.fixture

@@ -7,9 +7,7 @@ from urllib.parse import unquote
 
 import pytest
 from django.contrib.auth.models import User
-from django.core.cache import cache
 from django.core.files.base import ContentFile
-from django.core.management import call_command
 from django.urls import reverse
 
 from lfs.cart.models import CartItem
@@ -23,16 +21,7 @@ from lfs.catalog.models import (
 )
 from lfs.catalog.settings import CHOICES_YES, PRODUCT_WITH_VARIANTS, PROPERTY_VALUE_TYPE_VARIANT, VARIANT
 
-pytestmark = pytest.mark.django_db
-
-
-@pytest.fixture(autouse=True)
-def shop(settings, tmp_path):
-    """LFS's default shop, files stored in a temporary folder; the cache is emptied as products are cached by id,
-    and SQLite hands out the same ids again after a test's rollback."""
-    settings.MEDIA_ROOT = str(tmp_path)
-    cache.clear()
-    call_command("loaddata", "lfs_shop.xml", verbosity=0)
+pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("shop", "media_root")]
 
 
 @pytest.fixture

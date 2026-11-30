@@ -21,13 +21,6 @@ pytestmark = pytest.mark.django_db
 LIST = reverse("lfs_manage_customers")
 
 
-@pytest.fixture
-def manager(client, admin_user, shop):
-    """A test client logged in as a shop manager."""
-    client.force_login(admin_user)
-    return client
-
-
 def customer(firstname: str, lastname: str = "Doe", joined=None, email=None, session: str = "") -> Customer:
     """A registered customer with an address."""
     user = User.objects.create_user(firstname.lower(), email=email or f"{firstname.lower()}@example.com")

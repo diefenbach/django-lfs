@@ -2,32 +2,13 @@
 needs but a shipping address does not."""
 
 import pytest
-from django.contrib.auth.models import AnonymousUser
-from django.contrib.sessions.backends.db import SessionStore
-from django.core.cache import cache
-from django.core.management import call_command
-from django.test import RequestFactory
 
 from lfs.addresses.models import Address
 from lfs.addresses.utils import AddressManagement
 from lfs.core.models import Country
 from lfs.customer.models import Customer
 
-pytestmark = pytest.mark.django_db
-
-
-@pytest.fixture(autouse=True)
-def shop():
-    cache.clear()
-    call_command("loaddata", "lfs_shop.xml", verbosity=0)
-
-
-@pytest.fixture
-def request_():
-    request = RequestFactory().get("/")
-    request.user = AnonymousUser()
-    request.session = SessionStore()
-    return request
+pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("shop")]
 
 
 def address(country="de", **fields):

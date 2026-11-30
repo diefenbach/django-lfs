@@ -4,11 +4,7 @@ customer tax) and the delivery time a product or cart item shows."""
 import datetime
 
 import pytest
-from django.contrib.auth.models import AnonymousUser
-from django.contrib.sessions.backends.db import SessionStore
 from django.core.cache import cache
-from django.core.management import call_command
-from django.test import RequestFactory
 
 from lfs.cart import utils as cart_utils
 from lfs.cart.models import CartItem
@@ -29,26 +25,10 @@ from lfs.shipping import utils
 from lfs.shipping.models import ShippingMethod, ShippingMethodPrice
 from lfs.tax.models import Tax
 
-pytestmark = pytest.mark.django_db
+pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("shop")]
 
 GROSS = "lfs.shipping.calculator.GrossShippingMethodPriceCalculator"
 NET = "lfs.shipping.calculator.NetShippingMethodPriceCalculator"
-
-
-@pytest.fixture(autouse=True)
-def shop():
-    """LFS's default shop; the cache is emptied as carts, criteria and shipping methods are cached by id."""
-    cache.clear()
-    call_command("loaddata", "lfs_shop.xml", verbosity=0)
-
-
-@pytest.fixture
-def request_():
-    request = RequestFactory().get("/")
-    request.user = AnonymousUser()
-    request.session = SessionStore()
-    request.session.save()
-    return request
 
 
 def days(min_, max_):

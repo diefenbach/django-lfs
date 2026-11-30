@@ -13,13 +13,6 @@ pytestmark = pytest.mark.django_db
 LIST = reverse("lfs_manage_reviews")
 
 
-@pytest.fixture
-def manager(client, admin_user, shop):
-    """A test client logged in as a shop manager."""
-    client.force_login(admin_user)
-    return client
-
-
 def review(name: str, product: str = "Lamp", active: bool = True, score: float = 4.0) -> Review:
     """Create a review by ``name`` of the product called ``product``."""
     content = Product.objects.get_or_create(slug=product.lower(), defaults={"name": product})[0]

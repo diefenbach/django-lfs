@@ -6,7 +6,6 @@ import hashlib
 import pytest
 from django.core.cache import cache
 from django.core.files.base import ContentFile
-from django.core.management import call_command
 from django.http import Http404
 
 from lfs.addresses.models import Address
@@ -24,14 +23,7 @@ from lfs.order.models import Order, OrderItem
 from lfs.order.settings import PAID
 from lfs.page.models import Page
 
-pytestmark = pytest.mark.django_db
-
-
-@pytest.fixture(autouse=True)
-def shop(settings, tmp_path):
-    settings.MEDIA_ROOT = str(tmp_path)
-    cache.clear()
-    call_command("loaddata", "lfs_shop.xml", verbosity=0)
+pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("shop", "media_root")]
 
 
 class TestLookup:

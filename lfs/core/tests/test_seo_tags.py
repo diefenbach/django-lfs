@@ -5,7 +5,6 @@ from io import BytesIO
 
 import pytest
 from django.core.files.base import ContentFile
-from django.core.management import call_command
 from django.template import Context, Template
 from django.test import RequestFactory
 from PIL import Image as PILImage
@@ -36,12 +35,6 @@ def render(source, **context):
     """Render a template snippet that loads lfs_seo_tags."""
     request = RequestFactory().get("/")
     return Template("{% load lfs_seo_tags %}" + source).render(Context({"request": request, **context}))
-
-
-@pytest.fixture
-def shop(db):
-    """The default shop, which saving products needs."""
-    call_command("loaddata", "lfs_shop.xml", verbosity=0)
 
 
 @pytest.fixture

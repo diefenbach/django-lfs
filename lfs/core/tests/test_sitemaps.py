@@ -5,8 +5,6 @@ import importlib
 import re
 
 import pytest
-from django.core.cache import cache
-from django.core.management import call_command
 
 from lfs.catalog.models import Category, Product
 from lfs.catalog.settings import PRODUCT_WITH_VARIANTS, VARIANT
@@ -14,13 +12,7 @@ from lfs.core import sitemaps
 from lfs.manufacturer.models import Manufacturer
 from lfs.page.models import Page
 
-pytestmark = pytest.mark.django_db
-
-
-@pytest.fixture(autouse=True)
-def shop():
-    cache.clear()
-    call_command("loaddata", "lfs_shop.xml", verbosity=0)
+pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("shop")]
 
 
 def locations(client):

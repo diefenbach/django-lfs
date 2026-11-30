@@ -15,13 +15,6 @@ pytestmark = pytest.mark.django_db
 PAGE = reverse("lfs_manage_featured")
 
 
-@pytest.fixture
-def manager(client, admin_user, shop):
-    """A test client logged in as a shop manager."""
-    client.force_login(admin_user)
-    return client
-
-
 def product(name: str, **kwargs) -> Product:
     return Product.objects.create(name=name, slug=name.lower().replace(" ", "-"), **kwargs)
 

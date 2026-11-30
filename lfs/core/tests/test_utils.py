@@ -6,11 +6,7 @@ import json
 from urllib.parse import unquote
 
 import pytest
-from django.contrib.auth.models import AnonymousUser
 from django.contrib.redirects.models import Redirect
-from django.contrib.sessions.backends.db import SessionStore
-from django.core.cache import cache
-from django.core.management import call_command
 from django.core.paginator import Paginator
 from django.test import RequestFactory
 from django.utils.translation import gettext_lazy
@@ -19,21 +15,7 @@ from lfs.catalog.models import Category, Product
 from lfs.core import utils
 from lfs.core.models import Shop
 
-pytestmark = pytest.mark.django_db
-
-
-@pytest.fixture(autouse=True)
-def shop():
-    cache.clear()
-    call_command("loaddata", "lfs_shop.xml", verbosity=0)
-
-
-@pytest.fixture
-def request_():
-    request = RequestFactory().get("/")
-    request.user = AnonymousUser()
-    request.session = SessionStore()
-    return request
+pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("shop")]
 
 
 class TestAtof:

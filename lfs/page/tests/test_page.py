@@ -3,8 +3,6 @@ pages in the navigation, their meta tags and where their portlets come from."""
 
 import pytest
 from django.contrib.auth.models import User
-from django.core.cache import cache
-from django.core.management import call_command
 from django.urls import reverse
 
 from lfs.core.utils import get_default_shop
@@ -14,10 +12,8 @@ pytestmark = pytest.mark.django_db
 
 
 @pytest.fixture(autouse=True)
-def root():
+def root(shop):
     """LFS's default shop with its root page (id 1), as lfs_init creates it."""
-    cache.clear()
-    call_command("loaddata", "lfs_shop.xml", verbosity=0)
     return Page.objects.create(id=1, title="Root", slug="", active=True, exclude_from_navigation=True)
 
 

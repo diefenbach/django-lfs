@@ -12,13 +12,6 @@ pytestmark = pytest.mark.django_db
 COUNTRY = "lfs.criteria.models.CountryCriterion"
 
 
-@pytest.fixture
-def manager(client, admin_user, shop):
-    """A test client logged in as a shop manager."""
-    client.force_login(admin_user)
-    return client
-
-
 def selected_type(html: str) -> str:
     """Return the criterion type selected in a rendered criterion row."""
     return re.search(r'<option selected="selected" value="([^"]+)">', html).group(1)

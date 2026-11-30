@@ -3,19 +3,10 @@
 The default country is cached; the management clears the cache when the shop is changed (signal shop_changed)."""
 
 import pytest
-from django.core.cache import cache
-from django.core.management import call_command
 
-from lfs.core.models import Country, Shop
+from lfs.core.models import Country
 
 pytestmark = pytest.mark.django_db
-
-
-@pytest.fixture
-def shop():
-    cache.clear()
-    call_command("loaddata", "lfs_shop.xml", verbosity=0)
-    return Shop.objects.get()
 
 
 @pytest.mark.parametrize(

@@ -9,20 +9,7 @@ from django.urls import reverse
 
 from lfs.catalog.models import File, StaticBlock
 
-pytestmark = pytest.mark.django_db
-
-
-@pytest.fixture(autouse=True)
-def media_root(settings, tmp_path):
-    """Store uploaded files in a temporary folder."""
-    settings.MEDIA_ROOT = str(tmp_path)
-
-
-@pytest.fixture
-def manager(client, admin_user, shop):
-    """A test client logged in as a shop manager."""
-    client.force_login(admin_user)
-    return client
+pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("media_root")]
 
 
 @pytest.fixture

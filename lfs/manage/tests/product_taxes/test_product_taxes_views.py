@@ -11,13 +11,6 @@ from lfs.tax.models import Tax
 pytestmark = pytest.mark.django_db
 
 
-@pytest.fixture
-def manager(client, admin_user, shop):
-    """A test client logged in as a shop manager."""
-    client.force_login(admin_user)
-    return client
-
-
 @pytest.fixture(autouse=True)
 def no_taxes(db):
     """Start without the taxes other fixtures bring."""
