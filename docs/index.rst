@@ -11,6 +11,7 @@ Introduction
    introduction/installation.rst
    introduction/production.rst
    introduction/upgrade_notes.rst
+   introduction/release_notes.rst
    introduction/getting_started.rst
 
 .. _index_users:

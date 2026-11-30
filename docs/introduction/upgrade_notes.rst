@@ -5,7 +5,7 @@ Upgrade notes
 =============
 
 Below is a description of changes that are useful to know about when upgrading LFS to a newer version. The full
-list of changes is in ``HISTORY.txt``.
+list of changes is in the :doc:`release_notes`.
 
 Upgrading from 1.1 to 1.2
 =========================
