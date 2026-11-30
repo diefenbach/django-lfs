@@ -1,6 +1,7 @@
 # django imports
 import hashlib
 
+from django.core.exceptions import FieldDoesNotExist
 from django.db import models
 from django.db.models.query import QuerySet
 from django.conf import settings
@@ -36,32 +37,51 @@ class SimpleCacheManager(models.Manager):
         return SimpleCacheQuerySet(self.model)
 
 
-def lfs_get_object(klass, *args, **kwargs):
-    """
-    Uses get() to return an object, or raises a Http404 exception if the object
-    does not exist.
+def object_cache_key(model: type[models.Model], **lookup: object) -> str:
+    """Returns the cache key under which ``lfs_get_object`` keeps the object of ``model`` found by ``lookup``.
 
-    klass may be a Model, Manager, or QuerySet object. All other passed
-    arguments and keyword arguments are used in the get() query.
-
-    Note: Like with get(), an MultipleObjectsReturned will be raised if more than one
-    object is found.
+    The key names the fields, so that ``pk=5`` and ``slug="5"`` do not share it; ``id`` counts as ``pk``.
     """
-    cache_key = "%s-%s-%s" % (
-        force_str(settings.CACHE_MIDDLEWARE_KEY_PREFIX),
-        klass.__name__.lower(),
-        force_str(list(kwargs.values())[0]),
+    fields = ",".join(
+        "%s=%s" % ("pk" if field == "id" else field, force_str(value)) for field, value in sorted(lookup.items())
     )
+    key = "%s-%s-%s" % (force_str(settings.CACHE_MIDDLEWARE_KEY_PREFIX), model.__name__.lower(), fields)
+    return hashlib.md5(key.encode("utf-8")).hexdigest()
 
-    cache_key = hashlib.md5(cache_key.encode("utf-8")).hexdigest()
+
+def delete_object_cache(instance: models.Model, slug: str | None = None) -> None:
+    """Deletes ``instance`` from the object cache, as kept by id and, for models with a slug, by ``slug`` (default:
+    the instance's current slug)."""
+    model = type(instance)
+    cache.delete(object_cache_key(model, pk=instance.pk))
+    if has_slug(model):
+        cache.delete(object_cache_key(model, slug=instance.slug if slug is None else slug))
+
+
+def has_slug(model: type[models.Model]) -> bool:
+    """Returns whether ``model`` has a field ``slug``, by which the shop looks its objects up."""
+    try:
+        model._meta.get_field("slug")
+    except FieldDoesNotExist:
+        return False
+    return True
+
+
+def lfs_get_object(klass, **kwargs):
+    """
+    Returns the object of ``klass`` (a Model, Manager or QuerySet) matching the keyword arguments, or None.
+
+    The object is kept in the cache under ``object_cache_key``; the cache listeners delete it when the object is
+    saved or deleted. Like with get(), MultipleObjectsReturned is raised if more than one object is found.
+    """
+    queryset = _get_queryset(klass)
+    cache_key = object_cache_key(queryset.model, **kwargs)
     object = cache.get(cache_key)
     if object is not None:
         return object
 
-    queryset = _get_queryset(klass)
-
     try:
-        object = queryset.get(*args, **kwargs)
+        object = queryset.get(**kwargs)
     except queryset.model.DoesNotExist:
         return None
     else:
@@ -69,37 +89,15 @@ def lfs_get_object(klass, *args, **kwargs):
         return object
 
 
-def lfs_get_object_or_404(klass, *args, **kwargs):
+def lfs_get_object_or_404(klass, **kwargs):
     """
-    Uses get() to return an object, or raises a Http404 exception if the object
-    does not exist.
-
-    klass may be a Model, Manager, or QuerySet object. All other passed
-    arguments and keyword arguments are used in the get() query.
-
-    Note: Like with get(), an MultipleObjectsReturned will be raised if more than one
-    object is found.
+    Like ``lfs_get_object``, but raises Http404 if no object matches.
     """
-    cache_key = "%s-%s-%s" % (
-        force_str(settings.CACHE_MIDDLEWARE_KEY_PREFIX),
-        klass.__name__.lower(),
-        force_str(list(kwargs.values())[0]),
-    )
-
-    cache_key = hashlib.md5(cache_key.encode("utf-8")).hexdigest()
-    object = cache.get(cache_key)
-
-    if object is not None:
-        return object
-
-    queryset = _get_queryset(klass)
-    try:
-        object = queryset.get(*args, **kwargs)
-    except queryset.model.DoesNotExist:
-        raise Http404("No %s matches the given query." % queryset.model._meta.object_name)
-    else:
-        cache.set(cache_key, object)
-        return object
+    object = lfs_get_object(klass, **kwargs)
+    if object is None:
+        model = _get_queryset(klass).model
+        raise Http404("No %s matches the given query." % model._meta.object_name)
+    return object
 
 
 def clear_cache():

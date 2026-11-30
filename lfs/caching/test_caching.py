@@ -5,9 +5,11 @@ import hashlib
 
 import pytest
 from django.core.cache import cache
+from django.core.files.base import ContentFile
 from django.core.management import call_command
 from django.http import Http404
 
+from lfs.addresses.models import Address
 from lfs.caching.utils import (
     clear_cache,
     delete_cache,
@@ -16,7 +18,11 @@ from lfs.caching.utils import (
     lfs_get_object,
     lfs_get_object_or_404,
 )
-from lfs.catalog.models import Category, Product
+from lfs.catalog.models import Category, File, Product
+from lfs.manufacturer.models import Manufacturer
+from lfs.order.models import Order
+from lfs.order.settings import PAID
+from lfs.page.models import Page
 
 pytestmark = pytest.mark.django_db
 
@@ -42,8 +48,55 @@ class TestLookup:
         with pytest.raises(Http404):
             lfs_get_object_or_404(Product, slug="zażółćgęśląjaźń")
 
+    def test_lookups_by_id_and_by_slug_do_not_mix_up_objects(self):
+        first = Product.objects.create(name="First", slug="first")
+        numbered = Product.objects.create(name="Numbered", slug=str(first.pk))
+
+        assert lfs_get_object_or_404(Product, pk=first.pk) == first
+        assert lfs_get_object_or_404(Product, slug=str(first.pk)) == numbered
+        assert lfs_get_object(Product, slug=str(first.pk)) == numbered
+
 
 class TestChangesShowAtOnce:
+    def test_a_changed_manufacturer(self):
+        maker = Manufacturer.objects.create(name="Maker", slug="maker")
+        lfs_get_object_or_404(Manufacturer, slug="maker")
+
+        maker.name = "Renamed"
+        maker.save()
+
+        assert lfs_get_object_or_404(Manufacturer, slug="maker").name == "Renamed"
+        assert lfs_get_object_or_404(Manufacturer, pk=maker.pk).name == "Renamed"
+
+    def test_an_order_paid_outside_the_management(self):
+        order = Order.objects.create(
+            invoice_address=Address.objects.create(), shipping_address=Address.objects.create()
+        )
+        lfs_get_object_or_404(Order, pk=order.pk)
+
+        order.state = PAID
+        order.save()
+
+        assert lfs_get_object_or_404(Order, pk=order.pk).state == PAID
+
+    def test_a_replaced_download_file(self):
+        manual = File.objects.create(title="Manual", slug="manual")
+        manual.file.save("v1.pdf", ContentFile(b"%PDF 1"))
+        lfs_get_object_or_404(File, pk=manual.pk)
+
+        manual.file.save("v2.pdf", ContentFile(b"%PDF 2"))
+
+        assert lfs_get_object_or_404(File, pk=manual.pk).file.name == manual.file.name
+
+    def test_a_deleted_page_is_gone(self):
+        page = Page.objects.create(title="Imprint", slug="imprint", active=True)
+        lfs_get_object_or_404(Page, slug="imprint")
+
+        page.delete()
+
+        with pytest.raises(Http404):
+            lfs_get_object_or_404(Page, slug="imprint")
+
     @pytest.mark.parametrize("model, fields", [(Product, {"name": "Spade"}), (Category, {"name": "Tools"})])
     def test_the_old_slug_of_a_renamed_object_is_gone(self, model, fields):
         obj = model.objects.create(slug="old", **fields)
