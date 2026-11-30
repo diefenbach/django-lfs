@@ -9,10 +9,6 @@ from playwright.sync_api import Page, expect
 
 from lfs.catalog.models import File, StaticBlock
 
-MODAL_MISSING = (
-    "Bug: the static block page includes only the XL modal, but its Add and Delete buttons open the large one "
-    "(#modal-body-lg), so nothing happens."
-)
 PAGE_IN_MODAL = (
     "Bug: StaticBlockCreateView answers the modal's htmx request with a plain redirect instead of HX-Redirect, so "
     "the whole static block page is rendered inside the modal."
@@ -62,7 +58,7 @@ def test_manager_creates_first_static_block(manager_page: Page, shop) -> None:
     expect(manager_page.get_by_role("dialog")).to_be_hidden()
 
 
-@pytest.mark.xfail(reason=MODAL_MISSING, strict=True)
+@pytest.mark.xfail(reason=PAGE_IN_MODAL, strict=True)
 def test_manager_adds_another_static_block(
     manager_page: Page, static_block: StaticBlock
 ) -> None:
@@ -99,7 +95,6 @@ def test_manager_edits_name_and_text_of_static_block(
     assert "Free shipping" not in static_block.html
 
 
-@pytest.mark.xfail(reason=MODAL_MISSING, strict=True)
 def test_manager_deletes_static_block(
     manager_page: Page, static_block: StaticBlock
 ) -> None:
