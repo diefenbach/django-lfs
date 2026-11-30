@@ -84,7 +84,7 @@
                             {% with prop=pd.property pg=pd.property_group %}
                                 <div class="col-12 col-md-6">
                                     <label class="form-label small">{% if pg %}[{{ pg.name }}]{% endif %} {{ prop.name }}</label>
-                                    <select class="form-select form-select-sm" name="property_{{ pg.id|default_if_none:0 }}_{{ prop.id }}">
+                                    <select class="form-select form-select-sm" name="property_{% if pg %}{{ pg.id }}{% else %}0{% endif %}_{{ prop.id }}">
                                         <option value="all">{% trans "All" %}</option>
                                         <option value="">---</option>
                                         {% for opt in prop.options.all %}
