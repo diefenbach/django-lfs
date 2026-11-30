@@ -22,12 +22,6 @@ from lfs.voucher.settings import ABSOLUTE
 
 
 @pytest.fixture
-def rose_bush(tax: Tax) -> Product:
-    """An active product that costs 12.50 (gross)."""
-    return Product.objects.create(name="Rose Bush", slug="rose-bush", sku="rose", price=12.5, tax=tax, active=True)
-
-
-@pytest.fixture
 def standard_shipping(tax: Tax) -> ShippingMethod:
     """The only shipping method, for 4.90 (gross)."""
     return ShippingMethod.objects.create(name="Standard", active=True, price=4.9, tax=tax)

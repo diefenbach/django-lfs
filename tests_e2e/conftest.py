@@ -16,6 +16,7 @@ from django.core.management import call_command
 from django.test import Client
 from playwright.sync_api import Browser, Page
 
+from lfs.catalog.models import Product
 from lfs.core.models import Country, Shop
 from lfs.core.utils import get_default_shop
 from lfs.tax.models import Tax
@@ -89,3 +90,9 @@ def visitor_page(browser: Browser, live_server, shop: Shop) -> Iterator[Page]:
     page = context.new_page()
     yield page
     context.close()
+
+
+@pytest.fixture
+def rose_bush(tax: Tax) -> Product:
+    """An active product that costs 12.50 (gross)."""
+    return Product.objects.create(name="Rose Bush", slug="rose-bush", sku="rose", price=12.5, tax=tax, active=True)
