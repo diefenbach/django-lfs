@@ -31,10 +31,3 @@ def pages_view(request, template_name="lfs/page/pages.html"):
             "page": Page.objects.get(pk=1),
         },
     )
-
-
-def popup_view(request, slug, template_name="lfs/page/popup.html"):
-    """Displays page with passed slug"""
-    page = lfs_get_object_or_404(Page, slug=slug)
-
-    return render(request, template_name, {"page": page})
