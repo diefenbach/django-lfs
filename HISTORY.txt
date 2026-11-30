@@ -11,6 +11,8 @@ Changed
   categories.
 
 Fixed
+* Management: "Add variants" creates the variants of a product's local properties again. The form named their
+  select fields ``property__<id>`` instead of ``property_0_<id>``, so no variant was created.
 * A customer who changes their password stays logged in. Before, Django ended the session, and the customer landed
   on the login page.
 * The checkout's voucher messages are in the shop's language. They were German in every shop; a German shop now
