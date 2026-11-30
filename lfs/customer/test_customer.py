@@ -238,6 +238,18 @@ class TestAccountPages:
         jane.user.refresh_from_db()
         assert jane.user.check_password("Neu-Passwort-7")
 
+    def test_the_customer_stays_logged_in_after_changing_the_password(self, client, jane):
+        """Django logs a session out when the password changes, unless the view updates the session's hash."""
+        client.post(
+            reverse("lfs_my_password"),
+            {"old_password": "secret", "new_password1": "Neu-Passwort-7", "new_password2": "Neu-Passwort-7"},
+        )
+
+        response = client.get(reverse("lfs_my_password"))
+
+        assert response.status_code == 200
+        assert response.context["user"] == jane.user
+
     def test_a_wrong_old_password_keeps_the_password(self, client, jane):
         response = client.post(
             reverse("lfs_my_password"),

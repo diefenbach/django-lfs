@@ -11,6 +11,8 @@ Changed
   categories.
 
 Fixed
+* A customer who changes their password stays logged in. Before, Django ended the session, and the customer landed
+  on the login page.
 * The checkout's voucher messages are in the shop's language. They were German in every shop; a German shop now
   says "Der Gutschein ist gültig." instead of "Ihr Gutschein wurde erfolgreich eingelöst." and "Dieser Gutschein
   existiert nicht" instead of "Dieser Gutschein ist nicht gültig.".

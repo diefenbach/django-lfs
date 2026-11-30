@@ -3,6 +3,7 @@ import datetime
 from urllib.parse import urlparse
 
 # django imports
+from django.contrib.auth import update_session_auth_hash
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import PasswordChangeForm
 from django.contrib.auth.models import User
@@ -274,6 +275,8 @@ def password(request, template_name="lfs/customer/password.html"):
         form = PasswordChangeForm(request.user, request.POST)
         if form.is_valid():
             form.save()
+            # Without this, Django logs the session out, as its password hash no longer matches.
+            update_session_auth_hash(request, form.user)
             return lfs.core.utils.set_message_cookie(
                 reverse("lfs_my_password"), msg=_("Your password has been changed.")
             )
