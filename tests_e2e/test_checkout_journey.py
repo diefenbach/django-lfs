@@ -1,6 +1,7 @@
 """Buying in the shop: as a guest (the manager then finds the order in the management interface), after
-registering during checkout, and as a customer who logs in."""
+registering during checkout, as a customer who logs in, and with a voucher."""
 
+import datetime
 import re
 import time
 
@@ -16,6 +17,8 @@ from lfs.customer.models import Customer
 from lfs.order.models import Order
 from lfs.shipping.models import ShippingMethod
 from lfs.tax.models import Tax
+from lfs.voucher.models import Voucher
+from lfs.voucher.settings import ABSOLUTE
 
 
 @pytest.fixture
@@ -210,3 +213,62 @@ def test_login_with_wrong_password_is_refused(visitor_page: Page, customer: Cust
     expect(visitor_page.get_by_role("banner").get_by_role("link", name="Login")).to_be_visible()
     visitor_page.goto("/my-orders/")
     expect(visitor_page.get_by_role("button", name="My account")).to_have_count(0)
+
+
+@pytest.fixture
+def voucher(tax: Tax) -> Voucher:
+    """A voucher worth 5.00, valid for a month from today."""
+    today = datetime.date.today()
+    return Voucher.objects.create(
+        number="SPRING5",
+        kind_of=ABSOLUTE,
+        value=5,
+        tax=tax,
+        active=True,
+        start_date=today,
+        end_date=today + datetime.timedelta(days=30),
+    )
+
+
+def go_to_review(page: Page) -> None:
+    """Checks out the rose bush as a guest up to the last step, where a voucher can be entered."""
+    start_checkout(page)
+    page.get_by_role("main").get_by_role("link", name="Checkout").click()
+    fill_invoice_address(page)
+    page.get_by_role("button", name="Next").click()
+    page.get_by_role("button", name="Next").click()
+    expect(page.get_by_role("heading", name="Review and order")).to_be_visible()
+
+
+def test_visitor_redeems_a_voucher(visitor_page: Page, rose_bush: Product, standard_shipping, voucher: Voucher) -> None:
+    go_to_review(visitor_page)
+    review = visitor_page.get_by_role("main")
+    expect(review.get_by_text("Total: 17.40 EUR")).to_be_visible()
+
+    review.get_by_role("textbox", name="Voucher code").fill("SPRING5")
+    review.get_by_role("button", name="Apply").click()
+
+    expect(review.get_by_text("The voucher is valid.")).to_be_visible()
+    # 12.50 plus 4.90 shipping minus 5.00
+    expect(review.get_by_text("Total: 12.40 EUR")).to_be_visible()
+    review.get_by_role("button", name="Buy now").click()
+
+    expect(visitor_page.get_by_role("heading", name="Thank you!")).to_be_visible()
+    order = Order.objects.get()
+    assert (order.voucher_number, order.voucher_price, order.price) == ("SPRING5", 5.0, pytest.approx(12.40))
+    voucher.refresh_from_db()
+    assert voucher.used_amount == 1
+
+
+def test_an_unknown_voucher_is_refused(visitor_page: Page, rose_bush: Product, standard_shipping, voucher) -> None:
+    go_to_review(visitor_page)
+    review = visitor_page.get_by_role("main")
+
+    review.get_by_role("textbox", name="Voucher code").fill("WINTER5")
+    review.get_by_role("button", name="Apply").click()
+
+    expect(review.get_by_text("The voucher doesn't exist.")).to_be_visible()
+    expect(review.get_by_text("Total: 17.40 EUR")).to_be_visible()
+    review.get_by_role("button", name="Buy now").click()
+    expect(visitor_page.get_by_role("heading", name="Thank you!")).to_be_visible()
+    assert (Order.objects.get().voucher_number, Order.objects.get().price) == ("", pytest.approx(17.40))
