@@ -278,6 +278,16 @@ class TestAddresses:
         jane.refresh_from_db()
         assert jane.selected_invoice_address.lastname == "Doe"
 
+    @pytest.mark.parametrize("field, country, code", [("invoice", "FR", "75001"), ("shipping", "GB", "SW1A 1AA")])
+    def test_a_country_the_shop_does_not_serve_is_refused(self, client, jane, field, country, code):
+        data = addresses(**{f"{field}-country": country, f"{field}-code": code, f"{field}-state": "Somewhere"})
+
+        response = client.post(reverse("lfs_my_addresses"), data)
+
+        assert response.status_code == 200
+        jane.refresh_from_db()
+        assert getattr(jane, f"selected_{field}_address").country.code == "de"
+
 
 class TestCustomerOfARequest:
     def test_a_visitor_gets_a_customer_with_addresses_in_the_default_country(self):
