@@ -1,7 +1,7 @@
 import math
 import logging
 
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 
 
 from django import template
@@ -161,27 +161,32 @@ def sorting(context):
 
 @register.inclusion_tag("lfs/catalog/breadcrumbs.html", takes_context=True)
 def breadcrumbs(context, obj, current_page=""):
-    """ """
+    """Returns the breadcrumbs for a category, product, page, manufacturer or plain text.
+
+    For a category or a product ``current_page`` (e.g. "Add Review") is added as the last entry. The chain of a
+    category is cached by its slug without the current page.
+    """
+    current = [{"name": current_page}] if current_page else []
     if isinstance(obj, Category):
         cache_key = "%s-category-breadcrumbs-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, obj.slug)
-        objects = cache.get(cache_key)
-        if objects is not None:
-            return {**objects, "request": context.get("request")}
-        objects = [current_page] if current_page else []
-        while obj is not None:
-            objects.insert(
-                0,
-                {
-                    "name": obj.name,
-                    "url": obj.get_absolute_url(),
-                },
-            )
-            obj = obj.parent
+        cached = cache.get(cache_key)
+        if cached is None:
+            objects = []
+            while obj is not None:
+                objects.insert(
+                    0,
+                    {
+                        "name": obj.name,
+                        "url": obj.get_absolute_url(),
+                    },
+                )
+                obj = obj.parent
+            cached = {"objects": objects}
+            cache.set(cache_key, cached)
 
         result = {
-            "objects": objects,
+            "objects": list(cached["objects"]) + current,
         }
-        cache.set(cache_key, result)
     elif isinstance(obj, Product):
         request = context.get("request")
         objects = [
@@ -217,7 +222,7 @@ def breadcrumbs(context, obj, current_page=""):
                     category = category.parent
 
         result = {
-            "objects": objects,
+            "objects": objects + current,
         }
     elif isinstance(obj, Page):
         objects = []
@@ -585,10 +590,10 @@ def currency(value, request=None, grouping=True):
         str: The formatted currency string with the currency symbol and value.
     """
     try:
-        num = Decimal(value)
-        rounded_num = num.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
-    except:
-        rounded_num = 0
+        rounded_num = Decimal(value).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    except (InvalidOperation, TypeError, ValueError):
+        # No price (None) or no number: shown as zero, formatted like any other price.
+        rounded_num = Decimal("0.00")
 
     currency = getattr(settings, "LFS_CURRENCY", "EUR")
     price = formats.localize(rounded_num)
@@ -598,11 +603,13 @@ def currency(value, request=None, grouping=True):
 
 @register.filter
 def decimal_l10n(value, digits=2):
-    """Returns the decimal value of value based on current locale."""
+    """Returns value rounded half up to the given number of digits and formatted for the current locale.
+
+    A value that is no number is returned as it is.
+    """
     try:
-        num = Decimal(value)
-        rounded_num = num.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
-    except:
+        rounded_num = Decimal(value).quantize(Decimal(1).scaleb(-int(digits)), rounding=ROUND_HALF_UP)
+    except (InvalidOperation, TypeError, ValueError):
         rounded_num = value
 
     return formats.localize(rounded_num)
@@ -612,12 +619,13 @@ def decimal_l10n(value, digits=2):
 def quantity(quantity):
     """Removes the decimal places when they are zero.
 
-    Means "1.0" is transformed to "1", whereas "1.1" is not transformed at all.
+    Means "1.0" is transformed to "1", whereas "1.1" and "1.05" are not transformed at all.
     """
-    if str(quantity).find(".0") == -1:
+    try:
+        number = float(quantity)
+    except (TypeError, ValueError):
         return quantity
-    else:
-        return int(float(quantity))
+    return int(number) if number.is_integer() else quantity
 
 
 @register.filter
@@ -941,14 +949,11 @@ def lfs_form(context, form):
 
 
 @register.filter(name="get_pay_link", is_safe=True)
-def get_pay_link(order, request):
-    """Returns pay link for given order."""
-    return order.get_pay_link(request)
-
-
-@register.filter(name="get_pay_link", is_safe=True)
 def get_forced_pay_link(order, request=None, force_paid=False):
-    """Only return pay link for not paid orders unless force_paid=True"""
+    """Returns the pay link of an order that can still be paid, or of any order with force_paid=True; else "".
+
+    Registered as the filter ``get_pay_link``.
+    """
     if force_paid or order.can_be_paid():
         return order.get_pay_link(request)
     return ""
