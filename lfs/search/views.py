@@ -1,6 +1,7 @@
 import json
 
 from django.apps import apps
+from django.conf import settings
 from django.core.paginator import EmptyPage
 from django.core.paginator import InvalidPage
 from django.core.paginator import Paginator
@@ -97,10 +98,9 @@ def search(request: HttpRequest, template_name: str = "lfs/search/search_results
     products = Product.objects.filter(product_search_query(q)).distinct()
     amount_of_products = products.count()
 
-    # Sorting
-    sorting = request.session.get("sorting")
-    if sorting:
-        products = products.order_by(sorting)
+    # Sorting: the customer's choice, else the shop's default (as in categories)
+    sorting = request.session.get("sorting") or getattr(settings, "LFS_PRODUCTS_SORTING", "effective_price")
+    products = products.order_by(sorting)
 
     # prepare paginator
     paginator = Paginator(products, 10)
