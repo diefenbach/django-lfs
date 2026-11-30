@@ -161,27 +161,32 @@ def sorting(context):
 
 @register.inclusion_tag("lfs/catalog/breadcrumbs.html", takes_context=True)
 def breadcrumbs(context, obj, current_page=""):
-    """ """
+    """Returns the breadcrumbs for a category, product, page, manufacturer or plain text.
+
+    For a category or a product ``current_page`` (e.g. "Add Review") is added as the last entry. The chain of a
+    category is cached by its slug without the current page.
+    """
+    current = [{"name": current_page}] if current_page else []
     if isinstance(obj, Category):
         cache_key = "%s-category-breadcrumbs-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, obj.slug)
-        objects = cache.get(cache_key)
-        if objects is not None:
-            return {**objects, "request": context.get("request")}
-        objects = [current_page] if current_page else []
-        while obj is not None:
-            objects.insert(
-                0,
-                {
-                    "name": obj.name,
-                    "url": obj.get_absolute_url(),
-                },
-            )
-            obj = obj.parent
+        cached = cache.get(cache_key)
+        if cached is None:
+            objects = []
+            while obj is not None:
+                objects.insert(
+                    0,
+                    {
+                        "name": obj.name,
+                        "url": obj.get_absolute_url(),
+                    },
+                )
+                obj = obj.parent
+            cached = {"objects": objects}
+            cache.set(cache_key, cached)
 
         result = {
-            "objects": objects,
+            "objects": list(cached["objects"]) + current,
         }
-        cache.set(cache_key, result)
     elif isinstance(obj, Product):
         request = context.get("request")
         objects = [
@@ -217,7 +222,7 @@ def breadcrumbs(context, obj, current_page=""):
                     category = category.parent
 
         result = {
-            "objects": objects,
+            "objects": objects + current,
         }
     elif isinstance(obj, Page):
         objects = []

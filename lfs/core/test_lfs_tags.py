@@ -240,10 +240,25 @@ class TestBreadcrumbs:
         assert self.names(result) == ["Clothes", "Shirts"]
         assert result["objects"][0]["url"] == "/category-clothes/"
 
-    def test_a_product_lists_its_category(self, clothes, request_):
+    def test_the_current_page_follows_a_category_and_is_not_kept_for_the_next_call(self, clothes, request_):
+        _, shirts, _ = clothes
+
+        first = lfs_tags.breadcrumbs({"request": request_}, shirts, "Page 2")
+        second = lfs_tags.breadcrumbs({"request": request_}, shirts)
+
+        assert self.names(first) == ["Clothes", "Shirts", "Page 2"]
+        assert self.names(second) == ["Clothes", "Shirts"]
+
+    def test_a_product_lists_its_category_and_the_current_page(self, clothes, request_):
         *_, shirt = clothes
 
         assert self.names(lfs_tags.breadcrumbs({"request": request_}, shirt)) == ["Clothes", "Shirts", "Shirt"]
+        assert self.names(lfs_tags.breadcrumbs({"request": request_}, shirt, "Add Review")) == [
+            "Clothes",
+            "Shirts",
+            "Shirt",
+            "Add Review",
+        ]
 
     def test_a_product_visited_from_its_manufacturer_lists_the_manufacturer(self, clothes, request_):
         *_, shirt = clothes
