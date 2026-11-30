@@ -86,6 +86,19 @@ class TestValidShippingMethods:
 
         assert utils.get_valid_shipping_methods(request_) == [standard, express]
 
+    def test_a_method_added_or_deactivated_later_is_seen(self, request_, standard):
+        assert utils.get_valid_shipping_methods(request_) == [standard]
+
+        express = ShippingMethod.objects.create(name="Express", active=True, priority=2)
+        assert utils.get_valid_shipping_methods(request_) == [standard, express]
+
+        standard.active = False
+        standard.save()
+        assert utils.get_valid_shipping_methods(request_) == [express]
+
+        express.delete()
+        assert utils.get_valid_shipping_methods(request_) == []
+
     def test_the_first_valid_method_for_a_product_follows_its_weight(self, request_, standard, express):
         WeightCriterion.objects.create(content=standard, value=10.0, operator=LESS_THAN)
         WeightCriterion.objects.create(content=express, value=10.0, operator=GREATER_THAN)

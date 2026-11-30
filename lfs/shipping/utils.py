@@ -117,11 +117,16 @@ def update_to_valid_shipping_method(request, customer, save=False):
             customer.save()
 
 
+def active_shipping_methods_cache_key() -> str:
+    """Returns the cache key of the active shipping methods; the cache listeners delete it when one changes."""
+    return "%s-all-active-shipping-methods" % settings.CACHE_MIDDLEWARE_KEY_PREFIX
+
+
 def get_valid_shipping_methods(request, product=None):
     """Returns a list of all valid shipping methods for the passed request."""
     result = []
 
-    cache_key = "%s-all-active-shipping-methods" % settings.CACHE_MIDDLEWARE_KEY_PREFIX
+    cache_key = active_shipping_methods_cache_key()
     shipping_methods = cache.get(cache_key)
     if shipping_methods is None:
         shipping_methods = ShippingMethod.objects.filter(active=True)
