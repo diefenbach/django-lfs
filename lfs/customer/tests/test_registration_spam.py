@@ -11,14 +11,6 @@ from django.urls import reverse
 from lfs.customer.forms import RegisterForm, sign_form_start
 
 
-@pytest.fixture
-def shop(db):
-    """The default shop the login pages need."""
-    from django.core.management import call_command
-
-    call_command("loaddata", "lfs_shop.xml", verbosity=0)
-
-
 def registration(email: str = "new@example.com", seconds_ago: float = 10, **extra: str) -> dict[str, str]:
     """Return the POST data of a registration whose form was shown ``seconds_ago``."""
     return {

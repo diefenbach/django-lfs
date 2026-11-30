@@ -3,11 +3,7 @@ worth (absolute, a percentage of the cart or of the discounted products' lines),
 discounts that sum up and those that do not are combined, and how they reach the order."""
 
 import pytest
-from django.contrib.auth.models import AnonymousUser
-from django.contrib.sessions.backends.db import SessionStore
 from django.core.cache import cache
-from django.core.management import call_command
-from django.test import RequestFactory
 
 from lfs.cart import utils as cart_utils
 from lfs.cart.models import CartItem
@@ -20,25 +16,9 @@ from lfs.discounts.utils import get_discounts_data, get_valid_discounts
 from lfs.order.utils import add_order
 from lfs.tax.models import Tax
 
+pytestmark = pytest.mark.usefixtures("shop")
+
 ABSOLUTE, PERCENTAGE = DISCOUNT_TYPE_ABSOLUTE, DISCOUNT_TYPE_PERCENTAGE
-
-
-@pytest.fixture(autouse=True)
-def empty_cache():
-    """Start every test with an empty cache: carts and criteria are cached by id, and SQLite hands out the same ids
-    again after a test's rollback."""
-    cache.clear()
-
-
-@pytest.fixture
-def request_(db):
-    """A request of an anonymous visitor with a session, in LFS's default shop."""
-    call_command("loaddata", "lfs_shop.xml", verbosity=0)
-    request = RequestFactory().get("/")
-    request.user = AnonymousUser()
-    request.session = SessionStore()
-    request.session.save()
-    return request
 
 
 def add_to_cart(request, price: float, amount: int = 1) -> Product:

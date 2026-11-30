@@ -4,21 +4,13 @@ variants match too), in which order, page by page; accents are ignored only on P
 import json
 
 import pytest
-from django.core.cache import cache
-from django.core.management import call_command
 from django.urls import reverse
 
 from lfs.catalog.models import Product
 from lfs.catalog.settings import PRODUCT_WITH_VARIANTS, VARIANT
 from lfs.manufacturer.models import Manufacturer
 
-pytestmark = pytest.mark.django_db
-
-
-@pytest.fixture(autouse=True)
-def shop():
-    cache.clear()
-    call_command("loaddata", "lfs_shop.xml", verbosity=0)
+pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("shop")]
 
 
 def product(name, **fields):

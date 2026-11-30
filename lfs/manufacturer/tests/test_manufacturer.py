@@ -2,23 +2,13 @@
 products (sorted, page by page, in its format), its meta tags, and the breadcrumbs of a product visited from it."""
 
 import pytest
-from django.core.cache import cache
-from django.core.management import call_command
 from django.urls import reverse
 
 from lfs.catalog.models import Category, Product
 from lfs.catalog.settings import PRODUCT_WITH_VARIANTS, VARIANT
-from lfs.core.utils import get_default_shop
 from lfs.manufacturer.models import Manufacturer
 
-pytestmark = pytest.mark.django_db
-
-
-@pytest.fixture(autouse=True)
-def shop():
-    cache.clear()
-    call_command("loaddata", "lfs_shop.xml", verbosity=0)
-    return get_default_shop()
+pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("shop")]
 
 
 @pytest.fixture

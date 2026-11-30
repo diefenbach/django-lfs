@@ -2,14 +2,11 @@
 
 import pytest
 from django.contrib.auth.models import User
-from django.core.cache import cache
-from django.core.management import call_command
 
 from lfs.addresses.models import Address
 from lfs.cart.models import Cart, CartItem
 from lfs.catalog.models import Product
 from lfs.core.models import Country
-from lfs.core.utils import get_default_shop
 from lfs.customer.models import Customer
 from lfs.payment.models import PaymentMethod
 from lfs.payment.settings import BY_INVOICE
@@ -17,18 +14,9 @@ from lfs.shipping.models import ShippingMethod
 from lfs.tax.models import Tax
 
 
-@pytest.fixture(autouse=True)
-def empty_cache():
-    """Start every test with an empty cache: carts, customers and shops are cached by id, and SQLite hands out the
-    same ids again after a test's rollback."""
-    cache.clear()
-
-
 @pytest.fixture
-def shop(db):
+def shop(shop):
     """LFS's default shop, selling to and shipping to every country."""
-    call_command("loaddata", "lfs_shop.xml", verbosity=0)
-    shop = get_default_shop()
     shop.invoice_countries.set(Country.objects.all())
     shop.shipping_countries.set(Country.objects.all())
     return shop

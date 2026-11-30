@@ -2,20 +2,14 @@
 portlet shows for a category, a product or the shop."""
 
 import pytest
-from django.contrib.auth.models import AnonymousUser
 from django.contrib.contenttypes.models import ContentType
-from django.contrib.sessions.backends.db import SessionStore
-from django.core.cache import cache
-from django.core.management import call_command
 from django.template import Context, Template
-from django.test import RequestFactory
 from portlets.models import PortletAssignment, PortletBlocking, Slot
 
 from lfs.cart import utils as cart_utils
 from lfs.cart.models import CartItem
 from lfs.catalog.models import Category, DeliveryTime, Product
 from lfs.catalog.settings import DELIVERY_TIME_UNIT_DAYS, PRODUCT_WITH_VARIANTS, VARIANT
-from lfs.core.utils import get_default_shop
 from lfs.manufacturer.models import Manufacturer
 from lfs.marketing.models import FeaturedProduct, Topseller
 from lfs.page.models import Page
@@ -34,23 +28,7 @@ from lfs.portlet.models import (
     TopsellerPortlet,
 )
 
-pytestmark = pytest.mark.django_db
-
-
-@pytest.fixture(autouse=True)
-def shop():
-    cache.clear()
-    call_command("loaddata", "lfs_shop.xml", verbosity=0)
-    return get_default_shop()
-
-
-@pytest.fixture
-def request_():
-    request = RequestFactory().get("/")
-    request.user = AnonymousUser()
-    request.session = SessionStore()
-    request.session.save()
-    return request
+pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("shop")]
 
 
 @pytest.fixture

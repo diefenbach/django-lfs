@@ -3,10 +3,6 @@ active methods whose criteria hold are offered, the first of them by priority is
 wins while it stays valid, and the price comes from the first valid payment price or else the method itself."""
 
 import pytest
-from django.contrib.auth.models import AnonymousUser
-from django.contrib.sessions.backends.db import SessionStore
-from django.core.management import call_command
-from django.test import RequestFactory
 
 from lfs.cart import utils as cart_utils
 from lfs.cart.models import CartItem
@@ -17,34 +13,17 @@ from lfs.payment import utils as payment_utils
 from lfs.payment.models import PaymentMethod, PaymentMethodPrice
 from lfs.tax.models import Tax
 
+pytestmark = pytest.mark.usefixtures("shop")
+
 LESS_THAN = CartPriceCriterion.LESS_THAN
 GREATER_THAN = CartPriceCriterion.GREATER_THAN
 
 
-@pytest.fixture(autouse=True)
-def empty_cache():
-    """Start every test with an empty cache: criteria are cached by the id of their object, and SQLite hands out
-    the same ids again after a test's rollback."""
-    from django.core.cache import cache
-
-    cache.clear()
-
-
 @pytest.fixture
-def shop(db):
+def shop(shop):
     """The default shop of LFS's fixture, without the payment methods it brings."""
-    call_command("loaddata", "lfs_shop.xml", verbosity=0)
     PaymentMethod.objects.all().delete()
-
-
-@pytest.fixture
-def request_(shop):
-    """A request of an anonymous visitor with a session."""
-    request = RequestFactory().get("/")
-    request.user = AnonymousUser()
-    request.session = SessionStore()
-    request.session.save()
-    return request
+    return shop
 
 
 def fill_cart(request, total: float) -> None:

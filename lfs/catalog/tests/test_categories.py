@@ -2,22 +2,12 @@
 meta tags, and the category page (products or subcategories, pages, the session it keeps)."""
 
 import pytest
-from django.core.cache import cache
-from django.core.management import call_command
 from django.urls import reverse
 
 from lfs.catalog.models import Category, Image, Product
 from lfs.catalog.settings import VARIANT
 
-pytestmark = pytest.mark.django_db
-
-
-@pytest.fixture(autouse=True)
-def shop():
-    """LFS's default shop; the cache is emptied as categories cache their products and pages by id and slug, and
-    SQLite hands out the same ids again after a test's rollback."""
-    cache.clear()
-    call_command("loaddata", "lfs_shop.xml", verbosity=0)
+pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("shop")]
 
 
 @pytest.fixture

@@ -8,12 +8,8 @@ import os
 from types import SimpleNamespace
 
 import pytest
-from django.contrib.auth.models import AnonymousUser
-from django.contrib.sessions.backends.db import SessionStore
 from django.core.cache import cache
 from django.core.files.base import ContentFile
-from django.core.management import call_command
-from django.test import RequestFactory
 from PIL import Image as PILImage
 
 from lfs.catalog.models import (
@@ -46,24 +42,7 @@ from lfs.catalog.settings import (
 from lfs.core.signals import product_changed
 from lfs.tax.models import Tax
 
-pytestmark = pytest.mark.django_db
-
-
-@pytest.fixture(autouse=True)
-def shop(settings, tmp_path):
-    """LFS's default shop, files stored in a temporary folder; the cache is emptied as products cache their images,
-    variants and properties by id, and SQLite hands out the same ids again after a test's rollback."""
-    settings.MEDIA_ROOT = str(tmp_path)
-    cache.clear()
-    call_command("loaddata", "lfs_shop.xml", verbosity=0)
-
-
-@pytest.fixture
-def request_():
-    request = RequestFactory().get("/")
-    request.user = AnonymousUser()
-    request.session = SessionStore()
-    return request
+pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("shop", "media_root")]
 
 
 @pytest.fixture

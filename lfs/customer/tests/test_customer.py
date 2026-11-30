@@ -9,7 +9,6 @@ from django.contrib.auth import authenticate
 from django.contrib.auth.models import AnonymousUser, User
 from django.contrib.sessions.backends.db import SessionStore
 from django.core import mail
-from django.core.cache import cache
 from django.core.management import call_command
 from django.test import RequestFactory
 from django.urls import reverse
@@ -24,14 +23,7 @@ from lfs.customer.models import Customer
 from lfs.order.models import Order
 from lfs.shipping.models import ShippingMethod
 
-pytestmark = pytest.mark.django_db
-
-
-@pytest.fixture(autouse=True)
-def shop():
-    """LFS's default shop: invoices to DE, AT and US, ships to DE, AT, US, NL and IE."""
-    cache.clear()
-    call_command("loaddata", "lfs_shop.xml", verbosity=0)
+pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("shop")]
 
 
 @pytest.fixture

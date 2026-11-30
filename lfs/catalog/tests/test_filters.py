@@ -6,7 +6,6 @@ from types import SimpleNamespace
 
 import pytest
 from django.core.cache import cache
-from django.core.management import call_command
 from django.urls import reverse
 
 from lfs.catalog.models import (
@@ -37,15 +36,7 @@ from lfs.catalog.utils import (
 from lfs.core.signals import product_removed_property_group, property_type_changed
 from lfs.manufacturer.models import Manufacturer
 
-pytestmark = pytest.mark.django_db
-
-
-@pytest.fixture(autouse=True)
-def shop():
-    """LFS's default shop; the cache is emptied as categories cache their products and property groups by id, and
-    SQLite hands out the same ids again after a test's rollback."""
-    cache.clear()
-    call_command("loaddata", "lfs_shop.xml", verbosity=0)
+pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("shop")]
 
 
 def value(product, prop, group, value) -> ProductPropertyValue:

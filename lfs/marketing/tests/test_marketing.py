@@ -4,8 +4,6 @@ the products the shop owner placed explicitly), and the closed orders due for a 
 from datetime import timedelta
 
 import pytest
-from django.core.cache import cache
-from django.core.management import call_command
 from django.utils import timezone
 
 from lfs.addresses.models import Address
@@ -16,13 +14,7 @@ from lfs.marketing.utils import calculate_product_sales, get_orders, get_topsell
 from lfs.order.models import Order, OrderItem
 from lfs.order.settings import CLOSED, SUBMITTED
 
-pytestmark = pytest.mark.django_db
-
-
-@pytest.fixture(autouse=True)
-def shop():
-    cache.clear()
-    call_command("loaddata", "lfs_shop.xml", verbosity=0)
+pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("shop")]
 
 
 def order(**fields):

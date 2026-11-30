@@ -9,8 +9,6 @@ from urllib.parse import unquote
 
 import pytest
 from django.contrib.auth.models import User
-from django.core.cache import cache
-from django.core.management import call_command
 from django.urls import reverse
 from django.utils import translation
 
@@ -40,17 +38,9 @@ from lfs.tax.models import Tax
 from lfs.voucher.models import Voucher
 from lfs.voucher.settings import ABSOLUTE
 
-pytestmark = pytest.mark.django_db
+pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("shop")]
 
 TODAY = datetime.date.today()
-
-
-@pytest.fixture(autouse=True)
-def shop():
-    """LFS's default shop; the cache is emptied as carts and their items are cached by id, and SQLite hands out the
-    same ids again after a test's rollback."""
-    cache.clear()
-    call_command("loaddata", "lfs_shop.xml", verbosity=0)
 
 
 @pytest.fixture

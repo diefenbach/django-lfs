@@ -5,11 +5,6 @@ voucher a customer entered in the session, and the numbers generated for new vou
 import datetime
 
 import pytest
-from django.contrib.auth.models import AnonymousUser
-from django.contrib.sessions.backends.db import SessionStore
-from django.core.cache import cache
-from django.core.management import call_command
-from django.test import RequestFactory
 
 from lfs.cart import utils as cart_utils
 from lfs.cart.models import CartItem
@@ -19,26 +14,10 @@ from lfs.voucher import utils as voucher_utils
 from lfs.voucher.models import Voucher, VoucherOptions
 from lfs.voucher.settings import ABSOLUTE, MESSAGES, PERCENTAGE
 
+pytestmark = pytest.mark.usefixtures("shop")
+
 TODAY = datetime.date.today()
 DAY = datetime.timedelta(days=1)
-
-
-@pytest.fixture(autouse=True)
-def empty_cache():
-    """Start every test with an empty cache: carts are cached by id, and SQLite hands out the same ids again after
-    a test's rollback."""
-    cache.clear()
-
-
-@pytest.fixture
-def request_(db):
-    """A request of an anonymous visitor with a session, in LFS's default shop."""
-    call_command("loaddata", "lfs_shop.xml", verbosity=0)
-    request = RequestFactory().get("/")
-    request.user = AnonymousUser()
-    request.session = SessionStore()
-    request.session.save()
-    return request
 
 
 def cart_with(request, price: float, tax: Tax | None = None):

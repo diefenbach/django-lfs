@@ -3,12 +3,7 @@ the context, otherwise called with real products, carts and orders."""
 
 import pytest
 from django import forms
-from django.contrib.auth.models import AnonymousUser
-from django.contrib.sessions.backends.db import SessionStore
-from django.core.cache import cache
-from django.core.management import call_command
 from django.template import Context, Template, TemplateSyntaxError
-from django.test import RequestFactory
 from django.utils import translation
 
 from lfs.addresses.models import Address
@@ -30,7 +25,7 @@ from lfs.page.models import Page
 from lfs.payment.models import PaymentMethod
 from lfs.plugins import PaymentMethodProcessor
 
-pytestmark = pytest.mark.django_db
+pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("shop")]
 
 
 class PayLinkProcessor(PaymentMethodProcessor):
@@ -38,21 +33,6 @@ class PayLinkProcessor(PaymentMethodProcessor):
 
     def get_pay_link(self):
         return "https://pay.example/"
-
-
-@pytest.fixture(autouse=True)
-def shop():
-    """LFS's default shop; the cache is emptied as LFS caches categories, products and breadcrumbs by id or slug."""
-    cache.clear()
-    call_command("loaddata", "lfs_shop.xml", verbosity=0)
-
-
-@pytest.fixture
-def request_():
-    request = RequestFactory().get("/")
-    request.user = AnonymousUser()
-    request.session = SessionStore()
-    return request
 
 
 def render(source, **context):

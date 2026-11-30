@@ -1,18 +1,10 @@
 """The shop's start page and robots.txt."""
 
 import pytest
-from django.core.cache import cache
-from django.core.management import call_command
 
 from lfs.core.models import Shop
 
-pytestmark = pytest.mark.django_db
-
-
-@pytest.fixture(autouse=True)
-def shop():
-    cache.clear()
-    call_command("loaddata", "lfs_shop.xml", verbosity=0)
+pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("shop")]
 
 
 def test_the_start_page_shows_the_shop(client):
