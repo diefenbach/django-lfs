@@ -1,7 +1,6 @@
 import os
 
 from django.core.files.base import ContentFile
-from django.http import HttpResponseRedirect
 
 import lfs.core.utils
 from lfs.catalog.models import Category
@@ -9,37 +8,6 @@ from lfs.catalog.models import Image
 from lfs.catalog.models import Product
 from lfs.catalog.models import Property
 from lfs.catalog.models import PropertyOption
-from lfs.criteria.models import CartPriceCriterion
-from lfs.shipping.models import ShippingMethod
-
-
-def generate_shipping(request):
-    """ """
-    ShippingMethod.objects.all().delete()
-    sm1 = ShippingMethod.objects.create(name="Standard", active=True)
-    ShippingMethod.objects.create(name="Express", active=True)
-
-    pc = CartPriceCriterion.objects.create()
-    sm1.criteria_objects.create(criterion=pc)
-
-    return HttpResponseRedirect("/shops")
-
-
-def generate_categories(request):
-    """ """
-    Category.objects.all().delete()
-
-    for i in range(0, 10):
-        c = Category(name="Category %s" % i, slug="category-%s" % i)
-        c.save()
-        for j in range(0, 3):
-            sc = Category(name="Category %s%s" % (i, j), slug="category-%s-%s" % (i, j), parent=c)
-            sc.save()
-            for k in range(0, 3):
-                ssc = Category(name="Category %s%s%s" % (i, j, k), slug="category-%s-%s-%s" % (i, j, k), parent=sc)
-                ssc.save()
-
-    return HttpResponseRedirect("/shops")
 
 
 def products(amount=20):

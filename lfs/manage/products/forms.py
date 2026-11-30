@@ -18,7 +18,6 @@ from lfs.catalog.settings import CATEGORY_VARIANT_CHOICES
 from lfs.catalog.settings import PRODUCT_TEMPLATES
 from lfs.catalog.settings import PRODUCT_TYPE_FORM_CHOICES
 from lfs.core.widgets.checkbox import LFSCheckboxInput
-from lfs.utils.widgets import SelectImage
 from lfs.settings import lfs_setting
 
 
@@ -287,7 +286,7 @@ class ProductDataForm(forms.ModelForm):
         super(ProductDataForm, self).__init__(*args, **kwargs)
 
         choices = [(ord, d["name"]) for (ord, d) in enumerate(PRODUCT_TEMPLATES)]
-        self.fields["template"].widget = SelectImage(choices=choices)
+        self.fields["template"].widget = forms.Select(choices=choices)
         self.fields["active_base_price"].widget = LFSCheckboxInput(check_test=lambda v: v != 0)
 
         # Add Bootstrap classes to form fields
