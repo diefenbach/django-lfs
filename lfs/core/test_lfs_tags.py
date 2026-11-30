@@ -83,9 +83,11 @@ class TestFilters:
         with translation.override("de"):
             assert lfs_tags.currency(1.5) == "1,50 EUR"
 
-    def test_decimal_l10n_rounds_to_two_digits_and_localizes(self):
+    def test_decimal_l10n_rounds_to_the_given_digits_and_localizes(self):
         with translation.override("de"):
             assert render("{{ value|decimal_l10n }}", value=2.125) == "2,13"
+            assert render("{{ value|decimal_l10n:1 }}", value=2.5) == "2,5"
+            assert render("{{ value|decimal_l10n:0 }}", value=2.5) == "3"
 
     def test_decimal_l10n_leaves_a_value_that_is_no_number(self):
         assert lfs_tags.decimal_l10n("n/a") == "n/a"

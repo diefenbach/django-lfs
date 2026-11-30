@@ -1,7 +1,7 @@
 import math
 import logging
 
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 
 
 from django import template
@@ -598,11 +598,13 @@ def currency(value, request=None, grouping=True):
 
 @register.filter
 def decimal_l10n(value, digits=2):
-    """Returns the decimal value of value based on current locale."""
+    """Returns value rounded half up to the given number of digits and formatted for the current locale.
+
+    A value that is no number is returned as it is.
+    """
     try:
-        num = Decimal(value)
-        rounded_num = num.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
-    except:
+        rounded_num = Decimal(value).quantize(Decimal(1).scaleb(-int(digits)), rounding=ROUND_HALF_UP)
+    except (InvalidOperation, TypeError, ValueError):
         rounded_num = value
 
     return formats.localize(rounded_num)
