@@ -28,6 +28,8 @@ Security
 * Addresses in a country the shop does not invoice or ship to are refused, also from a forged form.
 
 Shop
+* A shipping method added, deactivated or deleted in the management shows in the shop at once; the cache of
+  active shipping methods was cleared under the wrong key.
 * Changing the e-mail in the account keeps the whole address as login and refuses one in use, instead of failing;
   registration and the account compare addresses in use without regard to case.
 * Customers log in with their e-mail address in any case. Of several users with the same address (older shops
