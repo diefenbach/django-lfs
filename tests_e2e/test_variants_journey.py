@@ -1,0 +1,130 @@
+"""A visitor chooses a variant of a product, or the options of a configurable product, and gets exactly that into
+the cart."""
+
+import pytest
+from playwright.sync_api import Locator, Page, expect
+
+from lfs.cart.models import CartItem
+from lfs.catalog.models import (
+    GroupsPropertiesRelation,
+    Product,
+    ProductPropertyValue,
+    ProductsPropertiesRelation,
+    Property,
+    PropertyGroup,
+    PropertyOption,
+)
+from lfs.catalog.settings import (
+    CONFIGURABLE_PRODUCT,
+    LIST,
+    PRODUCT_WITH_VARIANTS,
+    PROPERTY_SELECT_FIELD,
+    PROPERTY_VALUE_TYPE_VARIANT,
+    SELECT,
+    VARIANT,
+)
+from lfs.tax.models import Tax
+
+
+def shirt_with_sizes(tax: Tax, display_type: int) -> Product:
+    """A shirt for 20.00 with the variants "Shirt M" (the shirt's price) and "Shirt L" (25.00)."""
+    shirt = Product.objects.create(
+        name="Shirt",
+        slug="shirt",
+        price=20,
+        tax=tax,
+        active=True,
+        sub_type=PRODUCT_WITH_VARIANTS,
+        variants_display_type=display_type,
+    )
+    size = Property.objects.create(name="Size", title="Size", type=PROPERTY_SELECT_FIELD, position=10)
+    ProductsPropertiesRelation.objects.create(product=shirt, property=size, position=1)
+    for name, option, price in (("Shirt M", "M", None), ("Shirt L", "L", 25)):
+        variant = Product.objects.create(
+            name=name,
+            slug=name.lower().replace(" ", "-"),
+            sub_type=VARIANT,
+            parent=shirt,
+            active=True,
+            active_name=True,
+            price=price or 0,
+            active_price=price is not None,
+        )
+        ProductPropertyValue.objects.create(
+            product=variant,
+            property=size,
+            value=str(PropertyOption.objects.create(name=option, property=size).pk),
+            type=PROPERTY_VALUE_TYPE_VARIANT,
+        )
+    return shirt
+
+
+def add_to_cart_and_open_it(page: Page) -> Locator:
+    """Adds what the product page shows to the cart and returns the cart page's main area."""
+    page.get_by_role("button", name="Add to cart").click()
+    page.get_by_role("link", name="Cart").click()
+    page.wait_for_url("**/cart/")
+    return page.get_by_role("main")
+
+
+def test_visitor_picks_a_variant_from_the_list(visitor_page: Page, tax: Tax) -> None:
+    shirt_with_sizes(tax, LIST)
+
+    visitor_page.goto("/product/shirt/")
+    expect(visitor_page.get_by_role("heading", level=1)).to_have_text("Shirt L")
+    # The radio buttons have no label in lfs-theme, so the row is found by its text.
+    visitor_page.locator(".variants .row").filter(has_text="Shirt M").get_by_role("radio").check()
+
+    expect(visitor_page.get_by_role("heading", level=1)).to_have_text("Shirt M")
+    expect(visitor_page.get_by_role("main").get_by_text("20.00 EUR*")).to_be_visible()
+    cart = add_to_cart_and_open_it(visitor_page)
+
+    expect(cart.get_by_role("link", name="Shirt M")).to_be_visible()
+    expect(cart.get_by_text("Size: M")).to_be_visible()
+    assert [item.product.name for item in CartItem.objects.all()] == ["Shirt M"]
+
+
+def test_visitor_picks_a_variant_by_its_properties(visitor_page: Page, tax: Tax) -> None:
+    shirt_with_sizes(tax, SELECT)
+
+    visitor_page.goto("/product/shirt/")
+    expect(visitor_page.get_by_role("heading", level=1)).to_have_text("Shirt L")
+    expect(visitor_page.get_by_role("main").get_by_text("25.00 EUR*")).to_be_visible()
+    # The select field has no label in lfs-theme; the shirt has only one property.
+    visitor_page.get_by_role("main").get_by_role("combobox").select_option(label="M")
+
+    expect(visitor_page.get_by_role("heading", level=1)).to_have_text("Shirt M")
+    expect(visitor_page.get_by_role("main").get_by_text("20.00 EUR*")).to_be_visible()
+    cart = add_to_cart_and_open_it(visitor_page)
+
+    expect(cart.get_by_role("link", name="Shirt M")).to_be_visible()
+    assert [item.product.name for item in CartItem.objects.all()] == ["Shirt M"]
+
+
+@pytest.fixture
+def sign(tax: Tax) -> Product:
+    """A configurable sign for 10.00 in white (no extra charge) or gold (5.00 more)."""
+    group = PropertyGroup.objects.create(name="Signs")
+    colour = Property.objects.create(
+        name="colour", title="Colour", type=PROPERTY_SELECT_FIELD, position=1, configurable=True
+    )
+    GroupsPropertiesRelation.objects.create(group=group, property=colour)
+    PropertyOption.objects.create(property=colour, name="White", price=0)
+    PropertyOption.objects.create(property=colour, name="Gold", price=5)
+    sign = Product.objects.create(
+        name="Sign", slug="sign", price=10, tax=tax, active=True, sub_type=CONFIGURABLE_PRODUCT
+    )
+    group.products.set([sign])
+    return sign
+
+
+def test_visitor_configures_a_product_and_pays_for_the_chosen_option(visitor_page: Page, sign: Product) -> None:
+    visitor_page.goto("/product/sign/")
+    visitor_page.get_by_role("main").get_by_role("combobox").select_option(label="Gold / 5.00 EUR")
+    cart = add_to_cart_and_open_it(visitor_page)
+
+    expect(cart.get_by_text("Colour: Gold (5.00 EUR)")).to_be_visible()
+    # 10.00 for the sign and 5.00 for gold
+    expect(cart.get_by_text("Total: 15.00 EUR")).to_be_visible()
+    item = CartItem.objects.get()
+    assert [str(PropertyOption.objects.get(pk=v.value)) for v in item.properties.all()] == ["Gold"]
