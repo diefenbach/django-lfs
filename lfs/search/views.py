@@ -112,8 +112,7 @@ def search(request: HttpRequest, template_name: str = "lfs/search/search_results
     }
 
     tracking_products = [
-        lfs.catalog.utils.resolve_product_for_search_list(request, product)
-        for product in current_page.object_list
+        lfs.catalog.utils.resolve_product_for_search_list(request, product) for product in current_page.object_list
     ]
     item_list_tracking = lfs.catalog.utils.item_list_to_tracking_snapshot(
         request,

@@ -3,6 +3,7 @@
 
 # python imports
 import io
+import logging
 
 try:
     import Image
@@ -16,6 +17,8 @@ from django.db.models.fields.files import ImageFieldFile
 
 # lfs imports
 from lfs.utils.images import scale_to_max_size
+
+logger = logging.getLogger(__name__)
 
 
 def generate_thumb(img, thumb_size, format):
@@ -97,10 +100,11 @@ class ImageWithThumbsFieldFile(ImageFieldFile):
                 (w, h) = size
                 split = name.rsplit(".", 1)
                 thumb_name = "%s.%sx%s.%s" % (split[0], w, h, split[1])
+                # The storage ignores a thumbnail that is already gone; any other failure leaves a stray file.
                 try:
                     self.storage.delete(thumb_name)
-                except:
-                    pass
+                except OSError:
+                    logger.exception("Could not delete the thumbnail %s", thumb_name)
 
 
 class ImageWithThumbsField(ImageField):

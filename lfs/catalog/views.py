@@ -267,7 +267,7 @@ def set_price_filter(request, category_slug):
 
     try:
         max_val = lfs.core.utils.atof(req.get("max", "99999"))
-    except:
+    except ValueError:
         max_val = 0
 
     try:

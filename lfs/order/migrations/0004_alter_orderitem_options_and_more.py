@@ -4,19 +4,18 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('order', '0003_rename_DeliveryTimeOrder_to_OrderDeliveryTime'),
+        ("order", "0003_rename_DeliveryTimeOrder_to_OrderDeliveryTime"),
     ]
 
     operations = [
         migrations.AlterModelOptions(
-            name='orderitem',
-            options={'ordering': ['id']},
+            name="orderitem",
+            options={"ordering": ["id"]},
         ),
         migrations.AlterField(
-            model_name='orderitempropertyvalue',
-            name='value',
-            field=models.CharField(blank=True, max_length=100, verbose_name='Value'),
+            model_name="orderitempropertyvalue",
+            name="value",
+            field=models.CharField(blank=True, max_length=100, verbose_name="Value"),
         ),
     ]

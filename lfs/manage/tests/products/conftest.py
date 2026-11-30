@@ -66,7 +66,7 @@ def multiple_products(db, shop):
     products = []
     for i in range(3):
         product = Product.objects.create(
-            name=f"Product {i+1}", slug=f"product-{i+1}", sku=f"TEST{i+1:03d}", price=10.00 * (i + 1), active=True
+            name=f"Product {i + 1}", slug=f"product-{i + 1}", sku=f"TEST{i + 1:03d}", price=10.00 * (i + 1), active=True
         )
         products.append(product)
     return products
@@ -93,7 +93,9 @@ def product_property(db, property_group):
 def property_option(db, product_property):
     """Create a property option."""
     return PropertyOption.objects.create(
-        property=product_property, name="Test Option", position=1  # Use property ForeignKey
+        property=product_property,
+        name="Test Option",
+        position=1,  # Use property ForeignKey
     )
 
 
@@ -135,9 +137,9 @@ def products_with_categories(db, category, shop):
     products = []
     for i in range(3):
         product = Product.objects.create(
-            name=f"Categorized Product {i+1}",
-            slug=f"categorized-product-{i+1}",
-            sku=f"CAT{i+1:03d}",
+            name=f"Categorized Product {i + 1}",
+            slug=f"categorized-product-{i + 1}",
+            sku=f"CAT{i + 1:03d}",
             price=15.00 * (i + 1),
             active=True,
         )

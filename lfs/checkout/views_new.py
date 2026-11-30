@@ -84,9 +84,7 @@ def addresses(request, template_name="lfs/checkout/new_addresses.html"):
 
         begin_checkout_tracking = request.session.pop("begin_checkout_tracking", None)
         if begin_checkout_tracking is None:
-            begin_checkout_tracking = lfs.cart.utils.cart_items_to_tracking_snapshot(
-                request, list(cart.get_items())
-            )
+            begin_checkout_tracking = lfs.cart.utils.cart_items_to_tracking_snapshot(request, list(cart.get_items()))
 
     return render(
         request,

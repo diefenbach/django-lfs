@@ -11,6 +11,7 @@
 # All configuration values have a default; values that are commented out
 # serve to show the default.
 
+import importlib.util
 import os
 import sys
 
@@ -36,13 +37,10 @@ extensions = [
 ]
 
 if not on_rtd:
-    try:
-        import enchant
-
+    if importlib.util.find_spec("enchant"):
         extensions.append("sphinxcontrib.spelling")
-    except ImportError:
+    else:
         print("Warning: sphinxcontrib.spelling not available (enchant library missing)")
-        pass
 
 # Add any paths that contain templates here, relative to this directory.
 templates_path = ["_templates"]

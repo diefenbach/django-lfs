@@ -47,18 +47,32 @@ def shop(db):
 @pytest.fixture
 def parent(shop):
     """A deck board with two length variants; only the second has its own SKU."""
-    parent = Product.objects.create(name="Terrassendiele", slug="diele", sku="07-006", active=True, price=20,
-                                    sub_type=PRODUCT_WITH_VARIANTS)
+    parent = Product.objects.create(
+        name="Terrassendiele", slug="diele", sku="07-006", active=True, price=20, sub_type=PRODUCT_WITH_VARIANTS
+    )
     length = Property.objects.create(name="Länge", title="Länge", type=PROPERTY_SELECT_FIELD, variants=True)
     group = PropertyGroup.objects.create(name="Längen")
     group.products.add(parent)
     for position, value in enumerate(["2,15 m", "2,44 m"]):
         option = PropertyOption.objects.create(property=length, name=value)
-        variant = Product.objects.create(slug=f"diele-{position}", sub_type=VARIANT, parent=parent, active=True,
-                                         variant_position=position, active_price=True, price=22 + position,
-                                         sku="07-006-244" if position else "", active_sku=bool(position))
-        ProductPropertyValue.objects.create(product=variant, property=length, property_group=group,
-                                            value=str(option.id), type=PROPERTY_VALUE_TYPE_VARIANT)
+        variant = Product.objects.create(
+            slug=f"diele-{position}",
+            sub_type=VARIANT,
+            parent=parent,
+            active=True,
+            variant_position=position,
+            active_price=True,
+            price=22 + position,
+            sku="07-006-244" if position else "",
+            active_sku=bool(position),
+        )
+        ProductPropertyValue.objects.create(
+            product=variant,
+            property=length,
+            property_group=group,
+            value=str(option.id),
+            type=PROPERTY_VALUE_TYPE_VARIANT,
+        )
     return parent
 
 
@@ -80,9 +94,16 @@ def test_image_and_thumbnail_sizes_and_missing_files(shop, settings, tmp_path):
     assert image_size(Image.objects.get(pk=image.pk).image) is None
 
 
-@pytest.mark.parametrize(("title", "aspect"), [
-    ("Länge", "size"), ("Höhe in cm", "size"), ("Farbe", "color"), ("Holzart", "material"), ("Ausführung", None),
-])
+@pytest.mark.parametrize(
+    ("title", "aspect"),
+    [
+        ("Länge", "size"),
+        ("Höhe in cm", "size"),
+        ("Farbe", "color"),
+        ("Holzart", "material"),
+        ("Ausführung", None),
+    ],
+)
 def test_variant_aspect_maps_property_titles_to_schema_org(title, aspect):
     assert variant_aspect(title) == aspect
 

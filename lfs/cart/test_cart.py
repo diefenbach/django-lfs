@@ -479,3 +479,37 @@ class TestLoggingIn:
 
         assert items_of(Cart.objects.get(user=joe)) == [("Spade", 3)]
         assert Cart.objects.count() == 1
+
+
+class TestPriceCalculation:
+    """A configurable product can compute its price from a formula the manager enters."""
+
+    @pytest.fixture
+    def sign(self, tax):
+        return Product.objects.create(
+            name="Sign",
+            slug="sign",
+            price=10,
+            tax=tax,
+            active=True,
+            sub_type=CONFIGURABLE_PRODUCT,
+            active_price_calculation=True,
+        )
+
+    def test_the_formula_gives_the_price(self, client, sign):
+        Product.objects.filter(pk=sign.pk).update(price_calculation="number(3) * product(price)")
+        add(client, sign)
+
+        response = client.get(reverse("lfs_cart"))
+
+        assert response.context["cart"].get_price_gross(response.wsgi_request) == 30.0
+
+    def test_a_broken_formula_falls_back_to_the_price_and_is_logged(self, client, sign, caplog):
+        Product.objects.filter(pk=sign.pk).update(price_calculation="number(3) *")
+        add(client, sign)
+
+        response = client.get(reverse("lfs_cart"))
+
+        assert response.context["cart"].get_price_gross(response.wsgi_request) == 10.0
+        failures = [r for r in caplog.records if r.name == "lfs.cart.models" and r.exc_info]
+        assert failures and "sign" in failures[0].getMessage()

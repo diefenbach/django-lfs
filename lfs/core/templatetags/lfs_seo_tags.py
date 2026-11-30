@@ -146,14 +146,16 @@ def merchant_return_policy(request) -> dict | None:
     if not shop.return_days:
         policy["returnPolicyCategory"] = "https://schema.org/MerchantReturnNotPermitted"
         return policy
-    policy.update({
-        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-        "merchantReturnDays": shop.return_days,
-        "returnMethod": f"https://schema.org/{shop.return_method}",
-        "returnFees": f"https://schema.org/{shop.return_fees}",
-        # The statutory right of withdrawal refunds the full price.
-        "refundType": "https://schema.org/FullRefund",
-    })
+    policy.update(
+        {
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": shop.return_days,
+            "returnMethod": f"https://schema.org/{shop.return_method}",
+            "returnFees": f"https://schema.org/{shop.return_fees}",
+            # The statutory right of withdrawal refunds the full price.
+            "refundType": "https://schema.org/FullRefund",
+        }
+    )
     link = shop.return_policy_url
     # Like the other URLs here always https, which request.build_absolute_uri behind a proxy is not.
     policy["merchantReturnLink"] = f"https://{request.get_host()}{link}" if link.startswith("/") else link

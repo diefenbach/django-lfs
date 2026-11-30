@@ -426,9 +426,7 @@ def create_addon_data() -> None:
         BulkPrice.objects.create(product=towels, amount=amount, price_absolute=price)
     shop = Shop.objects.get()
     for position, (title, colour) in enumerate([("Autumn linen", (190, 150, 110)), ("New knives", (120, 92, 70))]):
-        item = CarouselItem(
-            content=shop, title=title, text=f"{title} – now in the shop.", position=position * 10
-        )
+        item = CarouselItem(content=shop, title=title, text=f"{title} – now in the shop.", position=position * 10)
         item.image.save(f"carousel-{position}.jpg", product_image(colour), save=True)
 
 

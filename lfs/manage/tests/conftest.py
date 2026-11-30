@@ -36,7 +36,6 @@ from lfs.portlet.models import TextPortlet
 User = get_user_model()
 
 
-
 @pytest.fixture(autouse=True)
 def empty_cache():
     """Start every test with an empty cache. LFS caches by primary key (cart items, products, ...), and SQLite
@@ -44,6 +43,7 @@ def empty_cache():
     from django.core.cache import cache
 
     cache.clear()
+
 
 @pytest.fixture
 def request_factory():
@@ -81,7 +81,7 @@ def multiple_static_blocks(db):
     blocks = []
     for i in range(3):
         block = StaticBlock.objects.create(
-            name=f"Test Block {i+1}", html=f"<p>Test content {i+1}</p>", position=(i + 1) * 10
+            name=f"Test Block {i + 1}", html=f"<p>Test content {i + 1}</p>", position=(i + 1) * 10
         )
         blocks.append(block)
     return blocks
@@ -139,8 +139,8 @@ def multiple_actions(db, action_group):
     actions = []
     for i in range(3):
         action = Action.objects.create(
-            title=f"Test Action {i+1}",
-            link=f"https://example{i+1}.com",
+            title=f"Test Action {i + 1}",
+            link=f"https://example{i + 1}.com",
             active=True,
             group=action_group,
             position=(i + 1) * 10,
@@ -154,7 +154,7 @@ def multiple_action_groups(db):
     """Multiple ActionGroups for testing."""
     groups = []
     for i in range(3):
-        group = ActionGroup.objects.create(name=f"Test Group {i+1}")
+        group = ActionGroup.objects.create(name=f"Test Group {i + 1}")
         groups.append(group)
     return groups
 
@@ -166,8 +166,8 @@ def action_with_mixed_groups(db, multiple_action_groups):
     for i, group in enumerate(multiple_action_groups):
         for j in range(2):  # 2 actions per group
             action = Action.objects.create(
-                title=f"Action {i+1}-{j+1}",
-                link=f"https://example{i+1}-{j+1}.com",
+                title=f"Action {i + 1}-{j + 1}",
+                link=f"https://example{i + 1}-{j + 1}.com",
                 active=True,
                 group=group,
                 position=(j + 1) * 10,
@@ -183,7 +183,7 @@ def files_for_static_block(db, static_block):
     for i in range(3):
         file_obj = File.objects.create(
             content=static_block,
-            title=f"Test File {i+1}",
+            title=f"Test File {i + 1}",
             position=(i + 1) * 10,
         )
         files.append(file_obj)
@@ -214,7 +214,7 @@ def multiple_voucher_groups(db, manage_user):
     """Multiple VoucherGroups for list testing."""
     groups = []
     for i in range(3):
-        group = VoucherGroup.objects.create(name=f"Group {i+1}", creator=manage_user, position=(i + 1) * 10)
+        group = VoucherGroup.objects.create(name=f"Group {i + 1}", creator=manage_user, position=(i + 1) * 10)
         groups.append(group)
     return groups
 
@@ -250,11 +250,11 @@ def multiple_vouchers(db, voucher_group, manage_user):
     vouchers = []
     for i in range(3):
         voucher = Voucher.objects.create(
-            number=f"VOUCHER{i+1:03d}",
+            number=f"VOUCHER{i + 1:03d}",
             group=voucher_group,
             creator=manage_user,
             kind_of=i % 2,  # Mix of absolute (0) and percentage (1)
-            value=Decimal(f"{(i+1)*10}.00"),
+            value=Decimal(f"{(i + 1) * 10}.00"),
             active=True,
         )
         vouchers.append(voucher)
@@ -441,15 +441,15 @@ def multiple_orders(db, customer, address, shipping_method, payment_method, shop
 
     for i in range(5):
         order = Order.objects.create(
-            number=f"ORD-{i+1:03d}",
+            number=f"ORD-{i + 1:03d}",
             session=customer.session,
-            customer_firstname=f"Customer{i+1}",
+            customer_firstname=f"Customer{i + 1}",
             customer_lastname="Test",
-            customer_email=f"customer{i+1}@example.com",
+            customer_email=f"customer{i + 1}@example.com",
             shipping_method=shipping_method,
             payment_method=payment_method,
-            price=Decimal(f"{(i+1)*50}.00"),
-            tax=Decimal(f"{(i+1)*10}.00"),
+            price=Decimal(f"{(i + 1) * 50}.00"),
+            tax=Decimal(f"{(i + 1) * 10}.00"),
             shipping_price=Decimal("5.99"),
             payment_price=Decimal("0.00"),
             state=states[i % len(states)],
@@ -556,15 +556,15 @@ def multiple_pages(db):
     pages = []
     for i in range(3):
         page = Page.objects.create(
-            title=f"Test Page {i+1}",
-            slug=f"test-page-{i+1}",
+            title=f"Test Page {i + 1}",
+            slug=f"test-page-{i + 1}",
             active=True,
             position=(i + 1) * 10,
-            short_text=f"Test page {i+1} short text",
-            body=f"Test page {i+1} body content",
+            short_text=f"Test page {i + 1} short text",
+            body=f"Test page {i + 1} body content",
             meta_title="<title>",
-            meta_description=f"Test page {i+1} meta description",
-            meta_keywords=f"test, page{i+1}, meta",
+            meta_description=f"Test page {i + 1} meta description",
+            meta_keywords=f"test, page{i + 1}, meta",
         )
         pages.append(page)
     return pages
@@ -586,13 +586,6 @@ def inactive_page(db):
     )
 
 
-@pytest.fixture
-def page_with_file(db, tmp_path):
-    """Page with attached file for testing."""
-
-    # Create a temporary file
-
-
 # Portlet-related fixtures
 
 
@@ -607,7 +600,7 @@ def multiple_slots(db):
     """Multiple Slots for testing."""
     slots = []
     for i in range(3):
-        slot = Slot.objects.create(name=f"Test Slot {i+1}")
+        slot = Slot.objects.create(name=f"Test Slot {i + 1}")
         slots.append(slot)
     return slots
 
@@ -647,7 +640,7 @@ def multiple_portlet_assignments(db, page, multiple_slots, shop_for_portlets):
 
     assignments = []
     for i, slot in enumerate(multiple_slots):
-        portlet = TextPortlet.objects.create(title=f"Test Portlet {i+1}", text=f"Content {i+1}")
+        portlet = TextPortlet.objects.create(title=f"Test Portlet {i + 1}", text=f"Content {i + 1}")
         assignment = PortletAssignment.objects.create(slot=slot, content=page, portlet=portlet, position=(i + 1) * 10)
         assignments.append(assignment)
     return assignments
@@ -705,10 +698,10 @@ def multiple_products(db, shop):
     products = []
     for i in range(5):
         product = Product.objects.create(
-            name=f"Product {i+1}",
-            slug=f"product-{i+1}",
-            sku=f"SKU-{i+1:03d}",
-            price=Decimal(f"{(i+1)*10}.99"),
+            name=f"Product {i + 1}",
+            slug=f"product-{i + 1}",
+            sku=f"SKU-{i + 1:03d}",
+            price=Decimal(f"{(i + 1) * 10}.99"),
             active=True,
         )
         products.append(product)
@@ -723,10 +716,10 @@ def many_products(db, shop):
     products = []
     for i in range(30):  # Enough to trigger pagination
         product = Product.objects.create(
-            name=f"Product {i+1}",
-            slug=f"product-{i+1}",
-            sku=f"SKU-{i+1:03d}",
-            price=Decimal(f"{(i+1)*10}.99"),
+            name=f"Product {i + 1}",
+            slug=f"product-{i + 1}",
+            sku=f"SKU-{i + 1:03d}",
+            price=Decimal(f"{(i + 1) * 10}.99"),
             active=True,
         )
         products.append(product)
@@ -884,30 +877,32 @@ def multiple_customers(db):
 
     # Create user-based customers
     for i in range(15):
-        user = User.objects.create_user(username=f"user{i+1}", email=f"user{i+1}@example.com", password="testpass123")
-        customer = Customer.objects.create(user=user, session=f"user_session_{i+1}")
+        user = User.objects.create_user(
+            username=f"user{i + 1}", email=f"user{i + 1}@example.com", password="testpass123"
+        )
+        customer = Customer.objects.create(user=user, session=f"user_session_{i + 1}")
         Address.objects.create(
             customer=customer,
-            firstname=f"User{i+1}",
+            firstname=f"User{i + 1}",
             lastname="Test",
-            line1=f"{i+1}00 Main St",
+            line1=f"{i + 1}00 Main St",
             city="Test City",
-            zip_code=f"{10000+i}",
-            email=f"user{i+1}@example.com",
+            zip_code=f"{10000 + i}",
+            email=f"user{i + 1}@example.com",
         )
         customers.append(customer)
 
     # Create session-based customers
     for i in range(5):
-        customer = Customer.objects.create(session=f"session_{i+1}")
+        customer = Customer.objects.create(session=f"session_{i + 1}")
         Address.objects.create(
             customer=customer,
-            firstname=f"Session{i+1}",
+            firstname=f"Session{i + 1}",
             lastname="User",
-            line1=f"{i+16}00 Main St",
+            line1=f"{i + 16}00 Main St",
             city="Test City",
-            zip_code=f"{10000+i+15}",
-            email=f"session{i+1}@example.com",
+            zip_code=f"{10000 + i + 15}",
+            email=f"session{i + 1}@example.com",
         )
         customers.append(customer)
 

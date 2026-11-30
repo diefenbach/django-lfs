@@ -104,5 +104,3 @@ def update_customer_after_login(request):
             session_customer.delete()
     except ObjectDoesNotExist:
         pass
-
-

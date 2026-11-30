@@ -11,6 +11,8 @@ Changed
   categories.
 
 Fixed
+* A price formula of a configurable product that fails is logged with its traceback; the cart still falls back to
+  the product's price. Before, the error was swallowed.
 * Management: saving an action works again; its form posted to a URL that does not exist.
 * Management: the Add and Delete buttons on a static block's page open their dialog again.
 * Management: adding a static block opens its page instead of showing the whole page inside the dialog.

@@ -24,6 +24,7 @@ RETURN_METHOD_CHOICES = [
     ("ReturnInStore", _("In store")),
 ]
 
+
 class Country(models.Model):
     """Holds country relevant data for the shop."""
 

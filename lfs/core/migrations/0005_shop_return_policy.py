@@ -2,7 +2,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ("core", "0004_alter_shop_image_alter_shop_meta_title_and_more"),
     ]
@@ -19,7 +18,10 @@ class Migration(migrations.Migration):
             model_name="shop",
             name="return_fees",
             field=models.CharField(
-                choices=[("FreeReturn", "Free return"), ("ReturnFeesCustomerResponsibility", "Customer pays the return")],
+                choices=[
+                    ("FreeReturn", "Free return"),
+                    ("ReturnFeesCustomerResponsibility", "Customer pays the return"),
+                ],
                 default="FreeReturn",
                 max_length=40,
                 verbose_name="Return fees",

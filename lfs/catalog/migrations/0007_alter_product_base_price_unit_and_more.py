@@ -6,7 +6,6 @@ from lfs.catalog.models import LFS_BASE_PRICE_UNITS, LFS_PACKING_UNITS, LFS_PRIC
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ("catalog", "0006_alter_product_sku"),
     ]

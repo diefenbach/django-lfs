@@ -31,7 +31,7 @@ from lfs.catalog.settings import (
 )
 from lfs.manage.portlets.views import PortletsInlineView
 from lfs.manage.mixins import DirectDeleteMixin
-from lfs.manage.products.services import ProductFilterService, ProductDataService
+from lfs.manage.products.services import ProductFilterService
 from lfs.manage.products.tabs import get_product_tab, product_tabs
 
 from .forms import (
@@ -62,14 +62,12 @@ class ProductListView(PermissionRequiredMixin, TemplateView):
     def get_context_data(self, **kwargs):
         """Extends context with products and filter form."""
         from django.core.paginator import Paginator
-        from django.db.models import Q
         from lfs.catalog.settings import VARIANT as PRODUCT_VARIANT, PRODUCT_TYPE_LOOKUP
 
         ctx = super().get_context_data(**kwargs)
 
         # Initialize services
         filter_service = ProductFilterService()
-        data_service = ProductDataService()
 
         # Get filters from session
         product_filters = self.request.session.get("product-filters", {})
@@ -903,8 +901,6 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
             props_options[o.property_id][str(o.pk)] = {"id": o.pk, "name": o.name, "selected": False}
 
         # selected options per variant
-        from lfs.catalog.models import Product as ProductModel
-
         product_variants = product.variants.all().order_by("variant_position")
         selected_options: Dict[int, Dict[int, Dict[int, str]]] = {}
         for pd in props_dicts:
@@ -1105,9 +1101,7 @@ class ProductAccessoriesView(PermissionRequiredMixin, ProductTabMixin, TemplateV
                 )
                 .values_list("parent_id", flat=True)
             )
-            filters &= (
-                Q(name__icontains=filter_q) | Q(sku__icontains=filter_q) | Q(pk__in=matching_parent_ids)
-            )
+            filters &= Q(name__icontains=filter_q) | Q(sku__icontains=filter_q) | Q(pk__in=matching_parent_ids)
 
         available_qs = (
             Product.objects.filter(filters)
@@ -1226,9 +1220,7 @@ class ProductRelatedProductsView(PermissionRequiredMixin, ProductTabMixin, Templ
                 )
                 .values_list("parent_id", flat=True)
             )
-            filters &= (
-                Q(name__icontains=filter_q) | Q(sku__icontains=filter_q) | Q(pk__in=matching_parent_ids)
-            )
+            filters &= Q(name__icontains=filter_q) | Q(sku__icontains=filter_q) | Q(pk__in=matching_parent_ids)
 
         available_qs = (
             Product.objects.filter(filters)

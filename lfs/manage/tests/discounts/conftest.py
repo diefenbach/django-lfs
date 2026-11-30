@@ -67,8 +67,8 @@ def multiple_discounts(db):
     discounts = []
     for i in range(3):
         discount = Discount.objects.create(
-            name=f"Discount {i+1}",
-            value=Decimal(f"{(i+1)*5}.00"),
+            name=f"Discount {i + 1}",
+            value=Decimal(f"{(i + 1) * 5}.00"),
             type=DISCOUNT_TYPE_ABSOLUTE,
             active=True,
         )
@@ -105,10 +105,10 @@ def multiple_products(db, shop):
     products = []
     for i in range(5):
         product = Product.objects.create(
-            name=f"Product {i+1}",
-            slug=f"product-{i+1}",
-            sku=f"SKU-{i+1:03d}",
-            price=Decimal(f"{(i+1)*10}.99"),
+            name=f"Product {i + 1}",
+            slug=f"product-{i + 1}",
+            sku=f"SKU-{i + 1:03d}",
+            price=Decimal(f"{(i + 1) * 10}.99"),
             active=True,
         )
         products.append(product)

@@ -6,18 +6,8 @@ from lfs.export.settings import CATEGORY_VARIANTS_ALL
 
 
 def register(method, name):
-    """Registers a new export logic."""
-    try:
-        Script.objects.get(module=method.__module__, method=method.__name__)
-    except Script.DoesNotExist:
-        try:
-            Script.objects.create(module=method.__module__, method=method.__name__, name=name)
-        except:
-            # Fail silently
-            pass
-    except:
-        # Fail silently
-        pass
+    """Registers a new export logic, once."""
+    Script.objects.get_or_create(module=method.__module__, method=method.__name__, defaults={"name": name})
 
 
 def get_variants_option(export, product):
@@ -30,7 +20,7 @@ def get_variants_option(export, product):
     while category:
         try:
             category_option = CategoryOption.objects.get(export=export, category=category)
-        except:
+        except CategoryOption.DoesNotExist:
             category = category.parent
         else:
             return category_option.variants_option

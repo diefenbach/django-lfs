@@ -4,7 +4,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ("shipping", "0003_alter_shippingmethod_image_and_more"),
     ]
