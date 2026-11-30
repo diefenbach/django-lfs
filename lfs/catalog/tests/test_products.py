@@ -436,6 +436,43 @@ class TestDeletingFiles:
 
         assert not any(os.path.exists(f) for f in files)
 
+    def test_deleting_the_image_file_skips_a_thumbnail_that_is_already_gone(self):
+        data = io.BytesIO()
+        PILImage.new("RGB", (500, 500), "red").save(data, "JPEG")
+        image = Image(title="Photo")
+        image.image.save("photo.jpg", ContentFile(data.getvalue()))
+        base, ext = os.path.splitext(image.image.path)
+        w, h = THUMBNAIL_SIZES[0]
+        os.remove(f"{base}.{w}x{h}{ext}")
+        path = image.image.path
+
+        image.image.delete(save=False)
+
+        assert not os.path.exists(path)
+        assert not any(os.path.exists(f"{base}.{w}x{h}{ext}") for w, h in THUMBNAIL_SIZES)
+
+    def test_a_thumbnail_that_cannot_be_deleted_is_logged(self, mocker, caplog):
+        """The file system is the boundary here: it refuses to delete the thumbnails."""
+        data = io.BytesIO()
+        PILImage.new("RGB", (500, 500), "red").save(data, "JPEG")
+        image = Image(title="Photo")
+        image.image.save("photo.jpg", ContentFile(data.getvalue()))
+        storage = image.image.storage
+        delete = storage.delete
+
+        def refuse_thumbnails(name):
+            if "x" in os.path.basename(name).split(".")[-2]:
+                raise PermissionError(name)
+            delete(name)
+
+        mocker.patch.object(storage, "delete", side_effect=refuse_thumbnails)
+        path = image.image.path
+
+        image.image.delete(save=False)
+
+        assert not os.path.exists(path)
+        assert [r for r in caplog.records if r.name == "lfs.core.fields.thumbs" and r.exc_info]
+
     def test_deleting_a_file_deletes_it(self):
         file = File.objects.create(title="Manual", slug="manual")
         file.file.save("manual.pdf", ContentFile(b"%PDF"))
