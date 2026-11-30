@@ -225,6 +225,12 @@ class StaticBlockCreateView(SuccessMessageMixin, PermissionRequiredMixin, Create
     permission_required = "core.manage_shop"
     success_message = _("Static block has been created.")
 
+    def form_valid(self, form) -> HttpResponse:
+        """Saves the block and sends the browser to its page with HX-Redirect: the form sits in an htmx modal, which
+        would otherwise follow a plain redirect and show the whole page inside the modal."""
+        response = super().form_valid(form)
+        return HttpResponse(headers={"HX-Redirect": response.url})
+
     def get_success_url(self):
         return reverse("lfs_manage_static_block", kwargs={"id": self.object.id})
 

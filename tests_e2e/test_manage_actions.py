@@ -89,11 +89,6 @@ def test_manager_adds_action(
     assert action.group == footer
 
 
-@pytest.mark.xfail(
-    reason='Bug: the action form posts to ".", which from /manage/action/<id>/data is /manage/action/<id>/, a '
-    "URL that does not exist, so changes are never saved.",
-    strict=True,
-)
 def test_manager_edits_action(manager_page: Page, new_action) -> None:
     action = new_action("Imprint")
 
