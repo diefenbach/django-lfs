@@ -355,16 +355,13 @@ def reset_number_filter(request, category_slug, property_group_id, property_id):
     with given slug.
     """
     key = "{0}_{1}".format(property_group_id, property_id)
-    try:
-        product_filter = request.session.get("product-filter")
-        del product_filter["number-filter"][key]
-    except KeyError:
-        pass
-    else:
-        if product_filter["number-filter"] == {}:
+    product_filter = request.session.get("product-filter", {})
+    number_filter = product_filter.get("number-filter", {})
+    if key in number_filter:
+        del number_filter[key]
+        if not number_filter:
             del product_filter["number-filter"]
-
-    request.session["product-filter"] = product_filter
+        request.session["product-filter"] = product_filter
 
     url = reverse("lfs_category", kwargs={"slug": category_slug})
     return HttpResponseRedirect(url)
