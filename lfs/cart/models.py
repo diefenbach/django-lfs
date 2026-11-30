@@ -354,7 +354,10 @@ class CartItem(models.Model):
             if self.product.active_price_calculation:
                 try:
                     price = self.get_calculated_price(request)
-                except:
+                except Exception:
+                    # The formula is entered by the manager and evaluated; whatever is wrong with it, the customer
+                    # still sees the product's price, and the error goes to the log.
+                    logger.exception("Price calculation of product %s failed", self.product.slug)
                     price = self.product.get_price_gross(request, amount=self.amount)
             else:
                 price = self.product.get_price_gross(request, with_properties=False, amount=self.amount)
