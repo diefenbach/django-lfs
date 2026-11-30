@@ -67,12 +67,13 @@ def test_existing_thumbnails_are_left_alone():
     existing = thumbnails(image.image, [(100, 100)])[(100, 100)]
     with open(existing, "wb") as f:
         f.write(b"kept")
+    before = sorted(os.listdir(os.path.dirname(existing)))
 
-    out, _ = regenerate()
+    regenerate()
 
     with open(existing, "rb") as f:
         assert f.read() == b"kept"
-    assert "Size 100x100 already exists" in out
+    assert sorted(os.listdir(os.path.dirname(existing))) == before
 
 
 def test_the_shop_image_gets_only_the_sizes_of_its_own_field():
