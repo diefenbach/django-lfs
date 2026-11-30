@@ -259,6 +259,17 @@ class TestVariants:
         assert product.get_default_variant() == shirt.green_l
         assert Product.objects.create(name="Plain", slug="plain").get_default_variant() is None
 
+    def test_without_a_chosen_one_the_default_variant_is_the_first_by_position(self):
+        """Variants usually have no name of their own, so ordering them by name (the model's default) left the
+        choice to the database and the shown price changed between requests (Höhne, 30.11.2026)."""
+        fence = Product.objects.create(name="Fence", slug="fence", sub_type=PRODUCT_WITH_VARIANTS, active=True)
+        for slug, position in (("fence-30", 30), ("fence-10", 10), ("fence-20", 20)):
+            Product.objects.create(
+                slug=slug, sub_type=VARIANT, parent=fence, variant_position=position, active=True, price=position
+            )
+
+        assert fence.get_default_variant().slug == "fence-10"
+
     def test_a_variant_knows_its_options(self, shirt):
         assert shirt.red_m.get_option(shirt.colour.pk) == str(shirt.red.pk)
         assert shirt.red_m.get_option(999) is None
