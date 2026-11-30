@@ -21,3 +21,5 @@ lfs.db
 # TinyMCE ships a "media" plugin; keep it even when a global ignore excludes media folders.
 !/lfs/manage/static/lfs/manage/vendor/tinymce/plugins/media/
 uv.lock
+/.claude/worktrees/
+/.claude/skills/test-cleanup
