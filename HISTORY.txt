@@ -46,6 +46,8 @@ Security
 * Addresses in a country the shop does not invoice or ship to are refused, also from a forged form.
 
 Shop
+* A mail the mail server refuses (order received, sent or paid, welcome, new review) is logged with its traceback
+  instead of being dropped silently; the order, payment or registration still goes on.
 * Portlets: added and removed portlets show at once on pages that inherit them; two categories portlets
   no longer share their HTML; the recent products leave out deleted and inactive products; the for-sale
   portlet leaves out inactive products; the latest products of the current category are found again; the
