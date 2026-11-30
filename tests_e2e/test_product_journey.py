@@ -8,9 +8,7 @@ from lfs.catalog.models import Category, Product
 from lfs.tax.models import Tax
 
 
-def test_product_created_by_manager_is_shown_to_visitors(
-    manager_page: Page, visitor_page: Page, tax: Tax
-) -> None:
+def test_product_created_by_manager_is_shown_to_visitors(manager_page: Page, visitor_page: Page, tax: Tax) -> None:
     garden = Category.objects.create(name="Garden", slug="garden")
 
     manager_page.goto("/manage/products/")
@@ -46,13 +44,9 @@ def test_product_created_by_manager_is_shown_to_visitors(
     expect(visitor_page.get_by_text("12.50 EUR").first).to_be_visible()
 
 
-def test_inactive_product_is_not_shown_to_visitors(
-    manager_page: Page, visitor_page: Page, tax: Tax
-) -> None:
+def test_inactive_product_is_not_shown_to_visitors(manager_page: Page, visitor_page: Page, tax: Tax) -> None:
     garden = Category.objects.create(name="Garden", slug="garden")
-    product = Product.objects.create(
-        name="Rose Bush", slug="rose-bush", price=12.5, tax=tax, active=True
-    )
+    product = Product.objects.create(name="Rose Bush", slug="rose-bush", price=12.5, tax=tax, active=True)
     product.categories.add(garden)
 
     manager_page.goto(f"/manage/product/{product.id}/data/")

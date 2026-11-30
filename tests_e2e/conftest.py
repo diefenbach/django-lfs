@@ -53,9 +53,7 @@ def tax(shop: Shop) -> Tax:
 @pytest.fixture
 def manager(shop: Shop) -> User:
     """A superuser, who may manage the shop."""
-    return User.objects.create_superuser(
-        username="manager", email="manager@example.com", password="manager"
-    )
+    return User.objects.create_superuser(username="manager", email="manager@example.com", password="manager")
 
 
 @pytest.fixture

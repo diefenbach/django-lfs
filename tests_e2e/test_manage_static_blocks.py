@@ -13,9 +13,7 @@ from lfs.catalog.models import File, StaticBlock
 @pytest.fixture
 def static_block(shop) -> StaticBlock:
     """A static block with a short text."""
-    return StaticBlock.objects.create(
-        name="Shipping info", html="<p>Free shipping from 50 EUR.</p>"
-    )
+    return StaticBlock.objects.create(name="Shipping info", html="<p>Free shipping from 50 EUR.</p>")
 
 
 @pytest.fixture
@@ -52,9 +50,7 @@ def test_manager_creates_first_static_block(manager_page: Page, shop) -> None:
     assert manager_page.url.endswith(f"/manage/static-block/{static_block.id}/data")
 
 
-def test_manager_adds_another_static_block(
-    manager_page: Page, static_block: StaticBlock
-) -> None:
+def test_manager_adds_another_static_block(manager_page: Page, static_block: StaticBlock) -> None:
     manager_page.goto(f"/manage/static-block/{static_block.id}/data")
     manager_page.get_by_role("main").get_by_text("Add Static Block").click()
     dialog = manager_page.get_by_role("dialog")
@@ -66,9 +62,7 @@ def test_manager_adds_another_static_block(
     assert StaticBlock.objects.filter(name="Returns").exists()
 
 
-def test_manager_edits_name_and_text_of_static_block(
-    manager_page: Page, static_block: StaticBlock
-) -> None:
+def test_manager_edits_name_and_text_of_static_block(manager_page: Page, static_block: StaticBlock) -> None:
     manager_page.goto(f"/manage/static-block/{static_block.id}/data")
     manager_page.get_by_label("Name").fill("Delivery")
     editor = manager_page.frame_locator("iframe").locator("body")
@@ -80,31 +74,23 @@ def test_manager_edits_name_and_text_of_static_block(
 
     manager_page.reload()
     expect(manager_page.get_by_label("Name")).to_have_value("Delivery")
-    expect(manager_page.frame_locator("iframe").locator("body")).to_have_text(
-        "Delivery within two days."
-    )
+    expect(manager_page.frame_locator("iframe").locator("body")).to_have_text("Delivery within two days.")
     static_block.refresh_from_db()
     assert static_block.name == "Delivery"
     assert "Delivery within two days." in static_block.html
     assert "Free shipping" not in static_block.html
 
 
-def test_manager_deletes_static_block(
-    manager_page: Page, static_block: StaticBlock
-) -> None:
+def test_manager_deletes_static_block(manager_page: Page, static_block: StaticBlock) -> None:
     manager_page.goto(f"/manage/static-block/{static_block.id}/data")
     manager_page.get_by_role("link", name="Delete Static Block").click()
-    manager_page.get_by_role("dialog").get_by_role(
-        "button", name="Delete Static Block"
-    ).click()
+    manager_page.get_by_role("dialog").get_by_role("button", name="Delete Static Block").click()
 
     expect(manager_page.get_by_text("No Static Blocks")).to_be_visible()
     assert not StaticBlock.objects.exists()
 
 
-def test_select_all_selects_and_reflects_every_file(
-    manager_page: Page, static_block_with_files: StaticBlock
-) -> None:
+def test_select_all_selects_and_reflects_every_file(manager_page: Page, static_block_with_files: StaticBlock) -> None:
     manager_page.goto(f"/manage/static-block/{static_block_with_files.id}/files/")
     select_all = manager_page.get_by_label("Select all")
     files = manager_page.get_by_label("Select file")
@@ -121,31 +107,23 @@ def test_select_all_selects_and_reflects_every_file(
     expect(select_all).to_be_checked()
 
 
-def test_manager_deletes_one_file(
-    manager_page: Page, static_block_with_files: StaticBlock
-) -> None:
+def test_manager_deletes_one_file(manager_page: Page, static_block_with_files: StaticBlock) -> None:
     manager_page.goto(f"/manage/static-block/{static_block_with_files.id}/files/")
     manager_page.get_by_label("Select file").first.check()
     manager_page.get_by_role("button", name="Delete Selected Files").click()
 
-    expect(
-        manager_page.get_by_text("Files have been deleted successfully.")
-    ).to_be_visible()
+    expect(manager_page.get_by_text("Files have been deleted successfully.")).to_be_visible()
     expect(manager_page.get_by_label("Select file")).to_have_count(2)
     assert file_titles(static_block_with_files) == ["File 2", "File 3"]
 
 
-def test_manager_deletes_several_files(
-    manager_page: Page, static_block_with_files: StaticBlock
-) -> None:
+def test_manager_deletes_several_files(manager_page: Page, static_block_with_files: StaticBlock) -> None:
     manager_page.goto(f"/manage/static-block/{static_block_with_files.id}/files/")
     files = manager_page.get_by_label("Select file")
     files.nth(0).check()
     files.nth(2).check()
     manager_page.get_by_role("button", name="Delete Selected Files").click()
 
-    expect(
-        manager_page.get_by_text("Files have been deleted successfully.")
-    ).to_be_visible()
+    expect(manager_page.get_by_text("Files have been deleted successfully.")).to_be_visible()
     expect(manager_page.get_by_label("Select file")).to_have_count(1)
     assert file_titles(static_block_with_files) == ["File 2"]

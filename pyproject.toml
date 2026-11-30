@@ -62,10 +62,19 @@ dev = [
     "pytest-django>=4.14,<5",
     "pytest-mock>=3.17,<4",
     "pytest-xdist>=3.8,<4",
+    "ruff>=0.17.6,<0.18",
 ]
 e2e = [
     "pytest-playwright>=0.10,<0.11",
 ]
+
+[tool.ruff]
+# The code is written to 120 columns; without this, ruff format wraps it at 88.
+line-length = 120
+
+[tool.ruff.lint]
+# Ruff's former default rules: errors and likely bugs, no style checks. More groups are added one at a time.
+select = ["E4", "E7", "E9", "F"]
 
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "tests.settings"

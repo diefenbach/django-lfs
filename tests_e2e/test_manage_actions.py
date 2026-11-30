@@ -55,22 +55,16 @@ def drag(page: Page, source: Locator, target: Locator) -> None:
     start = source.bounding_box()
     assert start is not None
     with page.expect_response("**/manage/actions/sort") as response:
-        page.mouse.move(
-            start["x"] + start["width"] / 2, start["y"] + start["height"] / 2
-        )
+        page.mouse.move(start["x"] + start["width"] / 2, start["y"] + start["height"] / 2)
         page.mouse.down()
         end = target.bounding_box()
         assert end is not None
-        page.mouse.move(
-            end["x"] + end["width"] / 2, end["y"] + end["height"] - 2, steps=20
-        )
+        page.mouse.move(end["x"] + end["width"] / 2, end["y"] + end["height"] - 2, steps=20)
         page.mouse.up()
     assert response.value.ok
 
 
-def test_manager_adds_action(
-    manager_page: Page, new_action, top: ActionGroup, footer: ActionGroup
-) -> None:
+def test_manager_adds_action(manager_page: Page, new_action, top: ActionGroup, footer: ActionGroup) -> None:
     new_action("Imprint")
 
     manager_page.goto("/manage/actions/")
@@ -81,9 +75,7 @@ def test_manager_adds_action(
     dialog.get_by_label("Group").select_option(label="Footer")
     dialog.get_by_role("button", name="Add Action").click()
 
-    expect(
-        group_list(manager_page, footer).get_by_role("link", name="Contact")
-    ).to_be_visible()
+    expect(group_list(manager_page, footer).get_by_role("link", name="Contact")).to_be_visible()
     action = Action.objects.get(title="Contact")
     assert action.link == "/contact"
     assert action.group == footer
@@ -97,11 +89,7 @@ def test_manager_edits_action(manager_page: Page, new_action) -> None:
     manager_page.get_by_label("Link").fill("/legal-notice")
     manager_page.get_by_role("button", name="Save").click()
 
-    expect(
-        manager_page.get_by_role("complementary").get_by_role(
-            "link", name="Legal notice"
-        )
-    ).to_be_visible()
+    expect(manager_page.get_by_role("complementary").get_by_role("link", name="Legal notice")).to_be_visible()
     action.refresh_from_db()
     assert (action.title, action.link) == ("Legal notice", "/legal-notice")
 
@@ -112,9 +100,7 @@ def test_manager_deletes_action(manager_page: Page, new_action) -> None:
 
     manager_page.goto(f"/manage/action/{action.id}/data")
     manager_page.get_by_role("link", name="Delete action").click()
-    manager_page.get_by_role("dialog").get_by_role(
-        "button", name="Delete Action"
-    ).click()
+    manager_page.get_by_role("dialog").get_by_role("button", name="Delete Action").click()
 
     sidebar = manager_page.get_by_role("complementary")
     expect(sidebar.get_by_role("link", name="Contact")).to_be_visible()
@@ -122,9 +108,7 @@ def test_manager_deletes_action(manager_page: Page, new_action) -> None:
     assert not Action.objects.filter(pk=action.pk).exists()
 
 
-def test_manager_reorders_actions_within_group(
-    manager_page: Page, new_action, top: ActionGroup
-) -> None:
+def test_manager_reorders_actions_within_group(manager_page: Page, new_action, top: ActionGroup) -> None:
     new_action("Imprint", position=10)
     new_action("Contact", position=20)
     new_action("Privacy", position=30)
@@ -147,14 +131,10 @@ def test_manager_moves_action_into_empty_group(
     new_action("Contact", position=20)
 
     manager_page.goto("/manage/actions/")
-    imprint = manager_page.get_by_role("complementary").get_by_role(
-        "link", name="Imprint"
-    )
+    imprint = manager_page.get_by_role("complementary").get_by_role("link", name="Imprint")
     drag(manager_page, imprint, group_list(manager_page, footer))
 
-    expect(
-        group_list(manager_page, footer).get_by_role("link", name="Imprint")
-    ).to_be_visible()
+    expect(group_list(manager_page, footer).get_by_role("link", name="Imprint")).to_be_visible()
     assert titles_in(footer) == ["Imprint"]
     assert titles_in(top) == ["Contact"]
 
@@ -173,8 +153,6 @@ def test_manager_moves_action_into_group_with_actions(
         sidebar.get_by_role("link", name="Contact"),
     )
 
-    expect(
-        group_list(manager_page, footer).get_by_role("link", name="Imprint")
-    ).to_be_visible()
+    expect(group_list(manager_page, footer).get_by_role("link", name="Imprint")).to_be_visible()
     assert titles_in(footer) == ["Contact", "Imprint"]
     assert titles_in(top) == []

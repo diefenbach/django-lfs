@@ -21,25 +21,19 @@ from lfs.tax.models import Tax
 @pytest.fixture
 def rose_bush(tax: Tax) -> Product:
     """An active product that costs 12.50 (gross)."""
-    return Product.objects.create(
-        name="Rose Bush", slug="rose-bush", sku="rose", price=12.5, tax=tax, active=True
-    )
+    return Product.objects.create(name="Rose Bush", slug="rose-bush", sku="rose", price=12.5, tax=tax, active=True)
 
 
 @pytest.fixture
 def standard_shipping(tax: Tax) -> ShippingMethod:
     """The only shipping method, for 4.90 (gross)."""
-    return ShippingMethod.objects.create(
-        name="Standard", active=True, price=4.9, tax=tax
-    )
+    return ShippingMethod.objects.create(name="Standard", active=True, price=4.9, tax=tax)
 
 
 @pytest.fixture
 def customer(rose_bush: Product) -> Customer:
     """A registered customer, jane@example.com with password "Secret-pass-42", with a saved invoice address."""
-    user = User.objects.create_user(
-        username="jane", email="jane@example.com", password="Secret-pass-42"
-    )
+    user = User.objects.create_user(username="jane", email="jane@example.com", password="Secret-pass-42")
     address = Address.objects.create(
         firstname="Jane",
         lastname="Doe",
@@ -50,9 +44,7 @@ def customer(rose_bush: Product) -> Customer:
         phone="030 1234",
         email="jane@example.com",
     )
-    return Customer.objects.create(
-        user=user, selected_invoice_address=address, selected_shipping_address=address
-    )
+    return Customer.objects.create(user=user, selected_invoice_address=address, selected_shipping_address=address)
 
 
 def start_checkout(page: Page) -> None:
@@ -67,11 +59,7 @@ def start_checkout(page: Page) -> None:
 
 def checkout_form(page: Page, button: str):
     """The form on the checkout's first page with the given submit button ("Login" or "Register")."""
-    return (
-        page.get_by_role("main")
-        .locator("form")
-        .filter(has=page.get_by_role("button", name=button))
-    )
+    return page.get_by_role("main").locator("form").filter(has=page.get_by_role("button", name=button))
 
 
 def fill_invoice_address(page: Page) -> None:
@@ -100,9 +88,7 @@ def test_visitor_orders_with_prepayment_and_manager_sees_the_order(
 ) -> None:
     visitor_page.goto("/product/rose-bush/")
     visitor_page.get_by_role("button", name="Add to cart").click()
-    expect(
-        visitor_page.get_by_role("heading", name="This product has been added to cart")
-    ).to_be_visible()
+    expect(visitor_page.get_by_role("heading", name="This product has been added to cart")).to_be_visible()
 
     visitor_page.get_by_role("link", name="Cart").click()
     # The cart's script reacts to changes only once the page has loaded; a human cannot type sooner.
@@ -122,9 +108,7 @@ def test_visitor_orders_with_prepayment_and_manager_sees_the_order(
     visitor_page.get_by_role("button", name="Next").click()
 
     review = visitor_page.get_by_role("main")
-    expect(
-        review.get_by_text("Jane Doe Garden Way 1 10115 Berlin").first
-    ).to_be_visible()
+    expect(review.get_by_text("Jane Doe Garden Way 1 10115 Berlin").first).to_be_visible()
     expect(review.get_by_text("Total: 29.90 EUR")).to_be_visible()
     review.get_by_role("button", name="Buy now").click()
 
@@ -138,25 +122,19 @@ def test_visitor_orders_with_prepayment_and_manager_sees_the_order(
     )
     assert order.payment_method.name == "Prepayment"
     assert order.shipping_method == standard_shipping
-    assert [(item.product, item.product_amount) for item in order.items.all()] == [
-        (rose_bush, 2)
-    ]
+    assert [(item.product, item.product_amount) for item in order.items.all()] == [(rose_bush, 2)]
     assert [message.to for message in mail.outbox] == [["jane@example.com"]]
     assert "Rose Bush" in mail.outbox[0].body
 
     manager_page.goto("/manage/orders/")
-    expect(
-        manager_page.get_by_role("main").get_by_text("Jane Doe").first
-    ).to_be_visible()
+    expect(manager_page.get_by_role("main").get_by_text("Jane Doe").first).to_be_visible()
     manager_page.goto(f"/manage/order/{order.id}/")
     main = manager_page.get_by_role("main")
     expect(main.get_by_text("jane@example.com").first).to_be_visible()
     expect(main.get_by_text(re.compile(r"29[.,]90")).first).to_be_visible()
 
 
-def test_cart_is_empty_after_the_order(
-    visitor_page: Page, rose_bush: Product, standard_shipping
-) -> None:
+def test_cart_is_empty_after_the_order(visitor_page: Page, rose_bush: Product, standard_shipping) -> None:
     start_checkout(visitor_page)
     visitor_page.get_by_role("main").get_by_role("link", name="Checkout").click()
     fill_invoice_address(visitor_page)
@@ -183,9 +161,7 @@ def test_visitor_registers_during_checkout_and_orders(
 
     expect(visitor_page.get_by_role("heading", name="Enter addresses")).to_be_visible()
     expect(visitor_page.get_by_role("button", name="My account")).to_be_visible()
-    expect(
-        visitor_page.get_by_role("main").get_by_role("textbox", name="E-Mail")
-    ).to_have_value("jane@example.com")
+    expect(visitor_page.get_by_role("main").get_by_role("textbox", name="E-Mail")).to_have_value("jane@example.com")
     fill_invoice_address(visitor_page)
     visitor_page.get_by_role("button", name="Next").click()
     visitor_page.get_by_role("button", name="Next").click()
@@ -219,14 +195,10 @@ def test_customer_logs_in_during_checkout_and_finds_the_order_in_the_account(
     assert order.user == customer.user
     visitor_page.goto("/my-orders/")
     # 12.50 plus 4.90 shipping
-    expect(
-        visitor_page.get_by_role("row", name=re.compile(r"^1 .* 17\.40 EUR Submitted$"))
-    ).to_be_visible()
+    expect(visitor_page.get_by_role("row", name=re.compile(r"^1 .* 17\.40 EUR Submitted$"))).to_be_visible()
 
 
-def test_login_with_wrong_password_is_refused(
-    visitor_page: Page, customer: Customer, standard_shipping
-) -> None:
+def test_login_with_wrong_password_is_refused(visitor_page: Page, customer: Customer, standard_shipping) -> None:
     start_checkout(visitor_page)
     login = checkout_form(visitor_page, "Login")
     login.get_by_label("E-mail:").fill("jane@example.com")
@@ -234,11 +206,7 @@ def test_login_with_wrong_password_is_refused(
     login.get_by_role("button", name="Login").click()
 
     expect(visitor_page.get_by_role("heading", name="Please select!")).to_be_visible()
-    expect(
-        visitor_page.get_by_text("Please enter a correct username and password.")
-    ).to_be_visible()
-    expect(
-        visitor_page.get_by_role("banner").get_by_role("link", name="Login")
-    ).to_be_visible()
+    expect(visitor_page.get_by_text("Please enter a correct username and password.")).to_be_visible()
+    expect(visitor_page.get_by_role("banner").get_by_role("link", name="Login")).to_be_visible()
     visitor_page.goto("/my-orders/")
     expect(visitor_page.get_by_role("button", name="My account")).to_have_count(0)
