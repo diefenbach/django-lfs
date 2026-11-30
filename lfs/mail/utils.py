@@ -1,10 +1,25 @@
-# django imports
+"""The mails the shop sends to customers and to the shop's notification addresses."""
+
+import logging
+
 from django.contrib.contenttypes.models import ContentType
 from django.contrib.sites.models import Site
 from django.core.mail import EmailMultiAlternatives
 from django.template import TemplateDoesNotExist
 from django.template.loader import render_to_string
+from django.core.mail import EmailMessage
 from django.utils.translation import gettext_lazy as _
+
+logger = logging.getLogger(__name__)
+
+
+def _send(mail: EmailMessage) -> None:
+    """Sends ``mail``; if the mail server fails, the error is logged with its traceback instead of being swallowed,
+    and the order, payment or registration that caused the mail goes on."""
+    try:
+        mail.send()
+    except Exception:
+        logger.exception("Could not send the mail %r to %s", str(mail.subject), ", ".join(mail.recipients()))
 
 
 def send_order_sent_mail(order):
@@ -33,7 +48,7 @@ def send_order_sent_mail(order):
     )
 
     mail.attach_alternative(html, "text/html")
-    mail.send(fail_silently=True)
+    _send(mail)
 
 
 def send_order_paid_mail(order):
@@ -68,7 +83,7 @@ def send_order_paid_mail(order):
     )
 
     mail.attach_alternative(html, "text/html")
-    mail.send(fail_silently=True)
+    _send(mail)
 
 
 def send_order_received_mail(request, order):
@@ -104,7 +119,7 @@ def send_order_received_mail(request, order):
     )
 
     mail.attach_alternative(html, "text/html")
-    mail.send(fail_silently=True)
+    _send(mail)
 
 
 def send_customer_added(user):
@@ -141,7 +156,7 @@ def send_customer_added(user):
     )
 
     mail.attach_alternative(html, "text/html")
-    mail.send(fail_silently=True)
+    _send(mail)
 
 
 def send_review_added(review):
@@ -176,4 +191,4 @@ def send_review_added(review):
     )
 
     mail.attach_alternative(html, "text/html")
-    mail.send(fail_silently=True)
+    _send(mail)
