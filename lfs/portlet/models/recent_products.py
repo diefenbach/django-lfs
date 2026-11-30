@@ -39,7 +39,10 @@ class RecentProductsPortlet(Portlet):
             if slug == slug_not_to_display:
                 continue
             product = lfs_get_object(Product, slug=slug)
-            if product and product.is_product_with_variants() and product.has_variants():
+            # A product deleted or deactivated since the visit is left out.
+            if product is None or not product.is_active():
+                continue
+            if product.is_product_with_variants() and product.has_variants():
                 product = product.get_default_variant()
             products.append(product)
 

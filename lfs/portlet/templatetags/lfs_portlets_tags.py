@@ -1,6 +1,4 @@
 from django import template
-from django.conf import settings
-from django.core.cache import cache
 from django.utils.translation import gettext_lazy as _
 
 from portlets.models import Slot
@@ -22,6 +20,8 @@ def lfs_portlet_slot(context, slot_name):
     """Returns the portlets for given slot and instance. If the instance
     implements the ``get_parent_for_portlets`` method the portlets of the
     parent of the instance are also added.
+
+    Not cached: nothing deleted the cached list when portlets were assigned, removed or blocked.
     """
     request = context.get("request")
 
@@ -32,51 +32,40 @@ def lfs_portlet_slot(context, slot_name):
         or lfs.core.utils.get_default_shop(request)
     )
 
-    cache_key = "%s-lfs-portlet-slot-%s-%s-%s" % (
-        settings.CACHE_MIDDLEWARE_KEY_PREFIX,
-        slot_name,
-        instance.__class__.__name__,
-        instance.id,
-    )
-    temp = cache.get(cache_key)
+    try:
+        slot = Slot.objects.get(name=slot_name)
+    except Slot.DoesNotExist:
+        return {"portlets": []}
 
-    if temp is None:
+    # Get portlets for given instance
+    temp = slot.get_portlets(instance)
+
+    # Get inherited portlets
+    try:
+        instance.get_parent_for_portlets()
+    except AttributeError:
+        instance = None
+
+    while instance:
+        # If the portlets are blocked no portlets should be added
+        if slot.is_blocked(instance):
+            break
+
+        # If the instance has no get_parent_for_portlets, there are no portlets
         try:
-            slot = Slot.objects.get(name=slot_name)
-        except Slot.DoesNotExist:
-            return {"portlets": []}
-
-        # Get portlets for given instance
-        temp = slot.get_portlets(instance)
-
-        # Get inherited portlets
-        try:
-            instance.get_parent_for_portlets()
+            instance = instance.get_parent_for_portlets()
         except AttributeError:
-            instance = None
+            break
 
-        while instance:
-            # If the portlets are blocked no portlets should be added
-            if slot.is_blocked(instance):
-                break
+        # If there is no parent for portlets, there are no portlets to add
+        if instance is None:
+            break
 
-            # If the instance has no get_parent_for_portlets, there are no portlets
-            try:
-                instance = instance.get_parent_for_portlets()
-            except AttributeError:
-                break
-
-            # If there is no parent for portlets, there are no portlets to add
-            if instance is None:
-                break
-
-            parent_portlets = slot.get_portlets(instance)
-            parent_portlets.reverse()
-            for p in parent_portlets:
-                if p not in temp:
-                    temp.insert(0, p)
-
-            cache.set(cache_key, temp)
+        parent_portlets = slot.get_portlets(instance)
+        parent_portlets.reverse()
+        for p in parent_portlets:
+            if p not in temp:
+                temp.insert(0, p)
 
     rendered_portlets = []
     for portlet in temp:

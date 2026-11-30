@@ -5,8 +5,8 @@ from django.utils.translation import gettext_lazy as _
 
 from portlets.models import Portlet
 
-from lfs.catalog.models import Category
 from lfs.catalog.models import Product
+from lfs.portlet.utils import current_category_with_children
 
 
 class ForsalePortlet(Portlet):
@@ -29,18 +29,10 @@ class ForsalePortlet(Portlet):
         """Renders the portlet as html."""
         request = context.get("request")
 
-        products = Product.objects.filter(for_sale=True)
+        products = Product.objects.filter(for_sale=True, active=True)
         if self.current_category:
-            obj = context.get("category") or context.get("product")
-            if obj:
-                category = obj if isinstance(obj, Category) else obj.get_current_category(request)
-                categories = [category]
-                categories.extend(category.get_all_children())
-                products = products.filter(categories__in=categories)[: self.limit]
-            else:
-                products = None
-        else:
-            products = products[: self.limit]
+            products = products.filter(categories__in=current_category_with_children(context)).distinct()
+        products = products[: self.limit]
 
         return render_to_string(
             "lfs/portlets/forsale.html",

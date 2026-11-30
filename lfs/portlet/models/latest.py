@@ -9,7 +9,8 @@ from lfs.catalog.settings import VARIANT
 from portlets.models import Portlet
 
 # lfs imports
-from lfs.catalog.models import Category, Product
+from lfs.catalog.models import Product
+from lfs.portlet.utils import current_category_with_children
 
 
 class LatestPortlet(Portlet):
@@ -35,15 +36,8 @@ class LatestPortlet(Portlet):
         latest_products = []
         products = Product.objects.filter(active=True).exclude(sub_type=VARIANT)
         if self.current_category:
-            obj = context.get("category") or context.get("product")
-            if obj:
-                category = obj if isinstance(obj, Category) else obj.get_current_category(request)
-                categories = [category]
-                categories.extend(category.get_all_children())
-                filters = {"product__categories__in": categories}
-                products = products.filter(**filters).order_by("-creation_date")[: self.limit]
-        else:
-            products = products.order_by("-creation_date")[: self.limit]
+            products = products.filter(categories__in=current_category_with_children(context)).distinct()
+        products = products.order_by("-creation_date")[: self.limit]
 
         for product in products:
             if product.is_product_with_variants() and product.has_variants():

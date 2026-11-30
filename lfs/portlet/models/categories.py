@@ -1,3 +1,5 @@
+import hashlib
+
 # django imports
 from django.conf import settings
 from django import forms
@@ -38,11 +40,18 @@ class CategoriesPortlet(Portlet):
         else:
             object_id = object.id
 
-        cache_key = "%s-categories-portlet-%s-%s" % (
+        # Per portlet and its settings: two portlets on one page, or a portlet whose title or levels were
+        # changed, must not show cached HTML of another configuration.
+        cache_key = "%s-categories-portlet-%s-%s-%s-%s-%s-%s" % (
             settings.CACHE_MIDDLEWARE_KEY_PREFIX,
             object.__class__.__name__,
             object_id,
+            self.id,
+            self.start_level,
+            self.expand_level,
+            self.title,
         )
+        cache_key = hashlib.md5(cache_key.encode("utf-8")).hexdigest()  # the title may hold spaces
         result = cache.get(cache_key)
         if result is not None:
             return result
