@@ -7,6 +7,31 @@ Upgrade notes
 Below is a description of changes that are useful to know about when upgrading LFS to a newer version. The full
 list of changes is in ``HISTORY.txt``.
 
+Upgrading from 1.1 to 1.2
+=========================
+
+#. Remove ``"lfs.export"`` from ``INSTALLED_APPS`` if your settings list it; LFS 1.2 has no product export any
+   more, and the shop does not start with it. A project that uses ``*LFS_APPS`` has nothing to do. The tables
+   ``export_*`` stay in the database; drop them when you no longer need them.
+
+#. If your theme uses one of the template tags or filters that 1.2 removes (see ``HISTORY.txt``, for instance
+   ``product_navigation`` or ``get_price_net``), copy it into your theme's own template tags.
+
+#. A product with variants but no chosen default variant now shows its first active variant by position, then by
+   name, then by id. Where the variants have no name of their own, the shown variant (and so the price on the
+   product and category pages) may change once with the upgrade, and then stays. Choose the default variant in the
+   management where a particular one should be shown.
+
+#. Manufacturer pages and the search sort by ``LFS_PRODUCTS_SORTING`` (by default ``effective_price``) until the
+   customer chooses a sorting. Set ``LFS_PRODUCTS_SORTING = "name"`` for the old order.
+
+#. Clear the cache after the upgrade: the keys of cached objects changed, and the old entries are no longer read.
+
+#. Recommended: let customers log in with their e-mail address in any case by listing
+   ``"lfs.customer.auth.EmailBackend"`` before ``"django.contrib.auth.backends.ModelBackend"`` in
+   ``AUTHENTICATION_BACKENDS``, as the installation describes. Without it, customers log in with their user name,
+   exactly as typed.
+
 Upgrading from 0.x to 1.0
 =========================
 
