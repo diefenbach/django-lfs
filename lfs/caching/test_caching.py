@@ -20,7 +20,7 @@ from lfs.caching.utils import (
 )
 from lfs.catalog.models import Category, File, Product
 from lfs.manufacturer.models import Manufacturer
-from lfs.order.models import Order
+from lfs.order.models import Order, OrderItem
 from lfs.order.settings import PAID
 from lfs.page.models import Page
 
@@ -116,6 +116,35 @@ class TestChangesShowAtOnce:
         with pytest.raises(Http404):
             lfs_get_object_or_404(model, slug="old")
         assert lfs_get_object_or_404(model, slug="new") == obj
+
+
+class TestTopsellerCache:
+    def test_an_order_item_clears_the_topsellers_of_its_products_categories(self, settings):
+        prefix = settings.CACHE_MIDDLEWARE_KEY_PREFIX
+        tools = Category.objects.create(name="Tools", slug="tools")
+        spade = Product.objects.create(name="Spade", slug="spade")
+        tools.products.add(spade)
+        order = Order.objects.create(
+            invoice_address=Address.objects.create(), shipping_address=Address.objects.create()
+        )
+        cache.set("%s-topseller" % prefix, ["old"])
+        cache.set("%s-topseller-%s" % (prefix, tools.id), ["old"])
+
+        OrderItem.objects.create(order=order, product=spade)
+
+        assert cache.get("%s-topseller" % prefix) is None
+        assert cache.get("%s-topseller-%s" % (prefix, tools.id)) is None
+
+    def test_an_order_item_whose_product_is_gone_clears_the_topsellers(self, settings):
+        prefix = settings.CACHE_MIDDLEWARE_KEY_PREFIX
+        order = Order.objects.create(
+            invoice_address=Address.objects.create(), shipping_address=Address.objects.create()
+        )
+        cache.set("%s-topseller" % prefix, ["old"])
+
+        OrderItem.objects.create(order=order, product=None, product_name="Deleted")
+
+        assert cache.get("%s-topseller" % prefix) is None
 
 
 class TestHelpers:

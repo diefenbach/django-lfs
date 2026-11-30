@@ -126,11 +126,10 @@ def order_item_listener(sender, instance, **kwargs):
     that.
     """
     delete_cache("%s-topseller" % settings.CACHE_MIDDLEWARE_KEY_PREFIX)
-    try:
+    # An order item keeps its name when its product is deleted.
+    if instance.product is not None:
         for category in instance.product.get_categories(with_parents=True):
             delete_cache("%s-topseller-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, category.id))
-    except:
-        pass  # fail silently
 
 
 # Page
