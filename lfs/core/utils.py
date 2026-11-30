@@ -47,8 +47,9 @@ def atof(value: str) -> float:
 
     language_code = (settings.LANGUAGE_CODE or "en").replace("-", "_")
 
-    # This handles cases where a user mistakenly uses "." instead of "," as the decimal separator.
-    if language_code == "de" and "." in value:
+    # This handles cases where a user mistakenly uses "." instead of "," as the decimal separator. With both, as in
+    # "1.234,56", the point groups the thousands.
+    if language_code == "de" and "." in value and "," not in value:
         value = value.replace(".", ",")
 
     return float(parse_decimal(value, locale=language_code))

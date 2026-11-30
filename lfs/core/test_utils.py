@@ -37,7 +37,9 @@ def request_():
 
 
 class TestAtof:
-    @pytest.mark.parametrize("value, expected", [("6,6", 6.6), ("6.6", 6.6), ("1234,5", 1234.5), (12, 12.0)])
+    @pytest.mark.parametrize(
+        "value, expected", [("6,6", 6.6), ("6.6", 6.6), ("1234,5", 1234.5), ("1.234,56", 1234.56), (12, 12.0)]
+    )
     def test_german_numbers_with_comma_or_point(self, settings, value, expected):
         settings.LANGUAGE_CODE = "de"
 
