@@ -71,7 +71,14 @@ def clothes():
 class TestFilters:
     @pytest.mark.parametrize(
         "value, expected",
-        [(0.0, "0.00 EUR"), (-1.0, "-1.00 EUR"), (0.125, "0.13 EUR"), (1234.5, "1234.50 EUR")],
+        [
+            (0.0, "0.00 EUR"),
+            (-1.0, "-1.00 EUR"),
+            (0.125, "0.13 EUR"),
+            (1234.5, "1234.50 EUR"),
+            (None, "0.00 EUR"),
+            ("abc", "0.00 EUR"),
+        ],
     )
     def test_currency_rounds_half_up_and_appends_the_currency(self, settings, value, expected):
         settings.LFS_CURRENCY = "EUR"

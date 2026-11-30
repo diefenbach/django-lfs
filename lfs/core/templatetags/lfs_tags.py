@@ -585,10 +585,10 @@ def currency(value, request=None, grouping=True):
         str: The formatted currency string with the currency symbol and value.
     """
     try:
-        num = Decimal(value)
-        rounded_num = num.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
-    except:
-        rounded_num = 0
+        rounded_num = Decimal(value).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    except (InvalidOperation, TypeError, ValueError):
+        # No price (None) or no number: shown as zero, formatted like any other price.
+        rounded_num = Decimal("0.00")
 
     currency = getattr(settings, "LFS_CURRENCY", "EUR")
     price = formats.localize(rounded_num)
