@@ -301,6 +301,11 @@ class TestFilterViews:
 
         assert client.session["price-filter"] == {"min": 0, "max": 4.0}
 
+    def test_an_invalid_maximum_counts_as_zero(self, client, shirts):
+        client.get(reverse("lfs_set_price_filter", args=["shirts"]), {"min": "1", "max": "abc"})
+
+        assert client.session["price-filter"] == {"min": 1.0, "max": 0}
+
     def test_manufacturers_are_added_one_by_one_and_reset(self, client, shirts):
         client.get(reverse("lfs_set_manufacturer_filter", args=["shirts", shirts.acme.pk]))
         client.get(reverse("lfs_set_manufacturer_filter", args=["shirts", shirts.zeta.pk]))
