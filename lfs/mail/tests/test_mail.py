@@ -116,7 +116,7 @@ def test_a_new_review_is_reported_to_the_shop():
 
 
 def test_a_failing_mail_server_is_logged_and_does_not_stop_the_order(order, settings, caplog):
-    settings.EMAIL_BACKEND = "lfs.mail.test_mail.FailingBackend"
+    settings.EMAIL_BACKEND = "lfs.mail.tests.test_mail.FailingBackend"
 
     with caplog.at_level(logging.ERROR, logger="lfs.mail.utils"):
         order_sent.send(sender=order, request=request_())
