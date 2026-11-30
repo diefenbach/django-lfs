@@ -105,6 +105,8 @@ def test_visitor_orders_with_prepayment_and_manager_sees_the_order(
     ).to_be_visible()
 
     visitor_page.get_by_role("link", name="Cart").click()
+    # The cart's script reacts to changes only once the page has loaded; a human cannot type sooner.
+    visitor_page.wait_for_url("**/cart/", wait_until="load")
     amount = visitor_page.get_by_label("Amount")
     amount.fill("2")
     amount.press("Tab")
