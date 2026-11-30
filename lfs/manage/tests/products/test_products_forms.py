@@ -44,3 +44,15 @@ class TestProductVariantSimpleForm:
         form = ProductVariantSimpleForm(all_properties=[], data={"slug": "v", "name": "Variant", "price": "29.99"})
 
         assert form.is_valid()
+
+
+@pytest.mark.django_db
+def test_the_filter_marks_the_shops_price_calculator_as_default(shop):
+    from lfs.manage.products.forms import ProductFilterForm
+
+    shop.price_calculator = "lfs.net_price.calculator.NetPriceCalculator"
+    shop.save()
+
+    choices = [str(label) for _, label in ProductFilterForm().fields["price_calculator"].choices]
+
+    assert choices == ["All Calculators", "Price includes tax", "Price excludes tax (Default)"]

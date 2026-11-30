@@ -61,14 +61,8 @@ class ProductFilterForm(forms.Form):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
-        # Get the default shop's price calculator to mark it in choices
-        try:
-            from lfs.core.utils import get_default_shop
-
-            shop = get_default_shop()
-            default_calc = shop.price_calculator
-        except:
-            default_calc = None
+        # Mark the default shop's price calculator in the choices
+        default_calc = lfs.core.utils.get_default_shop().price_calculator
 
         # Build price calculator choices with default indicator
         calc_choices = [("", _("All Calculators"))]
