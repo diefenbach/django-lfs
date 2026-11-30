@@ -949,14 +949,11 @@ def lfs_form(context, form):
 
 
 @register.filter(name="get_pay_link", is_safe=True)
-def get_pay_link(order, request):
-    """Returns pay link for given order."""
-    return order.get_pay_link(request)
-
-
-@register.filter(name="get_pay_link", is_safe=True)
 def get_forced_pay_link(order, request=None, force_paid=False):
-    """Only return pay link for not paid orders unless force_paid=True"""
+    """Returns the pay link of an order that can still be paid, or of any order with force_paid=True; else "".
+
+    Registered as the filter ``get_pay_link``.
+    """
     if force_paid or order.can_be_paid():
         return order.get_pay_link(request)
     return ""
