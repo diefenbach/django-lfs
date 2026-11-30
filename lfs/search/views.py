@@ -14,13 +14,15 @@ from django.utils.translation import ngettext
 
 import lfs.catalog.utils
 from lfs.catalog.models import Product
+from lfs.catalog.settings import VARIANT
 from lfs.core.utils import lfs_pagination
 
 SEARCH_FIELDS = ("name", "short_description", "description", "manufacturer__name", "sku_manufacturer")
 
 
 def product_search_query(q: str) -> Q:
-    """Return the filter for active products whose text fields contain ``q``, ignoring case.
+    """Return the filter for active products whose text fields, or those of an active variant, contain ``q``,
+    ignoring case. Variants themselves are not returned.
 
     On PostgreSQL with django.contrib.postgres accents are ignored too (unaccent); other databases have no unaccent.
     """
@@ -28,10 +30,13 @@ def product_search_query(q: str) -> Q:
         lookup = "unaccent__icontains"
     else:
         lookup = "icontains"
-    matches = Q()
+    own = Q()
+    in_variant = Q()
     for field in SEARCH_FIELDS:
-        matches |= Q(**{f"{field}__{lookup}": q})
-    return Q(active=True) & matches
+        own |= Q(**{f"{field}__{lookup}": q})
+        in_variant |= Q(**{f"variants__{field}__{lookup}": q})
+    # Variants are found through their product, which is listed once; callers use distinct().
+    return Q(active=True) & ~Q(sub_type=VARIANT) & (own | (Q(variants__active=True) & in_variant))
 
 
 def livesearch(request: HttpRequest, template_name: str = "lfs/search/livesearch_results.html") -> HttpResponse:
@@ -46,7 +51,7 @@ def livesearch(request: HttpRequest, template_name: str = "lfs/search/livesearch
         )
     else:
         # Products
-        temp = Product.objects.filter(product_search_query(q))
+        temp = Product.objects.filter(product_search_query(q)).distinct()
         total = temp.count()
         products = temp[0:5]
 
@@ -89,7 +94,7 @@ def search(request: HttpRequest, template_name: str = "lfs/search/search_results
     start = request.GET.get("start", 1)
 
     # Products
-    products = Product.objects.filter(product_search_query(q))
+    products = Product.objects.filter(product_search_query(q)).distinct()
     amount_of_products = products.count()
 
     # Sorting
