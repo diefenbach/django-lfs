@@ -5,16 +5,19 @@ HISTORY
 ==================
 
 Upgrading
+
 * A project that lists ``"lfs.export"`` in ``INSTALLED_APPS`` must remove it (see Removed); with ``*LFS_APPS``
   nothing is to do. The upgrade notes in the docs list all steps.
 
 Changed
+
 * A manufacturer's page sorts its products by ``LFS_PRODUCTS_SORTING`` (by default ``effective_price``, the cheapest
   first) until the customer chooses a sorting, as the documentation says and as categories do. Before, it always
   sorted by name. A shop that wants the old order sets ``LFS_PRODUCTS_SORTING = "name"``, which also applies to
   categories.
 
 Fixed
+
 * Management: "Add variants" creates the variants of a product's local properties again; in 1.1.0 it created
   none. The form named their select fields ``property__<id>``, the view reads ``property_0_<id>``.
 * A customer who changes their password stays logged in. Before, Django ended the session, and the customer landed
@@ -29,6 +32,7 @@ Fixed
 * Management: adding a static block opens its page instead of showing the whole page inside the dialog.
 
 Removed
+
 * Template tags and filters of ``lfs_tags`` that neither lfs-theme nor the add-ons use: ``product_navigation``,
   ``cheapest_variant``, ``top_level_categories``, ``top_level_category``, ``cart_information``,
   ``current_category``, ``come_from_page``, ``category_product_prices``, ``category_product_prices_net``,
@@ -56,11 +60,13 @@ Removed
   with current Django. ``lfs_get_object`` and ``lfs_get_object_or_404`` take keyword arguments only.
 
 Security
+
 * After login and registration, ``next`` URLs that browsers open as another site (``https:evil.example``) are
   refused with Django's own check.
 * Addresses in a country the shop does not invoice or ship to are refused, also from a forged form.
 
 Shop
+
 * A product with variants but no chosen default variant shows its first active variant by position, then name,
   then id. Before, variants without a name of their own came in the order the database returned, so the shown
   variant and its price could change by themselves.
@@ -94,6 +100,7 @@ Shop
 ==================
 
 Security
+
 * Requires Pillow 13, which fixes the open advisories of Pillow 12.
 * The management interface deletes only on POST.
 * The registration (login page and checkout) keeps bots out with a honeypot and a signed start time instead of an
@@ -101,6 +108,7 @@ Security
   ``include("captcha.urls")`` keeps working.
 
 Management interface
+
 * /manage/ redirects to the dashboard; the product list has its own path and is in the catalog menu again.
 * Complete German translation; localized date formats kept.
 * Date filters of orders, carts and customers include the end day, in the shop's time zone.
@@ -108,6 +116,7 @@ Management interface
 * Deleting categories and properties renumbers them again; deleting a delivery time clears the caches.
 
 Shop
+
 * The return policy is published only once the shop has set its page.
 * The order detail page no longer shows Höhne-specific rows; add-ons can use the block ``order_extra_info``.
 * ``lfs_init`` creates Prepayment once when lfs_paypal is not installed.
@@ -116,19 +125,23 @@ Shop
   error for products without variants; topsellers from the cache respect their limit.
 
 Docs
+
 * Rewritten for 1.0, published at docs.django-lfs.com, with screenshots, a page per add-on and a production
   guide; the README leads with the demo Docker image.
 
 Tests
+
 * The test suite runs on its own (``uv sync``, ``pytest``) and passes.
 
 1.0.0 (2026-11-27)
 ==================
 
 Requirements
+
 * Python 3.12 or newer and Django 5.2 (LTS).
 
 Packaging
+
 * django-lfs is an installable package (``pip install django-lfs``) that declares its dependencies.
 * ``lfs.settings.LFS_APPS`` lists the apps a shop puts into ``INSTALLED_APPS``; LFS has defaults for its own
   settings, so a project sets only what differs.
@@ -139,20 +152,24 @@ Packaging
 * Migrations no longer depend on a shop's settings.
 
 Management interface
+
 * Rewritten with Bootstrap 5 and htmx; TinyMCE 8.9.3 (GPL-2.0-or-later, see README).
 
 Shop
+
 * The search works without PostgreSQL.
 * Action links may be shop paths and ``mailto:`` links.
 * New top-level categories get level 1, so they show in the category tree right away.
 
 Security
+
 * The sort endpoints of the management interface require the ``manage_shop`` permission.
 * Check-and-pay refuses an order until the customer has confirmed the terms.
 * The cached product page no longer hands one visitor's CSRF token to the next.
 * Selecting a priced property option no longer breaks the price calculation.
 
 Upgrading from 0.x
+
 * Back up the database and try the upgrade on a copy first.
 * Put ``*LFS_APPS`` into ``INSTALLED_APPS`` and remove the LFS settings that match the defaults.
 * Install a theme (lfs-theme, or your own) and the add-ons the shop uses, then run ``python manage.py migrate``.
@@ -225,7 +242,7 @@ Upgrading from 0.x
 
 
 0.8.0 alpha 3 (2013-06-19)
---------------------------
+==========================
 * Reverts all changes from 0.8.0a2 (these has been move to 0.9.0 alpha 1)
 * Adds checkboxes to filters
 * Adds ``For Variants`` checkbox to Property (see help for more)
@@ -264,7 +281,7 @@ Upgrading from 0.x
 * Moved javascript code from manage/product/images.html to lfs.manage.product.js and updated to use proper mimetypes in responses
 
 0.7.8 (2013-05-20)
-------------------
+==================
 
 * Bugfix: excludes variants of inactive parents
 * Bugfix: fixes issue #13 in lfs_theme
@@ -272,7 +289,7 @@ Upgrading from 0.x
 * Bugfix: adds field 'link' to action add form; updates docs; issue #51.
 
 0.7.7 (2013-01-20)
-------------------
+==================
 
 * Update: updated Czech translation (Radim Novotny).
 * Update: updated Mexican translations (tzicatl).
@@ -287,12 +304,12 @@ Upgrading from 0.x
 * Bugfix: fixed display of variant property values within products management.
 
 0.7.6 (2012-06-24)
-------------------
+==================
 
 * Bugfix: fixed saving of property values for products with variants (introduced with 0.7.5.).
 
 0.7.5 (2012-06-23)
-------------------
+==================
 
 * Bugfix: Don't convert images with mode RGBA to RGB. That results in loss of alpha channel. (Michael Jenny)
 * Bugfix: fixed saving of property values for products with variants. (Michael Jenny)
@@ -301,7 +318,7 @@ Upgrading from 0.x
 * Bugfix: fixed datepicker handling for stock etc. (Maciej Wiśniowski)
 
 0.7.4 (2012-05-20)
--------------------
+==================
 
 * Improved shipping and payment method management: display form errors; using ajax; issue #151.
 * Bugfix: send order_paid signal after successful callback arrived from PayPal; issue #198.
@@ -314,7 +331,7 @@ Upgrading from 0.x
 * Bugfix: Fixed wrong arguments in calls to voucher API. (Pavel Zagrebelin)
 
 0.7.3 (2012-05-13)
--------------------
+==================
 
 * Bugfix: update product view after images has beend changed; issue #200.
 * Bugfix: fixed wrong label for e-mail field; issue #202.
@@ -327,7 +344,7 @@ Upgrading from 0.x
 * Updated: cleaned up PriceCalculators.
 
 0.7.2 (2012-04-29)
--------------------
+==================
 
 * Added: CSS and JS files for custamization by integrators (naro)
 * Bugfix: fixed calculation of packages for order items (within packages filter tag)
@@ -343,7 +360,7 @@ Upgrading from 0.x
 * Updated Czech translation (naro)
 
 0.7.1 (2012-04-21)
-------------------
+==================
 
 * Bugfix: fixed display prices for properties (Maciej Wiśniowski)
 * Bugfix: fixed TinyMCE for several browsers (Maciej Wiśniowski)
@@ -354,7 +371,7 @@ Upgrading from 0.x
 * Updated: Polish translations (Maciej Wiśniowski)
 
 0.7.0 (2012-04-14)
-------------------
+==================
 
 * Bugfix: TinyMCE: exchanged "cleanup" with "verify_html" (Radim Novotny)
 * Improved: accessibility for some input-label fields (Radim Novotny)
@@ -362,7 +379,7 @@ Upgrading from 0.x
 * Updated: Czech Translations (Radim Novotny)
 
 0.7.0 beta 7 (2012-04-08)
--------------------------
+=========================
 
 * Bugfix: display ``displayed properties`` in the correct order py positions; issue #184
 * Bugfix: display property options in the correct order by positions within filter portlet
@@ -373,7 +390,7 @@ Upgrading from 0.x
 * Updated German translations
 
 0.7.0 beta 6 (2012-03-31)
--------------------------
+=========================
 
 * Bugfix: added safe filter to static block; issue #174 (Frank Feng)
 * Bugfix: Fixed display of short description for variants
@@ -388,7 +405,7 @@ Upgrading from 0.x
 * Updated: German translations
 
 0.7.0 beta 5 (2012-03-24)
--------------------------
+=========================
 
 * Bugfix: added csrf token to password reset forms; issue #170
 * Bugfix: prevent setting of unsupported locale; #issue 165.
@@ -396,7 +413,7 @@ Upgrading from 0.x
 * Updated German translations
 
 0.7.0 beta 4 (2012-03-21)
--------------------------
+=========================
 
 * Bugfix: fixed edit/view product urls; issue #164 (Frank Feng)
 * Bugfix: removed typo; issue #163 (Frank Feng)
@@ -412,7 +429,7 @@ Upgrading from 0.x
 * Updated: Polish translations (Maciej Wiśniowski)
 
 0.7.0 beta 3 (2012-03-18)
--------------------------
+=========================
 
 * Bugfix: fixed number of columns within cart template (Maciej Wiśniowski)
 * Bugfix: fixed display of localized amount of items within cart portlet; issue #159
@@ -430,7 +447,7 @@ Upgrading from 0.x
 * Updated: Polish translations (Maciej Wiśniowski)
 
 0.7.0 beta 2 (2012-03-08)
--------------------------
+=========================
 
 * Security fix
 * Added manufacturer field to product management (Maciej Wiśniowski)
@@ -441,7 +458,7 @@ Upgrading from 0.x
 * Improved javascript: prevent FOUC for category-tabs and manage-tabs;
 
 0.7.0 beta 1 (2012-03-03)
--------------------------
+=========================
 
 * Added customer related taxes
 * Added global image management
@@ -460,28 +477,28 @@ Upgrading from 0.x
 * Improved mails templates
 
 0.6.12 (2012-03-31)
--------------------
+===================
 
 * Bugfix: fixed local variable 'message' referenced before assignment (Maciej Wiśniowski)
 * Bugfix: fixed CreditCard's __str__ method; issue #172
 * Bugfix: added safe filter to static block; issue #174
 
 0.6.11 (2012-03-24)
--------------------
+===================
 
 * Bugfix: added csrf token to password reset forms; issue #170
 * Bugfix: removed double slash from logo URLs; issue #166
 * Updated German translations
 
 0.6.10 (2012-03-17)
--------------------
+===================
 
 * Using django-postal 0.9
 * Bugfix: don't display non-active products within cart nor add them to order with checkout; adapt tests; fixed issue #154.
 * Bugfix: don't delete OrderItems when a product is deleted.
 
 0.6.9 (2012-03-08)
-------------------
+==================
 
 * Security fix
 * Added manufacturer field to product management (Maciej Wiśniowski)
@@ -490,7 +507,7 @@ Upgrading from 0.x
 * Bugfix: fixed markup; #issue #148
 
 0.6.8 (2012-03-03)
-------------------
+==================
 
 * Bugfix: fixed duplicate labels and invalid tags (Maciej Wiśniowski)
 * Bugfix: fixed calculation of topsellers when order items has no product (Maciej Wiśniowski)
@@ -498,7 +515,7 @@ Upgrading from 0.x
 * Updated german translations
 
 0.6.7 (2012-02-26)
-------------------
+==================
 
 * Bugfix: fixed displaying of manual topsellers (Maciej Wiśniowski)
 * Bugfix: topsellers - avoid empty product_id for discounts (Maciej Wiśniowski)
@@ -512,7 +529,7 @@ Upgrading from 0.x
 * Updated german translations
 
 0.6.6 (2012-02-09)
-------------------
+==================
 
 * Bugfix: fixed url for Pages at breadcrums (Maciej Wiśniowski)
 * Bugfix: display sale price at category products page (Maciej Wiśniowski)
@@ -524,7 +541,7 @@ Upgrading from 0.x
 * Updated polish translations (Maciej Wiśniowski)
 
 0.6.5 (2012-02-03)
-------------------
+==================
 
 * Bugfix: added csrftoken for rating mails (Maciej Wiśniowski)
 * Bugfix: fixed ImageWithThumbsField (Maciej Wiśniowski)
@@ -532,12 +549,12 @@ Upgrading from 0.x
 * Updated polish translations (Maciej Wiśniowski)
 
 0.6.4 (2012-01-08)
-------------------
+==================
 
 * Bugfix: fixed price calculation of configurable products.
 
 0.6.3 (2011-12-31)
-------------------
+==================
 
 * Bugfix: fixed update of prices if a configurable product is for sale.
 * Bugfix: fixed calculation of property prices for configurable products.
@@ -546,13 +563,13 @@ Upgrading from 0.x
 * Bugfix: fixed filtering for float field steps.
 
 0.6.2 (2011-12-24)
-------------------
+==================
 
 * Bugfix: fixed issue with utf-8 support for MySQL; issue #126
 * Bugfix: fixed product filtering; issue #124
 
 0.6.1 (2011-12-16)
-------------------
+==================
 
 * Bugfix: fixed category management; issue #123
 * Bugfix: fixed adding of payment method: added csrf_token
@@ -564,18 +581,18 @@ Upgrading from 0.x
 * Updated dutch translations (bastichelaar)
 
 0.6.0 (2011-12-10)
--------------------
+==================
 
 * Final release
 
 0.6.0 beta 7 (2011-12-06)
--------------------------
+=========================
 
 * Bugfix: fixed filtered products for variants; #issue #122
 * Bugfix: fixed display of error indicator for packing_unit
 
 0.6.0 beta 6 (2011-12-02)
--------------------------
+=========================
 
 * Bugfix: added default country to shipping countries within lfs_init.
 * Bugfix: fixed validation of shipping and invoice addresses. (mickt)
@@ -591,7 +608,7 @@ Upgrading from 0.x
 * Updated russian translations (Belanchuk)
 
 0.6.0 beta 5 (2011-11-28)
--------------------------
+=========================
 
 * Bugfix: fixed delete links for properties and options within product's variants tab
 * Bugfix: fixed saving of variant list type.
@@ -601,14 +618,14 @@ Upgrading from 0.x
 * Updated romanian translations (bsdwave)
 
 0.6.0 beta 4 (2011-11-26)
--------------------------
+=========================
 * Bugfix: fixed display of vouchers options tab
 * Bugfix: don't translate label of supplier_id field within lfs_migrate
 * Bugfix: fixed the management of a customer if he has no cart yet
 * Bugfix: fixed cart management interface; issue #113
 
 0.6.0 beta 3 (2011-11-26)
--------------------------
+=========================
 
 * Added: add log message when uploading of an image failed
 * Bugfix: fixed display of average score in rating portlet
@@ -617,11 +634,11 @@ Upgrading from 0.x
 * Bugfix: fixed display price if it's 0.0; issue #108
 
 0.6.0 beta 2 (2011-11-21)
--------------------------
+=========================
 * Fixed display of portlets (using django-portlets 1.1)
 
 0.6.0 beta 1 (2011-11-19)
--------------------------
+=========================
 
 * Using Django 1.3
 * Added country dependent addresses
@@ -635,24 +652,24 @@ Upgrading from 0.x
 * New contact form
 
 0.5.1 (2012-03-30)
-------------------
+==================
 
 * Bugfix: fixed upload of images and files.
 
 0.5.0 (2012-03-08)
-------------------
+==================
 
 * Security fix
 
 0.5.0 beta 8 (2011-06-25)
--------------------------
+=========================
 
 * Bugfix: pinned version of djangorecipe to 0.23.1
 * Enhancement: added active_name and active_price to variants management view; issue #51
 * Enhancement: cleaned up password reset templates
 
 0.5.0 beta 7 (2011-04-13)
--------------------------
+=========================
 
 * Improved error message for checkout form (Andres Vargas / zodman); issue #87
 * Fixed invalid HTML; issue #81
@@ -668,7 +685,7 @@ Upgrading from 0.x
 * Updated german translations
 
 0.5.0 beta 6 (2010-10-16)
--------------------------
+=========================
 
 * Bugfix added_to_cart: Display correct taxes within added_to_cart view. Issue #65.
 * Bugfix variants: display variant's properties on cart, added_to_cart, checkout, received_mail, sent_mail. Issue #40.
@@ -677,13 +694,13 @@ Upgrading from 0.x
 * Changed: provide own redirect middleware in order to redirect urls with query string.
 
 0.5.0 beta 5 (2010-07-31)
--------------------------
+=========================
 
 * Bugfix add_to_cart: display correct stock amount if not enough products are within stock.
 * Added more tests
 
 0.5.0 beta 4 (2010-07-30)
--------------------------
+=========================
 
 * Bugfix pages: caching page_view
 * Bugfix cart: display correct stock amount within growl message
@@ -701,7 +718,7 @@ Upgrading from 0.x
 * Improved lfs.portlet: caching
 
 0.5.0 beta 3 (2010-06-30)
--------------------------
+=========================
 
 * Bugfix manage property form: display validators for float field
 * Bugfix: Using property title instead of name
@@ -714,11 +731,11 @@ Upgrading from 0.x
 * Display default value for configurable properties
 
 0.5.0 beta 2 (2010-06-27)
--------------------------
+=========================
 
 * Cleaned up contact form
 
 0.5.0 beta 1 (2009-12-27)
--------------------------
+=========================
 
 * First public beta release
