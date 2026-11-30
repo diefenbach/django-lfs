@@ -1,13 +1,18 @@
-"""A visitor buys a product without registering, and the shop manager then finds the order in the management
-interface."""
+"""Buying in the shop: as a guest (the manager then finds the order in the management interface), after
+registering during checkout, and as a customer who logs in."""
 
 import re
+import time
 
 import pytest
+from django.contrib.auth.models import User
 from django.core import mail
 from playwright.sync_api import Page, expect
 
+from lfs.addresses.models import Address
 from lfs.catalog.models import Product
+from lfs.core.models import Country
+from lfs.customer.models import Customer
 from lfs.order.models import Order
 from lfs.shipping.models import ShippingMethod
 from lfs.tax.models import Tax
@@ -26,6 +31,46 @@ def standard_shipping(tax: Tax) -> ShippingMethod:
     """The only shipping method, for 4.90 (gross)."""
     return ShippingMethod.objects.create(
         name="Standard", active=True, price=4.9, tax=tax
+    )
+
+
+@pytest.fixture
+def customer(rose_bush: Product) -> Customer:
+    """A registered customer, jane@example.com with password "Secret-pass-42", with a saved invoice address."""
+    user = User.objects.create_user(
+        username="jane", email="jane@example.com", password="Secret-pass-42"
+    )
+    address = Address.objects.create(
+        firstname="Jane",
+        lastname="Doe",
+        line1="Garden Way 1",
+        zip_code="10115",
+        city="Berlin",
+        country=Country.objects.get(code="de"),
+        phone="030 1234",
+        email="jane@example.com",
+    )
+    return Customer.objects.create(
+        user=user, selected_invoice_address=address, selected_shipping_address=address
+    )
+
+
+def start_checkout(page: Page) -> None:
+    """Puts the rose bush into the cart and opens the checkout, which first offers login, registration or buying
+    as a guest."""
+    page.goto("/product/rose-bush/")
+    page.get_by_role("button", name="Add to cart").click()
+    page.get_by_role("link", name="Cart").click()
+    page.get_by_role("link", name="Checkout").click()
+    expect(page.get_by_role("heading", name="Please select!")).to_be_visible()
+
+
+def checkout_form(page: Page, button: str):
+    """The form on the checkout's first page with the given submit button ("Login" or "Register")."""
+    return (
+        page.get_by_role("main")
+        .locator("form")
+        .filter(has=page.get_by_role("button", name=button))
     )
 
 
@@ -110,10 +155,7 @@ def test_visitor_orders_with_prepayment_and_manager_sees_the_order(
 def test_cart_is_empty_after_the_order(
     visitor_page: Page, rose_bush: Product, standard_shipping
 ) -> None:
-    visitor_page.goto("/product/rose-bush/")
-    visitor_page.get_by_role("button", name="Add to cart").click()
-    visitor_page.get_by_role("link", name="Cart").click()
-    visitor_page.get_by_role("link", name="Checkout").click()
+    start_checkout(visitor_page)
     visitor_page.get_by_role("main").get_by_role("link", name="Checkout").click()
     fill_invoice_address(visitor_page)
     visitor_page.get_by_role("button", name="Next").click()
@@ -123,3 +165,78 @@ def test_cart_is_empty_after_the_order(
 
     visitor_page.get_by_role("link", name="Cart").click()
     expect(visitor_page.get_by_role("link", name="Rose Bush")).to_have_count(0)
+
+
+def test_visitor_registers_during_checkout_and_orders(
+    visitor_page: Page, rose_bush: Product, standard_shipping, mocker
+) -> None:
+    start_checkout(visitor_page)
+    register = checkout_form(visitor_page, "Register")
+    register.get_by_label("E-mail:").fill("jane@example.com")
+    register.get_by_label("Password:", exact=True).fill("Secret-pass-42")
+    register.get_by_label("Confirm password:").fill("Secret-pass-42")
+    # The registration refuses forms sent back within 3 seconds as bots; a human needs longer to fill it in.
+    mocker.patch("lfs.customer.forms.time").time.return_value = time.time() + 10
+    register.get_by_role("button", name="Register").click()
+
+    expect(visitor_page.get_by_role("heading", name="Enter addresses")).to_be_visible()
+    expect(visitor_page.get_by_role("button", name="My account")).to_be_visible()
+    expect(
+        visitor_page.get_by_role("main").get_by_role("textbox", name="E-Mail")
+    ).to_have_value("jane@example.com")
+    fill_invoice_address(visitor_page)
+    visitor_page.get_by_role("button", name="Next").click()
+    visitor_page.get_by_role("button", name="Next").click()
+    visitor_page.get_by_role("button", name="Buy now").click()
+
+    expect(visitor_page.get_by_role("heading", name="Thank you!")).to_be_visible()
+    user = User.objects.get(email="jane@example.com")
+    assert user.check_password("Secret-pass-42")
+    assert Order.objects.get().user == user
+
+
+def test_customer_logs_in_during_checkout_and_finds_the_order_in_the_account(
+    visitor_page: Page, customer: Customer, standard_shipping
+) -> None:
+    start_checkout(visitor_page)
+    login = checkout_form(visitor_page, "Login")
+    login.get_by_label("E-mail:").fill("jane@example.com")
+    login.get_by_label("Password:").fill("Secret-pass-42")
+    login.get_by_role("button", name="Login").click()
+
+    expect(visitor_page.get_by_role("heading", name="Enter addresses")).to_be_visible()
+    main = visitor_page.get_by_role("main")
+    expect(main.get_by_role("textbox", name="Firstname")).to_have_value("Jane")
+    expect(main.get_by_role("textbox", name="City")).to_have_value("Berlin")
+    main.get_by_role("button", name="Next").click()
+    visitor_page.get_by_role("button", name="Next").click()
+    visitor_page.get_by_role("button", name="Buy now").click()
+    expect(visitor_page.get_by_role("heading", name="Thank you!")).to_be_visible()
+
+    order = Order.objects.get()
+    assert order.user == customer.user
+    visitor_page.goto("/my-orders/")
+    # 12.50 plus 4.90 shipping
+    expect(
+        visitor_page.get_by_role("row", name=re.compile(r"^1 .* 17\.40 EUR Submitted$"))
+    ).to_be_visible()
+
+
+def test_login_with_wrong_password_is_refused(
+    visitor_page: Page, customer: Customer, standard_shipping
+) -> None:
+    start_checkout(visitor_page)
+    login = checkout_form(visitor_page, "Login")
+    login.get_by_label("E-mail:").fill("jane@example.com")
+    login.get_by_label("Password:").fill("wrong")
+    login.get_by_role("button", name="Login").click()
+
+    expect(visitor_page.get_by_role("heading", name="Please select!")).to_be_visible()
+    expect(
+        visitor_page.get_by_text("Please enter a correct username and password.")
+    ).to_be_visible()
+    expect(
+        visitor_page.get_by_role("banner").get_by_role("link", name="Login")
+    ).to_be_visible()
+    visitor_page.goto("/my-orders/")
+    expect(visitor_page.get_by_role("button", name="My account")).to_have_count(0)
