@@ -4,7 +4,7 @@
         <field type="CharField" name="username">admin</field>
         <field type="CharField" name="first_name"></field>
         <field type="CharField" name="last_name"></field>
-        <field type="CharField" name="email">kai.diefenbach@iqpp.de</field>
+        <field type="CharField" name="email">admin@example.com</field>
         <field type="CharField" name="password">pbkdf2_sha256$30000$C7Q5T5hvpcQd$HBTX0lMj8EKILvOB7kEySKKPKrVOzeWyRvdGZN8DxIk=</field>
         <field type="BooleanField" name="is_staff">1</field>
         <field type="BooleanField" name="is_active">1</field>
