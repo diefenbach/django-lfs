@@ -100,7 +100,7 @@ class TestLogin:
         assert response.context["login_form_errors"]
         assert not response.wsgi_request.user.is_authenticated
 
-    @pytest.mark.parametrize("next_url", ["//evil.example/", "http://evil.example/"])
+    @pytest.mark.parametrize("next_url", ["//evil.example/", "http://evil.example/", "https:evil.example"])
     def test_next_may_not_lead_to_another_site(self, client, next_url):
         User.objects.create_user(username="joe", email="joe@example.com", password="secret")
 
@@ -130,6 +130,11 @@ class TestRegistration:
         assert logged_in_user(client) == user
         assert Customer.objects.get(user=user).selected_invoice_address is not None
         assert [m.to for m in mail.outbox] == [[email]]
+
+    def test_next_may_not_lead_to_another_site(self, client):
+        response = client.post(reverse("lfs_login"), registration(next="https:evil.example"))
+
+        assert response["Location"] == reverse("lfs_shop_view")
 
     def test_an_address_in_use_is_refused(self, client):
         User.objects.create_user(username="taken@example.com", email="taken@example.com", password="x")

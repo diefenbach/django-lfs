@@ -6,7 +6,9 @@ from urllib.parse import urlparse
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import PasswordChangeForm
 from django.contrib.auth.models import User
+from django.http import HttpRequest
 from django.urls import reverse
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.shortcuts import get_object_or_404
 from django.shortcuts import render
 from django.utils.translation import gettext_lazy as _
@@ -20,6 +22,20 @@ from lfs.customer import utils as customer_utils
 from lfs.customer.forms import EmailForm, CustomerAuthenticationForm
 from lfs.customer.settings import REGISTER_FORM
 from lfs.order.models import Order
+
+
+def _safe_next(request: HttpRequest) -> str:
+    """Returns the posted ``next`` URL if it stays in this shop, otherwise the start page.
+
+    Uses Django's own check, so that URLs like ``https:evil.example`` or ``//evil.example``, which browsers open as
+    another site, are refused.
+    """
+    redirect_to = request.POST.get("next")
+    if redirect_to and url_has_allowed_host_and_scheme(
+        redirect_to, allowed_hosts={request.get_host()}, require_https=request.is_secure()
+    ):
+        return redirect_to
+    return reverse("lfs_shop_view")
 
 
 def login(request, template_name="lfs/customer/login.html"):
@@ -49,10 +65,7 @@ def login(request, template_name="lfs/customer/login.html"):
         login_form.fields["username"].label = _("E-Mail")
 
         if login_form.is_valid():
-            redirect_to = request.POST.get("next")
-            # Light security check -- make sure redirect_to isn't garbage.
-            if not redirect_to or "//" in redirect_to or " " in redirect_to:
-                redirect_to = reverse("lfs_shop_view")
+            redirect_to = _safe_next(request)
 
             # Store the "old" session to be able to merge the carts after login
             request.session["anonymous_session_key"] = request.session.session_key
@@ -95,9 +108,7 @@ def login(request, template_name="lfs/customer/login.html"):
             cart_utils.update_cart_after_login(request)
             customer_utils.update_customer_after_login(request)
 
-            redirect_to = request.POST.get("next")
-            if not redirect_to or "//" in redirect_to or " " in redirect_to:
-                redirect_to = reverse("lfs_shop_view")
+            redirect_to = _safe_next(request)
 
             return lfs.core.utils.set_message_cookie(redirect_to, msg=_("You have been registered and logged in."))
 
