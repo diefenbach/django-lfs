@@ -27,9 +27,7 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name="baseaddress",
             name="state",
-            field=models.CharField(
-                blank=True, max_length=100, null=True, verbose_name="State"
-            ),
+            field=models.CharField(blank=True, max_length=100, null=True, verbose_name="State"),
         ),
         migrations.AlterField(
             model_name="baseaddress",

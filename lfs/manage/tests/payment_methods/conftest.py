@@ -82,8 +82,8 @@ def multiple_payment_methods(db):
     methods = []
     for i in range(3):
         method = PaymentMethod.objects.create(
-            name=f"Payment Method {i+1}",
-            description=f"Description for method {i+1}",
+            name=f"Payment Method {i + 1}",
+            description=f"Description for method {i + 1}",
             active=True,
             priority=(i + 1) * 10,
         )

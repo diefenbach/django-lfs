@@ -4,20 +4,19 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('page', '0001_initial'),
+        ("page", "0001_initial"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='page',
-            name='file',
-            field=models.FileField(blank=True, upload_to='files', verbose_name='File'),
+            model_name="page",
+            name="file",
+            field=models.FileField(blank=True, upload_to="files", verbose_name="File"),
         ),
         migrations.AlterField(
-            model_name='page',
-            name='meta_title',
-            field=models.CharField(blank=True, default='<title>', max_length=80, verbose_name='Meta title'),
+            model_name="page",
+            name="meta_title",
+            field=models.CharField(blank=True, default="<title>", max_length=80, verbose_name="Meta title"),
         ),
     ]

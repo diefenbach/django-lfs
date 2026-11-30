@@ -4,7 +4,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ("catalog", "0009_auto_20250227_1131"),
     ]
@@ -13,8 +12,6 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name="property",
             name="unit",
-            field=models.CharField(
-                blank=True, default="", max_length=15, verbose_name="Unit"
-            ),
+            field=models.CharField(blank=True, default="", max_length=15, verbose_name="Unit"),
         ),
     ]

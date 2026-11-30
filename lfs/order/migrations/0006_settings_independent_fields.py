@@ -13,8 +13,6 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name="order",
             name="state",
-            field=lfs.core.fields.settings_choices.SettingsChoicesPositiveSmallIntegerField(
-                verbose_name="State"
-            ),
+            field=lfs.core.fields.settings_choices.SettingsChoicesPositiveSmallIntegerField(verbose_name="State"),
         ),
     ]

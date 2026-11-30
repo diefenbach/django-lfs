@@ -80,6 +80,7 @@ from django.urls import reverse
 from django.shortcuts import get_object_or_404
 from .models import Product
 
+
 class ProductTabMixin:
     template_name = "products/product_edit.html"
     tab_name = None  # set in subclass: "data", "seo", ...
@@ -94,7 +95,7 @@ class ProductTabMixin:
         ctx["active_tab"] = self.tab_name
         ctx["tabs"] = [
             ("data", reverse("products:edit_data", args=[product.pk])),
-            ("seo",  reverse("products:edit_seo", args=[product.pk])),
+            ("seo", reverse("products:edit_seo", args=[product.pk])),
             ("files", reverse("products:edit_files", args=[product.pk])),
         ]
         return ctx
@@ -111,6 +112,7 @@ from django.views.generic import UpdateView
 from django.urls import reverse
 from .forms import ProductForm
 
+
 class ProductDataView(ProductTabMixin, UpdateView):
     model = Product
     form_class = ProductForm
@@ -125,6 +127,7 @@ class ProductDataView(ProductTabMixin, UpdateView):
 ```python
 from .models import SEO
 from .forms import SEOForm
+
 
 class ProductSEOView(ProductTabMixin, UpdateView):
     model = SEO
@@ -147,6 +150,7 @@ from django.views.generic import FormView
 from django.db import transaction
 from .models import StaticBlockFile
 from .forms import FileForm
+
 
 class ProductFilesView(ProductTabMixin, FormView):
     form_class = FileForm

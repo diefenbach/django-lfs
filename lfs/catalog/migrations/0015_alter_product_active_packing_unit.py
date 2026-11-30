@@ -4,7 +4,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ("catalog", "0014_add_static_block_below_and_alter_static_block_above"),
     ]
@@ -13,8 +12,6 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name="product",
             name="active_packing_unit",
-            field=models.PositiveSmallIntegerField(
-                blank=True, default=0, verbose_name="Active packing"
-            ),
+            field=models.PositiveSmallIntegerField(blank=True, default=0, verbose_name="Active packing"),
         ),
     ]

@@ -6,7 +6,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ("cart", "0002_alter_cartitempropertyvalue_value"),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),

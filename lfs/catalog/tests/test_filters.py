@@ -58,8 +58,9 @@ def value(product, prop, group, value) -> ProductPropertyValue:
 def shirts():
     """A category of shirts. Large (5, red, size S, 10 cm) and Medium (3, blue, size M, 20 cm) are in the group
     "T-Shirts"; Small (1) only has a local size S, which is not filterable."""
-    acme, zeta = Manufacturer.objects.create(name="Acme", slug="acme"), Manufacturer.objects.create(
-        name="Zeta", slug="zeta"
+    acme, zeta = (
+        Manufacturer.objects.create(name="Acme", slug="acme"),
+        Manufacturer.objects.create(name="Zeta", slug="zeta"),
     )
     large = Product.objects.create(name="Large", slug="large", price=5, active=True, manufacturer=acme)
     medium = Product.objects.create(name="Medium", slug="medium", price=3, active=True, manufacturer=zeta)

@@ -322,7 +322,7 @@ class TestProductDataService:
     def test_should_limit_categories_to_first_three(self, product_data_service, sample_products):
         product = sample_products[0]
         for i in range(5):
-            product.categories.add(Category.objects.create(name=f"Category {i+1}", slug=f"category-{i+1}"))
+            product.categories.add(Category.objects.create(name=f"Category {i + 1}", slug=f"category-{i + 1}"))
 
         result = product_data_service.get_product_summary(product)
 

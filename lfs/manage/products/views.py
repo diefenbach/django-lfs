@@ -1105,9 +1105,7 @@ class ProductAccessoriesView(PermissionRequiredMixin, ProductTabMixin, TemplateV
                 )
                 .values_list("parent_id", flat=True)
             )
-            filters &= (
-                Q(name__icontains=filter_q) | Q(sku__icontains=filter_q) | Q(pk__in=matching_parent_ids)
-            )
+            filters &= Q(name__icontains=filter_q) | Q(sku__icontains=filter_q) | Q(pk__in=matching_parent_ids)
 
         available_qs = (
             Product.objects.filter(filters)
@@ -1226,9 +1224,7 @@ class ProductRelatedProductsView(PermissionRequiredMixin, ProductTabMixin, Templ
                 )
                 .values_list("parent_id", flat=True)
             )
-            filters &= (
-                Q(name__icontains=filter_q) | Q(sku__icontains=filter_q) | Q(pk__in=matching_parent_ids)
-            )
+            filters &= Q(name__icontains=filter_q) | Q(sku__icontains=filter_q) | Q(pk__in=matching_parent_ids)
 
         available_qs = (
             Product.objects.filter(filters)

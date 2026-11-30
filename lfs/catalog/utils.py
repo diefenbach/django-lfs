@@ -77,9 +77,7 @@ def resolve_product_for_search_list(request, product):
     return get_display_product(request, product)
 
 
-def item_list_to_tracking_snapshot(
-    request, products, *, list_id: str, list_name: str
-) -> dict | None:
+def item_list_to_tracking_snapshot(request, products, *, list_id: str, list_name: str) -> dict | None:
     """
     Build a tracker-neutral item list snapshot for analytics adapters (e.g. lfs_gtm).
     """

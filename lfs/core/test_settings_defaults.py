@@ -35,7 +35,9 @@ def test_lfs_setting_falls_back_to_the_default(without_lfs_settings):
 def test_shop_works_without_lfs_settings(client, shop, without_lfs_settings):
     assert client.get(reverse("lfs_product", kwargs={"slug": "spade"})).status_code == 200
 
-    response = client.post(reverse("lfs_add_to_cart"), {"product_id": shop.id, "quantity": "1", "action": "add-to-cart"})
+    response = client.post(
+        reverse("lfs_add_to_cart"), {"product_id": shop.id, "quantity": "1", "action": "add-to-cart"}
+    )
     assert response.status_code == 302
     assert response["Location"] == reverse("lfs_added_to_cart")
 

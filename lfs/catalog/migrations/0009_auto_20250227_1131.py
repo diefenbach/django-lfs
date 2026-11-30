@@ -24,7 +24,6 @@ def copy_product_modification_date(apps, schema_editor):
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ("catalog", "0008_product_modification_date"),
     ]
