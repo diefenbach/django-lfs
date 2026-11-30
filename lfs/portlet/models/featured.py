@@ -8,8 +8,8 @@ from django.utils.translation import gettext_lazy as _
 from portlets.models import Portlet
 
 # lfs imports
-from lfs.catalog.models import Category
 from lfs.marketing.models import FeaturedProduct
+from lfs.portlet.utils import current_category_with_children
 
 
 class FeaturedPortlet(Portlet):
@@ -32,18 +32,10 @@ class FeaturedPortlet(Portlet):
         """Renders the portlet as html."""
         request = context.get("request")
 
+        featured = FeaturedProduct.objects.all()
         if self.current_category:
-            obj = context.get("category") or context.get("product")
-            if obj:
-                category = obj if isinstance(obj, Category) else obj.get_current_category(request)
-                categories = [category]
-                categories.extend(category.get_all_children())
-                filters = {"product__categories__in": categories}
-                products = [x.product for x in FeaturedProduct.objects.filter(**filters)[: self.limit]]
-            else:
-                products = None
-        else:
-            products = [x.product for x in FeaturedProduct.objects.all()[: self.limit]]
+            featured = featured.filter(product__categories__in=current_category_with_children(context)).distinct()
+        products = [x.product for x in featured[: self.limit]]
 
         return render_to_string(
             "lfs/portlets/featured.html",
