@@ -48,6 +48,8 @@ Security
 * Addresses in a country the shop does not invoice or ship to are refused, also from a forged form.
 
 Shop
+* The search lists a product once, also when its variants match, and finds nothing through a variant of an
+  inactive product; it sorts by ``LFS_PRODUCTS_SORTING`` until the customer chooses a sorting.
 * A mail the mail server refuses (order received, sent or paid, welcome, new review) is logged with its traceback
   instead of being dropped silently; the order, payment or registration still goes on.
 * Portlets: added and removed portlets show at once on pages that inherit them; two categories portlets
