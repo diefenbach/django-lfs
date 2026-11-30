@@ -15,6 +15,10 @@ SQLite in memory, and no optional add-ons. Tests of features that need an add-on
 lfs-gtm) skip themselves when the add-on is not installed; they are marked with
 ``lfs.tests.utils.requires_addon``.
 
+The tests of an app live in its folder ``tests/``, e.g. ``lfs/catalog/tests/test_products.py``; those of the
+management in ``lfs/manage/tests/<area>/``. End-to-end tests in a browser are in ``tests_e2e/`` and run with
+``bin/test-e2e``.
+
 Examples
 ========
 
@@ -28,16 +32,11 @@ Test only the catalog::
 
 Test only one test, without capturing the output (helpful to debug it with ``breakpoint()``)::
 
-    $ uv run pytest lfs/catalog/tests.py::ViewsTestCase::test_file -s
+    $ uv run pytest lfs/catalog/tests/test_catalog_views.py::TestProductPage::test_shows_an_active_product -s
 
 Show the slowest tests::
 
     $ uv run pytest -n auto --durations=10
-
-.. note::
-
-    The test suite of LFS 1.0 is not fully green yet: about 80 tests fail and about 25 tests have errors, also on
-    ``main``. Make sure your change adds no new failures: run the tests before and after your change and compare.
 
 See also
 ========
