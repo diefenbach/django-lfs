@@ -5,6 +5,7 @@ from django.conf import settings
 from django.core.cache import cache
 from django.core.paginator import Paginator, EmptyPage, InvalidPage
 from django.urls import reverse
+from django.utils.http import content_disposition_header
 from django.http import Http404
 from django.http import HttpRequest
 from django.http import HttpResponse
@@ -42,7 +43,8 @@ def file_download(request, language=None, file_id=None):
     """Delivers files to the browser."""
     download_file = lfs_get_object_or_404(File, pk=file_id)
     response = HttpResponse(download_file.file, content_type="application/binary")
-    response["Content-Disposition"] = "attachment; filename=%s" % download_file.title
+    # Quoted, or encoded for non-ASCII titles, so that spaces and umlauts reach the browser as part of the name.
+    response["Content-Disposition"] = content_disposition_header(as_attachment=True, filename=download_file.title)
 
     return response
 
