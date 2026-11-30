@@ -40,7 +40,6 @@ LFS_APPS = [
     "lfs.customer",
     "lfs.customer_tax",
     "lfs.discounts",
-    "lfs.export",
     "lfs.gross_price",
     "lfs.mail",
     "lfs.manage",
