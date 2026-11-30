@@ -145,6 +145,10 @@ class TestFilters:
         assert lfs_tags.get_for_sale_price(product, request_) == 8
         assert lfs_tags.get_base_price_gross(product, request_) == 16
 
+        product.for_sale = False
+        assert lfs_tags.get_price(product, request_) == 10
+        assert lfs_tags.get_for_sale_price(product, request_) == 8
+
 
 class TestPayLink:
     @pytest.fixture
