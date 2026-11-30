@@ -66,10 +66,11 @@ class TestStartAndList:
 
 class TestBlock:
     def test_adds_a_block(self, manager):
+        """The form sits in an htmx modal: a plain redirect would load the block's page into the modal."""
         response = manager.post(reverse("lfs_manage_add_static_block"), {"name": "Footer"})
 
         footer = StaticBlock.objects.get()
-        assert response["Location"] == reverse("lfs_manage_static_block", kwargs={"id": footer.id})
+        assert response["HX-Redirect"] == reverse("lfs_manage_static_block", kwargs={"id": footer.id})
         assert messages_of(response) == ["Static block has been created."]
 
     def test_a_block_needs_a_name(self, manager):

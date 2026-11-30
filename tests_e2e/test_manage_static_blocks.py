@@ -9,11 +9,6 @@ from playwright.sync_api import Page, expect
 
 from lfs.catalog.models import File, StaticBlock
 
-PAGE_IN_MODAL = (
-    "Bug: StaticBlockCreateView answers the modal's htmx request with a plain redirect instead of HX-Redirect, so "
-    "the whole static block page is rendered inside the modal."
-)
-
 
 @pytest.fixture
 def static_block(shop) -> StaticBlock:
@@ -43,7 +38,6 @@ def file_titles(static_block: StaticBlock) -> list[str]:
     return list(static_block.files.order_by("position").values_list("title", flat=True))
 
 
-@pytest.mark.xfail(reason=PAGE_IN_MODAL, strict=True)
 def test_manager_creates_first_static_block(manager_page: Page, shop) -> None:
     manager_page.goto("/manage/static-blocks")
     manager_page.get_by_role("button", name="Create Your First Static Block").click()
@@ -58,14 +52,14 @@ def test_manager_creates_first_static_block(manager_page: Page, shop) -> None:
     expect(manager_page.get_by_role("dialog")).to_be_hidden()
 
 
-@pytest.mark.xfail(reason=PAGE_IN_MODAL, strict=True)
 def test_manager_adds_another_static_block(
     manager_page: Page, static_block: StaticBlock
 ) -> None:
     manager_page.goto(f"/manage/static-block/{static_block.id}/data")
     manager_page.get_by_role("main").get_by_text("Add Static Block").click()
     dialog = manager_page.get_by_role("dialog")
-    dialog.get_by_label("Name").fill("Returns")
+    # Not by its label: the modal's field has the same id as the page's name field, so its label points there.
+    dialog.get_by_role("textbox").fill("Returns")
     dialog.get_by_role("button", name="Add Static Block").click()
 
     expect(manager_page.get_by_label("Name")).to_have_value("Returns")
