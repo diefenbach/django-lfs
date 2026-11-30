@@ -108,13 +108,16 @@ class AddressManagement(object):
 
     def is_valid(self):
         """
-        Returns True if the postal and the additional form is valid.
+        Returns True if the postal and the additional form is valid and the country is one the shop invoices or
+        ships to (by the type of the address).
         """
         if self.data:
             form_model = form_factory(self.data.get("%s-country" % self.type, self.address.country.code.upper()))
         else:
             form_model = form_factory(self.address.country.code.upper())
         postal_form = form_model(data=self.data, initial=self.get_address_as_dict(), prefix=self.type)
+        # Only the countries the shop serves for this type, as offered by render; a forged one is refused.
+        postal_form.fields["country"].choices = [(c.code.upper(), c.name) for c in self.get_countries(None)]
 
         address_form_model = self.get_form_model()
         address_form = address_form_model(data=self.data, instance=self.address, prefix=self.type)

@@ -20,6 +20,18 @@ Removed
 * ``lfs.core.utils.get_redirect_for``, ``get_start_day`` and ``get_end_day``, ``lfs.core.views.server_error``, and the
   deprecated ``lfs.criteria.utils.is_valid``, ``get_criteria`` and ``save_criteria``.
 * The management command ``hig_cleanup_addresses``, which belonged to a single shop.
+* ``lfs.customer.utils.create_unique_username``, which nothing called.
+
+Security
+* After login and registration, ``next`` URLs that browsers open as another site (``https:evil.example``) are
+  refused with Django's own check.
+* Addresses in a country the shop does not invoice or ship to are refused, also from a forged form.
+
+Shop
+* Changing the e-mail in the account keeps the whole address as login and refuses one in use, instead of failing;
+  registration and the account compare addresses in use without regard to case.
+* Customers log in with their e-mail address in any case. Of several users with the same address (older shops
+  have some), the one whose password matches logs in; deactivated users are refused.
 
 1.1.0 (2026-11-28)
 ==================
