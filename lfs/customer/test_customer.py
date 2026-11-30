@@ -144,6 +144,14 @@ class TestRegistration:
         assert "email" in response.context["register_form"].errors
         assert User.objects.filter(email="taken@example.com").count() == 1
 
+    def test_an_address_in_use_is_refused_whatever_its_case(self, client):
+        User.objects.create_user(username="taken@example.com", email="taken@example.com", password="x")
+
+        response = client.post(reverse("lfs_login"), registration("Taken@Example.com"))
+
+        assert "email" in response.context["register_form"].errors
+        assert User.objects.count() == 1
+
     def test_different_passwords_are_refused(self, client):
         response = client.post(reverse("lfs_login"), registration(password_2="other"))
 
@@ -200,6 +208,20 @@ class TestAccountPages:
         jane.user.refresh_from_db()
         assert "email" in response.context["email_form"].errors
         assert jane.user.email == "jane@example.com"
+
+    def test_the_email_of_another_customer_is_refused_whatever_its_case(self, client, jane):
+        User.objects.create_user(username="joe@example.com", email="joe@example.com", password="x")
+
+        response = client.post(reverse("lfs_my_email"), {"email": "Joe@Example.com", "action": "email"})
+
+        jane.user.refresh_from_db()
+        assert "email" in response.context["email_form"].errors
+        assert jane.user.email == "jane@example.com"
+
+    def test_saving_the_own_email_in_another_case_is_fine(self, client, jane):
+        response = client.post(reverse("lfs_my_email"), {"email": "Jane@Example.com", "action": "email"})
+
+        assert response["Location"] == reverse("lfs_my_email")
 
     def test_saving_the_own_email_again_is_fine(self, client, jane):
         response = client.post(reverse("lfs_my_email"), {"email": "jane@example.com", "action": "email"})

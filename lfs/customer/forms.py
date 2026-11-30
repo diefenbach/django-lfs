@@ -103,9 +103,9 @@ class EmailForm(forms.Form):
         self.user = user
 
     def clean_email(self) -> str:
-        """Refuses an address that another user has as e-mail or login, as both would log in with it."""
+        """Refuses an address that another user has as e-mail or login, in any case, as both would log in with it."""
         email = self.cleaned_data["email"]
-        others = User.objects.filter(Q(email=email) | Q(username=email))
+        others = User.objects.filter(Q(email__iexact=email) | Q(username__iexact=email))
         if self.user is not None:
             others = others.exclude(pk=self.user.pk)
         if others.exists():
@@ -195,9 +195,9 @@ class RegisterForm(forms.Form):
         return p2
 
     def clean_email(self):
-        """Validates that the entered e-mail is unique."""
+        """Validates that the entered e-mail is unique, in any case, as e-mail or login of another user."""
         email = self.cleaned_data.get("email")
-        if email and User.objects.filter(Q(email=email) | Q(username=email)).count() > 0:
+        if email and User.objects.filter(Q(email__iexact=email) | Q(username__iexact=email)).exists():
             raise forms.ValidationError(_("That email address is already in use."))
 
         return email

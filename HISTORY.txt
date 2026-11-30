@@ -23,7 +23,8 @@ Security
 * Addresses in a country the shop does not invoice or ship to are refused, also from a forged form.
 
 Shop
-* Changing the e-mail in the account keeps the whole address as login and refuses one in use, instead of failing.
+* Changing the e-mail in the account keeps the whole address as login and refuses one in use, instead of failing;
+  registration and the account compare addresses in use without regard to case.
 
 1.1.0 (2026-11-28)
 ==================
