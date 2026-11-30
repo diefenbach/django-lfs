@@ -77,3 +77,17 @@ def test_a_module_paid_before_the_order_gets_the_cart_and_no_order_is_placed(cus
     assert PROCESSED == [("cart", cart.pk)]
     assert response["Location"] == "https://pay.example/cart/%s" % cart.pk
     assert not Order.objects.exists()
+
+
+@pytest.mark.parametrize("module", ["", "lfs.checkout.tests.test_payment_processing.OrderFirstProcessor"])
+def test_sending_the_form_again_after_the_order_places_no_second_order(customer_client, customer, module):
+    if module:
+        pay_with(customer, module)
+    customer_client.post(URL)
+    mail.outbox.clear()
+
+    response = customer_client.post(URL)
+
+    assert response["Location"] == reverse("lfs_thank_you")
+    assert Order.objects.count() == 1
+    assert mail.outbox == []
