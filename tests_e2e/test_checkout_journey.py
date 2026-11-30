@@ -19,12 +19,6 @@ from lfs.voucher.models import Voucher
 from lfs.voucher.settings import ABSOLUTE
 
 
-@pytest.fixture
-def standard_shipping(tax: Tax) -> ShippingMethod:
-    """The only shipping method, for 4.90 (gross)."""
-    return ShippingMethod.objects.create(name="Standard", active=True, price=4.9, tax=tax)
-
-
 def start_checkout(page: Page) -> None:
     """Puts the rose bush into the cart and opens the checkout, which first offers login, registration or buying
     as a guest."""
