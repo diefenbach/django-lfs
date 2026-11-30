@@ -48,10 +48,13 @@ class TestProductVariantSimpleForm:
 
 @pytest.mark.django_db
 def test_the_filter_marks_the_shops_price_calculator_as_default(shop):
+    """Set on the shop the form reads: some conftests add a second shop that stays for the rest of a test worker."""
+    from lfs.core.utils import get_default_shop
     from lfs.manage.products.forms import ProductFilterForm
 
-    shop.price_calculator = "lfs.net_price.calculator.NetPriceCalculator"
-    shop.save()
+    default_shop = get_default_shop()
+    default_shop.price_calculator = "lfs.net_price.calculator.NetPriceCalculator"
+    default_shop.save()
 
     choices = [str(label) for _, label in ProductFilterForm().fields["price_calculator"].choices]
 
