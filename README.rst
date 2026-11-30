@@ -110,8 +110,10 @@ Tests
 =====
 
 LFS has more than 2,500 tests, written with pytest, pytest-django and
-factory_boy. The management interface is also tested in a real browser with
-Playwright (see `lfs/manage/tests_e2e <lfs/manage/tests_e2e>`_).
+factory_boy. End-to-end tests in ``tests_e2e/`` run whole journeys through the
+shop and the management interface in a real browser with Playwright, for
+example a manager adds a product and a visitor finds it in the shop. Run them
+with ``bin/test-e2e``.
 
 Related packages
 ================
