@@ -97,7 +97,15 @@ class TestChangesShowAtOnce:
         with pytest.raises(Http404):
             lfs_get_object_or_404(Page, slug="imprint")
 
-    @pytest.mark.parametrize("model, fields", [(Product, {"name": "Spade"}), (Category, {"name": "Tools"})])
+    @pytest.mark.parametrize(
+        "model, fields",
+        [
+            (Product, {"name": "Spade"}),
+            (Category, {"name": "Tools"}),
+            (Manufacturer, {"name": "Maker"}),
+            (Page, {"title": "Imprint", "active": True}),
+        ],
+    )
     def test_the_old_slug_of_a_renamed_object_is_gone(self, model, fields):
         obj = model.objects.create(slug="old", **fields)
         lfs_get_object_or_404(model, slug="old")
