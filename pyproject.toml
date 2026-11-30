@@ -70,4 +70,3 @@ pythonpath = ["."]
 testpaths = ["lfs"]
 python_files = ["tests.py", "test_*.py"]
 python_classes = ["Test*", "*Test", "*TestCase", "*Tests"]
-addopts = "--ignore=lfs/manage/tests_e2e"
