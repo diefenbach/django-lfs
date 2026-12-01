@@ -56,7 +56,7 @@
                     {% for product in line %}
                         {% category_product_prices_gross product.id %}
                         <div class="col-12 col-md-6 col-lg-4 col-xl-3">
-                            <div class="product row">
+                            <div class="product row position-relative">
                                 <div class="product-image col-12 col-sm-6 col-md-12">
                                     {% if product.get_image.image.url_200x200 %}
                                         {% with size=product.get_image.image|thumbnail_size:"200x200" %}
