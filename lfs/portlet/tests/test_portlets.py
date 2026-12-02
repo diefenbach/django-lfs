@@ -1,6 +1,8 @@
 """The shop's portlets: the slot that collects them for a page (with those inherited from the shop), and what each
 portlet shows for a category, a product or the shop."""
 
+import copy
+
 import pytest
 from django.contrib.contenttypes.models import ContentType
 from django.template import Context, Template
@@ -29,6 +31,19 @@ from lfs.portlet.models import (
 )
 
 pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("shop")]
+
+
+@pytest.fixture
+def quiet_filter_template(settings):
+    """A filter portlet template that shows nothing without a category, as the theme's does. The test must not depend
+    on the installed lfs-theme: 1.1.0 still renders a script outside of ``{% if show %}``."""
+    templates = copy.deepcopy(settings.TEMPLATES)
+    templates[0]["APP_DIRS"] = False
+    templates[0]["OPTIONS"]["loaders"] = [
+        ("django.template.loaders.locmem.Loader", {"lfs/portlets/filter.html": "{% if show %}Filter{% endif %}"}),
+        "django.template.loaders.app_directories.Loader",
+    ]
+    settings.TEMPLATES = templates
 
 
 @pytest.fixture
@@ -104,7 +119,7 @@ class TestSlot:
     def test_without_the_slot_nothing_is_shown(self, request_):
         assert "portlet" not in slot(request_, name="Nowhere")
 
-    def test_a_slot_whose_portlets_show_nothing_is_empty(self, request_, tools):
+    def test_a_slot_whose_portlets_show_nothing_is_empty(self, request_, tools, quiet_filter_template):
         """The filter portlet of a category shows nothing on its products; the theme would show an empty column."""
         assign(FilterPortlet(title="Filter"), "Right", tools)
         spade = Product.objects.get(slug="spade")
