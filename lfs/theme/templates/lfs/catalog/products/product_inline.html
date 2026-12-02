@@ -185,18 +185,14 @@
                                     ** {% if product.price_unit %}/ {{ product.price_unit }}{% endif %}
                                 </p>
                                 <p class="for-sale-price" nowrap="nowrap">
-                                            <span class="for-sale-price-value">
-                                                {{ product|get_price:request|currency }}*
-                                            </span>
+                                            <span class="for-sale-price-value">{{ product|get_price:request|currency }}</span>*
                                     {% if product.price_unit %}/ {{ product.price_unit }}{% endif %}
                                 </p>
                             </div>
                         {% else %}
                             <div class="standard-price"
                                     nowrap="nowrap">
-                                        <span class="standard-price-value">
-                                            {{ product|get_price:request|currency }}*
-                                        </span>
+                                        <span class="standard-price-value">{{ product|get_price:request|currency }}</span>*
                                 {% if product.price_unit %}/ {{ product.price_unit }}{% endif %}
                             </div>
                         {% endif %}
