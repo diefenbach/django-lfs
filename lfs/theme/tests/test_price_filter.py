@@ -61,6 +61,14 @@ def test_no_slider_when_all_products_cost_the_same(client, fences):
     assert 'name="min"' in form and 'name="max"' in form
 
 
+def test_filter_portlet_brings_no_script_of_its_own(client, fences):
+    """htmx swaps the portlet in after every filtering; a script in it would add its handlers again each time."""
+    html = client.get(reverse("lfs_category", kwargs={"slug": "fences"})).content.decode()
+    start = html.index('id="portlet-filter"')
+
+    assert "<script" not in html[start : html.index("Reset all filters", start) + 200]
+
+
 def test_fields_for_exact_amounts_are_labelled_and_show_the_currency(client, fences):
     form = price_filter(client)
 

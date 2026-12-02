@@ -198,15 +198,3 @@
         </div>
     </div>
 {% endif %}
-<script>
-    
-    document.body.addEventListener("htmx:beforeRequest", function (evt) {
-        const div = document.querySelector("#portlet-filter");
-        div.querySelectorAll("input, button, textarea, select").forEach(el => el.disabled = true);
-    });
-  
-    document.body.addEventListener("htmx:afterRequest", function (evt) {
-        const div = document.querySelector("#portlet-filter");
-        div.querySelectorAll("input, button, textarea, select").forEach(el => el.disabled = false);
-    });
-</script>

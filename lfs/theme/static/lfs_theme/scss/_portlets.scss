@@ -16,9 +16,18 @@
   font-weight: bold;
 }
 
+// While a filter request runs the portlet fades and takes no clicks, so no second filter starts before the first
+// has swapped the portlet in again. Its fields stay enabled, so they fade with it instead of turning grey.
 #portlet-filter.htmx-request {
   color: rgba(black, 0.3);
   position: relative;
+  pointer-events: none;
+
+  // Fields and slider have colours of their own, which the faded text colour does not reach.
+  .price-fields,
+  .price-slider {
+    opacity: 0.3;
+  }
 
   i {
     opacity: 0.3;
