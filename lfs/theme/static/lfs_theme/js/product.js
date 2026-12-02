@@ -1,4 +1,5 @@
-// Product page: image gallery, variant selection, and validation of configurable number properties.
+// Product page: image gallery, variant selection, the price of configurable products, and validation of their
+// number properties.
 // All handlers are delegated from #product-inline, because variant changes replace its content.
 
 /** Validation message templates come from data attributes of #product-inline, translated by Django. */
@@ -77,6 +78,29 @@ const loadVariant = async (url, formData) => {
     }
 };
 
+/** Post the product form to the price URL of a configurable product and show the price of the chosen options. */
+const updateConfigurablePrice = async (container, form) => {
+    const url = container.querySelector('#cp-url')?.getAttribute('data');
+    if (!url) return;
+    try {
+        const response = await fetch(url, {method: 'POST', body: new FormData(form)});
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        const prices = {
+            '.standard-price-value': data['price'],
+            '.for-sale-price-value': data['for-sale-price'],
+            '.for-sale-standard-price-value': data['for-sale-standard-price'],
+        };
+        Object.entries(prices).forEach(([selector, text]) => {
+            container.querySelectorAll(selector).forEach((element) => { element.textContent = text; });
+        });
+        // The packing result is HTML rendered by the server.
+        container.querySelectorAll('.packing-result').forEach((element) => { element.innerHTML = data['packing-result']; });
+    } catch (error) {
+        console.error('Calculating the price failed:', error);
+    }
+};
+
 document.addEventListener('DOMContentLoaded', () => {
     const container = document.getElementById('product-inline');
     if (!container) return;
@@ -115,6 +139,8 @@ document.addEventListener('DOMContentLoaded', () => {
             loadVariant(container.querySelector('.variants').dataset.url, formData);
         } else if (event.target.matches('select.property')) {
             loadVariant(form.dataset.url, new FormData(form));
+        } else if (event.target.matches('select.cp-property')) {
+            updateConfigurablePrice(container, form);
         } else if (event.target.matches('.number-field')) {
             validate(event.target, false);
         }
