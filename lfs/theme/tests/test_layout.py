@@ -1,5 +1,7 @@
 """Header and footer: shop name, cart badge, and footer links from the shop's Footer actions."""
 
+import re
+
 import pytest
 from django.core.management import call_command
 from django.urls import reverse
@@ -54,10 +56,26 @@ def test_account_menu_has_no_manage_link_for_a_customer(client, django_user_mode
     assert reverse("lfs_manage_dashboard") not in menu
 
 
-def test_mobile_menu_button_sits_next_to_the_cart(client, shop):
+def _header_band(html: str) -> str:
+    """Return the markup of the band with the menu button and the search field."""
+    start = html.index('<div class="header-band">')
+    return html[start : html.index('<div class="header-actions">', start)]
+
+
+def test_menu_button_and_search_field_share_the_band_below_the_logo(client, shop):
+    """Below the desktop menu the band fills the space the menu leaves; the menu script binds the only button."""
     html = client.get(reverse("lfs_shop_view")).content.decode()
 
-    actions = html[html.index('<div class="header-actions">') :]
-    actions = actions[: actions.index("</div>")]
-    assert actions.index('class="cart-link"') < actions.index('class="mobile-nav-toggle-btn"')
+    band = _header_band(html)
+    assert band.index('class="mobile-nav-toggle-btn"') < band.index('role="search"')
+    assert "<span>Categories</span>" in band
     assert html.count('class="mobile-nav-toggle-btn"') == 1
+
+
+def test_search_field_is_shown_on_small_screens_instead_of_a_search_icon(client, shop):
+    html = client.get(reverse("lfs_shop_view")).content.decode()
+
+    form = re.search(r'<form class="([^"]*)"[^>]*role="search"', _header_band(html)).group(1)
+    assert "d-none" not in form.split()
+    actions = html[html.index('<div class="header-actions">') :]
+    assert "bi-search" not in actions[: actions.index('class="cart-link"')]

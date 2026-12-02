@@ -39,24 +39,27 @@
                 {% endif %}
             </a>
 
-            <form class="search-form d-none d-md-block" action="{% url 'lfs_search' %}" autocomplete="off" role="search">
-                <div class="input-group">
-                    <input id="search-input" class="form-control" type="search" name="q" value="{{ q|default:'' }}"
-                           autocomplete="off" data-url="{% url 'lfs_livesearch' %}"
-                           placeholder="{% trans 'Search' %}" aria-label="{% trans 'Search' %}">
-                    <button class="btn btn-primary" type="submit" aria-label="{% trans 'Search' %}">
-                        <i class="bi bi-search" aria-hidden="true"></i>
-                    </button>
-                </div>
-                <div class="livesearch-wrapper">
-                    <div id="livesearch-result"></div>
-                </div>
-            </form>
+            <div class="header-band">
+                <button type="button" class="mobile-nav-toggle-btn" aria-controls="mobile-nav" aria-expanded="false">
+                    <i class="bi bi-list" aria-hidden="true"></i>
+                    <span>{% trans 'Categories' %}</span>
+                </button>
+                <form class="search-form" action="{% url 'lfs_search' %}" autocomplete="off" role="search">
+                    <div class="input-group">
+                        <input id="search-input" class="form-control" type="search" name="q" value="{{ q|default:'' }}"
+                               autocomplete="off" data-url="{% url 'lfs_livesearch' %}"
+                               placeholder="{% trans 'Search' %}" aria-label="{% trans 'Search' %}">
+                        <button class="btn btn-primary" type="submit" aria-label="{% trans 'Search' %}">
+                            <i class="bi bi-search" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <div class="livesearch-wrapper">
+                        <div id="livesearch-result"></div>
+                    </div>
+                </form>
+            </div>
 
             <div class="header-actions">
-                <a href="{% url 'lfs_search' %}" class="d-md-none" aria-label="{% trans 'Search' %}">
-                    <i class="bi bi-search" aria-hidden="true"></i>
-                </a>
                 {% if user.is_authenticated %}
                     <div class="dropdown account-menu">
                         <a href="{% url 'lfs_my_account' %}" class="dropdown-toggle" role="button" data-bs-toggle="dropdown"
@@ -91,9 +94,6 @@
                     <i class="bi bi-cart" aria-hidden="true"></i>
                     <span class="badge rounded-pill bg-danger cart-items-count" {% if not CART.get_amount_of_items %}hidden{% endif %}>{{ CART.get_amount_of_items|floatformat:0 }}</span>
                 </a>
-                <button type="button" class="mobile-nav-toggle-btn" aria-label="{% trans 'Open menu' %}" aria-controls="mobile-nav" aria-expanded="false">
-                    <i class="bi bi-list" aria-hidden="true"></i>
-                </button>
             </div>
         </div>
 
