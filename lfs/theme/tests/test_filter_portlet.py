@@ -61,3 +61,12 @@ def test_product_counts_stand_in_their_own_element_without_parentheses(client, f
 
     assert not re.search(r"\(\s*\d+\s*\)", html)
     assert re.findall(r'<span class="filter-count">(\d+)</span>', html) == ["2", "1", "2", "1"]  # red, blue, Acme, Zeta
+
+
+def test_filters_stand_in_one_column_on_phones(client, fences):
+    """In two columns on a 320 px phone the names wrapped and the counts ran into the next column."""
+    items = re.findall(r'<div class="([^"]*portlet-item[^"]*)">', portlet(client))
+    filters = [set(c.split()) for c in items if "price-filter" not in c]
+
+    assert len(filters) == 2  # colour, manufacturer
+    assert all({"col-12", "col-sm-6", "col-xl-12"} <= f and "col-6" not in f for f in filters)

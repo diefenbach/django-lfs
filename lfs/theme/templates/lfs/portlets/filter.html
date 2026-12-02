@@ -62,7 +62,7 @@
 
             {% if show_product_filters %}
                 {% for property_group_dict in product_filters.number_fields %}
-                    <div class="portlet-item col-6 col-xl-12">
+                    <div class="portlet-item col-12 col-sm-6 col-xl-12">
                         {% for property_dict in property_group_dict.items %}
                             <div class="filter-title">
                                 <span>
@@ -103,7 +103,7 @@
                 {% for property_group_dict in product_filters.select_fields %}
                     {% for property_dict in property_group_dict.properties %}
                         {% if property_dict.items %}
-                            <div class="portlet-item col-6 col-xl-12">
+                            <div class="portlet-item col-12 col-sm-6 col-xl-12">
                                 <div class="filter-title {% if forloop.first %}first{% endif %}">
                                     <span>
                                         {{ property_dict.title }}
@@ -162,7 +162,7 @@
             {% endif %}
 
             {% if show_manufacturer_filters %}
-                <div class="portlet-item col-6 col-xl-12">
+                <div class="portlet-item col-12 col-sm-6 col-xl-12">
                     <div class="filter-title">
                         <span>{% trans 'Manufacturer' %}</span>
                     </div>
