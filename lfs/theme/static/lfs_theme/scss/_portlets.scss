@@ -49,3 +49,106 @@
 #portlet-filter {
   transition: opacity 0.3s ease;
 }
+
+// Lowest and highest price for exact amounts, under the two ends of the slider.
+.price-fields {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+
+  .input-group {
+    max-width: 130px;
+  }
+
+  .form-control,
+  .input-group-text {
+    border-color: $theme-border;
+  }
+
+  .input-group-text {
+    background-color: white;
+    color: $theme-muted;
+  }
+
+  .form-control {
+    text-align: right;
+  }
+}
+
+// Price slider: two range inputs lie on one drawn track; only their handles take the pointer, so either can be
+// dragged although the inputs overlap.
+.price-slider {
+  position: relative;
+  height: 28px;
+  margin: 6px 9px 8px;
+
+  $handle: 18px;
+
+  .price-slider-track {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 4px;
+    transform: translateY(-50%);
+    border-radius: 2px;
+    background-color: $theme-border;
+  }
+
+  .price-slider-range {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: 2px;
+    background-color: $theme-primary;
+  }
+
+  input[type="range"] {
+    position: absolute;
+    top: 0;
+    left: -$handle * 0.5;
+    width: calc(100% + #{$handle});
+    height: 100%;
+    margin: 0;
+    background: none;
+    pointer-events: none;
+    appearance: none;
+    -webkit-appearance: none;
+
+    &::-webkit-slider-runnable-track {
+      background: none;
+    }
+
+    &::-moz-range-track {
+      background: none;
+    }
+
+    &::-webkit-slider-thumb {
+      width: $handle;
+      height: $handle;
+      border: 2px solid white;
+      border-radius: 50%;
+      background-color: $theme-primary;
+      box-shadow: 0 1px 3px rgba(black, 0.3);
+      pointer-events: auto;
+      cursor: grab;
+      -webkit-appearance: none;
+    }
+
+    &::-moz-range-thumb {
+      width: $handle;
+      height: $handle;
+      border: 2px solid white;
+      border-radius: 50%;
+      background-color: $theme-primary;
+      box-shadow: 0 1px 3px rgba(black, 0.3);
+      pointer-events: auto;
+      cursor: grab;
+    }
+
+    &:focus-visible::-webkit-slider-thumb {
+      outline: 2px solid $theme-dark;
+      outline-offset: 2px;
+    }
+  }
+}
