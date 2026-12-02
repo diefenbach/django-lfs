@@ -4,7 +4,6 @@ from typing import Any, TypedDict
 
 from django.apps import apps
 from django.conf import settings
-from django.core.cache import cache
 from django.forms import boundfield
 from django.template import Context, Library, Node, TemplateSyntaxError
 from django.template.base import Parser, Token
@@ -16,7 +15,6 @@ from django.utils.translation import gettext as _
 
 from crispy_forms.exceptions import CrispyError
 from crispy_forms.utils import TEMPLATE_PACK
-from portlets.models import Slot
 
 import lfs.catalog.utils
 import lfs.core.utils
@@ -161,42 +159,6 @@ def as_crispy_field_no_label(
         template_path = helper.field_template
     template = get_template(template_path or f"{template_pack}/field.html")
     return template.render(attributes)
-
-
-class SlotsInformationNode(Node):
-    """Put ``SlotLeft``, ``SlotRight`` (whether the slot has portlets) into the context.
-
-    For the current category, product, or page; otherwise for the shop. Results are cached.
-    """
-
-    def render(self, context: Context) -> str:
-        """Set one ``Slot<name>`` flag per slot in the context; renders nothing."""
-        obj = context.get("category") or context.get("product") or context.get("page")
-        if obj is None or obj.__class__.__name__.lower() not in ("category", "product", "page"):
-            obj = lfs.core.utils.get_default_shop(context.get("request"))
-
-        slots = cache.get("slots")
-        if slots is None:
-            slots = list(Slot.objects.all())
-            cache.set("slots", slots)
-
-        for slot in slots:
-            cache_key = f"has-portlets-{obj.__class__.__name__}-{obj.id}-{slot.name}"
-            has_portlets = cache.get(cache_key)
-            if has_portlets is None:
-                has_portlets = slot.has_portlets(obj)
-                cache.set(cache_key, has_portlets)
-            context[f"Slot{slot.name}"] = has_portlets
-        return ""
-
-
-@register.tag("slots_information")
-def do_slots_information(parser: Parser, token: Token) -> SlotsInformationNode:
-    """Put the ``Slot<name>`` flags of the current object into the context."""
-    bits = token.split_contents()
-    if len(bits) != 1:
-        raise TemplateSyntaxError(f"{bits[0]} tag needs no arguments")
-    return SlotsInformationNode()
 
 
 @register.inclusion_tag("lfs/mail/mail_html_footer.html", takes_context=True)
