@@ -24,7 +24,7 @@
             {% category_product_prices_gross product.obj.id %}
             <div class="col-12 col-sm-6 {% if SlotRight and SlotLeft %}col-xxl-4{% elif SlotRight or SlotLeft %}col-xl-4{% else %}col-lg-4 col-xl-3{% endif %}">
                 <div class="product row position-relative">
-                    <div class="product-image col-12 col-sm-6 col-md-12">
+                    <div class="product-image col-12">
                         {% if product.image.url_200x200 %}
                             {% with size=product.image|thumbnail_size:"200x200" %}
                             <img alt="{{ product.name }}"
@@ -33,7 +33,7 @@
                             {% endwith %}
                         {% endif %}
                     </div>
-                    <div class="product-info col-12 col-sm-6 col-md-12">
+                    <div class="product-info col-12">
                         <h2 class="product-title"><a class="stretched-link" href="{% url 'lfs_product' product.slug %}">{{ product.name }}</a></h2>
                         <div class="product-description">{{ product.obj.get_short_description|safe }}</div>
                         <div class="product-price">

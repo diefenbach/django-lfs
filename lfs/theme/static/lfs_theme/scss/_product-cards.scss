@@ -84,24 +84,22 @@
     }
   }
 
-  // Where image and text are stacked, every card fills the height of its row and the price sits at the bottom,
-  // so the prices of a row line up and extra space goes above the price instead of below it.
-  @include up(md) {
-    .product {
-      height: calc(100% - 20px); // minus the vertical margin
-      flex-direction: column;
-      flex-wrap: nowrap;
-    }
+  // Image above text; every card fills the height of its row and the price sits at the bottom, so the prices of a
+  // row line up and extra space goes above the price instead of below it.
+  .product {
+    height: calc(100% - 20px); // minus the vertical margin
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
 
-    .product-info {
-      flex: 1 0 auto;
-      display: flex;
-      flex-direction: column;
-    }
+  .product-info {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+  }
 
-    .product-price {
-      margin-top: auto;
-    }
+  .product-price {
+    margin-top: auto;
   }
 
   @include down(md) {
