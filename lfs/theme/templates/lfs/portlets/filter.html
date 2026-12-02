@@ -5,7 +5,7 @@
     <div class="filtered-navigation-portlet portlet" id="portlet-filter" hx-swap-oob="true" hx-indicator="#portlet-filter">
         <div class="portlet-body row">
             {% if show_price_filters %}
-                <div class="portlet-item col-6 col-xl-12">
+                <div class="portlet-item price-filter col-12">
                     <div class="filter-title">
                         <span>
                             {% trans "Price" %}
@@ -62,7 +62,7 @@
 
             {% if show_product_filters %}
                 {% for property_group_dict in product_filters.number_fields %}
-                    <div class="portlet-item col-6 col-xl-12">
+                    <div class="portlet-item col-12 col-sm-6 col-xl-12">
                         {% for property_dict in property_group_dict.items %}
                             <div class="filter-title">
                                 <span>
@@ -103,7 +103,7 @@
                 {% for property_group_dict in product_filters.select_fields %}
                     {% for property_dict in property_group_dict.properties %}
                         {% if property_dict.items %}
-                            <div class="portlet-item col-6 col-xl-12">
+                            <div class="portlet-item col-12 col-sm-6 col-xl-12">
                                 <div class="filter-title {% if forloop.first %}first{% endif %}">
                                     <span>
                                         {{ property_dict.title }}
@@ -119,13 +119,13 @@
                                     {% endif %}
                                 </div>
                                 {% for property_option in property_dict.items %}
-                                    <div>
+                                    <div class="filter-option">
                                         {% if property_dict.object.is_number_field %}
                                             {% if property_dict.show_quantity %}
                                                 <a href="{% url 'lfs_set_product_filter' category.slug property_dict.property_group_id property_dict.id property_option.min property_option.max %}">
                                                     {{ property_option.min|quantity }}
                                                     - {{ property_option.max|quantity }} {{ property_dict.unit|safe }}
-                                                    ({{ property_option.quantity }})
+                                                    <span class="filter-count">{{ property_option.quantity }}</span>
                                                 </a>
                                             {% else %}
                                                 <span>
@@ -150,7 +150,7 @@
                                                         {{ property_option.name }}
                                                 {% endif %}
                                                 {{ property_dict.unit|safe }}                                                   
-                                                {% if property_option.show_quantity %} ({{ property_option.quantity }}){% endif %}
+                                                {% if property_option.show_quantity %}<span class="filter-count">{{ property_option.quantity }}</span>{% endif %}
                                             </label>
                                        {% endif %}
                                     </div>
@@ -162,19 +162,19 @@
             {% endif %}
 
             {% if show_manufacturer_filters %}
-                <div class="portlet-item col-6 col-xl-12">
+                <div class="portlet-item col-12 col-sm-6 col-xl-12">
                     <div class="filter-title">
                         <span>{% trans 'Manufacturer' %}</span>
                     </div>
 
-                    <div class="{% if not manufacturer_filters.show_reset %}active{% endif %}">
+                    <div class="filter-option{% if not manufacturer_filters.show_reset %} active{% endif %}">
                         <a href="{% url 'lfs_reset_all_manufacturer_filter' category.slug %}">{% trans "All" %}</a>
                     </div>
 
                     {% for mfilter in manufacturer_filters.items %}
-                        <div class="{% if mfilter.selected %}active{% endif %}">
+                        <div class="filter-option{% if mfilter.selected %} active{% endif %}">
                             <a href="{% url 'lfs_set_manufacturer_filter' category.slug mfilter.obj.pk %}">
-                                {{ mfilter.obj.name }} ({{ mfilter.obj.products_count }})
+                                {{ mfilter.obj.name }} <span class="filter-count">{{ mfilter.obj.products_count }}</span>
                             </a>
                             {% if mfilter.selected %}
                                 <a href="{% url 'lfs_reset_manufacturer_filter' category.slug mfilter.obj.pk %}">[x]</a>
