@@ -11,8 +11,11 @@
     font-size: 2em;
   }
 
+  // Image and price box framed like the product cards and the filter portlet.
   .main-image {
     border: 1px solid $theme-border;
+    border-radius: 0.5rem;
+    background-color: white;
     padding: 10px;
     height: 400px;
   }
@@ -28,6 +31,7 @@
 
   .sub-images img {
     border: 1px solid $theme-border;
+    border-radius: 0.35rem;
     padding: 10px;
     height: 60px;
     margin-top: 5px;
@@ -38,6 +42,8 @@
   }
 
   .product-box {
+    border: 1px solid $theme-border;
+    border-radius: 0.5rem;
     background-color: $theme-surface;
     padding: 24px;
   }
