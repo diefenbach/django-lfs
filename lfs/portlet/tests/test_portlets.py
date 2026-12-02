@@ -54,6 +54,13 @@ def slot(request, name="Left", **context):
     )
 
 
+def slots_information(request, **context) -> dict:
+    """Return the ``Slot<name>`` flags that ``lfs_slots_information`` puts into the context."""
+    ctx = Context({"request": request, **context})
+    Template("{% load lfs_portlets_tags %}{% lfs_slots_information %}").render(ctx)
+    return {key: ctx[key] for key in ("SlotLeft", "SlotRight") if key in ctx}
+
+
 def render(portlet, request, **context):
     return portlet.render(Context({"request": request, **context}))
 
@@ -96,6 +103,34 @@ class TestSlot:
 
     def test_without_the_slot_nothing_is_shown(self, request_):
         assert "portlet" not in slot(request_, name="Nowhere")
+
+    def test_a_slot_whose_portlets_show_nothing_is_empty(self, request_, tools):
+        """The filter portlet of a category shows nothing on its products; the theme would show an empty column."""
+        assign(FilterPortlet(title="Filter"), "Right", tools)
+        spade = Product.objects.get(slug="spade")
+
+        assert slots_information(request_, product=spade)["SlotRight"] is False
+        assert slot(request_, name="Right", product=spade).strip() == ""
+
+    def test_a_slot_with_a_portlet_that_shows_something_is_not_empty(self, request_, shop, tools):
+        assign(FilterPortlet(title="Filter"), "Right", tools)
+        assign(TextPortlet(title="Opening hours", text="Mon-Fri"), "Left", shop)
+
+        flags = slots_information(request_, category=tools)
+
+        assert flags["SlotRight"] is True and flags["SlotLeft"] is True
+
+    def test_a_slot_renders_its_portlets_only_once_per_page(self, request_, shop, mocker):
+        """The information renders the portlets to see whether they show something; the slot reuses them."""
+        assign(TextPortlet(title="Opening hours", text="Mon-Fri"), "Left", shop)
+        render_spy = mocker.spy(TextPortlet, "render")
+
+        html = Template(
+            "{% load lfs_portlets_tags %}{% lfs_slots_information %}{% if SlotLeft %}{% lfs_portlet_slot 'Left' %}{% endif %}"
+        ).render(Context({"request": request_}))
+
+        assert "Opening hours" in html
+        assert render_spy.call_count == 1
 
 
 class TestPortlets:
