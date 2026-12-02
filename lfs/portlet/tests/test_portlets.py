@@ -1,6 +1,8 @@
 """The shop's portlets: the slot that collects them for a page (with those inherited from the shop), and what each
 portlet shows for a category, a product or the shop."""
 
+import copy
+
 import pytest
 from django.contrib.contenttypes.models import ContentType
 from django.template import Context, Template
@@ -32,6 +34,19 @@ pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("shop")]
 
 
 @pytest.fixture
+def quiet_filter_template(settings):
+    """A filter portlet template that shows nothing without a category, as the theme's does. The test must not depend
+    on the installed lfs-theme: 1.1.0 still renders a script outside of ``{% if show %}``."""
+    templates = copy.deepcopy(settings.TEMPLATES)
+    templates[0]["APP_DIRS"] = False
+    templates[0]["OPTIONS"]["loaders"] = [
+        ("django.template.loaders.locmem.Loader", {"lfs/portlets/filter.html": "{% if show %}Filter{% endif %}"}),
+        "django.template.loaders.app_directories.Loader",
+    ]
+    settings.TEMPLATES = templates
+
+
+@pytest.fixture
 def tools():
     """Tools (with a spade, and Garden below it with a rake) and Kitchen (with a pan)."""
     tools = Category.objects.create(name="Tools", slug="tools", level=1, position=1)
@@ -52,6 +67,13 @@ def slot(request, name="Left", **context):
     return Template("{% load lfs_portlets_tags %}{% lfs_portlet_slot '" + name + "' %}").render(
         Context({"request": request, **context})
     )
+
+
+def slots_information(request, **context) -> dict:
+    """Return the ``Slot<name>`` flags that ``lfs_slots_information`` puts into the context."""
+    ctx = Context({"request": request, **context})
+    Template("{% load lfs_portlets_tags %}{% lfs_slots_information %}").render(ctx)
+    return {key: ctx[key] for key in ("SlotLeft", "SlotRight") if key in ctx}
 
 
 def render(portlet, request, **context):
@@ -96,6 +118,34 @@ class TestSlot:
 
     def test_without_the_slot_nothing_is_shown(self, request_):
         assert "portlet" not in slot(request_, name="Nowhere")
+
+    def test_a_slot_whose_portlets_show_nothing_is_empty(self, request_, tools, quiet_filter_template):
+        """The filter portlet of a category shows nothing on its products; the theme would show an empty column."""
+        assign(FilterPortlet(title="Filter"), "Right", tools)
+        spade = Product.objects.get(slug="spade")
+
+        assert slots_information(request_, product=spade)["SlotRight"] is False
+        assert slot(request_, name="Right", product=spade).strip() == ""
+
+    def test_a_slot_with_a_portlet_that_shows_something_is_not_empty(self, request_, shop, tools):
+        assign(FilterPortlet(title="Filter"), "Right", tools)
+        assign(TextPortlet(title="Opening hours", text="Mon-Fri"), "Left", shop)
+
+        flags = slots_information(request_, category=tools)
+
+        assert flags["SlotRight"] is True and flags["SlotLeft"] is True
+
+    def test_a_slot_renders_its_portlets_only_once_per_page(self, request_, shop, mocker):
+        """The information renders the portlets to see whether they show something; the slot reuses them."""
+        assign(TextPortlet(title="Opening hours", text="Mon-Fri"), "Left", shop)
+        render_spy = mocker.spy(TextPortlet, "render")
+
+        html = Template(
+            "{% load lfs_portlets_tags %}{% lfs_slots_information %}{% if SlotLeft %}{% lfs_portlet_slot 'Left' %}{% endif %}"
+        ).render(Context({"request": request_}))
+
+        assert "Opening hours" in html
+        assert render_spy.call_count == 1
 
 
 class TestPortlets:
