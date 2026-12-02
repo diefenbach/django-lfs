@@ -381,35 +381,90 @@
     padding-bottom: 10px;
   }
 
-  .product-accessories-labels {
-    font-weight: bold;
+  // Accessories: one row per accessory like the variant list; a click on the row checks it, one on the name opens
+  // the accessory.
+  .accessories-hint {
+    color: $theme-muted;
+    font-size: 0.9rem;
   }
 
-  .product-accessory-label {
-    display: none;
-    font-weight: bold;
+  .accessory-list {
+    border: 1px solid $theme-border;
+    border-radius: 0.5rem;
+    background-color: white;
+    overflow: hidden;
   }
 
-  .product-accessories hr {
-    display: none;
+  .accessory-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 8px 12px;
+    border-top: 1px solid $theme-border;
+    cursor: pointer;
+
+    &:first-child {
+      border-top: 0;
+    }
+
+    &:hover {
+      background-color: $theme-surface;
+    }
+
+    &:has(input:checked) {
+      background-color: color-mix(in srgb, $theme-border 45%, white);
+      font-weight: 600;
+    }
+
+    input[type="checkbox"] {
+      flex: 0 0 auto;
+      width: 16px;
+      height: 16px;
+      margin: 0;
+    }
+  }
+
+  .accessory-image {
+    flex: 0 0 44px;
+    height: 44px;
+    border: 1px solid $theme-border;
+    border-radius: 0.35rem;
+    padding: 2px;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  .accessory-name {
+    flex: 1;
+    min-width: 0;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+
+      &:hover {
+        color: $theme-primary;
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .accessory-price {
+    white-space: nowrap;
+    text-align: right;
+
+    small {
+      color: $theme-muted;
+      font-weight: 400;
+    }
   }
 
   @include down(sm) {
-    .product-accessories-labels {
-      display: none;
-    }
-
-    .product-accessory-label {
-      display: block;
-    }
-
-    .product-accessories hr {
-      display: block;
-      width: 95%;
-      margin: 20px auto;
-      color: $theme-primary;
-    }
-
     .bulk-prices-popup,
     .product-samples-popup {
       display: block;
