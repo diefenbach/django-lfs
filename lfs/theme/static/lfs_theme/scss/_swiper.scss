@@ -1,56 +1,146 @@
 @use "colors" as *;
 @use "breakpoints" as *;
 
-.swiper {
+// Carousel of the optional lfs_carousel add-on: each slide is one card, image on white and text on the card's
+// surface. Swiper's own stylesheet is loaded after this one (only on pages with a carousel), so every rule here
+// starts with `.carousel` to win over Swiper's rules of the same name, e.g. `.swiper-slide { display: block }`.
+.swiper.carousel {
   max-width: 1320px;
-  margin: 0 auto;
+  margin: 1rem auto 0;
+  padding-bottom: 2rem; // room for the bullets below the card
+
+  --swiper-navigation-size: 16px;
+  --swiper-navigation-color: #{$theme-dark};
+  --swiper-pagination-color: #{$theme-primary};
+  --swiper-pagination-bullet-inactive-color: #{$theme-border};
+  --swiper-pagination-bullet-inactive-opacity: 1;
 }
 
-.swiper a {
-  color: $theme-dark;
-}
-
-.swiper-slide {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 2rem;
-  padding: 2rem 4rem;
-}
-
-.slide-image {
-  flex: 1 1 auto;
-  max-width: 100%;
-  height: auto;
-}
-
-.slide-text {
-  flex: 1 1 200px;
-}
-
-.slide-text h2 {
-  margin-top: 0;
-}
-
-.swiper-button-next,
-.swiper-button-prev {
-  color: $theme-dark;
-  font-size: 0.5rem;
-}
-
-.swiper-pagination-bullet-active {
-  background-color: $theme-dark;
-}
-
-@include down(md) {
+.carousel {
+  // All slides are as high as the highest, so the page below does not move when the slide changes.
   .swiper-slide {
-    flex-direction: column;
-    padding: 2rem;
+    display: flex;
+    height: auto;
+    overflow: hidden;
+    border: 1px solid $theme-border;
+    border-radius: 0.5rem;
+    background-color: $theme-surface;
   }
-}
 
-@include down(lg) {
-  .slide-image, .slide-text {
+  // The image, or its link, takes the left half on white; images often carry text, so they are never cropped.
+  .swiper-slide > a,
+  .swiper-slide > img {
+    flex: 0 0 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+  }
+
+  .slide-image {
+    display: block;
+    width: 100%;
     max-width: 100%;
+    height: auto;
+  }
+
+  a {
+    color: $theme-dark;
+  }
+
+  .slide-text {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem 3.5rem 2rem 2.5rem;
+
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.6rem;
+    }
+
+    p,
+    ul {
+      margin-bottom: 0.5rem;
+    }
+
+    ul {
+      padding-left: 1.2rem;
+    }
+
+    // The text comes from an editor and often has empty paragraphs and line breaks for spacing; the card spaces
+    // its content itself.
+    p:empty,
+    > p > br:first-child,
+    > br,
+    h3 br {
+      display: none;
+    }
+
+    // A link in a heading is the slide's call to action: shown as a button.
+    h3 {
+      margin: 1rem 0 0;
+      font-size: 1rem;
+      text-align: left !important; // overrides the editor's inline alignment
+    }
+
+    h3 a {
+      display: inline-block;
+      padding: 0.55rem 1.1rem;
+      border-radius: 0.375rem;
+      background-color: $theme-primary;
+      color: white;
+      font-weight: 600;
+      text-decoration: none;
+    }
+  }
+
+  .swiper-button-next,
+  .swiper-button-prev {
+    width: 40px;
+    height: 40px;
+    margin-top: -36px; // centred on the card, not on the card plus the bullets
+    border-radius: 50%;
+    background-color: white;
+    box-shadow: 0 2px 8px rgba($theme-dark, 0.2);
+  }
+
+  .swiper-button-prev {
+    left: 12px;
+  }
+
+  .swiper-button-next {
+    right: 12px;
+  }
+
+  .swiper-pagination {
+    bottom: 0;
+  }
+
+  // Image above text; on a phone the slides are swiped, so the arrows would only cover the text.
+  @include down(md) {
+    .swiper-slide {
+      flex-direction: column;
+    }
+
+    .swiper-slide > a,
+    .swiper-slide > img {
+      flex: 0 0 auto;
+    }
+
+    .slide-text {
+      justify-content: flex-start;
+      padding: 1.25rem 1.25rem 1.5rem;
+
+      h2 {
+        font-size: 1.3rem;
+      }
+    }
+
+    .swiper-button-next,
+    .swiper-button-prev {
+      display: none;
+    }
   }
 }
