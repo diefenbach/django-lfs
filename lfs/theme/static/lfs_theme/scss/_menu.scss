@@ -23,7 +23,7 @@
 .mobile-nav-backdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(43, 38, 34, 0.45);
+  background-color: rgba($theme-dark, 0.45);
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.3s, visibility 0.3s;
