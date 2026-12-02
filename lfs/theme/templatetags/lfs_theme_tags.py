@@ -1,6 +1,6 @@
 """Template tags of the LFS default theme: navigation, footer, slots, optional add-ons, and mail footers."""
 
-from typing import Any
+from typing import Any, TypedDict
 
 from django.apps import apps
 from django.conf import settings
@@ -12,6 +12,7 @@ from django.template.loader import get_template, render_to_string
 from django.urls import NoReverseMatch, reverse
 from django.utils.safestring import SafeString, mark_safe
 from django.utils.translation import get_language
+from django.utils.translation import gettext as _
 
 from crispy_forms.exceptions import CrispyError
 from crispy_forms.utils import TEMPLATE_PACK
@@ -225,3 +226,44 @@ def star_rating(score: float | None) -> dict[str, Any]:
     halves = round((score or 0) * 2)
     kinds = ["fill" if halves >= 2 * i else "half" if halves == 2 * i - 1 else "empty" for i in range(1, 6)]
     return {"stars": kinds, "score": score or 0}
+
+
+class VariantRow(TypedDict):
+    """A variant with the (title, value) pairs that tell it apart from the other variants."""
+
+    variant: Product
+    values: list[tuple[str, str]]
+
+
+class VariantList(TypedDict):
+    """The variant list of a product page: column titles, one row per variant, and the properties all share."""
+
+    titles: list[str]
+    rows: list[VariantRow]
+    shared: list[tuple[str, str]]
+
+
+@register.simple_tag
+def variant_list(variants: list[Product]) -> VariantList:
+    """Split the properties of ``variants`` into those that tell them apart, one column each, and those that all
+    variants share, which the list shows once. The name gets a column only when the names differ, since mostly every
+    variant has the name of its product."""
+    properties = [[(p["title"], p["value"]) for p in variant.get_variant_properties()] for variant in variants]
+    names = [variant.get_name() for variant in variants]
+    columns: list[list[tuple[str, str]]] = [[(_("Name"), name)] for name in names] if len(set(names)) > 1 else [
+        [] for _variant in variants
+    ]
+    shared: list[tuple[str, str]] = []
+    titles = [title for title, _value in properties[0]] if properties else []
+    for index, title in enumerate(titles):
+        values = [props[index][1] if index < len(props) else "" for props in properties]
+        if len(set(values)) == 1:
+            shared.append((title, values[0]))
+        else:
+            for column, value in zip(columns, values):
+                column.append((title, value))
+    return {
+        "titles": [title for title, _value in columns[0]] if columns else [],
+        "rows": [{"variant": variant, "values": values} for variant, values in zip(variants, columns)],
+        "shared": shared,
+    }

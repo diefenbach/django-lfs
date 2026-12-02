@@ -1465,3 +1465,7 @@ msgstr "Mindestpreis"
 #: templates/lfs/portlets/filter.html:40
 msgid "Maximum price"
 msgstr "Höchstpreis"
+
+#: lfs_theme/templates/lfs/catalog/products/product_inline.html
+msgid "Checked accessories go into the cart together with the product."
+msgstr "Angehaktes Zubehör kommt zusammen mit dem Produkt in den Warenkorb."

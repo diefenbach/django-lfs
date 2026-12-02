@@ -101,9 +101,25 @@ const updateConfigurablePrice = async (container, form) => {
     }
 };
 
+/** Line the variant list up as a table when its columns fit into the box; otherwise its rows' values wrap. */
+const fitVariantList = () => {
+    const list = document.querySelector('#product-inline .variant-list');
+    if (!list) return;
+    list.classList.add('as-table');
+    if (list.scrollWidth > list.clientWidth) list.classList.remove('as-table');
+};
+
 document.addEventListener('DOMContentLoaded', () => {
     const container = document.getElementById('product-inline');
     if (!container) return;
+
+    fitVariantList();
+    document.body.addEventListener('product-updated', fitVariantList);
+    let resizing = null;
+    window.addEventListener('resize', () => {
+        cancelAnimationFrame(resizing);
+        resizing = requestAnimationFrame(fitVariantList);
+    });
 
     // Gallery: a click on a thumbnail shows it as the main image.
     container.addEventListener('click', (event) => {
