@@ -1445,3 +1445,15 @@ msgstr "Zum bewerteten Produkt"
 #: templates/reviews/thank_you.html:14
 msgid "Go to Shop"
 msgstr "Weiter Einkaufen"
+
+#: templates/lfs/catalog/categories/product/products_navigation.html:3
+msgid "Pagination"
+msgstr "Seitennavigation"
+
+#: templates/lfs/catalog/categories/product/products_navigation.html:7
+msgid "First page"
+msgstr "Erste Seite"
+
+#: templates/lfs/catalog/categories/product/products_navigation.html:48
+msgid "Last page"
+msgstr "Letzte Seite"
