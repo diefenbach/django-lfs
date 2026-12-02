@@ -267,8 +267,10 @@ const initPriceSliders = (root) => {
     });
 };
 
-// htmx:load fires for the page and for every swapped-in part, such as the filter portlet after filtering.
+// htmx:load fires for the page and for every swapped-in part, but only after htmx's settle delay, so the new filter
+// portlet would show its slider hidden for a moment; htmx:oobAfterSwap comes right after the portlet is swapped in.
 document.addEventListener('htmx:load', (event) => initPriceSliders(event.target));
+document.addEventListener('htmx:oobAfterSwap', (event) => initPriceSliders(event.target));
 
 document.addEventListener('DOMContentLoaded', () => {
     initPriceSliders(document);

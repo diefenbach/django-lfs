@@ -84,6 +84,12 @@
 
   $handle: 18px;
 
+  // Hidden, with its space kept, until main.js has set its range and handles; drawn before that, the coloured
+  // range would fill the whole track and then jump. Without JavaScript it stays hidden, and the text fields remain.
+  &:not([data-ready]) {
+    visibility: hidden;
+  }
+
   .price-slider-track {
     position: absolute;
     top: 50%;
