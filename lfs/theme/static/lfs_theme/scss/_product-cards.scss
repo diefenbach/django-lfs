@@ -47,8 +47,11 @@
     margin-bottom: 10px;
   }
 
+  // At most three whole lines with an ellipsis, instead of a fixed height that cut a line in half.
   .product-description {
-    height: 100px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
     overflow: hidden;
     margin-bottom: 10px;
   }
@@ -105,10 +108,6 @@
   @include down(md) {
     .product-image {
       height: 150px;
-    }
-
-    .product-description {
-      height: 80px;
     }
   }
 }
