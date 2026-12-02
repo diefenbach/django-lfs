@@ -20,3 +20,18 @@ def test_lists_the_version_and_the_other_apps_by_name(client, admin_user, shop, 
     assert "lfs_theme" in names
     assert not [n for n in names if n == "lfs" or n.startswith(("lfs.", "django."))]
     assert {app["version"] for app in context["apps"] if app["name"] == "lfs_theme"} != {"N/A"}
+
+
+def test_lists_an_app_installed_by_its_app_config_path(client, admin_user, shop, settings):
+    """A project may list an app as ``"package.apps.SomeConfig"``; the page used to crash importing that path."""
+    import portlets
+
+    settings.INSTALLED_APPS = [
+        "portlets.apps.PortletAppConfig" if app == "portlets" else app for app in settings.INSTALLED_APPS
+    ]
+    client.force_login(admin_user)
+
+    response = client.get(reverse("lfs_manage_environment"))
+
+    assert {"name": "portlets", "version": portlets.__version__} in response.context["apps"]
+    assert portlets.__version__ in response.content.decode()

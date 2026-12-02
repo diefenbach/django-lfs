@@ -1,9 +1,10 @@
-from django.conf import settings
+from typing import Any
+
+from django.apps import apps as app_registry
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.views.generic.base import TemplateView
 
 from lfs import __version__ as lfs_version
-from lfs.core.utils import import_symbol
 
 
 class EnvironmentView(PermissionRequiredMixin, TemplateView):
@@ -12,25 +13,19 @@ class EnvironmentView(PermissionRequiredMixin, TemplateView):
     template_name = "manage/information/environment.html"
     permission_required = "core.manage_shop"
 
-    def get_context_data(self, **kwargs):
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+        """Adds LFS's version and the installed non-LFS, non-Django apps with their ``__version__`` ("N/A" if none).
+
+        The apps come from the app registry, so an app listed by its ``AppConfig`` path appears under its package name.
+        """
         context = super().get_context_data(**kwargs)
 
         apps = []
-        for app in settings.INSTALLED_APPS:
-            if app in ["lfs"] or app.startswith("lfs.") or app.startswith("django."):
+        for app_config in app_registry.get_app_configs():
+            name = app_config.name
+            if name == "lfs" or name.startswith(("lfs.", "django.")):
                 continue
-
-            try:
-                version = import_symbol("%s.__version__" % app)
-            except AttributeError:
-                version = "N/A"
-
-            apps.append(
-                {
-                    "name": app,
-                    "version": version,
-                }
-            )
+            apps.append({"name": name, "version": getattr(app_config.module, "__version__", "N/A")})
 
         apps.sort(key=lambda k: k["name"])
 
