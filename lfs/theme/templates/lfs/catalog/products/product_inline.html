@@ -109,6 +109,7 @@
 <form id="product-form"
         action="{% url 'lfs_product_dispatcher' %}"
         data-url="{% url 'lfs_select_variant_from_properties' %}"
+        data-product-url="{{ product.get_absolute_url }}"
         method="post">
     {% csrf_token %}
 

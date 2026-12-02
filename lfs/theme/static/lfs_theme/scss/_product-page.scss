@@ -48,6 +48,11 @@
     padding: 24px;
   }
 
+  // After a variant change the box glows briefly in the accent colour, so the eye finds the new price.
+  .product-box.variant-changed {
+    animation: variant-changed 1.2s ease-out;
+  }
+
   .deliverable {
     color: $theme-success;
     font-size: 13px;
@@ -623,4 +628,14 @@
 
 @include down(sm) {
   .product-tabs { --underline-width: 120px; }
+}
+
+@keyframes variant-changed {
+  from {
+    box-shadow: 0 0 0 4px color-mix(in srgb, #{$theme-primary} 45%, transparent);
+  }
+
+  to {
+    box-shadow: 0 0 0 4px transparent;
+  }
 }

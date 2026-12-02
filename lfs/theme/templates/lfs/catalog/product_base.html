@@ -41,6 +41,16 @@
         </div>
     </div>
 
+    {# Tells the customer what changed after choosing a variant; outside #product-inline, which is replaced. #}
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="variant-notice" class="toast text-bg-dark" role="status" aria-live="polite" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body"></div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="{% trans 'Close' %}"></button>
+            </div>
+        </div>
+    </div>
+
     {% addon_include "lfs_gtm" "lfs_theme/addons/gtm/view_item_script.html" %}
 {% endblock %}
 
