@@ -470,6 +470,54 @@
     }
   }
 
+  // Attachments: one row per file like the accessory list; the whole row opens the file.
+  .attachment-list {
+    border: 1px solid $theme-border;
+    border-radius: 0.5rem;
+    background-color: white;
+    overflow: hidden;
+  }
+
+  .attachment-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-top: 1px solid $theme-border;
+    color: $theme-dark;
+    text-decoration: none;
+
+    &:first-child {
+      border-top: 0;
+    }
+
+    &:hover {
+      background-color: $theme-surface;
+
+      .attachment-title {
+        color: $theme-primary;
+        text-decoration: underline;
+      }
+    }
+
+    > .bi {
+      flex: 0 0 auto;
+      font-size: 1.5rem;
+      color: $theme-primary;
+    }
+  }
+
+  .attachment-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow-wrap: anywhere;
+
+    small {
+      color: $theme-muted;
+    }
+  }
+
   @include down(sm) {
     .bulk-prices-popup,
     .product-samples-popup {
