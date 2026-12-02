@@ -490,20 +490,17 @@
                 <div class="tab-pane" id="attachments" role="tabpanel" aria-labelledby="attachments-tab">
                     <div class="attachments-tab">
                         <h4 class="section">{% trans 'Attachments' %}</h4>
-                        {% for attachment in attachments %}
-                            <div class="item">
-                                <div class="title">
-                                    <a title="{{ attachment.title }}" href="{{ attachment.get_url }}">
-                                        {{ attachment.title }}
-                                    </a>
-                                </div>
-                                {% if attachment.description %}
-                                    <div class="description">
-                                        {{ attachment.description }}
-                                    </div>
-                                {% endif %}
-                            </div>
-                        {% endfor %}
+                        <div class="attachment-list">
+                            {% for attachment in attachments %}
+                                <a class="attachment-row" href="{{ attachment.get_url }}" target="_blank" rel="noopener">
+                                    <i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i>
+                                    <span class="attachment-text">
+                                        <span class="attachment-title">{{ attachment.title }}</span>
+                                        {% if attachment.description %}<small>{{ attachment.description }}</small>{% endif %}
+                                    </span>
+                                </a>
+                            {% endfor %}
+                        </div>
                     </div>
                 </div>
             {% endif %}
