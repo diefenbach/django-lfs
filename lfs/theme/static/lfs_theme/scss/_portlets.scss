@@ -1,4 +1,5 @@
 @use "colors" as *;
+@use "breakpoints" as *;
 
 .portlet {
   margin-top: 10px;
@@ -55,8 +56,108 @@
   }
 }
 
+// Filter portlet: one card like the product cards, its filters separated by lines.
 #portlet-filter {
   transition: opacity 0.3s ease;
+  padding: 4px 16px 16px;
+  border: 1px solid $theme-border;
+  border-radius: 0.5rem;
+
+  // A line above every filter but those of the first row: below xl the filters stand in two columns
+  // (col-6 col-xl-12 in the template), from xl in one.
+  .portlet-item:nth-child(n + 3) {
+    margin-top: 12px;
+    border-top: 1px solid $theme-border;
+  }
+
+  @include up(xl) {
+    .portlet-item:nth-child(2) {
+      margin-top: 12px;
+      border-top: 1px solid $theme-border;
+    }
+  }
+
+  .filter-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 12px 0 8px;
+    font-weight: 600;
+
+    a {
+      color: $theme-muted;
+      font-size: 0.8rem;
+    }
+  }
+
+  // One option per row: checkbox, name, and on the right the number of products.
+  .filter-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 0;
+
+    > label,
+    > a:first-of-type {
+      flex: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      color: inherit;
+      text-decoration: none;
+      cursor: pointer;
+
+      &:hover {
+        color: $theme-primary;
+      }
+    }
+
+    > label.disabled {
+      opacity: 0.6;
+      color: $theme-muted;
+      cursor: default;
+    }
+
+    &.active > a:first-of-type {
+      font-weight: 600;
+    }
+  }
+
+  .property-checkbox {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: $theme-primary;
+    cursor: pointer;
+  }
+
+  .filter-count {
+    min-width: 28px;
+    padding: 0 7px;
+    border: 1px solid $theme-border;
+    border-radius: 999px;
+    background-color: white;
+    color: $theme-muted;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  // Resetting is a side action: outlined, so it does not outshine the filters.
+  .portlet-footer .btn {
+    margin-top: 16px !important; // replaces the template's mt-4
+    border-color: $theme-primary;
+    background-color: transparent;
+    color: $theme-primary;
+
+    &:hover {
+      background-color: $theme-primary;
+      color: white;
+    }
+  }
 }
 
 // Lowest and highest price for exact amounts, under the two ends of the slider.
