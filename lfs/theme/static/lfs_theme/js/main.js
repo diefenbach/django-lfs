@@ -210,7 +210,70 @@ const initMobileMenu = () => {
     });
 };
 
+// Price slider in the filter portlet: two range inputs on one track for the lowest and highest price. They move in
+// whole euros between the category's lowest and highest price, keep the text fields of the form in step (and the
+// other way round), and leave the request to the form, which filters on "change", i.e. when a handle is released.
+const initPriceSliders = (root) => {
+    root.querySelectorAll('.price-slider:not([data-ready])').forEach((slider) => {
+        slider.dataset.ready = '';
+        const form = slider.closest('form');
+        const low = slider.querySelector('.price-slider-min');
+        const high = slider.querySelector('.price-slider-max');
+        const range = slider.querySelector('.price-slider-range');
+        const minField = form.querySelector('input[name="min"]');
+        const maxField = form.querySelector('input[name="max"]');
+        const lower = Math.floor(parseFloat(slider.dataset.lower));
+        const upper = Math.ceil(parseFloat(slider.dataset.upper));
+        const parse = (text) => parseFloat(String(text).replace(/\./g, '').replace(',', '.'));
+        // Like the server writes the fields: two decimals in the page's language, no thousands separator.
+        const amount = new Intl.NumberFormat(document.documentElement.lang || undefined, {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+            useGrouping: false,
+        });
+
+        [low, high].forEach((input) => {
+            input.min = lower;
+            input.max = upper;
+            input.step = 1;
+        });
+        // From the attributes: the inputs clipped their values to the default range 0–100 before min and max were set.
+        low.value = Math.floor(parseFloat(low.getAttribute('value')));
+        high.value = Math.ceil(parseFloat(high.getAttribute('value')));
+
+        const paint = () => {
+            const span = upper - lower;
+            range.style.left = `${((low.value - lower) / span) * 100}%`;
+            range.style.right = `${((upper - high.value) / span) * 100}%`;
+        };
+
+        // A handle cannot pass the other one.
+        low.addEventListener('input', () => {
+            low.value = Math.min(low.value, high.value);
+            minField.value = amount.format(low.value);
+            paint();
+        });
+        high.addEventListener('input', () => {
+            high.value = Math.max(high.value, low.value);
+            maxField.value = amount.format(high.value);
+            paint();
+        });
+        [minField, maxField].forEach((field) => field.addEventListener('change', () => {
+            low.value = Math.floor(parse(minField.value));
+            high.value = Math.ceil(parse(maxField.value));
+            paint();
+        }));
+        paint();
+    });
+};
+
+// htmx:load fires for the page and for every swapped-in part, but only after htmx's settle delay, so the new filter
+// portlet would show its slider hidden for a moment; htmx:oobAfterSwap comes right after the portlet is swapped in.
+document.addEventListener('htmx:load', (event) => initPriceSliders(event.target));
+document.addEventListener('htmx:oobAfterSwap', (event) => initPriceSliders(event.target));
+
 document.addEventListener('DOMContentLoaded', () => {
+    initPriceSliders(document);
     initLiveSearch();
     initNavigation();
     initMobileMenu();

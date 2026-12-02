@@ -1,5 +1,5 @@
 {% load i18n %}
-{% load lfs_tags %}
+{% load lfs_tags lfs_theme_tags l10n %}
 
 {% if show %}
     <div class="filtered-navigation-portlet portlet" id="portlet-filter" hx-swap-oob="true" hx-indicator="#portlet-filter">
@@ -29,18 +29,33 @@
                           hx-select=".cpd"
                           hx-swap="innerHTML">
                         {% csrf_token %}
-                        <input type="text"
-                               name="min"
-                               value="{{ price_filters.min }}"
-                               style="width:60px"
-                               {% if price_filters.disabled %}disabled="disabled"{% endif %}/>
-
-                        <label class="small">-</label>
-                        <input type="text"
-                               name="max"
-                               value="{{ price_filters.max }}"
-                               style="width:60px"
-                               {% if price_filters.disabled %}disabled="disabled"{% endif %}/>
+                        {% if price_filters.lower is not None and price_filters.upper > price_filters.lower and not price_filters.disabled %}
+                            {% comment %}Two range inputs on one track; main.js keeps them and the text fields in step.{% endcomment %}
+                            <div class="price-slider"
+                                 data-lower="{{ price_filters.lower|unlocalize }}"
+                                 data-upper="{{ price_filters.upper|unlocalize }}">
+                                <div class="price-slider-track"><div class="price-slider-range"></div></div>
+                                <input type="range" class="price-slider-min" aria-label="{% trans 'Minimum price' %}"
+                                       value="{{ set_price_filters.min|default:price_filters.lower|unlocalize }}">
+                                <input type="range" class="price-slider-max" aria-label="{% trans 'Maximum price' %}"
+                                       value="{{ set_price_filters.max|default:price_filters.upper|unlocalize }}">
+                            </div>
+                        {% endif %}
+                        {% currency_code as currency %}
+                        <div class="price-fields">
+                            <div class="input-group input-group-sm">
+                                <input type="text" class="form-control" name="min" inputmode="decimal"
+                                       aria-label="{% trans 'Minimum price' %}" value="{{ price_filters.min }}"
+                                       {% if price_filters.disabled %}disabled{% endif %}>
+                                <span class="input-group-text">{{ currency }}</span>
+                            </div>
+                            <div class="input-group input-group-sm">
+                                <input type="text" class="form-control" name="max" inputmode="decimal"
+                                       aria-label="{% trans 'Maximum price' %}" value="{{ price_filters.max }}"
+                                       {% if price_filters.disabled %}disabled{% endif %}>
+                                <span class="input-group-text">{{ currency }}</span>
+                            </div>
+                        </div>
                     </form>
                 </div>
             {% endif %}
@@ -183,15 +198,3 @@
         </div>
     </div>
 {% endif %}
-<script>
-    
-    document.body.addEventListener("htmx:beforeRequest", function (evt) {
-        const div = document.querySelector("#portlet-filter");
-        div.querySelectorAll("input, button, textarea, select").forEach(el => el.disabled = true);
-    });
-  
-    document.body.addEventListener("htmx:afterRequest", function (evt) {
-        const div = document.querySelector("#portlet-filter");
-        div.querySelectorAll("input, button, textarea, select").forEach(el => el.disabled = false);
-    });
-</script>
