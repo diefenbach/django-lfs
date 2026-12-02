@@ -189,12 +189,25 @@ class TestFilterPortlet:
             "min": "1.00",
             "max": "5.00",
             "disabled": False,
+            "lower": 1,
+            "upper": 5,
         }
 
     def test_a_set_price_filter_is_shown_with_a_reset(self, shirts):
         result = get_price_filters(shirts.category, {}, {"min": 2, "max": 4}, [])
 
         assert (result["show_reset"], result["min"], result["max"]) == (True, "2.00", "4.00")
+
+    def test_a_set_price_filter_keeps_the_price_range_of_the_category(self, shirts):
+        """A price slider needs the full range to widen a set price filter again."""
+        result = get_price_filters(shirts.category, {}, {"min": 2, "max": 4}, [])
+
+        assert (result["lower"], result["upper"]) == (1, 5)
+
+    def test_the_price_range_follows_the_other_filters(self, shirts):
+        result = get_price_filters(shirts.category, {}, {"min": 2, "max": 2}, [shirts.zeta.pk])
+
+        assert (result["lower"], result["upper"]) == (1, 3)
 
     def test_lists_the_manufacturers_of_the_category_with_their_product_counts(self, shirts):
         unfiltered = get_manufacturer_filters(shirts.category, {}, None, [])
