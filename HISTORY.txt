@@ -1,6 +1,15 @@
 HISTORY
 =======
 
+1.2.1 (2026-12-02)
+==================
+
+Fixed
+
+* Management: the page "Environment" no longer fails with an error when ``INSTALLED_APPS`` lists an app by its
+  ``AppConfig`` path (e.g. ``"my_app.apps.MyAppConfig"``). It now reads the apps from Django's app registry and
+  shows each under its package name.
+
 1.2.0 (2026-11-30)
 ==================
 
