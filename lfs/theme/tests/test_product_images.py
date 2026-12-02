@@ -101,3 +101,16 @@ def test_thumbnails_use_the_alt_field_else_the_product_name_with_their_number(cl
         ("Decking detail", "Decking-detail.jpg", "45", "60"),
         (f"{PRODUCT_NAME} – Image 3", "glatt.jpg", "60", "60"),
     ]
+
+
+def test_a_single_image_has_no_thumbnail_row(client, product):
+    """A lone thumbnail only repeats the main image and switches to nothing."""
+    for image in product.get_images()[1:]:
+        image.delete()
+
+    main, thumbnails = page_images(client, product)
+
+    assert len(main) == 1
+    assert thumbnails == []
+    html = client.get(reverse("lfs_product", kwargs={"slug": product.slug})).content.decode()
+    assert 'class="sub-images"' not in html

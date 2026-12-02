@@ -135,8 +135,10 @@
                                 {% endwith %}
                             {% endif %}
                         </div>
+                        {% with images=product.get_images %}
+                        {% if images|length > 1 %}
                         <div class="sub-images">
-                            {% for image in product.get_images %}
+                            {% for image in images %}
                                 <a href="{{ image.image.url_400x400 }}">
                                     {% with size=image.image|thumbnail_size:"60x60" %}
                                     <img src="{{ image.image.url_60x60 }}"
@@ -147,6 +149,8 @@
                                 </a>
                             {% endfor %}
                         </div>
+                        {% endif %}
+                        {% endwith %}
                     </div>
                 </div>
             </div>
