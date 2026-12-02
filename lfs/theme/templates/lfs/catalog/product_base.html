@@ -31,11 +31,14 @@
 {% endblock %}
 
 {% block content %}
-    <div id="product-inline"
-         data-msg-number="{% trans '%(title)s must be a number.' %}"
-         data-msg-range="{% trans '%(title)s must be between %(min)s and %(max)s%(unit)s.' %}"
-         data-msg-step="{% trans 'The value %(value)s for %(title)s is not a multiple of the step %(step)s.' %}">
-        {{ product_inline|safe }}
+    {# .pid (product inline default) scopes the rules of _product-page.scss. #}
+    <div class="pid">
+        <div id="product-inline"
+             data-msg-number="{% trans '%(title)s must be a number.' %}"
+             data-msg-range="{% trans '%(title)s must be between %(min)s and %(max)s%(unit)s.' %}"
+             data-msg-step="{% trans 'The value %(value)s for %(title)s is not a multiple of the step %(step)s.' %}">
+            {{ product_inline|safe }}
+        </div>
     </div>
 
     {% addon_include "lfs_gtm" "lfs_theme/addons/gtm/view_item_script.html" %}
