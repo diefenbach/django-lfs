@@ -63,17 +63,24 @@
   border: 1px solid $theme-border;
   border-radius: 0.5rem;
 
-  // A line above every filter but those of the first row: below xl the filters stand in two columns
-  // (col-6 col-xl-12 in the template), from xl in one.
-  .portlet-item:nth-child(n + 3) {
-    margin-top: 12px;
-    border-top: 1px solid $theme-border;
-  }
-
+  // From xl the filters stand in one column, with a line above each but the first. Below xl the price filter takes
+  // the full width and the other filters stand in two columns (col-6 col-xl-12 in the template), whose heights
+  // differ; a line there would cover only one column, so only the price filter is closed by a line.
   @include up(xl) {
-    .portlet-item:nth-child(2) {
+    .portlet-item:not(:first-child) {
       margin-top: 12px;
       border-top: 1px solid $theme-border;
+    }
+  }
+
+  @include down(xl) {
+    .price-filter {
+      padding-bottom: 12px;
+      border-bottom: 1px solid $theme-border;
+    }
+
+    .portlet-item:not(.price-filter) {
+      margin-bottom: 8px;
     }
   }
 
