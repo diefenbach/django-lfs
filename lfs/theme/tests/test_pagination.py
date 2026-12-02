@@ -52,3 +52,19 @@ def test_current_page_is_marked(client, category):
     bar = pagination(client, "?start=2")
     assert re.search(r'<li class="page-item active" aria-current="page">\s*<span class="page-link">2</span>', bar)
 
+
+def test_category_pages_swap_only_the_product_list(client, category):
+    """Paging must not reload the whole page (the static block above the list would flash)."""
+    nav = re.match(r"<nav [^>]*>", pagination(client)).group(0)
+    assert 'hx-boost="true"' in nav
+    assert 'hx-target=".cpd"' in nav
+    assert 'hx-select=".cpd"' in nav
+    assert 'hx-swap="outerHTML' in nav
+
+
+def test_search_pages_keep_plain_links(client, category):
+    """The search results have no product list container to swap, so htmx would break paging there."""
+    html = client.get(reverse("lfs_search") + "?q=Fence").content.decode()
+    bar = re.search(r'<nav class="lfs-pagination.*?</nav>', html, re.S).group(0)
+    assert "start=2" in bar
+    assert "hx-boost" not in bar
