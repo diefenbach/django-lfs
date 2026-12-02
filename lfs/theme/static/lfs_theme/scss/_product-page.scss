@@ -364,26 +364,9 @@
     border: 1px solid $theme-dark;
   }
 
+  // As wide as the box, so the selects end flush with the price and the cart button.
   .variants select {
     width: 100%;
-  }
-
-  @include up(md) {
-    .variants select {
-      width: 70%;
-    }
-  }
-
-  @include up(lg) {
-    .variants select {
-      width: 100%;
-    }
-  }
-
-  @include up(xl) {
-    .variants select {
-      width: 70%;
-    }
   }
 
   .product-tabs {
