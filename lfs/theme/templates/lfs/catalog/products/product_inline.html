@@ -286,53 +286,24 @@
                         data-url="{% url 'lfs_select_variant' %}">
                         <h2 class="variants-title">{% trans 'Variants' %}</h2>
                         {% if display_variants_list %}
-                            {# Radio Buttons #}
-                            <div class="row">
-                                <div class="col-1"></div>
-                                <div class="col-4">
-                                    {% trans 'Name' %}
-                                </div>
-                                {% for property in properties %}
-                                    <div class="col">
-                                        {{ property.title }}
-                                    </div>
+                            {# All variants with the properties that tell them apart; product.js lines them up as a table when it fits. #}
+                            {% variant_list variants as vl %}
+                            {% if vl.shared %}
+                                <p class="variant-shared">{% for title, value in vl.shared %}{{ title }}: <strong>{{ value }}</strong>{% if not forloop.last %} · {% endif %}{% endfor %}</p>
+                            {% endif %}
+                            <div class="variant-list" style="--variant-columns: {{ vl.titles|length }}">
+                                <div class="variant-head" aria-hidden="true"><span></span>{% for title in vl.titles %}<span>{{ title }}</span>{% endfor %}<span>{% trans 'Price' %}</span></div>
+                                {% for row in vl.rows %}
+                                    <label class="variant-row">
+                                        <input type="radio" class="variant" name="variant_id" value="{{ row.variant.id }}"{% if row.variant.id == product.id %} checked{% endif %}>
+                                        <span class="variant-values">{% for title, value in row.values %}<span class="variant-value"><small>{{ title }}</small> {{ value }}</span>{% endfor %}</span>
+                                        <span class="variant-price">
+                                            <span class="variant-amount">{% if row.variant.get_for_sale %}<span class="for-sale-standard-price">{{ row.variant|get_standard_price:request|currency }}</span> {{ row.variant|get_for_sale_price:request|currency }}{% else %}{{ row.variant|get_price:request|currency }}{% endif %}</span>
+                                            {% if row.variant.get_price_unit %}<small>/ {{ row.variant.get_price_unit }}</small>{% endif %}
+                                        </span>
+                                    </label>
                                 {% endfor %}
-                                <div class="col-2">
-                                    {% trans 'Price' %}
-                                </div>
                             </div>
-                            {% for product_variant in variants %}
-                                <div class="row">
-                                    <div class="col-1">
-                                        <input type="radio"
-                                                class="variant"
-                                                name="variant_id"
-                                                value="{{ product_variant.id }}"
-                                                {% if product_variant.id == product.id %}checked="checked"{% endif %}/>
-                                    </div>
-                                    <div class="col-4">
-                                        {{ product_variant.get_name }}
-                                    </div>
-                                    {% for property in product_variant.get_variant_properties %}
-                                        <div class="col">
-                                            {{ property.value }}
-                                        </div>
-                                    {% endfor %}
-                                    <div class="col-3 number">
-                                        {% if product_variant.get_for_sale %}
-                                            <span class="for-sale-standard-price">
-                                                    {{ product_variant|get_standard_price:request|currency }}
-                                                </span>
-                                            {{ product_variant|get_for_sale_price:request|currency }}
-                                        {% else %}
-                                            {{ product_variant|get_price:request|currency }}
-                                        {% endif %}
-                                        {% if product_variant.get_price_unit %}
-                                            / {{ product_variant.get_price_unit }}
-                                        {% endif %}
-                                    </div>
-                                </div>
-                            {% endfor %}
                         {% else %}
                             {# Select Fields #}
                             <div class="properties-list">

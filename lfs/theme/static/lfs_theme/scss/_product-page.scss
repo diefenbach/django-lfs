@@ -158,6 +158,142 @@
     font-size: 1.2em;
   }
 
+  // Properties all variants share, once above the list.
+  .variant-shared {
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+  }
+
+  // Variant list: one row per variant, its values with their titles wrapping as needed, the price on the right.
+  .variant-list {
+    border: 1px solid $theme-border;
+    border-radius: 0.5rem;
+    background-color: white;
+    overflow: hidden;
+    container-type: inline-size;
+  }
+
+  .variant-head {
+    display: none;
+  }
+
+  .variant-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 9px 12px;
+    border-top: 1px solid $theme-border;
+    cursor: pointer;
+
+    &:first-of-type {
+      border-top: 0;
+    }
+
+    &:hover {
+      background-color: $theme-surface;
+    }
+
+    &:has(input:checked) {
+      background-color: color-mix(in srgb, $theme-border 45%, white);
+      font-weight: 600;
+    }
+
+    input {
+      flex: 0 0 auto;
+      width: 16px;
+      height: 16px;
+      margin: 0;
+    }
+  }
+
+  .variant-values {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+  }
+
+  // Title above value, so a wrapping row never parts the two.
+  .variant-value {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+
+  .variant-row small,
+  .variant-head {
+    color: $theme-muted;
+    font-size: 0.75rem;
+    font-weight: 400;
+  }
+
+  // Amount and unit each stay whole; in the table the unit may go below the amount when the box is narrow.
+  .variant-price {
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  // In a narrow box (phones) the price goes below the values, which then keep the row's width.
+  @container (max-width: 420px) {
+    .variant-list:not(.as-table) .variant-row {
+      flex-wrap: wrap;
+    }
+
+    .variant-list:not(.as-table) .variant-price {
+      flex-basis: 100%;
+    }
+  }
+
+  // When the columns fit (product.js measures it), the rows line up as a table under one row of titles.
+  .variant-list.as-table {
+    display: grid;
+    grid-template-columns: auto repeat(var(--variant-columns), auto) 1fr;
+
+    .variant-head,
+    .variant-row {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+      column-gap: 12px;
+      align-items: center;
+    }
+
+    .variant-price {
+      white-space: normal;
+
+      .variant-amount,
+      small {
+        white-space: nowrap;
+      }
+    }
+
+    .variant-head {
+      padding: 8px 12px;
+      border-bottom: 1px solid $theme-border;
+
+      span:last-child {
+        text-align: right;
+      }
+    }
+
+    .variant-row:first-of-type {
+      border-top: 0;
+    }
+
+    .variant-values {
+      display: contents;
+    }
+
+    .variant-value {
+      white-space: nowrap;
+
+      small {
+        display: none;
+      }
+    }
+  }
+
   button.product-sample {
     width: 194px;
     padding: 10px;
