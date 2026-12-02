@@ -62,6 +62,14 @@ def test_category_pages_swap_only_the_product_list(client, category):
     assert 'hx-swap="outerHTML' in nav
 
 
+def test_only_the_bottom_bar_scrolls_to_the_start_of_the_list(client, category):
+    """The top bar is next to the start of the list already; scrolling there would hide the block above it."""
+    html = client.get(reverse("lfs_category", kwargs={"slug": "fences"})).content.decode()
+    top, bottom = re.findall(r'<nav class="lfs-pagination[^>]*>', html)
+    assert 'hx-swap="outerHTML show:none"' in top
+    assert 'hx-swap="outerHTML show:.cpd:top"' in bottom
+
+
 def test_search_pages_keep_plain_links(client, category):
     """The search results have no product list container to swap, so htmx would break paging there."""
     html = client.get(reverse("lfs_search") + "?q=Fence").content.decode()
