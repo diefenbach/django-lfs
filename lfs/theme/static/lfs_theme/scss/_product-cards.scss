@@ -19,7 +19,7 @@
 
   .product-info {
     background-color: $theme-surface;
-    padding: 10px;
+    padding: 10px 10px 4px;
   }
 
   .product:hover .product-info {
@@ -47,15 +47,17 @@
     margin-bottom: 10px;
   }
 
+  // At most three whole lines with an ellipsis, instead of a fixed height that cut a line in half.
   .product-description {
-    height: 100px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
     overflow: hidden;
     margin-bottom: 10px;
   }
 
   .product-price {
     font-size: 13px;
-    min-height: 60px;
     text-align: right;
   }
 
@@ -85,13 +87,27 @@
     }
   }
 
+  // Image above text; every card fills the height of its row and the price sits at the bottom, so the prices of a
+  // row line up and extra space goes above the price instead of below it.
+  .product {
+    height: calc(100% - 20px); // minus the vertical margin
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+
+  .product-info {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-price {
+    margin-top: auto;
+  }
+
   @include down(md) {
     .product-image {
       height: 150px;
-    }
-
-    .product-description {
-      height: 80px;
     }
   }
 }
