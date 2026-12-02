@@ -1469,3 +1469,17 @@ msgstr "Höchstpreis"
 #: lfs_theme/templates/lfs/catalog/products/product_inline.html
 msgid "Checked accessories go into the cart together with the product."
 msgstr "Angehaktes Zubehör kommt zusammen mit dem Produkt in den Warenkorb."
+
+#: lfs_theme/templates/reviews/reviews_for_instance.html
+msgid "<strong>%(average)s</strong> of 5 · %(count)s review"
+msgid_plural "<strong>%(average)s</strong> of 5 · %(count)s reviews"
+msgstr[0] "<strong>%(average)s</strong> von 5 · %(count)s Bewertung"
+msgstr[1] "<strong>%(average)s</strong> von 5 · %(count)s Bewertungen"
+
+#: lfs_theme/templates/reviews/reviews_for_instance.html
+msgid "Write a review"
+msgstr "Bewertung schreiben"
+
+#: lfs_theme/templates/reviews/reviews_for_instance.html
+msgid "You have already rated this product."
+msgstr "Sie haben dieses Produkt bereits bewertet."
