@@ -1,5 +1,6 @@
 """Template tags of the LFS default theme: navigation, footer, slots, optional add-ons, and mail footers."""
 
+from collections.abc import Iterable
 from typing import Any, TypedDict
 
 from django.apps import apps
@@ -188,6 +189,21 @@ def star_rating(score: float | None) -> dict[str, Any]:
     halves = round((score or 0) * 2)
     kinds = ["fill" if halves >= 2 * i else "half" if halves == 2 * i - 1 else "empty" for i in range(1, 6)]
     return {"stars": kinds, "score": score or 0}
+
+
+class ReviewSummary(TypedDict):
+    """Average score and number of a product's reviews."""
+
+    average: float | None
+    count: int
+
+
+@register.simple_tag
+def review_summary(reviews: Iterable[Any]) -> ReviewSummary:
+    """Return the average score (None without reviews) and the number of ``reviews``, the active reviews that
+    ``reviews_for_instance`` passes to its template."""
+    scores = [review.score for review in reviews]
+    return {"average": sum(scores) / len(scores) if scores else None, "count": len(scores)}
 
 
 class VariantRow(TypedDict):

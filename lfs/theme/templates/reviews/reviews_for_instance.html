@@ -1,36 +1,47 @@
 {% load i18n lfs_tags l10n lfs_theme_tags %}
 
+{% review_summary reviews as summary %}
 <div class="reviews">
-    <h2 class="section">{% trans 'Reviews' %}</h2>
+    <div class="reviews-head">
+        <h2 class="section">{% trans 'Reviews' %}</h2>
+        {% if summary.count %}
+            <div class="review-summary">
+                {% star_rating summary.average %}
+                {% blocktrans trimmed count count=summary.count with average=summary.average|floatformat:1 %}
+                    <strong>{{ average }}</strong> of 5 · {{ count }} review
+                {% plural %}
+                    <strong>{{ average }}</strong> of 5 · {{ count }} reviews
+                {% endblocktrans %}
+            </div>
+        {% endif %}
+        {% if reviews and not has_rated %}
+            <a class="review-button btn" href="{% url 'reviews_add' content_type_id content_id %}"><i class="bi bi-pencil" aria-hidden="true"></i> {% trans 'Write a review' %}</a>
+        {% endif %}
+    </div>
 
     {% if reviews %}
-        {% for review in reviews %}
-            <div class="review-wrapper">
+        <div class="review-list">
+            {% for review in reviews %}
                 <div class="review">
-                    {% star_rating review.score %}
-
-                    {# Only the name: the reviewer's e-mail address is not published. #}
-                    <span>{{ review.name|default:review.user_name|default:_('Anonymous') }}</span>,
-                    <span>{{ review.creation_date|date:"d. F Y" }}</span>
-                </div>
-                <div>
+                    <div class="review-meta">
+                        {% star_rating review.score %}
+                        {# Only the name: the reviewer's e-mail address is not published. #}
+                        <span class="review-name">{{ review.name|default:review.user_name|default:_('Anonymous') }}</span>
+                        <span class="review-date">{{ review.creation_date|date:"d. F Y" }}</span>
+                    </div>
                     {{ review.comment|linebreaks }}
                 </div>
-            </div>
-        {% endfor %}
+            {% endfor %}
+        </div>
     {% else %}
-        <p>
-            {% trans 'There are no ratings for this product. Be the first one!' %}
-        </p>
+        <div class="reviews-empty">
+            <p>{% trans 'There are no ratings for this product. Be the first one!' %}</p>
+            {% if not has_rated %}
+                <a class="review-button btn" href="{% url 'reviews_add' content_type_id content_id %}"><i class="bi bi-pencil" aria-hidden="true"></i> {% trans 'Write a review' %}</a>
+            {% endif %}
+        </div>
     {% endif %}
     {% if has_rated %}
-        <div>
-            {% trans 'You have already rated' %}
-        </div>
-    {% else %}
-        <div class="buttons">
-            <a class="button left"
-               href="{% url 'reviews_add' content_type_id content_id %}">{% trans 'Add review' %}</a>
-        </div>
+        <p class="review-done">{% trans 'You have already rated this product.' %}</p>
     {% endif %}
 </div>
