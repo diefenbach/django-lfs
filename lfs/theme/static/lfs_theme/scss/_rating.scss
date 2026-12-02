@@ -164,3 +164,18 @@
     height: 10rem;
   }
 }
+
+// Thank-you and already-rated pages: an icon and a short note above the buttons.
+.review-note {
+  > .bi {
+    display: block;
+    font-size: 2rem;
+    line-height: 1;
+    margin-bottom: 0.75rem;
+    color: $theme-primary;
+  }
+
+  p {
+    margin-bottom: 1rem;
+  }
+}

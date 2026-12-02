@@ -1483,3 +1483,9 @@ msgstr "Bewertung schreiben"
 #: lfs_theme/templates/reviews/reviews_for_instance.html
 msgid "You have already rated this product."
 msgstr "Sie haben dieses Produkt bereits bewertet."
+
+msgid "Thank you for your review!"
+msgstr "Vielen Dank für Ihre Bewertung!"
+
+msgid "Your review helps other customers to choose."
+msgstr "Ihre Bewertung hilft anderen Kunden bei der Auswahl."
