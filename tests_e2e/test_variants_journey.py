@@ -122,7 +122,11 @@ def sign(tax: Tax) -> Product:
 
 def test_visitor_configures_a_product_and_pays_for_the_chosen_option(visitor_page: Page, sign: Product) -> None:
     visitor_page.goto("/product/sign/")
+    price = visitor_page.locator(".product-price .standard-price")
+    expect(price).to_contain_text("10.00 EUR*")
     visitor_page.get_by_role("main").get_by_role("combobox").select_option(label="Gold / 5.00 EUR")
+    # The product page shows the price with the chosen option before anything goes into the cart.
+    expect(price).to_contain_text("15.00 EUR*")
     cart = add_to_cart_and_open_it(visitor_page)
 
     expect(cart.get_by_text("Colour: Gold (5.00 EUR)")).to_be_visible()
