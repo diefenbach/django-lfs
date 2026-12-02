@@ -1,5 +1,6 @@
 import logging
 from decimal import Decimal
+from typing import TypedDict
 
 from django.db import connection
 from django.core.exceptions import FieldError
@@ -130,10 +131,36 @@ def get_current_top_category(request, obj):
     return category
 
 
-def get_price_filters(category, product_filter, price_filter, manufacturer_filter):
+class PriceFilters(TypedDict):
+    """The price part of the filter portlet: the set or spanned prices as text, and the price range of the category."""
+
+    show_reset: bool
+    min: str | int
+    max: str | int
+    disabled: bool
+    lower: float | None
+    upper: float | None
+
+
+def get_price_filters(
+    category: "lfs.catalog.models.Category",
+    product_filter: dict,
+    price_filter: dict | None,
+    manufacturer_filter: list[int] | None,
+) -> PriceFilters | list:
     """Creates price filter based on the min and max prices of the category's
-    products
+    products.
+
+    ``lower`` and ``upper`` are the lowest and highest price of the products the other filters leave, ignoring the
+    price filter itself, so a price slider keeps its full range while a price filter is set.
     """
+    # Base are the products the other filters leave
+    products = get_filtered_products_for_category(category, product_filter, None, None, manufacturer_filter)
+    res = lfs.catalog.models.Product.objects.filter(pk__in=products, active=True).aggregate(
+        min_price=Min("effective_price"), max_price=Max("effective_price")
+    )
+    bounds = {"lower": res["min_price"], "upper": res["max_price"]}
+
     # If a price filter is set we return just this.
     if price_filter:
         return {
@@ -141,16 +168,11 @@ def get_price_filters(category, product_filter, price_filter, manufacturer_filte
             "min": formats.number_format(price_filter["min"], decimal_pos=2),
             "max": formats.number_format(price_filter["max"], decimal_pos=2),
             "disabled": False,
+            **bounds,
         }
 
-    # Base are the filtered products
-    products = get_filtered_products_for_category(category, product_filter, price_filter, None, manufacturer_filter)
     if not products:
         return []
-
-    all_products = lfs.catalog.models.Product.objects.filter(pk__in=products, active=True)
-
-    res = all_products.aggregate(min_price=Min("effective_price"), max_price=Max("effective_price"))
 
     pmin, pmax = res["min_price"], res["max_price"]
 
@@ -171,6 +193,7 @@ def get_price_filters(category, product_filter, price_filter, manufacturer_filte
         "min": pmin,
         "max": pmax,
         "disabled": disabled,
+        **bounds,
     }
 
 
