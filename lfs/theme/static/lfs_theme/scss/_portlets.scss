@@ -63,6 +63,13 @@
   border: 1px solid $theme-border;
   border-radius: 0.5rem;
 
+  // Beside the products (from xl) its top lines up with the category's title, which has Bootstrap's mt-4.
+  @include up(xl) {
+    aside > &:first-child {
+      margin-top: 1.5rem;
+    }
+  }
+
   // From xl the filters stand in one column, with a line above each but the first. Below xl the price filter takes
   // the full width and the other filters stand in two columns from sm (col-12 col-sm-6 col-xl-12 in the template),
   // whose heights differ; a line there would cover only one column, so only the price filter is closed by a line.
