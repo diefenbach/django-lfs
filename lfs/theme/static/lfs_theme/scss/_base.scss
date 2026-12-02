@@ -24,23 +24,43 @@ form .errorlist {
 }
 
 // Pagination and sorting of product lists
+// Page buttons on the left, the number of products on the right.
 .lfs-pagination {
-  background-color: $theme-surface;
-  padding: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   margin-bottom: 10px;
-}
 
-.lfs-pagination a {
-  color: $theme-dark;
-}
+  .pagination {
+    --bs-pagination-color: #{$theme-dark};
+    --bs-pagination-bg: #{$theme-surface};
+    --bs-pagination-border-color: #{$theme-border};
+    --bs-pagination-hover-color: #{$theme-primary};
+    --bs-pagination-hover-bg: #{$theme-sand};
+    --bs-pagination-hover-border-color: #{$theme-border};
+    --bs-pagination-focus-color: #{$theme-primary};
+    --bs-pagination-active-color: #fff;
+    --bs-pagination-active-bg: #{$theme-primary};
+    --bs-pagination-active-border-color: #{$theme-primary};
+    --bs-pagination-disabled-color: #{$theme-border};
+    --bs-pagination-disabled-bg: #{$theme-surface};
+    --bs-pagination-disabled-border-color: #{$theme-border};
+    gap: 4px;
+  }
 
-.lfs-pagination a:hover,
-.lfs-pagination .current {
-  color: $theme-primary;
-}
+  // Separate square buttons instead of one joined bar.
+  .page-link {
+    min-width: 38px;
+    text-align: center;
+    border-radius: var(--bs-border-radius) !important;
+    margin-left: 0 !important;
+  }
 
-.lfs-pagination a {
-  text-decoration: none;
+  .total-text {
+    color: $theme-muted;
+  }
 }
 
 .sorting {
