@@ -66,12 +66,28 @@ const validate = (input, showNew) => {
     return text === null;
 };
 
+/** Point the address bar at the chosen variant, highlight the price box, and show the server's ``message``. */
+const showVariant = (message) => {
+    const url = document.getElementById('product-form')?.dataset.productUrl;
+    if (url && url !== location.pathname) history.replaceState(null, '', url);
+
+    const box = document.querySelector('#product-inline .product-box');
+    box?.classList.add('variant-changed');
+
+    const notice = document.getElementById('variant-notice');
+    if (notice && message) {
+        notice.querySelector('.toast-body').textContent = message;
+        bootstrap.Toast.getOrCreateInstance(notice).show();
+    }
+};
+
 /** Post the product form to ``url`` and replace the product with the variant the server returns. */
 const loadVariant = async (url, formData) => {
     try {
         const response = await fetch(url, {method: 'POST', body: formData});
         const data = await response.json();
         document.getElementById('product-inline').innerHTML = data.product;
+        showVariant(data.message);
         document.body.dispatchEvent(new CustomEvent('product-updated'));
     } catch (error) {
         console.error('Loading the variant failed:', error);

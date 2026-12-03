@@ -48,6 +48,11 @@
     padding: 24px;
   }
 
+  // After a variant change the box glows briefly in the accent colour, so the eye finds the new price.
+  .product-box.variant-changed {
+    animation: variant-changed 1.2s ease-out;
+  }
+
   .deliverable {
     color: $theme-success;
     font-size: 13px;
@@ -302,69 +307,92 @@
     padding: 10px;
   }
 
+  // Bulk prices: one line with the lowest price that opens the price steps below it, in the box like the variant list.
   .bulk-prices {
-    background-color: $theme-dark;
-    color: white;
-    width: 194px;
-    padding: 10px;
-    margin-bottom: 10px;
-    position: relative;
+    margin: 12px 0;
+
+    // On a phone the steps scroll sideways instead of widening the box.
+    .collapse {
+      overflow-x: auto;
+    }
   }
 
-  .bulk-prices-info {
+  .bulk-prices-toggle {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-  }
-
-  .bulk-prices .bulk-prices-title {
-    font-weight: bold;
-    font-size: 120%;
-  }
-
-  .bulk-prices .bulk-prices-price {
-    padding-top: 10px;
-  }
-
-  .bulk-prices-popup {
-    display: none;
-  }
-
-  .bulk-prices-popup.active {
-    display: block;
-  }
-
-  .bulk-prices-popup-close {
-    padding: 10px;
-    margin-bottom: 10px;
-    background-color: $theme-sand;
-  }
-
-  .bulk-prices-popup-close::before {
-    content: "\F659";
-    padding-right: 5px;
-    font-family: "bootstrap-icons";
-    position: relative;
-  }
-
-  .bulk-prices-popup {
-    position: absolute;
-    background-color: white;
-    width: 420px;
-    z-index: 1000;
-    color: $theme-dark;
-    padding: 5px;
-    border: 1px solid $theme-border;
-  }
-
-  .bulk-prices-popup table {
+    gap: 8px;
     width: 100%;
+    padding: 8px 12px;
+    border: 1px solid $theme-border;
+    border-radius: 0.5rem;
+    background-color: white;
+    color: $theme-dark;
+    text-align: left;
+
+    &:hover {
+      background-color: $theme-surface;
+    }
+
+    > .bi-tags {
+      color: $theme-primary;
+    }
+
+    > .bi-chevron-down {
+      margin-left: auto;
+      transition: transform 0.2s;
+    }
+
+    &[aria-expanded="true"] {
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+
+      > .bi-chevron-down {
+        transform: rotate(180deg);
+      }
+    }
   }
 
-  .bulk-prices-popup th,
-  .bulk-prices-popup td {
-    padding: 5px;
-    border: 1px solid $theme-dark;
+  .bulk-prices-steps {
+    width: 100%;
+    margin: 0;
+    border: 1px solid $theme-border;
+    border-top: 0;
+    border-radius: 0 0 0.5rem 0.5rem;
+    border-collapse: separate;
+    border-spacing: 0;
+    background-color: white;
+    font-size: 0.9rem;
+
+    th,
+    td {
+      padding: 6px 12px;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    th:first-child,
+    td:first-child {
+      text-align: left;
+    }
+
+    th {
+      color: $theme-muted;
+      font-size: 0.75rem;
+      font-weight: 400;
+      border-bottom: 1px solid $theme-border;
+    }
+
+    td {
+      border-top: 1px solid $theme-border;
+    }
+
+    tr:first-child td {
+      border-top: 0;
+    }
+
+    .bulk-prices-discount {
+      color: $theme-success;
+    }
   }
 
   // As wide as the box, so the selects end flush with the price and the cart button.
@@ -467,8 +495,55 @@
     }
   }
 
+  // Attachments: one row per file like the accessory list; the whole row opens the file.
+  .attachment-list {
+    border: 1px solid $theme-border;
+    border-radius: 0.5rem;
+    background-color: white;
+    overflow: hidden;
+  }
+
+  .attachment-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-top: 1px solid $theme-border;
+    color: $theme-dark;
+    text-decoration: none;
+
+    &:first-child {
+      border-top: 0;
+    }
+
+    &:hover {
+      background-color: $theme-surface;
+
+      .attachment-title {
+        color: $theme-primary;
+        text-decoration: underline;
+      }
+    }
+
+    > .bi {
+      flex: 0 0 auto;
+      font-size: 1.5rem;
+      color: $theme-primary;
+    }
+  }
+
+  .attachment-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow-wrap: anywhere;
+
+    small {
+      color: $theme-muted;
+    }
+  }
+
   @include down(sm) {
-    .bulk-prices-popup,
     .product-samples-popup {
       display: block;
       transition: 0.5s;
@@ -483,13 +558,8 @@
       z-index: 1000;
     }
 
-    .bulk-prices-popup.active,
     .product-samples-popup.active {
       left: 0;
-    }
-
-    .bulk-prices-popup table {
-      font-size: 0.9em;
     }
 
     .popup-close {
@@ -500,12 +570,6 @@
   @include down(md) {
     .product-info {
       padding-top: 20px;
-    }
-  }
-
-  @include up(sm) {
-    .bulk-prices-popup-close {
-      display: none;
     }
   }
 }
@@ -572,4 +636,14 @@
 
 @include down(sm) {
   .product-tabs { --underline-width: 120px; }
+}
+
+@keyframes variant-changed {
+  from {
+    box-shadow: 0 0 0 4px color-mix(in srgb, #{$theme-primary} 45%, transparent);
+  }
+
+  to {
+    box-shadow: 0 0 0 4px transparent;
+  }
 }
