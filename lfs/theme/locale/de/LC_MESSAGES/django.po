@@ -1501,7 +1501,3 @@ msgstr "Letzte Bestellungen"
 #: lfs_theme/templates/lfs/customer/account.html
 msgid "All orders"
 msgstr "Alle Bestellungen"
-
-#: lfs_theme/templates/lfs/customer/order.html
-msgid "Back to your orders"
-msgstr "Zurück zur Bestellübersicht"
