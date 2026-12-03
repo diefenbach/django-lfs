@@ -224,9 +224,10 @@
                                 {% for property_group in property_groups %}
                                     {% for prop in property_group.list %}
                                         <div class="property-row">
+                                            <label class="property-label" for="property-{{ prop.property_group_id }}-{{ prop.id }}">{{ prop.title }}</label>
                                             {% if prop.obj.is_select_field %}
-                                                <span class="property-label">{{ prop.title }}:</span>
-                                                <select class="cp-property"
+                                                <select class="cp-property form-select"
+                                                        id="property-{{ prop.property_group_id }}-{{ prop.id }}"
                                                         name="property-{{ prop.property_group_id }}-{{ prop.id }}">
                                                     {% if not prop.obj.required %}
                                                         <option>---</option>
@@ -242,35 +243,40 @@
                                                         </option>
                                                     {% endfor %}
                                                 </select>
-                                                <span class="property-range-hint" aria-hidden="true"></span>
-                                            {% elif prop.obj.is_text_field %}
-                                                <span class="property-label">{{ prop.title }} {% if prop.unit %}({{ prop.unit }}){% endif %}:</span>
-                                                <input class="product-input-field text-field"
-                                                        type="text"
-                                                        maxlength="100"
-                                                        name="property-{{ prop.property_group_id }}-{{ prop.id }}"
-                                                        value="{{ prop.value }}"/>
-                                                <span class="property-range-hint" aria-hidden="true"></span>
                                             {% else %}
-                                                <span class="property-label">{{ prop.title }} {% if prop.unit %}({{ prop.unit }}){% endif %}:</span>
-                                                <input class="right product-input-field number-field"
-                                                        type="text"
-                                                        maxlength="9"
-                                                        name="property-{{ prop.property_group_id }}-{{ prop.id }}"
-                                                        value="{{ prop.value }}"
-                                                        {% if prop.obj.unit_min is not None %}data-min="{{ prop.obj.unit_min|unlocalize }}"{% endif %}
-                                                        {% if prop.obj.unit_max is not None %}data-max="{{ prop.obj.unit_max|unlocalize }}"{% endif %}
-                                                        {% if prop.obj.unit_step is not None %}data-step="{{ prop.obj.unit_step|unlocalize }}"{% endif %}
-                                                        data-title="{{ prop.title }}"
-                                                        data-unit="{{ prop.unit }}"/>
-                                                {% if prop.obj.unit_min is not None and prop.obj.unit_max is not None %}
-                                                    <span class="property-range-hint">
-                                                        {{ prop.obj.unit_min|floatformat:-2 }} – {{ prop.obj.unit_max|floatformat:-2 }}{% if prop.unit %} {{ prop.unit }}{% endif %}
-                                                    </span>
-                                                {% else %}
-                                                    <span class="property-range-hint" aria-hidden="true"></span>
-                                                {% endif %}
-                                                <span class="property-error" hidden></span>
+                                                {# The unit stands inside the field, the range and the validation error below it. #}
+                                                <div class="property-control">
+                                                    <div class="input-group">
+                                                        {% if prop.obj.is_text_field %}
+                                                            <input class="form-control text-field"
+                                                                    id="property-{{ prop.property_group_id }}-{{ prop.id }}"
+                                                                    type="text"
+                                                                    maxlength="100"
+                                                                    name="property-{{ prop.property_group_id }}-{{ prop.id }}"
+                                                                    value="{{ prop.value }}"/>
+                                                        {% else %}
+                                                            <input class="form-control text-end number-field"
+                                                                    id="property-{{ prop.property_group_id }}-{{ prop.id }}"
+                                                                    type="text"
+                                                                    inputmode="decimal"
+                                                                    maxlength="9"
+                                                                    name="property-{{ prop.property_group_id }}-{{ prop.id }}"
+                                                                    value="{{ prop.value }}"
+                                                                    {% if prop.obj.unit_min is not None %}data-min="{{ prop.obj.unit_min|unlocalize }}"{% endif %}
+                                                                    {% if prop.obj.unit_max is not None %}data-max="{{ prop.obj.unit_max|unlocalize }}"{% endif %}
+                                                                    {% if prop.obj.unit_step is not None %}data-step="{{ prop.obj.unit_step|unlocalize }}"{% endif %}
+                                                                    data-title="{{ prop.title }}"
+                                                                    data-unit="{{ prop.unit }}"/>
+                                                        {% endif %}
+                                                        {% if prop.unit %}<span class="input-group-text">{{ prop.unit }}</span>{% endif %}
+                                                    </div>
+                                                    {% if prop.obj.is_number_field and prop.obj.unit_min is not None and prop.obj.unit_max is not None %}
+                                                        <div class="property-range-hint">
+                                                            {{ prop.obj.unit_min|floatformat:-2 }} – {{ prop.obj.unit_max|floatformat:-2 }}{% if prop.unit %} {{ prop.unit }}{% endif %}
+                                                        </div>
+                                                    {% endif %}
+                                                    <div class="property-error" hidden></div>
+                                                </div>
                                             {% endif %}
                                         </div>
                                     {% endfor %}
