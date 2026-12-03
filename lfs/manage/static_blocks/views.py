@@ -6,6 +6,7 @@ from django.contrib.messages.views import SuccessMessageMixin
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import UpdateView, FormView, CreateView, DeleteView, RedirectView, TemplateView
 
@@ -101,7 +102,13 @@ class StaticBlockDataView(PermissionRequiredMixin, StaticBlockTabMixin, UpdateVi
     permission_required = "core.manage_shop"
 
     def get_success_url(self) -> str:
-        """Stays on the data tab after successful save."""
+        """Returns to the page given as ``next`` (e.g. the category whose pencil opened the block), if it is on this
+        site; otherwise stays on the data tab."""
+        next_url = self.request.GET.get("next", "")
+        if url_has_allowed_host_and_scheme(
+            next_url, allowed_hosts={self.request.get_host()}, require_https=self.request.is_secure()
+        ):
+            return next_url
         return reverse("lfs_manage_static_block", kwargs={"id": self.object.pk})
 
     def form_valid(self, form):
