@@ -21,7 +21,7 @@ def test_header_shows_the_shop_name_without_a_logo(client, shop):
 
 def test_cart_badge_is_hidden_while_the_cart_is_empty(client, shop):
     html = client.get(reverse("lfs_shop_view")).content.decode()
-    assert '<span class="badge rounded-pill bg-danger cart-items-count" hidden>' in html
+    assert re.search(r'<span id="cart-items-count" class="[^"]*\bcart-items-count\b[^"]*" hidden>', html)
 
 
 def test_footer_links_come_from_the_footer_actions(client, shop):
