@@ -13,71 +13,28 @@
 {% endblock %}
 
 {% block content %}
-    <h1>{% trans 'Your orders' %}</h1>
-
-    {% if not date_filter and not orders %}
-        <p>
-            {% trans "You haven't any orders yet." %}
-        </p>
-    {% else %}
-        <div class="site-actions">
-            <form action="{% url 'lfs_my_orders' %}"
-                  method="post">
+    <div class="account-section-head">
+        <h1>{% trans 'Your orders' %}</h1>
+        {% if date_filter or orders %}
+            <form class="order-filter" action="{% url 'lfs_my_orders' %}" method="post">
                 {% csrf_token %}
-                <select name="date-filter">
+                <label for="date-filter" class="visually-hidden">{% trans 'Period' %}</label>
+                <select name="date-filter" id="date-filter" class="form-select form-select-sm">
                     <option value="">{% trans 'All' %}</option>
                     {% for option in options %}
                         <option value="{{ option.value }}" {% if option.selected %}selected="selected"{% endif %}>{% blocktrans count counter=option.value %}{{ counter }} month{% plural %}{{ counter }} months{% endblocktrans %}</option>
                     {% endfor %}
                 </select>
-                <input type="submit"
-                       value="{% trans 'Filter' %}">
+                <button type="submit" class="btn btn-sm btn-outline-primary">{% trans 'Filter' %}</button>
             </form>
-        </div>
+        {% endif %}
+    </div>
 
-        <table class="order lfs-default">
-            <thead>
-                <tr>
-                    <th>
-                        {% trans 'Number' %}
-                    </th>
-                    <th>
-                        {% trans 'Date' %}
-                    </th>
-                    <th class="number">
-                        {% trans 'Price' %}
-                    </th>
-                    <th class="right">
-                        {% trans 'State' %}
-                    </th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for order in orders %}
-                    <tr>
-                        <td>
-                            <a href="{% url 'lfs_my_order' order.id %}">{{ order.number|default_if_none:"-" }}</a>
-                        </td>
-                        <td>
-                            <a href="{% url 'lfs_my_order' order.id %}">
-                                {{ order.created|date:_("DATETIME_FORMAT") }}
-                            </a>
-                        </td>
-                        <td class="number">
-                            {{ order.price|currency:request }}
-                        </td>
-                        <td class="right">
-                            {{ order.get_state_display }}
-                        </td>
-                    </tr>
-                {% empty %}
-                    <tr colspan="3">
-                        <td>
-                            {% trans "There are no orders for this time range." %}
-                        </td>
-                    </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+    {% if orders %}
+        {% include "lfs_theme/order_list.html" %}
+    {% elif date_filter %}
+        <p class="account-empty">{% trans "There are no orders for this time range." %}</p>
+    {% else %}
+        <p class="account-empty">{% trans "You haven't any orders yet." %}</p>
     {% endif %}
 {% endblock %}

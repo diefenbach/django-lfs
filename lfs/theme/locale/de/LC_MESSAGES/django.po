@@ -1489,3 +1489,19 @@ msgstr "Vielen Dank für Ihre Bewertung!"
 
 msgid "Your review helps other customers to choose."
 msgstr "Ihre Bewertung hilft anderen Kunden bei der Auswahl."
+
+#: lfs_theme/templates/lfs/customer/orders.html
+msgid "Period"
+msgstr "Zeitraum"
+
+#: lfs_theme/templates/lfs/customer/account.html
+msgid "Latest orders"
+msgstr "Letzte Bestellungen"
+
+#: lfs_theme/templates/lfs/customer/account.html
+msgid "All orders"
+msgstr "Alle Bestellungen"
+
+#: lfs_theme/templates/lfs/customer/order.html
+msgid "Back to your orders"
+msgstr "Zurück zur Bestellübersicht"

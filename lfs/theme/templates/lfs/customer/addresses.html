@@ -16,47 +16,29 @@
     <h1>{% trans 'Your addresses' %}</h1>
 
     {% if form.errors %}
-        <div class="form-errors">
+        <div class="alert alert-danger">
             {% trans "The operation could not be performed because one or more errors occurred. Please see below." %}
         </div>
     {% endif %}
 
     <form class="address-form postal-address"
-    	  action="{% url 'lfs_my_addresses' %}"
+          action="{% url 'lfs_my_addresses' %}"
           method="post"
           invoice="{% url 'lfs_changed_invoice_country' %}"
           shipping="{% url 'lfs_changed_shipping_country' %}">
         {% csrf_token %}
-        <table class="lfs-default">
-            <thead>
-                <tr>
-                    <td>
-                        <h2>{% trans 'Invoice Address' %}</h2>
-                    </td>
-                    <td>
-                        <h2>{% trans 'Shipping Address' %}</h2>
-                    </td>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td id="invoice-address-inline">
-                        {{ invoice_address_inline|safe }}
-                    </td>
-                    <td id="shipping-address-inline">
-                        {{ shipping_address_inline|safe }}
-                    </td>
-                </tr>
-            </tbody>
-            <tfoot>
-                <tr>
-                    <td colspan="2">
-                        <input class="lfs-default"
-                               type="submit"
-                               value="{% trans 'Save addresses' %}">
-                    </td>
-                </tr>
-            </tfoot>
-        </table>
+        <div class="order-addresses">
+            <div class="account-box">
+                <h2 class="account-box-title">{% trans 'Invoice Address' %}</h2>
+                <div class="account-box-body" id="invoice-address-inline">{{ invoice_address_inline|safe }}</div>
+            </div>
+            <div class="account-box">
+                <h2 class="account-box-title">{% trans 'Shipping Address' %}</h2>
+                <div class="account-box-body" id="shipping-address-inline">{{ shipping_address_inline|safe }}</div>
+            </div>
+        </div>
+        <div class="account-actions">
+            <button type="submit" class="btn btn-primary">{% trans 'Save addresses' %}</button>
+        </div>
     </form>
 {% endblock %}
