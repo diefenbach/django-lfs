@@ -1,6 +1,30 @@
 HISTORY
 =======
 
+1.3.0 (2026-12-03)
+==================
+
+Added
+
+* The tracking snapshots for analytics add-ons (product, item list, cart, order) give each line the ``category``: the
+  name of the product's first category, for a variant that of its parent. lfs-gtm 1.1 sends it to GA4 as
+  ``item_category``.
+* ``get_price_filters`` also returns ``lower`` and ``upper``, the price range of the products the other filters leave,
+  so a price slider can widen a set price filter again.
+* Template tag ``{% lfs_slots_information %}``: sets ``Slot<name>`` for every slot to whether one of its portlets shows
+  something. A theme can leave out an empty side column even if the slot has portlets that render nothing.
+
+Changed
+
+* Adding a configurable product to the cart reports every wrong number at once, with its own message for an empty
+  value and for a non-number; numbers in the messages are localized. A request with ``Accept: application/json``
+  gets the errors per form field (status 422); otherwise the redirect with the message stays as before.
+
+Fixed
+
+* Checkout: ``begin_checkout`` is tracked once per checkout. Reloading the addresses step or coming back to it from a
+  later step counted another one.
+
 1.2.1 (2026-12-02)
 ==================
 
