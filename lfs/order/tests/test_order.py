@@ -13,6 +13,7 @@ from django.test import RequestFactory
 from lfs.addresses.models import Address
 from lfs.cart.models import Cart, CartItem, CartItemPropertyValue
 from lfs.catalog.models import (
+    Category,
     DeliveryTime,
     GroupsPropertiesRelation,
     Product,
@@ -303,3 +304,15 @@ class TestOrderHelpers:
             ("sku-2", 2.2, 3),
         ]
         assert order_to_tracking_snapshot(None) is None
+
+    def test_the_tracking_snapshot_has_the_category_unless_the_product_is_gone(self, new_request, cart):
+        Category.objects.create(name="Garden", slug="garden").products.set(Product.objects.all())
+        order = add_order(new_request())
+        Product.objects.get(name="Product 2").delete()
+
+        snapshot = order_to_tracking_snapshot(order)
+
+        assert sorted((i["sku"], i["category"]) for i in snapshot["line_items"]) == [
+            ("sku-1", "Garden"),
+            ("sku-2", None),
+        ]

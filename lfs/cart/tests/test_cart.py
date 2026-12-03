@@ -214,13 +214,15 @@ class TestAdding:
         assert items_of(the_cart()) == [("Spade", 1)]
 
     def test_keeps_the_added_items_for_the_tracking(self, client, product):
+        Category.objects.create(name="Garden", slug="garden").products.set([product])
+
         add(client, product, 2)
 
         tracking = client.session["added_to_cart_tracking"]
         assert tracking == {
             "currency": "EUR",
             "value": 20.0,
-            "line_items": [{"sku": "sku-spade", "name": "Spade", "price": 10.0, "quantity": 2.0}],
+            "line_items": [{"sku": "sku-spade", "name": "Spade", "category": "Garden", "price": 10.0, "quantity": 2.0}],
         }
 
 

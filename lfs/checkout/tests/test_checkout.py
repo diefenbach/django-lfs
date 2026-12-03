@@ -201,6 +201,15 @@ class TestAddresses:
         assert [i["name"] for i in response.context["begin_checkout_tracking"]["line_items"]] == ["Spade"]
         assert "begin_checkout_tracking" not in customer_client.session
 
+    def test_coming_back_to_the_addresses_does_not_track_the_begin_of_the_checkout_again(self, customer_client):
+        """Reloading the page or the back links from the later steps used to count another begin_checkout."""
+        customer_client.get(reverse("lfs_checkout_dispatcher"))
+        customer_client.get(self.url)
+
+        response = customer_client.get(self.url)
+
+        assert response.context["begin_checkout_tracking"] is None
+
     def test_an_incomplete_address_does_not_track_the_begin_of_the_checkout_again(self, customer_client):
         response = customer_client.post(self.url, address_data("invoice", lastname=""))
 
