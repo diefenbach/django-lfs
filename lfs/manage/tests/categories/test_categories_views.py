@@ -12,7 +12,7 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.urls import reverse
 from PIL import Image
 
-from lfs.catalog.models import Category, Product
+from lfs.catalog.models import Category, Product, StaticBlock
 from lfs.manufacturer.models import Manufacturer
 
 pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("media_root")]
@@ -81,6 +81,20 @@ class TestCategory:
         assert lights.image.name.endswith(".png")
         assert response["Location"] == url
         assert messages_of(response) == ["Category data has been saved."]
+
+    def test_links_the_chosen_static_blocks_for_editing(self, manager):
+        """Next to the select the manager opens the chosen block directly instead of searching it in the list."""
+        intro = StaticBlock.objects.create(name="Intro", html="<p>Intro</p>")
+        guide = StaticBlock.objects.create(name="Guide", html="<p>Guide</p>")
+        lights = category("Lights")
+        Category.objects.filter(pk=lights.pk).update(static_block_below=guide)
+
+        url = reverse("lfs_manage_category", kwargs={"id": lights.id})
+        html = manager.get(url).content.decode()
+
+        # After saving the block the manager comes back to this category.
+        assert f'href="{reverse("lfs_manage_static_block", kwargs={"id": guide.id})}?next={url}"' in html
+        assert f'href="{reverse("lfs_manage_static_block", kwargs={"id": intro.id})}"' not in html
 
     def test_deleting_the_image_removes_it(self, manager):
         lights = category("Lights")
