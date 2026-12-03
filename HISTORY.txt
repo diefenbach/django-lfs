@@ -1,6 +1,15 @@
 HISTORY
 =======
 
+1.4.0 (2026-12-03)
+==================
+
+Added
+
+* Checkout: sending the shipping and payment step stores a tracking snapshot of the cart with the chosen
+  ``shipping_method`` and ``payment_method``; check-and-pay puts it once into the context as
+  ``shipping_payment_tracking``. lfs-gtm 1.2 sends it to GA4 as ``add_shipping_info`` and ``add_payment_info``.
+
 1.3.0 (2026-12-03)
 ==================
 
