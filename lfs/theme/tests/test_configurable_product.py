@@ -127,10 +127,8 @@ def test_number_field_shows_unit_inside_and_range_below(client, gate):
     control = width.ancestor("property-control")
     [hint] = control.find_all(lambda e: "property-range-hint" in e.classes)
     assert hint.text.split() == ["0.60", "–", "1.60", "m"]
-    # product.js shows the validation error in the .property-error of the field's .property-row.
+    # product.js shows the server's error in the .property-error of the field's .property-control.
     assert control.find_all(lambda e: "property-error" in e.classes)
-    assert width.ancestor("property-row") is not None
-    assert width.attrs["data-min"] == "0.6"
 
 
 def test_without_javascript_the_product_page_says_why_the_gate_was_not_added(client, gate):

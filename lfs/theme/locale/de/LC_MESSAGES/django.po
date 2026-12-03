@@ -380,24 +380,6 @@ msgstr "Das entspricht"
 msgid "and costs"
 msgstr "und kostet"
 
-#: templates/lfs/catalog/product_base.html:35
-#, python-format
-msgid "%%(title)s must be a number."
-msgstr "%%(title)s muss eine Zahl sein."
-
-#: templates/lfs/catalog/product_base.html:36
-#, python-format
-msgid "%%(title)s must be between %%(min)s and %%(max)s%%(unit)s."
-msgstr "%%(title)s muss zwischen %%(min)s und %%(max)s%%(unit)s liegen."
-
-#: templates/lfs/catalog/product_base.html:37
-#, python-format
-msgid ""
-"The value %%(value)s for %%(title)s is not a multiple of the step %%(step)s."
-msgstr ""
-"Der Wert %%(value)s für %%(title)s liegt nicht in der Schrittweite von %%"
-"(step)s."
-
 #: templates/lfs/catalog/product_navigation.html:5
 #: templates/lfs/catalog/product_navigation.html:7
 msgid "Previous product"
