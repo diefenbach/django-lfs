@@ -10,6 +10,7 @@ from lfs.cart.models import Cart
 # Load logger
 import logging
 from lfs.catalog.models import Category
+from lfs.catalog.utils import tracking_category
 from lfs.manufacturer.models import Manufacturer
 
 logger = logging.getLogger(__name__)
@@ -31,6 +32,7 @@ def cart_items_to_tracking_snapshot(request, cart_items) -> dict | None:
             {
                 "sku": cart_item.product.get_sku(),
                 "name": cart_item.product.get_name(),
+                "category": tracking_category(cart_item.product),
                 "price": price,
                 "quantity": cart_item.amount,
             }

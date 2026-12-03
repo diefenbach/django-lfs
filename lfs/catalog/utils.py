@@ -32,6 +32,14 @@ def get_display_product(request, product):
     return product
 
 
+def tracking_category(product: "lfs.catalog.models.Product | None") -> str | None:
+    """Return the name of the product's first category for analytics snapshots; a variant has its parent's."""
+    if product is None:
+        return None
+    category = product.get_category()
+    return category.name if category else None
+
+
 def product_to_tracking_snapshot(request, product) -> dict | None:
     """
     Build a tracker-neutral single-product snapshot for analytics adapters (e.g. lfs_gtm).
@@ -47,6 +55,7 @@ def product_to_tracking_snapshot(request, product) -> dict | None:
         {
             "sku": product.get_sku(),
             "name": product.get_name(),
+            "category": tracking_category(product),
             "price": price,
             "quantity": 1,
         }
@@ -95,6 +104,7 @@ def item_list_to_tracking_snapshot(request, products, *, list_id: str, list_name
             {
                 "sku": product.get_sku(),
                 "name": product.get_name(),
+                "category": tracking_category(product),
                 "price": price,
                 "quantity": 1,
             }

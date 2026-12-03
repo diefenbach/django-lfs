@@ -1,5 +1,6 @@
 """The tracker-neutral snapshots the shop pages hand to analytics add-ons (such as lfs_gtm): the viewed product, the
-products of a category page and of a search result. A product with variants is tracked as the variant shown."""
+products of a category page and of a search result. A product with variants is tracked as the variant shown, with
+the category of its parent product."""
 
 import pytest
 from django.urls import reverse
@@ -54,3 +55,15 @@ def test_the_search_result_tracks_the_found_products(client, shirt):
 
     assert (snapshot["list_id"], snapshot["list_name"]) == ("search", "Shirt")
     assert items(snapshot) == [("SKU-RED", "Shirt", 5.0, 1)]
+
+
+def test_items_carry_the_category_of_the_product_and_variants_that_of_their_parent(client, shirt):
+    Category.objects.create(name="Clothes", slug="clothes").products.set([shirt])
+    Product.objects.create(name="Spade", slug="spade", price=12, active=True)
+
+    product_page = client.get(reverse("lfs_product", args=["shirt"])).context["product_tracking"]
+    category_page = client.get(reverse("lfs_category", args=["clothes"])).context["item_list_tracking"]
+    search = client.get(reverse("lfs_search"), {"q": "Spade"}).context["item_list_tracking"]
+
+    assert [i["category"] for i in product_page["line_items"] + category_page["line_items"]] == ["Clothes", "Clothes"]
+    assert [i["category"] for i in search["line_items"]] == [None]
