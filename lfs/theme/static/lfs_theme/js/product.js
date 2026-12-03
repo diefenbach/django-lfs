@@ -1,57 +1,10 @@
-// Product page: image gallery, variant selection, the price of configurable products, and validation of their
-// number properties.
+// Product page: image gallery, variant selection, the price of configurable products, and adding them to the cart
+// with the server's errors shown at their fields.
 // All handlers are delegated from #product-inline, because variant changes replace its content.
 
-/** Validation message templates come from data attributes of #product-inline, translated by Django. */
-const message = (name, values) => {
-    const template = document.getElementById('product-inline')?.dataset[name] ?? '';
-    return template.replace(/%\((\w+)\)s/g, (_, key) => values[key] ?? '');
-};
-
-const parseNumber = (value) => {
-    const normalized = String(value).trim().replace(/\s/g, '').replace(',', '.');
-    if (normalized === '') return null;
-    const number = Number(normalized);
-    return Number.isFinite(number) ? number : NaN;
-};
-
-const formatNumber = (value) => String(value).replace('.', ',');
-
-/** True when ``value`` is one of the steps min, min + step, ..., max (as the server checks it in add_to_cart). */
-const isValidStep = (value, min, max, step) => {
-    if (!step) return true;
-    const steps = [];
-    for (let x = min, guard = 0; x < max && guard < 100000; x += step, guard += 1) {
-        steps.push(x.toFixed(2));
-    }
-    steps.push(Number(max).toFixed(2));
-    return steps.includes(Number(value).toFixed(2));
-};
-
-/** Return the error message for a configurable number field, or null when the value is valid or empty. */
-const validationMessage = (input) => {
-    const raw = input.value.trim();
-    if (raw === '') return null;
-    const value = parseNumber(raw);
-    const min = input.dataset.min ? parseNumber(input.dataset.min) : null;
-    const max = input.dataset.max ? parseNumber(input.dataset.max) : null;
-    const step = input.dataset.step ? parseNumber(input.dataset.step) : null;
-    const title = input.dataset.title || '';
-    const unit = input.dataset.unit ? ` ${input.dataset.unit}` : '';
-
-    if (value === null || Number.isNaN(value)) return message('msgNumber', {title});
-    const hasRange = min !== null && !Number.isNaN(min) && max !== null && !Number.isNaN(max);
-    if (hasRange && (value < min || value > max)) {
-        return message('msgRange', {title, min: formatNumber(min), max: formatNumber(max), unit});
-    }
-    if (hasRange && step && !Number.isNaN(step) && !isValidStep(value, min, max, step)) {
-        return message('msgStep', {title, value: formatNumber(value), step: formatNumber(step)});
-    }
-    return null;
-};
-
+/** Show ``text`` as the error of a property field, or remove its error when ``text`` is null. */
 const showError = (input, text) => {
-    const error = input.closest('.property-row')?.querySelector('.property-error');
+    const error = input.closest('.property-control')?.querySelector('.property-error');
     input.classList.toggle('is-invalid', text !== null);
     if (error) {
         error.textContent = text ?? '';
@@ -59,11 +12,34 @@ const showError = (input, text) => {
     }
 };
 
-/** Validate a field; show new errors only when ``showNew`` (on blur), otherwise only update visible ones. */
-const validate = (input, showNew) => {
-    const text = validationMessage(input);
-    if (text === null || showNew || input.classList.contains('is-invalid')) showError(input, text);
-    return text === null;
+/**
+ * Add a configurable product to the cart. The server checks the entered values: on errors (422) they are shown at
+ * their fields and the customer stays on the page; otherwise the browser follows to the added-to-cart page.
+ */
+const addToCart = async (form, submitter) => {
+    try {
+        // Not form.action: the submit button named "action" hides that property.
+        const response = await fetch(form.getAttribute('action'), {
+            method: 'POST',
+            body: new FormData(form, submitter),
+            headers: {Accept: 'application/json'},
+        });
+        if (response.status === 422) {
+            const {errors} = await response.json();
+            form.querySelectorAll('.property-control input').forEach((input) => {
+                showError(input, errors[input.name] ?? null);
+            });
+            form.querySelector('.is-invalid')?.focus();
+            return;
+        }
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        location.href = response.url;
+    } catch (error) {
+        // Send the form the normal way, so the customer sees what the server answers.
+        console.error('Adding to the cart failed:', error);
+        form.dataset.native = '';
+        form.requestSubmit(submitter);
+    }
 };
 
 /** Point the address bar at the chosen variant, highlight the price box, and show the server's ``message``. */
@@ -173,22 +149,18 @@ document.addEventListener('DOMContentLoaded', () => {
             loadVariant(form.dataset.url, new FormData(form));
         } else if (event.target.matches('select.cp-property')) {
             updateConfigurablePrice(container, form);
-        } else if (event.target.matches('.number-field')) {
-            validate(event.target, false);
         }
     });
 
+    // A changed field loses its error; the server checks it again when the product is added.
     container.addEventListener('input', (event) => {
-        if (event.target.matches('.number-field')) validate(event.target, false);
-    });
-    container.addEventListener('focusout', (event) => {
-        if (event.target.matches('.number-field')) validate(event.target, true);
+        if (event.target.matches('.is-invalid')) showError(event.target, null);
     });
     container.addEventListener('submit', (event) => {
-        let valid = true;
-        container.querySelectorAll('.number-field[data-min], .number-field[data-max]').forEach((input) => {
-            if (!validate(input, true)) valid = false;
-        });
-        if (!valid) event.preventDefault();
+        const form = event.target;
+        const configurable = form.querySelector('.property-control');
+        if (!configurable || event.submitter?.value !== 'add-to-cart' || 'native' in form.dataset) return;
+        event.preventDefault();
+        addToCart(form, event.submitter);
     });
 });

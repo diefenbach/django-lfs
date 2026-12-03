@@ -261,12 +261,7 @@
                                                                     inputmode="decimal"
                                                                     maxlength="9"
                                                                     name="property-{{ prop.property_group_id }}-{{ prop.id }}"
-                                                                    value="{{ prop.value }}"
-                                                                    {% if prop.obj.unit_min is not None %}data-min="{{ prop.obj.unit_min|unlocalize }}"{% endif %}
-                                                                    {% if prop.obj.unit_max is not None %}data-max="{{ prop.obj.unit_max|unlocalize }}"{% endif %}
-                                                                    {% if prop.obj.unit_step is not None %}data-step="{{ prop.obj.unit_step|unlocalize }}"{% endif %}
-                                                                    data-title="{{ prop.title }}"
-                                                                    data-unit="{{ prop.unit }}"/>
+                                                                    value="{{ prop.value }}"/>
                                                         {% endif %}
                                                         {% if prop.unit %}<span class="input-group-text">{{ prop.unit }}</span>{% endif %}
                                                     </div>
