@@ -40,11 +40,18 @@
                                 {% if product_accessory.quantity != 1 %}<small>{{ product_accessory.quantity|quantity }} ×</small>{% endif %}
                                 {{ product_accessory|get_price:request|currency }}*
                             </span>
-                            <a class="btn btn-sm btn-outline-primary atc-add"
-                               href="{% url 'lfs_add_accessory_to_cart' accessory.id %}"
-                               data-quantity="{{ product_accessory.quantity|unlocalize }}">
-                                <i class="bi bi-cart-plus" aria-hidden="true"></i> {% trans 'Add' %}
-                            </a>
+                            {# htmx posts the accessory and puts the returned list of added items in place of the old one. #}
+                            <form class="atc-add"
+                                  method="post"
+                                  action="{% url 'lfs_add_accessory_to_cart' accessory.id %}"
+                                  hx-post="{% url 'lfs_add_accessory_to_cart' accessory.id %}"
+                                  hx-target="#cart-items">
+                                {% csrf_token %}
+                                <input type="hidden" name="quantity" value="{{ product_accessory.quantity|unlocalize }}">
+                                <button type="submit" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-cart-plus" aria-hidden="true"></i> {% trans 'Add' %}
+                                </button>
+                            </form>
                         </div>
                     {% endwith %}
                 {% endfor %}
