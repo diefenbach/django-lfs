@@ -271,6 +271,19 @@ class TestConfigurableNumbers:
         assert message_of(response) == error
         assert not CartItem.objects.exists()
 
+    @pytest.mark.parametrize(
+        "width, error",
+        [
+            ("0.3", "Width muss zwischen 0,6 und 1,6 m liegen."),
+            ("1.25", "Ihre Eingabe für Width (1,25) ist nicht in der gültigen Schrittweite. Diese ist: 0,1"),
+        ],
+    )
+    def test_the_numbers_in_the_error_are_written_as_in_the_shops_language(self, client, gate, width, error):
+        with translation.override("de"):
+            response = add(client, gate.product, 1, **{gate.width: width, gate.height: "1.5"})
+
+        assert message_of(response) == error
+
     def test_the_product_page_asking_for_json_gets_the_error_of_each_field(self, client, gate):
         response = add(client, gate.product, 1, headers=JSON, **{gate.width: "", gate.height: "3"})
 

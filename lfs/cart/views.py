@@ -11,6 +11,7 @@ from django.http import JsonResponse
 from django.shortcuts import render
 from django.shortcuts import get_object_or_404
 from django.template.loader import render_to_string
+from django.utils.formats import localize, number_format
 from django.utils.translation import gettext as _
 
 # lfs imports
@@ -279,8 +280,8 @@ def _number_property_value(prop: Property, raw: str) -> tuple[float | None, str 
     if (value < prop.unit_min) or (value > prop.unit_max):
         return None, _("%(name)s must be between %(min)s and %(max)s %(unit)s.") % {
             "name": prop.title,
-            "min": prop.unit_min,
-            "max": prop.unit_max,
+            "min": localize(prop.unit_min),
+            "max": localize(prop.unit_max),
             "unit": prop.unit,
         }
 
@@ -295,8 +296,8 @@ def _number_property_value(prop: Property, raw: str) -> tuple[float | None, str 
     if "%.2f" % value not in steps:
         return None, _("Your entered value for %(name)s (%(value)s) is not in valid step width, which is %(step)s.") % {
             "name": prop.title,
-            "value": "%.2f" % value,
-            "step": prop.unit_step,
+            "value": number_format(value, 2),
+            "step": localize(prop.unit_step),
         }
     return value, None
 
