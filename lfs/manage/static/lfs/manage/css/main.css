@@ -398,6 +398,21 @@
   padding-bottom: 100px;
 }
 
+.lfs-action-bar {
+  position: sticky;
+  bottom: 3.5rem;
+  z-index: 1020;
+  display: flex;
+  gap: 0.5rem;
+  width: fit-content;
+  margin: 1rem auto 0;
+  padding: 0.4rem;
+  background: white;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 999px;
+  box-shadow: 0 0.6rem 1.6rem rgba(0, 0, 0, 0.14);
+}
+
 .lfs-portlets .portlet-slot-empty {
   min-height: 50px;
   border: 1px dashed #aaa;

@@ -1,5 +1,5 @@
-"""A shop manager sorts the category tree in the management: drag & drop starts locked, is unlocked with the lock
-button, and the browser remembers the choice across page loads."""
+"""A shop manager works with categories in the management: sorts the tree (drag & drop starts locked, is unlocked
+with the lock button, and the browser remembers the choice across page loads) and edits a category's data."""
 
 from playwright.sync_api import Locator, Page, expect
 
@@ -73,3 +73,22 @@ def test_manager_unlocks_drag_and_drop_and_sorts_categories(manager_page: Page, 
     lock.click()
     manager_page.reload()
     expect_locked(manager_page, furniture_handle)
+
+
+def test_save_button_floats_at_bottom_of_screen_while_editing_category_data(manager_page: Page, shop) -> None:
+    """The data form is taller than the screen; the save button stays reachable without scrolling to its end."""
+    decking = Category.objects.create(name="Decking", slug="decking")
+    manager_page.set_viewport_size({"width": 1280, "height": 720})
+    manager_page.goto(f"/manage/category/{decking.id}/data")
+    save = manager_page.get_by_role("button", name="Save Category Data")
+
+    expect(save).to_be_in_viewport()
+    # Above the fixed footer, which would otherwise cover it.
+    footer_top = manager_page.locator("footer").bounding_box()["y"]
+    assert save.bounding_box()["y"] + save.bounding_box()["height"] <= footer_top
+
+    manager_page.get_by_label("Name").fill("Terrace decking")
+    save.click()
+    expect(manager_page.get_by_label("Name")).to_have_value("Terrace decking")
+    decking.refresh_from_db()
+    assert decking.name == "Terrace decking"
