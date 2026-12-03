@@ -16,7 +16,7 @@
             <div class="configurable-property ms-1">
                 {% if property.property_group.name %}<span class="property-group-label">[{{ property.property_group.name }}]</span> {% endif %}{{ property.title }}: {{ property.value }} {{ property.unit|safe }}
                 {% if property.obj.is_select_field and property.display_price %}
-                    ({{ property.price|currency:request}})
+                    ({{ property.price|currency }})
                 {% endif %}
             </div>
         {% endfor %}
