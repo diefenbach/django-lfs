@@ -197,7 +197,8 @@
                         {% else %}
                             <div class="standard-price"
                                     nowrap="nowrap">
-                                        <span class="standard-price-value">{{ product|get_price:request|currency }}</span>*
+                                        {# The asterisk is inside the value: the bulk prices add-on replaces it with one that has its own. #}
+                                        <span class="standard-price-value">{{ product|get_price:request|currency }}*</span>
                                 {% if product.price_unit %}/ {{ product.price_unit }}{% endif %}
                             </div>
                         {% endif %}
@@ -205,8 +206,8 @@
 
                         {% if product.get_active_base_price %}
                             <div class="base-price">
-                                <span class="money">{{ product|get_base_price_gross:request|currency }}</span>
-                                / {{ product.get_base_price_unit }}*
+                                <span class="money">{{ product|get_base_price_gross:request|currency }}*</span>
+                                / {{ product.get_base_price_unit }}
                             </div>
                         {% endif %}
                     </div>
