@@ -1,0 +1,427 @@
+@use "colors" as *;
+@use "breakpoints" as *;
+
+// My account: navigation, framed boxes like the variant list and the added-to-cart page, order list and order.
+.account {
+  margin-top: 0.5rem;
+  margin-bottom: 2rem;
+
+  h1 {
+    margin-bottom: 1rem;
+  }
+}
+
+.account-nav {
+  border: 1px solid $theme-border;
+  border-radius: 0.5rem;
+  background-color: white;
+  overflow: hidden;
+}
+
+.account-nav-title {
+  padding: 12px 16px;
+  border-bottom: 1px solid $theme-border;
+  background-color: $theme-surface;
+  font-weight: 600;
+
+  .bi {
+    color: $theme-primary;
+    margin-right: 6px;
+  }
+}
+
+.account-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-top: 1px solid $theme-border;
+  border-left: 3px solid transparent;
+  color: $theme-dark;
+  text-decoration: none;
+
+  &:nth-child(2) {
+    border-top: 0;
+  }
+
+  .bi {
+    color: $theme-muted;
+  }
+
+  &:hover {
+    background-color: $theme-surface;
+    color: $theme-primary;
+  }
+
+  &.active {
+    border-left-color: $theme-primary;
+    background-color: $theme-surface;
+    color: $theme-primary;
+    font-weight: 600;
+
+    .bi {
+      color: $theme-primary;
+    }
+  }
+}
+
+// On phones and tablets the navigation is one row that scrolls sideways.
+@include down(lg) {
+  .account-nav {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .account-nav-title {
+    display: none;
+  }
+
+  .account-nav-link {
+    flex: 0 0 auto;
+    border-top: 0;
+    border-left: 0;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+
+    &.active {
+      border-bottom-color: $theme-primary;
+    }
+  }
+}
+
+.account-box {
+  margin-bottom: 1rem;
+  border: 1px solid $theme-border;
+  border-radius: 0.5rem;
+  background-color: white;
+  overflow: hidden;
+}
+
+.account-box-title {
+  margin: 0;
+  padding: 10px 16px;
+  border-bottom: 1px solid $theme-border;
+  background-color: $theme-surface;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.account-box-body {
+  padding: 16px;
+}
+
+.account-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+
+  h1,
+  h2 {
+    margin: 0;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+}
+
+.account-intro,
+.account-hint,
+.account-empty {
+  color: $theme-muted;
+}
+
+.account-back {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.account-actions {
+  margin-top: 0.5rem;
+}
+
+.account-form {
+  max-width: 520px;
+}
+
+// Overview: one tile per area.
+.account-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 1.5rem 0 2rem;
+}
+
+.account-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid $theme-border;
+  border-radius: 0.5rem;
+  background-color: white;
+  color: $theme-dark;
+  font-weight: 600;
+  text-decoration: none;
+
+  .bi {
+    font-size: 1.5rem;
+    color: $theme-primary;
+  }
+
+  &:hover {
+    background-color: $theme-surface;
+    color: $theme-primary;
+  }
+}
+
+// Orders: one row per order that opens it.
+.order-filter {
+  display: flex;
+  gap: 8px;
+
+  .form-select {
+    width: auto;
+  }
+}
+
+.order-row {
+  display: grid;
+  grid-template-columns: 6rem 1fr auto 7rem 1rem;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-top: 1px solid $theme-border;
+  color: $theme-dark;
+  text-decoration: none;
+
+  &:first-child {
+    border-top: 0;
+  }
+
+  &:hover {
+    background-color: $theme-surface;
+    color: $theme-dark;
+  }
+
+  .bi {
+    color: $theme-muted;
+  }
+}
+
+.order-number {
+  font-weight: 600;
+  color: $theme-primary;
+}
+
+.order-date {
+  color: $theme-muted;
+}
+
+.order-price {
+  text-align: right;
+  white-space: nowrap;
+}
+
+@include down(sm) {
+  .order-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .order-date {
+    grid-row: 2;
+  }
+
+  .order-price {
+    grid-row: 2;
+    grid-column: 2;
+  }
+
+  .order-row > .bi {
+    display: none;
+  }
+}
+
+// The state of an order as a badge: green when paid or on its way, red when it failed.
+.order-state {
+  justify-self: start;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background-color: $theme-surface;
+  border: 1px solid $theme-border;
+  color: $theme-dark;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.order-state-1,
+.order-state-2,
+.order-state-3,
+.order-state-7 {
+  border-color: rgba($theme-success, 0.3);
+  background-color: rgba($theme-success, 0.08);
+  color: $theme-success;
+}
+
+.order-state-4,
+.order-state-5,
+.order-state-6 {
+  border-color: rgba($theme-danger, 0.3);
+  background-color: rgba($theme-danger, 0.08);
+  color: $theme-danger;
+}
+
+// Order: facts, addresses, items and totals.
+.order-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 24px;
+  margin: 0;
+  padding: 16px;
+
+  dt {
+    font-weight: 400;
+    color: $theme-muted;
+  }
+
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+.order-addresses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0 1rem;
+}
+
+.order-bank {
+  margin-top: 6px;
+  color: $theme-muted;
+  font-size: 0.9rem;
+}
+
+.order-items-title {
+  margin: 1rem 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-top: 1px solid $theme-border;
+
+  &:first-child {
+    border-top: 0;
+  }
+}
+
+.order-item-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 60px;
+  height: 60px;
+  border: 1px solid $theme-border;
+  border-radius: 0.35rem;
+  color: $theme-border;
+  font-size: 1.5rem;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.order-item-name {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+
+  a {
+    color: $theme-dark;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      color: $theme-primary;
+      text-decoration: underline;
+    }
+  }
+
+  small {
+    color: $theme-muted;
+  }
+}
+
+.order-item-amount {
+  color: $theme-muted;
+  white-space: nowrap;
+}
+
+.order-item-total {
+  min-width: 6rem;
+  text-align: right;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@include down(sm) {
+  .order-item {
+    flex-wrap: wrap;
+  }
+
+  .order-item-name {
+    flex-basis: calc(100% - 72px);
+  }
+
+  .order-item-amount {
+    margin-left: 72px;
+  }
+
+  .order-item-total {
+    margin-left: auto;
+    min-width: 0;
+  }
+}
+
+.order-totals {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 24px;
+  margin: 0;
+  padding: 12px 16px;
+  border-top: 1px solid $theme-border;
+  background-color: $theme-surface;
+
+  dt {
+    font-weight: 400;
+    text-align: right;
+  }
+
+  dd {
+    margin: 0;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .order-total {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .order-tax {
+    color: $theme-muted;
+    font-size: 0.875rem;
+  }
+}

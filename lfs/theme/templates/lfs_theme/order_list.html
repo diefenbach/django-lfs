@@ -1,0 +1,13 @@
+{% load i18n lfs_tags %}
+{# The orders of the customer, one row each that opens the order; `orders` must not be empty. #}
+<div class="account-box order-list">
+    {% for order in orders %}
+        <a class="order-row" href="{% url 'lfs_my_order' order.id %}">
+            <span class="order-number">{{ order.number|default_if_none:"-" }}</span>
+            <span class="order-date">{{ order.created|date:_("DATE_FORMAT") }}</span>
+            <span class="order-state order-state-{{ order.state }}">{{ order.get_state_display }}</span>
+            <span class="order-price">{{ order.price|currency:request }}</span>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </a>
+    {% endfor %}
+</div>
