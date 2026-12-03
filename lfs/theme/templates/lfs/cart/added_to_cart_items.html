@@ -40,3 +40,5 @@
         <strong>{{ total|currency }}*</strong>
     </div>
 </div>
+{# After an accessory was added with htmx, the cart badge of the header shows the new amount too. #}
+{% if request.headers.hx_request %}{% include "lfs_theme/cart_badge.html" with oob=True %}{% endif %}

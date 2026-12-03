@@ -92,7 +92,7 @@
                 {% endif %}
                 <a href="{% url 'lfs_cart' %}" class="cart-link" aria-label="{% trans 'Cart' %}">
                     <i class="bi bi-cart" aria-hidden="true"></i>
-                    <span class="badge rounded-pill bg-danger cart-items-count" {% if not CART.get_amount_of_items %}hidden{% endif %}>{{ CART.get_amount_of_items|floatformat:0 }}</span>
+                    {% include "lfs_theme/cart_badge.html" %}
                 </a>
             </div>
         </div>
