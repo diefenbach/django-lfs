@@ -13,7 +13,6 @@
 {% endblock %}
 
 {% block content %}
-    <a class="account-back" href="{% url 'lfs_my_orders' %}"><i class="bi bi-arrow-left" aria-hidden="true"></i> {% trans "Back to your orders" %}</a>
     <div class="account-section-head">
         <h1>{% trans 'Order number:' %} {{ current_order.number }}</h1>
         <span class="order-state order-state-{{ current_order.state }}">{{ current_order.get_state_display }}</span>
