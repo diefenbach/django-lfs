@@ -83,9 +83,8 @@ def addresses(request, template_name="lfs/checkout/new_addresses.html"):
         iam = AddressManagement(customer, invoice_address, "invoice", initial=initial_address)
         sam = AddressManagement(customer, shipping_address, "shipping", initial=initial_address)
 
+        # The checkout dispatcher stores the snapshot once per checkout; reloads and back links find none.
         begin_checkout_tracking = request.session.pop("begin_checkout_tracking", None)
-        if begin_checkout_tracking is None:
-            begin_checkout_tracking = lfs.cart.utils.cart_items_to_tracking_snapshot(request, list(cart.get_items()))
 
     return render(
         request,
