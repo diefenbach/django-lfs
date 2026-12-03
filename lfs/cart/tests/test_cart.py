@@ -27,6 +27,7 @@ from lfs.customer.models import Customer
 from lfs.catalog.settings import (
     CONFIGURABLE_PRODUCT,
     DELIVERY_TIME_UNIT_DAYS,
+    PROPERTY_NUMBER_FIELD,
     PROPERTY_SELECT_FIELD,
     PROPERTY_TEXT_FIELD,
 )
@@ -72,12 +73,12 @@ def shirt():
     )
 
 
-def add(client, product: Product, quantity=None, **extra):
+def add(client, product: Product, quantity=None, headers=None, **extra):
     """Add the product to the cart as the product page does."""
     data = {"action": "add-to-cart", "product_id": product.pk, **extra}
     if quantity is not None:
         data["quantity"] = quantity
-    return client.post(reverse("lfs_add_to_cart"), data)
+    return client.post(reverse("lfs_add_to_cart"), data, headers=headers)
 
 
 def items_of(cart: Cart) -> list[tuple[str, float]]:
@@ -221,6 +222,72 @@ class TestAdding:
             "value": 20.0,
             "line_items": [{"sku": "sku-spade", "name": "Spade", "price": 10.0, "quantity": 2.0}],
         }
+
+
+JSON = {"Accept": "application/json"}
+
+
+class TestConfigurableNumbers:
+    """The server alone checks the numbers a customer enters for a configurable product."""
+
+    @pytest.fixture
+    def gate(self, tax):
+        """A gate whose width (0.6 to 1.6 m in steps of 0.1) and height (1 to 2 m) the customer enters."""
+        group = PropertyGroup.objects.create(name="Gates")
+        fields = {}
+        for name, low, high in (("Width", 0.6, 1.6), ("Height", 1, 2)):
+            prop = Property.objects.create(
+                name=name, title=name, type=PROPERTY_NUMBER_FIELD, unit="m", unit_min=low, unit_max=high, unit_step=0.1
+            )
+            GroupsPropertiesRelation.objects.create(group=group, property=prop)
+            fields[name] = f"property-{group.pk}-{prop.pk}"
+        gate = Product.objects.create(
+            name="Gate", slug="gate", price=100, tax=tax, active=True, sub_type=CONFIGURABLE_PRODUCT
+        )
+        group.products.set([gate])
+        return SimpleNamespace(product=gate, width=fields["Width"], height=fields["Height"])
+
+    def test_valid_numbers_add_the_gate(self, client, gate):
+        response = add(client, gate.product, 1, **{gate.width: "1.2", gate.height: "1.5"})
+
+        assert response["Location"] == reverse("lfs_added_to_cart")
+        assert items_of(the_cart()) == [("Gate", 1)]
+
+    @pytest.mark.parametrize(
+        "width, error",
+        [
+            ("", "Width must be given."),
+            ("  ", "Width must be given."),
+            ("wide", "Width must be a number."),
+            ("0.3", "Width must be between 0.6 and 1.6 m."),
+            ("1.65", "Width must be between 0.6 and 1.6 m."),
+            ("1.25", "Your entered value for Width (1.25) is not in valid step width, which is 0.1."),
+        ],
+    )
+    def test_a_wrong_number_sends_the_customer_back_with_the_error(self, client, gate, width, error):
+        response = add(client, gate.product, 1, **{gate.width: width, gate.height: "1.5"})
+
+        assert response["Location"] == gate.product.get_absolute_url()
+        assert message_of(response) == error
+        assert not CartItem.objects.exists()
+
+    def test_the_product_page_asking_for_json_gets_the_error_of_each_field(self, client, gate):
+        response = add(client, gate.product, 1, headers=JSON, **{gate.width: "", gate.height: "3"})
+
+        assert response.status_code == 422
+        assert response.json() == {
+            "errors": {
+                gate.width: "Width must be given.",
+                gate.height: "Height must be between 1.0 and 2.0 m.",
+            }
+        }
+        assert not CartItem.objects.exists()
+
+    def test_the_product_page_asking_for_json_is_sent_on_when_the_numbers_are_valid(self, client, gate):
+        response = add(client, gate.product, 1, headers=JSON, **{gate.width: "1.2", gate.height: "1.5"})
+
+        assert response["Location"] == reverse("lfs_added_to_cart")
+        assert items_of(the_cart()) == [("Gate", 1)]
 
 
 class TestAddedToCart:

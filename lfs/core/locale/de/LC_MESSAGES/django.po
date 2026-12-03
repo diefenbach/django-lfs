@@ -145,10 +145,20 @@ msgstr "Eigenschaften"
 msgid "Property group"
 msgstr "Eigenschaftsgruppe"
 
-#: cart/views.py:324
+#: cart/views.py:273
+#, python-format
+msgid "%(name)s must be given."
+msgstr "%(name)s muss angegeben werden."
+
+#: cart/views.py:277
+#, python-format
+msgid "%(name)s must be a number."
+msgstr "%(name)s muss eine Zahl sein."
+
+#: cart/views.py:280
 #, python-format
 msgid "%(name)s must be between %(min)s and %(max)s %(unit)s."
-msgstr "%(name)s muß zwischen %(min)s und %(max)s %(unit)s liegen."
+msgstr "%(name)s muss zwischen %(min)s und %(max)s %(unit)s liegen."
 
 #: cart/views.py:343
 #, python-format
