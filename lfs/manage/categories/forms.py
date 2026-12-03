@@ -1,9 +1,36 @@
+from urllib.parse import urlencode
+
 from django import forms
+from django.urls import reverse
+from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 
 from lfs.catalog.models import Category, StaticBlock
 from lfs.catalog.settings import CATEGORY_TEMPLATES
 from lfs.core.widgets.image import LFSImageInput
+
+
+class SelectWithEditLink(forms.Select):
+    """A select with a pencil button beside it that opens the chosen object for editing."""
+
+    def __init__(self, edit_url: str = "", *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.edit_url = edit_url
+
+    def render(self, name, value, attrs=None, renderer=None) -> str:
+        """Return the select, and with an ``edit_url`` the select and the button in one input group."""
+        select = super().render(name, value, attrs, renderer)
+        if not self.edit_url:
+            return select
+        label = _("Edit static block")
+        return format_html(
+            '<div class="input-group">{}<a class="btn btn-outline-secondary d-flex align-items-center" href="{}" title="{}" aria-label="{}">'
+            '<i class="bi bi-pencil" aria-hidden="true"></i></a></div>',
+            select,
+            self.edit_url,
+            label,
+            label,
+        )
 
 
 class CategoryAddForm(forms.ModelForm):
@@ -24,8 +51,17 @@ class CategoryForm(forms.ModelForm):
         # Set up static_block choices
         static_block_choices = [("", _("No static block"))]
         static_block_choices.extend([(sb.id, sb.name) for sb in StaticBlock.objects.all().order_by("name")])
-        self.fields["static_block_above"].choices = static_block_choices
-        self.fields["static_block_below"].choices = static_block_choices
+        for name in ("static_block_above", "static_block_below"):
+            # Beside the chosen block a button to edit it, so the manager need not search it in the list; after saving
+            # the block they come back to this category.
+            block_id = getattr(self.instance, f"{name}_id", None)
+            edit_url = ""
+            if block_id:
+                back = reverse("lfs_manage_category", kwargs={"id": self.instance.pk})
+                edit_url = reverse("lfs_manage_static_block", kwargs={"id": block_id})
+                edit_url += "?" + urlencode({"next": back}, safe="/")
+            self.fields[name].widget = SelectWithEditLink(edit_url=edit_url)
+            self.fields[name].choices = static_block_choices
 
     class Meta:
         model = Category

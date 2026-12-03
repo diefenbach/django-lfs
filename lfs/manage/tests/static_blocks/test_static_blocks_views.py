@@ -75,6 +75,22 @@ class TestBlock:
         assert response["Location"] == url
         assert messages_of(response) == ["Static block has been saved."]
 
+    def test_saving_returns_to_the_page_the_manager_came_from(self, manager, block):
+        """From the pencil beside a category's static block select the manager returns to that category."""
+        url = reverse("lfs_manage_static_block", kwargs={"id": block.id})
+
+        response = manager.post(url + "?next=/manage/category/7/data", {"name": "Footer", "html": "<p>Hi</p>"})
+
+        assert response["Location"] == "/manage/category/7/data"
+        assert messages_of(response) == ["Static block has been saved."]
+
+    def test_saving_ignores_a_return_address_on_another_site(self, manager, block):
+        url = reverse("lfs_manage_static_block", kwargs={"id": block.id})
+
+        response = manager.post(url + "?next=https://evil.example/", {"name": "Footer", "html": "<p>Hi</p>"})
+
+        assert response["Location"] == url
+
     def test_preview_shows_the_html(self, manager, block):
         response = manager.get(reverse("lfs_preview_static_block", kwargs={"id": block.id}))
 

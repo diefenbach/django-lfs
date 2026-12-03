@@ -1409,6 +1409,10 @@ msgstr "Filter angewendet: %(filter_name)s"
 msgid "No static block"
 msgstr "Kein statischer Block"
 
+#: manage/categories/forms.py:35
+msgid "Edit static block"
+msgstr "Statischen Block bearbeiten"
+
 #: manage/categories/views.py:198
 msgid "Category data has been saved."
 msgstr "Kategoriedaten wurden gespeichert."
