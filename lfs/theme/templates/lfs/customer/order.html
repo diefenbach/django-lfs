@@ -13,9 +13,99 @@
 {% endblock %}
 
 {% block content %}
-    <h1>{% trans 'Order number:' %} {{ current_order.number }}</h1>
-    <p class="site-actions">
-        <a href="{% url 'lfs_my_orders' %}">{% trans "Back to overview" %}</a>
-    </p>
-    {% include "lfs/order/lfs_order_tmpl.html" %}
+    <div class="account-section-head">
+        <h1>{% trans 'Order number:' %} {{ current_order.number }}</h1>
+        <span class="order-state order-state-{{ current_order.state }}">{{ current_order.get_state_display }}</span>
+    </div>
+
+    <div class="account-box">
+        <dl class="order-facts">
+            <dt>{% trans 'Date' %}</dt>
+            <dd>{{ current_order.created|date:_("DATETIME_FORMAT") }}</dd>
+            <dt>{% trans 'Customer name' %}</dt>
+            <dd>{{ current_order.customer_firstname }} {{ current_order.customer_lastname }}</dd>
+            <dt>{% trans 'E-mail' %}</dt>
+            <dd>{{ current_order.customer_email }}</dd>
+            {% if current_order.shipping_phone %}
+                <dt>{% trans 'Phone' %}</dt>
+                <dd>{{ current_order.shipping_phone }}</dd>
+            {% endif %}
+        </dl>
+    </div>
+
+    <div class="order-addresses">
+        <div class="account-box">
+            <h2 class="account-box-title">{% trans 'Invoice address' %}</h2>
+            <div class="account-box-body">{% render_address current_order.invoice_address "invoice" %}</div>
+        </div>
+        <div class="account-box">
+            <h2 class="account-box-title">{% trans 'Shipping address' %}</h2>
+            <div class="account-box-body">{% render_address current_order.shipping_address "shipping" %}</div>
+        </div>
+        {% if current_order.shipping_method %}
+            <div class="account-box">
+                <h2 class="account-box-title">{% trans 'Shipping method' %}</h2>
+                <div class="account-box-body">{{ current_order.shipping_method }}</div>
+            </div>
+        {% endif %}
+        {% if current_order.payment_method %}
+            <div class="account-box">
+                <h2 class="account-box-title">{% trans 'Payment method' %}</h2>
+                <div class="account-box-body">
+                    {{ current_order.payment_method.name }}
+                    {% if current_order.payment_method.id == 1 %}
+                        <div class="order-bank">
+                            <div>{{ current_order.account_number }}</div>
+                            <div>{{ current_order.bank_identification_code }}</div>
+                            <div>{{ current_order.bank_name }}</div>
+                            <div>{{ current_order.depositor }}</div>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+    <h2 class="order-items-title">{% trans 'Order Items' %}</h2>
+    <div class="account-box order-items">
+        {% for item in current_order.items.all %}
+            <div class="order-item">
+                <span class="order-item-image">
+                    {% if item.product.get_image.image %}
+                        <img src="{{ item.product.get_image.image.url_60x60 }}" alt="{{ item.product_name }}">
+                    {% else %}
+                        <i class="bi bi-image" aria-hidden="true"></i>
+                    {% endif %}
+                </span>
+                <span class="order-item-name">
+                    {% if item.product %}<a href="{{ item.product.get_absolute_url }}">{{ item.product_name }}</a>{% else %}{{ item.product_name }}{% endif %}
+                    {% if item.product_sku %}<small>{% trans 'SKU' %}: {{ item.product_sku }}</small>{% endif %}
+                    {% include "lfs/catalog/products/_product_properties.html" with product=item.product configurable_properties=item.get_properties %}
+                </span>
+                <span class="order-item-amount">{{ item.product_amount|quantity }} × {{ item.product_price_gross|currency:request }}</span>
+                <span class="order-item-total">{{ item.price_gross|currency:request }}</span>
+            </div>
+        {% endfor %}
+        <dl class="order-totals">
+            {% if current_order.shipping_method %}
+                <dt>{% trans 'Shipping' %} ({{ current_order.shipping_method }})</dt>
+                <dd>{{ current_order.shipping_price|currency:request }}</dd>
+            {% endif %}
+            {% if current_order.payment_method %}
+                <dt>{% trans 'Payment' %} ({{ current_order.payment_method }})</dt>
+                <dd>{{ current_order.payment_price|currency:request }}</dd>
+            {% endif %}
+            <dt class="order-total">{% trans 'Total' %}</dt>
+            <dd class="order-total">{{ current_order.price|currency:request }}</dd>
+            <dt class="order-tax">{% trans 'Inclusive VAT' %}</dt>
+            <dd class="order-tax">{{ current_order.tax|currency:request }}</dd>
+        </dl>
+    </div>
+
+    {% if current_order.message %}
+        <div class="account-box">
+            <h2 class="account-box-title">{% trans 'Message from the customer' %}</h2>
+            <div class="account-box-body">{{ current_order.message|linebreaksbr }}</div>
+        </div>
+    {% endif %}
 {% endblock %}

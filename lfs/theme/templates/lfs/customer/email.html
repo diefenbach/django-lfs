@@ -7,23 +7,12 @@
 
 {% block content %}
     <h1>{% trans 'Change your e-mail address' %}</h1>
-    <form action="{% url 'lfs_my_email' %}"
-          method="post">
+    <form class="account-box account-form" action="{% url 'lfs_my_email' %}" method="post">
         {% csrf_token %}
-
-        <div class="form-wrapper">
-            <div class="form">
-                {% lfs_form email_form %}
-            </div>
+        <div class="account-box-body">
+            {% lfs_form email_form %}
+            <input type="hidden" name="action" value="email">
+            <button class="btn btn-primary" type="submit">{% trans 'Save e-mail address' %}</button>
         </div>
-
-        <input type="hidden"
-               name="action"
-               value="email" />
-
-        <input class="lfs-default"
-               type="submit"
-               value="{% trans 'Save e-mail address' %}" />
-
     </form>
 {% endblock %}
