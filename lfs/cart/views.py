@@ -7,9 +7,11 @@ from django.urls import reverse
 from django.http import Http404
 from django.http import HttpResponse
 from django.http import HttpResponseRedirect
+from django.http import JsonResponse
 from django.shortcuts import render
 from django.shortcuts import get_object_or_404
 from django.template.loader import render_to_string
+from django.utils.formats import localize, number_format
 from django.utils.translation import gettext as _
 
 # lfs imports
@@ -266,6 +268,40 @@ def add_accessory_to_cart(request, product_id):
     return HttpResponse(added_to_cart_items(request))
 
 
+def _number_property_value(prop: Property, raw: str) -> tuple[float | None, str | None]:
+    """Return the number a customer entered for ``prop`` and None, or None and the error to show."""
+    if not raw.strip():
+        return None, _("%(name)s must be given.") % {"name": prop.title}
+    try:
+        value = lfs.core.utils.atof(raw)
+    except ValueError:
+        return None, _("%(name)s must be a number.") % {"name": prop.title}
+
+    if (value < prop.unit_min) or (value > prop.unit_max):
+        return None, _("%(name)s must be between %(min)s and %(max)s %(unit)s.") % {
+            "name": prop.title,
+            "min": localize(prop.unit_min),
+            "max": localize(prop.unit_max),
+            "unit": prop.unit,
+        }
+
+    # calculate valid steps
+    steps = []
+    x = prop.unit_min
+    while x < prop.unit_max:
+        steps.append("%.2f" % x)
+        x += prop.unit_step
+    steps.append("%.2f" % prop.unit_max)
+
+    if "%.2f" % value not in steps:
+        return None, _("Your entered value for %(name)s (%(value)s) is not in valid step width, which is %(step)s.") % {
+            "name": prop.title,
+            "value": number_format(value, 2),
+            "step": localize(prop.unit_step),
+        }
+    return value, None
+
+
 def add_to_cart(request, product_id=None):
     """
     Adds the passed product with passed product_id to the cart after
@@ -290,6 +326,7 @@ def add_to_cart(request, product_id=None):
 
     # Validate properties (They are added below)
     properties_dict = {}
+    errors: dict[str, str] = {}
     if product.is_configurable_product():
         for key, value in request.POST.items():
             if key.startswith("property-"):
@@ -310,10 +347,10 @@ def add_to_cart(request, product_id=None):
                         continue
 
                 if prop.is_number_field:
-                    try:
-                        value = lfs.core.utils.atof(value)
-                    except ValueError:
-                        value = 0.0
+                    value, error = _number_property_value(prop, value)
+                    if error:
+                        errors[key] = error
+                        continue
 
                 key = "{0}_{1}".format(property_group_id, property_id)
                 properties_dict[key] = {
@@ -322,31 +359,10 @@ def add_to_cart(request, product_id=None):
                     "property_id": property_id,
                 }
 
-                # validate property's value
-                if prop.is_number_field:
-                    if (value < prop.unit_min) or (value > prop.unit_max):
-                        msg = _("%(name)s must be between %(min)s and %(max)s %(unit)s.") % {
-                            "name": prop.title,
-                            "min": prop.unit_min,
-                            "max": prop.unit_max,
-                            "unit": prop.unit,
-                        }
-                        return lfs.core.utils.set_message_cookie(product.get_absolute_url(), msg)
-
-                    # calculate valid steps
-                    steps = []
-                    x = prop.unit_min
-                    while x < prop.unit_max:
-                        steps.append("%.2f" % x)
-                        x += prop.unit_step
-                    steps.append("%.2f" % prop.unit_max)
-
-                    value = "%.2f" % value
-                    if value not in steps:
-                        msg = _(
-                            "Your entered value for %(name)s (%(value)s) is not in valid step width, which is %(step)s."
-                        ) % {"name": prop.title, "value": value, "step": prop.unit_step}
-                        return lfs.core.utils.set_message_cookie(product.get_absolute_url(), msg)
+    if errors:
+        if "application/json" in request.headers.get("Accept", ""):
+            return JsonResponse({"errors": errors}, status=422)
+        return lfs.core.utils.set_message_cookie(product.get_absolute_url(), " ".join(errors.values()))
 
     if product.get_active_packing_unit():
         quantity = product.get_amount_by_packages(quantity)
