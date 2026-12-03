@@ -228,6 +228,23 @@ class TestPaymentAndShipping:
     def test_goes_on_to_check_and_pay(self, customer_client):
         assert customer_client.post(self.url)["Location"] == reverse("lfs_checkout_check_and_pay")
 
+    def test_check_and_pay_tracks_the_chosen_shipping_and_payment_once(self, customer_client):
+        """Feeds add_shipping_info / add_payment_info; reloading check-and-pay must not count them again."""
+        customer_client.post(self.url)
+
+        first = customer_client.get(reverse("lfs_checkout_check_and_pay")).context["shipping_payment_tracking"]
+        second = customer_client.get(reverse("lfs_checkout_check_and_pay")).context["shipping_payment_tracking"]
+
+        assert (first["shipping_method"], first["payment_method"]) == ("Standard", "By invoice")
+        assert [(i["name"], i["quantity"]) for i in first["line_items"]] == [("Spade", 1)]
+        assert first["currency"] == "EUR"
+        assert second is None
+
+    def test_check_and_pay_tracks_nothing_without_the_payment_and_shipping_step(self, customer_client):
+        response = customer_client.get(reverse("lfs_checkout_check_and_pay"))
+
+        assert response.context["shipping_payment_tracking"] is None
+
 
 class TestCheckAndPay:
     url = reverse("lfs_checkout_check_and_pay")
