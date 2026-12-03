@@ -5,6 +5,9 @@ from django.shortcuts import render
 from django.urls import reverse
 
 import lfs
+import lfs.cart.utils
+import lfs.payment.utils
+import lfs.shipping.utils
 from lfs.addresses.utils import AddressManagement
 from lfs.checkout.settings import CHECKOUT_TYPE_AUTH, ONE_PAGE_CHECKOUT_FORM
 from lfs.checkout.views import cart_inline, payment_inline, shipping_inline, terms_confirmed, voucher_inline
@@ -98,9 +101,26 @@ def addresses(request, template_name="lfs/checkout/new_addresses.html"):
     )
 
 
+def store_shipping_payment_tracking(request) -> None:
+    """Store a cart snapshot with the chosen shipping and payment method for add_shipping_info/add_payment_info.
+
+    The check-and-pay step shows it once; without items in the cart nothing is stored.
+    """
+    cart = lfs.cart.utils.get_cart(request)
+    snapshot = lfs.cart.utils.cart_items_to_tracking_snapshot(request, list(cart.get_items()) if cart else [])
+    if snapshot is None:
+        return
+    shipping_method = lfs.shipping.utils.get_selected_shipping_method(request)
+    payment_method = lfs.payment.utils.get_selected_payment_method(request)
+    snapshot["shipping_method"] = shipping_method.name if shipping_method else None
+    snapshot["payment_method"] = payment_method.name if payment_method else None
+    request.session["shipping_payment_tracking"] = snapshot
+
+
 def payment_and_delivery(request, template_name="lfs/checkout/new_payment_and_shipping.html"):
     """ """
     if request.method == "POST":
+        store_shipping_payment_tracking(request)
         return HttpResponseRedirect(reverse("lfs_checkout_check_and_pay"))
     else:
         return render(
@@ -141,6 +161,7 @@ def check_and_pay(request, template_name="lfs/checkout/new_check_and_pay.html"):
             "cart_inline": cart_inline(request),
             "voucher_inline": voucher_inline(request),
             "checkout_form": checkout_form,
+            "shipping_payment_tracking": request.session.pop("shipping_payment_tracking", None),
         },
     )
 
