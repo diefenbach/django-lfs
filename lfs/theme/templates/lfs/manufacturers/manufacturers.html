@@ -5,7 +5,9 @@
 
 {% block head %}
     {# The list has no admin fields for meta data, so title and description are fixed here. #}
-    <meta name="description" content="{% blocktrans with shop=SHOP.name %}All manufacturers and brands at {{ shop }}, with the number of products of each.{% endblocktrans %}">
+    {% blocktrans with shop=SHOP.name asvar description %}All manufacturers and brands at {{ shop }}, with the number of products of each.{% endblocktrans %}
+    <meta name="description" content="{{ description }}">
+    <meta property="og:description" content="{{ description }}">
     <meta property="og:title" content="{% trans "Manufacturers" %}">
     <meta property="og:type" content="website">
     {% include "lfs_theme/og_share_card.html" %}

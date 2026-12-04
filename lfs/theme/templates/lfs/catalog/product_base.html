@@ -23,6 +23,7 @@
     {% endif %}
     {% if product.get_meta_description %}
         <meta name="description" content="{{ product.get_meta_description }}" />
+        <meta property="og:description" content="{{ product.get_meta_description }}">
     {% endif %}
 {% endblock %}
 

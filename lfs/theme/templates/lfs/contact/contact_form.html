@@ -10,7 +10,9 @@
 
 {% block head %}
     {# The contact form has no admin fields for meta data, so the description is fixed here. #}
-    <meta name="description" content="{% trans "Questions? Write to us via the contact form, we will answer as soon as possible." %}">
+    {% trans "Questions? Write to us via the contact form, we will answer as soon as possible." as description %}
+    <meta name="description" content="{{ description }}">
+    <meta property="og:description" content="{{ description }}">
     <meta property="og:title" content="{% trans 'Contact form' %}">
     <meta property="og:type" content="website">
     {% include "lfs_theme/og_share_card.html" %}

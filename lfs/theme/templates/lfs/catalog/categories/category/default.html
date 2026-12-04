@@ -1,11 +1,5 @@
 {% load i18n %}
 
-<h1 class="first-heading mt-4">
-    {{ category.name }}
-</h1>
-<div class="description">
-    {{ category.description|safe }}
-</div>
 <div id="categories" class="row cpd">
     {% for category_list in categories %}
         {% for category in category_list %}

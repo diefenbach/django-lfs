@@ -253,3 +253,24 @@ def variant_list(variants: list[Product]) -> VariantList:
         "rows": [{"variant": variant, "values": values} for variant, values in zip(variants, columns)],
         "shared": shared,
     }
+
+
+@register.simple_tag
+def active_filter_count(price_filters: dict | list | None, product_filters: dict | None,
+                        manufacturer_filters: dict | list | None) -> int:
+    """Return how many filters of the filter portlet are set: the price range, each checked option, each number
+    range and each manufacturer count one.
+
+    Takes the filters as LFS' filter portlet passes them to its template (``lfs.catalog.utils.get_*_filters``), which
+    give ``[]`` or ``None`` when a filter is switched off or has nothing to offer.
+    """
+    count = 1 if price_filters and price_filters["show_reset"] else 0
+    if product_filters:
+        for group in product_filters["select_fields"]:
+            for prop in group["properties"]:
+                count += sum(1 for option in prop["items"] if option.get("checked"))
+        for group in product_filters["number_fields"]:
+            count += sum(1 for prop in group["items"] if prop["show_reset"])
+    if manufacturer_filters:
+        count += sum(1 for item in manufacturer_filters["items"] if item["selected"])
+    return count

@@ -35,6 +35,7 @@
     {% endif %}
     {% if SHOP.get_meta_description %}
         <meta name="description" content="{{ SHOP.get_meta_description }}" />
+        <meta property="og:description" content="{{ SHOP.get_meta_description }}">
     {% endif %}
 {% endblock %}
 
@@ -62,6 +63,7 @@
                                         {% with size=product.get_image.image|thumbnail_size:"200x200" %}
                                         <img alt="{{ product.get_name }}"
                                              src="{{ product.get_image.image.url_200x200 }}"
+                                             loading="lazy"
                                              {% if size %}width="{{ size.0 }}" height="{{ size.1 }}"{% endif %}/>
                                         {% endwith %}
                                     {% endif %}

@@ -51,11 +51,11 @@
                                 </a>
                             </div>
                             <div class="product-info col-12">
-                                <h2 class="product-title">
+                                <h3 class="product-title">
                                     <a href="{{ product.get_absolute_url }}">
                                         {{ product.get_name }}
                                     </a>
-                                </h2>
+                                </h3>
                                 <div class="product-description">{{ product.short_description|safe }}</div>
                                 <div class="product-price">
                                     {% if product.get_for_sale %}

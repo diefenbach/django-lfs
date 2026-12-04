@@ -1,14 +1,8 @@
 {% load i18n lfs_tags lfs_seo_tags lfs_theme_tags lfs_portlets_tags %}
 {% lfs_slots_information %}
 
-{% block products-header %}
-    <h1 class="first-heading mt-4">
-        {{ category.name }}
-    </h1>
-    <div class="description">
-        {{ category.description|safe }}
-    </div>
-{% endblock %}
+{% comment %}A category's heading and description stand in category_base.html; the manufacturer page fills this.{% endcomment %}
+{% block products-header %}{% endblock %}
 
 <div class="row cpd">
     <div class="col-12">
@@ -29,12 +23,13 @@
                             {% with size=product.image|thumbnail_size:"200x200" %}
                             <img alt="{{ product.name }}"
                                  src="{{ product.image.url_200x200 }}"
+                                 {% if not forloop.parentloop.first %}loading="lazy"{% endif %}
                                  {% if size %}width="{{ size.0 }}" height="{{ size.1 }}"{% endif %}/>
                             {% endwith %}
                         {% endif %}
                     </div>
                     <div class="product-info col-12">
-                        <h2 class="product-title"><a class="stretched-link" href="{% url 'lfs_product' product.slug %}">{{ product.name }}</a></h2>
+                        <h3 class="product-title"><a class="stretched-link" href="{% url 'lfs_product' product.slug %}">{{ product.name }}</a></h3>
                         <div class="product-description">{{ product.obj.get_short_description|safe }}</div>
                         <div class="product-price">
                             {% if price_starting_from %}{% trans 'from' %}{% endif %}
