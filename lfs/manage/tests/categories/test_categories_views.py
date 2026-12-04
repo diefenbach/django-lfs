@@ -150,6 +150,37 @@ class TestCategory:
         assert f'href="{reverse("lfs_manage_static_block", kwargs={"id": guide.id})}?next={url}"' in html
         assert f'href="{reverse("lfs_manage_static_block", kwargs={"id": intro.id})}"' not in html
 
+    def test_names_the_other_categories_that_use_the_chosen_static_block(self, manager):
+        """A change to the block shows in these categories too, above or below their products."""
+        guide = StaticBlock.objects.create(name="Guide", html="<p>Guide</p>")
+        other = StaticBlock.objects.create(name="Other", html="<p>Other</p>")
+        lights = category("Lights")
+        lamps = category("Lamps")
+        bulbs = category("Bulbs")
+        cables = category("Cables")
+        Category.objects.filter(pk__in=[lights.pk, lamps.pk]).update(static_block_below=guide)
+        Category.objects.filter(pk=bulbs.pk).update(static_block_above=guide)
+        Category.objects.filter(pk=cables.pk).update(static_block_below=other)
+
+        html = manager.get(reverse("lfs_manage_category", kwargs={"id": lights.id})).content.decode()
+
+        usage = re.search(r'id="id_static_block_below_helptext"[^>]*>(.*?)</div>', html, re.S).group(1)
+        links = re.findall(r'<a href="([^"]+)">([^<]+)</a>', usage)
+        assert links == [
+            (reverse("lfs_manage_category", kwargs={"id": bulbs.id}), "Bulbs"),
+            (reverse("lfs_manage_category", kwargs={"id": lamps.id}), "Lamps"),
+        ]
+
+    def test_says_nothing_when_no_other_category_uses_the_static_block(self, manager):
+        guide = StaticBlock.objects.create(name="Guide", html="<p>Guide</p>")
+        lights = category("Lights")
+        Category.objects.filter(pk=lights.pk).update(static_block_below=guide)
+
+        html = manager.get(reverse("lfs_manage_category", kwargs={"id": lights.id})).content.decode()
+
+        assert 'id="id_static_block_below_helptext"' not in html
+        assert 'id="id_static_block_above_helptext"' not in html
+
     def test_deleting_the_image_removes_it(self, manager):
         lights = category("Lights")
         url = reverse("lfs_manage_category", kwargs={"id": lights.id})

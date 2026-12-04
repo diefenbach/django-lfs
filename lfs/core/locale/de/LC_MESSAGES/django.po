@@ -1413,6 +1413,10 @@ msgstr "Kein statischer Block"
 msgid "Edit static block"
 msgstr "Statischen Block bearbeiten"
 
+#: manage/categories/forms.py:86
+msgid "Also used in:"
+msgstr "Auch verwendet in:"
+
 #: manage/categories/views.py:198
 msgid "Category data has been saved."
 msgstr "Kategoriedaten wurden gespeichert."
