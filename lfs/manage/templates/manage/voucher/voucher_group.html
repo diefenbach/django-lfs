@@ -17,14 +17,14 @@
                             name="q"
                             value="{{ search_query }}"
                             hx-get="{{ request.path }}"
-                            hx-target="#navigation"
-                            hx-select="#navigation"
+                            hx-target="#voucher-groups-list"
+                            hx-select="#voucher-groups-list"
                             hx-trigger="input changed delay:300ms, keyup[key=='Escape'] delay:100ms"
                             hx-include="this"
                             hx-push-url="true"
                             aria-label="{% trans 'Search voucher groups' %}">
                     </div>
-                    <div class="list-group">
+                    <div class="list-group" id="voucher-groups-list">
                         {% for vg in voucher_groups %}
                             <a class="list-group-item list-group-item-action {% if voucher_group.id == vg.id %}active{% endif %}"
                                href="{% url 'lfs_manage_voucher_group' vg.id %}?q={{ search_query }}">

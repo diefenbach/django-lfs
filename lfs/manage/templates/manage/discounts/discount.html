@@ -17,14 +17,14 @@
                             name="q"
                             value="{{ search_query }}"
                             hx-get="{{ request.path }}"
-                            hx-target="#navigation"
-                            hx-select="#navigation"
+                            hx-target="#discounts-list"
+                            hx-select="#discounts-list"
                             hx-trigger="input changed delay:300ms, keyup[key=='Escape'] delay:100ms"
                             hx-include="this"
                             hx-push-url="true"
                             aria-label="{% trans 'Search discounts' %}">
                     </div>
-                    <div class="list-group">
+                    <div class="list-group" id="discounts-list">
                         {% for d in discounts %}
                             <a class="list-group-item list-group-item-action {% if discount.id == d.id %}active{% endif %}"
                                href="{% url 'lfs_manage_discount' d.id %}?q={{ search_query }}">
