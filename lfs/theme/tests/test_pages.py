@@ -3,7 +3,6 @@
 import pytest
 from django.urls import reverse
 
-from lfs_theme.tests.test_category_page import categories  # noqa: F401 (fixture)
 
 PAGES = [
     "/", "/category-terraces/", "/product/decking-board/", "/cart/", "/contact", "/manufacturers/", "/login/",

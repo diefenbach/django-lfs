@@ -2,29 +2,12 @@
 
 import re
 
-import pytest
-from django.core.management import call_command
 from django.urls import reverse
 
 from lfs_theme.tests.test_product_images import png
-from lfs.catalog.models import Category, Image, Product
 from lfs.core.models import Shop
 
 BASE = "http://testserver"
-
-
-@pytest.fixture
-def categories(db, settings, tmp_path):
-    """A category with an image and a product, and a subcategory-free one without an image."""
-    settings.MEDIA_ROOT = tmp_path
-    call_command("loaddata", "lfs_shop.xml", verbosity=0)
-    terraces = Category.objects.create(name="Terraces", slug="terraces", meta_title="Wooden terraces")
-    terraces.image.save("terraces.png", png(1200, 800))
-    product = Product.objects.create(name="Decking board", slug="decking-board", active=True, price=10)
-    Image(content=product, title="Decking.jpg", position=0).image.save("decking.png", png(800, 600))
-    terraces.products.add(product)
-    Category.objects.create(name="Fences", slug="fences")
-    return terraces
 
 
 def head_meta(html):

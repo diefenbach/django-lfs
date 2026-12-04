@@ -4,8 +4,6 @@ import re
 
 from django.urls import reverse
 
-from lfs_theme.tests.test_filter_portlet import fences  # noqa: F401 (fixture)
-from lfs_theme.tests.test_product_cards import shop  # noqa: F401 (fixture)
 from lfs.catalog.models import Category
 
 

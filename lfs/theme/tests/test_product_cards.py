@@ -4,12 +4,10 @@ import re
 from html.parser import HTMLParser
 
 import pytest
-from django.core.management import call_command
 from django.urls import reverse
 from lfs.catalog.models import Category, Image, Product
 
 from lfs_theme.tests.test_product_images import png
-from lfs.marketing.models import Topseller
 
 VOID = {
     "area",
@@ -52,21 +50,6 @@ class Cards(HTMLParser):
     def handle_endtag(self, tag: str) -> None:
         if tag not in VOID and self.stack:
             self.stack.pop()
-
-
-@pytest.fixture
-def shop(db):
-    """A shop with a category, a subcategory, and a product that is also a topseller."""
-    call_command("loaddata", "lfs_shop.xml", verbosity=0)
-    fences = Category.objects.create(
-        name="Fences", slug="fences", template=1
-    )  # with subcategories
-    Category.objects.create(name="Wooden fences", slug="wooden-fences", parent=fences)
-    product = Product.objects.create(
-        name="Fence board", slug="fence-board", active=True, price=10
-    )
-    Category.objects.create(name="Boards", slug="boards").products.add(product)
-    Topseller.objects.create(product=product, position=1)
 
 
 @pytest.mark.parametrize(
