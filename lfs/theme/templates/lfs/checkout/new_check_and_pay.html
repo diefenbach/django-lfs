@@ -91,7 +91,7 @@
                         <input class="form-check-input" type="checkbox" name="confirm_toc" id="id_confirm_toc" required>
                         <label class="form-check-label" for="id_confirm_toc">{% trans 'Please confirm our terms and conditions' %}</label>
                         {% if checkout_form.errors.confirm_toc %}
-                            <div class="text-danger">{{ checkout_form.errors.confirm_toc }}</div>
+                            <div class="text-danger">{% for error in checkout_form.errors.confirm_toc %}{{ error }}{% endfor %}</div>
                         {% endif %}
                     </div>
                 {% endif %}
