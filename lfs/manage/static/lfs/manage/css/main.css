@@ -123,6 +123,11 @@
   color: inherit;
 }
 
+/* The category that is open in the main area */
+.item-content a.selected {
+  font-weight: 600;
+}
+
 /* Ebene 1 - Hauptpunkte */
 .level-1 {
   list-style: none;
@@ -132,10 +137,10 @@
 
 .level-1 > li {
   background-color: #f8f9fa;
-  border: 2px solid #dee2e6;
-  border-radius: 8px;
-  margin-bottom: 15px;
-  padding: 15px;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  padding: 6px 10px;
 }
 
 .level-1 > li:hover {
@@ -146,15 +151,15 @@
 .level-2 {
   list-style: none;
   padding: 0;
-  margin: 10px 0 0 20px;
+  margin: 6px 0 2px 18px;
 }
 
 .level-2 > li {
   background-color: #ffffff;
   border: 1px solid #ced4da;
-  border-radius: 6px;
-  margin-bottom: 8px;
-  padding: 12px;
+  border-radius: 4px;
+  margin-bottom: 3px;
+  padding: 4px 10px;
 }
 
 .level-2 > li:hover {
@@ -165,15 +170,15 @@
 .level-3 {
   list-style: none;
   padding: 0;
-  margin: 8px 0 0 25px;
+  margin: 4px 0 2px 18px;
 }
 
 .level-3 > li {
   background-color: #f8f9fa;
   border: 1px solid #adb5bd;
   border-radius: 4px;
-  margin-bottom: 6px;
-  padding: 10px;
+  margin-bottom: 3px;
+  padding: 4px 10px;
 }
 
 .level-3 > li:hover {
@@ -184,15 +189,15 @@
 .level-4 {
   list-style: none;
   padding: 0;
-  margin: 6px 0 0 30px;
+  margin: 4px 0 2px 18px;
 }
 
 .level-4 > li {
   background-color: #ffffff;
-  border: 1px solid #6c757d;
+  border: 1px solid #adb5bd;
   border-radius: 3px;
-  margin-bottom: 4px;
-  padding: 8px;
+  margin-bottom: 3px;
+  padding: 4px 10px;
 }
 
 .level-4 > li:hover {
@@ -200,9 +205,9 @@
 }
 
 .drag-handle {
-  margin-right: 10px;
-  color: #6c757d;
-  font-size: 16px;
+  margin-right: 2px;
+  color: #adb5bd;
+  font-size: 13px;
   cursor: grab;
   user-select: none;
 }
@@ -216,7 +221,8 @@
   flex: 1;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
+  font-size: 0.9375rem;
 }
 
 .ghost {
@@ -254,16 +260,16 @@
   border: none;
   color: #6c757d;
   cursor: pointer;
-  font-size: 16px;
-  margin-right: 8px;
-  padding: 2px 4px;
+  font-size: 12px;
+  margin-right: 0;
+  padding: 0;
   border-radius: 3px;
   transition: all 0.2s ease;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   line-height: 1;
 }
 

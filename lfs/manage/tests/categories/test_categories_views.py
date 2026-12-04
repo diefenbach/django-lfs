@@ -5,6 +5,7 @@ lfs/manage/tests/test_delete_views.py."""
 
 import io
 import os
+import re
 
 import pytest
 from django.contrib.messages import get_messages
@@ -37,6 +38,13 @@ def messages_of(response) -> list[str]:
     return [str(m) for m in get_messages(response.wsgi_request)]
 
 
+def children_state(html: str, parent: Category) -> str:
+    """Return "expanded" or "collapsed" for the list of the category's children in the sidebar."""
+    after = html.split(f'id="category_{parent.id}"', 1)[1]
+    classes = re.search(r'<ul class="level-\d+ (\w+)"', after).group(1)
+    return classes
+
+
 def tree(nodes) -> list:
     """Return the hierarchy of the navigation as nested (name, [children]) tuples."""
     return [(n.name, tree(n.children)) for n in nodes]
@@ -65,6 +73,41 @@ class TestStartAndTree:
         assert tree(full["hierarchical_categories"]) == [("Lights", [("Lamps", [])]), ("Furniture", [])]
         assert tree(found["hierarchical_categories"]) == [("Lamps", [])]
         assert all(u.endswith("?q=lamp") for _, u in found["tabs"])
+
+    def test_the_tree_opens_collapsed_except_the_way_to_the_current_category(self, manager):
+        """A long tree stays short; the manager still sees where the open category sits and what is below it."""
+        lights = category("Lights", position=10)
+        lamps = category("Lamps", parent=lights)
+        category("Desk lamps", parent=lamps)
+        furniture = category("Furniture", position=20)
+        category("Chairs", parent=furniture)
+
+        html = manager.get(reverse("lfs_manage_category", kwargs={"id": lamps.id})).content.decode()
+
+        assert children_state(html, lights) == "expanded"
+        assert children_state(html, lamps) == "expanded"
+        assert children_state(html, furniture) == "collapsed"
+
+    def test_marks_only_the_open_category_as_current(self, manager):
+        lights = category("Lights")
+        lamps = category("Lamps", parent=lights)
+
+        html = manager.get(reverse("lfs_manage_category", kwargs={"id": lamps.id})).content.decode()
+
+        assert re.findall(r'id="category_(\d+)"(?:(?!id="category_).)*?aria-current="page"', html, re.S) == [
+            str(lamps.id)
+        ]
+
+    def test_search_results_stay_expanded(self, manager):
+        """Collapsed results would hide the matches the manager searched for."""
+        lights = category("Lights")
+        lamps = category("Lamps", parent=lights)
+        category("Lamp table", parent=lamps)
+        other = category("Other")
+
+        html = manager.get(reverse("lfs_manage_category", kwargs={"id": other.id}), {"q": "lamp"}).content.decode()
+
+        assert children_state(html, lamps) == "expanded"
 
 
 class TestCategory:
