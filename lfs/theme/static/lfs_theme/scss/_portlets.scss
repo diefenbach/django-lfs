@@ -58,6 +58,33 @@
 
 // Filter portlet: one card like the product cards, its filters separated by lines.
 #portlet-filter {
+  // Below xl: the button that folds the filters open, as wide as the card, its arrow turning when open.
+  .filter-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px 0 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-weight: bold;
+  }
+
+  // How many filters are set, so a folded filter still tells that the products are filtered.
+  .filter-active-count {
+    background-color: $theme-primary;
+  }
+
+  .filter-toggle-icon {
+    margin-left: auto;
+    transition: transform 0.2s ease;
+  }
+
+  .filter-toggle[aria-expanded="true"] .filter-toggle-icon {
+    transform: rotate(180deg);
+  }
+
   transition: opacity 0.3s ease;
   padding: 4px 16px 16px;
   border: 1px solid $theme-border;

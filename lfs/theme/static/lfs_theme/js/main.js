@@ -272,6 +272,23 @@ const initPriceSliders = (root) => {
 document.addEventListener('htmx:load', (event) => initPriceSliders(event.target));
 document.addEventListener('htmx:oobAfterSwap', (event) => initPriceSliders(event.target));
 
+// Below xl the filters are folded behind a button (Bootstrap collapse). Every filter request swaps the portlet in
+// again, closed as the server renders it; open it again when the visitor had it open, without the slide animation.
+// htmx sets the new classes of elements with an id only when it settles, so this waits for afterSettle.
+let filterOpen = false;
+document.addEventListener('shown.bs.collapse', (event) => {
+    if (event.target.id === 'filter-body') filterOpen = true;
+});
+document.addEventListener('hidden.bs.collapse', (event) => {
+    if (event.target.id === 'filter-body') filterOpen = false;
+});
+document.addEventListener('htmx:afterSettle', () => {
+    const body = document.getElementById('filter-body');
+    if (!filterOpen || !body) return;
+    body.classList.add('show');
+    document.querySelector('[data-bs-target="#filter-body"]').setAttribute('aria-expanded', 'true');
+});
+
 document.addEventListener('DOMContentLoaded', () => {
     initPriceSliders(document);
     initLiveSearch();
