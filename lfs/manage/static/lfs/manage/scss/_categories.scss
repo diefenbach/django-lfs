@@ -102,8 +102,11 @@
 }
 
 /* Drag & drop is locked by default (class dnd-locked, see categories.js): grey lock, no drag handles.
-   Unlocked: yellow open lock and the handles. Pure CSS, so restoring the state on load does not flip the button. */
+   Unlocked: yellow open lock and the handles. Pure CSS, so restoring the state on load does not flip the button.
+   Search results (data-search) cannot be sorted: neither lock nor handles. */
 .dnd-locked .drag-handle,
+#level-1[data-search] .drag-handle,
+.lfs-categories:has(#level-1[data-search]) #toggle-dnd,
 #toggle-dnd .bi-unlock,
 .lfs-categories:not(.dnd-locked) #toggle-dnd .bi-lock {
     display: none;

@@ -75,6 +75,59 @@ def test_manager_unlocks_drag_and_drop_and_sorts_categories(manager_page: Page, 
     expect_locked(manager_page, furniture_handle)
 
 
+def garden_tree() -> tuple[Category, Category, Category, Category]:
+    """Garden with Tools (with Spades) and Plants, and Kitchen beside Garden."""
+    garden = category("Garden", position=10)
+    kitchen = category("Kitchen", position=20)
+    tools = Category.objects.create(name="Tools", slug="tools", parent=garden, position=10, level=2)
+    plants = Category.objects.create(name="Plants", slug="plants", parent=garden, position=20, level=2)
+    Category.objects.create(name="Spades", slug="spades", parent=tools, position=10, level=3)
+    return garden, kitchen, tools, plants
+
+
+def parents() -> dict[str, str | None]:
+    return {c.name: c.parent.name if c.parent else None for c in Category.objects.select_related("parent")}
+
+
+def test_search_results_cannot_be_sorted(manager_page: Page, shop) -> None:
+    """Search results are a flat list without the parents; sorting them would make every result a top-level
+    category."""
+    garden, kitchen, tools, plants = garden_tree()
+    manager_page.goto(f"/manage/category/{garden.id}/data")
+    manager_page.locator("#toggle-dnd").click()
+    manager_page.goto(f"/manage/category/{plants.id}/data?q=s")
+
+    expect(manager_page.locator(f"#category_{tools.id}")).to_be_visible()
+    expect(manager_page.locator(".drag-handle").first).to_be_hidden()
+    expect(manager_page.locator("#toggle-dnd")).to_be_hidden()
+    assert parents() == {"Garden": None, "Kitchen": None, "Tools": "Garden", "Plants": "Garden", "Spades": "Tools"}
+
+
+def test_the_tree_can_be_sorted_again_after_a_search(manager_page: Page, shop) -> None:
+    garden, kitchen, tools, plants = garden_tree()
+    manager_page.goto(f"/manage/category/{garden.id}/data")
+    manager_page.locator("#toggle-dnd").click()
+    search = manager_page.get_by_role("searchbox", name="Search categories")
+
+    search.fill("s")
+    expect(manager_page.locator(f"#category_{garden.id}")).to_be_hidden()
+    expect(manager_page.locator("#toggle-dnd")).to_be_hidden()
+    expect(manager_page.locator(f"#category_{tools.id} .drag-handle")).to_be_hidden()
+
+    search.fill("")
+    expect(manager_page.locator(f"#category_{garden.id}")).to_be_visible()
+    expect(manager_page.locator("#toggle-dnd")).to_be_visible()
+    drag_above(
+        manager_page,
+        manager_page.locator(f"#category_{kitchen.id} .drag-handle"),
+        manager_page.locator(f"#category_{garden.id}"),
+    )
+    assert list(Category.objects.filter(parent=None).order_by("position").values_list("name", flat=True)) == [
+        "Kitchen",
+        "Garden",
+    ]
+
+
 def test_save_button_floats_at_bottom_of_screen_while_editing_category_data(manager_page: Page, shop) -> None:
     """The data form is taller than the screen; the save button stays reachable without scrolling to its end."""
     decking = Category.objects.create(name="Decking", slug="decking")

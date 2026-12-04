@@ -2,7 +2,8 @@
 
 <div class="hierarchical-categories-sidebar">
     <div id="categories-list" hx-swap-oob="true">
-        <ul id="level-1" class="level-1"
+        {# Search results are a flat list without their parents: they cannot be sorted (data-search). #}
+        <ul id="level-1" class="level-1"{% if search_query %} data-search{% endif %}
             data-sort-url="{% url 'lfs_manage_sort_categories' %}"
             data-csrf-token="{{ csrf_token }}">
             {% for cat in hierarchical_categories %}

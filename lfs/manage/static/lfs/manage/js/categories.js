@@ -315,6 +315,11 @@ document.addEventListener('DOMContentLoaded', () => {
     new CheckboxSelectAllManager('.select-all-assigned', '.select-assigned');
 });
 
+// The sidebar search swaps the list of categories; the new list needs its own Sortables.
+document.addEventListener('htmx:afterSettle', () => {
+    if (isDnDEnabled()) initAllSortables();
+});
+
 document.addEventListener('htmx:afterSwap', () => {
     new CheckboxSelectAllManager('.select-all-available', '.select-available');
     new CheckboxSelectAllManager('.select-all-assigned', '.select-assigned');
