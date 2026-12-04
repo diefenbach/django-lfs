@@ -2,50 +2,14 @@
 
 import re
 
-import pytest
-from django.core.management import call_command
 from django.urls import reverse
-from portlets.models import PortletAssignment, Slot
 
 from lfs.catalog.models import (
-    Category,
-    GroupsPropertiesRelation,
-    Product,
-    ProductPropertyValue,
     Property,
     PropertyGroup,
     PropertyOption,
 )
-from lfs.catalog.settings import PROPERTY_SELECT_FIELD, PROPERTY_VALUE_TYPE_FILTER
 from lfs.manufacturer.models import Manufacturer
-from lfs.portlet.models import FilterPortlet
-
-
-@pytest.fixture
-def fences(db):
-    """Three fences: two red ones by Acme, a blue one by Zeta. The filter portlet shows property and manufacturer
-    filters."""
-    call_command("loaddata", "lfs_shop.xml", verbosity=0)
-    acme = Manufacturer.objects.create(name="Acme", slug="acme")
-    zeta = Manufacturer.objects.create(name="Zeta", slug="zeta")
-    category = Category.objects.create(name="Fences", slug="fences")
-    group = PropertyGroup.objects.create(name="Fences")
-    colour = Property.objects.create(name="Colour", title="Colour", type=PROPERTY_SELECT_FIELD, filterable=True)
-    GroupsPropertiesRelation.objects.create(group=group, property=colour)
-    red = PropertyOption.objects.create(property=colour, name="Red", position=1)
-    blue = PropertyOption.objects.create(property=colour, name="Blue", position=2)
-    for slug, option, maker in (("a", red, acme), ("b", red, acme), ("c", blue, zeta)):
-        product = Product.objects.create(name=slug, slug=slug, active=True, price=10, manufacturer=maker)
-        category.products.add(product)
-        group.products.add(product)
-        ProductPropertyValue.objects.create(
-            product=product, property=colour, property_group=group, value=str(option.pk), type=PROPERTY_VALUE_TYPE_FILTER
-        )
-    PortletAssignment.objects.create(
-        slot=Slot.objects.get_or_create(name="Right")[0],
-        content=category,
-        portlet=FilterPortlet.objects.create(show_manufacturer_filters=True),
-    )
 
 
 def portlet(client) -> str:
@@ -82,7 +46,7 @@ def test_filters_fold_behind_a_button_below_xl_and_stay_open_from_xl(client, fen
     assert "d-xl-none" in button.split('class="')[1].split('"')[0]
     assert {"collapse", "d-xl-block"} <= set(body.split('class="')[1].split('"')[0].split())
     assert "show" not in body
-    assert "Colour" in html[html.index('id="filter-body"'):]
+    assert "Colour" in html[html.index('id="filter-body"') :]
 
 
 def toggle(client) -> str:

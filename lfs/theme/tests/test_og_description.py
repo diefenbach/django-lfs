@@ -6,9 +6,6 @@ import re
 import pytest
 from django.urls import reverse
 
-from lfs_theme.tests.test_category_page import categories  # noqa: F401 (fixture)
-from lfs_theme.tests.test_manufacturers import manufacturer  # noqa: F401 (fixture)
-from lfs_theme.tests.test_page import page  # noqa: F401 (fixture)
 from lfs.catalog.models import Category, Product
 from lfs.core.models import Shop
 from lfs.manufacturer.models import Manufacturer
@@ -34,8 +31,9 @@ def test_category_shares_its_meta_description(client, categories):
 
 def test_category_page_two_shares_the_description_without_the_page_number(client, categories):
     """The page number belongs to the search snippet; a shared link shows the category itself."""
-    Category.objects.filter(slug="terraces").update(meta_description=DESCRIPTION, active_formats=True, product_rows=1,
-                                                    product_cols=1)
+    Category.objects.filter(slug="terraces").update(
+        meta_description=DESCRIPTION, active_formats=True, product_rows=1, product_cols=1
+    )
     categories.products.add(Product.objects.create(name="Second", slug="second", active=True, price=1))
     meta, og = descriptions(client, reverse("lfs_category", kwargs={"slug": "terraces"}) + "?start=2")
     assert meta.startswith(DESCRIPTION) and meta != DESCRIPTION

@@ -23,8 +23,14 @@ def gate(db):
     PropertyOption.objects.create(property=side, name="left", position=1)
     PropertyOption.objects.create(property=side, name="right", position=2)
     width = Property.objects.create(
-        name="Width", title="Width", type=PROPERTY_NUMBER_FIELD, configurable=True, unit="m",
-        unit_min=0.6, unit_max=1.6, unit_step=0.01,
+        name="Width",
+        title="Width",
+        type=PROPERTY_NUMBER_FIELD,
+        configurable=True,
+        unit="m",
+        unit_min=0.6,
+        unit_max=1.6,
+        unit_step=0.01,
     )
     GroupsPropertiesRelation.objects.create(group=group, property=side, position=1)
     GroupsPropertiesRelation.objects.create(group=group, property=width, position=2)

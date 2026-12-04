@@ -64,10 +64,17 @@ def test_score_of_a_star_button_is_accepted_by_the_review_form(client, product):
     url = reverse("reviews_add", args=[content_type.id, product.id])
     score = re.findall(r'data-score="([^"]+)"', client.get(url).content.decode())[3]
 
-    client.post(url, {
-        "score": score, "comment": "Good spade", "user_name": "Joe", "user_email": "joe@example.com",
-        "content_type_id": content_type.id, "content_id": product.id,
-    })
+    client.post(
+        url,
+        {
+            "score": score,
+            "comment": "Good spade",
+            "user_name": "Joe",
+            "user_email": "joe@example.com",
+            "content_type_id": content_type.id,
+            "content_id": product.id,
+        },
+    )
 
     assert Review.objects.get().score == 4.0
 
@@ -75,9 +82,16 @@ def test_score_of_a_star_button_is_accepted_by_the_review_form(client, product):
 def _add_review(client, product, **data) -> None:
     """Post the review form for ``product`` with ``data``."""
     content_type = ContentType.objects.get_for_model(Product)
-    client.post(reverse("reviews_add", args=[content_type.id, product.id]), {
-        "score": "5.0", "comment": "Fine", "content_type_id": content_type.id, "content_id": product.id, **data,
-    })
+    client.post(
+        reverse("reviews_add", args=[content_type.id, product.id]),
+        {
+            "score": "5.0",
+            "comment": "Fine",
+            "content_type_id": content_type.id,
+            "content_id": product.id,
+            **data,
+        },
+    )
 
 
 def test_logged_in_customer_without_full_name_is_shown_with_the_name_they_entered(client, django_user_model, product):

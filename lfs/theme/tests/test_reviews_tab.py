@@ -55,8 +55,13 @@ def spade(db):
 def review(product: Product, score: float, name: str, **fields) -> Review:
     """Add an active review of ``product``."""
     return Review.objects.create(
-        content_type=ContentType.objects.get_for_model(Product), content_id=product.id, score=score,
-        user_name=name, comment=f"Comment by {name}", active=True, **fields,
+        content_type=ContentType.objects.get_for_model(Product),
+        content_id=product.id,
+        score=score,
+        user_name=name,
+        comment=f"Comment by {name}",
+        active=True,
+        **fields,
     )
 
 

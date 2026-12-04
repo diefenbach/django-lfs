@@ -6,7 +6,6 @@ import re
 from django.urls import reverse
 
 from lfs.core.models import Shop
-from lfs_theme.tests.test_category_page import categories  # noqa: F401 (fixture)
 from lfs_theme.tests.test_product_images import png
 
 

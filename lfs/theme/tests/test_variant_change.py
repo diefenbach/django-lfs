@@ -20,7 +20,12 @@ def shirt(db):
     shirt = Product.objects.create(name="Shirt", slug="shirt", sub_type=PRODUCT_WITH_VARIANTS, active=True, price=10)
     for position, name in enumerate(("Red", "Green")):
         Product.objects.create(
-            name=f"{name} shirt", slug=name.lower(), sub_type=VARIANT, parent=shirt, active=True, price=10,
+            name=f"{name} shirt",
+            slug=name.lower(),
+            sub_type=VARIANT,
+            parent=shirt,
+            active=True,
+            price=10,
             variant_position=position,
         )
     return shirt

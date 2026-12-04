@@ -20,11 +20,19 @@ def customer(db, client) -> User:
     call_command("loaddata", "lfs_shop.xml", verbosity=0)
     user = User.objects.create_user("max", "max@example.com", "secret")
     country, _ = Country.objects.get_or_create(code="de", defaults={"name": "Germany"})
-    address = Address.objects.create(firstname="Max", lastname="Muster", line1="Main street 1", zip_code="12345",
-                                     city="Town", country=country)
+    address = Address.objects.create(
+        firstname="Max", lastname="Muster", line1="Main street 1", zip_code="12345", city="Town", country=country
+    )
     for number, state in (("1001", PAID), ("1002", PAID), ("1003", SUBMITTED), ("1004", CANCELED)):
-        Order.objects.create(user=user, number=number, state=state, price=10, invoice_address=address,
-                             shipping_address=address, customer_email="max@example.com")
+        Order.objects.create(
+            user=user,
+            number=number,
+            state=state,
+            price=10,
+            invoice_address=address,
+            shipping_address=address,
+            customer_email="max@example.com",
+        )
     client.force_login(user)
     return user
 
@@ -60,8 +68,9 @@ def test_orders_show_their_state_as_a_badge(client, customer):
     """The badge's colour comes from the state class: green when paid, red when canceled."""
     html = page(client, reverse("lfs_my_orders"))
 
-    states = re.findall(r'<span class="order-number">(\d+)</span>.*?<span class="order-state order-state-(\d+)">',
-                        html, re.S)
+    states = re.findall(
+        r'<span class="order-number">(\d+)</span>.*?<span class="order-state order-state-(\d+)">', html, re.S
+    )
     assert states == [("1004", str(CANCELED)), ("1003", str(SUBMITTED)), ("1002", str(PAID)), ("1001", str(PAID))]
 
 

@@ -2,8 +2,6 @@
 
 import re
 
-import pytest
-from django.core.management import call_command
 from django.urls import reverse
 from django.utils import translation
 
@@ -13,16 +11,6 @@ from lfs_theme.tests.test_titles import title_and_og
 
 from lfs.catalog.models import Product
 from lfs.manufacturer.models import Manufacturer
-
-
-@pytest.fixture
-def manufacturer(db):
-    """A manufacturer with two active products."""
-    call_command("loaddata", "lfs_shop.xml", verbosity=0)
-    auma = Manufacturer.objects.create(name="auma", slug="auma")
-    for slug in ("a", "b"):
-        Product.objects.create(name=slug, slug=slug, active=True, price=1, manufacturer=auma)
-    return auma
 
 
 def test_product_count_is_labelled_products_in_german(client, manufacturer):

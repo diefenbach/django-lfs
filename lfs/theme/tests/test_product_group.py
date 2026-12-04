@@ -24,22 +24,40 @@ def parent(db):
     """A deck board with two length variants; the first is the default."""
     call_command("loaddata", "lfs_shop.xml", verbosity=0)
     parent = Product.objects.create(
-        name="Decking board", slug="decking-board", sku="07-006", active=True, price=20,
+        name="Decking board",
+        slug="decking-board",
+        sku="07-006",
+        active=True,
+        price=20,
         sub_type=PRODUCT_WITH_VARIANTS,
     )
-    length = Property.objects.create(name="Länge amerikanisch", title="Länge", type=PROPERTY_SELECT_FIELD,
-                                     variants=True)
+    length = Property.objects.create(
+        name="Länge amerikanisch", title="Länge", type=PROPERTY_SELECT_FIELD, variants=True
+    )
     group = PropertyGroup.objects.create(name="amerikanische Längen")
     group.products.add(parent)
-    for position, (slug, value, price) in enumerate([("decking-board-215-m", "2,15 m", 22.23),
-                                                     ("decking-board-244-m", "2,44 m", 25.10)]):
+    for position, (slug, value, price) in enumerate(
+        [("decking-board-215-m", "2,15 m", 22.23), ("decking-board-244-m", "2,44 m", 25.10)]
+    ):
         option = PropertyOption.objects.create(property=length, name=value)
         variant = Product.objects.create(
-            slug=slug, sub_type=VARIANT, parent=parent, active=True, variant_position=position,
-            active_price=True, price=price, sku="07-006-244" if position else "", active_sku=bool(position),
+            slug=slug,
+            sub_type=VARIANT,
+            parent=parent,
+            active=True,
+            variant_position=position,
+            active_price=True,
+            price=price,
+            sku="07-006-244" if position else "",
+            active_sku=bool(position),
         )
-        ProductPropertyValue.objects.create(product=variant, property=length, property_group=group,
-                                            value=str(option.id), type=PROPERTY_VALUE_TYPE_VARIANT)
+        ProductPropertyValue.objects.create(
+            product=variant,
+            property=length,
+            property_group=group,
+            value=str(option.id),
+            type=PROPERTY_VALUE_TYPE_VARIANT,
+        )
     parent.default_variant = Product.objects.get(slug="decking-board-215-m")
     parent.save()
     return parent
@@ -49,8 +67,10 @@ def json_ld(client, slug):
     """Render a product page and return its JSON-LD blocks by type."""
     response = client.get(reverse("lfs_product", kwargs={"slug": slug}))
     assert response.status_code == 200
-    blocks = [json.loads(block) for block in re.findall(
-        r'<script type="application/ld\+json">(.*?)</script>', response.content.decode(), re.S)]
+    blocks = [
+        json.loads(block)
+        for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', response.content.decode(), re.S)
+    ]
     return {block["@type"]: block for block in blocks}
 
 
@@ -106,11 +126,19 @@ def test_product_without_variants_keeps_its_sku(client, parent):
     assert json_ld(client, "schraube")["Product"]["sku"] == "12-345"
 
 
-@pytest.mark.parametrize(("title", "aspect"), [
-    ("Länge", "size"), ("Zaunhöhe", "size"), ("Scheerer Marwede Größe", "size"), ("Farbe", "color"),
-    ("Scheerer Lasur + unbehandelt 2022", "color"), ("Holzart", "material"), ("DIN Richtung", None),
-    ("Befestigung", None),
-])
+@pytest.mark.parametrize(
+    ("title", "aspect"),
+    [
+        ("Länge", "size"),
+        ("Zaunhöhe", "size"),
+        ("Scheerer Marwede Größe", "size"),
+        ("Farbe", "color"),
+        ("Scheerer Lasur + unbehandelt 2022", "color"),
+        ("Holzart", "material"),
+        ("DIN Richtung", None),
+        ("Befestigung", None),
+    ],
+)
 def test_variant_aspect_maps_property_titles_to_schema_org(title, aspect):
     assert variant_aspect(title) == aspect
 

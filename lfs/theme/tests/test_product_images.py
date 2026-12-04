@@ -55,11 +55,13 @@ def product(db, settings, tmp_path):
     settings.MEDIA_ROOT = tmp_path
     call_command("loaddata", "lfs_shop.xml", verbosity=0)
     product = Product.objects.create(name=PRODUCT_NAME, slug="decking-board", active=True, price=10)
-    for position, (title, alt, size) in enumerate([
-        ("Decking.jpg", "", (800, 600)),
-        ("Decking-detail.jpg", "Decking detail", (600, 800)),
-        ("glatt.jpg", "", (800, 800)),
-    ]):
+    for position, (title, alt, size) in enumerate(
+        [
+            ("Decking.jpg", "", (800, 600)),
+            ("Decking-detail.jpg", "Decking detail", (600, 800)),
+            ("glatt.jpg", "", (800, 800)),
+        ]
+    ):
         image = Image(content=product, title=title, alt=alt, position=position)
         image.image.save(f"image-{position}.png", png(*size))
     return product
