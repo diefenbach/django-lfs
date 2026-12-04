@@ -1526,6 +1526,7 @@ msgid "Back to “Review & order”"
 msgstr "Zurück zu „Prüfen & bestellen“"
 
 #: lfs_theme/templates/lfs_paypal/back_to_checkout.html
+#: lfs_theme/templates/lfs_theme/addons/stripe_card_fields.html
 msgid "Choose another payment method"
 msgstr "Andere Zahlungsart wählen"
 

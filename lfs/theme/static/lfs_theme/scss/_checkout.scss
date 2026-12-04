@@ -129,6 +129,11 @@
   }
 }
 
+// The way to another payment method under the card fields of lfs-stripe, only while a card error is shown.
+#card-errors:empty + .card-errors-other-payment {
+  display: none;
+}
+
 // Check mark above the thanks on the thank-you page.
 .thank-you-icon {
   font-size: 3.5rem;

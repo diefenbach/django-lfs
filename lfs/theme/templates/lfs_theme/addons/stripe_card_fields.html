@@ -22,4 +22,8 @@
         </div>
     </div>
     <div id="card-errors" role="alert" class="text-danger mt-2"></div>
+    {# Shown by CSS only while lfs_stripe.js has put an error into #card-errors. #}
+    <p class="card-errors-other-payment mt-1 mb-0">
+        <a href="{% url 'lfs_checkout_payment_and_shipping' %}">{% trans 'Choose another payment method' %}</a>
+    </p>
 </div>
