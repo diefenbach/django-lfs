@@ -44,7 +44,7 @@ def test_the_pencil_follows_the_chosen_static_block(manager_page: Page, shop) ->
 
     # Cancel brings back the saved block, also in the pencil.
     choose(manager_page, "Static block", "intro", "Intro")
-    manager_page.get_by_role("button", name="Cancel").click()
+    manager_page.get_by_role("link", name="Cancel").click()
     expect(pencil).to_have_attribute("href", f"/manage/static-block/{guide.id}/data?next={back}")
     expect(usage).to_be_visible()
     expect(manager_page.locator(".ts-control .item")).to_have_text("Guide")

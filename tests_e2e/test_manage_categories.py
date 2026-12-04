@@ -105,7 +105,7 @@ def test_cancel_resets_the_category_data_to_the_stored_values(manager_page: Page
     editor.click()
     editor.press("ControlOrMeta+a")
     editor.press_sequentially("Soft wood.")
-    manager_page.get_by_role("button", name="Cancel").click()
+    manager_page.get_by_role("link", name="Cancel").click()
 
     expect(manager_page.get_by_label("Name")).to_have_value("Decking")
     expect(editor).to_have_text("Hard wood.")
@@ -142,13 +142,13 @@ def test_view_and_seo_tabs_have_the_save_pill_with_cancel(manager_page: Page, sh
     show_all = manager_page.get_by_label("Show all products")  # on by default
     show_all.uncheck()
     expect(pill.get_by_role("button", name="Save", exact=True)).to_be_visible()
-    pill.get_by_role("button", name="Cancel").click()
+    pill.get_by_role("link", name="Cancel").click()
     expect(show_all).to_be_checked()
 
     manager_page.goto(f"/manage/category/{decking.id}/seo")
     title = manager_page.get_by_label("Meta title")
     title.fill("New title")
-    pill.get_by_role("button", name="Cancel").click()
+    pill.get_by_role("link", name="Cancel").click()
     expect(title).to_have_value("Old title")
     title.fill("New title")
     pill.get_by_role("button", name="Save", exact=True).click()

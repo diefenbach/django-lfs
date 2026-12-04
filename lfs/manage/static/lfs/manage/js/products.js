@@ -106,11 +106,6 @@ function initializeProductCategories() {
     form.addEventListener('change', (event) => {
         if (event.target.name === 'categories') refresh();
     });
-    // Reset puts the inputs back after the event; refresh once it is done.
-    form.addEventListener('reset', () => setTimeout(() => {
-        refresh();
-        applyFilter();
-    }));
     form.addEventListener('click', (event) => {
         const toggle = event.target.closest('[data-category-toggle]');
         if (!toggle) return;
