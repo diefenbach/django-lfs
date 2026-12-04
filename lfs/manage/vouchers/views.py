@@ -153,13 +153,10 @@ class VoucherGroupVouchersView(PermissionRequiredMixin, VoucherGroupTabMixin, Fo
         form = VoucherForm(data=request.POST)
 
         if form.is_valid():
-            try:
-                amount = int(request.POST.get("amount", 0))
-            except (TypeError, ValueError):
-                amount = 0
-
+            # The cleaned data, not the raw POST: dates come in the manager's format, e.g. 04.12.2026.
+            data = form.cleaned_data
             created_count = 0
-            for i in range(amount):
+            for i in range(data["amount"]):
                 number = lfs.voucher.utils.create_voucher_number()
                 counter = 0
                 while Voucher.objects.filter(number=number).exists() and counter < 100:
@@ -174,14 +171,14 @@ class VoucherGroupVouchersView(PermissionRequiredMixin, VoucherGroupTabMixin, Fo
                     number=number,
                     group=voucher_group,
                     creator=request.user,
-                    kind_of=request.POST.get("kind_of", 0),
-                    value=request.POST.get("value", 0.0),
-                    start_date=request.POST.get("start_date") or None,
-                    end_date=request.POST.get("end_date") or None,
-                    effective_from=request.POST.get("effective_from") or None,
-                    tax_id=request.POST.get("tax") or None,
-                    limit=request.POST.get("limit") or None,
-                    sums_up=bool(request.POST.get("sums_up")),
+                    kind_of=data["kind_of"],
+                    value=data["value"],
+                    start_date=data["start_date"],
+                    end_date=data["end_date"],
+                    effective_from=data["effective_from"],
+                    tax_id=data["tax"] or None,
+                    limit=data["limit"],
+                    sums_up=data["sums_up"],
                 )
                 created_count += 1
 

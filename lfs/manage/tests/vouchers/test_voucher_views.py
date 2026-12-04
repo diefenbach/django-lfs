@@ -113,6 +113,19 @@ class TestCreatingVouchers:
         assert (v.start_date, v.end_date) == (datetime.date(2026, 12, 1), datetime.date(2026, 12, 31))
         assert messages_of(response) == ["Vouchers have been created."]
 
+    def test_takes_the_dates_in_the_managers_language(self, manager, xmas, settings):
+        """The date picker of a German shop sends 04.12.2026; it used to crash the creation."""
+        settings.LANGUAGE_CODE = "de"
+
+        response = manager.post(
+            tab("lfs_manage_voucher_group_vouchers", xmas),
+            new_vouchers(amount="1", start_date="04.12.2026", end_date="31.12.2026"),
+        )
+
+        v = xmas.vouchers.get()
+        assert (v.start_date, v.end_date) == (datetime.date(2026, 12, 4), datetime.date(2026, 12, 31))
+        assert response.status_code == 302
+
     def test_numbers_follow_the_options(self, manager, xmas):
         VoucherOptions.objects.create(number_prefix="X-", number_length=6, number_letters="AB")
 
