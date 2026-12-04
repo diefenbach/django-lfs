@@ -128,3 +128,8 @@
     }
   }
 }
+
+// The way to another payment method under the card fields of lfs-stripe, only while a card error is shown.
+#card-errors:empty + .card-errors-other-payment {
+  display: none;
+}

@@ -1487,3 +1487,7 @@ msgstr "Alle Bestellungen"
 #: lfs_theme/templates/lfs/portlets/filter.html
 msgid "active"
 msgstr "aktiv"
+
+#: lfs_theme/templates/lfs_theme/addons/stripe_card_fields.html
+msgid "Choose another payment method"
+msgstr "Andere Zahlungsart wählen"
