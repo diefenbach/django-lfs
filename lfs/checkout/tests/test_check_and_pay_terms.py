@@ -29,6 +29,16 @@ def test_order_is_refused_without_confirmed_terms(customer_client, shop_requires
     assert "confirm_toc" in response.context["checkout_form"].errors
 
 
+def test_the_terms_error_is_a_list_like_every_form_error(customer_client, shop_requires_terms):
+    """Callers that send the errors on as JSON (e.g. lfs-stripe) get one shape for all fields."""
+    shop_requires_terms(True)
+
+    response = customer_client.post(reverse("lfs_checkout_check_and_pay"), {})
+
+    errors = response.context["checkout_form"].errors.get_json_data()
+    assert errors["confirm_toc"] == [{"message": "Please confirm our terms and conditions", "code": ""}]
+
+
 def test_order_is_placed_with_confirmed_terms(customer_client, shop_requires_terms):
     shop_requires_terms(True)
 
