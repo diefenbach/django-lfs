@@ -1487,3 +1487,44 @@ msgstr "Alle Bestellungen"
 #: lfs_theme/templates/lfs/portlets/filter.html
 msgid "active"
 msgstr "aktiv"
+
+#: lfs_theme/templates/lfs_paypal/payment_error.html
+msgid "The payment did not work"
+msgstr "Die Zahlung hat nicht geklappt"
+
+#: lfs_theme/templates/lfs_paypal/payment_error.html
+msgid "Your payment with PayPal could not be completed."
+msgstr "Ihre Zahlung mit PayPal konnte nicht abgeschlossen werden."
+
+#: lfs_theme/templates/lfs_paypal/payment_error.html
+#: lfs_theme/templates/lfs_paypal/payment_cancelled.html
+msgid ""
+"Your order has not been sent yet and your cart is kept. You can try again or "
+"choose another payment method."
+msgstr ""
+"Ihre Bestellung ist noch nicht abgeschickt, Ihr Warenkorb bleibt erhalten. "
+"Sie können es noch einmal versuchen oder eine andere Zahlungsart wählen."
+
+#: lfs_theme/templates/lfs_paypal/payment_error.html
+msgid "If the problem persists, please contact us."
+msgstr "Wenn das Problem bleibt, wenden Sie sich bitte an uns."
+
+#: lfs_theme/templates/lfs_paypal/payment_cancelled.html
+msgid "Payment cancelled"
+msgstr "Zahlung abgebrochen"
+
+#: lfs_theme/templates/lfs_paypal/payment_cancelled.html
+msgid "You cancelled the payment at PayPal."
+msgstr "Sie haben die Zahlung bei PayPal abgebrochen."
+
+#: lfs_theme/templates/lfs_paypal/payment_cancelled.html
+msgid "If you have any questions, please contact us."
+msgstr "Wenn Sie Fragen haben, wenden Sie sich bitte an uns."
+
+#: lfs_theme/templates/lfs_paypal/back_to_checkout.html
+msgid "Back to “Review & order”"
+msgstr "Zurück zu „Prüfen & bestellen“"
+
+#: lfs_theme/templates/lfs_paypal/back_to_checkout.html
+msgid "Choose another payment method"
+msgstr "Andere Zahlungsart wählen"
