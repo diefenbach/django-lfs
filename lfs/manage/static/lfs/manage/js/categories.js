@@ -234,12 +234,15 @@ function saveCategoryStructure() {
             'X-Requested-With': 'XMLHttpRequest'
         }
     })
-    .then(response => response.json())
-    .then(data => {
-        // Server response verarbeitet
+    .then(async (response) => {
+        if (!response.ok) throw new Error(`Sorting the categories failed with status ${response.status}.`);
+        showMessages(await response.text());
     })
-    .catch(error => {
-        // Fehler beim Speichern
+    .catch((error) => {
+        // The tree shows an order that is not stored: say so and show the stored one again.
+        console.error(error);
+        showErrorMessage(categoriesList.querySelector('ul').dataset.sortError);
+        htmx.ajax('GET', window.location.href, {target: '#categories-list', select: '#categories-list'});
     });
 }
 

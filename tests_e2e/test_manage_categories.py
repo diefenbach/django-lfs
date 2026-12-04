@@ -149,6 +149,47 @@ def test_the_tree_can_be_sorted_again_after_a_search(manager_page: Page, shop) -
     ]
 
 
+def test_sorting_reports_that_it_was_saved(manager_page: Page, shop) -> None:
+    lights = category("Lights", position=10)
+    furniture = category("Furniture", position=20)
+    manager_page.goto(f"/manage/category/{lights.id}/data")
+    manager_page.locator("#toggle-dnd").click()
+
+    drag_above(
+        manager_page,
+        manager_page.locator(f"#category_{furniture.id} .drag-handle"),
+        manager_page.locator(f"#category_{lights.id}"),
+    )
+    expect(manager_page.get_by_text("The categories have been sorted.")).to_be_visible()
+
+
+def test_sorting_that_fails_says_so_and_shows_the_stored_tree_again(manager_page: Page, shop) -> None:
+    lights = category("Lights", position=10)
+    furniture = category("Furniture", position=20)
+    manager_page.goto(f"/manage/category/{lights.id}/data")
+    manager_page.locator("#toggle-dnd").click()
+    manager_page.route("**/manage/sort-categories*", lambda route: route.fulfill(status=500, body="Server Error"))
+    items = manager_page.locator("#level-1 > li .category-link")
+
+    start = manager_page.locator(f"#category_{furniture.id} .drag-handle").bounding_box()
+    end = manager_page.locator(f"#category_{lights.id}").bounding_box()
+    manager_page.mouse.move(start["x"] + 3, start["y"] + 3)
+    manager_page.mouse.down()
+    manager_page.mouse.move(end["x"] + end["width"] / 2, end["y"] + 2, steps=20)
+    manager_page.mouse.up()
+
+    expect(manager_page.get_by_text("The categories could not be sorted.")).to_be_visible()
+    expect(items).to_have_text(["Lights", "Furniture"])
+    # The tree from the server can be sorted again.
+    manager_page.unroute("**/manage/sort-categories*")
+    drag_above(
+        manager_page,
+        manager_page.locator(f"#category_{furniture.id} .drag-handle"),
+        manager_page.locator(f"#category_{lights.id}"),
+    )
+    assert list(Category.objects.order_by("position").values_list("name", flat=True)) == ["Furniture", "Lights"]
+
+
 def test_save_button_floats_at_bottom_of_screen_while_editing_category_data(manager_page: Page, shop) -> None:
     """The data form is taller than the screen; the save button stays reachable without scrolling to its end."""
     decking = Category.objects.create(name="Decking", slug="decking")

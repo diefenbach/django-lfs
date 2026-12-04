@@ -245,3 +245,32 @@ class CheckboxSelectAllManager {
         this.handleSelectAllChange();
     }
 }
+// The messages of a page (manage/snippets/messages.html) fade out after two seconds and are then removed.
+function dismissMessagesLater(root) {
+    root.querySelectorAll('.alert[data-auto-dismiss]').forEach((alert) => {
+        alert.removeAttribute('data-auto-dismiss');
+        setTimeout(() => alert.classList.remove('show'), 2000);
+        setTimeout(() => alert.remove(), 2500);
+    });
+}
+
+// Shows the messages of an answer to a script's request, rendered with manage/snippets/messages.html.
+function showMessages(html) {
+    const answer = document.createElement('div');
+    answer.innerHTML = html;
+    document.body.append(...answer.children);
+    dismissMessagesLater(document);
+}
+
+// Shows an error message the way the server renders one, for a failed request whose answer brings no message.
+function showErrorMessage(text) {
+    const alert = document.createElement('div');
+    alert.className = 'alert alert-danger position-fixed top-0 end-0 m-3 fade show';
+    alert.style.zIndex = '1050';
+    alert.dataset.autoDismiss = '';
+    alert.textContent = text;
+    document.body.append(alert);
+    dismissMessagesLater(document);
+}
+
+document.addEventListener('DOMContentLoaded', () => dismissMessagesLater(document));

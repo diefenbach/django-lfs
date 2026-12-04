@@ -313,7 +313,11 @@ class TestSort:
 
         response = manager.post(reverse("lfs_manage_sort_categories"), {"categories": data})
 
-        assert response.json()["message"] == "The categories have been sorted."
+        # The message comes with the answer, as on a form page, and is not shown again on the next page.
+        assert "The categories have been sorted." in response.content.decode()
+        assert (
+            "The categories have been sorted." not in manager.get(f"/manage/category/{lights.id}/data").content.decode()
+        )
         assert list(Category.objects.filter(parent=None).order_by("position").values_list("name", flat=True)) == [
             "Furniture",
             "Lamps",
@@ -322,10 +326,16 @@ class TestSort:
         # Lamps moved to the top, so it and its child are one level higher.
         assert [Category.objects.get(pk=c.pk).level for c in (lamps, desk_lamps)] == [1, 2]
 
-    def test_without_data_changes_nothing(self, manager):
+    def test_without_data_is_rejected(self, manager):
         response = manager.post(reverse("lfs_manage_sort_categories"))
 
-        assert response.json()["message"] == "No category data received."
+        assert response.status_code == 400
+        assert "sorted" not in response.content.decode()
+
+    def test_an_error_while_sorting_is_not_reported_as_success(self, manager):
+        """The error reaches Django's error handling and its log instead of an answer that looks fine."""
+        with pytest.raises(ValueError):
+            manager.post(reverse("lfs_manage_sort_categories"), {"categories": "category[lamps]=root"})
 
 
 def test_the_products_tab_ignores_unknown_ids(manager):
