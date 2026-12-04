@@ -7,25 +7,10 @@ from django.urls import reverse
 
 from lfs.customer.models import Customer
 from lfs.order.models import Order
-from lfs.payment.settings import BY_INVOICE
 
 from .test_checkout import address_data
 
 pytestmark = pytest.mark.django_db
-
-
-def test_the_one_page_checkout_ships_to_the_different_shipping_address(customer_client):
-    data = (
-        address_data("invoice", firstname="Bob")
-        | address_data("shipping", firstname="Alice", city="Munich", code="80331")
-        | {"no_shipping": "on", "payment_method": BY_INVOICE}
-    )
-
-    customer_client.post(reverse("lfs_checkout"), data)
-
-    order = Order.objects.get()
-    assert (order.invoice_address.firstname, order.shipping_address.firstname) == ("Bob", "Alice")
-    assert order.shipping_address.city == "Munich"
 
 
 def test_the_checkout_in_steps_ships_to_the_different_shipping_address(customer_client):
