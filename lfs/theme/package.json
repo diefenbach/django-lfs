@@ -9,6 +9,7 @@
         "vendor:htmx": "mkdir -p static/lfs_theme/vendor/htmx && cp node_modules/htmx.org/dist/htmx.min.js static/lfs_theme/vendor/htmx/",
         "vendor:update": "npm run vendor:clean && npm run vendor:bootstrap && npm run vendor:bootstrap-icons && npm run vendor:swiper && npm run vendor:htmx",
         "build:css": "sass static/lfs_theme/scss/lfs_theme.scss:static/lfs_theme/css/lfs_theme.css static/lfs_theme/scss/bootstrap-custom.scss:static/lfs_theme/vendor/bootstrap/bootstrap.min.css --style compressed --no-source-map --quiet-deps",
+        "watch:css": "npm run build:css -- --watch",
         "build": "npm run vendor:update && npm run build:css"
     },
     "dependencies": {
