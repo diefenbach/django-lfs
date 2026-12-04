@@ -118,10 +118,11 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 // The save pill (manage/snippets/save_pill.html) shows only while its form differs from the values it was loaded
-// with, or from the start when the page shows the form with errors; leaving the page then asks first. A text editor compares with the content it was set up with, because its
+// with, or from the start when the page shows the form with errors; leaving the page then asks first, except by saving
+// or by Cancel, which loads the page again. A text editor compares with the content it was set up with, because its
 // textarea is only written on submit.
 const loadedFormStates = new WeakMap();
-let submittedForm = null;
+let leavingForm = null;
 
 function formState(form) {
     return JSON.stringify([...new FormData(form)].map(([name, value]) => [name, value instanceof File ? value.name : value]));
@@ -140,6 +141,8 @@ function trackSavePills(root) {
         const rejected = form.querySelector('.is-invalid, .invalid-feedback, .alert-danger') !== null;
         loadedFormStates.set(form, rejected ? null : formState(form));
         pill.hidden = !rejected;
+        // Rows added to or removed from the form (the criteria tabs) change it without an input event.
+        new MutationObserver(() => updateSavePill(form)).observe(form, {childList: true, subtree: true});
     }
 }
 
@@ -151,14 +154,17 @@ function updateSavePill(form) {
 document.addEventListener('htmx:afterSettle', (event) => trackSavePills(event.detail.elt));
 document.addEventListener('input', (event) => updateSavePill(event.target.form));
 document.addEventListener('change', (event) => updateSavePill(event.target.form));
-// Reset puts the inputs back after the event.
-document.addEventListener('reset', (event) => setTimeout(() => updateSavePill(event.target)));
 document.addEventListener('submit', (event) => {
-    if (!event.defaultPrevented) submittedForm = event.target;
+    if (!event.defaultPrevented) leavingForm = event.target;
+});
+document.addEventListener('click', (event) => {
+    const cancel = event.target.closest('[data-save-pill-cancel]');
+    // A click with a modifier key opens the page elsewhere and stays here.
+    if (cancel && !event.ctrlKey && !event.metaKey && !event.shiftKey) leavingForm = cancel.closest('form');
 });
 window.addEventListener('beforeunload', (event) => {
     const unsaved = [...document.querySelectorAll('.lfs-action-bar:not([hidden])')]
-        .some((pill) => pill.closest('form') !== submittedForm);
+        .some((pill) => pill.closest('form') !== leavingForm);
     if (unsaved) event.preventDefault();
 });
 

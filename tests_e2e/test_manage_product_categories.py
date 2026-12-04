@@ -39,7 +39,7 @@ def test_manager_assigns_categories_with_chips_tree_and_filter(manager_page: Pag
     expect(pill).to_be_visible()
     manager_page.get_by_label("Lamps").check()
     expect(chips).to_have_text("Interior › Lamps")
-    pill.get_by_role("button", name="Cancel").click()
+    pill.get_by_role("link", name="Cancel").click()
     expect(chips).to_have_text("Garden › Fences › Wooden")
     expect(manager_page.get_by_label("Lamps")).not_to_be_checked()
     expect(manager_page.get_by_label("Garden")).to_be_visible()

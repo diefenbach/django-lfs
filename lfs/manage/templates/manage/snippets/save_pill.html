@@ -4,13 +4,14 @@ The save and cancel buttons of a form, floating as a pill at the bottom of the s
 it (class lfs-action-bar in _layout.scss). Include it inside the <form>:
 {% include "manage/snippets/save_pill.html" %}
 It starts hidden; shared.js shows it while the form differs from the values it was loaded with and asks before
-leaving the page then. Cancel is a reset button: it puts the inputs back to the stored values; TinyMCE resets its
-editors on the form's reset event itself.
+leaving the page then. Cancel loads the page again, so it shows the stored values also where a reset of the form
+cannot bring them back: after a rejected save, whose page holds only the rejected values, and on the criteria tabs,
+whose rows come and go.
 {% endcomment %}
 <div class="lfs-action-bar" hidden>
-    <button type="reset" class="btn btn-outline-secondary rounded-pill">
+    <a href="{{ request.get_full_path }}" class="btn btn-outline-secondary rounded-pill" data-save-pill-cancel>
         {% trans "Cancel" %}
-    </button>
+    </a>
     <button type="submit" class="btn btn-primary rounded-pill">
         <i class="bi bi-save" aria-hidden="true"></i>
         {% trans "Save" %}

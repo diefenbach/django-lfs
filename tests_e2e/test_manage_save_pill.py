@@ -4,6 +4,8 @@ unsaved changes asks first."""
 from playwright.sync_api import Dialog, Page, expect
 
 from lfs.catalog.models import Category
+from lfs.criteria.models import CartPriceCriterion
+from lfs.discounts.models import Discount
 
 
 def test_save_pill_shows_while_the_form_differs_from_the_stored_values(manager_page: Page, shop) -> None:
@@ -21,7 +23,7 @@ def test_save_pill_shows_while_the_form_differs_from_the_stored_values(manager_p
     expect(pill).to_be_hidden()
 
     title.fill("New title")
-    pill.get_by_role("button", name="Cancel").click()
+    pill.get_by_role("link", name="Cancel").click()
     expect(title).to_have_value("Old title")
     expect(pill).to_be_hidden()
 
@@ -39,7 +41,7 @@ def test_editing_the_text_editor_shows_the_save_pill(manager_page: Page, shop) -
     editor.press_sequentially(" Oiled.")
     expect(pill).to_be_visible()
 
-    pill.get_by_role("button", name="Cancel").click()
+    pill.get_by_role("link", name="Cancel").click()
     expect(editor).to_have_text("Hard wood.")
     expect(pill).to_be_hidden()
 
@@ -84,3 +86,56 @@ def test_save_pill_shows_right_away_when_saving_failed(manager_page: Page, shop)
     expect(manager_page.locator(".lfs-action-bar")).to_be_visible()
     decking.refresh_from_db()
     assert decking.slug == "decking"
+
+
+def test_cancel_after_a_failed_save_brings_back_the_stored_values(manager_page: Page, shop) -> None:
+    """The page of a rejected save holds only the rejected values; Cancel loads the stored ones again, without asking
+    before leaving."""
+    decking = Category.objects.create(name="Decking", slug="decking")
+    dialogs: list[str] = []
+    manager_page.on("dialog", lambda dialog: (dialogs.append(dialog.type), dialog.dismiss()))
+    manager_page.goto(f"/manage/category/{decking.id}/data")
+    manager_page.get_by_label("Slug").fill("terrace decking")
+    manager_page.get_by_role("button", name="Save", exact=True).click()
+    expect(manager_page.locator(".invalid-feedback")).to_be_visible()
+
+    manager_page.locator(".lfs-action-bar").get_by_role("link", name="Cancel").click()
+
+    expect(manager_page.get_by_label("Slug")).to_have_value("decking")
+    expect(manager_page.locator(".invalid-feedback")).to_be_hidden()
+    expect(manager_page.locator(".lfs-action-bar")).to_be_hidden()
+    assert dialogs == []
+
+
+def test_cancel_removes_an_added_criterion(manager_page: Page, shop) -> None:
+    summer = Discount.objects.create(name="Summer sale", value=10.0)
+    manager_page.goto(f"/manage/discount/{summer.id}/criteria")
+    pill = manager_page.locator(".lfs-action-bar")
+    rows = manager_page.locator("tbody.criteria tr.criterion")
+    expect(pill).to_be_hidden()
+
+    manager_page.get_by_role("button", name="Add criterion").click()
+    expect(rows).to_have_count(1)
+    expect(pill).to_be_visible()
+
+    pill.get_by_role("link", name="Cancel").click()
+    expect(rows).to_have_count(0)
+    expect(pill).to_be_hidden()
+    assert list(summer.get_criteria()) == []
+
+
+def test_removing_a_criterion_is_stored_with_the_save_pill(manager_page: Page, shop) -> None:
+    summer = Discount.objects.create(name="Summer sale", value=10.0)
+    CartPriceCriterion.objects.create(content=summer, operator=CartPriceCriterion.GREATER_THAN, value=50)
+    manager_page.goto(f"/manage/discount/{summer.id}/criteria")
+    pill = manager_page.locator(".lfs-action-bar")
+    rows = manager_page.locator("tbody.criteria tr.criterion")
+    expect(rows).to_have_count(1)
+    expect(pill).to_be_hidden()
+
+    rows.first.locator(".criterion-delete-button").click()
+    expect(rows).to_have_count(0)
+    pill.get_by_role("button", name="Save", exact=True).click()
+
+    expect(pill).to_be_hidden()
+    assert list(summer.get_criteria()) == []
