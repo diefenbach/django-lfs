@@ -247,7 +247,8 @@ def terms_confirmed(request: HttpRequest, checkout_form: forms.Form) -> bool:
     """
     if not lfs.core.utils.get_default_shop(request).confirm_toc or "confirm_toc" in request.POST:
         return True
-    checkout_form.errors["confirm_toc"] = _("Please confirm our terms and conditions")
+    # A list like every form error; add_error() is not possible, the form has no field confirm_toc.
+    checkout_form.errors["confirm_toc"] = checkout_form.error_class([_("Please confirm our terms and conditions")])
     return False
 
 
