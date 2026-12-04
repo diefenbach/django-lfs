@@ -16,6 +16,7 @@
     {% endif %}
     {% if page.get_meta_description %}
         <meta name="description" content="{{ page.get_meta_description }}" />
+        <meta property="og:description" content="{{ page.get_meta_description }}">
     {% endif %}
 {% endblock %}
 

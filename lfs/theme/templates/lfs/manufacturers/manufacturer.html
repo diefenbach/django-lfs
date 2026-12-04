@@ -17,6 +17,7 @@
     {% endif %}
     {% if manufacturer.get_meta_description %}
         <meta name="description" content="{{ manufacturer.get_meta_description }}" />
+        <meta property="og:description" content="{{ manufacturer.get_meta_description }}">
     {% endif %}
 {% endblock %}
 

@@ -29,12 +29,13 @@
                             {% with size=product.image|thumbnail_size:"200x200" %}
                             <img alt="{{ product.name }}"
                                  src="{{ product.image.url_200x200 }}"
+                                 {% if not forloop.parentloop.first %}loading="lazy"{% endif %}
                                  {% if size %}width="{{ size.0 }}" height="{{ size.1 }}"{% endif %}/>
                             {% endwith %}
                         {% endif %}
                     </div>
                     <div class="product-info col-12">
-                        <h2 class="product-title"><a class="stretched-link" href="{% url 'lfs_product' product.slug %}">{{ product.name }}</a></h2>
+                        <h3 class="product-title"><a class="stretched-link" href="{% url 'lfs_product' product.slug %}">{{ product.name }}</a></h3>
                         <div class="product-description">{{ product.obj.get_short_description|safe }}</div>
                         <div class="product-price">
                             {% if price_starting_from %}{% trans 'from' %}{% endif %}
