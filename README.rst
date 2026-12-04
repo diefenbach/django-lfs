@@ -54,7 +54,8 @@ Features
   example by cart value, country, weight or package dimensions.
 
 **Checkout and orders**
-  A one-page checkout, order management with states, and order mails.
+  A checkout in three steps (addresses, shipping and payment, check and pay), order management with states, and
+  order mails.
 
 **Marketing**
   Vouchers, discounts, top sellers, featured products and product reviews.

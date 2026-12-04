@@ -1,5 +1,5 @@
 """The checkout through real requests: where the dispatcher sends a customer, logging in or registering on the way,
-the three steps (addresses, payment and shipping, check and pay) and the one page checkout, vouchers, the thank you
+the three steps (addresses, payment and shipping, check and pay), vouchers, the thank you
 page, and the ajax requests that update the customer while they fill in the forms."""
 
 import json
@@ -51,11 +51,6 @@ def address_data(prefix: str, country: str = "DE", **fields) -> dict[str, str]:
     return {f"{prefix}-{key}": value for key, value in values.items()}
 
 
-# The one page checkout always sends the shipping address form, hidden unless "Different shipping address"
-# (no_shipping) is ticked, filled with the customer's current shipping address.
-HIDDEN_SHIPPING = address_data("shipping", firstname="Jane", line1="Garden Way 1", city="Berlin", code="10115")
-
-
 def json_of(response) -> dict:
     return json.loads(response.content)
 
@@ -96,13 +91,19 @@ class TestDispatcher:
 class TestLogin:
     url = reverse("lfs_checkout_login")
 
-    def test_a_logged_in_customer_is_sent_on_to_the_checkout(self, customer_client):
-        assert customer_client.get(self.url)["Location"] == reverse("lfs_checkout")
+    def test_a_logged_in_customer_is_sent_on_to_the_addresses(self, customer_client):
+        assert customer_client.get(self.url)["Location"] == reverse("lfs_checkout_addresses")
 
     def test_a_shop_for_anonymous_checkout_skips_the_login(self, client, shop):
         set_checkout_type(shop, CHECKOUT_TYPE_ANON)
 
-        assert client.get(self.url)["Location"] == reverse("lfs_checkout")
+        assert client.get(self.url)["Location"] == reverse("lfs_checkout_addresses")
+
+
+def test_the_old_checkout_url_leads_into_the_checkout_in_steps(customer_client):
+    """Old links and bookmarks to /checkout/ (e.g. "back to the checkout" of lfs-paypal) must not end in the removed
+    one page checkout."""
+    assert customer_client.get(reverse("lfs_checkout"))["Location"] == reverse("lfs_checkout_dispatcher")
 
     def test_offers_anonymous_checkout_unless_the_shop_requires_an_account(self, client, shop):
         assert client.get(self.url).context["anonymous_checkout"] is True
@@ -185,6 +186,35 @@ class TestAddresses:
         assert customer.selected_invoice_address.city == "Hamburg"
         shipping = customer.selected_shipping_address
         assert (shipping.firstname, shipping.city, shipping.zip_code) == ("Alice", "Munich", "80331")
+
+    def test_shows_the_address_forms_of_the_customers_countries(self, customer_client, customer):
+        customer.selected_invoice_address.country = Country.objects.get(code="us")
+        customer.selected_invoice_address.save()
+        customer.selected_shipping_address.country = Country.objects.get(code="ie")
+        customer.selected_shipping_address.save()
+
+        response = customer_client.get(self.url)
+
+        assert "Washington" in response.context["invoice_address_inline"]  # a US state
+        assert "Offaly" in response.context["shipping_address_inline"]  # an Irish county
+
+    @pytest.mark.parametrize(
+        "country, postal",
+        [
+            ("DE", {"code": "20095"}),
+            ("NL", {"code": "1012 PL"}),  # no state
+            ("IE", {"state": "carlow"}),  # no postal code
+        ],
+    )
+    def test_places_the_order_in_countries_with_different_address_forms(self, customer_client, country, postal):
+        data = address_data("invoice", country, phone="111", email="a@example.com", **postal)
+
+        customer_client.post(self.url, data)
+        response = customer_client.post(reverse("lfs_checkout_check_and_pay"))
+
+        assert response["Location"] == reverse("lfs_thank_you")
+        invoice = Order.objects.get().invoice_address
+        assert (invoice.country.code, invoice.phone, invoice.email) == (country.lower(), "111", "a@example.com")
 
     def test_an_incomplete_address_stays_on_the_page_and_saves_nothing(self, customer_client, customer):
         response = customer_client.post(self.url, address_data("invoice", lastname=""))
@@ -321,24 +351,6 @@ class TestVouchers:
 
         assert Order.objects.get().price == 101.0
 
-    def test_the_one_page_checkout_refuses_an_expired_voucher(self, customer_client, voucher):
-        voucher.end_date = TODAY - datetime.timedelta(days=1)
-        voucher.save()
-        data = address_data("invoice") | HIDDEN_SHIPPING | {"payment_method": BY_INVOICE, "voucher": "TEN"}
-
-        response = customer_client.post(reverse("lfs_checkout"), data)
-
-        assert response.status_code == 200
-        assert not Order.objects.exists()
-
-    def test_the_one_page_checkout_refuses_an_unknown_voucher(self, customer_client):
-        data = address_data("invoice") | HIDDEN_SHIPPING | {"payment_method": BY_INVOICE, "voucher": "NONE"}
-
-        response = customer_client.post(reverse("lfs_checkout"), data)
-
-        assert response.status_code == 200
-        assert not Order.objects.exists()
-
 
 class TestThankYou:
     def test_shows_the_order_once_and_forgets_the_voucher(self, customer_client):
@@ -354,69 +366,6 @@ class TestThankYou:
         assert first.context["order_tracking"]["value"] == Order.objects.get().price
         assert second.context["order"] is None
         assert "voucher" not in customer_client.session
-
-
-class TestOnePageCheckout:
-    url = reverse("lfs_checkout")
-
-    def test_without_a_cart_goes_back_to_the_cart(self, client, shop):
-        assert client.get(self.url)["Location"] == reverse("lfs_cart")
-
-    def test_a_visitor_must_log_in_when_the_shop_requires_an_account(self, visitor_client, shop):
-        set_checkout_type(shop, CHECKOUT_TYPE_AUTH)
-
-        assert visitor_client.get(self.url)["Location"] == reverse("lfs_checkout_login")
-
-    def test_shows_the_address_forms_of_the_customers_countries(self, customer_client, customer):
-        customer.selected_invoice_address.country = Country.objects.get(code="us")
-        customer.selected_invoice_address.save()
-        customer.selected_shipping_address.country = Country.objects.get(code="ie")
-        customer.selected_shipping_address.save()
-
-        response = customer_client.get(self.url)
-
-        assert "Washington" in response.context["invoice_address_inline"]  # a US state
-        assert "Offaly" in response.context["shipping_address_inline"]  # an Irish county
-
-    @pytest.mark.parametrize(
-        "country, postal",
-        [
-            ("DE", {"code": "20095"}),
-            ("NL", {"code": "1012 PL"}),  # no state
-            ("IE", {"state": "carlow"}),  # no postal code
-        ],
-    )
-    def test_places_the_order_in_countries_with_different_address_forms(self, customer_client, country, postal):
-        data = (
-            address_data("invoice", country, phone="111", email="a@example.com", **postal)
-            | HIDDEN_SHIPPING
-            | {"payment_method": BY_INVOICE}
-        )
-
-        response = customer_client.post(self.url, data)
-
-        assert response["Location"] == reverse("lfs_thank_you")
-        invoice = Order.objects.get().invoice_address
-        assert (invoice.country.code, invoice.phone, invoice.email) == (country.lower(), "111", "a@example.com")
-
-    def test_without_a_shipping_address_ships_to_the_invoice_address(self, customer_client, customer):
-        data = address_data("invoice", city="Hamburg") | HIDDEN_SHIPPING | {"payment_method": BY_INVOICE}
-
-        customer_client.post(self.url, data)
-
-        customer = Customer.objects.get(pk=customer.pk)
-        shipping = customer.selected_shipping_address
-        assert shipping.pk != customer.selected_invoice_address.pk
-        assert (shipping.firstname, shipping.city) == ("Bob", "Hamburg")
-        assert Order.objects.get().shipping_address.city == "Hamburg"
-
-    def test_an_incomplete_address_places_no_order(self, customer_client):
-        data = address_data("invoice", city="") | HIDDEN_SHIPPING | {"payment_method": BY_INVOICE}
-
-        response = customer_client.post(self.url, data)
-
-        assert response.status_code == 200
-        assert not Order.objects.exists()
 
 
 class TestUpdatesWhileFillingIn:

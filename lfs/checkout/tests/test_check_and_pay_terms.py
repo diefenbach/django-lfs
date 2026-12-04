@@ -1,5 +1,4 @@
-"""Both checkouts (check and pay, one page) place an order only after the customer confirms the terms, if the shop
-asks for it."""
+"""Check and pay places an order only after the customer confirms the terms, if the shop asks for it."""
 
 import pytest
 from django.urls import reverse
@@ -44,12 +43,3 @@ def test_order_is_placed_without_confirmation_when_the_shop_does_not_ask(custome
     customer_client.post(reverse("lfs_checkout_check_and_pay"), {})
 
     assert Order.objects.count() == 1
-
-
-def test_one_page_checkout_asks_for_the_terms_too(customer_client, shop_requires_terms):
-    shop_requires_terms(True)
-
-    response = customer_client.post(reverse("lfs_checkout"), {})
-
-    assert Order.objects.count() == 0
-    assert "confirm_toc" in response.context["checkout_form"].errors
