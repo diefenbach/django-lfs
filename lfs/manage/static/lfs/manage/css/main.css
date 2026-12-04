@@ -123,6 +123,11 @@
   color: inherit;
 }
 
+/* The category that is open in the main area */
+.item-content a.selected {
+  font-weight: 600;
+}
+
 /* Ebene 1 - Hauptpunkte */
 .level-1 {
   list-style: none;

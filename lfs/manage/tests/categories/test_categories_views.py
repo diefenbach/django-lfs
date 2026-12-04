@@ -88,6 +88,16 @@ class TestStartAndTree:
         assert children_state(html, lamps) == "expanded"
         assert children_state(html, furniture) == "collapsed"
 
+    def test_marks_only_the_open_category_as_current(self, manager):
+        lights = category("Lights")
+        lamps = category("Lamps", parent=lights)
+
+        html = manager.get(reverse("lfs_manage_category", kwargs={"id": lamps.id})).content.decode()
+
+        assert re.findall(r'id="category_(\d+)"(?:(?!id="category_).)*?aria-current="page"', html, re.S) == [
+            str(lamps.id)
+        ]
+
     def test_search_results_stay_expanded(self, manager):
         """Collapsed results would hide the matches the manager searched for."""
         lights = category("Lights")
