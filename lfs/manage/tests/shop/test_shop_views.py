@@ -3,6 +3,7 @@ values, the order numbers, SEO and portlets. Whether the carousel tab appears is
 test_shop_carousel_optional.py."""
 
 import io
+import re
 
 import pytest
 from django.contrib.messages import get_messages
@@ -10,6 +11,7 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.urls import reverse
 from PIL import Image
 
+from lfs.catalog.models import Category, Product, StaticBlock
 from lfs.core.models import Country, Shop
 from lfs.core.utils import get_default_shop
 from lfs_order_numbers.models import OrderNumberGenerator
@@ -66,6 +68,30 @@ class TestData:
         assert (shop().name, shop().get_notification_emails()) == ("Lamp shop", ["a@example.com", "b@example.com"])
         assert response["Location"] == self.URL
         assert messages_of(response) == ["Shop data has been saved."]
+
+    def test_links_the_chosen_static_block_for_editing(self, manager):
+        """Next to the select the manager opens the start page's block directly; after saving it they come back."""
+        welcome = StaticBlock.objects.create(name="Welcome", html="<p>Welcome</p>")
+        Shop.objects.filter(pk=shop().pk).update(static_block=welcome)
+
+        html = manager.get(self.URL).content.decode()
+
+        assert f'href="{reverse("lfs_manage_static_block", kwargs={"id": welcome.id})}?next={self.URL}"' in html
+
+    def test_names_the_other_users_of_the_start_page_block(self, manager):
+        """A change to the block shows on these pages too."""
+        welcome = StaticBlock.objects.create(name="Welcome", html="<p>Welcome</p>")
+        Shop.objects.filter(pk=shop().pk).update(static_block=welcome)
+        lights = Category.objects.create(name="Lights", slug="lights", static_block_above=welcome)
+        lamp = Product.objects.create(name="Lamp", slug="lamp", static_block=welcome)
+
+        html = manager.get(self.URL).content.decode()
+
+        usage = re.search(r'id="id_static_block_helptext"[^>]*>(.*?)</div>', html, re.S).group(1)
+        assert re.findall(r'<a href="([^"]+)">([^<]+)</a>', usage) == [
+            (reverse("lfs_manage_category", kwargs={"id": lights.id}), "Lights"),
+            (reverse("lfs_manage_product_data", kwargs={"id": lamp.id}), "Lamp"),
+        ]
 
     def test_refuses_an_invalid_sender_address(self, manager):
         data = form_data(manager.get(self.URL)) | {"from_email": "not an address"}

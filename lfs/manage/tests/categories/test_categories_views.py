@@ -14,6 +14,8 @@ from django.urls import reverse
 from PIL import Image
 
 from lfs.catalog.models import Category, Product, StaticBlock
+from lfs.core.models import Shop
+from lfs.core.utils import get_default_shop
 from lfs.manufacturer.models import Manufacturer
 
 pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("media_root")]
@@ -150,6 +152,22 @@ class TestCategory:
         assert f'href="{reverse("lfs_manage_static_block", kwargs={"id": guide.id})}?next={url}"' in html
         assert f'href="{reverse("lfs_manage_static_block", kwargs={"id": intro.id})}"' not in html
 
+    def test_marks_the_static_block_selects_for_search_with_the_saved_block(self, manager):
+        """The page turns these selects into searchable ones and shows a block's other users only while the saved
+        block is chosen, so each select must say which block is saved."""
+        guide = StaticBlock.objects.create(name="Guide", html="<p>Guide</p>")
+        lights = category("Lights")
+        Category.objects.filter(pk=lights.pk).update(static_block_below=guide)
+
+        html = manager.get(reverse("lfs_manage_category", kwargs={"id": lights.id})).content.decode()
+
+        above = re.search(r'<select name="static_block_above"[^>]*>', html).group(0)
+        below = re.search(r'<select name="static_block_below"[^>]*>', html).group(0)
+        assert " data-static-block-select" in above
+        assert 'data-saved-value=""' in above
+        assert " data-static-block-select" in below
+        assert f'data-saved-value="{guide.id}"' in below
+
     def test_names_the_other_categories_that_use_the_chosen_static_block(self, manager):
         """A change to the block shows in these categories too, above or below their products."""
         guide = StaticBlock.objects.create(name="Guide", html="<p>Guide</p>")
@@ -169,6 +187,21 @@ class TestCategory:
         assert links == [
             (reverse("lfs_manage_category", kwargs={"id": bulbs.id}), "Bulbs"),
             (reverse("lfs_manage_category", kwargs={"id": lamps.id}), "Lamps"),
+        ]
+
+    def test_names_the_products_and_the_start_page_that_use_the_chosen_static_block(self, manager):
+        guide = StaticBlock.objects.create(name="Guide", html="<p>Guide</p>")
+        lights = category("Lights")
+        Category.objects.filter(pk=lights.pk).update(static_block_below=guide)
+        lamp = Product.objects.create(name="Lamp", slug="lamp", static_block=guide)
+        Shop.objects.filter(pk=get_default_shop().pk).update(static_block=guide)
+
+        html = manager.get(reverse("lfs_manage_category", kwargs={"id": lights.id})).content.decode()
+
+        usage = re.search(r'id="id_static_block_below_helptext"[^>]*>(.*?)</div>', html, re.S).group(1)
+        assert re.findall(r'<a href="([^"]+)">([^<]+)</a>', usage) == [
+            (reverse("lfs_manage_shop_data"), "Start page"),
+            (reverse("lfs_manage_product_data", kwargs={"id": lamp.id}), "Lamp"),
         ]
 
     def test_says_nothing_when_no_other_category_uses_the_static_block(self, manager):

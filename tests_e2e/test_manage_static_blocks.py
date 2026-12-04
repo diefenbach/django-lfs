@@ -136,3 +136,16 @@ def test_editor_speaks_the_language_of_the_management(manager_page: Page, static
     manager_page.goto(f"/manage/static-block/{static_block.id}/data")
 
     expect(manager_page.locator(".tox-tinymce").get_by_role("button", name="Fett")).to_be_visible()
+
+
+def test_manager_searches_static_blocks_in_sidebar(manager_page: Page, static_block: StaticBlock) -> None:
+    StaticBlock.objects.create(name="Returns policy")
+    manager_page.goto(f"/manage/static-block/{static_block.id}/data")
+    sidebar = manager_page.get_by_role("complementary")
+    expect(sidebar.get_by_role("link", name="Returns policy")).to_be_visible()
+
+    sidebar.get_by_role("searchbox", name="Search static blocks").fill("Shipping")
+
+    expect(sidebar.get_by_role("link", name="Returns policy")).to_be_hidden()
+    expect(sidebar.get_by_role("link", name="Shipping info")).to_be_visible()
+    expect(manager_page).to_have_url(re.compile(r"\?q=Shipping$"))

@@ -39,3 +39,20 @@
         padding: 0 0.25rem;
     }
 }
+// The pencil beside a static block select is hidden while no block is chosen; its d-flex would show it anyway. The
+// select then ends the input group and keeps its round right corners; Tom Select puts its control into a .ts-wrapper
+// beside the hidden select.
+.input-group > .btn[hidden] {
+    display: none !important;
+}
+
+.input-group > .form-select:has(+ .btn[hidden]),
+.input-group > .ts-wrapper:has(+ .btn[hidden]) > .ts-control {
+    border-top-right-radius: var(--bs-border-radius);
+    border-bottom-right-radius: var(--bs-border-radius);
+}
+
+// Tom Select's list of blocks opens downwards; above the fixed footer (z-index 1030) and the floating save pill.
+.ts-dropdown {
+    z-index: 1035;
+}

@@ -17,14 +17,14 @@
                             name="q"
                             value="{{ search_query }}"
                             hx-get="{{ request.path }}"
-                            hx-target="#navigation"
-                            hx-select="#navigation"
+                            hx-target="#static-blocks-list"
+                            hx-select="#static-blocks-list"
                             hx-trigger="input changed delay:300ms, keyup[key=='Escape'] delay:100ms"
                             hx-include="this"
                             hx-push-url="true"
                             aria-label="{% trans 'Search static blocks' %}">
                     </div>
-                    <div class="list-group">
+                    <div class="list-group" id="static-blocks-list">
                         {% for sb in static_blocks %}
                             <a class="list-group-item list-group-item-action {% if static_block.id == sb.id %}active{% endif %}"
                                href="{% url 'lfs_manage_static_block' sb.id %}?q={{ search_query }}">

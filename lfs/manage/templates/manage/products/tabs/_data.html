@@ -432,6 +432,9 @@
                     {{ form.static_block.label }}
                 </label>
                 {{ form.static_block }}
+                {% if form.static_block.help_text %}
+                    <div id="id_static_block_helptext" class="form-text">{{ form.static_block.help_text }}</div>
+                {% endif %}
                 {% if form.static_block.errors %}
                     <div class="invalid-feedback d-block">
                         {{ form.static_block.errors }}
