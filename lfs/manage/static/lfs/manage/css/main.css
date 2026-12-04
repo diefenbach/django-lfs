@@ -338,6 +338,12 @@
   display: block;
 }
 
+/* While drag & drop is unlocked, an empty list of children is a small drop area under its category: a category
+   dropped there becomes its first child. Without a height the pointer can hardly hit it. */
+.lfs-categories:not(.dnd-locked) :is(.level-2, .level-3, .level-4):not(:has(> li)) {
+  min-height: 1rem;
+}
+
 /* Drag & Drop Cursor States */
 .hierarchical-categories-sidebar .drag-handle {
   cursor: grab;
