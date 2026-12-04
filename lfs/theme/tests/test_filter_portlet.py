@@ -102,3 +102,17 @@ def test_button_shows_how_many_filters_are_set(client, fences):
     client.post(reverse("lfs_set_price_filter", args=["fences"]), {"min": "1", "max": "100"})
 
     assert re.search(r'class="[^"]*filter-active-count[^"]*">\s*3\b', toggle(client))
+
+
+def test_filters_replace_the_product_list_instead_of_nesting_a_new_one_in_it(client, fences):
+    """With innerHTML the fetched `.cpd` row landed inside the old one: two nested rows, a narrower grid."""
+    colour = Property.objects.get(name="Colour")
+    red = PropertyOption.objects.get(name="Red")
+    client.get(reverse("lfs_set_product_filter", args=["fences", PropertyGroup.objects.get().pk, colour.pk, red.pk]))
+    client.post(reverse("lfs_set_price_filter", args=["fences"]), {"min": "1", "max": "100"})
+    html = client.get(reverse("lfs_category", kwargs={"slug": "fences"})).content.decode()
+    start = html.index('id="portlet-filter"')
+    tags = re.findall(r'<[a-z]+\b[^>]*hx-target="\.cpd"[^>]*>', html[start:])
+
+    assert len(tags) >= 4  # price filter (reset and form), a property option, the property reset, reset all
+    assert all(re.search(r'hx-swap="outerHTML\b', tag) for tag in tags), tags
