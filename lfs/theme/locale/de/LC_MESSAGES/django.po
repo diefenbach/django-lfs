@@ -446,7 +446,7 @@ msgstr "Keine Produkte vorhanden."
 #: templates/lfs/checkout/empty_page_checkout.html:21
 #: templates/lfs/contact/contact_form_sent.html:20
 msgid "Go on shopping"
-msgstr "Weiter Einkaufen"
+msgstr "Weiter einkaufen"
 
 #: templates/lfs/checkout/login.html:18 templates/lfs/customer/login.html:18
 msgid "Please select!"
@@ -1426,7 +1426,7 @@ msgstr "Zum bewerteten Produkt"
 
 #: templates/reviews/thank_you.html:14
 msgid "Go to Shop"
-msgstr "Weiter Einkaufen"
+msgstr "Weiter einkaufen"
 
 #: templates/lfs/catalog/categories/product/products_navigation.html:3
 msgid "Pagination"
@@ -1528,3 +1528,19 @@ msgstr "Zurück zu „Prüfen & bestellen“"
 #: lfs_theme/templates/lfs_paypal/back_to_checkout.html
 msgid "Choose another payment method"
 msgstr "Andere Zahlungsart wählen"
+
+#: lfs_theme/templates/lfs/checkout/thank_you_page.html
+msgid "Thank you for your order!"
+msgstr "Vielen Dank für Ihre Bestellung!"
+
+#: lfs_theme/templates/lfs/checkout/thank_you_page.html
+msgid "Your order"
+msgstr "Ihre Bestellung"
+
+#: lfs_theme/templates/lfs/checkout/thank_you_page.html
+msgid "Order number"
+msgstr "Bestellnummer"
+
+#: lfs_theme/templates/lfs/checkout/thank_you_page.html
+msgid "My orders"
+msgstr "Meine Bestellungen"
