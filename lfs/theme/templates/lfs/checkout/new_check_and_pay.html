@@ -96,9 +96,10 @@
                     </div>
                 {% endif %}
                 <div class="text-end mt-5">
+                    {# Payment add-ons (lfs-stripe) show the spinner with style.display; the hidden attribute would win over it (Bootstrap: display:none !important). #}
                     <button class="btn btn-primary" id="pay-button">
                         <i class="pe-2 bi bi-cart-check-fill" id="cart-icon" aria-hidden="true"></i>
-                        <span class="spinner-border spinner-border-sm me-2" role="status" id="loading-spinner" hidden>
+                        <span class="spinner-border spinner-border-sm me-2" role="status" id="loading-spinner" style="display: none;">
                             <span class="visually-hidden">{% trans 'Loading...' %}</span>
                         </span>
                         {% trans 'Buy now' %}

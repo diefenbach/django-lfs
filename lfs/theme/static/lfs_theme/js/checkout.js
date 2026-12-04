@@ -37,7 +37,30 @@ const changeVoucher = async (url, body) => {
     }
 };
 
+/**
+ * Show or hide the spinner in the buy button. While it spins, the button is locked, so the order goes out once.
+ * Uses style.display like the payment add-ons (lfs-stripe), which toggle the same elements.
+ */
+const showPaySpinner = (busy) => {
+    const button = document.getElementById('pay-button');
+    const icon = document.getElementById('cart-icon');
+    const spinner = document.getElementById('loading-spinner');
+    if (!button || !icon || !spinner) return;
+    button.disabled = busy;
+    icon.style.display = busy ? 'none' : '';
+    spinner.style.display = busy ? 'inline-block' : 'none';
+};
+
 document.addEventListener('DOMContentLoaded', () => {
+    // Sending the order: a payment add-on that sends it itself (lfs-stripe) prevents the default and runs its own spinner.
+    document.addEventListener('submit', (event) => {
+        if (!event.defaultPrevented && event.target.querySelector('#pay-button')) showPaySpinner(true);
+    });
+    // Coming back with the browser's back button (e.g. from PayPal) restores the page as it was: unlock the button.
+    window.addEventListener('pageshow', (event) => {
+        if (event.persisted) showPaySpinner(false);
+    });
+
     document.addEventListener('change', (event) => {
         if (event.target.matches('#id_no_shipping')) {
             const shippingAddress = document.querySelector('.shipping-address');
