@@ -127,3 +127,12 @@ def test_manager_deletes_several_files(manager_page: Page, static_block_with_fil
     expect(manager_page.get_by_text("Files have been deleted successfully.")).to_be_visible()
     expect(manager_page.get_by_label("Select file")).to_have_count(1)
     assert file_titles(static_block_with_files) == ["File 2"]
+
+
+def test_editor_speaks_the_language_of_the_management(manager_page: Page, static_block: StaticBlock, settings) -> None:
+    """TinyMCE came only in English; a German shop now gets German buttons."""
+    settings.LANGUAGE_CODE = "de"
+
+    manager_page.goto(f"/manage/static-block/{static_block.id}/data")
+
+    expect(manager_page.locator(".tox-tinymce").get_by_role("button", name="Fett")).to_be_visible()

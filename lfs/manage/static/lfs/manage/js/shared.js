@@ -48,10 +48,33 @@ document.addEventListener('htmx:configRequest', function(evt) {
     }
 });
 
+// The language of the management as set by Django on <html lang>, e.g. "de" or "es-mx".
+function managementLanguage() {
+    return (document.documentElement.lang || 'en').toLowerCase();
+}
+
+// TinyMCE language files shipped in vendor/tinymce/langs (copied by `npm run vendor:tinymce-i18n`, see package.json),
+// keyed by Django language code. Other languages keep TinyMCE's English.
+const TINYMCE_LANGUAGES = {
+    'cs': 'cs', 'de': 'de', 'es': 'es', 'es-mx': 'es-MX', 'fr': 'fr-FR',
+    'it': 'it', 'nl': 'nl', 'pl': 'pl', 'ro': 'ro', 'ru': 'ru'
+};
+
+function tinymceLanguage() {
+    const language = managementLanguage();
+    return TINYMCE_LANGUAGES[language] || TINYMCE_LANGUAGES[language.split('-')[0]];
+}
+
+// The date picker's locale if its file is loaded (vendor/flatpickr/l10n), otherwise its English default.
+function flatpickrLocale() {
+    const language = managementLanguage().split('-')[0];
+    return flatpickr.l10ns[language] ? language : 'default';
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     flatpickr(".dateinput, input[type='date']", {
         dateFormat: "d.m.Y",
-        locale: "de",
+        locale: flatpickrLocale(),
         allowInput: true
     });
 
@@ -59,13 +82,14 @@ document.addEventListener('DOMContentLoaded', function() {
         enableTime: true,
         dateFormat: "d.m.Y H:i",
         time_24hr: true,
-        locale: "de",
+        locale: flatpickrLocale(),
         allowInput: true
     });
 
     tinymce.init({
         selector: '#id_html,#id_description,#id_short_description,#id_body,#id_short_text',
         license_key: 'gpl',
+        language: tinymceLanguage(),
         menubar: false,
         toolbar: 'undo redo bold italic blocks alignleft aligncenter alignright link image code forecolor backcolor removeformat',
         plugins: 'link image code',
