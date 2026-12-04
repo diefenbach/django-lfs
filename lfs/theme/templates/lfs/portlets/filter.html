@@ -27,7 +27,7 @@
                                    hx-get="{% url 'lfs_reset_price_filter' category.slug %}"
                                    hx-target=".cpd"
                                    hx-select=".cpd"     
-                                   hx-swap="innerHTML">
+                                   hx-swap="outerHTML">
                                     <i class="bi bi-x-lg"></i>
                                 </a>
                             {% endif %}
@@ -39,7 +39,7 @@
                               hx-post="{% url 'lfs_set_price_filter' category.slug %}"
                               hx-target=".cpd"
                               hx-select=".cpd"
-                              hx-swap="innerHTML">
+                              hx-swap="outerHTML">
                             {% csrf_token %}
                             {% if price_filters.lower is not None and price_filters.upper > price_filters.lower and not price_filters.disabled %}
                                 {% comment %}Two range inputs on one track; main.js keeps them and the text fields in step.{% endcomment %}
@@ -125,7 +125,7 @@
                                                hx-get="{% url 'lfs_reset_product_filter' category.slug property_dict.property_group_id property_dict.id %}"
                                                hx-target=".cpd"
                                                hx-select=".cpd"
-                                               hx-swap="innerHTML">
+                                               hx-swap="outerHTML">
                                                 <i class="bi bi-x-lg"></i>
                                             </a>
                                         {% endif %}
@@ -151,7 +151,7 @@
                                                        hx-get="{% url 'lfs_set_product_filter' category.slug property_dict.property_group_id property_dict.id property_option.value %}"
                                                        hx-target=".cpd"
                                                        hx-select=".cpd"
-                                                       hx-swap="innerHTML"
+                                                       hx-swap="outerHTML"
                                                        {% if property_option.checked %}checked="checked"{% endif %}
                                                        {% if property_option.quantity == 0 %}disabled="disabled"{% endif %}/>
                                                 <label for="property-checkbox-{{ property_option.name }}"
@@ -203,7 +203,7 @@
                        hx-get="{% url 'lfs_reset_all_product_filter' category.slug %}"
                        hx-target=".cpd"
                        hx-select=".cpd"
-                       hx-swap="innerHTML">
+                       hx-swap="outerHTML">
                         {% trans 'Reset all filters' %}
                     </a>
                 </div>
