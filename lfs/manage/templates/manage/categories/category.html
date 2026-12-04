@@ -54,7 +54,7 @@
                 </div>
             </aside>
 
-            <main class="col-9 p-4 pt-3 overflow-y-auto">
+            <main class="col-9 p-4 pt-3">
                 <div class="d-flex justify-content-between fw-semibold">
                     <nav aria-label="Breadcrumb" class="me-2">
                         <ol class="breadcrumb mb-0 small">
@@ -63,39 +63,50 @@
                             <li class="breadcrumb-item active" aria-current="page">{{ category.name }}</li>
                         </ol>
                     </nav>                                
-                    <div class="site-actions mb-2" id="site-actions">
-                        <button class="btn btn-sm btn-outline-primary me-2" 
-                            hx-get="{% url 'lfs_manage_add_top_category' %}?came_from={% url 'lfs_manage_category' category.id %}"
-                            hx-target="#modal-body-lg"
-                            hx-trigger="click" 
-                            hx-swap="innerHTML">
-                            <i class="bi bi-plus-circle-fill"></i>
-                            {% trans 'Add Top Category' %}
-                        </button>
-
-                        <button class="btn btn-sm btn-outline-primary me-2" 
-                            hx-get="{% url 'lfs_manage_add_category' category.id %}?came_from={% url 'lfs_manage_category' category.id %}"
-                            hx-target="#modal-body-lg"
-                            hx-trigger="click" 
-                            hx-swap="innerHTML">
-                            <i class="bi bi-plus-circle-fill"></i>
-                            {% trans 'Add Category' %}
-                        </button>
-
-                        <button class="btn btn-sm btn-outline-danger me-2"
-                            hx-get="{% url 'lfs_manage_delete_category_confirm' category.id %}"
-                            hx-target="#modal-body-lg"
-                            hx-trigger="click"
-                            hx-swap="innerHTML">
-                            <i class="bi bi-trash"></i>
-                            {% trans 'Delete Category' %}
-                        </button>
-
+                    <div class="site-actions mb-2 d-flex gap-2" id="site-actions">
                         <a class="btn btn-sm btn-outline-secondary"
                             href="{% url 'lfs_manage_category_by_id' category.id %}">
                             <i class="bi bi-box-arrow-up-right"></i>
                             {% trans 'View Category' %}
                         </a>
+
+                        {# Adding and deleting in one menu keeps the header calm; deleting is last and set apart. #}
+                        <div class="dropdown">
+                            <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                {% trans 'Actions' %}
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li>
+                                    <button class="dropdown-item" type="button"
+                                        hx-get="{% url 'lfs_manage_add_top_category' %}?came_from={% url 'lfs_manage_category' category.id %}"
+                                        hx-target="#modal-body-lg"
+                                        hx-swap="innerHTML">
+                                        <i class="bi bi-plus-circle"></i>
+                                        {% trans 'Add Top Category' %}
+                                    </button>
+                                </li>
+                                <li>
+                                    <button class="dropdown-item" type="button"
+                                        hx-get="{% url 'lfs_manage_add_category' category.id %}?came_from={% url 'lfs_manage_category' category.id %}"
+                                        hx-target="#modal-body-lg"
+                                        hx-swap="innerHTML">
+                                        <i class="bi bi-plus-circle"></i>
+                                        {% trans 'Add Category' %}
+                                    </button>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <button class="dropdown-item text-danger" type="button"
+                                        hx-get="{% url 'lfs_manage_delete_category_confirm' category.id %}"
+                                        hx-target="#modal-body-lg"
+                                        hx-swap="innerHTML">
+                                        <i class="bi bi-trash"></i>
+                                        {% trans 'Delete Category' %}
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
 

@@ -24,8 +24,13 @@
             </div>
         </div>
         
-        <div class="mt-3">
-            <button type="submit" class="btn btn-primary">
+        {# Floats at the bottom of the screen while the form is longer than it. #}
+        <div class="lfs-action-bar">
+            {# Resets the inputs to the stored values; TinyMCE resets its editors on the form's reset event itself. #}
+            <button type="reset" class="btn btn-outline-secondary rounded-pill">
+                {% trans "Cancel" %}
+            </button>
+            <button type="submit" class="btn btn-primary rounded-pill">
                 <i class="bi bi-save"></i>
                 {% trans "Save Category Data" %}
             </button>
