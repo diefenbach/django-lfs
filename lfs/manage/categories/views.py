@@ -113,6 +113,8 @@ class CategoryTabMixin:
             "category": category,
             "categories": self.get_categories_queryset(),
             "hierarchical_categories": self._build_hierarchical_categories(),
+            # The sidebar opens collapsed except the way to the current category and its children.
+            "open_category_ids": {category.id, *(parent.id for parent in category.get_parents())},
             "search_query": self.request.GET.get("q", ""),
         }
 
