@@ -1,8 +1,9 @@
 from urllib.parse import urlencode
 
 from django import forms
+from django.db.models import Q
 from django.urls import reverse
-from django.utils.html import format_html
+from django.utils.html import format_html, format_html_join
 from django.utils.translation import gettext_lazy as _
 
 from lfs.catalog.models import Category, StaticBlock
@@ -62,6 +63,27 @@ class CategoryForm(forms.ModelForm):
                 edit_url += "?" + urlencode({"next": back}, safe="/")
             self.fields[name].widget = SelectWithEditLink(edit_url=edit_url)
             self.fields[name].choices = static_block_choices
+            if block_id:
+                self.fields[name].help_text = self._other_categories_using(block_id)
+
+    def _other_categories_using(self, block_id: int) -> str:
+        """Return links to the other categories that show the static block above or below their products, or "".
+
+        A change to the block shows there too, so the manager sees whom it concerns before editing it.
+        """
+        others = (
+            Category.objects.filter(Q(static_block_above_id=block_id) | Q(static_block_below_id=block_id))
+            .exclude(pk=self.instance.pk)
+            .order_by("name")
+        )
+        if not others:
+            return ""
+        links = format_html_join(
+            ", ",
+            '<a href="{}">{}</a>',
+            ((reverse("lfs_manage_category", kwargs={"id": c.pk}), c.name) for c in others),
+        )
+        return format_html("{} {}", _("Also used in:"), links)
 
     class Meta:
         model = Category
