@@ -1,14 +1,8 @@
 {% load i18n lfs_tags lfs_seo_tags lfs_theme_tags lfs_portlets_tags %}
 {% lfs_slots_information %}
 
-{% block products-header %}
-    <h1 class="first-heading mt-4">
-        {{ category.name }}
-    </h1>
-    <div class="description">
-        {{ category.description|safe }}
-    </div>
-{% endblock %}
+{% comment %}A category's heading and description stand in category_base.html; the manufacturer page fills this.{% endcomment %}
+{% block products-header %}{% endblock %}
 
 <div class="row cpd">
     <div class="col-12">

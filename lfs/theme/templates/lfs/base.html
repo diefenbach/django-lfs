@@ -115,6 +115,8 @@
     {% endif %}
 
     <div class="container">
+        {% comment %}Above the columns: below xl the portlet slots stand above the content column.{% endcomment %}
+        {% block page_header %}{% endblock %}
         {% block wrapper %}
             <div class="row">
                 {% if SlotLeft %}

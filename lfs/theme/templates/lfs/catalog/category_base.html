@@ -39,6 +39,16 @@
     {% breadcrumbs category %}
 {% endblock %}
 
+{% comment %}Heading and description stand above the columns, so on phones they come before the filter portlet.{% endcomment %}
+{% block page_header %}
+    <h1 class="first-heading mt-4">
+        {{ category.name }}
+    </h1>
+    <div class="description">
+        {{ category.description|safe }}
+    </div>
+{% endblock %}
+
 {% block content %}
     {{ category_inline|safe }}
 
