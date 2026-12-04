@@ -24,16 +24,6 @@
             </div>
         </div>
         
-        {# Floats at the bottom of the screen while the form is longer than it. #}
-        <div class="lfs-action-bar">
-            {# Resets the inputs to the stored values; TinyMCE resets its editors on the form's reset event itself. #}
-            <button type="reset" class="btn btn-outline-secondary rounded-pill">
-                {% trans "Cancel" %}
-            </button>
-            <button type="submit" class="btn btn-primary rounded-pill">
-                <i class="bi bi-save"></i>
-                {% trans "Save Category Data" %}
-            </button>
-        </div>
+        {% include "manage/snippets/save_pill.html" with save_label=_("Save Category Data") %}
     </form>
 </div>

@@ -6,11 +6,6 @@
     <form method="post">
         {% csrf_token %}
         {{ form|crispy }}
-        <div class="buttons">
-            <button class="btn btn-primary" type="submit">
-                <i class="bi bi-save me-1"></i>
-                {% trans 'Save SEO' %}
-            </button>
-        </div>
+        {% include "manage/snippets/save_pill.html" with save_label=_("Save SEO") %}
     </form>
 </div>
