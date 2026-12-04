@@ -18,7 +18,8 @@
         </a>
     </div>
     {% if css_level|add:0 < 4 %}
-        <ul class="level-{{ css_level|add:1 }} {{ state }}">
+        {# An empty list stays open: it is where a category is dropped to become the first child. #}
+        <ul class="level-{{ css_level|add:1 }} {% if category.children %}{{ state }}{% else %}expanded{% endif %}">
             {% for child in category.children %}
                 {% include "manage/categories/sidebar/category_item.html" with category=child current_category_id=current_category_id search_query=search_query css_level=css_level|add:1 %}
             {% endfor %}

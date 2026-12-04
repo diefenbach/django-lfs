@@ -1,0 +1,7 @@
+{% comment %}
+The Django messages of a management page, at the top right; shared.js fades them out after two seconds. Pages get them
+from base.html; an answer to a request from a script that shows them itself renders this template.
+{% endcomment %}
+{% for message in messages %}
+    <div class="alert alert-{{ message.tags }} position-fixed top-0 end-0 m-3 fade show" style="z-index: 1050;" data-auto-dismiss>{{ message }}</div>
+{% endfor %}

@@ -124,8 +124,9 @@ function collapseAllCategories() {
         }
     });
 
-    // Verstecke alle UL-Elemente
+    // Verstecke alle UL-Elemente; leere bleiben offen, damit man eine Kategorie hineinziehen kann
     document.querySelectorAll('.level-2, .level-3, .level-4').forEach(ul => {
+        if (!ul.querySelector(':scope > li')) return;
         ul.classList.remove('expanded');
         ul.classList.add('collapsed');
     });
@@ -233,12 +234,15 @@ function saveCategoryStructure() {
             'X-Requested-With': 'XMLHttpRequest'
         }
     })
-    .then(response => response.json())
-    .then(data => {
-        // Server response verarbeitet
+    .then(async (response) => {
+        if (!response.ok) throw new Error(`Sorting the categories failed with status ${response.status}.`);
+        showMessages(await response.text());
     })
-    .catch(error => {
-        // Fehler beim Speichern
+    .catch((error) => {
+        // The tree shows an order that is not stored: say so and show the stored one again.
+        console.error(error);
+        showErrorMessage(categoriesList.querySelector('ul').dataset.sortError);
+        htmx.ajax('GET', window.location.href, {target: '#categories-list', select: '#categories-list'});
     });
 }
 
@@ -313,6 +317,11 @@ if (document.readyState === 'loading') {
 document.addEventListener('DOMContentLoaded', () => {
     new CheckboxSelectAllManager('.select-all-available', '.select-available');
     new CheckboxSelectAllManager('.select-all-assigned', '.select-assigned');
+});
+
+// The sidebar search swaps the list of categories; the new list needs its own Sortables.
+document.addEventListener('htmx:afterSettle', () => {
+    if (isDnDEnabled()) initAllSortables();
 });
 
 document.addEventListener('htmx:afterSwap', () => {

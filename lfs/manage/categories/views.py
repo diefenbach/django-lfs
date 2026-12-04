@@ -6,10 +6,11 @@ from django.contrib.messages.views import SuccessMessageMixin
 from django.core.paginator import Paginator, EmptyPage
 from django.db.models import Q
 from django.forms import Form
-from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
-from django.shortcuts import get_object_or_404
+from django.http import HttpRequest, HttpResponse, HttpResponseBadRequest, HttpResponseRedirect
+from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
+from django.views import View
 from django.views.generic import UpdateView, CreateView, DeleteView, RedirectView, TemplateView
 
 from lfs.caching.utils import lfs_get_object_or_404
@@ -18,9 +19,8 @@ from lfs.manage.categories.forms import CategoryAddForm, CategoryForm, CategoryV
 from lfs.manage.portlets.views import PortletsInlineView
 from lfs.catalog.models import Category, Product
 from lfs.manufacturer.models import Manufacturer
-from lfs.core.utils import LazyEncoder, set_category_levels
+from lfs.core.utils import set_category_levels
 from django.template.loader import render_to_string
-import json
 
 
 class ManageCategoriesView(PermissionRequiredMixin, RedirectView):
@@ -499,80 +499,42 @@ def category_view(request, category_id):
     )
 
 
-class SortCategoriesView(PermissionRequiredMixin, TemplateView):
-    """View for sorting categories."""
+class SortCategoriesView(PermissionRequiredMixin, View):
+    """Stores the order and the parents of the categories after drag & drop in the sidebar."""
 
     permission_required = "core.manage_shop"
 
-    def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
-        """Handles category sorting."""
+    def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        """Stores the posted tree and answers with the success message (manage/snippets/messages.html), which the
+        page shows; 400 without a tree. Malformed data raises, so it is logged instead of reported as success."""
         categories_data = request.POST.get("categories", "")
+        if not categories_data:
+            return HttpResponseBadRequest("No category data received.")
 
-        if categories_data:
-            try:
-                # Parse the hierarchical category data
-                category_pairs = categories_data.split("&")
+        # Parse the hierarchical category data, format: category[123]=parent_id&...
+        categories_by_parent: Dict[str, List[str]] = {}
+        for pair in categories_data.split("&"):
+            if "=" in pair:
+                child_part, parent_id = pair.split("=", 1)
+                if child_part.startswith("category[") and child_part.endswith("]"):
+                    categories_by_parent.setdefault(parent_id, []).append(child_part[9:-1])
 
-                # Group categories by parent for proper positioning
-                categories_by_parent = {}
+        # Update categories with proper positioning
+        for parent_id, child_ids in categories_by_parent.items():
+            pos = 10
+            for child_id in child_ids:
+                try:
+                    child_obj = Category.objects.get(pk=child_id)
+                    parent_obj = None if parent_id == "root" else Category.objects.get(pk=parent_id)
+                except Category.DoesNotExist:
+                    continue
+                child_obj.parent = parent_obj
+                child_obj.position = pos
+                child_obj.save()
+                pos += 10
 
-                for pair in category_pairs:
-                    if "=" in pair:
-                        child_part, parent_id = pair.split("=", 1)
+        # Update category levels after all changes
+        set_category_levels()
 
-                        # Extract category ID from format: category[123]
-                        if child_part.startswith("category[") and child_part.endswith("]"):
-                            child_id = child_part[9:-1]  # Extract ID from category[123]
-
-                            if parent_id not in categories_by_parent:
-                                categories_by_parent[parent_id] = []
-                            categories_by_parent[parent_id].append(child_id)
-
-                # Update categories with proper positioning
-                for parent_id, child_ids in categories_by_parent.items():
-                    pos = 10
-
-                    for child_id in child_ids:
-                        try:
-                            child_obj = Category.objects.get(pk=child_id)
-
-                            # Set parent
-                            parent_obj = None
-                            if parent_id != "root":
-                                parent_obj = Category.objects.get(pk=parent_id)
-
-                            child_obj.parent = parent_obj
-                            child_obj.position = pos
-                            child_obj.save()
-
-                            pos += 10
-
-                        except Category.DoesNotExist:
-                            continue
-
-                # Update category levels after all changes
-                set_category_levels()
-
-                result = json.dumps(
-                    {
-                        "message": _("The categories have been sorted."),
-                    },
-                    cls=LazyEncoder,
-                )
-
-            except Exception as e:
-                result = json.dumps(
-                    {
-                        "message": _("Error sorting categories: {}").format(str(e)),
-                    },
-                    cls=LazyEncoder,
-                )
-        else:
-            result = json.dumps(
-                {
-                    "message": _("No category data received."),
-                },
-                cls=LazyEncoder,
-            )
-
-        return HttpResponse(result, content_type="application/json")
+        messages.success(request, _("The categories have been sorted."))
+        return render(request, "manage/snippets/messages.html")

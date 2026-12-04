@@ -75,6 +75,121 @@ def test_manager_unlocks_drag_and_drop_and_sorts_categories(manager_page: Page, 
     expect_locked(manager_page, furniture_handle)
 
 
+def garden_tree() -> tuple[Category, Category, Category, Category]:
+    """Garden with Tools (with Spades) and Plants, and Kitchen beside Garden."""
+    garden = category("Garden", position=10)
+    kitchen = category("Kitchen", position=20)
+    tools = Category.objects.create(name="Tools", slug="tools", parent=garden, position=10, level=2)
+    plants = Category.objects.create(name="Plants", slug="plants", parent=garden, position=20, level=2)
+    Category.objects.create(name="Spades", slug="spades", parent=tools, position=10, level=3)
+    return garden, kitchen, tools, plants
+
+
+def parents() -> dict[str, str | None]:
+    return {c.name: c.parent.name if c.parent else None for c in Category.objects.select_related("parent")}
+
+
+def test_a_category_without_children_offers_a_drop_area_for_one(manager_page: Page, shop) -> None:
+    """A category becomes the first child of another by being dropped into its empty list of children; that list
+    stays open and has a height while drag & drop is unlocked, also after collapsing all. (Dragging itself is
+    SortableJS's job; with the tree shifting under the pointer it cannot be replayed reliably here.)"""
+    garden, kitchen, tools, plants = garden_tree()
+    manager_page.goto(f"/manage/category/{kitchen.id}/data")
+    drop_area = manager_page.locator(f"#category_{plants.id} > ul")
+    manager_page.locator("#toggle-dnd").click()
+    manager_page.locator("#collapse-all").click()
+    manager_page.locator(f"#category_{garden.id} > .item-content .toggle-btn").click()
+
+    expect(drop_area).to_be_visible()
+    assert drop_area.bounding_box()["height"] >= 16
+    # A list with children still collapses.
+    expect(manager_page.locator(f"#category_{tools.id} > ul")).to_be_hidden()
+
+    # Locked, nothing can be dropped: no gaps in the tree.
+    manager_page.locator("#toggle-dnd").click()
+    expect(drop_area).to_have_css("min-height", "0px")
+
+
+def test_search_results_cannot_be_sorted(manager_page: Page, shop) -> None:
+    """Search results are a flat list without the parents; sorting them would make every result a top-level
+    category."""
+    garden, kitchen, tools, plants = garden_tree()
+    manager_page.goto(f"/manage/category/{garden.id}/data")
+    manager_page.locator("#toggle-dnd").click()
+    manager_page.goto(f"/manage/category/{plants.id}/data?q=s")
+
+    expect(manager_page.locator(f"#category_{tools.id}")).to_be_visible()
+    expect(manager_page.locator(".drag-handle").first).to_be_hidden()
+    expect(manager_page.locator("#toggle-dnd")).to_be_hidden()
+    assert parents() == {"Garden": None, "Kitchen": None, "Tools": "Garden", "Plants": "Garden", "Spades": "Tools"}
+
+
+def test_the_tree_can_be_sorted_again_after_a_search(manager_page: Page, shop) -> None:
+    garden, kitchen, tools, plants = garden_tree()
+    manager_page.goto(f"/manage/category/{garden.id}/data")
+    manager_page.locator("#toggle-dnd").click()
+    search = manager_page.get_by_role("searchbox", name="Search categories")
+
+    search.fill("s")
+    expect(manager_page.locator(f"#category_{garden.id}")).to_be_hidden()
+    expect(manager_page.locator("#toggle-dnd")).to_be_hidden()
+    expect(manager_page.locator(f"#category_{tools.id} .drag-handle")).to_be_hidden()
+
+    search.fill("")
+    expect(manager_page.locator(f"#category_{garden.id}")).to_be_visible()
+    expect(manager_page.locator("#toggle-dnd")).to_be_visible()
+    drag_above(
+        manager_page,
+        manager_page.locator(f"#category_{kitchen.id} .drag-handle"),
+        manager_page.locator(f"#category_{garden.id}"),
+    )
+    assert list(Category.objects.filter(parent=None).order_by("position").values_list("name", flat=True)) == [
+        "Kitchen",
+        "Garden",
+    ]
+
+
+def test_sorting_reports_that_it_was_saved(manager_page: Page, shop) -> None:
+    lights = category("Lights", position=10)
+    furniture = category("Furniture", position=20)
+    manager_page.goto(f"/manage/category/{lights.id}/data")
+    manager_page.locator("#toggle-dnd").click()
+
+    drag_above(
+        manager_page,
+        manager_page.locator(f"#category_{furniture.id} .drag-handle"),
+        manager_page.locator(f"#category_{lights.id}"),
+    )
+    expect(manager_page.get_by_text("The categories have been sorted.")).to_be_visible()
+
+
+def test_sorting_that_fails_says_so_and_shows_the_stored_tree_again(manager_page: Page, shop) -> None:
+    lights = category("Lights", position=10)
+    furniture = category("Furniture", position=20)
+    manager_page.goto(f"/manage/category/{lights.id}/data")
+    manager_page.locator("#toggle-dnd").click()
+    manager_page.route("**/manage/sort-categories*", lambda route: route.fulfill(status=500, body="Server Error"))
+    items = manager_page.locator("#level-1 > li .category-link")
+
+    start = manager_page.locator(f"#category_{furniture.id} .drag-handle").bounding_box()
+    end = manager_page.locator(f"#category_{lights.id}").bounding_box()
+    manager_page.mouse.move(start["x"] + 3, start["y"] + 3)
+    manager_page.mouse.down()
+    manager_page.mouse.move(end["x"] + end["width"] / 2, end["y"] + 2, steps=20)
+    manager_page.mouse.up()
+
+    expect(manager_page.get_by_text("The categories could not be sorted.")).to_be_visible()
+    expect(items).to_have_text(["Lights", "Furniture"])
+    # The tree from the server can be sorted again.
+    manager_page.unroute("**/manage/sort-categories*")
+    drag_above(
+        manager_page,
+        manager_page.locator(f"#category_{furniture.id} .drag-handle"),
+        manager_page.locator(f"#category_{lights.id}"),
+    )
+    assert list(Category.objects.order_by("position").values_list("name", flat=True)) == ["Furniture", "Lights"]
+
+
 def test_save_button_floats_at_bottom_of_screen_while_editing_category_data(manager_page: Page, shop) -> None:
     """The data form is taller than the screen; the save button stays reachable without scrolling to its end."""
     decking = Category.objects.create(name="Decking", slug="decking")

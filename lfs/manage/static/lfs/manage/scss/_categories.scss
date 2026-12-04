@@ -102,8 +102,11 @@
 }
 
 /* Drag & drop is locked by default (class dnd-locked, see categories.js): grey lock, no drag handles.
-   Unlocked: yellow open lock and the handles. Pure CSS, so restoring the state on load does not flip the button. */
+   Unlocked: yellow open lock and the handles. Pure CSS, so restoring the state on load does not flip the button.
+   Search results (data-search) cannot be sorted: neither lock nor handles. */
 .dnd-locked .drag-handle,
+#level-1[data-search] .drag-handle,
+.lfs-categories:has(#level-1[data-search]) #toggle-dnd,
 #toggle-dnd .bi-unlock,
 .lfs-categories:not(.dnd-locked) #toggle-dnd .bi-lock {
     display: none;
@@ -223,6 +226,12 @@
 .level-3.expanded,
 .level-4.expanded {
     display: block;
+}
+
+/* While drag & drop is unlocked, an empty list of children is a small drop area under its category: a category
+   dropped there becomes its first child. Without a height the pointer can hardly hit it. */
+.lfs-categories:not(.dnd-locked) :is(.level-2, .level-3, .level-4):not(:has(> li)) {
+    min-height: 1rem;
 }
 
 /* Drag & Drop Cursor States */
