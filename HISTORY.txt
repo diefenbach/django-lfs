@@ -1,6 +1,49 @@
 HISTORY
 =======
 
+1.5.0 (2026-12-04)
+==================
+
+Upgrading
+
+* The one page checkout is gone. ``/checkout/`` (``lfs_checkout``) redirects into the checkout in steps; a theme
+  can delete its ``lfs/checkout/one_page_checkout.html``.
+* ``checkout_form.errors["confirm_toc"]`` is a list now, like every form error. A template that prints
+  ``{{ checkout_form.errors.confirm_toc }}`` gets an error list; print ``.0`` or loop over it.
+
+Added
+
+* Management: on categories, products (and variants) and the shop's start page the static block is chosen in a
+  searchable select, with a pencil to edit the chosen block (back to the page after saving) and "Also used in:"
+  links to the other pages that show it.
+* Management: a floating save pill (Save, Cancel) on every form tab, including the criteria tabs. It shows only
+  while the form has unsaved changes; leaving with unsaved changes asks first; Cancel loads the stored values again.
+* Management: a product's categories tab shows the chosen categories as chips with their path above a collapsible,
+  filterable tree.
+* Management: an "Actions" menu for adding and deleting categories.
+
+Changed
+
+* Management, category sidebar: opens collapsed except the way to the open category, with compact rows and the
+  open category marked. Drag & drop starts locked (the browser remembers the choice); sorting reports its result
+  and shows the stored tree again if saving fails.
+* Management: "Categories" opens the first top-level category instead of the one with the lowest position.
+* Management: the pages declare the active language; TinyMCE (vendored ``tinymce-i18n`` language packs) and the
+  date picker follow it.
+
+Removed
+
+* The one page checkout view ``one_page_checkout`` and its template. Kept: ``OnePageCheckoutForm``
+  (``LFS_ONE_PAGE_CHECKOUT_FORM``), ``terms_confirmed`` and the inline views the checkout in steps uses.
+
+Fixed
+
+* Creating vouchers crashed when the manager's language writes dates other than ISO (e.g. ``04.12.2026``).
+* Management: the sidebar searches of static blocks, discounts and voucher groups did nothing.
+* Management, category sidebar: search results could be sorted (one drag stored every result as a top-level
+  category); drag & drop stopped working after a search; a category could not be dragged under one without children.
+* Management: a category chip's × did nothing right after typing in the filter.
+
 1.4.0 (2026-12-03)
 ==================
 
