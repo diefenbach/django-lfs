@@ -102,7 +102,10 @@ function initializeProductCategories() {
         }
     }
 
-    form.addEventListener('change', refresh);
+    // Only the checkboxes: the filter's change on blur would rebuild the chips under a click on a chip's ×.
+    form.addEventListener('change', (event) => {
+        if (event.target.name === 'categories') refresh();
+    });
     // Reset puts the inputs back after the event; refresh once it is done.
     form.addEventListener('reset', () => setTimeout(() => {
         refresh();
