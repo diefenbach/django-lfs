@@ -10,7 +10,8 @@
         "vendor:htmx": "mkdir -p static/lfs/manage/vendor/htmx && cp node_modules/htmx.org/dist/htmx.min.js static/lfs/manage/vendor/htmx/",
         "vendor:bootstrap": "mkdir -p static/lfs/manage/vendor/bootstrap && cp node_modules/bootstrap/dist/js/bootstrap.bundle.min.js static/lfs/manage/vendor/bootstrap/ && cp node_modules/bootstrap/dist/js/bootstrap.bundle.min.js.map static/lfs/manage/vendor/bootstrap/ && cp node_modules/bootstrap/dist/css/bootstrap.min.css static/lfs/manage/vendor/bootstrap/ && cp node_modules/bootstrap/dist/css/bootstrap.min.css.map static/lfs/manage/vendor/bootstrap/",
         "vendor:bootstrap-icons": "mkdir -p static/lfs/manage/vendor/bootstrap-icons/fonts && cp node_modules/bootstrap-icons/font/bootstrap-icons.css static/lfs/manage/vendor/bootstrap-icons/ && cp node_modules/bootstrap-icons/font/bootstrap-icons.min.css static/lfs/manage/vendor/bootstrap-icons/ && cp node_modules/bootstrap-icons/font/bootstrap-icons.json static/lfs/manage/vendor/bootstrap-icons/ && cp node_modules/bootstrap-icons/font/bootstrap-icons.scss static/lfs/manage/vendor/bootstrap-icons/ && cp node_modules/bootstrap-icons/font/fonts/* static/lfs/manage/vendor/bootstrap-icons/fonts/",
-        "vendor:update": "npm run vendor:clean && npm run vendor:flatpickr && npm run vendor:tinymce && npm run vendor:tinymce-i18n && npm run vendor:sortable && npm run vendor:htmx && npm run vendor:bootstrap && npm run vendor:bootstrap-icons"
+        "vendor:tom-select": "mkdir -p static/lfs/manage/vendor/tom-select && cp node_modules/tom-select/LICENSE node_modules/tom-select/dist/js/tom-select.base.min.js node_modules/tom-select/dist/js/tom-select.base.min.js.map node_modules/tom-select/dist/css/tom-select.bootstrap5.min.css node_modules/tom-select/dist/css/tom-select.bootstrap5.min.css.map static/lfs/manage/vendor/tom-select/",
+        "vendor:update": "npm run vendor:clean && npm run vendor:flatpickr && npm run vendor:tinymce && npm run vendor:tinymce-i18n && npm run vendor:sortable && npm run vendor:htmx && npm run vendor:bootstrap && npm run vendor:bootstrap-icons && npm run vendor:tom-select"
     },
     "dependencies": {
         "bootstrap": "^5.3.8",
@@ -19,6 +20,7 @@
         "htmx.org": "^2.0.6",
         "sortablejs": "^1.15.6",
         "tinymce": "8.9.3",
-        "tinymce-i18n": "26.11.2"
+        "tinymce-i18n": "26.11.2",
+        "tom-select": "2.7.0"
     }
 }
