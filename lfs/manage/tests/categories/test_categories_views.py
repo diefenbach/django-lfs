@@ -58,6 +58,17 @@ class TestStartAndTree:
             "lfs_manage_category", kwargs={"id": lights.id}
         )
 
+    def test_starts_with_the_first_top_level_category_of_the_sidebar(self, manager):
+        """Positions count among siblings, so a subcategory may have a lower one than the first top-level category."""
+        lights = category("Lights", position=20)
+        category("Lamps", parent=lights, position=10)
+        # Same position as Lights: the sidebar then sorts by name.
+        furniture = category("Furniture", position=20)
+
+        assert manager.get(reverse("lfs_manage_categories"))["Location"] == reverse(
+            "lfs_manage_category", kwargs={"id": furniture.id}
+        )
+
     def test_without_categories_shows_the_empty_page(self, manager):
         assert manager.get(reverse("lfs_manage_categories"))["Location"] == reverse("lfs_manage_no_categories")
 

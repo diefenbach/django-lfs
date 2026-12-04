@@ -37,40 +37,60 @@ function toggleCategory(categoryId) {
     }
 }
 
-// Drag & Drop Toggle State
-let dndEnabled = true;
+// Drag & drop starts locked so that nothing is moved by accident. The state is the class `dnd-locked` on
+// `.lfs-categories`; the CSS derives the lock button and the drag handles from it. An inline script in category.html
+// restores an unlocked state from the browser's storage before the page is painted.
+function categoriesRoot() {
+    return document.querySelector('.lfs-categories');
+}
 
-// Drag & Drop sperren/aktivieren
-function toggleDnD() {
-    const toggleBtn = document.getElementById('toggle-dnd');
-    if (!toggleBtn) return;
+function isDnDEnabled() {
+    const root = categoriesRoot();
+    return Boolean(root) && !root.classList.contains('dnd-locked');
+}
 
-    dndEnabled = !dndEnabled;
-    const icon = toggleBtn.querySelector('i');
-
-    if (dndEnabled) {
-        // Aktiviere Drag & Drop
-        icon.className = 'bi bi-unlock';
-        toggleBtn.title = 'Drag & drop aktiv';
-        // Re-initialisiere Sortable für alle Listen
-        initSortable('level-1', 'nested-list');
-        document.querySelectorAll('.level-2, .level-3, .level-4').forEach(list => {
-            if (list.id) {
-                initSortable(list.id, 'nested-list');
-            }
-        });
-    } else {
-        // Deaktiviere Drag & Drop
-        icon.className = 'bi bi-lock';
-        toggleBtn.title = 'Drag & drop gesperrt';
-        // Zerstöre alle Sortable-Instanzen
-        document.querySelectorAll('.level-1, .level-2, .level-3, .level-4').forEach(list => {
-            if (list.sortable) {
-                list.sortable.destroy();
-                list.sortable = null;
-            }
-        });
+function rememberDnD(enabled) {
+    const root = categoriesRoot();
+    try {
+        localStorage.setItem(root.dataset.dndStorageKey, enabled ? '1' : '0');
+    } catch (e) {
+        // Storage can be blocked (private mode); drag & drop then starts locked on the next page load.
     }
+}
+
+// Creates a Sortable for every list of the tree; sub lists get an id first.
+function initAllSortables() {
+    initSortable('level-1', 'nested-list');
+    ['level-2', 'level-3', 'level-4'].forEach(level => {
+        document.querySelectorAll(`.${level}`).forEach((list, index) => {
+            list.id = list.id || `${level}-${index}`;
+            initSortable(list.id, 'nested-list');
+        });
+    });
+}
+
+function destroyAllSortables() {
+    document.querySelectorAll('.level-1, .level-2, .level-3, .level-4').forEach(list => {
+        if (list.sortable) {
+            list.sortable.destroy();
+            list.sortable = null;
+        }
+    });
+}
+
+// Locks or unlocks drag & drop and remembers the choice for the next page load.
+function toggleDnD() {
+    const root = categoriesRoot();
+    if (!root) return;
+
+    const enabled = root.classList.toggle('dnd-locked') === false;
+    document.getElementById('toggle-dnd')?.setAttribute('aria-pressed', String(enabled));
+    if (enabled) {
+        initAllSortables();
+    } else {
+        destroyAllSortables();
+    }
+    rememberDnD(enabled);
 }
 
 // Alle Kategorien ausklappen
@@ -264,24 +284,11 @@ function initializeWhenReady() {
     // Initialisiere Sidebar-Buttons
     initSidebarButtons();
 
-    // Initialisiere alle Ebenen
-    initSortable('level-1', 'nested-list');
-
-    // Initialisiere alle Unterlisten
-    document.querySelectorAll('.level-2').forEach((list, index) => {
-        list.id = list.id || `level-2-${index}`;
-        initSortable(list.id, 'nested-list');
-    });
-
-    document.querySelectorAll('.level-3').forEach((list, index) => {
-        list.id = list.id || `level-3-${index}`;
-        initSortable(list.id, 'nested-list');
-    });
-
-    document.querySelectorAll('.level-4').forEach((list, index) => {
-        list.id = list.id || `level-4-${index}`;
-        initSortable(list.id, 'nested-list');
-    });
+    const toggleBtn = document.getElementById('toggle-dnd');
+    toggleBtn?.setAttribute('aria-pressed', String(isDnDEnabled()));
+    if (isDnDEnabled()) {
+        initAllSortables();
+    }
 }
 
 // Only initialize once

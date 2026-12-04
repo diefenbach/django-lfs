@@ -212,6 +212,30 @@
   user-select: none;
 }
 
+/* Drag & drop is locked by default (class dnd-locked, see categories.js): grey lock, no drag handles.
+   Unlocked: yellow open lock and the handles. Pure CSS, so restoring the state on load does not flip the button. */
+.dnd-locked .drag-handle,
+#toggle-dnd .bi-unlock,
+.lfs-categories:not(.dnd-locked) #toggle-dnd .bi-lock {
+  display: none;
+}
+
+.lfs-categories:not(.dnd-locked) #toggle-dnd .bi-unlock {
+  display: inline-block;
+}
+
+.lfs-categories:not(.dnd-locked) #toggle-dnd {
+  --bs-btn-color: #000;
+  --bs-btn-bg: var(--bs-warning);
+  --bs-btn-border-color: var(--bs-warning);
+  --bs-btn-hover-color: #000;
+  --bs-btn-hover-bg: #ffca2c;
+  --bs-btn-hover-border-color: #ffc720;
+  --bs-btn-active-color: #000;
+  --bs-btn-active-bg: #ffcd39;
+  --bs-btn-active-border-color: #ffc720;
+}
+
 .drag-handle:hover {
   color: #495057;
   cursor: grabbing;
