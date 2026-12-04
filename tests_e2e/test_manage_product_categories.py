@@ -31,11 +31,14 @@ def test_manager_assigns_categories_with_chips_tree_and_filter(manager_page: Pag
     expect(manager_page.get_by_label("Interior")).to_be_visible()
     expect(manager_page.get_by_label("Garden")).to_be_hidden()
 
-    # Checking adds a chip, the chip's × unchecks it again, cancel restores the stored choice.
-    manager_page.get_by_label("Lamps").check()
-    expect(chips).to_contain_text("Interior › Lamps")
-    chips.get_by_role("button", name="Remove").first.click()
+    # The chip's × unchecks its category, checking adds a chip; both are changes to save. Cancel restores the
+    # stored choice.
+    expect(pill).to_be_hidden()
+    chips.get_by_role("button", name="Remove").click()
     expect(manager_page.get_by_label("Wooden")).not_to_be_checked()
+    expect(pill).to_be_visible()
+    manager_page.get_by_label("Lamps").check()
+    expect(chips).to_have_text("Interior › Lamps")
     pill.get_by_role("button", name="Cancel").click()
     expect(chips).to_have_text("Garden › Fences › Wooden")
     expect(manager_page.get_by_label("Lamps")).not_to_be_checked()
@@ -44,6 +47,6 @@ def test_manager_assigns_categories_with_chips_tree_and_filter(manager_page: Pag
     # Saving stores what is checked.
     manager_page.get_by_label("Filter categories").fill("lam")
     manager_page.get_by_label("Lamps").check()
-    pill.get_by_role("button", name="Save Categories").click()
+    pill.get_by_role("button", name="Save", exact=True).click()
     expect(manager_page.get_by_text("Categories have been saved.")).to_be_visible()
     assert set(product.categories.all()) == {wooden, lamps}

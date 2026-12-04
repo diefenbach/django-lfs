@@ -22,12 +22,12 @@ def test_product_created_by_manager_is_shown_to_visitors(manager_page: Page, vis
     manager_page.get_by_label("Active", exact=True).check()
     manager_page.get_by_label("Price", exact=True).fill("12.50")
     manager_page.get_by_label("Tax", exact=True).select_option(label="19.0%")
-    manager_page.get_by_role("button", name="Save Product Data").click()
+    manager_page.get_by_role("button", name="Save", exact=True).click()
     expect(manager_page.get_by_text("Product data has been saved.")).to_be_visible()
 
     manager_page.get_by_role("tab", name="Categories").click()
     manager_page.get_by_label("Garden").check()
-    manager_page.get_by_role("button", name="Save").click()
+    manager_page.get_by_role("button", name="Save", exact=True).click()
     expect(manager_page.get_by_text("Categories have been saved.")).to_be_visible()
 
     product = Product.objects.get(slug="rose-bush")
@@ -51,7 +51,7 @@ def test_inactive_product_is_not_shown_to_visitors(manager_page: Page, visitor_p
 
     manager_page.goto(f"/manage/product/{product.id}/data/")
     manager_page.get_by_label("Active", exact=True).uncheck()
-    manager_page.get_by_role("button", name="Save Product Data").click()
+    manager_page.get_by_role("button", name="Save", exact=True).click()
     expect(manager_page.get_by_text("Product data has been saved.")).to_be_visible()
 
     visitor_page.goto("/category-garden/")

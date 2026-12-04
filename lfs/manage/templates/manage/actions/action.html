@@ -92,7 +92,7 @@
                         {% csrf_token %}
                         <input type="hidden" name="q" value="{{ search_query }}" id="search-query" hx-swap-oob="true">
                         {{ form|crispy }}
-                        {% include "manage/snippets/save_pill.html" with save_label=_("Save") %}
+                        {% include "manage/snippets/save_pill.html" %}
                     </form>
                 </div>
             </div>

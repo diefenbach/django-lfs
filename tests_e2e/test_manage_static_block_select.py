@@ -64,7 +64,7 @@ def test_the_search_finds_a_block_by_name_and_saving_stores_it(manager_page: Pag
     expect(results).to_have_text(["Garden guide", "Lamp guide"])  # in the order of the list, by name
     results.filter(has_text="Lamp guide").click()
     expect(pencil).to_be_visible()
-    manager_page.get_by_role("button", name="Save Category Data").click()
+    manager_page.get_by_role("button", name="Save", exact=True).click()
 
     expect(manager_page.get_by_text("Category data has been saved.")).to_be_visible()
     lights.refresh_from_db()
