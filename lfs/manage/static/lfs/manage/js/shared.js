@@ -141,6 +141,8 @@ function trackSavePills(root) {
         const rejected = form.querySelector('.is-invalid, .invalid-feedback, .alert-danger') !== null;
         loadedFormStates.set(form, rejected ? null : formState(form));
         pill.hidden = !rejected;
+        // Rows added to or removed from the form (the criteria tabs) change it without an input event.
+        new MutationObserver(() => updateSavePill(form)).observe(form, {childList: true, subtree: true});
     }
 }
 
