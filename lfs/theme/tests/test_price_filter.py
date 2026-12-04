@@ -82,6 +82,8 @@ def test_fields_for_exact_amounts_are_labelled_and_show_the_currency(client, fen
 def test_price_filter_takes_the_full_width_of_the_portlet(client, fences):
     """In half the width on phones its two fields were so narrow that they showed only the first digit."""
     html = client.get(reverse("lfs_category", kwargs={"slug": "fences"})).content.decode()
-    item = re.search(r'<div class="([^"]*portlet-item[^"]*)">\s*<div class="filter-title">\s*<span>\s*Price', html).group(1)
+    item = re.search(
+        r'<div class="([^"]*portlet-item[^"]*)">\s*<div class="filter-title">\s*<span>\s*Price', html
+    ).group(1)
 
     assert {c for c in item.split() if c.startswith("col")} == {"col-12"}

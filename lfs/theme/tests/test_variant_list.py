@@ -23,12 +23,20 @@ def shirt(db):
     cotton = PropertyOption.objects.create(name="Cotton", property=material)
     for position, name in enumerate(("Red", "Green")):
         variant = Product.objects.create(
-            name=f"{name} shirt", slug=name.lower(), sub_type=VARIANT, parent=shirt, active=True,
-            price=10 + position, variant_position=position,
+            name=f"{name} shirt",
+            slug=name.lower(),
+            sub_type=VARIANT,
+            parent=shirt,
+            active=True,
+            price=10 + position,
+            variant_position=position,
         )
         for prop, option in ((colour, PropertyOption.objects.create(name=name, property=colour)), (material, cotton)):
             ProductPropertyValue.objects.create(
-                product=variant, property=prop, property_group=group, value=str(option.pk),
+                product=variant,
+                property=prop,
+                property_group=group,
+                value=str(option.pk),
                 type=PROPERTY_VALUE_TYPE_VARIANT,
             )
     return shirt

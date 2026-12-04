@@ -236,9 +236,9 @@ def variant_list(variants: list[Product]) -> VariantList:
     variant has the name of its product."""
     properties = [[(p["title"], p["value"]) for p in variant.get_variant_properties()] for variant in variants]
     names = [variant.get_name() for variant in variants]
-    columns: list[list[tuple[str, str]]] = [[(_("Name"), name)] for name in names] if len(set(names)) > 1 else [
-        [] for _variant in variants
-    ]
+    columns: list[list[tuple[str, str]]] = (
+        [[(_("Name"), name)] for name in names] if len(set(names)) > 1 else [[] for _variant in variants]
+    )
     shared: list[tuple[str, str]] = []
     titles = [title for title, _value in properties[0]] if properties else []
     for index, title in enumerate(titles):
@@ -256,8 +256,9 @@ def variant_list(variants: list[Product]) -> VariantList:
 
 
 @register.simple_tag
-def active_filter_count(price_filters: dict | list | None, product_filters: dict | None,
-                        manufacturer_filters: dict | list | None) -> int:
+def active_filter_count(
+    price_filters: dict | list | None, product_filters: dict | None, manufacturer_filters: dict | list | None
+) -> int:
     """Return how many filters of the filter portlet are set: the price range, each checked option, each number
     range and each manufacturer count one.
 

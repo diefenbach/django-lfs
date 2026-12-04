@@ -1,4 +1,5 @@
 """Settings for the theme's tests: the core, its required add-ons, and this theme; no optional add-ons."""
+
 from django.utils.translation import gettext_lazy as _
 
 SECRET_KEY = "test-only"
@@ -9,33 +10,85 @@ DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
 DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}}
 CACHES = {"default": {"BACKEND": "django.core.cache.backends.dummy.DummyCache"}}
 INSTALLED_APPS = [
-    "lfs_theme", "crispy_forms", "crispy_bootstrap5", "compressor",
-    "django.contrib.admin", "django.contrib.auth", "django.contrib.contenttypes", "django.contrib.sessions",
-    "django.contrib.messages", "django.contrib.staticfiles", "django.contrib.sites", "django.contrib.flatpages",
-    "django.contrib.redirects", "django.contrib.sitemaps", "django_countries",
-    "reviews", "portlets",
-    "lfs.addresses", "lfs.caching", "lfs.cart", "lfs.catalog", "lfs.checkout", "lfs.core", "lfs.criteria",
-    "lfs.customer", "lfs.customer_tax", "lfs.discounts", "lfs.gross_price", "lfs.mail", "lfs.manage",
-    "lfs.marketing", "lfs.manufacturer", "lfs.net_price", "lfs.order", "lfs.page", "lfs.payment", "lfs.portlet",
-    "lfs.search", "lfs.shipping", "lfs.supplier", "lfs.tax", "lfs.tests", "lfs.utils", "lfs.voucher",
-    "lfs_contact", "lfs_order_numbers", "localflavor", "postal", "lfs_paypal", "captcha",
+    "lfs_theme",
+    "crispy_forms",
+    "crispy_bootstrap5",
+    "compressor",
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
+    "django.contrib.sites",
+    "django.contrib.flatpages",
+    "django.contrib.redirects",
+    "django.contrib.sitemaps",
+    "django_countries",
+    "reviews",
+    "portlets",
+    "lfs.addresses",
+    "lfs.caching",
+    "lfs.cart",
+    "lfs.catalog",
+    "lfs.checkout",
+    "lfs.core",
+    "lfs.criteria",
+    "lfs.customer",
+    "lfs.customer_tax",
+    "lfs.discounts",
+    "lfs.gross_price",
+    "lfs.mail",
+    "lfs.manage",
+    "lfs.marketing",
+    "lfs.manufacturer",
+    "lfs.net_price",
+    "lfs.order",
+    "lfs.page",
+    "lfs.payment",
+    "lfs.portlet",
+    "lfs.search",
+    "lfs.shipping",
+    "lfs.supplier",
+    "lfs.tax",
+    "lfs.tests",
+    "lfs.utils",
+    "lfs.voucher",
+    "lfs_contact",
+    "lfs_order_numbers",
+    "localflavor",
+    "postal",
+    "lfs_paypal",
+    "captcha",
 ]
 MIDDLEWARE = [
-    "django.middleware.security.SecurityMiddleware", "django.contrib.sessions.middleware.SessionMiddleware",
-    "django.middleware.common.CommonMiddleware", "django.middleware.csrf.CsrfViewMiddleware",
-    "django.contrib.auth.middleware.AuthenticationMiddleware", "django.contrib.messages.middleware.MessageMiddleware",
+    "django.middleware.security.SecurityMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
 ]
 ROOT_URLCONF = "lfs_theme.tests.urls"
 STATIC_URL = "static/"
 STATICFILES_FINDERS = ("django.contrib.staticfiles.finders.AppDirectoriesFinder", "compressor.finders.CompressorFinder")
 COMPRESS_ENABLED = False
-TEMPLATES = [{
-    "BACKEND": "django.template.backends.django.DjangoTemplates", "DIRS": [], "APP_DIRS": True,
-    "OPTIONS": {"context_processors": [
-        "django.template.context_processors.debug", "django.template.context_processors.request",
-        "django.contrib.auth.context_processors.auth", "django.contrib.messages.context_processors.messages",
-        "lfs.core.context_processors.main"]},
-}]
+TEMPLATES = [
+    {
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "DIRS": [],
+        "APP_DIRS": True,
+        "OPTIONS": {
+            "context_processors": [
+                "django.template.context_processors.debug",
+                "django.template.context_processors.request",
+                "django.contrib.auth.context_processors.auth",
+                "django.contrib.messages.context_processors.messages",
+                "lfs.core.context_processors.main",
+            ]
+        },
+    }
+]
 AUTHENTICATION_BACKENDS = ["lfs.customer.auth.EmailBackend", "django.contrib.auth.backends.ModelBackend"]
 USE_TZ = True
 TIME_ZONE = "UTC"

@@ -40,7 +40,11 @@ def fences(db):
         category.products.add(product)
         group.products.add(product)
         ProductPropertyValue.objects.create(
-            product=product, property=colour, property_group=group, value=str(option.pk), type=PROPERTY_VALUE_TYPE_FILTER
+            product=product,
+            property=colour,
+            property_group=group,
+            value=str(option.pk),
+            type=PROPERTY_VALUE_TYPE_FILTER,
         )
     PortletAssignment.objects.create(
         slot=Slot.objects.get_or_create(name="Right")[0],
@@ -53,13 +57,9 @@ def fences(db):
 def shop(db):
     """A shop with a category, a subcategory, and a product that is also a topseller."""
     call_command("loaddata", "lfs_shop.xml", verbosity=0)
-    fences = Category.objects.create(
-        name="Fences", slug="fences", template=1
-    )  # with subcategories
+    fences = Category.objects.create(name="Fences", slug="fences", template=1)  # with subcategories
     Category.objects.create(name="Wooden fences", slug="wooden-fences", parent=fences)
-    product = Product.objects.create(
-        name="Fence board", slug="fence-board", active=True, price=10
-    )
+    product = Product.objects.create(name="Fence board", slug="fence-board", active=True, price=10)
     Category.objects.create(name="Boards", slug="boards").products.add(product)
     Topseller.objects.create(product=product, position=1)
 

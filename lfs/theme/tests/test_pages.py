@@ -5,9 +5,20 @@ from django.urls import reverse
 
 
 PAGES = [
-    "/", "/category-terraces/", "/product/decking-board/", "/cart/", "/contact", "/manufacturers/", "/login/",
-    "/checkout-login/", "/checkout/addresses", "/checkout/payment-and-shipping", "/checkout/check-and-pay",
-    "/thank-you/", "/robots.txt", "/password-reset/",
+    "/",
+    "/category-terraces/",
+    "/product/decking-board/",
+    "/cart/",
+    "/contact",
+    "/manufacturers/",
+    "/login/",
+    "/checkout-login/",
+    "/checkout/addresses",
+    "/checkout/payment-and-shipping",
+    "/checkout/check-and-pay",
+    "/thank-you/",
+    "/robots.txt",
+    "/password-reset/",
 ]
 
 

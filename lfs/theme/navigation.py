@@ -55,13 +55,15 @@ def _build_category_tree() -> CategoryTree:
         nodes = []
         for category in children.get(parent_id, []):
             image = category.image.url_60x60 if category.image else parent_image
-            nodes.append({
-                "id": category.id,
-                "name": category.name,
-                "url": category.get_absolute_url(),
-                "image": image,
-                "children": build(category.id, image),
-            })
+            nodes.append(
+                {
+                    "id": category.id,
+                    "name": category.name,
+                    "url": category.get_absolute_url(),
+                    "image": image,
+                    "children": build(category.id, image),
+                }
+            )
         return nodes
 
     categories = build(None, None)
@@ -78,4 +80,3 @@ def get_path(categories: list[NavCategory], category_id: int | None) -> list[Nav
         if path:
             return [category, *path]
     return []
-

@@ -46,7 +46,7 @@ def test_filters_fold_behind_a_button_below_xl_and_stay_open_from_xl(client, fen
     assert "d-xl-none" in button.split('class="')[1].split('"')[0]
     assert {"collapse", "d-xl-block"} <= set(body.split('class="')[1].split('"')[0].split())
     assert "show" not in body
-    assert "Colour" in html[html.index('id="filter-body"'):]
+    assert "Colour" in html[html.index('id="filter-body"') :]
 
 
 def toggle(client) -> str:

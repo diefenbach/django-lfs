@@ -39,9 +39,7 @@ class Cards(HTMLParser):
         classes = (dict(attrs).get("class") or "").split()
         grid = {c for c in classes if re.fullmatch(r"col(-\w+)*", c)}
         if "product" in classes and self.stack:
-            self.columns.append(
-                {c for c in self.stack[-1] if re.fullmatch(r"col(-\w+)*", c)}
-            )
+            self.columns.append({c for c in self.stack[-1] if re.fullmatch(r"col(-\w+)*", c)})
         if "product-image" in classes or "product-info" in classes:
             self.parts.append(grid)
         if tag not in VOID:

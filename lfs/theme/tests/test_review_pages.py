@@ -48,7 +48,10 @@ def test_after_sending_a_review_buttons_lead_back_to_the_product_or_on_to_the_sh
     html = send_review(client, spade).content.decode()
 
     assert "Thank you for your review!" in html
-    assert buttons(html) == [(spade.get_absolute_url(), "Back to the product"), (reverse("lfs_shop_view"), "Continue shopping")]
+    assert buttons(html) == [
+        (spade.get_absolute_url(), "Back to the product"),
+        (reverse("lfs_shop_view"), "Continue shopping"),
+    ]
 
 
 def test_the_thank_you_page_without_a_reviewed_product_only_leads_to_the_shop(client, db):
@@ -65,4 +68,7 @@ def test_who_has_rated_is_told_so_and_can_go_back_or_on_to_the_shop(client, spad
     html = client.get(add_url(spade), follow=True).content.decode()
 
     assert "You have already rated this product." in html
-    assert buttons(html) == [("javascript:history.back()", "Back to the product"), (reverse("lfs_shop_view"), "Continue shopping")]
+    assert buttons(html) == [
+        ("javascript:history.back()", "Back to the product"),
+        (reverse("lfs_shop_view"), "Continue shopping"),
+    ]

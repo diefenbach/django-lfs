@@ -57,19 +57,31 @@ def find(html: str, css_class: str) -> list[dict]:
 @pytest.fixture
 def decking(transactional_db):
     """A 3 m decking board at 10.00 per piece, 9.50 from 15 pieces and 9.00 from 30, with the add-on installed."""
-    with override_settings(INSTALLED_APPS=[*settings.INSTALLED_APPS, "lfs_bulk_prices"], ROOT_URLCONF="lfs_theme.tests.urls_with_bulk_prices"):
+    with override_settings(
+        INSTALLED_APPS=[*settings.INSTALLED_APPS, "lfs_bulk_prices"],
+        ROOT_URLCONF="lfs_theme.tests.urls_with_bulk_prices",
+    ):
         from lfs_bulk_prices.models import BulkPrice
 
         with connection.schema_editor() as editor:
             editor.create_model(BulkPrice)
         call_command("loaddata", "lfs_shop.xml", verbosity=0)
         decking = Product.objects.create(
-            name="Decking", slug="decking", active=True, price=10, price_calculator=CALCULATOR,
-            active_base_price=1, base_price_unit="m", base_price_amount=3,
+            name="Decking",
+            slug="decking",
+            active=True,
+            price=10,
+            price_calculator=CALCULATOR,
+            active_base_price=1,
+            base_price_unit="m",
+            base_price_amount=3,
         )
         for amount, price in ((1, 10), (15, 9.5), (30, 9)):
             BulkPrice.objects.create(
-                product=decking, amount=amount, price_absolute=price, price_percentual=price * 10,
+                product=decking,
+                amount=amount,
+                price_absolute=price,
+                price_percentual=price * 10,
             )
         yield decking
         with connection.schema_editor() as editor:
@@ -95,7 +107,9 @@ def test_the_steps_show_amount_price_and_discount(client, decking):
 
     cells = [[" ".join(cell.split()) for cell in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)] for row in rows]
     assert [row[:2] + row[3:] for row in cells if row] == [
-        ["1", "10.00 EUR*", ""], ["15", "9.50 EUR*", "−5.00 %"], ["30", "9.00 EUR*", "−10.00 %"],
+        ["1", "10.00 EUR*", ""],
+        ["15", "9.50 EUR*", "−5.00 %"],
+        ["30", "9.00 EUR*", "−10.00 %"],
     ]
 
 
@@ -112,8 +126,10 @@ def test_prices_keep_one_asterisk_after_a_new_amount(client, decking):
     prices = json.loads(client.get(update_url, {"amount": 15}).content)
 
     # What frontend.js does: put the new price into the element it selects, inside its price line.
-    for line, selected, key in (("standard-price", "standard-price-value", "standard_price"),
-                                ("base-price", "money", "base_price")):
+    for line, selected, key in (
+        ("standard-price", "standard-price-value", "standard_price"),
+        ("base-price", "money", "base_price"),
+    ):
         (text,) = [element["text"] for element in find(html, line)]
         (old,) = [element["text"] for element in find(html, selected) if element["text"] in text]
         assert text.replace(old, prices[key]).count("*") == 1, text
