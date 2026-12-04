@@ -24,16 +24,15 @@ import json
 
 
 class ManageCategoriesView(PermissionRequiredMixin, RedirectView):
-    """Dispatches to the first category or to the add category form."""
+    """Dispatches to the first top-level category of the sidebar or to the page without categories."""
 
     permission_required = "core.manage_shop"
 
-    def get_redirect_url(self, *args, **kwargs):
-        try:
-            category = Category.objects.all()[0]
-            return reverse("lfs_manage_category", kwargs={"id": category.id})
-        except IndexError:
+    def get_redirect_url(self, *args, **kwargs) -> str:
+        category = Category.objects.filter(parent=None).order_by("position", "name").first()
+        if category is None:
             return reverse("lfs_manage_no_categories")
+        return reverse("lfs_manage_category", kwargs={"id": category.id})
 
 
 class CategoryTabMixin:
