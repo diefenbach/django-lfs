@@ -15,7 +15,7 @@ INSTALLED_APPS = [
     "django.contrib.redirects", "django.contrib.sitemaps", "django_countries",
     "reviews", "portlets",
     "lfs.addresses", "lfs.caching", "lfs.cart", "lfs.catalog", "lfs.checkout", "lfs.core", "lfs.criteria",
-    "lfs.customer", "lfs.customer_tax", "lfs.discounts", "lfs.export", "lfs.gross_price", "lfs.mail", "lfs.manage",
+    "lfs.customer", "lfs.customer_tax", "lfs.discounts", "lfs.gross_price", "lfs.mail", "lfs.manage",
     "lfs.marketing", "lfs.manufacturer", "lfs.net_price", "lfs.order", "lfs.page", "lfs.payment", "lfs.portlet",
     "lfs.search", "lfs.shipping", "lfs.supplier", "lfs.tax", "lfs.tests", "lfs.utils", "lfs.voucher",
     "lfs_contact", "lfs_order_numbers", "localflavor", "postal", "lfs_paypal", "captcha",
