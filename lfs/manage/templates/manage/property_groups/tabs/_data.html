@@ -6,11 +6,6 @@
     <form method="post">
         {% csrf_token %}
         {{ form|crispy }}                
-        <div class="buttons mt-3">
-            <button class="btn btn-primary" type="submit">
-                <i class="bi bi-save me-1"></i>
-                {% trans 'Save property group' %}
-            </button>
-        </div>
+        {% include "manage/snippets/save_pill.html" with save_label=_("Save property group") %}
     </form>
 </div>

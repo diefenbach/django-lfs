@@ -152,13 +152,7 @@
                                     {{ form.step|as_crispy_field }}
                                 </div>
                                 
-                                <!-- Save Button -->
-                                <div class="buttons mt-4">
-                                    <button class="btn btn-primary" type="submit">
-                                        <i class="bi bi-save me-1"></i>
-                                        {% trans 'Save property' %}
-                                    </button>
-                                </div>
+                                {% include "manage/snippets/save_pill.html" with save_label=_("Save property") %}
                             </form>
                             
                             <!-- Options Management for Select Fields -->

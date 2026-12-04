@@ -315,12 +315,7 @@
             </div>
         </fieldset>
 
-        <div class="mt-3">
-            <button type="submit" class="btn btn-primary">
-                <i class="bi bi-save"></i>
-                {% trans "Save Stock Data" %}
-            </button>
-        </div>
+        {% include "manage/snippets/save_pill.html" with save_label=_("Save Stock Data") %}
     </form>
 
     {% if product.is_variant %}
