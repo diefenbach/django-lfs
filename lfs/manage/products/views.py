@@ -1,4 +1,4 @@
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple, TypedDict
 from urllib.parse import parse_qs, urlencode, urlparse
 
 from django.contrib import messages
@@ -369,24 +369,42 @@ class NoProductsView(PermissionRequiredMixin, TemplateView):
     permission_required = "core.manage_shop"
 
 
+class CategoryNode(TypedDict):
+    """A category in the checkbox tree of the product's categories tab."""
+
+    id: int
+    name: str
+    path: str  # names from the top category down to this one, joined by " › "
+    checked: bool
+    open: bool  # the branch is shown expanded: a category below this one is checked
+    children: List["CategoryNode"]
+
+
 class ProductCategoriesView(PermissionRequiredMixin, ProductTabMixin, TemplateView):
-    """Categories tab for a Product (checkbox tree + save)."""
+    """Categories tab for a Product: the chosen categories as chips above a collapsible checkbox tree."""
 
     tab_name = "categories"
     permission_required = "core.manage_shop"
 
-    def _build_tree(self, selected_ids):
-        def build(node: Category):
-            children_qs = Category.objects.filter(parent=node).order_by("position", "name")
+    def _build_tree(self, selected_ids: List[int]) -> List[CategoryNode]:
+        """Return the category tree, read with a single query."""
+        children_of: Dict[Optional[int], List[Category]] = {}
+        for category in Category.objects.order_by("position", "name").only("id", "name", "parent_id"):
+            children_of.setdefault(category.parent_id, []).append(category)
+
+        def build(category: Category, parent_path: str) -> CategoryNode:
+            path = f"{parent_path} › {category.name}" if parent_path else category.name
+            children = [build(child, path) for child in children_of.get(category.id, [])]
             return {
-                "id": node.id,
-                "name": node.name,
-                "checked": node.id in selected_ids,
-                "children": [build(c) for c in children_qs],
+                "id": category.id,
+                "name": category.name,
+                "path": path,
+                "checked": category.id in selected_ids,
+                "open": any(child["checked"] or child["open"] for child in children),
+                "children": children,
             }
 
-        roots = Category.objects.filter(parent=None).order_by("position", "name")
-        return [build(r) for r in roots]
+        return [build(root, "") for root in children_of.get(None, [])]
 
     def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
         product = self.get_product()

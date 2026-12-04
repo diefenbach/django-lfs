@@ -1,29 +1,31 @@
 {% load i18n %}
 
 <div class="tab-pane fade show active" id="categories-content" role="tabpanel" aria-labelledby="categories-tab">
-    <form method="post" action="">
+    {# products.js builds the chips and the counts from the checkboxes, collapses branches and filters the tree. #}
+    <form method="post" action="" id="product-categories">
         {% csrf_token %}
-        <ul class="list-unstyled">
-            {% for node in category_tree %}
-                <li class="mb-1">
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" name="categories" id="cat-{{ node.id }}" value="{{ node.id }}" {% if node.checked %}checked{% endif %}>
-                        <label class="form-check-label" for="cat-{{ node.id }}">{{ node.name }}</label>
-                    </div>
-                    {% if node.children %}
-                        <ul class="list-unstyled ms-4">
-                            {% include "manage/products/tabs/_categories_children.html" with children=node.children %}
-                        </ul>
-                    {% endif %}
-                </li>
-            {% endfor %}
-        </ul>
-        <div class="mt-3">
-            <button type="submit" class="btn btn-primary">
-                <i class="bi bi-save"></i> {% trans "Save Categories" %}
-            </button>
-        </div>
-    </form>
-    <p class="text-muted mt-3 small">{% trans "Assign the product to one or more categories." %}</p>
-</div>
 
+        <fieldset class="mb-4 border border-dark rounded-2 px-3 py-2">
+            <legend>{% trans "Assigned categories" %}</legend>
+            <div class="d-flex flex-wrap gap-2 mb-2" data-category-chips></div>
+            <p class="text-muted mb-2" data-category-none hidden>{% trans "The product is not in any category." %}</p>
+            <template data-category-chip>
+                <span class="badge rounded-pill text-bg-light border d-inline-flex align-items-center gap-2 fw-normal fs-6">
+                    <span data-chip-path></span>
+                    <button type="button" class="btn-close" style="font-size: 0.6rem" aria-label="{% trans 'Remove' %}"></button>
+                </span>
+            </template>
+        </fieldset>
+
+        <fieldset class="mb-4 border border-dark rounded-2 px-3 py-2">
+            <legend>{% trans "All categories" %}</legend>
+            <input type="search" class="form-control mb-3" placeholder="{% trans 'Filter categories' %}"
+                   aria-label="{% trans 'Filter categories' %}" data-category-filter>
+            <ul class="list-unstyled mb-2">
+                {% include "manage/products/tabs/_categories_children.html" with children=category_tree %}
+            </ul>
+        </fieldset>
+
+        {% include "manage/snippets/save_pill.html" with save_label=_("Save Categories") %}
+    </form>
+</div>

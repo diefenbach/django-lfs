@@ -39,3 +39,88 @@ document.addEventListener('htmx:afterSwap', () => {
     initializeCheckboxSelectAllManagers();
     scrollActiveProductIntoView();
 });
+/**
+ * Categories tab of a product: shows the checked categories as chips (with an × that unchecks them), counts the
+ * checked categories below each branch, expands and collapses branches, and filters the tree by name. Everything is
+ * derived from the checkboxes, which are what the form sends.
+ */
+function initializeProductCategories() {
+    const form = document.getElementById('product-categories');
+    if (!form || form.dataset.initialized) return;
+    form.dataset.initialized = 'true';
+
+    const chips = form.querySelector('[data-category-chips]');
+    const none = form.querySelector('[data-category-none]');
+    const chipTemplate = form.querySelector('[data-category-chip]');
+    const filter = form.querySelector('[data-category-filter]');
+    const checkboxes = () => form.querySelectorAll('input[name="categories"]');
+    const childList = (node) => node.querySelector(':scope > ul');
+
+    function setExpanded(node, expanded) {
+        const toggle = node.querySelector(':scope > div > [data-category-toggle]');
+        if (!toggle) return;
+        childList(node).hidden = !expanded;
+        toggle.setAttribute('aria-expanded', String(expanded));
+        toggle.querySelector('i').className = expanded ? 'bi bi-chevron-down' : 'bi bi-chevron-right';
+    }
+
+    function refresh() {
+        chips.replaceChildren();
+        const checked = [...checkboxes()].filter((checkbox) => checkbox.checked);
+        for (const checkbox of checked) {
+            const chip = chipTemplate.content.firstElementChild.cloneNode(true);
+            chip.querySelector('[data-chip-path]').textContent = checkbox.dataset.path;
+            chip.querySelector('button').addEventListener('click', () => {
+                checkbox.checked = false;
+                refresh();
+            });
+            chips.append(chip);
+        }
+        none.hidden = checked.length > 0;
+
+        for (const count of form.querySelectorAll('[data-category-count]')) {
+            const node = count.closest('[data-category-node]');
+            const below = childList(node).querySelectorAll('input[name="categories"]:checked').length;
+            count.textContent = below;
+            count.hidden = below === 0;
+        }
+    }
+
+    function applyFilter() {
+        const text = filter.value.trim().toLowerCase();
+        const nodes = [...form.querySelectorAll('[data-category-node]')].reverse(); // children before parents
+        for (const node of nodes) {
+            if (!text) {
+                node.hidden = false;
+                continue;
+            }
+            const name = node.querySelector(':scope > div label').textContent.toLowerCase();
+            const list = childList(node);
+            const childMatches = list ? [...list.children].some((child) => !child.hidden) : false;
+            node.hidden = !name.includes(text) && !childMatches;
+            if (childMatches) setExpanded(node, true);
+        }
+    }
+
+    form.addEventListener('change', refresh);
+    // Reset puts the inputs back after the event; refresh once it is done.
+    form.addEventListener('reset', () => setTimeout(() => {
+        refresh();
+        applyFilter();
+    }));
+    form.addEventListener('click', (event) => {
+        const toggle = event.target.closest('[data-category-toggle]');
+        if (!toggle) return;
+        setExpanded(toggle.closest('[data-category-node]'), toggle.getAttribute('aria-expanded') !== 'true');
+    });
+    filter.addEventListener('input', applyFilter);
+    // Enter in the filter would submit the form.
+    filter.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') event.preventDefault();
+    });
+
+    refresh();
+}
+
+document.addEventListener('DOMContentLoaded', initializeProductCategories);
+document.addEventListener('htmx:afterSwap', initializeProductCategories);
