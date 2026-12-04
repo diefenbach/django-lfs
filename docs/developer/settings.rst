@@ -214,7 +214,7 @@ LFS_CHECKOUT_NOT_REQUIRED_ADDRESS
     Possible values are: ``shipping`` and ``invoice``. Default is ``shipping``.
     Note that you'll have to manually change checkout page template and lfs.js if you change it to ``invoice``.
 
-    By default checkout_form (used at one_page_checkout.html) has method: ``no_address_field`` that will return either
+    By default checkout_form (used at the check and pay step) has method: ``no_address_field`` that will return either
     ``no_shipping`` or ``no_invoice`` field, depending on this setting.
 
 Plugins
