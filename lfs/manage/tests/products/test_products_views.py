@@ -2,6 +2,7 @@
 products it lists, where it redirects, and the messages the manager sees."""
 
 import importlib.util
+import re
 from urllib.parse import parse_qs, urlparse
 
 import pytest
@@ -24,6 +25,7 @@ from lfs.catalog.models import (
     Property,
     PropertyGroup,
     PropertyOption,
+    StaticBlock,
 )
 from lfs.catalog.settings import (
     CONFIGURABLE_PRODUCT,
@@ -35,6 +37,7 @@ from lfs.catalog.settings import (
     STANDARD_PRODUCT,
     VARIANT,
 )
+from lfs.core.models import Shop
 
 # The bulk prices filter uses the optional lfs_bulk_prices add-on.
 requires_bulk_prices = pytest.mark.skipif(
@@ -61,6 +64,18 @@ def set_session(client: Client, **values) -> None:
     session = client.session
     session.update(values)
     session.save()
+
+
+def usage_links(html: str, field: str) -> list[tuple[str, str]]:
+    """Return the (href, text) pairs of the links in the help text below ``field``: the block's other users."""
+    usage = re.search(rf'id="id_{field}_helptext"[^>]*>(.*?)</div>', html, re.S).group(1)
+    return re.findall(r'<a href="([^"]+)">([^<]+)</a>', usage)
+
+
+def tag_attrs(html: str, start: str) -> dict[str, str]:
+    """Return the attributes of the first tag in ``html`` that matches the regex ``start``; bare ones map to ""."""
+    tag = re.search(rf"{start}[^>]*>", html).group(0)
+    return {name: value for name, value in re.findall(r'\s([\w-]+)(?:="([^"]*)")?', tag)}
 
 
 def url(name: str, product: Product) -> str:
@@ -121,6 +136,87 @@ class TestDataTab:
         content = manager.get(url("data", product)).content.decode()
 
         assert 'name="active_name"' not in content
+
+    @pytest.mark.parametrize("fixture", ["product", "variant_product"])
+    def test_links_the_chosen_static_block_for_editing(self, manager, fixture, request):
+        """Next to the select the manager opens the chosen block directly; after saving it they come back here."""
+        product = request.getfixturevalue(fixture)
+        guide = StaticBlock.objects.create(name="Guide", html="<p>Guide</p>")
+        other = StaticBlock.objects.create(name="Other", html="<p>Other</p>")
+        Product.objects.filter(pk=product.pk).update(static_block=guide)
+
+        html = manager.get(url("data", product)).content.decode()
+
+        back = url("data", product)
+        assert f'href="{reverse("lfs_manage_static_block", kwargs={"id": guide.id})}?next={back}"' in html
+        assert f'href="{reverse("lfs_manage_static_block", kwargs={"id": other.id})}' not in html
+
+    def test_names_the_other_users_of_the_chosen_static_block(self, manager, product, variant_product, shop):
+        """A change to the block shows on these pages too: categories first, then the start page, then products.
+
+        A variant counts only when it shows its own block; otherwise it shows its parent's.
+        """
+        guide = StaticBlock.objects.create(name="Guide", html="<p>Guide</p>")
+        other = StaticBlock.objects.create(name="Other", html="<p>Other</p>")
+        lamp = Product.objects.create(name="Lamp", slug="lamp", static_block=guide)
+        bulb = Product.objects.create(name="Bulb", slug="bulb", static_block=guide)
+        Product.objects.create(name="Cable", slug="cable", static_block=other)
+        own = Product.objects.create(
+            name="Own",
+            slug="own",
+            sub_type=VARIANT,
+            parent=product,
+            active_name=True,
+            active_static_block=True,
+            static_block=guide,
+        )
+        Product.objects.filter(pk=variant_product.pk).update(static_block=guide)  # inherits the parent's block
+        lights = Category.objects.create(name="Lights", slug="lights", static_block_below=guide)
+        Shop.objects.filter(pk=shop.pk).update(static_block=guide)
+        Product.objects.filter(pk=product.pk).update(static_block=guide)
+
+        html = manager.get(url("data", product)).content.decode()
+
+        assert usage_links(html, "static_block") == [
+            (reverse("lfs_manage_category", kwargs={"id": lights.id}), "Lights"),
+            (reverse("lfs_manage_shop_data"), "Start page"),
+            (url("data", bulb), "Bulb"),
+            (url("data", lamp), "Lamp"),
+            (url("data", own), "Own"),
+        ]
+
+    def test_names_at_most_ten_other_users_and_counts_the_rest(self, manager, product):
+        """A block on hundreds of products must not fill the page with links."""
+        guide = StaticBlock.objects.create(name="Guide", html="<p>Guide</p>")
+        for i in range(12):
+            Product.objects.create(name=f"Lamp {i:02}", slug=f"lamp-{i}", static_block=guide)
+        Product.objects.filter(pk=product.pk).update(static_block=guide)
+
+        html = manager.get(url("data", product)).content.decode()
+
+        assert [name for _, name in usage_links(html, "static_block")] == [f"Lamp {i:02}" for i in range(10)]
+        assert "and 2 more" in html
+
+    def test_says_nothing_when_no_one_else_uses_the_static_block(self, manager, product):
+        guide = StaticBlock.objects.create(name="Guide", html="<p>Guide</p>")
+        Product.objects.filter(pk=product.pk).update(static_block=guide)
+
+        html = manager.get(url("data", product)).content.decode()
+
+        assert 'id="id_static_block_helptext"' not in html
+
+    def test_offers_no_edit_link_without_a_static_block(self, manager, product):
+        """The pencil waits hidden and without a block to open; the page shows it once the manager picks a block."""
+        StaticBlock.objects.create(name="Guide", html="<p>Guide</p>")
+
+        html = manager.get(url("data", product)).content.decode()
+
+        pencil = tag_attrs(html, r"<a [^>]*data-edit-url=")
+        assert "hidden" in pencil
+        assert "href" not in pencil
+        # The page puts the chosen block's id in place of {id}; after saving the block the manager comes back here.
+        assert pencil["data-edit-url"] == f"/manage/static-block/{{id}}/data?next={url('data', product)}"
+        assert tag_attrs(html, r'<select [^>]*name="static_block"')["data-saved-value"] == ""
 
     def test_saving_stores_the_data_and_keeps_the_search_query(self, manager, product):
         data = form_data(manager.get(url("data", product)).context["form"])

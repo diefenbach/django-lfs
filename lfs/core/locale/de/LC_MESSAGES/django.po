@@ -1405,17 +1405,26 @@ msgstr "Ungültiger Filtertyp."
 msgid "Filter applied: %(filter_name)s"
 msgstr "Filter angewendet: %(filter_name)s"
 
-#: manage/categories/forms.py:26
+#: manage/static_blocks/forms.py
 msgid "No static block"
 msgstr "Kein statischer Block"
 
-#: manage/categories/forms.py:35
+#: manage/static_blocks/forms.py
 msgid "Edit static block"
 msgstr "Statischen Block bearbeiten"
 
-#: manage/categories/forms.py:86
+#: manage/static_blocks/forms.py
 msgid "Also used in:"
 msgstr "Auch verwendet in:"
+
+#: manage/static_blocks/forms.py
+msgid "Start page"
+msgstr "Startseite"
+
+#: manage/static_blocks/forms.py
+#, python-format
+msgid "and %(count)s more"
+msgstr "und %(count)s weitere"
 
 #: manage/categories/views.py:198
 msgid "Category data has been saved."

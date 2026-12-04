@@ -3,6 +3,7 @@ from django.forms import ModelForm, ChoiceField
 from django.forms.utils import ErrorList
 from django.forms.widgets import Select, HiddenInput
 from django.template.defaultfilters import slugify
+from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 
 from crispy_forms.helper import FormHelper
@@ -18,6 +19,7 @@ from lfs.catalog.settings import CATEGORY_VARIANT_CHOICES
 from lfs.catalog.settings import PRODUCT_TEMPLATES
 from lfs.catalog.settings import PRODUCT_TYPE_FORM_CHOICES
 from lfs.core.widgets.checkbox import LFSCheckboxInput
+from lfs.manage.static_blocks.forms import setup_static_block_field
 from lfs.settings import lfs_setting
 
 
@@ -288,6 +290,9 @@ class ProductDataForm(forms.ModelForm):
         choices = [(ord, d["name"]) for (ord, d) in enumerate(PRODUCT_TEMPLATES)]
         self.fields["template"].widget = forms.Select(choices=choices)
         self.fields["active_base_price"].widget = LFSCheckboxInput(check_test=lambda v: v != 0)
+        setup_static_block_field(
+            self, "static_block", reverse("lfs_manage_product_data", kwargs={"id": self.instance.pk})
+        )
 
         # Add Bootstrap classes to form fields
         for field_name, field in self.fields.items():
@@ -364,6 +369,9 @@ class VariantDataForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super(VariantDataForm, self).__init__(*args, **kwargs)
         self.fields["active_base_price"].widget = Select(choices=CHOICES)
+        setup_static_block_field(
+            self, "static_block", reverse("lfs_manage_product_data", kwargs={"id": self.instance.pk})
+        )
         # Add Bootstrap classes to form fields
         for field_name, field in self.fields.items():
             if hasattr(field.widget, "attrs"):
@@ -378,7 +386,7 @@ class VariantDataForm(forms.ModelForm):
                     "DateTimeInput",
                 ]:
                     field.widget.attrs["class"] = field.widget.attrs.get("class", "") + " form-control"
-                elif widget_class in ["Select"]:
+                elif isinstance(field.widget, Select):
                     field.widget.attrs["class"] = field.widget.attrs.get("class", "") + " form-select"
                 elif widget_class in ["CheckboxInput"]:
                     field.widget.attrs["class"] = field.widget.attrs.get("class", "") + " form-check-input"

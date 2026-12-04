@@ -1,10 +1,12 @@
 from django import forms
 from django.forms import ClearableFileInput
+from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 from crispy_forms.helper import FormHelper
 from crispy_forms.layout import Layout, Fieldset
 
 from lfs.core.models import Shop
+from lfs.manage.static_blocks.forms import setup_static_block_field
 
 
 class ShopDataForm(forms.ModelForm):
@@ -14,6 +16,7 @@ class ShopDataForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
 
         self.fields["image"].widget = ClearableFileInput()
+        setup_static_block_field(self, "static_block", reverse("lfs_manage_shop_data"))
         self.helper = FormHelper()
         self.helper.form_tag = False
         self.helper.layout = Layout(
