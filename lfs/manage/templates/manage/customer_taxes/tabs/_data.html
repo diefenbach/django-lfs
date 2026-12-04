@@ -3,5 +3,5 @@
 <form method="post" action="{{ request.path }}">
     {% csrf_token %}
     {{ form|crispy }}
-    {% include "manage/snippets/save_pill.html" with save_label=_("Save Customer Tax") %}
+    {% include "manage/snippets/save_pill.html" %}
 </form>

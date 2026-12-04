@@ -426,6 +426,9 @@
   border-radius: 999px;
   box-shadow: 0 0.6rem 1.6rem rgba(0, 0, 0, 0.14);
 }
+.lfs-action-bar[hidden] {
+  display: none;
+}
 
 .lfs-portlets .portlet-slot-empty {
   min-height: 50px;

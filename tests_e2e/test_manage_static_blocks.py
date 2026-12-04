@@ -69,7 +69,7 @@ def test_manager_edits_name_and_text_of_static_block(manager_page: Page, static_
     editor.click()
     editor.press("ControlOrMeta+a")
     editor.press_sequentially("Delivery within two days.")
-    manager_page.get_by_role("button", name="Save data").click()
+    manager_page.get_by_role("button", name="Save", exact=True).click()
     expect(manager_page.get_by_text("Static block has been saved.")).to_be_visible()
 
     manager_page.reload()

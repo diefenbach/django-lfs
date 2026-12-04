@@ -80,14 +80,14 @@ def test_save_button_floats_at_bottom_of_screen_while_editing_category_data(mana
     decking = Category.objects.create(name="Decking", slug="decking")
     manager_page.set_viewport_size({"width": 1280, "height": 720})
     manager_page.goto(f"/manage/category/{decking.id}/data")
-    save = manager_page.get_by_role("button", name="Save Category Data")
+    manager_page.get_by_label("Name").fill("Terrace decking")
+    save = manager_page.get_by_role("button", name="Save", exact=True)
 
     expect(save).to_be_in_viewport()
     # Above the fixed footer, which would otherwise cover it.
     footer_top = manager_page.locator("footer").bounding_box()["y"]
     assert save.bounding_box()["y"] + save.bounding_box()["height"] <= footer_top
 
-    manager_page.get_by_label("Name").fill("Terrace decking")
     save.click()
     expect(manager_page.get_by_label("Name")).to_have_value("Terrace decking")
     decking.refresh_from_db()
@@ -139,9 +139,9 @@ def test_view_and_seo_tabs_have_the_save_pill_with_cancel(manager_page: Page, sh
 
     manager_page.goto(f"/manage/category/{decking.id}/view")
     pill = manager_page.locator(".lfs-action-bar")
-    expect(pill.get_by_role("button", name="Save View Settings")).to_be_visible()
     show_all = manager_page.get_by_label("Show all products")  # on by default
     show_all.uncheck()
+    expect(pill.get_by_role("button", name="Save", exact=True)).to_be_visible()
     pill.get_by_role("button", name="Cancel").click()
     expect(show_all).to_be_checked()
 
@@ -151,7 +151,7 @@ def test_view_and_seo_tabs_have_the_save_pill_with_cancel(manager_page: Page, sh
     pill.get_by_role("button", name="Cancel").click()
     expect(title).to_have_value("Old title")
     title.fill("New title")
-    pill.get_by_role("button", name="Save SEO Settings").click()
+    pill.get_by_role("button", name="Save", exact=True).click()
     expect(manager_page.get_by_text("SEO data has been saved.")).to_be_visible()
     decking.refresh_from_db()
     assert decking.meta_title == "New title"

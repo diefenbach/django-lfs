@@ -6,6 +6,6 @@
     <form method="post">
         {% csrf_token %}
         {{ form|crispy }}                
-        {% include "manage/snippets/save_pill.html" with save_label=_("Save data") %}
+        {% include "manage/snippets/save_pill.html" %}
     </form>
 </div>

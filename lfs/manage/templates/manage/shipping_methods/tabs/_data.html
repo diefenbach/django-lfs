@@ -4,5 +4,5 @@
 <form method="post" action="{% url 'lfs_manage_shipping_method' shipping_method.id %}">
     {% csrf_token %}
     {{ form|crispy }}
-    {% include "manage/snippets/save_pill.html" with save_label=_("Save shipping method") %}
+    {% include "manage/snippets/save_pill.html" %}
 </form>

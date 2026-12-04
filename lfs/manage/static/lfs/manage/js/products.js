@@ -72,7 +72,7 @@ function initializeProductCategories() {
             chip.querySelector('[data-chip-path]').textContent = checkbox.dataset.path;
             chip.querySelector('button').addEventListener('click', () => {
                 checkbox.checked = false;
-                refresh();
+                checkbox.dispatchEvent(new Event('change', { bubbles: true }));
             });
             chips.append(chip);
         }

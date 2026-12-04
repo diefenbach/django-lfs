@@ -106,8 +106,60 @@ document.addEventListener('DOMContentLoaded', function() {
         },
         image_advtab: true,
         image_description: true,
-        image_title: true
+        image_title: true,
+        setup: function(editor) {
+            editor.on('init', () => { editor.lfsLoadedContent = editor.getContent(); });
+            editor.on('input change undo redo', () => updateSavePill(editor.formElement));
+        }
     });
+
+    // After the date pickers, which rewrite the values of their inputs.
+    trackSavePills(document);
+});
+
+// The save pill (manage/snippets/save_pill.html) shows only while its form differs from the values it was loaded
+// with, or from the start when the page shows the form with errors; leaving the page then asks first. A text editor compares with the content it was set up with, because its
+// textarea is only written on submit.
+const loadedFormStates = new WeakMap();
+let submittedForm = null;
+
+function formState(form) {
+    return JSON.stringify([...new FormData(form)].map(([name, value]) => [name, value instanceof File ? value.name : value]));
+}
+
+function hasUnsavedChanges(form) {
+    return formState(form) !== loadedFormStates.get(form) || tinymce.get().some((editor) =>
+        editor.formElement === form && editor.initialized && editor.getContent() !== editor.lfsLoadedContent);
+}
+
+function trackSavePills(root) {
+    for (const pill of root.querySelectorAll('.lfs-action-bar')) {
+        const form = pill.closest('form');
+        if (loadedFormStates.has(form)) continue;
+        // A form shown with errors holds the values of a rejected save: unsaved from the start.
+        const rejected = form.querySelector('.is-invalid, .invalid-feedback, .alert-danger') !== null;
+        loadedFormStates.set(form, rejected ? null : formState(form));
+        pill.hidden = !rejected;
+    }
+}
+
+function updateSavePill(form) {
+    if (!loadedFormStates.has(form)) return;
+    form.querySelector('.lfs-action-bar').hidden = !hasUnsavedChanges(form);
+}
+
+document.addEventListener('htmx:afterSettle', (event) => trackSavePills(event.detail.elt));
+document.addEventListener('input', (event) => updateSavePill(event.target.form));
+document.addEventListener('change', (event) => updateSavePill(event.target.form));
+// Reset puts the inputs back after the event.
+document.addEventListener('reset', (event) => setTimeout(() => updateSavePill(event.target)));
+document.addEventListener('submit', (event) => {
+    if (!event.defaultPrevented) submittedForm = event.target;
+});
+window.addEventListener('beforeunload', (event) => {
+    const unsaved = [...document.querySelectorAll('.lfs-action-bar:not([hidden])')]
+        .some((pill) => pill.closest('form') !== submittedForm);
+    if (unsaved) event.preventDefault();
 });
 
 class PopupManager {

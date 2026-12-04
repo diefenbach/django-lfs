@@ -32,4 +32,9 @@
     border: 1px solid var(--bs-border-color);
     border-radius: 999px;
     box-shadow: 0 0.6rem 1.6rem rgba(0, 0, 0, 0.14);
+
+    // Shown by shared.js only while its form has unsaved changes; display: flex would override the attribute.
+    &[hidden] {
+        display: none;
+    }
 }
