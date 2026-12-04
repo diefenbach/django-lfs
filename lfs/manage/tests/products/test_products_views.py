@@ -8,10 +8,13 @@ import pytest
 from django.contrib.messages import get_messages
 from django.http import HttpResponse
 from django.test import Client
+from django.db import connection
+from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 from django.utils import timezone
 
 from lfs.catalog.models import (
+    Category,
     Image,
     Product,
     ProductAccessories,
@@ -207,6 +210,74 @@ class TestSEOTab:
         product.refresh_from_db()
         assert product.meta_title != "A" * 201
         assert "meta_title" in response.context["form"].errors
+
+
+class TestCategoriesTab:
+    @staticmethod
+    def garden_and_interior() -> dict[str, Category]:
+        """Garden > Fences > Wooden, Garden > Decking and Interior > Lamps."""
+        garden = Category.objects.create(name="Garden", slug="garden", position=10)
+        interior = Category.objects.create(name="Interior", slug="interior", position=20)
+        fences = Category.objects.create(name="Fences", slug="fences", parent=garden, position=10)
+        return {
+            "garden": garden,
+            "interior": interior,
+            "fences": fences,
+            "wooden": Category.objects.create(name="Wooden", slug="wooden", parent=fences),
+            "decking": Category.objects.create(name="Decking", slug="decking", parent=garden, position=20),
+            "lamps": Category.objects.create(name="Lamps", slug="lamps", parent=interior),
+        }
+
+    @staticmethod
+    def nodes_by_name(tree) -> dict:
+        nodes = {}
+        for node in tree:
+            nodes[node["name"]] = node
+            nodes.update(TestCategoriesTab.nodes_by_name(node["children"]))
+        return nodes
+
+    def test_saving_assigns_exactly_the_chosen_categories(self, manager, product):
+        categories = self.garden_and_interior()
+        product.categories.add(categories["lamps"])
+
+        response = manager.post(url("categories", product), {"categories": [categories["wooden"].id]})
+
+        assert list(product.categories.all()) == [categories["wooden"]]
+        assert messages_of(response) == ["Categories have been saved."]
+
+    def test_only_branches_with_a_chosen_category_are_open(self, manager, product):
+        categories = self.garden_and_interior()
+        product.categories.add(categories["wooden"])
+
+        nodes = self.nodes_by_name(manager.get(url("categories", product)).context["category_tree"])
+
+        assert {name: node["open"] for name, node in nodes.items() if node["children"]} == {
+            "Garden": True,
+            "Fences": True,
+            "Interior": False,
+        }
+        assert [name for name, node in nodes.items() if node["checked"]] == ["Wooden"]
+
+    def test_each_category_carries_its_path(self, manager, product):
+        self.garden_and_interior()
+
+        nodes = self.nodes_by_name(manager.get(url("categories", product)).context["category_tree"])
+
+        assert nodes["Wooden"]["path"] == "Garden › Fences › Wooden"
+        assert nodes["Garden"]["path"] == "Garden"
+
+    def test_the_tree_takes_as_many_queries_for_many_categories_as_for_few(self, manager, product):
+        categories = self.garden_and_interior()
+        with CaptureQueriesContext(connection) as few:
+            manager.get(url("categories", product))
+
+        parent = categories["wooden"]
+        for i in range(10):
+            parent = Category.objects.create(name=f"Level {i}", slug=f"level-{i}", parent=parent)
+        with CaptureQueriesContext(connection) as many:
+            manager.get(url("categories", product))
+
+        assert len(many) == len(few)
 
 
 class TestImagesTab:
