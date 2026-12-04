@@ -39,13 +39,22 @@
     {% breadcrumbs category %}
 {% endblock %}
 
-{% comment %}Heading and description stand above the columns, so on phones they come before the filter portlet.{% endcomment %}
+{% comment %}
+    Heading and description stand above the columns, so on phones they come before the filter portlet. From xl
+    empty columns as wide as the portlet slots (see base.html) keep them as wide as the products.
+{% endcomment %}
 {% block page_header %}
-    <h1 class="first-heading mt-4">
-        {{ category.name }}
-    </h1>
-    <div class="description">
-        {{ category.description|safe }}
+    <div class="row">
+        {% if SlotLeft %}<div class="d-none d-xl-block col-xl-3 col-xxl-2"></div>{% endif %}
+        <div class="col">
+            <h1 class="first-heading mt-4">
+                {{ category.name }}
+            </h1>
+            <div class="description">
+                {{ category.description|safe }}
+            </div>
+        </div>
+        {% if SlotRight %}<div class="d-none d-xl-block col-xl-3"></div>{% endif %}
     </div>
 {% endblock %}
 
