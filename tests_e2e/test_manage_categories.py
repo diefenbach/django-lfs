@@ -92,3 +92,22 @@ def test_save_button_floats_at_bottom_of_screen_while_editing_category_data(mana
     expect(manager_page.get_by_label("Name")).to_have_value("Terrace decking")
     decking.refresh_from_db()
     assert decking.name == "Terrace decking"
+
+
+def test_cancel_resets_the_category_data_to_the_stored_values(manager_page: Page, shop) -> None:
+    """Cancel discards what the manager typed, also in the text editor, and saves nothing."""
+    decking = Category.objects.create(name="Decking", slug="decking", description="<p>Hard wood.</p>")
+    manager_page.goto(f"/manage/category/{decking.id}/data")
+    editor = manager_page.frame_locator("#id_description_ifr").locator("body")
+    expect(editor).to_have_text("Hard wood.")
+
+    manager_page.get_by_label("Name").fill("Terrace decking")
+    editor.click()
+    editor.press("ControlOrMeta+a")
+    editor.press_sequentially("Soft wood.")
+    manager_page.get_by_role("button", name="Cancel").click()
+
+    expect(manager_page.get_by_label("Name")).to_have_value("Decking")
+    expect(editor).to_have_text("Hard wood.")
+    decking.refresh_from_db()
+    assert (decking.name, decking.description) == ("Decking", "<p>Hard wood.</p>")
