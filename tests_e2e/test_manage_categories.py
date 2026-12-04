@@ -75,6 +75,26 @@ def test_manager_unlocks_drag_and_drop_and_sorts_categories(manager_page: Page, 
     expect_locked(manager_page, furniture_handle)
 
 
+def drag_into(page: Page, source: Locator, target: Locator) -> None:
+    """Drags a category into the (empty) list of children of another and waits until the new tree is saved.
+
+    The tree shifts while the category moves through it, so the pointer follows the list, as a person's hand does.
+    """
+    start = source.bounding_box()
+    assert start is not None
+    with page.expect_response("**/manage/sort-categories*") as response:
+        page.mouse.move(start["x"] + start["width"] / 2, start["y"] + start["height"] / 2)
+        page.mouse.down()
+        for _ in range(10):
+            end = target.bounding_box()
+            assert end is not None, "the list of children is not shown"
+            page.mouse.move(end["x"] + 20, end["y"] + end["height"] / 2, steps=10)
+            if target.locator(":scope > li.ghost").count():
+                break
+        page.mouse.up()
+    assert response.value.ok
+
+
 def garden_tree() -> tuple[Category, Category, Category, Category]:
     """Garden with Tools (with Spades) and Plants, and Kitchen beside Garden."""
     garden = category("Garden", position=10)
@@ -87,6 +107,22 @@ def garden_tree() -> tuple[Category, Category, Category, Category]:
 
 def parents() -> dict[str, str | None]:
     return {c.name: c.parent.name if c.parent else None for c in Category.objects.select_related("parent")}
+
+
+def test_a_category_can_be_dragged_under_a_category_without_children(manager_page: Page, shop) -> None:
+    """The empty list of children of a category stays open, also after collapsing all, so it can take one."""
+    garden, kitchen, tools, plants = garden_tree()
+    manager_page.goto(f"/manage/category/{kitchen.id}/data")
+    manager_page.locator("#toggle-dnd").click()
+    manager_page.locator("#collapse-all").click()
+    manager_page.locator(f"#category_{garden.id} > .item-content .toggle-btn").click()
+
+    drag_into(
+        manager_page,
+        manager_page.locator(f"#category_{kitchen.id} .drag-handle"),
+        manager_page.locator(f"#category_{plants.id} > ul"),
+    )
+    assert parents()["Kitchen"] == "Plants"
 
 
 def test_search_results_cannot_be_sorted(manager_page: Page, shop) -> None:

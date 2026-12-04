@@ -124,8 +124,9 @@ function collapseAllCategories() {
         }
     });
 
-    // Verstecke alle UL-Elemente
+    // Verstecke alle UL-Elemente; leere bleiben offen, damit man eine Kategorie hineinziehen kann
     document.querySelectorAll('.level-2, .level-3, .level-4').forEach(ul => {
+        if (!ul.querySelector(':scope > li')) return;
         ul.classList.remove('expanded');
         ul.classList.add('collapsed');
     });
