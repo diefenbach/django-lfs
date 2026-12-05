@@ -1,5 +1,10 @@
-from datetime import date, datetime, time, timedelta
+"""Helpers shared by the views of the management."""
 
+from datetime import date, datetime, time, timedelta
+from typing import Any
+
+from django.http import HttpRequest, HttpResponse
+from django.template.loader import render_to_string
 from django.utils import timezone
 
 from lfs.catalog.models import Category
@@ -52,3 +57,14 @@ def update_category_positions(category):
     for i, child in enumerate(Category.objects.filter(parent=category)):
         child.position = (i + 1) * 10
         child.save()
+
+
+def render_with_messages(request: HttpRequest, template_name: str, context: dict[str, Any]) -> HttpResponse:
+    """Render ``template_name`` followed by the request's messages (manage/snippets/messages.html).
+
+    For htmx answers that swap a part of a page which does not render the messages itself: rendering them here shows
+    them and takes them out of the storage, so they do not appear later on another page, such as the shop's.
+    """
+    html = render_to_string(template_name, context, request=request)
+    html += render_to_string("manage/snippets/messages.html", request=request)
+    return HttpResponse(html)

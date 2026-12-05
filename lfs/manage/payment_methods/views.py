@@ -15,6 +15,7 @@ from django.contrib import messages
 
 # lfs imports
 from lfs.manage.mixins import DirectDeleteMixin
+from lfs.manage.utils import render_with_messages
 from lfs.manage.payment_methods.forms import PaymentMethodForm, PaymentMethodAddForm
 from lfs.payment.models import PaymentMethod, PaymentMethodPrice
 
@@ -147,7 +148,7 @@ class PaymentMethodCriteriaView(PermissionRequiredMixin, PaymentMethodTabMixin, 
         # Check if this is an HTMX request
         if request.headers.get("HX-Request"):
             # Return the updated criteria tab content
-            return render(request, "manage/payment_methods/tabs/_criteria.html", self.get_context_data())
+            return render_with_messages(request, "manage/payment_methods/tabs/_criteria.html", self.get_context_data())
 
         return HttpResponseRedirect(self.get_success_url())
 
