@@ -3,6 +3,7 @@ from copy import deepcopy
 from django.http import HttpRequest, HttpResponseRedirect, JsonResponse
 from django.shortcuts import render
 from django.urls import reverse
+from django.utils.translation import gettext as _
 
 import lfs
 import lfs.cart.utils
@@ -10,6 +11,7 @@ import lfs.payment.utils
 import lfs.shipping.utils
 from lfs.addresses.utils import AddressManagement
 from lfs.checkout.settings import CHECKOUT_TYPE_AUTH, ONE_PAGE_CHECKOUT_FORM
+from lfs.core.utils import set_message_cookie
 from lfs.customer.models import Customer
 from lfs.checkout.views import (
     cart_inline,
@@ -169,7 +171,10 @@ def check_and_pay(request, template_name="lfs/checkout/new_check_and_pay.html"):
     """The last checkout step, where the customer reviews the order and places it; without items in the cart it sends
     the customer to the cart and places no order.
 
-    A customer who skipped a step (the login or the addresses) is sent to it.
+    A customer who skipped a step (the login or the addresses) is sent to it. Before the page is shown or the order
+    placed, the customer's shipping and payment method are replaced by valid ones if they are no longer valid (e.g.
+    for a new address, saving the customer); then the page is shown again with a message instead of placing the
+    order, so the customer sees the new method and price.
 
     A form sent again after the order finds no cart and goes on to process_payment, which sends the customer to the
     thank-you page of the first order.
@@ -183,6 +188,17 @@ def check_and_pay(request, template_name="lfs/checkout/new_check_and_pay.html"):
         missing_step = missing_checkout_step(request, customer)
         if missing_step:
             return HttpResponseRedirect(missing_step)
+
+        chosen = (customer.selected_shipping_method_id, customer.selected_payment_method_id)
+        lfs.shipping.utils.update_to_valid_shipping_method(request, customer, save=True)
+        lfs.payment.utils.update_to_valid_payment_method(request, customer, save=True)
+        valid = (customer.selected_shipping_method_id, customer.selected_payment_method_id)
+        # No method chosen (None) means the default, which the page shows anyway: no change to tell.
+        if any(old is not None and old != new for old, new in zip(chosen, valid)):
+            return set_message_cookie(
+                reverse("lfs_checkout_check_and_pay"),
+                _("Your shipping or payment method has been changed, please check your order."),
+            )
 
     invoice_address = customer.selected_invoice_address
     shipping_address = customer.selected_shipping_address

@@ -3,8 +3,11 @@ that also chooses the methods: shipping and payment methods that are inactive or
 country, forged prices in the order form, and placing an order without terms, without addresses, without the login
 the shop asks for, or with someone else's address. Each test asserts the order that is (or is not) placed."""
 
+from urllib.parse import unquote
+
 import pytest
 from django.contrib.auth.models import User
+from django.http import HttpResponse
 from django.test import Client
 from django.urls import reverse
 
@@ -51,6 +54,16 @@ def only_for(method: ShippingMethod | PaymentMethod, country: str) -> None:
     """Make the method valid only for shipping to the country with the given ISO code."""
     criterion = CountryCriterion.objects.create(content=method, operator=Criterion.IS_SELECTED)
     criterion.value.add(Country.objects.get(code=country))
+
+
+def assert_sent_back_to_check_the_changed_method(response: HttpResponse) -> None:
+    """Placing the order replaced a method that is no longer valid: no order, but check and pay again, with a
+    message, so the customer sees the new method and price before buying."""
+    assert not Order.objects.exists()
+    assert response["Location"] == reverse("lfs_checkout_check_and_pay")
+    assert unquote(response.cookies["message"].value) == (
+        "Your shipping or payment method has been changed, please check your order."
+    )
 
 
 def the_customer(customer: Customer) -> Customer:
@@ -168,10 +181,6 @@ class TestMethodsNotValidForTheCountry:
 
         assert Order.objects.get().shipping_method != domestic
 
-    @pytest.mark.xfail(
-        strict=True,
-        reason=f"the addresses step keeps a shipping method that is not valid for the new country, {TODO}",
-    )
     def test_an_attacker_choosing_domestic_shipping_and_then_a_foreign_address_does_not_get_it(
         self, customer_client, customer, domestic
     ):
@@ -183,16 +192,13 @@ class TestMethodsNotValidForTheCountry:
             {**address_data("invoice", "US", code="10001", state="NY"), "no_shipping": ""},
         )
         customer_client.post(reverse("lfs_checkout_payment_and_shipping"))
+        assert_sent_back_to_check_the_changed_method(place_order(customer_client))
         place_order(customer_client)
 
         order = Order.objects.get()
         assert order.shipping_address.country.code == "us"
         assert order.shipping_method != domestic
 
-    @pytest.mark.xfail(
-        strict=True,
-        reason=f"the addresses step keeps a payment method that is not valid for the new country, {TODO}",
-    )
     def test_an_attacker_choosing_payment_by_invoice_and_then_a_foreign_address_does_not_get_it(
         self, customer_client, customer
     ):
@@ -203,6 +209,7 @@ class TestMethodsNotValidForTheCountry:
             {**address_data("invoice", "US", code="10001", state="NY"), "no_shipping": ""},
         )
         customer_client.post(reverse("lfs_checkout_payment_and_shipping"))
+        assert_sent_back_to_check_the_changed_method(place_order(customer_client))
         place_order(customer_client)
 
         order = Order.objects.get()
