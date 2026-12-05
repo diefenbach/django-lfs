@@ -83,3 +83,18 @@ def test_manager_orders_describes_and_deletes_images(
     expect(manager_page.get_by_label("Select image", exact=True)).to_have_count(1)
     assert list(Image.objects.values_list("title", flat=True)) == ["white.png"]
     assert not any(path.name.startswith("red") for path in media_root.rglob("*"))
+
+
+def test_upload_results_show_a_file_name_with_html_as_text(
+    manager_page: Page, media_root: Path, tmp_path: Path
+) -> None:
+    """A file name is the uploader's text; inserted as HTML it would run script on the upload page."""
+    name = "<img src=x onerror=window.injected=1>.png"
+    manager_page.goto("/manage/images/upload/")
+    manager_page.locator('input[type="file"]').set_input_files(str(picture(tmp_path, name, "red")))
+    manager_page.get_by_role("button", name="Upload Images").click()
+
+    results = manager_page.locator("#upload-results-content")
+    expect(results.locator("strong")).to_have_text(name)
+    expect(results.locator("img")).to_have_count(0)
+    assert manager_page.evaluate("window.injected") is None
