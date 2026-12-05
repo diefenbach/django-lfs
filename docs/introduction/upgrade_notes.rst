@@ -7,6 +7,13 @@ Upgrade notes
 Below is a description of changes that are useful to know about when upgrading LFS to a newer version. The full
 list of changes is in the :doc:`release_notes`.
 
+Upgrading from 1.6 to 1.7
+=========================
+
+#. LFS requires django-reviews 3.0, which lets visitors review only the models listed in the setting
+   ``REVIEWS_MODELS``. Add ``REVIEWS_MODELS = ["catalog.product"]`` to your settings; without it every review
+   page answers 404 and customers cannot review products.
+
 Upgrading from 1.5 to 1.6
 =========================
 

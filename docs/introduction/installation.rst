@@ -96,6 +96,9 @@ Add LFS to an existing Django project
     CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
     CRISPY_TEMPLATE_PACK = "bootstrap5"
 
+    # Without it, django-reviews lets no one review products.
+    REVIEWS_MODELS = ["catalog.product"]
+
    and the context processor ``lfs.core.context_processors.main`` to ``TEMPLATES``::
 
     TEMPLATES = [

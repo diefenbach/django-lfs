@@ -357,6 +357,10 @@ LFS_SITEMAPS
 Reviews
 =======
 
+REVIEWS_MODELS
+    Required. The models visitors may review, as ``"app_label.model"``. LFS
+    needs ``["catalog.product"]``; without it every review page answers 404.
+
 REVIEWS_SHOW_PREVIEW
     True or False. If True the user will see a preview of his review.
 

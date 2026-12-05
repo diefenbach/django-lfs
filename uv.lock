@@ -262,7 +262,7 @@ requires-dist = [
     { name = "django-crispy-forms", specifier = ">=2.7,<3" },
     { name = "django-localflavor", specifier = ">=5.1,<6" },
     { name = "django-portlets", specifier = ">=2.0,<3" },
-    { name = "django-reviews", specifier = ">=2.0,<3" },
+    { name = "django-reviews", specifier = ">=3.0,<4" },
     { name = "django-simple-captcha", specifier = ">=0.7,<1" },
     { name = "lfs-contact", specifier = ">=2.0,<3" },
     { name = "lfs-order-numbers", specifier = ">=2.0,<3" },
@@ -317,14 +317,14 @@ sdist = { url = "https://files.pythonhosted.org/packages/70/e3/9372fcdca8e9c3205
 
 [[package]]
 name = "django-reviews"
-version = "2.0.0"
+version = "3.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/16/d4/62d17898af59c613139e5d9f22428ca11dcaccc19bbc15300e43fde13d89/django_reviews-2.0.0.tar.gz", hash = "sha256:f24b9975c7338ff13e55b8136cb03b7e156b6c6b23f74d285781e4d7faf6a9b5", size = 12175, upload-time = "2026-11-26T10:55:03.598Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/78/19/b650e06d5fb30de4de258ce0487d08c7a9258f3903fe401f8bbcb98b4acd/django_reviews-3.0.0.tar.gz", hash = "sha256:37f0f95bbb475f02cdba23d7f3bae2695dd06538b4902ecb0839c395c610d1de", size = 14561, upload-time = "2026-12-05T15:24:47.272Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/60/8e/6bb6c4d14e42efb31c54b408dfb953b1201d7cd4556080a934b75b9a4cc2/django_reviews-2.0.0-py3-none-any.whl", hash = "sha256:1010a09bce290ac5290a0655f1629996416404a4cd950ee31067b11290331297", size = 17712, upload-time = "2026-11-26T10:55:02.757Z" },
+    { url = "https://files.pythonhosted.org/packages/05/75/0b8859d0fa69984f17744b1e11f1156fda755275f8df9f27bcc4769ec331/django_reviews-3.0.0-py3-none-any.whl", hash = "sha256:0fd5b37513b304ce7ae66e54af3acd7119476d3ce780d5ef66ae1262f92e091a", size = 18353, upload-time = "2026-12-05T15:24:46.262Z" },
 ]
 
 [[package]]
