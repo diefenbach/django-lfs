@@ -30,7 +30,7 @@ def thank_you_page(client, order=None) -> str:
     """The page as the checkout shows it: it finds the order in the session once."""
     if order is not None:
         session = client.session
-        session["order"] = order
+        session["order"] = order.pk
         session.save()
     with translation.override("de"):
         return client.get(reverse("lfs_thank_you")).content.decode()

@@ -179,16 +179,17 @@ Further hints
     self.cart (only when get_create_order_time returns PM_ORDER_ACCEPTED)
     self.order (only when get_create_order_time returns PM_ORDER_IMMEDIATELY)
 
-* When an external payment processor redirects to LFS the current order is still
-  in the session. This means you can redirect to an own view and set the order
-  state to PAID, for instance::
+* When an external payment processor redirects to LFS the id of the current
+  order is still in the session. This means you can redirect to an own view and
+  set the order state to PAID, for instance::
 
         from django.urls import reverse
         from django.http import HttpResponseRedirect
+        from lfs.order.models import Order
         from lfs.plugins import PAID
 
         def acme_callback_success_view(request):
-            order = request.session.get("order")
+            order = Order.objects.get(pk=request.session.get("order"))
             order.state = PAID
             order.save()
 

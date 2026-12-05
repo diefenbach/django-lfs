@@ -206,7 +206,7 @@ class TestWhatAnOrderChanges:
 
         assert not Cart.objects.exists()
         assert "voucher" not in request.session
-        assert request.session["order"] == order
+        assert request.session["order"] == order.pk
 
     def test_orders_get_consecutive_numbers(self, new_request, session_key, cart, customer):
         first = add_order(new_request())

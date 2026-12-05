@@ -297,7 +297,7 @@ class TestFilterViews:
         )
 
         key = f"{shirts.group.pk}_{shirts.length.pk}"
-        assert self.session_filter(client, "number-filter")[key]["value"] == (10.0, 20.0)
+        assert self.session_filter(client, "number-filter")[key]["value"] == [10.0, 20.0]
         assert response["Location"] == reverse("lfs_category", args=["shirts"])
 
     def test_the_price_filter_is_kept_and_an_invalid_minimum_counts_as_zero(self, client, shirts):

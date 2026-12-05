@@ -22,6 +22,7 @@ from lfs.catalog.settings import SORTING_MAP
 from lfs.catalog.models import Product
 from lfs.core.models import Action
 from lfs.manufacturer.models import Manufacturer
+from lfs.order.models import Order
 from lfs.page.models import Page
 from lfs.shipping import utils as shipping_utils
 
@@ -110,7 +111,7 @@ def google_analytics_ecommerce(context, clear_session=True):
     displayed on the thank-you page.
     """
     request = context.get("request")
-    order = request.session.get("order")
+    order = Order.objects.filter(pk=request.session.get("order")).first()
     shop = lfs.core.utils.get_default_shop(request)
 
     # The order is removed from the session. It has been added after the order

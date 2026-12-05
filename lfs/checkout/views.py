@@ -18,6 +18,7 @@ import lfs.shipping.utils
 import lfs.voucher.utils
 from lfs.addresses.settings import CHECKOUT_NOT_REQUIRED_ADDRESS
 from lfs.addresses.utils import AddressManagement
+from lfs.order.models import Order
 from lfs.cart import utils as cart_utils
 from lfs.checkout.settings import CHECKOUT_TYPE_ANON, CHECKOUT_TYPE_AUTH, ONE_PAGE_CHECKOUT_FORM
 from lfs.core.models import Country
@@ -267,7 +268,7 @@ def thank_you(request, template_name="lfs/checkout/thank_you_page.html"):
     """Displays a thank you page ot the customer"""
     from lfs.order.utils import order_to_tracking_snapshot
 
-    order = request.session.pop("order", None)
+    order = Order.objects.filter(pk=request.session.pop("order", None)).first()
     if "voucher" in request.session:
         del request.session["voucher"]
     order_tracking = order_to_tracking_snapshot(order) if order else None

@@ -20,6 +20,13 @@ Upgrading from 1.5 to 1.6
    A project that lists its apps itself instead of using ``*LFS_APPS`` adds ``"lfs.theme"`` if it wants the
    default theme.
 
+#. Remove ``SESSION_SERIALIZER = "lfs.core.pickle_serializer.PickleSerializer"`` from your settings; LFS stores
+   its sessions with Django's default JSON serializer now, and ``lfs.core.pickle_serializer`` is gone. A pickled
+   session could run code on the server if the ``SECRET_KEY`` became known.
+
+   Sessions stored before the upgrade can no longer be read: logged-in customers have to log in again, and the
+   filters and sorting they chose are reset. Carts stay, as they belong to the session key.
+
 Upgrading from 1.1 to 1.2
 =========================
 
