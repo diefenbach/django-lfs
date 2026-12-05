@@ -1,6 +1,24 @@
 HISTORY
 =======
 
+1.7.0 (unreleased)
+==================
+
+Upgrading
+
+* Requires django-reviews 3.0. Add ``REVIEWS_MODELS = ["catalog.product"]`` to your settings; without it every
+  review page answers 404 and customers cannot review products. See the upgrade notes.
+
+Changed
+
+* Requires django-reviews 3.0 (was 2.0), which lets visitors review only the models listed in
+  ``REVIEWS_MODELS``.
+
+Fixed
+
+* Security: the review form no longer shows or reviews any object by content type and id, such as another
+  customer's order or e-mail address; it accepts products only (fixed in django-reviews 3.0).
+
 1.6.0 (2026-12-05)
 ==================
 
