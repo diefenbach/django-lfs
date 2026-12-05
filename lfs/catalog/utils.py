@@ -2,7 +2,6 @@ import logging
 from decimal import Decimal
 from typing import TypedDict
 
-from django.db import connection
 from django.core.exceptions import FieldError
 from django.db.models import Q, Count, Min, Max
 from django.utils import formats
@@ -245,24 +244,19 @@ def get_product_filters(category, product_filter, price_filter, manufacturer_fil
 
     properties_mapping = get_property_mapping()
     options_mapping = get_option_mapping()
-    property_ids = _get_property_ids()
     product_ids = _get_product_ids(category)
+    filter_values = lfs.catalog.models.ProductPropertyValue.objects.filter(
+        type=PROPERTY_VALUE_TYPE_FILTER, product_id__in=product_ids
+    ).order_by()
     set_filters = dict(product_filter)
 
     # Number Fields
     number_fields_dict = {}
-    if property_ids and product_ids:
-        cursor = connection.cursor()
-        cursor.execute(
-            """SELECT property_group_id, property_id, min(value_as_float), max(value_as_float)
-                            FROM catalog_productpropertyvalue
-                           WHERE type=%s
-                             AND product_id IN (%s)
-                             AND property_id IN (%s)
-                        GROUP BY property_group_id, property_id"""
-            % (PROPERTY_VALUE_TYPE_FILTER, product_ids, property_ids)
+    if product_ids:
+        rows = filter_values.values_list("property_group_id", "property_id").annotate(
+            Min("value_as_float"), Max("value_as_float")
         )
-        for row in cursor.fetchall():
+        for row in rows:
             property_group_id = row[0]
             property_id = row[1]
 
@@ -318,19 +312,9 @@ def get_product_filters(category, product_filter, price_filter, manufacturer_fil
 
     # Select Fields & Text Fields
     select_fields_dict = {}
-    if property_ids and product_ids:
-        cursor = connection.cursor()
-        cursor.execute(
-            """SELECT property_group_id, property_id, value
-                          FROM catalog_productpropertyvalue
-                          WHERE type=%s
-                          AND product_id IN (%s)
-                          AND property_id IN (%s)
-                          GROUP BY property_group_id, property_id, value"""
-            % (PROPERTY_VALUE_TYPE_FILTER, product_ids, property_ids)
-        )
-
-        for row in cursor.fetchall():
+    if product_ids:
+        rows = filter_values.values_list("property_group_id", "property_id", "value").distinct()
+        for row in rows:
             property_group_id = row[0]
             property_id = row[1]
             value = row[2]
@@ -453,22 +437,16 @@ def get_product_filters(category, product_filter, price_filter, manufacturer_fil
     }
 
 
-def _get_property_ids():
-    property_ids = lfs.catalog.models.ProductPropertyValue.objects.distinct().values_list("property_id", flat=True)
-    return ", ".join(map(str, property_ids))
-
-
-def _get_product_ids(category):
+def _get_product_ids(category: "lfs.catalog.models.Category") -> list[int]:
+    """Return the ids of the category's products and of their active variants."""
     products = category.get_all_products() if category.show_all_products else category.get_products()
     if not products:
-        return ""
+        return []
 
     all_products = lfs.catalog.models.Product.objects.filter(
         Q(pk__in=products) | (Q(parent__in=products) & Q(active=True))
     )
-    product_ids = all_products.values_list("id", flat=True)
-
-    return ", ".join(map(str, product_ids))
+    return list(all_products.values_list("id", flat=True))
 
 
 # TODO: Implement this as a method of Category
