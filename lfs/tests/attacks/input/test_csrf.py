@@ -118,33 +118,89 @@ def test_a_forged_post_with_a_wrong_token_is_refused(customer_client, product):
     assert CartItem.objects.get().amount == 1
 
 
-# Shop: the customer is logged in and has the product once in the cart.
+# Shop: the customer is logged in and has the product once in the cart. Each attack is sent as a POST without token
+# ("forged"), as a GET with the same data ("get", which carries no token: an <img> on any page sends it), and as a
+# POST with token ("control"), which proves that the request changes the data at all.
+
+HOW = ["forged", "get", "control"]
 
 
-def _post_add_to_cart(client: Client, product: Product, token: dict) -> None:
-    client.post("/add-to-cart/", {"action": "add-to-cart", "product_id": product.id, "quantity": "5"} | token)
-
-
-@pytest.mark.django_db
-@pytest.mark.parametrize("token", [False, True], ids=["forged", "control"])
-def test_forged_add_to_cart_does_not_change_the_cart(customer_client, product, token):
-    _post_add_to_cart(customer_client, product, with_token(customer_client) if token else {})
-
-    assert CartItem.objects.get().amount == (6 if token else 1)
-
-
-@pytest.mark.django_db
-@pytest.mark.parametrize("token", [False, True], ids=["forged", "control"])
-def test_forged_check_and_pay_places_no_order(customer_client, token):
-    customer_client.post("/checkout/check-and-pay", with_token(customer_client) if token else {})
-
-    assert Order.objects.count() == (1 if token else 0)
-    assert len(mail.outbox) == (1 if token else 0)
+def _send(client: Client, path: str, data: dict, how: str) -> None:
+    """Send ``data`` to ``path`` the way ``how`` names (see HOW)."""
+    if how == "get":
+        client.get(path, data)
+    else:
+        client.post(path, data | (with_token(client) if how == "control" else {}))
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize("token", [False, True], ids=["forged", "control"])
-def test_forged_address_change_keeps_the_customers_address(customer_client, customer, token):
+@pytest.mark.parametrize("how", HOW)
+def test_forged_add_to_cart_does_not_change_the_cart(customer_client, product, how):
+    _send(customer_client, "/add-to-cart/", {"action": "add-to-cart", "product_id": product.id, "quantity": "5"}, how)
+
+    assert CartItem.objects.get().amount == (6 if how == "control" else 1)
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("how", HOW)
+def test_forged_add_accessory_to_cart_does_not_change_the_cart(customer_client, product, how):
+    _send(customer_client, f"/add-accessory-to-cart/{product.id}/", {"quantity": "5"}, how)
+
+    assert CartItem.objects.get().amount == (6 if how == "control" else 1)
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("how", HOW)
+def test_forged_refresh_cart_keeps_the_items(customer_client, customer, how):
+    """refresh_cart reads a missing amount as 0, so a request without any amount deletes every item."""
+    _send(customer_client, "/refresh-cart/", {}, how)
+
+    assert CartItem.objects.exists() is (how != "control")
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("how", HOW)
+def test_forged_delete_cart_item_keeps_the_item(customer_client, customer, how):
+    item = CartItem.objects.get()
+
+    _send(customer_client, f"/delete-cart-item/{item.id}/", {}, how)
+
+    assert CartItem.objects.filter(pk=item.pk).exists() is (how != "control")
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    "how",
+    [
+        "forged",
+        pytest.param(
+            "get", marks=pytest.mark.xfail(strict=True, reason="delete_voucher accepts GET, its link in the theme too")
+        ),
+        "control",
+    ],
+)
+def test_forged_delete_voucher_keeps_the_voucher(customer_client, customer, how):
+    session = customer_client.session
+    session["voucher"] = "TEN"
+    session.save()
+
+    _send(customer_client, "/checkout/delete-voucher", {}, how)
+
+    assert customer_client.session["voucher"] == ("" if how == "control" else "TEN")
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("how", HOW)
+def test_forged_check_and_pay_places_no_order(customer_client, how):
+    _send(customer_client, "/checkout/check-and-pay", {}, how)
+
+    assert Order.objects.count() == (1 if how == "control" else 0)
+    assert len(mail.outbox) == (1 if how == "control" else 0)
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("how", HOW)
+def test_forged_address_change_keeps_the_customers_address(customer_client, customer, how):
     data = {
         "invoice-firstname": "Mallory",
         "invoice-lastname": "Evil",
@@ -162,66 +218,60 @@ def test_forged_address_change_keeps_the_customers_address(customer_client, cust
         "shipping-country": "DE",
     }
 
-    customer_client.post("/my-addresses/", data | (with_token(customer_client) if token else {}))
+    _send(customer_client, "/my-addresses/", data, how)
 
     customer = Customer.objects.get(pk=customer.pk)
-    assert customer.selected_shipping_address.line1 == ("Attacker Road 1" if token else "Street 42")
+    assert customer.selected_shipping_address.line1 == ("Attacker Road 1" if how == "control" else "Street 42")
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize("token", [False, True], ids=["forged", "control"])
-def test_forged_email_change_keeps_the_login(customer_client, customer, token):
-    customer_client.post(
-        "/my-email/", {"email": "mallory@evil.example"} | (with_token(customer_client) if token else {})
-    )
+@pytest.mark.parametrize("how", HOW)
+def test_forged_email_change_keeps_the_login(customer_client, customer, how):
+    _send(customer_client, "/my-email/", {"email": "mallory@evil.example"}, how)
 
-    assert User.objects.get(pk=customer.user.pk).email == ("mallory@evil.example" if token else "joe@example.com")
+    expected = "mallory@evil.example" if how == "control" else "joe@example.com"
+    assert User.objects.get(pk=customer.user.pk).email == expected
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize("token", [False, True], ids=["forged", "control"])
-def test_forged_password_change_keeps_the_password(customer_client, customer, token):
+@pytest.mark.parametrize("how", HOW)
+def test_forged_password_change_keeps_the_password(customer_client, customer, how):
     data = {"old_password": "bloggs", "new_password1": "Ev1l-Pa55word!", "new_password2": "Ev1l-Pa55word!"}
 
-    customer_client.post("/my-password/", data | (with_token(customer_client) if token else {}))
+    _send(customer_client, "/my-password/", data, how)
 
-    assert User.objects.get(pk=customer.user.pk).check_password("Ev1l-Pa55word!") is token
-
-
-@pytest.mark.django_db
-@pytest.mark.parametrize("token", [False, True], ids=["forged", "control"])
-def test_forged_contact_form_sends_no_mail(customer_client, token):
-    data = {"name": "Mallory", "email": "mallory@evil.example", "message": "Spam"}
-
-    customer_client.post("/contact", data | (with_token(customer_client) if token else {}))
-
-    assert len(mail.outbox) == (1 if token else 0)
+    assert User.objects.get(pk=customer.user.pk).check_password("Ev1l-Pa55word!") is (how == "control")
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize("token", [False, True], ids=["forged", "control"])
-def test_forged_review_is_not_saved(customer_client, product, token):
+@pytest.mark.parametrize("how", HOW)
+def test_forged_contact_form_sends_no_mail(customer_client, how):
+    _send(customer_client, "/contact", {"name": "Mallory", "email": "mallory@evil.example", "message": "Spam"}, how)
+
+    assert len(mail.outbox) == (1 if how == "control" else 0)
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("how", HOW)
+def test_forged_review_is_not_saved(customer_client, product, how):
     ctype = ContentType.objects.get_for_model(Product)
     data = {"content_type_id": ctype.id, "content_id": product.id, "comment": "Bad", "score": "1.0"}
 
-    customer_client.post(
-        f"/reviews/add/{ctype.id}/{product.id}/", data | (with_token(customer_client) if token else {})
-    )
+    _send(customer_client, f"/reviews/add/{ctype.id}/{product.id}/", data, how)
 
-    assert Review.objects.count() == (1 if token else 0)
+    assert Review.objects.count() == (1 if how == "control" else 0)
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize("token", [False, True], ids=["forged", "control"])
-def test_forged_login_does_not_log_the_victim_into_the_attackers_account(shop, token):
+@pytest.mark.parametrize("how", HOW)
+def test_forged_login_does_not_log_the_victim_into_the_attackers_account(shop, how):
     """Login CSRF: the victim would afterwards enter their addresses into the attacker's account."""
     User.objects.create_user(username="mallory@evil.example", email="mallory@evil.example", password="secret")
     victim = Client(enforce_csrf_checks=True)
-    data = {"action": "login", "username": "mallory@evil.example", "password": "secret"}
 
-    victim.post("/login/", data | (with_token(victim) if token else {}))
+    _send(victim, "/login/", {"action": "login", "username": "mallory@evil.example", "password": "secret"}, how)
 
-    assert ("_auth_user_id" in victim.session) is token
+    assert ("_auth_user_id" in victim.session) is (how == "control")
 
 
 # Management: a logged-in manager visits the attacker's page.
@@ -271,22 +321,6 @@ def test_forged_new_superuser_via_admin_is_not_created(manager_client, token):
 
 
 # GET requests carry no CSRF token: a view that changes data on GET can be triggered by an <img> on any page.
-
-
-@pytest.mark.django_db
-def test_forged_get_add_to_cart_does_not_change_the_cart(customer_client, product):
-    customer_client.get("/add-to-cart/", {"action": "add-to-cart", "product_id": product.id})
-
-    assert CartItem.objects.get().amount == 1
-
-
-@pytest.mark.django_db
-def test_forged_get_delete_cart_item_keeps_the_item(customer_client, customer):
-    item = CartItem.objects.get()
-
-    customer_client.get(f"/delete-cart-item/{item.id}/")
-
-    assert CartItem.objects.filter(pk=item.pk).exists()
 
 
 @pytest.mark.django_db

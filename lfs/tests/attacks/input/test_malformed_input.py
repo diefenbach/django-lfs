@@ -6,6 +6,8 @@ A 500 leaks nothing here (DEBUG is off), but every one writes an error with a tr
 mails, so a scanner can flood them and hide real errors; the views below that fail are marked xfail.
 """
 
+import time
+
 import pytest
 from django.contrib.auth.models import User
 from django.core import mail
@@ -14,6 +16,7 @@ from django.test import Client
 from lfs.cart.models import CartItem
 from lfs.catalog.models import Product
 from lfs.catalog.settings import QUANTITY_FIELD_DECIMAL_2, QUANTITY_FIELD_INTEGER
+from lfs.customer.forms import sign_form_start
 from lfs.customer.models import Customer
 
 from .conftest import with_token
@@ -241,15 +244,21 @@ def test_login_with_null_bytes_or_long_values_logs_nobody_in(customer, value):
     assert "_auth_user_id" not in client.session
 
 
-@pytest.mark.parametrize("value", [NULL, LONG + "@example.com"])
+@pytest.mark.parametrize("value", [NULL, LONG + "@example.com", "joe@example.com"], ids=["null", "long", "control"])
 def test_registration_with_null_bytes_or_long_values_creates_no_account(shop, value):
+    """The control proves that the form is valid apart from the e-mail, so the bot check does not refuse it."""
     client = Client(enforce_csrf_checks=True)
-    data = {"action": "register", "email": value, "password_1": "Sup3r-secret", "password_2": "Sup3r-secret"}
+    data = {
+        "action": "register",
+        "email": value,
+        "password_1": "Sup3r-secret",
+        "password_2": "Sup3r-secret",
+        "started": sign_form_start(time.time() - 10),
+    }
 
-    response = client.post("/login/", data | with_token(client))
+    client.post("/login/", data | with_token(client))
 
-    assert response.status_code == 200
-    assert User.objects.count() == 0
+    assert User.objects.count() == (1 if value == "joe@example.com" else 0)
 
 
 def test_contact_form_with_null_bytes_sends_no_mail(client, shop):

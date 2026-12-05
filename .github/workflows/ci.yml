@@ -56,7 +56,9 @@ jobs:
 
   theme-with-addons:
     # The theme's tests of the add-ons' markup skip themselves without the add-on; here they run. The add-ons are not
-    # in the dev group because they depend on django-lfs themselves; uv keeps the local django-lfs.
+    # in the dev group because they depend on django-lfs themselves. --with-editable . makes uv resolve them against
+    # the local django-lfs; otherwise it pulls django-lfs from PyPI for them and with it that release's dependencies
+    # (e.g. an older django-reviews), which shadow the locked ones.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -67,7 +69,7 @@ jobs:
           cache-dependency-glob: pyproject.toml
       - run: uv sync --locked --group dev
       - run: >-
-          uv run --with lfs-bulk-prices --with lfs-cookie-consent --with lfs-gtm --with lfs-paypal
+          uv run --with-editable . --with lfs-bulk-prices --with lfs-cookie-consent --with lfs-gtm --with lfs-paypal
           pytest -n auto -p no:cacheprovider -rs lfs/theme
 
   theme-css:

@@ -10,6 +10,7 @@
 
     <form action="{% url 'reviews_reedit' %}"
           method="post">
+        {% csrf_token %}
 
         <label for="user_name">{% trans 'Your name' %}:</label>
         <div class="field">

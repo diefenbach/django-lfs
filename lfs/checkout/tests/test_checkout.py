@@ -381,6 +381,16 @@ class TestStepsWithoutItems:
             "Your cart is empty, no order has been placed."
         ]
 
+    def test_buying_without_ever_having_had_a_cart_says_that_no_order_has_been_placed(self, client, shop):
+        """Only a form sent again after an order (its id in the session) may go on without a cart."""
+        response = client.post(reverse("lfs_checkout_check_and_pay"), {"confirm_toc": "on"})
+
+        assert response["Location"] == reverse("lfs_cart")
+        assert [str(m) for m in get_messages(response.wsgi_request)] == [
+            "Your cart is empty, no order has been placed."
+        ]
+        assert not Customer.objects.exists()
+
     def test_check_and_pay_without_a_cart_sends_the_customer_to_the_empty_cart(self, customer_client):
         Cart.objects.all().delete()
 

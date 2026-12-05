@@ -188,9 +188,12 @@ def added_to_cart(request, template_name="lfs/cart/added_to_cart.html"):
     )
 
 
-def added_to_cart_items(request, template_name="lfs/cart/added_to_cart_items.html"):
+def added_to_cart_items(
+    request: HttpRequest, template_name: str = "lfs/cart/added_to_cart_items.html", message: str = ""
+) -> str:
     """
-    Displays the added items for the added-to-cart view.
+    Displays the added items for the added-to-cart view, with ``message`` (e.g. that an accessory was cut to its
+    stock) above them.
     """
     total = 0
     cart_items = []
@@ -216,6 +219,7 @@ def added_to_cart_items(request, template_name="lfs/cart/added_to_cart_items.htm
         context={
             "total": total,
             "cart_items": cart_items,
+            "message": message,
         },
     )
 
@@ -245,6 +249,7 @@ def _limit_to_stock(cart_item: CartItem) -> str:
 
 
 # Actions
+@require_POST
 def add_accessory_to_cart(request: HttpRequest, product_id: int) -> HttpResponse:
     """
     Adds the product with passed product_id as an accessory to the cart and
@@ -253,7 +258,11 @@ def add_accessory_to_cart(request: HttpRequest, product_id: int) -> HttpResponse
 
     A configurable product is not added: the customer is sent to its page to
     configure it (with ``HX-Redirect`` for htmx). Raises Http404 for a product
-    that is not for sale. Limits the amount to the stock like add_to_cart.
+    that is not for sale. Limits the amount to the stock like add_to_cart; the message saying so stands above the
+    returned items.
+
+    Only POST (with CSRF token) is accepted, any other method gets 405: a GET could be sent by an <img> on a foreign
+    page and put any product into the visitor's cart.
     """
     product = lfs_get_object_or_404(Product, pk=product_id)
     # for product with variants add default variant
@@ -280,13 +289,13 @@ def add_accessory_to_cart(request: HttpRequest, product_id: int) -> HttpResponse
     session_cart_items = request.session.get("cart_items", [])
     cart = cart_utils.get_or_create_cart(request)
     cart_item = cart.add(product=product, amount=quantity)
-    _limit_to_stock(cart_item)
+    message = _limit_to_stock(cart_item)
 
     if cart_item.pk not in session_cart_items:
         request.session["cart_items"] = session_cart_items + [cart_item.pk]
 
     cart_changed.send(cart, request=request)
-    return HttpResponse(added_to_cart_items(request))
+    return HttpResponse(added_to_cart_items(request, message=message))
 
 
 def _number_property_value(prop: Property, raw: str) -> tuple[float | None, str | None]:
@@ -326,11 +335,12 @@ def _number_property_value(prop: Property, raw: str) -> tuple[float | None, str 
 def _select_property_error(prop: Property, value: str) -> str | None:
     """Return the error to show when ``value`` is no option of the select property ``prop``, else None.
 
-    A property that is not required may be left at the product page's "---".
+    A property that is not required may be left at the product page's "---". Only ASCII digits are taken as an
+    option's id: ``isdigit()`` alone also accepts digits such as "²", which the database cannot look up.
     """
     if not prop.required and value == "---":
         return None
-    if value.isdigit() and prop.options.filter(pk=value).exists():
+    if value.isascii() and value.isdigit() and prop.options.filter(pk=value).exists():
         return None
     return _("Please choose a valid %(name)s.") % {"name": prop.title}
 
@@ -349,7 +359,8 @@ def add_to_cart(request: HttpRequest, product_id: int | str | None = None) -> Ht
     sale or a product with variants without an active variant. Invalid property values (a number outside min/max/step, a
     value that is no option of a select property) add nothing and return the errors: as JSON with status 422 if the
     client accepts JSON, else as a message on the product page. The amounts of the product and the chosen
-    accessories are limited to their stock, with a message.
+    accessories are limited to their stock, with a message. After adding, a client that accepts JSON gets the URL of
+    the page to open (LFS_AFTER_ADD_TO_CART) as ``{"url": ...}``, any other a redirect to it.
     """
     data = request.POST
     if product_id is None and data.get("action") == "add-sample-to-cart":
@@ -476,12 +487,16 @@ def add_to_cart(request: HttpRequest, product_id: int | str | None = None) -> Ht
     # Save the cart to update modification date
     cart.save()
 
-    url_name = lfs_setting("LFS_AFTER_ADD_TO_CART")
+    url = reverse(lfs_setting("LFS_AFTER_ADD_TO_CART"))
 
     message = " ".join(m for m in messages if m)
     if message:
         django_messages.warning(request, message)
-    return HttpResponseRedirect(reverse(url_name))
+    if "application/json" in request.headers.get("Accept", ""):
+        # The product page's script opens the page itself: following a redirect, fetch would load it and use up the
+        # message and the tracking the page shows once.
+        return JsonResponse({"url": url})
+    return HttpResponseRedirect(url)
 
 
 @require_POST
@@ -505,10 +520,14 @@ def delete_cart_item(request: HttpRequest, cart_item_id: str) -> HttpResponse:
     return HttpResponse(cart_inline(request))
 
 
+@require_POST
 def refresh_cart(request: HttpRequest) -> HttpResponse:
     """
     Refreshes the cart after some changes has been taken place, e.g.: the
     amount of a product or shipping/payment method.
+
+    Only POST (with CSRF token) is accepted, any other method gets 405: an amount missing from the request counts as
+    0, so a GET from an <img> on a foreign page would delete every item.
 
     A posted shipping or payment method is taken only if it is valid for the customer; an inactive, invalid, unknown
     or malformed id is ignored. Saves the customer and the cart items. Raises Http404 if there is no cart or
