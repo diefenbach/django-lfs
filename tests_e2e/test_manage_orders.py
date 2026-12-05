@@ -62,7 +62,8 @@ def test_marking_an_order_as_sent_mails_the_customer_and_shows_in_the_account(
 
     log_in(visitor_page, "jane@example.com", "Secret-pass-42")
     visitor_page.goto("/my-orders/")
-    expect(visitor_page.get_by_role("main").get_by_role("cell", name="Sent")).to_be_visible()
+    # Each order is a link to it that names its state.
+    expect(visitor_page.get_by_role("main").get_by_role("link").filter(has_text="Sent")).to_be_visible()
 
 
 def test_marking_an_order_as_paid_mails_the_customer(manager_page: Page, order: Order) -> None:

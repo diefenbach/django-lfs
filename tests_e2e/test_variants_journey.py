@@ -1,6 +1,7 @@
 """A visitor chooses a variant of a product, or the options of a configurable product, and gets exactly that into
 the cart."""
 
+import re
 import pytest
 from playwright.sync_api import Locator, Page, expect
 
@@ -74,8 +75,8 @@ def test_visitor_picks_a_variant_from_the_list(visitor_page: Page, tax: Tax) -> 
 
     visitor_page.goto("/product/shirt/")
     expect(visitor_page.get_by_role("heading", level=1)).to_have_text("Shirt L")
-    # The radio buttons have no label in the default theme, so the row is found by its text.
-    visitor_page.locator(".variants .row").filter(has_text="Shirt M").get_by_role("radio").check()
+    # Each variant is a radio button labelled with its name, size and price.
+    visitor_page.get_by_role("radio", name=re.compile(r"^Shirt M\b")).check()
 
     expect(visitor_page.get_by_role("heading", level=1)).to_have_text("Shirt M")
     expect(visitor_page.get_by_role("main").get_by_text("20.00 EUR*")).to_be_visible()
@@ -92,7 +93,7 @@ def test_visitor_picks_a_variant_by_its_properties(visitor_page: Page, tax: Tax)
     visitor_page.goto("/product/shirt/")
     expect(visitor_page.get_by_role("heading", level=1)).to_have_text("Shirt L")
     expect(visitor_page.get_by_role("main").get_by_text("25.00 EUR*")).to_be_visible()
-    # The select field has no label in the default theme; the shirt has only one property.
+    # The select field has no label in lfs-theme; the shirt has only one property.
     visitor_page.get_by_role("main").get_by_role("combobox").select_option(label="M")
 
     expect(visitor_page.get_by_role("heading", level=1)).to_have_text("Shirt M")

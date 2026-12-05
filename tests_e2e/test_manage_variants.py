@@ -1,6 +1,7 @@
 """A shop manager creates a product's variants from a local property, a property group, or both, and visitors can
 choose them in the shop."""
 
+import re
 import pytest
 from playwright.sync_api import Page, expect
 
@@ -48,11 +49,11 @@ def test_manager_creates_variants_from_a_local_property(manager_page: Page, visi
     assert [variant.active for variant in shirt.variants.all()] == [True, True, True]
 
     visitor_page.goto("/product/shirt/")
-    # The variant radio buttons have no label in the default theme; each row names its size.
-    rows = visitor_page.locator(".variants .row").filter(has=visitor_page.get_by_role("radio"))
-    expect(rows).to_have_count(3)
+    # Each variant is a radio button labelled with its name, size and price.
+    variants = visitor_page.get_by_role("main").get_by_role("radio")
+    expect(variants).to_have_count(3)
     for size in ("S", "M", "L"):
-        expect(rows.filter(has=visitor_page.get_by_text(size, exact=True))).to_have_count(1)
+        expect(visitor_page.get_by_role("radio", name=re.compile(rf"\b{size}\b"))).to_have_count(1)
 
 
 def test_manager_creates_variants_from_a_property_group_and_a_local_property(

@@ -84,7 +84,7 @@ def test_visitor_orders_with_prepayment_and_manager_sees_the_order(
     expect(review.get_by_text("Total: 29.90 EUR")).to_be_visible()
     review.get_by_role("button", name="Buy now").click()
 
-    expect(visitor_page.get_by_role("heading", name="Thank you!")).to_be_visible()
+    expect(visitor_page.get_by_role("heading", name="Thank you for your order!")).to_be_visible()
     order = Order.objects.get()
     assert order.price == pytest.approx(29.90)
     assert order.customer_email == "jane@example.com"
@@ -113,7 +113,7 @@ def test_cart_is_empty_after_the_order(visitor_page: Page, rose_bush: Product, s
     visitor_page.get_by_role("button", name="Next").click()
     visitor_page.get_by_role("button", name="Next").click()
     visitor_page.get_by_role("button", name="Buy now").click()
-    expect(visitor_page.get_by_role("heading", name="Thank you!")).to_be_visible()
+    expect(visitor_page.get_by_role("heading", name="Thank you for your order!")).to_be_visible()
 
     visitor_page.get_by_role("link", name="Cart").click()
     expect(visitor_page.get_by_role("link", name="Rose Bush")).to_have_count(0)
@@ -139,7 +139,7 @@ def test_visitor_registers_during_checkout_and_orders(
     visitor_page.get_by_role("button", name="Next").click()
     visitor_page.get_by_role("button", name="Buy now").click()
 
-    expect(visitor_page.get_by_role("heading", name="Thank you!")).to_be_visible()
+    expect(visitor_page.get_by_role("heading", name="Thank you for your order!")).to_be_visible()
     user = User.objects.get(email="jane@example.com")
     assert user.check_password("Secret-pass-42")
     assert Order.objects.get().user == user
@@ -161,13 +161,14 @@ def test_customer_logs_in_during_checkout_and_finds_the_order_in_the_account(
     main.get_by_role("button", name="Next").click()
     visitor_page.get_by_role("button", name="Next").click()
     visitor_page.get_by_role("button", name="Buy now").click()
-    expect(visitor_page.get_by_role("heading", name="Thank you!")).to_be_visible()
+    expect(visitor_page.get_by_role("heading", name="Thank you for your order!")).to_be_visible()
 
     order = Order.objects.get()
     assert order.user == customer.user
     visitor_page.goto("/my-orders/")
     # 12.50 plus 4.90 shipping
-    expect(visitor_page.get_by_role("row", name=re.compile(r"^1 .* 17\.40 EUR Submitted$"))).to_be_visible()
+    # Each order is a link that names its number, date, state and total.
+    expect(visitor_page.get_by_role("link", name=re.compile(r"^1 .* Submitted 17\.40 EUR$"))).to_be_visible()
 
 
 def test_login_with_wrong_password_is_refused(
@@ -224,7 +225,7 @@ def test_visitor_redeems_a_voucher(visitor_page: Page, rose_bush: Product, stand
     expect(review.get_by_text("Total: 12.40 EUR")).to_be_visible()
     review.get_by_role("button", name="Buy now").click()
 
-    expect(visitor_page.get_by_role("heading", name="Thank you!")).to_be_visible()
+    expect(visitor_page.get_by_role("heading", name="Thank you for your order!")).to_be_visible()
     order = Order.objects.get()
     assert (order.voucher_number, order.voucher_price, order.price) == ("SPRING5", 5.0, pytest.approx(12.40))
     voucher.refresh_from_db()
@@ -241,5 +242,5 @@ def test_an_unknown_voucher_is_refused(visitor_page: Page, rose_bush: Product, s
     expect(review.get_by_text("The voucher doesn't exist.")).to_be_visible()
     expect(review.get_by_text("Total: 17.40 EUR")).to_be_visible()
     review.get_by_role("button", name="Buy now").click()
-    expect(visitor_page.get_by_role("heading", name="Thank you!")).to_be_visible()
+    expect(visitor_page.get_by_role("heading", name="Thank you for your order!")).to_be_visible()
     assert (Order.objects.get().voucher_number, Order.objects.get().price) == ("", pytest.approx(17.40))
