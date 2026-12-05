@@ -134,11 +134,3 @@ def test_deleting_a_category_removes_it_from_the_cached_menus(client, garden, lo
     Category.objects.get(slug="spades").delete()
 
     assert "/category-spades/" not in client.get("/").content.decode()
-
-
-@pytest.mark.urls("lfs_theme.tests.urls_without_theme")
-def test_shop_without_the_theme_urls_gets_the_mobile_menu_inside_the_page(client, garden):
-    html = client.get("/").content.decode()
-
-    assert "data-src" not in drawer(html)
-    assert re.search(r'class="mobile-nav-link mobile-nav-sub-menu-link">\s*Garden', html)

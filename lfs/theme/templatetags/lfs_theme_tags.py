@@ -10,7 +10,7 @@ from django.forms import boundfield
 from django.template import Context, Library, Node, TemplateSyntaxError
 from django.template.base import Parser, Token
 from django.template.loader import get_template, render_to_string
-from django.urls import NoReverseMatch, reverse
+from django.urls import reverse
 from django.utils.safestring import SafeString, mark_safe
 from django.utils.translation import get_language
 from django.utils.translation import gettext as _
@@ -22,7 +22,7 @@ import lfs.catalog.utils
 import lfs.core.utils
 import lfs.marketing.utils
 from lfs.catalog.models import Product, StaticBlock
-from lfs_theme.navigation import get_category_tree, get_path
+from lfs.theme.navigation import get_category_tree, get_path
 
 register = Library()
 
@@ -123,8 +123,7 @@ def top_nav(context: Context) -> dict[str, Any]:
     """Build the desktop menu and the drawer of the mobile menu from the cached category tree.
 
     The categories on the path to the current one (the page's category, or the product's) are marked as current.
-    The drawer names the URL its levels are loaded from, and the current category, which main.js opens; a shop that
-    does not include the theme's URLs gets the levels inside the page.
+    The drawer names the URL its levels are loaded from, and the current category, which main.js opens.
     """
     request = context.get("request")
     tree = get_category_tree()
@@ -133,10 +132,7 @@ def top_nav(context: Context) -> dict[str, Any]:
         current = context["product"].get_current_category(request)
     path = get_path(tree["categories"], current.id if current else None)
 
-    try:
-        mobile_menu_url = f"{reverse('lfs_theme_mobile_menu')}?v={tree['version']}-{get_language()}"
-    except NoReverseMatch:
-        mobile_menu_url = ""
+    mobile_menu_url = f"{reverse('lfs_theme_mobile_menu')}?v={tree['version']}-{get_language()}"
 
     return {
         "categories": tree["categories"],

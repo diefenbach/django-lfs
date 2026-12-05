@@ -1,5 +1,5 @@
 {% load i18n %}
-{# Desktop: top-level categories with a dropdown of their children. Mobile: a drawer opened by the menu button next to the cart (lfs/base.html), whose levels main.js loads from mobile_menu_url; without it they are part of the page. #}
+{# Desktop: top-level categories with a dropdown of their children. Mobile: a drawer opened by the menu button next to the cart (lfs/base.html), whose levels main.js loads from mobile_menu_url. #}
 <nav class="desktop-nav" aria-label="{% trans 'Main navigation' %}">
     {% for category in categories %}
         <a href="{{ category.url }}" class="desktop-nav-item{% if category.id in current_ids %} active{% endif %}"
@@ -36,6 +36,5 @@
 </div>
 
 <div class="mobile-nav-backdrop"></div>
-<nav class="mobile-nav-sidebar" id="mobile-nav" aria-label="{% trans 'Categories' %}" tabindex="-1"{% if mobile_menu_url %} data-src="{{ mobile_menu_url }}"{% endif %}{% if current_url %} data-current="{{ current_url }}"{% endif %}>
-    {% if not mobile_menu_url %}{% include "lfs_theme/mobile_menu.html" %}{% endif %}
+<nav class="mobile-nav-sidebar" id="mobile-nav" aria-label="{% trans 'Categories' %}" tabindex="-1" data-src="{{ mobile_menu_url }}"{% if current_url %} data-current="{{ current_url }}"{% endif %}>
 </nav>

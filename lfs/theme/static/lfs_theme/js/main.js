@@ -110,10 +110,9 @@ const initMobileMenu = () => {
     const backdrop = document.querySelector('.mobile-nav-backdrop');
     if (!toggle || !drawer) return;
 
-    // The levels come from data-src on first use (see top_nav in lfs_theme_tags.py), or are already in the page.
+    // The levels come from data-src on first use (see top_nav in lfs_theme_tags.py).
     let loading = null;
     const load = () => {
-        if (!drawer.dataset.src) return Promise.resolve();
         loading ??= fetch(drawer.dataset.src)
             .then((response) => {
                 if (!response.ok) throw new Error(`Mobile menu: ${response.status} ${response.url}`);
@@ -138,7 +137,6 @@ const initMobileMenu = () => {
             item.classList.add('is-current');
         }
     };
-    if (!drawer.dataset.src) markCurrent();
 
     const isOpen = () => document.body.classList.contains('mobile-nav-is-toggled');
     // The level shown: the deepest open sub menu, or the top level.
