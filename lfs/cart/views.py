@@ -14,6 +14,7 @@ from django.shortcuts import get_object_or_404
 from django.template.loader import render_to_string
 from django.utils.formats import localize, number_format
 from django.utils.translation import gettext as _
+from django.views.decorators.http import require_POST
 
 # lfs imports
 import lfs.cart.utils
@@ -333,11 +334,15 @@ def _select_property_error(prop: Property, value: str) -> str | None:
     return _("Please choose a valid %(name)s.") % {"name": prop.title}
 
 
+@require_POST
 def add_to_cart(request: HttpRequest, product_id: int | str | None = None) -> HttpResponse:
     """
     Adds the passed product with passed product_id to the cart after
-    some validations have been taken place. The amount is taken from the query
-    string.
+    some validations have been taken place. The amount is taken from the posted
+    form.
+
+    Only POST (with CSRF token) is accepted, any other method gets 405: a GET could be sent by an <img> on a foreign
+    page and fill the customer's cart.
 
     A product with variants puts its default variant into the cart. Raises Http404 for a product that is not for
     sale or a product with variants without an active variant. Invalid property values (a number outside min/max/step, a
@@ -345,7 +350,7 @@ def add_to_cart(request: HttpRequest, product_id: int | str | None = None) -> Ht
     client accepts JSON, else as a message on the product page. The amounts of the product and the chosen
     accessories are limited to their stock, with a message.
     """
-    data = request.POST if request.method == "POST" else request.GET
+    data = request.POST
     if product_id is None and data.get("action") == "add-sample-to-cart":
         product_id = data.get("sample_id")
 
@@ -478,9 +483,12 @@ def add_to_cart(request: HttpRequest, product_id: int | str | None = None) -> Ht
         return HttpResponseRedirect(reverse(url_name))
 
 
-def delete_cart_item(request, cart_item_id):
-    """
-    Deletes the cart item with the given id.
+@require_POST
+def delete_cart_item(request: HttpRequest, cart_item_id: str) -> HttpResponse:
+    """Delete the cart item with the given id from the current cart and return the cart's HTML.
+
+    Only POST (with CSRF token) is accepted, any other method gets 405, so an <img> on a foreign page cannot empty
+    the cart. Raises Http404 if there is no cart or the item belongs to another cart.
     """
     cart = cart_utils.get_cart(request)
     if not cart:

@@ -36,25 +36,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     /** Dim the line and show the spinner instead of its delete icon while it is deleted, or undo that. */
-    const showDeleting = (deleteLink, deleting) => {
-        deleteLink.closest('.cart-item').classList.toggle('cart-item-deleting', deleting);
-        deleteLink.querySelector('.bi-trash3-fill').hidden = deleting;
-        deleteLink.querySelector('.spinner-border').hidden = !deleting;
+    const showDeleting = (deleteButton, deleting) => {
+        deleteButton.closest('.cart-item').classList.toggle('cart-item-deleting', deleting);
+        deleteButton.querySelector('.bi-trash3-fill').hidden = deleting;
+        deleteButton.querySelector('.spinner-border').hidden = !deleting;
     };
 
     container.addEventListener('click', async (event) => {
-        const deleteLink = event.target.closest('.delete-cart-item');
-        if (!deleteLink) return;
-        event.preventDefault();
+        // The delete button posts its data-url: the view refuses GET, so the line cannot be deleted by a link.
+        const deleteButton = event.target.closest('.delete-cart-item');
+        if (!deleteButton) return;
         // A second click (or Enter) while the line is being deleted does nothing.
-        if (deleteLink.closest('.cart-item-deleting')) return;
-        showDeleting(deleteLink, true);
+        if (deleteButton.closest('.cart-item-deleting')) return;
+        showDeleting(deleteButton, true);
         try {
-            const response = await fetch(deleteLink.href, {method: 'POST', headers: {'X-CSRFToken': getCsrfToken()}});
+            const response = await fetch(deleteButton.dataset.url, {method: 'POST', headers: {'X-CSRFToken': getCsrfToken()}});
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             showCart(await response.text());
         } catch (error) {
-            showDeleting(deleteLink, false);
+            showDeleting(deleteButton, false);
             console.error('Deleting the cart item failed:', error);
         }
     });

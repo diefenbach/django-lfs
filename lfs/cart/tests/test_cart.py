@@ -554,7 +554,7 @@ class TestDeleting:
     def test_deletes_an_item_of_the_own_cart(self, client, product):
         add(client, product)
 
-        response = client.get(reverse("lfs_delete_cart_item", args=[CartItem.objects.get().pk]))
+        response = client.post(reverse("lfs_delete_cart_item", args=[CartItem.objects.get().pk]))
 
         assert response.status_code == 200
         assert not CartItem.objects.exists()
@@ -563,7 +563,7 @@ class TestDeleting:
         add(client, product)
         other = CartItem.objects.create(cart=Cart.objects.create(session="other"), product=product, amount=1)
 
-        response = client.get(reverse("lfs_delete_cart_item", args=[other.pk]))
+        response = client.post(reverse("lfs_delete_cart_item", args=[other.pk]))
 
         assert response.status_code == 404
         assert CartItem.objects.filter(pk=other.pk).exists()

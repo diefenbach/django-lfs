@@ -38,12 +38,22 @@ def _account_menu(html: str) -> str:
     return html[start : html.index("</ul>", start)]
 
 
+def _assert_logout_form(menu: str) -> None:
+    """The logout is a POST form with a CSRF token: the logout view refuses GET, so a plain link would fail."""
+    form = re.search(rf'<form[^>]*action="{reverse("lfs_logout")}"[^>]*>.*?</form>', menu, re.S)
+    assert form is not None
+    assert 'method="post"' in form[0]
+    assert 'name="csrfmiddlewaretoken"' in form[0]
+    assert 'type="submit"' in form[0]
+
+
 def test_account_menu_holds_my_account_manage_and_logout_for_a_superuser(admin_client, shop):
     html = admin_client.get(reverse("lfs_shop_view")).content.decode()
 
     menu = _account_menu(html)
-    for name in ("lfs_my_account", "lfs_manage_dashboard", "lfs_logout"):
+    for name in ("lfs_my_account", "lfs_manage_dashboard"):
         assert f'href="{reverse(name)}"' in menu
+    _assert_logout_form(menu)
     assert 'class="management"' not in html
 
 
@@ -52,7 +62,7 @@ def test_account_menu_has_no_manage_link_for_a_customer(client, django_user_mode
 
     menu = _account_menu(client.get(reverse("lfs_shop_view")).content.decode())
 
-    assert f'href="{reverse("lfs_logout")}"' in menu
+    _assert_logout_form(menu)
     assert reverse("lfs_manage_dashboard") not in menu
 
 

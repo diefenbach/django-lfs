@@ -36,7 +36,7 @@ def test_the_page_after_the_login_says_so_once(client, user):
 def test_the_page_after_the_logout_says_so_once(client, user):
     client.force_login(user)
 
-    response = client.get(reverse("lfs_logout"), follow=True)
+    response = client.post(reverse("lfs_logout"), follow=True)
 
     assert notices(response) == ["You have been logged out."]
 

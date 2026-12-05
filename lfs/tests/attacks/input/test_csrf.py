@@ -274,10 +274,6 @@ def test_forged_new_superuser_via_admin_is_not_created(manager_client, token):
 
 
 @pytest.mark.django_db
-@pytest.mark.xfail(
-    strict=True,
-    reason="add_to_cart accepts GET, so an <img> on a foreign page fills the cart, see todo 2026-12-05 attack tests",
-)
 def test_forged_get_add_to_cart_does_not_change_the_cart(customer_client, product):
     customer_client.get("/add-to-cart/", {"action": "add-to-cart", "product_id": product.id})
 
@@ -285,11 +281,6 @@ def test_forged_get_add_to_cart_does_not_change_the_cart(customer_client, produc
 
 
 @pytest.mark.django_db
-@pytest.mark.xfail(
-    strict=True,
-    reason="delete_cart_item deletes on GET, so an <img> on a foreign page empties the cart, "
-    "see todo 2026-12-05 attack tests",
-)
 def test_forged_get_delete_cart_item_keeps_the_item(customer_client, customer):
     item = CartItem.objects.get()
 
@@ -299,11 +290,15 @@ def test_forged_get_delete_cart_item_keeps_the_item(customer_client, customer):
 
 
 @pytest.mark.django_db
-@pytest.mark.xfail(
-    strict=True,
-    reason="logout accepts GET, so an <img> on a foreign page logs the customer out, see todo 2026-12-05 attack tests",
-)
 def test_forged_get_logout_keeps_the_customer_logged_in(customer_client):
     customer_client.get("/logout/")
 
     assert "_auth_user_id" in customer_client.session
+
+
+@pytest.mark.django_db
+def test_forged_get_to_the_product_form_dispatcher_does_not_change_the_cart(customer_client, product):
+    """The product form's dispatcher passes an add-to-cart on to add_to_cart, so a GET must not get through there."""
+    customer_client.get("/product-form-dispatcher/", {"action": "add-to-cart", "product_id": product.id})
+
+    assert CartItem.objects.get().amount == 1
