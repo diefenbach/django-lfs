@@ -1,3 +1,4 @@
+from django.http import HttpRequest
 from django.shortcuts import redirect
 from django.urls import reverse
 
@@ -31,6 +32,15 @@ def get_valid_payment_methods(request):
         if pm.is_valid(request):
             result.append(pm)
     return result
+
+
+def get_valid_payment_method_by_id(request: HttpRequest, payment_method_id: str | None) -> PaymentMethod | None:
+    """Returns the payment method with the given id (e.g. sent by a form) if it is valid for the request now, or None
+    for an inactive, invalid, unknown or malformed id."""
+    for payment_method in get_valid_payment_methods(request):
+        if str(payment_method.id) == payment_method_id:
+            return payment_method
+    return None
 
 
 def get_default_payment_method(request):

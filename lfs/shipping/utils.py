@@ -2,6 +2,7 @@ from datetime import datetime
 
 from django.conf import settings
 from django.core.cache import cache
+from django.http import HttpRequest
 
 import lfs.core.utils
 from lfs.catalog.models import DeliveryTime
@@ -101,6 +102,15 @@ def update_to_valid_shipping_method(request, customer, save=False):
 def active_shipping_methods_cache_key() -> str:
     """Returns the cache key of the active shipping methods; the cache listeners delete it when one changes."""
     return "%s-all-active-shipping-methods" % settings.CACHE_MIDDLEWARE_KEY_PREFIX
+
+
+def get_valid_shipping_method_by_id(request: HttpRequest, shipping_method_id: str | None) -> ShippingMethod | None:
+    """Returns the shipping method with the given id (e.g. sent by a form) if it is valid for the request now, or None
+    for an inactive, invalid, unknown or malformed id."""
+    for shipping_method in get_valid_shipping_methods(request):
+        if str(shipping_method.id) == shipping_method_id:
+            return shipping_method
+    return None
 
 
 def get_valid_shipping_methods(request, product=None):

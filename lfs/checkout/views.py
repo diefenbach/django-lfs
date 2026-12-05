@@ -336,13 +336,15 @@ def check_voucher(request):
     return HttpResponse(result, content_type="application/json")
 
 
-def changed_checkout(request):
-    """ """
+def changed_checkout(request: HttpRequest) -> HttpResponse:
+    """Stores the country and the shipping and payment method the checkout form posted on the customer (taking only
+    valid methods) and returns the refreshed shipping, payment and cart snippets as JSON."""
     OnePageCheckoutForm = lfs.core.utils.import_symbol(ONE_PAGE_CHECKOUT_FORM)
     form = OnePageCheckoutForm()
     customer = customer_utils.get_or_create_customer(request)
-    _save_customer(request, customer)
+    # The country first: it may refuse the request, and the posted methods must be valid for it.
     _save_country(request, customer)
+    _save_customer(request, customer)
 
     result = json.dumps(
         {
@@ -453,16 +455,14 @@ def _save_customer(request: HttpRequest, customer: Customer) -> None:
     Only a method that is valid for the customer now is taken; an unknown, inactive or invalid id is ignored, and a
     method the customer keeps that is no longer valid becomes the default.
     """
-    shipping_method_id = request.POST.get("shipping-method")
-    for shipping_method in lfs.shipping.utils.get_valid_shipping_methods(request):
-        if str(shipping_method.id) == shipping_method_id:
-            customer.selected_shipping_method = shipping_method
+    shipping_method = lfs.shipping.utils.get_valid_shipping_method_by_id(request, request.POST.get("shipping-method"))
+    if shipping_method:
+        customer.selected_shipping_method = shipping_method
 
     # After the shipping method: the valid payment methods may depend on it.
-    payment_method_id = request.POST.get("payment_method")
-    for payment_method in lfs.payment.utils.get_valid_payment_methods(request):
-        if str(payment_method.id) == payment_method_id:
-            customer.selected_payment_method = payment_method
+    payment_method = lfs.payment.utils.get_valid_payment_method_by_id(request, request.POST.get("payment_method"))
+    if payment_method:
+        customer.selected_payment_method = payment_method
 
     lfs.shipping.utils.update_to_valid_shipping_method(request, customer)
     lfs.payment.utils.update_to_valid_payment_method(request, customer)

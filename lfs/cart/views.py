@@ -10,15 +10,12 @@ from django.http import HttpResponse
 from django.http import HttpResponseRedirect
 from django.http import JsonResponse
 from django.shortcuts import render
-from django.shortcuts import get_object_or_404
 from django.template.loader import render_to_string
 from django.utils.formats import localize, number_format
 from django.utils.translation import gettext as _
 
 # lfs imports
 import lfs.cart.utils
-from lfs.payment.models import PaymentMethod
-from lfs.shipping.models import ShippingMethod
 import lfs.voucher.utils
 import lfs.discounts.utils
 from lfs.caching.utils import lfs_get_object_or_404
@@ -460,8 +457,8 @@ def refresh_cart(request: HttpRequest) -> HttpResponse:
     Refreshes the cart after some changes has been taken place, e.g.: the
     amount of a product or shipping/payment method.
 
-    A posted shipping or payment method that is inactive or not valid for the customer is replaced by the valid
-    default; an unknown id raises Http404. Saves the customer and the cart items.
+    A posted shipping or payment method is taken only if it is valid for the customer; an inactive, invalid, unknown
+    or malformed id is ignored. Saves the customer and the cart items.
     """
     cart = cart_utils.get_cart(request)
     if not cart:
@@ -521,20 +518,17 @@ def refresh_cart(request: HttpRequest) -> HttpResponse:
     # shipping methods might be dependent on the price.
     cart_changed.send(cart, request=request)
 
-    # Update shipping method; the default theme's cart no longer sends it, themes overriding the cart may.
-    shipping_method_id = request.POST.get("shipping_method")
-    if shipping_method_id:
-        customer.selected_shipping_method = get_object_or_404(ShippingMethod, pk=shipping_method_id)
-
-    valid_shipping_methods = shipping_utils.get_valid_shipping_methods(request)
-    if customer.selected_shipping_method not in valid_shipping_methods:
-        customer.selected_shipping_method = shipping_utils.get_default_shipping_method(request)
+    # Update shipping method; the default theme's cart no longer sends it, themes overriding the cart may. Only a
+    # method valid for the customer is taken; a kept one that is no longer valid becomes the default.
+    shipping_method = shipping_utils.get_valid_shipping_method_by_id(request, request.POST.get("shipping_method"))
+    if shipping_method:
+        customer.selected_shipping_method = shipping_method
+    shipping_utils.update_to_valid_shipping_method(request, customer)
 
     # Update payment method; like the shipping method only sent by themes overriding the cart.
-    payment_method_id = request.POST.get("payment_method")
-    if payment_method_id:
-        customer.selected_payment_method = get_object_or_404(PaymentMethod, pk=payment_method_id)
-    # Like the shipping method above: an inactive method or one not valid for the customer becomes the default.
+    payment_method = payment_utils.get_valid_payment_method_by_id(request, request.POST.get("payment_method"))
+    if payment_method:
+        customer.selected_payment_method = payment_method
     payment_utils.update_to_valid_payment_method(request, customer)
 
     # Last but not least we save the customer ...

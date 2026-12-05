@@ -115,15 +115,18 @@ class TestInactiveMethods:
         assert (order.shipping_method.active, order.payment_method.active) == (True, True)
         assert order.price == pytest.approx(101)
 
-    def test_an_attacker_sending_unknown_method_ids_to_the_cart_changes_nothing(self, customer_client, customer):
+    @pytest.mark.parametrize("method_id", ["99999", "abc"])
+    def test_an_attacker_sending_unknown_method_ids_to_the_cart_changes_nothing(
+        self, customer_client, customer, method_id
+    ):
         item = Cart.objects.get(user=customer.user).get_items()[0]
 
         response = customer_client.post(
             reverse("lfs_refresh_cart"),
-            {f"amount-cart-item_{item.pk}": 1, "shipping_method": 99999, "payment_method": 99999},
+            {f"amount-cart-item_{item.pk}": 1, "shipping_method": method_id, "payment_method": method_id},
         )
 
-        assert response.status_code == 404
+        assert response.status_code == 200
         customer = the_customer(customer)
         assert (customer.selected_shipping_method.name, customer.selected_payment_method_id) == ("Standard", BY_INVOICE)
 
