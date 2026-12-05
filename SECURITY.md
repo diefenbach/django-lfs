@@ -12,6 +12,8 @@ Please report vulnerabilities privately through GitHub's
 [Report a vulnerability](https://github.com/diefenbach/django-lfs/security/advisories/new) button on the
 Security tab. Do not open a public issue or pull request for a vulnerability.
 
+If you have no GitHub account, write to [lfs@iqpp.de](mailto:lfs@iqpp.de) instead, with the information listed below.
+
 Please include:
 
 - the affected version of django-lfs,
