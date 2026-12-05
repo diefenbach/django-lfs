@@ -1,6 +1,32 @@
 HISTORY
 =======
 
+1.6.0 (2026-12-05)
+==================
+
+Upgrading
+
+* The default theme is part of django-lfs now: the app ``lfs.theme``, first in ``LFS_APPS``, with its URLs in
+  ``lfs.core.urls``. Remove ``"lfs_theme"`` from ``INSTALLED_APPS`` and ``include("lfs_theme.urls")`` from the
+  URLs, and uninstall lfs-theme; with both installed, Django stops at startup because the app label
+  ``lfs_theme`` is taken twice. Template and static paths, the tag library ``lfs_theme_tags`` and the URL name
+  ``lfs_theme_mobile_menu`` stay the same. See the upgrade notes.
+* Price formulas of configurable products accept only numbers, ``+ - * /``, signs and parentheses. A formula
+  with anything else (e.g. ``round(...)``) gives the product's price and logs the error.
+
+Added
+
+* The default theme, formerly the package lfs-theme (1.2.1), as ``lfs.theme``.
+
+Fixed
+
+* Security: price formulas were evaluated with ``eval``, so anyone who could edit a product could run Python
+  code on the server.
+* Management: after a rejected save, the "Also used in" text under a static block select no longer describes
+  the saved block instead of the chosen one.
+* Management: the save pill ignores hidden fields (the sidebar search on the actions page no longer marks the
+  form unsaved), and going back shows the stored values instead of the ones given up.
+
 1.5.0 (2026-12-04)
 ==================
 
