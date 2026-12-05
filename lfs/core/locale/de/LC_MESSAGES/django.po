@@ -168,6 +168,11 @@ msgstr ""
 "Ihre Eingabe für %(name)s (%(value)s) ist nicht in der gültigen "
 "Schrittweite. Diese ist: %(step)s"
 
+#: cart/views.py:335
+#, python-format
+msgid "Please choose a valid %(name)s."
+msgstr "Bitte wählen Sie für %(name)s eine gültige Option."
+
 #: cart/views.py:397 cart/views.py:520
 #, python-format
 msgid "Sorry, but '%(product)s' is not available anymore."
