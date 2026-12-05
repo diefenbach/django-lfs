@@ -3,7 +3,6 @@
 import re
 from collections.abc import Iterable
 from typing import Any, TypedDict
-from urllib.parse import unquote
 
 from django.apps import apps
 from django.conf import settings
@@ -45,13 +44,6 @@ def addon_include(context: Context, app_label: str, template_name: str) -> SafeS
 def addon_installed(app_label: str) -> bool:
     """Return whether the add-on ``app_label`` is installed, for markup that only an add-on's JavaScript uses."""
     return apps.is_installed(app_label)
-
-
-@register.simple_tag(takes_context=True)
-def cookie_message(context: Context) -> str:
-    """Return the message LFS put into the cookie ``message`` for the page it redirected to, or ""."""
-    request = context.get("request")
-    return unquote(request.COOKIES.get("message", "")) if request else ""
 
 
 @register.simple_tag

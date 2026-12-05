@@ -3,11 +3,12 @@ import datetime
 from urllib.parse import urlparse
 
 # django imports
+from django.contrib import messages
 from django.contrib.auth import update_session_auth_hash
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import PasswordChangeForm
 from django.contrib.auth.models import User
-from django.http import HttpRequest, HttpResponse
+from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
 from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.shortcuts import get_object_or_404
@@ -79,7 +80,8 @@ def login(request, template_name="lfs/customer/login.html"):
             cart_utils.update_cart_after_login(request)
             customer_utils.update_customer_after_login(request)
 
-            return lfs.core.utils.set_message_cookie(redirect_to, msg=_("You have been logged in."))
+            messages.success(request, _("You have been logged in."))
+            return HttpResponseRedirect(redirect_to)
 
     elif request.POST.get("action") == "register":
         register_form = RegisterForm(data=request.POST)
@@ -112,7 +114,8 @@ def login(request, template_name="lfs/customer/login.html"):
 
             redirect_to = _safe_next(request)
 
-            return lfs.core.utils.set_message_cookie(redirect_to, msg=_("You have been registered and logged in."))
+            messages.success(request, _("You have been registered and logged in."))
+            return HttpResponseRedirect(redirect_to)
 
     # Get next_url
     next_url = (request.POST if request.method == "POST" else request.GET).get("next")
@@ -153,7 +156,8 @@ def logout(request: HttpRequest) -> HttpResponse:
 
     logout(request)
 
-    return lfs.core.utils.set_message_cookie(reverse("lfs_shop_view"), msg=_("You have been logged out."))
+    messages.success(request, _("You have been logged out."))
+    return HttpResponseRedirect(reverse("lfs_shop_view"))
 
 
 @login_required
@@ -230,18 +234,14 @@ def addresses(request, template_name="lfs/customer/addresses.html"):
 
             customer.sync_default_to_selected_addresses(force=True)
 
-            return lfs.core.utils.MessageHttpResponseRedirect(
-                redirect_to=reverse("lfs_my_addresses"),
-                msg=_("Your addresses have been saved."),
-            )
-        else:
-            msg = _("An error has occured.")
+            messages.success(request, _("Your addresses have been saved."))
+            return HttpResponseRedirect(reverse("lfs_my_addresses"))
+        messages.error(request, _("An error has occured."))
     else:
-        msg = None
         iam = AddressManagement(customer, customer.selected_invoice_address, "invoice")
         sam = AddressManagement(customer, customer.selected_shipping_address, "shipping")
 
-    return lfs.core.utils.render_to_message_response(
+    return render(
         request,
         template_name,
         {
@@ -249,7 +249,6 @@ def addresses(request, template_name="lfs/customer/addresses.html"):
             "invoice_address_inline": iam.render(request),
             "current": "addresses",
         },
-        msg=msg,
     )
 
 
@@ -263,7 +262,8 @@ def email(request, template_name="lfs/customer/email.html"):
             request.user.username = email_form.cleaned_data["email"]
             request.user.email = email_form.cleaned_data["email"]
             request.user.save()
-            return lfs.core.utils.set_message_cookie(reverse("lfs_my_email"), msg=_("Your e-mail has been changed."))
+            messages.success(request, _("Your e-mail has been changed."))
+            return HttpResponseRedirect(reverse("lfs_my_email"))
     else:
         email_form = EmailForm(initial={"email": request.user.email}, user=request.user)
 
@@ -279,9 +279,8 @@ def password(request, template_name="lfs/customer/password.html"):
             form.save()
             # Without this, Django logs the session out, as its password hash no longer matches.
             update_session_auth_hash(request, form.user)
-            return lfs.core.utils.set_message_cookie(
-                reverse("lfs_my_password"), msg=_("Your password has been changed.")
-            )
+            messages.success(request, _("Your password has been changed."))
+            return HttpResponseRedirect(reverse("lfs_my_password"))
     else:
         form = PasswordChangeForm(request.user)
 

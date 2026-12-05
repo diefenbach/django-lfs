@@ -1,5 +1,5 @@
-"""Messages that LFS puts into the cookie ``message`` before a redirect (logged in, logged out, registered, ...) show
-once on whatever page the redirect leads to, escaped."""
+"""The shop's notices (logged in, logged out, registered, a product that could not be added, ...) come from Django's
+messages framework and show once, escaped and coloured by their level, on whatever page comes next."""
 
 import re
 import time
@@ -8,13 +8,14 @@ import pytest
 from django.contrib.auth.models import User
 from django.urls import reverse
 
-from lfs.core.utils import lfs_quote
 from lfs.customer.forms import sign_form_start
 
 
-def notices(response) -> list[str]:
-    """The texts of the cookie message alerts on the page of ``response``, without their close buttons."""
-    return re.findall(r'<div class="cookie-message[^"]*"[^>]*>\s*(.*?)\s*<button', response.content.decode(), re.S)
+def notices(response) -> list[tuple[str, str]]:
+    """The level classes and texts of the message alerts on the page of ``response``, without their close buttons."""
+    return re.findall(
+        r'<div class="shop-message alert alert-(\w+)[^"]*"[^>]*>\s*(.*?)\s*<button', response.content.decode(), re.S
+    )
 
 
 @pytest.fixture
@@ -30,7 +31,8 @@ def test_the_page_after_the_login_says_so_once(client, user):
         follow=True,
     )
 
-    assert notices(response) == ["You have been logged in."]
+    assert notices(response) == [("success", "You have been logged in.")]
+    assert notices(client.get("/")) == []
 
 
 def test_the_page_after_the_logout_says_so_once(client, user):
@@ -38,7 +40,7 @@ def test_the_page_after_the_logout_says_so_once(client, user):
 
     response = client.post(reverse("lfs_logout"), follow=True)
 
-    assert notices(response) == ["You have been logged out."]
+    assert notices(response) == [("success", "You have been logged out.")]
 
 
 def test_the_page_after_the_registration_says_so_once(client, shop):
@@ -55,18 +57,15 @@ def test_the_page_after_the_registration_says_so_once(client, shop):
         follow=True,
     )
 
-    assert notices(response) == ["You have been registered and logged in."]
+    assert notices(response) == [("success", "You have been registered and logged in.")]
 
 
 def test_a_page_without_a_message_shows_no_notice(client, shop):
     assert notices(client.get("/")) == []
 
 
-def test_the_message_is_escaped(client, shop):
-    """The cookie comes from the browser, so anyone can put markup into it."""
-    client.cookies["message"] = lfs_quote('<script>alert("x")</script>')
+def test_a_forged_message_cookie_shows_nothing(client, shop):
+    """The old cookie ``message`` came from the browser, so anyone could put a text of their choice on the page."""
+    client.cookies["message"] = "You%20have%20won"
 
-    response = client.get("/")
-
-    assert notices(response) == ["&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;"]
-    assert '<script>alert("x")</script>' not in response.content.decode()
+    assert "You have won" not in client.get("/").content.decode()

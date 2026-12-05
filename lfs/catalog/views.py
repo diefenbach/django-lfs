@@ -2,6 +2,7 @@ import math
 import json
 
 from django.conf import settings
+from django.contrib import messages
 from django.core.cache import cache
 from django.core.paginator import Paginator, EmptyPage, InvalidPage
 from django.urls import reverse
@@ -861,9 +862,8 @@ def product_form_dispatcher(request):
                 # A product without variants (or a variant itself) has nothing to switch to.
                 return HttpResponseRedirect(product.get_absolute_url())
 
-            return lfs.core.utils.set_message_cookie(
-                variant.get_absolute_url(), msg=_("The chosen combination of properties is not deliverable.")
-            )
+            messages.warning(request, _("The chosen combination of properties is not deliverable."))
+            return HttpResponseRedirect(variant.get_absolute_url())
 
         return HttpResponseRedirect(variant.get_absolute_url())
 

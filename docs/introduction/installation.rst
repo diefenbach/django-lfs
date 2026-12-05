@@ -99,7 +99,10 @@ Add LFS to an existing Django project
     # Without it, django-reviews lets no one review products.
     REVIEWS_MODELS = ["catalog.product"]
 
-   and the context processor ``lfs.core.context_processors.main`` to ``TEMPLATES``::
+   and the context processor ``lfs.core.context_processors.main`` to ``TEMPLATES``. The shop and the management
+   interface show their notices ("You have been logged in.", ...) with Django's messages framework, so keep
+   ``django.contrib.messages.middleware.MessageMiddleware`` in ``MIDDLEWARE`` and its context processor, as
+   ``startproject`` sets them up::
 
     TEMPLATES = [
         {

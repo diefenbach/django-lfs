@@ -1,5 +1,6 @@
 from copy import deepcopy
 
+from django.contrib import messages
 from django.http import HttpRequest, HttpResponseRedirect, JsonResponse
 from django.shortcuts import render
 from django.urls import reverse
@@ -11,7 +12,6 @@ import lfs.payment.utils
 import lfs.shipping.utils
 from lfs.addresses.utils import AddressManagement
 from lfs.checkout.settings import CHECKOUT_TYPE_AUTH, ONE_PAGE_CHECKOUT_FORM
-from lfs.core.utils import set_message_cookie
 from lfs.customer.models import Customer
 from lfs.checkout.views import (
     cart_inline,
@@ -182,7 +182,8 @@ def check_and_pay(request, template_name="lfs/checkout/new_check_and_pay.html"):
     sent_again_after_order = request.method == "POST" and lfs.cart.utils.get_cart(request) is None
     if has_nothing_to_check_out(request) and not sent_again_after_order:
         if request.method == "POST":
-            return set_message_cookie(reverse("lfs_cart"), _("Your cart is empty, no order has been placed."))
+            messages.error(request, _("Your cart is empty, no order has been placed."))
+            return HttpResponseRedirect(reverse("lfs_cart"))
         return HttpResponseRedirect(reverse("lfs_cart"))
 
     customer = lfs.customer.utils.get_or_create_customer(request)
@@ -197,10 +198,8 @@ def check_and_pay(request, template_name="lfs/checkout/new_check_and_pay.html"):
         valid = (customer.selected_shipping_method_id, customer.selected_payment_method_id)
         # No method chosen (None) means the default, which the page shows anyway: no change to tell.
         if any(old is not None and old != new for old, new in zip(chosen, valid)):
-            return set_message_cookie(
-                reverse("lfs_checkout_check_and_pay"),
-                _("Your shipping or payment method has been changed, please check your order."),
-            )
+            messages.warning(request, _("Your shipping or payment method has been changed, please check your order."))
+            return HttpResponseRedirect(reverse("lfs_checkout_check_and_pay"))
 
     invoice_address = customer.selected_invoice_address
     shipping_address = customer.selected_shipping_address

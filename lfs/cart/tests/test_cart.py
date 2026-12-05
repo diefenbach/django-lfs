@@ -6,11 +6,11 @@ import datetime
 import json
 import pickle
 from types import SimpleNamespace
-from urllib.parse import unquote
 
 import pytest
 from django.contrib.auth.models import User
 from django.contrib.sessions.backends.db import SessionStore
+from django.contrib.messages import get_messages
 from django.urls import reverse
 from django.utils import translation
 
@@ -92,8 +92,8 @@ def the_cart() -> Cart:
 
 
 def message_of(response) -> str:
-    """The message LFS shows on the next page, stored in a cookie."""
-    return unquote(response.cookies["message"].value) if "message" in response.cookies else ""
+    """The messages LFS shows on the next page, joined by spaces."""
+    return " ".join(str(m) for m in get_messages(response.wsgi_request))
 
 
 def refresh(client, item: CartItem, amount, **extra):

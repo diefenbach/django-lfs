@@ -2,10 +2,9 @@
 amounts, someone else's cart items, products that are not for sale, invalid choices for configurable products, and
 POST fields that try to set a price. Each test asserts that the cart in the database stays as the shop allows."""
 
-from urllib.parse import unquote
-
 import pytest
 from django.test import Client
+from django.contrib.messages import get_messages
 from django.urls import reverse
 
 from lfs.cart.models import Cart, CartItem, CartItemPropertyValue
@@ -268,7 +267,7 @@ class TestStockOfAccessories:
         response = add(anon, product, **{f"accessory-{rake.pk}": "on", f"quantity-{rake.pk}": 50})
 
         assert sum(amounts(rake)) <= 2
-        assert "Rake" in unquote(response.cookies["message"].value)
+        assert "Rake" in " ".join(str(m) for m in get_messages(response.wsgi_request))
 
     def test_an_accessory_within_its_stock_is_added_with_the_chosen_amount(self, anon, product, rake):
         add(anon, product, **{f"accessory-{rake.pk}": "on", f"quantity-{rake.pk}": 2})

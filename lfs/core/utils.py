@@ -1,6 +1,5 @@
 import json
 import sys
-import time
 import urllib
 
 from collections import deque
@@ -8,12 +7,9 @@ from itertools import count
 
 from django.conf import settings
 from django.contrib.redirects.models import Redirect
-from django.http import HttpResponseRedirect
 from django.http import HttpResponse
 from django.utils.functional import Promise
 from django.utils.encoding import force_str
-from django.shortcuts import render
-from django.utils.http import http_date
 
 from babel.numbers import parse_decimal
 
@@ -75,13 +71,6 @@ def get_default_shop(request=None):
     return shop
 
 
-def lfs_quote(string, encoding="utf-8"):
-    """Encodes passed string to passed encoding before quoting with
-    urllib.quote().
-    """
-    return urllib.parse.quote(string.encode(encoding))
-
-
 def import_module(module):
     """Imports module with given dotted name."""
     try:
@@ -97,57 +86,6 @@ def import_symbol(symbol):
     module_str, symbol_str = symbol.rsplit(".", 1)
     module = import_module(module_str)
     return getattr(module, symbol_str)
-
-
-class MessageHttpResponseRedirect(HttpResponseRedirect):
-    """
-    Django's HttpResponseRedirect with a LFS message
-    """
-
-    def __init__(self, redirect_to, msg):
-        HttpResponseRedirect.__init__(self, redirect_to)
-        if msg:
-            # We just keep the message two seconds.
-            max_age = 2
-            expires_time = time.time() + max_age
-            expires = http_date(expires_time)
-
-            self.set_cookie("message", lfs_quote(msg), max_age=max_age, expires=expires)
-
-
-def render_to_message_response(*args, **kwargs):
-    """
-    Django's render_to_response with a LFS message.
-    """
-    msg = kwargs.get("msg")
-    del kwargs["msg"]
-    return set_message_to(render(*args, **kwargs), msg)
-
-
-def set_message_to(response, msg):
-    """Sets message cookie with passed message to passed response."""
-    # We just keep the message two seconds.
-    max_age = 2
-    expires_time = time.time() + max_age
-    expires = http_date(expires_time)
-    if msg:
-        response.set_cookie("message", lfs_quote(msg), max_age=max_age, expires=expires)
-    return response
-
-
-def set_message_cookie(url, msg):
-    """Returns a HttpResponseRedirect object with passed url and set cookie
-    ``message`` with passed message.
-    """
-    # We just keep the message two seconds.
-    max_age = 2
-    expires_time = time.time() + max_age
-    expires = http_date(expires_time)
-
-    response = HttpResponseRedirect(url)
-    response.set_cookie("message", lfs_quote(msg), max_age=max_age, expires=expires)
-
-    return response
 
 
 def render_to_ajax_response(html=None, message=None):

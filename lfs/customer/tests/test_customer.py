@@ -11,6 +11,7 @@ from django.contrib.sessions.backends.db import SessionStore
 from django.core import mail
 from django.core.management import call_command
 from django.test import RequestFactory
+from django.contrib.messages import get_messages
 from django.urls import reverse
 from django.utils import timezone
 
@@ -79,7 +80,7 @@ class TestLogin:
         )
 
         assert response["Location"] == "/my-orders/"
-        assert "message" in response.cookies
+        assert [str(m) for m in get_messages(response.wsgi_request)] == ["You have been logged in."]
         assert logged_in_user(client).username == "joe"
 
     def test_a_wrong_password_shows_the_page_with_the_error(self, client):
@@ -299,8 +300,7 @@ class TestAddresses:
     def test_an_incomplete_address_is_not_saved(self, client, jane):
         response = client.post(reverse("lfs_my_addresses"), addresses(**{"invoice-lastname": ""}))
 
-        assert response.status_code == 200
-        assert "message" in response.cookies
+        assert "An error has occured." in response.content.decode()
         jane.refresh_from_db()
         assert jane.selected_invoice_address.lastname == "Doe"
 

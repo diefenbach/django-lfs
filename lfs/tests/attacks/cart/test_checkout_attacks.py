@@ -3,12 +3,11 @@ that also chooses the methods: shipping and payment methods that are inactive or
 country, forged prices in the order form, and placing an order without terms, without addresses, without the login
 the shop asks for, or with someone else's address. Each test asserts the order that is (or is not) placed."""
 
-from urllib.parse import unquote
-
 import pytest
 from django.contrib.auth.models import User
 from django.http import HttpResponse
 from django.test import Client
+from django.contrib.messages import get_messages
 from django.urls import reverse
 
 from lfs.addresses.models import Address
@@ -61,9 +60,9 @@ def assert_sent_back_to_check_the_changed_method(response: HttpResponse) -> None
     message, so the customer sees the new method and price before buying."""
     assert not Order.objects.exists()
     assert response["Location"] == reverse("lfs_checkout_check_and_pay")
-    assert unquote(response.cookies["message"].value) == (
+    assert [str(m) for m in get_messages(response.wsgi_request)] == [
         "Your shipping or payment method has been changed, please check your order."
-    )
+    ]
 
 
 def the_customer(customer: Customer) -> Customer:
