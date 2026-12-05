@@ -210,10 +210,6 @@ class TestProductsNotForSale:
         assert response.status_code == 404
         assert not CartItem.objects.exists()
 
-    @pytest.mark.xfail(
-        strict=True,
-        reason=f"add_to_cart puts a product with variants itself (the parent) into the cart, {TODO}",
-    )
     def test_an_attacker_cannot_put_the_parent_of_variants_into_the_cart(self, anon, tax):
         """The parent is no product a customer can buy; the product page sends a variant. A parent often has no
         price of its own (here 0), so buying it would get the goods for free."""
@@ -227,6 +223,30 @@ class TestProductsNotForSale:
         add(anon, parent)
 
         assert not CartItem.objects.filter(product=parent).exists()
+
+    def test_the_parent_of_variants_puts_its_default_variant_into_the_cart(self, anon, tax):
+        """Like the parent's product page, which shows the default variant."""
+        parent = Product.objects.create(
+            name="Hose", slug="hose", price=0, tax=tax, active=True, sub_type=PRODUCT_WITH_VARIANTS
+        )
+        variant = Product.objects.create(
+            name="Hose 10m", slug="hose-10", price=20, tax=tax, active=True, sub_type=VARIANT, parent=parent
+        )
+
+        add(anon, parent, quantity=2)
+
+        assert amounts(variant) == [2]
+
+    def test_the_parent_of_variants_without_an_active_variant_cannot_be_added(self, anon, tax):
+        parent = Product.objects.create(
+            name="Hose", slug="hose", price=0, tax=tax, active=True, sub_type=PRODUCT_WITH_VARIANTS
+        )
+        Product.objects.create(name="Hose 10m", slug="hose-10", price=20, tax=tax, sub_type=VARIANT, parent=parent)
+
+        response = add(anon, parent)
+
+        assert response.status_code == 404
+        assert not CartItem.objects.exists()
 
 
 class TestStockOfAccessories:

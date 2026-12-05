@@ -341,7 +341,8 @@ def add_to_cart(request: HttpRequest, product_id: int | str | None = None) -> Ht
     some validations have been taken place. The amount is taken from the query
     string.
 
-    Raises Http404 for a product that is not for sale. Invalid property values (a number outside min/max/step, a
+    A product with variants puts its default variant into the cart. Raises Http404 for a product that is not for
+    sale or a product with variants without an active variant. Invalid property values (a number outside min/max/step, a
     value that is no option of a select property) add nothing and return the errors: as JSON with status 422 if the
     client accepts JSON, else as a message on the product page. The amounts of the product and the chosen
     accessories are limited to their stock, with a message.
@@ -354,6 +355,12 @@ def add_to_cart(request: HttpRequest, product_id: int | str | None = None) -> Ht
         product_id = data.get("product_id")
 
     product = lfs_get_object_or_404(Product, pk=product_id)
+
+    # The parent of variants is not for sale itself: like its product page, take its default variant.
+    if product.is_product_with_variants():
+        product = product.get_default_variant()
+        if product is None:
+            raise Http404()
 
     # Only active and deliverable products can be added to the cart.
     if not (product.is_active() and product.is_deliverable()):
