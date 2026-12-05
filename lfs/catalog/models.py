@@ -840,12 +840,14 @@ class Product(models.Model):
             self.stock_amount = F("stock_amount") - amount
         self.save()
 
-    def get_accessories(self):
+    def get_accessories(self) -> list["ProductAccessories"]:
         """
         Returns the ProductAccessories relationship objects - not the accessory
         (Product) objects.
 
         This is necessary to have also the default quantity of the relationship.
+        Only accessories that are for sale (active and deliverable) are returned. An accessory with variants goes
+        into the cart as its default variant, so that variant decides; without one it is left out.
         """
         if self.is_variant() and not self.active_accessories:
             product = self.parent
@@ -854,7 +856,10 @@ class Product(models.Model):
 
         pas = []
         for pa in ProductAccessories.objects.filter(product=product):
-            if pa.accessory.is_active():
+            accessory = pa.accessory
+            if accessory.is_product_with_variants():
+                accessory = accessory.get_default_variant()
+            if accessory and accessory.is_active() and accessory.is_deliverable():
                 pas.append(pa)
 
         return pas

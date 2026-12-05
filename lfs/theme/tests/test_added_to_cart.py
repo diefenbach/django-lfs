@@ -135,3 +135,19 @@ def test_a_configurable_accessory_gets_a_link_to_configure_it_instead_of_the_add
     clip = Product.objects.get(slug="clip")
     assert [form["attrs"]["action"] for form in parser.forms] == [reverse("lfs_add_accessory_to_cart", args=[clip.id])]
     assert f'<a class="btn btn-sm btn-outline-primary" href="{shirt.get_absolute_url()}">' in page
+
+
+def test_only_deliverable_accessories_are_offered(decking):
+    """A sold-out accessory got an Add button that answered with a 404."""
+    sold_out = Product.objects.create(
+        name="Sold out", slug="sold-out", active=True, price=1, manage_stock_amount=True, stock_amount=0
+    )
+    ProductAccessories.objects.create(product=decking, accessory=sold_out, quantity=1, position=2)
+
+    _, page = added_to_cart_page(decking)
+    parser = AccessoryForms()
+    parser.feed(page)
+
+    clip = Product.objects.get(slug="clip")
+    assert [form["attrs"]["action"] for form in parser.forms] == [reverse("lfs_add_accessory_to_cart", args=[clip.id])]
+    assert "Sold out" not in page
