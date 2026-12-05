@@ -96,7 +96,7 @@
                                                 <a href="{% url 'lfs_set_customer_ordering' 'id' %}" class="text-decoration-none">
                                                     {% trans "ID" %}
                                                     {% if ordering == 'id' %}
-                                                        <i class="bi bi-sort-down"></i>
+                                                        <i class="bi {% if ordering_order == '-' %}bi-sort-down{% else %}bi-sort-up{% endif %}"></i>
                                                     {% endif %}
                                                 </a>
                                             </th>
@@ -104,7 +104,7 @@
                                                 <a href="{% url 'lfs_set_customer_ordering' 'lastname' %}" class="text-decoration-none">
                                                     {% trans "Name" %}
                                                     {% if ordering == 'lastname' %}
-                                                        <i class="bi bi-sort-down"></i>
+                                                        <i class="bi {% if ordering_order == '-' %}bi-sort-down{% else %}bi-sort-up{% endif %}"></i>
                                                     {% endif %}
                                                 </a>
                                             </th>
@@ -112,7 +112,7 @@
                                                 <a href="{% url 'lfs_set_customer_ordering' 'email' %}" class="text-decoration-none">
                                                     {% trans "Email" %}
                                                     {% if ordering == 'email' %}
-                                                        <i class="bi bi-sort-down"></i>
+                                                        <i class="bi {% if ordering_order == '-' %}bi-sort-down{% else %}bi-sort-up{% endif %}"></i>
                                                     {% endif %}
                                                 </a>
                                             </th>
@@ -122,7 +122,7 @@
                                                 <a href="{% url 'lfs_set_customer_ordering' 'date_joined' %}" class="text-decoration-none">
                                                     {% trans "Date Joined" %}
                                                     {% if ordering == 'date_joined' %}
-                                                        <i class="bi bi-sort-down"></i>
+                                                        <i class="bi {% if ordering_order == '-' %}bi-sort-down{% else %}bi-sort-up{% endif %}"></i>
                                                     {% endif %}
                                                 </a>
                                             </th>
