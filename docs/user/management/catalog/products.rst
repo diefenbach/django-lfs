@@ -136,7 +136,8 @@ Configurable products
 
             This is an experimental feature. It could be replaced with something different in future.
 
-        The formula is a Python expression with two additional tokens::
+        The formula may hold numbers, ``+``, ``-``, ``*``, ``/`` and parentheses. Separate every part with a space,
+        and use these tokens for values::
 
             product(<attribute>)
                 Refers to the attribute of the current product

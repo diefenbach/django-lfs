@@ -576,6 +576,24 @@ class TestPriceCalculation:
 
         assert response.context["cart"].get_price_gross(response.wsgi_request) == 30.0
 
+    def test_the_formula_keeps_precedence_parentheses_and_signs(self, client, sign):
+        Product.objects.filter(pk=sign.pk).update(price_calculation="( number(3) + 2 ) * product(price) / 2 - -1")
+        add(client, sign)
+
+        response = client.get(reverse("lfs_cart"))
+
+        assert response.context["cart"].get_price_gross(response.wsgi_request) == 26.0
+
+    @pytest.mark.parametrize("formula", ["len('abcd')", "2 ** 3", "[4][0]", "4 if 1 else 0"])
+    def test_a_formula_with_more_than_arithmetic_is_not_run(self, client, sign, formula):
+        """The formula used to go through ``eval``, so a manager account could run any Python code on the server."""
+        Product.objects.filter(pk=sign.pk).update(price_calculation=formula)
+        add(client, sign)
+
+        response = client.get(reverse("lfs_cart"))
+
+        assert response.context["cart"].get_price_gross(response.wsgi_request) == 10.0
+
     def test_a_broken_formula_falls_back_to_the_price_and_is_logged(self, client, sign, caplog):
         Product.objects.filter(pk=sign.pk).update(price_calculation="number(3) *")
         add(client, sign)

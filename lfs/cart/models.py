@@ -1,3 +1,5 @@
+import ast
+import operator
 import re
 import logging
 
@@ -14,6 +16,28 @@ from lfs.catalog.models import PropertyOption
 
 
 logger = logging.getLogger(__name__)
+
+_BINARY_OPERATORS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv}
+_UNARY_OPERATORS = {ast.UAdd: operator.pos, ast.USub: operator.neg}
+
+
+def _evaluate_arithmetic(expression: str) -> float:
+    """Return the value of ``expression``, which may only hold numbers, ``+ - * /``, signs and parentheses.
+
+    Used instead of ``eval`` for the price formula a manager enters. Raises ``ValueError`` for anything else (names,
+    calls, ``**``, ...) and ``SyntaxError`` for a malformed expression.
+    """
+
+    def evaluate(node: ast.expr) -> float:
+        if isinstance(node, ast.Constant) and type(node.value) in (int, float):
+            return node.value
+        if isinstance(node, ast.BinOp) and type(node.op) in _BINARY_OPERATORS:
+            return _BINARY_OPERATORS[type(node.op)](evaluate(node.left), evaluate(node.right))
+        if isinstance(node, ast.UnaryOp) and type(node.op) in _UNARY_OPERATORS:
+            return _UNARY_OPERATORS[type(node.op)](evaluate(node.operand))
+        raise ValueError(f"Not allowed in a price formula: {ast.unparse(node)}")
+
+    return evaluate(ast.parse(expression, mode="eval").body)
 
 
 class Cart(models.Model):
@@ -404,7 +428,7 @@ class CartItem(models.Model):
                 value = getattr(self.product, mo.groups()[0])
                 pc = pc.replace(token, str(value))
 
-        return eval(pc)
+        return _evaluate_arithmetic(pc)
 
     def get_tax(self, request):
         """
