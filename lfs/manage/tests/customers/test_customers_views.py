@@ -15,6 +15,7 @@ from lfs.cart.models import Cart, CartItem
 from lfs.catalog.models import Product
 from lfs.customer.models import Customer
 from lfs.order.models import Order
+from lfs.shipping.models import ShippingMethod
 
 pytestmark = pytest.mark.django_db
 
@@ -90,6 +91,28 @@ class TestList:
         assert (row["customer"], row["orders_count"]) == (guest, 1)
         assert (len(page["orders"]), page["cart"].session) == (1, "guest-session")
 
+    def test_a_customer_without_cart_shows_no_cart(self, manager):
+        anna = customer("Anna")
+
+        row = manager.get(LIST).context["customers_with_data"][0]
+        page = manager.get(reverse("lfs_manage_customer", kwargs={"customer_id": anna.id})).context
+
+        assert (row["customer"], row["cart_price"]) == (anna, None)
+        assert (page["cart"], page["cart_price"]) == (None, None)
+
+    def test_a_customer_with_two_carts_shows_one_of_them(self, manager):
+        """The shop merges duplicate carts only when the customer comes back; until then both exist."""
+        anna = customer("Anna")
+        lamp = Product.objects.create(name="Lamp", slug="lamp", price=20, active=True)
+        for _ in range(2):
+            CartItem.objects.create(cart=Cart.objects.create(user=anna.user), product=lamp, amount=1)
+
+        row = manager.get(LIST).context["customers_with_data"][0]
+        page = manager.get(reverse("lfs_manage_customer", kwargs={"customer_id": anna.id})).context
+
+        assert row["cart_price"] == 20.0
+        assert (page["cart"].user, page["cart_price"]) == (anna.user, 20.0)
+
     def test_an_invalid_date_or_predefined_filter_is_refused(self, manager):
         response = manager.post(reverse("lfs_apply_customer_filters_list"), {"start": "someday"})
         assert "customer-filters" not in manager.session
@@ -160,6 +183,22 @@ class TestCustomer:
         assert list(context["orders"]) == [first]
         assert context["cart"].user == anna.user
         assert "Smith" in context["invoice_address"] and "Smith" in context["shipping_address"]
+
+    def test_shows_the_cart_value_without_shipping_and_payment_costs(self, manager):
+        """Shipping and payment costs would be computed from the manager's own session, not the customer's."""
+        anna = customer("Anna")
+        anna.selected_shipping_method = ShippingMethod.objects.create(name="Express", active=True, price=20)
+        anna.save()
+        cart = Cart.objects.create(user=anna.user)
+        CartItem.objects.create(
+            cart=cart, product=Product.objects.create(name="Lamp", slug="lamp", price=20, active=True), amount=2
+        )
+
+        response = manager.get(reverse("lfs_manage_customer", kwargs={"customer_id": anna.id}))
+
+        assert response.context["cart_price"] == 40.0
+        content = response.content.decode()
+        assert "Cart Value" in content and "Total Price" not in content
 
     def test_an_unknown_customer_is_not_found(self, manager):
         assert manager.get(reverse("lfs_manage_customer", kwargs={"customer_id": 99999})).status_code == 404

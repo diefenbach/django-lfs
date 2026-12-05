@@ -1,7 +1,11 @@
 from datetime import datetime, date
-from typing import Dict, Any, Optional
+from typing import Dict, Any, Optional, TypedDict
 
 from django.db.models import QuerySet
+from django.http import HttpRequest
+
+from lfs.cart.models import Cart
+from lfs.customer.models import Customer
 
 from lfs.manage.utils import day_range
 
@@ -46,23 +50,34 @@ class CartFilterService:
         return date_obj.strftime("%Y-%m-%d")
 
 
+class CartSummary(TypedDict):
+    """Totals of one cart: gross total, number of items and the names of its products."""
+
+    total: float
+    item_count: float
+    products: list[str]
+
+
+class CartWithData(CartSummary):
+    """A cart with its totals and its customer, if any."""
+
+    cart: Cart
+    customer: Customer | None
+
+
 class CartDataService:
     """Service for calculating cart data and totals."""
 
-    def get_cart_summary(self, cart, request):
+    def get_cart_summary(self, cart: Cart, request: HttpRequest) -> CartSummary:
         """Get summary data for a cart including totals and products."""
         total = 0
         item_count = 0
         products = []
 
-        try:
-            for item in cart.get_items():
-                total += item.get_price_gross(request)
-                item_count += item.amount
-                products.append(item.product.get_name())
-        except Exception:  # noqa: S110 - swallows errors; to be narrowed or logged
-            # If there's an error calculating items, return empty summary
-            pass
+        for item in cart.get_items():
+            total += item.get_price_gross(request)
+            item_count += item.amount
+            products.append(item.product.get_name())
 
         return {
             "total": total,
@@ -70,10 +85,8 @@ class CartDataService:
             "products": products,
         }
 
-    def get_carts_with_data(self, carts, request):
+    def get_carts_with_data(self, carts: QuerySet[Cart] | list[Cart], request: HttpRequest) -> list[CartWithData]:
         """Get list of carts with calculated data with batched customer lookup."""
-        from lfs.customer.models import Customer
-
         # Handle None or empty carts list
         if not carts:
             return []
@@ -90,18 +103,14 @@ class CartDataService:
         # Fetch customers in batches
         customers_by_user = {}
         customers_by_session = {}
-        try:
-            if user_ids:
-                for cust in Customer.objects.filter(user_id__in=user_ids):
-                    if getattr(cust, "user_id", None) is not None:
-                        customers_by_user[cust.user_id] = cust
-            if sessions:
-                for cust in Customer.objects.filter(session__in=sessions):
-                    if getattr(cust, "session", None) is not None:
-                        customers_by_session[cust.session] = cust
-        except Exception:  # noqa: S110 - swallows errors; to be narrowed or logged
-            # If database error occurs, continue without customer data
-            pass
+        if user_ids:
+            for cust in Customer.objects.filter(user_id__in=user_ids):
+                if getattr(cust, "user_id", None) is not None:
+                    customers_by_user[cust.user_id] = cust
+        if sessions:
+            for cust in Customer.objects.filter(session__in=sessions):
+                if getattr(cust, "session", None) is not None:
+                    customers_by_session[cust.session] = cust
 
         carts_with_data = []
         for cart in carts:

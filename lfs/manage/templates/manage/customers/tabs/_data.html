@@ -95,7 +95,7 @@
                     <dt class="col-sm-4">{% trans "Items" %}:</dt>
                     <dd class="col-sm-8">{{ cart.get_amount_of_items }}</dd>
                     
-                    <dt class="col-sm-4">{% trans "Total Price" %}:</dt>
+                    <dt class="col-sm-4">{% trans "Cart Value" %}:</dt>
                     <dd class="col-sm-8">
                         {% if cart_price %}
                             {{ cart_price|currency }}

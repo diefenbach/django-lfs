@@ -2861,7 +2861,7 @@ msgstr "E-Mail"
 
 #: manage/templates/manage/customers/customer_list.html:120
 msgid "Cart Value"
-msgstr "Warenkorbwert"
+msgstr "Warenwert"
 
 #: manage/templates/manage/customers/customer_list.html:123
 msgid "Date Joined"
