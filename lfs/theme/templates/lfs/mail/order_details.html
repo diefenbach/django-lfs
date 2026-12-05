@@ -42,14 +42,16 @@
             {{ order.created|date:_("DATETIME_FORMAT") }}
         </td>
     </tr>
-    <tr>
-        <td class="label" style="{{ label }}">
-            {% trans 'Phone' %}:
-        </td>
-        <td style="{{ td }}">
-            {{ order.shipping_phone }}
-        </td>
-    </tr>
+    {% if order.shipping_address.phone %}
+        <tr>
+            <td class="label" style="{{ label }}">
+                {% trans 'Phone' %}:
+            </td>
+            <td style="{{ td }}">
+                {{ order.shipping_address.phone }}
+            </td>
+        </tr>
+    {% endif %}
     <tr>
         <td class="label" style="{{ label }}">
             {% trans 'State' %}:
@@ -83,37 +85,7 @@
             </tr>
             <tr>
                 <td style="{{ td }}">
-                {% with order.shipping_address as sa %}
-                    <div>
-                        {{ sa.firstname }}
-                    </div>
-                    <div>
-                        {{ sa.lastname }}
-                    </div>
-                    <div>
-                        {{ sa.company_name }}
-                    </div>
-                    <div>
-                        {{ sa.line1|default_if_none:"" }}
-                    </div>
-                    {% if sa.line2 %}
-                        <div>
-                            {{ sa.line2 }}
-                        </div>
-                    {% endif %}
-                    <div>
-                        {{ sa.zip_code|default_if_none:"" }} {{ sa.city|default_if_none:"" }}
-                    </div>
-                    <div>
-                        {{ sa.country|default_if_none:"" }}
-                    </div>
-                    <div>
-                        {{ sa.phone|default_if_none:"" }}
-                    </div>
-                    <div>
-                        {{ sa.email|default_if_none:"" }}
-                    </div>
-                {% endwith %}
+                {% include "lfs/mail/_address.html" with address=order.shipping_address %}
                 </td>
             </tr>
         </table>
@@ -128,37 +100,7 @@
             </tr>
             <tr>
                 <td style="{{ td }}">
-                {% with order.invoice_address as ia %}
-                    <div>
-                        {{ ia.firstname }}
-                    </div>
-                    <div>
-                        {{ ia.lastname }}
-                    </div>
-                    <div>
-                        {{ ia.company_name }}
-                    </div>
-                    <div>
-                        {{ ia.line1|default_if_none:"" }}
-                    </div>
-                    {% if ia.line2 %}
-                        <div>
-                            {{ ia.line2 }}
-                        </div>
-                    {% endif %}
-                    <div>
-                        {{ ia.zip_code|default_if_none:"" }} {{ ia.city|default_if_none:"" }}
-                    </div>
-                    <div>
-                        {{ ia.country|default_if_none:"" }}
-                    </div>
-                    <div>
-                        {{ ia.phone|default_if_none:"" }}
-                    </div>
-                    <div>
-                        {{ ia.email|default_if_none:"" }}
-                    </div>
-                {% endwith %}
+                {% include "lfs/mail/_address.html" with address=order.invoice_address %}
                 </td>
             </tr>
         </table>
@@ -174,9 +116,11 @@
             </tr>
             <tr>
                 <td style="{{ td }}">
-                <div>
-                    {{ order.shipping_method }}
-                </div>
+                {% if order.shipping_method %}
+                    <div>
+                        {{ order.shipping_method }}
+                    </div>
+                {% endif %}
                 </td>
             </tr>
         </table>
@@ -191,22 +135,32 @@
             </tr>
             <tr>
                 <td style="{{ td }}">
-                <div>
-                    {{ order.payment_method.name }}
-                </div>
+                {% if order.payment_method %}
+                    <div>
+                        {{ order.payment_method.name }}
+                    </div>
+                {% endif %}
                 {% if order.payment_method.id == 1 %}
-                    <div>
-                        {{ order.account_number }}
-                    </div>
-                    <div>
-                        {{ order.bank_identification_code }}
-                    </div>
-                    <div>
-                        {{ order.bank_name }}
-                    </div>
-                    <div>
-                        {{ order.depositor }}
-                    </div>
+                    {% if order.account_number %}
+                        <div>
+                            {{ order.account_number }}
+                        </div>
+                    {% endif %}
+                    {% if order.bank_identification_code %}
+                        <div>
+                            {{ order.bank_identification_code }}
+                        </div>
+                    {% endif %}
+                    {% if order.bank_name %}
+                        <div>
+                            {{ order.bank_name }}
+                        </div>
+                    {% endif %}
+                    {% if order.depositor %}
+                        <div>
+                            {{ order.depositor }}
+                        </div>
+                    {% endif %}
                 {% endif %}
                 {% if order.payment_method.id == 3 and order.can_be_paid %}
                     <div style="padding-top:12px;">
@@ -272,7 +226,7 @@
 
     <tr>
         <td style="{{ td }}">
-            {% trans 'Shipping' %} ({{ order.shipping_method }})
+            {% trans 'Shipping' %} {% if order.shipping_method %}({{ order.shipping_method }}){% endif %}
         </td>
         <td class="number" style="{{ number }}">
             {{ order.shipping_price|currency }}
@@ -280,7 +234,7 @@
     </tr>
     <tr>
         <td style="{{ td }}">
-            {% trans 'Payment' %} ({{ order.payment_method }})
+            {% trans 'Payment' %} {% if order.payment_method %}({{ order.payment_method }}){% endif %}
         </td>
         <td class="number" style="{{ number }}">
             {{ order.payment_price|currency }}

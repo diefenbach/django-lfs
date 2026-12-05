@@ -1,0 +1,39 @@
+{% comment %}
+    One address in the HTML order mail. Empty optional fields get no line.
+{% endcomment %}
+<div>
+    {{ address.firstname }} {{ address.lastname }}
+</div>
+{% if address.company_name %}
+    <div>
+        {{ address.company_name }}
+    </div>
+{% endif %}
+{% if address.line1 %}
+    <div>
+        {{ address.line1 }}
+    </div>
+{% endif %}
+{% if address.line2 %}
+    <div>
+        {{ address.line2 }}
+    </div>
+{% endif %}
+<div>
+    {% if address.zip_code %}{{ address.zip_code }}{% endif %} {{ address.city }}
+</div>
+{% if address.country %}
+    <div>
+        {{ address.country }}
+    </div>
+{% endif %}
+{% if address.phone %}
+    <div>
+        {{ address.phone }}
+    </div>
+{% endif %}
+{% if address.email %}
+    <div>
+        {{ address.email }}
+    </div>
+{% endif %}
