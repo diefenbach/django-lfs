@@ -12,15 +12,12 @@ from lfs.order.models import Order
 
 pytestmark = pytest.mark.django_db
 
-BUG = "the review form loads any object by content type and id and shows its name, see todo 2026-12-05 attack tests"
-
 
 def review_url(model: type, pk: int) -> str:
     """The URL of the review form for the object ``pk`` of ``model``."""
     return reverse("reviews_add", args=[ContentType.objects.get_for_model(model).pk, pk])
 
 
-@pytest.mark.xfail(strict=True, reason=f"Customer name and date of an order leak: {BUG}")
 def test_visitor_cannot_read_another_customers_order_through_the_review_form(victim, client):
     response = client.get(review_url(Order, victim.order.pk))
 
@@ -29,18 +26,12 @@ def test_visitor_cannot_read_another_customers_order_through_the_review_form(vic
     assert "Spade" not in html
 
 
-@pytest.mark.xfail(strict=True, reason=f"The e-mail address of any account leaks: {BUG}")
 def test_visitor_cannot_read_another_customers_email_through_the_review_form(victim, client):
     response = client.get(review_url(User, victim.user.pk))
 
     assert "victim@example.com" not in response.content.decode()
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="A review is stored for an order (any object), then the cache listener fails with a 500, "
-    "see todo 2026-12-05 attack tests",
-)
 @pytest.mark.parametrize("form", ["add", "re-edit"])
 def test_visitor_cannot_attach_a_review_to_another_customers_order(victim, form):
     client = Client(raise_request_exception=False)
