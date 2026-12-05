@@ -124,13 +124,18 @@ def store_begin_checkout_tracking(request):
         request.session["begin_checkout_tracking"] = snapshot
 
 
+def has_nothing_to_check_out(request: HttpRequest) -> bool:
+    """Whether the current customer has no cart or a cart without items; the checkout then sends them to the cart,
+    which says it is empty."""
+    cart = cart_utils.get_cart(request)
+    return cart is None or not cart.get_items()
+
+
 def checkout_dispatcher(request):
     """Dispatcher to display the correct checkout form"""
     shop = lfs.core.utils.get_default_shop(request)
-    cart = cart_utils.get_cart(request)
-
-    if cart is None or not cart.get_items():
-        return empty_page_checkout(request)
+    if has_nothing_to_check_out(request):
+        return HttpResponseRedirect(reverse("lfs_cart"))
 
     store_begin_checkout_tracking(request)
 
@@ -253,31 +258,25 @@ def terms_confirmed(request: HttpRequest, checkout_form: forms.Form) -> bool:
     return False
 
 
-def empty_page_checkout(request, template_name="lfs/checkout/empty_page_checkout.html"):
-    """ """
-    return render(
-        request,
-        template_name,
-        {
-            "shopping_url": reverse("lfs_shop_view"),
-        },
-    )
+def thank_you(request: HttpRequest, template_name: str = "lfs/checkout/thank_you_page.html") -> HttpResponse:
+    """Displays a thank you page to the customer with the whole order.
 
-
-def thank_you(request, template_name="lfs/checkout/thank_you_page.html"):
-    """Displays a thank you page ot the customer"""
+    The order id is taken from the session once, so a reload shows the thanks alone.
+    """
     from lfs.order.utils import order_to_tracking_snapshot
 
     order = Order.objects.filter(pk=request.session.pop("order", None)).first()
     if "voucher" in request.session:
         del request.session["voucher"]
     order_tracking = order_to_tracking_snapshot(order) if order else None
+    subtotal = sum(item.price_gross for item in order.items.all()) if order else None
     return render(
         request,
         template_name,
         {
             "order": order,
             "order_tracking": order_tracking,
+            "subtotal": subtotal,
         },
     )
 

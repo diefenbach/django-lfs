@@ -9,6 +9,7 @@ import pytest
 from django.contrib.auth.models import User
 from django.core.files.base import ContentFile
 from django.urls import reverse
+from django.utils import translation
 
 from lfs.cart.models import CartItem
 from lfs.catalog.models import (
@@ -121,7 +122,18 @@ class TestSwitchingVariants:
         )
 
         assert response["Location"] == shirt.red_shirt.get_absolute_url()
-        assert unquote(response.cookies["message"].value) == "The choosen combination of properties is not deliverable."
+        assert unquote(response.cookies["message"].value) == "The chosen combination of properties is not deliverable."
+
+    def test_the_message_about_an_undeliverable_combination_is_translated(self, client, shirt):
+        with translation.override("de"):
+            response = client.post(
+                reverse("lfs_product_dispatcher"), {"product_id": shirt.product.pk, shirt.field: shirt.green.pk}
+            )
+
+        assert (
+            unquote(response.cookies["message"].value)
+            == "Die gewählte Kombination von Eigenschaften ist nicht lieferbar"
+        )
 
     def test_a_product_without_variants_stays_where_it_is(self, client):
         product = Product.objects.create(name="Plain", slug="plain", active=True)
@@ -149,7 +161,7 @@ class TestSwitchingVariants:
             {"product_id": shirt.red_shirt.pk, shirt.field: shirt.green.pk},
         )
 
-        assert json.loads(response.content)["message"] == "The choosen combination of properties is not deliverable."
+        assert json.loads(response.content)["message"] == "The chosen combination of properties is not deliverable."
         assert response.context["product"] == shirt.red_shirt
 
     def test_by_ajax_an_unknown_product_shows_nothing(self, client, shirt):

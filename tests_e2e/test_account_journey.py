@@ -94,3 +94,56 @@ def test_a_wrong_old_password_does_not_change_the_password(visitor_page: Page, c
 
     expect(main.get_by_text("Your old password was entered incorrectly.", exact=False)).to_be_visible()
     assert User.objects.get(pk=customer.user.pk).check_password("Secret-pass-42")
+
+
+def test_the_page_after_the_login_says_so_and_the_next_page_does_not(visitor_page: Page, customer: Customer) -> None:
+    """The message cookie lives two seconds; the next page within them must not repeat the message."""
+    log_in(visitor_page, "jane@example.com", "Secret-pass-42")
+    expect(visitor_page.get_by_role("alert")).to_have_text("You have been logged in.")
+
+    visitor_page.goto("/my-account/")
+    expect(visitor_page.get_by_role("heading", level=1)).to_be_visible()
+    expect(visitor_page.get_by_role("alert")).to_have_count(0)
+
+
+def test_the_login_message_disappears_after_five_seconds(visitor_page: Page, customer: Customer) -> None:
+    visitor_page.clock.install()
+    log_in(visitor_page, "jane@example.com", "Secret-pass-42")
+    message = visitor_page.get_by_role("alert")
+    expect(message).to_have_text("You have been logged in.")
+
+    visitor_page.clock.run_for(4000)
+    expect(message).to_be_visible()
+    visitor_page.clock.run_for(1500)
+    # Removed, not only hidden: the page must not keep an empty gap where the message stood.
+    expect(message).to_have_count(0)
+
+
+def test_the_login_message_stays_while_the_mouse_is_over_it(visitor_page: Page, customer: Customer) -> None:
+    visitor_page.clock.install()
+    log_in(visitor_page, "jane@example.com", "Secret-pass-42")
+    message = visitor_page.get_by_role("alert")
+    message.hover()
+
+    visitor_page.clock.run_for(10_000)
+    expect(message).to_be_visible()
+
+    visitor_page.mouse.move(0, 0)
+    visitor_page.clock.run_for(5500)
+    expect(message).to_have_count(0)
+
+
+def test_the_login_message_closes_with_its_close_button(visitor_page: Page, customer: Customer) -> None:
+    log_in(visitor_page, "jane@example.com", "Secret-pass-42")
+    visitor_page.get_by_role("alert").get_by_role("button", name="Close").click()
+    expect(visitor_page.get_by_role("alert")).to_have_count(0)
+
+
+def test_the_login_message_stays_while_its_close_button_has_the_focus(visitor_page: Page, customer: Customer) -> None:
+    visitor_page.clock.install()
+    log_in(visitor_page, "jane@example.com", "Secret-pass-42")
+    message = visitor_page.get_by_role("alert")
+    message.get_by_role("button", name="Close").focus()
+
+    visitor_page.clock.run_for(10_000)
+    expect(message).to_be_visible()

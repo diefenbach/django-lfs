@@ -68,8 +68,9 @@ def test_visitor_orders_with_prepayment_and_manager_sees_the_order(
     amount = visitor_page.get_by_label("Amount")
     amount.fill("2")
     amount.press("Tab")
-    # 2 x 12.50 plus 4.90 shipping
-    expect(visitor_page.get_by_text("Total: 29.90 EUR")).to_be_visible()
+    # The cart shows the goods only (2 x 12.50); the checkout adds the shipping costs.
+    expect(visitor_page.get_by_text("Total: 25.00 EUR")).to_be_visible()
+    expect(visitor_page.get_by_text("plus shipping costs")).to_be_visible()
 
     visitor_page.get_by_role("link", name="Checkout").click()
     visitor_page.get_by_role("main").get_by_role("link", name="Checkout").click()
@@ -81,10 +82,14 @@ def test_visitor_orders_with_prepayment_and_manager_sees_the_order(
 
     review = visitor_page.get_by_role("main")
     expect(review.get_by_text("Jane Doe Garden Way 1 10115 Berlin").first).to_be_visible()
+    # 2 x 12.50 plus 4.90 shipping
     expect(review.get_by_text("Total: 29.90 EUR")).to_be_visible()
     review.get_by_role("button", name="Buy now").click()
 
     expect(visitor_page.get_by_role("heading", name="Thank you for your order!")).to_be_visible()
+    thanks = visitor_page.get_by_role("main")
+    expect(thanks.get_by_role("link", name="Rose Bush")).to_be_visible()
+    expect(thanks.get_by_text("2 × 12.50 EUR")).to_be_visible()
     order = Order.objects.get()
     assert order.price == pytest.approx(29.90)
     assert order.customer_email == "jane@example.com"
@@ -230,6 +235,22 @@ def test_visitor_redeems_a_voucher(visitor_page: Page, rose_bush: Product, stand
     assert (order.voucher_number, order.voucher_price, order.price) == ("SPRING5", 5.0, pytest.approx(12.40))
     voucher.refresh_from_db()
     assert voucher.used_amount == 1
+
+
+def test_buying_after_emptying_the_cart_in_another_tab_places_no_order(
+    visitor_page: Page, rose_bush: Product, standard_shipping
+) -> None:
+    go_to_review(visitor_page)
+    other_tab = visitor_page.context.new_page()
+    other_tab.goto("/cart/", wait_until="load")
+    other_tab.get_by_role("link", name="Remove").click()
+    expect(other_tab.get_by_role("link", name="Rose Bush")).to_have_count(0)
+
+    visitor_page.get_by_role("button", name="Buy now").click()
+
+    visitor_page.wait_for_url("**/cart/")
+    expect(visitor_page.get_by_text("Your Cart is empty")).to_be_visible()
+    assert Order.objects.count() == 0
 
 
 def test_an_unknown_voucher_is_refused(visitor_page: Page, rose_bush: Product, standard_shipping, voucher) -> None:

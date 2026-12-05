@@ -931,7 +931,7 @@ msgid "Price has been changed according to your selection."
 msgstr "按照您的选择价格已经做了变更。"
 
 #: catalog/views.py:167 catalog/views.py:622
-msgid "The choosen combination of properties is not deliverable."
+msgid "The chosen combination of properties is not deliverable."
 msgstr "所选的属性组和不能送货。"
 
 #: checkout/forms.py:20 checkout/forms.py:26 customer/forms.py:13

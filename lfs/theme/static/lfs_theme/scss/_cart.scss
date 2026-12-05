@@ -48,6 +48,12 @@
     border-bottom: 1px solid $theme-primary;
   }
 
+  // A line while it is being deleted: dimmed and not clickable.
+  .cart-item-deleting {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
   .total {
     margin-top: 20px;
     font-weight: bold;

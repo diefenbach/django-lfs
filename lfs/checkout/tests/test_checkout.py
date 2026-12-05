@@ -3,6 +3,7 @@ the three steps (addresses, payment and shipping, check and pay), vouchers, the 
 page, and the ajax requests that update the customer while they fill in the forms."""
 
 import json
+import re
 
 import pytest
 from django.contrib.auth.models import User
@@ -13,6 +14,7 @@ from lfs.addresses.models import Address
 from lfs.cart.models import Cart
 from lfs.checkout.settings import CHECKOUT_TYPE_ANON, CHECKOUT_TYPE_AUTH
 from lfs.core.models import Country
+from lfs.criteria.models import CountryCriterion, Criterion
 from lfs.customer.forms import sign_form_start
 from lfs.customer.models import Customer
 from lfs.order.models import Order
@@ -51,6 +53,12 @@ def address_data(prefix: str, country: str = "DE", **fields) -> dict[str, str]:
     return {f"{prefix}-{key}": value for key, value in values.items()}
 
 
+def assert_sent_to_the_empty_cart(response) -> None:
+    """The response (followed) redirected to the cart, which says it is empty."""
+    assert response.redirect_chain[-1] == (reverse("lfs_cart"), 302)
+    assert "Your Cart is empty" in response.content.decode()
+
+
 def json_of(response) -> dict:
     return json.loads(response.content)
 
@@ -58,16 +66,13 @@ def json_of(response) -> dict:
 class TestDispatcher:
     url = reverse("lfs_checkout_dispatcher")
 
-    def test_an_empty_cart_shows_the_empty_checkout_page(self, client, shop):
-        response = client.get(self.url)
+    def test_without_a_cart_sends_the_customer_to_the_empty_cart(self, client, shop):
+        assert_sent_to_the_empty_cart(client.get(self.url, follow=True))
 
-        assert response.status_code == 200
-        assert response.context["shopping_url"] == reverse("lfs_shop_view")
-
-    def test_a_cart_without_items_shows_the_empty_checkout_page(self, client, shop):
+    def test_a_cart_without_items_sends_the_customer_to_the_empty_cart(self, client, shop):
         Cart.objects.create(session=client.session.session_key)
 
-        assert client.get(self.url).context["shopping_url"] == reverse("lfs_shop_view")
+        assert_sent_to_the_empty_cart(client.get(self.url, follow=True))
 
     def test_a_visitor_is_asked_to_log_in_first(self, visitor_client, shop):
         assert visitor_client.get(self.url)["Location"] == reverse("lfs_checkout_login")
@@ -153,8 +158,24 @@ def test_the_old_checkout_url_leads_into_the_checkout_in_steps(customer_client):
 class TestAddresses:
     url = reverse("lfs_checkout_addresses")
 
-    def test_without_a_cart_goes_back_to_the_cart(self, client, shop):
-        assert client.get(self.url)["Location"] == reverse("lfs_cart")
+    @pytest.mark.parametrize("method", ["get", "post"])
+    def test_without_a_cart_sends_the_customer_to_the_empty_cart(self, customer_client, customer, method):
+        Cart.objects.all().delete()
+
+        response = getattr(customer_client, method)(self.url, address_data("invoice", city="Hamburg"), follow=True)
+
+        assert_sent_to_the_empty_cart(response)
+        assert Customer.objects.get(pk=customer.pk).selected_invoice_address.city == "Berlin"
+
+    @pytest.mark.parametrize("method", ["get", "post"])
+    def test_an_empty_cart_sends_the_customer_to_the_empty_cart(self, customer_client, customer, method):
+        item = Cart.objects.get(user=customer.user).get_items().get()
+        customer_client.post(reverse("lfs_delete_cart_item", args=[item.pk]))
+
+        response = getattr(customer_client, method)(self.url, address_data("invoice", city="Hamburg"), follow=True)
+
+        assert_sent_to_the_empty_cart(response)
+        assert Customer.objects.get(pk=customer.pk).selected_invoice_address.city == "Berlin"
 
     def test_a_visitor_must_log_in_when_the_shop_requires_an_account(self, visitor_client, shop):
         set_checkout_type(shop, CHECKOUT_TYPE_AUTH)
@@ -255,6 +276,28 @@ class TestPaymentAndShipping:
         assert "Standard" in response.context["shipping_inline"]
         assert "By invoice" in response.context["payment_inline"]
 
+    def test_preselects_methods_valid_for_a_country_changed_in_the_addresses(self, customer_client, customer, tax):
+        """The cart no longer offers country, shipping and payment, so the addresses are where the country changes."""
+        germany = Country.objects.get(code="de")
+        CountryCriterion.objects.create(
+            content=customer.selected_shipping_method, operator=Criterion.IS_SELECTED
+        ).value.add(germany)
+        CountryCriterion.objects.create(
+            content=customer.selected_payment_method, operator=Criterion.IS_SELECTED
+        ).value.add(germany)
+        international = ShippingMethod.objects.create(name="International", active=True, price=15, tax=tax, priority=2)
+        customer_client.post(
+            reverse("lfs_checkout_addresses"), address_data("invoice", country="AT", code="1010", city="Wien")
+        )
+
+        response = customer_client.get(self.url)
+
+        customer.refresh_from_db()
+        assert customer.selected_shipping_address.country.code == "at"
+        assert customer.selected_shipping_method == international
+        assert customer.selected_payment_method != PaymentMethod.objects.get(pk=BY_INVOICE)
+        assert re.search(rf'checked="checked"\s+value="{international.pk}"', response.context["shipping_inline"])
+
     def test_goes_on_to_check_and_pay(self, customer_client):
         assert customer_client.post(self.url)["Location"] == reverse("lfs_checkout_check_and_pay")
 
@@ -298,6 +341,40 @@ class TestCheckAndPay:
         assert (order.invoice_address.firstname, order.shipping_address.firstname) == ("John", "Jane")
         assert not Cart.objects.filter(user=customer.user).exists()
         assert [m.to for m in mail.outbox] == [["joe@example.com"]]
+
+
+class TestStepsWithoutItems:
+    """Payment and shipping, and check and pay, opened when the cart is gone or empty (e.g. emptied in another tab)
+    send the customer to the empty cart instead of showing the step, and never place an order."""
+
+    steps = ["lfs_checkout_payment_and_shipping", "lfs_checkout_check_and_pay"]
+
+    @pytest.mark.parametrize("step", steps)
+    @pytest.mark.parametrize("method", ["get", "post"])
+    def test_an_empty_cart_sends_the_customer_to_the_empty_cart(self, customer_client, customer, step, method):
+        item = Cart.objects.get(user=customer.user).get_items().get()
+        customer_client.post(reverse("lfs_delete_cart_item", args=[item.pk]))
+
+        response = getattr(customer_client, method)(reverse(step), {"confirm_toc": "on"}, follow=True)
+
+        assert_sent_to_the_empty_cart(response)
+        assert Order.objects.count() == 0
+        assert mail.outbox == []
+
+    @pytest.mark.parametrize("method", ["get", "post"])
+    def test_payment_and_shipping_without_a_cart_sends_the_customer_to_the_empty_cart(self, customer_client, method):
+        Cart.objects.all().delete()
+
+        response = getattr(customer_client, method)(reverse("lfs_checkout_payment_and_shipping"), follow=True)
+
+        assert_sent_to_the_empty_cart(response)
+
+    def test_check_and_pay_without_a_cart_sends_the_customer_to_the_empty_cart(self, customer_client):
+        Cart.objects.all().delete()
+
+        response = customer_client.get(reverse("lfs_checkout_check_and_pay"), follow=True)
+
+        assert_sent_to_the_empty_cart(response)
 
 
 class TestVouchers:

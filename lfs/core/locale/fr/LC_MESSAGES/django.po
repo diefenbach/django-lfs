@@ -1186,7 +1186,7 @@ msgstr "Le prix a été modifié conformément à votre sélection."
 
 #: catalog/views.py:166
 #: catalog/views.py:646
-msgid "The choosen combination of properties is not deliverable."
+msgid "The chosen combination of properties is not deliverable."
 msgstr "La combinaison des propriétés choisies n'est pas disponible."
 
 #: catalog/views.py:479
