@@ -1843,8 +1843,7 @@ msgstr "Eigenschaft wurde hinzugefügt."
 msgid "Invalid data. Correct it and try again."
 msgstr "Ungültige Daten. Bitte korrigieren und noch einmal versuchen."
 
-#: manage/products/views.py:852 manage/products/views.py:881
-#: manage/properties/views.py:161
+#: manage/products/views.py:843 manage/properties/views.py:161
 msgid "Property has been deleted."
 msgstr "Eigenschaft wurde gelöscht."
 
@@ -1859,6 +1858,10 @@ msgstr "Option wurde hinzugefügt."
 #: manage/products/views.py:883
 msgid "Invalid option."
 msgstr "Ungültige Option."
+
+#: manage/products/views.py:875
+msgid "Option has been deleted."
+msgstr "Option wurde gelöscht."
 
 #: manage/products/views.py:1019 manage/products/views.py:1080
 msgid "Accessories have been updated."
@@ -5706,9 +5709,6 @@ msgstr ""
 
 #~ msgid "Original"
 #~ msgstr "Original"
-
-#~ msgid "Option has been deleted."
-#~ msgstr "Option wurde gelöscht."
 
 #~ msgid "Save Category Data"
 #~ msgstr "Kategoriedaten speichern"

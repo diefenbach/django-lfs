@@ -543,12 +543,17 @@ class ProductAttachmentsView(PermissionRequiredMixin, ProductTabMixin, TemplateV
 
 
 class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView):
-    """"""
+    """The variants tab of a product: its variants, the properties they vary by, and its local properties."""
 
     tab_name = "variants"
     permission_required = "core.manage_shop"
 
     def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
+        """Run the posted ``action`` on the product and show the tab again.
+
+        Actions reach only the product's own variants, its local properties and their options; ids of other objects
+        are skipped, or answered with an error message where a single object is addressed.
+        """
         product = self.get_product()
         action = request.POST.get("action")
 
@@ -561,11 +566,7 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
                         to_delete.append(int(key.split("-", 1)[1]))
                     except ValueError:
                         continue
-            for vid in to_delete:
-                try:
-                    v = Product.objects.get(pk=vid)
-                except Product.DoesNotExist:
-                    continue
+            for v in product.variants.filter(pk__in=to_delete):
                 if product.default_variant_id == v.id:
                     product.default_variant = None
                     product.save()
@@ -582,7 +583,7 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
                     except ValueError:
                         continue
                     try:
-                        variant = Product.objects.get(pk=vid)
+                        variant = product.variants.get(pk=vid)
                     except Product.DoesNotExist:
                         continue
 
@@ -630,9 +631,9 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
             dv = request.POST.get("default_variant")
             if dv:
                 try:
-                    product.default_variant_id = int(dv)
+                    product.default_variant = product.variants.get(pk=int(dv))
                     product.save()
-                except (TypeError, ValueError):
+                except (TypeError, ValueError, Product.DoesNotExist):
                     pass
 
             # update property values for variants
@@ -648,7 +649,7 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
                         continue
 
                     try:
-                        variant = Product.objects.get(pk=variant_id)
+                        variant = product.variants.get(pk=variant_id)
                     except Product.DoesNotExist:
                         continue
 
@@ -833,7 +834,7 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
 
         if action == "delete_local_property":
             try:
-                prop = Property.objects.get(pk=int(request.POST.get("property_id")))
+                prop = product.properties.get(pk=int(request.POST.get("property_id")), local=True)
             except (TypeError, ValueError, Property.DoesNotExist):
                 messages.error(self.request, _("Invalid property."))
                 return self.get(request, *args, **kwargs)
@@ -848,13 +849,18 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
             if not prop_id or not names:
                 messages.error(self.request, _("Invalid data. Correct it and try again."))
                 return self.get(request, *args, **kwargs)
+            try:
+                prop = product.properties.get(pk=int(prop_id), local=True)
+            except (ValueError, Property.DoesNotExist):
+                messages.error(self.request, _("Invalid property."))
+                return self.get(request, *args, **kwargs)
             position = 999
             for name in [x.strip() for x in names.split(",") if x.strip()]:
-                po = PropertyOption(name=name, property_id=prop_id, position=position)
+                po = PropertyOption(name=name, property=prop, position=position)
                 po.save()
                 position += 1
             # normalize positions
-            for i, opt in enumerate(PropertyOption.objects.filter(property=prop_id).order_by("position", "pk")):
+            for i, opt in enumerate(PropertyOption.objects.filter(property=prop).order_by("position", "pk")):
                 opt.position = i
                 opt.save()
             product_changed.send(product)
@@ -863,13 +869,15 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
 
         if action == "delete_local_property_option":
             try:
-                option = PropertyOption.objects.get(pk=int(request.POST.get("option_id")))
+                option = PropertyOption.objects.get(
+                    pk=int(request.POST.get("option_id")), property__in=product.properties.filter(local=True)
+                )
             except (TypeError, ValueError, PropertyOption.DoesNotExist):
                 messages.error(self.request, _("Invalid option."))
                 return self.get(request, *args, **kwargs)
             option.delete()
             product_changed.send(product)
-            messages.success(self.request, _("Property has been deleted."))
+            messages.success(self.request, _("Option has been deleted."))
             return self.get(request, *args, **kwargs)
 
         if action == "move_local_property":
