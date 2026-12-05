@@ -51,7 +51,8 @@ class CategoriesPortlet(Portlet):
             self.expand_level,
             self.title,
         )
-        cache_key = hashlib.md5(cache_key.encode("utf-8")).hexdigest()  # the title may hold spaces
+        # the title may hold spaces
+        cache_key = hashlib.md5(cache_key.encode("utf-8"), usedforsecurity=False).hexdigest()
         result = cache.get(cache_key)
         if result is not None:
             return result

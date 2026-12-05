@@ -675,7 +675,7 @@ def product_view(request, slug, template_name="lfs/catalog/product_base.html"):
 
 # Rendered in place of the CSRF token into the cached product inline and replaced per request, so the cache never
 # holds one visitor's token for the next one.
-CSRF_TOKEN_PLACEHOLDER = "__lfs_csrf_token__"
+CSRF_TOKEN_PLACEHOLDER = "__lfs_csrf_token__"  # noqa: S105 - a placeholder, not a password
 
 
 def _insert_csrf_token(request: HttpRequest, html: str) -> SafeString:
@@ -683,7 +683,7 @@ def _insert_csrf_token(request: HttpRequest, html: str) -> SafeString:
 
     ``get_token`` also makes the CSRF middleware set the matching cookie on the response.
     """
-    return mark_safe(html.replace(CSRF_TOKEN_PLACEHOLDER, get_token(request)))
+    return mark_safe(html.replace(CSRF_TOKEN_PLACEHOLDER, get_token(request)))  # noqa: S308 - html is rendered (escaped) already, the token is alphanumeric
 
 
 def product_inline(

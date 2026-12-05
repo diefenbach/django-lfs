@@ -59,7 +59,7 @@ class SelectWithEditLink(forms.Select):
             self.preview_url,
             preview,
             preview,
-            mark_safe("" if value else " hidden"),
+            mark_safe("" if value else " hidden"),  # noqa: S308 - constant
             link,
             edit,
             edit,

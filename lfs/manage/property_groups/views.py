@@ -475,7 +475,6 @@ def _udpate_positions(group_id):
 def sort_property_groups(request):
     """Sort property groups"""
     property_group_list = request.POST.get("serialized", "").split("&")
-    assert isinstance(property_group_list, list)
     if len(property_group_list) > 0:
         pos = 10
         for cat_str in property_group_list:

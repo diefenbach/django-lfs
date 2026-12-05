@@ -488,7 +488,7 @@ def get_forced_pay_link(order, request=None, force_paid=False):
 @register.simple_tag(takes_context=True)
 def render_address(context, address, address_type):
     request = context.get("request")
-    return mark_safe(address.as_html(request, type=address_type))
+    return mark_safe(address.as_html(request, type=address_type))  # noqa: S308 - a rendered (escaped) template
 
 
 @register.filter

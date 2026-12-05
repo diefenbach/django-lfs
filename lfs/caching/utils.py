@@ -20,7 +20,7 @@ def object_cache_key(model: type[models.Model], **lookup: object) -> str:
         "%s=%s" % ("pk" if field == "id" else field, force_str(value)) for field, value in sorted(lookup.items())
     )
     key = "%s-%s-%s" % (force_str(settings.CACHE_MIDDLEWARE_KEY_PREFIX), model.__name__.lower(), fields)
-    return hashlib.md5(key.encode("utf-8")).hexdigest()
+    return hashlib.md5(key.encode("utf-8"), usedforsecurity=False).hexdigest()
 
 
 def delete_object_cache(instance: models.Model, slug: str | None = None) -> None:
@@ -82,7 +82,7 @@ def clear_cache() -> None:
 def delete_cache(cache_key: str) -> None:
     """Deletes ``cache_key`` and its md5 hash, as some entries are kept under the hash of their key."""
     cache.delete(cache_key)
-    cache.delete(hashlib.md5(cache_key.encode("utf-8")).hexdigest())
+    cache.delete(hashlib.md5(cache_key.encode("utf-8"), usedforsecurity=False).hexdigest())
 
 
 def get_cache_group_id(group_code):

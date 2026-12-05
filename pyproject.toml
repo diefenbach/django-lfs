@@ -82,7 +82,13 @@ line-length = 120
 
 [tool.ruff.lint]
 # Ruff's former default rules: errors and likely bugs, no style checks. More groups are added one at a time.
-select = ["E4", "E7", "E9", "F"]
+# S: the security checks of Bandit.
+select = ["E4", "E7", "E9", "F", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests assert, log in with made-up passwords, and the session test pickles on purpose.
+"**/tests/**" = ["S101", "S105", "S106", "S301"]
+"tests_e2e/**" = ["S101", "S105", "S106", "S301"]
 
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "tests.settings"

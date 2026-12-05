@@ -13,7 +13,7 @@ from pathlib import Path
 def run_command(cmd, cwd=None):
     """Run a command and return the result."""
     print(f"Running: {' '.join(cmd)}")
-    result = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    result = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)  # noqa: S603 - fixed command, no user input
     if result.returncode != 0:
         print(f"Error running command: {' '.join(cmd)}")
         print(f"STDOUT: {result.stdout}")
