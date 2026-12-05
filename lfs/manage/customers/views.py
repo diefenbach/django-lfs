@@ -3,6 +3,7 @@ from datetime import timedelta
 
 from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
+from django.contrib.sessions.backends.base import SessionBase
 from django.core.paginator import Paginator
 from django.http import Http404
 from django.shortcuts import get_object_or_404
@@ -14,6 +15,14 @@ from django.views.generic import FormView, RedirectView, TemplateView
 from lfs.customer.models import Customer
 from lfs.manage.customers.forms import CustomerFilterForm
 from lfs.manage.customers.services import CustomerFilterService, CustomerDataService
+
+
+def get_customer_ordering(session: SessionBase) -> tuple[str, str]:
+    """Return the column and direction ("" ascending, "-" descending) the customers are ordered by.
+
+    Without a choice of the manager the newest customers come first.
+    """
+    return session.get("customer-ordering", "id"), session.get("customer-ordering-order", "-")
 
 
 class CustomerListView(PermissionRequiredMixin, TemplateView):
@@ -40,8 +49,7 @@ class CustomerListView(PermissionRequiredMixin, TemplateView):
         filtered_customers = filter_service.filter_customers(queryset, customer_filters)
 
         # Apply ordering
-        ordering = self.request.session.get("customer-ordering", "id")
-        ordering_order = self.request.session.get("customer-ordering-order", "")
+        ordering, ordering_order = get_customer_ordering(self.request.session)
         ordering_str = filter_service.get_ordering(ordering, ordering_order)
         filtered_customers = filtered_customers.distinct().order_by(ordering_str)
 
@@ -63,10 +71,6 @@ class CustomerListView(PermissionRequiredMixin, TemplateView):
         filter_form_initial = self._get_filter_form_initial(customer_filters, filter_service)
         filter_form = CustomerFilterForm(initial=filter_form_initial)
 
-        ordering = self.request.session.get("customer-ordering", "id")
-        if ordering is None:
-            ordering = "id"
-
         ctx.update(
             {
                 "customers_page": customers_page,
@@ -74,6 +78,7 @@ class CustomerListView(PermissionRequiredMixin, TemplateView):
                 "customer_filters": customer_filters,
                 "filter_form": filter_form,
                 "ordering": ordering,
+                "ordering_order": ordering_order,
             }
         )
         return ctx
@@ -143,8 +148,7 @@ class CustomerDataView(PermissionRequiredMixin, TemplateView):
         filtered_customers = filter_service.filter_customers(queryset, customer_filters)
 
         # Apply ordering
-        ordering = self.request.session.get("customer-ordering", "id")
-        ordering_order = self.request.session.get("customer-ordering-order", "")
+        ordering, ordering_order = get_customer_ordering(self.request.session)
         ordering_str = filter_service.get_ordering(ordering, ordering_order)
         filtered_customers = filtered_customers.distinct().order_by(ordering_str)
 
@@ -165,10 +169,6 @@ class CustomerDataView(PermissionRequiredMixin, TemplateView):
         # Prepare filter form
         filter_form_initial = self._get_filter_form_initial(customer_filters, filter_service)
         filter_form = CustomerFilterForm(initial=filter_form_initial)
-
-        ordering = self.request.session.get("customer-ordering", "id")
-        if ordering is None:
-            ordering = "id"
 
         ctx.update(
             {
@@ -283,7 +283,7 @@ class SetCustomerOrderingView(PermissionRequiredMixin, RedirectView):
         # The ordering is kept in the session; an unknown field would break every customer page of this session.
         if ordering in CUSTOMER_ORDERINGS:
             # The same column again reverses the direction, another column starts ascending.
-            if ordering == session.get("customer-ordering") and session.get("customer-ordering-order", "") == "":
+            if (ordering, "") == get_customer_ordering(session):
                 session["customer-ordering-order"] = "-"
             else:
                 session["customer-ordering-order"] = ""
