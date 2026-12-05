@@ -1,9 +1,9 @@
-"""URLs of the theme; a shop includes them under ``theme/``."""
+"""URLs of the theme, included by lfs.core.urls."""
 
 from django.urls import path
 
 from lfs.theme import views
 
 urlpatterns = [
-    path("mobile-menu/", views.mobile_menu, name="lfs_theme_mobile_menu"),
+    path("theme/mobile-menu/", views.mobile_menu, name="lfs_theme_mobile_menu"),
 ]
