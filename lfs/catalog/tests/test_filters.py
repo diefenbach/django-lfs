@@ -6,6 +6,7 @@ from types import SimpleNamespace
 
 import pytest
 from django.core.cache import cache
+from django.test import Client
 from django.urls import reverse
 
 from lfs.catalog.models import (
@@ -356,14 +357,42 @@ class TestFilterViews:
         assert response["Location"] == reverse("lfs_category", args=["shirts"])
 
     def test_the_sorting_is_kept_and_an_empty_one_removes_it(self, client, shirts):
-        response = client.post(reverse("lfs_catalog_set_sorting"), {"sorting": "-price"}, HTTP_REFERER="/shirts/")
+        response = client.post(
+            reverse("lfs_catalog_set_sorting"), {"sorting": "-effective_price"}, HTTP_REFERER="/shirts/"
+        )
 
-        assert client.session["sorting"] == "-price"
+        assert client.session["sorting"] == "-effective_price"
         assert response["Location"] == "/shirts/"
 
         client.post(reverse("lfs_catalog_set_sorting"), {"sorting": ""})
 
         assert "sorting" not in client.session
+
+    def test_an_unknown_sorting_is_not_kept_so_the_search_still_works(self, client, shirts):
+        """Any field name used to reach ``order_by`` of the search and manufacturer pages, which then failed."""
+        client.post(reverse("lfs_catalog_set_sorting"), {"sorting": "-name"})
+        client.post(reverse("lfs_catalog_set_sorting"), {"sorting": "no_such_field"})
+
+        assert client.session["sorting"] == "-name"
+        assert client.get(reverse("lfs_search"), {"q": "shirt"}).status_code == 200
+
+    def test_the_sorting_cannot_be_set_from_another_site(self, shirts):
+        client = Client(enforce_csrf_checks=True)
+
+        response = client.post(reverse("lfs_catalog_set_sorting"), {"sorting": "-name"})
+
+        assert response.status_code == 403
+        assert "sorting" not in client.session
+
+    @pytest.mark.parametrize(
+        "referer, location", [("/shirts/?page=2", "/shirts/?page=2"), ("https://evil.example/", "/"), (None, "/")]
+    )
+    def test_it_goes_back_only_to_a_page_of_the_shop(self, client, shirts, referer, location):
+        headers = {"HTTP_REFERER": referer} if referer else {}
+
+        response = client.post(reverse("lfs_catalog_set_sorting"), {"sorting": "name"}, **headers)
+
+        assert response["Location"] == location
 
 
 class TestStoredPropertyValues:

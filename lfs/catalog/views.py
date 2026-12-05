@@ -5,7 +5,7 @@ from django.conf import settings
 from django.core.cache import cache
 from django.core.paginator import Paginator, EmptyPage, InvalidPage
 from django.urls import reverse
-from django.utils.http import content_disposition_header
+from django.utils.http import content_disposition_header, url_has_allowed_host_and_scheme
 from django.http import Http404
 from django.http import HttpRequest
 from django.http import HttpResponse
@@ -15,7 +15,6 @@ from django.template.loader import render_to_string
 from django.utils.safestring import SafeString, mark_safe
 from django.utils.translation import gettext_lazy as _, ngettext_lazy as __
 from django.middleware.csrf import get_token
-from django.views.decorators.csrf import csrf_exempt
 
 import lfs.catalog.utils
 import lfs.core.utils
@@ -32,6 +31,7 @@ from lfs.catalog.models import PropertyOption
 from lfs.catalog.settings import CONTENT_PRODUCTS
 from lfs.catalog.settings import PROPERTY_VALUE_TYPE_DEFAULT
 from lfs.catalog.settings import SELECT
+from lfs.catalog.settings import SORTING_MAP
 from lfs.core.utils import LazyEncoder, atof, lfs_pagination
 from lfs.core.templatetags import lfs_tags
 from lfs.manufacturer.models import Manufacturer
@@ -384,17 +384,22 @@ def reset_all_filter(request, category_slug):
     return HttpResponseRedirect(url)
 
 
-@csrf_exempt
-def set_sorting(request):
-    """Saves the given sortings (by request body) to session."""
+def set_sorting(request: HttpRequest) -> HttpResponseRedirect:
+    """Store the posted sorting in the session and go back to the page the customer came from.
+
+    Only the sortings of ``SORTING_MAP`` are kept, since the pages pass it to ``order_by``; an empty one removes it.
+    Goes back to the referring page only when it belongs to the shop, else to the start page.
+    """
     sorting = request.POST.get("sorting", "")
-    if sorting == "" and "sorting" in request.session:
-        del request.session["sorting"]
-    else:
+    if sorting == "":
+        request.session.pop("sorting", None)
+    elif sorting in {item["default"] for item in SORTING_MAP}:
         request.session["sorting"] = sorting
 
-    # lfs_sorting_changed.send(category_id)
-    return HttpResponseRedirect(request.META.get("HTTP_REFERER", "/"))
+    referer = request.META.get("HTTP_REFERER", "")
+    if not url_has_allowed_host_and_scheme(referer, {request.get_host()}, require_https=request.is_secure()):
+        referer = "/"
+    return HttpResponseRedirect(referer)
 
 
 def category_view(request, slug, template_name="lfs/catalog/category_base.html"):
