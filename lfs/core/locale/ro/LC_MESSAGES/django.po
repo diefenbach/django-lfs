@@ -823,7 +823,7 @@ msgid "Price has been changed according to your selection."
 msgstr "Produsul a fost modificat potrivit selecției."
 
 #: catalog/views.py:145 catalog/views.py:599
-msgid "The choosen combination of properties is not deliverable."
+msgid "The chosen combination of properties is not deliverable."
 msgstr "Combinația de proprietăți aleasă nu este livrabilă"
 
 #: checkout/forms.py:19 checkout/forms.py:24 customer/forms.py:13

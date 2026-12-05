@@ -782,7 +782,7 @@ msgid "The product has been changed according to your selection."
 msgstr "Товар был изменен в соответствии с вашим выбором."
 
 #: catalog/views.py:56 catalog/views.py:430
-msgid "The choosen combination of properties is not deliverable."
+msgid "The chosen combination of properties is not deliverable."
 msgstr "Сочетание выбранных свойств не поставляется."
 
 #: catalog/migrations/0001_initial.py:48

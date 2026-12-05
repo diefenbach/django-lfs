@@ -823,7 +823,7 @@ msgid "Price has been changed according to your selection."
 msgstr "De prijs is aangepast volgens jouw selectie"
 
 #: catalog/views.py:145 catalog/views.py:599
-msgid "The choosen combination of properties is not deliverable."
+msgid "The chosen combination of properties is not deliverable."
 msgstr "De gekozen combinatie van eigenschappen is niet leverbaar"
 
 #: checkout/forms.py:19 checkout/forms.py:24 customer/forms.py:13

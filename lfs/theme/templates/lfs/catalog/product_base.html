@@ -34,11 +34,6 @@
 {% block content %}
     {# .pid (product inline default) scopes the rules of _product-page.scss. #}
     <div class="pid">
-        {# Why the server sent the customer back, e.g. a wrong number when adding to the cart without JavaScript. #}
-        {% cookie_message as message %}
-        {% if message %}
-            <div class="cookie-message alert alert-danger" role="alert">{{ message }}</div>
-        {% endif %}
         <div id="product-inline">
             {{ product_inline|safe }}
         </div>

@@ -68,24 +68,7 @@
 
     <h2 class="order-items-title">{% trans 'Order Items' %}</h2>
     <div class="account-box order-items">
-        {% for item in current_order.items.all %}
-            <div class="order-item">
-                <span class="order-item-image">
-                    {% if item.product.get_image.image %}
-                        <img src="{{ item.product.get_image.image.url_60x60 }}" alt="{{ item.product_name }}">
-                    {% else %}
-                        <i class="bi bi-image" aria-hidden="true"></i>
-                    {% endif %}
-                </span>
-                <span class="order-item-name">
-                    {% if item.product %}<a href="{{ item.product.get_absolute_url }}">{{ item.product_name }}</a>{% else %}{{ item.product_name }}{% endif %}
-                    {% if item.product_sku %}<small>{% trans 'SKU' %}: {{ item.product_sku }}</small>{% endif %}
-                    {% include "lfs/catalog/products/_product_properties.html" with product=item.product configurable_properties=item.get_properties %}
-                </span>
-                <span class="order-item-amount">{{ item.product_amount|quantity }} × {{ item.product_price_gross|currency:request }}</span>
-                <span class="order-item-total">{{ item.price_gross|currency:request }}</span>
-            </div>
-        {% endfor %}
+        {% include "lfs/order/_order_items.html" with order=current_order %}
         <dl class="order-totals">
             {% if current_order.shipping_method %}
                 <dt>{% trans 'Shipping' %} ({{ current_order.shipping_method }})</dt>
