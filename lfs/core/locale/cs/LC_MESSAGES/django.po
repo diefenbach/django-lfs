@@ -1162,7 +1162,7 @@ msgstr "Cena byla změněna podle vašeho výběru"
 
 #: catalog/views.py:166
 #: catalog/views.py:653
-msgid "The choosen combination of properties is not deliverable."
+msgid "The chosen combination of properties is not deliverable."
 msgstr "Vybraná kombinace vlastností není dostupná"
 
 #: catalog/views.py:480

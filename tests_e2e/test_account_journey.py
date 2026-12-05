@@ -94,3 +94,13 @@ def test_a_wrong_old_password_does_not_change_the_password(visitor_page: Page, c
 
     expect(main.get_by_text("Your old password was entered incorrectly.", exact=False)).to_be_visible()
     assert User.objects.get(pk=customer.user.pk).check_password("Secret-pass-42")
+
+
+def test_the_page_after_the_login_says_so_and_the_next_page_does_not(visitor_page: Page, customer: Customer) -> None:
+    """The message cookie lives two seconds; the next page within them must not repeat the message."""
+    log_in(visitor_page, "jane@example.com", "Secret-pass-42")
+    expect(visitor_page.get_by_role("alert")).to_have_text("You have been logged in.")
+
+    visitor_page.goto("/my-account/")
+    expect(visitor_page.get_by_role("heading", level=1)).to_be_visible()
+    expect(visitor_page.get_by_role("alert")).to_have_count(0)

@@ -293,6 +293,11 @@ document.addEventListener('DOMContentLoaded', () => {
     initNavigation();
     initMobileMenu();
 
+    // The page shows the cookie message (see base.html); delete the cookie so that the next page does not.
+    if (document.querySelector('.cookie-message')) {
+        document.cookie = 'message=; Max-Age=0; path=/';
+    }
+
     // External links in the footer open in a new tab.
     document.querySelectorAll('#footer a[href^="https://"]').forEach((link) => {
         link.target = '_blank';

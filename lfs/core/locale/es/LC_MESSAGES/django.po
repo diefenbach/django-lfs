@@ -790,7 +790,7 @@ msgid "Price has been changed according to your selection."
 msgstr "El producto se ha cambiado según tu selección"
 
 #: catalog/views.py:141 catalog/views.py:584
-msgid "The choosen combination of properties is not deliverable."
+msgid "The chosen combination of properties is not deliverable."
 msgstr "La combinación elegida de propiedades no es entregable"
 
 #: checkout/forms.py:17 checkout/forms.py:27 customer/models.py:68

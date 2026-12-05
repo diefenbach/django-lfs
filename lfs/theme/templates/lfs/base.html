@@ -115,6 +115,11 @@
     {% endif %}
 
     <div class="container">
+        {# A message LFS put into a cookie before redirecting here, e.g. "You have been logged in.". #}
+        {% cookie_message as message %}
+        {% if message %}
+            <div class="cookie-message alert alert-info" role="alert">{{ message }}</div>
+        {% endif %}
         {% comment %}Above the columns: below xl the portlet slots stand above the content column.{% endcomment %}
         {% block page_header %}{% endblock %}
         {% block wrapper %}
