@@ -87,7 +87,7 @@ class TestList:
 
         response = manager.post(
             reverse("lfs_manage_set_order_filter"),
-            {"name": "ann", "state": PAID, "payment_method": invoice.id, "start": "09.11.2026", "end": "2026-11-11"},
+            {"name": "ann", "state": PAID, "payment_method": invoice.id, "start": "2026-11-09", "end": "2026-11-11"},
         )
 
         assert manager.session["order-filters"] == {
@@ -100,6 +100,17 @@ class TestList:
         assert response["Location"] == LIST
         assert messages_of(response) == ["Order filters have been updated."]
         assert listed(manager) == ["Anna"]
+
+    @pytest.mark.parametrize("language, shown", [("en", "2026-11-09"), ("de", "09.11.2026")])
+    def test_reads_and_shows_the_dates_in_the_format_of_the_language(self, manager, settings, language, shown):
+        """The date picker writes the format of the language (base.html); the filter must read and show the same."""
+        settings.LANGUAGE_CODE = language
+        order("Anna", created=at(10))
+
+        manager.post(reverse("lfs_manage_set_order_filter"), {"start": shown})
+
+        assert manager.session["order-filters"]["start"] == "2026-11-09"
+        assert f'name="start" value="{shown}"' in manager.get(LIST).content.decode()
 
     def test_the_name_filter_also_finds_the_last_name(self, manager):
         order("Bob", lastname="Annex")

@@ -32,9 +32,7 @@ class OrderFilterForm(forms.Form):
     start = forms.DateField(
         label=_("Start Date"),
         required=False,
-        input_formats=["%d.%m.%Y", "%Y-%m-%d"],
         widget=forms.DateInput(
-            format="%d.%m.%Y",
             attrs={"class": "form-control form-control-sm dateinput", "placeholder": _("Select start date")},
         ),
     )
@@ -42,9 +40,7 @@ class OrderFilterForm(forms.Form):
     end = forms.DateField(
         label=_("End Date"),
         required=False,
-        input_formats=["%d.%m.%Y", "%Y-%m-%d"],
         widget=forms.DateInput(
-            format="%d.%m.%Y",
             attrs={"class": "form-control form-control-sm dateinput", "placeholder": _("Select end date")},
         ),
     )
