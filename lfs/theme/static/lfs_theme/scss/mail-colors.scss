@@ -1,0 +1,15 @@
+// The theme's colours for the shop's HTML mails. `npm run build:css` compiles this file into
+// templates/lfs/mail/mail_colors.css; the template tag `mail_colors` (lfs_theme_tags.py) reads the values from there
+// and the mail templates write them into inline styles. So changing _colors.scss and running the build updates the
+// mails too. Mail clients do not understand color-mix(), so only plain colour values belong here.
+@use "colors" as *;
+
+/*! Generated from static/lfs_theme/scss/_colors.scss by `npm run build:css`; do not edit. */
+:root {
+  --primary: #{$theme-primary};
+  --dark: #{$theme-dark};
+  --muted: #{$theme-muted};
+  --sand: #{$theme-sand};
+  --surface: #{$theme-surface};
+  --border: #{$theme-border};
+}
