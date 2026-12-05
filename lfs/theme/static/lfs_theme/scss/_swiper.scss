@@ -9,7 +9,11 @@
   margin: 1rem auto 0;
   padding-bottom: 2rem; // room for the bullets below the card
 
-  --swiper-navigation-size: 16px;
+  // The arrows are round 40px buttons, 12px inside the card's edges and centred on the card, not on the card plus
+  // the bullets. Swiper positions them with these properties; its rules win over ours of the same specificity.
+  --swiper-navigation-size: 40px;
+  --swiper-navigation-sides-offset: 12px;
+  --swiper-navigation-top-offset: calc(50% - 1rem);
   --swiper-navigation-color: #{$theme-dark};
   --swiper-pagination-color: #{$theme-primary};
   --swiper-pagination-bullet-inactive-color: #{$theme-border};
@@ -98,20 +102,14 @@
 
   .swiper-button-next,
   .swiper-button-prev {
-    width: 40px;
-    height: 40px;
-    margin-top: -36px; // centred on the card, not on the card plus the bullets
     border-radius: 50%;
     background-color: white;
     box-shadow: 0 2px 8px rgba($theme-dark, 0.2);
-  }
 
-  .swiper-button-prev {
-    left: 12px;
-  }
-
-  .swiper-button-next {
-    right: 12px;
+    // Swiper's arrow icon fills its button.
+    svg {
+      height: 16px;
+    }
   }
 
   .swiper-pagination {
