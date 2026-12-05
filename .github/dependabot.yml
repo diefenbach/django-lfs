@@ -1,0 +1,7 @@
+version: 2
+updates:
+  # Updates uv.lock, so a new release of a dependency arrives as its own pull request with its own CI run.
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: weekly
