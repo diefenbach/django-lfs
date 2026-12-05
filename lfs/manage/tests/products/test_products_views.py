@@ -34,6 +34,7 @@ from lfs.catalog.settings import (
     PROPERTY_SELECT_FIELD,
     PROPERTY_VALUE_TYPE_DEFAULT,
     PROPERTY_VALUE_TYPE_FILTER,
+    PROPERTY_VALUE_TYPE_VARIANT,
     STANDARD_PRODUCT,
     VARIANT,
 )
@@ -515,6 +516,24 @@ class TestAccessoriesTab:
         assert variant.id not in top_level
         assert variants[parent.id] == [variant.id]
 
+    @pytest.mark.parametrize("tab", ["accessories", "related"])
+    def test_a_page_number_that_is_no_number_shows_the_first_page(self, manager, product, tab):
+        offered = [Product.objects.create(name=f"Offer {i}", slug=f"offer-{i}") for i in range(3)]
+
+        response = manager.get(url(tab, product) + "?amount=2&page=abc")
+
+        assert response.context["available_page"].number == 1
+        assert [p.id for p in response.context["available_page"].object_list] == [o.id for o in offered[:2]]
+
+    @pytest.mark.parametrize("tab", ["accessories", "related"])
+    def test_a_page_number_past_the_end_shows_the_last_page(self, manager, product, tab):
+        offered = [Product.objects.create(name=f"Offer {i}", slug=f"offer-{i}") for i in range(3)]
+
+        response = manager.get(url(tab, product) + "?amount=2&page=99")
+
+        assert response.context["available_page"].number == 2
+        assert [p.id for p in response.context["available_page"].object_list] == [offered[2].id]
+
 
 class TestRelatedProductsTab:
     def test_toggling_active_related_products(self, manager, product):
@@ -697,6 +716,97 @@ class TestVariantsTab:
 
         assert url("data", variant) in content
         assert url("data", variant) + "?view=1" in content
+
+    def test_deleting_skips_keys_without_a_variant_id(self, manager, product):
+        variant = Product.objects.create(name="Variant", slug="variant", parent=product, sub_type=VARIANT)
+
+        response = manager.post(
+            url("variants", product), {"action": "delete", "delete-abc": "1", f"delete-{variant.id}": "1"}
+        )
+
+        assert not Product.objects.filter(id=variant.id).exists()
+        assert messages_of(response) == ["Variants have been deleted."]
+
+    def test_updating_skips_keys_without_a_variant_id(self, manager, product):
+        variant = Product.objects.create(name="Variant", slug="variant", parent=product, sub_type=VARIANT)
+
+        response = manager.post(
+            url("variants", product),
+            {"action": "update", "variant-abc": "1", f"variant-{variant.id}": "1", f"name-{variant.id}": "New"},
+        )
+
+        variant.refresh_from_db()
+        assert variant.name == "New"
+        assert messages_of(response) == ["Variants have been saved."]
+
+    @pytest.mark.parametrize("key", ["property-abc", "property-{variant}|{group}|abc", "property-{variant}|abc|{prop}"])
+    def test_updating_skips_broken_property_keys(self, manager, product, key):
+        group = PropertyGroup.objects.create(name="Group")
+        colour = Property.objects.create(name="Colour", title="Colour", type=PROPERTY_SELECT_FIELD, variants=True)
+        group.properties.add(colour)
+        red = PropertyOption.objects.create(name="Red", property=colour)
+        product.property_groups.add(group)
+        variant = Product.objects.create(name="Variant", slug="variant", parent=product, sub_type=VARIANT)
+
+        response = manager.post(
+            url("variants", product),
+            {"action": "update", key.format(variant=variant.id, group=group.id, prop=colour.id): str(red.id)},
+        )
+
+        assert response.status_code == 200
+        assert not ProductPropertyValue.objects.filter(product=variant).exists()
+        assert messages_of(response) == ["Variants have been saved."]
+
+    def test_deleting_a_local_property(self, manager, product):
+        size = Property.objects.create(name="Size", title="Size", type=PROPERTY_SELECT_FIELD, local=True)
+
+        response = manager.post(url("variants", product), {"action": "delete_local_property", "property_id": size.id})
+
+        assert not Property.objects.filter(id=size.id).exists()
+        assert messages_of(response) == ["Property has been deleted."]
+
+    def test_deleting_a_local_property_option(self, manager, product):
+        size = Property.objects.create(name="Size", title="Size", type=PROPERTY_SELECT_FIELD, local=True)
+        medium = PropertyOption.objects.create(name="M", property=size)
+
+        response = manager.post(
+            url("variants", product), {"action": "delete_local_property_option", "option_id": medium.id}
+        )
+
+        assert not PropertyOption.objects.filter(id=medium.id).exists()
+        assert messages_of(response) == ["Property has been deleted."]
+
+    @pytest.mark.parametrize("property_id", ["", "abc", "999999"])
+    def test_deleting_an_invalid_local_property_shows_a_message(self, manager, product, property_id):
+        response = manager.post(
+            url("variants", product), {"action": "delete_local_property", "property_id": property_id}
+        )
+
+        assert messages_of(response) == ["Invalid property."]
+
+    @pytest.mark.parametrize("option_id", ["", "abc", "999999"])
+    def test_deleting_an_invalid_local_property_option_shows_a_message(self, manager, product, option_id):
+        response = manager.post(
+            url("variants", product), {"action": "delete_local_property_option", "option_id": option_id}
+        )
+
+        assert messages_of(response) == ["Invalid option."]
+
+    def test_variant_whose_option_is_gone_shows_no_option_selected(self, manager, product):
+        group = PropertyGroup.objects.create(name="Group")
+        colour = Property.objects.create(name="Colour", title="Colour", type=PROPERTY_SELECT_FIELD, variants=True)
+        group.properties.add(colour)
+        PropertyOption.objects.create(name="Red", property=colour)
+        product.property_groups.add(group)
+        variant = Product.objects.create(name="Variant", slug="variant", parent=product, sub_type=VARIANT)
+        ProductPropertyValue.objects.create(
+            product=variant, property=colour, property_group=group, value="999999", type=PROPERTY_VALUE_TYPE_VARIANT
+        )
+
+        response = manager.get(url("variants", product))
+
+        [row] = response.context["variants"]
+        assert [o["selected"] for o in row["properties"][0]["options"]] == [False]
 
 
 class TestPropertiesTab:

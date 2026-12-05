@@ -73,11 +73,8 @@ class ProductListView(PermissionRequiredMixin, TemplateView):
         product_filters = self.request.session.get("product-filters", {})
 
         # Filter products
-        try:
-            queryset = Product.objects.exclude(sub_type=PRODUCT_VARIANT).order_by("-creation_date")
-            filtered_products = filter_service.filter_products(queryset, product_filters)
-        except Exception:
-            filtered_products = Product.objects.none()
+        queryset = Product.objects.exclude(sub_type=PRODUCT_VARIANT).order_by("-creation_date")
+        filtered_products = filter_service.filter_products(queryset, product_filters)
 
         # Paginate products
         paginator = Paginator(filtered_products, 22)
@@ -98,18 +95,15 @@ class ProductListView(PermissionRequiredMixin, TemplateView):
             products_with_data.append(product_data)
 
         # Prepare filter form
-        try:
-            filter_form = ProductFilterForm(
-                initial={
-                    "name": product_filters.get("name", ""),
-                    "sku": product_filters.get("sku", ""),
-                    "sub_type": product_filters.get("sub_type", ""),
-                    "price_calculator": product_filters.get("price_calculator", ""),
-                    "status": product_filters.get("status", ""),
-                }
-            )
-        except Exception:
-            filter_form = ProductFilterForm()
+        filter_form = ProductFilterForm(
+            initial={
+                "name": product_filters.get("name", ""),
+                "sku": product_filters.get("sku", ""),
+                "sub_type": product_filters.get("sub_type", ""),
+                "price_calculator": product_filters.get("price_calculator", ""),
+                "status": product_filters.get("status", ""),
+            }
+        )
 
         ctx.update(
             {
@@ -213,18 +207,15 @@ class ProductTabMixin:
         return product_filters
 
     def _get_filter_form(self, product_filters: Dict[str, Any]) -> ProductFilterForm:
-        try:
-            return ProductFilterForm(
-                initial={
-                    "name": product_filters.get("name", ""),
-                    "sku": product_filters.get("sku", ""),
-                    "sub_type": product_filters.get("sub_type", ""),
-                    "price_calculator": product_filters.get("price_calculator", ""),
-                    "status": product_filters.get("status", ""),
-                }
-            )
-        except Exception:
-            return ProductFilterForm()
+        return ProductFilterForm(
+            initial={
+                "name": product_filters.get("name", ""),
+                "sku": product_filters.get("sku", ""),
+                "sub_type": product_filters.get("sub_type", ""),
+                "price_calculator": product_filters.get("price_calculator", ""),
+                "status": product_filters.get("status", ""),
+            }
+        )
 
     def _get_products_queryset(self):
         q = self.request.GET.get("q", "").strip()
@@ -568,8 +559,8 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
                 if key.startswith("delete-"):
                     try:
                         to_delete.append(int(key.split("-", 1)[1]))
-                    except Exception:  # noqa: S110 - swallows errors; to be narrowed or logged
-                        pass
+                    except ValueError:
+                        continue
             for vid in to_delete:
                 try:
                     v = Product.objects.get(pk=vid)
@@ -588,7 +579,7 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
                 if key.startswith("variant-"):
                     try:
                         vid = int(key.split("-", 1)[1])
-                    except Exception:  # noqa: S112 - swallows errors; to be narrowed or logged
+                    except ValueError:
                         continue
                     try:
                         variant = Product.objects.get(pk=vid)
@@ -651,10 +642,10 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
                         temp = key.split("-", 1)[1]
                         variant_id, property_group_id, property_id = temp.split("|")
                         variant_id = int(variant_id)
+                        property_group_id = int(property_group_id) or None  # 0 means a local property
                         property_id = int(property_id)
-                    except Exception:  # noqa: S112 - swallows errors; to be narrowed or logged
+                    except ValueError:
                         continue
-                    property_group_id = None if property_group_id == "0" else property_group_id
 
                     try:
                         variant = Product.objects.get(pk=variant_id)
@@ -792,10 +783,7 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
                     variant.parent = product
                     variant.variant_position = (variants_count + i + 1) * 10
                     variant.sub_type = PRODUCT_VARIANT
-                    try:
-                        variant.save()
-                    except Exception:  # noqa: S112 - swallows errors; to be narrowed or logged
-                        continue
+                    variant.save()
                     added_count += 1
                     for pg in product.property_groups.all():
                         variant.property_groups.add(pg)
@@ -845,13 +833,13 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
 
         if action == "delete_local_property":
             try:
-                prop_id = int(request.POST.get("property_id"))
-                prop = Property.objects.get(pk=prop_id)
-                prop.delete()
-                product_changed.send(product)
-                messages.success(self.request, _("Property has been deleted."))
-            except Exception:
+                prop = Property.objects.get(pk=int(request.POST.get("property_id")))
+            except (TypeError, ValueError, Property.DoesNotExist):
                 messages.error(self.request, _("Invalid property."))
+                return self.get(request, *args, **kwargs)
+            prop.delete()
+            product_changed.send(product)
+            messages.success(self.request, _("Property has been deleted."))
             return self.get(request, *args, **kwargs)
 
         if action == "add_local_property_option":
@@ -875,12 +863,13 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
 
         if action == "delete_local_property_option":
             try:
-                option_id = int(request.POST.get("option_id"))
-                PropertyOption.objects.get(pk=option_id).delete()
-                product_changed.send(product)
-                messages.success(self.request, _("Property has been deleted."))
-            except Exception:
+                option = PropertyOption.objects.get(pk=int(request.POST.get("option_id")))
+            except (TypeError, ValueError, PropertyOption.DoesNotExist):
                 messages.error(self.request, _("Invalid option."))
+                return self.get(request, *args, **kwargs)
+            option.delete()
+            product_changed.send(product)
+            messages.success(self.request, _("Property has been deleted."))
             return self.get(request, *args, **kwargs)
 
         if action == "move_local_property":
@@ -946,7 +935,7 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
                 try:
                     sop = selected_options[variant.pk][property_group_id][prop.pk]
                     options[str(sop)]["selected"] = True
-                except Exception:  # noqa: S110 - swallows errors; to be narrowed or logged
+                except KeyError:  # no option chosen, or the chosen one is gone
                     pass
 
                 properties.append(
@@ -1138,10 +1127,7 @@ class ProductAccessoriesView(PermissionRequiredMixin, ProductTabMixin, TemplateV
             .order_by("name")
         )
         paginator = Paginator(available_qs, amount)
-        try:
-            available_page = paginator.page(page_num)
-        except Exception:
-            available_page = paginator.page(1)
+        available_page = paginator.get_page(page_num)
 
         ctx.update(
             {
@@ -1257,10 +1243,7 @@ class ProductRelatedProductsView(PermissionRequiredMixin, ProductTabMixin, Templ
             .order_by("name")
         )
         paginator = Paginator(available_qs, amount)
-        try:
-            available_page = paginator.page(page_num)
-        except Exception:
-            available_page = paginator.page(1)
+        available_page = paginator.get_page(page_num)
 
         ctx.update(
             {
