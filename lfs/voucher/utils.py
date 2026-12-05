@@ -1,5 +1,5 @@
 # python imports
-import random
+import secrets
 
 # lfs imports
 from .models import VoucherOptions
@@ -23,7 +23,7 @@ def create_voucher_number():
 
     number = ""
     for i in range(0, length):
-        number += random.choice(letters)
+        number += secrets.choice(letters)
 
     return prefix + number + suffix
 
