@@ -192,3 +192,65 @@ def test_welcome_and_review_mails_use_the_shop_layout(shop):
     for html in (welcome, review_mail):
         assert theme_accent() in html
         assert shop.name in html
+
+
+# Plain-text parts are text, not HTML: a "&" or "'" a customer or the shop typed must arrive as typed there, while the
+# HTML part still escapes it.
+
+NAME = "Tom & Jerry's"
+ESCAPED = "Tom &amp; Jerry&#x27;s"
+
+
+def assert_text_unescaped_and_html_escaped(message) -> None:
+    """The text part (and the subject) show NAME as typed; the HTML part shows it escaped, never as markup."""
+    assert NAME in message.body
+    assert "&amp;" not in message.body and "&#x27;" not in message.body
+    assert "&amp;" not in message.subject and "&#x27;" not in message.subject
+    html = html_of(message)
+    assert ESCAPED in html
+    assert NAME not in html
+
+
+@pytest.mark.parametrize("signal", [order_submitted, order_sent, order_paid])
+def test_order_mails_show_names_unescaped_in_the_text_part(order, shop, signal):
+    """Covers the greeting, the order details with the address and the item, and the footer with the shop name."""
+    shop.name = NAME
+    shop.save()
+    order.customer_firstname = NAME
+    order.save()
+    order.invoice_address.firstname = NAME
+    order.invoice_address.save()
+    OrderItem.objects.create(order=order, product_name=NAME, price_gross=42.0)
+
+    signal.send(sender=order, request=request_())
+
+    [message] = mail.outbox
+    assert_text_unescaped_and_html_escaped(message)
+    assert f"Dear {NAME} " in message.body
+    assert f"{NAME} Doe" in message.body  # the address
+    assert f"Name: {NAME}" in message.body  # the item
+    assert f"sent automatically from {NAME}" in message.body  # the footer
+
+
+def test_welcome_mail_shows_the_shop_name_unescaped_in_subject_and_text_part(shop):
+    shop.name = NAME
+    shop.save()
+    user = User.objects.create_user(username="joe@example.com", email="joe@example.com", password="x")
+
+    customer_added.send(sender=user)
+
+    [message] = mail.outbox
+    assert_text_unescaped_and_html_escaped(message)
+    assert NAME in message.subject
+
+
+def test_review_mail_shows_the_review_unescaped_in_the_text_part():
+    spade = Product.objects.create(name="Spade", slug="spade", active=True)
+    review = Review.objects.create(
+        content_type=ContentType.objects.get_for_model(spade), content_id=spade.id, user_name=NAME, score=5
+    )
+
+    review_added.send(sender=review)
+
+    [message] = mail.outbox
+    assert_text_unescaped_and_html_escaped(message)
