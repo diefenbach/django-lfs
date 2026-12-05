@@ -145,6 +145,10 @@ function trackSavePills(root) {
         const rejected = form.querySelector('.is-invalid, .invalid-feedback, .alert-danger') !== null;
         loadedFormStates.set(form, rejected ? null : formState(form));
         pill.hidden = !rejected;
+        // Going back to a page that is loaded again, the browser would put the values typed before leaving back into
+        // the inputs, after the page and its widgets are set up and unseen by the pill. Unsaved values were given up
+        // on leaving; going back shows the stored ones.
+        form.autocomplete = 'off';
         // Rows added to or removed from the form (the criteria tabs) change it without an input event.
         new MutationObserver(() => updateSavePill(form)).observe(form, {childList: true, subtree: true});
     }
