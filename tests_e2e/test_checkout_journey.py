@@ -85,6 +85,9 @@ def test_visitor_orders_with_prepayment_and_manager_sees_the_order(
     review.get_by_role("button", name="Buy now").click()
 
     expect(visitor_page.get_by_role("heading", name="Thank you for your order!")).to_be_visible()
+    thanks = visitor_page.get_by_role("main")
+    expect(thanks.get_by_role("link", name="Rose Bush")).to_be_visible()
+    expect(thanks.get_by_text("2 × 12.50 EUR")).to_be_visible()
     order = Order.objects.get()
     assert order.price == pytest.approx(29.90)
     assert order.customer_email == "jane@example.com"
