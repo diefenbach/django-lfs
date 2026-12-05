@@ -1545,3 +1545,7 @@ msgstr "Bestellnummer"
 #: lfs_theme/templates/lfs/checkout/thank_you_page.html
 msgid "My orders"
 msgstr "Meine Bestellungen"
+
+#: lfs_theme/templates/lfs/cart/added_to_cart.html
+msgid "Configure"
+msgstr "Konfigurieren"
