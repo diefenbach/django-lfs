@@ -1661,6 +1661,10 @@ msgstr[1] "%(count)d Bilder wurden gelöscht."
 msgid "No images were selected for deletion."
 msgstr "Es wurden keine Bilder zum Löschen ausgewählt."
 
+#: manage/images/views.py
+msgid "The image could not be saved."
+msgstr "Das Bild konnte nicht gespeichert werden."
+
 #: manage/manufacturers/views.py:140
 msgid "Manufacturer data has been saved."
 msgstr "Herstellerdaten wurden gespeichert."

@@ -116,6 +116,15 @@ class TestUpload:
         assert record.exc_info is not None
         assert str(record.exc_info[1]) not in result["error"]
 
+    def test_the_failure_message_is_german_in_a_german_shop(self, manager, settings):
+        settings.LANGUAGE_CODE = "de"
+
+        response = manager.post(
+            reverse("lfs_manage_images_add"), {"files[]": [SimpleUploadedFile("notes.txt", b"just text")]}
+        )
+
+        assert response.json()["results"][0]["error"] == "Das Bild konnte nicht gespeichert werden."
+
 
 class TestDelete:
     def test_confirmation_counts_the_selected_images(self, manager):
