@@ -5,7 +5,9 @@ import re
 import pytest
 from django.contrib.contenttypes.models import ContentType
 from django.core.management import call_command
+from django.test import Client
 from django.urls import reverse
+from reviews.models import Review
 
 from lfs.catalog.models import Product
 
@@ -72,3 +74,24 @@ def test_who_has_rated_is_told_so_and_can_go_back_or_on_to_the_shop(client, spad
         ("javascript:history.back()", "Back to the product"),
         (reverse("lfs_shop_view"), "Continue shopping"),
     ]
+
+
+def form_fields(html: str) -> dict[str, str]:
+    """Return the name and value of each hidden field in the page, as the browser sends them with the form."""
+    return dict(re.findall(r'<input type="hidden"\s+name="([^"]*)"\s+value="([^"]*)"', html))
+
+
+def test_a_review_is_saved_after_its_preview(spade, settings):
+    """The preview's form had no CSRF token, so its Submit button was always refused (403)."""
+    settings.REVIEWS_SHOW_PREVIEW = True
+    browser = Client(enforce_csrf_checks=True)
+    content_type = ContentType.objects.get_for_model(Product)
+    form = form_fields(browser.get(add_url(spade)).content.decode())
+    review = {"score": "5.0", "comment": "Good", "content_type_id": content_type.id, "content_id": spade.id}
+    preview = browser.post(add_url(spade), form | review).content.decode()
+    assert "Preview" in preview
+
+    response = browser.post(reverse("reviews_reedit"), form_fields(preview) | {"save": "1"})
+
+    assert response["Location"] == reverse("reviews_thank_you")
+    assert [(r.score, r.comment) for r in Review.objects.all()] == [(5.0, "Good")]
