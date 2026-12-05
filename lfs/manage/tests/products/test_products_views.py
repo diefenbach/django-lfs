@@ -759,6 +759,7 @@ class TestVariantsTab:
 
     def test_deleting_a_local_property(self, manager, product):
         size = Property.objects.create(name="Size", title="Size", type=PROPERTY_SELECT_FIELD, local=True)
+        ProductsPropertiesRelation.objects.create(product=product, property=size, position=1)
 
         response = manager.post(url("variants", product), {"action": "delete_local_property", "property_id": size.id})
 
@@ -767,6 +768,7 @@ class TestVariantsTab:
 
     def test_deleting_a_local_property_option(self, manager, product):
         size = Property.objects.create(name="Size", title="Size", type=PROPERTY_SELECT_FIELD, local=True)
+        ProductsPropertiesRelation.objects.create(product=product, property=size, position=1)
         medium = PropertyOption.objects.create(name="M", property=size)
 
         response = manager.post(
