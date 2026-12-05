@@ -23,7 +23,6 @@ import lfs.voucher.utils
 import lfs.discounts.utils
 from lfs.caching.utils import lfs_get_object_or_404
 from lfs.core.signals import cart_changed
-from lfs.core import utils as core_utils
 from lfs.catalog.models import Product, PropertyGroup
 from lfs.catalog.models import Property
 from lfs.cart import utils as cart_utils
@@ -72,22 +71,9 @@ def cart_inline(request, template_name="lfs/cart/cart_inline.html"):
             },
         )
 
-    shop = core_utils.get_default_shop(request)
-    countries = shop.shipping_countries.all()
-    selected_country = shipping_utils.get_selected_shipping_country(request)
-
-    # Get default shipping method, so that we have a one in any case.
-    selected_shipping_method = shipping_utils.get_selected_shipping_method(request)
-    selected_payment_method = payment_utils.get_selected_payment_method(request)
-
-    shipping_costs = shipping_utils.get_shipping_costs(request, selected_shipping_method)
-
-    # Payment
-    payment_costs = payment_utils.get_payment_costs(request, selected_payment_method)
-
-    # Cart costs
-    cart_price = cart.get_price_gross(request) + shipping_costs["price_gross"] + payment_costs["price_gross"]
-    cart_tax = cart.get_tax(request) + shipping_costs["tax"] + payment_costs["tax"]
+    # The goods only: the customer chooses shipping and payment in the checkout, which adds their costs.
+    cart_price = cart.get_price_gross(request)
+    cart_tax = cart.get_tax(request)
 
     # get voucher data (if voucher exists)
     voucher_data = lfs.voucher.utils.get_voucher_data(request, cart)
@@ -151,15 +137,6 @@ def cart_inline(request, template_name="lfs/cart/cart_inline.html"):
             "cart_items_count": int(cart.get_amount_of_items()),
             "cart_price": cart_price,
             "cart_tax": cart_tax,
-            "shipping_methods": shipping_utils.get_valid_shipping_methods(request),
-            "selected_shipping_method": selected_shipping_method,
-            "shipping_costs": shipping_costs,
-            "payment_methods": payment_utils.get_valid_payment_methods(request),
-            "selected_payment_method": selected_payment_method,
-            "payment_price": payment_costs["price_gross"],
-            "payment_costs": payment_costs,
-            "countries": countries,
-            "selected_country": selected_country,
             "max_delivery_time": max_delivery_time,
             "shopping_url": shopping_url,
             "discounts": discounts,
@@ -541,17 +518,19 @@ def refresh_cart(request):
     # shipping methods might be dependent on the price.
     cart_changed.send(cart, request=request)
 
-    # Update shipping method
-    shipping_method = get_object_or_404(ShippingMethod, pk=request.POST.get("shipping_method"))
-    customer.selected_shipping_method = shipping_method
+    # Update shipping method; the default theme's cart no longer sends it, themes overriding the cart may.
+    shipping_method_id = request.POST.get("shipping_method")
+    if shipping_method_id:
+        customer.selected_shipping_method = get_object_or_404(ShippingMethod, pk=shipping_method_id)
 
     valid_shipping_methods = shipping_utils.get_valid_shipping_methods(request)
     if customer.selected_shipping_method not in valid_shipping_methods:
         customer.selected_shipping_method = shipping_utils.get_default_shipping_method(request)
 
-    # Update payment method
-    payment_method = get_object_or_404(PaymentMethod, pk=request.POST.get("payment_method"))
-    customer.selected_payment_method = payment_method
+    # Update payment method; like the shipping method only sent by themes overriding the cart.
+    payment_method_id = request.POST.get("payment_method")
+    if payment_method_id:
+        customer.selected_payment_method = get_object_or_404(PaymentMethod, pk=payment_method_id)
 
     # Last but not least we save the customer ...
     customer.save()

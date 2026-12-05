@@ -68,8 +68,9 @@ def test_visitor_orders_with_prepayment_and_manager_sees_the_order(
     amount = visitor_page.get_by_label("Amount")
     amount.fill("2")
     amount.press("Tab")
-    # 2 x 12.50 plus 4.90 shipping
-    expect(visitor_page.get_by_text("Total: 29.90 EUR")).to_be_visible()
+    # The cart shows the goods only (2 x 12.50); the checkout adds the shipping costs.
+    expect(visitor_page.get_by_text("Total: 25.00 EUR")).to_be_visible()
+    expect(visitor_page.get_by_text("plus shipping costs")).to_be_visible()
 
     visitor_page.get_by_role("link", name="Checkout").click()
     visitor_page.get_by_role("main").get_by_role("link", name="Checkout").click()
@@ -81,6 +82,7 @@ def test_visitor_orders_with_prepayment_and_manager_sees_the_order(
 
     review = visitor_page.get_by_role("main")
     expect(review.get_by_text("Jane Doe Garden Way 1 10115 Berlin").first).to_be_visible()
+    # 2 x 12.50 plus 4.90 shipping
     expect(review.get_by_text("Total: 29.90 EUR")).to_be_visible()
     review.get_by_role("button", name="Buy now").click()
 

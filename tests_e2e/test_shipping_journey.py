@@ -1,4 +1,7 @@
-"""Shipping costs in the cart and the order: free shipping from a cart price on, and a shipping method per country."""
+"""Shipping costs in the checkout and the order: free shipping from a cart price on, and a shipping method per country.
+
+The cart shows the goods only; the customer chooses country and shipping in the checkout.
+"""
 
 import pytest
 from playwright.sync_api import Page, expect
@@ -44,57 +47,62 @@ def open_cart_with(page: Page, amount: int) -> None:
     page.wait_for_url("**/cart/", wait_until="load")
 
 
-def country_field(page: Page):
-    """The country select field of the cart; it has no label in the default theme."""
-    return page.locator('select[name="country"]')
+def go_to_review_from_the_cart(page: Page, zip_code: str = "10115", city: str = "Berlin") -> None:
+    """Checks out the cart as a guest with the given place of the address, up to the last step."""
+    page.get_by_role("main").get_by_role("link", name="Checkout").click()
+    page.get_by_role("main").get_by_role("link", name="Checkout").click()
+    fill_invoice_address(page)
+    address = page.get_by_role("main")
+    address.get_by_role("textbox", name="Zip Code").fill(zip_code)
+    address.get_by_role("textbox", name="City").fill(city)
+    page.get_by_role("button", name="Next").click()
+    page.get_by_role("button", name="Next").click()
+    expect(page.get_by_role("heading", name="Review and order")).to_be_visible()
 
 
+@pytest.mark.parametrize(
+    "amount, goods, total",
+    [
+        # 4 x 12.50 is not more than 50.00: plus 4.90 shipping
+        (4, "50.00", "54.90"),
+        # 5 x 12.50 is more than 50.00: no shipping costs
+        (5, "62.50", "62.50"),
+    ],
+)
 def test_shipping_is_free_from_a_cart_price_on(
-    visitor_page: Page, rose_bush: Product, standard: ShippingMethod, international: ShippingMethod
+    visitor_page: Page,
+    rose_bush: Product,
+    standard: ShippingMethod,
+    international: ShippingMethod,
+    amount: int,
+    goods: str,
+    total: str,
 ) -> None:
-    open_cart_with(visitor_page, 1)
-    cart = visitor_page.get_by_role("main")
-    # 12.50 plus 4.90 shipping
-    expect(cart.get_by_text("Total: 17.40 EUR")).to_be_visible()
+    open_cart_with(visitor_page, amount)
+    expect(visitor_page.get_by_role("main").get_by_text(f"Total: {goods} EUR")).to_be_visible()
 
-    amount = cart.get_by_label("Amount")
-    amount.fill("5")
-    amount.press("Tab")
+    go_to_review_from_the_cart(visitor_page)
 
-    # 5 x 12.50 is more than 50.00: no shipping costs
-    expect(cart.get_by_text("Total: 62.50 EUR")).to_be_visible()
-    amount = cart.get_by_label("Amount")
-    amount.fill("4")
-    amount.press("Tab")
-    # 4 x 12.50 is not more than 50.00
-    expect(cart.get_by_text("Total: 54.90 EUR")).to_be_visible()
+    expect(visitor_page.get_by_role("main").get_by_text(f"Total: {total} EUR")).to_be_visible()
 
 
 def test_another_country_gets_its_own_shipping_method_also_in_the_order(
     visitor_page: Page, rose_bush: Product, standard: ShippingMethod, international: ShippingMethod
 ) -> None:
     open_cart_with(visitor_page, 1)
-    cart = visitor_page.get_by_role("main")
-    expect(cart.locator('select[name="shipping_method"]')).to_have_value(str(standard.pk))
-
-    country_field(visitor_page).select_option(label="Österreich")
-
-    expect(cart.locator('select[name="shipping_method"]')).to_have_value(str(international.pk))
-    # 12.50 plus 14.90 shipping
-    expect(cart.get_by_text("Total: 27.40 EUR")).to_be_visible()
-
-    cart.get_by_role("link", name="Checkout").click()
+    visitor_page.get_by_role("main").get_by_role("link", name="Checkout").click()
     visitor_page.get_by_role("main").get_by_role("link", name="Checkout").click()
     fill_invoice_address(visitor_page)
     address = visitor_page.get_by_role("main")
-    # The country chosen in the cart is preset; an Austrian zip code has four digits.
-    expect(address.get_by_role("combobox", name="Country")).to_have_value("AT")
+    # An Austrian zip code has four digits.
+    address.get_by_role("combobox", name="Country").select_option(label="Österreich")
     address.get_by_role("textbox", name="Zip Code").fill("1010")
     address.get_by_role("textbox", name="City").fill("Wien")
     visitor_page.get_by_role("button", name="Next").click()
     expect(visitor_page.get_by_role("radio", name="International")).to_be_checked()
     expect(visitor_page.get_by_role("radio", name="Standard")).to_have_count(0)
     visitor_page.get_by_role("button", name="Next").click()
+    # 12.50 plus 14.90 shipping
     expect(visitor_page.get_by_text("Total: 27.40 EUR")).to_be_visible()
     visitor_page.get_by_role("button", name="Buy now").click()
 
