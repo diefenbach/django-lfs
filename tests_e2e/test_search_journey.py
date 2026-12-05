@@ -53,7 +53,7 @@ def test_the_results_page_lists_the_active_matches_and_keeps_the_chosen_sorting(
     # By price, the cheapest first, until the visitor chooses
     assert result_names(visitor_page) == ["Rose Fertilizer", "Rose Bush"]
 
-    # The sorting field has no label in lfs-theme; it is the only select field on the page.
+    # The sorting field has no label in the default theme; it is the only select field on the page.
     with visitor_page.expect_navigation():
         visitor_page.get_by_role("main").get_by_role("combobox").select_option(label="Price descending")
     expect(visitor_page.get_by_role("main").get_by_role("heading", level=2).first).to_have_text("Rose Bush")

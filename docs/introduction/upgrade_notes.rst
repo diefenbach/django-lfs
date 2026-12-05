@@ -7,6 +7,19 @@ Upgrade notes
 Below is a description of changes that are useful to know about when upgrading LFS to a newer version. The full
 list of changes is in the :doc:`release_notes`.
 
+Upgrading from 1.5 to 1.6
+=========================
+
+#. The default theme is part of LFS now, as the app ``lfs.theme`` at the start of ``LFS_APPS``, and its URLs are
+   part of ``lfs.core.urls``. Remove ``"lfs_theme"`` from ``INSTALLED_APPS`` and ``include("lfs_theme.urls")``
+   from your URLs, and uninstall the package lfs-theme. With both, Django stops at startup because the app label
+   ``lfs_theme`` is taken twice.
+
+#. Template and static paths stay the same (``lfs/...``, ``lfs_theme/...``), as do the template tag library
+   ``lfs_theme_tags`` and the URL name ``lfs_theme_mobile_menu``; your own theme's templates keep overriding them.
+   A project that lists its apps itself instead of using ``*LFS_APPS`` adds ``"lfs.theme"`` if it wants the
+   default theme.
+
 Upgrading from 1.1 to 1.2
 =========================
 

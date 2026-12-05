@@ -27,7 +27,7 @@ The payment method
 ==================
 
 Under ``Shop / Payment Methods`` add a payment method, e.g. ``Credit card``, and select the ``Type`` ``Credit
-Card``; leave ``Module`` empty. lfs-theme then shows the card fields of Stripe on the checkout page when the
+Card``; leave ``Module`` empty. The default theme then shows the card fields of Stripe on the checkout page when the
 customer selects this payment method.
 
 How a payment works

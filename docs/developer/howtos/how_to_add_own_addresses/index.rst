@@ -85,7 +85,7 @@ Plug in the Components
 
 Now, as the code is ready, you can easily plug in your own address:
 
-#. Add your application to settings.INSTALLED_APPS (before ``lfs_theme`` if
+#. Add your application to settings.INSTALLED_APPS (before ``*LFS_APPS`` if
    you overwrite the default templates)::
 
      INSTALLED_APPS = [

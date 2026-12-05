@@ -1,5 +1,5 @@
 #!/bin/bash
-# Run the end-to-end tests in tests_e2e/: whole journeys through the shop (with lfs-theme) and the management
+# Run the end-to-end tests in tests_e2e/: whole journeys through the shop (with the default theme) and the management
 # interface in a headless Chromium. Needs uv; the first run also downloads the browser. Arguments go to pytest,
 # e.g. bin/test-e2e --headed --slowmo 500 to watch the browser.
 set -e

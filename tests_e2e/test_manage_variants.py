@@ -48,7 +48,7 @@ def test_manager_creates_variants_from_a_local_property(manager_page: Page, visi
     assert [variant.active for variant in shirt.variants.all()] == [True, True, True]
 
     visitor_page.goto("/product/shirt/")
-    # The variant radio buttons have no label in lfs-theme; each row names its size.
+    # The variant radio buttons have no label in the default theme; each row names its size.
     rows = visitor_page.locator(".variants .row").filter(has=visitor_page.get_by_role("radio"))
     expect(rows).to_have_count(3)
     for size in ("S", "M", "L"):

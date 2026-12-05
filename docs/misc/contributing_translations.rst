@@ -9,7 +9,7 @@ Where the translations are
 
 * django-lfs: one catalog for all its apps, ``lfs/core/locale/<language>/LC_MESSAGES/django.po``. It covers the
   management interface and the texts of LFS's Python code.
-* lfs-theme: the texts of the shop, ``lfs_theme/locale/<language>/LC_MESSAGES/django.po`` in its repository.
+* The default theme: the texts of the shop, ``lfs/theme/locale/<language>/LC_MESSAGES/django.po``.
 
 You need GNU gettext (``xgettext``, ``msgfmt``), e.g. ``brew install gettext`` or ``apt install gettext``, and a
 checkout set up as described in :doc:`/developer/developing`.
@@ -37,8 +37,8 @@ Update and translate the catalog of django-lfs
 
 #. Commit the ``.po`` and ``.mo`` files and open a pull request.
 
-For lfs-theme run ``makemessages`` and ``compilemessages`` in its ``lfs_theme`` directory; there the catalog is in
-the usual place, so no link is needed.
+For the default theme run ``makemessages`` and ``compilemessages`` in ``lfs/theme``; there the catalog is in the
+usual place, so no link is needed.
 
 See also
 ========

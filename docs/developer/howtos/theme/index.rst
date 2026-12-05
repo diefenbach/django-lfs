@@ -4,17 +4,17 @@ How to create a theme
 
 In this how-to you will learn how to change the look of a shop: its templates and its CSS.
 
-The storefront of LFS comes from the theme lfs-theme (app ``lfs_theme``): templates under ``templates/lfs/`` and
-static files under ``static/lfs_theme/``. Django uses the first template it finds with a given path, so a template
-with the same path in your project or in your own theme replaces the one of lfs-theme. Everything you do not
-replace stays as it is.
+The storefront of LFS comes from its default theme, the app ``lfs.theme``, which is part of ``LFS_APPS``: templates
+under ``templates/lfs/`` and static files under ``static/lfs_theme/``. Django uses the first template it finds with
+a given path, so a template with the same path in your project or in your own theme replaces the one of the default
+theme. Everything you do not replace stays as it is.
 
 Find the templates
 ==================
 
-Look up where lfs-theme is installed::
+Look up where the default theme is installed::
 
-    $ python -c "import lfs_theme, os; print(os.path.dirname(lfs_theme.__file__))"
+    $ python -c "import lfs.theme, os; print(os.path.dirname(lfs.theme.__file__))"
 
 Its ``templates/lfs/`` folder holds all storefront templates, for instance ``base.html`` (the frame of every page)
 and ``portlets/cart.html`` (the cart portlet).
@@ -46,12 +46,11 @@ static files.
         static
             mytheme
 
-#. Register it in ``INSTALLED_APPS`` **before** ``lfs_theme``, so its templates win. Keep ``lfs_theme``: it provides
-   every template your theme does not replace::
+#. Register it in ``INSTALLED_APPS`` **before** ``*LFS_APPS``, so its templates win. The default theme in
+   ``LFS_APPS`` provides every template your theme does not replace::
 
     INSTALLED_APPS = [
         "mytheme",
-        "lfs_theme",
         *LFS_APPS,
         ...
     ]
@@ -77,19 +76,19 @@ Use your own CSS
      }
 
 #. Copy ``lfs/base.html`` into your theme (if you haven't done so already) and include your CSS after the one of
-   lfs-theme, so your rules win:
+   the default theme, so your rules win:
 
    .. code-block:: html+django
 
      <link rel="stylesheet" href="{% static 'lfs_theme/css/lfs_theme.css' %}">
      <link rel="stylesheet" href="{% static 'mytheme/mytheme.css' %}">
 
-   lfs-theme is built with `Bootstrap 5 <https://getbootstrap.com/>`_, so its classes and CSS variables are
+   The default theme is built with `Bootstrap 5 <https://getbootstrap.com/>`_, so its classes and CSS variables are
    available in your templates and CSS.
 
 #. In production, run ``python manage.py collectstatic`` after every change of a static file.
 
 .. note::
 
-    Templates you copy do not get the improvements of later lfs-theme releases. Copy only the templates you really
-    change, and compare them with the new version of lfs-theme when you upgrade.
+    Templates you copy do not get the improvements of later LFS releases. Copy only the templates you really
+    change, and compare them with the new version of LFS when you upgrade.

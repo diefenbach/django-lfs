@@ -18,6 +18,6 @@ Installation
 
     INSTALLED_APPS = [..., "lfs_cookie_consent"]
 
-lfs-theme then shows the banner and a link to change the settings. A theme of your own uses the tags
+The default theme then shows the banner and a link to change the settings. A theme of your own uses the tags
 ``{% cookie_banner %}`` and ``{% cookie_modal %}`` of ``lfs_cookie_consent_tags`` and the script
 ``lfs_cookie_consent/lfs_cookie_consent.js`` (see the README of lfs-cookie-consent).

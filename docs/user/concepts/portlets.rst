@@ -19,7 +19,7 @@ left and a right slot and several default portlets. By default portlets are
 inherited from parent objects but it is also possible to block parent portlets
 per slot.
 
-The default theme lfs-theme shows a slot as a sidebar only when it has portlets. ``lfs_init`` assigns none: the
+The default theme shows a slot as a sidebar only when it has portlets. ``lfs_init`` assigns none: the
 theme navigates with its menu, so a new shop has no sidebars until you add portlets, e.g. the filter (see
 :doc:`/user/howtos/how_to_filters`).
 
