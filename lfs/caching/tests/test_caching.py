@@ -141,7 +141,7 @@ class TestTopsellerCache:
 
 class TestHelpers:
     def test_delete_cache_deletes_the_plain_and_the_hashed_key(self):
-        hashed = hashlib.md5(b"prefix-thing").hexdigest()
+        hashed = hashlib.md5(b"prefix-thing", usedforsecurity=False).hexdigest()
         cache.set("prefix-thing", 1)
         cache.set(hashed, 2)
 
