@@ -16,4 +16,4 @@ def test_pages_declare_the_active_language(manager, settings, language: str) -> 
 
     html = manager.get(reverse("lfs_manage_static_blocks"), follow=True).content.decode()
 
-    assert re.search(rf'<html[^>]* xml:lang="{language}" lang="{language}">', html)
+    assert re.search(rf'<html[^>]* xml:lang="{language}" lang="{language}"[ >]', html)

@@ -1,7 +1,7 @@
-{% load i18n static compress %}
+{% load i18n static compress lfs_manage_tags %}
 
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-{% get_current_language as LANGUAGE_CODE %}<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="{{ LANGUAGE_CODE }}" lang="{{ LANGUAGE_CODE }}">
+{% get_current_language as LANGUAGE_CODE %}<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="{{ LANGUAGE_CODE }}" lang="{{ LANGUAGE_CODE }}" data-date-format="{% picker_format 'DATE_INPUT_FORMATS' %}" data-datetime-format="{% picker_format 'DATETIME_INPUT_FORMATS' %}">
     <head>
         <title>{% block title %}{% endblock %}</title>
         <link rel="shortcut icon" href="{% static 'favicon.ico' %}" type="image/ico" />

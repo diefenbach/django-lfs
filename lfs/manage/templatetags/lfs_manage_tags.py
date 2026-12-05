@@ -1,4 +1,5 @@
 from django import template
+from django.utils.formats import get_format
 from django.template.loader import render_to_string
 from django.utils.translation import gettext
 from django.utils.translation import pgettext_lazy
@@ -7,6 +8,10 @@ from lfs.catalog.models import Category
 from lfs.manufacturer.models import Manufacturer
 
 register = template.Library()
+
+# Django writes its formats with Python's strftime codes (%d.%m.%Y), flatpickr with its own tokens (d.m.Y; minutes are
+# "i"). These are the codes in the first input formats of all Django locales.
+PICKER_TOKENS = {"%d": "d", "%m": "m", "%Y": "Y", "%H": "H", "%M": "i", "%S": "S"}
 
 # Labels of the tabs whose views pass only a key, with the context "tab" ("View" is a noun here, not "to view").
 # Product tabs carry their own label (lfs.manage.products.tabs).
@@ -102,4 +107,17 @@ def manufacturer_filter(context, css_class="", name="manufacturer"):
         )
 
     result = {"manufacturers": manufacturers, "css_class": css_class, "name": name, "selected": selected}
+    return result
+
+
+@register.simple_tag
+def picker_format(name: str) -> str:
+    """Return the first of Django's input formats ``name`` (e.g. ``DATE_INPUT_FORMATS``) of the active language in
+    flatpickr's tokens.
+
+    Form fields render dates in that format and read it back, so the date picker writes it too.
+    """
+    result = get_format(name)[0]
+    for code, token in PICKER_TOKENS.items():
+        result = result.replace(code, token)
     return result

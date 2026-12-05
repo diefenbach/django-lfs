@@ -72,15 +72,17 @@ function flatpickrLocale() {
 }
 
 document.addEventListener('DOMContentLoaded', function() {
+    // The formats of the active language (base.html), in which Django renders the fields and reads them back.
+    const formats = document.documentElement.dataset;
     flatpickr(".dateinput, input[type='date']", {
-        dateFormat: "d.m.Y",
+        dateFormat: formats.dateFormat,
         locale: flatpickrLocale(),
         allowInput: true
     });
 
     flatpickr(".datetimeinput", {
         enableTime: true,
-        dateFormat: "d.m.Y H:i",
+        dateFormat: formats.datetimeFormat,
         time_24hr: true,
         locale: flatpickrLocale(),
         allowInput: true
