@@ -176,10 +176,12 @@ def check_and_pay(request, template_name="lfs/checkout/new_check_and_pay.html"):
     for a new address, saving the customer); then the page is shown again with a message instead of placing the
     order, so the customer sees the new method and price.
 
-    A form sent again after the order finds no cart and goes on to process_payment, which sends the customer to the
-    thank-you page of the first order.
+    A form sent again after the order (the order's id still in the session) finds no cart and goes on to
+    process_payment, which sends the customer to the thank-you page of the first order.
     """
-    sent_again_after_order = request.method == "POST" and lfs.cart.utils.get_cart(request) is None
+    sent_again_after_order = (
+        request.method == "POST" and "order" in request.session and lfs.cart.utils.get_cart(request) is None
+    )
     if has_nothing_to_check_out(request) and not sent_again_after_order:
         if request.method == "POST":
             messages.error(request, _("Your cart is empty, no order has been placed."))
