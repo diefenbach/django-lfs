@@ -70,6 +70,13 @@ document.addEventListener('DOMContentLoaded', function() {
     const progressDiv = document.getElementById('upload-progress');
     const resultsDiv = document.getElementById('upload-results');
     const resultsContent = document.getElementById('upload-results-content');
+
+    // File names come from the uploader; insert them as text, not as HTML.
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
     
     form.addEventListener('submit', function(e) {
         e.preventDefault();
@@ -107,12 +114,12 @@ document.addEventListener('DOMContentLoaded', function() {
                     if (result.success) {
                         html += `<div class="list-group-item list-group-item-success">
                             <i class="bi bi-check-circle-fill me-2"></i>
-                            <strong>${result.name}</strong> - {% trans "Uploaded successfully" %}
+                            <strong>${escapeHtml(result.name)}</strong> - {% trans "Uploaded successfully" %}
                         </div>`;
                     } else {
                         html += `<div class="list-group-item list-group-item-danger">
                             <i class="bi bi-x-circle-fill me-2"></i>
-                            <strong>${result.name}</strong> - ${result.error}
+                            <strong>${escapeHtml(result.name)}</strong> - ${escapeHtml(result.error)}
                         </div>`;
                     }
                 });

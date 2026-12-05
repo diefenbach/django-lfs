@@ -214,7 +214,8 @@ class AddImagesView(PermissionRequiredMixin, View):
     http_method_names = ["post"]
 
     def post(self, request: HttpRequest) -> JsonResponse:
-        """Process uploaded image files."""
+        """Store each uploaded file as a library image. A file that cannot be saved is logged with its traceback
+        and reported to the browser with a generic message only."""
         results = []
 
         for file_content in request.FILES.getlist("files[]"):
@@ -224,10 +225,12 @@ class AddImagesView(PermissionRequiredMixin, View):
                 results.append(
                     {"name": file_content.name, "type": "image/jpeg", "size": file_content.size, "success": True}
                 )
-            except Exception as e:
+            except Exception:
                 image.delete()
-                logger.info("Upload of image failed: %s %s", file_content.name, e)
-                results.append({"name": file_content.name, "error": str(e), "success": False})
+                logger.exception("Upload of image %s failed", file_content.name)
+                results.append(
+                    {"name": file_content.name, "error": str(_("The image could not be saved.")), "success": False}
+                )
 
         return JsonResponse({"results": results})
 
