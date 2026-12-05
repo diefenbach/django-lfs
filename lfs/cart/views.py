@@ -220,6 +220,30 @@ def added_to_cart_items(request, template_name="lfs/cart/added_to_cart_items.htm
     )
 
 
+def _limit_to_stock(cart_item: CartItem) -> str:
+    """Lower the item's amount to its product's stock if the shop manages the stock and the product cannot be
+    ordered beyond it; saves the item then.
+
+    Returns the message telling the customer so, or "" if the amount was within the stock.
+    """
+    product = cart_item.product
+    if not (product.manage_stock_amount and cart_item.amount > product.stock_amount and not product.order_time):
+        return ""
+
+    if product.stock_amount == 0:
+        message = _("Sorry, but '%(product)s' is not available anymore.") % {"product": product.name}
+    elif product.stock_amount == 1:
+        message = _("Sorry, but '%(product)s' is only one time available.") % {"product": product.name}
+    else:
+        message = _("Sorry, but '%(product)s' is only %(amount)s times available.") % {
+            "product": product.name,
+            "amount": product.stock_amount,
+        }
+    cart_item.amount = product.stock_amount
+    cart_item.save()
+    return message
+
+
 # Actions
 def add_accessory_to_cart(request: HttpRequest, product_id: int) -> HttpResponse:
     """
@@ -229,7 +253,7 @@ def add_accessory_to_cart(request: HttpRequest, product_id: int) -> HttpResponse
 
     A configurable product is not added: the customer is sent to its page to
     configure it (with ``HX-Redirect`` for htmx). Raises Http404 for a product
-    that is not for sale.
+    that is not for sale. Limits the amount to the stock like add_to_cart.
     """
     product = lfs_get_object_or_404(Product, pk=product_id)
     # for product with variants add default variant
@@ -256,6 +280,7 @@ def add_accessory_to_cart(request: HttpRequest, product_id: int) -> HttpResponse
     session_cart_items = request.session.get("cart_items", [])
     cart = cart_utils.get_or_create_cart(request)
     cart_item = cart.add(product=product, amount=quantity)
+    _limit_to_stock(cart_item)
 
     if cart_item.pk not in session_cart_items:
         request.session["cart_items"] = session_cart_items + [cart_item.pk]
@@ -298,11 +323,29 @@ def _number_property_value(prop: Property, raw: str) -> tuple[float | None, str 
     return value, None
 
 
-def add_to_cart(request, product_id=None):
+def _select_property_error(prop: Property, value: str) -> str | None:
+    """Return the error to show when ``value`` is no option of the select property ``prop``, else None.
+
+    A property that is not required may be left at the product page's "---".
+    """
+    if not prop.required and value == "---":
+        return None
+    if value.isdigit() and prop.options.filter(pk=value).exists():
+        return None
+    return _("Please choose a valid %(name)s.") % {"name": prop.title}
+
+
+def add_to_cart(request: HttpRequest, product_id: int | str | None = None) -> HttpResponse:
     """
     Adds the passed product with passed product_id to the cart after
     some validations have been taken place. The amount is taken from the query
     string.
+
+    A product with variants puts its default variant into the cart. Raises Http404 for a product that is not for
+    sale or a product with variants without an active variant. Invalid property values (a number outside min/max/step, a
+    value that is no option of a select property) add nothing and return the errors: as JSON with status 422 if the
+    client accepts JSON, else as a message on the product page. The amounts of the product and the chosen
+    accessories are limited to their stock, with a message.
     """
     data = request.POST if request.method == "POST" else request.GET
     if product_id is None and data.get("action") == "add-sample-to-cart":
@@ -312,6 +355,12 @@ def add_to_cart(request, product_id=None):
         product_id = data.get("product_id")
 
     product = lfs_get_object_or_404(Product, pk=product_id)
+
+    # The parent of variants is not for sale itself: like its product page, take its default variant.
+    if product.is_product_with_variants():
+        product = product.get_default_variant()
+        if product is None:
+            raise Http404()
 
     # Only active and deliverable products can be added to the cart.
     if not (product.is_active() and product.is_deliverable()):
@@ -347,6 +396,11 @@ def add_to_cart(request, product_id=None):
                     if error:
                         errors[key] = error
                         continue
+                elif prop.is_select_field:
+                    error = _select_property_error(prop, value)
+                    if error:
+                        errors[key] = error
+                        continue
 
                 key = "{0}_{1}".format(property_group_id, property_id)
                 properties_dict[key] = {
@@ -368,20 +422,7 @@ def add_to_cart(request, product_id=None):
     cart_item = cart.add(product, properties_dict, quantity)
     cart_items = [cart_item]
 
-    # Check stock amount
-    message = ""
-    if product.manage_stock_amount and cart_item.amount > product.stock_amount and not product.order_time:
-        if product.stock_amount == 0:
-            message = _("Sorry, but '%(product)s' is not available anymore.") % {"product": product.name}
-        elif product.stock_amount == 1:
-            message = _("Sorry, but '%(product)s' is only one time available.") % {"product": product.name}
-        else:
-            message = _("Sorry, but '%(product)s' is only %(amount)s times available.") % {
-                "product": product.name,
-                "amount": product.stock_amount,
-            }
-        cart_item.amount = product.stock_amount
-        cart_item.save()
+    messages = [_limit_to_stock(cart_item)]
 
     # Add selected accessories to cart
     for key, value in request.POST.items():
@@ -409,6 +450,7 @@ def add_to_cart(request, product_id=None):
             quantity = accessory.get_clean_quantity_value(quantity)
 
             cart_item = cart.add(product=accessory, amount=quantity)
+            messages.append(_limit_to_stock(cart_item))
             cart_items.append(cart_item)
 
     # Store cart items for retrieval within added_to_cart.
@@ -431,6 +473,7 @@ def add_to_cart(request, product_id=None):
 
     url_name = lfs_setting("LFS_AFTER_ADD_TO_CART")
 
+    message = " ".join(m for m in messages if m)
     if message:
         return lfs.core.utils.set_message_cookie(reverse(url_name), message)
     else:

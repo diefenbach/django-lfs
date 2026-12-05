@@ -2101,14 +2101,20 @@ class Product(models.Model):
 
         return None
 
-    def get_clean_quantity_value(self, quantity=1, allow_zero=False):
+    def get_clean_quantity_value(self, quantity: object = 1, allow_zero: bool = False) -> float | int:
         """
         Returns the valid quantity based on the product's type of
         quantity field.
+
+        Input that is no finite number (text, nan, inf, or a number too large for a float such as 1e400) counts
+        as 1.
         """
         try:
             quantity = abs(core_utils.atof(str(quantity)))
         except (TypeError, ValueError):
+            quantity = 1.0
+
+        if not math.isfinite(quantity):
             quantity = 1.0
 
         if not allow_zero:

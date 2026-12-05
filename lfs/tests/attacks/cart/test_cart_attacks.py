@@ -2,6 +2,8 @@
 amounts, someone else's cart items, products that are not for sale, invalid choices for configurable products, and
 POST fields that try to set a price. Each test asserts that the cart in the database stays as the shop allows."""
 
+from urllib.parse import unquote
+
 import pytest
 from django.test import Client
 from django.urls import reverse
@@ -89,10 +91,6 @@ class TestForgedAmountsWhenAdding:
 
         assert amounts() == [1]
 
-    @pytest.mark.xfail(
-        strict=True,
-        reason=f"add_to_cart crashes with OverflowError/ValueError (500) on quantity inf/nan, {TODO}",
-    )
     @pytest.mark.parametrize("quantity", ["inf", "-inf", "nan", "1e400"])
     def test_an_attacker_sending_an_infinite_amount_gets_no_server_error_and_no_item(self, anon, product, quantity):
         response = add(anon, product, quantity=quantity)
@@ -119,9 +117,6 @@ class TestForgedAmountsWhenRefreshing:
 
         assert amounts() == expected
 
-    @pytest.mark.xfail(
-        strict=True, reason=f"refresh_cart crashes with OverflowError/ValueError (500) on inf/nan, {TODO}"
-    )
     @pytest.mark.parametrize("amount", ["inf", "nan"])
     def test_an_attacker_sending_an_infinite_amount_gets_no_server_error(self, anon, product, amount):
         add(anon, product)
@@ -215,10 +210,6 @@ class TestProductsNotForSale:
         assert response.status_code == 404
         assert not CartItem.objects.exists()
 
-    @pytest.mark.xfail(
-        strict=True,
-        reason=f"add_to_cart puts a product with variants itself (the parent) into the cart, {TODO}",
-    )
     def test_an_attacker_cannot_put_the_parent_of_variants_into_the_cart(self, anon, tax):
         """The parent is no product a customer can buy; the product page sends a variant. A parent often has no
         price of its own (here 0), so buying it would get the goods for free."""
@@ -233,6 +224,30 @@ class TestProductsNotForSale:
 
         assert not CartItem.objects.filter(product=parent).exists()
 
+    def test_the_parent_of_variants_puts_its_default_variant_into_the_cart(self, anon, tax):
+        """Like the parent's product page, which shows the default variant."""
+        parent = Product.objects.create(
+            name="Hose", slug="hose", price=0, tax=tax, active=True, sub_type=PRODUCT_WITH_VARIANTS
+        )
+        variant = Product.objects.create(
+            name="Hose 10m", slug="hose-10", price=20, tax=tax, active=True, sub_type=VARIANT, parent=parent
+        )
+
+        add(anon, parent, quantity=2)
+
+        assert amounts(variant) == [2]
+
+    def test_the_parent_of_variants_without_an_active_variant_cannot_be_added(self, anon, tax):
+        parent = Product.objects.create(
+            name="Hose", slug="hose", price=0, tax=tax, active=True, sub_type=PRODUCT_WITH_VARIANTS
+        )
+        Product.objects.create(name="Hose 10m", slug="hose-10", price=20, tax=tax, sub_type=VARIANT, parent=parent)
+
+        response = add(anon, parent)
+
+        assert response.status_code == 404
+        assert not CartItem.objects.exists()
+
 
 class TestStockOfAccessories:
     @pytest.fixture
@@ -244,19 +259,22 @@ class TestStockOfAccessories:
         ProductAccessories.objects.create(product=product, accessory=rake, quantity=1)
         return rake
 
-    @pytest.mark.xfail(strict=True, reason=f"add_accessory_to_cart does not limit the amount to the stock, {TODO}")
     def test_an_attacker_cannot_add_more_of_an_accessory_than_in_stock(self, anon, rake):
         anon.post(reverse("lfs_add_accessory_to_cart", args=[rake.pk]), {"quantity": 50})
 
         assert sum(amounts(rake)) <= 2
 
-    @pytest.mark.xfail(
-        strict=True, reason=f"add_to_cart does not limit the amount of an accessory to its stock, {TODO}"
-    )
     def test_an_attacker_cannot_add_more_of_an_accessory_than_in_stock_with_the_product(self, anon, product, rake):
-        add(anon, product, **{f"accessory-{rake.pk}": "on", f"quantity-{rake.pk}": 50})
+        response = add(anon, product, **{f"accessory-{rake.pk}": "on", f"quantity-{rake.pk}": 50})
 
         assert sum(amounts(rake)) <= 2
+        assert "Rake" in unquote(response.cookies["message"].value)
+
+    def test_an_accessory_within_its_stock_is_added_with_the_chosen_amount(self, anon, product, rake):
+        add(anon, product, **{f"accessory-{rake.pk}": "on", f"quantity-{rake.pk}": 2})
+
+        assert amounts(rake) == [2]
+        assert amounts(product) == [1]
 
 
 class TestConfigurableProducts:
@@ -292,26 +310,41 @@ class TestConfigurableProducts:
         item = CartItem.objects.get()
         assert item.get_product_price_gross(request_) == pytest.approx(7)
 
+    def test_an_optional_select_property_can_be_left_unchosen(self, anon, request_, shirt):
+        """The product page offers "---" for a select property that is not required."""
+        add(anon, shirt["product"], **{shirt["colour"]: "---", shirt["length"]: "60"})
+
+        item = CartItem.objects.get()
+        assert item.get_product_price_gross(request_) == pytest.approx(5)
+
+    def test_a_required_select_property_cannot_be_left_unchosen(self, anon, shirt):
+        Property.objects.filter(name="colour").update(required=True)
+
+        add(anon, shirt["product"], **{shirt["colour"]: "---", shirt["length"]: "60"})
+
+        assert not CartItem.objects.exists()
+
+    def test_an_option_of_another_property_in_a_stored_cart_item_does_not_change_the_price(self, request_, shirt):
+        """A cart item stored before add_to_cart checked the options must not keep the foreign option's price."""
+        item = CartItem.objects.create(cart=Cart.objects.create(session="old"), product=shirt["product"], amount=1)
+        CartItemPropertyValue.objects.create(
+            cart_item=item, property=shirt["red"].property, value=str(shirt["without_box"].pk)
+        )
+
+        assert item.get_product_price_gross(request_) == pytest.approx(5)
+
     @pytest.mark.parametrize("length", ["40", "90", "65", "-60", "inf", "nan", "sixty"])
     def test_an_attacker_cannot_add_a_number_outside_min_max_or_step(self, anon, shirt, length):
         add(anon, shirt["product"], **{shirt["colour"]: shirt["red"].pk, shirt["length"]: length})
 
         assert not CartItem.objects.exists()
 
-    @pytest.mark.xfail(
-        strict=True,
-        reason=f"add_to_cart stores any value for a select property, not only one of its options, {TODO}",
-    )
-    @pytest.mark.parametrize("value", ["999999", "Gold", "<b>x</b>"])
+    @pytest.mark.parametrize("value", ["999999", "99999999999999999999999", "Gold", "<b>x</b>"])
     def test_an_attacker_cannot_choose_a_value_that_is_no_option_of_the_property(self, anon, shirt, value):
         add(anon, shirt["product"], **{shirt["colour"]: value, shirt["length"]: "60"})
 
         assert not CartItemPropertyValue.objects.filter(value=value).exists()
 
-    @pytest.mark.xfail(
-        strict=True,
-        reason=f"a select property accepts the option of another property, whose price then counts, {TODO}",
-    )
     def test_an_attacker_cannot_lower_the_price_with_the_option_of_another_property(self, anon, request_, shirt):
         add(anon, shirt["product"], **{shirt["colour"]: shirt["without_box"].pk, shirt["length"]: "60"})
 
