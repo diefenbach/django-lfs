@@ -124,12 +124,16 @@ def store_begin_checkout_tracking(request):
         request.session["begin_checkout_tracking"] = snapshot
 
 
+def has_nothing_to_check_out(request: HttpRequest) -> bool:
+    """Whether the current customer has no cart or a cart without items; the checkout then shows its empty page."""
+    cart = cart_utils.get_cart(request)
+    return cart is None or not cart.get_items()
+
+
 def checkout_dispatcher(request):
     """Dispatcher to display the correct checkout form"""
     shop = lfs.core.utils.get_default_shop(request)
-    cart = cart_utils.get_cart(request)
-
-    if cart is None or not cart.get_items():
+    if has_nothing_to_check_out(request):
         return empty_page_checkout(request)
 
     store_begin_checkout_tracking(request)

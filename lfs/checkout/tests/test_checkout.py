@@ -300,6 +300,41 @@ class TestCheckAndPay:
         assert [m.to for m in mail.outbox] == [["joe@example.com"]]
 
 
+class TestStepsWithoutItems:
+    """Payment and shipping, and check and pay, opened when the cart is gone or empty (e.g. emptied in another tab)
+    show the empty checkout page instead of the step and never place an order."""
+
+    steps = ["lfs_checkout_payment_and_shipping", "lfs_checkout_check_and_pay"]
+
+    @pytest.mark.parametrize("step", steps)
+    @pytest.mark.parametrize("method", ["get", "post"])
+    def test_an_empty_cart_shows_the_empty_checkout_page(self, customer_client, customer, step, method):
+        item = Cart.objects.get(user=customer.user).get_items().get()
+        customer_client.post(reverse("lfs_delete_cart_item", args=[item.pk]))
+
+        response = getattr(customer_client, method)(reverse(step), {"confirm_toc": "on"})
+
+        assert response.status_code == 200
+        assert "There is nothing to checkout" in response.content.decode()
+        assert Order.objects.count() == 0
+        assert mail.outbox == []
+
+    @pytest.mark.parametrize("method", ["get", "post"])
+    def test_payment_and_shipping_without_a_cart_shows_the_empty_checkout_page(self, customer_client, method):
+        Cart.objects.all().delete()
+
+        response = getattr(customer_client, method)(reverse("lfs_checkout_payment_and_shipping"))
+
+        assert "There is nothing to checkout" in response.content.decode()
+
+    def test_check_and_pay_without_a_cart_shows_the_empty_checkout_page(self, customer_client):
+        Cart.objects.all().delete()
+
+        response = customer_client.get(reverse("lfs_checkout_check_and_pay"))
+
+        assert "There is nothing to checkout" in response.content.decode()
+
+
 class TestVouchers:
     @pytest.fixture
     def voucher(self, shop):

@@ -10,7 +10,15 @@ import lfs.payment.utils
 import lfs.shipping.utils
 from lfs.addresses.utils import AddressManagement
 from lfs.checkout.settings import CHECKOUT_TYPE_AUTH, ONE_PAGE_CHECKOUT_FORM
-from lfs.checkout.views import cart_inline, payment_inline, shipping_inline, terms_confirmed, voucher_inline
+from lfs.checkout.views import (
+    cart_inline,
+    empty_page_checkout,
+    has_nothing_to_check_out,
+    payment_inline,
+    shipping_inline,
+    terms_confirmed,
+    voucher_inline,
+)
 from lfs.voucher.models import Voucher
 from lfs.voucher.settings import MESSAGES
 from lfs.voucher.utils import set_current_voucher_number
@@ -118,7 +126,11 @@ def store_shipping_payment_tracking(request) -> None:
 
 
 def payment_and_delivery(request, template_name="lfs/checkout/new_payment_and_shipping.html"):
-    """ """
+    """The second checkout step, where the customer chooses the shipping and payment method; without items in the
+    cart it shows the empty checkout page."""
+    if has_nothing_to_check_out(request):
+        return empty_page_checkout(request)
+
     if request.method == "POST":
         store_shipping_payment_tracking(request)
         return HttpResponseRedirect(reverse("lfs_checkout_check_and_pay"))
@@ -134,7 +146,16 @@ def payment_and_delivery(request, template_name="lfs/checkout/new_payment_and_sh
 
 
 def check_and_pay(request, template_name="lfs/checkout/new_check_and_pay.html"):
-    """ """
+    """The last checkout step, where the customer reviews the order and places it; without items in the cart it shows
+    the empty checkout page and places no order.
+
+    A form sent again after the order finds no cart and goes on to process_payment, which sends the customer to the
+    thank-you page of the first order.
+    """
+    sent_again_after_order = request.method == "POST" and lfs.cart.utils.get_cart(request) is None
+    if has_nothing_to_check_out(request) and not sent_again_after_order:
+        return empty_page_checkout(request)
+
     customer = lfs.customer.utils.get_or_create_customer(request)
     invoice_address = customer.selected_invoice_address
     shipping_address = customer.selected_shipping_address
