@@ -93,12 +93,6 @@ class TestOrders:
 
 class TestCartItems:
     def test_customer_cannot_delete_a_cart_item_of_another_customer(self, victim, attacker_with_cart):
-        response = attacker_with_cart.get(reverse("lfs_delete_cart_item", args=[victim.cart_item.pk]))
-
-        assert response.status_code == 404
-        assert CartItem.objects.filter(pk=victim.cart_item.pk, amount=2).exists()
-
-    def test_customer_cannot_delete_a_cart_item_of_another_customer_by_post(self, victim, attacker_with_cart):
         response = attacker_with_cart.post(reverse("lfs_delete_cart_item", args=[victim.cart_item.pk]))
 
         assert response.status_code == 404
@@ -109,13 +103,13 @@ class TestCartItems:
         session.save()
         CartItem.objects.create(cart=Cart.objects.create(session=session.session_key), product=product, amount=1)
 
-        response = client.get(reverse("lfs_delete_cart_item", args=[victim.cart_item.pk]))
+        response = client.post(reverse("lfs_delete_cart_item", args=[victim.cart_item.pk]))
 
         assert response.status_code == 404
         assert CartItem.objects.filter(pk=victim.cart_item.pk, amount=2).exists()
 
     def test_visitor_without_a_cart_cannot_delete_a_cart_item_of_a_customer(self, victim, client):
-        response = client.get(reverse("lfs_delete_cart_item", args=[victim.cart_item.pk]))
+        response = client.post(reverse("lfs_delete_cart_item", args=[victim.cart_item.pk]))
 
         assert response.status_code == 404
         assert CartItem.objects.filter(pk=victim.cart_item.pk, amount=2).exists()

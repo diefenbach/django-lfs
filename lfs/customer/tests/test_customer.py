@@ -104,7 +104,7 @@ class TestLogin:
         assert response["Location"] == reverse("lfs_shop_view")
 
     def test_logging_out(self, client, jane):
-        response = client.get(reverse("lfs_logout"))
+        response = client.post(reverse("lfs_logout"))
 
         assert response["Location"] == reverse("lfs_shop_view")
         assert not logged_in_user(client).is_authenticated

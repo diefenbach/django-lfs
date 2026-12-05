@@ -7,12 +7,13 @@ from django.contrib.auth import update_session_auth_hash
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import PasswordChangeForm
 from django.contrib.auth.models import User
-from django.http import HttpRequest
+from django.http import HttpRequest, HttpResponse
 from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.shortcuts import get_object_or_404
 from django.shortcuts import render
 from django.utils.translation import gettext_lazy as _
+from django.views.decorators.http import require_POST
 
 # lfs imports
 import lfs
@@ -141,11 +142,12 @@ def login(request, template_name="lfs/customer/login.html"):
     )
 
 
-def logout(request):
-    """Custom method to logout a user.
+@require_POST
+def logout(request: HttpRequest) -> HttpResponse:
+    """Log the user out and redirect to the shop with a message.
 
-    The reason to use a custom logout method is just to provide a login and a
-    logoutmethod on one place.
+    Only POST (with CSRF token) is accepted, any other method gets 405 like Django's own LogoutView: a GET could be
+    sent by an <img> on a foreign page and log the customer out.
     """
     from django.contrib.auth import logout
 
