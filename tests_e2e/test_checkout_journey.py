@@ -232,6 +232,21 @@ def test_visitor_redeems_a_voucher(visitor_page: Page, rose_bush: Product, stand
     assert voucher.used_amount == 1
 
 
+def test_buying_after_emptying_the_cart_in_another_tab_places_no_order(
+    visitor_page: Page, rose_bush: Product, standard_shipping
+) -> None:
+    go_to_review(visitor_page)
+    other_tab = visitor_page.context.new_page()
+    other_tab.goto("/cart/", wait_until="load")
+    other_tab.get_by_role("link", name="Remove").click()
+    expect(other_tab.get_by_role("link", name="Rose Bush")).to_have_count(0)
+
+    visitor_page.get_by_role("button", name="Buy now").click()
+
+    expect(visitor_page.get_by_text("There is nothing to checkout")).to_be_visible()
+    assert Order.objects.count() == 0
+
+
 def test_an_unknown_voucher_is_refused(visitor_page: Page, rose_bush: Product, standard_shipping, voucher) -> None:
     go_to_review(visitor_page)
     review = visitor_page.get_by_role("main")
