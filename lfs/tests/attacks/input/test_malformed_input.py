@@ -190,19 +190,11 @@ def test_junk_input_gets_no_server_error_and_changes_nothing(customer_client, cu
     assert _state(customer) == before
 
 
-INTEGER_NAN = "get_clean_quantity_value calls int() on nan/inf (500 instead of quantity 1)"
-DECIMAL_NAN = "get_clean_quantity_value lets nan/inf through (nan stored as NULL, inf breaks the cart page)"
-
-
 @pytest.mark.parametrize(
     "quantity_field, quantity",
     [
-        *[(QUANTITY_FIELD_INTEGER, q) for q in (NULL, "-5", "abc", LONG)],
-        pytest.param(QUANTITY_FIELD_INTEGER, "nan", marks=_xfail(INTEGER_NAN)),
-        pytest.param(QUANTITY_FIELD_INTEGER, "1e309", marks=_xfail(INTEGER_NAN)),
-        *[(QUANTITY_FIELD_DECIMAL_2, q) for q in (NULL, "-5", "abc", LONG)],
-        pytest.param(QUANTITY_FIELD_DECIMAL_2, "nan", marks=_xfail(DECIMAL_NAN)),
-        pytest.param(QUANTITY_FIELD_DECIMAL_2, "1e309", marks=_xfail(DECIMAL_NAN)),
+        *[(QUANTITY_FIELD_INTEGER, q) for q in (NULL, "-5", "abc", LONG, "nan", "1e309")],
+        *[(QUANTITY_FIELD_DECIMAL_2, q) for q in (NULL, "-5", "abc", LONG, "nan", "1e309")],
     ],
 )
 def test_junk_quantity_puts_a_valid_amount_into_the_cart(product, quantity_field, quantity):
@@ -219,10 +211,6 @@ def test_junk_quantity_puts_a_valid_amount_into_the_cart(product, quantity_field
     assert visitor.get("/cart/").status_code == 200
 
 
-@_xfail(
-    "an anonymous visitor's quantity nan on a decimal product is stored as NULL and breaks the management's "
-    "cart and customer lists (500)"
-)
 @pytest.mark.parametrize("url", ["/manage/carts", "/manage/customers/"])
 def test_a_visitors_nan_quantity_does_not_break_the_management_lists(manager_client, product, url):
     product.type_of_quantity_field = QUANTITY_FIELD_DECIMAL_2

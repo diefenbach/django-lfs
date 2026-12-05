@@ -89,10 +89,6 @@ class TestForgedAmountsWhenAdding:
 
         assert amounts() == [1]
 
-    @pytest.mark.xfail(
-        strict=True,
-        reason=f"add_to_cart crashes with OverflowError/ValueError (500) on quantity inf/nan, {TODO}",
-    )
     @pytest.mark.parametrize("quantity", ["inf", "-inf", "nan", "1e400"])
     def test_an_attacker_sending_an_infinite_amount_gets_no_server_error_and_no_item(self, anon, product, quantity):
         response = add(anon, product, quantity=quantity)
@@ -119,9 +115,6 @@ class TestForgedAmountsWhenRefreshing:
 
         assert amounts() == expected
 
-    @pytest.mark.xfail(
-        strict=True, reason=f"refresh_cart crashes with OverflowError/ValueError (500) on inf/nan, {TODO}"
-    )
     @pytest.mark.parametrize("amount", ["inf", "nan"])
     def test_an_attacker_sending_an_infinite_amount_gets_no_server_error(self, anon, product, amount):
         add(anon, product)
