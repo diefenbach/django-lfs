@@ -120,12 +120,16 @@ document.addEventListener('DOMContentLoaded', function() {
 // The save pill (manage/snippets/save_pill.html) shows only while its form differs from the values it was loaded
 // with, or from the start when the page shows the form with errors; leaving the page then asks first, except by saving
 // or by Cancel, which loads the page again. A text editor compares with the content it was set up with, because its
-// textarea is only written on submit.
+// textarea is only written on submit. Hidden fields are no input of the manager (the sidebar search keeps its text in
+// one) and do not count.
 const loadedFormStates = new WeakMap();
 let leavingForm = null;
 
 function formState(form) {
-    return JSON.stringify([...new FormData(form)].map(([name, value]) => [name, value instanceof File ? value.name : value]));
+    const hidden = new Set([...form.querySelectorAll('input[type="hidden"]')].map((input) => input.name));
+    return JSON.stringify([...new FormData(form)]
+        .filter(([name]) => !hidden.has(name))
+        .map(([name, value]) => [name, value instanceof File ? value.name : value]));
 }
 
 function hasUnsavedChanges(form) {
