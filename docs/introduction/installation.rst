@@ -79,7 +79,6 @@ Add LFS to an existing Django project
     LOGIN_REDIRECT_URL = "/manage/dashboard/"
 
     SITE_ID = 1
-    SESSION_SERIALIZER = "lfs.core.pickle_serializer.PickleSerializer"
 
     # LFS's migrations use AutoField ids; with BigAutoField (the default of startproject) Django would want to
     # change every LFS table.
