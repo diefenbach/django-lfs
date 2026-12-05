@@ -1,6 +1,10 @@
 {% load i18n %}
 {% load lfs_tags %}
 {# The products just added, one row each, and their total; add_accessory_to_cart returns this part alone. #}
+{# Its message, e.g. that the accessory was cut to its stock: the shop's messages above are not swapped by htmx. #}
+{% if message %}
+    <div class="alert alert-warning" role="alert">{{ message }}</div>
+{% endif %}
 <div class="atc-list">
     {% for cart_item in cart_items %}
         <div class="atc-row">

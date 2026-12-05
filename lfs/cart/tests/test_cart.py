@@ -347,6 +347,19 @@ class TestAddedToCart:
         assert items_of(the_cart()) == [("Spade", 1), ("Rake", 3)]
         assert response.context["total"] == 25.0
 
+    def test_an_accessory_cut_to_its_stock_tells_the_customer_so(self, client, product, tax):
+        rake = Product.objects.create(
+            name="Rake", slug="rake", price=5, tax=tax, active=True, manage_stock_amount=True, stock_amount=1
+        )
+        add(client, product)
+
+        response = client.post(
+            reverse("lfs_add_accessory_to_cart", args=[rake.pk]), {"quantity": 5}, headers={"HX-Request": "true"}
+        )
+
+        assert items_of(the_cart()) == [("Spade", 1), ("Rake", 1)]
+        assert "Sorry, but &#x27;Rake&#x27; is only one time available." in response.content.decode()
+
     def test_an_accessory_is_added_to_a_new_cart_when_there_is_none(self, client, tax):
         """The session may have expired since the page was loaded; this raised an AttributeError (500)."""
         rake = Product.objects.create(name="Rake", slug="rake", price=5, tax=tax, active=True)

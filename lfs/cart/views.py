@@ -188,9 +188,12 @@ def added_to_cart(request, template_name="lfs/cart/added_to_cart.html"):
     )
 
 
-def added_to_cart_items(request, template_name="lfs/cart/added_to_cart_items.html"):
+def added_to_cart_items(
+    request: HttpRequest, template_name: str = "lfs/cart/added_to_cart_items.html", message: str = ""
+) -> str:
     """
-    Displays the added items for the added-to-cart view.
+    Displays the added items for the added-to-cart view, with ``message`` (e.g. that an accessory was cut to its
+    stock) above them.
     """
     total = 0
     cart_items = []
@@ -216,6 +219,7 @@ def added_to_cart_items(request, template_name="lfs/cart/added_to_cart_items.htm
         context={
             "total": total,
             "cart_items": cart_items,
+            "message": message,
         },
     )
 
@@ -254,7 +258,8 @@ def add_accessory_to_cart(request: HttpRequest, product_id: int) -> HttpResponse
 
     A configurable product is not added: the customer is sent to its page to
     configure it (with ``HX-Redirect`` for htmx). Raises Http404 for a product
-    that is not for sale. Limits the amount to the stock like add_to_cart.
+    that is not for sale. Limits the amount to the stock like add_to_cart; the message saying so stands above the
+    returned items.
 
     Only POST (with CSRF token) is accepted, any other method gets 405: a GET could be sent by an <img> on a foreign
     page and put any product into the visitor's cart.
@@ -284,13 +289,13 @@ def add_accessory_to_cart(request: HttpRequest, product_id: int) -> HttpResponse
     session_cart_items = request.session.get("cart_items", [])
     cart = cart_utils.get_or_create_cart(request)
     cart_item = cart.add(product=product, amount=quantity)
-    _limit_to_stock(cart_item)
+    message = _limit_to_stock(cart_item)
 
     if cart_item.pk not in session_cart_items:
         request.session["cart_items"] = session_cart_items + [cart_item.pk]
 
     cart_changed.send(cart, request=request)
-    return HttpResponse(added_to_cart_items(request))
+    return HttpResponse(added_to_cart_items(request, message=message))
 
 
 def _number_property_value(prop: Property, raw: str) -> tuple[float | None, str | None]:
