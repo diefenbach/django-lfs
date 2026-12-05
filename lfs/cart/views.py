@@ -330,11 +330,12 @@ def _number_property_value(prop: Property, raw: str) -> tuple[float | None, str 
 def _select_property_error(prop: Property, value: str) -> str | None:
     """Return the error to show when ``value`` is no option of the select property ``prop``, else None.
 
-    A property that is not required may be left at the product page's "---".
+    A property that is not required may be left at the product page's "---". Only ASCII digits are taken as an
+    option's id: ``isdigit()`` alone also accepts digits such as "²", which the database cannot look up.
     """
     if not prop.required and value == "---":
         return None
-    if value.isdigit() and prop.options.filter(pk=value).exists():
+    if value.isascii() and value.isdigit() and prop.options.filter(pk=value).exists():
         return None
     return _("Please choose a valid %(name)s.") % {"name": prop.title}
 

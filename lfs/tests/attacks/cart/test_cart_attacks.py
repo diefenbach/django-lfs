@@ -344,6 +344,19 @@ class TestConfigurableProducts:
 
         assert not CartItemPropertyValue.objects.filter(value=value).exists()
 
+    @pytest.mark.parametrize("value", ["²", "٣", "１"])
+    def test_an_attacker_choosing_a_unicode_digit_gets_the_normal_error(self, anon, shirt, value):
+        """str.isdigit() is true for these: "²" made the lookup fail with 500, the others were taken as option ids."""
+        response = anon.post(
+            reverse("lfs_add_to_cart"),
+            {"action": "add-to-cart", "product_id": shirt["product"].pk, shirt["colour"]: value, shirt["length"]: "60"},
+            headers={"Accept": "application/json"},
+        )
+
+        assert response.status_code == 422
+        assert response.json()["errors"] == {shirt["colour"]: "Please choose a valid Colour."}
+        assert not CartItem.objects.exists()
+
     def test_an_attacker_cannot_lower_the_price_with_the_option_of_another_property(self, anon, request_, shirt):
         add(anon, shirt["product"], **{shirt["colour"]: shirt["without_box"].pk, shirt["length"]: "60"})
 
