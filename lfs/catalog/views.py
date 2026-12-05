@@ -9,6 +9,7 @@ from django.utils.http import content_disposition_header, url_has_allowed_host_a
 from django.http import Http404
 from django.http import HttpRequest
 from django.http import HttpResponse
+from django.http import HttpResponseBadRequest
 from django.http import HttpResponseRedirect
 from django.shortcuts import render
 from django.template.loader import render_to_string
@@ -49,12 +50,14 @@ def file_download(request, language=None, file_id=None):
     return response
 
 
-def select_variant(request):
+def select_variant(request: HttpRequest) -> HttpResponse:
     """This is called via an ajax call if the combination of properties are
     changed.
+
+    Raises Http404 if ``variant_id`` names no product.
     """
     variant_id = request.POST.get("variant_id")
-    variant = Product.objects.get(pk=variant_id)
+    variant = lfs_get_object_or_404(Product, pk=variant_id)
     msg = _("The product has been changed according to your selection.")
 
     result = json.dumps(
@@ -69,12 +72,19 @@ def select_variant(request):
 
 
 def calculate_packing(
-    request, id, quantity=None, with_properties=False, as_string=False, template_name="lfs/catalog/packing_result.html"
-):
+    request: HttpRequest,
+    id: str,
+    quantity: float | None = None,
+    with_properties: bool = False,
+    as_string: bool = False,
+    template_name: str = "lfs/catalog/packing_result.html",
+) -> HttpResponse | str:
     """Calculates the actual amount of pieces to buy on base on packing
     information.
+
+    Returns the rendered HTML if ``as_string`` is set, else a JSON response. Raises Http404 if ``id`` names no product.
     """
-    product = Product.objects.get(pk=id)
+    product = lfs_get_object_or_404(Product, pk=id)
 
     if quantity is None:
         try:
@@ -120,11 +130,13 @@ def calculate_packing(
     return HttpResponse(result, content_type="application/json")
 
 
-def calculate_price(request, id):
+def calculate_price(request: HttpRequest, id: str) -> HttpResponse:
     """Calculates the price of the product on base of choosen properties after
     a customer has selected a property on product view.
+
+    Raises Http404 if ``id`` names no product.
     """
-    product = Product.objects.get(pk=id)
+    product = lfs_get_object_or_404(Product, pk=id)
     property_price = _calculate_property_price(request)
 
     if product.for_sale:
@@ -159,16 +171,18 @@ def calculate_price(request, id):
     return HttpResponse(result, content_type="application/json")
 
 
-def select_variant_from_properties(request):
+def select_variant_from_properties(request: HttpRequest) -> HttpResponse:
     """
     This is called via an ajax call if the combination of properties are
     changed.
+
+    Answers with an empty response if ``product_id`` names no product (or is no id at all).
     """
     product_id = request.POST.get("product_id")
 
     try:
         variant = Product.objects.get(pk=product_id)
-    except Product.DoesNotExist:
+    except (Product.DoesNotExist, ValueError):
         return HttpResponse("")
     else:
         product = variant.parent
@@ -193,13 +207,20 @@ def select_variant_from_properties(request):
     return HttpResponse(result, content_type="application/json")
 
 
-def set_number_filter(request):
+def set_number_filter(request: HttpRequest) -> HttpResponse:
+    """Saves the number filter (``min`` and ``max`` of a property) to the session and redirects to the category.
+
+    Answers with 400 and leaves the filter unchanged if ``min`` or ``max`` is not a number.
+    """
+    try:
+        pmin = lfs.core.utils.atof(request.POST.get("min", 1))
+        pmax = lfs.core.utils.atof(request.POST.get("max", 1))
+    except ValueError:
+        return HttpResponseBadRequest()
+
     product_filter = request.session.get("product-filter", {})
     if product_filter.get("number-filter") is None:
         product_filter["number-filter"] = {}
-
-    pmin = lfs.core.utils.atof(request.POST.get("min", 1))
-    pmax = lfs.core.utils.atof(request.POST.get("max", 1))
 
     property_id = request.POST.get("property_id")
     property_group_id = request.POST.get("property_group_id")
