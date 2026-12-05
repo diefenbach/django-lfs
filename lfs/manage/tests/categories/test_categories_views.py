@@ -152,9 +152,9 @@ class TestCategory:
         assert f'href="{reverse("lfs_manage_static_block", kwargs={"id": guide.id})}?next={url}"' in html
         assert f'href="{reverse("lfs_manage_static_block", kwargs={"id": intro.id})}"' not in html
 
-    def test_marks_the_static_block_selects_for_search_with_the_saved_block(self, manager):
-        """The page turns these selects into searchable ones and shows a block's other users only while the saved
-        block is chosen, so each select must say which block is saved."""
+    def test_each_static_block_select_names_the_saved_block(self, manager):
+        """The page shows a block's other users only while the saved block is chosen, so each select must say which
+        block is saved."""
         guide = StaticBlock.objects.create(name="Guide", html="<p>Guide</p>")
         lights = category("Lights")
         Category.objects.filter(pk=lights.pk).update(static_block_below=guide)
@@ -163,9 +163,7 @@ class TestCategory:
 
         above = re.search(r'<select name="static_block_above"[^>]*>', html).group(0)
         below = re.search(r'<select name="static_block_below"[^>]*>', html).group(0)
-        assert " data-static-block-select" in above
         assert 'data-saved-value=""' in above
-        assert " data-static-block-select" in below
         assert f'data-saved-value="{guide.id}"' in below
 
     def test_names_the_other_categories_that_use_the_chosen_static_block(self, manager):
