@@ -30,7 +30,7 @@
                 </div>
             </div>
             {% for cart_item in cart_items %}
-                <div class="row">
+                <div class="row cart-item">
                     <div class="col-6 col-lg-1 image">
                         {% if cart_item.product.get_image.image %}
                             <a href="{{ cart_item.product.get_absolute_url }}">
@@ -103,6 +103,9 @@
 
                         <a href="{% url 'lfs_delete_cart_item' cart_item.obj.id %}" class="delete-cart-item ps-2" aria-label="{% trans 'Remove' %}">
                             <i class="bi bi-trash3-fill text-secondary" aria-hidden="true"></i>
+                            <span class="spinner-border spinner-border-sm text-secondary" role="status" hidden>
+                                <span class="visually-hidden">{% trans 'Loading...' %}</span>
+                            </span>
                         </a>
                     </div>
                 </div>
