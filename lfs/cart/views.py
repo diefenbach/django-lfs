@@ -455,10 +455,13 @@ def delete_cart_item(request, cart_item_id):
     return HttpResponse(cart_inline(request))
 
 
-def refresh_cart(request):
+def refresh_cart(request: HttpRequest) -> HttpResponse:
     """
     Refreshes the cart after some changes has been taken place, e.g.: the
     amount of a product or shipping/payment method.
+
+    A posted shipping or payment method that is inactive or not valid for the customer is replaced by the valid
+    default; an unknown id raises Http404. Saves the customer and the cart items.
     """
     cart = cart_utils.get_cart(request)
     if not cart:
@@ -531,6 +534,8 @@ def refresh_cart(request):
     payment_method_id = request.POST.get("payment_method")
     if payment_method_id:
         customer.selected_payment_method = get_object_or_404(PaymentMethod, pk=payment_method_id)
+    # Like the shipping method above: an inactive method or one not valid for the customer becomes the default.
+    payment_utils.update_to_valid_payment_method(request, customer)
 
     # Last but not least we save the customer ...
     customer.save()

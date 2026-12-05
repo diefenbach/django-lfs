@@ -80,10 +80,6 @@ class TestInactiveMethods:
         assert order.shipping_method != cheap
         assert order.price == pytest.approx(101)
 
-    @pytest.mark.xfail(
-        strict=True,
-        reason=f"refresh_cart stores any payment method from POST without checking it is active and valid, {TODO}",
-    )
     def test_an_attacker_choosing_an_inactive_payment_method_in_the_cart_does_not_get_it(
         self, customer_client, customer
     ):
