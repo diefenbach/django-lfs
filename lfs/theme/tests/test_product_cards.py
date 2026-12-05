@@ -7,7 +7,7 @@ import pytest
 from django.urls import reverse
 from lfs.catalog.models import Category, Image, Product
 
-from lfs_theme.tests.test_product_images import png
+from lfs.theme.tests.test_product_images import png
 
 VOID = {
     "area",

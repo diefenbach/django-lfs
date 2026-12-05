@@ -4,7 +4,7 @@ import re
 
 from django.urls import reverse
 
-from lfs_theme.tests.test_product_images import png
+from lfs.theme.tests.test_product_images import png
 from lfs.core.models import Shop
 
 BASE = "http://testserver"

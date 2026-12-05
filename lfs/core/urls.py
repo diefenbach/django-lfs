@@ -28,6 +28,8 @@ urlpatterns = [
     re_path(r"", include("lfs.search.urls")),
     # Contact
     re_path(r"", include("lfs_contact.urls")),
+    # The theme loads the mobile menu from here instead of putting it into every page.
+    re_path(r"^theme/", include("lfs.theme.urls")),
     # Shop
     re_path(r"^$", views.shop_view, name="lfs_shop_view"),
     # Robots

@@ -2,7 +2,7 @@
 
 from django.urls import reverse
 
-from lfs_theme.tests.test_category_page import head_meta
+from lfs.theme.tests.test_category_page import head_meta
 
 
 def test_page_has_title_type_and_the_share_card(client, page):

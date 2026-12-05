@@ -107,8 +107,7 @@ def test_thumbnails_use_the_alt_field_else_the_product_name_with_their_number(cl
 
 def test_a_single_image_has_no_thumbnail_row(client, product):
     """A lone thumbnail only repeats the main image and switches to nothing."""
-    for image in product.get_images()[1:]:
-        image.delete()
+    product.images.exclude(position=0).delete()
 
     main, thumbnails = page_images(client, product)
 

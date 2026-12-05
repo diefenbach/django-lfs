@@ -5,7 +5,7 @@ import re
 from django.urls import reverse
 from django.utils import translation
 
-from lfs_theme.tests.test_category_page import head_meta
+from lfs.theme.tests.test_category_page import head_meta
 
 
 # The shop name from the core fixture lfs_shop.xml, which the theme appends to page titles.

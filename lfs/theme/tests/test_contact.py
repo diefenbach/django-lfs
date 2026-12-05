@@ -5,7 +5,7 @@ from django.core.management import call_command
 from django.urls import reverse
 from django.utils import translation
 
-from lfs_theme.tests.test_titles import title_and_og
+from lfs.theme.tests.test_titles import title_and_og
 
 
 @pytest.fixture

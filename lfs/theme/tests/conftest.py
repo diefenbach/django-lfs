@@ -19,7 +19,7 @@ from lfs.manufacturer.models import Manufacturer
 from lfs.marketing.models import Topseller
 from lfs.page.models import Page
 from lfs.portlet.models import FilterPortlet
-from lfs_theme.tests.test_product_images import png
+from lfs.theme.tests.test_product_images import png
 
 
 @pytest.fixture

@@ -5,7 +5,7 @@ from django.template.loader import render_to_string
 from django.views.decorators.cache import cache_control
 from django.views.decorators.http import require_GET
 
-from lfs_theme.navigation import get_category_tree
+from lfs.theme.navigation import get_category_tree
 
 
 @require_GET

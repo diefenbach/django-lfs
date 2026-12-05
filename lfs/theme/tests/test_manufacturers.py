@@ -5,9 +5,9 @@ import re
 from django.urls import reverse
 from django.utils import translation
 
-from lfs_theme.tests.test_category_page import BASE, head_meta
-from lfs_theme.tests.test_product_images import png
-from lfs_theme.tests.test_titles import title_and_og
+from lfs.theme.tests.test_category_page import BASE, head_meta
+from lfs.theme.tests.test_product_images import png
+from lfs.theme.tests.test_titles import title_and_og
 
 from lfs.catalog.models import Product
 from lfs.manufacturer.models import Manufacturer

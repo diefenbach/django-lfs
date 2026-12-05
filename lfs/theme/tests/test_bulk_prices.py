@@ -59,7 +59,7 @@ def decking(transactional_db):
     """A 3 m decking board at 10.00 per piece, 9.50 from 15 pieces and 9.00 from 30, with the add-on installed."""
     with override_settings(
         INSTALLED_APPS=[*settings.INSTALLED_APPS, "lfs_bulk_prices"],
-        ROOT_URLCONF="lfs_theme.tests.urls_with_bulk_prices",
+        ROOT_URLCONF="lfs.theme.tests.urls_with_bulk_prices",
     ):
         from lfs_bulk_prices.models import BulkPrice
 

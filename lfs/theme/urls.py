@@ -2,7 +2,7 @@
 
 from django.urls import path
 
-from lfs_theme import views
+from lfs.theme import views
 
 urlpatterns = [
     path("mobile-menu/", views.mobile_menu, name="lfs_theme_mobile_menu"),
