@@ -124,13 +124,18 @@ def store_begin_checkout_tracking(request):
         request.session["begin_checkout_tracking"] = snapshot
 
 
+def has_nothing_to_check_out(request: HttpRequest) -> bool:
+    """Whether the current customer has no cart or a cart without items; the checkout then sends them to the cart,
+    which says it is empty."""
+    cart = cart_utils.get_cart(request)
+    return cart is None or not cart.get_items()
+
+
 def checkout_dispatcher(request):
     """Dispatcher to display the correct checkout form"""
     shop = lfs.core.utils.get_default_shop(request)
-    cart = cart_utils.get_cart(request)
-
-    if cart is None or not cart.get_items():
-        return empty_page_checkout(request)
+    if has_nothing_to_check_out(request):
+        return HttpResponseRedirect(reverse("lfs_cart"))
 
     store_begin_checkout_tracking(request)
 
@@ -251,17 +256,6 @@ def terms_confirmed(request: HttpRequest, checkout_form: forms.Form) -> bool:
     # A list like every form error; add_error() is not possible, the form has no field confirm_toc.
     checkout_form.errors["confirm_toc"] = checkout_form.error_class([_("Please confirm our terms and conditions")])
     return False
-
-
-def empty_page_checkout(request, template_name="lfs/checkout/empty_page_checkout.html"):
-    """ """
-    return render(
-        request,
-        template_name,
-        {
-            "shopping_url": reverse("lfs_shop_view"),
-        },
-    )
 
 
 def thank_you(request, template_name="lfs/checkout/thank_you_page.html"):
