@@ -1414,6 +1414,10 @@ msgid "Edit static block"
 msgstr "Statischen Block bearbeiten"
 
 #: manage/static_blocks/forms.py
+msgid "Save first to edit this block"
+msgstr "Erst speichern, um diesen Block zu bearbeiten"
+
+#: manage/static_blocks/forms.py
 msgid "Also used in:"
 msgstr "Auch verwendet in:"
 
