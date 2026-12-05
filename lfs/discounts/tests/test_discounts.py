@@ -100,6 +100,23 @@ class TestValue:
 
         assert valid(request_)["Lamps"]["price_gross"] == pytest.approx(8.0)
 
+    @pytest.mark.parametrize("amount, expected", [(1, 10.0), (3, 30.0)])
+    def test_an_absolute_product_discount_is_taken_off_each_piece(self, request_, amount, expected):
+        add_to_cart(request_, 100.0)
+        lamp = add_to_cart(request_, 40.0, amount=amount)
+        lamps = discount("Lamps", value=10.0)
+        lamps.products.add(lamp)
+
+        assert valid(request_)["Lamps"]["price_gross"] == pytest.approx(expected)
+
+    def test_an_absolute_product_discount_takes_at_most_the_line_price(self, request_):
+        add_to_cart(request_, 100.0)
+        lamp = add_to_cart(request_, 4.0, amount=3)
+        lamps = discount("Lamps", value=10.0)
+        lamps.products.add(lamp)
+
+        assert valid(request_)["Lamps"]["price_gross"] == pytest.approx(12.0)
+
     def test_the_tax_is_split_off_the_gross_value(self, request_):
         add_to_cart(request_, 100.0)
         discount(value=11.9, tax=Tax.objects.create(rate=19))
@@ -161,3 +178,17 @@ class TestDiscountsInTheOrder:
         item = order.items.get(product_name="Summer")
         assert (item.price_gross, item.price_net, item.tax) == pytest.approx((-11.9, -10.0, -1.9))
         assert order.price == pytest.approx(100.0 - 11.9)
+
+    def test_an_absolute_product_discount_lowers_the_order_by_its_value_per_piece(self, request_):
+        lamp = add_to_cart(request_, 40.0, amount=3)
+        lamps = discount("Lamps", value=10.0, tax=Tax.objects.create(rate=25))
+        lamps.products.add(lamp)
+        customer = customer_utils.get_or_create_customer(request_)
+        customer.selected_invoice_address.email = "jane@example.com"
+        customer.selected_invoice_address.save()
+
+        order = add_order(request_)
+
+        item = order.items.get(product_name="Lamps")
+        assert (item.price_gross, item.price_net, item.tax) == pytest.approx((-30.0, -24.0, -6.0))
+        assert order.price == pytest.approx(120.0 - 30.0)

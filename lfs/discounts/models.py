@@ -1,5 +1,6 @@
 # django imports
 from django.db import models
+from django.http import HttpRequest
 from django.utils.translation import gettext_lazy as _
 
 # lfs imports
@@ -73,8 +74,13 @@ class Discount(models.Model, Criteria):
         """Returns the net price of the discount."""
         return self.get_price_gross(request, product) - self.get_tax(request, product)
 
-    def get_price_gross(self, request, product=None):
-        """Returns the gross price of the discount."""
+    def get_price_gross(self, request: HttpRequest, product: Product | None = None) -> float:
+        """Return the gross price of the discount.
+
+        A discount limited to products applies to the cart lines of those products: an absolute one takes its value
+        off each piece, but never more than the line costs; a percentage one takes its share of the line. Without
+        products, an absolute discount is its value once, a percentage one a share of the cart (or ``product``).
+        """
         # if products exists then discount is applied per product
         if self.products.exists():
             cart = lfs.cart.utils.get_cart(request)
@@ -85,7 +91,7 @@ class Discount(models.Model, Criteria):
                 if items.exists():
                     for item in items.filter(product__in=self.products.all()):
                         if self.type == DISCOUNT_TYPE_ABSOLUTE:
-                            total += self.value
+                            total += min(self.value * item.amount, item.get_price_gross(request))
                         else:
                             total += item.get_price_gross(request) * (self.value / 100)
                 return total
