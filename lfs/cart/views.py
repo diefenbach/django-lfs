@@ -245,6 +245,7 @@ def _limit_to_stock(cart_item: CartItem) -> str:
 
 
 # Actions
+@require_POST
 def add_accessory_to_cart(request: HttpRequest, product_id: int) -> HttpResponse:
     """
     Adds the product with passed product_id as an accessory to the cart and
@@ -254,6 +255,9 @@ def add_accessory_to_cart(request: HttpRequest, product_id: int) -> HttpResponse
     A configurable product is not added: the customer is sent to its page to
     configure it (with ``HX-Redirect`` for htmx). Raises Http404 for a product
     that is not for sale. Limits the amount to the stock like add_to_cart.
+
+    Only POST (with CSRF token) is accepted, any other method gets 405: a GET could be sent by an <img> on a foreign
+    page and put any product into the visitor's cart.
     """
     product = lfs_get_object_or_404(Product, pk=product_id)
     # for product with variants add default variant
