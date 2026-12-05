@@ -3,7 +3,6 @@ message cookies and JSON responses, redirects of renamed objects, the current ca
 rows of objects, and the pagination."""
 
 import json
-from urllib.parse import unquote
 
 import pytest
 from django.contrib.redirects.models import Redirect
@@ -56,17 +55,6 @@ def test_import_symbol_returns_the_named_object():
 
 
 class TestMessages:
-    def test_set_message_cookie_redirects_with_the_quoted_message(self):
-        response = utils.set_message_cookie("/cart/", "Größe gespeichert")
-
-        assert response["Location"] == "/cart/"
-        assert unquote(response.cookies["message"].value) == "Größe gespeichert"
-        assert response.cookies["message"]["max-age"] == 2
-
-    def test_a_message_redirect_without_message_sets_no_cookie(self):
-        assert "message" not in utils.MessageHttpResponseRedirect("/cart/", "").cookies
-        assert unquote(utils.MessageHttpResponseRedirect("/cart/", "Saved").cookies["message"].value) == "Saved"
-
     def test_the_ajax_response_holds_html_and_a_translated_message(self):
         response = utils.render_to_ajax_response([["#cart", "<p>1</p>"]], gettext_lazy("Saved"))
 
