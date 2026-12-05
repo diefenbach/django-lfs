@@ -302,3 +302,11 @@ def test_forged_get_to_the_product_form_dispatcher_does_not_change_the_cart(cust
     customer_client.get("/product-form-dispatcher/", {"action": "add-to-cart", "product_id": product.id})
 
     assert CartItem.objects.get().amount == 1
+
+
+@pytest.mark.django_db
+def test_forged_get_refresh_cart_keeps_the_items(customer_client, customer):
+    """refresh_cart reads a missing amount as 0, so a GET without any amount would delete every item."""
+    customer_client.get("/refresh-cart/")
+
+    assert CartItem.objects.get().amount == 1

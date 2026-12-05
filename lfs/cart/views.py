@@ -505,10 +505,14 @@ def delete_cart_item(request: HttpRequest, cart_item_id: str) -> HttpResponse:
     return HttpResponse(cart_inline(request))
 
 
+@require_POST
 def refresh_cart(request: HttpRequest) -> HttpResponse:
     """
     Refreshes the cart after some changes has been taken place, e.g.: the
     amount of a product or shipping/payment method.
+
+    Only POST (with CSRF token) is accepted, any other method gets 405: an amount missing from the request counts as
+    0, so a GET from an <img> on a foreign page would delete every item.
 
     A posted shipping or payment method is taken only if it is valid for the customer; an inactive, invalid, unknown
     or malformed id is ignored. Saves the customer and the cart items. Raises Http404 if there is no cart or
