@@ -2,7 +2,7 @@
 {% trans "Please, review the articles you've bought in our shop." %}
 
 {% for item in order_items %}
-    {{ item.product_name }}: http://{{ site.domain }}{% url 'reviews_add' content_type_id item.product_id %}
+    {{ item.product_name }}: {{ site }}{% url 'reviews_add' content_type_id item.product_id %}
 {% endfor %}
 
 {% email_text_footer %}

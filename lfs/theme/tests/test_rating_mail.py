@@ -4,6 +4,7 @@ import datetime
 
 import pytest
 from django.contrib.contenttypes.models import ContentType
+from django.contrib.sites.models import Site
 from django.core import mail
 from django.core.management import call_command
 from django.urls import reverse
@@ -23,17 +24,36 @@ def manager(client, admin_user, db):
     return client
 
 
-def test_rating_mail_skips_a_deleted_product(manager):
-    """An order item keeps its name when its product is deleted; the mail used to list it with a dead review link."""
-    lamp = Product.objects.create(name="Lamp", slug="lamp")
-    chair = Product.objects.create(name="Chair", slug="chair")
+def closed_order(*products: Product) -> Order:
+    """Create an order of the products that was closed long enough ago to get a rating mail."""
     address = Address.objects.create()
     order = Order.objects.create(
         invoice_address=address, shipping_address=address, customer_email="customer@example.com", state=CLOSED
     )
     Order.objects.filter(pk=order.pk).update(state_modified=timezone.now() - datetime.timedelta(days=20))
-    OrderItem.objects.create(order=order, product=lamp, product_name="Lamp", product_amount=1)
-    OrderItem.objects.create(order=order, product=chair, product_name="Chair", product_amount=1)
+    for product in products:
+        OrderItem.objects.create(order=order, product=product, product_name=product.name, product_amount=1)
+    return order
+
+
+def test_rating_mail_links_to_the_review_form_on_the_shops_domain(manager, settings):
+    Site.objects.filter(id=settings.SITE_ID).update(domain="shop.example")
+    lamp = Product.objects.create(name="Lamp", slug="lamp")
+    closed_order(lamp)
+
+    manager.post(reverse("lfs_send_rating_mails"))
+
+    [message] = mail.outbox
+    url = "http://shop.example" + reverse("reviews_add", args=[ContentType.objects.get_for_model(Product).id, lamp.id])
+    assert f"Lamp: {url}" in message.body
+    assert f'href="{url}"' in message.alternatives[0][0]
+
+
+def test_rating_mail_skips_a_deleted_product(manager):
+    """An order item keeps its name when its product is deleted; the mail used to list it with a dead review link."""
+    lamp = Product.objects.create(name="Lamp", slug="lamp")
+    chair = Product.objects.create(name="Chair", slug="chair")
+    closed_order(lamp, chair)
     chair_link = reverse("reviews_add", args=[ContentType.objects.get_for_model(Product).id, chair.id])
     chair.delete()
 
