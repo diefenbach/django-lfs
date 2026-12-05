@@ -4,11 +4,11 @@ page, and the ajax requests that update the customer while they fill in the form
 
 import json
 import re
-from urllib.parse import unquote
 
 import pytest
 from django.contrib.auth.models import User
 from django.core import mail
+from django.contrib.messages import get_messages
 from django.urls import reverse
 
 from lfs.addresses.models import Address
@@ -377,7 +377,9 @@ class TestStepsWithoutItems:
         response = customer_client.post(reverse("lfs_checkout_check_and_pay"), {"confirm_toc": "on"})
 
         assert response["Location"] == reverse("lfs_cart")
-        assert unquote(response.cookies["message"].value) == "Your cart is empty, no order has been placed."
+        assert [str(m) for m in get_messages(response.wsgi_request)] == [
+            "Your cart is empty, no order has been placed."
+        ]
 
     def test_check_and_pay_without_a_cart_sends_the_customer_to_the_empty_cart(self, customer_client):
         Cart.objects.all().delete()

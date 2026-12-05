@@ -138,7 +138,8 @@ def test_number_field_shows_unit_inside_and_range_below(client, gate):
 
 
 def test_without_javascript_the_product_page_says_why_the_gate_was_not_added(client, gate):
-    """The server sends the customer back to the product page with the reason in a cookie; the page must show it."""
+    """The server sends the customer back to the product page with the reason as an error message; the page must
+    show it as one."""
     width = field(properties(client), "Width").attrs["name"]
 
     response = client.post(
@@ -147,12 +148,13 @@ def test_without_javascript_the_product_page_says_why_the_gate_was_not_added(cli
 
     tree = Tree()
     tree.feed(response.content.decode())
-    [notice] = tree.root.find_all(lambda e: "cookie-message" in e.classes)
+    [notice] = tree.root.find_all(lambda e: "shop-message" in e.classes)
     assert notice.text.strip() == "Width must be given."
+    assert "alert-danger" in notice.classes
 
 
 def test_the_product_page_shows_no_notice_without_a_message(client, gate):
     tree = Tree()
     tree.feed(client.get(reverse("lfs_product", kwargs={"slug": "gate"})).content.decode())
 
-    assert not tree.root.find_all(lambda e: "cookie-message" in e.classes)
+    assert not tree.root.find_all(lambda e: "shop-message" in e.classes)

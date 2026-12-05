@@ -1,5 +1,6 @@
 import json
 
+from django.contrib import messages
 from django.contrib.auth.models import User
 from django.urls import reverse
 from django import forms
@@ -65,9 +66,8 @@ def login(request, template_name="lfs/checkout/login.html"):
             cart_utils.update_cart_after_login(request)
             customer_utils.update_customer_after_login(request)
 
-            return lfs.core.utils.set_message_cookie(
-                reverse("lfs_checkout_addresses"), msg=_("You have been logged in.")
-            )
+            messages.success(request, _("You have been logged in."))
+            return HttpResponseRedirect(reverse("lfs_checkout_addresses"))
 
     elif request.POST.get("action") == "register":
         register_form = RegisterForm(data=request.POST)
@@ -95,9 +95,8 @@ def login(request, template_name="lfs/checkout/login.html"):
             cart_utils.update_cart_after_login(request)
             customer_utils.update_customer_after_login(request)
 
-            return lfs.core.utils.set_message_cookie(
-                reverse("lfs_checkout_addresses"), msg=_("You have been registered and logged in.")
-            )
+            messages.success(request, _("You have been registered and logged in."))
+            return HttpResponseRedirect(reverse("lfs_checkout_addresses"))
 
     return render(
         request,

@@ -3,11 +3,11 @@ and by ajax), the packing calculation, and file downloads."""
 
 import json
 from types import SimpleNamespace
-from urllib.parse import unquote
 
 import pytest
 from django.contrib.auth.models import User
 from django.core.files.base import ContentFile
+from django.contrib.messages import get_messages
 from django.urls import reverse
 from django.utils import translation
 
@@ -122,7 +122,9 @@ class TestSwitchingVariants:
         )
 
         assert response["Location"] == shirt.red_shirt.get_absolute_url()
-        assert unquote(response.cookies["message"].value) == "The chosen combination of properties is not deliverable."
+        assert [str(m) for m in get_messages(response.wsgi_request)] == [
+            "The chosen combination of properties is not deliverable."
+        ]
 
     def test_the_message_about_an_undeliverable_combination_is_translated(self, client, shirt):
         with translation.override("de"):
@@ -130,10 +132,9 @@ class TestSwitchingVariants:
                 reverse("lfs_product_dispatcher"), {"product_id": shirt.product.pk, shirt.field: shirt.green.pk}
             )
 
-        assert (
-            unquote(response.cookies["message"].value)
-            == "Die gewählte Kombination von Eigenschaften ist nicht lieferbar"
-        )
+        assert [str(m) for m in get_messages(response.wsgi_request)] == [
+            "Die gewählte Kombination von Eigenschaften ist nicht lieferbar"
+        ]
 
     def test_a_product_without_variants_stays_where_it_is(self, client):
         product = Product.objects.create(name="Plain", slug="plain", active=True)

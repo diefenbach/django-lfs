@@ -2,6 +2,7 @@
 import json
 
 # django imports
+from django.contrib import messages as django_messages
 from django.core.exceptions import ObjectDoesNotExist
 from django.urls import reverse
 from django.http import Http404
@@ -415,7 +416,8 @@ def add_to_cart(request: HttpRequest, product_id: int | str | None = None) -> Ht
     if errors:
         if "application/json" in request.headers.get("Accept", ""):
             return JsonResponse({"errors": errors}, status=422)
-        return lfs.core.utils.set_message_cookie(product.get_absolute_url(), " ".join(errors.values()))
+        django_messages.error(request, " ".join(errors.values()))
+        return HttpResponseRedirect(product.get_absolute_url())
 
     if product.get_active_packing_unit():
         quantity = product.get_amount_by_packages(quantity)
@@ -478,9 +480,8 @@ def add_to_cart(request: HttpRequest, product_id: int | str | None = None) -> Ht
 
     message = " ".join(m for m in messages if m)
     if message:
-        return lfs.core.utils.set_message_cookie(reverse(url_name), message)
-    else:
-        return HttpResponseRedirect(reverse(url_name))
+        django_messages.warning(request, message)
+    return HttpResponseRedirect(reverse(url_name))
 
 
 @require_POST

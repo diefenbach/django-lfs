@@ -120,14 +120,16 @@
     {% endif %}
 
     <div class="container">
-        {# A message LFS put into a cookie before redirecting here, e.g. "You have been logged in.". #}
-        {% cookie_message as message %}
-        {% if message %}
-            <div class="cookie-message alert alert-info alert-dismissible fade show" role="alert">
+        {% comment %}
+        Django messages, e.g. "You have been logged in." after a redirect; main.js fades them out. Bootstrap calls the
+        alert for the level "error" "danger".
+        {% endcomment %}
+        {% for message in messages %}
+            <div class="shop-message alert alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.level_tag }}{% endif %} alert-dismissible fade show" role="alert">
                 {{ message }}
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{% trans 'Close' %}"></button>
             </div>
-        {% endif %}
+        {% endfor %}
         {% comment %}Above the columns: below xl the portlet slots stand above the content column.{% endcomment %}
         {% block page_header %}{% endblock %}
         {% block wrapper %}

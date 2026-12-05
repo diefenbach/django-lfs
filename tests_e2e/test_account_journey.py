@@ -108,7 +108,7 @@ def test_a_wrong_old_password_does_not_change_the_password(visitor_page: Page, c
 
 
 def test_the_page_after_the_login_says_so_and_the_next_page_does_not(visitor_page: Page, customer: Customer) -> None:
-    """The message cookie lives two seconds; the next page within them must not repeat the message."""
+    """Django deletes a message once a page has shown it; the next page must not repeat it."""
     log_in(visitor_page, "jane@example.com", "Secret-pass-42")
     expect(visitor_page.get_by_role("alert")).to_have_text("You have been logged in.")
 

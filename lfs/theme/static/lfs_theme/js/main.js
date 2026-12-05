@@ -24,29 +24,27 @@ const updateCartBadge = (count) => {
     });
 };
 
-/** How long the cookie message stays, in milliseconds, before it fades out. */
+/** How long a message stays, in milliseconds, before it fades out. */
 const MESSAGE_DELAY = 5000;
 
-/** The cookie message (see base.html): delete its cookie so that the next page does not show it again, and close
- * it after MESSAGE_DELAY; the time starts again when the mouse or the keyboard focus leaves it. */
-const initCookieMessage = () => {
-    const message = document.querySelector('.cookie-message');
-    if (!message) return;
-    document.cookie = 'message=; Max-Age=0; path=/';
-
-    let timeout = null;
-    const stop = () => clearTimeout(timeout);
-    const start = () => {
-        stop();
-        if (message.matches(':hover, :focus-within')) return;
-        timeout = setTimeout(() => bootstrap.Alert.getOrCreateInstance(message).close(), MESSAGE_DELAY);
-    };
-    message.addEventListener('mouseenter', stop);
-    message.addEventListener('focusin', stop);
-    message.addEventListener('mouseleave', start);
-    // focusout fires before the focus moves on; wait until it has, so :focus-within is up to date.
-    message.addEventListener('focusout', () => setTimeout(start));
-    start();
+/** The Django messages (see base.html): close each after MESSAGE_DELAY; the time starts again when the mouse or the
+ * keyboard focus leaves it. */
+const initMessages = () => {
+    document.querySelectorAll('.shop-message').forEach((message) => {
+        let timeout = null;
+        const stop = () => clearTimeout(timeout);
+        const start = () => {
+            stop();
+            if (message.matches(':hover, :focus-within')) return;
+            timeout = setTimeout(() => bootstrap.Alert.getOrCreateInstance(message).close(), MESSAGE_DELAY);
+        };
+        message.addEventListener('mouseenter', stop);
+        message.addEventListener('focusin', stop);
+        message.addEventListener('mouseleave', start);
+        // focusout fires before the focus moves on; wait until it has, so :focus-within is up to date.
+        message.addEventListener('focusout', () => setTimeout(start));
+        start();
+    });
 };
 
 /** Live search: show matching products below the search field while typing. */
@@ -318,7 +316,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initNavigation();
     initMobileMenu();
 
-    initCookieMessage();
+    initMessages();
 
     // External links in the footer open in a new tab.
     document.querySelectorAll('#footer a[href^="https://"]').forEach((link) => {
