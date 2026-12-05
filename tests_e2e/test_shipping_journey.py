@@ -98,7 +98,7 @@ def test_another_country_gets_its_own_shipping_method_also_in_the_order(
     expect(visitor_page.get_by_text("Total: 27.40 EUR")).to_be_visible()
     visitor_page.get_by_role("button", name="Buy now").click()
 
-    expect(visitor_page.get_by_role("heading", name="Thank you!")).to_be_visible()
+    expect(visitor_page.get_by_role("heading", name="Thank you for your order!")).to_be_visible()
     order = Order.objects.get()
     assert (order.shipping_method, order.shipping_price) == (international, pytest.approx(14.9))
     assert order.shipping_address.country.code == "at"
