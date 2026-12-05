@@ -1,4 +1,4 @@
-// Cart page: change amounts, country, shipping and payment method, or delete items, without reloading.
+// Cart page: change amounts or delete items without reloading.
 
 document.addEventListener('DOMContentLoaded', () => {
     const container = document.getElementById('cart-inline');
@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     container.addEventListener('change', (event) => {
-        if (event.target.matches('.cart-amount, .cart-country, .cart-shipping-method, .cart-payment-method')) {
+        if (event.target.matches('.cart-amount')) {
             refresh();
         }
     });

@@ -1534,3 +1534,7 @@ msgstr "Ihre Bewertung hilft anderen Kunden bei der Auswahl."
 
 #~ msgid "Go to Shop"
 #~ msgstr "Weiter einkaufen"
+
+#: lfs_theme/templates/lfs/cart/cart_inline.html
+msgid "plus shipping costs"
+msgstr "zzgl. Versandkosten"

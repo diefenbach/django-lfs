@@ -167,116 +167,6 @@
                         </div>
                     </div>
                 {% endif %}
-                <h2 class="cart-title">{% trans 'Payment and shipping' %}</h2>
-                <div class="row">
-                    <div class="col-12 col-lg-2">
-                        <div class="cart-label-section">
-                            {% trans 'Country' %}
-                        </div>
-                    </div>
-                    <div class="col-12 col-lg-3">
-                        <select class="cart-country form-select"
-                                name="country">
-                            {% for country in countries %}
-                                <option {% if country.code == selected_country.code %}selected="selected"{% endif %}
-                                        value="{{ country.code }}">
-                                    {{ country.name }}
-                                </option>
-                            {% endfor %}
-                        </select>
-                    </div>
-                </div>
-                <div class="row cart-labels">
-                    <div class="col-2 offset-lg-6 text-end">
-                        {% trans 'Net Price' %}
-                    </div>
-                    <div class="col-2 text-end">
-                        {% trans 'VAT' %}
-                    </div>
-                    <div class="col-2 text-end">
-                        {% trans 'Total' %}
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-12 col-lg-2">
-                        <div class="cart-label-section">
-                            {% trans 'Shipping' %}
-                        </div>
-                    </div>
-                    <div class="col-12 col-lg-3">
-                        <select class="cart-shipping-method form-select"
-                                name="shipping_method">
-                            {% for shipping_method in shipping_methods %}
-                                <option {% if shipping_method.id == selected_shipping_method.id %}selected="selected"{% endif %}
-                                        value="{{ shipping_method.id }}">
-                                    {{ shipping_method.name }}
-                                </option>
-                            {% endfor %}
-                        </select>
-                    </div>
-                    <div class="col-4 col-lg-2 offset-lg-1">
-                        <div class="cart-label text-end">
-                            {% trans 'Price net' %}
-                        </div>
-                        <div class="text-end">
-                            {{ shipping_costs.price_net|currency:request }}
-                        </div>
-                    </div>
-                    <div class="col-4 col-lg-2">
-                        <div class="cart-label text-end">
-                            {% trans 'VAT' %}
-                        </div>
-                        <div class="text-end">
-                            {{ shipping_costs.tax|currency:request }}
-                        </div>
-                    </div>
-                    <div class="col-4 col-lg-2">
-                        <div class="cart-label text-end">{% trans 'Gross price' %}</div>
-                        <div class="text-end">
-                            {{ shipping_costs.price_gross|currency:request }}
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-12 col-lg-2">
-                        <div class="cart-label-section">
-                            {% trans 'Payment' %}
-                        </div>
-                    </div>
-                    <div class="col-12 col-lg-3">
-                        <select class="cart-payment-method form-select"
-                                name="payment_method">
-                            {% for payment_method in payment_methods %}
-                                <option {% if payment_method.id == selected_payment_method.id %}selected="selected"{% endif %}
-                                        value="{{ payment_method.id }}">
-                                    {{ payment_method.name }}
-                                </option>
-                            {% endfor %}
-                        </select>
-                    </div>
-                    <div class="col-4 col-lg-2 offset-lg-1">
-                        <div class="cart-label text-end">
-                            {% trans 'Price net' %}
-                        </div>
-                        <div class="text-end">
-                            {{ payment_costs.price_net|currency:request }}
-                        </div>
-                    </div>
-                    <div class="col-4 col-lg-2">
-                        <div class="cart-label text-end">
-                            {% trans 'VAT' %}
-                        </div>
-                        <div class="text-end">
-                            {{ payment_costs.tax|currency:request }}
-                        </div>
-                    </div>
-                    <div class="col-4 col-lg-2">
-                        <div class="cart-label text-end">{% trans 'Gross price' %}</div>
-                        <div class="text-end">
-                            {{ payment_costs.price_gross|currency:request }}
-                        </div>
-                    </div>
-                </div>
                 <div class="row">
                     <div class="col-12 text-end total">
                         {% trans 'Total' %}:
@@ -287,6 +177,11 @@
                     <div class="col-12 text-end small">
                         {% trans 'Inclusive VAT' %}:
                         {{ cart_tax|currency }}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12 text-end small">
+                        {% trans 'plus shipping costs' %}
                     </div>
                 </div>
                 <div class="mt-5 d-flex justify-content-end gap-2">

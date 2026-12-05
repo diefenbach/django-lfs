@@ -98,12 +98,7 @@ def message_of(response) -> str:
 
 def refresh(client, item: CartItem, amount, **extra):
     """Send the cart form, as the cart page does after a change."""
-    data = {
-        "amount-cart-item_%s" % item.pk: amount,
-        "shipping_method": ShippingMethod.objects.first().pk,
-        "payment_method": PaymentMethod.objects.first().pk,
-        **extra,
-    }
+    data = {"amount-cart-item_%s" % item.pk: amount, **extra}
     return client.post(reverse("lfs_refresh_cart"), data)
 
 
@@ -410,6 +405,20 @@ class TestTheCart:
         assert client.get(reverse("lfs_cart")).context["cart_items"] == []
         assert not CartItem.objects.exists()
 
+    def test_shows_the_goods_without_shipping_and_payment_which_the_checkout_adds(self, client, product, shipping):
+        PaymentMethod.objects.filter(name="Prepayment").update(price=2, tax=shipping.tax)
+        add(client, product, 2)
+
+        content = client.get(reverse("lfs_cart")).content.decode()
+
+        for field in ("country", "shipping_method", "payment_method"):
+            assert f'name="{field}"' not in content
+        # 2 x 10.00, without the shipping method's 1.00 and the payment method's 2.00
+        text = " ".join(content.split())
+        assert "Total: 20.00 EUR" in text
+        assert "Inclusive VAT: 3.19 EUR" in text
+        assert "plus shipping costs" in text
+
     def test_without_a_cart_offers_to_go_on_shopping_in_the_last_category(self, client):
         category = Category.objects.create(name="Garden", slug="garden")
         session = client.session
@@ -501,21 +510,32 @@ class TestRefreshing:
         """Created before the item: LFS caches the active shipping methods when the cart is first used."""
         return ShippingMethod.objects.create(name="Express", active=True, price=5, tax=tax)
 
-    def test_keeps_the_chosen_shipping_and_payment_method(self, client, express, item):
+    def test_keeps_a_shipping_and_payment_method_sent_by_a_theme_that_still_offers_them(self, client, express, item):
         prepayment = PaymentMethod.objects.get(name="Prepayment")
 
         refresh(client, item, 1, shipping_method=express.pk, payment_method=prepayment.pk)
 
-        response = client.get(reverse("lfs_cart"))
-        assert response.context["selected_shipping_method"] == express
-        assert response.context["selected_payment_method"] == prepayment
+        customer = Customer.objects.get()
+        assert (customer.selected_shipping_method, customer.selected_payment_method) == (express, prepayment)
+
+    def test_a_change_of_the_amount_keeps_the_chosen_shipping_and_payment_method(self, client, express, item):
+        prepayment = PaymentMethod.objects.get(name="Prepayment")
+        refresh(client, item, 1, shipping_method=express.pk, payment_method=prepayment.pk)
+
+        response = refresh(client, item, 2)
+
+        customer = Customer.objects.get()
+        assert "Total: 20.00 EUR" in " ".join(json.loads(response.content)["html"].split())
+        assert (customer.selected_shipping_method, customer.selected_payment_method) == (express, prepayment)
 
     def test_a_shipping_method_that_cannot_be_used_is_replaced(self, client, item, tax):
         closed = ShippingMethod.objects.create(name="Closed", active=False, price=5, tax=tax)
 
         refresh(client, item, 1, shipping_method=closed.pk)
 
-        assert client.get(reverse("lfs_cart")).context["selected_shipping_method"] != closed
+        customer = Customer.objects.get()
+        assert customer.selected_shipping_method is not None
+        assert customer.selected_shipping_method != closed
 
     def test_a_chosen_country_becomes_the_country_of_both_addresses(self, client, item):
         response = refresh(client, item, 1, country="at")
@@ -524,7 +544,7 @@ class TestRefreshing:
         assert response.status_code == 200
         assert customer.selected_shipping_address.country.code == "at"
         assert customer.selected_invoice_address.country.code == "at"
-        assert client.get(reverse("lfs_cart")).context["selected_country"].code == "at"
+        assert customer.selected_country.code == "at"
 
     def test_without_a_cart_there_is_nothing_to_refresh(self, client):
         assert client.post(reverse("lfs_refresh_cart"), {}).status_code == 404

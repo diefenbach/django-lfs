@@ -40,8 +40,8 @@ def test_the_cart_takes_no_more_than_the_stock(visitor_page: Page, rose_bush: Pr
         amount.press("Tab")
 
     expect(visitor_page.get_by_label("Amount")).to_have_value("2")
-    # 2 x 12.50 plus 4.90 shipping
-    expect(visitor_page.get_by_text("Total: 29.90 EUR")).to_be_visible()
+    # 2 x 12.50; the checkout adds the shipping costs
+    expect(visitor_page.get_by_text("Total: 25.00 EUR")).to_be_visible()
     assert [item.amount for item in CartItem.objects.all()] == [2]
 
 
