@@ -13,8 +13,8 @@ from lfs.customer.forms import sign_form_start
 
 
 def notices(response) -> list[str]:
-    """The texts of the cookie message alerts on the page of ``response``."""
-    return re.findall(r'<div class="cookie-message[^"]*"[^>]*>(.*?)</div>', response.content.decode(), re.S)
+    """The texts of the cookie message alerts on the page of ``response``, without their close buttons."""
+    return re.findall(r'<div class="cookie-message[^"]*"[^>]*>\s*(.*?)\s*<button', response.content.decode(), re.S)
 
 
 @pytest.fixture
