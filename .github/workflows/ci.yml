@@ -48,7 +48,7 @@ jobs:
           python-version: "3.12"
           enable-cache: true
           cache-dependency-glob: pyproject.toml
-      - run: uv sync --group dev
+      - run: uv sync --locked --group dev
       - run: >-
           uv run --with lfs-bulk-prices --with lfs-cookie-consent --with lfs-gtm --with lfs-paypal
           pytest -n auto -p no:cacheprovider -rs lfs/theme
