@@ -210,7 +210,7 @@ def set_number_filter(request):
     product_filter["number-filter"][key] = {
         "property_id": property_id,
         "property_group_id": property_group_id,
-        "value": (pmin, pmax),
+        "value": [pmin, pmax],
     }
     request.session["product-filter"] = product_filter
 

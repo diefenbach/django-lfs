@@ -5,6 +5,7 @@ import json
 from django.core.exceptions import ObjectDoesNotExist
 from django.urls import reverse
 from django.http import Http404
+from django.http import HttpRequest
 from django.http import HttpResponse
 from django.http import HttpResponseRedirect
 from django.http import JsonResponse
@@ -171,12 +172,25 @@ def cart_inline(request, template_name="lfs/cart/cart_inline.html"):
     )
 
 
+def _added_cart_items(request: HttpRequest) -> list[CartItem]:
+    """Return the items that were just added, in the order they were added; ``session["cart_items"]`` holds their ids.
+
+    Only items of the current cart count, so an item removed since then is left out.
+    """
+    ids = request.session.get("cart_items", [])
+    cart = cart_utils.get_cart(request)
+    if not ids or cart is None:
+        return []
+    items = CartItem.objects.filter(cart=cart, pk__in=ids).select_related("product").in_bulk()
+    return [items[pk] for pk in ids if pk in items]
+
+
 def added_to_cart(request, template_name="lfs/cart/added_to_cart.html"):
     """
     Displays the product that has been added to the cart along with the
     selected accessories.
     """
-    cart_items = request.session.get("cart_items", [])
+    cart_items = _added_cart_items(request)
     try:
         accessories = cart_items[0].product.get_accessories()
     except IndexError:
@@ -203,7 +217,7 @@ def added_to_cart_items(request, template_name="lfs/cart/added_to_cart_items.htm
     """
     total = 0
     cart_items = []
-    for cart_item in request.session.get("cart_items", []):
+    for cart_item in _added_cart_items(request):
         total += cart_item.get_price_gross(request)
         product = cart_item.product
         quantity = product.get_clean_quantity(cart_item.amount)
@@ -254,15 +268,8 @@ def add_accessory_to_cart(request, product_id):
     cart = cart_utils.get_cart(request)
     cart_item = cart.add(product=product, amount=quantity)
 
-    # Update session
-    if cart_item not in session_cart_items:
-        session_cart_items.append(cart_item)
-    else:
-        for session_cart_item in session_cart_items:
-            if cart_item.product == session_cart_item.product:
-                session_cart_item.amount += quantity
-
-    request.session["cart_items"] = session_cart_items
+    if cart_item.pk not in session_cart_items:
+        request.session["cart_items"] = session_cart_items + [cart_item.pk]
 
     cart_changed.send(cart, request=request)
     return HttpResponse(added_to_cart_items(request))
@@ -416,7 +423,7 @@ def add_to_cart(request, product_id=None):
             cart_items.append(cart_item)
 
     # Store cart items for retrieval within added_to_cart.
-    request.session["cart_items"] = cart_items
+    request.session["cart_items"] = [cart_item.pk for cart_item in cart_items]
 
     # Store cart items for tracking
     request.session["added_to_cart_tracking"] = cart_utils.cart_items_to_tracking_snapshot(request, cart_items)

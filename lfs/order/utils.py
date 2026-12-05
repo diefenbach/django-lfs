@@ -196,7 +196,7 @@ def add_order(request):
 
     # Note: Save order for later use in thank you page. The order will be
     # removed from the session if the thank you page has been called.
-    request.session["order"] = order
+    request.session["order"] = order.pk
 
     ong = import_symbol(lfs_setting("LFS_ORDER_NUMBER_GENERATOR"))
     try:

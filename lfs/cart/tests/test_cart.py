@@ -318,6 +318,15 @@ class TestAddedToCart:
         assert response.context["shopping_url"] == "/category-garden/"
         assert response.context["total"] == 20.0
 
+    def test_adding_the_product_again_shows_the_amount_now_in_the_cart(self, client, product):
+        add(client, product, 2)
+        add(client, product, 3)
+
+        response = client.get(reverse("lfs_added_to_cart"))
+
+        assert [i["quantity"] for i in response.context["cart_items"]] == [5]
+        assert response.context["total"] == 50.0
+
     def test_an_accessory_can_be_added_from_there(self, client, product, tax):
         rake = Product.objects.create(name="Rake", slug="rake", price=5, tax=tax, active=True)
         add(client, product)
@@ -603,3 +612,4 @@ class TestPriceCalculation:
         assert response.context["cart"].get_price_gross(response.wsgi_request) == 10.0
         failures = [r for r in caplog.records if r.name == "lfs.cart.models" and r.exc_info]
         assert failures and "sign" in failures[0].getMessage()
+
