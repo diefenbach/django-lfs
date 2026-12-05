@@ -2,6 +2,8 @@
 amounts, someone else's cart items, products that are not for sale, invalid choices for configurable products, and
 POST fields that try to set a price. Each test asserts that the cart in the database stays as the shop allows."""
 
+from urllib.parse import unquote
+
 import pytest
 from django.test import Client
 from django.urls import reverse
@@ -237,19 +239,22 @@ class TestStockOfAccessories:
         ProductAccessories.objects.create(product=product, accessory=rake, quantity=1)
         return rake
 
-    @pytest.mark.xfail(strict=True, reason=f"add_accessory_to_cart does not limit the amount to the stock, {TODO}")
     def test_an_attacker_cannot_add_more_of_an_accessory_than_in_stock(self, anon, rake):
         anon.post(reverse("lfs_add_accessory_to_cart", args=[rake.pk]), {"quantity": 50})
 
         assert sum(amounts(rake)) <= 2
 
-    @pytest.mark.xfail(
-        strict=True, reason=f"add_to_cart does not limit the amount of an accessory to its stock, {TODO}"
-    )
     def test_an_attacker_cannot_add_more_of_an_accessory_than_in_stock_with_the_product(self, anon, product, rake):
-        add(anon, product, **{f"accessory-{rake.pk}": "on", f"quantity-{rake.pk}": 50})
+        response = add(anon, product, **{f"accessory-{rake.pk}": "on", f"quantity-{rake.pk}": 50})
 
         assert sum(amounts(rake)) <= 2
+        assert "Rake" in unquote(response.cookies["message"].value)
+
+    def test_an_accessory_within_its_stock_is_added_with_the_chosen_amount(self, anon, product, rake):
+        add(anon, product, **{f"accessory-{rake.pk}": "on", f"quantity-{rake.pk}": 2})
+
+        assert amounts(rake) == [2]
+        assert amounts(product) == [1]
 
 
 class TestConfigurableProducts:
