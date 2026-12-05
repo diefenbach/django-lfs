@@ -91,7 +91,6 @@ JUNK_REQUESTS = [
         "post",
         "/refresh-cart/",
         {"country": "zz"},
-        marks=_xfail("refresh_cart uses Country.objects.get without 404 (500 for an unknown country)"),
         id="refresh-cart-unknown-country",
     ),
     pytest.param(
