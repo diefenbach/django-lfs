@@ -37,6 +37,23 @@ jobs:
       - run: uv run --group e2e playwright install --with-deps chromium
       - run: bin/test-e2e
 
+  unit:
+    # The unit tests on the newer Python versions LFS supports; the job "test" runs everything on 3.12.
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          enable-cache: true
+          cache-dependency-glob: pyproject.toml
+      - run: uv sync --locked --group dev
+      - run: bin/test
+
   theme-with-addons:
     # The theme's tests of the add-ons' markup skip themselves without the add-on; here they run. The add-ons are not
     # in the dev group because they depend on django-lfs themselves; uv keeps the local django-lfs.
