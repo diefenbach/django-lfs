@@ -266,3 +266,24 @@ def test_an_unknown_voucher_is_refused(visitor_page: Page, rose_bush: Product, s
     review.get_by_role("button", name="Buy now").click()
     expect(visitor_page.get_by_role("heading", name="Thank you for your order!")).to_be_visible()
     assert (Order.objects.get().voucher_number, Order.objects.get().price) == ("", pytest.approx(17.40))
+
+
+def test_the_buy_button_spins_and_is_locked_while_the_order_is_sent(
+    visitor_page: Page, rose_bush: Product, standard_shipping: ShippingMethod
+) -> None:
+    """A second click while the shop answers must not send the order twice; the spinner shows it is working."""
+    start_checkout(visitor_page)
+    visitor_page.get_by_role("main").get_by_role("link", name="Checkout").click()
+    fill_invoice_address(visitor_page)
+    visitor_page.get_by_role("button", name="Next").click()
+    visitor_page.get_by_role("radio", name="Prepayment").check()
+    visitor_page.get_by_role("button", name="Next").click()
+
+    # Keep the order from going out, so the page stays as the visitor sees it while the shop is still working. The
+    # listener on window runs after the theme's listener on document has reacted to the submit.
+    visitor_page.evaluate("window.addEventListener('submit', (event) => event.preventDefault())")
+    buy = visitor_page.get_by_role("button", name="Buy now")
+    buy.click()
+
+    expect(visitor_page.locator("#loading-spinner")).to_be_visible()
+    expect(buy).to_be_disabled()
