@@ -70,3 +70,25 @@ def test_the_search_finds_a_block_by_name_and_saving_stores_it(manager_page: Pag
     lights.refresh_from_db()
     assert lights.static_block_below.name == "Lamp guide"
     assert lights.static_block_above is None
+
+
+def test_after_a_rejected_save_the_text_follows_the_chosen_block(manager_page: Page, shop) -> None:
+    """A rejected save shows the posted block, not the saved one; the text about the saved block's users must not show
+    under it."""
+    guide = StaticBlock.objects.create(name="Guide", html="<p>Guide</p>")
+    intro = StaticBlock.objects.create(name="Intro", html="<p>Intro</p>")
+    lamp = Product.objects.create(name="Lamp", slug="lamp", static_block=guide)
+    Product.objects.create(name="Bulb", slug="bulb", static_block=guide)
+    back = reverse("lfs_manage_product_data", kwargs={"id": lamp.id})
+    manager_page.goto(back)
+
+    choose(manager_page, "Static block", "intro", "Intro")
+    manager_page.get_by_label("Slug").fill("lamp shade")
+    manager_page.get_by_role("button", name="Save", exact=True).click()
+
+    expect(manager_page.locator(".invalid-feedback")).to_be_visible()
+    expect(manager_page.locator(".ts-control .item")).to_have_text("Intro")
+    expect(manager_page.get_by_title("Edit static block")).to_have_attribute(
+        "href", f"/manage/static-block/{intro.id}/data?next={back}"
+    )
+    expect(manager_page.get_by_text("Also used in: Bulb")).to_be_hidden()

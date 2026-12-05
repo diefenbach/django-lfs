@@ -1,8 +1,10 @@
 """Forms of the static blocks, and the select with which other pages (category, product, shop) choose a block."""
 
+from typing import Any
 from urllib.parse import urlencode
 
 from django import forms
+from django.forms.renderers import BaseRenderer
 from django.db.models import Model, Q
 from django.urls import reverse
 from django.utils.html import format_html, format_html_join
@@ -30,11 +32,13 @@ class SelectWithEditLink(forms.Select):
     page can follow a new choice before it is saved; with nothing chosen the button is hidden.
     """
 
-    def __init__(self, edit_url: str, *args, **kwargs):
+    def __init__(self, edit_url: str, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
         self.edit_url = edit_url
 
-    def render(self, name, value, attrs=None, renderer=None) -> str:
+    def render(
+        self, name: str, value: Any, attrs: dict[str, Any] | None = None, renderer: BaseRenderer | None = None
+    ) -> str:
         """Return the select and the button in one input group."""
         select = super().render(name, value, attrs, renderer)
         label = _("Edit static block")

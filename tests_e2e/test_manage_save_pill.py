@@ -139,3 +139,21 @@ def test_removing_a_criterion_is_stored_with_the_save_pill(manager_page: Page, s
 
     expect(pill).to_be_hidden()
     assert list(summer.get_criteria()) == []
+
+
+def test_going_back_shows_the_stored_values_not_the_ones_given_up(manager_page: Page, shop) -> None:
+    """Going back to a page that is loaded again, browsers put the values typed before leaving back into the form,
+    unseen by the pill and the widgets set up on the inputs. The manager gave them up on leaving."""
+    decking = Category.objects.create(name="Decking", slug="decking", meta_title="Old title")
+    manager_page.on("dialog", lambda dialog: dialog.accept())
+    manager_page.goto(f"/manage/category/{decking.id}/seo")
+    manager_page.get_by_label("Meta title").fill("New title")
+    manager_page.get_by_role("tab", name="View").click()
+    expect(manager_page.get_by_label("Show all products")).to_be_visible()
+
+    manager_page.go_back()
+    manager_page.wait_for_load_state("load")
+    manager_page.wait_for_timeout(200)  # the browser puts values back right after the load event
+
+    expect(manager_page.get_by_label("Meta title")).to_have_value("Old title")
+    expect(manager_page.locator(".lfs-action-bar")).to_be_hidden()
