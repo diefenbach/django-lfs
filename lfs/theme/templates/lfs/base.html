@@ -82,7 +82,12 @@
                                 </li>
                             {% endif %}
                             <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="{% url 'lfs_logout' %}">{% trans 'Logout' %}</a></li>
+                            <li>
+                                <form action="{% url 'lfs_logout' %}" method="post">
+                                    {% csrf_token %}
+                                    <button class="dropdown-item" type="submit">{% trans 'Logout' %}</button>
+                                </form>
+                            </li>
                         </ul>
                     </div>
                 {% elif not ANON_ONLY %}

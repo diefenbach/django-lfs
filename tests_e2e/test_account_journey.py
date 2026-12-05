@@ -25,10 +25,21 @@ def log_in(page: Page, email: str, password: str) -> None:
 
 
 def log_out(page: Page) -> None:
-    """Logs out through the account menu in the header."""
+    """Logs out through the account menu in the header (a small POST form, the logout view refuses GET)."""
     page.get_by_role("button", name="My account").click()
-    page.get_by_role("link", name="Logout").click()
+    page.get_by_role("button", name="Logout").click()
     expect(page.get_by_role("banner").get_by_role("link", name="Login")).to_be_visible()
+
+
+def test_customer_logs_out_through_the_account_menu(visitor_page: Page, customer: Customer) -> None:
+    log_in(visitor_page, "jane@example.com", "Secret-pass-42")
+
+    log_out(visitor_page)
+
+    expect(visitor_page.get_by_role("alert")).to_have_text("You have been logged out.")
+    # The session is gone, not only the menu: the account page asks for the login again.
+    visitor_page.goto("/my-account/")
+    expect(visitor_page).to_have_url(re.compile(r"/login/"))
 
 
 def test_customer_changes_the_shipping_address(visitor_page: Page, customer: Customer) -> None:

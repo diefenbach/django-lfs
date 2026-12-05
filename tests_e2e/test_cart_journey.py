@@ -3,6 +3,7 @@ delete icon."""
 
 from playwright.sync_api import Page, Route, expect
 
+from lfs.cart.models import CartItem
 from lfs.catalog.models import Product
 
 
@@ -27,7 +28,7 @@ def test_the_line_shows_a_spinner_while_it_is_deleted(visitor_page: Page, rose_b
     held = hold_the_delete_request(visitor_page)
     line = visitor_page.locator(".cart-item").filter(has=visitor_page.get_by_role("link", name="Rose Bush"))
 
-    line.get_by_role("link", name="Remove").click()
+    line.get_by_role("button", name="Remove").click()
 
     expect(line.get_by_role("status")).to_be_visible()
     expect(line.locator(".bi-trash3-fill")).to_be_hidden()
@@ -36,13 +37,14 @@ def test_the_line_shows_a_spinner_while_it_is_deleted(visitor_page: Page, rose_b
     held[0].continue_()
     expect(visitor_page.get_by_role("heading", name="Your Cart is empty")).to_be_visible()
     expect(visitor_page.get_by_role("link", name="Rose Bush")).to_have_count(0)
+    assert not CartItem.objects.exists()
 
 
 def test_the_line_returns_to_normal_when_deleting_fails(visitor_page: Page, rose_bush: Product) -> None:
     open_cart_with_the_rose_bush(visitor_page)
     held = hold_the_delete_request(visitor_page)
     line = visitor_page.locator(".cart-item").filter(has=visitor_page.get_by_role("link", name="Rose Bush"))
-    line.get_by_role("link", name="Remove").click()
+    line.get_by_role("button", name="Remove").click()
     expect(line.get_by_role("status")).to_be_visible()
 
     held[0].abort()

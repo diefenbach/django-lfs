@@ -101,12 +101,12 @@
                         <div class="cart-label">{% trans 'Total' %}</div>
                         {{ cart_item.product_price_gross|currency }}
 
-                        <a href="{% url 'lfs_delete_cart_item' cart_item.obj.id %}" class="delete-cart-item ps-2" aria-label="{% trans 'Remove' %}">
+                        <button type="button" data-url="{% url 'lfs_delete_cart_item' cart_item.obj.id %}" class="delete-cart-item btn btn-link p-0 ps-2 align-baseline" aria-label="{% trans 'Remove' %}">
                             <i class="bi bi-trash3-fill text-secondary" aria-hidden="true"></i>
                             <span class="spinner-border spinner-border-sm text-secondary" role="status" hidden>
                                 <span class="visually-hidden">{% trans 'Loading...' %}</span>
                             </span>
-                        </a>
+                        </button>
                     </div>
                 </div>
                 <div class="row">
