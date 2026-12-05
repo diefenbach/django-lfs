@@ -94,13 +94,27 @@ class TestUpload:
         assert sorted(Image.objects.filter(content_id=None).values_list("title", flat=True)) == ["a.png", "b.png"]
         assert [r["success"] for r in response.json()["results"]] == [True, True]
 
-    def test_refuses_a_file_that_is_not_an_image(self, manager):
+    def test_refuses_a_file_that_is_not_an_image_and_keeps_the_others(self, manager):
         response = manager.post(
-            reverse("lfs_manage_images_add"), {"files[]": [SimpleUploadedFile("notes.txt", b"just text")]}
+            reverse("lfs_manage_images_add"), {"files[]": [SimpleUploadedFile("notes.txt", b"just text"), png("a.png")]}
         )
 
-        assert not Image.objects.exists()
-        assert response.json()["results"][0]["success"] is False
+        assert list(Image.objects.values_list("title", flat=True)) == ["a.png"]
+        assert [r["success"] for r in response.json()["results"]] == [False, True]
+
+    def test_a_failed_upload_shows_a_generic_message_and_logs_the_traceback(self, manager, caplog):
+        """The exception text can reveal paths and internals; it belongs in the log, not in the browser."""
+        with caplog.at_level("ERROR", logger="lfs.manage.images.views"):
+            response = manager.post(
+                reverse("lfs_manage_images_add"), {"files[]": [SimpleUploadedFile("notes.txt", b"just text")]}
+            )
+
+        result = response.json()["results"][0]
+        assert result["error"] == "The image could not be saved."
+        [record] = [r for r in caplog.records if r.name == "lfs.manage.images.views"]
+        assert "notes.txt" in record.getMessage()
+        assert record.exc_info is not None
+        assert str(record.exc_info[1]) not in result["error"]
 
 
 class TestDelete:
