@@ -1,0 +1,5 @@
+# Vendored third-party libraries are copied from npm (lfs/manage/package.json, lfs/theme/package.json); Dependabot
+# watches them through the package-lock files, so CodeQL skips their minified code.
+paths-ignore:
+  - lfs/manage/static/lfs/manage/vendor/**
+  - lfs/theme/static/lfs_theme/vendor/**
