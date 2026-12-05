@@ -54,6 +54,12 @@ def messages_of(response) -> list[str]:
     return [str(m) for m in get_messages(response.wsgi_request)]
 
 
+def shown_in_order(content: str, *texts: str) -> bool:
+    """Return whether the texts appear in the page in this order."""
+    positions = [content.index(text) for text in texts]
+    return positions == sorted(positions)
+
+
 class TestList:
     def test_shows_each_customer_with_orders_and_cart(self, manager):
         anna = customer("Anna")
@@ -147,6 +153,25 @@ class TestList:
         assert "customer-filters" not in manager.session
         assert response["Location"] == reverse("lfs_manage_customer", kwargs={"customer_id": anna.id})
 
+    def test_shows_the_newest_customer_first_by_default(self, manager):
+        old = customer("Old")
+        new = customer("New")
+
+        content = manager.get(LIST).content.decode()
+
+        assert shown_in_order(content, f"#{new.id}\n", f"#{old.id}\n")
+        assert '<i class="bi bi-sort-down"></i>' in content
+
+    def test_the_id_column_once_sorts_the_oldest_customer_first(self, manager):
+        old = customer("Old")
+        new = customer("New")
+
+        manager.get(reverse("lfs_set_customer_ordering", kwargs={"ordering": "id"}))
+        content = manager.get(LIST).content.decode()
+
+        assert shown_in_order(content, f"#{old.id}\n", f"#{new.id}\n")
+        assert '<i class="bi bi-sort-up"></i>' in content
+
     def test_ordering_by_a_column_and_again_reverses_it(self, manager):
         customer("Bob", lastname="Smith", email="b@example.com")
         customer("Anna", lastname="Young", email="c@example.com")
@@ -199,6 +224,23 @@ class TestCustomer:
         assert response.context["cart_price"] == 40.0
         content = response.content.decode()
         assert "Cart Value" in content and "Total Price" not in content
+
+    def test_the_sidebar_shows_the_newest_customer_first_by_default(self, manager):
+        old = customer("Old")
+        new = customer("New")
+
+        content = manager.get(reverse("lfs_manage_customer", kwargs={"customer_id": old.id})).content.decode()
+
+        assert shown_in_order(content, f"Customer #{new.id}<", f"Customer #{old.id}<")
+
+    def test_the_sidebar_follows_the_chosen_ordering(self, manager):
+        young = customer("Anna", lastname="Young")
+        adams = customer("Carl", lastname="Adams")
+
+        manager.get(reverse("lfs_set_customer_ordering", kwargs={"ordering": "lastname"}))
+        content = manager.get(reverse("lfs_manage_customer", kwargs={"customer_id": young.id})).content.decode()
+
+        assert shown_in_order(content, f"Customer #{adams.id}<", f"Customer #{young.id}<")
 
     def test_an_unknown_customer_is_not_found(self, manager):
         assert manager.get(reverse("lfs_manage_customer", kwargs={"customer_id": 99999})).status_code == 404
