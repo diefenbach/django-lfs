@@ -2,6 +2,7 @@
 payment (PayPal-like, order first) or after it, and sending the form a second time once the cart is gone."""
 
 import pytest
+from django.contrib.messages import get_messages
 from django.core import mail
 from django.shortcuts import redirect
 from django.urls import reverse
@@ -89,6 +90,7 @@ def test_sending_the_form_again_after_the_order_places_no_second_order(customer_
     response = customer_client.post(URL)
 
     assert response["Location"] == reverse("lfs_thank_you")
-    assert "message" not in response.cookies  # the message about an empty cart is only for an emptied cart
+    # The message about an empty cart is only for an emptied cart.
+    assert list(get_messages(response.wsgi_request)) == []
     assert Order.objects.count() == 1
     assert mail.outbox == []
