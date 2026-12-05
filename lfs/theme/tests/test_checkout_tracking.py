@@ -20,7 +20,7 @@ pytestmark = pytest.mark.skipif(not importlib.util.find_spec("lfs_gtm"), reason=
 
 @pytest.fixture
 def checkout_client(client, db):
-    """A visitor with a deck board in the cart who chose shipping and payment and sent that step."""
+    """A visitor with a deck board in the cart and an address who chose shipping and payment and sent that step."""
     call_command("loaddata", "lfs_shop.xml", verbosity=0)
     Site.objects.update_or_create(id=settings.SITE_ID, defaults={"domain": "shop.example", "name": "shop"})
     Shop.objects.update(checkout_type=CHECKOUT_TYPE_ANON)
@@ -28,6 +28,10 @@ def checkout_client(client, db):
     payment, _ = PaymentMethod.objects.get_or_create(name="Vorkasse", defaults={"active": True, "priority": 1})
     board = Product.objects.create(name="Terrassendiele", slug="terrassendiele", price=10, active=True)
     client.post(reverse("lfs_add_to_cart"), {"action": "add-to-cart", "product_id": board.id, "quantity": 2})
+    # Check and pay sends a visitor without a complete address back to the addresses step.
+    address = {"firstname": "Bob", "lastname": "Builder", "line1": "Main Street 1", "city": "Hamburg", "code": "20095"}
+    address.update({"country": "DE", "email": "bob@example.com", "phone": "040 1234"})
+    client.post(reverse("lfs_checkout_addresses"), {f"invoice-{key}": value for key, value in address.items()})
     Customer.objects.update(selected_shipping_method=shipping, selected_payment_method=payment)
     client.post(reverse("lfs_checkout_payment_and_shipping"))
     return client

@@ -3,8 +3,11 @@ that also chooses the methods: shipping and payment methods that are inactive or
 country, forged prices in the order form, and placing an order without terms, without addresses, without the login
 the shop asks for, or with someone else's address. Each test asserts the order that is (or is not) placed."""
 
+from urllib.parse import unquote
+
 import pytest
 from django.contrib.auth.models import User
+from django.http import HttpResponse
 from django.test import Client
 from django.urls import reverse
 
@@ -53,6 +56,16 @@ def only_for(method: ShippingMethod | PaymentMethod, country: str) -> None:
     criterion.value.add(Country.objects.get(code=country))
 
 
+def assert_sent_back_to_check_the_changed_method(response: HttpResponse) -> None:
+    """Placing the order replaced a method that is no longer valid: no order, but check and pay again, with a
+    message, so the customer sees the new method and price before buying."""
+    assert not Order.objects.exists()
+    assert response["Location"] == reverse("lfs_checkout_check_and_pay")
+    assert unquote(response.cookies["message"].value) == (
+        "Your shipping or payment method has been changed, please check your order."
+    )
+
+
 def the_customer(customer: Customer) -> Customer:
     return Customer.objects.get(pk=customer.pk)
 
@@ -80,10 +93,6 @@ class TestInactiveMethods:
         assert order.shipping_method != cheap
         assert order.price == pytest.approx(101)
 
-    @pytest.mark.xfail(
-        strict=True,
-        reason=f"refresh_cart stores any payment method from POST without checking it is active and valid, {TODO}",
-    )
     def test_an_attacker_choosing_an_inactive_payment_method_in_the_cart_does_not_get_it(
         self, customer_client, customer
     ):
@@ -119,15 +128,18 @@ class TestInactiveMethods:
         assert (order.shipping_method.active, order.payment_method.active) == (True, True)
         assert order.price == pytest.approx(101)
 
-    def test_an_attacker_sending_unknown_method_ids_to_the_cart_changes_nothing(self, customer_client, customer):
+    @pytest.mark.parametrize("method_id", ["99999", "abc"])
+    def test_an_attacker_sending_unknown_method_ids_to_the_cart_changes_nothing(
+        self, customer_client, customer, method_id
+    ):
         item = Cart.objects.get(user=customer.user).get_items()[0]
 
         response = customer_client.post(
             reverse("lfs_refresh_cart"),
-            {f"amount-cart-item_{item.pk}": 1, "shipping_method": 99999, "payment_method": 99999},
+            {f"amount-cart-item_{item.pk}": 1, "shipping_method": method_id, "payment_method": method_id},
         )
 
-        assert response.status_code == 404
+        assert response.status_code == 200
         customer = the_customer(customer)
         assert (customer.selected_shipping_method.name, customer.selected_payment_method_id) == ("Standard", BY_INVOICE)
 
@@ -144,7 +156,9 @@ class TestMethodsNotValidForTheCountry:
     def test_an_attacker_in_the_usa_choosing_domestic_shipping_in_the_cart_does_not_get_it(
         self, customer_client, customer, domestic
     ):
-        Address.objects.filter(pk=customer.selected_shipping_address.pk).update(country=Country.objects.get(code="us"))
+        Address.objects.filter(pk=customer.selected_shipping_address.pk).update(
+            country=Country.objects.get(code="us"), state="NY"
+        )
         item = Cart.objects.get(user=customer.user).get_items()[0]
 
         customer_client.post(
@@ -158,17 +172,15 @@ class TestMethodsNotValidForTheCountry:
     def test_an_attacker_in_the_usa_choosing_domestic_shipping_in_the_checkout_does_not_get_it(
         self, customer_client, customer, domestic
     ):
-        Address.objects.filter(pk=customer.selected_shipping_address.pk).update(country=Country.objects.get(code="us"))
+        Address.objects.filter(pk=customer.selected_shipping_address.pk).update(
+            country=Country.objects.get(code="us"), state="NY"
+        )
 
         customer_client.post(reverse("lfs_changed_checkout"), {"shipping-method": domestic.pk})
         place_order(customer_client)
 
         assert Order.objects.get().shipping_method != domestic
 
-    @pytest.mark.xfail(
-        strict=True,
-        reason=f"the addresses step keeps a shipping method that is not valid for the new country, {TODO}",
-    )
     def test_an_attacker_choosing_domestic_shipping_and_then_a_foreign_address_does_not_get_it(
         self, customer_client, customer, domestic
     ):
@@ -180,16 +192,13 @@ class TestMethodsNotValidForTheCountry:
             {**address_data("invoice", "US", code="10001", state="NY"), "no_shipping": ""},
         )
         customer_client.post(reverse("lfs_checkout_payment_and_shipping"))
+        assert_sent_back_to_check_the_changed_method(place_order(customer_client))
         place_order(customer_client)
 
         order = Order.objects.get()
         assert order.shipping_address.country.code == "us"
         assert order.shipping_method != domestic
 
-    @pytest.mark.xfail(
-        strict=True,
-        reason=f"the addresses step keeps a payment method that is not valid for the new country, {TODO}",
-    )
     def test_an_attacker_choosing_payment_by_invoice_and_then_a_foreign_address_does_not_get_it(
         self, customer_client, customer
     ):
@@ -200,6 +209,7 @@ class TestMethodsNotValidForTheCountry:
             {**address_data("invoice", "US", code="10001", state="NY"), "no_shipping": ""},
         )
         customer_client.post(reverse("lfs_checkout_payment_and_shipping"))
+        assert_sent_back_to_check_the_changed_method(place_order(customer_client))
         place_order(customer_client)
 
         order = Order.objects.get()
@@ -241,10 +251,6 @@ class TestPlacingAnOrderWithoutTheSteps:
         assert not Order.objects.exists()
         assert Cart.objects.filter(user=customer.user).exists()
 
-    @pytest.mark.xfail(
-        strict=True,
-        reason=f"check and pay crashes (500, IntegrityError on customer_email) when a visitor skips the addresses, {TODO}",
-    )
     def test_a_visitor_skipping_the_addresses_is_sent_back_without_an_order(self, client, product, standard_shipping):
         client.post(reverse("lfs_add_to_cart"), {"action": "add-to-cart", "product_id": product.pk})
         client.raise_request_exception = False
@@ -255,10 +261,6 @@ class TestPlacingAnOrderWithoutTheSteps:
         assert not Order.objects.exists()
         assert CartItem.objects.filter(product=product).exists()
 
-    @pytest.mark.xfail(
-        strict=True,
-        reason=f"check and pay places the order of a registered customer who skipped the addresses, without any, {TODO}",
-    )
     def test_a_customer_skipping_the_addresses_places_no_order_without_an_address(
         self, client, product, standard_shipping
     ):
@@ -270,10 +272,6 @@ class TestPlacingAnOrderWithoutTheSteps:
 
         assert not Order.objects.exists()
 
-    @pytest.mark.xfail(
-        strict=True,
-        reason=f"check and pay does not send a visitor to the login in a shop that requires an account (500), {TODO}",
-    )
     def test_a_visitor_skipping_the_login_the_shop_requires_is_sent_to_the_login_without_an_order(
         self, client, shop, product, standard_shipping
     ):

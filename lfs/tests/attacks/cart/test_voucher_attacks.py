@@ -159,7 +159,15 @@ class TestUsingAVoucherMoreOftenThanAllowed:
         other_customer = Customer.objects.get(session=other.session.session_key)
         other_customer.selected_invoice_address.__class__.objects.filter(
             pk__in=[other_customer.selected_invoice_address.pk, other_customer.selected_shipping_address.pk]
-        ).update(firstname="Eve", lastname="Doe", line1="Street 1", city="Berlin", zip_code="10115", email="e@x.org")
+        ).update(
+            firstname="Eve",
+            lastname="Doe",
+            line1="Street 1",
+            city="Berlin",
+            zip_code="10115",
+            email="e@x.org",
+            phone="1",
+        )
         assert set_voucher(other, "TEN")["is_valid_voucher"] is True
         assert set_voucher(customer_client, "TEN")["is_valid_voucher"] is True
 

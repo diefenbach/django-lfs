@@ -18,10 +18,7 @@ import lfs.shipping.utils
 import lfs.voucher.utils
 from lfs.addresses.settings import CHECKOUT_NOT_REQUIRED_ADDRESS
 from lfs.addresses.utils import AddressManagement
-from lfs.caching.utils import lfs_get_object_or_404
 from lfs.order.models import Order
-from lfs.payment.models import PaymentMethod
-from lfs.shipping.models import ShippingMethod
 from lfs.cart import utils as cart_utils
 from lfs.checkout.settings import CHECKOUT_TYPE_ANON, CHECKOUT_TYPE_AUTH, ONE_PAGE_CHECKOUT_FORM
 from lfs.core.models import Country
@@ -340,16 +337,16 @@ def check_voucher(request):
 
 
 def changed_checkout(request: HttpRequest) -> HttpResponse:
-    """Saves the shipping method, payment method and country the customer chose in the one page checkout and
-    answers with the refreshed shipping, payment and cart parts as JSON.
-
-    Raises Http404 if a given shipping method, payment method or country does not exist (or is no id at all).
+    """Stores the country and the shipping and payment method the checkout form posted on the customer (taking only
+    valid methods; unknown or malformed ids are ignored) and returns the refreshed shipping, payment and cart snippets
+    as JSON. Raises Http404 if the posted country does not exist; then nothing is stored.
     """
     OnePageCheckoutForm = lfs.core.utils.import_symbol(ONE_PAGE_CHECKOUT_FORM)
     form = OnePageCheckoutForm()
     customer = customer_utils.get_or_create_customer(request)
-    _save_customer(request, customer)
+    # The country first: it may refuse the request, and the posted methods must be valid for it.
     _save_country(request, customer)
+    _save_customer(request, customer)
 
     result = json.dumps(
         {
@@ -460,19 +457,19 @@ def _save_country(request: HttpRequest, customer: Customer) -> None:
 
 
 def _save_customer(request: HttpRequest, customer: Customer) -> None:
-    """Saves the shipping and payment method the customer chose and corrects them to valid ones. Raises Http404 if
-    a given method does not exist (or is no id at all)."""
-    shipping_method_id = request.POST.get("shipping-method")
-    customer.selected_shipping_method = (
-        lfs_get_object_or_404(ShippingMethod, pk=shipping_method_id) if shipping_method_id else None
-    )
+    """Store the shipping and payment method posted by the checkout on the customer and save it.
 
-    payment_method_id = request.POST.get("payment_method")
-    customer.selected_payment_method = (
-        lfs_get_object_or_404(PaymentMethod, pk=payment_method_id) if payment_method_id else None
-    )
+    Only a method that is valid for the customer now is taken; an unknown, inactive or invalid id is ignored, and a
+    method the customer keeps that is no longer valid becomes the default.
+    """
+    shipping_method = lfs.shipping.utils.get_valid_shipping_method_by_id(request, request.POST.get("shipping-method"))
+    if shipping_method:
+        customer.selected_shipping_method = shipping_method
 
-    customer.save()
+    # After the shipping method: the valid payment methods may depend on it.
+    payment_method = lfs.payment.utils.get_valid_payment_method_by_id(request, request.POST.get("payment_method"))
+    if payment_method:
+        customer.selected_payment_method = payment_method
 
     lfs.shipping.utils.update_to_valid_shipping_method(request, customer)
     lfs.payment.utils.update_to_valid_payment_method(request, customer)

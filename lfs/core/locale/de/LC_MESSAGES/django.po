@@ -1046,6 +1046,14 @@ msgstr "Nur authentifiziert"
 msgid "You have been logged in."
 msgstr "Sie sind nun angemeldet."
 
+#: checkout/views_new.py
+msgid "Your cart is empty, no order has been placed."
+msgstr "Ihr Warenkorb ist leer, es wurde keine Bestellung aufgegeben."
+
+#: checkout/views_new.py
+msgid "Your shipping or payment method has been changed, please check your order."
+msgstr "Ihre Liefermethode oder Zahlungsweise wurde geändert, bitte prüfen Sie Ihre Bestellung."
+
 #: checkout/views.py:98 customer/views.py:114
 msgid "You have been registered and logged in."
 msgstr "Sie sind nun registriert und angemeldet."

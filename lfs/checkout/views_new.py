@@ -1,8 +1,9 @@
 from copy import deepcopy
 
-from django.http import HttpResponseRedirect, JsonResponse
+from django.http import HttpRequest, HttpResponseRedirect, JsonResponse
 from django.shortcuts import render
 from django.urls import reverse
+from django.utils.translation import gettext as _
 
 import lfs
 import lfs.cart.utils
@@ -10,6 +11,8 @@ import lfs.payment.utils
 import lfs.shipping.utils
 from lfs.addresses.utils import AddressManagement
 from lfs.checkout.settings import CHECKOUT_TYPE_AUTH, ONE_PAGE_CHECKOUT_FORM
+from lfs.core.utils import set_message_cookie
+from lfs.customer.models import Customer
 from lfs.checkout.views import (
     cart_inline,
     has_nothing_to_check_out,
@@ -151,18 +154,54 @@ def payment_and_delivery(request, template_name="lfs/checkout/new_payment_and_sh
         )
 
 
+def missing_checkout_step(request: HttpRequest, customer: Customer) -> str | None:
+    """Returns the URL of the first checkout step the customer has not completed (the login a shop requiring an
+    account asks for, or the invoice and shipping address), or None when the order can be placed."""
+    shop = lfs.core.utils.get_default_shop(request)
+    if request.user.is_anonymous and shop.checkout_type == CHECKOUT_TYPE_AUTH:
+        return reverse("lfs_checkout_login")
+    invoice = AddressManagement(customer, customer.selected_invoice_address, "invoice")
+    shipping = AddressManagement(customer, customer.selected_shipping_address, "shipping")
+    if not (invoice.is_complete() and shipping.is_complete()):
+        return reverse("lfs_checkout_addresses")
+    return None
+
+
 def check_and_pay(request, template_name="lfs/checkout/new_check_and_pay.html"):
     """The last checkout step, where the customer reviews the order and places it; without items in the cart it sends
-    the customer to the cart and places no order.
+    the customer to the cart and places no order (with a message when the order form was sent).
+
+    A customer who skipped a step (the login or the addresses) is sent to it. Before the page is shown or the order
+    placed, the customer's shipping and payment method are replaced by valid ones if they are no longer valid (e.g.
+    for a new address, saving the customer); then the page is shown again with a message instead of placing the
+    order, so the customer sees the new method and price.
 
     A form sent again after the order finds no cart and goes on to process_payment, which sends the customer to the
     thank-you page of the first order.
     """
     sent_again_after_order = request.method == "POST" and lfs.cart.utils.get_cart(request) is None
     if has_nothing_to_check_out(request) and not sent_again_after_order:
+        if request.method == "POST":
+            return set_message_cookie(reverse("lfs_cart"), _("Your cart is empty, no order has been placed."))
         return HttpResponseRedirect(reverse("lfs_cart"))
 
     customer = lfs.customer.utils.get_or_create_customer(request)
+    if not sent_again_after_order:
+        missing_step = missing_checkout_step(request, customer)
+        if missing_step:
+            return HttpResponseRedirect(missing_step)
+
+        chosen = (customer.selected_shipping_method_id, customer.selected_payment_method_id)
+        lfs.shipping.utils.update_to_valid_shipping_method(request, customer, save=True)
+        lfs.payment.utils.update_to_valid_payment_method(request, customer, save=True)
+        valid = (customer.selected_shipping_method_id, customer.selected_payment_method_id)
+        # No method chosen (None) means the default, which the page shows anyway: no change to tell.
+        if any(old is not None and old != new for old, new in zip(chosen, valid)):
+            return set_message_cookie(
+                reverse("lfs_checkout_check_and_pay"),
+                _("Your shipping or payment method has been changed, please check your order."),
+            )
+
     invoice_address = customer.selected_invoice_address
     shipping_address = customer.selected_shipping_address
     CheckoutFormClass = lfs.core.utils.import_symbol(ONE_PAGE_CHECKOUT_FORM)
