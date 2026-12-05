@@ -138,8 +138,8 @@ class RegisterForm(forms.Form):
     """
 
     email = forms.EmailField(label=_("E-mail"), max_length=75)
-    password_1 = forms.CharField(label=_("Password"), widget=forms.PasswordInput(), max_length=20)
-    password_2 = forms.CharField(label=_("Confirm password"), widget=forms.PasswordInput(), max_length=20)
+    password_1 = forms.CharField(label=_("Password"), widget=forms.PasswordInput())
+    password_2 = forms.CharField(label=_("Confirm password"), widget=forms.PasswordInput())
     started = forms.CharField(widget=forms.HiddenInput(), required=False)
 
     def __init__(self, *args, **kwargs) -> None:
