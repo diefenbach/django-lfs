@@ -1,1 +1,1 @@
-{% load i18n %}{% trans "Your order has been sent" %}
+{% autoescape off %}{% load i18n %}{% trans "Your order has been sent" %}{% endautoescape %}

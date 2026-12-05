@@ -82,3 +82,21 @@ def test_rating_mail_links_in_the_theme_accent_under_the_shop_name(manager):
     accent = render_to_string("lfs/mail/mail_colors.css").split("--primary:")[1].split(";")[0].strip()
     assert f'style="color:{accent};font-weight:bold;">Lamp</a>' in html
     assert get_default_shop().name in html
+
+
+def test_rating_mail_shows_names_unescaped_in_the_text_part(manager):
+    """The text part is plain text: "Tom & Jerry's" must not arrive as "Tom &amp; Jerry&#x27;s"; the HTML part
+    still escapes it."""
+    name = "Tom & Jerry's"
+    shop = get_default_shop()
+    shop.name = name
+    shop.save()
+    closed_order(Product.objects.create(name=name, slug="lamp"))
+
+    manager.post(reverse("lfs_send_rating_mails"))
+
+    [message] = mail.outbox
+    assert f"{name}: http" in message.body
+    assert f"sent automatically from {name}" in message.body
+    assert "&amp;" not in message.body and "&#x27;" not in message.body
+    assert "Tom &amp; Jerry&#x27;s" in message.alternatives[0][0]

@@ -1,1 +1,1 @@
-{% load i18n %}{% trans 'Welcome to' %} {{ shop.name }}
+{% autoescape off %}{% load i18n %}{% trans 'Welcome to' %} {{ shop.name }}{% endautoescape %}

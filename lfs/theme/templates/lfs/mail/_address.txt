@@ -1,8 +1,8 @@
-{# One address in the text order mail. Empty optional fields get no line; the file's final newline ends the last line. #}{{ address.firstname }} {{ address.lastname }}{% if address.company_name %}
+{% autoescape off %}{# One address in the text order mail. Empty optional fields get no line; the file's final newline ends the last line. #}{{ address.firstname }} {{ address.lastname }}{% if address.company_name %}
 {{ address.company_name }}{% endif %}{% if address.line1 %}
 {{ address.line1 }}{% endif %}{% if address.line2 %}
 {{ address.line2 }}{% endif %}
 {% if address.zip_code %}{{ address.zip_code }} {% endif %}{{ address.city }}{% if address.country %}
 {{ address.country }}{% endif %}{% if address.phone %}
 {{ address.phone }}{% endif %}{% if address.email %}
-{{ address.email }}{% endif %}
+{{ address.email }}{% endif %}{% endautoescape %}

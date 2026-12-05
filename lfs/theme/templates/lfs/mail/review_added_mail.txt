@@ -1,4 +1,4 @@
-{% load i18n %}
+{% autoescape off %}{% load i18n %}
 {% trans "Product" %}:
 {{ product.get_name }} ({{ site }}{{ product.get_absolute_url }})
 
@@ -12,4 +12,4 @@
 {{ review.score|stringformat:"d" }}
 
 {% trans "Comment" %}:
-{% if review.comment %}{{ review.comment }}{% else %}{% trans "No comment" %}{% endif %}
+{% if review.comment %}{{ review.comment }}{% else %}{% trans "No comment" %}{% endif %}{% endautoescape %}
