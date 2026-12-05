@@ -1,5 +1,5 @@
 from django import forms
-from django.utils.safestring import mark_safe
+from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 
 
@@ -10,15 +10,15 @@ class LFSImageInput(forms.FileInput):
         output = super(LFSImageInput, self).render(name, value, attrs=None, renderer=None)
 
         if value and hasattr(value, "url_60x60"):
-            output += """<div><img src="%s" /></div>""" % value.url_60x60
+            output += format_html('<div><img src="{}" /></div>', value.url_60x60)
         elif value and hasattr(value, "url"):
-            output += """<div><img src="%s" /></div>""" % value.url
+            output += format_html('<div><img src="{}" /></div>', value.url)
 
         if value:
-            trans = _("Delete image")
-            output += (
-                """<div><input type="checkbox" name="delete_image" id="id_delete_image" /> <label for="delete_image">%s</label></div>"""
-                % trans
+            output += format_html(
+                '<div><input type="checkbox" name="delete_image" id="id_delete_image" /> '
+                '<label for="delete_image">{}</label></div>',
+                _("Delete image"),
             )
 
-        return mark_safe(output)
+        return output
