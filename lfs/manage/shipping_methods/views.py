@@ -13,6 +13,7 @@ from django.views.generic import UpdateView, CreateView, DeleteView, RedirectVie
 
 # lfs imports
 from lfs.manage.mixins import DirectDeleteMixin
+from lfs.manage.utils import render_with_messages
 from lfs.manage.shipping_methods.forms import ShippingMethodForm, ShippingMethodAddForm
 from lfs.shipping.models import ShippingMethod, ShippingMethodPrice
 
@@ -144,7 +145,7 @@ class ShippingMethodCriteriaView(PermissionRequiredMixin, ShippingMethodTabMixin
         # Check if this is an HTMX request
         if request.headers.get("HX-Request"):
             # Return the updated criteria tab content
-            return render(request, "manage/shipping_methods/tabs/_criteria.html", self.get_context_data())
+            return render_with_messages(request, "manage/shipping_methods/tabs/_criteria.html", self.get_context_data())
 
         return HttpResponseRedirect(self.get_success_url())
 

@@ -7,7 +7,7 @@ from django.contrib.messages.views import SuccessMessageMixin
 from django.core.paginator import Paginator, EmptyPage
 from django.db.models import Q
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import UpdateView, CreateView, DeleteView, RedirectView, TemplateView
@@ -18,6 +18,7 @@ from lfs.caching.utils import lfs_get_object_or_404
 from lfs.discounts.models import Discount
 from lfs.manage.discounts.forms import DiscountForm
 from lfs.manage.mixins import DirectDeleteMixin
+from lfs.manage.utils import render_with_messages
 from lfs.manufacturer.models import Manufacturer
 
 
@@ -148,7 +149,7 @@ class DiscountCriteriaView(PermissionRequiredMixin, DiscountTabMixin, TemplateVi
         # Check if this is an HTMX request
         if request.headers.get("HX-Request"):
             # Return the updated criteria tab content
-            return render(request, "manage/discounts/tabs/_criteria.html", self.get_context_data())
+            return render_with_messages(request, "manage/discounts/tabs/_criteria.html", self.get_context_data())
 
         return HttpResponseRedirect(self.get_success_url())
 

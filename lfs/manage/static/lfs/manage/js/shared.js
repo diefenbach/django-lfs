@@ -284,3 +284,5 @@ function showErrorMessage(text) {
 }
 
 document.addEventListener('DOMContentLoaded', () => dismissMessagesLater(document));
+// Messages that come with an htmx answer (see lfs.manage.utils.render_with_messages) fade out the same way.
+document.addEventListener('htmx:afterSwap', () => dismissMessagesLater(document));

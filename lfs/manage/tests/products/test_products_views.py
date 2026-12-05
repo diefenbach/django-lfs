@@ -687,6 +687,18 @@ class TestVariantsTab:
         assert variant.slug == f"{product.slug}-m"
         assert ProductPropertyValue.objects.filter(product=variant, property=size, value=str(medium.id)).exists()
 
+    @pytest.mark.parametrize("option_id", ["abc", "999999"])
+    def test_adding_a_variant_with_an_invalid_option_shows_a_message(self, manager, product, option_id):
+        size = Property.objects.create(name="Size", title="Size", type=PROPERTY_SELECT_FIELD)
+        ProductsPropertiesRelation.objects.create(product=product, property=size, position=1)
+
+        response = manager.post(
+            url("variants", product), {"action": "add_variants", f"property_0_{size.id}": option_id}
+        )
+
+        assert not Product.objects.filter(parent=product).exists()
+        assert messages_of(response) == ["Invalid option."]
+
     def test_added_variant_gets_a_unique_slug(self, manager, product):
         group = PropertyGroup.objects.create(name="Group")
         colour = Property.objects.create(name="Colour", title="Colour", type=PROPERTY_SELECT_FIELD, variants=True)
@@ -791,6 +803,14 @@ class TestVariantsTab:
     def test_deleting_an_invalid_local_property_shows_a_message(self, manager, product, property_id):
         response = manager.post(
             url("variants", product), {"action": "delete_local_property", "property_id": property_id}
+        )
+
+        assert messages_of(response) == ["Invalid property."]
+
+    @pytest.mark.parametrize("property_id", ["", "abc", "999999"])
+    def test_moving_an_invalid_local_property_shows_a_message(self, manager, product, property_id):
+        response = manager.post(
+            url("variants", product), {"action": "move_local_property", "property_id": property_id, "direction": "up"}
         )
 
         assert messages_of(response) == ["Invalid property."]
