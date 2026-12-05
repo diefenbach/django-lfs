@@ -768,7 +768,12 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
                 elif val in (None, ""):
                     continue
                 else:
-                    properties.append([f"{pg_id}|{prop.id}|{val}"])
+                    try:
+                        option = prop.options.get(pk=int(val))
+                    except (ValueError, PropertyOption.DoesNotExist):
+                        messages.error(self.request, _("Invalid option."))
+                        return self.get(request, *args, **kwargs)
+                    properties.append([f"{pg_id}|{prop.id}|{option.id}"])
 
             added_count = 0
             variants_count = product.variants.count()

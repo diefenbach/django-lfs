@@ -287,3 +287,16 @@ class TestVariantsTab:
             weight.id,
             size.id,
         ]
+
+    def test_does_not_add_a_variant_with_an_option_of_another_property(self, manager, products):
+        lamp, _ = products
+        size = local_property_of(lamp)
+        colour = Property.objects.create(name="Colour", title="Colour", type=PROPERTY_SELECT_FIELD)
+        red = PropertyOption.objects.create(name="Red", property=colour)
+
+        response = manager.post(
+            tab("lfs_manage_product_variants", lamp), {"action": "add_variants", f"property_0_{size.id}": red.id}
+        )
+
+        assert not lamp.variants.exists()
+        assert messages_in(response) == ["Invalid option."]
