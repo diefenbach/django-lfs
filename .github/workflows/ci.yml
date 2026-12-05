@@ -24,7 +24,7 @@ jobs:
           python-version: "3.12"
           enable-cache: true
           cache-dependency-glob: pyproject.toml
-      - run: uv sync --all-groups
+      - run: uv sync --locked --all-groups
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: bin/test --cov --cov-report=term:skip-covered --cov-report=json
