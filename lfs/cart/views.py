@@ -455,10 +455,12 @@ def delete_cart_item(request, cart_item_id):
     return HttpResponse(cart_inline(request))
 
 
-def refresh_cart(request):
+def refresh_cart(request: HttpRequest) -> HttpResponse:
     """
     Refreshes the cart after some changes has been taken place, e.g.: the
     amount of a product or shipping/payment method.
+
+    Raises Http404 if there is no cart or ``country`` names no country; then nothing is changed.
     """
     cart = cart_utils.get_cart(request)
     if not cart:
@@ -468,7 +470,7 @@ def refresh_cart(request):
     # Update country
     country_iso = request.POST.get("country")
     if country_iso:
-        selected_country = Country.objects.get(code=country_iso.lower())
+        selected_country = get_object_or_404(Country, code=country_iso.lower())
         customer.selected_country_id = selected_country.id
         if customer.selected_shipping_address:
             customer.selected_shipping_address.country = selected_country
