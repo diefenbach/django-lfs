@@ -1,6 +1,7 @@
 """The shop's object cache (lfs_get_object, lfs_get_object_or_404) and helpers to delete cache entries."""
 
 import hashlib
+from typing import TypeVar
 
 from django.core.exceptions import FieldDoesNotExist
 from django.db import models
@@ -9,6 +10,8 @@ from django.core.cache import cache
 from django.http import Http404
 from django.shortcuts import _get_queryset
 from django.utils.encoding import force_str
+
+ModelT = TypeVar("ModelT", bound=models.Model)
 
 
 def object_cache_key(model: type[models.Model], **lookup: object) -> str:
@@ -41,12 +44,15 @@ def has_slug(model: type[models.Model]) -> bool:
     return True
 
 
-def lfs_get_object(klass, **kwargs):
+def lfs_get_object(
+    klass: type[ModelT] | models.Manager[ModelT] | models.QuerySet[ModelT], **kwargs: object
+) -> ModelT | None:
     """
     Returns the object of ``klass`` (a Model, Manager or QuerySet) matching the keyword arguments, or None.
 
-    The object is kept in the cache under ``object_cache_key``; the cache listeners delete it when the object is
-    saved or deleted. Like with get(), MultipleObjectsReturned is raised if more than one object is found.
+    A value the field cannot take (such as ``pk="abc"`` from a request) matches no object, so None is returned
+    instead of a ValueError. The object is kept in the cache under ``object_cache_key``; the cache listeners delete
+    it when the object is saved or deleted. Like with get(), MultipleObjectsReturned is raised if more than one object is found.
     """
     queryset = _get_queryset(klass)
     cache_key = object_cache_key(queryset.model, **kwargs)
@@ -56,16 +62,18 @@ def lfs_get_object(klass, **kwargs):
 
     try:
         object = queryset.get(**kwargs)
-    except queryset.model.DoesNotExist:
+    except (queryset.model.DoesNotExist, ValueError):
         return None
     else:
         cache.set(cache_key, object)
         return object
 
 
-def lfs_get_object_or_404(klass, **kwargs):
+def lfs_get_object_or_404(
+    klass: type[ModelT] | models.Manager[ModelT] | models.QuerySet[ModelT], **kwargs: object
+) -> ModelT:
     """
-    Like ``lfs_get_object``, but raises Http404 if no object matches.
+    Like ``lfs_get_object``, but raises Http404 if no object matches (also for a value the field cannot take).
     """
     object = lfs_get_object(klass, **kwargs)
     if object is None:

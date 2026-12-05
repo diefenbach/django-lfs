@@ -36,21 +36,18 @@ JUNK_REQUESTS = [
         "post",
         "/add-to-cart/",
         {"action": "add-to-cart", "product_id": "abc"},
-        marks=_xfail("lfs_get_object raises ValueError for a non-numeric id (500 instead of 404)"),
         id="add-to-cart-product-id-not-a-number",
     ),
     pytest.param(
         "get",
         "/product-form-dispatcher/",
         {"product_id": "abc"},
-        marks=_xfail("lfs_get_object raises ValueError for a non-numeric id (500 instead of 404)"),
         id="product-form-dispatcher-product-id-not-a-number",
     ),
     pytest.param(
         "get",
         "/file/abc/",
         {},
-        marks=_xfail("lfs_get_object raises ValueError for a non-numeric id (500 instead of 404)"),
         id="file-download-id-not-a-number",
     ),
     pytest.param(
