@@ -74,6 +74,12 @@ class TestAddShippingMethod:
         assert not ShippingMethod.objects.exists()
         assert "name" in response.context["form"].errors
 
+    def test_modal_form_posts_to_the_add_view(self, manager):
+        """The modal is loaded into the page of another method; without an action it would post there."""
+        response = manager.get(reverse("lfs_manage_add_shipping_method"))
+
+        assert f'<form method="post" action="{reverse("lfs_manage_add_shipping_method")}">' in response.content.decode()
+
 
 class TestDataTab:
     def test_saves_the_data(self, manager, express):
