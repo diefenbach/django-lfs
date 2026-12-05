@@ -26,13 +26,14 @@ class FileUploadForm(forms.Form):
 
 
 class SelectWithEditLink(forms.Select):
-    """A select with a pencil button beside it that opens the chosen object for editing.
+    """A select with a pencil button beside it that opens the saved object for editing.
 
-    ``edit_url`` holds ``{id}`` where the chosen object's id goes. The button carries it as ``data-edit-url``, so the
-    page can follow a new choice before it is saved; with nothing chosen the button is hidden.
+    ``edit_url`` is the edit page of the saved object, or None when nothing is saved; then the button is hidden. The
+    page disables the button while another choice is unsaved (its title then is ``data-unsaved-title``), since
+    following it would leave the page and lose that choice.
     """
 
-    def __init__(self, edit_url: str, *args: Any, **kwargs: Any) -> None:
+    def __init__(self, edit_url: str | None, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
         self.edit_url = edit_url
 
@@ -42,36 +43,34 @@ class SelectWithEditLink(forms.Select):
         """Return the select and the button in one input group."""
         select = super().render(name, value, attrs, renderer)
         label = _("Edit static block")
-        if value:
-            link = format_html(' href="{}"', self.edit_url.replace("{id}", str(value)))
-        else:
-            link = mark_safe(" hidden")
+        link = format_html(' href="{}"', self.edit_url) if self.edit_url else mark_safe(" hidden")
         return format_html(
             '<div class="input-group">{}<a class="btn btn-outline-secondary d-flex align-items-center"{} '
-            'data-edit-url="{}" title="{}" aria-label="{}"><i class="bi bi-pencil" aria-hidden="true"></i></a></div>',
+            'title="{}" aria-label="{}" data-unsaved-title="{}"><i class="bi bi-pencil" aria-hidden="true"></i></a>'
+            "</div>",
             select,
             link,
-            self.edit_url,
             label,
             label,
+            _("Save first to edit this block"),
         )
 
 
 def setup_static_block_field(form: forms.ModelForm, name: str, back_url: str) -> None:
     """Turn the static block field ``name`` of ``form`` into a searchable select of all blocks by name.
 
-    Beside the chosen block a button opens it for editing, so the manager need not search it in the list; after saving
+    Beside it a button opens the saved block for editing, so the manager need not search it in the list; after saving
     the block they come back to ``back_url``. Below it the help text names the other pages that show the saved block,
     since a change to it shows there too; the select carries the saved block's id as ``data-saved-value`` so the page
     hides that text while another block is chosen.
     """
     field = form.fields[name]
     block_id = getattr(form.instance, f"{name}_id", None)
+    edit_url = None
     if block_id:
         field.help_text = static_block_usage(block_id, exclude=form.instance)
-    # A real id that the reverse accepts, swapped for the placeholder the page fills in.
-    edit_url = reverse("lfs_manage_static_block", kwargs={"id": 0}).replace("/0/", "/{id}/")
-    edit_url += "?" + urlencode({"next": back_url}, safe="/")
+        edit_url = reverse("lfs_manage_static_block", kwargs={"id": block_id})
+        edit_url += "?" + urlencode({"next": back_url}, safe="/")
     field.widget = SelectWithEditLink(
         edit_url=edit_url, attrs={"data-static-block-select": True, "data-saved-value": block_id or ""}
     )

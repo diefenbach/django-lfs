@@ -206,17 +206,39 @@ class TestDataTab:
         assert 'id="id_static_block_helptext"' not in html
 
     def test_offers_no_edit_link_without_a_static_block(self, manager, product):
-        """The pencil waits hidden and without a block to open; the page shows it once the manager picks a block."""
+        """The pencil waits hidden and without a block to open; it opens a block only once one is saved."""
         StaticBlock.objects.create(name="Guide", html="<p>Guide</p>")
 
         html = manager.get(url("data", product)).content.decode()
 
-        pencil = tag_attrs(html, r"<a [^>]*data-edit-url=")
+        pencil = tag_attrs(html, r'<a [^>]*title="Edit static block"')
         assert "hidden" in pencil
         assert "href" not in pencil
-        # The page puts the chosen block's id in place of {id}; after saving the block the manager comes back here.
-        assert pencil["data-edit-url"] == f"/manage/static-block/{{id}}/data?next={url('data', product)}"
         assert tag_attrs(html, r'<select [^>]*name="static_block"')["data-saved-value"] == ""
+
+    def test_the_edit_link_opens_the_saved_static_block_and_comes_back(self, manager, product):
+        guide = StaticBlock.objects.create(name="Guide", html="<p>Guide</p>")
+        Product.objects.filter(pk=product.pk).update(static_block=guide)
+
+        html = manager.get(url("data", product)).content.decode()
+
+        pencil = tag_attrs(html, r'<a [^>]*title="Edit static block"')
+        assert pencil["href"] == f"/manage/static-block/{guide.id}/data?next={url('data', product)}"
+        assert "hidden" not in pencil
+        # The page shows this title while another block is chosen but not saved.
+        assert pencil["data-unsaved-title"] == "Save first to edit this block"
+
+    def test_after_a_rejected_save_the_edit_link_still_opens_the_saved_static_block(self, manager, product):
+        guide = StaticBlock.objects.create(name="Guide", html="<p>Guide</p>")
+        intro = StaticBlock.objects.create(name="Intro", html="<p>Intro</p>")
+        Product.objects.filter(pk=product.pk).update(static_block=guide)
+        data = form_data(manager.get(url("data", product)).context["form"])
+        data.update(static_block=intro.id, slug="not a slug")
+
+        html = manager.post(url("data", product), data).content.decode()
+
+        pencil = tag_attrs(html, r'<a [^>]*title="Edit static block"')
+        assert pencil["href"] == f"/manage/static-block/{guide.id}/data?next={url('data', product)}"
 
     def test_saving_stores_the_data_and_keeps_the_search_query(self, manager, product):
         data = form_data(manager.get(url("data", product)).context["form"])
