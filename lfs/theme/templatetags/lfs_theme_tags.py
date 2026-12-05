@@ -1,5 +1,6 @@
 """Template tags of the LFS default theme: navigation, footer, slots, optional add-ons, and mail footers."""
 
+import re
 from collections.abc import Iterable
 from typing import Any, TypedDict
 from urllib.parse import unquote
@@ -166,10 +167,27 @@ def as_crispy_field_no_label(
     return template.render(attributes)
 
 
+@register.simple_tag
+def mail_colors() -> dict[str, str]:
+    """Return the theme's colours for the HTML mails by name, e.g. ``{"primary": "#8a5a00", "sand": ...}``.
+
+    They are read from the template lfs/mail/mail_colors.css, which ``npm run build:css`` generates from the theme's
+    _colors.scss (see mail-colors.scss); mail clients need them written into inline styles. A shop theme brands its
+    mails by overriding that template with its own build. Raises TemplateDoesNotExist if the file is missing."""
+    css = get_template("lfs/mail/mail_colors.css").render()
+    return dict(re.findall(r"--([\w-]+):\s*([^;}]+?)\s*[;}]", css))
+
+
+@register.inclusion_tag("lfs/mail/mail_html_header.html", takes_context=True)
+def email_html_header(context: Context) -> dict[str, Any]:
+    """Render the HTML header of the shop's e-mails: the shop's name on the theme's sand colour."""
+    return {"shop": lfs.core.utils.get_default_shop(context.get("request")), "colors": mail_colors()}
+
+
 @register.inclusion_tag("lfs/mail/mail_html_footer.html", takes_context=True)
 def email_html_footer(context: Context) -> dict[str, Any]:
     """Render the HTML footer of the shop's e-mails."""
-    return {"shop": lfs.core.utils.get_default_shop(context.get("request"))}
+    return {"shop": lfs.core.utils.get_default_shop(context.get("request")), "colors": mail_colors()}
 
 
 @register.inclusion_tag("lfs/mail/mail_text_footer.html", takes_context=True)

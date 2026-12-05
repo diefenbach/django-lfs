@@ -36,56 +36,48 @@ JUNK_REQUESTS = [
         "post",
         "/add-to-cart/",
         {"action": "add-to-cart", "product_id": "abc"},
-        marks=_xfail("lfs_get_object raises ValueError for a non-numeric id (500 instead of 404)"),
         id="add-to-cart-product-id-not-a-number",
     ),
     pytest.param(
         "get",
         "/product-form-dispatcher/",
         {"product_id": "abc"},
-        marks=_xfail("lfs_get_object raises ValueError for a non-numeric id (500 instead of 404)"),
         id="product-form-dispatcher-product-id-not-a-number",
     ),
     pytest.param(
         "get",
         "/file/abc/",
         {},
-        marks=_xfail("lfs_get_object raises ValueError for a non-numeric id (500 instead of 404)"),
         id="file-download-id-not-a-number",
     ),
     pytest.param(
         "post",
         "/select-variant/",
         {"variant_id": "999"},
-        marks=_xfail("select_variant uses Product.objects.get without 404 (500 for an unknown variant)"),
         id="select-variant-unknown-id",
     ),
     pytest.param(
         "post",
         "/select-variant-from-properties/",
         {"product_id": "abc"},
-        marks=_xfail("select_variant_from_properties raises ValueError for a non-numeric product id"),
         id="select-variant-from-properties-id-not-a-number",
     ),
     pytest.param(
         "get",
         "/calculate-price/999/",
         {},
-        marks=_xfail("calculate_price uses Product.objects.get without 404 (500 for an unknown product)"),
         id="calculate-price-unknown-product",
     ),
     pytest.param(
         "get",
         "/calculate-packing/999/",
         {},
-        marks=_xfail("calculate_packing uses Product.objects.get without 404 (500 for an unknown product)"),
         id="calculate-packing-unknown-product",
     ),
     pytest.param(
         "post",
         "/set-product-number-filter/",
         {"min": "abc", "max": "1"},
-        marks=_xfail("set_number_filter lets atof's NumberFormatError through for a non-numeric min/max"),
         id="number-filter-not-a-number",
     ),
     pytest.param(
@@ -99,28 +91,24 @@ JUNK_REQUESTS = [
         "post",
         "/refresh-cart/",
         {"country": "zz"},
-        marks=_xfail("refresh_cart uses Country.objects.get without 404 (500 for an unknown country)"),
         id="refresh-cart-unknown-country",
     ),
     pytest.param(
         "post",
         "/changed-invoice-country/",
         {"invoice-country": "zz"},
-        marks=_xfail("changed_invoice_country uses Country.objects.get without 404 (500 for an unknown country)"),
         id="changed-invoice-country-unknown",
     ),
     pytest.param(
         "post",
         "/changed-shipping-country/",
         {"shipping-country": "zz"},
-        marks=_xfail("changed_shipping_country uses Country.objects.get without 404 (500 for an unknown country)"),
         id="changed-shipping-country-unknown",
     ),
     pytest.param(
         "post",
         "/changed-shipping-country/",
         {},
-        marks=_xfail("changed_shipping_country calls .lower() on a missing shipping-country (AttributeError)"),
         id="changed-shipping-country-missing",
     ),
     pytest.param(
@@ -128,6 +116,18 @@ JUNK_REQUESTS = [
         "/changed-checkout/",
         {"payment_method": "abc"},
         id="changed-checkout-payment-method-not-a-number",
+    ),
+    pytest.param(
+        "post",
+        "/changed-checkout/",
+        {"shipping-method": "abc"},
+        id="changed-checkout-shipping-method-not-a-number",
+    ),
+    pytest.param(
+        "post",
+        "/changed-checkout/",
+        {"invoice-country": "zz", "shipping-country": "zz"},
+        id="changed-checkout-unknown-country",
     ),
     pytest.param(
         "get",
@@ -189,19 +189,11 @@ def test_junk_input_gets_no_server_error_and_changes_nothing(customer_client, cu
     assert _state(customer) == before
 
 
-INTEGER_NAN = "get_clean_quantity_value calls int() on nan/inf (500 instead of quantity 1)"
-DECIMAL_NAN = "get_clean_quantity_value lets nan/inf through (nan stored as NULL, inf breaks the cart page)"
-
-
 @pytest.mark.parametrize(
     "quantity_field, quantity",
     [
-        *[(QUANTITY_FIELD_INTEGER, q) for q in (NULL, "-5", "abc", LONG)],
-        pytest.param(QUANTITY_FIELD_INTEGER, "nan", marks=_xfail(INTEGER_NAN)),
-        pytest.param(QUANTITY_FIELD_INTEGER, "1e309", marks=_xfail(INTEGER_NAN)),
-        *[(QUANTITY_FIELD_DECIMAL_2, q) for q in (NULL, "-5", "abc", LONG)],
-        pytest.param(QUANTITY_FIELD_DECIMAL_2, "nan", marks=_xfail(DECIMAL_NAN)),
-        pytest.param(QUANTITY_FIELD_DECIMAL_2, "1e309", marks=_xfail(DECIMAL_NAN)),
+        *[(QUANTITY_FIELD_INTEGER, q) for q in (NULL, "-5", "abc", LONG, "nan", "1e309")],
+        *[(QUANTITY_FIELD_DECIMAL_2, q) for q in (NULL, "-5", "abc", LONG, "nan", "1e309")],
     ],
 )
 def test_junk_quantity_puts_a_valid_amount_into_the_cart(product, quantity_field, quantity):
@@ -218,10 +210,6 @@ def test_junk_quantity_puts_a_valid_amount_into_the_cart(product, quantity_field
     assert visitor.get("/cart/").status_code == 200
 
 
-@_xfail(
-    "an anonymous visitor's quantity nan on a decimal product is stored as NULL and breaks the management's "
-    "cart and customer lists (500)"
-)
 @pytest.mark.parametrize("url", ["/manage/carts", "/manage/customers/"])
 def test_a_visitors_nan_quantity_does_not_break_the_management_lists(manager_client, product, url):
     product.type_of_quantity_field = QUANTITY_FIELD_DECIMAL_2

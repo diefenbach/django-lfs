@@ -1,28 +1,22 @@
+{% extends "lfs/mail/base.html" %}
 {% load i18n %}
-<html>
-    <head>
-        <style type="text/css">
-            h1 {
-                padding:10px 0 0 0;
-                margin:0;
-                font-size: 120%;
-            }
-        </style>
-    </head>
-    <body>
-        <p>{% trans "A new mail has been received:" %}</p>
-        
-        <h1>
-            {% trans "Shop" %}
-        </h1>
-        <div>
-            {{ shop.name }}
+{% block footer %}{% endblock %}
+
+{% block content %}
+    {% with label="margin:0;padding:12px 0 2px 0;font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:0.04em;color:"|add:colors.muted|add:";" value="padding:0 0 12px 0;border-bottom:1px solid "|add:colors.border|add:";" %}
+    <p style="margin:0 0 12px 0;">{% trans "A new mail has been received:" %}</p>
+
+    <h1 style="{{ label }}">
+        {% trans "Shop" %}
+    </h1>
+    <div style="{{ value }}">
+        {{ shop.name }}
+    </div>
+    {% for field in fields %}
+        <h1 style="{{ label }}">{{ field.label }}</h1>
+        <div style="{{ value }}">
+            {{ field.value }}
         </div>
-        {% for field in fields %}
-            <h1>{{ field.label }}</h1>
-            <div>
-                {{ field.value }}
-            </div>
-        {% endfor %}        
-    </body>
-</html>
+    {% endfor %}
+    {% endwith %}
+{% endblock %}

@@ -2,6 +2,8 @@
 new customer, the note about a new review to the shop, and what happens when the mail server fails."""
 
 import logging
+import re
+from pathlib import Path
 
 import pytest
 from django.contrib.auth.models import AnonymousUser, User
@@ -14,11 +16,14 @@ from reviews.models import Review
 
 from lfs.addresses.models import Address
 from lfs.catalog.models import Product
+from lfs.core.templatetags.lfs_tags import currency
 from lfs.core.signals import customer_added, order_paid, order_sent, order_submitted
-from lfs.order.models import Order
+from lfs.order.models import Order, OrderItem
 from reviews.signals import review_added
 
 pytestmark = pytest.mark.django_db
+
+THEME = Path(__file__).resolve().parents[2] / "theme"
 
 
 class FailingBackend(BaseEmailBackend):
@@ -119,3 +124,71 @@ def test_a_failing_mail_server_is_logged_and_does_not_stop_the_order(order, sett
     [record] = caplog.records
     assert "jane@example.com" in record.getMessage()
     assert record.exc_info[0] is ConnectionRefusedError
+
+
+def html_of(message) -> str:
+    [(html, mimetype)] = message.alternatives
+    assert mimetype == "text/html"
+    return html
+
+
+def theme_accent() -> str:
+    """The accent colour as a shop sets it in the theme's SCSS source."""
+    scss = (THEME / "static/lfs_theme/scss/_colors.scss").read_text()
+    return re.search(r"^\$theme-primary:\s*(#[0-9a-fA-F]+)", scss, re.MULTILINE).group(1)
+
+
+def test_order_received_html_mail_lists_items_and_totals_in_the_theme_accent(order, shop):
+    """Catches a layout that drops items, the voucher or the total, and a generated colour file that is out of date
+    with _colors.scss (the build was not run after changing the colours)."""
+    OrderItem.objects.create(order=order, product_name="Garden spade", product_sku="SP-1", price_gross=30.0)
+    OrderItem.objects.create(order=order, product_name="Rake", product_sku="RA-1", price_gross=17.0)
+    order.voucher_number = "SUMMER"
+    order.voucher_price = 5.0
+    order.save()
+
+    order_submitted.send(sender=order, request=request_())
+
+    html = html_of(mail.outbox[0])
+    assert theme_accent() in html
+    assert shop.name in html
+    for text in ["Garden spade", "Rake", "SUMMER", currency(30.0), currency(17.0), currency(5.0), currency(42.0)]:
+        assert text in html
+
+
+@pytest.mark.parametrize("signal", [order_submitted, order_sent, order_paid])
+def test_order_mails_take_their_colours_from_the_generated_colour_file(order, signal, settings, tmp_path):
+    """Catches colours written into the templates by hand: a shop that rebuilds its colours would still get the
+    default ones in its mails."""
+    folder = tmp_path / "lfs" / "mail"
+    folder.mkdir(parents=True)
+    (folder / "mail_colors.css").write_text(
+        ":root{--primary: #123456;--dark: #222222;--muted: #333333;--sand: #444444;--surface: #555555;"
+        "--border: #666666}"
+    )
+    settings.TEMPLATES = [{**settings.TEMPLATES[0], "DIRS": [str(tmp_path), *settings.TEMPLATES[0]["DIRS"]]}]
+
+    signal.send(sender=order, request=request_())
+
+    html = html_of(mail.outbox[0])
+    assert "#123456" in html and "#444444" in html
+    assert theme_accent() not in html
+
+
+def test_welcome_and_review_mails_use_the_shop_layout(shop):
+    """Catches a mail left out of the shared layout: it would go out unstyled, without the shop's name on top."""
+    user = User.objects.create_user(username="joe@example.com", email="joe@example.com", password="x")
+    spade = Product.objects.create(name="Spade", slug="spade", active=True)
+    review = Review.objects.create(
+        content_type=ContentType.objects.get_for_model(spade), content_id=spade.id, user_name="Joe", score=5
+    )
+
+    customer_added.send(sender=user)
+    review_added.send(sender=review)
+
+    welcome, review_mail = (html_of(message) for message in mail.outbox)
+    assert "joe@example.com" in welcome
+    assert "Spade" in review_mail
+    for html in (welcome, review_mail):
+        assert theme_accent() in html
+        assert shop.name in html
