@@ -9,8 +9,9 @@ from lfs.manufacturer.models import Manufacturer
 
 register = template.Library()
 
-# strftime codes of Django's input formats and their flatpickr tokens.
-PICKER_TOKENS = {"%d": "d", "%m": "m", "%Y": "Y", "%y": "y", "%H": "H", "%M": "i", "%S": "S"}
+# Django writes its formats with Python's strftime codes (%d.%m.%Y), flatpickr with its own tokens (d.m.Y; minutes are
+# "i"). These are the codes in the first input formats of all Django locales.
+PICKER_TOKENS = {"%d": "d", "%m": "m", "%Y": "Y", "%H": "H", "%M": "i", "%S": "S"}
 
 # Labels of the tabs whose views pass only a key, with the context "tab" ("View" is a noun here, not "to view").
 # Product tabs carry their own label (lfs.manage.products.tabs).
