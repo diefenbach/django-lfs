@@ -285,26 +285,41 @@ class TestConfigurableProducts:
         item = CartItem.objects.get()
         assert item.get_product_price_gross(request_) == pytest.approx(7)
 
+    def test_an_optional_select_property_can_be_left_unchosen(self, anon, request_, shirt):
+        """The product page offers "---" for a select property that is not required."""
+        add(anon, shirt["product"], **{shirt["colour"]: "---", shirt["length"]: "60"})
+
+        item = CartItem.objects.get()
+        assert item.get_product_price_gross(request_) == pytest.approx(5)
+
+    def test_a_required_select_property_cannot_be_left_unchosen(self, anon, shirt):
+        Property.objects.filter(name="colour").update(required=True)
+
+        add(anon, shirt["product"], **{shirt["colour"]: "---", shirt["length"]: "60"})
+
+        assert not CartItem.objects.exists()
+
+    def test_an_option_of_another_property_in_a_stored_cart_item_does_not_change_the_price(self, request_, shirt):
+        """A cart item stored before add_to_cart checked the options must not keep the foreign option's price."""
+        item = CartItem.objects.create(cart=Cart.objects.create(session="old"), product=shirt["product"], amount=1)
+        CartItemPropertyValue.objects.create(
+            cart_item=item, property=shirt["red"].property, value=str(shirt["without_box"].pk)
+        )
+
+        assert item.get_product_price_gross(request_) == pytest.approx(5)
+
     @pytest.mark.parametrize("length", ["40", "90", "65", "-60", "inf", "nan", "sixty"])
     def test_an_attacker_cannot_add_a_number_outside_min_max_or_step(self, anon, shirt, length):
         add(anon, shirt["product"], **{shirt["colour"]: shirt["red"].pk, shirt["length"]: length})
 
         assert not CartItem.objects.exists()
 
-    @pytest.mark.xfail(
-        strict=True,
-        reason=f"add_to_cart stores any value for a select property, not only one of its options, {TODO}",
-    )
-    @pytest.mark.parametrize("value", ["999999", "Gold", "<b>x</b>"])
+    @pytest.mark.parametrize("value", ["999999", "99999999999999999999999", "Gold", "<b>x</b>"])
     def test_an_attacker_cannot_choose_a_value_that_is_no_option_of_the_property(self, anon, shirt, value):
         add(anon, shirt["product"], **{shirt["colour"]: value, shirt["length"]: "60"})
 
         assert not CartItemPropertyValue.objects.filter(value=value).exists()
 
-    @pytest.mark.xfail(
-        strict=True,
-        reason=f"a select property accepts the option of another property, whose price then counts, {TODO}",
-    )
     def test_an_attacker_cannot_lower_the_price_with_the_option_of_another_property(self, anon, request_, shirt):
         add(anon, shirt["product"], **{shirt["colour"]: shirt["without_box"].pk, shirt["length"]: "60"})
 

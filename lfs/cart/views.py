@@ -298,6 +298,18 @@ def _number_property_value(prop: Property, raw: str) -> tuple[float | None, str 
     return value, None
 
 
+def _select_property_error(prop: Property, value: str) -> str | None:
+    """Return the error to show when ``value`` is no option of the select property ``prop``, else None.
+
+    A property that is not required may be left at the product page's "---".
+    """
+    if not prop.required and value == "---":
+        return None
+    if value.isdigit() and prop.options.filter(pk=value).exists():
+        return None
+    return _("Please choose a valid %(name)s.") % {"name": prop.title}
+
+
 def add_to_cart(request, product_id=None):
     """
     Adds the passed product with passed product_id to the cart after
@@ -344,6 +356,11 @@ def add_to_cart(request, product_id=None):
 
                 if prop.is_number_field:
                     value, error = _number_property_value(prop, value)
+                    if error:
+                        errors[key] = error
+                        continue
+                elif prop.is_select_field:
+                    error = _select_property_error(prop, value)
                     if error:
                         errors[key] = error
                         continue

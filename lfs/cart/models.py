@@ -388,7 +388,9 @@ class CartItem(models.Model):
                 for property in self.properties.all():
                     if property.property.is_select_field:
                         try:
-                            option = PropertyOption.objects.get(pk=int(float(property.value)))
+                            option = PropertyOption.objects.get(
+                                pk=int(float(property.value)), property=property.property
+                            )
                         except (PropertyOption.DoesNotExist, AttributeError, ValueError):
                             pass
                         else:
