@@ -1,21 +1,25 @@
 """Tabs that add-ons add to the product management page.
 
 An add-on registers its tab in its ``AppConfig.ready()`` and provides the view (a ``ProductTabMixin`` view with
-``tab_name`` set to the tab's key), its URL, and the template with the tab's content::
+``tab_name`` set to the tab's key) and the template with the tab's content::
 
     register_product_tab(ProductTab(
         key="bulk_prices",
         label=_("Bulk prices"),
-        url_name="lfs_manage_product_bulk_prices",
+        view=ProductBulkPricesView.as_view(),
         template="lfs_bulk_prices/manage/tab.html",
         show=lambda request, product: isinstance(product.get_price_calculator(request), BulkPricesCalculator),
     ))
+
+django-lfs serves the view under ``manage/product/<id>/tabs/<key>/`` (URL name ``lfs_manage_product_tab``, with the
+arguments ``id`` and ``key``) and checks the ``core.manage_shop`` permission first, so the shop does not include any
+URLs of the add-on for the tab.
 """
 
 from dataclasses import dataclass
 from typing import Callable
 
-from django.http import HttpRequest
+from django.http import HttpRequest, HttpResponse
 from django.utils.functional import Promise
 
 from lfs.catalog.models import Product
@@ -30,12 +34,13 @@ def _always(request: HttpRequest, product: Product) -> bool:
 class ProductTab:
     """A tab of an add-on on the product management page.
 
-    ``url_name`` is reversed with the product's id; ``show`` decides per product whether the tab is listed.
+    ``view`` is called with the request and the product's id as keyword argument ``id``; ``show`` decides per
+    product whether the tab is listed.
     """
 
     key: str
     label: str | Promise
-    url_name: str
+    view: Callable[..., HttpResponse]
     template: str
     show: Callable[[HttpRequest, Product], bool] = _always
 

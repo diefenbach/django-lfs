@@ -4,11 +4,11 @@ from urllib.parse import parse_qs, urlencode, urlparse
 from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
-from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
+from django.http import Http404, HttpRequest, HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
-from django.views.generic import RedirectView, TemplateView, UpdateView, CreateView, DeleteView, FormView
+from django.views.generic import RedirectView, TemplateView, UpdateView, CreateView, DeleteView, FormView, View
 
 from lfs.catalog.models import (
     Product,
@@ -193,7 +193,11 @@ class ProductTabMixin:
             for key in keys
         ]
         tabs += [
-            (tab.key, tab.label, reverse(tab.url_name, args=[product.pk]) + query_param)
+            (
+                tab.key,
+                tab.label,
+                reverse("lfs_manage_product_tab", kwargs={"id": product.pk, "key": tab.key}) + query_param,
+            )
             for tab in product_tabs()
             if tab.show(self.request, product)
         ]
@@ -246,6 +250,25 @@ class ProductTabMixin:
             }
         )
         return ctx
+
+
+class ProductAddonTabView(PermissionRequiredMixin, View):
+    """Serves the product tab an add-on registered under ``key`` by handing the request to the tab's view.
+
+    The ``core.manage_shop`` permission is checked before the tab is looked up, so a visitor without it learns nothing
+    about the registered tabs. Raises Http404 if no tab is registered under ``key``.
+    """
+
+    permission_required = "core.manage_shop"
+
+    def dispatch(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
+        """Check the permission, then call the tab's view with the product's id."""
+        if not self.has_permission():
+            return self.handle_no_permission()
+        tab = get_product_tab(kwargs["key"])
+        if tab is None:
+            raise Http404("No such product tab.")
+        return tab.view(request, id=kwargs["id"])
 
 
 class ProductDataView(PermissionRequiredMixin, ProductTabMixin, UpdateView):

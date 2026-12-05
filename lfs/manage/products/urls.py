@@ -2,6 +2,7 @@ from django.urls import path
 
 from .views import (
     ApplyProductFiltersView,
+    ProductAddonTabView,
     ProductCreateView,
     ProductDeleteConfirmView,
     ProductDeleteView,
@@ -97,6 +98,11 @@ urlpatterns = [
         "product/<int:id>/portlets/",
         ProductPortletsView.as_view(),
         name="lfs_manage_product_portlets",
+    ),
+    path(
+        "product/<int:id>/tabs/<slug:key>/",
+        ProductAddonTabView.as_view(),
+        name="lfs_manage_product_tab",
     ),
     path(
         "product/delete-confirm/<int:id>/",
