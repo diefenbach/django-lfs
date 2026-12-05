@@ -244,10 +244,11 @@ def added_to_cart_items(request, template_name="lfs/cart/added_to_cart_items.htm
 
 
 # Actions
-def add_accessory_to_cart(request, product_id):
+def add_accessory_to_cart(request: HttpRequest, product_id: int) -> HttpResponse:
     """
     Adds the product with passed product_id as an accessory to the cart and
-    updates the added-to-cart view.
+    updates the added-to-cart view. Creates the cart if there is none (e.g. the
+    session expired since the page was loaded).
 
     A configurable product is not added: the customer is sent to its page to
     configure it (with ``HX-Redirect`` for htmx). Raises Http404 for a product
@@ -276,7 +277,7 @@ def add_accessory_to_cart(request, product_id):
     quantity = product.get_clean_quantity_value(request.POST.get("quantity", 1))
 
     session_cart_items = request.session.get("cart_items", [])
-    cart = cart_utils.get_cart(request)
+    cart = cart_utils.get_or_create_cart(request)
     cart_item = cart.add(product=product, amount=quantity)
 
     if cart_item.pk not in session_cart_items:
