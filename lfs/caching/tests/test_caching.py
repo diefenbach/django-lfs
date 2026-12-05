@@ -17,7 +17,8 @@ from lfs.caching.utils import (
     lfs_get_object,
     lfs_get_object_or_404,
 )
-from lfs.catalog.models import Category, File, Product
+from lfs.catalog.models import Category, File, Image, Product
+from lfs.catalog.settings import PRODUCT_WITH_VARIANTS, VARIANT
 from lfs.manufacturer.models import Manufacturer
 from lfs.order.models import Order, OrderItem
 from lfs.order.settings import PAID
@@ -137,6 +138,58 @@ class TestTopsellerCache:
         OrderItem.objects.create(order=order, product=None, product_name="Deleted")
 
         assert cache.get("%s-topseller" % prefix) is None
+
+
+class TestProductImages:
+    """Product.get_images() keeps a product's images in the cache; adding, changing or deleting an image must show at
+    once, also when the product itself is not saved."""
+
+    @pytest.fixture(autouse=True)
+    def locmem_cache(self, settings) -> None:
+        """A real cache: with a dummy cache nothing is kept, and these tests would pass without the fix."""
+        settings.CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
+        cache.clear()
+
+    def titles(self, product: Product) -> list[str]:
+        return [image.title for image in Product.objects.get(pk=product.pk).get_images()]
+
+    def test_a_deleted_image_is_gone(self):
+        product = Product.objects.create(name="Spade", slug="spade")
+        first = Image.objects.create(content=product, title="first", position=10)
+        Image.objects.create(content=product, title="second", position=20)
+        assert self.titles(product) == ["first", "second"]
+
+        first.delete()
+
+        assert self.titles(product) == ["second"]
+
+    def test_an_added_image_shows(self):
+        product = Product.objects.create(name="Spade", slug="spade")
+        assert self.titles(product) == []
+
+        Image.objects.create(content=product, title="new", position=10)
+
+        assert self.titles(product) == ["new"]
+
+    def test_a_changed_image_shows(self):
+        product = Product.objects.create(name="Spade", slug="spade")
+        image = Image.objects.create(content=product, title="old", position=10)
+        assert self.titles(product) == ["old"]
+
+        image.title = "new"
+        image.save()
+
+        assert self.titles(product) == ["new"]
+
+    def test_a_variant_without_own_images_loses_a_deleted_image_of_its_parent(self):
+        parent = Product.objects.create(name="Spade", slug="spade", sub_type=PRODUCT_WITH_VARIANTS)
+        variant = Product.objects.create(name="Small", slug="small", sub_type=VARIANT, parent=parent, active=True)
+        image = Image.objects.create(content=parent, title="parent", position=10)
+        assert self.titles(variant) == ["parent"]
+
+        image.delete()
+
+        assert self.titles(variant) == []
 
 
 class TestHelpers:
