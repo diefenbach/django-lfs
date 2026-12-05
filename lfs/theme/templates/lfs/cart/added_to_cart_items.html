@@ -1,0 +1,44 @@
+{% load i18n %}
+{% load lfs_tags %}
+{# The products just added, one row each, and their total; add_accessory_to_cart returns this part alone. #}
+<div class="atc-list">
+    {% for cart_item in cart_items %}
+        <div class="atc-row">
+            <span class="atc-image">
+                {% if cart_item.product.get_image.image %}
+                    <img src="{{ cart_item.product.get_image.image.url_60x60 }}" alt="{{ cart_item.product.get_name }}">
+                {% endif %}
+            </span>
+            <span class="atc-name">
+                <a href="{{ cart_item.product.get_absolute_url }}">{{ cart_item.product.get_name }}</a>
+                {% for property in cart_item.product.get_variant_properties %}
+                    <small>{{ property.title }}: {{ property.value }} {{ property.unit|safe }}</small>
+                {% endfor %}
+                {% for property in cart_item.product.get_displayed_properties %}
+                    <small>{{ property.title }}: {{ property.value }} {{ property.unit|safe }}</small>
+                {% endfor %}
+                {% if cart_item.product.is_configurable_product %}
+                    {% for property in cart_item.obj.get_properties %}
+                        <small>
+                            {{ property.title }}: {{ property.value|decimal_l10n }} {{ property.unit|safe }}
+                            {% if property.display_price %}({{ property.price|currency }}){% endif %}
+                        </small>
+                    {% endfor %}
+                {% endif %}
+            </span>
+            <span class="atc-quantity">
+                {{ cart_item.quantity }} {{ cart_item.product.unit|default:"" }}
+                {% if cart_item.product.active_packing_unit %}
+                    <small>({{ cart_item.obj|packages }} {{ cart_item.product.packing_unit_unit }})</small>
+                {% endif %}
+            </span>
+            <span class="atc-price">{{ cart_item.product_price_gross|currency }}*</span>
+        </div>
+    {% endfor %}
+    <div class="atc-total">
+        <span>{% trans 'Total' %}</span>
+        <strong>{{ total|currency }}*</strong>
+    </div>
+</div>
+{# After an accessory was added with htmx, the cart badge of the header shows the new amount too. #}
+{% if request.headers.hx_request %}{% include "lfs_theme/cart_badge.html" with oob=True %}{% endif %}

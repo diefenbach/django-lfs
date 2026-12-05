@@ -1,0 +1,55 @@
+{% extends "lfs/base.html" %}
+{% load lfs_theme_tags %}
+{% load i18n lfs_tags %}
+
+{% block title %}
+    {% trans 'Thank you!' %} | {% site_name %}
+{% endblock %}
+
+{% block section %}thank-you{% endblock %}
+
+{% block breadcrumbs %}
+    {% breadcrumbs _("Thank you!") %}
+{% endblock %}
+
+{% block wrapper %}
+    <div class="row justify-content-center my-4">
+        <div class="col-12 col-md-10 col-lg-8">
+            <div class="text-center mb-4">
+                <i class="bi bi-check-circle text-success thank-you-icon" aria-hidden="true"></i>
+                <h1 class="mt-2 mb-2">{% trans 'Thank you for your order!' %}</h1>
+                <p class="lead mb-0">{% trans 'Soon you will get an order confirmation via E-Mail.' %}</p>
+            </div>
+
+            {# The view finds the order only once; a reload shows the thanks alone. #}
+            {% if order %}
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h2 class="h5 card-title mb-3">{% trans 'Your order' %}</h2>
+                        <dl class="row mb-0">
+                            <dt class="col-sm-5">{% trans 'Order number' %}</dt>
+                            <dd class="col-sm-7">{{ order.number }}</dd>
+                            <dt class="col-sm-5">{% trans 'Date' %}</dt>
+                            <dd class="col-sm-7">{{ order.created|date:"SHORT_DATE_FORMAT" }}</dd>
+                            <dt class="col-sm-5">{% trans 'Payment method' %}</dt>
+                            <dd class="col-sm-7">{{ order.payment_method.name }}</dd>
+                            <dt class="col-sm-5">{% trans 'Shipping method' %}</dt>
+                            <dd class="col-sm-7">{{ order.shipping_method.name }}</dd>
+                            <dt class="col-sm-5">{% trans 'Total' %}</dt>
+                            <dd class="col-sm-7 fw-bold mb-0">{{ order.price|currency:request }}</dd>
+                        </dl>
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="d-flex flex-wrap gap-2 justify-content-center mt-4">
+                <a href="{% url 'lfs_shop_view' %}" class="btn btn-primary">{% trans 'Go on shopping' %}</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'lfs_my_orders' %}" class="btn btn-outline-primary">{% trans 'My orders' %}</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    {% addon_include "lfs_gtm" "lfs_theme/addons/gtm/purchase_script.html" %}
+{% endblock %}

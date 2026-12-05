@@ -1,0 +1,31 @@
+{% extends "lfs/base.html" %}
+{% load i18n lfs_tags %}
+
+{# My account: the navigation (a column beside the page, a scrolling row on phones) and the page. #}
+{% block wrapper %}
+    <div class="account row g-4">
+        <aside class="col-lg-3">
+            <nav class="account-nav" aria-label="{% trans 'My account' %}">
+                <div class="account-nav-title"><i class="bi bi-person-circle" aria-hidden="true"></i> {% trans 'My account' %}</div>
+                <a href="{% url 'lfs_my_account' %}" class="account-nav-link{% if current == 'welcome' %} active{% endif %}"{% if current == 'welcome' %} aria-current="page"{% endif %}>
+                    <i class="bi bi-grid" aria-hidden="true"></i>{% trans 'Overview' %}
+                </a>
+                <a href="{% url 'lfs_my_orders' %}" class="account-nav-link{% if current == 'orders' %} active{% endif %}"{% if current == 'orders' %} aria-current="page"{% endif %}>
+                    <i class="bi bi-bag" aria-hidden="true"></i>{% trans 'Your orders' %}
+                </a>
+                <a href="{% url 'lfs_my_addresses' %}" class="account-nav-link{% if current == 'addresses' %} active{% endif %}"{% if current == 'addresses' %} aria-current="page"{% endif %}>
+                    <i class="bi bi-geo-alt" aria-hidden="true"></i>{% trans 'Change addresses' %}
+                </a>
+                <a href="{% url 'lfs_my_email' %}" class="account-nav-link{% if current == 'email' %} active{% endif %}"{% if current == 'email' %} aria-current="page"{% endif %}>
+                    <i class="bi bi-envelope" aria-hidden="true"></i>{% trans 'Change e-mail' %}
+                </a>
+                <a href="{% url 'lfs_my_password' %}" class="account-nav-link{% if current == 'password' %} active{% endif %}"{% if current == 'password' %} aria-current="page"{% endif %}>
+                    <i class="bi bi-key" aria-hidden="true"></i>{% trans 'Change password' %}
+                </a>
+            </nav>
+        </aside>
+        <div class="col-lg-9 account-page">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,2 @@
+{# The amount of items in the cart, in the header. With oob, an htmx response puts it in place of the one on the page. #}
+<span id="cart-items-count" class="badge rounded-pill bg-danger cart-items-count"{% if oob %} hx-swap-oob="true"{% endif %} {% if not CART.get_amount_of_items %}hidden{% endif %}>{{ CART.get_amount_of_items|floatformat:0 }}</span>

@@ -1,0 +1,122 @@
+@use "colors" as *;
+@use "breakpoints" as *;
+
+// Added to cart: the products just added and their total in a list like the accessory list, the buttons to the
+// checkout or back, and the product's accessories to add.
+.atc {
+  h1 .bi {
+    color: $theme-success;
+  }
+
+  .atc-list {
+    border: 1px solid $theme-border;
+    border-radius: 0.5rem;
+    background-color: white;
+    overflow: hidden;
+  }
+
+  .atc-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-top: 1px solid $theme-border;
+
+    &:first-child {
+      border-top: 0;
+    }
+  }
+
+  .atc-image {
+    flex: 0 0 60px;
+    height: 60px;
+    border: 1px solid $theme-border;
+    border-radius: 0.35rem;
+    padding: 2px;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  .atc-name {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+
+    a {
+      color: $theme-dark;
+      font-weight: 600;
+      text-decoration: none;
+
+      &:hover {
+        color: $theme-primary;
+        text-decoration: underline;
+      }
+    }
+
+    small {
+      color: $theme-muted;
+    }
+  }
+
+  .atc-quantity,
+  .atc-price {
+    white-space: nowrap;
+    text-align: right;
+
+    small {
+      color: $theme-muted;
+    }
+  }
+
+  .atc-price {
+    min-width: 7rem;
+  }
+
+  .atc-total {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding: 12px;
+    border-top: 1px solid $theme-border;
+    background-color: $theme-surface;
+    font-size: 1.25rem;
+  }
+
+  .atc-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin: 1rem 0 2rem;
+  }
+
+  .atc-accessories-title {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  @include down(sm) {
+    .atc-row {
+      flex-wrap: wrap;
+    }
+
+    .atc-name {
+      flex-basis: calc(100% - 72px);
+    }
+
+    .atc-quantity {
+      margin-left: 72px;
+      text-align: left;
+    }
+
+    .atc-price {
+      margin-left: auto;
+      min-width: 0;
+    }
+  }
+}

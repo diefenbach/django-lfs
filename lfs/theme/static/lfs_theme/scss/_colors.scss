@@ -1,0 +1,15 @@
+// Theme colours, also used for Bootstrap (bootstrap-custom.scss). Change them to brand a shop, then run `npm run build:css`.
+$theme-primary: #8a5a00;   // accent: buttons, links, active states
+$theme-dark: #1f2933;      // text on light surfaces, bottom footer bar
+$theme-muted: #52606d;     // secondary text
+$theme-sand: #efe4c4;      // navigation bar, category footer
+$theme-sand-dark: #e5d49f; // footer
+$theme-surface: #fbf8ee;   // product cards
+$theme-border: #e6d9b0;    // card and search field borders
+$theme-light: #fbf8ee;     // light surfaces: dropdowns, mobile menu
+$theme-danger: #b42318;    // errors, not deliverable
+$theme-success: #2f7a3a;   // deliverable, valid voucher
+$theme-popup-shadow: 0 8px 24px -12px rgba($theme-dark, 0.35); // menus that open over the page
+
+// Accent darkened for links on sand-coloured surfaces, where the plain accent is too light to read.
+$theme-primary-on-sand: color-mix(in srgb, #{$theme-primary} 80%, black);

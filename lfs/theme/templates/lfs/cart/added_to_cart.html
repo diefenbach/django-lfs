@@ -1,0 +1,61 @@
+{% extends "lfs/base.html" %}
+{% load i18n %}
+{% load lfs_tags l10n %}
+
+{% block section %}added-to-cart{% endblock %}
+
+{% block breadcrumbs %}
+    {% breadcrumbs _("Added to cart") %}
+{% endblock %}
+
+{% block wrapper %}
+    <div class="atc">
+        <h1 class="mt-4 mb-4">
+            <i class="bi bi-check-circle" aria-hidden="true"></i>
+            {% blocktrans count counter=cart_items_count %}This product has been added to cart{% plural %}These products have been added to cart{% endblocktrans %}
+        </h1>
+
+        <div id="cart-items">
+            {{ cart_items }}
+        </div>
+
+        <div class="atc-buttons">
+            <a class="btn btn-outline-secondary" href="{{ shopping_url }}">{% trans 'Continue shopping' %}</a>
+            <a class="btn btn-primary" href="{% url 'lfs_checkout_dispatcher' %}">{% trans 'Checkout' %}</a>
+        </div>
+
+        {% if product_accessories %}
+            <h2 class="atc-accessories-title">{% trans 'Accessories' %}</h2>
+            <div class="atc-list">
+                {% for product_accessory in product_accessories %}
+                    {% with accessory=product_accessory.accessory %}
+                        <div class="atc-row">
+                            <span class="atc-image">
+                                {% if accessory.get_image.image %}
+                                    <img src="{{ accessory.get_image.image.url_60x60 }}" alt="{{ accessory.get_name }}">
+                                {% endif %}
+                            </span>
+                            <span class="atc-name"><a href="{{ accessory.get_absolute_url }}">{{ accessory.get_name }}</a></span>
+                            <span class="atc-price">
+                                {% if product_accessory.quantity != 1 %}<small>{{ product_accessory.quantity|quantity }} ×</small>{% endif %}
+                                {{ product_accessory|get_price:request|currency }}*
+                            </span>
+                            {# htmx posts the accessory and puts the returned list of added items in place of the old one. #}
+                            <form class="atc-add"
+                                  method="post"
+                                  action="{% url 'lfs_add_accessory_to_cart' accessory.id %}"
+                                  hx-post="{% url 'lfs_add_accessory_to_cart' accessory.id %}"
+                                  hx-target="#cart-items">
+                                {% csrf_token %}
+                                <input type="hidden" name="quantity" value="{{ product_accessory.quantity|unlocalize }}">
+                                <button type="submit" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-cart-plus" aria-hidden="true"></i> {% trans 'Add' %}
+                                </button>
+                            </form>
+                        </div>
+                    {% endwith %}
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

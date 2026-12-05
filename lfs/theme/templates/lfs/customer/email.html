@@ -1,0 +1,18 @@
+{% extends "lfs/customer/base.html" %}
+{% load i18n lfs_tags %}
+
+{% block breadcrumbs %}
+    {% breadcrumbs _("Change your e-mail address") %}
+{% endblock %}
+
+{% block content %}
+    <h1>{% trans 'Change your e-mail address' %}</h1>
+    <form class="account-box account-form" action="{% url 'lfs_my_email' %}" method="post">
+        {% csrf_token %}
+        <div class="account-box-body">
+            {% lfs_form email_form %}
+            <input type="hidden" name="action" value="email">
+            <button class="btn btn-primary" type="submit">{% trans 'Save e-mail address' %}</button>
+        </div>
+    </form>
+{% endblock %}

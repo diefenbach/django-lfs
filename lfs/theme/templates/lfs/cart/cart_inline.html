@@ -1,0 +1,310 @@
+{% load i18n lfs_tags %}
+
+<div class="ci"
+     id="cart-inline">
+
+    <span id="cart-items-count-value" data-cart-items-count-value="{{ cart_items_count }}"></span>
+
+    {% if cart_items %}
+        <h1 class="cart-title mt-3">
+            {% trans 'Your Cart' %}
+        </h1>
+
+        <form id="cart-form"
+              action="{% url 'lfs_refresh_cart' %}">
+            <div class="row cart-labels">
+                <div class="col-3 offset-1">
+                    {% trans 'Description' %}
+                </div>
+                <div class="col-2 text-end">
+                    {% trans 'Amount' %}
+                </div>
+                <div class="col-2 text-end">
+                    {% trans 'Net Price' %}
+                </div>
+                <div class="col-2 text-end">
+                    {% trans 'VAT' %}
+                </div>
+                <div class="col-2 text-end">
+                    {% trans 'Total' %}
+                </div>
+            </div>
+            {% for cart_item in cart_items %}
+                <div class="row">
+                    <div class="col-6 col-lg-1 image">
+                        {% if cart_item.product.get_image.image %}
+                            <a href="{{ cart_item.product.get_absolute_url }}">
+                                <img src="{{ cart_item.product.get_image.image.url_60x60 }}"
+                                     alt="{{ cart_item.product.get_name }}"/>
+                            </a>
+                        {% endif %}
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <span class="product-name">
+                            <a href="{{ cart_item.product.get_absolute_url }}">
+                                {{ cart_item.product.get_name }}
+                            </a>
+                        </span>
+                        <div>
+                            {% for property in cart_item.product.get_variant_properties %}
+                                <div>
+                                    {{ property.title }}: {{ property.value }} {{ property.unit|safe }}
+                                </div>
+                            {% endfor %}
+
+                            {% for property in cart_item.product.get_displayed_properties %}
+                                <div>
+                                    {{ property.title }}: {{ property.value }} {{ property.unit|safe }}
+                                </div>
+                            {% endfor %}
+
+                            {% if cart_item.product.is_configurable_product %}
+                                {% for property in cart_item.obj.get_properties %}
+                                    <div>
+                                        {{ property.title }}: {{ property.value|decimal_l10n }} {{ property.unit|safe }}
+                                        {% if property.display_price %}
+                                            ({{ property.price|currency }})
+                                        {% endif %}
+                                    </div>
+                                {% endfor %}
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col col-lg-2 text-end">
+                        <div class="cart-label">{% trans 'Amount' %}</div>
+                        <input class="number cart-amount" aria-label="{% trans 'Amount' %}"
+                               type="text"
+                               name="amount-cart-item_{{ cart_item.obj.id }}"
+                               size="6"
+                               value="{{ cart_item.quantity }}"/>
+                        {% if cart_item.product.unit %}
+                            {{ cart_item.product.unit }}
+                        {% else %}
+                            {% trans "pcs." %}
+                        {% endif %}
+
+                        {% if cart_item.product.active_packing_unit %}
+                            <span class="packing-unit">
+                                ({{ cart_item.obj|packages }} {{ cart_item.product.packing_unit_unit }})
+                            </span>
+                        {% endif %}
+                    </div>
+                    <div class="col-6 col-lg-2 text-end">
+                        <div class="cart-label">{% trans 'Price net' %}</div>
+                        {{ cart_item.product_price_net|currency }}
+                    </div>
+                    <div class="col-6 col-lg-2 text-end">
+                        <div class="cart-label">{% trans 'VAT' %}</div>
+                        {{ cart_item.product_tax|currency }}
+                    </div>
+                    <div class="col-6 col-lg-2 text-end">
+                        <div class="cart-label">{% trans 'Total' %}</div>
+                        {{ cart_item.product_price_gross|currency }}
+
+                        <a href="{% url 'lfs_delete_cart_item' cart_item.obj.id %}" class="delete-cart-item ps-2" aria-label="{% trans 'Remove' %}">
+                            <i class="bi bi-trash3-fill text-secondary" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        <div class="hr-small"></div>
+                    </div>
+                </div>
+            {% endfor %}
+            <div class="cart-options">
+                {% for discount in discounts %}
+                    <div class="row" id="discounts-display">
+                        <div class="col-12 col-lg-2 offset-lg-1 fw-responsive">
+                            {{ discount.name }}
+                        </div>
+                        <div class="col-4 col-lg-2 offset-lg-3 text-end discount-price-net">
+                            <div class="cart-label">{% trans 'Net Price' %}</div>
+                            - {{ discount.price_net|currency }}
+                        </div>
+                        <div class="col-4 col-lg-2 text-end discount-tax">
+                            <div class="cart-label">{% trans 'VAT' %}</div>
+                            {% if discount.tax %}- {{ discount.tax|currency }}{% endif %}
+                        </div>
+                        <div class="col-4 col-lg-2 text-end discount-price-gross">
+                            <div class="cart-label">{% trans 'Gross price' %}</div>
+                            - {{ discount.price_gross|currency }}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="hr-small"></div>
+                        </div>
+                    </div>
+                {% endfor %}
+                {% if display_voucher %}
+                    <div class="row" id="voucher-display">
+                        <div class="col-12 col-lg-3 offset-lg-1">
+                            <div class="fw-responsive">
+                                {% trans "Voucher" %} ({{ voucher_number }})
+                            </div>
+                        </div>
+                        <div class="col-4 col-lg-2 offset-lg-2 text-end">
+                            <div class="cart-label">
+                                {% trans 'Net Price' %}
+                            </div>
+                            - {{ voucher_value|currency }}
+                        </div>
+                        <div class="col-4 col-lg-2 number text-end">
+                            <div class="cart-label">
+                                {% trans 'VAT' %}
+                            </div>
+                            {{ voucher_tax|currency }}
+                        </div>
+                        <div class="col-4 col-lg-2 number text-end">
+                            <div class="cart-label">{% trans 'Gross price' %}</div>
+                            - {{ voucher_value|currency }}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="hr"></div>
+                        </div>
+                    </div>
+                {% endif %}
+                <h2 class="cart-title">{% trans 'Payment and shipping' %}</h2>
+                <div class="row">
+                    <div class="col-12 col-lg-2">
+                        <div class="cart-label-section">
+                            {% trans 'Country' %}
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-3">
+                        <select class="cart-country form-select"
+                                name="country">
+                            {% for country in countries %}
+                                <option {% if country.code == selected_country.code %}selected="selected"{% endif %}
+                                        value="{{ country.code }}">
+                                    {{ country.name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                <div class="row cart-labels">
+                    <div class="col-2 offset-lg-6 text-end">
+                        {% trans 'Net Price' %}
+                    </div>
+                    <div class="col-2 text-end">
+                        {% trans 'VAT' %}
+                    </div>
+                    <div class="col-2 text-end">
+                        {% trans 'Total' %}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12 col-lg-2">
+                        <div class="cart-label-section">
+                            {% trans 'Shipping' %}
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-3">
+                        <select class="cart-shipping-method form-select"
+                                name="shipping_method">
+                            {% for shipping_method in shipping_methods %}
+                                <option {% if shipping_method.id == selected_shipping_method.id %}selected="selected"{% endif %}
+                                        value="{{ shipping_method.id }}">
+                                    {{ shipping_method.name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-4 col-lg-2 offset-lg-1">
+                        <div class="cart-label text-end">
+                            {% trans 'Price net' %}
+                        </div>
+                        <div class="text-end">
+                            {{ shipping_costs.price_net|currency:request }}
+                        </div>
+                    </div>
+                    <div class="col-4 col-lg-2">
+                        <div class="cart-label text-end">
+                            {% trans 'VAT' %}
+                        </div>
+                        <div class="text-end">
+                            {{ shipping_costs.tax|currency:request }}
+                        </div>
+                    </div>
+                    <div class="col-4 col-lg-2">
+                        <div class="cart-label text-end">{% trans 'Gross price' %}</div>
+                        <div class="text-end">
+                            {{ shipping_costs.price_gross|currency:request }}
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12 col-lg-2">
+                        <div class="cart-label-section">
+                            {% trans 'Payment' %}
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-3">
+                        <select class="cart-payment-method form-select"
+                                name="payment_method">
+                            {% for payment_method in payment_methods %}
+                                <option {% if payment_method.id == selected_payment_method.id %}selected="selected"{% endif %}
+                                        value="{{ payment_method.id }}">
+                                    {{ payment_method.name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-4 col-lg-2 offset-lg-1">
+                        <div class="cart-label text-end">
+                            {% trans 'Price net' %}
+                        </div>
+                        <div class="text-end">
+                            {{ payment_costs.price_net|currency:request }}
+                        </div>
+                    </div>
+                    <div class="col-4 col-lg-2">
+                        <div class="cart-label text-end">
+                            {% trans 'VAT' %}
+                        </div>
+                        <div class="text-end">
+                            {{ payment_costs.tax|currency:request }}
+                        </div>
+                    </div>
+                    <div class="col-4 col-lg-2">
+                        <div class="cart-label text-end">{% trans 'Gross price' %}</div>
+                        <div class="text-end">
+                            {{ payment_costs.price_gross|currency:request }}
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12 text-end total">
+                        {% trans 'Total' %}:
+                        {{ cart_price|currency }}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12 text-end small">
+                        {% trans 'Inclusive VAT' %}:
+                        {{ cart_tax|currency }}
+                    </div>
+                </div>
+                <div class="mt-5 d-flex justify-content-end gap-2">
+                    <a class="btn btn-lg btn-secondary" href="{{ shopping_url }}">
+                        <i class="pe-2 bi bi-cart-fill" aria-hidden="true"></i>
+                        {% trans 'Continue shopping' %}
+                    </a>
+                    <a class="btn btn-lg btn-primary" href="{% url 'lfs_checkout_dispatcher' %}">
+                        <i class="pe-2 bi bi-cart-check-fill" aria-hidden="true"></i>
+                        {% trans 'Checkout' %}
+                    </a>
+                </div>
+            </div>
+        </form>
+    {% else %}
+        <h1 class="cart-title">
+            {% trans 'Your Cart is empty' %}
+        </h1>
+        <a class="btn btn-secondary" href="{{ shopping_url }}">{% trans 'Continue shopping' %}</a>
+    {% endif %}    
+</div>

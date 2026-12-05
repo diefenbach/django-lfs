@@ -1,0 +1,120 @@
+@use "colors" as *;
+@use "breakpoints" as *;
+
+// Header bar: logo or shop name, search field, and the icons for search, account, cart, and menu.
+#header {
+  background-color: white;
+  color: $theme-dark;
+  padding-top: 12px;
+
+  a {
+    color: $theme-dark;
+    text-decoration: none;
+  }
+
+  .search-form .form-control {
+    border-color: $theme-border;
+  }
+}
+
+.header-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 56px;
+}
+
+.shop-logo {
+  flex: 0 1 auto;
+  margin-right: auto;
+}
+
+.shop-name {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.logo {
+  max-width: 260px;
+  max-height: 64px;
+}
+
+.search-form {
+  position: relative;
+  flex: 0 1 320px;
+}
+
+// Menu button and search field. On wide screens they sit in the header bar as if the band were not there;
+// below the desktop menu the band becomes a sand-coloured row of its own, where the desktop menu would be.
+.header-band {
+  display: contents;
+}
+
+@include down(lg) {
+  .header-bar {
+    flex-wrap: wrap;
+    row-gap: 0; // the band's margin alone separates it from the logo row
+  }
+
+  .header-band {
+    display: flex;
+    order: 3;
+    flex: 0 0 100%;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 12px;
+    padding: 10px 0;
+    background-color: $theme-sand;
+    box-shadow: 0 0 0 100vmax $theme-sand;
+    clip-path: inset(0 -100vmax);
+
+    .search-form {
+      flex: 1 1 auto;
+    }
+  }
+
+  #header .mobile-nav-toggle-btn {
+    gap: 0.4rem;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.3rem;
+}
+
+// Every icon (search, account, cart, menu) as its own centred box, so they line up whatever their size.
+.header-actions > a,
+.header-actions > .dropdown,
+.header-actions > .dropdown > a,
+.header-actions > .mobile-nav-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.header-actions .bi::before {
+  vertical-align: 0;
+}
+
+.cart-link {
+  position: relative;
+}
+
+.cart-link .badge {
+  position: absolute;
+  font-size: 0.5em;
+  top: -6px;
+  right: -10px;
+}
+
+// The person icon opens the account menu (my account, manage, logout); no caret next to the icon.
+.account-menu .dropdown-toggle::after {
+  display: none;
+}

@@ -1,0 +1,34 @@
+{% extends "lfs/base.html" %}
+{% load i18n %}
+
+{% block section %}add-review {% endblock %}
+
+{% block content %}
+    <h1 class="mt-4 mb-4">{% trans 'Thank you for your review!' %}</h1>
+
+    <div class="row g-4 review-form">
+        {% if object %}
+            <div class="col-md-4 col-lg-3">
+                <a class="review-product" href="{{ object.get_absolute_url }}">
+                    {% if object.get_image.image %}
+                        <img src="{{ object.get_image.image.url_200x200 }}" alt="{{ object.get_name }}">
+                    {% endif %}
+                    <span class="review-product-name">{{ object.get_name }}</span>
+                </a>
+            </div>
+        {% endif %}
+
+        <div class="{% if object %}col-md-8 col-lg-9{% else %}col-12{% endif %}">
+            <div class="review-card review-note">
+                <i class="bi bi-check-circle" aria-hidden="true"></i>
+                <p>{% trans 'Your review helps other customers to choose.' %}</p>
+                <div class="d-flex flex-wrap gap-2">
+                    {% if object %}
+                        <a class="btn btn-primary" href="{{ object.get_absolute_url }}">{% trans 'Back to the product' %}</a>
+                    {% endif %}
+                    <a class="btn btn-outline-secondary" href="{% url 'lfs_shop_view' %}">{% trans 'Continue shopping' %}</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,91 @@
+@use "colors" as *;
+@use "breakpoints" as *;
+
+// Shared styles: headings, forms, menus that open over the page, pagination, sorting.
+h1, h2, h3 {
+  letter-spacing: -0.01em;
+}
+
+// Native radio buttons and checkboxes without Bootstrap classes (e.g. the variants table) in the accent colour.
+body {
+  accent-color: $theme-primary;
+}
+
+.dropdown-menu {
+  box-shadow: $theme-popup-shadow;
+}
+
+form .field {
+  padding-bottom: 10px;
+}
+
+form .errorlist {
+  color: $theme-danger;
+}
+
+// Pagination and sorting of product lists
+// Page buttons on the left, the number of products on the right.
+.lfs-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+
+  .pagination {
+    --bs-pagination-color: #{$theme-dark};
+    --bs-pagination-bg: #{$theme-surface};
+    --bs-pagination-border-color: #{$theme-border};
+    --bs-pagination-hover-color: #{$theme-primary};
+    --bs-pagination-hover-bg: #{$theme-sand};
+    --bs-pagination-hover-border-color: #{$theme-border};
+    --bs-pagination-focus-color: #{$theme-primary};
+    --bs-pagination-active-color: #fff;
+    --bs-pagination-active-bg: #{$theme-primary};
+    --bs-pagination-active-border-color: #{$theme-primary};
+    --bs-pagination-disabled-color: #{$theme-border};
+    --bs-pagination-disabled-bg: #{$theme-surface};
+    --bs-pagination-disabled-border-color: #{$theme-border};
+    gap: 4px;
+  }
+
+  // Separate square buttons instead of one joined bar.
+  .page-link {
+    min-width: 38px;
+    text-align: center;
+    border-radius: var(--bs-border-radius) !important;
+    margin-left: 0 !important;
+  }
+
+  .total-text {
+    color: $theme-muted;
+  }
+}
+
+.sorting {
+  max-width: 400px;
+}
+
+// Payment methods in the checkout: the note lines up with the label, next to the radio button.
+.payment-method-note {
+  margin-left: 26px;
+}
+
+// Start page heading on small screens
+.shop {
+  @include down(md) {
+    .first-heading {
+      font-size: 1.5rem;
+    }
+  }
+}
+
+// Login page: the registration form below the login form on small screens
+.login {
+  @include down(md) {
+    .register {
+      margin-top: 20px;
+    }
+  }
+}

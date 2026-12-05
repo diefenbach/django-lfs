@@ -1,0 +1,290 @@
+@use "colors" as *;
+@use "breakpoints" as *;
+
+/* Mobile Menu */
+// The menu button sits in the header next to the cart and is shown only where the desktop menu is hidden.
+#header .mobile-nav-toggle-btn {
+  display: none;
+  background: none;
+  border: none;
+  padding: 0;
+  color: $theme-dark;
+  font-size: inherit;
+  line-height: 1;
+  cursor: pointer;
+}
+
+// The list glyph is drawn thinner and smaller than the search, person, and cart icons.
+.mobile-nav-toggle-btn i {
+  font-size: 1.2em;
+}
+
+// The drawer comes in from the left over a darkened page.
+.mobile-nav-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba($theme-dark, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+  z-index: 999;
+}
+
+.mobile-nav-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: min(320px, 85vw);
+  height: 100vh;
+  background-color: $theme-light;
+  border-right: 1px solid $theme-border;
+  box-shadow: $theme-popup-shadow;
+  overflow-x: hidden;
+  overflow-y: auto;
+  transform: translateX(-100%);
+  visibility: hidden;
+  // Visible at once when opened, so it can take the focus; hidden only after sliding out.
+  transition: transform 0.3s, visibility 0s 0.3s;
+  z-index: 1000;
+
+  ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}
+
+.mobile-nav-is-toggled {
+  // The page behind the menu does not scroll.
+  overflow: hidden;
+
+  .mobile-nav-backdrop {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .mobile-nav-sidebar {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 0.3s;
+  }
+}
+
+// One level; a sub menu covers its parent level when opened.
+.mobile-nav-items {
+  min-height: 100%;
+  background-color: $theme-light;
+}
+
+.mobile-nav-sub-menu {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.3s, visibility 0s 0.3s;
+}
+
+.mobile-nav-expand.open > .mobile-nav-sub-menu {
+  transform: translateX(0);
+  visibility: visible;
+  transition: transform 0.3s;
+}
+
+// Set while the menu opens, so the levels of the current category do not slide in on top of the drawer.
+.mobile-nav-sidebar.no-transition .mobile-nav-sub-menu {
+  transition: none;
+}
+
+// Header row of a level: back (in sub menus), the level's name, close.
+.mobile-nav-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3.25rem;
+  padding: 0 0.5rem 0 1rem;
+  background-color: $theme-sand;
+  border-bottom: 1px solid $theme-border;
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: $theme-dark;
+    font-size: 1.1rem;
+  }
+
+  .mobile-nav-back-link {
+    margin-left: -0.75rem;
+  }
+
+  .mobile-nav-close {
+    margin-left: auto;
+  }
+}
+
+.mobile-nav-title {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mobile-nav-item {
+  border-bottom: 1px solid $theme-border;
+}
+
+.mobile-nav-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  border: 0;
+  text-align: left;
+  padding: 0.875em 1em;
+  background-color: $theme-light;
+  color: $theme-dark;
+  font-size: 1rem;
+  line-height: 1.5em;
+
+  &:hover {
+    background-color: $theme-sand;
+    color: $theme-dark;
+  }
+
+  &[aria-current="page"] {
+    font-weight: 600;
+    color: $theme-primary-on-sand;
+  }
+}
+
+// "All in <category>" stands apart from the subcategories below it.
+.mobile-nav-all {
+  font-weight: 600;
+}
+
+.mobile-nav-sub-menu-link::after {
+  content: "\F285";
+  font-family: "bootstrap-icons";
+}
+
+.desktop-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+  padding-top: 12px;
+  margin-top: 12px;
+  // The band spans the full window width although the menu sits in the container.
+  background-color: $theme-sand;
+  box-shadow: 0 0 0 100vmax $theme-sand;
+  clip-path: inset(0 -100vmax);
+}
+
+.desktop-nav-item {
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: $theme-dark;
+  padding: 0 0 14px;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+}
+
+#header .desktop-nav-item.active,
+#header .desktop-nav-item:hover,
+#header .desktop-nav-item.is-open {
+  border-bottom-color: $theme-primary;
+}
+
+/* Desktop sub menu */
+.desktop-dropdown-container {
+  position: relative;
+}
+
+.desktop-dropdown {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: $theme-surface;
+  border: 1px solid $theme-border;
+  border-radius: 0 0 0.375rem 0.375rem;
+  box-shadow: $theme-popup-shadow;
+  z-index: 1000;
+}
+
+.desktop-dropdown a {
+  text-decoration: none;
+}
+
+.desktop-dropdown-active {
+  display: block;
+}
+
+.desktop-dropdown-content {
+  width: 100%;
+  padding: 15px;
+}
+
+.desktop-dropdown-content .row {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+#header a.desktop-nav-item-level-2 {
+  font-size: 1.1em;
+  display: block;
+  color: $theme-dark;
+}
+
+#header a.desktop-nav-item-level-3 {
+  display: block;
+  color: $theme-muted;
+  font-size: 0.85em;
+}
+
+// After the base colours and with #header, so hover and the active category win over them.
+#header a.desktop-nav-item-level-2.active,
+#header a.desktop-nav-item-level-3.active,
+#header a.desktop-nav-item-level-2:hover,
+#header a.desktop-nav-item-level-3:hover {
+  color: $theme-primary-on-sand;
+}
+
+.desktop-nav-item-level-2 img.icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+a.desktop-nav-item-level-2.active,
+a.desktop-nav-item-level-3.active {
+  font-weight: bold;
+}
+
+@include down(lg) {
+  #header .mobile-nav-toggle-btn {
+    display: inline-flex;
+  }
+
+  .desktop-nav {
+    display: none;
+  }
+
+  .desktop-dropdown-container {
+    display: none;
+  }
+}

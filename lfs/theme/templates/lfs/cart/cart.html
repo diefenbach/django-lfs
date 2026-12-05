@@ -1,0 +1,22 @@
+{% extends "lfs/base.html" %}
+{% load i18n static lfs_tags lfs_theme_tags %}
+
+{% block title %}
+    {% trans 'Cart' %} | {% site_name %}
+{% endblock %}
+
+{% block section %}cart{% endblock %}
+
+{% block breadcrumbs %}
+    {% breadcrumbs _('Cart') %}
+{% endblock %}
+
+{% block wrapper %}
+    {{ cart_inline }}
+
+    {% addon_include "lfs_gtm" "lfs_theme/addons/gtm/added_to_cart_script.html" %}
+{% endblock %}
+
+{% block scripts %}
+    <script defer src="{% static 'lfs_theme/js/cart.js' %}"></script>
+{% endblock %}

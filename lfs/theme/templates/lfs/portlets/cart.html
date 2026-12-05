@@ -1,0 +1,27 @@
+{% load i18n lfs_tags static %}
+
+<div class="cart-portlet portlet">
+    <div class="portlet-header">
+        <a href="{% url 'lfs_cart' %}" title="{% trans 'Go to cart' %}">
+            <i class="bi bi-cart" aria-hidden="true"></i>
+            {% if title %}{{ title }}{% else %}{% trans 'Cart' %}{% endif %}
+        </a>
+    </div>
+    <div class="portlet-body">
+        {% if amount_of_items_int %}
+            <div class="article">
+                {% blocktrans with amount=amount_of_items_locale count counter=amount_of_items_int %}{{ amount }} Article{% plural %}{{ amount }} Articles{% endblocktrans %}
+            </div>
+            <div class="price">
+                {{ price|currency:request }}
+            </div>
+        {% else %}
+            {% trans 'Cart is empty' %}
+        {% endif %}
+    </div>
+    <div class="portlet-footer">
+        <a href="{% url 'lfs_cart' %}">
+            {% trans 'Go to cart' %}
+        </a>
+    </div>
+</div>

@@ -1,0 +1,184 @@
+{% load i18n lfs_tags lfs_portlets_tags static lfs_theme_tags %}<!doctype html>
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="generator" content="LFS - Lightning Fast Shop">
+    {% if canonical_url %}
+        <link rel="canonical" href="{{ canonical_url }}">
+        <meta property="og:url" content="{{ canonical_url }}">
+    {% endif %}
+    <link rel="icon" href="{% static 'lfs_theme/img/favicon.svg' %}" type="image/svg+xml">
+
+    <link rel="stylesheet" href="{% static 'lfs_theme/vendor/bootstrap/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'lfs_theme/vendor/bootstrap-icons/bootstrap-icons.min.css' %}">
+    <link rel="stylesheet" href="{% static 'lfs_theme/css/lfs_theme.css' %}">
+    {% addon_include "lfs_cookie_consent" "lfs_theme/addons/cookie_consent_head.html" %}
+    {% addon_include "lfs_gtm" "lfs_theme/addons/gtm/gtm_script.html" %}
+
+    <meta property="og:site_name" content="{% site_name %}">
+    {% block head %}{% endblock %}
+    <title>{% block title %}{{ SHOP.get_meta_title }}{% endblock %}</title>
+</head>
+<body class="{% block section %}lfs{% endblock %}">
+{% addon_include "lfs_gtm" "lfs_theme/addons/gtm/gtm_noscript.html" %}
+{% addon_include "lfs_cookie_consent" "lfs_theme/addons/cookie_consent_body.html" %}
+{% lfs_slots_information %}
+
+<a class="visually-hidden-focusable" href="#content">{% trans 'Skip to content' %}</a>
+
+<header id="header">
+    <div class="container">
+        <div class="header-bar">
+            <a href="{% url 'lfs_shop_view' %}" class="shop-logo">
+                {% if SHOP.image %}
+                    <img src="{{ SHOP.image.url }}" alt="{{ SHOP.name }}" class="logo">
+                {% else %}
+                    <span class="shop-name">{{ SHOP.name }}</span>
+                {% endif %}
+            </a>
+
+            <div class="header-band">
+                <button type="button" class="mobile-nav-toggle-btn" aria-controls="mobile-nav" aria-expanded="false">
+                    <i class="bi bi-list" aria-hidden="true"></i>
+                    <span>{% trans 'Categories' %}</span>
+                </button>
+                <form class="search-form" action="{% url 'lfs_search' %}" autocomplete="off" role="search">
+                    <div class="input-group">
+                        <input id="search-input" class="form-control" type="search" name="q" value="{{ q|default:'' }}"
+                               autocomplete="off" data-url="{% url 'lfs_livesearch' %}"
+                               placeholder="{% trans 'Search' %}" aria-label="{% trans 'Search' %}">
+                        <button class="btn btn-primary" type="submit" aria-label="{% trans 'Search' %}">
+                            <i class="bi bi-search" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <div class="livesearch-wrapper">
+                        <div id="livesearch-result"></div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="header-actions">
+                {% if user.is_authenticated %}
+                    <div class="dropdown account-menu">
+                        <a href="{% url 'lfs_my_account' %}" class="dropdown-toggle" role="button" data-bs-toggle="dropdown"
+                           aria-expanded="false" title="{% trans 'My account' %}" aria-label="{% trans 'My account' %}">
+                            <i class="bi bi-person" aria-hidden="true"></i>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="{% url 'lfs_my_account' %}">{% trans 'My account' %}</a></li>
+                            {% if user.is_superuser %}
+                                <li>
+                                    {% if category %}
+                                        <a class="dropdown-item" href="{% url 'lfs_manage_category' category.id %}">{% trans 'Manage' %}</a>
+                                    {% elif product %}
+                                        <a class="dropdown-item" href="{% url 'lfs_manage_product_data' product.id %}">{% trans 'Manage' %}</a>
+                                    {% elif page %}
+                                        <a class="dropdown-item" href="{% url 'lfs_manage_page' page.id %}">{% trans 'Manage' %}</a>
+                                    {% else %}
+                                        <a class="dropdown-item" href="{% url 'lfs_manage_dashboard' %}">{% trans 'Manage' %}</a>
+                                    {% endif %}
+                                </li>
+                            {% endif %}
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="{% url 'lfs_logout' %}">{% trans 'Logout' %}</a></li>
+                        </ul>
+                    </div>
+                {% elif not ANON_ONLY %}
+                    <a href="{% url 'lfs_login' %}" title="{% trans 'Login' %}" aria-label="{% trans 'Login' %}">
+                        <i class="bi bi-person" aria-hidden="true"></i>
+                    </a>
+                {% endif %}
+                <a href="{% url 'lfs_cart' %}" class="cart-link" aria-label="{% trans 'Cart' %}">
+                    <i class="bi bi-cart" aria-hidden="true"></i>
+                    {% include "lfs_theme/cart_badge.html" %}
+                </a>
+            </div>
+        </div>
+
+        {% top_nav %}
+    </div>
+</header>
+
+{% block top_image %}{% endblock %}
+
+<nav id="breadcrumbs" aria-label="{% trans 'Breadcrumb' %}">
+    <div class="container">
+        {% block breadcrumbs %}{% endblock %}
+    </div>
+</nav>
+
+<main id="content">
+    {% if category.static_block_above %}
+        <div class="container static-block">{{ category.static_block_above.html|safe }}</div>
+    {% endif %}
+
+    <div class="container">
+        {% comment %}Above the columns: below xl the portlet slots stand above the content column.{% endcomment %}
+        {% block page_header %}{% endblock %}
+        {% block wrapper %}
+            <div class="row">
+                {% if SlotLeft %}
+                    <aside class="col-12 col-xl-3 col-xxl-2 order-1 order-xl-1">
+                        {% lfs_portlet_slot 'Left' %}
+                    </aside>
+                {% endif %}
+                <div class="col order-3 order-xl-2">
+                    {% block content %}{% endblock %}
+                </div>
+                {% if SlotRight %}
+                    <aside class="col-12 col-xl-3 order-2 order-xl-3">
+                        {% lfs_portlet_slot 'Right' %}
+                    </aside>
+                {% endif %}
+            </div>
+        {% endblock %}
+    </div>
+
+    {% if category.static_block_below %}
+        <div class="container static-block">{{ category.static_block_below.html|safe }}</div>
+    {% endif %}
+</main>
+
+<nav class="categories-footer" aria-label="{% trans 'Categories' %}">
+    {% categories_footer %}
+</nav>
+
+<footer id="footer">
+    {% footer %}
+    {% if footer %}
+        <div class="container">
+            <div class="row">
+                {% for block in footer %}
+                    <div class="col-12 col-md-4">
+                        <h2 class="footer-title">{{ block.name }}</h2>
+                        {{ block.html|safe }}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+</footer>
+
+<footer id="footer-bottom">
+    <div class="container">
+        {% actions Footer %}
+        <nav class="footer-links" aria-label="{% trans 'Legal' %}">
+            {% for action in actions %}
+                <a href="{{ action.link }}">{{ action.title }}</a>
+            {% endfor %}
+            {% addon_include "lfs_cookie_consent" "lfs_theme/addons/cookie_consent_link.html" %}
+        </nav>
+        <p class="powered-by">{% trans 'Powered by' %} <a href="https://github.com/diefenbach/django-lfs">LFS</a></p>
+    </div>
+</footer>
+
+<script src="{% static 'lfs_theme/vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'lfs_theme/vendor/htmx/htmx.min.js' %}"></script>
+<script defer src="{% static 'lfs_theme/js/main.js' %}"></script>
+{% addon_include "lfs_cookie_consent" "lfs_theme/addons/cookie_consent_scripts.html" %}
+{% addon_include "lfs_gtm" "lfs_theme/addons/gtm/consent_script.html" %}
+{% block scripts %}{% endblock %}
+</body>
+</html>

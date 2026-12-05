@@ -1,0 +1,649 @@
+@use "colors" as *;
+@use "breakpoints" as *;
+
+// Product page (.pid = product inline default): images, prices, properties, variants, accessories, and the
+// bulk prices and samples of their add-ons; then the tabs below the product.
+.pid {
+  padding-top: 20px;
+
+  .product-title {
+    padding-bottom: 20px;
+    font-size: 2em;
+  }
+
+  // Image and price box framed like the product cards and the filter portlet.
+  .main-image {
+    border: 1px solid $theme-border;
+    border-radius: 0.5rem;
+    background-color: white;
+    padding: 10px;
+    height: 400px;
+  }
+
+  .main-image img {
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  .sub-images {
+    padding-bottom: 5px;
+  }
+
+  .sub-images img {
+    border: 1px solid $theme-border;
+    border-radius: 0.35rem;
+    padding: 10px;
+    height: 60px;
+    margin-top: 5px;
+  }
+
+  .sub-images a {
+    text-decoration: none;
+  }
+
+  .product-box {
+    border: 1px solid $theme-border;
+    border-radius: 0.5rem;
+    background-color: $theme-surface;
+    padding: 24px;
+  }
+
+  // After a variant change the box glows briefly in the accent colour, so the eye finds the new price.
+  .product-box.variant-changed {
+    animation: variant-changed 1.2s ease-out;
+  }
+
+  .deliverable {
+    color: $theme-success;
+    font-size: 13px;
+  }
+
+  .not-deliverable {
+    color: $theme-danger;
+    font-size: 0.8em;
+  }
+
+  .standard-price {
+    font-weight: bold;
+    font-size: 2em;
+  }
+
+  .for-sale-standard-price {
+    text-decoration: line-through;
+    padding-bottom: 0;
+    margin-bottom: 0;
+  }
+
+  .for-sale-price {
+    margin-bottom: 0;
+  }
+
+  .for-sale-price-value {
+    font-weight: bold;
+    font-size: 2em;
+  }
+
+  .price-disclaimer {
+    font-size: 10px;
+    margin-top: 5px;
+  }
+
+  .price-disclaimer div,
+  .price-disclaimer a {
+    color: $theme-muted;
+    text-decoration: none;
+  }
+
+  .price-disclaimer a:hover {
+    text-decoration: underline;
+  }
+
+  .product-weight {
+    font-size: 0.8em;
+  }
+
+  .product-properties {
+    padding-top: 10px;
+  }
+
+  .properties-list {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.2rem 1rem;
+    align-items: center;
+  }
+
+  // Configurable properties: a framed list like the variant list, label on the left, the fields as wide as the box.
+  .cp-properties {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: 1rem;
+    row-gap: 0.6rem;
+    align-items: start;
+    padding: 14px 16px;
+    border: 1px solid $theme-border;
+    border-radius: 0.5rem;
+    background-color: white;
+  }
+
+  .cp-properties .property-row {
+    display: contents;
+  }
+
+  .property-label {
+    white-space: nowrap;
+  }
+
+  // Level with the text inside the field next to it.
+  .cp-properties .property-label {
+    padding-top: 0.45rem;
+    font-weight: 500;
+  }
+
+  .property-range-hint {
+    margin-top: 0.2rem;
+    font-size: 0.8125rem;
+    color: $theme-muted;
+  }
+
+  .property-error {
+    margin-top: 0.2rem;
+    font-size: 0.875em;
+    line-height: 1.3;
+    color: $theme-danger;
+  }
+
+  .property-error[hidden] {
+    display: none;
+  }
+
+  .shipping-information {
+    padding-bottom: 10px;
+  }
+
+  .variants-title {
+    padding-top: 20px;
+    font-size: 1.2em;
+  }
+
+  // Properties all variants share, once above the list.
+  .variant-shared {
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+  }
+
+  // Variant list: one row per variant, its values with their titles wrapping as needed, the price on the right.
+  .variant-list {
+    border: 1px solid $theme-border;
+    border-radius: 0.5rem;
+    background-color: white;
+    overflow: hidden;
+    container-type: inline-size;
+  }
+
+  .variant-head {
+    display: none;
+  }
+
+  .variant-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 9px 12px;
+    border-top: 1px solid $theme-border;
+    cursor: pointer;
+
+    &:first-of-type {
+      border-top: 0;
+    }
+
+    &:hover {
+      background-color: $theme-surface;
+    }
+
+    &:has(input:checked) {
+      background-color: color-mix(in srgb, $theme-border 45%, white);
+      font-weight: 600;
+    }
+
+    input {
+      flex: 0 0 auto;
+      width: 16px;
+      height: 16px;
+      margin: 0;
+    }
+  }
+
+  .variant-values {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+  }
+
+  // Title above value, so a wrapping row never parts the two.
+  .variant-value {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+
+  .variant-row small,
+  .variant-head {
+    color: $theme-muted;
+    font-size: 0.75rem;
+    font-weight: 400;
+  }
+
+  // Amount and unit each stay whole; in the table the unit may go below the amount when the box is narrow.
+  .variant-price {
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  // In a narrow box (phones) the price goes below the values, which then keep the row's width.
+  @container (max-width: 420px) {
+    .variant-list:not(.as-table) .variant-row {
+      flex-wrap: wrap;
+    }
+
+    .variant-list:not(.as-table) .variant-price {
+      flex-basis: 100%;
+    }
+  }
+
+  // When the columns fit (product.js measures it), the rows line up as a table under one row of titles.
+  .variant-list.as-table {
+    display: grid;
+    grid-template-columns: auto repeat(var(--variant-columns), auto) 1fr;
+
+    .variant-head,
+    .variant-row {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+      column-gap: 12px;
+      align-items: center;
+    }
+
+    .variant-price {
+      white-space: normal;
+
+      .variant-amount,
+      small {
+        white-space: nowrap;
+      }
+    }
+
+    .variant-head {
+      padding: 8px 12px;
+      border-bottom: 1px solid $theme-border;
+
+      span:last-child {
+        text-align: right;
+      }
+    }
+
+    .variant-row:first-of-type {
+      border-top: 0;
+    }
+
+    .variant-values {
+      display: contents;
+    }
+
+    .variant-value {
+      white-space: nowrap;
+
+      small {
+        display: none;
+      }
+    }
+  }
+
+  button.product-sample {
+    width: 194px;
+    padding: 10px;
+  }
+
+  // Bulk prices: one line with the lowest price that opens the price steps below it, in the box like the variant list.
+  .bulk-prices {
+    margin: 12px 0;
+
+    // On a phone the steps scroll sideways instead of widening the box.
+    .collapse {
+      overflow-x: auto;
+    }
+  }
+
+  .bulk-prices-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid $theme-border;
+    border-radius: 0.5rem;
+    background-color: white;
+    color: $theme-dark;
+    text-align: left;
+
+    &:hover {
+      background-color: $theme-surface;
+    }
+
+    > .bi-tags {
+      color: $theme-primary;
+    }
+
+    > .bi-chevron-down {
+      margin-left: auto;
+      transition: transform 0.2s;
+    }
+
+    &[aria-expanded="true"] {
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+
+      > .bi-chevron-down {
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  .bulk-prices-steps {
+    width: 100%;
+    margin: 0;
+    border: 1px solid $theme-border;
+    border-top: 0;
+    border-radius: 0 0 0.5rem 0.5rem;
+    border-collapse: separate;
+    border-spacing: 0;
+    background-color: white;
+    font-size: 0.9rem;
+
+    th,
+    td {
+      padding: 6px 12px;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    th:first-child,
+    td:first-child {
+      text-align: left;
+    }
+
+    th {
+      color: $theme-muted;
+      font-size: 0.75rem;
+      font-weight: 400;
+      border-bottom: 1px solid $theme-border;
+    }
+
+    td {
+      border-top: 1px solid $theme-border;
+    }
+
+    tr:first-child td {
+      border-top: 0;
+    }
+
+    .bulk-prices-discount {
+      color: $theme-success;
+    }
+  }
+
+  // As wide as the box, so the selects end flush with the price and the cart button.
+  .variants select {
+    width: 100%;
+  }
+
+  .product-tabs {
+    padding-top: 20px;
+  }
+
+  .tab-content {
+    padding-top: 20px;
+  }
+
+  .tab-content-title {
+    padding-bottom: 10px;
+  }
+
+  // Accessories: one row per accessory like the variant list; a click on the row checks it, one on the name opens
+  // the accessory.
+  .accessories-hint {
+    color: $theme-muted;
+    font-size: 0.9rem;
+  }
+
+  .accessory-list {
+    border: 1px solid $theme-border;
+    border-radius: 0.5rem;
+    background-color: white;
+    overflow: hidden;
+  }
+
+  .accessory-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 8px 12px;
+    border-top: 1px solid $theme-border;
+    cursor: pointer;
+
+    &:first-child {
+      border-top: 0;
+    }
+
+    &:hover {
+      background-color: $theme-surface;
+    }
+
+    &:has(input:checked) {
+      background-color: color-mix(in srgb, $theme-border 45%, white);
+      font-weight: 600;
+    }
+
+    input[type="checkbox"] {
+      flex: 0 0 auto;
+      width: 16px;
+      height: 16px;
+      margin: 0;
+    }
+  }
+
+  .accessory-image {
+    flex: 0 0 44px;
+    height: 44px;
+    border: 1px solid $theme-border;
+    border-radius: 0.35rem;
+    padding: 2px;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  .accessory-name {
+    flex: 1;
+    min-width: 0;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+
+      &:hover {
+        color: $theme-primary;
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .accessory-price {
+    white-space: nowrap;
+    text-align: right;
+
+    small {
+      color: $theme-muted;
+      font-weight: 400;
+    }
+  }
+
+  // Attachments: one row per file like the accessory list; the whole row opens the file.
+  .attachment-list {
+    border: 1px solid $theme-border;
+    border-radius: 0.5rem;
+    background-color: white;
+    overflow: hidden;
+  }
+
+  .attachment-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-top: 1px solid $theme-border;
+    color: $theme-dark;
+    text-decoration: none;
+
+    &:first-child {
+      border-top: 0;
+    }
+
+    &:hover {
+      background-color: $theme-surface;
+
+      .attachment-title {
+        color: $theme-primary;
+        text-decoration: underline;
+      }
+    }
+
+    > .bi {
+      flex: 0 0 auto;
+      font-size: 1.5rem;
+      color: $theme-primary;
+    }
+  }
+
+  .attachment-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow-wrap: anywhere;
+
+    small {
+      color: $theme-muted;
+    }
+  }
+
+  @include down(sm) {
+    .product-samples-popup {
+      display: block;
+      transition: 0.5s;
+      position: fixed;
+      top: 0;
+      left: -550px;
+      height: 100vh;
+      width: 90%;
+      background-color: $theme-surface;
+      border: 1px solid $theme-border;
+      box-shadow: $theme-popup-shadow;
+      z-index: 1000;
+    }
+
+    .product-samples-popup.active {
+      left: 0;
+    }
+
+    .popup-close {
+      display: flex;
+    }
+  }
+
+  @include down(md) {
+    .product-info {
+      padding-top: 20px;
+    }
+  }
+}
+
+.main-image img,
+.product-image img,
+.static-block img {
+  max-width: 100%;
+  height: auto;
+}
+
+// Tabs below the product (description, reviews, ...)
+.product-tabs {
+  display: flex;
+  justify-content: flex-start;
+  // The tabs are a grid row item, but .nav drops the row's padding; this lines them up with the content.
+  padding-inline: calc(var(--bs-gutter-x) * 0.5);
+  --underline-width: 170px;
+  --underline-height: 6px;
+  --underline-radius: 2px;
+  --color-inactive: #{$theme-border};
+  --color-active: #{$theme-primary};
+
+  border-bottom: 0;
+  gap: 2.2rem;
+}
+
+.product-tabs .nav-link {
+  width: 150px;
+  min-width: 150px;
+  flex: none;
+  text-align: left;
+  position: relative;
+  border: 0 !important;
+  background: transparent;
+  padding: .25rem 0 .5rem;
+  color: $theme-dark;
+  font-weight: 600;
+}
+
+.product-tabs .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: var(--underline-width);
+  height: var(--underline-height);
+  background: var(--color-inactive);
+}
+
+.product-tabs .nav-link.active::after {
+  background: var(--color-active);
+}
+
+.product-tabs .nav-link:hover {
+  color: $theme-primary-on-sand;
+}
+
+.product-tabs .nav-link,
+.product-tabs .nav-link:hover,
+.product-tabs .nav-link:focus {
+  border-color: transparent !important;
+}
+
+@include down(sm) {
+  .product-tabs { --underline-width: 120px; }
+}
+
+@keyframes variant-changed {
+  from {
+    box-shadow: 0 0 0 4px color-mix(in srgb, #{$theme-primary} 45%, transparent);
+  }
+
+  to {
+    box-shadow: 0 0 0 4px transparent;
+  }
+}

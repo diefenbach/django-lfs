@@ -1,0 +1,17 @@
+{% load i18n %}
+<div class="sorting my-4">
+    <form action="{% url 'lfs_catalog_set_sorting' %}"
+          method="post">
+        {% csrf_token %}
+        <select class="form-select" name="sorting"
+                onchange="this.form.submit()">
+            {% for item in sort_options %}
+            <option value="{{ item.default }}"
+                {% if item.default == current %}selected="selected"{% endif %}>{{ item.title }}</option>
+            {% endfor %}
+        </select>
+        <noscript>
+            <input type="submit" value="{% trans 'Go!' %}" />
+        </noscript>
+    </form>
+</div>

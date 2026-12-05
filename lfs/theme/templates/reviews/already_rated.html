@@ -1,0 +1,17 @@
+{% extends "lfs/base.html" %}
+{% load i18n %}
+
+{% block section %}add-review {% endblock %}
+
+{% block content %}
+    <h1 class="mt-4 mb-4">{% trans 'Review' %}</h1>
+
+    <div class="review-card review-note">
+        <i class="bi bi-info-circle" aria-hidden="true"></i>
+        <p>{% trans 'You have already rated this product.' %}</p>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-outline-secondary" href="javascript:history.back()">{% trans 'Back to the product' %}</a>
+            <a class="btn btn-primary" href="{% url 'lfs_shop_view' %}">{% trans 'Continue shopping' %}</a>
+        </div>
+    </div>
+{% endblock %}

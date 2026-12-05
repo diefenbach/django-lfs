@@ -1,0 +1,83 @@
+@use "colors" as *;
+@use "breakpoints" as *;
+
+.ci {
+  .cart-options select,
+  .cart-options input {
+    width: 100%;
+  }
+
+  .cart-options .row {
+    padding: 2px 0;
+  }
+
+  .cart-title {
+    padding: 10px 0;
+  }
+
+  .cart-labels {
+    display: none;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  .cart-label {
+    display: none;
+  }
+
+  .hr {
+    display: block;
+    border-bottom: 2px solid $theme-primary;
+    margin: 30px 0;
+    opacity: 1;
+  }
+
+  .hr-small {
+    display: block;
+    border-bottom: 1px solid $theme-primary;
+    margin: 30px 0;
+    opacity: 1;
+  }
+
+  .cart-label-section,
+  .cart-label {
+    display: block;
+    font-weight: bold;
+    padding: 20px 0 2px 0;
+    margin-bottom: 10px;
+    border-bottom: 1px solid $theme-primary;
+  }
+
+  .total {
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 1.5em;
+  }
+
+  .fw-responsive {
+    font-weight: normal;
+  }
+
+  @include down(lg) {
+    .fw-responsive {
+      font-weight: bold;
+    }
+  }
+
+  @include up(lg) {
+    .cart-label-section {
+      font-weight: normal;
+      padding: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .cart-label {
+      display: none;
+    }
+
+    .cart-labels {
+      display: flex;
+    }
+  }
+}

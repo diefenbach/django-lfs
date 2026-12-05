@@ -1,0 +1,40 @@
+{% extends "lfs/customer/base.html" %}
+{% load lfs_theme_tags %}
+{% load i18n lfs_tags %}
+
+{% block title %}
+    {% trans 'Your orders' %} | {% site_name %}
+{% endblock %}
+
+{% block section %}my-orders{% endblock %}
+
+{% block breadcrumbs %}
+    {% breadcrumbs _("Your orders") %}
+{% endblock %}
+
+{% block content %}
+    <div class="account-section-head">
+        <h1>{% trans 'Your orders' %}</h1>
+        {% if date_filter or orders %}
+            <form class="order-filter" action="{% url 'lfs_my_orders' %}" method="post">
+                {% csrf_token %}
+                <label for="date-filter" class="visually-hidden">{% trans 'Period' %}</label>
+                <select name="date-filter" id="date-filter" class="form-select form-select-sm">
+                    <option value="">{% trans 'All' %}</option>
+                    {% for option in options %}
+                        <option value="{{ option.value }}" {% if option.selected %}selected="selected"{% endif %}>{% blocktrans count counter=option.value %}{{ counter }} month{% plural %}{{ counter }} months{% endblocktrans %}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit" class="btn btn-sm btn-outline-primary">{% trans 'Filter' %}</button>
+            </form>
+        {% endif %}
+    </div>
+
+    {% if orders %}
+        {% include "lfs_theme/order_list.html" %}
+    {% elif date_filter %}
+        <p class="account-empty">{% trans "There are no orders for this time range." %}</p>
+    {% else %}
+        <p class="account-empty">{% trans "You haven't any orders yet." %}</p>
+    {% endif %}
+{% endblock %}

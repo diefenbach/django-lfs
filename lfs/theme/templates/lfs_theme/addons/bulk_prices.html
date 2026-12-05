@@ -1,0 +1,38 @@
+{% load i18n static lfs_tags lfs_bulk_prices_tags %}
+{# Bulk prices of the product, from the optional lfs_bulk_prices add-on: the lowest price, opening the price steps. #}
+{% ifbulkprices %}
+    {% bulk_prices %}
+    <div class="bulk-prices">
+        <button type="button" class="bulk-prices-toggle" data-bs-toggle="collapse" data-bs-target="#bulk-prices-steps"
+                aria-expanded="false" aria-controls="bulk-prices-steps">
+            <i class="bi bi-tags" aria-hidden="true"></i>
+            <span>
+                {% trans 'Bulk discounts' %}:
+                <strong>{% blocktrans with price=bulk_prices_min|currency %}from {{ price }}{% endblocktrans %}*</strong>{% if product.get_price_unit %} / {{ product.get_price_unit }}{% endif %}
+            </span>
+            <i class="bi bi-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="collapse" id="bulk-prices-steps">
+            <table class="bulk-prices-steps">
+                <thead>
+                    <tr>
+                        <th>{% blocktrans with unit=product.get_price_unit %}from {{ unit }}{% endblocktrans %}</th>
+                        <th>{% trans 'Price' %}{% if product.get_price_unit %} / {{ product.get_unit }}{% endif %}</th>
+                        <th>{% trans 'Price' %}{% if product.get_base_price_unit %} / {{ product.get_base_price_unit }}{% endif %}</th>
+                        <th>{% trans 'Discount' %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for bulk_price in bulk_prices %}
+                        <tr>
+                            <td>{{ bulk_price.amount|clean_amount:product }}</td>
+                            <td>{{ bulk_price.price_absolute|currency }}*</td>
+                            <td>{{ bulk_price.base_price|currency }}*</td>
+                            <td class="bulk-prices-discount">{% if not forloop.first %}−{{ bulk_price.price_percentual_discount|decimal_l10n:2 }} %{% endif %}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endifbulkprices %}

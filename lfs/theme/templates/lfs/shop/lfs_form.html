@@ -1,0 +1,6 @@
+{% load crispy_forms_tags %}
+{% if lfs_form_is_form %}{{ lfs_form.non_field_errors }}{% endif %}
+
+{% for field in lfs_form %}
+    {{ field|as_crispy_field }}
+{% endfor %}

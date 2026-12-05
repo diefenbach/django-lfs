@@ -1,0 +1,7 @@
+{% load lfs_tags i18n l10n lfs_theme_tags %}
+
+{% if average %}
+    <a class="average-rating d-block" href="#reviews" title="{% trans 'Reviews' %}">
+        {% star_rating average %}
+    </a>
+{% endif %}

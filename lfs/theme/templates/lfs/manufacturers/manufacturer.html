@@ -1,0 +1,30 @@
+{% extends "lfs/base.html" %}
+{% load lfs_theme_tags %}
+{% load lfs_tags portlets_tags %}
+
+{% block title %}
+    {{ manufacturer.get_meta_title }} | {% site_name %}
+{% endblock %}
+
+{% block section %}manufacturer{% endblock %}
+
+{% block head %}
+    <meta property="og:title" content="{{ manufacturer.get_meta_title }}">
+    <meta property="og:type" content="website">
+    {% include "lfs_theme/og_image.html" with image=manufacturer.get_image %}
+    {% if manufacturer.get_meta_keywords %}
+        <meta name="keywords" content="{{ manufacturer.get_meta_keywords }}" />
+    {% endif %}
+    {% if manufacturer.get_meta_description %}
+        <meta name="description" content="{{ manufacturer.get_meta_description }}" />
+        <meta property="og:description" content="{{ manufacturer.get_meta_description }}">
+    {% endif %}
+{% endblock %}
+
+{% block breadcrumbs %}
+    {% breadcrumbs manufacturer %}
+{% endblock %}
+
+{% block content %}
+    {{ manufacturer_inline|safe }}
+{% endblock %}
