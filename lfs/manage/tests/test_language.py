@@ -9,7 +9,8 @@ from django.urls import reverse
 pytestmark = pytest.mark.django_db
 
 
-@pytest.mark.parametrize("language", ["de", "en"])
+# Not English: before, the pages declared English whatever the language, so English would pass without the change.
+@pytest.mark.parametrize("language", ["de", "fr"])
 def test_pages_declare_the_active_language(manager, settings, language: str) -> None:
     settings.LANGUAGE_CODE = language
 

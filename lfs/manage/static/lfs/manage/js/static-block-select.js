@@ -9,7 +9,7 @@ function initStaticBlockSelects() {
         const usage = document.getElementById(select.id + '_helptext');
 
         // Tom Select passes a choice on to the select as a change event.
-        select.addEventListener('change', () => {
+        const followChoice = () => {
             const id = select.value;
             pencil.hidden = !id;
             if (id) {
@@ -18,7 +18,10 @@ function initStaticBlockSelects() {
                 pencil.removeAttribute('href');
             }
             if (usage) usage.hidden = id !== select.dataset.savedValue;
-        });
+        };
+        select.addEventListener('change', followChoice);
+        // After a rejected save the select shows the posted block, which may not be the saved one.
+        followChoice();
 
         new TomSelect(select, {
             allowEmptyOption: true,  // keeps "No static block" selectable

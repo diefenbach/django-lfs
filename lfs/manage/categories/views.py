@@ -28,7 +28,9 @@ class ManageCategoriesView(PermissionRequiredMixin, RedirectView):
 
     permission_required = "core.manage_shop"
 
-    def get_redirect_url(self, *args, **kwargs) -> str:
+    def get_redirect_url(self, *args: Any, **kwargs: Any) -> str:
+        """Returns the data tab of the first top-level category, in the order of the sidebar, or the page that
+        offers to add one when there are no categories."""
         category = Category.objects.filter(parent=None).order_by("position", "name").first()
         if category is None:
             return reverse("lfs_manage_no_categories")
