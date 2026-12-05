@@ -77,3 +77,5 @@ REVIEWS_SHOW_PREVIEW = False
 REVIEWS_IS_NAME_REQUIRED = False
 REVIEWS_IS_EMAIL_REQUIRED = False
 REVIEWS_IS_MODERATED = False
+# django-reviews 3 lets visitors review only these models.
+REVIEWS_MODELS = ["catalog.product"]
