@@ -177,7 +177,7 @@ def select_variant_from_properties(request):
     variant = product.get_variant(options)
 
     if variant is None:
-        msg = _("The choosen combination of properties is not deliverable.")
+        msg = _("The chosen combination of properties is not deliverable.")
         variant = product.get_default_variant()
     else:
         msg = _("The product has been changed according to your selection.")
@@ -841,7 +841,7 @@ def product_form_dispatcher(request):
                 return HttpResponseRedirect(product.get_absolute_url())
 
             return lfs.core.utils.set_message_cookie(
-                variant.get_absolute_url(), msg=_("The choosen combination of properties is not deliverable.")
+                variant.get_absolute_url(), msg=_("The chosen combination of properties is not deliverable.")
             )
 
         return HttpResponseRedirect(variant.get_absolute_url())

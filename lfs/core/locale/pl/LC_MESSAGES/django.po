@@ -981,7 +981,7 @@ msgid "Price has been changed according to your selection."
 msgstr "Cena została zmieniona zgodnie z Twoim wyborem."
 
 #: catalog/views.py:166 catalog/views.py:736
-msgid "The choosen combination of properties is not deliverable."
+msgid "The chosen combination of properties is not deliverable."
 msgstr "Wybrana kombinacja cech jest niemozliwa do dostarczenia."
 
 #: catalog/views.py:556 manufacturer/views.py:175
