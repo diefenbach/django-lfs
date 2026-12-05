@@ -156,3 +156,21 @@ def test_manager_moves_action_into_group_with_actions(
     expect(group_list(manager_page, footer).get_by_role("link", name="Imprint")).to_be_visible()
     assert titles_in(footer) == ["Contact", "Imprint"]
     assert titles_in(top) == []
+
+
+def test_searching_the_sidebar_leaves_the_form_unchanged(manager_page: Page, new_action) -> None:
+    """The search keeps its text in a hidden field of the form, so that saving stays on the results; that is no
+    change of the action and must not show the save pill or ask before leaving."""
+    imprint = new_action("Imprint")
+    new_action("Contact")
+    manager_page.goto(f"/manage/action/{imprint.id}/data")
+    sidebar = manager_page.get_by_role("complementary")
+
+    sidebar.get_by_role("searchbox").fill("Imp")
+    expect(sidebar.get_by_role("link", name="Contact")).to_be_hidden()
+    expect(manager_page.locator("#search-query")).to_have_value("Imp")
+
+    expect(manager_page.locator(".lfs-action-bar")).to_be_hidden()
+    manager_page.get_by_label("Title").fill("Legal notice")
+    manager_page.get_by_label("Title").fill("Imprint")
+    expect(manager_page.locator(".lfs-action-bar")).to_be_hidden()
