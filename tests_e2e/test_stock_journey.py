@@ -60,7 +60,7 @@ def test_buying_lowers_the_stock_until_the_product_is_gone(
     visitor_page.get_by_role("button", name="Next").click()
     visitor_page.get_by_role("button", name="Next").click()
     visitor_page.get_by_role("button", name="Buy now").click()
-    expect(visitor_page.get_by_role("heading", name="Thank you!")).to_be_visible()
+    expect(visitor_page.get_by_role("heading", name="Thank you for your order!")).to_be_visible()
 
     rose_bush.refresh_from_db()
     assert rose_bush.stock_amount == 0

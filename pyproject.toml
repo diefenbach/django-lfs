@@ -54,6 +54,11 @@ Source = "https://github.com/diefenbach/django-lfs"
 [tool.setuptools.dynamic]
 version = { attr = "lfs.__version__" }
 
+# The version is read from lfs/__init__.py; without this uv keeps the version it built first and resolves against it
+# (django-lfs 1.5.0 was still seen as 1.4.0, which kept lfs-theme at 1.1.0).
+[tool.uv]
+cache-keys = [{ file = "pyproject.toml" }, { file = "lfs/__init__.py" }]
+
 [tool.setuptools.packages.find]
 include = ["lfs*"]
 
