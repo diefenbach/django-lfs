@@ -1,0 +1,41 @@
+{% load i18n lfs_theme_tags %}{% mail_colors as colors %}<!DOCTYPE html>
+{% comment %}
+    The layout of the shop's HTML mails: header, content and footer in a centred column of at most 600px.
+    Mail clients such as Outlook and Gmail ignore most of a <style> block, so the styles are inline. Their colours
+    come from the theme's _colors.scss through the generated lfs/mail/mail_colors.css (tag mail_colors);
+    `npm run build:css` in lfs/theme updates them.
+{% endcomment %}
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        {% include "lfs/mail/mail.css" %}
+    </head>
+    <body style="margin:0;padding:0;background-color:{{ colors.surface }};">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+               style="background-color:{{ colors.surface }};">
+            <tr>
+                <td align="center" style="padding:24px 12px;">
+                    <table role="presentation" class="mail-container" width="600" cellpadding="0" cellspacing="0" border="0"
+                           style="width:100%;max-width:600px;background-color:#ffffff;border:1px solid {{ colors.border }};border-collapse:collapse;">
+                        <tr>
+                            <td>{% email_html_header %}</td>
+                        </tr>
+                        <tr>
+                            <td class="mail-content"
+                                style="padding:24px;font-family:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:15px;line-height:1.5;color:{{ colors.dark }};">
+                                {% block content %}{% endblock %}
+                            </td>
+                        </tr>
+                        {% block footer %}
+                            <tr>
+                                <td>{% email_html_footer %}</td>
+                            </tr>
+                        {% endblock %}
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </body>
+</html>

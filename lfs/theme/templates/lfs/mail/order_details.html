@@ -1,82 +1,80 @@
-{% load i18n lfs_theme_tags %}
-{% load lfs_tags %}
-<table class="order-general">
+{% load i18n lfs_tags %}
+{% comment %}
+    The order in the order mails. Inline styles because mail clients drop most of a <style> block; `colors` comes
+    from base.html (tag mail_colors).
+{% endcomment %}
+{% with table="width:100%;border-collapse:collapse;margin:0 0 24px 0;font-size:14px;" th="text-align:left;padding:8px 10px;font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:0.04em;background-color:"|add:colors.surface|add:";color:"|add:colors.muted|add:";border-bottom:2px solid "|add:colors.border|add:";" td="padding:8px 10px;vertical-align:top;text-align:left;border-bottom:1px solid "|add:colors.border|add:";" label="padding:8px 10px;vertical-align:top;text-align:left;white-space:nowrap;color:"|add:colors.muted|add:";border-bottom:1px solid "|add:colors.border|add:";" number="padding:8px 10px;vertical-align:top;text-align:right;white-space:nowrap;border-bottom:1px solid "|add:colors.border|add:";" %}
+<table class="order-general" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="{{ table }}">
     <tr>
-        <th colspan="4">
+        <th colspan="4" style="{{ th }}">
             {% trans 'General' %}
         </th>
     </tr>
     <tr>
-        <td class="label">
+        <td class="label" style="{{ label }}">
             {% trans 'Customer name' %}:
         </td>
-        <td>
+        <td style="{{ td }}">
             {{ order.customer_firstname }} {{ order.customer_lastname }}
         </td>
-        <td class="label">
+        <td class="label" style="{{ label }}">
             {% trans 'Number' %}:
         </td>
-        <td>
+        <td style="{{ td }}">
             {{ order.number }}
         </td>
     </tr>
     <tr>
-        <td class="label">
+        <td class="label" style="{{ label }}">
             {% trans 'E-mail' %}:
         </td>
-        <td>
+        <td style="{{ td }}">
             {{ order.customer_email }}
         </td>
-        <td class="label">
+        <td class="label" style="{{ label }}">
             {% trans 'Date' %}:
         </td>
-        <td>
+        <td style="{{ td }}">
             {{ order.created|date:_("DATETIME_FORMAT") }}
         </td>
     </tr>
     <tr>
-        <td class="label">
+        <td class="label" style="{{ label }}">
             {% trans 'Phone' %}:
         </td>
-        <td>
+        <td style="{{ td }}">
             {{ order.shipping_phone }}
         </td>
-        <td class="label">
+        <td class="label" style="{{ label }}">
             {% trans 'State' %}:
         </td>
-        <td>
+        <td style="{{ td }}">
             {{ order.get_state_display }}
         </td>
     </tr>
     <tr>
-        <td colspan="2">
+        <td colspan="2" style="{{ td }}">
         </td>
-        <td class="label">
+        <td class="label" style="{{ label }}">
             {% trans 'Total' %}:
         </td>
-        <td>
+        <td style="{{ td }}font-weight:bold;">
             {{ order.price|currency }}
         </td>
     </tr>
 </table>
 
-<table class="order-addresses">
+<table class="order-addresses" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="{{ table }}">
     <tr>
-        <th>
+        <th width="50%" style="{{ th }}">
             {% trans 'Shipping address' %}
         </th>
-        <th>
+        <th width="50%" style="{{ th }}">
             {% trans 'Invoice address' %}
-        </th>
-        <th>
-            {% trans 'Shipping method' %}
-        </th>
-        <th>
-            {% trans 'Payment method' %}
         </th>
     </tr>
     <tr>
-        <td>
+        <td style="{{ td }}">
             {% with order.shipping_address as sa %}
                 <div>
                     {{ sa.firstname }}
@@ -109,7 +107,7 @@
                 </div>
             {% endwith %}
         </td>
-        <td>
+        <td style="{{ td }}">
             {% with order.invoice_address as ia %}
                 <div>
                     {{ ia.firstname }}
@@ -142,12 +140,22 @@
                 </div>
             {% endwith %}
         </td>
-        <td>
+    </tr>
+    <tr>
+        <th style="{{ th }}">
+            {% trans 'Shipping method' %}
+        </th>
+        <th style="{{ th }}">
+            {% trans 'Payment method' %}
+        </th>
+    </tr>
+    <tr>
+        <td style="{{ td }}">
             <div>
                 {{ order.shipping_method }}
             </div>
         </td>
-        <td>
+        <td style="{{ td }}">
             <div>
                 {{ order.payment_method.name }}
             </div>
@@ -166,45 +174,46 @@
                 </div>
             {% endif %}
             {% if order.payment_method.id == 3 and order.can_be_paid %}
-                <div>
+                <div style="padding-top:12px;">
                     <a href="{{ order|get_pay_link:request }}"
-                       class="order-pay-link">{% trans 'Pay now' %}</a>
+                       class="order-pay-link"
+                       style="display:inline-block;padding:10px 18px;background-color:{{ colors.primary }};color:#ffffff;font-weight:bold;text-decoration:none;border-radius:4px;">{% trans 'Pay now' %}</a>
                 </div>
             {% endif %}
         </td>
     </tr>
-
 </table>
 
-<table class="order-items"
-       width="100%">
+<table class="order-items" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="{{ table }}">
     <tr>
-        <th>
+        <th class="sku" style="{{ th }}">
             {% trans 'SKU' %}
         </th>
-        <th>
+        <th style="{{ th }}">
             {% trans 'Name' %}
         </th>
-        <th class="number">
+        <th class="number" style="{{ th }}text-align:right;">
             {% trans 'Amount' %}
         </th>
-        <th class="number">
+        <th class="number" style="{{ th }}text-align:right;">
             {% trans 'Price' %}
         </th>
-        <th class="number">
+        <th class="number" style="{{ th }}text-align:right;">
             {% trans 'Total' %}
         </th>
     </tr>
     {% for item in order.items.all %}
         <tr>
-            <td>
+            <td class="sku" style="{{ td }}color:{{ colors.muted }};">
                {{ item.product_sku }}
             </td>
-            <td>
-                {{ item.product_name }}
-                {% include "lfs/catalog/products/_product_properties.html" with product=item.product configurable_properties=item.get_properties %}
+            <td style="{{ td }}">
+                <strong>{{ item.product_name }}</strong>
+                <div style="font-size:13px;color:{{ colors.muted }};">
+                    {% include "lfs/catalog/products/_product_properties.html" with product=item.product configurable_properties=item.get_properties %}
+                </div>
             </td>
-            <td class="number">
+            <td class="number" style="{{ number }}">
                 {{ item.amount }} {{ item.product.unit }}
                 {% if item.product.active_packing_unit %}
                     <span class="packing-unit">
@@ -212,10 +221,10 @@
                     </span>
                 {% endif %}
             </td>
-            <td class="number">
+            <td class="number" style="{{ number }}">
                {{ item.product_price_gross|currency }}{% if item.product.price_unit %} / {{ item.product.price_unit }}{% endif %}
             </td>
-            <td class="number">
+            <td class="number" style="{{ number }}">
                {{ item.price_gross|currency }}
             </td>
         </tr>
@@ -223,77 +232,80 @@
 
     {% if order.voucher_number %}
         <tr>
-            <td></td>
-            <td>
+            <td class="sku" style="{{ td }}"></td>
+            <td style="{{ td }}">
                 {% trans 'Voucher' %} ({{ order.voucher_number }})
             </td>
-            <td class="number">
+            <td class="number" style="{{ number }}">
                 1
             </td>
-            <td class="number">
+            <td class="number" style="{{ number }}">
                 - {{ order.voucher_price|currency }}
             </td>
-            <td class="number">
+            <td class="number" style="{{ number }}">
                 - {{ order.voucher_price|currency }}
             </td>
         </tr>
     {% endif %}
 
     <tr>
-        <td></td>
-        <td>
+        <td class="sku" style="{{ td }}"></td>
+        <td style="{{ td }}">
             {% trans 'Shipping' %} ({{ order.shipping_method }})
         </td>
-        <td class="number">
+        <td class="number" style="{{ number }}">
             1
         </td>
-        <td class="number">
+        <td class="number" style="{{ number }}">
             {{ order.shipping_price|currency }}
         </td>
-        <td class="number">
+        <td class="number" style="{{ number }}">
             {{ order.shipping_price|currency }}
         </td>
     </tr>
     <tr>
-        <td></td>
-        <td>
+        <td class="sku" style="{{ td }}"></td>
+        <td style="{{ td }}">
             {% trans 'Payment' %} ({{ order.payment_method }})
         </td>
-        <td class="number">
+        <td class="number" style="{{ number }}">
             1
         </td>
-        <td class="number">
+        <td class="number" style="{{ number }}">
             {{ order.payment_price|currency }}
         </td>
-        <td class="number">
+        <td class="number" style="{{ number }}">
             {{ order.payment_price|currency }}
         </td>
     </tr>
     <tr class="total">
         <td colspan="5"
-            class="number total">
+            class="number total"
+            style="padding:12px 10px 4px 10px;text-align:right;font-size:18px;font-weight:bold;color:{{ colors.dark }};border-top:2px solid {{ colors.dark }};">
             {{ order.price|currency }}
         </td>
     </tr>
     <tr>
         <td colspan="5"
-            class="number tax">
+            class="number tax"
+            style="padding:0 10px 8px 10px;text-align:right;font-size:13px;color:{{ colors.muted }};">
             <span class="total-label">{% trans 'Inclusive VAT' %}:</span>
             {{ order.tax|currency }}
         </td>
     </tr>
 </table>
 {% if order.message %}
-    <table class="order-message">
+    <table class="order-message" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="{{ table }}">
         <tr>
-            <th colspan="5">
+            <th colspan="5" style="{{ th }}">
                 {% trans 'Your message to us' %}
             </th>
         </tr>
         <tr>
-            <td colspan="5">
+            <td colspan="5" style="{{ td }}">
                 {{ order.message }}
             </td>
         </tr>
     </table>
 {% endif %}
+{% endwith %}

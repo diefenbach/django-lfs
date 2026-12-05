@@ -178,10 +178,16 @@ def mail_colors() -> dict[str, str]:
     return dict(re.findall(r"--([\w-]+):\s*([^;}]+?)\s*[;}]", css))
 
 
+@register.inclusion_tag("lfs/mail/mail_html_header.html", takes_context=True)
+def email_html_header(context: Context) -> dict[str, Any]:
+    """Render the HTML header of the shop's e-mails: the shop's name on the theme's sand colour."""
+    return {"shop": lfs.core.utils.get_default_shop(context.get("request")), "colors": mail_colors()}
+
+
 @register.inclusion_tag("lfs/mail/mail_html_footer.html", takes_context=True)
 def email_html_footer(context: Context) -> dict[str, Any]:
     """Render the HTML footer of the shop's e-mails."""
-    return {"shop": lfs.core.utils.get_default_shop(context.get("request"))}
+    return {"shop": lfs.core.utils.get_default_shop(context.get("request")), "colors": mail_colors()}
 
 
 @register.inclusion_tag("lfs/mail/mail_text_footer.html", takes_context=True)
