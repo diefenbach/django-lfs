@@ -153,8 +153,24 @@ def test_the_old_checkout_url_leads_into_the_checkout_in_steps(customer_client):
 class TestAddresses:
     url = reverse("lfs_checkout_addresses")
 
-    def test_without_a_cart_goes_back_to_the_cart(self, client, shop):
-        assert client.get(self.url)["Location"] == reverse("lfs_cart")
+    @pytest.mark.parametrize("method", ["get", "post"])
+    def test_without_a_cart_shows_the_empty_checkout_page(self, customer_client, customer, method):
+        Cart.objects.all().delete()
+
+        response = getattr(customer_client, method)(self.url, address_data("invoice", city="Hamburg"))
+
+        assert "There is nothing to checkout" in response.content.decode()
+        assert Customer.objects.get(pk=customer.pk).selected_invoice_address.city == "Berlin"
+
+    @pytest.mark.parametrize("method", ["get", "post"])
+    def test_an_empty_cart_shows_the_empty_checkout_page(self, customer_client, customer, method):
+        item = Cart.objects.get(user=customer.user).get_items().get()
+        customer_client.post(reverse("lfs_delete_cart_item", args=[item.pk]))
+
+        response = getattr(customer_client, method)(self.url, address_data("invoice", city="Hamburg"))
+
+        assert "There is nothing to checkout" in response.content.decode()
+        assert Customer.objects.get(pk=customer.pk).selected_invoice_address.city == "Berlin"
 
     def test_a_visitor_must_log_in_when_the_shop_requires_an_account(self, visitor_client, shop):
         set_checkout_type(shop, CHECKOUT_TYPE_AUTH)

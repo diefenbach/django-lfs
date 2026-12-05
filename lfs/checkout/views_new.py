@@ -38,7 +38,11 @@ def copy_address(address):
 def addresses(request, template_name="lfs/checkout/new_addresses.html"):
     """
     This is the first page of the checkout process, where the customer has to enter his invoice and shipping address.
+    Without items in the cart it shows the empty checkout page and stores no address.
     """
+    if has_nothing_to_check_out(request):
+        return empty_page_checkout(request)
+
     customer = lfs.customer.utils.get_or_create_customer(request)
     invoice_address = customer.selected_invoice_address
     shipping_address = customer.selected_shipping_address
@@ -76,10 +80,6 @@ def addresses(request, template_name="lfs/checkout/new_addresses.html"):
                 return HttpResponseRedirect(reverse("lfs_checkout_payment_and_shipping"))
 
     else:
-        cart = lfs.cart.utils.get_cart(request)
-        if cart is None:
-            return HttpResponseRedirect(reverse("lfs_cart"))
-
         if request.user.is_anonymous:
             if shop.checkout_type == CHECKOUT_TYPE_AUTH:
                 return HttpResponseRedirect(reverse("lfs_checkout_login"))
