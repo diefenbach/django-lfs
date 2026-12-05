@@ -26,32 +26,43 @@ class FileUploadForm(forms.Form):
 
 
 class SelectWithEditLink(forms.Select):
-    """A select with a pencil button beside it that opens the saved object for editing.
+    """A select with two buttons beside it: an eye that previews the chosen object, and a pencil that opens the
+    saved object for editing.
 
-    ``edit_url`` is the edit page of the saved object, or None when nothing is saved; then the button is hidden. The
-    page disables the button while another choice is unsaved (its title then is ``data-unsaved-title``), since
-    following it would leave the page and lose that choice.
+    ``preview_url`` holds ``{id}`` where the chosen object's id goes; the page shows the preview in a modal without
+    leaving, so it works for an unsaved choice too. ``edit_url`` is the edit page of the saved object, or None when
+    nothing is saved; then the pencil is hidden. The page disables the pencil while another choice is unsaved (its
+    title then is ``data-unsaved-title``), since following it would leave the page and lose that choice.
     """
 
-    def __init__(self, edit_url: str | None, *args: Any, **kwargs: Any) -> None:
+    def __init__(self, preview_url: str, edit_url: str | None, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
+        self.preview_url = preview_url
         self.edit_url = edit_url
 
     def render(
         self, name: str, value: Any, attrs: dict[str, Any] | None = None, renderer: BaseRenderer | None = None
     ) -> str:
-        """Return the select and the button in one input group."""
+        """Return the select and the buttons in one input group."""
         select = super().render(name, value, attrs, renderer)
-        label = _("Edit static block")
+        preview = _("Preview Static Block")
+        edit = _("Edit static block")
         link = format_html(' href="{}"', self.edit_url) if self.edit_url else mark_safe(" hidden")
         return format_html(
-            '<div class="input-group">{}<a class="btn btn-outline-secondary d-flex align-items-center"{} '
+            '<div class="input-group">{}'
+            '<button type="button" class="btn btn-outline-secondary" data-preview-url="{}" title="{}" '
+            'aria-label="{}"{}><i class="bi bi-eye" aria-hidden="true"></i></button>'
+            '<a class="btn btn-outline-secondary d-flex align-items-center"{} '
             'title="{}" aria-label="{}" data-unsaved-title="{}"><i class="bi bi-pencil" aria-hidden="true"></i></a>'
             "</div>",
             select,
+            self.preview_url,
+            preview,
+            preview,
+            mark_safe("" if value else " hidden"),
             link,
-            label,
-            label,
+            edit,
+            edit,
             _("Save first to edit this block"),
         )
 
@@ -59,8 +70,8 @@ class SelectWithEditLink(forms.Select):
 def setup_static_block_field(form: forms.ModelForm, name: str, back_url: str) -> None:
     """Turn the static block field ``name`` of ``form`` into a searchable select of all blocks by name.
 
-    Beside it a button opens the saved block for editing, so the manager need not search it in the list; after saving
-    the block they come back to ``back_url``. Below it the help text names the other pages that show the saved block,
+    Beside it an eye previews the chosen block, and a pencil opens the saved block for editing, so the manager need
+    not search it in the list; after saving the block they come back to ``back_url``. Below it the help text names the other pages that show the saved block,
     since a change to it shows there too; the select carries the saved block's id as ``data-saved-value`` so the page
     hides that text while another block is chosen.
     """
@@ -71,8 +82,12 @@ def setup_static_block_field(form: forms.ModelForm, name: str, back_url: str) ->
         field.help_text = static_block_usage(block_id, exclude=form.instance)
         edit_url = reverse("lfs_manage_static_block", kwargs={"id": block_id})
         edit_url += "?" + urlencode({"next": back_url}, safe="/")
+    # A real id that the reverse accepts, swapped for the placeholder the page fills in.
+    preview_url = reverse("lfs_preview_static_block", kwargs={"id": 0}).replace("/0", "/{id}")
     field.widget = SelectWithEditLink(
-        edit_url=edit_url, attrs={"data-static-block-select": True, "data-saved-value": block_id or ""}
+        preview_url=preview_url,
+        edit_url=edit_url,
+        attrs={"data-static-block-select": True, "data-saved-value": block_id or ""},
     )
     # After the widget, as setting the choices hands them to the widget.
     field.choices = [("", _("No static block"))] + [(sb.id, sb.name) for sb in StaticBlock.objects.order_by("name")]
