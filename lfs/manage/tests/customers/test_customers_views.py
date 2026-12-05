@@ -15,6 +15,7 @@ from lfs.cart.models import Cart, CartItem
 from lfs.catalog.models import Product
 from lfs.customer.models import Customer
 from lfs.order.models import Order
+from lfs.shipping.models import ShippingMethod
 
 pytestmark = pytest.mark.django_db
 
@@ -182,6 +183,22 @@ class TestCustomer:
         assert list(context["orders"]) == [first]
         assert context["cart"].user == anna.user
         assert "Smith" in context["invoice_address"] and "Smith" in context["shipping_address"]
+
+    def test_shows_the_cart_value_without_shipping_and_payment_costs(self, manager):
+        """Shipping and payment costs would be computed from the manager's own session, not the customer's."""
+        anna = customer("Anna")
+        anna.selected_shipping_method = ShippingMethod.objects.create(name="Express", active=True, price=20)
+        anna.save()
+        cart = Cart.objects.create(user=anna.user)
+        CartItem.objects.create(
+            cart=cart, product=Product.objects.create(name="Lamp", slug="lamp", price=20, active=True), amount=2
+        )
+
+        response = manager.get(reverse("lfs_manage_customer", kwargs={"customer_id": anna.id}))
+
+        assert response.context["cart_price"] == 40.0
+        content = response.content.decode()
+        assert "Cart Value" in content and "Total Price" not in content
 
     def test_an_unknown_customer_is_not_found(self, manager):
         assert manager.get(reverse("lfs_manage_customer", kwargs={"customer_id": 99999})).status_code == 404

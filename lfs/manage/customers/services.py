@@ -7,10 +7,6 @@ from lfs.manage.utils import day_range
 from lfs.cart.models import Cart
 from lfs.order.models import Order
 
-# from lfs.cart.utils import get_cart_price  # Not available in this version
-from lfs.shipping.utils import get_selected_shipping_method, get_shipping_costs
-from lfs.payment.utils import get_selected_payment_method, get_payment_costs
-
 
 class CustomerFilterService:
     """Service for handling customer filtering logic."""
@@ -131,7 +127,7 @@ class CustomerDataService:
         return result
 
     def get_customer_with_data(self, customer: Customer, request: HttpRequest) -> Dict[str, Any]:
-        """Get a single customer with orders, cart (None without cart), cart price and addresses as HTML."""
+        """Get a single customer with orders, cart (None without cart), the cart's gross value and addresses as HTML."""
         if not customer:
             return {
                 "customer": None,
@@ -155,14 +151,7 @@ class CustomerDataService:
 
         # A customer may have several carts until the shop merges them (lfs.cart.utils.get_cart).
         cart = Cart.objects.filter(query).first()
-        if cart:
-            selected_shipping_method = get_selected_shipping_method(request)
-            shipping_price = get_shipping_costs(request, selected_shipping_method).get("price_gross", 0)
-            selected_payment_method = get_selected_payment_method(request)
-            payment_price = get_payment_costs(request, selected_payment_method).get("price_gross", 0)
-            cart_price = cart.get_price_gross(request) + shipping_price + payment_price
-        else:
-            cart_price = None
+        cart_price = cart.get_price_gross(request) if cart else None
 
         if customer.selected_shipping_address:
             shipping_address = customer.selected_shipping_address.as_html(request, "shipping")
