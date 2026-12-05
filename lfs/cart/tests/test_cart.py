@@ -338,6 +338,15 @@ class TestAddedToCart:
         assert items_of(the_cart()) == [("Spade", 1), ("Rake", 3)]
         assert response.context["total"] == 25.0
 
+    def test_an_accessory_is_added_to_a_new_cart_when_there_is_none(self, client, tax):
+        """The session may have expired since the page was loaded; this raised an AttributeError (500)."""
+        rake = Product.objects.create(name="Rake", slug="rake", price=5, tax=tax, active=True)
+
+        response = client.post(reverse("lfs_add_accessory_to_cart", args=[rake.pk]), {"quantity": 3})
+
+        assert items_of(the_cart()) == [("Rake", 3)]
+        assert response.context["total"] == 15.0
+
     @pytest.mark.parametrize("change", [{"active": False}, {"deliverable": False}])
     def test_an_accessory_that_is_not_for_sale_cannot_be_added_from_there(self, client, product, tax, change):
         rake = Product.objects.create(name="Rake", slug="rake", price=5, tax=tax, **({"active": True} | change))
