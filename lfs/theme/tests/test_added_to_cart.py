@@ -10,6 +10,7 @@ from django.urls import reverse
 
 from lfs.cart.utils import get_cart
 from lfs.catalog.models import Product, ProductAccessories
+from lfs.catalog.settings import CONFIGURABLE_PRODUCT
 
 
 class AccessoryForms(HTMLParser):
@@ -120,3 +121,17 @@ def test_add_button_also_updates_the_cart_badge(decking):
     # htmx swaps an out-of-band element into the one with the same id.
     assert new_badge["attrs"]["hx-swap-oob"] == "true"
     assert new_badge["attrs"]["id"] == badge["attrs"]["id"]
+
+
+def test_a_configurable_accessory_gets_a_link_to_configure_it_instead_of_the_add_button(decking):
+    """It cannot be added without the customer's choices; its Add button ended in a 500."""
+    shirt = Product.objects.create(name="Shirt", slug="shirt", active=True, price=5, sub_type=CONFIGURABLE_PRODUCT)
+    ProductAccessories.objects.create(product=decking, accessory=shirt, quantity=1, position=2)
+
+    _, page = added_to_cart_page(decking)
+    parser = AccessoryForms()
+    parser.feed(page)
+
+    clip = Product.objects.get(slug="clip")
+    assert [form["attrs"]["action"] for form in parser.forms] == [reverse("lfs_add_accessory_to_cart", args=[clip.id])]
+    assert f'<a class="btn btn-sm btn-outline-primary" href="{shirt.get_absolute_url()}">' in page
