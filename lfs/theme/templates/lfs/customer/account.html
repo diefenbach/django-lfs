@@ -1,0 +1,33 @@
+{% extends "lfs/customer/base.html" %}
+{% load i18n lfs_tags %}
+
+{% block section %}my-account{% endblock %}
+
+{% block breadcrumbs %}
+    {% breadcrumbs _("Your Account") %}
+{% endblock %}
+
+{% block content %}
+    <h1>{% trans "Welcome!" %}</h1>
+    <p class="account-intro">
+        {% trans "Welcome to your account. Here you can find your orders, you can change your addresses, email address and your password." %}
+    </p>
+
+    <div class="account-tiles">
+        <a class="account-tile" href="{% url 'lfs_my_orders' %}"><i class="bi bi-bag" aria-hidden="true"></i>{% trans 'Your orders' %}</a>
+        <a class="account-tile" href="{% url 'lfs_my_addresses' %}"><i class="bi bi-geo-alt" aria-hidden="true"></i>{% trans 'Change addresses' %}</a>
+        <a class="account-tile" href="{% url 'lfs_my_email' %}"><i class="bi bi-envelope" aria-hidden="true"></i>{% trans 'Change e-mail' %}</a>
+        <a class="account-tile" href="{% url 'lfs_my_password' %}"><i class="bi bi-key" aria-hidden="true"></i>{% trans 'Change password' %}</a>
+    </div>
+
+    {# Orders are sorted newest first. #}
+    {% with latest=user.order_set.all|slice:":3" %}
+        {% if latest %}
+            <div class="account-section-head">
+                <h2>{% trans 'Latest orders' %}</h2>
+                <a href="{% url 'lfs_my_orders' %}">{% trans 'All orders' %} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            {% include "lfs_theme/order_list.html" with orders=latest %}
+        {% endif %}
+    {% endwith %}
+{% endblock %}

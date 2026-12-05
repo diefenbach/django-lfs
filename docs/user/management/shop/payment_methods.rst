@@ -36,7 +36,7 @@ Description
     A short description, displayed to customers in the checkout.
 
 Note / Image
-    A note and an image of the payment method, for themes that display them; the default theme lfs-theme
+    A note and an image of the payment method, for themes that display them; the default theme
     displays neither.
 
 Tax

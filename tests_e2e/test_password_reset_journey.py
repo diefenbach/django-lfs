@@ -25,7 +25,7 @@ def reset_link_path() -> str:
 
 def set_new_password(page: Page, password: str) -> None:
     """Enters the new password twice on the page the reset link opens."""
-    # The two fields have no label in lfs-theme.
+    # The two fields have no label in the default theme.
     page.locator('input[name="new_password1"]').fill(password)
     page.locator('input[name="new_password2"]').fill(password)
     page.get_by_role("button", name="Change my password").click()

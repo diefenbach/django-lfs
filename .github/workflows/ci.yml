@@ -37,6 +37,41 @@ jobs:
       - run: uv run --group e2e playwright install --with-deps chromium
       - run: bin/test-e2e
 
+  theme-with-addons:
+    # The theme's tests of the add-ons' markup skip themselves without the add-on; here they run. The add-ons are not
+    # in the dev group because they depend on django-lfs themselves; uv keeps the local django-lfs.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: pyproject.toml
+      - run: uv sync --locked --group dev
+      - run: >-
+          uv run --with lfs-bulk-prices --with lfs-cookie-consent --with lfs-gtm --with lfs-paypal
+          pytest -n auto -p no:cacheprovider -rs lfs/theme
+
+  theme-css:
+    # The theme's built CSS is committed; rebuilding it from the SCSS must give the same files, or a build was
+    # forgotten.
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lfs/theme
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: lfs/theme/package-lock.json
+      - run: npm ci
+      - run: npm run build:css
+      - name: Built CSS matches the SCSS
+        run: git diff --exit-code -- static/lfs_theme/css static/lfs_theme/vendor/bootstrap/bootstrap.min.css
+
   coverage-badge:
     # After a push to main: publish the coverage as a Shields.io endpoint file on the branch "badges", which the
     # README badge reads. The branch holds only that one file and is replaced on every run.

@@ -17,9 +17,9 @@ def test_lists_the_version_and_the_other_apps_by_name(client, admin_user, shop, 
 
     assert context["lfs_version"] == __version__
     assert names == sorted(names)
-    assert "lfs_theme" in names
+    assert "lfs_contact" in names
     assert not [n for n in names if n == "lfs" or n.startswith(("lfs.", "django."))]
-    assert {app["version"] for app in context["apps"] if app["name"] == "lfs_theme"} != {"N/A"}
+    assert {app["version"] for app in context["apps"] if app["name"] == "lfs_contact"} != {"N/A"}
 
 
 def test_lists_an_app_installed_by_its_app_config_path(client, admin_user, shop, settings):

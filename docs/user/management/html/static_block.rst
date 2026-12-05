@@ -43,7 +43,7 @@ Files
 -----
 
 Files attached to the static block are offered as ``Downloads`` where the static block appears on a product (in
-lfs-theme a tab of its own on the product page); on the start page and on categories only the HTML is shown.
+the default theme a tab of its own on the product page); on the start page and on categories only the HTML is shown.
 
 Add files
     Under ``Add files`` choose one or more files and click ``Upload files``.

@@ -241,7 +241,6 @@ dependencies = [
 
 [package.dev-dependencies]
 dev = [
-    { name = "lfs-theme" },
     { name = "pytest" },
     { name = "pytest-cov" },
     { name = "pytest-django" },
@@ -273,7 +272,6 @@ requires-dist = [
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "lfs-theme", specifier = ">=1.0,<2" },
     { name = "pytest", specifier = ">=9.2,<10" },
     { name = "pytest-cov", specifier = ">=7,<8" },
     { name = "pytest-django", specifier = ">=4.14,<5" },
@@ -464,18 +462,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/78/ac/4a5df97f33fcf886b00c27c7769123a5159d5cc24ee8725e15022c601afd/lfs_postal-1.0.0.tar.gz", hash = "sha256:322c98ece941f4be760b5de2aeb8f1c4e2e065584933bd74bbb4e950c1dc9662", size = 22668, upload-time = "2026-11-26T10:55:11.877Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/d8/6a/d20820cc9ef5a31b96f871442ed30d6127019b68fff7ca6ffefb7072140b/lfs_postal-1.0.0-py3-none-any.whl", hash = "sha256:3951aa6dacc5008f6534c716818b65d7817bc8fa4af19e80fca77afe87ef7ba1", size = 33878, upload-time = "2026-11-26T10:55:11.021Z" },
-]
-
-[[package]]
-name = "lfs-theme"
-version = "1.2.1"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "django-lfs" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/03/5d/87744c69b4adda7bc26854aa4c938f00eab7cdb5522c9832edd947cb1629/lfs_theme-1.2.1.tar.gz", hash = "sha256:d4224139cde75a28fa31ad374f309fc3f03fbcb33e3aec99eaaf865dd6c72073", size = 923109, upload-time = "2026-12-05T07:47:54.573Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/0e/2f/43d2ec239b3ef1e5456495be069501d1945652e0c83ca81e7dce2fbe12c0/lfs_theme-1.2.1-py3-none-any.whl", hash = "sha256:bc07aad26d58303deeff7b45f30fea01081e233506d4f03a11834aa7e2625685", size = 1040789, upload-time = "2026-12-05T07:47:53.255Z" },
 ]
 
 [[package]]

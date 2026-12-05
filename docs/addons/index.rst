@@ -11,7 +11,7 @@ Optional features of LFS are packages of their own. Each add-on is installed the
 #. Include its URLs in the project's ``urls.py``, if it has any.
 #. Set its settings, if it has any, and run ``python manage.py migrate``.
 
-The default theme lfs-theme shows the add-ons in the shop by itself once they are installed. A theme of your own
+The default theme shows the add-ons in the shop by itself once they are installed. A theme of your own
 uses the template tags each page names.
 
 .. toctree::

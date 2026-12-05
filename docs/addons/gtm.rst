@@ -28,4 +28,4 @@ How it works
 * The events carry the products, prices and the order in the GA4 format. Which tags fire on them (e.g. GA4) you set
   up in your GTM container; the README of lfs-gtm describes the container.
 
-lfs-theme includes everything once the add-on is installed.
+The default theme includes everything once the add-on is installed.

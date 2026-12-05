@@ -29,5 +29,5 @@ Every product gets a ``Samples`` tab in the management interface.
    samples``; ``Selected Samples`` lists them, ``Remove from samples`` takes them away.
 #. For a variant, ``Active samples`` decides whether it uses its own samples or those of its product.
 
-lfs-theme shows the samples on the product page; a theme of your own uses the template tags of
+The default theme shows the samples on the product page; a theme of your own uses the template tags of
 ``lfs_samples_tags`` (see the README of lfs-samples).

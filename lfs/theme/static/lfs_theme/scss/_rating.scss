@@ -1,0 +1,181 @@
+@use "colors" as *;
+
+// Star ratings (Bootstrap Icons) in the accent colour: product average, reviews, and the review form.
+.stars {
+  display: inline-flex;
+  gap: 0.15em;
+  color: $theme-primary;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+
+.star-input {
+  display: inline-flex;
+  gap: 0.25rem;
+
+  .rate {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: $theme-primary;
+    font-size: 1.75rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+}
+
+.add-review .label {
+  padding-top: 10px;
+}
+
+// Reviews tab: title, average and the write button in one row; each review a card like the variant list.
+.reviews-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  margin-bottom: 16px;
+
+  h2 {
+    margin: 0;
+  }
+
+  .review-button {
+    margin-left: auto;
+  }
+}
+
+.review-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: $theme-muted;
+
+  strong {
+    color: $theme-dark;
+    font-size: 1.1rem;
+  }
+}
+
+.review-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid $theme-primary;
+  background-color: white;
+  color: $theme-primary;
+
+  &:hover {
+    background-color: $theme-primary;
+    color: white;
+  }
+}
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.review {
+  padding: 14px 16px;
+  border: 1px solid $theme-border;
+  border-radius: 0.5rem;
+  background-color: white;
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.review-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-bottom: 6px;
+
+  .stars {
+    font-size: 0.95rem;
+  }
+}
+
+.review-name {
+  font-weight: 600;
+}
+
+.review-date {
+  color: $theme-muted;
+  font-size: 0.85rem;
+}
+
+.reviews-empty {
+  padding: 24px;
+  border: 1px dashed $theme-border;
+  border-radius: 0.5rem;
+  background-color: $theme-surface;
+  text-align: center;
+
+  p {
+    margin-bottom: 14px;
+    color: $theme-muted;
+  }
+}
+
+.review-done {
+  margin-top: 12px;
+  color: $theme-muted;
+  font-size: 0.9rem;
+}
+
+.average-rating {
+  float: right;
+  cursor: pointer;
+}
+
+// Review form: the product on the left, the form in a card on the right.
+.review-product {
+  display: block;
+  color: $theme-dark;
+  text-decoration: none;
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 0.5rem;
+    border: 1px solid $theme-border;
+    border-radius: 0.375rem;
+  }
+}
+
+.review-product-name {
+  font-weight: 600;
+}
+
+.review-card {
+  background-color: $theme-surface;
+  border: 1px solid $theme-border;
+  border-radius: 0.375rem;
+  padding: 1.5rem;
+
+  textarea {
+    height: 10rem;
+  }
+}
+
+// Thank-you and already-rated pages: an icon and a short note above the buttons.
+.review-note {
+  > .bi {
+    display: block;
+    font-size: 2rem;
+    line-height: 1;
+    margin-bottom: 0.75rem;
+    color: $theme-primary;
+  }
+
+  p {
+    margin-bottom: 1rem;
+  }
+}

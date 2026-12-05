@@ -1,0 +1,18 @@
+{% load i18n lfs_tags l10n lfs_theme_tags %}
+
+{% if average %}
+    <div class="average-rating-portlet portlet">
+        <div class="portlet-header">
+            {{ title }}
+        </div>
+        <div class="portlet-body">
+            <a class="average-rating d-block" href="#reviews" title="{% trans 'Reviews' %}">
+                {% star_rating average %}
+            </a>
+	        <div class="average-rating-description clear">
+	            {% trans 'Score' %}: {{ average|decimal_l10n }}, {% trans 'based on' %}
+	            {% blocktrans count amount as counter %}{{ amount }} review{% plural %}{{ amount }} reviews{% endblocktrans %}.
+	        </div>
+		</div>
+    </div>
+{% endif %}

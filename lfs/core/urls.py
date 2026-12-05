@@ -28,6 +28,8 @@ urlpatterns = [
     re_path(r"", include("lfs.search.urls")),
     # Contact
     re_path(r"", include("lfs_contact.urls")),
+    # Theme
+    re_path(r"", include("lfs.theme.urls")),
     # Shop
     re_path(r"^$", views.shop_view, name="lfs_shop_view"),
     # Robots

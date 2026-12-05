@@ -9,8 +9,10 @@ from typing import Any
 from django.conf import settings
 from django.utils.translation import gettext_lazy as _
 
-# Django apps, LFS, and the add-ons LFS needs, in an order that works. A theme goes before them, so its templates win.
+# Django apps, LFS, and the add-ons LFS needs, in an order that works. LFS's theme comes first, so its templates win
+# over those of Django's admin (registration/) and of the add-ons; a shop's own theme goes before all of them.
 LFS_APPS = [
+    "lfs.theme",
     "crispy_forms",
     "crispy_bootstrap5",
     "compressor",

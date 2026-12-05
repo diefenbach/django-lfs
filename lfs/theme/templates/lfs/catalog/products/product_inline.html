@@ -1,0 +1,511 @@
+{% load i18n %}
+{% load static %}
+{% load lfs_tags %}
+{% load l10n %}
+{% load reviews_tags %}
+{% load lfs_seo_tags %}
+{% load lfs_theme_tags %}
+{% addon_installed "lfs_bulk_prices" as has_bulk_prices %}
+
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "@id": "https://{{ request.get_host|escapejs }}{{ product.get_absolute_url|escapejs }}#product",
+        "name": "{{ product|variant_name|escapejs }}",
+        "url": "https://{{ request.get_host|escapejs }}{{ product.get_absolute_url|escapejs }}",
+        {% if product.is_variant %}
+        "isVariantOf": {"@id": "https://{{ request.get_host|escapejs }}{{ product.parent.get_absolute_url|escapejs }}#group"},
+        {% endif %}
+        {% with image_url=product.get_image.image.url_400x400 %}
+        {% if image_url %}
+        "image": "https://{{ request.get_host|escapejs }}{{ image_url|escapejs }}",
+        {% endif %}
+        {% endwith %}
+        "description": "{{ product.get_short_description|striptags|escapejs }}",
+        "category": "{{ product.get_category.name|escapejs }}",
+        {% if product.get_weight %}
+        "weight": {
+            "@type": "QuantitativeValue",
+            "value": {{ product.get_weight|floatformat:'2u' }},
+            "unitCode": "KGM"
+        },
+        {% endif %}
+        {% if product.get_manufacturer %}
+        "manufacturer": {
+            "@type": "Organization",
+            "name": "{{ product.get_manufacturer.name|escapejs }}"
+        },
+        "brand": {
+            "@type": "Brand",
+            "name": "{{ product.get_manufacturer.name|escapejs }}"
+        },
+        {% endif %}
+        {% with sku=product|own_sku %}
+        {% if sku %}
+        "sku": "{{ sku|escapejs }}",
+        {% endif %}
+        {% endwith %}        
+
+        {% if average_rating %}
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": {{ average_rating|unlocalize }},
+            "bestRating": 5,
+            "reviewCount": {{ review_count|unlocalize }}
+        },
+        {% endif %}
+
+        "offers": {
+           "@type": "Offer",
+            "url": "https://{{ request.get_host|escapejs }}{{ product.get_absolute_url|escapejs }}",
+            "priceCurrency": "{% currency_code %}",
+            {% if product.get_for_sale %}
+            "price": "{{ product|get_for_sale_price:request|floatformat:'2u' }}",
+            {% else %}
+            "price": "{{ product|get_price:request|floatformat:'2u' }}",
+            {% endif %}
+            "availability": "https://schema.org/{% if product.is_deliverable %}InStock{% else %}OutOfStock{% endif %}",
+            "itemCondition": "https://schema.org/NewCondition",
+            "seller": {
+                "@type": "Organization",
+                "name": "{{ SHOP.shop_owner|default:SHOP.name|escapejs }}"
+            },
+            "hasMerchantReturnPolicy": {% merchant_return_policy_json %},
+            "shippingDetails": {
+                "@type": "OfferShippingDetails",
+                "shippingDestination": {
+                    "@type": "DefinedRegion",
+                    "addressCountry": [{% for country in SHOP.shipping_countries.all %}"{{ country.code|upper }}"{% if not forloop.last %}, {% endif %}{% endfor %}]
+                }{% if delivery_time and delivery_time.min != None and delivery_time.max != None %},
+                "deliveryTime": {
+                    "@type": "ShippingDeliveryTime",
+                    "handlingTime": {
+                      "@type": "QuantitativeValue",
+                      "minValue": 0,
+                      "maxValue": 1,
+                      "unitCode": "DAY"
+                    },
+                    "transitTime": {
+                      "@type": "QuantitativeValue",
+                      "minValue": {{ delivery_time.min|unlocalize }},
+                      "maxValue": {{ delivery_time.max|unlocalize }},
+                      "unitCode": "DAY"
+                    }
+                }{% endif %}
+            }
+        }
+    }
+</script>
+{% if product.is_variant %}
+<script type="application/ld+json">
+{% product_group_json product %}
+</script>
+{% endif %}
+
+<h1 class="product-title">
+    {{ product.get_name }}
+</h1>
+<form id="product-form"
+        action="{% url 'lfs_product_dispatcher' %}"
+        data-url="{% url 'lfs_select_variant_from_properties' %}"
+        data-product-url="{{ product.get_absolute_url }}"
+        method="post">
+    {% csrf_token %}
+
+    <input type="hidden"
+            name="product_id"
+            value="{{ product.id }}"/>
+
+    <input type="hidden"
+            name="variant_id"
+            value="{{ product.id }}"/>
+
+    <div class="row">
+        <div class="col-12 col-lg-6 col-xl-5">
+            <div class="product-images">
+                <div class="row">
+                    <div class="col">
+                        <div class="main-image">
+                            {% if product.get_image %}
+                                {% with size=product.get_image.image|thumbnail_size:"400x400" %}
+                                <img src="{{ product.get_image.image.url_400x400 }}"
+                                        {% if size %}width="{{ size.0 }}" height="{{ size.1 }}"{% endif %}
+                                        title="{{ product.get_image.title }}"
+                                        alt="{{ product.get_image.alt|default:product.get_name }}"/>
+                                {% endwith %}
+                            {% endif %}
+                        </div>
+                        {% with images=product.get_images %}
+                        {% if images|length > 1 %}
+                        <div class="sub-images">
+                            {% for image in images %}
+                                <a href="{{ image.image.url_400x400 }}">
+                                    {% with size=image.image|thumbnail_size:"60x60" %}
+                                    <img src="{{ image.image.url_60x60 }}"
+                                            {% if size %}width="{{ size.0 }}" height="{{ size.1 }}"{% endif %}
+                                            title="{{ image.title }}"
+                                            alt="{% if image.alt %}{{ image.alt }}{% else %}{{ product.get_name }}{% if not forloop.first %} – {% blocktrans with number=forloop.counter %}Image {{ number }}{% endblocktrans %}{% endif %}{% endif %}"/>
+                                    {% endwith %}
+                                </a>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                        {% endwith %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-6 col-xl-7">
+            <div class="product-box position-relative">
+                
+                {# Displayed properties #}
+                {% if product.get_displayed_properties %}
+                    <div class="product-properties">
+                        {% for property in product.get_displayed_properties %}
+                            <div>
+                                {{ property.title }}: {{ property.value }} {{ property.unit|safe }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                
+                <div class="row">
+                    <div class="col-6">
+                        {% shipping product %}
+                    </div>
+                    <div class="col-6 text-end">
+                        {% average_for_instance product %}
+                    </div>
+                </div>
+                {# Prices #}
+                <div class="prices pb-3">
+                    <div class="product-price text-end">
+                        {% if product.get_for_sale %}
+                            <div>
+                                <p class="for-sale-standard-price" nowrap="nowrap">
+                                    <span class="for-sale-standard-price-value">
+                                        {{ product|get_standard_price:request|currency }}
+                                    </span>
+                                    ** {% if product.price_unit %}/ {{ product.price_unit }}{% endif %}
+                                </p>
+                                <p class="for-sale-price" nowrap="nowrap">
+                                            <span class="for-sale-price-value">{{ product|get_price:request|currency }}</span>*
+                                    {% if product.price_unit %}/ {{ product.price_unit }}{% endif %}
+                                </p>
+                            </div>
+                        {% else %}
+                            <div class="standard-price"
+                                    nowrap="nowrap">
+                                        {# The asterisk is inside the value: the bulk prices add-on replaces it with one that has its own. #}
+                                        <span class="standard-price-value">{{ product|get_price:request|currency }}*</span>
+                                {% if product.price_unit %}/ {{ product.price_unit }}{% endif %}
+                            </div>
+                        {% endif %}
+                        <div class="packing-result">{{ packing_result }}</div>
+
+                        {% if product.get_active_base_price %}
+                            <div class="base-price">
+                                <span class="money">{{ product|get_base_price_gross:request|currency }}*</span>
+                                / {{ product.get_base_price_unit }}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    {# Properties for Configurable Product #}
+                    {% if product.is_configurable_product %}
+                        <div class="product-properties">
+                            <div class="cp-properties"
+                                    id="cp-url"
+                                    data="{% url 'lfs_calculate_price' product.id %}">
+
+                                {% regroup properties by property_group as property_groups %}
+
+                                {% for property_group in property_groups %}
+                                    {% for prop in property_group.list %}
+                                        <div class="property-row">
+                                            <label class="property-label" for="property-{{ prop.property_group_id }}-{{ prop.id }}">{{ prop.title }}</label>
+                                            {% if prop.obj.is_select_field %}
+                                                <select class="cp-property form-select"
+                                                        id="property-{{ prop.property_group_id }}-{{ prop.id }}"
+                                                        name="property-{{ prop.property_group_id }}-{{ prop.id }}">
+                                                    {% if not prop.obj.required %}
+                                                        <option>---</option>
+                                                    {% endif %}
+                                                    {% for option in prop.options %}
+                                                        <option value="{{ option.id }}"
+                                                                {% if option.selected %}selected="selected"{% endif %}>
+                                                            {{ option.name }}
+
+                                                            {% if prop.display_price %}
+                                                                / {{ option.price|currency:request }}
+                                                            {% endif %}
+                                                        </option>
+                                                    {% endfor %}
+                                                </select>
+                                            {% else %}
+                                                {# The unit stands inside the field, the range and the validation error below it. #}
+                                                <div class="property-control">
+                                                    <div class="input-group">
+                                                        {% if prop.obj.is_text_field %}
+                                                            <input class="form-control text-field"
+                                                                    id="property-{{ prop.property_group_id }}-{{ prop.id }}"
+                                                                    type="text"
+                                                                    maxlength="100"
+                                                                    name="property-{{ prop.property_group_id }}-{{ prop.id }}"
+                                                                    value="{{ prop.value }}"/>
+                                                        {% else %}
+                                                            <input class="form-control text-end number-field"
+                                                                    id="property-{{ prop.property_group_id }}-{{ prop.id }}"
+                                                                    type="text"
+                                                                    inputmode="decimal"
+                                                                    maxlength="9"
+                                                                    name="property-{{ prop.property_group_id }}-{{ prop.id }}"
+                                                                    value="{{ prop.value }}"/>
+                                                        {% endif %}
+                                                        {% if prop.unit %}<span class="input-group-text">{{ prop.unit }}</span>{% endif %}
+                                                    </div>
+                                                    {% if prop.obj.is_number_field and prop.obj.unit_min is not None and prop.obj.unit_max is not None %}
+                                                        <div class="property-range-hint">
+                                                            {{ prop.obj.unit_min|floatformat:-2 }} – {{ prop.obj.unit_max|floatformat:-2 }}{% if prop.unit %} {{ prop.unit }}{% endif %}
+                                                        </div>
+                                                    {% endif %}
+                                                    <div class="property-error" hidden></div>
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    {% endfor %}
+                                {% endfor %}
+                            </div>
+                        </div>
+                    {% endif %}
+                    {% addon_include "lfs_bulk_prices" "lfs_theme/addons/bulk_prices.html" %}
+                    {% addon_include "lfs_samples" "lfs_theme/addons/samples.html" %}
+                </div>
+
+                {# Product with variants #}
+                {% if product.is_variant %}
+                    <div class="variants"
+                        data-url="{% url 'lfs_select_variant' %}">
+                        <h2 class="variants-title">{% trans 'Variants' %}</h2>
+                        {% if display_variants_list %}
+                            {# All variants with the properties that tell them apart; product.js lines them up as a table when it fits. #}
+                            {% variant_list variants as vl %}
+                            {% if vl.shared %}
+                                <p class="variant-shared">{% for title, value in vl.shared %}{{ title }}: <strong>{{ value }}</strong>{% if not forloop.last %} · {% endif %}{% endfor %}</p>
+                            {% endif %}
+                            <div class="variant-list" style="--variant-columns: {{ vl.titles|length }}">
+                                <div class="variant-head" aria-hidden="true"><span></span>{% for title in vl.titles %}<span>{{ title }}</span>{% endfor %}<span>{% trans 'Price' %}</span></div>
+                                {% for row in vl.rows %}
+                                    <label class="variant-row">
+                                        <input type="radio" class="variant" name="variant_id" value="{{ row.variant.id }}"{% if row.variant.id == product.id %} checked{% endif %}>
+                                        <span class="variant-values">{% for title, value in row.values %}<span class="variant-value"><small>{{ title }}</small> {{ value }}</span>{% endfor %}</span>
+                                        <span class="variant-price">
+                                            <span class="variant-amount">{% if row.variant.get_for_sale %}<span class="for-sale-standard-price">{{ row.variant|get_standard_price:request|currency }}</span> {{ row.variant|get_for_sale_price:request|currency }}{% else %}{{ row.variant|get_price:request|currency }}{% endif %}</span>
+                                            {% if row.variant.get_price_unit %}<small>/ {{ row.variant.get_price_unit }}</small>{% endif %}
+                                        </span>
+                                    </label>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            {# Select Fields #}
+                            <div class="properties-list">
+                                {% for property in properties %}
+                                    <span class="property-label">
+                                        {{ property.title }}:
+                                    </span>
+                                    <div>
+                                        <select class="property form-select form-select-sm"
+                                                name="property_{{ property.property_group_id }}|{{ property.id }}">
+                                            {% for option in property.options %}
+                                                <option value="{{ option.id }}"
+                                                        {% if option.selected %}selected="selected"{% endif %}>
+                                                    {{ option.name }}
+                                                </option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endif %}
+
+                {# Quantity Field #}
+                {% if product.is_deliverable %}
+                    <div class="d-flex justify-content-end align-items-center">
+                        <div class="product-quantity">
+                            {% if product.active_packing_unit %}
+                                <div class="product-quantity packing-unit"
+                                        id="packing-url"
+                                        data="{% url 'lfs_calculate_packing' product.id %}">
+                                    <div class="input-group mt-5">
+                                        <input class="number form-control"
+                                                aria-label="{% trans 'Quantity' %}"
+                                                name="quantity"
+                                                size="3"
+                                                type="text"
+                                                {% if has_bulk_prices %}bulk_prices_update_url="{% url 'lfs_bulk_prices_update_prices' product.id %}"{% endif %}
+                                                value="{{ quantity }}"/>
+                                        {% if product.get_unit %}<span class="input-group-text bg-primary text-white">{{ product.get_unit }}</span>{% endif %}
+                                    </div>
+                                </div>
+                            {% else %}
+                                <div class="input-group mt-5">
+                                    <input class="number form-control"
+                                            aria-label="{% trans 'Quantity' %}"
+                                            name="quantity"
+                                            size="3"
+                                            type="text"
+                                            {% if has_bulk_prices %}bulk_prices_update_url="{% url 'lfs_bulk_prices_update_prices' product.id %}"{% endif %}
+                                            value="{{ quantity }}"/>
+                                    {% if product.get_unit %}<span class="input-group-text bg-primary text-white">{{ product.get_unit }}</span>{% endif %}
+                                </div>
+                            {% endif %}                            
+                        </div>
+
+                        {# Add to Cart Button #}
+                        <button class="button-cart btn btn-primary ms-2 mt-5" type="submit" name="action" value="add-to-cart">
+                            <i class="pe-2 bi bi-cart-check-fill"></i> 
+                            {% trans 'Add to cart' %}
+                        </button>
+                    </div>
+                    {% endif %}
+
+                {# Price Disclaimer #}                    
+                <div class="price-disclaimer text-end pt-4">
+                    {% if price_includes_tax %}
+                        {% trans '*inc. VAT' %}
+                    {% else %}
+                        {% trans '*exc. VAT' %}
+                    {% endif %}
+                    {% if product.get_for_sale %}
+                        <div>{% trans '** price previously asked in the shop' %}</div>
+                    {% endif %}
+                </div>
+
+                {# Price Weight #}
+                {% if product.get_weight %}
+                    <div class="product-weight text-end">
+                        {% trans 'Shipping weight' %}: {{ product.get_weight|decimal_l10n:1 }} kg
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        {# Product Tabs #}
+        <ul class="nav nav-tabs product-tabs" id="product-tabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="description-tab" data-bs-toggle="tab" data-bs-target="#description"
+                        type="button"
+                        role="tab" aria-controls="description" aria-selected="true">
+                    {% trans "Description" %}
+                </button>
+            </li>
+            {% if product_accessories %}
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="accessories-tab" data-bs-toggle="tab" data-bs-target="#accessories"
+                            type="button"
+                            role="tab" aria-controls="accessories" aria-selected="false">
+                        {% trans "Accessories" %}
+                    </button>
+                </li>
+            {% endif %}
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="reviews-tab" data-bs-toggle="tab" data-bs-target="#reviews" type="button"
+                        role="tab" aria-controls="reviews" aria-selected="false">
+                    {% trans "Reviews" %}
+                </button>
+            </li>
+            {% if product.get_static_block %}
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="block-tab" data-bs-toggle="tab" data-bs-target="#block" type="button"
+                            role="tab" aria-controls="block" aria-selected="false">
+                        {{ product.get_static_block.name }}
+                    </button>
+                </li>
+            {% endif %}
+            {% if attachments %}
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="attachments-tab" data-bs-toggle="tab" data-bs-target="#attachments"
+                            type="button"
+                            role="tab" aria-controls="attachments" aria-selected="false">
+                        {% trans "Attachments" %}
+                    </button>
+                </li>
+            {% endif %}
+        </ul>
+
+        <div class="tab-content" id="tab-content">
+            <div class="tab-pane active" id="description" role="tabpanel" aria-labelledby="description-tab">
+                <div class="description-tab">
+                    {{ product.get_description|safe }}
+                </div>
+            </div>
+            {% if product_accessories %}
+                <div class="tab-pane" id="accessories" role="tabpanel" aria-labelledby="accessories-tab">
+                    <div class="accessories-tab">
+                        <h4 class="tab-content-title section">{% trans 'Accessories' %}</h4>
+                        <p class="accessories-hint">{% trans 'Checked accessories go into the cart together with the product.' %}</p>
+                        <div class="accessory-list">
+                            {% for product_accessory in product_accessories %}
+                                {% with accessory=product_accessory.accessory %}
+                                    <label class="accessory-row">
+                                        <input type="checkbox" name="accessory-{{ accessory.id }}">
+                                        <input type="hidden" name="quantity-{{ accessory.id }}" value="{{ product_accessory.quantity|unlocalize }}">
+                                        <span class="accessory-image">{% if accessory.get_image %}<img src="{{ accessory.get_image.image.url_60x60 }}" alt="" loading="lazy">{% endif %}</span>
+                                        <span class="accessory-name"><a href="{{ accessory.get_absolute_url }}">{{ accessory.get_name }}</a></span>
+                                        <span class="accessory-price">{% if product_accessory.quantity != 1 %}<small>{{ product_accessory.quantity|quantity }} × {{ accessory|get_price:request|currency }} =</small> {{ product_accessory|get_price:request|currency }}{% else %}{{ accessory|get_price:request|currency }}{% if accessory.get_price_unit %}<small> / {{ accessory.get_price_unit }}</small>{% endif %}{% endif %}</span>
+                                    </label>
+                                {% endwith %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+            <div class="tab-pane " id="reviews" role="tabpanel" aria-labelledby="reviews-tab">
+                <div class="reviews-tab">
+                    {% reviews_for_instance product %}
+                </div>
+            </div>
+            {% if product.get_static_block %}
+                <div class="tab-pane" id="block" role="tabpanel" aria-labelledby="block-tab">
+                    <div class="block-tab">
+                        {{ product.get_static_block.html|safe }}
+
+                        {% if product.get_static_block.display_files %}
+                            <h4 class="section">{% trans 'Downloads' %}</h4>
+                            <ul>
+                                {% for file in product.get_static_block.files.all %}
+                                    <li>
+                                        <a href="{{ file.get_absolute_url }}">
+                                            {{ file.title }}
+                                        </a>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endif %}
+            {% if attachments %}
+                <div class="tab-pane" id="attachments" role="tabpanel" aria-labelledby="attachments-tab">
+                    <div class="attachments-tab">
+                        <h4 class="section">{% trans 'Attachments' %}</h4>
+                        <div class="attachment-list">
+                            {% for attachment in attachments %}
+                                <a class="attachment-row" href="{{ attachment.get_url }}" target="_blank" rel="noopener">
+                                    <i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i>
+                                    <span class="attachment-text">
+                                        <span class="attachment-title">{{ attachment.title }}</span>
+                                        {% if attachment.description %}<small>{{ attachment.description }}</small>{% endif %}
+                                    </span>
+                                </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</form>

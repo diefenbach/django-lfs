@@ -9,5 +9,4 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("reviews/", include("reviews.urls")),
     path("captcha/", include("captcha.urls")),
-    path("theme/", include("lfs_theme.urls")),
 ]

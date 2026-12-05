@@ -1,0 +1,6 @@
+{% load i18n %}
+{# The ways back into the checkout after a cancelled or failed PayPal payment. #}
+<div class="d-flex flex-wrap gap-2 mt-4">
+    <a href="{% url 'lfs_checkout_check_and_pay' %}" class="btn btn-primary">{% trans 'Back to “Review & order”' %}</a>
+    <a href="{% url 'lfs_checkout_payment_and_shipping' %}" class="btn btn-outline-primary">{% trans 'Choose another payment method' %}</a>
+</div>

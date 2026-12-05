@@ -143,10 +143,9 @@ with ``bin/test-e2e``; ``bin/test`` runs all other tests.
 Related packages
 ================
 
-Themes and add-ons live in their own repositories:
+The default theme is part of django-lfs (``lfs/theme``). Add-ons live in their own repositories:
 
 * `lfs-starter <https://github.com/diefenbach/lfs-starter>`_: a new shop, ready to run
-* `lfs-theme <https://github.com/diefenbach/lfs-theme>`_: the default shop theme
 * `lfs-paypal <https://github.com/diefenbach/lfs-paypal>`_ and
   `lfs-stripe <https://github.com/diefenbach/lfs-stripe>`_: payment providers
 * `lfs-bulk-prices <https://github.com/diefenbach/lfs-bulk-prices>`_: graduated prices

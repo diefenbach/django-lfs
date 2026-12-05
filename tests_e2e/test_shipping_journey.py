@@ -45,7 +45,7 @@ def open_cart_with(page: Page, amount: int) -> None:
 
 
 def country_field(page: Page):
-    """The country select field of the cart; it has no label in lfs-theme."""
+    """The country select field of the cart; it has no label in the default theme."""
     return page.locator('select[name="country"]')
 
 

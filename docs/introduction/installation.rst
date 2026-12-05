@@ -54,17 +54,17 @@ production.
 Add LFS to an existing Django project
 =====================================
 
-#. Install LFS and a theme::
+#. Install LFS; it comes with its default theme::
 
-    $ pip install django-lfs lfs-theme
+    $ pip install django-lfs
 
-#. Put the theme and the apps LFS needs into ``INSTALLED_APPS``. ``LFS_APPS`` contains the Django apps, LFS, and
-   the packages LFS depends on, in an order that works. The theme goes first, so its templates win::
+#. Put the apps LFS needs into ``INSTALLED_APPS``. ``LFS_APPS`` contains the Django apps, LFS with its default
+   theme, and the packages LFS depends on, in an order that works. Your own theme, if any, goes before them, so its
+   templates win::
 
     from lfs.settings import LFS_APPS
 
     INSTALLED_APPS = [
-        "lfs_theme",
         *LFS_APPS,
         # LFS add-ons and your own apps
     ]
@@ -132,7 +132,6 @@ Add LFS to an existing Django project
         path("admin/", admin.site.urls),
         path("reviews/", include("reviews.urls")),
         path("captcha/", include("captcha.urls")),
-        path("theme/", include("lfs_theme.urls")),
     ]
 
     if settings.DEBUG:

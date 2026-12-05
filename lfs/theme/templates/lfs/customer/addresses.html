@@ -1,0 +1,44 @@
+{% extends "lfs/customer/base.html" %}
+{% load lfs_theme_tags %}
+{% load i18n lfs_tags %}
+
+{% block title %}
+    {% trans 'My Addresses' %} | {% site_name %}
+{% endblock %}
+
+{% block section %}my-addresses{% endblock %}
+
+{% block breadcrumbs %}
+    {% breadcrumbs _("Change your addresses") %}
+{% endblock %}
+
+{% block content %}
+    <h1>{% trans 'Your addresses' %}</h1>
+
+    {% if form.errors %}
+        <div class="alert alert-danger">
+            {% trans "The operation could not be performed because one or more errors occurred. Please see below." %}
+        </div>
+    {% endif %}
+
+    <form class="address-form postal-address"
+          action="{% url 'lfs_my_addresses' %}"
+          method="post"
+          invoice="{% url 'lfs_changed_invoice_country' %}"
+          shipping="{% url 'lfs_changed_shipping_country' %}">
+        {% csrf_token %}
+        <div class="order-addresses">
+            <div class="account-box">
+                <h2 class="account-box-title">{% trans 'Invoice Address' %}</h2>
+                <div class="account-box-body" id="invoice-address-inline">{{ invoice_address_inline|safe }}</div>
+            </div>
+            <div class="account-box">
+                <h2 class="account-box-title">{% trans 'Shipping Address' %}</h2>
+                <div class="account-box-body" id="shipping-address-inline">{{ shipping_address_inline|safe }}</div>
+            </div>
+        </div>
+        <div class="account-actions">
+            <button type="submit" class="btn btn-primary">{% trans 'Save addresses' %}</button>
+        </div>
+    </form>
+{% endblock %}

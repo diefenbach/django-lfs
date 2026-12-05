@@ -1,0 +1,45 @@
+{% extends "lfs/base.html" %}
+{% load lfs_theme_tags %}
+{% load i18n lfs_tags %}
+
+{% block title %}
+    {% trans 'Contact form' %} | {% site_name %}
+{% endblock %}
+
+{% block section %}contact-form{% endblock %}
+
+{% block head %}
+    {# The contact form has no admin fields for meta data, so the description is fixed here. #}
+    {% trans "Questions? Write to us via the contact form, we will answer as soon as possible." as description %}
+    <meta name="description" content="{{ description }}">
+    <meta property="og:description" content="{{ description }}">
+    <meta property="og:title" content="{% trans 'Contact form' %}">
+    <meta property="og:type" content="website">
+    {% include "lfs_theme/og_share_card.html" %}
+{% endblock %}
+
+{% block breadcrumbs %}
+    {% breadcrumbs _("Contact") %}
+{% endblock %}
+
+{% block content %}
+
+    <h1 class="first-heading">{% trans 'Contact form' %}</h1>
+    <p class="message">
+        {% trans 'Please leave us a message. We will answer as soon as possible.' %}
+    </p>
+
+    <form action="{% url 'lfs_contact_form' %}"
+          enctype="multipart/form-data"
+          method="post">
+
+        {% csrf_token %}
+        {% lfs_form form %}
+
+        <div class="buttons">
+            <button class="button emphasized left"
+                   type="submit">{% trans 'Send' %}</button>
+        </div>
+    </form>
+
+{% endblock %}

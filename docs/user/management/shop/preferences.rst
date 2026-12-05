@@ -67,7 +67,7 @@ Google Analytics E-Commerce Tracking
 
 .. note::
 
-    The default theme lfs-theme does not use these fields: they take effect only in a theme that includes the
+    The default theme does not use these fields: they take effect only in a theme that includes the
     template tags ``google_analytics_tracking`` and ``google_analytics_ecommerce`` (from ``lfs_tags``). For Google
     Tag Manager with a consent banner use the add-ons lfs-gtm and lfs-cookie-consent.
 

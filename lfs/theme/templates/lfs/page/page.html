@@ -1,0 +1,42 @@
+{% extends "lfs/base.html" %}
+{% load i18n lfs_tags lfs_portlets_tags lfs_theme_tags %}
+
+{% block title %}
+    {{ page.get_meta_title }} | {% site_name %}
+{% endblock %}
+
+{% block head %}
+    <meta property="og:title" content="{{ page.get_meta_title }}">
+    <meta property="og:type" content="website">
+    {# LFS pages have no image of their own (Page.get_image is the shop's), so the share card. #}
+    {% include "lfs_theme/og_share_card.html" %}
+
+    {% if page.get_meta_keywords %}
+        <meta name="keywords" content="{{ page.get_meta_keywords }}" />
+    {% endif %}
+    {% if page.get_meta_description %}
+        <meta name="description" content="{{ page.get_meta_description }}" />
+        <meta property="og:description" content="{{ page.get_meta_description }}">
+    {% endif %}
+{% endblock %}
+
+{% block section %}page{% endblock %}
+
+{% block breadcrumbs %}
+    {% breadcrumbs page %}
+{% endblock %}
+
+{% block content %}
+    <h1 class="first-heading">
+        {{ page.title }}
+    </h1>
+    <div>
+        {{ page.body|safe }}
+    </div>
+
+    {% if page.file %}
+        <a href="{{page.file.url}}">
+            {% trans "Download" %}
+        </a>
+    {% endif %}
+{% endblock %}
