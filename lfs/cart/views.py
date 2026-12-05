@@ -354,7 +354,8 @@ def add_to_cart(request: HttpRequest, product_id: int | str | None = None) -> Ht
     sale or a product with variants without an active variant. Invalid property values (a number outside min/max/step, a
     value that is no option of a select property) add nothing and return the errors: as JSON with status 422 if the
     client accepts JSON, else as a message on the product page. The amounts of the product and the chosen
-    accessories are limited to their stock, with a message.
+    accessories are limited to their stock, with a message. After adding, a client that accepts JSON gets the URL of
+    the page to open (LFS_AFTER_ADD_TO_CART) as ``{"url": ...}``, any other a redirect to it.
     """
     data = request.POST
     if product_id is None and data.get("action") == "add-sample-to-cart":
@@ -481,12 +482,16 @@ def add_to_cart(request: HttpRequest, product_id: int | str | None = None) -> Ht
     # Save the cart to update modification date
     cart.save()
 
-    url_name = lfs_setting("LFS_AFTER_ADD_TO_CART")
+    url = reverse(lfs_setting("LFS_AFTER_ADD_TO_CART"))
 
     message = " ".join(m for m in messages if m)
     if message:
         django_messages.warning(request, message)
-    return HttpResponseRedirect(reverse(url_name))
+    if "application/json" in request.headers.get("Accept", ""):
+        # The product page's script opens the page itself: following a redirect, fetch would load it and use up the
+        # message and the tracking the page shows once.
+        return JsonResponse({"url": url})
+    return HttpResponseRedirect(url)
 
 
 @require_POST

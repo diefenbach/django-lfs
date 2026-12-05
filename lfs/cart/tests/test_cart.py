@@ -295,11 +295,25 @@ class TestConfigurableNumbers:
         }
         assert not CartItem.objects.exists()
 
-    def test_the_product_page_asking_for_json_is_sent_on_when_the_numbers_are_valid(self, client, gate):
+    def test_the_product_page_asking_for_json_gets_the_page_to_open_when_the_numbers_are_valid(self, client, gate):
+        """The script opens that page itself: a redirect would make fetch load it and use up its messages."""
         response = add(client, gate.product, 1, headers=JSON, **{gate.width: "1.2", gate.height: "1.5"})
 
-        assert response["Location"] == reverse("lfs_added_to_cart")
+        assert response.json() == {"url": reverse("lfs_added_to_cart")}
         assert items_of(the_cart()) == [("Gate", 1)]
+
+    def test_the_page_the_product_page_opens_shows_the_stock_message_and_gets_the_tracking(
+        self, client, gate, settings
+    ):
+        settings.LFS_AFTER_ADD_TO_CART = "lfs_cart"
+        Product.objects.filter(pk=gate.product.pk).update(manage_stock_amount=True, stock_amount=1)
+        answer = add(client, gate.product, 2, headers=JSON, **{gate.width: "1.2", gate.height: "1.5"})
+
+        response = client.get(answer.json()["url"])
+
+        assert response.request["PATH_INFO"] == reverse("lfs_cart")
+        assert "Sorry, but &#x27;Gate&#x27; is only one time available." in response.content.decode()
+        assert response.context["added_to_cart_tracking"] is not None
 
 
 class TestAddedToCart:

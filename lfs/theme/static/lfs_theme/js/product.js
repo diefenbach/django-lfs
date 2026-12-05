@@ -14,7 +14,8 @@ const showError = (input, text) => {
 
 /**
  * Add a configurable product to the cart. The server checks the entered values: on errors (422) they are shown at
- * their fields and the customer stays on the page; otherwise the browser follows to the added-to-cart page.
+ * their fields and the customer stays on the page; otherwise it answers the URL of the added-to-cart page, which the
+ * browser opens. It is no redirect, as fetch would follow it and use up the page's messages.
  */
 const addToCart = async (form, submitter) => {
     try {
@@ -33,7 +34,8 @@ const addToCart = async (form, submitter) => {
             return;
         }
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        location.href = response.url;
+        const {url} = await response.json();
+        location.href = url;
     } catch (error) {
         // Send the form the normal way, so the customer sees what the server answers.
         console.error('Adding to the cart failed:', error);

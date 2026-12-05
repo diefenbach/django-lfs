@@ -20,6 +20,7 @@ from lfs.catalog.settings import (
     CONFIGURABLE_PRODUCT,
     LIST,
     PRODUCT_WITH_VARIANTS,
+    PROPERTY_NUMBER_FIELD,
     PROPERTY_SELECT_FIELD,
     PROPERTY_VALUE_TYPE_VARIANT,
     SELECT,
@@ -156,3 +157,27 @@ def test_visitor_configures_an_accessory_offered_after_adding_a_product(
 
     expect(cart.get_by_text("Colour: Gold (5.00 EUR)")).to_be_visible()
     assert [item.product.name for item in CartItem.objects.order_by("pk")] == ["Rose Bush", "Sign"]
+
+
+def test_visitor_adding_more_of_a_configurable_product_than_in_stock_is_told_so(
+    visitor_page: Page, sign: Product
+) -> None:
+    """With a number field the product page's script adds the product and then opens the added-to-cart page; the
+    message about the stock must still be there."""
+    width = Property.objects.create(
+        name="width", title="Width", type=PROPERTY_NUMBER_FIELD, configurable=True, unit_min=1, unit_max=3, unit_step=1
+    )
+    GroupsPropertiesRelation.objects.create(group=PropertyGroup.objects.get(name="Signs"), property=width, position=2)
+    Product.objects.filter(pk=sign.pk).update(manage_stock_amount=True, stock_amount=1)
+    visitor_page.goto("/product/sign/")
+    visitor_page.get_by_role("textbox", name="Width").fill("2")
+    visitor_page.get_by_role("textbox", name="Quantity").fill("2")
+
+    with visitor_page.expect_response("**/product-form-dispatcher/") as answer:
+        visitor_page.get_by_role("button", name="Add to cart").click()
+
+    # Sent by the script (fetch), not as a form, else this test would not cover it.
+    assert answer.value.request.resource_type == "fetch"
+    expect(visitor_page.get_by_role("heading", name="This product has been added to cart")).to_be_visible()
+    expect(visitor_page.get_by_text("Sorry, but 'Sign' is only one time available.")).to_be_visible()
+    assert [item.amount for item in CartItem.objects.all()] == [1]
