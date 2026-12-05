@@ -68,6 +68,30 @@ class TestProductPage:
 
         assert response.context["canonical_url"] == "http://testserver/product/shirt/"
 
+    def test_a_product_with_variants_shows_the_price_of_its_first_variant_by_position(self, client):
+        """Without a chosen default variant the database decided which unnamed variant the page showed, so the
+        price changed between runs (hig, 30.11.2026: 174,33 / 157,95 / 126,36)."""
+        fence = Product.objects.create(name="Fence", slug="fence", sub_type=PRODUCT_WITH_VARIANTS, active=True)
+        for slug, position, price in (
+            ("fence-30", 30, "174.33"),
+            ("fence-10", 10, "126.36"),
+            ("fence-20", 20, "157.95"),
+        ):
+            Product.objects.create(
+                slug=slug,
+                sub_type=VARIANT,
+                parent=fence,
+                variant_position=position,
+                active=True,
+                active_price=True,
+                price=price,
+            )
+
+        response = client.get(reverse("lfs_product", args=["fence"]))
+
+        # the variants list shows every price; the price of the shown product is the standard price
+        assert '<span class="standard-price-value">126.36 EUR*</span>' in response.content.decode()
+
     def test_remembers_the_recently_viewed_products_newest_first(self, client, shirt, settings):
         settings.LFS_RECENT_PRODUCTS_LIMIT = 2
         for n in range(4):
