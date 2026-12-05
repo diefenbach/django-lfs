@@ -23,6 +23,7 @@ from lfs.cart import utils as cart_utils
 from lfs.checkout.settings import CHECKOUT_TYPE_ANON, CHECKOUT_TYPE_AUTH, ONE_PAGE_CHECKOUT_FORM
 from lfs.core.models import Country
 from lfs.customer import utils as customer_utils
+from lfs.customer.models import Customer
 from lfs.customer.forms import CustomerAuthenticationForm
 from lfs.customer.settings import REGISTER_FORM
 
@@ -446,15 +447,22 @@ def _save_country(request, customer):
             customer.sync_selected_to_default_invoice_address()
 
 
-def _save_customer(request, customer):
-    """ """
-    shipping_method = request.POST.get("shipping-method")
-    customer.selected_shipping_method_id = shipping_method
+def _save_customer(request: HttpRequest, customer: Customer) -> None:
+    """Store the shipping and payment method posted by the checkout on the customer and save it.
 
-    payment_method = request.POST.get("payment_method")
-    customer.selected_payment_method_id = payment_method
+    Only a method that is valid for the customer now is taken; an unknown, inactive or invalid id is ignored, and a
+    method the customer keeps that is no longer valid becomes the default.
+    """
+    shipping_method_id = request.POST.get("shipping-method")
+    for shipping_method in lfs.shipping.utils.get_valid_shipping_methods(request):
+        if str(shipping_method.id) == shipping_method_id:
+            customer.selected_shipping_method = shipping_method
 
-    customer.save()
+    # After the shipping method: the valid payment methods may depend on it.
+    payment_method_id = request.POST.get("payment_method")
+    for payment_method in lfs.payment.utils.get_valid_payment_methods(request):
+        if str(payment_method.id) == payment_method_id:
+            customer.selected_payment_method = payment_method
 
     lfs.shipping.utils.update_to_valid_shipping_method(request, customer)
     lfs.payment.utils.update_to_valid_payment_method(request, customer)

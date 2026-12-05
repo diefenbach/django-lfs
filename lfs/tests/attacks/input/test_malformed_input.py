@@ -127,7 +127,6 @@ JUNK_REQUESTS = [
         "post",
         "/changed-checkout/",
         {"payment_method": "abc"},
-        marks=_xfail("changed_checkout saves a non-numeric payment_method id on the customer (ValueError)"),
         id="changed-checkout-payment-method-not-a-number",
     ),
     pytest.param(
