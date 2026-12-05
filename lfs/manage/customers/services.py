@@ -1,6 +1,7 @@
 from datetime import datetime, date
 from typing import Dict, Any, List, Optional
 from django.db.models import QuerySet, Q
+from django.http import HttpRequest
 from lfs.customer.models import Customer
 from lfs.manage.utils import day_range
 from lfs.cart.models import Cart
@@ -90,8 +91,8 @@ class CustomerFilterService:
 class CustomerDataService:
     """Service for handling customer data calculations and enrichment."""
 
-    def get_customers_with_data(self, customers: List[Customer], request) -> List[Dict[str, Any]]:
-        """Get list of customers with calculated data."""
+    def get_customers_with_data(self, customers: List[Customer], request: HttpRequest) -> List[Dict[str, Any]]:
+        """Get list of customers with their number of orders and the gross price of their cart (None without cart)."""
         result = []
 
         # Handle None or empty customers list
@@ -114,17 +115,11 @@ class CustomerDataService:
             else:
                 query = Q(pk__in=[])  # Empty query
 
-            try:
-                cart = Cart.objects.get(query)
-                cart_price = cart.get_price_gross(request, total=True)
-            except (Cart.DoesNotExist, Exception):
-                cart_price = None
+            # A customer may have several carts until the shop merges them (lfs.cart.utils.get_cart).
+            cart = Cart.objects.filter(query).first()
+            cart_price = cart.get_price_gross(request, total=True) if cart else None
 
-            try:
-                orders = Order.objects.filter(query)
-                orders_count = len(orders)
-            except Exception:
-                orders_count = 0
+            orders_count = len(Order.objects.filter(query))
 
             customer_data = {
                 "customer": customer,
@@ -135,8 +130,8 @@ class CustomerDataService:
 
         return result
 
-    def get_customer_with_data(self, customer: Customer, request) -> Dict[str, Any]:
-        """Get a single customer enriched with calculated data."""
+    def get_customer_with_data(self, customer: Customer, request: HttpRequest) -> Dict[str, Any]:
+        """Get a single customer with orders, cart (None without cart), cart price and addresses as HTML."""
         if not customer:
             return {
                 "customer": None,
@@ -156,48 +151,27 @@ class CustomerDataService:
         else:
             query = Q(pk__in=[])  # Empty query
 
-        try:
-            orders = Order.objects.filter(query)
-        except Exception:
-            orders = []
+        orders = Order.objects.filter(query)
 
-        try:
-            cart = Cart.objects.get(query)
-            # Shipping
-            try:
-                selected_shipping_method = get_selected_shipping_method(request)
-                shipping_costs = get_shipping_costs(request, selected_shipping_method)
-                shipping_price = shipping_costs.get("price_gross", 0)
-            except Exception:
-                shipping_price = 0
-
-            # Payment
-            try:
-                selected_payment_method = get_selected_payment_method(request)
-                payment_costs = get_payment_costs(request, selected_payment_method)
-                payment_price = payment_costs.get("price_gross", 0)
-            except Exception:
-                payment_price = 0
-
+        # A customer may have several carts until the shop merges them (lfs.cart.utils.get_cart).
+        cart = Cart.objects.filter(query).first()
+        if cart:
+            selected_shipping_method = get_selected_shipping_method(request)
+            shipping_price = get_shipping_costs(request, selected_shipping_method).get("price_gross", 0)
+            selected_payment_method = get_selected_payment_method(request)
+            payment_price = get_payment_costs(request, selected_payment_method).get("price_gross", 0)
             cart_price = cart.get_price_gross(request) + shipping_price + payment_price
-        except (Cart.DoesNotExist, Exception):
-            cart = None
+        else:
             cart_price = None
 
-        try:
-            if customer.selected_shipping_address:
-                shipping_address = customer.selected_shipping_address.as_html(request, "shipping")
-            else:
-                shipping_address = None
-        except Exception:
+        if customer.selected_shipping_address:
+            shipping_address = customer.selected_shipping_address.as_html(request, "shipping")
+        else:
             shipping_address = None
 
-        try:
-            if customer.selected_invoice_address:
-                invoice_address = customer.selected_invoice_address.as_html(request, "invoice")
-            else:
-                invoice_address = None
-        except Exception:
+        if customer.selected_invoice_address:
+            invoice_address = customer.selected_invoice_address.as_html(request, "invoice")
+        else:
             invoice_address = None
 
         return {

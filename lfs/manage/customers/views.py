@@ -22,7 +22,7 @@ class CustomerListView(PermissionRequiredMixin, TemplateView):
     permission_required = "core.manage_shop"
     template_name = "manage/customers/customer_list.html"
 
-    def get_context_data(self, **kwargs):
+    def get_context_data(self, **kwargs: Any) -> Dict[str, Any]:
         """Extends context with customers and filter form."""
         ctx = super().get_context_data(**kwargs)
 
@@ -30,41 +30,34 @@ class CustomerListView(PermissionRequiredMixin, TemplateView):
         filter_service = CustomerFilterService()
         data_service = CustomerDataService()
 
-        try:
-            # Get filters from session
-            customer_filters = self.request.session.get("customer-filters", {})
-            if not isinstance(customer_filters, dict):
-                customer_filters = {}
-
-            # Filter customers
-            queryset = Customer.objects.all()
-            filtered_customers = filter_service.filter_customers(queryset, customer_filters)
-
-            # Apply ordering
-            ordering = self.request.session.get("customer-ordering", "id")
-            ordering_order = self.request.session.get("customer-ordering-order", "")
-            ordering_str = filter_service.get_ordering(ordering, ordering_order)
-            filtered_customers = filtered_customers.distinct().order_by(ordering_str)
-
-            # Paginate customers
-            paginator = Paginator(filtered_customers, 30)
-            page_number = self.request.GET.get("page", 1)
-            try:
-                page_number = int(page_number)
-                if page_number < 1:
-                    page_number = 1
-            except (ValueError, TypeError):
-                page_number = 1
-            customers_page = paginator.get_page(page_number)
-
-            # Enrich customers with data
-            customers_with_data = data_service.get_customers_with_data(customers_page, self.request)
-
-        except Exception:
-            # Handle database errors gracefully
-            customers_page = None
-            customers_with_data = []
+        # Get filters from session
+        customer_filters = self.request.session.get("customer-filters", {})
+        if not isinstance(customer_filters, dict):
             customer_filters = {}
+
+        # Filter customers
+        queryset = Customer.objects.all()
+        filtered_customers = filter_service.filter_customers(queryset, customer_filters)
+
+        # Apply ordering
+        ordering = self.request.session.get("customer-ordering", "id")
+        ordering_order = self.request.session.get("customer-ordering-order", "")
+        ordering_str = filter_service.get_ordering(ordering, ordering_order)
+        filtered_customers = filtered_customers.distinct().order_by(ordering_str)
+
+        # Paginate customers
+        paginator = Paginator(filtered_customers, 30)
+        page_number = self.request.GET.get("page", 1)
+        try:
+            page_number = int(page_number)
+            if page_number < 1:
+                page_number = 1
+        except (ValueError, TypeError):
+            page_number = 1
+        customers_page = paginator.get_page(page_number)
+
+        # Enrich customers with data
+        customers_with_data = data_service.get_customers_with_data(customers_page, self.request)
 
         # Prepare filter form
         filter_form_initial = self._get_filter_form_initial(customer_filters, filter_service)

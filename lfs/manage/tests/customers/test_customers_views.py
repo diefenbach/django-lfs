@@ -90,6 +90,28 @@ class TestList:
         assert (row["customer"], row["orders_count"]) == (guest, 1)
         assert (len(page["orders"]), page["cart"].session) == (1, "guest-session")
 
+    def test_a_customer_without_cart_shows_no_cart(self, manager):
+        anna = customer("Anna")
+
+        row = manager.get(LIST).context["customers_with_data"][0]
+        page = manager.get(reverse("lfs_manage_customer", kwargs={"customer_id": anna.id})).context
+
+        assert (row["customer"], row["cart_price"]) == (anna, None)
+        assert (page["cart"], page["cart_price"]) == (None, None)
+
+    def test_a_customer_with_two_carts_shows_one_of_them(self, manager):
+        """The shop merges duplicate carts only when the customer comes back; until then both exist."""
+        anna = customer("Anna")
+        lamp = Product.objects.create(name="Lamp", slug="lamp", price=20, active=True)
+        for _ in range(2):
+            CartItem.objects.create(cart=Cart.objects.create(user=anna.user), product=lamp, amount=1)
+
+        row = manager.get(LIST).context["customers_with_data"][0]
+        page = manager.get(reverse("lfs_manage_customer", kwargs={"customer_id": anna.id})).context
+
+        assert row["cart_price"] == 20.0
+        assert (page["cart"].user, page["cart_price"]) == (anna.user, 20.0)
+
     def test_an_invalid_date_or_predefined_filter_is_refused(self, manager):
         response = manager.post(reverse("lfs_apply_customer_filters_list"), {"start": "someday"})
         assert "customer-filters" not in manager.session
