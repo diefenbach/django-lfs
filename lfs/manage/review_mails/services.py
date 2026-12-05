@@ -1,4 +1,5 @@
 import logging
+from typing import TypedDict
 
 # django imports
 from django.conf import settings
@@ -13,8 +14,24 @@ import lfs.core.utils
 import lfs.marketing.utils
 from lfs.catalog.models import Product
 from lfs.marketing.models import OrderRatingMail
+from lfs.order.models import Order
 
 logger = logging.getLogger(__name__)
+
+
+class RatingMailItem(TypedDict):
+    """A product the rating mail asks the customer to review."""
+
+    product_id: int
+    product_name: str
+
+
+class RatingMailContent(TypedDict):
+    """The rendered rating mail of an order and the products it lists."""
+
+    text: str
+    html: str
+    order_items: list[RatingMailItem]
 
 
 class RatingMailService:
@@ -38,10 +55,11 @@ class RatingMailService:
 
         return eligible_orders
 
-    def generate_email_content(self, order):
-        """Generate email content for a given order."""
-        # Get order items with product information
-        order_items = []
+    def generate_email_content(self, order: Order) -> RatingMailContent:
+        """Render the text and HTML rating mail of the order.
+
+        Both list the bought products, a variant as its parent; items whose product was deleted are left out."""
+        order_items: list[RatingMailItem] = []
         for order_item in order.items.all():
             product = order_item.product
             if not product:
@@ -62,6 +80,7 @@ class RatingMailService:
             request=self.request,
             context={
                 "order": order,
+                "order_items": order_items,
                 "content_type_id": self.ctype.id,
                 "site": self.site,
             },

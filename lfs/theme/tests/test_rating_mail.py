@@ -1,0 +1,47 @@
+"""Rating mails sent from the management, rendered with this theme's templates."""
+
+import datetime
+
+import pytest
+from django.contrib.contenttypes.models import ContentType
+from django.core import mail
+from django.core.management import call_command
+from django.urls import reverse
+from django.utils import timezone
+
+from lfs.addresses.models import Address
+from lfs.catalog.models import Product
+from lfs.order.models import Order, OrderItem
+from lfs.order.settings import CLOSED
+
+
+@pytest.fixture
+def manager(client, admin_user, db):
+    """A test client logged in as a shop manager of the demo shop."""
+    call_command("loaddata", "lfs_shop.xml", verbosity=0)
+    client.force_login(admin_user)
+    return client
+
+
+def test_rating_mail_skips_a_deleted_product(manager):
+    """An order item keeps its name when its product is deleted; the mail used to list it with a dead review link."""
+    lamp = Product.objects.create(name="Lamp", slug="lamp")
+    chair = Product.objects.create(name="Chair", slug="chair")
+    address = Address.objects.create()
+    order = Order.objects.create(
+        invoice_address=address, shipping_address=address, customer_email="customer@example.com", state=CLOSED
+    )
+    Order.objects.filter(pk=order.pk).update(state_modified=timezone.now() - datetime.timedelta(days=20))
+    OrderItem.objects.create(order=order, product=lamp, product_name="Lamp", product_amount=1)
+    OrderItem.objects.create(order=order, product=chair, product_name="Chair", product_amount=1)
+    chair_link = reverse("reviews_add", args=[ContentType.objects.get_for_model(Product).id, chair.id])
+    chair.delete()
+
+    manager.post(reverse("lfs_send_rating_mails"))
+
+    [message] = mail.outbox
+    lamp_link = reverse("reviews_add", args=[ContentType.objects.get_for_model(Product).id, lamp.id])
+    html = message.alternatives[0][0]
+    assert lamp_link in message.body and lamp_link in html
+    assert "Chair" not in message.body and chair_link not in message.body
+    assert "Chair" not in html and chair_link not in html
