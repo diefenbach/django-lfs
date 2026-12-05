@@ -7,11 +7,13 @@ from django.contrib.contenttypes.models import ContentType
 from django.contrib.sites.models import Site
 from django.core import mail
 from django.core.management import call_command
+from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils import timezone
 
 from lfs.addresses.models import Address
 from lfs.catalog.models import Product
+from lfs.core.utils import get_default_shop
 from lfs.order.models import Order, OrderItem
 from lfs.order.settings import CLOSED
 
@@ -65,3 +67,18 @@ def test_rating_mail_skips_a_deleted_product(manager):
     assert lamp_link in message.body and lamp_link in html
     assert "Chair" not in message.body and chair_link not in message.body
     assert "Chair" not in html and chair_link not in html
+
+
+def test_rating_mail_links_in_the_theme_accent_under_the_shop_name(manager):
+    """Catches the rating mail left out of the shared mail layout: it would go out unstyled, without the shop's name
+    on top and with links that ignore the theme's colours."""
+    lamp = Product.objects.create(name="Lamp", slug="lamp")
+    closed_order(lamp)
+
+    manager.post(reverse("lfs_send_rating_mails"))
+
+    [message] = mail.outbox
+    html = message.alternatives[0][0]
+    accent = render_to_string("lfs/mail/mail_colors.css").split("--primary:")[1].split(";")[0].strip()
+    assert f'style="color:{accent};font-weight:bold;">Lamp</a>' in html
+    assert get_default_shop().name in html
