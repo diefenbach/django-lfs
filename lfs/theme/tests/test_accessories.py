@@ -12,6 +12,7 @@ from PIL import Image as PILImage
 
 from lfs.cart.utils import get_cart
 from lfs.catalog.models import Image, Product, ProductAccessories
+from lfs.catalog.settings import PRODUCT_WITH_VARIANTS, VARIANT
 
 LONG_NAME = "Stainless steel screw with a countersunk head 5 x 60"
 
@@ -99,3 +100,32 @@ def test_checked_accessories_go_into_the_cart_with_their_quantity(client, deckin
 
     amounts = {item.product.slug: item.amount for item in get_cart(response.wsgi_request).get_items()}
     assert amounts == {"decking": 1, "screw": 1, "clip": 4}
+
+
+def test_only_deliverable_accessories_are_offered(client, decking):
+    """A sold-out or undeliverable accessory got a checkbox, but add_to_cart silently skipped it."""
+    sold_out = Product.objects.create(
+        name="Sold out", slug="sold-out", active=True, price=1, manage_stock_amount=True, stock_amount=0
+    )
+    undeliverable = Product.objects.create(name="Undeliverable", slug="undeliverable", active=True, deliverable=False)
+    for position, accessory in enumerate((sold_out, undeliverable), start=3):
+        ProductAccessories.objects.create(product=decking, accessory=accessory, position=position)
+
+    assert [row["text"].split()[0] for row in rows(client)] == [LONG_NAME.split()[0], "Clip"]
+
+
+def test_an_accessory_with_variants_is_offered_only_if_its_default_variant_is_deliverable(client, decking):
+    """It goes into the cart as its default variant, so that variant decides, as in add_accessory_to_cart."""
+    for name, deliverable in (("Lamp", True), ("Stool", False)):
+        parent = Product.objects.create(name=name, slug=name.lower(), active=True, sub_type=PRODUCT_WITH_VARIANTS)
+        Product.objects.create(
+            name=f"{name} red",
+            slug=f"{name.lower()}-red",
+            active=True,
+            parent=parent,
+            sub_type=VARIANT,
+            deliverable=deliverable,
+        )
+        ProductAccessories.objects.create(product=decking, accessory=parent, position=3)
+
+    assert [row["text"].split()[0] for row in rows(client)] == [LONG_NAME.split()[0], "Clip", "Lamp"]
