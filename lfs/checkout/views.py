@@ -5,7 +5,7 @@ from django.urls import reverse
 from django import forms
 from django.http import HttpRequest, HttpResponse
 from django.http import HttpResponseRedirect
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 from django.template.loader import render_to_string
 from django.utils.translation import gettext_lazy as _
 
@@ -18,11 +18,15 @@ import lfs.shipping.utils
 import lfs.voucher.utils
 from lfs.addresses.settings import CHECKOUT_NOT_REQUIRED_ADDRESS
 from lfs.addresses.utils import AddressManagement
+from lfs.caching.utils import lfs_get_object_or_404
 from lfs.order.models import Order
+from lfs.payment.models import PaymentMethod
+from lfs.shipping.models import ShippingMethod
 from lfs.cart import utils as cart_utils
 from lfs.checkout.settings import CHECKOUT_TYPE_ANON, CHECKOUT_TYPE_AUTH, ONE_PAGE_CHECKOUT_FORM
 from lfs.core.models import Country
 from lfs.customer import utils as customer_utils
+from lfs.customer.models import Customer
 from lfs.customer.forms import CustomerAuthenticationForm
 from lfs.customer.settings import REGISTER_FORM
 
@@ -335,8 +339,12 @@ def check_voucher(request):
     return HttpResponse(result, content_type="application/json")
 
 
-def changed_checkout(request):
-    """ """
+def changed_checkout(request: HttpRequest) -> HttpResponse:
+    """Saves the shipping method, payment method and country the customer chose in the one page checkout and
+    answers with the refreshed shipping, payment and cart parts as JSON.
+
+    Raises Http404 if a given shipping method, payment method or country does not exist (or is no id at all).
+    """
     OnePageCheckoutForm = lfs.core.utils.import_symbol(ONE_PAGE_CHECKOUT_FORM)
     form = OnePageCheckoutForm()
     customer = customer_utils.get_or_create_customer(request)
@@ -354,16 +362,18 @@ def changed_checkout(request):
     return HttpResponse(result, content_type="application/json")
 
 
-def changed_invoice_country(request):
+def changed_invoice_country(request: HttpRequest) -> HttpResponse:
     """
     Refreshes the invoice address form, after the invoice country has been
     changed.
+
+    Raises Http404 if ``invoice-country`` names no country.
     """
     customer = lfs.customer.utils.get_or_create_customer(request)
     address = customer.selected_invoice_address
     country_iso = request.POST.get("invoice-country")
     if address and country_iso:
-        address.country = Country.objects.get(code=country_iso.lower())
+        address.country = get_object_or_404(Country, code=country_iso.lower())
         address.save()
         customer.sync_selected_to_default_invoice_address()
 
@@ -377,16 +387,18 @@ def changed_invoice_country(request):
     return HttpResponse(result, content_type="application/json")
 
 
-def changed_shipping_country(request):
+def changed_shipping_country(request: HttpRequest) -> HttpResponse:
     """
     Refreshes the shipping address form, after the shipping country has been
     changed.
+
+    Raises Http404 if ``shipping-country`` names no country; without one, the address is left unchanged.
     """
     customer = lfs.customer.utils.get_or_create_customer(request)
     address = customer.selected_shipping_address
     country_iso = request.POST.get("shipping-country")
-    if address:
-        address.country = Country.objects.get(code=country_iso.lower())
+    if address and country_iso:
+        address.country = get_object_or_404(Country, code=country_iso.lower())
         address.save()
         customer.sync_selected_to_default_shipping_address()
 
@@ -411,8 +423,9 @@ def voucher_inline(request):
     )
 
 
-def _save_country(request, customer):
-    """ """
+def _save_country(request: HttpRequest, customer: Customer) -> None:
+    """Sets the posted country on the address that is marked as the same as the other one. Raises Http404 for an
+    unknown country."""
     # Update country for address that is marked as 'same as invoice' or 'same as shipping'
     if CHECKOUT_NOT_REQUIRED_ADDRESS == "shipping":
         # Without a different shipping address (no_shipping), the order is shipped to the invoice address.
@@ -422,7 +435,7 @@ def _save_country(request, customer):
             country_iso = request.POST.get("invoice-country", None)
 
         if country_iso is not None:
-            country = Country.objects.get(code=country_iso.lower())
+            country = get_object_or_404(Country, code=country_iso.lower())
             if customer.selected_shipping_address:
                 customer.selected_shipping_address.country = country
                 customer.selected_shipping_address.save()
@@ -439,20 +452,25 @@ def _save_country(request, customer):
         if request.POST.get("no_invoice") == "on":
             country_iso = request.POST.get("shipping-country", None)
             if country_iso is not None:
-                country = Country.objects.get(code=country_iso.lower())
+                country = get_object_or_404(Country, code=country_iso.lower())
                 if customer.selected_invoice_address:
                     customer.selected_invoice_address.country = country
                     customer.selected_invoice_address.save()
             customer.sync_selected_to_default_invoice_address()
 
 
-def _save_customer(request, customer):
-    """ """
-    shipping_method = request.POST.get("shipping-method")
-    customer.selected_shipping_method_id = shipping_method
+def _save_customer(request: HttpRequest, customer: Customer) -> None:
+    """Saves the shipping and payment method the customer chose and corrects them to valid ones. Raises Http404 if
+    a given method does not exist (or is no id at all)."""
+    shipping_method_id = request.POST.get("shipping-method")
+    customer.selected_shipping_method = (
+        lfs_get_object_or_404(ShippingMethod, pk=shipping_method_id) if shipping_method_id else None
+    )
 
-    payment_method = request.POST.get("payment_method")
-    customer.selected_payment_method_id = payment_method
+    payment_method_id = request.POST.get("payment_method")
+    customer.selected_payment_method = (
+        lfs_get_object_or_404(PaymentMethod, pk=payment_method_id) if payment_method_id else None
+    )
 
     customer.save()
 
