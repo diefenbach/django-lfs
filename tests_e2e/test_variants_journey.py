@@ -9,6 +9,7 @@ from lfs.cart.models import CartItem
 from lfs.catalog.models import (
     GroupsPropertiesRelation,
     Product,
+    ProductAccessories,
     ProductPropertyValue,
     ProductsPropertiesRelation,
     Property,
@@ -135,3 +136,23 @@ def test_visitor_configures_a_product_and_pays_for_the_chosen_option(visitor_pag
     expect(cart.get_by_text("Total: 15.00 EUR")).to_be_visible()
     item = CartItem.objects.get()
     assert [str(PropertyOption.objects.get(pk=v.value)) for v in item.properties.all()] == ["Gold"]
+
+
+def test_visitor_configures_an_accessory_offered_after_adding_a_product(
+    visitor_page: Page, rose_bush: Product, sign: Product
+) -> None:
+    """The Add button of a configurable accessory ended in a 500; now it leads to its page to choose the options."""
+    ProductAccessories.objects.create(product=rose_bush, accessory=sign, quantity=1)
+    visitor_page.goto("/product/rose-bush/")
+    visitor_page.get_by_role("button", name="Add to cart").click()
+    expect(visitor_page.get_by_role("heading", name="This product has been added to cart")).to_be_visible()
+
+    visitor_page.get_by_role("link", name="Configure").click()
+
+    visitor_page.wait_for_url("**/product/sign/")
+    assert [item.product.name for item in CartItem.objects.all()] == ["Rose Bush"]
+    visitor_page.get_by_role("main").get_by_role("combobox").select_option(label="Gold / 5.00 EUR")
+    cart = add_to_cart_and_open_it(visitor_page)
+
+    expect(cart.get_by_text("Colour: Gold (5.00 EUR)")).to_be_visible()
+    assert [item.product.name for item in CartItem.objects.order_by("pk")] == ["Rose Bush", "Sign"]
