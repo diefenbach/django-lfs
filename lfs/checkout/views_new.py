@@ -1,6 +1,6 @@
 from copy import deepcopy
 
-from django.http import HttpResponseRedirect, JsonResponse
+from django.http import HttpRequest, HttpResponseRedirect, JsonResponse
 from django.shortcuts import render
 from django.urls import reverse
 
@@ -10,6 +10,7 @@ import lfs.payment.utils
 import lfs.shipping.utils
 from lfs.addresses.utils import AddressManagement
 from lfs.checkout.settings import CHECKOUT_TYPE_AUTH, ONE_PAGE_CHECKOUT_FORM
+from lfs.customer.models import Customer
 from lfs.checkout.views import (
     cart_inline,
     has_nothing_to_check_out,
@@ -151,9 +152,24 @@ def payment_and_delivery(request, template_name="lfs/checkout/new_payment_and_sh
         )
 
 
+def missing_checkout_step(request: HttpRequest, customer: Customer) -> str | None:
+    """Returns the URL of the first checkout step the customer has not completed (the login a shop requiring an
+    account asks for, or the invoice and shipping address), or None when the order can be placed."""
+    shop = lfs.core.utils.get_default_shop(request)
+    if request.user.is_anonymous and shop.checkout_type == CHECKOUT_TYPE_AUTH:
+        return reverse("lfs_checkout_login")
+    invoice = AddressManagement(customer, customer.selected_invoice_address, "invoice")
+    shipping = AddressManagement(customer, customer.selected_shipping_address, "shipping")
+    if not (invoice.is_complete() and shipping.is_complete()):
+        return reverse("lfs_checkout_addresses")
+    return None
+
+
 def check_and_pay(request, template_name="lfs/checkout/new_check_and_pay.html"):
     """The last checkout step, where the customer reviews the order and places it; without items in the cart it sends
     the customer to the cart and places no order.
+
+    A customer who skipped a step (the login or the addresses) is sent to it.
 
     A form sent again after the order finds no cart and goes on to process_payment, which sends the customer to the
     thank-you page of the first order.
@@ -163,6 +179,11 @@ def check_and_pay(request, template_name="lfs/checkout/new_check_and_pay.html"):
         return HttpResponseRedirect(reverse("lfs_cart"))
 
     customer = lfs.customer.utils.get_or_create_customer(request)
+    if not sent_again_after_order:
+        missing_step = missing_checkout_step(request, customer)
+        if missing_step:
+            return HttpResponseRedirect(missing_step)
+
     invoice_address = customer.selected_invoice_address
     shipping_address = customer.selected_shipping_address
     CheckoutFormClass = lfs.core.utils.import_symbol(ONE_PAGE_CHECKOUT_FORM)

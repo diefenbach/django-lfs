@@ -143,7 +143,9 @@ class TestMethodsNotValidForTheCountry:
     def test_an_attacker_in_the_usa_choosing_domestic_shipping_in_the_cart_does_not_get_it(
         self, customer_client, customer, domestic
     ):
-        Address.objects.filter(pk=customer.selected_shipping_address.pk).update(country=Country.objects.get(code="us"))
+        Address.objects.filter(pk=customer.selected_shipping_address.pk).update(
+            country=Country.objects.get(code="us"), state="NY"
+        )
         item = Cart.objects.get(user=customer.user).get_items()[0]
 
         customer_client.post(
@@ -157,7 +159,9 @@ class TestMethodsNotValidForTheCountry:
     def test_an_attacker_in_the_usa_choosing_domestic_shipping_in_the_checkout_does_not_get_it(
         self, customer_client, customer, domestic
     ):
-        Address.objects.filter(pk=customer.selected_shipping_address.pk).update(country=Country.objects.get(code="us"))
+        Address.objects.filter(pk=customer.selected_shipping_address.pk).update(
+            country=Country.objects.get(code="us"), state="NY"
+        )
 
         customer_client.post(reverse("lfs_changed_checkout"), {"shipping-method": domestic.pk})
         place_order(customer_client)
@@ -240,10 +244,6 @@ class TestPlacingAnOrderWithoutTheSteps:
         assert not Order.objects.exists()
         assert Cart.objects.filter(user=customer.user).exists()
 
-    @pytest.mark.xfail(
-        strict=True,
-        reason=f"check and pay crashes (500, IntegrityError on customer_email) when a visitor skips the addresses, {TODO}",
-    )
     def test_a_visitor_skipping_the_addresses_is_sent_back_without_an_order(self, client, product, standard_shipping):
         client.post(reverse("lfs_add_to_cart"), {"action": "add-to-cart", "product_id": product.pk})
         client.raise_request_exception = False
@@ -254,10 +254,6 @@ class TestPlacingAnOrderWithoutTheSteps:
         assert not Order.objects.exists()
         assert CartItem.objects.filter(product=product).exists()
 
-    @pytest.mark.xfail(
-        strict=True,
-        reason=f"check and pay places the order of a registered customer who skipped the addresses, without any, {TODO}",
-    )
     def test_a_customer_skipping_the_addresses_places_no_order_without_an_address(
         self, client, product, standard_shipping
     ):
@@ -269,10 +265,6 @@ class TestPlacingAnOrderWithoutTheSteps:
 
         assert not Order.objects.exists()
 
-    @pytest.mark.xfail(
-        strict=True,
-        reason=f"check and pay does not send a visitor to the login in a shop that requires an account (500), {TODO}",
-    )
     def test_a_visitor_skipping_the_login_the_shop_requires_is_sent_to_the_login_without_an_order(
         self, client, shop, product, standard_shipping
     ):

@@ -1,4 +1,5 @@
 # django imports
+from django.forms.models import model_to_dict
 from django.template.loader import select_template
 
 # lfs imports
@@ -122,6 +123,19 @@ class AddressManagement(object):
         address_form_model = self.get_form_model()
         address_form = address_form_model(data=self.data, instance=self.address, prefix=self.type)
 
+        return postal_form.is_valid() and address_form.is_valid()
+
+    def is_complete(self) -> bool:
+        """
+        Returns True if the stored address passes the same forms as is_valid, i.e. the customer has entered it in
+        the checkout's addresses step; False for a missing address or one with a required field left empty.
+        """
+        if self.address is None:
+            return False
+        data = {**model_to_dict(self.address), **self.get_address_as_dict()}
+        postal_form = form_factory(data["country"])(data=data)
+        postal_form.fields["country"].choices = [(c.code.upper(), c.name) for c in self.get_countries(None)]
+        address_form = self.get_form_model()(data=data, instance=self.address)
         return postal_form.is_valid() and address_form.is_valid()
 
     def save(self):

@@ -61,7 +61,9 @@ def customer(shop: Shop, product: Product) -> Customer:
         user=user,
         selected_shipping_method=shipping,
         selected_payment_method=PaymentMethod.objects.get(pk=BY_INVOICE),
-        selected_invoice_address=Address.objects.create(country=germany, email="joe@example.com", **values),
+        selected_invoice_address=Address.objects.create(
+            country=germany, email="joe@example.com", phone="030 1234", **values
+        ),
         selected_shipping_address=Address.objects.create(country=germany, **values),
     )
     CartItem.objects.create(cart=Cart.objects.create(user=user), product=product, amount=1)
