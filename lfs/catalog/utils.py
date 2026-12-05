@@ -2,7 +2,6 @@ import logging
 from decimal import Decimal
 from typing import TypedDict
 
-from django.db import connection
 from django.core.exceptions import FieldError
 from django.db.models import Q, Count, Min, Max
 from django.utils import formats
@@ -245,24 +244,19 @@ def get_product_filters(category, product_filter, price_filter, manufacturer_fil
 
     properties_mapping = get_property_mapping()
     options_mapping = get_option_mapping()
-    property_ids = _get_property_ids()
     product_ids = _get_product_ids(category)
+    filter_values = lfs.catalog.models.ProductPropertyValue.objects.filter(
+        type=PROPERTY_VALUE_TYPE_FILTER, product_id__in=product_ids
+    ).order_by()
     set_filters = dict(product_filter)
 
     # Number Fields
     number_fields_dict = {}
-    if property_ids and product_ids:
-        cursor = connection.cursor()
-        cursor.execute(
-            """SELECT property_group_id, property_id, min(value_as_float), max(value_as_float)
-                            FROM catalog_productpropertyvalue
-                           WHERE type=%s
-                             AND product_id IN (%s)
-                             AND property_id IN (%s)
-                        GROUP BY property_group_id, property_id"""
-            % (PROPERTY_VALUE_TYPE_FILTER, product_ids, property_ids)
+    if product_ids:
+        rows = filter_values.values_list("property_group_id", "property_id").annotate(
+            Min("value_as_float"), Max("value_as_float")
         )
-        for row in cursor.fetchall():
+        for row in rows:
             property_group_id = row[0]
             property_id = row[1]
 
@@ -318,19 +312,9 @@ def get_product_filters(category, product_filter, price_filter, manufacturer_fil
 
     # Select Fields & Text Fields
     select_fields_dict = {}
-    if property_ids and product_ids:
-        cursor = connection.cursor()
-        cursor.execute(
-            """SELECT property_group_id, property_id, value
-                          FROM catalog_productpropertyvalue
-                          WHERE type=%s
-                          AND product_id IN (%s)
-                          AND property_id IN (%s)
-                          GROUP BY property_group_id, property_id, value"""
-            % (PROPERTY_VALUE_TYPE_FILTER, product_ids, property_ids)
-        )
-
-        for row in cursor.fetchall():
+    if product_ids:
+        rows = filter_values.values_list("property_group_id", "property_id", "value").distinct()
+        for row in rows:
             property_group_id = row[0]
             property_id = row[1]
             value = row[2]
@@ -453,22 +437,16 @@ def get_product_filters(category, product_filter, price_filter, manufacturer_fil
     }
 
 
-def _get_property_ids():
-    property_ids = lfs.catalog.models.ProductPropertyValue.objects.distinct().values_list("property_id", flat=True)
-    return ", ".join(map(str, property_ids))
-
-
-def _get_product_ids(category):
+def _get_product_ids(category: "lfs.catalog.models.Category") -> list[int]:
+    """Return the ids of the category's products and of their active variants."""
     products = category.get_all_products() if category.show_all_products else category.get_products()
     if not products:
-        return ""
+        return []
 
     all_products = lfs.catalog.models.Product.objects.filter(
         Q(pk__in=products) | (Q(parent__in=products) & Q(active=True))
     )
-    product_ids = all_products.values_list("id", flat=True)
-
-    return ", ".join(map(str, product_ids))
+    return list(all_products.values_list("id", flat=True))
 
 
 # TODO: Implement this as a method of Category
@@ -615,132 +593,6 @@ def get_property_mapping():
         properties[property.id] = property
 
     return properties
-
-
-def _calculate_steps(product_ids, property, min, max):
-    """Calculates filter steps.
-
-    **Parameters**
-
-    product_ids
-        The product_ids for which the steps are calculated. List of ids.
-
-    property
-        The property for which the steps are calculated. Instance of Property.
-
-    min / max
-        The min and max value of all steps. Must be a Float.
-
-    """
-    try:
-        min = float(min)
-        max = float(max)
-    except TypeError:
-        return []
-
-    result = []
-
-    filter_steps = lfs.catalog.models.FilterStep.objects.filter(property=property.id)
-    if property.is_steps_step_type:
-        for i, step in enumerate(filter_steps[: len(filter_steps) - 1]):
-            min = step.start
-            if i != 0:
-                min += 1.0
-            max = filter_steps[i + 1].start
-
-            result.append({"min": min, "max": max, "quantity": _calculate_quantity(product_ids, property.id, min, max)})
-    else:
-        if property.is_automatic_step_type:
-            if max == min:
-                step = max
-            else:
-                diff = max - min
-                step = diff / 3  # TODO: Should this be variable?
-
-            if step >= 0 and step < 2:
-                step = 1
-            elif step >= 2 and step < 6:
-                step = 5
-            elif step >= 6 and step < 11:
-                step = 10
-            elif step >= 11 and step < 51:
-                step = 50
-            elif step >= 51 and step < 101:
-                step = 100
-            elif step >= 101 and step < 501:
-                step = 500
-            elif step >= 501 and step < 1001:
-                step = 1000
-            elif step >= 1000 and step < 5001:
-                step = 500
-            elif step >= 5001 and step < 10001:
-                step = 1000
-        else:
-            step = property.step
-
-        for n, i in enumerate(range(0, int(max), step)):
-            if i > max:
-                break
-            min = i + 1
-            max = i + step
-
-            result.append(
-                {
-                    "min": min,
-                    "max": max,
-                    "quantity": _calculate_quantity(product_ids, property.id, min, max),
-                }
-            )
-
-    if property.display_no_results:
-        return result
-    else:
-        # Remove entries with zero products
-        new_result = []
-        for n, f in enumerate(result):
-            if f["quantity"] == 0:
-                try:
-                    result[n + 1]["min"] = f["min"]
-                except IndexError:
-                    pass
-                continue
-            new_result.append(f)
-
-        return new_result
-
-
-def _calculate_quantity(product_ids, property_id, min, max):
-    """Calculate the amount of products for given parameters."""
-    # Count entries for current filter
-    cursor = connection.cursor()
-    cursor.execute(
-        """SELECT property_id, value, parent_id
-                      FROM catalog_productpropertyvalue
-                      WHERE product_id IN (%s)
-                      AND property_id = %s
-                      AND value_as_float BETWEEN %s AND %s"""
-        % (product_ids, property_id, min, max)
-    )
-
-    already_count = {}
-    amount = 0
-    for row in cursor.fetchall():
-        # We count a property/value pair just one time per *product*. For
-        # "products with variants" this could be stored several times within the
-        # catalog_productpropertyvalue. Imagine a variant with two properties
-        # color and size:
-        #   v1 = color:red / size: s
-        #   v2 = color:red / size: l
-        # But we want to count color:red just one time. As the product with
-        # variants is displayed at not the variants.
-
-        if "%s%s%s" % (row[2], row[0], row[1]) in already_count:
-            continue
-        already_count["%s%s%s" % (row[2], row[0], row[1])] = 1
-
-        amount += 1
-
-    return amount
 
 
 class MappingCache(object):
