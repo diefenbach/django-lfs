@@ -165,7 +165,9 @@ Contributing and support
 ========================
 
 Bug reports and pull requests are welcome in the
-`issue tracker <https://github.com/diefenbach/django-lfs/issues>`_.
+`issue tracker <https://github.com/diefenbach/django-lfs/issues>`_. Please report
+security vulnerabilities privately instead, as described in the
+`security policy <https://github.com/diefenbach/django-lfs/blob/main/SECURITY.md>`_.
 
 LFS is developed by `IQ++ <https://www.iqpp.de>`_. If you plan a shop or need
 an extension, get in touch there.
