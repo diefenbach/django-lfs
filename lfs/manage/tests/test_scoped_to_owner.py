@@ -207,3 +207,39 @@ class TestVariantsTab:
 
         assert PropertyOption.objects.filter(pk=medium.pk).exists()
         assert messages_in(response) == ["Invalid option."]
+
+    def test_does_not_add_an_option_to_a_global_property(self, manager, products):
+        lamp, _ = products
+        colour = Property.objects.create(name="Colour", title="Colour", type=PROPERTY_SELECT_FIELD)
+
+        response = manager.post(
+            tab("lfs_manage_product_variants", lamp),
+            {"action": "add_local_property_option", "property_id": colour.id, "option_names": "Red"},
+        )
+
+        assert not colour.options.exists()
+        assert messages_in(response) == ["Invalid property."]
+
+    def test_does_not_add_an_option_to_another_products_local_property(self, manager, products):
+        lamp, chair = products
+        size = local_property_of(chair)
+
+        response = manager.post(
+            tab("lfs_manage_product_variants", lamp),
+            {"action": "add_local_property_option", "property_id": size.id, "option_names": "XL"},
+        )
+
+        assert [o.name for o in size.options.all()] == ["M"]
+        assert messages_in(response) == ["Invalid property."]
+
+    def test_still_adds_options_to_the_products_own_local_property(self, manager, products):
+        lamp, _ = products
+        size = local_property_of(lamp)
+
+        response = manager.post(
+            tab("lfs_manage_product_variants", lamp),
+            {"action": "add_local_property_option", "property_id": size.id, "option_names": "L, XL"},
+        )
+
+        assert [o.name for o in size.options.order_by("position")] == ["M", "L", "XL"]
+        assert messages_in(response) == ["Option has been added."]

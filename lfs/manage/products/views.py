@@ -849,13 +849,18 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
             if not prop_id or not names:
                 messages.error(self.request, _("Invalid data. Correct it and try again."))
                 return self.get(request, *args, **kwargs)
+            try:
+                prop = product.properties.get(pk=int(prop_id), local=True)
+            except (ValueError, Property.DoesNotExist):
+                messages.error(self.request, _("Invalid property."))
+                return self.get(request, *args, **kwargs)
             position = 999
             for name in [x.strip() for x in names.split(",") if x.strip()]:
-                po = PropertyOption(name=name, property_id=prop_id, position=position)
+                po = PropertyOption(name=name, property=prop, position=position)
                 po.save()
                 position += 1
             # normalize positions
-            for i, opt in enumerate(PropertyOption.objects.filter(property=prop_id).order_by("position", "pk")):
+            for i, opt in enumerate(PropertyOption.objects.filter(property=prop).order_by("position", "pk")):
                 opt.position = i
                 opt.save()
             product_changed.send(product)
