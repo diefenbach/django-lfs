@@ -12,7 +12,6 @@ from lfs.addresses.utils import AddressManagement
 from lfs.checkout.settings import CHECKOUT_TYPE_AUTH, ONE_PAGE_CHECKOUT_FORM
 from lfs.checkout.views import (
     cart_inline,
-    empty_page_checkout,
     has_nothing_to_check_out,
     payment_inline,
     shipping_inline,
@@ -38,10 +37,10 @@ def copy_address(address):
 def addresses(request, template_name="lfs/checkout/new_addresses.html"):
     """
     This is the first page of the checkout process, where the customer has to enter his invoice and shipping address.
-    Without items in the cart it shows the empty checkout page and stores no address.
+    Without items in the cart it sends the customer to the cart and stores no address.
     """
     if has_nothing_to_check_out(request):
-        return empty_page_checkout(request)
+        return HttpResponseRedirect(reverse("lfs_cart"))
 
     customer = lfs.customer.utils.get_or_create_customer(request)
     invoice_address = customer.selected_invoice_address
@@ -127,9 +126,9 @@ def store_shipping_payment_tracking(request) -> None:
 
 def payment_and_delivery(request, template_name="lfs/checkout/new_payment_and_shipping.html"):
     """The second checkout step, where the customer chooses the shipping and payment method; without items in the
-    cart it shows the empty checkout page."""
+    cart it sends the customer to the cart."""
     if has_nothing_to_check_out(request):
-        return empty_page_checkout(request)
+        return HttpResponseRedirect(reverse("lfs_cart"))
 
     if request.method == "POST":
         store_shipping_payment_tracking(request)
@@ -146,15 +145,15 @@ def payment_and_delivery(request, template_name="lfs/checkout/new_payment_and_sh
 
 
 def check_and_pay(request, template_name="lfs/checkout/new_check_and_pay.html"):
-    """The last checkout step, where the customer reviews the order and places it; without items in the cart it shows
-    the empty checkout page and places no order.
+    """The last checkout step, where the customer reviews the order and places it; without items in the cart it sends
+    the customer to the cart and places no order.
 
     A form sent again after the order finds no cart and goes on to process_payment, which sends the customer to the
     thank-you page of the first order.
     """
     sent_again_after_order = request.method == "POST" and lfs.cart.utils.get_cart(request) is None
     if has_nothing_to_check_out(request) and not sent_again_after_order:
-        return empty_page_checkout(request)
+        return HttpResponseRedirect(reverse("lfs_cart"))
 
     customer = lfs.customer.utils.get_or_create_customer(request)
     invoice_address = customer.selected_invoice_address
