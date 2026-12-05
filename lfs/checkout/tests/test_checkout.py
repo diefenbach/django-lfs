@@ -3,6 +3,7 @@ the three steps (addresses, payment and shipping, check and pay), vouchers, the 
 page, and the ajax requests that update the customer while they fill in the forms."""
 
 import json
+import re
 
 import pytest
 from django.contrib.auth.models import User
@@ -13,6 +14,7 @@ from lfs.addresses.models import Address
 from lfs.cart.models import Cart
 from lfs.checkout.settings import CHECKOUT_TYPE_ANON, CHECKOUT_TYPE_AUTH
 from lfs.core.models import Country
+from lfs.criteria.models import CountryCriterion, Criterion
 from lfs.customer.forms import sign_form_start
 from lfs.customer.models import Customer
 from lfs.order.models import Order
@@ -254,6 +256,28 @@ class TestPaymentAndShipping:
 
         assert "Standard" in response.context["shipping_inline"]
         assert "By invoice" in response.context["payment_inline"]
+
+    def test_preselects_methods_valid_for_a_country_changed_in_the_addresses(self, customer_client, customer, tax):
+        """The cart no longer offers country, shipping and payment, so the addresses are where the country changes."""
+        germany = Country.objects.get(code="de")
+        CountryCriterion.objects.create(
+            content=customer.selected_shipping_method, operator=Criterion.IS_SELECTED
+        ).value.add(germany)
+        CountryCriterion.objects.create(
+            content=customer.selected_payment_method, operator=Criterion.IS_SELECTED
+        ).value.add(germany)
+        international = ShippingMethod.objects.create(name="International", active=True, price=15, tax=tax, priority=2)
+        customer_client.post(
+            reverse("lfs_checkout_addresses"), address_data("invoice", country="AT", code="1010", city="Wien")
+        )
+
+        response = customer_client.get(self.url)
+
+        customer.refresh_from_db()
+        assert customer.selected_shipping_address.country.code == "at"
+        assert customer.selected_shipping_method == international
+        assert customer.selected_payment_method != PaymentMethod.objects.get(pk=BY_INVOICE)
+        assert re.search(rf'checked="checked"\s+value="{international.pk}"', response.context["shipping_inline"])
 
     def test_goes_on_to_check_and_pay(self, customer_client):
         assert customer_client.post(self.url)["Location"] == reverse("lfs_checkout_check_and_pay")

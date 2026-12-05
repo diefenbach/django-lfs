@@ -118,11 +118,18 @@ def store_shipping_payment_tracking(request) -> None:
 
 
 def payment_and_delivery(request, template_name="lfs/checkout/new_payment_and_shipping.html"):
-    """ """
+    """The checkout step where the customer chooses shipping and payment method.
+
+    On GET the customer's methods are first replaced by valid ones if the cart or the addresses changed since they
+    were chosen (e.g. another country), so a valid method is preselected; this saves the customer.
+    """
     if request.method == "POST":
         store_shipping_payment_tracking(request)
         return HttpResponseRedirect(reverse("lfs_checkout_check_and_pay"))
     else:
+        customer = lfs.customer.utils.get_or_create_customer(request)
+        lfs.shipping.utils.update_to_valid_shipping_method(request, customer, save=True)
+        lfs.payment.utils.update_to_valid_payment_method(request, customer, save=True)
         return render(
             request,
             template_name,
