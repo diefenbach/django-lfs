@@ -9,6 +9,7 @@ from django.dispatch import receiver
 from lfs.caching.utils import has_slug, clear_cache, delete_cache, delete_object_cache, invalidate_cache_group_id
 from lfs.cart.models import Cart
 from lfs.catalog.models import Category
+from lfs.catalog.models import Image
 from lfs.catalog.models import Product
 from lfs.catalog.models import StaticBlock
 from lfs.core.signals import cart_changed
@@ -142,6 +143,19 @@ def page_saved_listener(sender, instance, **kwargs):
 @receiver(product_changed)
 def product_changed_listener(sender, **kwargs):
     update_product_cache(sender)
+
+
+@receiver(post_save, sender=Image)
+@receiver(post_delete, sender=Image)
+def product_image_changed_listener(sender: type[Image], instance: Image, raw: bool = False, **kwargs: object) -> None:
+    """Deletes the cached images of the product an added, changed or deleted image belongs to, and of its variants,
+    which show the parent's images unless they have their own; images of other objects are left alone."""
+    if raw or instance.content_type_id != ContentType.objects.get_for_model(Product).id:
+        return
+    # The product may be gone already: an image can point to a product that no longer exists.
+    product = Product.objects.filter(pk=instance.content_id).first()
+    if product is not None:
+        update_product_cache(product)
 
 
 @receiver(post_save, sender=Product)

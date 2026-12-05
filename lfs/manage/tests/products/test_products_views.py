@@ -415,6 +415,15 @@ class TestImagesTab:
         assert not Image.objects.filter(id=image.id).exists()
         assert messages_of(response) == ["Images have been deleted."]
 
+    def test_a_deleted_image_is_gone_from_the_product_images(self, manager, product, settings):
+        settings.CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
+        image = Image.objects.create(content=product, title="test.jpg", position=10)
+        assert list(Product.objects.get(pk=product.pk).get_images()) == [image]
+
+        manager.post(url("images", product), {"action": "delete", f"delete-{image.id}": "1"})
+
+        assert list(Product.objects.get(pk=product.pk).get_images()) == []
+
     def test_updating_images_stores_the_title_and_renumbers_the_positions(self, manager, product):
         image = Image.objects.create(content=product, title="old.jpg", position=10)
 

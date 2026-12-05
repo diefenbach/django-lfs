@@ -115,3 +115,15 @@ def test_a_single_image_has_no_thumbnail_row(client, product):
     assert thumbnails == []
     html = client.get(reverse("lfs_product", kwargs={"slug": product.slug})).content.decode()
     assert 'class="sub-images"' not in html
+
+
+def test_a_deleted_image_is_gone_from_the_product_page(client, product, settings):
+    """The page and the product's images are cached; deleting an image must not wait for the product to be saved."""
+    settings.CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
+    _, thumbnails = page_images(client, product)
+    assert [t["title"] for t in thumbnails] == ["Decking.jpg", "Decking-detail.jpg", "glatt.jpg"]
+
+    product.images.get(title="glatt.jpg").delete()
+
+    _, thumbnails = page_images(client, product)
+    assert [t["title"] for t in thumbnails] == ["Decking.jpg", "Decking-detail.jpg"]
