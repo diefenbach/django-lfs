@@ -348,6 +348,30 @@ class TestAddedToCart:
         assert response.status_code == 404
         assert items_of(the_cart()) == [("Spade", 1)]
 
+    def test_a_configurable_accessory_sends_the_customer_to_its_page_to_configure_it(self, client, product, shirt):
+        """It needs the customer's choices; adding it without them raised an AttributeError (500)."""
+        add(client, product)
+
+        response = client.post(reverse("lfs_add_accessory_to_cart", args=[shirt.product.pk]), {"quantity": 1})
+
+        assert response.status_code == 302
+        assert response["Location"] == shirt.product.get_absolute_url()
+        assert items_of(the_cart()) == [("Spade", 1)]
+
+    def test_a_configurable_accessory_sends_htmx_to_its_page_to_configure_it(self, client, product, shirt):
+        """htmx would swap a redirected page into the list of added items; HX-Redirect makes it load the page."""
+        add(client, product)
+
+        response = client.post(
+            reverse("lfs_add_accessory_to_cart", args=[shirt.product.pk]),
+            {"quantity": 1},
+            headers={"HX-Request": "true"},
+        )
+
+        assert response.status_code == 200
+        assert response["HX-Redirect"] == shirt.product.get_absolute_url()
+        assert items_of(the_cart()) == [("Spade", 1)]
+
 
 class TestTheCart:
     def test_shows_the_prices_of_its_active_products(self, client, product, tax):

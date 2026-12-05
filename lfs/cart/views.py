@@ -248,6 +248,10 @@ def add_accessory_to_cart(request, product_id):
     """
     Adds the product with passed product_id as an accessory to the cart and
     updates the added-to-cart view.
+
+    A configurable product is not added: the customer is sent to its page to
+    configure it (with ``HX-Redirect`` for htmx). Raises Http404 for a product
+    that is not for sale.
     """
     product = lfs_get_object_or_404(Product, pk=product_id)
     # for product with variants add default variant
@@ -261,6 +265,13 @@ def add_accessory_to_cart(request, product_id):
     # Like any product, an accessory must be for sale.
     if not (product.is_active() and product.is_deliverable()):
         raise Http404()
+
+    # A configurable product needs the customer's choices, which its own page asks for.
+    if product.is_configurable_product():
+        url = product.get_absolute_url()
+        if request.headers.get("HX-Request"):
+            return HttpResponse(headers={"HX-Redirect": url})
+        return HttpResponseRedirect(url)
 
     quantity = product.get_clean_quantity_value(request.POST.get("quantity", 1))
 
