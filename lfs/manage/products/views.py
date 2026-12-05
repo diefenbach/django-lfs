@@ -881,24 +881,26 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
             return self.get(request, *args, **kwargs)
 
         if action == "move_local_property":
-            prop_id = request.POST.get("property_id")
             direction = request.POST.get("direction")
             try:
-                ppr = ProductsPropertiesRelation.objects.get(product=product, property_id=prop_id)
-                if direction == "up":
-                    ppr.position = (ppr.position or 0) - 3
-                else:
-                    ppr.position = (ppr.position or 0) + 3
-                ppr.save()
-                # normalize
-                for i, rel in enumerate(
-                    ProductsPropertiesRelation.objects.filter(product=product).order_by("position", "pk")
-                ):
-                    rel.position = i * 2
-                    rel.save()
-                product_changed.send(product)
-            except ProductsPropertiesRelation.DoesNotExist:
+                ppr = ProductsPropertiesRelation.objects.get(
+                    product=product, property_id=int(request.POST.get("property_id")), property__local=True
+                )
+            except (TypeError, ValueError, ProductsPropertiesRelation.DoesNotExist):
                 messages.error(self.request, _("Invalid property."))
+                return self.get(request, *args, **kwargs)
+            if direction == "up":
+                ppr.position = (ppr.position or 0) - 3
+            else:
+                ppr.position = (ppr.position or 0) + 3
+            ppr.save()
+            # normalize
+            for i, rel in enumerate(
+                ProductsPropertiesRelation.objects.filter(product=product).order_by("position", "pk")
+            ):
+                rel.position = i * 2
+                rel.save()
+            product_changed.send(product)
             return self.get(request, *args, **kwargs)
 
         return self.get(request, *args, **kwargs)

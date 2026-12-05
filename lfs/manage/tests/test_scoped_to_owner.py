@@ -243,3 +243,47 @@ class TestVariantsTab:
 
         assert [o.name for o in size.options.order_by("position")] == ["M", "L", "XL"]
         assert messages_in(response) == ["Option has been added."]
+
+    def test_does_not_move_a_global_property(self, manager, products):
+        lamp, _ = products
+        size = local_property_of(lamp)
+        colour = Property.objects.create(name="Colour", title="Colour", type=PROPERTY_SELECT_FIELD)
+        ProductsPropertiesRelation.objects.create(product=lamp, property=colour, position=2)
+
+        response = manager.post(
+            tab("lfs_manage_product_variants", lamp),
+            {"action": "move_local_property", "property_id": colour.id, "direction": "up"},
+        )
+
+        assert list(lamp.productsproperties.order_by("position").values_list("property", flat=True)) == [
+            size.id,
+            colour.id,
+        ]
+        assert messages_in(response) == ["Invalid property."]
+
+    def test_does_not_move_another_products_local_property(self, manager, products):
+        lamp, chair = products
+        size = local_property_of(chair)
+
+        response = manager.post(
+            tab("lfs_manage_product_variants", lamp),
+            {"action": "move_local_property", "property_id": size.id, "direction": "up"},
+        )
+
+        assert messages_in(response) == ["Invalid property."]
+
+    def test_still_moves_the_products_own_local_property(self, manager, products):
+        lamp, _ = products
+        size = local_property_of(lamp)
+        weight = Property.objects.create(name="Weight", title="Weight", type=PROPERTY_SELECT_FIELD, local=True)
+        ProductsPropertiesRelation.objects.create(product=lamp, property=weight, position=2)
+
+        manager.post(
+            tab("lfs_manage_product_variants", lamp),
+            {"action": "move_local_property", "property_id": weight.id, "direction": "up"},
+        )
+
+        assert list(lamp.productsproperties.order_by("position").values_list("property", flat=True)) == [
+            weight.id,
+            size.id,
+        ]

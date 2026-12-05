@@ -795,6 +795,14 @@ class TestVariantsTab:
 
         assert messages_of(response) == ["Invalid property."]
 
+    @pytest.mark.parametrize("property_id", ["", "abc", "999999"])
+    def test_moving_an_invalid_local_property_shows_a_message(self, manager, product, property_id):
+        response = manager.post(
+            url("variants", product), {"action": "move_local_property", "property_id": property_id, "direction": "up"}
+        )
+
+        assert messages_of(response) == ["Invalid property."]
+
     @pytest.mark.parametrize("option_id", ["", "abc", "999999"])
     def test_deleting_an_invalid_local_property_option_shows_a_message(self, manager, product, option_id):
         response = manager.post(
