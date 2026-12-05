@@ -1,16 +1,10 @@
-{% load i18n lfs_theme_tags %}
-<html>
-    <head>
-        {% include "lfs/mail/mail.css" %}
-    </head>
-    <body>
-        <h2>{% trans "Please, review the articles you've bought in our shop." %}</h2>
-        {% for item in order_items %}
-            <div>
-                <a href="{{ site }}{% url 'reviews_add' content_type_id item.product_id %}">{{ item.product_name }}</a>
-            </div>
-        {% endfor %}
-
-        {% email_html_footer %}
-    </body>
-</html>
+{% extends "lfs/mail/base.html" %}
+{% load i18n %}
+{% block content %}
+    <h1 style="margin:0 0 16px 0;font-size:20px;line-height:1.3;color:{{ colors.dark }};">{% trans "Please, review the articles you've bought in our shop." %}</h1>
+    {% for item in order_items %}
+        <div style="padding:10px 0;border-bottom:1px solid {{ colors.border }};">
+            <a href="{{ site }}{% url 'reviews_add' content_type_id item.product_id %}" style="color:{{ colors.primary }};font-weight:bold;">{{ item.product_name }}</a>
+        </div>
+    {% endfor %}
+{% endblock %}

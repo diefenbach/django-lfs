@@ -1,3 +1,8 @@
-{% load i18n %}<style type="text/css">div.footer{color:#888888;font-style: italic;margin-top:10px;}</style><div class="footer">------<br />
-{% blocktrans with shop.name as name %}This e-mail was sent automatically from {{ name }}{% endblocktrans %}
-</div>
+{% load i18n %}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr>
+        <td class="footer"
+            style="background-color:{{ colors.surface }};border-top:1px solid {{ colors.border }};padding:16px 24px;font-family:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:13px;line-height:1.5;color:{{ colors.muted }};">
+            {% blocktrans with shop.name as name %}This e-mail was sent automatically from {{ name }}{% endblocktrans %}
+        </td>
+    </tr>
+</table>
