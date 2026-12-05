@@ -249,7 +249,8 @@ def test_buying_after_emptying_the_cart_in_another_tab_places_no_order(
     visitor_page.get_by_role("button", name="Buy now").click()
 
     visitor_page.wait_for_url("**/cart/")
-    expect(visitor_page.get_by_text("Your Cart is empty")).to_be_visible()
+    expect(visitor_page.get_by_role("alert")).to_have_text("Your cart is empty, no order has been placed.")
+    expect(visitor_page.get_by_role("heading", name="Your Cart is empty")).to_be_visible()
     assert Order.objects.count() == 0
 
 

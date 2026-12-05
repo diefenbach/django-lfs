@@ -169,7 +169,7 @@ def missing_checkout_step(request: HttpRequest, customer: Customer) -> str | Non
 
 def check_and_pay(request, template_name="lfs/checkout/new_check_and_pay.html"):
     """The last checkout step, where the customer reviews the order and places it; without items in the cart it sends
-    the customer to the cart and places no order.
+    the customer to the cart and places no order (with a message when the order form was sent).
 
     A customer who skipped a step (the login or the addresses) is sent to it. Before the page is shown or the order
     placed, the customer's shipping and payment method are replaced by valid ones if they are no longer valid (e.g.
@@ -181,6 +181,8 @@ def check_and_pay(request, template_name="lfs/checkout/new_check_and_pay.html"):
     """
     sent_again_after_order = request.method == "POST" and lfs.cart.utils.get_cart(request) is None
     if has_nothing_to_check_out(request) and not sent_again_after_order:
+        if request.method == "POST":
+            return set_message_cookie(reverse("lfs_cart"), _("Your cart is empty, no order has been placed."))
         return HttpResponseRedirect(reverse("lfs_cart"))
 
     customer = lfs.customer.utils.get_or_create_customer(request)

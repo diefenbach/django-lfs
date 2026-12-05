@@ -89,5 +89,6 @@ def test_sending_the_form_again_after_the_order_places_no_second_order(customer_
     response = customer_client.post(URL)
 
     assert response["Location"] == reverse("lfs_thank_you")
+    assert "message" not in response.cookies  # the message about an empty cart is only for an emptied cart
     assert Order.objects.count() == 1
     assert mail.outbox == []

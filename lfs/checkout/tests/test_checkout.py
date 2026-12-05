@@ -4,6 +4,7 @@ page, and the ajax requests that update the customer while they fill in the form
 
 import json
 import re
+from urllib.parse import unquote
 
 import pytest
 from django.contrib.auth.models import User
@@ -368,6 +369,15 @@ class TestStepsWithoutItems:
         response = getattr(customer_client, method)(reverse("lfs_checkout_payment_and_shipping"), follow=True)
 
         assert_sent_to_the_empty_cart(response)
+
+    def test_buying_with_an_empty_cart_says_that_no_order_has_been_placed(self, customer_client, customer):
+        item = Cart.objects.get(user=customer.user).get_items().get()
+        customer_client.post(reverse("lfs_delete_cart_item", args=[item.pk]))
+
+        response = customer_client.post(reverse("lfs_checkout_check_and_pay"), {"confirm_toc": "on"})
+
+        assert response["Location"] == reverse("lfs_cart")
+        assert unquote(response.cookies["message"].value) == "Your cart is empty, no order has been placed."
 
     def test_check_and_pay_without_a_cart_sends_the_customer_to_the_empty_cart(self, customer_client):
         Cart.objects.all().delete()
