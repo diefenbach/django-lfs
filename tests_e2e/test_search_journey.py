@@ -20,7 +20,7 @@ def garden_products(tax: Tax) -> None:
 
 
 def result_names(page: Page) -> list[str]:
-    """The names of the products on the results page, in their order; lfs-theme marks them as h3."""
+    """The names of the products on the results page, in their order; the default theme marks them as h3."""
     return page.get_by_role("main").get_by_role("heading", level=3).all_inner_texts()
 
 

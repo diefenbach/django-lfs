@@ -93,7 +93,7 @@ def test_visitor_picks_a_variant_by_its_properties(visitor_page: Page, tax: Tax)
     visitor_page.goto("/product/shirt/")
     expect(visitor_page.get_by_role("heading", level=1)).to_have_text("Shirt L")
     expect(visitor_page.get_by_role("main").get_by_text("25.00 EUR*")).to_be_visible()
-    # The select field has no label in lfs-theme; the shirt has only one property.
+    # The select field has no label in the default theme; the shirt has only one property.
     visitor_page.get_by_role("main").get_by_role("combobox").select_option(label="M")
 
     expect(visitor_page.get_by_role("heading", level=1)).to_have_text("Shirt M")
