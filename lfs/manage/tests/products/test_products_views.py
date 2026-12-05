@@ -776,7 +776,7 @@ class TestVariantsTab:
         )
 
         assert not PropertyOption.objects.filter(id=medium.id).exists()
-        assert messages_of(response) == ["Property has been deleted."]
+        assert messages_of(response) == ["Option has been deleted."]
 
     @pytest.mark.parametrize("property_id", ["", "abc", "999999"])
     def test_deleting_an_invalid_local_property_shows_a_message(self, manager, product, property_id):

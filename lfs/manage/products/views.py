@@ -872,7 +872,7 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
                 return self.get(request, *args, **kwargs)
             option.delete()
             product_changed.send(product)
-            messages.success(self.request, _("Property has been deleted."))
+            messages.success(self.request, _("Option has been deleted."))
             return self.get(request, *args, **kwargs)
 
         if action == "move_local_property":
