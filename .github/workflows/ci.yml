@@ -89,6 +89,33 @@ jobs:
       - name: Built CSS matches the SCSS
         run: git diff --exit-code -- static/lfs_theme/css static/lfs_theme/vendor/bootstrap/bootstrap.min.css
 
+  semgrep:
+    # Semgrep's Django and Python rules. Only findings the change adds fail the job: the baseline is the PR's base, or
+    # the previous head of main after a push. The rule django-no-csrf-token is left out: it flags every form whose
+    # {% csrf_token %} is not the first line inside <form>, and Django's CSRF middleware rejects a missing token anyway.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v7.6.0
+      - name: Semgrep (new findings only)
+        env:
+          BASELINE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: >-
+          uvx semgrep==1.188.0 scan --config p/django --config p/python --metrics off --error
+          --exclude-rule python.django.security.django-no-csrf-token.django-no-csrf-token
+          --baseline-commit "$BASELINE"
+
+  pip-audit:
+    # Known vulnerabilities in the locked dependencies (all groups), from uv.lock.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v7.6.0
+      - run: uv export --locked --all-groups --no-emit-project --format requirements-txt -o requirements.txt
+      - run: uvx pip-audit==2.10.1 -r requirements.txt --disable-pip --require-hashes --progress-spinner off
+
   coverage-badge:
     # After a push to main: publish the coverage as a Shields.io endpoint file on the branch "badges", which the
     # README badge reads. The branch holds only that one file and is replaced on every run.
