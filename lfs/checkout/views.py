@@ -258,20 +258,25 @@ def terms_confirmed(request: HttpRequest, checkout_form: forms.Form) -> bool:
     return False
 
 
-def thank_you(request, template_name="lfs/checkout/thank_you_page.html"):
-    """Displays a thank you page ot the customer"""
+def thank_you(request: HttpRequest, template_name: str = "lfs/checkout/thank_you_page.html") -> HttpResponse:
+    """Displays a thank you page to the customer with the whole order.
+
+    The order id is taken from the session once, so a reload shows the thanks alone.
+    """
     from lfs.order.utils import order_to_tracking_snapshot
 
     order = Order.objects.filter(pk=request.session.pop("order", None)).first()
     if "voucher" in request.session:
         del request.session["voucher"]
     order_tracking = order_to_tracking_snapshot(order) if order else None
+    subtotal = sum(item.price_gross for item in order.items.all()) if order else None
     return render(
         request,
         template_name,
         {
             "order": order,
             "order_tracking": order_tracking,
+            "subtotal": subtotal,
         },
     )
 

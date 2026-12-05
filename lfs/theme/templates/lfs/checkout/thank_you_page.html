@@ -40,6 +40,42 @@
                         </dl>
                     </div>
                 </div>
+
+                <div class="order-addresses">
+                    <div class="account-box">
+                        <h2 class="account-box-title">{% trans 'Invoice address' %}</h2>
+                        <div class="account-box-body">{% render_address order.invoice_address "invoice" %}</div>
+                    </div>
+                    <div class="account-box">
+                        <h2 class="account-box-title">{% trans 'Shipping address' %}</h2>
+                        <div class="account-box-body">{% render_address order.shipping_address "shipping" %}</div>
+                    </div>
+                </div>
+
+                <h2 class="order-items-title">{% trans 'Order Items' %}</h2>
+                <div class="account-box order-items">
+                    {% include "lfs/order/_order_items.html" %}
+                    <dl class="order-totals">
+                        <dt>{% trans 'Subtotal' %}</dt>
+                        <dd>{{ subtotal|currency:request }}</dd>
+                        {% if order.shipping_method %}
+                            <dt>{% trans 'Shipping' %} ({{ order.shipping_method }})</dt>
+                            <dd>{{ order.shipping_price|currency:request }}</dd>
+                        {% endif %}
+                        {% if order.payment_method %}
+                            <dt>{% trans 'Payment' %} ({{ order.payment_method }})</dt>
+                            <dd>{{ order.payment_price|currency:request }}</dd>
+                        {% endif %}
+                        {% if order.voucher_number %}
+                            <dt>{% trans 'Voucher' %} ({{ order.voucher_number }})</dt>
+                            <dd>-{{ order.voucher_price|currency:request }}</dd>
+                        {% endif %}
+                        <dt class="order-total">{% trans 'Total' %}</dt>
+                        <dd class="order-total">{{ order.price|currency:request }}</dd>
+                        <dt class="order-tax">{% trans 'Inclusive VAT' %}</dt>
+                        <dd class="order-tax">{{ order.tax|currency:request }}</dd>
+                    </dl>
+                </div>
             {% endif %}
 
             <div class="d-flex flex-wrap gap-2 justify-content-center mt-4">
