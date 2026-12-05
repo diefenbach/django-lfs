@@ -121,7 +121,7 @@ def _aspects(variant):
 
 def _json(data):
     """Return ``data`` as JSON for a script element; "<" is escaped so that no value can close it."""
-    return mark_safe(json.dumps(data, ensure_ascii=False, indent=4).replace("<", "\\u003c"))
+    return mark_safe(json.dumps(data, ensure_ascii=False, indent=4).replace("<", "\\u003c"))  # noqa: S308 - JSON with "<" escaped
 
 
 def _description(product):

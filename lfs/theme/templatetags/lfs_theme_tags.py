@@ -37,7 +37,7 @@ def addon_include(context: Context, app_label: str, template_name: str) -> SafeS
     """
     if not apps.is_installed(app_label):
         return mark_safe("")
-    return mark_safe(render_to_string(template_name, context.flatten(), request=context.get("request")))
+    return mark_safe(render_to_string(template_name, context.flatten(), request=context.get("request")))  # noqa: S308 - a rendered (escaped) template
 
 
 @register.simple_tag

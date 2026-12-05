@@ -568,7 +568,7 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
                 if key.startswith("delete-"):
                     try:
                         to_delete.append(int(key.split("-", 1)[1]))
-                    except Exception:
+                    except Exception:  # noqa: S110 - swallows errors; to be narrowed or logged
                         pass
             for vid in to_delete:
                 try:
@@ -588,7 +588,7 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
                 if key.startswith("variant-"):
                     try:
                         vid = int(key.split("-", 1)[1])
-                    except Exception:
+                    except Exception:  # noqa: S112 - swallows errors; to be narrowed or logged
                         continue
                     try:
                         variant = Product.objects.get(pk=vid)
@@ -652,7 +652,7 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
                         variant_id, property_group_id, property_id = temp.split("|")
                         variant_id = int(variant_id)
                         property_id = int(property_id)
-                    except Exception:
+                    except Exception:  # noqa: S112 - swallows errors; to be narrowed or logged
                         continue
                     property_group_id = None if property_group_id == "0" else property_group_id
 
@@ -794,7 +794,7 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
                     variant.sub_type = PRODUCT_VARIANT
                     try:
                         variant.save()
-                    except Exception:
+                    except Exception:  # noqa: S112 - swallows errors; to be narrowed or logged
                         continue
                     added_count += 1
                     for pg in product.property_groups.all():
@@ -946,7 +946,7 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
                 try:
                     sop = selected_options[variant.pk][property_group_id][prop.pk]
                     options[str(sop)]["selected"] = True
-                except Exception:
+                except Exception:  # noqa: S110 - swallows errors; to be narrowed or logged
                     pass
 
                 properties.append(

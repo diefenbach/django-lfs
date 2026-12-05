@@ -109,7 +109,7 @@ from lfs.shipping.models import ShippingMethod, ShippingMethodPrice  # noqa: E40
 from lfs.criteria.models import CartPriceCriterion, CountryCriterion, WeightCriterion  # noqa: E402
 from lfs.tax.models import Tax  # noqa: E402
 
-PASSWORD = "screenshots-only"
+PASSWORD = "screenshots-only"  # noqa: S105 - password of the local demo user the screenshots log in with
 
 CATEGORIES = [("Kitchen textiles", "kitchen-textiles"), ("Knives", "knives"), ("Tableware", "tableware")]
 

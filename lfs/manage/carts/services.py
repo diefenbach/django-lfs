@@ -60,7 +60,7 @@ class CartDataService:
                 total += item.get_price_gross(request)
                 item_count += item.amount
                 products.append(item.product.get_name())
-        except Exception:
+        except Exception:  # noqa: S110 - swallows errors; to be narrowed or logged
             # If there's an error calculating items, return empty summary
             pass
 
@@ -99,7 +99,7 @@ class CartDataService:
                 for cust in Customer.objects.filter(session__in=sessions):
                     if getattr(cust, "session", None) is not None:
                         customers_by_session[cust.session] = cust
-        except Exception:
+        except Exception:  # noqa: S110 - swallows errors; to be narrowed or logged
             # If database error occurs, continue without customer data
             pass
 

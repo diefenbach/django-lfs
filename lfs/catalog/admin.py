@@ -58,7 +58,7 @@ class CategoryAdmin(admin.ModelAdmin):
         indent = "&nbsp;&nbsp;&nbsp;&nbsp;" * (obj.level - 1) if obj.level > 1 else ""
         icon = "📁" if obj.get_children().exists() else "📄"
 
-        return format_html("{}{} <strong>{}</strong>", mark_safe(indent), icon, obj.name)
+        return format_html("{}{} <strong>{}</strong>", mark_safe(indent), icon, obj.name)  # noqa: S308 - constant indentation
 
     indented_name.short_description = "Category Name"
     indented_name.admin_order_field = "name"
