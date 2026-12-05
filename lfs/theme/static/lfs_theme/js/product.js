@@ -79,7 +79,8 @@ const updateConfigurablePrice = async (container, form) => {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data = await response.json();
         const prices = {
-            '.standard-price-value': data['price'],
+            // The standard price carries its asterisk (product_inline.html), as the bulk prices add-on sends it too.
+            '.standard-price-value': `${data['price']}*`,
             '.for-sale-price-value': data['for-sale-price'],
             '.for-sale-standard-price-value': data['for-sale-standard-price'],
         };
