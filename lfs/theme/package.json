@@ -16,7 +16,7 @@
         "bootstrap": "^5.3.8",
         "bootstrap-icons": "^1.13.1",
         "htmx.org": "^2.0.6",
-        "swiper": "^11"
+        "swiper": "^12"
     },
     "devDependencies": {
         "sass": "^1.104.1"
