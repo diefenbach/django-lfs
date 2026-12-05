@@ -4,6 +4,7 @@ from typing import NoReturn
 
 from django import forms
 from django.core import signing
+from django.contrib.auth import password_validation
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.models import User
 from django.db.models import Q
@@ -138,8 +139,8 @@ class RegisterForm(forms.Form):
     """
 
     email = forms.EmailField(label=_("E-mail"), max_length=75)
-    password_1 = forms.CharField(label=_("Password"), widget=forms.PasswordInput(), max_length=20)
-    password_2 = forms.CharField(label=_("Confirm password"), widget=forms.PasswordInput(), max_length=20)
+    password_1 = forms.CharField(label=_("Password"), widget=forms.PasswordInput())
+    password_2 = forms.CharField(label=_("Confirm password"), widget=forms.PasswordInput())
     started = forms.CharField(widget=forms.HiddenInput(), required=False)
 
     def __init__(self, *args, **kwargs) -> None:
@@ -184,14 +185,19 @@ class RegisterForm(forms.Form):
         logger.warning("Registration refused as a bot (%s): %s", reason, self.data.get("email", ""))
         raise forms.ValidationError(_("Your registration could not be processed. Please try again."))
 
-    def clean_password_2(self):
-        """Validates that password 1 and password 2 are the same."""
+    def clean_password_2(self) -> str:
+        """Validates that password 1 and password 2 are the same and pass ``AUTH_PASSWORD_VALIDATORS``.
+
+        The validators see a user with the entered e-mail, so that a password like the e-mail is refused.
+        """
         p1 = self.cleaned_data.get("password_1")
         p2 = self.cleaned_data.get("password_2")
 
         if not (p1 and p2 and p1 == p2):
             raise forms.ValidationError(_("The two passwords do not match."))
 
+        email = self.cleaned_data.get("email", "")
+        password_validation.validate_password(p2, User(email=email))
         return p2
 
     def clean_email(self):
