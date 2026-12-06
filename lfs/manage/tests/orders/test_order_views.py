@@ -14,7 +14,16 @@ from lfs.addresses.models import Address
 from lfs.catalog.models import Product
 from lfs.core.utils import get_default_shop
 from lfs.order.models import Order, OrderItem
-from lfs.order.settings import CANCELED, PAID, SENT, SUBMITTED
+from lfs.order.settings import (
+    CANCELED,
+    CLOSED,
+    PAID,
+    PAYMENT_FAILED,
+    PAYMENT_FLAGGED,
+    PREPARED,
+    SENT,
+    SUBMITTED,
+)
 from lfs.payment.models import PaymentMethod
 
 pytestmark = pytest.mark.django_db
@@ -111,6 +120,19 @@ class TestList:
 
         assert manager.session["order-filters"]["start"] == "2026-11-09"
         assert f'name="start" value="{shown}"' in manager.get(LIST).content.decode()
+
+    def test_the_open_filter_shows_the_orders_still_to_process(self, manager):
+        for name, state in [("Anna", SUBMITTED), ("Bob", PAID), ("Carl", PREPARED), ("Dora", PAYMENT_FAILED)]:
+            order(name, state=state)
+        order("Eve", state=PAYMENT_FLAGGED)
+        order("Fred", state=SENT)
+        order("Gina", state=CANCELED)
+        order("Hans", state=CLOSED)
+
+        manager.post(reverse("lfs_manage_set_order_filter"), {"state": "open"})
+
+        assert sorted(listed(manager)) == ["Anna", "Bob", "Carl", "Dora", "Eve"]
+        assert '<option value="open" selected>' in manager.get(LIST).content.decode()
 
     def test_the_name_filter_also_finds_the_last_name(self, manager):
         order("Bob", lastname="Annex")

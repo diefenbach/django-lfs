@@ -1056,6 +1056,19 @@ class TestProductList:
 
         assert [r["product"] for r in rows] == [apple]
 
+    def test_the_stock_filter_shows_the_products_that_manage_their_stock_and_have_none_left(self, manager, shop):
+        empty = Product.objects.create(name="Empty", slug="empty", manage_stock_amount=True, stock_amount=0)
+        oversold = Product.objects.create(name="Oversold", slug="oversold", manage_stock_amount=True, stock_amount=-2)
+        Product.objects.create(name="Stocked", slug="stocked", manage_stock_amount=True, stock_amount=5)
+        Product.objects.create(name="Unmanaged", slug="unmanaged", manage_stock_amount=False, stock_amount=0)
+
+        manager.post(reverse("lfs_apply_product_filters_list"), {"stock": "out"})
+        response = self.list_page(manager)
+
+        assert manager.session["product-filters"] == {"stock": "out"}
+        assert {r["product"] for r in response.context["products_with_data"]} == {empty, oversold}
+        assert '<option value="out" selected>' in response.content.decode()
+
     def test_shows_22_products_per_page_newest_first(self, manager, shop):
         now = timezone.now()
         for i in range(25):

@@ -4,7 +4,8 @@ from typing import Dict, Any, Optional
 from django.db.models import Q, QuerySet
 from lfs.manage.utils import day_range
 
-from lfs.order.settings import ORDER_STATES
+from lfs.manage.orders.forms import OPEN
+from lfs.order.settings import OPEN_ORDER_STATES, ORDER_STATES
 
 
 class OrderFilterService:
@@ -27,7 +28,9 @@ class OrderFilterService:
 
         # Apply state filter
         state_id = filters.get("state")
-        if state_id and state_id != "":
+        if state_id == OPEN:
+            queryset = queryset.filter(state__in=OPEN_ORDER_STATES)
+        elif state_id and state_id != "":
             try:
                 state_id = int(state_id)
                 queryset = queryset.filter(state=state_id)

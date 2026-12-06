@@ -19,20 +19,8 @@ from lfs.customer.models import Customer
 from lfs.marketing.models import OrderRatingMail
 from lfs.marketing.utils import get_orders
 from lfs.order.models import Order, OrderItem
-from lfs.order.settings import (
-    CANCELED,
-    ORDER_STATES,
-    PAID,
-    PAYMENT_FAILED,
-    PAYMENT_FLAGGED,
-    PREPARED,
-    SUBMITTED,
-)
-
-# Orders the shop manager still has to act on: waiting for payment or for shipping, or with a payment problem.
-# Sent, closed and canceled orders are done; custom states (LFS_EXTRA_ORDER_STATES) are not counted, as their
-# meaning is unknown here.
-OPEN_ORDER_STATES = (SUBMITTED, PAID, PREPARED, PAYMENT_FAILED, PAYMENT_FLAGGED)
+from lfs.manage.products.services import OUT_OF_STOCK
+from lfs.order.settings import CANCELED, OPEN_ORDER_STATES, ORDER_STATES, PAYMENT_FAILED, PAYMENT_FLAGGED
 
 # Orders that bring no money: canceled ones, and those whose payment failed or was flagged by the payment provider.
 NOT_REVENUE_STATES = (CANCELED, PAYMENT_FAILED, PAYMENT_FLAGGED)
@@ -161,7 +149,7 @@ def get_products_out_of_stock() -> int | None:
     no product manages its stock."""
     stock = Product.objects.aggregate(
         managed=Count("id", filter=Q(manage_stock_amount=True)),
-        out=Count("id", filter=Q(manage_stock_amount=True, stock_amount__lte=0)),
+        out=Count("id", filter=OUT_OF_STOCK),
     )
     return stock["out"] if stock["managed"] else None
 

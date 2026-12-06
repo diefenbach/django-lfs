@@ -58,6 +58,12 @@ class ProductFilterForm(forms.Form):
         widget=forms.Select(attrs={"class": "form-control form-control-sm"}),
         label=_("Status"),
     )
+    stock = forms.ChoiceField(
+        required=False,
+        choices=[("", _("All stock")), ("out", _("Out of stock"))],
+        widget=forms.Select(attrs={"class": "form-control form-control-sm"}),
+        label=_("Stock"),
+    )
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

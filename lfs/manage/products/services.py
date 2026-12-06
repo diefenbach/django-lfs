@@ -3,6 +3,9 @@ from typing import Dict, Any, Optional
 
 from django.db.models import Q
 
+# Products out of stock: those that manage their stock and have none left.
+OUT_OF_STOCK = Q(manage_stock_amount=True, stock_amount__lte=0)
+
 
 class ProductFilterService:
     """Service for filtering products based on various criteria."""
@@ -46,6 +49,9 @@ class ProductFilterService:
             else:
                 # Only include explicit matches (not inheriting from shop)
                 queryset = queryset.filter(price_calculator=price_calculator)
+
+        if filters.get("stock") == "out":
+            queryset = queryset.filter(OUT_OF_STOCK)
 
         # Apply status filter
         status = filters.get("status", "").strip()
