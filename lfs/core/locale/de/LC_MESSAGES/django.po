@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 15:31+0100\n"
+"POT-Creation-Date: 2026-12-06 15:37+0100\n"
 "PO-Revision-Date: 2009-02-22 07:20+0100\n"
 "Last-Translator: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -1476,53 +1476,57 @@ msgstr "Zu erledigen"
 msgid "How it is going"
 msgstr "Wie es läuft"
 
-#: manage/dashboard/tiles.py:99
+#: manage/dashboard/tiles.py:103
 msgid "Open orders"
 msgstr "Offene Bestellungen"
 
-#: manage/dashboard/tiles.py:102
+#: manage/dashboard/tiles.py:106
 msgid "Reviews to moderate"
 msgstr "Zu prüfende Bewertungen"
 
-#: manage/dashboard/tiles.py:108
+#: manage/dashboard/tiles.py:112
 msgid "Out of stock"
 msgstr "Nicht vorrätig"
 
-#: manage/dashboard/tiles.py:111
+#: manage/dashboard/tiles.py:115
 msgid "Due rating mails"
 msgstr "Fällige Bewertungsmails"
 
-#: manage/dashboard/tiles.py:117
+#: manage/dashboard/tiles.py:121
 msgid "Revenue today"
 msgstr "Umsatz heute"
 
-#: manage/dashboard/tiles.py:118
+#: manage/dashboard/tiles.py:122
 msgid "Revenue this month"
 msgstr "Umsatz diesen Monat"
 
-#: manage/dashboard/tiles.py:119
+#: manage/dashboard/tiles.py:123
 msgid "Revenue this year"
 msgstr "Umsatz dieses Jahr"
 
-#: manage/dashboard/tiles.py:122
+#: manage/dashboard/tiles.py:126
 msgid "Average order value this year"
 msgstr "Durchschnittlicher Bestellwert dieses Jahr"
 
-#: manage/dashboard/tiles.py:130
+#: manage/dashboard/tiles.py:134
 msgid "Revenue per day of the last 30 days"
 msgstr "Umsatz pro Tag der letzten 30 Tage"
 
-#: manage/dashboard/tiles.py:138
+#: manage/dashboard/tiles.py:142
 msgid "Revenue per month against the previous year"
 msgstr "Umsatz pro Monat im Vergleich zum Vorjahr"
 
-#: manage/dashboard/tiles.py:144
+#: manage/dashboard/tiles.py:148
 msgid "Latest orders"
 msgstr "Neueste Bestellungen"
 
-#: manage/dashboard/tiles.py:147
+#: manage/dashboard/tiles.py:151
 msgid "Top products of the last 30 days"
 msgstr "Top-Produkte der letzten 30 Tage"
+
+#: manage/dashboard/tiles.py:159
+msgid "New customers of the last 30 days"
+msgstr "Neue Kunden der letzten 30 Tage"
 
 #: manage/delivery_times/views.py:106
 msgid "Delivery time has been saved."
@@ -2239,7 +2243,7 @@ msgstr "Aktion hinzufügen"
 #: manage/templates/manage/categories/delete_category.html:57
 #: manage/templates/manage/customer_taxes/add_customer_tax.html:19
 #: manage/templates/manage/customer_taxes/delete_customer_tax.html:36
-#: manage/templates/manage/dashboard/tiles.html:20
+#: manage/templates/manage/dashboard/customize.html:13
 #: manage/templates/manage/delivery_times/add_delivery_time.html:19
 #: manage/templates/manage/delivery_times/delete_delivery_time.html:39
 #: manage/templates/manage/discounts/add_discount.html:19
@@ -2336,6 +2340,7 @@ msgid "Toggle navigation"
 msgstr "Navigation ein- und ausklappen"
 
 #: manage/templates/manage/base.html:53
+#: manage/templates/manage/dashboard/customize.html:8
 #: manage/templates/manage/dashboard/dashboard.html:4
 #: manage/templates/manage/dashboard/tiles.html:7
 msgid "Dashboard"
@@ -2574,7 +2579,7 @@ msgstr "Anwenden"
 #: manage/templates/manage/carts/cart_list.html:58
 #: manage/templates/manage/customers/customer.html:69
 #: manage/templates/manage/customers/customer_list.html:66
-#: manage/templates/manage/dashboard/tiles.html:18
+#: manage/templates/manage/dashboard/customize.html:12
 #: manage/templates/manage/orders/order.html:87
 #: manage/templates/manage/orders/order_list.html:84
 #: manage/templates/manage/products/product.html:47
@@ -3012,11 +3017,7 @@ msgstr "Bestellnummer"
 msgid "Date"
 msgstr "Datum"
 
-#: manage/templates/manage/dashboard/tile_controls.html:8
-msgid "Drag to sort"
-msgstr "Zum Sortieren ziehen"
-
-#: manage/templates/manage/dashboard/tiles.html:13
+#: manage/templates/manage/dashboard/customize.html:10
 #: manage/templates/manage/products/tabs/_accessories.html:45
 #: manage/templates/manage/products/tabs/_images.html:13
 #: manage/templates/manage/products/tabs/_related.html:45
@@ -3026,19 +3027,23 @@ msgstr "Zum Sortieren ziehen"
 msgid "Save"
 msgstr "Speichern"
 
-#: manage/templates/manage/dashboard/tiles.html:25
+#: manage/templates/manage/dashboard/customize.html:16
+msgid ""
+"Switch on the tiles you want to see. To change their order, drag them by "
+"their handle on the dashboard."
+msgstr ""
+"Schalten Sie die Kacheln ein, die Sie sehen möchten. Um ihre Reihenfolge zu "
+"ändern, ziehen Sie sie im Dashboard an ihrem Griff."
+
+#: manage/templates/manage/dashboard/tile_controls.html:3
+msgid "Drag to sort"
+msgstr "Zum Sortieren ziehen"
+
+#: manage/templates/manage/dashboard/tiles.html:10
 msgid "Customize"
 msgstr "Anpassen"
 
-#: manage/templates/manage/dashboard/tiles.html:37
-msgid ""
-"Switch the tiles you want to see on and drag them by their handle into the "
-"order you like."
-msgstr ""
-"Schalten Sie die Kacheln ein, die Sie sehen möchten, und ziehen Sie sie an "
-"ihrem Griff in die gewünschte Reihenfolge."
-
-#: manage/templates/manage/dashboard/tiles.html:46
+#: manage/templates/manage/dashboard/tiles.html:20
 msgid "No tiles shown here."
 msgstr "Hier werden keine Kacheln angezeigt."
 
@@ -3057,6 +3062,14 @@ msgstr "Bewertungsmails anzeigen"
 #: manage/templates/manage/dashboard/tiles/latest_orders.html:33
 msgid "No orders yet."
 msgstr "Noch keine Bestellungen."
+
+#: manage/templates/manage/dashboard/tiles/new_customers.html:10
+msgid "Customers who registered in the shop."
+msgstr "Kunden, die sich im Shop registriert haben."
+
+#: manage/templates/manage/dashboard/tiles/new_customers.html:11
+msgid "Show customers"
+msgstr "Kunden anzeigen"
 
 #: manage/templates/manage/dashboard/tiles/out_of_stock.html:11
 msgid "Products that manage their stock and have none left."
