@@ -19,7 +19,7 @@
                         <form method="post" action="{% url 'lfs_manage_set_order_filter' %}">
                             {% csrf_token %}
                             <input type="hidden" name="state" value="{{ open.state }}">
-                            <button type="submit" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0{% if not open.count %} text-muted{% endif %}">
+                            <button type="submit" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-3{% if not open.count %} text-muted{% endif %}">
                                 {{ open.name }}
                                 <span class="badge rounded-pill {% if open.count %}bg-primary{% else %}bg-secondary-subtle text-secondary{% endif %}">{{ open.count }}</span>
                             </button>
