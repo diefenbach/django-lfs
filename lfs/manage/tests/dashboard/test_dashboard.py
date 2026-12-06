@@ -306,3 +306,14 @@ def test_needs_few_queries_however_many_orders_there_are(manager, django_assert_
 
     with django_assert_max_num_queries(12):
         get(manager)
+
+
+def test_large_counts_are_shown_with_thousands_separators(manager):
+    Product.objects.bulk_create(
+        Product(name=f"P{i}", slug=f"p-{i}", manage_stock_amount=True, stock_amount=0, effective_price=0)
+        for i in range(1234)
+    )
+
+    content = get(manager).content.decode()
+
+    assert ">1,234<" in content

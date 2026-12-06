@@ -21,7 +21,7 @@
                             <input type="hidden" name="state" value="{{ open.state }}">
                             <button type="submit" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-3{% if not open.count %} text-muted{% endif %}">
                                 {{ open.name }}
-                                <span class="badge rounded-pill {% if open.count %}bg-primary{% else %}bg-secondary-subtle text-secondary{% endif %}">{{ open.count }}</span>
+                                <span class="badge rounded-pill {% if open.count %}bg-primary{% else %}bg-secondary-subtle text-secondary{% endif %}">{{ open.count|floatformat:"0g" }}</span>
                             </button>
                         </form>
                         {% endfor %}
@@ -34,7 +34,7 @@
             <div class="card border-0 shadow-sm h-100">
                 <div class="card-body">
                     <h3 class="h6 card-title text-muted"><i class="bi bi-chat-square-text me-1"></i>{% trans 'Reviews to moderate' %}</h3>
-                    <p class="h3 fw-bold">{{ todos.reviews_to_moderate }}</p>
+                    <p class="h3 fw-bold">{{ todos.reviews_to_moderate|floatformat:"0g" }}</p>
                     <form method="post" action="{% url 'lfs_apply_review_filters_list' %}">
                         {% csrf_token %}
                         <input type="hidden" name="active" value="0">
@@ -49,7 +49,7 @@
             <div class="card border-0 shadow-sm h-100">
                 <div class="card-body">
                     <h3 class="h6 card-title text-muted"><i class="bi bi-box-seam me-1"></i>{% trans 'Out of stock' %}</h3>
-                    <p class="h3 fw-bold">{{ todos.products_out_of_stock }}</p>
+                    <p class="h3 fw-bold">{{ todos.products_out_of_stock|floatformat:"0g" }}</p>
                     <p class="small text-muted mb-1">{% trans 'Products that manage their stock and have none left.' %}</p>
                     <a href="{% url 'lfs_manage_products_list' %}">{% trans 'Show products' %}</a>
                 </div>
@@ -61,7 +61,7 @@
             <div class="card border-0 shadow-sm h-100">
                 <div class="card-body">
                     <h3 class="h6 card-title text-muted"><i class="bi bi-envelope me-1"></i>{% trans 'Due rating mails' %}</h3>
-                    <p class="h3 fw-bold">{{ todos.due_rating_mails }}</p>
+                    <p class="h3 fw-bold">{{ todos.due_rating_mails|floatformat:"0g" }}</p>
                     <a href="{% url 'lfs_manage_rating_mails' %}">{% trans 'Show rating mails' %}</a>
                 </div>
             </div>
@@ -167,7 +167,7 @@
                             {% for product in top_products %}
                             <tr>
                                 <td><a href="{% url 'lfs_manage_product_data' product.product_id %}">{{ product.name }}</a></td>
-                                <td class="text-end">{{ product.quantity|floatformat:"-2" }}</td>
+                                <td class="text-end">{{ product.quantity|floatformat:"-2g" }}</td>
                             </tr>
                             {% endfor %}
                         </tbody>
