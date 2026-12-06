@@ -35,21 +35,22 @@ Customizing the dashboard
 =========================
 
 Each user chooses which tiles they see and in which order; this changes only their own dashboard. Until a user
-customizes it, the dashboard shows all tiles described below in this order.
+customizes it, the dashboard shows the tiles described below in this order, except ``New customers of the last 30
+days``, which is off until you switch it on.
+
+Sorting
+    Drag a tile by the handle at the right of its header to another place within its section (``To do`` or ``How
+    it is going``). The new order is saved at once.
 
 ``Customize``
-    At the top right of the dashboard: shows every tile with a switch and a handle in its header, hidden tiles faded
-    after the visible ones of their section. Switch on the tiles you want to see, and drag a tile by its handle to
-    another place within its section (``To do`` or ``How it is going``).
-
-``Save``
-    Stores your choice and shows the dashboard with it.
+    At the top right of the dashboard: lists every tile by section with a switch. Switch on the tiles you want to
+    see and click ``Save``. A tile you switch on is added at the end of its section; the others keep their place.
 
 ``Reset``
-    Restores the default tiles in their default order.
+    In ``Customize``: restores the default tiles in their default order.
 
 ``Cancel``
-    Leaves the customize mode without saving.
+    Leaves ``Customize`` without saving.
 
 A tile with a condition, such as ``Out of stock``, stays hidden while its condition is not met, even when it is
 switched on.
@@ -111,3 +112,8 @@ Latest orders
 Top products of the last 30 days
     The 5 products sold most often in the last 30 days, by quantity, among orders that count as revenue. Products
     with the same quantity are ordered by name. Click a product to open it.
+
+New customers of the last 30 days
+    The number of customers who registered in the shop in the last 30 days including today. Customers who order
+    without an account are not counted. ``Show customers`` leads to :doc:`Customers <customer/customers>`. Off
+    by default.

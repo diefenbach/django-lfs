@@ -22,11 +22,10 @@ independent of how many orders or products the shop has. Describe what it return
 2. A snippet
 ============
 
-Add a template to ``lfs/manage/templates/manage/dashboard/tiles/``. It is rendered with ``tile`` (the ``Tile``),
-``data`` (what the tile's ``get_data`` returns), ``editing`` (true in the customize mode) and ``visible``, and brings
-its own column, so it decides its width. Use ``tile.key`` as the id of the card and ``tile.title`` as its heading,
-and include ``manage/dashboard/tile_controls.html`` after the heading: in the customize mode it adds the switch and
-the drag handle.
+Add a template to ``lfs/manage/templates/manage/dashboard/tiles/``. It is rendered with ``tile`` (the ``Tile``)
+and ``data`` (what the tile's ``get_data`` returns) and brings its own column, so it decides its width. Use
+``tile.key`` as the id of the card (sorting posts these ids) and ``tile.title`` as its heading, and include
+``manage/dashboard/tile_controls.html`` after the heading: it adds the drag handle.
 
 .. code-block:: html+django
 
@@ -43,8 +42,8 @@ the drag handle.
         </section>
     </div>
 
-A tile that has nothing to show under some condition renders nothing then, except in the customize mode (so it can
-be switched), as ``out_of_stock.html`` does when no product manages its stock.
+A tile that has nothing to show under some condition renders nothing then, as ``out_of_stock.html`` does when no
+product manages its stock. ``Customize`` lists it anyway, so it can be switched.
 
 3. An entry in ``TILES``
 ========================
@@ -73,7 +72,8 @@ data of the snippet::
     the dashboard of existing shops does not change; users switch it on with ``Customize``. Users who already
     customized their dashboard see a new tile only after switching it on, whatever its default.
 
-The position in ``TILES`` is the tile's place in the default order and in the customize mode.
+The position in ``TILES`` is the tile's place in the default order and in the list of ``Customize``. The tile
+``new-customers`` is an example of a tile that is off by default.
 
 4. Tests and documentation
 ==========================
