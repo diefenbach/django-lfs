@@ -92,6 +92,10 @@ def _top_products(request: HttpRequest) -> Mapping[str, object]:
     return {"products": services.get_top_products()}
 
 
+def _new_customers(request: HttpRequest) -> Mapping[str, object]:
+    return {"count": services.get_new_customers()}
+
+
 _SNIPPETS = "manage/dashboard/tiles/"
 
 # All tiles, in their default order. A plain list, so tiles can be added from elsewhere later.
@@ -149,6 +153,13 @@ TILES: list[Tile] = [
         _SNIPPETS + "top_products.html",
         _top_products,
         default=True,
+    ),
+    Tile(
+        "new-customers",
+        _("New customers of the last 30 days"),
+        "status",
+        _SNIPPETS + "new_customers.html",
+        _new_customers,
     ),
 ]
 

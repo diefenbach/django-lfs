@@ -64,6 +64,7 @@ def test_the_customize_mode_shows_every_tile_with_a_switch_and_a_handle(manager,
             "revenue-per-day",
             "revenue-per-month",
             "latest-orders",
+            "new-customers",
         ],
     }
     content = response.content.decode()

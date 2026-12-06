@@ -13,6 +13,7 @@ from django.utils import timezone
 from reviews.models import Review
 
 from lfs.catalog.models import Product
+from lfs.customer.models import Customer
 from lfs.marketing.models import OrderRatingMail
 from lfs.marketing.utils import get_orders
 from lfs.order.models import Order, OrderItem
@@ -316,6 +317,15 @@ def get_monthly_revenue() -> MonthlyRevenue:
         "chart_max": best,
         "chart_half": best / 2,
     }
+
+
+def get_new_customers() -> int:
+    """Returns the number of customers who registered in the last 30 days including today (anonymous customers,
+    who never registered, are not counted)."""
+    first_day = timezone.localtime().replace(hour=0, minute=0, second=0, microsecond=0) - datetime.timedelta(
+        days=CHART_DAYS - 1
+    )
+    return Customer.objects.filter(user__date_joined__gte=first_day).values("user").distinct().count()
 
 
 def get_latest_orders() -> QuerySet[Order]:

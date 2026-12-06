@@ -1,0 +1,14 @@
+{% load i18n %}
+<div class="col-md-6 col-xl-3 mb-4">
+    <section id="{{ tile.key }}" class="card border-0 shadow-sm h-100">
+        <div class="card-header bg-primary-subtle d-flex align-items-center gap-2">
+            <h3 class="h6 card-title mb-0"><i class="bi bi-person-plus me-1"></i>{{ tile.title }}</h3>
+            {% include "manage/dashboard/tile_controls.html" %}
+        </div>
+        <div class="card-body">
+            <p class="h3 fw-bold">{{ data.count|floatformat:"0g" }}</p>
+            <p class="small text-muted mb-1">{% trans 'Customers who registered in the shop.' %}</p>
+            <a href="{% url 'lfs_manage_customers' %}">{% trans 'Show customers' %}</a>
+        </div>
+    </section>
+</div>

@@ -7,12 +7,15 @@ midnight is tested in lfs/manage/tests/test_local_day.py."""
 import datetime
 
 import pytest
+from django.contrib.auth.models import User
 from django.urls import reverse
 from django.utils import timezone
 from reviews.models import Review
 
 from lfs.addresses.models import Address
 from lfs.catalog.models import Product
+from lfs.customer.models import Customer
+from lfs.manage.models import DashboardSettings
 from lfs.marketing.models import OrderRatingMail
 from lfs.order.models import Order, OrderItem
 from lfs.order.settings import (
@@ -159,6 +162,34 @@ def test_counts_the_orders_due_for_a_rating_mail(manager):
 
     assert tile(response, "due-rating-mails")["count"] == 1
     assert f'href="{reverse("lfs_manage_rating_mails")}"' in response.content.decode()
+
+
+def customer(username: str | None, joined: datetime.datetime | None = None) -> Customer:
+    """A customer; with a username a registered one, who joined at ``joined``."""
+    if username is None:
+        return Customer.objects.create(session="anonymous")
+    user = User.objects.create_user(username)
+    User.objects.filter(pk=user.pk).update(date_joined=joined or NOW)
+    return Customer.objects.create(user=user)
+
+
+def test_new_customers_is_not_shown_until_the_manager_switches_it_on(manager):
+    assert "new-customers" not in [i["tile"].key for s in get(manager).context["sections"] for i in s["tiles"]]
+
+
+def test_counts_the_customers_registered_in_the_last_30_days(manager, admin_user):
+    DashboardSettings.objects.create(user=admin_user, tiles=["new-customers"])
+    customer("today", local(2026, 12, 6, 9, 0))
+    customer("first-day", local(2026, 11, 7, 0, 10))  # the first of the 30 days, just after midnight
+    customer("too-old", local(2026, 11, 6, 23, 50))
+    customer(None)  # an anonymous customer, who never registered
+
+    response = get(manager)
+
+    assert tile(response, "new-customers")["count"] == 2
+    html = response.content.decode().split('id="new-customers"')[1].split("</section>")[0]
+    assert ">2<" in html
+    assert f'href="{reverse("lfs_manage_customers")}"' in html
 
 
 # How it is going
