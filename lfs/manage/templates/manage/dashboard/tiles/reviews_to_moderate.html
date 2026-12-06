@@ -8,11 +8,11 @@
         <div class="card-body">
             <p class="h3 fw-bold">{{ data.count|floatformat:"0g" }}</p>
         </div>
-        <div class="card-footer bg-transparent">
+        <div class="card-footer bg-transparent text-end">
             <form method="post" action="{% url 'lfs_apply_review_filters_list' %}">
                 {% csrf_token %}
                 <input type="hidden" name="active" value="0">
-                <button type="submit" class="btn btn-link p-0">{% trans 'Show inactive reviews' %}</button>
+                <button type="submit" class="btn btn-outline-primary btn-sm">{% trans 'Show inactive reviews' %}</button>
             </form>
         </div>
     </section>
