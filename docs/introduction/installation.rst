@@ -98,6 +98,8 @@ Add LFS to an existing Django project
 
     # Without it, django-reviews lets no one review products.
     REVIEWS_MODELS = ["catalog.product"]
+    # Only active products can be reviewed.
+    REVIEWS_IS_REVIEWABLE = "lfs.catalog.utils.is_reviewable"
 
    and the context processor ``lfs.core.context_processors.main`` to ``TEMPLATES``. The shop and the management
    interface show their notices ("You have been logged in.", ...) with Django's messages framework, so keep

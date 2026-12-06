@@ -361,6 +361,12 @@ REVIEWS_MODELS
     Required. The models visitors may review, as ``"app_label.model"``. LFS
     needs ``["catalog.product"]``; without it every review page answers 404.
 
+REVIEWS_IS_REVIEWABLE
+    Required (django-reviews 3.1 or later). The function that decides whether a visitor may review an object. Set
+    it to ``"lfs.catalog.utils.is_reviewable"``: only active products can be reviewed, and the review pages of an
+    inactive product (or of a variant of an inactive product) answer 404 like its product page. Without it the
+    review pages show and accept reviews of inactive products.
+
 REVIEWS_SHOW_PREVIEW
     True or False. If True the user will see a preview of his review.
 

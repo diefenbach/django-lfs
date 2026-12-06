@@ -1,13 +1,18 @@
 """The review form of django-reviews takes a content type and an object id from the URL. An attacker puts in the id of
-another customer's order or account instead of a product's to read that customer's data or attach a review to it."""
+another customer's order or account instead of a product's to read that customer's data or attach a review to it, or
+the id of an inactive (unpublished) product to read it before it is published. Product ids are sequential, so they can
+be enumerated."""
 
 import pytest
+import reviews.utils
 from django.contrib.auth.models import User
 from django.contrib.contenttypes.models import ContentType
 from django.test import Client
 from django.urls import reverse
 from reviews.models import Review
 
+from lfs.catalog.models import Product
+from lfs.catalog.settings import VARIANT
 from lfs.order.models import Order
 
 pytestmark = pytest.mark.django_db
@@ -56,3 +61,55 @@ def test_review_form_still_works_for_a_product(victim, client, product):
 
     assert response.status_code == 302
     assert Review.objects.filter(content_id=product.pk, score=5.0).exists()
+
+
+needs_reviewable_hook = pytest.mark.skipif(
+    not hasattr(reviews.utils, "is_reviewable"),
+    reason="needs django-reviews with the setting REVIEWS_IS_REVIEWABLE (3.1)",
+)
+
+
+@pytest.fixture
+def inactive_product(shop) -> Product:
+    """An unpublished product whose product page is a 404."""
+    return Product.objects.create(name="Secret Spade", slug="secret-spade", active=False)
+
+
+@pytest.fixture
+def variant_of_inactive_parent(inactive_product) -> Product:
+    """An active variant of the unpublished product; it counts as inactive, too."""
+    return Product.objects.create(
+        name="Secret Spade XL", slug="secret-spade-xl", sub_type=VARIANT, parent=inactive_product, active=True
+    )
+
+
+@needs_reviewable_hook
+@pytest.mark.parametrize("fixture", ["inactive_product", "variant_of_inactive_parent"])
+def test_visitor_cannot_read_an_inactive_product_through_the_review_form(client, request, fixture):
+    product = request.getfixturevalue(fixture)
+
+    response = client.get(review_url(Product, product.pk))
+
+    assert response.status_code == 404
+    assert "Secret Spade" not in response.content.decode()
+
+
+@needs_reviewable_hook
+@pytest.mark.parametrize("form", ["add", "re-edit", "preview"])
+def test_visitor_cannot_review_an_inactive_product(client, inactive_product, form):
+    url = {
+        "add": review_url(Product, inactive_product.pk),
+        "re-edit": reverse("reviews_reedit"),
+        "preview": reverse("reviews_preview"),
+    }[form]
+    data = {
+        "content_type_id": ContentType.objects.get_for_model(Product).pk,
+        "content_id": inactive_product.pk,
+        "score": "5.0",
+    }
+
+    response = client.post(url, data)
+
+    assert response.status_code == 404
+    assert "Secret Spade" not in response.content.decode()
+    assert not Review.objects.exists()
