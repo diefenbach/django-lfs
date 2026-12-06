@@ -63,8 +63,8 @@ Moving
 
 Width
     Drag the right or left edge of a tile (on a wide screen); the pointer turns into a double arrow there. A tile
-    at the left or right border of the grid has no edge to drag on that side, except the right edge of a tile as
-    wide as the grid. The dragged edge reaches the column the pointer is in, and the other edge stays where it is;
+    one column wide at the left or right border of the grid has no edge to drag on that side, as it can neither
+    grow nor shrink there. The dragged edge reaches the column the pointer is in, and the other edge stays where it is;
     a tile keeps at least one column. While you drag, a dashed frame shows the new width, and the tiles next to it
     show what happens to them. A tile standing in the cells the dragged tile now takes gets narrower by the cells
     it loses, and one that loses all its cells moves on to the next free cells behind its place, into a new row at

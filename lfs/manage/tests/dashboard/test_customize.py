@@ -118,8 +118,9 @@ def test_the_customize_mode_makes_the_tiles_draggable_and_shows_the_free_cells(m
     assert 'data-key="top-products" draggable="true"' in content
     assert "bi-grip-vertical" not in content  # the whole tile is the handle
     assert "{#" not in content  # no template comment leaks into the page
-    # Top products stands at the left border of the grid, Open orders at the right one: no edge to drag there.
-    assert (content.count('data-edge="start"'), content.count('data-edge="end"')) == (1, 1)
+    # Top products (two columns) stands at the left border and can shrink there; Open orders (one column) stands at
+    # the right one and can neither grow over it nor shrink, so it has no edge there.
+    assert (content.count('data-edge="start"'), content.count('data-edge="end"')) == (2, 1)
     # Every free cell of the used rows and of one more row below, to drop a tile on.
     free = {(0, 2), (0, 3), (1, 0), (1, 1), (1, 2), (2, 0), (2, 1), (2, 2), (2, 3)}
     assert content.count("dashboard-free-cell") == len(free)
@@ -296,21 +297,33 @@ def test_moving_needs_post(manager):
 # Choosing the width of a tile
 
 
-def test_the_customize_mode_gives_the_tiles_edges_to_resize_them_but_not_at_the_border_of_the_grid(manager, admin_user):
-    DashboardSettings.objects.create(user=admin_user, tiles=[{**place("top-products", 0, 0), "width": 3}])
+def test_the_customize_mode_gives_the_tiles_edges_to_resize_them(manager, admin_user):
+    DashboardSettings.objects.create(user=admin_user, tiles=[place("top-products", 0, 1)])
 
     content = customize(manager).content.decode()
 
     assert f'data-resize-url="{reverse("lfs_manage_dashboard_resize")}"' in content
-    assert (content.count('data-edge="start"'), content.count('data-edge="end"')) == (0, 1)
+    assert (content.count('data-edge="start"'), content.count('data-edge="end"')) == (1, 1)
 
 
-def test_a_tile_as_wide_as_the_grid_keeps_its_right_edge_to_be_made_narrower(manager, admin_user):
-    DashboardSettings.objects.create(user=admin_user, tiles=[{**place("top-products", 0, 0), "width": 4}])
+@pytest.mark.parametrize(
+    "col, width, edges",
+    [
+        (0, 1, (0, 1)),  # can neither grow over the left border nor shrink
+        (3, 1, (1, 0)),  # can neither grow over the right border nor shrink
+        (0, 3, (1, 1)),  # shrinks by its left edge
+        (1, 3, (1, 1)),  # shrinks by its right edge
+        (0, 4, (1, 1)),  # as wide as the grid: shrinks by either edge
+    ],
+)
+def test_a_tile_at_the_border_of_the_grid_has_an_edge_there_only_when_it_can_shrink(
+    manager, admin_user, col, width, edges
+):
+    DashboardSettings.objects.create(user=admin_user, tiles=[{**place("top-products", 0, col), "width": width}])
 
     content = customize(manager).content.decode()
 
-    assert (content.count('data-edge="start"'), content.count('data-edge="end"')) == (0, 1)
+    assert (content.count('data-edge="start"'), content.count('data-edge="end"')) == edges
 
 
 def test_a_narrowed_tile_frees_the_cells_it_no_longer_takes(manager, admin_user):

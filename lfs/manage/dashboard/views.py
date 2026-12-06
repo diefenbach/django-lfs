@@ -28,8 +28,8 @@ from lfs.manage.dashboard.tiles import (
 
 class ShownTile(TypedDict):
     """A tile with the data of its snippet, the row and column of its first cell, the number of cells it takes in
-    its row, and which of its edges can be dragged in the customize mode: not the one at the border of the grid,
-    except the right one of a tile as wide as the grid, which could not be made narrower otherwise."""
+    its row, and which of its edges can be dragged in the customize mode: those over which it can grow, and both
+    when it is wider than one column and can shrink; a tile one column wide has no edge at the border of the grid."""
 
     tile: Tile
     data: Mapping[str, object]
@@ -58,8 +58,8 @@ def _grid(request: HttpRequest, editing: bool) -> dict[str, object]:
             "row": p.row,
             "col": p.col,
             "width": p.width,
-            "start_edge": p.col > 0,
-            "end_edge": p.col + p.width < COLUMNS or p.width == COLUMNS,
+            "start_edge": p.col > 0 or p.width > 1,
+            "end_edge": p.col + p.width < COLUMNS or p.width > 1,
         }
         for p in layout
     ]
