@@ -40,6 +40,7 @@ TOP_PRODUCTS = 5
 LATEST_REVIEWS = 5
 SHELF_WARMERS = 5
 SHELF_WARMER_DAYS = 90
+LOW_STOCK = 10
 
 
 class OpenOrders(TypedDict):
@@ -173,6 +174,14 @@ class ShelfWarmer(TypedDict):
     name: str
     stock: float
     last_sold: datetime.datetime | None
+
+
+class LowStockProduct(TypedDict):
+    """A product whose stock runs low, and its stock amount."""
+
+    product_id: int
+    name: str
+    stock: float
 
 
 def revenue_orders() -> QuerySet[Order]:
@@ -467,6 +476,22 @@ def get_shelf_warmers() -> list[ShelfWarmer]:
     return [
         {"product_id": p.pk, "name": p.get_name(), "stock": p.stock_amount, "last_sold": p.last_sold} for p in products
     ]
+
+
+def get_low_stock(threshold: int) -> list[LowStockProduct]:
+    """Returns the 10 products with the least stock among those with a stock amount above zero and up to
+    ``threshold``, least first (then by name).
+
+    Only active products and variants that manage their stock; products out of stock are left out (the tile "Out of
+    stock" counts them), and products with variants count through their variants.
+    """
+    products = (
+        Product.objects.filter(active=True, manage_stock_amount=True, stock_amount__gt=0, stock_amount__lte=threshold)
+        .exclude(sub_type=PRODUCT_WITH_VARIANTS)
+        .select_related("parent")
+        .order_by("stock_amount", "name")[:LOW_STOCK]
+    )
+    return [{"product_id": p.pk, "name": p.get_name(), "stock": p.stock_amount} for p in products]
 
 
 def get_top_products() -> list[TopProduct]:

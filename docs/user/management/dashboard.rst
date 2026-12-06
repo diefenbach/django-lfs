@@ -72,8 +72,8 @@ Width
     the bottom when there are none. The cells a tile no longer takes stay free.
 
 ``Default``
-    At the bottom of the sidebar: restores the default tiles in their default places and widths, after you confirm
-    it with ``Restore default``.
+    At the bottom of the sidebar: restores the default tiles in their default places and widths, and the threshold
+    of ``Low stock``, after you confirm it with ``Restore default``.
 
 ``Done``
     Leaves the customize mode. Everything is saved already.
@@ -140,6 +140,13 @@ Revenue per month against the previous year
     grey one next to it the same month a year earlier. This month runs up to now and is compared with the same month
     a year earlier up to the same moment. Hover over a month or open ``Show values`` for a table of all months with
     the difference to the previous year in percent (``–`` when the previous year had no revenue in that month).
+
+Low stock
+    The 10 products with the least stock among those with a stock amount from 1 up to the threshold, least first.
+    Set the threshold below the list (``Stock amount up to``, 5 until you change it); it belongs to your dashboard.
+    Only active products and variants that manage their stock amount; products out of stock are in ``Out of
+    stock``, and a product with variants counts through its variants. Click a row to open the product. Off by
+    default.
 
 Orders per day against the previous year
     Two columns for each of the last 30 days, today on the right: the colored one is the number of orders of the

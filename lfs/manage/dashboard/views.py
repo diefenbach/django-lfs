@@ -22,6 +22,7 @@ from lfs.manage.dashboard.tiles import (
     move_tile,
     reset_tiles,
     resize_tile,
+    set_low_stock_threshold,
     switch_tiles,
 )
 
@@ -131,6 +132,20 @@ def resize(request: HttpRequest) -> HttpResponse:
     except (KeyError, ValueError):
         return HttpResponseBadRequest("Invalid resize of a dashboard tile")
     return _render_grid(request)
+
+
+@permission_required("core.manage_shop")
+@require_POST
+def low_stock(request: HttpRequest) -> HttpResponse:
+    """Sets the posted ``threshold`` of the tile "Low stock" for the user (see ``set_low_stock_threshold``) and
+    returns the tile. A threshold that is not a number from 1 to ``MAX_LOW_STOCK_THRESHOLD``, or a tile the user does not see, is refused
+    with 400."""
+    try:
+        set_low_stock_threshold(request.user, int(request.POST["threshold"]))
+    except (KeyError, ValueError):
+        return HttpResponseBadRequest("Invalid low stock threshold")
+    tile = next(tile for tile in TILES if tile.key == "low-stock")
+    return render(request, tile.template, {"tile": tile, "data": tile.get_data(request)})
 
 
 @permission_required("core.manage_shop")

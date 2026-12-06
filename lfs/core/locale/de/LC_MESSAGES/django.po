@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 18:37+0100\n"
+"POT-Creation-Date: 2026-12-06 18:40+0100\n"
 "PO-Revision-Date: 2009-02-22 07:20+0100\n"
 "Last-Translator: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -94,7 +94,7 @@ msgstr "Telefon"
 msgid "E-Mail"
 msgstr "E-Mail"
 
-#: cart/models.py:72 manage/models.py:16
+#: cart/models.py:72 manage/models.py:17
 #: manage/templates/manage/carts/cart.html:145
 #: manage/templates/manage/carts/delete_cart.html:19
 #: manage/templates/manage/customers/tabs/_data.html:16
@@ -124,6 +124,7 @@ msgstr "Warenkorb"
 #: catalog/models.py:2602 catalog/models.py:3031
 #: manage/templates/manage/carts/cart.html:174
 #: manage/templates/manage/dashboard/tiles/latest_reviews.html:13
+#: manage/templates/manage/dashboard/tiles/low_stock.html:11
 #: manage/templates/manage/dashboard/tiles/shelf_warmers.html:11
 #: manage/templates/manage/dashboard/tiles/top_products.html:11
 #: manage/templates/manage/properties/tabs/_products.html:9
@@ -534,6 +535,7 @@ msgid "Manage stock amount"
 msgstr "Verwaltung des Lagerbestandes"
 
 #: catalog/models.py:690
+#: manage/templates/manage/dashboard/tiles/low_stock.html:12
 #: manage/templates/manage/dashboard/tiles/shelf_warmers.html:12
 msgid "Stock amount"
 msgstr "Lagerbestand"
@@ -1473,113 +1475,117 @@ msgstr "Ungültige Filterdaten. Bitte prüfen Sie Ihre Eingabe."
 msgid "Customer filters have been reset."
 msgstr "Kundenfilter wurden zurückgesetzt."
 
-#: manage/dashboard/services.py:494
+#: manage/dashboard/services.py:519
 msgid "Good morning"
 msgstr "Guten Morgen"
 
-#: manage/dashboard/services.py:496
+#: manage/dashboard/services.py:521
 msgid "Good afternoon"
 msgstr "Guten Tag"
 
-#: manage/dashboard/services.py:497
+#: manage/dashboard/services.py:522
 msgid "Good evening"
 msgstr "Guten Abend"
 
-#: manage/dashboard/services.py:509
+#: manage/dashboard/services.py:534
 #, python-format
 msgid "%(count)s order to process"
 msgid_plural "%(count)s orders to process"
 msgstr[0] "%(count)s Bestellung zu bearbeiten"
 msgstr[1] "%(count)s Bestellungen zu bearbeiten"
 
-#: manage/dashboard/services.py:510
+#: manage/dashboard/services.py:535
 #, python-format
 msgid "%(count)s review to moderate"
 msgid_plural "%(count)s reviews to moderate"
 msgstr[0] "%(count)s Bewertung zu prüfen"
 msgstr[1] "%(count)s Bewertungen zu prüfen"
 
-#: manage/dashboard/services.py:511
+#: manage/dashboard/services.py:536
 #, python-format
 msgid "%(count)s rating mail is due"
 msgid_plural "%(count)s rating mails are due"
 msgstr[0] "%(count)s Bewertungsmail ist fällig"
 msgstr[1] "%(count)s Bewertungsmails sind fällig"
 
-#: manage/dashboard/services.py:515
+#: manage/dashboard/services.py:540
 #, python-format
 msgid "%(count)s product is out of stock"
 msgid_plural "%(count)s products are out of stock"
 msgstr[0] "%(count)s Produkt ist ausverkauft"
 msgstr[1] "%(count)s Produkte sind ausverkauft"
 
-#: manage/dashboard/tiles.py:125
+#: manage/dashboard/tiles.py:134
 msgid "Greeting"
 msgstr "Begrüßung"
 
-#: manage/dashboard/tiles.py:126 manage/orders/forms.py:24
+#: manage/dashboard/tiles.py:135 manage/orders/forms.py:24
 msgid "Open orders"
 msgstr "Offene Bestellungen"
 
-#: manage/dashboard/tiles.py:129
+#: manage/dashboard/tiles.py:138
 msgid "Reviews to moderate"
 msgstr "Zu prüfende Bewertungen"
 
-#: manage/dashboard/tiles.py:134 manage/products/forms.py:63
+#: manage/dashboard/tiles.py:143 manage/products/forms.py:63
 msgid "Out of stock"
 msgstr "Nicht vorrätig"
 
-#: manage/dashboard/tiles.py:137
+#: manage/dashboard/tiles.py:146
 msgid "Due rating mails"
 msgstr "Fällige Bewertungsmails"
 
-#: manage/dashboard/tiles.py:142
+#: manage/dashboard/tiles.py:151
 msgid "Revenue today"
 msgstr "Umsatz heute"
 
-#: manage/dashboard/tiles.py:143
+#: manage/dashboard/tiles.py:152
 msgid "Revenue this month"
 msgstr "Umsatz diesen Monat"
 
-#: manage/dashboard/tiles.py:144
+#: manage/dashboard/tiles.py:153
 msgid "Revenue this year"
 msgstr "Umsatz dieses Jahr"
 
-#: manage/dashboard/tiles.py:147
+#: manage/dashboard/tiles.py:156
 msgid "Revenue per day of the last 30 days"
 msgstr "Umsatz pro Tag der letzten 30 Tage"
 
-#: manage/dashboard/tiles.py:155
+#: manage/dashboard/tiles.py:164
 msgid "Revenue per month against the previous year"
 msgstr "Umsatz pro Monat im Vergleich zum Vorjahr"
 
-#: manage/dashboard/tiles.py:163
+#: manage/dashboard/tiles.py:172
 msgid "Average order value this year"
 msgstr "Durchschnittlicher Bestellwert dieses Jahr"
 
-#: manage/dashboard/tiles.py:170
+#: manage/dashboard/tiles.py:179
 msgid "New customers of the last 30 days"
 msgstr "Neue Kunden der letzten 30 Tage"
 
-#: manage/dashboard/tiles.py:174
+#: manage/dashboard/tiles.py:183
 msgid "Latest orders"
 msgstr "Neueste Bestellungen"
 
-#: manage/dashboard/tiles.py:177
+#: manage/dashboard/tiles.py:186
 msgid "Top products of the last 30 days"
 msgstr "Top-Produkte der letzten 30 Tage"
 
-#: manage/dashboard/tiles.py:182
+#: manage/dashboard/tiles.py:191
 msgid "Latest reviews"
 msgstr "Neueste Bewertungen"
 
-#: manage/dashboard/tiles.py:185
+#: manage/dashboard/tiles.py:194
 msgid "Shelf warmers: not sold for 90 days"
 msgstr "Ladenhüter: seit 90 Tagen nicht verkauft"
 
-#: manage/dashboard/tiles.py:192
+#: manage/dashboard/tiles.py:201
 msgid "Orders per day against the previous year"
 msgstr "Bestellungen pro Tag im Vergleich zum Vorjahr"
+
+#: manage/dashboard/tiles.py:206
+msgid "Low stock"
+msgstr "Niedriger Bestand"
 
 #: manage/dashboard/weather.py:40
 msgid "Clear sky"
@@ -1691,11 +1697,15 @@ msgstr "Hersteller wurde angelegt."
 msgid "Manufacturer has been deleted."
 msgstr "Hersteller wurde gelöscht."
 
-#: manage/models.py:18 manage/templates/manage/dashboard/tiles.html:26
+#: manage/models.py:19 manage/templates/manage/dashboard/tiles.html:26
 msgid "Tiles"
 msgstr "Kacheln"
 
-#: manage/models.py:21 manage/models.py:22
+#: manage/models.py:20
+msgid "Low stock threshold"
+msgstr "Schwelle für niedrigen Bestand"
+
+#: manage/models.py:23 manage/models.py:24
 msgid "Dashboard settings"
 msgstr "Dashboard-Einstellungen"
 
@@ -3214,6 +3224,15 @@ msgstr "Zu prüfen"
 #: manage/templates/manage/dashboard/tiles/latest_reviews.html:31
 msgid "No reviews yet."
 msgstr "Noch keine Bewertungen."
+
+#: manage/templates/manage/dashboard/tiles/low_stock.html:26
+#, python-format
+msgid "No products with a stock amount from 1 to %(threshold)s."
+msgstr "Keine Produkte mit einem Lagerbestand von 1 bis %(threshold)s."
+
+#: manage/templates/manage/dashboard/tiles/low_stock.html:34
+msgid "Stock amount up to"
+msgstr "Lagerbestand bis"
 
 #: manage/templates/manage/dashboard/tiles/new_customers.html:8
 msgid "Customers who registered in the shop."
