@@ -204,7 +204,7 @@ def test_the_drag_image_shows_all_selected_rows(manager_page: Page, list_page: L
 
     image = manager_page.locator(".product-drag-image tr[data-id]")
     expect(image).to_have_count(3)
-    assert [text.split("\t")[1].strip() for text in image.all_inner_texts()] == ["Apple", "Banana", "Cherry"]
+    assert [name.strip() for name in image.locator("a").all_inner_texts()] == ["Apple", "Banana", "Cherry"]
     manager_page.mouse.up()
 
 
@@ -294,3 +294,68 @@ def test_the_products_can_be_limited_to_active_ones_together_with_the_search(
     manager_page.get_by_role("searchbox").fill("")
     expect(row(products(manager_page), "Cherry")).to_be_visible()
     expect(row(products(manager_page), "Apricot")).to_have_count(0)
+
+
+def names_shown(table: Locator) -> list[str]:
+    """The product names of a list's rows as the page shows them."""
+    return [name.strip() for name in table.locator("tr[data-id] a").all_inner_texts()]
+
+
+def test_dragged_products_are_still_in_the_list_in_their_order_after_a_reload(
+    manager_page: Page, list_page: ListPage
+) -> None:
+    picked(list_page, "Lamp", "Table")
+    for name in ("Apple", "Banana", "Cherry"):
+        product(name)
+    manager_page.goto(list_page.url)
+
+    click_row(manager_page, products(manager_page), "Apple")
+    click_row(manager_page, products(manager_page), "Cherry", ["ControlOrMeta"])
+    drag(manager_page, row(products(manager_page), "Apple"), row(picks(manager_page), "Lamp"), "/add")
+    expect(row(picks(manager_page), "Cherry")).to_be_visible()
+    manager_page.reload()
+
+    assert names_shown(picks(manager_page)) == ["Lamp", "Apple", "Cherry", "Table"]
+    assert names_shown(products(manager_page)) == ["Banana"]
+
+
+# SortableJS drags without the browser's drag and drop (its "fallback") on touch screens; then it never asks for the
+# drag data, which the page must not depend on.
+FALLBACK = """
+document.addEventListener("DOMContentLoaded", () => {
+    const create = Sortable.create;
+    Sortable.create = (el, options) => create(el, Object.assign({}, options, {forceFallback: true}));
+});
+"""
+
+
+def test_dragging_without_the_browsers_drag_and_drop_saves_the_rows(manager_page: Page, list_page: ListPage) -> None:
+    picked(list_page, "Lamp", "Table")
+    for name in ("Apple", "Banana", "Cherry"):
+        product(name)
+    manager_page.add_init_script(FALLBACK)
+    manager_page.goto(list_page.url)
+
+    click_row(manager_page, products(manager_page), "Apple")
+    click_row(manager_page, products(manager_page), "Cherry", ["ControlOrMeta"])
+    drag(manager_page, row(products(manager_page), "Apple"), row(picks(manager_page), "Lamp"), "/add")
+
+    expect(row(picks(manager_page), "Cherry")).to_be_visible()
+    assert stored(list_page) == ["Lamp", "Apple", "Cherry", "Table"]
+
+
+def test_a_product_dragged_over_the_list_fits_its_columns(manager_page: Page, list_page: ListPage) -> None:
+    """While dragging, the product's row stands in the list as a preview; with fewer cells it would be shifted."""
+    picked(list_page, "Lamp")
+    product("Apple")
+    manager_page.goto(list_page.url)
+
+    box = row(picks(manager_page), "Lamp").bounding_box()
+    assert box is not None
+    move_to(manager_page, row(products(manager_page), "Apple"), box["x"] + 50, box["y"] + box["height"] - 3)
+
+    preview = picks(manager_page).locator("tr", has_text="Apple")
+    expect(preview).to_have_count(1)
+    columns = manager_page.locator("#sortable-table").locator("xpath=..").locator("thead th").count()
+    assert preview.locator("td").count() == columns
+    manager_page.mouse.up()
