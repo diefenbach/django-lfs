@@ -42,7 +42,8 @@ Title
 Link
     The target of the action: a path of the shop (e.g. ``/page/imprint/``), a full URL, or a ``mailto:`` link.
 
-Click ``Save`` to save the changes.
+As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
+changes, ``Cancel`` discards them.
 
 See also
 ========

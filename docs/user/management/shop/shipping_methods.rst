@@ -51,14 +51,15 @@ Delivery time
 Price Calculator
     Whether the price includes the tax (``Price includes tax``) or excludes it (``Price excludes tax``).
 
-Click ``Save shipping method`` to save the changes.
+As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
+changes, ``Cancel`` discards them.
 
 Criteria
 --------
 
 The shipping method is offered to customers only if all its criteria are met, e.g. a country, a cart price, or a
-weight. Click ``Add criterion``, select the type, operator and value of each criterion, and click ``Save
-criteria``.
+weight. Click ``Add criterion``, select the type, operator and value of each criterion, and click ``Save`` at the
+bottom of the screen. The plus button of a row adds another criterion below it, the trash can removes the row.
 
 Please see :ref:`How to manage shipping methods <how_to_shipping_method_criteria>` for examples.
 
@@ -71,7 +72,7 @@ criteria are all met applies; if none applies, the default price of the ``Data``
 * ``Add Price`` adds a price.
 * Change ``Priority`` and ``Price`` in the list and click ``Update Prices``; select prices and click ``Delete
   Selected`` to delete them.
-* ``Edit Criteria`` opens the criteria of a price.
+* ``Edit Criteria`` opens the criteria of a price in a dialog; save them with ``Save Criteria``.
 
 Please see :ref:`How to manage shipping methods <how_to_shipping_method_prices>` for examples.
 

@@ -16,7 +16,8 @@ This section describes the preferences of the shop (``Shop / Preferences``).
 Data
 ====
 
-Click ``Save Shop Data`` to save the changes of this tab.
+As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
+changes, ``Cancel`` discards them.
 
 General
 -------
@@ -91,7 +92,8 @@ Default Values
 .. image:: /images/manage_shop_default_values.png
    :alt: The Default Values tab of the shop preferences
 
-Click ``Save Default Values`` to save the changes of this tab.
+As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
+changes, ``Cancel`` discards them.
 
 Price Calculator
 ----------------
@@ -157,7 +159,8 @@ Format
     The format of the order number. ``%d`` stands for the number, ``%04d`` for the number with at least four
     digits, e.g. ``ACME-%04d`` gives ``ACME-0001``.
 
-Click ``Save Order Numbers`` to save the changes.
+As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
+changes, ``Cancel`` discards them.
 
 .. index:: SEO
 
@@ -166,7 +169,8 @@ Click ``Save Order Numbers`` to save the changes.
 SEO
 ===
 
-This tab is used to optimize the start page for search engines. Click ``Save SEO Data`` to save the changes.
+This tab is used to optimize the start page for search engines. As soon as you change a field, ``Save`` and
+``Cancel`` appear at the bottom of the screen: ``Save`` saves the changes, ``Cancel`` discards them.
 
 Meta title
     Displayed in the title tag of the start page. The default is ``<name>``, the name of the shop.

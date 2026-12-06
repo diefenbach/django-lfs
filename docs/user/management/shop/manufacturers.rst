@@ -42,9 +42,10 @@ Description
     The detailed description, displayed on the manufacturer's page.
 
 Image
-    The logo of the manufacturer.
+    The logo of the manufacturer. Check ``Delete image`` beside the ``Current Image`` to remove it.
 
-Click ``Save Manufacturer Data`` to save the changes.
+As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
+changes, ``Cancel`` discards them.
 
 Products
 --------
@@ -62,8 +63,8 @@ Remove products
 SEO
 ---
 
-This tab is used to optimize the manufacturer's page for search engines. Click ``Save SEO Settings`` to save the
-changes.
+This tab is used to optimize the manufacturer's page for search engines. As soon as you change a field, ``Save`` and
+``Cancel`` appear at the bottom of the screen: ``Save`` saves the changes, ``Cancel`` discards them.
 
 Meta title
     Displayed in the title tag of the manufacturer's page. The default is ``<name>``, the name of the manufacturer.

@@ -13,8 +13,9 @@ blocks, or descriptions.
 List
 ====
 
-Shows all global images, the newest first. Search them by the beginning of their title, click an image to see a preview with its size, and select images
-(or ``Toggle all``) to delete them with ``Delete selected``, after a confirmation.
+Shows all global images, the newest first. Search them by the beginning of their title, click an image to see a
+preview with its size, and select images (or ``Toggle all``) to delete them with ``Delete selected``, after a
+confirmation.
 
 Upload
 ======
