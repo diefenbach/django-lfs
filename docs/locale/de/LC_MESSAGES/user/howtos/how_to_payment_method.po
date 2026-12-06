@@ -1,0 +1,124 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2009-2026, Kai Diefenbach, et al.
+# This file is distributed under the same license as the django-lfs package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-lfs 1.8\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 12:20+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: django-lfs\n"
+"Language: de\n"
+"Language-Team: German\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "How To Manage Payment Methods"
+msgstr "Zahlungsweisen verwalten"
+
+msgid ""
+"In this how-to you set up cash on delivery: only for customers in "
+"Germany, and with a fee of 3.50."
+msgstr ""
+"In dieser Anleitung richten Sie Nachnahme ein: nur für Kunden in "
+"Deutschland und mit einer Gebühr von 3.50."
+
+msgid "Edit the payment method"
+msgstr "Die Zahlungsweise bearbeiten"
+
+msgid ""
+"``lfs_init`` has already created ``Cash on delivery``; other payment "
+"methods you add with ``Add Payment Method`` in the same way."
+msgstr ""
+"``lfs_init`` hat ``Cash on delivery`` bereits angelegt; weitere "
+"Zahlungsweisen fügen Sie auf dieselbe Weise mit ``Bezahlmethode "
+"hinzufügen`` hinzu."
+
+msgid "Go to ``Shop / Payment Methods`` and select ``Cash on delivery``."
+msgstr "Öffnen Sie ``Shop / Zahlungsweisen`` und wählen Sie ``Cash on delivery``."
+
+msgid ""
+"On the ``Data`` tab check ``Active``, enter a ``Description`` for the "
+"checkout, the ``Price`` ``3.50`` (the fee), and select its ``Tax``. Leave"
+" ``Module`` empty: no online provider processes the payment. ``Type`` "
+"stays ``Plain``, so the checkout asks for no bank account or card."
+msgstr ""
+"Haken Sie im Tab ``Daten`` ``Aktiv`` an, geben Sie eine ``Beschreibung`` "
+"für die Kasse und als ``Preis`` ``3.50`` (die Gebühr) ein und wählen Sie "
+"die ``Mehrwertsteuer``. Lassen Sie ``Modul`` leer: Kein Online-Anbieter "
+"wickelt die Zahlung ab. ``Typ`` bleibt ``Einfach``, die Kasse fragt also "
+"weder nach Bankkonto noch nach Karte."
+
+msgid "Click ``Save payment method``."
+msgstr "Klicken Sie auf ``Save payment method``."
+
+msgid "Restrict it with criteria"
+msgstr "Mit Kriterien einschränken"
+
+msgid ""
+"The payment method is offered only if all its criteria are met. Here: the"
+" customer's country is Germany."
+msgstr ""
+"Die Zahlungsweise wird nur angeboten, wenn alle ihre Kriterien erfüllt "
+"sind. Hier: Das Land des Kunden ist Deutschland."
+
+msgid "The Criteria tab of a payment method with a country criterion"
+msgstr "Der Tab Kriterien einer Zahlungsweise mit einem Länderkriterium"
+
+msgid "Go to the ``Criteria`` tab and click ``Add criterion``. A new row appears."
+msgstr ""
+"Öffnen Sie den Tab ``Kriterien`` und klicken Sie auf ``Kriterium "
+"hinzufügen``. Eine neue Zeile erscheint."
+
+msgid ""
+"Select the ``Type`` ``Country`` and the ``Operator`` ``Is selected``, and"
+" select ``Germany`` in the list of values. The list offers the shipping "
+"countries of the shop."
+msgstr ""
+"Wählen Sie als ``Typ`` ``Land`` und als ``Operator`` ``Ist ausgewählt`` "
+"und wählen Sie in der Liste der Werte ``Deutschland``. Die Liste bietet "
+"die Lieferländer des Shops an."
+
+msgid "Click ``Save criteria``."
+msgstr "Klicken Sie auf ``Save criteria``."
+
+msgid ""
+"The plus button of a row adds another criterion below it, the trash can "
+"removes the row; both take effect with ``Save criteria``."
+msgstr ""
+"Die Plus-Schaltfläche einer Zeile fügt darunter ein weiteres Kriterium "
+"hinzu, der Papierkorb entfernt die Zeile; beides wird mit ``Save "
+"criteria`` wirksam."
+
+msgid "Prices depending on criteria"
+msgstr "Preise abhängig von Kriterien"
+
+msgid ""
+"Like shipping methods, payment methods can have more prices, each with "
+"its own criteria, e.g. no fee from a cart price of 100. The ``Prices`` "
+"tab works exactly like the one of shipping methods: see :ref:`the "
+"shipping how-to <how_to_shipping_method_prices>`."
+msgstr ""
+"Wie Lieferarten können auch Zahlungsweisen weitere Preise haben, jeder "
+"mit eigenen Kriterien, zum Beispiel keine Gebühr ab einem Warenkorbwert "
+"von 100. Der Tab ``Preise`` funktioniert genau wie der bei Lieferarten: "
+"siehe :ref:`die Anleitung zu Lieferarten "
+"<how_to_shipping_method_prices>`."
+
+msgid "See Also"
+msgstr "Siehe auch"
+
+msgid ":ref:`Manage payment methods <payment_methods_management>`"
+msgstr ":ref:`Zahlungsweisen verwalten <payment_methods_management>`"
+
+msgid ":doc:`how_to_paypal`"
+msgstr ":doc:`how_to_paypal`"
+
+msgid ":ref:`Criteria in general <criteria_concepts>`"
+msgstr ":ref:`Kriterien allgemein <criteria_concepts>`"
+
