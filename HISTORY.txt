@@ -45,6 +45,10 @@ Changed
 * Management: the help link (with a question mark icon) and a new user menu with the logout stand at the right
   edge of the header; the quick links are labelled "Quick links". The Shop menu no longer lists the Dashboard, which
   has its own link in the menu bar.
+* Management: the header shows the shop's name at the left edge.
+* Management: the header fits into the window at every width: while the menus stand in one row (from 992 pixels),
+  ``Go to shop``, the quick links, the help and the user menu show only their icons, with their names as tooltips,
+  and the menus stand closer below 1200 pixels. Before, the header reached out of the window at some widths.
 * Management: the dashboard chart of the revenue per day ("Revenue per day against the previous year") shows the
   same dates a year earlier as a grey column next to each of the last 30 days, in its tooltips and in its table of
   values.
