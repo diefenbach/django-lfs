@@ -17,7 +17,7 @@ Upgrading from 1.8 to 1.9
 
 #. The dashboard counts the orders in the states of LFS as open (submitted, paid, prepared, payment failed, payment
    flagged). If ``LFS_EXTRA_ORDER_STATES`` reuses one of their numbers, the dashboard counts its orders under the
-   state of LFS. LFS uses the numbers 0 to 7; give your own states numbers from 8 on.
+   state of LFS. Give your own states numbers of 20 or higher, as recommended for the setting.
 
 Upgrading from 1.7 to 1.8
 =========================
