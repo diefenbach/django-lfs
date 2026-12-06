@@ -26,7 +26,7 @@
             </dd>
             
             <dt class="col-sm-4">{% trans "Total" %}:</dt>
-            <dd class="col-sm-8">{{ order.price|floatformat:2 }} {{ order.currency }}</dd>
+            <dd class="col-sm-8">{{ order.price|floatformat:"2g" }} {{ order.currency }}</dd>
             
             <dt class="col-sm-4">{% trans "Status" %}:</dt>
             <dd class="col-sm-8">{{ order.get_state_display }}</dd>

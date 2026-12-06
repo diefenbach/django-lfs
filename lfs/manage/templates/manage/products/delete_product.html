@@ -25,7 +25,7 @@
             <dt class="col-sm-4">{% trans "Price" %}:</dt>
             <dd class="col-sm-8">
                 {% if product.price %}
-                    {{ product.price|floatformat:2 }} {{ product.currency }}
+                    {{ product.price|floatformat:"2g" }} {{ product.currency }}
                 {% else %}
                     -
                 {% endif %}

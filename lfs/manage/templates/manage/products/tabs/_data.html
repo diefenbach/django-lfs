@@ -154,7 +154,7 @@
                     <div class="col-md-4">
                         <span class="form-control-plaintext">
                             {% if product.is_variant %}
-                                {{ product.parent.price|floatformat:2 }} €
+                                {{ product.parent.price|floatformat:"2g" }} €
                             {% endif %}
                         </span>
                     </div>
@@ -237,7 +237,7 @@
                         </div>
                         <div class="col-md-4">
                             <span class="form-control-plaintext">
-                                {{ product.parent.for_sale_price|floatformat:2 }} €
+                                {{ product.parent.for_sale_price|floatformat:"2g" }} €
                             </span>
                         </div>
                     </div>
