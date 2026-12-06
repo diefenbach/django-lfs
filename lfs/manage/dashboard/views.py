@@ -81,9 +81,10 @@ def _switches(request: HttpRequest) -> list[SwitchedSection]:
     ]
 
 
-def _render_customize(request: HttpRequest) -> HttpResponse:
-    """The dashboard in the customize mode: the tiles with drag handles and the sidebar with the switches."""
-    context = {"sections": _sections(request), "switches": _switches(request), "editing": True}
+def _render_customize(request: HttpRequest, opening: bool = False) -> HttpResponse:
+    """The dashboard in the customize mode: the tiles with drag handles and the sidebar with the switches. The
+    sidebar slides in when the mode is ``opening``."""
+    context = {"sections": _sections(request), "switches": _switches(request), "editing": True, "opening": opening}
     return render(request, "manage/dashboard/tiles.html", context)
 
 
@@ -106,7 +107,7 @@ def customize(request: HttpRequest) -> HttpResponse:
         except ValueError:
             return HttpResponseBadRequest("Unknown dashboard tile")
         return render(request, "manage/dashboard/sections.html", {"sections": _sections(request), "editing": True})
-    return _render_customize(request)
+    return _render_customize(request, opening=True)
 
 
 @permission_required("core.manage_shop")

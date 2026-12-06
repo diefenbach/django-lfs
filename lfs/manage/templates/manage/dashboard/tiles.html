@@ -15,15 +15,23 @@
     </div>
 
     {% if editing %}
-    <div class="d-flex gap-4 align-items-start">
+    <style>
+        /* The sidebar slides in from the right when the customize mode opens. */
+        @keyframes dashboard-sidebar-in {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: none; opacity: 1; }
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            .dashboard-sidebar-opening { animation: dashboard-sidebar-in 0.3s ease-out; }
+        }
+    </style>
+    <div class="d-flex gap-4 align-items-start" style="overflow-x: clip;">
         <div class="flex-grow-1" style="min-width: 0;">
             {% include "manage/dashboard/sections.html" %}
         </div>
-        <aside id="dashboard-sidebar" class="card border-0 shadow-sm flex-shrink-0 position-sticky" style="width: 20rem; top: 5rem;">
-            <div class="card-header bg-primary-subtle">
-                <h2 class="h6 mb-0"><i class="bi bi-sliders me-1"></i>{% trans 'Tiles' %}</h2>
-            </div>
-            <div class="card-body">
+        <aside id="dashboard-sidebar" class="flex-shrink-0 position-sticky border-start border-2 ps-4{% if opening %} dashboard-sidebar-opening{% endif %}" style="width: 20rem; top: 5rem;">
+            <h2 class="h5 mb-3"><i class="bi bi-sliders me-1"></i>{% trans 'Tiles' %}</h2>
+            <div>
                 <p class="small text-muted">{% trans 'Switch on the tiles you want to see. Drag the tiles by their handle to sort them.' %}</p>
                 <form id="dashboard-switches" hx-post="{% url 'lfs_manage_dashboard_customize' %}" hx-trigger="change"
                       hx-target="#dashboard-sections" hx-swap="outerHTML">
@@ -41,7 +49,7 @@
                     {% endfor %}
                 </form>
             </div>
-            <div class="card-footer bg-transparent">
+            <div class="border-top pt-3 mt-3">
                 <form hx-post="{% url 'lfs_manage_dashboard_reset' %}" hx-target="#dashboard" hx-swap="outerHTML">
                     {% csrf_token %}
                     <button type="submit" class="btn btn-outline-secondary btn-sm">{% trans 'Reset' %}</button>
