@@ -178,17 +178,44 @@ def get_visible_tiles(user: AbstractBaseUser | AnonymousUser) -> list[Tile]:
     return [by_key[key] for key in settings.tiles if key in by_key]
 
 
-def save_visible_tiles(user: AbstractBaseUser | AnonymousUser, keys: Iterable[str]) -> None:
-    """Stores ``keys`` as the tiles ``user`` sees, in this order; a key given twice is stored once.
-
-    Raises ``ValueError`` for a key that is not in ``TILES``; nothing is stored then.
-    """
+def _known_keys(keys: Iterable[str]) -> list[str]:
+    """``keys`` without repetitions; raises ``ValueError`` for a key that is not in ``TILES``."""
     by_key = _tiles_by_key()
     unique = list(dict.fromkeys(keys))
     unknown = [key for key in unique if key not in by_key]
     if unknown:
         raise ValueError(f"Unknown dashboard tiles: {', '.join(unknown)}")
-    DashboardSettings.objects.update_or_create(user_id=user.pk, defaults={"tiles": unique})
+    return unique
+
+
+def switch_tiles(user: AbstractBaseUser | AnonymousUser, keys: Iterable[str]) -> None:
+    """Shows ``user`` exactly the tiles ``keys``, whatever their order: tiles already shown keep their place, tiles
+    switched on are added at the end in the order of ``TILES``.
+
+    Raises ``ValueError`` for a key that is not in ``TILES``; nothing is stored then.
+    """
+    on = set(_known_keys(keys))
+    current = [tile.key for tile in get_visible_tiles(user)]
+    added = [tile.key for tile in TILES if tile.key in on and tile.key not in current]
+    _store(user, [key for key in current if key in on] + added)
+
+
+def sort_tiles(user: AbstractBaseUser | AnonymousUser, keys: Iterable[str]) -> None:
+    """Puts the tiles ``user`` sees into the order of ``keys``. Shown tiles that ``keys`` leaves out (such as one
+    whose condition hid it on the page) keep their place; keys of tiles the user does not see are ignored, so
+    sorting never switches a tile on.
+
+    Raises ``ValueError`` for a key that is not in ``TILES``; nothing is stored then.
+    """
+    current = [tile.key for tile in get_visible_tiles(user)]
+    moved = [key for key in _known_keys(keys) if key in current]
+    # The moved tiles take the places they had among themselves, in their new order.
+    new_order = iter(moved)
+    _store(user, [next(new_order) if key in moved else key for key in current])
+
+
+def _store(user: AbstractBaseUser | AnonymousUser, keys: list[str]) -> None:
+    DashboardSettings.objects.update_or_create(user_id=user.pk, defaults={"tiles": keys})
 
 
 def reset_tiles(user: AbstractBaseUser | AnonymousUser) -> None:

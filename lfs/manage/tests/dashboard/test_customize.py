@@ -1,11 +1,13 @@
 """Each shop manager chooses which dashboard tiles they see and in which order, tested through real requests: the
-defaults without settings, the edit mode, saving visibility and order, reset, refused keys, another user's settings
-and the permission. Tiles the manager hides are not computed."""
+defaults without settings, switching tiles on and off in the list of all tiles (Customize), sorting the tiles on the
+dashboard itself, reset, refused keys, another user's settings and the permission. Tiles the manager hides are not
+computed."""
 
 import pytest
 from django.contrib.auth.models import User
 from django.urls import reverse
 
+from lfs.catalog.models import Product
 from lfs.manage.dashboard import services
 from lfs.manage.dashboard.tiles import TILES
 from lfs.manage.models import DashboardSettings
@@ -13,6 +15,16 @@ from lfs.manage.models import DashboardSettings
 pytestmark = pytest.mark.django_db
 
 DEFAULT_KEYS = [tile.key for tile in TILES if tile.default]
+DEFAULT_STATUS = [
+    "revenue-today",
+    "revenue-month",
+    "revenue-year",
+    "average-order-value",
+    "revenue-per-day",
+    "revenue-per-month",
+    "latest-orders",
+    "top-products",
+]
 
 
 def shown(response) -> dict[str, list[str]]:
@@ -20,12 +32,23 @@ def shown(response) -> dict[str, list[str]]:
     return {section["key"]: [item["tile"].key for item in section["tiles"]] for section in response.context["sections"]}
 
 
+def stored(user: User) -> list[str]:
+    return DashboardSettings.objects.get(user=user).tiles
+
+
 def dashboard(client):
     return client.get(reverse("lfs_manage_dashboard"))
 
 
-def save(client, keys: list[str]):
+def switch_on(client, keys: list[str]):
     return client.post(reverse("lfs_manage_dashboard_customize"), {"tiles": keys})
+
+
+def sort(client, keys: list[str]):
+    return client.post(reverse("lfs_manage_dashboard_sort"), {"tiles": keys})
+
+
+# The defaults
 
 
 def test_without_settings_the_dashboard_shows_the_default_tiles_in_their_order(manager):
@@ -33,114 +56,139 @@ def test_without_settings_the_dashboard_shows_the_default_tiles_in_their_order(m
 
     assert sections == {
         "todo": ["open-orders", "reviews-to-moderate", "out-of-stock", "due-rating-mails"],
-        "status": [
-            "revenue-today",
-            "revenue-month",
-            "revenue-year",
-            "average-order-value",
-            "revenue-per-day",
-            "revenue-per-month",
-            "latest-orders",
-            "top-products",
-        ],
+        "status": DEFAULT_STATUS,
     }
     assert not DashboardSettings.objects.exists()
 
 
-def test_the_customize_mode_shows_every_tile_with_a_switch_and_a_handle(manager, admin_user):
+def test_a_tile_that_is_off_by_default_is_not_shown(manager):
+    assert "new-customers" not in sum(shown(dashboard(manager)).values(), [])
+
+
+# Customize: switching tiles on and off
+
+
+def test_customize_lists_every_tile_with_a_switch_by_section(manager, admin_user):
     DashboardSettings.objects.create(user=admin_user, tiles=["top-products", "open-orders"])
 
     response = manager.get(reverse("lfs_manage_dashboard_customize"))
 
-    # The tiles themselves, visible ones first in their order, hidden ones after them in their section.
-    assert shown(response) == {
-        "todo": ["open-orders", "reviews-to-moderate", "out-of-stock", "due-rating-mails"],
-        "status": [
-            "top-products",
-            "revenue-today",
-            "revenue-month",
-            "revenue-year",
-            "average-order-value",
-            "revenue-per-day",
-            "revenue-per-month",
-            "latest-orders",
-            "new-customers",
-        ],
-    }
     content = response.content.decode()
     for tile in TILES:
-        assert f'id="{tile.key}"' in content
-    assert content.count('class="bi bi-grip-vertical') == len(TILES)
-    # Only the visible tiles are switched on.
+        assert f'value="{tile.key}"' in content
+        assert str(tile.title) in content
+    todo, status = content.split('data-section="todo"')[1].split('data-section="status"')
+    assert 'value="open-orders"' in todo and 'value="open-orders"' not in status
+    assert 'value="new-customers"' in status
     assert 'value="top-products" checked' in content
     assert 'value="open-orders" checked' in content
-    assert 'value="revenue-today" checked' not in content
     assert content.count(" checked") == 2
 
 
-def test_the_customize_mode_shows_a_tile_whose_condition_is_not_met(manager):
-    # No product manages its stock, so the dashboard hides "Out of stock"; to switch it, it must be there.
-    content = manager.get(reverse("lfs_manage_dashboard_customize")).content.decode()
+def test_customize_computes_no_tile(manager, mocker):
+    spies = [mocker.spy(services, name) for name in ("get_open_orders", "get_period_revenue", "get_top_products")]
 
-    assert 'id="out-of-stock"' in content
-    assert 'value="out-of-stock" checked' in content
+    manager.get(reverse("lfs_manage_dashboard_customize"))
 
-
-def test_the_dashboard_itself_has_no_switches_or_handles(manager):
-    content = dashboard(manager).content.decode()
-
-    assert 'name="tiles"' not in content
-    assert "bi-grip-vertical" not in content
+    assert [spy.call_count for spy in spies] == [0, 0, 0]
 
 
-def test_saving_stores_the_visible_tiles_in_their_order_and_shows_them(manager, admin_user):
-    response = save(manager, ["top-products", "due-rating-mails", "revenue-today", "open-orders"])
+def test_switching_on_a_tile_adds_it_to_the_end_of_its_section(manager, admin_user):
+    response = switch_on(manager, [*DEFAULT_KEYS, "new-customers"])
 
-    assert DashboardSettings.objects.get(user=admin_user).tiles == [
-        "top-products",
-        "due-rating-mails",
-        "revenue-today",
-        "open-orders",
-    ]
-    assert shown(response) == {"todo": ["due-rating-mails", "open-orders"], "status": ["top-products", "revenue-today"]}
-    assert shown(dashboard(manager)) == shown(response)
+    assert stored(admin_user) == [*DEFAULT_KEYS, "new-customers"]
+    assert shown(response)["status"] == [*DEFAULT_STATUS, "new-customers"]
+    assert shown(dashboard(manager))["status"] == [*DEFAULT_STATUS, "new-customers"]
 
 
-def test_saving_twice_replaces_the_settings(manager, admin_user):
-    save(manager, ["open-orders"])
-    save(manager, ["latest-orders", "revenue-year"])
+def test_switching_tiles_off_keeps_the_order_of_the_others(manager, admin_user):
+    DashboardSettings.objects.create(user=admin_user, tiles=["top-products", "revenue-today", "open-orders"])
 
-    assert DashboardSettings.objects.get(user=admin_user).tiles == ["latest-orders", "revenue-year"]
+    # The posted order does not matter: the switches only say which tiles are on.
+    switch_on(manager, ["open-orders", "revenue-today", "new-customers", "top-products"])
+    assert stored(admin_user) == ["top-products", "revenue-today", "open-orders", "new-customers"]
+
+    switch_on(manager, ["open-orders", "top-products"])
+    assert stored(admin_user) == ["top-products", "open-orders"]
 
 
-def test_hiding_every_tile_leaves_the_sections_empty(manager, admin_user):
-    response = save(manager, [])
+def test_switching_every_tile_off_leaves_the_sections_empty(manager, admin_user):
+    response = switch_on(manager, [])
 
-    assert DashboardSettings.objects.get(user=admin_user).tiles == []
+    assert stored(admin_user) == []
     assert shown(response) == {"todo": [], "status": []}
     content = response.content.decode()
     assert "To do" in content and "How it is going" in content
 
 
-def test_saving_an_unknown_key_is_refused_and_keeps_the_settings(manager, admin_user):
+def test_switching_on_an_unknown_key_is_refused_and_keeps_the_settings(manager, admin_user):
     DashboardSettings.objects.create(user=admin_user, tiles=["open-orders"])
 
-    response = save(manager, ["revenue-today", "no-such-tile"])
+    response = switch_on(manager, ["revenue-today", "no-such-tile"])
 
     assert response.status_code == 400
-    assert DashboardSettings.objects.get(user=admin_user).tiles == ["open-orders"]
-
-
-def test_a_key_posted_twice_is_stored_once(manager, admin_user):
-    save(manager, ["open-orders", "revenue-today", "open-orders"])
-
-    assert DashboardSettings.objects.get(user=admin_user).tiles == ["open-orders", "revenue-today"]
+    assert stored(admin_user) == ["open-orders"]
 
 
 def test_unknown_stored_keys_are_ignored(manager, admin_user):
     DashboardSettings.objects.create(user=admin_user, tiles=["removed-tile", "revenue-year", "open-orders"])
 
     assert shown(dashboard(manager)) == {"todo": ["open-orders"], "status": ["revenue-year"]}
+
+
+# Sorting on the dashboard
+
+
+def test_every_shown_tile_has_a_drag_handle_and_no_switch(manager):
+    content = dashboard(manager).content.decode()
+
+    # Out of stock is not shown: no product manages its stock.
+    assert content.count('class="bi bi-grip-vertical') == len(DEFAULT_KEYS) - 1
+    assert 'name="tiles"' not in content
+
+
+def test_sorting_stores_the_new_order_of_the_shown_tiles(manager, admin_user):
+    Product.objects.create(name="Lamp", slug="lamp", manage_stock_amount=True, stock_amount=0)
+    status = ["top-products", *DEFAULT_STATUS[:-1]]
+
+    response = sort(manager, ["due-rating-mails", "open-orders", "out-of-stock", "reviews-to-moderate", *status])
+
+    assert response.status_code == 204
+    assert stored(admin_user) == ["due-rating-mails", "open-orders", "out-of-stock", "reviews-to-moderate", *status]
+    assert shown(dashboard(manager))["status"] == status
+
+
+def test_sorting_keeps_a_tile_in_its_place_that_the_page_did_not_show(manager, admin_user):
+    # Out of stock is switched on but not shown (no product manages its stock), so the page does not post it.
+    DashboardSettings.objects.create(user=admin_user, tiles=["open-orders", "out-of-stock", "due-rating-mails"])
+
+    sort(manager, ["due-rating-mails", "open-orders"])
+
+    assert stored(admin_user) == ["due-rating-mails", "out-of-stock", "open-orders"]
+
+
+def test_sorting_does_not_switch_tiles_on(manager, admin_user):
+    DashboardSettings.objects.create(user=admin_user, tiles=["open-orders", "revenue-today"])
+
+    sort(manager, ["new-customers", "revenue-today", "open-orders"])
+
+    assert stored(admin_user) == ["revenue-today", "open-orders"]
+
+
+def test_sorting_an_unknown_key_is_refused(manager, admin_user):
+    DashboardSettings.objects.create(user=admin_user, tiles=["open-orders", "revenue-today"])
+
+    response = sort(manager, ["revenue-today", "no-such-tile", "open-orders"])
+
+    assert response.status_code == 400
+    assert stored(admin_user) == ["open-orders", "revenue-today"]
+
+
+def test_sorting_needs_post(manager):
+    assert manager.get(reverse("lfs_manage_dashboard_sort")).status_code == 405
+
+
+# Reset, other users, permission
 
 
 def test_reset_restores_the_defaults(manager, admin_user):
@@ -152,14 +200,19 @@ def test_reset_restores_the_defaults(manager, admin_user):
     assert sum(shown(response).values(), []) == DEFAULT_KEYS
 
 
-def test_saving_leaves_another_users_settings_alone(manager, admin_user):
-    other = User.objects.create_user("other", is_staff=True, is_superuser=True)
-    DashboardSettings.objects.create(user=other, tiles=["top-products"])
+def test_reset_needs_post(manager):
+    assert manager.get(reverse("lfs_manage_dashboard_reset")).status_code == 405
 
-    save(manager, ["open-orders"])
+
+def test_changes_leave_another_users_settings_alone(manager, admin_user):
+    other = User.objects.create_user("other", is_staff=True, is_superuser=True)
+    DashboardSettings.objects.create(user=other, tiles=["top-products", "revenue-today"])
+
+    switch_on(manager, ["open-orders", "revenue-today", "top-products"])
+    sort(manager, ["top-products", "revenue-today", "open-orders"])
     manager.post(reverse("lfs_manage_dashboard_reset"))
 
-    assert DashboardSettings.objects.get(user=other).tiles == ["top-products"]
+    assert stored(other) == ["top-products", "revenue-today"]
     assert not DashboardSettings.objects.filter(user=admin_user).exists()
 
 
@@ -184,6 +237,7 @@ def test_hidden_tiles_are_not_computed(manager, admin_user, mocker):
             "get_monthly_revenue",
             "get_latest_orders",
             "get_top_products",
+            "get_new_customers",
         )
     ]
     reviews = mocker.spy(services, "get_reviews_to_moderate")
@@ -199,20 +253,19 @@ def test_hidden_tiles_are_not_computed(manager, admin_user, mocker):
     [
         ("get", "lfs_manage_dashboard_customize"),
         ("post", "lfs_manage_dashboard_customize"),
+        ("post", "lfs_manage_dashboard_sort"),
         ("post", "lfs_manage_dashboard_reset"),
     ],
 )
 def test_a_user_without_the_manage_permission_is_refused(client, shop, method, url_name):
     customer = User.objects.create_user("customer", password="secret")
-    DashboardSettings.objects.create(user=customer, tiles=["open-orders"])
+    DashboardSettings.objects.create(user=customer, tiles=["open-orders", "revenue-today"])
     client.force_login(customer)
 
-    response = getattr(client, method)(reverse(url_name), {"tiles": ["revenue-today"]} if method == "post" else {})
+    response = getattr(client, method)(
+        reverse(url_name), {"tiles": ["revenue-today", "open-orders"]} if method == "post" else {}
+    )
 
     assert response.status_code == 302
     assert "login" in response["Location"]
-    assert DashboardSettings.objects.get(user=customer).tiles == ["open-orders"]
-
-
-def test_customizing_only_accepts_post_for_reset(manager):
-    assert manager.get(reverse("lfs_manage_dashboard_reset")).status_code == 405
+    assert DashboardSettings.objects.get(user=customer).tiles == ["open-orders", "revenue-today"]

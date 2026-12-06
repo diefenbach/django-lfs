@@ -1,47 +1,21 @@
 {% load i18n %}
-{# The tiles by section. In the customize mode (editing) every tile, also the hidden ones, carries a switch and a #}
-{# drag handle (tile_controls.html); the switches belong to the form #dashboard-settings, which posts the switched #}
-{# on tiles in the order they stand. The tile's own forms and links stay outside of it. #}
-<div id="dashboard"{% if editing %} class="dashboard-editing"{% endif %}>
+{# The tiles the user chose, by section. Each tile is dragged by its handle (tile_controls.html) within its section; #}
+{# dashboard.js then posts the keys of the shown tiles in their new order to data-sort-url. #}
+<div id="dashboard" data-sort-url="{% url 'lfs_manage_dashboard_sort' %}">
+    {% csrf_token %}
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
         <h1 class="h2 mb-0">{% trans 'Dashboard' %}</h1>
-        {% if editing %}
-        <div class="d-flex gap-2">
-            <form id="dashboard-settings" method="post" action="{% url 'lfs_manage_dashboard_customize' %}"
-                  hx-post="{% url 'lfs_manage_dashboard_customize' %}" hx-target="#dashboard" hx-swap="outerHTML">
-                {% csrf_token %}
-                <button type="submit" class="btn btn-primary btn-sm">{% trans 'Save' %}</button>
-            </form>
-            <form method="post" action="{% url 'lfs_manage_dashboard_reset' %}"
-                  hx-post="{% url 'lfs_manage_dashboard_reset' %}" hx-target="#dashboard" hx-swap="outerHTML">
-                {% csrf_token %}
-                <button type="submit" class="btn btn-outline-secondary btn-sm">{% trans 'Reset' %}</button>
-            </form>
-            <a class="btn btn-link btn-sm" href="{% url 'lfs_manage_dashboard' %}">{% trans 'Cancel' %}</a>
-        </div>
-        {% else %}
         <button type="button" class="btn btn-outline-secondary btn-sm"
                 hx-get="{% url 'lfs_manage_dashboard_customize' %}" hx-target="#dashboard" hx-swap="outerHTML">
             <i class="bi bi-sliders me-1"></i>{% trans 'Customize' %}
         </button>
-        {% endif %}
     </div>
-    {% if editing %}
-    <style>
-        /* Tiles are dragged by their handle; their links and forms do nothing meanwhile. Switched off ones fade. */
-        .dashboard-editing .card-body { pointer-events: none; }
-        .dashboard-editing section.card { outline: 1px dashed var(--bs-border-color); }
-        .dashboard-editing section.card:has(.form-check-input:not(:checked)) { opacity: 0.5; }
-        .dashboard-editing .sortable-ghost { opacity: 0.3; }
-    </style>
-    <p class="text-muted">{% trans 'Switch the tiles you want to see on and drag them by their handle into the order you like.' %}</p>
-    {% endif %}
 
     {% for section in sections %}
     <h2 class="h4 mb-3 text-muted">{{ section.title }}</h2>
     <div class="row mb-4" data-section="{{ section.key }}">
         {% for item in section.tiles %}
-        {% include item.tile.template with tile=item.tile data=item.data visible=item.visible %}
+        {% include item.tile.template with tile=item.tile data=item.data %}
         {% empty %}
         <p class="text-muted">{% trans 'No tiles shown here.' %}</p>
         {% endfor %}
