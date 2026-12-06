@@ -69,7 +69,7 @@ def test_manager_adds_updates_and_deletes_an_option(manager_page: Page, colour: 
 
     manager_page.get_by_placeholder("Option name").fill("Red")
     manager_page.get_by_placeholder("0.00").fill("1.50")
-    manager_page.locator("button[value=add]").click()
+    manager_page.get_by_role("button", name="Add", exact=True).click()
 
     expect(manager_page.get_by_text("Option has been added.")).to_be_visible()
     expect(option_row(manager_page, "Red")).to_be_visible()
@@ -78,14 +78,14 @@ def test_manager_adds_updates_and_deletes_an_option(manager_page: Page, colour: 
     row = option_row(manager_page, "Red")
     row.locator('input[name="name"]').fill("Dark red")
     row.locator('input[name="price"]').fill("2.5")
-    row.locator("button[value=update]").click()
+    row.get_by_role("button", name="Save option").click()
 
     expect(manager_page.get_by_text("Option has been updated.")).to_be_visible()
     expect(option_row(manager_page, "Dark red")).to_be_visible()
     assert list(colour.options.values_list("name", "price")) == [("Dark red", 2.5)]
 
     manager_page.once("dialog", lambda dialog: dialog.accept())
-    option_row(manager_page, "Dark red").locator(".delete-option-btn").click()
+    option_row(manager_page, "Dark red").get_by_role("button", name="Delete option").click()
 
     expect(option_row(manager_page, "Dark red")).to_have_count(0)
     assert not colour.options.exists()

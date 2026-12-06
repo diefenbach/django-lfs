@@ -203,7 +203,7 @@
                                                     </td>
                                                     <td>
                                                         <button type="submit" name="action" value="add" class="btn btn-sm btn-success">
-                                                            <i class="bi bi-plus"></i> {% trans 'Add' %}
+                                                            <i class="bi bi-plus" aria-hidden="true"></i> {% trans 'Add' %}
                                                         </button>
                                                     </td>
                                                 </form>
@@ -229,16 +229,19 @@
                                                                value="{{ option.price }}"/>
                                                     </td>
                                                     <td>
-                                                        <button type="submit" name="action" value="update" class="btn btn-sm btn-primary me-1">
-                                                            <i class="bi bi-save"></i>
+                                                        <button type="submit" name="action" value="update" class="btn btn-sm btn-primary me-1"
+                                                                aria-label="{% trans 'Save option' %}" title="{% trans 'Save option' %}">
+                                                            <i class="bi bi-save" aria-hidden="true"></i>
                                                         </button>
                                                         <button type="button" 
                                                                 class="btn btn-sm btn-outline-danger delete-option-btn"
+                                                                aria-label="{% trans 'Delete option' %}"
+                                                                title="{% trans 'Delete option' %}"
                                                                 hx-delete="{% url 'lfs_delete_property_option' option.id %}"
                                                                 hx-confirm="{% trans 'Do you really want to delete this option?' %}"
                                                                 hx-target="closest tr"
                                                                 hx-swap="outerHTML swap:0.5s">
-                                                            <i class="bi bi-trash"></i>
+                                                            <i class="bi bi-trash" aria-hidden="true"></i>
                                                         </button>
                                                     </td>
                                                 </form>
