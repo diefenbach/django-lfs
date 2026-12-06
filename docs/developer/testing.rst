@@ -17,7 +17,8 @@ lfs-gtm) skip themselves when the add-on is not installed; they are marked with
 
 The tests of an app live in its folder ``tests/``, e.g. ``lfs/catalog/tests/test_products.py``; those of the
 management in ``lfs/manage/tests/<area>/``. End-to-end tests in a browser are in ``tests_e2e/`` and run with
-``bin/test-e2e``.
+``bin/test-e2e``, in parallel on all CPU cores. To watch the browser, run them in one process:
+``bin/test-e2e -n 0 --headed --slowmo 500``.
 
 Examples
 ========
