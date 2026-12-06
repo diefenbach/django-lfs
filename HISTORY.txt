@@ -1,13 +1,14 @@
 HISTORY
 =======
 
-1.7.0 (unreleased)
+1.7.0 (2026-12-06)
 ==================
 
 Upgrading
 
-* Requires django-reviews 3.0. Add ``REVIEWS_MODELS = ["catalog.product"]`` to your settings; without it every
-  review page answers 404 and customers cannot review products.
+* Requires django-reviews 3.1. Add ``REVIEWS_MODELS = ["catalog.product"]`` and
+  ``REVIEWS_IS_REVIEWABLE = "lfs.catalog.utils.is_reviewable"`` to your settings; without the first every review
+  page answers 404, without the second inactive products can be reviewed.
 * Remove ``SESSION_SERIALIZER = "lfs.core.pickle_serializer.PickleSerializer"`` from your settings; sessions are
   stored as JSON. Sessions stored before the upgrade are lost (customers log in again, filters and sorting are
   reset; carts stay). ``request.session["order"]`` holds the order's id instead of the order.
@@ -21,7 +22,8 @@ Upgrading
 * Themes that override templates or scripts of the default theme may need changes (cart, base, mails, thank-you
   page, ``product.js``, review preview); the upgrade notes list every step and template.
 
-.. TODO vouchers/reviewable
+* Removing the voucher in the checkout requires POST (``lfs/checkout/voucher_inline.html`` has a button now). New
+  voucher numbers have 10 letters by default; stored voucher options keep their length.
 
 Added
 
@@ -39,8 +41,9 @@ Added
 
 Changed
 
-* Requires django-reviews 3.0 (was 2.0), which lets visitors review only the models listed in
-  ``REVIEWS_MODELS``.
+* Requires django-reviews 3.1 (was 2.0), which lets visitors review only the models listed in
+  ``REVIEWS_MODELS`` and only objects that ``REVIEWS_IS_REVIEWABLE`` allows.
+* New voucher numbers have 10 letters by default (was 5).
 * Sessions are stored with Django's default JSON serializer.
 * Shop notices (logged in, added to cart, errors, ...) use Django's messages framework with levels; ``lfs/base.html``
   shows every message on every page as a dismissible alert that fades out after five seconds (paused on hover and
@@ -83,6 +86,11 @@ Fixed
 
 * Security: the review form no longer shows or reviews any object by content type and id, such as another
   customer's order or e-mail address; it accepts products only (fixed in django-reviews 3.0).
+* Security: the review pages of an inactive product (or a variant of one) showed its name, image and URL and
+  accepted reviews; they answer 404 now (``lfs.catalog.utils.is_reviewable``).
+* Security: voucher numbers could be guessed without limit; the checkout refuses further numbers after ten refused
+  ones per session and hour.
+* Security: removing the voucher in the checkout changed state on GET; it requires POST now.
 * Security: sessions were pickled, so a known ``SECRET_KEY`` let a forged session run code on the server.
 * Security: add to cart, delete cart item, logout, refresh cart and add accessory to cart changed state on GET, so
   an ``<img>`` on a foreign page could fill or empty a customer's cart or log them out; GET answers 405 now.

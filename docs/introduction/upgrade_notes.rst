@@ -13,9 +13,14 @@ Upgrading from 1.6 to 1.7
 Settings
 --------
 
-#. LFS requires django-reviews 3.0, which lets visitors review only the models listed in the setting
-   ``REVIEWS_MODELS``. Add ``REVIEWS_MODELS = ["catalog.product"]`` to your settings; without it every review
-   page answers 404 and customers cannot review products.
+#. LFS requires django-reviews 3.1, which lets visitors review only the models listed in the setting
+   ``REVIEWS_MODELS`` and asks the project whether an object may be reviewed. Add to your settings::
+
+       REVIEWS_MODELS = ["catalog.product"]
+       REVIEWS_IS_REVIEWABLE = "lfs.catalog.utils.is_reviewable"
+
+   Without ``REVIEWS_MODELS`` every review page answers 404 and customers cannot review products; without
+   ``REVIEWS_IS_REVIEWABLE`` inactive products can be reviewed and their review pages show them.
 
 #. Remove ``SESSION_SERIALIZER = "lfs.core.pickle_serializer.PickleSerializer"`` from your settings; LFS stores
    its sessions with Django's default JSON serializer now, and ``lfs.core.pickle_serializer`` is gone. A pickled
@@ -52,6 +57,10 @@ Shop behaviour
 #. The sorting (``set_sorting``) needs a CSRF token and keeps only values of ``SORTING_MAP``; other values are
    ignored. The forms of the default theme already send both.
 
+#. Voucher numbers: the checkout refuses further numbers after ten refused ones per session within an hour. New
+   voucher numbers have 10 letters by default (was 5); a shop whose voucher options are stored keeps its length,
+   raise it under Vouchers > Options.
+
 Your own code
 -------------
 
@@ -59,8 +68,9 @@ Your own code
    ``render_to_message_response`` or ``lfs_quote`` calls ``messages.success(request, ...)`` (or ``error``,
    ``warning``) and returns a redirect instead.
 
-#. Links or scripts that open ``/logout/``, ``/add-to-cart/``, ``/delete-cart-item/<id>/``, ``/refresh-cart/`` or
-   ``/add-accessory-to-cart/<id>/`` with GET must POST with a CSRF token; GET answers 405.
+#. Links or scripts that open ``/logout/``, ``/add-to-cart/``, ``/delete-cart-item/<id>/``, ``/refresh-cart/``,
+   ``/add-accessory-to-cart/<id>/`` or ``/checkout/delete-voucher`` with GET must POST with a CSRF token; GET
+   answers 405.
 
 #. Add-ons that register a ``ProductTab`` pass the tab's view, ``view=MyTabView.as_view()``, instead of
    ``url_name=``. LFS serves the view under ``/manage/product/<id>/tabs/<key>/`` and checks the ``manage_shop``
@@ -126,7 +136,9 @@ versions. The steps:
 #. The carousel uses swiper 12, whose arrows are SVG icons; a theme with its own carousel styles checks them
    (the default theme sets ``--swiper-navigation-size`` and the offsets in ``_swiper.scss``).
 
-.. TODO vouchers/reviewable
+#. ``lfs/checkout/voucher_inline.html``: the link that removes the voucher is a
+   ``<button type="button" data-url="{% url 'lfs_delete_voucher' %}" class="delete-voucher ...">`` now, which the
+   current ``checkout.js`` posts with the CSRF token.
 
 Upgrading from 1.5 to 1.6
 =========================
