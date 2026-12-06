@@ -36,11 +36,13 @@ def test_dashboard_shows_the_figures_and_its_links_lead_to_the_lists(manager_pag
     expect(orders.get_by_role("row")).to_have_count(2)  # the header and the paid order
 
     page.goto("/manage/dashboard/")
-    page.get_by_role("link", name="LFS-1").click()
+    # A click anywhere in a row of the latest orders or the top products opens the order or the product (the link
+    # lies over the whole row, so the click is forced onto the spot of another cell).
+    page.locator("#latest-orders").get_by_role("row", name="LFS-1").get_by_text("100.00").click(force=True)
     expect(page).to_have_url(f"/manage/order/{paid.id}/")
 
     page.goto("/manage/dashboard/")
-    page.get_by_role("link", name="Rose Bush").click()
+    page.locator("#top-products").get_by_role("row", name="Rose Bush").get_by_role("cell").last.click(force=True)
     expect(page).to_have_url(f"/manage/product/{rose_bush.id}/data/")
 
 

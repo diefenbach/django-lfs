@@ -17,8 +17,9 @@
                 </thead>
                 <tbody>
                     {% for order in data.orders %}
-                    <tr>
-                        <td><a href="{% url 'lfs_manage_order' order.id %}">{% if order.number %}{{ order.number }}{% else %}#{{ order.id }}{% endif %}</a></td>
+                    {# The link stretches over the whole row: a click anywhere in it opens the order. #}
+                    <tr class="position-relative">
+                        <td><a class="stretched-link text-reset text-decoration-none" href="{% url 'lfs_manage_order' order.id %}">{% if order.number %}{{ order.number }}{% else %}#{{ order.id }}{% endif %}</a></td>
                         <td>{{ order.created|date:"D" }}, {{ order.created|date:"SHORT_DATETIME_FORMAT" }}</td>
                         <td class="text-end">{{ order.price|currency }}</td>
                         <td class="text-end"><span class="badge bg-primary-subtle text-primary">{{ order.get_state_display }}</span></td>

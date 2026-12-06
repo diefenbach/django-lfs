@@ -139,12 +139,12 @@ Revenue per month against the previous year
     a year earlier up to the same moment. Hover over a month or open ``Show values`` for a table of all months.
 
 Latest orders
-    The 10 newest orders of any state with number, date, total and state. Click a number to open the order. The list
-    shows no customer data.
+    The 10 newest orders of any state with number, date, total and state. Click a row to open the order. The list shows
+    no customer data.
 
 Top products of the last 30 days
     The 5 products sold most often in the last 30 days, by quantity, among orders that count as revenue. Products
-    with the same quantity are ordered by name. Click a product to open it.
+    with the same quantity are ordered by name. Click a row to open the product.
 
 New customers of the last 30 days
     The number of customers who registered in the shop in the last 30 days including today. Customers who order
