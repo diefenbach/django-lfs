@@ -62,6 +62,25 @@ def test_management_help_link_points_into_the_public_docs_by_default(admin_clien
     assert 'href="https://docs.django-lfs.com/user/management/customer/customers.html"' in content
 
 
+def test_management_help_link_points_into_the_german_public_docs_in_a_german_shop(
+    admin_client, shop, without_lfs_settings, settings
+):
+    settings.LANGUAGE_CODE = "de"
+
+    content = admin_client.get(reverse("lfs_manage_customers")).content.decode()
+
+    assert 'href="https://docs.django-lfs.com/de/user/management/customer/customers.html"' in content
+
+
+def test_management_help_link_keeps_the_projects_own_docs_in_a_german_shop(admin_client, shop, settings):
+    settings.LANGUAGE_CODE = "de"
+    settings.LFS_DOCS = "https://docs.example.com/lfs/"
+
+    content = admin_client.get(reverse("lfs_manage_customers")).content.decode()
+
+    assert 'href="https://docs.example.com/lfs/user/management/customer/customers.html"' in content
+
+
 def test_management_shows_no_help_link_when_the_docs_are_switched_off(admin_client, shop, settings):
     settings.LFS_DOCS = ""
 
