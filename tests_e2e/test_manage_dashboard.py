@@ -106,20 +106,24 @@ def test_manager_lays_out_the_dashboard_on_its_grid(manager_page: Page, manager)
     expect(cell(page, "top-products")).to_have_attribute("data-row", "5")
     expect(free_cell(page, 4, 0)).to_have_count(1)
     expect(free_cell(page, 4, 1)).to_have_count(1)
-    expect(cell(page, "latest-orders")).to_have_attribute("data-row", "2")
+    expect(cell(page, "latest-orders")).to_have_attribute("data-row", "3")
 
     # A tile dropped on another one swaps with it.
     drag(page, "revenue-today", cell(page, "due-rating-mails"))
     expect(cell(page, "revenue-today")).to_have_attribute("data-col", "0")
     expect(cell(page, "due-rating-mails")).to_have_attribute("data-col", "1")
 
-    # A tile switched off leaves its cell free; switched on again, it goes into the first free cell it fits into.
+    # A small tile switched on goes into the first free cell, next to the latest orders; switched off, it leaves its
+    # cell free, and switched on again, it goes back there.
     switch = page.locator("#dashboard-sidebar").get_by_role("switch", name="New customers of the last 30 days")
+    switch.check()
+    expect(cell(page, "new-customers")).to_have_attribute("data-row", "3")
+    expect(cell(page, "new-customers")).to_have_attribute("data-col", "3")
     switch.uncheck()
     expect(cell(page, "new-customers")).to_have_count(0)
+    expect(free_cell(page, 3, 3)).to_have_count(1)
     switch.check()
-    expect(cell(page, "new-customers")).to_have_attribute("data-row", "2")
-    expect(cell(page, "new-customers")).to_have_attribute("data-col", "1")
+    expect(cell(page, "new-customers")).to_have_attribute("data-col", "3")
 
     # A tile widened by dragging its right edge makes its neighbour narrower, already while dragging.
     grab_edge(page, "revenue-per-day", cell(page, "revenue-month"))  # into column 2
@@ -129,7 +133,7 @@ def test_manager_lays_out_the_dashboard_on_its_grid(manager_page: Page, manager)
     expect(cell(page, "revenue-per-month")).to_have_attribute("data-col", "3")
 
     # A neighbour that loses all its cells makes way: it moves on to the next free cell behind it.
-    grab_edge(page, "latest-orders", cell(page, "due-rating-mails"), edge="start")  # into column 1
+    grab_edge(page, "latest-orders", cell(page, "revenue-year"))  # into column 3
     expect(cell(page, "new-customers")).to_have_class(re.compile(r"\bdashboard-making-way\b"))
     release(page)
     expect(cell(page, "latest-orders")).to_have_attribute("data-col", "1")
@@ -172,7 +176,8 @@ def test_manager_lays_out_the_dashboard_on_its_grid(manager_page: Page, manager)
     expect(modal).to_be_hidden()
 
     expect(cell(page, "top-products")).to_have_count(0)
-    expect(cell(page, "new-customers")).to_have_attribute("data-row", "2")
+    expect(cell(page, "new-customers")).to_have_count(0)
+    expect(cell(page, "latest-orders")).to_have_attribute("data-col", "1")
     assert not DashboardSettings.objects.filter(user=manager).exists()
 
 
@@ -238,3 +243,41 @@ def test_the_last_free_cells_can_be_scrolled_above_the_footer(manager_page: Page
     footer = page.locator("footer").bounding_box()
     assert last and footer
     assert last["y"] + last["height"] <= footer["y"]  # the fixed footer covers none of it
+
+
+def test_escape_leaves_the_customize_mode_unless_a_dialog_is_open(manager_page: Page) -> None:
+    page = manager_page
+    page.goto("/manage/dashboard/")
+    page.get_by_role("button", name="Customize").click()
+    expect(page.locator("#dashboard-sidebar")).to_be_visible()
+
+    # With the dialog of Default open, Escape closes only the dialog.
+    page.locator("#dashboard-sidebar").get_by_role("button", name="Default").click()
+    modal = page.get_by_role("dialog", name="Restore the default layout?")
+    expect(modal).to_be_focused()  # shown completely
+    page.keyboard.press("Escape")
+    expect(modal).to_be_hidden()
+    expect(page.locator("#dashboard-sidebar")).to_be_visible()
+
+    # A switch that has the focus does not keep Escape from leaving.
+    page.locator("#dashboard-sidebar").get_by_role("switch").first.focus()
+    page.keyboard.press("Escape")
+    expect(page.locator("#dashboard-sidebar")).to_have_count(0)
+    expect(page.get_by_role("button", name="Customize")).to_be_visible()
+
+
+def test_the_low_stock_threshold_is_set_at_the_tile(manager_page: Page, manager) -> None:
+    Product.objects.create(name="Lamp", slug="lamp", active=True, manage_stock_amount=True, stock_amount=3)
+    Product.objects.create(name="Sofa", slug="sofa", active=True, manage_stock_amount=True, stock_amount=8)
+    switch_tiles(manager, ["low-stock"])
+    page = manager_page
+    page.goto("/manage/dashboard/")
+    tile = page.locator("#low-stock")
+    expect(tile.get_by_role("row")).to_have_count(2)  # the header and the lamp
+
+    tile.get_by_label("Stock amount up to").fill("10")
+    tile.get_by_label("Stock amount up to").press("Enter")
+
+    expect(page.locator("#low-stock").get_by_role("row", name="Sofa")).to_be_visible()
+    page.reload()
+    expect(page.locator("#low-stock").get_by_label("Stock amount up to")).to_have_value("10")

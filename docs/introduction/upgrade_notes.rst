@@ -10,8 +10,8 @@ list of changes is in the :doc:`release_notes`.
 Upgrading from 1.9.0 to 1.9.1
 =============================
 
-#. Run ``python manage.py migrate``: LFS 1.9.1 adds a table for the dashboard settings of each user (``manage.0001``)
-   and the field ``City`` to the shop (``core.0008``).
+#. Run ``python manage.py migrate``: LFS 1.9.1 adds a table for the dashboard settings of each user (``manage.0001``
+   and ``manage.0002``) and the field ``City`` to the shop (``core.0008``).
 
 #. The dashboard has a new tile ``Greeting`` at the top left. Users who never customized their dashboard see it at
    once; the others switch it on under ``Customize``. Enter the shop's ``City`` under Shop › Preferences to see the

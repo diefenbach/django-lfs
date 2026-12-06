@@ -5,6 +5,7 @@ the top products. The clock is fixed at 14:00 on 6 December 2026 in Berlin. Whic
 midnight is tested in lfs/manage/tests/test_local_day.py."""
 
 import datetime
+import re
 
 import pytest
 from django.contrib.auth.models import User
@@ -179,7 +180,8 @@ def customer(username: str | None, joined: datetime.datetime | None = None) -> C
     return Customer.objects.create(user=user)
 
 
-def test_counts_the_customers_registered_in_the_last_30_days(manager):
+def test_counts_the_customers_registered_in_the_last_30_days(manager, admin_user):
+    show_all_tiles(admin_user)
     customer("today", local(2026, 12, 6, 9, 0))
     customer("first-day", local(2026, 11, 7, 0, 10))  # the first of the 30 days, just after midnight
     customer("too-old", local(2026, 11, 6, 23, 50))
@@ -298,7 +300,7 @@ def test_revenue_per_day_of_the_last_30_days(manager):
     assert (days[-1]["y"], days[-1]["height"]) == (6, 48)
     assert days[1]["height"] == 0
     assert days[0]["height"] == round(48 * 70 / 100)
-    assert (chart.count("<rect class=\"this-year\""), chart.count("<rect class=\"previous-year\"")) == (30, 30)
+    assert (chart.count('<rect class="this-year"'), chart.count('<rect class="previous-year"')) == (30, 30)
     assert chart.count("<title>") == 30
 
 
@@ -353,6 +355,40 @@ def test_revenue_per_day_is_scaled_to_the_best_day_of_both_years(manager):
     assert '<td class="text-end">100.00 EUR</td><td class="text-end">0.00 EUR</td>' in values
 
 
+def test_orders_per_day_of_the_last_30_days_against_the_previous_year(manager, admin_user):
+    show_all_tiles(admin_user)
+    for minute in range(4):
+        order(PAID, 10, local(2026, 12, 6, 9, minute))  # today, the best day
+    order(SENT, 10, local(2026, 12, 6, 15, 0))  # today, after this moment (the fixed clock)
+    order(CANCELED, 10, local(2026, 12, 6, 9, 30))  # canceled: no order that counts
+    order(PAID, 10, local(2025, 12, 6, 9, 0))  # the same date a year earlier, before this moment
+    order(PAID, 10, local(2025, 12, 6, 16, 0))  # the same date a year earlier, after this moment
+    order(PAID, 10, local(2026, 11, 7, 0, 10))  # the first of the 30 days
+    order(PAID, 10, local(2025, 11, 7, 0, 10))
+    order(PAID, 10, local(2025, 11, 7, 0, 20))
+    order(PAID, 10, local(2026, 11, 6, 23, 50))  # before the 30 days
+
+    response = get(manager)
+
+    chart = tile(response, "orders-per-day")["chart"]
+    days = chart["days"]
+    assert (days[0]["day"], days[-1]["day"]) == (datetime.date(2026, 11, 7), datetime.date(2026, 12, 6))
+    assert [(d["orders"], d["previous"]) for d in (days[0], days[1], days[-1])] == [(1, 2), (0, 0), (4, 1)]
+    assert chart["chart_max"] == 4
+    # Scaled to the best day of both years (today, 4 orders) reaching the top.
+    assert (days[-1]["height"], days[0]["previous_height"]) == (48, 24)
+    html = response.content.decode().split('id="orders-per-day"')[1].split("</section>")[0]
+    svg = html.split("<svg")[1].split("</svg>")[0]
+    assert (svg.count('class="this-year"'), svg.count('class="previous-year"')) == (30, 30)
+    # The values show the change against the previous year, none without orders a year earlier.
+    assert [d["change"] for d in (days[0], days[1], days[-1])] == [-50, None, 300]
+    rows = [
+        re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", row)).strip()
+        for row in re.findall(r"<tr>(.*?)</tr>", html.split("<details")[1], re.S)
+    ]
+    assert rows[1].endswith("1 2 -50 %") and rows[2].endswith("0 0 –") and rows[-1].endswith("4 1 +300 %")
+
+
 def test_revenue_per_month_of_the_last_12_months_against_the_previous_year(manager):
     order(PAID, 100, local(2026, 1, 15, 9, 0))
     order(PAID, 40, local(2025, 1, 20, 9, 0))  # January of the previous year
@@ -380,6 +416,25 @@ def test_revenue_per_month_of_the_last_12_months_against_the_previous_year(manag
     assert "100.00 EUR" in chart
 
 
+def test_the_values_of_the_monthly_chart_show_the_change_against_the_previous_year(manager):
+    order(PAID, 100, local(2026, 1, 15, 9, 0))
+    order(PAID, 40, local(2025, 1, 20, 9, 0))
+    order(PAID, 20, local(2026, 12, 1, 9, 0))
+    order(PAID, 30, local(2025, 12, 3, 9, 0))
+    order(PAID, 10, local(2026, 6, 1, 9, 0))  # no revenue a year earlier
+
+    table = get(manager).content.decode().split('id="monthly-revenue-chart"')[1].split("</table>")[0]
+    rows = {
+        month: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", row)).strip()
+        for row in re.findall(r"<tr>(.*?)</tr>", table, re.S)
+        if (month := re.search(r"<td>(\w+) 2026</td>", row)) and (month := month.group(1))
+    }
+    assert rows["January"].endswith("+150 %")
+    assert rows["December"].endswith("-33 %")
+    assert rows["June"].endswith("–")  # no percentage without revenue a year earlier
+    assert rows["May"].endswith("–")
+
+
 # Lists
 
 
@@ -399,8 +454,102 @@ def test_lists_the_last_10_orders_without_customer_data(manager):
         assert personal not in content
 
 
+def created(product: Product, days_ago: int) -> Product:
+    Product.objects.filter(pk=product.pk).update(creation_date=NOW - datetime.timedelta(days=days_ago))
+    return product
+
+
+def test_lists_the_shelf_warmers_with_the_most_stock_not_sold_in_90_days(manager, admin_user):
+    show_all_tiles(admin_user)
+
+    def stocked(name: str, amount: float, days_ago: int = 200, **kwargs) -> Product:
+        fields = {"active": True, "manage_stock_amount": True, "stock_amount": amount, **kwargs}
+        return created(product(name, **fields), days_ago)
+
+    lamp, chair, desk = stocked("Lamp", 3), stocked("Chair", 7), stocked("Desk", 3)
+    sofa, bed, rug, vase = stocked("Sofa", 1), stocked("Bed", 2), stocked("Rug", 4), stocked("Vase", 9)
+    order(SENT, created=local(2026, 6, 1, 9, 0), items=[(desk, 1)])  # sold before the 90 days
+    order(PAID, created=local(2026, 11, 1, 9, 0), items=[(vase, 1)])  # sold within the 90 days
+    order(CANCELED, created=local(2026, 11, 1, 9, 0), items=[(rug, 1)])  # a canceled order sells nothing
+    deleted = order(PAID, created=local(2026, 11, 2, 9, 0), items=[(product("Gone"), 1)])
+    Product.objects.filter(name="Gone").delete()  # its order item stays, without a product
+    assert deleted.items.filter(product=None).exists()
+    stocked("New", 50, days_ago=30)  # too new to be a shelf warmer
+    stocked("Empty", 0)
+    stocked("Unmanaged", 20, manage_stock_amount=False)
+    stocked("Inactive", 20, active=False)
+    shirt = stocked("Shirt", 0, sub_type=PRODUCT_WITH_VARIANTS)
+    small = stocked("Shirt S", 5, sub_type=VARIANT, parent=shirt)
+
+    response = get(manager)
+
+    warmers = tile(response, "shelf-warmers")["products"]
+    assert [(p["product_id"], p["stock"]) for p in warmers] == [
+        (chair.pk, 7),
+        (small.pk, 5),
+        (rug.pk, 4),
+        (desk.pk, 3),
+        (lamp.pk, 3),
+    ]
+    assert warmers[3]["last_sold"] == local(2026, 6, 1, 9, 0) and warmers[0]["last_sold"] is None
+    html = response.content.decode().split('id="shelf-warmers"')[1].split("</section>")[0]
+    assert f'href="{reverse("lfs_manage_product_data", kwargs={"id": chair.pk})}"' in html
+    assert "Never" in html
+    assert sofa.name not in html and bed.name not in html  # less stock than the first five
+
+
+def test_the_shelf_warmers_say_when_there_are_none(manager, admin_user):
+    show_all_tiles(admin_user)
+
+    response = get(manager)
+
+    assert tile(response, "shelf-warmers")["products"] == []
+    assert "No products in stock that have not sold for 90 days." in response.content.decode()
+
+
+def review(product: Product, score: float, active: bool, created: datetime.datetime) -> Review:
+    r = Review.objects.create(
+        content=product,
+        user_name="Jane Doe",
+        user_email="jane@example.com",
+        comment="Lovely",
+        score=score,
+        active=active,
+    )
+    Review.objects.filter(pk=r.pk).update(creation_date=created)
+    return r
+
+
+def test_lists_the_5_newest_reviews_without_customer_data(manager, admin_user):
+    show_all_tiles(admin_user)
+    lamp, chair = product("Lamp"), product("Chair")
+    oldest = review(lamp, 1, True, local(2026, 11, 1, 9, 0))
+    reviews = [review(chair if i % 2 else lamp, 1 + i, i % 2 == 0, local(2026, 12, 1 + i, 9, 0)) for i in range(5)]
+
+    response = get(manager)
+
+    latest = tile(response, "latest-reviews")["reviews"]
+    assert [r["review_id"] for r in latest] == [r.pk for r in reversed(reviews)]
+    assert oldest.pk not in [r["review_id"] for r in latest]
+    assert [(r["product"], r["score"], r["active"]) for r in latest[:2]] == [("Lamp", 5, True), ("Chair", 4, False)]
+    html = response.content.decode().split('id="latest-reviews"')[1].split("</section>")[0]
+    assert f'href="{reverse("lfs_manage_review", kwargs={"id": reviews[-1].pk})}"' in html
+    assert "To moderate" in html
+    for personal in ("Jane", "jane@example.com", "Lovely"):
+        assert personal not in html
+
+
+def test_the_newest_reviews_say_when_there_are_none(manager, admin_user):
+    show_all_tiles(admin_user)
+
+    response = get(manager)
+
+    assert tile(response, "latest-reviews")["reviews"] == []
+    assert "No reviews yet." in response.content.decode()
+
+
 def show_all_tiles(user: User) -> None:
-    """Switches on every tile, also those that are off by default, such as the top products."""
+    """Switches on every tile, also those that are off by default, such as the top products and the new customers."""
     switch_tiles(user, [t.key for t in TILES])
 
 
@@ -463,9 +612,11 @@ def test_needs_few_queries_however_many_orders_there_are(manager, admin_user, dj
     lamp = product("Lamp", manage_stock_amount=True, stock_amount=0)
     for i in range(20):
         order(PAID, 10, local(2026, 12, 1, 9, i), items=[(lamp, 1)])
+        review(lamp, 5, True, local(2026, 12, 1, 9, i))
 
-    # One query per figure tile (computed only when shown), plus the user's dashboard settings, session and shop.
-    with django_assert_max_num_queries(23):  # the greeting counts the tasks again and reads the shop and its country
+    # One query per figure tile (computed only when shown; two for the reviews and their products, two for the low
+    # stock and its threshold), plus the user's dashboard settings, session and shop.
+    with django_assert_max_num_queries(29):  # the greeting counts the tasks again and reads the shop and its country
         get(manager)
 
 

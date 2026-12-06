@@ -98,6 +98,27 @@ def _latest_orders(request: HttpRequest) -> Mapping[str, object]:
     return {"orders": services.get_latest_orders()}
 
 
+def _latest_reviews(request: HttpRequest) -> Mapping[str, object]:
+    return {"reviews": services.get_latest_reviews()}
+
+
+def _shelf_warmers(request: HttpRequest) -> Mapping[str, object]:
+    return {"products": services.get_shelf_warmers()}
+
+
+def _orders_per_day(request: HttpRequest) -> Mapping[str, object]:
+    return {"chart": services.get_daily_orders()}
+
+
+def _low_stock(request: HttpRequest) -> Mapping[str, object]:
+    threshold = get_low_stock_threshold(request.user)
+    return {
+        "products": services.get_low_stock(threshold),
+        "threshold": threshold,
+        "max_threshold": MAX_LOW_STOCK_THRESHOLD,
+    }
+
+
 def _top_products(request: HttpRequest) -> Mapping[str, object]:
     return {"products": services.get_top_products()}
 
@@ -131,21 +152,6 @@ TILES: list[Tile] = [
     Tile("revenue-month", _("Revenue this month"), _SNIPPETS + "revenue.html", _revenue_month, default=True),
     Tile("revenue-year", _("Revenue this year"), _SNIPPETS + "revenue.html", _revenue_year, default=True),
     Tile(
-        "average-order-value",
-        _("Average order value this year"),
-        _SNIPPETS + "average_order_value.html",
-        _average_order_value,
-        default=True,
-    ),
-    Tile(
-        "new-customers",
-        _("New customers of the last 30 days"),
-        _SNIPPETS + "new_customers.html",
-        _new_customers,
-        default=True,
-    ),
-    Tile("latest-orders", _("Latest orders"), _SNIPPETS + "latest_orders.html", _latest_orders, default=True, width=2),
-    Tile(
         "revenue-per-day",
         _("Revenue per day against the previous year"),
         _SNIPPETS + "revenue_per_day.html",
@@ -162,12 +168,42 @@ TILES: list[Tile] = [
         width=2,
     ),
     Tile(
+        "average-order-value",
+        _("Average order value this year"),
+        _SNIPPETS + "average_order_value.html",
+        _average_order_value,
+        default=True,
+    ),
+    Tile(
+        "new-customers",
+        _("New customers of the last 30 days"),
+        _SNIPPETS + "new_customers.html",
+        _new_customers,
+    ),
+    Tile("latest-orders", _("Latest orders"), _SNIPPETS + "latest_orders.html", _latest_orders, default=True, width=2),
+    Tile(
         "top-products",
         _("Top products of the last 30 days"),
         _SNIPPETS + "top_products.html",
         _top_products,
         width=2,
     ),
+    Tile("latest-reviews", _("Latest reviews"), _SNIPPETS + "latest_reviews.html", _latest_reviews, width=2),
+    Tile(
+        "shelf-warmers",
+        _("Shelf warmers: not sold for 90 days"),
+        _SNIPPETS + "shelf_warmers.html",
+        _shelf_warmers,
+        width=2,
+    ),
+    Tile(
+        "orders-per-day",
+        _("Orders per day against the previous year"),
+        _SNIPPETS + "orders_per_day.html",
+        _orders_per_day,
+        width=2,
+    ),
+    Tile("low-stock", _("Low stock"), _SNIPPETS + "low_stock.html", _low_stock, width=2),
 ]
 
 
@@ -362,6 +398,28 @@ def _make_way(placed: Placement, others: list[Placement], room: set[tuple[int, i
 def _store(user: AbstractBaseUser | AnonymousUser, placements: list[Placement]) -> None:
     tiles = [{"key": p.tile.key, "row": p.row, "col": p.col, "width": p.width} for p in _sorted(placements)]
     DashboardSettings.objects.update_or_create(user_id=user.pk, defaults={"tiles": tiles})
+
+
+# The highest low stock threshold a user can set.
+MAX_LOW_STOCK_THRESHOLD = 9999
+
+
+def get_low_stock_threshold(user: AbstractBaseUser | AnonymousUser) -> int:
+    """Returns the highest stock amount the tile "Low stock" lists for ``user``."""
+    threshold = DashboardSettings.objects.filter(user_id=user.pk).values_list("low_stock_threshold", flat=True).first()
+    return threshold if threshold is not None else DashboardSettings._meta.get_field("low_stock_threshold").default
+
+
+def set_low_stock_threshold(user: AbstractBaseUser | AnonymousUser, threshold: int) -> None:
+    """Sets the highest stock amount the tile "Low stock" lists for ``user``.
+
+    Raises ``ValueError`` when ``threshold`` is not 1 to ``MAX_LOW_STOCK_THRESHOLD``, or the user does not see the
+    tile; nothing is stored then.
+    """
+    if not 1 <= threshold <= MAX_LOW_STOCK_THRESHOLD:
+        raise ValueError(f"A low stock threshold must be 1 to {MAX_LOW_STOCK_THRESHOLD}")
+    _shown(get_layout(user), "low-stock")
+    DashboardSettings.objects.filter(user_id=user.pk).update(low_stock_threshold=threshold)
 
 
 def reset_tiles(user: AbstractBaseUser | AnonymousUser) -> None:

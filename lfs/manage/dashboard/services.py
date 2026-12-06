@@ -7,6 +7,7 @@ ones (``timezone.localtime()``), not UTC.
 import datetime
 from typing import Literal, TypedDict
 
+from django.contrib.contenttypes.models import ContentType
 from django.db.models import Count, Max, Q, QuerySet, Sum
 from django.db.models.functions import TruncDate, TruncMonth
 from django.utils import timezone
@@ -15,6 +16,7 @@ from django.utils.translation import ngettext
 from reviews.models import Review
 
 from lfs.catalog.models import Product
+from lfs.catalog.settings import PRODUCT_WITH_VARIANTS
 from lfs.customer.models import Customer
 from lfs.marketing.models import OrderRatingMail
 from lfs.marketing.utils import get_orders
@@ -35,6 +37,10 @@ CHART_HEIGHT = 60
 CHART_PADDING = 6
 LATEST_ORDERS = 10
 TOP_PRODUCTS = 5
+LATEST_REVIEWS = 5
+SHELF_WARMERS = 5
+SHELF_WARMER_DAYS = 90
+LOW_STOCK = 10
 
 
 class OpenOrders(TypedDict):
@@ -96,14 +102,42 @@ class DailyRevenue(TypedDict):
     chart_half: float
 
 
+class DayOrders(TypedDict):
+    """The number of orders of one of the shop's days and of the same date a year earlier, with their columns in the
+    chart: the day's group starts at ``x``; ``y`` and ``height`` are this year's column, ``previous_y`` and
+    ``previous_height`` the previous year's. ``change`` is the difference in whole percent, None when the previous
+    year had no orders that day."""
+
+    day: datetime.date
+    orders: int
+    previous: int
+    change: int | None
+    x: int
+    y: int
+    height: int
+    previous_y: int
+    previous_height: int
+
+
+class DailyOrders(TypedDict):
+    """The orders per day of the last 30 days against the previous year; ``chart_max`` is the number at the top of
+    their chart (the best day of both years) and ``chart_half`` the number at its middle grid line."""
+
+    days: list[DayOrders]
+    chart_max: int
+    chart_half: float
+
+
 class MonthRevenue(TypedDict):
     """The revenue of one month and of the same month a year earlier, with their columns in the monthly chart: the
     month's group starts at ``x``; ``y`` and ``height`` are this year's column, ``previous_y`` and
-    ``previous_height`` the previous year's."""
+    ``previous_height`` the previous year's. ``change`` is the difference in whole percent, None when the previous
+    year had no revenue in that month."""
 
     month: datetime.date
     revenue: float
     previous: float
+    change: int | None
     x: int
     y: int
     height: int
@@ -126,6 +160,34 @@ class TopProduct(TypedDict):
     product_id: int
     name: str
     quantity: float
+
+
+class LatestReview(TypedDict):
+    """A review without the reviewer's data: when it was written, its score, whether it is active and the name of the
+    reviewed product (None when it reviews something else or the product is gone)."""
+
+    review_id: int
+    created: datetime.datetime
+    score: float
+    active: bool
+    product: str | None
+
+
+class ShelfWarmer(TypedDict):
+    """A product in stock that did not sell lately: its stock amount and when it sold last (None when never)."""
+
+    product_id: int
+    name: str
+    stock: float
+    last_sold: datetime.datetime | None
+
+
+class LowStockProduct(TypedDict):
+    """A product whose stock runs low, and its stock amount."""
+
+    product_id: int
+    name: str
+    stock: float
 
 
 def revenue_orders() -> QuerySet[Order]:
@@ -274,6 +336,45 @@ def get_daily_revenue() -> DailyRevenue:
     return {"days": days, "chart_max": best, "chart_half": best / 2}
 
 
+def get_daily_orders() -> DailyOrders:
+    """Returns the number of ``revenue_orders`` per day of the last 30 days including today, each against the same
+    date a year earlier (today up to the same moment), with the columns of their chart."""
+    now = timezone.localtime()
+    first_day = _period_start(now, "today") - datetime.timedelta(days=CHART_DAYS - 1)
+    per_day = dict(
+        revenue_orders()
+        .filter(
+            Q(created__gte=_a_year_earlier(first_day), created__lte=_a_year_earlier(now))
+            | Q(created__gte=first_day, created__lte=now)
+        )
+        .annotate(day=TruncDate("created", tzinfo=timezone.get_current_timezone()))
+        .order_by()
+        .values("day")
+        .annotate(orders=Count("id"))
+        .values_list("day", "orders")
+    )
+    rows = []
+    for offset in range(CHART_DAYS):
+        day = first_day + datetime.timedelta(days=offset)
+        rows.append((day.date(), per_day.get(day.date(), 0), per_day.get(_a_year_earlier(day).date(), 0)))
+    best = max(max(orders, previous) for _, orders, previous in rows)
+    days: list[DayOrders] = [
+        {
+            "day": day,
+            "orders": orders,
+            "previous": previous,
+            "change": _change(orders, previous),
+            "x": offset * CHART_STEP,
+            "y": _chart_y(orders, best),
+            "height": CHART_HEIGHT - CHART_PADDING - _chart_y(orders, best),
+            "previous_y": _chart_y(previous, best),
+            "previous_height": CHART_HEIGHT - CHART_PADDING - _chart_y(previous, best),
+        }
+        for offset, (day, orders, previous) in enumerate(rows)
+    ]
+    return {"days": days, "chart_max": best, "chart_half": best / 2}
+
+
 def _add_months(day: datetime.date, months: int) -> datetime.date:
     """The first day of the month ``months`` after (or before, if negative) the month of ``day``."""
     index = day.year * 12 + day.month - 1 + months
@@ -314,6 +415,7 @@ def get_monthly_revenue() -> MonthlyRevenue:
             "month": month,
             "revenue": revenue,
             "previous": previous,
+            "change": _change(revenue, previous),
             "x": offset * MONTH_CHART_STEP,
             "y": _chart_y(revenue, best),
             "height": CHART_HEIGHT - CHART_PADDING - _chart_y(revenue, best),
@@ -341,6 +443,71 @@ def get_new_customers() -> int:
 def get_latest_orders() -> QuerySet[Order]:
     """Returns the 10 newest orders with only the fields the dashboard shows (no customer data)."""
     return Order.objects.only("id", "number", "created", "price", "state").order_by("-created")[:LATEST_ORDERS]
+
+
+def get_latest_reviews() -> list[LatestReview]:
+    """Returns the 5 newest reviews, active or not, newest first, with the names of their products (two queries)."""
+    rows = list(
+        Review.objects.order_by("-creation_date", "-pk").values(
+            "pk", "creation_date", "score", "active", "content_type_id", "content_id"
+        )[:LATEST_REVIEWS]
+    )
+    product_type = ContentType.objects.get_for_model(Product).pk
+    names = dict(
+        Product.objects.filter(
+            pk__in=[row["content_id"] for row in rows if row["content_type_id"] == product_type]
+        ).values_list("pk", "name")
+    )
+    return [
+        {
+            "review_id": row["pk"],
+            "created": row["creation_date"],
+            "score": row["score"],
+            "active": row["active"],
+            "product": names.get(row["content_id"]) if row["content_type_id"] == product_type else None,
+        }
+        for row in rows
+    ]
+
+
+def get_shelf_warmers() -> list[ShelfWarmer]:
+    """Returns the 5 products with the most stock that no revenue order of the last 90 days contains, most stock first
+    (then by name).
+
+    Only active products and variants that manage their stock, have some, and exist for 90 days at least (a new
+    product has not had the time to sell); products with variants count through their variants.
+    """
+    since = timezone.now() - datetime.timedelta(days=SHELF_WARMER_DAYS)
+    sold_lately = OrderItem.objects.filter(
+        order__in=revenue_orders().filter(created__gte=since), product__isnull=False
+    ).values("product_id")
+    products = (
+        Product.objects.filter(active=True, manage_stock_amount=True, stock_amount__gt=0, creation_date__lte=since)
+        .exclude(sub_type=PRODUCT_WITH_VARIANTS)
+        .exclude(pk__in=sold_lately)
+        .annotate(last_sold=Max("orderitem__order__created", filter=~Q(orderitem__order__state__in=NOT_REVENUE_STATES)))
+        .select_related("parent")
+        .order_by("-stock_amount", "name")[:SHELF_WARMERS]
+    )
+    return [
+        {"product_id": p.pk, "name": p.get_name(), "stock": p.stock_amount, "last_sold": p.last_sold} for p in products
+    ]
+
+
+def get_low_stock(threshold: int) -> list[LowStockProduct]:
+    """Returns the 10 products with the least stock among those with a stock amount above zero and up to
+    ``threshold``, least first (then by name).
+
+    Only active products and variants that manage their stock; products out of stock are left out (the tile "Out of
+    stock" counts them), and products with variants count through their variants.
+    """
+    products = (
+        Product.objects.filter(active=True, manage_stock_amount=True, stock_amount__gt=0, stock_amount__lte=threshold)
+        .exclude(sub_type=PRODUCT_WITH_VARIANTS)
+        .select_related("parent")
+        .order_by("stock_amount", "name")[:LOW_STOCK]
+    )
+    return [{"product_id": p.pk, "name": p.get_name(), "stock": p.stock_amount} for p in products]
 
 
 def get_top_products() -> list[TopProduct]:

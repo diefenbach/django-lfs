@@ -40,9 +40,9 @@ every tile has its place and takes one to four columns. Cells may stay free, and
 On narrower screens the tiles follow each other in the order of the grid, row by row: on a medium screen a tile of one column takes half the
 width and a wider one the whole width; on a small screen every tile takes the whole width.
 
-Until a user customizes it, the dashboard shows the tiles described below, except ``Top products of the last 30
-days``, which is off until you switch it on: the greeting at the top left, the charts and lists two columns wide, and
-the two charts side by side in one row.
+Until a user customizes it, the dashboard shows the tiles described below, except those marked "Off by default",
+which are off until you switch them on: the greeting at the top left, the charts and lists two columns wide, and the
+two charts side by side in the third row.
 
 ``Customize``
     At the top right of the dashboard, where it stays while you scroll: switches into the customize mode. A sidebar on the right lists every tile
@@ -72,11 +72,11 @@ Width
     the bottom when there are none. The cells a tile no longer takes stay free.
 
 ``Default``
-    At the bottom of the sidebar: restores the default tiles in their default places and widths, after you confirm
-    it with ``Restore default``.
+    At the bottom of the sidebar: restores the default tiles in their default places and widths, and the threshold
+    of ``Low stock``, after you confirm it with ``Restore default``.
 
 ``Done``
-    Leaves the customize mode. Everything is saved already.
+    Leaves the customize mode, as does the Escape key. Everything is saved already.
 
 A tile with a condition, such as ``Out of stock``, stays hidden while its condition is not met, even when it is
 switched on.
@@ -140,7 +140,22 @@ Revenue per day against the previous year
 Revenue per month against the previous year
     A pair of columns for each of the last 12 months including this one: the blue column is the month's revenue, the
     grey one next to it the same month a year earlier. This month runs up to now and is compared with the same month
-    a year earlier up to the same moment. Hover over a month or open ``Show values`` for a table of all months.
+    a year earlier up to the same moment. Hover over a month or open ``Show values`` for a table of all months with
+    the difference to the previous year in percent (``–`` when the previous year had no revenue in that month).
+
+Low stock
+    The 10 products with the least stock among those with a stock amount from 1 up to the threshold, least first.
+    Set the threshold below the list (``Stock amount up to``, 5 until you change it); it belongs to your dashboard.
+    Only active products and variants that manage their stock amount; products out of stock are in ``Out of
+    stock``, and a product with variants counts through its variants. Click a row to open the product. Off by
+    default.
+
+Orders per day against the previous year
+    Two columns for each of the last 30 days, today on the right: the colored one is the number of orders of the
+    day that count as revenue, the grey one next to it the same date a year earlier. Today is compared with the same
+    date a year earlier up to the same moment. The left axis shows the best day of both years, half of it and zero.
+    Hover over a day or open ``Show values`` for a table of all days with the difference to the previous year in
+    percent (``–`` when the previous year had no orders that day). Off by default.
 
 Latest orders
     The 10 newest orders of any state with number, date, total and state. Click a row to open the order. The list shows
@@ -150,6 +165,17 @@ Top products of the last 30 days
     The 5 products sold most often in the last 30 days, by quantity, among orders that count as revenue. Products
     with the same quantity are ordered by name. Click a row to open the product. Off by default.
 
+Latest reviews
+    The 5 newest reviews, active or not, with date, product, score (as stars) and state: ``Active`` or ``To
+    moderate``. Click a row to open the review. The list shows no customer data: neither the reviewer's name nor the
+    comment. Off by default.
+
+Shelf warmers: not sold for 90 days
+    The 5 products with the most stock that no order of the last 90 days contains (among orders that count as
+    revenue), most stock first, with their stock amount and when they sold last (``Never`` when they never sold).
+    Only active products and variants that manage their stock amount, have some, and exist for 90 days at least;
+    a product with variants counts through its variants. Click a row to open the product. Off by default.
+
 New customers of the last 30 days
     The number of customers who registered in the shop in the last 30 days including today. Customers who order
-    without an account are not counted. ``Show customers`` leads to :doc:`Customers <customer/customers>`.
+    without an account are not counted. ``Show customers`` leads to :doc:`Customers <customer/customers>`. Off by default.

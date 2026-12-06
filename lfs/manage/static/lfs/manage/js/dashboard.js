@@ -196,6 +196,21 @@ document.addEventListener("click", function (event) {
     sidebar.classList.add("dashboard-sidebar-closing");
 });
 
+// Escape leaves the customize mode like Done, unless it closes an open dialog (such as the one of Default) or a field
+// one types into has the focus.
+document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape" || event.defaultPrevented || document.querySelector(".modal.show")) {
+        return;
+    }
+    if (event.target.closest("textarea, select, input:not([type=checkbox]):not([type=radio])")) {
+        return;
+    }
+    const done = document.querySelector("[data-dashboard-done]");
+    if (done) {
+        done.click();
+    }
+});
+
 // When the dashboard changes (the customize mode opens or closes, a tile is switched or moved), every tile glides
 // from where it stood to its new place and size instead of jumping there: its old box is measured before the swap,
 // and after it the tile starts from that box and animates to its new one.
