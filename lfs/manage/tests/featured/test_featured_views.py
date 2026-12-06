@@ -1,4 +1,4 @@
-"""The featured management, tested through real requests as a shop manager: the list of featured products and of the
+"""The featured products management, tested through real requests as a shop manager: the list of featured products and of the
 products that can be added (search, category, paging), adding, removing and sorting."""
 
 import json
@@ -20,7 +20,7 @@ def product(name: str, **kwargs) -> Product:
 
 
 def entries() -> list[tuple[str, int]]:
-    """Return the featured_products as (product name, position)."""
+    """Return the featured products as (product name, position)."""
     return list(FeaturedProduct.objects.order_by("position").values_list("product__name", "position"))
 
 
@@ -71,67 +71,145 @@ class TestList:
         assert manager.get(PAGE, {"page": 5}).context["page"] == 0
 
 
+ADD = reverse("lfs_manage_add_featured")
+REMOVE = reverse("lfs_manage_delete_featured")
+SORT = reverse("lfs_manage_sort_featured")
+
+
+def featured(*names: str) -> list[FeaturedProduct]:
+    """Create featured products for new products with the given names, in this order."""
+    return [FeaturedProduct.objects.create(product=product(n), position=(i + 1) * 10) for i, n in enumerate(names)]
+
+
+def sort(client, ids: list) -> object:
+    return client.post(SORT, json.dumps({"featured_ids": ids}), content_type="application/json")
+
+
 class TestChanges:
-    def test_adds_the_checked_products_and_renumbers(self, manager):
-        lamp, chair, table = product("Lamp"), product("Chair"), product("Table")
-        FeaturedProduct.objects.create(product=lamp, position=10)
+    def test_adds_the_checked_products_at_the_end_in_the_given_order(self, manager):
+        featured("Lamp")
+        chair, table = product("Chair"), product("Table")
 
-        response = manager.post(
-            reverse("lfs_manage_add_featured"), {f"product-{chair.id}": "on", f"product-{table.id}": "on"}
-        )
+        manager.post(ADD, {f"product-{chair.id}": "on", f"product-{table.id}": "on"})
 
-        assert {name for name, _ in entries()} == {"Lamp", "Chair", "Table"}
-        assert [position for _, position in entries()] == [10, 20, 30]
-        assert response["Location"] == PAGE
+        assert entries() == [("Lamp", 10), ("Chair", 20), ("Table", 30)]
+
+    def test_adds_dropped_products_at_the_drop_position(self, manager):
+        featured("Lamp", "Table")
+        chair, sofa = product("Chair"), product("Sofa")
+
+        manager.post(ADD, {f"product-{chair.id}": "on", f"product-{sofa.id}": "on", "position": "1"})
+
+        assert entries() == [("Lamp", 10), ("Chair", 20), ("Sofa", 30), ("Table", 40)]
+
+    def test_after_a_change_the_page_keeps_the_products_filter(self, manager):
+        chair = product("Chair")
+        product("Lamp")
+        manager.get(PAGE, {"filter": "lamp"})
+
+        response = manager.post(ADD, {f"product-{chair.id}": "on"}, follow=True)
+
+        assert response.context["filter"] == "lamp"
+        assert [p.name for p in response.context["page"]] == ["Lamp"]
 
     def test_removes_the_checked_featured_products_and_renumbers_the_rest(self, manager):
-        lamp, chair, table = (
-            FeaturedProduct.objects.create(product=product(n), position=p)
-            for p, n in enumerate(("Lamp", "Chair", "Table"))
-        )
+        lamp, chair, table, sofa = featured("Lamp", "Chair", "Table", "Sofa")
 
-        response = manager.post(
-            reverse("lfs_manage_delete_featured"), {"action": "remove", f"product-{chair.id}": "on"}
-        )
+        manager.post(REMOVE, {"action": "remove", f"product-{chair.id}": "on", f"product-{sofa.id}": "on"})
 
         assert entries() == [("Lamp", 10), ("Table", 20)]
-        assert Product.objects.count() == 3
-        assert response["Location"] == PAGE
+        assert Product.objects.count() == 4
 
     def test_removes_nothing_without_the_remove_action(self, manager):
-        lamp = FeaturedProduct.objects.create(product=product("Lamp"))
+        (lamp,) = featured("Lamp")
 
-        manager.post(reverse("lfs_manage_delete_featured"), {f"product-{lamp.id}": "on"})
+        manager.post(REMOVE, {f"product-{lamp.id}": "on"})
 
         assert FeaturedProduct.objects.count() == 1
 
-    def test_other_fields_and_unknown_ids_are_ignored(self, manager):
-        lamp = FeaturedProduct.objects.create(product=product("Lamp"), position=10)
+    def test_other_fields_are_ignored(self, manager):
+        (lamp,) = featured("Lamp")
         chair = product("Chair")
 
-        manager.post(reverse("lfs_manage_add_featured"), {"csrfmiddlewaretoken": "x", f"product-{chair.id}": "on"})
-        manager.post(
-            reverse("lfs_manage_delete_featured"),
-            {"action": "remove", "product-999999": "on", "product-abc": "on", "filter": "x"},
-        )
-        manager.post(
-            reverse("lfs_manage_sort_featured"),
-            json.dumps({"featured_ids": [999999, lamp.id]}),
-            content_type="application/json",
-        )
+        manager.post(ADD, {"csrfmiddlewaretoken": "x", "keep-filters": "1", f"product-{chair.id}": "on"})
+        manager.post(REMOVE, {"action": "remove", "keep-filters": "1", "filter": "x", f"product-{lamp.id}": "on"})
 
-        assert set(dict(entries())) == {"Lamp", "Chair"}
-        assert dict(entries())["Lamp"] == 20  # second in the sorted list, after the unknown id
+        assert entries() == [("Chair", 10)]
 
     def test_sorting_stores_the_new_order(self, manager):
-        lamp, chair = (
-            FeaturedProduct.objects.create(product=product(n), position=p) for p, n in ((1, "Lamp"), (2, "Chair"))
-        )
+        lamp, chair = featured("Lamp", "Chair")
 
-        manager.post(
-            reverse("lfs_manage_sort_featured"),
-            json.dumps({"featured_ids": [chair.id, lamp.id]}),
-            content_type="application/json",
-        )
+        sort(manager, [chair.id, lamp.id])
 
         assert entries() == [("Chair", 10), ("Lamp", 20)]
+
+    def test_sorting_several_moved_featured_products_stores_the_new_order(self, manager):
+        lamp, chair, table, sofa = featured("Lamp", "Chair", "Table", "Sofa")
+
+        sort(manager, [table.id, sofa.id, lamp.id, chair.id])
+
+        assert entries() == [("Table", 10), ("Sofa", 20), ("Lamp", 30), ("Chair", 40)]
+
+
+def _fill(key: str, ids: dict[str, str]) -> str:
+    """Replace a placeholder product name in a form key by the product's id."""
+    for name, id_ in ids.items():
+        key = key.replace(name, id_)
+    return key
+
+
+class TestInvalidChanges:
+    """Requests with ids that do not fit are refused as a whole: nothing is stored, so the list cannot end up in a
+    state the manager did not see."""
+
+    @pytest.mark.parametrize(
+        "data",
+        [
+            {"product-CHAIR": "on", "product-999999": "on"},
+            {"product-CHAIR": "on", "product-abc": "on"},
+            {"product-CHAIR": "on", "product-LAMP": "on"},
+            {"product-CHAIR": "on", "position": "x"},
+            {"product-CHAIR": "on", "position": "-1"},
+        ],
+        ids=["unknown product", "no number", "already featured", "position no number", "negative position"],
+    )
+    def test_adding_unknown_or_listed_products_or_at_an_invalid_position_is_refused(self, manager, data):
+        (lamp,) = featured("Lamp")
+        chair = product("Chair")
+        ids = {"LAMP": str(lamp.product_id), "CHAIR": str(chair.id)}
+        data = {_fill(k, ids): v for k, v in data.items()}
+
+        response = manager.post(ADD, data)
+
+        assert response.status_code == 400
+        assert entries() == [("Lamp", 10)]
+
+    @pytest.mark.parametrize("bad_id", ["999999", "abc"])
+    def test_removing_unknown_featured_products_is_refused(self, manager, bad_id):
+        lamp, chair = featured("Lamp", "Chair")
+
+        response = manager.post(REMOVE, {"action": "remove", f"product-{lamp.id}": "on", f"product-{bad_id}": "on"})
+
+        assert response.status_code == 400
+        assert entries() == [("Lamp", 10), ("Chair", 20)]
+
+    @pytest.mark.parametrize("bad_id", [999999, "abc"])
+    def test_sorting_with_unknown_featured_products_is_refused(self, manager, bad_id):
+        lamp, chair = featured("Lamp", "Chair")
+
+        response = sort(manager, [chair.id, bad_id, lamp.id])
+
+        assert response.status_code == 400
+        assert entries() == [("Lamp", 10), ("Chair", 20)]
+
+
+def test_users_without_the_manage_permission_change_nothing(client, regular_user, shop):
+    lamp, chair = featured("Lamp", "Chair")
+    table = product("Table")
+    client.force_login(regular_user)
+
+    client.post(ADD, {f"product-{table.id}": "on", "position": "0"})
+    client.post(REMOVE, {"action": "remove", f"product-{lamp.id}": "on"})
+    sort(client, [chair.id, lamp.id])
+
+    assert entries() == [("Lamp", 10), ("Chair", 20)]
