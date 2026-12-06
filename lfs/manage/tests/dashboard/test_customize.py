@@ -114,6 +114,7 @@ def test_the_customize_mode_shows_the_tiles_with_handles_and_the_free_cells(mana
     assert layout(response) == {"top-products": (0, 0), "open-orders": (1, 3)}
     content = response.content.decode()
     assert content.count('class="bi bi-grip-vertical') == 2
+    assert "{#" not in content  # no template comment leaks into the page
     assert content.count("dashboard-resize") == 2
     # Every free cell of the used rows and of one more row below, to drop a tile on.
     free = {(0, 2), (0, 3), (1, 0), (1, 1), (1, 2), (2, 0), (2, 1), (2, 2), (2, 3)}
