@@ -100,9 +100,9 @@ Float field
         The number of decimal places and the range and step of the values customers can enter.
 
     Step type
-        Only for a filterable property. How the filter of the shop divides the values into ranges: ``Automatic``,
-        ``Fixed step`` (ranges of the size ``Step``), or ``Manual steps`` (ranges stored as filter steps, which
-        the management interface cannot edit).
+        ``Automatic``, ``Fixed step`` or ``Manual steps``. The setting is stored, but the filter of the shop does not
+        use it, nor ``Step``: for a float field the filter always offers one range (``From`` and ``To``) from the
+        smallest to the largest value.
 
 The settings of the type chosen in ``Type`` are shown right away; they are stored when you save the property.
 
