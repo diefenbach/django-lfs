@@ -123,12 +123,7 @@ Blocked parent slots
     By default a page inherits the portlets of the root. To block them, check the slots and click ``Save blocked
     parent slots``.
 
-Slots
-    Lists the portlets assigned directly to the page, per slot. Click the pencil to edit a portlet and the trash
-    can to delete it. Drag a portlet to change its position or to move it to the other slot.
-
-Add portlet
-    Select the ``Portlet Type`` and click ``Add portlet``.
+To add, edit, delete and sort portlets see :ref:`Managing portlets <portlets_concepts_manage>`.
 
 See Also
 ========

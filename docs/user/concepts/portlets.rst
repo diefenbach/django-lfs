@@ -31,6 +31,39 @@ The inheritance path for pages is::
 
     shop > page root > page
 
+.. _portlets_concepts_manage:
+
+Managing portlets
+=================
+
+The shop, categories, products, pages and manufacturers have a ``Portlets`` tab in the management interface. It
+works the same everywhere:
+
+Blocked parent slots
+    Shown only where portlets are inherited (categories, products, pages). Check the slots whose inherited portlets
+    should not be displayed and click ``Save blocked parent slots``. The portlets assigned directly to the object are
+    displayed nevertheless.
+
+Slots
+    Lists the portlets assigned directly to the object, per slot (``Left`` and ``Right``), with their type and
+    title. Drag a portlet to change its position within the slot or to move it to the other slot; the new order is
+    saved at once.
+
+Add new portlet
+    Select the ``Portlet Type`` and click ``Add portlet``. A dialog opens with the ``Slot`` the portlet is displayed
+    in and the fields of the portlet type, at least its ``Title`` (see :ref:`portlets_concepts_default` below).
+    Click ``Save portlet`` to add the portlet at the end of the slot, or ``Cancel``.
+
+Edit a portlet
+    Click the pencil beside the portlet. The same dialog opens; change the slot or the fields and click ``Save
+    portlet``.
+
+Delete a portlet
+    Click the trash can beside the portlet and confirm with ``Delete Portlet``. Only the portlet of this object is
+    deleted; the portlets of other objects are not affected.
+
+.. _portlets_concepts_default:
+
 Default Portlets
 ================
 
