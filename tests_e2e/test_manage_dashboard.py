@@ -1,7 +1,7 @@
 """A shop manager opens the dashboard, sees the revenue and the latest orders, and follows its links: an open order
 state leads to the order list filtered by that state, an order and a top product to their pages. The manager also
 lays out the dashboard on its grid: drags tiles onto free cells and onto each other, switches one on in the sidebar,
-widens one and goes back to the default layout."""
+widens one by dragging its edge and goes back to the default layout."""
 
 import re
 
@@ -61,6 +61,25 @@ def drag(page: Page, key: str, target: Locator) -> None:
     assert response.value.ok
 
 
+def grab_edge(page: Page, key: str, target: Locator, edge: str = "end") -> None:
+    """Drags the right (``end``) or left (``start``) edge of the tile ``key`` into the left part of ``target`` with
+    the mouse, without releasing it yet."""
+    box = cell(page, key).locator(f'.dashboard-resize-edge[data-edge="{edge}"]').bounding_box()
+    to = target.bounding_box()
+    assert box and to
+    page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+    page.mouse.down()
+    page.mouse.move(to["x"] + to["width"] / 4, box["y"] + box["height"] / 2, steps=10)
+    expect(cell(page, key)).to_have_class(re.compile(r"\bdashboard-resizing\b"))
+
+
+def release(page: Page) -> None:
+    """Releases the mouse and waits until the grid with the new width is shown."""
+    with page.expect_response("**/manage/dashboard/resize/") as response:
+        page.mouse.up()
+    assert response.value.ok
+
+
 def test_manager_lays_out_the_dashboard_on_its_grid(manager_page: Page, manager) -> None:
     page = manager_page
     page.set_viewport_size({"width": 1600, "height": 2200})  # the whole dashboard fits, so no scrolling while dragging
@@ -87,11 +106,25 @@ def test_manager_lays_out_the_dashboard_on_its_grid(manager_page: Page, manager)
     expect(cell(page, "new-customers")).to_have_attribute("data-row", "3")
     expect(cell(page, "new-customers")).to_have_attribute("data-col", "2")
 
-    # A widened tile pushes the tile in its way to the next free cell behind it.
-    cell(page, "latest-orders").get_by_role("button", name="Width: Latest orders").click()
-    with page.expect_response("**/manage/dashboard/resize/") as response:
-        cell(page, "latest-orders").get_by_role("button", name="4 columns").click()
-    assert response.value.ok
+    # A tile widened by dragging its right edge makes its neighbour narrower, already while dragging.
+    grab_edge(page, "revenue-per-day", cell(page, "revenue-per-month"))
+    expect(cell(page, "revenue-per-month")).to_have_attribute("style", re.compile(r"--col: 4; --span: 1;"))
+    release(page)
+    expect(cell(page, "revenue-per-day")).to_have_attribute("style", re.compile(r"--span: 3;"))
+    expect(cell(page, "revenue-per-month")).to_have_attribute("data-col", "3")
+
+    # Dragged by its left edge, a tile keeps its right end, and its neighbour on the left gets narrower.
+    grab_edge(page, "revenue-per-month", cell(page, "revenue-year"), edge="start")  # into column 2
+    expect(cell(page, "revenue-per-day")).to_have_attribute("style", re.compile(r"--col: 1; --span: 2;"))
+    release(page)
+    expect(cell(page, "revenue-per-month")).to_have_attribute("data-col", "2")
+    expect(cell(page, "revenue-per-month")).to_have_attribute("style", re.compile(r"--span: 2;"))
+    expect(cell(page, "revenue-per-day")).to_have_attribute("style", re.compile(r"--span: 2;"))
+
+    # A neighbour that loses all its cells makes way: it moves on to the next free cell behind it.
+    grab_edge(page, "latest-orders", free_cell(page, 4, 3))
+    expect(cell(page, "new-customers")).to_have_class(re.compile(r"\bdashboard-making-way\b"))
+    release(page)
     expect(cell(page, "latest-orders")).to_have_attribute("style", re.compile(r"--span: 4;"))
     expect(cell(page, "new-customers")).to_have_attribute("data-row", "4")
     expect(cell(page, "new-customers")).to_have_attribute("data-col", "2")

@@ -60,6 +60,85 @@ document.addEventListener("dragend", function () {
     draggedCell = null;
 });
 
+// A tile is resized by dragging its left or right edge: while dragging, that edge reaches the column the pointer is
+// in (the other edge stays, and the tile keeps at least one column), and the tile lies above the others. A tile it
+// grows into gets narrower by the cells it loses (as the server will make it); one that loses all its cells shrinks
+// to show that it will make way. On release the new cells are posted to the grid's data-resize-url, whose answer
+// replaces the grid, and the tiles glide to their new places. The tile is not draggable meanwhile, so the drag does
+// not move it.
+function span(cell) {
+    const from = parseInt(cell.dataset.col, 10);
+    return { from: from, to: from + parseInt(getComputedStyle(cell).getPropertyValue("--span"), 10) };
+}
+
+function place(cell, from, to) {
+    cell.style.setProperty("--col", from + 1);
+    cell.style.setProperty("--span", to - from);
+}
+
+document.addEventListener("pointerdown", function (event) {
+    const edge = event.target.closest && event.target.closest(".dashboard-editing .dashboard-resize-edge");
+    if (!edge || event.button !== 0) {
+        return;
+    }
+    event.preventDefault();
+    const cell = edge.closest(".dashboard-cell");
+    const grid = cell.closest(".dashboard-editing");
+    const gap = parseFloat(getComputedStyle(grid).columnGap) || 0;
+    const columns = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+    const column = (grid.getBoundingClientRect().width - (columns - 1) * gap) / columns;
+    const gridLeft = grid.getBoundingClientRect().left;
+    const start = span(cell);
+    const neighbours = Array.from(grid.querySelectorAll(".dashboard-cell[data-key]"))
+        .filter(function (other) {
+            return other !== cell && other.dataset.row === cell.dataset.row;
+        })
+        .map(function (other) {
+            return { cell: other, ...span(other) };
+        });
+    let from = start.from;
+    let to = start.to;
+    cell.draggable = false;
+    cell.classList.add("dashboard-resizing");
+    edge.setPointerCapture(event.pointerId);
+
+    function resize(move) {
+        const reached = Math.min(Math.max(Math.floor((move.clientX - gridLeft) / (column + gap)), 0), columns - 1);
+        if (edge.dataset.edge === "start") {
+            from = Math.min(reached, start.to - 1);
+        } else {
+            to = Math.max(reached + 1, start.from + 1);
+        }
+        place(cell, from, to);
+        neighbours.forEach(function (other) {
+            const keptFrom = other.from >= start.from ? Math.max(other.from, to) : other.from;
+            const keptTo = other.from >= start.from ? other.to : Math.min(other.to, from);
+            const covered = keptFrom >= keptTo;
+            place(other.cell, covered ? other.from : keptFrom, covered ? other.to : keptTo);
+            other.cell.classList.toggle("dashboard-making-way", covered);
+        });
+    }
+
+    function release() {
+        edge.removeEventListener("pointermove", resize);
+        cell.draggable = true;
+        if (from === start.from && to === start.to) {
+            cell.classList.remove("dashboard-resizing");
+            return;
+        }
+        htmx.ajax("POST", grid.dataset.resizeUrl, {
+            target: "#dashboard-grid",
+            swap: "outerHTML",
+            values: { tile: cell.dataset.key, col: from, width: to - from },
+            headers: { "X-CSRFToken": grid.querySelector("[name=csrfmiddlewaretoken]").value },
+        });
+    }
+
+    edge.addEventListener("pointermove", resize);
+    edge.addEventListener("pointerup", release, { once: true });
+    edge.addEventListener("pointercancel", release, { once: true });
+});
+
 // Done: the sidebar slides out, then the dashboard without the customize mode replaces it. Without animation (the
 // viewer asked for reduced motion) it is replaced at once.
 document.addEventListener("click", function (event) {

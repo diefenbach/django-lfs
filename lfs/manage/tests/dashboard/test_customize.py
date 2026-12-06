@@ -61,8 +61,8 @@ def switch_on(client, keys: list[str]):
     return client.post(reverse("lfs_manage_dashboard_customize"), {"tiles": keys})
 
 
-def resize(client, key: str, width: object):
-    return client.post(reverse("lfs_manage_dashboard_resize"), {"tile": key, "width": width})
+def resize(client, key: str, col: object, width: object):
+    return client.post(reverse("lfs_manage_dashboard_resize"), {"tile": key, "col": col, "width": width})
 
 
 def move(client, key: str, row: object, col: object):
@@ -117,7 +117,7 @@ def test_the_customize_mode_makes_the_tiles_draggable_and_shows_the_free_cells(m
     assert 'data-key="top-products" draggable="true"' in content
     assert "bi-grip-vertical" not in content  # the whole tile is the handle
     assert "{#" not in content  # no template comment leaks into the page
-    assert content.count("dashboard-resize") == 2
+    assert content.count('data-edge="start"') == content.count('data-edge="end"') == 2
     # Every free cell of the used rows and of one more row below, to drop a tile on.
     free = {(0, 2), (0, 3), (1, 0), (1, 1), (1, 2), (2, 0), (2, 1), (2, 2), (2, 3)}
     assert content.count("dashboard-free-cell") == len(free)
@@ -294,18 +294,18 @@ def test_moving_needs_post(manager):
 # Choosing the width of a tile
 
 
-def test_the_customize_mode_offers_the_widths_of_the_grid(manager, admin_user):
+def test_the_customize_mode_gives_every_tile_an_edge_to_resize_it_by_dragging(manager, admin_user):
     DashboardSettings.objects.create(user=admin_user, tiles=[{**place("top-products", 0, 0), "width": 3}])
 
     content = customize(manager).content.decode()
 
-    for width in (1, 2, 3, 4):
-        assert f'"tile": "top-products", "width": {width}' in content
-    assert "3/4" in content
+    assert f'data-resize-url="{reverse("lfs_manage_dashboard_resize")}"' in content
+    assert content.count('data-edge="start"') == content.count('data-edge="end"') == 1
+    assert "dropdown" not in content  # no width menu any more
 
 
 def test_a_narrowed_tile_frees_the_cells_it_no_longer_takes(manager, admin_user):
-    response = resize(manager, "latest-orders", 1)
+    response = resize(manager, "latest-orders", 0, 1)
 
     assert stored_layout(admin_user) == DEFAULT_LAYOUT
     assert stored_widths(admin_user)["latest-orders"] == 1
@@ -320,7 +320,7 @@ def test_a_narrowed_tile_frees_the_cells_it_no_longer_takes(manager, admin_user)
 def test_a_widened_tile_takes_the_free_cells_to_its_right(manager, admin_user):
     DashboardSettings.objects.create(user=admin_user, tiles=[place("open-orders", 0, 0)])
 
-    resize(manager, "open-orders", 3)
+    resize(manager, "open-orders", 0, 3)
 
     assert stored_layout(admin_user) == {"open-orders": (0, 0)}
     assert stored_widths(admin_user) == {"open-orders": 3}
@@ -330,7 +330,7 @@ def test_a_widened_tile_takes_the_free_cells_to_its_right(manager, admin_user):
 
 
 def test_a_widened_tile_pushes_the_tiles_in_its_way_down_to_the_next_free_cells(manager, admin_user):
-    resize(manager, "open-orders", 4)
+    resize(manager, "open-orders", 0, 4)
 
     # Rows 1 to 3 are full, so the rest of row 0 moves into a new row, in its order.
     expected = {
@@ -346,26 +346,46 @@ def test_a_widened_tile_pushes_the_tiles_in_its_way_down_to_the_next_free_cells(
 def test_a_pushed_tile_moves_on_and_not_back_into_a_gap_above(manager, admin_user):
     DashboardSettings.objects.create(user=admin_user, tiles=[place("open-orders", 1, 0), place("revenue-today", 1, 1)])
 
-    resize(manager, "open-orders", 2)
+    resize(manager, "open-orders", 0, 2)
 
     assert stored_layout(admin_user) == {"open-orders": (1, 0), "revenue-today": (1, 2)}
 
 
-def test_a_pushed_tile_keeps_its_width(manager, admin_user):
-    resize(manager, "revenue-per-day", 3)
+def test_a_widened_tile_makes_its_neighbour_narrower(manager, admin_user):
+    resize(manager, "revenue-per-day", 0, 3)
+
+    # Revenue per month gives up the cell it loses and keeps its right edge.
+    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "revenue-per-month": (2, 3)}
+    widths = stored_widths(admin_user)
+    assert (widths["revenue-per-day"], widths["revenue-per-month"]) == (3, 1)
+
+
+def test_a_neighbour_without_cells_left_moves_on_with_its_width(manager, admin_user):
+    resize(manager, "revenue-per-day", 0, 4)
 
     assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "revenue-per-month": (4, 0)}
     assert stored_widths(admin_user)["revenue-per-month"] == 2
 
 
-def test_a_tile_that_grows_out_of_the_grid_starts_further_left(manager, admin_user):
-    resize(manager, "due-rating-mails", 2)
+def test_a_tile_growing_to_the_left_makes_its_neighbour_there_narrower(manager, admin_user):
+    DashboardSettings.objects.create(
+        user=admin_user, tiles=[{**place("revenue-per-day", 0, 0), "width": 3}, place("open-orders", 0, 3)]
+    )
+
+    resize(manager, "open-orders", 2, 2)
+
+    assert stored_layout(admin_user) == {"revenue-per-day": (0, 0), "open-orders": (0, 2)}
+    assert stored_widths(admin_user) == {"revenue-per-day": 2, "open-orders": 2}
+
+
+def test_a_tile_growing_to_the_left_keeps_its_right_edge_and_pushes_a_covered_neighbour(manager, admin_user):
+    resize(manager, "due-rating-mails", 2, 2)
 
     assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "due-rating-mails": (0, 2), "out-of-stock": (4, 0)}
 
 
 def test_moving_and_switching_keep_the_width_of_a_tile(manager, admin_user):
-    resize(manager, "latest-orders", 1)
+    resize(manager, "latest-orders", 0, 1)
     move(manager, "latest-orders", 4, 3)
     switch_on(manager, [*DEFAULT_KEYS, "new-customers"])
 
@@ -374,11 +394,21 @@ def test_moving_and_switching_keep_the_width_of_a_tile(manager, admin_user):
 
 
 @pytest.mark.parametrize(
-    "key, width",
-    [("no-such-tile", 2), ("new-customers", 2), ("", 2), ("open-orders", 0), ("open-orders", 5), ("open-orders", "x")],
+    "key, col, width",
+    [
+        ("no-such-tile", 0, 2),
+        ("new-customers", 0, 2),  # not shown
+        ("", 0, 2),
+        ("open-orders", 0, 0),
+        ("open-orders", 0, 5),
+        ("open-orders", 3, 2),  # reaches out of the grid
+        ("open-orders", -1, 2),
+        ("open-orders", 0, "x"),
+        ("open-orders", "x", 2),
+    ],
 )
-def test_an_invalid_width_or_tile_is_refused(manager, admin_user, key, width):
-    response = resize(manager, key, width)
+def test_an_invalid_resize_is_refused(manager, admin_user, key, col, width):
+    response = resize(manager, key, col, width)
 
     assert response.status_code == 400
     assert not DashboardSettings.objects.filter(user=admin_user).exists()
@@ -456,7 +486,7 @@ def test_hidden_tiles_are_not_computed(manager, admin_user, mocker):
         ("get", "lfs_manage_dashboard_customize", {}),
         ("post", "lfs_manage_dashboard_customize", {"tiles": ["revenue-today"]}),
         ("post", "lfs_manage_dashboard_move", {"tile": "open-orders", "row": 1, "col": 0}),
-        ("post", "lfs_manage_dashboard_resize", {"tile": "open-orders", "width": 2}),
+        ("post", "lfs_manage_dashboard_resize", {"tile": "open-orders", "col": 0, "width": 2}),
         ("post", "lfs_manage_dashboard_reset", {}),
     ],
 )

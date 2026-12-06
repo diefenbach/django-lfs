@@ -302,21 +302,32 @@ def move_tile(user: AbstractBaseUser | AnonymousUser, key: str, row: int, col: i
     _store(user, _make_way(moved, others, room=moving.cells()))
 
 
-def resize_tile(user: AbstractBaseUser | AnonymousUser, key: str, width: int) -> None:
-    """Makes the tile ``key`` of ``user`` take ``width`` cells of its row.
+def resize_tile(user: AbstractBaseUser | AnonymousUser, key: str, col: int, width: int) -> None:
+    """Makes the tile ``key`` of ``user`` start at the column ``col`` of its row and take ``width`` cells.
 
-    The tile keeps its first cell, and the cells it no longer takes become free. A tile that grows takes the cells to
-    its right, starting further left when they would leave the grid; each tile standing there moves to the next free
-    cells behind its own place (row by row), into new rows at the bottom when there are none. Nothing else moves.
+    Dragging the right edge of a tile keeps its ``col``, dragging the left edge keeps its right end. The cells the
+    tile no longer takes become free. A tile standing in the cells it newly takes gets narrower by the cells it
+    loses; one that loses all its cells moves to the next free cells behind its own place (row by row), into new rows
+    at the bottom when there are none. Nothing else moves.
 
-    Raises ``ValueError`` when ``key`` is not a tile the user sees, or ``width`` is not 1 to ``COLUMNS``.
+    Raises ``ValueError`` when ``key`` is not a tile the user sees, or the cells reach out of the grid.
     """
-    if not 1 <= width <= COLUMNS:
-        raise ValueError(f"A dashboard tile cannot be {width} cells wide")
+    if not (width >= 1 and 0 <= col <= COLUMNS - width):
+        raise ValueError(f"A dashboard tile cannot take {width} cells from the column {col}")
     layout = get_layout(user)
     tile = _shown(layout, key)
-    resized = tile._replace(col=min(tile.col, COLUMNS - width), width=width)
-    _store(user, _make_way(resized, [placement for placement in layout if placement != tile]))
+    resized = tile._replace(col=col, width=width)
+    others = [_narrowed(placement, resized.cells()) for placement in layout if placement != tile]
+    _store(user, _make_way(resized, others))
+
+
+def _narrowed(placement: Placement, lost: set[tuple[int, int]]) -> Placement:
+    """``placement`` without the cells ``lost``, as long as it keeps at least one; unchanged otherwise. The cells it
+    keeps are next to each other, as ``lost`` is a run of cells that reaches over one end of ``placement``."""
+    kept = sorted(col for _, col in placement.cells() - lost)
+    if not kept or len(kept) == placement.width:
+        return placement
+    return placement._replace(col=kept[0], width=len(kept))
 
 
 def _make_way(placed: Placement, others: list[Placement], room: set[tuple[int, int]] | None = None) -> list[Placement]:

@@ -2,7 +2,7 @@
 
 Each user lays out their dashboard on a grid (``lfs.manage.dashboard.tiles``). Customize switches the dashboard into
 the customize mode: a sidebar with a switch for every tile, and the tiles, draggable anywhere, over the free cells they
-can be dropped on, and a menu to choose the width of each tile. Switching, moving, resizing and reset answer with the changed part of the page (htmx).
+can be dropped on, and edges on each tile to drag it wider or narrower. Switching, moving, resizing and reset answer with the changed part of the page (htmx).
 """
 
 from collections.abc import Mapping
@@ -14,7 +14,6 @@ from django.shortcuts import render
 from django.views.decorators.http import require_POST
 
 from lfs.manage.dashboard.tiles import (
-    COLUMNS,
     TILES,
     Tile,
     free_cells,
@@ -46,7 +45,7 @@ class SwitchedTile(TypedDict):
 
 def _grid(request: HttpRequest, editing: bool) -> dict[str, object]:
     """The context of the grid: the tiles the user sees with their cells (only their data is computed) and, in the
-    customize mode, the free cells to drop a tile on and the widths a tile can have."""
+    customize mode, the free cells to drop a tile on."""
     layout = get_layout(request.user)
     tiles: list[ShownTile] = [
         {"tile": p.tile, "data": p.tile.get_data(request), "row": p.row, "col": p.col, "width": p.width} for p in layout
@@ -54,7 +53,6 @@ def _grid(request: HttpRequest, editing: bool) -> dict[str, object]:
     context: dict[str, object] = {"tiles": tiles, "editing": editing}
     if editing:
         context["free_cells"] = free_cells(layout)
-        context["widths"] = range(1, COLUMNS + 1)
     return context
 
 
@@ -112,10 +110,11 @@ def move(request: HttpRequest) -> HttpResponse:
 @permission_required("core.manage_shop")
 @require_POST
 def resize(request: HttpRequest) -> HttpResponse:
-    """Gives the posted ``tile`` the posted ``width`` (see ``resize_tile``) and returns the grid of the customize
-    mode. A tile the user does not see, or a width that is not 1 to 4, is refused with 400."""
+    """Lets the posted ``tile`` start at the column ``col`` and take ``width`` cells (see ``resize_tile``) and
+    returns the grid of the customize mode. A tile the user does not see, or cells outside the grid, are refused with
+    400."""
     try:
-        resize_tile(request.user, request.POST.get("tile", ""), int(request.POST["width"]))
+        resize_tile(request.user, request.POST.get("tile", ""), int(request.POST["col"]), int(request.POST["width"]))
     except (KeyError, ValueError):
         return HttpResponseBadRequest("Invalid resize of a dashboard tile")
     return _render_grid(request)
