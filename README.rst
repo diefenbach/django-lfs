@@ -73,8 +73,11 @@ Features
   with Bootstrap 5 and HTMX. Exports, for example for price comparison sites.
 
 **Languages**
-  Translations for Czech, Dutch, English, French, German, Italian, Polish and
-  Spanish.
+  Shop and management in Chinese (simplified and traditional), Czech, Dutch,
+  English, French, German, Italian, Polish, Romanian, Russian and Spanish
+  (Spain and Mexico). English and German are maintained by the project; the
+  other translations are complete but were largely machine-assisted and not
+  reviewed by native speakers. Corrections are welcome.
 
 Architecture
 ============
