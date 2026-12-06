@@ -221,7 +221,9 @@ class ProductTabMixin:
         return product_filters
 
     def _get_filter_form(self, product_filters: Dict[str, Any]) -> ProductFilterForm:
+        # Own ids, as the product's form beside it has fields of the same names (name, sku, price_calculator).
         return ProductFilterForm(
+            auto_id="id_filter_%s",
             initial={
                 "name": product_filters.get("name", ""),
                 "sku": product_filters.get("sku", ""),
@@ -229,7 +231,7 @@ class ProductTabMixin:
                 "price_calculator": product_filters.get("price_calculator", ""),
                 "status": product_filters.get("status", ""),
                 "stock": product_filters.get("stock", ""),
-            }
+            },
         )
 
     def _get_products_queryset(self):

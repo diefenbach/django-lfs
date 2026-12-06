@@ -987,14 +987,20 @@ class TestProductFilters:
 
         manager.get(reverse("lfs_reset_product_filters", kwargs={"id": product.id}))
 
-        assert (manager.session["product-filters"], "product-page-filters" in manager.session) == ({"stock": "out"}, False)
+        assert (manager.session["product-filters"], "product-page-filters" in manager.session) == (
+            {"stock": "out"},
+            False,
+        )
 
     def test_resetting_the_filters_of_the_list_leaves_those_of_the_products_alone(self, manager, shop):
         set_session(manager, **{"product-filters": {"stock": "out"}, "product-page-filters": {"name": "Apple"}})
 
         manager.get(reverse("lfs_reset_product_filters_list"))
 
-        assert ("product-filters" in manager.session, manager.session["product-page-filters"]) == (False, {"name": "Apple"})
+        assert ("product-filters" in manager.session, manager.session["product-page-filters"]) == (
+            False,
+            {"name": "Apple"},
+        )
 
     def test_resetting_filters_without_filters_returns_to_the_list(self, manager, shop):
         response = manager.get(reverse("lfs_reset_product_filters_list"))
@@ -1038,6 +1044,13 @@ class TestProductSidebar:
         set_session(manager, **{"product-filters": {"name": "Sold"}})
 
         assert self.sidebar(manager, product) == ["Sold Out", product.name]
+
+    @pytest.mark.parametrize("fixture", ["product", "variant_product"])
+    def test_the_filter_fields_do_not_take_the_ids_of_the_product_fields(self, manager, fixture, request):
+        html = manager.get(url("data", request.getfixturevalue(fixture))).content.decode()
+        ids = re.findall(r'\sid="([^"]+)"', html)
+
+        assert sorted({i for i in ids if ids.count(i) > 1}) == []
 
     def test_filter_form_shows_every_stored_filter(self, manager, product):
         set_session(
