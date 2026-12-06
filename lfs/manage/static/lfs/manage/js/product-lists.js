@@ -102,8 +102,9 @@
             });
     }
 
-    // The rows of the current drag in the order of their list, taken when the drag starts, before MultiDrag moves
-    // them around.
+    // The rows of the current drag in the order of their list, taken when a row is grabbed, before MultiDrag moves
+    // them around. Taken on "choose", which SortableJS sends with and without the browser's drag and drop (on touch
+    // screens it drags without, and never asks for the drag data).
     let dragged = [];
     let dragImage = null;
 
@@ -142,8 +143,11 @@
         return table;
     }
 
+    function onChoose(evt) {
+        dragged = rowsToDrag(evt.item);
+    }
+
     function setData(dataTransfer, item) {
-        dragged = rowsToDrag(item);
         dataTransfer.setData(
             "Text",
             dragged
@@ -260,6 +264,7 @@
                     selectedClass: SELECTED_CLASS,
                     animation: 150,
                     emptyInsertThreshold: 40,
+                    onChoose: onChoose,
                     setData: setData,
                     onEnd: onEnd,
                 },
