@@ -10,7 +10,12 @@
  * - from the list to the products: they are removed from the list,
  * - within the list: the new order is stored.
  *
- * The change is saved at once; afterwards both lists are reloaded (#product-lists), so they show what is stored.
+ * The dragged rows keep the order the list shows, whatever the order they were clicked in, and arrive where the
+ * dragged row is dropped; below the last row (in the empty space of a list) means at the end. The drag image shows
+ * all dragged rows. A click on a product's name selects its row, a double click opens the product.
+ *
+ * The change is saved at once. Adding and removing answer with the page, from which both lists (#product-lists) are
+ * swapped in; sorting needs no reload. When a change is refused, both lists are reloaded to show what is stored.
  * The URLs come from the element with data-product-lists: data-add-url, data-remove-url, data-sort-url (with
  * data-sort-key, the JSON key for the ids) and data-page-url.
  */
@@ -54,34 +59,132 @@
         });
     }
 
-    /** Send a change and reload both lists, also when the change was refused, so they show what is stored. */
-    function save(url, body, contentType) {
+    /** Add or remove products and swap in both lists from the page the server answers with. */
+    function postForm(url, ids, extra) {
+        const values = Object.assign({}, extra);
+        ids.forEach(function (id) {
+            values["product-" + id] = "on";
+        });
+        const lists = document.getElementById("product-lists");
+        // When the lists were not swapped, the change was refused: show what is stored.
+        function reloadUnlessSwapped() {
+            if (lists.isConnected) {
+                console.error("Saving the product list failed:", url);
+                return reloadLists();
+            }
+        }
+        return htmx
+            .ajax("POST", url, {
+                target: "#product-lists",
+                select: "#product-lists",
+                swap: "outerHTML",
+                values: values,
+                headers: { "X-CSRFToken": csrfToken() },
+            })
+            .then(reloadUnlessSwapped, reloadUnlessSwapped);
+    }
+
+    /** Store the order of the list; the page already shows it, so it is only reloaded when saving fails. */
+    function postOrder(url, body) {
         return fetch(url, {
             method: "POST",
-            headers: { "Content-Type": contentType, "X-CSRFToken": csrfToken() },
-            body: body,
+            headers: { "Content-Type": "application/json", "X-CSRFToken": csrfToken() },
+            body: JSON.stringify(body),
         })
             .then(function (response) {
                 if (!response.ok) {
-                    console.error("Saving the product list failed:", response.status, url);
+                    throw new Error(response.status + " " + url);
                 }
             })
             .catch(function (error) {
                 console.error("Saving the product list failed:", error);
-            })
-            .finally(reloadLists);
+                return reloadLists();
+            });
     }
 
-    function postForm(url, ids, extra) {
-        const data = new URLSearchParams(extra);
-        ids.forEach(function (id) {
-            data.append("product-" + id, "on");
+    // The rows of the current drag in the order of their list, taken when the drag starts, before MultiDrag moves
+    // them around.
+    let dragged = [];
+    let dragImage = null;
+
+    function rowsToDrag(item) {
+        return item.classList.contains(SELECTED_CLASS) ? selectedRows(item.parentNode) : [item];
+    }
+
+    /** The number of rows of the list, not counting the dragged ones, above the row that was dropped. */
+    function dropPosition(list, item) {
+        const rows = Array.from(list.querySelectorAll(ROW));
+        return rows.slice(0, rows.indexOf(item)).filter(function (row) {
+            return !dragged.includes(row);
+        }).length;
+    }
+
+    /** An image of all dragged rows, with the columns as wide as in the list. It must be in the document while the
+     * browser takes it, so it is placed out of sight and removed when the drag ends. */
+    function createDragImage(rows, item) {
+        const widths = Array.from(item.children).map(function (cell) {
+            return cell.getBoundingClientRect().width;
         });
-        return save(url, data.toString(), "application/x-www-form-urlencoded");
+        const table = document.createElement("table");
+        table.className = "table table-sm product-drag-image";
+        table.style.cssText =
+            "position: fixed; top: -10000px; left: 0; table-layout: fixed; width: " + item.offsetWidth + "px;";
+        const body = document.createElement("tbody");
+        rows.forEach(function (row) {
+            const clone = row.cloneNode(true);
+            Array.from(clone.children).forEach(function (cell, index) {
+                cell.style.width = widths[index] + "px";
+            });
+            body.appendChild(clone);
+        });
+        table.appendChild(body);
+        document.body.appendChild(table);
+        return table;
     }
 
-    function draggedRows(evt) {
-        return evt.items && evt.items.length ? evt.items : [evt.item];
+    function setData(dataTransfer, item) {
+        dragged = rowsToDrag(item);
+        dataTransfer.setData(
+            "Text",
+            dragged
+                .map(function (row) {
+                    return row.textContent.trim().replace(/\s+/g, " ");
+                })
+                .join("\n"),
+        );
+        dragImage = createDragImage(dragged, item);
+        const above = dragged.slice(0, dragged.indexOf(item)).reduce(function (height, row) {
+            return height + row.offsetHeight;
+        }, 0);
+        dataTransfer.setDragImage(dragImage, 20, above + item.offsetHeight / 2);
+    }
+
+    function onEnd() {
+        dragged = [];
+        if (dragImage) {
+            dragImage.remove();
+            dragImage = null;
+        }
+    }
+
+    /** A row after the last one that fills the empty space below it, so that rows can be dropped there. SortableJS
+     * puts a row dropped on it after the last row, as it is no draggable row itself. */
+    function addDropSpace(tbody) {
+        let space = tbody.querySelector("tr.drop-space");
+        if (!space) {
+            space = document.createElement("tr");
+            space.className = "drop-space";
+            space.setAttribute("aria-hidden", "true");
+            const cell = document.createElement("td");
+            cell.colSpan = tbody.closest("table").querySelectorAll("thead th").length;
+            cell.style.border = "0";
+            space.appendChild(cell);
+            tbody.appendChild(space);
+        }
+        const scroller = tbody.closest(".card-body");
+        const table = tbody.closest("table");
+        const free = scroller.clientHeight - (table.offsetHeight - space.offsetHeight) - 40;
+        space.firstChild.style.height = Math.max(40, free) + "px";
     }
 
     function ids(rows) {
@@ -90,8 +193,8 @@
         });
     }
 
-    /** Select rows on click like a file manager does. Clicks on checkboxes are left alone; a plain click on a link
-     * still follows it, while Ctrl/Cmd or Shift on a link selects instead of opening it. */
+    /** Select rows on click like a file manager does. Clicks on checkboxes are left alone; a click on the product's
+     * link selects too instead of opening the product (a double click opens it, see onDoubleClick). */
     function onClick(event) {
         const tbody = event.target.closest(LISTS);
         const row = event.target.closest(ROW);
@@ -100,9 +203,6 @@
         }
         const toggle = event.ctrlKey || event.metaKey;
         if (event.target.closest("a")) {
-            if (!toggle && !event.shiftKey) {
-                return;
-            }
             event.preventDefault();
         }
 
@@ -137,7 +237,17 @@
         });
     }
 
+    /** Open the product of a double-clicked row. */
+    function onDoubleClick(event) {
+        const row = event.target.closest(ROW);
+        const link = row && event.target.closest(LISTS) && row.querySelector("a[href]");
+        if (link && !event.target.closest("input")) {
+            window.location.href = link.href;
+        }
+    }
+
     function create(tbody, options) {
+        addDropSpace(tbody);
         return Sortable.create(
             tbody,
             Object.assign(
@@ -150,6 +260,8 @@
                     selectedClass: SELECTED_CLASS,
                     animation: 150,
                     emptyInsertThreshold: 40,
+                    setData: setData,
+                    onEnd: onEnd,
                 },
                 options,
             ),
@@ -172,8 +284,8 @@
         sortables.push(
             create(products, {
                 sort: false,
-                onAdd: function (evt) {
-                    postForm(settings.removeUrl, ids(draggedRows(evt)), { action: "remove" });
+                onAdd: function () {
+                    postForm(settings.removeUrl, ids(dragged), { action: "remove" });
                 },
             }),
         );
@@ -181,21 +293,16 @@
         sortables.push(
             create(list, {
                 onAdd: function (evt) {
-                    const added = draggedRows(evt);
-                    // The position is the number of entries above the first dropped row.
-                    const rows = Array.from(list.querySelectorAll(ROW));
-                    const first = rows.findIndex(function (row) {
-                        return added.includes(row);
-                    });
-                    const position = rows.slice(0, first).filter(function (row) {
-                        return !added.includes(row);
-                    }).length;
-                    postForm(settings.addUrl, ids(added), { position: String(position) });
+                    postForm(settings.addUrl, ids(dragged), { position: String(dropPosition(list, evt.item)) });
                 },
-                onUpdate: function () {
+                onUpdate: function (evt) {
+                    const rest = Array.from(list.querySelectorAll(ROW)).filter(function (row) {
+                        return !dragged.includes(row);
+                    });
+                    rest.splice(dropPosition(list, evt.item), 0, ...dragged);
                     const body = {};
-                    body[settings.sortKey] = ids(list.querySelectorAll(ROW));
-                    save(settings.sortUrl, JSON.stringify(body), "application/json");
+                    body[settings.sortKey] = ids(rest);
+                    postOrder(settings.sortUrl, body);
                 },
             }),
         );
@@ -205,6 +312,7 @@
     // listener captures, so it sees the selection before SortableJS does anything.
     document.addEventListener("pointerdown", onPointerDown, true);
     document.addEventListener("click", onClick);
+    document.addEventListener("dblclick", onDoubleClick);
     document.addEventListener("DOMContentLoaded", init);
     document.addEventListener("htmx:afterSwap", init);
 })();
