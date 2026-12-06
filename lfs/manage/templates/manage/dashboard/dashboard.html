@@ -79,7 +79,15 @@
             <section id="average-order-value" class="card border-0 shadow-sm h-100">
                 <div class="card-body">
                     <h3 class="h6 card-title text-muted">{% trans 'Average order value this year' %}</h3>
-                    <p class="h3 fw-bold mb-0">{% if revenue.average_order_value is None %}–{% else %}{{ revenue.average_order_value|currency }}{% endif %}</p>
+                    {% with average=revenue.average_order_value %}
+                    <p class="h3 fw-bold mb-1">{% if average.value is None %}–{% else %}{{ average.value|currency }}{% endif %}</p>
+                    <p class="small text-muted mb-0">
+                        {% trans 'Previous year' %}: {% if average.previous is None %}–{% else %}{{ average.previous|currency }}{% endif %}
+                        {% if average.change is not None %}
+                        <span class="badge {% if average.change >= 0 %}bg-success-subtle text-success{% else %}bg-danger-subtle text-danger{% endif %}">{% if average.change > 0 %}+{% endif %}{{ average.change }} %</span>
+                        {% endif %}
+                    </p>
+                    {% endwith %}
                 </div>
             </section>
         </div>

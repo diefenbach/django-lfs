@@ -46,7 +46,8 @@ Revenue today, this month, this year
     revenue in that period.
 
 Average order value this year
-    The revenue of this year divided by the number of orders that count as revenue. ``–`` without such orders.
+    The revenue of this year divided by the number of orders that count as revenue, compared with the same period
+    of the previous year like the revenue. ``–`` without such orders.
 
 Revenue per day of the last 30 days
     A line through one point for each of the last 30 days, today on the right. The left axis shows the best day's

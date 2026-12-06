@@ -72,6 +72,15 @@ class PeriodRevenue(TypedDict):
     change: int | None
 
 
+class AverageOrderValue(TypedDict):
+    """The average order value of this year so far and of the previous year up to the same moment, None without
+    orders. ``change`` is the difference in whole percent, None when one of them is None."""
+
+    value: float | None
+    previous: float | None
+    change: int | None
+
+
 class DayRevenue(TypedDict):
     """The revenue of one of the shop's days and its point ``x``, ``y`` in the line chart."""
 
@@ -90,7 +99,7 @@ class Revenue(TypedDict):
     today: PeriodRevenue
     month: PeriodRevenue
     year: PeriodRevenue
-    average_order_value: float | None
+    average_order_value: AverageOrderValue
     days: list[DayRevenue]
     chart_points: str
     chart_max: float
@@ -152,6 +161,14 @@ def _change(revenue: float, previous: float) -> int | None:
     return round((revenue - previous) / previous * 100) if previous else None
 
 
+def _average_order_value(sums: dict[str, float]) -> AverageOrderValue:
+    """The average order value of this year and the previous year from the aggregated sums and counts."""
+    value = sums["year"] / sums["year_count"] if sums["year_count"] else None
+    previous = sums["year_previous"] / sums["year_previous_count"] if sums["year_previous_count"] else None
+    change = _change(value, previous) if value is not None and previous is not None else None
+    return {"value": value, "previous": previous, "change": change}
+
+
 def get_revenue() -> Revenue:
     """Returns the revenue (gross order prices of ``revenue_orders``) of today, this month and this year, each with
     the same period of the previous year up to the same moment, the average order value of this year and the
@@ -170,6 +187,9 @@ def get_revenue() -> Revenue:
             "price", filter=Q(created__gte=_a_year_earlier(start), created__lte=then), default=0.0
         )
     aggregates["year_count"] = Count("id", filter=Q(created__gte=starts["year"], created__lte=now))
+    aggregates["year_previous_count"] = Count(
+        "id", filter=Q(created__gte=_a_year_earlier(starts["year"]), created__lte=then)
+    )
     sums = revenue_orders().aggregate(**aggregates)
 
     periods = {
@@ -209,7 +229,7 @@ def get_revenue() -> Revenue:
         "today": periods["today"],
         "month": periods["month"],
         "year": periods["year"],
-        "average_order_value": sums["year"] / sums["year_count"] if sums["year_count"] else None,
+        "average_order_value": _average_order_value(sums),
         "days": days,
         "chart_points": " ".join(f"{d['x']},{d['y']}" for d in days),
         "chart_max": best,

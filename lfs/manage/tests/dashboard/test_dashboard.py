@@ -166,7 +166,29 @@ def test_revenue_counts_neither_canceled_nor_failed_nor_flagged_orders(manager):
     revenue = get(manager).context["revenue"]
 
     assert (revenue["today"]["revenue"], revenue["month"]["revenue"], revenue["year"]["revenue"]) == (170, 170, 170)
-    assert revenue["average_order_value"] == pytest.approx(170 / 3)
+    assert revenue["average_order_value"]["value"] == pytest.approx(170 / 3)
+
+
+def test_average_order_value_of_this_year_against_the_same_period_of_the_previous_year(manager):
+    order(PAID, 100, local(2026, 3, 1, 9, 0))
+    order(PAID, 200, local(2026, 12, 6, 9, 0))
+    order(PAID, 50, local(2025, 6, 1, 9, 0))
+    order(PAID, 250, local(2025, 12, 6, 9, 0))
+    order(PAID, 9000, local(2025, 12, 6, 15, 0))  # after this moment one year earlier
+    order(CANCELED, 9000, local(2025, 6, 1, 9, 0))
+
+    response = get(manager)
+
+    assert response.context["revenue"]["average_order_value"] == {"value": 150, "previous": 150, "change": 0}
+    tile = response.content.decode().split('id="average-order-value"')[1].split("</section>")[0]
+    assert "150.00 EUR" in tile
+    assert "Previous year" in tile
+
+
+def test_average_order_value_has_no_change_without_orders_in_the_previous_year(manager):
+    order(PAID, 100, local(2026, 3, 1, 9, 0))
+
+    assert get(manager).context["revenue"]["average_order_value"] == {"value": 100, "previous": None, "change": None}
 
 
 def test_revenue_of_today_month_and_year_against_the_same_period_of_the_previous_year(manager):
@@ -297,7 +319,7 @@ def test_an_empty_shop_shows_empty_states(manager):
         "due_rating_mails": 0,
     }
     assert context["revenue"]["year"] == {"revenue": 0, "previous": 0, "change": None}
-    assert context["revenue"]["average_order_value"] is None
+    assert context["revenue"]["average_order_value"] == {"value": None, "previous": None, "change": None}
     assert (list(context["latest_orders"]), context["top_products"]) == ([], [])
     content = response.content.decode()
     assert "No orders yet." in content
