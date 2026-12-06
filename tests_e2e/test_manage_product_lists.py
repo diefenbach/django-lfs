@@ -270,3 +270,24 @@ def test_a_drop_loads_the_page_at_most_once(manager_page: Page, list_page: ListP
     manager_page.wait_for_load_state("networkidle")
 
     assert len(loads) == (1 if change == "add" else 0)
+
+
+def test_the_products_can_be_limited_to_active_ones_together_with_the_search(
+    manager_page: Page, list_page: ListPage
+) -> None:
+    product("Apple")
+    Product.objects.create(name="Apricot", slug="apricot", active=False)
+    product("Cherry")
+    manager_page.goto(list_page.url)
+
+    manager_page.get_by_role("searchbox").fill("Ap")
+    expect(row(products(manager_page), "Cherry")).to_have_count(0)
+    manager_page.get_by_label("Only active products").check()
+
+    expect(row(products(manager_page), "Apricot")).to_have_count(0)
+    expect(row(products(manager_page), "Apple")).to_be_visible()
+    expect(row(products(manager_page), "Cherry")).to_have_count(0)
+
+    manager_page.get_by_role("searchbox").fill("")
+    expect(row(products(manager_page), "Cherry")).to_be_visible()
+    expect(row(products(manager_page), "Apricot")).to_have_count(0)
