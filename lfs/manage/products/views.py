@@ -52,6 +52,10 @@ from lfs.manage import utils as manage_utils
 from lfs.caching.listeners import update_product_cache
 from lfs.core.signals import product_removed_property_group
 
+# The product list and the product pages (in their sidebar) each keep their own filters in the session.
+PRODUCT_LIST_FILTERS = "product-filters"
+PRODUCT_PAGE_FILTERS = "product-page-filters"
+
 
 class ProductListView(PermissionRequiredMixin, TemplateView):
     """Shows a table view of all products with filtering and pagination."""
@@ -70,7 +74,7 @@ class ProductListView(PermissionRequiredMixin, TemplateView):
         filter_service = ProductFilterService()
 
         # Get filters from session
-        product_filters = self.request.session.get("product-filters", {})
+        product_filters = self.request.session.get(PRODUCT_LIST_FILTERS, {})
 
         # Filter products
         queryset = Product.objects.exclude(sub_type=PRODUCT_VARIANT).order_by("-creation_date")
@@ -211,7 +215,7 @@ class ProductTabMixin:
 
     def _get_product_filters(self) -> Dict[str, Any]:
         session = getattr(self.request, "session", None) or {}
-        product_filters = session.get("product-filters", {})
+        product_filters = session.get(PRODUCT_PAGE_FILTERS, {})
         if not isinstance(product_filters, dict):
             return {}
         return product_filters
@@ -1655,6 +1659,12 @@ def _url_with_search_query(request, url: str) -> str:
     return url
 
 
+def _filters_key(kwargs: Dict[str, Any]) -> str:
+    """Return the session key of the filters a filter view changes: those of the product pages when it was called
+    for a product (``id``), else those of the product list."""
+    return PRODUCT_PAGE_FILTERS if "id" in kwargs else PRODUCT_LIST_FILTERS
+
+
 class ApplyProductFiltersView(PermissionRequiredMixin, FormView):
     """Handles filter form submissions and redirects back to product view."""
 
@@ -1665,7 +1675,8 @@ class ApplyProductFiltersView(PermissionRequiredMixin, FormView):
 
     def form_valid(self, form):
         """Save submitted filters to session and redirect."""
-        filters = dict(self.request.session.get("product-filters") or {})
+        session_key = _filters_key(self.kwargs)
+        filters = dict(self.request.session.get(session_key) or {})
         submitted_data = getattr(form, "data", None)
 
         for key in self.FILTER_KEYS:
@@ -1679,7 +1690,7 @@ class ApplyProductFiltersView(PermissionRequiredMixin, FormView):
             else:
                 filters.pop(key, None)
 
-        self.request.session["product-filters"] = filters
+        self.request.session[session_key] = filters
 
         # Determine redirect URL based on current context
         if "id" in self.kwargs:
@@ -1705,8 +1716,7 @@ class ResetProductFiltersView(PermissionRequiredMixin, RedirectView):
 
     def get_redirect_url(self, *args, **kwargs):
         """Reset filters and redirect."""
-        if "product-filters" in self.request.session:
-            del self.request.session["product-filters"]
+        self.request.session.pop(_filters_key(self.kwargs), None)
 
         # Determine redirect URL based on current context
         if "id" in self.kwargs:
