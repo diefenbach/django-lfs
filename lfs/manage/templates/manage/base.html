@@ -40,8 +40,14 @@
     </head>
     <body class="d-flex flex-column min-vh-100 bg-white">
 
-        <nav class="navbar navbar-expand bg-light border-bottom sticky-top">
+        <nav class="navbar navbar-expand-lg bg-light border-bottom sticky-top">
             <div class="container-fluid">
+                {# Below lg the menu folds into a toggle; the quick links then show with their names. #}
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#manage-navbar"
+                        aria-controls="manage-navbar" aria-expanded="false" aria-label="{% trans 'Toggle navigation' %}">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="manage-navbar">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'lfs_manage_dashboard' %}">{% trans "Dashboard" %}</a>
@@ -134,6 +140,27 @@
                         <a class="nav-link" href="{% url 'lfs_shop_view' %}" target="_blank" rel="noopener">{% trans "Go to shop" %} <i class="bi bi-box-arrow-up-right small" aria-hidden="true"></i><span class="visually-hidden"> ({% trans "opens in a new tab" %})</span></a>
                     </li>
                 </ul>
+                {# Quick links to the most used areas: icon and name from xl, only the icon (name as tooltip) at lg. #}
+                <nav aria-label="{% trans 'Quick links' %}">
+                    <ul class="navbar-nav mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'lfs_manage_orders' %}" title="{% trans 'Orders' %}" aria-label="{% trans 'Orders' %}"><i class="bi bi-receipt" aria-hidden="true"></i><span class="d-lg-none d-xl-inline ms-1">{% trans 'Orders' %}</span></a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'lfs_manage_products' %}" title="{% trans 'Products' %}" aria-label="{% trans 'Products' %}"><i class="bi bi-box-seam" aria-hidden="true"></i><span class="d-lg-none d-xl-inline ms-1">{% trans 'Products' %}</span></a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'lfs_manage_categories' %}" title="{% trans 'Categories' %}" aria-label="{% trans 'Categories' %}"><i class="bi bi-diagram-3" aria-hidden="true"></i><span class="d-lg-none d-xl-inline ms-1">{% trans 'Categories' %}</span></a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'lfs_manage_customers' %}" title="{% trans 'Customers' %}" aria-label="{% trans 'Customers' %}"><i class="bi bi-people" aria-hidden="true"></i><span class="d-lg-none d-xl-inline ms-1">{% trans 'Customers' %}</span></a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'lfs_manage_reviews' %}" title="{% trans 'Reviews' %}" aria-label="{% trans 'Reviews' %}"><i class="bi bi-chat-square-text" aria-hidden="true"></i><span class="d-lg-none d-xl-inline ms-1">{% trans 'Reviews' %}</span></a>
+                        </li>
+                    </ul>
+                </nav>
+                </div>
             </div>
         </nav>
 
