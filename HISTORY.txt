@@ -23,6 +23,10 @@ Fixed
 * Management: the help link of the pages Actions, Delivery Times, Product Taxes, Featured, Topseller, Rating Mails
   and of the empty Pages, Properties, Products and Customers pages opens the page of the docs that describes them
   instead of the start page; on Environment it opens the Environment page instead of Miscellaneous.
+* A voucher that does not sum up is no longer taken off on top of discounts that sum up. Cart, checkout and order
+  now give the customer either the sum of the discounts (and voucher) that sum up or the single largest discount or
+  voucher that does not, whichever is more; a voucher left out this way is neither shown, stored on the order nor
+  counted as used.
 
 Removed
 

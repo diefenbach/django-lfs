@@ -229,7 +229,7 @@ class Cart(models.Model):
         Returns all data needed to create an order.
         """
         # circular imports
-        from lfs.discounts.utils import get_discounts_data
+        from lfs.discounts.utils import choose_discounts, get_discounts_data
         from lfs.payment import utils as payment_utils
         from lfs.shipping import utils as shipping_utils
         from lfs.voucher.utils import get_voucher_data
@@ -249,23 +249,7 @@ class Cart(models.Model):
         # get discounts data
         discounts_data = get_discounts_data(request)
 
-        # calculate total value of discounts and voucher that sum up
-        summed_up_value = discounts_data["summed_up_value"]
-        if voucher_data["sums_up"]:
-            summed_up_value += voucher_data["voucher_value"]
-
-        # initialize discounts with summed up discounts
-        use_voucher = voucher_data["voucher"] is not None
-        discounts = discounts_data["summed_up_discounts"]
-        if voucher_data["voucher_value"] > summed_up_value or discounts_data["max_value"] > summed_up_value:
-            # use not summed up value
-            if voucher_data["voucher_value"] > discounts_data["max_value"]:
-                # use voucher only
-                discounts = []
-            else:
-                # use discount only
-                discounts = discounts_data["max_discounts"]
-                use_voucher = False
+        discounts, use_voucher = choose_discounts(voucher_data, discounts_data)
 
         for discount in discounts:
             price -= discount["price_gross"]
