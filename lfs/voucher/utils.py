@@ -82,18 +82,20 @@ def get_voucher_data(request, cart):
 
 
 def reserve_voucher(request: HttpRequest) -> bool:
-    """Reserve the voucher of the customer's cart before the customer pays at a provider, and return whether the
-    payment may start.
+    """Reserve the voucher of the customer's cart before the order is created or paid, and return whether checkout may
+    go on.
 
-    For payment modules that are paid before the order is created (``get_create_order_time()`` is not
-    ``PM_ORDER_IMMEDIATELY``): ``process_payment`` calls it before ``process()``; a module that starts the payment in a
-    view of its own calls it there before asking the provider. The order created after the payment (``add_order``)
-    then counts the use without checking the limit, even when the reservation expired after ``RESERVATION_MINUTES``.
+    ``process_payment`` calls it first on every path (order before payment, payment before order, no payment module),
+    so no order can take a use that another customer paying at a provider holds. A payment module that starts the
+    payment in a view of its own calls it there before asking the provider. ``add_order`` then consumes the
+    reservation and counts the use without checking the limit, even when the reservation expired after
+    ``RESERVATION_MINUTES`` (the customer may have paid already).
 
     Returns True when the cart uses no voucher (and releases a reservation it may hold) or when its voucher is
     reserved; reserving again refreshes the cart's reservation. Returns False when the voucher's uses and the active
     reservations of other carts reach its limit: then the cart's reservation is deleted and the voucher removed from
-    the session, so check and pay shows the order without it. The caller must not start the payment then. Locks the
+    the session, so check and pay shows the order without it. The caller must not create an order or start the
+    payment then. Locks the
     voucher's row while counting, so two customers cannot reserve the last use at the same time.
     """
     from lfs.cart.utils import get_cart
@@ -123,8 +125,7 @@ def reserve_voucher(request: HttpRequest) -> bool:
 def release_voucher_reservation(request: HttpRequest) -> None:
     """Delete the voucher reservation of the customer's cart, if it holds one, so other customers can use the voucher.
 
-    Called when the customer removes or changes the voucher and when the order is created before the payment. A
-    payment module that is paid before the order is created calls it when the customer cancels the payment at the
+    Called when the customer removes or changes the voucher. A payment module that is paid before the order is created calls it when the customer cancels the payment at the
     provider; without that the voucher stays reserved for ``RESERVATION_MINUTES``.
     """
     from lfs.cart.utils import get_cart

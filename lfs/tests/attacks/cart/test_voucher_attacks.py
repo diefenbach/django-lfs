@@ -191,17 +191,18 @@ class TestUsingAVoucherMoreOftenThanAllowed:
         self, customer_client, customer, module
     ):
         """Two orders at the same time: the other order takes the last use after this order checked the voucher and
-        before it redeems it, simulated in the database right before this order writes the voucher. Without a payment
-        module and with one paid after the order is created."""
+        before it reserves it, simulated in the database right before this order loads the voucher by its id to lock
+        it and count its uses. Without a payment module and with one paid after the order is created."""
         if module:
             customer.selected_payment_method = PaymentMethod.objects.create(name="Provider", active=True, module=module)
             customer.save()
         voucher(limit=1)
         assert set_voucher(customer_client, "TEN")["is_valid_voucher"] is True
         table = Voucher._meta.db_table
+        locking_select = f'FROM "{table}" WHERE "{table}"."id" ='
 
         def other_order_redeems_first(execute, sql, params, many, context):
-            if sql.startswith("UPDATE") and table in sql and not other_order_redeems_first.done:
+            if sql.startswith("SELECT") and locking_select in sql and not other_order_redeems_first.done:
                 other_order_redeems_first.done = True
                 context["cursor"].execute(f'UPDATE "{table}" SET "used_amount" = 1')  # noqa: S608
             return execute(sql, params, many, context)
@@ -219,8 +220,6 @@ class TestUsingAVoucherMoreOftenThanAllowed:
         assert Order.objects.count() == 0
         assert Cart.objects.get(user=customer.user).get_items()  # the cart is kept for the next try
 
-        # The test's single connection rolled the other order's use back with this order; in a shop it stays.
-        Voucher.objects.filter(number="TEN").update(used_amount=1)
         place_order(customer_client)
 
         order = Order.objects.get()

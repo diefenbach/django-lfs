@@ -226,7 +226,7 @@ class TestExpiredReservations:
         assert not VoucherReservation.objects.exists()
 
     def test_a_customer_switching_to_paying_later_does_not_keep_an_expired_reservation(self, joe, ann, paid_first):
-        """Only an order created after the payment ignores the limit; an order paid later redeems the voucher only
+        """Only an order created after the payment ignores the limit; an order paid later gets the voucher only
         while a use is left."""
         voucher(limit=1)
         for client in (joe, ann):
@@ -237,12 +237,40 @@ class TestExpiredReservations:
         order_after_payment(start_payment(ann))
 
         pay_with(joe, PaymentMethod.objects.get(pk=BY_INVOICE))
+        refused = start_payment(joe)
         response = start_payment(joe)
 
+        assert refused["Location"] == URL
+        assert messages_of(refused) == [USED_UP]
         assert response["Location"] == reverse("lfs_thank_you")
         joes_order = Order.objects.order_by("pk").last()
         assert (joes_order.price, joes_order.voucher_price) == pytest.approx((FULL_PRICE, 0))
         assert used_amount() == 1
+
+
+class TestOrderingBeforePaymentWhileReserved:
+    @pytest.mark.parametrize(
+        "module",
+        ["", "lfs.checkout.tests.test_payment_processing.OrderFirstProcessor"],
+        ids=["no module", "order first"],
+    )
+    def test_another_customer_ordering_before_paying_cannot_take_a_reserved_last_use(
+        self, joe, ann, paid_first, module
+    ):
+        voucher(limit=1)
+        set_voucher(joe, "TEN")
+        pay_with(joe, paid_first)
+        set_voucher(ann, "TEN")
+        if module:
+            pay_with(ann, PaymentMethod.objects.create(name="Order first", active=True, module=module))
+        start_payment(joe)
+
+        anns_order = start_payment(ann)
+
+        assert anns_order["Location"] == URL
+        assert messages_of(anns_order) == [USED_UP]
+        assert not Order.objects.exists()
+        assert used_amount() == 0
 
 
 class TestReleasingAReservation:
