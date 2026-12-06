@@ -35,6 +35,11 @@ OPEN_ORDER_STATES = (SUBMITTED, PAID, PREPARED, PAYMENT_FAILED, PAYMENT_FLAGGED)
 NOT_REVENUE_STATES = (CANCELED, PAYMENT_FAILED, PAYMENT_FLAGGED)
 
 CHART_DAYS = 30
+# The line chart of the revenue per day, in SVG user units: one point every CHART_STEP, the best day CHART_PADDING
+# below the top edge, a day without revenue CHART_PADDING above the bottom edge.
+CHART_STEP = 20
+CHART_HEIGHT = 140
+CHART_PADDING = 10
 LATEST_ORDERS = 10
 TOP_PRODUCTS = 5
 
@@ -68,22 +73,25 @@ class PeriodRevenue(TypedDict):
 
 
 class DayRevenue(TypedDict):
-    """The revenue of one of the shop's days."""
+    """The revenue of one of the shop's days and its point ``x``, ``y`` in the line chart."""
 
     day: datetime.date
     revenue: float
+    x: int
+    y: int
 
 
 class Revenue(TypedDict):
     """How the shop is going: revenue of today, this month and this year, the average order value of this year
-    (None without orders) and the revenue per day of the last 30 days (``max_day`` is the highest of them)."""
+    (None without orders) and the revenue per day of the last 30 days; ``chart_points`` is the SVG polyline
+    through their points."""
 
     today: PeriodRevenue
     month: PeriodRevenue
     year: PeriodRevenue
     average_order_value: float | None
     days: list[DayRevenue]
-    max_day: float
+    chart_points: str
 
 
 class TopProduct(TypedDict):
@@ -180,10 +188,19 @@ def get_revenue() -> Revenue:
         .annotate(revenue=Sum("price"))
         .values_list("day", "revenue")
     )
-    days: list[DayRevenue] = []
-    for offset in range(CHART_DAYS):
-        day = first_day.date() + datetime.timedelta(days=offset)
-        days.append({"day": day, "revenue": per_day.get(day, 0.0)})
+    revenues = [per_day.get(first_day.date() + datetime.timedelta(days=offset), 0.0) for offset in range(CHART_DAYS)]
+    best = max(revenues)
+    days: list[DayRevenue] = [
+        {
+            "day": first_day.date() + datetime.timedelta(days=offset),
+            "revenue": revenue,
+            "x": offset * CHART_STEP,
+            "y": round(
+                CHART_HEIGHT - CHART_PADDING - (revenue / best if best else 0) * (CHART_HEIGHT - 2 * CHART_PADDING)
+            ),
+        }
+        for offset, revenue in enumerate(revenues)
+    ]
 
     return {
         "today": periods["today"],
@@ -191,7 +208,7 @@ def get_revenue() -> Revenue:
         "year": periods["year"],
         "average_order_value": sums["year"] / sums["year_count"] if sums["year_count"] else None,
         "days": days,
-        "max_day": max(d["revenue"] for d in days),
+        "chart_points": " ".join(f"{d['x']},{d['y']}" for d in days),
     }
 
 

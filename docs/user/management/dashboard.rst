@@ -49,8 +49,8 @@ Average order value this year
     The revenue of this year divided by the number of orders that count as revenue. ``–`` without such orders.
 
 Revenue per day of the last 30 days
-    A bar for each of the last 30 days, today on the right. Hover over a bar to see its day and revenue, or open
-    ``Show values`` for a table of all days.
+    A line through one point for each of the last 30 days, today on the right. Hover over a point to see its day
+    and revenue, or open ``Show values`` for a table of all days.
 
 Lists
 =====
