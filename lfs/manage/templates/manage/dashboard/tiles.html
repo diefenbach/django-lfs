@@ -36,11 +36,7 @@
         {# line runs from top to bottom; its content stays in view while the page scrolls. #}
         <aside id="dashboard-sidebar" class="flex-shrink-0 border-start border-2 ps-4{% if opening %} dashboard-sidebar-opening{% endif %}" style="width: 20rem; min-height: calc(100vh - 9rem);">
             <div class="position-sticky" style="top: 5rem;">
-                {# Done stands at the top of the sidebar, so it stays in view while the page scrolls. #}
-                <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
-                    <h2 class="h5 mb-0"><i class="bi bi-sliders me-1"></i>{% trans 'Tiles' %}</h2>
-                    <a class="btn btn-primary btn-sm" href="{% url 'lfs_manage_dashboard' %}" data-dashboard-done><i class="bi bi-check-lg me-1"></i>{% trans 'Done' %}</a>
-                </div>
+                <h2 class="h5 mb-3"><i class="bi bi-sliders me-1"></i>{% trans 'Tiles' %}</h2>
                 <div>
                     <p class="small text-muted">{% trans 'Switch on the tiles you want to see. Drag the tiles by their handle to sort them.' %}</p>
                     <form id="dashboard-switches" hx-post="{% url 'lfs_manage_dashboard_customize' %}" hx-trigger="change"
@@ -54,7 +50,9 @@
                         {% endfor %}
                     </form>
                 </div>
-                <div class="border-top pt-3 mt-3">
+                {# Done and Reset stay in view with the sidebar while the page scrolls. #}
+                <div class="border-top pt-3 mt-3 d-flex gap-2">
+                    <a class="btn btn-primary btn-sm" href="{% url 'lfs_manage_dashboard' %}" data-dashboard-done><i class="bi bi-check-lg me-1"></i>{% trans 'Done' %}</a>
                     <form hx-post="{% url 'lfs_manage_dashboard_reset' %}" hx-target="#dashboard" hx-swap="outerHTML">
                         {% csrf_token %}
                         <button type="submit" class="btn btn-outline-secondary btn-sm">{% trans 'Reset' %}</button>
