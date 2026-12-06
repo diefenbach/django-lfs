@@ -5880,3 +5880,80 @@ msgstr ""
 
 #~ msgid "Delete file"
 #~ msgstr "Datei löschen"
+
+msgid "To do"
+msgstr "Zu erledigen"
+
+msgid "Open orders"
+msgstr "Offene Bestellungen"
+
+msgid "Reviews to moderate"
+msgstr "Zu prüfende Bewertungen"
+
+msgid "Show inactive reviews"
+msgstr "Inaktive Bewertungen anzeigen"
+
+msgid "Out of stock"
+msgstr "Nicht vorrätig"
+
+msgid "Products that manage their stock and have none left."
+msgstr "Produkte mit Lagerverwaltung ohne Bestand."
+
+msgid "Show products"
+msgstr "Produkte anzeigen"
+
+msgid "Due rating mails"
+msgstr "Fällige Bewertungsmails"
+
+msgid "Show rating mails"
+msgstr "Bewertungsmails anzeigen"
+
+msgid "How it is going"
+msgstr "Wie es läuft"
+
+msgid "Revenue today"
+msgstr "Umsatz heute"
+
+msgid "Revenue this month"
+msgstr "Umsatz diesen Monat"
+
+msgid "Revenue this year"
+msgstr "Umsatz dieses Jahr"
+
+msgid "Previous year"
+msgstr "Vorjahr"
+
+msgid "Average order value this year"
+msgstr "Durchschnittlicher Bestellwert dieses Jahr"
+
+msgid "Revenue per day of the last 30 days"
+msgstr "Umsatz pro Tag der letzten 30 Tage"
+
+msgid "Show values"
+msgstr "Werte anzeigen"
+
+#: manage/templates/manage/dashboard/dashboard.html
+msgid "Revenue per month against the previous year"
+msgstr "Umsatz pro Monat im Vergleich zum Vorjahr"
+
+#: manage/templates/manage/dashboard/dashboard.html
+msgid "Last 12 months"
+msgstr "Letzte 12 Monate"
+
+msgid "Day"
+msgstr "Tag"
+
+msgid "Revenue"
+msgstr "Umsatz"
+
+msgid "Latest orders"
+msgstr "Neueste Bestellungen"
+
+msgid "No orders yet."
+msgstr "Noch keine Bestellungen."
+
+msgid "Top products of the last 30 days"
+msgstr "Top-Produkte der letzten 30 Tage"
+
+msgid "No products sold in the last 30 days."
+msgstr "In den letzten 30 Tagen wurden keine Produkte verkauft."

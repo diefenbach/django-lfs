@@ -1,174 +1,296 @@
 {% extends "manage/base.html" %}
-{% load i18n %}
+{% load i18n lfs_tags %}
 
 {% block title %}{% trans 'Dashboard' %}{% endblock %}
+{% block help_link %}user/management/dashboard.html{% endblock %}
 
 {% block content %}
 <div class="container-fluid mt-4">
-    <div class="row">
-        <div class="col-12">
-            <h1 class="h2 mb-4">{% trans 'Dashboard' %}</h1>
-        </div>
-    </div>
-    
-    <!-- Products Section -->
+    <h1 class="h2 mb-4">{% trans 'Dashboard' %}</h1>
+
+    <!-- What must I do -->
+    <h2 class="h4 mb-3 text-muted">{% trans 'To do' %}</h2>
     <div class="row mb-4">
-        <div class="col-12">
-            <h3 class="h4 mb-3 text-muted">{% trans 'Products' %}</h3>
-        </div>
-        <div class="col-md-6 col-lg-4 mb-4">
+        <div class="col-md-6 col-xl-3 mb-4">
             <div class="card border-0 shadow-sm h-100">
-                <div class="card-body text-center">
-                    <div class="display-6 text-primary mb-2">
-                        <i class="bi bi-box-seam"></i>
+                <div class="card-header bg-primary-subtle">
+                    <h3 class="h6 card-title mb-0"><i class="bi bi-cart me-1"></i>{% trans 'Open orders' %}</h3>
+                </div>
+                <div class="card-body">
+                    <div class="list-group list-group-flush">
+                        {% for open in todos.open_orders %}
+                        <form method="post" action="{% url 'lfs_manage_set_order_filter' %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="state" value="{{ open.state }}">
+                            <button type="submit" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-3{% if not open.count %} text-muted{% endif %}">
+                                {{ open.name }}
+                                <span class="badge rounded-pill {% if open.count %}bg-primary{% else %}bg-secondary-subtle text-secondary{% endif %}">{{ open.count|floatformat:"0g" }}</span>
+                            </button>
+                        </form>
+                        {% endfor %}
                     </div>
-                    <h6 class="card-title text-muted">{% trans 'Total Products' %}</h6>
-                    <h3 class="fw-bold text-dark">{{ total_products }}</h3>
                 </div>
             </div>
         </div>
-        
-        <div class="col-md-6 col-lg-4 mb-4">
+
+        <div class="col-md-6 col-xl-3 mb-4">
             <div class="card border-0 shadow-sm h-100">
-                <div class="card-body text-center">
-                    <div class="display-6 text-success mb-2">
-                        <i class="bi bi-check-circle"></i>
-                    </div>
-                    <h6 class="card-title text-muted">{% trans 'Active Products' %}</h6>
-                    <h3 class="fw-bold text-dark">{{ active_products }}</h3>
+                <div class="card-header bg-primary-subtle">
+                    <h3 class="h6 card-title mb-0"><i class="bi bi-chat-square-text me-1"></i>{% trans 'Reviews to moderate' %}</h3>
+                </div>
+                <div class="card-body">
+                    <p class="h3 fw-bold">{{ todos.reviews_to_moderate|floatformat:"0g" }}</p>
+                    <form method="post" action="{% url 'lfs_apply_review_filters_list' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="active" value="0">
+                        <button type="submit" class="btn btn-link p-0">{% trans 'Show inactive reviews' %}</button>
+                    </form>
                 </div>
             </div>
         </div>
-        
-        <div class="col-md-6 col-lg-4 mb-4">
+
+        {% if todos.products_out_of_stock is not None %}
+        <div class="col-md-6 col-xl-3 mb-4">
             <div class="card border-0 shadow-sm h-100">
-                <div class="card-body text-center">
-                    <div class="display-6 text-warning mb-2">
-                        <i class="bi bi-pause-circle"></i>
-                    </div>
-                    <h6 class="card-title text-muted">{% trans 'Inactive Products' %}</h6>
-                    <h3 class="fw-bold text-dark">{{ inactive_products }}</h3>
+                <div class="card-header bg-primary-subtle">
+                    <h3 class="h6 card-title mb-0"><i class="bi bi-box-seam me-1"></i>{% trans 'Out of stock' %}</h3>
+                </div>
+                <div class="card-body">
+                    <p class="h3 fw-bold">{{ todos.products_out_of_stock|floatformat:"0g" }}</p>
+                    <p class="small text-muted mb-1">{% trans 'Products that manage their stock and have none left.' %}</p>
+                    <a href="{% url 'lfs_manage_products_list' %}">{% trans 'Show products' %}</a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="col-md-6 col-xl-3 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-primary-subtle">
+                    <h3 class="h6 card-title mb-0"><i class="bi bi-envelope me-1"></i>{% trans 'Due rating mails' %}</h3>
+                </div>
+                <div class="card-body">
+                    <p class="h3 fw-bold">{{ todos.due_rating_mails|floatformat:"0g" }}</p>
+                    <a href="{% url 'lfs_manage_rating_mails' %}">{% trans 'Show rating mails' %}</a>
                 </div>
             </div>
         </div>
     </div>
-    
-    <!-- Categories Section -->
+
+    <!-- How is it going -->
+    <h2 class="h4 mb-3 text-muted">{% trans 'How it is going' %}</h2>
     <div class="row mb-4">
-        <div class="col-12">
-            <h3 class="h4 mb-3 text-muted">{% trans 'Categories' %}</h3>
-        </div>
-        <div class="col-md-6 col-lg-4 mb-4">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body text-center">
-                    <div class="display-6 text-info mb-2">
-                        <i class="bi bi-folder"></i>
-                    </div>
-                    <h6 class="card-title text-muted">{% trans 'Total Categories' %}</h6>
-                    <h3 class="fw-bold text-dark">{{ total_categories }}</h3>
+        {% include "manage/dashboard/revenue_tile.html" with id="revenue-today" label=_("Revenue today") period=revenue.today %}
+        {% include "manage/dashboard/revenue_tile.html" with id="revenue-month" label=_("Revenue this month") period=revenue.month %}
+        {% include "manage/dashboard/revenue_tile.html" with id="revenue-year" label=_("Revenue this year") period=revenue.year %}
+
+        <div class="col-md-6 col-xl-3 mb-4">
+            <section id="average-order-value" class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-primary-subtle">
+                    <h3 class="h6 card-title mb-0">{% trans 'Average order value this year' %}</h3>
                 </div>
-            </div>
-        </div>
-        
-        <div class="col-md-6 col-lg-4 mb-4">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body text-center">
-                    <div class="display-6 text-success mb-2">
-                        <i class="bi bi-folder-check"></i>
-                    </div>
-                    <h6 class="card-title text-muted">{% trans 'Visible Categories' %}</h6>
-                    <h3 class="fw-bold text-dark">{{ visible_categories }}</h3>
+                <div class="card-body">
+                    {% with average=revenue.average_order_value %}
+                    <p class="h3 fw-bold mb-1">{% if average.value is None %}–{% else %}{{ average.value|currency }}{% endif %}</p>
+                    <p class="small text-muted mb-0">
+                        {% trans 'Previous year' %}: {% if average.previous is None %}–{% else %}{{ average.previous|currency }}{% endif %}
+                        {% if average.change is not None %}
+                        <span class="badge {% if average.change >= 0 %}bg-success-subtle text-success{% else %}bg-danger-subtle text-danger{% endif %}">{% if average.change > 0 %}+{% endif %}{{ average.change }} %</span>
+                        {% endif %}
+                    </p>
+                    {% endwith %}
                 </div>
-            </div>
-        </div>
-        
-        <div class="col-md-6 col-lg-4 mb-4">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body text-center">
-                    <div class="display-6 text-warning mb-2">
-                        <i class="bi bi-folder-x"></i>
-                    </div>
-                    <h6 class="card-title text-muted">{% trans 'Hidden Categories' %}</h6>
-                    <h3 class="fw-bold text-dark">{{ hidden_categories }}</h3>
-                </div>
-            </div>
+            </section>
         </div>
     </div>
-    
-    <!-- Orders Section -->
+
+    <!-- Charts -->
     <div class="row mb-4">
-        <div class="col-12">
-            <h3 class="h4 mb-3 text-muted">{% trans 'Orders' %}</h3>
-        </div>
-        <div class="col-md-6 col-lg-4 mb-4">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body text-center">
-                    <div class="display-6 text-primary mb-2">
-                        <i class="bi bi-cart"></i>
-                    </div>
-                    <h6 class="card-title text-muted">{% trans 'Total Orders' %}</h6>
-                    <h3 class="fw-bold text-dark">{{ total_orders }}</h3>
+        <div class="col-md-6 mb-4">
+            <section class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-primary-subtle">
+                    <h3 class="h6 card-title mb-0" id="revenue-chart-title">{% trans 'Revenue per day of the last 30 days' %}</h3>
                 </div>
-            </div>
-        </div>
-        
-        <div class="col-md-6 col-lg-4 mb-4">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body text-center">
-                    <div class="display-6 text-warning mb-2">
-                        <i class="bi bi-calendar-month"></i>
+                <div class="card-body">
+                    <div id="revenue-chart">
+                    {# The value axis sits next to the chart only, so its labels line up with the grid lines. #}
+                    <div class="d-flex">
+                        {# The value axis: labels at the best day, half of it and zero, level with the grid lines (6, 30 and 54 of 60). #}
+                        <div class="position-relative small text-muted text-end flex-shrink-0 me-2" style="width: 6.5rem;" aria-hidden="true">
+                            <span class="position-absolute end-0 text-nowrap" style="top: 10%; transform: translateY(-50%);">{{ revenue.chart_max|currency }}</span>
+                            <span class="position-absolute end-0 text-nowrap" style="top: 50%; transform: translateY(-50%);">{{ revenue.chart_half|currency }}</span>
+                            <span class="position-absolute end-0 text-nowrap" style="top: 90%; transform: translateY(-50%);">{{ 0|currency }}</span>
+                        </div>
+                        <div class="flex-grow-1">
+                            <svg role="img" aria-labelledby="revenue-chart-title" viewBox="0 0 600 60" width="100%" class="d-block">
+                                <line x1="0" y1="6" x2="600" y2="6" stroke="var(--bs-border-color)" stroke-width="0.5" stroke-dasharray="3 3"/>
+                                <line x1="0" y1="30" x2="600" y2="30" stroke="var(--bs-border-color)" stroke-width="0.5" stroke-dasharray="3 3"/>
+                                {% for day in revenue.days %}
+                                <rect x="{{ day.x|add:3 }}" y="{{ day.y }}" width="14" height="{{ day.height }}" fill="var(--bs-primary)"><title>{{ day.day|date:"D" }}, {{ day.day|date:"SHORT_DATE_FORMAT" }}: {{ day.revenue|currency }}</title></rect>
+                                {% endfor %}
+                                <line x1="0" y1="54" x2="600" y2="54" stroke="var(--bs-border-color)" stroke-width="1"/>
+                            </svg>
+                        </div>
                     </div>
-                    <h6 class="card-title text-muted">{% trans 'Orders This Month' %}</h6>
-                    <h3 class="fw-bold text-dark">{{ orders_this_month }}</h3>
-                </div>
-            </div>
-        </div>
-        
-        <div class="col-md-6 col-lg-4 mb-4">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body text-center">
-                    <div class="display-6 text-success mb-2">
-                        <i class="bi bi-calendar3"></i>
+                    <div class="d-flex">
+                        <div class="flex-shrink-0 me-2" style="width: 6.5rem;"></div>
+                        <div class="flex-grow-1">
+                            {# The day axis: every fifth day counted back from today, under its column. #}
+                            <div class="position-relative small text-muted" style="height: 1.5em;" aria-hidden="true">
+                                {% for day in revenue.days %}{% if forloop.revcounter0|divisibleby:5 %}
+                                <span class="position-absolute text-nowrap" style="left: {% widthratio day.x|add:10 600 100 %}%; transform: translateX(-50%);">{{ day.day|date:"d.m." }}</span>
+                                {% endif %}{% endfor %}
+                            </div>
+                        </div>
                     </div>
-                    <h6 class="card-title text-muted">{% trans 'Orders This Year' %}</h6>
-                    <h3 class="fw-bold text-dark">{{ orders_this_year }}</h3>
-                </div>
-            </div>
-        </div>
-        
-        <div class="col-md-6 col-lg-4 mb-4">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body text-center">
-                    <div class="display-6 text-info mb-2">
-                        <i class="bi bi-envelope"></i>
                     </div>
-                    <h6 class="card-title text-muted">{% trans 'Eligible Rating Mails' %}</h6>
-                    <h3 class="fw-bold text-dark">{{ eligible_rating_mails }}</h3>
+                    <details class="mt-2">
+                        <summary class="small">{% trans 'Show values' %}</summary>
+                        <table class="table table-sm table-hover small mb-0">
+                            <thead><tr><th>{% trans 'Day' %}</th><th class="text-end">{% trans 'Revenue' %}</th></tr></thead>
+                            <tbody>
+                                {% for day in revenue.days %}
+                                <tr><td>{{ day.day|date:"D" }}, {{ day.day|date:"SHORT_DATE_FORMAT" }}</td><td class="text-end">{{ day.revenue|currency }}</td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </details>
                 </div>
-            </div>
+            </section>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <section class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-primary-subtle">
+                    <h3 class="h6 card-title mb-0" id="monthly-revenue-chart-title">{% trans 'Revenue per month against the previous year' %}</h3>
+                </div>
+                <div class="card-body">
+                    {% with chart=monthly_revenue %}
+                    <div id="monthly-revenue-chart">
+                    {# The value axis sits next to the chart only, so its labels line up with the grid lines. #}
+                    <div class="d-flex">
+                        {# The value axis: labels at the best month of both years, half of it and zero. #}
+                        <div class="position-relative small text-muted text-end flex-shrink-0 me-2" style="width: 6.5rem;" aria-hidden="true">
+                            <span class="position-absolute end-0 text-nowrap" style="top: 10%; transform: translateY(-50%);">{{ chart.chart_max|currency }}</span>
+                            <span class="position-absolute end-0 text-nowrap" style="top: 50%; transform: translateY(-50%);">{{ chart.chart_half|currency }}</span>
+                            <span class="position-absolute end-0 text-nowrap" style="top: 90%; transform: translateY(-50%);">{{ 0|currency }}</span>
+                        </div>
+                        <div class="flex-grow-1">
+                            <svg role="img" aria-labelledby="monthly-revenue-chart-title" viewBox="0 0 576 60" width="100%" class="d-block">
+                                <line x1="0" y1="6" x2="576" y2="6" stroke="var(--bs-border-color)" stroke-width="0.5" stroke-dasharray="3 3"/>
+                                <line x1="0" y1="30" x2="576" y2="30" stroke="var(--bs-border-color)" stroke-width="0.5" stroke-dasharray="3 3"/>
+                                {% for month in chart.months %}
+                                <g transform="translate({{ month.x }} 0)">
+                                    <title>{{ month.month|date:"F Y" }}: {{ month.revenue|currency }} ({% trans 'Previous year' %}: {{ month.previous|currency }})</title>
+                                    <rect class="previous-year" x="6" y="{{ month.previous_y }}" width="17" height="{{ month.previous_height }}" fill="var(--bs-secondary-bg)" stroke="var(--bs-secondary-color)" stroke-width="0.5"/>
+                                    <rect class="this-year" x="25" y="{{ month.y }}" width="17" height="{{ month.height }}" fill="var(--bs-primary)"/>
+                                </g>
+                                {% endfor %}
+                                <line x1="0" y1="54" x2="576" y2="54" stroke="var(--bs-border-color)" stroke-width="1"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="d-flex">
+                        <div class="flex-shrink-0 me-2" style="width: 6.5rem;"></div>
+                        <div class="flex-grow-1">
+                            {# The month axis: every month under its pair of columns. #}
+                            <div class="position-relative small text-muted" style="height: 1.5em;" aria-hidden="true">
+                                {% for month in chart.months %}
+                                <span class="position-absolute text-nowrap" style="left: {% widthratio month.x|add:24 576 100 %}%; transform: translateX(-50%);">{{ month.month|date:"M" }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                        <div class="small text-muted mt-3 text-end">
+                            <span class="me-3"><span class="d-inline-block align-middle me-1" style="width: 0.8em; height: 0.8em; background: var(--bs-primary);"></span>{% trans 'Last 12 months' %}</span>
+                            <span><span class="d-inline-block align-middle me-1" style="width: 0.8em; height: 0.8em; background: var(--bs-secondary-bg); border: 1px solid var(--bs-secondary-color);"></span>{% trans 'Previous year' %}</span>
+                        </div>
+                    </div>
+                    <details class="mt-2">
+                        <summary class="small">{% trans 'Show values' %}</summary>
+                        <table class="table table-sm table-hover small mb-0">
+                            <thead><tr><th>{% trans 'Month' %}</th><th class="text-end">{% trans 'Revenue' %}</th><th class="text-end">{% trans 'Previous year' %}</th></tr></thead>
+                            <tbody>
+                                {% for month in chart.months %}
+                                <tr><td>{{ month.month|date:"F Y" }}</td><td class="text-end">{{ month.revenue|currency }}</td><td class="text-end">{{ month.previous|currency }}</td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </details>
+                    {% endwith %}
+                </div>
+            </section>
         </div>
     </div>
-    
-    <!-- Best Selling Product Section -->
-    {% if best_selling_product %}
+
+    <!-- Lists -->
     <div class="row mb-4">
-        <div class="col-12">
-            <h3 class="h4 mb-3 text-muted">{% trans 'Best Selling Product' %}</h3>
-        </div>
-        <div class="col-md-6 col-lg-4 mb-4">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body text-center">
-                    <div class="display-6 text-danger mb-2">
-                        <i class="bi bi-star-fill"></i>
-                    </div>
-                    <h6 class="card-title text-muted">{% trans 'Best Seller' %}</h6>
-                    <h5 class="fw-bold text-dark mb-2">{{ best_selling_product.name }}</h5>
-                    <p class="text-muted mb-1">{% trans 'Quantity Sold' %}</p>
-                    <h4 class="fw-bold text-success">{{ best_selling_count }}</h4>
+        <div class="col-md-6 mb-4">
+            <section class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-primary-subtle">
+                    <h2 class="h6 card-title mb-0">{% trans 'Latest orders' %}</h2>
                 </div>
-            </div>
+                <div class="card-body">
+                    {% if latest_orders %}
+                    <div class="table-responsive">
+                        <table class="table table-sm table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>{% trans 'Order' %}</th>
+                                    <th>{% trans 'Created' %}</th>
+                                    <th class="text-end">{% trans 'Total' %}</th>
+                                    <th class="text-end">{% trans 'State' %}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for order in latest_orders %}
+                                <tr>
+                                    <td><a href="{% url 'lfs_manage_order' order.id %}">{% if order.number %}{{ order.number }}{% else %}#{{ order.id }}{% endif %}</a></td>
+                                    <td>{{ order.created|date:"D" }}, {{ order.created|date:"SHORT_DATETIME_FORMAT" }}</td>
+                                    <td class="text-end">{{ order.price|currency }}</td>
+                                    <td class="text-end"><span class="badge bg-primary-subtle text-primary">{{ order.get_state_display }}</span></td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <p class="text-muted mb-0">{% trans 'No orders yet.' %}</p>
+                    {% endif %}
+                </div>
+            </section>
+        </div>
+
+
+        <div class="col-md-6 mb-4">
+            <section class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-primary-subtle">
+                    <h2 class="h6 card-title mb-0">{% trans 'Top products of the last 30 days' %}</h2>
+                </div>
+                <div class="card-body">
+                    {% if top_products %}
+                    <table class="table table-sm table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>{% trans 'Product' %}</th>
+                                <th class="text-end">{% trans 'Quantity' %}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for product in top_products %}
+                            <tr>
+                                <td><a href="{% url 'lfs_manage_product_data' product.product_id %}">{{ product.name }}</a></td>
+                                <td class="text-end">{{ product.quantity|floatformat:"-2g" }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    {% else %}
+                    <p class="text-muted mb-0">{% trans 'No products sold in the last 30 days.' %}</p>
+                    {% endif %}
+                </div>
+            </section>
         </div>
     </div>
-    {% endif %}
 </div>
 {% endblock %}

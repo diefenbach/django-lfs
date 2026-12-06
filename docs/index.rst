@@ -54,6 +54,7 @@ Management Interface
 .. toctree::
    :maxdepth: 1
 
+   user/management/dashboard.rst
    user/management/shop/index.rst
    user/management/catalog/index.rst
    user/management/properties/index.rst
