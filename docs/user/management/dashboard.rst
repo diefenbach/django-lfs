@@ -71,10 +71,12 @@ Average order value this year
     The revenue of this year divided by the number of orders that count as revenue, compared with the same period
     of the previous year like the revenue. ``–`` without such orders.
 
-Revenue per day of the last 30 days
-    A column for each of the last 30 days, today on the right. The left axis shows the best day's revenue, half of it
-    and zero; the bottom axis shows every fifth day counted back from today. Hover over a column to see its day and
-    revenue, or open ``Show values`` for a table of all days.
+Revenue per day against the previous year
+    A column for each of the last 30 days, today on the right; the thin grey line over the columns is the same date
+    a year earlier. Today is compared with the same date a year earlier up to the same moment. The left axis shows
+    the best day of both years, half of it and zero; the bottom axis shows every fifth day counted back from today.
+    Hover over a column to see its day, its revenue and the previous year's, or open ``Show values`` for a table of
+    all days.
 
 Revenue per month against the previous year
     A pair of columns for each of the last 12 months including this one: the blue column is the month's revenue, the
