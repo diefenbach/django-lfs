@@ -153,7 +153,7 @@ TILES: list[Tile] = [
     Tile("revenue-year", _("Revenue this year"), _SNIPPETS + "revenue.html", _revenue_year, default=True),
     Tile(
         "revenue-per-day",
-        _("Revenue per day of the last 30 days"),
+        _("Revenue per day against the previous year"),
         _SNIPPETS + "revenue_per_day.html",
         _revenue_per_day,
         default=True,

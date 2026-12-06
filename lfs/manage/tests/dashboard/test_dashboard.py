@@ -300,8 +300,77 @@ def test_revenue_per_day_of_the_last_30_days(manager):
     assert (days[-1]["y"], days[-1]["height"]) == (6, 48)
     assert days[1]["height"] == 0
     assert days[0]["height"] == round(48 * 70 / 100)
-    assert chart.count("<rect") == 30
+    assert (chart.count('<rect class="this-year"'), chart.count('<rect class="previous-year"')) == (30, 30)
     assert chart.count("<title>") == 30
+
+
+def test_revenue_per_day_against_the_same_day_of_the_previous_year(manager):
+    order(PAID, 100, local(2026, 12, 6, 9, 0))
+    order(PAID, 70, local(2025, 11, 7, 9, 0))  # a year before the first of the 30 days
+    order(PAID, 30, local(2025, 12, 5, 0, 10))  # just after midnight: counts for the shop's day, the 5th
+    order(PAID, 20, local(2025, 12, 4, 23, 50))
+    order(PAID, 80, local(2025, 12, 6, 9, 0))  # a year before today, before this moment
+    order(PAID, 999, local(2025, 12, 6, 15, 0))  # a year before today, after this moment: not yet comparable
+    order(PAID, 900, local(2025, 11, 6, 9, 0))  # a year before the 31st day back
+    order(CANCELED, 1000, local(2025, 12, 5, 9, 0))
+    order(PAYMENT_FAILED, 500, local(2025, 12, 5, 9, 0))
+    order(PAYMENT_FLAGGED, 300, local(2025, 12, 5, 9, 0))
+
+    days = tile(get(manager), "revenue-per-day")["chart"]["days"]
+
+    previous = {d["day"]: d["previous"] for d in days if d["previous"]}
+    assert previous == {
+        datetime.date(2026, 11, 7): 70,
+        datetime.date(2026, 12, 4): 20,
+        datetime.date(2026, 12, 5): 30,
+        datetime.date(2026, 12, 6): 80,
+    }
+    assert days[1]["previous"] == 0
+    assert days[-1]["revenue"] == 100
+
+
+def test_the_values_of_the_daily_chart_show_the_change_against_the_previous_year(manager):
+    order(PAID, 150, local(2026, 12, 6, 9, 0))
+    order(PAID, 100, local(2025, 12, 6, 9, 0))
+    order(PAID, 30, local(2026, 12, 5, 9, 0))
+    order(PAID, 60, local(2025, 12, 5, 9, 0))
+    order(PAID, 10, local(2026, 12, 4, 9, 0))  # no revenue a year earlier
+
+    response = get(manager)
+
+    days = tile(response, "revenue-per-day")["chart"]["days"]
+    assert [d["change"] for d in days[-3:]] == [None, -50, 50]
+    values = response.content.decode().split('id="revenue-chart"')[1].split("</details>")[0].split("<details")[1]
+    rows = [
+        re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", row)).strip() for row in re.findall(r"<tr>(.*?)</tr>", values, re.S)
+    ]
+    assert rows[-1].endswith("+50 %") and rows[-2].endswith("-50 %") and rows[-3].endswith("–")
+
+
+def test_revenue_per_day_is_scaled_to_the_best_day_of_both_years(manager):
+    order(PAID, 100, local(2026, 12, 6, 9, 0))
+    order(PAID, 200, local(2025, 12, 1, 9, 0))
+
+    response = get(manager)
+
+    revenue = tile(response, "revenue-per-day")["chart"]
+    days = revenue["days"]
+    assert (revenue["chart_max"], revenue["chart_half"]) == (200, 100)
+    # The best day of the previous year reaches the top, this year's best day only half of it.
+    assert days[-1]["height"] == 24
+    assert (days[-6]["previous_y"], days[-6]["previous_height"]) == (6, 48)
+    assert days[0]["previous_height"] == 0
+    chart = response.content.decode().split('id="revenue-chart"')[1].split("<details")[0]
+    assert "200.00 EUR" in chart
+    # Each day has two columns, as the months: the previous year's on the left, this year's on the right.
+    assert '<rect class="previous-year" x="482" y="6" width="8" height="48"' in chart
+    assert '<rect class="this-year" x="590" y="30" width="8" height="24"' in chart
+    assert "<polyline" not in chart
+    assert "Sun, 12/06/2026: 100.00 EUR (Previous year: 0.00 EUR)" in chart
+    assert "Last 30 days" in chart and "Previous year" in chart
+    values = response.content.decode().split('id="revenue-chart"')[1].split("</details>")[0].split("<details")[1]
+    assert '<th class="text-end">Previous year</th>' in values
+    assert '<td class="text-end">100.00 EUR</td><td class="text-end">0.00 EUR</td>' in values
 
 
 def test_orders_per_day_of_the_last_30_days_against_the_previous_year(manager, admin_user):

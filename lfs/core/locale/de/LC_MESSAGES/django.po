@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 18:40+0100\n"
+"POT-Creation-Date: 2026-12-06 18:47+0100\n"
 "PO-Revision-Date: 2009-02-22 07:20+0100\n"
 "Last-Translator: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -108,19 +108,19 @@ msgstr "Benutzer"
 msgid "Session"
 msgstr "Session"
 
-#: cart/models.py:74 cart/models.py:344 catalog/models.py:665
+#: cart/models.py:74 cart/models.py:328 catalog/models.py:665
 msgid "Creation date"
 msgstr "Erstellungsdatum"
 
-#: cart/models.py:75 cart/models.py:345 catalog/models.py:666
+#: cart/models.py:75 cart/models.py:329 catalog/models.py:666
 msgid "Modification date"
 msgstr "Änderungsdatum"
 
-#: cart/models.py:341 portlet/templatetags/lfs_portlets_tags.py:43
+#: cart/models.py:325 portlet/templatetags/lfs_portlets_tags.py:43
 msgid "Cart"
 msgstr "Warenkorb"
 
-#: cart/models.py:342 catalog/models.py:2226 catalog/models.py:2522
+#: cart/models.py:326 catalog/models.py:2226 catalog/models.py:2522
 #: catalog/models.py:2602 catalog/models.py:3031
 #: manage/templates/manage/carts/cart.html:174
 #: manage/templates/manage/dashboard/tiles/latest_reviews.html:13
@@ -135,58 +135,58 @@ msgstr "Warenkorb"
 msgid "Product"
 msgstr "Produkt"
 
-#: cart/models.py:343 catalog/models.py:2232
+#: cart/models.py:327 catalog/models.py:2232
 #: manage/templates/manage/carts/cart.html:175
 #: manage/templates/manage/dashboard/tiles/top_products.html:12
 #: manage/templates/manage/products/tabs/_assigned_accessories.html:38
 msgid "Quantity"
 msgstr "Menge"
 
-#: cart/models.py:518
+#: cart/models.py:502
 msgid "Cart item"
 msgstr "Artikel"
 
-#: cart/models.py:519 catalog/models.py:2462 catalog/models.py:2493
+#: cart/models.py:503 catalog/models.py:2462 catalog/models.py:2493
 #: catalog/models.py:2523 catalog/models.py:2556 catalog/models.py:2604
 #: order/models.py:253
 msgid "Property"
 msgstr "Eigenschaften"
 
-#: cart/models.py:521 catalog/models.py:2608
+#: cart/models.py:505 catalog/models.py:2608
 msgid "Property group"
 msgstr "Eigenschaftsgruppe"
 
-#: cart/views.py:238 cart/views.py:567
+#: cart/views.py:222 cart/views.py:551
 #, python-format
 msgid "Sorry, but '%(product)s' is not available anymore."
 msgstr "Es tut uns leid, '%(product)s' ist nicht mehr im Lager."
 
-#: cart/views.py:240 cart/views.py:569
+#: cart/views.py:224 cart/views.py:553
 #, python-format
 msgid "Sorry, but '%(product)s' is only one time available."
 msgstr "Es tut uns leid, '%(product)s' ist nur noch einmal im Lager."
 
-#: cart/views.py:242 cart/views.py:571
+#: cart/views.py:226 cart/views.py:555
 #, python-format
 msgid "Sorry, but '%(product)s' is only %(amount)s times available."
 msgstr "Es tut uns leid, '%(product)s' ist nur noch %(amount)s Mal im Lager."
 
-#: cart/views.py:304
+#: cart/views.py:288
 #, python-format
 msgid "%(name)s must be given."
 msgstr "%(name)s muss angegeben werden."
 
-#: cart/views.py:308
+#: cart/views.py:292
 #, python-format
 msgid "%(name)s must be a number."
 msgstr "%(name)s muss eine Zahl sein."
 
-#: cart/views.py:311
+#: cart/views.py:295
 #, python-format
 msgid "%(name)s must be between %(min)s and %(max)s %(unit)s."
 msgstr "%(name)s muss zwischen %(min)s und %(max)s %(unit)s liegen."
 
-#: cart/views.py:327
+#: cart/views.py:311
 #, python-format
 msgid ""
 "Your entered value for %(name)s (%(value)s) is not in valid step width, "
@@ -195,7 +195,7 @@ msgstr ""
 "Ihre Eingabe für %(name)s (%(value)s) ist nicht in der gültigen "
 "Schrittweite. Diese ist: %(step)s"
 
-#: cart/views.py:345
+#: cart/views.py:329
 #, python-format
 msgid "Please choose a valid %(name)s."
 msgstr "Bitte wählen Sie für %(name)s eine gültige Option."
@@ -1058,7 +1058,7 @@ msgstr "Sie sind nun angemeldet."
 msgid "You have been registered and logged in."
 msgstr "Sie sind nun registriert und angemeldet."
 
-#: checkout/views.py:257
+#: checkout/views.py:241
 msgid "Please confirm our terms and conditions"
 msgstr "Bitte bestätigen Sie unsere AGB."
 
@@ -1475,40 +1475,40 @@ msgstr "Ungültige Filterdaten. Bitte prüfen Sie Ihre Eingabe."
 msgid "Customer filters have been reset."
 msgstr "Kundenfilter wurden zurückgesetzt."
 
-#: manage/dashboard/services.py:519
+#: manage/dashboard/services.py:535
 msgid "Good morning"
 msgstr "Guten Morgen"
 
-#: manage/dashboard/services.py:521
+#: manage/dashboard/services.py:537
 msgid "Good afternoon"
 msgstr "Guten Tag"
 
-#: manage/dashboard/services.py:522
+#: manage/dashboard/services.py:538
 msgid "Good evening"
 msgstr "Guten Abend"
 
-#: manage/dashboard/services.py:534
+#: manage/dashboard/services.py:550
 #, python-format
 msgid "%(count)s order to process"
 msgid_plural "%(count)s orders to process"
 msgstr[0] "%(count)s Bestellung zu bearbeiten"
 msgstr[1] "%(count)s Bestellungen zu bearbeiten"
 
-#: manage/dashboard/services.py:535
+#: manage/dashboard/services.py:551
 #, python-format
 msgid "%(count)s review to moderate"
 msgid_plural "%(count)s reviews to moderate"
 msgstr[0] "%(count)s Bewertung zu prüfen"
 msgstr[1] "%(count)s Bewertungen zu prüfen"
 
-#: manage/dashboard/services.py:536
+#: manage/dashboard/services.py:552
 #, python-format
 msgid "%(count)s rating mail is due"
 msgid_plural "%(count)s rating mails are due"
 msgstr[0] "%(count)s Bewertungsmail ist fällig"
 msgstr[1] "%(count)s Bewertungsmails sind fällig"
 
-#: manage/dashboard/services.py:540
+#: manage/dashboard/services.py:556
 #, python-format
 msgid "%(count)s product is out of stock"
 msgid_plural "%(count)s products are out of stock"
@@ -1548,8 +1548,8 @@ msgid "Revenue this year"
 msgstr "Umsatz dieses Jahr"
 
 #: manage/dashboard/tiles.py:156
-msgid "Revenue per day of the last 30 days"
-msgstr "Umsatz pro Tag der letzten 30 Tage"
+msgid "Revenue per day against the previous year"
+msgstr "Umsatz pro Tag im Vergleich zum Vorjahr"
 
 #: manage/dashboard/tiles.py:164
 msgid "Revenue per month against the previous year"
@@ -3186,6 +3186,9 @@ msgstr "Standard"
 #: manage/templates/manage/dashboard/tiles/orders_per_day.html:45
 #: manage/templates/manage/dashboard/tiles/orders_per_day.html:51
 #: manage/templates/manage/dashboard/tiles/revenue.html:9
+#: manage/templates/manage/dashboard/tiles/revenue_per_day.html:23
+#: manage/templates/manage/dashboard/tiles/revenue_per_day.html:45
+#: manage/templates/manage/dashboard/tiles/revenue_per_day.html:51
 #: manage/templates/manage/dashboard/tiles/revenue_per_month.html:23
 #: manage/templates/manage/dashboard/tiles/revenue_per_month.html:45
 #: manage/templates/manage/dashboard/tiles/revenue_per_month.html:51
@@ -3243,19 +3246,26 @@ msgid "Show customers"
 msgstr "Kunden anzeigen"
 
 #: manage/templates/manage/dashboard/tiles/orders_per_day.html:44
+#: manage/templates/manage/dashboard/tiles/revenue_per_day.html:44
 msgid "Last 30 days"
 msgstr "Letzte 30 Tage"
 
 #: manage/templates/manage/dashboard/tiles/orders_per_day.html:49
-#: manage/templates/manage/dashboard/tiles/revenue_per_day.html:40
+#: manage/templates/manage/dashboard/tiles/revenue_per_day.html:49
 #: manage/templates/manage/dashboard/tiles/revenue_per_month.html:49
 msgid "Show values"
 msgstr "Werte anzeigen"
 
 #: manage/templates/manage/dashboard/tiles/orders_per_day.html:51
-#: manage/templates/manage/dashboard/tiles/revenue_per_day.html:42
+#: manage/templates/manage/dashboard/tiles/revenue_per_day.html:51
 msgid "Day"
 msgstr "Tag"
+
+#: manage/templates/manage/dashboard/tiles/orders_per_day.html:51
+#: manage/templates/manage/dashboard/tiles/revenue_per_month.html:51
+msgctxt "difference in percent"
+msgid "Change"
+msgstr "Veränderung"
 
 #: manage/templates/manage/dashboard/tiles/out_of_stock.html:9
 msgid "Products that manage their stock and have none left."
@@ -3265,7 +3275,7 @@ msgstr "Produkte mit Lagerverwaltung ohne Bestand."
 msgid "Show products"
 msgstr "Produkte anzeigen"
 
-#: manage/templates/manage/dashboard/tiles/revenue_per_day.html:42
+#: manage/templates/manage/dashboard/tiles/revenue_per_day.html:51
 #: manage/templates/manage/dashboard/tiles/revenue_per_month.html:51
 msgid "Revenue"
 msgstr "Umsatz"
@@ -3273,11 +3283,6 @@ msgstr "Umsatz"
 #: manage/templates/manage/dashboard/tiles/revenue_per_month.html:44
 msgid "Last 12 months"
 msgstr "Letzte 12 Monate"
-
-#: manage/templates/manage/dashboard/tiles/revenue_per_month.html:51
-msgctxt "difference in percent"
-msgid "Change"
-msgstr "Veränderung"
 
 #: manage/templates/manage/dashboard/tiles/reviews_to_moderate.html:13
 msgid "Show inactive reviews"
@@ -5886,6 +5891,9 @@ msgid ""
 msgstr ""
 "Geben Sie eine URL (https://…), einen Pfad im Shop (/page/…) oder \"mailto:"
 "\" mit einer Adresse ein."
+
+#~ msgid "Revenue per day of the last 30 days"
+#~ msgstr "Umsatz pro Tag der letzten 30 Tage"
 
 #, python-format
 #~ msgid "%(columns)s column"
