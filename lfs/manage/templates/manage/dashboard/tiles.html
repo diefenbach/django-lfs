@@ -1,0 +1,52 @@
+{% load i18n %}
+{# The dashboard. In the customize mode (editing) a sidebar on the right has a switch for every tile; switching #}
+{# one replaces the tile grid (#dashboard-grid) at once. The tiles can be dragged then, see dashboard.js. #}
+<div id="dashboard">
+    {# Outside the customize mode the title bar with Customize stays in view below the navbar while the page scrolls. #}
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4{% if not editing %} dashboard-header-sticky{% endif %}">
+        <h1 class="h2 mb-0">{% trans 'Dashboard' %}</h1>
+        {% if not editing %}
+        <button type="button" class="btn btn-outline-secondary btn-sm"
+                hx-get="{% url 'lfs_manage_dashboard_customize' %}" hx-target="#dashboard" hx-swap="outerHTML">
+            <i class="bi bi-sliders me-1"></i>{% trans 'Customize' %}
+        </button>
+        {% endif %}
+    </div>
+
+    {% if editing %}
+    {# Clipped, so the sidebar sliding in does not scroll the page sideways; the padding keeps the tiles' shadow. #}
+    <div class="d-flex gap-4" style="overflow-x: clip; margin-inline-start: -0.5rem; padding-inline-start: 0.5rem;">
+        <div class="flex-grow-1" style="min-width: 0;">
+            {% include "manage/dashboard/grid.html" %}
+        </div>
+        {# The aside stretches over the whole height of the tiles (at least down to the bottom of the window), so its #}
+        {# line runs from top to bottom; its content stays in view while the page scrolls. #}
+        <aside id="dashboard-sidebar" class="flex-shrink-0 border-start border-2 ps-4{% if opening %} dashboard-sidebar-opening{% endif %}" style="width: 20rem; min-height: calc(100vh - 9rem);">
+            <div class="position-sticky" style="top: 5rem;">
+                <h2 class="h5 mb-3"><i class="bi bi-sliders me-1"></i>{% trans 'Tiles' %}</h2>
+                <div>
+                    <p class="small text-muted">{% trans 'Switch on the tiles you want to see. Drag a tile onto a free cell or onto another tile to move it.' %}</p>
+                    <form id="dashboard-switches" hx-post="{% url 'lfs_manage_dashboard_customize' %}" hx-trigger="change"
+                          hx-target="#dashboard-grid" hx-swap="outerHTML">
+                        {% csrf_token %}
+                        {% for item in switches %}
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" role="switch" id="tile-{{ item.tile.key }}" name="tiles" value="{{ item.tile.key }}"{% if item.visible %} checked{% endif %}>
+                            <label class="form-check-label" for="tile-{{ item.tile.key }}">{{ item.tile.title }}</label>
+                        </div>
+                        {% endfor %}
+                    </form>
+                </div>
+                {# Done and Reset stay in view with the sidebar while the page scrolls. #}
+                <div class="border-top pt-3 mt-3 d-flex gap-2">
+                    <a class="btn btn-primary btn-sm" href="{% url 'lfs_manage_dashboard' %}" data-dashboard-done><i class="bi bi-check-lg me-1"></i>{% trans 'Done' %}</a>
+                    {# Asks first, in the modal of dashboard.html: the default replaces the user's layout. #}
+                    <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#dashboard-default-modal">{% trans 'Default' context 'dashboard layout' %}</button>
+                </div>
+            </div>
+        </aside>
+    </div>
+    {% else %}
+    {% include "manage/dashboard/grid.html" %}
+    {% endif %}
+</div>

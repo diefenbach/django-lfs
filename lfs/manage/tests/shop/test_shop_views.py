@@ -69,6 +69,11 @@ class TestData:
         assert response["Location"] == self.URL
         assert messages_of(response) == ["Shop data has been saved."]
 
+    def test_saves_the_city_for_the_weather_on_the_dashboard(self, manager):
+        manager.post(self.URL, form_data(manager.get(self.URL)) | {"city": "Berlin"})
+
+        assert shop().city == "Berlin"
+
     def test_links_the_chosen_static_block_for_editing(self, manager):
         """Next to the select the manager opens the start page's block directly; after saving it they come back."""
         welcome = StaticBlock.objects.create(name="Welcome", html="<p>Welcome</p>")

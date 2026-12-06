@@ -5,31 +5,22 @@ ones (``timezone.localtime()``), not UTC.
 """
 
 import datetime
-from typing import TypedDict
+from typing import Literal, TypedDict
 
 from django.db.models import Count, Max, Q, QuerySet, Sum
 from django.db.models.functions import TruncDate, TruncMonth
 from django.utils import timezone
+from django.utils.translation import gettext as _
+from django.utils.translation import ngettext
 from reviews.models import Review
 
 from lfs.catalog.models import Product
+from lfs.customer.models import Customer
 from lfs.marketing.models import OrderRatingMail
 from lfs.marketing.utils import get_orders
 from lfs.order.models import Order, OrderItem
-from lfs.order.settings import (
-    CANCELED,
-    ORDER_STATES,
-    PAID,
-    PAYMENT_FAILED,
-    PAYMENT_FLAGGED,
-    PREPARED,
-    SUBMITTED,
-)
-
-# Orders the shop manager still has to act on: waiting for payment or for shipping, or with a payment problem.
-# Sent, closed and canceled orders are done; custom states (LFS_EXTRA_ORDER_STATES) are not counted, as their
-# meaning is unknown here.
-OPEN_ORDER_STATES = (SUBMITTED, PAID, PREPARED, PAYMENT_FAILED, PAYMENT_FLAGGED)
+from lfs.manage.products.services import listed_out_of_stock
+from lfs.order.settings import CANCELED, OPEN_ORDER_STATES, ORDER_STATES, PAYMENT_FAILED, PAYMENT_FLAGGED
 
 # Orders that bring no money: canceled ones, and those whose payment failed or was flagged by the payment provider.
 NOT_REVENUE_STATES = (CANCELED, PAYMENT_FAILED, PAYMENT_FLAGGED)
@@ -54,13 +45,11 @@ class OpenOrders(TypedDict):
     count: int
 
 
-class Todos(TypedDict):
-    """What the shop manager has to do. ``products_out_of_stock`` is None when no product manages its stock."""
+class Task(TypedDict):
+    """Something the shop manager has to do today: ``key`` names its kind, ``text`` says how many there are."""
 
-    open_orders: list[OpenOrders]
-    reviews_to_moderate: int
-    products_out_of_stock: int | None
-    due_rating_mails: int
+    key: Literal["orders", "reviews", "rating-mails", "out-of-stock"]
+    text: str
 
 
 class PeriodRevenue(TypedDict):
@@ -97,16 +86,10 @@ class DayRevenue(TypedDict):
     previous_y: int
 
 
-class Revenue(TypedDict):
-    """How the shop is going: revenue of today, this month and this year, the average order value of this year
-    (None without orders) and the revenue per day of the last 30 days against the previous year; ``chart_max`` is the
-    revenue at the top of their chart (the best day of both years) and ``chart_half`` the revenue at its middle grid
-    line."""
+class DailyRevenue(TypedDict):
+    """The revenue per day of the last 30 days against the previous year; ``chart_max`` is the revenue at the top of
+    their chart (the best day of both years) and ``chart_half`` the revenue at its middle grid line."""
 
-    today: PeriodRevenue
-    month: PeriodRevenue
-    year: PeriodRevenue
-    average_order_value: AverageOrderValue
     days: list[DayRevenue]
     chart_max: float
     chart_half: float
@@ -153,9 +136,8 @@ def revenue_orders() -> QuerySet[Order]:
     return Order.objects.exclude(state__in=NOT_REVENUE_STATES)
 
 
-def get_todos() -> Todos:
-    """Returns what the shop manager has to do: open orders by state, inactive reviews, products with a managed
-    stock of zero or less, and closed orders due for a rating mail that got none yet."""
+def get_open_orders() -> list[OpenOrders]:
+    """Returns the number of orders in each of the ``OPEN_ORDER_STATES``, in that order, zero included."""
     counts = dict(
         Order.objects.filter(state__in=OPEN_ORDER_STATES)
         .order_by()
@@ -164,19 +146,28 @@ def get_todos() -> Todos:
         .values_list("state", "count")
     )
     names = dict(ORDER_STATES)
+    return [{"state": state, "name": str(names[state]), "count": counts.get(state, 0)} for state in OPEN_ORDER_STATES]
+
+
+def get_reviews_to_moderate() -> int:
+    """Returns the number of reviews that are not active yet."""
+    return Review.objects.filter(active=False).count()
+
+
+def get_products_out_of_stock() -> int | None:
+    """Returns the number of products out of stock as the product list filtered by them shows them (a product with
+    variants once when one of its variants is out of stock), or None when no product manages its stock."""
     stock = Product.objects.aggregate(
         managed=Count("id", filter=Q(manage_stock_amount=True)),
-        out=Count("id", filter=Q(manage_stock_amount=True, stock_amount__lte=0)),
+        out=Count("id", filter=listed_out_of_stock()),
     )
-    return {
-        "open_orders": [
-            {"state": state, "name": str(names[state]), "count": counts.get(state, 0)} for state in OPEN_ORDER_STATES
-        ],
-        "reviews_to_moderate": Review.objects.filter(active=False).count(),
-        "products_out_of_stock": stock["out"] if stock["managed"] else None,
-        # The orders the rating mail page would send now: due orders without a mail (not "due minus all mails").
-        "due_rating_mails": get_orders().exclude(pk__in=OrderRatingMail.objects.values("order_id")).count(),
-    }
+    return stock["out"] if stock["managed"] else None
+
+
+def get_due_rating_mails() -> int:
+    """Returns the number of closed orders due for a rating mail that got none yet."""
+    # The orders the rating mail page would send now: due orders without a mail (not "due minus all mails").
+    return get_orders().exclude(pk__in=OrderRatingMail.objects.values("order_id")).count()
 
 
 def _a_year_earlier(moment: datetime.datetime) -> datetime.datetime:
@@ -191,54 +182,65 @@ def _change(revenue: float, previous: float) -> int | None:
     return round((revenue - previous) / previous * 100) if previous else None
 
 
-def _average_order_value(sums: dict[str, float]) -> AverageOrderValue:
-    """The average order value of this year and the previous year from the aggregated sums and counts."""
-    value = sums["year"] / sums["year_count"] if sums["year_count"] else None
-    previous = sums["year_previous"] / sums["year_previous_count"] if sums["year_previous_count"] else None
-    change = _change(value, previous) if value is not None and previous is not None else None
-    return {"value": value, "previous": previous, "change": change}
-
-
 def _chart_y(revenue: float, best: float) -> int:
     """The height of a revenue in a chart whose top is ``best``; zero lies on the bottom line."""
     share = revenue / best if best else 0
     return round(CHART_HEIGHT - CHART_PADDING - share * (CHART_HEIGHT - 2 * CHART_PADDING))
 
 
-def get_revenue() -> Revenue:
-    """Returns the revenue (gross order prices of ``revenue_orders``) of today, this month and this year, each with
-    the same period of the previous year up to the same moment, the average order value of this year and the
-    revenue per day of the last 30 days including today, each against the same date a year earlier (today up to
-    the same moment)."""
+def _period_start(now: datetime.datetime, period: Literal["today", "month", "year"]) -> datetime.datetime:
+    """The local start of today, this month or this year."""
+    start = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    if period == "today":
+        return start
+    if period == "month":
+        return start.replace(day=1)
+    return start.replace(month=1, day=1)
+
+
+def get_period_revenue(period: Literal["today", "month", "year"]) -> PeriodRevenue:
+    """Returns the revenue (gross order prices of ``revenue_orders``) of today, this month or this year so far,
+    with the same period of the previous year up to the same moment."""
     now = timezone.localtime()
     then = _a_year_earlier(now)
-    starts = {
-        "today": now.replace(hour=0, minute=0, second=0, microsecond=0),
-        "month": now.replace(day=1, hour=0, minute=0, second=0, microsecond=0),
-        "year": now.replace(month=1, day=1, hour=0, minute=0, second=0, microsecond=0),
-    }
-    aggregates = {}
-    for period, start in starts.items():
-        aggregates[period] = Sum("price", filter=Q(created__gte=start, created__lte=now), default=0.0)
-        aggregates[f"{period}_previous"] = Sum(
-            "price", filter=Q(created__gte=_a_year_earlier(start), created__lte=then), default=0.0
-        )
-    aggregates["year_count"] = Count("id", filter=Q(created__gte=starts["year"], created__lte=now))
-    aggregates["year_previous_count"] = Count(
-        "id", filter=Q(created__gte=_a_year_earlier(starts["year"]), created__lte=then)
+    start = _period_start(now, period)
+    sums = revenue_orders().aggregate(
+        revenue=Sum("price", filter=Q(created__gte=start, created__lte=now), default=0.0),
+        previous=Sum("price", filter=Q(created__gte=_a_year_earlier(start), created__lte=then), default=0.0),
     )
-    sums = revenue_orders().aggregate(**aggregates)
-
-    periods = {
-        period: PeriodRevenue(
-            revenue=sums[period],
-            previous=sums[f"{period}_previous"],
-            change=_change(sums[period], sums[f"{period}_previous"]),
-        )
-        for period in starts
+    return {
+        "revenue": sums["revenue"],
+        "previous": sums["previous"],
+        "change": _change(sums["revenue"], sums["previous"]),
     }
 
-    first_day = starts["today"] - datetime.timedelta(days=CHART_DAYS - 1)
+
+def get_average_order_value() -> AverageOrderValue:
+    """Returns the average order value of ``revenue_orders`` of this year so far and of the previous year up to the
+    same moment."""
+    now = timezone.localtime()
+    then = _a_year_earlier(now)
+    start = _period_start(now, "year")
+    this_year = Q(created__gte=start, created__lte=now)
+    previous_year = Q(created__gte=_a_year_earlier(start), created__lte=then)
+    sums = revenue_orders().aggregate(
+        year=Sum("price", filter=this_year, default=0.0),
+        year_count=Count("id", filter=this_year),
+        previous=Sum("price", filter=previous_year, default=0.0),
+        previous_count=Count("id", filter=previous_year),
+    )
+    value = sums["year"] / sums["year_count"] if sums["year_count"] else None
+    previous = sums["previous"] / sums["previous_count"] if sums["previous_count"] else None
+    change = _change(value, previous) if value is not None and previous is not None else None
+    return {"value": value, "previous": previous, "change": change}
+
+
+def get_daily_revenue() -> DailyRevenue:
+    """Returns the revenue (gross order prices of ``revenue_orders``) per day of the last 30 days including today,
+    each against the same date a year earlier (today up to the same moment), with the columns of their chart."""
+    now = timezone.localtime()
+    then = _a_year_earlier(now)
+    first_day = _period_start(now, "today") - datetime.timedelta(days=CHART_DAYS - 1)
     per_day = dict(
         revenue_orders()
         .filter(
@@ -267,16 +269,7 @@ def get_revenue() -> Revenue:
         }
         for offset, (day, revenue, previous) in enumerate(rows)
     ]
-
-    return {
-        "today": periods["today"],
-        "month": periods["month"],
-        "year": periods["year"],
-        "average_order_value": _average_order_value(sums),
-        "days": days,
-        "chart_max": best,
-        "chart_half": best / 2,
-    }
+    return {"days": days, "chart_max": best, "chart_half": best / 2}
 
 
 def _add_months(day: datetime.date, months: int) -> datetime.date:
@@ -334,6 +327,15 @@ def get_monthly_revenue() -> MonthlyRevenue:
     }
 
 
+def get_new_customers() -> int:
+    """Returns the number of customers who registered in the last 30 days including today (anonymous customers,
+    who never registered, are not counted)."""
+    first_day = timezone.localtime().replace(hour=0, minute=0, second=0, microsecond=0) - datetime.timedelta(
+        days=CHART_DAYS - 1
+    )
+    return Customer.objects.filter(user__date_joined__gte=first_day).values("user").distinct().count()
+
+
 def get_latest_orders() -> QuerySet[Order]:
     """Returns the 10 newest orders with only the fields the dashboard shows (no customer data)."""
     return Order.objects.only("id", "number", "created", "price", "state").order_by("-created")[:LATEST_ORDERS]
@@ -354,3 +356,35 @@ def get_top_products() -> list[TopProduct]:
         .order_by("-quantity", "name")[:TOP_PRODUCTS]
     )
     return [{"product_id": r["product_id"], "name": r["name"], "quantity": r["quantity"]} for r in rows]
+
+
+def get_salutation() -> str:
+    """The greeting for the shop's local time of day: good morning from 5:00, good afternoon from 11:00, good
+    evening from 18:00 (and through the night)."""
+    hour = timezone.localtime().hour
+    if 5 <= hour < 11:
+        return _("Good morning")
+    if 11 <= hour < 18:
+        return _("Good afternoon")
+    return _("Good evening")
+
+
+def get_todays_tasks() -> list[Task]:
+    """What the shop manager has to do, one task for each kind there is: open orders, reviews to moderate, due rating
+    mails and products out of stock (only when a product manages its stock). The greeting tile links each kind to
+    the list of its things by ``key``."""
+    orders = sum(state["count"] for state in get_open_orders())
+    reviews = get_reviews_to_moderate()
+    mails = get_due_rating_mails()
+    out_of_stock = get_products_out_of_stock() or 0
+    lines = [
+        ("orders", orders, ngettext("%(count)s order to process", "%(count)s orders to process", orders)),
+        ("reviews", reviews, ngettext("%(count)s review to moderate", "%(count)s reviews to moderate", reviews)),
+        ("rating-mails", mails, ngettext("%(count)s rating mail is due", "%(count)s rating mails are due", mails)),
+        (
+            "out-of-stock",
+            out_of_stock,
+            ngettext("%(count)s product is out of stock", "%(count)s products are out of stock", out_of_stock),
+        ),
+    ]
+    return [{"key": key, "text": text % {"count": count}} for key, count, text in lines if count]

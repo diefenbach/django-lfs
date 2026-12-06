@@ -17,8 +17,9 @@ order to see its details.
 
 Filter
     Filter by customer name (first or last name), ``State`` and payment method, and by the date with ``Start`` and
-    ``End`` or the buttons ``Today``, ``Week`` and ``Month``. Click ``Apply`` to filter and ``Reset`` to show all
-    orders again.
+    ``End`` or the buttons ``Today``, ``Week`` and ``Month``. The state ``Open orders`` shows the orders that still
+    need you: ``Submitted``, ``Paid``, ``Prepared``, ``Payment Failed`` and ``Payment Flagged``. Click ``Apply`` to
+    filter and ``Reset`` to show all orders again.
 
 Details
 =======

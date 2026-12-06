@@ -4,6 +4,23 @@ HISTORY
 1.9.1 (unreleased)
 ==================
 
+Added
+
+* Management: each user lays out their dashboard on a grid of four columns: which tiles they see, in which cell
+  and one to four columns wide; cells may stay free. ``Customize`` on the dashboard opens a sidebar with a switch
+  for every tile; the tiles can be dragged onto free cells or onto each other (they swap), and made wider or
+  narrower by dragging their left or right edge. ``Default`` restores the default layout. The layout is stored per
+  user in the new model ``lfs.manage.models.DashboardSettings`` (run ``migrate``). Tiles are entries of
+  ``lfs.manage.dashboard.tiles.TILES``; see the how-to "How to add a dashboard tile". The dashboard computes only the
+  tiles a user sees. By default all tiles but the top products are shown, the two revenue charts side by side.
+* Management: a dashboard tile "New customers of the last 30 days".
+* Management: a dashboard tile "Greeting" at the top left: a greeting by the time of day, the weather at the shop's
+  new field ``City`` (from Open-Meteo, cached for half an hour) and what is to do today.
+* Management: the page scrolls while a dashboard tile is dragged near the top or bottom of the window.
+* Management: the order list can be filtered by the state "Open orders" (submitted, paid, prepared, payment failed
+  or flagged), the product list by "Out of stock". Each task of the greeting tile leads to its filtered list, and
+  the tile "Out of stock" to the products out of stock.
+
 Changed
 
 * The translations of the shop and the management are complete in all languages: Chinese (simplified and
