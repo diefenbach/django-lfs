@@ -1,0 +1,253 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2009-2026, Kai Diefenbach, et al.
+# This file is distributed under the same license as the django-lfs package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-lfs 1.8\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 12:20+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: django-lfs\n"
+"Language: de\n"
+"Language-Team: German\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Properties"
+msgstr "Eigenschaften"
+
+msgid "This section describes the concepts of properties."
+msgstr "Dieser Abschnitt beschreibt das Konzept der Eigenschaften."
+
+msgid "Overview"
+msgstr "Überblick"
+
+msgid ""
+"Generally, properties are used to extend products with miscellaneous data"
+" fields. Properties are attached to products with the help of "
+":doc:`property groups </user/management/properties/property_groups>`."
+msgstr ""
+"Allgemein erweitern Eigenschaften Produkte um beliebige zusätzliche "
+"Datenfelder. Eigenschaften werden Produkten über "
+":doc:`Eigenschaftsgruppen </user/management/properties/property_groups>` "
+"zugeordnet."
+
+msgid ""
+"In particular properties are used to create :doc:`products with variants "
+"</user/howtos/how_to_variants>`, :doc:`configurable products "
+"</user/howtos/how_to_configurable_product>` and :doc:`filters "
+"</user/howtos/how_to_filters>` or just to display generic information on "
+"a product. Additionally they can also be used to ask the shop customers "
+"to enter information for a product which is about to be ordered."
+msgstr ""
+"Vor allem werden Eigenschaften verwendet, um :doc:`Produkte mit Varianten"
+" </user/howtos/how_to_variants>`, :doc:`konfigurierbare Produkte "
+"</user/howtos/how_to_configurable_product>` und :doc:`Filter "
+"</user/howtos/how_to_filters>` anzulegen oder einfach allgemeine "
+"Informationen an einem Produkt anzuzeigen. Außerdem lassen sich mit ihnen"
+" Kunden bitten, Angaben zu einem Produkt zu machen, das sie bestellen "
+"wollen."
+
+msgid "Types"
+msgstr "Typen"
+
+msgid ""
+"There are three types of properties, which are described in detail in the"
+" following sections."
+msgstr ""
+"Es gibt drei Typen von Eigenschaften; die folgenden Abschnitte "
+"beschreiben sie im Detail."
+
+msgid "Text Field"
+msgstr "Textfeld"
+
+msgid "The property's value are plain text without any logic behind it."
+msgstr "Der Wert der Eigenschaft ist reiner Text, ohne Logik dahinter."
+
+msgid "Float Field"
+msgstr "Dezimalfeld"
+
+msgid "The property value must be a float."
+msgstr "Der Wert der Eigenschaft muss eine Dezimalzahl sein."
+
+msgid "Step Type"
+msgstr "Schritttyp"
+
+msgid ""
+"The step type is used for :ref:`filtering <portlets_concepts_filter>`. It"
+" can be chose from three different methods how the steps are created."
+msgstr ""
+"Der Schritttyp wird zum :ref:`Filtern <portlets_concepts_filter>` "
+"verwendet. Es gibt drei Methoden, wie die Schritte erzeugt werden, aus "
+"denen Sie wählen können."
+
+msgid "Automatic"
+msgstr "Automatisch"
+
+msgid ""
+"The filter steps are calculate automatically. The base are the entered "
+"values of all products of a category for this property."
+msgstr ""
+"Die Filterschritte werden automatisch berechnet. Grundlage sind die "
+"Werte, die bei allen Produkten einer Kategorie für diese Eigenschaft "
+"eingegeben wurden."
+
+msgid "Fixed steps"
+msgstr "Feste Schritte"
+
+msgid ""
+"On base of the entered number LFS builds automatically all steps from the"
+" minimal to the maximum value of all entered values on the products of a "
+"category for this property."
+msgstr ""
+"Auf Grundlage der eingegebenen Zahl erzeugt LFS automatisch alle Schritte"
+" vom kleinsten bis zum größten Wert, der bei den Produkten einer "
+"Kategorie für diese Eigenschaft eingegeben wurde."
+
+msgid "Manual steps"
+msgstr "Manuelle Schritte"
+
+msgid "All steps, which are supposed to be displayed are entered manually."
+msgstr "Alle Schritte, die angezeigt werden sollen, werden von Hand eingegeben."
+
+msgid "Validators"
+msgstr "Validatoren"
+
+msgid "Validators are used to validate customer inputs into property fields."
+msgstr "Validatoren prüfen die Eingaben der Kunden in Eigenschaftsfeldern."
+
+msgid "Decimal places"
+msgstr "Dezimalstellen"
+
+msgid "The amount of decimal places which are allowed."
+msgstr "Die Anzahl der erlaubten Dezimalstellen."
+
+msgid "Min"
+msgstr "Min"
+
+msgid "The minimum value of the field."
+msgstr "Der kleinste Wert des Felds."
+
+msgid "Max"
+msgstr "Max"
+
+msgid "The maximum value of the field."
+msgstr "Der größte Wert des Felds."
+
+msgid "Step"
+msgstr "Schritt"
+
+msgid "The valid steps from minimum to maximum value."
+msgstr "Die gültigen Schritte vom kleinsten bis zum größten Wert."
+
+msgid "Example"
+msgstr "Beispiel"
+
+msgid "Min: 1"
+msgstr "Min: 1"
+
+msgid "Max: 3"
+msgstr "Max: 3"
+
+msgid "Steps: 0.5"
+msgstr "Schritte: 0.5"
+
+msgid ""
+"Valid values which a shop customer could input into this field are: 1, "
+"1.5, 2, 2.5 and 3."
+msgstr ""
+"Gültige Werte, die ein Kunde in dieses Feld eingeben kann, sind dann: 1, "
+"1.5, 2, 2.5 und 3."
+
+msgid "Select Field"
+msgstr "Auswahlfeld"
+
+msgid "The property is displayed as a select box."
+msgstr "Die Eigenschaft wird als Auswahlbox angezeigt."
+
+msgid "Select Field Properties"
+msgstr "Eigenschaften des Auswahlfelds"
+
+msgid "Display Price"
+msgstr "Price anzeigen"
+
+msgid ""
+"If this is checked the price of the options is displayed beside the name "
+"within the select box."
+msgstr ""
+"Ist dies angehakt, wird der Preis der Optionen in der Auswahlbox neben "
+"dem Namen angezeigt."
+
+msgid "Add Price"
+msgstr "Preis hinzufügen"
+
+msgid ""
+"The price of the selected option of the property is added to the total "
+"price of a :doc:`Configurable Product "
+"</user/howtos/how_to_configurable_product>`."
+msgstr ""
+"Der Preis der gewählten Option der Eigenschaft wird zum Gesamtpreis eines"
+" :doc:`konfigurierbaren Produkts "
+"</user/howtos/how_to_configurable_product>` addiert."
+
+msgid "Select Field Options"
+msgstr "Optionen Auswahlfeld"
+
+msgid ""
+"Every single option for a ``Select Field Property`` has to be entered. "
+"These have following information:"
+msgstr ""
+"Jede einzelne Option einer Eigenschaft vom Typ ``Auswahlfeld`` muss "
+"eingegeben werden. Eine Option hat folgende Angaben:"
+
+msgid "Position"
+msgstr "Position"
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Price (optional)"
+msgstr "Preis (optional)"
+
+msgid ""
+"The options are ordered by position, lower numbers are displayed first. "
+"The names are displayed within several selection fields. if ``Add Price``"
+" is selected, the price is used to calculate the total price of a "
+":ref:`Configurable Product <products_concepts_configurable_product>`."
+msgstr ""
+"Die Optionen werden nach Position sortiert, kleinere Zahlen zuerst. Die "
+"Namen werden in den Auswahlfeldern angezeigt. Ist ``Preis hinzufügen`` "
+"gewählt, fließt der Preis in den Gesamtpreis eines :ref:`konfigurierbaren"
+" Produkts <products_concepts_configurable_product>` ein."
+
+msgid "See Also"
+msgstr "Siehe auch"
+
+msgid ""
+":doc:`Properties Management Interface "
+"</user/management/properties/properties>`"
+msgstr ""
+":doc:`Eigenschaften in der Verwaltung "
+"</user/management/properties/properties>`"
+
+msgid ""
+":ref:`Properties within the Product Management Interface "
+"<products_management_properties>`"
+msgstr ""
+":ref:`Eigenschaften in der Produktverwaltung "
+"<products_management_properties>`"
+
+msgid ":doc:`/user/howtos/how_to_filters`"
+msgstr ":doc:`/user/howtos/how_to_filters`"
+
+msgid ":doc:`/user/howtos/how_to_variants`"
+msgstr ":doc:`/user/howtos/how_to_variants`"
+
+msgid ":doc:`Local properties </user/concepts/local_properties>`"
+msgstr ":doc:`Lokale Eigenschaften </user/concepts/local_properties>`"
+

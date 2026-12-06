@@ -1,0 +1,169 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2009-2026, Kai Diefenbach, et al.
+# This file is distributed under the same license as the django-lfs package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-lfs 1.8\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 12:20+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: django-lfs\n"
+"Language: de\n"
+"Language-Team: German\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "How To Manage Shipping Methods"
+msgstr "Lieferarten verwalten"
+
+msgid ""
+"In this how-to you add a shipping method, restrict it with criteria, and "
+"give it a second price: parcels up to 30 kg cost 4.90, and from a cart "
+"price of 50 shipping is free."
+msgstr ""
+"In dieser Anleitung fügen Sie eine Lieferart hinzu, schränken sie mit "
+"Kriterien ein und geben ihr einen zweiten Preis: Pakete bis 30 kg kosten "
+"4.90, und ab einem Warenkorbwert von 50 ist der Versand kostenlos."
+
+msgid "Add the shipping method"
+msgstr "Die Lieferart hinzufügen"
+
+msgid "Go to ``Shop / Shipping Methods`` and click ``Add Shipping Method``."
+msgstr ""
+"Öffnen Sie ``Shop / Lieferarten`` und klicken Sie auf ``Lieferart "
+"hinzufügen``."
+
+msgid ""
+"Enter the ``Name``, e.g. ``Parcel``, and click ``Add Shipping Method`` in"
+" the dialog. The ``Data`` tab of the new shipping method opens."
+msgstr ""
+"Geben Sie den ``Name`` ein, zum Beispiel ``Parcel``, und klicken Sie im "
+"Dialog auf ``Lieferart hinzufügen``. Der Tab ``Daten`` der neuen "
+"Lieferart öffnet sich."
+
+msgid ""
+"Check ``Active``, enter a ``Description`` for the checkout, select the "
+"``Tax`` and the ``Delivery time``, enter the ``Price`` (``4.90``), and "
+"select the ``Price Calculator`` (whether the price includes the tax)."
+msgstr ""
+"Haken Sie ``Aktiv`` an, geben Sie eine ``Beschreibung`` für die Kasse "
+"ein, wählen Sie die ``Mehrwertsteuer`` und die ``Lieferzeit``, geben Sie "
+"den ``Preis`` (``4.90``) ein und wählen Sie den ``Preiskalkulator`` (ob "
+"der Preis die Mehrwertsteuer enthält)."
+
+msgid "Click ``Save shipping method``."
+msgstr "Klicken Sie auf ``Save shipping method``."
+
+msgid "Restrict it with criteria"
+msgstr "Mit Kriterien einschränken"
+
+msgid ""
+"The shipping method is offered only if all its criteria are met. Here: "
+"the weight of all cart items is at most 30."
+msgstr ""
+"Die Lieferart wird nur angeboten, wenn alle ihre Kriterien erfüllt sind. "
+"Hier: Das Gewicht aller Artikel im Warenkorb beträgt höchstens 30."
+
+msgid "The Criteria tab of a shipping method with a weight criterion"
+msgstr "Der Tab Kriterien einer Lieferart mit einem Gewichtskriterium"
+
+msgid "Go to the ``Criteria`` tab and click ``Add criterion``. A new row appears."
+msgstr ""
+"Öffnen Sie den Tab ``Kriterien`` und klicken Sie auf ``Kriterium "
+"hinzufügen``. Eine neue Zeile erscheint."
+
+msgid ""
+"Select the ``Type`` ``Weight``, the ``Operator`` ``Less than equal to``, "
+"and enter the ``Value`` ``30``."
+msgstr ""
+"Wählen Sie als ``Typ`` ``Gewicht`` und als ``Operator`` ``Weniger als "
+"oder gleich wie`` und geben Sie als ``Wert`` ``30`` ein."
+
+msgid "Click ``Save criteria``."
+msgstr "Klicken Sie auf ``Save criteria``."
+
+msgid ""
+"The plus button of a row adds another criterion below it, the trash can "
+"removes the row; both take effect with ``Save criteria``. The types "
+"offered are those of the setting ``LFS_CRITERIA``: cart price, combined "
+"length and girth, country, height, length, width, weight, shipping method"
+" and payment method."
+msgstr ""
+"Die Plus-Schaltfläche einer Zeile fügt darunter ein weiteres Kriterium "
+"hinzu, der Papierkorb entfernt die Zeile; beides wird mit ``Save "
+"criteria`` wirksam. Angeboten werden die Typen aus der Einstellung "
+"``LFS_CRITERIA``: Preis des Warenkorbs, Gurtmaß, Land, Höhe, Länge, "
+"Breite, Gewicht, Lieferart und Zahlungsweise."
+
+msgid "Add a second price"
+msgstr "Einen zweiten Preis hinzufügen"
+
+msgid ""
+"A shipping method can have more prices, each with its own criteria. The "
+"first price (lowest ``Priority``) whose criteria are all met replaces the"
+" price of the ``Data`` tab. Here: shipping is free from a cart price of "
+"50."
+msgstr ""
+"Eine Lieferart kann weitere Preise haben, jeder mit eigenen Kriterien. "
+"Der erste Preis (niedrigste ``Priorität``), dessen Kriterien alle erfüllt"
+" sind, ersetzt den Preis aus dem Tab ``Daten``. Hier: Ab einem "
+"Warenkorbwert von 50 ist der Versand kostenlos."
+
+msgid "The Prices tab of a shipping method with a free shipping price"
+msgstr "Der Tab Preise einer Lieferart mit einem Preis für kostenlosen Versand"
+
+msgid "Go to the ``Prices`` tab and click ``Add Price``. A new row appears."
+msgstr ""
+"Öffnen Sie den Tab ``Preise`` und klicken Sie auf ``Preis hinzufügen``. "
+"Eine neue Zeile erscheint."
+
+msgid ""
+"Enter the ``Price`` ``0`` and the ``Priority`` ``10`` and click ``Update "
+"Prices``."
+msgstr ""
+"Geben Sie als ``Preis`` ``0`` und als ``Priorität`` ``10`` ein und "
+"klicken Sie auf ``Preise aktualisieren``."
+
+msgid "Click ``Edit Criteria`` beside the price. A dialog opens."
+msgstr ""
+"Klicken Sie neben dem Preis auf ``Kriterien bearbeiten``. Ein Dialog "
+"öffnet sich."
+
+msgid "The dialog with the criteria of a price"
+msgstr "Der Dialog mit den Kriterien eines Preises"
+
+msgid ""
+"Click ``Add criterion``, select the ``Type`` ``Cart Price``, the "
+"``Operator`` ``Greater than equal to``, enter the ``Value`` ``50``, and "
+"click ``Save Criteria``."
+msgstr ""
+"Klicken Sie auf ``Kriterium hinzufügen``, wählen Sie als ``Typ`` ``Preis "
+"Warenkorb`` und als ``Operator`` ``Größer als oder gleich wie``, geben "
+"Sie als ``Wert`` ``50`` ein und klicken Sie auf ``Kriterien speichern``."
+
+msgid ""
+"The Prices tab now shows the criteria beside the price. A cart of 19.50 "
+"pays 4.90 for shipping, a cart of 79.00 nothing."
+msgstr ""
+"Der Tab Preise zeigt jetzt die Kriterien neben dem Preis. Ein Warenkorb "
+"über 19.50 zahlt 4.90 Versand, einer über 79.00 nichts."
+
+msgid "To delete prices, select them and click ``Delete Selected``."
+msgstr ""
+"Um Preise zu löschen, wählen Sie sie aus und klicken Sie auf "
+"``Ausgewählte löschen``."
+
+msgid "See Also"
+msgstr "Siehe auch"
+
+msgid ":ref:`Manage shipping methods <shipping_methods_management>`"
+msgstr ":ref:`Lieferarten verwalten <shipping_methods_management>`"
+
+msgid ":ref:`Criteria in general <criteria_concepts>`"
+msgstr ":ref:`Kriterien allgemein <criteria_concepts>`"
+

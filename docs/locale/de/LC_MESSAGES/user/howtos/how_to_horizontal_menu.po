@@ -1,0 +1,76 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2009-2026, Kai Diefenbach, et al.
+# This file is distributed under the same license as the django-lfs package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-lfs 1.8\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 12:20+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: django-lfs\n"
+"Language: de\n"
+"Language-Team: German\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "How To Add a Horizontal Menu"
+msgstr "Ein horizontales Menü hinzufügen"
+
+msgid ""
+"The menu at the top of the default theme shows the top-level categories: "
+"add a category under ``Catalog / Categories`` (and uncheck ``Exclude from"
+" navigation``) and it appears in the menu. The order follows the category"
+" tree; drag the categories there to change it."
+msgstr ""
+"Das Menü oben im Standard-Theme zeigt die Hauptkategorien: Legen Sie "
+"unter ``Katalog / Kategorien`` eine Kategorie an (und lassen Sie ``Von "
+"Navigation ausschließen`` frei), dann erscheint sie im Menü. Die "
+"Reihenfolge folgt dem Kategoriebaum; ziehen Sie die Kategorien dort an "
+"eine andere Stelle, um sie zu ändern."
+
+msgid ""
+"Further links are :ref:`actions <actions_management>`. The default theme "
+"shows the actions of the group ``Footer`` in the footer:"
+msgstr ""
+"Weitere Links sind :ref:`Aktionen <actions_management>`. Das Standard-"
+"Theme zeigt die Aktionen der Gruppe ``Footer`` in der Fußzeile:"
+
+msgid "Go to ``Shop / Actions`` and click ``Add action``."
+msgstr "Öffnen Sie ``Shop / Aktionen`` und klicken Sie auf ``Aktion hinzufügen``."
+
+msgid ""
+"Enter the ``Title`` (the text of the link) and the ``Link``: a path of "
+"the shop such as ``/page/about-us/``, a full URL, or a ``mailto:`` link. "
+"Select the ``Group`` ``Footer`` and add the action."
+msgstr ""
+"Geben Sie den ``Titel`` (den Text des Links) und den ``Link`` ein: einen "
+"Pfad im Shop wie ``/page/about-us/``, eine vollständige URL oder einen "
+"``mailto:``-Link. Wählen Sie als ``Gruppe`` ``Footer`` und fügen Sie die "
+"Aktion hinzu."
+
+msgid "Check ``Active`` and click ``Save``. Only active actions are shown."
+msgstr ""
+"Haken Sie ``Aktiv`` an und klicken Sie auf ``Speichern``. Nur aktive "
+"Aktionen werden angezeigt."
+
+msgid "To change the order, drag the actions in the list on the left."
+msgstr ""
+"Um die Reihenfolge zu ändern, ziehen Sie die Aktionen in der Liste links "
+"an die gewünschte Stelle."
+
+#, python-brace-format
+msgid ""
+"The default theme does not show the actions of the group ``Tabs`` (e.g. "
+"``Contact``, which ``lfs_init`` creates). A theme of your own can show "
+"them with the template tag ``{% actions Tabs %}`` from ``lfs_tags``."
+msgstr ""
+"Die Aktionen der Gruppe ``Tabs`` (zum Beispiel ``Contact``, das "
+"``lfs_init`` anlegt) zeigt das Standard-Theme nicht an. Ein eigenes Theme"
+" kann sie mit dem Template-Tag ``{% actions Tabs %}`` aus ``lfs_tags`` "
+"anzeigen."
+

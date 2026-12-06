@@ -38,6 +38,72 @@ The built documentation is in `docs/_build/html/index.html`.
 `make html` must finish without warnings; `sphinx-build -W` checks that. The site at https://docs.django-lfs.com is
 built from this folder.
 
+## German Translation
+
+The user documentation (`user/`) is also available in German. English stays the source; the German texts live in
+one `.po` file per page in `locale/de/LC_MESSAGES/user/`. A paragraph without a translation shows in English, and so
+does everything outside `user/` (introduction, add-ons, developer docs).
+
+After changing an English page in `user/`, refresh the `.po` files and translate the new or changed entries (empty
+`msgstr`, or marked `#, fuzzy`; remove the `fuzzy` flag once the translation fits again):
+
+```bash
+bin/docs-update-po
+```
+
+Build the German documentation (Sphinx compiles the `.mo` files on the way; they are not committed):
+
+```bash
+uv run --no-project --with-requirements docs/requirements.txt python -m sphinx -b html -D language=de docs docs/_build/html/de
+```
+
+The German build is meant to be served under `/de/` next to the English one (`https://docs.django-lfs.com/de/`);
+the switch "English / Deutsch" at the top of every page (`_templates/breadcrumbs.html`) links to the same page in the
+other language. Building it into `docs/_build/html/de` as above makes the switch work locally too.
+
+### Glossary
+
+The German texts use the terms of the German management interface (`lfs/core/locale/de/LC_MESSAGES/django.po`), so
+readers find the menu entries and buttons; they address the reader with "Sie".
+
+| English | German |
+| --- | --- |
+| Management interface | Verwaltung |
+| Site actions | Schaltflächen der Seite |
+| Product / Variant / Configurable product | Produkt / Variante / Konfigurierbares Produkt |
+| Product with variants / Base (product) | Produkt mit Varianten / Basisprodukt |
+| Subtype | Produktart |
+| Category / Top-level category | Kategorie / Hauptkategorie |
+| Manufacturer | Hersteller |
+| Property / Property group / Local property | Eigenschaft / Eigenschaftsgruppe / Lokale Eigenschaft |
+| Select field / Text field / Float field | Auswahlfeld / Textfeld / Dezimalfeld |
+| Criterion / Criteria | Kriterium / Kriterien |
+| Shipping method | Lieferart |
+| Payment method | Zahlungsweise |
+| Delivery time | Lieferzeit |
+| Tax / Product taxes / Customer tax(es) | Mehrwertsteuer / MwSt. Produkt / Kunden-Mehrwertsteuer (menu: MwSt. Kunden) |
+| Price calculator / Price includes tax / Price excludes tax | Preiskalkulator / Preis brutto / Preis netto |
+| SKU | Artikelnummer |
+| Stock | Lagerdaten |
+| Static block | Statischer Block |
+| Page | Seite |
+| Action / Action group | Aktion / Aktionsgruppe |
+| Portlet / Slot / Blocked parent slots | Portlet / Slot / Geblockte Slots |
+| Accessories / Related products | Zubehör / Zugehörige Produkte |
+| Discount / Voucher / Voucher group | Rabatt / Gutschein / Gutscheingruppe |
+| Featured (products) | Herausgestellt (Herausgestellte Produkte) |
+| Topseller | Topseller |
+| Rating mails / Review | Bewertungsmails / Bewertung |
+| Cart / Order / Customer | Warenkorb / Bestellung / Kunde |
+| Preferences | Einstellungen |
+| Utils / Environment / Miscellaneous | Werkzeuge / Umgebung / Verschiedenes |
+| Checkout | Kasse (tab in the preferences: Zur Kasse) |
+| Overview / See also | Überblick / Siehe auch |
+
+Button and field names in ``…`` are given as the German interface shows them. Names that have no German
+translation in the interface (such as ``Save Product Data``) and example data (``Linen napkin``, ``Colour``) stay
+English.
+
 ## Theme
 
 The documentation uses `sphinx-rtd-theme`. `_templates/layout.html` (sidebar header) and `_static/custom.css` (colours, fonts) give it the look of https://django-lfs.com; the fonts are self-hosted in `_static/fonts/`.
@@ -47,6 +113,7 @@ The documentation uses `sphinx-rtd-theme`. `_templates/layout.html` (sidebar hea
 - `conf.py` - Sphinx configuration
 - `index.rst` - Main documentation index
 - `requirements.txt` - Python dependencies
+- `locale/` - German translation of the user documentation
 - `Makefile` - Build commands
 - `build_docs.py` - Python build script
 - `_static/` - Static files (CSS, images)

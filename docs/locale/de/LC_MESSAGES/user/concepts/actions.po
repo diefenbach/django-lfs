@@ -1,0 +1,66 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2009-2026, Kai Diefenbach, et al.
+# This file is distributed under the same license as the django-lfs package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-lfs 1.8\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 12:20+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: django-lfs\n"
+"Language: de\n"
+"Language-Team: German\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Actions"
+msgstr "Aktionen"
+
+msgid "This section describes the concepts of actions."
+msgstr "Dieser Abschnitt beschreibt das Konzept der Aktionen."
+
+msgid "Overview"
+msgstr "Überblick"
+
+msgid ""
+"Actions are used to place links on several locations within the shop. "
+"They belong to exactly one action group and the action group decides the "
+"location the actions are displayed within the shop. LFS ships with two "
+"action groups, ``Tabs`` and ``Footer``. The default theme shows the "
+"actions of ``Footer`` in the footer; it does not show ``Tabs`` (its menu "
+"shows the top-level categories). Developers can :ref:`add more action "
+"groups <how_to_add_own_action_groups>`."
+msgstr ""
+"Mit Aktionen werden Links an verschiedenen Stellen im Shop platziert. "
+"Jede Aktion gehört zu genau einer Aktionsgruppe, und die Aktionsgruppe "
+"bestimmt, an welcher Stelle im Shop ihre Aktionen angezeigt werden. LFS "
+"bringt zwei Aktionsgruppen mit, ``Tabs`` und ``Footer``. Das Standard-"
+"Theme zeigt die Aktionen von ``Footer`` in der Fußzeile; ``Tabs`` zeigt "
+"es nicht an (sein Menü zeigt die Kategorien der obersten Ebene). "
+"Entwickler können :ref:`weitere Aktionsgruppen hinzufügen "
+"<how_to_add_own_action_groups>`."
+
+msgid "Examples"
+msgstr "Beispiele"
+
+msgid ""
+"Actions enables the shop owner to link to arbitrary categories, products,"
+" information pages or even external web sites."
+msgstr ""
+"Mit Aktionen kann der Shopbetreiber auf beliebige Kategorien, Produkte, "
+"Informationsseiten oder sogar externe Websites verlinken."
+
+msgid "See Also"
+msgstr "Siehe auch"
+
+msgid ":ref:`Actions Management Interface <actions_management>`"
+msgstr ":ref:`Aktionen in der Verwaltung <actions_management>`"
+
+msgid ":ref:`How to add own action groups <how_to_add_own_action_groups>`"
+msgstr ":ref:`Eigene Aktionsgruppen hinzufügen <how_to_add_own_action_groups>`"
+

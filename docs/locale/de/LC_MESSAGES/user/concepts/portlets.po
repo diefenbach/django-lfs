@@ -1,0 +1,292 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2009-2026, Kai Diefenbach, et al.
+# This file is distributed under the same license as the django-lfs package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-lfs 1.8\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 12:20+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: django-lfs\n"
+"Language: de\n"
+"Language-Team: German\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Portlets"
+msgstr "Portlets"
+
+msgid ""
+"This section describes the concept of portlets in general and the default"
+" portlets in detail."
+msgstr ""
+"Dieser Abschnitt beschreibt das Konzept der Portlets allgemein und die "
+"Standard-Portlets im Detail."
+
+msgid "Overview"
+msgstr "Überblick"
+
+msgid ""
+"A Portlet is a piece of arbitrary information which can be assigned to "
+"every object, like shop, products, categories and pages. They are "
+"displayed in :term:`slots`. A slot can have an arbitrary amount of "
+"Portlets. LFS ships with a left and a right slot and several default "
+"portlets. By default portlets are inherited from parent objects but it is"
+" also possible to block parent portlets per slot."
+msgstr ""
+"Ein Portlet ist ein Stück beliebiger Information, das jedem Objekt "
+"zugeordnet werden kann, etwa dem Shop, Produkten, Kategorien und Seiten. "
+"Portlets werden in :term:`Slots <slots>` angezeigt. Ein Slot kann "
+"beliebig viele Portlets enthalten. LFS bringt einen linken und einen "
+"rechten Slot sowie mehrere Standard-Portlets mit. Standardmäßig werden "
+"Portlets von übergeordneten Objekten geerbt; die geerbten Portlets lassen"
+" sich aber auch pro Slot blockieren."
+
+msgid ""
+"The default theme shows a slot as a sidebar only when it has portlets. "
+"``lfs_init`` assigns none: the theme navigates with its menu, so a new "
+"shop has no sidebars until you add portlets, e.g. the filter (see "
+":doc:`/user/howtos/how_to_filters`)."
+msgstr ""
+"Das Standard-Theme zeigt einen Slot nur dann als Seitenleiste an, wenn er"
+" Portlets enthält. ``lfs_init`` ordnet keine zu: Das Theme navigiert über"
+" sein Menü, ein neuer Shop hat also keine Seitenleisten, bis Sie Portlets"
+" hinzufügen, zum Beispiel den Filter (siehe "
+":doc:`/user/howtos/how_to_filters`)."
+
+msgid "The inheritance path for categories and products is::"
+msgstr "Der Vererbungspfad für Kategorien und Produkte ist::"
+
+msgid "The inheritance path for pages is::"
+msgstr "Der Vererbungspfad für Seiten ist::"
+
+msgid "Default Portlets"
+msgstr "Standard-Portlets"
+
+msgid ""
+"This section describes all default portlets of LFS with their particular "
+"settings and properties."
+msgstr ""
+"Dieser Abschnitt beschreibt alle Standard-Portlets von LFS mit ihren "
+"jeweiligen Einstellungen und Eigenschaften."
+
+msgid "Average Rating"
+msgstr "Durchschnittliche Bewertung"
+
+msgid "This portlet displays the average rating of a product."
+msgstr "Dieses Portlet zeigt die durchschnittliche Bewertung eines Produkts an."
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "The title of the portlet."
+msgstr "Der Titel des Portlets."
+
+msgid "Cart"
+msgstr "Warenkorb"
+
+msgid "This portlet displays the cart of the shop."
+msgstr "Dieses Portlet zeigt den Warenkorb des Shops an."
+
+msgid "Categories Portlet"
+msgstr "Kategorien-Portlet"
+
+msgid ""
+"This portlet displays the category tree, which is the essential "
+"navigation for the shop."
+msgstr ""
+"Dieses Portlet zeigt den Kategoriebaum an, die wichtigste Navigation des "
+"Shops."
+
+msgid "Start Level"
+msgstr "Startebene"
+
+msgid ""
+"The starting level of categories. If this is ``2`` the :term:`top level "
+"categories` are not displayed within the portlet. This can be useful if "
+"you want to display them in the horizontal menu."
+msgstr ""
+"Die Ebene, ab der Kategorien angezeigt werden. Ist sie ``2``, werden die "
+":term:`Hauptkategorien <top level categories>` im Portlet nicht "
+"angezeigt. Das ist nützlich, wenn Sie diese im horizontalen Menü anzeigen"
+" möchten."
+
+msgid "Expand Level"
+msgstr "Aufklappebene"
+
+msgid ""
+"Expands the categories up to this level. If this is ``0`` only the "
+"current category will be expanded. If this is ``1`` all top level "
+"categories are expanded, etc."
+msgstr ""
+"Klappt die Kategorien bis zu dieser Ebene auf. Ist sie ``0``, wird nur "
+"die aktuelle Kategorie aufgeklappt. Ist sie ``1``, werden alle "
+"Hauptkategorien aufgeklappt, und so weiter."
+
+msgid ""
+":term:`top level categories` have level 1, their sub categories have "
+"Level 2, etc."
+msgstr ""
+":term:`Hauptkategorien <top level categories>` haben die Ebene 1, ihre "
+"Unterkategorien die Ebene 2 und so weiter."
+
+msgid "Delivery Time"
+msgstr "Lieferzeit"
+
+msgid "This portlet displays the delivery time of a product."
+msgstr "Dieses Portlet zeigt die Lieferzeit eines Produkts an."
+
+msgid "Featured Products"
+msgstr "Herausgestellte Produkte"
+
+msgid ""
+"This portlet displays products, which are selected within :doc:`Marketing"
+" / Featured </user/management/marketing/featured>`"
+msgstr ""
+"Dieses Portlet zeigt die Produkte an, die unter :doc:`Marketing / "
+"Herausgestellt </user/management/marketing/featured>` ausgewählt sind."
+
+msgid "Limit"
+msgstr "Limit"
+
+msgid "Only the given amount of products are displayed."
+msgstr "Es werden höchstens so viele Produkte angezeigt."
+
+msgid "Use current category"
+msgstr "Aktuelle Kategorie benutzen"
+
+msgid ""
+"If this is checked only the featured product of the current category are "
+"displayed."
+msgstr ""
+"Ist dies angehakt, werden nur die herausgestellten Produkte der aktuellen"
+" Kategorie angezeigt."
+
+msgid "Slideshow"
+msgstr "Slideshow"
+
+msgid ""
+"If this is checked the products are displayed with a slideshow, i.e. a "
+"single product which is exchanged automatically). If this is unchecked "
+"all products are display at once."
+msgstr ""
+"Ist dies angehakt, werden die Produkte als Slideshow angezeigt, also "
+"jeweils ein einzelnes Produkt, das automatisch wechselt. Ist es nicht "
+"angehakt, werden alle Produkte auf einmal angezeigt."
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "This portlet displays a filter portlet for a category."
+msgstr "Dieses Portlet zeigt einen Filter für eine Kategorie an."
+
+msgid "Show Product Filters:"
+msgstr "Produktfilter anzeigen:"
+
+msgid ""
+"If this is checked product filters are displayed. To make this work "
+"properly the products assigned to the category must filterable properties"
+" and there must be values assigned to them."
+msgstr ""
+"Ist dies angehakt, werden Produktfilter angezeigt. Damit das richtig "
+"funktioniert, müssen die der Kategorie zugeordneten Produkte filterbare "
+"Eigenschaften haben, und diesen müssen Werte zugewiesen sein."
+
+msgid "Show price filters:"
+msgstr "Preisfilter anzeigen:"
+
+msgid ""
+"If this is checked price filters are displayed (which are automatically "
+"calculated)."
+msgstr ""
+"Ist dies angehakt, werden Preisfilter angezeigt (sie werden automatisch "
+"berechnet)."
+
+msgid "Show manufacturer filters:"
+msgstr "Herstellerfilter anzeigen:"
+
+msgid ""
+"If this is checked the manufacturers of the products are offered as a "
+"filter."
+msgstr ""
+"Ist dies angehakt, werden die Hersteller der Produkte als Filter "
+"angeboten."
+
+msgid "For Sale"
+msgstr "Im Angebot"
+
+msgid "This portlet displays products which are for sale."
+msgstr "Dieses Portlet zeigt Produkte an, die im Angebot sind."
+
+msgid ""
+"If this is checked the products are displayed via a slideshow, i.e. only "
+"one product at once which is exchanged automatically. If this is "
+"unchecked all products are display as a list."
+msgstr ""
+"Ist dies angehakt, werden die Produkte als Slideshow angezeigt, also "
+"jeweils nur ein Produkt, das automatisch wechselt. Ist es nicht angehakt,"
+" werden alle Produkte als Liste angezeigt."
+
+msgid "Latest Products"
+msgstr "Neueste Produkte"
+
+msgid "Display the products that were recently added to the shop"
+msgstr "Zeigt die Produkte an, die zuletzt in den Shop aufgenommen wurden."
+
+msgid ""
+"If this is checked only the latest products of the current category are "
+"displayed."
+msgstr ""
+"Ist dies angehakt, werden nur die neuesten Produkte der aktuellen "
+"Kategorie angezeigt."
+
+msgid "Pages"
+msgstr "Seiten"
+
+msgid "This portlet displays information pages."
+msgstr "Dieses Portlet zeigt Informationsseiten an."
+
+msgid "Recent Products"
+msgstr "Kürzlich angesehene Produkte"
+
+msgid "Display the recent visited products."
+msgstr "Zeigt die Produkte an, die der Besucher zuletzt angesehen hat."
+
+msgid "Related Products"
+msgstr "Zugehörige Produkte"
+
+msgid "This portlet displays related products of a product."
+msgstr "Dieses Portlet zeigt die zugehörigen Produkte eines Produkts an."
+
+msgid "Text"
+msgstr "Text"
+
+msgid "This portlet displays arbitrary HTML."
+msgstr "Dieses Portlet zeigt beliebiges HTML an."
+
+msgid "The HTML code which is supposed to be displayed."
+msgstr "Der HTML-Code, der angezeigt werden soll."
+
+msgid "Top Seller"
+msgstr "Topseller"
+
+msgid "This portlet displays the top seller of the shop."
+msgstr "Dieses Portlet zeigt die Topseller des Shops an."
+
+msgid "See Also"
+msgstr "Siehe auch"
+
+msgid ":ref:`Shop Preferences <preferences_portlets>`"
+msgstr ":ref:`Shop-Einstellungen <preferences_portlets>`"
+
+msgid ":ref:`Categories Management Interface <categories_management_portlets>`"
+msgstr ":ref:`Kategorien in der Verwaltung <categories_management_portlets>`"
+
+msgid ":ref:`Products Management Interface <products_management_portlets>`"
+msgstr ":ref:`Produkte in der Verwaltung <products_management_portlets>`"
+

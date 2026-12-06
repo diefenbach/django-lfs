@@ -1,0 +1,196 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2009-2026, Kai Diefenbach, et al.
+# This file is distributed under the same license as the django-lfs package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-lfs 1.8\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 12:20+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: django-lfs\n"
+"Language: de\n"
+"Language-Team: German\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Payment methods"
+msgstr "Zahlungsweisen"
+
+msgid ""
+"This section describes the management interface of payment methods "
+"(``Shop / Payment Methods``)."
+msgstr ""
+"Dieser Abschnitt beschreibt die Verwaltung der Zahlungsweisen (``Shop / "
+"Zahlungsweisen``)."
+
+msgid "The Data tab of a payment method"
+msgstr "Der Tab Daten einer Zahlungsweise"
+
+msgid "Site Actions"
+msgstr "Schaltflächen der Seite"
+
+msgid "Add Payment Method"
+msgstr "Bezahlmethode hinzufügen"
+
+msgid "Opens a dialog to add a payment method with its name."
+msgstr "Öffnet einen Dialog, um eine Zahlungsweise mit ihrem Namen hinzuzufügen."
+
+msgid "Delete Payment Method"
+msgstr "Bezahlmethode löschen"
+
+msgid "Deletes the selected payment method, after a confirmation."
+msgstr "Löscht die ausgewählte Zahlungsweise nach einer Rückfrage."
+
+msgid "Tabs"
+msgstr "Tabs"
+
+msgid "Data"
+msgstr "Daten"
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Only active payment methods are offered to customers."
+msgstr "Nur aktive Zahlungsweisen werden den Kunden angeboten."
+
+msgid "Name"
+msgstr "Name"
+
+msgid ""
+"The name of the payment method, displayed to customers, e.g. in the cart "
+"and in the checkout."
+msgstr ""
+"Der Name der Zahlungsweise, wie er den Kunden angezeigt wird, zum "
+"Beispiel im Warenkorb und an der Kasse."
+
+msgid "Description"
+msgstr "Beschreibung"
+
+msgid "A short description, displayed to customers in the checkout."
+msgstr "Eine kurze Beschreibung, die den Kunden an der Kasse angezeigt wird."
+
+msgid "Note / Image"
+msgstr "Notiz / Bild"
+
+msgid ""
+"A note and an image of the payment method, for themes that display them; "
+"the default theme displays neither."
+msgstr ""
+"Eine Notiz und ein Bild der Zahlungsweise, für Themes, die sie anzeigen; "
+"das Standard-Theme zeigt keines von beiden an."
+
+msgid "Tax"
+msgstr "Mehrwertsteuer"
+
+msgid "The tax included in the price."
+msgstr "Die im Preis enthaltene Mehrwertsteuer."
+
+msgid "Price"
+msgstr "Preis"
+
+msgid ""
+"The default price of the payment method. The ``Prices`` tab can replace "
+"it (see below)."
+msgstr ""
+"Der Standardpreis der Zahlungsweise. Der Tab ``Preise`` kann ihn ersetzen"
+" (siehe unten)."
+
+msgid "Module"
+msgstr "Modul"
+
+msgid ""
+"The payment processor of an add-on, e.g. ``PayPal`` from lfs-paypal; the "
+"list comes from the setting ``LFS_PAYMENT_METHOD_PROCESSORS``. Leave it "
+"empty for payments without an online provider, like prepayment or cash on"
+" delivery."
+msgstr ""
+"Der Zahlungsprozessor eines Add-ons, zum Beispiel ``PayPal`` aus lfs-"
+"paypal; die Liste stammt aus der Einstellung "
+"``LFS_PAYMENT_METHOD_PROCESSORS``. Lassen Sie das Feld leer für Zahlungen"
+" ohne Online-Anbieter, etwa Vorkasse oder Nachnahme."
+
+msgid "Type"
+msgstr "Typ"
+
+msgid ""
+"Which fields the customer fills in in the checkout: ``Plain`` (none), "
+"``Bank`` (bank account) or ``Credit Card``."
+msgstr ""
+"Welche Felder der Kunde an der Kasse ausfüllt: ``Einfach`` (keine), "
+"``Bank`` (Bankkonto) oder ``Kreditkarte``."
+
+msgid "Click ``Save payment method`` to save the changes."
+msgstr "Klicken Sie auf ``Save payment method``, um die Änderungen zu speichern."
+
+msgid "Criteria"
+msgstr "Kriterien"
+
+msgid ""
+"The payment method is offered to customers only if all its criteria are "
+"met, e.g. a country, a cart price, or a weight. Click ``Add criterion``, "
+"select the type, operator and value of each criterion, and click ``Save "
+"criteria``."
+msgstr ""
+"Die Zahlungsweise wird den Kunden nur angeboten, wenn alle ihre Kriterien"
+" erfüllt sind, zum Beispiel ein Land, ein Warenkorbwert oder ein Gewicht."
+" Klicken Sie auf ``Kriterium hinzufügen``, wählen Sie Typ, Operator und "
+"Wert jedes Kriteriums und klicken Sie auf ``Save criteria``."
+
+msgid ""
+"Please see :ref:`How to manage payment methods "
+"<how_to_payment_method_criteria>` for examples."
+msgstr ""
+"Beispiele finden Sie unter :ref:`Zahlungsweisen verwalten "
+"<how_to_payment_method_criteria>`."
+
+msgid "Prices"
+msgstr "Preise"
+
+msgid ""
+"Prices that replace the default price when their criteria are met. The "
+"first price (lowest ``Priority``) whose criteria are all met applies; if "
+"none applies, the default price of the ``Data`` tab is taken."
+msgstr ""
+"Preise, die den Standardpreis ersetzen, wenn ihre Kriterien erfüllt sind."
+" Es gilt der erste Preis (niedrigste ``Priorität``), dessen Kriterien "
+"alle erfüllt sind; gilt keiner, wird der Standardpreis aus dem Tab "
+"``Daten`` genommen."
+
+msgid "``Add Price`` adds a price."
+msgstr "``Preis hinzufügen`` fügt einen Preis hinzu."
+
+msgid ""
+"Change ``Priority`` and ``Price`` in the list and click ``Update "
+"Prices``; select prices and click ``Delete Selected`` to delete them."
+msgstr ""
+"Ändern Sie ``Priorität`` und ``Preis`` in der Liste und klicken Sie auf "
+"``Preise aktualisieren``; um Preise zu löschen, wählen Sie sie aus und "
+"klicken Sie auf ``Ausgewählte löschen``."
+
+msgid "``Edit Criteria`` opens the criteria of a price."
+msgstr "``Kriterien bearbeiten`` öffnet die Kriterien eines Preises."
+
+msgid ""
+"Please see :ref:`How to manage payment methods "
+"<how_to_payment_method_prices>` for examples."
+msgstr ""
+"Beispiele finden Sie unter :ref:`Zahlungsweisen verwalten "
+"<how_to_payment_method_prices>`."
+
+msgid "See also"
+msgstr "Siehe auch"
+
+msgid ":ref:`General about payment methods <payment_methods_concepts>`"
+msgstr ":ref:`Allgemeines zu Zahlungsweisen <payment_methods_concepts>`"
+
+msgid ":ref:`How to manage payment methods <payment_methods_howto>`"
+msgstr ":ref:`Zahlungsweisen verwalten <payment_methods_howto>`"
+
+msgid ":ref:`General about criteria <criteria_concepts>`"
+msgstr ":ref:`Allgemeines zu Kriterien <criteria_concepts>`"
+

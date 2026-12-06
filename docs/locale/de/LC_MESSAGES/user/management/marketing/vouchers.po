@@ -1,0 +1,198 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2009-2026, Kai Diefenbach, et al.
+# This file is distributed under the same license as the django-lfs package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-lfs 1.8\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 12:20+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: django-lfs\n"
+"Language: de\n"
+"Language-Team: German\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Vouchers"
+msgstr "Gutscheine"
+
+msgid ""
+"This section describes the management interface for vouchers (``Marketing"
+" / Vouchers``). Vouchers are created in voucher groups, e.g. one group "
+"per campaign."
+msgstr ""
+"Dieser Abschnitt beschreibt die Verwaltung der Gutscheine (``Marketing / "
+"Gutscheine``). Gutscheine werden in Gutscheingruppen angelegt, zum "
+"Beispiel einer Gruppe pro Kampagne."
+
+msgid "Site actions"
+msgstr "Schaltflächen der Seite"
+
+msgid "Add Voucher Group"
+msgstr "Gutscheingruppe hinzufügen"
+
+msgid "Adds a voucher group."
+msgstr "Fügt eine Gutscheingruppe hinzu."
+
+msgid "Delete Voucher Group"
+msgstr "Gutscheingruppe löschen"
+
+msgid ""
+"Deletes the selected voucher group with its vouchers, after a "
+"confirmation."
+msgstr ""
+"Löscht die ausgewählte Gutscheingruppe mit ihren Gutscheinen nach einer "
+"Rückfrage."
+
+msgid "Tabs"
+msgstr "Tabs"
+
+msgid "Data"
+msgstr "Daten"
+
+msgid "Name"
+msgstr "Name"
+
+msgid ""
+"The name of the voucher group, for internal use only. Click ``Save "
+"voucher group`` to save it."
+msgstr ""
+"Der Name der Gutscheingruppe, nur für den internen Gebrauch. Klicken Sie "
+"auf ``Save voucher group``, um ihn zu speichern."
+
+msgid "Add New Vouchers"
+msgstr "Neue Gutscheine anlegen"
+
+msgid "Fill in the form and click ``Add vouchers``:"
+msgstr "Füllen Sie das Formular aus und klicken Sie auf ``Gutscheine hinzufügen``:"
+
+msgid "Amount"
+msgstr "Anzahl"
+
+msgid "How many vouchers to create."
+msgstr "Wie viele Gutscheine angelegt werden."
+
+msgid "Value"
+msgstr "Wert"
+
+msgid ""
+"The value of each voucher, an amount or a percentage depending on ``Kind "
+"of``."
+msgstr ""
+"Der Wert jedes Gutscheins, je nach ``Art`` ein Betrag oder ein "
+"Prozentsatz."
+
+msgid "Start date / End date"
+msgstr "Startdatum / Enddatum"
+
+msgid "The period in which the vouchers can be redeemed."
+msgstr "Der Zeitraum, in dem die Gutscheine eingelöst werden können."
+
+msgid "Kind of"
+msgstr "Art"
+
+msgid "``Absolute`` or ``Percentage``."
+msgstr "``Absolut`` oder ``Prozentual``."
+
+msgid "Effective from"
+msgstr "Effektiv ab"
+
+msgid ""
+"The minimum price of the products in the cart (without shipping and "
+"payment) from which the vouchers can be redeemed."
+msgstr ""
+"Der Mindestpreis der Produkte im Warenkorb (ohne Lieferung und "
+"Bezahlung), ab dem die Gutscheine eingelöst werden können."
+
+msgid "Tax"
+msgstr "Mehrwertsteuer"
+
+msgid "The tax of the vouchers; leave it empty if you do not know it."
+msgstr ""
+"Die Mehrwertsteuer der Gutscheine; lassen Sie das Feld leer, wenn Sie sie"
+" nicht kennen."
+
+msgid "Limit"
+msgstr "Limit"
+
+msgid "How often each voucher can be redeemed."
+msgstr "Wie oft jeder Gutschein eingelöst werden kann."
+
+msgid "Sums up"
+msgstr "Summierbar"
+
+msgid ""
+"Whether the vouchers can be combined with discounts. LFS adds up all "
+"discounts and vouchers that sum up, takes the highest one that does not, "
+"and gives the higher of the two."
+msgstr ""
+"Ob die Gutscheine mit Rabatten kombiniert werden können. LFS addiert alle"
+" summierbaren Rabatte und Gutscheine, nimmt von den nicht summierbaren "
+"den höchsten und gewährt den höheren der beiden Werte."
+
+msgid "Existing Vouchers"
+msgstr "Vorhandene Gutscheine"
+
+msgid ""
+"Lists the vouchers of the group with their numbers. Search them by number"
+" and filter them by usage (``All vouchers``, ``Used vouchers``, ``Unused "
+"vouchers``); select vouchers and click ``Delete selected vouchers`` to "
+"delete them."
+msgstr ""
+"Listet die Gutscheine der Gruppe mit ihren Nummern auf. Sie können sie "
+"nach Nummer durchsuchen und nach Nutzung filtern (``Alle Gutscheine``, "
+"``Benutzte Gutscheine``, ``Unbenutzte Gutscheine``); um Gutscheine zu "
+"löschen, wählen Sie sie aus und klicken Sie auf ``Ausgewählte Gutscheine "
+"löschen``."
+
+msgid "Options"
+msgstr "Optionen"
+
+msgid ""
+"The format of the voucher numbers. It applies to all voucher groups, and "
+"only to vouchers created afterwards. Click ``Save voucher options`` to "
+"save it."
+msgstr ""
+"Das Format der Gutscheinnummern. Es gilt für alle Gutscheingruppen und "
+"nur für Gutscheine, die danach angelegt werden. Klicken Sie auf ``Save "
+"voucher options``, um es zu speichern."
+
+msgid "Number prefix"
+msgstr "Präfix der Nummer"
+
+msgid "The prefix of the voucher number: PREFIX-xxxxx."
+msgstr "Das Präfix der Gutscheinnummer: PREFIX-xxxxx."
+
+msgid "Number suffix"
+msgstr "Suffix der Nummer"
+
+msgid "The suffix of the voucher number: xxxxx-SUFFIX."
+msgstr "Das Suffix der Gutscheinnummer: xxxxx-SUFFIX."
+
+msgid "Number length"
+msgstr "Länge der Nummer"
+
+msgid ""
+"The length of the random part of the voucher number, 10 by default. "
+"Shorter numbers are easier to guess."
+msgstr ""
+"Die Länge des zufälligen Teils der Gutscheinnummer, standardmäßig 10. "
+"Kürzere Nummern sind leichter zu erraten."
+
+msgid "Number letters"
+msgstr "Zeichen der Nummer"
+
+msgid "The characters the random part is made of."
+msgstr "Die Zeichen, aus denen der zufällige Teil besteht."
+
+msgid "See Also"
+msgstr "Siehe auch"
+
+msgid ":ref:`Vouchers in General <marketing_concepts_vouchers>`"
+msgstr ":ref:`Gutscheine allgemein <marketing_concepts_vouchers>`"
+

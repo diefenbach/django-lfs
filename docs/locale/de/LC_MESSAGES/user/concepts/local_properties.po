@@ -1,0 +1,57 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2009-2026, Kai Diefenbach, et al.
+# This file is distributed under the same license as the django-lfs package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-lfs 1.8\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 12:20+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: django-lfs\n"
+"Language: de\n"
+"Language-Team: German\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Local Properties"
+msgstr "Lokale Eigenschaften"
+
+msgid "This section describes the concept of local properties."
+msgstr "Dieser Abschnitt beschreibt das Konzept der lokalen Eigenschaften."
+
+msgid "Overview"
+msgstr "Überblick"
+
+msgid ""
+"Local properties are added to single products. They are a convenient way "
+"to create single variants for a :ref:`product with variants "
+"<products_concepts_product_with_variants>`. In contrary to :doc:`global "
+"properties </user/concepts/properties>` they can not be used to create "
+":ref:`configurable products <products_concepts_configurable_product>`, "
+"create filters or to display several informations on a product."
+msgstr ""
+"Lokale Eigenschaften werden einzelnen Produkten hinzugefügt. Mit ihnen "
+"lassen sich bequem einzelne Varianten für ein :ref:`Produkt mit Varianten"
+" <products_concepts_product_with_variants>` anlegen. Anders als "
+":doc:`globale Eigenschaften </user/concepts/properties>` können sie nicht"
+" verwendet werden, um :ref:`konfigurierbare Produkte "
+"<products_concepts_configurable_product>` oder Filter anzulegen oder um "
+"verschiedene Informationen an einem Produkt anzuzeigen."
+
+msgid "See Also"
+msgstr "Siehe auch"
+
+msgid ":doc:`Global Properties </user/concepts/properties>`"
+msgstr ":doc:`Globale Eigenschaften </user/concepts/properties>`"
+
+msgid ":ref:`Product with Variants <products_concepts_product_with_variants>`"
+msgstr ":ref:`Produkt mit Varianten <products_concepts_product_with_variants>`"
+
+msgid ":ref:`Configurable Products <products_concepts_configurable_product>`"
+msgstr ":ref:`Konfigurierbare Produkte <products_concepts_configurable_product>`"
+

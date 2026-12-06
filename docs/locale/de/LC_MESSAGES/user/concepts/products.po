@@ -1,0 +1,180 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2009-2026, Kai Diefenbach, et al.
+# This file is distributed under the same license as the django-lfs package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-lfs 1.8\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 12:20+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: django-lfs\n"
+"Language: de\n"
+"Language-Team: German\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Products"
+msgstr "Produkte"
+
+msgid "This section describes the different product types of LFS."
+msgstr "Dieser Abschnitt beschreibt die verschiedenen Produktarten von LFS."
+
+msgid "Overview"
+msgstr "Überblick"
+
+msgid ""
+"Products are the most essential content object of LFS. They are goods "
+"which are sold to customers. LFS' products manage a lot of data which are"
+" relevant for an online shop. Please see the :doc:`product management "
+"interface reference </user/management/catalog/products>` to see all "
+"available data fields in detail."
+msgstr ""
+"Produkte sind das wichtigste Inhaltsobjekt von LFS. Sie sind die Waren, "
+"die an Kunden verkauft werden. Produkte in LFS verwalten viele Daten, die"
+" für einen Onlineshop wichtig sind. Alle verfügbaren Datenfelder "
+"beschreibt die :doc:`Referenz der Produktverwaltung "
+"</user/management/catalog/products>` im Detail."
+
+msgid ""
+"LFS provides three types of products: default products, configurable "
+"products and products with variants. The type is chosen when the product "
+"is added (``Subtype``) and cannot be changed later. They are described in"
+" more detail in the following sections."
+msgstr ""
+"LFS kennt drei Produktarten: Standardprodukte, konfigurierbare Produkte "
+"und Produkte mit Varianten. Die Produktart wird beim Hinzufügen des "
+"Produkts gewählt (``Produktart``) und lässt sich später nicht mehr "
+"ändern. Die folgenden Abschnitte beschreiben sie genauer."
+
+msgid "Default Product"
+msgstr "Standardprodukt"
+
+msgid ""
+"This is the simple and straightforward product of LFS. All other product "
+"types are based on the default product. It handles a lot of information "
+"like:"
+msgstr ""
+"Das ist das einfache, geradlinige Produkt von LFS. Alle anderen "
+"Produktarten bauen auf dem Standardprodukt auf. Es verwaltet viele "
+"Informationen, zum Beispiel:"
+
+msgid "General descriptions"
+msgstr "Allgemeine Beschreibungen"
+
+msgid "Prices, base prices and units"
+msgstr "Preise, Grundpreise und Einheiten"
+
+msgid "Images"
+msgstr "Bilder"
+
+msgid "Attachments"
+msgstr "Anhänge"
+
+msgid ":ref:`Accessories <marketing_concepts_accessories>`"
+msgstr ":ref:`Zubehör <marketing_concepts_accessories>`"
+
+msgid ":ref:`Related products <marketing_concepts_related_products>`"
+msgstr ":ref:`Zugehörige Produkte <marketing_concepts_related_products>`"
+
+msgid "Stock data"
+msgstr "Lagerdaten"
+
+msgid "SEO Data"
+msgstr "SEO-Daten"
+
+msgid ":ref:`Portlets <portlets_concepts>`"
+msgstr ":ref:`Portlets <portlets_concepts>`"
+
+msgid ":ref:`Properties <properties_concepts>`"
+msgstr ":ref:`Eigenschaften <properties_concepts>`"
+
+msgid "Each of this is described in more detail throughout this documentation."
+msgstr "All das wird an anderen Stellen dieser Dokumentation genauer beschrieben."
+
+msgid "Configurable Product"
+msgstr "Konfigurierbares Produkt"
+
+msgid ""
+"A configurable product is a product with several properties and options "
+"from which a customer can or needs to choose. For instance a property "
+"``Color`` and its options ``red``, ``yellow`` and ``green``. The selected"
+" options of the properties can change the total price of the product, "
+"which is calculated by the base price plus the prices of the selected "
+"options."
+msgstr ""
+"Ein konfigurierbares Produkt ist ein Produkt mit mehreren Eigenschaften "
+"und Optionen, aus denen der Kunde wählen kann oder muss. Zum Beispiel die"
+" Eigenschaft ``Color`` mit den Optionen ``red``, ``yellow`` und "
+"``green``. Die gewählten Optionen können den Gesamtpreis des Produkts "
+"ändern; er ergibt sich aus dem Grundpreis plus den Preisen der gewählten "
+"Optionen."
+
+msgid ":doc:`/user/howtos/how_to_configurable_product`"
+msgstr ":doc:`/user/howtos/how_to_configurable_product`"
+
+msgid "Product with Variants"
+msgstr "Produkt mit Varianten"
+
+msgid ""
+"A ``product with variants`` is a product from which the customer can "
+"choose out of an arbitrary amount of similar variants. It consists out of"
+" two parts: the base and the variants."
+msgstr ""
+"Ein ``Produkt mit Varianten`` ist ein Produkt, bei dem der Kunde aus "
+"beliebig vielen ähnlichen Varianten wählen kann. Es besteht aus zwei "
+"Teilen: dem Basisprodukt und den Varianten."
+
+msgid "Base"
+msgstr "Basisprodukt"
+
+msgid ""
+"The base can't be sold to customers, but it serves as a container for the"
+" variants and provides default data, which can be inherited from the "
+"variants."
+msgstr ""
+"Das Basisprodukt kann nicht an Kunden verkauft werden. Es dient als "
+"Container für die Varianten und stellt Standarddaten bereit, die die "
+"Varianten erben können."
+
+msgid ""
+"To create variants for a base :doc:`global <properties>` and :doc:`local "
+"properties <local_properties>` are used, e.g. the property ``Color`` and "
+"its options ``red``, ``yellow`` and ``green``. Each variant of a base "
+"belongs to a unique combination of options of all properties of a base."
+msgstr ""
+"Um Varianten für ein Basisprodukt anzulegen, werden :doc:`globale "
+"<properties>` und :doc:`lokale Eigenschaften <local_properties>` "
+"verwendet, zum Beispiel die Eigenschaft ``Color`` mit den Optionen "
+"``red``, ``yellow`` und ``green``. Jede Variante eines Basisprodukts "
+"steht für eine eindeutige Kombination von Optionen aller seiner "
+"Eigenschaften."
+
+msgid "Variant"
+msgstr "Variante"
+
+msgid ""
+"The variants can be sold to a customer. Each variant is a discrete "
+"product with its own data, e.g. own price, name and SKU. By default the "
+"variants inherit all data from the base. This data can be overwritten per"
+" variant and field."
+msgstr ""
+"Varianten können an Kunden verkauft werden. Jede Variante ist ein "
+"eigenständiges Produkt mit eigenen Daten, zum Beispiel eigenem Preis, "
+"Namen und eigener Artikelnummer. Standardmäßig erben die Varianten alle "
+"Daten vom Basisprodukt. Diese Daten lassen sich pro Variante und Feld "
+"überschreiben."
+
+msgid ":doc:`/user/howtos/how_to_variants`"
+msgstr ":doc:`/user/howtos/how_to_variants`"
+
+msgid "See Also"
+msgstr "Siehe auch"
+
+msgid ":doc:`Product Management Interface </user/management/catalog/products>`"
+msgstr ":doc:`Produkte in der Verwaltung </user/management/catalog/products>`"
+

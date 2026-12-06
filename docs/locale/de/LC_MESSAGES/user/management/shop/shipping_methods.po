@@ -1,0 +1,188 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2009-2026, Kai Diefenbach, et al.
+# This file is distributed under the same license as the django-lfs package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-lfs 1.8\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 12:20+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: django-lfs\n"
+"Language: de\n"
+"Language-Team: German\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Shipping methods"
+msgstr "Lieferarten"
+
+msgid ""
+"This section describes the management interface of shipping methods "
+"(``Shop / Shipping Methods``)."
+msgstr ""
+"Dieser Abschnitt beschreibt die Verwaltung der Lieferarten (``Shop / "
+"Lieferarten``)."
+
+msgid "The Data tab of a shipping method"
+msgstr "Der Tab Daten einer Lieferart"
+
+msgid "Site Actions"
+msgstr "Schaltflächen der Seite"
+
+msgid "Add Shipping Method"
+msgstr "Lieferart hinzufügen"
+
+msgid "Opens a dialog to add a shipping method with its name."
+msgstr "Öffnet einen Dialog, um eine Lieferart mit ihrem Namen hinzuzufügen."
+
+msgid "Delete Shipping Method"
+msgstr "Lieferart löschen"
+
+msgid "Deletes the selected shipping method, after a confirmation."
+msgstr "Löscht die ausgewählte Lieferart nach einer Rückfrage."
+
+msgid "Tabs"
+msgstr "Tabs"
+
+msgid "Data"
+msgstr "Daten"
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Only active shipping methods are offered to customers."
+msgstr "Nur aktive Lieferarten werden den Kunden angeboten."
+
+msgid "Name"
+msgstr "Name"
+
+msgid ""
+"The name of the shipping method, displayed to customers, e.g. in the cart"
+" and in the checkout."
+msgstr ""
+"Der Name der Lieferart, wie er den Kunden angezeigt wird, zum Beispiel im"
+" Warenkorb und an der Kasse."
+
+msgid "Description"
+msgstr "Beschreibung"
+
+msgid "A short description, displayed to customers in the checkout."
+msgstr "Eine kurze Beschreibung, die den Kunden an der Kasse angezeigt wird."
+
+msgid "Note / Image"
+msgstr "Notiz / Bild"
+
+msgid ""
+"A note and an image of the shipping method, for themes that display them;"
+" the default theme displays neither."
+msgstr ""
+"Eine Notiz und ein Bild der Lieferart, für Themes, die sie anzeigen; das "
+"Standard-Theme zeigt keines von beiden an."
+
+msgid "Tax"
+msgstr "Mehrwertsteuer"
+
+msgid "The tax included in resp. added to the price."
+msgstr "Die im Preis enthaltene bzw. auf den Preis aufgeschlagene Mehrwertsteuer."
+
+msgid "Price"
+msgstr "Preis"
+
+msgid ""
+"The default price of the shipping method. The ``Prices`` tab can replace "
+"it (see below)."
+msgstr ""
+"Der Standardpreis der Lieferart. Der Tab ``Preise`` kann ihn ersetzen "
+"(siehe unten)."
+
+msgid "Delivery time"
+msgstr "Lieferzeit"
+
+msgid "The delivery time of the shipping method, see :doc:`delivery_times`."
+msgstr "Die Lieferzeit der Lieferart, siehe :doc:`delivery_times`."
+
+msgid "Price Calculator"
+msgstr "Preiskalkulator"
+
+msgid ""
+"Whether the price includes the tax (``Price includes tax``) or excludes "
+"it (``Price excludes tax``)."
+msgstr ""
+"Ob der Preis die Mehrwertsteuer enthält (``Preis brutto``) oder nicht "
+"(``Preis netto``)."
+
+msgid "Click ``Save shipping method`` to save the changes."
+msgstr "Klicken Sie auf ``Save shipping method``, um die Änderungen zu speichern."
+
+msgid "Criteria"
+msgstr "Kriterien"
+
+msgid ""
+"The shipping method is offered to customers only if all its criteria are "
+"met, e.g. a country, a cart price, or a weight. Click ``Add criterion``, "
+"select the type, operator and value of each criterion, and click ``Save "
+"criteria``."
+msgstr ""
+"Die Lieferart wird den Kunden nur angeboten, wenn alle ihre Kriterien "
+"erfüllt sind, zum Beispiel ein Land, ein Warenkorbwert oder ein Gewicht. "
+"Klicken Sie auf ``Kriterium hinzufügen``, wählen Sie Typ, Operator und "
+"Wert jedes Kriteriums und klicken Sie auf ``Save criteria``."
+
+msgid ""
+"Please see :ref:`How to manage shipping methods "
+"<how_to_shipping_method_criteria>` for examples."
+msgstr ""
+"Beispiele finden Sie unter :ref:`Lieferarten verwalten "
+"<how_to_shipping_method_criteria>`."
+
+msgid "Prices"
+msgstr "Preise"
+
+msgid ""
+"Prices that replace the default price when their criteria are met. The "
+"first price (lowest ``Priority``) whose criteria are all met applies; if "
+"none applies, the default price of the ``Data`` tab is taken."
+msgstr ""
+"Preise, die den Standardpreis ersetzen, wenn ihre Kriterien erfüllt sind."
+" Es gilt der erste Preis (niedrigste ``Priorität``), dessen Kriterien "
+"alle erfüllt sind; gilt keiner, wird der Standardpreis aus dem Tab "
+"``Daten`` genommen."
+
+msgid "``Add Price`` adds a price."
+msgstr "``Preis hinzufügen`` fügt einen Preis hinzu."
+
+msgid ""
+"Change ``Priority`` and ``Price`` in the list and click ``Update "
+"Prices``; select prices and click ``Delete Selected`` to delete them."
+msgstr ""
+"Ändern Sie ``Priorität`` und ``Preis`` in der Liste und klicken Sie auf "
+"``Preise aktualisieren``; um Preise zu löschen, wählen Sie sie aus und "
+"klicken Sie auf ``Ausgewählte löschen``."
+
+msgid "``Edit Criteria`` opens the criteria of a price."
+msgstr "``Kriterien bearbeiten`` öffnet die Kriterien eines Preises."
+
+msgid ""
+"Please see :ref:`How to manage shipping methods "
+"<how_to_shipping_method_prices>` for examples."
+msgstr ""
+"Beispiele finden Sie unter :ref:`Lieferarten verwalten "
+"<how_to_shipping_method_prices>`."
+
+msgid "See also"
+msgstr "Siehe auch"
+
+msgid ":ref:`General about shipping methods <shipping_methods_concepts>`"
+msgstr ":ref:`Allgemeines zu Lieferarten <shipping_methods_concepts>`"
+
+msgid ":ref:`How to manage shipping methods <shipping_methods_howto>`"
+msgstr ":ref:`Lieferarten verwalten <shipping_methods_howto>`"
+
+msgid ":ref:`General about criteria <criteria_concepts>`"
+msgstr ":ref:`Allgemeines zu Kriterien <criteria_concepts>`"
+
