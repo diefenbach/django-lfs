@@ -3,14 +3,15 @@ import json
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.core.paginator import EmptyPage, Paginator
 from django.db.models import Q
-from django.http import HttpResponse
-from django.shortcuts import redirect
-from django.views.generic.base import RedirectView, TemplateView, View
+from django.http import HttpRequest, HttpResponse, HttpResponseBadRequest, HttpResponseRedirect
+from django.urls import reverse
+from django.views.generic.base import TemplateView, View
 
 from lfs.caching.utils import lfs_get_object_or_404
 from lfs.catalog.models import Category, Product
 from lfs.catalog.settings import VARIANT
 from lfs.core.signals import topseller_changed
+from lfs.marketing import product_lists
 from lfs.marketing.models import Topseller
 
 
@@ -121,73 +122,63 @@ class ManageTopsellerView(PermissionRequiredMixin, TemplateView):
         return categories
 
 
-class AddTopsellerView(PermissionRequiredMixin, RedirectView):
-    """Adds topseller products by given ids (within request body)."""
+class AddTopsellerView(PermissionRequiredMixin, View):
+    """Adds the products checked (form fields ``product-<id>``) or dropped into the topseller list.
+
+    The optional field ``position`` is the index in the list at which the products are inserted; without it they
+    are added at the end. Unknown products, products that are already topsellers and an invalid position are
+    refused with 400 and nothing is stored.
+    """
 
     permission_required = "core.manage_shop"
 
-    def post(self, request, *args, **kwargs):
-        """Handle POST request to add topseller products."""
-        for temp_id in request.POST.keys():
-            if temp_id.startswith("product") is False:
-                continue
-
-            temp_id = temp_id.split("-")[1]
-            Topseller.objects.create(product_id=temp_id)
-
-        _update_positions()
-
-        return redirect("lfs_manage_topseller")
+    def post(self, request: HttpRequest, *args: object, **kwargs: object) -> HttpResponse:
+        """Add the products and redirect to the topseller page, keeping the products filter."""
+        try:
+            product_ids = product_lists.parse_form_ids(request.POST.keys())
+            position = product_lists.parse_position(request.POST.get("position"))
+            product_lists.add_products(Topseller, product_ids, position)
+        except product_lists.InvalidIds as error:
+            return HttpResponseBadRequest(str(error))
+        return _redirect_to_page()
 
 
-class RemoveTopsellerView(PermissionRequiredMixin, RedirectView):
-    """Removes passed topseller product passed id (within request body)."""
+class RemoveTopsellerView(PermissionRequiredMixin, View):
+    """Removes the topsellers checked (form fields ``product-<id>`` with the topseller's id) or dragged out of the
+    list, when the form field ``action`` is ``remove``. Unknown ids are refused with 400 and nothing is removed."""
 
     permission_required = "core.manage_shop"
 
-    def post(self, request, *args, **kwargs):
-        """Handle POST request to remove topseller products."""
+    def post(self, request: HttpRequest, *args: object, **kwargs: object) -> HttpResponse:
+        """Remove the topsellers and redirect to the topseller page, keeping the products filter."""
         if request.POST.get("action") == "remove":
-            for temp_id in request.POST.keys():
-                if not temp_id.startswith("product"):
-                    continue
-
-                temp_id = temp_id.split("-")[1]
-                try:
-                    topseller = Topseller.objects.get(pk=temp_id)
-                    topseller_changed.send(topseller)
-                    topseller.delete()
-                except (Topseller.DoesNotExist, ValueError):
-                    pass
-
-            _update_positions()
-
-        return redirect("lfs_manage_topseller")
+            try:
+                ids = product_lists.parse_form_ids(request.POST.keys())
+                product_lists.remove_entries(Topseller, ids, before_delete=topseller_changed.send)
+            except product_lists.InvalidIds as error:
+                return HttpResponseBadRequest(str(error))
+        return _redirect_to_page()
 
 
 class SortTopsellerView(PermissionRequiredMixin, View):
-    """Handle drag and drop sorting of topseller products."""
+    """Stores the order of the topsellers after they were dragged within the list.
+
+    Expects JSON ``{"topseller_ids": [...]}`` in the new order; unknown ids are refused with 400.
+    """
 
     permission_required = "core.manage_shop"
 
-    def post(self, request, *args, **kwargs):
-        """Handle POST request for drag and drop sorting."""
-        data = json.loads(request.body)
-        topseller_ids = data.get("topseller_ids", [])
-
-        for index, topseller_id in enumerate(topseller_ids):
-            try:
-                topseller = Topseller.objects.get(pk=topseller_id)
-                topseller.position = (index + 1) * 10
-                topseller.save()
-            except Topseller.DoesNotExist:
-                continue
-
+    def post(self, request: HttpRequest, *args: object, **kwargs: object) -> HttpResponse:
+        """Store the new order."""
+        try:
+            ids = json.loads(request.body).get("topseller_ids", [])
+            product_lists.sort_entries(Topseller, product_lists.parse_ids(ids))
+        except (ValueError, AttributeError, TypeError) as error:
+            return HttpResponseBadRequest(str(error))
         return HttpResponse()
 
 
-def _update_positions():
-    """Update positions of topseller products."""
-    for i, topseller in enumerate(Topseller.objects.all()):
-        topseller.position = (i + 1) * 10
-        topseller.save()
+def _redirect_to_page() -> HttpResponseRedirect:
+    """Redirect to the topseller page so that it shows the products with the filters and page stored in the
+    session."""
+    return HttpResponseRedirect(reverse("lfs_manage_topseller") + "?keep-filters=1")

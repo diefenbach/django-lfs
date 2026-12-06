@@ -3,13 +3,14 @@ import json
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.core.paginator import EmptyPage, Paginator
 from django.db.models import Q
-from django.http import HttpResponse
-from django.shortcuts import redirect
-from django.views.generic.base import TemplateView, RedirectView, View
+from django.http import HttpRequest, HttpResponse, HttpResponseBadRequest, HttpResponseRedirect
+from django.urls import reverse
+from django.views.generic.base import TemplateView, View
 
 from lfs.caching.utils import lfs_get_object_or_404
 from lfs.catalog.models import Category, Product
 from lfs.catalog.settings import VARIANT
+from lfs.marketing import product_lists
 from lfs.marketing.models import FeaturedProduct
 
 
@@ -120,72 +121,63 @@ class ManageFeaturedView(PermissionRequiredMixin, TemplateView):
         return categories
 
 
-class AddFeaturedView(PermissionRequiredMixin, RedirectView):
-    """Adds featured products by given ids (within request body)."""
+class AddFeaturedView(PermissionRequiredMixin, View):
+    """Adds the products checked (form fields ``product-<id>``) or dropped into the list of featured products.
+
+    The optional field ``position`` is the index in the list at which the products are inserted; without it they
+    are added at the end. Unknown products, products that are already featured and an invalid position are refused
+    with 400 and nothing is stored.
+    """
 
     permission_required = "core.manage_shop"
 
-    def post(self, request, *args, **kwargs):
-        """Handle POST request to add featured products."""
-        for temp_id in request.POST.keys():
-            if temp_id.startswith("product") is False:
-                continue
-
-            temp_id = temp_id.split("-")[1]
-            FeaturedProduct.objects.create(product_id=temp_id)
-
-        _update_positions()
-
-        return redirect("lfs_manage_featured")
+    def post(self, request: HttpRequest, *args: object, **kwargs: object) -> HttpResponse:
+        """Add the products and redirect to the featured page, keeping the products filter."""
+        try:
+            product_ids = product_lists.parse_form_ids(request.POST.keys())
+            position = product_lists.parse_position(request.POST.get("position"))
+            product_lists.add_products(FeaturedProduct, product_ids, position)
+        except product_lists.InvalidIds as error:
+            return HttpResponseBadRequest(str(error))
+        return _redirect_to_page()
 
 
-class RemoveFeaturedView(PermissionRequiredMixin, RedirectView):
-    """Removes passed featured product passed id (within request body)."""
+class RemoveFeaturedView(PermissionRequiredMixin, View):
+    """Removes the featured products checked (form fields ``product-<id>`` with the entry's id) or dragged out of the
+    list, when the form field ``action`` is ``remove``. Unknown ids are refused with 400 and nothing is removed."""
 
     permission_required = "core.manage_shop"
 
-    def post(self, request, *args, **kwargs):
-        """Handle POST request to remove featured products."""
+    def post(self, request: HttpRequest, *args: object, **kwargs: object) -> HttpResponse:
+        """Remove the featured products and redirect to the featured page, keeping the products filter."""
         if request.POST.get("action") == "remove":
-            for temp_id in request.POST.keys():
-                if not temp_id.startswith("product"):
-                    continue
-
-                temp_id = temp_id.split("-")[1]
-                try:
-                    featured = FeaturedProduct.objects.get(pk=temp_id)
-                    featured.delete()
-                except (FeaturedProduct.DoesNotExist, ValueError):
-                    pass
-
-            _update_positions()
-
-        return redirect("lfs_manage_featured")
+            try:
+                ids = product_lists.parse_form_ids(request.POST.keys())
+                product_lists.remove_entries(FeaturedProduct, ids)
+            except product_lists.InvalidIds as error:
+                return HttpResponseBadRequest(str(error))
+        return _redirect_to_page()
 
 
 class SortFeaturedView(PermissionRequiredMixin, View):
-    """Handle drag and drop sorting of featured products."""
+    """Stores the order of the featured products after they were dragged within the list.
+
+    Expects JSON ``{"featured_ids": [...]}`` in the new order; unknown ids are refused with 400.
+    """
 
     permission_required = "core.manage_shop"
 
-    def post(self, request, *args, **kwargs):
-        """Handle POST request for drag and drop sorting."""
-        data = json.loads(request.body)
-        featured_ids = data.get("featured_ids", [])
-
-        for index, featured_id in enumerate(featured_ids):
-            try:
-                featured = FeaturedProduct.objects.get(pk=featured_id)
-                featured.position = (index + 1) * 10
-                featured.save()
-            except FeaturedProduct.DoesNotExist:
-                continue
-
+    def post(self, request: HttpRequest, *args: object, **kwargs: object) -> HttpResponse:
+        """Store the new order."""
+        try:
+            ids = json.loads(request.body).get("featured_ids", [])
+            product_lists.sort_entries(FeaturedProduct, product_lists.parse_ids(ids))
+        except (ValueError, AttributeError, TypeError) as error:
+            return HttpResponseBadRequest(str(error))
         return HttpResponse()
 
 
-def _update_positions():
-    """Update positions of featured products."""
-    for i, featured in enumerate(FeaturedProduct.objects.all()):
-        featured.position = (i + 1) * 10
-        featured.save()
+def _redirect_to_page() -> HttpResponseRedirect:
+    """Redirect to the featured page so that it shows the products with the filters and page stored in the
+    session."""
+    return HttpResponseRedirect(reverse("lfs_manage_featured") + "?keep-filters=1")
