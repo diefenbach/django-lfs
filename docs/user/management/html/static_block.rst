@@ -37,6 +37,8 @@ A static block has these tabs, from left to right:
 
 .. _static_blocks_management_data:
 
+.. rst-class:: lfs-tab
+
 Data tab
 --------
 
@@ -50,6 +52,8 @@ As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of t
 changes, ``Cancel`` discards them.
 
 .. _static_blocks_management_files:
+
+.. rst-class:: lfs-tab
 
 Files tab
 ---------

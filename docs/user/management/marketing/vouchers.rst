@@ -31,6 +31,8 @@ A voucher group has these tabs, from left to right:
 
 .. _vouchers_management_data:
 
+.. rst-class:: lfs-tab
+
 Data tab
 --------
 
@@ -41,6 +43,8 @@ As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of t
 changes, ``Cancel`` discards them.
 
 .. _vouchers_management_vouchers:
+
+.. rst-class:: lfs-tab
 
 Vouchers tab
 ------------
@@ -80,6 +84,8 @@ Existing Vouchers
     delete them.
 
 .. _vouchers_management_options:
+
+.. rst-class:: lfs-tab
 
 Options tab
 -----------

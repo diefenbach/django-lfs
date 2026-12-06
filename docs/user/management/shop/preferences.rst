@@ -30,6 +30,8 @@ field: ``Save`` saves the changes, ``Cancel`` discards them.
 
 .. _preferences_shop:
 
+.. rst-class:: lfs-tab
+
 Data tab
 --------
 
@@ -100,6 +102,8 @@ Static block
 
 .. _preferences_default_values:
 
+.. rst-class:: lfs-tab
+
 Default Values tab
 ------------------
 
@@ -160,6 +164,8 @@ Return policy page
 
 .. index:: Order Numbers
 
+.. rst-class:: lfs-tab
+
 Order Numbers tab
 -----------------
 
@@ -173,6 +179,8 @@ Format
 .. index:: SEO
 
 .. _preferences_seo:
+
+.. rst-class:: lfs-tab
 
 SEO tab
 -------
@@ -191,6 +199,8 @@ Meta keywords
 .. _preferences_portlets:
 
 .. index:: Portlets
+
+.. rst-class:: lfs-tab
 
 Portlets tab
 ------------

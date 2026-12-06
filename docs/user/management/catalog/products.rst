@@ -65,6 +65,8 @@ Add-ons can add tabs of their own after these.
 
 .. _products_management_data:
 
+.. rst-class:: lfs-tab
+
 Data tab
 --------
 
@@ -177,6 +179,8 @@ Variants
 
 .. _products_management_categories:
 
+.. rst-class:: lfs-tab
+
 Categories tab
 --------------
 
@@ -190,6 +194,8 @@ discards the changes.
     You can also :doc:`assign products to a category </user/management/catalog/categories>`.
 
 .. _products_management_images:
+
+.. rst-class:: lfs-tab
 
 Images tab
 ----------
@@ -216,6 +222,8 @@ Variants
 
 .. _products_management_attachments:
 
+.. rst-class:: lfs-tab
+
 Attachments tab
 ---------------
 
@@ -231,6 +239,8 @@ Delete attachments
     Select the attachments and click ``Delete Selected Attachments``.
 
 .. _products_management_variants:
+
+.. rst-class:: lfs-tab
 
 Variants tab
 ------------
@@ -268,6 +278,8 @@ Display type
 
 .. _products_management_properties:
 
+.. rst-class:: lfs-tab
+
 Properties tab
 --------------
 
@@ -292,6 +304,8 @@ For a product with variants the values of the variant properties are set on the 
 
 .. _products_management_accessories:
 
+.. rst-class:: lfs-tab
+
 Accessories tab
 ---------------
 
@@ -313,6 +327,8 @@ Variants
 
 .. _products_management_related_products:
 
+.. rst-class:: lfs-tab
+
 Related products tab
 --------------------
 
@@ -329,6 +345,8 @@ Variants
     related products`` and click ``Save``.
 
 .. _products_management_stock:
+
+.. rst-class:: lfs-tab
 
 Stock tab
 ---------
@@ -394,6 +412,8 @@ Packing unit
 
 .. _products_management_seo:
 
+.. rst-class:: lfs-tab
+
 SEO tab
 -------
 
@@ -422,6 +442,8 @@ Meta description
 .. index:: Portlets
 
 .. _products_management_portlets:
+
+.. rst-class:: lfs-tab
 
 Portlets tab
 ------------

@@ -39,6 +39,8 @@ A property has these tabs, from left to right:
 
 .. _properties_management_data:
 
+.. rst-class:: lfs-tab
+
 Data tab
 --------
 
@@ -105,12 +107,16 @@ The settings of the type chosen in ``Type`` are shown right away; they are store
 
 .. _properties_management_property_groups:
 
+.. rst-class:: lfs-tab
+
 Property Groups tab
 -------------------
 
 The property groups the property belongs to. Click a group to manage it.
 
 .. _properties_management_products:
+
+.. rst-class:: lfs-tab
 
 Products tab
 ------------

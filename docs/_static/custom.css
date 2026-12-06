@@ -106,3 +106,19 @@ footer { color: var(--pine-soft); }
 .wy-breadcrumbs-aside.lfs-language-switch { display: flex; gap: 8px; margin-left: 16px; }
 .lfs-language-switch span[aria-current] { font-weight: 600; }
 .lfs-footer-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 12px; }
+
+/* The tabs of a management page (sections marked ".. rst-class:: lfs-tab"): a dark bar with an accent, so they stand
+   out from the headings inside a tab. */
+.rst-content section.lfs-tab { margin-top: 2.5rem; }
+.rst-content section.lfs-tab > h1,
+.rst-content section.lfs-tab > h2,
+.rst-content section.lfs-tab > h3 {
+  background: var(--pine);
+  color: var(--paper);
+  border-left: 6px solid var(--bolt);
+  border-radius: 6px;
+  padding: 0.45em 0.8em;
+}
+.rst-content section.lfs-tab > h1 .headerlink,
+.rst-content section.lfs-tab > h2 .headerlink,
+.rst-content section.lfs-tab > h3 .headerlink { color: var(--sage); }

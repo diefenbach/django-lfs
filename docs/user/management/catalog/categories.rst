@@ -56,6 +56,8 @@ A category has these tabs, from left to right:
 
 .. _categories_management_data:
 
+.. rst-class:: lfs-tab
+
 Data tab
 --------
 
@@ -88,6 +90,8 @@ changes, ``Cancel`` discards them.
 
 .. _categories_management_view:
 
+.. rst-class:: lfs-tab
+
 View tab
 --------
 
@@ -107,6 +111,8 @@ changes, ``Cancel`` discards them.
 
 .. _categories_management_products:
 
+.. rst-class:: lfs-tab
+
 Products tab
 ------------
 
@@ -125,6 +131,8 @@ Filter
     Above both sections you can search products by name or SKU and filter them by category and manufacturer.
 
 .. _categories_management_seo:
+
+.. rst-class:: lfs-tab
 
 SEO tab
 -------
@@ -154,6 +162,8 @@ As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of t
 changes, ``Cancel`` discards them.
 
 .. _categories_management_portlets:
+
+.. rst-class:: lfs-tab
 
 Portlets tab
 ------------

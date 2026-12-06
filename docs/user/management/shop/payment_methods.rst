@@ -33,6 +33,8 @@ A payment method has these tabs, from left to right:
 
 .. _payment_methods_management_data:
 
+.. rst-class:: lfs-tab
+
 Data tab
 --------
 
@@ -69,6 +71,8 @@ changes, ``Cancel`` discards them.
 
 .. _payment_methods_management_criteria:
 
+.. rst-class:: lfs-tab
+
 Criteria tab
 ------------
 
@@ -79,6 +83,8 @@ bottom of the screen. The plus button of a row adds another criterion below it, 
 Please see :ref:`How to manage payment methods <how_to_payment_method_criteria>` for examples.
 
 .. _payment_methods_management_prices:
+
+.. rst-class:: lfs-tab
 
 Prices tab
 ----------

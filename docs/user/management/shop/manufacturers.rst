@@ -37,6 +37,8 @@ A manufacturer has these tabs, from left to right:
 
 .. _manufacturers_management_data:
 
+.. rst-class:: lfs-tab
+
 Data tab
 --------
 
@@ -60,6 +62,8 @@ changes, ``Cancel`` discards them.
 
 .. _manufacturers_management_products:
 
+.. rst-class:: lfs-tab
+
 Products tab
 ------------
 
@@ -74,6 +78,8 @@ Remove products
     In the section ``Assigned Products`` select the products and click ``Remove from Manufacturer``.
 
 .. _manufacturers_management_seo:
+
+.. rst-class:: lfs-tab
 
 SEO tab
 -------
@@ -101,6 +107,8 @@ Meta keywords
         The short description of the manufacturer (only in meta keywords and meta description).
 
 .. _manufacturers_management_portlets:
+
+.. rst-class:: lfs-tab
 
 Portlets tab
 ------------

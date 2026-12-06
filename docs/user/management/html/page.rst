@@ -50,6 +50,8 @@ A page has these tabs, from left to right:
 
 .. _pages_management_data:
 
+.. rst-class:: lfs-tab
+
 Data tab
 --------
 
@@ -81,6 +83,8 @@ changes, ``Cancel`` discards them.
 
 .. _pages_management_seo:
 
+.. rst-class:: lfs-tab
+
 SEO tab
 -------
 
@@ -107,6 +111,8 @@ Meta keywords
         The short text of the page (only in meta keywords and meta description).
 
 .. _pages_management_portlets:
+
+.. rst-class:: lfs-tab
 
 Portlets tab
 ------------
