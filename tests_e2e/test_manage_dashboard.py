@@ -23,7 +23,7 @@ def test_dashboard_shows_the_figures_and_its_links_lead_to_the_lists(manager_pag
 
     page.goto("/manage/dashboard/")
     expect(page.locator("#revenue-today")).to_contain_text("125.00")
-    expect(page.get_by_role("img", name="Revenue per day of the last 30 days")).to_be_visible()
+    expect(page.get_by_role("img", name="Revenue per day against the previous year")).to_be_visible()
 
     page.get_by_role("button", name="Paid 1").click()
     orders = page.get_by_role("main").get_by_role("table")

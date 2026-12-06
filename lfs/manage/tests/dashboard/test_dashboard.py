@@ -257,6 +257,56 @@ def test_revenue_per_day_of_the_last_30_days(manager):
     assert chart.count("<title>") == 30
 
 
+def test_revenue_per_day_against_the_same_day_of_the_previous_year(manager):
+    order(PAID, 100, local(2026, 12, 6, 9, 0))
+    order(PAID, 70, local(2025, 11, 7, 9, 0))  # a year before the first of the 30 days
+    order(PAID, 30, local(2025, 12, 5, 0, 10))  # just after midnight: counts for the shop's day, the 5th
+    order(PAID, 20, local(2025, 12, 4, 23, 50))
+    order(PAID, 80, local(2025, 12, 6, 9, 0))  # a year before today, before this moment
+    order(PAID, 999, local(2025, 12, 6, 15, 0))  # a year before today, after this moment: not yet comparable
+    order(PAID, 900, local(2025, 11, 6, 9, 0))  # a year before the 31st day back
+    order(CANCELED, 1000, local(2025, 12, 5, 9, 0))
+    order(PAYMENT_FAILED, 500, local(2025, 12, 5, 9, 0))
+    order(PAYMENT_FLAGGED, 300, local(2025, 12, 5, 9, 0))
+
+    days = get(manager).context["revenue"]["days"]
+
+    previous = {d["day"]: d["previous"] for d in days if d["previous"]}
+    assert previous == {
+        datetime.date(2026, 11, 7): 70,
+        datetime.date(2026, 12, 4): 20,
+        datetime.date(2026, 12, 5): 30,
+        datetime.date(2026, 12, 6): 80,
+    }
+    assert days[1]["previous"] == 0
+    assert days[-1]["revenue"] == 100
+
+
+def test_revenue_per_day_is_scaled_to_the_best_day_of_both_years(manager):
+    order(PAID, 100, local(2026, 12, 6, 9, 0))
+    order(PAID, 200, local(2025, 12, 1, 9, 0))
+
+    response = get(manager)
+
+    revenue = response.context["revenue"]
+    days = revenue["days"]
+    assert (revenue["chart_max"], revenue["chart_half"]) == (200, 100)
+    # The best day of the previous year reaches the top, this year's best day only half of it.
+    assert days[-1]["height"] == 24
+    assert days[-6]["previous_y"] == 6
+    assert days[0]["previous_y"] == 54
+    chart = response.content.decode().split('id="revenue-chart"')[1].split("<details")[0]
+    assert "200.00 EUR" in chart
+    # The previous year is a line over the columns, through the middle of each day's column.
+    polyline = chart.split("<polyline")[1].split("/>")[0]
+    assert "10,54 " in polyline and "490,6 " in polyline and "590,54" in polyline
+    assert "Sun, 12/06/2026: 100.00 EUR (Previous year: 0.00 EUR)" in chart
+    assert "Last 30 days" in chart and "Previous year" in chart
+    values = response.content.decode().split('id="revenue-chart"')[1].split("</details>")[0].split("<details")[1]
+    assert '<th class="text-end">Previous year</th>' in values
+    assert '<td class="text-end">100.00 EUR</td><td class="text-end">0.00 EUR</td>' in values
+
+
 def test_revenue_per_month_of_the_last_12_months_against_the_previous_year(manager):
     order(PAID, 100, local(2026, 1, 15, 9, 0))
     order(PAID, 40, local(2025, 1, 20, 9, 0))  # January of the previous year
