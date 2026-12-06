@@ -516,3 +516,9 @@
 }
 
 /*# sourceMappingURL=main.css.map */
+
+/* Dashboard: the quick links next to the title stay quiet until hovered. */
+.dashboard-quick-link:hover,
+.dashboard-quick-link:focus-visible {
+  color: var(--bs-primary) !important;
+}
