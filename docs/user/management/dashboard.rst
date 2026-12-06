@@ -9,6 +9,28 @@ Dashboard
 The dashboard is the start page of the management interface (``/manage/``). It shows what you have to do and how
 the shop is going. Days, months and years are those of the shop's time zone (``TIME_ZONE``).
 
+The header
+==========
+
+The header at the top of every page of the management interface stays visible while a page scrolls.
+
+Menus
+    The areas of the management interface (``Shop``, ``Catalog``, ``Properties``, ...), the ``Dashboard`` and ``Go to
+    shop``, which opens the shop in a new tab.
+
+Quick links
+    Links to ``Orders``, ``Products`` and ``Categories``. On a medium-wide window they show only their icons; the
+    name appears when you point at an icon.
+
+Help
+    At the right edge: opens the page of this documentation that describes the current page, in a new tab. In a
+    German management interface it opens the German documentation.
+
+User menu
+    At the right edge, with your user name: ``Logout`` logs you out and leads to the shop.
+
+On a narrow window the header folds into a button that opens the menus and links.
+
 To do
 =====
 

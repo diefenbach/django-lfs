@@ -58,7 +58,6 @@
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="shopDropdown">
                             <li><a class="dropdown-item" href="{% url 'lfs_manage_actions' %}">{% trans 'Actions' %}</a></li>
-                            <li><a class="dropdown-item" href="{% url 'lfs_manage_dashboard' %}">{% trans 'Dashboard' %}</a></li>
                             <li><a class="dropdown-item" href="{% url 'lfs_manage_delivery_times' %}">{% trans 'Delivery Times' %}</a></li>
                             <li><a class="dropdown-item" href="{% url 'lfs_manage_manufacturers' %}">{% trans 'Manufacturers' %}</a></li>
                             <li><a class="dropdown-item" href="{% url 'lfs_manage_payment_methods' %}">{% trans 'Payment Methods' %}</a></li>
@@ -129,19 +128,13 @@
                             <li><a class="dropdown-item" href="{% url 'lfs_manage_environment' %}">{% trans 'Environment' %}</a></li>
                         </ul>
                     </li>
-                    {% if LFS_DOCS %}
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ LFS_DOCS }}{% block help_link %}{% endblock %}" target="_blank">
-                            {% trans "Help" %}
-                        </a>
-                    </li>
-                    {% endif %}
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'lfs_shop_view' %}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>{% trans "Go to shop" %}<span class="visually-hidden"> ({% trans "opens in a new tab" %})</span></a>
                     </li>
                 </ul>
                 {# Quick links to the most used areas, right after the menus: icon and name from xl, only the icon (name as tooltip) at lg. #}
-                <nav class="me-auto" aria-label="{% trans 'Quick links' %}">
+                <nav class="me-auto d-lg-flex align-items-center" aria-label="{% trans 'Quick links' %}">
+                    <span class="navbar-text small text-body-secondary ms-lg-2 me-1" aria-hidden="true">{% trans 'Quick links' %}:</span>
                     <ul class="navbar-nav mb-2 mb-lg-0">
                         <li class="nav-item">
                             <a class="nav-link" href="{% url 'lfs_manage_orders' %}" title="{% trans 'Orders' %}" aria-label="{% trans 'Orders' %}"><i class="bi bi-receipt" aria-hidden="true"></i><span class="d-lg-none d-xl-inline ms-1">{% trans 'Orders' %}</span></a>
@@ -154,6 +147,25 @@
                         </li>
                     </ul>
                 </nav>
+                {# Help and the user menu at the right edge: the help's name from xl, only its icon (name as tooltip) at lg. #}
+                <ul class="navbar-nav mb-2 mb-lg-0">
+                    {% if LFS_DOCS %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ LFS_DOCS }}{% block help_link %}{% endblock %}" target="_blank" rel="noopener" title="{% trans 'Help' %}" aria-label="{% trans 'Help' %} ({% trans 'opens in a new tab' %})"><i class="bi bi-question-circle" aria-hidden="true"></i><span class="d-lg-none d-xl-inline ms-1">{% trans "Help" %}</span></a>
+                    </li>
+                    {% endif %}
+                    <li class="nav-item dropdown">
+                        <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-person-circle me-1" aria-hidden="true"></i>{{ request.user.get_username }}</button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <form action="{% url 'lfs_logout' %}" method="post">
+                                    {% csrf_token %}
+                                    <button class="dropdown-item" type="submit"><i class="bi bi-box-arrow-right me-2" aria-hidden="true"></i>{% trans "Logout" %}</button>
+                                </form>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
                 </div>
             </div>
         </nav>
