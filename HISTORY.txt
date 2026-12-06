@@ -1,6 +1,18 @@
 HISTORY
 =======
 
+1.8.1 (unreleased)
+==================
+
+Fixed
+
+* Management: Properties and Pages showed the add dialog's content as an unstyled page when there was nothing to
+  manage yet. They now show an empty page with a button that opens the add dialog, like the other areas.
+* Management: an invalid input in an add dialog (actions, categories, customer taxes, delivery times, discounts,
+  manufacturers, pages, payment methods, product taxes, properties, property groups, shipping methods, voucher
+  groups) replaced the whole page with the unstyled dialog. The dialogs now post with htmx and show the errors inside
+  the dialog; after a successful add the browser goes to the new object's page.
+
 1.8.0 (2026-12-06)
 ==================
 
