@@ -84,20 +84,24 @@ class AverageOrderValue(TypedDict):
 
 
 class DayRevenue(TypedDict):
-    """The revenue of one of the shop's days and its column in the chart: it starts at ``x``, its top is at ``y``
-    and it is ``height`` high."""
+    """The revenue of one of the shop's days and of the same day a year earlier, with its column in the chart: it
+    starts at ``x``, its top is at ``y`` and it is ``height`` high; the previous year's line passes the column's
+    middle at ``previous_y``."""
 
     day: datetime.date
     revenue: float
+    previous: float
     x: int
     y: int
     height: int
+    previous_y: int
 
 
 class Revenue(TypedDict):
     """How the shop is going: revenue of today, this month and this year, the average order value of this year
-    (None without orders) and the revenue per day of the last 30 days; ``chart_max`` is the revenue at the top of
-    their chart (the best day) and ``chart_half`` the revenue at its middle grid line."""
+    (None without orders) and the revenue per day of the last 30 days against the previous year; ``chart_max`` is the
+    revenue at the top of their chart (the best day of both years) and ``chart_half`` the revenue at its middle grid
+    line."""
 
     today: PeriodRevenue
     month: PeriodRevenue
@@ -204,7 +208,8 @@ def _chart_y(revenue: float, best: float) -> int:
 def get_revenue() -> Revenue:
     """Returns the revenue (gross order prices of ``revenue_orders``) of today, this month and this year, each with
     the same period of the previous year up to the same moment, the average order value of this year and the
-    revenue per day of the last 30 days including today."""
+    revenue per day of the last 30 days including today, each against the same date a year earlier (today up to
+    the same moment)."""
     now = timezone.localtime()
     then = _a_year_earlier(now)
     starts = {
@@ -236,24 +241,31 @@ def get_revenue() -> Revenue:
     first_day = starts["today"] - datetime.timedelta(days=CHART_DAYS - 1)
     per_day = dict(
         revenue_orders()
-        .filter(created__gte=first_day, created__lte=now)
+        .filter(
+            Q(created__gte=_a_year_earlier(first_day), created__lte=then) | Q(created__gte=first_day, created__lte=now)
+        )
         .annotate(day=TruncDate("created", tzinfo=timezone.get_current_timezone()))
         .order_by()
         .values("day")
         .annotate(revenue=Sum("price"))
         .values_list("day", "revenue")
     )
-    revenues = [per_day.get(first_day.date() + datetime.timedelta(days=offset), 0.0) for offset in range(CHART_DAYS)]
-    best = max(revenues)
+    rows = []
+    for offset in range(CHART_DAYS):
+        day = first_day + datetime.timedelta(days=offset)
+        rows.append((day.date(), per_day.get(day.date(), 0.0), per_day.get(_a_year_earlier(day).date(), 0.0)))
+    best = max(max(revenue, previous) for _, revenue, previous in rows)
     days: list[DayRevenue] = [
         {
-            "day": first_day.date() + datetime.timedelta(days=offset),
+            "day": day,
             "revenue": revenue,
+            "previous": previous,
             "x": offset * CHART_STEP,
             "y": _chart_y(revenue, best),
             "height": CHART_HEIGHT - CHART_PADDING - _chart_y(revenue, best),
+            "previous_y": _chart_y(previous, best),
         }
-        for offset, revenue in enumerate(revenues)
+        for offset, (day, revenue, previous) in enumerate(rows)
     ]
 
     return {

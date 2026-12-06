@@ -3010,8 +3010,8 @@ msgid "Previous year"
 msgstr "Vorjahr"
 
 #: manage/templates/manage/dashboard/dashboard.html:112
-msgid "Revenue per day of the last 30 days"
-msgstr "Umsatz pro Tag der letzten 30 Tage"
+msgid "Revenue per day against the previous year"
+msgstr "Umsatz pro Tag im Vergleich zum Vorjahr"
 
 #: manage/templates/manage/dashboard/dashboard.html:148
 #: manage/templates/manage/dashboard/dashboard.html:210
@@ -3034,6 +3034,10 @@ msgstr "Umsatz pro Monat im Vergleich zum Vorjahr"
 #: manage/templates/manage/dashboard/dashboard.html:205
 msgid "Last 12 months"
 msgstr "Letzte 12 Monate"
+
+#: manage/templates/manage/dashboard/dashboard.html:146
+msgid "Last 30 days"
+msgstr "Letzte 30 Tage"
 
 #: manage/templates/manage/dashboard/dashboard.html:231
 msgid "Latest orders"

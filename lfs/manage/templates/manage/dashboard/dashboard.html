@@ -109,7 +109,7 @@
         <div class="col-md-6 mb-4">
             <section class="card border-0 shadow-sm h-100">
                 <div class="card-header bg-primary-subtle">
-                    <h3 class="h6 card-title mb-0" id="revenue-chart-title">{% trans 'Revenue per day of the last 30 days' %}</h3>
+                    <h3 class="h6 card-title mb-0" id="revenue-chart-title">{% trans 'Revenue per day against the previous year' %}</h3>
                 </div>
                 <div class="card-body">
                     <div id="revenue-chart">
@@ -126,8 +126,10 @@
                                 <line x1="0" y1="6" x2="600" y2="6" stroke="var(--bs-border-color)" stroke-width="0.5" stroke-dasharray="3 3"/>
                                 <line x1="0" y1="30" x2="600" y2="30" stroke="var(--bs-border-color)" stroke-width="0.5" stroke-dasharray="3 3"/>
                                 {% for day in revenue.days %}
-                                <rect x="{{ day.x|add:3 }}" y="{{ day.y }}" width="14" height="{{ day.height }}" fill="var(--bs-primary)"><title>{{ day.day|date:"D" }}, {{ day.day|date:"SHORT_DATE_FORMAT" }}: {{ day.revenue|currency }}</title></rect>
+                                <rect x="{{ day.x|add:3 }}" y="{{ day.y }}" width="14" height="{{ day.height }}" fill="var(--bs-primary)"><title>{{ day.day|date:"D" }}, {{ day.day|date:"SHORT_DATE_FORMAT" }}: {{ day.revenue|currency }} ({% trans 'Previous year' %}: {{ day.previous|currency }})</title></rect>
                                 {% endfor %}
+                                {# The previous year: a line through the middle of each day's column. #}
+                                <polyline class="previous-year" points="{% for day in revenue.days %}{{ day.x|add:10 }},{{ day.previous_y }} {% endfor %}" fill="none" stroke="var(--bs-secondary-color)" stroke-width="1" stroke-linejoin="round"/>
                                 <line x1="0" y1="54" x2="600" y2="54" stroke="var(--bs-border-color)" stroke-width="1"/>
                             </svg>
                         </div>
@@ -143,14 +145,18 @@
                             </div>
                         </div>
                     </div>
+                        <div class="small text-muted mt-3 text-end">
+                            <span class="me-3"><span class="d-inline-block align-middle me-1" style="width: 0.8em; height: 0.8em; background: var(--bs-primary);"></span>{% trans 'Last 30 days' %}</span>
+                            <span><span class="d-inline-block align-middle me-1" style="width: 1em; border-top: 1px solid var(--bs-secondary-color);"></span>{% trans 'Previous year' %}</span>
+                        </div>
                     </div>
                     <details class="mt-2">
                         <summary class="small">{% trans 'Show values' %}</summary>
                         <table class="table table-sm table-hover small mb-0">
-                            <thead><tr><th>{% trans 'Day' %}</th><th class="text-end">{% trans 'Revenue' %}</th></tr></thead>
+                            <thead><tr><th>{% trans 'Day' %}</th><th class="text-end">{% trans 'Revenue' %}</th><th class="text-end">{% trans 'Previous year' %}</th></tr></thead>
                             <tbody>
                                 {% for day in revenue.days %}
-                                <tr><td>{{ day.day|date:"D" }}, {{ day.day|date:"SHORT_DATE_FORMAT" }}</td><td class="text-end">{{ day.revenue|currency }}</td></tr>
+                                <tr><td>{{ day.day|date:"D" }}, {{ day.day|date:"SHORT_DATE_FORMAT" }}</td><td class="text-end">{{ day.revenue|currency }}</td><td class="text-end">{{ day.previous|currency }}</td></tr>
                                 {% endfor %}
                             </tbody>
                         </table>
