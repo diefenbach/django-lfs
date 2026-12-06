@@ -7,6 +7,8 @@
         </div>
         <div class="card-body">
             <p class="h3 fw-bold">{{ data.count|floatformat:"0g" }}</p>
+        </div>
+        <div class="card-footer bg-transparent">
             <a href="{% url 'lfs_manage_rating_mails' %}">{% trans 'Show rating mails' %}</a>
         </div>
     </section>

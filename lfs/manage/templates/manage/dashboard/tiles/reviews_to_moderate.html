@@ -7,6 +7,8 @@
         </div>
         <div class="card-body">
             <p class="h3 fw-bold">{{ data.count|floatformat:"0g" }}</p>
+        </div>
+        <div class="card-footer bg-transparent">
             <form method="post" action="{% url 'lfs_apply_review_filters_list' %}">
                 {% csrf_token %}
                 <input type="hidden" name="active" value="0">

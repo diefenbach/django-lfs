@@ -8,7 +8,9 @@
         </div>
         <div class="card-body">
             <p class="h3 fw-bold">{{ data.count|floatformat:"0g" }}</p>
-            <p class="small text-muted mb-1">{% trans 'Products that manage their stock and have none left.' %}</p>
+            <p class="small text-muted mb-0">{% trans 'Products that manage their stock and have none left.' %}</p>
+        </div>
+        <div class="card-footer bg-transparent">
             <a href="{% url 'lfs_manage_products_list' %}">{% trans 'Show products' %}</a>
         </div>
     </section>

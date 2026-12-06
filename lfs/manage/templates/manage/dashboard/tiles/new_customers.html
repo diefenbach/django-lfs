@@ -7,7 +7,9 @@
         </div>
         <div class="card-body">
             <p class="h3 fw-bold">{{ data.count|floatformat:"0g" }}</p>
-            <p class="small text-muted mb-1">{% trans 'Customers who registered in the shop.' %}</p>
+            <p class="small text-muted mb-0">{% trans 'Customers who registered in the shop.' %}</p>
+        </div>
+        <div class="card-footer bg-transparent">
             <a href="{% url 'lfs_manage_customers' %}">{% trans 'Show customers' %}</a>
         </div>
     </section>
