@@ -1,47 +1,141 @@
-"""The dashboard of the management, tested through a real request as a shop manager: the counts of products,
-categories and orders, the orders still due for a rating mail, and the best selling product. Which day "this month"
-starts on is tested in lfs/manage/tests/test_local_day.py."""
+"""The dashboard of the management, tested through a real request as a shop manager: what is to do (open orders by
+state, reviews to moderate, products out of stock, due rating mails), how the shop is going (revenue today, this
+month and this year compared with the previous year, average order value, revenue per day), the latest orders and
+the top products. The clock is fixed at 14:00 on 6 December 2026 in Berlin. Which day "this month" starts on around
+midnight is tested in lfs/manage/tests/test_local_day.py."""
 
 import datetime
 
 import pytest
 from django.urls import reverse
 from django.utils import timezone
+from reviews.models import Review
 
 from lfs.addresses.models import Address
-from lfs.catalog.models import Category, Product
+from lfs.catalog.models import Product
 from lfs.marketing.models import OrderRatingMail
 from lfs.order.models import Order, OrderItem
-from lfs.order.settings import CLOSED, SUBMITTED
+from lfs.order.settings import (
+    CANCELED,
+    CLOSED,
+    PAID,
+    PAYMENT_FAILED,
+    PAYMENT_FLAGGED,
+    PREPARED,
+    SENT,
+    SUBMITTED,
+)
 
 pytestmark = pytest.mark.django_db
 
+# 14:00 on 6 December 2026 in Berlin.
+NOW = datetime.datetime(2026, 12, 6, 13, 0, tzinfo=datetime.timezone.utc)
 
-def dashboard(manager) -> dict:
-    return manager.get(reverse("lfs_manage_dashboard")).context
+
+@pytest.fixture(autouse=True)
+def fixed_clock(monkeypatch):
+    monkeypatch.setattr(timezone, "now", lambda: NOW)
 
 
-def order(state: int = SUBMITTED, closed_days_ago: int = 0, items=()) -> Order:
-    address = Address.objects.create()
-    o = Order.objects.create(invoice_address=address, shipping_address=address, state=state)
-    Order.objects.filter(pk=o.pk).update(state_modified=timezone.now() - datetime.timedelta(days=closed_days_ago))
+def local(*args: int) -> datetime.datetime:
+    """A moment in the shop's time zone (Berlin)."""
+    return timezone.make_aware(datetime.datetime(*args))
+
+
+def get(manager):
+    return manager.get(reverse("lfs_manage_dashboard"))
+
+
+def order(
+    state: int = PAID,
+    price: float = 0.0,
+    created: datetime.datetime | None = None,
+    closed_days_ago: int = 0,
+    items=(),
+) -> Order:
+    address = Address.objects.create(firstname="Jane", lastname="Doe", email="jane@example.com", line1="Garden Way 1")
+    o = Order.objects.create(
+        invoice_address=address,
+        shipping_address=address,
+        state=state,
+        price=price,
+        customer_firstname="Jane",
+        customer_lastname="Doe",
+        customer_email="jane@example.com",
+    )
+    Order.objects.filter(pk=o.pk).update(
+        created=created or NOW, state_modified=NOW - datetime.timedelta(days=closed_days_ago)
+    )
     for product, amount in items:
-        OrderItem.objects.create(order=o, product=product, product_amount=amount)
+        OrderItem.objects.create(order=o, product=product, product_name=product.name, product_amount=amount)
+    o.refresh_from_db()
     return o
 
 
-def test_counts_products_categories_and_orders(manager):
-    Product.objects.create(name="Lamp", slug="lamp", active=True)
-    Product.objects.create(name="Chair", slug="chair", active=False)
-    Category.objects.create(name="Lights", slug="lights")
-    Category.objects.create(name="Hidden", slug="hidden", exclude_from_navigation=True)
-    order()
+def product(name: str, **kwargs) -> Product:
+    return Product.objects.create(name=name, slug=name.lower(), **kwargs)
 
-    context = dashboard(manager)
 
-    assert (context["total_products"], context["active_products"], context["inactive_products"]) == (2, 1, 1)
-    assert (context["total_categories"], context["visible_categories"], context["hidden_categories"]) == (2, 1, 1)
-    assert (context["total_orders"], context["orders_this_month"], context["orders_this_year"]) == (1, 1, 1)
+# To do
+
+
+def test_counts_the_open_orders_by_state(manager):
+    for state in (SUBMITTED, SUBMITTED, PAID, PREPARED, PAYMENT_FAILED, PAYMENT_FLAGGED, SENT, CLOSED, CANCELED):
+        order(state)
+
+    open_orders = get(manager).context["todos"]["open_orders"]
+
+    assert [(o["state"], o["count"]) for o in open_orders] == [
+        (SUBMITTED, 2),
+        (PAID, 1),
+        (PREPARED, 1),
+        (PAYMENT_FAILED, 1),
+        (PAYMENT_FLAGGED, 1),
+    ]
+
+
+def test_each_open_order_state_leads_to_the_order_list_filtered_by_it(manager):
+    order(PAYMENT_FLAGGED)
+    content = get(manager).content.decode()
+
+    form = content.split(f'value="{PAYMENT_FLAGGED}"')[0].rsplit("<form", 1)[1]
+    assert f'action="{reverse("lfs_manage_set_order_filter")}"' in form
+    assert 'name="state"' in form
+
+
+def test_counts_the_reviews_waiting_for_moderation_and_leads_to_the_inactive_reviews(manager):
+    lamp = product("Lamp")
+    Review.objects.create(content=lamp, user_name="A", score=5, active=False)
+    Review.objects.create(content=lamp, user_name="B", score=4, active=False)
+    Review.objects.create(content=lamp, user_name="C", score=3, active=True)
+
+    response = get(manager)
+
+    assert response.context["todos"]["reviews_to_moderate"] == 2
+    content = response.content.decode()
+    form = content.split('name="active" value="0"')[0].rsplit("<form", 1)[1]
+    assert f'action="{reverse("lfs_apply_review_filters_list")}"' in form
+
+
+def test_counts_the_products_out_of_stock_among_those_that_manage_their_stock(manager):
+    product("Empty", manage_stock_amount=True, stock_amount=0)
+    product("Oversold", manage_stock_amount=True, stock_amount=-2)
+    product("Stocked", manage_stock_amount=True, stock_amount=5)
+    product("Unmanaged", manage_stock_amount=False, stock_amount=0)
+
+    response = get(manager)
+
+    assert response.context["todos"]["products_out_of_stock"] == 2
+    assert f'href="{reverse("lfs_manage_products_list")}"' in response.content.decode()
+
+
+def test_hides_the_stock_tile_when_no_product_manages_its_stock(manager):
+    product("Unmanaged", manage_stock_amount=False, stock_amount=0)
+
+    response = get(manager)
+
+    assert response.context["todos"]["products_out_of_stock"] is None
+    assert "Out of stock" not in response.content.decode()
 
 
 def test_counts_the_orders_due_for_a_rating_mail(manager):
@@ -52,25 +146,163 @@ def test_counts_the_orders_due_for_a_rating_mail(manager):
     OrderRatingMail.objects.create(order=order(CLOSED, closed_days_ago=3))
     OrderRatingMail.objects.create(order=order(SUBMITTED))
 
-    assert dashboard(manager)["eligible_rating_mails"] == 1
+    response = get(manager)
+
+    assert response.context["todos"]["due_rating_mails"] == 1
+    assert f'href="{reverse("lfs_manage_rating_mails")}"' in response.content.decode()
 
 
-def test_shows_the_product_sold_most_often(manager):
-    lamp = Product.objects.create(name="Lamp", slug="lamp")
-    chair = Product.objects.create(name="Chair", slug="chair")
-    order(items=[(lamp, 2), (chair, 1)])
-    order(items=[(chair, 3)])
-
-    context = dashboard(manager)
-
-    assert (context["best_selling_product"], context["best_selling_count"]) == (chair, 4)
+# How it is going
 
 
-def test_without_orders_shows_no_best_seller(manager):
-    context = dashboard(manager)
+def test_revenue_counts_neither_canceled_nor_failed_nor_flagged_orders(manager):
+    order(PAID, 100, local(2026, 12, 6, 9, 0))
+    order(SUBMITTED, 50, local(2026, 12, 6, 10, 0))
+    order(SENT, 20, local(2026, 12, 6, 11, 0))
+    order(CANCELED, 1000, local(2026, 12, 6, 9, 0))
+    order(PAYMENT_FAILED, 500, local(2026, 12, 6, 9, 0))
+    order(PAYMENT_FLAGGED, 300, local(2026, 12, 6, 9, 0))
 
-    assert (context["best_selling_product"], context["best_selling_count"], context["eligible_rating_mails"]) == (
-        None,
-        0,
-        0,
+    revenue = get(manager).context["revenue"]
+
+    assert (revenue["today"]["revenue"], revenue["month"]["revenue"], revenue["year"]["revenue"]) == (170, 170, 170)
+    assert revenue["average_order_value"] == pytest.approx(170 / 3)
+
+
+def test_revenue_of_today_month_and_year_against_the_same_period_of_the_previous_year(manager):
+    order(PAID, 100, local(2026, 12, 6, 9, 0))  # today
+    order(PAID, 50, local(2026, 12, 2, 9, 0))  # this month
+    order(PAID, 250, local(2026, 2, 1, 9, 0))  # this year
+    order(PAID, 80, local(2025, 12, 6, 9, 0))  # same day last year, before 14:00
+    order(PAID, 999, local(2025, 12, 6, 15, 0))  # same day last year, but after 14:00: not yet comparable
+    order(PAID, 120, local(2025, 12, 1, 9, 0))  # same month last year
+    order(PAID, 400, local(2025, 6, 1, 9, 0))  # same year last year
+    order(CANCELED, 5000, local(2025, 12, 6, 9, 0))
+
+    revenue = get(manager).context["revenue"]
+
+    assert revenue["today"] == {"revenue": 100, "previous": 80, "change": 25}
+    assert revenue["month"] == {"revenue": 150, "previous": 200, "change": -25}
+    assert revenue["year"] == {"revenue": 400, "previous": 600, "change": -33}
+
+
+def test_shows_no_change_when_the_previous_year_had_no_revenue(manager):
+    order(PAID, 100, local(2026, 12, 6, 9, 0))
+
+    response = get(manager)
+
+    assert response.context["revenue"]["today"] == {"revenue": 100, "previous": 0, "change": None}
+    assert "%" not in response.content.decode().split('id="revenue-today"')[1].split("</section>")[0]
+
+
+def test_shows_the_change_against_the_previous_year_as_percentage(manager):
+    order(PAID, 100, local(2026, 12, 6, 9, 0))
+    order(PAID, 80, local(2025, 12, 6, 9, 0))
+
+    tile = get(manager).content.decode().split('id="revenue-today"')[1].split("</section>")[0]
+
+    assert "+25" in tile
+    assert "100,00 EUR" in tile or "100.00 EUR" in tile
+
+
+def test_revenue_per_day_of_the_last_30_days(manager):
+    order(PAID, 100, local(2026, 12, 6, 9, 0))
+    order(PAID, 30, local(2026, 12, 5, 0, 10))  # just after midnight: counts for the shop's day, the 5th
+    order(PAID, 20, local(2026, 12, 4, 23, 50))
+    order(CANCELED, 1000, local(2026, 12, 5, 9, 0))
+    order(PAID, 70, local(2026, 11, 7, 9, 0))  # first day of the 30
+    order(PAID, 900, local(2026, 11, 6, 9, 0))  # 31 days ago
+
+    response = get(manager)
+
+    days = response.context["revenue"]["days"]
+    assert len(days) == 30
+    assert (days[0]["day"], days[-1]["day"]) == (datetime.date(2026, 11, 7), datetime.date(2026, 12, 6))
+    revenue = {d["day"]: d["revenue"] for d in days if d["revenue"]}
+    assert revenue == {
+        datetime.date(2026, 11, 7): 70,
+        datetime.date(2026, 12, 4): 20,
+        datetime.date(2026, 12, 5): 30,
+        datetime.date(2026, 12, 6): 100,
+    }
+    chart = response.content.decode().split("<svg")[1].split("</svg>")[0]
+    assert 'role="img"' in chart
+    assert chart.count("<rect") == 30
+    assert "<title>" in chart
+
+
+# Lists
+
+
+def test_lists_the_last_10_orders_without_customer_data(manager):
+    orders = [order(PAID, 10 + i, local(2026, 12, 1 + i % 5, 9, i)) for i in range(12)]
+    Order.objects.filter(pk=orders[-1].pk).update(number="LFS-4711")
+
+    response = get(manager)
+
+    latest = response.context["latest_orders"]
+    expected = sorted(orders, key=lambda o: o.created, reverse=True)[:10]
+    assert [o.pk for o in latest] == [o.pk for o in expected]
+    content = response.content.decode()
+    assert "LFS-4711" in content
+    assert f'href="{reverse("lfs_manage_order", kwargs={"order_id": expected[0].pk})}"' in content
+    for personal in ("Jane", "Doe", "jane@example.com", "Garden Way"):
+        assert personal not in content
+
+
+def test_lists_the_top_5_products_of_the_last_30_days_by_quantity(manager):
+    lamp, chair, desk, sofa, bed, rug, vase = (
+        product(n) for n in ("Lamp", "Chair", "Desk", "Sofa", "Bed", "Rug", "Vase")
     )
+    order(PAID, created=local(2026, 12, 1, 9, 0), items=[(lamp, 2), (chair, 1), (desk, 4)])
+    order(SENT, created=local(2026, 11, 20, 9, 0), items=[(chair, 3), (sofa, 1), (bed, 1)])
+    order(CANCELED, created=local(2026, 12, 1, 9, 0), items=[(rug, 100)])
+    order(PAID, created=local(2026, 11, 1, 9, 0), items=[(vase, 100)])  # older than 30 days
+
+    response = get(manager)
+
+    top = response.context["top_products"]
+    assert [(p["name"], p["quantity"]) for p in top] == [
+        ("Chair", 4),
+        ("Desk", 4),
+        ("Lamp", 2),
+        ("Bed", 1),
+        ("Sofa", 1),
+    ]
+    assert f'href="{reverse("lfs_manage_product_data", kwargs={"id": chair.pk})}"' in response.content.decode()
+
+
+def test_an_empty_shop_shows_empty_states(manager):
+    response = get(manager)
+
+    context = response.context
+    assert context["todos"] == {
+        "open_orders": [
+            {"state": state, "name": name, "count": 0}
+            for state, name in [
+                (SUBMITTED, "Submitted"),
+                (PAID, "Paid"),
+                (PREPARED, "Prepared"),
+                (PAYMENT_FAILED, "Payment Failed"),
+                (PAYMENT_FLAGGED, "Payment Flagged"),
+            ]
+        ],
+        "reviews_to_moderate": 0,
+        "products_out_of_stock": None,
+        "due_rating_mails": 0,
+    }
+    assert context["revenue"]["year"] == {"revenue": 0, "previous": 0, "change": None}
+    assert context["revenue"]["average_order_value"] is None
+    assert (list(context["latest_orders"]), context["top_products"]) == ([], [])
+    content = response.content.decode()
+    assert "No orders yet." in content
+    assert "No products sold in the last 30 days." in content
+
+
+def test_needs_few_queries_however_many_orders_there_are(manager, django_assert_max_num_queries):
+    lamp = product("Lamp", manage_stock_amount=True, stock_amount=0)
+    for i in range(20):
+        order(PAID, 10, local(2026, 12, 1, 9, i), items=[(lamp, 1)])
+
+    with django_assert_max_num_queries(12):
+        get(manager)

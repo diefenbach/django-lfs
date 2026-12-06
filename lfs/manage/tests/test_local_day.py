@@ -41,17 +41,17 @@ def test_predefined_customer_filter_starts_on_the_shops_day(manager, filter_type
     assert manager.session["customer-filters"]["start"] == start
 
 
-def test_dashboard_counts_the_orders_of_the_shops_month_and_year(manager):
+def test_dashboard_counts_the_revenue_of_the_shops_day_month_and_year(manager):
     address = Address.objects.create()
 
-    def order(at: datetime.datetime) -> None:
-        o = Order.objects.create(invoice_address=address, shipping_address=address)
+    def order(at: datetime.datetime, price: float) -> None:
+        o = Order.objects.create(invoice_address=address, shipping_address=address, price=price)
         Order.objects.filter(pk=o.pk).update(created=at)
 
-    order(timezone.make_aware(datetime.datetime(2026, 12, 1, 0, 10)))  # this month
-    order(timezone.make_aware(datetime.datetime(2026, 11, 30, 12, 0)))  # last month, this year
-    order(timezone.make_aware(datetime.datetime(2025, 12, 31, 23, 50)))  # last year
+    order(timezone.make_aware(datetime.datetime(2026, 12, 1, 0, 10)), 1)  # today
+    order(timezone.make_aware(datetime.datetime(2026, 11, 30, 12, 0)), 10)  # last month, this year
+    order(timezone.make_aware(datetime.datetime(2025, 12, 31, 23, 50)), 100)  # last year
 
-    context = manager.get(reverse("lfs_manage_dashboard")).context
+    revenue = manager.get(reverse("lfs_manage_dashboard")).context["revenue"]
 
-    assert (context["orders_this_month"], context["orders_this_year"]) == (1, 2)
+    assert [revenue[period]["revenue"] for period in ("today", "month", "year")] == [1, 1, 11]
