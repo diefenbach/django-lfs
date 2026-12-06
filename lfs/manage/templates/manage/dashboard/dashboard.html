@@ -88,16 +88,30 @@
             <section class="card border-0 shadow-sm">
                 <div class="card-body">
                     <h3 class="h6 card-title text-muted" id="revenue-chart-title">{% trans 'Revenue per day of the last 30 days' %}</h3>
-                    <svg role="img" aria-labelledby="revenue-chart-title" viewBox="-5 0 590 60" width="100%" class="d-block" style="overflow: visible;">
-                        <line x1="0" y1="54" x2="580" y2="54" stroke="var(--bs-border-color)" stroke-width="1"/>
-                        <polyline points="{{ revenue.chart_points }}" fill="none" stroke="var(--bs-primary)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-                        {% for day in revenue.days %}
-                        <circle cx="{{ day.x }}" cy="{{ day.y }}" r="2.5" fill="var(--bs-body-bg)" stroke="var(--bs-primary)" stroke-width="1.2"><title>{{ day.day|date:"SHORT_DATE_FORMAT" }}: {{ day.revenue|currency }}</title></circle>
-                        {% endfor %}
-                    </svg>
-                    <div class="d-flex justify-content-between small text-muted">
-                        <span>{{ revenue.days.0.day|date:"SHORT_DATE_FORMAT" }}</span>
-                        {% with last=revenue.days|last %}<span>{{ last.day|date:"SHORT_DATE_FORMAT" }}</span>{% endwith %}
+                    <div id="revenue-chart" class="d-flex">
+                        {# The value axis: labels at the best day, half of it and zero, level with the grid lines (6, 30 and 54 of 60). #}
+                        <div class="position-relative small text-muted text-end flex-shrink-0 me-2" style="width: 6.5rem;" aria-hidden="true">
+                            <span class="position-absolute end-0 text-nowrap" style="top: 10%; transform: translateY(-50%);">{{ revenue.chart_max|currency }}</span>
+                            <span class="position-absolute end-0 text-nowrap" style="top: 50%; transform: translateY(-50%);">{{ revenue.chart_half|currency }}</span>
+                            <span class="position-absolute end-0 text-nowrap" style="top: 90%; transform: translateY(-50%);">{{ 0|currency }}</span>
+                        </div>
+                        <div class="flex-grow-1">
+                            <svg role="img" aria-labelledby="revenue-chart-title" viewBox="-5 0 590 60" width="100%" class="d-block" style="overflow: visible;">
+                                <line x1="0" y1="6" x2="580" y2="6" stroke="var(--bs-border-color)" stroke-width="0.5" stroke-dasharray="3 3"/>
+                                <line x1="0" y1="30" x2="580" y2="30" stroke="var(--bs-border-color)" stroke-width="0.5" stroke-dasharray="3 3"/>
+                                <line x1="0" y1="54" x2="580" y2="54" stroke="var(--bs-border-color)" stroke-width="1"/>
+                                <polyline points="{{ revenue.chart_points }}" fill="none" stroke="var(--bs-primary)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+                                {% for day in revenue.days %}
+                                <circle cx="{{ day.x }}" cy="{{ day.y }}" r="2.5" fill="var(--bs-body-bg)" stroke="var(--bs-primary)" stroke-width="1.2"><title>{{ day.day|date:"SHORT_DATE_FORMAT" }}: {{ day.revenue|currency }}</title></circle>
+                                {% endfor %}
+                            </svg>
+                            {# The day axis: every fifth day counted back from today, under its point. #}
+                            <div class="position-relative small text-muted" style="height: 1.5em;" aria-hidden="true">
+                                {% for day in revenue.days %}{% if forloop.revcounter0|divisibleby:5 %}
+                                <span class="position-absolute text-nowrap" style="left: {% widthratio day.x|add:5 590 100 %}%; transform: translateX(-50%);">{{ day.day|date:"d.m." }}</span>
+                                {% endif %}{% endfor %}
+                            </div>
+                        </div>
                     </div>
                     <details class="mt-2">
                         <summary class="small">{% trans 'Show values' %}</summary>

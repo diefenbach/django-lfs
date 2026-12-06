@@ -84,7 +84,8 @@ class DayRevenue(TypedDict):
 class Revenue(TypedDict):
     """How the shop is going: revenue of today, this month and this year, the average order value of this year
     (None without orders) and the revenue per day of the last 30 days; ``chart_points`` is the SVG polyline
-    through their points."""
+    through their points, ``chart_max`` the revenue at the top of the chart (the best day) and ``chart_half`` the
+    revenue at its middle grid line."""
 
     today: PeriodRevenue
     month: PeriodRevenue
@@ -92,6 +93,8 @@ class Revenue(TypedDict):
     average_order_value: float | None
     days: list[DayRevenue]
     chart_points: str
+    chart_max: float
+    chart_half: float
 
 
 class TopProduct(TypedDict):
@@ -209,6 +212,8 @@ def get_revenue() -> Revenue:
         "average_order_value": sums["year"] / sums["year_count"] if sums["year_count"] else None,
         "days": days,
         "chart_points": " ".join(f"{d['x']},{d['y']}" for d in days),
+        "chart_max": best,
+        "chart_half": best / 2,
     }
 
 

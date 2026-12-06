@@ -322,3 +322,20 @@ def test_large_counts_are_shown_with_thousands_separators(manager):
     content = get(manager).content.decode()
 
     assert ">1,234<" in content
+
+
+def test_revenue_chart_labels_its_values_and_days(manager):
+    order(PAID, 100.02, local(2026, 12, 6, 9, 0))
+    order(PAID, 40, local(2026, 11, 20, 9, 0))
+
+    content = get(manager).content.decode()
+
+    chart = content.split('id="revenue-chart"')[1].split("</details>")[0].split("<details")[0]
+    # The value axis: the best day at the top, half of it, and zero.
+    assert "100.02 EUR" in chart
+    assert "50.01 EUR" in chart  # with its cents, not rounded to whole euros
+    assert "0.00 EUR" in chart
+    # The day axis: every fifth day counted back from today.
+    for label in ("06.12.", "01.12.", "26.11.", "21.11.", "16.11.", "11.11."):
+        assert f">{label}<" in chart
+    assert ">07.12.<" not in chart and ">02.12.<" not in chart
