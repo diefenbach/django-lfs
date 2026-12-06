@@ -5,8 +5,9 @@ How to add a dashboard tile
 ===========================
 
 The tiles of the management dashboard are entries of the list ``TILES`` in ``lfs/manage/dashboard/tiles.py``. Each
-user chooses which of them they see and in which order (stored in ``lfs.manage.models.DashboardSettings``); the
-dashboard computes only the data of the tiles a user sees. A tile needs four things.
+user lays out their dashboard on a grid of four columns: which tiles they see, in which cell and how many columns
+wide (stored in ``lfs.manage.models.DashboardSettings``); the dashboard computes only the data of the tiles a user
+sees. A tile needs four things.
 
 1. A data function
 ==================
@@ -23,24 +24,24 @@ independent of how many orders or products the shop has. Describe what it return
 ============
 
 Add a template to ``lfs/manage/templates/manage/dashboard/tiles/``. It is rendered with ``tile`` (the ``Tile``)
-and ``data`` (what the tile's ``get_data`` returns) and brings its own column, so it decides its width. Use
-``tile.key`` as the id of the card (sorting posts these ids) and ``tile.title`` as its heading, and include
-``manage/dashboard/tile_controls.html`` after the heading: in the customize mode it adds the drag handle.
+and ``data`` (what the tile's ``get_data`` returns) into a cell of the grid, which decides its place and width, so
+the snippet has no column of its own: its root is the card, with ``h-100`` so that all tiles of a row are equally
+high. Use ``tile.key`` as the id of the card and ``tile.title`` as its heading, and include
+``manage/dashboard/tile_controls.html`` after the heading: in the customize mode it adds the width menu and the drag
+handle. The snippet must read well in one to four columns.
 
 .. code-block:: html+django
 
     {% load i18n %}
-    <div class="col-md-6 col-xl-3 mb-4">
-        <section id="{{ tile.key }}" class="card border-0 shadow-sm h-100">
-            <div class="card-header bg-primary-subtle d-flex align-items-center gap-2">
-                <h3 class="h6 card-title mb-0">{{ tile.title }}</h3>
-                {% include "manage/dashboard/tile_controls.html" %}
-            </div>
-            <div class="card-body">
-                <p class="h3 fw-bold">{{ data.count|floatformat:"0g" }}</p>
-            </div>
-        </section>
-    </div>
+    <section id="{{ tile.key }}" class="card border-0 shadow-sm h-100">
+        <div class="card-header bg-primary-subtle d-flex align-items-center gap-2">
+            <h3 class="h6 card-title mb-0">{{ tile.title }}</h3>
+            {% include "manage/dashboard/tile_controls.html" %}
+        </div>
+        <div class="card-body">
+            <p class="h3 fw-bold">{{ data.count|floatformat:"0g" }}</p>
+        </div>
+    </section>
 
 A tile that has nothing to show under some condition renders nothing then, as ``out_of_stock.html`` does when no
 product manages its stock. The sidebar of ``Customize`` lists it anyway, so it can be switched.
@@ -64,12 +65,18 @@ data of the snippet::
     Stored in the settings of every user who customizes the dashboard, so it must never change. Keys of tiles that
     no longer exist are ignored.
 
+``width``
+    The number of columns (1 to 4) the tile takes until a user changes it; 1 if left out. The charts and lists of
+    LFS take 2.
+
 ``default``
     ``True`` shows the tile to users who never customized their dashboard. Leave it ``False`` for a new tile, so
     the dashboard of existing shops does not change; users switch it on with ``Customize``. Users who already
     customized their dashboard see a new tile only after switching it on, whatever its default.
 
-The position in ``TILES`` is the tile's place in the default order and in the sidebar of ``Customize``. The tile
+The position in ``TILES`` is the tile's place in the default layout (each default tile goes into the first free
+cells it fits into) and in the sidebar of ``Customize``. A tile a user switches on goes into the first free cells of
+their grid. The tile
 ``new-customers`` is an example of a tile that is off by default.
 
 4. Tests and documentation

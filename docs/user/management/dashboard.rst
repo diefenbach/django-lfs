@@ -34,23 +34,41 @@ On a narrow window the header folds into a button that opens the menus and links
 Customizing the dashboard
 =========================
 
-Each user chooses which tiles they see and in which order; this changes only their own dashboard. Until a user
-customizes it, the dashboard shows the tiles described below in this order, except ``New customers of the last 30
-days``, which is off until you switch it on.
+Each user lays out their own dashboard: which tiles they see, where and how wide; this changes only their own
+dashboard. On a wide screen the dashboard is a grid of four columns, in which every tile has its place and takes
+one to four columns. Cells may stay free, and the tiles do not move up into them. On narrower screens the tiles
+follow each other in the order of the grid, row by row: on a medium screen a tile of one column takes half the
+width and a wider one the whole width; on a small screen every tile takes the whole width.
+
+Until a user customizes it, the dashboard shows the tiles described below in this order, the charts and lists two
+columns wide, except ``New customers of the last 30 days``, which is off until you switch it on.
 
 ``Customize``
     At the top right of the dashboard: switches into the customize mode. A sidebar on the right lists every tile
-    with a switch, and each tile on the dashboard gets a handle at the right of its header.
+    with a switch. Each tile on the dashboard gets a button with its width (such as ``2/4``) and a handle at the
+    right of its header, and the free cells of the grid are shown as dashed boxes (on a wide screen only).
 
 Switching tiles on and off
-    In the sidebar. The dashboard changes at once; a tile you switch on is added at the top, the others keep their
-    place.
+    In the sidebar. The dashboard changes at once: a tile you switch on goes into the first free cells it fits
+    into, row by row from the top left (into a new row at the bottom when there are none); the cells of a tile you
+    switch off stay free. The other tiles keep their place.
 
-Sorting
-    Drag a tile by its handle to any other place on the dashboard. The new order is saved at once.
+Moving
+    Drag a tile by its handle onto another tile or onto a free cell. Dropped on another tile, the two swap their
+    places and their widths: a wide tile dropped on a small one becomes small, and the small one wide. Change the
+    widths afterwards if you like. Dropped on a free cell, the tile keeps its width and stands there, and its old
+    cells stay free; a tile dropped so far to the right that it would reach out of the grid moves to the left until
+    it fits. A tile in its way moves into its old place if it fits there, or else to the next free cells behind its
+    own place. Every change is saved at once.
 
-``Reset``
-    At the bottom of the sidebar: restores the default tiles in their default order.
+Width
+    Click the width button of a tile and choose ``1 column`` to ``4 columns``. A tile that gets wider takes the
+    cells to its right (or starts further left when it would reach out of the grid); a tile standing there moves
+    on to the next free cells behind its place, into a new row at the bottom when there are none. A tile that
+    gets narrower keeps its place, and the cells it no longer takes stay free.
+
+``Default``
+    At the bottom of the sidebar: restores the default tiles in their default places and widths.
 
 ``Done``
     Leaves the customize mode. Everything is saved already.

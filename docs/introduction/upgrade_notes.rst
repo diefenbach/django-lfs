@@ -14,8 +14,9 @@ Upgrading from 1.9.0 to 1.9.1
 
 #. Each dashboard tile has its own template in ``manage/dashboard/tiles/``; ``manage/dashboard/dashboard.html`` only
    includes ``manage/dashboard/tiles.html``, and ``manage/dashboard/revenue_tile.html`` is now
-   ``manage/dashboard/tiles/revenue.html``. If your project overrides one of them, move your changes to the new
-   templates.
+   ``manage/dashboard/tiles/revenue.html``. The tiles stand on a grid (``manage/dashboard/grid.html``) that decides
+   their place and width, so a tile template has no column (``col-*``) of its own any more. If your project
+   overrides one of them, move your changes to the new templates.
 
 Upgrading from 1.8 to 1.9
 =========================
