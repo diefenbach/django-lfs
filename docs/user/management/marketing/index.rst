@@ -9,6 +9,6 @@ This section describes the management interfaces of the ``Marketing`` menu.
 
    featured.rst
    topseller.rst
-   discounts.rst
    vouchers.rst
+   discounts.rst
    rating_mails.rst

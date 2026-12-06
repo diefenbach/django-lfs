@@ -80,6 +80,10 @@ a:hover { color: var(--pine); }
   color: var(--bolt); font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;
   text-transform: none; letter-spacing: 0; margin-top: 18px;
 }
+/* Each caption starts a section of the sidebar (Introduction, Concepts, Management Interface, ...). */
+.wy-menu-vertical p.caption {
+  font-size: 1.05rem; margin-top: 22px; padding-top: 14px; border-top: 1px solid rgba(233, 238, 232, 0.18);
+}
 .wy-menu-vertical a { color: #c3d0c8; }
 .wy-menu-vertical a:hover { background: rgba(233, 238, 232, 0.08); color: var(--paper); }
 .wy-menu-vertical li.current { background: var(--sage); }
