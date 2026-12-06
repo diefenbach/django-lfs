@@ -1,0 +1,88 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2009-2026, Kai Diefenbach, et al.
+# This file is distributed under the same license as the django-lfs package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-lfs 1.8\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 12:20+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: django-lfs\n"
+"Language: de\n"
+"Language-Team: German\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Categories"
+msgstr "Kategorien"
+
+msgid "This section describes the concepts of categories."
+msgstr "Dieser Abschnitt beschreibt das Konzept der Kategorien."
+
+msgid "Overview"
+msgstr "Überblick"
+
+msgid ""
+"Categories are used to structure the :doc:`products <products>` of the "
+"shop."
+msgstr "Kategorien gliedern die :doc:`Produkte <products>` des Shops."
+
+msgid ""
+"Every category can have either one or no parent category. In this way the"
+" category tree is built, which serves as the essential navigation of the "
+"shop. If a category has no parent category, it is considered a top level "
+"category."
+msgstr ""
+"Jede Kategorie hat entweder eine oder keine übergeordnete Kategorie. So "
+"entsteht der Kategoriebaum, der die wichtigste Navigation des Shops "
+"bildet. Eine Kategorie ohne übergeordnete Kategorie ist eine "
+"Hauptkategorie."
+
+msgid ""
+"Every category can have an arbitrary amount of products and/or sub "
+"categories. What of these are displayed depends on the selected template "
+"(``Category with products`` or ``Category with subcategories``)."
+msgstr ""
+"Jede Kategorie kann beliebig viele Produkte und/oder Unterkategorien "
+"haben. Welche davon angezeigt werden, hängt von der gewählten Schablone "
+"ab (``Kategorie mit Produkten`` oder ``Kategorie mit Unterkategorien``)."
+
+msgid ""
+"Each category can have several assigned :doc:`portlets <portlets>`. By "
+"default the portlets are inherited from the parent category or from the "
+"shop preferences (in case of top level categories). This can be blocked "
+"per :term:`slot`."
+msgstr ""
+"Jeder Kategorie können mehrere :doc:`Portlets <portlets>` zugeordnet "
+"werden. Standardmäßig erbt sie die Portlets von der übergeordneten "
+"Kategorie oder, bei Hauptkategorien, aus den Shop-Einstellungen. Das "
+"lässt sich pro :term:`Slot <slot>` unterbinden."
+
+msgid ""
+"In addition :doc:`static blocks <static_blocks>` can be assigned to a "
+"category, displayed above and below its products or sub categories."
+msgstr ""
+"Außerdem können einer Kategorie :doc:`statische Blöcke <static_blocks>` "
+"zugeordnet werden, die über und unter ihren Produkten oder "
+"Unterkategorien angezeigt werden."
+
+msgid ""
+"Please see the description of the :doc:`Category Management Interface "
+"</user/management/catalog/categories>` in order to see more details of "
+"the information categories provide."
+msgstr ""
+"Welche Informationen eine Kategorie bietet, beschreibt der Abschnitt "
+":doc:`Kategorien in der Verwaltung </user/management/catalog/categories>`"
+" im Detail."
+
+msgid "See Also"
+msgstr "Siehe auch"
+
+msgid ":doc:`Category Management Interface </user/management/catalog/categories>`"
+msgstr ":doc:`Kategorien in der Verwaltung </user/management/catalog/categories>`"
+
