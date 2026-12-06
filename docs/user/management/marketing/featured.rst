@@ -12,13 +12,13 @@ want to show prominently, e.g. in the featured products portlet.
 
 Select products
     Click a row to select it. Ctrl+click (Cmd+click on a Mac) adds a row to the selection or removes it from it;
-    Shift+click selects all rows from the row clicked last to this one. Selected rows are highlighted. A plain click
-    on a product's name opens the product.
+    Shift+click selects all rows from the row clicked last to this one. Selected rows are highlighted. A double
+    click on a row opens the product.
 
 Add featured products
     In the section on the left (searchable by name, filtered by category) select the products and drag them into the
-    featured products on the right, to the position where they belong. Or check their boxes and click ``Add to
-    Featured Products``; then they are added at the end.
+    featured products on the right, to the position where they belong, or below the last row to add them at the end.
+    Or check their boxes and click ``Add to Featured Products``; then they are added at the end.
 
 Sort featured products
     Select one or more featured products and drag them to their new position.

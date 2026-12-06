@@ -7,9 +7,10 @@ HISTORY
 Added
 
 * Management: on the Topseller and Featured pages, products are picked by drag and drop. Rows are selected like in
-  a file manager (click, Ctrl/Cmd+click, Shift+click) and dragged together from the products into the list at the
-  position where they belong, back to the products to remove them, or within the list to sort them; each change is
-  saved at once. Checking boxes and using the buttons still works.
+  a file manager (click, Ctrl/Cmd+click, Shift+click; a double click opens the product) and dragged together from
+  the products into the list at the position where they belong (below the last row for the end), back to the
+  products to remove them, or within the list to sort them; each change is saved at once. Checking boxes and using
+  the buttons still works.
 
 Changed
 
