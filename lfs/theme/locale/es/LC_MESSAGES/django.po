@@ -1,20 +1,20 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
-# 
+#
 # Translators:
 msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
-"Report-Msgid-Bugs-To: https://bitbucket.org/diefenbach/django-lfs/issues\n"
-"POT-Creation-Date: 2011-11-28 08:22-0600\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 14:14+0100\n"
 "PO-Revision-Date: 2011-11-28 15:06+0000\n"
 "Last-Translator: diefenbach <kai.diefenbach@iqpp.de>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: es\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
 
 #: templates/404.html:9 templates/500.html:4
@@ -29,399 +29,418 @@ msgstr "La página pedida no se puede encontrar"
 msgid "An error has occured. Please try again in a minute."
 msgstr "Ha sucedido un error. Por favor, prueba de nuevo en un minuto."
 
-#: templates/lfs/base.html:73 templates/lfs/base.html.py:76
-#: templates/lfs/base.html:79 templates/lfs/base.html.py:82
-msgid "Manage"
-msgstr "Gestionar"
+#: templates/lfs/base.html:29
+msgid "Skip to content"
+msgstr "Ir al contenido"
 
-#: templates/lfs/base.html:87
-msgid "Logout"
-msgstr "Salir"
+#: templates/lfs/base.html:45 templates/lfs/base.html:161
+#: templates/lfs_theme/categories_footer.html:4
+#: templates/lfs_theme/mobile_menu.html:5 templates/lfs_theme/top_nav.html:39
+msgid "Categories"
+msgstr "Categorías"
 
-#: templates/lfs/base.html:88 templates/lfs/customer/base.html:8
-msgid "My account"
-msgstr "Mi cuenta"
-
-#: templates/lfs/base.html:91 templates/lfs/checkout/login.html:6
-#: templates/lfs/checkout/login.html:12 templates/lfs/checkout/login.html:21
-#: templates/lfs/checkout/login.html:53 templates/lfs/customer/login.html:6
-#: templates/lfs/customer/login.html:12 templates/lfs/customer/login.html:21
-#: templates/lfs/customer/login.html:53
-msgid "Login"
-msgstr "Entrar"
-
-#: templates/lfs/base.html:95 templates/lfs/search/search_results.html:18
+#: templates/lfs/base.html:51 templates/lfs/base.html:52
+#: templates/lfs/search/search_results.html:17
+#: templates/lfs/search/search_results.html:23
+#: templates/lfs/search/search_results.html:24
 msgid "Search"
 msgstr "Buscar"
 
-#: templates/lfs/base.html:102 templates/lfs/catalog/sorting.html:18
-#: templates/lfs/search/search_results.html:26
-msgid "Go!"
-msgstr "Ir!"
+#: templates/lfs/base.html:66 templates/lfs/base.html:70
+#: templates/lfs/customer/base.html:8 templates/lfs/customer/base.html:9
+msgid "My account"
+msgstr "Mi cuenta"
 
-#: templates/lfs/base.html:177
+#: templates/lfs/base.html:74 templates/lfs/base.html:76
+#: templates/lfs/base.html:78 templates/lfs/base.html:80
+msgid "Manage"
+msgstr "Gestionar"
+
+#: templates/lfs/base.html:88
+msgid "Logout"
+msgstr "Salir"
+
+#: templates/lfs/base.html:94 templates/lfs/checkout/login.html:7
+#: templates/lfs/checkout/login.html:13 templates/lfs/checkout/login.html:22
+#: templates/lfs/checkout/login.html:54 templates/lfs/customer/login.html:6
+#: templates/lfs/customer/login.html:12 templates/lfs/customer/login.html:24
+#: templates/lfs/customer/login.html:50
+msgid "Login"
+msgstr "Entrar"
+
+#: templates/lfs/base.html:98 templates/lfs/cart/cart.html:5
+#: templates/lfs/cart/cart.html:11 templates/lfs/portlets/cart.html:7
+msgid "Cart"
+msgstr "Cesta"
+
+#: templates/lfs/base.html:111
+msgid "Breadcrumb"
+msgstr "Ruta de navegación"
+
+#: templates/lfs/base.html:131 templates/lfs/catalog/product_base.html:47
+msgid "Close"
+msgstr "Cerrar"
+
+#: templates/lfs/base.html:184
+msgid "Legal"
+msgstr "Aviso legal"
+
+#: templates/lfs/base.html:190
 msgid "Powered by"
 msgstr "Patrocinado por"
 
-#: templates/lfs/base.html:179
-msgid "is a product of"
-msgstr "es un producto de"
-
-#: templates/lfs/base.html:180
-msgid "by"
-msgstr "por "
-
-#: templates/lfs/base.html:180
-msgid "All rights reserved"
-msgstr "Todos los derechos reservados"
-
-#: templates/lfs/base.html:182
-msgid "Distributed under the"
-msgstr "Distribuido bajo"
-
-#: templates/lfs/base.html:182
-msgid "BSD-License"
-msgstr "BSD-License"
-
-#: templates/lfs/cart/added_to_cart.html:10
+#: templates/lfs/cart/added_to_cart.html:8
 msgid "Added to cart"
 msgstr "Añadir a la cesta"
 
 #: templates/lfs/cart/added_to_cart.html:15
-msgid "This products have been added to cart"
-msgstr "Estos productos han sido añadidos a la cesta"
-
-#: templates/lfs/cart/added_to_cart.html:17
 msgid "This product has been added to cart"
-msgstr "Este producto han sido añadidos a la cesta"
+msgid_plural "These products have been added to cart"
+msgstr[0] "Este producto se ha añadido a la cesta"
+msgstr[1] "Estos productos se han añadido a la cesta"
 
-#: templates/lfs/cart/added_to_cart.html:25
-#: templates/lfs/catalog/products/product_inline.html:274
-msgid "Accessories"
-msgstr "Accesorios"
+#: templates/lfs/cart/added_to_cart.html:23
+#: templates/lfs/cart/cart_inline.html:193
+#: templates/lfs/cart/cart_inline.html:206
+#: templates/reviews/already_rated.html:14 templates/reviews/thank_you.html:29
+msgid "Continue shopping"
+msgstr "Seguir comprando"
 
-#: templates/lfs/cart/added_to_cart.html:29
-#: templates/lfs/catalog/products/product_inline.html:203
-#: templates/lfs/catalog/products/product_inline.html:278
-#: templates/lfs/mail/order_received_mail.html:209
-#: templates/lfs/mail/order_sent_mail.html:198
-#: templates/lfs/mail/review_added_mail.html:19
-#: templates/lfs/order/lfs_order_tmpl.html:163
-msgid "Name"
-msgstr "Nombre"
-
-#: templates/lfs/cart/added_to_cart.html:32
-#: templates/lfs/cart/added_to_cart_items.html:9
-#: templates/lfs/catalog/products/product_inline.html:159
-#: templates/lfs/catalog/products/product_inline.html:279
-msgid "Quantity"
-msgstr "Cantidad"
-
-#: templates/lfs/cart/added_to_cart.html:35
-#: templates/lfs/catalog/products/product_inline.html:211
-#: templates/lfs/catalog/products/product_inline.html:280
-#: templates/lfs/customer/orders.html:44
-#: templates/lfs/mail/order_received_mail.html:215
-#: templates/lfs/mail/order_sent_mail.html:204
-#: templates/lfs/order/lfs_order_tmpl.html:169
-#: templates/lfs/portlets/filter.html:59
-#: templates/lfs/search/search_results.html:50
-#: templates/tagging/product_list.html:16
-msgid "Price"
-msgstr "Precio"
-
-#: templates/lfs/cart/added_to_cart.html:38
-#: templates/lfs/cart/added_to_cart_items.html:18
-#: templates/lfs/cart/added_to_cart_items.html:80
-#: templates/lfs/cart/cart_inline.html:44
-#: templates/lfs/cart/cart_inline.html:246
-#: templates/lfs/catalog/products/product_inline.html:281
-#: templates/lfs/checkout/checkout_cart_inline.html:36
-#: templates/lfs/checkout/checkout_cart_inline.html:181
-#: templates/lfs/mail/order_received_mail.html:80
-#: templates/lfs/mail/order_received_mail.html:218
-#: templates/lfs/mail/order_sent_mail.html:81
-#: templates/lfs/mail/order_sent_mail.html:207
-#: templates/lfs/order/lfs_order_tmpl.html:47
-#: templates/lfs/order/lfs_order_tmpl.html:172
-msgid "Total"
-msgstr "Total"
-
-#: templates/lfs/cart/added_to_cart.html:62
-msgid "Add"
-msgstr "Añadir"
-
-#: templates/lfs/cart/added_to_cart.html:73
-#: templates/lfs/cart/cart_inline.html:280
-#: templates/lfs/checkout/empty_page_checkout.html:6
-#: templates/lfs/checkout/empty_page_checkout.html:12
-#: templates/lfs/checkout/login.html:92 templates/lfs/checkout/login.html:102
-#: templates/lfs/checkout/one_page_checkout.html:5
-#: templates/lfs/checkout/one_page_checkout.html:11
+#: templates/lfs/cart/added_to_cart.html:24
+#: templates/lfs/cart/cart_inline.html:197 templates/lfs/checkout/login.html:93
+#: templates/lfs/checkout/login.html:103
+#: templates/lfs/checkout/new_addresses.html:4
+#: templates/lfs/checkout/new_addresses.html:9
+#: templates/lfs/checkout/new_check_and_pay.html:4
+#: templates/lfs/checkout/new_check_and_pay.html:9
+#: templates/lfs/checkout/new_payment_and_shipping.html:4
+#: templates/lfs/checkout/new_payment_and_shipping.html:9
 msgid "Checkout"
 msgstr "Comprar"
 
-#: templates/lfs/cart/added_to_cart.html:77
-#: templates/lfs/checkout/one_page_checkout.html:261
-#: templates/lfs/portlets/cart.html:10 templates/lfs/portlets/cart.html:35
-msgid "Go to cart"
-msgstr "Ir a la cesta"
+#: templates/lfs/cart/added_to_cart.html:28
+#: templates/lfs/catalog/products/product_inline.html:410
+#: templates/lfs/catalog/products/product_inline.html:448
+msgid "Accessories"
+msgstr "Accesorios"
 
-#: templates/lfs/cart/added_to_cart.html:81
-#: templates/lfs/cart/cart_inline.html:284
-#: templates/lfs/cart/cart_inline.html:297
-#: templates/lfs/checkout/empty_page_checkout.html:21
-#: templates/lfs/contact/contact_form_sent.html:20
-msgid "Go on shopping"
-msgstr "Seguir comprando"
+#: templates/lfs/cart/added_to_cart.html:46
+msgid "Configure"
+msgstr "Configurar"
 
-#: templates/lfs/cart/added_to_cart_items.html:6
-#: templates/lfs/cart/cart_inline.html:32
-#: templates/lfs/checkout/checkout_cart_inline.html:24
-#: templates/lfs/mail/review_added_mail.html:14
-#: templates/lfs/search/search_results.html:47
-#: templates/tagging/product_list.html:14
-msgid "Product"
-msgstr "Producto"
+#: templates/lfs/cart/added_to_cart.html:58
+msgid "Add"
+msgstr "Añadir"
 
-#: templates/lfs/cart/added_to_cart_items.html:12
-#: templates/lfs/cart/cart_inline.html:38
-#: templates/lfs/checkout/checkout_cart_inline.html:30
-msgid "Net Price"
-msgstr ""
+#: templates/lfs/cart/added_to_cart_items.html:43
+#: templates/lfs/cart/cart_inline.html:29
+#: templates/lfs/cart/cart_inline.html:101
+#: templates/lfs/cart/cart_inline.html:175
+#: templates/lfs/checkout/checkout_cart_inline.html:19
+#: templates/lfs/checkout/checkout_cart_inline.html:57
+#: templates/lfs/checkout/checkout_cart_inline.html:195
+#: templates/lfs/checkout/thank_you_page.html:38
+#: templates/lfs/checkout/thank_you_page.html:73
+#: templates/lfs/customer/order.html:81
+#: templates/lfs/mail/order_details.html:65
+#: templates/lfs/mail/order_details.html:185
+#: templates/lfs/mail/order_details.txt:11
+#: templates/lfs/mail/order_details.txt:37
+#: templates/lfs/order/lfs_order_tmpl.html:49
+#: templates/lfs/order/lfs_order_tmpl.html:130
+msgid "Total"
+msgstr "Total"
 
-#: templates/lfs/cart/added_to_cart_items.html:15
-#: templates/lfs/cart/cart_inline.html:41
-#: templates/lfs/checkout/checkout_cart_inline.html:33
-msgid "VAT"
-msgstr ""
-
-#: templates/lfs/cart/cart.html:6 templates/lfs/cart/cart.html.py:12
-#: templates/lfs/portlets/cart.html:12 templates/lfs/portlets/cart.html:16
-msgid "Cart"
-msgstr "Cesta"
-
-#: templates/lfs/cart/cart_inline.html:6
-#: templates/lfs/cart/cart_inline.html:154
-#: templates/lfs/checkout/checkout_cart_inline.html:127
-#: templates/lfs/mail/order_received_mail.html:273
-#: templates/lfs/mail/order_sent_mail.html:259
-msgid "Voucher"
-msgstr ""
-
-#: templates/lfs/cart/cart_inline.html:22
+#: templates/lfs/cart/cart_inline.html:10
 msgid "Your Cart"
 msgstr "Tu Cesta"
 
-#: templates/lfs/cart/cart_inline.html:35
-#: templates/lfs/checkout/checkout_cart_inline.html:27
-#: templates/lfs/mail/order_received_mail.html:212
-#: templates/lfs/mail/order_sent_mail.html:201
-#: templates/lfs/order/lfs_order_tmpl.html:166
+#: templates/lfs/cart/cart_inline.html:17
+#: templates/lfs/catalog/products/product_inline.html:402
+#: templates/lfs/checkout/checkout_cart_inline.html:7
+msgid "Description"
+msgstr "Descripción"
+
+#: templates/lfs/cart/cart_inline.html:20
+#: templates/lfs/cart/cart_inline.html:74
+#: templates/lfs/cart/cart_inline.html:75
+#: templates/lfs/checkout/checkout_cart_inline.html:10
+#: templates/lfs/checkout/checkout_cart_inline.html:37
+#: templates/lfs/mail/order_details.html:200
+#: templates/lfs/mail/order_details.txt:35
+#: templates/lfs/order/lfs_order_tmpl.html:124
 msgid "Amount"
 msgstr "Cantidad"
 
-#: templates/lfs/cart/cart_inline.html:121
-msgid "Delete item"
-msgstr "Borrar elemento"
+#: templates/lfs/cart/cart_inline.html:23
+#: templates/lfs/cart/cart_inline.html:125
+#: templates/lfs/cart/cart_inline.html:152
+#: templates/lfs/checkout/checkout_cart_inline.html:13
+#: templates/lfs/checkout/checkout_cart_inline.html:75
+#: templates/lfs/checkout/checkout_cart_inline.html:108
+msgid "Net Price"
+msgstr "Precio neto"
 
-#: templates/lfs/cart/cart_inline.html:176
-msgid "Country"
-msgstr "Ciudad"
+#: templates/lfs/cart/cart_inline.html:26
+#: templates/lfs/cart/cart_inline.html:97
+#: templates/lfs/cart/cart_inline.html:129
+#: templates/lfs/cart/cart_inline.html:158
+#: templates/lfs/checkout/checkout_cart_inline.html:16
+#: templates/lfs/checkout/checkout_cart_inline.html:53
+#: templates/lfs/checkout/checkout_cart_inline.html:81
+#: templates/lfs/checkout/checkout_cart_inline.html:114
+#: templates/lfs/checkout/checkout_cart_inline.html:146
+#: templates/lfs/checkout/checkout_cart_inline.html:176
+msgid "VAT"
+msgstr "IVA"
 
-#: templates/lfs/cart/cart_inline.html:195
-#: templates/lfs/checkout/checkout_cart_inline.html:147
-#: templates/lfs/checkout/one_page_checkout.html:58
-#: templates/lfs/mail/order_received_mail.html:290
-#: templates/lfs/mail/order_sent_mail.html:276
-#: templates/lfs/order/lfs_order_tmpl.html:217
-#: templates/lfs/shipping/shipping_portlet.html:6
-msgid "Shipping"
-msgstr "Envío"
+#: templates/lfs/cart/cart_inline.html:83
+msgid "pcs."
+msgstr "ud."
 
-#: templates/lfs/cart/cart_inline.html:220
-#: templates/lfs/checkout/checkout_cart_inline.html:164
-#: templates/lfs/checkout/payment_inline.html:3
-#: templates/lfs/mail/order_received_mail.html:305
-#: templates/lfs/mail/order_sent_mail.html:291
-#: templates/lfs/order/lfs_order_tmpl.html:232
-msgid "Payment"
-msgstr "Pago"
+#: templates/lfs/cart/cart_inline.html:93
+#: templates/lfs/checkout/checkout_cart_inline.html:48
+#: templates/lfs/checkout/checkout_cart_inline.html:140
+#: templates/lfs/checkout/checkout_cart_inline.html:170
+msgid "Price net"
+msgstr "Precio neto"
 
-#: templates/lfs/cart/cart_inline.html:259
-#: templates/lfs/checkout/checkout_cart_inline.html:188
-#: templates/lfs/mail/order_received_mail.html:326
-#: templates/lfs/mail/order_sent_mail.html:312
-#: templates/lfs/order/lfs_order_tmpl.html:253
+#: templates/lfs/cart/cart_inline.html:104
+msgid "Remove"
+msgstr "Quitar"
+
+#: templates/lfs/cart/cart_inline.html:107
+#: templates/lfs/checkout/new_check_and_pay.html:103
+msgid "Loading..."
+msgstr "Cargando…"
+
+#: templates/lfs/cart/cart_inline.html:133
+#: templates/lfs/cart/cart_inline.html:163
+#: templates/lfs/checkout/checkout_cart_inline.html:89
+#: templates/lfs/checkout/checkout_cart_inline.html:120
+#: templates/lfs/checkout/checkout_cart_inline.html:152
+#: templates/lfs/checkout/checkout_cart_inline.html:182
+msgid "Gross price"
+msgstr "Precio bruto"
+
+#: templates/lfs/cart/cart_inline.html:147
+#: templates/lfs/checkout/checkout_cart_inline.html:104
+#: templates/lfs/checkout/thank_you_page.html:70
+#: templates/lfs/mail/order_details.html:219
+#: templates/lfs/mail/order_details.txt:38
+msgid "Voucher"
+msgstr "Vale"
+
+#: templates/lfs/cart/cart_inline.html:181
+#: templates/lfs/checkout/checkout_cart_inline.html:201
+#: templates/lfs/checkout/thank_you_page.html:75
+#: templates/lfs/customer/order.html:83
+#: templates/lfs/mail/order_details.html:254
+#: templates/lfs/mail/order_details.txt:43
+#: templates/lfs/order/lfs_order_tmpl.html:210
 msgid "Inclusive VAT"
 msgstr "Impuestos incluidos"
 
-#: templates/lfs/cart/cart_inline.html:272
-msgid "Total delivery time"
-msgstr "Tiempo total de entrega"
+#: templates/lfs/cart/cart_inline.html:187
+msgid "plus shipping costs"
+msgstr "más gastos de envío"
 
-#: templates/lfs/cart/cart_inline.html:293
+#: templates/lfs/cart/cart_inline.html:204
 msgid "Your Cart is empty"
 msgstr "Tu cesta está vacia"
 
-#: templates/lfs/catalog/breadcrumbs.html:3 templates/lfs/shop/shop.html:6
-#: templates/registration/password_reset_done.html:10
-#: templates/registration/password_reset_form.html:11
-msgid "You are here:"
-msgstr "Tu estás aquí:"
-
-#: templates/lfs/catalog/breadcrumbs.html:6 templates/lfs/shop/menu.html:3
-#: templates/lfs/shop/shop.html:8 templates/lfs/shop/tabs.html:7
+#: templates/lfs/catalog/breadcrumbs.html:3
+#: templates/lfs/catalog/breadcrumbs.html:30 templates/lfs/shop/menu.html:3
+#: templates/lfs/shop/shop.html:45 templates/lfs/shop/tabs.html:7
+#: templates/registration/password_reset_complete.html:13
+#: templates/registration/password_reset_confirm.html:13
 #: templates/registration/password_reset_done.html:13
-#: templates/registration/password_reset_form.html:14
+#: templates/registration/password_reset_form.html:15
 msgid "Home"
 msgstr "Inicio"
 
-#: templates/lfs/catalog/packing_result.html:4
-msgid "This complies to"
-msgstr ""
+#: templates/lfs/catalog/breadcrumbs.html:29 templates/lfs/shop/shop.html:44
+#: templates/registration/password_reset_complete.html:10
+#: templates/registration/password_reset_confirm.html:10
+#: templates/registration/password_reset_done.html:10
+#: templates/registration/password_reset_form.html:12
+msgid "You are here:"
+msgstr "Tu estás aquí:"
 
-#: templates/lfs/catalog/packing_result.html:5
-msgid "Pieces"
-msgstr ""
+#: templates/lfs/catalog/categories/product/default.html:14
+msgid "No products were found for this filter."
+msgstr "No se han encontrado productos para este filtro."
 
-#: templates/lfs/catalog/packing_result.html:6
-msgid "and costs"
-msgstr ""
+#: templates/lfs/catalog/categories/product/default.html:36
+#: templates/lfs/catalog/categories/product/default.html:51
+#: templates/lfs/shop/shop.html:75 templates/lfs/shop/shop.html:90
+msgid "from"
+msgstr "desde"
 
-#: templates/lfs/catalog/product_base.html:37
-#: templates/lfs/customer/order.html:19
-msgid "Back to overview"
-msgstr "Volver a resumen"
+#: templates/lfs/catalog/categories/product/default.html:60
+#: templates/lfs/catalog/products/product_inline.html:378
+#: templates/lfs/portlets/featured.html:19
+#: templates/lfs/portlets/featured.html:49
+#: templates/lfs/portlets/forsale.html:20
+#: templates/lfs/portlets/forsale.html:50 templates/lfs/portlets/latest.html:19
+#: templates/lfs/portlets/latest.html:49
+#: templates/lfs/search/search_results.html:82 templates/lfs/shop/shop.html:98
+msgid "*inc. VAT"
+msgstr "*Imp. incl."
 
-#: templates/lfs/catalog/product_base.html:52
-msgid "Tags"
-msgstr "Tags"
+#: templates/lfs/catalog/categories/product/default.html:63
+#: templates/lfs/catalog/products/product_inline.html:380
+#: templates/lfs/portlets/featured.html:21
+#: templates/lfs/portlets/featured.html:51
+#: templates/lfs/portlets/forsale.html:22
+#: templates/lfs/portlets/forsale.html:52 templates/lfs/portlets/latest.html:21
+#: templates/lfs/portlets/latest.html:51
+#: templates/lfs/search/search_results.html:84 templates/lfs/shop/shop.html:100
+msgid "*exc. VAT"
+msgstr "*IVA no incluido, más gastos de envío"
 
-#: templates/lfs/catalog/product_base.html:63
-msgid "Tag cloud"
-msgstr "Tag cloud"
+#: templates/lfs/catalog/categories/product/products_navigation.html:7
+msgid "Pagination"
+msgstr "Paginación"
 
-#: templates/lfs/catalog/product_navigation.html:5
-#: templates/lfs/catalog/product_navigation.html:7
-msgid "Previous product"
-msgstr "Producto previo"
+#: templates/lfs/catalog/categories/product/products_navigation.html:11
+msgid "First page"
+msgstr "Primera página"
 
-#: templates/lfs/catalog/product_navigation.html:9
-msgid "of"
-msgstr "de"
-
-#: templates/lfs/catalog/product_navigation.html:11
-#: templates/lfs/catalog/product_navigation.html:13
-msgid "Next product"
-msgstr "Siguiente producto"
-
-#: templates/lfs/catalog/sorting.html:9
-msgid "Price ascending"
-msgstr "Precio ascendente"
-
-#: templates/lfs/catalog/sorting.html:11
-msgid "Price descending"
-msgstr "Precio descendiente"
-
-#: templates/lfs/catalog/sorting.html:13
-msgid "Name ascending"
-msgstr "Nombre ascendiente"
-
-#: templates/lfs/catalog/sorting.html:15
-msgid "Name descending"
-msgstr "Nombre descendiente"
-
-#: templates/lfs/catalog/categories/category/default.html:28
-#: templates/lfs/catalog/categories/product/default.html:81
-#: templates/lfs/search/search_results.html:98
-msgid "Details"
-msgstr "Detalles"
-
-#: templates/lfs/catalog/categories/product/default.html:6
-#: templates/lfs/catalog/categories/product/default.html:8
+#: templates/lfs/catalog/categories/product/products_navigation.html:16
 #: templates/pagination/pagination.html:5
 #: templates/pagination/pagination.html:7
 msgid "Previous page"
 msgstr "Página previa"
 
-#: templates/lfs/catalog/categories/product/default.html:22
-msgid "Products"
-msgstr "Productos"
-
-#: templates/lfs/catalog/categories/product/default.html:29
-#: templates/lfs/catalog/categories/product/default.html:31
+#: templates/lfs/catalog/categories/product/products_navigation.html:47
 #: templates/pagination/pagination.html:21
 #: templates/pagination/pagination.html:23
 msgid "Next page"
 msgstr "Siguiente página"
 
-#: templates/lfs/catalog/categories/product/default.html:73
-#: templates/lfs/catalog/products/product_inline.html:69
-#: templates/lfs/catalog/products/product_inline.html:81
-#: templates/lfs/portlets/featured.html:20
-#: templates/lfs/portlets/featured.html:49
-#: templates/lfs/portlets/forsale.html:21
-#: templates/lfs/portlets/forsale.html:51
-#: templates/lfs/search/search_results.html:90
-msgid "*inc. VAT"
-msgstr "*Imp. incl."
+#: templates/lfs/catalog/categories/product/products_navigation.html:52
+msgid "Last page"
+msgstr "Última página"
 
-#: templates/lfs/catalog/categories/product/default.html:75
-#: templates/lfs/catalog/products/product_inline.html:71
-#: templates/lfs/catalog/products/product_inline.html:83
-#: templates/lfs/portlets/featured.html:22
-#: templates/lfs/portlets/featured.html:51
-#: templates/lfs/portlets/forsale.html:23
-#: templates/lfs/portlets/forsale.html:53
-msgid "*exc. VAT"
-msgstr ""
+#: templates/lfs/catalog/category_base.html:5
+#: templates/lfs/catalog/category_base.html:19
+#, python-format
+msgid "page %(page_no)s"
+msgstr "página %(page_no)s"
 
-#: templates/lfs/catalog/products/product_inline.html:172
-msgid "Add to cart"
-msgstr "Añadir a cesta"
+#: templates/lfs/catalog/packing_result.html:3
+msgid "This complies to"
+msgstr "Esto corresponde a"
 
-#: templates/lfs/catalog/products/product_inline.html:182
-msgid "Send request"
-msgstr ""
+#: templates/lfs/catalog/packing_result.html:4
+msgid "and costs"
+msgstr "y cuesta"
 
-#: templates/lfs/catalog/products/product_inline.html:194
+#: templates/lfs/catalog/products/product_inline.html:148
+#, python-format
+msgid "Image %(number)s"
+msgstr "Imagen %(number)s"
+
+#: templates/lfs/catalog/products/product_inline.html:290
 msgid "Variants"
 msgstr "Variantes"
 
-#: templates/lfs/checkout/checkout_cart_inline.html:5
-msgid "Voucher code"
-msgstr ""
+#: templates/lfs/catalog/products/product_inline.html:298
+#: templates/lfs/mail/order_details.html:206
+#: templates/lfs/mail/order_details.txt:36
+#: templates/lfs/order/lfs_order_tmpl.html:127
+#: templates/lfs/portlets/filter.html:24
+#: templates/lfs_theme/addons/bulk_prices.html:20
+#: templates/lfs_theme/addons/bulk_prices.html:21
+msgid "Price"
+msgstr "Precio"
 
-#: templates/lfs/checkout/checkout_cart_inline.html:20
+#: templates/lfs/catalog/products/product_inline.html:344
+#: templates/lfs/catalog/products/product_inline.html:356
+msgid "Quantity"
+msgstr "Cantidad"
+
+#: templates/lfs/catalog/products/product_inline.html:370
+msgid "Add to cart"
+msgstr "Añadir a cesta"
+
+#: templates/lfs/catalog/products/product_inline.html:383
+msgid "** price previously asked in the shop"
+msgstr "** precio anterior en la tienda"
+
+#: templates/lfs/catalog/products/product_inline.html:390
+msgid "Shipping weight"
+msgstr "Peso de envío"
+
+#: templates/lfs/catalog/products/product_inline.html:417
+#: templates/lfs/portlets/average_rating.html:9
+#: templates/reviews/average_for_instance.html:4
+#: templates/reviews/reviews_for_instance.html:6
+msgid "Reviews"
+msgstr "Revisiones"
+
+#: templates/lfs/catalog/products/product_inline.html:433
+#: templates/lfs/catalog/products/product_inline.html:494
+msgid "Attachments"
+msgstr "Archivos adjuntos"
+
+#: templates/lfs/catalog/products/product_inline.html:449
+msgid "Checked accessories go into the cart together with the product."
+msgstr "Los accesorios marcados se añaden a la cesta junto con el producto."
+
+#: templates/lfs/catalog/products/product_inline.html:477
+msgid "Downloads"
+msgstr "Descargas"
+
+#: templates/lfs/catalog/sorting.html:14 templates/lfs/portlets/filter.html:110
+msgid "Go!"
+msgstr "Ir!"
+
+#: templates/lfs/checkout/checkout_cart_inline.html:3
 msgid "Your cart"
 msgstr "Tu cesta"
 
-#: templates/lfs/checkout/empty_page_checkout.html:17
-msgid "There is nothing to checkout"
-msgstr "No hay nada que comprar"
+#: templates/lfs/checkout/checkout_cart_inline.html:135
+#: templates/lfs/checkout/shipping_inline.html:3
+#: templates/lfs/checkout/thank_you_page.html:62
+#: templates/lfs/customer/order.html:74
+#: templates/lfs/mail/order_details.html:229
+#: templates/lfs/order/lfs_order_tmpl.html:171
+#: templates/lfs/shipping/shipping_portlet.html:5
+msgid "Shipping"
+msgstr "Envío"
 
-#: templates/lfs/checkout/login.html:17 templates/lfs/customer/login.html:17
+#: templates/lfs/checkout/checkout_cart_inline.html:165
+#: templates/lfs/checkout/payment_inline.html:3
+#: templates/lfs/checkout/thank_you_page.html:66
+#: templates/lfs/customer/order.html:78
+#: templates/lfs/mail/order_details.html:237
+#: templates/lfs/order/lfs_order_tmpl.html:187
+msgid "Payment"
+msgstr "Pago"
+
+#: templates/lfs/checkout/login.html:18 templates/lfs/customer/login.html:18
 msgid "Please select!"
 msgstr "Por favor, elige!"
 
-#: templates/lfs/checkout/login.html:24
+#: templates/lfs/checkout/login.html:25
 msgid ""
 "If you are already customer you can login. Your adress data will then "
 "already known."
 msgstr ""
 "Si ya eres un cliente puedes entrar. Entonces ya sabremos tu dirección."
 
-#: templates/lfs/checkout/login.html:37 templates/lfs/customer/login.html:38
+#: templates/lfs/checkout/login.html:38 templates/lfs/customer/login.html:52
 msgid "Forgot password?"
 msgstr "¿Olvidaste la contraseña?"
 
-#: templates/lfs/checkout/login.html:60 templates/lfs/checkout/login.html:84
+#: templates/lfs/checkout/login.html:61 templates/lfs/checkout/login.html:85
 #: templates/lfs/customer/login.html:59 templates/lfs/customer/login.html:82
 msgid "Register"
 msgstr "Registrar"
 
-#: templates/lfs/checkout/login.html:63 templates/lfs/customer/login.html:62
+#: templates/lfs/checkout/login.html:64 templates/lfs/customer/login.html:62
 msgid ""
 "If you are not already a customer you can register in order to store your "
 "address data and to follow the state of your orders."
@@ -429,146 +448,309 @@ msgstr ""
 "Si no eres un cliente puedes registrarte para guardar tu dirección y para "
 "seguir el estado de tus pedidos."
 
-#: templates/lfs/checkout/login.html:95
+#: templates/lfs/checkout/login.html:96
 msgid "You can also checkout without login or registration."
 msgstr "Tu también puedes comprar sin entrar ni registrarte."
 
-#: templates/lfs/checkout/one_page_checkout.html:17
-#: templates/lfs/customer/addresses.html:18
-msgid ""
-"The operation could not be performed because one or more error(s) "
-"occurred.<br />Please resubmit the form after making the following changes:"
-msgstr ""
+#: templates/lfs/checkout/new_addresses.html:16
+msgid "Enter addresses"
+msgstr "Introducir direcciones"
 
-#: templates/lfs/checkout/one_page_checkout.html:35
-#: templates/lfs/mail/order_received_mail.html:94
-#: templates/lfs/mail/order_sent_mail.html:95
-#: templates/lfs/order/lfs_order_tmpl.html:58
+#: templates/lfs/checkout/new_addresses.html:17
+msgid "Please enter your invoice and shipping address."
+msgstr "Introduzca su dirección de facturación y su dirección de envío."
+
+#: templates/lfs/checkout/new_addresses.html:20
+#: templates/lfs/customer/addresses.html:20
+msgid ""
+"The operation could not be performed because one or more errors occurred. "
+"Please see below."
+msgstr ""
+"No se ha podido realizar la operación porque se han producido uno o varios "
+"errores. Consulte los detalles a continuación."
+
+#: templates/lfs/checkout/new_addresses.html:30
+#: templates/lfs/checkout/new_check_and_pay.html:26
+#: templates/lfs/checkout/thank_you_page.html:46
+#: templates/lfs/customer/order.html:38
+#: templates/lfs/mail/order_details.html:98
+#: templates/lfs/mail/order_details.txt:16
+#: templates/lfs/order/lfs_order_tmpl.html:62
 msgid "Invoice address"
 msgstr "Dirección de facturación"
 
-#: templates/lfs/checkout/one_page_checkout.html:38
-#: templates/lfs/mail/order_received_mail.html:91
-#: templates/lfs/mail/order_sent_mail.html:92
-#: templates/lfs/order/lfs_order_tmpl.html:61
+#: templates/lfs/checkout/new_addresses.html:36
+msgid "Different shipping address"
+msgstr "Dirección de envío diferente"
+
+#: templates/lfs/checkout/new_addresses.html:45
+#: templates/lfs/checkout/new_payment_and_shipping.html:33
+msgid "Next"
+msgstr "Siguiente"
+
+#: templates/lfs/checkout/new_check_and_pay.html:16
+msgid "Review and order"
+msgstr "Revisar y pedir"
+
+#: templates/lfs/checkout/new_check_and_pay.html:17
+msgid "Please review your details and complete your order."
+msgstr "Revise sus datos y finalice su pedido."
+
+#: templates/lfs/checkout/new_check_and_pay.html:20
+msgid "An error occurred. Please check your input."
+msgstr "Se ha producido un error. Revise los datos introducidos."
+
+#: templates/lfs/checkout/new_check_and_pay.html:27
+msgid "Change invoice address"
+msgstr "Cambiar la dirección de facturación"
+
+#: templates/lfs/checkout/new_check_and_pay.html:35
+#: templates/lfs/checkout/thank_you_page.html:50
+#: templates/lfs/customer/order.html:42
+#: templates/lfs/mail/order_details.html:83
+#: templates/lfs/mail/order_details.txt:13
+#: templates/lfs/order/lfs_order_tmpl.html:65
 msgid "Shipping address"
 msgstr "Dirección de envío"
 
-#: templates/lfs/checkout/one_page_checkout.html:75
-msgid "Please enter your credit card information"
-msgstr "Por favor, introduzca la información de su targeta de crédito"
+#: templates/lfs/checkout/new_check_and_pay.html:36
+msgid "Change shipping address"
+msgstr "Cambiar la dirección de envío"
 
-#: templates/lfs/checkout/one_page_checkout.html:85
-#: templates/lfs/checkout/one_page_checkout.html:167
-msgid "Only necessary when the payment method is direct debit"
-msgstr "Sólo necesario cuando el método de pago es débido directo."
+#: templates/lfs/checkout/new_check_and_pay.html:44
+#: templates/lfs/checkout/thank_you_page.html:34
+#: templates/lfs/customer/order.html:53
+#: templates/lfs/mail/order_details.html:133
+#: templates/lfs/mail/order_details.txt:23
+#: templates/lfs/mail/order_details.txt:40
+#: templates/lfs/order/lfs_order_tmpl.html:71
+msgid "Payment method"
+msgstr "Método de pago"
 
-#: templates/lfs/checkout/one_page_checkout.html:136
-msgid "Expiration date"
-msgstr "Fecha de expiración"
+#: templates/lfs/checkout/new_check_and_pay.html:45
+msgid "Change payment method"
+msgstr "Cambiar el método de pago"
 
-#: templates/lfs/checkout/one_page_checkout.html:164
-msgid "Please enter your bank information"
-msgstr "Por favor introduzca la información del banco"
+#: templates/lfs/checkout/new_check_and_pay.html:56
+#: templates/lfs/checkout/thank_you_page.html:36
+#: templates/lfs/customer/order.html:47
+#: templates/lfs/mail/order_details.html:114
+#: templates/lfs/mail/order_details.txt:19
+#: templates/lfs/mail/order_details.txt:39
+#: templates/lfs/order/lfs_order_tmpl.html:68
+msgid "Shipping method"
+msgstr "Método de envio"
 
-#: templates/lfs/checkout/one_page_checkout.html:252
+#: templates/lfs/checkout/new_check_and_pay.html:57
+msgid "Change shipping method"
+msgstr "Cambiar el método de envío"
+
+#: templates/lfs/checkout/new_check_and_pay.html:64
+#: templates/lfs/portlets/delivery_time.html:17
+#: templates/lfs/shipping/shipping_tag.html:6
+msgid "Delivery time"
+msgstr "Tiempo de envío"
+
+#: templates/lfs/checkout/new_check_and_pay.html:86
+#: templates/lfs/mail/order_details.html:263
+msgid "Your message to us"
+msgstr "Tu mensaje a nosotros"
+
+#: templates/lfs/checkout/new_check_and_pay.html:92
 msgid "Please confirm our terms and conditions"
-msgstr ""
+msgstr "Acepte nuestros términos y condiciones"
 
-#: templates/lfs/checkout/one_page_checkout.html:258
-msgid "Submit order"
-msgstr "Enviar pedido"
+#: templates/lfs/checkout/new_check_and_pay.html:105
+msgid "Buy now"
+msgstr "Comprar ahora"
 
-#: templates/lfs/checkout/thank_you_page.html:5
-#: templates/lfs/checkout/thank_you_page.html:11
-#: templates/lfs/checkout/thank_you_page.html:15
+#: templates/lfs/checkout/new_payment_and_shipping.html:16
+msgid "Shipping and payment"
+msgstr "Envío y pago"
+
+#: templates/lfs/checkout/new_payment_and_shipping.html:17
+msgid "Please choose your shipping method and payment method."
+msgstr "Elija su método de envío y su método de pago."
+
+#: templates/lfs/checkout/stepper.html:7 templates/lfs/customer/data.html:24
+msgid "Addresses"
+msgstr "Direcciones"
+
+#: templates/lfs/checkout/stepper.html:13
+msgid "Shipping & payment"
+msgstr "Envío y pago"
+
+#: templates/lfs/checkout/stepper.html:18
+msgid "Review & order"
+msgstr "Revisar y pedir"
+
+#: templates/lfs/checkout/thank_you_page.html:6
+#: templates/lfs/checkout/thank_you_page.html:12
 msgid "Thank you!"
 msgstr "Gracias!"
 
-#: templates/lfs/checkout/thank_you_page.html:17
+#: templates/lfs/checkout/thank_you_page.html:20
+msgid "Thank you for your order!"
+msgstr "¡Gracias por su pedido!"
+
+#: templates/lfs/checkout/thank_you_page.html:21
 msgid "Soon you will get an order confirmation via E-Mail."
 msgstr "En breve recibirás la confirmación del pedido vía e-mail."
 
-#: templates/lfs/checkout/thank_you_page.html:21
-msgid "Please use the following link if you want to pay now"
-msgstr "Por favor, sigue el siguiente enlace si quieres pagar ahora"
-
-#: templates/lfs/checkout/thank_you_page.html:25
-msgid "Pay"
-msgstr "Pagar"
-
 #: templates/lfs/checkout/thank_you_page.html:28
-msgid "You will find the same link on your order confirmation"
-msgstr "Encontrarás el mismo enlace en tu confirmación de pedido"
+msgid "Your order"
+msgstr "Su pedido"
+
+#: templates/lfs/checkout/thank_you_page.html:30
+msgid "Order number"
+msgstr "Número de pedido"
+
+#: templates/lfs/checkout/thank_you_page.html:32
+#: templates/lfs/customer/order.html:23
+#: templates/lfs/mail/order_details.html:39
+#: templates/lfs/mail/order_details.txt:9
+#: templates/lfs/order/lfs_order_tmpl.html:19
+msgid "Date"
+msgstr "Fecha"
+
+#: templates/lfs/checkout/thank_you_page.html:55
+#: templates/lfs/customer/order.html:69
+msgid "Order Items"
+msgstr "Artículos del pedido"
+
+#: templates/lfs/checkout/thank_you_page.html:59
+msgid "Subtotal"
+msgstr "Subtotal"
+
+#: templates/lfs/checkout/thank_you_page.html:82
+#: templates/lfs/contact/contact_form_sent.html:20
+msgid "Go on shopping"
+msgstr "Seguir comprando"
+
+#: templates/lfs/checkout/thank_you_page.html:84
+msgid "My orders"
+msgstr "Mis pedidos"
+
+#: templates/lfs/checkout/voucher_inline.html:4
+#: templates/lfs/checkout/voucher_inline.html:14
+msgid "Voucher code"
+msgstr "Código del vale"
+
+#: templates/lfs/checkout/voucher_inline.html:17
+msgid "Apply"
+msgstr "Aplicar"
+
+#: templates/lfs/checkout/voucher_inline.html:26
+msgid "Your voucher code"
+msgstr "Su código de vale"
+
+#: templates/lfs/checkout/voucher_inline.html:27
+msgid "Remove voucher"
+msgstr "Quitar el vale"
 
 #: templates/lfs/contact/contact_form.html:6
-#: templates/lfs/contact/contact_form.html:17
+#: templates/lfs/contact/contact_form.html:16
+#: templates/lfs/contact/contact_form.html:27
 #: templates/lfs/contact/contact_form_sent.html:5
 #: templates/lfs/contact/contact_form_sent.html:13
 msgid "Contact form"
 msgstr "Formulario de contacto"
 
-#: templates/lfs/contact/contact_form.html:12
-msgid "Contact"
+#: templates/lfs/contact/contact_form.html:13
+msgid ""
+"Questions? Write to us via the contact form, we will answer as soon as "
+"possible."
 msgstr ""
+"¿Tiene preguntas? Escríbanos a través del formulario de contacto y le "
+"responderemos lo antes posible."
 
-#: templates/lfs/contact/contact_form.html:19
+#: templates/lfs/contact/contact_form.html:22
+msgid "Contact"
+msgstr "Contacto"
+
+#: templates/lfs/contact/contact_form.html:29
 msgid "Please leave us a message. We will answer as soon as possible."
 msgstr ""
 "Por favor, dejanos un mensaje. Contactaremos contigo tan pronto como sea "
 "posible."
 
-#: templates/lfs/contact/contact_form.html:30
-#: templates/reviews/review_form.html:113
+#: templates/lfs/contact/contact_form.html:41
+#: templates/reviews/review_form.html:62
 msgid "Send"
 msgstr "Enviar"
 
 #: templates/lfs/contact/contact_form_sent.html:9
 msgid "Contact thank you"
-msgstr ""
+msgstr "Gracias por su mensaje"
 
 #: templates/lfs/contact/contact_form_sent.html:15
 msgid "Thank you for your message. We will get back to you soon."
 msgstr "Gracias por tu mensaje. Te responderemos pronto."
 
-#: templates/lfs/customer/account.html:8
+#: templates/lfs/customer/account.html:7
 msgid "Your Account"
 msgstr "Tu cuenta"
 
-#: templates/lfs/customer/account.html:12
+#: templates/lfs/customer/account.html:11
 msgid "Welcome!"
-msgstr ""
+msgstr "¡Bienvenido!"
 
-#: templates/lfs/customer/account.html:14
+#: templates/lfs/customer/account.html:13
 msgid ""
 "Welcome to your account. Here you can find your orders, you can change your "
 "addresses, email address and your password."
 msgstr ""
+"Bienvenido a su cuenta. Aquí encontrará sus pedidos y podrá cambiar sus "
+"direcciones, su dirección de correo electrónico y su contraseña."
+
+#: templates/lfs/customer/account.html:17 templates/lfs/customer/base.html:14
+#: templates/lfs/customer/orders.html:6 templates/lfs/customer/orders.html:12
+#: templates/lfs/customer/orders.html:17
+msgid "Your orders"
+msgstr "Tus pedidos"
+
+#: templates/lfs/customer/account.html:18 templates/lfs/customer/base.html:17
+msgid "Change addresses"
+msgstr "Cambiar direccinoes"
+
+#: templates/lfs/customer/account.html:19 templates/lfs/customer/base.html:20
+msgid "Change e-mail"
+msgstr "Cambiar e-mail"
+
+#: templates/lfs/customer/account.html:20 templates/lfs/customer/base.html:23
+#: templates/lfs/customer/password.html:20
+msgid "Change password"
+msgstr "Cambiar contraseña"
+
+#: templates/lfs/customer/account.html:27
+msgid "Latest orders"
+msgstr "Últimos pedidos"
+
+#: templates/lfs/customer/account.html:28
+msgid "All orders"
+msgstr "Todos los pedidos"
 
 #: templates/lfs/customer/addresses.html:6
 msgid "My Addresses"
-msgstr ""
+msgstr "Mis direcciones"
 
 #: templates/lfs/customer/addresses.html:12
 msgid "Change your addresses"
 msgstr "Cambiar tu dirección"
 
-#: templates/lfs/customer/addresses.html:26
+#: templates/lfs/customer/addresses.html:16
 msgid "Your addresses"
 msgstr "Tus direccions"
 
-#: templates/lfs/customer/addresses.html:36
-#: templates/lfs/customer/data.html:36
+#: templates/lfs/customer/addresses.html:32 templates/lfs/customer/data.html:35
 msgid "Invoice Address"
 msgstr "Dirección de facturación"
 
-#: templates/lfs/customer/addresses.html:39
-#: templates/lfs/customer/data.html:39
+#: templates/lfs/customer/addresses.html:36 templates/lfs/customer/data.html:38
 msgid "Shipping Address"
 msgstr "Dirección de envio"
 
-#: templates/lfs/customer/addresses.html:54
-#: templates/lfs/customer/data.html:65
+#: templates/lfs/customer/addresses.html:41 templates/lfs/customer/data.html:64
 msgid "Save addresses"
 msgstr "Guardar direcciones"
 
@@ -576,61 +758,41 @@ msgstr "Guardar direcciones"
 msgid "Overview"
 msgstr "Resumen"
 
-#: templates/lfs/customer/base.html:14 templates/lfs/customer/orders.html:6
-#: templates/lfs/customer/orders.html:12 templates/lfs/customer/orders.html:16
-msgid "Your orders"
-msgstr "Tus pedidos"
-
-#: templates/lfs/customer/base.html:17 templates/lfs/customer/password.html:50
-msgid "Change password"
-msgstr "Cambiar contraseña"
-
-#: templates/lfs/customer/base.html:20
-msgid "Change e-mail"
-msgstr "Cambiar e-mail"
-
-#: templates/lfs/customer/base.html:23
-msgid "Change addresses"
-msgstr "Cambiar direccinoes"
-
-#: templates/lfs/customer/data.html:6
+#: templates/lfs/customer/data.html:5
 msgid "Your Data"
 msgstr "Tus datos"
 
-#: templates/lfs/customer/data.html:8
-#: templates/lfs/mail/review_added_mail.html:28
+#: templates/lfs/customer/data.html:7
+#: templates/lfs/mail/review_added_mail.html:21
+#: templates/lfs/mail/review_added_mail.txt:8
 msgid "E-Mail"
 msgstr "E-Mail"
 
-#: templates/lfs/customer/data.html:21 templates/lfs/customer/email.html:25
+#: templates/lfs/customer/data.html:20 templates/lfs/customer/email.html:15
 msgid "Save e-mail address"
 msgstr "Guardar tu dirección de e-mail"
 
-#: templates/lfs/customer/data.html:25
-msgid "Addresses"
-msgstr "Direcciones"
-
-#: templates/lfs/customer/data.html:27
+#: templates/lfs/customer/data.html:26
 msgid "Address"
 msgstr "Dirección"
 
-#: templates/lfs/customer/data.html:69
+#: templates/lfs/customer/data.html:68
 msgid "Save address"
 msgstr "Guardar dirección"
 
-#: templates/lfs/customer/data.html:75
+#: templates/lfs/customer/data.html:74
 msgid "Bank account"
 msgstr "Cuenta de banco"
 
-#: templates/lfs/customer/data.html:87
+#: templates/lfs/customer/data.html:86
 msgid "Save bank account"
 msgstr "Guardar cuenta de banco"
 
-#: templates/lfs/customer/email.html:6 templates/lfs/customer/email.html:10
+#: templates/lfs/customer/email.html:5 templates/lfs/customer/email.html:9
 msgid "Change your e-mail address"
 msgstr "Cambiar tu dirección de email"
 
-#: templates/lfs/customer/login.html:24
+#: templates/lfs/customer/login.html:27
 msgid ""
 "If you are already customer you can login. Your address data will be stored "
 "in your account."
@@ -638,53 +800,73 @@ msgstr ""
 "Si ya eres cliente puedes entrar. Tu dirección será guardada en tu cuenta."
 
 #: templates/lfs/customer/order.html:6 templates/lfs/customer/order.html:12
+#: templates/lfs/mail/order_details.txt:31
 msgid "Order"
-msgstr ""
+msgstr "Pedido"
 
-#: templates/lfs/customer/order.html:16
-msgid "Ordernumber:"
+#: templates/lfs/customer/order.html:17
+msgid "Order number:"
 msgstr "Número de pedido:"
 
-#: templates/lfs/customer/orders.html:20
-msgid "You haven't any orders yet."
-msgstr "Aún no tienes pedidos"
-
-#: templates/lfs/customer/orders.html:28
-msgid "All"
-msgstr ""
-
-#: templates/lfs/customer/orders.html:30
-msgid "months"
-msgstr ""
-
-#: templates/lfs/customer/orders.html:34
-msgid "Filter"
-msgstr "Filtrar"
-
-#: templates/lfs/customer/orders.html:41
-#: templates/lfs/mail/order_received_mail.html:52
-#: templates/lfs/mail/order_sent_mail.html:53
-#: templates/lfs/order/lfs_order_tmpl.html:17
-msgid "Date"
-msgstr "Fecha"
-
-#: templates/lfs/customer/orders.html:47
-#: templates/lfs/mail/order_received_mail.html:66
-#: templates/lfs/mail/order_sent_mail.html:67
-#: templates/lfs/order/lfs_order_tmpl.html:33
-msgid "State"
-msgstr "Estado"
-
-#: templates/lfs/customer/orders.html:54
-#: templates/lfs/mail/order_received_mail.html:55
-#: templates/lfs/mail/order_sent_mail.html:56
-#: templates/lfs/order/lfs_order_tmpl.html:20
+#: templates/lfs/customer/order.html:24
+#: templates/lfs/mail/order_details.html:42
+#: templates/lfs/mail/order_details.txt:9
+#: templates/lfs/order/lfs_order_tmpl.html:22
 msgid "DATETIME_FORMAT"
 msgstr "DATETIME_FORMAT"
 
-#: templates/lfs/customer/orders.html:68
+#: templates/lfs/customer/order.html:25
+#: templates/lfs/mail/order_details.html:15
+#: templates/lfs/mail/order_details.txt:4
+#: templates/lfs/order/lfs_order_tmpl.html:13
+msgid "Customer name"
+msgstr "Nombre del cliente"
+
+#: templates/lfs/customer/order.html:27
+#: templates/lfs/mail/order_details.html:31
+#: templates/lfs/mail/order_details.txt:5
+#: templates/lfs/order/lfs_order_tmpl.html:27
+msgid "E-mail"
+msgstr "E-mail"
+
+#: templates/lfs/customer/order.html:30
+#: templates/lfs/mail/order_details.html:48
+#: templates/lfs/mail/order_details.txt:6
+#: templates/lfs/order/lfs_order_tmpl.html:43
+msgid "Phone"
+msgstr "Teléfono"
+
+#: templates/lfs/customer/order.html:90
+#: templates/lfs/order/lfs_order_tmpl.html:220
+msgid "Message from the customer"
+msgstr "Mensaje del cliente"
+
+#: templates/lfs/customer/orders.html:21
+msgid "Period"
+msgstr "Período"
+
+#: templates/lfs/customer/orders.html:23 templates/lfs/portlets/filter.html:185
+msgid "All"
+msgstr "Todos"
+
+#: templates/lfs/customer/orders.html:25
+#, python-format
+msgid "%(counter)s month"
+msgid_plural "%(counter)s months"
+msgstr[0] "%(counter)s mes"
+msgstr[1] "%(counter)s meses"
+
+#: templates/lfs/customer/orders.html:28 templates/lfs/portlets/filter.html:11
+msgid "Filter"
+msgstr "Filtrar"
+
+#: templates/lfs/customer/orders.html:36
 msgid "There are no orders for this time range."
-msgstr ""
+msgstr "No hay pedidos en este período."
+
+#: templates/lfs/customer/orders.html:38
+msgid "You haven't any orders yet."
+msgstr "Aún no tienes pedidos"
 
 #: templates/lfs/customer/password.html:5
 #: templates/lfs/customer/password.html:8
@@ -692,170 +874,260 @@ msgstr ""
 msgid "Password change"
 msgstr "Cmabiar contraseña"
 
-#: templates/lfs/customer/password.html:14
+#: templates/lfs/customer/password.html:17
 msgid ""
-"Please enter your old password, for security's sake, and then enter your new"
-" password twice so we can verify you typed it in correctly."
+"Please enter your old password, for security's sake, and then enter your new "
+"password twice so we can verify you typed it in correctly."
 msgstr ""
-"Por favor, introduzca su contraseña antigua, para asegurar la seguridad y, a"
-" continuación introduzca su nueva contraseña dos veces para que podamos "
+"Por favor, introduzca su contraseña antigua, para asegurar la seguridad y, a "
+"continuación introduzca su nueva contraseña dos veces para que podamos "
 "verificar que la haya escrito correctamente."
 
-#: templates/lfs/customer/password.html:22
-msgid "Old password:"
-msgstr "Antigua contraseña:"
-
-#: templates/lfs/customer/password.html:31
-#: templates/registration/password_reset_confirm.html:16
-msgid "New password:"
-msgstr "Nueva contraseña:"
-
-#: templates/lfs/customer/password.html:40
-#: templates/registration/password_reset_confirm.html:18
-msgid "Confirm password:"
-msgstr "Confirma contraselaña:"
-
-#: templates/lfs/mail/contact_mail.html:13
+#: templates/lfs/mail/contact_mail.html:7
 msgid "A new mail has been received:"
-msgstr ""
+msgstr "Se ha recibido un nuevo mensaje:"
 
-#: templates/lfs/mail/contact_mail.html:16
+#: templates/lfs/mail/contact_mail.html:10
 msgid "Shop"
-msgstr ""
+msgstr "Tienda"
 
-#: templates/lfs/mail/new_user_mail.html:7
+#: templates/lfs/mail/mail_html_footer.html:5
+#: templates/lfs/mail/mail_text_footer.html:2
+#, python-format
+msgid "This e-mail was sent automatically from %(name)s"
+msgstr "Este correo electrónico ha sido enviado automáticamente por %(name)s"
+
+#: templates/lfs/mail/new_user_mail.html:4
+#: templates/lfs/mail/new_user_mail.txt:2
+#: templates/lfs/mail/new_user_mail_subject.txt:1
 msgid "Welcome to"
 msgstr "Bienvenido a:"
 
-#: templates/lfs/mail/order_received_mail.html:41
-#: templates/lfs/mail/order_sent_mail.html:42
+#: templates/lfs/mail/new_user_mail.html:6
+#: templates/lfs/mail/new_user_mail.txt:4
+msgid "Thank you for registering"
+msgstr "Gracias por registrarse"
+
+#: templates/lfs/mail/new_user_mail.html:9
+#: templates/lfs/mail/new_user_mail.txt:5
+msgid "Your username"
+msgstr "Su nombre de usuario"
+
+#: templates/lfs/mail/order_details.html:10
+#: templates/lfs/mail/order_details.txt:2
 #: templates/lfs/order/lfs_order_tmpl.html:6
 msgid "General"
 msgstr "General"
 
-#: templates/lfs/mail/order_received_mail.html:46
-#: templates/lfs/mail/order_sent_mail.html:47
-#: templates/lfs/order/lfs_order_tmpl.html:11
-msgid "Customer name"
-msgstr "Nombre del cliente"
+#: templates/lfs/mail/order_details.html:23
+#: templates/lfs/mail/order_details.txt:8
+msgid "Number"
+msgstr "Número"
 
-#: templates/lfs/mail/order_received_mail.html:60
-#: templates/lfs/mail/order_sent_mail.html:61
-#: templates/lfs/order/lfs_order_tmpl.html:25
-msgid "E-mail"
-msgstr "E-mail"
+#: templates/lfs/mail/order_details.html:57
+#: templates/lfs/mail/order_details.txt:10
+#: templates/lfs/order/lfs_order_tmpl.html:35
+msgid "State"
+msgstr "Estado"
 
-#: templates/lfs/mail/order_received_mail.html:74
-#: templates/lfs/mail/order_sent_mail.html:75
-#: templates/lfs/order/lfs_order_tmpl.html:41
-msgid "Phone"
-msgstr "Teléfono"
-
-#: templates/lfs/mail/order_received_mail.html:97
-#: templates/lfs/mail/order_sent_mail.html:98
-#: templates/lfs/order/lfs_order_tmpl.html:64
-msgid "Shipping method"
-msgstr "Método de envio"
-
-#: templates/lfs/mail/order_received_mail.html:100
-#: templates/lfs/mail/order_sent_mail.html:101
-#: templates/lfs/order/lfs_order_tmpl.html:67
-msgid "Payment method"
-msgstr "Método de pago"
-
-#: templates/lfs/mail/order_received_mail.html:194
-#: templates/lfs/mail/order_sent_mail.html:183
+#: templates/lfs/mail/order_details.html:169
+#: templates/lfs/mail/order_details.txt:29
 msgid "Pay now"
 msgstr "Pagar ahora"
 
-#: templates/lfs/mail/order_received_mail.html:206
-#: templates/lfs/mail/order_sent_mail.html:195
-#: templates/lfs/order/lfs_order_tmpl.html:160
+#: templates/lfs/mail/order_details.html:182
+#: templates/lfs/mail/order_details.txt:34
+#: templates/lfs/mail/review_added_mail.html:12
+#: templates/lfs/mail/review_added_mail.txt:5
+#: templates/lfs/order/lfs_order_tmpl.html:121
+#: templatetags/lfs_theme_tags.py:246
+msgid "Name"
+msgstr "Nombre"
+
+#: templates/lfs/mail/order_details.html:195
+#: templates/lfs/mail/order_details.txt:33
+#: templates/lfs/order/_order_items.html:14
+#: templates/lfs/order/lfs_order_tmpl.html:118
 msgid "SKU"
 msgstr "SKU"
 
-#: templates/lfs/mail/order_received_mail.html:335
-#: templates/lfs/mail/order_sent_mail.html:321
-msgid "Your message to us"
-msgstr "Tu mensaje a nosotros"
+#: templates/lfs/mail/order_details.txt:42
+msgid " Total"
+msgstr " Total"
 
-#: templates/lfs/mail/order_sent_mail.html:38
+#: templates/lfs/mail/order_details.txt:45
+msgid "Message"
+msgstr "Mensaje"
+
+#: templates/lfs/mail/order_paid_mail.html:5
+#: templates/lfs/mail/order_paid_mail.txt:1
+#: templates/lfs/mail/order_received_mail.html:5
+#: templates/lfs/mail/order_received_mail.txt:2
+#: templates/lfs/mail/order_sent_mail.html:5
+#: templates/lfs/mail/order_sent_mail.txt:2
+#, python-format
+msgid "Dear %(firstname)s %(lastname)s"
+msgstr "Estimado/a %(firstname)s %(lastname)s"
+
+#: templates/lfs/mail/order_paid_mail.html:8
+#: templates/lfs/mail/order_paid_mail.txt:3
+msgid "your order has been paid."
+msgstr "su pedido ha sido pagado."
+
+#: templates/lfs/mail/order_paid_subject.txt:1
+msgid "Your order has been paid."
+msgstr "Su pedido ha sido pagado."
+
+#: templates/lfs/mail/order_received_mail.html:8
+#: templates/lfs/mail/order_received_mail.txt:4
+msgid "your order has been received."
+msgstr "hemos recibido su pedido."
+
+#: templates/lfs/mail/order_received_subject.txt:1
+msgid "Your order has been received"
+msgstr "Hemos recibido su pedido"
+
+#: templates/lfs/mail/order_sent_mail.html:8
+#: templates/lfs/mail/order_sent_mail.txt:4
+msgid "your order has been sent."
+msgstr "su pedido ha sido enviado."
+
+#: templates/lfs/mail/order_sent_subject.txt:1
 msgid "Your order has been sent"
-msgstr ""
+msgstr "Su pedido ha sido enviado"
 
-#: templates/lfs/mail/review_added_mail.html:24
-#: templates/reviews/reviews_for_instance.html:23
+#: templates/lfs/mail/review_added_mail.html:7
+#: templates/lfs/mail/review_added_mail.txt:2
+msgid "Product"
+msgstr "Producto"
+
+#: templates/lfs/mail/review_added_mail.html:17
+#: templates/lfs/mail/review_added_mail.txt:6
+#: templates/reviews/reviews_for_instance.html:29
 msgid "Anonymous"
 msgstr "Anónimo"
 
-#: templates/lfs/mail/review_added_mail.html:33
+#: templates/lfs/mail/review_added_mail.html:26
+#: templates/lfs/mail/review_added_mail.txt:9
 msgid "No E-Mail"
 msgstr "No E-Mail"
 
-#: templates/lfs/mail/review_added_mail.html:37
-#: templates/lfs/portlets/average_rating.html:19
+#: templates/lfs/mail/review_added_mail.html:30
+#: templates/lfs/mail/review_added_mail.txt:11
+#: templates/lfs/portlets/average_rating.html:13
 msgid "Score"
 msgstr "Puntuación"
 
-#: templates/lfs/mail/review_added_mail.html:42
+#: templates/lfs/mail/review_added_mail.html:35
+#: templates/lfs/mail/review_added_mail.txt:14
 msgid "Comment"
 msgstr "Comentario"
 
-#: templates/lfs/mail/review_added_mail.html:47
+#: templates/lfs/mail/review_added_mail.html:40
+#: templates/lfs/mail/review_added_mail.txt:15
 msgid "No comment"
 msgstr "Sin comentarios"
 
-#: templates/lfs/order/lfs_order_tmpl.html:262
-msgid "Message from the customer"
-msgstr "Mensaje del cliente"
+#: templates/lfs/manufacturers/manufacturers.html:4
+#: templates/lfs/manufacturers/manufacturers.html:11
+#: templates/lfs/manufacturers/manufacturers.html:19
+#: templates/lfs/manufacturers/manufacturers.html:25
+msgid "Manufacturers"
+msgstr "Fabricantes"
 
-#: templates/lfs/page/pages.html:9 templates/lfs/page/pages.html.py:19
+#: templates/lfs/manufacturers/manufacturers.html:8
+#, python-format
+msgid ""
+"All manufacturers and brands at %(shop)s, with the number of products of "
+"each."
+msgstr ""
+"Todos los fabricantes y marcas de %(shop)s, con el número de productos de "
+"cada uno."
+
+#: templates/lfs/manufacturers/manufacturers.html:42
+#, python-format
+msgid "%(counter)s product"
+msgid_plural "%(counter)s products"
+msgstr[0] "%(counter)s producto"
+msgstr[1] "%(counter)s productos"
+
+#: templates/lfs/order/lfs_order_tmpl.html:115
+msgid "Image"
+msgstr "Imagen"
+
+#: templates/lfs/page/page.html:39
+msgid "Download"
+msgstr "Descargar"
+
+#: templates/lfs/page/pages.html:7 templates/lfs/page/pages.html:12
 msgid "Information"
 msgstr "Información"
 
-#: templates/lfs/page/pages.html:32
+#: templates/lfs/page/pages.html:25
 msgid "More"
 msgstr "Más"
 
-#: templates/lfs/portlets/average_rating.html:19
+#: templates/lfs/portlets/average_rating.html:13
 msgid "based on"
 msgstr "basado en"
 
-#: templates/lfs/portlets/average_rating.html:20
+#: templates/lfs/portlets/average_rating.html:14
 #, python-format
 msgid "%(amount)s review"
 msgid_plural "%(amount)s reviews"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(amount)s valoración"
+msgstr[1] "%(amount)s valoraciones"
 
-#: templates/lfs/portlets/cart.html:23
-msgid "Article"
-msgstr "Artículo"
+#: templates/lfs/portlets/cart.html:5 templates/lfs/portlets/cart.html:24
+msgid "Go to cart"
+msgstr "Ir a la cesta"
 
-#: templates/lfs/portlets/cart.html:29
+#: templates/lfs/portlets/cart.html:13
+#, python-format
+msgid "%(amount)s Article"
+msgid_plural "%(amount)s Articles"
+msgstr[0] "%(amount)s artículo"
+msgstr[1] "%(amount)s artículos"
+
+#: templates/lfs/portlets/cart.html:19
 msgid "Cart is empty"
 msgstr "Cesta vacía"
 
-#: templates/lfs/portlets/delivery_time.html:12
+#: templates/lfs/portlets/delivery_time.html:11
 msgid "Deliverable"
 msgstr "Enviable"
 
-#: templates/lfs/portlets/delivery_time.html:14
-#: templates/lfs/shipping/shipping_portlet.html:16
-#: templates/lfs/shipping/shipping_tag.html:11
+#: templates/lfs/portlets/delivery_time.html:13
+#: templates/lfs/shipping/shipping_portlet.html:15
+#: templates/lfs/shipping/shipping_tag.html:10
 msgid "Not deliverable"
 msgstr "No enviable"
 
-#: templates/lfs/portlets/delivery_time.html:18
-#: templates/lfs/shipping/shipping_tag.html:7
-msgid "Delivery time"
-msgstr "Tiempo de envío"
+#: templates/lfs/portlets/filter.html:14
+msgid "active"
+msgstr "activo"
 
-#: templates/lfs/portlets/filter.html:69 templates/lfs/portlets/filter.html:74
-msgid "Up to"
+#: templates/lfs/portlets/filter.html:52 templates/lfs/portlets/filter.html:62
+msgid "Minimum price"
+msgstr "Precio mínimo"
+
+#: templates/lfs/portlets/filter.html:54 templates/lfs/portlets/filter.html:68
+msgid "Maximum price"
+msgstr "Precio máximo"
+
+#: templates/lfs/portlets/filter.html:96
+msgid "From"
+msgstr "Desde"
+
+#: templates/lfs/portlets/filter.html:102
+msgid "To"
 msgstr "Hasta"
 
-#: templates/lfs/portlets/filter.html:106
+#: templates/lfs/portlets/filter.html:181
+msgid "Manufacturer"
+msgstr "Fabricante"
+
+#: templates/lfs/portlets/filter.html:209
 msgid "Reset all filters"
 msgstr "Borrar todos los filtros"
 
@@ -863,7 +1135,7 @@ msgstr "Borrar todos los filtros"
 msgid "More information"
 msgstr "Más información"
 
-#: templates/lfs/portlets/related_products.html:8
+#: templates/lfs/portlets/related_products.html:7
 msgid "Related Products"
 msgstr "Productos relacionados"
 
@@ -875,17 +1147,21 @@ msgstr "Top ventas"
 msgid "All topseller"
 msgstr "Todos los top ventas"
 
-#: templates/lfs/search/livesearch_results.html:43
+#: templates/lfs/reviews/rating_mail.html:4
+#: templates/lfs/reviews/rating_mail.txt:2
+msgid "Please, review the articles you've bought in our shop."
+msgstr "Por favor, valore los artículos que ha comprado en nuestra tienda."
+
+#: templates/lfs/search/livesearch_results.html:34
 msgid "All results"
 msgstr "Todos los resultados"
 
-#: templates/lfs/search/livesearch_results.html:49
+#: templates/lfs/search/livesearch_results.html:43
 msgid "No products found"
 msgstr "No se han encontrado productos"
 
-#: templates/lfs/search/search_results.html:5
-#: templates/lfs/search/search_results.html:11
-#: templates/lfs/search/search_results.html:16
+#: templates/lfs/search/search_results.html:6
+#: templates/lfs/search/search_results.html:12
 msgid "Search results"
 msgstr "Resultados de búsqueda"
 
@@ -897,39 +1173,154 @@ msgstr "Tu búsqueda para"
 #, python-format
 msgid "1 product was found."
 msgid_plural "%(counter)s products were found."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Se ha encontrado 1 producto."
+msgstr[1] "Se han encontrado %(counter)s productos."
 
-#: templates/lfs/search/search_results.html:44
-#: templates/tagging/product_list.html:13
-msgid "Image"
-msgstr "Imagen"
+#: templates/lfs_paypal/back_to_checkout.html:4
+msgid "Back to “Review & order”"
+msgstr "Volver a «Revisar y pedir»"
 
-#: templates/registration/password_reset_complete.html:4
-#: templates/registration/password_reset_complete.html:8
+#: templates/lfs_paypal/back_to_checkout.html:5
+#: templates/lfs_theme/addons/stripe_card_fields.html:27
+msgid "Choose another payment method"
+msgstr "Elegir otro método de pago"
+
+#: templates/lfs_paypal/payment_cancelled.html:5
+#: templates/lfs_paypal/payment_cancelled.html:11
+msgid "Payment cancelled"
+msgstr "Pago cancelado"
+
+#: templates/lfs_paypal/payment_cancelled.html:15
+msgid "You cancelled the payment at PayPal."
+msgstr "Ha cancelado el pago en PayPal."
+
+#: templates/lfs_paypal/payment_cancelled.html:16
+#: templates/lfs_paypal/payment_error.html:16
+msgid ""
+"Your order has not been sent yet and your cart is kept. You can try again or "
+"choose another payment method."
+msgstr ""
+"Su pedido aún no se ha enviado y su cesta se conserva. Puede volver a "
+"intentarlo o elegir otro método de pago."
+
+#: templates/lfs_paypal/payment_cancelled.html:20
+msgid "If you have any questions, please contact us."
+msgstr "Si tiene alguna pregunta, póngase en contacto con nosotros."
+
+#: templates/lfs_paypal/payment_error.html:5
+#: templates/lfs_paypal/payment_error.html:11
+msgid "The payment did not work"
+msgstr "El pago no se ha podido realizar"
+
+#: templates/lfs_paypal/payment_error.html:15
+msgid "Your payment with PayPal could not be completed."
+msgstr "No se ha podido completar su pago con PayPal."
+
+#: templates/lfs_paypal/payment_error.html:20
+msgid "If the problem persists, please contact us."
+msgstr "Si el problema persiste, póngase en contacto con nosotros."
+
+#: templates/lfs_theme/addons/bulk_prices.html:10
+msgid "Bulk discounts"
+msgstr "Descuentos por cantidad"
+
+#: templates/lfs_theme/addons/bulk_prices.html:11
+#, python-format
+msgid "from %(price)s"
+msgstr "desde %(price)s"
+
+#: templates/lfs_theme/addons/bulk_prices.html:19
+#, python-format
+msgid "from %(unit)s"
+msgstr "desde %(unit)s"
+
+#: templates/lfs_theme/addons/bulk_prices.html:22
+msgid "Discount"
+msgstr "Descuento"
+
+#: templates/lfs_theme/addons/cookie_consent_link.html:2
+msgid "Cookie settings"
+msgstr "Configuración de cookies"
+
+#: templates/lfs_theme/addons/samples.html:10
+msgid "Order a free sample"
+msgstr "Pedir una muestra gratuita"
+
+#: templates/lfs_theme/addons/stripe_card_fields.html:6
+msgid "Card number"
+msgstr "Número de tarjeta"
+
+#: templates/lfs_theme/addons/stripe_card_fields.html:10
+msgid "Cardholder"
+msgstr "Titular de la tarjeta"
+
+#: templates/lfs_theme/addons/stripe_card_fields.html:11
+msgid "Name on the card"
+msgstr "Nombre en la tarjeta"
+
+#: templates/lfs_theme/addons/stripe_card_fields.html:16
+msgid "Expiry date"
+msgstr "Fecha de caducidad"
+
+#: templates/lfs_theme/addons/stripe_card_fields.html:20
+msgid "CVC"
+msgstr "CVC"
+
+#: templates/lfs_theme/mobile_menu.html:6
+#: templates/lfs_theme/mobile_menu_item.html:12
+msgid "Close menu"
+msgstr "Cerrar el menú"
+
+#: templates/lfs_theme/mobile_menu_item.html:10
+msgid "Back"
+msgstr "Volver"
+
+#: templates/lfs_theme/mobile_menu_item.html:16
+#, python-format
+msgid "All in %(name)s"
+msgstr "Todo en %(name)s"
+
+#: templates/lfs_theme/order_list.html:7
+msgid "DATE_FORMAT"
+msgstr "DATE_FORMAT"
+
+#: templates/lfs_theme/star_rating.html:2 templates/reviews/review_form.html:33
+#, python-format
+msgid "%(score)s of 5 stars"
+msgstr "%(score)s de 5 estrellas"
+
+#: templates/lfs_theme/top_nav.html:3
+msgid "Main navigation"
+msgstr "Navegación principal"
+
+#: templates/registration/password_reset_complete.html:5
+#: templates/registration/password_reset_complete.html:23
 msgid "Password reset complete"
 msgstr "Contraseña reseteada correctamente"
 
-#: templates/registration/password_reset_complete.html:10
-msgid "Your password has been set. You may go ahead and log in now."
-msgstr "Tu contraseña ha sido asignada, Ahora puedes entrar."
-
-#: templates/registration/password_reset_complete.html:12
-msgid "Log in"
-msgstr "Entrar"
-
-#: templates/registration/password_reset_confirm.html:4
-#: templates/registration/password_reset_form.html:4
-#: templates/registration/password_reset_form.html:17
-#: templates/registration/password_reset_form.html:24
+#: templates/registration/password_reset_complete.html:16
+#: templates/registration/password_reset_confirm.html:5
+#: templates/registration/password_reset_confirm.html:16
+#: templates/registration/password_reset_done.html:16
+#: templates/registration/password_reset_form.html:5
+#: templates/registration/password_reset_form.html:18
+#: templates/registration/password_reset_form.html:25
 msgid "Password reset"
 msgstr "Resetear contraseña"
 
-#: templates/registration/password_reset_confirm.html:10
+#: templates/registration/password_reset_complete.html:26
+msgid "Your password has been set. You may go ahead and log in now."
+msgstr "Tu contraseña ha sido asignada, Ahora puedes entrar."
+
+#: templates/registration/password_reset_complete.html:29
+msgid "Log in"
+msgstr "Entrar"
+
+#: templates/registration/password_reset_confirm.html:24
 msgid "Enter new password"
 msgstr "Introduce una nueva contraseña"
 
-#: templates/registration/password_reset_confirm.html:12
+#: templates/registration/password_reset_confirm.html:27
 msgid ""
 "Please enter your new password twice so we can verify you typed it in "
 "correctly."
@@ -937,29 +1328,36 @@ msgstr ""
 "Por favor introduce tu nueva contraseña 2 veces, de manera que puedemos "
 "verificar que es correcto."
 
-#: templates/registration/password_reset_confirm.html:19
+#: templates/registration/password_reset_confirm.html:34
+msgid "New password:"
+msgstr "Nueva contraseña:"
+
+#: templates/registration/password_reset_confirm.html:43
+msgid "Confirm password:"
+msgstr "Confirma contraselaña:"
+
+#: templates/registration/password_reset_confirm.html:51
 msgid "Change my password"
 msgstr "Cambiar mi contraseña"
 
-#: templates/registration/password_reset_confirm.html:24
+#: templates/registration/password_reset_confirm.html:56
 msgid "Password reset unsuccessful"
 msgstr "Contraseña no reseteada"
 
-#: templates/registration/password_reset_confirm.html:26
+#: templates/registration/password_reset_confirm.html:59
 msgid ""
 "The password reset link was invalid, possibly because it has already been "
-"used.  Please request a new password reset."
+"used. Please request a new password reset."
 msgstr ""
-"El enlace para resetar tu contraseña era incorrecto, posiblemente porque ya "
-"ha sido usado. Por favor, puede un nuevo reseteo de contraseña."
+"El enlace para restablecer la contraseña no es válido, posiblemente porque "
+"ya se ha utilizado. Solicite un nuevo restablecimiento de contraseña."
 
-#: templates/registration/password_reset_done.html:16
-#: templates/registration/password_reset_done.html:22
-#: templates/registration/password_reset_done.html:26
+#: templates/registration/password_reset_done.html:5
+#: templates/registration/password_reset_done.html:23
 msgid "Password reset successful"
 msgstr "Reseteo de contraseña correcto."
 
-#: templates/registration/password_reset_done.html:28
+#: templates/registration/password_reset_done.html:26
 msgid ""
 "We've e-mailed you instructions for setting your password to the e-mail "
 "address you submitted. You should be receiving it shortly."
@@ -993,38 +1391,41 @@ msgstr "Gracias por usar nuestro sitio!"
 msgid "The %(site_name)s team"
 msgstr "Equipo de %(site_name)s"
 
-#: templates/registration/password_reset_form.html:26
+#: templates/registration/password_reset_form.html:28
 msgid ""
-"Enter your e-mail address below, and we'll e-mail instructions for setting a"
-" new one."
+"Enter your e-mail address below, and we'll e-mail instructions for setting a "
+"new one."
 msgstr "Introduce el email de abajo, y te enviaremos "
 
-#: templates/registration/password_reset_form.html:33
-msgid "E-mail address:"
-msgstr "Dirección de email:"
-
-#: templates/registration/password_reset_form.html:35
+#: templates/registration/password_reset_form.html:36
 msgid "Reset my password"
 msgstr "Resetea mi contraseña"
 
-#: templates/reviews/already_rated.html:9
+#: templates/reviews/already_rated.html:7
 msgid "Review"
 msgstr "Revisión"
 
-#: templates/reviews/already_rated.html:10
-msgid "You have already rated for this product."
-msgstr "Ya has valorado este producto."
+#: templates/reviews/already_rated.html:11
+#: templates/reviews/reviews_for_instance.html:45
+msgid "You have already rated this product."
+msgstr "Ya ha valorado este producto."
+
+#: templates/reviews/already_rated.html:13
+#: templates/reviews/review_form.html:60 templates/reviews/thank_you.html:27
+msgid "Back to the product"
+msgstr "Volver al producto"
 
 #: templates/reviews/review_form.html:8
 msgid "Add Review"
 msgstr "Añadir revisión"
 
-#: templates/reviews/review_form.html:8
-msgid "for"
-msgstr ""
+#: templates/reviews/review_form.html:12
+#, python-format
+msgid "Add review for %(name)s"
+msgstr "Escribir una valoración de %(name)s"
 
-#: templates/reviews/review_form.html:110
-#: templates/reviews/review_preview.html:10
+#: templates/reviews/review_form.html:62
+#: templates/reviews/review_preview.html:9
 msgid "Preview"
 msgstr "Previsualizar"
 
@@ -1040,61 +1441,153 @@ msgstr "Tu email"
 msgid "Your score"
 msgstr "Tu puntuación"
 
-#: templates/reviews/review_preview.html:38
+#: templates/reviews/review_preview.html:33
 msgid "Your comment"
 msgstr "Tu comentario"
 
-#: templates/reviews/review_preview.html:69
+#: templates/reviews/review_preview.html:63
 msgid "Edit"
 msgstr "Editar"
 
-#: templates/reviews/review_preview.html:73
+#: templates/reviews/review_preview.html:64
 msgid "Submit"
 msgstr "Enviar"
 
-#: templates/reviews/reviews_for_instance.html:5
-msgid "Reviews"
-msgstr "Revisiones"
+#: templates/reviews/reviews_for_instance.html:10
+#, python-format
+msgid "<strong>%(average)s</strong> of 5 · %(count)s review"
+msgid_plural "<strong>%(average)s</strong> of 5 · %(count)s reviews"
+msgstr[0] "<strong>%(average)s</strong> de 5 · %(count)s valoración"
+msgstr[1] "<strong>%(average)s</strong> de 5 · %(count)s valoraciones"
 
-#: templates/reviews/reviews_for_instance.html:34
+#: templates/reviews/reviews_for_instance.html:18
+#: templates/reviews/reviews_for_instance.html:40
+msgid "Write a review"
+msgstr "Escribir una valoración"
+
+#: templates/reviews/reviews_for_instance.html:38
 msgid "There are no ratings for this product. Be the first one!"
 msgstr "No hay revisiones para este producto. Sé el primero!"
 
-#: templates/reviews/reviews_for_instance.html:39
-msgid "You have already rated"
-msgstr "Ya lo has valorado"
-
-#: templates/reviews/reviews_for_instance.html:44
-msgid "Add review"
-msgstr "Añadir revisión"
-
 #: templates/reviews/thank_you.html:7
-msgid "Thank you"
-msgstr "Gracias"
+msgid "Thank you for your review!"
+msgstr "¡Gracias por su valoración!"
 
-#: templates/reviews/thank_you.html:11
-msgid "Go to the reviewed product"
-msgstr "Ir al producto revisado"
+#: templates/reviews/thank_you.html:24
+msgid "Your review helps other customers to choose."
+msgstr "Su valoración ayuda a otros clientes a elegir."
 
-#: templates/reviews/thank_you.html:14
-msgid "Go to Shop"
-msgstr "Ir a la tienda"
+#~ msgid "is a product of"
+#~ msgstr "es un producto de"
 
-#: templates/tagging/product_list.html:10
-msgid "Products for tag"
-msgstr "Productos por tags"
+#~ msgid "by"
+#~ msgstr "por "
 
-#: templates/tagging/related_products_by_tags.html:4
-msgid "Related products by tag"
-msgstr "Productos relacionados por tag"
+#~ msgid "All rights reserved"
+#~ msgstr "Todos los derechos reservados"
 
-#: templates/tagging/related_products_by_tags_portlet.html:4
-msgid "Products with same Tags"
-msgstr "Productos con el mismo tag"
+#~ msgid "Distributed under the"
+#~ msgstr "Distribuido bajo"
 
-#: templatetags/lfs_theme_tags.py:61
+#~ msgid "BSD-License"
+#~ msgstr "BSD-License"
+
+#~ msgid "This products have been added to cart"
+#~ msgstr "Estos productos han sido añadidos a la cesta"
+
+#~ msgid "Delete item"
+#~ msgstr "Borrar elemento"
+
+#~ msgid "Country"
+#~ msgstr "Ciudad"
+
+#~ msgid "Total delivery time"
+#~ msgstr "Tiempo total de entrega"
+
+#~ msgid "Back to overview"
+#~ msgstr "Volver a resumen"
+
+#~ msgid "Tags"
+#~ msgstr "Tags"
+
+#~ msgid "Tag cloud"
+#~ msgstr "Tag cloud"
+
+#~ msgid "of"
+#~ msgstr "de"
+
+#~ msgid "Next product"
+#~ msgstr "Siguiente producto"
+
+#~ msgid "Price ascending"
+#~ msgstr "Precio ascendente"
+
+#~ msgid "Price descending"
+#~ msgstr "Precio descendiente"
+
+#~ msgid "Name ascending"
+#~ msgstr "Nombre ascendiente"
+
+#~ msgid "Name descending"
+#~ msgstr "Nombre descendiente"
+
+#~ msgid "Details"
+#~ msgstr "Detalles"
+
+#~ msgid "Products"
+#~ msgstr "Productos"
+
+#~ msgid "There is nothing to checkout"
+#~ msgstr "No hay nada que comprar"
+
+#~ msgid "Only necessary when the payment method is direct debit"
+#~ msgstr "Sólo necesario cuando el método de pago es débido directo."
+
+#~ msgid "Please enter your bank information"
+#~ msgstr "Por favor introduzca la información del banco"
+
+#~ msgid "Submit order"
+#~ msgstr "Enviar pedido"
+
+#~ msgid "Please use the following link if you want to pay now"
+#~ msgstr "Por favor, sigue el siguiente enlace si quieres pagar ahora"
+
+#~ msgid "Pay"
+#~ msgstr "Pagar"
+
+#~ msgid "You will find the same link on your order confirmation"
+#~ msgstr "Encontrarás el mismo enlace en tu confirmación de pedido"
+
+#~ msgid "Old password:"
+#~ msgstr "Antigua contraseña:"
+
+#~ msgid "Article"
+#~ msgstr "Artículo"
+
+#~ msgid "Up to"
+#~ msgstr "Hasta"
+
+#~ msgid "E-mail address:"
+#~ msgstr "Dirección de email:"
+
+#~ msgid "You have already rated"
+#~ msgstr "Ya lo has valorado"
+
+#~ msgid "Thank you"
+#~ msgstr "Gracias"
+
+#~ msgid "Go to Shop"
+#~ msgstr "Ir a la tienda"
+
+#~ msgid "Products for tag"
+#~ msgstr "Productos por tags"
+
+#~ msgid "Related products by tag"
+#~ msgstr "Productos relacionados por tag"
+
+#~ msgid "Products with same Tags"
+#~ msgstr "Productos con el mismo tag"
+
 #, python-format
-msgid "%s tag needs no argument"
-msgstr "el tag %s no necesita argumento"
-
-
+#~ msgid "%s tag needs no argument"
+#~ msgstr "el tag %s no necesita argumento"
