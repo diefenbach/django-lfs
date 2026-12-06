@@ -62,24 +62,41 @@ def click_row(page: Page, table: Locator, name: str, modifiers: list | None = No
     row(table, name).locator("td").nth(-2).click(modifiers=modifiers or [])
 
 
-def drag(page: Page, source: Locator, target: Locator, url: str, below: bool = True) -> None:
-    """Drag a row onto the lower (or upper) edge of a target and wait for the change to be saved.
+def move_to(page: Page, source: Locator, x: float, y: float) -> None:
+    """Press the mouse on a row and move it to a point, without dropping.
 
-    The mouse moves in steps: SortableJS only moves rows when it sees the pointer pass over them. At the target it
+    The mouse moves in steps: SortableJS only moves rows when it sees the pointer pass over them. At the point it
     waits for the rows' animation and moves once more, as SortableJS ignores rows that are still moving.
     """
     start = source.bounding_box()
-    end = target.bounding_box()
-    assert start is not None and end is not None
+    assert start is not None
+    page.mouse.move(start["x"] + start["width"] / 2, start["y"] + start["height"] / 2)
+    page.mouse.down()
+    page.mouse.move(x, y, steps=20)
+    page.wait_for_timeout(200)
+    page.mouse.move(x + 1, y, steps=2)
+
+
+def drop_at(page: Page, source: Locator, x: float, y: float, url: str) -> None:
+    """Drag a row to a point, drop it there and wait for the change to be saved."""
     with page.expect_response(re.compile(url)) as response:
-        page.mouse.move(start["x"] + start["width"] / 2, start["y"] + start["height"] / 2)
-        page.mouse.down()
-        x, y = end["x"] + end["width"] / 2, end["y"] + end["height"] - 3 if below else end["y"] + 3
-        page.mouse.move(x, y, steps=20)
-        page.wait_for_timeout(200)
-        page.mouse.move(x + 1, y, steps=2)
+        move_to(page, source, x, y)
         page.mouse.up()
     assert response.value.status < 400
+
+
+def drag(page: Page, source: Locator, target: Locator, url: str, below: bool = True) -> None:
+    """Drag a row onto the lower (or upper) edge of a target row and wait for the change to be saved."""
+    end = target.bounding_box()
+    assert end is not None
+    drop_at(page, source, end["x"] + end["width"] / 2, end["y"] + end["height"] - 3 if below else end["y"] + 3, url)
+
+
+def below_last_row(table: Locator) -> tuple[float, float]:
+    """A point in the empty space of a list, well below its last row."""
+    last = table.locator("tr[data-id]").last.bounding_box()
+    assert last is not None
+    return last["x"] + last["width"] / 2, last["y"] + last["height"] + 60
 
 
 def test_rows_are_selected_by_click_ctrl_click_and_shift_click(manager_page: Page, list_page: ListPage) -> None:
@@ -168,3 +185,88 @@ def test_checked_products_are_still_added_with_the_button(manager_page: Page, li
     expect(row(picks(manager_page), "Banana")).to_be_visible()
     expect(row(products(manager_page), "Banana")).to_have_count(0)
     assert stored(list_page) == ["Banana"]
+
+
+def test_the_drag_image_shows_all_selected_rows(manager_page: Page, list_page: ListPage) -> None:
+    for name in ("Apple", "Banana", "Cherry", "Date"):
+        product(name)
+    picked(list_page, "Lamp")
+    manager_page.goto(list_page.url)
+
+    click_row(manager_page, products(manager_page), "Apple")
+    click_row(manager_page, products(manager_page), "Cherry", ["Shift"])
+    target = row(picks(manager_page), "Lamp").bounding_box()
+    assert target is not None
+    move_to(manager_page, row(products(manager_page), "Banana"), target["x"] + 50, target["y"] + 5)
+
+    image = manager_page.locator(".product-drag-image tr[data-id]")
+    expect(image).to_have_count(3)
+    assert [text.split("\t")[1].strip() for text in image.all_inner_texts()] == ["Apple", "Banana", "Cherry"]
+    manager_page.mouse.up()
+
+
+def test_products_dropped_below_the_last_entry_are_added_at_the_end(manager_page: Page, list_page: ListPage) -> None:
+    picked(list_page, "Lamp", "Table")
+    product("Apple")
+    manager_page.goto(list_page.url)
+
+    drop_at(manager_page, row(products(manager_page), "Apple"), *below_last_row(picks(manager_page)), "/add")
+
+    expect(row(picks(manager_page), "Apple")).to_be_visible()
+    assert stored(list_page) == ["Lamp", "Table", "Apple"]
+
+
+def test_entries_dropped_below_the_last_entry_are_sorted_to_the_end(manager_page: Page, list_page: ListPage) -> None:
+    picked(list_page, "Lamp", "Chair", "Table")
+    manager_page.goto(list_page.url)
+
+    drop_at(manager_page, row(picks(manager_page), "Lamp"), *below_last_row(picks(manager_page)), "/sort")
+
+    assert stored(list_page) == ["Chair", "Table", "Lamp"]
+
+
+@pytest.mark.parametrize("selection", [("Lamp", "Chair"), ("Lamp", "Chair", "Sofa")], ids=["two", "three"])
+def test_entries_dropped_below_a_row_land_below_it(manager_page: Page, list_page: ListPage, selection: tuple) -> None:
+    picked(list_page, "Lamp", "Chair", "Sofa", "Table")
+    manager_page.goto(list_page.url)
+
+    click_row(manager_page, picks(manager_page), "Lamp")
+    click_row(manager_page, picks(manager_page), selection[-1], ["Shift"])
+    drag(manager_page, row(picks(manager_page), "Chair"), row(picks(manager_page), "Table"), "/sort")
+
+    rest = [name for name in ("Sofa",) if name not in selection]
+    assert stored(list_page) == [*rest, "Table", *selection]
+
+
+def test_a_click_on_the_name_selects_the_row_and_a_double_click_opens_the_product(
+    manager_page: Page, list_page: ListPage
+) -> None:
+    apple = product("Apple")
+    product("Banana")
+    manager_page.goto(list_page.url)
+
+    row(products(manager_page), "Apple").get_by_role("link", name="Apple").click()
+    expect(row(products(manager_page), "Apple")).to_have_class(SELECTED)
+    assert manager_page.url.endswith(list_page.url)
+
+    row(products(manager_page), "Apple").get_by_role("link", name="Apple").dblclick()
+    expect(manager_page).to_have_url(re.compile(f"/manage/product/{apple.id}/data/$"))
+
+
+@pytest.mark.parametrize("change", ["add", "sort"])
+def test_a_drop_loads_the_page_at_most_once(manager_page: Page, list_page: ListPage, change: str) -> None:
+    """Adding shows the stored lists from the one response to the change; sorting needs no reload at all."""
+    picked(list_page, "Lamp", "Table")
+    product("Apple")
+    manager_page.goto(list_page.url)
+    loads: list[str] = []
+    manager_page.on("request", lambda r: loads.append(r.url) if r.url.split("?")[0].endswith(list_page.url) else None)
+
+    if change == "add":
+        drag(manager_page, row(products(manager_page), "Apple"), row(picks(manager_page), "Lamp"), "/add")
+        expect(row(picks(manager_page), "Apple")).to_be_visible()
+    else:
+        drag(manager_page, row(picks(manager_page), "Table"), row(picks(manager_page), "Lamp"), "/sort", below=False)
+    manager_page.wait_for_load_state("networkidle")
+
+    assert len(loads) == (1 if change == "add" else 0)
