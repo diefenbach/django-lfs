@@ -2,7 +2,7 @@ import datetime
 
 from django.contrib.auth.models import User
 from django.db import models
-from django.db.models import F
+from django.db.models import F, Q
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
@@ -139,12 +139,21 @@ class Voucher(models.Model):
         else:
             return cart.get_tax(request) * (self.value / 100)
 
-    def mark_as_used(self):
-        """Mark voucher as used."""
-        self.used_amount = F("used_amount") + 1
-        self.last_used_date = timezone.now()
-        self.save()
-        self.refresh_from_db()
+    def redeem(self) -> bool:
+        """Counts one use of the voucher and returns True, or returns False and counts nothing when its limit is
+        reached in the database.
+
+        The check and the count are one conditional UPDATE, so of two orders redeeming the last use at the same time
+        only one gets it, even if both checked the voucher before. A limit of 0 means unlimited. Updates
+        ``used_amount`` and ``last_used_date`` of this instance from the database.
+        """
+        redeemed = (
+            Voucher.objects.filter(pk=self.pk)
+            .filter(Q(limit=0) | Q(used_amount__lt=F("limit")))
+            .update(used_amount=F("used_amount") + 1, last_used_date=timezone.now())
+        )
+        self.refresh_from_db(fields=["used_amount", "last_used_date"])
+        return redeemed == 1
 
     def is_effective(self, request, cart):
         """Returns True if the voucher is effective."""

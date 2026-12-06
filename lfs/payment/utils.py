@@ -1,6 +1,8 @@
-from django.http import HttpRequest
+from django.contrib import messages
+from django.http import HttpRequest, HttpResponse
 from django.shortcuts import redirect
 from django.urls import reverse
+from django.utils.translation import gettext as _
 
 from lfs.core.signals import order_submitted
 from lfs.criteria import utils as criteria_utils
@@ -89,16 +91,18 @@ def get_payment_costs(request, payment_method):
         return {"price_net": price.price - tax, "tax": tax, "price_gross": price.price}
 
 
-def process_payment(request):
+def process_payment(request: HttpRequest) -> HttpResponse:
     """
     Processes the payment of the cart with the selected payment method and returns the response for the
     customer: the payment module's (e.g. a redirect to the provider) or a redirect to the thank-you page.
 
     A payment module that creates the order immediately gets the order, otherwise the cart. Without a cart
-    (the form sent again after the order) nothing is ordered or paid.
+    (the form sent again after the order) nothing is ordered or paid. When another order used up the customer's
+    voucher meanwhile, nothing is ordered or paid either: the customer gets a message and the check-and-pay page
+    again, which shows the order without the voucher.
     """
     from lfs.core.utils import import_symbol
-    from lfs.order.utils import add_order
+    from lfs.order.utils import VoucherUsedUp, add_order
     from lfs.cart.utils import get_cart
 
     # Without a cart the order has been placed already, e.g. the form was sent twice: no second order, no
@@ -107,26 +111,30 @@ def process_payment(request):
     if cart is None:
         return redirect(reverse("lfs_thank_you"))
 
-    payment_method = get_selected_payment_method(request)
+    try:
+        payment_method = get_selected_payment_method(request)
 
-    if payment_method.module:
-        payment_class = import_symbol(payment_method.module)
-        payment_instance = payment_class(request)
+        if payment_method.module:
+            payment_class = import_symbol(payment_method.module)
+            payment_instance = payment_class(request)
 
-        create_order_time = payment_instance.get_create_order_time()
-        if create_order_time == PM_ORDER_IMMEDIATELY:
-            order = add_order(request)
-            payment_instance.order = order
-            result = payment_instance.process()
-            if result.get("order_state"):
-                order.state = result.get("order_state")
-                order.save()
-            order_submitted.send(sender=order, request=request)
-            return result
+            create_order_time = payment_instance.get_create_order_time()
+            if create_order_time == PM_ORDER_IMMEDIATELY:
+                order = add_order(request)
+                payment_instance.order = order
+                result = payment_instance.process()
+                if result.get("order_state"):
+                    order.state = result.get("order_state")
+                    order.save()
+                order_submitted.send(sender=order, request=request)
+                return result
+            else:
+                payment_instance.cart = cart
+                return payment_instance.process()
         else:
-            payment_instance.cart = cart
-            return payment_instance.process()
-    else:
-        order = add_order(request)
-        order_submitted.send(sender=order, request=request)
-        return redirect(reverse("lfs_thank_you"))
+            order = add_order(request)
+            order_submitted.send(sender=order, request=request)
+            return redirect(reverse("lfs_thank_you"))
+    except VoucherUsedUp:
+        messages.warning(request, _("The voucher has been used up meanwhile, please check your order."))
+        return redirect(reverse("lfs_checkout_check_and_pay"))

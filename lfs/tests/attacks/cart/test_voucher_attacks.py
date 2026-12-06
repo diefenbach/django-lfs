@@ -6,6 +6,8 @@ ordering. Each test asserts the voucher's use count and the price of the order."
 import datetime
 
 import pytest
+from django.contrib.messages import get_messages
+from django.db import connection
 from django.test import Client
 from django.urls import reverse
 
@@ -177,6 +179,42 @@ class TestUsingAVoucherMoreOftenThanAllowed:
         first, second = Order.objects.order_by("pk")
         assert (first.voucher_price, second.voucher_price) == pytest.approx((10, 0))
         assert second.price == pytest.approx(FULL_PRICE)
+        assert used_amount() == 1
+
+    def test_a_voucher_used_up_by_another_order_between_check_and_redemption_places_no_order(
+        self, customer_client, customer
+    ):
+        """Two orders at the same time: the other order takes the last use after this order checked the voucher and
+        before it redeems it, simulated in the database right before this order writes the voucher."""
+        voucher(limit=1)
+        assert set_voucher(customer_client, "TEN")["is_valid_voucher"] is True
+        table = Voucher._meta.db_table
+
+        def other_order_redeems_first(execute, sql, params, many, context):
+            if sql.startswith("UPDATE") and table in sql and not other_order_redeems_first.done:
+                other_order_redeems_first.done = True
+                context["cursor"].execute(f'UPDATE "{table}" SET "used_amount" = 1')  # noqa: S608
+            return execute(sql, params, many, context)
+
+        other_order_redeems_first.done = False
+        with connection.execute_wrapper(other_order_redeems_first):
+            response = place_order(customer_client)
+
+        assert other_order_redeems_first.done
+        assert response.status_code == 302
+        assert response.url == reverse("lfs_checkout_check_and_pay")
+        assert [str(m) for m in get_messages(response.wsgi_request)] == [
+            "The voucher has been used up meanwhile, please check your order."
+        ]
+        assert Order.objects.count() == 0
+        assert Cart.objects.get(user=customer.user).get_items()  # the cart is kept for the next try
+
+        # The test's single connection rolled the other order's use back with this order; in a shop it stays.
+        Voucher.objects.filter(number="TEN").update(used_amount=1)
+        place_order(customer_client)
+
+        order = Order.objects.get()
+        assert (order.price, order.voucher_price) == pytest.approx((FULL_PRICE, 0))
         assert used_amount() == 1
 
     def test_an_attacker_cannot_reuse_a_voucher_after_ordering_with_it(self, customer_client, customer, product):

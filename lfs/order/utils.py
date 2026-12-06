@@ -1,6 +1,10 @@
 # python imports
 from copy import deepcopy
 
+# django imports
+from django.db import transaction
+from django.http import HttpRequest
+
 # lfs imports
 from lfs.cart import utils as cart_utils
 from lfs.catalog.utils import tracking_category
@@ -44,11 +48,20 @@ def order_to_tracking_snapshot(order):
     }
 
 
-def add_order(request):
+class VoucherUsedUp(Exception):
+    """The customer's voucher was valid when the order was calculated, but another order used it up before this
+    order could redeem it."""
+
+
+@transaction.atomic
+def add_order(request: HttpRequest) -> Order | None:
     """Adds an order based on current cart for the current customer.
 
     It assumes that the customer is prepared with all needed information. This
     is within the responsibility of the checkout form.
+
+    Runs in one transaction. Raises ``VoucherUsedUp`` and places no order (nothing is saved, the cart is kept) when
+    the voucher in the order data can no longer be redeemed because another order used it up meanwhile.
     """
     customer = customer_utils.get_customer(request)
     order = None
@@ -80,6 +93,9 @@ def add_order(request):
         use_voucher,
         discounts,
     ) = cart.get_order_data(request)
+
+    if use_voucher and not voucher_data["voucher"].redeem():
+        raise VoucherUsedUp(voucher_data["voucher_number"])
 
     # Copy addresses
     invoice_address = deepcopy(invoice_address)
@@ -129,7 +145,6 @@ def add_order(request):
         order.save()
 
     if use_voucher:
-        voucher_data["voucher"].mark_as_used()
         order.voucher_number = voucher_data["voucher_number"]
         order.voucher_price = voucher_data["voucher_value"]
         order.voucher_tax = voucher_data["voucher_tax"]

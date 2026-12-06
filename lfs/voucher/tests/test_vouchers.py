@@ -67,10 +67,26 @@ class TestWhenAVoucherCanBeRedeemed:
         v = voucher(limit=2)
         cart = cart_with(request_, 50.0)
 
-        v.mark_as_used()
+        assert v.redeem() is True
         assert (v.used_amount, v.last_used_date is not None, v.is_effective(request_, cart)[0]) == (1, True, True)
-        v.mark_as_used()
+        assert v.redeem() is True
         assert (v.used_amount, v.is_effective(request_, cart)[0]) == (2, False)
+        assert v.redeem() is False
+        assert Voucher.objects.get(pk=v.pk).used_amount == 2
+
+    def test_is_not_redeemed_when_another_order_used_it_up_after_it_was_checked(self):
+        """The voucher was loaded and checked with one use left; another order took that use meanwhile."""
+        v = voucher(limit=1)
+        Voucher.objects.filter(pk=v.pk).update(used_amount=1)
+
+        assert v.redeem() is False
+        assert Voucher.objects.get(pk=v.pk).used_amount == 1
+
+    def test_a_voucher_without_limit_is_redeemed_any_number_of_times(self):
+        v = voucher(limit=0, used_amount=99)
+
+        assert v.redeem() is True
+        assert Voucher.objects.get(pk=v.pk).used_amount == 100
 
 
 class TestValue:
