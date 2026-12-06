@@ -10,7 +10,7 @@ from django.utils.translation import gettext_lazy as _
 from django.views.generic import UpdateView, CreateView, DeleteView, RedirectView, TemplateView
 
 from lfs.caching.utils import lfs_get_object_or_404
-from lfs.manage.mixins import DirectDeleteMixin
+from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
 from lfs.manage.pages.forms import PageAddForm, PageForm
 from lfs.manage.portlets.views import PortletsInlineView
 from lfs.page.models import Page
@@ -197,7 +197,7 @@ class PagePortletsView(PermissionRequiredMixin, PageTabMixin, TemplateView):
         return ctx
 
 
-class PageCreateView(SuccessMessageMixin, PermissionRequiredMixin, CreateView):
+class PageCreateView(HtmxRedirectMixin, SuccessMessageMixin, PermissionRequiredMixin, CreateView):
     """Provides a form to add a new page."""
 
     model = Page

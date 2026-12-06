@@ -14,7 +14,7 @@ from lfs.caching.listeners import invalidate_cache_group_id
 from lfs.catalog.models import Property, PropertyOption
 from lfs.core.signals import property_type_changed
 from lfs.core.utils import atof
-from lfs.manage.mixins import DirectDeleteMixin
+from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
 from lfs.manage.properties.forms import PropertyAddForm, PropertyDataForm
 
 
@@ -112,7 +112,7 @@ class PropertyDataView(PermissionRequiredMixin, PropertyNavigationMixin, UpdateV
             property.save()
 
 
-class PropertyCreateView(SuccessMessageMixin, PermissionRequiredMixin, CreateView):
+class PropertyCreateView(HtmxRedirectMixin, SuccessMessageMixin, PermissionRequiredMixin, CreateView):
     """Provides a form to add a new property."""
 
     model = Property

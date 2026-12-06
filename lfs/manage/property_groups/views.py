@@ -18,7 +18,7 @@ from lfs.caching.utils import lfs_get_object_or_404
 from lfs.catalog.models import Category, GroupsPropertiesRelation, Product, Property, PropertyGroup
 from lfs.core.utils import LazyEncoder
 from lfs.core.signals import product_removed_property_group
-from lfs.manage.mixins import DirectDeleteMixin
+from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
 from lfs.manage.property_groups.forms import PropertyGroupForm
 
 
@@ -417,7 +417,7 @@ class NoPropertyGroupsView(PermissionRequiredMixin, TemplateView):
     permission_required = "core.manage_shop"
 
 
-class PropertyGroupCreateView(SuccessMessageMixin, PermissionRequiredMixin, CreateView):
+class PropertyGroupCreateView(HtmxRedirectMixin, SuccessMessageMixin, PermissionRequiredMixin, CreateView):
     """Provides a form to add a new property group."""
 
     model = PropertyGroup

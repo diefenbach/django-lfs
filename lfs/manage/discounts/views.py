@@ -17,7 +17,7 @@ from lfs.catalog.models import Category, Product
 from lfs.caching.utils import lfs_get_object_or_404
 from lfs.discounts.models import Discount
 from lfs.manage.discounts.forms import DiscountForm
-from lfs.manage.mixins import DirectDeleteMixin
+from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
 from lfs.manage.utils import render_with_messages
 from lfs.manufacturer.models import Manufacturer
 
@@ -330,7 +330,7 @@ class DiscountProductsView(PermissionRequiredMixin, DiscountTabMixin, TemplateVi
         return categories
 
 
-class DiscountCreateView(PermissionRequiredMixin, CreateView):
+class DiscountCreateView(HtmxRedirectMixin, PermissionRequiredMixin, CreateView):
     """Provides a modal form to add a new discount."""
 
     model = Discount

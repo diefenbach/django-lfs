@@ -12,7 +12,7 @@ from django.utils.translation import gettext_lazy as _
 from django.views.generic import UpdateView, CreateView, DeleteView, RedirectView, TemplateView
 
 # lfs imports
-from lfs.manage.mixins import DirectDeleteMixin
+from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
 from lfs.manage.utils import render_with_messages
 from lfs.manage.shipping_methods.forms import ShippingMethodForm, ShippingMethodAddForm
 from lfs.shipping.models import ShippingMethod, ShippingMethodPrice
@@ -297,7 +297,7 @@ class ShippingMethodPricesView(PermissionRequiredMixin, ShippingMethodTabMixin, 
         return ctx
 
 
-class ShippingMethodCreateView(PermissionRequiredMixin, CreateView):
+class ShippingMethodCreateView(HtmxRedirectMixin, PermissionRequiredMixin, CreateView):
     """Provides a modal form to add a new shipping method."""
 
     model = ShippingMethod

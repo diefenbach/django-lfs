@@ -12,7 +12,7 @@ from django.utils.translation import gettext_lazy as _
 from django.views.generic import UpdateView, CreateView, DeleteView, RedirectView, TemplateView, View
 
 from lfs.caching.utils import lfs_get_object_or_404
-from lfs.manage.mixins import DirectDeleteMixin
+from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
 from lfs.manage.manufacturers.forms import ManufacturerAddForm, ManufacturerForm
 from lfs.manage.portlets.views import PortletsInlineView
 from lfs.catalog.models import Category, Product
@@ -286,7 +286,7 @@ class ManufacturerPortletsView(PermissionRequiredMixin, ManufacturerTabMixin, Te
         return ctx
 
 
-class ManufacturerCreateView(SuccessMessageMixin, PermissionRequiredMixin, CreateView):
+class ManufacturerCreateView(HtmxRedirectMixin, SuccessMessageMixin, PermissionRequiredMixin, CreateView):
     """Provides a form to add a new manufacturer."""
 
     model = Manufacturer

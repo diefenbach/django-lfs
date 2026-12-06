@@ -11,7 +11,7 @@ from django.utils.translation import gettext_lazy as _
 from django.views.generic import UpdateView, FormView, CreateView, DeleteView, RedirectView, TemplateView
 
 from lfs.catalog.models import StaticBlock, File
-from lfs.manage.mixins import DirectDeleteMixin
+from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
 from lfs.manage.static_blocks.forms import FileUploadForm
 
 
@@ -223,7 +223,7 @@ class StaticBlockFilesView(PermissionRequiredMixin, StaticBlockTabMixin, FormVie
         return ctx
 
 
-class StaticBlockCreateView(SuccessMessageMixin, PermissionRequiredMixin, CreateView):
+class StaticBlockCreateView(HtmxRedirectMixin, SuccessMessageMixin, PermissionRequiredMixin, CreateView):
     """Provides a modal form to add a new static block."""
 
     model = StaticBlock
@@ -231,12 +231,6 @@ class StaticBlockCreateView(SuccessMessageMixin, PermissionRequiredMixin, Create
     template_name = "manage/static_blocks/add_static_block.html"
     permission_required = "core.manage_shop"
     success_message = _("Static block has been created.")
-
-    def form_valid(self, form) -> HttpResponse:
-        """Saves the block and sends the browser to its page with HX-Redirect: the form sits in an htmx modal, which
-        would otherwise follow a plain redirect and show the whole page inside the modal."""
-        response = super().form_valid(form)
-        return HttpResponse(headers={"HX-Redirect": response.url})
 
     def get_success_url(self):
         return reverse("lfs_manage_static_block", kwargs={"id": self.object.id})

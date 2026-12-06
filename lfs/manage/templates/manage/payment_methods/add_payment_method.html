@@ -6,7 +6,7 @@
 
 <div class="row">
     <div class="col-12">
-        <form method="post" action="{% url 'lfs_manage_add_payment_method' %}">
+        <form method="post" action="{% url 'lfs_manage_add_payment_method' %}" hx-post="{% url 'lfs_manage_add_payment_method' %}" hx-target="#modal-body-lg" hx-swap="innerHTML">
             {% csrf_token %}
             {{ form|crispy }}
             <div class="mt-3">

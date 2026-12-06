@@ -12,7 +12,7 @@ from django.views.generic.base import TemplateView
 from django.views.generic.edit import UpdateView, DeleteView, CreateView
 
 from lfs.tax.models import Tax
-from lfs.manage.mixins import DirectDeleteMixin
+from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
 
 
 from django.views.generic.base import RedirectView
@@ -78,7 +78,9 @@ class NoTaxesView(PermissionRequiredMixin, TemplateView):
     permission_required = "core.manage_shop"
 
 
-class TaxCreateView(PermissionRequiredMixin, CreateView):
+class TaxCreateView(HtmxRedirectMixin, PermissionRequiredMixin, CreateView):
+    """Provides a modal form to add a new product tax."""
+
     model = Tax
     fields = ("rate", "description")
     template_name = "manage/product_taxes/add_tax.html"

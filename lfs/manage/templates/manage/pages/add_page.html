@@ -6,7 +6,7 @@
 
 <div class="row">
     <div class="col-12">
-        <form method="post" action="{% url 'lfs_add_page' %}" enctype="multipart/form-data">
+        <form method="post" action="{% url 'lfs_add_page' %}" hx-post="{% url 'lfs_add_page' %}" hx-target="#modal-body-lg" hx-swap="innerHTML" hx-encoding="multipart/form-data" enctype="multipart/form-data">
             {% csrf_token %}
             {{ form|crispy }}
             <div class="mt-3">

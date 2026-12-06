@@ -3,7 +3,7 @@
 <h5 id="modal-title-lg" class="modal-title" hx-swap-oob="true">
     {% trans 'Add Property Group' %}
 </h5>
-<form method="post" action="{% url 'lfs_manage_add_property_group' %}">
+<form method="post" action="{% url 'lfs_manage_add_property_group' %}" hx-post="{% url 'lfs_manage_add_property_group' %}" hx-target="#modal-body-lg" hx-swap="innerHTML">
     {% csrf_token %}
     {{ form|crispy }}
     <div class="mt-3">

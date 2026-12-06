@@ -54,7 +54,7 @@ class TestStartAndList:
 class TestBlock:
     def test_adds_a_block(self, manager):
         """The form sits in an htmx modal: a plain redirect would load the block's page into the modal."""
-        response = manager.post(reverse("lfs_manage_add_static_block"), {"name": "Footer"})
+        response = manager.post(reverse("lfs_manage_add_static_block"), {"name": "Footer"}, HTTP_HX_REQUEST="true")
 
         footer = StaticBlock.objects.get()
         assert response["HX-Redirect"] == reverse("lfs_manage_static_block", kwargs={"id": footer.id})
