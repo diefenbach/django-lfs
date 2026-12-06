@@ -3,6 +3,8 @@ most used areas (with text on a wide window, icons only on a medium one) and fol
 
 import re
 
+import pytest
+
 from playwright.sync_api import Page, expect
 
 
@@ -90,10 +92,11 @@ def test_logout_from_the_user_menu_logs_the_manager_out(manager_page: Page, shop
     expect(manager_page).to_have_url(re.compile(r"/login/\?next=/manage/dashboard/$"))
 
 
-def test_header_names_the_shop_before_the_menus(manager_page: Page, shop) -> None:
+@pytest.mark.parametrize("width", [1000, 1300])  # 1000: just wide enough for the menus, the header is full
+def test_header_names_the_shop_before_the_menus(manager_page: Page, shop, width: int) -> None:
     shop.name = "Gartenhaus & Co"
     shop.save()
-    manager_page.set_viewport_size({"width": 1300, "height": 800})
+    manager_page.set_viewport_size({"width": width, "height": 800})
     manager_page.goto("/manage/dashboard/")
     header = manager_page.locator("body > nav.navbar")
 
