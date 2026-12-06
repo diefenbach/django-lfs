@@ -71,11 +71,59 @@ document.addEventListener("click", function (event) {
         htmx.ajax("GET", done.href, { target: "#dashboard", select: "#dashboard", swap: "outerHTML" });
     };
     const sidebar = document.getElementById("dashboard-sidebar");
-    if (!sidebar || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (!sidebar || reducedMotion()) {
         leave();
         return;
     }
     sidebar.classList.remove("dashboard-sidebar-opening");
     sidebar.addEventListener("animationend", leave, { once: true });
     sidebar.classList.add("dashboard-sidebar-closing");
+});
+
+// When the dashboard changes (the customize mode opens or closes, a tile is switched or moved), every tile glides
+// from where it stood to its new place and size instead of jumping there: its old box is measured before the swap,
+// and after it the tile starts from that box and animates to its new one.
+let tileBoxes = null;
+
+function reducedMotion() {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+document.addEventListener("htmx:beforeSwap", function () {
+    if (reducedMotion()) {
+        return;
+    }
+    tileBoxes = new Map();
+    document.querySelectorAll(".dashboard-cell[data-key]").forEach(function (cell) {
+        tileBoxes.set(cell.dataset.key, cell.getBoundingClientRect());
+    });
+});
+
+document.addEventListener("htmx:afterSwap", function () {
+    if (!tileBoxes) {
+        return;
+    }
+    const before = tileBoxes;
+    tileBoxes = null;
+    document.querySelectorAll(".dashboard-cell[data-key]").forEach(function (cell) {
+        const old = before.get(cell.dataset.key);
+        const now = cell.getBoundingClientRect();
+        if (!old || !now.width || !now.height) {
+            return;
+        }
+        const dx = old.left - now.left;
+        const dy = old.top - now.top;
+        const sx = old.width / now.width;
+        const sy = old.height / now.height;
+        if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(sx - 1) < 0.01 && Math.abs(sy - 1) < 0.01) {
+            return;
+        }
+        cell.animate(
+            [
+                { transformOrigin: "top left", transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})` },
+                { transformOrigin: "top left", transform: "none" },
+            ],
+            { duration: 300, easing: "ease-out" }
+        );
+    });
 });
