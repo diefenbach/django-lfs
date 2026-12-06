@@ -252,9 +252,10 @@ def set_voucher(request: HttpRequest) -> JsonResponse:
 
     A voucher with a usage limit is reserved for the cart when it is applied (``reserve_voucher_for_cart``), which
     releases the reservation of the voucher entered before; it is refused as used up when its uses and the active
-    reservations of other carts reach its limit. Without a cart every number is refused. Each refused
-    number (unknown, not effective or used up) is counted in the session; after ``MAX_REFUSED_VOUCHERS`` within
-    an hour every number is refused without being looked up until the oldest of them is an hour old.
+    reservations of other carts reach its limit (as used when the counted uses alone reach it, otherwise as reserved
+    at the moment). Without a cart every number is refused. Each refused number (unknown, not effective or used up)
+    is counted in the session; after ``MAX_REFUSED_VOUCHERS`` within an hour every number is refused without being
+    looked up until the oldest of them is an hour old.
     """
     voucher_number = request.POST.get("voucher")
     cart = lfs.cart.utils.get_cart(request)
@@ -275,7 +276,9 @@ def set_voucher(request: HttpRequest) -> JsonResponse:
             else:
                 is_valid_voucher, message = voucher.is_effective(request, cart)
             if is_valid_voucher and not reserve_voucher_for_cart(voucher, cart):
-                is_valid_voucher, message = False, MESSAGES[2]
+                # Another cart reserved the last use since the check, or an order counted it.
+                voucher.refresh_from_db(fields=["used_amount"])
+                is_valid_voucher, message = False, MESSAGES[2] if voucher.is_used_up() else MESSAGES[7]
 
         if is_valid_voucher:
             set_current_voucher_number(request, voucher_number)

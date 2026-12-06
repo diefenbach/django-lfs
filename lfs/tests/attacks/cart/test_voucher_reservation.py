@@ -34,6 +34,7 @@ pytestmark = [pytest.mark.django_db]
 URL = reverse("lfs_checkout_check_and_pay")
 PROVIDER = "https://pay.example/cart"
 USED_UP = "The voucher has been used up meanwhile, please check your order."
+RESERVED = "The voucher is reserved at the moment."
 
 
 class PaidFirstProcessor(PaymentMethodProcessor):
@@ -117,7 +118,7 @@ class TestReservingWhenTheVoucherIsEntered:
         anns_answer = set_voucher(ann, "TEN")
 
         assert joes_answer["is_valid_voucher"] is True
-        assert (anns_answer["is_valid_voucher"], anns_answer["message"]) == (False, str(MESSAGES[2]))
+        assert (anns_answer["is_valid_voucher"], anns_answer["message"]) == (False, RESERVED)
         assert ann.get(URL).context["display_voucher"] is False
         assert VoucherReservation.objects.get().cart.user.username == "joe"
 
@@ -132,9 +133,9 @@ class TestReservingWhenTheVoucherIsEntered:
         answer = set_voucher(ann, "TEN")
         cart = ann.get(reverse("lfs_cart"))
 
-        assert (answer["is_valid_voucher"], answer["message"]) == (False, str(MESSAGES[2]))
+        assert (answer["is_valid_voucher"], answer["message"]) == (False, RESERVED)
         assert cart.context["display_voucher"] is False
-        assert cart.context["voucher_message"] == MESSAGES[2]
+        assert cart.context["voucher_message"] == RESERVED
         assert cart.context["cart_price"] == pytest.approx(100)  # the product without discount
 
     def test_the_reserving_customer_still_gets_the_discount(self, joe, paid_first):
@@ -144,6 +145,15 @@ class TestReservingWhenTheVoucherIsEntered:
         start_payment(joe)
 
         assert joe.get(URL).context["display_voucher"] is True
+
+    def test_a_voucher_used_up_by_an_order_is_refused_as_already_used(self, joe, ann):
+        voucher(limit=1)
+        set_voucher(joe, "TEN")
+        start_payment(joe)
+
+        answer = set_voucher(ann, "TEN")
+
+        assert (answer["is_valid_voucher"], answer["message"]) == (False, str(MESSAGES[2]))
 
     def test_removing_it_frees_it_for_another_customer(self, joe, ann):
         voucher(limit=1)
@@ -387,6 +397,19 @@ class TestOrderingWithAVoucherUsedUpAfterItWasShown:
         assert not Order.objects.exists()
         assert used_amount() == 0
         assert ann.get(URL).context["display_voucher"] is False
+
+    def test_entered_without_a_reservation_and_reserved_by_another_customer(self, joe, ann):
+        """A cart without a reservation of its voucher, e.g. one entered before reservations existed."""
+        voucher(limit=1)
+        set_voucher(ann, "TEN")
+        VoucherReservation.objects.all().delete()
+        set_voucher(joe, "TEN")
+
+        anns_order = start_payment(ann)
+
+        assert anns_order["Location"] == URL
+        assert messages_of(anns_order) == [USED_UP]
+        assert not Order.objects.exists()
 
     def test_used_by_another_order(self, joe, ann):
         voucher(limit=1)

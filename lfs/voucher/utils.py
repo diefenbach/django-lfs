@@ -107,7 +107,7 @@ def reserve_voucher(request: HttpRequest) -> bool:
     *_, voucher_data, _discounts_data, use_voucher, _discounts = cart.get_order_data(request)
     if not use_voucher:
         VoucherReservation.objects.filter(cart=cart).delete()
-        if voucher_data["voucher_message"] == MESSAGES[2]:
+        if voucher_data["voucher_message"] in (MESSAGES[2], MESSAGES[7]):
             # The voucher in the session was used up after the customer saw its discount: refuse rather than order
             # at the full price behind the customer's back.
             delete_current_voucher_number(request)

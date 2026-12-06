@@ -182,15 +182,19 @@ class Voucher(models.Model):
     def is_effective(self, request: HttpRequest, cart: "Cart") -> tuple[bool, str]:
         """Return whether the voucher is effective for ``cart``, with the message for the customer.
 
-        Uses of the limit are the counted ones plus the active reservations of other carts. The limit is not checked
+        Uses of the limit are the counted ones plus the active reservations of other carts; when the counted ones alone
+        reach it the voucher is refused as used, otherwise as reserved at the moment. The limit is not checked
         while ``cart`` holds a reservation of the voucher: the customer may have paid with it at a provider already,
         see ``VoucherReservation``.
         """
         if self.active is False:
             return (False, MESSAGES[1])
         reserved = VoucherReservation.objects.filter(voucher=self, cart=cart).exists()
-        if self.limit and not reserved and self.is_used_up(self.reserved_by_other_carts(cart)):
-            return (False, MESSAGES[2])
+        if self.limit and not reserved:
+            if self.is_used_up():
+                return (False, MESSAGES[2])
+            if self.is_used_up(self.reserved_by_other_carts(cart)):
+                return (False, MESSAGES[7])
         today = datetime.date.today()
         if self.is_not_valid_yet(today):
             return (False, MESSAGES[3])

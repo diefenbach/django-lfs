@@ -5539,6 +5539,10 @@ msgstr "Der Gutschein ist für diesen Preis nicht gültig."
 msgid "The voucher doesn't exist."
 msgstr "Dieser Gutschein existiert nicht"
 
+#: voucher/settings.py
+msgid "The voucher is reserved at the moment."
+msgstr "Der Gutschein ist zurzeit reserviert."
+
 #: core/models.py:19
 msgid "Free return"
 msgstr "Kostenlose Rücksendung"
