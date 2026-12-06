@@ -144,3 +144,22 @@ def test_manager_lays_out_the_dashboard_on_its_grid(manager_page: Page, manager)
     expect(cell(page, "top-products")).to_have_attribute("data-row", "3")
     expect(cell(page, "new-customers")).to_have_count(0)
     assert not DashboardSettings.objects.filter(user=manager).exists()
+
+
+def test_the_page_scrolls_while_a_tile_is_dragged_to_the_bottom_of_the_window(manager_page: Page) -> None:
+    page = manager_page
+    page.set_viewport_size({"width": 1600, "height": 700})  # the grid reaches below the window
+    page.goto("/manage/dashboard/")
+    page.get_by_role("button", name="Customize").click()
+    expect(page.locator("#dashboard-sidebar")).to_be_visible()
+
+    body = cell(page, "open-orders").locator(".card-body").bounding_box()
+    assert body
+    page.mouse.move(body["x"] + 20, body["y"] + 20)
+    page.mouse.down()
+    for _ in range(10):  # hold the tile at the bottom edge of the window
+        page.mouse.move(body["x"] + 20, 695, steps=2)
+        page.mouse.move(body["x"] + 30, 696, steps=2)
+
+    page.wait_for_function("window.scrollY > 0")
+    page.mouse.up()

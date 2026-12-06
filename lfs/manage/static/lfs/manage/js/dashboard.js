@@ -20,7 +20,23 @@ function dropTarget(event) {
     return draggedCell && cell && cell !== draggedCell ? cell : null;
 }
 
+// While a tile is dragged near the top or bottom of the window, the page scrolls, the faster the closer it is to the
+// edge, so a tile can be dropped on a cell outside the window. Browsers fire dragover continuously during a drag.
+const SCROLL_ZONE = 80;
+const SCROLL_STEP = 20;
+
+function scrollWhileDragging(event) {
+    if (event.clientY < SCROLL_ZONE) {
+        window.scrollBy(0, -SCROLL_STEP * (1 - event.clientY / SCROLL_ZONE));
+    } else if (event.clientY > window.innerHeight - SCROLL_ZONE) {
+        window.scrollBy(0, SCROLL_STEP * (1 - (window.innerHeight - event.clientY) / SCROLL_ZONE));
+    }
+}
+
 document.addEventListener("dragover", function (event) {
+    if (draggedCell) {
+        scrollWhileDragging(event);
+    }
     const cell = dropTarget(event);
     if (!cell) {
         return;
