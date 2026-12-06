@@ -14,6 +14,9 @@ Added
   ``lfs.manage.dashboard.tiles.TILES``; see the how-to "How to add a dashboard tile". The dashboard computes only the
   tiles a user sees.
 * Management: a dashboard tile "New customers of the last 30 days", off by default.
+* Management: a dashboard tile "Greeting" at the top left: a greeting by the time of day, the weather at the shop's
+  new field ``City`` (from Open-Meteo, cached for half an hour) and what is to do today.
+* Management: the page scrolls while a dashboard tile is dragged near the top or bottom of the window.
 
 Changed
 

@@ -44,6 +44,10 @@ Name
 Shop owner
     The owner of the shop, used in several places, e.g. on the thank-you page.
 
+City
+    Where the shop is, such as ``Seligenstadt``. The greeting on the :ref:`dashboard <dashboard_management>` shows
+    the weather there; leave it empty to show no weather.
+
 E-Mails
 ^^^^^^^
 

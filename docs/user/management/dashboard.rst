@@ -45,8 +45,8 @@ columns wide, except ``New customers of the last 30 days``, which is off until y
 
 ``Customize``
     At the top right of the dashboard: switches into the customize mode. A sidebar on the right lists every tile
-    with a switch. On a wide screen each tile on the dashboard gets a bar at its left and right edge, and the free
-    cells of the grid are shown as dashed boxes.
+    with a switch. On a wide screen the free cells of the grid are shown as dashed boxes, and the edges of the
+    tiles can be dragged.
 
 Switching tiles on and off
     In the sidebar. The dashboard changes at once: a tile you switch on goes into the first free cells it fits
@@ -62,12 +62,13 @@ Moving
     own place. Every change is saved at once.
 
 Width
-    Drag the bar at the right or left edge of a tile (on a wide screen): the edge reaches the column the pointer is
-    in, and the other edge stays where it is; a tile keeps at least one column. While you drag, a dashed frame shows
-    the new width, and the tiles next to it show what happens to them. A tile standing in the cells the dragged tile
-    now takes gets narrower by the cells it loses, and one that loses all its cells moves on to the next free cells
-    behind its place, into a new row at the bottom when there are none. The cells a tile no longer takes stay
-    free.
+    Drag the right or left edge of a tile (on a wide screen); the pointer turns into a double arrow there. A tile
+    at the left or right border of the grid has no edge to drag on that side, except the right edge of a tile as
+    wide as the grid. The dragged edge reaches the column the pointer is in, and the other edge stays where it is;
+    a tile keeps at least one column. While you drag, a dashed frame shows the new width, and the tiles next to it
+    show what happens to them. A tile standing in the cells the dragged tile now takes gets narrower by the cells
+    it loses, and one that loses all its cells moves on to the next free cells behind its place, into a new row at
+    the bottom when there are none. The cells a tile no longer takes stay free.
 
 ``Default``
     At the bottom of the sidebar: restores the default tiles in their default places and widths.
@@ -80,6 +81,15 @@ switched on.
 
 The tiles
 =========
+
+Greeting
+    Greets you by the time of day (good morning from 5:00, good afternoon from 11:00, good evening from 18:00) and
+    by your first name, or your user name when it is empty. Below it the weather at the shop's ``City`` (see
+    :ref:`Preferences <preferences>`): the temperature and the sky, from the free service
+    `Open-Meteo <https://open-meteo.com>`_, which gets the name of the city. The weather is fetched at most every
+    half hour; without a city, or when the service does not answer, the tile shows no weather. Under ``Today`` one
+    line for each kind of task there is: orders to process, reviews to moderate, rating mails due and products out
+    of stock (the same figures as the tiles below).
 
 Open orders
     The number of orders in each state that still needs you: ``Submitted``, ``Paid``, ``Prepared``,
