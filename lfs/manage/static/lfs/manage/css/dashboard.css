@@ -1,0 +1,144 @@
+/* The dashboard: a grid of 4 columns on windows from 992 pixels (laptops and wider), in which every tile stands in
+   its own cell (--row, --col) and takes --span columns; cells may stay free. On narrower windows the tiles follow
+   each other in reading order: on 2 columns a tile wider than one column takes the whole row. */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.dashboard-free-cell {
+    display: none;
+}
+
+/* Room below the last row for the footer, which stays fixed at the bottom of the window and would cover it. */
+#dashboard {
+    padding-bottom: 3rem;
+}
+
+/* In the customize mode a tile is dragged by any place, and resized by its left and right edges (on the grid of 4
+   columns only); its links and buttons do not lead away then. */
+.dashboard-editing .dashboard-cell[data-key] {
+    position: relative;
+    cursor: grab;
+}
+
+.dashboard-resize-edge {
+    display: none;
+}
+
+.dashboard-editing .dashboard-cell[data-key] .card-body :is(a, button),
+.dashboard-editing .dashboard-cell[data-key] .card-footer :is(a, button) {
+    pointer-events: none;
+}
+
+@media (min-width: 768px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-cell-wide {
+        grid-column: span 2;
+    }
+}
+
+@media (min-width: 992px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .dashboard-cell {
+        grid-row: var(--row);
+        grid-column: var(--col) / span var(--span);
+    }
+
+    .dashboard-resize-edge {
+        display: block;
+        position: absolute;
+        top: var(--edge-top, 0);
+        height: var(--edge-height, 100%);
+        width: 1.5rem;
+        cursor: ew-resize;
+        touch-action: none;
+    }
+
+    .dashboard-resize-edge[data-edge="start"] {
+        left: -0.75rem;
+    }
+
+    .dashboard-resize-edge[data-edge="end"] {
+        right: -0.75rem;
+    }
+
+    /* While a tile is resized it lies above the others, its new extent outlined, and the tiles it covers shrink to
+       show that they will make way. */
+    .dashboard-cell.dashboard-resizing {
+        z-index: 1;
+        outline: 2px dashed var(--bs-primary);
+        outline-offset: 2px;
+        border-radius: var(--bs-border-radius);
+    }
+
+    .dashboard-cell.dashboard-making-way {
+        transform: scale(0.85);
+        opacity: 0.4;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .dashboard-cell[data-key] {
+            transition: transform 0.2s ease-out, opacity 0.2s ease-out;
+        }
+    }
+
+    /* Free cells stand out from the page: a dashed frame and a light tint in the primary colour. */
+    .dashboard-editing .dashboard-free-cell {
+        display: block;
+        min-height: 6rem;
+        border: 2px dashed rgba(var(--bs-primary-rgb), 0.45);
+        border-radius: var(--bs-border-radius);
+        background-color: rgba(var(--bs-primary-rgb), 0.06);
+    }
+}
+
+/* The title bar with Customize stays below the navbar (its height measured by dashboard.js) while the page scrolls. */
+.dashboard-header-sticky {
+    position: sticky;
+    top: var(--manage-navbar-height, 3.5rem);
+    z-index: 1010;
+    padding-block: 0.5rem;
+    background-color: var(--bs-body-bg);
+}
+
+.dashboard-empty {
+    grid-column: 1 / -1;
+}
+
+/* Customize mode: the dragged tile fades, the cell under the pointer is marked. */
+.dashboard-cell.dashboard-dragging {
+    opacity: 0.4;
+}
+
+.dashboard-cell.dashboard-drop-target {
+    outline: 2px dashed var(--bs-primary);
+    outline-offset: 2px;
+    border-radius: var(--bs-border-radius);
+}
+
+/* The sidebar slides in from the right when the customize mode opens and out again on Done. It slides by its
+   margin, which gives the grid the room of the sidebar (its 20rem and the gap of 1.5rem), so the tiles grow and
+   shrink along with it. */
+@keyframes dashboard-sidebar-in {
+    from { margin-inline-end: -21.5rem; opacity: 0; }
+    to { margin-inline-end: 0; opacity: 1; }
+}
+
+@keyframes dashboard-sidebar-out {
+    from { margin-inline-end: 0; opacity: 1; }
+    to { margin-inline-end: -21.5rem; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .dashboard-sidebar-opening { animation: dashboard-sidebar-in 0.3s ease-out; }
+    .dashboard-sidebar-closing { animation: dashboard-sidebar-out 0.3s ease-in forwards; }
+}

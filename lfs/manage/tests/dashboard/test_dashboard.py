@@ -5,14 +5,19 @@ the top products. The clock is fixed at 14:00 on 6 December 2026 in Berlin. Whic
 midnight is tested in lfs/manage/tests/test_local_day.py."""
 
 import datetime
+import re
 
 import pytest
+from django.contrib.auth.models import User
 from django.urls import reverse
 from django.utils import timezone
 from reviews.models import Review
 
 from lfs.addresses.models import Address
 from lfs.catalog.models import Product
+from lfs.catalog.settings import PRODUCT_WITH_VARIANTS, VARIANT
+from lfs.customer.models import Customer
+from lfs.manage.dashboard.tiles import TILES, switch_tiles
 from lfs.marketing.models import OrderRatingMail
 from lfs.order.models import Order, OrderItem
 from lfs.order.settings import (
@@ -44,6 +49,14 @@ def local(*args: int) -> datetime.datetime:
 
 def get(manager):
     return manager.get(reverse("lfs_manage_dashboard"))
+
+
+def tile(response, key: str):
+    """The data of the shown tile ``key``."""
+    for item in response.context["tiles"]:
+        if item["tile"].key == key:
+            return item["data"]
+    raise AssertionError(f"tile {key} is not shown")
 
 
 def order(
@@ -83,7 +96,7 @@ def test_counts_the_open_orders_by_state(manager):
     for state in (SUBMITTED, SUBMITTED, PAID, PREPARED, PAYMENT_FAILED, PAYMENT_FLAGGED, SENT, CLOSED, CANCELED):
         order(state)
 
-    open_orders = get(manager).context["todos"]["open_orders"]
+    open_orders = tile(get(manager), "open-orders")["open_orders"]
 
     assert [(o["state"], o["count"]) for o in open_orders] == [
         (SUBMITTED, 2),
@@ -111,7 +124,7 @@ def test_counts_the_reviews_waiting_for_moderation_and_leads_to_the_inactive_rev
 
     response = get(manager)
 
-    assert response.context["todos"]["reviews_to_moderate"] == 2
+    assert tile(response, "reviews-to-moderate")["count"] == 2
     content = response.content.decode()
     form = content.split('name="active" value="0"')[0].rsplit("<form", 1)[1]
     assert f'action="{reverse("lfs_apply_review_filters_list")}"' in form
@@ -122,11 +135,17 @@ def test_counts_the_products_out_of_stock_among_those_that_manage_their_stock(ma
     product("Oversold", manage_stock_amount=True, stock_amount=-2)
     product("Stocked", manage_stock_amount=True, stock_amount=5)
     product("Unmanaged", manage_stock_amount=False, stock_amount=0)
+    # Counted once, as the product list shows it once, however many of its variants are out of stock.
+    shirt = product("Shirt", sub_type=PRODUCT_WITH_VARIANTS)
+    for size, amount in [("s", 0), ("m", 0), ("l", 3)]:
+        product(f"Shirt-{size}", sub_type=VARIANT, parent=shirt, manage_stock_amount=True, stock_amount=amount)
 
     response = get(manager)
 
-    assert response.context["todos"]["products_out_of_stock"] == 2
-    assert f'href="{reverse("lfs_manage_products_list")}"' in response.content.decode()
+    assert tile(response, "out-of-stock")["count"] == 3
+    content = response.content.decode()
+    form = content.split('name="stock" value="out"')[0].rsplit("<form", 1)[1]
+    assert f'action="{reverse("lfs_apply_product_filters_list")}"' in form
 
 
 def test_hides_the_stock_tile_when_no_product_manages_its_stock(manager):
@@ -134,7 +153,7 @@ def test_hides_the_stock_tile_when_no_product_manages_its_stock(manager):
 
     response = get(manager)
 
-    assert response.context["todos"]["products_out_of_stock"] is None
+    assert tile(response, "out-of-stock")["count"] is None
     assert "Out of stock" not in response.content.decode()
 
 
@@ -148,8 +167,32 @@ def test_counts_the_orders_due_for_a_rating_mail(manager):
 
     response = get(manager)
 
-    assert response.context["todos"]["due_rating_mails"] == 1
+    assert tile(response, "due-rating-mails")["count"] == 1
     assert f'href="{reverse("lfs_manage_rating_mails")}"' in response.content.decode()
+
+
+def customer(username: str | None, joined: datetime.datetime | None = None) -> Customer:
+    """A customer; with a username a registered one, who joined at ``joined``."""
+    if username is None:
+        return Customer.objects.create(session="anonymous")
+    user = User.objects.create_user(username)
+    User.objects.filter(pk=user.pk).update(date_joined=joined or NOW)
+    return Customer.objects.create(user=user)
+
+
+def test_counts_the_customers_registered_in_the_last_30_days(manager, admin_user):
+    show_all_tiles(admin_user)
+    customer("today", local(2026, 12, 6, 9, 0))
+    customer("first-day", local(2026, 11, 7, 0, 10))  # the first of the 30 days, just after midnight
+    customer("too-old", local(2026, 11, 6, 23, 50))
+    customer(None)  # an anonymous customer, who never registered
+
+    response = get(manager)
+
+    assert tile(response, "new-customers")["count"] == 2
+    html = response.content.decode().split('id="new-customers"')[1].split("</section>")[0]
+    assert ">2<" in html
+    assert f'href="{reverse("lfs_manage_customers")}"' in html
 
 
 # How it is going
@@ -163,10 +206,14 @@ def test_revenue_counts_neither_canceled_nor_failed_nor_flagged_orders(manager):
     order(PAYMENT_FAILED, 500, local(2026, 12, 6, 9, 0))
     order(PAYMENT_FLAGGED, 300, local(2026, 12, 6, 9, 0))
 
-    revenue = get(manager).context["revenue"]
+    response = get(manager)
 
-    assert (revenue["today"]["revenue"], revenue["month"]["revenue"], revenue["year"]["revenue"]) == (170, 170, 170)
-    assert revenue["average_order_value"]["value"] == pytest.approx(170 / 3)
+    assert [tile(response, f"revenue-{period}")["period"]["revenue"] for period in ("today", "month", "year")] == [
+        170,
+        170,
+        170,
+    ]
+    assert tile(response, "average-order-value")["average"]["value"] == pytest.approx(170 / 3)
 
 
 def test_average_order_value_of_this_year_against_the_same_period_of_the_previous_year(manager):
@@ -179,16 +226,16 @@ def test_average_order_value_of_this_year_against_the_same_period_of_the_previou
 
     response = get(manager)
 
-    assert response.context["revenue"]["average_order_value"] == {"value": 150, "previous": 150, "change": 0}
-    tile = response.content.decode().split('id="average-order-value"')[1].split("</section>")[0]
-    assert "150.00 EUR" in tile
-    assert "Previous year" in tile
+    assert tile(response, "average-order-value")["average"] == {"value": 150, "previous": 150, "change": 0}
+    html = response.content.decode().split('id="average-order-value"')[1].split("</section>")[0]
+    assert "150.00 EUR" in html
+    assert "Previous year" in html
 
 
 def test_average_order_value_has_no_change_without_orders_in_the_previous_year(manager):
     order(PAID, 100, local(2026, 3, 1, 9, 0))
 
-    assert get(manager).context["revenue"]["average_order_value"] == {"value": 100, "previous": None, "change": None}
+    assert tile(get(manager), "average-order-value")["average"] == {"value": 100, "previous": None, "change": None}
 
 
 def test_revenue_of_today_month_and_year_against_the_same_period_of_the_previous_year(manager):
@@ -201,11 +248,11 @@ def test_revenue_of_today_month_and_year_against_the_same_period_of_the_previous
     order(PAID, 400, local(2025, 6, 1, 9, 0))  # same year last year
     order(CANCELED, 5000, local(2025, 12, 6, 9, 0))
 
-    revenue = get(manager).context["revenue"]
+    response = get(manager)
 
-    assert revenue["today"] == {"revenue": 100, "previous": 80, "change": 25}
-    assert revenue["month"] == {"revenue": 150, "previous": 200, "change": -25}
-    assert revenue["year"] == {"revenue": 400, "previous": 600, "change": -33}
+    assert tile(response, "revenue-today")["period"] == {"revenue": 100, "previous": 80, "change": 25}
+    assert tile(response, "revenue-month")["period"] == {"revenue": 150, "previous": 200, "change": -25}
+    assert tile(response, "revenue-year")["period"] == {"revenue": 400, "previous": 600, "change": -33}
 
 
 def test_shows_no_change_when_the_previous_year_had_no_revenue(manager):
@@ -213,7 +260,7 @@ def test_shows_no_change_when_the_previous_year_had_no_revenue(manager):
 
     response = get(manager)
 
-    assert response.context["revenue"]["today"] == {"revenue": 100, "previous": 0, "change": None}
+    assert tile(response, "revenue-today")["period"] == {"revenue": 100, "previous": 0, "change": None}
     assert "%" not in response.content.decode().split('id="revenue-today"')[1].split("</section>")[0]
 
 
@@ -221,10 +268,10 @@ def test_shows_the_change_against_the_previous_year_as_percentage(manager):
     order(PAID, 100, local(2026, 12, 6, 9, 0))
     order(PAID, 80, local(2025, 12, 6, 9, 0))
 
-    tile = get(manager).content.decode().split('id="revenue-today"')[1].split("</section>")[0]
+    html = get(manager).content.decode().split('id="revenue-today"')[1].split("</section>")[0]
 
-    assert "+25" in tile
-    assert "100,00 EUR" in tile or "100.00 EUR" in tile
+    assert "+25" in html
+    assert "100,00 EUR" in html or "100.00 EUR" in html
 
 
 def test_revenue_per_day_of_the_last_30_days(manager):
@@ -237,7 +284,7 @@ def test_revenue_per_day_of_the_last_30_days(manager):
 
     response = get(manager)
 
-    days = response.context["revenue"]["days"]
+    days = tile(response, "revenue-per-day")["chart"]["days"]
     assert len(days) == 30
     assert (days[0]["day"], days[-1]["day"]) == (datetime.date(2026, 11, 7), datetime.date(2026, 12, 6))
     revenue = {d["day"]: d["revenue"] for d in days if d["revenue"]}
@@ -257,6 +304,40 @@ def test_revenue_per_day_of_the_last_30_days(manager):
     assert chart.count("<title>") == 30
 
 
+def test_orders_per_day_of_the_last_30_days_against_the_previous_year(manager, admin_user):
+    show_all_tiles(admin_user)
+    for minute in range(4):
+        order(PAID, 10, local(2026, 12, 6, 9, minute))  # today, the best day
+    order(SENT, 10, local(2026, 12, 6, 15, 0))  # today, after this moment (the fixed clock)
+    order(CANCELED, 10, local(2026, 12, 6, 9, 30))  # canceled: no order that counts
+    order(PAID, 10, local(2025, 12, 6, 9, 0))  # the same date a year earlier, before this moment
+    order(PAID, 10, local(2025, 12, 6, 16, 0))  # the same date a year earlier, after this moment
+    order(PAID, 10, local(2026, 11, 7, 0, 10))  # the first of the 30 days
+    order(PAID, 10, local(2025, 11, 7, 0, 10))
+    order(PAID, 10, local(2025, 11, 7, 0, 20))
+    order(PAID, 10, local(2026, 11, 6, 23, 50))  # before the 30 days
+
+    response = get(manager)
+
+    chart = tile(response, "orders-per-day")["chart"]
+    days = chart["days"]
+    assert (days[0]["day"], days[-1]["day"]) == (datetime.date(2026, 11, 7), datetime.date(2026, 12, 6))
+    assert [(d["orders"], d["previous"]) for d in (days[0], days[1], days[-1])] == [(1, 2), (0, 0), (4, 1)]
+    assert chart["chart_max"] == 4
+    # Scaled to the best day of both years (today, 4 orders) reaching the top.
+    assert (days[-1]["height"], days[0]["previous_height"]) == (48, 24)
+    html = response.content.decode().split('id="orders-per-day"')[1].split("</section>")[0]
+    svg = html.split("<svg")[1].split("</svg>")[0]
+    assert (svg.count('class="this-year"'), svg.count('class="previous-year"')) == (30, 30)
+    # The values show the change against the previous year, none without orders a year earlier.
+    assert [d["change"] for d in (days[0], days[1], days[-1])] == [-50, None, 300]
+    rows = [
+        re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", row)).strip()
+        for row in re.findall(r"<tr>(.*?)</tr>", html.split("<details")[1], re.S)
+    ]
+    assert rows[1].endswith("1 2 -50 %") and rows[2].endswith("0 0 –") and rows[-1].endswith("4 1 +300 %")
+
+
 def test_revenue_per_month_of_the_last_12_months_against_the_previous_year(manager):
     order(PAID, 100, local(2026, 1, 15, 9, 0))
     order(PAID, 40, local(2025, 1, 20, 9, 0))  # January of the previous year
@@ -268,7 +349,7 @@ def test_revenue_per_month_of_the_last_12_months_against_the_previous_year(manag
 
     response = get(manager)
 
-    months = response.context["monthly_revenue"]["months"]
+    months = tile(response, "revenue-per-month")["chart"]["months"]
     assert len(months) == 12
     assert (months[0]["month"], months[-1]["month"]) == (datetime.date(2026, 1, 1), datetime.date(2026, 12, 1))
     assert (months[0]["revenue"], months[0]["previous"]) == (100, 40)
@@ -284,6 +365,25 @@ def test_revenue_per_month_of_the_last_12_months_against_the_previous_year(manag
     assert "100.00 EUR" in chart
 
 
+def test_the_values_of_the_monthly_chart_show_the_change_against_the_previous_year(manager):
+    order(PAID, 100, local(2026, 1, 15, 9, 0))
+    order(PAID, 40, local(2025, 1, 20, 9, 0))
+    order(PAID, 20, local(2026, 12, 1, 9, 0))
+    order(PAID, 30, local(2025, 12, 3, 9, 0))
+    order(PAID, 10, local(2026, 6, 1, 9, 0))  # no revenue a year earlier
+
+    table = get(manager).content.decode().split('id="monthly-revenue-chart"')[1].split("</table>")[0]
+    rows = {
+        month: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", row)).strip()
+        for row in re.findall(r"<tr>(.*?)</tr>", table, re.S)
+        if (month := re.search(r"<td>(\w+) 2026</td>", row)) and (month := month.group(1))
+    }
+    assert rows["January"].endswith("+150 %")
+    assert rows["December"].endswith("-33 %")
+    assert rows["June"].endswith("–")  # no percentage without revenue a year earlier
+    assert rows["May"].endswith("–")
+
+
 # Lists
 
 
@@ -293,7 +393,7 @@ def test_lists_the_last_10_orders_without_customer_data(manager):
 
     response = get(manager)
 
-    latest = response.context["latest_orders"]
+    latest = tile(response, "latest-orders")["orders"]
     expected = sorted(orders, key=lambda o: o.created, reverse=True)[:10]
     assert [o.pk for o in latest] == [o.pk for o in expected]
     content = response.content.decode()
@@ -303,7 +403,111 @@ def test_lists_the_last_10_orders_without_customer_data(manager):
         assert personal not in content
 
 
-def test_lists_the_top_5_products_of_the_last_30_days_by_quantity(manager):
+def created(product: Product, days_ago: int) -> Product:
+    Product.objects.filter(pk=product.pk).update(creation_date=NOW - datetime.timedelta(days=days_ago))
+    return product
+
+
+def test_lists_the_shelf_warmers_with_the_most_stock_not_sold_in_90_days(manager, admin_user):
+    show_all_tiles(admin_user)
+
+    def stocked(name: str, amount: float, days_ago: int = 200, **kwargs) -> Product:
+        fields = {"active": True, "manage_stock_amount": True, "stock_amount": amount, **kwargs}
+        return created(product(name, **fields), days_ago)
+
+    lamp, chair, desk = stocked("Lamp", 3), stocked("Chair", 7), stocked("Desk", 3)
+    sofa, bed, rug, vase = stocked("Sofa", 1), stocked("Bed", 2), stocked("Rug", 4), stocked("Vase", 9)
+    order(SENT, created=local(2026, 6, 1, 9, 0), items=[(desk, 1)])  # sold before the 90 days
+    order(PAID, created=local(2026, 11, 1, 9, 0), items=[(vase, 1)])  # sold within the 90 days
+    order(CANCELED, created=local(2026, 11, 1, 9, 0), items=[(rug, 1)])  # a canceled order sells nothing
+    deleted = order(PAID, created=local(2026, 11, 2, 9, 0), items=[(product("Gone"), 1)])
+    Product.objects.filter(name="Gone").delete()  # its order item stays, without a product
+    assert deleted.items.filter(product=None).exists()
+    stocked("New", 50, days_ago=30)  # too new to be a shelf warmer
+    stocked("Empty", 0)
+    stocked("Unmanaged", 20, manage_stock_amount=False)
+    stocked("Inactive", 20, active=False)
+    shirt = stocked("Shirt", 0, sub_type=PRODUCT_WITH_VARIANTS)
+    small = stocked("Shirt S", 5, sub_type=VARIANT, parent=shirt)
+
+    response = get(manager)
+
+    warmers = tile(response, "shelf-warmers")["products"]
+    assert [(p["product_id"], p["stock"]) for p in warmers] == [
+        (chair.pk, 7),
+        (small.pk, 5),
+        (rug.pk, 4),
+        (desk.pk, 3),
+        (lamp.pk, 3),
+    ]
+    assert warmers[3]["last_sold"] == local(2026, 6, 1, 9, 0) and warmers[0]["last_sold"] is None
+    html = response.content.decode().split('id="shelf-warmers"')[1].split("</section>")[0]
+    assert f'href="{reverse("lfs_manage_product_data", kwargs={"id": chair.pk})}"' in html
+    assert "Never" in html
+    assert sofa.name not in html and bed.name not in html  # less stock than the first five
+
+
+def test_the_shelf_warmers_say_when_there_are_none(manager, admin_user):
+    show_all_tiles(admin_user)
+
+    response = get(manager)
+
+    assert tile(response, "shelf-warmers")["products"] == []
+    assert "No products in stock that have not sold for 90 days." in response.content.decode()
+
+
+def review(product: Product, score: float, active: bool, created: datetime.datetime) -> Review:
+    r = Review.objects.create(
+        content=product,
+        user_name="Jane Doe",
+        user_email="jane@example.com",
+        comment="Lovely",
+        score=score,
+        active=active,
+    )
+    Review.objects.filter(pk=r.pk).update(creation_date=created)
+    return r
+
+
+def test_lists_the_5_newest_reviews_without_customer_data(manager, admin_user):
+    show_all_tiles(admin_user)
+    lamp, chair = product("Lamp"), product("Chair")
+    oldest = review(lamp, 1, True, local(2026, 11, 1, 9, 0))
+    reviews = [review(chair if i % 2 else lamp, 1 + i, i % 2 == 0, local(2026, 12, 1 + i, 9, 0)) for i in range(5)]
+
+    response = get(manager)
+
+    latest = tile(response, "latest-reviews")["reviews"]
+    assert [r["review_id"] for r in latest] == [r.pk for r in reversed(reviews)]
+    assert oldest.pk not in [r["review_id"] for r in latest]
+    assert [(r["product"], r["score"], r["active"]) for r in latest[:2]] == [("Lamp", 5, True), ("Chair", 4, False)]
+    html = response.content.decode().split('id="latest-reviews"')[1].split("</section>")[0]
+    assert f'href="{reverse("lfs_manage_review", kwargs={"id": reviews[-1].pk})}"' in html
+    assert "To moderate" in html
+    for personal in ("Jane", "jane@example.com", "Lovely"):
+        assert personal not in html
+
+
+def test_the_newest_reviews_say_when_there_are_none(manager, admin_user):
+    show_all_tiles(admin_user)
+
+    response = get(manager)
+
+    assert tile(response, "latest-reviews")["reviews"] == []
+    assert "No reviews yet." in response.content.decode()
+
+
+def show_all_tiles(user: User) -> None:
+    """Switches on every tile, also those that are off by default, such as the top products and the new customers."""
+    switch_tiles(user, [t.key for t in TILES])
+
+
+def test_top_products_is_not_shown_until_the_manager_switches_it_on(manager):
+    assert "top-products" not in [item["tile"].key for item in get(manager).context["tiles"]]
+
+
+def test_lists_the_top_5_products_of_the_last_30_days_by_quantity(manager, admin_user):
+    show_all_tiles(admin_user)
     lamp, chair, desk, sofa, bed, rug, vase = (
         product(n) for n in ("Lamp", "Chair", "Desk", "Sofa", "Bed", "Rug", "Vase")
     )
@@ -314,7 +518,7 @@ def test_lists_the_top_5_products_of_the_last_30_days_by_quantity(manager):
 
     response = get(manager)
 
-    top = response.context["top_products"]
+    top = tile(response, "top-products")["products"]
     assert [(p["name"], p["quantity"]) for p in top] == [
         ("Chair", 4),
         ("Desk", 4),
@@ -325,39 +529,43 @@ def test_lists_the_top_5_products_of_the_last_30_days_by_quantity(manager):
     assert f'href="{reverse("lfs_manage_product_data", kwargs={"id": chair.pk})}"' in response.content.decode()
 
 
-def test_an_empty_shop_shows_empty_states(manager):
+def test_an_empty_shop_shows_empty_states(manager, admin_user):
+    show_all_tiles(admin_user)
     response = get(manager)
 
-    context = response.context
-    assert context["todos"] == {
-        "open_orders": [
-            {"state": state, "name": name, "count": 0}
-            for state, name in [
-                (SUBMITTED, "Submitted"),
-                (PAID, "Paid"),
-                (PREPARED, "Prepared"),
-                (PAYMENT_FAILED, "Payment Failed"),
-                (PAYMENT_FLAGGED, "Payment Flagged"),
-            ]
-        ],
-        "reviews_to_moderate": 0,
-        "products_out_of_stock": None,
-        "due_rating_mails": 0,
-    }
-    assert context["revenue"]["year"] == {"revenue": 0, "previous": 0, "change": None}
-    assert context["revenue"]["average_order_value"] == {"value": None, "previous": None, "change": None}
-    assert (list(context["latest_orders"]), context["top_products"]) == ([], [])
+    assert tile(response, "open-orders")["open_orders"] == [
+        {"state": state, "name": name, "count": 0}
+        for state, name in [
+            (SUBMITTED, "Submitted"),
+            (PAID, "Paid"),
+            (PREPARED, "Prepared"),
+            (PAYMENT_FAILED, "Payment Failed"),
+            (PAYMENT_FLAGGED, "Payment Flagged"),
+        ]
+    ]
+    assert [tile(response, key)["count"] for key in ("reviews-to-moderate", "out-of-stock", "due-rating-mails")] == [
+        0,
+        None,
+        0,
+    ]
+    assert tile(response, "revenue-year")["period"] == {"revenue": 0, "previous": 0, "change": None}
+    assert tile(response, "average-order-value")["average"] == {"value": None, "previous": None, "change": None}
+    assert (list(tile(response, "latest-orders")["orders"]), tile(response, "top-products")["products"]) == ([], [])
     content = response.content.decode()
     assert "No orders yet." in content
     assert "No products sold in the last 30 days." in content
 
 
-def test_needs_few_queries_however_many_orders_there_are(manager, django_assert_max_num_queries):
+def test_needs_few_queries_however_many_orders_there_are(manager, admin_user, django_assert_max_num_queries):
+    show_all_tiles(admin_user)  # the most a dashboard can compute
     lamp = product("Lamp", manage_stock_amount=True, stock_amount=0)
     for i in range(20):
         order(PAID, 10, local(2026, 12, 1, 9, i), items=[(lamp, 1)])
+        review(lamp, 5, True, local(2026, 12, 1, 9, i))
 
-    with django_assert_max_num_queries(13):
+    # One query per figure tile (computed only when shown; two for the reviews and their products, two for the low
+    # stock and its threshold), plus the user's dashboard settings, session and shop.
+    with django_assert_max_num_queries(29):  # the greeting counts the tasks again and reads the shop and its country
         get(manager)
 
 

@@ -1,0 +1,36 @@
+{% load i18n lfs_tags %}
+<section id="{{ tile.key }}" class="card border-0 shadow-sm h-100">
+    <div class="card-header bg-primary-subtle d-flex align-items-center gap-2">
+        <h3 class="h6 card-title mb-0">{{ tile.title }}</h3>
+    </div>
+    <div class="card-body">
+        {% if data.orders %}
+        <div class="table-responsive">
+            <table class="table table-sm table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>{% trans 'Order' %}</th>
+                        <th>{% trans 'Created' %}</th>
+                        <th class="text-end">{% trans 'Total' %}</th>
+                        <th class="text-end ps-4">{% trans 'State' %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in data.orders %}
+                    {# The link stretches over the whole row: a click anywhere in it opens the order. The states fill their #}
+                    {# column, which is as wide as the longest one, so all badges are of the same size. #}
+                    <tr class="position-relative">
+                        <td><a class="stretched-link text-reset text-decoration-none" href="{% url 'lfs_manage_order' order.id %}">{% if order.number %}{{ order.number }}{% else %}#{{ order.id }}{% endif %}</a></td>
+                        <td>{{ order.created|date:"D" }}, {{ order.created|date:"SHORT_DATETIME_FORMAT" }}</td>
+                        <td class="text-end">{{ order.price|currency }}</td>
+                        <td class="text-end ps-4"><span class="badge d-block bg-primary-subtle text-primary">{{ order.get_state_display }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="text-muted mb-0">{% trans 'No orders yet.' %}</p>
+        {% endif %}
+    </div>
+</section>
