@@ -369,6 +369,47 @@ def test_lists_the_last_10_orders_without_customer_data(manager):
         assert personal not in content
 
 
+def review(product: Product, score: float, active: bool, created: datetime.datetime) -> Review:
+    r = Review.objects.create(
+        content=product,
+        user_name="Jane Doe",
+        user_email="jane@example.com",
+        comment="Lovely",
+        score=score,
+        active=active,
+    )
+    Review.objects.filter(pk=r.pk).update(creation_date=created)
+    return r
+
+
+def test_lists_the_5_newest_reviews_without_customer_data(manager, admin_user):
+    show_all_tiles(admin_user)
+    lamp, chair = product("Lamp"), product("Chair")
+    oldest = review(lamp, 1, True, local(2026, 11, 1, 9, 0))
+    reviews = [review(chair if i % 2 else lamp, 1 + i, i % 2 == 0, local(2026, 12, 1 + i, 9, 0)) for i in range(5)]
+
+    response = get(manager)
+
+    latest = tile(response, "latest-reviews")["reviews"]
+    assert [r["review_id"] for r in latest] == [r.pk for r in reversed(reviews)]
+    assert oldest.pk not in [r["review_id"] for r in latest]
+    assert [(r["product"], r["score"], r["active"]) for r in latest[:2]] == [("Lamp", 5, True), ("Chair", 4, False)]
+    html = response.content.decode().split('id="latest-reviews"')[1].split("</section>")[0]
+    assert f'href="{reverse("lfs_manage_review", kwargs={"id": reviews[-1].pk})}"' in html
+    assert "To moderate" in html
+    for personal in ("Jane", "jane@example.com", "Lovely"):
+        assert personal not in html
+
+
+def test_the_newest_reviews_say_when_there_are_none(manager, admin_user):
+    show_all_tiles(admin_user)
+
+    response = get(manager)
+
+    assert tile(response, "latest-reviews")["reviews"] == []
+    assert "No reviews yet." in response.content.decode()
+
+
 def show_all_tiles(user: User) -> None:
     """Switches on every tile, also those that are off by default, such as the top products and the new customers."""
     switch_tiles(user, [t.key for t in TILES])
@@ -433,9 +474,11 @@ def test_needs_few_queries_however_many_orders_there_are(manager, admin_user, dj
     lamp = product("Lamp", manage_stock_amount=True, stock_amount=0)
     for i in range(20):
         order(PAID, 10, local(2026, 12, 1, 9, i), items=[(lamp, 1)])
+        review(lamp, 5, True, local(2026, 12, 1, 9, i))
 
-    # One query per figure tile (computed only when shown), plus the user's dashboard settings, session and shop.
-    with django_assert_max_num_queries(23):  # the greeting counts the tasks again and reads the shop and its country
+    # One query per figure tile (computed only when shown; two for the reviews and their products), plus the user's
+    # dashboard settings, session and shop.
+    with django_assert_max_num_queries(25):  # the greeting counts the tasks again and reads the shop and its country
         get(manager)
 
 

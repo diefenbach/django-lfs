@@ -7,6 +7,7 @@ ones (``timezone.localtime()``), not UTC.
 import datetime
 from typing import Literal, TypedDict
 
+from django.contrib.contenttypes.models import ContentType
 from django.db.models import Count, Max, Q, QuerySet, Sum
 from django.db.models.functions import TruncDate, TruncMonth
 from django.utils import timezone
@@ -35,6 +36,7 @@ CHART_HEIGHT = 60
 CHART_PADDING = 6
 LATEST_ORDERS = 10
 TOP_PRODUCTS = 5
+LATEST_REVIEWS = 5
 
 
 class OpenOrders(TypedDict):
@@ -124,6 +126,17 @@ class TopProduct(TypedDict):
     product_id: int
     name: str
     quantity: float
+
+
+class LatestReview(TypedDict):
+    """A review without the reviewer's data: when it was written, its score, whether it is active and the name of the
+    reviewed product (None when it reviews something else or the product is gone)."""
+
+    review_id: int
+    created: datetime.datetime
+    score: float
+    active: bool
+    product: str | None
 
 
 def revenue_orders() -> QuerySet[Order]:
@@ -331,6 +344,31 @@ def get_new_customers() -> int:
 def get_latest_orders() -> QuerySet[Order]:
     """Returns the 10 newest orders with only the fields the dashboard shows (no customer data)."""
     return Order.objects.only("id", "number", "created", "price", "state").order_by("-created")[:LATEST_ORDERS]
+
+
+def get_latest_reviews() -> list[LatestReview]:
+    """Returns the 5 newest reviews, active or not, newest first, with the names of their products (two queries)."""
+    rows = list(
+        Review.objects.order_by("-creation_date", "-pk").values(
+            "pk", "creation_date", "score", "active", "content_type_id", "content_id"
+        )[:LATEST_REVIEWS]
+    )
+    product_type = ContentType.objects.get_for_model(Product).pk
+    names = dict(
+        Product.objects.filter(
+            pk__in=[row["content_id"] for row in rows if row["content_type_id"] == product_type]
+        ).values_list("pk", "name")
+    )
+    return [
+        {
+            "review_id": row["pk"],
+            "created": row["creation_date"],
+            "score": row["score"],
+            "active": row["active"],
+            "product": names.get(row["content_id"]) if row["content_type_id"] == product_type else None,
+        }
+        for row in rows
+    ]
 
 
 def get_top_products() -> list[TopProduct]:

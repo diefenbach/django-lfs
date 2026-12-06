@@ -98,6 +98,10 @@ def _latest_orders(request: HttpRequest) -> Mapping[str, object]:
     return {"orders": services.get_latest_orders()}
 
 
+def _latest_reviews(request: HttpRequest) -> Mapping[str, object]:
+    return {"reviews": services.get_latest_reviews()}
+
+
 def _top_products(request: HttpRequest) -> Mapping[str, object]:
     return {"products": services.get_top_products()}
 
@@ -167,6 +171,7 @@ TILES: list[Tile] = [
         _top_products,
         width=2,
     ),
+    Tile("latest-reviews", _("Latest reviews"), _SNIPPETS + "latest_reviews.html", _latest_reviews, width=2),
 ]
 
 

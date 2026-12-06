@@ -15,6 +15,7 @@ Added
   tiles a user sees. By default all tiles but the top products and the new customers are shown, the two revenue
   charts side by side.
 * Management: a dashboard tile "New customers of the last 30 days".
+* Management: a dashboard tile "Latest reviews": the 5 newest reviews with date, product, score and state.
 * Management: a dashboard tile "Greeting" at the top left: a greeting by the time of day, the weather at the shop's
   new field ``City`` (from Open-Meteo, cached for half an hour) and what is to do today.
 * Management: the page scrolls while a dashboard tile is dragged near the top or bottom of the window.
