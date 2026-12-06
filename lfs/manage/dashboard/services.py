@@ -19,7 +19,7 @@ from lfs.customer.models import Customer
 from lfs.marketing.models import OrderRatingMail
 from lfs.marketing.utils import get_orders
 from lfs.order.models import Order, OrderItem
-from lfs.manage.products.services import OUT_OF_STOCK
+from lfs.manage.products.services import listed_out_of_stock
 from lfs.order.settings import CANCELED, OPEN_ORDER_STATES, ORDER_STATES, PAYMENT_FAILED, PAYMENT_FLAGGED
 
 # Orders that bring no money: canceled ones, and those whose payment failed or was flagged by the payment provider.
@@ -152,11 +152,11 @@ def get_reviews_to_moderate() -> int:
 
 
 def get_products_out_of_stock() -> int | None:
-    """Returns the number of products that manage their stock and have a stock amount of zero or less, or None when
-    no product manages its stock."""
+    """Returns the number of products out of stock as the product list filtered by them shows them (a product with
+    variants once when one of its variants is out of stock), or None when no product manages its stock."""
     stock = Product.objects.aggregate(
         managed=Count("id", filter=Q(manage_stock_amount=True)),
-        out=Count("id", filter=OUT_OF_STOCK),
+        out=Count("id", filter=listed_out_of_stock()),
     )
     return stock["out"] if stock["managed"] else None
 

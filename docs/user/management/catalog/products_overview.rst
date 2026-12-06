@@ -32,7 +32,8 @@ Status
     ``Active`` or ``Inactive`` products.
 
 Stock
-    ``Out of stock``: products that manage their stock amount and have a stock amount of zero or less.
+    ``Out of stock``: products that manage their stock amount and have a stock amount of zero or less, and products
+    with a variant that does.
 
 Click ``Search`` to filter and ``Reset`` to show all products again.
 

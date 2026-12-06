@@ -1057,16 +1057,32 @@ class TestProductList:
         assert [r["product"] for r in rows] == [apple]
 
     def test_the_stock_filter_shows_the_products_that_manage_their_stock_and_have_none_left(self, manager, shop):
-        empty = Product.objects.create(name="Empty", slug="empty", manage_stock_amount=True, stock_amount=0)
-        oversold = Product.objects.create(name="Oversold", slug="oversold", manage_stock_amount=True, stock_amount=-2)
+        Product.objects.create(name="Empty", slug="empty", manage_stock_amount=True, stock_amount=0)
+        Product.objects.create(name="Oversold", slug="oversold", manage_stock_amount=True, stock_amount=-2)
         Product.objects.create(name="Stocked", slug="stocked", manage_stock_amount=True, stock_amount=5)
         Product.objects.create(name="Unmanaged", slug="unmanaged", manage_stock_amount=False, stock_amount=0)
+        # A product with variants is shown, once, when one of its variants is out of stock.
+        shirt = Product.objects.create(name="Shirt", slug="shirt", sub_type=PRODUCT_WITH_VARIANTS)
+        pants = Product.objects.create(name="Pants", slug="pants", sub_type=PRODUCT_WITH_VARIANTS)
+        for parent, size, amount in [(shirt, "s", 0), (shirt, "m", 0), (shirt, "l", 3), (pants, "m", 2)]:
+            Product.objects.create(
+                name=f"{parent.name} {size}",
+                slug=f"{parent.slug}-{size}",
+                sub_type=VARIANT,
+                parent=parent,
+                manage_stock_amount=True,
+                stock_amount=amount,
+            )
 
         manager.post(reverse("lfs_apply_product_filters_list"), {"stock": "out"})
         response = self.list_page(manager)
 
         assert manager.session["product-filters"] == {"stock": "out"}
-        assert {r["product"] for r in response.context["products_with_data"]} == {empty, oversold}
+        assert sorted(r["product"].name for r in response.context["products_with_data"]) == [
+            "Empty",
+            "Oversold",
+            "Shirt",
+        ]
         assert '<option value="out" selected>' in response.content.decode()
 
     def test_shows_22_products_per_page_newest_first(self, manager, shop):

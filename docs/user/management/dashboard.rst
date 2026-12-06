@@ -105,8 +105,8 @@ Reviews to moderate
 
 Out of stock
     The number of products that manage their stock amount (``Manage stock amount`` on the product's stock tab) and
-    have a stock amount of zero or less. The tile is only shown when at least one product manages its stock.
-    ``Show products`` leads to the product list filtered by ``Out of stock`` (this replaces the filter you set there
+    have a stock amount of zero or less; a product with variants counts once when one of its variants does. The tile
+    is only shown when at least one product manages its stock. ``Show products`` leads to the product list filtered by ``Out of stock`` (this replaces the filter you set there
     before).
 
 Due rating mails

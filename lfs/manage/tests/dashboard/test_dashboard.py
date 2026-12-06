@@ -14,6 +14,7 @@ from reviews.models import Review
 
 from lfs.addresses.models import Address
 from lfs.catalog.models import Product
+from lfs.catalog.settings import PRODUCT_WITH_VARIANTS, VARIANT
 from lfs.customer.models import Customer
 from lfs.manage.models import DashboardSettings
 from lfs.marketing.models import OrderRatingMail
@@ -133,10 +134,14 @@ def test_counts_the_products_out_of_stock_among_those_that_manage_their_stock(ma
     product("Oversold", manage_stock_amount=True, stock_amount=-2)
     product("Stocked", manage_stock_amount=True, stock_amount=5)
     product("Unmanaged", manage_stock_amount=False, stock_amount=0)
+    # Counted once, as the product list shows it once, however many of its variants are out of stock.
+    shirt = product("Shirt", sub_type=PRODUCT_WITH_VARIANTS)
+    for size, amount in [("s", 0), ("m", 0), ("l", 3)]:
+        product(f"Shirt-{size}", sub_type=VARIANT, parent=shirt, manage_stock_amount=True, stock_amount=amount)
 
     response = get(manager)
 
-    assert tile(response, "out-of-stock")["count"] == 2
+    assert tile(response, "out-of-stock")["count"] == 3
     content = response.content.decode()
     form = content.split('name="stock" value="out"')[0].rsplit("<form", 1)[1]
     assert f'action="{reverse("lfs_apply_product_filters_list")}"' in form
