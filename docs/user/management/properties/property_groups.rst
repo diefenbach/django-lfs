@@ -31,7 +31,8 @@ Data
 Name
     The unique name of the property group, used to assign it to products.
 
-Click ``Save property group`` to save the changes.
+As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
+changes, ``Cancel`` discards them.
 
 Products
 --------

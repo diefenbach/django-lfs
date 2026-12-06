@@ -54,7 +54,8 @@ Required
 Display on product
     If checked, the property is displayed on the product page.
 
-Click ``Save property`` to save the changes.
+As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
+changes, ``Cancel`` discards them.
 
 Field Type
 ==========
@@ -79,8 +80,9 @@ Float field
         The number of decimal places and the range and step of the values customers can enter.
 
     Step type
-        Only for a filterable property. How the filter of the shop divides the values into ranges: ``Automatic``, ``Fixed step`` (ranges of the size
-        ``Step``), or ``Manual steps`` (ranges you add one by one).
+        Only for a filterable property. How the filter of the shop divides the values into ranges: ``Automatic``,
+        ``Fixed step`` (ranges of the size ``Step``), or ``Manual steps`` (ranges stored as filter steps, which
+        the management interface cannot edit).
 
 The settings of the type chosen in ``Type`` are shown right away; they are stored when you save the property.
 
