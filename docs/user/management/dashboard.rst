@@ -76,7 +76,7 @@ Width
     of ``Low stock``, after you confirm it with ``Restore default``.
 
 ``Done``
-    Leaves the customize mode. Everything is saved already.
+    Leaves the customize mode, as does the Escape key. Everything is saved already.
 
 A tile with a condition, such as ``Out of stock``, stays hidden while its condition is not met, even when it is
 switched on.

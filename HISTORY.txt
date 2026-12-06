@@ -23,6 +23,7 @@ Added
 * Management: a dashboard tile "Greeting" at the top left: a greeting by the time of day, the weather at the shop's
   new field ``City`` (from Open-Meteo, cached for half an hour) and what is to do today.
 * Management: the page scrolls while a dashboard tile is dragged near the top or bottom of the window.
+* Management: the Escape key leaves the customize mode of the dashboard.
 * Management: the order list can be filtered by the state "Open orders" (submitted, paid, prepared, payment failed
   or flagged), the product list by "Out of stock". Each task of the greeting tile leads to its filtered list, and
   the tile "Out of stock" to the products out of stock.

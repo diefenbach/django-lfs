@@ -245,6 +245,27 @@ def test_the_last_free_cells_can_be_scrolled_above_the_footer(manager_page: Page
     assert last["y"] + last["height"] <= footer["y"]  # the fixed footer covers none of it
 
 
+def test_escape_leaves_the_customize_mode_unless_a_dialog_is_open(manager_page: Page) -> None:
+    page = manager_page
+    page.goto("/manage/dashboard/")
+    page.get_by_role("button", name="Customize").click()
+    expect(page.locator("#dashboard-sidebar")).to_be_visible()
+
+    # With the dialog of Default open, Escape closes only the dialog.
+    page.locator("#dashboard-sidebar").get_by_role("button", name="Default").click()
+    modal = page.get_by_role("dialog", name="Restore the default layout?")
+    expect(modal).to_be_focused()  # shown completely
+    page.keyboard.press("Escape")
+    expect(modal).to_be_hidden()
+    expect(page.locator("#dashboard-sidebar")).to_be_visible()
+
+    # A switch that has the focus does not keep Escape from leaving.
+    page.locator("#dashboard-sidebar").get_by_role("switch").first.focus()
+    page.keyboard.press("Escape")
+    expect(page.locator("#dashboard-sidebar")).to_have_count(0)
+    expect(page.get_by_role("button", name="Customize")).to_be_visible()
+
+
 def test_the_low_stock_threshold_is_set_at_the_tile(manager_page: Page, manager) -> None:
     Product.objects.create(name="Lamp", slug="lamp", active=True, manage_stock_amount=True, stock_amount=3)
     Product.objects.create(name="Sofa", slug="sofa", active=True, manage_stock_amount=True, stock_amount=8)
