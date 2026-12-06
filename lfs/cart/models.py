@@ -385,7 +385,13 @@ class CartItem(models.Model):
                     price = self.product.get_price_gross(request, amount=self.amount)
             else:
                 price = self.product.get_price_gross(request, with_properties=False, amount=self.amount)
+                # Only properties of the product count: a cart item stored before add_to_cart checked them may hold
+                # a property of another product.
+                configurable_property_keys = self.product.get_configurable_property_keys()
                 for property in self.properties.all():
+                    property_key = (str(property.property_group_id or 0), str(property.property_id))
+                    if property_key not in configurable_property_keys:
+                        continue
                     if property.property.is_select_field:
                         try:
                             option = PropertyOption.objects.get(

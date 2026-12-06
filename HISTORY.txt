@@ -15,6 +15,9 @@ Fixed
   Payment modules do not release the reservation when the customer cancels the payment (the voucher stays entered);
   a module that starts the payment in its own view may call ``lfs.voucher.utils.reserve_voucher`` first to refresh
   the reservation and must not start the payment when it returns ``False``.
+* Adding a configurable product to the cart took any property sent with it, also one of another product, and the
+  cart price counted its option: an option with a negative price lowered the price. Only the product's configurable
+  properties are taken and priced now, also for cart items stored before.
 
 1.7.0 (2026-12-06)
 ==================
