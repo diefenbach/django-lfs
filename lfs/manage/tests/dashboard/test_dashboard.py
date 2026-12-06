@@ -137,7 +137,9 @@ def test_counts_the_products_out_of_stock_among_those_that_manage_their_stock(ma
     response = get(manager)
 
     assert tile(response, "out-of-stock")["count"] == 2
-    assert f'href="{reverse("lfs_manage_products_list")}"' in response.content.decode()
+    content = response.content.decode()
+    form = content.split('name="stock" value="out"')[0].rsplit("<form", 1)[1]
+    assert f'action="{reverse("lfs_apply_product_filters_list")}"' in form
 
 
 def test_hides_the_stock_tile_when_no_product_manages_its_stock(manager):

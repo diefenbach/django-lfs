@@ -89,7 +89,9 @@ Greeting
     `Open-Meteo <https://open-meteo.com>`_, which gets the name of the city. The weather is fetched at most every
     half hour; without a city, or when the service does not answer, the tile shows no weather. Under ``Today`` one
     line for each kind of task there is: orders to process, reviews to moderate, rating mails due and products out
-    of stock (the same figures as the tiles below).
+    of stock (the same figures as the tiles below). Click a line to see what it counts: the order list filtered by
+    ``Open orders``, the inactive reviews, the rating mails or the product list filtered by ``Out of stock`` (this
+    replaces the filter you set there before).
 
 Open orders
     The number of orders in each state that still needs you: ``Submitted``, ``Paid``, ``Prepared``,
@@ -104,7 +106,8 @@ Reviews to moderate
 Out of stock
     The number of products that manage their stock amount (``Manage stock amount`` on the product's stock tab) and
     have a stock amount of zero or less. The tile is only shown when at least one product manages its stock.
-    ``Show products`` leads to the product list, which has no filter for the stock.
+    ``Show products`` leads to the product list filtered by ``Out of stock`` (this replaces the filter you set there
+    before).
 
 Due rating mails
     The number of orders that would get a rating mail now: closed for at least 14 days and without a rating mail.

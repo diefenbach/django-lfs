@@ -45,6 +45,13 @@ class OpenOrders(TypedDict):
     count: int
 
 
+class Task(TypedDict):
+    """Something the shop manager has to do today: ``key`` names its kind, ``text`` says how many there are."""
+
+    key: Literal["orders", "reviews", "rating-mails", "out-of-stock"]
+    text: str
+
+
 class PeriodRevenue(TypedDict):
     """The revenue of a period so far and of the same period of the previous year up to the same moment.
 
@@ -351,20 +358,22 @@ def get_salutation() -> str:
     return _("Good evening")
 
 
-def get_todays_tasks() -> list[str]:
-    """What the shop manager has to do, one line for each kind of task there is: open orders, reviews to moderate,
-    due rating mails and products out of stock (only when a product manages its stock)."""
+def get_todays_tasks() -> list[Task]:
+    """What the shop manager has to do, one task for each kind there is: open orders, reviews to moderate, due rating
+    mails and products out of stock (only when a product manages its stock). The greeting tile links each kind to
+    the list of its things by ``key``."""
     orders = sum(state["count"] for state in get_open_orders())
     reviews = get_reviews_to_moderate()
     mails = get_due_rating_mails()
     out_of_stock = get_products_out_of_stock() or 0
     lines = [
-        (orders, ngettext("%(count)s order to process", "%(count)s orders to process", orders)),
-        (reviews, ngettext("%(count)s review to moderate", "%(count)s reviews to moderate", reviews)),
-        (mails, ngettext("%(count)s rating mail is due", "%(count)s rating mails are due", mails)),
+        ("orders", orders, ngettext("%(count)s order to process", "%(count)s orders to process", orders)),
+        ("reviews", reviews, ngettext("%(count)s review to moderate", "%(count)s reviews to moderate", reviews)),
+        ("rating-mails", mails, ngettext("%(count)s rating mail is due", "%(count)s rating mails are due", mails)),
         (
+            "out-of-stock",
             out_of_stock,
             ngettext("%(count)s product is out of stock", "%(count)s products are out of stock", out_of_stock),
         ),
     ]
-    return [text % {"count": count} for count, text in lines if count]
+    return [{"key": key, "text": text % {"count": count}} for key, count, text in lines if count]

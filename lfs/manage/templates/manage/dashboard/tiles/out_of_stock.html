@@ -9,7 +9,17 @@
         <p class="small text-muted mb-0">{% trans 'Products that manage their stock and have none left.' %}</p>
     </div>
     <div class="card-footer bg-transparent text-end">
-        <a class="btn btn-outline-primary btn-sm" href="{% url 'lfs_manage_products_list' %}">{% trans 'Show products' %}</a>
+        <form method="post" action="{% url 'lfs_apply_product_filters_list' %}">
+            {% csrf_token %}
+            {# only the products out of stock: the other product filters are cleared #}
+            <input type="hidden" name="name" value="">
+            <input type="hidden" name="sku" value="">
+            <input type="hidden" name="sub_type" value="">
+            <input type="hidden" name="price_calculator" value="">
+            <input type="hidden" name="status" value="">
+            <input type="hidden" name="stock" value="out">
+            <button type="submit" class="btn btn-outline-primary btn-sm">{% trans 'Show products' %}</button>
+        </form>
     </div>
 </section>
 {% endif %}

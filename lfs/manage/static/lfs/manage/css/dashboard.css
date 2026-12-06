@@ -13,7 +13,7 @@
 }
 
 /* In the customize mode a tile is dragged by any place, and resized by its left and right edges (on the grid of 4
-   columns only); its links do not lead away then. */
+   columns only); its links and buttons do not lead away then. */
 .dashboard-editing .dashboard-cell[data-key] {
     position: relative;
     cursor: grab;
@@ -23,8 +23,8 @@
     display: none;
 }
 
-.dashboard-editing .dashboard-cell[data-key] .card-body a,
-.dashboard-editing .dashboard-cell[data-key] .card-footer a {
+.dashboard-editing .dashboard-cell[data-key] .card-body :is(a, button),
+.dashboard-editing .dashboard-cell[data-key] .card-footer :is(a, button) {
     pointer-events: none;
 }
 

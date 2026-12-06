@@ -6,6 +6,7 @@ import datetime
 import io
 import json
 import logging
+import re
 from urllib.error import URLError
 from urllib.parse import parse_qs, urlparse
 
@@ -19,7 +20,7 @@ from lfs.addresses.models import Address
 from lfs.catalog.models import Product
 from lfs.core.models import Shop
 from lfs.order.models import Order
-from lfs.order.settings import PAID, SUBMITTED
+from lfs.order.settings import CLOSED, PAID, PAYMENT_FLAGGED, SENT, SUBMITTED
 
 pytestmark = pytest.mark.django_db
 
@@ -109,6 +110,46 @@ def test_lists_what_is_to_do_today(manager):
     assert "rating mail" not in html  # none due
     assert "out of stock" not in html  # no product manages its stock
     assert "Nothing to do" not in html
+
+
+def follow(manager, html: str, task: str):
+    """Follows the task of the greeting that mentions ``task``: submits its form or opens its link, and returns the
+    page it leads to."""
+    [item] = [item for item in re.findall(r"<li>(.*?)</li>", html, re.S) if task in item]
+    if "<form" not in item:
+        return manager.get(re.search(r'href="([^"]+)"', item).group(1))
+    action = re.search(r'action="([^"]+)"', item).group(1)
+    fields = dict(re.findall(r'<input type="hidden" name="([^"]+)" value="([^"]*)"', item))
+    return manager.post(action, fields, follow=True)
+
+
+def test_each_task_leads_to_the_filtered_list_of_what_is_to_do(manager):
+    address = Address.objects.create()
+
+    def order(state: int, number: str, days_closed: int = 0) -> Order:
+        o = Order.objects.create(invoice_address=address, shipping_address=address, state=state, number=number)
+        Order.objects.filter(pk=o.pk).update(state_modified=at(14) - datetime.timedelta(days=days_closed))
+        return o
+
+    waiting, flagged = order(SUBMITTED, "1"), order(PAYMENT_FLAGGED, "2")
+    order(SENT, "3")
+    due = order(CLOSED, "4", days_closed=20)
+    lamp = Product.objects.create(name="Lamp", slug="lamp", manage_stock_amount=True, stock_amount=0)
+    Product.objects.create(name="Chair", slug="chair", manage_stock_amount=True, stock_amount=5)
+    Product.objects.create(name="Table", slug="table", manage_stock_amount=False, stock_amount=0)
+    Review.objects.create(content=lamp, user_name="A", score=5, active=False)
+    Review.objects.create(content=lamp, user_name="B", score=4, active=True)
+    html = greeting(manager)
+
+    orders = follow(manager, html, "orders to process").context["orders_with_data"]
+    reviews = follow(manager, html, "review to moderate").context["reviews_with_data"]
+    mails = follow(manager, html, "rating mail is due").context["eligible_orders"]
+    products = follow(manager, html, "product is out of stock").context["products_with_data"]
+
+    assert {row["order"] for row in orders} == {waiting, flagged}
+    assert [row["review"].user_name for row in reviews] == ["A"]
+    assert mails == [due]
+    assert [row["product"] for row in products] == [lamp]
 
 
 def test_says_when_there_is_nothing_to_do(manager):
