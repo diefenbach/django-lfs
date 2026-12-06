@@ -34,8 +34,8 @@
   border-bottom: 1px solid rgba(0, 0, 0, 0.125);
 }
 #bulk-prices-content .bulk-price-card .card-header.bg-light {
-  background-color: #e3f2fd !important;
-  border-color: #2196f3;
+  background-color: var(--bs-primary-bg-subtle) !important;
+  border-color: var(--bs-primary);
 }
 #bulk-prices-content .bulk-price-card .card-header h6 {
   font-size: 0.95rem;
@@ -52,43 +52,23 @@
   justify-content: center;
   font-weight: 500;
 }
-#bulk-prices-content .bulk-price-card .card-body .form-control:focus {
-  border-color: #86b7fe;
-  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
-}
 #bulk-prices-content .bulk-price-card.border-primary {
-  border-color: #2196f3;
+  border-color: var(--bs-primary);
 }
 #bulk-prices-content .bulk-price-card.border-primary .card-header {
-  background-color: #e3f2fd;
-  border-color: #2196f3;
+  background-color: var(--bs-primary-bg-subtle);
+  border-color: var(--bs-primary);
 }
 #bulk-prices-content .alert-info {
-  background-color: #e3f2fd;
-  border-color: #2196f3;
-  color: #0c5460;
+  background-color: var(--bs-primary-bg-subtle);
+  border-color: var(--bs-primary);
+  color: var(--bs-primary-text-emphasis);
 }
 #bulk-prices-content .alert-info .bi-info-circle {
-  color: #2196f3;
+  color: var(--bs-primary);
 }
 #bulk-prices-content .btn {
   border-radius: 0.375rem;
-}
-#bulk-prices-content .btn.btn-primary {
-  background-color: #0d6efd;
-  border-color: #0d6efd;
-}
-#bulk-prices-content .btn.btn-primary:hover {
-  background-color: #0b5ed7;
-  border-color: #0a58ca;
-}
-#bulk-prices-content .btn.btn-success {
-  background-color: #198754;
-  border-color: #198754;
-}
-#bulk-prices-content .btn.btn-success:hover {
-  background-color: #157347;
-  border-color: #146c43;
 }
 #bulk-prices-content #empty-state .display-1 {
   font-size: 4rem;
@@ -254,13 +234,13 @@
 
 .ghost {
   opacity: 0.5 !important;
-  background-color: #007bff !important;
-  border: 2px dashed #0056b3 !important;
+  background-color: var(--bs-primary) !important;
+  border: 2px dashed var(--bs-primary-text-emphasis) !important;
 }
 
 .chosen {
-  background-color: #e3f2fd !important;
-  border-color: #2196f3 !important;
+  background-color: var(--bs-primary-bg-subtle) !important;
+  border-color: var(--bs-primary) !important;
 }
 
 /* Empty lists get minimum height for better drop targeting */
@@ -276,8 +256,8 @@
 .level-2:empty.sortable-ghost,
 .level-3:empty.sortable-ghost,
 .level-4:empty.sortable-ghost {
-  background-color: #e8f5e8;
-  border: 2px dashed #28a745;
+  background-color: var(--bs-success-bg-subtle);
+  border: 2px dashed var(--bs-success);
   min-height: 30px;
 }
 
@@ -308,7 +288,7 @@
 
 .toggle-btn:focus {
   outline: none;
-  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+  box-shadow: 0 0 0 2px rgba(var(--bs-primary-rgb), 0.25);
 }
 
 .toggle-btn i {
@@ -477,8 +457,8 @@
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 .image-card.selected {
-  border-color: #0d6efd;
-  background-color: #e7f1ff;
+  border-color: var(--bs-primary);
+  background-color: var(--bs-primary-bg-subtle);
 }
 
 .image-thumb {

@@ -144,13 +144,13 @@
 
 .ghost {
     opacity: 0.5 !important;
-    background-color: #007bff !important;
-    border: 2px dashed #0056b3 !important;
+    background-color: var(--bs-primary) !important;
+    border: 2px dashed var(--bs-primary-text-emphasis) !important;
 }
 
 .chosen {
-    background-color: #e3f2fd !important;
-    border-color: #2196f3 !important;
+    background-color: var(--bs-primary-bg-subtle) !important;
+    border-color: var(--bs-primary) !important;
 }
 
 /* Empty lists get minimum height for better drop targeting */
@@ -166,8 +166,8 @@
 .level-2:empty.sortable-ghost,
 .level-3:empty.sortable-ghost,
 .level-4:empty.sortable-ghost {
-    background-color: #e8f5e8;
-    border: 2px dashed #28a745;
+    background-color: var(--bs-success-bg-subtle);
+    border: 2px dashed var(--bs-success);
     min-height: 30px;
 }
 
@@ -198,7 +198,7 @@
 
 .toggle-btn:focus {
     outline: none;
-    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+    box-shadow: 0 0 0 2px rgba(var(--bs-primary-rgb), 0.25);
 }
 
 .toggle-btn i {
