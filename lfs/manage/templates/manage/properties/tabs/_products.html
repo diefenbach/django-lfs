@@ -1,0 +1,27 @@
+{% load i18n %}
+<div class="tab-pane show active" id="products-content" role="tabpanel">
+    {% if products_page.object_list %}
+        <p class="text-muted">{% trans "The products that have this property through their property groups." %}</p>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle">
+                <thead>
+                    <tr>
+                        <th>{% trans "Product" %}</th>
+                        <th>{% trans "Property groups" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in products_page %}
+                        <tr>
+                            <td><a href="{% url 'lfs_manage_product_data' product.id %}">{{ product.get_name }}</a></td>
+                            <td>{% for group in product.groups_with_property %}{{ group.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% include 'manage/snippets/pagination.html' with page_obj=products_page url_name='lfs_manage_property_products' url_params=property.id page_info_position='beside' %}
+    {% else %}
+        <p class="text-muted mb-0">{% trans "No product has this property." %}</p>
+    {% endif %}
+</div>

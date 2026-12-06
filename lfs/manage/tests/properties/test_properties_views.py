@@ -1,11 +1,22 @@
 """The property management, tested through real requests as a shop manager: the list and its search, adding and
-saving a property (changing the type drops the stored values), the options of a select property, and deleting."""
+saving a property (changing the type drops the stored values), the settings shown for each field type, the options of
+a select property, the property groups and products that use it, and deleting."""
+
+import re
+from html.parser import HTMLParser
 
 import pytest
 from django.contrib.messages import get_messages
 from django.urls import reverse
 
-from lfs.catalog.models import Product, ProductPropertyValue, Property, PropertyOption
+from lfs.catalog.models import (
+    GroupsPropertiesRelation,
+    Product,
+    ProductPropertyValue,
+    Property,
+    PropertyGroup,
+    PropertyOption,
+)
 from lfs.catalog.settings import (
     PROPERTY_NUMBER_FIELD,
     PROPERTY_SELECT_FIELD,
@@ -135,6 +146,64 @@ class TestSave:
         assert ProductPropertyValue.objects.count() == 1
 
 
+def shown_blocks(property: Property, manager) -> set[str]:
+    """Return the ids of the type-specific blocks the property's page shows (rendered and not hidden)."""
+    html = manager.get(reverse("lfs_manage_property", kwargs={"id": property.id})).content.decode()
+    blocks = ["select-field-options", "number-field-options", "step-options", "options-management"]
+    return {
+        block for block in blocks if (tag := re.search(rf'<div id="{block}"[^>]*>', html)) and " hidden" not in tag[0]
+    }
+
+
+class DivBalance(HTMLParser):
+    """Counts the divs a page opens and closes."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.opened = self.closed = 0
+
+    def handle_starttag(self, tag: str, attrs: list) -> None:
+        self.opened += tag == "div"
+
+    def handle_endtag(self, tag: str) -> None:
+        self.closed += tag == "div"
+
+
+@pytest.mark.parametrize(
+    "url_name", ["lfs_manage_property", "lfs_manage_property_property_groups", "lfs_manage_property_products"]
+)
+def test_each_tab_closes_every_div_it_opens(manager, url_name: str):
+    """A stray closing div ends the layout's containers early, and the browser moves what follows out of them."""
+    colour = Property.objects.create(name="Colour", type=PROPERTY_SELECT_FIELD)
+    parser = DivBalance()
+
+    parser.feed(manager.get(reverse(url_name, kwargs={"id": colour.id})).content.decode())
+
+    assert parser.closed == parser.opened
+
+
+class TestTypeSettings:
+    def test_a_select_field_shows_its_settings_and_options(self, manager):
+        colour = Property.objects.create(name="Colour", type=PROPERTY_SELECT_FIELD)
+
+        assert shown_blocks(colour, manager) == {"select-field-options", "options-management"}
+
+    def test_a_number_field_shows_its_settings(self, manager):
+        width = Property.objects.create(name="Width", type=PROPERTY_NUMBER_FIELD)
+
+        assert shown_blocks(width, manager) == {"number-field-options"}
+
+    def test_a_filterable_number_field_also_shows_its_steps(self, manager):
+        width = Property.objects.create(name="Width", type=PROPERTY_NUMBER_FIELD, filterable=True)
+
+        assert shown_blocks(width, manager) == {"number-field-options", "step-options"}
+
+    def test_a_text_field_shows_no_type_settings(self, manager):
+        material = Property.objects.create(name="Material", type=PROPERTY_TEXT_FIELD, filterable=True)
+
+        assert shown_blocks(material, manager) == set()
+
+
 class TestOptions:
     @pytest.fixture
     def colour(self):
@@ -217,6 +286,67 @@ class TestOptions:
 
         assert response.status_code == 405
         assert PropertyOption.objects.filter(pk=red.pk).exists()
+
+
+def group_with(name: str, property: Property, *products: Product) -> PropertyGroup:
+    """Create a property group that holds the property and the products."""
+    group = PropertyGroup.objects.create(name=name)
+    GroupsPropertiesRelation.objects.create(group=group, property=property)
+    group.products.add(*products)
+    return group
+
+
+class TestGroupsAndProducts:
+    @pytest.fixture
+    def colour(self):
+        return Property.objects.create(name="Colour")
+
+    def test_lists_the_groups_of_the_property_linked_to_their_pages(self, manager, colour):
+        shirts = group_with("Shirts", colour)
+        caps = group_with("Caps", colour)
+        PropertyGroup.objects.create(name="Shoes")
+
+        response = manager.get(reverse("lfs_manage_property_property_groups", kwargs={"id": colour.id}))
+
+        assert list(response.context["property_groups"]) == [caps, shirts]
+        assert reverse("lfs_manage_property_group", kwargs={"id": caps.id}) in response.content.decode()
+
+    def test_says_when_the_property_is_in_no_group(self, manager, colour):
+        response = manager.get(reverse("lfs_manage_property_property_groups", kwargs={"id": colour.id}))
+
+        assert "This property is in no property group." in response.content.decode()
+
+    def test_lists_each_product_of_the_groups_once_with_its_groups(self, manager, colour):
+        shirt = Product.objects.create(name="Shirt", slug="shirt")
+        cap = Product.objects.create(name="Cap", slug="cap")
+        boot = Product.objects.create(name="Boot", slug="boot")
+        group_with("Summer", colour, shirt, cap)
+        group_with("Basics", colour, shirt)
+        group_with("Shoes", Property.objects.create(name="Size"), boot)
+
+        response = manager.get(reverse("lfs_manage_property_products", kwargs={"id": colour.id}))
+
+        products = response.context["products_page"].object_list
+        assert [(p.name, [g.name for g in p.groups_with_property]) for p in products] == [
+            ("Cap", ["Summer"]),
+            ("Shirt", ["Basics", "Summer"]),
+        ]
+        assert reverse("lfs_manage_product_data", kwargs={"id": shirt.id}) in response.content.decode()
+
+    def test_says_when_no_product_has_the_property(self, manager, colour):
+        group_with("Summer", colour)
+
+        response = manager.get(reverse("lfs_manage_property_products", kwargs={"id": colour.id}))
+
+        assert "No product has this property." in response.content.decode()
+
+    def test_pages_through_many_products(self, manager, colour):
+        products = [Product.objects.create(name=f"Shirt {i:02}", slug=f"shirt-{i}") for i in range(26)]
+        group_with("Shirts", colour, *products)
+
+        response = manager.get(reverse("lfs_manage_property_products", kwargs={"id": colour.id}), {"page": 2})
+
+        assert [p.name for p in response.context["products_page"].object_list] == ["Shirt 25"]
 
 
 class TestDelete:

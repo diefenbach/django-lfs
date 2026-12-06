@@ -4344,6 +4344,26 @@ msgstr "Optionen Auswahlfeld"
 msgid "Delete option"
 msgstr "Option löschen"
 
+#: manage/templates/manage/properties/property.html
+msgid "Save option"
+msgstr "Option speichern"
+
+#: manage/templates/manage/properties/tabs/_property_groups.html
+msgid "This property is in no property group."
+msgstr "Diese Eigenschaft ist in keiner Eigenschaftsgruppe."
+
+#: manage/templates/manage/properties/tabs/_products.html
+msgid "The products that have this property through their property groups."
+msgstr "Die Produkte, die diese Eigenschaft über ihre Eigenschaftsgruppen haben."
+
+#: manage/templates/manage/properties/tabs/_products.html
+msgid "Property groups"
+msgstr "Eigenschaftsgruppen"
+
+#: manage/templates/manage/properties/tabs/_products.html
+msgid "No product has this property."
+msgstr "Kein Produkt hat diese Eigenschaft."
+
 #: manage/templates/manage/properties/options_inline.html:80
 msgid "Update options"
 msgstr "Optionen aktualisieren"
@@ -5103,6 +5123,11 @@ msgstr "Produkte"
 msgctxt "tab"
 msgid "Properties"
 msgstr "Eigenschaften"
+
+#: manage/templatetags/lfs_manage_tags.py:27
+msgctxt "tab"
+msgid "Property Groups"
+msgstr "Eigenschaftsgruppen"
 
 #: manage/templatetags/lfs_manage_tags.py:27
 msgctxt "tab"
