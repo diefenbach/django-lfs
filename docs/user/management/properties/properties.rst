@@ -65,8 +65,8 @@ Type
 
 Select field
     Options
-        Add an option with its ``Name`` and ``Price`` and click ``Add``; change the options and click ``Update
-        options``.
+        Shown once the property is saved as a select field. Add an option with its ``Name`` and ``Price`` and click
+        ``Add``; change an option and click the save button of its row, or delete it with the trash button.
 
     Display price
         If checked, the price of an option is displayed next to it on a configurable product.
@@ -79,8 +79,21 @@ Float field
         The number of decimal places and the range and step of the values customers can enter.
 
     Step type
-        How the filter of the shop divides the values into ranges: ``Automatic``, ``Fixed step`` (ranges of the size
+        Only for a filterable property. How the filter of the shop divides the values into ranges: ``Automatic``, ``Fixed step`` (ranges of the size
         ``Step``), or ``Manual steps`` (ranges you add one by one).
+
+The settings of the type chosen in ``Type`` are shown right away; they are stored when you save the property.
+
+Property Groups
+===============
+
+The property groups the property belongs to. Click a group to manage it.
+
+Products
+========
+
+The products that have the property through their property groups, each with these groups. Click a product to manage
+it.
 
 See also
 =========
