@@ -30,10 +30,10 @@ Changed
 * The dashboard of the management shows what is to do and how the shop is going instead of plain counts: open
   orders by state (submitted, paid, prepared, payment failed, payment flagged), reviews to moderate, products out of
   stock (when a product manages its stock) and due rating mails, each leading to its list; revenue today, this month
-  and this year against the same period of the previous year, the average order value of this year and the revenue
-  per day of the last 30 days; the latest 10 orders and the top 5 products of the last 30 days. Canceled orders and
-  orders whose payment failed or was flagged do not count as revenue. The counts of products, categories and orders
-  and the all-time best seller are gone.
+  and this year against the same period of the previous year, the average order value of this year, the revenue per
+  day of the last 30 days and per month of the last 12 months against the previous year; the latest 10 orders and
+  the top 5 products of the last 30 days. Canceled orders and orders whose payment failed or was flagged do not count
+  as revenue. The counts of products, categories and orders and the all-time best seller are gone.
 
 1.8.0 (2026-12-06)
 ==================

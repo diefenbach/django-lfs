@@ -54,6 +54,11 @@ Revenue per day of the last 30 days
     revenue, half of it and zero; the bottom axis shows every fifth day counted back from today. Hover over a point
     to see its day and revenue, or open ``Show values`` for a table of all days.
 
+Revenue per month against the previous year
+    Two lines for the last 12 months including this one: the solid line is the revenue of each month, the dashed
+    line the same month a year earlier. This month runs up to now and is compared with the same month a year
+    earlier up to the same moment. Hover over a point or open ``Show values`` for a table of all months.
+
 Lists
 =====
 

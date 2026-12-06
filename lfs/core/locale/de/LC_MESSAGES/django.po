@@ -5932,6 +5932,14 @@ msgstr "Umsatz pro Tag der letzten 30 Tage"
 msgid "Show values"
 msgstr "Werte anzeigen"
 
+#: manage/templates/manage/dashboard/dashboard.html
+msgid "Revenue per month against the previous year"
+msgstr "Umsatz pro Monat im Vergleich zum Vorjahr"
+
+#: manage/templates/manage/dashboard/dashboard.html
+msgid "Last 12 months"
+msgstr "Letzte 12 Monate"
+
 msgid "Day"
 msgstr "Tag"
 

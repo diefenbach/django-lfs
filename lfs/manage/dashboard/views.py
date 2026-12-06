@@ -13,6 +13,7 @@ def dashboard(request: HttpRequest, template_name: str = "manage/dashboard/dashb
     context = {
         "todos": services.get_todos(),
         "revenue": services.get_revenue(),
+        "monthly_revenue": services.get_monthly_revenue(),
         "latest_orders": services.get_latest_orders(),
         "top_products": services.get_top_products(),
     }

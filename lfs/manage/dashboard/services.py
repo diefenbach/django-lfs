@@ -8,7 +8,7 @@ import datetime
 from typing import TypedDict
 
 from django.db.models import Count, Max, Q, QuerySet, Sum
-from django.db.models.functions import TruncDate
+from django.db.models.functions import TruncDate, TruncMonth
 from django.utils import timezone
 from reviews.models import Review
 
@@ -38,6 +38,8 @@ CHART_DAYS = 30
 # The line chart of the revenue per day, in SVG user units: one point every CHART_STEP, the best day CHART_PADDING
 # below the top edge, a day without revenue CHART_PADDING above the bottom edge.
 CHART_STEP = 20
+MONTH_CHART_MONTHS = 12
+MONTH_CHART_STEP = 52
 CHART_HEIGHT = 60
 CHART_PADDING = 6
 LATEST_ORDERS = 10
@@ -106,6 +108,29 @@ class Revenue(TypedDict):
     chart_half: float
 
 
+class MonthRevenue(TypedDict):
+    """The revenue of one month and of the same month a year earlier, with their points in the monthly chart
+    (``x``; ``y`` for this year, ``previous_y`` for the previous year)."""
+
+    month: datetime.date
+    revenue: float
+    previous: float
+    x: int
+    y: int
+    previous_y: int
+
+
+class MonthlyRevenue(TypedDict):
+    """The revenue per month of the last 12 months including this one against the previous year: the SVG polylines
+    of both years, and the revenue at the top (``chart_max``, the best month of both) and the middle of the chart."""
+
+    months: list[MonthRevenue]
+    points: str
+    previous_points: str
+    chart_max: float
+    chart_half: float
+
+
 class TopProduct(TypedDict):
     """A product and the quantity sold of it. ``name`` is the name it was sold under."""
 
@@ -169,6 +194,12 @@ def _average_order_value(sums: dict[str, float]) -> AverageOrderValue:
     return {"value": value, "previous": previous, "change": change}
 
 
+def _chart_y(revenue: float, best: float) -> int:
+    """The height of a revenue in a chart whose top is ``best``; zero lies on the bottom line."""
+    share = revenue / best if best else 0
+    return round(CHART_HEIGHT - CHART_PADDING - share * (CHART_HEIGHT - 2 * CHART_PADDING))
+
+
 def get_revenue() -> Revenue:
     """Returns the revenue (gross order prices of ``revenue_orders``) of today, this month and this year, each with
     the same period of the previous year up to the same moment, the average order value of this year and the
@@ -218,9 +249,7 @@ def get_revenue() -> Revenue:
             "day": first_day.date() + datetime.timedelta(days=offset),
             "revenue": revenue,
             "x": offset * CHART_STEP,
-            "y": round(
-                CHART_HEIGHT - CHART_PADDING - (revenue / best if best else 0) * (CHART_HEIGHT - 2 * CHART_PADDING)
-            ),
+            "y": _chart_y(revenue, best),
         }
         for offset, revenue in enumerate(revenues)
     ]
@@ -232,6 +261,61 @@ def get_revenue() -> Revenue:
         "average_order_value": _average_order_value(sums),
         "days": days,
         "chart_points": " ".join(f"{d['x']},{d['y']}" for d in days),
+        "chart_max": best,
+        "chart_half": best / 2,
+    }
+
+
+def _add_months(day: datetime.date, months: int) -> datetime.date:
+    """The first day of the month ``months`` after (or before, if negative) the month of ``day``."""
+    index = day.year * 12 + day.month - 1 + months
+    return datetime.date(index // 12, index % 12 + 1, 1)
+
+
+def get_monthly_revenue() -> MonthlyRevenue:
+    """Returns the revenue per month of the last 12 months including this one, each against the same month of the
+    previous year. This month runs up to now and is compared with the same month a year earlier up to the same
+    moment, like the revenue tiles; all other months are whole months."""
+    now = timezone.localtime()
+    then = _a_year_earlier(now)
+    this_month = now.date().replace(day=1)
+    first_month = _add_months(this_month, 1 - MONTH_CHART_MONTHS)
+    start = now.replace(
+        year=first_month.year, month=first_month.month, day=1, hour=0, minute=0, second=0, microsecond=0
+    )
+    per_month = dict(
+        revenue_orders()
+        .filter(Q(created__gte=_a_year_earlier(start), created__lte=then) | Q(created__gte=start, created__lte=now))
+        .annotate(month=TruncMonth("created", tzinfo=timezone.get_current_timezone()))
+        .order_by()
+        .values("month")
+        .annotate(revenue=Sum("price"))
+        .values_list("month", "revenue")
+    )
+    per_month = {
+        (month.date() if isinstance(month, datetime.datetime) else month): revenue
+        for month, revenue in per_month.items()
+    }
+    rows = []
+    for offset in range(MONTH_CHART_MONTHS):
+        month = _add_months(first_month, offset)
+        rows.append((month, per_month.get(month, 0.0), per_month.get(_add_months(month, -12), 0.0)))
+    best = max(max(revenue, previous) for _, revenue, previous in rows)
+    months: list[MonthRevenue] = [
+        {
+            "month": month,
+            "revenue": revenue,
+            "previous": previous,
+            "x": offset * MONTH_CHART_STEP,
+            "y": _chart_y(revenue, best),
+            "previous_y": _chart_y(previous, best),
+        }
+        for offset, (month, revenue, previous) in enumerate(rows)
+    ]
+    return {
+        "months": months,
+        "points": " ".join(f"{m['x']},{m['y']}" for m in months),
+        "previous_points": " ".join(f"{m['x']},{m['previous_y']}" for m in months),
         "chart_max": best,
         "chart_half": best / 2,
     }

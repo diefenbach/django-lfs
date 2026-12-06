@@ -258,6 +258,34 @@ def test_revenue_per_day_of_the_last_30_days(manager):
     assert chart.count("<title>") == 30
 
 
+def test_revenue_per_month_of_the_last_12_months_against_the_previous_year(manager):
+    order(PAID, 100, local(2026, 1, 15, 9, 0))
+    order(PAID, 40, local(2025, 1, 20, 9, 0))  # January of the previous year
+    order(PAID, 50, local(2026, 12, 1, 9, 0))  # this month so far
+    order(PAID, 30, local(2025, 12, 3, 9, 0))  # this month a year earlier, before this moment
+    order(PAID, 999, local(2025, 12, 20, 9, 0))  # this month a year earlier, after this moment
+    order(PAID, 500, local(2024, 12, 20, 9, 0))  # before the 12 months of the previous year
+    order(CANCELED, 700, local(2026, 6, 1, 9, 0))
+
+    response = get(manager)
+
+    months = response.context["monthly_revenue"]["months"]
+    assert len(months) == 12
+    assert (months[0]["month"], months[-1]["month"]) == (datetime.date(2026, 1, 1), datetime.date(2026, 12, 1))
+    assert (months[0]["revenue"], months[0]["previous"]) == (100, 40)
+    assert (months[-1]["revenue"], months[-1]["previous"]) == (50, 30)
+    assert (months[5]["revenue"], months[5]["previous"]) == (0, 0)
+    chart = response.content.decode().split('id="monthly-revenue-chart"')[1].split("<details")[0]
+    # Two lines: this year and the previous year, scaled to the best month of both (January, 100) at the top.
+    this_year = chart.split('class="this-year" points="')[1].split('"')[0].split()
+    previous_year = chart.split('class="previous-year" points="')[1].split('"')[0].split()
+    assert (len(this_year), len(previous_year)) == (12, 12)
+    assert this_year[0].endswith(",6")
+    assert previous_year[5].endswith(",54")
+    assert ">Jan<" in chart and ">Dec<" in chart
+    assert "100.00 EUR" in chart
+
+
 # Lists
 
 
@@ -331,7 +359,7 @@ def test_needs_few_queries_however_many_orders_there_are(manager, django_assert_
     for i in range(20):
         order(PAID, 10, local(2026, 12, 1, 9, i), items=[(lamp, 1)])
 
-    with django_assert_max_num_queries(12):
+    with django_assert_max_num_queries(13):
         get(manager)
 
 

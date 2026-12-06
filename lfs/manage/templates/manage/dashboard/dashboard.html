@@ -103,7 +103,7 @@
         </div>
     </div>
 
-    <!-- The last 30 days -->
+    <!-- Charts -->
     <div class="row mb-4">
         <div class="col-lg-6 mb-4">
             <section class="card border-0 shadow-sm h-100">
@@ -154,29 +154,52 @@
         <div class="col-lg-6 mb-4">
             <section class="card border-0 shadow-sm h-100">
                 <div class="card-header bg-primary-subtle">
-                    <h2 class="h6 card-title mb-0">{% trans 'Top products of the last 30 days' %}</h2>
+                    <h3 class="h6 card-title mb-0" id="monthly-revenue-chart-title">{% trans 'Revenue per month against the previous year' %}</h3>
                 </div>
                 <div class="card-body">
-                    {% if top_products %}
-                    <table class="table table-sm table-hover mb-0">
-                        <thead>
-                            <tr>
-                                <th>{% trans 'Product' %}</th>
-                                <th class="text-end">{% trans 'Quantity' %}</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {% for product in top_products %}
-                            <tr>
-                                <td><a href="{% url 'lfs_manage_product_data' product.product_id %}">{{ product.name }}</a></td>
-                                <td class="text-end">{{ product.quantity|floatformat:"-2g" }}</td>
-                            </tr>
-                            {% endfor %}
-                        </tbody>
-                    </table>
-                    {% else %}
-                    <p class="text-muted mb-0">{% trans 'No products sold in the last 30 days.' %}</p>
-                    {% endif %}
+                    {% with chart=monthly_revenue %}
+                    <div id="monthly-revenue-chart" class="d-flex">
+                        {# The value axis: labels at the best month of both years, half of it and zero. #}
+                        <div class="position-relative small text-muted text-end flex-shrink-0 me-2" style="width: 6.5rem;" aria-hidden="true">
+                            <span class="position-absolute end-0 text-nowrap" style="top: 10%; transform: translateY(-50%);">{{ chart.chart_max|currency }}</span>
+                            <span class="position-absolute end-0 text-nowrap" style="top: 50%; transform: translateY(-50%);">{{ chart.chart_half|currency }}</span>
+                            <span class="position-absolute end-0 text-nowrap" style="top: 90%; transform: translateY(-50%);">{{ 0|currency }}</span>
+                        </div>
+                        <div class="flex-grow-1">
+                            <svg role="img" aria-labelledby="monthly-revenue-chart-title" viewBox="-5 0 582 60" width="100%" class="d-block" style="overflow: visible;">
+                                <line x1="0" y1="6" x2="572" y2="6" stroke="var(--bs-border-color)" stroke-width="0.5" stroke-dasharray="3 3"/>
+                                <line x1="0" y1="30" x2="572" y2="30" stroke="var(--bs-border-color)" stroke-width="0.5" stroke-dasharray="3 3"/>
+                                <line x1="0" y1="54" x2="572" y2="54" stroke="var(--bs-border-color)" stroke-width="1"/>
+                                <polyline class="previous-year" points="{{ chart.previous_points }}" fill="none" stroke="var(--bs-secondary-color)" stroke-width="1.2" stroke-dasharray="4 3" stroke-linejoin="round"/>
+                                <polyline class="this-year" points="{{ chart.points }}" fill="none" stroke="var(--bs-primary)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+                                {% for month in chart.months %}
+                                <circle cx="{{ month.x }}" cy="{{ month.y }}" r="2.5" fill="var(--bs-body-bg)" stroke="var(--bs-primary)" stroke-width="1.2"><title>{{ month.month|date:"F Y" }}: {{ month.revenue|currency }} ({% trans 'Previous year' %}: {{ month.previous|currency }})</title></circle>
+                                {% endfor %}
+                            </svg>
+                            {# The month axis: every month under its point. #}
+                            <div class="position-relative small text-muted" style="height: 1.5em;" aria-hidden="true">
+                                {% for month in chart.months %}
+                                <span class="position-absolute text-nowrap" style="left: {% widthratio month.x|add:5 582 100 %}%; transform: translateX(-50%);">{{ month.month|date:"M" }}</span>
+                                {% endfor %}
+                            </div>
+                            <div class="small text-muted mt-1">
+                                <span class="me-3"><span class="d-inline-block align-middle me-1" style="width: 1.5em; border-top: 2px solid var(--bs-primary);"></span>{% trans 'Last 12 months' %}</span>
+                                <span><span class="d-inline-block align-middle me-1" style="width: 1.5em; border-top: 2px dashed var(--bs-secondary-color);"></span>{% trans 'Previous year' %}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <details class="mt-2">
+                        <summary class="small">{% trans 'Show values' %}</summary>
+                        <table class="table table-sm table-hover small mb-0">
+                            <thead><tr><th>{% trans 'Month' %}</th><th class="text-end">{% trans 'Revenue' %}</th><th class="text-end">{% trans 'Previous year' %}</th></tr></thead>
+                            <tbody>
+                                {% for month in chart.months %}
+                                <tr><td>{{ month.month|date:"F Y" }}</td><td class="text-end">{{ month.revenue|currency }}</td><td class="text-end">{{ month.previous|currency }}</td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </details>
+                    {% endwith %}
                 </div>
             </section>
         </div>
@@ -220,6 +243,36 @@
             </section>
         </div>
 
+
+        <div class="col-lg-6 mb-4">
+            <section class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-primary-subtle">
+                    <h2 class="h6 card-title mb-0">{% trans 'Top products of the last 30 days' %}</h2>
+                </div>
+                <div class="card-body">
+                    {% if top_products %}
+                    <table class="table table-sm table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>{% trans 'Product' %}</th>
+                                <th class="text-end">{% trans 'Quantity' %}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for product in top_products %}
+                            <tr>
+                                <td><a href="{% url 'lfs_manage_product_data' product.product_id %}">{{ product.name }}</a></td>
+                                <td class="text-end">{{ product.quantity|floatformat:"-2g" }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    {% else %}
+                    <p class="text-muted mb-0">{% trans 'No products sold in the last 30 days.' %}</p>
+                    {% endif %}
+                </div>
+            </section>
+        </div>
     </div>
 </div>
 {% endblock %}
