@@ -1,24 +1,55 @@
 {% load i18n %}
-{# The tiles the user chose, by section. Each tile is dragged by its handle (tile_controls.html) within its section; #}
-{# dashboard.js then posts the keys of the shown tiles in their new order to data-sort-url. #}
-<div id="dashboard" data-sort-url="{% url 'lfs_manage_dashboard_sort' %}">
-    {% csrf_token %}
+{# The dashboard. In the customize mode (editing) a sidebar on the right has a switch for every tile; switching #}
+{# one replaces the sections (#dashboard-sections) at once. The tiles carry drag handles then, see dashboard.js. #}
+<div id="dashboard">
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
         <h1 class="h2 mb-0">{% trans 'Dashboard' %}</h1>
+        {% if editing %}
+        <a class="btn btn-primary btn-sm" href="{% url 'lfs_manage_dashboard' %}"><i class="bi bi-check-lg me-1"></i>{% trans 'Done' %}</a>
+        {% else %}
         <button type="button" class="btn btn-outline-secondary btn-sm"
                 hx-get="{% url 'lfs_manage_dashboard_customize' %}" hx-target="#dashboard" hx-swap="outerHTML">
             <i class="bi bi-sliders me-1"></i>{% trans 'Customize' %}
         </button>
+        {% endif %}
     </div>
 
-    {% for section in sections %}
-    <h2 class="h4 mb-3 text-muted">{{ section.title }}</h2>
-    <div class="row mb-4" data-section="{{ section.key }}">
-        {% for item in section.tiles %}
-        {% include item.tile.template with tile=item.tile data=item.data %}
-        {% empty %}
-        <p class="text-muted">{% trans 'No tiles shown here.' %}</p>
-        {% endfor %}
+    {% if editing %}
+    <div class="d-flex gap-4 align-items-start">
+        <div class="flex-grow-1" style="min-width: 0;">
+            {% include "manage/dashboard/sections.html" %}
+        </div>
+        <aside id="dashboard-sidebar" class="card border-0 shadow-sm flex-shrink-0 position-sticky" style="width: 20rem; top: 5rem;">
+            <div class="card-header bg-primary-subtle">
+                <h2 class="h6 mb-0"><i class="bi bi-sliders me-1"></i>{% trans 'Tiles' %}</h2>
+            </div>
+            <div class="card-body">
+                <p class="small text-muted">{% trans 'Switch on the tiles you want to see. Drag the tiles by their handle to sort them.' %}</p>
+                <form id="dashboard-switches" hx-post="{% url 'lfs_manage_dashboard_customize' %}" hx-trigger="change"
+                      hx-target="#dashboard-sections" hx-swap="outerHTML">
+                    {% csrf_token %}
+                    {% for section in switches %}
+                    <h3 class="h6 text-muted mt-3">{{ section.title }}</h3>
+                    <div data-switches="{{ section.key }}">
+                        {% for item in section.tiles %}
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" role="switch" id="tile-{{ item.tile.key }}" name="tiles" value="{{ item.tile.key }}"{% if item.visible %} checked{% endif %}>
+                            <label class="form-check-label" for="tile-{{ item.tile.key }}">{{ item.tile.title }}</label>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endfor %}
+                </form>
+            </div>
+            <div class="card-footer bg-transparent">
+                <form hx-post="{% url 'lfs_manage_dashboard_reset' %}" hx-target="#dashboard" hx-swap="outerHTML">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline-secondary btn-sm">{% trans 'Reset' %}</button>
+                </form>
+            </div>
+        </aside>
     </div>
-    {% endfor %}
+    {% else %}
+    {% include "manage/dashboard/sections.html" %}
+    {% endif %}
 </div>

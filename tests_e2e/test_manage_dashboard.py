@@ -1,6 +1,7 @@
 """A shop manager opens the dashboard, sees the revenue and the latest orders, and follows its links: an open order
 state leads to the order list filtered by that state, an order and a top product to their pages. The manager also
-customizes the dashboard: switches tiles on and off, drags one to the front and resets to the defaults."""
+customizes the dashboard: switches tiles on and off in the sidebar, drags one to the front and resets to the
+defaults."""
 
 from playwright.sync_api import Locator, Page, expect
 
@@ -72,34 +73,38 @@ def drag_before(page: Page, source: Locator, target: Locator) -> None:
     page.mouse.up()
 
 
-def test_manager_switches_tiles_on_and_off_sorts_them_and_resets_them(manager_page: Page, manager) -> None:
+def test_manager_customizes_the_dashboard_in_the_sidebar_and_sorts_the_tiles(manager_page: Page, manager) -> None:
     page = manager_page
-    page.set_viewport_size({"width": 1400, "height": 2000})  # the whole dashboard fits, so no scrolling while dragging
+    page.set_viewport_size({"width": 1600, "height": 2200})  # the whole dashboard fits, so no scrolling while dragging
     page.goto("/manage/dashboard/")
+    expect(page.locator(".handle")).to_have_count(0)  # sorting only in the customize mode
 
-    # Customize lists every tile with a switch: switch one on that is off by default and one off.
+    # The sidebar has a switch for every tile; switching one changes the dashboard at once.
     page.get_by_role("button", name="Customize").click()
-    page.get_by_role("switch", name="New customers of the last 30 days").check()
-    page.get_by_role("switch", name="Revenue today").uncheck()
-    page.get_by_role("button", name="Save").click()
-
+    sidebar = page.locator("#dashboard-sidebar")
+    sidebar.get_by_role("switch", name="New customers of the last 30 days").check()
     status_tiles = page.locator('[data-section="status"] section.card')
-    expect(page.locator("#revenue-today")).to_have_count(0)
     expect(status_tiles.last).to_have_id("new-customers")
+    sidebar.get_by_role("switch", name="Revenue today").uncheck()
+    expect(page.locator("#revenue-today")).to_have_count(0)
 
-    # The tiles are sorted on the dashboard itself; the order is saved at once.
+    # The tiles are sorted by dragging them; the order is saved at once.
     with page.expect_response("**/manage/dashboard/sort/") as response:
         drag_before(page, column(page, "new-customers"), column(page, "revenue-month"))
     assert response.value.status == 204
-    page.reload()
+
+    page.get_by_role("link", name="Done").click()
+    expect(page.locator("#dashboard-sidebar")).to_have_count(0)
+    expect(page.locator(".handle")).to_have_count(0)
     expect(status_tiles.first).to_have_id("new-customers")
     stored = DashboardSettings.objects.get(user=manager).tiles
     assert stored.index("new-customers") < stored.index("revenue-month")
     assert "revenue-today" not in stored
 
     page.get_by_role("button", name="Customize").click()
-    page.get_by_role("button", name="Reset").click()
+    page.locator("#dashboard-sidebar").get_by_role("button", name="Reset").click()
 
     expect(status_tiles.first).to_have_id("revenue-today")
     expect(page.locator("#new-customers")).to_have_count(0)
+    expect(page.locator("#dashboard-sidebar").get_by_role("switch", name="Revenue today")).to_be_checked()
     assert not DashboardSettings.objects.filter(user=manager).exists()

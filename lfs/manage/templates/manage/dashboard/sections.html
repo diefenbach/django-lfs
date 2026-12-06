@@ -1,0 +1,16 @@
+{% load i18n %}
+{# The sections of the dashboard with the tiles the user sees. In the customize mode (editing) the tiles carry drag #}
+{# handles, and dashboard.js posts their new order to data-sort-url. #}
+<div id="dashboard-sections"{% if editing %} class="dashboard-editing" data-sort-url="{% url 'lfs_manage_dashboard_sort' %}"{% endif %}>
+    {% if editing %}{% csrf_token %}{% endif %}
+    {% for section in sections %}
+    <h2 class="h4 mb-3 text-muted">{{ section.title }}</h2>
+    <div class="row mb-4" data-section="{{ section.key }}">
+        {% for item in section.tiles %}
+        {% include item.tile.template with tile=item.tile data=item.data %}
+        {% empty %}
+        <p class="text-muted">{% trans 'No tiles shown here.' %}</p>
+        {% endfor %}
+    </div>
+    {% endfor %}
+</div>

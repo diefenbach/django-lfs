@@ -1,3 +1,5 @@
 {% load i18n %}
-{# The drag handle in the header of a tile: tiles are sorted by dragging them on the dashboard. #}
+{# The drag handle in the header of a tile, in the customize mode only. #}
+{% if editing %}
 <i class="bi bi-grip-vertical handle ms-auto text-muted" style="cursor: grab;" title="{% trans 'Drag to sort' %}" aria-hidden="true"></i>
+{% endif %}
