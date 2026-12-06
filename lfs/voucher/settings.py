@@ -16,4 +16,5 @@ MESSAGES = (
     _("The voucher is not active any more."),
     _("The voucher is not valid for this cart price."),
     _("The voucher doesn't exist."),
+    _("The voucher is reserved at the moment."),
 )

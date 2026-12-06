@@ -3,6 +3,7 @@ from typing import Dict, List, Tuple, Any, Optional
 from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
+from django.db.models import Count, Q
 from django.forms import Form
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
@@ -14,7 +15,7 @@ import lfs.core.utils
 import lfs.voucher.utils
 from lfs.manage.mixins import DirectDeleteMixin
 from lfs.tax.models import Tax
-from lfs.voucher.models import Voucher
+from lfs.voucher.models import Voucher, active_reservations_since
 from lfs.voucher.models import VoucherGroup
 from lfs.voucher.models import VoucherOptions
 from lfs.manage.vouchers.forms import VoucherForm
@@ -199,7 +200,8 @@ class VoucherGroupVouchersView(PermissionRequiredMixin, VoucherGroupTabMixin, Fo
         return HttpResponseRedirect(self.get_success_url())
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
-        """Extends context with vouchers and taxes."""
+        """Extends context with vouchers and taxes. Each voucher gets the number of its active reservations
+        (``reserved``) and its ``status``."""
         ctx = super().get_context_data(**kwargs)
         voucher_group = self.get_voucher_group()
 
@@ -217,6 +219,15 @@ class VoucherGroupVouchersView(PermissionRequiredMixin, VoucherGroupTabMixin, Fo
             vouchers = vouchers.filter(used_amount__gt=0)
         elif usage_filter == "unused":
             vouchers = vouchers.filter(used_amount__isnull=True) | vouchers.filter(used_amount=0)
+
+        # The active reservations of all vouchers in one query, for each voucher's status and uses.
+        vouchers = list(
+            vouchers.annotate(
+                reserved=Count("reservations", filter=Q(reservations__created__gt=active_reservations_since()))
+            )
+        )
+        for voucher in vouchers:
+            voucher.status = voucher.get_status(voucher.reserved)
 
         ctx.update(
             {

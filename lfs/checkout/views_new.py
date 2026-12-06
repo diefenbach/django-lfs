@@ -25,7 +25,7 @@ from lfs.checkout.views import (
 )
 from lfs.voucher.models import Voucher
 from lfs.voucher.settings import MESSAGES
-from lfs.voucher.utils import release_voucher_reservation, set_current_voucher_number
+from lfs.voucher.utils import release_voucher_reservation, reserve_voucher_for_cart, set_current_voucher_number
 
 
 def copy_address(address):
@@ -250,9 +250,12 @@ def set_voucher(request: HttpRequest) -> JsonResponse:
     """Applies the voucher with the posted number to the cart, if it is effective, and returns the updated cart and
     voucher snippets with a message in the shop's language as JSON.
 
-    An applied number releases the reservation of the voucher entered before, if the cart holds one. Each refused
-    number (unknown or not effective) is counted in the session; after ``MAX_REFUSED_VOUCHERS`` within
-    an hour every number is refused without being looked up until the oldest of them is an hour old.
+    A voucher with a usage limit is reserved for the cart when it is applied (``reserve_voucher_for_cart``), which
+    releases the reservation of the voucher entered before; it is refused as used up when its uses and the active
+    reservations of other carts reach its limit (as used when the counted uses alone reach it, otherwise as reserved
+    at the moment). Without a cart every number is refused. Each refused number (unknown, not effective or used up)
+    is counted in the session; after ``MAX_REFUSED_VOUCHERS`` within an hour every number is refused without being
+    looked up until the oldest of them is an hour old.
     """
     voucher_number = request.POST.get("voucher")
     cart = lfs.cart.utils.get_cart(request)
@@ -268,10 +271,16 @@ def set_voucher(request: HttpRequest) -> JsonResponse:
             is_valid_voucher = False
             message = MESSAGES[6]
         else:
-            is_valid_voucher, message = voucher.is_effective(request, cart)
+            if cart is None:
+                is_valid_voucher, message = False, MESSAGES[5]
+            else:
+                is_valid_voucher, message = voucher.is_effective(request, cart)
+            if is_valid_voucher and not reserve_voucher_for_cart(voucher, cart):
+                # Another cart reserved the last use since the check, or an order counted it.
+                voucher.refresh_from_db(fields=["used_amount"])
+                is_valid_voucher, message = False, MESSAGES[2] if voucher.is_used_up() else MESSAGES[7]
 
         if is_valid_voucher:
-            release_voucher_reservation(request)
             set_current_voucher_number(request, voucher_number)
         else:
             refused.append(time.time())

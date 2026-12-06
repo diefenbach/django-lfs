@@ -3,12 +3,17 @@ save, delete), creating vouchers with generated numbers, filtering and deleting 
 options."""
 
 import datetime
+import re
 
 import pytest
 from django.contrib.messages import get_messages
+from django.db import connection
+from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
+from django.utils import timezone
 
-from lfs.voucher.models import Voucher, VoucherGroup, VoucherOptions
+from lfs.cart.models import Cart
+from lfs.voucher.models import RESERVATION_MINUTES, Voucher, VoucherGroup, VoucherOptions, VoucherReservation
 from lfs.voucher.settings import ABSOLUTE, PERCENTAGE
 
 pytestmark = pytest.mark.django_db
@@ -183,6 +188,96 @@ class TestListingAndDeletingVouchers:
         )
 
         assert Voucher.objects.filter(pk=other.pk).exists()
+
+
+TODAY = datetime.date.today()
+DAY = datetime.timedelta(days=1)
+
+
+def reserve(v: Voucher, minutes_ago: int = 0) -> None:
+    """Reserve a use of ``v`` for a new cart, ``minutes_ago`` minutes ago."""
+    VoucherReservation.objects.create(
+        voucher=v,
+        cart=Cart.objects.create(session=f"s{VoucherReservation.objects.count()}"),
+        created=timezone.now() - datetime.timedelta(minutes=minutes_ago),
+    )
+
+
+class TestStatusAndUsesInTheList:
+    def cells(self, html: str, number: str) -> dict[str, str]:
+        """Return the texts of the status, uses and reserved columns in the list row of the voucher ``number``."""
+        rows = [r for r in html.split("<tr") if f">{number}<" in r]
+        assert len(rows) == 1
+        tds = re.findall(r"<td[^>]*>(.*?)</td>", rows[0].split("</tr>")[0], re.S)
+        texts = [" ".join(re.sub(r"<[^>]+>", " ", td).split()) for td in tds]
+        return dict(zip(["status", "uses", "reserved"], texts[6:9]))
+
+    def list_page(self, manager, group: VoucherGroup) -> str:
+        return manager.get(tab("lfs_manage_voucher_group_vouchers", group)).content.decode()
+
+    @pytest.mark.parametrize(
+        "fields, reservations, status",
+        [
+            ({"active": False, "start_date": TODAY + DAY, "used_amount": 1}, 0, "Inactive"),
+            ({"start_date": TODAY + DAY, "end_date": TODAY + 2 * DAY}, 0, "Not valid yet"),
+            ({"end_date": TODAY - DAY, "used_amount": 1}, 0, "Expired"),
+            ({"used_amount": 1}, 0, "Used up"),
+            ({"limit": 2, "used_amount": 1}, 1, "Reserved"),
+            ({"limit": 2, "used_amount": 1}, 0, "Valid"),
+            ({"limit": 0, "used_amount": 5}, 3, "Valid"),
+        ],
+        ids=["inactive", "not valid yet", "expired", "used up", "reserved", "valid", "unlimited"],
+    )
+    def test_shows_the_status(self, manager, xmas, fields, reservations, status):
+        values = {"start_date": TODAY - DAY, "end_date": TODAY + DAY}
+        values.update(fields)
+        v = voucher(xmas, "V1", **values)
+        for _ in range(reservations):
+            reserve(v)
+
+        assert self.cells(self.list_page(manager, xmas), "V1")["status"] == status
+
+    def test_an_expired_reservation_does_not_count(self, manager, xmas):
+        v = voucher(xmas, "V1", start_date=TODAY - DAY, end_date=TODAY + DAY)
+        reserve(v, minutes_ago=RESERVATION_MINUTES + 1)
+
+        assert self.cells(self.list_page(manager, xmas), "V1") == {
+            "status": "Valid",
+            "uses": "0 / 1",
+            "reserved": "\u2013",
+        }
+
+    def test_shows_the_uses_and_the_reservations_in_their_own_columns(self, manager, xmas):
+        reserved = voucher(xmas, "RESERVED", limit=3, used_amount=1)
+        reserve(reserved)
+        reserve(reserved)
+        unlimited = voucher(xmas, "UNLIMITED", limit=0, used_amount=4)
+        reserve(unlimited)
+        voucher(xmas, "NONE", limit=2)
+
+        page = self.list_page(manager, xmas)
+
+        uses_and_reserved = {
+            n: (c["uses"], c["reserved"]) for n in ("RESERVED", "UNLIMITED", "NONE") if (c := self.cells(page, n))
+        }
+        assert uses_and_reserved == {
+            "RESERVED": ("1 / 3", "2"),
+            "UNLIMITED": ("4 / \u221e", "1"),
+            "NONE": ("0 / 2", "\u2013"),
+        }
+
+    def test_the_list_takes_the_same_number_of_queries_for_more_vouchers(self, manager, xmas):
+        def queries() -> int:
+            with CaptureQueriesContext(connection) as captured:
+                self.list_page(manager, xmas)
+            return len(captured)
+
+        reserve(voucher(xmas, "V0"))
+        few = queries()
+        for i in range(1, 6):
+            reserve(voucher(xmas, f"V{i}", limit=3))
+
+        assert queries() == few
 
 
 class TestOptions:

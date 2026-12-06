@@ -73,12 +73,14 @@ class TestVouchersThatCannotBeRedeemed:
 
     @pytest.mark.parametrize(
         "change",
-        [{"end_date": TODAY - DAY}, {"active": False}, {"used_amount": 1}, {"effective_from": 150}],
-        ids=["expired", "deactivated", "used up meanwhile", "minimum raised"],
+        [{"end_date": TODAY - DAY}, {"active": False}, {"effective_from": 150}],
+        ids=["expired", "deactivated", "minimum raised"],
     )
     def test_an_attacker_keeping_a_voucher_that_became_invalid_after_entering_it_pays_the_full_price(
         self, customer_client, change
     ):
+        """A voucher used up after it was entered is refused with a message instead, see
+        ``test_voucher_reservation.TestOrderingWithAVoucherUsedUpAfterItWasShown``."""
         voucher()
         assert set_voucher(customer_client, "TEN")["is_valid_voucher"] is True
         Voucher.objects.filter(number="TEN").update(**change)
@@ -155,7 +157,8 @@ class TestUsingAVoucherMoreOftenThanAllowed:
     def test_an_attacker_cannot_use_a_single_use_voucher_someone_else_entered_first(
         self, customer_client, customer, product, standard_shipping
     ):
-        """Both enter the voucher while it is unused; only the first order gets it."""
+        """The first customer entering the voucher holds its use; the second is refused and pays the full price, even
+        when ordering first."""
         voucher(limit=1)
         other = Client()
         other.post(reverse("lfs_add_to_cart"), {"action": "add-to-cart", "product_id": product.pk})
@@ -172,14 +175,14 @@ class TestUsingAVoucherMoreOftenThanAllowed:
             phone="1",
         )
         assert set_voucher(other, "TEN")["is_valid_voucher"] is True
-        assert set_voucher(customer_client, "TEN")["is_valid_voucher"] is True
+        assert set_voucher(customer_client, "TEN")["is_valid_voucher"] is False
 
-        place_order(other)
         place_order(customer_client)
+        place_order(other)
 
         first, second = Order.objects.order_by("pk")
-        assert (first.voucher_price, second.voucher_price) == pytest.approx((10, 0))
-        assert second.price == pytest.approx(FULL_PRICE)
+        assert (first.voucher_price, second.voucher_price) == pytest.approx((0, 10))
+        assert first.price == pytest.approx(FULL_PRICE)
         assert used_amount() == 1
 
     @pytest.mark.parametrize(
