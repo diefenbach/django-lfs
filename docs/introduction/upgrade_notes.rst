@@ -10,9 +10,123 @@ list of changes is in the :doc:`release_notes`.
 Upgrading from 1.6 to 1.7
 =========================
 
+Settings
+--------
+
 #. LFS requires django-reviews 3.0, which lets visitors review only the models listed in the setting
    ``REVIEWS_MODELS``. Add ``REVIEWS_MODELS = ["catalog.product"]`` to your settings; without it every review
    page answers 404 and customers cannot review products.
+
+#. Remove ``SESSION_SERIALIZER = "lfs.core.pickle_serializer.PickleSerializer"`` from your settings; LFS stores
+   its sessions with Django's default JSON serializer now, and ``lfs.core.pickle_serializer`` is gone. A pickled
+   session could run code on the server if the ``SECRET_KEY`` became known.
+
+   Sessions stored before the upgrade can no longer be read: logged-in customers have to log in again, and the
+   filters and sorting they chose are reset. Carts stay, as they belong to the session key. Code that read
+   ``request.session["order"]`` as an order (e.g. a payment add-on) gets the order's id now.
+
+#. Keep ``django.contrib.messages.middleware.MessageMiddleware`` in ``MIDDLEWARE`` and
+   ``django.contrib.messages.context_processors.messages`` in the template context processors (see
+   :doc:`installation`): the shop shows its notices ("You have been logged in.", ...) with Django's messages
+   framework now.
+
+#. Registration checks passwords with ``AUTH_PASSWORD_VALIDATORS``. With Django's default validators (as
+   ``startproject`` and lfs-starter set them up), new customers need at least 8 characters, not a common or
+   numeric-only password, and not one like their e-mail address. Existing customers are not affected. Without
+   validators nothing changes.
+
+Shop behaviour
+--------------
+
+#. A discount with a fixed amount for specific products is taken off each piece (value × quantity per line, at most
+   the line's price) instead of once per cart line. Check such discounts: for quantities above 1, cart and order
+   totals become lower than before.
+
+#. The cart no longer shows the "Payment and shipping" block (country, shipping and payment method); the customer
+   chooses them in the checkout. The cart's total and VAT cover the goods only, with "plus shipping costs" below.
+
+#. The checkout steps redirect to the cart when the customer has no cart or an empty one. "Check and pay" sends a
+   customer with missing or incomplete addresses back to the addresses step: existing customers whose saved
+   address lacks a field the address form requires complete it once before they order.
+
+#. The sorting (``set_sorting``) needs a CSRF token and keeps only values of ``SORTING_MAP``; other values are
+   ignored. The forms of the default theme already send both.
+
+Your own code
+-------------
+
+#. Code that used ``lfs.core.utils.set_message_cookie``, ``MessageHttpResponseRedirect``, ``set_message_to``,
+   ``render_to_message_response`` or ``lfs_quote`` calls ``messages.success(request, ...)`` (or ``error``,
+   ``warning``) and returns a redirect instead.
+
+#. Links or scripts that open ``/logout/``, ``/add-to-cart/``, ``/delete-cart-item/<id>/``, ``/refresh-cart/`` or
+   ``/add-accessory-to-cart/<id>/`` with GET must POST with a CSRF token; GET answers 405.
+
+#. Add-ons that register a ``ProductTab`` pass the tab's view, ``view=MyTabView.as_view()``, instead of
+   ``url_name=``. LFS serves the view under ``/manage/product/<id>/tabs/<key>/`` and checks the ``manage_shop``
+   permission, so the shop no longer includes the add-on's URLs for the tab. ``url_name=`` still works with a
+   ``DeprecationWarning`` and will be removed in LFS 2.0. ``ProductTab`` takes keyword arguments only. Releases of
+   lfs-bulk-prices and lfs-samples that use ``view=`` require LFS 1.7.
+
+Themes
+------
+
+A theme that overrides templates or scripts of the default theme (``lfs.theme``) compares them with the new
+versions. The steps:
+
+#. ``lfs/base.html``: render the messages instead of ``{% cookie_message %}`` (the tag is gone), each as an alert
+   with the class ``shop-message`` so ``main.js`` fades it out::
+
+    {% for message in messages %}
+      <div class="shop-message alert alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.level_tag }}{% endif %} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{% trans 'Close' %}"></button>
+      </div>
+    {% endfor %}
+
+   Replace the logout link with a POST form with ``{% csrf_token %}``. ``lfs/catalog/product_base.html`` no longer
+   shows the message itself; remove it there, or it shows twice.
+
+#. ``lfs/cart/cart_inline.html``: remove the "Payment and shipping" block; the context no longer has its
+   countries, methods and costs, so a copy shows empty selects and zero costs. Replace the delete link of a cart
+   line with a button with ``data-url`` that ``cart.js`` posts (a form inside ``#cart-form`` would be nested).
+
+#. Product pages and own scripts: add to cart and add accessory to cart must POST. A theme with its own
+   ``product.js`` reads the URL of the added-to-cart page from the JSON answer of add to cart (``{"url": ...}``,
+   sent for ``Accept: application/json``) instead of ``response.url``.
+
+#. ``lfs/cart/added_to_cart.html``: a configurable accessory gets a "Configure" link to its product page instead of
+   the Add button (the view sends it there anyway). ``lfs/cart/added_to_cart_items.html`` shows an optional
+   ``message`` (the stock limit).
+
+#. ``reviews/review_preview.html``: add ``{% csrf_token %}`` to its form; without it, submitting after a preview
+   fails with 403.
+
+#. Plain-text mail templates (``lfs/mail/*.txt``, including the subjects, and ``lfs/reviews/rating_mail.txt``):
+   wrap them in ``{% autoescape off %}`` … ``{% endautoescape %}``, or names with ``&`` or quotes arrive as HTML
+   entities.
+
+#. ``lfs/reviews/rating_mail.html`` and ``.txt``: loop over ``order_items`` instead of ``order.items.all`` (which
+   lists deleted products) and put ``{{ site }}`` in front of the review links instead of
+   ``http://{{ site.domain }}``.
+
+#. HTML mails extend the new ``lfs/mail/base.html``, with the colours from ``lfs/mail/mail_colors.css`` (generated
+   by ``npm run build:css`` from ``_colors.scss``). Overridden mail templates keep their old look until they move
+   to it. Changed: ``contact_mail.html``, ``new_user_mail.html``, ``order_details.html``, ``order_paid_mail.html``,
+   ``order_received_mail.html``, ``order_sent_mail.html``, ``review_added_mail.html``,
+   ``lfs/reviews/rating_mail.html``, ``mail_html_footer.html`` (gets ``colors``), ``mail.css``; new: ``base.html``,
+   ``mail_html_header.html``, ``mail_colors.css``. ``order_details.html``/``.txt`` render the addresses through
+   the new ``lfs/mail/_address.html``/``.txt``, which leave out empty fields.
+
+#. ``lfs/checkout/thank_you_page.html`` shows the whole order; the items come from the new partial
+   ``lfs/order/_order_items.html``, which ``lfs/customer/order.html`` uses too.
+
+#. ``lfs/checkout/empty_page_checkout.html`` is no longer used; delete your copy.
+
+#. The carousel uses swiper 12, whose arrows are SVG icons; a theme with its own carousel styles checks them
+   (the default theme sets ``--swiper-navigation-size`` and the offsets in ``_swiper.scss``).
+
+.. TODO vouchers/reviewable
 
 Upgrading from 1.5 to 1.6
 =========================
@@ -26,13 +140,6 @@ Upgrading from 1.5 to 1.6
    ``lfs_theme_tags`` and the URL name ``lfs_theme_mobile_menu``; your own theme's templates keep overriding them.
    A project that lists its apps itself instead of using ``*LFS_APPS`` adds ``"lfs.theme"`` if it wants the
    default theme.
-
-#. Remove ``SESSION_SERIALIZER = "lfs.core.pickle_serializer.PickleSerializer"`` from your settings; LFS stores
-   its sessions with Django's default JSON serializer now, and ``lfs.core.pickle_serializer`` is gone. A pickled
-   session could run code on the server if the ``SECRET_KEY`` became known.
-
-   Sessions stored before the upgrade can no longer be read: logged-in customers have to log in again, and the
-   filters and sorting they chose are reset. Carts stay, as they belong to the session key.
 
 Upgrading from 1.1 to 1.2
 =========================
