@@ -5,7 +5,7 @@
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
         <h1 class="h2 mb-0">{% trans 'Dashboard' %}</h1>
         {% if editing %}
-        <a class="btn btn-primary btn-sm" href="{% url 'lfs_manage_dashboard' %}"><i class="bi bi-check-lg me-1"></i>{% trans 'Done' %}</a>
+        <a class="btn btn-primary btn-sm" href="{% url 'lfs_manage_dashboard' %}" data-dashboard-done><i class="bi bi-check-lg me-1"></i>{% trans 'Done' %}</a>
         {% else %}
         <button type="button" class="btn btn-outline-secondary btn-sm"
                 hx-get="{% url 'lfs_manage_dashboard_customize' %}" hx-target="#dashboard" hx-swap="outerHTML">
@@ -16,13 +16,18 @@
 
     {% if editing %}
     <style>
-        /* The sidebar slides in from the right when the customize mode opens. */
+        /* The sidebar slides in from the right when the customize mode opens and out again on Done. */
         @keyframes dashboard-sidebar-in {
             from { transform: translateX(100%); opacity: 0; }
             to { transform: none; opacity: 1; }
         }
+        @keyframes dashboard-sidebar-out {
+            from { transform: none; opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
         @media (prefers-reduced-motion: no-preference) {
             .dashboard-sidebar-opening { animation: dashboard-sidebar-in 0.3s ease-out; }
+            .dashboard-sidebar-closing { animation: dashboard-sidebar-out 0.3s ease-in forwards; }
         }
     </style>
     <div class="d-flex gap-4" style="overflow-x: clip;">

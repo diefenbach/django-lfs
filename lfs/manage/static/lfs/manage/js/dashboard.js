@@ -24,3 +24,24 @@ htmx.onLoad(function (content) {
         });
     });
 });
+
+// Done: the sidebar slides out, then the dashboard without the customize mode replaces it. Without animation (the
+// viewer asked for reduced motion) it is replaced at once.
+document.addEventListener("click", function (event) {
+    const done = event.target.closest("[data-dashboard-done]");
+    if (!done) {
+        return;
+    }
+    event.preventDefault();
+    const leave = function () {
+        htmx.ajax("GET", done.href, { target: "#dashboard", select: "#dashboard", swap: "outerHTML" });
+    };
+    const sidebar = document.getElementById("dashboard-sidebar");
+    if (!sidebar || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        leave();
+        return;
+    }
+    sidebar.classList.remove("dashboard-sidebar-opening");
+    sidebar.addEventListener("animationend", leave, { once: true });
+    sidebar.classList.add("dashboard-sidebar-closing");
+});
