@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 16:45+0100\n"
+"POT-Creation-Date: 2026-12-06 17:13+0100\n"
 "PO-Revision-Date: 2009-02-22 07:20+0100\n"
 "Last-Translator: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -51,7 +51,7 @@ msgstr "Zeile 2"
 msgid "Zip code"
 msgstr "PLZ"
 
-#: addresses/models.py:51
+#: addresses/models.py:51 core/models.py:185
 msgid "City"
 msgstr "Stadt"
 
@@ -237,7 +237,7 @@ msgstr "Bitte wählen Sie für %(name)s eine gültige Option."
 #: manage/templates/manage/topsellers/_topseller_list.html:29
 #: manage/templates/manage/voucher/delete_voucher_group.html:19
 #: manufacturer/models.py:14 payment/models.py:71 shipping/models.py:74
-#: core/models.py:32 core/models.py:53 core/models.py:179
+#: core/models.py:32 core/models.py:53 core/models.py:182
 msgid "Name"
 msgstr "Name"
 
@@ -287,7 +287,7 @@ msgstr "Kurzbeschreibung"
 #: manage/templates/manage/product_taxes/delete_tax.html:22
 #: manage/templates/manage/products/tabs/_attachments.html:22
 #: manufacturer/models.py:18 payment/models.py:72 shipping/models.py:75
-#: tax/models.py:19 core/models.py:184
+#: tax/models.py:19 core/models.py:193
 msgid "Description"
 msgstr "Beschreibung"
 
@@ -296,7 +296,7 @@ msgstr "Beschreibung"
 #: manage/templates/manage/products/product_list.html:94
 #: manage/templates/manage/products/tabs/_images.html:35
 #: manufacturer/models.py:20 payment/models.py:74 shipping/models.py:77
-#: core/models.py:186
+#: core/models.py:195
 msgid "Image"
 msgstr "Bild"
 
@@ -339,30 +339,30 @@ msgstr "Kategorie-Schablone"
 msgid "Active formats"
 msgstr "Formate aktivieren"
 
-#: catalog/models.py:210 manufacturer/models.py:26 core/models.py:193
+#: catalog/models.py:210 manufacturer/models.py:26 core/models.py:202
 msgid "Product rows"
 msgstr "Produktzeilen"
 
-#: catalog/models.py:211 manufacturer/models.py:27 core/models.py:192
+#: catalog/models.py:211 manufacturer/models.py:27 core/models.py:201
 msgid "Product cols"
 msgstr "Produktspalten"
 
-#: catalog/models.py:212 core/models.py:194
+#: catalog/models.py:212 core/models.py:203
 msgid "Category cols"
 msgstr "Kategoriespalten"
 
 #: catalog/models.py:214 catalog/models.py:641 manufacturer/models.py:29
-#: page/models.py:25 core/models.py:222
+#: page/models.py:25 core/models.py:231
 msgid "Meta title"
 msgstr "Meta Title"
 
 #: catalog/models.py:215 catalog/models.py:642 manufacturer/models.py:30
-#: page/models.py:26 core/models.py:223
+#: page/models.py:26 core/models.py:232
 msgid "Meta keywords"
 msgstr "Meta Keywords"
 
 #: catalog/models.py:216 catalog/models.py:643 manufacturer/models.py:31
-#: page/models.py:27 core/models.py:224
+#: page/models.py:27 core/models.py:233
 msgid "Meta description"
 msgstr "Meta Description"
 
@@ -435,7 +435,7 @@ msgstr "Ihre eindeutige Artikelnummer des Produkts."
 msgid "Price"
 msgstr "Preis"
 
-#: catalog/models.py:630 core/models.py:214
+#: catalog/models.py:630 core/models.py:223
 msgid "Price calculator"
 msgstr "Preiskalkulator"
 
@@ -513,7 +513,7 @@ msgid "Manual delivery time"
 msgstr "Manuelle Lieferzeit"
 
 #: catalog/models.py:675 manage/templates/manage/orders/order.html:222
-#: shipping/models.py:81 core/models.py:196
+#: shipping/models.py:81 core/models.py:205
 msgid "Delivery time"
 msgstr "Lieferzeit"
 
@@ -545,7 +545,7 @@ msgstr "Anzahl pro Verpackungseinheit"
 msgid "Packing unit"
 msgstr "Einheit der Verpackungseinheit"
 
-#: catalog/models.py:699 core/models.py:189
+#: catalog/models.py:699 core/models.py:198
 msgid "Static block"
 msgstr "Statischer Block"
 
@@ -1136,7 +1136,7 @@ msgstr "%(name)s: %(operator)s %(value)s"
 msgid "CLAG"
 msgstr "Gurtmaß"
 
-#: criteria/models.py:536 manage/shop/forms.py:88
+#: criteria/models.py:536 manage/shop/forms.py:90
 msgid "Countries"
 msgstr "Länder"
 
@@ -1372,6 +1372,7 @@ msgstr "Warenkorbfilter wurden zurückgesetzt."
 #: manage/templates/manage/carts/cart_list.html:22
 #: manage/templates/manage/customers/customer.html:24
 #: manage/templates/manage/customers/customer_list.html:22
+#: manage/templates/manage/dashboard/tiles/greeting.html:15
 #: manage/templates/manage/orders/order.html:25
 #: manage/templates/manage/orders/order_list.html:24
 msgid "Today"
@@ -1468,57 +1469,141 @@ msgstr "Ungültige Filterdaten. Bitte prüfen Sie Ihre Eingabe."
 msgid "Customer filters have been reset."
 msgstr "Kundenfilter wurden zurückgesetzt."
 
-#: manage/dashboard/tiles.py:99
+#: manage/dashboard/services.py:360
+msgid "Good morning"
+msgstr "Guten Morgen"
+
+#: manage/dashboard/services.py:362
+msgid "Good afternoon"
+msgstr "Guten Tag"
+
+#: manage/dashboard/services.py:363
+msgid "Good evening"
+msgstr "Guten Abend"
+
+#: manage/dashboard/services.py:374
+#, python-format
+msgid "%(count)s order to process"
+msgid_plural "%(count)s orders to process"
+msgstr[0] "%(count)s Bestellung zu bearbeiten"
+msgstr[1] "%(count)s Bestellungen zu bearbeiten"
+
+#: manage/dashboard/services.py:375
+#, python-format
+msgid "%(count)s review to moderate"
+msgid_plural "%(count)s reviews to moderate"
+msgstr[0] "%(count)s Bewertung zu prüfen"
+msgstr[1] "%(count)s Bewertungen zu prüfen"
+
+#: manage/dashboard/services.py:376
+#, python-format
+msgid "%(count)s rating mail is due"
+msgid_plural "%(count)s rating mails are due"
+msgstr[0] "%(count)s Bewertungsmail ist fällig"
+msgstr[1] "%(count)s Bewertungsmails sind fällig"
+
+#: manage/dashboard/services.py:379
+#, python-format
+msgid "%(count)s product is out of stock"
+msgid_plural "%(count)s products are out of stock"
+msgstr[0] "%(count)s Produkt ist ausverkauft"
+msgstr[1] "%(count)s Produkte sind ausverkauft"
+
+#: manage/dashboard/tiles.py:113
+msgid "Greeting"
+msgstr "Begrüßung"
+
+#: manage/dashboard/tiles.py:114
 msgid "Open orders"
 msgstr "Offene Bestellungen"
 
-#: manage/dashboard/tiles.py:102
+#: manage/dashboard/tiles.py:117
 msgid "Reviews to moderate"
 msgstr "Zu prüfende Bewertungen"
 
-#: manage/dashboard/tiles.py:107
+#: manage/dashboard/tiles.py:122
 msgid "Out of stock"
 msgstr "Nicht vorrätig"
 
-#: manage/dashboard/tiles.py:110
+#: manage/dashboard/tiles.py:125
 msgid "Due rating mails"
 msgstr "Fällige Bewertungsmails"
 
-#: manage/dashboard/tiles.py:115
+#: manage/dashboard/tiles.py:130
 msgid "Revenue today"
 msgstr "Umsatz heute"
 
-#: manage/dashboard/tiles.py:116
+#: manage/dashboard/tiles.py:131
 msgid "Revenue this month"
 msgstr "Umsatz diesen Monat"
 
-#: manage/dashboard/tiles.py:117
+#: manage/dashboard/tiles.py:132
 msgid "Revenue this year"
 msgstr "Umsatz dieses Jahr"
 
-#: manage/dashboard/tiles.py:120
+#: manage/dashboard/tiles.py:135
 msgid "Average order value this year"
 msgstr "Durchschnittlicher Bestellwert dieses Jahr"
 
-#: manage/dashboard/tiles.py:127
+#: manage/dashboard/tiles.py:142
 msgid "Revenue per day of the last 30 days"
 msgstr "Umsatz pro Tag der letzten 30 Tage"
 
-#: manage/dashboard/tiles.py:135
+#: manage/dashboard/tiles.py:150
 msgid "Revenue per month against the previous year"
 msgstr "Umsatz pro Monat im Vergleich zum Vorjahr"
 
-#: manage/dashboard/tiles.py:141
+#: manage/dashboard/tiles.py:156
 msgid "Latest orders"
 msgstr "Neueste Bestellungen"
 
-#: manage/dashboard/tiles.py:144
+#: manage/dashboard/tiles.py:159
 msgid "Top products of the last 30 days"
 msgstr "Top-Produkte der letzten 30 Tage"
 
-#: manage/dashboard/tiles.py:152
+#: manage/dashboard/tiles.py:167
 msgid "New customers of the last 30 days"
 msgstr "Neue Kunden der letzten 30 Tage"
+
+#: manage/dashboard/weather.py:40
+msgid "Clear sky"
+msgstr "Klarer Himmel"
+
+#: manage/dashboard/weather.py:41
+msgid "Partly cloudy"
+msgstr "Teilweise bewölkt"
+
+#: manage/dashboard/weather.py:42
+msgid "Overcast"
+msgstr "Bedeckt"
+
+#: manage/dashboard/weather.py:43
+msgid "Fog"
+msgstr "Nebel"
+
+#: manage/dashboard/weather.py:44
+msgid "Drizzle"
+msgstr "Nieselregen"
+
+#: manage/dashboard/weather.py:45
+msgid "Rain"
+msgstr "Regen"
+
+#: manage/dashboard/weather.py:46
+msgid "Snow"
+msgstr "Schnee"
+
+#: manage/dashboard/weather.py:47
+msgid "Rain showers"
+msgstr "Regenschauer"
+
+#: manage/dashboard/weather.py:48
+msgid "Snow showers"
+msgstr "Schneeschauer"
+
+#: manage/dashboard/weather.py:49
+msgid "Thunderstorm"
+msgstr "Gewitter"
 
 #: manage/delivery_times/views.py:106
 msgid "Delivery time has been saved."
@@ -1743,7 +1828,7 @@ msgstr "Alle Produkttypen"
 msgid "Product Type"
 msgstr "Produkttyp"
 
-#: manage/products/forms.py:49 manage/shop/forms.py:80 shipping/models.py:84
+#: manage/products/forms.py:49 manage/shop/forms.py:82 shipping/models.py:84
 msgid "Price Calculator"
 msgstr "Preiskalkulator"
 
@@ -2076,28 +2161,28 @@ msgstr "Lieferart wurde gelöscht."
 msgid "General"
 msgstr "Allgemein"
 
-#: manage/shop/forms.py:29
+#: manage/shop/forms.py:30
 msgid "E-Mails"
 msgstr "E-Mails"
 
-#: manage/shop/forms.py:34
+#: manage/shop/forms.py:35
 msgid "Checkout"
 msgstr "Zur Kasse"
 
-#: manage/shop/forms.py:39
+#: manage/shop/forms.py:40
 msgid "Google"
 msgstr "Google"
 
-#: manage/shop/forms.py:45 manage/templates/manage/products/tabs/_data.html:393
+#: manage/shop/forms.py:46 manage/templates/manage/products/tabs/_data.html:393
 #: page/admin.py:18
 msgid "Content"
 msgstr "Inhalt"
 
-#: manage/shop/forms.py:84
+#: manage/shop/forms.py:86
 msgid "Delivery Time"
 msgstr "Lieferzeit"
 
-#: manage/shop/forms.py:94
+#: manage/shop/forms.py:96
 msgid "Returns"
 msgstr "Rückgabe"
 
@@ -3007,10 +3092,11 @@ msgid "Date"
 msgstr "Datum"
 
 #: manage/templates/manage/dashboard/grid.html:10
+#: manage/templates/manage/dashboard/grid.html:11
 msgid "Drag to resize"
 msgstr "Zum Ändern der Breite ziehen"
 
-#: manage/templates/manage/dashboard/grid.html:13
+#: manage/templates/manage/dashboard/grid.html:14
 msgid "No tiles are shown. Switch them on under Customize."
 msgstr ""
 "Es werden keine Kacheln angezeigt. Schalten Sie sie unter Anpassen ein."
@@ -3047,6 +3133,15 @@ msgstr "Vorjahr"
 #: manage/templates/manage/dashboard/tiles/due_rating_mails.html:10
 msgid "Show rating mails"
 msgstr "Bewertungsmails anzeigen"
+
+#: manage/templates/manage/dashboard/tiles/greeting.html:12
+#, python-format
+msgid "The weather in %(city)s: %(temperature)s °C"
+msgstr "Das Wetter in %(city)s: %(temperature)s °C"
+
+#: manage/templates/manage/dashboard/tiles/greeting.html:21
+msgid "Nothing to do today."
+msgstr "Heute gibt es nichts zu tun."
 
 #: manage/templates/manage/dashboard/tiles/latest_orders.html:31
 msgid "No orders yet."
@@ -3456,7 +3551,7 @@ msgstr "Installierte Pakete"
 msgid "Package"
 msgstr "Paket"
 
-#: manage/templates/manage/information/environment.html:56 core/models.py:294
+#: manage/templates/manage/information/environment.html:56 core/models.py:303
 msgid "Version"
 msgstr "Version"
 
@@ -5580,76 +5675,80 @@ msgstr "Ländercode"
 msgid "Link"
 msgstr "Link"
 
-#: core/models.py:180
+#: core/models.py:183
 msgid "Shop owner"
 msgstr "Shopbetreiber"
 
-#: core/models.py:181
+#: core/models.py:188
+msgid "Where the shop is. The dashboard shows the weather there."
+msgstr "Wo der Shop ist. Das Dashboard zeigt das Wetter dort."
+
+#: core/models.py:190
 msgid "From e-mail address"
 msgstr "E-Mail-Adresse Absender"
 
-#: core/models.py:182
+#: core/models.py:191
 msgid "Notification email addresses"
 msgstr "E-Mail-Adressen Benachrichtigungen"
 
-#: core/models.py:199
+#: core/models.py:208
 msgid "Google Analytics ID"
 msgstr "Google Analytics ID"
 
-#: core/models.py:200
+#: core/models.py:209
 msgid "Google Analytics Site Tracking"
 msgstr "Google Analytics Site Tracking"
 
-#: core/models.py:201
+#: core/models.py:210
 msgid "Google Analytics E-Commerce Tracking"
 msgstr "Google Analytics E-Commerce Tracking"
 
-#: core/models.py:203
+#: core/models.py:212
 msgid "Invoice countries"
 msgstr "Länder Rechnungsadresse"
 
-#: core/models.py:204
+#: core/models.py:213
 msgid "Shipping countries"
 msgstr "Länder Lieferadresse"
 
-#: core/models.py:206
+#: core/models.py:215
 msgid "Default shipping country"
 msgstr "Standard Lieferland"
 
-#: core/models.py:209
+#: core/models.py:218
 msgid "Use international currency codes"
 msgstr "Internationale Währungscodes benutzen"
 
-#: core/models.py:218
+#: core/models.py:227
 msgid "Checkout type"
 msgstr "Checkouttyp"
 
-#: core/models.py:220
+#: core/models.py:229
 msgid "Confirm TOC"
 msgstr "AGB Bestätigung"
 
-#: core/models.py:228
+#: core/models.py:237
 msgid "Return days"
 msgstr "Rückgabefrist in Tagen"
 
-#: core/models.py:228
+#: core/models.py:237
 msgid "Days to return a product; 0 means no returns."
 msgstr ""
 "Tage, in denen ein Produkt zurückgegeben werden kann; 0 heißt keine Rückgabe."
 
-#: core/models.py:230
+#: core/models.py:239
 msgid "Return fees"
 msgstr "Rücksendekosten"
 
-#: core/models.py:232
+#: core/models.py:241
 msgid "Return method"
 msgstr "Rückgabeweg"
 
-#: core/models.py:235
+#: core/models.py:244
 msgid "Return policy page"
 msgstr "Seite mit der Widerrufsbelehrung"
 
-#: core/models.py:238
+#: core/models.py:247
 msgid ""
 "Path or URL of the page with the return policy, e.g. /page/"
 "widerrufsbelehrung/."
