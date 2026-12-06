@@ -57,15 +57,12 @@ data of the snippet::
 
     TILES: list[Tile] = [
         ...
-        Tile("new-customers", _("New customers"), "status", _SNIPPETS + "new_customers.html", _new_customers),
+        Tile("new-customers", _("New customers"), _SNIPPETS + "new_customers.html", _new_customers),
     ]
 
 ``key``
     Stored in the settings of every user who customizes the dashboard, so it must never change. Keys of tiles that
     no longer exist are ignored.
-
-``section``
-    ``"todo"`` (``To do``) or ``"status"`` (``How it is going``). Users sort tiles only within their section.
 
 ``default``
     ``True`` shows the tile to users who never customized their dashboard. Leave it ``False`` for a new tile, so

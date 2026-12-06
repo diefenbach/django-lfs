@@ -39,16 +39,15 @@ customizes it, the dashboard shows the tiles described below in this order, exce
 days``, which is off until you switch it on.
 
 ``Customize``
-    At the top right of the dashboard: switches into the customize mode. A sidebar on the right lists every tile by
-    section with a switch, and each tile on the dashboard gets a handle at the right of its header.
+    At the top right of the dashboard: switches into the customize mode. A sidebar on the right lists every tile
+    with a switch, and each tile on the dashboard gets a handle at the right of its header.
 
 Switching tiles on and off
-    In the sidebar. The dashboard changes at once; a tile you switch on is added at the top of its section, the
-    others keep their place.
+    In the sidebar. The dashboard changes at once; a tile you switch on is added at the top, the others keep their
+    place.
 
 Sorting
-    Drag a tile by its handle to another place within its section (``To do`` or ``How it is going``). The new order
-    is saved at once.
+    Drag a tile by its handle to any other place on the dashboard. The new order is saved at once.
 
 ``Reset``
     At the bottom of the sidebar: restores the default tiles in their default order.
@@ -59,8 +58,8 @@ Sorting
 A tile with a condition, such as ``Out of stock``, stays hidden while its condition is not met, even when it is
 switched on.
 
-To do
-=====
+The tiles
+=========
 
 Open orders
     The number of orders in each state that still needs you: ``Submitted``, ``Paid``, ``Prepared``,
@@ -80,9 +79,6 @@ Out of stock
 Due rating mails
     The number of orders that would get a rating mail now: closed for at least 14 days and without a rating mail.
     ``Show rating mails`` leads to :ref:`Rating Mails <rating_mails_management>`.
-
-How it is going
-===============
 
 Which orders count as revenue
     All orders except canceled ones and those whose payment failed or was flagged. Submitted orders count, as orders
