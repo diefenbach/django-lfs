@@ -10,15 +10,24 @@ want to show prominently, e.g. in the featured products portlet.
 .. image:: /images/manage_featured.png
    :alt: Featured products: all products on the left, the featured products on the right
 
+Select products
+    Click a row to select it. Ctrl+click (Cmd+click on a Mac) adds a row to the selection or removes it from it;
+    Shift+click selects all rows from the row clicked last to this one. Selected rows are highlighted. A plain click
+    on a product's name opens the product.
+
 Add featured products
-    In the section on the left (searchable by name, filtered by category) select the products and click ``Add to
-    Featured Products``.
+    In the section on the left (searchable by name, filtered by category) select the products and drag them into the
+    featured products on the right, to the position where they belong. Or check their boxes and click ``Add to
+    Featured Products``; then they are added at the end.
 
 Sort featured products
-    Drag a product in the section of the featured products by its handle in the ``Sort`` column.
+    Select one or more featured products and drag them to their new position.
 
 Remove featured products
-    Select the featured products and click ``Remove from Featured``.
+    Select the featured products and drag them to the products on the left. Or check their boxes and click
+    ``Remove from Featured``.
+
+Each change by drag and drop is saved at once.
 
 See also
 ========

@@ -8,15 +8,24 @@ This section describes the management interface for topsellers (``Marketing / To
 topsellers from the orders; here you can add products of your own choice to them, e.g. for a new shop without
 orders yet.
 
+Select products
+    Click a row to select it. Ctrl+click (Cmd+click on a Mac) adds a row to the selection or removes it from it;
+    Shift+click selects all rows from the row clicked last to this one. Selected rows are highlighted. A plain click
+    on a product's name opens the product.
+
 Add topsellers
-    In the section on the left (searchable by name, filtered by category) select the products and click ``Add to
-    Topseller``.
+    In the section on the left (searchable by name, filtered by category) select the products and drag them into the
+    topsellers on the right, to the position where they belong. Or check their boxes and click ``Add to Topseller``; then they
+    are added at the end.
 
 Sort topsellers
-    Drag a product in the section of the topsellers by its handle in the ``Sort`` column.
+    Select one or more topsellers and drag them to their new position.
 
 Remove topsellers
-    Select the topsellers and click ``Remove from Topseller``.
+    Select the topsellers and drag them to the products on the left. Or check their boxes and click
+    ``Remove from Topseller``.
+
+Each change by drag and drop is saved at once.
 
 See also
 ========
