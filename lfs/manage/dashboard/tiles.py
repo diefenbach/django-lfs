@@ -138,6 +138,14 @@ TILES: list[Tile] = [
         default=True,
     ),
     Tile(
+        "new-customers",
+        _("New customers of the last 30 days"),
+        _SNIPPETS + "new_customers.html",
+        _new_customers,
+        default=True,
+    ),
+    Tile("latest-orders", _("Latest orders"), _SNIPPETS + "latest_orders.html", _latest_orders, default=True, width=2),
+    Tile(
         "revenue-per-day",
         _("Revenue per day of the last 30 days"),
         _SNIPPETS + "revenue_per_day.html",
@@ -153,7 +161,6 @@ TILES: list[Tile] = [
         default=True,
         width=2,
     ),
-    Tile("latest-orders", _("Latest orders"), _SNIPPETS + "latest_orders.html", _latest_orders, default=True, width=2),
     Tile(
         "top-products",
         _("Top products of the last 30 days"),
@@ -161,12 +168,6 @@ TILES: list[Tile] = [
         _top_products,
         default=True,
         width=2,
-    ),
-    Tile(
-        "new-customers",
-        _("New customers of the last 30 days"),
-        _SNIPPETS + "new_customers.html",
-        _new_customers,
     ),
 ]
 

@@ -75,8 +75,7 @@ data of the snippet::
 
 The position in ``TILES`` is the tile's place in the default layout (each default tile goes into the first free
 cells it fits into) and in the sidebar of ``Customize``. A tile a user switches on goes into the first free cells of
-their grid. The tile
-``new-customers`` is an example of a tile that is off by default.
+their grid.
 
 4. Tests and documentation
 ==========================

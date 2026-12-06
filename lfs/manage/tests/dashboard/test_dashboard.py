@@ -16,7 +16,6 @@ from lfs.addresses.models import Address
 from lfs.catalog.models import Product
 from lfs.catalog.settings import PRODUCT_WITH_VARIANTS, VARIANT
 from lfs.customer.models import Customer
-from lfs.manage.models import DashboardSettings
 from lfs.marketing.models import OrderRatingMail
 from lfs.order.models import Order, OrderItem
 from lfs.order.settings import (
@@ -179,12 +178,7 @@ def customer(username: str | None, joined: datetime.datetime | None = None) -> C
     return Customer.objects.create(user=user)
 
 
-def test_new_customers_is_not_shown_until_the_manager_switches_it_on(manager):
-    assert "new-customers" not in [item["tile"].key for item in get(manager).context["tiles"]]
-
-
-def test_counts_the_customers_registered_in_the_last_30_days(manager, admin_user):
-    DashboardSettings.objects.create(user=admin_user, tiles=[{"key": "new-customers", "row": 0, "col": 0}])
+def test_counts_the_customers_registered_in_the_last_30_days(manager):
     customer("today", local(2026, 12, 6, 9, 0))
     customer("first-day", local(2026, 11, 7, 0, 10))  # the first of the 30 days, just after midnight
     customer("too-old", local(2026, 11, 6, 23, 50))
@@ -407,7 +401,7 @@ def test_needs_few_queries_however_many_orders_there_are(manager, django_assert_
         order(PAID, 10, local(2026, 12, 1, 9, i), items=[(lamp, 1)])
 
     # One query per figure tile (computed only when shown), plus the user's dashboard settings, session and shop.
-    with django_assert_max_num_queries(22):  # the greeting counts the tasks again and reads the shop and its country
+    with django_assert_max_num_queries(23):  # the greeting counts the tasks again and reads the shop and its country
         get(manager)
 
 

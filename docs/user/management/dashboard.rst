@@ -40,13 +40,13 @@ one to four columns. Cells may stay free, and the tiles do not move up into them
 follow each other in the order of the grid, row by row: on a medium screen a tile of one column takes half the
 width and a wider one the whole width; on a small screen every tile takes the whole width.
 
-Until a user customizes it, the dashboard shows the tiles described below in this order, the charts and lists two
-columns wide, except ``New customers of the last 30 days``, which is off until you switch it on.
+Until a user customizes it, the dashboard shows all the tiles described below: the greeting at the top left, the
+charts and lists two columns wide, and the two charts side by side in one row.
 
 ``Customize``
     At the top right of the dashboard: switches into the customize mode. A sidebar on the right lists every tile
-    with a switch. On a wide screen the free cells of the grid are shown as dashed boxes, and the edges of the
-    tiles can be dragged.
+    with a switch. On a wide screen the free cells of the grid are shown as tinted, dashed boxes, and the edges of
+    the tiles can be dragged.
 
 Switching tiles on and off
     In the sidebar. The dashboard changes at once: a tile you switch on goes into the first free cells it fits
@@ -148,5 +148,4 @@ Top products of the last 30 days
 
 New customers of the last 30 days
     The number of customers who registered in the shop in the last 30 days including today. Customers who order
-    without an account are not counted. ``Show customers`` leads to :doc:`Customers <customer/customers>`. Off
-    by default.
+    without an account are not counted. ``Show customers`` leads to :doc:`Customers <customer/customers>`.
