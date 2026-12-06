@@ -21,8 +21,8 @@ Delete Tax
 View Shop
     Opens the shop.
 
-Data
-====
+Data tab
+========
 
 Rate
     The tax rate in percent, e.g. ``19``.
@@ -30,7 +30,8 @@ Rate
 Description
     A short description for internal use only.
 
-Click ``Save`` to save the changes.
+As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
+changes, ``Cancel`` discards them.
 
 See also
 ========

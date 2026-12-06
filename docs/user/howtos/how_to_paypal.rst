@@ -44,7 +44,8 @@ Otherwise:
 
 #. Go to ``Shop / Payment Methods`` and click ``Add Payment Method``; name it ``PayPal``.
 
-#. On the ``Data`` tab check ``Active``, select the ``Module`` ``PayPal``, and click ``Save payment method``.
+#. On the ``Data`` tab check ``Active``, select the ``Module`` ``PayPal``, and click ``Save`` at the bottom of the
+   screen.
 
 Test and go live
 ================

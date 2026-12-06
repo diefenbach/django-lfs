@@ -8,7 +8,7 @@ Properties
 
 This section describes the management interface for properties (``Properties / Properties``).
 
-On the left are all properties (searchable by name), on the right the selected property.
+On the left are all properties (searchable by name), on the right the selected property with its tabs.
 
 .. image:: /images/manage_property_data.png
    :alt: The Data tab of a property
@@ -26,8 +26,21 @@ Delete Property
 
         All values assigned to products for this property get lost.
 
-Data
+.. _properties_management_tabs:
+
+Tabs
 ====
+
+A property has these tabs, from left to right:
+
+* :ref:`Data <properties_management_data>`, with the :ref:`field type <properties_management_field_type>`
+* :ref:`Property Groups <properties_management_property_groups>`
+* :ref:`Products <properties_management_products>`
+
+.. _properties_management_data:
+
+Data tab
+--------
 
 Name
     The unique name of the property, used in the management interface to select it.
@@ -54,10 +67,15 @@ Required
 Display on product
     If checked, the property is displayed on the product page.
 
-Click ``Save property`` to save the changes.
+As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
+changes, ``Cancel`` discards them.
+
+.. _properties_management_field_type:
 
 Field Type
-==========
+^^^^^^^^^^
+
+The section ``Field Type`` of the ``Data`` tab:
 
 Type
     ``Text field``, ``Float field`` (a number) or ``Select field``. See :ref:`Properties in general
@@ -79,18 +97,23 @@ Float field
         The number of decimal places and the range and step of the values customers can enter.
 
     Step type
-        Only for a filterable property. How the filter of the shop divides the values into ranges: ``Automatic``, ``Fixed step`` (ranges of the size
-        ``Step``), or ``Manual steps`` (ranges you add one by one).
+        Only for a filterable property. How the filter of the shop divides the values into ranges: ``Automatic``,
+        ``Fixed step`` (ranges of the size ``Step``), or ``Manual steps`` (ranges stored as filter steps, which
+        the management interface cannot edit).
 
 The settings of the type chosen in ``Type`` are shown right away; they are stored when you save the property.
 
-Property Groups
-===============
+.. _properties_management_property_groups:
+
+Property Groups tab
+-------------------
 
 The property groups the property belongs to. Click a group to manage it.
 
-Products
-========
+.. _properties_management_products:
+
+Products tab
+------------
 
 The products that have the property through their property groups, each with these groups. Click a product to manage
 it.

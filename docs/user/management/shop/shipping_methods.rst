@@ -20,11 +20,21 @@ Add Shipping Method
 Delete Shipping Method
     Deletes the selected shipping method, after a confirmation.
 
+.. _shipping_methods_management_tabs:
+
 Tabs
 ====
 
-Data
-----
+A shipping method has these tabs, from left to right:
+
+* :ref:`Data <shipping_methods_management_data>`
+* :ref:`Criteria <shipping_methods_management_criteria>`
+* :ref:`Prices <shipping_methods_management_prices>`
+
+.. _shipping_methods_management_data:
+
+Data tab
+--------
 
 Active
     Only active shipping methods are offered to customers.
@@ -51,19 +61,24 @@ Delivery time
 Price Calculator
     Whether the price includes the tax (``Price includes tax``) or excludes it (``Price excludes tax``).
 
-Click ``Save shipping method`` to save the changes.
+As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
+changes, ``Cancel`` discards them.
 
-Criteria
---------
+.. _shipping_methods_management_criteria:
+
+Criteria tab
+------------
 
 The shipping method is offered to customers only if all its criteria are met, e.g. a country, a cart price, or a
-weight. Click ``Add criterion``, select the type, operator and value of each criterion, and click ``Save
-criteria``.
+weight. Click ``Add criterion``, select the type, operator and value of each criterion, and click ``Save`` at the
+bottom of the screen. The plus button of a row adds another criterion below it, the trash can removes the row.
 
 Please see :ref:`How to manage shipping methods <how_to_shipping_method_criteria>` for examples.
 
-Prices
-------
+.. _shipping_methods_management_prices:
+
+Prices tab
+----------
 
 Prices that replace the default price when their criteria are met. The first price (lowest ``Priority``) whose
 criteria are all met applies; if none applies, the default price of the ``Data`` tab is taken.
@@ -71,7 +86,7 @@ criteria are all met applies; if none applies, the default price of the ``Data``
 * ``Add Price`` adds a price.
 * Change ``Priority`` and ``Price`` in the list and click ``Update Prices``; select prices and click ``Delete
   Selected`` to delete them.
-* ``Edit Criteria`` opens the criteria of a price.
+* ``Edit Criteria`` opens the criteria of a price in a dialog; save them with ``Save Criteria``.
 
 Please see :ref:`How to manage shipping methods <how_to_shipping_method_prices>` for examples.
 

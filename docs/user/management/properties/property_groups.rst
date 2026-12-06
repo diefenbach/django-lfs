@@ -22,19 +22,32 @@ Delete Property Group
 
         All values assigned to products for the properties of this group get lost.
 
+.. _property_groups_management_tabs:
+
 Tabs
 ====
 
-Data
-----
+A property group has these tabs, from left to right:
+
+* :ref:`Data <property_groups_management_data>`
+* :ref:`Products <property_groups_management_products>`
+* :ref:`Properties <property_groups_management_properties>`
+
+.. _property_groups_management_data:
+
+Data tab
+--------
 
 Name
     The unique name of the property group, used to assign it to products.
 
-Click ``Save property group`` to save the changes.
+As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
+changes, ``Cancel`` discards them.
 
-Products
---------
+.. _property_groups_management_products:
+
+Products tab
+------------
 
 The products of the group get all its properties.
 
@@ -49,8 +62,10 @@ Remove products
 
         The values of the group's properties on these products get lost.
 
-Properties
-----------
+.. _property_groups_management_properties:
+
+Properties tab
+--------------
 
 Add properties
     In the section ``Available Properties`` (searchable by name, filtered by type) select the properties and click

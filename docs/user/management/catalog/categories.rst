@@ -41,11 +41,23 @@ Move categories
     Click the lock button beside the heading to switch on drag and drop, then drag a category by its handle to its
     new place, also into another category. Click the button again to lock the tree.
 
+.. _categories_management_tabs:
+
 Tabs
 ====
 
-Data
-----
+A category has these tabs, from left to right:
+
+* :ref:`Data <categories_management_data>`
+* :ref:`View <categories_management_view>`
+* :ref:`Products <categories_management_products>`
+* :ref:`SEO <categories_management_seo>`
+* :ref:`Portlets <categories_management_portlets>`
+
+.. _categories_management_data:
+
+Data tab
+--------
 
 Name
     The name of the category. It is displayed in several places, e.g. in category overviews and on top of the
@@ -64,16 +76,20 @@ Exclude from navigation
     If checked, the category is not displayed in the navigation of the shop.
 
 Image
-    The image of the category, displayed in category overviews and on the category page.
+    The image of the category, displayed in category overviews and on the category page. Check ``Delete image``
+    beside the ``Current Image`` to remove it.
 
 Static block Above / Static block Below
     An optional :ref:`static block <static_blocks_concepts>`, displayed above resp. below the products or sub
     categories on the category page.
 
-Click ``Save Category Data`` to save the changes.
+As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
+changes, ``Cancel`` discards them.
 
-View
-----
+.. _categories_management_view:
+
+View tab
+--------
 
 .. image:: /images/manage_category_view.png
    :alt: The View tab of a category
@@ -86,10 +102,13 @@ Show all products
     If checked, the category page displays also the products of all sub categories; otherwise only the products
     assigned directly to the category.
 
-Click ``Save View Settings`` to save the changes.
+As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
+changes, ``Cancel`` discards them.
 
-Products
---------
+.. _categories_management_products:
+
+Products tab
+------------
 
 This tab assigns products to the category and removes them.
 
@@ -105,8 +124,10 @@ Remove products
 Filter
     Above both sections you can search products by name or SKU and filter them by category and manufacturer.
 
-SEO
----
+.. _categories_management_seo:
+
+SEO tab
+-------
 
 This tab is used to optimize the category page for search engines.
 
@@ -129,12 +150,13 @@ Meta keywords
     <short-description>
         The short description of the category (only in meta keywords and meta description).
 
-Click ``Save SEO Settings`` to save the changes.
+As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
+changes, ``Cancel`` discards them.
 
 .. _categories_management_portlets:
 
-Portlets
---------
+Portlets tab
+------------
 
 This tab is used to assign :term:`portlets` to the category.
 

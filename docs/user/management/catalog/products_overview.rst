@@ -6,53 +6,38 @@
 Products Overview
 =================
 
-This section describes the products overview management interface.
+This section describes the products overview (``Catalog / Products Overview``): a table of all products, the newest
+first, with ``Image``, ``Name``, ``SKU``, ``Type``, ``Categories``, ``Price``, ``Stock`` and ``Status``. Variants are
+not listed; you find them on the :ref:`Variants tab <products_management_variants>` of their product.
 
-Overview
-========
+Filter
+======
 
-Here you can bulk edit products.
+The filter on the left shows only the products that match all its fields:
 
-Change Products
-===============
+Product name
+    Products whose name or short description contains the entered text.
 
-In order to delete products activate the check box on the left side of the
-products in question and click the ``Delete`` button. In order to modify
-products make the changes in the product fields and click the ``Save`` button.
+SKU
+    Products whose SKU contains the entered text.
 
-.. warning::
+Product type
+    ``Standard``, ``Product with variants`` or ``Configurable product``.
 
-    Deletions or modifications can't be made undone.
+Price calculator
+    Products with the selected price calculator; for the shop's default price calculator also the products that
+    select none.
 
-Filtering
-=========
+Status
+    ``Active`` or ``Inactive`` products.
 
-In order to display just a sub set of products you want to change you can use
-the filter section on top of the screen. A product must join all filters in
-order to be displayed,  in other words the filter fields are joined by a logical
-AND. To set the filters click on the ``Submit`` button. To reset the filters
-click on the red button on the most right site of the filter section.
+Click ``Search`` to filter and ``Reset`` to show all products again.
 
-Filter fields
--------------
+Actions
+=======
 
-Amount
-    The amount of products which are displayed on one page. If there are more
-    within the current filter settings you can skim through it with the help
-    of the page navigation on the left side of the filter area.
+Click a row or the pencil (``Edit Product``) to open the product in the :ref:`product management
+<products_management>`. The arrow (``View Product``) opens the product in the shop, the trash can (``Delete
+Product``) deletes it, after a confirmation.
 
-Name/SKU
-    Filters the products by given name or SKU.
-
-Category
-    Filters the products by given category.
-
-Active
-    Filters the products by given activity state.
-
-For Sale
-    Filters the products by the for sale state.
-
-Sub type
-    Filters the displayed products by the entered sub type.
-
+With more than 22 products the table is split into pages; the page navigation is above the table.

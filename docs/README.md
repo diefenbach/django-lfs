@@ -99,10 +99,11 @@ readers find the menu entries and buttons; they address the reader with "Sie".
 | Utils / Environment / Miscellaneous | Werkzeuge / Umgebung / Verschiedenes |
 | Checkout | Kasse (tab in the preferences: Zur Kasse) |
 | Overview / See also | Überblick / Siehe auch |
+| Save / Cancel (the save pill at the bottom of the screen) | Speichern / Abbrechen |
+| Data tab (heading of a tab's section) | Tab Daten |
 
 Button and field names in ``…`` are given as the German interface shows them. Names that have no German
-translation in the interface (such as ``Save Product Data``) and example data (``Linen napkin``, ``Colour``) stay
-English.
+translation in the interface and example data (``Linen napkin``, ``Colour``) stay English.
 
 ## Theme
 

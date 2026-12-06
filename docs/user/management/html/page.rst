@@ -28,7 +28,7 @@ View Page
 
 .. note::
 
-    The shop lists pages by their position. The position is not part of the management interface in 1.0; change
+    The shop lists pages by their position. The position is not part of the management interface; change
     it in Django's admin (``/admin/``, ``Page / Pages``).
 
 Root
@@ -37,11 +37,21 @@ Root
 The first entry of the list, ``Root``, is the root of all pages. It has only the ``Portlets`` tab: its portlets
 are inherited by all pages.
 
+.. _pages_management_tabs:
+
 Tabs
 ====
 
-Data
-----
+A page has these tabs, from left to right:
+
+* :ref:`Data <pages_management_data>` (not for ``Root``)
+* :ref:`SEO <pages_management_seo>` (not for ``Root``)
+* :ref:`Portlets <pages_management_portlets>`
+
+.. _pages_management_data:
+
+Data tab
+--------
 
 Active
     Only active pages are displayed in the shop.
@@ -66,12 +76,16 @@ Text
 File
     A file for download. If a file has been uploaded, the page shows a download link below the text.
 
-Click ``Save data`` to save the changes.
+As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
+changes, ``Cancel`` discards them.
 
-SEO
----
+.. _pages_management_seo:
 
-This tab is used to optimize the page for search engines. Click ``Save SEO`` to save the changes.
+SEO tab
+-------
+
+This tab is used to optimize the page for search engines. As soon as you change a field, ``Save`` and ``Cancel``
+appear at the bottom of the screen: ``Save`` saves the changes, ``Cancel`` discards them.
 
 Meta title
     Displayed in the title tag of the page. The default is ``<title>``, the title of the page.
@@ -92,8 +106,10 @@ Meta keywords
     <short-text>
         The short text of the page (only in meta keywords and meta description).
 
-Portlets
---------
+.. _pages_management_portlets:
+
+Portlets tab
+------------
 
 This tab is used to assign :term:`portlets` to the page.
 

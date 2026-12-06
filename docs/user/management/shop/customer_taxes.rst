@@ -19,11 +19,20 @@ Add Customer Tax
 Delete Customer Tax
     Deletes the selected customer tax, after a confirmation.
 
+.. _customer_taxes_management_tabs:
+
 Tabs
 ====
 
-Data
-----
+A customer tax has these tabs, from left to right:
+
+* :ref:`Data <customer_taxes_management_data>`
+* :ref:`Criteria <customer_taxes_management_criteria>`
+
+.. _customer_taxes_management_data:
+
+Data tab
+--------
 
 Rate
     The tax rate in percent.
@@ -31,13 +40,17 @@ Rate
 Description
     A short description for internal use only.
 
-Click ``Save Customer Tax`` to save the changes.
+As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
+changes, ``Cancel`` discards them.
 
-Criteria
---------
+.. _customer_taxes_management_criteria:
+
+Criteria tab
+------------
 
 The customer tax applies when all its criteria are met, e.g. a ``Country`` criterion for the countries it is valid
-for. Click ``Add criterion``, select the type, operator and value of each criterion, and click ``Save criteria``.
+for. Click ``Add criterion``, select the type, operator and value of each criterion, and click ``Save`` at the bottom
+of the screen. The plus button of a row adds another criterion below it, the trash can removes the row.
 
 See also
 ========

@@ -39,15 +39,34 @@ Delete Product
 View Product
     Opens the product in the shop.
 
+Base Product
+    Only on a variant: opens the product the variant belongs to.
+
 .. _products_management_tabs:
 
 Tabs
 ====
 
+A product has these tabs, from left to right:
+
+* :ref:`Data <products_management_data>`
+* :ref:`Categories <products_management_categories>` (not for variants)
+* :ref:`Images <products_management_images>`
+* :ref:`Attachments <products_management_attachments>`
+* :ref:`Variants <products_management_variants>` (only for products with variants)
+* :ref:`Properties <products_management_properties>`
+* :ref:`Accessories <products_management_accessories>`
+* :ref:`Related products <products_management_related_products>`
+* :ref:`Stock <products_management_stock>`
+* :ref:`SEO <products_management_seo>`
+* :ref:`Portlets <products_management_portlets>`
+
+Add-ons can add tabs of their own after these.
+
 .. _products_management_data:
 
-Data
-----
+Data tab
+--------
 
 Active
     Only active products are displayed to customers, can be found, and can be bought.
@@ -120,7 +139,8 @@ Static block
 Product template
     Decides how the content of the product page is structured.
 
-Click ``Save Product Data`` to save the changes.
+As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
+changes, ``Cancel`` discards them.
 
 Configurable products
     Have two more fields:
@@ -149,16 +169,21 @@ Configurable products
         product's price.
 
 Variants
-    Have no tax and no quantity fields; they take them from their product. ``Active for sale`` and ``Active base
-    price`` have three values: ``Standard`` takes the setting of the product, ``Yes`` and ``No`` set it for the
-    variant (then with the for sale price, base price unit and amount of the variant).
+    Have no tax and no quantity fields; they take them from their product. A variant takes its name, SKU, price,
+    descriptions and static block from its product, too, unless you check the box beside the field and enter its
+    own value. ``Active for sale`` and ``Active base price`` have three values: ``Standard`` takes the setting of
+    the product, ``Yes`` and ``No`` set it for the variant (then with the for sale price, base price unit and amount
+    of the variant).
 
 .. _products_management_categories:
 
-Categories
-----------
+Categories tab
+--------------
 
-Check all categories the product belongs to and click ``Save Categories``.
+The categories of the product are shown as chips under ``Assigned categories``; the cross of a chip unchecks the
+category. Below, ``All categories`` shows the category tree: check the categories the product belongs to
+(``Filter categories`` finds a category by name). Then click ``Save`` at the bottom of the screen; ``Cancel``
+discards the changes.
 
 .. Note::
 
@@ -166,8 +191,8 @@ Check all categories the product belongs to and click ``Save Categories``.
 
 .. _products_management_images:
 
-Images
-------
+Images tab
+----------
 
 .. image:: /images/manage_product_images.png
    :alt: The Images tab of a product
@@ -185,10 +210,14 @@ Change images
 Delete images
     Select the images and click ``Delete Selected Images``.
 
+Variants
+    Show the images of their product. To give a variant images of its own, check ``Activate Images`` at the top of
+    the tab and click ``Save``.
+
 .. _products_management_attachments:
 
-Attachments
------------
+Attachments tab
+---------------
 
 Attachments are files the customer can download on the product page, for instance data sheets.
 
@@ -201,34 +230,10 @@ Change attachments
 Delete attachments
     Select the attachments and click ``Delete Selected Attachments``.
 
-.. _products_management_properties:
-
-Properties
-----------
-
-This tab assigns properties to the product (through property groups) and sets their values.
-
-#. Under ``Select Property Groups`` select the groups of the product (hold Ctrl or Cmd to select several) and click
-   ``Update property groups``.
-
-#. Enter the values of the properties and save them. Depending on the property there are up to three kinds of
-   values, each with its own button:
-
-   Default values
-       The values the product has; saved with ``Update default values``.
-
-   Filter values
-       The values used by the filters of the shop; saved with ``Update filter values``.
-
-   Displayed values
-       The values displayed on the product page; saved with ``Update displayed values``.
-
-For a product with variants the values of the variant properties are set on the ``Variants`` tab.
-
 .. _products_management_variants:
 
-Variants
---------
+Variants tab
+------------
 
 This tab manages the variants of a ``Product with variants`` and is only displayed for those.
 
@@ -261,10 +266,34 @@ Display type
     per property; if the customer selects a combination that does not exist, the shop says so. Click ``Change
     variant display type`` to save.
 
+.. _products_management_properties:
+
+Properties tab
+--------------
+
+This tab assigns properties to the product (through property groups) and sets their values.
+
+#. Under ``Select Property Groups`` select the groups of the product (hold Ctrl or Cmd to select several) and click
+   ``Update property groups``.
+
+#. Enter the values of the properties and save them. Depending on the property there are up to three kinds of
+   values, each with its own button:
+
+   Default values
+       The values the product has; saved with ``Update default values``.
+
+   Filter values
+       The values used by the filters of the shop; saved with ``Update filter values``.
+
+   Displayed values
+       The values displayed on the product page; saved with ``Update displayed values``.
+
+For a product with variants the values of the variant properties are set on the ``Variants`` tab.
+
 .. _products_management_accessories:
 
-Accessories
------------
+Accessories tab
+---------------
 
 :ref:`Accessories <marketing_concepts_accessories>` are products that can be bought together with this product.
 
@@ -278,10 +307,14 @@ Change accessories
 Remove accessories
     In the section ``Accessories`` select the products and click ``Remove Selected``.
 
+Variants
+    Offer the accessories of their product. To give a variant accessories of its own, check ``Active accessories``
+    and click ``Save``.
+
 .. _products_management_related_products:
 
-Related products
-----------------
+Related products tab
+--------------------
 
 :ref:`Related products <marketing_concepts_related_products>` are shown to customers who view this product.
 
@@ -291,16 +324,21 @@ Add related products
 Remove related products
     In the section ``Related Products`` select the products and click ``Remove Selected``.
 
+Variants
+    Show the related products of their product. To give a variant related products of its own, check ``Active
+    related products`` and click ``Save``.
+
 .. _products_management_stock:
 
-Stock
------
+Stock tab
+---------
 
 .. image:: /images/manage_product_stock.png
    :alt: The Stock tab of a product
 
-This tab holds the dimensions, the stock amount, and the delivery data of the product. Click ``Save Stock Data`` to
-save the changes.
+This tab holds the dimensions, the stock amount, and the delivery data of the product. As soon as you change a
+field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the changes, ``Cancel`` discards
+them.
 
 Dimensions & Weight
 ^^^^^^^^^^^^^^^^^^^
@@ -356,10 +394,11 @@ Packing unit
 
 .. _products_management_seo:
 
-SEO
----
+SEO tab
+-------
 
-This tab is used to optimize the product page for search engines. Click ``Save SEO Data`` to save the changes.
+This tab is used to optimize the product page for search engines. As soon as you change a field, ``Save`` and
+``Cancel`` appear at the bottom of the screen: ``Save`` saves the changes, ``Cancel`` discards them.
 
 Meta title
     Displayed in the title tag of the product page. By default the name of the product.
@@ -384,8 +423,8 @@ Meta description
 
 .. _products_management_portlets:
 
-Portlets
---------
+Portlets tab
+------------
 
 This tab is used to assign :term:`portlets` to the product.
 
