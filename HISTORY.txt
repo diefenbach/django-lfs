@@ -21,6 +21,10 @@ Fixed
   select field, decimal places, minimum, maximum and step of a number field, and the filter steps of a filterable
   number field) and the table to add, change and delete the options of a select field. They were hidden
   and waited for a script that did not exist; changing the type in the form now shows its settings before saving.
+* Prices of 1000 and more showed no thousands separator (``1021,96 EUR`` instead of ``1.021,96 EUR``), although the
+  ``currency`` filter promised it. Shop, cart, checkout, mails and the management now group the thousands in
+  the format of the active language (``1,021.96 EUR`` in English), as do the management's prices that are formatted
+  without the filter.
 
 1.8.0 (2026-12-06)
 ==================

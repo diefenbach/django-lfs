@@ -98,6 +98,8 @@ LFS_AFTER_ADD_TO_CART
 
 LFS_CURRENCY
     The currency which is used within the shop. The default value is ``EUR``.
+    Prices show it after the amount, in the format of the active language with grouped thousands:
+    ``1.021,96 EUR`` in German, ``1,021.96 EUR`` in English.
     
 LFS_CRITERIA
     List of list of available criteria, whereas the first entry is the dotted
