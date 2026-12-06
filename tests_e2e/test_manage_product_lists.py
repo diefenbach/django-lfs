@@ -140,8 +140,11 @@ def test_dragging_selected_products_into_the_list_adds_them_at_the_drop_position
 
 
 def test_dragging_a_product_into_the_empty_list_adds_it(manager_page: Page, list_page: ListPage) -> None:
+    """The empty list shows no hint, only the space to drop products on."""
     product("Apple")
     manager_page.goto(list_page.url)
+    expect(picks(manager_page).locator("tr:not(.drop-space)")).to_have_count(0)
+    expect(picks(manager_page).locator("tr.drop-space")).to_be_visible()
 
     drag(manager_page, row(products(manager_page), "Apple"), picks(manager_page), "/add")
 
