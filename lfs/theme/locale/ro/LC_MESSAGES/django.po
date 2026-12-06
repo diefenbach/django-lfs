@@ -1,22 +1,23 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
-# 
+#
 # Translators:
 # Tiberiu Ichim <tibi@pixelblaster.ro>, 2009, 2011.
 msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
-"Report-Msgid-Bugs-To: https://bitbucket.org/diefenbach/django-lfs/issues\n"
-"POT-Creation-Date: 2011-11-28 08:22-0600\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 14:14+0100\n"
 "PO-Revision-Date: 2011-11-28 14:58+0000\n"
 "Last-Translator: diefenbach <kai.diefenbach@iqpp.de>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ro\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: ro\n"
-"Plural-Forms: nplurals=3; plural=(n==1?0:(((n%100>19)||((n%100==0)&&(n!=0)))?2:1))\n"
+"Plural-Forms: nplurals=3; plural=(n==1?0:(((n%100>19)||((n%100==0)&&(n!=0)))?"
+"2:1))\n"
 
 #: templates/404.html:9 templates/500.html:4
 msgid "We are sorry!"
@@ -30,383 +31,403 @@ msgstr "Pagina pe care o cauți nu poate fi gasită."
 msgid "An error has occured. Please try again in a minute."
 msgstr "O eroare a apărut. Te rog incearcă din nou într-un minut."
 
-#: templates/lfs/base.html:73 templates/lfs/base.html.py:76
-#: templates/lfs/base.html:79 templates/lfs/base.html.py:82
-msgid "Manage"
-msgstr "Administrare"
+#: templates/lfs/base.html:29
+msgid "Skip to content"
+msgstr "Salt la conținut"
 
-#: templates/lfs/base.html:87
-msgid "Logout"
-msgstr "Ieșire"
+#: templates/lfs/base.html:45 templates/lfs/base.html:161
+#: templates/lfs_theme/categories_footer.html:4
+#: templates/lfs_theme/mobile_menu.html:5 templates/lfs_theme/top_nav.html:39
+msgid "Categories"
+msgstr "Categorii"
 
-#: templates/lfs/base.html:88 templates/lfs/customer/base.html:8
-msgid "My account"
-msgstr "Contul meu"
-
-#: templates/lfs/base.html:91 templates/lfs/checkout/login.html:6
-#: templates/lfs/checkout/login.html:12 templates/lfs/checkout/login.html:21
-#: templates/lfs/checkout/login.html:53 templates/lfs/customer/login.html:6
-#: templates/lfs/customer/login.html:12 templates/lfs/customer/login.html:21
-#: templates/lfs/customer/login.html:53
-msgid "Login"
-msgstr "Autentificare"
-
-#: templates/lfs/base.html:95 templates/lfs/search/search_results.html:18
+#: templates/lfs/base.html:51 templates/lfs/base.html:52
+#: templates/lfs/search/search_results.html:17
+#: templates/lfs/search/search_results.html:23
+#: templates/lfs/search/search_results.html:24
 msgid "Search"
 msgstr "Căutare"
 
-#: templates/lfs/base.html:102 templates/lfs/catalog/sorting.html:18
-#: templates/lfs/search/search_results.html:26
-msgid "Go!"
-msgstr "Go!"
+#: templates/lfs/base.html:66 templates/lfs/base.html:70
+#: templates/lfs/customer/base.html:8 templates/lfs/customer/base.html:9
+msgid "My account"
+msgstr "Contul meu"
 
-#: templates/lfs/base.html:177
+#: templates/lfs/base.html:74 templates/lfs/base.html:76
+#: templates/lfs/base.html:78 templates/lfs/base.html:80
+msgid "Manage"
+msgstr "Administrare"
+
+#: templates/lfs/base.html:88
+msgid "Logout"
+msgstr "Ieșire"
+
+#: templates/lfs/base.html:94 templates/lfs/checkout/login.html:7
+#: templates/lfs/checkout/login.html:13 templates/lfs/checkout/login.html:22
+#: templates/lfs/checkout/login.html:54 templates/lfs/customer/login.html:6
+#: templates/lfs/customer/login.html:12 templates/lfs/customer/login.html:24
+#: templates/lfs/customer/login.html:50
+msgid "Login"
+msgstr "Autentificare"
+
+#: templates/lfs/base.html:98 templates/lfs/cart/cart.html:5
+#: templates/lfs/cart/cart.html:11 templates/lfs/portlets/cart.html:7
+msgid "Cart"
+msgstr "Coș"
+
+#: templates/lfs/base.html:111
+msgid "Breadcrumb"
+msgstr "Navigare ierarhică"
+
+#: templates/lfs/base.html:131 templates/lfs/catalog/product_base.html:47
+msgid "Close"
+msgstr "Închide"
+
+#: templates/lfs/base.html:184
+msgid "Legal"
+msgstr "Informații legale"
+
+#: templates/lfs/base.html:190
 msgid "Powered by"
 msgstr "Rulează pe"
 
-#: templates/lfs/base.html:179
-msgid "is a product of"
-msgstr "este un produs al"
-
-#: templates/lfs/base.html:180
-msgid "by"
-msgstr "de către"
-
-#: templates/lfs/base.html:180
-msgid "All rights reserved"
-msgstr "Toate drepturile rezervate"
-
-#: templates/lfs/base.html:182
-msgid "Distributed under the"
-msgstr "Distribuit sub"
-
-#: templates/lfs/base.html:182
-msgid "BSD-License"
-msgstr "Licența BSD"
-
-#: templates/lfs/cart/added_to_cart.html:10
+#: templates/lfs/cart/added_to_cart.html:8
 msgid "Added to cart"
 msgstr "Adăugat la coș"
 
 #: templates/lfs/cart/added_to_cart.html:15
-msgid "This products have been added to cart"
-msgstr "Aceste produse au fost adăugate la coș"
-
-#: templates/lfs/cart/added_to_cart.html:17
 msgid "This product has been added to cart"
-msgstr "Acest produs a fost a adăugat la coș"
+msgid_plural "These products have been added to cart"
+msgstr[0] "Acest produs a fost adăugat în coș"
+msgstr[1] "Aceste produse au fost adăugate în coș"
+msgstr[2] "Aceste produse au fost adăugate în coș"
 
-#: templates/lfs/cart/added_to_cart.html:25
-#: templates/lfs/catalog/products/product_inline.html:274
-msgid "Accessories"
-msgstr "Accesorii"
+#: templates/lfs/cart/added_to_cart.html:23
+#: templates/lfs/cart/cart_inline.html:193
+#: templates/lfs/cart/cart_inline.html:206
+#: templates/reviews/already_rated.html:14 templates/reviews/thank_you.html:29
+msgid "Continue shopping"
+msgstr "Continuă cumpărăturile"
 
-#: templates/lfs/cart/added_to_cart.html:29
-#: templates/lfs/catalog/products/product_inline.html:203
-#: templates/lfs/catalog/products/product_inline.html:278
-#: templates/lfs/mail/order_received_mail.html:209
-#: templates/lfs/mail/order_sent_mail.html:198
-#: templates/lfs/mail/review_added_mail.html:19
-#: templates/lfs/order/lfs_order_tmpl.html:163
-msgid "Name"
-msgstr "Nume"
-
-#: templates/lfs/cart/added_to_cart.html:32
-#: templates/lfs/cart/added_to_cart_items.html:9
-#: templates/lfs/catalog/products/product_inline.html:159
-#: templates/lfs/catalog/products/product_inline.html:279
-msgid "Quantity"
-msgstr "Cantitate"
-
-#: templates/lfs/cart/added_to_cart.html:35
-#: templates/lfs/catalog/products/product_inline.html:211
-#: templates/lfs/catalog/products/product_inline.html:280
-#: templates/lfs/customer/orders.html:44
-#: templates/lfs/mail/order_received_mail.html:215
-#: templates/lfs/mail/order_sent_mail.html:204
-#: templates/lfs/order/lfs_order_tmpl.html:169
-#: templates/lfs/portlets/filter.html:59
-#: templates/lfs/search/search_results.html:50
-#: templates/tagging/product_list.html:16
-msgid "Price"
-msgstr "Preț"
-
-#: templates/lfs/cart/added_to_cart.html:38
-#: templates/lfs/cart/added_to_cart_items.html:18
-#: templates/lfs/cart/added_to_cart_items.html:80
-#: templates/lfs/cart/cart_inline.html:44
-#: templates/lfs/cart/cart_inline.html:246
-#: templates/lfs/catalog/products/product_inline.html:281
-#: templates/lfs/checkout/checkout_cart_inline.html:36
-#: templates/lfs/checkout/checkout_cart_inline.html:181
-#: templates/lfs/mail/order_received_mail.html:80
-#: templates/lfs/mail/order_received_mail.html:218
-#: templates/lfs/mail/order_sent_mail.html:81
-#: templates/lfs/mail/order_sent_mail.html:207
-#: templates/lfs/order/lfs_order_tmpl.html:47
-#: templates/lfs/order/lfs_order_tmpl.html:172
-msgid "Total"
-msgstr "Total"
-
-#: templates/lfs/cart/added_to_cart.html:62
-msgid "Add"
-msgstr "Adăugă"
-
-#: templates/lfs/cart/added_to_cart.html:73
-#: templates/lfs/cart/cart_inline.html:280
-#: templates/lfs/checkout/empty_page_checkout.html:6
-#: templates/lfs/checkout/empty_page_checkout.html:12
-#: templates/lfs/checkout/login.html:92 templates/lfs/checkout/login.html:102
-#: templates/lfs/checkout/one_page_checkout.html:5
-#: templates/lfs/checkout/one_page_checkout.html:11
+#: templates/lfs/cart/added_to_cart.html:24
+#: templates/lfs/cart/cart_inline.html:197 templates/lfs/checkout/login.html:93
+#: templates/lfs/checkout/login.html:103
+#: templates/lfs/checkout/new_addresses.html:4
+#: templates/lfs/checkout/new_addresses.html:9
+#: templates/lfs/checkout/new_check_and_pay.html:4
+#: templates/lfs/checkout/new_check_and_pay.html:9
+#: templates/lfs/checkout/new_payment_and_shipping.html:4
+#: templates/lfs/checkout/new_payment_and_shipping.html:9
 msgid "Checkout"
 msgstr "Închidere comandă"
 
-#: templates/lfs/cart/added_to_cart.html:77
-#: templates/lfs/checkout/one_page_checkout.html:261
-#: templates/lfs/portlets/cart.html:10 templates/lfs/portlets/cart.html:35
-msgid "Go to cart"
-msgstr "Mergi la coș"
+#: templates/lfs/cart/added_to_cart.html:28
+#: templates/lfs/catalog/products/product_inline.html:410
+#: templates/lfs/catalog/products/product_inline.html:448
+msgid "Accessories"
+msgstr "Accesorii"
 
-#: templates/lfs/cart/added_to_cart.html:81
-#: templates/lfs/cart/cart_inline.html:284
-#: templates/lfs/cart/cart_inline.html:297
-#: templates/lfs/checkout/empty_page_checkout.html:21
-#: templates/lfs/contact/contact_form_sent.html:20
-msgid "Go on shopping"
-msgstr "Continuă cumpărăturile"
+#: templates/lfs/cart/added_to_cart.html:46
+msgid "Configure"
+msgstr "Configurează"
 
-#: templates/lfs/cart/added_to_cart_items.html:6
-#: templates/lfs/cart/cart_inline.html:32
-#: templates/lfs/checkout/checkout_cart_inline.html:24
-#: templates/lfs/mail/review_added_mail.html:14
-#: templates/lfs/search/search_results.html:47
-#: templates/tagging/product_list.html:14
-msgid "Product"
-msgstr "Produs"
+#: templates/lfs/cart/added_to_cart.html:58
+msgid "Add"
+msgstr "Adăugă"
 
-#: templates/lfs/cart/added_to_cart_items.html:12
-#: templates/lfs/cart/cart_inline.html:38
-#: templates/lfs/checkout/checkout_cart_inline.html:30
-msgid "Net Price"
-msgstr "Preț net"
+#: templates/lfs/cart/added_to_cart_items.html:43
+#: templates/lfs/cart/cart_inline.html:29
+#: templates/lfs/cart/cart_inline.html:101
+#: templates/lfs/cart/cart_inline.html:175
+#: templates/lfs/checkout/checkout_cart_inline.html:19
+#: templates/lfs/checkout/checkout_cart_inline.html:57
+#: templates/lfs/checkout/checkout_cart_inline.html:195
+#: templates/lfs/checkout/thank_you_page.html:38
+#: templates/lfs/checkout/thank_you_page.html:73
+#: templates/lfs/customer/order.html:81
+#: templates/lfs/mail/order_details.html:65
+#: templates/lfs/mail/order_details.html:185
+#: templates/lfs/mail/order_details.txt:11
+#: templates/lfs/mail/order_details.txt:37
+#: templates/lfs/order/lfs_order_tmpl.html:49
+#: templates/lfs/order/lfs_order_tmpl.html:130
+msgid "Total"
+msgstr "Total"
 
-#: templates/lfs/cart/added_to_cart_items.html:15
-#: templates/lfs/cart/cart_inline.html:41
-#: templates/lfs/checkout/checkout_cart_inline.html:33
-msgid "VAT"
-msgstr "TVA"
-
-#: templates/lfs/cart/cart.html:6 templates/lfs/cart/cart.html.py:12
-#: templates/lfs/portlets/cart.html:12 templates/lfs/portlets/cart.html:16
-msgid "Cart"
-msgstr "Coș"
-
-#: templates/lfs/cart/cart_inline.html:6
-#: templates/lfs/cart/cart_inline.html:154
-#: templates/lfs/checkout/checkout_cart_inline.html:127
-#: templates/lfs/mail/order_received_mail.html:273
-#: templates/lfs/mail/order_sent_mail.html:259
-msgid "Voucher"
-msgstr "Voucher"
-
-#: templates/lfs/cart/cart_inline.html:22
+#: templates/lfs/cart/cart_inline.html:10
 msgid "Your Cart"
 msgstr "Coșul tău"
 
-#: templates/lfs/cart/cart_inline.html:35
-#: templates/lfs/checkout/checkout_cart_inline.html:27
-#: templates/lfs/mail/order_received_mail.html:212
-#: templates/lfs/mail/order_sent_mail.html:201
-#: templates/lfs/order/lfs_order_tmpl.html:166
+#: templates/lfs/cart/cart_inline.html:17
+#: templates/lfs/catalog/products/product_inline.html:402
+#: templates/lfs/checkout/checkout_cart_inline.html:7
+msgid "Description"
+msgstr "Descriere"
+
+#: templates/lfs/cart/cart_inline.html:20
+#: templates/lfs/cart/cart_inline.html:74
+#: templates/lfs/cart/cart_inline.html:75
+#: templates/lfs/checkout/checkout_cart_inline.html:10
+#: templates/lfs/checkout/checkout_cart_inline.html:37
+#: templates/lfs/mail/order_details.html:200
+#: templates/lfs/mail/order_details.txt:35
+#: templates/lfs/order/lfs_order_tmpl.html:124
 msgid "Amount"
 msgstr "Sumă"
 
-#: templates/lfs/cart/cart_inline.html:121
-msgid "Delete item"
-msgstr "Șterge element"
+#: templates/lfs/cart/cart_inline.html:23
+#: templates/lfs/cart/cart_inline.html:125
+#: templates/lfs/cart/cart_inline.html:152
+#: templates/lfs/checkout/checkout_cart_inline.html:13
+#: templates/lfs/checkout/checkout_cart_inline.html:75
+#: templates/lfs/checkout/checkout_cart_inline.html:108
+msgid "Net Price"
+msgstr "Preț net"
 
-#: templates/lfs/cart/cart_inline.html:176
-msgid "Country"
-msgstr "Țară"
+#: templates/lfs/cart/cart_inline.html:26
+#: templates/lfs/cart/cart_inline.html:97
+#: templates/lfs/cart/cart_inline.html:129
+#: templates/lfs/cart/cart_inline.html:158
+#: templates/lfs/checkout/checkout_cart_inline.html:16
+#: templates/lfs/checkout/checkout_cart_inline.html:53
+#: templates/lfs/checkout/checkout_cart_inline.html:81
+#: templates/lfs/checkout/checkout_cart_inline.html:114
+#: templates/lfs/checkout/checkout_cart_inline.html:146
+#: templates/lfs/checkout/checkout_cart_inline.html:176
+msgid "VAT"
+msgstr "TVA"
 
-#: templates/lfs/cart/cart_inline.html:195
-#: templates/lfs/checkout/checkout_cart_inline.html:147
-#: templates/lfs/checkout/one_page_checkout.html:58
-#: templates/lfs/mail/order_received_mail.html:290
-#: templates/lfs/mail/order_sent_mail.html:276
-#: templates/lfs/order/lfs_order_tmpl.html:217
-#: templates/lfs/shipping/shipping_portlet.html:6
-msgid "Shipping"
-msgstr "Livrare"
+#: templates/lfs/cart/cart_inline.html:83
+msgid "pcs."
+msgstr "buc."
 
-#: templates/lfs/cart/cart_inline.html:220
-#: templates/lfs/checkout/checkout_cart_inline.html:164
-#: templates/lfs/checkout/payment_inline.html:3
-#: templates/lfs/mail/order_received_mail.html:305
-#: templates/lfs/mail/order_sent_mail.html:291
-#: templates/lfs/order/lfs_order_tmpl.html:232
-msgid "Payment"
-msgstr "Plată"
+#: templates/lfs/cart/cart_inline.html:93
+#: templates/lfs/checkout/checkout_cart_inline.html:48
+#: templates/lfs/checkout/checkout_cart_inline.html:140
+#: templates/lfs/checkout/checkout_cart_inline.html:170
+msgid "Price net"
+msgstr "Preț net"
 
-#: templates/lfs/cart/cart_inline.html:259
-#: templates/lfs/checkout/checkout_cart_inline.html:188
-#: templates/lfs/mail/order_received_mail.html:326
-#: templates/lfs/mail/order_sent_mail.html:312
-#: templates/lfs/order/lfs_order_tmpl.html:253
+#: templates/lfs/cart/cart_inline.html:104
+msgid "Remove"
+msgstr "Elimină"
+
+#: templates/lfs/cart/cart_inline.html:107
+#: templates/lfs/checkout/new_check_and_pay.html:103
+msgid "Loading..."
+msgstr "Se încarcă…"
+
+#: templates/lfs/cart/cart_inline.html:133
+#: templates/lfs/cart/cart_inline.html:163
+#: templates/lfs/checkout/checkout_cart_inline.html:89
+#: templates/lfs/checkout/checkout_cart_inline.html:120
+#: templates/lfs/checkout/checkout_cart_inline.html:152
+#: templates/lfs/checkout/checkout_cart_inline.html:182
+msgid "Gross price"
+msgstr "Preț brut"
+
+#: templates/lfs/cart/cart_inline.html:147
+#: templates/lfs/checkout/checkout_cart_inline.html:104
+#: templates/lfs/checkout/thank_you_page.html:70
+#: templates/lfs/mail/order_details.html:219
+#: templates/lfs/mail/order_details.txt:38
+msgid "Voucher"
+msgstr "Voucher"
+
+#: templates/lfs/cart/cart_inline.html:181
+#: templates/lfs/checkout/checkout_cart_inline.html:201
+#: templates/lfs/checkout/thank_you_page.html:75
+#: templates/lfs/customer/order.html:83
+#: templates/lfs/mail/order_details.html:254
+#: templates/lfs/mail/order_details.txt:43
+#: templates/lfs/order/lfs_order_tmpl.html:210
 msgid "Inclusive VAT"
 msgstr "Include TVA"
 
-#: templates/lfs/cart/cart_inline.html:272
-msgid "Total delivery time"
-msgstr "Total timp de livrare"
+#: templates/lfs/cart/cart_inline.html:187
+msgid "plus shipping costs"
+msgstr "plus costuri de livrare"
 
-#: templates/lfs/cart/cart_inline.html:293
+#: templates/lfs/cart/cart_inline.html:204
 msgid "Your Cart is empty"
 msgstr "Coșul tău este gol"
 
-#: templates/lfs/catalog/breadcrumbs.html:3 templates/lfs/shop/shop.html:6
-#: templates/registration/password_reset_done.html:10
-#: templates/registration/password_reset_form.html:11
-msgid "You are here:"
-msgstr "Ești aici:"
-
-#: templates/lfs/catalog/breadcrumbs.html:6 templates/lfs/shop/menu.html:3
-#: templates/lfs/shop/shop.html:8 templates/lfs/shop/tabs.html:7
+#: templates/lfs/catalog/breadcrumbs.html:3
+#: templates/lfs/catalog/breadcrumbs.html:30 templates/lfs/shop/menu.html:3
+#: templates/lfs/shop/shop.html:45 templates/lfs/shop/tabs.html:7
+#: templates/registration/password_reset_complete.html:13
+#: templates/registration/password_reset_confirm.html:13
 #: templates/registration/password_reset_done.html:13
-#: templates/registration/password_reset_form.html:14
+#: templates/registration/password_reset_form.html:15
 msgid "Home"
 msgstr "Prima pagină"
 
-#: templates/lfs/catalog/packing_result.html:4
-msgid "This complies to"
-msgstr "Acesta este in conformitate cu"
+#: templates/lfs/catalog/breadcrumbs.html:29 templates/lfs/shop/shop.html:44
+#: templates/registration/password_reset_complete.html:10
+#: templates/registration/password_reset_confirm.html:10
+#: templates/registration/password_reset_done.html:10
+#: templates/registration/password_reset_form.html:12
+msgid "You are here:"
+msgstr "Ești aici:"
 
-#: templates/lfs/catalog/packing_result.html:5
-msgid "Pieces"
-msgstr "Bucăți"
+#: templates/lfs/catalog/categories/product/default.html:14
+msgid "No products were found for this filter."
+msgstr "Nu a fost găsit niciun produs pentru acest filtru."
 
-#: templates/lfs/catalog/packing_result.html:6
-msgid "and costs"
-msgstr "și costă"
+#: templates/lfs/catalog/categories/product/default.html:36
+#: templates/lfs/catalog/categories/product/default.html:51
+#: templates/lfs/shop/shop.html:75 templates/lfs/shop/shop.html:90
+msgid "from"
+msgstr "de la"
 
-#: templates/lfs/catalog/product_base.html:37
-#: templates/lfs/customer/order.html:19
-msgid "Back to overview"
-msgstr "Înapoi la sumar"
+#: templates/lfs/catalog/categories/product/default.html:60
+#: templates/lfs/catalog/products/product_inline.html:378
+#: templates/lfs/portlets/featured.html:19
+#: templates/lfs/portlets/featured.html:49
+#: templates/lfs/portlets/forsale.html:20
+#: templates/lfs/portlets/forsale.html:50 templates/lfs/portlets/latest.html:19
+#: templates/lfs/portlets/latest.html:49
+#: templates/lfs/search/search_results.html:82 templates/lfs/shop/shop.html:98
+msgid "*inc. VAT"
+msgstr "*cu TVA"
 
-#: templates/lfs/catalog/product_base.html:52
-msgid "Tags"
-msgstr "Cuvinte cheie"
+#: templates/lfs/catalog/categories/product/default.html:63
+#: templates/lfs/catalog/products/product_inline.html:380
+#: templates/lfs/portlets/featured.html:21
+#: templates/lfs/portlets/featured.html:51
+#: templates/lfs/portlets/forsale.html:22
+#: templates/lfs/portlets/forsale.html:52 templates/lfs/portlets/latest.html:21
+#: templates/lfs/portlets/latest.html:51
+#: templates/lfs/search/search_results.html:84 templates/lfs/shop/shop.html:100
+msgid "*exc. VAT"
+msgstr "*fără TVA"
 
-#: templates/lfs/catalog/product_base.html:63
-msgid "Tag cloud"
-msgstr "Tag cloud"
+#: templates/lfs/catalog/categories/product/products_navigation.html:7
+msgid "Pagination"
+msgstr "Paginare"
 
-#: templates/lfs/catalog/product_navigation.html:5
-#: templates/lfs/catalog/product_navigation.html:7
-msgid "Previous product"
-msgstr "Produsul precedent"
+#: templates/lfs/catalog/categories/product/products_navigation.html:11
+msgid "First page"
+msgstr "Prima pagină"
 
-#: templates/lfs/catalog/product_navigation.html:9
-msgid "of"
-msgstr "de"
-
-#: templates/lfs/catalog/product_navigation.html:11
-#: templates/lfs/catalog/product_navigation.html:13
-msgid "Next product"
-msgstr "Produsul următor"
-
-#: templates/lfs/catalog/sorting.html:9
-msgid "Price ascending"
-msgstr "Preț ascendent"
-
-#: templates/lfs/catalog/sorting.html:11
-msgid "Price descending"
-msgstr "Preț descendent"
-
-#: templates/lfs/catalog/sorting.html:13
-msgid "Name ascending"
-msgstr "Nume ascendent"
-
-#: templates/lfs/catalog/sorting.html:15
-msgid "Name descending"
-msgstr "Nume descendent"
-
-#: templates/lfs/catalog/categories/category/default.html:28
-#: templates/lfs/catalog/categories/product/default.html:81
-#: templates/lfs/search/search_results.html:98
-msgid "Details"
-msgstr "Detalii"
-
-#: templates/lfs/catalog/categories/product/default.html:6
-#: templates/lfs/catalog/categories/product/default.html:8
+#: templates/lfs/catalog/categories/product/products_navigation.html:16
 #: templates/pagination/pagination.html:5
 #: templates/pagination/pagination.html:7
 msgid "Previous page"
 msgstr "Pagina precedentă"
 
-#: templates/lfs/catalog/categories/product/default.html:22
-msgid "Products"
-msgstr "Produse"
-
-#: templates/lfs/catalog/categories/product/default.html:29
-#: templates/lfs/catalog/categories/product/default.html:31
+#: templates/lfs/catalog/categories/product/products_navigation.html:47
 #: templates/pagination/pagination.html:21
 #: templates/pagination/pagination.html:23
 msgid "Next page"
 msgstr "Pagina următoare"
 
-#: templates/lfs/catalog/categories/product/default.html:73
-#: templates/lfs/catalog/products/product_inline.html:69
-#: templates/lfs/catalog/products/product_inline.html:81
-#: templates/lfs/portlets/featured.html:20
-#: templates/lfs/portlets/featured.html:49
-#: templates/lfs/portlets/forsale.html:21
-#: templates/lfs/portlets/forsale.html:51
-#: templates/lfs/search/search_results.html:90
-msgid "*inc. VAT"
-msgstr "*cu TVA"
+#: templates/lfs/catalog/categories/product/products_navigation.html:52
+msgid "Last page"
+msgstr "Ultima pagină"
 
-#: templates/lfs/catalog/categories/product/default.html:75
-#: templates/lfs/catalog/products/product_inline.html:71
-#: templates/lfs/catalog/products/product_inline.html:83
-#: templates/lfs/portlets/featured.html:22
-#: templates/lfs/portlets/featured.html:51
-#: templates/lfs/portlets/forsale.html:23
-#: templates/lfs/portlets/forsale.html:53
-msgid "*exc. VAT"
-msgstr "*fără TVA"
+#: templates/lfs/catalog/category_base.html:5
+#: templates/lfs/catalog/category_base.html:19
+#, python-format
+msgid "page %(page_no)s"
+msgstr "pagina %(page_no)s"
 
-#: templates/lfs/catalog/products/product_inline.html:172
-msgid "Add to cart"
-msgstr "Adaugă la coș"
+#: templates/lfs/catalog/packing_result.html:3
+msgid "This complies to"
+msgstr "Acesta este in conformitate cu"
 
-#: templates/lfs/catalog/products/product_inline.html:182
-msgid "Send request"
-msgstr "Trimite cerere"
+#: templates/lfs/catalog/packing_result.html:4
+msgid "and costs"
+msgstr "și costă"
 
-#: templates/lfs/catalog/products/product_inline.html:194
+#: templates/lfs/catalog/products/product_inline.html:148
+#, python-format
+msgid "Image %(number)s"
+msgstr "Imaginea %(number)s"
+
+#: templates/lfs/catalog/products/product_inline.html:290
 msgid "Variants"
 msgstr "Variante"
 
-#: templates/lfs/checkout/checkout_cart_inline.html:5
-msgid "Voucher code"
-msgstr "Cod voucher"
+#: templates/lfs/catalog/products/product_inline.html:298
+#: templates/lfs/mail/order_details.html:206
+#: templates/lfs/mail/order_details.txt:36
+#: templates/lfs/order/lfs_order_tmpl.html:127
+#: templates/lfs/portlets/filter.html:24
+#: templates/lfs_theme/addons/bulk_prices.html:20
+#: templates/lfs_theme/addons/bulk_prices.html:21
+msgid "Price"
+msgstr "Preț"
 
-#: templates/lfs/checkout/checkout_cart_inline.html:20
+#: templates/lfs/catalog/products/product_inline.html:344
+#: templates/lfs/catalog/products/product_inline.html:356
+msgid "Quantity"
+msgstr "Cantitate"
+
+#: templates/lfs/catalog/products/product_inline.html:370
+msgid "Add to cart"
+msgstr "Adaugă la coș"
+
+#: templates/lfs/catalog/products/product_inline.html:383
+msgid "** price previously asked in the shop"
+msgstr "** prețul cerut anterior în magazin"
+
+#: templates/lfs/catalog/products/product_inline.html:390
+msgid "Shipping weight"
+msgstr "Greutatea la expediere"
+
+#: templates/lfs/catalog/products/product_inline.html:417
+#: templates/lfs/portlets/average_rating.html:9
+#: templates/reviews/average_for_instance.html:4
+#: templates/reviews/reviews_for_instance.html:6
+msgid "Reviews"
+msgstr "Recenzii"
+
+#: templates/lfs/catalog/products/product_inline.html:433
+#: templates/lfs/catalog/products/product_inline.html:494
+msgid "Attachments"
+msgstr "Atașamente"
+
+#: templates/lfs/catalog/products/product_inline.html:449
+msgid "Checked accessories go into the cart together with the product."
+msgstr "Accesoriile bifate ajung în coș împreună cu produsul."
+
+#: templates/lfs/catalog/products/product_inline.html:477
+msgid "Downloads"
+msgstr "Descărcări"
+
+#: templates/lfs/catalog/sorting.html:14 templates/lfs/portlets/filter.html:110
+msgid "Go!"
+msgstr "Go!"
+
+#: templates/lfs/checkout/checkout_cart_inline.html:3
 msgid "Your cart"
 msgstr "Coșul tău"
 
-#: templates/lfs/checkout/empty_page_checkout.html:17
-msgid "There is nothing to checkout"
-msgstr "Nu există nimic pentru a putea închide comanda"
+#: templates/lfs/checkout/checkout_cart_inline.html:135
+#: templates/lfs/checkout/shipping_inline.html:3
+#: templates/lfs/checkout/thank_you_page.html:62
+#: templates/lfs/customer/order.html:74
+#: templates/lfs/mail/order_details.html:229
+#: templates/lfs/order/lfs_order_tmpl.html:171
+#: templates/lfs/shipping/shipping_portlet.html:5
+msgid "Shipping"
+msgstr "Livrare"
 
-#: templates/lfs/checkout/login.html:17 templates/lfs/customer/login.html:17
+#: templates/lfs/checkout/checkout_cart_inline.html:165
+#: templates/lfs/checkout/payment_inline.html:3
+#: templates/lfs/checkout/thank_you_page.html:66
+#: templates/lfs/customer/order.html:78
+#: templates/lfs/mail/order_details.html:237
+#: templates/lfs/order/lfs_order_tmpl.html:187
+msgid "Payment"
+msgstr "Plată"
+
+#: templates/lfs/checkout/login.html:18 templates/lfs/customer/login.html:18
 msgid "Please select!"
 msgstr "Te rog selectează!"
 
-#: templates/lfs/checkout/login.html:24
+#: templates/lfs/checkout/login.html:25
 msgid ""
 "If you are already customer you can login. Your adress data will then "
 "already known."
@@ -414,16 +435,16 @@ msgstr ""
 "Dacă ești deja client, te poți autentifica. Datele adreselor vor fi deja "
 "completate."
 
-#: templates/lfs/checkout/login.html:37 templates/lfs/customer/login.html:38
+#: templates/lfs/checkout/login.html:38 templates/lfs/customer/login.html:52
 msgid "Forgot password?"
 msgstr "Ai uitat parola?"
 
-#: templates/lfs/checkout/login.html:60 templates/lfs/checkout/login.html:84
+#: templates/lfs/checkout/login.html:61 templates/lfs/checkout/login.html:85
 #: templates/lfs/customer/login.html:59 templates/lfs/customer/login.html:82
 msgid "Register"
 msgstr "Înregistrare"
 
-#: templates/lfs/checkout/login.html:63 templates/lfs/customer/login.html:62
+#: templates/lfs/checkout/login.html:64 templates/lfs/customer/login.html:62
 msgid ""
 "If you are not already a customer you can register in order to store your "
 "address data and to follow the state of your orders."
@@ -431,98 +452,232 @@ msgstr ""
 "Dacă nu ești deja client, te poți înregistra pentru a îți stoca adresa și "
 "pentru a monitoriza starea comenzii tale."
 
-#: templates/lfs/checkout/login.html:95
+#: templates/lfs/checkout/login.html:96
 msgid "You can also checkout without login or registration."
 msgstr "Poți de asemenea să faci comanda fără înregistrare sau autentificare."
 
-#: templates/lfs/checkout/one_page_checkout.html:17
-#: templates/lfs/customer/addresses.html:18
-msgid ""
-"The operation could not be performed because one or more error(s) "
-"occurred.<br />Please resubmit the form after making the following changes:"
-msgstr ""
-"Operația nu a putut fi executată deoarece una sau mai multe erori au fost "
-"raportate. <br />Te rugăm trimite formularul din nou după ce ai făcut "
-"următoarele modificări:"
+#: templates/lfs/checkout/new_addresses.html:16
+msgid "Enter addresses"
+msgstr "Introdu adresele"
 
-#: templates/lfs/checkout/one_page_checkout.html:35
-#: templates/lfs/mail/order_received_mail.html:94
-#: templates/lfs/mail/order_sent_mail.html:95
-#: templates/lfs/order/lfs_order_tmpl.html:58
+#: templates/lfs/checkout/new_addresses.html:17
+msgid "Please enter your invoice and shipping address."
+msgstr "Te rog introdu adresa de facturare și adresa de livrare."
+
+#: templates/lfs/checkout/new_addresses.html:20
+#: templates/lfs/customer/addresses.html:20
+msgid ""
+"The operation could not be performed because one or more errors occurred. "
+"Please see below."
+msgstr ""
+"Operațiunea nu a putut fi efectuată deoarece au apărut una sau mai multe "
+"erori. Vezi mai jos."
+
+#: templates/lfs/checkout/new_addresses.html:30
+#: templates/lfs/checkout/new_check_and_pay.html:26
+#: templates/lfs/checkout/thank_you_page.html:46
+#: templates/lfs/customer/order.html:38
+#: templates/lfs/mail/order_details.html:98
+#: templates/lfs/mail/order_details.txt:16
+#: templates/lfs/order/lfs_order_tmpl.html:62
 msgid "Invoice address"
 msgstr "Adresa de facturare"
 
-#: templates/lfs/checkout/one_page_checkout.html:38
-#: templates/lfs/mail/order_received_mail.html:91
-#: templates/lfs/mail/order_sent_mail.html:92
-#: templates/lfs/order/lfs_order_tmpl.html:61
+#: templates/lfs/checkout/new_addresses.html:36
+msgid "Different shipping address"
+msgstr "Altă adresă de livrare"
+
+#: templates/lfs/checkout/new_addresses.html:45
+#: templates/lfs/checkout/new_payment_and_shipping.html:33
+msgid "Next"
+msgstr "Mai departe"
+
+#: templates/lfs/checkout/new_check_and_pay.html:16
+msgid "Review and order"
+msgstr "Verifică și comandă"
+
+#: templates/lfs/checkout/new_check_and_pay.html:17
+msgid "Please review your details and complete your order."
+msgstr "Te rog verifică datele și finalizează comanda."
+
+#: templates/lfs/checkout/new_check_and_pay.html:20
+msgid "An error occurred. Please check your input."
+msgstr "A apărut o eroare. Te rog verifică datele introduse."
+
+#: templates/lfs/checkout/new_check_and_pay.html:27
+msgid "Change invoice address"
+msgstr "Schimbă adresa de facturare"
+
+#: templates/lfs/checkout/new_check_and_pay.html:35
+#: templates/lfs/checkout/thank_you_page.html:50
+#: templates/lfs/customer/order.html:42
+#: templates/lfs/mail/order_details.html:83
+#: templates/lfs/mail/order_details.txt:13
+#: templates/lfs/order/lfs_order_tmpl.html:65
 msgid "Shipping address"
 msgstr "Adresa de livrare"
 
-#: templates/lfs/checkout/one_page_checkout.html:75
-msgid "Please enter your credit card information"
-msgstr "Te rog introdu datele cărții de credit"
+#: templates/lfs/checkout/new_check_and_pay.html:36
+msgid "Change shipping address"
+msgstr "Schimbă adresa de livrare"
 
-#: templates/lfs/checkout/one_page_checkout.html:85
-#: templates/lfs/checkout/one_page_checkout.html:167
-msgid "Only necessary when the payment method is direct debit"
-msgstr "Necesar doar atunci când metoda de plată este prin debit direct"
+#: templates/lfs/checkout/new_check_and_pay.html:44
+#: templates/lfs/checkout/thank_you_page.html:34
+#: templates/lfs/customer/order.html:53
+#: templates/lfs/mail/order_details.html:133
+#: templates/lfs/mail/order_details.txt:23
+#: templates/lfs/mail/order_details.txt:40
+#: templates/lfs/order/lfs_order_tmpl.html:71
+msgid "Payment method"
+msgstr "Metoda de plată"
 
-#: templates/lfs/checkout/one_page_checkout.html:136
-msgid "Expiration date"
-msgstr "Data de expirare"
+#: templates/lfs/checkout/new_check_and_pay.html:45
+msgid "Change payment method"
+msgstr "Schimbă metoda de plată"
 
-#: templates/lfs/checkout/one_page_checkout.html:164
-msgid "Please enter your bank information"
-msgstr "Te rog introdu informațiile bancare"
+#: templates/lfs/checkout/new_check_and_pay.html:56
+#: templates/lfs/checkout/thank_you_page.html:36
+#: templates/lfs/customer/order.html:47
+#: templates/lfs/mail/order_details.html:114
+#: templates/lfs/mail/order_details.txt:19
+#: templates/lfs/mail/order_details.txt:39
+#: templates/lfs/order/lfs_order_tmpl.html:68
+msgid "Shipping method"
+msgstr "Metoda de livrare"
 
-#: templates/lfs/checkout/one_page_checkout.html:252
+#: templates/lfs/checkout/new_check_and_pay.html:57
+msgid "Change shipping method"
+msgstr "Schimbă metoda de livrare"
+
+#: templates/lfs/checkout/new_check_and_pay.html:64
+#: templates/lfs/portlets/delivery_time.html:17
+#: templates/lfs/shipping/shipping_tag.html:6
+msgid "Delivery time"
+msgstr "Timp de livrare"
+
+#: templates/lfs/checkout/new_check_and_pay.html:86
+#: templates/lfs/mail/order_details.html:263
+msgid "Your message to us"
+msgstr "Mesajul tău pentru noi"
+
+#: templates/lfs/checkout/new_check_and_pay.html:92
 msgid "Please confirm our terms and conditions"
 msgstr "Vă rugăm să confirmaţi termeni şi condiţiile"
 
-#: templates/lfs/checkout/one_page_checkout.html:258
-msgid "Submit order"
-msgstr "Închide comanda"
+#: templates/lfs/checkout/new_check_and_pay.html:105
+msgid "Buy now"
+msgstr "Cumpără acum"
 
-#: templates/lfs/checkout/thank_you_page.html:5
-#: templates/lfs/checkout/thank_you_page.html:11
-#: templates/lfs/checkout/thank_you_page.html:15
+#: templates/lfs/checkout/new_payment_and_shipping.html:16
+msgid "Shipping and payment"
+msgstr "Livrare și plată"
+
+#: templates/lfs/checkout/new_payment_and_shipping.html:17
+msgid "Please choose your shipping method and payment method."
+msgstr "Te rog alege metoda de livrare și metoda de plată."
+
+#: templates/lfs/checkout/stepper.html:7 templates/lfs/customer/data.html:24
+msgid "Addresses"
+msgstr "Adrese"
+
+#: templates/lfs/checkout/stepper.html:13
+msgid "Shipping & payment"
+msgstr "Livrare și plată"
+
+#: templates/lfs/checkout/stepper.html:18
+msgid "Review & order"
+msgstr "Verifică și comandă"
+
+#: templates/lfs/checkout/thank_you_page.html:6
+#: templates/lfs/checkout/thank_you_page.html:12
 msgid "Thank you!"
 msgstr "Îți mulțumim!"
 
-#: templates/lfs/checkout/thank_you_page.html:17
+#: templates/lfs/checkout/thank_you_page.html:20
+msgid "Thank you for your order!"
+msgstr "Îți mulțumim pentru comandă!"
+
+#: templates/lfs/checkout/thank_you_page.html:21
 msgid "Soon you will get an order confirmation via E-Mail."
 msgstr "În curând vei primi confirmarea comenzii prin email."
 
-#: templates/lfs/checkout/thank_you_page.html:21
-msgid "Please use the following link if you want to pay now"
-msgstr "Te rog să folosești linkul următor daca vrei să plătești chiar acum"
-
-#: templates/lfs/checkout/thank_you_page.html:25
-msgid "Pay"
-msgstr "Plată"
-
 #: templates/lfs/checkout/thank_you_page.html:28
-msgid "You will find the same link on your order confirmation"
-msgstr "Vei găsi același link și în confirmarea comenzii"
+msgid "Your order"
+msgstr "Comanda ta"
+
+#: templates/lfs/checkout/thank_you_page.html:30
+msgid "Order number"
+msgstr "Numărul comenzii"
+
+#: templates/lfs/checkout/thank_you_page.html:32
+#: templates/lfs/customer/order.html:23
+#: templates/lfs/mail/order_details.html:39
+#: templates/lfs/mail/order_details.txt:9
+#: templates/lfs/order/lfs_order_tmpl.html:19
+msgid "Date"
+msgstr "Date"
+
+#: templates/lfs/checkout/thank_you_page.html:55
+#: templates/lfs/customer/order.html:69
+msgid "Order Items"
+msgstr "Articolele comenzii"
+
+#: templates/lfs/checkout/thank_you_page.html:59
+msgid "Subtotal"
+msgstr "Subtotal"
+
+#: templates/lfs/checkout/thank_you_page.html:82
+#: templates/lfs/contact/contact_form_sent.html:20
+msgid "Go on shopping"
+msgstr "Continuă cumpărăturile"
+
+#: templates/lfs/checkout/thank_you_page.html:84
+msgid "My orders"
+msgstr "Comenzile mele"
+
+#: templates/lfs/checkout/voucher_inline.html:4
+#: templates/lfs/checkout/voucher_inline.html:14
+msgid "Voucher code"
+msgstr "Cod voucher"
+
+#: templates/lfs/checkout/voucher_inline.html:17
+msgid "Apply"
+msgstr "Aplică"
+
+#: templates/lfs/checkout/voucher_inline.html:26
+msgid "Your voucher code"
+msgstr "Codul tău de voucher"
+
+#: templates/lfs/checkout/voucher_inline.html:27
+msgid "Remove voucher"
+msgstr "Elimină voucherul"
 
 #: templates/lfs/contact/contact_form.html:6
-#: templates/lfs/contact/contact_form.html:17
+#: templates/lfs/contact/contact_form.html:16
+#: templates/lfs/contact/contact_form.html:27
 #: templates/lfs/contact/contact_form_sent.html:5
 #: templates/lfs/contact/contact_form_sent.html:13
 msgid "Contact form"
 msgstr "Formular de contact"
 
-#: templates/lfs/contact/contact_form.html:12
+#: templates/lfs/contact/contact_form.html:13
+msgid ""
+"Questions? Write to us via the contact form, we will answer as soon as "
+"possible."
+msgstr ""
+"Ai întrebări? Scrie-ne prin formularul de contact, îți răspundem cât mai "
+"curând."
+
+#: templates/lfs/contact/contact_form.html:22
 msgid "Contact"
 msgstr "Contact"
 
-#: templates/lfs/contact/contact_form.html:19
+#: templates/lfs/contact/contact_form.html:29
 msgid "Please leave us a message. We will answer as soon as possible."
 msgstr "Te rog lasă un mesaj. Îți vom răspunde cât de curând posibil."
 
-#: templates/lfs/contact/contact_form.html:30
-#: templates/reviews/review_form.html:113
+#: templates/lfs/contact/contact_form.html:41
+#: templates/reviews/review_form.html:62
 msgid "Send"
 msgstr "Trimite"
 
@@ -534,44 +689,70 @@ msgstr "Contact mulțumim"
 msgid "Thank you for your message. We will get back to you soon."
 msgstr "Îți mulțumim pentru mesaj. Te vom contacta cât de curând posibil."
 
-#: templates/lfs/customer/account.html:8
+#: templates/lfs/customer/account.html:7
 msgid "Your Account"
 msgstr "Contul tău"
 
-#: templates/lfs/customer/account.html:12
+#: templates/lfs/customer/account.html:11
 msgid "Welcome!"
-msgstr ""
+msgstr "Bun venit!"
 
-#: templates/lfs/customer/account.html:14
+#: templates/lfs/customer/account.html:13
 msgid ""
 "Welcome to your account. Here you can find your orders, you can change your "
 "addresses, email address and your password."
 msgstr ""
+"Bun venit în contul tău. Aici îți găsești comenzile și poți schimba "
+"adresele, adresa de e-mail și parola."
+
+#: templates/lfs/customer/account.html:17 templates/lfs/customer/base.html:14
+#: templates/lfs/customer/orders.html:6 templates/lfs/customer/orders.html:12
+#: templates/lfs/customer/orders.html:17
+msgid "Your orders"
+msgstr "Comenzile tale"
+
+#: templates/lfs/customer/account.html:18 templates/lfs/customer/base.html:17
+msgid "Change addresses"
+msgstr "Modifică adresele"
+
+#: templates/lfs/customer/account.html:19 templates/lfs/customer/base.html:20
+msgid "Change e-mail"
+msgstr "Schimbă adresa de email"
+
+#: templates/lfs/customer/account.html:20 templates/lfs/customer/base.html:23
+#: templates/lfs/customer/password.html:20
+msgid "Change password"
+msgstr "Modifică parola"
+
+#: templates/lfs/customer/account.html:27
+msgid "Latest orders"
+msgstr "Ultimele comenzi"
+
+#: templates/lfs/customer/account.html:28
+msgid "All orders"
+msgstr "Toate comenzile"
 
 #: templates/lfs/customer/addresses.html:6
 msgid "My Addresses"
-msgstr ""
+msgstr "Adresele mele"
 
 #: templates/lfs/customer/addresses.html:12
 msgid "Change your addresses"
 msgstr "Modifică adresele"
 
-#: templates/lfs/customer/addresses.html:26
+#: templates/lfs/customer/addresses.html:16
 msgid "Your addresses"
 msgstr "Adresele tale"
 
-#: templates/lfs/customer/addresses.html:36
-#: templates/lfs/customer/data.html:36
+#: templates/lfs/customer/addresses.html:32 templates/lfs/customer/data.html:35
 msgid "Invoice Address"
 msgstr "Adresa de facturare"
 
-#: templates/lfs/customer/addresses.html:39
-#: templates/lfs/customer/data.html:39
+#: templates/lfs/customer/addresses.html:36 templates/lfs/customer/data.html:38
 msgid "Shipping Address"
 msgstr "Adresa de livrare"
 
-#: templates/lfs/customer/addresses.html:54
-#: templates/lfs/customer/data.html:65
+#: templates/lfs/customer/addresses.html:41 templates/lfs/customer/data.html:64
 msgid "Save addresses"
 msgstr "Salvează adresele"
 
@@ -579,61 +760,41 @@ msgstr "Salvează adresele"
 msgid "Overview"
 msgstr "Sumar"
 
-#: templates/lfs/customer/base.html:14 templates/lfs/customer/orders.html:6
-#: templates/lfs/customer/orders.html:12 templates/lfs/customer/orders.html:16
-msgid "Your orders"
-msgstr "Comenzile tale"
-
-#: templates/lfs/customer/base.html:17 templates/lfs/customer/password.html:50
-msgid "Change password"
-msgstr "Modifică parola"
-
-#: templates/lfs/customer/base.html:20
-msgid "Change e-mail"
-msgstr "Schimbă adresa de email"
-
-#: templates/lfs/customer/base.html:23
-msgid "Change addresses"
-msgstr "Modifică adresele"
-
-#: templates/lfs/customer/data.html:6
+#: templates/lfs/customer/data.html:5
 msgid "Your Data"
 msgstr "Datele tale"
 
-#: templates/lfs/customer/data.html:8
-#: templates/lfs/mail/review_added_mail.html:28
+#: templates/lfs/customer/data.html:7
+#: templates/lfs/mail/review_added_mail.html:21
+#: templates/lfs/mail/review_added_mail.txt:8
 msgid "E-Mail"
 msgstr "Email"
 
-#: templates/lfs/customer/data.html:21 templates/lfs/customer/email.html:25
+#: templates/lfs/customer/data.html:20 templates/lfs/customer/email.html:15
 msgid "Save e-mail address"
 msgstr "Salvează adresa de email"
 
-#: templates/lfs/customer/data.html:25
-msgid "Addresses"
-msgstr "Adrese"
-
-#: templates/lfs/customer/data.html:27
+#: templates/lfs/customer/data.html:26
 msgid "Address"
 msgstr "Adresă"
 
-#: templates/lfs/customer/data.html:69
+#: templates/lfs/customer/data.html:68
 msgid "Save address"
 msgstr "Salvează adresa"
 
-#: templates/lfs/customer/data.html:75
+#: templates/lfs/customer/data.html:74
 msgid "Bank account"
 msgstr "Cont bancar"
 
-#: templates/lfs/customer/data.html:87
+#: templates/lfs/customer/data.html:86
 msgid "Save bank account"
 msgstr "Salvează cont bancar"
 
-#: templates/lfs/customer/email.html:6 templates/lfs/customer/email.html:10
+#: templates/lfs/customer/email.html:5 templates/lfs/customer/email.html:9
 msgid "Change your e-mail address"
 msgstr "Schimbă adresa ta de email"
 
-#: templates/lfs/customer/login.html:24
+#: templates/lfs/customer/login.html:27
 msgid ""
 "If you are already customer you can login. Your address data will be stored "
 "in your account."
@@ -642,53 +803,74 @@ msgstr ""
 "vor fi înregistrate în contul tău."
 
 #: templates/lfs/customer/order.html:6 templates/lfs/customer/order.html:12
+#: templates/lfs/mail/order_details.txt:31
 msgid "Order"
-msgstr ""
+msgstr "Comandă"
 
-#: templates/lfs/customer/order.html:16
-msgid "Ordernumber:"
-msgstr "Număr comanda:"
+#: templates/lfs/customer/order.html:17
+msgid "Order number:"
+msgstr "Numărul comenzii:"
 
-#: templates/lfs/customer/orders.html:20
-msgid "You haven't any orders yet."
-msgstr "Nu ai încă nici o comandă"
-
-#: templates/lfs/customer/orders.html:28
-msgid "All"
-msgstr ""
-
-#: templates/lfs/customer/orders.html:30
-msgid "months"
-msgstr ""
-
-#: templates/lfs/customer/orders.html:34
-msgid "Filter"
-msgstr "Filtru"
-
-#: templates/lfs/customer/orders.html:41
-#: templates/lfs/mail/order_received_mail.html:52
-#: templates/lfs/mail/order_sent_mail.html:53
-#: templates/lfs/order/lfs_order_tmpl.html:17
-msgid "Date"
-msgstr "Date"
-
-#: templates/lfs/customer/orders.html:47
-#: templates/lfs/mail/order_received_mail.html:66
-#: templates/lfs/mail/order_sent_mail.html:67
-#: templates/lfs/order/lfs_order_tmpl.html:33
-msgid "State"
-msgstr "Județ"
-
-#: templates/lfs/customer/orders.html:54
-#: templates/lfs/mail/order_received_mail.html:55
-#: templates/lfs/mail/order_sent_mail.html:56
-#: templates/lfs/order/lfs_order_tmpl.html:20
+#: templates/lfs/customer/order.html:24
+#: templates/lfs/mail/order_details.html:42
+#: templates/lfs/mail/order_details.txt:9
+#: templates/lfs/order/lfs_order_tmpl.html:22
 msgid "DATETIME_FORMAT"
 msgstr "DATETIME_FORMAT"
 
-#: templates/lfs/customer/orders.html:68
+#: templates/lfs/customer/order.html:25
+#: templates/lfs/mail/order_details.html:15
+#: templates/lfs/mail/order_details.txt:4
+#: templates/lfs/order/lfs_order_tmpl.html:13
+msgid "Customer name"
+msgstr "Nume client"
+
+#: templates/lfs/customer/order.html:27
+#: templates/lfs/mail/order_details.html:31
+#: templates/lfs/mail/order_details.txt:5
+#: templates/lfs/order/lfs_order_tmpl.html:27
+msgid "E-mail"
+msgstr "Email"
+
+#: templates/lfs/customer/order.html:30
+#: templates/lfs/mail/order_details.html:48
+#: templates/lfs/mail/order_details.txt:6
+#: templates/lfs/order/lfs_order_tmpl.html:43
+msgid "Phone"
+msgstr "Telefon"
+
+#: templates/lfs/customer/order.html:90
+#: templates/lfs/order/lfs_order_tmpl.html:220
+msgid "Message from the customer"
+msgstr "Mesaj de la client"
+
+#: templates/lfs/customer/orders.html:21
+msgid "Period"
+msgstr "Perioadă"
+
+#: templates/lfs/customer/orders.html:23 templates/lfs/portlets/filter.html:185
+msgid "All"
+msgstr "Toate"
+
+#: templates/lfs/customer/orders.html:25
+#, python-format
+msgid "%(counter)s month"
+msgid_plural "%(counter)s months"
+msgstr[0] "%(counter)s lună"
+msgstr[1] "%(counter)s luni"
+msgstr[2] "%(counter)s de luni"
+
+#: templates/lfs/customer/orders.html:28 templates/lfs/portlets/filter.html:11
+msgid "Filter"
+msgstr "Filtru"
+
+#: templates/lfs/customer/orders.html:36
 msgid "There are no orders for this time range."
-msgstr ""
+msgstr "Nu există comenzi pentru această perioadă."
+
+#: templates/lfs/customer/orders.html:38
+msgid "You haven't any orders yet."
+msgstr "Nu ai încă nici o comandă"
 
 #: templates/lfs/customer/password.html:5
 #: templates/lfs/customer/password.html:8
@@ -696,171 +878,262 @@ msgstr ""
 msgid "Password change"
 msgstr "Schimbare parolă"
 
-#: templates/lfs/customer/password.html:14
+#: templates/lfs/customer/password.html:17
 msgid ""
-"Please enter your old password, for security's sake, and then enter your new"
-" password twice so we can verify you typed it in correctly."
+"Please enter your old password, for security's sake, and then enter your new "
+"password twice so we can verify you typed it in correctly."
 msgstr ""
 "Te rog să introduci vechea parolă, pentru motive de securitate, iar apoi să "
-"introduci noua parolă de două ori, pentru a verifica că ai introdus-o "
-"corect."
+"introduci noua parolă de două ori, pentru a verifica că ai introdus-o corect."
 
-#: templates/lfs/customer/password.html:22
-msgid "Old password:"
-msgstr "Vechea parolă:"
-
-#: templates/lfs/customer/password.html:31
-#: templates/registration/password_reset_confirm.html:16
-msgid "New password:"
-msgstr "Noua parolă:"
-
-#: templates/lfs/customer/password.html:40
-#: templates/registration/password_reset_confirm.html:18
-msgid "Confirm password:"
-msgstr "Confirmă parola:"
-
-#: templates/lfs/mail/contact_mail.html:13
+#: templates/lfs/mail/contact_mail.html:7
 msgid "A new mail has been received:"
 msgstr "Un nou mail a fost primit: "
 
-#: templates/lfs/mail/contact_mail.html:16
+#: templates/lfs/mail/contact_mail.html:10
 msgid "Shop"
 msgstr "Magazin"
 
-#: templates/lfs/mail/new_user_mail.html:7
+#: templates/lfs/mail/mail_html_footer.html:5
+#: templates/lfs/mail/mail_text_footer.html:2
+#, python-format
+msgid "This e-mail was sent automatically from %(name)s"
+msgstr "Acest e-mail a fost trimis automat de %(name)s"
+
+#: templates/lfs/mail/new_user_mail.html:4
+#: templates/lfs/mail/new_user_mail.txt:2
+#: templates/lfs/mail/new_user_mail_subject.txt:1
 msgid "Welcome to"
 msgstr "Bun venit la"
 
-#: templates/lfs/mail/order_received_mail.html:41
-#: templates/lfs/mail/order_sent_mail.html:42
+#: templates/lfs/mail/new_user_mail.html:6
+#: templates/lfs/mail/new_user_mail.txt:4
+msgid "Thank you for registering"
+msgstr "Îți mulțumim pentru înregistrare"
+
+#: templates/lfs/mail/new_user_mail.html:9
+#: templates/lfs/mail/new_user_mail.txt:5
+msgid "Your username"
+msgstr "Numele tău de utilizator"
+
+#: templates/lfs/mail/order_details.html:10
+#: templates/lfs/mail/order_details.txt:2
 #: templates/lfs/order/lfs_order_tmpl.html:6
 msgid "General"
 msgstr "General"
 
-#: templates/lfs/mail/order_received_mail.html:46
-#: templates/lfs/mail/order_sent_mail.html:47
-#: templates/lfs/order/lfs_order_tmpl.html:11
-msgid "Customer name"
-msgstr "Nume client"
+#: templates/lfs/mail/order_details.html:23
+#: templates/lfs/mail/order_details.txt:8
+msgid "Number"
+msgstr "Număr"
 
-#: templates/lfs/mail/order_received_mail.html:60
-#: templates/lfs/mail/order_sent_mail.html:61
-#: templates/lfs/order/lfs_order_tmpl.html:25
-msgid "E-mail"
-msgstr "Email"
+#: templates/lfs/mail/order_details.html:57
+#: templates/lfs/mail/order_details.txt:10
+#: templates/lfs/order/lfs_order_tmpl.html:35
+msgid "State"
+msgstr "Județ"
 
-#: templates/lfs/mail/order_received_mail.html:74
-#: templates/lfs/mail/order_sent_mail.html:75
-#: templates/lfs/order/lfs_order_tmpl.html:41
-msgid "Phone"
-msgstr "Telefon"
-
-#: templates/lfs/mail/order_received_mail.html:97
-#: templates/lfs/mail/order_sent_mail.html:98
-#: templates/lfs/order/lfs_order_tmpl.html:64
-msgid "Shipping method"
-msgstr "Metoda de livrare"
-
-#: templates/lfs/mail/order_received_mail.html:100
-#: templates/lfs/mail/order_sent_mail.html:101
-#: templates/lfs/order/lfs_order_tmpl.html:67
-msgid "Payment method"
-msgstr "Metoda de plată"
-
-#: templates/lfs/mail/order_received_mail.html:194
-#: templates/lfs/mail/order_sent_mail.html:183
+#: templates/lfs/mail/order_details.html:169
+#: templates/lfs/mail/order_details.txt:29
 msgid "Pay now"
 msgstr "Plătește acum"
 
-#: templates/lfs/mail/order_received_mail.html:206
-#: templates/lfs/mail/order_sent_mail.html:195
-#: templates/lfs/order/lfs_order_tmpl.html:160
+#: templates/lfs/mail/order_details.html:182
+#: templates/lfs/mail/order_details.txt:34
+#: templates/lfs/mail/review_added_mail.html:12
+#: templates/lfs/mail/review_added_mail.txt:5
+#: templates/lfs/order/lfs_order_tmpl.html:121
+#: templatetags/lfs_theme_tags.py:246
+msgid "Name"
+msgstr "Nume"
+
+#: templates/lfs/mail/order_details.html:195
+#: templates/lfs/mail/order_details.txt:33
+#: templates/lfs/order/_order_items.html:14
+#: templates/lfs/order/lfs_order_tmpl.html:118
 msgid "SKU"
 msgstr "SKU"
 
-#: templates/lfs/mail/order_received_mail.html:335
-#: templates/lfs/mail/order_sent_mail.html:321
-msgid "Your message to us"
-msgstr "Mesajul tău pentru noi"
+#: templates/lfs/mail/order_details.txt:42
+msgid " Total"
+msgstr " Total"
 
-#: templates/lfs/mail/order_sent_mail.html:38
+#: templates/lfs/mail/order_details.txt:45
+msgid "Message"
+msgstr "Mesaj"
+
+#: templates/lfs/mail/order_paid_mail.html:5
+#: templates/lfs/mail/order_paid_mail.txt:1
+#: templates/lfs/mail/order_received_mail.html:5
+#: templates/lfs/mail/order_received_mail.txt:2
+#: templates/lfs/mail/order_sent_mail.html:5
+#: templates/lfs/mail/order_sent_mail.txt:2
+#, python-format
+msgid "Dear %(firstname)s %(lastname)s"
+msgstr "Dragă %(firstname)s %(lastname)s"
+
+#: templates/lfs/mail/order_paid_mail.html:8
+#: templates/lfs/mail/order_paid_mail.txt:3
+msgid "your order has been paid."
+msgstr "comanda ta a fost plătită."
+
+#: templates/lfs/mail/order_paid_subject.txt:1
+msgid "Your order has been paid."
+msgstr "Comanda ta a fost plătită."
+
+#: templates/lfs/mail/order_received_mail.html:8
+#: templates/lfs/mail/order_received_mail.txt:4
+msgid "your order has been received."
+msgstr "comanda ta a fost primită."
+
+#: templates/lfs/mail/order_received_subject.txt:1
+msgid "Your order has been received"
+msgstr "Comanda ta a fost primită"
+
+#: templates/lfs/mail/order_sent_mail.html:8
+#: templates/lfs/mail/order_sent_mail.txt:4
+msgid "your order has been sent."
+msgstr "comanda ta a fost expediată."
+
+#: templates/lfs/mail/order_sent_subject.txt:1
 msgid "Your order has been sent"
 msgstr "Comanda ta a fost trimisă"
 
-#: templates/lfs/mail/review_added_mail.html:24
-#: templates/reviews/reviews_for_instance.html:23
+#: templates/lfs/mail/review_added_mail.html:7
+#: templates/lfs/mail/review_added_mail.txt:2
+msgid "Product"
+msgstr "Produs"
+
+#: templates/lfs/mail/review_added_mail.html:17
+#: templates/lfs/mail/review_added_mail.txt:6
+#: templates/reviews/reviews_for_instance.html:29
 msgid "Anonymous"
 msgstr "Anonim"
 
-#: templates/lfs/mail/review_added_mail.html:33
+#: templates/lfs/mail/review_added_mail.html:26
+#: templates/lfs/mail/review_added_mail.txt:9
 msgid "No E-Mail"
 msgstr "Nici un E-Mail"
 
-#: templates/lfs/mail/review_added_mail.html:37
-#: templates/lfs/portlets/average_rating.html:19
+#: templates/lfs/mail/review_added_mail.html:30
+#: templates/lfs/mail/review_added_mail.txt:11
+#: templates/lfs/portlets/average_rating.html:13
 msgid "Score"
 msgstr "Scor"
 
-#: templates/lfs/mail/review_added_mail.html:42
+#: templates/lfs/mail/review_added_mail.html:35
+#: templates/lfs/mail/review_added_mail.txt:14
 msgid "Comment"
 msgstr "Comentariu"
 
-#: templates/lfs/mail/review_added_mail.html:47
+#: templates/lfs/mail/review_added_mail.html:40
+#: templates/lfs/mail/review_added_mail.txt:15
 msgid "No comment"
 msgstr "Nici un comentariu"
 
-#: templates/lfs/order/lfs_order_tmpl.html:262
-msgid "Message from the customer"
-msgstr "Mesaj de la client"
+#: templates/lfs/manufacturers/manufacturers.html:4
+#: templates/lfs/manufacturers/manufacturers.html:11
+#: templates/lfs/manufacturers/manufacturers.html:19
+#: templates/lfs/manufacturers/manufacturers.html:25
+msgid "Manufacturers"
+msgstr "Producători"
 
-#: templates/lfs/page/pages.html:9 templates/lfs/page/pages.html.py:19
+#: templates/lfs/manufacturers/manufacturers.html:8
+#, python-format
+msgid ""
+"All manufacturers and brands at %(shop)s, with the number of products of "
+"each."
+msgstr ""
+"Toți producătorii și mărcile de la %(shop)s, cu numărul de produse al "
+"fiecăruia."
+
+#: templates/lfs/manufacturers/manufacturers.html:42
+#, python-format
+msgid "%(counter)s product"
+msgid_plural "%(counter)s products"
+msgstr[0] "%(counter)s produs"
+msgstr[1] "%(counter)s produse"
+msgstr[2] "%(counter)s de produse"
+
+#: templates/lfs/order/lfs_order_tmpl.html:115
+msgid "Image"
+msgstr "Imagine"
+
+#: templates/lfs/page/page.html:39
+msgid "Download"
+msgstr "Descarcă"
+
+#: templates/lfs/page/pages.html:7 templates/lfs/page/pages.html:12
 msgid "Information"
 msgstr "Informații"
 
-#: templates/lfs/page/pages.html:32
+#: templates/lfs/page/pages.html:25
 msgid "More"
 msgstr "Mai multe"
 
-#: templates/lfs/portlets/average_rating.html:19
+#: templates/lfs/portlets/average_rating.html:13
 msgid "based on"
 msgstr "bazat pe"
 
-#: templates/lfs/portlets/average_rating.html:20
+#: templates/lfs/portlets/average_rating.html:14
 #, python-format
 msgid "%(amount)s review"
 msgid_plural "%(amount)s reviews"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%(amount)s recenzie"
+msgstr[1] "%(amount)s recenzii"
+msgstr[2] "%(amount)s de recenzii"
 
-#: templates/lfs/portlets/cart.html:23
-msgid "Article"
-msgstr "Articol"
+#: templates/lfs/portlets/cart.html:5 templates/lfs/portlets/cart.html:24
+msgid "Go to cart"
+msgstr "Mergi la coș"
 
-#: templates/lfs/portlets/cart.html:29
+#: templates/lfs/portlets/cart.html:13
+#, python-format
+msgid "%(amount)s Article"
+msgid_plural "%(amount)s Articles"
+msgstr[0] "%(amount)s articol"
+msgstr[1] "%(amount)s articole"
+msgstr[2] "%(amount)s de articole"
+
+#: templates/lfs/portlets/cart.html:19
 msgid "Cart is empty"
 msgstr "Coșul este gol"
 
-#: templates/lfs/portlets/delivery_time.html:12
+#: templates/lfs/portlets/delivery_time.html:11
 msgid "Deliverable"
 msgstr "Livrabil"
 
-#: templates/lfs/portlets/delivery_time.html:14
-#: templates/lfs/shipping/shipping_portlet.html:16
-#: templates/lfs/shipping/shipping_tag.html:11
+#: templates/lfs/portlets/delivery_time.html:13
+#: templates/lfs/shipping/shipping_portlet.html:15
+#: templates/lfs/shipping/shipping_tag.html:10
 msgid "Not deliverable"
 msgstr "Nu este livrabil"
 
-#: templates/lfs/portlets/delivery_time.html:18
-#: templates/lfs/shipping/shipping_tag.html:7
-msgid "Delivery time"
-msgstr "Timp de livrare"
+#: templates/lfs/portlets/filter.html:14
+msgid "active"
+msgstr "activ"
 
-#: templates/lfs/portlets/filter.html:69 templates/lfs/portlets/filter.html:74
-msgid "Up to"
+#: templates/lfs/portlets/filter.html:52 templates/lfs/portlets/filter.html:62
+msgid "Minimum price"
+msgstr "Preț minim"
+
+#: templates/lfs/portlets/filter.html:54 templates/lfs/portlets/filter.html:68
+msgid "Maximum price"
+msgstr "Preț maxim"
+
+#: templates/lfs/portlets/filter.html:96
+msgid "From"
+msgstr "De la"
+
+#: templates/lfs/portlets/filter.html:102
+msgid "To"
 msgstr "Până la"
 
-#: templates/lfs/portlets/filter.html:106
+#: templates/lfs/portlets/filter.html:181
+msgid "Manufacturer"
+msgstr "Producător"
+
+#: templates/lfs/portlets/filter.html:209
 msgid "Reset all filters"
 msgstr "Resetează toate filtrele"
 
@@ -868,7 +1141,7 @@ msgstr "Resetează toate filtrele"
 msgid "More information"
 msgstr "Mai multe informații"
 
-#: templates/lfs/portlets/related_products.html:8
+#: templates/lfs/portlets/related_products.html:7
 msgid "Related Products"
 msgstr "Produse conexe"
 
@@ -880,17 +1153,22 @@ msgstr "Topseller"
 msgid "All topseller"
 msgstr "Toți topseller-ii"
 
-#: templates/lfs/search/livesearch_results.html:43
+#: templates/lfs/reviews/rating_mail.html:4
+#: templates/lfs/reviews/rating_mail.txt:2
+msgid "Please, review the articles you've bought in our shop."
+msgstr ""
+"Te rugăm să evaluezi articolele pe care le-ai cumpărat în magazinul nostru."
+
+#: templates/lfs/search/livesearch_results.html:34
 msgid "All results"
 msgstr "Toate rezultatele"
 
-#: templates/lfs/search/livesearch_results.html:49
+#: templates/lfs/search/livesearch_results.html:43
 msgid "No products found"
 msgstr "Nu au fost găsite produse"
 
-#: templates/lfs/search/search_results.html:5
-#: templates/lfs/search/search_results.html:11
-#: templates/lfs/search/search_results.html:16
+#: templates/lfs/search/search_results.html:6
+#: templates/lfs/search/search_results.html:12
 msgid "Search results"
 msgstr "Rezultate căutare"
 
@@ -902,40 +1180,155 @@ msgstr "Ai căutat după"
 #, python-format
 msgid "1 product was found."
 msgid_plural "%(counter)s products were found."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "1 produs a fost găsit."
+msgstr[1] "%(counter)s produse au fost găsite."
+msgstr[2] "%(counter)s de produse au fost găsite."
 
-#: templates/lfs/search/search_results.html:44
-#: templates/tagging/product_list.html:13
-msgid "Image"
-msgstr "Imagine"
+#: templates/lfs_paypal/back_to_checkout.html:4
+msgid "Back to “Review & order”"
+msgstr "Înapoi la „Verifică și comandă”"
 
-#: templates/registration/password_reset_complete.html:4
-#: templates/registration/password_reset_complete.html:8
+#: templates/lfs_paypal/back_to_checkout.html:5
+#: templates/lfs_theme/addons/stripe_card_fields.html:27
+msgid "Choose another payment method"
+msgstr "Alege altă metodă de plată"
+
+#: templates/lfs_paypal/payment_cancelled.html:5
+#: templates/lfs_paypal/payment_cancelled.html:11
+msgid "Payment cancelled"
+msgstr "Plată anulată"
+
+#: templates/lfs_paypal/payment_cancelled.html:15
+msgid "You cancelled the payment at PayPal."
+msgstr "Ai anulat plata la PayPal."
+
+#: templates/lfs_paypal/payment_cancelled.html:16
+#: templates/lfs_paypal/payment_error.html:16
+msgid ""
+"Your order has not been sent yet and your cart is kept. You can try again or "
+"choose another payment method."
+msgstr ""
+"Comanda ta nu a fost încă trimisă, iar coșul rămâne păstrat. Poți încerca "
+"din nou sau poți alege altă metodă de plată."
+
+#: templates/lfs_paypal/payment_cancelled.html:20
+msgid "If you have any questions, please contact us."
+msgstr "Dacă ai întrebări, te rugăm să ne contactezi."
+
+#: templates/lfs_paypal/payment_error.html:5
+#: templates/lfs_paypal/payment_error.html:11
+msgid "The payment did not work"
+msgstr "Plata nu a reușit"
+
+#: templates/lfs_paypal/payment_error.html:15
+msgid "Your payment with PayPal could not be completed."
+msgstr "Plata ta cu PayPal nu a putut fi finalizată."
+
+#: templates/lfs_paypal/payment_error.html:20
+msgid "If the problem persists, please contact us."
+msgstr "Dacă problema persistă, te rugăm să ne contactezi."
+
+#: templates/lfs_theme/addons/bulk_prices.html:10
+msgid "Bulk discounts"
+msgstr "Reduceri de cantitate"
+
+#: templates/lfs_theme/addons/bulk_prices.html:11
+#, python-format
+msgid "from %(price)s"
+msgstr "de la %(price)s"
+
+#: templates/lfs_theme/addons/bulk_prices.html:19
+#, python-format
+msgid "from %(unit)s"
+msgstr "de la %(unit)s"
+
+#: templates/lfs_theme/addons/bulk_prices.html:22
+msgid "Discount"
+msgstr "Reducere"
+
+#: templates/lfs_theme/addons/cookie_consent_link.html:2
+msgid "Cookie settings"
+msgstr "Setări cookie"
+
+#: templates/lfs_theme/addons/samples.html:10
+msgid "Order a free sample"
+msgstr "Comandă o mostră gratuită"
+
+#: templates/lfs_theme/addons/stripe_card_fields.html:6
+msgid "Card number"
+msgstr "Numărul cardului"
+
+#: templates/lfs_theme/addons/stripe_card_fields.html:10
+msgid "Cardholder"
+msgstr "Titularul cardului"
+
+#: templates/lfs_theme/addons/stripe_card_fields.html:11
+msgid "Name on the card"
+msgstr "Numele de pe card"
+
+#: templates/lfs_theme/addons/stripe_card_fields.html:16
+msgid "Expiry date"
+msgstr "Data expirării"
+
+#: templates/lfs_theme/addons/stripe_card_fields.html:20
+msgid "CVC"
+msgstr "CVC"
+
+#: templates/lfs_theme/mobile_menu.html:6
+#: templates/lfs_theme/mobile_menu_item.html:12
+msgid "Close menu"
+msgstr "Închide meniul"
+
+#: templates/lfs_theme/mobile_menu_item.html:10
+msgid "Back"
+msgstr "Înapoi"
+
+#: templates/lfs_theme/mobile_menu_item.html:16
+#, python-format
+msgid "All in %(name)s"
+msgstr "Tot din %(name)s"
+
+#: templates/lfs_theme/order_list.html:7
+msgid "DATE_FORMAT"
+msgstr "DATE_FORMAT"
+
+#: templates/lfs_theme/star_rating.html:2 templates/reviews/review_form.html:33
+#, python-format
+msgid "%(score)s of 5 stars"
+msgstr "%(score)s din 5 stele"
+
+#: templates/lfs_theme/top_nav.html:3
+msgid "Main navigation"
+msgstr "Navigare principală"
+
+#: templates/registration/password_reset_complete.html:5
+#: templates/registration/password_reset_complete.html:23
 msgid "Password reset complete"
 msgstr "Resetarea parolei a fost încheiată"
 
-#: templates/registration/password_reset_complete.html:10
-msgid "Your password has been set. You may go ahead and log in now."
-msgstr "Parola ta a fost modificată. Poți sa continui și să te autentifici."
-
-#: templates/registration/password_reset_complete.html:12
-msgid "Log in"
-msgstr "Autentificare"
-
-#: templates/registration/password_reset_confirm.html:4
-#: templates/registration/password_reset_form.html:4
-#: templates/registration/password_reset_form.html:17
-#: templates/registration/password_reset_form.html:24
+#: templates/registration/password_reset_complete.html:16
+#: templates/registration/password_reset_confirm.html:5
+#: templates/registration/password_reset_confirm.html:16
+#: templates/registration/password_reset_done.html:16
+#: templates/registration/password_reset_form.html:5
+#: templates/registration/password_reset_form.html:18
+#: templates/registration/password_reset_form.html:25
 msgid "Password reset"
 msgstr "Resetare parolă"
 
-#: templates/registration/password_reset_confirm.html:10
+#: templates/registration/password_reset_complete.html:26
+msgid "Your password has been set. You may go ahead and log in now."
+msgstr "Parola ta a fost modificată. Poți sa continui și să te autentifici."
+
+#: templates/registration/password_reset_complete.html:29
+msgid "Log in"
+msgstr "Autentificare"
+
+#: templates/registration/password_reset_confirm.html:24
 msgid "Enter new password"
 msgstr "Introdu parola nouă"
 
-#: templates/registration/password_reset_confirm.html:12
+#: templates/registration/password_reset_confirm.html:27
 msgid ""
 "Please enter your new password twice so we can verify you typed it in "
 "correctly."
@@ -943,29 +1336,36 @@ msgstr ""
 "Te rog să introduci noua parola de două ori, pentur a putea verifica că ai "
 "introdus-o corect."
 
-#: templates/registration/password_reset_confirm.html:19
+#: templates/registration/password_reset_confirm.html:34
+msgid "New password:"
+msgstr "Noua parolă:"
+
+#: templates/registration/password_reset_confirm.html:43
+msgid "Confirm password:"
+msgstr "Confirmă parola:"
+
+#: templates/registration/password_reset_confirm.html:51
 msgid "Change my password"
 msgstr "Modifică-mi parola"
 
-#: templates/registration/password_reset_confirm.html:24
+#: templates/registration/password_reset_confirm.html:56
 msgid "Password reset unsuccessful"
 msgstr "Resetarea parolei nu a putut fi făcută"
 
-#: templates/registration/password_reset_confirm.html:26
+#: templates/registration/password_reset_confirm.html:59
 msgid ""
 "The password reset link was invalid, possibly because it has already been "
-"used.  Please request a new password reset."
+"used. Please request a new password reset."
 msgstr ""
-"Adresa de resetare a parolei a fost invalidă, poate că a fost deja folosită."
-" Te rog să efectuezi o nouă resetare de parolă."
+"Linkul pentru resetarea parolei este invalid, probabil pentru că a fost deja "
+"folosit. Te rugăm să soliciți o nouă resetare a parolei."
 
-#: templates/registration/password_reset_done.html:16
-#: templates/registration/password_reset_done.html:22
-#: templates/registration/password_reset_done.html:26
+#: templates/registration/password_reset_done.html:5
+#: templates/registration/password_reset_done.html:23
 msgid "Password reset successful"
 msgstr "Parola a fost resetată cu succes"
 
-#: templates/registration/password_reset_done.html:28
+#: templates/registration/password_reset_done.html:26
 msgid ""
 "We've e-mailed you instructions for setting your password to the e-mail "
 "address you submitted. You should be receiving it shortly."
@@ -999,40 +1399,43 @@ msgstr "Îți mulțumim că ai folosit site-ul nostru!"
 msgid "The %(site_name)s team"
 msgstr "Echipa %(site_name)s"
 
-#: templates/registration/password_reset_form.html:26
+#: templates/registration/password_reset_form.html:28
 msgid ""
-"Enter your e-mail address below, and we'll e-mail instructions for setting a"
-" new one."
+"Enter your e-mail address below, and we'll e-mail instructions for setting a "
+"new one."
 msgstr ""
 "Introdu mai jos adresa de email și îți vom trimite instrucțiuni pentru a "
 "alege una nouă."
 
-#: templates/registration/password_reset_form.html:33
-msgid "E-mail address:"
-msgstr "Adresa de email:"
-
-#: templates/registration/password_reset_form.html:35
+#: templates/registration/password_reset_form.html:36
 msgid "Reset my password"
 msgstr "Resetează-mi parola"
 
-#: templates/reviews/already_rated.html:9
+#: templates/reviews/already_rated.html:7
 msgid "Review"
 msgstr "Recenzie"
 
-#: templates/reviews/already_rated.html:10
-msgid "You have already rated for this product."
-msgstr "Ai notat deja acest produs"
+#: templates/reviews/already_rated.html:11
+#: templates/reviews/reviews_for_instance.html:45
+msgid "You have already rated this product."
+msgstr "Ai evaluat deja acest produs."
+
+#: templates/reviews/already_rated.html:13
+#: templates/reviews/review_form.html:60 templates/reviews/thank_you.html:27
+msgid "Back to the product"
+msgstr "Înapoi la produs"
 
 #: templates/reviews/review_form.html:8
 msgid "Add Review"
 msgstr "Adaugă recenzie"
 
-#: templates/reviews/review_form.html:8
-msgid "for"
-msgstr "pentru"
+#: templates/reviews/review_form.html:12
+#, python-format
+msgid "Add review for %(name)s"
+msgstr "Scrie o recenzie pentru %(name)s"
 
-#: templates/reviews/review_form.html:110
-#: templates/reviews/review_preview.html:10
+#: templates/reviews/review_form.html:62
+#: templates/reviews/review_preview.html:9
 msgid "Preview"
 msgstr "Previzualizare"
 
@@ -1048,61 +1451,163 @@ msgstr "Adresa ta de email"
 msgid "Your score"
 msgstr "Nota ta"
 
-#: templates/reviews/review_preview.html:38
+#: templates/reviews/review_preview.html:33
 msgid "Your comment"
 msgstr "Comentariul tău"
 
-#: templates/reviews/review_preview.html:69
+#: templates/reviews/review_preview.html:63
 msgid "Edit"
 msgstr "Editează"
 
-#: templates/reviews/review_preview.html:73
+#: templates/reviews/review_preview.html:64
 msgid "Submit"
 msgstr "Submite"
 
-#: templates/reviews/reviews_for_instance.html:5
-msgid "Reviews"
-msgstr "Recenzii"
+#: templates/reviews/reviews_for_instance.html:10
+#, python-format
+msgid "<strong>%(average)s</strong> of 5 · %(count)s review"
+msgid_plural "<strong>%(average)s</strong> of 5 · %(count)s reviews"
+msgstr[0] "<strong>%(average)s</strong> din 5 · %(count)s recenzie"
+msgstr[1] "<strong>%(average)s</strong> din 5 · %(count)s recenzii"
+msgstr[2] "<strong>%(average)s</strong> din 5 · %(count)s de recenzii"
 
-#: templates/reviews/reviews_for_instance.html:34
+#: templates/reviews/reviews_for_instance.html:18
+#: templates/reviews/reviews_for_instance.html:40
+msgid "Write a review"
+msgstr "Scrie o recenzie"
+
+#: templates/reviews/reviews_for_instance.html:38
 msgid "There are no ratings for this product. Be the first one!"
 msgstr "Nu există recenzii pentru acest produs. Fii tu primul!"
 
-#: templates/reviews/reviews_for_instance.html:39
-msgid "You have already rated"
-msgstr "Ai pus deja o notă"
-
-#: templates/reviews/reviews_for_instance.html:44
-msgid "Add review"
-msgstr "Adaugă recenzie"
-
 #: templates/reviews/thank_you.html:7
-msgid "Thank you"
-msgstr "Îți mulțumim"
+msgid "Thank you for your review!"
+msgstr "Îți mulțumim pentru recenzie!"
 
-#: templates/reviews/thank_you.html:11
-msgid "Go to the reviewed product"
-msgstr "Du-te la produsul evaluat"
+#: templates/reviews/thank_you.html:24
+msgid "Your review helps other customers to choose."
+msgstr "Recenzia ta îi ajută pe alți clienți să aleagă."
 
-#: templates/reviews/thank_you.html:14
-msgid "Go to Shop"
-msgstr "Du-te la magazin"
+#~ msgid "is a product of"
+#~ msgstr "este un produs al"
 
-#: templates/tagging/product_list.html:10
-msgid "Products for tag"
-msgstr "Produse pentru acest cuvânt cheie"
+#~ msgid "by"
+#~ msgstr "de către"
 
-#: templates/tagging/related_products_by_tags.html:4
-msgid "Related products by tag"
-msgstr "Produse cu legătură cu acest cuvânt cheie"
+#~ msgid "All rights reserved"
+#~ msgstr "Toate drepturile rezervate"
 
-#: templates/tagging/related_products_by_tags_portlet.html:4
-msgid "Products with same Tags"
-msgstr "Produse cu acelasi Cuvânt Cheie"
+#~ msgid "Distributed under the"
+#~ msgstr "Distribuit sub"
 
-#: templatetags/lfs_theme_tags.py:61
+#~ msgid "BSD-License"
+#~ msgstr "Licența BSD"
+
+#~ msgid "This products have been added to cart"
+#~ msgstr "Aceste produse au fost adăugate la coș"
+
+#~ msgid "Delete item"
+#~ msgstr "Șterge element"
+
+#~ msgid "Country"
+#~ msgstr "Țară"
+
+#~ msgid "Total delivery time"
+#~ msgstr "Total timp de livrare"
+
+#~ msgid "Pieces"
+#~ msgstr "Bucăți"
+
+#~ msgid "Back to overview"
+#~ msgstr "Înapoi la sumar"
+
+#~ msgid "Tags"
+#~ msgstr "Cuvinte cheie"
+
+#~ msgid "Tag cloud"
+#~ msgstr "Tag cloud"
+
+#~ msgid "of"
+#~ msgstr "de"
+
+#~ msgid "Next product"
+#~ msgstr "Produsul următor"
+
+#~ msgid "Price ascending"
+#~ msgstr "Preț ascendent"
+
+#~ msgid "Price descending"
+#~ msgstr "Preț descendent"
+
+#~ msgid "Name ascending"
+#~ msgstr "Nume ascendent"
+
+#~ msgid "Name descending"
+#~ msgstr "Nume descendent"
+
+#~ msgid "Details"
+#~ msgstr "Detalii"
+
+#~ msgid "Products"
+#~ msgstr "Produse"
+
+#~ msgid "Send request"
+#~ msgstr "Trimite cerere"
+
+#~ msgid "There is nothing to checkout"
+#~ msgstr "Nu există nimic pentru a putea închide comanda"
+
+#~ msgid "Only necessary when the payment method is direct debit"
+#~ msgstr "Necesar doar atunci când metoda de plată este prin debit direct"
+
+#~ msgid "Please enter your bank information"
+#~ msgstr "Te rog introdu informațiile bancare"
+
+#~ msgid "Submit order"
+#~ msgstr "Închide comanda"
+
+#~ msgid "Please use the following link if you want to pay now"
+#~ msgstr "Te rog să folosești linkul următor daca vrei să plătești chiar acum"
+
+#~ msgid "Pay"
+#~ msgstr "Plată"
+
+#~ msgid "You will find the same link on your order confirmation"
+#~ msgstr "Vei găsi același link și în confirmarea comenzii"
+
+#~ msgid "Old password:"
+#~ msgstr "Vechea parolă:"
+
+#~ msgid "Article"
+#~ msgstr "Articol"
+
+#~ msgid "Up to"
+#~ msgstr "Până la"
+
+#~ msgid "E-mail address:"
+#~ msgstr "Adresa de email:"
+
+#~ msgid "for"
+#~ msgstr "pentru"
+
+#~ msgid "You have already rated"
+#~ msgstr "Ai pus deja o notă"
+
+#~ msgid "Thank you"
+#~ msgstr "Îți mulțumim"
+
+#~ msgid "Go to Shop"
+#~ msgstr "Du-te la magazin"
+
+#~ msgid "Products for tag"
+#~ msgstr "Produse pentru acest cuvânt cheie"
+
+#~ msgid "Related products by tag"
+#~ msgstr "Produse cu legătură cu acest cuvânt cheie"
+
+#~ msgid "Products with same Tags"
+#~ msgstr "Produse cu acelasi Cuvânt Cheie"
+
 #, python-format
-msgid "%s tag needs no argument"
-msgstr "Cuvântul cheie %s nu necesită argumente"
-
-
+#~ msgid "%s tag needs no argument"
+#~ msgstr "Cuvântul cheie %s nu necesită argumente"
