@@ -174,7 +174,7 @@
                                     <th>{% trans 'Order' %}</th>
                                     <th>{% trans 'Created' %}</th>
                                     <th class="text-end">{% trans 'Total' %}</th>
-                                    <th>{% trans 'State' %}</th>
+                                    <th class="text-end">{% trans 'State' %}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -183,7 +183,7 @@
                                     <td><a href="{% url 'lfs_manage_order' order.id %}">{% if order.number %}{{ order.number }}{% else %}#{{ order.id }}{% endif %}</a></td>
                                     <td>{{ order.created|date:"SHORT_DATETIME_FORMAT" }}</td>
                                     <td class="text-end">{{ order.price|currency }}</td>
-                                    <td><span class="badge bg-primary-subtle text-primary">{{ order.get_state_display }}</span></td>
+                                    <td class="text-end"><span class="badge bg-primary-subtle text-primary">{{ order.get_state_display }}</span></td>
                                 </tr>
                                 {% endfor %}
                             </tbody>
