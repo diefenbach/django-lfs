@@ -102,6 +102,7 @@ class ProductListView(PermissionRequiredMixin, TemplateView):
                 "sub_type": product_filters.get("sub_type", ""),
                 "price_calculator": product_filters.get("price_calculator", ""),
                 "status": product_filters.get("status", ""),
+                "stock": product_filters.get("stock", ""),
             }
         )
 
@@ -223,6 +224,7 @@ class ProductTabMixin:
                 "sub_type": product_filters.get("sub_type", ""),
                 "price_calculator": product_filters.get("price_calculator", ""),
                 "status": product_filters.get("status", ""),
+                "stock": product_filters.get("stock", ""),
             }
         )
 
@@ -1659,7 +1661,7 @@ class ApplyProductFiltersView(PermissionRequiredMixin, FormView):
     permission_required = "core.manage_shop"
     form_class = ProductFilterForm
 
-    FILTER_KEYS = ("name", "sku", "sub_type", "price_calculator", "status")
+    FILTER_KEYS = ("name", "sku", "sub_type", "price_calculator", "status", "stock")
 
     def form_valid(self, form):
         """Save submitted filters to session and redirect."""

@@ -4,6 +4,30 @@ HISTORY
 1.9.1 (unreleased)
 ==================
 
+Added
+
+* Management: each user lays out their dashboard on a grid of four columns: which tiles they see, in which cell
+  and one to four columns wide; cells may stay free. ``Customize`` on the dashboard opens a sidebar with a switch
+  for every tile; the tiles can be dragged onto free cells or onto each other (they swap), and made wider or
+  narrower by dragging their left or right edge. ``Default`` restores the default layout. The layout is stored per
+  user in the new model ``lfs.manage.models.DashboardSettings`` (run ``migrate``). Tiles are entries of
+  ``lfs.manage.dashboard.tiles.TILES``; see the how-to "How to add a dashboard tile". The dashboard computes only the
+  tiles a user sees. By default all tiles but the top products and the new customers are shown, the two revenue
+  charts side by side.
+* Management: a dashboard tile "New customers of the last 30 days".
+* Management: a dashboard tile "Latest reviews": the 5 newest reviews with date, product, score and state.
+* Management: a dashboard tile "Shelf warmers": the 5 products with the most stock that did not sell for 90 days.
+* Management: a dashboard tile "Orders per day against the previous year", a chart of the last 30 days.
+* Management: a dashboard tile "Low stock": the 10 products with the least stock up to a threshold each user sets at
+  the tile (new field ``DashboardSettings.low_stock_threshold``, run ``migrate``).
+* Management: a dashboard tile "Greeting" at the top left: a greeting by the time of day, the weather at the shop's
+  new field ``City`` (from Open-Meteo, cached for half an hour) and what is to do today.
+* Management: the page scrolls while a dashboard tile is dragged near the top or bottom of the window.
+* Management: the Escape key leaves the customize mode of the dashboard.
+* Management: the order list can be filtered by the state "Open orders" (submitted, paid, prepared, payment failed
+  or flagged), the product list by "Out of stock". Each task of the greeting tile leads to its filtered list, and
+  the tile "Out of stock" to the products out of stock.
+
 Changed
 
 * Management: Bootstrap is built from the colours of the default theme (``_colors.scss``), so buttons, links,
@@ -21,12 +45,19 @@ Changed
 * Management: the help link (with a question mark icon) and a new user menu with the logout stand at the right
   edge of the header; the quick links are labelled "Quick links". The Shop menu no longer lists the Dashboard, which
   has its own link in the menu bar.
+* Management: the dashboard chart of the revenue per day ("Revenue per day against the previous year") shows the
+  same dates a year earlier as a grey column next to each of the last 30 days, in its tooltips and in its table of
+  values.
 
 Fixed
 
 * Management: the help link of the pages Actions, Delivery Times, Product Taxes, Featured, Topseller, Rating Mails
   and of the empty Pages, Properties, Products and Customers pages opens the page of the docs that describes them
   instead of the start page; on Environment it opens the Environment page instead of Miscellaneous.
+* A voucher that does not sum up is no longer taken off on top of discounts that sum up. Cart, checkout and order
+  now give the customer either the sum of the discounts (and voucher) that sum up or the single largest discount or
+  voucher that does not, whichever is more; a voucher left out this way is neither shown, stored on the order nor
+  counted as used.
 
 Removed
 

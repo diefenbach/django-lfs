@@ -24,6 +24,7 @@ class ShopDataForm(forms.ModelForm):
                 _("General"),
                 "name",
                 "shop_owner",
+                "city",
             ),
             Fieldset(
                 _("E-Mails"),
@@ -54,6 +55,7 @@ class ShopDataForm(forms.ModelForm):
         fields = (
             "name",
             "shop_owner",
+            "city",
             "from_email",
             "notification_emails",
             "description",
