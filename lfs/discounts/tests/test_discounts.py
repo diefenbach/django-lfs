@@ -2,6 +2,8 @@
 worth (absolute, a percentage of the cart or of the discounted products' lines), how their tax is split off, how
 discounts that sum up and those that do not are combined, and how they reach the order."""
 
+import datetime
+
 import pytest
 from django.core.cache import cache
 
@@ -15,10 +17,13 @@ from lfs.discounts.settings import DISCOUNT_TYPE_ABSOLUTE, DISCOUNT_TYPE_PERCENT
 from lfs.discounts.utils import get_discounts_data, get_valid_discounts
 from lfs.order.utils import add_order
 from lfs.tax.models import Tax
+from lfs.voucher.models import Voucher
+from lfs.voucher.settings import ABSOLUTE as VOUCHER_ABSOLUTE
 
 pytestmark = pytest.mark.usefixtures("shop")
 
 ABSOLUTE, PERCENTAGE = DISCOUNT_TYPE_ABSOLUTE, DISCOUNT_TYPE_PERCENTAGE
+TODAY = datetime.date.today()
 
 
 def add_to_cart(request, price: float, amount: int = 1) -> Product:
@@ -151,6 +156,42 @@ class TestCombiningDiscounts:
 
         assert (data["max_value"], [d["name"] for d in data["max_discounts"]]) == (12.0, ["Large"])
         assert data["summed_up_value"] == 0.0
+
+
+class TestCombiningDiscountsAndAVoucher:
+    """The customer gets the sum of the discounts (and the voucher) that sum up, or the single largest discount or
+    voucher that does not, whichever is more."""
+
+    @pytest.mark.parametrize(
+        "discounts, voucher, total, used_discounts, uses_voucher",
+        [
+            ([(5, True), (3, True)], (3, False), 92.0, ["A", "B"], False),
+            ([(5, True), (3, True)], (10, False), 90.0, [], True),
+            ([(5, True), (3, True)], (3, True), 89.0, ["A", "B"], True),
+            ([(5, True), (3, True), (6, False)], None, 92.0, ["A", "B"], False),
+            ([(5, True), (3, True), (9, False)], None, 91.0, ["C"], False),
+            ([(5, False)], (3, True), 95.0, ["A"], False),
+        ],
+    )
+    def test_the_cart_total_takes_whichever_gives_more(
+        self, request_, discounts, voucher, total, used_discounts, uses_voucher
+    ):
+        cart = cart_utils.create_cart(request_)
+        CartItem.objects.create(
+            cart=cart, product=Product.objects.create(name="Lamp", slug="lamp", price=100.0, active=True), amount=1
+        )
+        for name, (value, sums_up) in zip("ABC", discounts):
+            discount(name, value=float(value), sums_up=sums_up)
+        if voucher:
+            value, sums_up = voucher
+            Voucher.objects.create(
+                number="V", kind_of=VOUCHER_ABSOLUTE, value=value, sums_up=sums_up, start_date=TODAY, end_date=TODAY
+            )
+            request_.session["voucher"] = "V"
+
+        price, *_, use_voucher, applied = cart.get_order_data(request_)
+
+        assert (price, sorted(d["name"] for d in applied), use_voucher) == (total, used_discounts, uses_voucher)
 
 
 class TestDiscountsInTheOrder:
