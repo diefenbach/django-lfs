@@ -1,0 +1,880 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2009-2026, Kai Diefenbach, et al.
+# This file is distributed under the same license as the django-lfs package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-lfs 1.8\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 12:20+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: django-lfs\n"
+"Language: de\n"
+"Language-Team: German\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Products"
+msgstr "Produkte"
+
+msgid ""
+"This section describes the product management interface (``Catalog / "
+"Products``)."
+msgstr ""
+"Dieser Abschnitt beschreibt die Verwaltung der Produkte (``Katalog / "
+"Produkte``)."
+
+msgid "The Data tab of a product, with the product list on the left"
+msgstr "Der Tab Daten eines Produkts, links die Produktliste"
+
+msgid ""
+"On the left is the list of all products, on the right the selected "
+"product with its tabs."
+msgstr ""
+"Links steht die Liste aller Produkte, rechts das ausgewählte Produkt mit "
+"seinen Tabs."
+
+msgid "Product List"
+msgstr "Produktliste"
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid ""
+"Shows only products of the selected product type and price calculator. "
+"Click ``Apply`` to filter and ``Reset`` to show all products again."
+msgstr ""
+"Zeigt nur Produkte des gewählten Produkttyps und Preiskalkulators. "
+"Klicken Sie auf ``Anwenden``, um zu filtern, und auf ``Zurücksetzen``, um"
+" wieder alle Produkte anzuzeigen."
+
+msgid "Search"
+msgstr "Suchen"
+
+msgid "Filters the list by name or SKU."
+msgstr "Filtert die Liste nach Name oder Artikelnummer."
+
+msgid "Site Actions"
+msgstr "Schaltflächen der Seite"
+
+msgid "Add Product"
+msgstr "Produkt hinzufügen"
+
+msgid ""
+"Opens a dialog to add a product. Select its ``Subtype`` (the :ref:`type "
+"of the product <product_types_label>`: ``Standard``, ``Product with "
+"variants`` or ``Configurable product``), enter its ``Name`` and ``Slug``,"
+" and click ``Add Product``. The type cannot be changed later."
+msgstr ""
+"Öffnet einen Dialog, um ein Produkt hinzuzufügen. Wählen Sie seine "
+"``Produktart`` (die :ref:`Art des Produkts <product_types_label>`: "
+"``Standard``, ``Produkt mit Varianten`` oder ``Konfigurierbares "
+"Produkt``), geben Sie ``Name`` und ``Slug`` ein und klicken Sie auf "
+"``Produkt hinzufügen``. Die Produktart lässt sich später nicht mehr "
+"ändern."
+
+msgid "Delete Product"
+msgstr "Produkt löschen"
+
+msgid "Deletes the selected product, after a confirmation."
+msgstr "Löscht das ausgewählte Produkt nach einer Rückfrage."
+
+msgid "View Product"
+msgstr "Produkt ansehen"
+
+msgid "Opens the product in the shop."
+msgstr "Öffnet das Produkt im Shop."
+
+msgid "Tabs"
+msgstr "Tabs"
+
+msgid "Data"
+msgstr "Daten"
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid ""
+"Only active products are displayed to customers, can be found, and can be"
+" bought."
+msgstr ""
+"Nur aktive Produkte werden den Kunden angezeigt, lassen sich finden und "
+"kaufen."
+
+msgid "Name"
+msgstr "Name"
+
+msgid ""
+"The name of the product. It is displayed as the title of the product "
+"page, in overviews, and as part of the meta title."
+msgstr ""
+"Der Name des Produkts. Er wird als Titel der Produktseite, in Übersichten"
+" und als Teil des Meta Title angezeigt."
+
+msgid "Slug"
+msgstr "Slug"
+
+msgid "The last part of the product's URL. It must be unique."
+msgstr "Der letzte Teil der URL des Produkts. Er muss eindeutig sein."
+
+msgid "SKU"
+msgstr "Artikelnummer"
+
+msgid "Your unique product id."
+msgstr "Ihre eindeutige Artikelnummer des Produkts."
+
+msgid "Manufacturer"
+msgstr "Hersteller"
+
+msgid ""
+"The :doc:`manufacturer </user/management/shop/manufacturers>` of the "
+"product."
+msgstr "Der :doc:`Hersteller </user/management/shop/manufacturers>` des Produkts."
+
+msgid "SKU Manufacturer"
+msgstr "Artikelnummer Hersteller"
+
+msgid "The product id of the manufacturer (external SKU)."
+msgstr "Die Artikelnummer des Herstellers (externe Artikelnummer)."
+
+msgid "Price"
+msgstr "Preis"
+
+msgid ""
+"The price of the product. Whether it is net or gross depends on the price"
+" calculator (see below)."
+msgstr ""
+"Der Preis des Produkts. Ob er netto oder brutto ist, hängt vom "
+"Preiskalkulator ab (siehe unten)."
+
+msgid "Tax"
+msgstr "Mehrwertsteuer"
+
+msgid ""
+"The tax rate of the product. Whether it is included in the price or added"
+" to it depends on the price calculator."
+msgstr ""
+"Der Steuersatz des Produkts. Ob er im Preis enthalten ist oder "
+"aufgeschlagen wird, hängt vom Preiskalkulator ab."
+
+msgid "Price calculator"
+msgstr "Preiskalkulator"
+
+msgid ""
+"Determines how the price is calculated from the entered price and tax. "
+"Left empty, the product uses the :ref:`default price calculator of the "
+"shop <preferences_default_values>`."
+msgstr ""
+"Bestimmt, wie der Preis aus dem eingegebenen Preis und der Mehrwertsteuer"
+" berechnet wird. Bleibt das Feld leer, verwendet das Produkt den :ref"
+":`Standard-Preiskalkulator des Shops <preferences_default_values>`."
+
+msgid ""
+"LFS ships with two price calculators: ``Price includes tax`` (the entered"
+" price includes tax) and ``Price excludes tax`` (the entered price "
+"excludes tax). Add-ons can add more, for instance lfs-bulk-prices."
+msgstr ""
+"LFS bringt zwei Preiskalkulatoren mit: ``Preis brutto`` (der eingegebene "
+"Preis enthält die Mehrwertsteuer) und ``Preis netto`` (der eingegebene "
+"Preis enthält sie nicht). Add-ons können weitere hinzufügen, zum Beispiel"
+" lfs-bulk-prices."
+
+msgid "For sale / For sale price"
+msgstr "Im Angebot / Angebotspreis"
+
+msgid ""
+"If ``For sale`` is checked, the ``For sale price`` applies. The shop "
+"displays the standard price struck through and the for sale price "
+"emphasized."
+msgstr ""
+"Ist ``Im Angebot`` angehakt, gilt der ``Angebotspreis``. Der Shop zeigt "
+"den normalen Preis durchgestrichen und den Angebotspreis hervorgehoben "
+"an."
+
+msgid "Quantity field unit"
+msgstr "Einheit Anzahlfeld"
+
+msgid ""
+"Displayed before the quantity field on the product page and after the "
+"amount in the cart and in orders."
+msgstr ""
+"Wird auf der Produktseite vor dem Mengenfeld und im Warenkorb sowie in "
+"Bestellungen nach der Menge angezeigt."
+
+msgid "Type of quantity field"
+msgstr "Art des Anzahlfelds"
+
+msgid ""
+"``Integer``: the quantity is a whole number, decimal places are ignored. "
+"``Decimal 0.1``: the quantity has one decimal place. ``Decimal 0.01``: "
+"the quantity has two decimal places."
+msgstr ""
+"``Ganzzahl``: Die Menge ist eine ganze Zahl, Nachkommastellen werden "
+"ignoriert. ``Dezimalzahl 0,1``: Die Menge hat eine Nachkommastelle. "
+"``Dezimalzahl 0,01``: Die Menge hat zwei Nachkommastellen."
+
+msgid "Active base price"
+msgstr "Grundpreis aktivieren"
+
+msgid ""
+"If checked, the base price of the product is displayed on the product "
+"page and in category overviews."
+msgstr ""
+"Ist dies angehakt, wird der Grundpreis des Produkts auf der Produktseite "
+"und in Kategorieübersichten angezeigt."
+
+msgid "Base price unit"
+msgstr "Grundpreiseinheit"
+
+msgid "The unit displayed after the base price."
+msgstr "Die Einheit, die nach dem Grundpreis angezeigt wird."
+
+msgid "Base price amount"
+msgstr "Grundpreis Menge"
+
+msgid "The amount used to calculate the base price::"
+msgstr "Die Menge, mit der der Grundpreis berechnet wird::"
+
+msgid "Short description"
+msgstr "Kurzbeschreibung"
+
+msgid ""
+"A short description of the product, displayed in overviews like "
+"categories or the search result."
+msgstr ""
+"Eine kurze Beschreibung des Produkts, die in Übersichten wie Kategorien "
+"oder dem Suchergebnis angezeigt wird."
+
+msgid "Description"
+msgstr "Beschreibung"
+
+msgid "The detailed description of the product, displayed on the product page."
+msgstr ""
+"Die ausführliche Beschreibung des Produkts, die auf der Produktseite "
+"angezeigt wird."
+
+msgid "Static block"
+msgstr "Statischer Block"
+
+msgid ""
+"An optional :ref:`static block <static_blocks_concepts>` displayed on the"
+" product page."
+msgstr ""
+"Ein optionaler :ref:`statischer Block <static_blocks_concepts>`, der auf "
+"der Produktseite angezeigt wird."
+
+msgid "Product template"
+msgstr "Produktschablone"
+
+msgid "Decides how the content of the product page is structured."
+msgstr "Bestimmt, wie der Inhalt der Produktseite aufgebaut ist."
+
+msgid "Click ``Save Product Data`` to save the changes."
+msgstr "Klicken Sie auf ``Save Product Data``, um die Änderungen zu speichern."
+
+msgid "Configurable products"
+msgstr "Konfigurierbare Produkte"
+
+msgid "Have two more fields:"
+msgstr "Haben zwei weitere Felder:"
+
+msgid "Active price calculation"
+msgstr "Preisberechnung aktivieren"
+
+msgid ""
+"If checked, the price is calculated with the formula in ``Price "
+"Calculation``."
+msgstr ""
+"Ist dies angehakt, wird der Preis mit der Formel in ``Preisberechnung`` "
+"berechnet."
+
+msgid "Price Calculation"
+msgstr "Preisberechnung"
+
+msgid ""
+"A formula that calculates the price from the values the customer selects "
+"for the properties. If the formula fails, the product's price is taken."
+msgstr ""
+"Eine Formel, die den Preis aus den Werten berechnet, die der Kunde für "
+"die Eigenschaften wählt. Schlägt die Formel fehl, wird der Preis des "
+"Produkts genommen."
+
+msgid ""
+"This is an experimental feature. It could be replaced with something "
+"different in future."
+msgstr ""
+"Dies ist eine experimentelle Funktion. Sie könnte künftig durch etwas "
+"anderes ersetzt werden."
+
+msgid ""
+"The formula may hold numbers, ``+``, ``-``, ``*``, ``/`` and parentheses."
+" Separate every part with a space, and use these tokens for values::"
+msgstr ""
+"Die Formel darf Zahlen, ``+``, ``-``, ``*``, ``/`` und Klammern "
+"enthalten. Trennen Sie jeden Teil durch ein Leerzeichen und verwenden Sie"
+" für Werte diese Platzhalter::"
+
+msgid ""
+"Example: ``property(15) * product(price)`` multiplies the value of the "
+"property with the id 15 with the product's price."
+msgstr ""
+"Beispiel: ``property(15) * product(price)`` multipliziert den Wert der "
+"Eigenschaft mit der ID 15 mit dem Preis des Produkts."
+
+msgid "Variants"
+msgstr "Varianten"
+
+msgid ""
+"Have no tax and no quantity fields; they take them from their product. "
+"``Active for sale`` and ``Active base price`` have three values: "
+"``Standard`` takes the setting of the product, ``Yes`` and ``No`` set it "
+"for the variant (then with the for sale price, base price unit and amount"
+" of the variant)."
+msgstr ""
+"Haben weder Mehrwertsteuer noch Mengenfelder; sie übernehmen diese von "
+"ihrem Produkt. ``Im Angebot aktivieren`` und ``Grundpreis aktivieren`` "
+"haben drei Werte: ``Standard`` übernimmt die Einstellung des Produkts, "
+"``Ja`` und ``Nein`` legen sie für die Variante fest (dann mit dem "
+"Angebotspreis, der Grundpreiseinheit und der Grundpreis-Menge der "
+"Variante)."
+
+msgid "Categories"
+msgstr "Kategorien"
+
+msgid "Check all categories the product belongs to and click ``Save Categories``."
+msgstr ""
+"Haken Sie alle Kategorien an, zu denen das Produkt gehört, und klicken "
+"Sie auf ``Save Categories``."
+
+msgid ""
+"You can also :doc:`assign products to a category "
+"</user/management/catalog/categories>`."
+msgstr ""
+"Sie können auch :doc:`einer Kategorie Produkte zuordnen "
+"</user/management/catalog/categories>`."
+
+msgid "Images"
+msgstr "Bilder"
+
+msgid "The Images tab of a product"
+msgstr "Der Tab Bilder eines Produkts"
+
+msgid ""
+"The images are displayed on the product page. The first image is the "
+"default image of the product, also displayed in overviews like categories"
+" or the search result."
+msgstr ""
+"Die Bilder werden auf der Produktseite angezeigt. Das erste Bild ist das "
+"Standardbild des Produkts; es wird auch in Übersichten wie Kategorien "
+"oder dem Suchergebnis angezeigt."
+
+msgid "Add images"
+msgstr "Bilder hinzufügen"
+
+msgid ""
+"Under ``Add images`` choose one or more image files and click ``Upload "
+"images``."
+msgstr ""
+"Wählen Sie unter ``Bilder hinzufügen`` eine oder mehrere Bilddateien und "
+"klicken Sie auf ``Bilder hochladen``."
+
+msgid "Change images"
+msgstr "Bilder ändern"
+
+msgid ""
+"Change the ``Position``, the ``Title`` or the ``Alt Text`` (the text for "
+"screen readers and search engines) and click ``Save Changes``. Images "
+"with lower positions come first."
+msgstr ""
+"Ändern Sie ``Position``, ``Titel`` oder ``Alt-Text`` (den Text für "
+"Screenreader und Suchmaschinen) und klicken Sie auf ``Änderungen "
+"speichern``. Bilder mit kleinerer Position kommen zuerst."
+
+msgid "Delete images"
+msgstr "Bilder löschen"
+
+msgid "Select the images and click ``Delete Selected Images``."
+msgstr ""
+"Wählen Sie die Bilder aus und klicken Sie auf ``Ausgewählte Bilder "
+"löschen``."
+
+msgid "Attachments"
+msgstr "Anhänge"
+
+msgid ""
+"Attachments are files the customer can download on the product page, for "
+"instance data sheets."
+msgstr ""
+"Anhänge sind Dateien, die der Kunde auf der Produktseite herunterladen "
+"kann, zum Beispiel Datenblätter."
+
+msgid "Add attachments"
+msgstr "Anhänge hinzufügen"
+
+msgid ""
+"Under ``Add attachments`` choose one or more files and click ``Upload "
+"attachments``."
+msgstr ""
+"Wählen Sie unter ``Anhänge hinzufügen`` eine oder mehrere Dateien und "
+"klicken Sie auf ``Anhänge hochladen``."
+
+msgid "Change attachments"
+msgstr "Anhänge ändern"
+
+msgid ""
+"Change the ``Title``, the ``Description`` or the ``Position`` and click "
+"``Save Changes``."
+msgstr ""
+"Ändern Sie ``Titel``, ``Beschreibung`` oder ``Position`` und klicken Sie "
+"auf ``Änderungen speichern``."
+
+msgid "Delete attachments"
+msgstr "Anhänge löschen"
+
+msgid "Select the attachments and click ``Delete Selected Attachments``."
+msgstr ""
+"Wählen Sie die Anhänge aus und klicken Sie auf ``Ausgewählte Anhänge "
+"löschen``."
+
+msgid "Properties"
+msgstr "Eigenschaften"
+
+msgid ""
+"This tab assigns properties to the product (through property groups) and "
+"sets their values."
+msgstr ""
+"In diesem Tab ordnen Sie dem Produkt Eigenschaften zu (über "
+"Eigenschaftsgruppen) und legen ihre Werte fest."
+
+msgid ""
+"Under ``Select Property Groups`` select the groups of the product (hold "
+"Ctrl or Cmd to select several) and click ``Update property groups``."
+msgstr ""
+"Wählen Sie unter ``Eigenschaftsgruppen auswählen`` die Gruppen des "
+"Produkts (halten Sie Strg bzw. Cmd gedrückt, um mehrere auszuwählen) und "
+"klicken Sie auf ``Eigenschaftsgruppen aktualisieren``."
+
+msgid ""
+"Enter the values of the properties and save them. Depending on the "
+"property there are up to three kinds of values, each with its own button:"
+msgstr ""
+"Geben Sie die Werte der Eigenschaften ein und speichern Sie sie. Je nach "
+"Eigenschaft gibt es bis zu drei Arten von Werten, jede mit eigener "
+"Schaltfläche:"
+
+msgid "Default values"
+msgstr "Standardwerte"
+
+msgid "The values the product has; saved with ``Update default values``."
+msgstr ""
+"Die Werte, die das Produkt hat; gespeichert mit ``Standardwerte "
+"aktualisieren``."
+
+msgid "Filter values"
+msgstr "Filterwerte"
+
+msgid ""
+"The values used by the filters of the shop; saved with ``Update filter "
+"values``."
+msgstr ""
+"Die Werte, die die Filter des Shops verwenden; gespeichert mit "
+"``Filterwerte aktualisieren``."
+
+msgid "Displayed values"
+msgstr "Angezeigte Werte"
+
+msgid ""
+"The values displayed on the product page; saved with ``Update displayed "
+"values``."
+msgstr ""
+"Die Werte, die auf der Produktseite angezeigt werden; gespeichert mit "
+"``Angezeigte Werte aktualisieren``."
+
+msgid ""
+"For a product with variants the values of the variant properties are set "
+"on the ``Variants`` tab."
+msgstr ""
+"Bei einem Produkt mit Varianten werden die Werte der "
+"Varianteneigenschaften im Tab ``Varianten`` festgelegt."
+
+msgid ""
+"This tab manages the variants of a ``Product with variants`` and is only "
+"displayed for those."
+msgstr ""
+"Dieser Tab verwaltet die Varianten eines ``Produkt mit Varianten`` und "
+"wird nur bei solchen Produkten angezeigt."
+
+msgid "Local properties"
+msgstr "Lokale Eigenschaften"
+
+msgid ""
+"Properties that belong only to this product. Enter a name and click ``Add"
+" property``, then add its options (comma separated) with ``Add option``. "
+"The properties of the product's property groups (see ``Properties``) are "
+"offered as well."
+msgstr ""
+"Eigenschaften, die nur zu diesem Produkt gehören. Geben Sie einen Namen "
+"ein und klicken Sie auf ``Eigenschaft hinzufügen``, fügen Sie dann mit "
+"``Option hinzufügen`` ihre Optionen hinzu (durch Kommas getrennt). Die "
+"Eigenschaften aus den Eigenschaftsgruppen des Produkts (siehe "
+"``Eigenschaften``) werden ebenfalls angeboten."
+
+msgid "Local properties cannot be used for filtering."
+msgstr "Lokale Eigenschaften können nicht zum Filtern verwendet werden."
+
+msgid "Add Variants"
+msgstr "Varianten hinzufügen"
+
+msgid ""
+"Select an option for each property, or ``All`` to create a variant for "
+"every option, and click ``Add variants``. LFS creates a variant for every"
+" combination that does not exist yet; it gets the price of the product "
+"and the product's SKU with a number."
+msgstr ""
+"Wählen Sie für jede Eigenschaft eine Option oder ``Alle``, um für jede "
+"Option eine Variante anzulegen, und klicken Sie auf ``Varianten "
+"hinzufügen``. LFS legt für jede Kombination, die es noch nicht gibt, eine"
+" Variante an; sie erhält den Preis des Produkts und die Artikelnummer des"
+" Produkts mit einer angehängten Nummer."
+
+msgid "Variants list"
+msgstr "Liste der Varianten"
+
+msgid ""
+"Shows all variants with ``Position``, ``Active``, ``Slug``, ``SKU``, "
+"``Name``, ``Price`` and ``Default`` (the variant preselected on the "
+"product page). Change the values and click ``Save``; select variants and "
+"click ``Delete selected`` to delete them. Every other field of a variant "
+"is changed on its own page."
+msgstr ""
+"Zeigt alle Varianten mit ``Position``, ``Aktiv``, ``Slug``, "
+"``Artikelnummer``, ``Name``, ``Preis`` und ``Standard`` (der Variante, "
+"die auf der Produktseite vorausgewählt ist). Ändern Sie die Werte und "
+"klicken Sie auf ``Speichern``; um Varianten zu löschen, wählen Sie sie "
+"aus und klicken Sie auf ``Ausgewählte löschen``. Alle anderen Felder "
+"einer Variante ändern Sie auf ihrer eigenen Seite."
+
+msgid "Category variant"
+msgstr "Kategorievariante"
+
+msgid ""
+"Which variant the category overviews display: ``Default`` (the default "
+"variant), ``Cheapest price``, ``Cheapest base price``, ``Cheapest "
+"prices`` (cheapest price and cheapest base price), or a selected variant."
+" Click ``Change category variant`` to save."
+msgstr ""
+"Welche Variante die Kategorieübersichten anzeigen: ``Standard`` (die "
+"Standardvariante), ``Günstigster Preis``, ``Günstigster Grundpreis``, "
+"``Günstigste Preise`` (günstigster Preis und günstigster Grundpreis) oder"
+" eine ausgewählte Variante. Klicken Sie zum Speichern auf "
+"``Kategorievariante ändern``."
+
+msgid "Display type"
+msgstr "Ansichtsart"
+
+msgid ""
+"How the product page offers the variants: ``List`` shows all variants in "
+"a list, ``Select`` shows a select box per property; if the customer "
+"selects a combination that does not exist, the shop says so. Click "
+"``Change variant display type`` to save."
+msgstr ""
+"Wie die Produktseite die Varianten anbietet: ``Liste`` zeigt alle "
+"Varianten in einer Liste, ``Auswahlbox`` zeigt eine Auswahlbox pro "
+"Eigenschaft; wählt der Kunde eine Kombination, die es nicht gibt, weist "
+"der Shop darauf hin. Klicken Sie zum Speichern auf ``Ansichtsart für "
+"Varianten ändern``."
+
+msgid "Accessories"
+msgstr "Zubehör"
+
+msgid ""
+":ref:`Accessories <marketing_concepts_accessories>` are products that can"
+" be bought together with this product."
+msgstr ""
+":ref:`Zubehör <marketing_concepts_accessories>` sind Produkte, die "
+"zusammen mit diesem Produkt gekauft werden können."
+
+msgid "Add accessories"
+msgstr "Zubehör hinzufügen"
+
+msgid ""
+"In the section ``Products`` (searchable by name and SKU) select the "
+"products and click ``Add as Accessories``."
+msgstr ""
+"Wählen Sie im Bereich ``Produkte`` (nach Name und Artikelnummer "
+"durchsuchbar) die Produkte aus und klicken Sie auf ``Als Zubehör "
+"hinzufügen``."
+
+msgid "Change accessories"
+msgstr "Zubehör ändern"
+
+msgid ""
+"In the section ``Accessories`` change the ``Position`` (lower numbers "
+"come first) and the ``Quantity`` (the amount the customer adds to the "
+"cart with the accessory) and click ``Save Changes``."
+msgstr ""
+"Ändern Sie im Bereich ``Zubehör`` die ``Position`` (kleinere Zahlen "
+"kommen zuerst) und die ``Menge`` (die Menge, die der Kunde mit dem "
+"Zubehör in den Warenkorb legt) und klicken Sie auf ``Änderungen "
+"speichern``."
+
+msgid "Remove accessories"
+msgstr "Zubehör entfernen"
+
+msgid ""
+"In the section ``Accessories`` select the products and click ``Remove "
+"Selected``."
+msgstr ""
+"Wählen Sie im Bereich ``Zubehör`` die Produkte aus und klicken Sie auf "
+"``Ausgewählte entfernen``."
+
+msgid "Related products"
+msgstr "Zugehörige Produkte"
+
+msgid ""
+":ref:`Related products <marketing_concepts_related_products>` are shown "
+"to customers who view this product."
+msgstr ""
+":ref:`Zugehörige Produkte <marketing_concepts_related_products>` werden "
+"Kunden angezeigt, die sich dieses Produkt ansehen."
+
+msgid "Add related products"
+msgstr "Zugehörige Produkte hinzufügen"
+
+msgid ""
+"In the section ``Products`` select the products and click ``Add as "
+"Related``."
+msgstr ""
+"Wählen Sie im Bereich ``Produkte`` die Produkte aus und klicken Sie auf "
+"``Als ähnliche Produkte hinzufügen``."
+
+msgid "Remove related products"
+msgstr "Zugehörige Produkte entfernen"
+
+msgid ""
+"In the section ``Related Products`` select the products and click "
+"``Remove Selected``."
+msgstr ""
+"Wählen Sie im Bereich ``Zugehörige Produkte`` die Produkte aus und "
+"klicken Sie auf ``Ausgewählte entfernen``."
+
+msgid "Stock"
+msgstr "Lagerdaten"
+
+msgid "The Stock tab of a product"
+msgstr "Der Tab Lagerdaten eines Produkts"
+
+msgid ""
+"This tab holds the dimensions, the stock amount, and the delivery data of"
+" the product. Click ``Save Stock Data`` to save the changes."
+msgstr ""
+"Dieser Tab enthält die Maße, den Lagerbestand und die Lieferdaten des "
+"Produkts. Klicken Sie auf ``Save Stock Data``, um die Änderungen zu "
+"speichern."
+
+msgid "Dimensions & Weight"
+msgstr "Maße & Gewicht"
+
+msgid ""
+"The values relevant for shipping, i.e. of the product in its package: "
+"``Weight``, ``Width``, ``Height`` and ``Length``."
+msgstr ""
+"Die für den Versand maßgeblichen Werte, also die des verpackten Produkts:"
+" ``Gewicht``, ``Breite``, ``Höhe`` und ``Länge``."
+
+msgid "Stock Management"
+msgstr "Lagerverwaltung"
+
+msgid "Manage stock amount"
+msgstr "Verwaltung des Lagerbestandes"
+
+msgid ""
+"If checked, the stock amount decreases when the product is bought, and "
+"customers can buy at most the ``Stock amount``."
+msgstr ""
+"Ist dies angehakt, sinkt der Lagerbestand, wenn das Produkt gekauft wird,"
+" und Kunden können höchstens den ``Lagerbestand`` kaufen."
+
+msgid "Stock amount"
+msgstr "Lagerbestand"
+
+msgid "The amount of the product in stock."
+msgstr "Die Menge des Produkts, die auf Lager ist."
+
+msgid "Delivery"
+msgstr "Lieferung"
+
+msgid "Deliverable"
+msgstr "Lieferbar"
+
+msgid "If unchecked, customers see the product but cannot put it into the cart."
+msgstr ""
+"Ist dies nicht angehakt, sehen Kunden das Produkt, können es aber nicht "
+"in den Warenkorb legen."
+
+msgid "Manual delivery time / Delivery time"
+msgstr "Manuelle Lieferzeit / Lieferzeit"
+
+msgid ""
+"By default the delivery time comes from the shipping method that applies "
+"to the product. Check ``Manual delivery time`` and select a ``Delivery "
+"time`` to set it for this product."
+msgstr ""
+"Standardmäßig stammt die Lieferzeit von der Lieferart, die für das "
+"Produkt gilt. Haken Sie ``Manuelle Lieferzeit`` an und wählen Sie eine "
+"``Lieferzeit``, um sie für dieses Produkt festzulegen."
+
+msgid "Order time"
+msgstr "Dauer Bestellung"
+
+msgid ""
+"The time from ordering the product to having it in stock again, when it "
+"is out of stock."
+msgstr ""
+"Die Zeit von der Bestellung des Produkts bis es wieder auf Lager ist, "
+"wenn es ausverkauft ist."
+
+msgid "Ordered at"
+msgstr "Bestellt am"
+
+msgid "The date when the **shop owner** ordered the product."
+msgstr "Das Datum, an dem der **Shopbetreiber** das Produkt bestellt hat."
+
+msgid ""
+"If ``Order time`` and ``Ordered at`` are given, the delivery time is "
+"calculated from these two fields and the delivery time of the product."
+msgstr ""
+"Sind ``Dauer Bestellung`` und ``Bestellt am`` angegeben, wird die "
+"Lieferzeit aus diesen beiden Feldern und der Lieferzeit des Produkts "
+"berechnet."
+
+msgid "Packing"
+msgstr "Verpackungseinheit"
+
+msgid "Active packing"
+msgstr "Verpackungseinheit aktivieren"
+
+msgid ""
+"If checked, the product is sold only in packings. For variants: "
+"``Standard`` takes the setting of the product, ``Yes`` and ``No`` set it "
+"for the variant."
+msgstr ""
+"Ist dies angehakt, wird das Produkt nur in Verpackungseinheiten verkauft."
+" Bei Varianten übernimmt ``Standard`` die Einstellung des Produkts, "
+"``Ja`` und ``Nein`` legen sie für die Variante fest."
+
+msgid "Amount per packing"
+msgstr "Anzahl pro Verpackungseinheit"
+
+msgid "The amount of products per packing."
+msgstr "Die Anzahl der Produkte pro Verpackungseinheit."
+
+msgid "Packing unit"
+msgstr "Einheit der Verpackungseinheit"
+
+msgid "The unit of the packing, displayed after the amount."
+msgstr "Die Einheit der Verpackungseinheit, die nach der Anzahl angezeigt wird."
+
+msgid "SEO"
+msgstr "SEO"
+
+msgid ""
+"This tab is used to optimize the product page for search engines. Click "
+"``Save SEO Data`` to save the changes."
+msgstr ""
+"In diesem Tab optimieren Sie die Produktseite für Suchmaschinen. Klicken "
+"Sie auf ``Save SEO Data``, um die Änderungen zu speichern."
+
+msgid "Meta title"
+msgstr "Meta Title"
+
+msgid ""
+"Displayed in the title tag of the product page. By default the name of "
+"the product."
+msgstr ""
+"Wird im Title-Tag der Produktseite angezeigt. Standardmäßig der Name des "
+"Produkts."
+
+msgid "Meta keywords"
+msgstr "Meta Keywords"
+
+msgid "Displayed in the meta keywords tag of the product page."
+msgstr "Wird im Meta-Keywords-Tag der Produktseite angezeigt."
+
+msgid "Meta description"
+msgstr "Meta Description"
+
+msgid "Displayed in the meta description tag of the product page."
+msgstr "Wird im Meta-Description-Tag der Produktseite angezeigt."
+
+msgid "You can use these placeholders in the fields:"
+msgstr "Diese Platzhalter können Sie in den Feldern verwenden:"
+
+msgid "<name>"
+msgstr "<name>"
+
+msgid "The name of the product."
+msgstr "Der Name des Produkts."
+
+msgid "<short-description>"
+msgstr "<short-description>"
+
+msgid ""
+"The short description of the product (only in meta keywords and meta "
+"description)."
+msgstr ""
+"Die Kurzbeschreibung des Produkts (nur in Meta Keywords und Meta "
+"Description)."
+
+msgid "Portlets"
+msgstr "Portlets"
+
+msgid "This tab is used to assign :term:`portlets` to the product."
+msgstr "In diesem Tab ordnen Sie dem Produkt :term:`Portlets <portlets>` zu."
+
+msgid "Blocked parent slots"
+msgstr "Geblockte Slots"
+
+msgid ""
+"By default the product inherits the portlets of its category. To block "
+"them, check the slots and click ``Save blocked parent slots``."
+msgstr ""
+"Standardmäßig erbt das Produkt die Portlets seiner Kategorie. Um sie zu "
+"blockieren, haken Sie die Slots an und klicken Sie auf ``Geblockte Slots "
+"speichern``."
+
+msgid "Slots"
+msgstr "Slots"
+
+msgid ""
+"Lists the portlets assigned directly to the product, per slot. Click the "
+"pencil to edit a portlet and the trash can to delete it. Drag a portlet "
+"to change its position or to move it to the other slot."
+msgstr ""
+"Listet die Portlets, die dem Produkt direkt zugeordnet sind, pro Slot "
+"auf. Klicken Sie auf den Stift, um ein Portlet zu bearbeiten, und auf den"
+" Papierkorb, um es zu löschen. Ziehen Sie ein Portlet, um seine Position "
+"zu ändern oder es in den anderen Slot zu verschieben."
+
+msgid "Add portlet"
+msgstr "Portlet hinzufügen"
+
+msgid "Select the ``Portlet Type`` and click ``Add portlet``."
+msgstr "Wählen Sie den ``Portlet-Typ`` und klicken Sie auf ``Portlet hinzufügen``."
+
+msgid "See Also"
+msgstr "Siehe auch"
+
+msgid ":ref:`Products in general <products_concepts>`"
+msgstr ":ref:`Produkte allgemein <products_concepts>`"
+
+msgid ":ref:`Portlets in general <portlets_concepts>`"
+msgstr ":ref:`Portlets allgemein <portlets_concepts>`"
+
+msgid ":ref:`Properties in general <properties_concepts>`"
+msgstr ":ref:`Eigenschaften allgemein <properties_concepts>`"
+

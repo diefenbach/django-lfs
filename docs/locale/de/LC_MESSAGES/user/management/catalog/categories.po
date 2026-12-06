@@ -1,0 +1,338 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2009-2026, Kai Diefenbach, et al.
+# This file is distributed under the same license as the django-lfs package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-lfs 1.8\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 12:20+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: django-lfs\n"
+"Language: de\n"
+"Language-Team: German\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Categories"
+msgstr "Kategorien"
+
+msgid ""
+"This section describes the category management interface (``Catalog / "
+"Categories``)."
+msgstr ""
+"Dieser Abschnitt beschreibt die Verwaltung der Kategorien (``Katalog / "
+"Kategorien``)."
+
+msgid "The Data tab of a category, with the category tree on the left"
+msgstr "Der Tab Daten einer Kategorie, links der Kategoriebaum"
+
+msgid ""
+"On the left is the tree of all categories, on the right the selected "
+"category with its tabs."
+msgstr ""
+"Links steht der Baum aller Kategorien, rechts die ausgewählte Kategorie "
+"mit ihren Tabs."
+
+msgid "Site Actions"
+msgstr "Schaltflächen der Seite"
+
+msgid "Add Top Category"
+msgstr "Hauptkategorie hinzufügen"
+
+msgid "Adds a category to the root of the catalog."
+msgstr "Fügt eine Kategorie auf der obersten Ebene des Katalogs hinzu."
+
+msgid "Add Category"
+msgstr "Kategorie hinzufügen"
+
+msgid "Adds a sub category to the selected category."
+msgstr "Fügt der ausgewählten Kategorie eine Unterkategorie hinzu."
+
+msgid "Delete Category"
+msgstr "Kategorie löschen"
+
+msgid "Deletes the selected category, after a confirmation."
+msgstr "Löscht die ausgewählte Kategorie nach einer Rückfrage."
+
+msgid "View Category"
+msgstr "Kategorie ansehen"
+
+msgid "Opens the category in the shop."
+msgstr "Öffnet die Kategorie im Shop."
+
+msgid "Category Tree"
+msgstr "Kategoriebaum"
+
+msgid "Search"
+msgstr "Suchen"
+
+msgid "Filters the tree by the name of the category."
+msgstr "Filtert den Baum nach dem Namen der Kategorie."
+
+msgid "Expand all / Collapse all"
+msgstr "Alle Kategorien aufklappen / Alle Kategorien zuklappen"
+
+msgid "The buttons beside the heading open or close all branches of the tree."
+msgstr ""
+"Die Schaltflächen neben der Überschrift klappen alle Zweige des Baums auf"
+" oder zu."
+
+msgid "Move categories"
+msgstr "Kategorien verschieben"
+
+msgid ""
+"Click the lock button beside the heading to switch on drag and drop, then"
+" drag a category by its handle to its new place, also into another "
+"category. Click the button again to lock the tree."
+msgstr ""
+"Klicken Sie auf das Schloss neben der Überschrift, um Drag & Drop "
+"einzuschalten, und ziehen Sie dann eine Kategorie an ihrem Griff an die "
+"neue Stelle, auch in eine andere Kategorie. Ein erneuter Klick auf die "
+"Schaltfläche sperrt den Baum wieder."
+
+msgid "Tabs"
+msgstr "Tabs"
+
+msgid "Data"
+msgstr "Daten"
+
+msgid "Name"
+msgstr "Name"
+
+msgid ""
+"The name of the category. It is displayed in several places, e.g. in "
+"category overviews and on top of the category page."
+msgstr ""
+"Der Name der Kategorie. Er wird an mehreren Stellen angezeigt, zum "
+"Beispiel in Kategorieübersichten und oben auf der Kategorieseite."
+
+msgid "Slug"
+msgstr "Slug"
+
+msgid "The unique last part of the category's URL."
+msgstr "Der eindeutige letzte Teil der URL der Kategorie."
+
+msgid "Short description"
+msgstr "Kurzbeschreibung"
+
+msgid "A short description of the category, used in overviews."
+msgstr "Eine kurze Beschreibung der Kategorie, die in Übersichten verwendet wird."
+
+msgid "Description"
+msgstr "Beschreibung"
+
+msgid "The detailed description of the category, displayed on the category page."
+msgstr ""
+"Die ausführliche Beschreibung der Kategorie, die auf der Kategorieseite "
+"angezeigt wird."
+
+msgid "Exclude from navigation"
+msgstr "Von Navigation ausschließen"
+
+msgid "If checked, the category is not displayed in the navigation of the shop."
+msgstr ""
+"Ist dies angehakt, wird die Kategorie nicht in der Navigation des Shops "
+"angezeigt."
+
+msgid "Image"
+msgstr "Bild"
+
+msgid ""
+"The image of the category, displayed in category overviews and on the "
+"category page."
+msgstr ""
+"Das Bild der Kategorie, das in Kategorieübersichten und auf der "
+"Kategorieseite angezeigt wird."
+
+msgid "Static block Above / Static block Below"
+msgstr "Statischer Block oben / Statischer Block unten"
+
+msgid ""
+"An optional :ref:`static block <static_blocks_concepts>`, displayed above"
+" resp. below the products or sub categories on the category page."
+msgstr ""
+"Ein optionaler :ref:`statischer Block <static_blocks_concepts>`, der auf "
+"der Kategorieseite über bzw. unter den Produkten oder Unterkategorien "
+"angezeigt wird."
+
+msgid "Click ``Save Category Data`` to save the changes."
+msgstr "Klicken Sie auf ``Save Category Data``, um die Änderungen zu speichern."
+
+msgid "View"
+msgstr "Ansicht"
+
+msgid "The View tab of a category"
+msgstr "Der Tab Ansicht einer Kategorie"
+
+msgid "Category template"
+msgstr "Kategorie-Schablone"
+
+msgid ""
+"Decides whether the category page displays the products of the category "
+"(``Category with products``) or its sub categories (``Category with "
+"subcategories``). A theme can provide more templates."
+msgstr ""
+"Bestimmt, ob die Kategorieseite die Produkte der Kategorie (``Kategorie "
+"mit Produkten``) oder ihre Unterkategorien (``Kategorie mit "
+"Unterkategorien``) anzeigt. Ein Theme kann weitere Schablonen mitbringen."
+
+msgid "Show all products"
+msgstr "Alle Produkte anzeigen"
+
+msgid ""
+"If checked, the category page displays also the products of all sub "
+"categories; otherwise only the products assigned directly to the "
+"category."
+msgstr ""
+"Ist dies angehakt, zeigt die Kategorieseite auch die Produkte aller "
+"Unterkategorien an, sonst nur die Produkte, die der Kategorie direkt "
+"zugeordnet sind."
+
+msgid "Click ``Save View Settings`` to save the changes."
+msgstr "Klicken Sie auf ``Save View Settings``, um die Änderungen zu speichern."
+
+msgid "Products"
+msgstr "Produkte"
+
+msgid "This tab assigns products to the category and removes them."
+msgstr ""
+"In diesem Tab ordnen Sie der Kategorie Produkte zu und entfernen sie "
+"wieder."
+
+msgid ""
+"The Products tab of a category: all products on the left, the assigned "
+"products on the right"
+msgstr ""
+"Der Tab Produkte einer Kategorie: links alle Produkte, rechts die "
+"zugeordneten Produkte"
+
+msgid "Add products"
+msgstr "Produkte hinzufügen"
+
+msgid ""
+"Select the products in the section ``Products`` and click ``Add to "
+"Category``."
+msgstr ""
+"Wählen Sie die Produkte im Bereich ``Produkte`` aus und klicken Sie auf "
+"``Zur Kategorie hinzufügen``."
+
+msgid "Remove products"
+msgstr "Produkte entfernen"
+
+msgid ""
+"Select the products in the section ``Assigned Products`` and click "
+"``Remove from Category``."
+msgstr ""
+"Wählen Sie die Produkte im Bereich ``Zugeordnete Produkte`` aus und "
+"klicken Sie auf ``Aus Kategorie entfernen``."
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid ""
+"Above both sections you can search products by name or SKU and filter "
+"them by category and manufacturer."
+msgstr ""
+"Über beiden Bereichen können Sie Produkte nach Name oder Artikelnummer "
+"suchen und nach Kategorie und Hersteller filtern."
+
+msgid "SEO"
+msgstr "SEO"
+
+msgid "This tab is used to optimize the category page for search engines."
+msgstr "In diesem Tab optimieren Sie die Kategorieseite für Suchmaschinen."
+
+msgid "Meta title"
+msgstr "Meta Title"
+
+msgid ""
+"Displayed in the title tag of the category page. The default is "
+"``<name>``, the name of the category."
+msgstr ""
+"Wird im Title-Tag der Kategorieseite angezeigt. Standard ist ``<name>``, "
+"der Name der Kategorie."
+
+msgid "Meta description"
+msgstr "Meta Description"
+
+msgid "Displayed in the meta description tag of the category page."
+msgstr "Wird im Meta-Description-Tag der Kategorieseite angezeigt."
+
+msgid "Meta keywords"
+msgstr "Meta Keywords"
+
+msgid "Displayed in the meta keywords tag of the category page."
+msgstr "Wird im Meta-Keywords-Tag der Kategorieseite angezeigt."
+
+msgid "You can use these placeholders in the fields:"
+msgstr "Diese Platzhalter können Sie in den Feldern verwenden:"
+
+msgid "<name>"
+msgstr "<name>"
+
+msgid "The name of the category."
+msgstr "Der Name der Kategorie."
+
+msgid "<short-description>"
+msgstr "<short-description>"
+
+msgid ""
+"The short description of the category (only in meta keywords and meta "
+"description)."
+msgstr ""
+"Die Kurzbeschreibung der Kategorie (nur in Meta Keywords und Meta "
+"Description)."
+
+msgid "Click ``Save SEO Settings`` to save the changes."
+msgstr "Klicken Sie auf ``Save SEO Settings``, um die Änderungen zu speichern."
+
+msgid "Portlets"
+msgstr "Portlets"
+
+msgid "This tab is used to assign :term:`portlets` to the category."
+msgstr "In diesem Tab ordnen Sie der Kategorie :term:`Portlets <portlets>` zu."
+
+msgid "Blocked parent slots"
+msgstr "Geblockte Slots"
+
+msgid ""
+"By default the category inherits the portlets of its parent category. To "
+"block them, check the slots and click ``Save blocked parent slots``."
+msgstr ""
+"Standardmäßig erbt die Kategorie die Portlets ihrer übergeordneten "
+"Kategorie. Um sie zu blockieren, haken Sie die Slots an und klicken Sie "
+"auf ``Geblockte Slots speichern``."
+
+msgid "Slots"
+msgstr "Slots"
+
+msgid ""
+"Lists the portlets assigned directly to the category, per slot. Click the"
+" pencil to edit a portlet and the trash can to delete it. Drag a portlet "
+"to change its position or to move it to the other slot."
+msgstr ""
+"Listet die Portlets, die der Kategorie direkt zugeordnet sind, pro Slot "
+"auf. Klicken Sie auf den Stift, um ein Portlet zu bearbeiten, und auf den"
+" Papierkorb, um es zu löschen. Ziehen Sie ein Portlet, um seine Position "
+"zu ändern oder es in den anderen Slot zu verschieben."
+
+msgid "Add portlet"
+msgstr "Portlet hinzufügen"
+
+msgid "Select the ``Portlet Type`` and click ``Add portlet``."
+msgstr "Wählen Sie den ``Portlet-Typ`` und klicken Sie auf ``Portlet hinzufügen``."
+
+msgid "See also"
+msgstr "Siehe auch"
+
+msgid ":ref:`Categories in general <categories_concepts>`"
+msgstr ":ref:`Kategorien allgemein <categories_concepts>`"
+
+msgid ":ref:`Portlets in general <portlets_concepts>`"
+msgstr ":ref:`Portlets allgemein <portlets_concepts>`"
+
