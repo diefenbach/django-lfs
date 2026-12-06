@@ -24,7 +24,8 @@ Delete Property
 
     .. warning::
 
-        All values assigned to products for this property get lost.
+        All values assigned to products for this property get lost, and so do the values of this property stored
+        with the items of existing orders.
 
 .. _properties_management_tabs:
 

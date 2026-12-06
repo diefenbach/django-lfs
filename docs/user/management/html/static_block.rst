@@ -20,7 +20,8 @@ Add Static Block
     Adds a static block.
 
 Delete Static Block
-    Deletes the selected static block, after a confirmation.
+    Deletes the selected static block, after a confirmation. It disappears from the start page, the categories and
+    the products that display it.
 
 Preview Static Block
     Shows the static block in a dialog.

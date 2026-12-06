@@ -18,6 +18,11 @@ Add Tax
 Delete Tax
     Deletes the selected product tax, after a confirmation.
 
+    .. warning::
+
+        The tax is removed from all products, shipping methods, payment methods, discounts and vouchers that use
+        it; they have no tax afterwards. Assign another tax to them before you delete it.
+
 View Shop
     Opens the shop.
 

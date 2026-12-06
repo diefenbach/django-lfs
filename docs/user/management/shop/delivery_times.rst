@@ -15,7 +15,8 @@ Add Delivery Time
     Adds a delivery time.
 
 Delete Delivery Time
-    Deletes the selected delivery time, after a confirmation.
+    Deletes the selected delivery time, after a confirmation. Products, shipping methods and the shop's default
+    delivery time (see :doc:`preferences`) that use it are left without a delivery time.
 
 View Shop
     Opens the shop.
