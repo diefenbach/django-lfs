@@ -280,11 +280,19 @@ class TestConfigurableProducts:
     @pytest.fixture
     def shirt(self, tax: Tax):
         """A configurable shirt (5) with a colour (Red costs 2 more) and a length in cm (50 to 80 in steps of 10).
-        Another property, "Packaging", has an option "Without box" that lowers the price by 4."""
+        Another property, "Packaging", has an option "Without box" that lowers the price by 4; it belongs to a group
+        of another product."""
         group = PropertyGroup.objects.create(name="Shirts")
-        colour = Property.objects.create(name="colour", title="Colour", type=PROPERTY_SELECT_FIELD)
+        colour = Property.objects.create(name="colour", title="Colour", type=PROPERTY_SELECT_FIELD, configurable=True)
         length = Property.objects.create(
-            name="length", title="Length", type=PROPERTY_NUMBER_FIELD, unit="cm", unit_min=50, unit_max=80, unit_step=10
+            name="length",
+            title="Length",
+            type=PROPERTY_NUMBER_FIELD,
+            unit="cm",
+            unit_min=50,
+            unit_max=80,
+            unit_step=10,
+            configurable=True,
         )
         for prop in (colour, length):
             GroupsPropertiesRelation.objects.create(group=group, property=prop)
@@ -293,10 +301,23 @@ class TestConfigurableProducts:
         )
         group.products.set([shirt])
         red = PropertyOption.objects.create(property=colour, name="Red", price=2)
-        packaging = Property.objects.create(name="packaging", title="Packaging", type=PROPERTY_SELECT_FIELD)
+        packaging = Property.objects.create(
+            name="packaging", title="Packaging", type=PROPERTY_SELECT_FIELD, configurable=True
+        )
         without_box = PropertyOption.objects.create(property=packaging, name="Without box", price=-4)
+        box_group = PropertyGroup.objects.create(name="Boxes")
+        GroupsPropertiesRelation.objects.create(group=box_group, property=packaging)
+        box_group.products.set(
+            [
+                Product.objects.create(
+                    name="Box", slug="box", price=5, tax=tax, active=True, sub_type=CONFIGURABLE_PRODUCT
+                )
+            ]
+        )
         return {
             "product": shirt,
+            "group": group,
+            "box_group": box_group,
             "colour": f"property-{group.pk}-{colour.pk}",
             "length": f"property-{group.pk}-{length.pk}",
             "red": red,
@@ -362,6 +383,47 @@ class TestConfigurableProducts:
 
         prices = [round(item.get_product_price_gross(request_), 2) for item in CartItem.objects.all()]
         assert prices in ([], [5.0])  # refused, or the foreign option ignored
+
+    @pytest.mark.parametrize("group", ["box_group", "group", "local"])
+    def test_an_attacker_cannot_lower_the_price_with_a_property_of_another_product(self, anon, request_, shirt, group):
+        """The foreign property is sent with its own group, with the shirt's group, and as local property (group 0)."""
+        group_id = 0 if group == "local" else shirt[group].pk
+        packaging = shirt["without_box"].property
+        add(
+            anon,
+            shirt["product"],
+            **{
+                shirt["colour"]: shirt["red"].pk,
+                shirt["length"]: "60",
+                f"property-{group_id}-{packaging.pk}": shirt["without_box"].pk,
+            },
+        )
+
+        item = CartItem.objects.get()
+        assert item.get_product_price_gross(request_) == pytest.approx(7)
+        assert not item.properties.filter(property=packaging).exists()
+
+    @pytest.mark.parametrize("key", ["property-1", "property-1-2-3", "property-"])
+    def test_an_attacker_sending_a_malformed_property_field_gets_no_server_error(self, anon, request_, shirt, key):
+        response = add(anon, shirt["product"], **{shirt["colour"]: shirt["red"].pk, shirt["length"]: "60", key: "1"})
+
+        assert response.status_code == 302
+        assert CartItem.objects.get().get_product_price_gross(request_) == pytest.approx(7)
+
+    def test_a_property_of_another_product_in_a_stored_cart_item_does_not_change_the_price(self, request_, shirt):
+        """A cart item stored before add_to_cart checked the properties must not keep the foreign property's price."""
+        item = CartItem.objects.create(cart=Cart.objects.create(session="old"), product=shirt["product"], amount=1)
+        CartItemPropertyValue.objects.create(
+            cart_item=item, property=shirt["red"].property, property_group=shirt["group"], value=str(shirt["red"].pk)
+        )
+        CartItemPropertyValue.objects.create(
+            cart_item=item,
+            property=shirt["without_box"].property,
+            property_group=shirt["box_group"],
+            value=str(shirt["without_box"].pk),
+        )
+
+        assert item.get_product_price_gross(request_) == pytest.approx(7)
 
 
 class TestForgedPrices:

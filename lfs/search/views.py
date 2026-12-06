@@ -19,6 +19,8 @@ from lfs.catalog.settings import VARIANT
 from lfs.core.utils import lfs_pagination
 
 SEARCH_FIELDS = ("name", "short_description", "description", "manufacturer__name", "sku_manufacturer")
+# Longer search terms are cut: no product text needs more, and SQLite refuses LIKE patterns over 50,000 bytes.
+MAX_QUERY_LENGTH = 200
 
 
 def product_search_query(q: str) -> Q:
@@ -41,8 +43,9 @@ def product_search_query(q: str) -> Q:
 
 
 def livesearch(request: HttpRequest, template_name: str = "lfs/search/livesearch_results.html") -> HttpResponse:
-    """Return the first five active products matching GET ``q`` as rendered HTML inside JSON, for the search box."""
-    q = request.GET.get("q", "")
+    """Return the first five active products matching GET ``q`` (cut to MAX_QUERY_LENGTH characters) as rendered HTML
+    inside JSON, for the search box."""
+    q = request.GET.get("q", "")[:MAX_QUERY_LENGTH]
 
     if q == "":
         result = json.dumps(
@@ -76,10 +79,10 @@ def livesearch(request: HttpRequest, template_name: str = "lfs/search/livesearch
 
 
 def search(request: HttpRequest, template_name: str = "lfs/search/search_results.html") -> HttpResponse:
-    """Returns the search result according to given query (via get request)
+    """Returns the search result according to given query (via get request, cut to MAX_QUERY_LENGTH characters)
     ordered by the globally set sorting.
     """
-    q = request.GET.get("q", "")
+    q = request.GET.get("q", "")[:MAX_QUERY_LENGTH]
 
     if q == "":
         return render(

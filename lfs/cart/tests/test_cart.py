@@ -61,8 +61,10 @@ def product(tax):
 def shirt():
     """A configurable shirt with a colour (Red costs 2 more) and a printed text."""
     group = PropertyGroup.objects.create(name="T-Shirts")
-    colour = Property.objects.create(name="colour", title="Colour", type=PROPERTY_SELECT_FIELD, position=1)
-    text = Property.objects.create(name="text", title="Text", type=PROPERTY_TEXT_FIELD, position=2)
+    colour = Property.objects.create(
+        name="colour", title="Colour", type=PROPERTY_SELECT_FIELD, position=1, configurable=True
+    )
+    text = Property.objects.create(name="text", title="Text", type=PROPERTY_TEXT_FIELD, position=2, configurable=True)
     for prop in (colour, text):
         GroupsPropertiesRelation.objects.create(group=group, property=prop)
     shirt = Product.objects.create(name="Shirt", slug="shirt", price=5, active=True, sub_type=CONFIGURABLE_PRODUCT)
@@ -169,7 +171,7 @@ class TestAdding:
 
     def test_variants_of_a_configurable_product_are_kept_apart(self, client):
         group = PropertyGroup.objects.create(name="T-Shirts")
-        length = Property.objects.create(name="Length", type=PROPERTY_TEXT_FIELD)
+        length = Property.objects.create(name="Length", type=PROPERTY_TEXT_FIELD, configurable=True)
         GroupsPropertiesRelation.objects.create(group=group, property=length)
         shirt = Product.objects.create(name="Shirt", slug="shirt", price=5, active=True, sub_type=CONFIGURABLE_PRODUCT)
         group.products.set([shirt])
@@ -236,7 +238,14 @@ class TestConfigurableNumbers:
         fields = {}
         for name, low, high in (("Width", 0.6, 1.6), ("Height", 1, 2)):
             prop = Property.objects.create(
-                name=name, title=name, type=PROPERTY_NUMBER_FIELD, unit="m", unit_min=low, unit_max=high, unit_step=0.1
+                name=name,
+                title=name,
+                type=PROPERTY_NUMBER_FIELD,
+                unit="m",
+                unit_min=low,
+                unit_max=high,
+                unit_step=0.1,
+                configurable=True,
             )
             GroupsPropertiesRelation.objects.create(group=group, property=prop)
             fields[name] = f"property-{group.pk}-{prop.pk}"

@@ -153,6 +153,9 @@ JUNK_REQUESTS = [
     pytest.param("get", "/search/", {"q": NULL}, id="search-null-byte"),
     pytest.param("get", "/search/", {"q": UNICODE}, id="search-unicode"),
     pytest.param("get", "/search/", {"q": LONG}, id="search-long"),
+    # SQLite refuses a LIKE pattern over 50,000 bytes ("LIKE or GLOB pattern too complex").
+    pytest.param("get", "/search/", {"q": "x" * 100_000}, id="search-huge"),
+    pytest.param("get", "/livesearch/", {"q": "x" * 100_000}, id="livesearch-huge"),
     pytest.param("get", "/livesearch/", {"q": NULL + UNICODE}, id="livesearch-null-byte-unicode"),
     pytest.param("get", "/product/%E6%97%A5%E6%9C%AC-%C3%A4/", {}, id="product-unicode-slug"),
     pytest.param("get", f"/product/{LONG}/", {}, id="product-long-slug"),

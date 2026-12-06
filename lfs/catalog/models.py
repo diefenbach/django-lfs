@@ -1689,6 +1689,21 @@ class Product(models.Model):
 
         return properties
 
+    def get_configurable_property_keys(self) -> set[tuple[str, str]]:
+        """
+        Returns the (property group id, property id) pairs of the configurable properties, as strings and with "0"
+        as group of a local property, as the product page names its fields ``property-<group id>-<property id>``.
+        The cart accepts and prices only these properties.
+        """
+        keys = set()
+        for entry in self.get_configurable_properties():
+            # get_configurable_properties returns a dict for a group's property, but the bare local property.
+            if isinstance(entry, dict):
+                keys.add((str(entry["property_group"].pk), str(entry["property"].pk)))
+            else:
+                keys.add(("0", str(entry.pk)))
+        return keys
+
     def get_sku(self):
         """
         Returns the sku of the product. Takes care whether the product is a

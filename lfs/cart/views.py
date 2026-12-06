@@ -23,7 +23,7 @@ import lfs.voucher.utils
 import lfs.discounts.utils
 from lfs.caching.utils import lfs_get_object_or_404
 from lfs.core.signals import cart_changed
-from lfs.catalog.models import Product, PropertyGroup
+from lfs.catalog.models import Product
 from lfs.catalog.models import Property
 from lfs.cart import utils as cart_utils
 from lfs.cart.models import CartItem
@@ -356,7 +356,8 @@ def add_to_cart(request: HttpRequest, product_id: int | str | None = None) -> Ht
     page and fill the customer's cart.
 
     A product with variants puts its default variant into the cart. Raises Http404 for a product that is not for
-    sale or a product with variants without an active variant. Invalid property values (a number outside min/max/step, a
+    sale or a product with variants without an active variant. Only the configurable properties of the product are
+    taken; a field for a property of another product or group is ignored. Invalid property values (a number outside min/max/step, a
     value that is no option of a select property) add nothing and return the errors: as JSON with status 422 if the
     client accepts JSON, else as a message on the product page. The amounts of the product and the chosen
     accessories are limited to their stock, with a message. After adding, a client that accepts JSON gets the URL of
@@ -388,23 +389,18 @@ def add_to_cart(request: HttpRequest, product_id: int | str | None = None) -> Ht
     properties_dict = {}
     errors: dict[str, str] = {}
     if product.is_configurable_product():
+        configurable_property_keys = product.get_configurable_property_keys()
         for key, value in request.POST.items():
             if key.startswith("property-"):
                 try:
                     property_group_id, property_id = key.split("-")[1:]
-                except IndexError:
+                except ValueError:
                     continue
 
-                try:
-                    prop = Property.objects.get(pk=property_id)
-                except Property.DoesNotExist:
+                # Only the properties the product page offers; one of another product or group is ignored.
+                if (property_group_id, property_id) not in configurable_property_keys:
                     continue
-
-                if property_group_id != "0":
-                    try:
-                        PropertyGroup.objects.get(pk=property_group_id)
-                    except PropertyGroup.DoesNotExist:
-                        continue
+                prop = Property.objects.get(pk=property_id)
 
                 if prop.is_number_field:
                     value, error = _number_property_value(prop, value)
