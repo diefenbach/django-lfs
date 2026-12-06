@@ -25,7 +25,7 @@ from lfs.checkout.views import (
 )
 from lfs.voucher.models import Voucher
 from lfs.voucher.settings import MESSAGES
-from lfs.voucher.utils import set_current_voucher_number
+from lfs.voucher.utils import release_voucher_reservation, set_current_voucher_number
 
 
 def copy_address(address):
@@ -250,7 +250,8 @@ def set_voucher(request: HttpRequest) -> JsonResponse:
     """Applies the voucher with the posted number to the cart, if it is effective, and returns the updated cart and
     voucher snippets with a message in the shop's language as JSON.
 
-    Each refused number (unknown or not effective) is counted in the session; after ``MAX_REFUSED_VOUCHERS`` within
+    An applied number releases the reservation of the voucher entered before, if the cart holds one. Each refused
+    number (unknown or not effective) is counted in the session; after ``MAX_REFUSED_VOUCHERS`` within
     an hour every number is refused without being looked up until the oldest of them is an hour old.
     """
     voucher_number = request.POST.get("voucher")
@@ -270,6 +271,7 @@ def set_voucher(request: HttpRequest) -> JsonResponse:
             is_valid_voucher, message = voucher.is_effective(request, cart)
 
         if is_valid_voucher:
+            release_voucher_reservation(request)
             set_current_voucher_number(request, voucher_number)
         else:
             refused.append(time.time())
@@ -289,8 +291,10 @@ def set_voucher(request: HttpRequest) -> JsonResponse:
 def delete_voucher(request: HttpRequest) -> JsonResponse:
     """Removes the voucher from the customer's session and returns the updated cart and voucher snippets as JSON.
 
-    POST only (405 otherwise), so a link or image on a foreign page cannot remove it.
+    POST only (405 otherwise), so a link or image on a foreign page cannot remove it. Releases the voucher's
+    reservation, if the cart holds one.
     """
+    release_voucher_reservation(request)
     set_current_voucher_number(request, "")
 
     return JsonResponse(

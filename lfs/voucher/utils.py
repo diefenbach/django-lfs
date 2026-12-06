@@ -1,9 +1,20 @@
 # python imports
+import datetime
 import secrets
+from typing import TYPE_CHECKING
+
+# django imports
+from django.db import transaction
+from django.db.models import F
+from django.http import HttpRequest
+from django.utils import timezone
 
 # lfs imports
-from .models import VoucherOptions
+from .models import RESERVATION_MINUTES, Voucher, VoucherOptions, VoucherReservation
 from .settings import MESSAGES
+
+if TYPE_CHECKING:
+    from lfs.cart.models import Cart
 
 
 def create_voucher_number() -> str:
@@ -68,3 +79,69 @@ def get_voucher_data(request, cart):
         "voucher_number": voucher_number,
         "voucher_message": voucher_message,
     }
+
+
+def reserve_voucher(request: HttpRequest) -> bool:
+    """Reserve the voucher of the customer's cart before the order is created or paid, and return whether checkout may
+    go on.
+
+    ``process_payment`` calls it first on every path (order before payment, payment before order, no payment module),
+    so no order can take a use that another customer paying at a provider holds. A payment module that starts the
+    payment in a view of its own calls it there before asking the provider. ``add_order`` then consumes the
+    reservation and counts the use without checking the limit, even when the reservation expired after
+    ``RESERVATION_MINUTES`` (the customer may have paid already).
+
+    Returns True when the cart uses no voucher (and releases a reservation it may hold) or when its voucher is
+    reserved; reserving again refreshes the cart's reservation. Returns False when the voucher's uses and the active
+    reservations of other carts reach its limit: then the cart's reservation is deleted and the voucher removed from
+    the session, so check and pay shows the order without it. The caller must not create an order or start the
+    payment then. Locks the
+    voucher's row while counting, so two customers cannot reserve the last use at the same time.
+    """
+    from lfs.cart.utils import get_cart
+
+    cart = get_cart(request)
+    if cart is None:
+        return True
+
+    *_, voucher_data, _discounts_data, use_voucher, _discounts = cart.get_order_data(request)
+    if not use_voucher:
+        VoucherReservation.objects.filter(cart=cart).delete()
+        return True
+
+    with transaction.atomic():
+        voucher = Voucher.objects.select_for_update().get(pk=voucher_data["voucher"].pk)
+        if voucher.limit:
+            since = timezone.now() - datetime.timedelta(minutes=RESERVATION_MINUTES)
+            reserved = voucher.reservations.filter(created__gt=since).exclude(cart=cart).count()
+            if voucher.used_amount + reserved >= voucher.limit:
+                VoucherReservation.objects.filter(cart=cart).delete()
+                delete_current_voucher_number(request)
+                return False
+        VoucherReservation.objects.update_or_create(cart=cart, defaults={"voucher": voucher, "created": timezone.now()})
+    return True
+
+
+def release_voucher_reservation(request: HttpRequest) -> None:
+    """Delete the voucher reservation of the customer's cart, if it holds one, so other customers can use the voucher.
+
+    Called when the customer removes or changes the voucher. A payment module that is paid before the order is created calls it when the customer cancels the payment at the
+    provider; without that the voucher stays reserved for ``RESERVATION_MINUTES``.
+    """
+    from lfs.cart.utils import get_cart
+
+    cart = get_cart(request)
+    if cart is not None:
+        VoucherReservation.objects.filter(cart=cart).delete()
+
+
+def redeem_voucher(voucher: Voucher, cart: "Cart") -> bool:
+    """Count one use of ``voucher`` for the order of ``cart`` and return whether it was counted.
+
+    When the cart holds a reservation of the voucher (the customer paid at a provider) the use is always counted, even
+    beyond the limit, and the reservation is deleted. Otherwise ``Voucher.redeem`` counts it only while a use is left.
+    """
+    if VoucherReservation.objects.filter(cart=cart, voucher=voucher).delete()[0]:
+        Voucher.objects.filter(pk=voucher.pk).update(used_amount=F("used_amount") + 1, last_used_date=timezone.now())
+        return True
+    return voucher.redeem()

@@ -1058,6 +1058,10 @@ msgstr "Es wurden zu viele ungültige Gutscheinnummern eingegeben. Bitte versuch
 msgid "Your shipping or payment method has been changed, please check your order."
 msgstr "Ihre Liefermethode oder Zahlungsweise wurde geändert, bitte prüfen Sie Ihre Bestellung."
 
+#: payment/utils.py
+msgid "The voucher has been used up meanwhile, please check your order."
+msgstr "Der Gutschein ist inzwischen aufgebraucht, bitte prüfen Sie Ihre Bestellung."
+
 #: checkout/views.py:98 customer/views.py:114
 msgid "You have been registered and logged in."
 msgstr "Sie sind nun registriert und angemeldet."
