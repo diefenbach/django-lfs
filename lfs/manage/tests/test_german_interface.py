@@ -19,10 +19,11 @@ def test_category_tabs_and_breadcrumb_are_german(authenticated_client, category,
     response = authenticated_client.get(reverse("lfs_manage_category", args=[category.pk]))
 
     texts = nav_texts(response.content.decode())
-    for german in ("Daten", "Ansicht", "Produkte", "SEO", "Verwaltung", "Kategorien"):
+    for german in ("Daten", "Ansicht", "Produkte", "SEO", "Kategorien"):
         assert german in texts
-    for english in ("Data", "View", "Seo", "Manage", "Categories"):
+    for english in ("Data", "View", "Seo", "Categories"):
         assert english not in texts
+    assert "Verwaltung" not in texts
 
 
 def test_category_tabs_stay_english_in_an_english_shop(authenticated_client, category, settings):
@@ -31,8 +32,9 @@ def test_category_tabs_stay_english_in_an_english_shop(authenticated_client, cat
     response = authenticated_client.get(reverse("lfs_manage_category", args=[category.pk]))
 
     texts = nav_texts(response.content.decode())
-    for english in ("Data", "View", "Products", "SEO", "Manage", "Categories"):
+    for english in ("Data", "View", "Products", "SEO", "Categories"):
         assert english in texts
+    assert "Manage" not in texts
 
 
 def test_product_form_labels_are_german(authenticated_client, settings):

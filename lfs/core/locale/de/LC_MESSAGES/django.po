@@ -2143,35 +2143,6 @@ msgstr "Aktionen"
 msgid "Search"
 msgstr "Suchen"
 
-#: manage/templates/manage/actions/action.html:46
-#: manage/templates/manage/carts/cart.html:107
-#: manage/templates/manage/categories/category.html:61
-#: manage/templates/manage/customer_taxes/customer_tax.html:30
-#: manage/templates/manage/customers/customer.html:128
-#: manage/templates/manage/delivery_times/delivery_time.html:43
-#: manage/templates/manage/discounts/discount.html:44
-#: manage/templates/manage/featured/featured.html:9
-#: manage/templates/manage/images/images.html:20
-#: manage/templates/manage/manufacturers/manufacturer.html:43
-#: manage/templates/manage/orders/order.html:132
-#: manage/templates/manage/pages/page.html:47
-#: manage/templates/manage/payment_methods/payment_method.html:30
-#: manage/templates/manage/payment_methods/payment_price_criteria.html:13
-#: manage/templates/manage/product_taxes/tax.html:31
-#: manage/templates/manage/products/product.html:116
-#: manage/templates/manage/properties/property.html:43
-#: manage/templates/manage/property_groups/property_group.html:43
-#: manage/templates/manage/review_mails/review_mails.html:10
-#: manage/templates/manage/reviews/review.html:94
-#: manage/templates/manage/shipping_methods/shipping_method.html:30
-#: manage/templates/manage/shop/shop.html:14
-#: manage/templates/manage/static_blocks/static_block.html:45
-#: manage/templates/manage/tools/tools.html:13
-#: manage/templates/manage/topsellers/topseller.html:9
-#: manage/templates/manage/voucher/voucher_group.html:45
-msgctxt "breadcrumb"
-msgid "Manage"
-msgstr "Verwaltung"
 
 #: manage/templates/manage/actions/action.html:59
 msgid "Add action"
