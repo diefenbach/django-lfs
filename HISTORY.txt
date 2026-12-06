@@ -6,6 +6,12 @@ HISTORY
 
 Changed
 
+* The translations of the shop and the management are complete in all languages: Chinese (simplified and
+  traditional), Czech, Dutch, French, Italian, Polish, Romanian, Russian and Spanish (Spain and Mexico) were brought
+  up to date with the current texts. Apart from German they were largely machine-assisted and are not reviewed by
+  native speakers.
+* German: the environment page calls a Python package "Paket" instead of "Verpackungseinheit"; texts no longer used
+  are removed from the German catalog.
 * Management: in German, the help link leads to the German docs (``https://docs.django-lfs.com/de/``), as long as
   ``LFS_DOCS`` keeps its default.
 * Management: the help link (with a question mark icon) and a new user menu with the logout stand at the right
