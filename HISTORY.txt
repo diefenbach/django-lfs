@@ -11,7 +11,8 @@ Added
 Changed
 
 * Management: the header with the menu stays at the top of the window while a page scrolls.
-* Management: the Dashboard and Shop links stand in the menu next to the other entries instead of on the right.
+* Management: the Dashboard link and a "Go to shop" link (opens the shop in a new tab) stand in the menu next to
+  the other entries instead of on the right.
 
 Fixed
 
