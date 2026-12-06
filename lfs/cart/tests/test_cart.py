@@ -490,6 +490,24 @@ class TestTheCart:
         assert [d["name"] for d in response.context["discounts"]] == ["Summer"]
         assert (response.context["display_voucher"], response.context["voucher_number"]) == (True, "AAAA")
 
+    def test_leaves_out_a_voucher_that_does_not_sum_up_when_the_summing_discounts_give_more(self, client, product):
+        for name, value in (("Summer", 5), ("Loyalty", 3)):
+            Discount.objects.create(name=name, active=True, value=value, type=DISCOUNT_TYPE_ABSOLUTE, sums_up=True)
+        Voucher.objects.create(
+            number="AAAA", kind_of=ABSOLUTE, value=3, sums_up=False, start_date=TODAY, end_date=TODAY
+        )
+        add(client, product, 10)
+        session = client.session
+        session["voucher"] = "AAAA"
+        session.save()
+
+        response = client.get(reverse("lfs_cart"))
+
+        assert sorted(d["name"] for d in response.context["discounts"]) == ["Loyalty", "Summer"]
+        assert response.context["display_voucher"] is False
+        # 10 x 10.00, less 5 + 3; not less the voucher's 3 on top
+        assert "Total: 92.00 EUR" in " ".join(response.content.decode().split())
+
 
 class TestRefreshing:
     @pytest.fixture
