@@ -276,12 +276,11 @@ def test_revenue_per_month_of_the_last_12_months_against_the_previous_year(manag
     assert (months[-1]["revenue"], months[-1]["previous"]) == (50, 30)
     assert (months[5]["revenue"], months[5]["previous"]) == (0, 0)
     chart = response.content.decode().split('id="monthly-revenue-chart"')[1].split("<details")[0]
-    # Two lines: this year and the previous year, scaled to the best month of both (January, 100) at the top.
-    this_year = chart.split('class="this-year" points="')[1].split('"')[0].split()
-    previous_year = chart.split('class="previous-year" points="')[1].split('"')[0].split()
-    assert (len(this_year), len(previous_year)) == (12, 12)
-    assert this_year[0].endswith(",6")
-    assert previous_year[5].endswith(",54")
+    # A pair of columns per month, the previous year next to this year, scaled to the best month of both (January,
+    # 100) reaching the top; a month without revenue has no height.
+    assert (chart.count('class="this-year"'), chart.count('class="previous-year"')) == (12, 12)
+    assert months[0]["height"] == 48 and months[0]["previous_height"] == round(48 * 40 / 100)
+    assert months[5]["height"] == 0
     assert ">Jan<" in chart and ">Dec<" in chart
     assert "100.00 EUR" in chart
 

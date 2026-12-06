@@ -39,7 +39,7 @@ CHART_DAYS = 30
 # below the top edge, a day without revenue CHART_PADDING above the bottom edge.
 CHART_STEP = 20
 MONTH_CHART_MONTHS = 12
-MONTH_CHART_STEP = 52
+MONTH_CHART_STEP = 48
 CHART_HEIGHT = 60
 CHART_PADDING = 6
 LATEST_ORDERS = 10
@@ -109,24 +109,25 @@ class Revenue(TypedDict):
 
 
 class MonthRevenue(TypedDict):
-    """The revenue of one month and of the same month a year earlier, with their points in the monthly chart
-    (``x``; ``y`` for this year, ``previous_y`` for the previous year)."""
+    """The revenue of one month and of the same month a year earlier, with their columns in the monthly chart: the
+    month's group starts at ``x``; ``y`` and ``height`` are this year's column, ``previous_y`` and
+    ``previous_height`` the previous year's."""
 
     month: datetime.date
     revenue: float
     previous: float
     x: int
     y: int
+    height: int
     previous_y: int
+    previous_height: int
 
 
 class MonthlyRevenue(TypedDict):
-    """The revenue per month of the last 12 months including this one against the previous year: the SVG polylines
-    of both years, and the revenue at the top (``chart_max``, the best month of both) and the middle of the chart."""
+    """The revenue per month of the last 12 months including this one against the previous year, and the revenue at
+    the top (``chart_max``, the best month of both) and the middle of the chart."""
 
     months: list[MonthRevenue]
-    points: str
-    previous_points: str
     chart_max: float
     chart_half: float
 
@@ -308,14 +309,14 @@ def get_monthly_revenue() -> MonthlyRevenue:
             "previous": previous,
             "x": offset * MONTH_CHART_STEP,
             "y": _chart_y(revenue, best),
+            "height": CHART_HEIGHT - CHART_PADDING - _chart_y(revenue, best),
             "previous_y": _chart_y(previous, best),
+            "previous_height": CHART_HEIGHT - CHART_PADDING - _chart_y(previous, best),
         }
         for offset, (month, revenue, previous) in enumerate(rows)
     ]
     return {
         "months": months,
-        "points": " ".join(f"{m['x']},{m['y']}" for m in months),
-        "previous_points": " ".join(f"{m['x']},{m['previous_y']}" for m in months),
         "chart_max": best,
         "chart_half": best / 2,
     }
