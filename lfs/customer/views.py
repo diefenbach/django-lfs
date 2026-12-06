@@ -41,7 +41,7 @@ def _safe_next(request: HttpRequest) -> str:
     return reverse("lfs_shop_view")
 
 
-def login(request, template_name="lfs/customer/login.html"):
+def login(request: HttpRequest, template_name: str = "lfs/customer/login.html") -> HttpResponse:
     """Custom view to login or register/login a user.
 
     The reason to use a custom login method are:
@@ -218,7 +218,7 @@ def account(request, template_name="lfs/customer/account.html"):
 
 
 @login_required
-def addresses(request, template_name="lfs/customer/addresses.html"):
+def addresses(request: HttpRequest, template_name: str = "lfs/customer/addresses.html") -> HttpResponse:
     """
     Provides a form to edit addresses in my account.
     """
@@ -253,7 +253,7 @@ def addresses(request, template_name="lfs/customer/addresses.html"):
 
 
 @login_required
-def email(request, template_name="lfs/customer/email.html"):
+def email(request: HttpRequest, template_name: str = "lfs/customer/email.html") -> HttpResponse:
     """Saves the email address from the data form."""
     if request.method == "POST":
         email_form = EmailForm(initial={"email": request.user.email}, data=request.POST, user=request.user)
@@ -271,7 +271,7 @@ def email(request, template_name="lfs/customer/email.html"):
 
 
 @login_required
-def password(request, template_name="lfs/customer/password.html"):
+def password(request: HttpRequest, template_name: str = "lfs/customer/password.html") -> HttpResponse:
     """Changes the password of current user."""
     if request.method == "POST":
         form = PasswordChangeForm(request.user, request.POST)

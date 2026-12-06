@@ -2,7 +2,7 @@ import time
 from copy import deepcopy
 
 from django.contrib import messages
-from django.http import HttpRequest, HttpResponseRedirect, JsonResponse
+from django.http import HttpRequest, HttpResponse, HttpResponseRedirect, JsonResponse
 from django.shortcuts import render
 from django.urls import reverse
 from django.views.decorators.http import require_POST
@@ -39,7 +39,7 @@ def copy_address(address):
     return shipping_address
 
 
-def addresses(request, template_name="lfs/checkout/new_addresses.html"):
+def addresses(request: HttpRequest, template_name: str = "lfs/checkout/new_addresses.html") -> HttpResponse:
     """
     This is the first page of the checkout process, where the customer has to enter his invoice and shipping address.
     Without items in the cart it sends the customer to the cart and stores no address.
@@ -129,7 +129,9 @@ def store_shipping_payment_tracking(request) -> None:
     request.session["shipping_payment_tracking"] = snapshot
 
 
-def payment_and_delivery(request, template_name="lfs/checkout/new_payment_and_shipping.html"):
+def payment_and_delivery(
+    request: HttpRequest, template_name: str = "lfs/checkout/new_payment_and_shipping.html"
+) -> HttpResponse:
     """The checkout step where the customer chooses shipping and payment method; without items in the cart it sends
     the customer to the cart.
 
@@ -169,7 +171,7 @@ def missing_checkout_step(request: HttpRequest, customer: Customer) -> str | Non
     return None
 
 
-def check_and_pay(request, template_name="lfs/checkout/new_check_and_pay.html"):
+def check_and_pay(request: HttpRequest, template_name: str = "lfs/checkout/new_check_and_pay.html") -> HttpResponse:
     """The last checkout step, where the customer reviews the order and places it; without items in the cart it sends
     the customer to the cart and places no order (with a message when the order form was sent).
 

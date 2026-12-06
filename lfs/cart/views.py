@@ -54,7 +54,7 @@ def cart(request, template_name="lfs/cart/cart.html"):
     )
 
 
-def cart_inline(request, template_name="lfs/cart/cart_inline.html"):
+def cart_inline(request: HttpRequest, template_name: str = "lfs/cart/cart_inline.html") -> str:
     """
     The actual content of the cart.
 
@@ -162,7 +162,7 @@ def _added_cart_items(request: HttpRequest) -> list[CartItem]:
     return [items[pk] for pk in ids if pk in items]
 
 
-def added_to_cart(request, template_name="lfs/cart/added_to_cart.html"):
+def added_to_cart(request: HttpRequest, template_name: str = "lfs/cart/added_to_cart.html") -> HttpResponse:
     """
     Displays the product that has been added to the cart along with the
     selected accessories.

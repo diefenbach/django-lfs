@@ -29,7 +29,7 @@ from lfs.customer.forms import CustomerAuthenticationForm
 from lfs.customer.settings import REGISTER_FORM
 
 
-def login(request, template_name="lfs/checkout/login.html"):
+def login(request: HttpRequest, template_name: str = "lfs/checkout/login.html") -> HttpResponse:
     """Displays a form to login or register/login the user within the check out
     process.
 
@@ -131,7 +131,7 @@ def has_nothing_to_check_out(request: HttpRequest) -> bool:
     return cart is None or not cart.get_items()
 
 
-def checkout_dispatcher(request):
+def checkout_dispatcher(request: HttpRequest) -> HttpResponseRedirect:
     """Dispatcher to display the correct checkout form"""
     shop = lfs.core.utils.get_default_shop(request)
     if has_nothing_to_check_out(request):
@@ -145,7 +145,7 @@ def checkout_dispatcher(request):
         return HttpResponseRedirect(reverse("lfs_checkout_login"))
 
 
-def cart_inline(request, template_name="lfs/checkout/checkout_cart_inline.html"):
+def cart_inline(request: HttpRequest, template_name: str = "lfs/checkout/checkout_cart_inline.html") -> str:
     """Displays the cart items of the checkout page.
 
     Factored out to be reusable for the starting request (which renders the
