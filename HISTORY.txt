@@ -17,6 +17,10 @@ Changed
   icons only on medium ones) and folds into a toggle on narrow windows.
 * ``LFS_DOCS`` defaults to ``"https://docs.django-lfs.com/"``, so the management shows its help link without a
   setting; ``LFS_DOCS = ""`` hides it.
+Changed
+
+* Management: the breadcrumbs no longer start with "Manage" ("Verwaltung"), which every page repeated and
+  which linked nowhere.
 
 Fixed
 
