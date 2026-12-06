@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 15:42+0100\n"
+"POT-Creation-Date: 2026-12-06 15:49+0100\n"
 "PO-Revision-Date: 2009-02-22 07:20+0100\n"
 "Last-Translator: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -1468,63 +1468,55 @@ msgstr "Ungültige Filterdaten. Bitte prüfen Sie Ihre Eingabe."
 msgid "Customer filters have been reset."
 msgstr "Kundenfilter wurden zurückgesetzt."
 
-#: manage/dashboard/tiles.py:25
-msgid "To do"
-msgstr "Zu erledigen"
-
-#: manage/dashboard/tiles.py:26
-msgid "How it is going"
-msgstr "Wie es läuft"
-
-#: manage/dashboard/tiles.py:103
+#: manage/dashboard/tiles.py:93
 msgid "Open orders"
 msgstr "Offene Bestellungen"
 
-#: manage/dashboard/tiles.py:106
+#: manage/dashboard/tiles.py:96
 msgid "Reviews to moderate"
 msgstr "Zu prüfende Bewertungen"
 
-#: manage/dashboard/tiles.py:112
+#: manage/dashboard/tiles.py:101
 msgid "Out of stock"
 msgstr "Nicht vorrätig"
 
-#: manage/dashboard/tiles.py:115
+#: manage/dashboard/tiles.py:104
 msgid "Due rating mails"
 msgstr "Fällige Bewertungsmails"
 
-#: manage/dashboard/tiles.py:121
+#: manage/dashboard/tiles.py:109
 msgid "Revenue today"
 msgstr "Umsatz heute"
 
-#: manage/dashboard/tiles.py:122
+#: manage/dashboard/tiles.py:110
 msgid "Revenue this month"
 msgstr "Umsatz diesen Monat"
 
-#: manage/dashboard/tiles.py:123
+#: manage/dashboard/tiles.py:111
 msgid "Revenue this year"
 msgstr "Umsatz dieses Jahr"
 
-#: manage/dashboard/tiles.py:126
+#: manage/dashboard/tiles.py:114
 msgid "Average order value this year"
 msgstr "Durchschnittlicher Bestellwert dieses Jahr"
 
-#: manage/dashboard/tiles.py:134
+#: manage/dashboard/tiles.py:121
 msgid "Revenue per day of the last 30 days"
 msgstr "Umsatz pro Tag der letzten 30 Tage"
 
-#: manage/dashboard/tiles.py:142
+#: manage/dashboard/tiles.py:128
 msgid "Revenue per month against the previous year"
 msgstr "Umsatz pro Monat im Vergleich zum Vorjahr"
 
-#: manage/dashboard/tiles.py:148
+#: manage/dashboard/tiles.py:133
 msgid "Latest orders"
 msgstr "Neueste Bestellungen"
 
-#: manage/dashboard/tiles.py:151
+#: manage/dashboard/tiles.py:136
 msgid "Top products of the last 30 days"
 msgstr "Top-Produkte der letzten 30 Tage"
 
-#: manage/dashboard/tiles.py:159
+#: manage/dashboard/tiles.py:143
 msgid "New customers of the last 30 days"
 msgstr "Neue Kunden der letzten 30 Tage"
 
@@ -1598,7 +1590,7 @@ msgstr "Hersteller wurde angelegt."
 msgid "Manufacturer has been deleted."
 msgstr "Hersteller wurde gelöscht."
 
-#: manage/models.py:18 manage/templates/manage/dashboard/tiles.html:24
+#: manage/models.py:18 manage/templates/manage/dashboard/tiles.html:33
 msgid "Tiles"
 msgstr "Kacheln"
 
@@ -2577,7 +2569,7 @@ msgstr "Anwenden"
 #: manage/templates/manage/carts/cart_list.html:58
 #: manage/templates/manage/customers/customer.html:69
 #: manage/templates/manage/customers/customer_list.html:66
-#: manage/templates/manage/dashboard/tiles.html:47
+#: manage/templates/manage/dashboard/tiles.html:50
 #: manage/templates/manage/orders/order.html:87
 #: manage/templates/manage/orders/order_list.html:84
 #: manage/templates/manage/products/product.html:47
@@ -3015,9 +3007,9 @@ msgstr "Bestellnummer"
 msgid "Date"
 msgstr "Datum"
 
-#: manage/templates/manage/dashboard/sections.html:12
-msgid "No tiles shown here."
-msgstr "Hier werden keine Kacheln angezeigt."
+#: manage/templates/manage/dashboard/grid.html:10
+msgid "No tiles are shown. Switch them on under Customize."
+msgstr "Es werden keine Kacheln angezeigt. Schalten Sie sie unter Anpassen ein."
 
 #: manage/templates/manage/dashboard/tile_controls.html:4
 msgid "Drag to sort"
@@ -3031,7 +3023,7 @@ msgstr "Fertig"
 msgid "Customize"
 msgstr "Anpassen"
 
-#: manage/templates/manage/dashboard/tiles.html:27
+#: manage/templates/manage/dashboard/tiles.html:35
 msgid ""
 "Switch on the tiles you want to see. Drag the tiles by their handle to sort "
 "them."
@@ -5688,3 +5680,12 @@ msgid ""
 msgstr ""
 "Geben Sie eine URL (https://…), einen Pfad im Shop (/page/…) oder \"mailto:"
 "\" mit einer Adresse ein."
+
+#~ msgid "To do"
+#~ msgstr "Zu erledigen"
+
+#~ msgid "How it is going"
+#~ msgstr "Wie es läuft"
+
+#~ msgid "No tiles shown here."
+#~ msgstr "Hier werden keine Kacheln angezeigt."
