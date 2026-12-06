@@ -37,8 +37,12 @@ def parse_ids(values: Iterable[object]) -> list[int]:
 
 def parse_form_ids(keys: Iterable[str]) -> list[int]:
     """Return the ids of the form fields named ``product-<id>`` in their order; other fields are ignored. Raises
-    ``InvalidIds`` like ``parse_ids``."""
-    return parse_ids(key.removeprefix("product-") for key in keys if key.startswith("product-"))
+    ``InvalidIds`` like ``parse_ids``, and when there is no such field: a request to add or remove nothing is a
+    mistake (such as a drop that lost its rows), not a change to report as saved."""
+    ids = parse_ids(key.removeprefix("product-") for key in keys if key.startswith("product-"))
+    if not ids:
+        raise InvalidIds("No products given")
+    return ids
 
 
 def parse_position(value: str | None) -> int | None:
