@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 17:48+0100\n"
+"POT-Creation-Date: 2026-12-06 17:52+0100\n"
 "PO-Revision-Date: 2009-02-22 07:20+0100\n"
 "Last-Translator: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -1372,7 +1372,6 @@ msgstr "Warenkorbfilter wurden zurückgesetzt."
 #: manage/templates/manage/carts/cart_list.html:22
 #: manage/templates/manage/customers/customer.html:24
 #: manage/templates/manage/customers/customer_list.html:22
-#: manage/templates/manage/dashboard/tiles/greeting.html:15
 #: manage/templates/manage/orders/order.html:25
 #: manage/templates/manage/orders/order_list.html:24
 msgid "Today"
@@ -3114,7 +3113,9 @@ msgstr "Schließen"
 msgid ""
 "Your layout is replaced by the default one: all tiles, in their default "
 "places and widths."
-msgstr "Ihr Layout wird durch das Standard-Layout ersetzt: alle Kacheln an ihren Standardplätzen und in ihren Standardbreiten."
+msgstr ""
+"Ihr Layout wird durch das Standard-Layout ersetzt: alle Kacheln an ihren "
+"Standardplätzen und in ihren Standardbreiten."
 
 #: manage/templates/manage/dashboard/dashboard.html:32
 msgid "Restore default"
@@ -3168,7 +3169,11 @@ msgstr "Bewertungsmails anzeigen"
 msgid "The weather in %(city)s: %(temperature)s °C"
 msgstr "Das Wetter in %(city)s: %(temperature)s °C"
 
-#: manage/templates/manage/dashboard/tiles/greeting.html:47
+#: manage/templates/manage/dashboard/tiles/greeting.html:15
+msgid "To check today"
+msgstr "Heute zu prüfen"
+
+#: manage/templates/manage/dashboard/tiles/greeting.html:48
 msgid "Nothing to do today."
 msgstr "Heute gibt es nichts zu tun."
 

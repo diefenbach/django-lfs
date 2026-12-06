@@ -12,7 +12,7 @@
             {% blocktrans with city=data.weather.city temperature=data.weather.temperature|floatformat:"0" %}The weather in {{ city }}: {{ temperature }} °C{% endblocktrans %}{% if data.weather_description %}, {{ data.weather_description }}{% endif %}
         </p>
         {% endif %}
-        <h4 class="h6 mb-2">{% trans 'Today' %}</h4>
+        <h4 class="h6 mb-2">{% trans 'To check today' %}</h4>
         {% if data.tasks %}
         {# A list of whole clickable rows, as in the tile of the open orders. #}
         <ul class="list-group list-group-flush mb-0">

@@ -88,9 +88,9 @@ Greeting
     by your first name, or your user name when it is empty. Below it the weather at the shop's ``City`` (see
     :ref:`Preferences <preferences>`): the temperature and the sky, from the free service
     `Open-Meteo <https://open-meteo.com>`_, which gets the name of the city. The weather is fetched at most every
-    half hour; without a city, or when the service does not answer, the tile shows no weather. Under ``Today`` one
-    line for each kind of task there is: orders to process, reviews to moderate, rating mails due and products out
-    of stock (the same figures as the tiles below). Click a line to see what it counts: the order list filtered by
+    half hour; without a city, or when the service does not answer, the tile shows no weather. Under
+    ``To check today`` one line for each kind of task there is: orders to process, reviews to moderate, rating mails
+    due and products out of stock (the same figures as the tiles below). Click a line to see what it counts: the order list filtered by
     ``Open orders``, the inactive reviews, the rating mails or the product list filtered by ``Out of stock`` (this
     replaces the filter you set there before).
 
