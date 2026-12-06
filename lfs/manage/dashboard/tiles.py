@@ -158,7 +158,6 @@ TILES: list[Tile] = [
         _("New customers of the last 30 days"),
         _SNIPPETS + "new_customers.html",
         _new_customers,
-        default=True,
     ),
     Tile("latest-orders", _("Latest orders"), _SNIPPETS + "latest_orders.html", _latest_orders, default=True, width=2),
     Tile(

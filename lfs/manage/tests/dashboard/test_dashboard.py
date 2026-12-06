@@ -180,7 +180,8 @@ def customer(username: str | None, joined: datetime.datetime | None = None) -> C
     return Customer.objects.create(user=user)
 
 
-def test_counts_the_customers_registered_in_the_last_30_days(manager):
+def test_counts_the_customers_registered_in_the_last_30_days(manager, admin_user):
+    show_all_tiles(admin_user)
     customer("today", local(2026, 12, 6, 9, 0))
     customer("first-day", local(2026, 11, 7, 0, 10))  # the first of the 30 days, just after midnight
     customer("too-old", local(2026, 11, 6, 23, 50))
@@ -369,7 +370,7 @@ def test_lists_the_last_10_orders_without_customer_data(manager):
 
 
 def show_all_tiles(user: User) -> None:
-    """Switches on every tile, also those that are off by default, such as the top products."""
+    """Switches on every tile, also those that are off by default, such as the top products and the new customers."""
     switch_tiles(user, [t.key for t in TILES])
 
 
