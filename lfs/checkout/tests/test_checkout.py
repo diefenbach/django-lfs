@@ -19,6 +19,8 @@ from lfs.core.models import Country
 from lfs.criteria.models import CountryCriterion, Criterion
 from lfs.customer.forms import sign_form_start
 from lfs.customer.models import Customer
+from lfs.discounts.models import Discount
+from lfs.discounts.settings import DISCOUNT_TYPE_ABSOLUTE
 from lfs.order.models import Order
 from lfs.payment.models import PaymentMethod
 from lfs.payment.settings import BY_INVOICE, CASH_ON_DELIVERY
@@ -416,6 +418,28 @@ class TestVouchers:
         assert (order.voucher_number, order.voucher_price, order.price) == ("TEN", 10.0, 91.0)
         voucher.refresh_from_db()
         assert voucher.used_amount == 1
+
+    def test_a_voucher_that_does_not_sum_up_is_left_out_when_the_summing_discounts_give_more(
+        self, customer_client, voucher
+    ):
+        for name, value in (("Summer", 5), ("Loyalty", 3)):
+            Discount.objects.create(name=name, active=True, value=value, type=DISCOUNT_TYPE_ABSOLUTE, sums_up=True)
+        Voucher.objects.filter(pk=voucher.pk).update(value=3, sums_up=False)
+        customer_client.post(reverse("lfs_set_voucher"), {"voucher": "TEN"})
+
+        page = customer_client.get(reverse("lfs_checkout_check_and_pay")).content.decode()
+        customer_client.post(reverse("lfs_checkout_check_and_pay"))
+
+        assert 'id="voucher-display"' not in page
+        order = Order.objects.get()
+        # 100 for the product and 1 for shipping, less 5 + 3; not less the voucher's 3 on top
+        assert (order.price, order.voucher_number, order.voucher_price) == (93.0, "", 0.0)
+        assert sorted(order.items.filter(price_gross__lt=0).values_list("product_name", flat=True)) == [
+            "Loyalty",
+            "Summer",
+        ]
+        voucher.refresh_from_db()
+        assert voucher.used_amount == 0
 
     def test_an_unknown_voucher_is_refused(self, customer_client, voucher):
         response = customer_client.post(reverse("lfs_set_voucher"), {"voucher": "NONE"})

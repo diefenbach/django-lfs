@@ -72,16 +72,41 @@ Add New Vouchers
         The tax of the vouchers; leave it empty if you do not know it.
 
     Limit
-        How often each voucher can be redeemed.
+        How often each voucher can be redeemed; ``0`` means without limit.
 
     Sums up
         Whether the vouchers can be combined with discounts. LFS adds up all discounts and vouchers that sum up,
         takes the highest one that does not, and gives the higher of the two.
 
 Existing Vouchers
-    Lists the vouchers of the group with their numbers. Search them by number and filter them by usage (``All
-    vouchers``, ``Used vouchers``, ``Unused vouchers``); select vouchers and click ``Delete selected vouchers`` to
-    delete them.
+    Lists the vouchers of the group. Search them by number and filter them by usage (``All vouchers``, ``Used
+    vouchers``, ``Unused vouchers``); select vouchers and click ``Delete selected vouchers`` to delete them.
+
+    The list has these columns:
+
+    Number
+        The number the customer enters in the cart.
+
+    Kind / Value
+        ``Absolute`` with an amount, or ``Percentage`` with a percentage.
+
+    Start Date / End Date
+        The period in which the voucher can be redeemed.
+
+    Status
+        The first that applies of: ``Inactive``; ``Not valid yet`` (before the start date); ``Expired`` (after the
+        end date); ``Used up`` (the uses have reached the limit); ``Reserved`` (the uses left are reserved by
+        customers right now, see below); ``Valid``.
+
+    Uses
+        How often the voucher has been redeemed in orders, and its limit (``∞`` without limit).
+
+    Reserved
+        How many customers have reserved a use of the voucher right now. When a customer enters a voucher with a
+        limit in the cart, one use is reserved for this customer for 30 minutes and renewed when they order; the
+        reservation ends with the order, when the customer removes the voucher, or after the 30 minutes. While all
+        uses left are reserved, other customers cannot redeem the voucher; they are told that it is reserved at the
+        moment. Vouchers without limit are never reserved.
 
 .. _vouchers_management_options:
 

@@ -9,11 +9,14 @@ Property Groups
 This section describes the management interface for property groups (``Properties / Property Groups``). A property
 group bundles properties; products get the properties of the groups they belong to.
 
+On the left are all property groups in alphabetical order, searchable by name; on the right the selected group with
+its tabs.
+
 Site Actions
 ============
 
 Add Property Group
-    Adds a property group.
+    Opens a dialog to add a property group with its ``Name``.
 
 Delete Property Group
     Deletes the selected property group, after a confirmation.
@@ -57,7 +60,7 @@ The products of the group get all its properties.
 
 Add products
     In the section ``Available Products`` (searchable by name, filtered by category) select the products
-    and click ``Add to Property Group``.
+    and click ``Add to Property Group``. ``Products per Page`` shows 25, 50 or 100 products per page.
 
 Remove products
     In the section ``Assigned Products`` select the products and click ``Remove from Property Group``.
@@ -75,7 +78,7 @@ Properties tab
 
 Add properties
     In the section ``Available Properties`` (searchable by name, filtered by type) select the properties and click
-    ``Add to Property Group``.
+    ``Add to Property Group``. ``Properties per Page`` shows 25, 50 or 100 properties per page.
 
 Sort properties
     Drag a property in the section ``Assigned Properties`` by its handle in the ``Sort`` column.

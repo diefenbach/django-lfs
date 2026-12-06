@@ -57,6 +57,14 @@
                                     </div>
                                 {% endif %}
                             </div>
+                            <div class="mb-2">
+                                {{ filter_form.stock }}
+                                {% if filter_form.stock.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ filter_form.stock.errors.0 }}
+                                    </div>
+                                {% endif %}
+                            </div>
                             <div class="btn-group d-flex mt-2">
                                 <button type="submit" class="btn btn-primary btn-sm">
                                     <i class="bi bi-search me-1"></i>{% trans "Search" %}

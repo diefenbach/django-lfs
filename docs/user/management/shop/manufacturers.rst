@@ -113,6 +113,7 @@ Meta keywords
 Portlets tab
 ------------
 
-This tab is used to assign :term:`portlets` to the manufacturer's page. Click the pencil to edit a portlet and the
-trash can to delete it; drag a portlet to change its position or to move it to the other slot. To add a portlet,
-select the ``Portlet Type`` and click ``Add portlet``.
+This tab is used to assign :term:`portlets` to the manufacturer's page. Unlike categories, products and pages it
+has no ``Blocked parent slots``.
+
+To add, edit, delete and sort portlets see :ref:`Managing portlets <portlets_concepts_manage>`.

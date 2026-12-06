@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-lfs 1.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 14:11+0100\n"
+"POT-Creation-Date: 2026-12-06 17:36+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: django-lfs\n"
 "Language: de\n"
@@ -76,6 +76,14 @@ msgstr "Status"
 
 msgid "``Active`` or ``Inactive`` products."
 msgstr "Aktive (``Aktiv``) oder inaktive (``Inaktiv``) Produkte."
+
+msgid "Stock"
+msgstr "Bestand"
+
+msgid ""
+"``Out of stock``: products that manage their stock amount and have a "
+"stock amount of zero or less, and products with a variant that does."
+msgstr "``Nicht vorrätig``: Produkte, die ihren Lagerbestand verwalten und einen Lagerbestand von null oder weniger haben, und Produkte mit einer Variante, auf die das zutrifft."
 
 msgid "Click ``Search`` to filter and ``Reset`` to show all products again."
 msgstr ""

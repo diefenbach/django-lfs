@@ -4,6 +4,9 @@ from django.utils.translation import gettext_lazy as _
 from lfs.order.settings import ORDER_STATES
 from lfs.payment.models import PaymentMethod
 
+# The value of the state filter that shows all open orders (lfs.order.settings.OPEN_ORDER_STATES).
+OPEN = "open"
+
 
 class OrderFilterForm(forms.Form):
     """Form for filtering orders by various criteria."""
@@ -18,7 +21,7 @@ class OrderFilterForm(forms.Form):
     state = forms.ChoiceField(
         label=_("Order State"),
         required=False,
-        choices=[("", _("All States"))] + list(ORDER_STATES),
+        choices=[("", _("All States")), (OPEN, _("Open orders"))] + list(ORDER_STATES),
         widget=forms.Select(attrs={"class": "form-select form-select-sm"}),
     )
 

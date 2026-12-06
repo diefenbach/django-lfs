@@ -175,23 +175,7 @@ def cart_inline(request: HttpRequest, template_name: str = "lfs/checkout/checkou
     # get discounts data
     discounts_data = lfs.discounts.utils.get_discounts_data(request)
 
-    # calculate total value of discounts and voucher that sum up
-    summed_up_value = discounts_data["summed_up_value"]
-    if voucher_data["sums_up"]:
-        summed_up_value += voucher_data["voucher_value"]
-
-    # initialize discounts with summed up discounts
-    use_voucher = voucher_data["voucher"] is not None
-    discounts = discounts_data["summed_up_discounts"]
-    if voucher_data["voucher_value"] > summed_up_value or discounts_data["max_value"] > summed_up_value:
-        # use not summed up value
-        if voucher_data["voucher_value"] > discounts_data["max_value"]:
-            # use voucher only
-            discounts = []
-        else:
-            # use discount only
-            discounts = discounts_data["max_discounts"]
-            use_voucher = False
+    discounts, use_voucher = lfs.discounts.utils.choose_discounts(voucher_data, discounts_data)
 
     for discount in discounts:
         cart_price -= discount["price_gross"]

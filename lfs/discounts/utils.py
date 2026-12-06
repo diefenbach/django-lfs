@@ -47,3 +47,24 @@ def get_discounts_data(request, product=None):
         "summed_up_value": summed_up_value,
         "max_value": max_value,
     }
+
+
+def choose_discounts(voucher_data: dict, discounts_data: dict) -> tuple[list[dict], bool]:
+    """Decide which discounts and whether the voucher the customer gets, and return both as (discounts, use_voucher).
+
+    Takes the results of ``lfs.voucher.utils.get_voucher_data`` and ``get_discounts_data``. The customer gets
+    whichever gives more: the sum of the discounts that sum up plus the voucher if it sums up, or the single largest
+    discount or voucher that does not sum up. On a tie the sum wins, and a discount wins over a voucher of the same
+    value. A voucher that does not sum up is never added to other discounts.
+    """
+    voucher_sums_up = voucher_data["voucher"] is not None and voucher_data["sums_up"]
+    summed_up_value = discounts_data["summed_up_value"]
+    if voucher_sums_up:
+        summed_up_value += voucher_data["voucher_value"]
+    single_voucher_value = 0.0 if voucher_sums_up else voucher_data["voucher_value"]
+
+    if max(single_voucher_value, discounts_data["max_value"]) <= summed_up_value:
+        return discounts_data["summed_up_discounts"], voucher_sums_up
+    if single_voucher_value > discounts_data["max_value"]:
+        return [], True
+    return discounts_data["max_discounts"], False
