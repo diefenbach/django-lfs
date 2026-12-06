@@ -359,3 +359,22 @@ def test_a_product_dragged_over_the_list_fits_its_columns(manager_page: Page, li
     columns = manager_page.locator("#sortable-table").locator("xpath=..").locator("thead th").count()
     assert preview.locator("td").count() == columns
     manager_page.mouse.up()
+
+
+@pytest.mark.parametrize("entries", [(), ("Lamp",)], ids=["empty list", "below the last row"])
+def test_the_preview_of_a_dragged_product_stands_where_it_will_land(
+    manager_page: Page, list_page: ListPage, entries: tuple
+) -> None:
+    """The space to drop on stays below the rows; the preview must not end up under it, at the bottom of the card."""
+    picked(list_page, *entries)
+    product("Apple")
+    manager_page.goto(list_page.url)
+
+    box = picks(manager_page).locator("tr.drop-space").bounding_box()
+    assert box is not None
+    move_to(manager_page, row(products(manager_page), "Apple"), box["x"] + 100, box["y"] + 100)
+
+    rows = picks(manager_page).locator("tr")
+    expect(rows.last).to_have_class(re.compile(r"\bdrop-space\b"))
+    expect(rows.nth(len(entries))).to_contain_text("Apple")
+    manager_page.mouse.up()
