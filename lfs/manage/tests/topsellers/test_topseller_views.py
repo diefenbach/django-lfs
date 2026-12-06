@@ -192,8 +192,16 @@ class TestInvalidChanges:
             {"product-CHAIR": "on", "product-LAMP": "on"},
             {"product-CHAIR": "on", "position": "x"},
             {"product-CHAIR": "on", "position": "-1"},
+            {"position": "1"},
         ],
-        ids=["unknown product", "no number", "already a topseller", "position no number", "negative position"],
+        ids=[
+            "unknown product",
+            "no number",
+            "already a topseller",
+            "position no number",
+            "negative position",
+            "no products",
+        ],
     )
     def test_adding_unknown_or_listed_products_or_at_an_invalid_position_is_refused(self, manager, data):
         (lamp,) = topsellers("Lamp")
@@ -205,6 +213,12 @@ class TestInvalidChanges:
 
         assert response.status_code == 400
         assert entries() == [("Lamp", 10)]
+
+    def test_removing_nothing_is_refused(self, manager):
+        """A drop that lost its rows must not look like a saved change."""
+        response = manager.post(REMOVE, {"action": "remove", "keep-filters": "1"})
+
+        assert response.status_code == 400
 
     @pytest.mark.parametrize("bad_id", ["999999", "abc"])
     def test_removing_unknown_topsellers_is_refused(self, manager, bad_id):
