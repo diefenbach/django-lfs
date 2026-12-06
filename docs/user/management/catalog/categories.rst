@@ -64,13 +64,15 @@ Exclude from navigation
     If checked, the category is not displayed in the navigation of the shop.
 
 Image
-    The image of the category, displayed in category overviews and on the category page.
+    The image of the category, displayed in category overviews and on the category page. Check ``Delete image``
+    beside the ``Current Image`` to remove it.
 
 Static block Above / Static block Below
     An optional :ref:`static block <static_blocks_concepts>`, displayed above resp. below the products or sub
     categories on the category page.
 
-Click ``Save Category Data`` to save the changes.
+As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
+changes, ``Cancel`` discards them.
 
 View
 ----
@@ -86,7 +88,8 @@ Show all products
     If checked, the category page displays also the products of all sub categories; otherwise only the products
     assigned directly to the category.
 
-Click ``Save View Settings`` to save the changes.
+As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
+changes, ``Cancel`` discards them.
 
 Products
 --------
@@ -129,7 +132,8 @@ Meta keywords
     <short-description>
         The short description of the category (only in meta keywords and meta description).
 
-Click ``Save SEO Settings`` to save the changes.
+As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
+changes, ``Cancel`` discards them.
 
 .. _categories_management_portlets:
 

@@ -39,6 +39,9 @@ Delete Product
 View Product
     Opens the product in the shop.
 
+Base Product
+    Only on a variant: opens the product the variant belongs to.
+
 .. _products_management_tabs:
 
 Tabs
@@ -120,7 +123,8 @@ Static block
 Product template
     Decides how the content of the product page is structured.
 
-Click ``Save Product Data`` to save the changes.
+As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
+changes, ``Cancel`` discards them.
 
 Configurable products
     Have two more fields:
@@ -149,16 +153,21 @@ Configurable products
         product's price.
 
 Variants
-    Have no tax and no quantity fields; they take them from their product. ``Active for sale`` and ``Active base
-    price`` have three values: ``Standard`` takes the setting of the product, ``Yes`` and ``No`` set it for the
-    variant (then with the for sale price, base price unit and amount of the variant).
+    Have no tax and no quantity fields; they take them from their product. A variant takes its name, SKU, price,
+    descriptions and static block from its product, too, unless you check the box beside the field and enter its
+    own value. ``Active for sale`` and ``Active base price`` have three values: ``Standard`` takes the setting of
+    the product, ``Yes`` and ``No`` set it for the variant (then with the for sale price, base price unit and amount
+    of the variant).
 
 .. _products_management_categories:
 
 Categories
 ----------
 
-Check all categories the product belongs to and click ``Save Categories``.
+The categories of the product are shown as chips under ``Assigned categories``; the cross of a chip unchecks the
+category. Below, ``All categories`` shows the category tree: check the categories the product belongs to
+(``Filter categories`` finds a category by name). Then click ``Save`` at the bottom of the screen; ``Cancel``
+discards the changes.
 
 .. Note::
 
@@ -184,6 +193,10 @@ Change images
 
 Delete images
     Select the images and click ``Delete Selected Images``.
+
+Variants
+    Show the images of their product. To give a variant images of its own, check ``Activate Images`` at the top of
+    the tab and click ``Save``.
 
 .. _products_management_attachments:
 
@@ -278,6 +291,10 @@ Change accessories
 Remove accessories
     In the section ``Accessories`` select the products and click ``Remove Selected``.
 
+Variants
+    Offer the accessories of their product. To give a variant accessories of its own, check ``Active accessories``
+    and click ``Save``.
+
 .. _products_management_related_products:
 
 Related products
@@ -291,6 +308,10 @@ Add related products
 Remove related products
     In the section ``Related Products`` select the products and click ``Remove Selected``.
 
+Variants
+    Show the related products of their product. To give a variant related products of its own, check ``Active
+    related products`` and click ``Save``.
+
 .. _products_management_stock:
 
 Stock
@@ -299,8 +320,9 @@ Stock
 .. image:: /images/manage_product_stock.png
    :alt: The Stock tab of a product
 
-This tab holds the dimensions, the stock amount, and the delivery data of the product. Click ``Save Stock Data`` to
-save the changes.
+This tab holds the dimensions, the stock amount, and the delivery data of the product. As soon as you change a
+field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the changes, ``Cancel`` discards
+them.
 
 Dimensions & Weight
 ^^^^^^^^^^^^^^^^^^^
@@ -359,7 +381,8 @@ Packing unit
 SEO
 ---
 
-This tab is used to optimize the product page for search engines. Click ``Save SEO Data`` to save the changes.
+This tab is used to optimize the product page for search engines. As soon as you change a field, ``Save`` and
+``Cancel`` appear at the bottom of the screen: ``Save`` saves the changes, ``Cancel`` discards them.
 
 Meta title
     Displayed in the title tag of the product page. By default the name of the product.
