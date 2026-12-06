@@ -28,6 +28,16 @@ urlpatterns = [
         name="lfs_manage_property",
     ),
     path(
+        "property/<int:id>/property-groups",
+        lfs.manage.properties.views.PropertyGroupsView.as_view(),
+        name="lfs_manage_property_property_groups",
+    ),
+    path(
+        "property/<int:id>/products",
+        lfs.manage.properties.views.PropertyProductsView.as_view(),
+        name="lfs_manage_property_products",
+    ),
+    path(
         "no-properties",
         lfs.manage.properties.views.NoPropertiesView.as_view(),
         name="lfs_manage_no_properties",

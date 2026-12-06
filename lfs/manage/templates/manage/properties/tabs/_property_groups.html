@@ -1,0 +1,15 @@
+{% load i18n %}
+<div class="tab-pane show active" id="property_groups-content" role="tabpanel">
+    {% if property_groups %}
+        <div class="list-group">
+            {% for property_group in property_groups %}
+                <a class="list-group-item list-group-item-action"
+                   href="{% url 'lfs_manage_property_group' property_group.id %}">
+                    {{ property_group.name }}
+                </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-muted mb-0">{% trans "This property is in no property group." %}</p>
+    {% endif %}
+</div>

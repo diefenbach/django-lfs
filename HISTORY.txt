@@ -4,6 +4,11 @@ HISTORY
 1.8.1 (unreleased)
 ==================
 
+Added
+
+* The property page in the management has the tabs "Property Groups", with the groups the property belongs to, and
+  "Products", with the products that have it through these groups (25 per page).
+
 Fixed
 
 * Management: Properties and Pages showed the add dialog's content as an unstyled page when there was nothing to

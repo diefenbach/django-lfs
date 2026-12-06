@@ -1,12 +1,12 @@
 """A shop manager adds the first property through the add dialog, sees the settings that belong to a property's field
-type and manages the options of a select field."""
+type, manages the options of a select field and sees the property groups and products that use a property."""
 
 import re
 
 import pytest
 from playwright.sync_api import Locator, Page, expect
 
-from lfs.catalog.models import Property, PropertyOption
+from lfs.catalog.models import GroupsPropertiesRelation, Product, Property, PropertyGroup, PropertyOption
 from lfs.catalog.settings import PROPERTY_NUMBER_FIELD, PROPERTY_SELECT_FIELD, PROPERTY_TEXT_FIELD
 
 
@@ -118,3 +118,21 @@ def test_switching_the_type_shows_its_settings_without_reload(manager_page: Page
     expect(manager_page.get_by_label("Decimal places")).to_be_hidden()
     # The options belong to a saved select field.
     expect(options_table(manager_page)).to_have_count(0)
+
+
+def test_manager_sees_the_groups_and_products_of_a_property(manager_page: Page, colour: Property) -> None:
+    shirts = PropertyGroup.objects.create(name="Shirts")
+    GroupsPropertiesRelation.objects.create(group=shirts, property=colour)
+    shirts.products.add(Product.objects.create(name="Polo shirt", slug="polo-shirt"))
+    manager_page.goto(f"/manage/property/{colour.id}/data")
+
+    manager_page.get_by_role("tab", name="Property Groups").click()
+    manager_page.get_by_role("link", name="Shirts").click()
+    expect(manager_page).to_have_url(re.compile(rf"/manage/property-group/{shirts.id}/data$"))
+
+    manager_page.go_back()
+    manager_page.get_by_role("tab", name="Products").click()
+    row = manager_page.get_by_role("row").filter(has_text="Polo shirt")
+    expect(row).to_contain_text("Shirts")
+    row.get_by_role("link", name="Polo shirt").click()
+    expect(manager_page.get_by_label("Name", exact=True)).to_have_value("Polo shirt")

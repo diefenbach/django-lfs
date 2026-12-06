@@ -1,5 +1,5 @@
 {% extends "manage/base.html" %}
-{% load i18n crispy_forms_tags %}
+{% load i18n crispy_forms_tags lfs_manage_tags %}
 
 {% block help_link %}user/management/properties/properties.html{% endblock %}
 {% block section %}manage-property{% endblock %}
@@ -67,12 +67,25 @@
                     </div>
 
                     <ul class="nav nav-tabs" id="propertyTabs" role="tablist">
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link active" id="data-tab" data-bs-toggle="tab" data-bs-target="#data-content" type="button" role="tab" aria-controls="data-content" aria-selected="true">{% trans 'Data' %}</button>
-                        </li>
+                        {% for key, url in tabs %}
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link {% if active_tab == key %}active{% endif %}"
+                                   href="{{ url }}"
+                                   role="tab"
+                                   aria-controls="{{ key }}-content"
+                                   aria-selected="{% if active_tab == key %}true{% else %}false{% endif %}">
+                                    {{ key|tab_label }}
+                                </a>
+                            </li>
+                        {% endfor %}
                     </ul>
                     
                     <div class="tab-content border border-top-0 bg-white p-4" id="propertyTabsContent">
+                        {% if active_tab == "property_groups" %}
+                            {% include "manage/properties/tabs/_property_groups.html" %}
+                        {% elif active_tab == "products" %}
+                            {% include "manage/properties/tabs/_products.html" %}
+                        {% else %}
                         <div class="tab-pane show active" 
                                 id="data-content" 
                                 role="tabpanel" 
@@ -243,6 +256,7 @@
                             </div>
                             {% endif %}
                         </div>
+                        {% endif %}
                     </div>
                     </div>
                 </div>
@@ -253,6 +267,7 @@
     {% include 'manage/snippets/modals/modal-xl.html' %}
     {% include 'manage/snippets/modals/modal-sm.html' %}
     
+    {% if active_tab == "data" %}
     <script>
         // Shows the blocks of the field type chosen in the form, before it is saved.
         (() => {
@@ -267,4 +282,5 @@
             form.elements.filterable.addEventListener('change', update);
         })();
     </script>
+    {% endif %}
 {% endblock %}
