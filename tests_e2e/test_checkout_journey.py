@@ -237,6 +237,26 @@ def test_visitor_redeems_a_voucher(visitor_page: Page, rose_bush: Product, stand
     assert voucher.used_amount == 1
 
 
+def test_visitor_removes_a_voucher(visitor_page: Page, rose_bush: Product, standard_shipping, voucher: Voucher) -> None:
+    """The remove button posts with the CSRF token: the view refuses GET."""
+    go_to_review(visitor_page)
+    review = visitor_page.get_by_role("main")
+    review.get_by_role("textbox", name="Voucher code").fill("SPRING5")
+    review.get_by_role("button", name="Apply").click()
+    expect(review.get_by_text("Total: 12.40 EUR")).to_be_visible()
+
+    review.get_by_role("button", name="Remove voucher").click()
+
+    expect(review.get_by_text("Total: 17.40 EUR")).to_be_visible()
+    expect(review.get_by_text("Your voucher code")).to_have_count(0)
+    review.get_by_role("button", name="Buy now").click()
+    expect(visitor_page.get_by_role("heading", name="Thank you for your order!")).to_be_visible()
+    order = Order.objects.get()
+    assert (order.voucher_number, order.price) == ("", pytest.approx(17.40))
+    voucher.refresh_from_db()
+    assert voucher.used_amount == 0
+
+
 def test_buying_after_emptying_the_cart_in_another_tab_places_no_order(
     visitor_page: Page, rose_bush: Product, standard_shipping
 ) -> None:

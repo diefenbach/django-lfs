@@ -8,6 +8,7 @@ import re
 import pytest
 from django.contrib.auth.models import User
 from django.core import mail
+from django.test import Client
 from django.contrib.messages import get_messages
 from django.urls import reverse
 
@@ -442,10 +443,54 @@ class TestVouchers:
 
         assert (json_of(refused)["message"], json_of(accepted)["message"]) == (unknown, valid)
 
+    def refuse(self, client, times: int) -> list[str]:
+        """Enter ``times`` refused numbers, alternately unknown and of an inactive voucher; return the messages."""
+        Voucher.objects.get_or_create(
+            number="OFF", defaults={"kind_of": ABSOLUTE, "start_date": TODAY, "end_date": TODAY, "active": False}
+        )
+        numbers = [f"GUESS{i}" if i % 2 else "OFF" for i in range(times)]
+        return [json_of(client.post(reverse("lfs_set_voucher"), {"voucher": n}))["message"] for n in numbers]
+
+    def test_after_ten_refused_numbers_even_a_valid_voucher_is_refused(self, customer_client, voucher):
+        """Guessing voucher numbers: a session gets ten tries an hour."""
+        assert "Too many" not in " ".join(self.refuse(customer_client, 10))
+
+        response = customer_client.post(reverse("lfs_set_voucher"), {"voucher": "TEN"})
+        customer_client.post(reverse("lfs_checkout_check_and_pay"))
+
+        assert json_of(response)["is_valid_voucher"] is False
+        assert json_of(response)["message"] == (
+            "Too many invalid voucher numbers have been entered. Please try again later."
+        )
+        assert Order.objects.get().price == 101.0
+
+    def test_after_nine_refused_numbers_a_valid_voucher_is_accepted(self, customer_client, voucher):
+        self.refuse(customer_client, 9)
+
+        response = customer_client.post(reverse("lfs_set_voucher"), {"voucher": "TEN"})
+
+        assert json_of(response)["is_valid_voucher"] is True
+
+    def test_refused_numbers_older_than_an_hour_no_longer_count(self, customer_client, voucher, mocker):
+        self.refuse(customer_client, 10)
+        mocker.patch("time.time", return_value=time.time() + 3601)
+
+        response = customer_client.post(reverse("lfs_set_voucher"), {"voucher": "TEN"})
+
+        assert json_of(response)["is_valid_voucher"] is True
+
+    def test_refused_numbers_count_per_session(self, customer_client, voucher, product):
+        """Another customer is not locked out by someone guessing."""
+        self.refuse(customer_client, 10)
+        other = Client()
+        other.post(reverse("lfs_add_to_cart"), {"action": "add-to-cart", "product_id": product.pk})
+
+        assert json_of(other.post(reverse("lfs_set_voucher"), {"voucher": "TEN"}))["is_valid_voucher"] is True
+
     def test_a_removed_voucher_no_longer_counts(self, customer_client, voucher):
         customer_client.post(reverse("lfs_set_voucher"), {"voucher": "TEN"})
 
-        customer_client.get(reverse("lfs_delete_voucher"))
+        customer_client.post(reverse("lfs_delete_voucher"))
         customer_client.post(reverse("lfs_checkout_check_and_pay"))
 
         assert Order.objects.get().price == 101.0

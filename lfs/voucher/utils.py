@@ -6,20 +6,14 @@ from .models import VoucherOptions
 from .settings import MESSAGES
 
 
-def create_voucher_number():
-    """ """
-    try:
-        options = VoucherOptions.objects.all()[0]
-    except IndexError:
-        letters = "ABCDEFGHIJKLMNOPQRSTUVXYZ"
-        length = 5
-        prefix = ""
-        suffix = ""
-    else:
-        letters = options.number_letters
-        length = options.number_length
-        prefix = options.number_prefix
-        suffix = options.number_suffix
+def create_voucher_number() -> str:
+    """Return a new random voucher number made from the shop's voucher options (prefix, length, letters, suffix),
+    or from the options' defaults when the shop has none. Does not check that the number is unused."""
+    options = VoucherOptions.objects.first() or VoucherOptions()
+    letters = options.number_letters
+    length = options.number_length
+    prefix = options.number_prefix
+    suffix = options.number_suffix
 
     number = ""
     for i in range(0, length):
