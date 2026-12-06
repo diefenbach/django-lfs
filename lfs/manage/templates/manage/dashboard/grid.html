@@ -1,13 +1,18 @@
 {% load i18n %}
-{# The tiles the user sees, in their order. In the customize mode (editing) the tiles carry drag handles, and #}
-{# dashboard.js posts their new order to data-sort-url. #}
-<div id="dashboard-grid"{% if editing %} class="dashboard-editing" data-sort-url="{% url 'lfs_manage_dashboard_sort' %}"{% endif %}>
+{# The grid of the dashboard: each tile in its cell (row and column of its first cell, counted from 1 in CSS). In the #}
+{# customize mode (editing) the tiles carry drag handles and a menu for their width, and the free cells are shown #}
+{# to drop a tile on;
+{# dashboard.js posts a drop to data-move-url. See dashboard.css for the layout on narrow windows. #}
+<div id="dashboard-grid" class="dashboard-grid{% if editing %} dashboard-editing{% endif %}"{% if editing %} data-move-url="{% url 'lfs_manage_dashboard_move' %}"{% endif %}>
     {% if editing %}{% csrf_token %}{% endif %}
-    <div class="row mb-4 dashboard-tiles">
-        {% for item in tiles %}
-        {% include item.tile.template with tile=item.tile data=item.data %}
-        {% empty %}
-        <p class="text-muted">{% trans 'No tiles are shown. Switch them on under Customize.' %}</p>
-        {% endfor %}
+    {% for item in tiles %}
+    <div class="dashboard-cell{% if item.width > 1 %} dashboard-cell-wide{% endif %}" data-key="{{ item.tile.key }}" data-row="{{ item.row }}" data-col="{{ item.col }}" style="--row: {{ item.row|add:1 }}; --col: {{ item.col|add:1 }}; --span: {{ item.width }};">
+        {% include item.tile.template with tile=item.tile data=item.data width=item.width %}
     </div>
+    {% empty %}
+    <p class="text-muted dashboard-empty">{% trans 'No tiles are shown. Switch them on under Customize.' %}</p>
+    {% endfor %}
+    {% for row, col in free_cells %}
+    <div class="dashboard-cell dashboard-free-cell" data-row="{{ row }}" data-col="{{ col }}" style="--row: {{ row|add:1 }}; --col: {{ col|add:1 }}; --span: 1;"></div>
+    {% endfor %}
 </div>

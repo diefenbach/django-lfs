@@ -1,0 +1,72 @@
+/* The dashboard: a grid of 4 columns on wide windows, in which every tile stands in its own cell (--row, --col) and
+   takes --span columns; cells may stay free. On narrower windows the tiles follow each other in reading order: on
+   2 columns a tile wider than one column takes the whole row. */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.dashboard-free-cell {
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-cell-wide {
+        grid-column: span 2;
+    }
+}
+
+@media (min-width: 1200px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .dashboard-cell {
+        grid-row: var(--row);
+        grid-column: var(--col) / span var(--span);
+    }
+
+    .dashboard-editing .dashboard-free-cell {
+        display: block;
+        min-height: 6rem;
+        border: 2px dashed var(--bs-border-color);
+        border-radius: var(--bs-border-radius);
+    }
+}
+
+.dashboard-empty {
+    grid-column: 1 / -1;
+}
+
+/* Customize mode: the dragged tile fades, the cell under the pointer is marked. */
+.dashboard-cell.dashboard-dragging {
+    opacity: 0.4;
+}
+
+.dashboard-cell.dashboard-drop-target {
+    outline: 2px dashed var(--bs-primary);
+    outline-offset: 2px;
+    border-radius: var(--bs-border-radius);
+}
+
+/* The sidebar slides in from the right when the customize mode opens and out again on Done. */
+@keyframes dashboard-sidebar-in {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: none; opacity: 1; }
+}
+
+@keyframes dashboard-sidebar-out {
+    from { transform: none; opacity: 1; }
+    to { transform: translateX(100%); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .dashboard-sidebar-opening { animation: dashboard-sidebar-in 0.3s ease-out; }
+    .dashboard-sidebar-closing { animation: dashboard-sidebar-out 0.3s ease-in forwards; }
+}

@@ -1,13 +1,18 @@
 """The tiles of the management dashboard and which of them a user sees.
 
 Every tile is an entry of ``TILES``: a stable key (stored in the user's ``DashboardSettings``), a title, a template
-snippet and a function that returns the data of the snippet. The dashboard computes the
-data only for the tiles a user sees. A user without settings sees the tiles with ``default=True`` in the order of
-``TILES``.
+snippet and a function that returns the data of the snippet. The dashboard is a grid of ``COLUMNS`` columns; each
+tile the user sees stands in a cell (the row and column of its first cell) and takes 1 to ``COLUMNS`` cells of its
+row; ``Tile.width`` is the default width, which each user can change. Cells may stay free, and nothing moves up into
+them. The dashboard computes the data only for the tiles a
+user sees. A user without settings sees the tiles with ``default=True``, placed in the order of ``TILES`` into the
+first free cells.
 """
 
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
+from itertools import count
+from typing import NamedTuple
 
 from django.contrib.auth.models import AbstractBaseUser, AnonymousUser
 from django.http import HttpRequest
@@ -24,7 +29,7 @@ class Tile:
 
     ``key`` is stored per user and must never change. ``template`` is rendered with ``tile`` (this tile) and
     ``data`` (what ``get_data`` returns for the current request). ``default`` tiles are shown to users who never
-    customized their dashboard.
+    customized their dashboard. ``width`` is the number of cells the tile takes in its row by default.
     """
 
     key: str
@@ -32,6 +37,7 @@ class Tile:
     template: str
     get_data: Callable[[HttpRequest], Mapping[str, object]]
     default: bool = False
+    width: int = 1
 
 
 def _open_orders(request: HttpRequest) -> Mapping[str, object]:
@@ -122,6 +128,7 @@ TILES: list[Tile] = [
         _SNIPPETS + "revenue_per_day.html",
         _revenue_per_day,
         default=True,
+        width=2,
     ),
     Tile(
         "revenue-per-month",
@@ -129,14 +136,16 @@ TILES: list[Tile] = [
         _SNIPPETS + "revenue_per_month.html",
         _revenue_per_month,
         default=True,
+        width=2,
     ),
-    Tile("latest-orders", _("Latest orders"), _SNIPPETS + "latest_orders.html", _latest_orders, default=True),
+    Tile("latest-orders", _("Latest orders"), _SNIPPETS + "latest_orders.html", _latest_orders, default=True, width=2),
     Tile(
         "top-products",
         _("Top products of the last 30 days"),
         _SNIPPETS + "top_products.html",
         _top_products,
         default=True,
+        width=2,
     ),
     Tile(
         "new-customers",
@@ -147,60 +156,188 @@ TILES: list[Tile] = [
 ]
 
 
+# The number of columns of the dashboard's grid.
+COLUMNS = 4
+
+
+class Placement(NamedTuple):
+    """A tile the user sees, the row and column of its first cell (counted from 0) and the number of cells it takes
+    in its row."""
+
+    tile: Tile
+    row: int
+    col: int
+    width: int
+
+    def cells(self) -> set[tuple[int, int]]:
+        """The cells the tile takes."""
+        return {(self.row, self.col + offset) for offset in range(self.width)}
+
+
 def _tiles_by_key() -> dict[str, Tile]:
     return {tile.key: tile for tile in TILES}
 
 
-def get_visible_tiles(user: AbstractBaseUser | AnonymousUser) -> list[Tile]:
-    """Returns the tiles ``user`` sees, in their order: those of the user's settings (unknown keys are ignored), or
-    the default tiles without settings."""
+def _taken(placements: Iterable[Placement]) -> set[tuple[int, int]]:
+    return set().union(*(placement.cells() for placement in placements))
+
+
+def _is_int(value: object) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _fits(width: int, row: int, col: int) -> bool:
+    return 1 <= width <= COLUMNS and row >= 0 and 0 <= col <= COLUMNS - width
+
+
+def _first_free(tile: Tile, width: int, taken: set[tuple[int, int]], after: tuple[int, int] = (0, -1)) -> Placement:
+    """``tile`` in the first cells, row by row from the top left and behind the cell ``after``, that are free."""
+    for row in count(after[0]):
+        for col in range(COLUMNS - width + 1):
+            placement = Placement(tile, row, col, width)
+            if (row, col) > after and not placement.cells() & taken:
+                return placement
+    raise AssertionError("unreachable")  # pragma: no cover
+
+
+def _place_in_free_cells(tiles: Iterable[Tile], placements: list[Placement]) -> list[Placement]:
+    """``placements`` plus ``tiles`` in their default width, each in the first free cells it fits into."""
+    placements = list(placements)
+    for tile in tiles:
+        placements.append(_first_free(tile, tile.width, _taken(placements)))
+    return placements
+
+
+def _sorted(placements: list[Placement]) -> list[Placement]:
+    return sorted(placements, key=lambda placement: (placement.row, placement.col))
+
+
+def get_layout(user: AbstractBaseUser | AnonymousUser) -> list[Placement]:
+    """Returns the tiles ``user`` sees with their cells, row by row from the top left.
+
+    Without settings these are the default tiles in the first free cells. Stored entries that are not valid (an
+    unknown or repeated key, a cell outside the grid or one taken by an earlier entry, a width that is not 1 to
+    ``COLUMNS``) are ignored. An entry without a width has the tile's default width.
+    """
     settings = DashboardSettings.objects.filter(user_id=user.pk).first()
     if settings is None:
-        return [tile for tile in TILES if tile.default]
+        return _place_in_free_cells([tile for tile in TILES if tile.default], [])
     by_key = _tiles_by_key()
-    return [by_key[key] for key in settings.tiles if key in by_key]
+    placements: list[Placement] = []
+    for entry in settings.tiles if isinstance(settings.tiles, list) else []:
+        if not isinstance(entry, dict):
+            continue
+        tile, row, col = by_key.get(entry.get("key")), entry.get("row"), entry.get("col")
+        if tile is None or any(placement.tile == tile for placement in placements):
+            continue
+        width = entry.get("width", tile.width)
+        if not all(_is_int(value) for value in (row, col, width)) or not _fits(width, row, col):
+            continue
+        placement = Placement(tile, row, col, width)
+        if not placement.cells() & _taken(placements):
+            placements.append(placement)
+    return _sorted(placements)
 
 
-def _known_keys(keys: Iterable[str]) -> list[str]:
-    """``keys`` without repetitions; raises ``ValueError`` for a key that is not in ``TILES``."""
-    by_key = _tiles_by_key()
-    unique = list(dict.fromkeys(keys))
-    unknown = [key for key in unique if key not in by_key]
+def free_cells(placements: list[Placement]) -> list[tuple[int, int]]:
+    """The free cells of the rows in use and of one more row below, to drop a tile on."""
+    taken = _taken(placements)
+    rows = max((placement.row for placement in placements), default=-1) + 2
+    return [(row, col) for row in range(rows) for col in range(COLUMNS) if (row, col) not in taken]
+
+
+def _known_keys(keys: Iterable[str]) -> set[str]:
+    """``keys`` as a set; raises ``ValueError`` for a key that is not in ``TILES``."""
+    keys = set(keys)
+    unknown = keys - set(_tiles_by_key())
     if unknown:
-        raise ValueError(f"Unknown dashboard tiles: {', '.join(unknown)}")
-    return unique
+        raise ValueError(f"Unknown dashboard tiles: {', '.join(sorted(unknown))}")
+    return keys
 
 
 def switch_tiles(user: AbstractBaseUser | AnonymousUser, keys: Iterable[str]) -> None:
-    """Shows ``user`` exactly the tiles ``keys``, whatever their order: tiles already shown keep their place, tiles
-    switched on are added at the top, in the order of ``TILES``.
+    """Shows ``user`` exactly the tiles ``keys``: tiles already shown keep their cells, the cells of tiles switched
+    off stay free, and tiles switched on go into the first free cells they fit into, in the order of ``TILES``.
 
     Raises ``ValueError`` for a key that is not in ``TILES``; nothing is stored then.
     """
-    on = set(_known_keys(keys))
-    current = [tile.key for tile in get_visible_tiles(user)]
-    added = [tile.key for tile in TILES if tile.key in on and tile.key not in current]
-    _store(user, added + [key for key in current if key in on])
+    on = _known_keys(keys)
+    kept = [placement for placement in get_layout(user) if placement.tile.key in on]
+    shown = {placement.tile.key for placement in kept}
+    _store(user, _place_in_free_cells([tile for tile in TILES if tile.key in on and tile.key not in shown], kept))
 
 
-def sort_tiles(user: AbstractBaseUser | AnonymousUser, keys: Iterable[str]) -> None:
-    """Puts the tiles ``user`` sees into the order of ``keys``. Shown tiles that ``keys`` leaves out (such as one
-    whose condition hid it on the page) keep their place; keys of tiles the user does not see are ignored, so
-    sorting never switches a tile on.
+def _shown(layout: list[Placement], key: str) -> Placement:
+    """The placement of the tile ``key`` in ``layout``; raises ``ValueError`` when the user does not see it."""
+    placement = next((placement for placement in layout if placement.tile.key == key), None)
+    if placement is None:
+        raise ValueError(f"The dashboard tile {key} is not shown")
+    return placement
 
-    Raises ``ValueError`` for a key that is not in ``TILES``; nothing is stored then.
+
+def move_tile(user: AbstractBaseUser | AnonymousUser, key: str, row: int, col: int) -> None:
+    """Moves the tile ``key`` of ``user`` to the cell ``row``, ``col``.
+
+    Dropped on another tile (any of its cells), the two swap their places and widths. Dropped on a free cell, the
+    tile keeps its width and its first cell is there; a tile that would reach out of the grid moves to the left
+    until it fits. The tiles in its way then move into the cells it left, as far as they fit there, or else to the
+    next free cells behind their own place, into new rows at the bottom when there are none. Free cells stay free,
+    and nothing else moves.
+
+    Raises ``ValueError`` when ``key`` is not a tile the user sees, or the cell lies outside the grid or more than
+    one row below the last row in use.
     """
-    current = [tile.key for tile in get_visible_tiles(user)]
-    moved = [key for key in _known_keys(keys) if key in current]
-    # The moved tiles take the places they had among themselves, in their new order.
-    new_order = iter(moved)
-    _store(user, [next(new_order) if key in moved else key for key in current])
+    layout = get_layout(user)
+    moving = _shown(layout, key)
+    last_row = max(placement.row for placement in layout)
+    if not (0 <= row <= last_row + 1 and 0 <= col < COLUMNS):
+        raise ValueError(f"The cell {row}, {col} is outside the dashboard")
+    others = [placement for placement in layout if placement != moving]
+    target = next((placement for placement in others if (row, col) in placement.cells()), None)
+    if target is not None:
+        rest = [placement for placement in others if placement != target]
+        _store(user, [*rest, target._replace(tile=moving.tile), moving._replace(tile=target.tile)])
+        return
+    moved = moving._replace(row=row, col=min(col, COLUMNS - moving.width))
+    _store(user, _make_way(moved, others, room=moving.cells()))
 
 
-def _store(user: AbstractBaseUser | AnonymousUser, keys: list[str]) -> None:
-    DashboardSettings.objects.update_or_create(user_id=user.pk, defaults={"tiles": keys})
+def resize_tile(user: AbstractBaseUser | AnonymousUser, key: str, width: int) -> None:
+    """Makes the tile ``key`` of ``user`` take ``width`` cells of its row.
+
+    The tile keeps its first cell, and the cells it no longer takes become free. A tile that grows takes the cells to
+    its right, starting further left when they would leave the grid; each tile standing there moves to the next free
+    cells behind its own place (row by row), into new rows at the bottom when there are none. Nothing else moves.
+
+    Raises ``ValueError`` when ``key`` is not a tile the user sees, or ``width`` is not 1 to ``COLUMNS``.
+    """
+    if not 1 <= width <= COLUMNS:
+        raise ValueError(f"A dashboard tile cannot be {width} cells wide")
+    layout = get_layout(user)
+    tile = _shown(layout, key)
+    resized = tile._replace(col=min(tile.col, COLUMNS - width), width=width)
+    _store(user, _make_way(resized, [placement for placement in layout if placement != tile]))
+
+
+def _make_way(placed: Placement, others: list[Placement], room: set[tuple[int, int]] | None = None) -> list[Placement]:
+    """``others`` and ``placed``, with the tiles in the way of ``placed`` moved: each, row by row, into the first
+    cells of ``room`` it fits into, or else to the next free cells behind its own place."""
+    in_the_way = _sorted([placement for placement in others if placement.cells() & placed.cells()])
+    kept = [placement for placement in others if placement not in in_the_way] + [placed]
+    for pushed in in_the_way:
+        free_room = (room or set()) - _taken(kept)
+        candidates = (pushed._replace(row=row, col=col) for row, col in sorted(free_room))
+        into_room = next((candidate for candidate in candidates if candidate.cells() <= free_room), None)
+        after = (pushed.row, pushed.col)
+        kept.append(into_room or _first_free(pushed.tile, pushed.width, _taken(kept), after=after))
+    return kept
+
+
+def _store(user: AbstractBaseUser | AnonymousUser, placements: list[Placement]) -> None:
+    tiles = [{"key": p.tile.key, "row": p.row, "col": p.col, "width": p.width} for p in _sorted(placements)]
+    DashboardSettings.objects.update_or_create(user_id=user.pk, defaults={"tiles": tiles})
 
 
 def reset_tiles(user: AbstractBaseUser | AnonymousUser) -> None:
-    """Deletes the settings of ``user``, who sees the default tiles again."""
+    """Deletes the settings of ``user``, who sees the default layout again."""
     DashboardSettings.objects.filter(user_id=user.pk).delete()

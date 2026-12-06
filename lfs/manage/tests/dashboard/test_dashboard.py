@@ -177,7 +177,7 @@ def test_new_customers_is_not_shown_until_the_manager_switches_it_on(manager):
 
 
 def test_counts_the_customers_registered_in_the_last_30_days(manager, admin_user):
-    DashboardSettings.objects.create(user=admin_user, tiles=["new-customers"])
+    DashboardSettings.objects.create(user=admin_user, tiles=[{"key": "new-customers", "row": 0, "col": 0}])
     customer("today", local(2026, 12, 6, 9, 0))
     customer("first-day", local(2026, 11, 7, 0, 10))  # the first of the 30 days, just after midnight
     customer("too-old", local(2026, 11, 6, 23, 50))

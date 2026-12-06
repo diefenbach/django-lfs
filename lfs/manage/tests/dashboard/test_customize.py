@@ -1,13 +1,13 @@
-"""Each shop manager chooses which dashboard tiles they see and in which order, tested through real requests: the
-defaults without settings, the customize mode (a sidebar with a switch for every tile, the dashboard's tiles with
-drag handles), switching tiles on and off, sorting them in any order, reset, refused keys, another user's settings and the permission.
-Tiles the manager hides are not computed."""
+"""Each shop manager lays out their dashboard on a grid of 4 columns, tested through real requests: the default
+layout without settings, the customize mode (a sidebar with a switch for every tile, the tiles with drag handles and
+the free cells to drop them on), switching tiles on and off, moving tiles to any cell (free cells stay free, nothing
+moves up), choosing the width of a tile, reset, refused input, another user's settings and the permission. Tiles the manager hides are not
+computed."""
 
 import pytest
 from django.contrib.auth.models import User
 from django.urls import reverse
 
-from lfs.catalog.models import Product
 from lfs.manage.dashboard import services
 from lfs.manage.dashboard.tiles import TILES
 from lfs.manage.models import DashboardSettings
@@ -15,64 +15,85 @@ from lfs.manage.models import DashboardSettings
 pytestmark = pytest.mark.django_db
 
 DEFAULT_KEYS = [tile.key for tile in TILES if tile.default]
-DEFAULT_ORDER = [
-    "open-orders",
-    "reviews-to-moderate",
-    "out-of-stock",
-    "due-rating-mails",
-    "revenue-today",
-    "revenue-month",
-    "revenue-year",
-    "average-order-value",
-    "revenue-per-day",
-    "revenue-per-month",
-    "latest-orders",
-    "top-products",
-]
+# Small tiles take one cell, charts and lists two.
+DEFAULT_LAYOUT = {
+    "open-orders": (0, 0),
+    "reviews-to-moderate": (0, 1),
+    "out-of-stock": (0, 2),
+    "due-rating-mails": (0, 3),
+    "revenue-today": (1, 0),
+    "revenue-month": (1, 1),
+    "revenue-year": (1, 2),
+    "average-order-value": (1, 3),
+    "revenue-per-day": (2, 0),
+    "revenue-per-month": (2, 2),
+    "latest-orders": (3, 0),
+    "top-products": (3, 2),
+}
 
 
-def shown(response) -> list[str]:
-    """The keys of the tiles the dashboard shows, in their order."""
-    return [item["tile"].key for item in response.context["tiles"]]
+def layout(response) -> dict[str, tuple[int, int]]:
+    """Where the dashboard shows its tiles: the row and column of each tile's first cell."""
+    return {item["tile"].key: (item["row"], item["col"]) for item in response.context["tiles"]}
 
 
-def stored(user: User) -> list[str]:
-    return DashboardSettings.objects.get(user=user).tiles
+def place(key: str, row: int, col: int) -> dict[str, object]:
+    return {"key": key, "row": row, "col": col}
+
+
+def stored_layout(user: User) -> dict[str, tuple[int, int]]:
+    return {entry["key"]: (entry["row"], entry["col"]) for entry in DashboardSettings.objects.get(user=user).tiles}
+
+
+def stored_widths(user: User) -> dict[str, int]:
+    return {entry["key"]: entry["width"] for entry in DashboardSettings.objects.get(user=user).tiles}
 
 
 def dashboard(client):
     return client.get(reverse("lfs_manage_dashboard"))
 
 
+def customize(client):
+    return client.get(reverse("lfs_manage_dashboard_customize"))
+
+
 def switch_on(client, keys: list[str]):
     return client.post(reverse("lfs_manage_dashboard_customize"), {"tiles": keys})
 
 
-def sort(client, keys: list[str]):
-    return client.post(reverse("lfs_manage_dashboard_sort"), {"tiles": keys})
+def resize(client, key: str, width: object):
+    return client.post(reverse("lfs_manage_dashboard_resize"), {"tile": key, "width": width})
 
 
-# The defaults
+def move(client, key: str, row: object, col: object):
+    return client.post(reverse("lfs_manage_dashboard_move"), {"tile": key, "row": row, "col": col})
 
 
-def test_without_settings_the_dashboard_shows_the_default_tiles_in_their_order(manager):
-    assert shown(dashboard(manager)) == DEFAULT_ORDER
+# The default layout
+
+
+def test_without_settings_the_dashboard_shows_the_default_layout(manager):
+    assert layout(dashboard(manager)) == DEFAULT_LAYOUT
     assert not DashboardSettings.objects.exists()
 
 
 def test_a_tile_that_is_off_by_default_is_not_shown(manager):
-    assert "new-customers" not in shown(dashboard(manager))
+    assert "new-customers" not in layout(dashboard(manager))
+
+
+def test_each_tile_stands_in_its_cell(manager, admin_user):
+    DashboardSettings.objects.create(user=admin_user, tiles=[place("top-products", 4, 0)])
+
+    content = dashboard(manager).content.decode()
+
+    assert 'data-key="top-products" data-row="4" data-col="0" style="--row: 5; --col: 1; --span: 2;"' in content
 
 
 # The customize mode
 
 
-def customize(client):
-    return client.get(reverse("lfs_manage_dashboard_customize"))
-
-
 def test_the_customize_mode_has_a_switch_for_every_tile(manager, admin_user):
-    DashboardSettings.objects.create(user=admin_user, tiles=["top-products", "open-orders"])
+    DashboardSettings.objects.create(user=admin_user, tiles=[place("top-products", 0, 0), place("open-orders", 1, 3)])
 
     content = customize(manager).content.decode()
 
@@ -85,17 +106,24 @@ def test_the_customize_mode_has_a_switch_for_every_tile(manager, admin_user):
     assert sidebar.count(" checked") == 2
 
 
-def test_the_customize_mode_shows_the_tiles_with_drag_handles(manager, admin_user):
-    DashboardSettings.objects.create(user=admin_user, tiles=["top-products", "open-orders"])
+def test_the_customize_mode_shows_the_tiles_with_handles_and_the_free_cells(manager, admin_user):
+    DashboardSettings.objects.create(user=admin_user, tiles=[place("top-products", 0, 0), place("open-orders", 1, 3)])
 
     response = customize(manager)
 
-    assert shown(response) == ["top-products", "open-orders"]
-    assert response.content.decode().count('class="bi bi-grip-vertical') == 2
+    assert layout(response) == {"top-products": (0, 0), "open-orders": (1, 3)}
+    content = response.content.decode()
+    assert content.count('class="bi bi-grip-vertical') == 2
+    assert content.count("dashboard-resize") == 2
+    # Every free cell of the used rows and of one more row below, to drop a tile on.
+    free = {(0, 2), (0, 3), (1, 0), (1, 1), (1, 2), (2, 0), (2, 1), (2, 2), (2, 3)}
+    assert content.count("dashboard-free-cell") == len(free)
+    for row, col in free:
+        assert f'dashboard-free-cell" data-row="{row}" data-col="{col}"' in content
 
 
 def test_the_customize_mode_computes_only_the_shown_tiles(manager, admin_user, mocker):
-    DashboardSettings.objects.create(user=admin_user, tiles=["top-products"])
+    DashboardSettings.objects.create(user=admin_user, tiles=[place("top-products", 0, 0)])
     spies = [mocker.spy(services, name) for name in ("get_open_orders", "get_period_revenue", "get_top_products")]
 
     customize(manager)
@@ -103,121 +131,267 @@ def test_the_customize_mode_computes_only_the_shown_tiles(manager, admin_user, m
     assert [spy.call_count for spy in spies] == [0, 0, 1]
 
 
-def test_the_dashboard_has_neither_switches_nor_drag_handles(manager):
+def test_the_dashboard_has_neither_switches_nor_handles_nor_free_cells(manager):
     content = dashboard(manager).content.decode()
 
     assert 'name="tiles"' not in content
     assert "bi-grip-vertical" not in content
+    assert "dashboard-resize" not in content
+    assert "dashboard-free-cell" not in content
 
 
 # Switching tiles on and off
 
 
-def test_switching_on_a_tile_adds_it_at_the_top(manager, admin_user):
-    response = switch_on(manager, [*DEFAULT_KEYS, "new-customers"])
+def test_switching_on_puts_a_tile_into_the_first_free_cell_it_fits(manager, admin_user):
+    DashboardSettings.objects.create(
+        user=admin_user, tiles=[place("open-orders", 0, 0), place("revenue-per-day", 0, 2)]
+    )
 
-    assert stored(admin_user) == ["new-customers", *DEFAULT_KEYS]
-    # The answer is the tiles of the customize mode, which can still be sorted.
-    assert shown(response) == ["new-customers", *DEFAULT_ORDER]
-    assert 'id="new-customers"' in response.content.decode()
-    assert "bi-grip-vertical" in response.content.decode()
-    assert shown(dashboard(manager)) == ["new-customers", *DEFAULT_ORDER]
+    response = switch_on(manager, ["open-orders", "revenue-per-day", "top-products", "reviews-to-moderate"])
+
+    # In the order of TILES: Reviews to moderate fills the gap in row 0; Top products (two cells wide) needs a new row.
+    expected = {
+        "open-orders": (0, 0),
+        "reviews-to-moderate": (0, 1),
+        "revenue-per-day": (0, 2),
+        "top-products": (1, 0),
+    }
+    assert stored_layout(admin_user) == expected
+    assert layout(response) == expected
+    assert "bi-grip-vertical" in response.content.decode()  # still the customize mode
 
 
-def test_switching_tiles_off_keeps_the_order_of_the_others(manager, admin_user):
-    DashboardSettings.objects.create(user=admin_user, tiles=["top-products", "revenue-today", "open-orders"])
+def test_switching_a_tile_off_leaves_its_cell_free(manager, admin_user):
+    switch_on(manager, [key for key in DEFAULT_KEYS if key != "revenue-today"])
 
-    # The posted order does not matter: the switches only say which tiles are on.
-    switch_on(manager, ["open-orders", "revenue-today", "new-customers", "top-products"])
-    assert stored(admin_user) == ["new-customers", "top-products", "revenue-today", "open-orders"]
-
-    switch_on(manager, ["open-orders", "top-products"])
-    assert stored(admin_user) == ["top-products", "open-orders"]
+    expected = {key: cell for key, cell in DEFAULT_LAYOUT.items() if key != "revenue-today"}
+    assert stored_layout(admin_user) == expected
+    assert layout(dashboard(manager)) == expected
 
 
 def test_switching_every_tile_off_leaves_the_dashboard_empty(manager, admin_user):
     response = switch_on(manager, [])
 
-    assert stored(admin_user) == []
-    assert shown(response) == []
+    assert DashboardSettings.objects.get(user=admin_user).tiles == []
+    assert layout(response) == {}
     assert "No tiles are shown." in response.content.decode()
 
 
 def test_switching_on_an_unknown_key_is_refused_and_keeps_the_settings(manager, admin_user):
-    DashboardSettings.objects.create(user=admin_user, tiles=["open-orders"])
+    DashboardSettings.objects.create(user=admin_user, tiles=[place("open-orders", 0, 0)])
 
     response = switch_on(manager, ["revenue-today", "no-such-tile"])
 
     assert response.status_code == 400
-    assert stored(admin_user) == ["open-orders"]
+    assert stored_layout(admin_user) == {"open-orders": (0, 0)}
 
 
-def test_unknown_stored_keys_are_ignored(manager, admin_user):
-    DashboardSettings.objects.create(user=admin_user, tiles=["removed-tile", "revenue-year", "open-orders"])
+def test_invalid_stored_entries_are_ignored(manager, admin_user):
+    DashboardSettings.objects.create(
+        user=admin_user,
+        tiles=[
+            place("removed-tile", 0, 0),
+            place("revenue-year", 2, 1),
+            "open-orders",
+            place("open-orders", "x", 0),
+            place("top-products", 2, 3),  # two cells wide: does not fit into the last column
+            place("due-rating-mails", 2, 1),  # the cell is taken
+            place("reviews-to-moderate", -1, 0),
+            {**place("revenue-today", 3, 0), "width": "2"},
+            {**place("revenue-month", 3, 0), "width": True},
+            {**place("revenue-today", 3, 1), "width": 4},  # reaches out of the grid
+        ],
+    )
 
-    assert shown(dashboard(manager)) == ["revenue-year", "open-orders"]
-
-
-# Sorting
-
-
-def test_sorting_stores_any_new_order_of_the_shown_tiles(manager, admin_user):
-    Product.objects.create(name="Lamp", slug="lamp", manage_stock_amount=True, stock_amount=0)
-    # Tiles of any kind can stand side by side: figures between charts and lists.
-    order = [
-        "top-products",
-        "open-orders",
-        "revenue-per-day",
-        *[k for k in DEFAULT_ORDER if k not in ("top-products", "open-orders", "revenue-per-day")],
-    ]
-
-    response = sort(manager, order)
-
-    assert response.status_code == 204
-    assert stored(admin_user) == order
-    assert shown(dashboard(manager)) == order
+    assert layout(dashboard(manager)) == {"revenue-year": (2, 1)}
 
 
-def test_sorting_keeps_a_tile_in_its_place_that_the_page_did_not_show(manager, admin_user):
-    # Out of stock is switched on but not shown (no product manages its stock), so the page does not post it.
-    DashboardSettings.objects.create(user=admin_user, tiles=["open-orders", "out-of-stock", "due-rating-mails"])
-
-    sort(manager, ["due-rating-mails", "open-orders"])
-
-    assert stored(admin_user) == ["due-rating-mails", "out-of-stock", "open-orders"]
+# Moving tiles
 
 
-def test_sorting_does_not_switch_tiles_on(manager, admin_user):
-    DashboardSettings.objects.create(user=admin_user, tiles=["open-orders", "revenue-today"])
+def test_moving_a_tile_to_a_free_cell_leaves_its_old_cells_free(manager, admin_user):
+    response = move(manager, "top-products", 4, 0)
 
-    sort(manager, ["new-customers", "revenue-today", "open-orders"])
+    expected = {**DEFAULT_LAYOUT, "top-products": (4, 0)}
+    assert stored_layout(admin_user) == expected
+    assert layout(response) == expected
+    assert layout(dashboard(manager)) == expected
 
-    assert stored(admin_user) == ["revenue-today", "open-orders"]
+
+def test_moving_a_tile_onto_another_one_swaps_them(manager, admin_user):
+    move(manager, "revenue-today", 0, 3)
+
+    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "revenue-today": (0, 3), "due-rating-mails": (1, 0)}
 
 
-def test_sorting_an_unknown_key_is_refused(manager, admin_user):
-    DashboardSettings.objects.create(user=admin_user, tiles=["open-orders", "revenue-today"])
+def test_a_wide_tile_dropped_on_the_last_column_stays_inside_the_grid(manager, admin_user):
+    move(manager, "latest-orders", 4, 3)
 
-    response = sort(manager, ["revenue-today", "no-such-tile", "open-orders"])
+    assert stored_layout(admin_user)["latest-orders"] == (4, 2)
+
+
+def test_a_wide_tile_dropped_on_a_small_one_swaps_place_and_width_with_it(manager, admin_user):
+    response = move(manager, "revenue-per-day", 1, 0)
+
+    expected = {**DEFAULT_LAYOUT, "revenue-per-day": (1, 0), "revenue-today": (2, 0)}
+    assert stored_layout(admin_user) == expected
+    assert layout(response) == expected
+    widths = stored_widths(admin_user)
+    assert (widths["revenue-per-day"], widths["revenue-today"]) == (1, 2)
+
+
+def test_a_small_tile_dropped_on_the_second_cell_of_a_wide_one_swaps_place_and_width_with_it(manager, admin_user):
+    move(manager, "revenue-today", 2, 1)
+
+    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "revenue-today": (2, 0), "revenue-per-day": (1, 0)}
+    widths = stored_widths(admin_user)
+    assert (widths["revenue-today"], widths["revenue-per-day"]) == (2, 1)
+
+
+def test_a_wide_tile_dropped_on_a_wide_one_swaps_with_it(manager, admin_user):
+    move(manager, "latest-orders", 2, 2)
+
+    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "latest-orders": (2, 2), "revenue-per-month": (3, 0)}
+
+
+def test_a_wide_tile_dropped_on_a_free_cell_pushes_the_tile_next_to_it_into_its_old_place(manager, admin_user):
+    DashboardSettings.objects.create(
+        user=admin_user, tiles=[place("open-orders", 0, 1), {**place("revenue-per-day", 1, 0), "width": 2}]
+    )
+
+    move(manager, "revenue-per-day", 0, 0)
+
+    assert stored_layout(admin_user) == {"revenue-per-day": (0, 0), "open-orders": (1, 0)}
+    assert stored_widths(admin_user)["revenue-per-day"] == 2
+
+
+@pytest.mark.parametrize(
+    "key, row, col",
+    [
+        ("no-such-tile", 4, 0),
+        ("new-customers", 4, 0),  # not shown
+        ("top-products", 5, 0),  # more than one row below the last one
+        ("top-products", -1, 0),
+        ("top-products", 4, 4),
+        ("top-products", "x", 0),
+    ],
+)
+def test_an_invalid_move_is_refused(manager, admin_user, key, row, col):
+    response = move(manager, key, row, col)
 
     assert response.status_code == 400
-    assert stored(admin_user) == ["open-orders", "revenue-today"]
+    assert not DashboardSettings.objects.filter(user=admin_user).exists()
 
 
-def test_sorting_needs_post(manager):
-    assert manager.get(reverse("lfs_manage_dashboard_sort")).status_code == 405
+def test_moving_needs_post(manager):
+    assert manager.get(reverse("lfs_manage_dashboard_move")).status_code == 405
+
+
+# Choosing the width of a tile
+
+
+def test_the_customize_mode_offers_the_widths_of_the_grid(manager, admin_user):
+    DashboardSettings.objects.create(user=admin_user, tiles=[{**place("top-products", 0, 0), "width": 3}])
+
+    content = customize(manager).content.decode()
+
+    for width in (1, 2, 3, 4):
+        assert f'"tile": "top-products", "width": {width}' in content
+    assert "3/4" in content
+
+
+def test_a_narrowed_tile_frees_the_cells_it_no_longer_takes(manager, admin_user):
+    response = resize(manager, "latest-orders", 1)
+
+    assert stored_layout(admin_user) == DEFAULT_LAYOUT
+    assert stored_widths(admin_user)["latest-orders"] == 1
+    content = response.content.decode()
+    assert 'data-key="latest-orders" data-row="3" data-col="0" style="--row: 4; --col: 1; --span: 1;"' in content
+    assert 'dashboard-free-cell" data-row="3" data-col="1"' in content
+
+
+def test_a_widened_tile_takes_the_free_cells_to_its_right(manager, admin_user):
+    DashboardSettings.objects.create(user=admin_user, tiles=[place("open-orders", 0, 0)])
+
+    resize(manager, "open-orders", 3)
+
+    assert stored_layout(admin_user) == {"open-orders": (0, 0)}
+    assert stored_widths(admin_user) == {"open-orders": 3}
+    assert 'data-key="open-orders" data-row="0" data-col="0" style="--row: 1; --col: 1; --span: 3;"' in (
+        dashboard(manager).content.decode()
+    )
+
+
+def test_a_widened_tile_pushes_the_tiles_in_its_way_down_to_the_next_free_cells(manager, admin_user):
+    resize(manager, "open-orders", 4)
+
+    # Rows 1 to 3 are full, so the rest of row 0 moves into a new row, in its order.
+    expected = {
+        **DEFAULT_LAYOUT,
+        "reviews-to-moderate": (4, 0),
+        "out-of-stock": (4, 1),
+        "due-rating-mails": (4, 2),
+    }
+    assert stored_layout(admin_user) == expected
+    assert stored_widths(admin_user)["open-orders"] == 4
+
+
+def test_a_pushed_tile_moves_on_and_not_back_into_a_gap_above(manager, admin_user):
+    DashboardSettings.objects.create(user=admin_user, tiles=[place("open-orders", 1, 0), place("revenue-today", 1, 1)])
+
+    resize(manager, "open-orders", 2)
+
+    assert stored_layout(admin_user) == {"open-orders": (1, 0), "revenue-today": (1, 2)}
+
+
+def test_a_pushed_tile_keeps_its_width(manager, admin_user):
+    resize(manager, "revenue-per-day", 3)
+
+    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "revenue-per-month": (4, 0)}
+    assert stored_widths(admin_user)["revenue-per-month"] == 2
+
+
+def test_a_tile_that_grows_out_of_the_grid_starts_further_left(manager, admin_user):
+    resize(manager, "due-rating-mails", 2)
+
+    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "due-rating-mails": (0, 2), "out-of-stock": (4, 0)}
+
+
+def test_moving_and_switching_keep_the_width_of_a_tile(manager, admin_user):
+    resize(manager, "latest-orders", 1)
+    move(manager, "latest-orders", 4, 3)
+    switch_on(manager, [*DEFAULT_KEYS, "new-customers"])
+
+    assert stored_layout(admin_user)["latest-orders"] == (4, 3)
+    assert stored_widths(admin_user)["latest-orders"] == 1
+
+
+@pytest.mark.parametrize(
+    "key, width",
+    [("no-such-tile", 2), ("new-customers", 2), ("", 2), ("open-orders", 0), ("open-orders", 5), ("open-orders", "x")],
+)
+def test_an_invalid_width_or_tile_is_refused(manager, admin_user, key, width):
+    response = resize(manager, key, width)
+
+    assert response.status_code == 400
+    assert not DashboardSettings.objects.filter(user=admin_user).exists()
+
+
+def test_resizing_needs_post(manager):
+    assert manager.get(reverse("lfs_manage_dashboard_resize")).status_code == 405
 
 
 # Reset, other users, permission
 
 
 def test_reset_restores_the_defaults_and_stays_in_the_customize_mode(manager, admin_user):
-    DashboardSettings.objects.create(user=admin_user, tiles=["revenue-year"])
+    DashboardSettings.objects.create(user=admin_user, tiles=[place("revenue-year", 0, 0)])
 
     response = manager.post(reverse("lfs_manage_dashboard_reset"))
 
     assert not DashboardSettings.objects.filter(user=admin_user).exists()
-    assert shown(response) == DEFAULT_KEYS
+    assert layout(response) == DEFAULT_LAYOUT
     sidebar = response.content.decode().split('id="dashboard-sidebar"')[1]
     assert sidebar.count(" checked") == len(DEFAULT_KEYS)
 
@@ -228,25 +402,25 @@ def test_reset_needs_post(manager):
 
 def test_changes_leave_another_users_settings_alone(manager, admin_user):
     other = User.objects.create_user("other", is_staff=True, is_superuser=True)
-    DashboardSettings.objects.create(user=other, tiles=["top-products", "revenue-today"])
+    DashboardSettings.objects.create(user=other, tiles=[place("top-products", 0, 0)])
 
-    switch_on(manager, ["open-orders", "revenue-today", "top-products"])
-    sort(manager, ["top-products", "revenue-today", "open-orders"])
+    switch_on(manager, ["open-orders", "top-products"])
+    move(manager, "top-products", 2, 0)
     manager.post(reverse("lfs_manage_dashboard_reset"))
 
-    assert stored(other) == ["top-products", "revenue-today"]
+    assert stored_layout(other) == {"top-products": (0, 0)}
     assert not DashboardSettings.objects.filter(user=admin_user).exists()
 
 
 def test_another_users_settings_do_not_change_my_dashboard(manager):
     other = User.objects.create_user("other", is_staff=True, is_superuser=True)
-    DashboardSettings.objects.create(user=other, tiles=["top-products"])
+    DashboardSettings.objects.create(user=other, tiles=[place("top-products", 0, 0)])
 
-    assert shown(dashboard(manager)) == DEFAULT_KEYS
+    assert layout(dashboard(manager)) == DEFAULT_LAYOUT
 
 
 def test_hidden_tiles_are_not_computed(manager, admin_user, mocker):
-    DashboardSettings.objects.create(user=admin_user, tiles=["reviews-to-moderate"])
+    DashboardSettings.objects.create(user=admin_user, tiles=[place("reviews-to-moderate", 0, 0)])
     computed = [
         mocker.spy(services, name)
         for name in (
@@ -271,23 +445,22 @@ def test_hidden_tiles_are_not_computed(manager, admin_user, mocker):
 
 
 @pytest.mark.parametrize(
-    "method, url_name",
+    "method, url_name, data",
     [
-        ("get", "lfs_manage_dashboard_customize"),
-        ("post", "lfs_manage_dashboard_customize"),
-        ("post", "lfs_manage_dashboard_sort"),
-        ("post", "lfs_manage_dashboard_reset"),
+        ("get", "lfs_manage_dashboard_customize", {}),
+        ("post", "lfs_manage_dashboard_customize", {"tiles": ["revenue-today"]}),
+        ("post", "lfs_manage_dashboard_move", {"tile": "open-orders", "row": 1, "col": 0}),
+        ("post", "lfs_manage_dashboard_resize", {"tile": "open-orders", "width": 2}),
+        ("post", "lfs_manage_dashboard_reset", {}),
     ],
 )
-def test_a_user_without_the_manage_permission_is_refused(client, shop, method, url_name):
+def test_a_user_without_the_manage_permission_is_refused(client, shop, method, url_name, data):
     customer = User.objects.create_user("customer", password="secret")
-    DashboardSettings.objects.create(user=customer, tiles=["open-orders", "revenue-today"])
+    DashboardSettings.objects.create(user=customer, tiles=[place("open-orders", 0, 0)])
     client.force_login(customer)
 
-    response = getattr(client, method)(
-        reverse(url_name), {"tiles": ["revenue-today", "open-orders"]} if method == "post" else {}
-    )
+    response = getattr(client, method)(reverse(url_name), data)
 
     assert response.status_code == 302
     assert "login" in response["Location"]
-    assert DashboardSettings.objects.get(user=customer).tiles == ["open-orders", "revenue-today"]
+    assert stored_layout(customer) == {"open-orders": (0, 0)}

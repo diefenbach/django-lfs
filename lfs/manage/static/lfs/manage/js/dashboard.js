@@ -1,28 +1,62 @@
-// The customize mode of the dashboard: the tiles can be dragged by their handle into any order, which is saved at
-// once. The keys of all shown tiles (the ids of their cards) are posted in their new order.
-htmx.onLoad(function (content) {
-    content.querySelectorAll(".dashboard-editing .dashboard-tiles").forEach(function (row) {
-        Sortable.create(row, {
-            animation: 150,
-            handle: ".handle",
-            onEnd: function () {
-                const grid = row.closest(".dashboard-editing");
-                const body = new FormData();
-                row.querySelectorAll(":scope > * > section.card[id]").forEach(function (card) {
-                    body.append("tiles", card.id);
-                });
-                fetch(grid.dataset.sortUrl, {
-                    method: "POST",
-                    headers: { "X-CSRFToken": grid.querySelector("[name=csrfmiddlewaretoken]").value },
-                    body: body,
-                }).then(function (response) {
-                    if (!response.ok) {
-                        console.error("Saving the order of the dashboard tiles failed: " + response.status);
-                    }
-                });
-            },
-        });
+// The customize mode of the dashboard: a tile is dragged by its handle onto any cell of the grid, a free one or
+// another tile (they swap). The drop is posted to the grid's data-move-url, whose answer replaces the grid.
+let draggedCell = null;
+
+document.addEventListener("dragstart", function (event) {
+    const handle = event.target.closest && event.target.closest(".dashboard-editing .handle");
+    if (!handle) {
+        return;
+    }
+    draggedCell = handle.closest(".dashboard-cell");
+    event.dataTransfer.effectAllowed = "move";
+    event.dataTransfer.setData("text/plain", draggedCell.dataset.key);
+    event.dataTransfer.setDragImage(draggedCell, 24, 24);
+    draggedCell.classList.add("dashboard-dragging");
+});
+
+function dropTarget(event) {
+    const cell = event.target.closest && event.target.closest(".dashboard-editing .dashboard-cell");
+    return draggedCell && cell && cell !== draggedCell ? cell : null;
+}
+
+document.addEventListener("dragover", function (event) {
+    const cell = dropTarget(event);
+    if (!cell) {
+        return;
+    }
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "move";
+    document.querySelectorAll(".dashboard-drop-target").forEach(function (other) {
+        if (other !== cell) {
+            other.classList.remove("dashboard-drop-target");
+        }
     });
+    cell.classList.add("dashboard-drop-target");
+});
+
+document.addEventListener("drop", function (event) {
+    const cell = dropTarget(event);
+    if (!cell) {
+        return;
+    }
+    event.preventDefault();
+    const grid = cell.closest(".dashboard-editing");
+    htmx.ajax("POST", grid.dataset.moveUrl, {
+        target: "#dashboard-grid",
+        swap: "outerHTML",
+        values: { tile: draggedCell.dataset.key, row: cell.dataset.row, col: cell.dataset.col },
+        headers: { "X-CSRFToken": grid.querySelector("[name=csrfmiddlewaretoken]").value },
+    });
+});
+
+document.addEventListener("dragend", function () {
+    if (draggedCell) {
+        draggedCell.classList.remove("dashboard-dragging");
+    }
+    document.querySelectorAll(".dashboard-drop-target").forEach(function (cell) {
+        cell.classList.remove("dashboard-drop-target");
+    });
+    draggedCell = null;
 });
 
 // Done: the sidebar slides out, then the dashboard without the customize mode replaces it. Without animation (the
