@@ -88,3 +88,26 @@ def test_logout_from_the_user_menu_logs_the_manager_out(manager_page: Page, shop
     expect(manager_page.get_by_text("You have been logged out.")).to_be_visible()
     manager_page.goto("/manage/dashboard/")
     expect(manager_page).to_have_url(re.compile(r"/login/\?next=/manage/dashboard/$"))
+
+
+def test_header_names_the_shop_before_the_menus(manager_page: Page, shop) -> None:
+    shop.name = "Gartenhaus & Co"
+    shop.save()
+    manager_page.set_viewport_size({"width": 1300, "height": 800})
+    manager_page.goto("/manage/dashboard/")
+    header = manager_page.locator("body > nav.navbar")
+
+    shop_name = header.get_by_text("Gartenhaus & Co", exact=True)
+    expect(shop_name).to_be_visible()
+    dashboard = header.get_by_role("link", name="Dashboard", exact=True)
+    assert shop_name.bounding_box()["x"] < dashboard.bounding_box()["x"]
+
+
+def test_header_names_the_shop_on_a_narrow_window(manager_page: Page, shop) -> None:
+    shop.name = "Gartenhaus & Co"
+    shop.save()
+    manager_page.set_viewport_size({"width": 500, "height": 800})
+    manager_page.goto("/manage/dashboard/")
+
+    # The menus fold into the toggle; the shop's name stays in sight.
+    expect(manager_page.locator("body > nav.navbar").get_by_text("Gartenhaus & Co", exact=True)).to_be_visible()

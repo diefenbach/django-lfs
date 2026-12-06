@@ -17,6 +17,7 @@ Changed
 * Management: the help link (with a question mark icon) and a new user menu with the logout stand at the right
   edge of the header; the quick links are labelled "Quick links". The Shop menu no longer lists the Dashboard, which
   has its own link in the menu bar.
+* Management: the header shows the shop's name at the left edge.
 
 1.9.0 (2026-12-06)
 ==================

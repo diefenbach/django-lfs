@@ -42,6 +42,8 @@
 
         <nav class="navbar navbar-expand-lg bg-light border-bottom sticky-top">
             <div class="container-fluid">
+                {# The shop's name, so a manager of several shops sees which one this is; a long name is cut, the full name is the tooltip. #}
+                <span class="navbar-brand fw-semibold text-truncate" style="max-width: 16rem;" title="{{ SHOP.name }}">{{ SHOP.name }}</span>
                 {# Below lg the menu folds into a toggle; the quick links then show with their names. #}
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#manage-navbar"
                         aria-controls="manage-navbar" aria-expanded="false" aria-label="{% trans 'Toggle navigation' %}">
