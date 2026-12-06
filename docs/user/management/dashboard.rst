@@ -138,7 +138,8 @@ Revenue per day of the last 30 days
 Revenue per month against the previous year
     A pair of columns for each of the last 12 months including this one: the blue column is the month's revenue, the
     grey one next to it the same month a year earlier. This month runs up to now and is compared with the same month
-    a year earlier up to the same moment. Hover over a month or open ``Show values`` for a table of all months.
+    a year earlier up to the same moment. Hover over a month or open ``Show values`` for a table of all months with
+    the difference to the previous year in percent (``–`` when the previous year had no revenue in that month).
 
 Latest orders
     The 10 newest orders of any state with number, date, total and state. Click a row to open the order. The list shows

@@ -5,6 +5,7 @@ the top products. The clock is fixed at 14:00 on 6 December 2026 in Berlin. Whic
 midnight is tested in lfs/manage/tests/test_local_day.py."""
 
 import datetime
+import re
 
 import pytest
 from django.contrib.auth.models import User
@@ -327,6 +328,25 @@ def test_revenue_per_month_of_the_last_12_months_against_the_previous_year(manag
     assert months[5]["height"] == 0
     assert ">Jan<" in chart and ">Dec<" in chart
     assert "100.00 EUR" in chart
+
+
+def test_the_values_of_the_monthly_chart_show_the_change_against_the_previous_year(manager):
+    order(PAID, 100, local(2026, 1, 15, 9, 0))
+    order(PAID, 40, local(2025, 1, 20, 9, 0))
+    order(PAID, 20, local(2026, 12, 1, 9, 0))
+    order(PAID, 30, local(2025, 12, 3, 9, 0))
+    order(PAID, 10, local(2026, 6, 1, 9, 0))  # no revenue a year earlier
+
+    table = get(manager).content.decode().split('id="monthly-revenue-chart"')[1].split("</table>")[0]
+    rows = {
+        month: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", row)).strip()
+        for row in re.findall(r"<tr>(.*?)</tr>", table, re.S)
+        if (month := re.search(r"<td>(\w+) 2026</td>", row)) and (month := month.group(1))
+    }
+    assert rows["January"].endswith("+150 %")
+    assert rows["December"].endswith("-33 %")
+    assert rows["June"].endswith("–")  # no percentage without revenue a year earlier
+    assert rows["May"].endswith("–")
 
 
 # Lists

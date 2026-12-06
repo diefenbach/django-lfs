@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 17:52+0100\n"
+"POT-Creation-Date: 2026-12-06 18:18+0100\n"
 "PO-Revision-Date: 2009-02-22 07:20+0100\n"
 "Last-Translator: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -1468,40 +1468,40 @@ msgstr "Ungültige Filterdaten. Bitte prüfen Sie Ihre Eingabe."
 msgid "Customer filters have been reset."
 msgstr "Kundenfilter wurden zurückgesetzt."
 
-#: manage/dashboard/services.py:355
+#: manage/dashboard/services.py:358
 msgid "Good morning"
 msgstr "Guten Morgen"
 
-#: manage/dashboard/services.py:357
+#: manage/dashboard/services.py:360
 msgid "Good afternoon"
 msgstr "Guten Tag"
 
-#: manage/dashboard/services.py:358
+#: manage/dashboard/services.py:361
 msgid "Good evening"
 msgstr "Guten Abend"
 
-#: manage/dashboard/services.py:370
+#: manage/dashboard/services.py:373
 #, python-format
 msgid "%(count)s order to process"
 msgid_plural "%(count)s orders to process"
 msgstr[0] "%(count)s Bestellung zu bearbeiten"
 msgstr[1] "%(count)s Bestellungen zu bearbeiten"
 
-#: manage/dashboard/services.py:371
+#: manage/dashboard/services.py:374
 #, python-format
 msgid "%(count)s review to moderate"
 msgid_plural "%(count)s reviews to moderate"
 msgstr[0] "%(count)s Bewertung zu prüfen"
 msgstr[1] "%(count)s Bewertungen zu prüfen"
 
-#: manage/dashboard/services.py:372
+#: manage/dashboard/services.py:375
 #, python-format
 msgid "%(count)s rating mail is due"
 msgid_plural "%(count)s rating mails are due"
 msgstr[0] "%(count)s Bewertungsmail ist fällig"
 msgstr[1] "%(count)s Bewertungsmails sind fällig"
 
-#: manage/dashboard/services.py:376
+#: manage/dashboard/services.py:379
 #, python-format
 msgid "%(count)s product is out of stock"
 msgid_plural "%(count)s products are out of stock"
@@ -1541,24 +1541,24 @@ msgid "Revenue this year"
 msgstr "Umsatz dieses Jahr"
 
 #: manage/dashboard/tiles.py:135
-msgid "Average order value this year"
-msgstr "Durchschnittlicher Bestellwert dieses Jahr"
-
-#: manage/dashboard/tiles.py:142
-msgid "New customers of the last 30 days"
-msgstr "Neue Kunden der letzten 30 Tage"
-
-#: manage/dashboard/tiles.py:147
-msgid "Latest orders"
-msgstr "Neueste Bestellungen"
-
-#: manage/dashboard/tiles.py:150
 msgid "Revenue per day of the last 30 days"
 msgstr "Umsatz pro Tag der letzten 30 Tage"
 
-#: manage/dashboard/tiles.py:158
+#: manage/dashboard/tiles.py:143
 msgid "Revenue per month against the previous year"
 msgstr "Umsatz pro Monat im Vergleich zum Vorjahr"
+
+#: manage/dashboard/tiles.py:151
+msgid "Average order value this year"
+msgstr "Durchschnittlicher Bestellwert dieses Jahr"
+
+#: manage/dashboard/tiles.py:158
+msgid "New customers of the last 30 days"
+msgstr "Neue Kunden der letzten 30 Tage"
+
+#: manage/dashboard/tiles.py:163
+msgid "Latest orders"
+msgstr "Neueste Bestellungen"
 
 #: manage/dashboard/tiles.py:166
 msgid "Top products of the last 30 days"
@@ -1674,7 +1674,7 @@ msgstr "Hersteller wurde angelegt."
 msgid "Manufacturer has been deleted."
 msgstr "Hersteller wurde gelöscht."
 
-#: manage/models.py:18 manage/templates/manage/dashboard/tiles.html:25
+#: manage/models.py:18 manage/templates/manage/dashboard/tiles.html:26
 msgid "Tiles"
 msgstr "Kacheln"
 
@@ -2421,7 +2421,7 @@ msgstr "Navigation ein- und ausklappen"
 
 #: manage/templates/manage/base.html:53
 #: manage/templates/manage/dashboard/dashboard.html:4
-#: manage/templates/manage/dashboard/tiles.html:6
+#: manage/templates/manage/dashboard/tiles.html:7
 msgid "Dashboard"
 msgstr "Dashboard"
 
@@ -3131,11 +3131,11 @@ msgid "No tiles are shown. Switch them on under Customize."
 msgstr ""
 "Es werden keine Kacheln angezeigt. Schalten Sie sie unter Anpassen ein."
 
-#: manage/templates/manage/dashboard/tiles.html:10
+#: manage/templates/manage/dashboard/tiles.html:11
 msgid "Customize"
 msgstr "Anpassen"
 
-#: manage/templates/manage/dashboard/tiles.html:27
+#: manage/templates/manage/dashboard/tiles.html:28
 msgid ""
 "Switch on the tiles you want to see. Drag a tile onto a free cell or onto "
 "another tile to move it."
@@ -3143,11 +3143,11 @@ msgstr ""
 "Schalten Sie die Kacheln ein, die Sie sehen möchten. Ziehen Sie eine Kachel "
 "auf eine freie Zelle oder auf eine andere Kachel, um sie zu verschieben."
 
-#: manage/templates/manage/dashboard/tiles.html:41
+#: manage/templates/manage/dashboard/tiles.html:42
 msgid "Done"
 msgstr "Fertig"
 
-#: manage/templates/manage/dashboard/tiles.html:43
+#: manage/templates/manage/dashboard/tiles.html:44
 msgctxt "dashboard layout"
 msgid "Default"
 msgstr "Standard"
@@ -3177,7 +3177,7 @@ msgstr "Heute zu prüfen"
 msgid "Nothing to do today."
 msgstr "Heute gibt es nichts zu tun."
 
-#: manage/templates/manage/dashboard/tiles/latest_orders.html:32
+#: manage/templates/manage/dashboard/tiles/latest_orders.html:33
 msgid "No orders yet."
 msgstr "Noch keine Bestellungen."
 
@@ -3214,6 +3214,11 @@ msgstr "Umsatz"
 #: manage/templates/manage/dashboard/tiles/revenue_per_month.html:44
 msgid "Last 12 months"
 msgstr "Letzte 12 Monate"
+
+#: manage/templates/manage/dashboard/tiles/revenue_per_month.html:51
+msgctxt "difference in percent"
+msgid "Change"
+msgstr "Veränderung"
 
 #: manage/templates/manage/dashboard/tiles/reviews_to_moderate.html:13
 msgid "Show inactive reviews"
@@ -5793,6 +5798,7 @@ msgstr "Fußzeile"
 #, python-format
 msgid "%s tag needs group id as argument"
 msgstr "Das Tag %s braucht die ID einer Gruppe als Argument"
+
 
 #: core/validators.py:19
 msgid "Enter a link without spaces or control characters."

@@ -95,11 +95,13 @@ class DailyRevenue(TypedDict):
 class MonthRevenue(TypedDict):
     """The revenue of one month and of the same month a year earlier, with their columns in the monthly chart: the
     month's group starts at ``x``; ``y`` and ``height`` are this year's column, ``previous_y`` and
-    ``previous_height`` the previous year's."""
+    ``previous_height`` the previous year's. ``change`` is the difference in whole percent, None when the previous
+    year had no revenue in that month."""
 
     month: datetime.date
     revenue: float
     previous: float
+    change: int | None
     x: int
     y: int
     height: int
@@ -301,6 +303,7 @@ def get_monthly_revenue() -> MonthlyRevenue:
             "month": month,
             "revenue": revenue,
             "previous": previous,
+            "change": _change(revenue, previous),
             "x": offset * MONTH_CHART_STEP,
             "y": _chart_y(revenue, best),
             "height": CHART_HEIGHT - CHART_PADDING - _chart_y(revenue, best),

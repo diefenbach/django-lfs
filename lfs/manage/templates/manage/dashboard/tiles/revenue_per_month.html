@@ -48,10 +48,10 @@
         <details class="mt-2">
             <summary class="small">{% trans 'Show values' %}</summary>
             <table class="table table-sm table-hover small mb-0">
-                <thead><tr><th>{% trans 'Month' %}</th><th class="text-end">{% trans 'Revenue' %}</th><th class="text-end">{% trans 'Previous year' %}</th></tr></thead>
+                <thead><tr><th>{% trans 'Month' %}</th><th class="text-end">{% trans 'Revenue' %}</th><th class="text-end">{% trans 'Previous year' %}</th><th class="text-end">{% trans 'Change' context 'difference in percent' %}</th></tr></thead>
                 <tbody>
                     {% for month in chart.months %}
-                    <tr><td>{{ month.month|date:"F Y" }}</td><td class="text-end">{{ month.revenue|currency }}</td><td class="text-end">{{ month.previous|currency }}</td></tr>
+                    <tr><td>{{ month.month|date:"F Y" }}</td><td class="text-end">{{ month.revenue|currency }}</td><td class="text-end">{{ month.previous|currency }}</td><td class="text-end">{% if month.change is not None %}<span class="badge {% if month.change >= 0 %}bg-success-subtle text-success{% else %}bg-danger-subtle text-danger{% endif %}">{% if month.change > 0 %}+{% endif %}{{ month.change }} %</span>{% else %}–{% endif %}</td></tr>
                     {% endfor %}
                 </tbody>
             </table>
