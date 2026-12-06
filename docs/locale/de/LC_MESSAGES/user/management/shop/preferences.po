@@ -1,0 +1,382 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2009-2026, Kai Diefenbach, et al.
+# This file is distributed under the same license as the django-lfs package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-lfs 1.8\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 12:20+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: django-lfs\n"
+"Language: de\n"
+"Language-Team: German\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Preferences"
+msgstr "Einstellungen"
+
+msgid ""
+"This section describes the preferences of the shop (``Shop / "
+"Preferences``)."
+msgstr ""
+"Dieser Abschnitt beschreibt die Einstellungen des Shops (``Shop / "
+"Einstellungen``)."
+
+msgid "The Data tab of the shop preferences"
+msgstr "Der Tab Daten der Shop-Einstellungen"
+
+msgid "Data"
+msgstr "Daten"
+
+msgid "Click ``Save Shop Data`` to save the changes of this tab."
+msgstr ""
+"Klicken Sie auf ``Save Shop Data``, um die Änderungen in diesem Tab zu "
+"speichern."
+
+msgid "General"
+msgstr "Allgemein"
+
+msgid "Name"
+msgstr "Name"
+
+msgid ""
+"The name of the shop. It is part of the title of every page and therefore"
+" important for search engines."
+msgstr ""
+"Der Name des Shops. Er ist Teil des Titels jeder Seite und deshalb "
+"wichtig für Suchmaschinen."
+
+msgid "Shop owner"
+msgstr "Shopbetreiber"
+
+msgid "The owner of the shop, used in several places, e.g. on the thank-you page."
+msgstr ""
+"Der Betreiber des Shops; er wird an mehreren Stellen verwendet, zum "
+"Beispiel auf der Dankeseite."
+
+msgid "E-Mails"
+msgstr "E-Mails"
+
+msgid "From e-mail address"
+msgstr "E-Mail-Adresse Absender"
+
+msgid "The sender of all e-mails the shop sends."
+msgstr "Der Absender aller E-Mails, die der Shop versendet."
+
+msgid "Notification email addresses"
+msgstr "E-Mail-Adressen Benachrichtigungen"
+
+msgid ""
+"The addresses that get the notifications of the shop, e.g. about new "
+"orders. Separate several addresses by commas or line breaks."
+msgstr ""
+"Die Adressen, die die Benachrichtigungen des Shops erhalten, zum Beispiel"
+" über neue Bestellungen. Trennen Sie mehrere Adressen durch Kommas oder "
+"Zeilenumbrüche."
+
+msgid "Checkout"
+msgstr "Zur Kasse"
+
+msgid "Checkout type"
+msgstr "Checkouttyp"
+
+msgid "Anonymous and Authenticated"
+msgstr "Anonym und authentifiziert"
+
+msgid "The customer can register and log in, or check out without registering."
+msgstr ""
+"Der Kunde kann sich registrieren und anmelden oder ohne Registrierung "
+"bestellen."
+
+msgid "Anonymous only"
+msgstr "Nur anonym"
+
+msgid "Customers check out without registering."
+msgstr "Kunden bestellen ohne Registrierung."
+
+msgid "Authenticated only"
+msgstr "Nur authentifiziert"
+
+msgid "Customers have to register and log in to check out."
+msgstr "Kunden müssen sich registrieren und anmelden, um zu bestellen."
+
+msgid "Confirm TOC"
+msgstr "AGB Bestätigung"
+
+msgid ""
+"If checked, customers have to confirm the terms and conditions of the "
+"shop to check out."
+msgstr ""
+"Ist dies angehakt, müssen Kunden die Allgemeinen Geschäftsbedingungen des"
+" Shops bestätigen, um zu bestellen."
+
+msgid "Google"
+msgstr "Google"
+
+msgid "Google Analytics ID"
+msgstr "Google Analytics ID"
+
+msgid "The Google Analytics ID of the shop."
+msgstr "Die Google-Analytics-ID des Shops."
+
+msgid "Google Analytics Site Tracking"
+msgstr "Google Analytics Site Tracking"
+
+msgid "If checked, the shop is tracked with Google Analytics."
+msgstr "Ist dies angehakt, wird der Shop mit Google Analytics erfasst."
+
+msgid "Google Analytics E-Commerce Tracking"
+msgstr "Google Analytics E-Commerce Tracking"
+
+msgid ""
+"If checked, orders are tracked with the e-commerce feature of Google "
+"Analytics."
+msgstr ""
+"Ist dies angehakt, werden Bestellungen mit der E-Commerce-Funktion von "
+"Google Analytics erfasst."
+
+msgid ""
+"The default theme does not use these fields: they take effect only in a "
+"theme that includes the template tags ``google_analytics_tracking`` and "
+"``google_analytics_ecommerce`` (from ``lfs_tags``). For Google Tag "
+"Manager with a consent banner use the add-ons lfs-gtm and lfs-cookie-"
+"consent."
+msgstr ""
+"Das Standard-Theme verwendet diese Felder nicht: Sie wirken nur in einem "
+"Theme, das die Template-Tags ``google_analytics_tracking`` und "
+"``google_analytics_ecommerce`` (aus ``lfs_tags``) einbindet. Für den "
+"Google Tag Manager mit einem Einwilligungsbanner verwenden Sie die Add-"
+"ons lfs-gtm und lfs-cookie-consent."
+
+msgid "Content"
+msgstr "Inhalt"
+
+msgid "Description"
+msgstr "Beschreibung"
+
+msgid "The description of the shop, displayed on the start page."
+msgstr "Die Beschreibung des Shops, die auf der Startseite angezeigt wird."
+
+msgid "Image"
+msgstr "Bild"
+
+msgid "The image of the shop."
+msgstr "Das Bild des Shops."
+
+msgid "Static block"
+msgstr "Statischer Block"
+
+msgid ""
+"A :doc:`static block </user/management/html/static_block>` displayed on "
+"the start page."
+msgstr ""
+"Ein :doc:`statischer Block </user/management/html/static_block>`, der auf"
+" der Startseite angezeigt wird."
+
+msgid "Default Values"
+msgstr "Standardwerte"
+
+msgid "The Default Values tab of the shop preferences"
+msgstr "Der Tab Standardwerte der Shop-Einstellungen"
+
+msgid "Click ``Save Default Values`` to save the changes of this tab."
+msgstr ""
+"Klicken Sie auf ``Save Default Values``, um die Änderungen in diesem Tab "
+"zu speichern."
+
+msgid "Price Calculator"
+msgstr "Preiskalkulator"
+
+msgid "Price calculator"
+msgstr "Preiskalkulator"
+
+msgid "The price calculator of all products that do not select one themselves."
+msgstr "Der Preiskalkulator aller Produkte, die nicht selbst einen auswählen."
+
+msgid "Delivery Time"
+msgstr "Lieferzeit"
+
+msgid "Delivery time"
+msgstr "Lieferzeit"
+
+msgid "The delivery time used when none can be calculated for a product."
+msgstr ""
+"Die Lieferzeit, die verwendet wird, wenn sich für ein Produkt keine "
+"berechnen lässt."
+
+msgid "Countries"
+msgstr "Länder"
+
+msgid "Default shipping country"
+msgstr "Standard Lieferland"
+
+msgid ""
+"Preselected in addresses. It is used to calculate the shipping costs as "
+"long as the customer has not selected a country."
+msgstr ""
+"In Adressen vorausgewählt. Mit ihm werden die Versandkosten berechnet, "
+"solange der Kunde kein Land gewählt hat."
+
+msgid "Invoice countries"
+msgstr "Länder Rechnungsadresse"
+
+msgid "The countries customers can select in the invoice address."
+msgstr "Die Länder, die Kunden in der Rechnungsadresse wählen können."
+
+msgid "Shipping countries"
+msgstr "Länder Lieferadresse"
+
+msgid "The countries customers can select in the shipping address."
+msgstr "Die Länder, die Kunden in der Lieferadresse wählen können."
+
+msgid ""
+"The lists offer the countries in the database; add more in Django's admin"
+" under ``Core / Countries`` (see :doc:`/introduction/getting_started`)."
+msgstr ""
+"Die Listen bieten die Länder aus der Datenbank an; weitere fügen Sie in "
+"der Django-Admin unter ``Core / Countries`` hinzu (siehe "
+":doc:`/introduction/getting_started`)."
+
+msgid "Returns"
+msgstr "Rückgabe"
+
+msgid ""
+"LFS writes the return policy into the structured data (schema.org "
+"``MerchantReturnPolicy``) of every product, so search engines can show "
+"it, but only once the ``Return policy page`` is set: until then LFS makes"
+" no statement about returns. Check the other fields before you set the "
+"page; their defaults are 14 days and free return."
+msgstr ""
+"LFS schreibt die Rückgaberichtlinie in die strukturierten Daten "
+"(schema.org ``MerchantReturnPolicy``) jedes Produkts, damit Suchmaschinen"
+" sie anzeigen können – aber erst, wenn die ``Seite mit der "
+"Widerrufsbelehrung`` gesetzt ist: Bis dahin macht LFS keine Angaben zur "
+"Rückgabe. Prüfen Sie die anderen Felder, bevor Sie die Seite setzen; ihre"
+" Standardwerte sind 14 Tage und kostenlose Rücksendung."
+
+msgid "Return days"
+msgstr "Rückgabefrist in Tagen"
+
+msgid "The days a customer has to return a product; ``0`` means no returns."
+msgstr ""
+"Die Tage, die ein Kunde Zeit hat, ein Produkt zurückzugeben; ``0`` "
+"bedeutet keine Rückgabe."
+
+msgid "Return fees"
+msgstr "Rücksendekosten"
+
+msgid "``Free return`` or ``Customer pays the return``."
+msgstr "``Kostenlose Rücksendung`` oder ``Kunde trägt die Rücksendekosten``."
+
+msgid "Return method"
+msgstr "Rückgabeweg"
+
+msgid "``By mail`` or ``In store``."
+msgstr "``Per Post`` oder ``Im Laden``."
+
+msgid "Return policy page"
+msgstr "Seite mit der Widerrufsbelehrung"
+
+msgid ""
+"Path or URL of the page with the return policy, e.g. ``/page/return-"
+"policy/``. Without it the shop publishes no return policy."
+msgstr ""
+"Pfad oder URL der Seite mit der Widerrufsbelehrung, zum Beispiel ``/page"
+"/return-policy/``. Ohne sie veröffentlicht der Shop keine "
+"Rückgaberichtlinie."
+
+msgid "Order Numbers"
+msgstr "Bestellnummern"
+
+msgid "Last Order Number"
+msgstr "Letzte Bestellnummer"
+
+msgid "The number of the last order. The next order gets this number plus one."
+msgstr ""
+"Die Nummer der letzten Bestellung. Die nächste Bestellung erhält diese "
+"Nummer plus eins."
+
+msgid "Format"
+msgstr "Format"
+
+#, python-format
+msgid ""
+"The format of the order number. ``%d`` stands for the number, ``%04d`` "
+"for the number with at least four digits, e.g. ``ACME-%04d`` gives "
+"``ACME-0001``."
+msgstr ""
+"Das Format der Bestellnummer. ``%d`` steht für die Nummer, ``%04d`` für "
+"die Nummer mit mindestens vier Ziffern; zum Beispiel ergibt ``ACME-%04d``"
+" ``ACME-0001``."
+
+msgid "Click ``Save Order Numbers`` to save the changes."
+msgstr "Klicken Sie auf ``Save Order Numbers``, um die Änderungen zu speichern."
+
+msgid "SEO"
+msgstr "SEO"
+
+msgid ""
+"This tab is used to optimize the start page for search engines. Click "
+"``Save SEO Data`` to save the changes."
+msgstr ""
+"In diesem Tab optimieren Sie die Startseite für Suchmaschinen. Klicken "
+"Sie auf ``Save SEO Data``, um die Änderungen zu speichern."
+
+msgid "Meta title"
+msgstr "Meta Title"
+
+msgid ""
+"Displayed in the title tag of the start page. The default is ``<name>``, "
+"the name of the shop."
+msgstr ""
+"Wird im Title-Tag der Startseite angezeigt. Standard ist ``<name>``, der "
+"Name des Shops."
+
+msgid "Meta description"
+msgstr "Meta Description"
+
+msgid "Displayed in the meta description tag of the start page."
+msgstr "Wird im Meta-Description-Tag der Startseite angezeigt."
+
+msgid "Meta keywords"
+msgstr "Meta Keywords"
+
+msgid "Displayed in the meta keywords tag of the start page."
+msgstr "Wird im Meta-Keywords-Tag der Startseite angezeigt."
+
+msgid "Portlets"
+msgstr "Portlets"
+
+msgid ""
+"This tab is used to assign :term:`portlets` to the shop. Categories, "
+"products and pages inherit them unless they block them."
+msgstr ""
+"In diesem Tab ordnen Sie dem Shop :term:`Portlets <portlets>` zu. "
+"Kategorien, Produkte und Seiten erben sie, sofern sie sie nicht "
+"blockieren."
+
+msgid "Slots"
+msgstr "Slots"
+
+msgid ""
+"Lists the portlets of the shop, per slot. Click the pencil to edit a "
+"portlet and the trash can to delete it. Drag a portlet to change its "
+"position or to move it to the other slot."
+msgstr ""
+"Listet die Portlets des Shops pro Slot auf. Klicken Sie auf den Stift, um"
+" ein Portlet zu bearbeiten, und auf den Papierkorb, um es zu löschen. "
+"Ziehen Sie ein Portlet, um seine Position zu ändern oder es in den "
+"anderen Slot zu verschieben."
+
+msgid "Add new portlet"
+msgstr "Neues Portlet hinzufügen"
+
+msgid "Select the ``Portlet Type`` and click ``Add portlet``."
+msgstr "Wählen Sie den ``Portlet-Typ`` und klicken Sie auf ``Portlet hinzufügen``."
+
