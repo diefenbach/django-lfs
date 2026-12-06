@@ -8,6 +8,7 @@ Added
 
 * The property page in the management has the tabs "Property Groups", with the groups the property belongs to, and
   "Products", with the products that have it through these groups (25 per page).
+
 Changed
 
 * Management: the header with the menu stays at the top of the window while a page scrolls.
@@ -17,10 +18,15 @@ Changed
   icons only on medium ones) and folds into a toggle on narrow windows.
 * ``LFS_DOCS`` defaults to ``"https://docs.django-lfs.com/"``, so the management shows its help link without a
   setting; ``LFS_DOCS = ""`` hides it.
-Changed
-
 * Management: the breadcrumbs no longer start with "Manage" ("Verwaltung"), which every page repeated and
   which linked nowhere.
+* The dashboard of the management shows what is to do and how the shop is going instead of plain counts: open
+  orders by state (submitted, paid, prepared, payment failed, payment flagged), reviews to moderate, products out of
+  stock (when a product manages its stock) and due rating mails, each leading to its list; revenue today, this month
+  and this year against the same period of the previous year, the average order value of this year, the revenue per
+  day of the last 30 days and per month of the last 12 months against the previous year; the latest 10 orders and
+  the top 5 products of the last 30 days. Canceled orders and orders whose payment failed or was flagged do not count
+  as revenue. The counts of products, categories and orders and the all-time best seller are gone.
 
 Fixed
 
@@ -38,15 +44,6 @@ Fixed
   ``currency`` filter promised it. Shop, cart, checkout, mails and the management now group the thousands in
   the format of the active language (``1,021.96 EUR`` in English), as do the management's prices that are formatted
   without the filter.
-Changed
-
-* The dashboard of the management shows what is to do and how the shop is going instead of plain counts: open
-  orders by state (submitted, paid, prepared, payment failed, payment flagged), reviews to moderate, products out of
-  stock (when a product manages its stock) and due rating mails, each leading to its list; revenue today, this month
-  and this year against the same period of the previous year, the average order value of this year, the revenue per
-  day of the last 30 days and per month of the last 12 months against the previous year; the latest 10 orders and
-  the top 5 products of the last 30 days. Canceled orders and orders whose payment failed or was flagged do not count
-  as revenue. The counts of products, categories and orders and the all-time best seller are gone.
 
 1.8.0 (2026-12-06)
 ==================
