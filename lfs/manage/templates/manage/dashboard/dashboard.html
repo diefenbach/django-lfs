@@ -83,9 +83,12 @@
                 </div>
             </section>
         </div>
+    </div>
 
-        <div class="col-12 mb-4">
-            <section class="card border-0 shadow-sm">
+    <!-- The last 30 days -->
+    <div class="row mb-4">
+        <div class="col-lg-6 mb-4">
+            <section class="card border-0 shadow-sm h-100">
                 <div class="card-body">
                     <h3 class="h6 card-title text-muted" id="revenue-chart-title">{% trans 'Revenue per day of the last 30 days' %}</h3>
                     <div id="revenue-chart" class="d-flex">
@@ -127,11 +130,39 @@
                 </div>
             </section>
         </div>
+
+        <div class="col-lg-6 mb-4">
+            <section class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h2 class="h6 card-title text-muted">{% trans 'Top products of the last 30 days' %}</h2>
+                    {% if top_products %}
+                    <table class="table table-sm mb-0">
+                        <thead>
+                            <tr>
+                                <th>{% trans 'Product' %}</th>
+                                <th class="text-end">{% trans 'Quantity' %}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for product in top_products %}
+                            <tr>
+                                <td><a href="{% url 'lfs_manage_product_data' product.product_id %}">{{ product.name }}</a></td>
+                                <td class="text-end">{{ product.quantity|floatformat:"-2g" }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    {% else %}
+                    <p class="text-muted mb-0">{% trans 'No products sold in the last 30 days.' %}</p>
+                    {% endif %}
+                </div>
+            </section>
+        </div>
     </div>
 
     <!-- Lists -->
     <div class="row mb-4">
-        <div class="col-lg-7 mb-4">
+        <div class="col-12 mb-4">
             <section class="card border-0 shadow-sm h-100">
                 <div class="card-body">
                     <h2 class="h6 card-title text-muted">{% trans 'Latest orders' %}</h2>
@@ -165,33 +196,6 @@
             </section>
         </div>
 
-        <div class="col-lg-5 mb-4">
-            <section class="card border-0 shadow-sm h-100">
-                <div class="card-body">
-                    <h2 class="h6 card-title text-muted">{% trans 'Top products of the last 30 days' %}</h2>
-                    {% if top_products %}
-                    <table class="table table-sm mb-0">
-                        <thead>
-                            <tr>
-                                <th>{% trans 'Product' %}</th>
-                                <th class="text-end">{% trans 'Quantity' %}</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {% for product in top_products %}
-                            <tr>
-                                <td><a href="{% url 'lfs_manage_product_data' product.product_id %}">{{ product.name }}</a></td>
-                                <td class="text-end">{{ product.quantity|floatformat:"-2g" }}</td>
-                            </tr>
-                            {% endfor %}
-                        </tbody>
-                    </table>
-                    {% else %}
-                    <p class="text-muted mb-0">{% trans 'No products sold in the last 30 days.' %}</p>
-                    {% endif %}
-                </div>
-            </section>
-        </div>
     </div>
 </div>
 {% endblock %}
