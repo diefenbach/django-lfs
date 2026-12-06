@@ -11,6 +11,8 @@ Added
   the products into the list at the position where they belong (below the last row for the end), back to the
   products to remove them, or within the list to sort them; each change is saved at once. Checking boxes and using
   the buttons still works.
+* Management: on the Topseller and Featured pages, the products on the left can be limited to active ones with
+  "Only active products". Search, category and this switch now work together instead of each resetting the others.
 
 Changed
 

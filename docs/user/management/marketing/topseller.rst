@@ -14,9 +14,10 @@ Select products
     click on a row opens the product.
 
 Add topsellers
-    In the section on the left (searchable by name, filtered by category) select the products and drag them into the
-    topsellers on the right, to the position where they belong, or below the last row to add them at the end. Or
-    check their boxes and click ``Add to Topseller``; then they are added at the end.
+    In the section on the left (searchable by name, filtered by category and, with ``Only active products``, limited
+    to active products) select the products and drag them into the topsellers on the right, to the position where
+    they belong, or below the last row to add them at the end. Or check their boxes and click ``Add to Topseller``;
+    then they are added at the end.
 
 Sort topsellers
     Select one or more topsellers and drag them to their new position.
