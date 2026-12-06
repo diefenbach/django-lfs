@@ -4,9 +4,7 @@
 <div id="dashboard">
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
         <h1 class="h2 mb-0">{% trans 'Dashboard' %}</h1>
-        {% if editing %}
-        <a class="btn btn-primary btn-sm" href="{% url 'lfs_manage_dashboard' %}" data-dashboard-done><i class="bi bi-check-lg me-1"></i>{% trans 'Done' %}</a>
-        {% else %}
+        {% if not editing %}
         <button type="button" class="btn btn-outline-secondary btn-sm"
                 hx-get="{% url 'lfs_manage_dashboard_customize' %}" hx-target="#dashboard" hx-swap="outerHTML">
             <i class="bi bi-sliders me-1"></i>{% trans 'Customize' %}
@@ -38,7 +36,11 @@
         {# line runs from top to bottom; its content stays in view while the page scrolls. #}
         <aside id="dashboard-sidebar" class="flex-shrink-0 border-start border-2 ps-4{% if opening %} dashboard-sidebar-opening{% endif %}" style="width: 20rem; min-height: calc(100vh - 9rem);">
             <div class="position-sticky" style="top: 5rem;">
-                <h2 class="h5 mb-3"><i class="bi bi-sliders me-1"></i>{% trans 'Tiles' %}</h2>
+                {# Done stands at the top of the sidebar, so it stays in view while the page scrolls. #}
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                    <h2 class="h5 mb-0"><i class="bi bi-sliders me-1"></i>{% trans 'Tiles' %}</h2>
+                    <a class="btn btn-primary btn-sm" href="{% url 'lfs_manage_dashboard' %}" data-dashboard-done><i class="bi bi-check-lg me-1"></i>{% trans 'Done' %}</a>
+                </div>
                 <div>
                     <p class="small text-muted">{% trans 'Switch on the tiles you want to see. Drag the tiles by their handle to sort them.' %}</p>
                     <form id="dashboard-switches" hx-post="{% url 'lfs_manage_dashboard_customize' %}" hx-trigger="change"
