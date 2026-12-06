@@ -34,7 +34,6 @@ Settings
   and a change shows in the other workers only when their entries expire (by default after 5 minutes). Without a
   shared cache, ``DummyCache`` (no caching) is the safe choice.
 * **Errors:** log to the console or a file with ``LOGGING``, so that tracebacks reach the server's logs.
-* ``LFS_DOCS = "https://docs.django-lfs.com/"`` shows the help links in the management interface.
 * ``robots.txt`` comes from the theme's template ``lfs/shop/robots.txt``; override it in your templates if search
   engines should not see parts of the shop.
 

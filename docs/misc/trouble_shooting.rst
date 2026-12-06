@@ -40,7 +40,8 @@ The shop has no sidebars
     under ``Shop / Preferences``, tab ``Portlets``, e.g. the filter (:doc:`/user/howtos/how_to_filters`).
 
 The management interface shows no help link
-    Set ``LFS_DOCS = "https://docs.django-lfs.com/"``; without it the help menu is hidden.
+    The project sets ``LFS_DOCS = ""``, which hides it. Remove the setting to link to https://docs.django-lfs.com/,
+    or set it to the base URL of your own copy of the docs.
 
 The shop shows old content
     LFS caches categories, products and more. Clear the cache under ``Utils / Miscellaneous``.

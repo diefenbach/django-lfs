@@ -137,8 +137,8 @@ LFS_DELETE_FILES
 
 LFS_DOCS
     Base URL to the LFS docs, ending with a slash. This is used for the
-    context aware help link within the management interface. Optional; without
-    it the management interface shows no help link.
+    context aware help link within the management interface. Default:
+    ``"https://docs.django-lfs.com/"``; ``""`` hides the help link.
 
 LFS_FORCE_INTEGER_QUANTITY
     If True, quantities in the cart are always whole numbers, also for products whose quantity field allows
