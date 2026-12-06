@@ -7,6 +7,17 @@ Upgrade notes
 Below is a description of changes that are useful to know about when upgrading LFS to a newer version. The full
 list of changes is in the :doc:`release_notes`.
 
+Upgrading from 1.7 to 1.8
+=========================
+
+#. Run ``python manage.py migrate``: LFS 1.8 adds a table for voucher reservations (``voucher.0005``).
+
+#. A voucher with a usage limit is now reserved for the cart for 30 minutes when the customer enters it. If you
+   wrote a payment module that starts the payment in a view of its own instead of through ``process_payment``, call
+   ``lfs.voucher.utils.reserve_voucher(request)`` there before asking the provider and do not start the payment when
+   it returns ``False``; see :doc:`/developer/howtos/how_to_add_own_payment_methods`. Do not release the reservation
+   when the customer cancels the payment. lfs-stripe 1.1.1 does this; update it together with LFS.
+
 Upgrading from 1.6 to 1.7
 =========================
 

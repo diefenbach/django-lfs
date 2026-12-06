@@ -1,20 +1,37 @@
 HISTORY
 =======
 
-1.7.1 (unreleased)
+1.8.0 (2026-12-06)
 ==================
+
+Upgrading
+
+* Run ``migrate``: a new table holds voucher reservations (``voucher.0005``).
+* Payment modules that start the payment in a view of their own instead of ``process_payment`` (such as
+  lfs-stripe) call ``lfs.voucher.utils.reserve_voucher(request)`` before asking the provider and must not start the
+  payment when it returns ``False``. Payment modules do not release the reservation when the customer cancels the
+  payment. lfs-stripe 1.1.1 does this.
+
+Added
+
+* The voucher list in the management shows each voucher's status (inactive, not valid yet, expired, used up,
+  reserved, valid), its uses (``1 / 3``, ∞ without limit) and its active reservations.
+
+Changed
+
+* A voucher with a usage limit is reserved for the cart for 30 minutes when the customer enters it, and again when
+  check and pay creates the order or starts the payment. While other carts hold its last use it is refused when
+  entered, with the new message "The voucher is reserved at the moment."; removing or changing it releases the
+  reservation.
+* The button to remove the voucher at checkout sits on one line with the voucher code.
 
 Fixed
 
 * A voucher with a usage limit could be redeemed more often than allowed when orders were placed at the same time.
-  The voucher is reserved for the cart for 30 minutes when the customer enters it, and again when check and pay
-  creates the order or starts the payment (new table, run ``migrate``); while other carts hold its last use, it is
-  refused as used up when entered. When other orders or reservations took the last use meanwhile, check and pay
-  places no order (also not at the full price) and starts no payment: the customer gets it again with a message.
-  The order created after a payment at a provider (PayPal, Stripe) always gets the voucher it was paid with.
-  Payment modules do not release the reservation when the customer cancels the payment (the voucher stays entered);
-  a module that starts the payment in its own view may call ``lfs.voucher.utils.reserve_voucher`` first to refresh
-  the reservation and must not start the payment when it returns ``False``.
+  When other orders or reservations took the last use meanwhile, check and pay places no order (also not at the
+  full price) and starts no payment: the customer gets it again with a message. The order created after a payment
+  at a provider (PayPal, Stripe) always gets the voucher it was paid with.
+* Posting a voucher without a cart no longer fails with a server error.
 * Adding a configurable product to the cart took any property sent with it, also one of another product, and the
   cart price counted its option: an option with a negative price lowered the price. Only the product's configurable
   properties are taken and priced now, also for cart items stored before.
