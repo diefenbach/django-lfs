@@ -6,6 +6,10 @@ HISTORY
 
 Changed
 
+* Management: Bootstrap is built from the colours of the default theme (``_colors.scss``), so buttons, links,
+  active menu items, focus, selection and drag and drop use the theme's accent instead of Bootstrap's blue;
+  danger and success use the theme's red and green. The surfaces stay neutral. ``npm run build:css`` in
+  ``lfs/manage`` builds the management's CSS.
 * The translations of the shop and the management are complete in all languages: Chinese (simplified and
   traditional), Czech, Dutch, French, Italian, Polish, Romanian, Russian and Spanish (Spain and Mexico) were brought
   up to date with the current texts. Apart from German they were largely machine-assisted and are not reviewed by

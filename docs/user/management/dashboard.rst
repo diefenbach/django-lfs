@@ -77,9 +77,10 @@ Revenue per day of the last 30 days
     revenue, or open ``Show values`` for a table of all days.
 
 Revenue per month against the previous year
-    A pair of columns for each of the last 12 months including this one: the blue column is the month's revenue, the
-    grey one next to it the same month a year earlier. This month runs up to now and is compared with the same month
-    a year earlier up to the same moment. Hover over a month or open ``Show values`` for a table of all months.
+    A pair of columns for each of the last 12 months including this one: the coloured column is the month's revenue,
+    the grey one next to it the same month a year earlier. This month runs up to now and is compared with the same
+    month a year earlier up to the same moment. Hover over a month or open ``Show values`` for a table of all
+    months.
 
 Lists
 =====
