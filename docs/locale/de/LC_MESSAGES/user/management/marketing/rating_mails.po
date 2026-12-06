@@ -1,0 +1,75 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2009-2026, Kai Diefenbach, et al.
+# This file is distributed under the same license as the django-lfs package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-lfs 1.8\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 12:20+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: django-lfs\n"
+"Language: de\n"
+"Language-Team: German\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Rating Mails"
+msgstr "Bewertungsmails"
+
+msgid ""
+"Here you invite customers to review the products they bought (``Marketing"
+" / Rating Mails``)."
+msgstr ""
+"Hier laden Sie Kunden ein, die gekauften Produkte zu bewerten "
+"(``Marketing / Bewertungsmails``)."
+
+msgid ""
+"Every order that has been ``Closed`` for at least 14 days and has not yet"
+" got a rating mail is eligible; the page lists these orders. The mail "
+"contains links to a review form for every product of the order. LFS "
+"remembers which orders got a mail, so you can safely send the mails again"
+" later: each order gets only one."
+msgstr ""
+"Infrage kommt jede Bestellung, die seit mindestens 14 Tagen "
+"``Geschlossen`` ist und noch keine Bewertungsmail erhalten hat; die Seite"
+" listet diese Bestellungen auf. Die Mail enthält für jedes Produkt der "
+"Bestellung einen Link zu einem Bewertungsformular. LFS merkt sich, welche"
+" Bestellungen eine Mail erhalten haben, Sie können die Mails also später "
+"bedenkenlos erneut versenden: Jede Bestellung erhält nur eine."
+
+msgid "Send the mails"
+msgstr "Die Mails versenden"
+
+msgid "Choose the options and click ``Send rating mails``:"
+msgstr "Wählen Sie die Optionen und klicken Sie auf ``Bewertungsmails versenden``:"
+
+msgid "Test"
+msgstr "Test"
+
+msgid ""
+"The mails go **only** to the notification e-mail addresses of the shop; "
+"the orders stay eligible."
+msgstr ""
+"Die Mails gehen **nur** an die E-Mail-Adressen für Benachrichtigungen des"
+" Shops; die Bestellungen kommen weiterhin infrage."
+
+msgid "Send copy"
+msgstr "Kopie versenden"
+
+msgid ""
+"The mails go to the customers, and a copy of each to the notification "
+"e-mail addresses."
+msgstr ""
+"Die Mails gehen an die Kunden und je eine Kopie an die E-Mail-Adressen "
+"für Benachrichtigungen."
+
+msgid "Afterwards the page lists the orders that got a mail."
+msgstr ""
+"Danach listet die Seite die Bestellungen auf, die eine Mail erhalten "
+"haben."
+

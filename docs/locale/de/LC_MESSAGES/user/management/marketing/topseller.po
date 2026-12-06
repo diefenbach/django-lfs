@@ -1,0 +1,69 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2009-2026, Kai Diefenbach, et al.
+# This file is distributed under the same license as the django-lfs package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-lfs 1.8\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 12:20+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: django-lfs\n"
+"Language: de\n"
+"Language-Team: German\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Topseller"
+msgstr "Topseller"
+
+msgid ""
+"This section describes the management interface for topsellers "
+"(``Marketing / Topseller``). LFS determines the topsellers from the "
+"orders; here you can add products of your own choice to them, e.g. for a "
+"new shop without orders yet."
+msgstr ""
+"Dieser Abschnitt beschreibt die Verwaltung der Topseller (``Marketing / "
+"Topseller``). LFS ermittelt die Topseller aus den Bestellungen; hier "
+"können Sie ihnen Produkte Ihrer Wahl hinzufügen, zum Beispiel für einen "
+"neuen Shop, der noch keine Bestellungen hat."
+
+msgid "Add topsellers"
+msgstr "Topseller hinzufügen"
+
+msgid ""
+"In the section on the left (searchable by name, filtered by category) "
+"select the products and click ``Add to Topseller``."
+msgstr ""
+"Wählen Sie im Bereich links (nach Name durchsuchbar, nach Kategorie "
+"filterbar) die Produkte aus und klicken Sie auf ``Zu Topsellern "
+"hinzufügen``."
+
+msgid "Sort topsellers"
+msgstr "Topseller sortieren"
+
+msgid ""
+"Drag a product in the section of the topsellers by its handle in the "
+"``Sort`` column."
+msgstr ""
+"Ziehen Sie ein Produkt im Bereich der Topseller an seinem Griff in der "
+"Spalte ``Sortieren``."
+
+msgid "Remove topsellers"
+msgstr "Topseller entfernen"
+
+msgid "Select the topsellers and click ``Remove from Topseller``."
+msgstr ""
+"Wählen Sie die Topseller aus und klicken Sie auf ``Aus Topsellern "
+"entfernen``."
+
+msgid "See also"
+msgstr "Siehe auch"
+
+msgid ":ref:`Marketing Features <marketing_concepts_top_seller>`"
+msgstr ":ref:`Marketingfunktionen <marketing_concepts_top_seller>`"
+
