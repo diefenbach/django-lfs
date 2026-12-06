@@ -61,16 +61,6 @@
                                     {% endif %}
                                 </td>
                             </tr>
-                        {% empty %}
-                            <tr>
-                                <td colspan="5">
-                                    <div class="text-center text-muted py-4">
-                                        <i class="bi bi-star fs-1 d-block mb-3"></i>
-                                        <p>{% trans "No featured products yet." %}</p>
-                                        <p class="small">{% trans "Select products from the left panel and add them to featured products." %}</p>
-                                    </div>
-                                </td>
-                            </tr>
                         {% endfor %}
                     </tbody>
                 </table>
