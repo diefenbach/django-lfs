@@ -18,6 +18,8 @@ Fixed
 * Adding a configurable product to the cart took any property sent with it, also one of another product, and the
   cart price counted its option: an option with a negative price lowered the price. Only the product's configurable
   properties are taken and priced now, also for cart items stored before.
+* A search term of 100,000 characters made the search and the live search fail on SQLite. Search terms are cut to
+  200 characters.
 
 1.7.0 (2026-12-06)
 ==================
