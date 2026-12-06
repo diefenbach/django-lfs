@@ -86,11 +86,13 @@
         }
     }
 
+    /* Free cells stand out from the page: a dashed frame and a light tint in the primary colour. */
     .dashboard-editing .dashboard-free-cell {
         display: block;
         min-height: 6rem;
-        border: 2px dashed var(--bs-border-color);
+        border: 2px dashed rgba(var(--bs-primary-rgb), 0.45);
         border-radius: var(--bs-border-radius);
+        background-color: rgba(var(--bs-primary-rgb), 0.06);
     }
 }
 
