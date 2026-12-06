@@ -8,6 +8,15 @@ Added
 
 * The property page in the management has the tabs "Property Groups", with the groups the property belongs to, and
   "Products", with the products that have it through these groups (25 per page).
+Changed
+
+* Management: the header with the menu stays at the top of the window while a page scrolls.
+* Management: the Dashboard link and a "Go to shop" link (opens the shop in a new tab) stand in the menu next to
+  the other entries instead of on the right.
+* Management: the header carries quick links to orders, products and categories (with their names on wide windows,
+  icons only on medium ones) and folds into a toggle on narrow windows.
+* ``LFS_DOCS`` defaults to ``"https://docs.django-lfs.com/"``, so the management shows its help link without a
+  setting; ``LFS_DOCS = ""`` hides it.
 
 Fixed
 

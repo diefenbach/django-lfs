@@ -86,7 +86,7 @@ def test_manager_edits_action(manager_page: Page, new_action) -> None:
 
     manager_page.goto(f"/manage/action/{action.id}/data")
     manager_page.get_by_label("Title").fill("Legal notice")
-    manager_page.get_by_label("Link").fill("/legal-notice")
+    manager_page.get_by_role("textbox", name="Link").fill("/legal-notice")
     manager_page.get_by_role("button", name="Save").click()
 
     expect(manager_page.get_by_role("complementary").get_by_role("link", name="Legal notice")).to_be_visible()

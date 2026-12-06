@@ -2297,6 +2297,22 @@ msgstr "Erste Aktion anlegen"
 msgid "Shop"
 msgstr "Shop"
 
+#: manage/templates/manage/base.html
+msgid "Go to shop"
+msgstr "Zum Shop"
+
+#: manage/templates/manage/base.html
+msgid "Quick links"
+msgstr "Schnellzugriff"
+
+#: manage/templates/manage/base.html
+msgid "Toggle navigation"
+msgstr "Navigation ein- und ausklappen"
+
+#: manage/templates/manage/base.html
+msgid "opens in a new tab"
+msgstr "öffnet in einem neuen Tab"
+
 #: manage/templates/manage/base.html:52 manage/templates/manage/base.html:134
 #: manage/templates/manage/dashboard/dashboard.html:4
 #: manage/templates/manage/dashboard/dashboard.html:10
