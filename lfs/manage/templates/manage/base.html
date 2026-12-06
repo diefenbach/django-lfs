@@ -43,6 +43,9 @@
         <nav class="navbar navbar-expand bg-light border-bottom sticky-top">
             <div class="container-fluid">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'lfs_manage_dashboard' %}">{% trans "Dashboard" %}</a>
+                    </li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="shopDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             {% trans 'Shop' %}
@@ -127,19 +130,10 @@
                         </a>
                     </li>
                     {% endif %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'lfs_shop_view' %}">{% trans "Shop" %}</a>
+                    </li>
                 </ul>
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'lfs_manage_dashboard' %}">
-                            {% trans "Dashboard" %}
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'lfs_shop_view' %}">
-                            {% trans "Shop" %}
-                        </a>
-                    </li>
-                </ul>                
             </div>
         </nav>
 
