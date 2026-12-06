@@ -1,0 +1,129 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2009-2026, Kai Diefenbach, et al.
+# This file is distributed under the same license as the django-lfs package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-lfs 1.8\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 12:20+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: django-lfs\n"
+"Language: de\n"
+"Language-Team: German\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Static Blocks"
+msgstr "Statische Blöcke"
+
+msgid ""
+"This section describes the management interface for :term:`static blocks "
+"<Static Block>` (``HTML / Static blocks``): pieces of HTML you can show "
+"on the start page, on categories, and on products."
+msgstr ""
+"Dieser Abschnitt beschreibt die Verwaltung der :term:`statischen Blöcke "
+"<Static Block>` (``HTML / Statische Blöcke``): Stücke HTML, die Sie auf "
+"der Startseite, in Kategorien und bei Produkten anzeigen können."
+
+msgid ""
+"On the left are all static blocks (searchable by name), on the right the "
+"selected static block with its tabs."
+msgstr ""
+"Links stehen alle statischen Blöcke (nach Name durchsuchbar), rechts der "
+"ausgewählte statische Block mit seinen Tabs."
+
+msgid "Site actions"
+msgstr "Schaltflächen der Seite"
+
+msgid "Add Static Block"
+msgstr "Statischen Block hinzufügen"
+
+msgid "Adds a static block."
+msgstr "Fügt einen statischen Block hinzu."
+
+msgid "Delete Static Block"
+msgstr "Statischen Block löschen"
+
+msgid "Deletes the selected static block, after a confirmation."
+msgstr "Löscht den ausgewählten statischen Block nach einer Rückfrage."
+
+msgid "Preview Static Block"
+msgstr "Vorschau des statischen Blocks"
+
+msgid "Shows the static block in a dialog."
+msgstr "Zeigt den statischen Block in einem Dialog an."
+
+msgid "Tabs"
+msgstr "Tabs"
+
+msgid "Data"
+msgstr "Daten"
+
+msgid "Name"
+msgstr "Name"
+
+msgid ""
+"The name of the static block, used to select it, e.g. on the ``Data`` tab"
+" of a category."
+msgstr ""
+"Der Name des statischen Blocks, über den Sie ihn auswählen, zum Beispiel "
+"im Tab ``Daten`` einer Kategorie."
+
+msgid "HTML"
+msgstr "HTML"
+
+msgid "The content of the static block, written with the text editor."
+msgstr "Der Inhalt des statischen Blocks, geschrieben mit dem Texteditor."
+
+msgid "Click ``Save data`` to save the changes."
+msgstr "Klicken Sie auf ``Save data``, um die Änderungen zu speichern."
+
+msgid "Files"
+msgstr "Dateien"
+
+msgid ""
+"Files attached to the static block are offered as ``Downloads`` where the"
+" static block appears on a product (in the default theme a tab of its own"
+" on the product page); on the start page and on categories only the HTML "
+"is shown."
+msgstr ""
+"Dateien, die an den statischen Block angehängt sind, werden als "
+"``Downloads`` angeboten, wo der statische Block bei einem Produkt "
+"erscheint (im Standard-Theme in einem eigenen Tab auf der Produktseite); "
+"auf der Startseite und in Kategorien wird nur das HTML angezeigt."
+
+msgid "Add files"
+msgstr "Dateien hinzufügen"
+
+msgid "Under ``Add files`` choose one or more files and click ``Upload files``."
+msgstr ""
+"Wählen Sie unter ``Dateien hinzufügen`` eine oder mehrere Dateien und "
+"klicken Sie auf ``Dateien hochladen``."
+
+msgid "Change files"
+msgstr "Dateien ändern"
+
+msgid "Change the ``Title`` or the ``Position`` and click ``Save Changes``."
+msgstr ""
+"Ändern Sie ``Titel`` oder ``Position`` und klicken Sie auf ``Änderungen "
+"speichern``."
+
+msgid "Delete files"
+msgstr "Dateien löschen"
+
+msgid "Select the files and click ``Delete Selected Files``."
+msgstr ""
+"Wählen Sie die Dateien aus und klicken Sie auf ``Ausgewählte Dateien "
+"löschen``."
+
+msgid "See also"
+msgstr "Siehe auch"
+
+msgid ":doc:`Static Blocks </user/concepts/static_blocks>`"
+msgstr ":doc:`Statische Blöcke </user/concepts/static_blocks>`"
+
