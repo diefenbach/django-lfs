@@ -747,7 +747,7 @@ msgstr "Typ"
 
 #: catalog/models.py:2386 manage/templates/manage/properties/property.html:141
 msgid "Display price"
-msgstr "Price anzeigen"
+msgstr "Preis anzeigen"
 
 #: catalog/models.py:2387 manage/templates/manage/properties/property.html:148
 msgid "Add price"
