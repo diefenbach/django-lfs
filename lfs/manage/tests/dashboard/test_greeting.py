@@ -18,7 +18,8 @@ from reviews.models import Review
 
 from lfs.addresses.models import Address
 from lfs.catalog.models import Product
-from lfs.core.models import Shop
+from lfs.core.models import Country
+from lfs.core.utils import get_default_shop
 from lfs.order.models import Order
 from lfs.order.settings import CLOSED, PAID, PAYMENT_FLAGGED, SENT, SUBMITTED
 
@@ -66,9 +67,12 @@ def greeting(manager) -> str:
     return html.split('id="greeting"')[1].split("</section>")[0]
 
 
-def set_city(city: str) -> None:
-    shop = Shop.objects.get()
+def set_city(city: str, country: str = "DE") -> None:
+    """Sets the city and the default country of the shop the dashboard shows (other tests' fixtures may add more
+    shops)."""
+    shop = get_default_shop()
     shop.city = city
+    shop.default_country = Country.objects.get_or_create(code=country, defaults={"name": country})[0]
     shop.save()
 
 
@@ -165,7 +169,7 @@ def test_shows_the_weather_at_the_shops_city(manager, open_meteo):
     assert "4 °C" in html
     assert "Overcast" in html
     place, forecast = requested(open_meteo)
-    assert (place["name"], place["countryCode"]) == (["Berlin"], ["US"])  # the code of the default country
+    assert (place["name"], place["countryCode"]) == (["Berlin"], ["DE"])  # the code of the default country
     assert (forecast["latitude"], forecast["longitude"]) == (["52.52"], ["13.41"])
 
 
