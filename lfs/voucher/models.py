@@ -1,8 +1,10 @@
 import datetime
+from typing import TYPE_CHECKING
 
 from django.contrib.auth.models import User
 from django.db import models
 from django.db.models import F, Q
+from django.http import HttpRequest
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
@@ -11,6 +13,9 @@ from lfs.voucher.settings import KIND_OF_CHOICES
 from lfs.voucher.settings import ABSOLUTE
 from lfs.voucher.settings import PERCENTAGE
 from lfs.voucher.settings import MESSAGES
+
+if TYPE_CHECKING:
+    from lfs.cart.models import Cart
 
 # How long a voucher reserved before a payment at a provider stays reserved for the customer.
 RESERVATION_MINUTES = 30
@@ -158,16 +163,17 @@ class Voucher(models.Model):
         self.refresh_from_db(fields=["used_amount", "last_used_date"])
         return redeemed == 1
 
-    def is_effective(self, request, cart):
-        """Returns True if the voucher is effective.
+    def is_effective(self, request: HttpRequest, cart: "Cart") -> tuple[bool, str]:
+        """Return whether the voucher is effective for ``cart``, with the message for the customer.
 
-        The usage limit is not checked while ``cart`` holds a reservation of the voucher: the customer may have paid
-        with it at a provider already, see ``VoucherReservation``.
+        Uses of the limit are the counted ones plus the active reservations of other carts. The limit is not checked
+        while ``cart`` holds a reservation of the voucher: the customer may have paid with it at a provider already,
+        see ``VoucherReservation``.
         """
         if self.active is False:
             return (False, MESSAGES[1])
         reserved = VoucherReservation.objects.filter(voucher=self, cart=cart).exists()
-        if (self.limit > 0) and (self.used_amount >= self.limit) and not reserved:
+        if self.limit > 0 and not reserved and self.used_amount + self.reserved_by_other_carts(cart) >= self.limit:
             return (False, MESSAGES[2])
         if self.start_date > datetime.date.today():
             return (False, MESSAGES[3])
@@ -177,6 +183,12 @@ class Voucher(models.Model):
             return (False, MESSAGES[5])
 
         return (True, MESSAGES[0])
+
+    def reserved_by_other_carts(self, cart: "Cart | None") -> int:
+        """Return the number of uses of the voucher that carts other than ``cart`` hold by an active reservation,
+        one created within the last ``RESERVATION_MINUTES``."""
+        since = timezone.now() - datetime.timedelta(minutes=RESERVATION_MINUTES)
+        return self.reservations.filter(created__gt=since).exclude(cart=cart).count()
 
     def is_absolute(self):
         """Returns True if voucher is absolute."""

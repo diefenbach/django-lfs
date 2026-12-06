@@ -1,5 +1,4 @@
 # python imports
-import datetime
 import secrets
 from typing import TYPE_CHECKING
 
@@ -10,7 +9,7 @@ from django.http import HttpRequest
 from django.utils import timezone
 
 # lfs imports
-from .models import RESERVATION_MINUTES, Voucher, VoucherOptions, VoucherReservation
+from .models import Voucher, VoucherOptions, VoucherReservation
 from .settings import MESSAGES
 
 if TYPE_CHECKING:
@@ -107,17 +106,19 @@ def reserve_voucher(request: HttpRequest) -> bool:
     *_, voucher_data, _discounts_data, use_voucher, _discounts = cart.get_order_data(request)
     if not use_voucher:
         VoucherReservation.objects.filter(cart=cart).delete()
+        if voucher_data["voucher_message"] == MESSAGES[2]:
+            # The voucher in the session was used up after the customer saw its discount: refuse rather than order
+            # at the full price behind the customer's back.
+            delete_current_voucher_number(request)
+            return False
         return True
 
     with transaction.atomic():
         voucher = Voucher.objects.select_for_update().get(pk=voucher_data["voucher"].pk)
-        if voucher.limit:
-            since = timezone.now() - datetime.timedelta(minutes=RESERVATION_MINUTES)
-            reserved = voucher.reservations.filter(created__gt=since).exclude(cart=cart).count()
-            if voucher.used_amount + reserved >= voucher.limit:
-                VoucherReservation.objects.filter(cart=cart).delete()
-                delete_current_voucher_number(request)
-                return False
+        if voucher.limit and voucher.used_amount + voucher.reserved_by_other_carts(cart) >= voucher.limit:
+            VoucherReservation.objects.filter(cart=cart).delete()
+            delete_current_voucher_number(request)
+            return False
         VoucherReservation.objects.update_or_create(cart=cart, defaults={"voucher": voucher, "created": timezone.now()})
     return True
 

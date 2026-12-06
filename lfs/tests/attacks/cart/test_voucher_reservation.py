@@ -25,6 +25,7 @@ from lfs.shipping.models import ShippingMethod
 from lfs.tests.attacks.cart.conftest import address
 from lfs.tests.attacks.cart.test_voucher_attacks import FULL_PRICE, set_voucher, used_amount, voucher
 from lfs.voucher.models import RESERVATION_MINUTES, VoucherReservation
+from lfs.voucher.settings import MESSAGES
 from lfs.voucher.utils import release_voucher_reservation, reserve_voucher
 
 pytestmark = [pytest.mark.django_db]
@@ -332,3 +333,106 @@ class TestReserveVoucher:
     def test_returns_true_without_a_voucher(self, joe):
         assert reserve_voucher(self.request_of(joe)) is True
         assert not VoucherReservation.objects.exists()
+
+
+class TestEnteringAVoucherReservedByAnotherCustomer:
+    """A voucher whose last use another customer holds while paying at a provider is refused as used up already when
+    it is entered, not only when the order is sent."""
+
+    def test_is_refused_with_the_used_up_message_and_no_discount(self, joe, ann, paid_first):
+        voucher(limit=1)
+        set_voucher(joe, "TEN")
+        pay_with(joe, paid_first)
+        start_payment(joe)
+
+        answer = set_voucher(ann, "TEN")
+        cart = ann.get(reverse("lfs_cart"))
+
+        assert answer["is_valid_voucher"] is False
+        assert answer["message"] == str(MESSAGES[2])
+        assert cart.context["display_voucher"] is False
+        assert cart.context["cart_price"] == pytest.approx(100)  # the product without discount
+
+    def test_a_discount_shown_before_the_reservation_is_withdrawn_in_the_cart(self, joe, ann, paid_first):
+        voucher(limit=1)
+        set_voucher(ann, "TEN")
+        set_voucher(joe, "TEN")
+        pay_with(joe, paid_first)
+        start_payment(joe)
+
+        cart = ann.get(reverse("lfs_cart"))
+
+        assert cart.context["display_voucher"] is False
+        assert cart.context["voucher_message"] == MESSAGES[2]
+
+    def test_can_be_entered_once_the_reservation_expired(self, joe, ann, paid_first):
+        voucher(limit=1)
+        set_voucher(joe, "TEN")
+        pay_with(joe, paid_first)
+        start_payment(joe)
+        expire_reservations()
+
+        assert set_voucher(ann, "TEN")["is_valid_voucher"] is True
+
+    def test_the_reserving_customer_still_gets_the_discount(self, joe, ann, paid_first):
+        voucher(limit=1)
+        set_voucher(joe, "TEN")
+        pay_with(joe, paid_first)
+        start_payment(joe)
+
+        assert joe.get(URL).context["display_voucher"] is True
+
+    def test_a_voucher_without_limit_is_never_refused(self, joe, ann, paid_first):
+        voucher(limit=0, used_amount=7)
+        set_voucher(joe, "TEN")
+        pay_with(joe, paid_first)
+        start_payment(joe)
+
+        assert set_voucher(ann, "TEN")["is_valid_voucher"] is True
+
+
+class TestOrderingWithAVoucherUsedUpAfterItWasShown:
+    """The customer saw the discount on check and pay, then another customer took the last use before the customer
+    sent the order: no order at the full price behind the customer's back, but a message and check and pay again."""
+
+    def test_reserved_by_another_customer_meanwhile(self, joe, ann, paid_first):
+        voucher(limit=1)
+        set_voucher(ann, "TEN")
+        assert ann.get(URL).context["display_voucher"] is True
+        set_voucher(joe, "TEN")
+        pay_with(joe, paid_first)
+        start_payment(joe)
+
+        anns_order = start_payment(ann)
+
+        assert anns_order["Location"] == URL
+        assert messages_of(anns_order) == [USED_UP]
+        assert not Order.objects.exists()
+        assert used_amount() == 0
+        assert ann.get(URL).context["display_voucher"] is False
+
+    def test_used_by_another_order_meanwhile(self, joe, ann):
+        voucher(limit=1)
+        set_voucher(ann, "TEN")
+        assert ann.get(URL).context["display_voucher"] is True
+        set_voucher(joe, "TEN")
+        start_payment(joe)
+
+        anns_order = start_payment(ann)
+
+        assert anns_order["Location"] == URL
+        assert messages_of(anns_order) == [USED_UP]
+        assert Order.objects.count() == 1
+        assert used_amount() == 1
+
+    def test_the_customer_can_then_order_at_the_full_price(self, joe, ann):
+        voucher(limit=1)
+        set_voucher(ann, "TEN")
+        set_voucher(joe, "TEN")
+        start_payment(joe)
+        start_payment(ann)
+
+        anns_order = start_payment(ann)
+
+        assert anns_order["Location"] == reverse("lfs_thank_you")
+        assert Order.objects.order_by("pk").last().voucher_price == 0
