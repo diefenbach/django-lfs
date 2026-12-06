@@ -143,6 +143,15 @@
         return table;
     }
 
+    /** Keep the drop space below the rows: in an empty list SortableJS puts the dragged row after the last row there
+     * is, which is the drop space, so the preview would stand at the bottom instead of where the row lands. */
+    function onChange(evt) {
+        const space = evt.to.querySelector("tr.drop-space");
+        if (space && space.nextElementSibling) {
+            evt.to.appendChild(space);
+        }
+    }
+
     function onChoose(evt) {
         dragged = rowsToDrag(evt.item);
     }
@@ -265,6 +274,7 @@
                     animation: 150,
                     emptyInsertThreshold: 40,
                     onChoose: onChoose,
+                    onChange: onChange,
                     setData: setData,
                     onEnd: onEnd,
                 },
