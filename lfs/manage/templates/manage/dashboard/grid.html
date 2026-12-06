@@ -1,0 +1,13 @@
+{% load i18n %}
+{# The tiles the user sees, in their order. In the customize mode (editing) the tiles carry drag handles, and #}
+{# dashboard.js posts their new order to data-sort-url. #}
+<div id="dashboard-grid"{% if editing %} class="dashboard-editing" data-sort-url="{% url 'lfs_manage_dashboard_sort' %}"{% endif %}>
+    {% if editing %}{% csrf_token %}{% endif %}
+    <div class="row mb-4 dashboard-tiles">
+        {% for item in tiles %}
+        {% include item.tile.template with tile=item.tile data=item.data %}
+        {% empty %}
+        <p class="text-muted">{% trans 'No tiles are shown. Switch them on under Customize.' %}</p>
+        {% endfor %}
+    </div>
+</div>

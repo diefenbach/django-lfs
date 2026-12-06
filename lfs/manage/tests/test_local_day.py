@@ -52,7 +52,7 @@ def test_dashboard_counts_the_revenue_of_the_shops_day_month_and_year(manager):
     order(timezone.make_aware(datetime.datetime(2026, 11, 30, 12, 0)), 10)  # last month, this year
     order(timezone.make_aware(datetime.datetime(2025, 12, 31, 23, 50)), 100)  # last year
 
-    sections = manager.get(reverse("lfs_manage_dashboard")).context["sections"]
-    revenue = {item["tile"].key: item["data"] for section in sections for item in section["tiles"]}
+    tiles = manager.get(reverse("lfs_manage_dashboard")).context["tiles"]
+    revenue = {item["tile"].key: item["data"] for item in tiles}
 
     assert [revenue[f"revenue-{period}"]["period"]["revenue"] for period in ("today", "month", "year")] == [1, 1, 11]

@@ -1,6 +1,6 @@
 {% load i18n %}
 {# The dashboard. In the customize mode (editing) a sidebar on the right has a switch for every tile; switching #}
-{# one replaces the sections (#dashboard-sections) at once. The tiles carry drag handles then, see dashboard.js. #}
+{# one replaces the tile grid (#dashboard-grid) at once. The tiles carry drag handles then, see dashboard.js. #}
 <div id="dashboard">
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
         <h1 class="h2 mb-0">{% trans 'Dashboard' %}</h1>
@@ -27,24 +27,19 @@
     </style>
     <div class="d-flex gap-4 align-items-start" style="overflow-x: clip;">
         <div class="flex-grow-1" style="min-width: 0;">
-            {% include "manage/dashboard/sections.html" %}
+            {% include "manage/dashboard/grid.html" %}
         </div>
         <aside id="dashboard-sidebar" class="flex-shrink-0 position-sticky border-start border-2 ps-4{% if opening %} dashboard-sidebar-opening{% endif %}" style="width: 20rem; top: 5rem;">
             <h2 class="h5 mb-3"><i class="bi bi-sliders me-1"></i>{% trans 'Tiles' %}</h2>
             <div>
                 <p class="small text-muted">{% trans 'Switch on the tiles you want to see. Drag the tiles by their handle to sort them.' %}</p>
                 <form id="dashboard-switches" hx-post="{% url 'lfs_manage_dashboard_customize' %}" hx-trigger="change"
-                      hx-target="#dashboard-sections" hx-swap="outerHTML">
+                      hx-target="#dashboard-grid" hx-swap="outerHTML">
                     {% csrf_token %}
-                    {% for section in switches %}
-                    <h3 class="h6 text-muted mt-3">{{ section.title }}</h3>
-                    <div data-switches="{{ section.key }}">
-                        {% for item in section.tiles %}
-                        <div class="form-check form-switch">
-                            <input class="form-check-input" type="checkbox" role="switch" id="tile-{{ item.tile.key }}" name="tiles" value="{{ item.tile.key }}"{% if item.visible %} checked{% endif %}>
-                            <label class="form-check-label" for="tile-{{ item.tile.key }}">{{ item.tile.title }}</label>
-                        </div>
-                        {% endfor %}
+                    {% for item in switches %}
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" role="switch" id="tile-{{ item.tile.key }}" name="tiles" value="{{ item.tile.key }}"{% if item.visible %} checked{% endif %}>
+                        <label class="form-check-label" for="tile-{{ item.tile.key }}">{{ item.tile.title }}</label>
                     </div>
                     {% endfor %}
                 </form>
@@ -58,6 +53,6 @@
         </aside>
     </div>
     {% else %}
-    {% include "manage/dashboard/sections.html" %}
+    {% include "manage/dashboard/grid.html" %}
     {% endif %}
 </div>

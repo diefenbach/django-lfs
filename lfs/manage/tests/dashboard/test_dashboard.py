@@ -51,10 +51,9 @@ def get(manager):
 
 def tile(response, key: str):
     """The data of the shown tile ``key``."""
-    for section in response.context["sections"]:
-        for item in section["tiles"]:
-            if item["tile"].key == key:
-                return item["data"]
+    for item in response.context["tiles"]:
+        if item["tile"].key == key:
+            return item["data"]
     raise AssertionError(f"tile {key} is not shown")
 
 
@@ -174,7 +173,7 @@ def customer(username: str | None, joined: datetime.datetime | None = None) -> C
 
 
 def test_new_customers_is_not_shown_until_the_manager_switches_it_on(manager):
-    assert "new-customers" not in [i["tile"].key for s in get(manager).context["sections"] for i in s["tiles"]]
+    assert "new-customers" not in [item["tile"].key for item in get(manager).context["tiles"]]
 
 
 def test_counts_the_customers_registered_in_the_last_30_days(manager, admin_user):

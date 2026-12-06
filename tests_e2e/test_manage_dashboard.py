@@ -83,12 +83,12 @@ def test_manager_customizes_the_dashboard_in_the_sidebar_and_sorts_the_tiles(man
     page.get_by_role("button", name="Customize").click()
     sidebar = page.locator("#dashboard-sidebar")
     sidebar.get_by_role("switch", name="New customers of the last 30 days").check()
-    status_tiles = page.locator('[data-section="status"] section.card')
-    expect(status_tiles.first).to_have_id("new-customers")  # a tile switched on comes first in its section
+    tiles = page.locator(".dashboard-tiles section.card")
+    expect(tiles.first).to_have_id("new-customers")  # a tile switched on comes first
     sidebar.get_by_role("switch", name="Revenue today").uncheck()
     expect(page.locator("#revenue-today")).to_have_count(0)
 
-    # The tiles are sorted by dragging them; the order is saved at once.
+    # The tiles are sorted by dragging them, in any order; the order is saved at once.
     with page.expect_response("**/manage/dashboard/sort/") as response:
         drag_before(page, column(page, "top-products"), column(page, "new-customers"))
     assert response.value.status == 204
@@ -96,15 +96,15 @@ def test_manager_customizes_the_dashboard_in_the_sidebar_and_sorts_the_tiles(man
     page.get_by_role("link", name="Done").click()
     expect(page.locator("#dashboard-sidebar")).to_have_count(0)
     expect(page.locator(".handle")).to_have_count(0)
-    expect(status_tiles.first).to_have_id("top-products")
+    expect(tiles.first).to_have_id("top-products")
     stored = DashboardSettings.objects.get(user=manager).tiles
-    assert stored.index("top-products") < stored.index("new-customers") < stored.index("revenue-month")
+    assert stored.index("top-products") < stored.index("new-customers") < stored.index("open-orders")
     assert "revenue-today" not in stored
 
     page.get_by_role("button", name="Customize").click()
     page.locator("#dashboard-sidebar").get_by_role("button", name="Reset").click()
 
-    expect(status_tiles.first).to_have_id("revenue-today")
+    expect(tiles.first).to_have_id("open-orders")
     expect(page.locator("#new-customers")).to_have_count(0)
     expect(page.locator("#dashboard-sidebar").get_by_role("switch", name="Revenue today")).to_be_checked()
     assert not DashboardSettings.objects.filter(user=manager).exists()
