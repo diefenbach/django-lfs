@@ -13,7 +13,8 @@
     </div>
 
     {% if editing %}
-    <div class="d-flex gap-4" style="overflow-x: clip;">
+    {# Clipped, so the sidebar sliding in does not scroll the page sideways; the padding keeps the tiles' shadow. #}
+    <div class="d-flex gap-4" style="overflow-x: clip; margin-inline-start: -0.5rem; padding-inline-start: 0.5rem;">
         <div class="flex-grow-1" style="min-width: 0;">
             {% include "manage/dashboard/grid.html" %}
         </div>
