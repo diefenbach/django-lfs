@@ -31,6 +31,8 @@ A customer tax has these tabs, from left to right:
 
 .. _customer_taxes_management_data:
 
+.. rst-class:: lfs-tab
+
 Data tab
 --------
 
@@ -44,6 +46,8 @@ As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of t
 changes, ``Cancel`` discards them.
 
 .. _customer_taxes_management_criteria:
+
+.. rst-class:: lfs-tab
 
 Criteria tab
 ------------

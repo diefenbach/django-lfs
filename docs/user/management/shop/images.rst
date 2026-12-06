@@ -15,6 +15,8 @@ The page has two tabs, :ref:`List <global_images_management_list>` and :ref:`Upl
 
 .. _global_images_management_list:
 
+.. rst-class:: lfs-tab
+
 List tab
 ========
 
@@ -23,6 +25,8 @@ preview with its size, and select images (or ``Toggle all``) to delete them with
 confirmation.
 
 .. _global_images_management_upload:
+
+.. rst-class:: lfs-tab
 
 Upload tab
 ==========

@@ -21,6 +21,8 @@ Delete Tax
 View Shop
     Opens the shop.
 
+.. rst-class:: lfs-tab
+
 Data tab
 ========
 

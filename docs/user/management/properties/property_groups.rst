@@ -35,6 +35,8 @@ A property group has these tabs, from left to right:
 
 .. _property_groups_management_data:
 
+.. rst-class:: lfs-tab
+
 Data tab
 --------
 
@@ -45,6 +47,8 @@ As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of t
 changes, ``Cancel`` discards them.
 
 .. _property_groups_management_products:
+
+.. rst-class:: lfs-tab
 
 Products tab
 ------------
@@ -63,6 +67,8 @@ Remove products
         The values of the group's properties on these products get lost.
 
 .. _property_groups_management_properties:
+
+.. rst-class:: lfs-tab
 
 Properties tab
 --------------

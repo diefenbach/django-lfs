@@ -30,6 +30,8 @@ Sort actions
 Search
     Filters the list by title.
 
+.. rst-class:: lfs-tab
+
 Data tab
 ========
 

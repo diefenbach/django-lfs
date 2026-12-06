@@ -34,6 +34,8 @@ A discount has these tabs, from left to right:
 
 .. _discounts_management_data:
 
+.. rst-class:: lfs-tab
+
 Data tab
 --------
 
@@ -64,6 +66,8 @@ changes, ``Cancel`` discards them.
 
 .. _discounts_management_criteria:
 
+.. rst-class:: lfs-tab
+
 Criteria tab
 ------------
 
@@ -72,6 +76,8 @@ The discount is given only if the cart meets all its criteria, e.g. a minimum ca
 screen. The plus button of a row adds another criterion below it, the trash can removes the row.
 
 .. _discounts_management_products:
+
+.. rst-class:: lfs-tab
 
 Products tab
 ------------
