@@ -4,6 +4,13 @@ HISTORY
 1.9.1 (unreleased)
 ==================
 
+Added
+
+* Management: on the Topseller and Featured pages, products are picked by drag and drop. Rows are selected like in
+  a file manager (click, Ctrl/Cmd+click, Shift+click) and dragged together from the products into the list at the
+  position where they belong, back to the products to remove them, or within the list to sort them; each change is
+  saved at once. Checking boxes and using the buttons still works.
+
 Changed
 
 * The translations of the shop and the management are complete in all languages: Chinese (simplified and
@@ -20,6 +27,9 @@ Changed
 
 Fixed
 
+* Management: products added to the topsellers or featured products with the button go to the end of the list
+  instead of its start, and they disappear from the products on the left. Unknown ids sent to add, remove or sort
+  them are refused as a whole instead of being skipped or causing a server error.
 * Management: the help link of the pages Actions, Delivery Times, Product Taxes, Featured, Topseller, Rating Mails
   and of the empty Pages, Properties, Products and Customers pages opens the page of the docs that describes them
   instead of the start page; on Environment it opens the Environment page instead of Miscellaneous.
