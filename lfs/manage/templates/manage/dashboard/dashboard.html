@@ -12,8 +12,10 @@
     <div class="row mb-4">
         <div class="col-md-6 col-xl-3 mb-4">
             <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-primary-subtle">
+                    <h3 class="h6 card-title mb-0"><i class="bi bi-cart me-1"></i>{% trans 'Open orders' %}</h3>
+                </div>
                 <div class="card-body">
-                    <h3 class="h6 card-title text-muted"><i class="bi bi-cart me-1"></i>{% trans 'Open orders' %}</h3>
                     <div class="list-group list-group-flush">
                         {% for open in todos.open_orders %}
                         <form method="post" action="{% url 'lfs_manage_set_order_filter' %}">
@@ -32,8 +34,10 @@
 
         <div class="col-md-6 col-xl-3 mb-4">
             <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-primary-subtle">
+                    <h3 class="h6 card-title mb-0"><i class="bi bi-chat-square-text me-1"></i>{% trans 'Reviews to moderate' %}</h3>
+                </div>
                 <div class="card-body">
-                    <h3 class="h6 card-title text-muted"><i class="bi bi-chat-square-text me-1"></i>{% trans 'Reviews to moderate' %}</h3>
                     <p class="h3 fw-bold">{{ todos.reviews_to_moderate|floatformat:"0g" }}</p>
                     <form method="post" action="{% url 'lfs_apply_review_filters_list' %}">
                         {% csrf_token %}
@@ -47,8 +51,10 @@
         {% if todos.products_out_of_stock is not None %}
         <div class="col-md-6 col-xl-3 mb-4">
             <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-primary-subtle">
+                    <h3 class="h6 card-title mb-0"><i class="bi bi-box-seam me-1"></i>{% trans 'Out of stock' %}</h3>
+                </div>
                 <div class="card-body">
-                    <h3 class="h6 card-title text-muted"><i class="bi bi-box-seam me-1"></i>{% trans 'Out of stock' %}</h3>
                     <p class="h3 fw-bold">{{ todos.products_out_of_stock|floatformat:"0g" }}</p>
                     <p class="small text-muted mb-1">{% trans 'Products that manage their stock and have none left.' %}</p>
                     <a href="{% url 'lfs_manage_products_list' %}">{% trans 'Show products' %}</a>
@@ -59,8 +65,10 @@
 
         <div class="col-md-6 col-xl-3 mb-4">
             <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-primary-subtle">
+                    <h3 class="h6 card-title mb-0"><i class="bi bi-envelope me-1"></i>{% trans 'Due rating mails' %}</h3>
+                </div>
                 <div class="card-body">
-                    <h3 class="h6 card-title text-muted"><i class="bi bi-envelope me-1"></i>{% trans 'Due rating mails' %}</h3>
                     <p class="h3 fw-bold">{{ todos.due_rating_mails|floatformat:"0g" }}</p>
                     <a href="{% url 'lfs_manage_rating_mails' %}">{% trans 'Show rating mails' %}</a>
                 </div>
@@ -77,8 +85,10 @@
 
         <div class="col-md-6 col-xl-3 mb-4">
             <section id="average-order-value" class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-primary-subtle">
+                    <h3 class="h6 card-title mb-0">{% trans 'Average order value this year' %}</h3>
+                </div>
                 <div class="card-body">
-                    <h3 class="h6 card-title text-muted">{% trans 'Average order value this year' %}</h3>
                     {% with average=revenue.average_order_value %}
                     <p class="h3 fw-bold mb-1">{% if average.value is None %}–{% else %}{{ average.value|currency }}{% endif %}</p>
                     <p class="small text-muted mb-0">
@@ -97,8 +107,10 @@
     <div class="row mb-4">
         <div class="col-lg-6 mb-4">
             <section class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-primary-subtle">
+                    <h3 class="h6 card-title mb-0" id="revenue-chart-title">{% trans 'Revenue per day of the last 30 days' %}</h3>
+                </div>
                 <div class="card-body">
-                    <h3 class="h6 card-title text-muted" id="revenue-chart-title">{% trans 'Revenue per day of the last 30 days' %}</h3>
                     <div id="revenue-chart" class="d-flex">
                         {# The value axis: labels at the best day, half of it and zero, level with the grid lines (6, 30 and 54 of 60). #}
                         <div class="position-relative small text-muted text-end flex-shrink-0 me-2" style="width: 6.5rem;" aria-hidden="true">
@@ -141,8 +153,10 @@
 
         <div class="col-lg-6 mb-4">
             <section class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-primary-subtle">
+                    <h2 class="h6 card-title mb-0">{% trans 'Top products of the last 30 days' %}</h2>
+                </div>
                 <div class="card-body">
-                    <h2 class="h6 card-title text-muted">{% trans 'Top products of the last 30 days' %}</h2>
                     {% if top_products %}
                     <table class="table table-sm mb-0">
                         <thead>
@@ -172,8 +186,10 @@
     <div class="row mb-4">
         <div class="col-12 mb-4">
             <section class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-primary-subtle">
+                    <h2 class="h6 card-title mb-0">{% trans 'Latest orders' %}</h2>
+                </div>
                 <div class="card-body">
-                    <h2 class="h6 card-title text-muted">{% trans 'Latest orders' %}</h2>
                     {% if latest_orders %}
                     <div class="table-responsive">
                         <table class="table table-sm table-hover mb-0">

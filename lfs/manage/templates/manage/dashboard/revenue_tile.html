@@ -1,8 +1,10 @@
 {% load i18n lfs_tags %}
 <div class="col-md-6 col-xl-3 mb-4">
     <section id="{{ id }}" class="card border-0 shadow-sm h-100">
+        <div class="card-header bg-primary-subtle">
+            <h3 class="h6 card-title mb-0">{{ label }}</h3>
+        </div>
         <div class="card-body">
-            <h3 class="h6 card-title text-muted">{{ label }}</h3>
             <p class="h3 fw-bold mb-1">{{ period.revenue|currency }}</p>
             <p class="small text-muted mb-0">
                 {% trans 'Previous year' %}: {{ period.previous|currency }}
