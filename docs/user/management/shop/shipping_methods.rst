@@ -11,6 +11,8 @@ This section describes the management interface of shipping methods (``Shop / Sh
 .. image:: /images/manage_shipping_method_data.png
    :alt: The Data tab of a shipping method
 
+On the left are all shipping methods in alphabetical order, on the right the selected shipping method with its tabs.
+
 Site Actions
 ============
 

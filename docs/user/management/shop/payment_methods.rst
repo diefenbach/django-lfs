@@ -11,6 +11,8 @@ This section describes the management interface of payment methods (``Shop / Pay
 .. image:: /images/manage_payment_method_data.png
    :alt: The Data tab of a payment method
 
+On the left are all payment methods in alphabetical order, on the right the selected payment method with its tabs.
+
 Site Actions
 ============
 

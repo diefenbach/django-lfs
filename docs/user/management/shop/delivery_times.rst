@@ -8,11 +8,14 @@ Delivery times
 
 This section describes the management interface for delivery times (``Shop / Delivery Times``).
 
+On the left are all delivery times, shortest first; the search finds them by min, max, unit and description. On
+the right is the selected delivery time.
+
 Site Actions
 ============
 
 Add Delivery Time
-    Adds a delivery time.
+    Opens a dialog to add a delivery time with its ``Min``, ``Max`` and ``Unit``.
 
 Delete Delivery Time
     Deletes the selected delivery time, after a confirmation. Products, shipping methods and the shop's default
