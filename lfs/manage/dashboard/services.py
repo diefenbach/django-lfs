@@ -38,8 +38,8 @@ CHART_DAYS = 30
 # The line chart of the revenue per day, in SVG user units: one point every CHART_STEP, the best day CHART_PADDING
 # below the top edge, a day without revenue CHART_PADDING above the bottom edge.
 CHART_STEP = 20
-CHART_HEIGHT = 140
-CHART_PADDING = 10
+CHART_HEIGHT = 60
+CHART_PADDING = 6
 LATEST_ORDERS = 10
 TOP_PRODUCTS = 5
 

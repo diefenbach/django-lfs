@@ -230,8 +230,8 @@ def test_revenue_per_day_of_the_last_30_days(manager):
     # A line through one point per day: the best day (the 6th, 100) at the top, a day without revenue at the bottom.
     points = chart.split('<polyline points="')[1].split('"')[0].split()
     assert len(points) == 30
-    assert points[-1] == "580,10"
-    assert points[1] == "20,130"
+    assert points[-1] == "580,6"
+    assert points[1] == "20,54"
     assert chart.count("<circle") == 30
     assert chart.count("<title>") == 30
 

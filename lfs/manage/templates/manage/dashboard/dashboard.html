@@ -88,11 +88,11 @@
             <section class="card border-0 shadow-sm">
                 <div class="card-body">
                     <h3 class="h6 card-title text-muted" id="revenue-chart-title">{% trans 'Revenue per day of the last 30 days' %}</h3>
-                    <svg role="img" aria-labelledby="revenue-chart-title" viewBox="-6 0 592 140" width="100%" class="d-block" style="overflow: visible;">
-                        <line x1="0" y1="130" x2="580" y2="130" stroke="var(--bs-border-color)" stroke-width="1"/>
-                        <polyline points="{{ revenue.chart_points }}" fill="none" stroke="var(--bs-primary)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+                    <svg role="img" aria-labelledby="revenue-chart-title" viewBox="-5 0 590 60" width="100%" class="d-block" style="overflow: visible;">
+                        <line x1="0" y1="54" x2="580" y2="54" stroke="var(--bs-border-color)" stroke-width="1"/>
+                        <polyline points="{{ revenue.chart_points }}" fill="none" stroke="var(--bs-primary)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
                         {% for day in revenue.days %}
-                        <circle cx="{{ day.x }}" cy="{{ day.y }}" r="4" fill="var(--bs-body-bg)" stroke="var(--bs-primary)" stroke-width="2"><title>{{ day.day|date:"SHORT_DATE_FORMAT" }}: {{ day.revenue|currency }}</title></circle>
+                        <circle cx="{{ day.x }}" cy="{{ day.y }}" r="2.5" fill="var(--bs-body-bg)" stroke="var(--bs-primary)" stroke-width="1.2"><title>{{ day.day|date:"SHORT_DATE_FORMAT" }}: {{ day.revenue|currency }}</title></circle>
                         {% endfor %}
                     </svg>
                     <div class="d-flex justify-content-between small text-muted">
