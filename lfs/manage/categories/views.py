@@ -14,7 +14,7 @@ from django.views import View
 from django.views.generic import UpdateView, CreateView, DeleteView, RedirectView, TemplateView
 
 from lfs.caching.utils import lfs_get_object_or_404
-from lfs.manage.mixins import DirectDeleteMixin
+from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
 from lfs.manage.categories.forms import CategoryAddForm, CategoryForm, CategoryViewForm
 from lfs.manage.portlets.views import PortletsInlineView
 from lfs.catalog.models import Category, Product
@@ -379,7 +379,7 @@ class CategoryPortletsView(PermissionRequiredMixin, CategoryTabMixin, TemplateVi
         return ctx
 
 
-class CategoryCreateView(SuccessMessageMixin, PermissionRequiredMixin, CreateView):
+class CategoryCreateView(HtmxRedirectMixin, SuccessMessageMixin, PermissionRequiredMixin, CreateView):
     """Provides a form to add a new category."""
 
     model = Category

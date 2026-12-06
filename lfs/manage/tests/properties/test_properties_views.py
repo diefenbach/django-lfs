@@ -48,10 +48,14 @@ class TestStartAndList:
             "lfs_manage_property", kwargs={"id": first.id}
         )
 
-    def test_without_global_properties_offers_to_add_one(self, manager):
+    def test_without_global_properties_shows_the_empty_page_that_offers_to_add_one(self, manager):
         Property.objects.create(name="Local", local=True)
 
-        assert manager.get(reverse("lfs_manage_properties"))["Location"] == reverse("lfs_add_property")
+        response = manager.get(reverse("lfs_manage_properties"), follow=True)
+
+        content = response.content.decode()
+        assert "<html" in content
+        assert f'hx-get="{reverse("lfs_add_property")}"' in content
 
     def test_search_finds_by_name_or_title_and_leaves_out_local_properties(self, manager):
         colour = Property.objects.create(name="Colour", title="Farbe")

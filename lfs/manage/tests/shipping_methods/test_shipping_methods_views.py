@@ -78,7 +78,7 @@ class TestAddShippingMethod:
         """The modal is loaded into the page of another method; without an action it would post there."""
         response = manager.get(reverse("lfs_manage_add_shipping_method"))
 
-        assert f'<form method="post" action="{reverse("lfs_manage_add_shipping_method")}">' in response.content.decode()
+        assert f'action="{reverse("lfs_manage_add_shipping_method")}"' in response.content.decode()
 
 
 class TestDataTab:

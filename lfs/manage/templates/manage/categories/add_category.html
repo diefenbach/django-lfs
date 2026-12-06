@@ -12,9 +12,9 @@
     <div class="row">
         <div class="col-12">
             {% if parent_id %}
-                <form method="post" action="{% url 'lfs_manage_add_category' parent_id=parent_id %}">
+                <form method="post" action="{% url 'lfs_manage_add_category' parent_id=parent_id %}" hx-post="{% url 'lfs_manage_add_category' parent_id=parent_id %}" hx-target="#modal-body-lg" hx-swap="innerHTML">
             {% else %}
-                <form method="post" action="{% url 'lfs_manage_add_top_category' %}">
+                <form method="post" action="{% url 'lfs_manage_add_top_category' %}" hx-post="{% url 'lfs_manage_add_top_category' %}" hx-target="#modal-body-lg" hx-swap="innerHTML">
             {% endif %}
                 {% csrf_token %}
                 {{ form|crispy }}

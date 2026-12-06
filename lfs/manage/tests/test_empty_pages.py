@@ -1,6 +1,6 @@
-"""The pages shown when there are no manufacturers, shipping methods or properties yet open the add form in the modal,
-like the other empty pages of the management interface, instead of loading the modal's content as an unstyled page of
-its own."""
+"""The pages shown when there are no manufacturers, shipping methods, properties or pages yet open the add form in the
+modal, like the other empty pages of the management interface, instead of loading the modal's content as an unstyled
+page of its own."""
 
 import pytest
 from django.urls import reverse
@@ -13,6 +13,7 @@ from django.urls import reverse
         ("lfs_manage_no_manufacturers", "lfs_manage_add_manufacturer"),
         ("lfs_manage_no_shipping_methods", "lfs_manage_add_shipping_method"),
         ("lfs_manage_no_properties", "lfs_add_property"),
+        ("lfs_manage_no_pages", "lfs_add_page"),
     ],
 )
 def test_empty_page_opens_the_add_form_in_the_modal(client, admin_user, shop, page: str, add_url: str):

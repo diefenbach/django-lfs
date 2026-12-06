@@ -14,7 +14,7 @@ from django.views.generic import UpdateView, CreateView, DeleteView, RedirectVie
 # lfs imports
 from lfs.customer_tax.models import CustomerTax
 from lfs.manage.customer_taxes.forms import CustomerTaxForm
-from lfs.manage.mixins import DirectDeleteMixin
+from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
 from lfs.manage.utils import render_with_messages
 
 
@@ -166,7 +166,7 @@ class CustomerTaxCriteriaView(PermissionRequiredMixin, CustomerTaxTabMixin, Temp
         return ctx
 
 
-class CustomerTaxCreateView(PermissionRequiredMixin, CreateView):
+class CustomerTaxCreateView(HtmxRedirectMixin, PermissionRequiredMixin, CreateView):
     """Provides a modal form to add a new customer tax."""
 
     model = CustomerTax

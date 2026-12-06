@@ -37,8 +37,16 @@ class TestStartAndList:
             "lfs_manage_page", kwargs={"id": imprint.id}
         )
 
-    def test_with_only_the_root_offers_to_add_a_page(self, manager):
-        assert manager.get(reverse("lfs_manage_pages"))["Location"] == reverse("lfs_add_page")
+    @pytest.mark.parametrize("with_root", [True, False])
+    def test_without_pages_shows_the_empty_page_that_offers_to_add_one(self, manager, root, with_root: bool):
+        if not with_root:
+            root.delete()
+
+        response = manager.get(reverse("lfs_manage_pages"), follow=True)
+
+        content = response.content.decode()
+        assert "<html" in content
+        assert f'hx-get="{reverse("lfs_add_page")}"' in content
 
     def test_search_filters_the_list_and_the_tabs_keep_it(self, manager, imprint):
         terms = Page.objects.create(title="Terms", slug="terms")

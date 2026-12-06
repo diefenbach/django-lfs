@@ -14,7 +14,7 @@ from django.views.generic.edit import UpdateView, DeleteView, CreateView
 
 from lfs.catalog.models import DeliveryTime, Product
 from lfs.core.models import Shop
-from lfs.manage.mixins import DirectDeleteMixin
+from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
 
 
 from django.views.generic.base import RedirectView
@@ -114,7 +114,9 @@ class NoDeliveryTimesView(PermissionRequiredMixin, TemplateView):
     permission_required = "core.manage_shop"
 
 
-class DeliveryTimeCreateView(PermissionRequiredMixin, CreateView):
+class DeliveryTimeCreateView(HtmxRedirectMixin, PermissionRequiredMixin, CreateView):
+    """Provides a modal form to add a new delivery time."""
+
     model = DeliveryTime
     fields = ("min", "max", "unit")
     template_name = "manage/delivery_times/add_delivery_time.html"

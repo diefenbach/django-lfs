@@ -14,7 +14,7 @@ from django.shortcuts import render
 from django.contrib import messages
 
 # lfs imports
-from lfs.manage.mixins import DirectDeleteMixin
+from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
 from lfs.manage.utils import render_with_messages
 from lfs.manage.payment_methods.forms import PaymentMethodForm, PaymentMethodAddForm
 from lfs.payment.models import PaymentMethod, PaymentMethodPrice
@@ -304,7 +304,7 @@ class PaymentMethodPricesView(PermissionRequiredMixin, PaymentMethodTabMixin, Te
         return ctx
 
 
-class PaymentMethodCreateView(PermissionRequiredMixin, CreateView):
+class PaymentMethodCreateView(HtmxRedirectMixin, PermissionRequiredMixin, CreateView):
     """Provides a modal form to add a new payment method."""
 
     model = PaymentMethod

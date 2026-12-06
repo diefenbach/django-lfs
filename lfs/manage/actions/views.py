@@ -15,7 +15,7 @@ from django.views.generic import View
 
 from lfs.core.models import Action
 from lfs.core.models import ActionGroup
-from lfs.manage.mixins import DirectDeleteMixin
+from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
 
 
 class ManageActionsView(PermissionRequiredMixin, RedirectView):
@@ -91,7 +91,9 @@ class NoActionsView(PermissionRequiredMixin, TemplateView):
     permission_required = "core.manage_shop"
 
 
-class ActionCreateView(PermissionRequiredMixin, CreateView):
+class ActionCreateView(HtmxRedirectMixin, PermissionRequiredMixin, CreateView):
+    """Provides a modal form to add a new action."""
+
     model = Action
     fields = ("active", "title", "link", "group")
     template_name = "manage/actions/add_action.html"

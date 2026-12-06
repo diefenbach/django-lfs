@@ -13,7 +13,7 @@ from django.views.generic import UpdateView, FormView, CreateView, DeleteView, R
 
 import lfs.core.utils
 import lfs.voucher.utils
-from lfs.manage.mixins import DirectDeleteMixin
+from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
 from lfs.tax.models import Tax
 from lfs.voucher.models import Voucher, active_reservations_since
 from lfs.voucher.models import VoucherGroup
@@ -283,7 +283,7 @@ class VoucherGroupOptionsView(PermissionRequiredMixin, VoucherGroupTabMixin, Upd
         return ctx
 
 
-class VoucherGroupCreateView(PermissionRequiredMixin, CreateView):
+class VoucherGroupCreateView(HtmxRedirectMixin, PermissionRequiredMixin, CreateView):
     """Provides a modal form to add a new voucher group."""
 
     model = VoucherGroup

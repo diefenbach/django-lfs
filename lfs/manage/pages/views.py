@@ -10,26 +10,33 @@ from django.utils.translation import gettext_lazy as _
 from django.views.generic import UpdateView, CreateView, DeleteView, RedirectView, TemplateView
 
 from lfs.caching.utils import lfs_get_object_or_404
-from lfs.manage.mixins import DirectDeleteMixin
+from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
 from lfs.manage.pages.forms import PageAddForm, PageForm
 from lfs.manage.portlets.views import PortletsInlineView
 from lfs.page.models import Page
 
 
 class ManagePagesView(PermissionRequiredMixin, RedirectView):
-    """Dispatches to the first page or to the add page form."""
+    """Dispatches to the first page or, without one, to the page that says there are none."""
 
     permission_required = "core.manage_shop"
 
-    def get_redirect_url(self, *args, **kwargs):
-        try:
-            page = Page.objects.exclude(pk=1).order_by("title").first()
-            if page:
-                return reverse("lfs_manage_page", kwargs={"id": page.id})
-            else:
-                return reverse("lfs_add_page")
-        except IndexError:
-            return reverse("lfs_add_page")
+    def get_redirect_url(self, *args: Any, **kwargs: Any) -> str:
+        """Return the first page by title, or the empty page that offers to add one.
+
+        The root page (pk 1) does not count: it only holds the portlets of all pages.
+        """
+        page = Page.objects.exclude(pk=1).order_by("title").first()
+        if page is None:
+            return reverse("lfs_manage_no_pages")
+        return reverse("lfs_manage_page", kwargs={"id": page.id})
+
+
+class NoPagesView(PermissionRequiredMixin, TemplateView):
+    """Displays that no pages exist yet and offers to add one."""
+
+    template_name = "manage/pages/no_pages.html"
+    permission_required = "core.manage_shop"
 
 
 class PageTabMixin:
@@ -190,7 +197,7 @@ class PagePortletsView(PermissionRequiredMixin, PageTabMixin, TemplateView):
         return ctx
 
 
-class PageCreateView(SuccessMessageMixin, PermissionRequiredMixin, CreateView):
+class PageCreateView(HtmxRedirectMixin, SuccessMessageMixin, PermissionRequiredMixin, CreateView):
     """Provides a form to add a new page."""
 
     model = Page

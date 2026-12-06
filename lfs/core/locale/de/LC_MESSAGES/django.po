@@ -4319,6 +4319,22 @@ msgstr ""
 msgid "Add Your First Property"
 msgstr "Erste Eigenschaft anlegen"
 
+#: manage/templates/manage/pages/no_pages.html:11
+msgid "No Pages Found"
+msgstr "Keine Seiten gefunden"
+
+#: manage/templates/manage/pages/no_pages.html:13
+msgid ""
+"You haven't created any pages yet. Pages hold content such as your terms "
+"and conditions or imprint."
+msgstr ""
+"Sie haben noch keine Seiten angelegt. Seiten enthalten Inhalte wie Ihre "
+"AGB oder Ihr Impressum."
+
+#: manage/templates/manage/pages/no_pages.html:21
+msgid "Add Your First Page"
+msgstr "Erste Seite anlegen"
+
 #: manage/templates/manage/properties/options_inline.html:3
 #: manage/templates/manage/properties/property.html:160
 msgid "Select field options"

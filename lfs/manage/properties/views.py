@@ -14,21 +14,21 @@ from lfs.caching.listeners import invalidate_cache_group_id
 from lfs.catalog.models import Property, PropertyOption
 from lfs.core.signals import property_type_changed
 from lfs.core.utils import atof
-from lfs.manage.mixins import DirectDeleteMixin
+from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
 from lfs.manage.properties.forms import PropertyAddForm, PropertyDataForm
 
 
 class ManagePropertiesView(PermissionRequiredMixin, RedirectView):
-    """Dispatches to the first property or to the add property form."""
+    """Dispatches to the first global property or, without one, to the page that says there are none."""
 
     permission_required = "core.manage_shop"
 
-    def get_redirect_url(self, *args, **kwargs):
-        try:
-            property = Property.objects.filter(local=False)[0]
-            return reverse("lfs_manage_property", kwargs={"id": property.id})
-        except IndexError:
-            return reverse("lfs_add_property")
+    def get_redirect_url(self, *args: Any, **kwargs: Any) -> str:
+        """Return the first global property's page, or the empty page that offers to add one."""
+        property = Property.objects.filter(local=False).first()
+        if property is None:
+            return reverse("lfs_manage_no_properties")
+        return reverse("lfs_manage_property", kwargs={"id": property.id})
 
 
 class PropertyNavigationMixin:
@@ -112,7 +112,7 @@ class PropertyDataView(PermissionRequiredMixin, PropertyNavigationMixin, UpdateV
             property.save()
 
 
-class PropertyCreateView(SuccessMessageMixin, PermissionRequiredMixin, CreateView):
+class PropertyCreateView(HtmxRedirectMixin, SuccessMessageMixin, PermissionRequiredMixin, CreateView):
     """Provides a form to add a new property."""
 
     model = Property
