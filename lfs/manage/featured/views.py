@@ -36,15 +36,18 @@ class ManageFeaturedView(PermissionRequiredMixin, TemplateView):
             page = r.get("page", s.get("featured_products_page", 1))
             filter_ = r.get("filter", s.get("filter"))
             category_filter = r.get("featured_category_filter", s.get("featured_category_filter"))
+            only_active = bool(r.get("featured_only_active", s.get("featured_only_active")))
         else:
             page = r.get("page", 1)
             filter_ = r.get("filter")
             category_filter = r.get("featured_category_filter")
+            only_active = bool(r.get("featured_only_active"))
 
         # Save current filters in session
         s["featured_products_page"] = page
         s["filter"] = filter_
         s["featured_category_filter"] = category_filter
+        s["featured_only_active"] = only_active
 
         # Build filters
         filters = Q()
@@ -53,6 +56,9 @@ class ManageFeaturedView(PermissionRequiredMixin, TemplateView):
             filters |= Q(sku__icontains=filter_)
             filters |= Q(sub_type=VARIANT) & Q(active_sku=False) & Q(parent__sku__icontains=filter_)
             filters |= Q(sub_type=VARIANT) & Q(active_name=False) & Q(parent__name__icontains=filter_)
+
+        if only_active:
+            filters &= Q(active=True)
 
         if category_filter:
             if category_filter == "None":
@@ -87,6 +93,7 @@ class ManageFeaturedView(PermissionRequiredMixin, TemplateView):
                 "paginator": paginator,
                 "filter": filter_ or "",
                 "category_filter": category_filter,
+                "only_active": only_active,
                 "categories": categories,
             }
         )
