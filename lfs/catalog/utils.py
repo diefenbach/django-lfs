@@ -3,7 +3,8 @@ from decimal import Decimal
 from typing import TypedDict
 
 from django.core.exceptions import FieldError
-from django.db.models import Q, Count, Min, Max
+from django.db.models import Q, Count, Min, Max, Model
+from django.http import HttpRequest
 from django.utils import formats
 
 import lfs.catalog.models
@@ -14,6 +15,17 @@ from lfs.catalog.settings import STANDARD_PRODUCT
 from lfs.manufacturer.models import Manufacturer
 
 logger = logging.getLogger(__name__)
+
+
+def is_reviewable(request: HttpRequest, obj: Model) -> bool:
+    """Return whether visitors may review ``obj``; django-reviews calls it through the setting
+    ``REVIEWS_IS_REVIEWABLE`` and answers 404 for False. A product must be active (a variant also needs an active
+    parent), so unpublished products cannot be read or reviewed through the review pages. Other objects are
+    reviewable.
+    """
+    if isinstance(obj, lfs.catalog.models.Product):
+        return obj.is_active()
+    return True
 
 
 def get_display_product(request, product):

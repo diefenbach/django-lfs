@@ -79,3 +79,5 @@ REVIEWS_IS_EMAIL_REQUIRED = False
 REVIEWS_IS_MODERATED = False
 # django-reviews 3 lets visitors review only these models.
 REVIEWS_MODELS = ["catalog.product"]
+# django-reviews 3.1 asks LFS whether a product may be reviewed: only active ones.
+REVIEWS_IS_REVIEWABLE = "lfs.catalog.utils.is_reviewable"
