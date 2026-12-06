@@ -30,8 +30,8 @@ Sort actions
 Search
     Filters the list by title.
 
-Data
-====
+Data tab
+========
 
 Active
     Only active actions are displayed in the shop.

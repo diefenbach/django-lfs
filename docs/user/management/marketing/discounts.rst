@@ -21,11 +21,21 @@ Add Discount
 Delete Discount
     Deletes the selected discount, after a confirmation.
 
+.. _discounts_management_tabs:
+
 Tabs
 ====
 
-Data
-----
+A discount has these tabs, from left to right:
+
+* :ref:`Data <discounts_management_data>`
+* :ref:`Criteria <discounts_management_criteria>`
+* :ref:`Products <discounts_management_products>`
+
+.. _discounts_management_data:
+
+Data tab
+--------
 
 Name
     The name of the discount, displayed to the customer as an item of the cart and the order.
@@ -52,15 +62,19 @@ Sums up
 As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
 changes, ``Cancel`` discards them.
 
-Criteria
---------
+.. _discounts_management_criteria:
+
+Criteria tab
+------------
 
 The discount is given only if the cart meets all its criteria, e.g. a minimum cart price or a country. Click
 ``Add criterion``, select the type, operator and value of each criterion, and click ``Save`` at the bottom of the
 screen. The plus button of a row adds another criterion below it, the trash can removes the row.
 
-Products
---------
+.. _discounts_management_products:
+
+Products tab
+------------
 
 Without products the discount applies to the whole cart. With products it applies only to them.
 

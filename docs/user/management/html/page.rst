@@ -37,11 +37,21 @@ Root
 The first entry of the list, ``Root``, is the root of all pages. It has only the ``Portlets`` tab: its portlets
 are inherited by all pages.
 
+.. _pages_management_tabs:
+
 Tabs
 ====
 
-Data
-----
+A page has these tabs, from left to right:
+
+* :ref:`Data <pages_management_data>` (not for ``Root``)
+* :ref:`SEO <pages_management_seo>` (not for ``Root``)
+* :ref:`Portlets <pages_management_portlets>`
+
+.. _pages_management_data:
+
+Data tab
+--------
 
 Active
     Only active pages are displayed in the shop.
@@ -69,8 +79,10 @@ File
 As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
 changes, ``Cancel`` discards them.
 
-SEO
----
+.. _pages_management_seo:
+
+SEO tab
+-------
 
 This tab is used to optimize the page for search engines. As soon as you change a field, ``Save`` and ``Cancel``
 appear at the bottom of the screen: ``Save`` saves the changes, ``Cancel`` discards them.
@@ -94,8 +106,10 @@ Meta keywords
     <short-text>
         The short text of the page (only in meta keywords and meta description).
 
-Portlets
---------
+.. _pages_management_portlets:
+
+Portlets tab
+------------
 
 This tab is used to assign :term:`portlets` to the page.
 

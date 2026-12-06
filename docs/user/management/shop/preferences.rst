@@ -11,16 +11,30 @@ This section describes the preferences of the shop (``Shop / Preferences``).
 .. image:: /images/manage_shop_data.png
    :alt: The Data tab of the shop preferences
 
-.. _preferences_shop:
+.. _preferences_tabs:
 
-Data
+Tabs
 ====
 
-As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
-changes, ``Cancel`` discards them.
+The preferences have these tabs, from left to right:
+
+* :ref:`Data <preferences_shop>`
+* :ref:`Default Values <preferences_default_values>`
+* :ref:`Order Numbers <preferences_order_numbers>`
+* :ref:`SEO <preferences_seo>`
+* :ref:`Portlets <preferences_portlets>`
+* ``Carousel``, only with the add-on :doc:`lfs-carousel </addons/carousel>`
+
+On all tabs but ``Portlets``, ``Save`` and ``Cancel`` appear at the bottom of the screen as soon as you change a
+field: ``Save`` saves the changes, ``Cancel`` discards them.
+
+.. _preferences_shop:
+
+Data tab
+--------
 
 General
--------
+^^^^^^^
 
 Name
     The name of the shop. It is part of the title of every page and therefore important for search engines.
@@ -29,7 +43,7 @@ Shop owner
     The owner of the shop, used in several places, e.g. on the thank-you page.
 
 E-Mails
--------
+^^^^^^^
 
 From e-mail address
     The sender of all e-mails the shop sends.
@@ -39,7 +53,7 @@ Notification email addresses
     commas or line breaks.
 
 Checkout
---------
+^^^^^^^^
 
 Checkout type
     Anonymous and Authenticated
@@ -55,7 +69,7 @@ Confirm TOC
     If checked, customers have to confirm the terms and conditions of the shop to check out.
 
 Google
-------
+^^^^^^
 
 Google Analytics ID
     The Google Analytics ID of the shop.
@@ -73,7 +87,7 @@ Google Analytics E-Commerce Tracking
     Tag Manager with a consent banner use the add-ons lfs-gtm and lfs-cookie-consent.
 
 Content
--------
+^^^^^^^
 
 Description
     The description of the shop, displayed on the start page.
@@ -86,29 +100,26 @@ Static block
 
 .. _preferences_default_values:
 
-Default Values
-==============
+Default Values tab
+------------------
 
 .. image:: /images/manage_shop_default_values.png
    :alt: The Default Values tab of the shop preferences
 
-As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
-changes, ``Cancel`` discards them.
-
 Price Calculator
-----------------
+^^^^^^^^^^^^^^^^
 
 Price calculator
     The price calculator of all products that do not select one themselves.
 
 Delivery Time
--------------
+^^^^^^^^^^^^^
 
 Delivery time
     The delivery time used when none can be calculated for a product.
 
 Countries
----------
+^^^^^^^^^
 
 Default shipping country
     Preselected in addresses. It is used to calculate the shipping costs as long as the customer has not selected
@@ -126,7 +137,7 @@ Shipping countries
     :doc:`/introduction/getting_started`).
 
 Returns
--------
+^^^^^^^
 
 LFS writes the return policy into the structured data (schema.org ``MerchantReturnPolicy``) of every product, so
 search engines can show it, but only once the ``Return policy page`` is set: until then LFS makes no statement
@@ -149,8 +160,8 @@ Return policy page
 
 .. index:: Order Numbers
 
-Order Numbers
-=============
+Order Numbers tab
+-----------------
 
 Last Order Number
     The number of the last order. The next order gets this number plus one.
@@ -159,18 +170,14 @@ Format
     The format of the order number. ``%d`` stands for the number, ``%04d`` for the number with at least four
     digits, e.g. ``ACME-%04d`` gives ``ACME-0001``.
 
-As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
-changes, ``Cancel`` discards them.
-
 .. index:: SEO
 
 .. _preferences_seo:
 
-SEO
-===
+SEO tab
+-------
 
-This tab is used to optimize the start page for search engines. As soon as you change a field, ``Save`` and
-``Cancel`` appear at the bottom of the screen: ``Save`` saves the changes, ``Cancel`` discards them.
+This tab is used to optimize the start page for search engines.
 
 Meta title
     Displayed in the title tag of the start page. The default is ``<name>``, the name of the shop.
@@ -185,8 +192,8 @@ Meta keywords
 
 .. index:: Portlets
 
-Portlets
-========
+Portlets tab
+------------
 
 This tab is used to assign :term:`portlets` to the shop. Categories, products and pages inherit them unless they
 block them.

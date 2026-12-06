@@ -20,11 +20,21 @@ Add Payment Method
 Delete Payment Method
     Deletes the selected payment method, after a confirmation.
 
+.. _payment_methods_management_tabs:
+
 Tabs
 ====
 
-Data
-----
+A payment method has these tabs, from left to right:
+
+* :ref:`Data <payment_methods_management_data>`
+* :ref:`Criteria <payment_methods_management_criteria>`
+* :ref:`Prices <payment_methods_management_prices>`
+
+.. _payment_methods_management_data:
+
+Data tab
+--------
 
 Active
     Only active payment methods are offered to customers.
@@ -57,8 +67,10 @@ Type
 As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
 changes, ``Cancel`` discards them.
 
-Criteria
---------
+.. _payment_methods_management_criteria:
+
+Criteria tab
+------------
 
 The payment method is offered to customers only if all its criteria are met, e.g. a country, a cart price, or a
 weight. Click ``Add criterion``, select the type, operator and value of each criterion, and click ``Save`` at the
@@ -66,8 +78,10 @@ bottom of the screen. The plus button of a row adds another criterion below it, 
 
 Please see :ref:`How to manage payment methods <how_to_payment_method_criteria>` for examples.
 
-Prices
-------
+.. _payment_methods_management_prices:
+
+Prices tab
+----------
 
 Prices that replace the default price when their criteria are met. The first price (lowest ``Priority``) whose
 criteria are all met applies; if none applies, the default price of the ``Data`` tab is taken.

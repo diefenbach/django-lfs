@@ -20,8 +20,8 @@ Delete Delivery Time
 View Shop
     Opens the shop.
 
-Data
-====
+Data tab
+========
 
 Min
     The minimal delivery time.

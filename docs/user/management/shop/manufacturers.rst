@@ -23,11 +23,22 @@ Delete Manufacturer
 View Manufacturer
     Opens the manufacturer's page in the shop.
 
+.. _manufacturers_management_tabs:
+
 Tabs
 ====
 
-Data
-----
+A manufacturer has these tabs, from left to right:
+
+* :ref:`Data <manufacturers_management_data>`
+* :ref:`Products <manufacturers_management_products>`
+* :ref:`SEO <manufacturers_management_seo>`
+* :ref:`Portlets <manufacturers_management_portlets>`
+
+.. _manufacturers_management_data:
+
+Data tab
+--------
 
 Name
     The name of the manufacturer.
@@ -47,8 +58,10 @@ Image
 As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
 changes, ``Cancel`` discards them.
 
-Products
---------
+.. _manufacturers_management_products:
+
+Products tab
+------------
 
 This tab assigns products to the manufacturer; the ``Manufacturer`` field on the :ref:`Data tab of a product
 <products_management_data>` does the same.
@@ -60,8 +73,10 @@ Add products
 Remove products
     In the section ``Assigned Products`` select the products and click ``Remove from Manufacturer``.
 
-SEO
----
+.. _manufacturers_management_seo:
+
+SEO tab
+-------
 
 This tab is used to optimize the manufacturer's page for search engines. As soon as you change a field, ``Save`` and
 ``Cancel`` appear at the bottom of the screen: ``Save`` saves the changes, ``Cancel`` discards them.
@@ -85,8 +100,10 @@ Meta keywords
     <short-description>
         The short description of the manufacturer (only in meta keywords and meta description).
 
-Portlets
---------
+.. _manufacturers_management_portlets:
+
+Portlets tab
+------------
 
 This tab is used to assign :term:`portlets` to the manufacturer's page. Click the pencil to edit a portlet and the
 trash can to delete it; drag a portlet to change its position or to move it to the other slot. To add a portlet,

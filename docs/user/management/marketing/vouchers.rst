@@ -18,11 +18,21 @@ Add Voucher Group
 Delete Voucher Group
     Deletes the selected voucher group with its vouchers, after a confirmation.
 
+.. _vouchers_management_tabs:
+
 Tabs
 ====
 
-Data
-----
+A voucher group has these tabs, from left to right:
+
+* :ref:`Data <vouchers_management_data>`
+* :ref:`Vouchers <vouchers_management_vouchers>`
+* :ref:`Options <vouchers_management_options>`
+
+.. _vouchers_management_data:
+
+Data tab
+--------
 
 Name
     The name of the voucher group, for internal use only.
@@ -30,8 +40,10 @@ Name
 As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
 changes, ``Cancel`` discards them.
 
-Vouchers
---------
+.. _vouchers_management_vouchers:
+
+Vouchers tab
+------------
 
 Add New Vouchers
     Fill in the form and click ``Add vouchers``:
@@ -67,8 +79,10 @@ Existing Vouchers
     vouchers``, ``Used vouchers``, ``Unused vouchers``); select vouchers and click ``Delete selected vouchers`` to
     delete them.
 
-Options
--------
+.. _vouchers_management_options:
+
+Options tab
+-----------
 
 The format of the voucher numbers. It applies to all voucher groups, and only to vouchers created afterwards.
 As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the

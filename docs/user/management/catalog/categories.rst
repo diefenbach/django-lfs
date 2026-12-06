@@ -41,11 +41,23 @@ Move categories
     Click the lock button beside the heading to switch on drag and drop, then drag a category by its handle to its
     new place, also into another category. Click the button again to lock the tree.
 
+.. _categories_management_tabs:
+
 Tabs
 ====
 
-Data
-----
+A category has these tabs, from left to right:
+
+* :ref:`Data <categories_management_data>`
+* :ref:`View <categories_management_view>`
+* :ref:`Products <categories_management_products>`
+* :ref:`SEO <categories_management_seo>`
+* :ref:`Portlets <categories_management_portlets>`
+
+.. _categories_management_data:
+
+Data tab
+--------
 
 Name
     The name of the category. It is displayed in several places, e.g. in category overviews and on top of the
@@ -74,8 +86,10 @@ Static block Above / Static block Below
 As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
 changes, ``Cancel`` discards them.
 
-View
-----
+.. _categories_management_view:
+
+View tab
+--------
 
 .. image:: /images/manage_category_view.png
    :alt: The View tab of a category
@@ -91,8 +105,10 @@ Show all products
 As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
 changes, ``Cancel`` discards them.
 
-Products
---------
+.. _categories_management_products:
+
+Products tab
+------------
 
 This tab assigns products to the category and removes them.
 
@@ -108,8 +124,10 @@ Remove products
 Filter
     Above both sections you can search products by name or SKU and filter them by category and manufacturer.
 
-SEO
----
+.. _categories_management_seo:
+
+SEO tab
+-------
 
 This tab is used to optimize the category page for search engines.
 
@@ -137,8 +155,8 @@ changes, ``Cancel`` discards them.
 
 .. _categories_management_portlets:
 
-Portlets
---------
+Portlets tab
+------------
 
 This tab is used to assign :term:`portlets` to the category.
 

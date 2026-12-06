@@ -25,11 +25,20 @@ Delete Static Block
 Preview Static Block
     Shows the static block in a dialog.
 
+.. _static_blocks_management_tabs:
+
 Tabs
 ====
 
-Data
-----
+A static block has these tabs, from left to right:
+
+* :ref:`Data <static_blocks_management_data>`
+* :ref:`Files <static_blocks_management_files>`
+
+.. _static_blocks_management_data:
+
+Data tab
+--------
 
 Name
     The name of the static block, used to select it, e.g. on the ``Data`` tab of a category.
@@ -40,8 +49,10 @@ HTML
 As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
 changes, ``Cancel`` discards them.
 
-Files
------
+.. _static_blocks_management_files:
+
+Files tab
+---------
 
 Files attached to the static block are offered as ``Downloads`` where the static block appears on a product (in
 the default theme a tab of its own on the product page); on the start page and on categories only the HTML is shown.

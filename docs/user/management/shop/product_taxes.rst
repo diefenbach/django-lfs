@@ -21,8 +21,8 @@ Delete Tax
 View Shop
     Opens the shop.
 
-Data
-====
+Data tab
+========
 
 Rate
     The tax rate in percent, e.g. ``19``.
