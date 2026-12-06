@@ -154,6 +154,12 @@ Latest reviews
     moderate``. Click a row to open the review. The list shows no customer data: neither the reviewer's name nor the
     comment. Off by default.
 
+Shelf warmers: not sold for 90 days
+    The 5 products with the most stock that no order of the last 90 days contains (among orders that count as
+    revenue), most stock first, with their stock amount and when they sold last (``Never`` when they never sold).
+    Only active products and variants that manage their stock amount, have some, and exist for 90 days at least;
+    a product with variants counts through its variants. Click a row to open the product. Off by default.
+
 New customers of the last 30 days
     The number of customers who registered in the shop in the last 30 days including today. Customers who order
     without an account are not counted. ``Show customers`` leads to :doc:`Customers <customer/customers>`. Off by default.

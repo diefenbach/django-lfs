@@ -16,6 +16,7 @@ from django.utils.translation import ngettext
 from reviews.models import Review
 
 from lfs.catalog.models import Product
+from lfs.catalog.settings import PRODUCT_WITH_VARIANTS
 from lfs.customer.models import Customer
 from lfs.marketing.models import OrderRatingMail
 from lfs.marketing.utils import get_orders
@@ -37,6 +38,8 @@ CHART_PADDING = 6
 LATEST_ORDERS = 10
 TOP_PRODUCTS = 5
 LATEST_REVIEWS = 5
+SHELF_WARMERS = 5
+SHELF_WARMER_DAYS = 90
 
 
 class OpenOrders(TypedDict):
@@ -137,6 +140,15 @@ class LatestReview(TypedDict):
     score: float
     active: bool
     product: str | None
+
+
+class ShelfWarmer(TypedDict):
+    """A product in stock that did not sell lately: its stock amount and when it sold last (None when never)."""
+
+    product_id: int
+    name: str
+    stock: float
+    last_sold: datetime.datetime | None
 
 
 def revenue_orders() -> QuerySet[Order]:
@@ -368,6 +380,30 @@ def get_latest_reviews() -> list[LatestReview]:
             "product": names.get(row["content_id"]) if row["content_type_id"] == product_type else None,
         }
         for row in rows
+    ]
+
+
+def get_shelf_warmers() -> list[ShelfWarmer]:
+    """Returns the 5 products with the most stock that no revenue order of the last 90 days contains, most stock first
+    (then by name).
+
+    Only active products and variants that manage their stock, have some, and exist for 90 days at least (a new
+    product has not had the time to sell); products with variants count through their variants.
+    """
+    since = timezone.now() - datetime.timedelta(days=SHELF_WARMER_DAYS)
+    sold_lately = OrderItem.objects.filter(
+        order__in=revenue_orders().filter(created__gte=since), product__isnull=False
+    ).values("product_id")
+    products = (
+        Product.objects.filter(active=True, manage_stock_amount=True, stock_amount__gt=0, creation_date__lte=since)
+        .exclude(sub_type=PRODUCT_WITH_VARIANTS)
+        .exclude(pk__in=sold_lately)
+        .annotate(last_sold=Max("orderitem__order__created", filter=~Q(orderitem__order__state__in=NOT_REVENUE_STATES)))
+        .select_related("parent")
+        .order_by("-stock_amount", "name")[:SHELF_WARMERS]
+    )
+    return [
+        {"product_id": p.pk, "name": p.get_name(), "stock": p.stock_amount, "last_sold": p.last_sold} for p in products
     ]
 
 

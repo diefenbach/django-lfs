@@ -369,6 +369,59 @@ def test_lists_the_last_10_orders_without_customer_data(manager):
         assert personal not in content
 
 
+def created(product: Product, days_ago: int) -> Product:
+    Product.objects.filter(pk=product.pk).update(creation_date=NOW - datetime.timedelta(days=days_ago))
+    return product
+
+
+def test_lists_the_shelf_warmers_with_the_most_stock_not_sold_in_90_days(manager, admin_user):
+    show_all_tiles(admin_user)
+
+    def stocked(name: str, amount: float, days_ago: int = 200, **kwargs) -> Product:
+        fields = {"active": True, "manage_stock_amount": True, "stock_amount": amount, **kwargs}
+        return created(product(name, **fields), days_ago)
+
+    lamp, chair, desk = stocked("Lamp", 3), stocked("Chair", 7), stocked("Desk", 3)
+    sofa, bed, rug, vase = stocked("Sofa", 1), stocked("Bed", 2), stocked("Rug", 4), stocked("Vase", 9)
+    order(SENT, created=local(2026, 6, 1, 9, 0), items=[(desk, 1)])  # sold before the 90 days
+    order(PAID, created=local(2026, 11, 1, 9, 0), items=[(vase, 1)])  # sold within the 90 days
+    order(CANCELED, created=local(2026, 11, 1, 9, 0), items=[(rug, 1)])  # a canceled order sells nothing
+    deleted = order(PAID, created=local(2026, 11, 2, 9, 0), items=[(product("Gone"), 1)])
+    Product.objects.filter(name="Gone").delete()  # its order item stays, without a product
+    assert deleted.items.filter(product=None).exists()
+    stocked("New", 50, days_ago=30)  # too new to be a shelf warmer
+    stocked("Empty", 0)
+    stocked("Unmanaged", 20, manage_stock_amount=False)
+    stocked("Inactive", 20, active=False)
+    shirt = stocked("Shirt", 0, sub_type=PRODUCT_WITH_VARIANTS)
+    small = stocked("Shirt S", 5, sub_type=VARIANT, parent=shirt)
+
+    response = get(manager)
+
+    warmers = tile(response, "shelf-warmers")["products"]
+    assert [(p["product_id"], p["stock"]) for p in warmers] == [
+        (chair.pk, 7),
+        (small.pk, 5),
+        (rug.pk, 4),
+        (desk.pk, 3),
+        (lamp.pk, 3),
+    ]
+    assert warmers[3]["last_sold"] == local(2026, 6, 1, 9, 0) and warmers[0]["last_sold"] is None
+    html = response.content.decode().split('id="shelf-warmers"')[1].split("</section>")[0]
+    assert f'href="{reverse("lfs_manage_product_data", kwargs={"id": chair.pk})}"' in html
+    assert "Never" in html
+    assert sofa.name not in html and bed.name not in html  # less stock than the first five
+
+
+def test_the_shelf_warmers_say_when_there_are_none(manager, admin_user):
+    show_all_tiles(admin_user)
+
+    response = get(manager)
+
+    assert tile(response, "shelf-warmers")["products"] == []
+    assert "No products in stock that have not sold for 90 days." in response.content.decode()
+
+
 def review(product: Product, score: float, active: bool, created: datetime.datetime) -> Review:
     r = Review.objects.create(
         content=product,
@@ -478,7 +531,7 @@ def test_needs_few_queries_however_many_orders_there_are(manager, admin_user, dj
 
     # One query per figure tile (computed only when shown; two for the reviews and their products), plus the user's
     # dashboard settings, session and shop.
-    with django_assert_max_num_queries(25):  # the greeting counts the tasks again and reads the shop and its country
+    with django_assert_max_num_queries(26):  # the greeting counts the tasks again and reads the shop and its country
         get(manager)
 
 
