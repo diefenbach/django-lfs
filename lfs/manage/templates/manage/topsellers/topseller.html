@@ -19,7 +19,7 @@
 
         <!-- Filters -->
         <div class="mb-2">
-            <div class="row">
+            <div class="row" id="product-filters">
                 <div class="col-md-3">
                     <!-- Search Filter -->
                     <div class="mb-0">
@@ -36,7 +36,7 @@
                                    hx-select="#products-list"
                                    hx-trigger="input changed delay:300ms, keyup[key=='Escape'] delay:100ms"
                                    hx-swap="outerHTML"
-                                   hx-include="this"
+                                   hx-include="#product-filters"
                                    hx-push-url="true"
                                    aria-label="{% trans 'Search products' %}">
                         </div>
@@ -54,7 +54,7 @@
                                 hx-select="#products-list"
                                 hx-swap="outerHTML"
                                 hx-trigger="change"
-                                hx-include="this">
+                                hx-include="#product-filters">
                             <option value="All">{% trans "All Categories" %}</option>
                             <option value="None" {% if category_filter == "None" %}selected{% endif %}>{% trans "No Category" %}</option>
                             {% for category in categories %}
@@ -63,6 +63,26 @@
                                 </option>
                             {% endfor %}
                         </select>
+                    </div>
+                </div>
+
+                <div class="col-md-3 d-flex align-items-center">
+                    <!-- Active Filter -->
+                    <div class="form-check form-switch mb-0">
+                        <input type="checkbox"
+                               id="only-active-filter"
+                               class="form-check-input"
+                               role="switch"
+                               name="topseller_only_active"
+                               value="1"
+                               {% if only_active %}checked{% endif %}
+                               hx-get="{{ request.path }}"
+                               hx-target="#products-list"
+                               hx-select="#products-list"
+                               hx-swap="outerHTML"
+                               hx-trigger="change"
+                               hx-include="#product-filters">
+                        <label class="form-check-label" for="only-active-filter">{% trans "Only active products" %}</label>
                     </div>
                 </div>
             </div>

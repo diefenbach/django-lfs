@@ -2773,6 +2773,11 @@ msgstr "Alle Kategorien"
 msgid "No Category"
 msgstr "Ohne Kategorie"
 
+#: manage/templates/manage/featured/featured.html:85
+#: manage/templates/manage/topsellers/topseller.html:85
+msgid "Only active products"
+msgstr "Nur aktive Produkte"
+
 #: manage/templates/manage/categories/tabs/_products.html:47
 #: manage/templates/manage/discounts/tabs/_products.html:57
 msgid "All Manufacturers"
