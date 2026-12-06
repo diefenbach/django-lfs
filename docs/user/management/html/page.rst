@@ -28,7 +28,7 @@ View Page
 
 .. note::
 
-    The shop lists pages by their position. The position is not part of the management interface in 1.0; change
+    The shop lists pages by their position. The position is not part of the management interface; change
     it in Django's admin (``/admin/``, ``Page / Pages``).
 
 Root
@@ -66,12 +66,14 @@ Text
 File
     A file for download. If a file has been uploaded, the page shows a download link below the text.
 
-Click ``Save data`` to save the changes.
+As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
+changes, ``Cancel`` discards them.
 
 SEO
 ---
 
-This tab is used to optimize the page for search engines. Click ``Save SEO`` to save the changes.
+This tab is used to optimize the page for search engines. As soon as you change a field, ``Save`` and ``Cancel``
+appear at the bottom of the screen: ``Save`` saves the changes, ``Cancel`` discards them.
 
 Meta title
     Displayed in the title tag of the page. The default is ``<title>``, the title of the page.

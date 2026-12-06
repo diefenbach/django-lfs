@@ -37,7 +37,8 @@ Name
 HTML
     The content of the static block, written with the text editor.
 
-Click ``Save data`` to save the changes.
+As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
+changes, ``Cancel`` discards them.
 
 Files
 -----
