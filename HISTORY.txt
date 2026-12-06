@@ -7,8 +7,8 @@ HISTORY
 Added
 
 * Management: each user chooses which dashboard tiles they see and in which order. ``Customize`` on the dashboard
-  lists every tile with a switch; the tiles are sorted by dragging them on the dashboard; ``Reset`` restores the
-  default tiles. The choice is stored per
+  opens a sidebar with a switch for every tile, and the tiles can be sorted by dragging them; ``Reset`` restores
+  the default tiles. The choice is stored per
   user in the new model ``lfs.manage.models.DashboardSettings`` (run ``migrate``). Tiles are entries of
   ``lfs.manage.dashboard.tiles.TILES``; see the how-to "How to add a dashboard tile". The dashboard computes only the
   tiles a user sees.

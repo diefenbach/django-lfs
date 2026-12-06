@@ -38,19 +38,23 @@ Each user chooses which tiles they see and in which order; this changes only the
 customizes it, the dashboard shows the tiles described below in this order, except ``New customers of the last 30
 days``, which is off until you switch it on.
 
-Sorting
-    Drag a tile by the handle at the right of its header to another place within its section (``To do`` or ``How
-    it is going``). The new order is saved at once.
-
 ``Customize``
-    At the top right of the dashboard: lists every tile by section with a switch. Switch on the tiles you want to
-    see and click ``Save``. A tile you switch on is added at the end of its section; the others keep their place.
+    At the top right of the dashboard: switches into the customize mode. A sidebar on the right lists every tile by
+    section with a switch, and each tile on the dashboard gets a handle at the right of its header.
+
+Switching tiles on and off
+    In the sidebar. The dashboard changes at once; a tile you switch on is added at the end of its section, the
+    others keep their place.
+
+Sorting
+    Drag a tile by its handle to another place within its section (``To do`` or ``How it is going``). The new order
+    is saved at once.
 
 ``Reset``
-    In ``Customize``: restores the default tiles in their default order.
+    At the bottom of the sidebar: restores the default tiles in their default order.
 
-``Cancel``
-    Leaves ``Customize`` without saving.
+``Done``
+    Leaves the customize mode. Everything is saved already.
 
 A tile with a condition, such as ``Out of stock``, stays hidden while its condition is not met, even when it is
 switched on.
