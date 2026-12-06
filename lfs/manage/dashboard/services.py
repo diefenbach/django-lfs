@@ -84,26 +84,26 @@ class AverageOrderValue(TypedDict):
 
 
 class DayRevenue(TypedDict):
-    """The revenue of one of the shop's days and its point ``x``, ``y`` in the line chart."""
+    """The revenue of one of the shop's days and its column in the chart: it starts at ``x``, its top is at ``y``
+    and it is ``height`` high."""
 
     day: datetime.date
     revenue: float
     x: int
     y: int
+    height: int
 
 
 class Revenue(TypedDict):
     """How the shop is going: revenue of today, this month and this year, the average order value of this year
-    (None without orders) and the revenue per day of the last 30 days; ``chart_points`` is the SVG polyline
-    through their points, ``chart_max`` the revenue at the top of the chart (the best day) and ``chart_half`` the
-    revenue at its middle grid line."""
+    (None without orders) and the revenue per day of the last 30 days; ``chart_max`` is the revenue at the top of
+    their chart (the best day) and ``chart_half`` the revenue at its middle grid line."""
 
     today: PeriodRevenue
     month: PeriodRevenue
     year: PeriodRevenue
     average_order_value: AverageOrderValue
     days: list[DayRevenue]
-    chart_points: str
     chart_max: float
     chart_half: float
 
@@ -251,6 +251,7 @@ def get_revenue() -> Revenue:
             "revenue": revenue,
             "x": offset * CHART_STEP,
             "y": _chart_y(revenue, best),
+            "height": CHART_HEIGHT - CHART_PADDING - _chart_y(revenue, best),
         }
         for offset, revenue in enumerate(revenues)
     ]
@@ -261,7 +262,6 @@ def get_revenue() -> Revenue:
         "year": periods["year"],
         "average_order_value": _average_order_value(sums),
         "days": days,
-        "chart_points": " ".join(f"{d['x']},{d['y']}" for d in days),
         "chart_max": best,
         "chart_half": best / 2,
     }

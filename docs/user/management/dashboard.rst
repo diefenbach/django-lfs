@@ -50,9 +50,9 @@ Average order value this year
     of the previous year like the revenue. ``–`` without such orders.
 
 Revenue per day of the last 30 days
-    A line through one point for each of the last 30 days, today on the right. The left axis shows the best day's
-    revenue, half of it and zero; the bottom axis shows every fifth day counted back from today. Hover over a point
-    to see its day and revenue, or open ``Show values`` for a table of all days.
+    A column for each of the last 30 days, today on the right. The left axis shows the best day's revenue, half of it
+    and zero; the bottom axis shows every fifth day counted back from today. Hover over a column to see its day and
+    revenue, or open ``Show values`` for a table of all days.
 
 Revenue per month against the previous year
     A pair of columns for each of the last 12 months including this one: the blue column is the month's revenue, the

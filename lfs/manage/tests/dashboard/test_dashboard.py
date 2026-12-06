@@ -249,12 +249,11 @@ def test_revenue_per_day_of_the_last_30_days(manager):
     }
     chart = response.content.decode().split("<svg")[1].split("</svg>")[0]
     assert 'role="img"' in chart
-    # A line through one point per day: the best day (the 6th, 100) at the top, a day without revenue at the bottom.
-    points = chart.split('<polyline points="')[1].split('"')[0].split()
-    assert len(points) == 30
-    assert points[-1] == "580,6"
-    assert points[1] == "20,54"
-    assert chart.count("<circle") == 30
+    # A column per day: the best day (the 6th, 100) reaches the top, a day without revenue has no height.
+    assert (days[-1]["y"], days[-1]["height"]) == (6, 48)
+    assert days[1]["height"] == 0
+    assert days[0]["height"] == round(48 * 70 / 100)
+    assert chart.count("<rect") == 30
     assert chart.count("<title>") == 30
 
 
