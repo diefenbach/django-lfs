@@ -243,3 +243,20 @@ def test_the_last_free_cells_can_be_scrolled_above_the_footer(manager_page: Page
     footer = page.locator("footer").bounding_box()
     assert last and footer
     assert last["y"] + last["height"] <= footer["y"]  # the fixed footer covers none of it
+
+
+def test_the_low_stock_threshold_is_set_at_the_tile(manager_page: Page, manager) -> None:
+    Product.objects.create(name="Lamp", slug="lamp", active=True, manage_stock_amount=True, stock_amount=3)
+    Product.objects.create(name="Sofa", slug="sofa", active=True, manage_stock_amount=True, stock_amount=8)
+    switch_tiles(manager, ["low-stock"])
+    page = manager_page
+    page.goto("/manage/dashboard/")
+    tile = page.locator("#low-stock")
+    expect(tile.get_by_role("row")).to_have_count(2)  # the header and the lamp
+
+    tile.get_by_label("Stock amount up to").fill("10")
+    tile.get_by_label("Stock amount up to").press("Enter")
+
+    expect(page.locator("#low-stock").get_by_role("row", name="Sofa")).to_be_visible()
+    page.reload()
+    expect(page.locator("#low-stock").get_by_label("Stock amount up to")).to_have_value("10")
