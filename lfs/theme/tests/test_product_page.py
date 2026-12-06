@@ -5,6 +5,7 @@ from html.parser import HTMLParser
 import pytest
 from django.core.management import call_command
 from django.urls import reverse
+from django.utils import translation
 
 from lfs.catalog.models import Product
 
@@ -45,3 +46,14 @@ def test_product_view_stands_inside_pid(client, fence):
 
     assert parser.ancestors is not None, "the product page has no #product-inline"
     assert "pid" in parser.ancestors
+
+
+@pytest.mark.parametrize("language, expected", [("de", "1.021,96 EUR"), ("en", "1,021.96 EUR")])
+def test_product_page_groups_the_thousands_of_the_price(client, settings, fence, language, expected):
+    settings.LFS_CURRENCY = "EUR"
+    Product.objects.create(name="Gate", slug="gate", active=True, price=1021.96)
+
+    with translation.override(language):
+        content = client.get(reverse("lfs_product", kwargs={"slug": "gate"})).content.decode()
+
+    assert expected in content

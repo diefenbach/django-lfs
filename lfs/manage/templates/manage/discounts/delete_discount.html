@@ -22,7 +22,7 @@
             <dt class="col-sm-4">{% trans "Value" %}:</dt>
             <dd class="col-sm-8">
                 {% if discount.value %}
-                    {{ discount.value|floatformat:2 }}
+                    {{ discount.value|floatformat:"2g" }}
                     {% if discount.type == 'percentage' %}%{% else %}{{ discount.currency }}{% endif %}
                 {% else %}
                     -

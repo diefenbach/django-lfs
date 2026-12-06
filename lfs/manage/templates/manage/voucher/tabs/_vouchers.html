@@ -111,7 +111,7 @@
                                 </td>
                                 <td>
                                     {% if voucher.kind_of == 0 %}
-                                        {{ voucher.value|floatformat:2 }} €
+                                        {{ voucher.value|floatformat:"2g" }} €
                                     {% else %}
                                         {{ voucher.value|floatformat:2 }} %
                                     {% endif %}

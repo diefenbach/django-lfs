@@ -56,7 +56,9 @@ class TestFilters:
             (0.0, "0.00 EUR"),
             (-1.0, "-1.00 EUR"),
             (0.125, "0.13 EUR"),
-            (1234.5, "1234.50 EUR"),
+            (999.99, "999.99 EUR"),
+            (1234.5, "1,234.50 EUR"),
+            (-1234567.891, "-1,234,567.89 EUR"),
             (None, "0.00 EUR"),
             ("abc", "0.00 EUR"),
         ],
@@ -70,6 +72,20 @@ class TestFilters:
         settings.LFS_CURRENCY = "EUR"
         with translation.override("de"):
             assert lfs_tags.currency(1.5) == "1,50 EUR"
+
+    @pytest.mark.parametrize(
+        "value, expected",
+        [(1021.96, "1.021,96 EUR"), (-1021.96, "-1.021,96 EUR"), (999.99, "999,99 EUR"), (None, "0,00 EUR")],
+    )
+    def test_currency_groups_thousands_in_the_language_of_the_shop(self, settings, value, expected):
+        settings.LFS_CURRENCY = "EUR"
+        with translation.override("de"):
+            assert render("{{ value|currency }}", value=value) == expected
+
+    def test_currency_leaves_thousands_ungrouped_when_asked(self, settings):
+        settings.LFS_CURRENCY = "EUR"
+        with translation.override("de"):
+            assert lfs_tags.currency(1021.96, grouping=False) == "1021,96 EUR"
 
     def test_decimal_l10n_rounds_to_the_given_digits_and_localizes(self):
         with translation.override("de"):
