@@ -151,8 +151,16 @@ def test_manager_lays_out_the_dashboard_on_its_grid(manager_page: Page, manager)
     stored = {entry["key"]: (entry["row"], entry["col"]) for entry in DashboardSettings.objects.get(user=manager).tiles}
     assert (stored["top-products"], stored["revenue-today"], stored["new-customers"]) == ((5, 1), (1, 0), (4, 0))
 
+    # Default asks first: cancelled, the layout stays; confirmed, the default layout comes back.
     page.get_by_role("button", name="Customize").click()
     page.locator("#dashboard-sidebar").get_by_role("button", name="Default").click()
+    modal = page.get_by_role("dialog", name="Restore the default layout?")
+    modal.get_by_role("button", name="Cancel").click()
+    expect(modal).to_be_hidden()
+    expect(cell(page, "top-products")).to_have_attribute("data-row", "5")
+    page.locator("#dashboard-sidebar").get_by_role("button", name="Default").click()
+    modal.get_by_role("button", name="Restore default").click()
+    expect(modal).to_be_hidden()
 
     expect(cell(page, "top-products")).to_have_attribute("data-row", "4")
     expect(cell(page, "new-customers")).to_have_attribute("data-row", "2")

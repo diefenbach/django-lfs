@@ -39,10 +39,8 @@
                 {# Done and Reset stay in view with the sidebar while the page scrolls. #}
                 <div class="border-top pt-3 mt-3 d-flex gap-2">
                     <a class="btn btn-primary btn-sm" href="{% url 'lfs_manage_dashboard' %}" data-dashboard-done><i class="bi bi-check-lg me-1"></i>{% trans 'Done' %}</a>
-                    <form hx-post="{% url 'lfs_manage_dashboard_reset' %}" hx-target="#dashboard" hx-swap="outerHTML">
-                        {% csrf_token %}
-                        <button type="submit" class="btn btn-outline-secondary btn-sm">{% trans 'Default' context 'dashboard layout' %}</button>
-                    </form>
+                    {# Asks first, in the modal of dashboard.html: the default replaces the user's layout. #}
+                    <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#dashboard-default-modal">{% trans 'Default' context 'dashboard layout' %}</button>
                 </div>
             </div>
         </aside>

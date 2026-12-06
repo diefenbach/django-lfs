@@ -71,7 +71,8 @@ Width
     the bottom when there are none. The cells a tile no longer takes stay free.
 
 ``Default``
-    At the bottom of the sidebar: restores the default tiles in their default places and widths.
+    At the bottom of the sidebar: restores the default tiles in their default places and widths, after you confirm
+    it with ``Restore default``.
 
 ``Done``
     Leaves the customize mode. Everything is saved already.
