@@ -18,6 +18,17 @@ Changed
   edge of the header; the quick links are labelled "Quick links". The Shop menu no longer lists the Dashboard, which
   has its own link in the menu bar.
 
+Fixed
+
+* Management: the help link of the pages Actions, Delivery Times, Product Taxes, Featured, Topseller, Rating Mails
+  and of the empty Pages, Properties, Products and Customers pages opens the page of the docs that describes them
+  instead of the start page; on Environment it opens the Environment page instead of Miscellaneous.
+
+Removed
+
+* The unused management template ``manage/marketing/rating_mails.html`` (the page uses
+  ``manage/review_mails/review_mails.html``).
+
 1.9.0 (2026-12-06)
 ==================
 
