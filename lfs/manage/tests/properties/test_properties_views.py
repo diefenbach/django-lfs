@@ -3,6 +3,7 @@ saving a property (changing the type drops the stored values), the settings show
 a select property, the property groups and products that use it, and deleting."""
 
 import re
+from html.parser import HTMLParser
 
 import pytest
 from django.contrib.messages import get_messages
@@ -152,6 +153,33 @@ def shown_blocks(property: Property, manager) -> set[str]:
     return {
         block for block in blocks if (tag := re.search(rf'<div id="{block}"[^>]*>', html)) and " hidden" not in tag[0]
     }
+
+
+class DivBalance(HTMLParser):
+    """Counts the divs a page opens and closes."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.opened = self.closed = 0
+
+    def handle_starttag(self, tag: str, attrs: list) -> None:
+        self.opened += tag == "div"
+
+    def handle_endtag(self, tag: str) -> None:
+        self.closed += tag == "div"
+
+
+@pytest.mark.parametrize(
+    "url_name", ["lfs_manage_property", "lfs_manage_property_property_groups", "lfs_manage_property_products"]
+)
+def test_each_tab_closes_every_div_it_opens(manager, url_name: str):
+    """A stray closing div ends the layout's containers early, and the browser moves what follows out of them."""
+    colour = Property.objects.create(name="Colour", type=PROPERTY_SELECT_FIELD)
+    parser = DivBalance()
+
+    parser.feed(manager.get(reverse(url_name, kwargs={"id": colour.id})).content.decode())
+
+    assert parser.closed == parser.opened
 
 
 class TestTypeSettings:
