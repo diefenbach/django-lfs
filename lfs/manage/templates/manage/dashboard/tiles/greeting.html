@@ -14,11 +14,12 @@
         {% endif %}
         <h4 class="h6 mb-2">{% trans 'Today' %}</h4>
         {% if data.tasks %}
-        <ul class="mb-0 ps-3">
+        {# A list of whole clickable rows, as in the tile of the open orders. #}
+        <ul class="list-group list-group-flush mb-0">
             {% for task in data.tasks %}
-            <li>
+            <li class="list-group-item p-0">
                 {% if task.key == "rating-mails" %}
-                <a href="{% url 'lfs_manage_rating_mails' %}">{{ task.text }}</a>
+                <a class="list-group-item list-group-item-action border-0 d-flex justify-content-between align-items-center px-3" href="{% url 'lfs_manage_rating_mails' %}">{{ task.text }}<i class="bi bi-chevron-right text-muted" aria-hidden="true"></i></a>
                 {% else %}
                 {% if task.key == "orders" %}
                 <form method="post" action="{% url 'lfs_manage_set_order_filter' %}">
@@ -37,7 +38,7 @@
                     <input type="hidden" name="stock" value="out">
                 {% endif %}
                     {% csrf_token %}
-                    <button type="submit" class="btn btn-link p-0 align-baseline text-start">{{ task.text }}</button>
+                    <button type="submit" class="list-group-item list-group-item-action border-0 d-flex justify-content-between align-items-center px-3">{{ task.text }}<i class="bi bi-chevron-right text-muted" aria-hidden="true"></i></button>
                 </form>
                 {% endif %}
             </li>

@@ -119,7 +119,7 @@ def test_lists_what_is_to_do_today(manager):
 def follow(manager, html: str, task: str):
     """Follows the task of the greeting that mentions ``task``: submits its form or opens its link, and returns the
     page it leads to."""
-    [item] = [item for item in re.findall(r"<li>(.*?)</li>", html, re.S) if task in item]
+    [item] = [item for item in re.findall(r"<li[^>]*>(.*?)</li>", html, re.S) if task in item]
     if "<form" not in item:
         return manager.get(re.search(r'href="([^"]+)"', item).group(1))
     action = re.search(r'action="([^"]+)"', item).group(1)
