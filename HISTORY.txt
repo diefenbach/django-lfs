@@ -1,13 +1,15 @@
 HISTORY
 =======
 
-1.8.1 (unreleased)
+1.9.0 (2026-12-06)
 ==================
 
 Added
 
 * The property page in the management has the tabs "Property Groups", with the groups the property belongs to, and
   "Products", with the products that have it through these groups (25 per page).
+* The user documentation is available in German at https://docs.django-lfs.com/de/; a switch in the breadcrumbs
+  changes the language of the page.
 
 Changed
 
