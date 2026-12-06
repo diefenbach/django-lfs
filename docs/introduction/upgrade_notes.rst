@@ -7,6 +7,18 @@ Upgrade notes
 Below is a description of changes that are useful to know about when upgrading LFS to a newer version. The full
 list of changes is in the :doc:`release_notes`.
 
+Upgrading from 1.8 to 1.9
+=========================
+
+#. LFS 1.9 has no new migrations.
+
+#. ``LFS_DOCS`` defaults to ``"https://docs.django-lfs.com/"``, so the management shows its help link without a
+   setting. Set ``LFS_DOCS = ""`` to hide it, or point it to your own copy of the documentation.
+
+#. The dashboard counts the orders in the states of LFS as open (submitted, paid, prepared, payment failed, payment
+   flagged). If ``LFS_EXTRA_ORDER_STATES`` reuses one of their numbers, the dashboard counts its orders under the
+   state of LFS. LFS uses the numbers 0 to 7; give your own states numbers from 8 on.
+
 Upgrading from 1.7 to 1.8
 =========================
 
