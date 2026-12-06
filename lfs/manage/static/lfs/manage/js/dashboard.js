@@ -243,3 +243,14 @@ document.addEventListener("htmx:afterSwap", function () {
         );
     });
 });
+
+// The sticky title bar of the dashboard stands right below the navbar, whose height depends on the window width.
+function measureNavbar() {
+    const navbar = document.querySelector("nav.navbar.sticky-top");
+    if (navbar) {
+        document.documentElement.style.setProperty("--manage-navbar-height", navbar.offsetHeight + "px");
+    }
+}
+
+document.addEventListener("DOMContentLoaded", measureNavbar);
+window.addEventListener("resize", measureNavbar);

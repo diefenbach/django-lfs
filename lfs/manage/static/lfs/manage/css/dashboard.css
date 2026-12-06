@@ -96,6 +96,15 @@
     }
 }
 
+/* The title bar with Customize stays below the navbar (its height measured by dashboard.js) while the page scrolls. */
+.dashboard-header-sticky {
+    position: sticky;
+    top: var(--manage-navbar-height, 3.5rem);
+    z-index: 1010;
+    padding-block: 0.5rem;
+    background-color: var(--bs-body-bg);
+}
+
 .dashboard-empty {
     grid-column: 1 / -1;
 }

@@ -193,3 +193,18 @@ def test_the_page_scrolls_while_a_tile_is_dragged_to_the_bottom_of_the_window(ma
 
     page.wait_for_function("window.scrollY > 0")
     page.mouse.up()
+
+
+def test_customize_stays_in_view_while_the_page_scrolls(manager_page: Page) -> None:
+    page = manager_page
+    page.set_viewport_size({"width": 1600, "height": 700})  # the grid reaches below the window
+    page.goto("/manage/dashboard/")
+
+    page.mouse.move(800, 400)
+    page.mouse.wheel(0, 5000)
+    page.wait_for_function("window.scrollY > 300")
+
+    customize = page.get_by_role("button", name="Customize")
+    expect(customize).to_be_in_viewport()
+    customize.click()
+    expect(page.locator("#dashboard-sidebar")).to_be_visible()

@@ -45,7 +45,7 @@ days``, which is off until you switch it on: the greeting at the top left, the c
 the two charts side by side in one row.
 
 ``Customize``
-    At the top right of the dashboard: switches into the customize mode. A sidebar on the right lists every tile
+    At the top right of the dashboard, where it stays while you scroll: switches into the customize mode. A sidebar on the right lists every tile
     with a switch. On a wide screen the free cells of the grid are shown as tinted, dashed boxes, and the edges of
     the tiles can be dragged.
 
