@@ -10,7 +10,7 @@ The dashboard is the start page of the management interface (``/manage/``). It s
 the shop is going. Days, months and years are those of the shop's time zone (``TIME_ZONE``).
 
 Below the title, quick links lead to the areas used most: orders, products, categories, customers, reviews,
-vouchers, discounts, pages, shipping methods and preferences.
+vouchers, discounts, pages, static blocks, shipping methods and preferences.
 
 To do
 =====
