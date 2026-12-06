@@ -4,7 +4,6 @@ the id of an inactive (unpublished) product to read it before it is published. P
 be enumerated."""
 
 import pytest
-import reviews.utils
 from django.contrib.auth.models import User
 from django.contrib.contenttypes.models import ContentType
 from django.test import Client
@@ -63,12 +62,6 @@ def test_review_form_still_works_for_a_product(victim, client, product):
     assert Review.objects.filter(content_id=product.pk, score=5.0).exists()
 
 
-needs_reviewable_hook = pytest.mark.skipif(
-    not hasattr(reviews.utils, "is_reviewable"),
-    reason="needs django-reviews with the setting REVIEWS_IS_REVIEWABLE (3.1)",
-)
-
-
 @pytest.fixture
 def inactive_product(shop) -> Product:
     """An unpublished product whose product page is a 404."""
@@ -83,7 +76,6 @@ def variant_of_inactive_parent(inactive_product) -> Product:
     )
 
 
-@needs_reviewable_hook
 @pytest.mark.parametrize("fixture", ["inactive_product", "variant_of_inactive_parent"])
 def test_visitor_cannot_read_an_inactive_product_through_the_review_form(client, request, fixture):
     product = request.getfixturevalue(fixture)
@@ -94,7 +86,6 @@ def test_visitor_cannot_read_an_inactive_product_through_the_review_form(client,
     assert "Secret Spade" not in response.content.decode()
 
 
-@needs_reviewable_hook
 @pytest.mark.parametrize("form", ["add", "re-edit", "preview"])
 def test_visitor_cannot_review_an_inactive_product(client, inactive_product, form):
     url = {
