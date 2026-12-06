@@ -55,6 +55,9 @@ Changed
 
 Fixed
 
+* Management: the product list beside each product offers all filters of the product overview (name, SKU, status
+  and stock too, not only product type and price calculator), and keeps its own filters: those of the overview, and
+  the out of stock filter the dashboard links set there, no longer narrow it without showing.
 * Management: the help link of the pages Actions, Delivery Times, Product Taxes, Featured, Topseller, Rating Mails
   and of the empty Pages, Properties, Products and Customers pages opens the page of the docs that describes them
   instead of the start page; on Environment it opens the Environment page instead of Miscellaneous.

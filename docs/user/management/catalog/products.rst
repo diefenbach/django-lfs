@@ -17,8 +17,10 @@ Product List
 ============
 
 Filter
-    Shows only products of the selected product type and price calculator. Click ``Apply`` to filter and
-    ``Reset`` to show all products again.
+    Shows only products with the entered name and SKU, of the selected product type, price calculator and status,
+    and, with ``Out of stock``, only those out of stock. Click ``Apply`` to filter and ``Reset`` to show all
+    products again. The list keeps its filter while you move from product to product; it is independent of the
+    filter of the product overview (``Catalog / Products Overview``) and of the links of the dashboard.
 
 Search
     Filters the list by name or SKU.

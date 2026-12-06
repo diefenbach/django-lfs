@@ -931,13 +931,33 @@ class TestProductFilters:
         assert response["Location"] == url("data", product)
 
     def test_applying_filters_changes_only_the_submitted_fields(self, manager, product):
-        set_session(manager, **{"product-filters": {"name": "Apple", "sku": "APP001", "sub_type": "0"}})
+        set_session(manager, **{"product-page-filters": {"name": "Apple", "sku": "APP001", "sub_type": "0"}})
 
         manager.post(
             reverse("lfs_apply_product_filters", kwargs={"id": product.id}), {"sub_type": "", "status": "active"}
         )
 
-        assert manager.session["product-filters"] == {"name": "Apple", "sku": "APP001", "status": "active"}
+        assert manager.session["product-page-filters"] == {"name": "Apple", "sku": "APP001", "status": "active"}
+
+    def test_filters_applied_on_a_product_leave_those_of_the_list_alone(self, manager, product):
+        set_session(manager, **{"product-filters": {"stock": "out"}})
+
+        manager.post(reverse("lfs_apply_product_filters", kwargs={"id": product.id}), {"status": "active"})
+
+        assert (manager.session["product-filters"], manager.session["product-page-filters"]) == (
+            {"stock": "out"},
+            {"status": "active"},
+        )
+
+    def test_filters_applied_in_the_list_leave_those_of_the_products_alone(self, manager, product):
+        set_session(manager, **{"product-page-filters": {"stock": "out"}})
+
+        manager.post(reverse("lfs_apply_product_filters_list"), {"status": "active"})
+
+        assert (manager.session["product-filters"], manager.session["product-page-filters"]) == (
+            {"status": "active"},
+            {"stock": "out"},
+        )
 
     def test_applying_filters_keeps_the_search_query(self, manager, product):
         response = manager.post(
@@ -954,13 +974,33 @@ class TestProductFilters:
         assert messages_of(response) == ["Invalid filter data."]
 
     def test_resetting_filters_clears_them_and_keeps_the_search_query(self, manager, product):
-        set_session(manager, **{"product-filters": {"name": "Apple"}})
+        set_session(manager, **{"product-page-filters": {"name": "Apple"}})
 
         response = manager.get(reverse("lfs_reset_product_filters", kwargs={"id": product.id}) + "?q=Apple")
 
-        assert "product-filters" not in manager.session
+        assert "product-page-filters" not in manager.session
         location = urlparse(response["Location"])
         assert (location.path, parse_qs(location.query)) == (url("data", product), {"q": ["Apple"]})
+
+    def test_resetting_the_filters_of_a_product_leaves_those_of_the_list_alone(self, manager, product):
+        set_session(manager, **{"product-filters": {"stock": "out"}, "product-page-filters": {"name": "Apple"}})
+
+        manager.get(reverse("lfs_reset_product_filters", kwargs={"id": product.id}))
+
+        assert (manager.session["product-filters"], "product-page-filters" in manager.session) == (
+            {"stock": "out"},
+            False,
+        )
+
+    def test_resetting_the_filters_of_the_list_leaves_those_of_the_products_alone(self, manager, shop):
+        set_session(manager, **{"product-filters": {"stock": "out"}, "product-page-filters": {"name": "Apple"}})
+
+        manager.get(reverse("lfs_reset_product_filters_list"))
+
+        assert ("product-filters" in manager.session, manager.session["product-page-filters"]) == (
+            False,
+            {"name": "Apple"},
+        )
 
     def test_resetting_filters_without_filters_returns_to_the_list(self, manager, shop):
         response = manager.get(reverse("lfs_reset_product_filters_list"))
@@ -979,15 +1019,15 @@ class TestProductSidebar:
         Product.objects.create(name="With Variants", slug="with-variants", sub_type=PRODUCT_WITH_VARIANTS)
         Product.objects.create(name="Configurable", slug="configurable", sub_type=CONFIGURABLE_PRODUCT)
 
-        set_session(manager, **{"product-filters": {"sub_type": STANDARD_PRODUCT}})
+        set_session(manager, **{"product-page-filters": {"sub_type": STANDARD_PRODUCT}})
         assert self.sidebar(manager, product) == [product.name]
-        set_session(manager, **{"product-filters": {"sub_type": CONFIGURABLE_PRODUCT}})
+        set_session(manager, **{"product-page-filters": {"sub_type": CONFIGURABLE_PRODUCT}})
         assert self.sidebar(manager, product) == ["Configurable"]
 
     @requires_bulk_prices
     def test_filters_by_the_stored_price_calculator(self, manager, product):
         Product.objects.create(name="Bulk", slug="bulk", price_calculator=BULK_PRICES)
-        set_session(manager, **{"product-filters": {"price_calculator": BULK_PRICES}})
+        set_session(manager, **{"product-page-filters": {"price_calculator": BULK_PRICES}})
 
         assert self.sidebar(manager, product) == ["Bulk"]
 
@@ -995,16 +1035,56 @@ class TestProductSidebar:
         apple = Product.objects.create(name="Apple Standard", slug="apple-standard", sub_type=STANDARD_PRODUCT)
         Product.objects.create(name="Banana Standard", slug="banana-standard", sub_type=STANDARD_PRODUCT)
         Product.objects.create(name="Apple Configurable", slug="apple-configurable", sub_type=CONFIGURABLE_PRODUCT)
-        set_session(manager, **{"product-filters": {"sub_type": STANDARD_PRODUCT}})
+        set_session(manager, **{"product-page-filters": {"sub_type": STANDARD_PRODUCT}})
 
         assert self.sidebar(manager, apple, "?q=Apple") == ["Apple Standard"]
 
-    def test_filter_form_shows_the_stored_filters(self, manager, product):
-        set_session(manager, **{"product-filters": {"sub_type": "0", "status": "active"}})
+    def test_ignores_the_filters_of_the_list(self, manager, product):
+        Product.objects.create(name="Sold Out", slug="sold-out", manage_stock_amount=True, stock_amount=0)
+        set_session(manager, **{"product-filters": {"name": "Sold"}})
 
-        form = manager.get(url("data", product)).context["filter_form"]
+        assert self.sidebar(manager, product) == ["Sold Out", product.name]
 
-        assert (form.initial["sub_type"], form.initial["status"]) == ("0", "active")
+    @pytest.mark.parametrize("fixture", ["product", "variant_product"])
+    def test_the_filter_fields_do_not_take_the_ids_of_the_product_fields(self, manager, fixture, request):
+        html = manager.get(url("data", request.getfixturevalue(fixture))).content.decode()
+        ids = re.findall(r'\sid="([^"]+)"', html)
+
+        assert sorted({i for i in ids if ids.count(i) > 1}) == []
+
+    def test_filter_form_shows_every_stored_filter(self, manager, product):
+        set_session(
+            manager,
+            **{
+                "product-page-filters": {
+                    "name": "Apple",
+                    "sku": "APP001",
+                    "sub_type": STANDARD_PRODUCT,
+                    "price_calculator": "lfs.gross_price.calculator.GrossPriceCalculator",
+                    "status": "inactive",
+                    "stock": "out",
+                }
+            },
+        )
+        html = manager.get(url("data", product)).content.decode()
+        action = reverse("lfs_apply_product_filters", kwargs={"id": product.id})
+        form = re.search(rf'<form method="post" action="{action}".*?</form>', html, re.S).group(0)
+
+        shown = {
+            "name": tag_attrs(form, r'<input[^>]*name="name"').get("value"),
+            "sku": tag_attrs(form, r'<input[^>]*name="sku"').get("value"),
+        }
+        for field in ("sub_type", "price_calculator", "status", "stock"):
+            select = re.search(rf'<select name="{field}".*?</select>', form, re.S).group(0)
+            shown[field] = re.search(r'<option value="([^"]*)" selected>', select).group(1)
+        assert shown == {
+            "name": "Apple",
+            "sku": "APP001",
+            "sub_type": STANDARD_PRODUCT,
+            "price_calculator": "lfs.gross_price.calculator.GrossPriceCalculator",
+            "status": "inactive",
+            "stock": "out",
+        }
 
 
 class TestProductList:
