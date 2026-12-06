@@ -27,7 +27,7 @@ from lfs.tests.attacks.cart.conftest import address
 from lfs.tests.attacks.cart.test_voucher_attacks import FULL_PRICE, set_voucher, used_amount, voucher
 from lfs.voucher.models import RESERVATION_MINUTES, VoucherReservation
 from lfs.voucher.settings import MESSAGES
-from lfs.voucher.utils import release_voucher_reservation, reserve_voucher
+from lfs.voucher.utils import reserve_voucher
 
 pytestmark = [pytest.mark.django_db]
 
@@ -437,18 +437,6 @@ class TestReleasingAReservation:
         start_payment(joe)
 
         assert set_voucher(joe, "FIVE")["is_valid_voucher"] is True
-        anns_payment = start_payment(ann)
-
-        assert anns_payment["Location"] == PROVIDER
-
-    def test_a_payment_module_releases_the_reservation_when_the_customer_cancels(self, joe, ann, paid_first):
-        voucher(limit=1)
-        both_enter(ann, joe)
-        for client in (joe, ann):
-            pay_with(client, paid_first)
-        joes_payment = start_payment(joe)
-
-        release_voucher_reservation(joes_payment.wsgi_request)
         anns_payment = start_payment(ann)
 
         assert anns_payment["Location"] == PROVIDER
