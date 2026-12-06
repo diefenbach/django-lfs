@@ -1051,6 +1051,10 @@ msgid "Your cart is empty, no order has been placed."
 msgstr "Ihr Warenkorb ist leer, es wurde keine Bestellung aufgegeben."
 
 #: checkout/views_new.py
+msgid "Too many invalid voucher numbers have been entered. Please try again later."
+msgstr "Es wurden zu viele ungültige Gutscheinnummern eingegeben. Bitte versuchen Sie es später noch einmal."
+
+#: checkout/views_new.py
 msgid "Your shipping or payment method has been changed, please check your order."
 msgstr "Ihre Liefermethode oder Zahlungsweise wurde geändert, bitte prüfen Sie Ihre Bestellung."
 

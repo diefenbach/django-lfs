@@ -1,3 +1,4 @@
+import time
 from copy import deepcopy
 
 from django.contrib import messages
@@ -233,22 +234,45 @@ def check_and_pay(request, template_name="lfs/checkout/new_check_and_pay.html"):
     )
 
 
-def set_voucher(request):
+# Against guessing voucher numbers: a session may enter this many refused numbers within the window.
+MAX_REFUSED_VOUCHERS = 10
+REFUSED_VOUCHERS_WINDOW = 3600  # seconds
+
+
+def _recent_refused_vouchers(request: HttpRequest) -> list[float]:
+    """Return the times (Unix seconds) of the session's refused voucher numbers within the window."""
+    since = time.time() - REFUSED_VOUCHERS_WINDOW
+    return [t for t in request.session.get("refused_vouchers", []) if t > since]
+
+
+def set_voucher(request: HttpRequest) -> JsonResponse:
     """Applies the voucher with the posted number to the cart, if it is effective, and returns the updated cart and
-    voucher snippets with a message in the shop's language as JSON."""
+    voucher snippets with a message in the shop's language as JSON.
+
+    Each refused number (unknown or not effective) is counted in the session; after ``MAX_REFUSED_VOUCHERS`` within
+    an hour every number is refused without being looked up until the oldest of them is an hour old.
+    """
     voucher_number = request.POST.get("voucher")
     cart = lfs.cart.utils.get_cart(request)
+    refused = _recent_refused_vouchers(request)
 
-    try:
-        voucher = Voucher.objects.get(number=voucher_number)
-    except Voucher.DoesNotExist:
+    if len(refused) >= MAX_REFUSED_VOUCHERS:
         is_valid_voucher = False
-        message = MESSAGES[6]
+        message = _("Too many invalid voucher numbers have been entered. Please try again later.")
     else:
-        is_valid_voucher, message = voucher.is_effective(request, cart)
+        try:
+            voucher = Voucher.objects.get(number=voucher_number)
+        except Voucher.DoesNotExist:
+            is_valid_voucher = False
+            message = MESSAGES[6]
+        else:
+            is_valid_voucher, message = voucher.is_effective(request, cart)
 
-    if is_valid_voucher:
-        set_current_voucher_number(request, voucher_number)
+        if is_valid_voucher:
+            set_current_voucher_number(request, voucher_number)
+        else:
+            refused.append(time.time())
+        request.session["refused_vouchers"] = refused
 
     return JsonResponse(
         {
