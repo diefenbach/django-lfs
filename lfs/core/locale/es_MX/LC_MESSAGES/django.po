@@ -3327,16 +3327,6 @@ msgstr "Productos Destacados"
 msgid "Sort"
 msgstr "Ordenar"
 
-#: manage/templates/manage/featured/_featured_list.html:72
-msgid "No featured products yet."
-msgstr "Todavía no hay productos destacados."
-
-#: manage/templates/manage/featured/_featured_list.html:73
-msgid "Select products from the left panel and add them to featured products."
-msgstr ""
-"Seleccione productos en el panel izquierdo y agréguelos a los productos "
-"destacados."
-
 #: manage/templates/manage/featured/_featured_list.html:85
 msgid "Remove from Featured"
 msgstr "Quitar de Productos Destacados"
@@ -4959,15 +4949,6 @@ msgstr "Agregar a los más vendidos"
 #: manage/templates/manage/topsellers/_topseller_list.html:16
 msgid "Topseller Products"
 msgstr "Más vendidos"
-
-#: manage/templates/manage/topsellers/_topseller_list.html:72
-msgid "No topseller products yet."
-msgstr "Todavía no hay productos más vendidos."
-
-#: manage/templates/manage/topsellers/_topseller_list.html:73
-msgid "Select products from the left panel and add them to topseller products."
-msgstr ""
-"Seleccione productos en el panel izquierdo y agréguelos a los más vendidos."
 
 #: manage/templates/manage/topsellers/_topseller_list.html:85
 msgid "Remove from Topseller"

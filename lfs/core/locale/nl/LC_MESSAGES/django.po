@@ -3185,15 +3185,6 @@ msgstr "Populaire producten"
 msgid "Sort"
 msgstr "Sorteren"
 
-#: manage/templates/manage/featured/_featured_list.html:72
-msgid "No featured products yet."
-msgstr "Nog geen uitgelichte producten."
-
-#: manage/templates/manage/featured/_featured_list.html:73
-msgid "Select products from the left panel and add them to featured products."
-msgstr ""
-"Kies producten in de linkerkolom en voeg ze toe aan de uitgelichte producten."
-
 #: manage/templates/manage/featured/_featured_list.html:85
 msgid "Remove from Featured"
 msgstr "Verwijder van populaire producten"
@@ -4815,14 +4806,6 @@ msgstr "Aan topproducten toevoegen"
 #: manage/templates/manage/topsellers/_topseller_list.html:16
 msgid "Topseller Products"
 msgstr "Topproducten"
-
-#: manage/templates/manage/topsellers/_topseller_list.html:72
-msgid "No topseller products yet."
-msgstr "Nog geen topproducten."
-
-#: manage/templates/manage/topsellers/_topseller_list.html:73
-msgid "Select products from the left panel and add them to topseller products."
-msgstr "Kies producten in de linkerkolom en voeg ze toe aan de topproducten."
 
 #: manage/templates/manage/topsellers/_topseller_list.html:85
 msgid "Remove from Topseller"

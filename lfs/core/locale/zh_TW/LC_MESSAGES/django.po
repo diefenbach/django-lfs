@@ -3163,14 +3163,6 @@ msgstr "特色商品"
 msgid "Sort"
 msgstr "排序"
 
-#: manage/templates/manage/featured/_featured_list.html:72
-msgid "No featured products yet."
-msgstr "還沒有特色商品。"
-
-#: manage/templates/manage/featured/_featured_list.html:73
-msgid "Select products from the left panel and add them to featured products."
-msgstr "請在左側欄中選擇商品並將其添加到特色商品。"
-
 #: manage/templates/manage/featured/_featured_list.html:85
 msgid "Remove from Featured"
 msgstr "從特色商品中移除"
@@ -4755,14 +4747,6 @@ msgstr "添加到熱銷"
 #: manage/templates/manage/topsellers/_topseller_list.html:16
 msgid "Topseller Products"
 msgstr "熱銷商品"
-
-#: manage/templates/manage/topsellers/_topseller_list.html:72
-msgid "No topseller products yet."
-msgstr "還沒有熱銷商品。"
-
-#: manage/templates/manage/topsellers/_topseller_list.html:73
-msgid "Select products from the left panel and add them to topseller products."
-msgstr "請在左側欄中選擇商品並將其添加到熱銷商品。"
 
 #: manage/templates/manage/topsellers/_topseller_list.html:85
 msgid "Remove from Topseller"

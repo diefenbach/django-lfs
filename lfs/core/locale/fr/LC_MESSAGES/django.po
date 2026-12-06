@@ -3336,16 +3336,6 @@ msgstr "Produits mis en avant"
 msgid "Sort"
 msgstr "Trier"
 
-#: manage/templates/manage/featured/_featured_list.html:72
-msgid "No featured products yet."
-msgstr "Aucun produit mis en avant pour l'instant."
-
-#: manage/templates/manage/featured/_featured_list.html:73
-msgid "Select products from the left panel and add them to featured products."
-msgstr ""
-"Sélectionnez des produits dans le panneau de gauche et ajoutez-les aux "
-"produits mis en avant."
-
 #: manage/templates/manage/featured/_featured_list.html:85
 msgid "Remove from Featured"
 msgstr "Retirer des produits mis en avant"
@@ -4968,16 +4958,6 @@ msgstr "Ajouter aux meilleures ventes"
 #: manage/templates/manage/topsellers/_topseller_list.html:16
 msgid "Topseller Products"
 msgstr "Meilleures ventes"
-
-#: manage/templates/manage/topsellers/_topseller_list.html:72
-msgid "No topseller products yet."
-msgstr "Aucune meilleure vente pour l'instant."
-
-#: manage/templates/manage/topsellers/_topseller_list.html:73
-msgid "Select products from the left panel and add them to topseller products."
-msgstr ""
-"Sélectionnez des produits dans le panneau de gauche et ajoutez-les aux "
-"meilleures ventes."
 
 #: manage/templates/manage/topsellers/_topseller_list.html:85
 msgid "Remove from Topseller"

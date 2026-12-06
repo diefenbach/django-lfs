@@ -3186,14 +3186,6 @@ msgstr "Рекомендуемые товары"
 msgid "Sort"
 msgstr "Сортировать"
 
-#: manage/templates/manage/featured/_featured_list.html:72
-msgid "No featured products yet."
-msgstr "Рекомендуемых товаров пока нет."
-
-#: manage/templates/manage/featured/_featured_list.html:73
-msgid "Select products from the left panel and add them to featured products."
-msgstr "Выберите товары в левой колонке и добавьте их в рекомендуемые."
-
 #: manage/templates/manage/featured/_featured_list.html:85
 msgid "Remove from Featured"
 msgstr "Убрать из рекомендуемых"
@@ -4809,14 +4801,6 @@ msgstr "Добавить в популярные"
 #: manage/templates/manage/topsellers/_topseller_list.html:16
 msgid "Topseller Products"
 msgstr "Популярные товары"
-
-#: manage/templates/manage/topsellers/_topseller_list.html:72
-msgid "No topseller products yet."
-msgstr "Популярных товаров пока нет."
-
-#: manage/templates/manage/topsellers/_topseller_list.html:73
-msgid "Select products from the left panel and add them to topseller products."
-msgstr "Выберите товары в левой колонке и добавьте их в популярные."
 
 #: manage/templates/manage/topsellers/_topseller_list.html:85
 msgid "Remove from Topseller"
