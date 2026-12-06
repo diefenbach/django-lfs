@@ -135,7 +135,7 @@ def reserve_voucher_for_cart(voucher: Voucher, cart: "Cart") -> bool:
         if not voucher.limit:
             VoucherReservation.objects.filter(cart=cart).delete()
             return True
-        if voucher.used_amount + voucher.reserved_by_other_carts(cart) >= voucher.limit:
+        if voucher.is_used_up(voucher.reserved_by_other_carts(cart)):
             VoucherReservation.objects.filter(cart=cart, voucher=voucher).delete()
             return False
         VoucherReservation.objects.update_or_create(cart=cart, defaults={"voucher": voucher, "created": timezone.now()})

@@ -17,8 +17,24 @@ from lfs.voucher.settings import MESSAGES
 if TYPE_CHECKING:
     from lfs.cart.models import Cart
 
-# How long a voucher reserved before a payment at a provider stays reserved for the customer.
+# How long a voucher reserved for a cart stays reserved for the customer.
 RESERVATION_MINUTES = 30
+
+
+def active_reservations_since() -> datetime.datetime:
+    """Return the time after which a voucher reservation must have been created to be active."""
+    return timezone.now() - datetime.timedelta(minutes=RESERVATION_MINUTES)
+
+
+class VoucherStatus(models.TextChoices):
+    """The state of a voucher as the voucher list in the management shows it, see ``Voucher.get_status``."""
+
+    INACTIVE = "inactive", _("Inactive")
+    NOT_VALID_YET = "not_valid_yet", _("Not valid yet")
+    EXPIRED = "expired", _("Expired")
+    USED_UP = "used_up", _("Used up")
+    RESERVED = "reserved", _("Reserved")
+    VALID = "valid", _("Valid")
 
 
 class VoucherOptions(models.Model):
@@ -173,22 +189,52 @@ class Voucher(models.Model):
         if self.active is False:
             return (False, MESSAGES[1])
         reserved = VoucherReservation.objects.filter(voucher=self, cart=cart).exists()
-        if self.limit > 0 and not reserved and self.used_amount + self.reserved_by_other_carts(cart) >= self.limit:
+        if self.limit and not reserved and self.is_used_up(self.reserved_by_other_carts(cart)):
             return (False, MESSAGES[2])
-        if self.start_date > datetime.date.today():
+        today = datetime.date.today()
+        if self.is_not_valid_yet(today):
             return (False, MESSAGES[3])
-        if self.end_date < datetime.date.today():
+        if self.is_expired(today):
             return (False, MESSAGES[4])
         if self.effective_from > cart.get_price_gross(request):
             return (False, MESSAGES[5])
 
         return (True, MESSAGES[0])
 
+    def is_not_valid_yet(self, today: datetime.date) -> bool:
+        """Return whether the voucher's start date is after ``today``."""
+        return self.start_date is not None and self.start_date > today
+
+    def is_expired(self, today: datetime.date) -> bool:
+        """Return whether the voucher's end date is before ``today``."""
+        return self.end_date is not None and self.end_date < today
+
+    def is_used_up(self, reserved: int = 0) -> bool:
+        """Return whether the voucher's counted uses and ``reserved`` uses held by reservations reach its limit.
+        A voucher without limit (0) is never used up."""
+        return bool(self.limit) and self.used_amount + reserved >= self.limit
+
     def reserved_by_other_carts(self, cart: "Cart | None") -> int:
         """Return the number of uses of the voucher that carts other than ``cart`` hold by an active reservation,
         one created within the last ``RESERVATION_MINUTES``."""
-        since = timezone.now() - datetime.timedelta(minutes=RESERVATION_MINUTES)
-        return self.reservations.filter(created__gt=since).exclude(cart=cart).count()
+        return self.reservations.filter(created__gt=active_reservations_since()).exclude(cart=cart).count()
+
+    def get_status(self, reserved: int) -> VoucherStatus:
+        """Return the voucher's status for the management, given the number of its ``reserved`` uses (active
+        reservations); the first that applies of inactive, not valid yet, expired, used up (by counted uses), reserved
+        (the active reservations hold the uses left) and valid."""
+        today = datetime.date.today()
+        if not self.active:
+            return VoucherStatus.INACTIVE
+        if self.is_not_valid_yet(today):
+            return VoucherStatus.NOT_VALID_YET
+        if self.is_expired(today):
+            return VoucherStatus.EXPIRED
+        if self.is_used_up():
+            return VoucherStatus.USED_UP
+        if self.is_used_up(reserved):
+            return VoucherStatus.RESERVED
+        return VoucherStatus.VALID
 
     def is_absolute(self):
         """Returns True if voucher is absolute."""

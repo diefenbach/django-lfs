@@ -4984,9 +4984,34 @@ msgstr "Filter zurücksetzen"
 msgid "Kind"
 msgstr "Art"
 
-#: manage/templates/manage/voucher/tabs/_vouchers.html:93
-msgid "Used"
-msgstr "Verbraucht"
+#: manage/templates/manage/voucher/tabs/_vouchers.html
+msgid "Uses"
+msgstr "Nutzungen"
+
+#: manage/templates/manage/voucher/tabs/_vouchers.html
+#, python-format
+msgid "(%(counter)s reserved)"
+msgstr "(%(counter)s reserviert)"
+
+#: voucher/models.py
+msgid "Not valid yet"
+msgstr "Noch nicht gültig"
+
+#: voucher/models.py
+msgid "Expired"
+msgstr "Abgelaufen"
+
+#: voucher/models.py
+msgid "Used up"
+msgstr "Aufgebraucht"
+
+#: voucher/models.py
+msgid "Reserved"
+msgstr "Reserviert"
+
+#: voucher/models.py
+msgid "Valid"
+msgstr "Gültig"
 
 #: manage/templates/manage/voucher/tabs/_vouchers.html:134
 msgid "Do you really want to delete the selected vouchers?"
