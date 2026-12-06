@@ -208,3 +208,17 @@ def test_customize_stays_in_view_while_the_page_scrolls(manager_page: Page) -> N
     expect(customize).to_be_in_viewport()
     customize.click()
     expect(page.locator("#dashboard-sidebar")).to_be_visible()
+
+
+def test_a_laptop_window_has_the_grid_with_its_edges(manager_page: Page) -> None:
+    page = manager_page
+    page.set_viewport_size({"width": 1000, "height": 900})  # from 992 pixels the dashboard is a grid of four columns
+    page.goto("/manage/dashboard/")
+    page.get_by_role("button", name="Customize").click()
+    page.locator("#dashboard-sidebar").get_by_role("switch", name="Revenue today").uncheck()
+    expect(free_cell(page, 1, 1)).to_be_visible()
+
+    grab_edge(page, "due-rating-mails", free_cell(page, 1, 1))  # into column 1
+    release(page)
+
+    expect(cell(page, "due-rating-mails")).to_have_attribute("style", re.compile(r"--span: 2;"))

@@ -35,9 +35,9 @@ Customizing the dashboard
 =========================
 
 Each user lays out their own dashboard: which tiles they see, where and how wide; this changes only their own
-dashboard. On a wide screen the dashboard is a grid of four columns, in which every tile has its place and takes
-one to four columns. Cells may stay free, and the tiles do not move up into them. On narrower screens the tiles
-follow each other in the order of the grid, row by row: on a medium screen a tile of one column takes half the
+dashboard. On a wide screen (from 992 pixels, as on a laptop) the dashboard is a grid of four columns, in which
+every tile has its place and takes one to four columns. Cells may stay free, and the tiles do not move up into them.
+On narrower screens the tiles follow each other in the order of the grid, row by row: on a medium screen a tile of one column takes half the
 width and a wider one the whole width; on a small screen every tile takes the whole width.
 
 Until a user customizes it, the dashboard shows the tiles described below, except ``Top products of the last 30

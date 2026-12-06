@@ -1,6 +1,6 @@
-/* The dashboard: a grid of 4 columns on wide windows, in which every tile stands in its own cell (--row, --col) and
-   takes --span columns; cells may stay free. On narrower windows the tiles follow each other in reading order: on
-   2 columns a tile wider than one column takes the whole row. */
+/* The dashboard: a grid of 4 columns on windows from 992 pixels (laptops and wider), in which every tile stands in
+   its own cell (--row, --col) and takes --span columns; cells may stay free. On narrower windows the tiles follow
+   each other in reading order: on 2 columns a tile wider than one column takes the whole row. */
 .dashboard-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -38,7 +38,7 @@
     }
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 992px) {
     .dashboard-grid {
         grid-template-columns: repeat(4, 1fr);
     }
