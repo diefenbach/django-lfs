@@ -10,6 +10,7 @@ from django.core.cache import cache
 from django.urls import reverse
 from django.utils import formats
 from django.forms import BoundField
+from django.http import HttpRequest
 from django.template import Node, TemplateSyntaxError
 from django.utils.safestring import mark_safe
 from django.utils.translation import gettext_lazy as _
@@ -307,14 +308,15 @@ def tabs(context, obj=None):
 
 # TODO: Move this to shop utils or similar
 @register.filter
-def currency(value, request=None, grouping=True):
+def currency(value: object, request: HttpRequest | None = None, grouping: bool = True) -> str:
     """
     Returns the formatted currency string based on LFS settings.
 
     Args:
         value (float): The numeric value to be formatted as currency.
         request (HttpRequest, optional): The HTTP request object. Defaults to None.
-        grouping (bool, optional): Whether to use grouping for thousands. Defaults to True.
+        grouping (bool, optional): Whether to group thousands in the format of the active language (``1.021,96`` in
+            German, ``1,021.96`` in English), whatever ``USE_THOUSAND_SEPARATOR`` says. Defaults to True.
 
     Returns:
         str: The formatted currency string with the currency symbol and value.
@@ -326,7 +328,7 @@ def currency(value, request=None, grouping=True):
         rounded_num = Decimal("0.00")
 
     currency = getattr(settings, "LFS_CURRENCY", "EUR")
-    price = formats.localize(rounded_num)
+    price = formats.number_format(rounded_num, decimal_pos=2, use_l10n=True, force_grouping=grouping)
 
     return f"{price} {currency}"
 
