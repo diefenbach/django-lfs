@@ -329,6 +329,24 @@ def test_revenue_per_day_against_the_same_day_of_the_previous_year(manager):
     assert days[-1]["revenue"] == 100
 
 
+def test_the_values_of_the_daily_chart_show_the_change_against_the_previous_year(manager):
+    order(PAID, 150, local(2026, 12, 6, 9, 0))
+    order(PAID, 100, local(2025, 12, 6, 9, 0))
+    order(PAID, 30, local(2026, 12, 5, 9, 0))
+    order(PAID, 60, local(2025, 12, 5, 9, 0))
+    order(PAID, 10, local(2026, 12, 4, 9, 0))  # no revenue a year earlier
+
+    response = get(manager)
+
+    days = tile(response, "revenue-per-day")["chart"]["days"]
+    assert [d["change"] for d in days[-3:]] == [None, -50, 50]
+    values = response.content.decode().split('id="revenue-chart"')[1].split("</details>")[0].split("<details")[1]
+    rows = [
+        re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", row)).strip() for row in re.findall(r"<tr>(.*?)</tr>", values, re.S)
+    ]
+    assert rows[-1].endswith("+50 %") and rows[-2].endswith("-50 %") and rows[-3].endswith("–")
+
+
 def test_revenue_per_day_is_scaled_to_the_best_day_of_both_years(manager):
     order(PAID, 100, local(2026, 12, 6, 9, 0))
     order(PAID, 200, local(2025, 12, 1, 9, 0))

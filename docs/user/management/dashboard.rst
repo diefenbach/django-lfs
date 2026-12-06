@@ -135,7 +135,8 @@ Revenue per day against the previous year
     next to it the same date a year earlier. Today is compared with the same date a year earlier up to the same moment. The left axis shows
     the best day of both years, half of it and zero; the bottom axis shows every fifth day counted back from today.
     Hover over a day to see its date, its revenue and the previous year's, or open ``Show values`` for a table of
-    all days.
+    all days with the difference to the previous year in percent (``–`` when the previous year had no revenue that
+    day).
 
 Revenue per month against the previous year
     A pair of columns for each of the last 12 months including this one: the blue column is the month's revenue, the

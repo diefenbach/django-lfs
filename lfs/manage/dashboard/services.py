@@ -81,11 +81,13 @@ class AverageOrderValue(TypedDict):
 class DayRevenue(TypedDict):
     """The revenue of one of the shop's days and of the same day a year earlier, with their columns in the chart: the
     day's group starts at ``x``; ``y`` and ``height`` are this year's column, ``previous_y`` and ``previous_height``
-    the previous year's."""
+    the previous year's. ``change`` is the difference in whole percent, None when the previous year had no revenue
+    that day."""
 
     day: datetime.date
     revenue: float
     previous: float
+    change: int | None
     x: int
     y: int
     height: int
@@ -325,6 +327,7 @@ def get_daily_revenue() -> DailyRevenue:
             "day": day,
             "revenue": revenue,
             "previous": previous,
+            "change": _change(revenue, previous),
             "x": offset * CHART_STEP,
             "y": _chart_y(revenue, best),
             "height": CHART_HEIGHT - CHART_PADDING - _chart_y(revenue, best),
