@@ -1,0 +1,217 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2009-2026, Kai Diefenbach, et al.
+# This file is distributed under the same license as the django-lfs package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-lfs 1.8\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 12:20+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: django-lfs\n"
+"Language: de\n"
+"Language-Team: German\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Properties"
+msgstr "Eigenschaften"
+
+msgid ""
+"This section describes the management interface for properties "
+"(``Properties / Properties``)."
+msgstr ""
+"Dieser Abschnitt beschreibt die Verwaltung der Eigenschaften "
+"(``Eigenschaften / Eigenschaften``)."
+
+msgid ""
+"On the left are all properties (searchable by name), on the right the "
+"selected property."
+msgstr ""
+"Links stehen alle Eigenschaften (nach Name durchsuchbar), rechts die "
+"ausgewählte Eigenschaft."
+
+msgid "The Data tab of a property"
+msgstr "Der Tab Daten einer Eigenschaft"
+
+msgid "Site Actions"
+msgstr "Schaltflächen der Seite"
+
+msgid "Add Property"
+msgstr "Eigenschaft hinzufügen"
+
+msgid "Adds a property."
+msgstr "Fügt eine Eigenschaft hinzu."
+
+msgid "Delete Property"
+msgstr "Eigenschaft löschen"
+
+msgid "Deletes the selected property, after a confirmation."
+msgstr "Löscht die ausgewählte Eigenschaft nach einer Rückfrage."
+
+msgid "All values assigned to products for this property get lost."
+msgstr ""
+"Alle Werte, die Produkten für diese Eigenschaft zugewiesen sind, gehen "
+"verloren."
+
+msgid "Data"
+msgstr "Daten"
+
+msgid "Name"
+msgstr "Name"
+
+msgid ""
+"The unique name of the property, used in the management interface to "
+"select it."
+msgstr ""
+"Der eindeutige Name der Eigenschaft, über den Sie sie in der Verwaltung "
+"auswählen."
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "The title of the property, displayed to customers."
+msgstr "Der Titel der Eigenschaft, der den Kunden angezeigt wird."
+
+msgid "Unit"
+msgstr "Einheit"
+
+msgid ""
+"The unit of the property, e.g. ``cm`` or ``kg``. It is displayed after "
+"the value; LFS does not calculate with it."
+msgstr ""
+"Die Einheit der Eigenschaft, zum Beispiel ``cm`` oder ``kg``. Sie wird "
+"nach dem Wert angezeigt; LFS rechnet nicht mit ihr."
+
+msgid "For Variants"
+msgstr "Für Varianten"
+
+msgid ""
+"If checked, the property can be used to create variants. Only select "
+"fields can be used for variants."
+msgstr ""
+"Ist dies angehakt, kann die Eigenschaft verwendet werden, um Varianten "
+"anzulegen. Nur Auswahlfelder lassen sich für Varianten verwenden."
+
+msgid "Filterable"
+msgstr "Filterbar"
+
+msgid "If checked, the property is offered in the filter of the shop."
+msgstr "Ist dies angehakt, wird die Eigenschaft im Filter des Shops angeboten."
+
+msgid "Configurable"
+msgstr "Konfigurierbar"
+
+msgid ""
+"If checked, customers select or enter a value for the property on a "
+"configurable product."
+msgstr ""
+"Ist dies angehakt, wählen Kunden bei einem konfigurierbaren Produkt einen"
+" Wert für die Eigenschaft aus oder geben einen ein."
+
+msgid "Required"
+msgstr "Erforderlich"
+
+msgid ""
+"If checked, customers must select or enter a value on a configurable "
+"product."
+msgstr ""
+"Ist dies angehakt, müssen Kunden bei einem konfigurierbaren Produkt einen"
+" Wert auswählen oder eingeben."
+
+msgid "Display on product"
+msgstr "Am Produkt anzeigen"
+
+msgid "If checked, the property is displayed on the product page."
+msgstr "Ist dies angehakt, wird die Eigenschaft auf der Produktseite angezeigt."
+
+msgid "Click ``Save property`` to save the changes."
+msgstr "Klicken Sie auf ``Save property``, um die Änderungen zu speichern."
+
+msgid "Field Type"
+msgstr "Feldtyp"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid ""
+"``Text field``, ``Float field`` (a number) or ``Select field``. See "
+":ref:`Properties in general <properties_concepts_types>`. Changing the "
+"type deletes all values of the property on products."
+msgstr ""
+"``Textfeld``, ``Dezimalfeld`` (eine Zahl) oder ``Auswahlfeld``. Siehe "
+":ref:`Eigenschaften allgemein <properties_concepts_types>`. Wenn Sie den "
+"Typ ändern, werden alle Werte der Eigenschaft an Produkten gelöscht."
+
+msgid "Select field"
+msgstr "Auswahlfeld"
+
+msgid "Options"
+msgstr "Optionen"
+
+msgid ""
+"Add an option with its ``Name`` and ``Price`` and click ``Add``; change "
+"the options and click ``Update options``."
+msgstr ""
+"Fügen Sie eine Option mit ``Name`` und ``Preis`` hinzu und klicken Sie "
+"auf ``Hinzufügen``; ändern Sie die Optionen und klicken Sie auf "
+"``Optionen aktualisieren``."
+
+msgid "Display price"
+msgstr "Price anzeigen"
+
+msgid ""
+"If checked, the price of an option is displayed next to it on a "
+"configurable product."
+msgstr ""
+"Ist dies angehakt, wird bei einem konfigurierbaren Produkt der Preis "
+"einer Option neben ihr angezeigt."
+
+msgid "Add price"
+msgstr "Preis hinzufügen"
+
+msgid ""
+"If checked, the price of the selected option is added to the price of a "
+"configurable product."
+msgstr ""
+"Ist dies angehakt, wird der Preis der gewählten Option zum Preis eines "
+"konfigurierbaren Produkts addiert."
+
+msgid "Float field"
+msgstr "Dezimalfeld"
+
+msgid "Decimal places, Min, Max, Step"
+msgstr "Dezimalstellen, Min, Max, Schritt"
+
+msgid ""
+"The number of decimal places and the range and step of the values "
+"customers can enter."
+msgstr ""
+"Die Anzahl der Dezimalstellen sowie Bereich und Schrittweite der Werte, "
+"die Kunden eingeben können."
+
+msgid "Step type"
+msgstr "Schritttyp"
+
+msgid ""
+"How the filter of the shop divides the values into ranges: ``Automatic``,"
+" ``Fixed step`` (ranges of the size ``Step``), or ``Manual steps`` "
+"(ranges you add one by one)."
+msgstr ""
+"Wie der Filter des Shops die Werte in Bereiche aufteilt: ``Automatisch``,"
+" ``Feste Schritte`` (Bereiche der Größe ``Schritt``) oder ``Manuelle "
+"Schritte`` (Bereiche, die Sie einzeln hinzufügen)."
+
+msgid "See also"
+msgstr "Siehe auch"
+
+msgid ":ref:`Properties in general <properties_concepts>`"
+msgstr ":ref:`Eigenschaften allgemein <properties_concepts>`"
+
+msgid ":ref:`Property Groups Management Interface <property_groups_management>`"
+msgstr ":ref:`Eigenschaftsgruppen in der Verwaltung <property_groups_management>`"
+

@@ -1,0 +1,156 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2009-2026, Kai Diefenbach, et al.
+# This file is distributed under the same license as the django-lfs package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-lfs 1.8\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 12:20+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: django-lfs\n"
+"Language: de\n"
+"Language-Team: German\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Property Groups"
+msgstr "Eigenschaftsgruppen"
+
+msgid ""
+"This section describes the management interface for property groups "
+"(``Properties / Property Groups``). A property group bundles properties; "
+"products get the properties of the groups they belong to."
+msgstr ""
+"Dieser Abschnitt beschreibt die Verwaltung der Eigenschaftsgruppen "
+"(``Eigenschaften / Eigenschaftsgruppen``). Eine Eigenschaftsgruppe "
+"bündelt Eigenschaften; Produkte erhalten die Eigenschaften der Gruppen, "
+"zu denen sie gehören."
+
+msgid "Site Actions"
+msgstr "Schaltflächen der Seite"
+
+msgid "Add Property Group"
+msgstr "Eigenschaftsgruppe hinzufügen"
+
+msgid "Adds a property group."
+msgstr "Fügt eine Eigenschaftsgruppe hinzu."
+
+msgid "Delete Property Group"
+msgstr "Eigenschaftsgruppe löschen"
+
+msgid "Deletes the selected property group, after a confirmation."
+msgstr "Löscht die ausgewählte Eigenschaftsgruppe nach einer Rückfrage."
+
+msgid "All values assigned to products for the properties of this group get lost."
+msgstr ""
+"Alle Werte, die Produkten für die Eigenschaften dieser Gruppe zugewiesen "
+"sind, gehen verloren."
+
+msgid "Tabs"
+msgstr "Tabs"
+
+msgid "Data"
+msgstr "Daten"
+
+msgid "Name"
+msgstr "Name"
+
+msgid "The unique name of the property group, used to assign it to products."
+msgstr ""
+"Der eindeutige Name der Eigenschaftsgruppe, über den Sie sie Produkten "
+"zuordnen."
+
+msgid "Click ``Save property group`` to save the changes."
+msgstr "Klicken Sie auf ``Save property group``, um die Änderungen zu speichern."
+
+msgid "Products"
+msgstr "Produkte"
+
+msgid "The products of the group get all its properties."
+msgstr "Die Produkte der Gruppe erhalten alle ihre Eigenschaften."
+
+msgid "Add products"
+msgstr "Produkte hinzufügen"
+
+msgid ""
+"In the section ``Available Products`` (searchable by name, filtered by "
+"category) select the products and click ``Add to Property Group``."
+msgstr ""
+"Wählen Sie im Bereich ``Verfügbare Produkte`` (nach Name durchsuchbar, "
+"nach Kategorie filterbar) die Produkte aus und klicken Sie auf ``Zur "
+"Eigenschaftsgruppe hinzufügen``."
+
+msgid "Remove products"
+msgstr "Produkte entfernen"
+
+msgid ""
+"In the section ``Assigned Products`` select the products and click "
+"``Remove from Property Group``."
+msgstr ""
+"Wählen Sie im Bereich ``Zugeordnete Produkte`` die Produkte aus und "
+"klicken Sie auf ``Von Eigenschaftsgruppe entfernen``."
+
+msgid "The values of the group's properties on these products get lost."
+msgstr "Die Werte der Eigenschaften der Gruppe an diesen Produkten gehen verloren."
+
+msgid "Properties"
+msgstr "Eigenschaften"
+
+msgid "Add properties"
+msgstr "Eigenschaften hinzufügen"
+
+msgid ""
+"In the section ``Available Properties`` (searchable by name, filtered by "
+"type) select the properties and click ``Add to Property Group``."
+msgstr ""
+"Wählen Sie im Bereich ``Verfügbare Eigenschaften`` (nach Name "
+"durchsuchbar, nach Typ filterbar) die Eigenschaften aus und klicken Sie "
+"auf ``Zur Eigenschaftsgruppe hinzufügen``."
+
+msgid "Sort properties"
+msgstr "Eigenschaften sortieren"
+
+msgid ""
+"Drag a property in the section ``Assigned Properties`` by its handle in "
+"the ``Sort`` column."
+msgstr ""
+"Ziehen Sie eine Eigenschaft im Bereich ``Zugeordnete Eigenschaften`` an "
+"ihrem Griff in der Spalte ``Sortieren``."
+
+msgid "Remove properties"
+msgstr "Eigenschaften entfernen"
+
+msgid ""
+"In the section ``Assigned Properties`` select the properties and click "
+"``Remove from Property Group``."
+msgstr ""
+"Wählen Sie im Bereich ``Zugeordnete Eigenschaften`` die Eigenschaften aus"
+" und klicken Sie auf ``Von Eigenschaftsgruppe entfernen``."
+
+msgid "The values of the removed properties on the group's products get lost."
+msgstr ""
+"Die Werte der entfernten Eigenschaften an den Produkten der Gruppe gehen "
+"verloren."
+
+msgid ""
+"The values of the properties are entered per product, on the "
+":ref:`Properties tab of the product <products_management_properties>`."
+msgstr ""
+"Die Werte der Eigenschaften werden pro Produkt eingegeben, im :ref:`Tab "
+"Eigenschaften des Produkts <products_management_properties>`."
+
+msgid "See also"
+msgstr "Siehe auch"
+
+msgid ""
+":ref:`Properties within Product Management Interface "
+"<products_management_properties>`"
+msgstr ""
+":ref:`Eigenschaften in der Produktverwaltung "
+"<products_management_properties>`"
+
