@@ -1,0 +1,18 @@
+# django-lfs agent rules
+
+Project rules for coding agents working on django-lfs. They add to the maintainer's personal conventions and win
+where the two disagree.
+
+## Documentation
+
+- Every new feature and every change in behaviour updates the documentation in the same pull request:
+  - `docs/user/` for anything a shop owner or manager sees or does (management pages, shop behaviour);
+  - `docs/developer/` for settings, APIs, signals, management commands, templates and template blocks;
+  - `docs/introduction/upgrade_notes.rst` for anything an existing shop has to do when upgrading;
+  - `HISTORY.txt` (Added / Changed / Fixed / Removed) for every user-visible change.
+- The user documentation exists in English and German. English (`.rst`) is the source; German lives in
+  `docs/locale/de/LC_MESSAGES/` as Sphinx gettext `.po` files. After changing English user docs, refresh the `.po`
+  files and translate every new or changed entry (see `docs/README.md`); no untranslated or fuzzy entries may remain
+  in `docs/user`. Use the terms of the German management interface (`lfs/core/locale/de/LC_MESSAGES/django.po`).
+- New strings in code and templates get their German translation in `lfs/core/locale/de/LC_MESSAGES/django.po`
+  (and a compiled `.mo`) in the same change.
