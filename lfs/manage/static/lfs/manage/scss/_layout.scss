@@ -38,3 +38,11 @@
         display: none;
     }
 }
+
+// The header from lg (992px), where the menus stand in one row, to xl: narrower links, so the menus, quick links,
+// help and user menu fit into the window also in languages with long menu names.
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .navbar {
+        --bs-navbar-nav-link-padding-x: 0.15rem;
+    }
+}

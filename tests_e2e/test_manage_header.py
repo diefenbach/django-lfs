@@ -1,7 +1,10 @@
 """The management's header: it stays at the top of the window while a long page scrolls, carries quick links to the
-most used areas (with text on a wide window, icons only on a medium one) and folds into a toggle on a narrow one."""
+most used areas (icons only while the menus stand in one row, with text in the toggle of a narrow window) and fits
+into the window at every width."""
 
 import re
+
+import pytest
 
 from playwright.sync_api import Page, expect
 
@@ -19,13 +22,15 @@ def test_header_stays_at_the_top_while_the_page_scrolls(manager_page: Page, shop
 
 
 def test_quick_links_in_the_header_on_a_wide_window(manager_page: Page, shop) -> None:
-    manager_page.set_viewport_size({"width": 1300, "height": 800})
+    manager_page.set_viewport_size({"width": 1600, "height": 800})
     manager_page.goto("/manage/dashboard/")
     quick_links = manager_page.get_by_role("navigation", name="Quick links")
 
+    # Only their icons, so the header fits in every language; the name is the link's accessible name and tooltip.
     for name in ("Orders", "Products", "Categories"):
         expect(quick_links.get_by_role("link", name=name)).to_be_visible()
-        expect(quick_links.get_by_text(name)).to_be_visible()
+        expect(quick_links.get_by_role("link", name=name)).to_have_attribute("title", name)
+        expect(quick_links.get_by_text(name)).to_be_hidden()
 
     quick_links.get_by_role("link", name="Orders").click()
     expect(manager_page).to_have_url(re.compile(r"/manage/(orders|no-orders)"))
@@ -88,3 +93,51 @@ def test_logout_from_the_user_menu_logs_the_manager_out(manager_page: Page, shop
     expect(manager_page.get_by_text("You have been logged out.")).to_be_visible()
     manager_page.goto("/manage/dashboard/")
     expect(manager_page).to_have_url(re.compile(r"/login/\?next=/manage/dashboard/$"))
+
+
+@pytest.mark.parametrize("width", [1000, 1300])  # 1000: just wide enough for the menus, the header is full
+def test_header_names_the_shop_before_the_menus(manager_page: Page, shop, width: int) -> None:
+    shop.name = "Gartenhaus & Co"
+    shop.save()
+    manager_page.set_viewport_size({"width": width, "height": 800})
+    manager_page.goto("/manage/dashboard/")
+    header = manager_page.locator("body > nav.navbar")
+
+    shop_name = header.get_by_text("Gartenhaus & Co", exact=True)
+    expect(shop_name).to_be_visible()
+    dashboard = header.get_by_role("link", name="Dashboard", exact=True)
+    assert shop_name.bounding_box()["x"] < dashboard.bounding_box()["x"]
+
+
+def test_header_names_the_shop_on_a_narrow_window(manager_page: Page, shop) -> None:
+    shop.name = "Gartenhaus & Co"
+    shop.save()
+    manager_page.set_viewport_size({"width": 500, "height": 800})
+    manager_page.goto("/manage/dashboard/")
+
+    # The menus fold into the toggle; the shop's name stays in sight.
+    expect(manager_page.locator("body > nav.navbar").get_by_text("Gartenhaus & Co", exact=True)).to_be_visible()
+
+
+@pytest.mark.parametrize("language", ["en", "de"])
+def test_the_header_fits_into_the_window_at_every_width(manager_page: Page, shop, settings, language: str) -> None:
+    settings.LANGUAGE_CODE = language
+    shop.name = "Gartenhaus & Co"
+    shop.save()
+    manager_page.goto("/manage/dashboard/")
+    for width in range(992, 1601, 8):
+        manager_page.set_viewport_size({"width": width, "height": 800})
+        user_menu = manager_page.locator("body > nav.navbar .dropdown-menu-end").locator("..")
+        right = user_menu.evaluate("element => element.getBoundingClientRect().right")
+        overflow = manager_page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
+        assert (overflow, right <= width) == (0, True), f"the header reaches out of a window {width} pixels wide"
+
+
+def test_go_to_shop_and_the_user_menu_keep_their_names_as_icons(manager_page: Page, shop) -> None:
+    manager_page.set_viewport_size({"width": 1300, "height": 800})
+    manager_page.goto("/manage/dashboard/")
+    header = manager_page.locator("body > nav.navbar")
+
+    expect(header.get_by_role("link", name="Go to shop (opens in a new tab)")).to_be_visible()
+    expect(header.get_by_role("button", name="manager")).to_be_visible()
+    expect(header.get_by_text("Go to shop", exact=True)).to_be_hidden()

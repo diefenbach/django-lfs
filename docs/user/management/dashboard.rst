@@ -14,22 +14,26 @@ The header
 
 The header at the top of every page of the management interface stays visible while a page scrolls.
 
+Shop name
+    At the left edge: the name of the shop (``Name`` in the :ref:`shop preferences <preferences_shop>`), so you see
+    which shop you manage. A long name is cut; point at it to see it in full.
+
 Menus
     The areas of the management interface (``Shop``, ``Catalog``, ``Properties``, ...), the ``Dashboard`` and ``Go to
-    shop``, which opens the shop in a new tab.
+    shop`` (an arrow icon), which opens the shop in a new tab.
 
 Quick links
-    Links to ``Orders``, ``Products`` and ``Categories``. On a medium-wide window they show only their icons; the
-    name appears when you point at an icon.
+    Links to ``Orders``, ``Products`` and ``Categories``, shown as icons.
 
 Help
-    At the right edge: opens the page of this documentation that describes the current page, in a new tab. In a
-    German management interface it opens the German documentation.
+    At the right edge, a question mark: opens the page of this documentation that describes the current page, in a
+    new tab. In a German management interface it opens the German documentation.
 
 User menu
-    At the right edge, with your user name: ``Logout`` logs you out and leads to the shop.
+    At the right edge, a person icon: ``Logout`` logs you out and leads to the shop.
 
-On a narrow window the header folds into a button that opens the menus and links.
+Point at an icon to see its name. On a narrow window the header folds into a button that opens the menus and links,
+with their names.
 
 Customizing the dashboard
 =========================
