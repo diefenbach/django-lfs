@@ -49,13 +49,15 @@ Sums up
     Whether the discount can be combined with other discounts and vouchers. LFS adds up all discounts and vouchers
     that sum up, takes the highest one that does not, and gives the higher of the two.
 
-Click ``Save discount`` to save the changes.
+As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
+changes, ``Cancel`` discards them.
 
 Criteria
 --------
 
 The discount is given only if the cart meets all its criteria, e.g. a minimum cart price or a country. Click
-``Add criterion``, select the type, operator and value of each criterion, and click ``Save criteria``.
+``Add criterion``, select the type, operator and value of each criterion, and click ``Save`` at the bottom of the
+screen. The plus button of a row adds another criterion below it, the trash can removes the row.
 
 Products
 --------

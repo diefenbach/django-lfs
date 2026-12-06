@@ -25,7 +25,10 @@ Data
 ----
 
 Name
-    The name of the voucher group, for internal use only. Click ``Save voucher group`` to save it.
+    The name of the voucher group, for internal use only.
+
+As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
+changes, ``Cancel`` discards them.
 
 Vouchers
 --------
@@ -61,13 +64,15 @@ Add New Vouchers
 
 Existing Vouchers
     Lists the vouchers of the group with their numbers. Search them by number and filter them by usage (``All
-    vouchers``, ``Used vouchers``, ``Unused vouchers``); select vouchers and click ``Delete selected vouchers`` to delete them.
+    vouchers``, ``Used vouchers``, ``Unused vouchers``); select vouchers and click ``Delete selected vouchers`` to
+    delete them.
 
 Options
 -------
 
 The format of the voucher numbers. It applies to all voucher groups, and only to vouchers created afterwards.
-Click ``Save voucher options`` to save it.
+As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
+changes, ``Cancel`` discards them.
 
 Number prefix
     The prefix of the voucher number: PREFIX-xxxxx.
