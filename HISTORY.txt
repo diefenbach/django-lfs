@@ -8,6 +8,9 @@ Added
 
 * The property page in the management has the tabs "Property Groups", with the groups the property belongs to, and
   "Products", with the products that have it through these groups (25 per page).
+Changed
+
+* Management: the header with the menu stays at the top of the window while a page scrolls.
 
 Fixed
 
