@@ -14,6 +14,7 @@ from django.shortcuts import render
 from django.views.decorators.http import require_POST
 
 from lfs.manage.dashboard.tiles import (
+    COLUMNS,
     TILES,
     Tile,
     free_cells,
@@ -26,14 +27,17 @@ from lfs.manage.dashboard.tiles import (
 
 
 class ShownTile(TypedDict):
-    """A tile with the data of its snippet, the row and column of its first cell and the number of cells it
-    takes in its row."""
+    """A tile with the data of its snippet, the row and column of its first cell, the number of cells it takes in
+    its row, and which of its edges can be dragged in the customize mode: not the one at the border of the grid,
+    except the right one of a tile as wide as the grid, which could not be made narrower otherwise."""
 
     tile: Tile
     data: Mapping[str, object]
     row: int
     col: int
     width: int
+    start_edge: bool
+    end_edge: bool
 
 
 class SwitchedTile(TypedDict):
@@ -48,7 +52,16 @@ def _grid(request: HttpRequest, editing: bool) -> dict[str, object]:
     customize mode, the free cells to drop a tile on."""
     layout = get_layout(request.user)
     tiles: list[ShownTile] = [
-        {"tile": p.tile, "data": p.tile.get_data(request), "row": p.row, "col": p.col, "width": p.width} for p in layout
+        {
+            "tile": p.tile,
+            "data": p.tile.get_data(request),
+            "row": p.row,
+            "col": p.col,
+            "width": p.width,
+            "start_edge": p.col > 0,
+            "end_edge": p.col + p.width < COLUMNS or p.width == COLUMNS,
+        }
+        for p in layout
     ]
     context: dict[str, object] = {"tiles": tiles, "editing": editing}
     if editing:

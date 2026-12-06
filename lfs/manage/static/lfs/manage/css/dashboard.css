@@ -51,8 +51,8 @@
     .dashboard-resize-edge {
         display: block;
         position: absolute;
-        top: 0;
-        bottom: 0;
+        top: var(--edge-top, 0);
+        height: var(--edge-height, 100%);
         width: 1.5rem;
         cursor: ew-resize;
         touch-action: none;
@@ -64,24 +64,6 @@
 
     .dashboard-resize-edge[data-edge="end"] {
         right: -0.75rem;
-    }
-
-    .dashboard-resize-edge::after {
-        content: "";
-        position: absolute;
-        top: 25%;
-        bottom: 25%;
-        left: calc(50% - 2px);
-        width: 4px;
-        border-radius: 2px;
-        background: var(--bs-secondary-color);
-        opacity: 0.35;
-    }
-
-    .dashboard-resize-edge:hover::after,
-    .dashboard-resizing .dashboard-resize-edge::after {
-        background: var(--bs-primary);
-        opacity: 1;
     }
 
     /* While a tile is resized it lies above the others, its new extent outlined, and the tiles it covers shrink to

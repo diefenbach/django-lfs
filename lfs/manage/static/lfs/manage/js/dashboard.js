@@ -60,6 +60,22 @@ document.addEventListener("dragend", function () {
     draggedCell = null;
 });
 
+// The edges reach only over the body of the card, below its header and above its footer.
+function fitEdges(root) {
+    root.querySelectorAll(".dashboard-cell[data-key]").forEach(function (cell) {
+        const body = cell.querySelector(".card-body");
+        if (body) {
+            cell.style.setProperty("--edge-top", body.offsetTop + "px");
+            cell.style.setProperty("--edge-height", body.offsetHeight + "px");
+        }
+    });
+}
+
+htmx.onLoad(fitEdges);
+window.addEventListener("resize", function () {
+    fitEdges(document);
+});
+
 // A tile is resized by dragging its left or right edge: while dragging, that edge reaches the column the pointer is
 // in (the other edge stays, and the tile keeps at least one column), and the tile lies above the others. A tile it
 // grows into gets narrower by the cells it loses (as the server will make it); one that loses all its cells shrinks

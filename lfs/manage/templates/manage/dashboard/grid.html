@@ -7,10 +7,8 @@
     {% for item in tiles %}
     <div class="dashboard-cell{% if item.width > 1 %} dashboard-cell-wide{% endif %}" data-key="{{ item.tile.key }}"{% if editing %} draggable="true"{% endif %} data-row="{{ item.row }}" data-col="{{ item.col }}" style="--row: {{ item.row|add:1 }}; --col: {{ item.col|add:1 }}; --span: {{ item.width }};">
         {% include item.tile.template with tile=item.tile data=item.data %}
-        {% if editing %}
-        <span class="dashboard-resize-edge" data-edge="start" title="{% trans 'Drag to resize' %}" aria-hidden="true"></span>
-        <span class="dashboard-resize-edge" data-edge="end" title="{% trans 'Drag to resize' %}" aria-hidden="true"></span>
-        {% endif %}
+        {% if editing and item.start_edge %}<span class="dashboard-resize-edge" data-edge="start" title="{% trans 'Drag to resize' %}" aria-hidden="true"></span>{% endif %}
+        {% if editing and item.end_edge %}<span class="dashboard-resize-edge" data-edge="end" title="{% trans 'Drag to resize' %}" aria-hidden="true"></span>{% endif %}
     </div>
     {% empty %}
     <p class="text-muted dashboard-empty">{% trans 'No tiles are shown. Switch them on under Customize.' %}</p>
