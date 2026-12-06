@@ -24,6 +24,11 @@ urlpatterns = [
         name="lfs_manage_pages",
     ),
     path(
+        "no-pages",
+        lfs.manage.pages.views.NoPagesView.as_view(),
+        name="lfs_manage_no_pages",
+    ),
+    path(
         "page/<int:id>/data",
         lfs.manage.pages.views.PageDataView.as_view(),
         name="lfs_manage_page",

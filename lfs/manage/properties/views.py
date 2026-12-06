@@ -19,16 +19,16 @@ from lfs.manage.properties.forms import PropertyAddForm, PropertyDataForm
 
 
 class ManagePropertiesView(PermissionRequiredMixin, RedirectView):
-    """Dispatches to the first property or to the add property form."""
+    """Dispatches to the first global property or, without one, to the page that says there are none."""
 
     permission_required = "core.manage_shop"
 
-    def get_redirect_url(self, *args, **kwargs):
-        try:
-            property = Property.objects.filter(local=False)[0]
-            return reverse("lfs_manage_property", kwargs={"id": property.id})
-        except IndexError:
-            return reverse("lfs_add_property")
+    def get_redirect_url(self, *args: Any, **kwargs: Any) -> str:
+        """Return the first global property's page, or the empty page that offers to add one."""
+        property = Property.objects.filter(local=False).first()
+        if property is None:
+            return reverse("lfs_manage_no_properties")
+        return reverse("lfs_manage_property", kwargs={"id": property.id})
 
 
 class PropertyNavigationMixin:
