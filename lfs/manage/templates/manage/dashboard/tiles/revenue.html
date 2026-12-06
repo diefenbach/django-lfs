@@ -1,15 +1,15 @@
 {% load i18n lfs_tags %}
 <div class="col-md-6 col-xl-3 mb-4">
-    <section id="{{ id }}" class="card border-0 shadow-sm h-100">
+    <section id="{{ tile.key }}" class="card border-0 shadow-sm h-100">
         <div class="card-header bg-primary-subtle">
-            <h3 class="h6 card-title mb-0">{{ label }}</h3>
+            <h3 class="h6 card-title mb-0">{{ tile.title }}</h3>
         </div>
         <div class="card-body">
-            <p class="h3 fw-bold mb-1">{{ period.revenue|currency }}</p>
+            <p class="h3 fw-bold mb-1">{{ data.period.revenue|currency }}</p>
             <p class="small text-muted mb-0">
-                {% trans 'Previous year' %}: {{ period.previous|currency }}
-                {% if period.change is not None %}
-                <span class="badge {% if period.change >= 0 %}bg-success-subtle text-success{% else %}bg-danger-subtle text-danger{% endif %}">{% if period.change > 0 %}+{% endif %}{{ period.change }} %</span>
+                {% trans 'Previous year' %}: {{ data.period.previous|currency }}
+                {% if data.period.change is not None %}
+                <span class="badge {% if data.period.change >= 0 %}bg-success-subtle text-success{% else %}bg-danger-subtle text-danger{% endif %}">{% if data.period.change > 0 %}+{% endif %}{{ data.period.change }} %</span>
                 {% endif %}
             </p>
         </div>

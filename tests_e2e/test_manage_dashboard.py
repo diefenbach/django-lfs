@@ -1,10 +1,12 @@
 """A shop manager opens the dashboard, sees the revenue and the latest orders, and follows its links: an open order
-state leads to the order list filtered by that state, an order and a top product to their pages."""
+state leads to the order list filtered by that state, an order and a top product to their pages. The manager also
+customizes the dashboard: hides a tile, drags another one to the front and resets to the defaults."""
 
-from playwright.sync_api import Page, expect
+from playwright.sync_api import Locator, Page, expect
 
 from lfs.addresses.models import Address
 from lfs.catalog.models import Product
+from lfs.manage.models import DashboardSettings
 from lfs.order.models import Order, OrderItem
 from lfs.order.settings import PAID, SUBMITTED
 
@@ -37,3 +39,60 @@ def test_dashboard_shows_the_figures_and_its_links_lead_to_the_lists(manager_pag
     page.goto("/manage/dashboard/")
     page.get_by_role("link", name="Rose Bush").click()
     expect(page).to_have_url(f"/manage/product/{rose_bush.id}/data/")
+
+
+def drag_above(page: Page, source: Locator, target: Locator) -> None:
+    """Drags ``source`` by its handle to the upper edge of ``target``, so that it lands above it.
+
+    The mouse moves in steps: SortableJS only moves an item when it sees the pointer pass over the other items. Both
+    must be in the viewport, clear of the sticky header and the footer, so the list is scrolled to the middle first.
+    """
+    source.locator("xpath=..").evaluate("list => list.scrollIntoView({block: 'center'})")
+    start = source.locator(".handle").bounding_box()
+    end = target.bounding_box()
+    assert start is not None and end is not None
+    page.mouse.move(start["x"] + start["width"] / 2, start["y"] + start["height"] / 2)
+    page.mouse.down()
+    x, y = end["x"] + end["width"] / 2, end["y"] + 2
+    page.mouse.move(x, y, steps=20)
+    # SortableJS moves no item while it animates the last move, so the pointer keeps wiggling over the target until
+    # the item lies above it; released earlier, the drag is lost.
+    above = "([source, target]) => !!(source.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING)"
+    handles = [source.element_handle(), target.element_handle()]
+    for wiggle in range(20):
+        if page.evaluate(above, handles):
+            break
+        page.wait_for_timeout(50)
+        page.mouse.move(x, y + wiggle % 2 + 1)
+    assert page.evaluate(above, handles)
+    page.mouse.up()
+
+
+def test_manager_hides_and_sorts_tiles_and_resets_them(manager_page: Page, manager) -> None:
+    page = manager_page
+    page.set_viewport_size({"width": 1400, "height": 1000})  # room for the whole list of tiles to drag in
+    page.goto("/manage/dashboard/")
+
+    page.get_by_role("button", name="Customize").click()
+    page.get_by_role("switch", name="Revenue today").uncheck()
+    status = page.locator('[data-section="status"]')
+    drag_above(page, status.locator("li", has_text="Top products"), status.locator("li", has_text="Revenue today"))
+    page.get_by_role("button", name="Save").click()
+
+    expect(page.get_by_role("button", name="Customize")).to_be_visible()
+    expect(page.locator("#revenue-today")).to_have_count(0)
+    status_tiles = page.locator('[data-section="status"] section.card')
+    expect(status_tiles.first).to_have_id("top-products")
+    stored = DashboardSettings.objects.get(user=manager).tiles
+    assert stored.index("top-products") < stored.index("revenue-month")
+    assert "revenue-today" not in stored
+
+    page.reload()
+    expect(page.locator("#revenue-today")).to_have_count(0)
+
+    page.get_by_role("button", name="Customize").click()
+    page.get_by_role("button", name="Reset").click()
+
+    expect(page.locator("#revenue-today")).to_be_visible()
+    expect(status_tiles.first).to_have_id("revenue-today")
+    assert not DashboardSettings.objects.filter(user=manager).exists()

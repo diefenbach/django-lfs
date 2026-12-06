@@ -1,0 +1,19 @@
+{% load i18n lfs_tags %}
+<div class="col-md-6 col-xl-3 mb-4">
+    <section id="{{ tile.key }}" class="card border-0 shadow-sm h-100">
+        <div class="card-header bg-primary-subtle">
+            <h3 class="h6 card-title mb-0">{{ tile.title }}</h3>
+        </div>
+        <div class="card-body">
+            {% with average=data.average %}
+            <p class="h3 fw-bold mb-1">{% if average.value is None %}–{% else %}{{ average.value|currency }}{% endif %}</p>
+            <p class="small text-muted mb-0">
+                {% trans 'Previous year' %}: {% if average.previous is None %}–{% else %}{{ average.previous|currency }}{% endif %}
+                {% if average.change is not None %}
+                <span class="badge {% if average.change >= 0 %}bg-success-subtle text-success{% else %}bg-danger-subtle text-danger{% endif %}">{% if average.change > 0 %}+{% endif %}{{ average.change }} %</span>
+                {% endif %}
+            </p>
+            {% endwith %}
+        </div>
+    </section>
+</div>

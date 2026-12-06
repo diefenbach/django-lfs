@@ -1,0 +1,22 @@
+{% load i18n %}
+{# The tiles the user chose, by section. Replaced by the customize mode (customize.html) and back through htmx. #}
+<div id="dashboard">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+        <h1 class="h2 mb-0">{% trans 'Dashboard' %}</h1>
+        <button type="button" class="btn btn-outline-secondary btn-sm"
+                hx-get="{% url 'lfs_manage_dashboard_customize' %}" hx-target="#dashboard" hx-swap="outerHTML">
+            <i class="bi bi-sliders me-1"></i>{% trans 'Customize' %}
+        </button>
+    </div>
+
+    {% for section in sections %}
+    <h2 class="h4 mb-3 text-muted">{{ section.title }}</h2>
+    <div class="row mb-4" data-section="{{ section.key }}">
+        {% for item in section.tiles %}
+        {% include item.tile.template with tile=item.tile data=item.data %}
+        {% empty %}
+        <p class="text-muted">{% trans 'No tiles shown here.' %}</p>
+        {% endfor %}
+    </div>
+    {% endfor %}
+</div>

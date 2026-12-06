@@ -1,0 +1,36 @@
+{% load i18n lfs_tags %}
+<div class="col-md-6 mb-4">
+    <section id="{{ tile.key }}" class="card border-0 shadow-sm h-100">
+        <div class="card-header bg-primary-subtle">
+            <h3 class="h6 card-title mb-0">{{ tile.title }}</h3>
+        </div>
+        <div class="card-body">
+            {% if data.orders %}
+            <div class="table-responsive">
+                <table class="table table-sm table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>{% trans 'Order' %}</th>
+                            <th>{% trans 'Created' %}</th>
+                            <th class="text-end">{% trans 'Total' %}</th>
+                            <th class="text-end">{% trans 'State' %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in data.orders %}
+                        <tr>
+                            <td><a href="{% url 'lfs_manage_order' order.id %}">{% if order.number %}{{ order.number }}{% else %}#{{ order.id }}{% endif %}</a></td>
+                            <td>{{ order.created|date:"D" }}, {{ order.created|date:"SHORT_DATETIME_FORMAT" }}</td>
+                            <td class="text-end">{{ order.price|currency }}</td>
+                            <td class="text-end"><span class="badge bg-primary-subtle text-primary">{{ order.get_state_display }}</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="text-muted mb-0">{% trans 'No orders yet.' %}</p>
+            {% endif %}
+        </div>
+    </section>
+</div>

@@ -1,0 +1,53 @@
+{% load i18n lfs_tags %}
+<div class="col-md-6 mb-4">
+    <section id="{{ tile.key }}" class="card border-0 shadow-sm h-100">
+        <div class="card-header bg-primary-subtle">
+            <h3 class="h6 card-title mb-0" id="revenue-chart-title">{{ tile.title }}</h3>
+        </div>
+        <div class="card-body">
+            <div id="revenue-chart">
+            {# The value axis sits next to the chart only, so its labels line up with the grid lines. #}
+            <div class="d-flex">
+                {# The value axis: labels at the best day, half of it and zero, level with the grid lines (6, 30 and 54 of 60). #}
+                <div class="position-relative small text-muted text-end flex-shrink-0 me-2" style="width: 6.5rem;" aria-hidden="true">
+                    <span class="position-absolute end-0 text-nowrap" style="top: 10%; transform: translateY(-50%);">{{ data.chart.chart_max|currency }}</span>
+                    <span class="position-absolute end-0 text-nowrap" style="top: 50%; transform: translateY(-50%);">{{ data.chart.chart_half|currency }}</span>
+                    <span class="position-absolute end-0 text-nowrap" style="top: 90%; transform: translateY(-50%);">{{ 0|currency }}</span>
+                </div>
+                <div class="flex-grow-1">
+                    <svg role="img" aria-labelledby="revenue-chart-title" viewBox="0 0 600 60" width="100%" class="d-block">
+                        <line x1="0" y1="6" x2="600" y2="6" stroke="var(--bs-border-color)" stroke-width="0.5" stroke-dasharray="3 3"/>
+                        <line x1="0" y1="30" x2="600" y2="30" stroke="var(--bs-border-color)" stroke-width="0.5" stroke-dasharray="3 3"/>
+                        {% for day in data.chart.days %}
+                        <rect x="{{ day.x|add:3 }}" y="{{ day.y }}" width="14" height="{{ day.height }}" fill="var(--bs-primary)"><title>{{ day.day|date:"D" }}, {{ day.day|date:"SHORT_DATE_FORMAT" }}: {{ day.revenue|currency }}</title></rect>
+                        {% endfor %}
+                        <line x1="0" y1="54" x2="600" y2="54" stroke="var(--bs-border-color)" stroke-width="1"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="d-flex">
+                <div class="flex-shrink-0 me-2" style="width: 6.5rem;"></div>
+                <div class="flex-grow-1">
+                    {# The day axis: every fifth day counted back from today, under its column. #}
+                    <div class="position-relative small text-muted" style="height: 1.5em;" aria-hidden="true">
+                        {% for day in data.chart.days %}{% if forloop.revcounter0|divisibleby:5 %}
+                        <span class="position-absolute text-nowrap" style="left: {% widthratio day.x|add:10 600 100 %}%; transform: translateX(-50%);">{{ day.day|date:"d.m." }}</span>
+                        {% endif %}{% endfor %}
+                    </div>
+                </div>
+            </div>
+            </div>
+            <details class="mt-2">
+                <summary class="small">{% trans 'Show values' %}</summary>
+                <table class="table table-sm table-hover small mb-0">
+                    <thead><tr><th>{% trans 'Day' %}</th><th class="text-end">{% trans 'Revenue' %}</th></tr></thead>
+                    <tbody>
+                        {% for day in data.chart.days %}
+                        <tr><td>{{ day.day|date:"D" }}, {{ day.day|date:"SHORT_DATE_FORMAT" }}</td><td class="text-end">{{ day.revenue|currency }}</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </details>
+        </div>
+    </section>
+</div>

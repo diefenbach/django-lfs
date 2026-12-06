@@ -1,0 +1,22 @@
+{% load i18n lfs_tags %}
+<div class="col-md-6 col-xl-3 mb-4">
+    <section id="{{ tile.key }}" class="card border-0 shadow-sm h-100">
+        <div class="card-header bg-primary-subtle">
+            <h3 class="h6 card-title mb-0"><i class="bi bi-cart me-1"></i>{{ tile.title }}</h3>
+        </div>
+        <div class="card-body">
+            <div class="list-group list-group-flush">
+                {% for open in data.open_orders %}
+                <form method="post" action="{% url 'lfs_manage_set_order_filter' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="state" value="{{ open.state }}">
+                    <button type="submit" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-3{% if not open.count %} text-muted{% endif %}">
+                        {{ open.name }}
+                        <span class="badge rounded-pill {% if open.count %}bg-primary{% else %}bg-secondary-subtle text-secondary{% endif %}">{{ open.count|floatformat:"0g" }}</span>
+                    </button>
+                </form>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+</div>
