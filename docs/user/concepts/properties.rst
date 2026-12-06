@@ -60,6 +60,8 @@ product: the number must be between ``Min`` and ``Max`` and must be ``Min`` plus
 
 For example, with ``Min`` 1, ``Max`` 3 and ``Step`` 0.5 a customer can enter 1, 1.5, 2, 2.5 and 3.
 
+``Decimal places`` sets how many decimals the number a customer entered shows in the cart and the order.
+
 Select field
 ------------
 
@@ -100,8 +102,8 @@ For Variants
 
 .. note::
 
-    The settings ``Decimal places``, ``Step type`` and ``Step`` of a float field are stored, but the shop does not
-    use them at the moment: the filter always offers a range from the smallest to the largest value.
+    The settings ``Step type`` and ``Step`` under ``Step Properties`` of a float field are stored, but the filter
+    of the shop does not use them at the moment: it always offers a range from the smallest to the largest value.
 
 Local properties
 ================
