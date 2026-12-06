@@ -152,7 +152,8 @@ Orders per day against the previous year
     Two columns for each of the last 30 days, today on the right: the colored one is the number of orders of the
     day that count as revenue, the grey one next to it the same date a year earlier. Today is compared with the same
     date a year earlier up to the same moment. The left axis shows the best day of both years, half of it and zero.
-    Hover over a day or open ``Show values`` for a table of all days. Off by default.
+    Hover over a day or open ``Show values`` for a table of all days with the difference to the previous year in
+    percent (``–`` when the previous year had no orders that day). Off by default.
 
 Latest orders
     The 10 newest orders of any state with number, date, total and state. Click a row to open the order. The list shows

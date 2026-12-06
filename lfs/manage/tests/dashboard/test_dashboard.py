@@ -329,6 +329,13 @@ def test_orders_per_day_of_the_last_30_days_against_the_previous_year(manager, a
     html = response.content.decode().split('id="orders-per-day"')[1].split("</section>")[0]
     svg = html.split("<svg")[1].split("</svg>")[0]
     assert (svg.count('class="this-year"'), svg.count('class="previous-year"')) == (30, 30)
+    # The values show the change against the previous year, none without orders a year earlier.
+    assert [d["change"] for d in (days[0], days[1], days[-1])] == [-50, None, 300]
+    rows = [
+        re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", row)).strip()
+        for row in re.findall(r"<tr>(.*?)</tr>", html.split("<details")[1], re.S)
+    ]
+    assert rows[1].endswith("1 2 -50 %") and rows[2].endswith("0 0 –") and rows[-1].endswith("4 1 +300 %")
 
 
 def test_revenue_per_month_of_the_last_12_months_against_the_previous_year(manager):

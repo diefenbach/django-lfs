@@ -48,10 +48,10 @@
         <details class="mt-2">
             <summary class="small">{% trans 'Show values' %}</summary>
             <table class="table table-sm table-hover small mb-0">
-                <thead><tr><th>{% trans 'Day' %}</th><th class="text-end">{% trans 'Orders' %}</th><th class="text-end">{% trans 'Previous year' %}</th></tr></thead>
+                <thead><tr><th>{% trans 'Day' %}</th><th class="text-end">{% trans 'Orders' %}</th><th class="text-end">{% trans 'Previous year' %}</th><th class="text-end">{% trans 'Change' context 'difference in percent' %}</th></tr></thead>
                 <tbody>
                     {% for day in data.chart.days %}
-                    <tr><td>{{ day.day|date:"D" }}, {{ day.day|date:"SHORT_DATE_FORMAT" }}</td><td class="text-end">{{ day.orders }}</td><td class="text-end">{{ day.previous }}</td></tr>
+                    <tr><td>{{ day.day|date:"D" }}, {{ day.day|date:"SHORT_DATE_FORMAT" }}</td><td class="text-end">{{ day.orders }}</td><td class="text-end">{{ day.previous }}</td><td class="text-end">{% include "manage/dashboard/tiles/change.html" with change=day.change %}</td></tr>
                     {% endfor %}
                 </tbody>
             </table>
