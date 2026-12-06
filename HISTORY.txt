@@ -7,9 +7,10 @@ HISTORY
 Fixed
 
 * A voucher with a usage limit could be redeemed more often than allowed when orders were placed at the same time.
-  Check and pay reserves the voucher for 30 minutes before it creates the order or starts the payment (new table,
-  run ``migrate``); when other orders or reservations took the last use meanwhile, the customer gets check and pay
-  again with a message and no order or payment. The order created after a payment at a provider (PayPal, Stripe)
+  The voucher is reserved for the cart for 30 minutes when the customer enters it, and again when check and pay
+  creates the order or starts the payment (new table, run ``migrate``); while other carts hold its last use, it is
+  refused as used up when entered. When other orders or reservations took the last use meanwhile, check and pay
+  places no order (also not at the full price) and starts no payment: the customer gets it again with a message. The order created after a payment at a provider (PayPal, Stripe)
   always gets the voucher it was paid with. Payment modules paid before the order is created call
   ``lfs.voucher.utils.release_voucher_reservation`` when the customer cancels the payment, and a module that starts
   the payment in its own view calls ``lfs.voucher.utils.reserve_voucher`` first.

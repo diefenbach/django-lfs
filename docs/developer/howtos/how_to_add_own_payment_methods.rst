@@ -102,12 +102,15 @@ PM_ORDER_ACCEPTED
 Vouchers with a usage limit
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-When ``get_create_order_time`` returns ``PM_ORDER_ACCEPTED`` the customer pays
-before the order exists. So that the order created after the payment gets the
-voucher the customer paid with, LFS reserves the cart's voucher for 30 minutes
-before it calls ``process``; meanwhile other customers cannot take its last use.
-If the voucher is used up, LFS does not call ``process`` and shows the check and
-pay page again with a message.
+LFS reserves a voucher with a usage limit for the cart for 30 minutes as soon
+as the customer enters it, and again (for another 30 minutes) before it calls
+``process``; meanwhile other customers cannot take its last use. When
+``get_create_order_time`` returns ``PM_ORDER_ACCEPTED`` the customer pays before
+the order exists, and the reservation makes sure that the order created after
+the payment gets the voucher the customer paid with. If the voucher is used up
+(the customer's reservation expired and another customer took the last use),
+LFS does not call ``process`` and shows the check and pay page again with a
+message.
 
 ``lfs.order.utils.add_order(request)``, called after the payment, counts a
 reserved voucher even when the reservation has expired, so it never fails

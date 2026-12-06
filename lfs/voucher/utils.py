@@ -81,21 +81,21 @@ def get_voucher_data(request, cart):
 
 
 def reserve_voucher(request: HttpRequest) -> bool:
-    """Reserve the voucher of the customer's cart before the order is created or paid, and return whether checkout may
-    go on.
+    """Reserve the voucher of the customer's cart again before the order is created or paid, and return whether
+    checkout may go on.
 
-    ``process_payment`` calls it first on every path (order before payment, payment before order, no payment module),
-    so no order can take a use that another customer paying at a provider holds. A payment module that starts the
-    payment in a view of its own calls it there before asking the provider. ``add_order`` then consumes the
-    reservation and counts the use without checking the limit, even when the reservation expired after
-    ``RESERVATION_MINUTES`` (the customer may have paid already).
+    The cart reserved the voucher when the customer entered it (``reserve_voucher_for_cart``); this refreshes the
+    reservation for another ``RESERVATION_MINUTES``. ``process_payment`` calls it first on every path (order before
+    payment, payment before order, no payment module), so no order can take a use that another customer holds. A
+    payment module that starts the payment in a view of its own calls it there before asking the provider.
+    ``add_order`` then consumes the reservation and counts the use without checking the limit, even when the
+    reservation expired (the customer may have paid already).
 
     Returns True when the cart uses no voucher (and releases a reservation it may hold) or when its voucher is
-    reserved; reserving again refreshes the cart's reservation. Returns False when the voucher's uses and the active
-    reservations of other carts reach its limit: then the cart's reservation is deleted and the voucher removed from
-    the session, so check and pay shows the order without it. The caller must not create an order or start the
-    payment then. Locks the
-    voucher's row while counting, so two customers cannot reserve the last use at the same time.
+    reserved. Returns False when the voucher's uses and the active reservations of other carts reach its limit, also
+    when that made the voucher in the session not effective after the customer saw its discount: then the cart's
+    reservation is deleted and the voucher removed from the session, so check and pay shows the order without it. The
+    caller must not create an order or start the payment then.
     """
     from lfs.cart.utils import get_cart
 
@@ -113,11 +113,30 @@ def reserve_voucher(request: HttpRequest) -> bool:
             return False
         return True
 
+    if not reserve_voucher_for_cart(voucher_data["voucher"], cart):
+        delete_current_voucher_number(request)
+        return False
+    return True
+
+
+def reserve_voucher_for_cart(voucher: Voucher, cart: "Cart") -> bool:
+    """Reserve a use of ``voucher`` for ``cart`` for ``RESERVATION_MINUTES`` and return whether a use was left.
+
+    Called when the customer enters the voucher (``lfs.checkout.views_new.set_voucher``) and again by
+    ``reserve_voucher`` before the order is created or paid, which refreshes the reservation. A voucher without limit
+    is never reserved nor refused; the cart's reservation of another voucher is deleted then. A use is left when the
+    voucher's counted uses and the active reservations of other carts stay below its limit; then the cart's
+    reservation (of any voucher, a cart holds one) is replaced by this one. Otherwise the cart's reservation of this
+    voucher is deleted and a reservation of another voucher kept. Locks the voucher's row while counting, so two
+    customers cannot reserve the last use at the same time.
+    """
     with transaction.atomic():
-        voucher = Voucher.objects.select_for_update().get(pk=voucher_data["voucher"].pk)
-        if voucher.limit and voucher.used_amount + voucher.reserved_by_other_carts(cart) >= voucher.limit:
+        voucher = Voucher.objects.select_for_update().get(pk=voucher.pk)
+        if not voucher.limit:
             VoucherReservation.objects.filter(cart=cart).delete()
-            delete_current_voucher_number(request)
+            return True
+        if voucher.used_amount + voucher.reserved_by_other_carts(cart) >= voucher.limit:
+            VoucherReservation.objects.filter(cart=cart, voucher=voucher).delete()
             return False
         VoucherReservation.objects.update_or_create(cart=cart, defaults={"voucher": voucher, "created": timezone.now()})
     return True
