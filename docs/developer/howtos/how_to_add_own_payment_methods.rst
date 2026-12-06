@@ -114,17 +114,19 @@ message.
 
 ``lfs.order.utils.add_order(request)``, called after the payment, counts a
 reserved voucher even when the reservation has expired, so it never fails
-because of the voucher. Your module has to:
+because of the voucher.
 
-* call ``lfs.voucher.utils.release_voucher_reservation(request)`` when the
-  customer cancels the payment at the provider, so the voucher is free for
-  others at once instead of after 30 minutes;
+When the customer cancels the payment at the provider, your module must not
+release the reservation: the customer is back in the shop with the voucher
+still entered. ``lfs.voucher.utils.release_voucher_reservation`` is only for
+removing or changing the voucher, which LFS does itself.
 
-* call ``lfs.voucher.utils.reserve_voucher(request)`` itself if it starts the
-  payment in a view of its own instead of in ``process`` (e.g. creates a
-  payment at the provider through an AJAX call). It returns ``False`` when the
-  voucher is used up; then do not start the payment and send the customer back
-  to the check and pay page, which shows the order without the voucher.
+If your module starts the payment in a view of its own instead of in
+``process`` (e.g. creates a payment at the provider through an AJAX call), it
+may call ``lfs.voucher.utils.reserve_voucher(request)`` before asking the
+provider, to refresh the reservation. It returns ``False`` when the voucher is
+used up; then do not start the payment and send the customer back to the check
+and pay page, which shows the order without the voucher.
 
 Add the ``get_pay_link`` method
 --------------------------------

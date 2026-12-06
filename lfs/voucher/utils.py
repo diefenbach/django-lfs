@@ -87,7 +87,8 @@ def reserve_voucher(request: HttpRequest) -> bool:
     The cart reserved the voucher when the customer entered it (``reserve_voucher_for_cart``); this refreshes the
     reservation for another ``RESERVATION_MINUTES``. ``process_payment`` calls it first on every path (order before
     payment, payment before order, no payment module), so no order can take a use that another customer holds. A
-    payment module that starts the payment in a view of its own calls it there before asking the provider.
+    payment module that starts the payment in a view of its own instead of in ``process_payment`` may call it there
+    before asking the provider, to refresh the reservation, and must not start the payment when it returns False.
     ``add_order`` then consumes the reservation and counts the use without checking the limit, even when the
     reservation expired (the customer may have paid already).
 
@@ -145,8 +146,9 @@ def reserve_voucher_for_cart(voucher: Voucher, cart: "Cart") -> bool:
 def release_voucher_reservation(request: HttpRequest) -> None:
     """Delete the voucher reservation of the customer's cart, if it holds one, so other customers can use the voucher.
 
-    Called when the customer removes or changes the voucher. A payment module that is paid before the order is created calls it when the customer cancels the payment at the
-    provider; without that the voucher stays reserved for ``RESERVATION_MINUTES``.
+    Only for removing or changing the voucher (``delete_voucher``; ``set_voucher`` replaces the reservation itself).
+    A payment module must not call it when the customer cancels the payment at the provider: the customer is back in
+    the shop with the voucher still entered and keeps its reservation.
     """
     from lfs.cart.utils import get_cart
 
