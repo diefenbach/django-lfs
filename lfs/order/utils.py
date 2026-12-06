@@ -14,7 +14,7 @@ from lfs.customer import utils as customer_utils
 from lfs.order.models import Order, OrderDeliveryTime
 from lfs.order.models import OrderItem
 from lfs.order.models import OrderItemPropertyValue
-from lfs.voucher.utils import delete_current_voucher_number
+from lfs.voucher.utils import delete_current_voucher_number, redeem_voucher
 from lfs.settings import lfs_setting
 
 
@@ -61,7 +61,8 @@ def add_order(request: HttpRequest) -> Order | None:
     is within the responsibility of the checkout form.
 
     Runs in one transaction. Raises ``VoucherUsedUp`` and places no order (nothing is saved, the cart is kept) when
-    the voucher in the order data can no longer be redeemed because another order used it up meanwhile.
+    the voucher in the order data can no longer be redeemed because another order used it up meanwhile. A voucher
+    the cart reserved before a payment at a provider is always counted, see ``lfs.voucher.utils.reserve_voucher``.
     """
     customer = customer_utils.get_customer(request)
     order = None
@@ -94,7 +95,7 @@ def add_order(request: HttpRequest) -> Order | None:
         discounts,
     ) = cart.get_order_data(request)
 
-    if use_voucher and not voucher_data["voucher"].redeem():
+    if use_voucher and not redeem_voucher(voucher_data["voucher"], cart):
         raise VoucherUsedUp(voucher_data["voucher_number"])
 
     # Copy addresses

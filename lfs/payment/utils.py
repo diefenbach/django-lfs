@@ -97,13 +97,16 @@ def process_payment(request: HttpRequest) -> HttpResponse:
     customer: the payment module's (e.g. a redirect to the provider) or a redirect to the thank-you page.
 
     A payment module that creates the order immediately gets the order, otherwise the cart. Without a cart
-    (the form sent again after the order) nothing is ordered or paid. When another order used up the customer's
-    voucher meanwhile, nothing is ordered or paid either: the customer gets a message and the check-and-pay page
-    again, which shows the order without the voucher.
+    (the form sent again after the order) nothing is ordered or paid. Before a payment for the cart the customer's
+    voucher is reserved (``lfs.voucher.utils.reserve_voucher``), so the order created after the payment gets it; an
+    order created now releases a reservation left from an earlier attempt and redeems the voucher only while a use is
+    left. When other orders or reservations used up the customer's voucher meanwhile, nothing is ordered or paid: the
+    customer gets a message and the check-and-pay page again, which shows the order without the voucher.
     """
     from lfs.core.utils import import_symbol
     from lfs.order.utils import VoucherUsedUp, add_order
     from lfs.cart.utils import get_cart
+    from lfs.voucher.utils import release_voucher_reservation, reserve_voucher
 
     # Without a cart the order has been placed already, e.g. the form was sent twice: no second order, no
     # payment for nothing; the customer gets the thank-you page of the first one.
@@ -120,6 +123,7 @@ def process_payment(request: HttpRequest) -> HttpResponse:
 
             create_order_time = payment_instance.get_create_order_time()
             if create_order_time == PM_ORDER_IMMEDIATELY:
+                release_voucher_reservation(request)
                 order = add_order(request)
                 payment_instance.order = order
                 result = payment_instance.process()
@@ -129,9 +133,12 @@ def process_payment(request: HttpRequest) -> HttpResponse:
                 order_submitted.send(sender=order, request=request)
                 return result
             else:
+                if not reserve_voucher(request):
+                    raise VoucherUsedUp()
                 payment_instance.cart = cart
                 return payment_instance.process()
         else:
+            release_voucher_reservation(request)
             order = add_order(request)
             order_submitted.send(sender=order, request=request)
             return redirect(reverse("lfs_thank_you"))

@@ -12,6 +12,9 @@ from lfs.voucher.settings import ABSOLUTE
 from lfs.voucher.settings import PERCENTAGE
 from lfs.voucher.settings import MESSAGES
 
+# How long a voucher reserved before a payment at a provider stays reserved for the customer.
+RESERVATION_MINUTES = 30
+
 
 class VoucherOptions(models.Model):
     """Stores misc voucher options"""
@@ -156,10 +159,15 @@ class Voucher(models.Model):
         return redeemed == 1
 
     def is_effective(self, request, cart):
-        """Returns True if the voucher is effective."""
+        """Returns True if the voucher is effective.
+
+        The usage limit is not checked while ``cart`` holds a reservation of the voucher: the customer may have paid
+        with it at a provider already, see ``VoucherReservation``.
+        """
         if self.active is False:
             return (False, MESSAGES[1])
-        if (self.limit > 0) and (self.used_amount >= self.limit):
+        reserved = VoucherReservation.objects.filter(voucher=self, cart=cart).exists()
+        if (self.limit > 0) and (self.used_amount >= self.limit) and not reserved:
             return (False, MESSAGES[2])
         if self.start_date > datetime.date.today():
             return (False, MESSAGES[3])
@@ -177,3 +185,20 @@ class Voucher(models.Model):
     def is_percentage(self):
         """Returns True if voucher is percentage."""
         return self.kind_of == PERCENTAGE
+
+
+class VoucherReservation(models.Model):
+    """A use of a voucher held for a cart while its customer pays at a provider before the order is created.
+
+    Created when the payment starts (``lfs.voucher.utils.reserve_voucher``). For ``RESERVATION_MINUTES`` after
+    ``created`` the use counts as taken for every other cart. The order created after the payment counts the use and
+    deletes the reservation, even after it expired, because the customer has paid with the voucher. A cart holds at
+    most one reservation; it is deleted with the cart or the voucher.
+    """
+
+    voucher = models.ForeignKey(Voucher, models.CASCADE, related_name="reservations")
+    cart = models.OneToOneField("cart.Cart", models.CASCADE, related_name="voucher_reservation")
+    created = models.DateTimeField(default=timezone.now)
+
+    def __str__(self) -> str:
+        return f"{self.voucher} for cart {self.cart_id}"
