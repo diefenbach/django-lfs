@@ -47,22 +47,49 @@ def test_without_settings_the_dashboard_shows_the_default_tiles_in_their_order(m
     assert not DashboardSettings.objects.exists()
 
 
-def test_the_customize_mode_lists_every_tile_with_a_switch_and_a_handle(manager, admin_user):
+def test_the_customize_mode_shows_every_tile_with_a_switch_and_a_handle(manager, admin_user):
     DashboardSettings.objects.create(user=admin_user, tiles=["top-products", "open-orders"])
 
     response = manager.get(reverse("lfs_manage_dashboard_customize"))
 
+    # The tiles themselves, visible ones first in their order, hidden ones after them in their section.
+    assert shown(response) == {
+        "todo": ["open-orders", "reviews-to-moderate", "out-of-stock", "due-rating-mails"],
+        "status": [
+            "top-products",
+            "revenue-today",
+            "revenue-month",
+            "revenue-year",
+            "average-order-value",
+            "revenue-per-day",
+            "revenue-per-month",
+            "latest-orders",
+        ],
+    }
     content = response.content.decode()
     for tile in TILES:
-        assert f'value="{tile.key}"' in content
-        assert str(tile.title) in content
+        assert f'id="{tile.key}"' in content
     assert content.count('class="bi bi-grip-vertical') == len(TILES)
-    # Visible tiles come first, in their order, and are switched on; hidden ones follow, switched off.
-    status = content.split('data-section="status"')[1]
-    assert status.index('value="top-products"') < status.index('value="revenue-today"')
+    # Only the visible tiles are switched on.
     assert 'value="top-products" checked' in content
     assert 'value="open-orders" checked' in content
     assert 'value="revenue-today" checked' not in content
+    assert content.count(" checked") == 2
+
+
+def test_the_customize_mode_shows_a_tile_whose_condition_is_not_met(manager):
+    # No product manages its stock, so the dashboard hides "Out of stock"; to switch it, it must be there.
+    content = manager.get(reverse("lfs_manage_dashboard_customize")).content.decode()
+
+    assert 'id="out-of-stock"' in content
+    assert 'value="out-of-stock" checked' in content
+
+
+def test_the_dashboard_itself_has_no_switches_or_handles(manager):
+    content = dashboard(manager).content.decode()
+
+    assert 'name="tiles"' not in content
+    assert "bi-grip-vertical" not in content
 
 
 def test_saving_stores_the_visible_tiles_in_their_order_and_shows_them(manager, admin_user):
@@ -164,14 +191,6 @@ def test_hidden_tiles_are_not_computed(manager, admin_user, mocker):
 
     assert reviews.call_count == 1
     assert [spy.call_count for spy in computed] == [0] * len(computed)
-
-
-def test_the_customize_mode_computes_no_tile(manager, mocker):
-    spies = [mocker.spy(services, name) for name in ("get_open_orders", "get_period_revenue", "get_top_products")]
-
-    manager.get(reverse("lfs_manage_dashboard_customize"))
-
-    assert [spy.call_count for spy in spies] == [0, 0, 0]
 
 
 @pytest.mark.parametrize(

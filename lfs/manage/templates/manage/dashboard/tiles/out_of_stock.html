@@ -1,12 +1,13 @@
 {% load i18n lfs_tags %}
-{% if data.count is not None %}
+{% if data.count is not None or editing %}
 <div class="col-md-6 col-xl-3 mb-4">
     <section id="{{ tile.key }}" class="card border-0 shadow-sm h-100">
-        <div class="card-header bg-primary-subtle">
+        <div class="card-header bg-primary-subtle d-flex align-items-center gap-2">
             <h3 class="h6 card-title mb-0"><i class="bi bi-box-seam me-1"></i>{{ tile.title }}</h3>
+            {% include "manage/dashboard/tile_controls.html" %}
         </div>
         <div class="card-body">
-            <p class="h3 fw-bold">{{ data.count|floatformat:"0g" }}</p>
+            <p class="h3 fw-bold">{% if data.count is None %}–{% else %}{{ data.count|floatformat:"0g" }}{% endif %}</p>
             <p class="small text-muted mb-1">{% trans 'Products that manage their stock and have none left.' %}</p>
             <a href="{% url 'lfs_manage_products_list' %}">{% trans 'Show products' %}</a>
         </div>

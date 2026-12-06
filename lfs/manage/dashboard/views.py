@@ -17,61 +17,57 @@ from lfs.manage.dashboard.tiles import SECTIONS, TILES, Tile, get_visible_tiles,
 
 
 class ShownTile(TypedDict):
-    """A tile with the data of its snippet."""
+    """A tile with the data of its snippet and whether the user sees it (in the customize mode hidden tiles are
+    shown too)."""
 
     tile: Tile
     data: Mapping[str, object]
+    visible: bool
 
 
 class ShownSection(TypedDict):
-    """A section of the dashboard with its heading and the tiles shown in it."""
+    """A section of the dashboard with its heading and its tiles."""
 
     key: str
     title: Promise
     tiles: list[ShownTile]
 
 
-class EditedTile(TypedDict):
-    """A tile in the customize mode and whether the user sees it."""
-
-    tile: Tile
-    visible: bool
-
-
-class EditedSection(TypedDict):
-    """A section in the customize mode with all its tiles: the visible ones first, in their order."""
-
-    key: str
-    title: Promise
-    tiles: list[EditedTile]
-
-
-def _sections(request: HttpRequest) -> list[ShownSection]:
-    """The sections with the tiles the user sees; only their data is computed."""
+def _sections(request: HttpRequest, editing: bool = False) -> list[ShownSection]:
+    """The sections with the tiles the user sees, in their order; only their data is computed. ``editing`` adds the
+    hidden tiles after the visible ones of each section, so they can be switched on."""
     visible = get_visible_tiles(request.user)
+    shown = [(tile, True) for tile in visible]
+    if editing:
+        shown += [(tile, False) for tile in TILES if tile not in visible]
     return [
         {
             "key": key,
             "title": title,
-            "tiles": [{"tile": tile, "data": tile.get_data(request)} for tile in visible if tile.section == key],
+            "tiles": [
+                {"tile": tile, "data": tile.get_data(request), "visible": is_visible}
+                for tile, is_visible in shown
+                if tile.section == key
+            ],
         }
         for key, title in SECTIONS
     ]
 
 
-def _render_tiles(request: HttpRequest) -> HttpResponse:
-    return render(request, "manage/dashboard/tiles.html", {"sections": _sections(request)})
+def _render_tiles(request: HttpRequest, editing: bool = False) -> HttpResponse:
+    return render(request, "manage/dashboard/tiles.html", {"sections": _sections(request, editing), "editing": editing})
 
 
 @permission_required("core.manage_shop")
 def dashboard(request: HttpRequest, template_name: str = "manage/dashboard/dashboard.html") -> HttpResponse:
     """Shows the dashboard with the tiles the user chose. The figures come from ``lfs.manage.dashboard.services``."""
-    return render(request, template_name, {"sections": _sections(request)})
+    return render(request, template_name, {"sections": _sections(request), "editing": False})
 
 
 @permission_required("core.manage_shop")
 def customize(request: HttpRequest) -> HttpResponse:
-    """GET shows the customize mode: every tile with a switch and a drag handle, computing no tile.
+    """GET shows the customize mode: the dashboard with every tile, each with a switch and a drag handle; hidden
+    tiles follow the visible ones of their section.
 
     POST stores the posted ``tiles`` keys as the user's visible tiles in their order and returns the dashboard's
     tiles. An unknown key is refused with 400 and nothing is stored.
@@ -82,19 +78,7 @@ def customize(request: HttpRequest) -> HttpResponse:
         except ValueError:
             return HttpResponseBadRequest("Unknown dashboard tile")
         return _render_tiles(request)
-
-    visible = get_visible_tiles(request.user)
-    hidden = [tile for tile in TILES if tile not in visible]
-    sections: list[EditedSection] = [
-        {
-            "key": key,
-            "title": title,
-            "tiles": [{"tile": tile, "visible": True} for tile in visible if tile.section == key]
-            + [{"tile": tile, "visible": False} for tile in hidden if tile.section == key],
-        }
-        for key, title in SECTIONS
-    ]
-    return render(request, "manage/dashboard/customize.html", {"sections": sections})
+    return _render_tiles(request, editing=True)
 
 
 @permission_required("core.manage_shop")

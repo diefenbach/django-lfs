@@ -1,8 +1,9 @@
 {% load i18n lfs_tags %}
 <div class="col-md-6 mb-4">
     <section id="{{ tile.key }}" class="card border-0 shadow-sm h-100">
-        <div class="card-header bg-primary-subtle">
+        <div class="card-header bg-primary-subtle d-flex align-items-center gap-2">
             <h3 class="h6 card-title mb-0">{{ tile.title }}</h3>
+            {% include "manage/dashboard/tile_controls.html" %}
         </div>
         <div class="card-body">
             {% if data.products %}

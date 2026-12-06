@@ -41,42 +41,45 @@ def test_dashboard_shows_the_figures_and_its_links_lead_to_the_lists(manager_pag
     expect(page).to_have_url(f"/manage/product/{rose_bush.id}/data/")
 
 
-def drag_above(page: Page, source: Locator, target: Locator) -> None:
-    """Drags ``source`` by its handle to the upper edge of ``target``, so that it lands above it.
+def column(page: Page, key: str) -> Locator:
+    """The column of the dashboard tile ``key``: what SortableJS moves."""
+    return page.locator(f"#{key}").locator("xpath=..")
+
+
+def drag_before(page: Page, source: Locator, target: Locator) -> None:
+    """Drags the tile column ``source`` by its handle onto the left edge of ``target``, so that it lands before it.
 
     The mouse moves in steps: SortableJS only moves an item when it sees the pointer pass over the other items. Both
-    must be in the viewport, clear of the sticky header and the footer, so the list is scrolled to the middle first.
+    must be in the viewport (the test's window is tall enough for the whole dashboard).
     """
-    source.locator("xpath=..").evaluate("list => list.scrollIntoView({block: 'center'})")
     start = source.locator(".handle").bounding_box()
     end = target.bounding_box()
     assert start is not None and end is not None
     page.mouse.move(start["x"] + start["width"] / 2, start["y"] + start["height"] / 2)
     page.mouse.down()
-    x, y = end["x"] + end["width"] / 2, end["y"] + 2
-    page.mouse.move(x, y, steps=20)
+    x, y = end["x"] + 20, end["y"] + end["height"] / 2
+    page.mouse.move(x, y, steps=30)
     # SortableJS moves no item while it animates the last move, so the pointer keeps wiggling over the target until
-    # the item lies above it; released earlier, the drag is lost.
-    above = "([source, target]) => !!(source.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING)"
+    # the item lies before it; released earlier, the drag is lost.
+    before = "([source, target]) => !!(source.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING)"
     handles = [source.element_handle(), target.element_handle()]
     for wiggle in range(20):
-        if page.evaluate(above, handles):
+        if page.evaluate(before, handles):
             break
         page.wait_for_timeout(50)
-        page.mouse.move(x, y + wiggle % 2 + 1)
-    assert page.evaluate(above, handles)
+        page.mouse.move(x + wiggle % 2 + 1, y)
+    assert page.evaluate(before, handles)
     page.mouse.up()
 
 
 def test_manager_hides_and_sorts_tiles_and_resets_them(manager_page: Page, manager) -> None:
     page = manager_page
-    page.set_viewport_size({"width": 1400, "height": 1000})  # room for the whole list of tiles to drag in
+    page.set_viewport_size({"width": 1400, "height": 2000})  # the whole dashboard fits, so no scrolling while dragging
     page.goto("/manage/dashboard/")
 
     page.get_by_role("button", name="Customize").click()
     page.get_by_role("switch", name="Revenue today").uncheck()
-    status = page.locator('[data-section="status"]')
-    drag_above(page, status.locator("li", has_text="Top products"), status.locator("li", has_text="Revenue today"))
+    drag_before(page, column(page, "top-products"), column(page, "revenue-today"))
     page.get_by_role("button", name="Save").click()
 
     expect(page.get_by_role("button", name="Customize")).to_be_visible()
