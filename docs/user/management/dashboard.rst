@@ -40,8 +40,9 @@ one to four columns. Cells may stay free, and the tiles do not move up into them
 follow each other in the order of the grid, row by row: on a medium screen a tile of one column takes half the
 width and a wider one the whole width; on a small screen every tile takes the whole width.
 
-Until a user customizes it, the dashboard shows all the tiles described below: the greeting at the top left, the
-charts and lists two columns wide, and the two charts side by side in one row.
+Until a user customizes it, the dashboard shows the tiles described below, except ``Top products of the last 30
+days``, which is off until you switch it on: the greeting at the top left, the charts and lists two columns wide, and
+the two charts side by side in one row.
 
 ``Customize``
     At the top right of the dashboard: switches into the customize mode. A sidebar on the right lists every tile
@@ -145,7 +146,7 @@ Latest orders
 
 Top products of the last 30 days
     The 5 products sold most often in the last 30 days, by quantity, among orders that count as revenue. Products
-    with the same quantity are ordered by name. Click a row to open the product.
+    with the same quantity are ordered by name. Click a row to open the product. Off by default.
 
 New customers of the last 30 days
     The number of customers who registered in the shop in the last 30 days including today. Customers who order

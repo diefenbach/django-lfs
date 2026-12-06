@@ -9,6 +9,7 @@ from playwright.sync_api import Locator, Page, expect
 
 from lfs.addresses.models import Address
 from lfs.catalog.models import Product
+from lfs.manage.dashboard.tiles import TILES, switch_tiles
 from lfs.manage.models import DashboardSettings
 from lfs.order.models import Order, OrderItem
 from lfs.order.settings import PAID, SUBMITTED
@@ -21,9 +22,12 @@ def order(state: int, price: float, number: str, product: Product) -> Order:
     return o
 
 
-def test_dashboard_shows_the_figures_and_its_links_lead_to_the_lists(manager_page: Page, rose_bush: Product) -> None:
+def test_dashboard_shows_the_figures_and_its_links_lead_to_the_lists(
+    manager_page: Page, manager, rose_bush: Product
+) -> None:
     paid = order(PAID, 100, "LFS-1", rose_bush)
     order(SUBMITTED, 25, "LFS-2", rose_bush)
+    switch_tiles(manager, [tile.key for tile in TILES])  # also the top products, which are off by default
     page = manager_page
 
     page.goto("/manage/dashboard/")
@@ -91,6 +95,11 @@ def test_manager_lays_out_the_dashboard_on_its_grid(manager_page: Page, manager)
 
     page.get_by_role("button", name="Customize").click()
     expect(page.locator("#dashboard-sidebar")).to_be_visible()
+
+    # A tile switched on goes into the first free cells it fits into: the top products, off by default, below the rest.
+    page.locator("#dashboard-sidebar").get_by_role("switch", name="Top products of the last 30 days").check()
+    expect(cell(page, "top-products")).to_have_attribute("data-row", "4")
+    expect(cell(page, "top-products")).to_have_attribute("data-col", "0")
 
     # A tile dropped on a free cell stands there; its old cells stay free, nothing moves up.
     drag(page, "top-products", free_cell(page, 5, 0))
@@ -162,7 +171,7 @@ def test_manager_lays_out_the_dashboard_on_its_grid(manager_page: Page, manager)
     modal.get_by_role("button", name="Restore default").click()
     expect(modal).to_be_hidden()
 
-    expect(cell(page, "top-products")).to_have_attribute("data-row", "4")
+    expect(cell(page, "top-products")).to_have_count(0)
     expect(cell(page, "new-customers")).to_have_attribute("data-row", "2")
     assert not DashboardSettings.objects.filter(user=manager).exists()
 

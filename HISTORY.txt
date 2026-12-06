@@ -12,7 +12,7 @@ Added
   narrower by dragging their left or right edge. ``Default`` restores the default layout. The layout is stored per
   user in the new model ``lfs.manage.models.DashboardSettings`` (run ``migrate``). Tiles are entries of
   ``lfs.manage.dashboard.tiles.TILES``; see the how-to "How to add a dashboard tile". The dashboard computes only the
-  tiles a user sees. By default all tiles are shown, the two revenue charts side by side.
+  tiles a user sees. By default all tiles but the top products are shown, the two revenue charts side by side.
 * Management: a dashboard tile "New customers of the last 30 days".
 * Management: a dashboard tile "Greeting" at the top left: a greeting by the time of day, the weather at the shop's
   new field ``City`` (from Open-Meteo, cached for half an hour) and what is to do today.

@@ -16,6 +16,7 @@ from lfs.addresses.models import Address
 from lfs.catalog.models import Product
 from lfs.catalog.settings import PRODUCT_WITH_VARIANTS, VARIANT
 from lfs.customer.models import Customer
+from lfs.manage.dashboard.tiles import TILES, switch_tiles
 from lfs.marketing.models import OrderRatingMail
 from lfs.order.models import Order, OrderItem
 from lfs.order.settings import (
@@ -347,7 +348,17 @@ def test_lists_the_last_10_orders_without_customer_data(manager):
         assert personal not in content
 
 
-def test_lists_the_top_5_products_of_the_last_30_days_by_quantity(manager):
+def show_all_tiles(user: User) -> None:
+    """Switches on every tile, also those that are off by default, such as the top products."""
+    switch_tiles(user, [t.key for t in TILES])
+
+
+def test_top_products_is_not_shown_until_the_manager_switches_it_on(manager):
+    assert "top-products" not in [item["tile"].key for item in get(manager).context["tiles"]]
+
+
+def test_lists_the_top_5_products_of_the_last_30_days_by_quantity(manager, admin_user):
+    show_all_tiles(admin_user)
     lamp, chair, desk, sofa, bed, rug, vase = (
         product(n) for n in ("Lamp", "Chair", "Desk", "Sofa", "Bed", "Rug", "Vase")
     )
@@ -369,7 +380,8 @@ def test_lists_the_top_5_products_of_the_last_30_days_by_quantity(manager):
     assert f'href="{reverse("lfs_manage_product_data", kwargs={"id": chair.pk})}"' in response.content.decode()
 
 
-def test_an_empty_shop_shows_empty_states(manager):
+def test_an_empty_shop_shows_empty_states(manager, admin_user):
+    show_all_tiles(admin_user)
     response = get(manager)
 
     assert tile(response, "open-orders")["open_orders"] == [
@@ -395,7 +407,8 @@ def test_an_empty_shop_shows_empty_states(manager):
     assert "No products sold in the last 30 days." in content
 
 
-def test_needs_few_queries_however_many_orders_there_are(manager, django_assert_max_num_queries):
+def test_needs_few_queries_however_many_orders_there_are(manager, admin_user, django_assert_max_num_queries):
+    show_all_tiles(admin_user)  # the most a dashboard can compute
     lamp = product("Lamp", manage_stock_amount=True, stock_amount=0)
     for i in range(20):
         order(PAID, 10, local(2026, 12, 1, 9, i), items=[(lamp, 1)])

@@ -9,8 +9,7 @@ from django.contrib.auth.models import User
 from django.urls import reverse
 
 from lfs.manage.dashboard import services
-from lfs.manage.dashboard import tiles
-from lfs.manage.dashboard.tiles import TILES, Tile
+from lfs.manage.dashboard.tiles import TILES
 from lfs.manage.models import DashboardSettings
 
 pytestmark = pytest.mark.django_db
@@ -31,7 +30,6 @@ DEFAULT_LAYOUT = {
     "latest-orders": (2, 2),
     "revenue-per-day": (3, 0),  # the two charts side by side
     "revenue-per-month": (3, 2),
-    "top-products": (4, 0),
 }
 
 
@@ -80,11 +78,8 @@ def test_without_settings_the_dashboard_shows_the_default_layout(manager):
     assert not DashboardSettings.objects.exists()
 
 
-def test_a_tile_that_is_off_by_default_is_not_shown(manager, monkeypatch):
-    extra = Tile("extra", "Extra", "manage/dashboard/tiles/new_customers.html", lambda request: {"count": 0})
-    monkeypatch.setattr(tiles, "TILES", [*tiles.TILES, extra])
-
-    assert "extra" not in layout(dashboard(manager))
+def test_a_tile_that_is_off_by_default_is_not_shown(manager):
+    assert "top-products" not in layout(dashboard(manager))
 
 
 def test_each_tile_stands_in_its_cell(manager, admin_user):
@@ -222,9 +217,9 @@ def test_invalid_stored_entries_are_ignored(manager, admin_user):
 
 
 def test_moving_a_tile_to_a_free_cell_leaves_its_old_cells_free(manager, admin_user):
-    response = move(manager, "top-products", 5, 0)
+    response = move(manager, "latest-orders", 4, 0)
 
-    expected = {**DEFAULT_LAYOUT, "top-products": (5, 0)}
+    expected = {**DEFAULT_LAYOUT, "latest-orders": (4, 0)}
     assert stored_layout(admin_user) == expected
     assert layout(response) == expected
     assert layout(dashboard(manager)) == expected
@@ -366,12 +361,12 @@ def test_a_widened_tile_takes_the_free_cells_to_its_right(manager, admin_user):
 def test_a_widened_tile_pushes_the_tiles_in_its_way_down_to_the_next_free_cells(manager, admin_user):
     resize(manager, "greeting", 0, 4)
 
-    # Each into the next free cells behind its place: the two free cells of row 4, then a new row.
+    # Each into the next free cells behind its place: the grid is full, so into a new row at the bottom.
     expected = {
         **DEFAULT_LAYOUT,
-        "open-orders": (4, 2),
-        "reviews-to-moderate": (4, 3),
-        "out-of-stock": (5, 0),
+        "open-orders": (4, 0),
+        "reviews-to-moderate": (4, 1),
+        "out-of-stock": (4, 2),
     }
     assert stored_layout(admin_user) == expected
     assert stored_widths(admin_user)["greeting"] == 4
@@ -397,7 +392,7 @@ def test_a_widened_tile_makes_its_neighbour_narrower(manager, admin_user):
 def test_a_neighbour_without_cells_left_moves_on_with_its_width(manager, admin_user):
     resize(manager, "revenue-per-day", 0, 4)
 
-    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "revenue-per-month": (4, 2)}
+    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "revenue-per-month": (4, 0)}
     assert stored_widths(admin_user)["revenue-per-month"] == 2
 
 
@@ -415,7 +410,7 @@ def test_a_tile_growing_to_the_left_makes_its_neighbour_there_narrower(manager, 
 def test_a_tile_growing_to_the_left_keeps_its_right_edge_and_pushes_a_covered_neighbour(manager, admin_user):
     resize(manager, "revenue-year", 2, 2)
 
-    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "revenue-year": (1, 2), "revenue-month": (4, 2)}
+    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "revenue-year": (1, 2), "revenue-month": (4, 0)}
 
 
 def test_moving_and_switching_keep_the_width_of_a_tile(manager, admin_user):

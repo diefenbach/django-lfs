@@ -166,7 +166,6 @@ TILES: list[Tile] = [
         _("Top products of the last 30 days"),
         _SNIPPETS + "top_products.html",
         _top_products,
-        default=True,
         width=2,
     ),
 ]
