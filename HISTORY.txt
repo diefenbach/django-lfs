@@ -4,6 +4,14 @@ HISTORY
 1.9.1 (unreleased)
 ==================
 
+Added
+
+* Management: each user chooses which dashboard tiles they see and in which order. ``Customize`` on the dashboard
+  shows every tile with a switch and a drag handle; ``Reset`` restores the default tiles. The choice is stored per
+  user in the new model ``lfs.manage.models.DashboardSettings`` (run ``migrate``). Tiles are entries of
+  ``lfs.manage.dashboard.tiles.TILES``; see the how-to "How to add a dashboard tile". The dashboard computes only the
+  tiles a user sees.
+
 Changed
 
 * The translations of the shop and the management are complete in all languages: Chinese (simplified and

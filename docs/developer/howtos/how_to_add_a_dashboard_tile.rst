@@ -1,0 +1,81 @@
+.. _how_to_add_a_dashboard_tile:
+
+===========================
+How to add a dashboard tile
+===========================
+
+The tiles of the management dashboard are entries of the list ``TILES`` in ``lfs/manage/dashboard/tiles.py``. Each
+user chooses which of them they see and in which order (stored in ``lfs.manage.models.DashboardSettings``); the
+dashboard computes only the data of the tiles a user sees. A tile needs four things.
+
+1. A data function
+==================
+
+Add a function to ``lfs/manage/dashboard/services.py`` that computes the figures with a few aggregate queries,
+independent of how many orders or products the shop has. Describe what it returns with a ``TypedDict``::
+
+    def get_new_customers() -> int:
+        """Returns the number of customers registered in the last 30 days."""
+        since = timezone.localtime() - datetime.timedelta(days=30)
+        return Customer.objects.filter(user__date_joined__gte=since).count()
+
+2. A snippet
+============
+
+Add a template to ``lfs/manage/templates/manage/dashboard/tiles/``. It is rendered with ``tile`` (the ``Tile``) and
+``data`` (what the tile's ``get_data`` returns) and brings its own column, so it decides its width. Use
+``tile.key`` as the id of the card and ``tile.title`` as its heading:
+
+.. code-block:: html+django
+
+    {% load i18n %}
+    <div class="col-md-6 col-xl-3 mb-4">
+        <section id="{{ tile.key }}" class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-primary-subtle">
+                <h3 class="h6 card-title mb-0">{{ tile.title }}</h3>
+            </div>
+            <div class="card-body">
+                <p class="h3 fw-bold">{{ data.count|floatformat:"0g" }}</p>
+            </div>
+        </section>
+    </div>
+
+A tile that has nothing to show under some condition renders nothing then, as ``out_of_stock.html`` does when no
+product manages its stock.
+
+3. An entry in ``TILES``
+========================
+
+Add a ``Tile`` to ``TILES`` in ``lfs/manage/dashboard/tiles.py`` with a function that turns the request into the
+data of the snippet::
+
+    def _new_customers(request: HttpRequest) -> Mapping[str, object]:
+        return {"count": services.get_new_customers()}
+
+
+    TILES: list[Tile] = [
+        ...
+        Tile("new-customers", _("New customers"), "status", _SNIPPETS + "new_customers.html", _new_customers),
+    ]
+
+``key``
+    Stored in the settings of every user who customizes the dashboard, so it must never change. Keys of tiles that
+    no longer exist are ignored.
+
+``section``
+    ``"todo"`` (``To do``) or ``"status"`` (``How it is going``). Users sort tiles only within their section.
+
+``default``
+    ``True`` shows the tile to users who never customized their dashboard. Leave it ``False`` for a new tile, so
+    the dashboard of existing shops does not change; users switch it on with ``Customize``. Users who already
+    customized their dashboard see a new tile only after switching it on, whatever its default.
+
+The position in ``TILES`` is the tile's place in the default order and in the customize mode.
+
+4. Tests and documentation
+==========================
+
+Test the tile through a request to the dashboard (see ``lfs/manage/tests/dashboard/``): the figures in the tile's
+``data``, what the snippet shows, invalid and empty cases, and that the number of queries does not grow with the
+data. Describe the tile in the user documentation of the dashboard (``docs/user/management/dashboard.rst``) and
+translate its texts.

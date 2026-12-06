@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-lfs 1.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 14:26+0100\n"
+"POT-Creation-Date: 2026-12-06 15:22+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: django-lfs\n"
 "Language: de\n"
@@ -92,6 +92,59 @@ msgid ""
 msgstr ""
 "In einem schmalen Fenster klappt der Header zu einem Button zusammen, der"
 " die Menüs und Links öffnet."
+
+msgid "Customizing the dashboard"
+msgstr "Das Dashboard anpassen"
+
+msgid ""
+"Each user chooses which tiles they see and in which order; this changes "
+"only their own dashboard. Until a user customizes it, the dashboard shows"
+" all tiles described below in this order."
+msgstr ""
+"Jeder Benutzer wählt, welche Kacheln er sieht und in welcher Reihenfolge; "
+"das ändert nur sein eigenes Dashboard. Solange ein Benutzer es nicht "
+"anpasst, zeigt das Dashboard alle unten beschriebenen Kacheln in dieser "
+"Reihenfolge."
+
+msgid "``Customize``"
+msgstr "``Anpassen``"
+
+msgid ""
+"At the top right of the dashboard: lists the tiles of each section, ``To "
+"do`` and ``How it is going``, with a switch and a handle. Switch on the "
+"tiles you want to see, and drag a tile by its handle to change its place "
+"within its section."
+msgstr ""
+"Oben rechts im Dashboard: listet die Kacheln jedes Abschnitts, ``Zu "
+"erledigen`` und ``Wie es läuft``, mit einem Schalter und einem Griff auf. "
+"Schalten Sie die Kacheln ein, die Sie sehen möchten, und ziehen Sie eine "
+"Kachel an ihrem Griff, um ihren Platz innerhalb ihres Abschnitts zu ändern."
+
+msgid "``Save``"
+msgstr "``Speichern``"
+
+msgid "Stores your choice and shows the dashboard with it."
+msgstr "Speichert Ihre Auswahl und zeigt das Dashboard damit an."
+
+msgid "``Reset``"
+msgstr "``Zurücksetzen``"
+
+msgid "Restores the default tiles in their default order."
+msgstr "Stellt die Standardkacheln in ihrer Standardreihenfolge wieder her."
+
+msgid "``Cancel``"
+msgstr "``Abbrechen``"
+
+msgid "Leaves the customize mode without saving."
+msgstr "Verlässt das Anpassen, ohne zu speichern."
+
+msgid ""
+"A tile with a condition, such as ``Out of stock``, stays hidden while its"
+" condition is not met, even when it is switched on."
+msgstr ""
+"Eine Kachel mit einer Bedingung, etwa ``Nicht vorrätig``, bleibt "
+"ausgeblendet, solange ihre Bedingung nicht erfüllt ist, auch wenn sie "
+"eingeschaltet ist."
 
 msgid "To do"
 msgstr "Zu erledigen"
@@ -234,9 +287,6 @@ msgstr ""
 "verglichen. Fahren Sie mit der Maus über einen Monat oder öffnen Sie "
 "``Werte anzeigen`` für eine Tabelle aller Monate."
 
-msgid "Lists"
-msgstr "Listen"
-
 msgid "Latest orders"
 msgstr "Neueste Bestellungen"
 
@@ -260,4 +310,7 @@ msgstr ""
 "Menge, unter den Bestellungen, die als Umsatz zählen. Produkte mit "
 "gleicher Menge sind nach Name sortiert. Klicken Sie auf ein Produkt, um "
 "es zu öffnen."
+
+#~ msgid "Lists"
+#~ msgstr "Listen"
 

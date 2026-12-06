@@ -31,6 +31,29 @@ User menu
 
 On a narrow window the header folds into a button that opens the menus and links.
 
+Customizing the dashboard
+=========================
+
+Each user chooses which tiles they see and in which order; this changes only their own dashboard. Until a user
+customizes it, the dashboard shows all tiles described below in this order.
+
+``Customize``
+    At the top right of the dashboard: lists the tiles of each section, ``To do`` and ``How it is going``, with a
+    switch and a handle. Switch on the tiles you want to see, and drag a tile by its handle to change its place
+    within its section.
+
+``Save``
+    Stores your choice and shows the dashboard with it.
+
+``Reset``
+    Restores the default tiles in their default order.
+
+``Cancel``
+    Leaves the customize mode without saving.
+
+A tile with a condition, such as ``Out of stock``, stays hidden while its condition is not met, even when it is
+switched on.
+
 To do
 =====
 
@@ -80,9 +103,6 @@ Revenue per month against the previous year
     A pair of columns for each of the last 12 months including this one: the blue column is the month's revenue, the
     grey one next to it the same month a year earlier. This month runs up to now and is compared with the same month
     a year earlier up to the same moment. Hover over a month or open ``Show values`` for a table of all months.
-
-Lists
-=====
 
 Latest orders
     The 10 newest orders of any state with number, date, total and state. Click a number to open the order. The list

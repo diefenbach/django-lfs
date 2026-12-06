@@ -7,6 +7,16 @@ Upgrade notes
 Below is a description of changes that are useful to know about when upgrading LFS to a newer version. The full
 list of changes is in the :doc:`release_notes`.
 
+Upgrading from 1.9.0 to 1.9.1
+=============================
+
+#. Run ``python manage.py migrate``: LFS 1.9.1 adds a table for the dashboard settings of each user (``manage.0001``).
+
+#. Each dashboard tile has its own template in ``manage/dashboard/tiles/``; ``manage/dashboard/dashboard.html`` only
+   includes ``manage/dashboard/tiles.html``, and ``manage/dashboard/revenue_tile.html`` is now
+   ``manage/dashboard/tiles/revenue.html``. If your project overrides one of them, move your changes to the new
+   templates.
+
 Upgrading from 1.8 to 1.9
 =========================
 
