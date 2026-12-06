@@ -99,6 +99,30 @@ PM_ORDER_IMMEDIATELY
 PM_ORDER_ACCEPTED
     The order is created when the payment has been processed and accepted.
 
+Vouchers with a usage limit
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+When ``get_create_order_time`` returns ``PM_ORDER_ACCEPTED`` the customer pays
+before the order exists. So that the order created after the payment gets the
+voucher the customer paid with, LFS reserves the cart's voucher for 30 minutes
+before it calls ``process``; meanwhile other customers cannot take its last use.
+If the voucher is used up, LFS does not call ``process`` and shows the check and
+pay page again with a message.
+
+``lfs.order.utils.add_order(request)``, called after the payment, counts a
+reserved voucher even when the reservation has expired, so it never fails
+because of the voucher. Your module has to:
+
+* call ``lfs.voucher.utils.release_voucher_reservation(request)`` when the
+  customer cancels the payment at the provider, so the voucher is free for
+  others at once instead of after 30 minutes;
+
+* call ``lfs.voucher.utils.reserve_voucher(request)`` itself if it starts the
+  payment in a view of its own instead of in ``process`` (e.g. creates a
+  payment at the provider through an AJAX call). It returns ``False`` when the
+  voucher is used up; then do not start the payment and send the customer back
+  to the check and pay page, which shows the order without the voucher.
+
 Add the ``get_pay_link`` method
 --------------------------------
 
