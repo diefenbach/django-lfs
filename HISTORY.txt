@@ -1,6 +1,14 @@
 HISTORY
 =======
 
+1.9.1 (unreleased)
+==================
+
+Changed
+
+* Management: in German, the help link leads to the German docs (``https://docs.django-lfs.com/de/``), as long as
+  ``LFS_DOCS`` keeps its default.
+
 1.9.0 (2026-12-06)
 ==================
 

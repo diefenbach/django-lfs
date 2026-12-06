@@ -6,7 +6,16 @@ from lfs.checkout.settings import CHECKOUT_TYPE_ANON
 from lfs.core.utils import get_default_shop
 from django.http import HttpRequest
 from django.urls import reverse
-from lfs.settings import lfs_setting
+from django.utils.translation import get_language
+from lfs.settings import DEFAULTS, lfs_setting
+
+
+def _docs_url() -> str:
+    """Return LFS_DOCS; the public docs in their German build (/de/) when the active language is German."""
+    docs = lfs_setting("LFS_DOCS")
+    if docs == DEFAULTS["LFS_DOCS"] and (get_language() or "").startswith("de"):
+        return docs + "de/"
+    return docs
 
 
 def main(request: HttpRequest) -> dict[str, object]:
@@ -17,7 +26,7 @@ def main(request: HttpRequest) -> dict[str, object]:
         "SHOP": shop,
         "CART": cart,
         "ANON_ONLY": shop.checkout_type == CHECKOUT_TYPE_ANON,
-        "LFS_DOCS": lfs_setting("LFS_DOCS"),
+        "LFS_DOCS": _docs_url(),
     }
     match = request.resolver_match
     if match and match.url_name in {"lfs_shop_view", "lfs_page_view", "lfs_pages", "lfs_contact_form"}:
