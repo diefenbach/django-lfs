@@ -5,7 +5,21 @@
 
 {% block content %}
 <div class="container-fluid mt-4">
-    <h1 class="h2 mb-4">{% trans 'Dashboard' %}</h1>
+    <h1 class="h2 mb-3">{% trans 'Dashboard' %}</h1>
+
+    <!-- Quick links -->
+    <nav class="d-flex flex-wrap gap-2 mb-4" aria-label="{% trans 'Quick links' %}">
+        <a class="btn btn-sm btn-outline-primary" href="{% url 'lfs_manage_orders' %}"><i class="bi bi-receipt me-1" aria-hidden="true"></i>{% trans 'Orders' %}</a>
+        <a class="btn btn-sm btn-outline-primary" href="{% url 'lfs_manage_products' %}"><i class="bi bi-box-seam me-1" aria-hidden="true"></i>{% trans 'Products' %}</a>
+        <a class="btn btn-sm btn-outline-primary" href="{% url 'lfs_manage_categories' %}"><i class="bi bi-diagram-3 me-1" aria-hidden="true"></i>{% trans 'Categories' %}</a>
+        <a class="btn btn-sm btn-outline-primary" href="{% url 'lfs_manage_customers' %}"><i class="bi bi-people me-1" aria-hidden="true"></i>{% trans 'Customers' %}</a>
+        <a class="btn btn-sm btn-outline-primary" href="{% url 'lfs_manage_reviews' %}"><i class="bi bi-chat-square-text me-1" aria-hidden="true"></i>{% trans 'Reviews' %}</a>
+        <a class="btn btn-sm btn-outline-primary" href="{% url 'lfs_manage_voucher_groups' %}"><i class="bi bi-ticket-perforated me-1" aria-hidden="true"></i>{% trans 'Vouchers' %}</a>
+        <a class="btn btn-sm btn-outline-primary" href="{% url 'lfs_manage_discounts' %}"><i class="bi bi-percent me-1" aria-hidden="true"></i>{% trans 'Discounts' %}</a>
+        <a class="btn btn-sm btn-outline-primary" href="{% url 'lfs_manage_pages' %}"><i class="bi bi-file-earmark-text me-1" aria-hidden="true"></i>{% trans 'Pages' %}</a>
+        <a class="btn btn-sm btn-outline-primary" href="{% url 'lfs_manage_shipping' %}"><i class="bi bi-truck me-1" aria-hidden="true"></i>{% trans 'Shipping Methods' %}</a>
+        <a class="btn btn-sm btn-outline-primary" href="{% url 'lfs_manage_shop_data' %}"><i class="bi bi-gear me-1" aria-hidden="true"></i>{% trans 'Preferences' %}</a>
+    </nav>
 
     <!-- What must I do -->
     <h2 class="h4 mb-3 text-muted">{% trans 'To do' %}</h2>

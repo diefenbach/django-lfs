@@ -5940,6 +5940,10 @@ msgstr "Umsatz pro Monat im Vergleich zum Vorjahr"
 msgid "Last 12 months"
 msgstr "Letzte 12 Monate"
 
+#: manage/templates/manage/dashboard/dashboard.html
+msgid "Quick links"
+msgstr "Schnellzugriff"
+
 msgid "Day"
 msgstr "Tag"
 
