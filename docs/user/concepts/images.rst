@@ -31,7 +31,7 @@ Global images are managed on a :doc:`central place
 text field within LFS (e.g. within a :doc:`page </user/concepts/pages>`).
 
 To do that click the image button of the :term:`WYSIWYG` editor, select the image in the dialog, and click
-``Insert``.
+``Insert`` (see :ref:`global_images_management_insert`).
 
 
 See also
