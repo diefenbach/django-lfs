@@ -204,11 +204,13 @@ def reserve(v: Voucher, minutes_ago: int = 0) -> None:
 
 
 class TestStatusAndUsesInTheList:
-    def row(self, html: str, number: str) -> str:
-        """Return the text of the list row of the voucher ``number``, without tags and with single spaces."""
+    def cells(self, html: str, number: str) -> dict[str, str]:
+        """Return the texts of the status, uses and reserved columns in the list row of the voucher ``number``."""
         rows = [r for r in html.split("<tr") if f">{number}<" in r]
         assert len(rows) == 1
-        return " ".join(re.sub(r"<[^>]+>", " ", rows[0].split("</tr>")[0]).split())
+        tds = re.findall(r"<td[^>]*>(.*?)</td>", rows[0].split("</tr>")[0], re.S)
+        texts = [" ".join(re.sub(r"<[^>]+>", " ", td).split()) for td in tds]
+        return dict(zip(["status", "uses", "reserved"], texts[6:9]))
 
     def list_page(self, manager, group: VoucherGroup) -> str:
         return manager.get(tab("lfs_manage_voucher_group_vouchers", group)).content.decode()
@@ -233,32 +235,36 @@ class TestStatusAndUsesInTheList:
         for _ in range(reservations):
             reserve(v)
 
-        row = self.row(self.list_page(manager, xmas), "V1")
-
-        statuses = ["Inactive", "Not valid yet", "Expired", "Used up", "Reserved", "Valid"]
-        assert [s for s in statuses if re.search(rf"\b{s}\b", row)] == [status]
+        assert self.cells(self.list_page(manager, xmas), "V1")["status"] == status
 
     def test_an_expired_reservation_does_not_count(self, manager, xmas):
         v = voucher(xmas, "V1", start_date=TODAY - DAY, end_date=TODAY + DAY)
         reserve(v, minutes_ago=RESERVATION_MINUTES + 1)
 
-        row = self.row(self.list_page(manager, xmas), "V1")
+        assert self.cells(self.list_page(manager, xmas), "V1") == {
+            "status": "Valid",
+            "uses": "0 / 1",
+            "reserved": "\u2013",
+        }
 
-        assert "Valid" in row
-        assert "0 / 1" in row
-        assert "reserved" not in row
-
-    def test_shows_the_uses_with_the_limit_and_the_reservations(self, manager, xmas):
+    def test_shows_the_uses_and_the_reservations_in_their_own_columns(self, manager, xmas):
         reserved = voucher(xmas, "RESERVED", limit=3, used_amount=1)
         reserve(reserved)
         reserve(reserved)
         unlimited = voucher(xmas, "UNLIMITED", limit=0, used_amount=4)
         reserve(unlimited)
+        voucher(xmas, "NONE", limit=2)
 
         page = self.list_page(manager, xmas)
 
-        assert "1 / 3 (2 reserved)" in self.row(page, "RESERVED")
-        assert "4 / \u221e (1 reserved)" in self.row(page, "UNLIMITED")
+        uses_and_reserved = {
+            n: (c["uses"], c["reserved"]) for n in ("RESERVED", "UNLIMITED", "NONE") if (c := self.cells(page, n))
+        }
+        assert uses_and_reserved == {
+            "RESERVED": ("1 / 3", "2"),
+            "UNLIMITED": ("4 / \u221e", "1"),
+            "NONE": ("0 / 2", "\u2013"),
+        }
 
     def test_the_list_takes_the_same_number_of_queries_for_more_vouchers(self, manager, xmas):
         def queries() -> int:

@@ -4988,11 +4988,6 @@ msgstr "Art"
 msgid "Uses"
 msgstr "Nutzungen"
 
-#: manage/templates/manage/voucher/tabs/_vouchers.html
-#, python-format
-msgid "(%(counter)s reserved)"
-msgstr "(%(counter)s reserviert)"
-
 #: voucher/models.py
 msgid "Not valid yet"
 msgstr "Noch nicht gültig"
@@ -5005,7 +5000,7 @@ msgstr "Abgelaufen"
 msgid "Used up"
 msgstr "Aufgebraucht"
 
-#: voucher/models.py
+#: manage/templates/manage/voucher/tabs/_vouchers.html voucher/models.py
 msgid "Reserved"
 msgstr "Reserviert"
 

@@ -92,6 +92,7 @@
                             <th>{% trans "End Date" %}</th>
                             <th>{% trans "Status" %}</th>
                             <th>{% trans "Uses" %}</th>
+                            <th>{% trans "Reserved" %}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -122,10 +123,8 @@
                                 </td>
                                 <td class="text-nowrap">
                                     {{ voucher.used_amount }} / {% if voucher.limit %}{{ voucher.limit }}{% else %}∞{% endif %}
-                                    {% if voucher.reserved %}
-                                        {% blocktrans with counter=voucher.reserved %}({{ counter }} reserved){% endblocktrans %}
-                                    {% endif %}
                                 </td>
+                                <td>{{ voucher.reserved|default:"–" }}</td>
                             </tr>
                         {% endfor %}
                     </tbody>
