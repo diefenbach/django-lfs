@@ -73,9 +73,9 @@ class AverageOrderValue(TypedDict):
 
 
 class DayRevenue(TypedDict):
-    """The revenue of one of the shop's days and of the same day a year earlier, with its column in the chart: it
-    starts at ``x``, its top is at ``y`` and it is ``height`` high; the previous year's line passes the column's
-    middle at ``previous_y``."""
+    """The revenue of one of the shop's days and of the same day a year earlier, with their columns in the chart: the
+    day's group starts at ``x``; ``y`` and ``height`` are this year's column, ``previous_y`` and ``previous_height``
+    the previous year's."""
 
     day: datetime.date
     revenue: float
@@ -84,6 +84,7 @@ class DayRevenue(TypedDict):
     y: int
     height: int
     previous_y: int
+    previous_height: int
 
 
 class DailyRevenue(TypedDict):
@@ -266,6 +267,7 @@ def get_daily_revenue() -> DailyRevenue:
             "y": _chart_y(revenue, best),
             "height": CHART_HEIGHT - CHART_PADDING - _chart_y(revenue, best),
             "previous_y": _chart_y(previous, best),
+            "previous_height": CHART_HEIGHT - CHART_PADDING - _chart_y(previous, best),
         }
         for offset, (day, revenue, previous) in enumerate(rows)
     ]

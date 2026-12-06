@@ -298,7 +298,7 @@ def test_revenue_per_day_of_the_last_30_days(manager):
     assert (days[-1]["y"], days[-1]["height"]) == (6, 48)
     assert days[1]["height"] == 0
     assert days[0]["height"] == round(48 * 70 / 100)
-    assert chart.count("<rect") == 30
+    assert (chart.count("<rect class=\"this-year\""), chart.count("<rect class=\"previous-year\"")) == (30, 30)
     assert chart.count("<title>") == 30
 
 
@@ -338,13 +338,14 @@ def test_revenue_per_day_is_scaled_to_the_best_day_of_both_years(manager):
     assert (revenue["chart_max"], revenue["chart_half"]) == (200, 100)
     # The best day of the previous year reaches the top, this year's best day only half of it.
     assert days[-1]["height"] == 24
-    assert days[-6]["previous_y"] == 6
-    assert days[0]["previous_y"] == 54
+    assert (days[-6]["previous_y"], days[-6]["previous_height"]) == (6, 48)
+    assert days[0]["previous_height"] == 0
     chart = response.content.decode().split('id="revenue-chart"')[1].split("<details")[0]
     assert "200.00 EUR" in chart
-    # The previous year is a line over the columns, through the middle of each day's column.
-    polyline = chart.split("<polyline")[1].split("/>")[0]
-    assert "10,54 " in polyline and "490,6 " in polyline and "590,54" in polyline
+    # Each day has two columns, as the months: the previous year's on the left, this year's on the right.
+    assert '<rect class="previous-year" x="482" y="6" width="8" height="48"' in chart
+    assert '<rect class="this-year" x="590" y="30" width="8" height="24"' in chart
+    assert "<polyline" not in chart
     assert "Sun, 12/06/2026: 100.00 EUR (Previous year: 0.00 EUR)" in chart
     assert "Last 30 days" in chart and "Previous year" in chart
     values = response.content.decode().split('id="revenue-chart"')[1].split("</details>")[0].split("<details")[1]

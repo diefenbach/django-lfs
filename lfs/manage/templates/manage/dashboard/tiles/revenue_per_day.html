@@ -17,11 +17,14 @@
                 <svg role="img" aria-labelledby="revenue-chart-title" viewBox="0 0 600 60" width="100%" class="d-block">
                     <line x1="0" y1="6" x2="600" y2="6" stroke="var(--bs-border-color)" stroke-width="0.5" stroke-dasharray="3 3"/>
                     <line x1="0" y1="30" x2="600" y2="30" stroke="var(--bs-border-color)" stroke-width="0.5" stroke-dasharray="3 3"/>
+                    {# Each day two columns, as the months: the previous year's on the left, this year's on the right. #}
                     {% for day in data.chart.days %}
-                    <rect x="{{ day.x|add:3 }}" y="{{ day.y }}" width="14" height="{{ day.height }}" fill="var(--bs-primary)"><title>{{ day.day|date:"D" }}, {{ day.day|date:"SHORT_DATE_FORMAT" }}: {{ day.revenue|currency }} ({% trans 'Previous year' %}: {{ day.previous|currency }})</title></rect>
+                    <g>
+                        <title>{{ day.day|date:"D" }}, {{ day.day|date:"SHORT_DATE_FORMAT" }}: {{ day.revenue|currency }} ({% trans 'Previous year' %}: {{ day.previous|currency }})</title>
+                        <rect class="previous-year" x="{{ day.x|add:2 }}" y="{{ day.previous_y }}" width="8" height="{{ day.previous_height }}" fill="var(--bs-secondary-bg)" stroke="var(--bs-secondary-color)" stroke-width="0.5"/>
+                        <rect class="this-year" x="{{ day.x|add:10 }}" y="{{ day.y }}" width="8" height="{{ day.height }}" fill="var(--bs-primary)"/>
+                    </g>
                     {% endfor %}
-                    {# The previous year: a line through the middle of each day's column. #}
-                    <polyline class="previous-year" points="{% for day in data.chart.days %}{{ day.x|add:10 }},{{ day.previous_y }} {% endfor %}" fill="none" stroke="var(--bs-secondary-color)" stroke-width="1" stroke-linejoin="round"/>
                     <line x1="0" y1="54" x2="600" y2="54" stroke="var(--bs-border-color)" stroke-width="1"/>
                 </svg>
             </div>
@@ -39,7 +42,7 @@
         </div>
         <div class="small text-muted mt-3 text-end">
             <span class="me-3"><span class="d-inline-block align-middle me-1" style="width: 0.8em; height: 0.8em; background: var(--bs-primary);"></span>{% trans 'Last 30 days' %}</span>
-            <span><span class="d-inline-block align-middle me-1" style="width: 1em; border-top: 1px solid var(--bs-secondary-color);"></span>{% trans 'Previous year' %}</span>
+            <span><span class="d-inline-block align-middle me-1" style="width: 0.8em; height: 0.8em; background: var(--bs-secondary-bg); border: 1px solid var(--bs-secondary-color);"></span>{% trans 'Previous year' %}</span>
         </div>
         </div>
         <details class="mt-2">
