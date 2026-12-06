@@ -17,13 +17,20 @@ Site Actions
 ============
 
 Add Top Category
-    Adds a category to the root of the catalog.
+    Adds a category to the root of the catalog. The dialog asks for the ``Name`` and the ``Slug`` (the unique last
+    part of the URL) of the new category; ``Add Category`` adds it and opens it.
 
 Add Category
-    Adds a sub category to the selected category.
+    Adds a sub category to the selected category, with the same dialog.
 
 Delete Category
     Deletes the selected category, after a confirmation.
+
+    .. warning::
+
+        The sub categories of a deleted category are not deleted: they move to the top level of the catalog, with
+        their own sub categories. Move them to their new place in the tree afterwards, or delete them one by one.
+        The products of the deleted category stay in the shop but are no longer assigned to it.
 
 View Category
     Opens the category in the shop.
