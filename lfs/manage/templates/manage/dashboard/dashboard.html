@@ -141,7 +141,7 @@
                             <thead><tr><th>{% trans 'Day' %}</th><th class="text-end">{% trans 'Revenue' %}</th></tr></thead>
                             <tbody>
                                 {% for day in revenue.days %}
-                                <tr><td>{{ day.day|date:"SHORT_DATE_FORMAT" }}</td><td class="text-end">{{ day.revenue|currency }}</td></tr>
+                                <tr><td>{{ day.day|date:"D" }}, {{ day.day|date:"SHORT_DATE_FORMAT" }}</td><td class="text-end">{{ day.revenue|currency }}</td></tr>
                                 {% endfor %}
                             </tbody>
                         </table>
