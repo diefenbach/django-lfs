@@ -196,7 +196,12 @@ class ProductTabMixin:
             (
                 tab.key,
                 tab.label,
-                reverse("lfs_manage_product_tab", kwargs={"id": product.pk, "key": tab.key}) + query_param,
+                (
+                    reverse(tab.url_name, args=[product.pk])
+                    if tab.url_name
+                    else reverse("lfs_manage_product_tab", kwargs={"id": product.pk, "key": tab.key})
+                )
+                + query_param,
             )
             for tab in product_tabs()
             if tab.show(self.request, product)
@@ -256,7 +261,8 @@ class ProductAddonTabView(PermissionRequiredMixin, View):
     """Serves the product tab an add-on registered under ``key`` by handing the request to the tab's view.
 
     The ``core.manage_shop`` permission is checked before the tab is looked up, so a visitor without it learns nothing
-    about the registered tabs. Raises Http404 if no tab is registered under ``key``.
+    about the registered tabs. Raises Http404 if no tab is registered under ``key`` or the tab has no view (a tab
+    registered with the deprecated ``url_name`` is served by the add-on's own URL).
     """
 
     permission_required = "core.manage_shop"
@@ -266,7 +272,7 @@ class ProductAddonTabView(PermissionRequiredMixin, View):
         if not self.has_permission():
             return self.handle_no_permission()
         tab = get_product_tab(kwargs["key"])
-        if tab is None:
+        if tab is None or tab.view is None:
             raise Http404("No such product tab.")
         return tab.view(request, id=kwargs["id"])
 

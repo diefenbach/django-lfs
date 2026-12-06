@@ -14,8 +14,12 @@ An add-on registers its tab in its ``AppConfig.ready()`` and provides the view (
 django-lfs serves the view under ``manage/product/<id>/tabs/<key>/`` (URL name ``lfs_manage_product_tab``, with the
 arguments ``id`` and ``key``) and checks the ``core.manage_shop`` permission first, so the shop does not include any
 URLs of the add-on for the tab.
+
+Before django-lfs 1.7 a tab named the add-on's own URL (``url_name=``, reversed with the product's id) instead of
+its view. That still works but is deprecated and will be removed in django-lfs 2.0.
 """
 
+import warnings
 from dataclasses import dataclass
 from typing import Callable
 
@@ -30,26 +34,42 @@ def _always(request: HttpRequest, product: Product) -> bool:
     return True
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, kw_only=True)
 class ProductTab:
     """A tab of an add-on on the product management page.
 
     ``view`` is called with the request and the product's id as keyword argument ``id``; ``show`` decides per
-    product whether the tab is listed.
+    product whether the tab is listed. ``url_name`` (deprecated) names a URL of the add-on instead, reversed with
+    the product's id. Raises ValueError unless exactly one of ``view`` and ``url_name`` is given.
     """
 
     key: str
     label: str | Promise
-    view: Callable[..., HttpResponse]
     template: str
+    view: Callable[..., HttpResponse] | None = None
+    url_name: str | None = None
     show: Callable[[HttpRequest, Product], bool] = _always
+
+    def __post_init__(self) -> None:
+        if (self.view is None) == (self.url_name is None):
+            raise ValueError(f"Product tab {self.key!r} needs exactly one of view= and url_name=.")
 
 
 _tabs: dict[str, ProductTab] = {}
 
 
 def register_product_tab(tab: ProductTab) -> None:
-    """Add ``tab`` to the product management page; a tab with the same key is replaced."""
+    """Add ``tab`` to the product management page; a tab with the same key is replaced.
+
+    Emits a DeprecationWarning for a tab registered with ``url_name``.
+    """
+    if tab.url_name is not None:
+        warnings.warn(
+            f"Product tab {tab.key!r} is registered with url_name=, which will be removed in django-lfs 2.0; "
+            "pass the tab's view as view= instead.",
+            DeprecationWarning,
+            stacklevel=2,
+        )
     _tabs[tab.key] = tab
 
 

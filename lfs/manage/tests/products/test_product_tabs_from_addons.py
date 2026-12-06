@@ -127,3 +127,50 @@ def test_user_without_the_right_is_refused_also_for_an_unknown_tab(client, produ
 )
 def test_core_has_no_bulk_prices_tab_without_the_addon(admin_client, product):
     assert admin_client.get(tab_url(product, "bulk_prices")).status_code == 404
+
+
+@pytest.fixture
+def tab_with_url_name(tab_template):
+    """Register a tab the old way: by the name of a URL the add-on provides (here the SEO tab's)."""
+    with pytest.warns(DeprecationWarning):
+        register_product_tab(
+            ProductTab(key="old", label="Old add-on tab", url_name="lfs_manage_product_seo", template=tab_template)
+        )
+    yield
+    unregister_product_tab("old")
+
+
+def test_tab_registered_with_a_url_name_links_to_that_url(admin_client, product, tab_with_url_name):
+    content = admin_client.get(reverse("lfs_manage_product_data", args=[product.pk])).content.decode()
+
+    assert "Old add-on tab" in content
+    assert f'href="{reverse("lfs_manage_product_seo", args=[product.pk])}"' in content
+
+
+def test_tab_registered_with_a_url_name_is_not_served_by_the_generic_route(admin_client, product, tab_with_url_name):
+    assert admin_client.get(tab_url(product, "old")).status_code == 404
+
+
+def test_registering_a_tab_with_a_url_name_warns_that_it_goes_away(tab_template):
+    tab = ProductTab(key="old", label="Old", url_name="lfs_manage_product_seo", template=tab_template)
+
+    with pytest.warns(DeprecationWarning, match=r"django-lfs 2\.0.*view="):
+        register_product_tab(tab)
+    unregister_product_tab("old")
+
+
+def test_registering_a_tab_with_a_view_does_not_warn(recwarn, tab_template):
+    register_product_tab(ProductTab(key="new", label="New", view=AddonTabView.as_view(), template=tab_template))
+    unregister_product_tab("new")
+
+    assert not [warning for warning in recwarn if issubclass(warning.category, DeprecationWarning)]
+
+
+@pytest.mark.parametrize(
+    "target",
+    [{}, {"view": AddonTabView.as_view(), "url_name": "lfs_manage_product_seo"}],
+    ids=["neither", "both"],
+)
+def test_a_tab_needs_exactly_one_of_view_and_url_name(target):
+    with pytest.raises(ValueError, match="exactly one"):
+        ProductTab(key="tab", label="Tab", template="tab.html", **target)
