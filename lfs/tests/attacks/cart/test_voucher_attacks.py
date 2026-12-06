@@ -14,6 +14,7 @@ from django.urls import reverse
 from lfs.cart.models import Cart
 from lfs.customer.models import Customer
 from lfs.order.models import Order
+from lfs.payment.models import PaymentMethod
 from lfs.voucher.models import Voucher
 from lfs.voucher.settings import ABSOLUTE, PERCENTAGE
 
@@ -181,11 +182,20 @@ class TestUsingAVoucherMoreOftenThanAllowed:
         assert second.price == pytest.approx(FULL_PRICE)
         assert used_amount() == 1
 
+    @pytest.mark.parametrize(
+        "module",
+        ["", "lfs.checkout.tests.test_payment_processing.OrderFirstProcessor"],
+        ids=["no module", "order first"],
+    )
     def test_a_voucher_used_up_by_another_order_between_check_and_redemption_places_no_order(
-        self, customer_client, customer
+        self, customer_client, customer, module
     ):
         """Two orders at the same time: the other order takes the last use after this order checked the voucher and
-        before it redeems it, simulated in the database right before this order writes the voucher."""
+        before it redeems it, simulated in the database right before this order writes the voucher. Without a payment
+        module and with one paid after the order is created."""
+        if module:
+            customer.selected_payment_method = PaymentMethod.objects.create(name="Provider", active=True, module=module)
+            customer.save()
         voucher(limit=1)
         assert set_voucher(customer_client, "TEN")["is_valid_voucher"] is True
         table = Voucher._meta.db_table
