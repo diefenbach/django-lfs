@@ -419,6 +419,11 @@
   display: none;
 }
 
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .navbar {
+    --bs-navbar-nav-link-padding-x: 0.15rem;
+  }
+}
 .lfs-portlets .portlet-slot-empty {
   min-height: 50px;
   border: 1px dashed #aaa;

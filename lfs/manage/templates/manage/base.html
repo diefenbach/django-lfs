@@ -132,33 +132,33 @@
                         </ul>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'lfs_shop_view' %}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>{% trans "Go to shop" %}<span class="visually-hidden"> ({% trans "opens in a new tab" %})</span></a>
+                        <a class="nav-link" href="{% url 'lfs_shop_view' %}" target="_blank" rel="noopener" title="{% trans 'Go to shop' %}" aria-label="{% trans 'Go to shop' %} ({% trans 'opens in a new tab' %})"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span class="d-lg-none ms-1">{% trans "Go to shop" %}</span><span class="visually-hidden"> ({% trans "opens in a new tab" %})</span></a>
                     </li>
                 </ul>
-                {# Quick links to the most used areas, right after the menus: icon and name from xl, only the icon (name as tooltip) at lg. #}
+                {# Quick links to the most used areas, right after the menus: from lg only their icons (names as tooltips), so the header fits. #}
                 <nav class="me-auto d-lg-flex align-items-center" aria-label="{% trans 'Quick links' %}">
-                    <span class="navbar-text small text-body-secondary ms-lg-2 me-1" aria-hidden="true">{% trans 'Quick links' %}:</span>
+                    <span class="navbar-text small text-body-secondary me-1 d-lg-none" aria-hidden="true">{% trans 'Quick links' %}:</span>
                     <ul class="navbar-nav mb-2 mb-lg-0">
                         <li class="nav-item">
-                            <a class="nav-link" href="{% url 'lfs_manage_orders' %}" title="{% trans 'Orders' %}" aria-label="{% trans 'Orders' %}"><i class="bi bi-receipt" aria-hidden="true"></i><span class="d-lg-none d-xl-inline ms-1">{% trans 'Orders' %}</span></a>
+                            <a class="nav-link" href="{% url 'lfs_manage_orders' %}" title="{% trans 'Orders' %}" aria-label="{% trans 'Orders' %}"><i class="bi bi-receipt" aria-hidden="true"></i><span class="d-lg-none ms-1">{% trans 'Orders' %}</span></a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="{% url 'lfs_manage_products' %}" title="{% trans 'Products' %}" aria-label="{% trans 'Products' %}"><i class="bi bi-box-seam" aria-hidden="true"></i><span class="d-lg-none d-xl-inline ms-1">{% trans 'Products' %}</span></a>
+                            <a class="nav-link" href="{% url 'lfs_manage_products' %}" title="{% trans 'Products' %}" aria-label="{% trans 'Products' %}"><i class="bi bi-box-seam" aria-hidden="true"></i><span class="d-lg-none ms-1">{% trans 'Products' %}</span></a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="{% url 'lfs_manage_categories' %}" title="{% trans 'Categories' %}" aria-label="{% trans 'Categories' %}"><i class="bi bi-diagram-3" aria-hidden="true"></i><span class="d-lg-none d-xl-inline ms-1">{% trans 'Categories' %}</span></a>
+                            <a class="nav-link" href="{% url 'lfs_manage_categories' %}" title="{% trans 'Categories' %}" aria-label="{% trans 'Categories' %}"><i class="bi bi-diagram-3" aria-hidden="true"></i><span class="d-lg-none ms-1">{% trans 'Categories' %}</span></a>
                         </li>
                     </ul>
                 </nav>
-                {# Help and the user menu at the right edge: the help's name from xl, only its icon (name as tooltip) at lg. #}
+                {# Help and the user menu at the right edge: from lg only their icons (names as tooltips), so the header fits. #}
                 <ul class="navbar-nav mb-2 mb-lg-0">
                     {% if LFS_DOCS %}
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ LFS_DOCS }}{% block help_link %}{% endblock %}" target="_blank" rel="noopener" title="{% trans 'Help' %}" aria-label="{% trans 'Help' %} ({% trans 'opens in a new tab' %})"><i class="bi bi-question-circle" aria-hidden="true"></i><span class="d-lg-none d-xl-inline ms-1">{% trans "Help" %}</span></a>
+                        <a class="nav-link" href="{{ LFS_DOCS }}{% block help_link %}{% endblock %}" target="_blank" rel="noopener" title="{% trans 'Help' %}" aria-label="{% trans 'Help' %} ({% trans 'opens in a new tab' %})"><i class="bi bi-question-circle" aria-hidden="true"></i><span class="d-lg-none ms-1">{% trans "Help" %}</span></a>
                     </li>
                     {% endif %}
                     <li class="nav-item dropdown">
-                        <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-person-circle me-1" aria-hidden="true"></i>{{ request.user.get_username }}</button>
+                        <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="{{ request.user.get_username }}" aria-label="{{ request.user.get_username }}"><i class="bi bi-person-circle" aria-hidden="true"></i><span class="d-lg-none ms-1">{{ request.user.get_username }}</span></button>
                         <ul class="dropdown-menu dropdown-menu-end">
                             <li>
                                 <form action="{% url 'lfs_logout' %}" method="post">
