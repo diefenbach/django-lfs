@@ -12,6 +12,11 @@
     display: none;
 }
 
+/* Room below the last row for the footer, which stays fixed at the bottom of the window and would cover it. */
+#dashboard {
+    padding-bottom: 3rem;
+}
+
 /* In the customize mode a tile is dragged by any place, and resized by its left and right edges (on the grid of 4
    columns only); its links and buttons do not lead away then. */
 .dashboard-editing .dashboard-cell[data-key] {

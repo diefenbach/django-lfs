@@ -222,3 +222,19 @@ def test_a_laptop_window_has_the_grid_with_its_edges(manager_page: Page) -> None
     release(page)
 
     expect(cell(page, "due-rating-mails")).to_have_attribute("style", re.compile(r"--span: 2;"))
+
+
+def test_the_last_free_cells_can_be_scrolled_above_the_footer(manager_page: Page) -> None:
+    page = manager_page
+    page.set_viewport_size({"width": 1600, "height": 800})
+    page.goto("/manage/dashboard/")
+    page.get_by_role("button", name="Customize").click()
+    expect(page.locator("#dashboard-sidebar")).to_be_visible()
+    page.wait_for_function("document.getAnimations().length === 0")
+
+    page.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)")
+
+    last = page.locator(".dashboard-free-cell").last.bounding_box()
+    footer = page.locator("footer").bounding_box()
+    assert last and footer
+    assert last["y"] + last["height"] <= footer["y"]  # the fixed footer covers none of it
