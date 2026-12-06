@@ -7,17 +7,119 @@ HISTORY
 Upgrading
 
 * Requires django-reviews 3.0. Add ``REVIEWS_MODELS = ["catalog.product"]`` to your settings; without it every
-  review page answers 404 and customers cannot review products. See the upgrade notes.
+  review page answers 404 and customers cannot review products.
+* Remove ``SESSION_SERIALIZER = "lfs.core.pickle_serializer.PickleSerializer"`` from your settings; sessions are
+  stored as JSON. Sessions stored before the upgrade are lost (customers log in again, filters and sorting are
+  reset; carts stay). ``request.session["order"]`` holds the order's id instead of the order.
+* Shop notices use Django's messages framework: keep ``MessageMiddleware`` and the messages context processor, and
+  a theme that overrides ``lfs/base.html`` renders ``messages`` instead of ``{% cookie_message %}``.
+* Logout, add to cart, delete cart item, refresh cart and add accessory to cart accept only POST with CSRF token.
+  Themes that copy ``lfs/base.html``, ``lfs/cart/cart_inline.html`` or the product pages must post them.
+* A fixed-amount discount for specific products is taken off each piece instead of once per cart line, so cart
+  and order totals change for such discounts with an amount above 1.
+* Registration checks passwords with ``AUTH_PASSWORD_VALIDATORS``.
+* Themes that override templates or scripts of the default theme may need changes (cart, base, mails, thank-you
+  page, ``product.js``, review preview); the upgrade notes list every step and template.
+
+.. TODO vouchers/reviewable
+
+Added
+
+* The thank-you page shows the whole order: addresses, items, subtotal, shipping, payment, voucher, total and VAT
+  (items through the new partial ``lfs/order/_order_items.html``, shared with the customer's order page).
+* The HTML mails have a layout in the shop's colours (new ``lfs/mail/base.html``), taken from the theme's
+  ``_colors.scss`` through the generated ``lfs/mail/mail_colors.css``, and fit a 320px phone.
+* Add-on product tabs: ``ProductTab(view=...)`` takes the tab's view, which django-lfs serves under
+  ``/manage/product/<id>/tabs/<key>/`` with the ``manage_shop`` permission check; the shop no longer includes the
+  add-on's URLs for the tab. ``url_name=`` still works but is deprecated (``DeprecationWarning``) and will be
+  removed in django-lfs 2.0; ``ProductTab`` takes keyword arguments only. The management pagination snippet accepts
+  a ready-made ``url``.
+* Management: an eye beside the static block select previews the chosen block in a modal, also before it is saved.
+* A security policy (``SECURITY.md``): report vulnerabilities privately through GitHub or by e-mail.
 
 Changed
 
 * Requires django-reviews 3.0 (was 2.0), which lets visitors review only the models listed in
   ``REVIEWS_MODELS``.
+* Sessions are stored with Django's default JSON serializer.
+* Shop notices (logged in, added to cart, errors, ...) use Django's messages framework with levels; ``lfs/base.html``
+  shows every message on every page as a dismissible alert that fades out after five seconds (paused on hover and
+  focus).
+* The cart no longer has the "Payment and shipping" block; shipping and payment are chosen in the checkout only.
+  The cart's total and VAT cover the goods, with "plus shipping costs" below. ``refresh_cart`` still accepts
+  ``country``, ``shipping_method`` and ``payment_method``, now optional. Deleting a cart line shows a spinner.
+* A fixed-amount discount for specific products is taken off each piece (value × quantity), at most the line's
+  price. Percentage discounts and discounts without products are unchanged.
+* Registration accepts passwords of any length and checks them with ``AUTH_PASSWORD_VALIDATORS``.
+* The checkout steps redirect to the cart when there is no cart or an empty one, for GET and POST; no order with
+  0 items is placed and no address is stored.
+* "Check and pay" checks shipping and payment method, addresses and login again before it places an order: an
+  invalid method is replaced and the page shows again with a notice, missing or incomplete addresses lead back to
+  the addresses step, an anonymous visitor in a shop that requires login goes to the login.
+* An invalid shipping or payment method posted to ``refresh_cart`` or ``changed_checkout`` (inactive, not valid
+  for the customer, unknown, not a number) is ignored.
+* Adding a configurable product with ``Accept: application/json`` answers ``{"url": ...}`` of the added-to-cart
+  page instead of a redirect; the theme's ``product.js`` opens it.
+* A configurable product offered as accessory links to its product page ("Configure") instead of being added in one
+  click. The product and added-to-cart pages offer only deliverable accessories; accessories are limited to their
+  stock like the main product.
+* Adding a product with variants puts its default variant into the cart.
+* ``set_sorting`` keeps only sortings of ``SORTING_MAP``, needs a CSRF token and redirects only within the shop.
+* The default theme uses swiper 12.1.2 (was 11.2.10), whose CSS needs browsers with native CSS nesting (Chrome
+  120, Safari 17.2, Firefox 117).
+* Order mails leave out empty optional address fields and missing methods instead of printing "None", and show
+  the phone of the shipping address.
+* Management: the customer list and sidebar show the newest customers first; the sort icon shows the direction.
+* Management: the customer page shows the cart's value only, without shipping and payment costs.
+* Management: the date picker writes the date format of the active language.
+* Management: the pencil beside the static block select edits only the saved block.
+* Management: failed image uploads are logged with traceback; the browser gets "The image could not be saved."
+* Management: errors in the product, cart and customer pages reach the log instead of showing empty lists.
+* Voucher numbers are generated with ``secrets``.
+* Tested on Python 3.13 and 3.14 too.
+* German translations: fuzzy entries resolved and wrong ones corrected.
 
 Fixed
 
 * Security: the review form no longer shows or reviews any object by content type and id, such as another
   customer's order or e-mail address; it accepts products only (fixed in django-reviews 3.0).
+* Security: sessions were pickled, so a known ``SECRET_KEY`` let a forged session run code on the server.
+* Security: add to cart, delete cart item, logout, refresh cart and add accessory to cart changed state on GET, so
+  an ``<img>`` on a foreign page could fill or empty a customer's cart or log them out; GET answers 405 now.
+* Security: ``set_sorting`` was CSRF-exempt, stored any value (later a 500 on search and manufacturer pages) and
+  redirected to any ``Referer``.
+* Security: a select property value from another property (e.g. with a negative price) lowered the price; amounts
+  ``nan`` and ``inf`` were stored and broke the management's cart and customer pages.
+* Security: the checkout took inactive or invalid shipping and payment methods and placed orders without
+  addresses or with an emptied cart.
+* Security: swiper 11 had a prototype pollution (GHSA-hmx5-qpq5-p643).
+* Security: the image widget of management forms put the image URL into the HTML unescaped; the image upload page
+  showed file names and errors as HTML and sent server paths to the browser.
+* Security: the property filter queries used string-formatted SQL (not exploitable; the ORM binds the ids now).
+* Management, Security: the variants tab changed or deleted variants, properties and options of other products and
+  global properties when sent their ids; ``move_local_property`` and ``add_variants`` accepted foreign ids too.
+* Adding a configurable accessory, or an accessory without a cart, failed with a 500.
+* The stock notice and the analytics add-to-cart event got lost when adding a configurable product.
+* Malformed or unknown ids (add to cart, variants, prices, countries, files, number filters) gave a 500 instead of
+  404 or 400; a select value with Unicode digits gave a 500.
+* Submitting a review after its preview failed with 403 (missing CSRF token).
+* Plain-text mails and subjects showed HTML entities (``&amp;``) for names with ``&`` or quotes.
+* The rating mail listed deleted products and its review links lacked the shop's domain.
+* Product image changes clear the cached images and product page at once, also when deleted in the management.
+* Management: adding a shipping method from the page of an existing one renamed and deactivated that method or
+  deleted its criteria instead of creating a new one.
+* Management: saving criteria with htmx left its message for the shop's next page.
+* Management: past the last page, the accessories and related products tabs show the last page; a customer with
+  several carts shows the first one.
+* "The choosen combination of properties is not deliverable." reads "chosen".
+
+Removed
+
+* ``lfs.core.pickle_serializer``.
+* ``lfs.core.utils.set_message_cookie``, ``MessageHttpResponseRedirect``, ``set_message_to``,
+  ``render_to_message_response``, ``lfs_quote`` and the template tag ``cookie_message``.
+* The view ``empty_page_checkout`` and its template ``lfs/checkout/empty_page_checkout.html``.
+* The unused widget ``lfs.core.widgets.file``.
 
 1.6.0 (2026-12-05)
 ==================
