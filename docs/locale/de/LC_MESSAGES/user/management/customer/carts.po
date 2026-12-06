@@ -1,0 +1,86 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2009-2026, Kai Diefenbach, et al.
+# This file is distributed under the same license as the django-lfs package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-lfs 1.8\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 12:20+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: django-lfs\n"
+"Language: de\n"
+"Language-Team: German\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Carts"
+msgstr "Warenkörbe"
+
+msgid ""
+"This section describes the management interface for carts (``Customers / "
+"Carts``): the carts of customers that have not (yet) become orders."
+msgstr ""
+"Dieser Abschnitt beschreibt die Verwaltung der Warenkörbe (``Kunden / "
+"Warenkörbe``): der Warenkörbe von Kunden, aus denen (noch) keine "
+"Bestellung geworden ist."
+
+msgid "List"
+msgstr "Liste"
+
+msgid ""
+"The list shows the carts with ``Cart ID``, ``Customer`` (or "
+"``Anonymous``), ``Products``, ``Items``, ``Total`` and ``Modified``. "
+"Click a cart to see its details."
+msgstr ""
+"Die Liste zeigt die Warenkörbe mit ``Warenkorb-ID``, ``Kunde`` (oder "
+"``Anonym``), ``Produkte``, ``Artikel``, ``Summe`` und ``Geändert``. "
+"Klicken Sie auf einen Warenkorb, um seine Details zu sehen."
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid ""
+"Filter by the date of the last change with ``Start`` and ``End`` or the "
+"buttons ``Today``, ``Week`` and ``Month``. Click ``Apply`` to filter and "
+"``Reset`` to show all carts again."
+msgstr ""
+"Filtern Sie nach dem Datum der letzten Änderung mit ``Start`` und ``End``"
+" oder den Schaltflächen ``Heute``, ``Woche`` und ``Monat``. Klicken Sie "
+"auf ``Anwenden``, um zu filtern, und auf ``Zurücksetzen``, um wieder alle"
+" Warenkörbe anzuzeigen."
+
+msgid "Details"
+msgstr "Details"
+
+msgid ""
+"The detail page of a cart shows its customer and its items with product, "
+"quantity, price and total."
+msgstr ""
+"Die Detailseite eines Warenkorbs zeigt seinen Kunden und seine Artikel "
+"mit Produkt, Menge, Preis und Summe."
+
+msgid "All Carts"
+msgstr "Alle Warenkörbe"
+
+msgid "Back to the list."
+msgstr "Zurück zur Liste."
+
+msgid "Delete Cart"
+msgstr "Warenkorb löschen"
+
+msgid "Deletes the cart with all its items, after a confirmation."
+msgstr "Löscht den Warenkorb mit allen seinen Artikeln nach einer Rückfrage."
+
+msgid ""
+"Carts that have not been changed for 7 days are removed by the management"
+" command ``cleanup_carts``, see :doc:`/developer/management_commands`."
+msgstr ""
+"Warenkörbe, die seit 7 Tagen nicht geändert wurden, entfernt der "
+"Management-Befehl ``cleanup_carts``, siehe "
+":doc:`/developer/management_commands`."
+

@@ -1,0 +1,128 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2009-2026, Kai Diefenbach, et al.
+# This file is distributed under the same license as the django-lfs package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-lfs 1.8\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 12:20+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: django-lfs\n"
+"Language: de\n"
+"Language-Team: German\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Orders"
+msgstr "Bestellungen"
+
+msgid ""
+"This section describes the management interface for orders (``Customers /"
+" Orders``)."
+msgstr ""
+"Dieser Abschnitt beschreibt die Verwaltung der Bestellungen (``Kunden / "
+"Bestellungen``)."
+
+msgid "The list of orders with the filter on the left"
+msgstr "Die Liste der Bestellungen, links der Filter"
+
+msgid "List"
+msgstr "Liste"
+
+msgid ""
+"The list shows all orders, the newest first, with ``Order ID``, "
+"``Customer``, ``Created`` and ``State``. Click an order to see its "
+"details."
+msgstr ""
+"Die Liste zeigt alle Bestellungen, die neuesten zuerst, mit ``Bestell-"
+"ID``, ``Kunde``, ``Erstellt am`` und ``Status``. Klicken Sie auf eine "
+"Bestellung, um ihre Details zu sehen."
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid ""
+"Filter by customer name (first or last name), ``State`` and payment "
+"method, and by the date with ``Start`` and ``End`` or the buttons "
+"``Today``, ``Week`` and ``Month``. Click ``Apply`` to filter and "
+"``Reset`` to show all orders again."
+msgstr ""
+"Filtern Sie nach Kundenname (Vor- oder Nachname), ``Status`` und "
+"Zahlungsweise sowie nach Datum mit ``Start`` und ``End`` oder den "
+"Schaltflächen ``Heute``, ``Woche`` und ``Monat``. Klicken Sie auf "
+"``Anwenden``, um zu filtern, und auf ``Zurücksetzen``, um wieder alle "
+"Bestellungen anzuzeigen."
+
+msgid "Details"
+msgstr "Details"
+
+msgid "The detail page of an order shows:"
+msgstr "Die Detailseite einer Bestellung zeigt:"
+
+msgid "General information: number, customer, e-mail, phone, date, state, total."
+msgstr ""
+"Allgemeine Informationen: Nummer, Kunde, E-Mail, Telefon, Datum, Status, "
+"Summe."
+
+msgid ""
+"Addresses & Methods: shipping and invoice address, shipping and payment "
+"method, and for direct debit the bank account."
+msgstr ""
+"Adressen & Methoden: Liefer- und Rechnungsadresse, Lieferart und "
+"Zahlungsweise sowie bei Lastschrift das Bankkonto."
+
+msgid ""
+"Order items with image, SKU, name, amount, price, VAT and total, and a "
+"voucher if one was used."
+msgstr ""
+"Bestellpositionen mit Bild, Artikelnummer, Name, Menge, Preis, MwSt. und "
+"Summe sowie ein Gutschein, falls einer eingelöst wurde."
+
+msgid ""
+"The message the customer wrote in the checkout, if any, and for PayPal "
+"the transaction id."
+msgstr ""
+"Die Nachricht, die der Kunde an der Kasse geschrieben hat, falls "
+"vorhanden, und bei PayPal die Transaktions-ID."
+
+msgid "Actions"
+msgstr "Aktionen"
+
+msgid "All Orders"
+msgstr "Alle Bestellungen"
+
+msgid "Back to the list."
+msgstr "Zurück zur Liste."
+
+msgid "Change state"
+msgstr "Status ändern"
+
+msgid ""
+"Select the new ``State`` and click ``Change``. The states are "
+"``Submitted``, ``Paid``, ``Prepared``, ``Sent``, ``Closed``, "
+"``Canceled``, ``Payment Failed`` and ``Payment Flagged``."
+msgstr ""
+"Wählen Sie den neuen ``Status`` und klicken Sie auf ``Ändern``. Die "
+"Status sind ``Eingereicht``, ``Bezahlt``, ``Vorbereitet``, ``Versendet``,"
+" ``Geschlossen``, ``Storniert``, ``Bezahlung war nicht erfolgreich`` und "
+"``Bezahlung ist markiert``."
+
+msgid "Resend Order"
+msgstr "Bestellung erneut senden"
+
+msgid "Sends the order confirmation to the customer again, after a confirmation."
+msgstr ""
+"Sendet die Bestellbestätigung nach einer Rückfrage noch einmal an den "
+"Kunden."
+
+msgid "Delete Order"
+msgstr "Bestellung löschen"
+
+msgid "Deletes the order, after a confirmation."
+msgstr "Löscht die Bestellung nach einer Rückfrage."
+
