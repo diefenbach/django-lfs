@@ -54,9 +54,10 @@ def free_cell(page: Page, row: int, col: int) -> Locator:
 
 
 def drag(page: Page, key: str, target: Locator) -> None:
-    """Drags the tile ``key`` by its handle onto ``target`` and waits until the moved grid is shown."""
+    """Drags the tile ``key`` by its body (any place of the tile) onto ``target`` and waits until the moved grid is
+    shown."""
     with page.expect_response("**/manage/dashboard/move/") as response:
-        cell(page, key).locator(".handle").drag_to(target)
+        cell(page, key).locator(".card-body").drag_to(target)
     assert response.value.ok
 
 
@@ -64,7 +65,7 @@ def test_manager_lays_out_the_dashboard_on_its_grid(manager_page: Page, manager)
     page = manager_page
     page.set_viewport_size({"width": 1600, "height": 2200})  # the whole dashboard fits, so no scrolling while dragging
     page.goto("/manage/dashboard/")
-    expect(page.locator(".handle")).to_have_count(0)  # moving only in the customize mode
+    expect(page.locator('[draggable="true"]')).to_have_count(0)  # moving only in the customize mode
 
     page.get_by_role("button", name="Customize").click()
     expect(page.locator("#dashboard-sidebar")).to_be_visible()
@@ -97,7 +98,7 @@ def test_manager_lays_out_the_dashboard_on_its_grid(manager_page: Page, manager)
 
     page.get_by_role("link", name="Done").click()
     expect(page.locator("#dashboard-sidebar")).to_have_count(0)
-    expect(page.locator(".handle")).to_have_count(0)
+    expect(page.locator('[draggable="true"]')).to_have_count(0)
     expect(page.locator(".dashboard-free-cell")).to_have_count(0)
     page.reload()
     expect(cell(page, "top-products")).to_have_attribute("data-row", "4")

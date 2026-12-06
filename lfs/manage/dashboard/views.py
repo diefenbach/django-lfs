@@ -1,7 +1,7 @@
 """The start page of the management: what the shop manager has to do and how the shop is going.
 
 Each user lays out their dashboard on a grid (``lfs.manage.dashboard.tiles``). Customize switches the dashboard into
-the customize mode: a sidebar with a switch for every tile, and the tiles with drag handles over the free cells they
+the customize mode: a sidebar with a switch for every tile, and the tiles, draggable anywhere, over the free cells they
 can be dropped on, and a menu to choose the width of each tile. Switching, moving, resizing and reset answer with the changed part of the page (htmx).
 """
 
@@ -65,7 +65,7 @@ def _switches(request: HttpRequest) -> list[SwitchedTile]:
 
 
 def _render_customize(request: HttpRequest, opening: bool = False) -> HttpResponse:
-    """The dashboard in the customize mode: the grid with drag handles and free cells, and the sidebar with the
+    """The dashboard in the customize mode: the grid with draggable tiles and free cells, and the sidebar with the
     switches. The sidebar slides in when the mode is ``opening``."""
     context = {**_grid(request, editing=True), "switches": _switches(request), "opening": opening}
     return render(request, "manage/dashboard/tiles.html", context)

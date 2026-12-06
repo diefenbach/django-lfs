@@ -27,8 +27,8 @@ Add a template to ``lfs/manage/templates/manage/dashboard/tiles/``. It is render
 and ``data`` (what the tile's ``get_data`` returns) into a cell of the grid, which decides its place and width, so
 the snippet has no column of its own: its root is the card, with ``h-100`` so that all tiles of a row are equally
 high. Use ``tile.key`` as the id of the card and ``tile.title`` as its heading, and include
-``manage/dashboard/tile_controls.html`` after the heading: in the customize mode it adds the width menu and the drag
-handle. The snippet must read well in one to four columns.
+``manage/dashboard/tile_controls.html`` after the heading: in the customize mode it adds the width menu. The
+snippet must read well in one to four columns.
 
 .. code-block:: html+django
 

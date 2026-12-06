@@ -45,8 +45,8 @@ columns wide, except ``New customers of the last 30 days``, which is off until y
 
 ``Customize``
     At the top right of the dashboard: switches into the customize mode. A sidebar on the right lists every tile
-    with a switch. Each tile on the dashboard gets a button with its width (such as ``2/4``) and a handle at the
-    right of its header, and the free cells of the grid are shown as dashed boxes (on a wide screen only).
+    with a switch. Each tile on the dashboard gets a button with its width (such as ``2/4``) at the right of its
+    header, and the free cells of the grid are shown as dashed boxes (on a wide screen only).
 
 Switching tiles on and off
     In the sidebar. The dashboard changes at once: a tile you switch on goes into the first free cells it fits
@@ -54,7 +54,7 @@ Switching tiles on and off
     switch off stay free. The other tiles keep their place.
 
 Moving
-    Drag a tile by its handle onto another tile or onto a free cell. Dropped on another tile, the two swap their
+    Drag a tile by any place onto another tile or onto a free cell. Dropped on another tile, the two swap their
     places and their widths: a wide tile dropped on a small one becomes small, and the small one wide. Change the
     widths afterwards if you like. Dropped on a free cell, the tile keeps its width and stands there, and its old
     cells stay free; a tile dropped so far to the right that it would reach out of the grid moves to the left until

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 16:31+0100\n"
+"POT-Creation-Date: 2026-12-06 16:39+0100\n"
 "PO-Revision-Date: 2009-02-22 07:20+0100\n"
 "Last-Translator: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -3007,7 +3007,7 @@ msgstr "Bestellnummer"
 msgid "Date"
 msgstr "Datum"
 
-#: manage/templates/manage/dashboard/grid.html:13
+#: manage/templates/manage/dashboard/grid.html:12
 msgid "No tiles are shown. Switch them on under Customize."
 msgstr ""
 "Es werden keine Kacheln angezeigt. Schalten Sie sie unter Anpassen ein."
@@ -3019,21 +3019,17 @@ msgid_plural "%(columns)s columns"
 msgstr[0] "%(columns)s Spalte"
 msgstr[1] "%(columns)s Spalten"
 
-#: manage/templates/manage/dashboard/tile_controls.html:19
-msgid "Drag to move"
-msgstr "Zum Verschieben ziehen"
-
 #: manage/templates/manage/dashboard/tiles.html:10
 msgid "Customize"
 msgstr "Anpassen"
 
 #: manage/templates/manage/dashboard/tiles.html:26
 msgid ""
-"Switch on the tiles you want to see. Drag the tiles by their handle to sort "
-"them."
+"Switch on the tiles you want to see. Drag a tile onto a free cell or onto "
+"another tile to move it."
 msgstr ""
-"Schalten Sie die Kacheln ein, die Sie sehen möchten. Ziehen Sie die Kacheln "
-"an ihrem Griff, um sie zu sortieren."
+"Schalten Sie die Kacheln ein, die Sie sehen möchten. Ziehen Sie eine Kachel "
+"auf eine freie Zelle oder auf eine andere Kachel, um sie zu verschieben."
 
 #: manage/templates/manage/dashboard/tiles.html:40
 msgid "Done"
@@ -5693,6 +5689,9 @@ msgid ""
 msgstr ""
 "Geben Sie eine URL (https://…), einen Pfad im Shop (/page/…) oder \"mailto:"
 "\" mit einer Adresse ein."
+
+#~ msgid "Drag to move"
+#~ msgstr "Zum Verschieben ziehen"
 
 #~ msgid "To do"
 #~ msgstr "Zu erledigen"

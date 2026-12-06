@@ -1,5 +1,5 @@
 """Each shop manager lays out their dashboard on a grid of 4 columns, tested through real requests: the default
-layout without settings, the customize mode (a sidebar with a switch for every tile, the tiles with drag handles and
+layout without settings, the customize mode (a sidebar with a switch for every tile, the tiles draggable anywhere and
 the free cells to drop them on), switching tiles on and off, moving tiles to any cell (free cells stay free, nothing
 moves up), choosing the width of a tile, reset, refused input, another user's settings and the permission. Tiles the manager hides are not
 computed."""
@@ -106,14 +106,16 @@ def test_the_customize_mode_has_a_switch_for_every_tile(manager, admin_user):
     assert sidebar.count(" checked") == 2
 
 
-def test_the_customize_mode_shows_the_tiles_with_handles_and_the_free_cells(manager, admin_user):
+def test_the_customize_mode_makes_the_tiles_draggable_and_shows_the_free_cells(manager, admin_user):
     DashboardSettings.objects.create(user=admin_user, tiles=[place("top-products", 0, 0), place("open-orders", 1, 3)])
 
     response = customize(manager)
 
     assert layout(response) == {"top-products": (0, 0), "open-orders": (1, 3)}
     content = response.content.decode()
-    assert content.count('class="bi bi-grip-vertical') == 2
+    assert content.count('draggable="true"') == 2
+    assert 'data-key="top-products" draggable="true"' in content
+    assert "bi-grip-vertical" not in content  # the whole tile is the handle
     assert "{#" not in content  # no template comment leaks into the page
     assert content.count("dashboard-resize") == 2
     # Every free cell of the used rows and of one more row below, to drop a tile on.
@@ -132,11 +134,11 @@ def test_the_customize_mode_computes_only_the_shown_tiles(manager, admin_user, m
     assert [spy.call_count for spy in spies] == [0, 0, 1]
 
 
-def test_the_dashboard_has_neither_switches_nor_handles_nor_free_cells(manager):
+def test_the_dashboard_has_neither_switches_nor_draggable_tiles_nor_free_cells(manager):
     content = dashboard(manager).content.decode()
 
     assert 'name="tiles"' not in content
-    assert "bi-grip-vertical" not in content
+    assert "draggable" not in content
     assert "dashboard-resize" not in content
     assert "dashboard-free-cell" not in content
 
@@ -160,7 +162,7 @@ def test_switching_on_puts_a_tile_into_the_first_free_cell_it_fits(manager, admi
     }
     assert stored_layout(admin_user) == expected
     assert layout(response) == expected
-    assert "bi-grip-vertical" in response.content.decode()  # still the customize mode
+    assert 'draggable="true"' in response.content.decode()  # still the customize mode
 
 
 def test_switching_a_tile_off_leaves_its_cell_free(manager, admin_user):
@@ -308,7 +310,10 @@ def test_a_narrowed_tile_frees_the_cells_it_no_longer_takes(manager, admin_user)
     assert stored_layout(admin_user) == DEFAULT_LAYOUT
     assert stored_widths(admin_user)["latest-orders"] == 1
     content = response.content.decode()
-    assert 'data-key="latest-orders" data-row="3" data-col="0" style="--row: 4; --col: 1; --span: 1;"' in content
+    assert (
+        'data-key="latest-orders" draggable="true" data-row="3" data-col="0" style="--row: 4; --col: 1; --span: 1;"'
+        in content
+    )
     assert 'dashboard-free-cell" data-row="3" data-col="1"' in content
 
 

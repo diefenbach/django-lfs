@@ -1,6 +1,6 @@
 {% load i18n %}
 {# The dashboard. In the customize mode (editing) a sidebar on the right has a switch for every tile; switching #}
-{# one replaces the tile grid (#dashboard-grid) at once. The tiles carry drag handles then, see dashboard.js. #}
+{# one replaces the tile grid (#dashboard-grid) at once. The tiles can be dragged then, see dashboard.js. #}
 <div id="dashboard">
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
         <h1 class="h2 mb-0">{% trans 'Dashboard' %}</h1>
@@ -23,7 +23,7 @@
             <div class="position-sticky" style="top: 5rem;">
                 <h2 class="h5 mb-3"><i class="bi bi-sliders me-1"></i>{% trans 'Tiles' %}</h2>
                 <div>
-                    <p class="small text-muted">{% trans 'Switch on the tiles you want to see. Drag the tiles by their handle to sort them.' %}</p>
+                    <p class="small text-muted">{% trans 'Switch on the tiles you want to see. Drag a tile onto a free cell or onto another tile to move it.' %}</p>
                     <form id="dashboard-switches" hx-post="{% url 'lfs_manage_dashboard_customize' %}" hx-trigger="change"
                           hx-target="#dashboard-grid" hx-swap="outerHTML">
                         {% csrf_token %}

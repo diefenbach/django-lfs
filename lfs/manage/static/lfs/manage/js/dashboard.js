@@ -1,16 +1,17 @@
-// The customize mode of the dashboard: a tile is dragged by its handle onto any cell of the grid, a free one or
+// The customize mode of the dashboard: a tile is dragged by any place onto any cell of the grid, a free one or
 // another tile (they swap). The drop is posted to the grid's data-move-url, whose answer replaces the grid.
 let draggedCell = null;
 
 document.addEventListener("dragstart", function (event) {
-    const handle = event.target.closest && event.target.closest(".dashboard-editing .handle");
-    if (!handle) {
+    const cell = event.target.closest && event.target.closest(".dashboard-editing .dashboard-cell[data-key]");
+    if (!cell) {
         return;
     }
-    draggedCell = handle.closest(".dashboard-cell");
+    draggedCell = cell;
+    const box = cell.getBoundingClientRect();
     event.dataTransfer.effectAllowed = "move";
-    event.dataTransfer.setData("text/plain", draggedCell.dataset.key);
-    event.dataTransfer.setDragImage(draggedCell, 24, 24);
+    event.dataTransfer.setData("text/plain", cell.dataset.key);
+    event.dataTransfer.setDragImage(cell, event.clientX - box.left, event.clientY - box.top);
     draggedCell.classList.add("dashboard-dragging");
 });
 
