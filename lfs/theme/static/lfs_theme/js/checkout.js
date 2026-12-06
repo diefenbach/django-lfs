@@ -20,7 +20,7 @@ const refreshCheckout = async () => {
     }
 };
 
-/** Add the voucher of the voucher field, or remove the voucher of ``link``; show cart and message. */
+/** Post to ``url`` to add the voucher of the voucher field or remove the voucher; show cart and message. */
 const changeVoucher = async (url, body) => {
     try {
         const data = await postJson(url, body);
@@ -75,11 +75,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!checkAndPay) return;
 
     checkAndPay.addEventListener('click', (event) => {
-        const deleteLink = event.target.closest('.delete-voucher');
+        // Both buttons post their data-url with the CSRF token: the views refuse GET.
+        const deleteButton = event.target.closest('.delete-voucher');
         const addButton = event.target.closest('.add-voucher');
-        if (deleteLink) {
+        if (deleteButton) {
             event.preventDefault();
-            changeVoucher(deleteLink.href);
+            changeVoucher(deleteButton.dataset.url);
         } else if (addButton) {
             event.preventDefault();
             const voucher = document.querySelector('input[name="voucher"]').value;

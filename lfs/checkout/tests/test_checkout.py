@@ -490,7 +490,7 @@ class TestVouchers:
     def test_a_removed_voucher_no_longer_counts(self, customer_client, voucher):
         customer_client.post(reverse("lfs_set_voucher"), {"voucher": "TEN"})
 
-        customer_client.get(reverse("lfs_delete_voucher"))
+        customer_client.post(reverse("lfs_delete_voucher"))
         customer_client.post(reverse("lfs_checkout_check_and_pay"))
 
         assert Order.objects.get().price == 101.0

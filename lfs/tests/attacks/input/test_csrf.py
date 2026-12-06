@@ -169,16 +169,7 @@ def test_forged_delete_cart_item_keeps_the_item(customer_client, customer, how):
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize(
-    "how",
-    [
-        "forged",
-        pytest.param(
-            "get", marks=pytest.mark.xfail(strict=True, reason="delete_voucher accepts GET, its link in the theme too")
-        ),
-        "control",
-    ],
-)
+@pytest.mark.parametrize("how", HOW)
 def test_forged_delete_voucher_keeps_the_voucher(customer_client, customer, how):
     session = customer_client.session
     session["voucher"] = "TEN"

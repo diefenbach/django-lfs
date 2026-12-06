@@ -5,6 +5,7 @@ from django.contrib import messages
 from django.http import HttpRequest, HttpResponseRedirect, JsonResponse
 from django.shortcuts import render
 from django.urls import reverse
+from django.views.decorators.http import require_POST
 from django.utils.translation import gettext as _
 
 import lfs
@@ -284,8 +285,12 @@ def set_voucher(request: HttpRequest) -> JsonResponse:
     )
 
 
-def delete_voucher(request):
-    """ """
+@require_POST
+def delete_voucher(request: HttpRequest) -> JsonResponse:
+    """Removes the voucher from the customer's session and returns the updated cart and voucher snippets as JSON.
+
+    POST only (405 otherwise), so a link or image on a foreign page cannot remove it.
+    """
     set_current_voucher_number(request, "")
 
     return JsonResponse(
