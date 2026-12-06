@@ -9,7 +9,8 @@ Changed
 * Management: in German, the help link leads to the German docs (``https://docs.django-lfs.com/de/``), as long as
   ``LFS_DOCS`` keeps its default.
 * Management: the help link (with a question mark icon) and a new user menu with the logout stand at the right
-  edge of the header; the quick links are labelled "Quick links".
+  edge of the header; the quick links are labelled "Quick links". The Shop menu no longer lists the Dashboard, which
+  has its own link in the menu bar.
 
 1.9.0 (2026-12-06)
 ==================
