@@ -26,3 +26,6 @@ lfs.db
 .coverage
 .coverage.*
 coverage.json
+
+# Compiled translations of the docs; Sphinx builds them from the .po files during the German build.
+docs/locale/**/*.mo
