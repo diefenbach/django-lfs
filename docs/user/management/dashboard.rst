@@ -38,9 +38,9 @@ Each user chooses which tiles they see and in which order; this changes only the
 customizes it, the dashboard shows all tiles described below in this order.
 
 ``Customize``
-    At the top right of the dashboard: lists the tiles of each section, ``To do`` and ``How it is going``, with a
-    switch and a handle. Switch on the tiles you want to see, and drag a tile by its handle to change its place
-    within its section.
+    At the top right of the dashboard: shows every tile with a switch and a handle in its header, hidden tiles faded
+    after the visible ones of their section. Switch on the tiles you want to see, and drag a tile by its handle to
+    another place within its section (``To do`` or ``How it is going``).
 
 ``Save``
     Stores your choice and shows the dashboard with it.

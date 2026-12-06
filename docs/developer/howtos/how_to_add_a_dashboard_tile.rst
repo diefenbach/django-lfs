@@ -22,17 +22,20 @@ independent of how many orders or products the shop has. Describe what it return
 2. A snippet
 ============
 
-Add a template to ``lfs/manage/templates/manage/dashboard/tiles/``. It is rendered with ``tile`` (the ``Tile``) and
-``data`` (what the tile's ``get_data`` returns) and brings its own column, so it decides its width. Use
-``tile.key`` as the id of the card and ``tile.title`` as its heading:
+Add a template to ``lfs/manage/templates/manage/dashboard/tiles/``. It is rendered with ``tile`` (the ``Tile``),
+``data`` (what the tile's ``get_data`` returns), ``editing`` (true in the customize mode) and ``visible``, and brings
+its own column, so it decides its width. Use ``tile.key`` as the id of the card and ``tile.title`` as its heading,
+and include ``manage/dashboard/tile_controls.html`` after the heading: in the customize mode it adds the switch and
+the drag handle.
 
 .. code-block:: html+django
 
     {% load i18n %}
     <div class="col-md-6 col-xl-3 mb-4">
         <section id="{{ tile.key }}" class="card border-0 shadow-sm h-100">
-            <div class="card-header bg-primary-subtle">
+            <div class="card-header bg-primary-subtle d-flex align-items-center gap-2">
                 <h3 class="h6 card-title mb-0">{{ tile.title }}</h3>
+                {% include "manage/dashboard/tile_controls.html" %}
             </div>
             <div class="card-body">
                 <p class="h3 fw-bold">{{ data.count|floatformat:"0g" }}</p>
@@ -40,8 +43,8 @@ Add a template to ``lfs/manage/templates/manage/dashboard/tiles/``. It is render
         </section>
     </div>
 
-A tile that has nothing to show under some condition renders nothing then, as ``out_of_stock.html`` does when no
-product manages its stock.
+A tile that has nothing to show under some condition renders nothing then, except in the customize mode (so it can
+be switched), as ``out_of_stock.html`` does when no product manages its stock.
 
 3. An entry in ``TILES``
 ========================
