@@ -97,6 +97,30 @@ class DailyRevenue(TypedDict):
     chart_half: float
 
 
+class DayOrders(TypedDict):
+    """The number of orders of one of the shop's days and of the same date a year earlier, with their columns in the
+    chart: the day's group starts at ``x``; ``y`` and ``height`` are this year's column, ``previous_y`` and
+    ``previous_height`` the previous year's."""
+
+    day: datetime.date
+    orders: int
+    previous: int
+    x: int
+    y: int
+    height: int
+    previous_y: int
+    previous_height: int
+
+
+class DailyOrders(TypedDict):
+    """The orders per day of the last 30 days against the previous year; ``chart_max`` is the number at the top of
+    their chart (the best day of both years) and ``chart_half`` the number at its middle grid line."""
+
+    days: list[DayOrders]
+    chart_max: int
+    chart_half: float
+
+
 class MonthRevenue(TypedDict):
     """The revenue of one month and of the same month a year earlier, with their columns in the monthly chart: the
     month's group starts at ``x``; ``y`` and ``height`` are this year's column, ``previous_y`` and
@@ -284,6 +308,44 @@ def get_daily_revenue() -> DailyRevenue:
             "height": CHART_HEIGHT - CHART_PADDING - _chart_y(revenue, best),
         }
         for offset, revenue in enumerate(revenues)
+    ]
+    return {"days": days, "chart_max": best, "chart_half": best / 2}
+
+
+def get_daily_orders() -> DailyOrders:
+    """Returns the number of ``revenue_orders`` per day of the last 30 days including today, each against the same
+    date a year earlier (today up to the same moment), with the columns of their chart."""
+    now = timezone.localtime()
+    first_day = _period_start(now, "today") - datetime.timedelta(days=CHART_DAYS - 1)
+    per_day = dict(
+        revenue_orders()
+        .filter(
+            Q(created__gte=_a_year_earlier(first_day), created__lte=_a_year_earlier(now))
+            | Q(created__gte=first_day, created__lte=now)
+        )
+        .annotate(day=TruncDate("created", tzinfo=timezone.get_current_timezone()))
+        .order_by()
+        .values("day")
+        .annotate(orders=Count("id"))
+        .values_list("day", "orders")
+    )
+    rows = []
+    for offset in range(CHART_DAYS):
+        day = first_day + datetime.timedelta(days=offset)
+        rows.append((day.date(), per_day.get(day.date(), 0), per_day.get(_a_year_earlier(day).date(), 0)))
+    best = max(max(orders, previous) for _, orders, previous in rows)
+    days: list[DayOrders] = [
+        {
+            "day": day,
+            "orders": orders,
+            "previous": previous,
+            "x": offset * CHART_STEP,
+            "y": _chart_y(orders, best),
+            "height": CHART_HEIGHT - CHART_PADDING - _chart_y(orders, best),
+            "previous_y": _chart_y(previous, best),
+            "previous_height": CHART_HEIGHT - CHART_PADDING - _chart_y(previous, best),
+        }
+        for offset, (day, orders, previous) in enumerate(rows)
     ]
     return {"days": days, "chart_max": best, "chart_half": best / 2}
 

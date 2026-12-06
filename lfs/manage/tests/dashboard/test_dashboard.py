@@ -304,6 +304,33 @@ def test_revenue_per_day_of_the_last_30_days(manager):
     assert chart.count("<title>") == 30
 
 
+def test_orders_per_day_of_the_last_30_days_against_the_previous_year(manager, admin_user):
+    show_all_tiles(admin_user)
+    for minute in range(4):
+        order(PAID, 10, local(2026, 12, 6, 9, minute))  # today, the best day
+    order(SENT, 10, local(2026, 12, 6, 15, 0))  # today, after this moment (the fixed clock)
+    order(CANCELED, 10, local(2026, 12, 6, 9, 30))  # canceled: no order that counts
+    order(PAID, 10, local(2025, 12, 6, 9, 0))  # the same date a year earlier, before this moment
+    order(PAID, 10, local(2025, 12, 6, 16, 0))  # the same date a year earlier, after this moment
+    order(PAID, 10, local(2026, 11, 7, 0, 10))  # the first of the 30 days
+    order(PAID, 10, local(2025, 11, 7, 0, 10))
+    order(PAID, 10, local(2025, 11, 7, 0, 20))
+    order(PAID, 10, local(2026, 11, 6, 23, 50))  # before the 30 days
+
+    response = get(manager)
+
+    chart = tile(response, "orders-per-day")["chart"]
+    days = chart["days"]
+    assert (days[0]["day"], days[-1]["day"]) == (datetime.date(2026, 11, 7), datetime.date(2026, 12, 6))
+    assert [(d["orders"], d["previous"]) for d in (days[0], days[1], days[-1])] == [(1, 2), (0, 0), (4, 1)]
+    assert chart["chart_max"] == 4
+    # Scaled to the best day of both years (today, 4 orders) reaching the top.
+    assert (days[-1]["height"], days[0]["previous_height"]) == (48, 24)
+    html = response.content.decode().split('id="orders-per-day"')[1].split("</section>")[0]
+    svg = html.split("<svg")[1].split("</svg>")[0]
+    assert (svg.count('class="this-year"'), svg.count('class="previous-year"')) == (30, 30)
+
+
 def test_revenue_per_month_of_the_last_12_months_against_the_previous_year(manager):
     order(PAID, 100, local(2026, 1, 15, 9, 0))
     order(PAID, 40, local(2025, 1, 20, 9, 0))  # January of the previous year
@@ -531,7 +558,7 @@ def test_needs_few_queries_however_many_orders_there_are(manager, admin_user, dj
 
     # One query per figure tile (computed only when shown; two for the reviews and their products), plus the user's
     # dashboard settings, session and shop.
-    with django_assert_max_num_queries(26):  # the greeting counts the tasks again and reads the shop and its country
+    with django_assert_max_num_queries(27):  # the greeting counts the tasks again and reads the shop and its country
         get(manager)
 
 

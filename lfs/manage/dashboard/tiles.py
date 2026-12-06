@@ -106,6 +106,10 @@ def _shelf_warmers(request: HttpRequest) -> Mapping[str, object]:
     return {"products": services.get_shelf_warmers()}
 
 
+def _orders_per_day(request: HttpRequest) -> Mapping[str, object]:
+    return {"chart": services.get_daily_orders()}
+
+
 def _top_products(request: HttpRequest) -> Mapping[str, object]:
     return {"products": services.get_top_products()}
 
@@ -181,6 +185,13 @@ TILES: list[Tile] = [
         _("Shelf warmers: not sold for 90 days"),
         _SNIPPETS + "shelf_warmers.html",
         _shelf_warmers,
+        width=2,
+    ),
+    Tile(
+        "orders-per-day",
+        _("Orders per day against the previous year"),
+        _SNIPPETS + "orders_per_day.html",
+        _orders_per_day,
         width=2,
     ),
 ]
