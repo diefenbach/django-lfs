@@ -34,6 +34,20 @@ Upload tab
 Click ``Select Images``, choose one or more image files (at most 10 MB each), and click ``Upload Images``. ``View
 Uploaded Images`` leads back to the list.
 
+.. _global_images_management_insert:
+
+Inserting an image into a text
+==============================
+
+The text editors of the management interface (e.g. of pages, static blocks, and the descriptions of products and
+categories) insert global images with the dialog ``Select Image``:
+
+#. In the toolbar of the editor click the image button; the editor's dialog ``Insert/Edit Image`` opens.
+#. Click the browse button beside ``Source``. The dialog ``Select Image`` shows the global images, 20 per page.
+#. Search the image by its title or alternative text in ``Search images...``, and click the image to select it.
+#. Click ``Insert``. The dialog closes and fills in the source, the title and the alternative description of the image.
+#. Click ``Save`` in the editor's dialog to insert the image into the text.
+
 See also
 ========
 

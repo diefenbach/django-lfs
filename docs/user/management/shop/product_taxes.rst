@@ -9,14 +9,22 @@ Product Taxes
 This section describes the management interface for product taxes (``Shop / Product Taxes``): the tax rates you
 select for products, shipping and payment methods.
 
+On the left are all product taxes with their rate and description, lowest rate first; on the right the selected
+tax.
+
 Site Actions
 ============
 
 Add Tax
-    Adds a product tax.
+    Opens a dialog to add a product tax with its ``Rate`` and ``Description``.
 
 Delete Tax
     Deletes the selected product tax, after a confirmation.
+
+    .. warning::
+
+        The tax is removed from all products, shipping methods, payment methods, discounts and vouchers that use
+        it; they have no tax afterwards. Assign another tax to them before you delete it.
 
 View Shop
     Opens the shop.

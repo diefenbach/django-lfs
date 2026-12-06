@@ -208,9 +208,4 @@ Portlets tab
 This tab is used to assign :term:`portlets` to the shop. Categories, products and pages inherit them unless they
 block them.
 
-Slots
-    Lists the portlets of the shop, per slot. Click the pencil to edit a portlet and the trash can to delete it.
-    Drag a portlet to change its position or to move it to the other slot.
-
-Add new portlet
-    Select the ``Portlet Type`` and click ``Add portlet``.
+To add, edit, delete and sort portlets see :ref:`Managing portlets <portlets_concepts_manage>`.

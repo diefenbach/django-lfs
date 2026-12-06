@@ -1,6 +1,7 @@
 {% extends "manage/base.html" %}
 {% load i18n static crispy_forms_tags lfs_tags %}
 
+{% block help_link %}user/management/marketing/topseller.html{% endblock %}
 {% block content %}
     <div class="lfs-topseller" data-sort-url="{% url 'lfs_manage_sort_topseller' %}">        
 

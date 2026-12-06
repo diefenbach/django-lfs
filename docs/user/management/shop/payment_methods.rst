@@ -11,6 +11,8 @@ This section describes the management interface of payment methods (``Shop / Pay
 .. image:: /images/manage_payment_method_data.png
    :alt: The Data tab of a payment method
 
+On the left are all payment methods in alphabetical order, on the right the selected payment method with its tabs.
+
 Site Actions
 ============
 
@@ -18,7 +20,8 @@ Add Payment Method
     Opens a dialog to add a payment method with its name.
 
 Delete Payment Method
-    Deletes the selected payment method, after a confirmation.
+    Deletes the selected payment method, after a confirmation. Customers who had selected it get the default
+    payment method. Existing orders keep their payment costs but no longer name the payment method.
 
 .. _payment_methods_management_tabs:
 

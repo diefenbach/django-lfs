@@ -11,6 +11,8 @@ This section describes the management interface of shipping methods (``Shop / Sh
 .. image:: /images/manage_shipping_method_data.png
    :alt: The Data tab of a shipping method
 
+On the left are all shipping methods in alphabetical order, on the right the selected shipping method with its tabs.
+
 Site Actions
 ============
 
@@ -18,7 +20,8 @@ Add Shipping Method
     Opens a dialog to add a shipping method with its name.
 
 Delete Shipping Method
-    Deletes the selected shipping method, after a confirmation.
+    Deletes the selected shipping method, after a confirmation. Customers who had selected it get the default
+    shipping method. Existing orders keep their shipping costs but no longer name the shipping method.
 
 .. _shipping_methods_management_tabs:
 
