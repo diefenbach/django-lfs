@@ -14,6 +14,10 @@ The header
 
 The header at the top of every page of the management interface stays visible while a page scrolls.
 
+Shop name
+    At the left edge: the name of the shop (``Name`` in the :ref:`shop preferences <preferences_shop>`), so you see
+    which shop you manage. A long name is cut; point at it to see it in full.
+
 Menus
     The areas of the management interface (``Shop``, ``Catalog``, ``Properties``, ...), the ``Dashboard`` and ``Go to
     shop``, which opens the shop in a new tab.
