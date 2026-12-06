@@ -42,7 +42,7 @@ width and a wider one the whole width; on a small screen every tile takes the wh
 
 Until a user customizes it, the dashboard shows the tiles described below, except ``Top products of the last 30
 days``, which is off until you switch it on: the greeting at the top left, the charts and lists two columns wide, and
-the two charts side by side in one row.
+the two charts side by side in the third row.
 
 ``Customize``
     At the top right of the dashboard, where it stays while you scroll: switches into the customize mode. A sidebar on the right lists every tile

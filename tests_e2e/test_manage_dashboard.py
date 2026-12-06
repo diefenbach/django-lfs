@@ -106,7 +106,7 @@ def test_manager_lays_out_the_dashboard_on_its_grid(manager_page: Page, manager)
     expect(cell(page, "top-products")).to_have_attribute("data-row", "5")
     expect(free_cell(page, 4, 0)).to_have_count(1)
     expect(free_cell(page, 4, 1)).to_have_count(1)
-    expect(cell(page, "latest-orders")).to_have_attribute("data-row", "2")
+    expect(cell(page, "latest-orders")).to_have_attribute("data-row", "3")
 
     # A tile dropped on another one swaps with it.
     drag(page, "revenue-today", cell(page, "due-rating-mails"))
@@ -118,7 +118,7 @@ def test_manager_lays_out_the_dashboard_on_its_grid(manager_page: Page, manager)
     switch.uncheck()
     expect(cell(page, "new-customers")).to_have_count(0)
     switch.check()
-    expect(cell(page, "new-customers")).to_have_attribute("data-row", "2")
+    expect(cell(page, "new-customers")).to_have_attribute("data-row", "3")
     expect(cell(page, "new-customers")).to_have_attribute("data-col", "1")
 
     # A tile widened by dragging its right edge makes its neighbour narrower, already while dragging.
@@ -172,7 +172,7 @@ def test_manager_lays_out_the_dashboard_on_its_grid(manager_page: Page, manager)
     expect(modal).to_be_hidden()
 
     expect(cell(page, "top-products")).to_have_count(0)
-    expect(cell(page, "new-customers")).to_have_attribute("data-row", "2")
+    expect(cell(page, "new-customers")).to_have_attribute("data-row", "3")
     assert not DashboardSettings.objects.filter(user=manager).exists()
 
 

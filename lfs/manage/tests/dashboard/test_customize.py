@@ -25,11 +25,11 @@ DEFAULT_LAYOUT = {
     "revenue-today": (1, 1),
     "revenue-month": (1, 2),
     "revenue-year": (1, 3),
-    "average-order-value": (2, 0),
-    "new-customers": (2, 1),
-    "latest-orders": (2, 2),
-    "revenue-per-day": (3, 0),  # the two charts side by side
-    "revenue-per-month": (3, 2),
+    "revenue-per-day": (2, 0),  # the two charts side by side in the third row
+    "revenue-per-month": (2, 2),
+    "average-order-value": (3, 0),
+    "new-customers": (3, 1),
+    "latest-orders": (3, 2),
 }
 
 
@@ -240,7 +240,7 @@ def test_a_wide_tile_dropped_on_the_last_column_stays_inside_the_grid(manager, a
 def test_a_wide_tile_dropped_on_a_small_one_swaps_place_and_width_with_it(manager, admin_user):
     response = move(manager, "revenue-per-day", 1, 1)
 
-    expected = {**DEFAULT_LAYOUT, "revenue-per-day": (1, 1), "revenue-today": (3, 0)}
+    expected = {**DEFAULT_LAYOUT, "revenue-per-day": (1, 1), "revenue-today": (2, 0)}
     assert stored_layout(admin_user) == expected
     assert layout(response) == expected
     widths = stored_widths(admin_user)
@@ -248,17 +248,17 @@ def test_a_wide_tile_dropped_on_a_small_one_swaps_place_and_width_with_it(manage
 
 
 def test_a_small_tile_dropped_on_the_second_cell_of_a_wide_one_swaps_place_and_width_with_it(manager, admin_user):
-    move(manager, "revenue-today", 3, 1)
+    move(manager, "revenue-today", 2, 1)
 
-    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "revenue-today": (3, 0), "revenue-per-day": (1, 1)}
+    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "revenue-today": (2, 0), "revenue-per-day": (1, 1)}
     widths = stored_widths(admin_user)
     assert (widths["revenue-today"], widths["revenue-per-day"]) == (2, 1)
 
 
 def test_a_wide_tile_dropped_on_a_wide_one_swaps_with_it(manager, admin_user):
-    move(manager, "latest-orders", 3, 2)
+    move(manager, "latest-orders", 2, 2)
 
-    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "latest-orders": (3, 2), "revenue-per-month": (2, 2)}
+    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "latest-orders": (2, 2), "revenue-per-month": (3, 2)}
 
 
 def test_a_wide_tile_dropped_on_a_free_cell_pushes_the_tile_next_to_it_into_its_old_place(manager, admin_user):
@@ -340,10 +340,10 @@ def test_a_narrowed_tile_frees_the_cells_it_no_longer_takes(manager, admin_user)
     assert stored_widths(admin_user)["latest-orders"] == 1
     content = response.content.decode()
     assert (
-        'data-key="latest-orders" draggable="true" data-row="2" data-col="2" style="--row: 3; --col: 3; --span: 1;"'
+        'data-key="latest-orders" draggable="true" data-row="3" data-col="2" style="--row: 4; --col: 3; --span: 1;"'
         in content
     )
-    assert 'dashboard-free-cell" data-row="2" data-col="3"' in content
+    assert 'dashboard-free-cell" data-row="3" data-col="3"' in content
 
 
 def test_a_widened_tile_takes_the_free_cells_to_its_right(manager, admin_user):
@@ -384,7 +384,7 @@ def test_a_widened_tile_makes_its_neighbour_narrower(manager, admin_user):
     resize(manager, "revenue-per-day", 0, 3)
 
     # Revenue per month gives up the cell it loses and keeps its right edge.
-    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "revenue-per-month": (3, 3)}
+    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "revenue-per-month": (2, 3)}
     widths = stored_widths(admin_user)
     assert (widths["revenue-per-day"], widths["revenue-per-month"]) == (3, 1)
 

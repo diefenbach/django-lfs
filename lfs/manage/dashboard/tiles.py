@@ -131,21 +131,6 @@ TILES: list[Tile] = [
     Tile("revenue-month", _("Revenue this month"), _SNIPPETS + "revenue.html", _revenue_month, default=True),
     Tile("revenue-year", _("Revenue this year"), _SNIPPETS + "revenue.html", _revenue_year, default=True),
     Tile(
-        "average-order-value",
-        _("Average order value this year"),
-        _SNIPPETS + "average_order_value.html",
-        _average_order_value,
-        default=True,
-    ),
-    Tile(
-        "new-customers",
-        _("New customers of the last 30 days"),
-        _SNIPPETS + "new_customers.html",
-        _new_customers,
-        default=True,
-    ),
-    Tile("latest-orders", _("Latest orders"), _SNIPPETS + "latest_orders.html", _latest_orders, default=True, width=2),
-    Tile(
         "revenue-per-day",
         _("Revenue per day of the last 30 days"),
         _SNIPPETS + "revenue_per_day.html",
@@ -161,6 +146,21 @@ TILES: list[Tile] = [
         default=True,
         width=2,
     ),
+    Tile(
+        "average-order-value",
+        _("Average order value this year"),
+        _SNIPPETS + "average_order_value.html",
+        _average_order_value,
+        default=True,
+    ),
+    Tile(
+        "new-customers",
+        _("New customers of the last 30 days"),
+        _SNIPPETS + "new_customers.html",
+        _new_customers,
+        default=True,
+    ),
+    Tile("latest-orders", _("Latest orders"), _SNIPPETS + "latest_orders.html", _latest_orders, default=True, width=2),
     Tile(
         "top-products",
         _("Top products of the last 30 days"),
