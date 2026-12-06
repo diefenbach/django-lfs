@@ -1,11 +1,17 @@
-.. _index_introduction:
+=================
+LFS documentation
+=================
 
-============
-Introduction
-============
+LFS (Lightning Fast Shop) is an online shop based on Django. The sidebar groups this documentation: the introduction,
+the concepts of LFS, the management interface page by page in the order of its menu, how-tos, add-ons, and the
+information for developers.
+
+.. _index_introduction:
 
 .. toctree::
    :maxdepth: 1
+   :caption: Introduction
+   :titlesonly:
 
    introduction/overview.rst
    introduction/installation.rst
@@ -16,17 +22,12 @@ Introduction
 
 .. _index_users:
 
-=====================
-Information for Users
-=====================
-
 .. _index_users_concepts:
-
-Concepts
-========
 
 .. toctree::
    :maxdepth: 1
+   :caption: Concepts
+   :titlesonly:
 
    user/concepts/products.rst
    user/concepts/categories.rst
@@ -48,11 +49,10 @@ Concepts
 
 .. _index_users_management_interface:
 
-Management Interface
-====================
-
 .. toctree::
    :maxdepth: 1
+   :caption: Management Interface
+   :titlesonly:
 
    user/management/dashboard.rst
    user/management/shop/index.rst
@@ -65,11 +65,10 @@ Management Interface
 
 .. _index_users_howtos:
 
-How-tos
-=======
-
 .. toctree::
    :maxdepth: 1
+   :caption: How-tos for Users
+   :titlesonly:
 
    user/howtos/how_to_horizontal_menu.rst
    user/howtos/how_to_variants.rst
@@ -82,28 +81,21 @@ How-tos
 
 .. _index_addons:
 
-=======
-Add-ons
-=======
-
 .. toctree::
    :maxdepth: 1
+   :caption: Add-ons
+   :titlesonly:
 
    addons/index.rst
 
 .. _index_developers:
 
-==========================
-Information for Developers
-==========================
-
 .. _index_developers_developing:
-
-Developing
-==========
 
 .. toctree::
    :maxdepth: 1
+   :caption: Developing
+   :titlesonly:
 
    developer/developing.rst
    developer/testing.rst
@@ -112,11 +104,10 @@ Developing
 
 .. _index_developers_miscellaneous:
 
-Miscellaneous
-=============
-
 .. toctree::
    :maxdepth: 1
+   :caption: Reference for Developers
+   :titlesonly:
 
    developer/api.rst
    developer/settings.rst
@@ -124,11 +115,10 @@ Miscellaneous
 
 .. _index_developers_howtos:
 
-How-tos
-=======
-
 .. toctree::
    :maxdepth: 1
+   :caption: How-tos for Developers
+   :titlesonly:
 
    developer/howtos/how_to_add_own_addresses/index.rst
    developer/howtos/how_to_add_own_templates.rst
@@ -142,18 +132,15 @@ How-tos
    developer/howtos/how_to_integrate_localized_version_of_tinymce.rst
    developer/howtos/how_to_add_own_criteria/index.rst
 
-=========================
-Miscellaneous Information
-=========================
-
 .. toctree::
    :maxdepth: 1
+   :caption: Miscellaneous
+   :titlesonly:
 
    misc/trouble_shooting.rst
    misc/contributing_translations.rst
 
-==================
-Indices and Tables
+Indices and tables
 ==================
 
 * :doc:`glossary`

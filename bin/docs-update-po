@@ -1,5 +1,5 @@
 #!/bin/bash
-# Refresh the German translation files (docs/locale/de/LC_MESSAGES/user/**/*.po) after the English user docs changed:
+# Refresh the German translation files (docs/locale/de/LC_MESSAGES/user/**/*.po and index.po) after the English user docs changed:
 # extracts the messages with Sphinx's gettext builder and merges them into the .po files with sphinx-intl. Only the
 # user docs (docs/user) are translated; the rest of the documentation stays English. Needs uv.
 set -euo pipefail
@@ -11,4 +11,6 @@ run() { uv run --no-project --with-requirements docs/requirements.txt "$@"; }
 READTHEDOCS=True run python -m sphinx -b gettext -q docs "$build/gettext"
 mkdir "$build/pot"
 mv "$build/gettext/user" "$build/pot/user"
+# The start page with the sidebar captions, so the German sidebar is German too.
+mv "$build/gettext/index.pot" "$build/pot/index.pot"
 run sphinx-intl update -p "$build/pot" -d docs/locale -l de
