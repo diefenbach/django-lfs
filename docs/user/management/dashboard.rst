@@ -45,8 +45,8 @@ columns wide, except ``New customers of the last 30 days``, which is off until y
 
 ``Customize``
     At the top right of the dashboard: switches into the customize mode. A sidebar on the right lists every tile
-    with a switch. Each tile on the dashboard gets a button with its width (such as ``2/4``) at the right of its
-    header, and the free cells of the grid are shown as dashed boxes (on a wide screen only).
+    with a switch. On a wide screen each tile on the dashboard gets a bar at its left and right edge, and the free
+    cells of the grid are shown as dashed boxes.
 
 Switching tiles on and off
     In the sidebar. The dashboard changes at once: a tile you switch on goes into the first free cells it fits
@@ -62,10 +62,12 @@ Moving
     own place. Every change is saved at once.
 
 Width
-    Click the width button of a tile and choose ``1 column`` to ``4 columns``. A tile that gets wider takes the
-    cells to its right (or starts further left when it would reach out of the grid); a tile standing there moves
-    on to the next free cells behind its place, into a new row at the bottom when there are none. A tile that
-    gets narrower keeps its place, and the cells it no longer takes stay free.
+    Drag the bar at the right or left edge of a tile (on a wide screen): the edge reaches the column the pointer is
+    in, and the other edge stays where it is; a tile keeps at least one column. While you drag, a dashed frame shows
+    the new width, and the tiles next to it show what happens to them. A tile standing in the cells the dragged tile
+    now takes gets narrower by the cells it loses, and one that loses all its cells moves on to the next free cells
+    behind its place, into a new row at the bottom when there are none. The cells a tile no longer takes stay
+    free.
 
 ``Default``
     At the bottom of the sidebar: restores the default tiles in their default places and widths.

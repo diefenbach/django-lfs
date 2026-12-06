@@ -8,8 +8,8 @@ Added
 
 * Management: each user lays out their dashboard on a grid of four columns: which tiles they see, in which cell
   and one to four columns wide; cells may stay free. ``Customize`` on the dashboard opens a sidebar with a switch
-  for every tile; the tiles can be dragged onto free cells or onto each other (they swap), and each tile has a menu
-  for its width. ``Default`` restores the default layout. The layout is stored per
+  for every tile; the tiles can be dragged onto free cells or onto each other (they swap), and made wider or
+  narrower by dragging their left or right edge. ``Default`` restores the default layout. The layout is stored per
   user in the new model ``lfs.manage.models.DashboardSettings`` (run ``migrate``). Tiles are entries of
   ``lfs.manage.dashboard.tiles.TILES``; see the how-to "How to add a dashboard tile". The dashboard computes only the
   tiles a user sees.
