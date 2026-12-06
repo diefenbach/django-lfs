@@ -55,6 +55,28 @@ class TestList:
         assert list(manager.get(PAGE, {"featured_category_filter": lights.id}).context["page"]) == [desk_lamp]
         assert list(manager.get(PAGE, {"featured_category_filter": "None"}).context["page"]) == [chair]
 
+    def test_shows_only_active_products_when_asked(self, manager):
+        lamp, _ = product("Lamp", active=True), product("Chair", active=False)
+
+        page = manager.get(PAGE, {"featured_only_active": "1"}).context["page"]
+        everything = manager.get(PAGE).context["page"]
+
+        assert list(page) == [lamp]
+        assert len(everything) == 2
+
+    def test_only_active_products_stay_after_changes_and_paging(self, manager):
+        for i in range(51):
+            product(f"Lamp {i}", active=True)
+        chair, _ = product("Chair", active=True), product("Sofa", active=False)
+        manager.get(PAGE, {"featured_only_active": "1"})
+
+        response = manager.post(ADD, {f"product-{chair.id}": "on"}, follow=True)
+        second_page = manager.get(PAGE, {"page": 2}).context["page"]
+
+        assert response.context["only_active"] is True
+        assert all(p.active for p in response.context["page"])
+        assert [p.active for p in second_page] == [True]  # 51 active products left, without the inactive Sofa
+
     def test_paging_keeps_the_filters_in_the_session(self, manager):
         for i in range(51):
             product(f"Lamp {i}")
