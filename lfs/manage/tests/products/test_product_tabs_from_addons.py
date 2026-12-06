@@ -29,7 +29,7 @@ class AddonTabView(ProductTabMixin, TemplateView):
 
     def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
         """Answer with the product's id, to show that the view gets it."""
-        return HttpResponse(f"Saved product {kwargs['id']}")
+        return HttpResponse(f"Saved product {int(kwargs['id'])}")
 
 
 @pytest.fixture
