@@ -43,7 +43,7 @@ days``, which is off until you switch it on.
     section with a switch, and each tile on the dashboard gets a handle at the right of its header.
 
 Switching tiles on and off
-    In the sidebar. The dashboard changes at once; a tile you switch on is added at the end of its section, the
+    In the sidebar. The dashboard changes at once; a tile you switch on is added at the top of its section, the
     others keep their place.
 
 Sorting

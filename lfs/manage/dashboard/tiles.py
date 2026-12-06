@@ -190,14 +190,14 @@ def _known_keys(keys: Iterable[str]) -> list[str]:
 
 def switch_tiles(user: AbstractBaseUser | AnonymousUser, keys: Iterable[str]) -> None:
     """Shows ``user`` exactly the tiles ``keys``, whatever their order: tiles already shown keep their place, tiles
-    switched on are added at the end in the order of ``TILES``.
+    switched on are added at the top of their section, in the order of ``TILES``.
 
     Raises ``ValueError`` for a key that is not in ``TILES``; nothing is stored then.
     """
     on = set(_known_keys(keys))
     current = [tile.key for tile in get_visible_tiles(user)]
     added = [tile.key for tile in TILES if tile.key in on and tile.key not in current]
-    _store(user, [key for key in current if key in on] + added)
+    _store(user, added + [key for key in current if key in on])
 
 
 def sort_tiles(user: AbstractBaseUser | AnonymousUser, keys: Iterable[str]) -> None:

@@ -117,15 +117,15 @@ def test_the_dashboard_has_neither_switches_nor_drag_handles(manager):
 # Switching tiles on and off
 
 
-def test_switching_on_a_tile_adds_it_to_the_end_of_its_section(manager, admin_user):
+def test_switching_on_a_tile_adds_it_to_the_top_of_its_section(manager, admin_user):
     response = switch_on(manager, [*DEFAULT_KEYS, "new-customers"])
 
-    assert stored(admin_user) == [*DEFAULT_KEYS, "new-customers"]
+    assert stored(admin_user) == ["new-customers", *DEFAULT_KEYS]
     # The answer is the tiles of the customize mode, which can still be sorted.
-    assert shown(response)["status"] == [*DEFAULT_STATUS, "new-customers"]
+    assert shown(response)["status"] == ["new-customers", *DEFAULT_STATUS]
     assert 'id="new-customers"' in response.content.decode()
     assert "bi-grip-vertical" in response.content.decode()
-    assert shown(dashboard(manager))["status"] == [*DEFAULT_STATUS, "new-customers"]
+    assert shown(dashboard(manager))["status"] == ["new-customers", *DEFAULT_STATUS]
 
 
 def test_switching_tiles_off_keeps_the_order_of_the_others(manager, admin_user):
@@ -133,7 +133,7 @@ def test_switching_tiles_off_keeps_the_order_of_the_others(manager, admin_user):
 
     # The posted order does not matter: the switches only say which tiles are on.
     switch_on(manager, ["open-orders", "revenue-today", "new-customers", "top-products"])
-    assert stored(admin_user) == ["top-products", "revenue-today", "open-orders", "new-customers"]
+    assert stored(admin_user) == ["new-customers", "top-products", "revenue-today", "open-orders"]
 
     switch_on(manager, ["open-orders", "top-products"])
     assert stored(admin_user) == ["top-products", "open-orders"]
