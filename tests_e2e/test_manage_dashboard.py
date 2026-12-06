@@ -64,6 +64,7 @@ def drag(page: Page, key: str, target: Locator) -> None:
 def grab_edge(page: Page, key: str, target: Locator, edge: str = "end") -> None:
     """Drags the right (``end``) or left (``start``) edge of the tile ``key`` into the left part of ``target`` with
     the mouse, without releasing it yet."""
+    page.wait_for_function("document.getAnimations().length === 0")  # the tiles stand still, as for a person
     box = cell(page, key).locator(f'.dashboard-resize-edge[data-edge="{edge}"]').bounding_box()
     to = target.bounding_box()
     assert box and to
@@ -90,58 +91,58 @@ def test_manager_lays_out_the_dashboard_on_its_grid(manager_page: Page, manager)
     expect(page.locator("#dashboard-sidebar")).to_be_visible()
 
     # A tile dropped on a free cell stands there; its old cells stay free, nothing moves up.
-    drag(page, "top-products", free_cell(page, 4, 0))
-    expect(cell(page, "top-products")).to_have_attribute("data-row", "4")
-    expect(free_cell(page, 3, 2)).to_have_count(1)
-    expect(free_cell(page, 3, 3)).to_have_count(1)
+    drag(page, "top-products", free_cell(page, 5, 0))
+    expect(cell(page, "top-products")).to_have_attribute("data-row", "5")
+    expect(free_cell(page, 4, 0)).to_have_count(1)
+    expect(free_cell(page, 4, 1)).to_have_count(1)
     expect(cell(page, "latest-orders")).to_have_attribute("data-row", "3")
 
     # A tile dropped on another one swaps with it.
     drag(page, "revenue-today", cell(page, "due-rating-mails"))
-    expect(cell(page, "revenue-today")).to_have_attribute("data-col", "3")
-    expect(cell(page, "due-rating-mails")).to_have_attribute("data-row", "1")
+    expect(cell(page, "revenue-today")).to_have_attribute("data-col", "0")
+    expect(cell(page, "due-rating-mails")).to_have_attribute("data-col", "1")
 
-    # A tile switched on goes into the first free cells it fits into: the gap Top products left.
+    # A tile switched on goes into the first free cell it fits into: the gap next to Revenue per day.
     page.locator("#dashboard-sidebar").get_by_role("switch", name="New customers of the last 30 days").check()
-    expect(cell(page, "new-customers")).to_have_attribute("data-row", "3")
-    expect(cell(page, "new-customers")).to_have_attribute("data-col", "2")
+    expect(cell(page, "new-customers")).to_have_attribute("data-row", "2")
+    expect(cell(page, "new-customers")).to_have_attribute("data-col", "3")
 
     # A tile widened by dragging its right edge makes its neighbour narrower, already while dragging.
-    grab_edge(page, "revenue-per-day", cell(page, "revenue-per-month"))
-    expect(cell(page, "revenue-per-month")).to_have_attribute("style", re.compile(r"--col: 4; --span: 1;"))
+    grab_edge(page, "average-order-value", cell(page, "due-rating-mails"))  # into column 1
+    expect(cell(page, "revenue-per-day")).to_have_attribute("style", re.compile(r"--col: 3; --span: 1;"))
     release(page)
-    expect(cell(page, "revenue-per-day")).to_have_attribute("style", re.compile(r"--span: 3;"))
-    expect(cell(page, "revenue-per-month")).to_have_attribute("data-col", "3")
+    expect(cell(page, "average-order-value")).to_have_attribute("style", re.compile(r"--span: 2;"))
+    expect(cell(page, "revenue-per-day")).to_have_attribute("data-col", "2")
 
     # Dragged by its left edge, a tile keeps its right end, and its neighbour on the left gets narrower.
-    grab_edge(page, "revenue-per-month", cell(page, "revenue-year"), edge="start")  # into column 2
-    expect(cell(page, "revenue-per-day")).to_have_attribute("style", re.compile(r"--col: 1; --span: 2;"))
+    grab_edge(page, "latest-orders", cell(page, "due-rating-mails"), edge="start")  # into column 1
+    expect(cell(page, "revenue-per-month")).to_have_attribute("style", re.compile(r"--col: 1; --span: 1;"))
     release(page)
-    expect(cell(page, "revenue-per-month")).to_have_attribute("data-col", "2")
-    expect(cell(page, "revenue-per-month")).to_have_attribute("style", re.compile(r"--span: 2;"))
-    expect(cell(page, "revenue-per-day")).to_have_attribute("style", re.compile(r"--span: 2;"))
+    expect(cell(page, "latest-orders")).to_have_attribute("data-col", "1")
+    expect(cell(page, "latest-orders")).to_have_attribute("style", re.compile(r"--span: 3;"))
+    expect(cell(page, "revenue-per-month")).to_have_attribute("style", re.compile(r"--span: 1;"))
 
     # A neighbour that loses all its cells makes way: it moves on to the next free cell behind it.
-    grab_edge(page, "latest-orders", free_cell(page, 4, 3))
+    grab_edge(page, "revenue-per-day", cell(page, "new-customers"))
     expect(cell(page, "new-customers")).to_have_class(re.compile(r"\bdashboard-making-way\b"))
     release(page)
-    expect(cell(page, "latest-orders")).to_have_attribute("style", re.compile(r"--span: 4;"))
+    expect(cell(page, "revenue-per-day")).to_have_attribute("style", re.compile(r"--span: 2;"))
     expect(cell(page, "new-customers")).to_have_attribute("data-row", "4")
-    expect(cell(page, "new-customers")).to_have_attribute("data-col", "2")
+    expect(cell(page, "new-customers")).to_have_attribute("data-col", "0")
 
     page.get_by_role("link", name="Done").click()
     expect(page.locator("#dashboard-sidebar")).to_have_count(0)
     expect(page.locator('[draggable="true"]')).to_have_count(0)
     expect(page.locator(".dashboard-free-cell")).to_have_count(0)
     page.reload()
-    expect(cell(page, "top-products")).to_have_attribute("data-row", "4")
+    expect(cell(page, "top-products")).to_have_attribute("data-row", "5")
     stored = {entry["key"]: (entry["row"], entry["col"]) for entry in DashboardSettings.objects.get(user=manager).tiles}
-    assert (stored["top-products"], stored["revenue-today"], stored["new-customers"]) == ((4, 0), (0, 3), (4, 2))
+    assert (stored["top-products"], stored["revenue-today"], stored["new-customers"]) == ((5, 0), (1, 0), (4, 0))
 
     page.get_by_role("button", name="Customize").click()
     page.locator("#dashboard-sidebar").get_by_role("button", name="Default").click()
 
-    expect(cell(page, "top-products")).to_have_attribute("data-row", "3")
+    expect(cell(page, "top-products")).to_have_attribute("data-row", "4")
     expect(cell(page, "new-customers")).to_have_count(0)
     assert not DashboardSettings.objects.filter(user=manager).exists()
 

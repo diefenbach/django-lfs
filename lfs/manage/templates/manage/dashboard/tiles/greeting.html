@@ -1,0 +1,24 @@
+{% load i18n %}
+{# The greeting: the salutation by the time of day in the header, then the weather at the shop's city (when it has #}
+{# one and the weather service answers) and what is to do today. #}
+<section id="{{ tile.key }}" class="card border-0 shadow-sm h-100">
+    <div class="card-header bg-primary-subtle d-flex align-items-center gap-2">
+        <h3 class="h6 card-title mb-0"><i class="bi bi-emoji-smile me-1"></i>{{ data.salutation }}, {{ data.name }}</h3>
+    </div>
+    <div class="card-body">
+        {% if data.weather %}
+        <p class="mb-3">
+            <i class="bi bi-cloud-sun me-1" aria-hidden="true"></i>
+            {% blocktrans with city=data.weather.city temperature=data.weather.temperature|floatformat:"0" %}The weather in {{ city }}: {{ temperature }} °C{% endblocktrans %}{% if data.weather_description %}, {{ data.weather_description }}{% endif %}
+        </p>
+        {% endif %}
+        <h4 class="h6 mb-2">{% trans 'Today' %}</h4>
+        {% if data.tasks %}
+        <ul class="mb-0 ps-3">
+            {% for task in data.tasks %}<li>{{ task }}</li>{% endfor %}
+        </ul>
+        {% else %}
+        <p class="mb-0 text-muted">{% trans 'Nothing to do today.' %}</p>
+        {% endif %}
+    </div>
+</section>

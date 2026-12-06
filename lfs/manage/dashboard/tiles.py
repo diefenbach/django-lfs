@@ -19,7 +19,9 @@ from django.http import HttpRequest
 from django.utils.functional import Promise
 from django.utils.translation import gettext_lazy as _
 
+from lfs.core.utils import get_default_shop
 from lfs.manage.dashboard import services
+from lfs.manage.dashboard.weather import describe, get_weather
 from lfs.manage.models import DashboardSettings
 
 
@@ -38,6 +40,18 @@ class Tile:
     get_data: Callable[[HttpRequest], Mapping[str, object]]
     default: bool = False
     width: int = 1
+
+
+def _greeting(request: HttpRequest) -> Mapping[str, object]:
+    shop = get_default_shop(request)
+    weather = get_weather(shop.city, shop.default_country.code if shop.default_country else None)
+    return {
+        "salutation": services.get_salutation(),
+        "name": request.user.first_name or request.user.get_username(),
+        "weather": weather,
+        "weather_description": describe(weather["code"]) if weather else None,
+        "tasks": services.get_todays_tasks(),
+    }
 
 
 def _open_orders(request: HttpRequest) -> Mapping[str, object]:
@@ -96,6 +110,7 @@ _SNIPPETS = "manage/dashboard/tiles/"
 
 # All tiles, in their default order. A plain list, so tiles can be added from elsewhere later.
 TILES: list[Tile] = [
+    Tile("greeting", _("Greeting"), _SNIPPETS + "greeting.html", _greeting, default=True),
     Tile("open-orders", _("Open orders"), _SNIPPETS + "open_orders.html", _open_orders, default=True),
     Tile(
         "reviews-to-moderate",

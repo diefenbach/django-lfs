@@ -400,7 +400,7 @@ def test_needs_few_queries_however_many_orders_there_are(manager, django_assert_
         order(PAID, 10, local(2026, 12, 1, 9, i), items=[(lamp, 1)])
 
     # One query per figure tile (computed only when shown), plus the user's dashboard settings, session and shop.
-    with django_assert_max_num_queries(17):
+    with django_assert_max_num_queries(22):  # the greeting counts the tasks again and reads the shop and its country
         get(manager)
 
 

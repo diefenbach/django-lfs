@@ -10,6 +10,8 @@ from typing import Literal, TypedDict
 from django.db.models import Count, Max, Q, QuerySet, Sum
 from django.db.models.functions import TruncDate, TruncMonth
 from django.utils import timezone
+from django.utils.translation import gettext as _
+from django.utils.translation import ngettext
 from reviews.models import Review
 
 from lfs.catalog.models import Product
@@ -348,3 +350,33 @@ def get_top_products() -> list[TopProduct]:
         .order_by("-quantity", "name")[:TOP_PRODUCTS]
     )
     return [{"product_id": r["product_id"], "name": r["name"], "quantity": r["quantity"]} for r in rows]
+
+
+def get_salutation() -> str:
+    """The greeting for the shop's local time of day: good morning from 5:00, good afternoon from 11:00, good
+    evening from 18:00 (and through the night)."""
+    hour = timezone.localtime().hour
+    if 5 <= hour < 11:
+        return _("Good morning")
+    if 11 <= hour < 18:
+        return _("Good afternoon")
+    return _("Good evening")
+
+
+def get_todays_tasks() -> list[str]:
+    """What the shop manager has to do, one line for each kind of task there is: open orders, reviews to moderate,
+    due rating mails and products out of stock (only when a product manages its stock)."""
+    orders = sum(state["count"] for state in get_open_orders())
+    reviews = get_reviews_to_moderate()
+    mails = get_due_rating_mails()
+    out_of_stock = get_products_out_of_stock() or 0
+    lines = [
+        (orders, ngettext("%(count)s order to process", "%(count)s orders to process", orders)),
+        (reviews, ngettext("%(count)s review to moderate", "%(count)s reviews to moderate", reviews)),
+        (mails, ngettext("%(count)s rating mail is due", "%(count)s rating mails are due", mails)),
+        (
+            out_of_stock,
+            ngettext("%(count)s product is out of stock", "%(count)s products are out of stock", out_of_stock),
+        ),
+    ]
+    return [text % {"count": count} for count, text in lines if count]
