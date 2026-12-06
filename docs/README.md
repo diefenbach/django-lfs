@@ -101,8 +101,7 @@ readers find the menu entries and buttons; they address the reader with "Sie".
 | Overview / See also | Überblick / Siehe auch |
 
 Button and field names in ``…`` are given as the German interface shows them. Names that have no German
-translation in the interface (such as ``Save Product Data``) and example data (``Linen napkin``, ``Colour``) stay
-English.
+translation in the interface and example data (``Linen napkin``, ``Colour``) stay English.
 
 ## Theme
 

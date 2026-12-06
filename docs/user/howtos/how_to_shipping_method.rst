@@ -20,7 +20,7 @@ Add the shipping method
 #. Check ``Active``, enter a ``Description`` for the checkout, select the ``Tax`` and the ``Delivery time``, enter
    the ``Price`` (``4.90``), and select the ``Price Calculator`` (whether the price includes the tax).
 
-#. Click ``Save shipping method``.
+#. Click ``Save`` at the bottom of the screen.
 
 .. _how_to_shipping_method_criteria:
 
@@ -37,10 +37,10 @@ The shipping method is offered only if all its criteria are met. Here: the weigh
 
 #. Select the ``Type`` ``Weight``, the ``Operator`` ``Less than equal to``, and enter the ``Value`` ``30``.
 
-#. Click ``Save criteria``.
+#. Click ``Save`` at the bottom of the screen.
 
 The plus button of a row adds another criterion below it, the trash can removes the row; both take effect with
-``Save criteria``. The types offered are those of the setting ``LFS_CRITERIA``: cart price, combined length and
+``Save``. The types offered are those of the setting ``LFS_CRITERIA``: cart price, combined length and
 girth, country, height, length, width, weight, shipping method and payment method.
 
 .. _how_to_shipping_method_prices:

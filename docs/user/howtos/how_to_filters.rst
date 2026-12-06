@@ -27,8 +27,8 @@ Add the property
 
 #. Go to ``Properties / Properties``, click ``Add Property``, and name it ``Colour``.
 
-#. Enter the ``Title`` ``Colour``, check ``Filterable``, select the ``Type`` ``Select field``, and click ``Save
-   property``.
+#. Enter the ``Title`` ``Colour``, check ``Filterable``, select the ``Type`` ``Select field``, and click ``Save`` at
+   the bottom of the screen.
 
 #. Under ``Select field options`` add ``Sage``, ``Charcoal`` and ``Natural``: enter the ``Name`` and click ``Add``.
 

@@ -16,8 +16,8 @@ Add the product
    ``linen-napkin``, and click ``Add Product``.
 
 #. On the ``Data`` tab enter the ``SKU`` (``NP-4040``) and the ``Price`` (``12.90``), select the ``Tax``, check
-   ``Active``, and click ``Save Product Data``. Enter the price **before** you add the variants: new variants take
-   the price of the product.
+   ``Active``, and click ``Save`` at the bottom of the screen. Enter the price **before** you add the variants:
+   new variants take the price of the product.
 
 Add the colours
 ===============

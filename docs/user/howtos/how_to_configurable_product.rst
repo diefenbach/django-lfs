@@ -14,7 +14,7 @@ Add the property
 #. Go to ``Properties / Properties`` and click ``Add Property``. Enter the name ``Size``.
 
 #. On the property's page enter the ``Title`` ``Size`` (shown to customers), check ``Configurable``, select the
-   ``Type`` ``Select field``, check ``Display price`` and ``Add price``, and click ``Save property``.
+   ``Type`` ``Select field``, check ``Display price`` and ``Add price``, and click ``Save`` at the bottom of the screen.
 
 #. Under ``Select field options`` add the options with their prices, one after the other: enter the ``Name`` and
    the ``Price`` and click ``Add``:
@@ -40,7 +40,7 @@ Add the product
    the ``Name`` ``Linen cushion`` and the ``Slug``, and click ``Add Product``. The subtype cannot be changed later.
 
 #. On the ``Data`` tab enter the price of the smallest size (``24.90``), select the ``Tax``, check ``Active``, and
-   click ``Save Product Data``.
+   click ``Save`` at the bottom of the screen.
 
 #. On the ``Properties`` tab select the property group ``Cushions`` and click ``Update property groups``.
 

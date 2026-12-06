@@ -20,7 +20,7 @@ in the same way.
    fee), and select its ``Tax``. Leave ``Module`` empty: no online provider processes the payment. ``Type`` stays
    ``Plain``, so the checkout asks for no bank account or card.
 
-#. Click ``Save payment method``.
+#. Click ``Save`` at the bottom of the screen.
 
 .. _how_to_payment_method_criteria:
 
@@ -37,10 +37,10 @@ The payment method is offered only if all its criteria are met. Here: the custom
 #. Select the ``Type`` ``Country`` and the ``Operator`` ``Is selected``, and select ``Germany`` in the list of
    values. The list offers the shipping countries of the shop.
 
-#. Click ``Save criteria``.
+#. Click ``Save`` at the bottom of the screen.
 
 The plus button of a row adds another criterion below it, the trash can removes the row; both take effect with
-``Save criteria``.
+``Save``.
 
 .. _how_to_payment_method_prices:
 
