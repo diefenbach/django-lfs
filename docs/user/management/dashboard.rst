@@ -139,10 +139,11 @@ Revenue per day against the previous year
     day).
 
 Revenue per month against the previous year
-    A pair of columns for each of the last 12 months including this one: the blue column is the month's revenue, the
-    grey one next to it the same month a year earlier. This month runs up to now and is compared with the same month
-    a year earlier up to the same moment. Hover over a month or open ``Show values`` for a table of all months with
-    the difference to the previous year in percent (``–`` when the previous year had no revenue in that month).
+    A pair of columns for each of the last 12 months including this one: the colored column is the month's revenue,
+    the grey one next to it the same month a year earlier. This month runs up to now and is compared with the same
+    month a year earlier up to the same moment. Hover over a month or open ``Show values`` for a table of all
+    months with the difference to the previous year in percent (``–`` when the previous year had no revenue in that
+    month).
 
 Low stock
     The 10 products with the least stock among those with a stock amount from 1 up to the threshold, least first.

@@ -88,6 +88,35 @@ Use your own CSS
 
 #. In production, run ``python manage.py collectstatic`` after every change of a static file.
 
+Change the colours
+==================
+
+The colours of the default theme live in one file, ``lfs/theme/static/lfs_theme/scss/_colors.scss``. Three builds
+read it:
+
+* the shop's Bootstrap and theme CSS (``lfs/theme/static/lfs_theme/vendor/bootstrap/bootstrap.min.css`` and
+  ``css/lfs_theme.css``);
+* the colours of the HTML mails (``lfs/theme/templates/lfs/mail/mail_colors.css``);
+* the management's Bootstrap (``lfs/manage/static/lfs/manage/vendor/bootstrap/bootstrap.min.css``), built from
+  ``lfs/manage/static/lfs/manage/scss/bootstrap-custom.scss``. The management takes over only the accent:
+  ``$theme-primary`` (buttons, links, active menu items, focus), ``$theme-danger`` and ``$theme-success``. Its
+  surfaces stay neutral, so the sand colours of the shop do not reach it. The management's own styles
+  (``lfs/manage/static/lfs/manage/scss/``, built into ``css/main.css``) use Bootstrap's CSS variables, such as
+  ``var(--bs-primary)``, and follow along.
+
+After changing ``_colors.scss`` in a checkout of django-lfs, rebuild both, with Node.js installed::
+
+    $ cd lfs/theme && npm install && npm run build:css
+    $ cd ../manage && npm install && npm run build:css
+
+Keep the accent colours dark enough for white text: Bootstrap writes white on a button only when the contrast is at
+least 4.5:1, and black otherwise.
+
+.. note::
+
+    The colours are taken over when the CSS is built, not while the shop runs. A theme of your own with other
+    colours changes the shop only; the management keeps the colours of the default theme.
+
 .. note::
 
     Templates you copy do not get the improvements of later LFS releases. Copy only the templates you really

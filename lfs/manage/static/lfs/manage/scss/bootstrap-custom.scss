@@ -1,0 +1,9 @@
+// Bootstrap for the management with the accent colours of the default theme (lfs/theme, _colors.scss), built into
+// vendor/bootstrap/bootstrap.min.css (see package.json). Only the accent is taken over; surfaces stay neutral.
+@use "../../../../../theme/static/lfs_theme/scss/colors" as *;
+
+$primary: $theme-primary;
+$danger: $theme-danger;
+$success: $theme-success;
+
+@import "../../../../node_modules/bootstrap/scss/bootstrap";
