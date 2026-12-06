@@ -1,5 +1,8 @@
 """The property management, tested through real requests as a shop manager: the list and its search, adding and
-saving a property (changing the type drops the stored values), the options of a select property, and deleting."""
+saving a property (changing the type drops the stored values), the settings shown for each field type, the options of
+a select property, and deleting."""
+
+import re
 
 import pytest
 from django.contrib.messages import get_messages
@@ -133,6 +136,37 @@ class TestSave:
         assert manager.post(url, form_data(manager.get(url)) | {"type": "99"}).context["form"].errors["type"]
         assert Property.objects.get(pk=colour.pk).type == PROPERTY_NUMBER_FIELD
         assert ProductPropertyValue.objects.count() == 1
+
+
+def shown_blocks(property: Property, manager) -> set[str]:
+    """Return the ids of the type-specific blocks the property's page shows (rendered and not hidden)."""
+    html = manager.get(reverse("lfs_manage_property", kwargs={"id": property.id})).content.decode()
+    blocks = ["select-field-options", "number-field-options", "step-options", "options-management"]
+    return {
+        block for block in blocks if (tag := re.search(rf'<div id="{block}"[^>]*>', html)) and " hidden" not in tag[0]
+    }
+
+
+class TestTypeSettings:
+    def test_a_select_field_shows_its_settings_and_options(self, manager):
+        colour = Property.objects.create(name="Colour", type=PROPERTY_SELECT_FIELD)
+
+        assert shown_blocks(colour, manager) == {"select-field-options", "options-management"}
+
+    def test_a_number_field_shows_its_settings(self, manager):
+        width = Property.objects.create(name="Width", type=PROPERTY_NUMBER_FIELD)
+
+        assert shown_blocks(width, manager) == {"number-field-options"}
+
+    def test_a_filterable_number_field_also_shows_its_steps(self, manager):
+        width = Property.objects.create(name="Width", type=PROPERTY_NUMBER_FIELD, filterable=True)
+
+        assert shown_blocks(width, manager) == {"number-field-options", "step-options"}
+
+    def test_a_text_field_shows_no_type_settings(self, manager):
+        material = Property.objects.create(name="Material", type=PROPERTY_TEXT_FIELD, filterable=True)
+
+        assert shown_blocks(material, manager) == set()
 
 
 class TestOptions:

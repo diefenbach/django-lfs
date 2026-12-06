@@ -1,5 +1,5 @@
 {% extends "manage/base.html" %}
-{% load i18n static crispy_forms_tags %}
+{% load i18n crispy_forms_tags %}
 
 {% block help_link %}user/management/properties/properties.html{% endblock %}
 {% block section %}manage-property{% endblock %}
@@ -121,7 +121,7 @@
                                 <h3 class="h5 mb-3">{% trans 'Field Type' %}</h3>
                                 {{ form.type|as_crispy_field }}
                                 
-                                <div id="select-field-options" style="display: none;">
+                                <div id="select-field-options" data-property-type="{{ select_field_type }}" {% if not property.is_select_field %}hidden{% endif %}>
                                     <h4 class="h6 mt-4 mb-3">{% trans 'Select Field Properties' %}</h4>
                                     <div class="form-check mb-3">
                                         {{ form.display_price }}
@@ -138,7 +138,7 @@
                                     </div>
                                 </div>
                                 
-                                <div id="number-field-options" style="display: none;">
+                                <div id="number-field-options" data-property-type="{{ number_field_type }}" {% if not property.is_number_field %}hidden{% endif %}>
                                     <h4 class="h6 mt-4 mb-3">{% trans 'Number Field Properties' %}</h4>
                                     {{ form.decimal_places|as_crispy_field }}
                                     {{ form.unit_min|as_crispy_field }}
@@ -146,7 +146,8 @@
                                     {{ form.unit_step|as_crispy_field }}
                                 </div>
                                 
-                                <div id="step-options" style="display: none;">
+                                {# The steps divide the values of a number field for its filter, so they matter only for a filterable one. #}
+                                <div id="step-options" data-property-type="{{ number_field_type }}" data-requires-filterable {% if not property.is_number_field or not property.filterable %}hidden{% endif %}>
                                     <h4 class="h6 mt-4 mb-3">{% trans 'Step Properties' %}</h4>
                                     {{ form.step_type|as_crispy_field }}
                                     {{ form.step|as_crispy_field }}
@@ -155,8 +156,9 @@
                                 {% include "manage/snippets/save_pill.html" %}
                             </form>
                             
-                            <!-- Options Management for Select Fields -->
-                            <div id="options-management" style="display: none;" class="mt-4">
+                            {# The options belong to a select field as saved; changing the type before saving hides them. #}
+                            {% if property.is_select_field %}
+                            <div id="options-management" data-property-type="{{ select_field_type }}" class="mt-4">
                                 <h4 class="h5 mb-3">{% trans 'Select field options' %}</h4>
                                 <div class="table-responsive">
                                     <table class="table table-sm">
@@ -239,6 +241,7 @@
                                     </table>
                                 </div>
                             </div>
+                            {% endif %}
                         </div>
                     </div>
                     </div>
@@ -250,5 +253,18 @@
     {% include 'manage/snippets/modals/modal-xl.html' %}
     {% include 'manage/snippets/modals/modal-sm.html' %}
     
-    <script src="{% static 'lfs/manage/js/properties.js' %}"></script>
+    <script>
+        // Shows the blocks of the field type chosen in the form, before it is saved.
+        (() => {
+            const form = document.getElementById('property-form');
+            const update = () => {
+                for (const block of document.querySelectorAll('[data-property-type]')) {
+                    block.hidden = block.dataset.propertyType !== form.elements.type.value
+                        || ('requiresFilterable' in block.dataset && !form.elements.filterable.checked);
+                }
+            };
+            form.elements.type.addEventListener('change', update);
+            form.elements.filterable.addEventListener('change', update);
+        })();
+    </script>
 {% endblock %}

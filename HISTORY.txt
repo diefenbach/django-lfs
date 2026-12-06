@@ -12,6 +12,10 @@ Fixed
   manufacturers, pages, payment methods, product taxes, properties, property groups, shipping methods, voucher
   groups) replaced the whole page with the unstyled dialog. The dialogs now post with htmx and show the errors inside
   the dialog; after a successful add the browser goes to the new object's page.
+* Management: the property page shows the settings of the property's field type again (display and add price of a
+  select field, decimal places, minimum, maximum and step of a number field, and the filter steps of a filterable
+  number field) and the table to add, change and delete the options of a select field. They were hidden
+  and waited for a script that did not exist; changing the type in the form now shows its settings before saving.
 
 1.8.0 (2026-12-06)
 ==================

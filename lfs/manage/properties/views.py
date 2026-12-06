@@ -12,6 +12,7 @@ from django.views.generic import UpdateView, CreateView, DeleteView, RedirectVie
 
 from lfs.caching.listeners import invalidate_cache_group_id
 from lfs.catalog.models import Property, PropertyOption
+from lfs.catalog.settings import PROPERTY_NUMBER_FIELD, PROPERTY_SELECT_FIELD
 from lfs.core.signals import property_type_changed
 from lfs.core.utils import atof
 from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
@@ -84,6 +85,12 @@ class PropertyDataView(PermissionRequiredMixin, PropertyNavigationMixin, UpdateV
     form_class = PropertyDataForm
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
+
+    def get_context_data(self, **kwargs) -> Dict[str, Any]:
+        """Adds the field types whose settings the page shows when they are chosen in the form."""
+        ctx = super().get_context_data(**kwargs)
+        ctx.update({"select_field_type": PROPERTY_SELECT_FIELD, "number_field_type": PROPERTY_NUMBER_FIELD})
+        return ctx
 
     def get_success_url(self) -> str:
         """Stays on the data tab after successful save."""
