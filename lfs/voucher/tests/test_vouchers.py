@@ -139,7 +139,16 @@ class TestNewNumbers:
         assert len(number) == len("LFS-") + 8 + len("-X")
         assert set(number[4:-2]) <= {"A", "B"}
 
-    def test_without_options_are_five_capital_letters(self, db):
+    def test_without_options_are_ten_capital_letters(self, db):
+        """Five letters were few enough to guess."""
         number = voucher_utils.create_voucher_number()
 
-        assert len(number) == 5 and number.isalpha() and number.isupper()
+        assert len(number) == 10 and number.isalpha() and number.isupper()
+
+    def test_with_the_default_options_are_ten_capital_letters(self, db):
+        """The management creates the options with their defaults when the options tab is first opened."""
+        VoucherOptions.objects.create()
+
+        number = voucher_utils.create_voucher_number()
+
+        assert len(number) == 10 and number.isalpha() and number.isupper()

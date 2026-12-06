@@ -76,7 +76,7 @@ Number suffix
     The suffix of the voucher number: xxxxx-SUFFIX.
 
 Number length
-    The length of the random part of the voucher number.
+    The length of the random part of the voucher number, 10 by default. Shorter numbers are easier to guess.
 
 Number letters
     The characters the random part is made of.

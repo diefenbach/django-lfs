@@ -18,7 +18,7 @@ class VoucherOptions(models.Model):
 
     number_prefix = models.CharField(max_length=20, blank=True, default="")
     number_suffix = models.CharField(max_length=20, blank=True, default="")
-    number_length = models.IntegerField(blank=True, null=True, default=5)
+    number_length = models.IntegerField(blank=True, null=True, default=10)
     number_letters = models.CharField(max_length=100, blank=True, default="ABCDEFGHIJKLMNOPQRSTUVWXYZ")
 
 
