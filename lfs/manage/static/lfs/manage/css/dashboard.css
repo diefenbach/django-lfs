@@ -65,15 +65,17 @@
     border-radius: var(--bs-border-radius);
 }
 
-/* The sidebar slides in from the right when the customize mode opens and out again on Done. */
+/* The sidebar slides in from the right when the customize mode opens and out again on Done. It slides by its
+   margin, which gives the grid the room of the sidebar (its 20rem and the gap of 1.5rem), so the tiles grow and
+   shrink along with it. */
 @keyframes dashboard-sidebar-in {
-    from { transform: translateX(100%); opacity: 0; }
-    to { transform: none; opacity: 1; }
+    from { margin-inline-end: -21.5rem; opacity: 0; }
+    to { margin-inline-end: 0; opacity: 1; }
 }
 
 @keyframes dashboard-sidebar-out {
-    from { transform: none; opacity: 1; }
-    to { transform: translateX(100%); opacity: 0; }
+    from { margin-inline-end: 0; opacity: 1; }
+    to { margin-inline-end: -21.5rem; opacity: 0; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
