@@ -15,8 +15,8 @@ forms) it carries the position it was dropped at.
     <input type="checkbox" name="portlets" value="{{ row.slot_id }}:{{ row.key }}" checked hidden>
     {% if row.data %}<textarea name="data-{{ row.key }}" hidden>{{ row.data }}</textarea>{% endif %}
     <div class="row align-items-center">
-        <div class="col-3">
-            <span>{{ row.type_name }}</span>
+        <div class="col-auto">
+            <i class="bi {{ row.icon }}" title="{{ row.type_name }}" aria-label="{{ row.type_name }}" role="img"></i>
         </div>
         <div class="col">
             <span data-portlet-title>{{ row.title }}</span>

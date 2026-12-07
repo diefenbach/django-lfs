@@ -25,6 +25,8 @@ Added
 
 Changed
 
+* Management: the portlets on the Portlets tab show the icon of their type instead of its name; the name is the
+  icon's tooltip.
 * Theme: every portlet is a card like the filter portlet, with a border, rounded corners and its title in bold.
 * Management: the portlet types in the palette of the Portlets tab have more room, so long names wrap inside their
   border.

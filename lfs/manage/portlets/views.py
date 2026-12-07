@@ -103,6 +103,12 @@ PORTLET_ICONS = {
 }
 PORTLET_ICON_DEFAULT = "bi-puzzle"
 
+
+def portlet_icon(portlet_type: str) -> str:
+    """Return the Bootstrap icon of a portlet type (its class name, in any case)."""
+    return PORTLET_ICONS.get(portlet_type.lower(), PORTLET_ICON_DEFAULT)
+
+
 # The key of a portlet on the tab: "pa-<id>" for a stored portlet assignment, "new-<token>" for one added on the page.
 PORTLET_KEY = re.compile(r"^(?:pa-(\d+)|new-[A-Za-z0-9]{1,32})$")
 
@@ -124,6 +130,7 @@ class PortletRow(TypedDict):
 
     key: str
     slot_id: int
+    icon: str
     type_name: str
     title: str
     data: str
@@ -215,7 +222,7 @@ class PortletsInlineView(PermissionRequiredMixin, View):
             # What the shop inherits, also while the object blocks the slot: the tab marks it then.
             slot["inherited"] = [
                 InheritedPortletRow(
-                    icon=PORTLET_ICONS.get(portlet.__class__.__name__.lower(), PORTLET_ICON_DEFAULT),
+                    icon=portlet_icon(portlet.__class__.__name__),
                     type_name=type_name(portlet.__class__.__name__.lower()),
                     title=portlet.title,
                     owner_name=getattr(owner, "name", "") or getattr(owner, "title", "") or str(owner),
@@ -230,6 +237,7 @@ class PortletsInlineView(PermissionRequiredMixin, View):
                 PortletRow(
                     key=f"pa-{portlet['pa_id']}",
                     slot_id=slot["id"],
+                    icon=portlet_icon(types[portlet["type"]]),
                     type_name=type_name(types[portlet["type"]]),
                     title=portlet["title"],
                     data="",
@@ -250,7 +258,7 @@ class PortletsInlineView(PermissionRequiredMixin, View):
                     PortletTile(
                         type=pr.type,
                         name=type_name(pr.type),
-                        icon=PORTLET_ICONS.get(pr.type, PORTLET_ICON_DEFAULT),
+                        icon=portlet_icon(pr.type),
                     )
                     for pr in PortletRegistration.objects.filter(active=True)
                 ],
@@ -488,6 +496,7 @@ class AddPortletView(PermissionRequiredMixin, View):
         row = PortletRow(
             key=key,
             slot_id=slot.id,
+            icon=portlet_icon(portlet_type),
             type_name=portlet_type_name(portlet_type),
             title=form.cleaned_data.get("title", ""),
             data=portlet_form_data(post, portlet_type),
@@ -546,6 +555,7 @@ class EditPortletView(PermissionRequiredMixin, View):
         row = PortletRow(
             key=f"pa-{pa.id}",
             slot_id=slot.id,
+            icon=portlet_icon(pa.portlet.__class__.__name__),
             type_name=portlet_type_name(pa.portlet.__class__.__name__),
             title=form.cleaned_data.get("title", ""),
             data=portlet_form_data(request.POST),

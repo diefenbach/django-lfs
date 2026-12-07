@@ -478,7 +478,7 @@ class TestPortletTypeNames:
 
         content = manager.get(reverse("lfs_manage_page_portlets", kwargs={"id": page.id})).context["portlets"]
 
-        assert "<span>Neueste Produkte</span>" in content.split('class="portlet-palette"')[0]
+        assert 'title="Neueste Produkte" aria-label="Neueste Produkte"' in content.split('class="portlet-palette"')[0]
 
     def test_the_edit_dialogs_of_new_and_stored_portlets_name_the_portlet_type_in_their_heading(self, manager, page):
         pa = PortletAssignment.objects.create(
@@ -524,6 +524,19 @@ class TestInheritedPortlets:
         assert reverse("lfs_manage_category_portlets", kwargs={"id": tools.id}) in inherited
         assert ">Tools</a>" in inherited
         assert "data-key" not in inherited  # not part of the save: nothing to drag, edit or remove
+
+    def test_portlets_show_the_icon_of_their_type_instead_of_its_name(self, manager, tools):
+        garden = Category.objects.create(name="Garden", slug="garden", parent=tools)
+        assign(garden, "Garden news")
+
+        content = self.tab(manager, garden)
+
+        icon = '<i class="bi bi-text-paragraph" title="Text" aria-label="Text" role="img"></i>'
+        assert self.inherited(content).count(icon) == 1
+        slots = content.split('class="portlet-palette"')[0]
+        own = slots[slots.index('data-key="pa-') :]
+        assert own.count(icon) == 1
+        assert "<span>Text</span>" not in slots
 
     def test_a_blocked_slot_marks_its_inherited_portlets(self, manager, tools):
         assign(tools, "Tools offers", "Right")
