@@ -28,6 +28,14 @@ Upgrading from 1.11.0 to 1.11.1
    ``manage/snippets/product_list_filters.html``, ``product_list_offered.html`` and ``product_list_picked.html``.
    Overrides of these templates need to be brought in line with the new ones.
 
+#. Portlets are added by dragging a portlet type into a slot. ``manage/portlets/portlets_inline.html`` lists the
+   portlet types as tiles (context ``portlet_tiles`` instead of ``portlet_types``) and carries the URL for sorting as
+   ``data-sort-url``; the global ``window.LFS_SORT_PORTLETS_URL`` is gone. ``lfs/manage/js/portlets.js`` is loaded by
+   ``manage/base.html`` instead of the Portlets tabs of the shop and the pages. ``lfs_add_portlet`` takes the optional
+   ``position`` (the index within the slot, 0 for the top; anything else adds at the end) and refuses an unknown
+   ``slot``. Overrides of ``manage/base.html``, ``manage/portlets/portlets_inline.html`` or
+   ``manage/portlets/portlet_add.html`` need to be brought in line with the new ones.
+
 Upgrading from 1.10.0 to 1.11.0
 ===============================
 

@@ -50,9 +50,13 @@ Slots
     saved at once.
 
 Add new portlet
-    Select the ``Portlet Type`` and click ``Add portlet``. A dialog opens with the ``Slot`` the portlet is displayed
-    in and the fields of the portlet type, at least its ``Title`` (see :ref:`portlets_concepts_default` below).
-    Click ``Save portlet`` to add the portlet at the end of the slot, or ``Cancel``.
+    Lists the portlet types, beside the slots (on a narrow screen below them). Drag a portlet type into a slot, to
+    the place where the portlet belongs. A dialog opens with that ``Slot`` and the fields of the portlet type, at
+    least its ``Title`` (see :ref:`portlets_concepts_default` below). Click ``Save portlet`` to add the portlet at that
+    place, or ``Cancel`` to add nothing. Choosing another slot in the dialog adds the portlet at the end of that slot.
+
+    Without a mouse, click a portlet type (or select it with the Tab key and press Enter or the space bar): the same
+    dialog opens with the first slot, and the portlet is added at the end of the slot.
 
 Edit a portlet
     Click the pencil beside the portlet. The same dialog opens; change the slot or the fields and click ``Save
