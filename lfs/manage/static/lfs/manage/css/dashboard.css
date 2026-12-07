@@ -165,10 +165,24 @@
     opacity: 0.4;
 }
 
-.dashboard-cell.dashboard-drop-target {
+.dashboard-cell.dashboard-drop-target,
+.dashboard-cell.dashboard-highlight {
     outline: 2px dashed var(--bs-primary);
     outline-offset: 2px;
     border-radius: var(--bs-border-radius);
+}
+
+/* A switch of the sidebar under the pointer or with the keyboard focus is marked, and so is its tile in the grid
+   (dashboard.js), when it is switched on. */
+#dashboard-switches .form-check {
+    /* The background reaches a little beyond the switch and its label, which stay in place. */
+    margin-inline: -0.5rem;
+    padding: 0.125rem 0.5rem 0.125rem calc(2.5em + 0.5rem);
+    border-radius: var(--bs-border-radius);
+}
+
+#dashboard-switches .form-check:is(:hover, :has(:focus-visible)) {
+    background-color: var(--bs-tertiary-bg);
 }
 
 /* The sidebar slides in from the right when the customize mode opens and out again on Done. It slides by its

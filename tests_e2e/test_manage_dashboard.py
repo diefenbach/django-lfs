@@ -1,8 +1,8 @@
 """A shop manager opens the dashboard, sees the revenue and the latest orders, and follows its links: an open order
 state leads to the order list filtered by that state, an order and a top product to their pages. The manager also
 lays out the dashboard on its grid: drags tiles onto free cells and onto each other, switches one off and on again in
-the sidebar, widens, narrows, heightens and lowers tiles by dragging their edges and goes
-back to the default layout."""
+the sidebar, widens, narrows, heightens and lowers tiles by dragging their edges, finds a tile by hovering its switch
+and goes back to the default layout."""
 
 import re
 
@@ -235,6 +235,44 @@ def test_manager_makes_tiles_taller_and_lower_by_their_bottom_edge(manager_page:
     assert (heights["revenue-today"], heights["latest-orders"], heights["revenue-per-month"]) == (2, 1, 3)
     page.reload()
     expect(cell(page, "revenue-per-month")).to_have_attribute("style", re.compile(r"--rowspan: 3;"))
+
+
+def test_a_switch_of_the_sidebar_marks_its_tile_on_hover_and_keyboard_focus(manager_page: Page) -> None:
+    page = manager_page
+    page.set_viewport_size({"width": 1600, "height": 1200})
+    page.goto("/manage/dashboard/")
+    page.get_by_role("button", name="Customize").click()
+    sidebar = page.locator("#dashboard-sidebar")
+    expect(sidebar).to_be_visible()
+    marked = page.locator(".dashboard-highlight")
+    row = sidebar.locator(".form-check").filter(has_text="Revenue today")
+
+    row.hover()
+    expect(marked).to_have_count(1)
+    expect(cell(page, "revenue-today")).to_have_class(re.compile(r"\bdashboard-highlight\b"))
+    expect(cell(page, "revenue-today")).to_have_css("outline-style", "dashed")
+    expect(row).not_to_have_css("background-color", "rgba(0, 0, 0, 0)")
+
+    page.mouse.move(5, 5)
+    expect(marked).to_have_count(0)
+
+    # A tile that is switched off is not marked; switched on under the pointer, it is.
+    top_products = sidebar.locator(".form-check").filter(has_text="Top products of the last 30 days")
+    top_products.hover()
+    expect(marked).to_have_count(0)
+    top_products.get_by_role("switch").check()
+    expect(cell(page, "top-products")).to_have_class(re.compile(r"\bdashboard-highlight\b"))
+    page.mouse.move(5, 5)
+
+    # With the keyboard: the focus moves from the greeting's switch to the one of the open orders.
+    sidebar.get_by_role("switch", name="Greeting").focus()
+    page.keyboard.press("Tab")
+    expect(sidebar.get_by_role("switch", name="Open orders")).to_be_focused()
+    expect(marked).to_have_count(1)
+    expect(cell(page, "open-orders")).to_have_class(re.compile(r"\bdashboard-highlight\b"))
+    expect(sidebar.locator(".form-check").filter(has_text="Open orders")).not_to_have_css(
+        "background-color", "rgba(0, 0, 0, 0)"
+    )
 
 
 def test_quick_links_lead_to_the_most_used_areas_and_can_be_switched_off(manager_page: Page) -> None:

@@ -242,6 +242,43 @@ document.addEventListener("pointerdown", function (event) {
     edge.addEventListener("pointercancel", release, { once: true });
 });
 
+// In the sidebar of the customize mode, the switch under the pointer or with the keyboard focus marks its tile in the
+// grid, when the tile is switched on; also right after it is switched on, when the new grid is shown.
+let hoveredSwitch = null;
+let focusedSwitch = null;
+
+function highlightTile() {
+    document.querySelectorAll(".dashboard-highlight").forEach(function (cell) {
+        cell.classList.remove("dashboard-highlight");
+    });
+    const row = hoveredSwitch || focusedSwitch;
+    const input = row && row.querySelector("input");
+    if (input && input.checked && row.isConnected) {
+        const tile = document.querySelector(`.dashboard-cell[data-key="${CSS.escape(input.value)}"]`);
+        if (tile) {
+            tile.classList.add("dashboard-highlight");
+        }
+    }
+}
+
+function switchRow(event) {
+    return event.target.closest && event.target.closest("#dashboard-switches .form-check");
+}
+
+document.addEventListener("pointerover", function (event) {
+    hoveredSwitch = switchRow(event);
+    highlightTile();
+});
+document.addEventListener("focusin", function (event) {
+    focusedSwitch = switchRow(event);
+    highlightTile();
+});
+document.addEventListener("focusout", function () {
+    focusedSwitch = null;
+    highlightTile();
+});
+document.addEventListener("htmx:afterSwap", highlightTile);
+
 // Done: the sidebar slides out, then the dashboard without the customize mode replaces it. Without animation (the
 // viewer asked for reduced motion) it is replaced at once.
 document.addEventListener("click", function (event) {
