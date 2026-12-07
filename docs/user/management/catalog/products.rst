@@ -25,6 +25,11 @@ Filter
 Search
     Filters the list by name or SKU.
 
+Products
+    The list shows 50 products at a time and loads the next ones when you scroll to its end; filter and search apply
+    to them as well. It starts with the products up to the open product, which is highlighted. A product with
+    variants shows how many it has; click the arrow next to the number to show its variants.
+
 .. _products_management_site_actions:
 
 Site Actions
