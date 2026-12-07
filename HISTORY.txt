@@ -36,6 +36,8 @@ Fixed
   before, its name stayed grey and could hardly be read on the dark green.
 * Management: saving the topsellers or featured products with unknown or repeated product ids is refused as a whole
   instead of skipping them or causing a server error.
+* A variant whose parent product no longer exists counts as inactive; before, the topseller and featured pages
+  failed with a server error when one was in the list.
 
 Removed
 
