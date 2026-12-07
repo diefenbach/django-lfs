@@ -37,8 +37,8 @@ Upload tab
 .. image:: /images/manage_images_upload.png
    :alt: The Upload tab of the images
 
-Click ``Select Images``, choose one or more image files (at most 10 MB each), and click ``Upload Images``. ``View
-Uploaded Images`` leads back to the list.
+Drop one or more image files (at most 10 MB each) on the upload area, or click it to choose them, and click ``Upload
+Images``. ``View Uploaded Images`` leads back to the list.
 
 .. _global_images_management_insert:
 
