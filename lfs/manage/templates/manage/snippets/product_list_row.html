@@ -1,16 +1,17 @@
 {% load i18n l10n %}
 {% comment %}
 A product row of the pages that pick products into a list (topsellers, featured products, accessories, related
-products), for product-lists.js. Context: product, stored when the product is in the stored list, and quantities when
+products, the products of a category), for product-lists.js. Context: product, stored when the product is in the stored list, and quantities when
 the list has a quantity per product (product.list_quantity, 1 for a new one; sent as quantity-<id> while the row is in
 the list). The hidden checkbox sends the product with the save pill's form while the row is in the list
-(product-lists.js checks it there); the badges mark what saving changes. The icon tells the kind of product; a variant
+(product-lists.js checks it there); with changes, for a list that is loaded page by page, it sends only a product
+that saving adds ("add") or removes ("remove"). The badges mark what saving changes. The icon tells the kind of product; a variant
 shows its options (product_lists.add_variant_options) and is indented where it follows its parent (product-lists.js).
 {% endcomment %}
 <tr data-id="{{ product.id }}"{% if product.is_variant %} data-parent="{{ product.parent_id }}"{% endif %}{% if stored %} data-stored{% endif %}>
     <td class="text-center align-middle">
         <i class="bi bi-grip-vertical text-muted" style="cursor: move;"></i>
-        <input type="checkbox" name="products" value="{{ product.id }}" class="d-none" tabindex="-1"{% if stored %} checked{% endif %}>
+        <input type="checkbox" name="{% if not changes %}products{% elif stored %}remove{% else %}add{% endif %}" value="{{ product.id }}" class="d-none" tabindex="-1" data-pick{% if stored and not changes %} checked{% endif %}>
     </td>
     <td>
         <a href="{% url 'lfs_manage_product_data' product.id %}" class="text-decoration-none">

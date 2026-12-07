@@ -1,11 +1,12 @@
-"""Lists of products that the shop manager picks by hand: topsellers, featured products, and a product's accessories
-and related products.
+"""Lists of products that the shop manager picks by hand: topsellers, featured products, a product's accessories
+and related products, and the products of a category.
 
-Ordered lists store one entry per product with a position (``save_list``); related products are a set
-(``save_set``). The management saves a list as a whole: the products in their new order, from which entries are
-added, removed and renumbered (10, 20, 30, ...). Ids come from requests: they are checked first, and ``InvalidIds`` is
-raised without changing anything when one does not fit. The products to pick from are offered in the order of the
-names the shop shows (``by_shown_name``).
+Ordered lists store one entry per product with a position (``save_list``); related products are a set (``save_set``).
+The management saves such a list as a whole: the products in their new order, from which entries are added, removed
+and renumbered (10, 20, 30, ...). The products of a category are a set too, but the management loads them page by
+page, so it saves only the products added and removed (``change_set``). Ids come from requests: they are checked
+first, and ``InvalidIds`` is raised without changing anything when one does not fit. The products to pick from are
+offered in the order of the names the shop shows (``by_shown_name``).
 """
 
 from collections import defaultdict
@@ -166,3 +167,16 @@ def save_set(products: Manager[Product], product_ids: list[int]) -> None:
     products. Raises ``InvalidIds`` for an unknown product."""
     _check_known(product_ids)
     products.set(product_ids)
+
+
+@transaction.atomic
+def change_set(products: Manager[Product], added: list[int], removed: list[int]) -> None:
+    """Add the products ``added`` to the many-to-many relation ``products`` (e.g. a category's ``products``) and
+    remove those ``removed``; the others stay as they are. Raises ``InvalidIds`` without changing anything for an
+    unknown product or one that is both added and removed."""
+    both = set(added) & set(removed)
+    if both:
+        raise InvalidIds(f"Both added and removed: {sorted(both)}")
+    _check_known(added + removed)
+    products.add(*added)
+    products.remove(*removed)
