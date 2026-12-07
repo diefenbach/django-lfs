@@ -333,7 +333,8 @@ Enter the values
 
     Number and text fields take their value in a text field; a number field stores only a number. When a select
     field has more options than fit, the list fades out at the bottom; ``Show all … options`` shows all of them.
-    The titles of the groups and properties link to their own pages.
+    The titles of the groups and properties link to their own pages, which then show ``Back to <product>`` above
+    their tabs to return to this tab.
 
 For a product with variants this tab only assigns the property groups; the values are set on its variants, which the
 tab links to.
