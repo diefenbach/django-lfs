@@ -9,8 +9,9 @@ Added
 * Management: on the Topseller and Featured pages, products are picked by drag and drop. Rows are selected like in
   a file manager (click, Ctrl/Cmd+click, Shift+click; a double click opens the product) and dragged together from
   the products into the list at the position where they belong (below the last row for the end), back to the
-  products to remove them, or within the list to sort them; each change is saved at once. Checking boxes and using
-  the buttons still works.
+  products to remove them, or within the list to sort them. As on the other management pages, nothing changes
+  before "Save" in the save pill, and "Cancel" brings back the stored list; products that saving adds or removes are
+  marked "New" or "Will be removed", also while the products are searched or paged.
 * Management: on the Topseller and Featured pages, the products on the left can be limited to active ones with
   "Only active products". Search, category and this switch now work together instead of each resetting the others.
 
@@ -31,10 +32,8 @@ Changed
 
 Fixed
 
-* Management: products added to the topsellers or featured products with the button go to the end of the list
-  instead of its start, and they disappear from the products on the left. Unknown ids sent to add, remove or sort
-  them are refused as a whole instead of being skipped or causing a server error, and so is a request to add or
-  remove no products at all.
+* Management: saving the topsellers or featured products with unknown or repeated product ids is refused as a whole
+  instead of skipping them or causing a server error.
 * Management: the help link of the pages Actions, Delivery Times, Product Taxes, Featured, Topseller, Rating Mails
   and of the empty Pages, Properties, Products and Customers pages opens the page of the docs that describes them
   instead of the start page; on Environment it opens the Environment page instead of Miscellaneous.
@@ -47,6 +46,11 @@ Removed
 
 * The unused management template ``manage/marketing/rating_mails.html`` (the page uses
   ``manage/review_mails/review_mails.html``).
+* Management: the checkboxes and the buttons "Add to Topseller", "Remove from Topseller", "Add to Featured
+  Products" and "Remove from Featured" of the Topseller and Featured pages, with their URLs
+  (``lfs_manage_add_topseller``, ``lfs_manage_delete_topseller``, ``lfs_manage_sort_topseller`` and the same for
+  ``featured``) and the scripts ``topseller.js`` and ``featured.js``. Both pages save their list with
+  ``lfs_manage_save_topseller`` and ``lfs_manage_save_featured``.
 
 1.9.0 (2026-12-06)
 ==================

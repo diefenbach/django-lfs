@@ -16,17 +16,17 @@ Select products
 Add topsellers
     In the section on the left (searchable by name, filtered by category and, with ``Only active products``, limited
     to active products) select the products and drag them into the topsellers on the right, to the position where
-    they belong, or below the last row to add them at the end. Or check their boxes and click ``Add to Topseller``;
-    then they are added at the end.
+    they belong, or below the last row to add them at the end. They are marked ``New``.
 
 Sort topsellers
     Select one or more topsellers and drag them to their new position.
 
 Remove topsellers
-    Select the topsellers and drag them to the products on the left. Or check their boxes and click
-    ``Remove from Topseller``.
+    Select the topsellers and drag them to the products on the left. They are marked ``Will be removed``.
 
-Each change by drag and drop is saved at once.
+Save
+    Changes take effect only with ``Save``, which appears at the bottom as soon as something has changed; ``Cancel``
+    brings back the stored topsellers. Searching and paging the products keeps unsaved changes.
 
 See also
 ========
