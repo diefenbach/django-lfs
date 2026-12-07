@@ -1,0 +1,50 @@
+{% load i18n static %}
+{% comment %}
+A tab that picks the products of an object from a long list (the Products tab of a category or a manufacturer): the
+products offered on the left, the picked products on the right, moved by drag and drop (product-lists.js) and saved
+at once with the save pill. Both lists load page by page and have their own search, outside the save pill's form; the
+form sends only the products added ("add") and removed ("remove"). Context: that of
+lfs.manage.product_lists.offered_products and picked_products, title and icon of the picked products, and
+picked_search_label, the placeholder of their search.
+{% endcomment %}
+<div class="tab-pane fade show active" id="products-content" role="tabpanel" aria-labelledby="products-tab">
+    <div class="row mb-2 align-items-center">
+        <div class="col-6">
+            {% include "manage/snippets/product_list_filters.html" %}
+        </div>
+        <div class="col-6">
+            <div class="input-group">
+                <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                <input type="search"
+                       id="picked-products-search"
+                       class="form-control"
+                       placeholder="{{ picked_search_label }}"
+                       name="picked_filter"
+                       value="{{ picked_filter }}"
+                       hx-get="{{ request.path }}?keep-filters=1"
+                       hx-target="#sortable-table"
+                       hx-select="#sortable-table"
+                       hx-trigger="input changed delay:300ms, keyup[key=='Escape'] delay:100ms"
+                       hx-swap="outerHTML"
+                       aria-label="{{ picked_search_label }}">
+            </div>
+        </div>
+    </div>
+
+    <form id="product-list-form"
+          method="post"
+          action="{{ request.path }}{% if search_query %}?q={{ search_query|urlencode }}{% endif %}"
+          data-product-lists="changes">
+        {% csrf_token %}
+        <div class="row">
+            <div class="col-6">
+                {% include "manage/snippets/product_list_offered.html" %}
+            </div>
+            <div class="col-6">
+                {% include "manage/snippets/product_list_picked.html" %}
+            </div>
+        </div>
+        {% include "manage/snippets/save_pill.html" %}
+    </form>
+</div>
+<script src="{% static 'lfs/manage/js/product-lists.js' %}"></script>
