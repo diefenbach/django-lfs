@@ -4,6 +4,7 @@ products that can be added (search, category, paging), and saving the list as a 
 import re
 
 import pytest
+from django.core.cache import cache
 from django.db import connection
 from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
@@ -259,6 +260,21 @@ def save(client, *products: Product, **kwargs) -> object:
 
 
 class TestSave:
+    def test_removes_a_variant_without_a_parent(self, manager):
+        # Shops have such variants in their data (Product.parent is SET_NULL); showing and removing one must not fail.
+        lamp = product("Lamp", sub_type=PRODUCT_WITH_VARIANTS)
+        red = product("Red", parent=lamp, sub_type=VARIANT)
+        Topseller.objects.create(product=red)
+        Product.objects.filter(pk=red.pk).update(parent=None)
+        cache.clear()  # nothing remembers the parent's categories, as in a running shop later on
+
+        page = manager.get(PAGE)
+        response = save(manager)
+
+        assert page.status_code == 200
+        assert response.status_code == 302
+        assert entries() == []
+
     def test_stores_the_list_as_given_adding_removing_and_sorting_at_once(self, manager):
         lamp, chair, table = topsellers("Lamp", "Chair", "Table")
         sofa = product("Sofa")
