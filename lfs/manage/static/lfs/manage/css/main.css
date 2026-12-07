@@ -459,6 +459,14 @@
   gap: 0.5rem;
 }
 
+#products-list.drop-target {
+  outline: 2px dashed var(--bs-primary);
+  outline-offset: -2px;
+}
+#products-list.drop-target #products-table .sortable-ghost {
+  display: none;
+}
+
 .image-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));

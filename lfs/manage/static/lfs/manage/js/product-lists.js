@@ -7,7 +7,7 @@
  * selected rows are dragged together (SortableJS with its MultiDrag plugin):
  *
  * - from the products into the list: they are added at the drop position,
- * - from the list to the products: they are removed from the list,
+ * - from the list to the products: they are removed from the list and put on top of the products,
  * - within the list: they are sorted.
  *
  * The dragged rows keep the order the list shows, whatever the order they were clicked in, and arrive where the
@@ -22,6 +22,7 @@
  */
 (function () {
     const SELECTED_CLASS = "table-primary";
+    const DROP_TARGET = "drop-target";
     const ROW = "tr[data-id]";
 
     let sortables = [];
@@ -143,9 +144,28 @@
         droppedIn = evt.to;
     }
 
+    /** Mark the products as the place to drop rows dragged out of the list: they go to the top of the products
+     * (see onEnd), so the place among the rows the pointer is over does not matter and is not shown. */
+    function onMove(evt) {
+        const out = evt.from.id === "sortable-table" && evt.to.id === "products-table";
+        document.getElementById("products-list").classList.toggle(DROP_TARGET, out);
+    }
+
+    /** Put rows taken out of the list on top of the products, in the order of the list, and show them there: the
+     * products are not sorted by hand, and further down rows could get out of sight or among the rows loaded later. */
+    function putOnTop(products) {
+        products.prepend(...dragged);
+        products.closest(".card-body").scrollTop = 0;
+    }
+
     function onEnd(evt) {
+        document.getElementById("products-list").classList.remove(DROP_TARGET);
         if (droppedIn) {
-            arrange(droppedIn, evt.item);
+            if (droppedIn.id === "products-table") {
+                putOnTop(droppedIn);
+            } else {
+                arrange(droppedIn, evt.item);
+            }
             mark();
             droppedIn = null;
         }
@@ -245,6 +265,7 @@
                     emptyInsertThreshold: 40,
                     onChoose: onChoose,
                     onChange: onChange,
+                    onMove: onMove,
                     setData: setData,
                     onAdd: onDrop,
                     onUpdate: onDrop,
