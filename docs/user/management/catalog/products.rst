@@ -33,7 +33,7 @@ Site Actions
 Add Product
     Opens a dialog to add a product. Select its ``Subtype`` (the :ref:`type of the product <product_types_label>`:
     ``Standard``, ``Product with variants`` or ``Configurable product``), enter its ``Name`` and ``Slug``, and click
-    ``Add Product``. The type cannot be changed later.
+    ``Add Product``. The type can be changed later on the :ref:`Data tab <products_management_data>`.
 
 Delete Product
     Deletes the selected product, after a confirmation.
@@ -74,6 +74,13 @@ Data tab
 
 Active
     Only active products are displayed to customers, can be found, and can be bought.
+
+Type
+    The :ref:`type of the product <product_types_label>`: ``Standard``, ``Product with variants`` or
+    ``Configurable product``. Not shown for variants. Changing the type deletes nothing: when a product with
+    variants becomes another type, its variants and their property values stay stored, but the shop no longer
+    shows them, finds them, or sells them; switching back to ``Product with variants`` shows them again. If the
+    product has variants, LFS names their number and asks for confirmation before it saves the new type.
 
 Name
     The name of the product. It is displayed as the title of the product page, in overviews, and as part of the

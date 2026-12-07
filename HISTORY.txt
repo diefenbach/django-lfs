@@ -4,6 +4,21 @@ HISTORY
 1.10.1 (unreleased)
 ===================
 
+Added
+
+* Management: the type of a product (Standard, Product with variants, Configurable product) can be changed on its
+  Data tab. Nothing is deleted: the variants of a product with variants stay stored, and switching back shows them
+  again. Before the type of a product with variants changes, the manager confirms it in a dialog that names the
+  number of variants.
+
+Changed
+
+* Shop: the variants of a product that is no longer a product with variants are not shown, found or sold: their
+  pages are not found, they cannot be added to the cart, the topseller portlet leaves them out, and the search no
+  longer finds the product through their texts.
+* The featured products portlet leaves out inactive products (and variants of a product that is no longer a product
+  with variants).
+
 Fixed
 
 * Management: on the Topseller and Featured Products pages, adding or removing products updates both lists at once:
