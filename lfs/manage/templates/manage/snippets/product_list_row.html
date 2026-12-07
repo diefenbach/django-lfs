@@ -1,0 +1,26 @@
+{% load i18n %}
+{% comment %}
+A product row of the pages that pick products into an ordered list (topsellers, featured products), for
+product-lists.js. Context: product, and stored when the product is in the stored list. The hidden checkbox sends the
+product with the save pill's form while the row is in the list (product-lists.js checks it there); the badges mark
+what saving changes.
+{% endcomment %}
+<tr data-id="{{ product.id }}"{% if stored %} data-stored{% endif %}>
+    <td class="text-center align-middle">
+        <i class="bi bi-grip-vertical text-muted" style="cursor: move;"></i>
+        <input type="checkbox" name="products" value="{{ product.id }}" class="d-none" tabindex="-1"{% if stored %} checked{% endif %}>
+    </td>
+    <td>
+        <a href="{% url 'lfs_manage_product_data' product.id %}" class="text-decoration-none">{{ product.get_name|default:"---" }}</a>
+        <span class="badge text-bg-success" data-new-badge hidden>{% trans "New" %}</span>
+        <span class="badge text-bg-danger" data-removed-badge hidden>{% trans "Will be removed" %}</span>
+    </td>
+    <td class="small text-muted">{{ product.get_sku|default:"---" }}</td>
+    <td class="text-center align-middle">
+        {% if product.is_active %}
+            <i class="bi bi-check-circle-fill text-success"></i>
+        {% else %}
+            <i class="bi bi-x-circle-fill text-danger"></i>
+        {% endif %}
+    </td>
+</tr>

@@ -3,13 +3,7 @@
 
 {% block help_link %}user/management/marketing/featured.html{% endblock %}
 {% block content %}
-    <div class="lfs-featured"
-         data-product-lists
-         data-page-url="{% url 'lfs_manage_featured' %}"
-         data-add-url="{% url 'lfs_manage_add_featured' %}"
-         data-remove-url="{% url 'lfs_manage_delete_featured' %}"
-         data-sort-url="{% url 'lfs_manage_sort_featured' %}"
-         data-sort-key="featured_ids">        
+    <div class="lfs-featured">
 
         <nav aria-label="Breadcrumb" class="mt-3 mb-3">
             <ol class="breadcrumb mb-0 small fw-semibold">
@@ -88,17 +82,20 @@
             </div>
         </div>
 
-        <!-- Products Lists -->
-        <div class="row" id="product-lists">
-            <div class="col-6">
-                {% include "manage/featured/_products_list.html" %}
-            </div>
+        <!-- Products Lists: the save pill sends the products of the list in their order -->
+        <form method="post" action="{% url 'lfs_manage_save_featured' %}" data-product-lists>
+            {% csrf_token %}
+            <div class="row" id="product-lists">
+                <div class="col-6">
+                    {% include "manage/featured/_products_list.html" %}
+                </div>
 
-            <div class="col-6">
-                {% include "manage/featured/_featured_list.html" %}
+                <div class="col-6">
+                    {% include "manage/featured/_featured_list.html" %}
+                </div>
             </div>
-        </div>
+            {% include "manage/snippets/save_pill.html" %}
+        </form>
     </div>
     <script src="{% static 'lfs/manage/js/product-lists.js' %}"></script>
-    <script src="{% static 'lfs/manage/js/featured.js' %}"></script>
 {% endblock %}

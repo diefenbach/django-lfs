@@ -1,5 +1,3 @@
-import json
-
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.core.paginator import EmptyPage, Paginator
 from django.db.models import Q
@@ -129,60 +127,20 @@ class ManageTopsellerView(PermissionRequiredMixin, TemplateView):
         return categories
 
 
-class AddTopsellerView(PermissionRequiredMixin, View):
-    """Adds the products checked (form fields ``product-<id>``) or dropped into the topseller list.
-
-    The optional field ``position`` is the index in the list at which the products are inserted; without it they
-    are added at the end. Unknown products, products that are already topsellers and an invalid position are
-    refused with 400 and nothing is stored.
-    """
+class SaveTopsellerView(PermissionRequiredMixin, View):
+    """Saves the list of topsellers as a whole, as the save pill sends it: the form fields ``products`` hold the ids
+    of the products in their new order. Unknown or repeated products are refused with 400 and nothing is stored."""
 
     permission_required = "core.manage_shop"
 
     def post(self, request: HttpRequest, *args: object, **kwargs: object) -> HttpResponse:
-        """Add the products and redirect to the topseller page, keeping the products filter."""
+        """Store the list and redirect to the page, keeping the products filter."""
         try:
-            product_ids = product_lists.parse_form_ids(request.POST.keys())
-            position = product_lists.parse_position(request.POST.get("position"))
-            product_lists.add_products(Topseller, product_ids, position)
+            product_ids = product_lists.parse_ids(request.POST.getlist("products"))
+            product_lists.save_list(Topseller, product_ids, before_delete=topseller_changed.send)
         except product_lists.InvalidIds as error:
             return HttpResponseBadRequest(str(error))
         return _redirect_to_page()
-
-
-class RemoveTopsellerView(PermissionRequiredMixin, View):
-    """Removes the topsellers checked (form fields ``product-<id>`` with the topseller's id) or dragged out of the
-    list, when the form field ``action`` is ``remove``. Unknown ids are refused with 400 and nothing is removed."""
-
-    permission_required = "core.manage_shop"
-
-    def post(self, request: HttpRequest, *args: object, **kwargs: object) -> HttpResponse:
-        """Remove the topsellers and redirect to the topseller page, keeping the products filter."""
-        if request.POST.get("action") == "remove":
-            try:
-                ids = product_lists.parse_form_ids(request.POST.keys())
-                product_lists.remove_entries(Topseller, ids, before_delete=topseller_changed.send)
-            except product_lists.InvalidIds as error:
-                return HttpResponseBadRequest(str(error))
-        return _redirect_to_page()
-
-
-class SortTopsellerView(PermissionRequiredMixin, View):
-    """Stores the order of the topsellers after they were dragged within the list.
-
-    Expects JSON ``{"topseller_ids": [...]}`` in the new order; unknown ids are refused with 400.
-    """
-
-    permission_required = "core.manage_shop"
-
-    def post(self, request: HttpRequest, *args: object, **kwargs: object) -> HttpResponse:
-        """Store the new order."""
-        try:
-            ids = json.loads(request.body).get("topseller_ids", [])
-            product_lists.sort_entries(Topseller, product_lists.parse_ids(ids))
-        except (ValueError, AttributeError, TypeError) as error:
-            return HttpResponseBadRequest(str(error))
-        return HttpResponse()
 
 
 def _redirect_to_page() -> HttpResponseRedirect:
