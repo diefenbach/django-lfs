@@ -27,6 +27,8 @@ from django.views.generic import View
 import portlets.utils
 from portlets.models import Portlet, PortletAssignment, PortletBlocking, PortletRegistration, Slot
 
+from lfs.portlet.utils import slot_portlets
+
 
 def get_portlet_management_url(obj: models.Model) -> str:
     """Returns the URL of the Portlets tab of ``obj``."""
@@ -130,6 +132,17 @@ class PortletRow(TypedDict):
     edit_url: str
 
 
+class InheritedPortletRow(TypedDict):
+    """A portlet that the object inherits in a slot of the portlets tab, shown read-only with the object it is
+    assigned to (``owner_url``: that object's Portlets tab)."""
+
+    icon: str
+    type_name: str
+    title: str
+    owner_name: str
+    owner_url: str
+
+
 def portlet_form_data(post: QueryDict, portlet_type: str = "") -> str:
     """Returns the fields of a portlet's form (prefix ``portlet-``) from ``post`` urlencoded, led by the portlet type
     of an added portlet."""
@@ -170,12 +183,35 @@ class PortletsInlineView(PermissionRequiredMixin, View):
         slots = portlets.utils.get_slots(obj)
         # get_slots gives the registered name of a portlet's type; registered names are unique.
         types = {name: portlet_type for portlet_type, name in portlets.utils.get_registered_portlets().items()}
+        names: dict[str, str] = {}
+
+        def type_name(portlet_type: str) -> str:
+            """The name of the portlet type, looked up once per type."""
+            if portlet_type not in names:
+                names[portlet_type] = portlet_type_name(portlet_type)
+            return names[portlet_type]
+
+        slot_objects = Slot.objects.in_bulk([slot["id"] for slot in slots["items"]])
         for slot in slots["items"]:
+            # What the shop inherits, also while the object blocks the slot: the tab marks it then.
+            slot["inherited"] = [
+                InheritedPortletRow(
+                    icon=PORTLET_ICONS.get(portlet.__class__.__name__.lower(), PORTLET_ICON_DEFAULT),
+                    type_name=type_name(portlet.__class__.__name__.lower()),
+                    title=portlet.title,
+                    owner_name=getattr(owner, "name", "") or getattr(owner, "title", "") or str(owner),
+                    owner_url=get_portlet_management_url(owner),
+                )
+                for owner, portlet in (
+                    slot_portlets(slot_objects[slot["id"]], obj) if parent_for_portlets is not None else []
+                )
+                if owner is not obj
+            ]
             slot["rows"] = [
                 PortletRow(
                     key=f"pa-{portlet['pa_id']}",
                     slot_id=slot["id"],
-                    type_name=portlet_type_name(types[portlet["type"]]),
+                    type_name=type_name(types[portlet["type"]]),
                     title=portlet["title"],
                     data="",
                     stored=True,
@@ -194,7 +230,7 @@ class PortletsInlineView(PermissionRequiredMixin, View):
                 "portlet_tiles": [
                     PortletTile(
                         type=pr.type,
-                        name=portlet_type_name(pr.type),
+                        name=type_name(pr.type),
                         icon=PORTLET_ICONS.get(pr.type, PORTLET_ICON_DEFAULT),
                     )
                     for pr in PortletRegistration.objects.filter(active=True)

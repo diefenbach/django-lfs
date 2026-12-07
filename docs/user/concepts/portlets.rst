@@ -49,6 +49,12 @@ Slots
     Lists the portlets assigned directly to the object, per slot (``Left`` and ``Right``), with their type and
     title. Drag a portlet to change its position within the slot or to move it to the other slot.
 
+    Above them, a slot lists the portlets the object inherits, in the order the shop shows them: from the parent
+    category, the shop, the ``Root`` of the pages and so on, each with the object it is assigned to (``inherited
+    from …``; the link opens that object's Portlets tab, where it is changed). While the slot is checked under
+    ``Blocked parent slots``, the inherited portlets are struck through and marked ``Blocked``, already before you
+    save.
+
 Add new portlet
     Lists the portlet types, beside the slots (on a narrow screen below them). Drag a portlet type into a slot, to
     the place where the portlet belongs. A dialog opens with the fields of the portlet type, at least its ``Title``

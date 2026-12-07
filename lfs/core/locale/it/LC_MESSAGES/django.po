@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 22:21+0100\n"
+"POT-Creation-Date: 2026-12-07 22:27+0100\n"
 "PO-Revision-Date: 2011-12-13 11:22+0000\n"
 "Last-Translator: Pierpaolo Baldan <pierpaolo.baldan@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1801,7 +1801,7 @@ msgstr "Metodo di pagamento creato."
 msgid "Payment method has been deleted."
 msgstr "Metodo di pagamento rimosso."
 
-#: manage/portlets/views.py:282
+#: manage/portlets/views.py:318
 msgid "Portlets have been saved."
 msgstr "I portlet sono stati salvati."
 
@@ -4050,15 +4050,24 @@ msgstr "Slots"
 msgid "Slot"
 msgstr "Slot"
 
-#: manage/templates/manage/portlets/portlets_inline.html:51
+#: manage/templates/manage/portlets/portlets_inline.html:58
+#, python-format
+msgid "inherited from <a href=\"%(url)s\">%(owner)s</a>"
+msgstr "ereditato da <a href=\"%(url)s\">%(owner)s</a>"
+
+#: manage/templates/manage/portlets/portlets_inline.html:60
+msgid "Blocked"
+msgstr "Bloccato"
+
+#: manage/templates/manage/portlets/portlets_inline.html:68
 msgid "Portlets can be added here"
 msgstr "Qui puoi aggiungere dei portlet"
 
-#: manage/templates/manage/portlets/portlets_inline.html:69
+#: manage/templates/manage/portlets/portlets_inline.html:86
 msgid "Add new portlet"
 msgstr "Aggiungi nuovo portlet"
 
-#: manage/templates/manage/portlets/portlets_inline.html:72
+#: manage/templates/manage/portlets/portlets_inline.html:89
 msgid "Drag a portlet into a slot, or click it to add it at the end."
 msgstr ""
 "Trascina un portlet in uno slot oppure fai clic su di esso per aggiungerlo "

@@ -40,6 +40,9 @@ Changed
   ``Changed``), removing them (marked ``Will be removed``, click again to keep) and the blocked parent slots are
   stored together by ``Save``, which asks first when it deletes portlets; ``Cancel`` shows the stored portlets again.
   Nothing is stored before ``Save``.
+* Management: each slot of the Portlets tab lists the portlets the object inherits (from its parent category, the
+  shop, the root page, ...) above its own, read-only, with a link to the object they come from; they are struck
+  through and marked ``Blocked`` while the slot is blocked, also before saving.
 
 * Management: hints such as "There are no attachments" are shown in the management's green instead of Bootstrap's
   light blue.

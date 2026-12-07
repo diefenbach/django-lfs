@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 22:21+0100\n"
+"POT-Creation-Date: 2026-12-07 22:27+0100\n"
 "PO-Revision-Date: 2011-11-28 15:04+0200\n"
 "Last-Translator: bsdwave\n"
 "Language-Team: Romanian <kde-i18n-doc@kde.org>\n"
@@ -1806,7 +1806,7 @@ msgstr "Metoda de plată a fost creată."
 msgid "Payment method has been deleted."
 msgstr "Metoda de plată a fost ștearsă."
 
-#: manage/portlets/views.py:282
+#: manage/portlets/views.py:318
 msgid "Portlets have been saved."
 msgstr "Portleturile au fost salvate."
 
@@ -4047,15 +4047,24 @@ msgstr "Sloturi"
 msgid "Slot"
 msgstr "Slot"
 
-#: manage/templates/manage/portlets/portlets_inline.html:51
+#: manage/templates/manage/portlets/portlets_inline.html:58
+#, python-format
+msgid "inherited from <a href=\"%(url)s\">%(owner)s</a>"
+msgstr "moștenit de la <a href=\"%(url)s\">%(owner)s</a>"
+
+#: manage/templates/manage/portlets/portlets_inline.html:60
+msgid "Blocked"
+msgstr "Blocat"
+
+#: manage/templates/manage/portlets/portlets_inline.html:68
 msgid "Portlets can be added here"
 msgstr "Aici pot fi adăugate portleturi"
 
-#: manage/templates/manage/portlets/portlets_inline.html:69
+#: manage/templates/manage/portlets/portlets_inline.html:86
 msgid "Add new portlet"
 msgstr "Adaugă nou portlet"
 
-#: manage/templates/manage/portlets/portlets_inline.html:72
+#: manage/templates/manage/portlets/portlets_inline.html:89
 msgid "Drag a portlet into a slot, or click it to add it at the end."
 msgstr ""
 "Trageți un portlet într-un slot sau faceți clic pe el pentru a-l adăuga la "

@@ -526,6 +526,24 @@
   text-decoration: line-through;
   opacity: 0.6;
 }
+.lfs-portlets .portlet-inherited-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--bs-secondary-color);
+  border: 1px dashed var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+}
+.lfs-portlets .portlet-inherited:not(.is-blocked) .portlet-blocked-badge {
+  display: none;
+}
+.lfs-portlets .portlet-inherited.is-blocked .portlet-inherited-title {
+  text-decoration: line-through;
+}
 .lfs-portlets .portlet-empty-info {
   color: #6c757d;
   font-size: 0.875rem;

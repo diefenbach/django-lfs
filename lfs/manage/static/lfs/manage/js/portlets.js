@@ -4,7 +4,8 @@
 // Apply in these forms validates the portlet on the server, which sends back its row into #portlet-staging, from
 // where it is put into its slot. The trash marks a stored portlet for removal (again: undo) and takes out one added
 // on the page. Each row's hidden checkbox "portlets" ("<slot id>:<key>", see portlet_row.html) tells the save where
-// the portlet is; saving while portlets are marked for removal asks first in the large modal.
+// the portlet is; saving while portlets are marked for removal asks first in the large modal. Above a slot's
+// portlets, the ones the object inherits are listed read-only, marked while the slot is blocked.
 class PortletManager {
     constructor() {
         this.bindEvents();
@@ -130,6 +131,12 @@ class PortletManager {
             }
         });
         window.addEventListener('resize', () => this.fitPalette());
+        // Blocking a slot (staged until Save) marks the portlets it no longer inherits.
+        document.addEventListener('change', (evt) => {
+            if (!evt.target.matches('#portlets-form input[name="block_slot"]')) return;
+            const inherited = document.querySelector('[data-inherited-slot="' + evt.target.value + '"]');
+            if (inherited) inherited.classList.toggle('is-blocked', evt.target.checked);
+        });
         document.addEventListener('htmx:afterSwap', (evt) => {
             if (evt.detail.target.id === 'portlet-staging') {
                 this.stageRow(evt.detail.target.firstElementChild);

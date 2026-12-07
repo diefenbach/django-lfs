@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lfstheme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 22:21+0100\n"
+"POT-Creation-Date: 2026-12-07 22:27+0100\n"
 "PO-Revision-Date: 2013-11-23 16:22+0100\n"
 "Last-Translator: Radim Novotny <novotny.radim@gmail.com>\n"
 "Language-Team: Czech <info@dms4u.cz>\n"
@@ -1804,7 +1804,7 @@ msgstr "Způsob platby byl vytvořen."
 msgid "Payment method has been deleted."
 msgstr "Způsob platby byl smazán"
 
-#: manage/portlets/views.py:282
+#: manage/portlets/views.py:318
 msgid "Portlets have been saved."
 msgstr "Portlety byly uloženy."
 
@@ -4040,15 +4040,24 @@ msgstr "Sloty"
 msgid "Slot"
 msgstr "Slot"
 
-#: manage/templates/manage/portlets/portlets_inline.html:51
+#: manage/templates/manage/portlets/portlets_inline.html:58
+#, python-format
+msgid "inherited from <a href=\"%(url)s\">%(owner)s</a>"
+msgstr "zděděno z <a href=\"%(url)s\">%(owner)s</a>"
+
+#: manage/templates/manage/portlets/portlets_inline.html:60
+msgid "Blocked"
+msgstr "Blokováno"
+
+#: manage/templates/manage/portlets/portlets_inline.html:68
 msgid "Portlets can be added here"
 msgstr "Zde lze přidávat portlety"
 
-#: manage/templates/manage/portlets/portlets_inline.html:69
+#: manage/templates/manage/portlets/portlets_inline.html:86
 msgid "Add new portlet"
 msgstr "Přidat portlet"
 
-#: manage/templates/manage/portlets/portlets_inline.html:72
+#: manage/templates/manage/portlets/portlets_inline.html:89
 msgid "Drag a portlet into a slot, or click it to add it at the end."
 msgstr ""
 "Přetáhněte portlet do slotu, nebo na něj klikněte a přidejte ho na konec."

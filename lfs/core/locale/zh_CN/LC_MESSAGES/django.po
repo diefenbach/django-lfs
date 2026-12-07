@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS SIMPLIFIED CHINESE\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 22:21+0100\n"
+"POT-Creation-Date: 2026-12-07 22:27+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FRANK FENG <fengxl@tiroxlab.com>\n"
 "Language-Team: GAVIN WU <gavin@tiroxlab.com>\n"
@@ -1786,7 +1786,7 @@ msgstr "支付方式已创建。"
 msgid "Payment method has been deleted."
 msgstr "支付方式已被删除。"
 
-#: manage/portlets/views.py:282
+#: manage/portlets/views.py:318
 msgid "Portlets have been saved."
 msgstr "Portlet 已保存。"
 
@@ -3991,15 +3991,24 @@ msgstr "组件区域"
 msgid "Slot"
 msgstr "区域"
 
-#: manage/templates/manage/portlets/portlets_inline.html:51
+#: manage/templates/manage/portlets/portlets_inline.html:58
+#, python-format
+msgid "inherited from <a href=\"%(url)s\">%(owner)s</a>"
+msgstr "继承自 <a href=\"%(url)s\">%(owner)s</a>"
+
+#: manage/templates/manage/portlets/portlets_inline.html:60
+msgid "Blocked"
+msgstr "已屏蔽"
+
+#: manage/templates/manage/portlets/portlets_inline.html:68
 msgid "Portlets can be added here"
 msgstr "可以在这里添加网页组件"
 
-#: manage/templates/manage/portlets/portlets_inline.html:69
+#: manage/templates/manage/portlets/portlets_inline.html:86
 msgid "Add new portlet"
 msgstr "添加网页组件"
 
-#: manage/templates/manage/portlets/portlets_inline.html:72
+#: manage/templates/manage/portlets/portlets_inline.html:89
 msgid "Drag a portlet into a slot, or click it to add it at the end."
 msgstr "将 portlet 拖到插槽中，或点击它将其添加到末尾。"
 

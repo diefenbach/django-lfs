@@ -7,6 +7,8 @@ from urllib.parse import urlencode
 import pytest
 from django.contrib.contenttypes.models import ContentType
 from django.contrib.messages import get_messages
+from django.db import connection
+from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 from portlets.models import PortletAssignment, PortletBlocking, PortletRegistration, Slot
 from portlets.utils import register_portlet
@@ -442,3 +444,79 @@ class TestPortletTypeNames:
 
         assert "Portlet „Neueste Produkte“ hinzufügen" in add.content.decode().split("</h5>")[0]
         assert "Portlet „Neueste Produkte“ bearbeiten" in edit.content.decode().split("</h5>")[0]
+
+
+class TestInheritedPortlets:
+    """Each slot lists the portlets the object inherits, as the shop collects them (``inherited_portlets``), above its
+    own: read-only, with the object they come from, and marked while the object blocks the slot."""
+
+    @pytest.fixture
+    def tools(self):
+        """Tools with a text portlet in its left slot, and Garden below it."""
+        tools = Category.objects.create(name="Tools", slug="tools")
+        assign(tools, "Tools news")
+        return tools
+
+    def tab(self, manager, category) -> str:
+        return manager.get(reverse("lfs_manage_category_portlets", kwargs={"id": category.id})).context["portlets"]
+
+    def inherited(self, content: str, slot_name: str = "Left") -> str:
+        """The inherited portlets of the slot as rendered on the tab."""
+        start = content.index(f'data-inherited-slot="{slot(slot_name).id}"')
+        return content[start : content.index("</ul>", start)]
+
+    def test_a_category_shows_the_portlets_of_its_parent_as_inherited(self, manager, tools):
+        garden = Category.objects.create(name="Garden", slug="garden", parent=tools)
+        assign(garden, "Garden news")
+
+        inherited = self.inherited(self.tab(manager, garden))
+
+        assert "Tools news" in inherited
+        assert "Garden news" not in inherited
+        assert reverse("lfs_manage_category_portlets", kwargs={"id": tools.id}) in inherited
+        assert ">Tools</a>" in inherited
+        assert "data-key" not in inherited  # not part of the save: nothing to drag, edit or remove
+
+    def test_a_blocked_slot_marks_its_inherited_portlets(self, manager, tools):
+        assign(tools, "Tools offers", "Right")
+        garden = Category.objects.create(name="Garden", slug="garden", parent=tools)
+        PortletBlocking.objects.create(
+            slot=slot("Left"), content_type=ContentType.objects.get_for_model(garden), content_id=garden.id
+        )
+
+        content = self.tab(manager, garden)
+
+        assert "is-blocked" in self.inherited(content, "Left")
+        assert "is-blocked" not in self.inherited(content, "Right")
+
+    def test_shows_only_what_the_shop_inherits_up_to_a_parent_that_blocks_the_slot(self, manager, tools):
+        assign(get_default_shop(), "Opening hours")
+        garden = Category.objects.create(name="Garden", slug="garden", parent=tools)
+        PortletBlocking.objects.create(
+            slot=slot("Left"), content_type=ContentType.objects.get_for_model(tools), content_id=tools.id
+        )
+
+        inherited = self.inherited(self.tab(manager, garden))
+
+        assert "Tools news" in inherited
+        assert "Opening hours" not in inherited
+
+    def test_the_shop_inherits_nothing(self, manager):
+        assign(get_default_shop(), "Opening hours")
+
+        content = manager.get(reverse("lfs_manage_shop_portlets")).context["portlets"]
+
+        assert "data-inherited-slot" not in content
+
+    def test_takes_the_same_number_of_queries_however_many_portlets_are_inherited(self, manager, tools):
+        garden = Category.objects.create(name="Garden", slug="garden", parent=tools)
+        self.tab(manager, garden)
+
+        with CaptureQueriesContext(connection) as one:
+            self.tab(manager, garden)
+        for title in ["Opening hours", "Contact", "Hours"]:
+            assign(tools, title)
+        with CaptureQueriesContext(connection) as four:
+            self.tab(manager, garden)
+
+        assert len(four) == len(one)

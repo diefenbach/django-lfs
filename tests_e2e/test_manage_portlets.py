@@ -5,9 +5,10 @@ import pytest
 from django.contrib.contenttypes.models import ContentType
 from django.urls import reverse
 from playwright.sync_api import Locator, Page, expect
-from portlets.models import PortletAssignment, Slot
+from portlets.models import PortletAssignment, PortletBlocking, Slot
 from portlets.utils import register_portlet
 
+from lfs.catalog.models import Category
 from lfs.core.models import Shop
 from lfs.page.models import Page as ShopPage
 from lfs.portlet.models import TextPortlet
@@ -206,7 +207,6 @@ def test_manager_removes_a_portlet_and_confirms_at_save(manager_page: Page, impr
     assert left_titles(imprint) == ["Opening hours"]
 
 
-
 PALETTE_IN_VIEW = """() => {
     const card = document.querySelector('.portlet-palette-card');
     const body = card.querySelector('.card-body');
@@ -231,3 +231,28 @@ def test_palette_stays_between_header_and_footer_before_and_after_scrolling(
     manager_page.locator(".scrollable-content").evaluate("el => el.scrollTo(0, el.scrollHeight)")
     manager_page.wait_for_timeout(100)
     assert manager_page.evaluate(PALETTE_IN_VIEW)
+
+
+def test_blocking_a_slot_marks_the_inherited_portlets_before_saving(manager_page: Page, shop: Shop) -> None:
+    register_portlet(TextPortlet, "Text")
+    left, _ = Slot.objects.get_or_create(name="Left")
+    Slot.objects.get_or_create(name="Right")
+    tools = Category.objects.create(name="Tools", slug="tools")
+    garden = Category.objects.create(name="Garden", slug="garden", parent=tools)
+    PortletAssignment.objects.create(slot=left, content=tools, portlet=TextPortlet.objects.create(title="Tools news"))
+    manager_page.goto(reverse("lfs_manage_category_portlets", kwargs={"id": garden.id}))
+    inherited = manager_page.locator(f'[data-inherited-slot="{left.id}"]')
+    expect(inherited).to_contain_text("Tools news")
+    expect(inherited).to_contain_text("inherited from Tools")
+    blocked = inherited.get_by_text("Blocked")
+    expect(blocked).to_be_hidden()
+
+    manager_page.locator("#block-slot-%d" % left.id).check()
+
+    expect(blocked).to_be_visible()
+    expect(inherited.locator(".portlet-inherited-title")).to_have_css("text-decoration-line", "line-through")
+    expect(save_pill(manager_page)).to_be_visible()
+    assert not PortletBlocking.objects.exists()
+
+    manager_page.locator("#block-slot-%d" % left.id).uncheck()
+    expect(blocked).to_be_hidden()

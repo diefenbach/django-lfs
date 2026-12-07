@@ -45,6 +45,23 @@
                                     {% trans 'Slot' %}: {% trans slot.name %}
                                 </h6>
 
+                                {% if slot.inherited %}
+                                    {# Read-only, as the shop shows them above the object's own; struck through while the slot is blocked (portlets.js follows the checkbox). #}
+                                    <ul data-inherited-slot="{{ slot.id }}"
+                                        class="portlet-inherited list-unstyled mb-2{% if slot.is_blocked %} is-blocked{% endif %}">
+                                        {% for row in slot.inherited %}
+                                            <li class="portlet-inherited-item">
+                                                <i class="bi {{ row.icon }}" aria-hidden="true"></i>
+                                                <span>{{ row.type_name }}</span>
+                                                <span class="portlet-inherited-title">{{ row.title }}</span>
+                                                <span class="ms-auto">
+                                                    {% blocktranslate with url=row.owner_url owner=row.owner_name %}inherited from <a href="{{ url }}">{{ owner }}</a>{% endblocktranslate %}
+                                                </span>
+                                                <span class="badge text-bg-secondary portlet-blocked-badge">{% translate 'Blocked' %}</span>
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                                {% endif %}
                                 <div class="portlet-slot" data-list="{{ slot.id }}">
                                     <div class="portlet-empty-info d-none">
                                         <i class="bi bi-info-circle me-2"></i>
