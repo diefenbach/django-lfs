@@ -10,15 +10,15 @@ following settings from environment variables (see its ``.env.example``).
 Settings
 ========
 
-* ``DEBUG = False``, a long random ``SECRET_KEY`` from the environment, your domain in ``ALLOWED_HOSTS`` and
+* ``DEBUG = False``, a long random ``SECRET_KEY`` from the environment, and your domain in ``ALLOWED_HOSTS`` and
   ``CSRF_TRUSTED_ORIGINS`` (with ``https://``).
 * Behind a web server that terminates HTTPS: ``SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")``,
   ``SESSION_COOKIE_SECURE = True`` and ``CSRF_COOKIE_SECURE = True``.
 * **Database:** PostgreSQL, with ``django.contrib.postgres`` in ``INSTALLED_APPS`` (the search then ignores
   accents).
 * **E-mail:** an SMTP server (``EMAIL_HOST``, ``EMAIL_PORT``, ``EMAIL_HOST_USER``, ``EMAIL_HOST_PASSWORD``,
-  ``EMAIL_USE_TLS``) and ``DEFAULT_FROM_EMAIL``. The shop sends the order confirmations and notifications; the
-  sender of these mails is the ``From e-mail address`` in ``Shop / Preferences``, which the SMTP server must accept.
+  ``EMAIL_USE_TLS``) and ``DEFAULT_FROM_EMAIL``. The shop sends order confirmations and notifications; the
+  sender of these e-mails is the ``From e-mail address`` in ``Shop / Preferences``, which the SMTP server must accept.
 * **Static files:** ``STATIC_ROOT`` and, for long browser caching, ``ManifestStaticFilesStorage``:
 
   .. code-block:: python
@@ -28,10 +28,10 @@ Settings
           "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.ManifestStaticFilesStorage"},
       }
 
-* **Cache:** LFS caches products, categories and more, and deletes an entry when its object changes. That works only
-  if all processes share the cache. With several gunicorn workers use a shared cache such as Redis
+* **Cache:** LFS caches products, categories and more, and deletes an entry when its object changes. This only works
+  if all processes share the cache. With several gunicorn workers, use a shared cache such as Redis
   (``django.core.cache.backends.redis.RedisCache``) or Memcached; with ``LocMemCache`` every worker has its own cache,
-  and a change shows in the other workers only when their entries expire (by default after 5 minutes). Without a
+  and a change only shows up in the other workers when their entries expire (by default after 5 minutes). Without a
   shared cache, ``DummyCache`` (no caching) is the safe choice.
 * **Errors:** log to the console or a file with ``LOGGING``, so that tracebacks reach the server's logs.
 * ``robots.txt`` comes from the theme's template ``lfs/shop/robots.txt``; override it in your templates if search
@@ -84,8 +84,8 @@ daily and before every update, and keep copies off the server:
     $ pg_dump -Fc -d shop > shop-$(date +%Y%m%d).dump
     $ tar czf media-$(date +%Y%m%d).tar.gz media/
 
-Try a restore now and then (``pg_restore -d <empty database> shop-….dump``): a backup that was never restored is
-not proven to work.
+Test a restore now and then (``pg_restore -d <empty database> shop-….dump``): a backup that has never been restored
+is not proven to work.
 
 Deploying a new version
 =======================
@@ -101,8 +101,8 @@ Updating LFS
 ============
 
 #. Read the release notes (``HISTORY.txt``) and, for a new major version, :doc:`upgrade_notes`. Add-ons may need
-   new settings; e.g. lfs-stripe needs ``STRIPE_PUBLISHABLE_KEY`` since 1.0.2.
+   new settings; e.g. lfs-stripe has needed ``STRIPE_PUBLISHABLE_KEY`` since 1.0.2.
 #. Try the update on a copy first: restore the latest backup into a second database, run the new version against
    it, and compare it with the shop in production: prices and shipping costs of a few products, an order with
-   every payment method up to the order mails, and the management interface.
+   every payment method up to the order e-mails, and the management interface.
 #. Deploy as above.
