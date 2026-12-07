@@ -1,0 +1,149 @@
+"""A shop manager drops files on the upload zones of the management (dropzone.js): on the product's Images tab the
+dropped images fill the selection that Upload stores, on a form's single file field the dropped file is stored with
+Save and forgotten with Cancel. Files the field does not accept are refused with a message, and a file dropped beside
+a zone does not make the browser open it."""
+
+import base64
+import io
+from pathlib import Path
+
+import pytest
+from PIL import Image as PILImage
+from playwright.sync_api import JSHandle, Locator, Page, expect
+
+from lfs.catalog.models import Category, Image, Product
+
+DROP_FILES = "Drop files here or click to choose"
+DROP_FILE = "Drop a file here or click to choose"
+
+
+@pytest.fixture
+def media_root(settings, tmp_path: Path) -> Path:
+    """An empty folder for the uploaded files, so that the tests leave nothing behind."""
+    settings.MEDIA_ROOT = tmp_path / "media"
+    return settings.MEDIA_ROOT
+
+
+def png() -> bytes:
+    """A small red PNG image."""
+    buffer = io.BytesIO()
+    PILImage.new("RGB", (40, 30), "red").save(buffer, format="PNG")
+    return buffer.getvalue()
+
+
+def files(page: Page, *items: tuple[str, str, bytes]) -> JSHandle:
+    """A DataTransfer in the page that carries the given files (name, type, content), as a drag from the desktop."""
+    payload = [[name, mime, base64.b64encode(content).decode()] for name, mime, content in items]
+    return page.evaluate_handle(
+        """(items) => {
+            const transfer = new DataTransfer();
+            for (const [name, type, data] of items) {
+                const bytes = Uint8Array.from(atob(data), (c) => c.charCodeAt(0));
+                transfer.items.add(new File([bytes], name, {type}));
+            }
+            return transfer;
+        }""",
+        payload,
+    )
+
+
+def drop(zone: Locator, transfer: JSHandle) -> None:
+    """Drags the files over the zone and drops them there."""
+    for event in ("dragenter", "dragover", "drop"):
+        zone.dispatch_event(event, {"dataTransfer": transfer})
+
+
+def test_images_dropped_on_the_product_images_tab_are_uploaded(
+    manager_page: Page, rose_bush: Product, media_root: Path
+) -> None:
+    manager_page.goto(f"/manage/product/{rose_bush.id}/images/")
+    zone = manager_page.get_by_text(DROP_FILES)
+    drop(zone, files(manager_page, ("rose.png", "image/png", png()), ("tulip.png", "image/png", png())))
+
+    expect(manager_page.locator(".lfs-dropzone")).to_contain_text("rose.png")
+    expect(manager_page.locator(".lfs-dropzone")).to_contain_text("tulip.png")
+    manager_page.get_by_role("button", name="Upload images").click()
+
+    expect(manager_page.get_by_label("Select image", exact=True)).to_have_count(2)
+    assert sorted(image.title for image in Image.objects.all()) == ["rose.png", "tulip.png"]
+
+
+def test_a_dropped_file_the_field_does_not_accept_is_refused(
+    manager_page: Page, rose_bush: Product, media_root: Path
+) -> None:
+    manager_page.goto(f"/manage/product/{rose_bush.id}/images/")
+    zone = manager_page.get_by_text(DROP_FILES)
+    drop(zone, files(manager_page, ("notes.txt", "text/plain", b"hello"), ("rose.png", "image/png", png())))
+
+    message = manager_page.locator(".lfs-dropzone").get_by_role("alert")
+    expect(message).to_contain_text("notes.txt")
+    # The accepted image is kept, the text file is not.
+    assert manager_page.locator('input[type="file"]').evaluate("(input) => [...input.files].map((f) => f.name)") == [
+        "rose.png"
+    ]
+
+
+def test_the_zone_opens_the_file_dialog_by_click_and_by_keyboard(manager_page: Page, rose_bush: Product) -> None:
+    manager_page.goto(f"/manage/product/{rose_bush.id}/images/")
+    with manager_page.expect_file_chooser() as chooser:
+        manager_page.get_by_text(DROP_FILES).click()
+    assert chooser.value.is_multiple()
+
+    manager_page.locator('input[type="file"]').focus()
+    with manager_page.expect_file_chooser():
+        manager_page.keyboard.press("Enter")
+
+
+def test_a_file_dropped_beside_a_zone_is_not_opened_by_the_browser(manager_page: Page, rose_bush: Product) -> None:
+    manager_page.goto(f"/manage/product/{rose_bush.id}/images/")
+    transfer = files(manager_page, ("rose.png", "image/png", png()))
+
+    # dispatchEvent answers false when a listener prevented the default, which is the browser opening the file.
+    opened = manager_page.evaluate(
+        """(transfer) => ['dragover', 'drop'].map((type) =>
+            document.querySelector('h3').dispatchEvent(
+                new DragEvent(type, {dataTransfer: transfer, bubbles: true, cancelable: true})))""",
+        transfer,
+    )
+    assert opened == [False, False]
+
+
+def test_an_image_dropped_on_the_category_is_stored_with_save(manager_page: Page, shop, media_root: Path) -> None:
+    category = Category.objects.create(name="Roses", slug="roses")
+    manager_page.goto(f"/manage/category/{category.id}/data")
+    drop(manager_page.get_by_text(DROP_FILE), files(manager_page, ("roses.png", "image/png", png())))
+
+    zone = manager_page.locator(".lfs-dropzone")
+    expect(zone).to_contain_text("roses.png")
+    expect(zone.locator("img")).to_be_visible()
+    category.refresh_from_db()
+    assert not category.image
+
+    manager_page.get_by_role("button", name="Save").click()
+    expect(manager_page.get_by_text("Current Image")).to_be_visible()
+    category.refresh_from_db()
+    assert category.image.name == "images/roses.png"
+
+
+def test_cancel_forgets_an_image_dropped_on_the_category(manager_page: Page, shop, media_root: Path) -> None:
+    category = Category.objects.create(name="Roses", slug="roses")
+    manager_page.goto(f"/manage/category/{category.id}/data")
+    drop(manager_page.get_by_text(DROP_FILE), files(manager_page, ("roses.png", "image/png", png())))
+
+    manager_page.get_by_role("link", name="Cancel").click()
+
+    expect(manager_page.get_by_text(DROP_FILE)).to_be_visible()
+    expect(manager_page.locator(".lfs-dropzone")).not_to_contain_text("roses.png")
+    category.refresh_from_db()
+    assert not category.image
+    assert not media_root.exists() or not any(media_root.rglob("*.png"))
+
+
+def test_more_than_one_file_on_a_single_file_field_takes_none(manager_page: Page, shop) -> None:
+    category = Category.objects.create(name="Roses", slug="roses")
+    manager_page.goto(f"/manage/category/{category.id}/data")
+    zone = manager_page.get_by_text(DROP_FILE)
+    drop(zone, files(manager_page, ("a.png", "image/png", png()), ("b.png", "image/png", png())))
+
+    expect(manager_page.locator(".lfs-dropzone").get_by_role("alert")).to_have_text("Please drop only one file here.")
+    assert manager_page.locator("#id_image").evaluate("(input) => input.files.length") == 0
