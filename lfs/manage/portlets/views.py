@@ -1,40 +1,44 @@
-import json
-from typing import TypedDict
+"""The Portlets tab of the shop, pages, categories, products and manufacturers.
 
-# django imports
+Nothing on the tab is stored before the save pill: portlets are moved and sorted on the page, the add and edit forms
+only validate a portlet and put its row on the page (with the form's data in the row), removed portlets are marked,
+and one save stores all of it together with the blocked parent slots (``SavePortletsView``).
+"""
+
+import re
+from typing import TypedDict
+from urllib.parse import urlencode
+from uuid import uuid4
+
+from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.contenttypes.models import ContentType
+from django.db import models, transaction
 from django.forms import Form, ModelChoiceField
-from django.http import HttpRequest, HttpResponse
-from django.shortcuts import render, redirect
+from django.http import HttpRequest, HttpResponse, HttpResponseBadRequest, QueryDict
+from django.shortcuts import redirect, render
 from django.template.loader import render_to_string
+from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import View
-from django.contrib import messages
-from django.urls import reverse
 
-# portlets imports
 import portlets.utils
-from portlets.models import PortletAssignment
-from portlets.models import PortletBlocking
-from portlets.models import PortletRegistration
-from portlets.models import Slot
-
-# lfs imports
-from lfs.core.utils import LazyEncoder
+from portlets.models import PortletAssignment, PortletBlocking, PortletRegistration, Slot
 
 
-def get_portlet_management_url(obj):
-    """Returns the correct portlet management URL based on the object type."""
-    from lfs.page.models import Page
-    from lfs.catalog.models import Category
-    from lfs.manufacturer.models import Manufacturer
+def get_portlet_management_url(obj: models.Model) -> str:
+    """Returns the URL of the Portlets tab of ``obj``."""
+    from lfs.catalog.models import Category, Product
     from lfs.core.models import Shop
+    from lfs.manufacturer.models import Manufacturer
+    from lfs.page.models import Page
 
     if isinstance(obj, Page):
         return reverse("lfs_manage_page_portlets", kwargs={"id": obj.id})
     elif isinstance(obj, Category):
         return reverse("lfs_manage_category_portlets", kwargs={"id": obj.id})
+    elif isinstance(obj, Product):
+        return reverse("lfs_manage_product_portlets", kwargs={"id": obj.id})
     elif isinstance(obj, Manufacturer):
         return reverse("lfs_manage_manufacturer_portlets", kwargs={"id": obj.id})
     elif isinstance(obj, Shop):
@@ -42,33 +46,6 @@ def get_portlet_management_url(obj):
     else:
         # Fallback to page portlets for unknown object types
         return reverse("lfs_manage_page_portlets", kwargs={"id": 1})
-
-
-def update_portlet_positions(pa):
-    """Updates the portlet positions for a content object and a slot.
-
-    **Parameters:**
-
-        pa
-            PortletAssignment which contains the slot and the content object
-            in question.
-
-    **Permission:**
-
-        None (as this is not called from outside)
-    """
-    queryset = PortletAssignment.objects.filter(
-        content_type=pa.content_type, content_id=pa.content_id, slot=pa.slot
-    ).order_by("position")
-
-    for i, portlet in enumerate(queryset):
-        portlet.position = (i + 1) * 10
-        portlet.save()
-
-
-# =============================================================================
-# Class-Based Views
-# =============================================================================
 
 
 def registered_portlet_class(portlet_type: str) -> type:
@@ -104,6 +81,9 @@ PORTLET_ICONS = {
 }
 PORTLET_ICON_DEFAULT = "bi-puzzle"
 
+# The key of a portlet on the tab: "pa-<id>" for a stored portlet assignment, "new-<token>" for one added on the page.
+PORTLET_KEY = re.compile(r"^(?:pa-(\d+)|new-[A-Za-z0-9]{1,32})$")
+
 
 class PortletTile(TypedDict):
     """A portlet type in the palette of the portlets tab."""
@@ -113,8 +93,44 @@ class PortletTile(TypedDict):
     icon: str
 
 
+class PortletRow(TypedDict):
+    """A portlet in a slot of the portlets tab (``manage/portlets/portlet_row.html``).
+
+    ``data`` holds the staged values of its form (urlencoded, for an added portlet with ``portlet_type``), sent with
+    the save; it is empty for a stored portlet that was not changed.
+    """
+
+    key: str
+    slot_id: int
+    type_name: str
+    title: str
+    data: str
+    stored: bool
+    changed: bool
+    edit_url: str
+
+
+def portlet_form_data(post: QueryDict, portlet_type: str = "") -> str:
+    """Returns the fields of a portlet's form (prefix ``portlet-``) from ``post`` urlencoded, led by the portlet type
+    of an added portlet."""
+    items: list[tuple[str, str]] = [("portlet_type", portlet_type)] if portlet_type else []
+    for name, values in post.lists():
+        if name.startswith("portlet-"):
+            items += [(name, value) for value in values]
+    return urlencode(items)
+
+
+def render_row(request: HttpRequest, row: PortletRow, position: str = "") -> HttpResponse:
+    """Renders a validated portlet's row into the staging area of the tab, from where portlets.js puts it into its
+    slot (at ``position`` for a new portlet dropped there) and closes the modal."""
+    response = render(request, "manage/portlets/portlet_row.html", {"row": row, "position": position})
+    response["HX-Retarget"] = "#portlet-staging"
+    response["HX-Reswap"] = "innerHTML"
+    return response
+
+
 class PortletsInlineView(PermissionRequiredMixin, View):
-    """Displays the assigned portlets for given object."""
+    """Displays the portlets tab of the given object."""
 
     permission_required = "core.manage_shop"
     template_name = "manage/portlets/portlets_inline.html"
@@ -131,17 +147,27 @@ class PortletsInlineView(PermissionRequiredMixin, View):
         except AttributeError:
             parent_for_portlets = None
 
-        if parent_for_portlets:
-            parent_slots = portlets.utils.get_slots(parent_for_portlets)
-        else:
-            parent_slots = None
+        slots = portlets.utils.get_slots(obj)
+        for slot in slots["items"]:
+            slot["rows"] = [
+                PortletRow(
+                    key=f"pa-{portlet['pa_id']}",
+                    slot_id=slot["id"],
+                    type_name=portlet["type"],
+                    title=portlet["title"],
+                    data="",
+                    stored=True,
+                    changed=False,
+                    edit_url=reverse("lfs_edit_portlet", kwargs={"portletassignment_id": portlet["pa_id"]}),
+                )
+                for portlet in slot["portlets"]
+            ]
 
         return render_to_string(
             template_name,
             request=request,
             context={
-                "slots": portlets.utils.get_slots(obj),
-                "parent_slots": parent_slots,
+                "slots": slots,
                 "parent_for_portlets": parent_for_portlets,
                 "portlet_tiles": [
                     PortletTile(type=pr.type, name=pr.name, icon=PORTLET_ICONS.get(pr.type, PORTLET_ICON_DEFAULT))
@@ -153,76 +179,106 @@ class PortletsInlineView(PermissionRequiredMixin, View):
         )
 
 
-class UpdatePortletsView(PermissionRequiredMixin, View):
-    """Update portlets blocking."""
+class SavePortletsView(PermissionRequiredMixin, View):
+    """Stores the portlets tab of an object in one transaction: its portlets in their slots and order, the added and
+    changed ones with their form data, and its blocked parent slots; portlets of the object left out are deleted.
+
+    ``portlets`` lists ``<slot id>:<key>`` in the order of the slots' rows; ``data-<key>`` holds the form data of an
+    added or changed portlet; ``block_slot`` the blocked slots. Any invalid part refuses the whole save with 400 and
+    stores nothing.
+    """
 
     permission_required = "core.manage_shop"
 
     def post(self, request, object_type_id, object_id):
-        """Update portlet blocking settings."""
-        # Get content type to which the portlet should be added
+        """Store the tab, or refuse it as a whole."""
         try:
             object_ct = ContentType.objects.get(pk=object_type_id)
             obj = object_ct.get_object_for_this_type(pk=object_id)
         except ContentType.DoesNotExist:
-            return HttpResponse("<div class='alert alert-danger'>Invalid content type.</div>")
+            return HttpResponseBadRequest("Invalid content type.")
 
-        blocked_slots = request.POST.getlist("block_slot")
+        stored = {pa.id: pa for pa in PortletAssignment.objects.filter(content_type=object_ct, content_id=obj.id)}
+        slots = {str(slot.id): slot for slot in Slot.objects.all()}
 
-        # Delete all slots that were NOT checked
-        PortletBlocking.objects.filter(content_type_id=object_type_id, content_id=object_id).exclude(
-            slot_id__in=blocked_slots
-        ).delete()
+        plan: list[tuple[Slot, PortletAssignment | None, Form | None]] = []
+        seen: set[str] = set()
+        for value in request.POST.getlist("portlets"):
+            slot_id, _sep, key = value.partition(":")
+            match = PORTLET_KEY.match(key)
+            if slot_id not in slots or match is None or key in seen:
+                return HttpResponseBadRequest("Invalid portlet.")
+            seen.add(key)
+            data = request.POST.get(f"data-{key}")
+            if match.group(1):
+                pa = stored.get(int(match.group(1)))
+                if pa is None:
+                    return HttpResponseBadRequest("Invalid portlet.")
+                form = None if data is None else pa.portlet.form(prefix="portlet", data=QueryDict(data))
+            else:
+                if data is None:
+                    return HttpResponseBadRequest("Invalid portlet.")
+                fields = QueryDict(data)
+                try:
+                    portlet_class = registered_portlet_class(fields.get("portlet_type", ""))
+                except ContentType.DoesNotExist:
+                    return HttpResponseBadRequest("Invalid portlet type.")
+                pa, form = None, portlet_class().form(prefix="portlet", data=fields)
+            if form is not None and not form.is_valid():
+                return HttpResponseBadRequest("Invalid portlet data.")
+            plan.append((slots[slot_id], pa, form))
 
-        for slot in Slot.objects.filter(id__in=blocked_slots):
-            PortletBlocking.objects.get_or_create(slot=slot, content_type_id=object_type_id, content_id=object_id)
+        blocked = request.POST.getlist("block_slot")
+        if any(slot_id not in slots for slot_id in blocked):
+            return HttpResponseBadRequest("Invalid slot.")
 
-        # Check if this is an AJAX request
-        if request.headers.get("X-Requested-With") == "XMLHttpRequest":
-            result = json.dumps(
-                {
-                    "html": [["#portlets", PortletsInlineView().get(request, obj)]],
-                    "message": _("Portlet has been updated."),
-                },
-                cls=LazyEncoder,
-            )
-            return HttpResponse(result, content_type="application/json")
-        else:
-            # Regular form submission - redirect back to the portlets page
-            messages.success(request, _("Portlet has been updated."))
-            return redirect(get_portlet_management_url(obj))
+        with transaction.atomic():
+            kept = {pa.id for _slot, pa, _form in plan if pa is not None}
+            PortletAssignment.objects.filter(pk__in=set(stored) - kept).delete()
+
+            positions: dict[int, int] = {}
+            for slot, pa, form in plan:
+                if pa is None:
+                    pa = PortletAssignment(slot=slot, content=obj, portlet=form.save())
+                elif form is not None:
+                    form.save()
+                positions[slot.id] = positions.get(slot.id, 0) + 10
+                pa.slot = slot
+                pa.position = positions[slot.id]
+                pa.save()
+
+            PortletBlocking.objects.filter(content_type=object_ct, content_id=obj.id).exclude(
+                slot_id__in=blocked
+            ).delete()
+            for slot_id in blocked:
+                PortletBlocking.objects.get_or_create(slot=slots[slot_id], content_type=object_ct, content_id=obj.id)
+
+        messages.success(request, _("Portlets have been saved."))
+        return redirect(get_portlet_management_url(obj))
 
 
-def insert_portlet_assignment(pa: PortletAssignment, index: str | None) -> None:
-    """Moves the new portlet assignment ``pa`` to ``index`` among the other portlets of its slot and object and
-    renumbers the slot.
+class RemovePortletsConfirmView(PermissionRequiredMixin, View):
+    """Asks in the large modal to confirm saving the portlets tab while it deletes portlets (``portlet``, ids of the
+    object's portlet assignments). The confirming button submits the tab's form with ``confirmed``."""
 
-    ``index`` comes from the request: 0 puts the portlet at the top. Anything that is not a number between 0 and the
-    number of the other portlets puts it at the end.
-    """
-    others = list(
-        PortletAssignment.objects.filter(content_type=pa.content_type, content_id=pa.content_id, slot=pa.slot)
-        .exclude(pk=pa.pk)
-        .order_by("position")
-    )
-    try:
-        position = int(index or "")
-    except ValueError:
-        position = len(others)
-    if not 0 <= position <= len(others):
-        position = len(others)
+    permission_required = "core.manage_shop"
 
-    others.insert(position, pa)
-    for i, assignment in enumerate(others):
-        assignment.position = (i + 1) * 10
-        assignment.save()
+    def get(self, request, object_type_id, object_id):
+        """Show the portlets that saving deletes."""
+        ids = [i for i in request.GET.getlist("portlet") if i.isdigit()]
+        assignments = PortletAssignment.objects.filter(
+            content_type_id=object_type_id, content_id=object_id, pk__in=ids
+        ).order_by("slot", "position")
+        return render(request, "manage/portlets/remove_portlets.html", {"assignments": assignments})
 
 
 class AddPortletView(PermissionRequiredMixin, View):
-    """Form and logic to add a new portlet to the object with given type and id.
+    """The form for a new portlet of the object with given type and id. ``Apply`` validates it and puts the portlet's
+    row on the tab (``render_row``); nothing is stored before the tab is saved.
 
     The form opens with the slot and the position (index within the slot) the portlet type was dropped at, both
-    passed as ``slot`` and ``position``; without them the first slot is chosen and the portlet goes to the end.
+    passed as ``slot`` and ``position``; without them the first slot is chosen and the portlet goes to the end. A
+    portlet added on the page and edited again passes its ``key`` and its staged form ``data``.
     """
 
     permission_required = "core.manage_shop"
@@ -237,9 +293,10 @@ class AddPortletView(PermissionRequiredMixin, View):
         portlet_type: str,
         slot_id: str,
         position: str,
+        key: str,
         slot_error: str = "",
     ) -> HttpResponse:
-        """Renders the add form with the given slot selected and the position kept for the save."""
+        """Renders the add form with the given slot selected and the position and key kept for ``Apply``."""
         try:
             portlet_type_name = PortletRegistration.objects.get(type=portlet_type).name
         except PortletRegistration.DoesNotExist:
@@ -259,6 +316,7 @@ class AddPortletView(PermissionRequiredMixin, View):
                     for slot in Slot.objects.all()
                 ],
                 "position": position,
+                "key": key,
                 "slot_error": slot_error,
             },
         )
@@ -272,8 +330,9 @@ class AddPortletView(PermissionRequiredMixin, View):
         except ContentType.DoesNotExist:
             return HttpResponse("<div class='alert alert-danger'>Invalid content type.</div>")
 
-        # Get the portlet type
-        portlet_type = request.GET.get("portlet_type", "")
+        # Get the portlet type, for a portlet added on the page and edited again from its staged data
+        data = request.GET.get("data")
+        portlet_type = request.GET.get("portlet_type") or QueryDict(data or "").get("portlet_type", "")
 
         # Check if portlet_type is empty
         if not portlet_type:
@@ -286,23 +345,24 @@ class AddPortletView(PermissionRequiredMixin, View):
 
         return self.render_form(
             request,
-            mc().form(prefix="portlet"),
+            mc().form(prefix="portlet", data=QueryDict(data) if data else None),
             object_ct,
             object_id,
             portlet_type,
             request.GET.get("slot", ""),
             request.GET.get("position", ""),
+            request.GET.get("key", ""),
         )
 
     def post(self, request, object_type_id, object_id):
-        """Process the add portlet form.
+        """Validate the form: show it again with its errors, or put the new portlet's row on the tab.
 
-        An unknown slot shows the form again and creates nothing.
+        An unknown slot shows the form again.
         """
         # Get content type to which the portlet should be added
         try:
             object_ct = ContentType.objects.get(pk=object_type_id)
-            obj = object_ct.get_object_for_this_type(pk=object_id)
+            object_ct.get_object_for_this_type(pk=object_id)  # the object must exist
         except ContentType.DoesNotExist:
             return HttpResponse("<div class='alert alert-danger'>Invalid content type.</div>")
 
@@ -321,6 +381,9 @@ class AddPortletView(PermissionRequiredMixin, View):
         form = mc().form(prefix="portlet", data=request.POST)
         slot_id = request.POST.get("slot", "")
         position = request.POST.get("position", "")
+        key = request.POST.get("key", "")
+        if not key.startswith("new-") or not PORTLET_KEY.match(key):
+            key = f"new-{uuid4().hex[:12]}"
         slot = Slot.objects.filter(pk=slot_id).first() if slot_id.isdigit() else None
 
         if slot is None or not form.is_valid():
@@ -332,207 +395,83 @@ class AddPortletView(PermissionRequiredMixin, View):
                 portlet_type,
                 slot_id,
                 position,
+                key,
                 slot_error=ModelChoiceField.default_error_messages["invalid_choice"] if slot is None else "",
             )
 
-        pa = PortletAssignment.objects.create(slot=slot, content=obj, portlet=form.save(), position=1000)
-        insert_portlet_assignment(pa, position)
-
-        messages.success(request, _("Portlet has been added."))
-        return redirect(get_portlet_management_url(obj))
-
-
-class DeletePortletView(PermissionRequiredMixin, View):
-    """Shows confirmation modal for GET, deletes portlet for POST."""
-
-    permission_required = "core.manage_shop"
-    template_name = "manage/portlets/delete_portlet.html"
-
-    def get(self, request, portletassignment_id):
-        """Show confirmation modal."""
-        try:
-            pa = PortletAssignment.objects.get(pk=portletassignment_id)
-        except PortletAssignment.DoesNotExist:
-            return HttpResponse("<div class='alert alert-danger'>Portlet not found.</div>")
-
-        # Show confirmation modal
-        if request.headers.get("HX-Request"):
-            result = render_to_string(
-                self.template_name,
-                request=request,
-                context={
-                    "portlet": pa.portlet,
-                    "portlet_assignment": pa,
-                },
-            )
-            return HttpResponse(result)
-        else:
-            # Legacy JSON response for non-HTMX requests
-            result = render_to_string(
-                self.template_name,
-                request=request,
-                context={
-                    "portlet": pa.portlet,
-                    "portlet_assignment": pa,
-                },
-            )
-            return HttpResponse(json.dumps({"html": result}), content_type="application/json")
-
-    def post(self, request, portletassignment_id):
-        """Actually delete the portlet."""
-        try:
-            pa = PortletAssignment.objects.get(pk=portletassignment_id)
-        except PortletAssignment.DoesNotExist:
-            messages.error(request, _("Portlet not found."))
-            # We need to get the content object from somewhere, but since portlet doesn't exist,
-            # we'll redirect to a general portlets page or the root page
-            return redirect(reverse("lfs_manage_page_portlets", kwargs={"id": 1}))
-
-        content_obj = pa.content
-        pa.delete()
-        update_portlet_positions(pa)
-
-        # Always redirect back to the portlets page after deletion
-        messages.success(request, _("Portlet has been deleted."))
-        if content_obj:
-            return redirect(get_portlet_management_url(content_obj))
-        else:
-            # Fallback if content_obj is None
-            return redirect(reverse("lfs_manage_page_portlets", kwargs={"id": 1}))
+        row = PortletRow(
+            key=key,
+            slot_id=slot.id,
+            type_name=PortletRegistration.objects.get(type=portlet_type).name,
+            title=form.cleaned_data.get("title", ""),
+            data=portlet_form_data(request.POST, portlet_type),
+            stored=False,
+            changed=False,
+            edit_url=reverse("lfs_add_portlet", kwargs={"object_type_id": object_ct.id, "object_id": object_id}),
+        )
+        return render_row(request, row, position)
 
 
 class EditPortletView(PermissionRequiredMixin, View):
-    """Form and logic to edit the portlet of the given portlet assignment."""
+    """The form to change the portlet of the given portlet assignment. ``Apply`` validates it and puts the portlet's
+    row on the tab again, marked as changed (``render_row``); nothing is stored before the tab is saved. Staged values
+    of the portlet come back as ``data``."""
 
     permission_required = "core.manage_shop"
     template_name = "manage/portlets/portlet_edit.html"
 
-    def get(self, request, portletassignment_id):
-        """Display the edit portlet form."""
+    def render_form(self, request: HttpRequest, pa: PortletAssignment, form: Form, slot_id: str) -> HttpResponse:
+        """Renders the edit form with the given slot selected."""
         try:
-            pa = PortletAssignment.objects.get(pk=portletassignment_id)
-        except PortletAssignment.DoesNotExist:
-            if request.headers.get("HX-Request"):
-                return HttpResponse("<div class='alert alert-danger'>Portlet not found.</div>")
-            else:
-                return HttpResponse("")
-
-        # GET request - show the form
-        slots = []
-        for slot in Slot.objects.all():
-            slots.append(
-                {
-                    "id": slot.id,
-                    "name": slot.name,
-                    "selected": slot.id == pa.slot.id,
-                }
-            )
-
-        form = pa.portlet.form(prefix="portlet")
-
+            portlet_type_name = PortletRegistration.objects.get(type=pa.portlet.__class__.__name__.lower()).name
+        except PortletRegistration.DoesNotExist:
+            portlet_type_name = pa.portlet.__class__.__name__
         return render(
             request,
             self.template_name,
             {
                 "form": form,
                 "portletassigment_id": pa.id,
-                "slots": slots,
+                "portlet_type_name": portlet_type_name,
+                "slots": [
+                    {"id": slot.id, "name": slot.name, "selected": str(slot.id) == slot_id}
+                    for slot in Slot.objects.all()
+                ],
             },
         )
 
-    def post(self, request, portletassignment_id):
-        """Process the edit portlet form."""
+    def get(self, request, portletassignment_id):
+        """Display the edit portlet form."""
         try:
             pa = PortletAssignment.objects.get(pk=portletassignment_id)
         except PortletAssignment.DoesNotExist:
-            if request.headers.get("HX-Request"):
-                return HttpResponse("<div class='alert alert-danger'>Portlet not found.</div>")
-            else:
-                return HttpResponse("")
+            return HttpResponse("<div class='alert alert-danger'>Portlet not found.</div>")
+
+        data = request.GET.get("data")
+        form = pa.portlet.form(prefix="portlet", data=QueryDict(data) if data else None)
+        return self.render_form(request, pa, form, request.GET.get("slot", str(pa.slot_id)))
+
+    def post(self, request, portletassignment_id):
+        """Validate the form: show it again with its errors, or put the changed portlet's row on the tab."""
+        try:
+            pa = PortletAssignment.objects.get(pk=portletassignment_id)
+        except PortletAssignment.DoesNotExist:
+            return HttpResponse("<div class='alert alert-danger'>Portlet not found.</div>")
 
         form = pa.portlet.form(prefix="portlet", data=request.POST)
-        if form.is_valid():
-            form.save()
+        slot_id = request.POST.get("slot", "")
+        slot = Slot.objects.filter(pk=slot_id).first() if slot_id.isdigit() else None
+        if slot is None or not form.is_valid():
+            return self.render_form(request, pa, form, slot_id)
 
-            # Save the rest
-            pa.slot_id = request.POST.get("slot")
-            pa.save()
-
-            # Always redirect to the portlets page after successful save
-            messages.success(request, _("Portlet has been saved."))
-            return redirect(get_portlet_management_url(pa.content))
-        else:
-            # Form has errors, re-render the form
-            slots = []
-            for slot in Slot.objects.all():
-                slots.append(
-                    {
-                        "id": slot.id,
-                        "name": slot.name,
-                        "selected": slot.id == pa.slot.id,
-                    }
-                )
-
-            return render(
-                request,
-                self.template_name,
-                {
-                    "form": form,
-                    "portletassigment_id": pa.id,
-                    "slots": slots,
-                },
-            )
-
-
-class SortPortletsView(PermissionRequiredMixin, View):
-    """Sorts portlets after drag 'n drop."""
-
-    permission_required = "core.manage_shop"
-
-    def post(self, request):
-        """Sort portlets after drag and drop."""
-        portlet_id = int(request.POST.get("portlet_id", ""))
-        to_slot = int(request.POST.get("to_slot", ""))
-        new_index = int(request.POST.get("new_index", ""))
-
-        # portlet which has been dragged and dropped
-        dnd_portlet = PortletAssignment.objects.get(pk=portlet_id)
-
-        # Update the slot if it changed
-        if dnd_portlet.slot_id != to_slot:
-            dnd_portlet.slot_id = to_slot
-            dnd_portlet.save()
-
-        # Get all portlets in the target slot ordered by position (excluding the dragged one)
-        portlets_in_slot = list(
-            PortletAssignment.objects.filter(
-                content_type=dnd_portlet.content_type, content_id=dnd_portlet.content_id, slot_id=to_slot
-            )
-            .exclude(pk=portlet_id)
-            .order_by("position")
+        row = PortletRow(
+            key=f"pa-{pa.id}",
+            slot_id=slot.id,
+            type_name=portlets.utils.get_registered_portlets().get(pa.portlet.__class__.__name__.lower(), ""),
+            title=form.cleaned_data.get("title", ""),
+            data=portlet_form_data(request.POST),
+            stored=True,
+            changed=True,
+            edit_url=reverse("lfs_edit_portlet", kwargs={"portletassignment_id": pa.id}),
         )
-
-        if new_index == 1:
-            new_position = 10
-            for portlet in portlets_in_slot:
-                portlet.position += 10
-                portlet.save()
-        elif new_index > len(portlets_in_slot):
-            if portlets_in_slot:
-                new_position = portlets_in_slot[-1].position + 10
-            else:
-                new_position = 10
-        else:
-            new_position = portlets_in_slot[new_index - 1].position
-            for portlet in portlets_in_slot[new_index - 1 :]:
-                portlet.position += 10
-                portlet.save()
-
-        # Set the new position for the sorted portlet
-        dnd_portlet.position = new_position
-        dnd_portlet.save()
-
-        # Update all positions to ensure consistency
-        update_portlet_positions(dnd_portlet)
-
-        return HttpResponse()
+        return render_row(request, row)

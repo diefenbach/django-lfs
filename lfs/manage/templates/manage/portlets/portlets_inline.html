@@ -1,18 +1,17 @@
 {% load i18n %}
 
-<div class="lfs-portlets" data-sort-url="{% url 'lfs_sort_portlets' %}">
+<div class="lfs-portlets">
     <div class="row g-4">
         <div class="col-lg-8">
-            {% if parent_for_portlets %}
-                <div class="card shadow mb-4">  
-                    <div class="card-header bg-primary-subtle">
-                        <h5 class="card-title mb-0">{% trans 'Blocked parent slots' %}</h5>
-                    </div>
-                    <div class="card-body">
-                        <form class="portlets-form"
-                            action="{% url 'lfs_update_portlets' object_type_id object.id %}"
-                            method="post">
-                            {% csrf_token %}
+            <form id="portlets-form" method="post" action="{% url 'lfs_save_portlets' object_type_id object.id %}"
+                  data-remove-confirm-url="{% url 'lfs_remove_portlets_confirm' object_type_id object.id %}">
+                {% csrf_token %}
+                {% if parent_for_portlets %}
+                    <div class="card shadow mb-4">
+                        <div class="card-header bg-primary-subtle">
+                            <h5 class="card-title mb-0">{% trans 'Blocked parent slots' %}</h5>
+                        </div>
+                        <div class="card-body">
                             {% for slot in slots.items %}
                                 <div class="form-check mb-2">
                                     <input type="checkbox"
@@ -26,78 +25,43 @@
                                     </label>
                                 </div>
                             {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
 
-                            <div class="mt-3">
-                                <button type="submit" class="btn btn-primary">
-                                    <i class="bi bi-save me-1"></i>
-                                    {% trans 'Save blocked parent slots' %}
-                                </button>
+                <div class="card shadow mb-4">
+                    <div class="card-header bg-primary-subtle">
+                        <h5 class="card-title mb-0">{% trans 'Slots' %}</h5>
+                    </div>
+                    <div class="card-body">
+                        {% for slot in slots.items %}
+                            <div class="mb-4">
+                                <h6 class="text-muted mb-3">
+                                    {% if forloop.first %}
+                                        <i class="bi bi-layout-sidebar me-2"></i>
+                                    {% else %}
+                                        <i class="bi bi-layout-sidebar-reverse me-2"></i>
+                                    {% endif %}
+                                    {% trans 'Slot' %}: {% trans slot.name %}
+                                </h6>
+
+                                <div class="portlet-slot" data-list="{{ slot.id }}">
+                                    <div class="portlet-empty-info d-none">
+                                        <i class="bi bi-info-circle me-2"></i>
+                                        {% trans 'Portlets can be added here' %}
+                                    </div>
+                                    {% for row in slot.rows %}
+                                        {% include "manage/portlets/portlet_row.html" %}
+                                    {% endfor %}
+                                </div>
                             </div>
-                        </form>
+                        {% endfor %}
                     </div>
                 </div>
-            {% endif %}
-
-            <div class="card shadow mb-4">
-                <div class="card-header bg-primary-subtle">
-                    <h5 class="card-title mb-0">{% trans 'Slots' %}</h5>
-                </div>
-                <div class="card-body">
-                    {% for slot in slots.items %}
-                        <div class="mb-4">
-                            <h6 class="text-muted mb-3">
-                                {% if forloop.first %}  
-                                    <i class="bi bi-layout-sidebar me-2"></i>
-                                {% else %}
-                                    <i class="bi bi-layout-sidebar-reverse me-2"></i>
-                                {% endif %}
-                                {% trans 'Slot' %}: {% trans slot.name %}
-                            </h6>
-
-                            <div class="portlet-slot" data-list="{{ slot.id }}">
-                                <div class="portlet-empty-info d-none">
-                                    <i class="bi bi-info-circle me-2"></i>
-                                    {% trans 'Portlets can be added here' %}
-                                </div>
-                                {% for portlet in slot.portlets %}
-                                    <div class="portlet-item p-2 mb-1 border rounded bg-light text-dark" 
-                                        data-id="{{ portlet.pa_id }}"
-                                        style="cursor: pointer;">
-                                        <div class="row align-items-center">
-                                            <div class="col-3">
-                                                <span>{% trans portlet.type %}</span>
-                                            </div>
-                                            <div class="col">
-                                                <span>{% trans portlet.title %}</span>
-                                            </div>
-                                            <div class="col-auto">
-                                                <div class="btn-group btn-group-sm" role="group">
-                                                    <a class="btn btn-outline-primary"
-                                                    hx-get="{% url 'lfs_edit_portlet' portlet.pa_id %}"
-                                                    hx-target="#modal-body-lg"
-                                                    hx-trigger="click"
-                                                    hx-swap="innerHTML"
-                                                    title='{% trans "Edit" %}'>
-                                                        <i class="bi bi-pencil"></i>
-                                                    </a>
-                                                    <a class="btn btn-outline-danger"
-                                                    hx-get="{% url 'lfs_delete_portlet' portlet.pa_id %}"
-                                                    hx-target="#modal-body-lg"
-                                                    hx-trigger="click"
-                                                    hx-swap="innerHTML"
-                                                    title='{% trans "Delete" %}'>
-                                                        <i class="bi bi-trash"></i>
-                                                    </a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                {% endfor %}
-                            </div>
-                        </div>
-                    {% endfor %}
-                </div>
-            </div>
+                {% include "manage/snippets/save_pill.html" %}
+            </form>
+            {# Apply of the add and edit forms puts a portlet's row here; portlets.js moves it into its slot. #}
+            <div id="portlet-staging" hidden></div>
         </div>
         <div class="col-lg-4">
             <div class="card shadow portlet-palette-card">

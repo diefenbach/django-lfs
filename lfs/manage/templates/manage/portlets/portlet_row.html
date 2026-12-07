@@ -1,0 +1,44 @@
+{% load i18n %}
+{% comment %}
+A portlet in a slot of the Portlets tab (PortletRow, for portlets.js), inside the tab's form. Its hidden checkbox
+"portlets" sends "<slot id>:<key>" with the save while the portlet stays (unchecked while it is marked for removal);
+the order of the checkboxes is the order of the portlets. "data-<key>" holds the staged values of the portlet's form
+of an added or changed portlet. The badges mark what saving changes. Rendered alone (by Apply of the add and edit
+forms) it carries the position it was dropped at.
+{% endcomment %}
+<div class="portlet-item p-2 mb-1 border rounded bg-light text-dark"
+     data-key="{{ row.key }}"
+     data-edit-url="{{ row.edit_url }}"
+     {% if row.stored %}data-stored{% else %}data-new{% endif %}
+     {% if row.changed %}data-changed{% endif %}
+     {% if position != None %}data-slot="{{ row.slot_id }}" data-position="{{ position }}"{% endif %}>
+    <input type="checkbox" name="portlets" value="{{ row.slot_id }}:{{ row.key }}" checked hidden>
+    {% if row.data %}<textarea name="data-{{ row.key }}" hidden>{{ row.data }}</textarea>{% endif %}
+    <div class="row align-items-center">
+        <div class="col-3">
+            <span>{% trans row.type_name %}</span>
+        </div>
+        <div class="col">
+            <span data-portlet-title>{{ row.title }}</span>
+            {% if not row.stored %}
+                <span class="badge text-bg-success">{% trans "New" %}</span>
+            {% elif row.changed %}
+                <span class="badge text-bg-warning">{% trans "Changed" %}</span>
+            {% endif %}
+            <span class="badge text-bg-danger" data-removed-badge hidden>{% trans "Will be removed" %}</span>
+        </div>
+        <div class="col-auto">
+            <div class="btn-group btn-group-sm" role="group">
+                <button type="button" class="btn btn-outline-primary" data-edit-portlet title="{% trans 'Edit' %}"
+                        aria-label="{% trans 'Edit' %}">
+                    <i class="bi bi-pencil" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="btn btn-outline-danger" data-remove-portlet
+                        title="{% trans 'Remove' %}" aria-label="{% trans 'Remove' %}"
+                        data-label-remove="{% trans 'Remove' %}" data-label-undo="{% trans 'Undo' %}">
+                    <i class="bi bi-trash" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,8 +1,13 @@
-// The portlets tab: existing portlets are dragged between and within slots (saved at once); a portlet type is dragged
-// from the palette to a place in a slot, or clicked (Enter or Space), to open the add form in the modal.
+// The portlets tab (manage/portlets/portlets_inline.html). Nothing is stored before the save pill of its form
+// (#portlets-form): portlets are dragged between and within slots; a portlet type is dragged from the palette to a
+// place in a slot, or clicked (Enter or Space), to open the add form in the modal; the pencil opens the edit form.
+// Apply in these forms validates the portlet on the server, which sends back its row into #portlet-staging, from
+// where it is put into its slot. The trash marks a stored portlet for removal (again: undo) and takes out one added
+// on the page. Each row's hidden checkbox "portlets" ("<slot id>:<key>", see portlet_row.html) tells the save where
+// the portlet is; saving while portlets are marked for removal asks first in the large modal.
 class PortletManager {
     constructor() {
-        this.bindPaletteClicks();
+        this.bindEvents();
         this.init();
     }
 
@@ -54,7 +59,8 @@ class PortletManager {
                     }
                 },
                 onEnd: (evt) => {
-                    this.handleDragEnd(evt);
+                    this.placeRow(evt.item);
+                    this.updateSlotEmptyState(evt.from);
                 }
             });
             slotEl.setAttribute('data-sortable-initialized', 'true');
@@ -75,12 +81,22 @@ class PortletManager {
         });
     }
 
-    // Delegated, so that tiles which SortableJS cloned after a drag work as well.
-    bindPaletteClicks() {
+    // Delegated, so that tiles which SortableJS cloned after a drag and rows put in by Apply work as well.
+    bindEvents() {
         document.addEventListener('click', (evt) => {
             const tile = evt.target.closest('.portlet-palette .portlet-tile');
             if (tile) {
                 this.openAddForm(tile.closest('.portlet-palette'), tile.dataset.portletType);
+                return;
+            }
+            const edit = evt.target.closest('[data-edit-portlet]');
+            if (edit) {
+                this.openEditForm(edit.closest('.portlet-item'));
+                return;
+            }
+            const remove = evt.target.closest('[data-remove-portlet]');
+            if (remove) {
+                this.toggleRemoved(remove.closest('.portlet-item'), remove);
             }
         });
         document.addEventListener('keydown', (evt) => {
@@ -98,6 +114,22 @@ class PortletManager {
                 if (position) position.value = '';
             }
         });
+        document.addEventListener('htmx:afterSwap', (evt) => {
+            if (evt.detail.target.id === 'portlet-staging') {
+                this.stageRow(evt.detail.target.firstElementChild);
+            }
+        });
+        // Saving while stored portlets are marked for removal asks first; the modal's button submits with
+        // "confirmed".
+        document.addEventListener('submit', (evt) => {
+            const form = evt.target;
+            if (form.id !== 'portlets-form' || (evt.submitter && evt.submitter.name === 'confirmed')) return;
+            const removed = [...form.querySelectorAll('.portlet-item[data-stored].is-removed')];
+            if (!removed.length) return;
+            evt.preventDefault();
+            const query = removed.map((row) => 'portlet=' + row.dataset.key.replace('pa-', '')).join('&');
+            htmx.ajax('GET', form.dataset.removeConfirmUrl + '?' + query, {target: '#modal-body-lg', swap: 'innerHTML'});
+        });
     }
 
     // Opens the add form for the portlet type; without slot and position the form chooses the first slot and the
@@ -108,15 +140,20 @@ class PortletManager {
             values.slot = slot;
             values.position = position;
         }
-        htmx.ajax('GET', paletteEl.dataset.addUrl, {
-            target: '#modal-body-lg',
-            swap: 'innerHTML',
-            values: values,
-        });
+        htmx.ajax('GET', paletteEl.dataset.addUrl, {target: '#modal-body-lg', swap: 'innerHTML', values: values});
     }
 
-    // A tile dropped into a slot: note where it landed, take it out again (nothing is added before the form is
-    // saved) and open the add form for that slot and position.
+    // Opens the edit form of a row with its staged values: the add form for a portlet added on the page.
+    openEditForm(row) {
+        const values = {slot: row.closest('.portlet-slot').dataset.list};
+        const data = row.querySelector('textarea[name^="data-"]');
+        if (data) values.data = data.value;
+        if (row.hasAttribute('data-new')) values.key = row.dataset.key;
+        htmx.ajax('GET', row.dataset.editUrl, {target: '#modal-body-lg', swap: 'innerHTML', values: values});
+    }
+
+    // A tile dropped into a slot: note where it landed, take it out again (nothing is added before Apply) and open
+    // the add form for that slot and position.
     handleTileDrop(evt) {
         const slotEl = evt.to;
         const tile = evt.item;
@@ -130,21 +167,64 @@ class PortletManager {
         this.openAddForm(paletteEl, tile.dataset.portletType, slotEl.dataset.list, position);
     }
 
-    handleDragEnd(evt) {
-        const portletId = evt.item.dataset.id;
-        const toSlot = evt.to.dataset.list;
-        const newIndex = evt.newIndex;
-        const portletsEl = evt.to.closest('.lfs-portlets');
+    // Puts a row sent back by Apply into its slot: in place of the row with its key while that stays in its slot,
+    // otherwise at the position it was dropped at, or at the end.
+    stageRow(row) {
+        if (!row) return;
+        const slotEl = document.querySelector('.portlet-slot[data-list="' + row.dataset.slot + '"]');
+        const existing = document.querySelector('#portlets-form .portlet-item[data-key="' + row.dataset.key + '"]');
+        const position = row.dataset.position;
+        delete row.dataset.slot;
+        delete row.dataset.position;
+        if (existing && existing.closest('.portlet-slot') === slotEl) {
+            existing.replaceWith(row);
+        } else {
+            if (existing) {
+                const oldSlot = existing.closest('.portlet-slot');
+                existing.remove();
+                this.updateSlotEmptyState(oldSlot);
+            }
+            const items = slotEl.querySelectorAll('.portlet-item');
+            const before = position !== undefined && position !== '' ? items[parseInt(position, 10)] : null;
+            slotEl.insertBefore(row, before || null);
+        }
+        this.updateSlotEmptyState(slotEl);
+        const modal = bootstrap.Modal.getInstance(document.getElementById('lfs-modal-lg'));
+        if (modal) modal.hide();
+        this.notify(row);
+    }
 
-        // shared.js adds the CSRF token to the request.
-        htmx.ajax('POST', portletsEl.dataset.sortUrl, {
-            values: {
-                portlet_id: portletId,
-                to_slot: toSlot,
-                new_index: newIndex,
-            },
-            swap: "none"
-        });
+    // A row moved into another slot sends that slot with the save.
+    placeRow(row) {
+        const checkbox = row.querySelector('input[name="portlets"]');
+        checkbox.value = row.closest('.portlet-slot').dataset.list + ':' + row.dataset.key;
+        this.notify(row);
+    }
+
+    // The trash: a portlet added on the page is taken out; a stored one is marked for removal, or unmarked again.
+    toggleRemoved(row, button) {
+        if (row.hasAttribute('data-new')) {
+            // The save pill sees rows taken out of the form by itself.
+            const slotEl = row.closest('.portlet-slot');
+            row.remove();
+            this.updateSlotEmptyState(slotEl);
+            return;
+        }
+        const removing = !row.classList.contains('is-removed');
+        row.classList.toggle('is-removed', removing);
+        row.querySelector('input[name="portlets"]').checked = !removing;
+        row.querySelector('[data-removed-badge]').hidden = !removing;
+        const label = removing ? button.dataset.labelUndo : button.dataset.labelRemove;
+        button.title = label;
+        button.setAttribute('aria-label', label);
+        button.querySelector('i').className = removing ? 'bi bi-arrow-counterclockwise' : 'bi bi-trash';
+        this.notify(row);
+    }
+
+    // Lets the save pill (shared.js) compare the form again: changed values send no input event.
+    notify(row) {
+        const checkbox = row.querySelector('input[name="portlets"]');
+        if (checkbox) checkbox.dispatchEvent(new Event('change', {bubbles: true}));
     }
 }
 

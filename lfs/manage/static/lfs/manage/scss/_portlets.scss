@@ -14,6 +14,12 @@
         padding: 1rem;
     }
 
+    // A stored portlet marked for removal: deleted when the tab is saved.
+    .portlet-item.is-removed [data-portlet-title] {
+        text-decoration: line-through;
+        opacity: 0.6;
+    }
+
     .portlet-empty-info {
         color: #6c757d;
         font-size: 0.875rem;

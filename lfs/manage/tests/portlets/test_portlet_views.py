@@ -1,6 +1,8 @@
-"""The portlet management, tested through real requests as a shop manager: the portlets of a page, blocking the
-parent's slots, adding, editing, deleting and sorting portlets. The same views serve the portlets of the shop,
-categories and manufacturers."""
+"""The portlet management, tested through real requests as a shop manager: the Portlets tab of a page, the add and
+edit forms that only stage a portlet on the page, the confirmation of removals and the one save that stores
+everything. The same views serve the portlets of the shop, categories, products and manufacturers."""
+
+from urllib.parse import urlencode
 
 import pytest
 from django.contrib.contenttypes.models import ContentType
@@ -9,10 +11,10 @@ from django.urls import reverse
 from portlets.models import PortletAssignment, PortletBlocking, PortletRegistration, Slot
 from portlets.utils import register_portlet
 
-from lfs.catalog.models import Category
-from lfs.page.models import Page
+from lfs.catalog.models import Category, Product
 from lfs.core.utils import get_default_shop
 from lfs.manufacturer.models import Manufacturer
+from lfs.page.models import Page
 from lfs.portlet.models import LatestPortlet, TextPortlet
 
 pytestmark = pytest.mark.django_db
@@ -30,7 +32,7 @@ def text_portlets():
 @pytest.fixture
 def page():
     Page.objects.get_or_create(pk=1, defaults={"title": "Root", "slug": "root"})
-    return Page.objects.create(title="Imprint", slug="imprint")
+    return Page.objects.create(title="Imprint", slug="imprint", active=True)
 
 
 def slot(name: str) -> Slot:
@@ -64,6 +66,15 @@ def messages_of(response) -> list[str]:
     return [str(m) for m in get_messages(response.wsgi_request)]
 
 
+def entry(slot_name: str, key: str) -> str:
+    """A portlet of the save: the slot it is in and its key (``pa-<id>`` stored, ``new-<token>`` added)."""
+    return f"{slot(slot_name).id}:{key}"
+
+
+def save(manager, obj, data: dict):
+    return manager.post(reverse("lfs_save_portlets", kwargs=object_kwargs(obj)), data)
+
+
 def test_the_portlets_tab_shows_the_slots_with_their_portlets(manager, page):
     assign(page, "Opening hours")
 
@@ -81,67 +92,21 @@ def test_the_portlets_tab_offers_a_tile_for_each_active_portlet_type(manager, pa
     assert 'data-portlet-type="latestportlet"' not in content
 
 
-class TestBlocking:
-    def test_blocks_the_checked_slots_and_unblocks_the_others(self, manager, page):
-        url = reverse("lfs_update_portlets", kwargs=object_kwargs(page))
-        manager.post(url, {"block_slot": [slot("Left").id, slot("Right").id]})
+class TestAddForm:
+    """The add form validates a new portlet and puts it on the page as a row; nothing is stored."""
 
-        response = manager.post(url, {"block_slot": [slot("Right").id]})
+    def url(self, page) -> str:
+        return reverse("lfs_add_portlet", kwargs=object_kwargs(page))
 
-        assert list(PortletBlocking.objects.values_list("slot__name", flat=True)) == ["Right"]
-        assert response["Location"] == reverse("lfs_manage_page_portlets", kwargs={"id": page.id})
-        assert messages_of(response)[-1] == "Portlet has been updated."
-
-    def test_an_ajax_request_gets_the_new_portlets_html(self, manager, page):
-        response = manager.post(
-            reverse("lfs_update_portlets", kwargs=object_kwargs(page)), HTTP_X_REQUESTED_WITH="XMLHttpRequest"
-        )
-
-        assert response.json()["html"][0][0] == "#portlets"
-
-
-class TestAdd:
     def test_shows_the_form_of_the_chosen_type(self, manager, page):
-        response = manager.get(reverse("lfs_add_portlet", kwargs=object_kwargs(page)), {"portlet_type": "textportlet"})
+        response = manager.get(self.url(page), {"portlet_type": "textportlet"})
 
         assert response.context["portlet_type_name"] == "Text"
         assert "portlet-title" in response.content.decode()
 
-    def test_adds_the_portlet_to_the_slot_at_the_end(self, manager, page):
-        assign(page, "First", position=10)
-
-        response = manager.post(
-            reverse("lfs_add_portlet", kwargs=object_kwargs(page)),
-            {"portlet_type": "textportlet", "slot": slot("Left").id, "portlet-title": "Second", "portlet-text": "Hi"},
-        )
-
-        assert titles(page) == [("First", 10), ("Second", 20)]
-        assert response["Location"] == reverse("lfs_manage_page_portlets", kwargs={"id": page.id})
-        assert messages_of(response) == ["Portlet has been added."]
-
-    @pytest.mark.parametrize("owner", ["category", "manufacturer", "shop"])
-    def test_returns_to_the_owners_own_portlets_tab(self, manager, owner: str):
-        if owner == "category":
-            obj = Category.objects.create(name="Lights", slug="lights")
-            tab = reverse("lfs_manage_category_portlets", kwargs={"id": obj.id})
-        elif owner == "manufacturer":
-            obj = Manufacturer.objects.create(name="Acme", slug="acme")
-            tab = reverse("lfs_manage_manufacturer_portlets", kwargs={"id": obj.id})
-        else:
-            obj, tab = get_default_shop(), reverse("lfs_manage_shop_portlets")
-
-        response = manager.post(
-            reverse("lfs_add_portlet", kwargs=object_kwargs(obj)),
-            {"portlet_type": "textportlet", "slot": slot("Right").id, "portlet-title": "Tip"},
-        )
-
-        assert titles(obj, "Right") == [("Tip", 10)]
-        assert response["Location"] == tab
-
     def test_preselects_the_slot_and_position_it_was_dropped_at(self, manager, page):
         response = manager.get(
-            reverse("lfs_add_portlet", kwargs=object_kwargs(page)),
-            {"portlet_type": "textportlet", "slot": slot("Right").id, "position": "1"},
+            self.url(page), {"portlet_type": "textportlet", "slot": slot("Right").id, "position": "1"}
         )
 
         content = response.content.decode()
@@ -149,89 +114,113 @@ class TestAdd:
         assert f'<option value="{slot("Left").id}" selected' not in content
         assert 'name="position" value="1"' in content
 
-    @pytest.mark.parametrize("position, expected", [("0", ["New", "A", "B"]), ("1", ["A", "New", "B"])])
-    def test_adds_the_portlet_at_the_position_it_was_dropped_at(self, manager, page, position: str, expected):
-        assign(page, "A", position=10)
-        assign(page, "B", position=20)
+    def test_shows_the_staged_values_of_a_new_portlet_again(self, manager, page):
+        data = urlencode({"portlet_type": "textportlet", "portlet-title": "Opening hours"})
 
-        manager.post(
-            reverse("lfs_add_portlet", kwargs=object_kwargs(page)),
-            {"portlet_type": "textportlet", "slot": slot("Left").id, "position": position, "portlet-title": "New"},
-        )
+        response = manager.get(self.url(page), {"portlet_type": "textportlet", "key": "new-1", "data": data})
 
-        assert titles(page) == list(zip(expected, [10, 20, 30]))
+        assert response.context["form"]["title"].value() == "Opening hours"
+        assert 'name="key" value="new-1"' in response.content.decode()
 
-    @pytest.mark.parametrize("position", ["", "2", "99", "-1", "first"])
-    def test_a_missing_or_invalid_position_adds_at_the_end(self, manager, page, position: str):
-        assign(page, "A", position=10)
-        assign(page, "B", position=20)
-
-        manager.post(
-            reverse("lfs_add_portlet", kwargs=object_kwargs(page)),
-            {"portlet_type": "textportlet", "slot": slot("Left").id, "position": position, "portlet-title": "New"},
-        )
-
-        assert titles(page) == [("A", 10), ("B", 20), ("New", 30)]
-
-    @pytest.mark.parametrize("slot_id", ["", "99999", "left"])
-    def test_an_unknown_slot_is_refused(self, manager, page, slot_id: str):
+    def test_apply_puts_a_new_row_on_the_page_and_stores_nothing(self, manager, page):
         response = manager.post(
-            reverse("lfs_add_portlet", kwargs=object_kwargs(page)),
-            {"portlet_type": "textportlet", "slot": slot_id, "position": "0", "portlet-title": "New"},
+            self.url(page),
+            {
+                "portlet_type": "textportlet",
+                "slot": slot("Right").id,
+                "position": "0",
+                "portlet-title": "Opening hours",
+                "portlet-text": "9-5",
+            },
         )
 
-        assert response.status_code == 200
-        assert response.context["slot_error"]
+        content = response.content.decode()
+        assert response["HX-Retarget"] == "#portlet-staging"
+        assert "Opening hours" in content and "data-new" in content
+        key = response.context["row"]["key"]
+        assert f'name="portlets" value="{slot("Right").id}:{key}"' in content
+        assert response.context["row"]["data"] == urlencode(
+            {"portlet_type": "textportlet", "portlet-title": "Opening hours", "portlet-text": "9-5"}
+        )
         assert not PortletAssignment.objects.exists()
         assert not TextPortlet.objects.exists()
 
+    def test_apply_keeps_the_key_of_a_new_row_edited_again(self, manager, page):
+        response = manager.post(
+            self.url(page),
+            {"portlet_type": "textportlet", "slot": slot("Left").id, "key": "new-7", "portlet-title": "Hours"},
+        )
+
+        assert response.context["row"]["key"] == "new-7"
+
+    @pytest.mark.parametrize("slot_id", ["", "99999", "left"])
+    def test_an_unknown_slot_is_refused(self, manager, page, slot_id: str):
+        response = manager.post(self.url(page), {"portlet_type": "textportlet", "slot": slot_id, "portlet-title": "X"})
+
+        assert response.context["slot_error"]
+        assert "HX-Retarget" not in response
+
     def test_an_invalid_portlet_form_is_shown_again(self, manager, page):
         response = manager.post(
-            reverse("lfs_add_portlet", kwargs=object_kwargs(page)),
-            {"portlet_type": "latestportlet", "slot": slot("Left").id, "portlet-limit": "many"},
+            self.url(page), {"portlet_type": "latestportlet", "slot": slot("Left").id, "portlet-limit": "many"}
         )
 
         assert response.context["form"].errors["limit"]
-        assert response.context["portlet_type_name"] == PortletRegistration.objects.get(type="latestportlet").name
-        assert not PortletAssignment.objects.exists()
+        assert "HX-Retarget" not in response
+        assert not LatestPortlet.objects.exists()
 
     @pytest.mark.parametrize("portlet_type", ["user", "page", "nosuchportlet"])
     def test_only_registered_portlet_types_are_offered(self, manager, page, portlet_type: str):
         """The type comes from the request; other models must not be used as portlets."""
-        url = reverse("lfs_add_portlet", kwargs=object_kwargs(page))
-
-        shown = manager.get(url, {"portlet_type": portlet_type})
-        posted = manager.post(url, {"portlet_type": portlet_type, "slot": slot("Left").id, "portlet-title": "X"})
+        shown = manager.get(self.url(page), {"portlet_type": portlet_type})
+        posted = manager.post(
+            self.url(page), {"portlet_type": portlet_type, "slot": slot("Left").id, "portlet-title": "X"}
+        )
 
         assert "Invalid portlet type." in shown.content.decode()
         assert "Invalid portlet type." in posted.content.decode()
-        assert not PortletAssignment.objects.exists()
 
     def test_a_deactivated_portlet_type_is_not_offered(self, manager, page):
         PortletRegistration.objects.filter(type="textportlet").update(active=False)
 
-        response = manager.get(reverse("lfs_add_portlet", kwargs=object_kwargs(page)), {"portlet_type": "textportlet"})
+        response = manager.get(self.url(page), {"portlet_type": "textportlet"})
 
         assert "Invalid portlet type." in response.content.decode()
 
     def test_without_a_type_asks_for_one(self, manager, page):
-        response = manager.get(reverse("lfs_add_portlet", kwargs=object_kwargs(page)))
+        response = manager.get(self.url(page))
 
         assert "Please select a portlet type." in response.content.decode()
 
 
-class TestEditAndDelete:
-    def test_edits_the_portlet_and_moves_it_to_another_slot(self, manager, page):
+class TestEditForm:
+    """The edit form validates a changed portlet and puts its row on the page again, marked; nothing is stored."""
+
+    def test_shows_the_stored_or_the_staged_values(self, manager, page):
         pa = assign(page, "Opening hours")
         url = reverse("lfs_edit_portlet", kwargs={"portletassignment_id": pa.id})
-        assert manager.get(url).context["form"].initial["title"] == "Opening hours"
 
-        response = manager.post(url, {"slot": slot("Right").id, "portlet-title": "Hours", "portlet-text": "9-5"})
+        stored = manager.get(url)
+        staged = manager.get(url, {"data": urlencode({"portlet-title": "Hours"})})
 
+        assert stored.context["form"]["title"].value() == "Opening hours"
+        assert staged.context["form"]["title"].value() == "Hours"
+
+    def test_apply_marks_the_row_as_changed_and_stores_nothing(self, manager, page):
+        pa = assign(page, "Opening hours")
+
+        response = manager.post(
+            reverse("lfs_edit_portlet", kwargs={"portletassignment_id": pa.id}),
+            {"slot": slot("Right").id, "portlet-title": "Hours", "portlet-text": "9-5"},
+        )
+
+        content = response.content.decode()
+        assert response["HX-Retarget"] == "#portlet-staging"
+        assert "data-changed" in content and "Hours" in content
+        assert f'name="portlets" value="{slot("Right").id}:pa-{pa.id}"' in content
+        assert response.context["row"]["data"] == urlencode({"portlet-title": "Hours", "portlet-text": "9-5"})
         pa.refresh_from_db()
-        assert (pa.slot.name, pa.portlet.title, pa.portlet.text) == ("Right", "Hours", "9-5")
-        assert response["Location"] == reverse("lfs_manage_page_portlets", kwargs={"id": page.id})
-        assert messages_of(response) == ["Portlet has been saved."]
+        assert (pa.slot.name, pa.portlet.title) == ("Left", "Opening hours")
 
     def test_an_invalid_edit_is_shown_again(self, manager, page):
         pa = PortletAssignment.objects.create(
@@ -240,66 +229,157 @@ class TestEditAndDelete:
 
         response = manager.post(
             reverse("lfs_edit_portlet", kwargs={"portletassignment_id": pa.id}),
-            {"slot": slot("Right").id, "portlet-title": "New", "portlet-limit": "many"},
+            {"slot": slot("Left").id, "portlet-title": "New", "portlet-limit": "many"},
         )
 
         assert response.context["form"].errors["limit"]
-        assert PortletAssignment.objects.get(pk=pa.pk).slot == slot("Left")
+        assert "HX-Retarget" not in response
 
     def test_editing_an_unknown_portlet_shows_an_error(self, manager):
         url = reverse("lfs_edit_portlet", kwargs={"portletassignment_id": 99999})
 
-        assert "Portlet not found." in manager.get(url, HTTP_HX_REQUEST="true").content.decode()
-
-    def test_deletes_the_portlet_and_renumbers_the_slot(self, manager, page):
-        assign(page, "A", position=10)
-        second = assign(page, "B", position=20)
-        assign(page, "C", position=30)
-        url = reverse("lfs_delete_portlet", kwargs={"portletassignment_id": second.id})
-        assert manager.get(url, HTTP_HX_REQUEST="true").context["portlet_assignment"] == second
-
-        response = manager.post(url)
-
-        assert titles(page) == [("A", 10), ("C", 20)]
-        assert response["Location"] == reverse("lfs_manage_page_portlets", kwargs={"id": page.id})
-        assert messages_of(response) == ["Portlet has been deleted."]
-
-    def test_deleting_an_unknown_portlet_shows_an_error(self, manager):
-        response = manager.post(reverse("lfs_delete_portlet", kwargs={"portletassignment_id": 99999}))
-
-        assert messages_of(response) == ["Portlet not found."]
+        assert "Portlet not found." in manager.get(url).content.decode()
 
 
-class TestSort:
-    def sort(self, manager, pa, to_slot: str, new_index: int) -> None:
-        manager.post(
-            reverse("lfs_sort_portlets"),
-            {"portlet_id": pa.id, "to_slot": slot(to_slot).id, "new_index": new_index},
+def test_saving_asks_first_which_portlets_will_be_deleted(manager, page):
+    pa = assign(page, "Opening hours")
+    other = assign(get_default_shop(), "Not of this page")
+
+    response = manager.get(
+        reverse("lfs_remove_portlets_confirm", kwargs=object_kwargs(page)), {"portlet": [pa.id, other.id]}
+    )
+
+    content = response.content.decode()
+    assert "Opening hours" in content
+    assert "Not of this page" not in content
+    assert 'form="portlets-form"' in content
+
+
+class TestSave:
+    """One save stores everything staged on the tab, in one transaction."""
+
+    def test_adds_edits_moves_and_deletes_portlets_and_blocks_slots_at_once(self, manager, page):
+        a = assign(page, "A", position=10)
+        b = assign(page, "B", position=20)
+        c = assign(page, "C", position=30)
+        x = assign(page, "X", "Right", position=10)
+
+        response = save(
+            manager,
+            page,
+            {
+                # C moves to the top of Left, B gets a new title, the new portlet goes between them, A moves to the
+                # end of Right, X is deleted.
+                "portlets": [entry("Left", f"pa-{c.id}"), entry("Left", "new-1"), entry("Left", f"pa-{b.id}")]
+                + [entry("Right", f"pa-{a.id}")],
+                f"data-pa-{b.id}": urlencode({"portlet-title": "B2", "portlet-text": "changed"}),
+                "data-new-1": urlencode({"portlet_type": "textportlet", "portlet-title": "New"}),
+                "block_slot": [slot("Right").id],
+            },
         )
 
-    def test_moves_a_portlet_to_the_top_of_its_slot(self, manager, page):
-        assign(page, "A", position=10)
-        assign(page, "B", position=20)
-        c = assign(page, "C", position=30)
+        assert titles(page) == [("C", 10), ("New", 20), ("B2", 30)]
+        assert titles(page, "Right") == [("A", 10)]
+        assert TextPortlet.objects.get(pk=b.portlet_id).text == "changed"
+        assert not PortletAssignment.objects.filter(pk=x.pk).exists()
+        assert list(PortletBlocking.objects.values_list("slot__name", flat=True)) == ["Right"]
+        assert response["Location"] == reverse("lfs_manage_page_portlets", kwargs={"id": page.id})
+        assert messages_of(response) == ["Portlets have been saved."]
 
-        self.sort(manager, c, "Left", 1)
+    def test_unchecked_slots_are_unblocked(self, manager, page):
+        PortletBlocking.objects.create(slot=slot("Left"), content=page)
 
-        assert titles(page) == [("C", 10), ("A", 20), ("B", 30)]
+        save(manager, page, {})
 
-    def test_moves_a_portlet_into_the_middle_of_another_slot(self, manager, page):
+        assert not PortletBlocking.objects.exists()
+
+    @pytest.mark.parametrize(
+        "bad",
+        [
+            {"data-new-1": urlencode({"portlet_type": "latestportlet", "portlet-limit": "many"})},  # invalid form
+            {"data-new-1": urlencode({"portlet_type": "user", "portlet-title": "X"})},  # no portlet type
+            {"data-new-1": ""},  # no type at all
+            {"portlets_extra": "99999:new-1"},  # unknown slot
+            {"portlets_extra": "LEFT:new-1"},  # no slot id
+            {"portlets_extra": "{left}:pa-99999"},  # not a portlet of this page
+            {"portlets_extra": "{left}:new-2"},  # a new portlet without data
+            {"portlets_extra": "{left}:pa-{a}"},  # a portlet twice
+            {"portlets_extra": "{left}:other"},  # no key at all
+        ],
+    )
+    def test_refuses_the_whole_save_when_a_part_is_invalid(self, manager, page, bad: dict):
         a = assign(page, "A", position=10)
-        assign(page, "X", "Right", position=10)
-        assign(page, "Y", "Right", position=20)
+        b = assign(page, "B", position=20)
+        foreign = assign(get_default_shop(), "Shop")
+        extra = bad.pop("portlets_extra", None)
+        entries = [entry("Left", f"pa-{b.id}"), entry("Left", f"pa-{a.id}"), entry("Left", "new-1")]
+        if extra:
+            entries.append(extra.format(left=slot("Left").id, a=a.id))
+        data = {
+            "portlets": entries,
+            f"data-pa-{b.id}": urlencode({"portlet-title": "B2"}),
+            "data-new-1": urlencode({"portlet_type": "textportlet", "portlet-title": "New"}),
+            "block_slot": [slot("Left").id],
+        }
+        data.update(bad)
 
-        self.sort(manager, a, "Right", 2)
+        response = save(manager, page, data)
 
-        assert titles(page) == []
-        assert titles(page, "Right") == [("X", 10), ("A", 20), ("Y", 30)]
+        assert response.status_code == 400
+        assert titles(page) == [("A", 10), ("B", 20)]
+        assert PortletAssignment.objects.count() == 3 and foreign.portlet.title == "Shop"
+        assert TextPortlet.objects.count() == 3 and not LatestPortlet.objects.exists()
+        assert not PortletBlocking.objects.exists()
 
-    def test_moves_a_portlet_to_the_end(self, manager, page):
-        a = assign(page, "A", position=10)
-        assign(page, "B", position=20)
+    def test_a_portlet_of_another_object_is_not_touched(self, manager, page):
+        foreign = assign(get_default_shop(), "Shop")
 
-        self.sort(manager, a, "Left", 5)
+        response = save(manager, page, {"portlets": [entry("Left", f"pa-{foreign.id}")]})
 
-        assert titles(page) == [("B", 10), ("A", 20)]
+        assert response.status_code == 400
+        assert titles(get_default_shop()) == [("Shop", 10)]
+
+    def test_the_shop_shows_the_change_after_save_and_not_before(self, manager, page, client):
+        url = reverse("lfs_page_view", kwargs={"slug": page.slug})
+        manager.post(
+            reverse("lfs_add_portlet", kwargs=object_kwargs(page)),
+            {"portlet_type": "textportlet", "slot": slot("Left").id, "portlet-title": "Opening hours"},
+        )
+        assert "Opening hours" not in manager.get(url).content.decode()
+
+        save(
+            manager,
+            page,
+            {
+                "portlets": [entry("Left", "new-1")],
+                "data-new-1": urlencode({"portlet_type": "textportlet", "portlet-title": "Opening hours"}),
+            },
+        )
+
+        assert "Opening hours" in manager.get(url).content.decode()
+
+    @pytest.mark.parametrize("owner", ["category", "manufacturer", "shop", "product"])
+    def test_returns_to_the_owners_own_portlets_tab(self, manager, owner: str):
+        if owner == "category":
+            obj = Category.objects.create(name="Lights", slug="lights")
+            tab = reverse("lfs_manage_category_portlets", kwargs={"id": obj.id})
+        elif owner == "manufacturer":
+            obj = Manufacturer.objects.create(name="Acme", slug="acme")
+            tab = reverse("lfs_manage_manufacturer_portlets", kwargs={"id": obj.id})
+        elif owner == "product":
+            obj = Product.objects.create(name="Lamp", slug="lamp")
+            tab = reverse("lfs_manage_product_portlets", kwargs={"id": obj.id})
+        else:
+            obj, tab = get_default_shop(), reverse("lfs_manage_shop_portlets")
+
+        response = save(
+            manager,
+            obj,
+            {
+                "portlets": [entry("Right", "new-1")],
+                "data-new-1": urlencode({"portlet_type": "textportlet", "portlet-title": "Tip"}),
+            },
+        )
+
+        assert titles(obj, "Right") == [("Tip", 10)]
+        assert response["Location"] == tab

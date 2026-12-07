@@ -522,6 +522,10 @@
   justify-content: center;
   padding: 1rem;
 }
+.lfs-portlets .portlet-item.is-removed [data-portlet-title] {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
 .lfs-portlets .portlet-empty-info {
   color: #6c757d;
   font-size: 0.875rem;
