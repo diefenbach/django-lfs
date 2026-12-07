@@ -390,8 +390,9 @@ class CategoryProductPricesGrossNode(Node):
     def render(self, context):
         request = context.get("request")
 
-        product_id = self.product_id.resolve(context)
-        product = Product.objects.get(pk=product_id)
+        product = self.product_id.resolve(context)
+        if not isinstance(product, Product):
+            product = Product.objects.get(pk=product)
 
         if product.is_variant():
             parent = product.parent
@@ -430,7 +431,7 @@ class CategoryProductPricesGrossNode(Node):
 def do_category_product_prices_gross(parser, token):
     """
     Injects all needed gross prices for the default category products view into
-    the context.
+    the context. Takes a product or a product id; a product saves the query for it.
     """
     bits = token.contents.split()
     if len(bits) != 2:
