@@ -428,15 +428,10 @@ def test_the_categories_can_be_searched_to_filter_the_products(manager_page: Pag
     options = manager_page.locator("#product-filters .ts-dropdown .option")
     manager_page.locator("#product-filters .ts-control").click()
     expect(options).to_have_count(5)  # All Categories, No Category, Chairs, Lights, Lamps
-    lamps = options.filter(has_text="Lamps")
-    lights = options.filter(has_text="Lights").first
-    assert lamps.bounding_box()["x"] == lights.bounding_box()["x"]
-    assert lamps.inner_text().strip() == "Lamps"  # indented under Lights, without its path
-    lamps_padding = lamps.evaluate("e => parseFloat(getComputedStyle(e).paddingLeft)")
-    assert lamps_padding > lights.evaluate("e => parseFloat(getComputedStyle(e).paddingLeft)")
+    expect(options.nth(4).get_by_text("Lights ›")).to_be_visible()  # every category shows its path
     manager_page.locator("#category-filter-ts-control").press_sequentially("lam")
     expect(options).to_have_count(1)
-    expect(options.first).to_have_text(re.compile(r"Lights\s*›\s*Lamps"))  # found, with the path to it
+    expect(options.first.get_by_text("Lights ›")).to_be_visible()
     options.first.click()
 
     expect(row(products(manager_page), "Stool")).to_have_count(0)
