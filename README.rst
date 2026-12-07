@@ -110,7 +110,7 @@ Installation
 
 To try LFS, start the demo shop with `Docker <https://www.docker.com/>`_::
 
-    docker run --rm -p 8000:8000 ghcr.io/diefenbach/lfs
+    docker run --rm --pull=always -p 8000:8000 ghcr.io/diefenbach/lfs
 
 Then open http://localhost:8000/ for the shop and
 http://localhost:8000/manage/dashboard/ for the management interface (user

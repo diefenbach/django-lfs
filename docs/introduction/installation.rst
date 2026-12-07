@@ -9,7 +9,7 @@ Try LFS with Docker
 
 To look at LFS before installing it, start the demo image. It needs only `Docker <https://www.docker.com/>`_::
 
-    $ docker run --rm -p 8000:8000 ghcr.io/diefenbach/lfs
+    $ docker run --rm --pull=always -p 8000:8000 ghcr.io/diefenbach/lfs
 
 Then open http://localhost:8000/ for a shop with demo categories, products, and pages, and
 http://localhost:8000/manage/dashboard/ for the management interface (user ``admin``, password ``admin``). Stop it
