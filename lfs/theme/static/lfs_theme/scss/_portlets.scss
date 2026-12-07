@@ -132,6 +132,7 @@
 
 .portlet .price-disclaimer {
   padding-top: 8px;
+  text-align: right;  // below the prices it explains
   border-top: 1px solid $theme-border;
   color: $theme-muted;
   font-size: 0.75rem;
