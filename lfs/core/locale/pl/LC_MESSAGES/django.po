@@ -5675,6 +5675,55 @@ msgstr ""
 "Twój układ zostanie zastąpiony domyślnym: wszystkie kafelki w ich "
 "domyślnych miejscach i rozmiarach."
 
+#: lfs/manage/templates/manage/properties/property.html
+msgid "Filter properties"
+msgstr "Filtruj właściwości"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property"
+msgid "Use"
+msgstr "Użycie"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property"
+msgid "Type"
+msgstr "Typ pola"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Text"
+msgstr "Tekst"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Number"
+msgstr "Liczba"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Select"
+msgstr "Wybór"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "Unused (in no group)"
+msgstr "Nieużywane (w żadnej grupie)"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Filter property groups"
+msgstr "Filtruj grupy właściwości"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Without products"
+msgstr "Bez produktów"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Without properties"
+msgstr "Bez właściwości"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "No property groups found."
+msgstr "Nie znaleziono grup właściwości."
+
 #~ msgid "%s tag needs no argument"
 #~ msgstr "znacznik %s nie wymaga żadnych argumentów"
 

@@ -5920,6 +5920,55 @@ msgstr "Produktart ändern"
 msgid "No product manages its stock amount."
 msgstr "Kein Produkt verwaltet seinen Lagerbestand."
 
+#: lfs/manage/templates/manage/properties/property.html
+msgid "Filter properties"
+msgstr "Eigenschaften filtern"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property"
+msgid "Use"
+msgstr "Verwendung"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property"
+msgid "Type"
+msgstr "Feldtyp"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Text"
+msgstr "Text"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Number"
+msgstr "Zahl"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Select"
+msgstr "Auswahl"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "Unused (in no group)"
+msgstr "Unbenutzt (in keiner Gruppe)"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Filter property groups"
+msgstr "Eigenschaftsgruppen filtern"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Without products"
+msgstr "Ohne Produkte"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Without properties"
+msgstr "Ohne Eigenschaften"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "No property groups found."
+msgstr "Keine Eigenschaftsgruppen gefunden."
+
 #~ msgid "Revenue per day of the last 30 days"
 #~ msgstr "Umsatz pro Tag der letzten 30 Tage"
 

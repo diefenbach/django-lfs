@@ -5692,6 +5692,55 @@ msgstr ""
 "Aspectul dumneavoastră este înlocuit cu cel implicit: toate dalele, în "
 "locurile și dimensiunile lor implicite."
 
+#: lfs/manage/templates/manage/properties/property.html
+msgid "Filter properties"
+msgstr "Filtrează proprietățile"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property"
+msgid "Use"
+msgstr "Utilizare"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property"
+msgid "Type"
+msgstr "Tip de câmp"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Text"
+msgstr "Text"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Number"
+msgstr "Număr"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Select"
+msgstr "Selecție"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "Unused (in no group)"
+msgstr "Nefolosite (în niciun grup)"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Filter property groups"
+msgstr "Filtrează grupurile de proprietăți"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Without products"
+msgstr "Fără produse"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Without properties"
+msgstr "Fără proprietăți"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "No property groups found."
+msgstr "Nu s-au găsit grupuri de proprietăți."
+
 #~ msgid "Invoice Phone"
 #~ msgstr "Telefon pentru factură"
 

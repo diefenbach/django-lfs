@@ -5678,6 +5678,55 @@ msgstr ""
 "Uw indeling wordt vervangen door de standaardindeling: alle tegels op hun "
 "standaardplaatsen en in hun standaardformaten."
 
+#: lfs/manage/templates/manage/properties/property.html
+msgid "Filter properties"
+msgstr "Eigenschappen filteren"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property"
+msgid "Use"
+msgstr "Gebruik"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property"
+msgid "Type"
+msgstr "Veldtype"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Text"
+msgstr "Tekst"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Number"
+msgstr "Getal"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Select"
+msgstr "Keuze"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "Unused (in no group)"
+msgstr "Ongebruikt (in geen groep)"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Filter property groups"
+msgstr "Eigenschapgroepen filteren"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Without products"
+msgstr "Zonder producten"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Without properties"
+msgstr "Zonder eigenschappen"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "No property groups found."
+msgstr "Geen eigenschapgroepen gevonden."
+
 #~ msgid "Invoice Phone"
 #~ msgstr "Telefoonnummer"
 

@@ -5673,6 +5673,55 @@ msgstr ""
 "Ваш макет будет заменён макетом по умолчанию: все плитки на своих местах и "
 "в размерах по умолчанию."
 
+#: lfs/manage/templates/manage/properties/property.html
+msgid "Filter properties"
+msgstr "Фильтр свойств"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property"
+msgid "Use"
+msgstr "Использование"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property"
+msgid "Type"
+msgstr "Тип поля"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Text"
+msgstr "Текст"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Number"
+msgstr "Число"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Select"
+msgstr "Выбор"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "Unused (in no group)"
+msgstr "Не используются (ни в одной группе)"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Filter property groups"
+msgstr "Фильтр групп свойств"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Without products"
+msgstr "Без товаров"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Without properties"
+msgstr "Без свойств"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "No property groups found."
+msgstr "Группы свойств не найдены."
+
 #~ msgid "Category with products horizontal"
 #~ msgstr "Категория с товарами (горизонтальная)"
 

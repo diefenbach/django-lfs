@@ -5597,6 +5597,55 @@ msgid ""
 "places and sizes."
 msgstr "您的版面配置將被預設版面配置取代：所有磚塊都在其預設位置並採用預設大小。"
 
+#: lfs/manage/templates/manage/properties/property.html
+msgid "Filter properties"
+msgstr "篩選屬性"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property"
+msgid "Use"
+msgstr "用途"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property"
+msgid "Type"
+msgstr "欄位類型"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Text"
+msgstr "文字"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Number"
+msgstr "數字"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Select"
+msgstr "選擇"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "Unused (in no group)"
+msgstr "未使用（不在任何群組中）"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Filter property groups"
+msgstr "篩選屬性群組"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Without products"
+msgstr "沒有商品"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Without properties"
+msgstr "沒有屬性"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "No property groups found."
+msgstr "找不到屬性群組。"
+
 #~ msgid "Invoice Phone"
 #~ msgstr "電話"
 
