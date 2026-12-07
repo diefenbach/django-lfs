@@ -28,6 +28,13 @@ Upgrading from 1.11.0 to 1.11.1
    ``manage/snippets/product_list_filters.html``, ``product_list_offered.html`` and ``product_list_picked.html``.
    Overrides of these templates need to be brought in line with the new ones.
 
+#. The Products tab of a category saves with the save pill: a POST to the tab's URL with the ids of the products added
+   as ``add`` and of those removed as ``remove``; the products not sent stay in the category. The former fields
+   ``assign_products``, ``remove_products`` and ``product-<id>`` are gone. The templates
+   ``manage/categories/tabs/_available_products.html`` and ``_assigned_products.html`` are removed;
+   ``manage/categories/tabs/_products.html`` uses the snippets ``manage/snippets/product_list_*.html``. Overrides of
+   these templates need to be brought in line with the new ones.
+
 Upgrading from 1.10.0 to 1.11.0
 ===============================
 

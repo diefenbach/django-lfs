@@ -25,6 +25,12 @@ Added
 
 Changed
 
+* Management: the Products tab of a category works like the Related products tab of a product: products are dragged
+  from the products on the left (searchable, filtered by a category and by "Only active products", loading more while
+  scrolling) into the products of the category on the right and back, and saved at once with the save pill; "Cancel"
+  brings back the stored products. The products of the category load more while scrolling too and have a search of
+  their own; saving changes only the products moved, also when not all of them are loaded. The filter by manufacturer
+  is gone, as on the other pages that pick products.
 * Management: the Help link leads to the section of the documentation that describes the open tab (for instance
   the Stock tab of a product), not only to the top of the page. The Carousel tab of the preferences, which the docs
   do not describe yet, still opens the page.
@@ -87,6 +93,9 @@ Removed
   ``_topseller_list.html``, ``manage/featured/_products_list.html`` and ``_featured_list.html`` are replaced by the
   snippets ``manage/snippets/product_list_filters.html``, ``product_list_offered.html`` and
   ``product_list_picked.html``, which all four pages share.
+* Management: the checkboxes, the buttons "Add to Category" and "Remove from Category" and the manufacturer filter of
+  the Products tab of a category, with the templates ``manage/categories/tabs/_available_products.html`` and
+  ``_assigned_products.html``. The tab uses the snippets ``manage/snippets/product_list_*.html``.
 
 1.11.0 (2026-12-07)
 ===================
