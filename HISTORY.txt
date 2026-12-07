@@ -1,6 +1,27 @@
 HISTORY
 =======
 
+1.10.1 (unreleased)
+===================
+
+Changed
+
+* Management: the dashboard tile ``Out of stock`` is shown also when no product manages its stock amount, and then
+  says so; before, it stayed hidden although it was switched on.
+* Management: the management has colours of its own, the same in every shop: a pine header with a yellow line and a
+  pine footer, and pine as the accent of buttons and active states. It no longer takes the accent of the default
+  shop theme.
+* Management: on a window from 1800 pixels wide the header shows the names of ``Go to shop``, the quick links, the
+  help and the user menu again next to their icons; narrower windows keep only the icons.
+
+Fixed
+
+* Management: on the Topseller and Featured Products pages, adding or removing products updates both lists at once:
+  an added product leaves the products list and a removed one comes back, and the products list keeps its search
+  and category filter. Before, only the right list changed until the page was reloaded.
+* Removing a topseller failed with a server error when the product was a variant whose parent product no longer
+  exists; such a variant now counts as having no categories.
+
 1.10.0 (2026-12-06)
 ===================
 

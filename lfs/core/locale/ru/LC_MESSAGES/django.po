@@ -5636,6 +5636,10 @@ msgid ""
 msgstr ""
 "Введите URL (https://…), путь в магазине (/page/…) или «mailto:» с адресом."
 
+#: manage/templates/manage/dashboard/tiles/out_of_stock.html:8
+msgid "No product manages its stock amount."
+msgstr "Ни один товар не ведёт учёт остатков."
+
 #~ msgid "Category with products horizontal"
 #~ msgstr "Категория с товарами (горизонтальная)"
 
