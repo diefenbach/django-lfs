@@ -4,6 +4,12 @@ HISTORY
 1.11.1 (unreleased)
 ===================
 
+Changed
+
+* Theme: in the variant list of the product page a variant whose name differs from the product's name shows it in a
+  small line below its property values. The list no longer has a ``Name`` column when the names of the variants
+  differ.
+
 Fixed
 
 * Management: in the product list beside the product pages, the open variant is written in white on its highlight;
