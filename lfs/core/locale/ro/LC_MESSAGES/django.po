@@ -5692,6 +5692,73 @@ msgstr ""
 "Aspectul dumneavoastră este înlocuit cu cel implicit: toate dalele, în "
 "locurile și dimensiunile lor implicite."
 
+#, python-format
+msgid "%(counter)s property"
+msgid_plural "%(counter)s properties"
+msgstr[0] "%(counter)s proprietate"
+msgstr[1] "%(counter)s proprietăți"
+msgstr[2] "%(counter)s de proprietăți"
+
+#, python-format
+msgid "%(shown)s of %(total)s shown – type to narrow the list."
+msgstr "Se afișează %(shown)s din %(total)s – tastați pentru a restrânge lista."
+
+msgid "Add property group"
+msgstr "Adaugă grup de proprietăți"
+
+msgid "Edit property"
+msgstr "Editează proprietatea"
+
+msgid "Edit property group"
+msgstr "Editează grupul de proprietăți"
+
+msgid "New"
+msgstr "Nou"
+
+msgid "No matching property groups."
+msgstr "Niciun grup de proprietăți potrivit."
+
+msgid "No property groups assigned yet."
+msgstr "Încă nu sunt atribuite grupuri de proprietăți."
+
+msgid "Remove property groups"
+msgstr "Elimină grupuri de proprietăți"
+
+msgid "Removing a property group must be confirmed. Nothing has been saved."
+msgstr "Eliminarea unui grup de proprietăți trebuie confirmată. Nu s-a salvat nimic."
+
+msgid "Save and remove"
+msgstr "Salvează și elimină"
+
+msgid "Saving removes these property groups from the product:"
+msgstr "La salvare, aceste grupuri de proprietăți vor fi eliminate din produs:"
+
+#, python-format
+msgid "Show all %(counter)s option"
+msgid_plural "Show all %(counter)s options"
+msgstr[0] "Afișează %(counter)s opțiune"
+msgstr[1] "Afișează toate cele %(counter)s opțiuni"
+msgstr[2] "Afișează toate cele %(counter)s de opțiuni"
+
+msgid "Show fewer"
+msgstr "Afișează mai puțin"
+
+msgid "Undo"
+msgstr "Anulează"
+
+msgid "Will be removed"
+msgstr "Va fi eliminat"
+
+#, python-format
+msgid "deletes %(counter)s stored value"
+msgid_plural "deletes %(counter)s stored values"
+msgstr[0] "șterge %(counter)s valoare salvată"
+msgstr[1] "șterge %(counter)s valori salvate"
+msgstr[2] "șterge %(counter)s de valori salvate"
+
+msgid "no stored values"
+msgstr "nicio valoare salvată"
+
 #~ msgid "Invoice Phone"
 #~ msgstr "Telefon pentru factură"
 
@@ -6115,9 +6182,6 @@ msgstr ""
 #~ msgstr "URL"
 
 #~ msgid "Add property Group"
-#~ msgstr "Adaugă grup proprietăți"
-
-#~ msgid "Add property group"
 #~ msgstr "Adaugă grup proprietăți"
 
 #~ msgid "Price (optional)"

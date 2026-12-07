@@ -5597,6 +5597,67 @@ msgid ""
 "places and sizes."
 msgstr "您的布局将被默认布局替换：所有磁贴都在其默认位置并采用默认大小。"
 
+#, python-format
+msgid "%(counter)s property"
+msgid_plural "%(counter)s properties"
+msgstr[0] "%(counter)s 个属性"
+
+#, python-format
+msgid "%(shown)s of %(total)s shown – type to narrow the list."
+msgstr "显示 %(total)s 个中的 %(shown)s 个 – 输入以缩小列表。"
+
+msgid "Add property group"
+msgstr "添加属性组"
+
+msgid "Edit property"
+msgstr "编辑属性"
+
+msgid "Edit property group"
+msgstr "编辑属性组"
+
+msgid "New"
+msgstr "新"
+
+msgid "No matching property groups."
+msgstr "没有匹配的属性组。"
+
+msgid "No property groups assigned yet."
+msgstr "尚未分配属性组。"
+
+msgid "Remove property groups"
+msgstr "移除属性组"
+
+msgid "Removing a property group must be confirmed. Nothing has been saved."
+msgstr "移除属性组需要确认。未保存任何内容。"
+
+msgid "Save and remove"
+msgstr "保存并移除"
+
+msgid "Saving removes these property groups from the product:"
+msgstr "保存时将从商品中移除以下属性组："
+
+#, python-format
+msgid "Show all %(counter)s option"
+msgid_plural "Show all %(counter)s options"
+msgstr[0] "显示全部 %(counter)s 个选项"
+
+msgid "Show fewer"
+msgstr "收起"
+
+msgid "Undo"
+msgstr "撤销"
+
+msgid "Will be removed"
+msgstr "将被移除"
+
+#, python-format
+msgid "deletes %(counter)s stored value"
+msgid_plural "deletes %(counter)s stored values"
+msgstr[0] "删除 %(counter)s 个已保存的值"
+
+msgid "no stored values"
+msgstr "没有已保存的值"
+
 #~ msgid "Invoice Phone"
 #~ msgstr "电话"
 
@@ -6134,9 +6195,6 @@ msgstr "您的布局将被默认布局替换：所有磁贴都在其默认位置
 #~ msgstr "更新步长"
 
 #~ msgid "Add property Group"
-#~ msgstr "添加属性组"
-
-#~ msgid "Add property group"
 #~ msgstr "添加属性组"
 
 #~ msgid "All properties are selected"

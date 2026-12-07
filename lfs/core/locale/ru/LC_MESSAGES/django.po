@@ -5673,6 +5673,73 @@ msgstr ""
 "Ваш макет будет заменён макетом по умолчанию: все плитки на своих местах и "
 "в размерах по умолчанию."
 
+#, python-format
+msgid "%(counter)s property"
+msgid_plural "%(counter)s properties"
+msgstr[0] "%(counter)s свойство"
+msgstr[1] "%(counter)s свойства"
+msgstr[2] "%(counter)s свойств"
+
+#, python-format
+msgid "%(shown)s of %(total)s shown – type to narrow the list."
+msgstr "Показано %(shown)s из %(total)s – введите текст, чтобы сузить список."
+
+msgid "Add property group"
+msgstr "Добавить группу свойств"
+
+msgid "Edit property"
+msgstr "Изменить свойство"
+
+msgid "Edit property group"
+msgstr "Изменить группу свойств"
+
+msgid "New"
+msgstr "Новая"
+
+msgid "No matching property groups."
+msgstr "Нет подходящих групп свойств."
+
+msgid "No property groups assigned yet."
+msgstr "Группы свойств ещё не назначены."
+
+msgid "Remove property groups"
+msgstr "Удалить группы свойств"
+
+msgid "Removing a property group must be confirmed. Nothing has been saved."
+msgstr "Удаление группы свойств нужно подтвердить. Ничего не сохранено."
+
+msgid "Save and remove"
+msgstr "Сохранить и удалить"
+
+msgid "Saving removes these property groups from the product:"
+msgstr "При сохранении эти группы свойств будут удалены из товара:"
+
+#, python-format
+msgid "Show all %(counter)s option"
+msgid_plural "Show all %(counter)s options"
+msgstr[0] "Показать %(counter)s вариант"
+msgstr[1] "Показать все %(counter)s варианта"
+msgstr[2] "Показать все %(counter)s вариантов"
+
+msgid "Show fewer"
+msgstr "Показать меньше"
+
+msgid "Undo"
+msgstr "Отменить"
+
+msgid "Will be removed"
+msgstr "Будет удалена"
+
+#, python-format
+msgid "deletes %(counter)s stored value"
+msgid_plural "deletes %(counter)s stored values"
+msgstr[0] "удаляет %(counter)s сохранённое значение"
+msgstr[1] "удаляет %(counter)s сохранённых значения"
+msgstr[2] "удаляет %(counter)s сохранённых значений"
+
+msgid "no stored values"
+msgstr "нет сохранённых значений"
+
 #~ msgid "Category with products horizontal"
 #~ msgstr "Категория с товарами (горизонтальная)"
 
@@ -5982,9 +6049,6 @@ msgstr ""
 #~ msgstr "Править вариант"
 
 #~ msgid "Add property Group"
-#~ msgstr "Добавить группу со свойством"
-
-#~ msgid "Add property group"
 #~ msgstr "Добавить группу со свойством"
 
 #~ msgid "Update options"
