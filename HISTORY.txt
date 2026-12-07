@@ -16,6 +16,12 @@ Added
 * Management: on the Topseller and Featured pages, the products on the left can be limited to active ones with
   "Only active products", which is on at first. Search, category and this switch now work together instead of each
   resetting the others, and the address holds all three, so reloading the page keeps them.
+* Management: the Accessories and Related products tabs of a product work like the Topseller page: products are
+  dragged from the products on the left (searchable, filtered by a category and by "Only active products", loading
+  more while scrolling) into the list on the right and back, and everything is saved at once with the save pill.
+  Accessories are sorted by drag and drop and keep a quantity input per row; related products are a set, so products
+  dropped there go to its top. A variant's "Active accessories" and "Active related products" switch is saved with
+  the save pill too.
 
 Changed
 
@@ -53,6 +59,8 @@ Fixed
   instead of skipping them or causing a server error.
 * A variant whose parent product no longer exists counts as inactive; before, the topseller and featured pages
   failed with a server error when one was in the list.
+* Management: saving accessories or related products with unknown or repeated products, the product itself or a
+  quantity that is not above 0 is refused as a whole instead of skipping them.
 * Management: in the customize mode of the dashboard, the sidebar no longer jumps when a tile is switched on in a
   window lower than the sidebar; its list of switches scrolls on its own instead. Before, another switch could end
   up under the pointer, and the next click switched the wrong tile.
@@ -64,6 +72,14 @@ Removed
   (``lfs_manage_add_topseller``, ``lfs_manage_delete_topseller``, ``lfs_manage_sort_topseller`` and the same for
   ``featured``) and the scripts ``topseller.js`` and ``featured.js``. Both pages save their list with
   ``lfs_manage_save_topseller`` and ``lfs_manage_save_featured``.
+* Management: the checkboxes, the buttons "Add as Accessories", "Add as Related", "Save Changes" and "Remove
+  Selected", the position inputs and the page size of the Accessories and Related products tabs, with the templates
+  ``manage/products/tabs/_accessories.html``, ``_available_accessories.html``, ``_assigned_accessories.html``,
+  ``_related.html``, ``_available_related.html`` and ``_assigned_related.html``. Both tabs use
+  ``manage/products/tabs/_product_list.html``. The templates ``manage/topsellers/_products_list.html``,
+  ``_topseller_list.html``, ``manage/featured/_products_list.html`` and ``_featured_list.html`` are replaced by the
+  snippets ``manage/snippets/product_list_filters.html``, ``product_list_offered.html`` and
+  ``product_list_picked.html``, which all four pages share.
 
 1.11.0 (2026-12-07)
 ===================

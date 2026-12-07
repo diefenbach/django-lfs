@@ -17,6 +17,17 @@ Upgrading from 1.11.0 to 1.11.1
    their order as ``products``. The products on the left load more while scrolling instead of paging. Templates that
    override ``manage/topsellers/*`` or ``manage/featured/*`` need to be brought in line with the new ones.
 
+#. The Accessories and Related products tabs of a product save their list as a whole with the save pill: a POST to
+   the tab's URL with the ids of all its products as ``products``, for accessories in their order and with
+   ``quantity-<id>`` each, and for a variant ``active_accessories`` or ``active_related_products``. The former
+   ``action`` values ``add``, ``remove``, ``save`` and ``toggle_active`` are gone. The templates
+   ``manage/products/tabs/_accessories.html``, ``_available_accessories.html``, ``_assigned_accessories.html``,
+   ``_related.html``, ``_available_related.html`` and ``_assigned_related.html`` are replaced by
+   ``manage/products/tabs/_product_list.html``; ``manage/topsellers/_products_list.html``,
+   ``_topseller_list.html``, ``manage/featured/_products_list.html`` and ``_featured_list.html`` by the snippets
+   ``manage/snippets/product_list_filters.html``, ``product_list_offered.html`` and ``product_list_picked.html``.
+   Overrides of these templates need to be brought in line with the new ones.
+
 Upgrading from 1.10.0 to 1.11.0
 ===============================
 

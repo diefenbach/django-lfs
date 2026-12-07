@@ -123,10 +123,8 @@
                             {% include "manage/products/tabs/_variants.html" %}
                         {% elif active_tab == "properties" %}
                             {% include "manage/products/tabs/_properties.html" %}
-                        {% elif active_tab == "accessories" %}
-                            {% include "manage/products/tabs/_accessories.html" %}
-                        {% elif active_tab == "related" %}
-                            {% include "manage/products/tabs/_related.html" %}
+                        {% elif active_tab == "accessories" or active_tab == "related" %}
+                            {% include "manage/products/tabs/_product_list.html" %}
                         {% elif active_tab == "stock" %}
                             {% include "manage/products/tabs/_stock.html" %}
                         {% elif active_tab == "seo" %}

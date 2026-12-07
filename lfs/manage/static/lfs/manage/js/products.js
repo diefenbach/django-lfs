@@ -6,10 +6,6 @@ function initializeCheckboxSelectAllManagers() {
     new CheckboxSelectAllManager('.select-all-sku', '.select-sku');
     new CheckboxSelectAllManager('.select-all-name', '.select-name');
     new CheckboxSelectAllManager('.select-all-price', '.select-price');
-    new CheckboxSelectAllManager('.select-all-available-accessories', '.select-available-accessory');
-    new CheckboxSelectAllManager('.select-all-assigned-accessories', '.select-assigned-accessory');
-    new CheckboxSelectAllManager('.select-all-available-related', '.select-available-related');
-    new CheckboxSelectAllManager('.select-all-assigned-related', '.select-assigned-related');
 }
 
 function scrollActiveProductIntoView() {

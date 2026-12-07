@@ -1,3 +1,4 @@
+import math
 from typing import Any, Dict, Iterable, List, Optional, Set, Tuple, TypedDict
 from urllib.parse import parse_qs, urlencode, urlparse
 
@@ -7,7 +8,7 @@ from django.contrib.messages.views import SuccessMessageMixin
 from django.db import transaction
 from django.db.models import Count, OuterRef, Q, QuerySet, Subquery
 from django.db.models.functions import Coalesce
-from django.http import Http404, HttpRequest, HttpResponse, HttpResponseRedirect
+from django.http import Http404, HttpRequest, HttpResponse, HttpResponseBadRequest, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
@@ -35,6 +36,7 @@ from lfs.catalog.settings import (
 )
 from lfs.manage.portlets.views import PortletsInlineView
 from lfs.manage.mixins import DirectDeleteMixin
+from lfs.manage.product_lists import offered_products
 from lfs.manage.products.services import ProductFilterService
 from lfs.manage.products.tabs import get_product_tab, product_tabs
 
@@ -54,6 +56,7 @@ from lfs.core.signals import category_changed, product_changed
 from lfs.core.utils import atof
 from lfs.manage import utils as manage_utils
 from lfs.caching.listeners import update_product_cache
+from lfs.marketing import product_lists
 from lfs.core.signals import product_removed_property_group
 
 # The product list and the product pages (in their sidebar) each keep their own filters in the session.
@@ -1140,275 +1143,132 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
         return ctx
 
 
-class ProductAccessoriesView(PermissionRequiredMixin, ProductTabMixin, TemplateView):
-    """Accessories tab (Bootstrap, non-AJAX)."""
+class ProductListTabView(PermissionRequiredMixin, ProductTabMixin, TemplateView):
+    """A tab that picks products for the product by drag and drop (product-lists.js): the products offered on the
+    left, the picked ones on the right, all saved at once with the save pill.
+
+    The save pill's form sends the picked products as "products" and, for a variant, the switch whether it has its
+    own list instead of its parent's (``switch``). Unknown or repeated products, the product itself and invalid values
+    are refused with 400 and nothing is stored. Saving sends ``product_changed``, which clears the shop's caches."""
+
+    permission_required = "core.manage_shop"
+    switch: str
+    switch_label: str
+    title: str
+    icon: str
+    help: str
+    updated: str
+    quantities = False
+    unordered = False
+
+    def listed(self, product: Product) -> list[Product]:
+        """The products picked for the product, in the order the tab shows them."""
+        raise NotImplementedError
+
+    def save(self, product: Product, product_ids: list[int]) -> None:
+        """Store the picked products. Raises ``ValueError`` (``InvalidIds`` for ids) for values that do not fit."""
+        raise NotImplementedError
+
+    def post(self, request: HttpRequest, *args: object, **kwargs: object) -> HttpResponse:
+        """Store the picked products and the variant switch, then redirect to the tab with its products filter."""
+        product = self.get_product()
+        try:
+            product_ids = product_lists.parse_ids(request.POST.getlist("products"))
+            if product.pk in product_ids:
+                raise product_lists.InvalidIds("A product cannot be picked for itself.")
+            self.save(product, product_ids)
+        except ValueError as error:
+            return HttpResponseBadRequest(str(error))
+        if product.is_variant():
+            setattr(product, self.switch, bool(request.POST.get(self.switch)))
+            product.save()
+        product_changed.send(product)
+        messages.success(request, self.updated)
+        query = {"keep-filters": "1"}
+        if request.GET.get("q"):
+            query["q"] = request.GET["q"]
+        url = reverse(f"lfs_manage_product_{self.tab_name}", kwargs={"id": product.pk})
+        return HttpResponseRedirect(f"{url}?{urlencode(query)}")
+
+    def get_context_data(self, **kwargs: Any) -> Dict[str, Any]:
+        """The picked products, the products offered with the filters of the request, and what the tab shows."""
+        ctx = super().get_context_data(**kwargs)
+        product = ctx["product"]
+        listed = self.listed(product)
+        offered = offered_products(self.request, self.tab_name, [product.pk, *(p.pk for p in listed)])
+        product_lists.add_variant_options(listed + list(offered["page"] or []))
+        ctx.update(offered)
+        ctx.update(
+            {
+                "listed": listed,
+                "title": self.title,
+                "icon": self.icon,
+                "help": self.help,
+                "quantities": self.quantities,
+                "unordered": self.unordered,
+                "switch": self.switch if product.is_variant() else None,
+                "switch_label": self.switch_label,
+                "switch_on": getattr(product, self.switch),
+            }
+        )
+        return ctx
+
+
+class ProductAccessoriesView(ProductListTabView):
+    """Accessories tab: an ordered list of products with the quantity proposed to buy along
+    (``ProductAccessories``); the form sends each quantity as "quantity-<id>", a number above 0."""
 
     tab_name = "accessories"
-    permission_required = "core.manage_shop"
+    switch = "active_accessories"
+    switch_label = _("Active accessories")
+    title = _("Accessories")
+    icon = "bi-check-circle"
+    help = _("Accessories are products that can be purchased together with this product.")
+    updated = _("Accessories have been updated.")
+    quantities = True
 
-    def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
-        from lfs.catalog.models import ProductAccessories
+    def listed(self, product: Product) -> list[Product]:
+        """The accessories in their order, each with its quantity as ``list_quantity``."""
+        entries = product.productaccessories_product.select_related("accessory__parent").order_by("position", "pk")
+        listed = []
+        for entry in entries:
+            entry.accessory.list_quantity = entry.quantity
+            listed.append(entry.accessory)
+        return listed
 
-        product = self.get_product()
-        action = request.POST.get("action")
-
-        if action == "toggle_active":
-            product.active_accessories = bool(request.POST.get("active_accessories"))
-            product.save()
-            product_changed.send(product)
-            # For HTMX requests, don't show success message to avoid page disruption
-            if not request.headers.get("HX-Request"):
-                messages.success(self.request, _("Accessories have been updated."))
-            return self.get(request, *args, **kwargs)
-
-        if action == "add":
-            selected_ids = [k.split("-", 1)[1] for k in request.POST.keys() if k.startswith("product-")]
-            for sid in selected_ids:
-                try:
-                    acc = Product.objects.get(pk=sid)
-                except Product.DoesNotExist:
-                    continue
-                ProductAccessories.objects.get_or_create(product=product, accessory=acc)
-
-            # refresh positions
-            for i, pa in enumerate(ProductAccessories.objects.filter(product=product).order_by("position", "pk")):
-                pa.position = (i + 1) * 10
-                pa.save()
-            product_changed.send(product)
-            # For HTMX requests, don't show success message to avoid page disruption
-            if not request.headers.get("HX-Request"):
-                messages.success(self.request, _("Accessories have been added."))
-            return self.get(request, *args, **kwargs)
-
-        if action == "remove":
-            selected_ids = [k.split("-", 1)[1] for k in request.POST.keys() if k.startswith("accessory-")]
-            from lfs.catalog.models import ProductAccessories as PA
-
-            PA.objects.filter(product=product, accessory_id__in=selected_ids).delete()
-            # refresh positions
-            for i, pa in enumerate(PA.objects.filter(product=product).order_by("position", "pk")):
-                pa.position = (i + 1) * 10
-                pa.save()
-            product_changed.send(product)
-            # For HTMX requests, don't show success message to avoid page disruption
-            if not request.headers.get("HX-Request"):
-                messages.success(self.request, _("Accessories have been removed."))
-            return self.get(request, *args, **kwargs)
-
-        if action == "save":
-            from lfs.catalog.models import ProductAccessories as PA
-
-            for pa in PA.objects.filter(product=product):
-                qty = request.POST.get(f"quantity-{pa.accessory_id}")
-                pos = request.POST.get(f"position-{pa.accessory_id}")
-                if qty is not None:
-                    try:
-                        pa.quantity = int(qty)
-                    except (TypeError, ValueError):
-                        pass
-                if pos is not None:
-                    try:
-                        pa.position = int(pos)
-                    except (TypeError, ValueError):
-                        pass
-                pa.save()
-            # normalize positions
-            for i, pa in enumerate(PA.objects.filter(product=product).order_by("position", "pk")):
-                pa.position = (i + 1) * 10
-                pa.save()
-            product_changed.send(product)
-            # For HTMX requests, don't show success message to avoid page disruption
-            if not request.headers.get("HX-Request"):
-                messages.success(self.request, _("Accessories have been updated."))
-            return self.get(request, *args, **kwargs)
-
-        return self.get(request, *args, **kwargs)
-
-    def get_context_data(self, **kwargs) -> Dict[str, Any]:
-        from django.core.paginator import Paginator
-        from django.db.models import Prefetch, Q
-        from lfs.catalog.models import ProductAccessories as PA
-
-        ctx = super().get_context_data(**kwargs)
-        product = self.get_product()
-
-        # Handle both GET and POST parameters for HTMX compatibility
-        request_data = (
-            self.request.POST
-            if self.request.method == "POST" and self.request.POST.get("keep-filters")
-            else self.request.GET
-        )
-
-        filter_q = request_data.get("filter", "").strip()
-        try:
-            amount = int(request_data.get("amount", 25))
-        except (TypeError, ValueError):
-            amount = 25
-        page_num = request_data.get("page", 1)
-
-        product_accessories = PA.objects.filter(product=product).select_related("accessory").order_by("position", "pk")
-        accessory_ids = list(product_accessories.values_list("accessory_id", flat=True))
-
-        filters = Q()
-        if filter_q:
-            matching_parent_ids = (
-                Product.objects.filter(sub_type=PRODUCT_VARIANT)
-                .filter(
-                    Q(name__icontains=filter_q)
-                    | Q(sku__icontains=filter_q)
-                    | Q(parent__name__icontains=filter_q)
-                    | Q(parent__sku__icontains=filter_q)
-                )
-                .values_list("parent_id", flat=True)
-            )
-            filters &= Q(name__icontains=filter_q) | Q(sku__icontains=filter_q) | Q(pk__in=matching_parent_ids)
-
-        available_qs = (
-            Product.objects.filter(filters)
-            .exclude(sub_type=PRODUCT_VARIANT)
-            .exclude(pk=product.pk)
-            .exclude(pk__in=accessory_ids)
-            .prefetch_related(
-                Prefetch(
-                    "variants",
-                    queryset=Product.objects.exclude(pk__in=accessory_ids)
-                    .exclude(pk=product.pk)
-                    .order_by("variant_position", "pk"),
-                    to_attr="available_variants",
-                )
-            )
-            .order_by("name")
-        )
-        paginator = Paginator(available_qs, amount)
-        available_page = paginator.get_page(page_num)
-
-        ctx.update(
-            {
-                "product_accessories": product_accessories,
-                "filter": filter_q,
-                "amount": amount,
-                "page_sizes": [10, 25, 50, 100],
-                "available_page": available_page,
-                "available_paginator": paginator,
-            }
-        )
-        return ctx
+    def save(self, product: Product, product_ids: list[int]) -> None:
+        """Store the accessories in the given order with their quantities."""
+        quantities = {id_: {"quantity": _quantity(self.request.POST.get(f"quantity-{id_}"))} for id_ in product_ids}
+        product_lists.save_list(product.productaccessories_product, product_ids, field="accessory", values=quantities)
 
 
-class ProductRelatedProductsView(PermissionRequiredMixin, ProductTabMixin, TemplateView):
-    """Related products tab (Bootstrap, non-AJAX)."""
+class ProductRelatedProductsView(ProductListTabView):
+    """Related products tab: a set of products, shown by name."""
 
     tab_name = "related"
-    permission_required = "core.manage_shop"
+    switch = "active_related_products"
+    switch_label = _("Active related products")
+    title = _("Related Products")
+    icon = "bi-link"
+    help = _("Related products are shown to customers who view this product.")
+    updated = _("Related products have been updated.")
+    unordered = True
 
-    def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
-        product = self.get_product()
-        action = request.POST.get("action")
+    def listed(self, product: Product) -> list[Product]:
+        """The related products by the name shown."""
+        return list(product_lists.by_shown_name(product.related_products.all()))
 
-        if action == "toggle_active":
-            product.active_related_products = bool(request.POST.get("active_related_products"))
-            product.save()
-            product_changed.send(product)
-            # For HTMX requests, don't show success message to avoid page disruption
-            if not request.headers.get("HX-Request"):
-                messages.success(self.request, _("Related products have been updated."))
-            return self.get(request, *args, **kwargs)
+    def save(self, product: Product, product_ids: list[int]) -> None:
+        """Store the related products."""
+        product_lists.save_set(product.related_products, product_ids)
 
-        if action == "add":
-            selected_ids = [k.split("-", 1)[1] for k in request.POST.keys() if k.startswith("product-")]
-            for sid in selected_ids:
-                try:
-                    rp = Product.objects.get(pk=sid)
-                except Product.DoesNotExist:
-                    continue
-                product.related_products.add(rp)
-            product.save()
-            product_changed.send(product)
-            # For HTMX requests, don't show success message to avoid page disruption
-            if not request.headers.get("HX-Request"):
-                messages.success(self.request, _("Related products have been added."))
-            return self.get(request, *args, **kwargs)
 
-        if action == "remove":
-            selected_ids = [k.split("-", 1)[1] for k in request.POST.keys() if k.startswith("product-")]
-            product.related_products.remove(*selected_ids)
-            product.save()
-            product_changed.send(product)
-            # For HTMX requests, don't show success message to avoid page disruption
-            if not request.headers.get("HX-Request"):
-                messages.success(self.request, _("Related products have been removed."))
-            return self.get(request, *args, **kwargs)
-
-        return self.get(request, *args, **kwargs)
-
-    def get_context_data(self, **kwargs) -> Dict[str, Any]:
-        from django.core.paginator import Paginator
-        from django.db.models import Prefetch, Q
-
-        ctx = super().get_context_data(**kwargs)
-        product = self.get_product()
-
-        # Handle both GET and POST parameters for HTMX compatibility
-        request_data = (
-            self.request.POST
-            if self.request.method == "POST" and self.request.POST.get("keep-filters")
-            else self.request.GET
-        )
-
-        filter_q = request_data.get("filter", "").strip()
-        try:
-            amount = int(request_data.get("amount", 25))
-        except (TypeError, ValueError):
-            amount = 25
-        page_num = request_data.get("page", 1)
-
-        related_qs = product.related_products.all().order_by("name")
-        related_ids = list(related_qs.values_list("id", flat=True))
-
-        filters = Q()
-        if filter_q:
-            matching_parent_ids = (
-                Product.objects.filter(sub_type=PRODUCT_VARIANT)
-                .filter(
-                    Q(name__icontains=filter_q)
-                    | Q(sku__icontains=filter_q)
-                    | Q(parent__name__icontains=filter_q)
-                    | Q(parent__sku__icontains=filter_q)
-                )
-                .values_list("parent_id", flat=True)
-            )
-            filters &= Q(name__icontains=filter_q) | Q(sku__icontains=filter_q) | Q(pk__in=matching_parent_ids)
-
-        available_qs = (
-            Product.objects.filter(filters)
-            .exclude(sub_type=PRODUCT_VARIANT)
-            .exclude(pk=product.pk)
-            .exclude(pk__in=related_ids)
-            .prefetch_related(
-                Prefetch(
-                    "variants",
-                    queryset=Product.objects.exclude(pk__in=related_ids)
-                    .exclude(pk=product.pk)
-                    .order_by("variant_position", "pk"),
-                    to_attr="available_variants",
-                )
-            )
-            .order_by("name")
-        )
-        paginator = Paginator(available_qs, amount)
-        available_page = paginator.get_page(page_num)
-
-        ctx.update(
-            {
-                "related_products": related_qs,
-                "filter": filter_q,
-                "amount": amount,
-                "page_sizes": [10, 25, 50, 100],
-                "available_page": available_page,
-                "available_paginator": paginator,
-            }
-        )
-        return ctx
+def _quantity(value: str | None) -> float:
+    """The quantity of an accessory as sent by the form. Raises ``ValueError`` unless it is a number above 0."""
+    quantity = float(value or "nan")
+    if not math.isfinite(quantity) or quantity <= 0:
+        raise ValueError(f"Invalid quantity: {value!r}")
+    return quantity
 
 
 def _property_values_context(

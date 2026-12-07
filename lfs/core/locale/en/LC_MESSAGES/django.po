@@ -1780,14 +1780,6 @@ msgstr ""
 msgid "Topseller have been updated."
 msgstr ""
 
-#: manage/views/product/accessories.py:162
-msgid "Accessories have been added."
-msgstr ""
-
-#: manage/views/product/accessories.py:194
-msgid "Accessories have been removed."
-msgstr ""
-
 #: manage/views/product/accessories.py:224
 #: manage/views/product/accessories.py:244
 msgid "Accessories have been updated."
@@ -1839,14 +1831,6 @@ msgstr ""
 
 #: manage/views/product/product.py:585
 msgid "Product filters have been set"
-msgstr ""
-
-#: manage/views/product/related_products.py:161
-msgid "Related products have been added."
-msgstr ""
-
-#: manage/views/product/related_products.py:189
-msgid "Related products have been removed."
 msgstr ""
 
 #: manage/views/product/related_products.py:210

@@ -1,0 +1,42 @@
+{% load i18n %}
+{% comment %}
+The card of the products picked into a list (product-lists.js). Context: listed (the products in the list), title,
+icon (a Bootstrap icon name), help (optional, shown as a popover), unordered when the list is a set that is not
+sorted by hand, and quantities when each product in the list has a quantity (product.list_quantity).
+{% endcomment %}
+<div id="picked-products" class="card shadow product-list-card">
+    <div class="card-header bg-primary-subtle d-flex justify-content-between align-items-center">
+        <h2 class="h4 mb-0">
+            <i class="bi {{ icon }} me-2"></i>
+            {{ title }}
+        </h2>
+        {% if help %}
+            <i class="bi bi-question-circle text-muted me-2"
+               data-bs-toggle="popover"
+               data-bs-placement="top"
+               data-bs-content="{{ help }}"
+               data-bs-trigger="hover"
+               style="cursor: help; font-size: 1.25rem;"></i>
+        {% endif %}
+    </div>
+    <div class="card-body overflow-y-auto">
+        <div class="table-responsive">
+            <table class="table table-sm table-hover">
+                <thead>
+                    <tr>
+                        <th style="width: 1px;"><span class="visually-hidden">{% trans 'Sort' %}</span></th>
+                        <th>{% trans 'Name' %}</th>
+                        <th class="small">{% trans 'SKU' %}</th>
+                        <th class="small">{% trans 'Active' %}</th>
+                        {% if quantities %}<th class="small product-quantity">{% trans 'Quantity' %}</th>{% endif %}
+                    </tr>
+                </thead>
+                <tbody id="sortable-table"{% if unordered %} data-unordered{% endif %} style="user-select: none;">
+                    {% for product in listed %}
+                        {% include "manage/snippets/product_list_row.html" with stored=True %}
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

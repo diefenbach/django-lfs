@@ -1,6 +1,10 @@
 {% load i18n %}
-
-<div id="products-list" class="card shadow" style="height: calc(100vh - 230px);">
+{% comment %}
+The card of the products offered on the pages that pick products into a list (product-lists.js). Context: page
+(lfs.manage.product_lists.offered_products), and quantities when the list has a quantity per product, whose column
+the products do not show. The last row loads the next products when it is scrolled into view.
+{% endcomment %}
+<div id="offered-products" class="card shadow product-list-card">
     <div class="card-header bg-primary-subtle">
         <h2 class="h4 mb-0">
             <i class="bi bi-box me-2"></i>
@@ -16,9 +20,10 @@
                         <th>{% trans 'Name' %}</th>
                         <th class="small">{% trans 'SKU' %}</th>
                         <th class="small">{% trans 'Active' %}</th>
+                        {% if quantities %}<th class="small product-quantity">{% trans 'Quantity' %}</th>{% endif %}
                     </tr>
                 </thead>
-                <tbody id="products-table" style="user-select: none;">
+                <tbody id="products-table" data-unordered style="user-select: none;">
                     {% for product in page.object_list %}
                         {% include "manage/snippets/product_list_row.html" with stored=False %}
                     {% empty %}
