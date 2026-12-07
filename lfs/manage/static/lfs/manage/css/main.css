@@ -333,6 +333,65 @@
   cursor: grabbing;
 }
 
+.lfs-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  width: 100%;
+  padding: 1.25rem 1rem;
+  text-align: center;
+  cursor: pointer;
+  color: #495057;
+  background-color: #f8f9fa;
+  border: 2px dashed #adb5bd;
+  border-radius: var(--bs-border-radius-lg);
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.lfs-dropzone:hover, .lfs-dropzone.is-dragover {
+  border-color: #1b6355;
+  background-color: rgba(27, 99, 85, 0.06);
+}
+.lfs-dropzone.is-dragover {
+  border-style: solid;
+}
+.lfs-dropzone:has(input:focus-visible) {
+  border-color: #1b6355;
+  box-shadow: 0 0 0 0.25rem rgba(27, 99, 85, 0.25);
+}
+.lfs-dropzone.is-invalid {
+  border-color: var(--bs-form-invalid-border-color);
+}
+
+.lfs-dropzone-icon {
+  font-size: 2rem;
+  line-height: 1;
+  color: #1b6355;
+}
+
+.lfs-dropzone-files {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.lfs-dropzone-preview {
+  max-width: 8rem;
+  max-height: 8rem;
+  border-radius: var(--bs-border-radius);
+}
+
+.lfs-dropzone-message {
+  color: var(--bs-danger);
+}
+.lfs-dropzone-message:empty {
+  display: none;
+}
+
+.lfs-dropzone-files:empty {
+  display: none;
+}
+
 .lfs-form fieldset legend {
   font-size: 0.9rem;
   font-weight: 600;

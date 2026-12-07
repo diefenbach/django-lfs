@@ -28,6 +28,7 @@
         <script src="{% static 'lfs/manage/js/shared.js' %}"></script>
         <script src="{% static 'lfs/manage/js/static-block-select.js' %}"></script>
         <script src="{% static 'lfs/manage/js/portlets.js' %}"></script>
+        <script src="{% static 'lfs/manage/js/dropzone.js' %}"></script>
         
         <!-- HTMX Configuration -->
         <script>
@@ -174,6 +175,8 @@
                 </div>
             </footer>
         {% endblock %}
+
+        {% include 'manage/snippets/dropzone.html' %}
 
         <!-- Image Browser Modal -->
         {% include 'manage/image_browser/image_browser_modal.html' %}
