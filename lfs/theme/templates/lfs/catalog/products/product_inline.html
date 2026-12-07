@@ -299,7 +299,7 @@
                                 {% for row in vl.rows %}
                                     <label class="variant-row">
                                         <input type="radio" class="variant" name="variant_id" value="{{ row.variant.id }}"{% if row.variant.id == product.id %} checked{% endif %}>
-                                        <span class="variant-values">{% for title, value in row.values %}<span class="variant-value"><small>{{ title }}</small> {{ value }}</span>{% endfor %}</span>
+                                        <span class="variant-values">{% for title, value in row.values %}<span class="variant-value"><small>{{ title }}</small> {{ value }}</span>{% endfor %}{% if row.name %}<small class="variant-name">{{ row.name }}</small>{% endif %}</span>
                                         <span class="variant-price">
                                             <span class="variant-amount">{% if row.variant.get_for_sale %}<span class="for-sale-standard-price">{{ row.variant|get_standard_price:request|currency }}</span> {{ row.variant|get_for_sale_price:request|currency }}{% else %}{{ row.variant|get_price:request|currency }}{% endif %}</span>
                                             {% if row.variant.get_price_unit %}<small>/ {{ row.variant.get_price_unit }}</small>{% endif %}
