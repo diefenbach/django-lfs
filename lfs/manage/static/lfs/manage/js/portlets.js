@@ -1,8 +1,8 @@
 // The portlets tab (manage/portlets/portlets_inline.html). Nothing is stored before the save pill of its form
-// (#portlets-form): portlets are dragged between and within slots; a portlet type is dragged from the palette to a
-// place in a slot, or clicked (Enter or Space), to open the add form in the modal; the pencil opens the edit form.
-// Apply in these forms validates the portlet on the server, which sends back its row into #portlet-staging, from
-// where it is put into its slot. The trash marks a stored portlet for removal (again: undo) and takes out one added
+// (#portlets-form): portlets are dragged between and within slots; a portlet type dragged from the palette to a place
+// in a slot, or clicked (Enter or Space), is added there at once with its defaults (only a type that needs input opens
+// its form in the modal); the pencil opens the edit form, whose Apply validates the portlet. The server sends back the
+// portlet's row into #portlet-staging, from where it is put into its slot. The trash marks a stored portlet for removal (again: undo) and takes out one added
 // on the page. Each row's hidden checkbox "portlets" ("<slot id>:<key>", see portlet_row.html) tells the save where
 // the portlet is; saving while portlets are marked for removal asks first in the large modal. Above a slot's
 // portlets, the ones the object inherits are listed read-only, marked while the slot is blocked.
@@ -110,7 +110,7 @@ class PortletManager {
         document.addEventListener('click', (evt) => {
             const tile = evt.target.closest('.portlet-palette .portlet-tile');
             if (tile) {
-                this.openAddForm(tile.closest('.portlet-palette'), tile.dataset.portletType);
+                this.addPortlet(tile.closest('.portlet-palette'), tile.dataset.portletType);
                 return;
             }
             const edit = evt.target.closest('[data-edit-portlet]');
@@ -127,7 +127,7 @@ class PortletManager {
             const tile = evt.target.closest ? evt.target.closest('.portlet-palette .portlet-tile') : null;
             if (tile && (evt.key === 'Enter' || evt.key === ' ')) {
                 evt.preventDefault();
-                this.openAddForm(tile.closest('.portlet-palette'), tile.dataset.portletType);
+                this.addPortlet(tile.closest('.portlet-palette'), tile.dataset.portletType);
             }
         });
         window.addEventListener('resize', () => this.fitPalette());
@@ -155,15 +155,15 @@ class PortletManager {
         });
     }
 
-    // Opens the add form for the portlet type; without slot and position the portlet goes to the end of the first
-    // slot.
-    openAddForm(paletteEl, portletType, slot = '', position = '') {
-        const values = {portlet_type: portletType};
+    // Adds a portlet of the type with its defaults; without slot and position at the end of the first slot. The row
+    // comes back into #portlet-staging; the form of a type that needs input comes into the modal.
+    addPortlet(paletteEl, portletType, slot = '', position = '') {
+        const values = {portlet_type: portletType, defaults: '1'};
         if (slot !== '') {
             values.slot = slot;
             values.position = position;
         }
-        htmx.ajax('GET', paletteEl.dataset.addUrl, {target: '#modal-body-lg', swap: 'innerHTML', values: values});
+        htmx.ajax('POST', paletteEl.dataset.addUrl, {target: '#modal-body-lg', swap: 'innerHTML', values: values});
     }
 
     // Opens the edit form of a row with its staged values: the add form for a portlet added on the page.
@@ -175,8 +175,7 @@ class PortletManager {
         htmx.ajax('GET', row.dataset.editUrl, {target: '#modal-body-lg', swap: 'innerHTML', values: values});
     }
 
-    // A tile dropped into a slot: note where it landed, take it out again (nothing is added before Apply) and open
-    // the add form for that slot and position.
+    // A tile dropped into a slot: note where it landed, take it out again and add the portlet at that place.
     handleTileDrop(evt) {
         const slotEl = evt.to;
         const tile = evt.item;
@@ -187,10 +186,10 @@ class PortletManager {
         const paletteEl = evt.from;
         tile.remove();
         this.updateSlotEmptyState(slotEl);
-        this.openAddForm(paletteEl, tile.dataset.portletType, slotEl.dataset.list, position);
+        this.addPortlet(paletteEl, tile.dataset.portletType, slotEl.dataset.list, position);
     }
 
-    // Puts a row sent back by Apply into its slot: in place of the row with its key while that stays in its slot,
+    // Puts a row sent back by the server into its slot: in place of the row with its key while that stays in its slot,
     // otherwise at the position it was dropped at, or at the end.
     stageRow(row) {
         if (!row) return;

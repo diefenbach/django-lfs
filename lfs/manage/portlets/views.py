@@ -153,6 +153,25 @@ def portlet_form_data(post: QueryDict, portlet_type: str = "") -> str:
     return urlencode(items)
 
 
+def portlet_defaults(form: Form, title: str) -> QueryDict:
+    """Returns the data of an untouched portlet form, as a browser would send it: its initial values, with ``title``
+    for its title field. Checkboxes that are off are left out."""
+    data = QueryDict(mutable=True)
+    for field in form:
+        value = field.value()
+        if value is None or value is False:
+            continue
+        if value is True:
+            data[field.html_name] = "on"
+        elif isinstance(value, (list, tuple)):
+            data.setlist(field.html_name, [str(v) for v in value])
+        else:
+            data[field.html_name] = str(value)
+    if "title" in form.fields:
+        data[form["title"].html_name] = title
+    return data
+
+
 def render_row(request: HttpRequest, row: PortletRow, position: str = "") -> HttpResponse:
     """Renders a validated portlet's row into the staging area of the tab, from where portlets.js puts it into its
     slot (at ``position`` for a new portlet dropped there) and closes the modal."""
@@ -335,13 +354,14 @@ class RemovePortletsConfirmView(PermissionRequiredMixin, View):
 
 
 class AddPortletView(PermissionRequiredMixin, View):
-    """The form for a new portlet of the object with given type and id. ``Apply`` validates it and puts the portlet's
-    row on the tab (``render_row``); nothing is stored before the tab is saved.
+    """Adds a new portlet of the object with given type and id to the tab as a row (``render_row``); nothing is stored
+    before the tab is saved.
 
-    The form keeps the slot and the position (index within the slot) the portlet type was dropped at, both passed as
-    ``slot`` and ``position``, for ``Apply``; it does not ask for them. Without them (a click on the tile) the portlet
-    goes to the end of the first slot. A portlet added on the page and edited again passes its ``key`` and its staged
-    form ``data``.
+    A portlet type dropped into a slot posts ``defaults``: the portlet gets the defaults of its form and its type's
+    name as title, at the slot and position (index within the slot) it was dropped at, ``slot`` and ``position``;
+    without them (a click on the tile) at the end of the first slot. Only a type whose form is invalid with its
+    defaults comes back as its form instead, to be filled in. The form also edits a portlet added on the page, which
+    passes its ``key`` and its staged form ``data``; ``Apply`` validates it and puts its row on the tab again.
     """
 
     permission_required = "core.manage_shop"
@@ -358,9 +378,10 @@ class AddPortletView(PermissionRequiredMixin, View):
         position: str,
         key: str,
         slot_error: str = "",
+        adding: bool = False,
     ) -> HttpResponse:
-        """Renders the add form with the slot, position and key kept for ``Apply``; an invalid slot is shown as an
-        error of the form."""
+        """Renders the form of a new portlet with the slot, position and key kept for ``Apply``; an invalid slot is
+        shown as an error of the form. ``adding``: a dropped portlet that needs input, not one edited again."""
         return render(
             request,
             self.template_name,
@@ -374,6 +395,7 @@ class AddPortletView(PermissionRequiredMixin, View):
                 "position": position,
                 "key": key,
                 "slot_error": slot_error,
+                "adding": adding,
             },
         )
 
@@ -405,13 +427,14 @@ class AddPortletView(PermissionRequiredMixin, View):
             object_ct,
             object_id,
             portlet_type,
-            request.GET.get("slot") or str(Slot.objects.values_list("id", flat=True).first() or ""),
+            request.GET.get("slot", ""),
             request.GET.get("position", ""),
             request.GET.get("key", ""),
         )
 
     def post(self, request, object_type_id, object_id):
-        """Validate the form: show it again with its errors, or put the new portlet's row on the tab.
+        """Validate the form, or the defaults of a dropped portlet type: show the form with its errors, or put the new
+        portlet's row on the tab.
 
         An unknown slot shows the form again.
         """
@@ -434,9 +457,15 @@ class AddPortletView(PermissionRequiredMixin, View):
         except ContentType.DoesNotExist:
             return HttpResponse("<div class='alert alert-danger'>Invalid portlet type.</div>")
 
-        form = mc().form(prefix="portlet", data=request.POST)
-        slot_id = request.POST.get("slot", "")
-        position = request.POST.get("position", "")
+        post = request.POST.copy()
+        adding = bool(post.get("defaults") or post.get("adding"))
+        if post.pop("defaults", None):
+            post.update(portlet_defaults(mc().form(prefix="portlet"), portlet_type_name(portlet_type)))
+            if not post.get("slot"):
+                post["slot"] = str(Slot.objects.values_list("id", flat=True).first() or "")
+        form = mc().form(prefix="portlet", data=post)
+        slot_id = post.get("slot", "")
+        position = post.get("position", "")
         key = request.POST.get("key", "")
         if not key.startswith("new-") or not PORTLET_KEY.match(key):
             key = f"new-{uuid4().hex[:12]}"
@@ -453,6 +482,7 @@ class AddPortletView(PermissionRequiredMixin, View):
                 position,
                 key,
                 slot_error=ModelChoiceField.default_error_messages["invalid_choice"] if slot is None else "",
+                adding=adding,
             )
 
         row = PortletRow(
@@ -460,7 +490,7 @@ class AddPortletView(PermissionRequiredMixin, View):
             slot_id=slot.id,
             type_name=portlet_type_name(portlet_type),
             title=form.cleaned_data.get("title", ""),
-            data=portlet_form_data(request.POST, portlet_type),
+            data=portlet_form_data(post, portlet_type),
             stored=False,
             changed=False,
             edit_url=reverse("lfs_add_portlet", kwargs={"object_type_id": object_ct.id, "object_id": object_id}),

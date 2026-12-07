@@ -9,6 +9,7 @@ from django.contrib.contenttypes.models import ContentType
 from django.contrib.messages import get_messages
 from django.db import connection
 from django.test.utils import CaptureQueriesContext
+from django.http import QueryDict
 from django.urls import reverse
 from portlets.models import PortletAssignment, PortletBlocking, PortletRegistration, Slot
 from portlets.utils import register_portlet
@@ -116,12 +117,6 @@ class TestAddForm:
         assert f'<input type="hidden" name="slot" value="{slot("Right").id}"' in content
         assert '<input type="hidden" name="position" value="1"' in content
 
-    def test_a_click_on_a_tile_adds_at_the_end_of_the_first_slot(self, manager, page):
-        content = manager.get(self.url(page), {"portlet_type": "textportlet"}).content.decode()
-
-        assert f'<input type="hidden" name="slot" value="{Slot.objects.first().id}"' in content
-        assert '<input type="hidden" name="position" value=""' in content
-
     def test_shows_the_staged_values_of_a_new_portlet_again(self, manager, page):
         data = urlencode({"portlet_type": "textportlet", "portlet-title": "Opening hours"})
 
@@ -199,6 +194,57 @@ class TestAddForm:
         response = manager.get(self.url(page))
 
         assert "Please select a portlet type." in response.content.decode()
+
+
+class TestDrop:
+    """A portlet type dropped into a slot (or clicked) is added at once, as a row marked "New" with the portlet's
+    defaults and its translated type name as title; nothing is stored, no form is shown."""
+
+    @pytest.fixture(autouse=True)
+    def german(self, settings):
+        settings.LANGUAGE_CODE = "de"
+
+    def drop(self, manager, page, **data):
+        return manager.post(
+            reverse("lfs_add_portlet", kwargs=object_kwargs(page)),
+            {"portlet_type": "latestportlet", "defaults": "1", **data},
+        )
+
+    def test_adds_a_new_row_with_the_defaults_and_the_translated_name_as_title(self, manager, page):
+        response = self.drop(manager, page, slot=slot("Right").id, position="1")
+
+        content = response.content.decode()
+        assert response["HX-Retarget"] == "#portlet-staging"
+        assert "data-new" in content and 'data-position="1"' in content
+        assert response.context["row"]["title"] == "Neueste Produkte"
+        data = QueryDict(response.context["row"]["data"])
+        assert data["portlet-title"] == "Neueste Produkte"
+        assert data["portlet-limit"] == "5"
+        assert f'name="portlets" value="{slot("Right").id}:{response.context["row"]["key"]}"' in content
+        assert not LatestPortlet.objects.exists()
+
+    def test_a_click_adds_at_the_end_of_the_first_slot(self, manager, page):
+        response = self.drop(manager, page)
+
+        assert response.context["row"]["slot_id"] == Slot.objects.first().id
+        assert 'data-position=""' in response.content.decode()
+
+    def test_save_stores_the_added_portlet_with_its_defaults(self, manager, page):
+        row = self.drop(manager, page, slot=slot("Left").id).context["row"]
+
+        save(manager, page, {"portlets": [entry("Left", row["key"])], f"data-{row['key']}": row["data"]})
+
+        portlet = PortletAssignment.objects.get().portlet
+        assert (portlet.title, portlet.limit, portlet.current_category) == ("Neueste Produkte", 5, False)
+
+    def test_a_type_that_cannot_be_added_with_its_defaults_opens_its_form(self, manager, page, mocker):
+        mocker.patch.object(LatestPortlet._meta.get_field("limit"), "default", None)
+
+        response = self.drop(manager, page, slot=slot("Left").id)
+
+        assert "HX-Retarget" not in response
+        assert response.context["form"].errors["limit"]
+        assert "Portlet „Neueste Produkte“ hinzufügen" in response.content.decode()
 
 
 class TestEditForm:
@@ -434,15 +480,17 @@ class TestPortletTypeNames:
 
         assert "<span>Neueste Produkte</span>" in content.split('class="portlet-palette"')[0]
 
-    def test_the_add_and_edit_dialogs_name_the_portlet_type_in_their_heading(self, manager, page):
+    def test_the_edit_dialogs_of_new_and_stored_portlets_name_the_portlet_type_in_their_heading(self, manager, page):
         pa = PortletAssignment.objects.create(
             slot=slot("Left"), content=page, portlet=LatestPortlet.objects.create(title="New in"), position=10
         )
 
-        add = manager.get(reverse("lfs_add_portlet", kwargs=object_kwargs(page)), {"portlet_type": "latestportlet"})
+        new = manager.get(
+            reverse("lfs_add_portlet", kwargs=object_kwargs(page)), {"portlet_type": "latestportlet", "key": "new-1"}
+        )
         edit = manager.get(reverse("lfs_edit_portlet", kwargs={"portletassignment_id": pa.id}))
 
-        assert "Portlet „Neueste Produkte“ hinzufügen" in add.content.decode().split("</h5>")[0]
+        assert "Portlet „Neueste Produkte“ bearbeiten" in new.content.decode().split("</h5>")[0]
         assert "Portlet „Neueste Produkte“ bearbeiten" in edit.content.decode().split("</h5>")[0]
 
 

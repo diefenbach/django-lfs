@@ -1,10 +1,15 @@
 {% load i18n crispy_forms_tags %}
 {% comment %}
-The form for a new portlet (AddPortletView), in the shared large modal. Apply validates it: with errors the form comes
-back, otherwise the portlet's row goes onto the Portlets tab; nothing is stored before the tab is saved.
+The form of a portlet added on the Portlets tab and not saved yet (AddPortletView), in the shared large modal: to edit
+it again, or for a dropped portlet type that cannot be added with its defaults (adding). Apply validates it: with
+errors the form comes back, otherwise the portlet's row goes onto the tab; nothing is stored before the tab is saved.
 {% endcomment %}
 <h5 id="modal-title-lg" class="modal-title" hx-swap-oob="true">
-    {% blocktranslate with portlet=portlet_type_name %}Add portlet “{{ portlet }}”{% endblocktranslate %}
+    {% if adding %}
+        {% blocktranslate with portlet=portlet_type_name %}Add portlet “{{ portlet }}”{% endblocktranslate %}
+    {% else %}
+        {% blocktranslate with portlet=portlet_type_name %}Edit portlet “{{ portlet }}”{% endblocktranslate %}
+    {% endif %}
 </h5>
 <div class="modal-body">
     <form id="portlet-add-form"
@@ -26,6 +31,7 @@ back, otherwise the portlet's row goes onto the Portlets tab; nothing is stored 
         <input type="hidden" name="slot" value="{{ slot_id }}" />
         <input type="hidden" name="position" value="{{ position }}" />
         <input type="hidden" name="key" value="{{ key }}" />
+        {% if adding %}<input type="hidden" name="adding" value="1" />{% endif %}
     </form>
 </div>
 <div class="modal-footer">

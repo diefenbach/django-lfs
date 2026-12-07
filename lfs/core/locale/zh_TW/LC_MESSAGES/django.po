@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS TRADITIONAL CHINESE\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 22:32+0100\n"
+"POT-Creation-Date: 2026-12-07 22:49+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FRANK FENG <fengxl@tiroxlab.com>\n"
 "Language-Team: GAVIN WU <gavin@tiroxlab.com>\n"
@@ -1789,7 +1789,7 @@ msgstr "支付方式已創建。"
 msgid "Payment method has been deleted."
 msgstr "支付方式已被刪除。"
 
-#: manage/portlets/views.py:318
+#: manage/portlets/views.py:337
 msgid "Portlets have been saved."
 msgstr "Portlet 已儲存。"
 
@@ -2358,7 +2358,7 @@ msgstr "添加菜單"
 #: manage/templates/manage/payment_methods/delete_payment_method.html:42
 #: manage/templates/manage/payment_methods/payment_price_criteria.html:92
 #: manage/templates/manage/payment_methods/payment_price_criteria_modal.html:67
-#: manage/templates/manage/portlets/portlet_add.html:32
+#: manage/templates/manage/portlets/portlet_add.html:38
 #: manage/templates/manage/portlets/portlet_edit.html:25
 #: manage/templates/manage/portlets/remove_portlets.html:21
 #: manage/templates/manage/product_taxes/add_tax.html:19
@@ -2664,7 +2664,7 @@ msgstr "月"
 #: manage/templates/manage/customers/customer_list.html:63
 #: manage/templates/manage/orders/order.html:84
 #: manage/templates/manage/orders/order_list.html:81
-#: manage/templates/manage/portlets/portlet_add.html:35
+#: manage/templates/manage/portlets/portlet_add.html:41
 #: manage/templates/manage/portlets/portlet_edit.html:28
 #: manage/templates/manage/products/product.html:27
 #: manage/templates/manage/reviews/review.html:40
@@ -3861,11 +3861,12 @@ msgstr "更新價格"
 msgid "Delete Selected"
 msgstr "刪除所選"
 
-#: manage/templates/manage/portlets/portlet_add.html:7
+#: manage/templates/manage/portlets/portlet_add.html:9
 #, python-format
 msgid "Add portlet “%(portlet)s”"
 msgstr "新增 Portlet「%(portlet)s」"
 
+#: manage/templates/manage/portlets/portlet_add.html:11
 #: manage/templates/manage/portlets/portlet_edit.html:8
 #, python-format
 msgid "Edit portlet “%(portlet)s”"

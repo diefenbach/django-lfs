@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 22:32+0100\n"
+"POT-Creation-Date: 2026-12-07 22:49+0100\n"
 "PO-Revision-Date: 2011-04-10 15:49+0000\n"
 "Last-Translator: Noe Nieto <nnieto@noenieto.com>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -1802,7 +1802,7 @@ msgstr "Método de pago creado."
 msgid "Payment method has been deleted."
 msgstr "Método de pago borrado."
 
-#: manage/portlets/views.py:318
+#: manage/portlets/views.py:337
 msgid "Portlets have been saved."
 msgstr "Los portlets se guardaron."
 
@@ -2376,7 +2376,7 @@ msgstr "Agregar acción"
 #: manage/templates/manage/payment_methods/delete_payment_method.html:42
 #: manage/templates/manage/payment_methods/payment_price_criteria.html:92
 #: manage/templates/manage/payment_methods/payment_price_criteria_modal.html:67
-#: manage/templates/manage/portlets/portlet_add.html:32
+#: manage/templates/manage/portlets/portlet_add.html:38
 #: manage/templates/manage/portlets/portlet_edit.html:25
 #: manage/templates/manage/portlets/remove_portlets.html:21
 #: manage/templates/manage/product_taxes/add_tax.html:19
@@ -2684,7 +2684,7 @@ msgstr "Mes"
 #: manage/templates/manage/customers/customer_list.html:63
 #: manage/templates/manage/orders/order.html:84
 #: manage/templates/manage/orders/order_list.html:81
-#: manage/templates/manage/portlets/portlet_add.html:35
+#: manage/templates/manage/portlets/portlet_add.html:41
 #: manage/templates/manage/portlets/portlet_edit.html:28
 #: manage/templates/manage/products/product.html:27
 #: manage/templates/manage/reviews/review.html:40
@@ -3908,11 +3908,12 @@ msgstr "Actualizar precios"
 msgid "Delete Selected"
 msgstr "Eliminar seleccionados"
 
-#: manage/templates/manage/portlets/portlet_add.html:7
+#: manage/templates/manage/portlets/portlet_add.html:9
 #, python-format
 msgid "Add portlet “%(portlet)s”"
 msgstr "Agregar el portlet «%(portlet)s»"
 
+#: manage/templates/manage/portlets/portlet_add.html:11
 #: manage/templates/manage/portlets/portlet_edit.html:8
 #, python-format
 msgid "Edit portlet “%(portlet)s”"

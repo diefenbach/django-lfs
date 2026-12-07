@@ -91,50 +91,47 @@ def test_manager_drags_a_portlet_type_between_two_portlets(manager_page: Page, i
     expect(save_pill(manager_page)).to_be_hidden()
 
     drag_below(manager_page, tile, portlets.first)
-    dialog = manager_page.get_by_role("dialog")
-    expect(dialog.locator('input[name="slot"]')).to_have_value(str(Slot.objects.get(name="Left").id))
-    dialog.get_by_label("Title").fill("Newsletter")
-    dialog.get_by_role("button", name="Apply").click()
 
-    expect(dialog).to_be_hidden()
-    expect(portlets.nth(1)).to_contain_text("Newsletter")
+    expect(portlets).to_have_count(3)
+    expect(portlets.nth(1).locator("[data-portlet-title]")).to_have_text("Text")  # its type's name, no dialog
     expect(portlets.nth(1)).to_contain_text("New")
+    expect(manager_page.locator("#lfs-modal-lg")).to_be_hidden()
     expect(tile).to_be_visible()  # the palette keeps the portlet type
     assert left_titles(imprint) == ["Opening hours", "Contact"]  # nothing stored before Save
 
     save_pill(manager_page).get_by_role("button", name="Save").click()
 
     expect(manager_page.get_by_text("Portlets have been saved.")).to_be_visible()
-    assert left_titles(imprint) == ["Opening hours", "Newsletter", "Contact"]
-    manager_page.goto(reverse("lfs_page_view", kwargs={"slug": imprint.slug}))
-    expect(manager_page.get_by_text("Newsletter")).to_be_visible()
+    assert left_titles(imprint) == ["Opening hours", "Text", "Contact"]
 
 
-def test_cancelling_a_dragged_portlet_type_adds_nothing(manager_page: Page, imprint: ShopPage) -> None:
+def test_cancel_takes_out_a_dropped_portlet_type(manager_page: Page, imprint: ShopPage) -> None:
     manager_page.goto(reverse("lfs_manage_page_portlets", kwargs={"id": imprint.id}))
+    portlets = left_slot(manager_page).locator(".portlet-item")
 
-    drag_below(
-        manager_page,
-        manager_page.locator('.portlet-tile[data-portlet-type="textportlet"]'),
-        left_slot(manager_page).locator(".portlet-item").first,
-    )
-    dialog = manager_page.get_by_role("dialog")
-    dialog.get_by_role("button", name="Cancel").click()
+    drag_below(manager_page, manager_page.locator('.portlet-tile[data-portlet-type="textportlet"]'), portlets.first)
+    expect(portlets).to_have_count(3)
+    save_pill(manager_page).get_by_role("link", name="Cancel").click()
 
-    expect(dialog).to_be_hidden()
-    expect(left_slot(manager_page).locator(":scope > *:not(.portlet-empty-info)")).to_have_count(2)
+    expect(portlets).to_have_count(2)
     expect(save_pill(manager_page)).to_be_hidden()
     assert left_titles(imprint) == ["Opening hours", "Contact"]
 
 
-def test_clicking_a_portlet_type_adds_it_at_the_end(manager_page: Page, imprint: ShopPage) -> None:
+def test_clicking_a_portlet_type_adds_it_at_the_end_to_be_edited_before_saving(
+    manager_page: Page, imprint: ShopPage
+) -> None:
     manager_page.goto(reverse("lfs_manage_page_portlets", kwargs={"id": imprint.id}))
+    added = left_slot(manager_page).locator(".portlet-item").nth(2)
 
     manager_page.get_by_role("button", name="Text").click()
+    expect(added).to_contain_text("New")
+    added.get_by_role("button", name="Edit").click()
     dialog = manager_page.get_by_role("dialog")
+    expect(dialog.get_by_label("Title")).to_have_value("Text")
     dialog.get_by_label("Title").fill("Newsletter")
     dialog.get_by_role("button", name="Apply").click()
-    expect(left_slot(manager_page).locator(".portlet-item").nth(2)).to_contain_text("Newsletter")
+    expect(added).to_contain_text("Newsletter")
     save_pill(manager_page).get_by_role("button", name="Save").click()
 
     expect(manager_page.get_by_text("Portlets have been saved.")).to_be_visible()
