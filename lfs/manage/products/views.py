@@ -35,6 +35,7 @@ from lfs.catalog.settings import (
     PROPERTY_VALUE_TYPE_DISPLAY,
 )
 from lfs.manage.portlets.views import PortletsInlineView
+from lfs.manage.load_on_scroll import LoadOnScrollMixin, get_page
 from lfs.manage.mixins import DirectDeleteMixin
 from lfs.manage.product_lists import offered_products
 from lfs.manage.products.services import ProductFilterService
@@ -75,15 +76,15 @@ def _sidebar_slice(products: "QuerySet[Product]", start: int, stop: int, next_pa
     return {"products": rows[:size], "next_page": next_page if len(rows) > size else None}
 
 
-class ProductListView(PermissionRequiredMixin, TemplateView):
-    """Shows a table view of all products with filtering and pagination."""
+class ProductListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
+    """Shows a table view of all products with filtering; the rows load on scroll."""
 
     permission_required = "core.manage_shop"
     template_name = "manage/products/product_list.html"
+    rows_template_name = "manage/products/_product_rows.html"
 
     def get_context_data(self, **kwargs):
         """Extends context with products and filter form."""
-        from django.core.paginator import Paginator
         from lfs.catalog.settings import VARIANT as PRODUCT_VARIANT, PRODUCT_TYPE_LOOKUP
 
         ctx = super().get_context_data(**kwargs)
@@ -95,13 +96,9 @@ class ProductListView(PermissionRequiredMixin, TemplateView):
         product_filters = self.request.session.get(PRODUCT_LIST_FILTERS, {})
 
         # Filter products
-        queryset = Product.objects.exclude(sub_type=PRODUCT_VARIANT).order_by("-creation_date")
+        queryset = Product.objects.exclude(sub_type=PRODUCT_VARIANT).order_by("-creation_date", "-id")
         filtered_products = filter_service.filter_products(queryset, product_filters)
-
-        # Paginate products
-        paginator = Paginator(filtered_products, 22)
-        page_number = self.request.GET.get("page", 1)
-        products_page = paginator.get_page(page_number)
+        products_page = get_page(self.request, filtered_products, 22)
 
         # Enrich products with data
         products_with_data = []

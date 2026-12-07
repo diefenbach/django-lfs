@@ -7,13 +7,15 @@ from typing import List, Dict
 
 from lfs.catalog.models import Image
 from lfs.catalog.settings import THUMBNAIL_SIZES
+from lfs.manage.load_on_scroll import LoadOnScrollMixin, get_page
 
 
-class TinyMCEImageBrowserView(PermissionRequiredMixin, TemplateView):
-    """HTMX endpoint for TinyMCE custom image browser."""
+class TinyMCEImageBrowserView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
+    """HTMX endpoint for TinyMCE custom image browser; the images load on scroll."""
 
     permission_required = "core.manage_shop"
     template_name = "manage/image_browser/image_grid.html"
+    rows_template_name = "manage/image_browser/_image_cards.html"
 
     def get_context_data(self, **kwargs):
         """Return images for HTMX rendering."""
@@ -22,29 +24,17 @@ class TinyMCEImageBrowserView(PermissionRequiredMixin, TemplateView):
         # Get search query
         query = self.request.GET.get("q", "")
 
-        # Get pagination parameters
-        try:
-            page = int(self.request.GET.get("page", 1))
-        except (ValueError, TypeError):
-            page = 1
-
         # Get images (only those not associated with content)
-        images_qs = Image.objects.filter(content_id=None)
+        images_qs = Image.objects.filter(content_id=None).order_by("position", "id")
 
         if query:
             images_qs = images_qs.filter(Q(title__icontains=query) | Q(alt__icontains=query))
 
-        # Paginate results
-        paginator = Paginator(images_qs, 20)  # 20 images per page
-
-        try:
-            current_page = paginator.page(page)
-        except (EmptyPage, InvalidPage):
-            current_page = paginator.page(paginator.num_pages)
+        images_page = get_page(self.request, images_qs, 20)
 
         # Format images for template
         images = []
-        for image in current_page.object_list:
+        for image in images_page.object_list:
             if not image.image:
                 continue
 
@@ -59,46 +49,9 @@ class TinyMCEImageBrowserView(PermissionRequiredMixin, TemplateView):
                 }
             )
 
-        context.update(
-            {
-                "images": images,
-                "pagination": {
-                    "current_page": current_page.number,
-                    "total_pages": paginator.num_pages,
-                    "has_next": current_page.has_next(),
-                    "has_previous": current_page.has_previous(),
-                    "total_count": paginator.count,
-                    "page_range": self._get_page_range(current_page.number, paginator.num_pages),
-                },
-                "query": query,
-            }
-        )
+        context.update({"images": images, "images_page": images_page, "query": query})
 
         return context
-
-    def _get_page_range(self, current_page: int, total_pages: int, window: int = 2) -> List[int]:
-        """Calculate a window of page numbers around current page with ellipsis markers."""
-        if total_pages <= 7:
-            return list(range(1, total_pages + 1))
-
-        pages = []
-        pages.append(1)
-
-        start = max(2, current_page - window)
-        end = min(total_pages - 1, current_page + window)
-
-        if start > 2:
-            pages.append(None)
-
-        for p in range(start, end + 1):
-            pages.append(p)
-
-        if end < total_pages - 1:
-            pages.append(None)
-
-        pages.append(total_pages)
-
-        return pages
 
     def _get_available_sizes(self, image) -> List[Dict[str, str]]:
         """Get available sizes for an image."""

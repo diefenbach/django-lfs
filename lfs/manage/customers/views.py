@@ -4,7 +4,6 @@ from datetime import timedelta
 from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.sessions.backends.base import SessionBase
-from django.core.paginator import Paginator
 from django.http import Http404
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
@@ -15,6 +14,7 @@ from django.views.generic import FormView, RedirectView, TemplateView
 from lfs.customer.models import Customer
 from lfs.manage.customers.forms import CustomerFilterForm
 from lfs.manage.customers.services import CustomerFilterService, CustomerDataService
+from lfs.manage.load_on_scroll import LoadOnScrollMixin, get_page
 
 
 def get_customer_ordering(session: SessionBase) -> tuple[str, str]:
@@ -25,11 +25,12 @@ def get_customer_ordering(session: SessionBase) -> tuple[str, str]:
     return session.get("customer-ordering", "id"), session.get("customer-ordering-order", "-")
 
 
-class CustomerListView(PermissionRequiredMixin, TemplateView):
-    """Shows a table view of all customers with filtering and pagination."""
+class CustomerListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
+    """Shows a table view of all customers with filtering and sorting; the rows load on scroll."""
 
     permission_required = "core.manage_shop"
     template_name = "manage/customers/customer_list.html"
+    rows_template_name = "manage/customers/_customer_rows.html"
 
     def get_context_data(self, **kwargs: Any) -> Dict[str, Any]:
         """Extends context with customers and filter form."""
@@ -51,18 +52,8 @@ class CustomerListView(PermissionRequiredMixin, TemplateView):
         # Apply ordering
         ordering, ordering_order = get_customer_ordering(self.request.session)
         ordering_str = filter_service.get_ordering(ordering, ordering_order)
-        filtered_customers = filtered_customers.distinct().order_by(ordering_str)
-
-        # Paginate customers
-        paginator = Paginator(filtered_customers, 30)
-        page_number = self.request.GET.get("page", 1)
-        try:
-            page_number = int(page_number)
-            if page_number < 1:
-                page_number = 1
-        except (ValueError, TypeError):
-            page_number = 1
-        customers_page = paginator.get_page(page_number)
+        filtered_customers = filtered_customers.distinct().order_by(ordering_str, "pk")
+        customers_page = get_page(self.request, filtered_customers, 30)
 
         # Enrich customers with data
         customers_with_data = data_service.get_customers_with_data(customers_page, self.request)
@@ -104,10 +95,12 @@ class NoCustomersView(PermissionRequiredMixin, TemplateView):
     template_name = "manage/customers/no_customers.html"
 
 
-class CustomerDataView(PermissionRequiredMixin, TemplateView):
-    """View for displaying customer data tab."""
+class CustomerDataView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
+    """View for displaying customer data tab, with the filtered customers beside it, which load on scroll and start
+    at the page of the customer."""
 
     template_name = "manage/customers/customer.html"
+    rows_template_name = "manage/customers/_sidebar_rows.html"
     tab_name = "data"
     permission_required = "core.manage_shop"
 
@@ -150,18 +143,8 @@ class CustomerDataView(PermissionRequiredMixin, TemplateView):
         # Apply ordering
         ordering, ordering_order = get_customer_ordering(self.request.session)
         ordering_str = filter_service.get_ordering(ordering, ordering_order)
-        filtered_customers = filtered_customers.distinct().order_by(ordering_str)
-
-        # Paginate for sidebar
-        paginator = Paginator(filtered_customers, 10)
-        page_number = self.request.GET.get("page", 1)
-        try:
-            page_number = int(page_number)
-            if page_number < 1:
-                page_number = 1
-        except (ValueError, TypeError):
-            page_number = 1
-        customers_page = paginator.get_page(page_number)
+        filtered_customers = filtered_customers.distinct().order_by(ordering_str, "pk")
+        customers_page = get_page(self.request, filtered_customers, 10, current=customer)
 
         # Get enriched customer data via service
         customer_data = data_service.get_customer_with_data(customer, self.request)

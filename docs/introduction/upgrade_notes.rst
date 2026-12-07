@@ -68,6 +68,21 @@ Upgrading from 1.11.0 to 1.11.1
    (``{% translate "Save" context "button" %}``), so that Django's admin translation does not win. A project that
    overrides one of these templates or translates ``Save`` for them in its own catalog uses that context too.
 
+#. The lists of the management that were split into pages load more entries while scrolling instead (reviews, orders,
+   customers, carts, products, images, the image browser, the products and properties of a property group, the
+   products of a property, and the lists beside a review, order, customer or cart). Their rows moved into templates of
+   their own, which a view returns alone for the request of the next page: ``manage/reviews/_review_rows.html``,
+   ``manage/orders/_order_rows.html``, ``manage/customers/_customer_rows.html``, ``manage/carts/_cart_rows.html``,
+   ``manage/products/_product_rows.html``, ``manage/images/tabs/_image_cards.html``,
+   ``manage/image_browser/_image_cards.html``, ``manage/property_groups/tabs/_available_product_rows.html``,
+   ``_available_property_rows.html``, ``manage/properties/tabs/_product_rows.html`` and, for the lists beside a detail
+   page, ``_sidebar_rows.html`` in ``manage/reviews/``, ``manage/orders/``, ``manage/customers/`` and
+   ``manage/carts/``. The rows end with the new snippet ``manage/snippets/load_more.html``. Overrides of the list and
+   detail templates of these pages need to be brought in line with the new ones. The image list has its page as
+   ``images_page`` instead of ``pagination`` and ``pagination_data``, the image browser as ``images_page`` instead of
+   ``pagination``, and the products and properties tabs of a property group no longer have ``amount``. LFS itself no
+   longer uses the snippet ``manage/snippets/pagination.html``; it stays for add-ons that include it.
+
 Upgrading from 1.10.0 to 1.11.0
 ===============================
 

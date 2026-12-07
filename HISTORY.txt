@@ -35,6 +35,13 @@ Changed
   checkboxes in a scrolling box instead of picked in a multiple select; above a list of more than eight values, a
   search field filters it. Criteria rows have more room, and the row under the pointer is marked and shows its drag
   handle.
+* Management: the lists of reviews, orders, customers, carts and products, the image library and the image browser of
+  the text editors, the available products and properties of a property group, the products of a property, and the
+  lists beside a review, order, customer or cart load more entries while scrolling down instead of being split into
+  pages; the number of all entries is shown in the heading. Filters, search and sorting stay, and a link "Load more"
+  works with the keyboard and without JavaScript. The list beside a review, order, customer or cart starts with the
+  entries around the open one, which stays marked however far down the list it is, and "Load previous" shows those
+  before them. The choices "Products per Page" and "Properties per Page" of a property group are gone.
 * Management: hints such as "There are no attachments" are shown in the management's green instead of Bootstrap's
   light blue.
 * Docs: new screenshots of the management in its current design, in English and German (the German documentation

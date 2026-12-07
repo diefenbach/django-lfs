@@ -1,0 +1,53 @@
+{% load i18n lfs_tags %}
+{% comment %}A page of the rows of the customer list, followed by the loader of the next page
+(manage/snippets/load_more.html).{% endcomment %}
+{% for customer_data in customers_with_data %}
+<tr class="customer-row" style="cursor: pointer;" onclick="window.location.href='{% url 'lfs_manage_customer' customer_data.customer.id %}'">
+    <td>
+        #{{ customer_data.customer.id }}
+    </td>
+    <td>
+        {% if customer_data.customer.addresses.all %}
+            {{ customer_data.customer.addresses.first.lastname }}, {{ customer_data.customer.addresses.first.firstname }}
+        {% else %}
+            -
+        {% endif %}
+    </td>
+    <td>
+        {% if customer_data.customer.user %}
+            {{ customer_data.customer.user.email }}
+        {% else %}
+            -
+        {% endif %}
+    </td>
+    <td>
+        <span>{{ customer_data.orders_count }}</span>
+    </td>
+    <td>
+        {% if customer_data.cart_price %}
+            <span class="badge bg-primary-subtle text-primary">
+                {{ customer_data.cart_price|currency }}
+            </span>
+        {% else %}
+            -
+        {% endif %}
+    </td>
+    <td>
+        {% if customer_data.customer.user %}
+            {{ customer_data.customer.user.date_joined|date:"SHORT_DATETIME_FORMAT" }}
+        {% else %}
+            -
+        {% endif %}
+    </td>
+    <td class="text-center">
+        <div class="btn-group btn-group-sm">
+            <a href="{% url 'lfs_manage_customer' customer_data.customer.id %}" 
+                class="btn btn-outline-primary btn-sm"
+                title="{% trans 'View Customer' %}">
+                <i class="bi bi-eye"></i>
+            </a>
+        </div>
+    </td>
+</tr>
+{% endfor %}
+{% include "manage/snippets/load_more.html" with page=customers_page colspan=7 %}
