@@ -79,11 +79,12 @@ Criteria tab
 .. image:: /images/howto_shipping_criteria.png
    :alt: The Criteria tab of a shipping method
 
-The shipping method is offered to customers only if all its criteria are met, e.g. a country, a cart price, or a
-weight. Click ``Add criterion``, select the type, operator and value of each criterion, and click ``Save`` at the
-bottom of the screen. Drag a row by its handle to change the order of the criteria; with the keyboard, focus the
-handle and press ``Alt`` and the up or down arrow. The trash can marks a criterion ``Will be removed`` (click it again
-to keep it). Nothing changes before ``Save``; ``Cancel`` discards all changes.
+The shipping method is offered to customers only if all its criteria are met, e.g. a country, a cart price, or a weight.
+Click ``Add criterion``, select the type, operator and value of each criterion, and click ``Save`` at the bottom of the
+screen. Values with several choices, such as countries, are ticked as checkboxes; above a list of more than eight
+values, a search field filters it. Drag a row by its handle to change the order of the criteria; with the keyboard,
+focus the handle and press ``Alt`` and the up or down arrow. The trash can marks a criterion ``Will be removed`` (click
+it again to keep it). Nothing changes before ``Save``; ``Cancel`` discards all changes.
 
 Please see :ref:`How to manage shipping methods <how_to_shipping_method_criteria>` for examples.
 

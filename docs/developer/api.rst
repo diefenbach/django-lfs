@@ -149,6 +149,9 @@ Criterion
         * self.SELECT
         * self.MULTIPLE_SELECT
 
+        The management shows MULTIPLE_SELECT values as checkboxes (with a search field above more than eight values);
+        the checked ones reach ``update`` as a list, which is empty when none is checked.
+
     .. py:method:: lfs.criteria.models.Criterion.get_value
 
         Returns the current value of the criterion.

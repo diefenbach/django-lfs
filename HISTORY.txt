@@ -31,6 +31,10 @@ Changed
   "New", and "Cancel" brings back the stored criteria; the plus button of each row is gone, "Add criterion" adds a
   row at the end. The criteria dialogs of payment and shipping prices work the same way as the tabs. A criteria form
   whose order does not name each of its rows exactly once is refused, and nothing is saved.
+* Management: criterion values with several choices (countries, payment and shipping methods) are ticked as
+  checkboxes in a scrolling box instead of picked in a multiple select; above a list of more than eight values, a
+  search field filters it. Criteria rows have more room, and the row under the pointer is marked and shows its drag
+  handle.
 * Management: hints such as "There are no attachments" are shown in the management's green instead of Bootstrap's
   light blue.
 * Docs: new screenshots of the management in its current design, in English and German (the German documentation
@@ -95,6 +99,8 @@ Changed
 
 Fixed
 
+* Management: saving a stored criterion of countries, payment or shipping methods with none of its values chosen
+  stores it without values; before, it caused a server error.
 * Management: in the product list beside the product pages, the open variant is written in white on its highlight;
   before, its name stayed grey and could hardly be read on the dark green.
 * Management: saving the topsellers or featured products with unknown or repeated product ids is refused as a whole
