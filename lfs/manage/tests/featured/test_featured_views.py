@@ -99,6 +99,27 @@ class TestList:
 
         assert len(page) == 1 and page[0].name.startswith("Lamp")
 
+    def test_the_products_end_with_a_row_that_loads_the_next_ones(self, manager):
+        """The products scroll on without end: the last row loads the next page when it is scrolled into view."""
+        for i in range(51):
+            product(f"Lamp {i}")
+
+        first = manager.get(PAGE).content.decode()
+        last = manager.get(PAGE, {"page": 2}).content.decode()
+
+        assert re.search(r'<tr[^>]*hx-get="[^"]*\?page=2&amp;keep-filters=1"[^>]*hx-trigger="intersect once"', first)
+        assert 'hx-trigger="intersect once"' not in last
+
+    def test_after_saving_the_products_start_from_the_top(self, manager):
+        """The products loaded by scrolling are not one page of their own, so a reload starts at the first."""
+        for i in range(60):
+            product(f"Lamp {i:02}")
+        manager.get(PAGE, {"page": 2})
+
+        response = save(manager, Product.objects.get(name="Lamp 00"), follow=True)
+
+        assert response.context["page"].number == 1
+
     def test_a_page_beyond_the_last_shows_no_products(self, manager):
         product("Lamp")
 

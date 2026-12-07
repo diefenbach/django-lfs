@@ -327,6 +327,22 @@ def test_the_products_can_be_limited_to_active_ones_together_with_the_search(
     expect(row(products(manager_page), "Apricot")).to_have_count(0)
 
 
+def test_the_products_load_their_next_rows_when_scrolled_to_the_end(manager_page: Page, list_page: ListPage) -> None:
+    for i in range(60):
+        product(f"Item {i:02}")
+    manager_page.goto(list_page.url)
+    rows = products(manager_page).locator("tr[data-id]")
+    expect(rows).to_have_count(50)
+
+    products(manager_page).get_by_text("Loading...").scroll_into_view_if_needed()
+    expect(rows).to_have_count(60)
+    row(products(manager_page), "Item 59").scroll_into_view_if_needed()
+    drag(manager_page, row(products(manager_page), "Item 59"), picks(manager_page))
+    save(manager_page)
+
+    assert stored(list_page) == ["Item 59"]
+
+
 def names_shown(table: Locator) -> list[str]:
     """The product names of a list's rows as the page shows them."""
     return [name.strip() for name in table.locator("tr[data-id] a").all_inner_texts()]
