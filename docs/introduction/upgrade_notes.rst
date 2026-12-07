@@ -7,6 +7,16 @@ Upgrade notes
 Below is a description of changes that are useful to know about when upgrading LFS to a newer version. The full
 list of changes is in the :doc:`release_notes`.
 
+Upgrading from 1.11.0 to 1.11.1
+===============================
+
+#. The Topseller and Featured pages of the management save their list as a whole with the save pill. The URL names
+   ``lfs_manage_add_topseller``, ``lfs_manage_delete_topseller`` and ``lfs_manage_sort_topseller`` (and the same for
+   ``featured``) are gone, and so are the scripts ``lfs/manage/js/topseller.js`` and ``featured.js``; use
+   ``lfs_manage_save_topseller`` and ``lfs_manage_save_featured``, which take the ids of all products of the list in
+   their order as ``products``. The products on the left load more while scrolling instead of paging. Templates that
+   override ``manage/topsellers/*`` or ``manage/featured/*`` need to be brought in line with the new ones.
+
 Upgrading from 1.10.0 to 1.11.0
 ===============================
 

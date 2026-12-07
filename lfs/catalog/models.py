@@ -2091,10 +2091,12 @@ class Product(models.Model):
         Returns the activity state of the product.
 
         A variant is active only while its parent is active and still a product with variants: when the manager
-        changes the parent's type, its variants stay stored but are no longer part of the shop.
+        changes the parent's type, its variants stay stored but are no longer part of the shop. A variant whose parent
+        no longer exists is not active.
         """
         if self.is_variant():
-            return self.active and self.parent.active and self.parent.is_product_with_variants()
+            parent = self.parent
+            return self.active and parent is not None and parent.active and parent.is_product_with_variants()
         else:
             return self.active
 

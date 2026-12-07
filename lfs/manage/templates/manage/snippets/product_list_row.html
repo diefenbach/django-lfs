@@ -1,0 +1,31 @@
+{% load i18n %}
+{% comment %}
+A product row of the pages that pick products into an ordered list (topsellers, featured products), for
+product-lists.js. Context: product, and stored when the product is in the stored list. The hidden checkbox sends the
+product with the save pill's form while the row is in the list (product-lists.js checks it there); the badges mark
+what saving changes. The icon tells the kind of product; a variant shows its options (product_lists.add_variant_options) and is indented
+where it follows its parent (product-lists.js).
+{% endcomment %}
+<tr data-id="{{ product.id }}"{% if product.is_variant %} data-parent="{{ product.parent_id }}"{% endif %}{% if stored %} data-stored{% endif %}>
+    <td class="text-center align-middle">
+        <i class="bi bi-grip-vertical text-muted" style="cursor: move;"></i>
+        <input type="checkbox" name="products" value="{{ product.id }}" class="d-none" tabindex="-1"{% if stored %} checked{% endif %}>
+    </td>
+    <td>
+        <a href="{% url 'lfs_manage_product_data' product.id %}" class="text-decoration-none">
+            <i class="bi {% if product.is_variant %}bi-box-seam{% elif product.is_product_with_variants %}bi-collection{% elif product.is_configurable_product %}bi-gear{% else %}bi-box{% endif %} me-2" title="{{ product.get_sub_type_display }}" role="img" aria-label="{{ product.get_sub_type_display }}"></i>{{ product.get_name|default:"---" }}</a>
+        <span class="badge text-bg-success" data-new-badge hidden>{% trans "New" %}</span>
+        <span class="badge text-bg-danger" data-removed-badge hidden>{% trans "Will be removed" %}</span>
+        {% if product.variant_options %}
+            <div class="small text-muted">{% for title, value, unit in product.variant_options %}{{ title }}: {{ value }}{% if unit %} {{ unit|safe }}{% endif %}{% if not forloop.last %}, {% endif %}{% endfor %}</div>
+        {% endif %}
+    </td>
+    <td class="small text-muted">{{ product.get_sku|default:"---" }}</td>
+    <td class="text-center align-middle">
+        {% if product.is_active %}
+            <i class="bi bi-check-circle-fill text-success"></i>
+        {% else %}
+            <i class="bi bi-x-circle-fill text-danger"></i>
+        {% endif %}
+    </td>
+</tr>

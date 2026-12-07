@@ -2952,6 +2952,11 @@ msgstr "Alle Kategorien"
 msgid "No Category"
 msgstr "Ohne Kategorie"
 
+#: manage/templates/manage/featured/featured.html:85
+#: manage/templates/manage/topsellers/topseller.html:85
+msgid "Only active products"
+msgstr "Nur aktive Produkte"
+
 #: manage/templates/manage/categories/tabs/_products.html:47
 #: manage/templates/manage/discounts/tabs/_products.html:57
 msgid "All Manufacturers"
@@ -3445,25 +3450,7 @@ msgstr "Herausgestellte Produkte"
 msgid "Sort"
 msgstr "Sortieren"
 
-#: manage/templates/manage/featured/_featured_list.html:72
-msgid "No featured products yet."
-msgstr "Noch keine hervorgehobenen Produkte."
-
-#: manage/templates/manage/featured/_featured_list.html:73
-msgid "Select products from the left panel and add them to featured products."
-msgstr ""
-"Wählen Sie Produkte in der linken Spalte aus und fügen Sie sie den "
-"hervorgehobenen Produkten hinzu."
-
-#: manage/templates/manage/featured/_featured_list.html:85
-msgid "Remove from Featured"
-msgstr "Von herausgestellte Produkte entfernen"
-
-#: manage/templates/manage/featured/_products_list.html:78
-msgid "Add to Featured Products"
-msgstr "Zu herausgestellte Produkte hinzufügen"
-
-#: manage/templates/manage/featured/featured.html:25
+#: manage/templates/manage/featured/featured.html:24
 #: manage/templates/manage/property_groups/tabs/_products.html:13
 #: manage/templates/manage/topsellers/topseller.html:25
 msgid "Search Products"
@@ -5052,29 +5039,11 @@ msgstr "Werkzeuge"
 msgid "Execute"
 msgstr "Ausführen"
 
-#: manage/templates/manage/topsellers/_products_list.html:77
-msgid "Add to Topseller"
-msgstr "Zu Topsellern hinzufügen"
-
 #: manage/templates/manage/topsellers/_topseller_list.html:16
 msgid "Topseller Products"
 msgstr "Topseller"
 
-#: manage/templates/manage/topsellers/_topseller_list.html:72
-msgid "No topseller products yet."
-msgstr "Noch keine Topseller."
-
-#: manage/templates/manage/topsellers/_topseller_list.html:73
-msgid "Select products from the left panel and add them to topseller products."
-msgstr ""
-"Wählen Sie Produkte in der linken Spalte aus und fügen Sie sie den "
-"Topsellern hinzu."
-
-#: manage/templates/manage/topsellers/_topseller_list.html:85
-msgid "Remove from Topseller"
-msgstr "Aus Topsellern entfernen"
-
-#: manage/templates/manage/topsellers/topseller.html:10
+#: manage/templates/manage/topsellers/topseller.html:9
 msgid "Topsellers"
 msgstr "Topseller"
 
@@ -5892,6 +5861,14 @@ msgstr ""
 "Geben Sie eine URL (https://…), einen Pfad im Shop (/page/…) oder \"mailto:"
 "\" mit einer Adresse ein."
 
+#: manage/templates/manage/snippets/product_list_row.html:14
+msgid "New"
+msgstr "Neu"
+
+#: manage/templates/manage/snippets/product_list_row.html:15
+msgid "Will be removed"
+msgstr "Wird entfernt"
+
 #: manage/products/forms.py
 msgctxt "Product"
 msgid "Type"
@@ -5939,9 +5916,6 @@ msgstr "Eigenschaft bearbeiten"
 msgid "Edit property group"
 msgstr "Eigenschaftsgruppe bearbeiten"
 
-msgid "New"
-msgstr "Neu"
-
 msgid "No matching property groups."
 msgstr "Keine passenden Eigenschaftsgruppen."
 
@@ -5971,9 +5945,6 @@ msgstr "Weniger anzeigen"
 
 msgid "Undo"
 msgstr "Rückgängig"
-
-msgid "Will be removed"
-msgstr "Wird entfernt"
 
 #, python-format
 msgid "deletes %(counter)s stored value"

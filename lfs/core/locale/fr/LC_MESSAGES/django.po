@@ -3336,24 +3336,6 @@ msgstr "Produits mis en avant"
 msgid "Sort"
 msgstr "Trier"
 
-#: manage/templates/manage/featured/_featured_list.html:72
-msgid "No featured products yet."
-msgstr "Aucun produit mis en avant pour l'instant."
-
-#: manage/templates/manage/featured/_featured_list.html:73
-msgid "Select products from the left panel and add them to featured products."
-msgstr ""
-"Sélectionnez des produits dans le panneau de gauche et ajoutez-les aux "
-"produits mis en avant."
-
-#: manage/templates/manage/featured/_featured_list.html:85
-msgid "Remove from Featured"
-msgstr "Retirer des produits mis en avant"
-
-#: manage/templates/manage/featured/_products_list.html:78
-msgid "Add to Featured Products"
-msgstr "Ajouter aux produits mis en avant"
-
 #: manage/templates/manage/featured/featured.html:24
 #: manage/templates/manage/property_groups/tabs/_products.html:13
 #: manage/templates/manage/topsellers/topseller.html:24
@@ -4961,27 +4943,9 @@ msgstr "Outils"
 msgid "Execute"
 msgstr "Exécuter"
 
-#: manage/templates/manage/topsellers/_products_list.html:77
-msgid "Add to Topseller"
-msgstr "Ajouter aux meilleures ventes"
-
 #: manage/templates/manage/topsellers/_topseller_list.html:16
 msgid "Topseller Products"
 msgstr "Meilleures ventes"
-
-#: manage/templates/manage/topsellers/_topseller_list.html:72
-msgid "No topseller products yet."
-msgstr "Aucune meilleure vente pour l'instant."
-
-#: manage/templates/manage/topsellers/_topseller_list.html:73
-msgid "Select products from the left panel and add them to topseller products."
-msgstr ""
-"Sélectionnez des produits dans le panneau de gauche et ajoutez-les aux "
-"meilleures ventes."
-
-#: manage/templates/manage/topsellers/_topseller_list.html:85
-msgid "Remove from Topseller"
-msgstr "Retirer des meilleures ventes"
 
 #: manage/templates/manage/topsellers/topseller.html:9
 msgid "Topsellers"

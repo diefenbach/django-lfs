@@ -1,0 +1,22 @@
+// The products of the topseller and featured pages (product-lists.js). Rows dragged out of the list go to the top
+// of the products wherever they are dropped, so while they are over the products, the whole card is marked as the
+// place to drop them instead of showing a place among the rows.
+#products-list.drop-target {
+    outline: 2px dashed var(--bs-primary);
+    outline-offset: -2px;
+
+    #products-table .sortable-ghost {
+        display: none;
+    }
+}
+
+// A variant right under its parent, or under variants of it, is indented (product-lists.js).
+tr.indented td:nth-child(2) {
+    padding-left: 1.5rem;
+}
+
+// The categories of the products filter (Tom Select) show the path to them, smaller and in grey.
+#product-filters .category-path {
+    color: var(--bs-secondary-color);
+    font-size: 0.875em;
+}
