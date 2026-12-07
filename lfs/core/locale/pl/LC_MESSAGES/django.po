@@ -1882,25 +1882,9 @@ msgstr "Opcja została usunięta."
 msgid "Accessories have been updated."
 msgstr "Akcesoria zostały uaktualnione."
 
-#: manage/products/views.py:1071
-msgid "Accessories have been added."
-msgstr "Akcesoria zostały dodane."
-
-#: manage/products/views.py:1086
-msgid "Accessories have been removed."
-msgstr "Akcesoria zostały usunięte."
-
 #: manage/products/views.py:1205
 msgid "Related products have been updated."
 msgstr "Powiązane produkty zostały uaktualnione."
-
-#: manage/products/views.py:1220
-msgid "Related products have been added."
-msgstr "Powiązane produkty zostały dodane."
-
-#: manage/products/views.py:1230
-msgid "Related products have been removed."
-msgstr "Powiązane produkty zostały usunięte."
 
 #: manage/products/views.py:1612 manage/property_groups/views.py:343
 msgid "Properties have been updated."
@@ -4009,25 +3993,12 @@ msgid ""
 "Accessories are products that can be purchased together with this product."
 msgstr "Akcesoria to produkty, które można kupić razem z tym produktem."
 
-#: manage/templates/manage/products/tabs/_assigned_accessories.html:82
-msgid "No accessories assigned."
-msgstr "Nie przypisano akcesoriów."
-
-#: manage/templates/manage/products/tabs/_assigned_accessories.html:83
-msgid "Select products from the left panel and add them as accessories."
-msgstr "Wybierz produkty w lewym panelu i dodaj je jako akcesoria."
-
 #: manage/templates/manage/products/tabs/_assigned_accessories.html:92
 #: manage/templates/manage/products/tabs/_attachments.html:57
 #: manage/templates/manage/products/tabs/_images.html:73
 #: manage/templates/manage/static_blocks/tabs/_files.html:53
 msgid "Save Changes"
 msgstr "Zapisz zmiany"
-
-#: manage/templates/manage/products/tabs/_assigned_accessories.html:98
-#: manage/templates/manage/products/tabs/_assigned_related.html:82
-msgid "Remove Selected"
-msgstr "Usuń zaznaczone"
 
 #: manage/templates/manage/products/tabs/_assigned_related.html:17
 #: portlet/templatetags/lfs_portlets_tags.py:93
@@ -4038,14 +4009,6 @@ msgstr "Powiązane produkty"
 msgid "Related products are shown to customers who view this product."
 msgstr ""
 "Produkty powiązane są pokazywane klientom, którzy oglądają ten produkt."
-
-#: manage/templates/manage/products/tabs/_assigned_related.html:72
-msgid "No related products assigned."
-msgstr "Nie przypisano produktów powiązanych."
-
-#: manage/templates/manage/products/tabs/_assigned_related.html:73
-msgid "Select products from the left panel and add them as related products."
-msgstr "Wybierz produkty w lewym panelu i dodaj je jako produkty powiązane."
 
 #: manage/templates/manage/products/tabs/_attachments.html:16
 #: manage/templates/manage/products/tabs/_images.html:32
@@ -4076,14 +4039,6 @@ msgstr "Dodaj załączniki"
 #: manage/templates/manage/products/tabs/_attachments.html:84
 msgid "Upload attachments"
 msgstr "Prześlij załączniki"
-
-#: manage/templates/manage/products/tabs/_available_accessories.html:108
-msgid "Add as Accessories"
-msgstr "Dodaj jako akcesoria"
-
-#: manage/templates/manage/products/tabs/_available_related.html:108
-msgid "Add as Related"
-msgstr "Dodaj jako produkty powiązane"
 
 #: manage/templates/manage/products/tabs/_categories.html:9
 msgid "Assigned categories"

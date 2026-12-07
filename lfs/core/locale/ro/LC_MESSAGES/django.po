@@ -1882,25 +1882,9 @@ msgstr "Opțiunea a fost ștearsă."
 msgid "Accessories have been updated."
 msgstr "Accesoriile au fost modificate."
 
-#: manage/products/views.py:1071
-msgid "Accessories have been added."
-msgstr "Accesoriile au fost adăugate."
-
-#: manage/products/views.py:1086
-msgid "Accessories have been removed."
-msgstr "Accesoriile au fost șterse."
-
 #: manage/products/views.py:1205
 msgid "Related products have been updated."
 msgstr "Produsele relaționate au fost modificate."
-
-#: manage/products/views.py:1220
-msgid "Related products have been added."
-msgstr "Produsele relaționate au fost adăugate."
-
-#: manage/products/views.py:1230
-msgid "Related products have been removed."
-msgstr "Produsele relaționate au fost șterse."
 
 #: manage/products/views.py:1612 manage/property_groups/views.py:343
 msgid "Properties have been updated."
@@ -4015,25 +3999,12 @@ msgid ""
 msgstr ""
 "Accesoriile sunt produse care pot fi cumpărate împreună cu acest produs."
 
-#: manage/templates/manage/products/tabs/_assigned_accessories.html:82
-msgid "No accessories assigned."
-msgstr "Niciun accesoriu atribuit."
-
-#: manage/templates/manage/products/tabs/_assigned_accessories.html:83
-msgid "Select products from the left panel and add them as accessories."
-msgstr "Selectează produse din panoul din stânga și adaugă-le ca accesorii."
-
 #: manage/templates/manage/products/tabs/_assigned_accessories.html:92
 #: manage/templates/manage/products/tabs/_attachments.html:57
 #: manage/templates/manage/products/tabs/_images.html:73
 #: manage/templates/manage/static_blocks/tabs/_files.html:53
 msgid "Save Changes"
 msgstr "Salvează modificările"
-
-#: manage/templates/manage/products/tabs/_assigned_accessories.html:98
-#: manage/templates/manage/products/tabs/_assigned_related.html:82
-msgid "Remove Selected"
-msgstr "Elimină selecția"
 
 #: manage/templates/manage/products/tabs/_assigned_related.html:17
 #: portlet/templatetags/lfs_portlets_tags.py:93
@@ -4043,15 +4014,6 @@ msgstr "Produse conexe"
 #: manage/templates/manage/products/tabs/_assigned_related.html:22
 msgid "Related products are shown to customers who view this product."
 msgstr "Produsele similare sunt afișate clienților care văd acest produs."
-
-#: manage/templates/manage/products/tabs/_assigned_related.html:72
-msgid "No related products assigned."
-msgstr "Niciun produs similar atribuit."
-
-#: manage/templates/manage/products/tabs/_assigned_related.html:73
-msgid "Select products from the left panel and add them as related products."
-msgstr ""
-"Selectează produse din panoul din stânga și adaugă-le ca produse similare."
 
 #: manage/templates/manage/products/tabs/_attachments.html:16
 #: manage/templates/manage/products/tabs/_images.html:32
@@ -4082,14 +4044,6 @@ msgstr "Adaugă atașamente"
 #: manage/templates/manage/products/tabs/_attachments.html:84
 msgid "Upload attachments"
 msgstr "Încarcă atașamente"
-
-#: manage/templates/manage/products/tabs/_available_accessories.html:108
-msgid "Add as Accessories"
-msgstr "Adaugă ca accesorii"
-
-#: manage/templates/manage/products/tabs/_available_related.html:108
-msgid "Add as Related"
-msgstr "Adaugă ca produse similare"
 
 #: manage/templates/manage/products/tabs/_categories.html:9
 msgid "Assigned categories"

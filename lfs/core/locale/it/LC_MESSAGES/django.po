@@ -2034,25 +2034,9 @@ msgstr "Opzione eliminata."
 msgid "Accessories have been updated."
 msgstr "Accessori aggiornati."
 
-#: manage/products/views.py:1071
-msgid "Accessories have been added."
-msgstr "Accessori aggiunti."
-
-#: manage/products/views.py:1086
-msgid "Accessories have been removed."
-msgstr "Accessori rimossi."
-
 #: manage/products/views.py:1205
 msgid "Related products have been updated."
 msgstr "Prodotti collegati aggiornati."
-
-#: manage/products/views.py:1220
-msgid "Related products have been added."
-msgstr "Prodotti collegati aggiunti."
-
-#: manage/products/views.py:1230
-msgid "Related products have been removed."
-msgstr "Prodotti collegati rimossi."
 
 #: manage/products/views.py:1612 manage/property_groups/views.py:343
 msgid "Properties have been updated."
@@ -4155,26 +4139,12 @@ msgstr ""
 "Gli accessori sono prodotti che possono essere acquistati insieme a questo "
 "prodotto."
 
-#: manage/templates/manage/products/tabs/_assigned_accessories.html:82
-msgid "No accessories assigned."
-msgstr "Nessun accessorio assegnato."
-
-#: manage/templates/manage/products/tabs/_assigned_accessories.html:83
-msgid "Select products from the left panel and add them as accessories."
-msgstr ""
-"Seleziona i prodotti nel pannello a sinistra e aggiungili come accessori."
-
 #: manage/templates/manage/products/tabs/_assigned_accessories.html:92
 #: manage/templates/manage/products/tabs/_attachments.html:57
 #: manage/templates/manage/products/tabs/_images.html:73
 #: manage/templates/manage/static_blocks/tabs/_files.html:53
 msgid "Save Changes"
 msgstr "Salva modifiche"
-
-#: manage/templates/manage/products/tabs/_assigned_accessories.html:98
-#: manage/templates/manage/products/tabs/_assigned_related.html:82
-msgid "Remove Selected"
-msgstr "Rimuovi selezionati"
 
 #: manage/templates/manage/products/tabs/_assigned_related.html:17
 #: portlet/templatetags/lfs_portlets_tags.py:93
@@ -4186,16 +4156,6 @@ msgid "Related products are shown to customers who view this product."
 msgstr ""
 "I prodotti correlati vengono mostrati ai clienti che visualizzano questo "
 "prodotto."
-
-#: manage/templates/manage/products/tabs/_assigned_related.html:72
-msgid "No related products assigned."
-msgstr "Nessun prodotto correlato assegnato."
-
-#: manage/templates/manage/products/tabs/_assigned_related.html:73
-msgid "Select products from the left panel and add them as related products."
-msgstr ""
-"Seleziona i prodotti nel pannello a sinistra e aggiungili come prodotti "
-"correlati."
 
 #: manage/templates/manage/products/tabs/_attachments.html:16
 #: manage/templates/manage/products/tabs/_images.html:32
@@ -4226,14 +4186,6 @@ msgstr "Aggiungi allegati"
 #: manage/templates/manage/products/tabs/_attachments.html:84
 msgid "Upload attachments"
 msgstr "Carica allegati"
-
-#: manage/templates/manage/products/tabs/_available_accessories.html:108
-msgid "Add as Accessories"
-msgstr "Aggiungi come accessori"
-
-#: manage/templates/manage/products/tabs/_available_related.html:108
-msgid "Add as Related"
-msgstr "Aggiungi come correlati"
 
 #: manage/templates/manage/products/tabs/_categories.html:9
 msgid "Assigned categories"

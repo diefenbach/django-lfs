@@ -1879,25 +1879,9 @@ msgstr "Опция удалена."
 msgid "Accessories have been updated."
 msgstr "Аксессуары обновлены."
 
-#: manage/products/views.py:1071
-msgid "Accessories have been added."
-msgstr "Аксессуары добавлены."
-
-#: manage/products/views.py:1086
-msgid "Accessories have been removed."
-msgstr "Аксессуары удалены."
-
 #: manage/products/views.py:1205
 msgid "Related products have been updated."
 msgstr "Сопутствующие товары обновлены."
-
-#: manage/products/views.py:1220
-msgid "Related products have been added."
-msgstr "Сопутствующие товары добавлены."
-
-#: manage/products/views.py:1230
-msgid "Related products have been removed."
-msgstr "Сопутствующие товары удалены"
 
 #: manage/products/views.py:1612 manage/property_groups/views.py:343
 msgid "Properties have been updated."
@@ -4006,25 +3990,12 @@ msgid ""
 "Accessories are products that can be purchased together with this product."
 msgstr "Аксессуары — это товары, которые можно купить вместе с этим товаром."
 
-#: manage/templates/manage/products/tabs/_assigned_accessories.html:82
-msgid "No accessories assigned."
-msgstr "Аксессуары не назначены."
-
-#: manage/templates/manage/products/tabs/_assigned_accessories.html:83
-msgid "Select products from the left panel and add them as accessories."
-msgstr "Выберите товары в левой колонке и добавьте их как аксессуары."
-
 #: manage/templates/manage/products/tabs/_assigned_accessories.html:92
 #: manage/templates/manage/products/tabs/_attachments.html:57
 #: manage/templates/manage/products/tabs/_images.html:73
 #: manage/templates/manage/static_blocks/tabs/_files.html:53
 msgid "Save Changes"
 msgstr "Сохранить изменения"
-
-#: manage/templates/manage/products/tabs/_assigned_accessories.html:98
-#: manage/templates/manage/products/tabs/_assigned_related.html:82
-msgid "Remove Selected"
-msgstr "Убрать выбранные"
 
 #: manage/templates/manage/products/tabs/_assigned_related.html:17
 #: portlet/templatetags/lfs_portlets_tags.py:93
@@ -4035,14 +4006,6 @@ msgstr "Сопутствующие товары"
 msgid "Related products are shown to customers who view this product."
 msgstr ""
 "Сопутствующие товары показываются клиентам, которые смотрят этот товар."
-
-#: manage/templates/manage/products/tabs/_assigned_related.html:72
-msgid "No related products assigned."
-msgstr "Сопутствующие товары не назначены."
-
-#: manage/templates/manage/products/tabs/_assigned_related.html:73
-msgid "Select products from the left panel and add them as related products."
-msgstr "Выберите товары в левой колонке и добавьте их как сопутствующие."
 
 #: manage/templates/manage/products/tabs/_attachments.html:16
 #: manage/templates/manage/products/tabs/_images.html:32
@@ -4073,14 +4036,6 @@ msgstr "Добавить вложения"
 #: manage/templates/manage/products/tabs/_attachments.html:84
 msgid "Upload attachments"
 msgstr "Загрузить вложения"
-
-#: manage/templates/manage/products/tabs/_available_accessories.html:108
-msgid "Add as Accessories"
-msgstr "Добавить как аксессуары"
-
-#: manage/templates/manage/products/tabs/_available_related.html:108
-msgid "Add as Related"
-msgstr "Добавить как сопутствующие"
 
 #: manage/templates/manage/products/tabs/_categories.html:9
 msgid "Assigned categories"
