@@ -5687,6 +5687,70 @@ msgstr ""
 "Tu diseño se reemplaza por el predeterminado: todos los mosaicos, en sus "
 "posiciones y tamaños predeterminados."
 
+#, python-format
+msgid "%(counter)s property"
+msgid_plural "%(counter)s properties"
+msgstr[0] "%(counter)s propiedad"
+msgstr[1] "%(counter)s propiedades"
+
+#, python-format
+msgid "%(shown)s of %(total)s shown – type to narrow the list."
+msgstr "Se muestran %(shown)s de %(total)s – escriba para acotar la lista."
+
+msgid "Add property group"
+msgstr "Añadir grupo de propiedades"
+
+msgid "Edit property"
+msgstr "Editar propiedad"
+
+msgid "Edit property group"
+msgstr "Editar grupo de propiedades"
+
+msgid "New"
+msgstr "Nuevo"
+
+msgid "No matching property groups."
+msgstr "No hay grupos de propiedades coincidentes."
+
+msgid "No property groups assigned yet."
+msgstr "Todavía no hay grupos de propiedades asignados."
+
+msgid "Remove property groups"
+msgstr "Quitar grupos de propiedades"
+
+msgid "Removing a property group must be confirmed. Nothing has been saved."
+msgstr "Hay que confirmar la eliminación de un grupo de propiedades. No se ha guardado nada."
+
+msgid "Save and remove"
+msgstr "Guardar y quitar"
+
+msgid "Saving removes these property groups from the product:"
+msgstr "Al guardar se quitarán del producto estos grupos de propiedades:"
+
+#, python-format
+msgid "Show all %(counter)s option"
+msgid_plural "Show all %(counter)s options"
+msgstr[0] "Mostrar %(counter)s opción"
+msgstr[1] "Mostrar las %(counter)s opciones"
+
+msgid "Show fewer"
+msgstr "Mostrar menos"
+
+msgid "Undo"
+msgstr "Deshacer"
+
+msgid "Will be removed"
+msgstr "Se quitará"
+
+#, python-format
+msgid "deletes %(counter)s stored value"
+msgid_plural "deletes %(counter)s stored values"
+msgstr[0] "elimina %(counter)s valor guardado"
+msgstr[1] "elimina %(counter)s valores guardados"
+
+msgid "no stored values"
+msgstr "sin valores guardados"
+
 #: lfs/manage/templates/manage/properties/property.html
 msgid "Filter properties"
 msgstr "Filtrar propiedades"
@@ -6293,9 +6357,6 @@ msgstr "No se encontraron grupos de propiedades."
 #~ msgstr "Actualizar pasos"
 
 #~ msgid "Add property Group"
-#~ msgstr "Añadir grupo de propiedades"
-
-#~ msgid "Add property group"
 #~ msgstr "Añadir grupo de propiedades"
 
 #~ msgid "All properties are selected"

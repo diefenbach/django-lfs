@@ -5678,6 +5678,70 @@ msgstr ""
 "Uw indeling wordt vervangen door de standaardindeling: alle tegels op hun "
 "standaardplaatsen en in hun standaardformaten."
 
+#, python-format
+msgid "%(counter)s property"
+msgid_plural "%(counter)s properties"
+msgstr[0] "%(counter)s eigenschap"
+msgstr[1] "%(counter)s eigenschappen"
+
+#, python-format
+msgid "%(shown)s of %(total)s shown – type to narrow the list."
+msgstr "%(shown)s van %(total)s getoond – typ om de lijst te verkleinen."
+
+msgid "Add property group"
+msgstr "Eigenschapsgroep toevoegen"
+
+msgid "Edit property"
+msgstr "Eigenschap bewerken"
+
+msgid "Edit property group"
+msgstr "Eigenschapsgroep bewerken"
+
+msgid "New"
+msgstr "Nieuw"
+
+msgid "No matching property groups."
+msgstr "Geen passende eigenschapsgroepen."
+
+msgid "No property groups assigned yet."
+msgstr "Nog geen eigenschapsgroepen toegewezen."
+
+msgid "Remove property groups"
+msgstr "Eigenschapsgroepen verwijderen"
+
+msgid "Removing a property group must be confirmed. Nothing has been saved."
+msgstr "Het verwijderen van een eigenschapsgroep moet worden bevestigd. Er is niets opgeslagen."
+
+msgid "Save and remove"
+msgstr "Opslaan en verwijderen"
+
+msgid "Saving removes these property groups from the product:"
+msgstr "Bij het opslaan worden deze eigenschapsgroepen van het product verwijderd:"
+
+#, python-format
+msgid "Show all %(counter)s option"
+msgid_plural "Show all %(counter)s options"
+msgstr[0] "%(counter)s optie tonen"
+msgstr[1] "Alle %(counter)s opties tonen"
+
+msgid "Show fewer"
+msgstr "Minder tonen"
+
+msgid "Undo"
+msgstr "Ongedaan maken"
+
+msgid "Will be removed"
+msgstr "Wordt verwijderd"
+
+#, python-format
+msgid "deletes %(counter)s stored value"
+msgid_plural "deletes %(counter)s stored values"
+msgstr[0] "verwijdert %(counter)s opgeslagen waarde"
+msgstr[1] "verwijdert %(counter)s opgeslagen waarden"
+
+msgid "no stored values"
+msgstr "geen opgeslagen waarden"
+
 #: lfs/manage/templates/manage/properties/property.html
 msgid "Filter properties"
 msgstr "Eigenschappen filteren"
@@ -6163,9 +6227,6 @@ msgstr "Geen eigenschapgroepen gevonden."
 #~ msgstr "URL"
 
 #~ msgid "Add property Group"
-#~ msgstr "Voeg eigenschap groep toe"
-
-#~ msgid "Add property group"
 #~ msgstr "Voeg eigenschap groep toe"
 
 #~ msgid "Price (optional)"

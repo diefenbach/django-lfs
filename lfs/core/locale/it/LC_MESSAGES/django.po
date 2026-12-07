@@ -5694,6 +5694,70 @@ msgstr ""
 "Il tuo layout viene sostituito da quello predefinito: tutti i riquadri, "
 "nelle loro posizioni e dimensioni predefinite."
 
+#, python-format
+msgid "%(counter)s property"
+msgid_plural "%(counter)s properties"
+msgstr[0] "%(counter)s proprietà"
+msgstr[1] "%(counter)s proprietà"
+
+#, python-format
+msgid "%(shown)s of %(total)s shown – type to narrow the list."
+msgstr "%(shown)s di %(total)s mostrati – digita per restringere l’elenco."
+
+msgid "Add property group"
+msgstr "Aggiungi gruppo di proprietà"
+
+msgid "Edit property"
+msgstr "Modifica proprietà"
+
+msgid "Edit property group"
+msgstr "Modifica gruppo di proprietà"
+
+msgid "New"
+msgstr "Nuovo"
+
+msgid "No matching property groups."
+msgstr "Nessun gruppo di proprietà corrispondente."
+
+msgid "No property groups assigned yet."
+msgstr "Nessun gruppo di proprietà ancora assegnato."
+
+msgid "Remove property groups"
+msgstr "Rimuovi gruppi di proprietà"
+
+msgid "Removing a property group must be confirmed. Nothing has been saved."
+msgstr "La rimozione di un gruppo di proprietà deve essere confermata. Non è stato salvato nulla."
+
+msgid "Save and remove"
+msgstr "Salva e rimuovi"
+
+msgid "Saving removes these property groups from the product:"
+msgstr "Salvando, questi gruppi di proprietà verranno rimossi dal prodotto:"
+
+#, python-format
+msgid "Show all %(counter)s option"
+msgid_plural "Show all %(counter)s options"
+msgstr[0] "Mostra %(counter)s opzione"
+msgstr[1] "Mostra tutte le %(counter)s opzioni"
+
+msgid "Show fewer"
+msgstr "Mostra meno"
+
+msgid "Undo"
+msgstr "Annulla"
+
+msgid "Will be removed"
+msgstr "Verrà rimosso"
+
+#, python-format
+msgid "deletes %(counter)s stored value"
+msgid_plural "deletes %(counter)s stored values"
+msgstr[0] "elimina %(counter)s valore salvato"
+msgstr[1] "elimina %(counter)s valori salvati"
+
+msgid "no stored values"
+msgstr "nessun valore salvato"
+
 #: lfs/manage/templates/manage/properties/property.html
 msgid "Filter properties"
 msgstr "Filtra proprietà"
@@ -6256,9 +6320,6 @@ msgstr "Nessun gruppo di proprietà trovato."
 #~ msgstr "Aggiorna passi"
 
 #~ msgid "Add property Group"
-#~ msgstr "Aggiungi gruppo proprietà"
-
-#~ msgid "Add property group"
 #~ msgstr "Aggiungi gruppo proprietà"
 
 #, fuzzy

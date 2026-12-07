@@ -1,0 +1,60 @@
+// The Properties tab of a product (manage/products/tabs/_properties.html and its parts).
+
+// The list of property groups: the hint for no groups shows only while the list is empty; a group marked for removal
+// is struck through until the tab is saved, and the section of its values is faded (and disabled).
+#property-group-list:has(li) + .lfs-empty-hint,
+#property-group-list:not(:has(li)) {
+  display: none;
+}
+
+[data-assigned-property-group].is-removed > a {
+  opacity: 0.5;
+  text-decoration: line-through !important;
+}
+
+[data-property-group-section]:disabled {
+  opacity: 0.5;
+}
+
+// A property group's cards side by side on wide screens, one per use; the cards share the rows of the grid
+// (subgrid), so that a property is at the same height in every card.
+.lfs-value-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 992px) {
+  .lfs-value-grid {
+    grid-template-columns: repeat(var(--lfs-cards), minmax(0, 1fr));
+  }
+
+  .lfs-value-card {
+    display: grid;
+    grid-row: span var(--lfs-rows);
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+}
+
+// The options of a select field as checkboxes in columns; long names wrap inside their column. A list taller than
+// its box fades out at the bottom until it is scrolled to the end.
+.lfs-option-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  column-gap: 1rem;
+  max-height: 7.5rem;
+  overflow: auto;
+
+  .form-check {
+    min-width: 0;
+  }
+
+  .form-check-label {
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  &.is-clipped {
+    mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  }
+}

@@ -4434,7 +4434,7 @@ msgstr "Eigenschaftswerte"
 
 #: manage/templates/manage/products/tabs/_properties.html:248
 msgid "Please go to the variants to assign property values."
-msgstr "Bitte gehen sie zu Varianten um Eigenschaftswerte zuzuweisen"
+msgstr "Bitte gehen Sie zu den Varianten, um Eigenschaftswerte zuzuweisen."
 
 #: manage/templates/manage/products/tabs/_stock.html:8
 msgid "Dimensions & Weight"
@@ -5919,6 +5919,70 @@ msgstr "Produktart ändern"
 #: manage/templates/manage/dashboard/tiles/out_of_stock.html:8
 msgid "No product manages its stock amount."
 msgstr "Kein Produkt verwaltet seinen Lagerbestand."
+
+#, python-format
+msgid "%(counter)s property"
+msgid_plural "%(counter)s properties"
+msgstr[0] "%(counter)s Eigenschaft"
+msgstr[1] "%(counter)s Eigenschaften"
+
+#, python-format
+msgid "%(shown)s of %(total)s shown – type to narrow the list."
+msgstr "%(shown)s von %(total)s angezeigt – tippen Sie, um die Liste einzugrenzen."
+
+msgid "Add property group"
+msgstr "Eigenschaftsgruppe hinzufügen"
+
+msgid "Edit property"
+msgstr "Eigenschaft bearbeiten"
+
+msgid "Edit property group"
+msgstr "Eigenschaftsgruppe bearbeiten"
+
+msgid "New"
+msgstr "Neu"
+
+msgid "No matching property groups."
+msgstr "Keine passenden Eigenschaftsgruppen."
+
+msgid "No property groups assigned yet."
+msgstr "Noch keine Eigenschaftsgruppen zugeordnet."
+
+msgid "Remove property groups"
+msgstr "Eigenschaftsgruppen entfernen"
+
+msgid "Removing a property group must be confirmed. Nothing has been saved."
+msgstr "Das Entfernen einer Eigenschaftsgruppe muss bestätigt werden. Es wurde nichts gespeichert."
+
+msgid "Save and remove"
+msgstr "Speichern und entfernen"
+
+msgid "Saving removes these property groups from the product:"
+msgstr "Beim Speichern werden diese Eigenschaftsgruppen vom Produkt entfernt:"
+
+#, python-format
+msgid "Show all %(counter)s option"
+msgid_plural "Show all %(counter)s options"
+msgstr[0] "Alle %(counter)s Optionen anzeigen"
+msgstr[1] "Alle %(counter)s Optionen anzeigen"
+
+msgid "Show fewer"
+msgstr "Weniger anzeigen"
+
+msgid "Undo"
+msgstr "Rückgängig"
+
+msgid "Will be removed"
+msgstr "Wird entfernt"
+
+#, python-format
+msgid "deletes %(counter)s stored value"
+msgid_plural "deletes %(counter)s stored values"
+msgstr[0] "löscht %(counter)s gespeicherten Wert"
+msgstr[1] "löscht %(counter)s gespeicherte Werte"
+
+msgid "no stored values"
+msgstr "keine gespeicherten Werte"
 
 #: lfs/manage/templates/manage/properties/property.html
 msgid "Filter properties"

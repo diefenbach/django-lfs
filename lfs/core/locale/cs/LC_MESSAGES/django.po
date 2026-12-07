@@ -5682,6 +5682,73 @@ msgstr ""
 "Vaše rozložení bude nahrazeno výchozím: všechny dlaždice na svých výchozích "
 "místech a ve výchozích velikostech."
 
+#, python-format
+msgid "%(counter)s property"
+msgid_plural "%(counter)s properties"
+msgstr[0] "%(counter)s vlastnost"
+msgstr[1] "%(counter)s vlastnosti"
+msgstr[2] "%(counter)s vlastností"
+
+#, python-format
+msgid "%(shown)s of %(total)s shown – type to narrow the list."
+msgstr "Zobrazeno %(shown)s z %(total)s – pište pro zúžení seznamu."
+
+msgid "Add property group"
+msgstr "Přidat skupinu vlastností"
+
+msgid "Edit property"
+msgstr "Upravit vlastnost"
+
+msgid "Edit property group"
+msgstr "Upravit skupinu vlastností"
+
+msgid "New"
+msgstr "Nová"
+
+msgid "No matching property groups."
+msgstr "Žádné odpovídající skupiny vlastností."
+
+msgid "No property groups assigned yet."
+msgstr "Zatím nejsou přiřazeny žádné skupiny vlastností."
+
+msgid "Remove property groups"
+msgstr "Odebrat skupiny vlastností"
+
+msgid "Removing a property group must be confirmed. Nothing has been saved."
+msgstr "Odebrání skupiny vlastností je nutné potvrdit. Nic nebylo uloženo."
+
+msgid "Save and remove"
+msgstr "Uložit a odebrat"
+
+msgid "Saving removes these property groups from the product:"
+msgstr "Uložením se z produktu odeberou tyto skupiny vlastností:"
+
+#, python-format
+msgid "Show all %(counter)s option"
+msgid_plural "Show all %(counter)s options"
+msgstr[0] "Zobrazit %(counter)s možnost"
+msgstr[1] "Zobrazit všechny %(counter)s možnosti"
+msgstr[2] "Zobrazit všech %(counter)s možností"
+
+msgid "Show fewer"
+msgstr "Zobrazit méně"
+
+msgid "Undo"
+msgstr "Zpět"
+
+msgid "Will be removed"
+msgstr "Bude odebrána"
+
+#, python-format
+msgid "deletes %(counter)s stored value"
+msgid_plural "deletes %(counter)s stored values"
+msgstr[0] "smaže %(counter)s uloženou hodnotu"
+msgstr[1] "smaže %(counter)s uložené hodnoty"
+msgstr[2] "smaže %(counter)s uložených hodnot"
+
+msgid "no stored values"
+msgstr "žádné uložené hodnoty"
+
 #: lfs/manage/templates/manage/properties/property.html
 msgid "Filter properties"
 msgstr "Filtrovat vlastnosti"
@@ -6246,9 +6313,6 @@ msgstr "Nebyly nalezeny žádné skupiny vlastností."
 #~ msgstr "Aktualizovat krok"
 
 #~ msgid "Add property Group"
-#~ msgstr "Přidat skupinu vlastností"
-
-#~ msgid "Add property group"
 #~ msgstr "Přidat skupinu vlastností"
 
 #~ msgid "All properties are selected"
