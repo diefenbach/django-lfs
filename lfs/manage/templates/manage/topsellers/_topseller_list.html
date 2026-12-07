@@ -3,8 +3,8 @@
 <!-- Topseller Products Form -->
 <form id="topseller-update-form"
       hx-post="{% url 'lfs_manage_delete_topseller' %}"
-      hx-target="#topseller-list"
-      hx-select="#topseller-list"
+      hx-target="#product-lists"
+      hx-select="#product-lists"
       hx-swap="outerHTML">
     {% csrf_token %}
     <input type="hidden" name="keep-filters" value="1">

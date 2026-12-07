@@ -4,6 +4,7 @@ from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.core.paginator import EmptyPage, Paginator
 from django.db.models import Q
 from django.http import HttpResponse
+from django.urls import reverse
 from django.shortcuts import redirect
 from django.views.generic.base import RedirectView, TemplateView, View
 
@@ -137,7 +138,7 @@ class AddTopsellerView(PermissionRequiredMixin, RedirectView):
 
         _update_positions()
 
-        return redirect("lfs_manage_topseller")
+        return redirect(reverse("lfs_manage_topseller") + "?keep-filters=1")
 
 
 class RemoveTopsellerView(PermissionRequiredMixin, RedirectView):
@@ -162,7 +163,7 @@ class RemoveTopsellerView(PermissionRequiredMixin, RedirectView):
 
             _update_positions()
 
-        return redirect("lfs_manage_topseller")
+        return redirect(reverse("lfs_manage_topseller") + "?keep-filters=1")
 
 
 class SortTopsellerView(PermissionRequiredMixin, View):

@@ -903,6 +903,9 @@ class Product(models.Model):
             return categories
 
         object = self.get_parent()
+        if object is None:
+            # A variant whose parent is gone (Product.parent is SET_NULL) has no categories.
+            return []
 
         if with_parents:
             categories = []

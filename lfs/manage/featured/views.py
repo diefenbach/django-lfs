@@ -4,6 +4,7 @@ from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.core.paginator import EmptyPage, Paginator
 from django.db.models import Q
 from django.http import HttpResponse
+from django.urls import reverse
 from django.shortcuts import redirect
 from django.views.generic.base import TemplateView, RedirectView, View
 
@@ -136,7 +137,7 @@ class AddFeaturedView(PermissionRequiredMixin, RedirectView):
 
         _update_positions()
 
-        return redirect("lfs_manage_featured")
+        return redirect(reverse("lfs_manage_featured") + "?keep-filters=1")
 
 
 class RemoveFeaturedView(PermissionRequiredMixin, RedirectView):
@@ -160,7 +161,7 @@ class RemoveFeaturedView(PermissionRequiredMixin, RedirectView):
 
             _update_positions()
 
-        return redirect("lfs_manage_featured")
+        return redirect(reverse("lfs_manage_featured") + "?keep-filters=1")
 
 
 class SortFeaturedView(PermissionRequiredMixin, View):
