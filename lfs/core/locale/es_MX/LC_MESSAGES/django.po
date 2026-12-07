@@ -5687,6 +5687,68 @@ msgstr ""
 "Tu diseño se reemplaza por el predeterminado: todos los mosaicos, en sus "
 "posiciones y tamaños predeterminados."
 
+#: lfs/manage/templates/manage/properties/property.html
+msgid "Filter properties"
+msgstr "Filtrar propiedades"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property"
+msgid "Use"
+msgstr "Uso"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property"
+msgid "Type"
+msgstr "Tipo de campo"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Text"
+msgstr "Texto"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Number"
+msgstr "Número"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Select"
+msgstr "Selección"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "Property groups with this property · products that have it through these groups"
+msgstr "Grupos de propiedades con esta propiedad · productos que la tienen a través de estos grupos"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "%(counter)s group"
+msgid_plural "%(counter)s groups"
+msgstr[0] "%(counter)s grupo"
+msgstr[1] "%(counter)s grupos"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "%(counter)s product"
+msgid_plural "%(counter)s products"
+msgstr[0] "%(counter)s producto"
+msgstr[1] "%(counter)s productos"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Filter property groups"
+msgstr "Filtrar grupos de propiedades"
+
+#: lfs/manage/templates/manage/properties/property.html
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Without products"
+msgstr "Sin productos"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Without properties"
+msgstr "Sin propiedades"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "No property groups found."
+msgstr "No se encontraron grupos de propiedades."
+
 #~ msgid "Invoice Phone"
 #~ msgstr "Teléfono"
 

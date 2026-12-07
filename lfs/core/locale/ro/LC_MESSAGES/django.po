@@ -5692,6 +5692,70 @@ msgstr ""
 "Aspectul dumneavoastră este înlocuit cu cel implicit: toate dalele, în "
 "locurile și dimensiunile lor implicite."
 
+#: lfs/manage/templates/manage/properties/property.html
+msgid "Filter properties"
+msgstr "Filtrează proprietățile"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property"
+msgid "Use"
+msgstr "Utilizare"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property"
+msgid "Type"
+msgstr "Tip de câmp"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Text"
+msgstr "Text"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Number"
+msgstr "Număr"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Select"
+msgstr "Selecție"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "Property groups with this property · products that have it through these groups"
+msgstr "Grupuri de proprietăți cu această proprietate · produse care o au prin aceste grupuri"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "%(counter)s group"
+msgid_plural "%(counter)s groups"
+msgstr[0] "%(counter)s grup"
+msgstr[1] "%(counter)s grupuri"
+msgstr[2] "%(counter)s de grupuri"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "%(counter)s product"
+msgid_plural "%(counter)s products"
+msgstr[0] "%(counter)s produs"
+msgstr[1] "%(counter)s produse"
+msgstr[2] "%(counter)s de produse"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Filter property groups"
+msgstr "Filtrează grupurile de proprietăți"
+
+#: lfs/manage/templates/manage/properties/property.html
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Without products"
+msgstr "Fără produse"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Without properties"
+msgstr "Fără proprietăți"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "No property groups found."
+msgstr "Nu s-au găsit grupuri de proprietăți."
+
 #~ msgid "Invoice Phone"
 #~ msgstr "Telefon pentru factură"
 

@@ -5,7 +5,7 @@ from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
 from django.core.paginator import Paginator
-from django.db.models import Prefetch
+from django.db.models import Count, Prefetch, Q, QuerySet
 from django.forms import Form
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404
@@ -15,11 +15,23 @@ from django.views.generic import UpdateView, CreateView, DeleteView, RedirectVie
 
 from lfs.caching.listeners import invalidate_cache_group_id
 from lfs.catalog.models import Product, Property, PropertyGroup, PropertyOption
-from lfs.catalog.settings import PROPERTY_NUMBER_FIELD, PROPERTY_SELECT_FIELD
+from lfs.catalog.settings import PROPERTY_NUMBER_FIELD, PROPERTY_SELECT_FIELD, PROPERTY_TEXT_FIELD
 from lfs.core.signals import property_type_changed
 from lfs.core.utils import atof
 from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
 from lfs.manage.properties.forms import PropertyAddForm, PropertyDataForm
+
+# The filters of the property list beside the property pages, by the value of its ``show`` parameter.
+PROPERTY_FILTERS: Dict[str, Q] = {
+    "variants": Q(variants=True),
+    "filterable": Q(filterable=True),
+    "configurable": Q(configurable=True),
+    "display_on_product": Q(display_on_product=True),
+    "text": Q(type=PROPERTY_TEXT_FIELD),
+    "number": Q(type=PROPERTY_NUMBER_FIELD),
+    "select": Q(type=PROPERTY_SELECT_FIELD),
+    "without_products": Q(product_count=0),
+}
 
 
 class ManagePropertiesView(PermissionRequiredMixin, RedirectView):
@@ -45,17 +57,22 @@ class PropertyNavigationMixin:
         """Gets the Property object."""
         return get_object_or_404(Property, pk=self.kwargs["id"])
 
-    def get_properties_queryset(self):
-        """Returns filtered Properties based on search parameter."""
-        queryset = Property.objects.filter(local=False).order_by("name")
+    def get_properties_queryset(self) -> "QuerySet[Property]":
+        """Return the global properties of the sidebar by name, matching the search query (``q``, in name or title)
+        and the filter (``show``, see ``PROPERTY_FILTERS``; an unknown one is ignored), each with the number of
+        groups it is in (``group_count``) and of the products that have it through these groups, each counted once
+        (``product_count``)."""
+        queryset = Property.objects.filter(local=False).annotate(
+            group_count=Count("groups", distinct=True),
+            product_count=Count("groups__products", distinct=True),
+        )
         search_query = self.request.GET.get("q", "").strip()
-
         if search_query:
-            from django.db.models import Q
-
             queryset = queryset.filter(Q(name__icontains=search_query) | Q(title__icontains=search_query))
-
-        return queryset
+        lookup = PROPERTY_FILTERS.get(self.request.GET.get("show", ""))
+        if lookup is not None:
+            queryset = queryset.filter(lookup)
+        return queryset.order_by("name", "pk")
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
         """Extends context with navigation and Property."""
@@ -72,10 +89,15 @@ class PropertyNavigationMixin:
         )
         return ctx
 
+    def _list_query(self) -> str:
+        """Return the query string (with ``?``) that keeps the search and the filter of the sidebar, or ``""``."""
+        params = {key: self.request.GET.get(key, "").strip() for key in ("q", "show")}
+        params = {key: value for key, value in params.items() if value}
+        return "?" + urlencode(params) if params else ""
+
     def _get_tabs(self, property: Property) -> List[Tuple[str, str]]:
-        """Returns the key and URL of each tab, keeping the search of the sidebar."""
-        search_query = self.request.GET.get("q", "").strip()
-        suffix = "?" + urlencode({"q": search_query}) if search_query else ""
+        """Returns the key and URL of each tab, keeping the search and the filter of the sidebar."""
+        suffix = self._list_query()
         return [
             (key, reverse(url_name, kwargs={"id": property.pk}) + suffix)
             for key, url_name in [
@@ -86,14 +108,13 @@ class PropertyNavigationMixin:
         ]
 
     def _get_navigation_context(self, property: Property) -> Dict[str, Any]:
-        """Returns navigation context data."""
-        properties = self.get_properties_queryset()
-
+        """Return the sidebar's properties, its search, its filter and the query string its links keep."""
         return {
             "property": property,
-            "properties": properties,
-            "page": properties,  # Use properties directly instead of paginated page
+            "properties": self.get_properties_queryset(),
             "search_query": self.request.GET.get("q", ""),
+            "show": self.request.GET.get("show", ""),
+            "list_query": self._list_query(),
         }
 
 
