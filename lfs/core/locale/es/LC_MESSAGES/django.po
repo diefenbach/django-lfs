@@ -5675,6 +5675,14 @@ msgstr "Cambiar tipo"
 msgid "No product manages its stock amount."
 msgstr "Ningún producto gestiona su cantidad de estoc."
 
+#: manage/templates/manage/dashboard/dashboard.html:27
+msgid ""
+"Your layout is replaced by the default one: all tiles, in their default "
+"places and sizes."
+msgstr ""
+"Su diseño se sustituye por el predeterminado: todos los mosaicos, en sus "
+"posiciones y tamaños predeterminados."
+
 #, fuzzy
 #~ msgid "Default template"
 #~ msgstr "Valores por defecto"

@@ -5686,6 +5686,14 @@ msgstr "Cambia tipo"
 msgid "No product manages its stock amount."
 msgstr "Nessun prodotto gestisce la propria quantità di magazzino."
 
+#: manage/templates/manage/dashboard/dashboard.html:27
+msgid ""
+"Your layout is replaced by the default one: all tiles, in their default "
+"places and sizes."
+msgstr ""
+"Il tuo layout viene sostituito da quello predefinito: tutti i riquadri, "
+"nelle loro posizioni e dimensioni predefinite."
+
 #~ msgid "Default Shop Locale"
 #~ msgstr "Negozio locale di Default "
 

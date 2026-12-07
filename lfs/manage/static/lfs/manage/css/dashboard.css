@@ -1,6 +1,7 @@
 /* The dashboard: a grid of 4 columns on windows from 992 pixels (laptops and wider), in which every tile stands in
-   its own cell (--row, --col) and takes --span columns; cells may stay free. On narrower windows the tiles follow
-   each other in reading order: on 2 columns a tile wider than one column takes the whole row. */
+   its own cell (--row, --col) and takes --span columns and --rowspan rows; cells may stay free. All rows are as high
+   as a tile with a number needs, so tiles of the same height line up. On narrower windows the tiles follow each other
+   in reading order, each as high as its content: on 2 columns a tile wider than one column takes the whole row. */
 .dashboard-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -17,8 +18,8 @@
     padding-bottom: 3rem;
 }
 
-/* In the customize mode a tile is dragged by any place, and resized by its left and right edges (on the grid of 4
-   columns only); its links and buttons do not lead away then. */
+/* In the customize mode a tile is dragged by any place, and resized by its four edges (on the grid of 4 columns
+   only); its links and buttons do not lead away then. */
 .dashboard-editing .dashboard-cell[data-key] {
     position: relative;
     cursor: grab;
@@ -46,11 +47,47 @@
 @media (min-width: 992px) {
     .dashboard-grid {
         grid-template-columns: repeat(4, 1fr);
+        grid-auto-rows: 12.5rem;
     }
 
     .dashboard-cell {
-        grid-row: var(--row);
+        grid-row: var(--row) / span var(--rowspan);
         grid-column: var(--col) / span var(--span);
+    }
+
+    /* Content that does not fit its tile scrolls inside the body of the card (lists show as many entries as fit, see
+       dashboard.js, so this is left for an opened table of a chart's values). */
+    .dashboard-cell .card-body {
+        min-height: 0;
+        overflow-y: auto;
+    }
+
+    /* A chart fills the height of its tile: its columns grow taller, its axes and legend keep their size. */
+    .dashboard-cell .card-body:has(> .dashboard-chart) {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .dashboard-chart {
+        flex: 1 1 auto;
+        min-height: 6rem;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .dashboard-chart > :first-child {
+        flex: 1 1 auto;
+        min-height: 0;
+    }
+
+    .dashboard-chart > :first-child .flex-grow-1 {
+        position: relative;
+    }
+
+    .dashboard-chart > :first-child svg {
+        position: absolute;
+        inset: 0;
+        height: 100%;
     }
 
     .dashboard-resize-edge {
@@ -69,6 +106,22 @@
 
     .dashboard-resize-edge[data-edge="end"] {
         right: -0.75rem;
+    }
+
+    .dashboard-resize-edge:is([data-edge="top"], [data-edge="bottom"]) {
+        left: 0;
+        width: 100%;
+        height: 1.5rem;
+        cursor: ns-resize;
+    }
+
+    .dashboard-resize-edge[data-edge="top"] {
+        top: -0.75rem;
+    }
+
+    .dashboard-resize-edge[data-edge="bottom"] {
+        top: auto;
+        bottom: -0.75rem;
     }
 
     /* While a tile is resized it lies above the others, its new extent outlined, and the tiles it covers shrink to
@@ -119,10 +172,39 @@
     opacity: 0.4;
 }
 
-.dashboard-cell.dashboard-drop-target {
+.dashboard-cell.dashboard-drop-target,
+.dashboard-cell.dashboard-highlight {
     outline: 2px dashed var(--bs-primary);
     outline-offset: 2px;
     border-radius: var(--bs-border-radius);
+}
+
+/* A switch of the sidebar under the pointer or with the keyboard focus is marked, and so is its tile in the grid
+   (dashboard.js), when it is switched on. */
+/* Each switch is a row of its own, as in a flush list group: a thin line between the rows, and the background of the
+   row under the pointer reaching a little beyond the switch and its label. The label fills the row, so a click
+   anywhere right of the switch toggles it. */
+#dashboard-switches .form-check {
+    margin: 0 -0.5rem;
+    padding: 0 0.5rem 0 calc(2.5em + 0.5rem);
+    border-bottom: var(--bs-border-width) solid var(--bs-border-color-translucent);
+}
+
+#dashboard-switches .form-check:last-child {
+    border-bottom: 0;
+}
+
+#dashboard-switches .form-check-input {
+    margin-top: calc(0.25em + 0.5rem);
+}
+
+#dashboard-switches .form-check-label {
+    display: block;
+    padding-block: 0.5rem;
+}
+
+#dashboard-switches .form-check:is(:hover, :has(:focus-visible)) {
+    background-color: var(--bs-tertiary-bg);
 }
 
 /* The sidebar slides in from the right when the customize mode opens and out again on Done. It slides by its

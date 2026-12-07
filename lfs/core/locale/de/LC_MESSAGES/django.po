@@ -3141,10 +3141,10 @@ msgstr "Schließen"
 #: manage/templates/manage/dashboard/dashboard.html:27
 msgid ""
 "Your layout is replaced by the default one: all tiles, in their default "
-"places and widths."
+"places and sizes."
 msgstr ""
 "Ihr Layout wird durch das Standard-Layout ersetzt: alle Kacheln an ihren "
-"Standardplätzen und in ihren Standardbreiten."
+"Standardplätzen und in ihren Standardgrößen."
 
 #: manage/templates/manage/dashboard/dashboard.html:32
 msgid "Restore default"
@@ -3153,7 +3153,7 @@ msgstr "Standard wiederherstellen"
 #: manage/templates/manage/dashboard/grid.html:10
 #: manage/templates/manage/dashboard/grid.html:11
 msgid "Drag to resize"
-msgstr "Zum Ändern der Breite ziehen"
+msgstr "Zum Ändern der Größe ziehen"
 
 #: manage/templates/manage/dashboard/grid.html:14
 msgid "No tiles are shown. Switch them on under Customize."

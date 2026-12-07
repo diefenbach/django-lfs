@@ -5684,6 +5684,14 @@ msgstr "Schimbă tipul"
 msgid "No product manages its stock amount."
 msgstr "Niciun produs nu își administrează stocul."
 
+#: manage/templates/manage/dashboard/dashboard.html:27
+msgid ""
+"Your layout is replaced by the default one: all tiles, in their default "
+"places and sizes."
+msgstr ""
+"Aspectul dumneavoastră este înlocuit cu cel implicit: toate dalele, în "
+"locurile și dimensiunile lor implicite."
+
 #~ msgid "Invoice Phone"
 #~ msgstr "Telefon pentru factură"
 

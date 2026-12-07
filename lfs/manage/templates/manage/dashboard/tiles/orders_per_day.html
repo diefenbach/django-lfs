@@ -4,7 +4,7 @@
         <h3 class="h6 card-title mb-0" id="orders-chart-title">{{ tile.title }}</h3>
     </div>
     <div class="card-body">
-        <div id="orders-chart">
+        <div id="orders-chart" class="dashboard-chart">
         {# The value axis sits next to the chart only, so its labels line up with the grid lines. #}
         <div class="d-flex">
             {# The value axis: labels at the best day of both years, half of it and zero, level with the grid lines (6, 30 and 54 of 60). #}
@@ -14,18 +14,18 @@
                 <span class="position-absolute end-0 text-nowrap" style="top: 90%; transform: translateY(-50%);">0</span>
             </div>
             <div class="flex-grow-1">
-                <svg role="img" aria-labelledby="orders-chart-title" viewBox="0 0 600 60" width="100%" class="d-block">
-                    <line x1="0" y1="6" x2="600" y2="6" stroke="var(--bs-border-color)" stroke-width="0.5" stroke-dasharray="3 3"/>
-                    <line x1="0" y1="30" x2="600" y2="30" stroke="var(--bs-border-color)" stroke-width="0.5" stroke-dasharray="3 3"/>
+                <svg role="img" aria-labelledby="orders-chart-title" viewBox="0 0 600 60" preserveAspectRatio="none" width="100%" class="d-block">
+                    <line x1="0" y1="6" x2="600" y2="6" stroke="var(--bs-border-color)" stroke-width="0.5" vector-effect="non-scaling-stroke" stroke-dasharray="3 3"/>
+                    <line x1="0" y1="30" x2="600" y2="30" stroke="var(--bs-border-color)" stroke-width="0.5" vector-effect="non-scaling-stroke" stroke-dasharray="3 3"/>
                     {# Each day two columns, as the months of the revenue: the previous year's on the left, this year's on the right. #}
                     {% for day in data.chart.days %}
                     <g>
                         <title>{{ day.day|date:"D" }}, {{ day.day|date:"SHORT_DATE_FORMAT" }}: {{ day.orders }} ({% trans 'Previous year' %}: {{ day.previous }})</title>
-                        <rect class="previous-year" x="{{ day.x|add:2 }}" y="{{ day.previous_y }}" width="8" height="{{ day.previous_height }}" fill="var(--bs-secondary-bg)" stroke="var(--bs-secondary-color)" stroke-width="0.5"/>
+                        <rect class="previous-year" x="{{ day.x|add:2 }}" y="{{ day.previous_y }}" width="8" height="{{ day.previous_height }}" fill="var(--bs-secondary-bg)" stroke="var(--bs-secondary-color)" stroke-width="0.5" vector-effect="non-scaling-stroke"/>
                         <rect class="this-year" x="{{ day.x|add:10 }}" y="{{ day.y }}" width="8" height="{{ day.height }}" fill="var(--bs-primary)"/>
                     </g>
                     {% endfor %}
-                    <line x1="0" y1="54" x2="600" y2="54" stroke="var(--bs-border-color)" stroke-width="1"/>
+                    <line x1="0" y1="54" x2="600" y2="54" stroke="var(--bs-border-color)" stroke-width="1" vector-effect="non-scaling-stroke"/>
                 </svg>
             </div>
         </div>

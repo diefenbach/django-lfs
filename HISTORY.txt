@@ -13,12 +13,24 @@ Added
 * Management: a dashboard tile ``Quick links`` with links to ``Orders``, ``Products`` and ``Categories``; it is
   shown by default. Users who customized their dashboard before see it switched off and can switch it on in the
   customize mode.
+* Management: dashboard tiles have a height of one to three rows, which each user changes in the customize mode by
+  dragging the top or bottom edge of a tile, as the width by its side edges. All rows of the grid are equally high; a chart
+  fills the height of its tile and a list shows as many entries as fit.
+* Management: in the customize mode of the dashboard, pointing at a switch in the sidebar (or focusing it with the
+  keyboard) marks its tile in the grid with a dashed frame.
 
 Changed
 
 * Management: a calmer header. The shop name at the left edge leads to the shop in a new tab, with an arrow icon
   after it; ``Go to shop`` and the quick links are gone from the header (the quick links are now a dashboard tile).
   The help and the user menu show their names on windows from 1400 pixels wide.
+* Management: a new default layout of the dashboard, the daily work first and the revenue below it: the greeting,
+  the latest orders and the open orders (two rows high) at the top, then a row with the reviews to moderate, out of
+  stock, the due rating mails and the quick links, a row with the revenue figures and the average order value, and the
+  two charts (two rows high) at the bottom; no tile is stretched and no cell stays free. The sidebar of the customize
+  mode lists the tiles in this order, each switch on a row of its own with a line between the rows. A layout
+  customized before gets the default heights: each of its rows becomes as high as its highest tile, and the tiles keep
+  their order and columns.
 * Management: the dashboard tile ``Out of stock`` is shown also when no product manages its stock amount, and then
   says so; before, it stayed hidden although it was switched on.
 * Management: the management has colours of its own, the same in every shop: a pine header with a yellow line and a

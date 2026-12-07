@@ -5591,6 +5591,12 @@ msgstr "更改类型"
 msgid "No product manages its stock amount."
 msgstr "没有商品启用库存管理。"
 
+#: manage/templates/manage/dashboard/dashboard.html:27
+msgid ""
+"Your layout is replaced by the default one: all tiles, in their default "
+"places and sizes."
+msgstr "您的布局将被默认布局替换：所有磁贴都在其默认位置并采用默认大小。"
+
 #~ msgid "Invoice Phone"
 #~ msgstr "电话"
 

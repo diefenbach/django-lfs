@@ -36,20 +36,30 @@ into a button that opens the menus and links, with their names; the shop name st
 Customizing the dashboard
 =========================
 
-Each user lays out their own dashboard: which tiles they see, where and how wide; this changes only their own
-dashboard. On a wide screen (from 992 pixels, as on a laptop) the dashboard is a grid of four columns, in which
-every tile has its place and takes one to four columns. Cells may stay free, and the tiles do not move up into them.
-On narrower screens the tiles follow each other in the order of the grid, row by row: on a medium screen a tile of one column takes half the
-width and a wider one the whole width; on a small screen every tile takes the whole width.
+Each user lays out their own dashboard: which tiles they see, where, how wide and how high; this changes only their
+own dashboard. On a wide screen (from 992 pixels, as on a laptop) the dashboard is a grid of four columns and rows of
+the same height, in which every tile has its place and takes one to four columns and one to three rows. Cells may
+stay free, and the tiles do not move up into them. A chart fills the height of its tile, and a list shows as many of
+its entries as fit into it; other content that does not fit can be scrolled inside the tile. On narrower screens the
+tiles follow each other in the order of the grid, row by row, each as high as its content: on a medium screen a tile
+of one column takes half the width and a wider one the whole width; on a small screen every tile takes the whole
+width.
 
 Until a user customizes it, the dashboard shows the tiles described below, except those marked "Off by default",
-which are off until you switch them on: the greeting at the top left, the charts and lists two columns wide, and the
-two charts side by side in the third row.
+which are off until you switch them on. The daily work comes first, the revenue below it. In the first two rows the
+greeting, the latest orders (two columns wide) and the open orders; in the third row the reviews to moderate, out of
+stock, the due rating mails and the quick links; in the fourth row the revenue of today, this month and this year and
+the average order value; in the fifth and sixth row the two charts side by side, each two columns wide. Tiles with a
+number take one row, the others two. No tile is stretched and no cell stays free.
 
 ``Customize``
     At the top right of the dashboard, where it stays while you scroll: switches into the customize mode. A sidebar on the right lists every tile
     with a switch. On a wide screen the free cells of the grid are shown as tinted, dashed boxes, and the edges of
     the tiles can be dragged.
+
+Finding a tile
+    Point at an entry in the sidebar, or move the keyboard focus to its switch: the entry gets a grey background, and
+    when the tile is switched on, a dashed frame marks it in the grid.
 
 Switching tiles on and off
     In the sidebar. The dashboard changes at once: a tile you switch on goes into the first free cells it fits
@@ -58,8 +68,8 @@ Switching tiles on and off
 
 Moving
     Drag a tile by any place onto another tile or onto a free cell. Dropped on another tile, the two swap their
-    places and their widths: a wide tile dropped on a small one becomes small, and the small one wide. Change the
-    widths afterwards if you like. Dropped on a free cell, the tile keeps its width and stands there, and its old
+    places and their sizes: a large tile dropped on a small one becomes small, and the small one large. Change the
+    sizes afterwards if you like. Dropped on a free cell, the tile keeps its size and stands there, and its old
     cells stay free; a tile dropped so far to the right that it would reach out of the grid moves to the left until
     it fits. A tile in its way moves into its old place if it fits there, or else to the next free cells behind its
     own place. Every change is saved at once.
@@ -73,8 +83,18 @@ Width
     it loses, and one that loses all its cells moves on to the next free cells behind its place, into a new row at
     the bottom when there are none. The cells a tile no longer takes stay free.
 
+Height
+    Drag the bottom or top edge of a tile (on a wide screen); the pointer turns into a vertical double arrow there. A
+    tile one row high in the first row of the grid has no top edge, as it can neither grow nor shrink there. The
+    dragged edge reaches the row the pointer is in, and the other edge stays where it is: dragged up, the top edge
+    makes the tile grow into the rows above, dragged down it makes the tile shorter from the top. A tile takes one to
+    three rows. While you drag, a dashed frame shows the new height, and the tiles above or below it show what happens
+    to them, as for the width: a tile standing in the cells the dragged tile now takes gets lower by the rows it loses
+    (or narrower, when only some of its columns are covered), and one that loses all its cells, or would fall apart,
+    moves on to the next free cells behind its place.
+
 ``Default``
-    At the bottom of the sidebar: restores the default tiles in their default places and widths, and the threshold
+    At the bottom of the sidebar: restores the default tiles in their default places and sizes, and the threshold
     of ``Low stock``, after you confirm it with ``Restore default``.
 
 ``Done``

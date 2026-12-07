@@ -5674,6 +5674,14 @@ msgstr "Změnit typ"
 msgid "No product manages its stock amount."
 msgstr "Žádný produkt nespravuje své skladové zásoby."
 
+#: manage/templates/manage/dashboard/dashboard.html:27
+msgid ""
+"Your layout is replaced by the default one: all tiles, in their default "
+"places and sizes."
+msgstr ""
+"Vaše rozložení bude nahrazeno výchozím: všechny dlaždice na svých výchozích "
+"místech a ve výchozích velikostech."
+
 #~ msgid "Default Shop Locale"
 #~ msgstr "Výchozí národní nastavení"
 

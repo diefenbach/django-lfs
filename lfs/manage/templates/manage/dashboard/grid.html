@@ -1,19 +1,22 @@
 {% load i18n %}
-{# The grid of the dashboard: each tile in its cell (row and column of its first cell, counted from 1 in CSS). In the #}
-{# customize mode (editing) the tiles can be dragged anywhere and resized by their left and right edges, and the #}
-{# free cells are shown to drop a tile on; dashboard.js posts a drop to data-move-url and a new width to data-resize-url. See dashboard.css for the layout on narrow windows. #}
-<div id="dashboard-grid" class="dashboard-grid{% if editing %} dashboard-editing{% endif %}"{% if editing %} data-move-url="{% url 'lfs_manage_dashboard_move' %}" data-resize-url="{% url 'lfs_manage_dashboard_resize' %}"{% endif %}>
+{# The grid of the dashboard: each tile in its cell (row and column of its top left cell, counted from 1 in CSS), #}
+{# --span columns wide and --rowspan rows high. In the customize mode (editing) the tiles can be dragged anywhere #}
+{# and resized by their four edges, and the free cells are shown to drop a tile on; dashboard.js #}
+{# posts a drop to data-move-url and a new size to data-resize-url. See dashboard.css for the layout on narrow windows. #}
+<div id="dashboard-grid" class="dashboard-grid{% if editing %} dashboard-editing{% endif %}"{% if editing %} data-move-url="{% url 'lfs_manage_dashboard_move' %}" data-resize-url="{% url 'lfs_manage_dashboard_resize' %}" data-max-height="{{ max_height }}"{% endif %}>
     {% if editing %}{% csrf_token %}{% endif %}
     {% for item in tiles %}
-    <div class="dashboard-cell{% if item.width > 1 %} dashboard-cell-wide{% endif %}" data-key="{{ item.tile.key }}"{% if editing %} draggable="true"{% endif %} data-row="{{ item.row }}" data-col="{{ item.col }}" style="--row: {{ item.row|add:1 }}; --col: {{ item.col|add:1 }}; --span: {{ item.width }};">
+    <div class="dashboard-cell{% if item.width > 1 %} dashboard-cell-wide{% endif %}" data-key="{{ item.tile.key }}"{% if editing %} draggable="true"{% endif %} data-row="{{ item.row }}" data-col="{{ item.col }}" style="--row: {{ item.row|add:1 }}; --col: {{ item.col|add:1 }}; --span: {{ item.width }}; --rowspan: {{ item.height }};">
         {% include item.tile.template with tile=item.tile data=item.data %}
         {% if editing and item.start_edge %}<span class="dashboard-resize-edge" data-edge="start" title="{% trans 'Drag to resize' %}" aria-hidden="true"></span>{% endif %}
         {% if editing and item.end_edge %}<span class="dashboard-resize-edge" data-edge="end" title="{% trans 'Drag to resize' %}" aria-hidden="true"></span>{% endif %}
+        {% if editing and item.top_edge %}<span class="dashboard-resize-edge" data-edge="top" title="{% trans 'Drag to resize' %}" aria-hidden="true"></span>{% endif %}
+        {% if editing %}<span class="dashboard-resize-edge" data-edge="bottom" title="{% trans 'Drag to resize' %}" aria-hidden="true"></span>{% endif %}
     </div>
     {% empty %}
     <p class="text-muted dashboard-empty">{% trans 'No tiles are shown. Switch them on under Customize.' %}</p>
     {% endfor %}
     {% for row, col in free_cells %}
-    <div class="dashboard-cell dashboard-free-cell" data-row="{{ row }}" data-col="{{ col }}" style="--row: {{ row|add:1 }}; --col: {{ col|add:1 }}; --span: 1;"></div>
+    <div class="dashboard-cell dashboard-free-cell" data-row="{{ row }}" data-col="{{ col }}" style="--row: {{ row|add:1 }}; --col: {{ col|add:1 }}; --span: 1; --rowspan: 1;"></div>
     {% endfor %}
 </div>

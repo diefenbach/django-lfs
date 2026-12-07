@@ -5679,6 +5679,14 @@ msgstr "Cambiar tipo"
 msgid "No product manages its stock amount."
 msgstr "Ningún producto gestiona su inventario."
 
+#: manage/templates/manage/dashboard/dashboard.html:27
+msgid ""
+"Your layout is replaced by the default one: all tiles, in their default "
+"places and sizes."
+msgstr ""
+"Tu diseño se reemplaza por el predeterminado: todos los mosaicos, en sus "
+"posiciones y tamaños predeterminados."
+
 #~ msgid "Invoice Phone"
 #~ msgstr "Teléfono"
 
