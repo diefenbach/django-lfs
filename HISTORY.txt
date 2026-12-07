@@ -10,16 +10,20 @@ Added
   Data tab. Nothing is deleted: the variants of a product with variants stay stored, and switching back shows them
   again. Before the type of a product with variants changes, the manager confirms it in a dialog that names the
   number of variants.
+* Management: a dashboard tile ``Quick links`` with links to ``Orders``, ``Products`` and ``Categories``; it is
+  shown by default. Users who customized their dashboard before see it switched off and can switch it on in the
+  customize mode.
 
 Changed
 
+* Management: a calmer header. The shop name at the left edge leads to the shop in a new tab, with an arrow icon
+  after it; ``Go to shop`` and the quick links are gone from the header (the quick links are now a dashboard tile).
+  The help and the user menu show their names on windows from 1400 pixels wide.
 * Management: the dashboard tile ``Out of stock`` is shown also when no product manages its stock amount, and then
   says so; before, it stayed hidden although it was switched on.
 * Management: the management has colours of its own, the same in every shop: a pine header with a yellow line and a
   pine footer, and pine as the accent of buttons and active states. It no longer takes the accent of the default
   shop theme.
-* Management: on a window from 1800 pixels wide the header shows the names of ``Go to shop``, the quick links, the
-  help and the user menu again next to their icons; narrower windows keep only the icons.
 * Shop: the variants of a product that is no longer a product with variants are not shown, found or sold: their
   pages are not found, they cannot be added to the cart, the topseller portlet leaves them out, and the search no
   longer finds the product through their texts. One already in a cart is left out of the cart and the order, as

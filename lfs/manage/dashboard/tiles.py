@@ -119,6 +119,10 @@ def _low_stock(request: HttpRequest) -> Mapping[str, object]:
     }
 
 
+def _quick_links(request: HttpRequest) -> Mapping[str, object]:
+    return {}  # the links are fixed in the template
+
+
 def _top_products(request: HttpRequest) -> Mapping[str, object]:
     return {"products": services.get_top_products()}
 
@@ -181,6 +185,7 @@ TILES: list[Tile] = [
         _new_customers,
     ),
     Tile("latest-orders", _("Latest orders"), _SNIPPETS + "latest_orders.html", _latest_orders, default=True, width=2),
+    Tile("quick-links", _("Quick links"), _SNIPPETS + "quick_links.html", _quick_links, default=True),
     Tile(
         "top-products",
         _("Top products of the last 30 days"),
