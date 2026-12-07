@@ -2680,18 +2680,6 @@ msgstr "Kategorie se nepodařilo seřadit."
 msgid "Assigned Products"
 msgstr "Přiřazené produkty"
 
-#: manage/templates/manage/categories/tabs/_assigned_products.html:65
-msgid "No products assigned to this category."
-msgstr "K této kategorii nejsou přiřazeny žádné produkty."
-
-#: manage/templates/manage/categories/tabs/_assigned_products.html:66
-msgid "Select products from the left panel and add them to this category."
-msgstr "Vyberte produkty v levém panelu a přidejte je do této kategorie."
-
-#: manage/templates/manage/categories/tabs/_assigned_products.html:76
-msgid "Remove from Category"
-msgstr "Odebrat z kategorie"
-
 #: manage/templates/manage/categories/tabs/_available_products.html:71
 #: manage/templates/manage/discounts/tabs/_available_products.html:71
 #: manage/templates/manage/featured/_products_list.html:66
@@ -2711,10 +2699,6 @@ msgstr "Nebyly nalezeny žádné produkty"
 #: manage/templates/manage/products/tabs/_available_related.html:100
 msgid "Try adjusting your search or filter criteria."
 msgstr "Upravte vyhledávání nebo filtry."
-
-#: manage/templates/manage/categories/tabs/_available_products.html:80
-msgid "Add to Category"
-msgstr "Přidat do kategorie"
 
 #: manage/templates/manage/categories/tabs/_data.html:12
 #: manage/templates/manage/manufacturers/tabs/_data.html:12
@@ -5732,6 +5716,25 @@ msgstr "Bez vlastností"
 #: lfs/manage/templates/manage/property_groups/property_group.html
 msgid "No property groups found."
 msgstr "Nebyly nalezeny žádné skupiny vlastností."
+
+#: manage/categories/views.py:252
+msgid "The products of the category have been saved."
+msgstr "Produkty kategorie byly uloženy."
+
+#: manage/categories/views.py:271
+msgid "Products of this category"
+msgstr "Produkty této kategorie"
+
+#: manage/categories/views.py:273
+msgid ""
+"The products shown in this category. The shop sorts them, so they are not "
+"sorted here."
+msgstr ""
+"Produkty zobrazené v této kategorii. Obchod je řadí sám, proto se zde neřadí."
+
+#: manage/templates/manage/categories/tabs/_products.html:18
+msgid "Search the products of this category"
+msgstr "Hledat produkty této kategorie"
 
 #~ msgid "Default Shop Locale"
 #~ msgstr "Výchozí národní nastavení"

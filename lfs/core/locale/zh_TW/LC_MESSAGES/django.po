@@ -2663,18 +2663,6 @@ msgstr "無法對分類進行排序。"
 msgid "Assigned Products"
 msgstr "已分配的商品"
 
-#: manage/templates/manage/categories/tabs/_assigned_products.html:65
-msgid "No products assigned to this category."
-msgstr "此分類中沒有分配商品。"
-
-#: manage/templates/manage/categories/tabs/_assigned_products.html:66
-msgid "Select products from the left panel and add them to this category."
-msgstr "請在左側欄中選擇商品並將其添加到此分類。"
-
-#: manage/templates/manage/categories/tabs/_assigned_products.html:76
-msgid "Remove from Category"
-msgstr "從分類中移除"
-
 #: manage/templates/manage/categories/tabs/_available_products.html:71
 #: manage/templates/manage/discounts/tabs/_available_products.html:71
 #: manage/templates/manage/featured/_products_list.html:66
@@ -2694,10 +2682,6 @@ msgstr "未找到所需商品"
 #: manage/templates/manage/products/tabs/_available_related.html:100
 msgid "Try adjusting your search or filter criteria."
 msgstr "請調整您的搜索或篩選條件。"
-
-#: manage/templates/manage/categories/tabs/_available_products.html:80
-msgid "Add to Category"
-msgstr "添加到分類"
 
 #: manage/templates/manage/categories/tabs/_data.html:12
 #: manage/templates/manage/manufacturers/tabs/_data.html:12
@@ -5640,6 +5624,24 @@ msgstr "沒有屬性"
 #: lfs/manage/templates/manage/property_groups/property_group.html
 msgid "No property groups found."
 msgstr "找不到屬性群組。"
+
+#: manage/categories/views.py:252
+msgid "The products of the category have been saved."
+msgstr "分類的商品已儲存。"
+
+#: manage/categories/views.py:271
+msgid "Products of this category"
+msgstr "此分類的商品"
+
+#: manage/categories/views.py:273
+msgid ""
+"The products shown in this category. The shop sorts them, so they are not "
+"sorted here."
+msgstr "此分類中顯示的商品。商店會自動排序，因此這裡不排序。"
+
+#: manage/templates/manage/categories/tabs/_products.html:18
+msgid "Search the products of this category"
+msgstr "搜尋此分類的商品"
 
 #~ msgid "Invoice Phone"
 #~ msgstr "電話"

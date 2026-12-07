@@ -4081,3 +4081,21 @@ msgstr ""
 #: lfs/manage/templates/manage/property_groups/property_group.html
 msgid "No property groups found."
 msgstr ""
+
+#: manage/categories/views.py:252
+msgid "The products of the category have been saved."
+msgstr ""
+
+#: manage/categories/views.py:271
+msgid "Products of this category"
+msgstr ""
+
+#: manage/categories/views.py:273
+msgid ""
+"The products shown in this category. The shop sorts them, so they are not "
+"sorted here."
+msgstr ""
+
+#: manage/templates/manage/categories/tabs/_products.html:18
+msgid "Search the products of this category"
+msgstr ""

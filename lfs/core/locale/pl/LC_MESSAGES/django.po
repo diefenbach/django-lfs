@@ -2683,18 +2683,6 @@ msgstr "Nie udało się posortować kategorii."
 msgid "Assigned Products"
 msgstr "Przypisane produkty"
 
-#: manage/templates/manage/categories/tabs/_assigned_products.html:65
-msgid "No products assigned to this category."
-msgstr "Do tej kategorii nie przypisano żadnych produktów."
-
-#: manage/templates/manage/categories/tabs/_assigned_products.html:66
-msgid "Select products from the left panel and add them to this category."
-msgstr "Wybierz produkty w lewym panelu i dodaj je do tej kategorii."
-
-#: manage/templates/manage/categories/tabs/_assigned_products.html:76
-msgid "Remove from Category"
-msgstr "Usuń z kategorii"
-
 #: manage/templates/manage/categories/tabs/_available_products.html:71
 #: manage/templates/manage/discounts/tabs/_available_products.html:71
 #: manage/templates/manage/featured/_products_list.html:66
@@ -2714,10 +2702,6 @@ msgstr "Nie znaleziono produktów."
 #: manage/templates/manage/products/tabs/_available_related.html:100
 msgid "Try adjusting your search or filter criteria."
 msgstr "Zmień wyszukiwanie lub kryteria filtrowania."
-
-#: manage/templates/manage/categories/tabs/_available_products.html:80
-msgid "Add to Category"
-msgstr "Dodaj do kategorii"
 
 #: manage/templates/manage/categories/tabs/_data.html:12
 #: manage/templates/manage/manufacturers/tabs/_data.html:12
@@ -5728,6 +5712,26 @@ msgstr "Bez właściwości"
 #: lfs/manage/templates/manage/property_groups/property_group.html
 msgid "No property groups found."
 msgstr "Nie znaleziono grup właściwości."
+
+#: manage/categories/views.py:252
+msgid "The products of the category have been saved."
+msgstr "Produkty kategorii zostały zapisane."
+
+#: manage/categories/views.py:271
+msgid "Products of this category"
+msgstr "Produkty tej kategorii"
+
+#: manage/categories/views.py:273
+msgid ""
+"The products shown in this category. The shop sorts them, so they are not "
+"sorted here."
+msgstr ""
+"Produkty wyświetlane w tej kategorii. Sklep sam je sortuje, dlatego nie są "
+"tu sortowane."
+
+#: manage/templates/manage/categories/tabs/_products.html:18
+msgid "Search the products of this category"
+msgstr "Szukaj produktów tej kategorii"
 
 #~ msgid "%s tag needs no argument"
 #~ msgstr "znacznik %s nie wymaga żadnych argumentów"

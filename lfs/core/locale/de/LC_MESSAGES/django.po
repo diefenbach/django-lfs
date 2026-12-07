@@ -2860,20 +2860,6 @@ msgstr "Die Kategorien konnten nicht sortiert werden."
 msgid "Assigned Products"
 msgstr "Zugeordnete Produkte"
 
-#: manage/templates/manage/categories/tabs/_assigned_products.html:65
-msgid "No products assigned to this category."
-msgstr "Dieser Kategorie sind keine Produkte zugeordnet."
-
-#: manage/templates/manage/categories/tabs/_assigned_products.html:66
-msgid "Select products from the left panel and add them to this category."
-msgstr ""
-"Wählen Sie Produkte in der linken Spalte aus und fügen Sie sie dieser "
-"Kategorie hinzu."
-
-#: manage/templates/manage/categories/tabs/_assigned_products.html:76
-msgid "Remove from Category"
-msgstr "Aus Kategorie entfernen"
-
 #: manage/templates/manage/categories/tabs/_available_products.html:71
 #: manage/templates/manage/discounts/tabs/_available_products.html:71
 #: manage/templates/manage/featured/_products_list.html:66
@@ -2893,10 +2879,6 @@ msgstr "Es wurden keine Produkte gefunden."
 #: manage/templates/manage/products/tabs/_available_related.html:100
 msgid "Try adjusting your search or filter criteria."
 msgstr "Passen Sie Ihre Suche oder die Filter an."
-
-#: manage/templates/manage/categories/tabs/_available_products.html:80
-msgid "Add to Category"
-msgstr "Zur Kategorie hinzufügen"
 
 #: manage/templates/manage/categories/tabs/_data.html:12
 #: manage/templates/manage/manufacturers/tabs/_data.html:12
@@ -5967,6 +5949,26 @@ msgstr "Ohne Eigenschaften"
 #: lfs/manage/templates/manage/property_groups/property_group.html
 msgid "No property groups found."
 msgstr "Keine Eigenschaftsgruppen gefunden."
+
+#: manage/categories/views.py:252
+msgid "The products of the category have been saved."
+msgstr "Die Produkte der Kategorie wurden gespeichert."
+
+#: manage/categories/views.py:271
+msgid "Products of this category"
+msgstr "Produkte dieser Kategorie"
+
+#: manage/categories/views.py:273
+msgid ""
+"The products shown in this category. The shop sorts them, so they are not "
+"sorted here."
+msgstr ""
+"Die Produkte, die in dieser Kategorie gezeigt werden. Der Shop sortiert sie, "
+"daher werden sie hier nicht sortiert."
+
+#: manage/templates/manage/categories/tabs/_products.html:18
+msgid "Search the products of this category"
+msgstr "Produkte dieser Kategorie suchen"
 
 #~ msgid "Revenue per day of the last 30 days"
 #~ msgstr "Umsatz pro Tag der letzten 30 Tage"

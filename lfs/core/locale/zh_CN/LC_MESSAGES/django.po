@@ -2663,18 +2663,6 @@ msgstr "无法对分类进行排序。"
 msgid "Assigned Products"
 msgstr "已分配的商品"
 
-#: manage/templates/manage/categories/tabs/_assigned_products.html:65
-msgid "No products assigned to this category."
-msgstr "此分类中没有分配商品。"
-
-#: manage/templates/manage/categories/tabs/_assigned_products.html:66
-msgid "Select products from the left panel and add them to this category."
-msgstr "请在左侧栏中选择商品并将其添加到此分类。"
-
-#: manage/templates/manage/categories/tabs/_assigned_products.html:76
-msgid "Remove from Category"
-msgstr "从分类中移除"
-
 #: manage/templates/manage/categories/tabs/_available_products.html:71
 #: manage/templates/manage/discounts/tabs/_available_products.html:71
 #: manage/templates/manage/featured/_products_list.html:66
@@ -2694,10 +2682,6 @@ msgstr "未找到所需商品"
 #: manage/templates/manage/products/tabs/_available_related.html:100
 msgid "Try adjusting your search or filter criteria."
 msgstr "请调整您的搜索或筛选条件。"
-
-#: manage/templates/manage/categories/tabs/_available_products.html:80
-msgid "Add to Category"
-msgstr "添加到分类"
 
 #: manage/templates/manage/categories/tabs/_data.html:12
 #: manage/templates/manage/manufacturers/tabs/_data.html:12
@@ -5640,6 +5624,24 @@ msgstr "没有属性"
 #: lfs/manage/templates/manage/property_groups/property_group.html
 msgid "No property groups found."
 msgstr "未找到属性组。"
+
+#: manage/categories/views.py:252
+msgid "The products of the category have been saved."
+msgstr "分类的商品已保存。"
+
+#: manage/categories/views.py:271
+msgid "Products of this category"
+msgstr "此分类的商品"
+
+#: manage/categories/views.py:273
+msgid ""
+"The products shown in this category. The shop sorts them, so they are not "
+"sorted here."
+msgstr "此分类中显示的商品。商店会自动排序，因此这里不排序。"
+
+#: manage/templates/manage/categories/tabs/_products.html:18
+msgid "Search the products of this category"
+msgstr "搜索此分类的商品"
 
 #~ msgid "Invoice Phone"
 #~ msgstr "电话"

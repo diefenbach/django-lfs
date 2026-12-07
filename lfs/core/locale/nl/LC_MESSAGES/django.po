@@ -2679,18 +2679,6 @@ msgstr "De categorieën konden niet worden gesorteerd."
 msgid "Assigned Products"
 msgstr "Toegewezen producten"
 
-#: manage/templates/manage/categories/tabs/_assigned_products.html:65
-msgid "No products assigned to this category."
-msgstr "Aan deze categorie zijn geen producten toegewezen."
-
-#: manage/templates/manage/categories/tabs/_assigned_products.html:66
-msgid "Select products from the left panel and add them to this category."
-msgstr "Kies producten in de linkerkolom en voeg ze aan deze categorie toe."
-
-#: manage/templates/manage/categories/tabs/_assigned_products.html:76
-msgid "Remove from Category"
-msgstr "Uit categorie verwijderen"
-
 #: manage/templates/manage/categories/tabs/_available_products.html:71
 #: manage/templates/manage/discounts/tabs/_available_products.html:71
 #: manage/templates/manage/featured/_products_list.html:66
@@ -2710,10 +2698,6 @@ msgstr "Geen producten gevonden"
 #: manage/templates/manage/products/tabs/_available_related.html:100
 msgid "Try adjusting your search or filter criteria."
 msgstr "Pas je zoekopdracht of de filters aan."
-
-#: manage/templates/manage/categories/tabs/_available_products.html:80
-msgid "Add to Category"
-msgstr "Aan categorie toevoegen"
 
 #: manage/templates/manage/categories/tabs/_data.html:12
 #: manage/templates/manage/manufacturers/tabs/_data.html:12
@@ -5724,6 +5708,26 @@ msgstr "Zonder eigenschappen"
 #: lfs/manage/templates/manage/property_groups/property_group.html
 msgid "No property groups found."
 msgstr "Geen eigenschapgroepen gevonden."
+
+#: manage/categories/views.py:252
+msgid "The products of the category have been saved."
+msgstr "De producten van de categorie zijn opgeslagen."
+
+#: manage/categories/views.py:271
+msgid "Products of this category"
+msgstr "Producten van deze categorie"
+
+#: manage/categories/views.py:273
+msgid ""
+"The products shown in this category. The shop sorts them, so they are not "
+"sorted here."
+msgstr ""
+"De producten die in deze categorie worden getoond. De winkel sorteert ze, "
+"daarom worden ze hier niet gesorteerd."
+
+#: manage/templates/manage/categories/tabs/_products.html:18
+msgid "Search the products of this category"
+msgstr "Producten van deze categorie zoeken"
 
 #~ msgid "Invoice Phone"
 #~ msgstr "Telefoonnummer"

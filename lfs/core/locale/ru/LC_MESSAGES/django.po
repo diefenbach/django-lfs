@@ -2680,18 +2680,6 @@ msgstr "Не удалось отсортировать категории."
 msgid "Assigned Products"
 msgstr "Назначенные товары"
 
-#: manage/templates/manage/categories/tabs/_assigned_products.html:65
-msgid "No products assigned to this category."
-msgstr "Этой категории не назначены товары."
-
-#: manage/templates/manage/categories/tabs/_assigned_products.html:66
-msgid "Select products from the left panel and add them to this category."
-msgstr "Выберите товары в левой колонке и добавьте их в эту категорию."
-
-#: manage/templates/manage/categories/tabs/_assigned_products.html:76
-msgid "Remove from Category"
-msgstr "Убрать из категории"
-
 #: manage/templates/manage/categories/tabs/_available_products.html:71
 #: manage/templates/manage/discounts/tabs/_available_products.html:71
 #: manage/templates/manage/featured/_products_list.html:66
@@ -2711,10 +2699,6 @@ msgstr "Товары не найдены."
 #: manage/templates/manage/products/tabs/_available_related.html:100
 msgid "Try adjusting your search or filter criteria."
 msgstr "Измените поисковый запрос или фильтры."
-
-#: manage/templates/manage/categories/tabs/_available_products.html:80
-msgid "Add to Category"
-msgstr "Добавить в категорию"
 
 #: manage/templates/manage/categories/tabs/_data.html:12
 #: manage/templates/manage/manufacturers/tabs/_data.html:12
@@ -5726,6 +5710,26 @@ msgstr "Без свойств"
 #: lfs/manage/templates/manage/property_groups/property_group.html
 msgid "No property groups found."
 msgstr "Группы свойств не найдены."
+
+#: manage/categories/views.py:252
+msgid "The products of the category have been saved."
+msgstr "Товары категории сохранены."
+
+#: manage/categories/views.py:271
+msgid "Products of this category"
+msgstr "Товары этой категории"
+
+#: manage/categories/views.py:273
+msgid ""
+"The products shown in this category. The shop sorts them, so they are not "
+"sorted here."
+msgstr ""
+"Товары, показанные в этой категории. Магазин сортирует их сам, поэтому здесь "
+"они не сортируются."
+
+#: manage/templates/manage/categories/tabs/_products.html:18
+msgid "Search the products of this category"
+msgstr "Искать товары этой категории"
 
 #~ msgid "Category with products horizontal"
 #~ msgstr "Категория с товарами (горизонтальная)"

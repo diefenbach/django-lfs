@@ -2829,19 +2829,6 @@ msgstr "Impossibile ordinare le categorie."
 msgid "Assigned Products"
 msgstr "Prodotti assegnati"
 
-#: manage/templates/manage/categories/tabs/_assigned_products.html:65
-msgid "No products assigned to this category."
-msgstr "Nessun prodotto assegnato a questa categoria."
-
-#: manage/templates/manage/categories/tabs/_assigned_products.html:66
-msgid "Select products from the left panel and add them to this category."
-msgstr ""
-"Seleziona i prodotti nel pannello a sinistra e aggiungili a questa categoria."
-
-#: manage/templates/manage/categories/tabs/_assigned_products.html:76
-msgid "Remove from Category"
-msgstr "Rimuovi dalla categoria"
-
 #: manage/templates/manage/categories/tabs/_available_products.html:71
 #: manage/templates/manage/discounts/tabs/_available_products.html:71
 #: manage/templates/manage/featured/_products_list.html:66
@@ -2861,10 +2848,6 @@ msgstr "Prodotti non trovati"
 #: manage/templates/manage/products/tabs/_available_related.html:100
 msgid "Try adjusting your search or filter criteria."
 msgstr "Prova a modificare la ricerca o i filtri."
-
-#: manage/templates/manage/categories/tabs/_available_products.html:80
-msgid "Add to Category"
-msgstr "Aggiungi alla categoria"
 
 #: manage/templates/manage/categories/tabs/_data.html:12
 #: manage/templates/manage/manufacturers/tabs/_data.html:12
@@ -5736,6 +5719,26 @@ msgstr "Senza proprietà"
 #: lfs/manage/templates/manage/property_groups/property_group.html
 msgid "No property groups found."
 msgstr "Nessun gruppo di proprietà trovato."
+
+#: manage/categories/views.py:252
+msgid "The products of the category have been saved."
+msgstr "I prodotti della categoria sono stati salvati."
+
+#: manage/categories/views.py:271
+msgid "Products of this category"
+msgstr "Prodotti di questa categoria"
+
+#: manage/categories/views.py:273
+msgid ""
+"The products shown in this category. The shop sorts them, so they are not "
+"sorted here."
+msgstr ""
+"I prodotti mostrati in questa categoria. Il negozio li ordina, quindi qui "
+"non vengono ordinati."
+
+#: manage/templates/manage/categories/tabs/_products.html:18
+msgid "Search the products of this category"
+msgstr "Cerca i prodotti di questa categoria"
 
 #~ msgid "Default Shop Locale"
 #~ msgstr "Negozio locale di Default "

@@ -2831,20 +2831,6 @@ msgstr "Les catégories n'ont pas pu être triées."
 msgid "Assigned Products"
 msgstr "Produits assignés"
 
-#: manage/templates/manage/categories/tabs/_assigned_products.html:65
-msgid "No products assigned to this category."
-msgstr "Aucun produit n'est assigné à cette catégorie."
-
-#: manage/templates/manage/categories/tabs/_assigned_products.html:66
-msgid "Select products from the left panel and add them to this category."
-msgstr ""
-"Sélectionnez des produits dans le panneau de gauche et ajoutez-les à cette "
-"catégorie."
-
-#: manage/templates/manage/categories/tabs/_assigned_products.html:76
-msgid "Remove from Category"
-msgstr "Retirer de la catégorie"
-
 #: manage/templates/manage/categories/tabs/_available_products.html:71
 #: manage/templates/manage/discounts/tabs/_available_products.html:71
 #: manage/templates/manage/featured/_products_list.html:66
@@ -2864,10 +2850,6 @@ msgstr "Aucun produit trouvé."
 #: manage/templates/manage/products/tabs/_available_related.html:100
 msgid "Try adjusting your search or filter criteria."
 msgstr "Essayez de modifier votre recherche ou vos filtres."
-
-#: manage/templates/manage/categories/tabs/_available_products.html:80
-msgid "Add to Category"
-msgstr "Ajouter à la catégorie"
 
 #: manage/templates/manage/categories/tabs/_data.html:12
 #: manage/templates/manage/manufacturers/tabs/_data.html:12
@@ -5739,6 +5721,26 @@ msgstr[1] "supprime %(counter)s valeurs enregistrées"
 
 msgid "no stored values"
 msgstr "aucune valeur enregistrée"
+
+#: manage/categories/views.py:252
+msgid "The products of the category have been saved."
+msgstr "Les produits de la catégorie ont été enregistrés."
+
+#: manage/categories/views.py:271
+msgid "Products of this category"
+msgstr "Produits de cette catégorie"
+
+#: manage/categories/views.py:273
+msgid ""
+"The products shown in this category. The shop sorts them, so they are not "
+"sorted here."
+msgstr ""
+"Les produits affichés dans cette catégorie. La boutique les trie, ils ne "
+"sont donc pas triés ici."
+
+#: manage/templates/manage/categories/tabs/_products.html:18
+msgid "Search the products of this category"
+msgstr "Rechercher les produits de cette catégorie"
 
 #~ msgid "Default Shop Locale"
 #~ msgstr "Valeurs par défaut"

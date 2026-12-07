@@ -2686,19 +2686,6 @@ msgstr "Categoriile nu au putut fi sortate."
 msgid "Assigned Products"
 msgstr "Produse atribuite"
 
-#: manage/templates/manage/categories/tabs/_assigned_products.html:65
-msgid "No products assigned to this category."
-msgstr "Nu există produse atribuite acestei categorii."
-
-#: manage/templates/manage/categories/tabs/_assigned_products.html:66
-msgid "Select products from the left panel and add them to this category."
-msgstr ""
-"Selectează produse din panoul din stânga și adaugă-le în această categorie."
-
-#: manage/templates/manage/categories/tabs/_assigned_products.html:76
-msgid "Remove from Category"
-msgstr "Elimină din categorie"
-
 #: manage/templates/manage/categories/tabs/_available_products.html:71
 #: manage/templates/manage/discounts/tabs/_available_products.html:71
 #: manage/templates/manage/featured/_products_list.html:66
@@ -2718,10 +2705,6 @@ msgstr "Nu s-a găsit nici un produs."
 #: manage/templates/manage/products/tabs/_available_related.html:100
 msgid "Try adjusting your search or filter criteria."
 msgstr "Ajustează căutarea sau criteriile de filtrare."
-
-#: manage/templates/manage/categories/tabs/_available_products.html:80
-msgid "Add to Category"
-msgstr "Adaugă în categorie"
 
 #: manage/templates/manage/categories/tabs/_data.html:12
 #: manage/templates/manage/manufacturers/tabs/_data.html:12
@@ -5743,6 +5726,26 @@ msgstr "Fără proprietăți"
 #: lfs/manage/templates/manage/property_groups/property_group.html
 msgid "No property groups found."
 msgstr "Nu s-au găsit grupuri de proprietăți."
+
+#: manage/categories/views.py:252
+msgid "The products of the category have been saved."
+msgstr "Produsele categoriei au fost salvate."
+
+#: manage/categories/views.py:271
+msgid "Products of this category"
+msgstr "Produsele acestei categorii"
+
+#: manage/categories/views.py:273
+msgid ""
+"The products shown in this category. The shop sorts them, so they are not "
+"sorted here."
+msgstr ""
+"Produsele afișate în această categorie. Magazinul le sortează, de aceea nu "
+"sunt sortate aici."
+
+#: manage/templates/manage/categories/tabs/_products.html:18
+msgid "Search the products of this category"
+msgstr "Caută produsele acestei categorii"
 
 #~ msgid "Invoice Phone"
 #~ msgstr "Telefon pentru factură"
