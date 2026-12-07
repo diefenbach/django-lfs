@@ -110,6 +110,7 @@ class ShippingMethodDataView(PermissionRequiredMixin, ShippingMethodTabMixin, Up
     model = ShippingMethod
     form_class = ShippingMethodForm
     tab_name = "data"
+    help_anchor = "shipping-methods-management-data"
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
 
@@ -128,6 +129,7 @@ class ShippingMethodCriteriaView(PermissionRequiredMixin, ShippingMethodTabMixin
     """View for criteria tab of a Shipping Method."""
 
     tab_name = "criteria"
+    help_anchor = "shipping-methods-management-criteria"
     template_name = "manage/shipping_methods/shipping_method.html"
     permission_required = "core.manage_shop"
 
@@ -183,6 +185,7 @@ class ShippingMethodPricesView(PermissionRequiredMixin, ShippingMethodTabMixin, 
     """View for prices tab of a Shipping Method."""
 
     tab_name = "prices"
+    help_anchor = "shipping-methods-management-prices"
     template_name = "manage/shipping_methods/shipping_method.html"
     permission_required = "core.manage_shop"
 

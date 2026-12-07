@@ -139,6 +139,7 @@ class PropertyGroupDataView(PermissionRequiredMixin, PropertyGroupTabMixin, Upda
     model = PropertyGroup
     form_class = PropertyGroupForm
     tab_name = "data"
+    help_anchor = "property-groups-management-data"
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
 
@@ -161,6 +162,7 @@ class PropertyGroupProductsView(PermissionRequiredMixin, PropertyGroupTabMixin, 
     """View for products tab of a PropertyGroup."""
 
     tab_name = "products"
+    help_anchor = "property-groups-management-products"
     permission_required = "core.manage_shop"
 
     def get_success_url(self) -> str:
@@ -318,6 +320,7 @@ class PropertyGroupPropertiesView(PermissionRequiredMixin, PropertyGroupTabMixin
     """View for properties tab of a PropertyGroup."""
 
     tab_name = "properties"
+    help_anchor = "property-groups-management-properties"
     permission_required = "core.manage_shop"
 
     def get_success_url(self) -> str:

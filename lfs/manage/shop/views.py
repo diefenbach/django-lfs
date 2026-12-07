@@ -61,6 +61,7 @@ class ShopDataView(PermissionRequiredMixin, ShopTabMixin, UpdateView):
     model = Shop
     form_class = ShopDataForm
     tab_name = "data"
+    help_anchor = "preferences-shop"
     permission_required = "core.manage_shop"
 
     def get_object(self, queryset=None):
@@ -87,6 +88,7 @@ class ShopDefaultValuesView(PermissionRequiredMixin, ShopTabMixin, UpdateView):
     model = Shop
     form_class = ShopDefaultValuesForm
     tab_name = "default_values"
+    help_anchor = "preferences-default-values"
     permission_required = "core.manage_shop"
 
     def get_object(self, queryset=None):
@@ -109,6 +111,7 @@ class ShopOrderNumbersView(PermissionRequiredMixin, ShopTabMixin, TemplateView):
     """View for order numbers tab of Shop."""
 
     tab_name = "order_numbers"
+    help_anchor = "preferences-order-numbers"
     permission_required = "core.manage_shop"
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
@@ -148,6 +151,7 @@ class ShopSEOTabView(PermissionRequiredMixin, ShopTabMixin, UpdateView):
     model = Shop
     fields = ["meta_title", "meta_description", "meta_keywords"]
     tab_name = "seo"
+    help_anchor = "preferences-seo"
     permission_required = "core.manage_shop"
 
     def get_object(self, queryset=None):
@@ -170,6 +174,7 @@ class ShopPortletsView(PermissionRequiredMixin, ShopTabMixin, TemplateView):
     """View for portlets tab of Shop."""
 
     tab_name = "portlets"
+    help_anchor = "preferences-portlets"
     permission_required = "core.manage_shop"
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
@@ -184,6 +189,7 @@ class ShopCarouselView(PermissionRequiredMixin, ShopTabMixin, TemplateView):
     """View for carousel tab of Shop; 404 unless the optional lfs_carousel add-on is installed."""
 
     tab_name = "carousel"
+    help_anchor = None  # the docs have no section for this tab
     permission_required = "core.manage_shop"
 
     def get(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:

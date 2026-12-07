@@ -361,6 +361,7 @@ class ProductDataView(PermissionRequiredMixin, ProductTabMixin, UpdateView):
 
     model = Product
     tab_name = "data"
+    help_anchor = "products-management-data"
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
 
@@ -444,6 +445,7 @@ class ProductStockView(PermissionRequiredMixin, ProductTabMixin, UpdateView):
     model = Product
     form_class = ProductStockForm
     tab_name = "stock"
+    help_anchor = "products-management-stock"
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
 
@@ -468,6 +470,7 @@ class ProductSEOView(PermissionRequiredMixin, ProductTabMixin, UpdateView):
     model = Product
     form_class = SEOForm
     tab_name = "seo"
+    help_anchor = "products-management-seo"
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
 
@@ -484,6 +487,7 @@ class ProductPortletsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
     """Portlets tab for a Product."""
 
     tab_name = "portlets"
+    help_anchor = "products-management-portlets"
     permission_required = "core.manage_shop"
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
@@ -513,6 +517,7 @@ class ProductCategoriesView(PermissionRequiredMixin, ProductTabMixin, TemplateVi
     """Categories tab for a Product: the chosen categories as chips above a collapsible checkbox tree."""
 
     tab_name = "categories"
+    help_anchor = "products-management-categories"
     permission_required = "core.manage_shop"
 
     def _build_tree(self, selected_ids: List[int]) -> List[CategoryNode]:
@@ -565,6 +570,7 @@ class ProductImagesView(PermissionRequiredMixin, ProductTabMixin, TemplateView):
     """Images tab for a Product (upload + list + edit)."""
 
     tab_name = "images"
+    help_anchor = "products-management-images"
     permission_required = "core.manage_shop"
 
     def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
@@ -634,6 +640,7 @@ class ProductAttachmentsView(PermissionRequiredMixin, ProductTabMixin, TemplateV
     """Attachments tab for a Product (upload + list + edit)."""
 
     tab_name = "attachments"
+    help_anchor = "products-management-attachments"
     permission_required = "core.manage_shop"
 
     def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
@@ -684,6 +691,7 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
     """The variants tab of a product: its variants, the properties they vary by, and its local properties."""
 
     tab_name = "variants"
+    help_anchor = "products-management-variants"
     permission_required = "core.manage_shop"
 
     def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
@@ -1144,6 +1152,7 @@ class ProductAccessoriesView(PermissionRequiredMixin, ProductTabMixin, TemplateV
     """Accessories tab (Bootstrap, non-AJAX)."""
 
     tab_name = "accessories"
+    help_anchor = "products-management-accessories"
     permission_required = "core.manage_shop"
 
     def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
@@ -1299,6 +1308,7 @@ class ProductRelatedProductsView(PermissionRequiredMixin, ProductTabMixin, Templ
     """Related products tab (Bootstrap, non-AJAX)."""
 
     tab_name = "related"
+    help_anchor = "products-management-related-products"
     permission_required = "core.manage_shop"
 
     def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
@@ -1673,6 +1683,7 @@ class ProductPropertiesView(PermissionRequiredMixin, ProductTabMixin, TemplateVi
     needs ``confirmed`` (``ProductPropertyGroupRemoveConfirmView``); without it nothing is saved."""
 
     tab_name = "properties"
+    help_anchor = "products-management-properties"
     permission_required = "core.manage_shop"
 
     def get_context_data(self, **kwargs: Any) -> Dict[str, Any]:
