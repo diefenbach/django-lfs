@@ -2886,6 +2886,11 @@ msgstr "Nu există încă niciun client."
 msgid "Back to Customers"
 msgstr "Înapoi la clienți"
 
+#: manage/templates/manage/_back_to_product.html:6
+#, python-format
+msgid "Back to %(name)s"
+msgstr "Înapoi la %(name)s"
+
 #: manage/templates/manage/customers/tabs/_data.html:8
 msgid "Customer Information"
 msgstr "Informații despre client"
