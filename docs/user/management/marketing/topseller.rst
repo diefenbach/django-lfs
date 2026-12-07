@@ -17,7 +17,8 @@ Add topsellers
     In the section on the left (searchable by name, filtered by category and, with ``Only active products``, which is on
     at first, limited to active products; more products load as you scroll down) select the products and drag them into
     the topsellers on the right, to the position where they belong, or below the last row to add them at the end. They
-    are marked ``New``.
+    are marked ``New``. The products are sorted by name; variants follow their product and show their options, e.g.
+    ``Colour: Red``, so a single variant can be added too.
 
 Sort topsellers
     Select one or more topsellers and drag them to their new position.
