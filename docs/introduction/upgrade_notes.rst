@@ -4,18 +4,18 @@
 Upgrade notes
 =============
 
-Below is a description of changes that are useful to know about when upgrading LFS to a newer version. The full
-list of changes is in the :doc:`release_notes`.
+This page describes the changes you should know about when upgrading LFS to a newer version. The full list of
+changes is in the :doc:`release_notes`.
 
 Upgrading from 1.11.0 to 1.11.1
 ===============================
 
-#. The Topseller and Featured pages of the management save their list as a whole with the save pill. The URL names
+#. The Topseller and Featured pages of the management interface save their list as a whole with the save pill. The URL names
    ``lfs_manage_add_topseller``, ``lfs_manage_delete_topseller`` and ``lfs_manage_sort_topseller`` (and the same for
    ``featured``) are gone, and so are the scripts ``lfs/manage/js/topseller.js`` and ``featured.js``; use
    ``lfs_manage_save_topseller`` and ``lfs_manage_save_featured``, which take the ids of all products of the list in
-   their order as ``products``. The products on the left load more while scrolling instead of paging. Templates that
-   override ``manage/topsellers/*`` or ``manage/featured/*`` need to be brought in line with the new ones.
+   their order as ``products``. The products on the left load more entries while scrolling instead of paging. Templates that
+   override ``manage/topsellers/*`` or ``manage/featured/*`` have to be brought in line with the new ones.
 
 #. The Accessories and Related products tabs of a product save their list as a whole with the save pill: a POST to
    the tab's URL with the ids of all its products as ``products``, for accessories in their order and with
@@ -31,8 +31,8 @@ Upgrading from 1.11.0 to 1.11.1
 Upgrading from 1.10.0 to 1.11.0
 ===============================
 
-#. The quick links to orders, products and categories moved from the header of the management into the new dashboard
-   tile ``Quick links``. Users who never customized their dashboard see it at once; the others switch it on under
+#. The quick links to orders, products and categories moved from the header of the management interface into the new
+   dashboard tile ``Quick links``. Users who never customized their dashboard see it right away; the others switch it on under
    ``Customize``. The shop name in the header now opens the shop in a new tab instead of ``Go to shop``. If your
    project overrides ``manage/base.html``, move your changes to the new header.
 
@@ -50,14 +50,14 @@ Upgrading from 1.9.0 to 1.10.0
 #. Run ``python manage.py migrate``: LFS 1.10.0 adds a table for the dashboard settings of each user (``manage.0001``
    and ``manage.0002``) and the field ``City`` to the shop (``core.0008``).
 
-#. The dashboard has a new tile ``Greeting`` at the top left. Users who never customized their dashboard see it at
-   once; the others switch it on under ``Customize``. Enter the shop's ``City`` under Shop › Preferences to see the
+#. The dashboard has a new tile ``Greeting`` at the top left. Users who never customized their dashboard see it
+   right away; the others switch it on under ``Customize``. Enter the shop's ``City`` under Shop › Preferences to see the
    weather there; the dashboard then sends the name of the city to Open-Meteo (``open-meteo.com``).
 
 #. Each dashboard tile has its own template in ``manage/dashboard/tiles/``; ``manage/dashboard/dashboard.html`` only
    includes ``manage/dashboard/tiles.html``, and ``manage/dashboard/revenue_tile.html`` is now
-   ``manage/dashboard/tiles/revenue.html``. The tiles stand on a grid (``manage/dashboard/grid.html``) that decides
-   their place and width, so a tile template has no column (``col-*``) of its own any more. If your project
+   ``manage/dashboard/tiles/revenue.html``. The tiles sit on a grid (``manage/dashboard/grid.html``) that decides
+   their position and width, so a tile template no longer has a column (``col-*``) of its own. If your project
    overrides one of them, move your changes to the new templates.
 
 Upgrading from 1.8 to 1.9
@@ -65,7 +65,7 @@ Upgrading from 1.8 to 1.9
 
 #. LFS 1.9 has no new migrations.
 
-#. ``LFS_DOCS`` defaults to ``"https://docs.django-lfs.com/"``, so the management shows its help link without a
+#. ``LFS_DOCS`` defaults to ``"https://docs.django-lfs.com/"``, so the management interface shows its help link without a
    setting. Set ``LFS_DOCS = ""`` to hide it, or point it to your own copy of the documentation.
 
 #. The dashboard counts the orders in the states of LFS as open (submitted, paid, prepared, payment failed, payment
@@ -78,7 +78,7 @@ Upgrading from 1.7 to 1.8
 #. Run ``python manage.py migrate``: LFS 1.8 adds a table for voucher reservations (``voucher.0005``).
 
 #. A voucher with a usage limit is now reserved for the cart for 30 minutes when the customer enters it. If you
-   wrote a payment module that starts the payment in a view of its own instead of through ``process_payment``, call
+   have written a payment module that starts the payment in a view of its own instead of through ``process_payment``, call
    ``lfs.voucher.utils.reserve_voucher(request)`` there before asking the provider and do not start the payment when
    it returns ``False``; see :doc:`/developer/howtos/how_to_add_own_payment_methods`. Do not release the reservation
    when the customer cancels the payment. lfs-stripe 1.1.1 does this; update it together with LFS.
@@ -95,26 +95,26 @@ Settings
        REVIEWS_MODELS = ["catalog.product"]
        REVIEWS_IS_REVIEWABLE = "lfs.catalog.utils.is_reviewable"
 
-   Without ``REVIEWS_MODELS`` every review page answers 404 and customers cannot review products; without
-   ``REVIEWS_IS_REVIEWABLE`` inactive products can be reviewed and their review pages show them.
+   Without ``REVIEWS_MODELS``, every review page returns 404 and customers cannot review products; without
+   ``REVIEWS_IS_REVIEWABLE``, inactive products can be reviewed and their review pages show them.
 
-#. Remove ``SESSION_SERIALIZER = "lfs.core.pickle_serializer.PickleSerializer"`` from your settings; LFS stores
-   its sessions with Django's default JSON serializer now, and ``lfs.core.pickle_serializer`` is gone. A pickled
+#. Remove ``SESSION_SERIALIZER = "lfs.core.pickle_serializer.PickleSerializer"`` from your settings; LFS now stores
+   its sessions with Django's default JSON serializer, and ``lfs.core.pickle_serializer`` is gone. A pickled
    session could run code on the server if the ``SECRET_KEY`` became known.
 
    Sessions stored before the upgrade can no longer be read: logged-in customers have to log in again, and the
-   filters and sorting they chose are reset. Carts stay, as they belong to the session key. Code that read
-   ``request.session["order"]`` as an order (e.g. a payment add-on) gets the order's id now.
+   filters and sorting they chose are reset. Carts are kept, as they are tied to the session key. Code that read
+   ``request.session["order"]`` as an order (e.g. a payment add-on) now gets the order's id.
 
 #. Keep ``django.contrib.messages.middleware.MessageMiddleware`` in ``MIDDLEWARE`` and
    ``django.contrib.messages.context_processors.messages`` in the template context processors (see
-   :doc:`installation`): the shop shows its notices ("You have been logged in.", ...) with Django's messages
-   framework now.
+   :doc:`installation`): the shop now shows its notices ("You have been logged in.", ...) with Django's messages
+   framework.
 
 #. Registration checks passwords with ``AUTH_PASSWORD_VALIDATORS``. With Django's default validators (as
-   ``startproject`` and lfs-starter set them up), new customers need at least 8 characters, not a common or
-   numeric-only password, and not one like their e-mail address. Existing customers are not affected. Without
-   validators nothing changes.
+   ``startproject`` and lfs-starter set them up), new customers need a password with at least 8 characters that is not
+   common, not only numeric, and not similar to their e-mail address. Existing customers are not affected. Without
+   validators, nothing changes.
 
 Shop behaviour
 --------------
@@ -128,25 +128,25 @@ Shop behaviour
 
 #. The checkout steps redirect to the cart when the customer has no cart or an empty one. "Check and pay" sends a
    customer with missing or incomplete addresses back to the addresses step: existing customers whose saved
-   address lacks a field the address form requires complete it once before they order.
+   address lacks a field required by the address form complete it once before they order.
 
 #. The sorting (``set_sorting``) needs a CSRF token and keeps only values of ``SORTING_MAP``; other values are
    ignored. The forms of the default theme already send both.
 
-#. Voucher numbers: the checkout refuses further numbers after ten refused ones per session within an hour. New
-   voucher numbers have 10 letters by default (was 5); a shop whose voucher options are stored keeps its length,
-   raise it under Vouchers > Options.
+#. Voucher numbers: after ten rejected numbers within an hour, the checkout rejects further numbers for
+   that session. New voucher numbers have 10 letters by default (previously 5); a shop with stored voucher options
+   keeps its length; raise it under Vouchers > Options.
 
 Your own code
 -------------
 
 #. Code that used ``lfs.core.utils.set_message_cookie``, ``MessageHttpResponseRedirect``, ``set_message_to``,
-   ``render_to_message_response`` or ``lfs_quote`` calls ``messages.success(request, ...)`` (or ``error``,
+   ``render_to_message_response`` or ``lfs_quote`` now calls ``messages.success(request, ...)`` (or ``error``,
    ``warning``) and returns a redirect instead.
 
 #. Links or scripts that open ``/logout/``, ``/add-to-cart/``, ``/delete-cart-item/<id>/``, ``/refresh-cart/``,
-   ``/add-accessory-to-cart/<id>/`` or ``/checkout/delete-voucher`` with GET must POST with a CSRF token; GET
-   answers 405.
+   ``/add-accessory-to-cart/<id>/`` or ``/checkout/delete-voucher`` with GET must use POST with a CSRF token; GET
+   returns 405.
 
 #. Add-ons that register a ``ProductTab`` pass the tab's view, ``view=MyTabView.as_view()``, instead of
    ``url_name=``. LFS serves the view under ``/manage/product/<id>/tabs/<key>/`` and checks the ``manage_shop``
@@ -157,7 +157,7 @@ Your own code
 Themes
 ------
 
-A theme that overrides templates or scripts of the default theme (``lfs.theme``) compares them with the new
+A theme that overrides templates or scripts of the default theme (``lfs.theme``) has to compare them with the new
 versions. The steps:
 
 #. ``lfs/base.html``: render the messages instead of ``{% cookie_message %}`` (the tag is gone), each as an alert
@@ -177,8 +177,8 @@ versions. The steps:
    countries, methods and costs, so a copy shows empty selects and zero costs. Replace the delete link of a cart
    line with a button with ``data-url`` that ``cart.js`` posts (a form inside ``#cart-form`` would be nested).
 
-#. Product pages and own scripts: add to cart and add accessory to cart must POST. A theme with its own
-   ``product.js`` reads the URL of the added-to-cart page from the JSON answer of add to cart (``{"url": ...}``,
+#. Product pages and your own scripts: add to cart and add accessory to cart must use POST. A theme with its own
+   ``product.js`` reads the URL of the added-to-cart page from the JSON response of add to cart (``{"url": ...}``,
    sent for ``Accept: application/json``) instead of ``response.url``.
 
 #. ``lfs/cart/added_to_cart.html``: a configurable accessory gets a "Configure" link to its product page instead of
@@ -197,7 +197,7 @@ versions. The steps:
    ``http://{{ site.domain }}``.
 
 #. HTML mails extend the new ``lfs/mail/base.html``, with the colours from ``lfs/mail/mail_colors.css`` (generated
-   by ``npm run build:css`` from ``_colors.scss``). Overridden mail templates keep their old look until they move
+   by ``npm run build:css`` from ``_colors.scss``). Overridden mail templates keep their old look until they are moved
    to it. Changed: ``contact_mail.html``, ``new_user_mail.html``, ``order_details.html``, ``order_paid_mail.html``,
    ``order_received_mail.html``, ``order_sent_mail.html``, ``review_added_mail.html``,
    ``lfs/reviews/rating_mail.html``, ``mail_html_footer.html`` (gets ``colors``), ``mail.css``; new: ``base.html``,
@@ -209,7 +209,7 @@ versions. The steps:
 
 #. ``lfs/checkout/empty_page_checkout.html`` is no longer used; delete your copy.
 
-#. The carousel uses swiper 12, whose arrows are SVG icons; a theme with its own carousel styles checks them
+#. The carousel uses swiper 12, whose arrows are SVG icons; a theme with its own carousel styles should check them
    (the default theme sets ``--swiper-navigation-size`` and the offsets in ``_swiper.scss``).
 
 #. ``lfs/checkout/voucher_inline.html``: the link that removes the voucher is a
@@ -232,8 +232,8 @@ Upgrading from 1.5 to 1.6
 Upgrading from 1.1 to 1.2
 =========================
 
-#. Remove ``"lfs.export"`` from ``INSTALLED_APPS`` if your settings list it; LFS 1.2 has no product export any
-   more, and the shop does not start with it. A project that uses ``*LFS_APPS`` has nothing to do. The tables
+#. Remove ``"lfs.export"`` from ``INSTALLED_APPS`` if your settings list it; LFS 1.2 no longer has a product
+   export, and the shop does not start with it. A project that uses ``*LFS_APPS`` has nothing to do. The tables
    ``export_*`` stay in the database; drop them when you no longer need them.
 
 #. If your theme uses one of the template tags or filters that 1.2 removes (see ``HISTORY.txt``, for instance
@@ -251,7 +251,7 @@ Upgrading from 1.1 to 1.2
 
 #. Recommended: let customers log in with their e-mail address in any case by listing
    ``"lfs.customer.auth.EmailBackend"`` before ``"django.contrib.auth.backends.ModelBackend"`` in
-   ``AUTHENTICATION_BACKENDS``, as the installation describes. Without it, customers log in with their user name,
+   ``AUTHENTICATION_BACKENDS``, as the installation describes. Without it, customers log in with their username,
    exactly as typed.
 
 Upgrading from 0.x to 1.0
@@ -264,10 +264,10 @@ theme and several add-ons are packages of their own.
 
 #. Install the new packages: ``django-lfs``, a theme (``lfs-theme`` or your own), and the add-ons the shop uses,
    for example ``lfs-paypal`` or ``lfs-bulk-prices`` (see :ref:`the list of add-ons <installation_addons>`).
-   portlets, reviews, postal, contact form, and order numbers are now django-portlets 2, django-reviews 2,
-   lfs-postal 1, lfs-contact 2, and lfs-order-numbers 2; django-lfs installs them.
+   Portlets, reviews, postal addresses, the contact form, and order numbers now come from django-portlets 2,
+   django-reviews 2, lfs-postal 1, lfs-contact 2, and lfs-order-numbers 2; django-lfs installs them.
 
-#. Replace the list of LFS apps in ``INSTALLED_APPS`` with ``*LFS_APPS`` from ``lfs.settings``, keep the theme
+#. Replace the list of LFS apps in ``INSTALLED_APPS`` with ``*LFS_APPS`` from ``lfs.settings``, with the theme
    before it and the add-ons after it. Compare the result with your old list: apps you added yourself stay.
 
 #. Remove the LFS settings that match the defaults (price calculators, units, criteria, order number generator);
@@ -297,42 +297,49 @@ theme and several add-ons are packages of their own.
 Upgrading from 0.7.x to 0.8.x
 =============================
 
-This is not full reference of changes but at least some of them are described:
+This is not a full list of changes, but it describes the most important ones:
 
-* currency templatetag always returns HTML now, eg. <span class="money">Fr. 999</span>, previously HTML was only returned for negative values
-* currency templatetag in text email templates (lfs_theme/templates/lfs/mail/order_details.txt) was removed in favour of currency_text templatetag. The latter one doesn't return HTML (ever).
-* lfs/base.html has slightly different structure to the footer and colophon sections due to incorrect width of these elements in previous layout.
-  div.colophon-inner and div.footer-inner html elements were added, both with padding: 10px set in main.css.
-  padding: 10px was removed from '#footer .container' and '#colophon .container' in main.css
-* update_editor method in lfs_tinymce.js has been modified and requires tinymce 3.5.8 which is now being used.
-  References to tinymce were changed in base.html and lfs_tinymce.js
-* filter portlet has been updated to allow for manufacturer filtering and because of that its template:
-  lfs_theme/templates/lfs/portlets/filter.html was modified - manufacturer filtering section has been added
-* Small change at lfs/templates/manage/product/product.html - removed onkeypress from filter input element in favour
-  of css class 'disable-enter-key'. Changed lfs.manage.js to add event handler for 'disable-enter-key'.
-* Added new ORDER state: PREPARED that can be used to mark orders as prepared to be sent.
-* Added new signal and setting that allows defining extra ORDER_STATES. Signal is order_state_changed and option is
-  LFS_EXTRA_ORDER_STATES. New states should start with id 20 or higher to avoid conflicts with built in states.
-* Use 'SHOP' instead of 'shop' in lfs/shop/shop.html
-* Added position column to PropertyGroups and ability to order these with drag & drop in management panel - modified lfs.manage.js
-  and management template for property groups.
-* Added LFS_CHECKOUT_NOT_REQUIRED_ADDRESS setting. This allows to change address that is not required at checkout page.
-  Changed one_page_checkout.html template, lfs.js and OnePageCheckout Form.
-* refactored lfs.manage.js - do not use ``live`` anymore. Updated manage/export/export.html, manage/export/export_inline.html,
-  manage/manufactuers/manufacturer.html and manage/manufacturers/manufacturer_inline.html to use data-url instead of just 'data'
-  and use elem.data('something') in JavaScript
-* added <div id="portlets-dialog" title="{% trans "Portlets dialog" %}"></div> to base.html to handle properly inerting images to TinyMCE within portlets dialog
-  (changes to lfs.manage.js with portlets dialog)
-* added some SEO related attributes to templates and canonical tags for variants
-* modified catalog/views.py -> category_products and catalog/views.py -> category_categories return value, so that it now contains
-  pagination data for use in main template (SEO optimization with rel="next/prev" (template: lfs/catalog/category_base.html)
-* modified mimetype returned by ajax calls to: application/json. This requireS changes in javascript ajax calls:
-  lfs.js, lfs.manage.js, lfs_tinymce.js, manage/product/attachments.html(!)
-* moved javascript code from manage/product/images.html to lfs.manage.product.js and updated to use proper mimetypes in responses
+* The currency template tag now always returns HTML, e.g. <span class="money">Fr. 999</span>; previously it returned
+  HTML only for negative values.
+* In text e-mail templates (lfs_theme/templates/lfs/mail/order_details.txt), the currency template tag was replaced by
+  the currency_text template tag, which never returns HTML.
+* lfs/base.html has a slightly different structure for the footer and colophon sections, because these elements had
+  an incorrect width in the previous layout. The HTML elements div.colophon-inner and div.footer-inner were added,
+  both with padding: 10px set in main.css. padding: 10px was removed from '#footer .container' and
+  '#colophon .container' in main.css.
+* The update_editor method in lfs_tinymce.js has been modified and requires TinyMCE 3.5.8, which is now used.
+  References to TinyMCE were changed in base.html and lfs_tinymce.js.
+* The filter portlet now allows filtering by manufacturer, so its template
+  lfs_theme/templates/lfs/portlets/filter.html was modified: a section for the manufacturer filter has been added.
+* Small change in lfs/templates/manage/product/product.html: removed onkeypress from the filter input element in
+  favour of the CSS class 'disable-enter-key'. Changed lfs.manage.js to add an event handler for 'disable-enter-key'.
+* Added the new order state PREPARED, which can be used to mark orders as ready to be shipped.
+* Added a new signal and setting that allow defining extra order states. The signal is order_state_changed and the
+  setting is LFS_EXTRA_ORDER_STATES. New states should start with id 20 or higher to avoid conflicts with the
+  built-in states.
+* Use 'SHOP' instead of 'shop' in lfs/shop/shop.html.
+* Added a position column to PropertyGroups and the ability to sort them with drag & drop in the management
+  interface; modified lfs.manage.js and the management template for property groups.
+* Added the LFS_CHECKOUT_NOT_REQUIRED_ADDRESS setting. It allows changing which address is not required on the
+  checkout page. Changed the one_page_checkout.html template, lfs.js and the OnePageCheckout form.
+* Refactored lfs.manage.js: it no longer uses ``live``. Updated manage/export/export.html,
+  manage/export/export_inline.html, manage/manufacturers/manufacturer.html and
+  manage/manufacturers/manufacturer_inline.html to use data-url instead of just 'data', and to use
+  elem.data('something') in JavaScript.
+* Added <div id="portlets-dialog" title="{% trans "Portlets dialog" %}"></div> to base.html to properly handle
+  inserting images into TinyMCE within the portlets dialog (changes to lfs.manage.js for the portlets dialog).
+* Added some SEO-related attributes to templates and canonical tags for variants.
+* Changed the return values of catalog/views.py -> category_products and catalog/views.py -> category_categories, so
+  that they now contain pagination data for use in the main template (SEO optimization with rel="next/prev";
+  template: lfs/catalog/category_base.html).
+* Changed the mimetype returned by Ajax calls to application/json. This requires changes in JavaScript Ajax calls:
+  lfs.js, lfs.manage.js, lfs_tinymce.js, manage/product/attachments.html (!)
+* Moved JavaScript code from manage/product/images.html to lfs.manage.product.js and updated it to use proper
+  mimetypes in responses.
 
 Older versions
 ==============
 
 * From 0.9 to 0.10 and higher: LFS uses Django's migrations; back up the database, install the new version, and
   run ``migrate``.
-* From 0.5 – 0.8: upgrade to 0.9 first with its command ``lfs_migrate``, then continue as above.
+* From 0.5–0.8: upgrade to 0.9 first with its command ``lfs_migrate``, then continue as above.

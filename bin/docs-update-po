@@ -1,16 +1,29 @@
 #!/bin/bash
-# Refresh the German translation files (docs/locale/de/LC_MESSAGES/user/**/*.po and index.po) after the English user docs changed:
-# extracts the messages with Sphinx's gettext builder and merges them into the .po files with sphinx-intl. Only the
-# user docs (docs/user) are translated; the rest of the documentation stays English. Needs uv.
+# Refresh the German translation files (docs/locale/de/LC_MESSAGES/**/*.po) after the English docs changed:
+# extracts the messages with Sphinx's gettext builder and merges them into the .po files with sphinx-intl. Needs uv.
+# The release notes include HISTORY.txt, which stays English: only the page's own title and introduction are
+# translated.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 build=$(mktemp -d)
 trap 'rm -rf "$build"' EXIT
 run() { uv run --no-project --with-requirements docs/requirements.txt "$@"; }
 # READTHEDOCS=True skips sphinxcontrib.spelling, which needs the enchant C library and is not needed here.
-READTHEDOCS=True run python -m sphinx -b gettext -q docs "$build/gettext"
-mkdir "$build/pot"
-mv "$build/gettext/user" "$build/pot/user"
-# The start page with the sidebar captions, so the German sidebar is German too.
-mv "$build/gettext/index.pot" "$build/pot/index.pot"
+READTHEDOCS=True run python -m sphinx -b gettext -q docs "$build/pot"
+# Keep only the messages of release_notes.rst itself, not those of the included HISTORY.txt.
+run python - "$build/pot/introduction/release_notes.pot" docs/introduction/release_notes.rst <<'PY'
+import sys
+
+from babel.messages.pofile import read_po, write_po
+
+pot_path, rst_path = sys.argv[1:]
+with open(pot_path, "rb") as f:
+    catalog = read_po(f)
+rst = " ".join(open(rst_path, encoding="utf-8").read().split())
+for message in list(catalog):
+    if message.id and message.id not in rst:
+        del catalog[message.id]
+with open(pot_path, "wb") as f:
+    write_po(f, catalog, width=76)
+PY
 run sphinx-intl update -p "$build/pot" -d docs/locale -l de

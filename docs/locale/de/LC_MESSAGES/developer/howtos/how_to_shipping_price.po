@@ -1,0 +1,147 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2009-2026, Kai Diefenbach, et al.
+# This file is distributed under the same license as the django-lfs package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-lfs 1.11\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 19:01+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: django-lfs\n"
+"Language: de\n"
+"Language-Team: German\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "How to add your own shipping price calculator"
+msgstr "Einen eigenen Preiskalkulator für Lieferarten hinzufügen"
+
+msgid ""
+"In this how-to you will learn how to add your own shipping price "
+"calculator."
+msgstr ""
+"In dieser Anleitung lernen Sie, wie Sie Ihren eigenen Preiskalkulator für"
+" Lieferarten hinzufügen."
+
+msgid "Create an application"
+msgstr "Eine Anwendung anlegen"
+
+msgid ""
+"First you need to create a default Django application (or use an existing"
+" one) to put your plugin in. If you do not know how to do this, please "
+"refer to the excellent `Django tutorial "
+"<http://docs.djangoproject.com/en/dev/intro/tutorial01/>`_."
+msgstr ""
+"Zuerst müssen Sie eine gewöhnliche Django-Anwendung anlegen (oder eine "
+"bestehende verwenden), in die Sie Ihr Plugin legen. Wenn Sie nicht "
+"wissen, wie das geht, lesen Sie bitte das ausgezeichnete `Django-Tutorial"
+" <http://docs.djangoproject.com/en/dev/intro/tutorial01/>`_."
+
+msgid "Implement the ``ShippingMethodPriceCalculator`` class"
+msgstr "Die Klasse ``ShippingMethodPriceCalculator`` implementieren"
+
+msgid "The main part of the plugin is a class that must provide a certain API."
+msgstr ""
+"Der Hauptteil des Plugins ist eine Klasse, die eine bestimmte API "
+"bereitstellen muss."
+
+msgid "Create the class"
+msgstr "Die Klasse anlegen"
+
+msgid ""
+"Create a class that inherits from "
+"``lfs.plugins.ShippingMethodPriceCalculator``:"
+msgstr ""
+"Legen Sie eine Klasse an, die von "
+"``lfs.plugins.ShippingMethodPriceCalculator`` erbt:"
+
+msgid "Add the ``get_price_net`` and ``get_price_gross`` methods"
+msgstr "Die Methoden ``get_price_net`` und ``get_price_gross`` hinzufügen"
+
+msgid ""
+"LFS calls these methods to display the shipping price or to calculate the"
+" total price of the cart or order."
+msgstr ""
+"LFS ruft diese Methoden auf, um den Versandpreis anzuzeigen oder den "
+"Gesamtpreis des Warenkorbs oder der Bestellung zu berechnen."
+
+msgid "The complete plugin"
+msgstr "Das vollständige Plugin"
+
+msgid "Here are all the pieces put together into the complete plugin:"
+msgstr "Hier sind alle Teile zum vollständigen Plugin zusammengefügt:"
+
+msgid "Plug in your price calculator"
+msgstr "Den Preiskalkulator einbinden"
+
+msgid ""
+"Now that the code is ready, you can plug in your shipping method price "
+"calculator:"
+msgstr ""
+"Jetzt, da der Code fertig ist, können Sie Ihren Preiskalkulator für "
+"Lieferarten einbinden:"
+
+msgid ""
+"Add the class to the :ref:`LFS_SHIPPING_METHOD_PRICE_CALCULATORS "
+"<settings_lfs_shipping_price_calculators>` setting."
+msgstr ""
+"Fügen Sie die Klasse zur Einstellung "
+":ref:`LFS_SHIPPING_METHOD_PRICE_CALCULATORS "
+"<settings_lfs_shipping_price_calculators>` hinzu."
+
+msgid ""
+"If you are using models (which is completely up to you), add the "
+"application to ``INSTALLED_APPS`` and run ``python manage.py migrate``."
+msgstr ""
+"Wenn Sie Modelle verwenden (was ganz Ihnen überlassen ist), fügen Sie die"
+" Anwendung zu ``INSTALLED_APPS`` hinzu und führen Sie ``python manage.py "
+"migrate`` aus."
+
+msgid ""
+":doc:`Add a new shipping method </user/howtos/how_to_shipping_method>` "
+"and select your price calculator in the field ``Price Calculator``."
+msgstr ""
+":doc:`Legen Sie eine neue Lieferart an "
+"</user/howtos/how_to_shipping_method>` und wählen Sie Ihren "
+"Preiskalkulator im Feld ``Preiskalkulator``."
+
+msgid "Save the shipping method."
+msgstr "Speichern Sie die Lieferart."
+
+msgid "Further hints"
+msgstr "Weitere Hinweise"
+
+msgid ""
+"Within the ``ShippingMethodPriceCalculator`` the current request and the "
+"shipping method are available as instance variables::"
+msgstr ""
+"Im ``ShippingMethodPriceCalculator`` stehen der aktuelle Request und die "
+"Lieferart als Instanzvariablen zur Verfügung::"
+
+msgid ""
+"Through the ``request`` you have access to the current cart (in case you "
+"need it)::"
+msgstr ""
+"Über den ``request`` haben Sie Zugriff auf den aktuellen Warenkorb (falls"
+" Sie ihn brauchen)::"
+
+msgid ""
+"Through the ``request`` you have access to the current customer (in case "
+"you need it)::"
+msgstr ""
+"Über den ``request`` haben Sie Zugriff auf den aktuellen Kunden (falls "
+"Sie ihn brauchen)::"
+
+#, python-format
+msgid ""
+"With the example above, a shipping method with a tax of 19 % costs 11.00 "
+"net and 13.09 gross."
+msgstr ""
+"Mit dem Beispiel oben kostet eine Lieferart mit 19 % Mehrwertsteuer 11.00"
+" netto und 13.09 brutto."
+

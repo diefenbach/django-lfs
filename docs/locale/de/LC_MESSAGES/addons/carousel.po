@@ -1,0 +1,71 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2009-2026, Kai Diefenbach, et al.
+# This file is distributed under the same license as the django-lfs package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-lfs 1.11\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 19:01+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: django-lfs\n"
+"Language: de\n"
+"Language-Team: German\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Carousel (lfs-carousel)"
+msgstr "Karussell (lfs-carousel)"
+
+msgid ""
+"A slider of images with a title, text and link on the start page of the "
+"shop."
+msgstr "Ein Bilder-Slider mit Titel, Text und Link auf der Startseite des Shops."
+
+msgid "Installation"
+msgstr "Installation"
+
+msgid "Then run ``python manage.py migrate``."
+msgstr "Führen Sie danach ``python manage.py migrate`` aus."
+
+msgid "Usage"
+msgstr "Verwendung"
+
+msgid "Under ``Shop / Preferences`` the add-on adds the tab ``Carousel``:"
+msgstr "Unter ``Shop / Einstellungen`` fügt das Add-on den Tab ``Carousel`` hinzu:"
+
+msgid "The Carousel tab of the shop preferences"
+msgstr "Der Tab Carousel in den Shop-Einstellungen"
+
+msgid ""
+"Under ``Upload New Items``, select one or more images and click ``Upload "
+"Images``."
+msgstr ""
+"Wählen Sie unter ``Upload New Items`` ein oder mehrere Bilder aus und "
+"klicken Sie auf ``Upload Images``."
+
+msgid ""
+"Under ``Carousel Items``, enter the ``Title``, ``Text``, ``URL`` and "
+"``Position`` of each item and click ``Update Items``; select items and "
+"click ``Delete Selected`` to remove them."
+msgstr ""
+"Geben Sie unter ``Carousel Items`` ``Title``, ``Text``, ``URL`` und "
+"``Position`` jedes Eintrags ein und klicken Sie auf ``Update Items``; um "
+"Einträge zu entfernen, wählen Sie sie aus und klicken Sie auf ``Delete "
+"Selected``."
+
+#, python-brace-format, python-format
+msgid ""
+"Only users with the permission to manage the shop can change the "
+"carousel. The default theme shows it on the start page; your own theme "
+"uses ``{% load lfs_carousel_tags %}`` and ``{% carousel_show shop %}``."
+msgstr ""
+"Nur Benutzer mit der Berechtigung, den Shop zu verwalten, können das "
+"Karussell ändern. Das Standard-Theme zeigt es auf der Startseite; Ihr "
+"eigenes Theme verwendet ``{% load lfs_carousel_tags %}`` und ``{% "
+"carousel_show shop %}``."
+

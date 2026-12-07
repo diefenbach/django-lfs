@@ -6,10 +6,10 @@
 Settings
 ========
 
-These are the settings specific to LFS. Set them in your project's settings module; every setting is optional
-and LFS uses its default when the project does not set it (``lfs.settings.DEFAULTS`` holds the defaults of the
+These are the settings specific to LFS. Set them in your project's settings module. Every setting is optional;
+LFS uses its default when the project does not set it (``lfs.settings.DEFAULTS`` holds the defaults of the
 plug-in lists). The Django settings LFS needs are described in :doc:`/introduction/installation`; for Django's
-settings in general see `Django settings <https://docs.djangoproject.com/en/5.2/ref/settings/>`_.
+settings in general, see `Django settings <https://docs.djangoproject.com/en/5.2/ref/settings/>`_.
 
 
 .. _settings_plugins:
@@ -20,8 +20,8 @@ Plug-ins
 .. _settings_lfs_order_numbers_generators:
 
 LFS_ORDER_NUMBER_GENERATOR
-    The class which is responsible for the creation of order numbers. LFS ships
-    with: ``lfs_order_numbers.models.OrderNumberGenerator``.
+    The class that creates order numbers. LFS ships with
+    ``lfs_order_numbers.models.OrderNumberGenerator``.
 
     .. seealso::
 
@@ -30,10 +30,10 @@ LFS_ORDER_NUMBER_GENERATOR
 .. _settings_lfs_payment_method_processors:
 
 LFS_PAYMENT_METHOD_PROCESSORS
-    List of list of available 3rd-party payment method processors, whereas the
-    first entry is the dotted name to a PaymentMethod and the second entry is
-    the name, which  is displayed. These are provided for selection within the
-    payment method management interface, e.g.::
+    A list of the available third-party payment method processors. Each entry
+    is a list whose first item is the dotted name of a PaymentMethod and whose
+    second item is the displayed name. They can be selected in the payment
+    method management interface, e.g.::
 
         LFS_PAYMENT_METHOD_PROCESSORS = [
             ["acme.ACMEPaymentMethod", _("ACME payment")],
@@ -46,10 +46,10 @@ LFS_PAYMENT_METHOD_PROCESSORS
 .. _settings_lfs_price_calculators:
 
 LFS_PRICE_CALCULATORS
-    List of list of available price calculators, whereas the first entry is the
-    dotted name to a PriceCalculator and the second entry is the name, which is
-    displayed. These are provided for selection within the shop preferences and
-    the product. LFS is shipped with following entries::
+    A list of the available price calculators. Each entry is a list whose first
+    item is the dotted name of a PriceCalculator and whose second item is the
+    displayed name. They can be selected in the shop preferences and in the
+    product. LFS ships with the following entries::
 
         LFS_PRICE_CALCULATORS = [
             ["lfs.gross_price.calculator.GrossPriceCalculator", _("Price includes tax")],
@@ -63,11 +63,10 @@ LFS_PRICE_CALCULATORS
 .. _settings_lfs_shipping_price_calculators:
 
 LFS_SHIPPING_METHOD_PRICE_CALCULATORS
-    List of list of available shipping method price calculators, whereas the
-    first entry is the dotted name to a ShippingMethodPriceCalculator and the
-    second entry is the name, which is displayed. These are provided for
-    selection within the shipping method. LFS is shipped with following
-    entries::
+    A list of the available shipping method price calculators. Each entry is a
+    list whose first item is the dotted name of a ShippingMethodPriceCalculator
+    and whose second item is the displayed name. They can be selected in the
+    shipping method. LFS ships with the following entries::
 
         LFS_SHIPPING_METHOD_PRICE_CALCULATORS = [
             ["lfs.shipping.calculator.GrossShippingMethodPriceCalculator", _('Price includes tax')],
@@ -89,24 +88,23 @@ CATEGORY_TEMPLATES / PRODUCT_TEMPLATES
     :doc:`/developer/howtos/how_to_add_own_templates`.
 
 LFS_AFTER_ADD_TO_CART
-    URL name to which LFS redirects after the customer has put a product into
-    the cart. LFS ships with ``lfs_added_to_cart``, which displays the last
-    product, which has been added to the cart. A reasonable alternative is
+    The URL name LFS redirects to after the customer has put a product into
+    the cart. LFS ships with ``lfs_added_to_cart``, which displays the product
+    that was added last. A reasonable alternative is
     ``lfs_checkout_dispatcher``, which redirects directly to the checkout view.
 
 .. _settings_lfs_criteria:
 
 LFS_CURRENCY
-    The currency which is used within the shop. The default value is ``EUR``.
+    The currency used in the shop. The default value is ``EUR``.
     Prices show it after the amount, in the format of the active language with grouped thousands:
     ``1.021,96 EUR`` in German, ``1,021.96 EUR`` in English.
     
 LFS_CRITERIA
-    List of list of available criteria, whereas the first entry is the dotted
-    name to a criterion and the second entry is the name of the criterion, which
-    is displayed to the users. These criteria are provided to a :term:`shop
-    manager` for selection for on several locations. LFS is shipped with
-    following criteria::
+    A list of the available criteria. Each entry is a list whose first item is
+    the dotted name of a criterion and whose second item is the name of the
+    criterion displayed to the users. A :term:`shop manager` can select these
+    criteria in several places. LFS ships with the following criteria::
 
         LFS_CRITERIA = [
             ["lfs.criteria.models.CartPriceCriterion", _("Cart Price")],
@@ -125,19 +123,18 @@ LFS_CRITERIA
         :doc:`Concept of criteria </user/concepts/criteria>`, :doc:`How to add own criteria </developer/howtos/how_to_add_own_criteria/index>`
 
 LFS_DELETE_IMAGES
-    If this is set to True images on the file system are going to be deleted
-    after an image has been deleted via the management interface, otherwise they
-    are left untouched. This setting is optional, the default value is ``True``.
+    If True, image files are deleted from the file system when an image is
+    deleted in the management interface; otherwise they are left untouched.
+    This setting is optional; the default value is ``True``.
 
 LFS_DELETE_FILES
-    If this is set to True files on the file system are going to be deleted
-    after an file/attachment has been deleted via the management interface,
-    otherwise they are left untouched. This setting is optional, the default
-    value is ``True``.
+    If True, files are deleted from the file system when a file or attachment
+    is deleted in the management interface; otherwise they are left untouched.
+    This setting is optional; the default value is ``True``.
 
 LFS_DOCS
-    Base URL to the LFS docs, ending with a slash. This is used for the
-    context aware help link within the management interface. Default:
+    The base URL of the LFS docs, ending with a slash. It is used for the
+    context-aware help link in the management interface. Default:
     ``"https://docs.django-lfs.com/"``; ``""`` hides the help link. With the default and German as the active
     language, the link leads to the German docs (``https://docs.django-lfs.com/de/``).
 
@@ -161,8 +158,8 @@ LFS_PRODUCTS_SORTING
     ``effective_price``.
 
 LFS_RECENT_PRODUCTS_LIMIT
-    The amount of recent products which are displayed within the recent
-    products portlet, e.g. 3. The default value is ``5``.
+    The number of recent products displayed in the recent products portlet,
+    e.g. 3. The default value is ``5``.
 
 LFS_THUMBNAIL_SIZES
     The sizes (width, height) of the thumbnails LFS creates for every uploaded image. The default value is
@@ -176,11 +173,11 @@ Orders
 ======
 
 LFS_EXTRA_ORDER_STATES
-    Extra states for orders, eg. if you need to mark order as Delivered or such. Should be list of tuples, each
-    containing id and label. Note that id should start from high number (20 or higher) to avoid conflicts if some new
-    ORDER_STATES are added to LFS core. Example value might be: [(20, _('Delivered'))]
+    Extra states for orders, e.g. if you need to mark an order as Delivered. A list of tuples, each containing an id
+    and a label. The ids should start at a high number (20 or higher) to avoid conflicts when new ORDER_STATES are
+    added to the LFS core. An example value: [(20, _('Delivered'))]
 
-    There is a signal: order_state_changed that is sent when order state was changed and can be used for some special
+    The signal order_state_changed is sent when the state of an order has changed and can be used for special
     processing.
 
     .. code-block:: python
@@ -191,7 +188,7 @@ LFS_EXTRA_ORDER_STATES
 
 
 LFS_ONE_PAGE_CHECKOUT_FORM
-    The form which is used at checkout page. This setting is optional, the
+    The form used on the checkout page. This setting is optional; the
     default value is ``lfs.checkout.forms.OnePageCheckoutForm``.
 
 
@@ -201,8 +198,8 @@ Registration
 ============
 
 LFS_REGISTER_FORM
-    The form that is used during user registration. This setting is optional.
-    The default value is ``lfs.customer.forms.RegisterForm``
+    The form used for user registration. This setting is optional.
+    The default value is ``lfs.customer.forms.RegisterForm``.
 
 
 .. _settings_addresses:
@@ -211,34 +208,34 @@ Addresses
 =========
 
 LFS_AUTO_UPDATE_DEFAULT_ADDRESSES
-    If True then default shipping and invoice addresses (set
-    by customer in his account settings) are automatically updated to the values
-    from last order. Else, default addresses are untouched and are used
-    as defaults in every new order. This setting is optional, the default value
+    If True, the default shipping and invoice addresses (set by the customer
+    in their account settings) are automatically updated to the values of the
+    last order. Otherwise the default addresses are left untouched and are used
+    as defaults in every new order. This setting is optional; the default value
     is ``True``.
 
 LFS_CHECKOUT_NOT_REQUIRED_ADDRESS
-    During checkout it is possible to not fill in one of the addresses - it will be then copied from another one.
-    By default Shipping address is same as Invoice address, but it can be changed with this setting.
-    Possible values are: ``shipping`` and ``invoice``. Default is ``shipping``.
-    Note that you'll have to manually change checkout page template and lfs.js if you change it to ``invoice``.
+    During checkout, the customer may leave out one of the addresses; it is then copied from the other one.
+    By default the shipping address is the same as the invoice address, but this setting can change that.
+    Possible values are ``shipping`` and ``invoice``. The default is ``shipping``.
+    Note that you have to change the checkout page template and lfs.js manually if you change it to ``invoice``.
 
-    By default checkout_form (used at the check and pay step) has method: ``no_address_field`` that will return either
-    ``no_shipping`` or ``no_invoice`` field, depending on this setting.
+    The default checkout_form (used in the check and pay step) has the method ``no_address_field``, which returns
+    either the ``no_shipping`` or the ``no_invoice`` field, depending on this setting.
 
 Plugins
 -------
 
 LFS_ADDRESS_MODEL
-    The model which is used to store addresses. This setting is optional, the
+    The model used to store addresses. This setting is optional; the
     default value is ``lfs.addresses.models.Address``.
 
 LFS_INVOICE_ADDRESS_FORM
-    The form which is used for shipping addresses. This setting is optional, the
+    The form used for shipping addresses. This setting is optional; the
     default value is ``lfs.addresses.forms.InvoiceAddressForm``.
 
 LFS_SHIPPING_ADDRESS_FORM
-    The form which is used for shipping addresses. This setting is optional, the
+    The form used for shipping addresses. This setting is optional; the
     default value is ``lfs.addresses.forms.ShippingAddressForm``.
 
 .. seealso::
@@ -249,28 +246,28 @@ Required fields
 ---------------
 
 LFS_INVOICE_COMPANY_NAME_REQUIRED
-    If True the company name of the invoice address is required. This setting is
-    optional, the default value is ``False``.
+    If True, the company name of the invoice address is required. This setting is
+    optional; the default value is ``False``.
 
 LFS_INVOICE_EMAIL_REQUIRED
-    If True the e-mail of the shipping address is required. This setting is
-    optional, the default value is ``True``.
+    If True, the e-mail of the shipping address is required. This setting is
+    optional; the default value is ``True``.
 
 LFS_INVOICE_PHONE_REQUIRED
-    If True the phone of the invoice address is required. This setting is
-    optional, the default value is ``True``.
+    If True, the phone number of the invoice address is required. This setting is
+    optional; the default value is ``True``.
 
 LFS_SHIPPING_COMPANY_NAME_REQUIRED
-    If True the company name of the shipping address is required. This setting is
-    optional, the default value is ``False``.
+    If True, the company name of the shipping address is required. This setting is
+    optional; the default value is ``False``.
 
 LFS_SHIPPING_PHONE_REQUIRED
-    If True the phone of the shipping address is required. This setting is
-    optional, the default value is ``False``.
+    If True, the phone number of the shipping address is required. This setting is
+    optional; the default value is ``False``.
 
 LFS_SHIPPING_EMAIL_REQUIRED
-    If True the e-mail of the shipping address is required. This setting is
-    optional, the default value is ``False``.
+    If True, the e-mail of the shipping address is required. This setting is
+    optional; the default value is ``False``.
 
 .. _settings_units:
 
@@ -295,12 +292,12 @@ E-Mails
 =======
 
 LFS_SEND_ORDER_MAIL_ON_CHECKOUT
-    If true, an e-mail with the order details is send to the customer after
-    customer completes checkout screen.
+    If True, an e-mail with the order details is sent to the customer after
+    the customer has completed the checkout.
 
 LFS_SEND_ORDER_MAIL_ON_PAYMENT
-    If true, an e-mail is send to the customer after the customer successfully
-    pays for an order
+    If True, an e-mail is sent to the customer after the customer has
+    successfully paid for an order.
 
 
 .. _settings_sitemaps:
@@ -309,11 +306,11 @@ Sitemaps
 ========
 
 LFS_SITEMAPS
-    A dictionary which defines several settings for sitemaps. There are four
+    A dictionary that defines several settings for sitemaps. There are four
     sitemaps: ``category``, ``page``, ``product`` and ``shop``. Each of them can
     have four different settings: ``sitemap``, ``changefreq``, ``priority`` and
-    ``protocol``. All sitemaps and settings are optional. If not given the
-    default settings are used, which are::
+    ``protocol``. All sitemaps and settings are optional. If they are not
+    given, the following defaults are used::
 
      LFS_SITEMAPS = {
          "product": {
@@ -342,8 +339,8 @@ LFS_SITEMAPS
          },
      }
 
-    The following example means, you implement your own ``ProductSitemap``
-    within ``myapp.sitemap`` and set the protocol for the default ones to
+    In the following example you implement your own ``ProductSitemap``
+    in ``myapp.sitemap`` and set the protocol of the default ones to
     ``https``::
 
      LFS_SITEMAPS = {
@@ -368,26 +365,26 @@ Reviews
 
 REVIEWS_MODELS
     Required. The models visitors may review, as ``"app_label.model"``. LFS
-    needs ``["catalog.product"]``; without it every review page answers 404.
+    needs ``["catalog.product"]``; without it, every review page returns 404.
 
 REVIEWS_IS_REVIEWABLE
     Required (django-reviews 3.1 or later). The function that decides whether a visitor may review an object. Set
     it to ``"lfs.catalog.utils.is_reviewable"``: only active products can be reviewed, and the review pages of an
-    inactive product (or of a variant of an inactive product) answer 404 like its product page. Without it the
+    inactive product (or of a variant of an inactive product) return 404 like its product page. Without it, the
     review pages show and accept reviews of inactive products.
 
 REVIEWS_SHOW_PREVIEW
-    True or False. If True the user will see a preview of his review.
+    True or False. If True, the user sees a preview of their review.
 
 REVIEWS_IS_NAME_REQUIRED
-    True or False. If True the name of the review is required.
+    True or False. If True, the reviewer's name is required.
 
 REVIEWS_IS_EMAIL_REQUIRED
-    True or False. If True the name of the e-mail is required.
+    True or False. If True, the reviewer's e-mail address is required.
 
 REVIEWS_IS_MODERATED
-    True or False. If True the review must be moderated and published before it
-    is public.
+    True or False. If True, a review must be moderated and published before it
+    becomes public.
 
 .. _settings_paypal:
 

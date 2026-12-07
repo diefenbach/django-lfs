@@ -52,14 +52,14 @@ checkout instead of the released package:
     $ uv run python manage.py createsuperuser
     $ uv run python manage.py runserver
 
-Every change in ``django-lfs`` shows in the shop after a reload; the development server restarts itself when a
+Every change in ``django-lfs`` shows up in the shop after a reload; the development server restarts itself when a
 Python file changes. The same works for the theme and the add-ons: clone them next to ``django-lfs`` and add them to
 ``[tool.uv.sources]`` in the same way.
 
 Contributing code
 =================
 
-If you consider to contribute code to LFS, please read the following statements first:
+If you are thinking about contributing code to LFS, please read the following first:
 
 #. First of all, you are very welcome!
 
@@ -69,8 +69,8 @@ If you consider to contribute code to LFS, please read the following statements 
 #. Send your change as a pull request from a branch of your fork. Keep it to one concern; this makes it easier to
    review.
 
-#. The code must be put under a `permissive free software license
-   <https://en.wikipedia.org/wiki/BSD_licenses>`_ like BSD, otherwise we can't add it. Code under the GPL or another
+#. The code must be under a `permissive free software license
+   <https://en.wikipedia.org/wiki/BSD_licenses>`_ like BSD; otherwise we can't add it. Code under the GPL or another
    `copyleft license <https://en.wikipedia.org/wiki/Copyleft>`_ won't be added to the core.
 
 #. Python code follows `PEP 8 <https://peps.python.org/pep-0008/>`_, with lines of up to 120 characters. Format and

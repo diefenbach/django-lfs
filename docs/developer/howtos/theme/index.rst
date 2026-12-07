@@ -6,7 +6,7 @@ In this how-to you will learn how to change the look of a shop: its templates an
 
 The storefront of LFS comes from its default theme, the app ``lfs.theme``, which is part of ``LFS_APPS``: templates
 under ``templates/lfs/`` and static files under ``static/lfs_theme/``. Django uses the first template it finds with
-a given path, so a template with the same path in your project or in your own theme replaces the one of the default
+a given path, so a template with the same path in your project or in your own theme replaces the one in the default
 theme. Everything you do not replace stays as it is.
 
 Find the templates
@@ -23,7 +23,7 @@ Small changes: templates in the project
 =======================================
 
 For a few changes, put the templates into the project's template folder. lfs-starter has one, ``templates/``; in
-another project add it to ``DIRS`` in ``TEMPLATES``. Copy the template you want to change there, keeping its path
+another project, add it to ``DIRS`` in ``TEMPLATES``. Copy the template you want to change there, keeping its path
 below ``templates/``, and adapt it::
 
     templates
@@ -34,7 +34,7 @@ below ``templates/``, and adapt it::
 Your own theme
 ==============
 
-For a larger redesign, or to use it in several shops, create a theme of its own: a Django app with templates and
+For a larger redesign, or to use the same design in several shops, create your own theme: a Django app with templates and
 static files.
 
 #. Create the app with this structure::
@@ -46,7 +46,7 @@ static files.
         static
             mytheme
 
-#. Register it in ``INSTALLED_APPS`` **before** ``*LFS_APPS``, so its templates win. The default theme in
+#. Register it in ``INSTALLED_APPS`` **before** ``*LFS_APPS``, so that its templates take precedence. The default theme in
    ``LFS_APPS`` provides every template your theme does not replace::
 
     INSTALLED_APPS = [
@@ -75,8 +75,8 @@ Use your own CSS
          color: red;
      }
 
-#. Copy ``lfs/base.html`` into your theme (if you haven't done so already) and include your CSS after the one of
-   the default theme, so your rules win:
+#. Copy ``lfs/base.html`` into your theme (if you haven't done so already) and include your CSS after the CSS of
+   the default theme, so that your rules take precedence:
 
    .. code-block:: html+django
 
@@ -86,7 +86,7 @@ Use your own CSS
    The default theme is built with `Bootstrap 5 <https://getbootstrap.com/>`_, so its classes and CSS variables are
    available in your templates and CSS.
 
-#. In production, run ``python manage.py collectstatic`` after every change of a static file.
+#. In production, run ``python manage.py collectstatic`` after every change to a static file.
 
 Change the colours
 ==================
@@ -96,19 +96,19 @@ read it:
 
 * the shop's Bootstrap and theme CSS (``lfs/theme/static/lfs_theme/vendor/bootstrap/bootstrap.min.css`` and
   ``css/lfs_theme.css``);
-* the colours of the HTML mails (``lfs/theme/templates/lfs/mail/mail_colors.css``).
+* the colours of the HTML e-mails (``lfs/theme/templates/lfs/mail/mail_colors.css``).
 
-After changing ``_colors.scss`` in a checkout of django-lfs, rebuild them, with Node.js installed::
+After changing ``_colors.scss`` in a checkout of django-lfs, rebuild them (Node.js must be installed)::
 
     $ cd lfs/theme && npm install && npm run build:css
 
-Keep the accent colours dark enough for white text: Bootstrap writes white on a button only when the contrast is at
-least 4.5:1, and black otherwise.
+Keep the accent colours dark enough for white text: Bootstrap uses white text on a button only when the contrast is at
+least 4.5:1, and black text otherwise.
 
 .. note::
 
-    The colours are taken over when the CSS is built, not while the shop runs. They change the shop only: the
-    management has colours of its own (``lfs/manage/static/lfs/manage/scss/_palette.scss``), the same in every
+    The colours are applied when the CSS is built, not while the shop is running. They only change the shop: the
+    management interface has its own colours (``lfs/manage/static/lfs/manage/scss/_palette.scss``), the same in every
     shop.
 
 .. note::

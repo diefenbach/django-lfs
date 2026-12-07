@@ -5,7 +5,7 @@ Getting Started
 ===============
 
 This document explains the first steps after the shop has been installed (see :doc:`/introduction/installation`).
-It leads from an empty shop to a first product that customers can buy.
+It takes you from an empty shop to a first product that customers can buy.
 
 ``lfs_init`` has already created the shop with a delivery time, a shipping method ``Standard``, the payment methods
 ``Direct debit``, ``Cash on delivery`` and ``Prepayment``, the pages ``Terms and Conditions`` and ``Imprint``, and the country ``USA``.
@@ -17,7 +17,7 @@ Log In
 
 #. Log in with the user you created with ``createsuperuser``.
 
-The menu at the top leads to all parts of the management interface: ``Shop``, ``Catalog``, ``Properties``,
+The menu at the top leads to all areas of the management interface: ``Shop``, ``Catalog``, ``Properties``,
 ``HTML``, ``Customers``, ``Marketing`` and ``Utils``.
 
 Add Countries
@@ -35,13 +35,13 @@ Enter Shop Preferences
 
 #. Go to ``Shop / Preferences``. The ``Data`` tab opens.
 
-#. Enter the ``Name``. This is the name of the shop, for instance ``ACME Inc``, which is used in several places,
+#. Enter the ``Name``. This is the name of the shop, for instance ``ACME Inc``. It is used in several places,
    e.g. as part of the meta title of all HTML pages.
 
 #. Enter the ``Shop owner``. This is the full name of the shop owner.
 
 #. Enter the ``From e-mail address``. This address is the sender of all e-mails the shop sends, e.g. the order
-   confirmation to the customer.
+   confirmation for the customer.
 
 #. Enter the ``Notification email addresses``. All notifications go to these addresses, for example when an order
    has been submitted.
@@ -50,11 +50,11 @@ Enter Shop Preferences
 
 #. Go to the ``Default Values`` tab.
 
-#. Select the ``Price calculator``. This is the default for all products that do not select one themselves.
+#. Select the ``Price calculator``. This is the default for all products that do not have their own.
 
-#. Select the ``Invoice countries`` and ``Shipping countries``. Customers can choose from these in the checkout.
+#. Select the ``Invoice countries`` and ``Shipping countries``. Customers can choose from these during checkout.
 
-#. Select the ``Default shipping country``. It is preselected in the checkout.
+#. Select the ``Default shipping country``. It is preselected during checkout.
 
 #. Click ``Save Default Values``.
 
@@ -79,7 +79,7 @@ Add Categories
 
 #. Go to ``Catalog / Categories`` and click ``Create Your First Category``.
 
-#. Enter a ``Name`` and a ``Slug``. The slug is the part of the URL, for instance ``chairs``.
+#. Enter a ``Name`` and a ``Slug``. The slug is the category's part of the URL, for instance ``chairs``.
 
 #. Click ``Add Category``. The ``Data`` tab of the new category opens.
 
@@ -101,7 +101,7 @@ Add Products
 
 #. Enter a ``Name`` and a ``Slug`` and click ``Add Product``. The ``Data`` tab of the new product opens.
 
-#. Enter the ``SKU`` of the product. This is the unique id of the product, taken from your ERP for instance.
+#. Enter the ``SKU`` of the product. This is the unique ID of the product, for instance taken from your ERP system.
 
 #. Enter the ``Price`` and select the ``Tax``.
 
@@ -122,7 +122,7 @@ Add Products
 Set the Currency
 ================
 
-The currency is a setting of the project, the default is ``EUR``::
+The currency is a project setting; the default is ``EUR``::
 
     LFS_CURRENCY = "USD"
 
