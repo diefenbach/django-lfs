@@ -30,10 +30,15 @@ Changed
   border.
 * Management: on the Portlets tab, portlets are added by drag and drop. The ``Add new portlet`` card beside the slots
   lists the portlet types with an icon each; a portlet type dragged into a slot opens the dialog with that slot, and
-  saving adds the portlet at the place where it was dropped instead of at the end. A click on a portlet type (or Enter
-  or the space bar) opens the dialog with the first slot and adds the portlet at the end. The select and the
+  the portlet goes to the place where it was dropped instead of at the end. A click on a portlet type (or Enter
+  or the space bar) opens the dialog with the first slot and puts the portlet at the end. The select and the
   ``Add portlet`` button are gone. Moving and sorting portlets by drag and drop now works on the Portlets tab of
   categories, products and manufacturers too, not only on the shop and pages.
+* Management: the Portlets tab is saved as a whole with the save pill, like the other tabs: moving and sorting
+  portlets, adding and editing them (``Apply`` in the dialog checks the fields and marks the portlet ``New`` or
+  ``Changed``), removing them (marked ``Will be removed``, click again to keep) and the blocked parent slots are
+  stored together by ``Save``, which asks first when it deletes portlets; ``Cancel`` shows the stored portlets again.
+  Nothing is stored before ``Save``.
 
 * Management: hints such as "There are no attachments" are shown in the management's green instead of Bootstrap's
   light blue.
@@ -113,6 +118,9 @@ Removed
   ``_topseller_list.html``, ``manage/featured/_products_list.html`` and ``_featured_list.html`` are replaced by the
   snippets ``manage/snippets/product_list_filters.html``, ``product_list_offered.html`` and
   ``product_list_picked.html``, which all four pages share.
+* Management: the buttons "Save blocked parent slots", "Save portlet" and "Delete Portlet" of the Portlets tab, with
+  the URLs ``lfs_update_portlets``, ``lfs_sort_portlets`` and ``lfs_delete_portlet`` and the template
+  ``manage/portlets/delete_portlet.html``. The tab is saved with ``lfs_save_portlets``.
 
 1.11.0 (2026-12-07)
 ===================

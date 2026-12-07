@@ -37,34 +37,36 @@ Managing portlets
 =================
 
 The shop, categories, products, pages and manufacturers have a ``Portlets`` tab in the management interface. It
-works the same everywhere:
+works the same everywhere. Nothing on it is stored at once: as soon as you change something, ``Save`` and ``Cancel``
+appear at the bottom of the screen. ``Save`` stores all changes of the tab together, ``Cancel`` discards them and
+shows the stored portlets again. Leaving the page with unsaved changes asks first.
 
 Blocked parent slots
     Shown only where portlets are inherited (categories, products, pages). Check the slots whose inherited portlets
-    should not be displayed and click ``Save blocked parent slots``. The portlets assigned directly to the object are
-    displayed nevertheless.
+    should not be displayed. The portlets assigned directly to the object are displayed nevertheless.
 
 Slots
     Lists the portlets assigned directly to the object, per slot (``Left`` and ``Right``), with their type and
-    title. Drag a portlet to change its position within the slot or to move it to the other slot; the new order is
-    saved at once.
+    title. Drag a portlet to change its position within the slot or to move it to the other slot.
 
 Add new portlet
     Lists the portlet types, beside the slots (on a narrow screen below them). Drag a portlet type into a slot, to
     the place where the portlet belongs. A dialog opens with that ``Slot`` and the fields of the portlet type, at
-    least its ``Title`` (see :ref:`portlets_concepts_default` below). Click ``Save portlet`` to add the portlet at that
-    place, or ``Cancel`` to add nothing. Choosing another slot in the dialog adds the portlet at the end of that slot.
+    least its ``Title`` (see :ref:`portlets_concepts_default` below). Click ``Apply`` to put the portlet at that
+    place, marked ``New``, or ``Cancel`` to add nothing. A field with an invalid value keeps the dialog open and
+    shows the error. Choosing another slot in the dialog puts the portlet at the end of that slot.
 
     Without a mouse, click a portlet type (or select it with the Tab key and press Enter or the space bar): the same
-    dialog opens with the first slot, and the portlet is added at the end of the slot.
+    dialog opens with the first slot, and the portlet goes to the end of the slot.
 
 Edit a portlet
-    Click the pencil beside the portlet. The same dialog opens; change the slot or the fields and click ``Save
-    portlet``.
+    Click the pencil beside the portlet. The same dialog opens; change the slot or the fields and click ``Apply``.
+    The portlet is marked ``Changed``.
 
-Delete a portlet
-    Click the trash can beside the portlet and confirm with ``Delete Portlet``. Only the portlet of this object is
-    deleted; the portlets of other objects are not affected.
+Remove a portlet
+    Click the trash can beside the portlet: it is marked ``Will be removed``; click again to keep it. A portlet added
+    since the last save is taken out right away. ``Save`` lists the portlets it will delete and deletes them after
+    ``Save and delete``. Only the portlet of this object is deleted; the portlets of other objects are not affected.
 
 .. _portlets_concepts_default:
 
