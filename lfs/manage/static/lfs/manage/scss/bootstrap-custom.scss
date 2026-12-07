@@ -1,9 +1,9 @@
-// Bootstrap for the management with the accent colours of the default theme (lfs/theme, _colors.scss), built into
-// vendor/bootstrap/bootstrap.min.css (see package.json). Only the accent is taken over; surfaces stay neutral.
-@use "../../../../../theme/static/lfs_theme/scss/colors" as *;
+// Bootstrap for the management in the colours of LFS itself (the website django-lfs.com and the docs), built into
+// vendor/bootstrap/bootstrap.min.css (see package.json). The management looks the same in every shop, whatever the
+// colours of the shop's theme; the header uses these colours too (_layout.scss).
+@use "brand" as *;
 
-$primary: $theme-primary;
-$danger: $theme-danger;
-$success: $theme-success;
+$primary: $lfs-pine;
+$link-color: $lfs-link;
 
 @import "../../../../node_modules/bootstrap/scss/bootstrap";

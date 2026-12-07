@@ -424,6 +424,26 @@
     --bs-navbar-nav-link-padding-x: 0.15rem;
   }
 }
+.lfs-manage-header {
+  --bs-navbar-color: #c3d0c8;
+  --bs-navbar-hover-color: white;
+  --bs-navbar-active-color: white;
+  --bs-navbar-disabled-color: rgba(255, 255, 255, 0.4);
+  --bs-navbar-brand-color: white;
+  --bs-navbar-brand-hover-color: white;
+  --bs-navbar-toggler-border-color: rgba(255, 255, 255, 0.25);
+  --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  background-color: #12332e;
+  border-bottom: 3px solid #f2c230;
+}
+.lfs-manage-header .navbar-text {
+  color: #c3d0c8;
+}
+
+.lfs-manage-footer {
+  background-color: #12332e;
+}
+
 .lfs-portlets .portlet-slot-empty {
   min-height: 50px;
   border: 1px dashed #aaa;

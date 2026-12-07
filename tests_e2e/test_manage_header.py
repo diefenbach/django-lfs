@@ -141,3 +141,16 @@ def test_go_to_shop_and_the_user_menu_keep_their_names_as_icons(manager_page: Pa
     expect(header.get_by_role("link", name="Go to shop (opens in a new tab)")).to_be_visible()
     expect(header.get_by_role("button", name="manager")).to_be_visible()
     expect(header.get_by_text("Go to shop", exact=True)).to_be_hidden()
+
+
+def test_management_wears_the_colours_of_lfs_not_of_the_shop_theme(manager_page: Page, shop) -> None:
+    """The management looks the same in every shop, in the colours of LFS's website and docs: a pine header and
+    footer, and pine as the accent of buttons and links, whatever colours the shop's theme uses."""
+    manager_page.goto("/manage/dashboard/")
+
+    header = manager_page.locator("body > nav.navbar")
+    assert header.evaluate("el => getComputedStyle(el).backgroundColor") == "rgb(18, 51, 46)"
+    footer = manager_page.locator("body > footer")
+    assert footer.evaluate("el => getComputedStyle(el).backgroundColor") == "rgb(18, 51, 46)"
+    primary = manager_page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--bs-primary')")
+    assert primary.strip().lower() == "#12332e"

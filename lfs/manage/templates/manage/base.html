@@ -40,7 +40,7 @@
     </head>
     <body class="d-flex flex-column min-vh-100 bg-white">
 
-        <nav class="navbar navbar-expand-lg bg-light border-bottom sticky-top">
+        <nav class="navbar navbar-expand-lg lfs-manage-header sticky-top">
             <div class="container-fluid">
                 {# The shop's name, so a manager of several shops sees which one this is; a long name is cut, the full name is the tooltip. #}
                 {# The minimum width keeps it in view when the menus fill the header; without it the flex box shrinks it to nothing. #}
@@ -137,7 +137,7 @@
                 </ul>
                 {# Quick links to the most used areas, right after the menus: from lg only their icons (names as tooltips), so the header fits. #}
                 <nav class="me-auto d-lg-flex align-items-center" aria-label="{% trans 'Quick links' %}">
-                    <span class="navbar-text small text-body-secondary me-1 d-lg-none" aria-hidden="true">{% trans 'Quick links' %}:</span>
+                    <span class="navbar-text small me-1 d-lg-none" aria-hidden="true">{% trans 'Quick links' %}:</span>
                     <ul class="navbar-nav mb-2 mb-lg-0">
                         <li class="nav-item">
                             <a class="nav-link" href="{% url 'lfs_manage_orders' %}" title="{% trans 'Orders' %}" aria-label="{% trans 'Orders' %}"><i class="bi bi-receipt" aria-hidden="true"></i><span class="d-lg-none ms-1">{% trans 'Orders' %}</span></a>
@@ -181,7 +181,7 @@
         {% endblock %}
 
         {% block footer %}
-            <footer class="footer bg-dark mt-auto fixed-bottom py-2" style="font-size: 12px">
+            <footer class="footer lfs-manage-footer mt-auto fixed-bottom py-2" style="font-size: 12px">
                 <div class="container text-light align-items-center">
                     <a target="_blank" class="text-light" href="https://django-lfs.com/">LFS</a> &mdash; Lightning Fast Shop 
                     &copy; 2009 - {% now "Y" %} {% trans 'by' %} Kai Diefenbach {% trans 'and contributors' %} &mdash; {% trans 'All rights reserved' %} &mdash;

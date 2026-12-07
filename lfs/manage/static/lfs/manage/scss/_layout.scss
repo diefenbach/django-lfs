@@ -1,3 +1,5 @@
+@use "brand";
+
 .pagination {
     .page-link {
         min-height: 31px;
@@ -45,4 +47,28 @@
     .navbar {
         --bs-navbar-nav-link-padding-x: 0.15rem;
     }
+}
+
+// The header in the colours of LFS (_brand.scss), like the website and the docs: pine with light links and a yellow
+// line. Only the navbar's own variables change, so its dropdown menus stay light.
+.lfs-manage-header {
+    --bs-navbar-color: #{brand.$lfs-on-pine};
+    --bs-navbar-hover-color: white;
+    --bs-navbar-active-color: white;
+    --bs-navbar-disabled-color: rgba(255, 255, 255, 0.4);
+    --bs-navbar-brand-color: white;
+    --bs-navbar-brand-hover-color: white;
+    --bs-navbar-toggler-border-color: rgba(255, 255, 255, 0.25);
+    --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    background-color: brand.$lfs-pine;
+    border-bottom: 3px solid brand.$lfs-bolt;
+
+    .navbar-text {
+        color: brand.$lfs-on-pine;
+    }
+}
+
+// The footer matches the header.
+.lfs-manage-footer {
+    background-color: brand.$lfs-pine;
 }
