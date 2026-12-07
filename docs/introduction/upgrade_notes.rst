@@ -7,7 +7,7 @@ Upgrade notes
 Below is a description of changes that are useful to know about when upgrading LFS to a newer version. The full
 list of changes is in the :doc:`release_notes`.
 
-Upgrading from 1.10.0 to 1.10.1
+Upgrading from 1.10.0 to 1.11.0
 ===============================
 
 #. The quick links to orders, products and categories moved from the header of the management into the new dashboard
