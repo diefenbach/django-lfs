@@ -1,21 +1,22 @@
 // The pages that pick products into a list (product-lists.js): topsellers, featured products, a product's
-// accessories and related products, and the products of a category or a manufacturer. Both cards fill the screen
-// below the filters.
+// accessories and related products, and the products of a category, a manufacturer or a discount. Both cards fill
+// the screen below the filters.
 $lfs-footer-height: 34px; // the fixed footer of manage/base.html
 
 .product-list-card {
     height: calc(100vh - 230px);
 }
 
-// On the tabs of a product, a category and a manufacturer, the tab and its cards reach the bottom of the window,
-// above the fixed footer: everything from the main column down to the cards is a flex column whose last part takes
-// the rest of the height. The cards stay high enough for a few rows and the space to drop below them on small
+// On the tabs of a product, a category, a manufacturer and a discount, the tab and its cards reach the bottom of the
+// window, above the fixed footer: everything from the main column down to the cards is a flex column whose last part
+// takes the rest of the height. The cards stay high enough for a few rows and the space to drop below them on small
 // screens. The space below the tabs that other tabs keep for the save pill would only make the page scroll; the pill
 // floats over the cards instead of taking their space when it appears.
 .lfs-products main:has(.product-list-card),
 .lfs-categories main:has(.product-list-card),
-.lfs-manufacturers main:has(.product-list-card) {
-    // As .scrollable-content, which the categories' main column is not.
+.lfs-manufacturers main:has(.product-list-card),
+.lfs-discounts main:has(.product-list-card) {
+    // As .scrollable-content, which the main column of categories and discounts is not.
     height: calc(100vh - 57px);
     display: flex;
     flex-direction: column;

@@ -5,7 +5,9 @@ products offered on the left, the picked products on the right, moved by drag an
 at once with the save pill. Both lists load page by page and have their own search, outside the save pill's form; the
 form sends only the products added ("add") and removed ("remove"). Context: that of
 lfs.manage.product_lists.offered_products and picked_products, title and icon of the picked products, and
-picked_search_label, the placeholder of their search.
+picked_search_label, the placeholder of their search. With empty_hint, a text about what an empty list means (a
+discount without products applies to the whole cart), and picked_total, the number of picked products, the hint shows
+while the list is or will be empty after saving (product-lists.js counts the moved rows).
 {% endcomment %}
 <div class="tab-pane fade show active" id="products-content" role="tabpanel" aria-labelledby="products-tab">
     <div class="row mb-2 align-items-center">
@@ -34,13 +36,18 @@ picked_search_label, the placeholder of their search.
     <form id="product-list-form"
           method="post"
           action="{{ request.path }}{% if search_query %}?q={{ search_query|urlencode }}{% endif %}"
-          data-product-lists="changes">
+          data-product-lists="changes"{% if empty_hint %} data-picked-total="{{ picked_total }}"{% endif %}>
         {% csrf_token %}
         <div class="row">
             <div class="col-6">
                 {% include "manage/snippets/product_list_offered.html" %}
             </div>
             <div class="col-6">
+                {% if empty_hint %}
+                    <div class="alert alert-info py-2 small mb-2" role="status" data-empty-hint{% if picked_total %} hidden{% endif %}>
+                        <i class="bi bi-info-circle me-1" aria-hidden="true"></i>{{ empty_hint }}
+                    </div>
+                {% endif %}
                 {% include "manage/snippets/product_list_picked.html" %}
             </div>
         </div>

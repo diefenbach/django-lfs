@@ -26,7 +26,10 @@
  * A list that is too long to load at once (the products of a category; form data-product-lists="changes") loads its
  * rows the same way and has a search. Its form sends only the changes: a row's checkbox is "add" or, for a stored row,
  * "remove", and checked only while the row is on the other side, so the rows not loaded stay as they are. In the rows
- * of the list loaded or searched in, the rows taken out of it are left out, and the rows added to it stay.
+ * of the list loaded or searched in, the rows taken out of it are left out, and the rows added to it stay. A hint
+ * marked data-empty-hint (a discount without products applies to the whole cart) shows while the list is or will be
+ * empty after saving: the number of stored products (data-picked-total of the form) less the rows taken out plus
+ * the rows added.
  */
 (function () {
     const SELECTED_CLASS = "table-primary";
@@ -172,6 +175,19 @@
             row.querySelector("[data-removed-badge]").hidden = listed || !stored;
             row.classList.toggle("indented", followsParent(row));
         });
+        showEmptyHint();
+    }
+
+    /** Show the hint about an empty list while the list is or will be empty after saving. */
+    function showEmptyHint() {
+        const hint = document.querySelector("[data-empty-hint]");
+        if (!hint) {
+            return;
+        }
+        const total = Number(document.querySelector("[data-product-lists]").dataset.pickedTotal);
+        const removed = document.querySelectorAll("#products-table " + ROW + "[data-stored]").length;
+        const added = document.querySelectorAll("#sortable-table " + ROW + ":not([data-stored])").length;
+        hint.hidden = total - removed + added > 0;
     }
 
     function onDrop(evt) {
