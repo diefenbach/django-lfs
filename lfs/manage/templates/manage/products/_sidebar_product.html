@@ -1,0 +1,39 @@
+{% load i18n %}
+{% comment %}A product in the product list beside the product pages. The variants of a product are loaded when it is
+opened, except for the base product of the open variant, whose variants come with the page.{% endcomment %}
+<div class="list-group-item p-0">
+    <div class="d-flex justify-content-between align-items-center p-3 {% if p.id == product.id %}bg-primary text-white{% endif %}"{% if p.id == product.id %} id="active-product"{% endif %}>
+        <a class="d-flex align-items-center flex-grow-1 text-decoration-none {% if p.id == product.id %}text-white{% else %}text-dark{% endif %}"
+           href="{% url 'lfs_manage_product_data' p.id %}?q={{ search_query }}">
+            <i class="bi {% if p.is_standard %}bi-box{% elif p.is_product_with_variants %}bi-collection{% elif p.sub_type == '3' %}bi-gear{% else %}bi-box{% endif %} me-2"></i>
+            {{ p.get_name }}
+        </a>
+        {% if p.is_product_with_variants and p.variant_count > 0 %}
+            <div class="d-flex align-items-center ms-2">
+                <span class="badge bg-secondary me-2">{{ p.variant_count }}</span>
+                <button type="button"
+                        class="variant-toggle btn btn-sm p-0 border-0 bg-transparent {% if p.id == product.id %}text-white{% else %}text-dark{% endif %}"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#variants-{{ p.id }}"
+                        aria-expanded="{% if p.id == product.parent_id %}true{% else %}false{% endif %}"
+                        aria-controls="variants-{{ p.id }}"
+                        aria-label="{% trans 'Variants' %}"
+                        {% if p.id != product.parent_id %}
+                            data-sidebar-lazy
+                            hx-get="{% url 'lfs_manage_product_sidebar_variants' p.id %}{% if search_query %}?q={{ search_query|urlencode }}{% endif %}"
+                            hx-target="#variants-{{ p.id }}"
+                            hx-trigger="click once"
+                        {% endif %}>
+                    <i class="bi bi-chevron-down"></i>
+                </button>
+            </div>
+        {% endif %}
+    </div>
+    {% if p.is_product_with_variants and p.variant_count > 0 %}
+        <div class="collapse{% if p.id == product.parent_id %} show{% endif %}" id="variants-{{ p.id }}">
+            {% if p.id == product.parent_id %}
+                {% include "manage/products/_sidebar_variants.html" with variants=open_variants %}
+            {% endif %}
+        </div>
+    {% endif %}
+</div>

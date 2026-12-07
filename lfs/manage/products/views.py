@@ -4,6 +4,8 @@ from urllib.parse import parse_qs, urlencode, urlparse
 from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
+from django.db.models import Count, OuterRef, Q, QuerySet, Subquery
+from django.db.models.functions import Coalesce
 from django.http import Http404, HttpRequest, HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
@@ -55,6 +57,17 @@ from lfs.core.signals import product_removed_property_group
 # The product list and the product pages (in their sidebar) each keep their own filters in the session.
 PRODUCT_LIST_FILTERS = "product-filters"
 PRODUCT_PAGE_FILTERS = "product-page-filters"
+
+# The product list beside the product pages (the sidebar) loads this many products at a time.
+SIDEBAR_PAGE_SIZE = 50
+
+
+def _sidebar_slice(products: "QuerySet[Product]", start: int, stop: int, next_page: int) -> Dict[str, Any]:
+    """Return the sidebar's ``products[start:stop]`` and ``next_page``, the page to load after them (None at the end
+    of the list)."""
+    rows = list(products[start : stop + 1])
+    size = stop - start
+    return {"products": rows[:size], "next_page": next_page if len(rows) > size else None}
 
 
 class ProductListView(PermissionRequiredMixin, TemplateView):
@@ -234,18 +247,34 @@ class ProductTabMixin:
             },
         )
 
-    def _get_products_queryset(self):
+    def _get_products_queryset(self) -> "QuerySet[Product]":
+        """Return the products of the sidebar: no variants, matching the search query (``q``) and the stored filters,
+        by name, each with the number of its variants (``variant_count``)."""
         q = self.request.GET.get("q", "").strip()
-        # Get all non-variant products (standard, product_with_variants, configurable)
-        # Prefetch variants to avoid N+1 queries
-        qs = Product.objects.exclude(sub_type=PRODUCT_VARIANT).prefetch_related("variants").order_by("name")
+        variant_count = (
+            Product.objects.filter(parent=OuterRef("pk")).order_by().values("parent").annotate(n=Count("pk")).values("n")
+        )
+        qs = Product.objects.exclude(sub_type=PRODUCT_VARIANT).annotate(
+            variant_count=Coalesce(Subquery(variant_count), 0)
+        )
         if q:
-            from django.db.models import Q
-
             qs = qs.filter(Q(name__icontains=q) | Q(sku__icontains=q))
 
         filter_service = ProductFilterService()
-        return filter_service.filter_products(qs, self._get_product_filters())
+        return filter_service.filter_products(qs, self._get_product_filters()).order_by("name", "id")
+
+    def _get_sidebar_context(self, product: Product) -> Dict[str, Any]:
+        """Return the sidebar's products up to the page that lists ``product`` (its base product for a variant), the
+        page to load after them, and the variants of the base product of an open variant, which the sidebar shows
+        opened."""
+        products = self._get_products_queryset()
+        listed = product.parent if product.is_variant() and product.parent_id else product
+        pages = 1
+        if products.filter(pk=listed.pk).exists():
+            before = products.filter(Q(name__lt=listed.name) | Q(name=listed.name, pk__lt=listed.pk)).count()
+            pages = before // SIDEBAR_PAGE_SIZE + 1
+        open_variants = list(listed.variants.all()) if listed != product else []
+        return {**_sidebar_slice(products, 0, pages * SIDEBAR_PAGE_SIZE, pages + 1), "open_variants": open_variants}
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
         ctx = super().get_context_data(**kwargs)
@@ -257,12 +286,48 @@ class ProductTabMixin:
                 "active_tab": self.tab_name,
                 "tabs": self._get_tabs(product),
                 "addon_tab": get_product_tab(self.tab_name),
-                "products": self._get_products_queryset(),
+                **self._get_sidebar_context(product),
                 "search_query": self.request.GET.get("q", ""),
                 "filter_form": self._get_filter_form(product_filters),
             }
         )
         return ctx
+
+
+class ProductSidebarView(PermissionRequiredMixin, ProductTabMixin, TemplateView):
+    """Returns a further page (``page``) of the product list beside the product pages, loaded when the end of the
+    list scrolls into view. It follows the search query (``q``) and the stored filters like the list does; ``id`` is
+    the open product. Raises Http404 for a page that is not a number."""
+
+    permission_required = "core.manage_shop"
+    template_name = "manage/products/_sidebar_products.html"
+
+    def get_context_data(self, **kwargs) -> Dict[str, Any]:
+        """Return the products of the page, the page after it, and what their links keep (search query, open
+        product)."""
+        try:
+            page = max(int(self.request.GET.get("page", "1")), 1)
+        except ValueError:
+            raise Http404("No such page")
+        start = (page - 1) * SIDEBAR_PAGE_SIZE
+        return {
+            "product": self.get_product(),
+            "search_query": self.request.GET.get("q", ""),
+            **_sidebar_slice(self._get_products_queryset(), start, start + SIDEBAR_PAGE_SIZE, page + 1),
+        }
+
+
+class ProductSidebarVariantsView(PermissionRequiredMixin, TemplateView):
+    """Returns the variants of the product ``id`` for the product list beside the product pages, loaded when the
+    product is opened there. The links keep the search query (``q``)."""
+
+    permission_required = "core.manage_shop"
+    template_name = "manage/products/_sidebar_variants.html"
+
+    def get_context_data(self, **kwargs) -> Dict[str, Any]:
+        """Return the product's variants and the search query."""
+        parent = get_object_or_404(Product, pk=self.kwargs["id"])
+        return {"variants": parent.variants.all(), "product": None, "search_query": self.request.GET.get("q", "")}
 
 
 class ProductAddonTabView(PermissionRequiredMixin, View):

@@ -35,9 +35,12 @@ document.addEventListener('DOMContentLoaded', () => {
     scrollActiveProductIntoView();
 });
 
-document.addEventListener('htmx:afterSwap', () => {
+// Products and variants the sidebar loads while one scrolls or opens a product leave the list where it is.
+document.addEventListener('htmx:afterSwap', (event) => {
     initializeCheckboxSelectAllManagers();
-    scrollActiveProductIntoView();
+    if (!event.detail.elt.matches('[data-sidebar-more], [data-sidebar-lazy]')) {
+        scrollActiveProductIntoView();
+    }
 });
 /**
  * Categories tab of a product: shows the checked categories as chips (with an × that unchecks them), counts the
