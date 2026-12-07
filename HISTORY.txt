@@ -11,7 +11,8 @@ Added
   the products into the list at the position where they belong (below the last row for the end), back to the
   products to remove them, or within the list to sort them. As on the other management pages, nothing changes
   before "Save" in the save pill, and "Cancel" brings back the stored list; products that saving adds or removes are
-  marked "New" or "Will be removed", also while the products are searched or paged.
+  marked "New" or "Will be removed", also while the products are searched or scrolled. The products on the left load
+  more while scrolling down instead of being split into pages.
 * Management: on the Topseller and Featured pages, the products on the left can be limited to active ones with
   "Only active products". Search, category and this switch now work together instead of each resetting the others.
 

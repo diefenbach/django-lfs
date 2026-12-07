@@ -14,8 +14,8 @@ Upgrading from 1.9.0 to 1.9.1
    ``lfs_manage_add_topseller``, ``lfs_manage_delete_topseller`` and ``lfs_manage_sort_topseller`` (and the same for
    ``featured``) are gone, and so are the scripts ``lfs/manage/js/topseller.js`` and ``featured.js``; use
    ``lfs_manage_save_topseller`` and ``lfs_manage_save_featured``, which take the ids of all products of the list in
-   their order as ``products``. Templates that override ``manage/topsellers/*`` or ``manage/featured/*`` need to be
-   brought in line with the new ones.
+   their order as ``products``. The products on the left load more while scrolling instead of paging. Templates that
+   override ``manage/topsellers/*`` or ``manage/featured/*`` need to be brought in line with the new ones.
 
 Upgrading from 1.8 to 1.9
 =========================
