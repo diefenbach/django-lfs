@@ -5645,6 +5645,10 @@ msgstr ""
 "Zadejte URL (https://…), cestu v obchodě (/page/…) nebo \"mailto:\" s "
 "adresou."
 
+#: manage/templates/manage/dashboard/tiles/out_of_stock.html:8
+msgid "No product manages its stock amount."
+msgstr "Žádný produkt nespravuje své skladové zásoby."
+
 #~ msgid "Default Shop Locale"
 #~ msgstr "Výchozí národní nastavení"
 

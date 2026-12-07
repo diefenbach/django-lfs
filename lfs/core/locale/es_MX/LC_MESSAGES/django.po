@@ -5651,6 +5651,10 @@ msgstr "El cupón no existe."
 msgid "The voucher is reserved at the moment."
 msgstr "El cupón está reservado en este momento."
 
+#: manage/templates/manage/dashboard/tiles/out_of_stock.html:8
+msgid "No product manages its stock amount."
+msgstr "Ningún producto gestiona su inventario."
+
 #~ msgid "Invoice Phone"
 #~ msgstr "Teléfono"
 

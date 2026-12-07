@@ -148,13 +148,15 @@ def test_counts_the_products_out_of_stock_among_those_that_manage_their_stock(ma
     assert f'action="{reverse("lfs_apply_product_filters_list")}"' in form
 
 
-def test_hides_the_stock_tile_when_no_product_manages_its_stock(manager):
+def test_the_stock_tile_says_so_when_no_product_manages_its_stock(manager):
     product("Unmanaged", manage_stock_amount=False, stock_amount=0)
 
     response = get(manager)
 
-    assert tile(response, "out-of-stock")["count"] is None
-    assert "Out of stock" not in response.content.decode()
+    content = response.content.decode()
+    section = content.split('id="out-of-stock"')[1].split("</section>")[0]
+    assert "No product manages its stock amount." in section
+    assert 'name="stock" value="out"' not in section  # no button to an empty list
 
 
 def test_counts_the_orders_due_for_a_rating_mail(manager):

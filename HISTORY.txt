@@ -1,6 +1,14 @@
 HISTORY
 =======
 
+1.10.1 (unreleased)
+===================
+
+Changed
+
+* Management: the dashboard tile ``Out of stock`` is shown also when no product manages its stock amount, and then
+  says so; before, it stayed hidden although it was switched on.
+
 1.10.0 (2026-12-06)
 ===================
 

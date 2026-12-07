@@ -5642,6 +5642,10 @@ msgstr ""
 "Voer een URL (https://…), een pad in de winkel (/page/…) of \"mailto:\" met "
 "een adres in."
 
+#: manage/templates/manage/dashboard/tiles/out_of_stock.html:8
+msgid "No product manages its stock amount."
+msgstr "Geen enkel product beheert zijn voorraad."
+
 #~ msgid "Invoice Phone"
 #~ msgstr "Telefoonnummer"
 
