@@ -26,7 +26,8 @@ Sort featured products
     Select one or more featured products and drag them to their new position.
 
 Remove featured products
-    Select the featured products and drag them to the products on the left. They are marked ``Will be removed``.
+    Select the featured products and drag them to the products on the left, which are marked as the place to drop them.
+    They go to the top of the products, marked ``Will be removed``.
 
 Save
     Changes take effect only with ``Save``, which appears at the bottom as soon as something has changed; ``Cancel``

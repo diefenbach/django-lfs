@@ -24,7 +24,8 @@ Sort topsellers
     Select one or more topsellers and drag them to their new position.
 
 Remove topsellers
-    Select the topsellers and drag them to the products on the left. They are marked ``Will be removed``.
+    Select the topsellers and drag them to the products on the left, which are marked as the place to drop them.
+    They go to the top of the products, marked ``Will be removed``.
 
 Save
     Changes take effect only with ``Save``, which appears at the bottom as soon as something has changed; ``Cancel``
