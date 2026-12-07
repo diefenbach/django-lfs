@@ -25,6 +25,12 @@ Added
 
 Changed
 
+* Management: criteria (of discounts, customer taxes, payment and shipping methods, and of their prices) are ordered by
+  dragging their rows by a handle, or with Alt+Arrow up/down on the focused handle, instead of typing a position. The
+  trash button marks a stored criterion "Will be removed" until "Save" (click again to keep it), new rows are marked
+  "New", and "Cancel" brings back the stored criteria; the plus button of each row is gone, "Add criterion" adds a
+  row at the end. The criteria dialogs of payment and shipping prices work the same way as the tabs. A criteria form
+  whose order does not name each of its rows exactly once is refused, and nothing is saved.
 * Management: hints such as "There are no attachments" are shown in the management's green instead of Bootstrap's
   light blue.
 * Docs: new screenshots of the management in its current design, in English and German (the German documentation

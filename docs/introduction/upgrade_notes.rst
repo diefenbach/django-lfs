@@ -28,6 +28,17 @@ Upgrading from 1.11.0 to 1.11.1
    ``manage/snippets/product_list_filters.html``, ``product_list_offered.html`` and ``product_list_picked.html``.
    Overrides of these templates need to be brought in line with the new ones.
 
+#. Criteria are ordered by drag and drop instead of a position field. The criteria form sends the ids of its rows in
+   their order as ``criterion``; ``position-<id>`` is no longer read, and a form whose ``criterion`` does not name
+   each of its rows exactly once is refused with status 400 and nothing is saved. A template that overrides
+   ``manage/criteria/base.html`` as a whole has to keep the hidden input ``criterion`` (templates that extend it and
+   fill its blocks need no change). ``Criterion.render(request, position)`` is now ``render(request, row_id=None)``.
+   The URL name ``lfs_manage_delete_criterion`` is gone: removing a criterion only marks its row until the form is
+   saved. The criteria tabs and the criteria dialogs of payment and shipping prices share
+   ``manage/criteria/criteria_tab.html``, ``criteria_table.html`` and ``criteria_modal.html``; overrides of
+   ``manage/*/tabs/_criteria.html``, ``manage/shipping_methods/shipping_price_criteria_modal.html`` or
+   ``manage/payment_methods/payment_price_criteria_modal.html`` need to be brought in line with them.
+
 Upgrading from 1.10.0 to 1.11.0
 ===============================
 

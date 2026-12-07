@@ -84,7 +84,9 @@ Criteria tab
 
 The payment method is offered to customers only if all its criteria are met, e.g. a country, a cart price, or a
 weight. Click ``Add criterion``, select the type, operator and value of each criterion, and click ``Save`` at the
-bottom of the screen. The plus button of a row adds another criterion below it, the trash can removes the row.
+bottom of the screen. Drag a row by its handle to change the order of the criteria; with the keyboard, focus the
+handle and press ``Alt`` and the up or down arrow. The trash can marks a criterion ``Will be removed`` (click it again
+to keep it). Nothing changes before ``Save``; ``Cancel`` discards all changes.
 
 Please see :ref:`How to manage payment methods <how_to_payment_method_criteria>` for examples.
 
@@ -104,7 +106,8 @@ criteria are all met applies; if none applies, the default price of the ``Data``
 * ``Add Price`` adds a price.
 * Change ``Priority`` and ``Price`` in the list and click ``Update Prices``; select prices and click ``Delete
   Selected`` to delete them.
-* ``Edit Criteria`` opens the criteria of a price in a dialog; save them with ``Save Criteria``.
+* ``Edit Criteria`` opens the criteria of a price in a dialog, where they are edited and ordered as on the
+  ``Criteria`` tab; save them with ``Save``, ``Cancel`` discards the changes.
 
 Please see :ref:`How to manage payment methods <how_to_payment_method_prices>` for examples.
 

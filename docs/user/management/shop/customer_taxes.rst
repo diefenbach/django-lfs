@@ -63,7 +63,9 @@ Criteria tab
 
 The customer tax applies when all its criteria are met, e.g. a ``Country`` criterion for the countries it is valid
 for. Click ``Add criterion``, select the type, operator and value of each criterion, and click ``Save`` at the bottom
-of the screen. The plus button of a row adds another criterion below it, the trash can removes the row.
+of the screen. Drag a row by its handle to change the order of the criteria; with the keyboard, focus the handle and
+press ``Alt`` and the up or down arrow. The trash can marks a criterion ``Will be removed`` (click it again to keep
+it). Nothing changes before ``Save``; ``Cancel`` discards all changes.
 
 See also
 ========
