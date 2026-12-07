@@ -16,14 +16,18 @@
     <div class="search">
         <h1 class="first-heading mt-5">{% trans 'Search' %}</h1>
 
-        <form class="search-page-form mt-2"
-              action="{% url 'lfs_search' %}">
-                        <div class="input-group">
-                <input class="form-control" id="search-page-input" type="search" name="q" value="{{ q|default:'' }}"
-                       placeholder="{% trans 'Search' %}" aria-label="{% trans 'Search' %}"/>
-                <button class="btn btn-primary" type="submit">{% trans 'Search' %}</button>
-            </div>
-        </form>
+        {% comment %}The search field and the sorting stand side by side, and below each other on narrow screens.{% endcomment %}
+        <div class="search-page-bar">
+            <form class="search-page-form"
+                  action="{% url 'lfs_search' %}">
+                <div class="input-group">
+                    <input class="form-control" id="search-page-input" type="search" name="q" value="{{ q|default:'' }}"
+                           placeholder="{% trans 'Search' %}" aria-label="{% trans 'Search' %}"/>
+                    <button class="btn btn-primary" type="submit">{% trans 'Search' %}</button>
+                </div>
+            </form>
+            {% if products %}{% sorting %}{% endif %}
+        </div>
 
         {% if q %}
         <p class="search-results-description">
@@ -37,7 +41,6 @@
             {% include "lfs/catalog/categories/product/products_navigation.html" %}
         </p>
         {% if products %}
-            {% sorting %}
             <div class="row">
                 {% for product in products %}
                     <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
