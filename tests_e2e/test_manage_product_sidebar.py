@@ -63,6 +63,16 @@ def test_the_open_variant_is_listed_under_its_product(manager_page: Page, shop) 
     expect(manager_page.locator("#active-product")).to_have_text("Shirt S")
 
 
+def test_the_open_variant_is_written_in_white_on_its_highlight(manager_page: Page, shop) -> None:
+    """The muted grey of the other variants is unreadable on the dark highlight of the open one."""
+    shirt = Product.objects.create(name="Shirt", slug="shirt", sub_type=PRODUCT_WITH_VARIANTS, active=True)
+    small = Product.objects.create(name="Shirt S", slug="shirt-s", sub_type=VARIANT, parent=shirt, active_name=True)
+
+    manager_page.goto(f"/manage/product/{small.id}/data/")
+
+    expect(manager_page.locator("#active-product")).to_have_css("color", "rgb(255, 255, 255)")
+
+
 def test_searching_pages_through_the_matching_products(manager_page: Page, products: list[Product]) -> None:
     Product.objects.create(name="Other", slug="other", active=True)
     manager_page.goto(f"/manage/product/{products[0].id}/data/")

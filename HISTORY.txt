@@ -1,6 +1,14 @@
 HISTORY
 =======
 
+1.11.1 (unreleased)
+===================
+
+Fixed
+
+* Management: in the product list beside the product pages, the open variant is written in white on its highlight;
+  before, its name stayed grey and could hardly be read on the dark green.
+
 1.11.0 (2026-12-07)
 ===================
 
