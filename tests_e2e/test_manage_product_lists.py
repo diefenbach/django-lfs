@@ -174,6 +174,41 @@ def test_dragging_selected_entries_to_the_products_removes_them(manager_page: Pa
     assert stored(list_page) == ["Lamp", "Table"]
 
 
+def test_entries_dragged_to_the_products_go_to_their_top(manager_page: Page, list_page: ListPage) -> None:
+    """Wherever they are dropped among the products, which are not sorted by hand, so they cannot get lost there."""
+    picked(list_page, "Lamp", "Chair", "Table")
+    for name in ("Apple", "Banana", "Cherry"):
+        product(name)
+    manager_page.goto(list_page.url)
+
+    click_row(manager_page, picks(manager_page), "Table")
+    click_row(manager_page, picks(manager_page), "Lamp", ["ControlOrMeta"])
+    drag(manager_page, row(picks(manager_page), "Table"), row(products(manager_page), "Cherry"))
+
+    assert names_shown(products(manager_page)) == ["Lamp", "Table", "Apple", "Banana", "Cherry"]
+    save(manager_page)
+    assert stored(list_page) == ["Chair"]
+
+
+def test_dragging_over_the_products_marks_them_instead_of_showing_where_a_row_would_go(
+    manager_page: Page, list_page: ListPage
+) -> None:
+    picked(list_page, "Lamp")
+    for name in ("Apple", "Banana"):
+        product(name)
+    manager_page.goto(list_page.url)
+    card = manager_page.locator("#products-list")
+
+    box = row(products(manager_page), "Apple").bounding_box()
+    assert box is not None
+    move_to(manager_page, row(picks(manager_page), "Lamp"), box["x"] + 50, box["y"] + box["height"] - 3)
+
+    expect(card).to_have_class(re.compile(r"\bdrop-target\b"))
+    expect(products(manager_page).locator("tr", has_text="Lamp")).to_be_hidden()
+    manager_page.mouse.up()
+    expect(card).not_to_have_class(re.compile(r"\bdrop-target\b"))
+
+
 def test_dragging_selected_entries_within_the_list_sorts_them(manager_page: Page, list_page: ListPage) -> None:
     picked(list_page, "Lamp", "Chair", "Sofa", "Table")
     manager_page.goto(list_page.url)
