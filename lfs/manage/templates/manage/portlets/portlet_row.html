@@ -16,7 +16,7 @@ forms) it carries the position it was dropped at.
     {% if row.data %}<textarea name="data-{{ row.key }}" hidden>{{ row.data }}</textarea>{% endif %}
     <div class="row align-items-center">
         <div class="col-3">
-            <span>{% trans row.type_name %}</span>
+            <span>{{ row.type_name }}</span>
         </div>
         <div class="col">
             <span data-portlet-title>{{ row.title }}</span>

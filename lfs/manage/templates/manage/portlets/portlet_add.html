@@ -4,7 +4,7 @@ The form for a new portlet (AddPortletView), in the shared large modal. Apply va
 back, otherwise the portlet's row goes onto the Portlets tab; nothing is stored before the tab is saved.
 {% endcomment %}
 <h5 id="modal-title-lg" class="modal-title" hx-swap-oob="true">
-    {% trans 'Add' %} {% trans portlet_type_name %}
+    {% trans 'Add' %} {{ portlet_type_name }}
 </h5>
 <div class="modal-body">
     <form id="portlet-add-form"

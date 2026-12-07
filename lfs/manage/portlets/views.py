@@ -19,11 +19,13 @@ from django.http import HttpRequest, HttpResponse, HttpResponseBadRequest, Query
 from django.shortcuts import redirect, render
 from django.template.loader import render_to_string
 from django.urls import reverse
+from django.utils.functional import Promise
+from django.utils.translation import gettext
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import View
 
 import portlets.utils
-from portlets.models import PortletAssignment, PortletBlocking, PortletRegistration, Slot
+from portlets.models import Portlet, PortletAssignment, PortletBlocking, PortletRegistration, Slot
 
 
 def get_portlet_management_url(obj: models.Model) -> str:
@@ -60,6 +62,24 @@ def registered_portlet_class(portlet_type: str) -> type:
         if model_class is not None and hasattr(model_class, "form"):
             return model_class
     raise ContentType.DoesNotExist()
+
+
+def portlet_type_name(portlet_type: str) -> str:
+    """Returns the name of a portlet type in the active language, for the tiles, rows and dialogs of the tab.
+
+    That is the translated ``name`` of the portlet class where it has one (``LatestPortlet.name``); otherwise the name
+    the type was registered with, translated where the catalogs know it, because registered names ("Latest Products",
+    or those of add-ons) are not all in the catalogs.
+    """
+    portlet_type = portlet_type.lower()
+    for ct in ContentType.objects.filter(model=portlet_type):
+        model_class = ct.model_class()
+        if model_class is not None and issubclass(model_class, Portlet):
+            name = getattr(model_class, "name", None)
+            if isinstance(name, (str, Promise)) and name:
+                return str(name)
+    registered = PortletRegistration.objects.filter(type=portlet_type).values_list("name", flat=True).first()
+    return gettext(registered) if registered else portlet_type
 
 
 # Bootstrap icon of each portlet type that comes with LFS in the palette of the portlets tab; other portlet types
@@ -148,12 +168,14 @@ class PortletsInlineView(PermissionRequiredMixin, View):
             parent_for_portlets = None
 
         slots = portlets.utils.get_slots(obj)
+        # get_slots gives the registered name of a portlet's type; registered names are unique.
+        types = {name: portlet_type for portlet_type, name in portlets.utils.get_registered_portlets().items()}
         for slot in slots["items"]:
             slot["rows"] = [
                 PortletRow(
                     key=f"pa-{portlet['pa_id']}",
                     slot_id=slot["id"],
-                    type_name=portlet["type"],
+                    type_name=portlet_type_name(types[portlet["type"]]),
                     title=portlet["title"],
                     data="",
                     stored=True,
@@ -170,7 +192,11 @@ class PortletsInlineView(PermissionRequiredMixin, View):
                 "slots": slots,
                 "parent_for_portlets": parent_for_portlets,
                 "portlet_tiles": [
-                    PortletTile(type=pr.type, name=pr.name, icon=PORTLET_ICONS.get(pr.type, PORTLET_ICON_DEFAULT))
+                    PortletTile(
+                        type=pr.type,
+                        name=portlet_type_name(pr.type),
+                        icon=PORTLET_ICONS.get(pr.type, PORTLET_ICON_DEFAULT),
+                    )
                     for pr in PortletRegistration.objects.filter(active=True)
                 ],
                 "object": obj,
@@ -297,11 +323,6 @@ class AddPortletView(PermissionRequiredMixin, View):
         slot_error: str = "",
     ) -> HttpResponse:
         """Renders the add form with the given slot selected and the position and key kept for ``Apply``."""
-        try:
-            portlet_type_name = PortletRegistration.objects.get(type=portlet_type).name
-        except PortletRegistration.DoesNotExist:
-            portlet_type_name = portlet_type
-
         return render(
             request,
             self.template_name,
@@ -310,7 +331,7 @@ class AddPortletView(PermissionRequiredMixin, View):
                 "object_id": object_id,
                 "object_type_id": object_ct.id,
                 "portlet_type": portlet_type,
-                "portlet_type_name": portlet_type_name,
+                "portlet_type_name": portlet_type_name(portlet_type),
                 "slots": [
                     {"id": slot.id, "name": slot.name, "selected": str(slot.id) == slot_id}
                     for slot in Slot.objects.all()
@@ -402,7 +423,7 @@ class AddPortletView(PermissionRequiredMixin, View):
         row = PortletRow(
             key=key,
             slot_id=slot.id,
-            type_name=PortletRegistration.objects.get(type=portlet_type).name,
+            type_name=portlet_type_name(portlet_type),
             title=form.cleaned_data.get("title", ""),
             data=portlet_form_data(request.POST, portlet_type),
             stored=False,
@@ -422,17 +443,13 @@ class EditPortletView(PermissionRequiredMixin, View):
 
     def render_form(self, request: HttpRequest, pa: PortletAssignment, form: Form, slot_id: str) -> HttpResponse:
         """Renders the edit form with the given slot selected."""
-        try:
-            portlet_type_name = PortletRegistration.objects.get(type=pa.portlet.__class__.__name__.lower()).name
-        except PortletRegistration.DoesNotExist:
-            portlet_type_name = pa.portlet.__class__.__name__
         return render(
             request,
             self.template_name,
             {
                 "form": form,
                 "portletassigment_id": pa.id,
-                "portlet_type_name": portlet_type_name,
+                "portlet_type_name": portlet_type_name(pa.portlet.__class__.__name__),
                 "slots": [
                     {"id": slot.id, "name": slot.name, "selected": str(slot.id) == slot_id}
                     for slot in Slot.objects.all()
@@ -467,7 +484,7 @@ class EditPortletView(PermissionRequiredMixin, View):
         row = PortletRow(
             key=f"pa-{pa.id}",
             slot_id=slot.id,
-            type_name=portlets.utils.get_registered_portlets().get(pa.portlet.__class__.__name__.lower(), ""),
+            type_name=portlet_type_name(pa.portlet.__class__.__name__),
             title=form.cleaned_data.get("title", ""),
             data=portlet_form_data(request.POST),
             stored=True,

@@ -15,7 +15,7 @@ from lfs.catalog.models import Category, Product
 from lfs.core.utils import get_default_shop
 from lfs.manufacturer.models import Manufacturer
 from lfs.page.models import Page
-from lfs.portlet.models import LatestPortlet, TextPortlet
+from lfs.portlet.models import CartPortlet, LatestPortlet, TextPortlet
 
 pytestmark = pytest.mark.django_db
 
@@ -383,3 +383,45 @@ class TestSave:
 
         assert titles(obj, "Right") == [("Tip", 10)]
         assert response["Location"] == tab
+
+
+class TestPortletTypeNames:
+    """A portlet type shows the translated name of its class where it has one (LatestPortlet.name), otherwise the name
+    it was registered with, translated where the catalogs know it: the registered names of add-ons and of LFS's own
+    types ("Latest Products") are not all in the catalogs."""
+
+    @pytest.fixture(autouse=True)
+    def german(self, settings):
+        settings.LANGUAGE_CODE = "de"
+
+    def test_a_tile_shows_the_translated_name_of_the_portlet_class(self, manager, page):
+        content = manager.get(reverse("lfs_manage_page_portlets", kwargs={"id": page.id})).context["portlets"]
+
+        assert "<span>Neueste Produkte</span>" in content
+
+    def test_a_tile_of_a_class_without_a_name_shows_the_registered_name_translated(self, manager, page):
+        register_portlet(CartPortlet, "Cart")
+
+        content = manager.get(reverse("lfs_manage_page_portlets", kwargs={"id": page.id})).context["portlets"]
+
+        assert "<span>Warenkorb</span>" in content
+
+    def test_a_stored_portlet_shows_the_translated_name_of_its_type(self, manager, page):
+        PortletAssignment.objects.create(
+            slot=slot("Left"), content=page, portlet=LatestPortlet.objects.create(title="New in"), position=10
+        )
+
+        content = manager.get(reverse("lfs_manage_page_portlets", kwargs={"id": page.id})).context["portlets"]
+
+        assert "<span>Neueste Produkte</span>" in content.split('class="portlet-palette"')[0]
+
+    def test_the_add_and_edit_dialogs_show_the_translated_name(self, manager, page):
+        pa = PortletAssignment.objects.create(
+            slot=slot("Left"), content=page, portlet=LatestPortlet.objects.create(title="New in"), position=10
+        )
+
+        add = manager.get(reverse("lfs_add_portlet", kwargs=object_kwargs(page)), {"portlet_type": "latestportlet"})
+        edit = manager.get(reverse("lfs_edit_portlet", kwargs={"portletassignment_id": pa.id}))
+
+        assert "Neueste Produkte" in add.content.decode().split("</h5>")[0]
+        assert "Neueste Produkte" in edit.content.decode().split("</h5>")[0]
