@@ -323,7 +323,8 @@ Text
 Top Seller
 ----------
 
-This portlet displays the top seller of the shop.
+This portlet displays the top seller of the shop. Below them, the link ``All topseller`` leads to the page with all
+top sellers chosen manually (see :ref:`Top seller <marketing_concepts_top_seller>`).
 
 Title
     The title of the portlet.

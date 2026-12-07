@@ -24,6 +24,9 @@ Added
   the save pill too.
 * Documentation: the developer how-to "How to add own portlets": the model, the name and icon of a portlet type in
   the management, the defaults its form needs to be added without a dialog, and the registration.
+* Shop: a page with the top sellers at ``/topseller/`` (URL name ``lfs_topseller``) shows the top sellers chosen in
+  the management, in their order, as product cards with prices like a category. The link "All topseller" below the
+  top seller portlet leads there.
 
 Changed
 
@@ -140,6 +143,8 @@ Fixed
 
 * Management: saving a stored criterion of countries, payment or shipping methods with none of its values chosen
   stores it without values; before, it caused a server error.
+* Theme: the link "All topseller" below the top seller portlet led to the list of information pages; it leads to the
+  new top seller page now.
 * Management: in the product list beside the product pages, the open variant is written in white on its highlight;
   before, its name stayed grey and could hardly be read on the dark green.
 * Management: saving the topsellers or featured products with unknown or repeated product ids is refused as a whole
