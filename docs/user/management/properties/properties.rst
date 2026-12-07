@@ -16,11 +16,12 @@ property in the list shows:
 * its field type: ``Text``, ``Number`` or ``Select``;
 * an icon for each use that is switched on: ``For Variants``, ``Filterable``, ``Configurable`` and ``Display on
   product`` (point at an icon to see its name);
-* the number of property groups it is in.
+* the number of property groups it is in and the number of products that have it through these groups, e.g.
+  ``2 groups · 37 products``. A product in several of these groups counts once.
 
 The search finds properties by name and title. The filter below it shows only the properties with one use, those of
-one field type, or the unused ones, which are in no property group. Search and filter stay while you move between
-properties and tabs.
+one field type, or those without products: in no property group, or only in groups without products. Search and
+filter stay while you move between properties and tabs.
 
 .. image:: /images/manage_property_data.png
    :alt: The Data tab of a property
