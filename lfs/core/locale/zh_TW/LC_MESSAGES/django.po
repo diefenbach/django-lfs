@@ -5564,6 +5564,24 @@ msgid ""
 "with an address."
 msgstr "請輸入 URL（https://…）、商城內的路徑（/page/…）或帶地址的「mailto:」。"
 
+#: manage/templates/manage/products/tabs/_data.html
+msgid "Not saved yet: the change of the type needs your confirmation."
+msgstr "尚未儲存：變更類型需要您確認。"
+
+#: manage/templates/manage/products/tabs/_data.html
+msgid "Change product type"
+msgstr "變更商品類型"
+
+#: manage/templates/manage/products/tabs/_data.html
+#, python-format
+msgid "This product has %(counter)s variant. It stays stored but is no longer shown in the shop; switching back to \"Product with variants\" shows it again."
+msgid_plural "This product has %(counter)s variants. They stay stored but are no longer shown in the shop; switching back to \"Product with variants\" shows them again."
+msgstr[0] "此商品有 %(counter)s 個衍生商品。它們仍會儲存，但不再於商店中顯示；切換回「模板商品」後會再次顯示。"
+
+#: manage/templates/manage/products/tabs/_data.html
+msgid "Change type"
+msgstr "變更類型"
+
 #~ msgid "Invoice Phone"
 #~ msgstr "電話"
 

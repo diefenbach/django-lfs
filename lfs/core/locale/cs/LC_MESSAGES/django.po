@@ -5645,6 +5645,26 @@ msgstr ""
 "Zadejte URL (https://…), cestu v obchodě (/page/…) nebo \"mailto:\" s "
 "adresou."
 
+#: manage/templates/manage/products/tabs/_data.html
+msgid "Not saved yet: the change of the type needs your confirmation."
+msgstr "Zatím neuloženo: změna typu vyžaduje vaše potvrzení."
+
+#: manage/templates/manage/products/tabs/_data.html
+msgid "Change product type"
+msgstr "Změnit typ produktu"
+
+#: manage/templates/manage/products/tabs/_data.html
+#, python-format
+msgid "This product has %(counter)s variant. It stays stored but is no longer shown in the shop; switching back to \"Product with variants\" shows it again."
+msgid_plural "This product has %(counter)s variants. They stay stored but are no longer shown in the shop; switching back to \"Product with variants\" shows them again."
+msgstr[0] "Tento produkt má %(counter)s kombinaci. Zůstane uložena, ale v obchodě se již nezobrazuje; návrat na „Produkt s kombinacemi“ ji znovu zobrazí."
+msgstr[1] "Tento produkt má %(counter)s kombinace. Zůstanou uloženy, ale v obchodě se již nezobrazují; návrat na „Produkt s kombinacemi“ je znovu zobrazí."
+msgstr[2] "Tento produkt má %(counter)s kombinací. Zůstanou uloženy, ale v obchodě se již nezobrazují; návrat na „Produkt s kombinacemi“ je znovu zobrazí."
+
+#: manage/templates/manage/products/tabs/_data.html
+msgid "Change type"
+msgstr "Změnit typ"
+
 #~ msgid "Default Shop Locale"
 #~ msgstr "Výchozí národní nastavení"
 

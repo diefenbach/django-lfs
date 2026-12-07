@@ -5892,6 +5892,25 @@ msgstr ""
 "Geben Sie eine URL (https://…), einen Pfad im Shop (/page/…) oder \"mailto:"
 "\" mit einer Adresse ein."
 
+#: manage/templates/manage/products/tabs/_data.html
+msgid "Not saved yet: the change of the type needs your confirmation."
+msgstr "Noch nicht gespeichert: Der Wechsel des Typs braucht Ihre Bestätigung."
+
+#: manage/templates/manage/products/tabs/_data.html
+msgid "Change product type"
+msgstr "Produkttyp ändern"
+
+#: manage/templates/manage/products/tabs/_data.html
+#, python-format
+msgid "This product has %(counter)s variant. It stays stored but is no longer shown in the shop; switching back to \"Product with variants\" shows it again."
+msgid_plural "This product has %(counter)s variants. They stay stored but are no longer shown in the shop; switching back to \"Product with variants\" shows them again."
+msgstr[0] "Dieses Produkt hat %(counter)s Variante. Sie bleibt gespeichert, wird im Shop aber nicht mehr angezeigt; ein Wechsel zurück zu „Produkt mit Varianten“ zeigt sie wieder an."
+msgstr[1] "Dieses Produkt hat %(counter)s Varianten. Sie bleiben gespeichert, werden im Shop aber nicht mehr angezeigt; ein Wechsel zurück zu „Produkt mit Varianten“ zeigt sie wieder an."
+
+#: manage/templates/manage/products/tabs/_data.html
+msgid "Change type"
+msgstr "Typ ändern"
+
 #~ msgid "Revenue per day of the last 30 days"
 #~ msgstr "Umsatz pro Tag der letzten 30 Tage"
 

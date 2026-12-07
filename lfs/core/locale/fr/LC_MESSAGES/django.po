@@ -5661,6 +5661,25 @@ msgstr "Ce coupon n'existe pas."
 msgid "The voucher is reserved at the moment."
 msgstr "Le coupon est actuellement réservé."
 
+#: manage/templates/manage/products/tabs/_data.html
+msgid "Not saved yet: the change of the type needs your confirmation."
+msgstr "Pas encore enregistré : le changement de type doit être confirmé."
+
+#: manage/templates/manage/products/tabs/_data.html
+msgid "Change product type"
+msgstr "Changer le type de produit"
+
+#: manage/templates/manage/products/tabs/_data.html
+#, python-format
+msgid "This product has %(counter)s variant. It stays stored but is no longer shown in the shop; switching back to \"Product with variants\" shows it again."
+msgid_plural "This product has %(counter)s variants. They stay stored but are no longer shown in the shop; switching back to \"Product with variants\" shows them again."
+msgstr[0] "Ce produit a %(counter)s variante. Elle reste enregistrée mais n'est plus affichée dans la boutique ; revenir à « Produit avec variantes » l'affiche à nouveau."
+msgstr[1] "Ce produit a %(counter)s variantes. Elles restent enregistrées mais ne sont plus affichées dans la boutique ; revenir à « Produit avec variantes » les affiche à nouveau."
+
+#: manage/templates/manage/products/tabs/_data.html
+msgid "Change type"
+msgstr "Changer le type"
+
 #, fuzzy
 #~ msgid "Default Shop Locale"
 #~ msgstr "Valeurs par défaut"

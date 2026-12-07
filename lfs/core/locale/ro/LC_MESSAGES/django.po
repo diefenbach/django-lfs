@@ -5655,6 +5655,26 @@ msgstr ""
 "Introdu un URL (https://…), o cale în magazin (/page/…) sau \"mailto:\" cu o "
 "adresă."
 
+#: manage/templates/manage/products/tabs/_data.html
+msgid "Not saved yet: the change of the type needs your confirmation."
+msgstr "Încă nesalvat: schimbarea tipului necesită confirmarea dvs."
+
+#: manage/templates/manage/products/tabs/_data.html
+msgid "Change product type"
+msgstr "Schimbă tipul produsului"
+
+#: manage/templates/manage/products/tabs/_data.html
+#, python-format
+msgid "This product has %(counter)s variant. It stays stored but is no longer shown in the shop; switching back to \"Product with variants\" shows it again."
+msgid_plural "This product has %(counter)s variants. They stay stored but are no longer shown in the shop; switching back to \"Product with variants\" shows them again."
+msgstr[0] "Acest produs are %(counter)s variantă. Rămâne salvată, dar nu mai este afișată în magazin; revenirea la „Produs cu variante” o afișează din nou."
+msgstr[1] "Acest produs are %(counter)s variante. Rămân salvate, dar nu mai sunt afișate în magazin; revenirea la „Produs cu variante” le afișează din nou."
+msgstr[2] "Acest produs are %(counter)s de variante. Rămân salvate, dar nu mai sunt afișate în magazin; revenirea la „Produs cu variante” le afișează din nou."
+
+#: manage/templates/manage/products/tabs/_data.html
+msgid "Change type"
+msgstr "Schimbă tipul"
+
 #~ msgid "Invoice Phone"
 #~ msgstr "Telefon pentru factură"
 
