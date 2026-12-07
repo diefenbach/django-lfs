@@ -6,8 +6,8 @@ import re
 import pytest
 from django.urls import reverse
 
-from lfs.catalog.models import Category, Product
-from lfs.catalog.settings import PRODUCT_WITH_VARIANTS, VARIANT
+from lfs.catalog.models import Category, Product, ProductPropertyValue, Property, PropertyGroup, PropertyOption
+from lfs.catalog.settings import PRODUCT_WITH_VARIANTS, PROPERTY_SELECT_FIELD, PROPERTY_VALUE_TYPE_VARIANT, VARIANT
 from lfs.marketing.models import Topseller
 
 pytestmark = pytest.mark.django_db
@@ -47,6 +47,49 @@ class TestList:
         offered = re.findall(r'name="products" value="(\d+)"', html)
         assert sent == [str(chair.id), str(lamp.id)]
         assert str(sofa.id) in offered  # can be moved into the list, but is not sent while it is not there
+
+    def test_products_are_sorted_by_the_name_shown_with_the_variants_after_their_parent(self, manager):
+        """A variant that takes its parent's name is sorted by it, not by its own unused name."""
+        lamp = product("Lamp", sub_type=PRODUCT_WITH_VARIANTS)
+        product("aa-red", parent=lamp, sub_type=VARIANT, active_name=False, variant_position=2)
+        product("zz-blue", parent=lamp, sub_type=VARIANT, active_name=False, variant_position=1)
+        product("%P XL", parent=lamp, sub_type=VARIANT, active_name=True, variant_position=3)
+        for name in ("Mirror", "Chair"):
+            product(name)
+
+        page = manager.get(PAGE).context["page"]
+
+        assert [(p.get_name(), p.slug) for p in page] == [
+            ("Chair", "chair"),
+            ("Lamp", "lamp"),
+            ("Lamp", "zz-blue"),
+            ("Lamp", "aa-red"),
+            ("Lamp XL", "%p-xl"),
+            ("Mirror", "mirror"),
+        ]
+
+    def test_variants_show_their_options(self, manager):
+        """Variants that take their parent's name are told apart by their options, in both lists."""
+        lamp = product("Lamp", sub_type=PRODUCT_WITH_VARIANTS)
+        color = Property.objects.create(name="color", title="Colour", type=PROPERTY_SELECT_FIELD, variants=True)
+        group = PropertyGroup.objects.create(name="Lamps")
+        group.products.add(lamp)
+        for position, value in enumerate(["Red", "Blue"]):
+            option = PropertyOption.objects.create(property=color, name=value)
+            variant = product(f"lamp-{value}", parent=lamp, sub_type=VARIANT, variant_position=position)
+            ProductPropertyValue.objects.create(
+                product=variant,
+                property=color,
+                property_group=group,
+                value=str(option.id),
+                type=PROPERTY_VALUE_TYPE_VARIANT,
+            )
+        Topseller.objects.create(product=variant)
+
+        html = manager.get(PAGE).content.decode()
+
+        assert re.search(r"Colour: Red", html)
+        assert re.search(r"Colour: Blue", html)  # in the list on the right
 
     def test_search_finds_by_name_sku_and_a_variants_inherited_name_or_sku(self, manager):
         lamp = product("Lamp", sku="L-1", sub_type=PRODUCT_WITH_VARIANTS)
