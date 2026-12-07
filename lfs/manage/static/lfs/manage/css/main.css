@@ -443,6 +443,33 @@
   z-index: 1035;
 }
 
+.criteria > tr > td {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.criteria > tr:last-child > td {
+  border-bottom-width: 0;
+}
+
+.criteria [data-criterion-handle] {
+  opacity: 0.35;
+  transition: opacity 0.15s;
+}
+
+.criteria > tr:hover [data-criterion-handle],
+.criteria [data-criterion-handle]:focus-visible {
+  opacity: 1;
+}
+
+.criteria > tr:hover > td {
+  background-color: var(--bs-tertiary-bg);
+}
+
+.criteria > tr:hover > td:first-child {
+  box-shadow: inset 3px 0 0 var(--bs-border-color);
+}
+
 .pagination .page-link {
   min-height: 31px;
   min-width: 31px;
