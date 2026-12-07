@@ -7,6 +7,14 @@ Upgrade notes
 Below is a description of changes that are useful to know about when upgrading LFS to a newer version. The full
 list of changes is in the :doc:`release_notes`.
 
+Upgrading from 1.10.0 to 1.10.1
+===============================
+
+#. The quick links to orders, products and categories moved from the header of the management into the new dashboard
+   tile ``Quick links``. Users who never customized their dashboard see it at once; the others switch it on under
+   ``Customize``. The shop name in the header now opens the shop in a new tab instead of ``Go to shop``. If your
+   project overrides ``manage/base.html``, move your changes to the new header.
+
 Upgrading from 1.9.0 to 1.10.0
 ==============================
 
