@@ -12,6 +12,8 @@ from PIL import Image as PILImage
 from playwright.sync_api import JSHandle, Locator, Page, expect
 
 from lfs.catalog.models import Category, Image, Product
+from lfs.payment.models import PaymentMethod
+from lfs.shipping.models import ShippingMethod
 
 DROP_FILES = "Drop files here or click to choose"
 DROP_FILE = "Drop a file here or click to choose"
@@ -147,3 +149,19 @@ def test_more_than_one_file_on_a_single_file_field_takes_none(manager_page: Page
 
     expect(manager_page.locator(".lfs-dropzone").get_by_role("alert")).to_have_text("Please drop only one file here.")
     assert manager_page.locator("#id_image").evaluate("(input) => input.files.length") == 0
+
+
+@pytest.mark.parametrize("url", ["/manage/payment-method/{id}/data", "/manage/shipping-method/{id}/data"])
+def test_an_image_dropped_on_a_payment_or_shipping_method_is_stored_with_save(
+    manager_page: Page, shop, media_root: Path, url: str
+) -> None:
+    """Their forms sent no files before (no multipart encoding), so an image never arrived."""
+    method = PaymentMethod.objects.get(pk=1) if "payment" in url else ShippingMethod.objects.create(name="Standard")
+    manager_page.goto(url.format(id=method.id))
+    drop(manager_page.get_by_text(DROP_FILE), files(manager_page, ("logo.png", "image/png", png())))
+
+    with manager_page.expect_navigation():
+        manager_page.get_by_role("button", name="Save").click()
+
+    method.refresh_from_db()
+    assert method.image.name == "images/logo.png"
