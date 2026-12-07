@@ -204,3 +204,30 @@ def test_manager_removes_a_portlet_and_confirms_at_save(manager_page: Page, impr
 
     expect(manager_page.get_by_text("Portlets have been saved.")).to_be_visible()
     assert left_titles(imprint) == ["Opening hours"]
+
+
+
+PALETTE_IN_VIEW = """() => {
+    const card = document.querySelector('.portlet-palette-card');
+    const body = card.querySelector('.card-body');
+    body.scrollTop = body.scrollHeight;
+    const tiles = body.querySelectorAll('.portlet-tile');
+    const last = tiles[tiles.length - 1].getBoundingClientRect();
+    const below_header = document.querySelector('.scrollable-content').getBoundingClientRect().top;
+    const above_footer = document.querySelector('.lfs-manage-footer').getBoundingClientRect().top;
+    return card.getBoundingClientRect().top >= below_header && last.bottom <= above_footer;
+}"""
+
+
+@pytest.mark.parametrize("width, height", [(1280, 800), (1920, 1080)])
+def test_palette_stays_between_header_and_footer_before_and_after_scrolling(
+    manager_page: Page, imprint: ShopPage, width: int, height: int
+) -> None:
+    manager_page.set_viewport_size({"width": width, "height": height})
+    manager_page.goto(reverse("lfs_manage_page_portlets", kwargs={"id": imprint.id}))
+
+    assert manager_page.evaluate(PALETTE_IN_VIEW)
+
+    manager_page.locator(".scrollable-content").evaluate("el => el.scrollTo(0, el.scrollHeight)")
+    manager_page.wait_for_timeout(100)
+    assert manager_page.evaluate(PALETTE_IN_VIEW)

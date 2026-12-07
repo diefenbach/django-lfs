@@ -30,12 +30,12 @@
         gap: 0.5rem;
     }
 
-    // Next to the slots on wide screens, it stays in view while the slots scroll.
+    // Next to the slots on wide screens, it stays in view while the slots scroll; portlets.js (fitPalette) sets its
+    // offset and max-height, so that it stays below the tabs and ends above the fixed footer.
     @media (min-width: 992px) {
         .portlet-palette-card {
             position: sticky;
             top: 1rem;
-            max-height: calc(100vh - 7.5rem);  // between the header and the fixed footer
 
             .card-body {
                 overflow-y: auto;

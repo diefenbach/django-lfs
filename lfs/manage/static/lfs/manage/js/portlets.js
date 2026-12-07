@@ -14,6 +14,29 @@ class PortletManager {
     init() {
         this.initPortletSlotDnD();
         this.initPalette();
+        this.fitPalette();
+    }
+
+    // On wide screens the palette card stays where it is while the slots scroll (sticky, see _portlets.scss) and
+    // ends above the fixed footer. Where it is depends on the page (the header and tabs above it), so its sticky
+    // offset and height are measured here, from its place before scrolling; set again when the window changes size.
+    fitPalette() {
+        const card = document.querySelector('.portlet-palette-card');
+        if (!card) return;
+        card.style.top = '';
+        card.style.maxHeight = '';
+        if (getComputedStyle(card).position !== 'sticky') return;
+        const scroller = card.closest('.scrollable-content');
+        const footer = document.querySelector('.lfs-manage-footer');
+        card.style.position = 'static';
+        const top = card.getBoundingClientRect().top;
+        card.style.position = '';
+        const scrollerTop = scroller ? scroller.getBoundingClientRect().top : 0;
+        const scrolled = scroller ? scroller.scrollTop : 0;
+        const bottom = footer ? footer.getBoundingClientRect().top : window.innerHeight;
+        const gap = 16;
+        card.style.top = Math.floor(top - scrollerTop + scrolled) + 'px';
+        card.style.maxHeight = Math.floor(bottom - gap - (top + scrolled)) + 'px';
     }
 
     updateSlotEmptyState(slotEl) {
@@ -114,6 +137,7 @@ class PortletManager {
                 if (position) position.value = '';
             }
         });
+        window.addEventListener('resize', () => this.fitPalette());
         document.addEventListener('htmx:afterSwap', (evt) => {
             if (evt.detail.target.id === 'portlet-staging') {
                 this.stageRow(evt.detail.target.firstElementChild);

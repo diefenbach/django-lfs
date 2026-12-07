@@ -539,7 +539,6 @@
   .lfs-portlets .portlet-palette-card {
     position: sticky;
     top: 1rem;
-    max-height: calc(100vh - 7.5rem);
   }
   .lfs-portlets .portlet-palette-card .card-body {
     overflow-y: auto;
