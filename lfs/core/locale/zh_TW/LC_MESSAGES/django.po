@@ -5627,13 +5627,24 @@ msgid "Select"
 msgstr "選擇"
 
 #: lfs/manage/templates/manage/properties/property.html
-msgid "Unused (in no group)"
-msgstr "未使用（不在任何群組中）"
+msgid "Property groups with this property · products that have it through these groups"
+msgstr "包含此屬性的屬性群組 · 透過這些群組擁有此屬性的商品"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "%(counter)s group"
+msgid_plural "%(counter)s groups"
+msgstr[0] "%(counter)s 個群組"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "%(counter)s product"
+msgid_plural "%(counter)s products"
+msgstr[0] "%(counter)s 個商品"
 
 #: lfs/manage/templates/manage/property_groups/property_group.html
 msgid "Filter property groups"
 msgstr "篩選屬性群組"
 
+#: lfs/manage/templates/manage/properties/property.html
 #: lfs/manage/templates/manage/property_groups/property_group.html
 msgid "Without products"
 msgstr "沒有商品"

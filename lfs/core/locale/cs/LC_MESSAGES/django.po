@@ -5712,13 +5712,28 @@ msgid "Select"
 msgstr "Výběr"
 
 #: lfs/manage/templates/manage/properties/property.html
-msgid "Unused (in no group)"
-msgstr "Nepoužité (v žádné skupině)"
+msgid "Property groups with this property · products that have it through these groups"
+msgstr "Skupiny vlastností s touto vlastností · produkty, které ji mají přes tyto skupiny"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "%(counter)s group"
+msgid_plural "%(counter)s groups"
+msgstr[0] "%(counter)s skupina"
+msgstr[1] "%(counter)s skupiny"
+msgstr[2] "%(counter)s skupin"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "%(counter)s product"
+msgid_plural "%(counter)s products"
+msgstr[0] "%(counter)s produkt"
+msgstr[1] "%(counter)s produkty"
+msgstr[2] "%(counter)s produktů"
 
 #: lfs/manage/templates/manage/property_groups/property_group.html
 msgid "Filter property groups"
 msgstr "Filtrovat skupiny vlastností"
 
+#: lfs/manage/templates/manage/properties/property.html
 #: lfs/manage/templates/manage/property_groups/property_group.html
 msgid "Without products"
 msgstr "Bez produktů"
