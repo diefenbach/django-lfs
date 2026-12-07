@@ -9,9 +9,6 @@ Discounts
 This section describes the management interface for discounts (``Marketing / Discounts``): price reductions the
 cart gets automatically when their criteria are met.
 
-.. image:: /images/manage_discount_data.png
-   :alt: The Data tab of a discount
-
 Site Actions
 ============
 
@@ -38,6 +35,9 @@ A discount has these tabs, from left to right:
 
 Data tab
 --------
+
+.. image:: /images/manage_discount_data.png
+   :alt: The Data tab of a discount
 
 Name
     The name of the discount, displayed to the customer as an item of the cart and the order.

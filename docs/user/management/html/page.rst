@@ -11,9 +11,6 @@ conditions, or about us.
 
 On the left are all pages (searchable by title), on the right the selected page with its tabs.
 
-.. image:: /images/manage_page_data.png
-   :alt: The Data tab of a page
-
 Site Actions
 ============
 
@@ -54,6 +51,9 @@ A page has these tabs, from left to right:
 
 Data tab
 --------
+
+.. image:: /images/manage_page_data.png
+   :alt: The Data tab of a page
 
 Active
     Only active pages are displayed in the shop.

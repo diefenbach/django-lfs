@@ -6,11 +6,11 @@ Orders
 
 This section describes the management interface for orders (``Customers / Orders``).
 
-.. image:: /images/manage_orders.png
-   :alt: The list of orders with the filter on the left
-
 List
 ====
+
+.. image:: /images/manage_orders.png
+   :alt: The list of orders with the filter on the left
 
 The list shows all orders, the newest first, with ``Order ID``, ``Customer``, ``Created`` and ``State``. Click an
 order to see its details.

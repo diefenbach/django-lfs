@@ -8,9 +8,6 @@ Preferences
 
 This section describes the preferences of the shop (``Shop / Preferences``).
 
-.. image:: /images/manage_shop_data.png
-   :alt: The Data tab of the shop preferences
-
 .. _preferences_tabs:
 
 Tabs
@@ -34,6 +31,9 @@ field: ``Save`` saves the changes, ``Cancel`` discards them.
 
 Data tab
 --------
+
+.. image:: /images/manage_shop_data.png
+   :alt: The Data tab of the shop preferences
 
 General
 ^^^^^^^

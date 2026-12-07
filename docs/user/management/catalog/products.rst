@@ -8,9 +8,6 @@ Products
 
 This section describes the product management interface (``Catalog / Products``).
 
-.. image:: /images/manage_product_data.png
-   :alt: The Data tab of a product, with the product list on the left
-
 On the left is the list of all products, on the right the selected product with its tabs.
 
 Product List
@@ -76,6 +73,9 @@ Add-ons can add tabs of their own after these.
 
 Data tab
 --------
+
+.. image:: /images/manage_product_data.png
+   :alt: The Data tab of a product, with the product list on the left
 
 Active
     Only active products are displayed to customers, can be found, and can be bought.

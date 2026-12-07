@@ -23,9 +23,6 @@ The search finds properties by name and title. The filter below it shows only th
 one field type, or those without products: in no property group, or only in groups without products. Search and
 filter stay while you move between properties and tabs.
 
-.. image:: /images/manage_property_data.png
-   :alt: The Data tab of a property
-
 Site Actions
 ============
 
@@ -57,6 +54,9 @@ A property has these tabs, from left to right:
 
 Data tab
 --------
+
+.. image:: /images/manage_property_data.png
+   :alt: The Data tab of a property
 
 Name
     The unique name of the property, used in the management interface to select it.
