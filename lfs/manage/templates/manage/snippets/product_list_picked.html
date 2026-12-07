@@ -2,7 +2,9 @@
 {% comment %}
 The card of the products picked into a list (product-lists.js). Context: listed (the products in the list), title,
 icon (a Bootstrap icon name), help (optional, shown as a popover), unordered when the list is a set that is not
-sorted by hand, and quantities when each product in the list has a quantity (product.list_quantity).
+sorted by hand, and quantities when each product in the list has a quantity (product.list_quantity). A long list
+shows a page of its products (lfs.manage.product_lists.picked_products: picked_page, picked_filter); its last row loads
+the next products, with the same search, when it is scrolled into view.
 {% endcomment %}
 <div id="picked-products" class="card shadow product-list-card">
     <div class="card-header bg-primary-subtle d-flex justify-content-between align-items-center">
@@ -35,6 +37,16 @@ sorted by hand, and quantities when each product in the list has a quantity (pro
                     {% for product in listed %}
                         {% include "manage/snippets/product_list_row.html" with stored=True %}
                     {% endfor %}
+                    {% if picked_page and picked_page.has_next %}
+                        {# Loads the next products when scrolled into view and is replaced by them. #}
+                        <tr hx-get="{{ request.path }}?picked_page={{ picked_page.next_page_number }}{% if picked_filter %}&amp;picked_filter={{ picked_filter|urlencode }}{% endif %}&amp;keep-filters=1"
+                            hx-trigger="intersect once"
+                            hx-select="#sortable-table > tr"
+                            hx-target="this"
+                            hx-swap="outerHTML">
+                            <td colspan="4" class="text-center text-muted small py-2">{% trans "Loading..." %}</td>
+                        </tr>
+                    {% endif %}
                 </tbody>
             </table>
         </div>

@@ -28,6 +28,29 @@ Upgrading from 1.11.0 to 1.11.1
    ``manage/snippets/product_list_filters.html``, ``product_list_offered.html`` and ``product_list_picked.html``.
    Overrides of these templates need to be brought in line with the new ones.
 
+#. The Products tab of a category saves with the save pill: a POST to the tab's URL with the ids of the products added
+   as ``add`` and of those removed as ``remove``; the products not sent stay in the category. The former fields
+   ``assign_products``, ``remove_products`` and ``product-<id>`` are gone. The templates
+   ``manage/categories/tabs/_available_products.html`` and ``_assigned_products.html`` are removed;
+   ``manage/categories/tabs/_products.html`` uses the snippets ``manage/snippets/product_list_*.html``. Overrides of
+   these templates need to be brought in line with the new ones.
+
+#. The Products tab of a manufacturer saves with the save pill like that of a category: ``add`` gives the products the
+   manufacturer (moving them from the one they had, which needs ``confirmed``, sent after the manager confirmed it
+   in a dialog; without it the save is refused with 400), ``remove`` leaves them without one. The former fields
+   ``assign_products``, ``remove_products`` and ``product-<id>``, the templates
+   ``manage/manufacturers/tabs/_available_products.html`` and ``_assigned_products.html`` and the script
+   ``lfs/manage/js/manufacturers.js`` are removed. ``manage/manufacturers/tabs/_products.html`` and
+   ``manage/categories/tabs/_products.html`` include the new snippet ``manage/snippets/product_list_changes.html``.
+   Overrides of these templates need to be brought in line with the new ones.
+
+#. The Products tab of a discount saves with the save pill like that of a category (``add`` and ``remove``). The
+   former fields ``assign_products``, ``remove_products`` and ``product-<id>``, the templates
+   ``manage/discounts/tabs/_available_products.html`` and ``_assigned_products.html`` and the script
+   ``lfs/manage/js/discounts.js`` are removed; ``manage/discounts/tabs/_products.html`` includes
+   ``manage/snippets/product_list_changes.html``. Overrides of these templates need to be brought in line with the new
+   ones.
+
 #. The lists of the management that were split into pages load more entries while scrolling instead (reviews, orders,
    customers, carts, products, images, the image browser, the products and properties of a property group, the
    products of a property, and the lists beside a review, order, customer or cart). Their rows moved into templates of
@@ -40,8 +63,8 @@ Upgrading from 1.11.0 to 1.11.1
    ``manage/carts/``. The rows end with the new snippet ``manage/snippets/load_more.html``. Overrides of the list and
    detail templates of these pages need to be brought in line with the new ones. The image list has its page as
    ``images_page`` instead of ``pagination`` and ``pagination_data``, the image browser as ``images_page`` instead of
-   ``pagination``, and the products and properties tabs of a property group no longer have ``amount``. The snippet
-   ``manage/snippets/pagination.html`` stays for the lists that still use it.
+   ``pagination``, and the products and properties tabs of a property group no longer have ``amount``. LFS itself no
+   longer uses the snippet ``manage/snippets/pagination.html``; it stays for add-ons that include it.
 
 Upgrading from 1.10.0 to 1.11.0
 ===============================

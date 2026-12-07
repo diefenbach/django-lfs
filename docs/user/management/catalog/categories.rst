@@ -125,18 +125,34 @@ Products tab
 ------------
 
 .. image:: /images/manage_category_products.png
-   :alt: The Products tab of a category: all products on the left, the assigned products on the right
+   :alt: The Products tab of a category: the products on the left, the products of the category on the right
 
-This tab assigns products to the category and removes them.
+This tab puts products into the category and takes them out: the products on the left, the products of the category
+on the right.
+
+Select products
+    Click a row to select it. Ctrl+click (Cmd+click on a Mac) adds a row to the selection or removes it from it;
+    Shift+click selects all rows from the row clicked last to this one. A double click on a row opens the product.
 
 Add products
-    Select the products in the section ``Products`` and click ``Add to Category``.
+    In the section ``Products`` (searchable by name or SKU, filtered by a category, which can be searched by name, and,
+    with ``Only active products``, which is on at first, limited to active products; more products load as you scroll
+    down) select the products and drag them into the products of the category on the right, which are marked as the
+    place to drop them. They go to the top, marked ``New``. Variants can be put into a category too; they follow their
+    product, indented under it, and show their options, e.g. ``Colour: Red``.
 
 Remove products
-    Select the products in the section ``Assigned Products`` and click ``Remove from Category``.
+    Select products in ``Products of this category`` and drag them to the products on the left. They go to the top of
+    the products, marked ``Will be removed``.
 
-Filter
-    Above both sections you can search products by name or SKU and filter them by category and manufacturer.
+Products of this category
+    The list is sorted by name; the shop sorts the products itself (the customer chooses the sorting). More products
+    load as you scroll down, and the search above the list finds them by name or SKU.
+
+Save
+    Changes take effect only with ``Save``, which appears at the bottom as soon as something has changed; ``Cancel``
+    brings back the stored products. Searching and scrolling either list keeps unsaved changes. Saving changes only
+    the products you moved, also when not all products of the category have been loaded.
 
 .. _categories_management_seo:
 
