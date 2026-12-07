@@ -50,6 +50,10 @@ Changed
 * Management: on the Topseller and Featured pages, the products are sorted by the name the shop shows, so variants
   that take their parent's name follow their parent instead of standing at the top; an icon tells the kind of product,
   and variants show their options. Variants right under their parent are indented, in the list too.
+* Shop: several displayed values of one property are shown in one line, separated by commas in the order of the
+  options (e.g. "DIN Richtung: links, rechts"), on the product page, in the cart and in the order mail, instead of one
+  line per value. ``Product.get_displayed_properties()`` returns one entry per property and group with the joined
+  value and reads the options with one query.
 
 Fixed
 

@@ -329,7 +329,7 @@ Enter the values
 
     Displayed values
         Shown on the product page (properties with ``Display on product``). Select fields offer their options as
-        checkboxes, several may be checked.
+        checkboxes, several may be checked; the shop shows them in one line, separated by commas.
 
     Number and text fields take their value in a text field; a number field stores only a number. When a select
     field has more options than fit, the list fades out at the bottom; ``Show all … options`` shows all of them.
