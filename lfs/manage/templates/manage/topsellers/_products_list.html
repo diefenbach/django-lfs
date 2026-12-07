@@ -2,17 +2,10 @@
 
 <div id="products-list" class="card shadow" style="height: calc(100vh - 230px);">
     <div class="card-header bg-primary-subtle">
-        <div class="d-flex justify-content-between align-items-center">
-            <h2 class="h4 mb-0">
-                <i class="bi bi-box me-2"></i>
-                {% trans 'Products' %}
-            </h2>
-            {% if page and page.has_other_pages %}
-                <div hx-select="#products-list">
-                    {% include 'manage/snippets/pagination.html' with page_obj=page url_name='lfs_manage_topseller' page_info_position='beside' htmx_target='#products-list' htmx_swap='outerHTML' %}
-                </div>
-            {% endif %}
-        </div>
+        <h2 class="h4 mb-0">
+            <i class="bi bi-box me-2"></i>
+            {% trans 'Products' %}
+        </h2>
     </div>
     <div class="card-body overflow-y-auto">
         <div class="table-responsive">
@@ -29,12 +22,22 @@
                     {% for product in page.object_list %}
                         {% include "manage/snippets/product_list_row.html" with stored=False %}
                     {% empty %}
-                        <tr>
+                        <tr class="no-products">
                             <td colspan="4" class="text-center text-muted py-4">
                                 {% trans "No products found." %}
                             </td>
                         </tr>
                     {% endfor %}
+                    {% if page and page.has_next %}
+                        {# Loads the next products when scrolled into view and is replaced by them. #}
+                        <tr hx-get="{{ request.path }}?page={{ page.next_page_number }}&amp;keep-filters=1"
+                            hx-trigger="intersect once"
+                            hx-select="#products-table > tr"
+                            hx-target="this"
+                            hx-swap="outerHTML">
+                            <td colspan="4" class="text-center text-muted small py-2">{% trans "Loading..." %}</td>
+                        </tr>
+                    {% endif %}
                 </tbody>
             </table>
         </div>

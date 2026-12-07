@@ -16,8 +16,9 @@
  *
  * Nothing is saved before the save pill: both lists are in its form (data-product-lists), and each row has a hidden
  * checkbox "products" (manage/snippets/product_list_row.html), checked while the row is in the list, so the form
- * sends the list in its order. Rows that saving adds or removes are marked with their badges. When the products are
- * filtered or paged, the rows in the list are left out of the products, and rows taken out of the list stay there.
+ * sends the list in its order. Rows that saving adds or removes are marked with their badges. The products load
+ * their next rows when scrolled to the end; in the rows loaded or filtered in, the rows in the list are left out, and
+ * rows taken out of the list stay.
  */
 (function () {
     const SELECTED_CLASS = "table-primary";
@@ -261,7 +262,8 @@
         }
     }
 
-    /** Leave the rows of the list out of the products swapped in, and put the rows taken out of the list on top. */
+    /** Leave the rows of the list out of the products loaded or swapped in, and put the rows taken out of the list on
+     * top. */
     function updateProducts(products, list) {
         const listed = Array.from(list.querySelectorAll(ROW)).map(function (row) {
             return row.dataset.id;
@@ -272,7 +274,7 @@
             }
         });
         if (removed.length) {
-            products.querySelectorAll("tr:not([data-id])").forEach(function (row) {
+            products.querySelectorAll("tr.no-products").forEach(function (row) {
                 row.remove();
             });
             products.prepend(...removed);

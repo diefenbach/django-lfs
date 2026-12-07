@@ -29,20 +29,18 @@ class ManageFeaturedView(PermissionRequiredMixin, TemplateView):
         r = self.request.POST if self.request.method == "POST" else self.request.GET
         s = self.request.session
 
-        # Handle filters and pagination
+        # The products scroll on without end: each further page is loaded with the filters stored in the session.
+        page = r.get("page", 1)
         if r.get("keep-filters") or r.get("page"):
-            page = r.get("page", s.get("featured_products_page", 1))
             filter_ = r.get("filter", s.get("filter"))
             category_filter = r.get("featured_category_filter", s.get("featured_category_filter"))
             only_active = bool(r.get("featured_only_active", s.get("featured_only_active")))
         else:
-            page = r.get("page", 1)
             filter_ = r.get("filter")
             category_filter = r.get("featured_category_filter")
             only_active = bool(r.get("featured_only_active"))
 
         # Save current filters in session
-        s["featured_products_page"] = page
         s["filter"] = filter_
         s["featured_category_filter"] = category_filter
         s["featured_only_active"] = only_active
