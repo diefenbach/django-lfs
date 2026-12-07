@@ -26,6 +26,9 @@ Changed
   the item of an inactive product is.
 * The featured products portlet leaves out inactive products (and variants of a product that is no longer a product
   with variants).
+* Management: the product list beside the product pages shows 50 products at a time and loads the next ones when
+  the list is scrolled to its end, and loads the variants of a product when its arrow is clicked. Pages of shops
+  with many products open faster.
 
 Fixed
 
