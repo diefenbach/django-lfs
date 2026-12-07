@@ -103,7 +103,7 @@ def release(page: Page) -> None:
 
 def test_manager_lays_out_the_dashboard_on_its_grid(manager_page: Page, manager) -> None:
     page = manager_page
-    page.set_viewport_size({"width": 1600, "height": 2200})  # the whole dashboard fits, so no scrolling while dragging
+    page.set_viewport_size({"width": 1600, "height": 2600})  # the whole dashboard fits, so no scrolling while dragging
     page.goto("/manage/dashboard/")
     expect(page.locator('[draggable="true"]')).to_have_count(0)  # moving only in the customize mode
 
