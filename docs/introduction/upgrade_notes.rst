@@ -35,6 +35,14 @@ Upgrading from 1.11.0 to 1.11.1
    ``manage/categories/tabs/_products.html`` uses the snippets ``manage/snippets/product_list_*.html``. Overrides of
    these templates need to be brought in line with the new ones.
 
+#. The Products tab of a manufacturer saves with the save pill like that of a category: ``add`` gives the products the
+   manufacturer (moving them from the one they had), ``remove`` leaves them without one. The former fields
+   ``assign_products``, ``remove_products`` and ``product-<id>``, the templates
+   ``manage/manufacturers/tabs/_available_products.html`` and ``_assigned_products.html`` and the script
+   ``lfs/manage/js/manufacturers.js`` are removed. ``manage/manufacturers/tabs/_products.html`` and
+   ``manage/categories/tabs/_products.html`` include the new snippet ``manage/snippets/product_list_changes.html``.
+   Overrides of these templates need to be brought in line with the new ones.
+
 Upgrading from 1.10.0 to 1.11.0
 ===============================
 
