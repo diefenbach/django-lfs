@@ -1,6 +1,8 @@
 """A shop manager works on the Properties tab of a product, which is saved at once: picks a property group in the
 search, enters its values and saves both; marks a group for removal, takes it back, and confirms the removal when
-saving; and checks options of a select field with many options."""
+saving; checks options of a select field with many options; and edits a property of the tab and goes back to it."""
+
+import re
 
 import pytest
 from playwright.sync_api import Page, expect
@@ -140,3 +142,21 @@ def test_manager_shows_all_options_of_a_long_list_and_checks_one_at_the_end(
     expect(manager_page.get_by_text("Properties have been updated.")).to_be_visible()
     shown = ProductPropertyValue.objects.filter(product=rose_bush, type=DISPLAY, property__name="Colour")
     assert [PropertyOption.objects.get(pk=v.value).name for v in shown] == ["Colour 20"]
+
+
+def test_manager_edits_a_property_of_the_tab_and_goes_back_to_the_product(
+    manager_page: Page, rose_bush: Product, clothes
+) -> None:
+    rose_bush.property_groups.add(clothes)
+    manager_page.goto(f"/manage/product/{rose_bush.id}/properties/")
+
+    manager_page.get_by_role("link", name="Material").first.click()
+    expect(manager_page.get_by_role("tab", name="Data")).to_have_attribute("aria-selected", "true")
+    manager_page.get_by_label("Unit").fill("g")
+    manager_page.get_by_role("button", name="Save", exact=True).click()
+    expect(manager_page.get_by_text("Property has been saved.")).to_be_visible()
+    manager_page.get_by_role("tab", name="Products").click()
+    manager_page.get_by_role("link", name="Back to Rose Bush").click()
+
+    expect(manager_page).to_have_url(re.compile(rf"/manage/product/{rose_bush.id}/properties/$"))
+    expect(group_row(manager_page, clothes)).to_be_visible()

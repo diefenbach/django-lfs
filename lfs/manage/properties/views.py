@@ -18,7 +18,7 @@ from lfs.catalog.models import Product, Property, PropertyGroup, PropertyOption
 from lfs.catalog.settings import PROPERTY_NUMBER_FIELD, PROPERTY_SELECT_FIELD, PROPERTY_TEXT_FIELD
 from lfs.core.signals import property_type_changed
 from lfs.core.utils import atof
-from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
+from lfs.manage.mixins import BackToProductMixin, DirectDeleteMixin, HtmxRedirectMixin
 from lfs.manage.properties.forms import PropertyAddForm, PropertyDataForm
 
 # The filters of the property list beside the property pages, by the value of its ``show`` parameter.
@@ -47,8 +47,9 @@ class ManagePropertiesView(PermissionRequiredMixin, RedirectView):
         return reverse("lfs_manage_property", kwargs={"id": property.id})
 
 
-class PropertyNavigationMixin:
-    """Mixin for navigation in Property views: the sidebar with the properties and the tabs of the property."""
+class PropertyNavigationMixin(BackToProductMixin):
+    """Mixin for navigation in Property views: the sidebar with the properties and the tabs of the property, and the
+    way back to the product the manager came from (see ``BackToProductMixin``)."""
 
     template_name = "manage/properties/property.html"
     tab_name: Optional[str] = None
@@ -84,6 +85,8 @@ class PropertyNavigationMixin:
                 "property": property,
                 "active_tab": self.tab_name,
                 "tabs": self._get_tabs(property),
+                "back_to_product": self.back_to_product,
+                "next_query": self.with_next(""),
                 **self._get_navigation_context(property),
             }
         )
@@ -96,10 +99,10 @@ class PropertyNavigationMixin:
         return "?" + urlencode(params) if params else ""
 
     def _get_tabs(self, property: Property) -> List[Tuple[str, str]]:
-        """Returns the key and URL of each tab, keeping the search and the filter of the sidebar."""
+        """Returns the key and URL of each tab, keeping the search and the filter of the sidebar and ``next``."""
         suffix = self._list_query()
         return [
-            (key, reverse(url_name, kwargs={"id": property.pk}) + suffix)
+            (key, self.with_next(reverse(url_name, kwargs={"id": property.pk}) + suffix))
             for key, url_name in [
                 ("data", "lfs_manage_property"),
                 ("property_groups", "lfs_manage_property_property_groups"),
@@ -134,8 +137,8 @@ class PropertyDataView(PermissionRequiredMixin, PropertyNavigationMixin, UpdateV
         return ctx
 
     def get_success_url(self) -> str:
-        """Stays on the data tab after successful save."""
-        return reverse("lfs_manage_property", kwargs={"id": self.object.pk})
+        """Stays on the data tab after successful save, keeping ``next``."""
+        return self.with_next(reverse("lfs_manage_property", kwargs={"id": self.object.pk}))
 
     def form_valid(self, form):
         """Saves and shows success message."""
@@ -233,8 +236,8 @@ class NoPropertiesView(PermissionRequiredMixin, TemplateView):
     permission_required = "core.manage_shop"
 
 
-class PropertyOptionAddView(PermissionRequiredMixin, RedirectView):
-    """Adds option to property with passed property id."""
+class PropertyOptionAddView(PermissionRequiredMixin, BackToProductMixin, RedirectView):
+    """Adds option to property with passed property id, then returns to the property's page, keeping ``next``."""
 
     permission_required = "core.manage_shop"
 
@@ -261,8 +264,9 @@ class PropertyOptionAddView(PermissionRequiredMixin, RedirectView):
 
         return super().post(request, *args, **kwargs)
 
-    def get_redirect_url(self, *args, **kwargs):
-        return reverse("lfs_manage_property", kwargs={"id": kwargs["property_id"]})
+    def get_redirect_url(self, *args: Any, **kwargs: Any) -> str:
+        """Return the property's page, keeping ``next``."""
+        return self.with_next(reverse("lfs_manage_property", kwargs={"id": kwargs["property_id"]}))
 
     def _update_positions(self, property):
         """Updates position of options of given property."""
@@ -271,8 +275,8 @@ class PropertyOptionAddView(PermissionRequiredMixin, RedirectView):
             option.save()
 
 
-class PropertyOptionUpdateView(PermissionRequiredMixin, RedirectView):
-    """Updates option of property with passed property id."""
+class PropertyOptionUpdateView(PermissionRequiredMixin, BackToProductMixin, RedirectView):
+    """Updates option of property with passed property id, then returns to the property's page, keeping ``next``."""
 
     permission_required = "core.manage_shop"
 
@@ -307,8 +311,9 @@ class PropertyOptionUpdateView(PermissionRequiredMixin, RedirectView):
 
         return super().post(request, *args, **kwargs)
 
-    def get_redirect_url(self, *args, **kwargs):
-        return reverse("lfs_manage_property", kwargs={"id": kwargs["property_id"]})
+    def get_redirect_url(self, *args: Any, **kwargs: Any) -> str:
+        """Return the property's page, keeping ``next``."""
+        return self.with_next(reverse("lfs_manage_property", kwargs={"id": kwargs["property_id"]}))
 
     def _update_positions(self, property):
         """Updates position of options of given property."""

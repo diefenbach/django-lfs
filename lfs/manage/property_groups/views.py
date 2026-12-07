@@ -20,7 +20,7 @@ from lfs.caching.utils import lfs_get_object_or_404
 from lfs.catalog.models import Category, GroupsPropertiesRelation, Product, Property, PropertyGroup
 from lfs.core.utils import LazyEncoder
 from lfs.core.signals import product_removed_property_group
-from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
+from lfs.manage.mixins import BackToProductMixin, DirectDeleteMixin, HtmxRedirectMixin
 from lfs.manage.property_groups.forms import PropertyGroupForm
 
 # The filters of the group list beside the property group pages, by the value of its ``show`` parameter.
@@ -59,8 +59,9 @@ class ManagePropertyGroupsView(PermissionRequiredMixin, RedirectView):
             return reverse("lfs_manage_no_property_groups")
 
 
-class PropertyGroupTabMixin:
-    """Mixin for tab navigation in PropertyGroup views."""
+class PropertyGroupTabMixin(BackToProductMixin):
+    """Mixin for tab navigation in PropertyGroup views, with the way back to the product the manager came from (see
+    ``BackToProductMixin``)."""
 
     template_name = "manage/property_groups/property_group.html"
     tab_name: Optional[str] = None
@@ -99,6 +100,8 @@ class PropertyGroupTabMixin:
                 "property_group": property_group,
                 "active_tab": self.tab_name,
                 "tabs": self._get_tabs(property_group),
+                "back_to_product": self.back_to_product,
+                "next_query": self.with_next(""),
                 **self._get_navigation_context(property_group),
             }
         )
@@ -111,10 +114,10 @@ class PropertyGroupTabMixin:
         return "?" + urlencode(params) if params else ""
 
     def _get_tabs(self, property_group: PropertyGroup) -> List[Tuple[str, str]]:
-        """Returns the key and URL of each tab, keeping the search and the filter of the sidebar."""
+        """Returns the key and URL of each tab, keeping the search and the filter of the sidebar and ``next``."""
         suffix = self._list_query()
         return [
-            (key, reverse(url_name, args=[property_group.pk]) + suffix)
+            (key, self.with_next(reverse(url_name, args=[property_group.pk]) + suffix))
             for key, url_name in [
                 ("data", "lfs_manage_property_group"),
                 ("products", "lfs_manage_property_group_products"),
@@ -147,8 +150,8 @@ class PropertyGroupDataView(PermissionRequiredMixin, PropertyGroupTabMixin, Upda
         return self.get_property_group()
 
     def get_success_url(self) -> str:
-        """Stays on the data tab after successful save."""
-        return reverse("lfs_manage_property_group", kwargs={"id": self.object.pk})
+        """Stays on the data tab after successful save, keeping ``next``."""
+        return self.with_next(reverse("lfs_manage_property_group", kwargs={"id": self.object.pk}))
 
     def form_valid(self, form):
         """Saves and shows success message."""
@@ -164,8 +167,8 @@ class PropertyGroupProductsView(PermissionRequiredMixin, PropertyGroupTabMixin, 
     permission_required = "core.manage_shop"
 
     def get_success_url(self) -> str:
-        """Stays on the products tab."""
-        return reverse("lfs_manage_property_group_products", kwargs={"id": self.kwargs["id"]})
+        """Stays on the products tab, keeping ``next``."""
+        return self.with_next(reverse("lfs_manage_property_group_products", kwargs={"id": self.kwargs["id"]}))
 
     def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
         """Handles product operations (assign/remove)."""
@@ -321,8 +324,8 @@ class PropertyGroupPropertiesView(PermissionRequiredMixin, PropertyGroupTabMixin
     permission_required = "core.manage_shop"
 
     def get_success_url(self) -> str:
-        """Stays on the properties tab."""
-        return reverse("lfs_manage_property_group_properties", kwargs={"id": self.kwargs["id"]})
+        """Stays on the properties tab, keeping ``next``."""
+        return self.with_next(reverse("lfs_manage_property_group_properties", kwargs={"id": self.kwargs["id"]}))
 
     def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
         """Handles property operations (assign/update/remove)."""

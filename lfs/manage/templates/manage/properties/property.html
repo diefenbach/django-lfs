@@ -84,6 +84,7 @@
 
             <main class="col-9 p-4 pt-3 scrollable-content">
                 <div class="padding-bottom-100">
+                    {% include "manage/_back_to_product.html" %}
                     <div class="d-flex justify-content-between fw-semibold">
                         <nav aria-label="Breadcrumb" class="me-2">
                             <ol class="breadcrumb mb-0 small">
@@ -231,7 +232,7 @@
                                         <tbody>
                                             <!-- Add new option row -->
                                             <tr>
-                                                <form method="post" action="{% url 'lfs_add_property_option' property.id %}" class="add-option-form">
+                                                <form method="post" action="{% url 'lfs_add_property_option' property.id %}{{ next_query }}" class="add-option-form">
                                                     {% csrf_token %}
                                                     <td>
                                                         <input class="form-control form-control-sm" 
@@ -258,7 +259,7 @@
                                             <!-- Existing options -->
                                             {% for option in property.options.all %}
                                             <tr>
-                                                <form method="post" action="{% url 'lfs_update_property_option' property.id %}" class="update-option-form">
+                                                <form method="post" action="{% url 'lfs_update_property_option' property.id %}{{ next_query }}" class="update-option-form">
                                                     {% csrf_token %}
                                                     <input type="hidden" name="option_id" value="{{ option.id }}"/>
                                                     <td>

@@ -507,3 +507,98 @@ class TestDelete:
         assert not ProductPropertyValue.objects.exists()
         assert response["Location"] == reverse("lfs_manage_properties")
         assert messages_of(response) == ["Property has been deleted."]
+
+
+class TestBackToProduct:
+    """A property opened from a product's Properties tab (``?next=<the tab's URL>``) links back to the product."""
+
+    @pytest.fixture
+    def colour(self):
+        return Property.objects.create(name="Colour", title="Colour", type=PROPERTY_SELECT_FIELD)
+
+    @pytest.fixture
+    def lamp(self):
+        return Product.objects.create(name="Desk Lamp", slug="desk-lamp")
+
+    def tab_url(self, product: Product) -> str:
+        return reverse("lfs_manage_product_properties", kwargs={"id": product.id})
+
+    def test_links_back_to_the_products_properties_tab(self, manager, colour, lamp):
+        url = reverse("lfs_manage_property", kwargs={"id": colour.id})
+
+        content = manager.get(url, {"next": self.tab_url(lamp)}).content.decode()
+
+        assert re.search(
+            rf'<a[^>]*href="{self.tab_url(lamp)}"[^>]*>\s*<i[^>]*></i>\s*Back to Desk Lamp\s*</a>', content
+        )
+
+    @pytest.mark.parametrize(
+        "next_url",
+        [
+            "https://evil.example/manage/product/{id}/properties/",
+            "//evil.example/manage/product/{id}/properties/",
+            "javascript:alert(1)//manage/product/{id}/properties/",
+            "/manage/",
+            "/manage/product/999999/properties/",
+        ],
+    )
+    def test_a_foreign_unsafe_or_unknown_next_shows_no_link_and_is_not_kept(self, manager, colour, lamp, next_url):
+        url = reverse("lfs_manage_property", kwargs={"id": colour.id})
+
+        response = manager.get(url, {"next": next_url.format(id=lamp.id)})
+
+        assert "Back to" not in response.content.decode()
+        assert not any("next=" in tab_url for _, tab_url in response.context["tabs"])
+
+    def test_without_next_shows_no_link_and_tabs_keep_only_search_and_filter(self, manager, colour):
+        url = reverse("lfs_manage_property", kwargs={"id": colour.id})
+
+        response = manager.get(url, {"q": "col"})
+
+        assert "Back to" not in response.content.decode()
+        assert dict(response.context["tabs"])["products"] == (
+            reverse("lfs_manage_property_products", kwargs={"id": colour.id}) + "?q=col"
+        )
+
+    def test_the_tabs_keep_next_but_the_list_of_properties_does_not(self, manager, colour, lamp):
+        url = reverse("lfs_manage_property", kwargs={"id": colour.id})
+
+        response = manager.get(url, {"q": "col", "next": self.tab_url(lamp)})
+
+        next_query = "next=" + self.tab_url(lamp).replace("/", "%2F")
+        assert dict(response.context["tabs"])["products"] == (
+            reverse("lfs_manage_property_products", kwargs={"id": colour.id}) + "?q=col&" + next_query
+        )
+        assert response.context["list_query"] == "?q=col"
+
+    def test_the_other_tabs_also_link_back(self, manager, colour, lamp):
+        url = reverse("lfs_manage_property_products", kwargs={"id": colour.id})
+
+        assert "Back to Desk Lamp" in manager.get(url, {"next": self.tab_url(lamp)}).content.decode()
+
+    def test_saving_the_data_keeps_next(self, manager, colour, lamp):
+        url = reverse("lfs_manage_property", kwargs={"id": colour.id})
+        query = "?next=" + self.tab_url(lamp).replace("/", "%2F")
+        data = form_data(manager.get(url)) | {"title": "Farbe"}
+
+        response = manager.post(url + query, data)
+
+        assert Property.objects.get(pk=colour.pk).title == "Farbe"
+        assert response["Location"] == url + query
+
+    def test_adding_and_updating_an_option_keep_next(self, manager, colour, lamp):
+        url = reverse("lfs_manage_property", kwargs={"id": colour.id})
+        query = "?next=" + self.tab_url(lamp).replace("/", "%2F")
+        content = manager.get(url + query).content.decode()
+        add_url = reverse("lfs_add_property_option", kwargs={"property_id": colour.id}) + query
+        assert f'action="{add_url}"' in content
+
+        added = manager.post(add_url, {"name": "Red"})
+        option = colour.options.get()
+        update_url = reverse("lfs_update_property_option", kwargs={"property_id": colour.id}) + query
+        assert f'action="{update_url}"' in manager.get(url + query).content.decode()
+        updated = manager.post(update_url, {"option_id": option.id, "name": "Blue"})
+
+        assert colour.options.get().name == "Blue"
+        assert added["Location"] == url + query
+        assert updated["Location"] == url + query
