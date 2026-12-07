@@ -4,9 +4,9 @@
 How to add a dashboard tile
 ===========================
 
-The tiles of the management dashboard are entries of the list ``TILES`` in ``lfs/manage/dashboard/tiles.py``. Each
-user lays out their dashboard on a grid of four columns: which tiles they see, in which cell and how many columns
-wide (stored in ``lfs.manage.models.DashboardSettings``); the dashboard computes only the data of the tiles a user
+The tiles of the management dashboard are entries in the list ``TILES`` in ``lfs/manage/dashboard/tiles.py``. Each
+user lays out their dashboard on a grid of four columns: which tiles they see, in which cell, and how many columns
+wide (stored in ``lfs.manage.models.DashboardSettings``); the dashboard only computes the data of the tiles a user
 sees. A tile needs four things.
 
 1. A data function
@@ -24,11 +24,11 @@ independent of how many orders or products the shop has. Describe what it return
 ============
 
 Add a template to ``lfs/manage/templates/manage/dashboard/tiles/``. It is rendered with ``tile`` (the ``Tile``)
-and ``data`` (what the tile's ``get_data`` returns) into a cell of the grid, which decides its place and width, so
-the snippet has no column of its own: its root is the card, with ``h-100`` so that all tiles of a row are equally
-high. Use ``tile.key`` as the id of the card and ``tile.title`` as its heading. The grid adds what the customize
-mode needs (the tile is draggable, and its edges resize it), so the snippet does not. It must read well in
-one to four columns.
+and ``data`` (what the tile's ``get_data`` returns) into a cell of the grid, which decides its position and width,
+so the snippet has no column of its own: its root is the card, with ``h-100`` so that all tiles in a row have the
+same height. Use ``tile.key`` as the id of the card and ``tile.title`` as its heading. The grid adds what the
+customize mode needs (the tile can be dragged, and its edges resize it), so the snippet does not have to. It must be
+readable at widths from one to four columns.
 
 .. code-block:: html+django
 
@@ -42,8 +42,8 @@ one to four columns.
         </div>
     </section>
 
-A tile that has nothing to show under some condition renders nothing then, as ``out_of_stock.html`` does when no
-product manages its stock. The sidebar of ``Customize`` lists it anyway, so it can be switched.
+A tile that has nothing to show under some condition renders nothing in that case, as ``out_of_stock.html`` does
+when no product manages its stock. The sidebar of ``Customize`` lists it anyway, so it can be switched on and off.
 
 3. An entry in ``TILES``
 ========================
@@ -61,8 +61,8 @@ data of the snippet::
     ]
 
 ``key``
-    Stored in the settings of every user who customizes the dashboard, so it must never change. Keys of tiles that
-    no longer exist are ignored.
+    It is stored in the settings of every user who customizes the dashboard, so it must never change. Keys of tiles
+    that no longer exist are ignored.
 
 ``width``
     The number of columns (1 to 4) the tile takes until a user changes it; 1 if left out. The charts and lists of
@@ -73,9 +73,9 @@ data of the snippet::
     the dashboard of existing shops does not change; users switch it on with ``Customize``. Users who already
     customized their dashboard see a new tile only after switching it on, whatever its default.
 
-The position in ``TILES`` is the tile's place in the default layout (each default tile goes into the first free
-cells it fits into) and in the sidebar of ``Customize``. A tile a user switches on goes into the first free cells of
-their grid.
+The position in ``TILES`` determines the tile's place in the default layout (each default tile goes into the first
+free cells it fits into) and in the sidebar of ``Customize``. A tile that a user switches on goes into the first free
+cells of their grid.
 
 4. Tests and documentation
 ==========================

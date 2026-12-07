@@ -1,12 +1,12 @@
-=========================================
-How to add an own order numbers generator
-=========================================
+==========================================
+How to add your own order number generator
+==========================================
 
 Overview
 ========
 
-LFS order numbers generator is pluggable. In this tutorial you will learn how to
-add an own one.
+The order number generator of LFS is pluggable. In this tutorial you will learn
+how to add your own.
 
 Please see also the :download:`complete example application
 <country_specific_order_numbers.tar.gz>` or refer to the default implementation
@@ -19,7 +19,7 @@ First you need to create a default Django application (or use an existing one).
 If you do not know how to do this, please refer to the excellent `Django
 tutorial <http://docs.djangoproject.com/en/dev/intro/tutorial01/>`_.
 
-The structure of the application should look at least like this::
+The application should have at least this structure::
 
     my_order_numbers
         __init__.py
@@ -32,9 +32,9 @@ Implement the application
 Add the model
 -------------
 
-Within ``models.py`` file of your application create a class called
-``OrderNumberGenerator`` which inherits from LFS' OrderNumberGenerator base
-class and add a method to it called ``get_next``:
+In the ``models.py`` file of your application, create a class called
+``OrderNumberGenerator`` that inherits from the OrderNumberGenerator base
+class of LFS, and add a method called ``get_next`` to it:
 
 .. code-block:: python
 
@@ -44,16 +44,16 @@ class and add a method to it called ``get_next``:
         def get_next(self, formatted=True):
             return "DOE-4711"
 
-The ``get_next`` method is called when the shop customer submits a new order. It
-**must** return a character value which will become the order number of the new
+The ``get_next`` method is called when the customer submits a new order. It
+**must** return a string, which becomes the order number of the new
 order.
 
 Plug in your order number generator
 ===================================
 
-Now as the code is ready, you can plug in your order number generator:
+Now that the code is ready, you can plug in your order number generator:
 
-#. Add your class to ``settings.py``
+#. Add your class to ``settings.py``::
 
     LFS_ORDER_NUMBER_GENERATOR = "my_order_numbers.models.OrderNumberGenerator"
 
@@ -63,56 +63,56 @@ Now as the code is ready, you can plug in your order number generator:
 And that's it
 =============
 
-You should now see your form within the ``Order Numbers`` tab within
-``Shop/Preference`` and the ``get_next`` method of your model should be
+You should now see your form in the ``Order Numbers`` tab of
+``Shop/Preference``, and the ``get_next`` method of your model should be
 called to generate a new order number.
 
-Optionally Add your own Template
+Optionally add your own template
 ================================
 
 The ``Order Numbers`` tab renders the form that your model's ``get_form`` returns, with LFS's template
 ``manage/shop/tabs/_order_numbers.html``. To change the HTML, put a template with that path into your app and list
-the app **before** the LFS apps in ``INSTALLED_APPS``, so its template wins.
+the app **before** the LFS apps in ``INSTALLED_APPS``, so that its template takes precedence.
 
 Further hints
 =============
 
-* The form is automatically created from the model you provide. However you can
-  provide a own own by overwriting the ``get_form`` method. :ref:`See the API
+* The form is automatically created from the model you provide. However, you can
+  provide your own by overriding the ``get_form`` method. :ref:`See the API
   for more <order_number_generator>`.
 
 * If you just want to exclude certain fields from the automatically generated
-  form you can overwrite the ``exclude_form_fields``. The return value is just
-  passed to the exclude attribute of the from Meta class. :ref:`See the API for
+  form, you can override ``exclude_form_fields``. The return value is
+  passed to the exclude attribute of the form's Meta class. :ref:`See the API for
   more <order_number_generator>`.
 
 Available information
 =====================
 
-Within the ``get_next`` method of your new class you have access to following
-information:
+Within the ``get_next`` method of your new class you have access to the
+following information:
 
 self.request
-    The current request
+    The current request.
 
 self.user
-    The current user
+    The current user.
 
 self.customer
-    The current customer
+    The current customer.
 
 self.cart
-    The current cart
+    The current cart.
 
 self.order
-    The order which is about to be created.
+    The order that is about to be created.
 
-Please note that you have also access to the products of the order via the
-``items`` attribute. For instance:
+Please note that you also have access to the products of the order through
+the ``items`` attribute. For instance:
 
 .. code-block:: python
 
     for item in self.order.items.all():
         product = item.product
 
-See the also the ``Order`` and ``OrderItem`` classes for more information.
+See also the ``Order`` and ``OrderItem`` classes for more information.
