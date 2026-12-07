@@ -99,10 +99,7 @@
                                     <i class="bi bi-box-seam me-2"></i>
                                     {% trans 'Orders' %}
                                 </h2>
-                                <!-- Pagination -->
-                                {% if page.paginator.num_pages > 1 %}
-                                    {% include 'manage/snippets/pagination.html' with page_obj=page url_name='lfs_manage_orders' page_info_position='beside' %}
-                                {% endif %}
+                                {% include "manage/snippets/list_count.html" with count=page.paginator.count %}
                             </div>
                         </div>
                         <div class="card-body overflow-y-auto">
@@ -118,32 +115,7 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        {% for order in page.object_list %}
-                                        <tr class="order-row" style="cursor: pointer;" onclick="window.location.href='{% url 'lfs_manage_order' order.id %}'">
-                                            <td>
-                                                #{{ order.id }}
-                                            </td>
-                                            <td>
-                                                {{ order.customer_firstname }} {{ order.customer_lastname }}
-                                            </td>
-                                            <td>
-                                                {{ order.created|date:"SHORT_DATETIME_FORMAT" }}
-                                            </td>
-                                            <td>
-                                                <span class="badge bg-primary-subtle text-primary">{{ order.get_state_display }}</span>
-                                            </td>
-                                            <td class="text-center">
-                                                <div class="btn-group btn-group-sm">
-                                                    <a href="{% url 'lfs_manage_order' order.id %}" 
-                                                        class="btn btn-outline-primary btn-sm" 
-                                                        onclick="event.stopPropagation();"
-                                                        title="{% trans 'View Order' %}">
-                                                        <i class="bi bi-eye"></i>
-                                                    </a>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        {% endfor %}
+                                        {% include "manage/orders/_order_rows.html" %}
                                     </tbody>
                                 </table>
                             </div>

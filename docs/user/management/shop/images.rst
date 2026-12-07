@@ -23,7 +23,8 @@ List tab
 .. image:: /images/manage_images_list.png
    :alt: The List tab of the images
 
-Shows all global images, the newest first. Search them by the beginning of their title, click an image to see a
+Shows all global images, the newest first; more images load while you scroll down, and the number above them counts
+all images found. Search them by the beginning of their title, click an image to see a
 preview with its size, and select images (or ``Toggle all``) to delete them with ``Delete selected``, after a
 confirmation.
 
@@ -49,7 +50,7 @@ The text editors of the management interface (e.g. of pages, static blocks, and 
 categories) insert global images with the dialog ``Select Image``:
 
 #. In the toolbar of the editor click the image button; the editor's dialog ``Insert/Edit Image`` opens.
-#. Click the browse button beside ``Source``. The dialog ``Select Image`` shows the global images, 20 per page.
+#. Click the browse button beside ``Source``. The dialog ``Select Image`` shows the global images; more load while you scroll down.
 #. Search the image by its title or alternative text in ``Search images...``, and click the image to select it.
 #. Click ``Insert``. The dialog closes and fills in the source, the title and the alternative description of the image.
 #. Click ``Save`` in the editor's dialog to insert the image into the text.

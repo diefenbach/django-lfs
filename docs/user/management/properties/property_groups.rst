@@ -67,7 +67,7 @@ The products of the group get all its properties.
 
 Add products
     In the section ``Available Products`` (searchable by name, filtered by category) select the products
-    and click ``Add to Property Group``. ``Products per Page`` shows 25, 50 or 100 products per page.
+    and click ``Add to Property Group``. More products load while you scroll down.
 
 Remove products
     In the section ``Assigned Products`` select the products and click ``Remove from Property Group``.
@@ -88,7 +88,7 @@ Properties tab
 
 Add properties
     In the section ``Available Properties`` (searchable by name, filtered by type) select the properties and click
-    ``Add to Property Group``. ``Properties per Page`` shows 25, 50 or 100 properties per page.
+    ``Add to Property Group``. More properties load while you scroll down.
 
 Sort properties
     Drag a property in the section ``Assigned Properties`` by its handle in the ``Sort`` column.
