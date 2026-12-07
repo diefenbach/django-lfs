@@ -34,11 +34,23 @@ jobs:
           percent=$(python3 -c "import json; print(round(json.load(open('coverage.json'))['totals']['percent_covered']))")
           echo "percent=$percent" >> "$GITHUB_OUTPUT"
           echo "Coverage: ${percent}%" >> "$GITHUB_STEP_SUMMARY"
+
+  e2e:
+    # The end-to-end tests in their own job, so they run next to the unit tests and a failure can be re-run alone.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: pyproject.toml
+      - run: uv sync --locked --group e2e
       - run: uv run --group e2e playwright install --with-deps chromium
       - run: bin/test-e2e
 
   unit:
-    # The unit tests on the newer Python versions LFS supports; the job "test" runs everything on 3.12.
+    # The unit tests on the newer Python versions LFS supports; the jobs "test" and "e2e" run everything on 3.12.
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
