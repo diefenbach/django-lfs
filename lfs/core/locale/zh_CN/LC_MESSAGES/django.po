@@ -5641,6 +5641,22 @@ msgstr "没有属性"
 msgid "No property groups found."
 msgstr "未找到属性组。"
 
+#: manage/templates/manage/snippets/dropzone.html:9
+msgid "Drop files here or click to choose"
+msgstr "将文件拖放到此处或点击选择"
+
+#: manage/templates/manage/snippets/dropzone.html:10
+msgid "Drop a file here or click to choose"
+msgstr "将一个文件拖放到此处或点击选择"
+
+#: manage/templates/manage/snippets/dropzone.html:11
+msgid "Not accepted here (wrong type of file):"
+msgstr "此处不接受（文件类型错误）："
+
+#: manage/templates/manage/snippets/dropzone.html:12
+msgid "Please drop only one file here."
+msgstr "请只拖放一个文件到此处。"
+
 #~ msgid "Invoice Phone"
 #~ msgstr "电话"
 

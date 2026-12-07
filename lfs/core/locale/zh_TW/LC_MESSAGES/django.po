@@ -5641,6 +5641,22 @@ msgstr "沒有屬性"
 msgid "No property groups found."
 msgstr "找不到屬性群組。"
 
+#: manage/templates/manage/snippets/dropzone.html:9
+msgid "Drop files here or click to choose"
+msgstr "將檔案拖放到此處或點擊選擇"
+
+#: manage/templates/manage/snippets/dropzone.html:10
+msgid "Drop a file here or click to choose"
+msgstr "將一個檔案拖放到此處或點擊選擇"
+
+#: manage/templates/manage/snippets/dropzone.html:11
+msgid "Not accepted here (wrong type of file):"
+msgstr "此處不接受（檔案類型錯誤）："
+
+#: manage/templates/manage/snippets/dropzone.html:12
+msgid "Please drop only one file here."
+msgstr "請只拖放一個檔案到此處。"
+
 #~ msgid "Invoice Phone"
 #~ msgstr "電話"
 

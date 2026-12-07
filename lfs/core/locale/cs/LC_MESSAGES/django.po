@@ -5733,6 +5733,22 @@ msgstr "Bez vlastností"
 msgid "No property groups found."
 msgstr "Nebyly nalezeny žádné skupiny vlastností."
 
+#: manage/templates/manage/snippets/dropzone.html:9
+msgid "Drop files here or click to choose"
+msgstr "Přetáhněte sem soubory nebo klikněte pro výběr"
+
+#: manage/templates/manage/snippets/dropzone.html:10
+msgid "Drop a file here or click to choose"
+msgstr "Přetáhněte sem soubor nebo klikněte pro výběr"
+
+#: manage/templates/manage/snippets/dropzone.html:11
+msgid "Not accepted here (wrong type of file):"
+msgstr "Zde nepřijato (nesprávný typ souboru):"
+
+#: manage/templates/manage/snippets/dropzone.html:12
+msgid "Please drop only one file here."
+msgstr "Přetáhněte sem prosím jen jeden soubor."
+
 #~ msgid "Default Shop Locale"
 #~ msgstr "Výchozí národní nastavení"
 

@@ -5737,6 +5737,22 @@ msgstr "Senza proprietà"
 msgid "No property groups found."
 msgstr "Nessun gruppo di proprietà trovato."
 
+#: manage/templates/manage/snippets/dropzone.html:9
+msgid "Drop files here or click to choose"
+msgstr "Trascina qui i file o fai clic per sceglierli"
+
+#: manage/templates/manage/snippets/dropzone.html:10
+msgid "Drop a file here or click to choose"
+msgstr "Trascina qui un file o fai clic per sceglierlo"
+
+#: manage/templates/manage/snippets/dropzone.html:11
+msgid "Not accepted here (wrong type of file):"
+msgstr "Non accettato qui (tipo di file errato):"
+
+#: manage/templates/manage/snippets/dropzone.html:12
+msgid "Please drop only one file here."
+msgstr "Trascina qui un solo file."
+
 #~ msgid "Default Shop Locale"
 #~ msgstr "Negozio locale di Default "
 

@@ -5729,6 +5729,22 @@ msgstr[1] "elimina %(counter)s valores guardados"
 msgid "no stored values"
 msgstr "sin valores guardados"
 
+#: manage/templates/manage/snippets/dropzone.html:9
+msgid "Drop files here or click to choose"
+msgstr "Suelte aquí los archivos o haga clic para elegirlos"
+
+#: manage/templates/manage/snippets/dropzone.html:10
+msgid "Drop a file here or click to choose"
+msgstr "Suelte aquí un archivo o haga clic para elegirlo"
+
+#: manage/templates/manage/snippets/dropzone.html:11
+msgid "Not accepted here (wrong type of file):"
+msgstr "No se acepta aquí (tipo de archivo incorrecto):"
+
+#: manage/templates/manage/snippets/dropzone.html:12
+msgid "Please drop only one file here."
+msgstr "Suelte aquí un solo archivo, por favor."
+
 #~ msgid "Default template"
 #~ msgstr "Valores por defecto"
 

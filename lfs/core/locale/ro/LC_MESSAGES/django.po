@@ -5744,6 +5744,22 @@ msgstr "Fără proprietăți"
 msgid "No property groups found."
 msgstr "Nu s-au găsit grupuri de proprietăți."
 
+#: manage/templates/manage/snippets/dropzone.html:9
+msgid "Drop files here or click to choose"
+msgstr "Plasați fișierele aici sau faceți clic pentru a alege"
+
+#: manage/templates/manage/snippets/dropzone.html:10
+msgid "Drop a file here or click to choose"
+msgstr "Plasați un fișier aici sau faceți clic pentru a alege"
+
+#: manage/templates/manage/snippets/dropzone.html:11
+msgid "Not accepted here (wrong type of file):"
+msgstr "Nu este acceptat aici (tip de fișier greșit):"
+
+#: manage/templates/manage/snippets/dropzone.html:12
+msgid "Please drop only one file here."
+msgstr "Plasați aici un singur fișier."
+
 #~ msgid "Invoice Phone"
 #~ msgstr "Telefon pentru factură"
 

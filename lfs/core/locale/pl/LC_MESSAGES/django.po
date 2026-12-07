@@ -5729,6 +5729,22 @@ msgstr "Bez właściwości"
 msgid "No property groups found."
 msgstr "Nie znaleziono grup właściwości."
 
+#: manage/templates/manage/snippets/dropzone.html:9
+msgid "Drop files here or click to choose"
+msgstr "Upuść pliki tutaj lub kliknij, aby wybrać"
+
+#: manage/templates/manage/snippets/dropzone.html:10
+msgid "Drop a file here or click to choose"
+msgstr "Upuść plik tutaj lub kliknij, aby wybrać"
+
+#: manage/templates/manage/snippets/dropzone.html:11
+msgid "Not accepted here (wrong type of file):"
+msgstr "Niedozwolone tutaj (niewłaściwy typ pliku):"
+
+#: manage/templates/manage/snippets/dropzone.html:12
+msgid "Please drop only one file here."
+msgstr "Upuść tutaj tylko jeden plik."
+
 #~ msgid "%s tag needs no argument"
 #~ msgstr "znacznik %s nie wymaga żadnych argumentów"
 
