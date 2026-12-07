@@ -252,7 +252,11 @@ class ProductTabMixin:
         by name, each with the number of its variants (``variant_count``)."""
         q = self.request.GET.get("q", "").strip()
         variant_count = (
-            Product.objects.filter(parent=OuterRef("pk")).order_by().values("parent").annotate(n=Count("pk")).values("n")
+            Product.objects.filter(parent=OuterRef("pk"))
+            .order_by()
+            .values("parent")
+            .annotate(n=Count("pk"))
+            .values("n")
         )
         qs = Product.objects.exclude(sub_type=PRODUCT_VARIANT).annotate(
             variant_count=Coalesce(Subquery(variant_count), 0)
