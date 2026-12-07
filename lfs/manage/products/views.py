@@ -1187,7 +1187,8 @@ class ProductListTabView(PermissionRequiredMixin, ProductTabMixin, TemplateView)
         query = {"keep-filters": "1"}
         if request.GET.get("q"):
             query["q"] = request.GET["q"]
-        return HttpResponseRedirect(f"{request.path}?{urlencode(query)}")
+        url = reverse(f"lfs_manage_product_{self.tab_name}", kwargs={"id": product.pk})
+        return HttpResponseRedirect(f"{url}?{urlencode(query)}")
 
     def get_context_data(self, **kwargs: Any) -> Dict[str, Any]:
         """The picked products, the products offered with the filters of the request, and what the tab shows."""
