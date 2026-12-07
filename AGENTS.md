@@ -18,3 +18,10 @@ where the two disagree.
   (`lfs/core/locale/de/LC_MESSAGES/django.po`).
 - New strings in code and templates get their German translation in `lfs/core/locale/de/LC_MESSAGES/django.po`
   (and a compiled `.mo`) in the same change.
+
+## Tests
+
+- A test that depends on the date or time fixes the clock itself (patch `time.time` with `mocker`, or set the stored
+  datetimes explicitly) and compares dates in the shop's time zone (`Europe/Berlin` in `tests/settings.py`, via
+  `django.utils.timezone.localtime`), never `datetime.date()` of a UTC datetime. A test must pass at every hour of the
+  day: CI runs at night too, and a test that only fails around midnight blocks every merge for that time.
