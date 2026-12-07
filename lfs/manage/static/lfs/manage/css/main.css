@@ -444,6 +444,10 @@
 .lfs-manage-header .navbar-text {
   color: #c3d0c8;
 }
+.lfs-manage-header .nav-link:has(> .bi) {
+  display: flex;
+  align-items: center;
+}
 
 .lfs-manage-footer {
   background-color: #12332e;

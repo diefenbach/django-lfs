@@ -51,7 +51,7 @@
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="manage-navbar">
-                <ul class="navbar-nav mb-2 mb-lg-0">
+                <ul class="navbar-nav align-items-lg-center mb-2 mb-lg-0">
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'lfs_manage_dashboard' %}">{% trans "Dashboard" %}</a>
                     </li>
@@ -138,7 +138,7 @@
                 {# Quick links to the most used areas, right after the menus: between 992 and 1600 pixels only their icons (names as tooltips), so the header fits. #}
                 <nav class="me-auto d-lg-flex align-items-center" aria-label="{% trans 'Quick links' %}">
                     <span class="navbar-text small me-1 lfs-header-label" aria-hidden="true">{% trans 'Quick links' %}:</span>
-                    <ul class="navbar-nav mb-2 mb-lg-0">
+                    <ul class="navbar-nav align-items-lg-center mb-2 mb-lg-0">
                         <li class="nav-item">
                             <a class="nav-link" href="{% url 'lfs_manage_orders' %}" title="{% trans 'Orders' %}" aria-label="{% trans 'Orders' %}"><i class="bi bi-receipt" aria-hidden="true"></i><span class="lfs-header-label ms-1">{% trans 'Orders' %}</span></a>
                         </li>
@@ -151,7 +151,7 @@
                     </ul>
                 </nav>
                 {# Help and the user menu at the right edge: from lg only their icons (names as tooltips), so the header fits. #}
-                <ul class="navbar-nav mb-2 mb-lg-0">
+                <ul class="navbar-nav align-items-lg-center mb-2 mb-lg-0">
                     {% if LFS_DOCS %}
                     <li class="nav-item">
                         <a class="nav-link" href="{{ LFS_DOCS }}{% block help_link %}{% endblock %}" target="_blank" rel="noopener" title="{% trans 'Help' %}" aria-label="{% trans 'Help' %} ({% trans 'opens in a new tab' %})"><i class="bi bi-question-circle" aria-hidden="true"></i><span class="lfs-header-label ms-1">{% trans "Help" %}</span></a>

@@ -157,3 +157,20 @@ def test_management_has_its_own_colours_not_those_of_the_shop_theme(manager_page
     assert footer.evaluate("el => getComputedStyle(el).backgroundColor") == "rgb(18, 51, 46)"
     primary = manager_page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--bs-primary')")
     assert primary.strip().lower() == "#12332e"
+
+
+@pytest.mark.parametrize("width", [1300, 1700])  # icons only, and icons with their names
+def test_header_icons_stand_level_with_the_menus(manager_page: Page, shop, width: int) -> None:
+    manager_page.set_viewport_size({"width": width, "height": 800})
+    manager_page.goto("/manage/dashboard/")
+
+    middles = manager_page.evaluate(
+        """() => {
+            const middle = element => { const box = element.getBoundingClientRect(); return (box.top + box.bottom) / 2; };
+            const header = document.querySelector('body > nav.navbar');
+            const dashboard = [...header.querySelectorAll('.nav-link')].find(link => link.textContent.trim() === 'Dashboard');
+            return {menus: middle(dashboard), icons: [...header.querySelectorAll('.nav-link > .bi')].map(middle)};
+        }"""
+    )
+    assert middles["icons"], "no icons in the header"
+    assert all(abs(icon - middles["menus"]) <= 1 for icon in middles["icons"]), middles

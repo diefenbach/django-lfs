@@ -75,6 +75,13 @@
     .navbar-text {
         color: palette.$manage-on-pine;
     }
+
+    // Icons in the middle of the line, level with the menus' names: on their own an icon sits on the text's
+    // baseline, higher in one link than in another.
+    .nav-link:has(> .bi) {
+        display: flex;
+        align-items: center;
+    }
 }
 
 // The footer matches the header.
