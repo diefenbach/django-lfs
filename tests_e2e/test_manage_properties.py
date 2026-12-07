@@ -136,3 +136,29 @@ def test_manager_sees_the_groups_and_products_of_a_property(manager_page: Page, 
     expect(row).to_contain_text("Shirts")
     row.get_by_role("link", name="Polo shirt").click()
     expect(manager_page.get_by_label("Name", exact=True)).to_have_value("Polo shirt")
+
+
+def test_manager_filters_the_property_list_and_keeps_the_filter(manager_page: Page, colour: Property, width) -> None:
+    material = Property.objects.create(name="Material", title="Stoff", type=PROPERTY_TEXT_FIELD, configurable=True)
+    shirts = PropertyGroup.objects.create(name="Shirts")
+    GroupsPropertiesRelation.objects.create(group=shirts, property=colour)
+    manager_page.goto(f"/manage/property/{colour.id}/data")
+    sidebar = manager_page.locator("#properties-list")
+    expect(sidebar.get_by_role("link")).to_have_count(3)
+
+    manager_page.get_by_label("Filter properties").select_option(label="Unused (in no group)")
+
+    expect(sidebar.get_by_role("link")).to_have_count(2)
+    expect(sidebar).to_contain_text("Material")
+    expect(sidebar).to_contain_text("Stoff")
+    expect(manager_page).to_have_url(re.compile(r"[?&]show=unused$"))
+
+    manager_page.get_by_role("searchbox", name="Search properties").fill("stoff")
+    expect(sidebar.get_by_role("link")).to_have_count(1)
+
+    sidebar.get_by_role("link", name=re.compile("Material")).click()
+
+    expect(manager_page).to_have_url(re.compile(rf"/manage/property/{material.id}/data\?q=stoff&show=unused$"))
+    expect(manager_page.get_by_label("Filter properties")).to_have_value("unused")
+    expect(sidebar.get_by_role("link")).to_have_count(1)
+    expect(sidebar.locator(".active")).to_contain_text("Material")
