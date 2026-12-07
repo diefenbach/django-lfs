@@ -18,7 +18,7 @@ Changed
 
 * Management: a calmer header. The shop name at the left edge leads to the shop in a new tab, with an arrow icon
   after it; ``Go to shop`` and the quick links are gone from the header (the quick links are now a dashboard tile).
-  The help and the user menu show their names from 1400 pixels instead of 1800.
+  The help and the user menu show their names on windows from 1400 pixels wide.
 * Management: the dashboard tile ``Out of stock`` is shown also when no product manages its stock amount, and then
   says so; before, it stayed hidden although it was switched on.
 * Management: the management has colours of its own, the same in every shop: a pine header with a yellow line and a
