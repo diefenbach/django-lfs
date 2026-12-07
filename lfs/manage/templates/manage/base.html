@@ -136,8 +136,8 @@
                     </li>
                 </ul>
                 {# Quick links to the most used areas, right after the menus: between 992 and 1600 pixels only their icons (names as tooltips), so the header fits. #}
-                <nav class="me-auto d-lg-flex align-items-center" aria-label="{% trans 'Quick links' %}">
-                    <span class="navbar-text small me-1 lfs-header-label" aria-hidden="true">{% trans 'Quick links' %}:</span>
+                <nav class="me-auto d-lg-flex align-items-baseline" aria-label="{% trans 'Quick links' %}">
+                    <span class="navbar-text small ms-lg-3 me-1 lfs-header-label" aria-hidden="true">{% trans 'Quick links' %}:</span>
                     <ul class="navbar-nav align-items-lg-center mb-2 mb-lg-0">
                         <li class="nav-item">
                             <a class="nav-link" href="{% url 'lfs_manage_orders' %}" title="{% trans 'Orders' %}" aria-label="{% trans 'Orders' %}"><i class="bi bi-receipt" aria-hidden="true"></i><span class="lfs-header-label ms-1">{% trans 'Orders' %}</span></a>

@@ -174,3 +174,26 @@ def test_header_icons_stand_level_with_the_menus(manager_page: Page, shop, width
     )
     assert middles["icons"], "no icons in the header"
     assert all(abs(icon - middles["menus"]) <= 1 for icon in middles["icons"]), middles
+
+
+def test_quick_links_label_stands_on_the_line_of_the_links(manager_page: Page, shop) -> None:
+    """The smaller label "Quick links:" shares the baseline of the links next to it instead of floating above it."""
+    manager_page.set_viewport_size({"width": 1700, "height": 800})
+    manager_page.goto("/manage/dashboard/")
+
+    baselines = manager_page.evaluate(
+        """() => {
+            const baseline = element => {
+                const marker = document.createElement('span');
+                marker.style.cssText = 'display: inline-block; width: 0; height: 0';
+                element.appendChild(marker);
+                const y = marker.getBoundingClientRect().top;
+                marker.remove();
+                return y;
+            };
+            const quickLinks = document.querySelector('nav[aria-label="Quick links"]');
+            return {label: baseline(quickLinks.querySelector('.navbar-text')),
+                    link: baseline(quickLinks.querySelector('.nav-link span'))};
+        }"""
+    )
+    assert abs(baselines["label"] - baselines["link"]) <= 0.25, baselines
