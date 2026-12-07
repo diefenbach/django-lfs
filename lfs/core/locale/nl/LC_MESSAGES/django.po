@@ -5646,6 +5646,14 @@ msgstr ""
 msgid "No product manages its stock amount."
 msgstr "Geen enkel product beheert zijn voorraad."
 
+#: manage/templates/manage/dashboard/dashboard.html:27
+msgid ""
+"Your layout is replaced by the default one: all tiles, in their default "
+"places and sizes."
+msgstr ""
+"Uw indeling wordt vervangen door de standaardindeling: alle tegels op hun "
+"standaardplaatsen en in hun standaardformaten."
+
 #~ msgid "Invoice Phone"
 #~ msgstr "Telefoonnummer"
 

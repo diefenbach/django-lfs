@@ -5642,6 +5642,14 @@ msgstr ""
 msgid "No product manages its stock amount."
 msgstr "Żaden produkt nie zarządza swoim stanem magazynowym."
 
+#: manage/templates/manage/dashboard/dashboard.html:27
+msgid ""
+"Your layout is replaced by the default one: all tiles, in their default "
+"places and sizes."
+msgstr ""
+"Twój układ zostanie zastąpiony domyślnym: wszystkie kafelki w ich "
+"domyślnych miejscach i rozmiarach."
+
 #~ msgid "%s tag needs no argument"
 #~ msgstr "znacznik %s nie wymaga żadnych argumentów"
 

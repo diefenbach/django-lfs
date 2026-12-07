@@ -5665,6 +5665,14 @@ msgstr "Le coupon est actuellement réservé."
 msgid "No product manages its stock amount."
 msgstr "Aucun produit ne gère sa quantité en stock."
 
+#: manage/templates/manage/dashboard/dashboard.html:27
+msgid ""
+"Your layout is replaced by the default one: all tiles, in their default "
+"places and sizes."
+msgstr ""
+"Votre disposition est remplacée par celle par défaut : toutes les tuiles, à "
+"leurs places et dans leurs tailles par défaut."
+
 #, fuzzy
 #~ msgid "Default Shop Locale"
 #~ msgstr "Valeurs par défaut"
