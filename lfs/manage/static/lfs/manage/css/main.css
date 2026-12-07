@@ -472,6 +472,50 @@
   justify-content: center;
   gap: 0.5rem;
 }
+@media (min-width: 992px) {
+  .lfs-portlets .portlet-palette-card {
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100vh - 7.5rem);
+  }
+  .lfs-portlets .portlet-palette-card .card-body {
+    overflow-y: auto;
+  }
+}
+.lfs-portlets .portlet-palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: 0.375rem;
+}
+.lfs-portlets .portlet-tile {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  background: var(--bs-body-bg);
+  color: #12332e;
+  cursor: grab;
+  user-select: none;
+}
+.lfs-portlets .portlet-tile .bi {
+  flex-shrink: 0;
+}
+.lfs-portlets .portlet-tile:hover {
+  border-color: #12332e;
+}
+.lfs-portlets .portlet-tile:focus-visible {
+  outline: 2px solid #12332e;
+  outline-offset: 2px;
+}
+.lfs-portlets .portlet-slot .portlet-tile {
+  border-style: dashed;
+  border-color: #12332e;
+  margin-bottom: 0.25rem;
+}
 
 .product-list-card {
   height: calc(100vh - 230px);

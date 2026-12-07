@@ -1,3 +1,5 @@
+@use "palette";
+
 // Portlet drag and drop styles
 .lfs-portlets {
 
@@ -20,5 +22,60 @@
         align-items: center;
         justify-content: center;
         gap: 0.5rem;
+    }
+
+    // Next to the slots on wide screens, it stays in view while the slots scroll.
+    @media (min-width: 992px) {
+        .portlet-palette-card {
+            position: sticky;
+            top: 1rem;
+            max-height: calc(100vh - 7.5rem);  // between the header and the fixed footer
+
+            .card-body {
+                overflow-y: auto;
+            }
+        }
+    }
+
+    // The portlet types, dragged into a slot or clicked to add one.
+    .portlet-palette {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+        gap: 0.375rem;
+    }
+
+    .portlet-tile {
+        display: flex;
+        align-items: center;
+        gap: 0.375rem;
+        padding: 0.25rem 0.5rem;
+        font-size: 0.875rem;
+        line-height: 1.2;
+        border: 1px solid var(--bs-border-color);
+        border-radius: var(--bs-border-radius);
+        background: var(--bs-body-bg);
+        color: palette.$manage-pine;
+        cursor: grab;
+        user-select: none;
+
+        .bi {
+            flex-shrink: 0;
+        }
+
+        &:hover {
+            border-color: palette.$manage-pine;
+        }
+
+        &:focus-visible {
+            outline: 2px solid palette.$manage-pine;
+            outline-offset: 2px;
+        }
+    }
+
+    // A tile while it is dragged over a slot shows where the portlet will go.
+    .portlet-slot .portlet-tile {
+        border-style: dashed;
+        border-color: palette.$manage-pine;
+        margin-bottom: 0.25rem;
     }
 }

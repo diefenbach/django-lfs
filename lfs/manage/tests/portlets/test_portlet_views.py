@@ -72,6 +72,15 @@ def test_the_portlets_tab_shows_the_slots_with_their_portlets(manager, page):
     assert "Opening hours" in content and "Left" in content and "Right" in content
 
 
+def test_the_portlets_tab_offers_a_tile_for_each_active_portlet_type(manager, page):
+    PortletRegistration.objects.filter(type="latestportlet").update(active=False)
+
+    content = manager.get(reverse("lfs_manage_page_portlets", kwargs={"id": page.id})).context["portlets"]
+
+    assert 'data-portlet-type="textportlet"' in content
+    assert 'data-portlet-type="latestportlet"' not in content
+
+
 class TestBlocking:
     def test_blocks_the_checked_slots_and_unblocks_the_others(self, manager, page):
         url = reverse("lfs_update_portlets", kwargs=object_kwargs(page))

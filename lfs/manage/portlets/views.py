@@ -1,4 +1,5 @@
 import json
+from typing import TypedDict
 
 # django imports
 from django.contrib.auth.mixins import PermissionRequiredMixin
@@ -84,6 +85,34 @@ def registered_portlet_class(portlet_type: str) -> type:
     raise ContentType.DoesNotExist()
 
 
+# Bootstrap icon of each portlet type that comes with LFS in the palette of the portlets tab; other portlet types
+# (from add-ons) get PORTLET_ICON_DEFAULT.
+PORTLET_ICONS = {
+    "averageratingportlet": "bi-star-half",
+    "cartportlet": "bi-cart3",
+    "categoriesportlet": "bi-diagram-3",
+    "deliverytimeportlet": "bi-truck",
+    "featuredportlet": "bi-star",
+    "filterportlet": "bi-funnel",
+    "forsaleportlet": "bi-tag",
+    "latestportlet": "bi-stars",
+    "pagesportlet": "bi-file-earmark-text",
+    "recentproductsportlet": "bi-clock-history",
+    "relatedproductsportlet": "bi-link-45deg",
+    "textportlet": "bi-text-paragraph",
+    "topsellerportlet": "bi-graph-up-arrow",
+}
+PORTLET_ICON_DEFAULT = "bi-puzzle"
+
+
+class PortletTile(TypedDict):
+    """A portlet type in the palette of the portlets tab."""
+
+    type: str
+    name: str
+    icon: str
+
+
 class PortletsInlineView(PermissionRequiredMixin, View):
     """Displays the assigned portlets for given object."""
 
@@ -114,7 +143,10 @@ class PortletsInlineView(PermissionRequiredMixin, View):
                 "slots": portlets.utils.get_slots(obj),
                 "parent_slots": parent_slots,
                 "parent_for_portlets": parent_for_portlets,
-                "portlet_types": PortletRegistration.objects.filter(active=True),
+                "portlet_tiles": [
+                    PortletTile(type=pr.type, name=pr.name, icon=PORTLET_ICONS.get(pr.type, PORTLET_ICON_DEFAULT))
+                    for pr in PortletRegistration.objects.filter(active=True)
+                ],
                 "object": obj,
                 "object_type_id": ct.id,
             },
