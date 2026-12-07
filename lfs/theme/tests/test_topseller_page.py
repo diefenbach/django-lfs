@@ -1,4 +1,5 @@
-"""The topseller page of the shop: the explicit topsellers in their order, as product cards with prices."""
+"""The topseller page of the shop: the explicit topsellers in their order, as product cards with prices, and the link
+to it below the topseller portlet."""
 
 import re
 
@@ -6,10 +7,12 @@ import pytest
 from django.core.cache import cache
 from django.core.management import call_command
 from django.urls import reverse
+from portlets.models import PortletAssignment, Slot
 
-from lfs.catalog.models import Product
+from lfs.catalog.models import Category, Product
 from lfs.catalog.settings import PRODUCT_WITH_VARIANTS, VARIANT
 from lfs.marketing.models import Topseller
+from lfs.portlet.models import TopsellerPortlet
 
 
 @pytest.fixture
@@ -79,3 +82,20 @@ def test_says_so_when_there_are_no_topsellers(client, shop):
 
     assert card_titles(html) == []
     assert "There are no topsellers yet." in html
+
+
+def test_the_topseller_portlet_links_to_the_page(client, shop):
+    topseller("Rake", 1)
+    category = Category.objects.create(name="Tools", slug="tools")
+    category.products.add(Product.objects.get(slug="rake"))
+    PortletAssignment.objects.create(
+        slot=Slot.objects.get_or_create(name="Right")[0],
+        content=category,
+        portlet=TopsellerPortlet.objects.create(),
+    )
+
+    html = client.get(reverse("lfs_category", kwargs={"slug": "tools"})).content.decode()
+
+    footer = re.search(r'<div class="topseller-portlet portlet">.*?<div class="portlet-footer">(.*?)</div>', html, re.S)
+    assert footer, "no topseller portlet on the page"
+    assert f'href="{reverse("lfs_topseller")}"' in footer.group(1)
