@@ -43,6 +43,13 @@ Upgrading from 1.11.0 to 1.11.1
    ``manage/categories/tabs/_products.html`` include the new snippet ``manage/snippets/product_list_changes.html``.
    Overrides of these templates need to be brought in line with the new ones.
 
+#. The Products tab of a discount saves with the save pill like that of a category (``add`` and ``remove``). The
+   former fields ``assign_products``, ``remove_products`` and ``product-<id>``, the templates
+   ``manage/discounts/tabs/_available_products.html`` and ``_assigned_products.html`` and the script
+   ``lfs/manage/js/discounts.js`` are removed; ``manage/discounts/tabs/_products.html`` includes
+   ``manage/snippets/product_list_changes.html``. Overrides of these templates need to be brought in line with the new
+   ones.
+
 Upgrading from 1.10.0 to 1.11.0
 ===============================
 
