@@ -185,14 +185,16 @@ def change_set(products: Manager[Product], added: list[int], removed: list[int])
 
 
 @transaction.atomic
-def change_manufacturer(manufacturer: Manufacturer, added: list[int], removed: list[int]) -> None:
+def change_manufacturer(
+    manufacturer: Manufacturer, added: list[int], removed: list[int], moves_confirmed: bool
+) -> None:
     """Give the products ``added`` the manufacturer, moving them from the one they had, and leave the products
     ``removed`` without one; the other products stay as they are. Each product is saved, which clears the shop's
     caches (also those of the manufacturer a product moved from).
 
     Raises ``InvalidIds`` without changing anything for an unknown product, a variant to add (the shop shows a variant
-    with its product's manufacturer), a product to remove that is not the manufacturer's, or one that is both added and
-    removed."""
+    with its product's manufacturer), a product to remove that is not the manufacturer's, one that is both added and
+    removed, or a product to add that has another manufacturer while the move is not ``moves_confirmed``."""
     both = set(added) & set(removed)
     if both:
         raise InvalidIds(f"Both added and removed: {sorted(both)}")
@@ -201,6 +203,9 @@ def change_manufacturer(manufacturer: Manufacturer, added: list[int], removed: l
     variants = [product.pk for product in adding if product.sub_type == VARIANT]
     if variants:
         raise InvalidIds(f"Variants cannot be added: {variants}")
+    moved = [product.pk for product in adding if product.manufacturer_id not in (None, manufacturer.pk)]
+    if moved and not moves_confirmed:
+        raise InvalidIds(f"Moving products from another manufacturer must be confirmed: {moved}")
     removing = list(Product.objects.filter(pk__in=removed, manufacturer=manufacturer))
     if len(removing) != len(removed):
         others = sorted(set(removed) - {product.pk for product in removing})

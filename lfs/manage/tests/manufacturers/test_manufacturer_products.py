@@ -1,8 +1,10 @@
 """The Products tab of a manufacturer, tested through real requests as a shop manager: the products offered to add
 (search, category, only active ones, scrolling; each shows the manufacturer it has now), the products of the
 manufacturer (search, scrolling), and saving the changes with the save pill. A product has at most one manufacturer:
-adding moves it here, removing leaves it without one. The list loads page by page, so the save pill sends only the
-products added ("add") and removed ("remove"); products not sent stay as they are."""
+adding moves it here, removing leaves it without one. Moving a product from another manufacturer must be confirmed
+(the save pill asks in a modal, ManufacturerProductsMoveConfirmView, and sends "confirmed"). The list loads page by
+page, so the save pill sends only the products added ("add") and removed ("remove"); products not sent stay as they
+are."""
 
 import re
 
@@ -46,9 +48,26 @@ def names(manufacturer: Manufacturer | None) -> list[str]:
     return sorted(Product.objects.filter(manufacturer=manufacturer).values_list("name", flat=True))
 
 
-def save(client: Client, manufacturer: Manufacturer, add: list[object] = (), remove: list[object] = (), **kwargs):
-    """Save the tab as the save pill does: the ids of the products added and removed."""
-    return client.post(tab(manufacturer), {"add": list(add), "remove": list(remove)}, **kwargs)
+def save(
+    client: Client,
+    manufacturer: Manufacturer,
+    add: list[object] = (),
+    remove: list[object] = (),
+    confirmed: bool = False,
+    **kwargs: object,
+):
+    """Save the tab as the save pill does: the ids of the products added and removed, and "confirmed" when the
+    manager confirmed moving products from another manufacturer."""
+    data = {"add": list(add), "remove": list(remove)}
+    if confirmed:
+        data["confirmed"] = "1"
+    return client.post(tab(manufacturer), data, **kwargs)
+
+
+def confirmation(client: Client, manufacturer: Manufacturer, *products: Product) -> str:
+    """The content of the modal that asks to confirm moving the given products added to the manufacturer."""
+    url = reverse("lfs_manage_manufacturer_products_move_confirm", kwargs={"id": manufacturer.id})
+    return client.get(url, {"product": [p.id for p in products]}).content.decode()
 
 
 def rows(html: str, tbody: str) -> list[str]:
@@ -142,14 +161,32 @@ class TestSave:
         assert names(acme) == ["Chair", "Lamp", "Sofa"]
         assert response["Location"] == tab(acme) + "?keep-filters=1"
 
-    def test_adding_a_product_of_another_manufacturer_moves_it(self, manager, acme, other):
+    def test_adding_a_product_of_another_manufacturer_moves_it_when_confirmed(self, manager, acme, other):
         sofa = product("Sofa", manufacturer=other)
         product("Table", manufacturer=other)
 
-        save(manager, acme, add=[sofa.id])
+        save(manager, acme, add=[sofa.id], confirmed=True)
 
         assert names(acme) == ["Sofa"]
         assert names(other) == ["Table"]
+
+    def test_moving_a_product_from_another_manufacturer_without_confirmation_is_refused(self, manager, acme, other):
+        sofa, chair = product("Sofa", manufacturer=other), product("Chair")
+        lamp = product("Lamp", manufacturer=acme)
+
+        response = save(manager, acme, add=[chair.id, sofa.id], remove=[lamp.id])
+
+        assert response.status_code == 400
+        assert names(acme) == ["Lamp"]
+        assert names(other) == ["Sofa"]
+
+    def test_adding_products_without_manufacturer_needs_no_confirmation(self, manager, acme):
+        chair = product("Chair")
+
+        response = save(manager, acme, add=[chair.id])
+
+        assert response.status_code == 302
+        assert names(acme) == ["Chair"]
 
     def test_removing_leaves_the_products_without_manufacturer(self, manager, acme):
         lamp = product("Lamp", manufacturer=acme)
@@ -226,7 +263,7 @@ class TestSave:
         assert list(Manufacturer.objects.get(pk=acme.pk).get_all_products()) == []
         assert list(Manufacturer.objects.get(pk=other.pk).get_all_products()) == [chair]
 
-        save(manager, acme, add=[chair.id])
+        save(manager, acme, add=[chair.id], confirmed=True)
 
         assert list(Manufacturer.objects.get(pk=acme.pk).get_all_products()) == [chair]
         assert list(Manufacturer.objects.get(pk=other.pk).get_all_products()) == []
@@ -239,3 +276,21 @@ class TestSave:
         save(manager, acme, remove=[lamp.id])
 
         assert list(Manufacturer.objects.get(pk=acme.pk).get_all_products()) == []
+
+
+class TestMoveConfirmation:
+    def test_lists_the_products_of_other_manufacturers_with_their_manufacturer(self, manager, acme, other):
+        sofa, chair = product("Sofa", manufacturer=other), product("Chair")
+
+        html = confirmation(manager, acme, sofa, chair)
+
+        assert "Products change their manufacturer" in html
+        assert re.search(r"<li>\s*<strong>Sofa</strong>.*?Other Works\s*</li>", html, re.S)
+        assert "Chair" not in html
+        assert 'name="confirmed"' in html and 'form="product-list-form"' in html
+
+    def test_users_without_the_manage_permission_see_nothing(self, client, regular_user, acme, other):
+        sofa = product("Sofa", manufacturer=other)
+        client.force_login(regular_user)
+
+        assert "Sofa" not in confirmation(client, acme, sofa)

@@ -152,9 +152,10 @@ class ManufacturerProductsView(PermissionRequiredMixin, ManufacturerTabMixin, Te
 
     Both lists load page by page, so the save pill's form sends only the changes: the ids of the products added as
     "add" (moved here from the manufacturer they had) and of those removed as "remove" (left without manufacturer);
-    the other products stay. Unknown or repeated products, variants to add, products to remove that are not the
-    manufacturer's and invalid values are refused with 400 and nothing is stored. Saving saves each changed product,
-    which clears the shop's caches."""
+    the other products stay. Moving products from another manufacturer needs "confirmed", which the save pill sends
+    after asking in a modal (ManufacturerProductsMoveConfirmView). Unknown or repeated products, variants to add,
+    products to remove that are not the manufacturer's, unconfirmed moves and invalid values are refused with 400 and
+    nothing is stored. Saving saves each changed product, which clears the shop's caches."""
 
     tab_name = "products"
     help_anchor = "manufacturers-management-products"
@@ -166,7 +167,7 @@ class ManufacturerProductsView(PermissionRequiredMixin, ManufacturerTabMixin, Te
         try:
             added = product_lists.parse_ids(request.POST.getlist("add"))
             removed = product_lists.parse_ids(request.POST.getlist("remove"))
-            product_lists.change_manufacturer(manufacturer, added, removed)
+            product_lists.change_manufacturer(manufacturer, added, removed, bool(request.POST.get("confirmed")))
         except product_lists.InvalidIds as error:
             return HttpResponseBadRequest(str(error))
         messages.success(request, _("The products of the manufacturer have been saved."))
@@ -201,6 +202,29 @@ class ManufacturerProductsView(PermissionRequiredMixin, ManufacturerTabMixin, Te
                 "show_manufacturer": True,
             }
         )
+        return ctx
+
+
+class ManufacturerProductsMoveConfirmView(PermissionRequiredMixin, TemplateView):
+    """Asks in the large modal to confirm saving the Products tab of a manufacturer while it moves products here from
+    other manufacturers: of the products added (``product``), those that have another manufacturer, each with it. The
+    confirming button submits the tab's form with ``confirmed``."""
+
+    template_name = "manage/manufacturers/move_products.html"
+    permission_required = "core.manage_shop"
+
+    def get_context_data(self, **kwargs: Any) -> Dict[str, Any]:
+        """The manufacturer and the products added that move here from another manufacturer, by name."""
+        ctx = super().get_context_data(**kwargs)
+        manufacturer = get_object_or_404(Manufacturer, pk=self.kwargs["id"])
+        ids = [i for i in self.request.GET.getlist("product") if i.isdigit()]
+        products = (
+            Product.objects.filter(pk__in=ids, manufacturer__isnull=False)
+            .exclude(manufacturer=manufacturer)
+            .select_related("manufacturer")
+            .order_by("name")
+        )
+        ctx.update({"manufacturer": manufacturer, "products": products})
         return ctx
 
 
