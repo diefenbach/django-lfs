@@ -1,7 +1,7 @@
 """The category management, tested through real requests as a shop manager: the tree and its search, saving the
-data (including the image), the view settings, the products, SEO, portlets, viewing in the shop, and sorting the tree
-by drag and drop. Levels of new categories are tested in test_category_level.py, deleting in
-lfs/manage/tests/test_delete_views.py."""
+data (including the image), the view settings, SEO, portlets, viewing in the shop, and sorting the tree by drag and
+drop. The Products tab is tested in test_category_products.py, levels of new categories in test_category_level.py,
+deleting in lfs/manage/tests/test_delete_views.py."""
 
 import io
 import os
@@ -16,7 +16,6 @@ from PIL import Image
 from lfs.catalog.models import Category, Product, StaticBlock
 from lfs.core.models import Shop
 from lfs.core.utils import get_default_shop
-from lfs.manufacturer.models import Manufacturer
 
 pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("media_root")]
 
@@ -265,43 +264,6 @@ class TestCategory:
         assert response.context["parent_name"] == "Lights"
 
 
-class TestProducts:
-    def url(self, c: Category) -> str:
-        return reverse("lfs_manage_category_products", kwargs={"id": c.id})
-
-    def test_assigns_and_removes_the_checked_products(self, manager):
-        lights = category("Lights")
-        lamp, shade, chair = (Product.objects.create(name=n, slug=n.lower()) for n in ("Lamp", "Shade", "Chair"))
-
-        manager.post(
-            self.url(lights), {"assign_products": "1", f"product-{lamp.id}": "on", f"product-{shade.id}": "on"}
-        )
-        assert set(lights.products.all()) == {lamp, shade}
-
-        response = manager.post(self.url(lights), {"remove_products": "1", f"product-{shade.id}": "on"})
-        assert list(lights.products.all()) == [lamp]
-        assert response["Location"] == self.url(lights)
-        assert messages_of(response)[-1] == "Products have been removed."
-
-    def test_offers_unassigned_products_filtered_by_name_category_and_manufacturer(self, manager):
-        lights, furniture = category("Lights"), category("Furniture")
-        acme = Manufacturer.objects.create(name="Acme", slug="acme")
-        desk_lamp = Product.objects.create(name="Desk lamp", slug="desk-lamp", manufacturer=acme)
-        floor_lamp = Product.objects.create(name="Floor lamp", slug="floor-lamp")
-        desk_lamp.categories.add(furniture)
-        floor_lamp.categories.add(furniture)
-        assigned = Product.objects.create(name="Lamp in lights", slug="lamp-in-lights")
-        assigned.categories.add(lights, furniture)
-
-        def offered(**params):
-            return list(manager.get(self.url(lights), params).context["page"].object_list)
-
-        assert offered(filter="lamp", products_category_filter=furniture.id, products_manufacturer_filter=acme.id) == [
-            desk_lamp
-        ]
-        assert offered(filter="lamp", products_manufacturer_filter="None") == [floor_lamp]
-
-
 class TestSort:
     def test_stores_the_new_order_parents_and_levels(self, manager):
         lights, furniture = category("Lights", position=10), category("Furniture", position=20)
@@ -334,12 +296,3 @@ class TestSort:
         """The error reaches Django's error handling and its log instead of an answer that looks fine."""
         with pytest.raises(ValueError):
             manager.post(reverse("lfs_manage_sort_categories"), {"categories": "category[lamps]=root"})
-
-
-def test_the_products_tab_ignores_unknown_ids(manager):
-    lights = category("Lights")
-    url = reverse("lfs_manage_category_products", kwargs={"id": lights.id})
-
-    for action in ("assign_products", "remove_products"):
-        response = manager.post(url, {action: "1", "product-999999": "on", "product-x": "on"})
-        assert response["Location"] == url

@@ -1,6 +1,6 @@
 /**
- * Drag and drop for the management pages that pick products into a list (topsellers, featured products, and a
- * product's accessories and related products).
+ * Drag and drop for the management pages that pick products into a list (topsellers, featured products, a product's
+ * accessories and related products, and the products of a category).
  *
  * The page has the products on the left (tbody #products-table) and the picked products on the right
  * (tbody #sortable-table); rows carry their id in data-id. A list marked data-unordered is a set, not sorted by hand:
@@ -22,6 +22,14 @@
  * list. Rows that saving adds or removes are marked with their badges. The products load
  * their next rows when scrolled to the end; in the rows loaded or filtered in, the rows in the list are left out, and
  * rows taken out of the list stay.
+ *
+ * A list that is too long to load at once (the products of a category; form data-product-lists="changes") loads its
+ * rows the same way and has a search. Its form sends only the changes: a row's checkbox is "add" or, for a stored row,
+ * "remove", and checked only while the row is on the other side, so the rows not loaded stay as they are. In the rows
+ * of the list loaded or searched in, the rows taken out of it are left out, and the rows added to it stay. A hint
+ * marked data-empty-hint (a discount without products applies to the whole cart) shows while the list is or will be
+ * empty after saving: the number of stored products (data-picked-total of the form) less the rows taken out plus
+ * the rows added.
  */
 (function () {
     const SELECTED_CLASS = "table-primary";
@@ -147,20 +155,39 @@
         return above !== null && above.dataset.id === parent;
     }
 
-    /** Send the rows of the list with the form, mark the rows that saving adds or removes and indent the variants
-     * that follow their parent. */
+    /** Whether the form sends only the products added and removed instead of the whole list. */
+    function sendsChanges() {
+        return document.querySelector("[data-product-lists]").dataset.productLists === "changes";
+    }
+
+    /** Send the rows of the list with the form (or only those that saving adds or removes), mark the rows that saving
+     * adds or removes and indent the variants that follow their parent. */
     function mark() {
+        const changes = sendsChanges();
         document.querySelectorAll("#products-table " + ROW + ", #sortable-table " + ROW).forEach(function (row) {
             const listed = row.parentNode.id === "sortable-table";
             const stored = row.hasAttribute("data-stored");
-            row.querySelector("input[name=products]").checked = listed;
-            row.querySelectorAll("td input:not([name=products])").forEach(function (input) {
+            row.querySelector("input[data-pick]").checked = changes ? listed !== stored : listed;
+            row.querySelectorAll("td input:not([data-pick])").forEach(function (input) {
                 input.disabled = !listed;
             });
             row.querySelector("[data-new-badge]").hidden = !listed || stored;
             row.querySelector("[data-removed-badge]").hidden = listed || !stored;
             row.classList.toggle("indented", followsParent(row));
         });
+        showEmptyHint();
+    }
+
+    /** Show the hint about an empty list while the list is or will be empty after saving. */
+    function showEmptyHint() {
+        const hint = document.querySelector("[data-empty-hint]");
+        if (!hint) {
+            return;
+        }
+        const total = Number(document.querySelector("[data-product-lists]").dataset.pickedTotal);
+        const removed = document.querySelectorAll("#products-table " + ROW + "[data-stored]").length;
+        const added = document.querySelectorAll("#sortable-table " + ROW + ":not([data-stored])").length;
+        hint.hidden = total - removed + added > 0;
     }
 
     function onDrop(evt) {
@@ -317,12 +344,16 @@
         );
     }
 
-    // The rows taken out of the list, kept when the products are filtered or paged.
+    // The rows taken out of the list, kept when the products are filtered or paged, and the rows added to the list,
+    // kept when a long list is searched.
     let removed = [];
+    let added = [];
 
-    function keepRemovedRows(event) {
+    function keepMovedRows(event) {
         if (event.detail.target.id === "offered-products") {
             removed = Array.from(document.querySelectorAll("#products-table " + ROW + "[data-stored]"));
+        } else if (event.detail.target.id === "sortable-table") {
+            added = Array.from(document.querySelectorAll("#sortable-table " + ROW + ":not([data-stored])"));
         }
     }
 
@@ -332,7 +363,8 @@
         const listed = Array.from(list.querySelectorAll(ROW)).map(function (row) {
             return row.dataset.id;
         });
-        products.querySelectorAll(ROW).forEach(function (row) {
+        // Rows taken out of the list stay: a long list may load them again (see updateList).
+        products.querySelectorAll(ROW + ":not([data-stored])").forEach(function (row) {
             if (listed.includes(row.dataset.id)) {
                 row.remove();
             }
@@ -343,6 +375,23 @@
             });
             products.prepend(...removed);
             removed = [];
+        }
+    }
+
+    /** Leave the rows taken out of a long list out of its rows loaded or searched in, and put the rows added to it on
+     * top. */
+    function updateList(list, products) {
+        const taken = Array.from(products.querySelectorAll(ROW + "[data-stored]")).map(function (row) {
+            return row.dataset.id;
+        });
+        list.querySelectorAll(ROW + "[data-stored]").forEach(function (row) {
+            if (taken.includes(row.dataset.id)) {
+                row.remove();
+            }
+        });
+        if (added.length) {
+            list.prepend(...added);
+            added = [];
         }
     }
 
@@ -358,7 +407,12 @@
             return;
         }
         updateProducts(products, list);
+        updateList(list, products);
         mark();
+        // The help of the picked products (a popover) is set up by no other script of these pages.
+        document.querySelectorAll('#picked-products [data-bs-toggle="popover"]').forEach(function (help) {
+            bootstrap.Popover.getOrCreateInstance(help);
+        });
         sortables.push(create(products, { sort: false }));
         sortables.push(create(list, { sort: !unordered(list) }));
     }
@@ -391,6 +445,6 @@
     document.addEventListener("dblclick", onDoubleClick);
     document.addEventListener("DOMContentLoaded", init);
     document.addEventListener("DOMContentLoaded", initCategoryFilter);
-    document.addEventListener("htmx:beforeSwap", keepRemovedRows);
+    document.addEventListener("htmx:beforeSwap", keepMovedRows);
     document.addEventListener("htmx:afterSwap", init);
 })();

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 22:27+0100\n"
+"POT-Creation-Date: 2026-12-07 22:32+0100\n"
 "PO-Revision-Date: 2011-12-13 09:59+0000\n"
 "Last-Translator: bastichelaar <bas@30loops.net>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -140,8 +140,8 @@ msgstr "Product"
 #: manage/templates/manage/carts/cart.html:175
 #: manage/templates/manage/dashboard/tiles/top_products.html:12
 #: manage/templates/manage/snippets/product_list_offered.html:23
-#: manage/templates/manage/snippets/product_list_picked.html:31
-#: manage/templates/manage/snippets/product_list_row.html:37
+#: manage/templates/manage/snippets/product_list_picked.html:33
+#: manage/templates/manage/snippets/product_list_row.html:43
 msgid "Quantity"
 msgstr "Aantal"
 
@@ -209,16 +209,10 @@ msgstr "Kies een geldige optie voor %(name)s."
 #: discounts/models.py:49 manage/customers/forms.py:9
 #: manage/products/forms.py:33 manage/reviews/forms.py:9
 #: manage/templates/manage/categories/delete_category.html:19
-#: manage/templates/manage/categories/tabs/_assigned_products.html:29
-#: manage/templates/manage/categories/tabs/_available_products.html:35
 #: manage/templates/manage/customers/customer_list.html:105
 #: manage/templates/manage/delivery_times/delete_delivery_time.html:19
 #: manage/templates/manage/discounts/delete_discount.html:19
-#: manage/templates/manage/discounts/tabs/_assigned_products.html:35
-#: manage/templates/manage/discounts/tabs/_available_products.html:35
 #: manage/templates/manage/manufacturers/delete_manufacturer.html:19
-#: manage/templates/manage/manufacturers/tabs/_assigned_products.html:29
-#: manage/templates/manage/manufacturers/tabs/_available_products.html:35
 #: manage/templates/manage/orders/order.html:293
 #: manage/templates/manage/payment_methods/delete_payment_method.html:19
 #: manage/templates/manage/products/delete_product.html:19
@@ -235,7 +229,7 @@ msgstr "Kies een geldige optie voor %(name)s."
 #: manage/templates/manage/review_mails/review_mails.html:82
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:19
 #: manage/templates/manage/snippets/product_list_offered.html:20
-#: manage/templates/manage/snippets/product_list_picked.html:28
+#: manage/templates/manage/snippets/product_list_picked.html:30
 #: manage/templates/manage/static_blocks/delete_static_block.html:19
 #: manage/templates/manage/voucher/delete_voucher_group.html:19
 #: manufacturer/models.py:14 payment/models.py:71 shipping/models.py:74
@@ -264,12 +258,9 @@ msgstr "Toon alle producten"
 #: catalog/settings.py:71 discounts/models.py:56
 #: manage/templates/manage/base.html:83
 #: manage/templates/manage/carts/cart_list.html:89
-#: manage/templates/manage/categories/tabs/_available_products.html:18
 #: manage/templates/manage/dashboard/tiles/quick_links.html:10
 #: manage/templates/manage/discounts/discount.html:74
-#: manage/templates/manage/discounts/tabs/_available_products.html:18
 #: manage/templates/manage/manufacturers/delete_manufacturer.html:25
-#: manage/templates/manage/manufacturers/tabs/_available_products.html:18
 #: manage/templates/manage/products/product.html:12
 #: manage/templates/manage/products/product.html:65
 #: manage/templates/manage/products/product_list.html:42
@@ -390,20 +381,13 @@ msgid "The unique last part of the Product's URL."
 msgstr "Het unieke gedeelte van de product URL."
 
 #: catalog/models.py:639 discounts/models.py:54 manage/products/forms.py:37
-#: manage/products/forms.py:38
-#: manage/templates/manage/categories/tabs/_assigned_products.html:30
-#: manage/templates/manage/categories/tabs/_available_products.html:36
-#: manage/templates/manage/discounts/tabs/_assigned_products.html:36
-#: manage/templates/manage/discounts/tabs/_available_products.html:36
-#: manage/templates/manage/manufacturers/tabs/_assigned_products.html:30
-#: manage/templates/manage/manufacturers/tabs/_available_products.html:36
-#: manage/templates/manage/orders/order.html:292
+#: manage/products/forms.py:38 manage/templates/manage/orders/order.html:292
 #: manage/templates/manage/products/delete_product.html:22
 #: manage/templates/manage/products/product_list.html:57
 #: manage/templates/manage/property_groups/tabs/_assigned_products.html:27
 #: manage/templates/manage/property_groups/tabs/_available_products.html:32
 #: manage/templates/manage/snippets/product_list_offered.html:21
-#: manage/templates/manage/snippets/product_list_picked.html:29
+#: manage/templates/manage/snippets/product_list_picked.html:31
 msgid "SKU"
 msgstr "SKU"
 
@@ -468,14 +452,8 @@ msgstr "Aanbiedingsprijs"
 #: manage/reviews/forms.py:16 manage/reviews/forms.py:19
 #: manage/reviews/forms.py:31
 #: manage/templates/manage/actions/delete_action.html:25
-#: manage/templates/manage/categories/tabs/_assigned_products.html:31
-#: manage/templates/manage/categories/tabs/_available_products.html:37
 #: manage/templates/manage/dashboard/tiles/latest_reviews.html:25
 #: manage/templates/manage/discounts/delete_discount.html:32
-#: manage/templates/manage/discounts/tabs/_assigned_products.html:37
-#: manage/templates/manage/discounts/tabs/_available_products.html:37
-#: manage/templates/manage/manufacturers/tabs/_assigned_products.html:31
-#: manage/templates/manage/manufacturers/tabs/_available_products.html:37
 #: manage/templates/manage/pages/delete_page.html:25
 #: manage/templates/manage/payment_methods/delete_payment_method.html:22
 #: manage/templates/manage/products/delete_product.html:34
@@ -487,7 +465,7 @@ msgstr "Aanbiedingsprijs"
 #: manage/templates/manage/reviews/tabs/_data.html:47
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:22
 #: manage/templates/manage/snippets/product_list_offered.html:22
-#: manage/templates/manage/snippets/product_list_picked.html:30
+#: manage/templates/manage/snippets/product_list_picked.html:32
 #: manage/templates/manage/static_blocks/delete_static_block.html:22
 #: marketing/models.py:39 page/models.py:16 payment/models.py:69
 #: payment/models.py:127 shipping/models.py:72 shipping/models.py:166
@@ -671,6 +649,7 @@ msgid "SKU Manufacturer"
 msgstr "Leverancier"
 
 #: catalog/models.py:778
+#: manage/templates/manage/snippets/product_list_row.html:27
 msgid "Manufacturer"
 msgstr "Producent"
 
@@ -1389,39 +1368,45 @@ msgstr "Ongeldig filtertype."
 msgid "Filter applied: %(filter_name)s"
 msgstr "Filter toegepast: %(filter_name)s"
 
-#: manage/categories/views.py:203
+#: manage/categories/views.py:204
 msgid "Category data has been saved."
 msgstr "Categoriegegevens zijn opgeslagen."
 
-#: manage/categories/views.py:224
+#: manage/categories/views.py:225
 msgid "View data has been saved."
 msgstr "De weergave data zijn opgeslagen."
 
-#: manage/categories/views.py:253 manage/discounts/views.py:209
-#: manage/manufacturers/views.py:173 manage/property_groups/views.py:198
-msgid "Products have been assigned."
-msgstr "Producten zijn toegewezen."
+#: manage/categories/views.py:252
+msgid "The products of the category have been saved."
+msgstr "De producten van de categorie zijn opgeslagen."
 
-#: manage/categories/views.py:260 manage/discounts/views.py:222
-#: manage/manufacturers/views.py:182 manage/property_groups/views.py:221
-msgid "Products have been removed."
-msgstr "Producten zijn verwijderd."
+#: manage/categories/views.py:271
+msgid "Products of this category"
+msgstr "Producten van deze categorie"
 
-#: manage/categories/views.py:368 manage/manufacturers/views.py:274
+#: manage/categories/views.py:273
+msgid ""
+"The products shown in this category. The shop sorts them, so they are not "
+"sorted here."
+msgstr ""
+"De producten die in deze categorie worden getoond. De winkel sorteert ze, "
+"daarom worden ze hier niet gesorteerd."
+
+#: manage/categories/views.py:298 manage/manufacturers/views.py:248
 #: manage/pages/views.py:172 manage/products/views.py:482
 #: manage/shop/views.py:169
 msgid "SEO data has been saved."
 msgstr "SEO gegevens zijn opgeslagen."
 
-#: manage/categories/views.py:394
+#: manage/categories/views.py:324
 msgid "Category has been created."
 msgstr "Categorie is aangemaakt."
 
-#: manage/categories/views.py:454
+#: manage/categories/views.py:384
 msgid "Category has been deleted."
 msgstr "Categorie is verwijderd."
 
-#: manage/categories/views.py:546
+#: manage/categories/views.py:476
 msgid "The categories have been sorted."
 msgstr "De categorieen zijn gesorteerd."
 
@@ -1429,7 +1414,7 @@ msgstr "De categorieen zijn gesorteerd."
 msgid "Customer tax has been saved."
 msgstr "Klant-btw is opgeslagen."
 
-#: manage/customer_taxes/views.py:142 manage/discounts/views.py:149
+#: manage/customer_taxes/views.py:142 manage/discounts/views.py:147
 #: manage/payment_methods/views.py:148 manage/payment_methods/views.py:404
 #: manage/shipping_methods/views.py:145 manage/shipping_methods/views.py:399
 msgid "Criteria have been saved."
@@ -1482,15 +1467,15 @@ msgstr[1] "%(count)s bestellingen te verwerken"
 #, python-format
 msgid "%(count)s review to moderate"
 msgid_plural "%(count)s reviews to moderate"
-msgstr[0] "%(count)s waardering te modereren"
-msgstr[1] "%(count)s waarderingen te modereren"
+msgstr[0] "%(count)s beoordeling te modereren"
+msgstr[1] "%(count)s beoordelingen te modereren"
 
 #: manage/dashboard/services.py:555
 #, python-format
 msgid "%(count)s rating mail is due"
 msgid_plural "%(count)s rating mails are due"
-msgstr[0] "%(count)s waarderingsmail moet worden verstuurd"
-msgstr[1] "%(count)s waarderingsmails moeten worden verstuurd"
+msgstr[0] "%(count)s beoordelingsmail staat klaar"
+msgstr[1] "%(count)s beoordelingsmails staan klaar"
 
 #: manage/dashboard/services.py:559
 #, python-format
@@ -1561,7 +1546,7 @@ msgstr "Topproducten van de laatste 30 dagen"
 
 #: manage/dashboard/tiles.py:211
 msgid "Latest reviews"
-msgstr "Nieuwste waarderingen"
+msgstr "Nieuwste beoordelingen"
 
 #: manage/dashboard/tiles.py:219
 msgid "Shelf warmers: not sold for 90 days"
@@ -1627,15 +1612,27 @@ msgstr "Aflevertijd is toegevoegd."
 msgid "Delivery time has been deleted."
 msgstr "Aflevertijd is verwijderd."
 
-#: manage/discounts/views.py:128
+#: manage/discounts/views.py:126
 msgid "Discount has been saved."
 msgstr "Korting is opgeslagen."
 
-#: manage/discounts/views.py:348
+#: manage/discounts/views.py:198
+msgid "The products of the discount have been saved."
+msgstr "De producten van de korting zijn opgeslagen."
+
+#: manage/discounts/views.py:217
+msgid "Products of this discount"
+msgstr "Producten van deze korting"
+
+#: manage/discounts/views.py:222
+msgid "Without products the discount applies to the whole cart."
+msgstr "Zonder producten geldt de korting voor de hele winkelwagen."
+
+#: manage/discounts/views.py:240
 msgid "Discount has been created."
 msgstr "Korting is aangemaakt."
 
-#: manage/discounts/views.py:374
+#: manage/discounts/views.py:266
 msgid "Discount has been deleted."
 msgstr "Korting is verwijderd."
 
@@ -1673,15 +1670,23 @@ msgstr "Er zijn geen afbeeldingen geselecteerd om te verwijderen."
 msgid "The image could not be saved."
 msgstr "De afbeelding kon niet worden opgeslagen."
 
-#: manage/manufacturers/views.py:142
+#: manage/manufacturers/views.py:144
 msgid "Manufacturer data has been saved."
 msgstr "Productent gegevens zijn opgeslagen."
 
-#: manage/manufacturers/views.py:300
+#: manage/manufacturers/views.py:173
+msgid "The products of the manufacturer have been saved."
+msgstr "De producten van de producent zijn opgeslagen."
+
+#: manage/manufacturers/views.py:198
+msgid "Products of this manufacturer"
+msgstr "Producten van deze producent"
+
+#: manage/manufacturers/views.py:274
 msgid "Manufacturer has been created."
 msgstr "Producent is aangemaakt."
 
-#: manage/manufacturers/views.py:324
+#: manage/manufacturers/views.py:298
 msgid "Manufacturer has been deleted."
 msgstr "Producent is verwijderd."
 
@@ -1691,11 +1696,11 @@ msgstr "Tegels"
 
 #: manage/models.py:20
 msgid "Low stock threshold"
-msgstr "Drempel lage voorraad"
+msgstr "Drempel voor lage voorraad"
 
 #: manage/models.py:23 manage/models.py:24
 msgid "Dashboard settings"
-msgstr "Dashboardinstellingen"
+msgstr "Dashboard-instellingen"
 
 #: manage/orders/forms.py:15
 msgid "Customer Name"
@@ -1848,7 +1853,7 @@ msgstr "Status"
 
 #: manage/products/forms.py:64
 msgid "All stock"
-msgstr "Alle voorraden"
+msgstr "Alle voorraad"
 
 #: manage/products/forms.py:66 manage/products/views.py:182
 #: manage/templates/manage/products/product_list.html:61
@@ -2107,6 +2112,14 @@ msgstr "Optie kon niet worden bijgewerkt. Een naam is verplicht."
 msgid "Property group has been saved."
 msgstr "Eigenschap groep is opgeslagen."
 
+#: manage/property_groups/views.py:198
+msgid "Products have been assigned."
+msgstr "Producten zijn toegewezen."
+
+#: manage/property_groups/views.py:221
+msgid "Products have been removed."
+msgstr "Producten zijn verwijderd."
+
 #: manage/property_groups/views.py:351
 msgid "Properties have been assigned."
 msgstr "Eigenschappen zijn toegewezen."
@@ -2355,6 +2368,7 @@ msgstr "Actie toevoegen"
 #: manage/templates/manage/images/delete_images_confirm.html:45
 #: manage/templates/manage/manufacturers/add_manufacturer.html:19
 #: manage/templates/manage/manufacturers/delete_manufacturer.html:46
+#: manage/templates/manage/manufacturers/move_products.html:24
 #: manage/templates/manage/orders/delete_order.html:45
 #: manage/templates/manage/pages/add_page.html:19
 #: manage/templates/manage/pages/delete_page.html:45
@@ -2865,44 +2879,6 @@ msgstr "Eerste categorie aanmaken"
 msgid "The categories could not be sorted."
 msgstr "De categorieën konden niet worden gesorteerd."
 
-#: manage/templates/manage/categories/tabs/_assigned_products.html:17
-#: manage/templates/manage/discounts/tabs/_assigned_products.html:17
-#: manage/templates/manage/manufacturers/tabs/_assigned_products.html:17
-#: manage/templates/manage/property_groups/tabs/_assigned_products.html:14
-msgid "Assigned Products"
-msgstr "Toegewezen producten"
-
-#: manage/templates/manage/categories/tabs/_assigned_products.html:65
-msgid "No products assigned to this category."
-msgstr "Aan deze categorie zijn geen producten toegewezen."
-
-#: manage/templates/manage/categories/tabs/_assigned_products.html:66
-msgid "Select products from the left panel and add them to this category."
-msgstr "Kies producten in de linkerkolom en voeg ze aan deze categorie toe."
-
-#: manage/templates/manage/categories/tabs/_assigned_products.html:76
-msgid "Remove from Category"
-msgstr "Uit categorie verwijderen"
-
-#: manage/templates/manage/categories/tabs/_available_products.html:71
-#: manage/templates/manage/discounts/tabs/_available_products.html:71
-#: manage/templates/manage/manufacturers/tabs/_available_products.html:71
-#: manage/templates/manage/products/_sidebar_products.html:8
-#: manage/templates/manage/property_groups/tabs/_available_products.html:64
-#: manage/templates/manage/snippets/product_list_offered.html:32
-msgid "No products found."
-msgstr "Geen producten gevonden"
-
-#: manage/templates/manage/categories/tabs/_available_products.html:72
-#: manage/templates/manage/discounts/tabs/_available_products.html:72
-#: manage/templates/manage/manufacturers/tabs/_available_products.html:72
-msgid "Try adjusting your search or filter criteria."
-msgstr "Pas je zoekopdracht of de filters aan."
-
-#: manage/templates/manage/categories/tabs/_available_products.html:80
-msgid "Add to Category"
-msgstr "Aan categorie toevoegen"
-
 #: manage/templates/manage/categories/tabs/_data.html:12
 #: manage/templates/manage/manufacturers/tabs/_data.html:12
 msgid "Current Image"
@@ -2914,38 +2890,9 @@ msgstr "Huidige afbeelding"
 msgid "Delete image"
 msgstr "Verwijder afbeelding"
 
-#: manage/templates/manage/categories/tabs/_products.html:11
-#: manage/templates/manage/discounts/tabs/_products.html:10
-#: manage/templates/manage/manufacturers/tabs/_products.html:11
-#: manage/templates/manage/property_groups/tabs/_products.html:19
-msgid "Search products..."
-msgstr "Producten zoeken …"
-
-#: manage/templates/manage/categories/tabs/_products.html:30
-#: manage/templates/manage/discounts/tabs/_products.html:34
-#: manage/templates/manage/manufacturers/tabs/_products.html:30
-#: manage/templates/manage/property_groups/tabs/_products.html:45
-#: manage/templates/manage/snippets/product_list_filters.html:40
-msgid "All Categories"
-msgstr "Alle categorieën"
-
-#: manage/templates/manage/categories/tabs/_products.html:31
-#: manage/templates/manage/discounts/tabs/_products.html:37
-#: manage/templates/manage/manufacturers/tabs/_products.html:31
-#: manage/templates/manage/property_groups/tabs/_products.html:46
-#: manage/templates/manage/snippets/product_list_filters.html:41
-msgid "No Category"
-msgstr "Zonder categorie"
-
-#: manage/templates/manage/categories/tabs/_products.html:47
-#: manage/templates/manage/discounts/tabs/_products.html:57
-msgid "All Manufacturers"
-msgstr "Alle producenten"
-
-#: manage/templates/manage/categories/tabs/_products.html:48
-#: manage/templates/manage/discounts/tabs/_products.html:60
-msgid "No Manufacturer"
-msgstr "Zonder producent"
+#: manage/templates/manage/categories/tabs/_products.html:4
+msgid "Search the products of this category"
+msgstr "Producten van deze categorie zoeken"
 
 #: manage/templates/manage/customer_taxes/add_customer_tax.html:4
 #: manage/templates/manage/customer_taxes/add_customer_tax.html:15
@@ -3110,7 +3057,7 @@ msgstr "Datum"
 
 #: manage/templates/manage/dashboard/dashboard.html:23
 msgid "Restore the default layout?"
-msgstr "Standaardindeling herstellen?"
+msgstr "De standaardindeling herstellen?"
 
 #: manage/templates/manage/dashboard/dashboard.html:24
 #: manage/templates/manage/image_browser/image_browser_modal.html:10
@@ -3211,7 +3158,7 @@ msgstr "Te modereren"
 
 #: manage/templates/manage/dashboard/tiles/latest_reviews.html:31
 msgid "No reviews yet."
-msgstr "Nog geen waarderingen."
+msgstr "Nog geen beoordelingen."
 
 #: manage/templates/manage/dashboard/tiles/low_stock.html:26
 #, python-format
@@ -3251,7 +3198,7 @@ msgstr "Dag"
 #: manage/templates/manage/dashboard/tiles/revenue_per_month.html:51
 msgctxt "difference in percent"
 msgid "Change"
-msgstr "Verandering"
+msgstr "Wijzigen"
 
 #: manage/templates/manage/dashboard/tiles/out_of_stock.html:8
 msgid "No product manages its stock amount."
@@ -3288,7 +3235,7 @@ msgstr "Nooit"
 
 #: manage/templates/manage/dashboard/tiles/shelf_warmers.html:28
 msgid "No products in stock that have not sold for 90 days."
-msgstr "Geen producten op voorraad die al 90 dagen niet zijn verkocht."
+msgstr "Geen producten op voorraad die al 90 dagen niet verkocht zijn."
 
 #: manage/templates/manage/dashboard/tiles/top_products.html:26
 msgid "No products sold in the last 30 days."
@@ -3390,37 +3337,9 @@ msgstr ""
 msgid "Create Your First Discount"
 msgstr "Eerste korting aanmaken"
 
-#: manage/templates/manage/discounts/tabs/_assigned_products.html:22
-msgid ""
-"If you assign products to this discount, it will only apply to the selected "
-"products. If you do not select any products, the discount will be applied to "
-"the entire cart."
-msgstr ""
-"Als je producten aan deze korting toewijst, geldt ze alleen voor die "
-"producten. Zonder producten geldt ze voor de hele winkelwagen."
-
-#: manage/templates/manage/discounts/tabs/_assigned_products.html:71
-msgid "No products assigned to this discount."
-msgstr "Aan deze korting zijn geen producten toegewezen."
-
-#: manage/templates/manage/discounts/tabs/_assigned_products.html:72
-msgid "Select products from the left panel and add them to this discount."
-msgstr "Kies producten in de linkerkolom en voeg ze aan deze korting toe."
-
-#: manage/templates/manage/discounts/tabs/_assigned_products.html:82
-msgid "Remove from Discount"
-msgstr "Uit korting verwijderen"
-
-#: manage/templates/manage/discounts/tabs/_available_products.html:80
-msgid "Add to Discount"
-msgstr "Aan korting toevoegen"
-
-#: manage/templates/manage/discounts/tabs/_products.html:20
-#: manage/templates/manage/products/product.html:52
-#: manage/templates/manage/property_groups/tabs/_products.html:29
-#: manage/templates/manage/snippets/product_list_filters.html:26
-msgid "Search products"
-msgstr "Producten zoeken"
+#: manage/templates/manage/discounts/tabs/_products.html:4
+msgid "Search the products of this discount"
+msgstr "Producten van deze korting zoeken"
 
 #: manage/templates/manage/featured/featured.html:30
 msgid "Featured Products"
@@ -3442,6 +3361,7 @@ msgstr "Invoegen"
 #: manage/templates/manage/image_browser/image_browser_modal.html:44
 #: manage/templates/manage/products/_sidebar_products.html:14
 #: manage/templates/manage/snippets/product_list_offered.html:43
+#: manage/templates/manage/snippets/product_list_picked.html:47
 msgid "Loading..."
 msgstr "Laden …"
 
@@ -3656,25 +3576,30 @@ msgstr "Producenten zoeken"
 msgid "View Manufacturer"
 msgstr "Producent bekijken"
 
+#: manage/templates/manage/manufacturers/move_products.html:8
+msgid "Products change their manufacturer"
+msgstr "Producten wisselen van producent"
+
+#: manage/templates/manage/manufacturers/move_products.html:11
+#, python-format
+msgid "Saving moves these products from their manufacturer to %(name)s:"
+msgstr "Opslaan verplaatst deze producten van hun producent naar %(name)s:"
+
+#: manage/templates/manage/manufacturers/move_products.html:22
+#: manage/templates/manage/products/tabs/_images.html:13
+#: manage/templates/manage/products/tabs/_variants.html:197
+#: manage/templates/manage/snippets/save_pill.html:17
+#: manage/templates/manage/voucher/add_voucher_group.html:10
+msgid "Save"
+msgstr "Opslaan"
+
 #: manage/templates/manage/manufacturers/no_manufacturers.html:15
 msgid "There are no manufacturers yet."
 msgstr "Er zijn nog geen producenten."
 
-#: manage/templates/manage/manufacturers/tabs/_assigned_products.html:65
-msgid "No products assigned to this manufacturer."
-msgstr "Aan deze producent zijn geen producten toegewezen."
-
-#: manage/templates/manage/manufacturers/tabs/_assigned_products.html:66
-msgid "Select products from the left panel and add them to this manufacturer."
-msgstr "Kies producten in de linkerkolom en wijs ze aan deze producent toe."
-
-#: manage/templates/manage/manufacturers/tabs/_assigned_products.html:76
-msgid "Remove from Manufacturer"
-msgstr "Van producent verwijderen"
-
-#: manage/templates/manage/manufacturers/tabs/_available_products.html:80
-msgid "Add to Manufacturer"
-msgstr "Aan producent toevoegen"
+#: manage/templates/manage/manufacturers/tabs/_products.html:7
+msgid "Search the products of this manufacturer"
+msgstr "Producten van deze producent zoeken"
 
 #: manage/templates/manage/manufacturers/view.html:3
 #: manage/templates/manage/review_mails/review_mails.html:87 page/admin.py:33
@@ -3723,7 +3648,7 @@ msgstr "Bestelling opnieuw versturen"
 
 #: manage/templates/manage/orders/order.html:171
 msgid "Change"
-msgstr "Aanpassen"
+msgstr "Wijzigen"
 
 #: manage/templates/manage/orders/order.html:180
 msgid "General Information"
@@ -3995,7 +3920,7 @@ msgstr "Portlet ‘%(portlet)s’ bewerken"
 
 #: manage/templates/manage/portlets/portlet_row.html:24
 #: manage/templates/manage/products/tabs/_property_group_row.html:15
-#: manage/templates/manage/snippets/product_list_row.html:18
+#: manage/templates/manage/snippets/product_list_row.html:21
 msgid "New"
 msgstr "Nieuw"
 
@@ -4005,7 +3930,7 @@ msgstr "Gewijzigd"
 
 #: manage/templates/manage/portlets/portlet_row.html:28
 #: manage/templates/manage/products/tabs/_property_group_row.html:17
-#: manage/templates/manage/snippets/product_list_row.html:19
+#: manage/templates/manage/snippets/product_list_row.html:22
 msgid "Will be removed"
 msgstr "Wordt verwijderd"
 
@@ -4121,6 +4046,12 @@ msgstr "Eerste btw aanmaken"
 msgid "No taxes found."
 msgstr "Geen btw gevonden."
 
+#: manage/templates/manage/products/_sidebar_products.html:8
+#: manage/templates/manage/property_groups/tabs/_available_products.html:64
+#: manage/templates/manage/snippets/product_list_offered.html:32
+msgid "No products found."
+msgstr "Geen producten gevonden"
+
 #: manage/templates/manage/products/add_product.html:4
 #: manage/templates/manage/products/add_product.html:18
 #: manage/templates/manage/products/product.html:83
@@ -4184,6 +4115,12 @@ msgstr ""
 #: manage/templates/manage/products/no_products.html:23
 msgid "Create Your First Product"
 msgstr "Eerste product aanmaken"
+
+#: manage/templates/manage/products/product.html:52
+#: manage/templates/manage/property_groups/tabs/_products.html:29
+#: manage/templates/manage/snippets/product_list_filters.html:26
+msgid "Search products"
+msgstr "Producten zoeken"
 
 #: manage/templates/manage/products/product.html:74
 msgid "Base Product"
@@ -4328,13 +4265,6 @@ msgstr "Je bewerkt een variant van een product."
 #: manage/templates/manage/products/tabs/_images.html:10
 msgid "Activate Images"
 msgstr "Afbeeldingen activeren"
-
-#: manage/templates/manage/products/tabs/_images.html:13
-#: manage/templates/manage/products/tabs/_variants.html:197
-#: manage/templates/manage/snippets/save_pill.html:17
-#: manage/templates/manage/voucher/add_voucher_group.html:10
-msgid "Save"
-msgstr "Opslaan"
 
 #: manage/templates/manage/products/tabs/_images.html:38
 msgid "Alt Text"
@@ -4727,6 +4657,10 @@ msgstr "Zonder eigenschappen"
 msgid "No property groups found."
 msgstr "Geen eigenschapgroepen gevonden."
 
+#: manage/templates/manage/property_groups/tabs/_assigned_products.html:14
+msgid "Assigned Products"
+msgstr "Toegewezen producten"
+
 #: manage/templates/manage/property_groups/tabs/_assigned_products.html:63
 msgid "No Products Assigned"
 msgstr "Geen producten toegewezen"
@@ -4749,7 +4683,7 @@ msgstr "Toegewezen eigenschappen"
 
 #: manage/templates/manage/property_groups/tabs/_assigned_properties.html:29
 #: manage/templates/manage/snippets/product_list_offered.html:19
-#: manage/templates/manage/snippets/product_list_picked.html:27
+#: manage/templates/manage/snippets/product_list_picked.html:29
 msgid "Sort"
 msgstr "Sorteren"
 
@@ -4781,6 +4715,20 @@ msgstr "Beschikbare eigenschappen"
 #: manage/templates/manage/snippets/product_list_filters.html:16
 msgid "Search Products"
 msgstr "Producten zoeken"
+
+#: manage/templates/manage/property_groups/tabs/_products.html:19
+msgid "Search products..."
+msgstr "Producten zoeken …"
+
+#: manage/templates/manage/property_groups/tabs/_products.html:45
+#: manage/templates/manage/snippets/product_list_filters.html:40
+msgid "All Categories"
+msgstr "Alle categorieën"
+
+#: manage/templates/manage/property_groups/tabs/_products.html:46
+#: manage/templates/manage/snippets/product_list_filters.html:41
+msgid "No Category"
+msgstr "Zonder categorie"
 
 #: manage/templates/manage/property_groups/tabs/_products.html:55
 msgid "Products per Page"
@@ -5864,7 +5812,7 @@ msgstr "Winkel eigenaar"
 
 #: core/models.py:188
 msgid "Where the shop is. The dashboard shows the weather there."
-msgstr "Waar de winkel is. Het dashboard toont het weer daar."
+msgstr "Waar de winkel is. Het dashboard toont daar het weer."
 
 #: core/models.py:190
 msgid "From e-mail address"

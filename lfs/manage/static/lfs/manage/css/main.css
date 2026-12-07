@@ -607,7 +607,11 @@
   height: calc(100vh - 230px);
 }
 
-.lfs-products main:has(.product-list-card) {
+.lfs-products main:has(.product-list-card),
+.lfs-categories main:has(.product-list-card),
+.lfs-manufacturers main:has(.product-list-card),
+.lfs-discounts main:has(.product-list-card) {
+  height: calc(100vh - 57px);
   display: flex;
   flex-direction: column;
   padding-bottom: 34px !important;
@@ -615,33 +619,60 @@
 .lfs-products main:has(.product-list-card) > .padding-bottom-100,
 .lfs-products main:has(.product-list-card) .tab-content,
 .lfs-products main:has(.product-list-card) .tab-pane.active,
-.lfs-products main:has(.product-list-card) form[data-product-lists] {
+.lfs-products main:has(.product-list-card) form[data-product-lists],
+.lfs-categories main:has(.product-list-card) > .padding-bottom-100,
+.lfs-categories main:has(.product-list-card) .tab-content,
+.lfs-categories main:has(.product-list-card) .tab-pane.active,
+.lfs-categories main:has(.product-list-card) form[data-product-lists],
+.lfs-manufacturers main:has(.product-list-card) > .padding-bottom-100,
+.lfs-manufacturers main:has(.product-list-card) .tab-content,
+.lfs-manufacturers main:has(.product-list-card) .tab-pane.active,
+.lfs-manufacturers main:has(.product-list-card) form[data-product-lists],
+.lfs-discounts main:has(.product-list-card) > .padding-bottom-100,
+.lfs-discounts main:has(.product-list-card) .tab-content,
+.lfs-discounts main:has(.product-list-card) .tab-pane.active,
+.lfs-discounts main:has(.product-list-card) form[data-product-lists] {
   display: flex;
   flex-direction: column;
   flex: 1;
   min-height: 0;
   padding-bottom: 0;
 }
-.lfs-products main:has(.product-list-card) form[data-product-lists] {
+.lfs-products main:has(.product-list-card) form[data-product-lists],
+.lfs-categories main:has(.product-list-card) form[data-product-lists],
+.lfs-manufacturers main:has(.product-list-card) form[data-product-lists],
+.lfs-discounts main:has(.product-list-card) form[data-product-lists] {
   position: relative;
 }
-.lfs-products main:has(.product-list-card) form[data-product-lists] > .row {
+.lfs-products main:has(.product-list-card) form[data-product-lists] > .row,
+.lfs-categories main:has(.product-list-card) form[data-product-lists] > .row,
+.lfs-manufacturers main:has(.product-list-card) form[data-product-lists] > .row,
+.lfs-discounts main:has(.product-list-card) form[data-product-lists] > .row {
   flex: 1;
   flex-wrap: nowrap;
   min-height: 0;
 }
-.lfs-products main:has(.product-list-card) form[data-product-lists] > .row > * {
+.lfs-products main:has(.product-list-card) form[data-product-lists] > .row > *,
+.lfs-categories main:has(.product-list-card) form[data-product-lists] > .row > *,
+.lfs-manufacturers main:has(.product-list-card) form[data-product-lists] > .row > *,
+.lfs-discounts main:has(.product-list-card) form[data-product-lists] > .row > * {
   display: flex;
   flex-direction: column;
 }
-.lfs-products main:has(.product-list-card) form[data-product-lists] > .lfs-action-bar {
+.lfs-products main:has(.product-list-card) form[data-product-lists] > .lfs-action-bar,
+.lfs-categories main:has(.product-list-card) form[data-product-lists] > .lfs-action-bar,
+.lfs-manufacturers main:has(.product-list-card) form[data-product-lists] > .lfs-action-bar,
+.lfs-discounts main:has(.product-list-card) form[data-product-lists] > .lfs-action-bar {
   position: absolute;
   bottom: 1rem;
   left: 50%;
   transform: translateX(-50%);
   margin: 0;
 }
-.lfs-products main:has(.product-list-card) .product-list-card {
+.lfs-products main:has(.product-list-card) .product-list-card,
+.lfs-categories main:has(.product-list-card) .product-list-card,
+.lfs-manufacturers main:has(.product-list-card) .product-list-card,
+.lfs-discounts main:has(.product-list-card) .product-list-card {
   flex: 1;
   height: auto;
   min-height: 20rem;
