@@ -1,6 +1,9 @@
 @use "colors" as *;
 @use "breakpoints" as *;
 
+// Header and footer band of a portlet card, between the sand of the navigation and the card's surface.
+$portlet-band: color-mix(in srgb, #{$theme-sand} 50%, #{$theme-surface});
+
 // Every portlet is a card like the product cards: a border, rounded corners and room inside.
 .portlet {
   margin-top: 1rem;
@@ -10,9 +13,13 @@
   border-radius: 0.5rem;
 }
 
-// The title in bold like the filter portlet's.
-.portlet-header {
-  margin-bottom: 4px;
+// The title is the card's header: a band across the full width, closed off by a line, matching the footer.
+.portlet > .portlet-header {
+  margin: -12px -16px 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid $theme-border;
+  border-radius: 0.5rem 0.5rem 0 0;
+  background-color: $portlet-band;
   font-weight: bold;
 }
 
@@ -24,7 +31,7 @@
   padding: 10px 16px;
   border-top: 1px solid $theme-border;
   border-radius: 0 0 0.5rem 0.5rem;
-  background-color: color-mix(in srgb, #{$theme-sand} 50%, #{$theme-surface});
+  background-color: $portlet-band;
 
   a {
     display: flex;
