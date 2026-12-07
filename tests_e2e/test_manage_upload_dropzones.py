@@ -85,12 +85,16 @@ def test_a_dropped_file_the_field_does_not_accept_is_refused(
     ]
 
 
-def test_the_zone_opens_the_file_dialog_by_click_and_by_keyboard(manager_page: Page, rose_bush: Product) -> None:
+def test_the_zone_opens_the_file_dialog_by_click(manager_page: Page, rose_bush: Product) -> None:
     manager_page.goto(f"/manage/product/{rose_bush.id}/images/")
     with manager_page.expect_file_chooser() as chooser:
         manager_page.get_by_text(DROP_FILES).click()
     assert chooser.value.is_multiple()
 
+
+def test_the_zone_opens_the_file_dialog_by_keyboard(manager_page: Page, rose_bush: Product) -> None:
+    # A page of its own: Chromium may not open a second file dialog on a page whose first one is still open.
+    manager_page.goto(f"/manage/product/{rose_bush.id}/images/")
     manager_page.locator('input[type="file"]').focus()
     with manager_page.expect_file_chooser():
         manager_page.keyboard.press("Enter")
