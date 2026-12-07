@@ -16,6 +16,7 @@
                         hx-target="#files-list"
                         hx-select="#files-list"
                         hx-trigger="input changed delay:300ms, keyup[key=='Escape'] delay:100ms"
+                        hx-select-oob="#images-count"
                         hx-swap="outerHTML"
                         hx-push-url="true"
                         aria-label="{% trans 'Search images' %}">
@@ -40,10 +41,7 @@
                     {% trans 'Global Images' %}
                 </h2>
                 <div class="d-flex align-items-center">
-                    <!-- Pagination in header -->
-                    {% if pagination and pagination.has_other_pages %}
-                        {% include 'manage/snippets/pagination.html' with page_obj=pagination url_name='lfs_manage_images_list' page_info_position='beside' %}
-                    {% endif %}
+                    <span id="images-count">{% include "manage/snippets/list_count.html" with count=images_page.paginator.count %}</span>
                     <i class="bi bi-question-circle text-muted ms-2" 
                        data-bs-toggle="popover" 
                        data-bs-placement="top" 
@@ -60,46 +58,7 @@
                 <div class="images-list-container">
                     {% if images %}
                         <div class="row g-3 mb-4">
-                            {% for image in images %}
-                                <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6">
-                                    <div class="card h-100 image-card" data-image-id="{{ image.pk }}">
-                                        <div class="position-relative">
-                                            <img 
-                                                src="{{ image.image.url_100x100 }}" 
-                                                alt="{{ image.title }}"
-                                                loading="lazy"
-                                                class="card-img-top"
-                                                style="width: 100px; height: 100px; object-fit: cover; margin: 0 auto; display: block; cursor: pointer;"
-                                                hx-get="{% url 'lfs_manage_images_preview' image.id %}"
-                                                hx-target="#modal-body-lg"
-                                                hx-trigger="click"
-                                                hx-swap="innerHTML"
-                                                data-bs-toggle="modal"
-                                                data-bs-target="#lfs-modal-lg"
-                                                title="{% trans 'Preview image' %}"
-                                            />
-                                            <div class="position-absolute top-0 start-0 p-2">
-                                                <div class="form-check">
-                                                    <input 
-                                                        id="image-toggle-{{ image.pk }}" 
-                                                        class="form-check-input toggle-images" 
-                                                        type="checkbox" 
-                                                        name="images" 
-                                                        value="{{ image.id }}"
-                                                        aria-label="{% trans 'Select image' %} {{ image.title }}"
-                                                        form="delete-images-form"
-                                                    />
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="card-body p-2">
-                                            <h6 class="card-title mb-1 small" title="{{ image.title }}">
-                                                {{ image.title|truncatechars:25 }}
-                                            </h6>
-                                        </div>
-                                    </div>
-                                </div>
-                            {% endfor %}
+                            {% include "manage/images/tabs/_image_cards.html" %}
                         </div>
                     {% else %}
                         <div class="text-center py-5">

@@ -6,7 +6,6 @@ from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.auth.decorators import permission_required
 from django.contrib.messages.views import SuccessMessageMixin
-from django.core.paginator import Paginator
 from django.db.models import Count, OuterRef, Q, QuerySet, Subquery
 from django.db.models.functions import Coalesce
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
@@ -20,6 +19,7 @@ from lfs.caching.utils import lfs_get_object_or_404
 from lfs.catalog.models import Category, GroupsPropertiesRelation, Product, Property, PropertyGroup
 from lfs.core.utils import LazyEncoder
 from lfs.core.signals import product_removed_property_group
+from lfs.manage.load_on_scroll import LoadOnScrollMixin, get_page
 from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
 from lfs.manage.property_groups.forms import PropertyGroupForm
 
@@ -158,8 +158,10 @@ class PropertyGroupDataView(PermissionRequiredMixin, PropertyGroupTabMixin, Upda
         return response
 
 
-class PropertyGroupProductsView(PermissionRequiredMixin, PropertyGroupTabMixin, TemplateView):
-    """View for products tab of a PropertyGroup."""
+class PropertyGroupProductsView(PermissionRequiredMixin, LoadOnScrollMixin, PropertyGroupTabMixin, TemplateView):
+    """View for products tab of a PropertyGroup; the products to add load on scroll."""
+
+    rows_template_name = "manage/property_groups/tabs/_available_product_rows.html"
 
     tab_name = "products"
     help_anchor = "property-groups-management-products"
@@ -234,21 +236,15 @@ class PropertyGroupProductsView(PermissionRequiredMixin, PropertyGroupTabMixin, 
         s = self.request.session
 
         if r.get("keep-filters") or r.get("page"):
-            page = r.get("page", s.get("property_group_page", 1))
             filter_ = r.get("filter", s.get("filter"))
             category_filter = r.get("products_category_filter", s.get("products_category_filter"))
-            amount = int(r.get("products-amount", s.get("products_amount", 25)))
         else:
-            page = r.get("page", 1)
             filter_ = r.get("filter")
             category_filter = r.get("products_category_filter")
-            amount = int(r.get("products-amount", 25))
 
         # Save filters in session (convert None to empty string for display)
-        s["property_group_page"] = page
         s["filter"] = filter_ or ""
         s["products_category_filter"] = category_filter or ""
-        s["products_amount"] = amount
 
         # Apply filters
         filters = Q()
@@ -267,10 +263,8 @@ class PropertyGroupProductsView(PermissionRequiredMixin, PropertyGroupTabMixin, 
                 filters &= Q(categories__in=categories)
 
         # Get available products (excluding already assigned)
-        products = Product.objects.select_related("parent").filter(filters)
-        paginator = Paginator(products.exclude(pk__in=group_products), amount)
-
-        page_obj = paginator.get_page(page)
+        products = Product.objects.select_related("parent").filter(filters).order_by("name", "id")
+        page_obj = get_page(self.request, products.exclude(pk__in=group_products), 25)
 
         # Get all categories for filter dropdown in hierarchical structure
         categories = self._build_hierarchical_categories()
@@ -279,11 +273,9 @@ class PropertyGroupProductsView(PermissionRequiredMixin, PropertyGroupTabMixin, 
             {
                 "group_products": group_products,
                 "page": page_obj,
-                "paginator": paginator,
                 "filter": filter_ or "",
                 "category_filter": category_filter or "",
                 "categories": categories,
-                "amount": amount,
             }
         )
         return ctx
@@ -316,8 +308,10 @@ class PropertyGroupProductsView(PermissionRequiredMixin, PropertyGroupTabMixin, 
         return categories
 
 
-class PropertyGroupPropertiesView(PermissionRequiredMixin, PropertyGroupTabMixin, TemplateView):
-    """View for properties tab of a PropertyGroup."""
+class PropertyGroupPropertiesView(PermissionRequiredMixin, LoadOnScrollMixin, PropertyGroupTabMixin, TemplateView):
+    """View for properties tab of a PropertyGroup; the properties to add load on scroll."""
+
+    rows_template_name = "manage/property_groups/tabs/_available_property_rows.html"
 
     tab_name = "properties"
     help_anchor = "property-groups-management-properties"
@@ -393,7 +387,6 @@ class PropertyGroupPropertiesView(PermissionRequiredMixin, PropertyGroupTabMixin
         # Get filters from request
         filter_value = self.request.GET.get("filter", "")
         type_filter = self.request.GET.get("properties_type_filter", "All")
-        amount = int(self.request.GET.get("properties-amount", 25))
 
         gps = GroupsPropertiesRelation.objects.filter(group=property_group.id).select_related("property")
         group_properties = gps
@@ -409,12 +402,8 @@ class PropertyGroupPropertiesView(PermissionRequiredMixin, PropertyGroupTabMixin
         if type_filter != "All":
             assignable_properties = assignable_properties.filter(type=type_filter)
 
-        assignable_properties = assignable_properties.order_by("name")
-
-        # Pagination
-        paginator = Paginator(assignable_properties, amount)
-        page_number = self.request.GET.get("page", 1)
-        page = paginator.get_page(page_number)
+        assignable_properties = assignable_properties.order_by("name", "id")
+        page = get_page(self.request, assignable_properties, 25)
 
         ctx.update(
             {
@@ -425,7 +414,6 @@ class PropertyGroupPropertiesView(PermissionRequiredMixin, PropertyGroupTabMixin
                 "page": page,
                 "filter": filter_value,
                 "type_filter": type_filter,
-                "amount": amount,
             }
         )
         return ctx

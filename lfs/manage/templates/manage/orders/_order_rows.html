@@ -1,0 +1,30 @@
+{% load i18n %}
+{% comment %}A page of the rows of the order list, followed by the loader of the next page
+(manage/snippets/load_more.html).{% endcomment %}
+{% for order in page.object_list %}
+<tr class="order-row" style="cursor: pointer;" onclick="window.location.href='{% url 'lfs_manage_order' order.id %}'">
+    <td>
+        #{{ order.id }}
+    </td>
+    <td>
+        {{ order.customer_firstname }} {{ order.customer_lastname }}
+    </td>
+    <td>
+        {{ order.created|date:"SHORT_DATETIME_FORMAT" }}
+    </td>
+    <td>
+        <span class="badge bg-primary-subtle text-primary">{{ order.get_state_display }}</span>
+    </td>
+    <td class="text-center">
+        <div class="btn-group btn-group-sm">
+            <a href="{% url 'lfs_manage_order' order.id %}" 
+                class="btn btn-outline-primary btn-sm" 
+                onclick="event.stopPropagation();"
+                title="{% trans 'View Order' %}">
+                <i class="bi bi-eye"></i>
+            </a>
+        </div>
+    </td>
+</tr>
+{% endfor %}
+{% include "manage/snippets/load_more.html" with page=page colspan=5 %}

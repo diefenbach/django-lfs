@@ -2,7 +2,6 @@ from typing import Dict, List, Tuple, Any, Optional
 import logging
 
 from django.contrib.auth.mixins import PermissionRequiredMixin
-from django.core.paginator import Paginator, EmptyPage, InvalidPage
 from django.contrib import messages
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect, JsonResponse
 from django.template.loader import render_to_string
@@ -11,7 +10,7 @@ from django.utils.translation import gettext_lazy as _, ngettext
 from django.views.generic import TemplateView, View
 
 from lfs.catalog.models import Image
-from lfs.core.utils import lfs_pagination
+from lfs.manage.load_on_scroll import LoadOnScrollMixin, get_page, is_rows_request
 
 logger = logging.getLogger(__name__)
 
@@ -56,11 +55,12 @@ class ImagesTabMixin:
         return tabs
 
 
-class ImagesListView(PermissionRequiredMixin, ImagesTabMixin, TemplateView):
-    """Display images management with pagination and filtering."""
+class ImagesListView(PermissionRequiredMixin, LoadOnScrollMixin, ImagesTabMixin, TemplateView):
+    """Display the images of the library, newest first, filtered by a search; the images load on scroll."""
 
     permission_required = "core.manage_shop"
     template_name = "manage/images/images.html"
+    rows_template_name = "manage/images/tabs/_image_cards.html"
     tab_name = "list"
     help_anchor = "global-images-management-list"
     paginate_by = 50
@@ -73,61 +73,24 @@ class ImagesListView(PermissionRequiredMixin, ImagesTabMixin, TemplateView):
         return Image.objects.filter(content_id=None).order_by("-id")
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
-        """Add pagination and images to context."""
+        """Add the page of images and the search to context."""
         context = super().get_context_data(**kwargs)
-
-        # Get pagination parameters (use standard Django 'page' parameter)
-        try:
-            page_num = int(self.request.GET.get("page", 1))
-        except (ValueError, TypeError):
-            page_num = 1
-
-        query = self.request.GET.get("q", "")
-        images_qs = self.get_queryset()
-
-        # Setup pagination
-        paginator = Paginator(images_qs, self.paginate_by)
-        try:
-            current_page = paginator.page(page_num)
-        except (EmptyPage, InvalidPage):
-            current_page = paginator.page(paginator.num_pages)
-
-        # Calculate pagination data
-        pagination_data = lfs_pagination(self.request, current_page, url=self.request.path)
-        pagination_data["total_text"] = ngettext("%(count)d image", "%(count)d images", images_qs.count()) % {
-            "count": images_qs.count()
-        }
-        pagination_data["has_other_pages"] = current_page.has_other_pages()
-
+        images_page = get_page(self.request, self.get_queryset(), self.paginate_by)
         context.update(
             {
-                "images": current_page.object_list,
-                "pagination": current_page,  # Pass the page object for the pagination snippet
-                "pagination_data": pagination_data,  # Keep the old pagination data for backward compatibility
-                "query": query,
+                "images": images_page.object_list,
+                "images_page": images_page,
+                "query": self.request.GET.get("q", ""),
             }
         )
-
         return context
 
     def render_to_response(self, context, **response_kwargs):
-        """Handle both regular requests and HTMX search requests."""
-        # Check if this is an HTMX request (for search functionality)
-        if self.request.headers.get("HX-Request"):
-            # Return just the files-list div content for HTMX
-            html = render_to_string("manage/images/tabs/_list.html", context, request=self.request)
-            # Extract just the files-list div content
-            import re
-
-            match = re.search(r'<div id="files-list".*?</div>(?=\s*</div>)', html, re.DOTALL)
-            if match:
-                return HttpResponse(match.group(0))
-            else:
-                # Fallback: return the entire _list.html content
-                return HttpResponse(html)
-        else:
-            # Regular request: return full page
-            return super().render_to_response(context, **response_kwargs)
+        """Answer the search (an htmx request without a page) with the list tab only, of which it takes the images
+        and their number."""
+        if self.request.headers.get("HX-Request") and not is_rows_request(self.request):
+            return HttpResponse(render_to_string("manage/images/tabs/_list.html", context, request=self.request))
+        return super().render_to_response(context, **response_kwargs)
 
 
 class ImagePreviewView(PermissionRequiredMixin, View):
