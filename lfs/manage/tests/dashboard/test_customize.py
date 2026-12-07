@@ -15,23 +15,25 @@ from lfs.manage.models import DashboardSettings
 pytestmark = pytest.mark.django_db
 
 DEFAULT_KEYS = [tile.key for tile in TILES if tile.default]
-# Small tiles take one cell, charts and lists two.
+# Number tiles take one cell; the greeting, the open orders, the charts and the latest orders two rows, the charts and
+# the latest orders also two columns. The rows are full, so no tile is stretched and no cell stays free.
 DEFAULT_LAYOUT = {
     "greeting": (0, 0),
     "open-orders": (0, 1),
-    "reviews-to-moderate": (0, 2),
-    "out-of-stock": (0, 3),
-    "due-rating-mails": (1, 0),
-    "revenue-today": (1, 1),
-    "revenue-month": (1, 2),
-    "revenue-year": (1, 3),
-    "revenue-per-day": (2, 0),  # the two charts side by side in the third row
+    "revenue-today": (0, 2),
+    "revenue-month": (0, 3),
+    "revenue-year": (1, 2),
+    "average-order-value": (1, 3),
+    "revenue-per-day": (2, 0),  # the two charts side by side in the third and fourth row
     "revenue-per-month": (2, 2),
-    "average-order-value": (3, 0),
-    "latest-orders": (3, 1),
-    "quick-links": (3, 3),
+    "latest-orders": (4, 0),
+    "reviews-to-moderate": (4, 2),
+    "out-of-stock": (4, 3),
+    "due-rating-mails": (5, 2),
+    "quick-links": (5, 3),
 }
-# The default layout without the quick links, so the last cell of the fourth row is free.
+TWO_ROWS = {"greeting", "open-orders", "revenue-per-day", "revenue-per-month", "latest-orders"}
+# The default layout without the quick links, so the last cell of the sixth row is free.
 WITH_A_FREE_CELL = {key: cell for key, cell in DEFAULT_LAYOUT.items() if key != "quick-links"}
 
 
@@ -40,8 +42,19 @@ def layout(response) -> dict[str, tuple[int, int]]:
     return {item["tile"].key: (item["row"], item["col"]) for item in response.context["tiles"]}
 
 
-def place(key: str, row: int, col: int) -> dict[str, object]:
-    return {"key": key, "row": row, "col": col}
+def sizes(response) -> dict[str, tuple[int, int]]:
+    """The width and height of each tile the dashboard shows."""
+    return {item["tile"].key: (item["width"], item["height"]) for item in response.context["tiles"]}
+
+
+def place(key: str, row: int, col: int, height: int = 1) -> dict[str, object]:
+    """A stored entry of a tile, by default one row high."""
+    return {"key": key, "row": row, "col": col, "height": height}
+
+
+def old_place(key: str, row: int, col: int, width: int = 1) -> dict[str, object]:
+    """A stored entry from before tiles had a height."""
+    return {"key": key, "row": row, "col": col, "width": width}
 
 
 def stored_layout(user: User) -> dict[str, tuple[int, int]]:
@@ -50,6 +63,10 @@ def stored_layout(user: User) -> dict[str, tuple[int, int]]:
 
 def stored_widths(user: User) -> dict[str, int]:
     return {entry["key"]: entry["width"] for entry in DashboardSettings.objects.get(user=user).tiles}
+
+
+def stored_heights(user: User) -> dict[str, int]:
+    return {entry["key"]: entry["height"] for entry in DashboardSettings.objects.get(user=user).tiles}
 
 
 def dashboard(client):
@@ -64,8 +81,9 @@ def switch_on(client, keys: list[str]):
     return client.post(reverse("lfs_manage_dashboard_customize"), {"tiles": keys})
 
 
-def resize(client, key: str, col: object, width: object):
-    return client.post(reverse("lfs_manage_dashboard_resize"), {"tile": key, "col": col, "width": width})
+def resize(client, key: str, col: object, width: object, height: object = 1):
+    data = {"tile": key, "col": col, "width": width, "height": height}
+    return client.post(reverse("lfs_manage_dashboard_resize"), data)
 
 
 def move(client, key: str, row: object, col: object):
@@ -80,6 +98,21 @@ def test_without_settings_the_dashboard_shows_the_default_layout(manager):
     assert not DashboardSettings.objects.exists()
 
 
+def test_the_default_layout_gives_lists_and_charts_two_rows_and_leaves_no_cell_free(manager):
+    response = dashboard(manager)
+
+    assert {key for key, (_, height) in sizes(response).items() if height == 2} == TWO_ROWS
+    assert {height for _, height in sizes(response).values()} == {1, 2}
+    taken = [
+        (row + down, col + across)
+        for item in response.context["tiles"]
+        for row, col in [(item["row"], item["col"])]
+        for down in range(item["height"])
+        for across in range(item["width"])
+    ]
+    assert sorted(taken) == [(row, col) for row in range(6) for col in range(4)]  # no gaps, no overlaps
+
+
 def test_a_tile_that_is_off_by_default_is_not_shown(manager):
     shown = layout(dashboard(manager))
 
@@ -92,7 +125,10 @@ def test_each_tile_stands_in_its_cell(manager, admin_user):
 
     content = dashboard(manager).content.decode()
 
-    assert 'data-key="top-products" data-row="4" data-col="0" style="--row: 5; --col: 1; --span: 2;"' in content
+    assert (
+        'data-key="top-products" data-row="4" data-col="0" style="--row: 5; --col: 1; --span: 2; --rowspan: 1;"'
+        in content
+    )
 
 
 # The customize mode
@@ -222,48 +258,49 @@ def test_invalid_stored_entries_are_ignored(manager, admin_user):
 
 
 def test_moving_a_tile_to_a_free_cell_leaves_its_old_cells_free(manager, admin_user):
-    response = move(manager, "latest-orders", 4, 0)
+    response = move(manager, "latest-orders", 6, 0)
 
-    expected = {**DEFAULT_LAYOUT, "latest-orders": (4, 0)}
+    expected = {**DEFAULT_LAYOUT, "latest-orders": (6, 0)}
     assert stored_layout(admin_user) == expected
     assert layout(response) == expected
     assert layout(dashboard(manager)) == expected
+    assert 'dashboard-free-cell" data-row="5" data-col="1"' in response.content.decode()
 
 
 def test_moving_a_tile_onto_another_one_swaps_them(manager, admin_user):
-    move(manager, "revenue-today", 1, 0)
+    move(manager, "revenue-today", 0, 3)
 
-    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "revenue-today": (1, 0), "due-rating-mails": (1, 1)}
+    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "revenue-today": (0, 3), "revenue-month": (0, 2)}
 
 
 def test_a_wide_tile_dropped_on_the_last_column_stays_inside_the_grid(manager, admin_user):
-    move(manager, "latest-orders", 4, 3)
+    move(manager, "latest-orders", 6, 3)
 
-    assert stored_layout(admin_user)["latest-orders"] == (4, 2)
+    assert stored_layout(admin_user)["latest-orders"] == (6, 2)
 
 
-def test_a_wide_tile_dropped_on_a_small_one_swaps_place_and_width_with_it(manager, admin_user):
-    response = move(manager, "revenue-per-day", 1, 1)
+def test_a_wide_tile_dropped_on_a_small_one_swaps_place_and_size_with_it(manager, admin_user):
+    response = move(manager, "revenue-per-day", 0, 2)
 
-    expected = {**DEFAULT_LAYOUT, "revenue-per-day": (1, 1), "revenue-today": (2, 0)}
+    expected = {**DEFAULT_LAYOUT, "revenue-per-day": (0, 2), "revenue-today": (2, 0)}
     assert stored_layout(admin_user) == expected
     assert layout(response) == expected
-    widths = stored_widths(admin_user)
-    assert (widths["revenue-per-day"], widths["revenue-today"]) == (1, 2)
+    assert (sizes(response)["revenue-per-day"], sizes(response)["revenue-today"]) == ((1, 1), (2, 2))
 
 
-def test_a_small_tile_dropped_on_the_second_cell_of_a_wide_one_swaps_place_and_width_with_it(manager, admin_user):
-    move(manager, "revenue-today", 2, 1)
+def test_a_small_tile_dropped_on_another_cell_of_a_large_one_swaps_place_and_size_with_it(manager, admin_user):
+    move(manager, "revenue-today", 3, 1)  # the second row and column of Revenue per day
 
-    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "revenue-today": (2, 0), "revenue-per-day": (1, 1)}
-    widths = stored_widths(admin_user)
-    assert (widths["revenue-today"], widths["revenue-per-day"]) == (2, 1)
+    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "revenue-today": (2, 0), "revenue-per-day": (0, 2)}
+    widths, heights = stored_widths(admin_user), stored_heights(admin_user)
+    assert (widths["revenue-today"], heights["revenue-today"]) == (2, 2)
+    assert (widths["revenue-per-day"], heights["revenue-per-day"]) == (1, 1)
 
 
 def test_a_wide_tile_dropped_on_a_wide_one_swaps_with_it(manager, admin_user):
     move(manager, "latest-orders", 2, 2)
 
-    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "latest-orders": (2, 2), "revenue-per-month": (3, 1)}
+    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "latest-orders": (2, 2), "revenue-per-month": (4, 0)}
 
 
 def test_a_wide_tile_dropped_on_a_free_cell_pushes_the_tile_next_to_it_into_its_old_place(manager, admin_user):
@@ -315,6 +352,7 @@ def test_the_customize_mode_gives_the_tiles_edges_to_resize_them(manager, admin_
     content = customize(manager).content.decode()
 
     assert f'data-resize-url="{reverse("lfs_manage_dashboard_resize")}"' in content
+    assert 'data-max-height="3"' in content
     assert (content.count('data-edge="start"'), content.count('data-edge="end"')) == (1, 1)
 
 
@@ -339,16 +377,17 @@ def test_a_tile_at_the_border_of_the_grid_has_an_edge_there_only_when_it_can_shr
 
 
 def test_a_narrowed_tile_frees_the_cells_it_no_longer_takes(manager, admin_user):
-    response = resize(manager, "latest-orders", 1, 1)
+    response = resize(manager, "latest-orders", 0, 1, 2)
 
     assert stored_layout(admin_user) == DEFAULT_LAYOUT
     assert stored_widths(admin_user)["latest-orders"] == 1
     content = response.content.decode()
     assert (
-        'data-key="latest-orders" draggable="true" data-row="3" data-col="1" style="--row: 4; --col: 2; --span: 1;"'
-        in content
-    )
-    assert 'dashboard-free-cell" data-row="3" data-col="2"' in content
+        'data-key="latest-orders" draggable="true" data-row="4" data-col="0"'
+        ' style="--row: 5; --col: 1; --span: 1; --rowspan: 2;"'
+    ) in content
+    assert 'dashboard-free-cell" data-row="4" data-col="1"' in content
+    assert 'dashboard-free-cell" data-row="5" data-col="1"' in content
 
 
 def test_a_widened_tile_takes_the_free_cells_to_its_right(manager, admin_user):
@@ -358,24 +397,25 @@ def test_a_widened_tile_takes_the_free_cells_to_its_right(manager, admin_user):
 
     assert stored_layout(admin_user) == {"open-orders": (0, 0)}
     assert stored_widths(admin_user) == {"open-orders": 3}
-    assert 'data-key="open-orders" data-row="0" data-col="0" style="--row: 1; --col: 1; --span: 3;"' in (
+    assert 'data-key="open-orders" data-row="0" data-col="0" style="--row: 1; --col: 1; --span: 3; --rowspan: 1;"' in (
         dashboard(manager).content.decode()
     )
 
 
 def test_a_widened_tile_pushes_the_tiles_in_its_way_down_to_the_next_free_cells(manager, admin_user):
     switch_tiles(admin_user, WITH_A_FREE_CELL)
-    resize(manager, "greeting", 0, 4)
+    resize(manager, "greeting", 0, 3, 2)
 
-    # Each into the next free cells behind its place: the last free cell of the grid, then a new row at the bottom.
+    # Each into the next free cells behind its place that fit it: Open orders (two rows) into the last free cell of the
+    # grid and the one below it in a new row, the others into that new row.
     expected = {
         **WITH_A_FREE_CELL,
-        "open-orders": (3, 3),
-        "reviews-to-moderate": (4, 0),
-        "out-of-stock": (4, 1),
+        "open-orders": (5, 3),
+        "revenue-today": (6, 0),
+        "revenue-year": (6, 1),
     }
     assert stored_layout(admin_user) == expected
-    assert stored_widths(admin_user)["greeting"] == 4
+    assert stored_widths(admin_user)["greeting"] == 3
 
 
 def test_a_pushed_tile_moves_on_and_not_back_into_a_gap_above(manager, admin_user):
@@ -387,18 +427,19 @@ def test_a_pushed_tile_moves_on_and_not_back_into_a_gap_above(manager, admin_use
 
 
 def test_a_widened_tile_makes_its_neighbour_narrower(manager, admin_user):
-    resize(manager, "revenue-per-day", 0, 3)
+    resize(manager, "revenue-per-day", 0, 3, 2)
 
-    # Revenue per month gives up the cell it loses and keeps its right edge.
+    # Revenue per month gives up the cells it loses and keeps its right edge and its height.
     assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "revenue-per-month": (2, 3)}
+    assert stored_heights(admin_user)["revenue-per-month"] == 2
     widths = stored_widths(admin_user)
     assert (widths["revenue-per-day"], widths["revenue-per-month"]) == (3, 1)
 
 
 def test_a_neighbour_without_cells_left_moves_on_with_its_width(manager, admin_user):
-    resize(manager, "revenue-per-day", 0, 4)
+    resize(manager, "revenue-per-day", 0, 4, 2)
 
-    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "revenue-per-month": (4, 0)}
+    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "revenue-per-month": (6, 0)}
     assert stored_widths(admin_user)["revenue-per-month"] == 2
 
 
@@ -415,9 +456,9 @@ def test_a_tile_growing_to_the_left_makes_its_neighbour_there_narrower(manager, 
 
 def test_a_tile_growing_to_the_left_keeps_its_right_edge_and_pushes_a_covered_neighbour(manager, admin_user):
     switch_tiles(admin_user, WITH_A_FREE_CELL)
-    resize(manager, "revenue-year", 2, 2)
+    resize(manager, "average-order-value", 2, 2)
 
-    assert stored_layout(admin_user) == {**WITH_A_FREE_CELL, "revenue-year": (1, 2), "revenue-month": (3, 3)}
+    assert stored_layout(admin_user) == {**WITH_A_FREE_CELL, "average-order-value": (1, 2), "revenue-year": (5, 3)}
 
 
 def test_moving_and_switching_keep_the_width_of_a_tile(manager, admin_user):
@@ -451,6 +492,244 @@ def test_an_invalid_resize_is_refused(manager, admin_user, key, col, width):
 
 def test_resizing_needs_post(manager):
     assert manager.get(reverse("lfs_manage_dashboard_resize")).status_code == 405
+
+
+# Choosing the height of a tile
+
+
+def test_each_tile_spans_its_rows(manager, admin_user):
+    DashboardSettings.objects.create(user=admin_user, tiles=[{**place("top-products", 0, 1, height=3), "width": 2}])
+
+    content = customize(manager).content.decode()
+
+    assert 'data-row="0" data-col="1" style="--row: 1; --col: 2; --span: 2; --rowspan: 3;"' in content
+    assert content.count('data-edge="bottom"') == 1
+    # The cells below the tile are taken; free are the cells next to it and those of one more row below.
+    for row in range(3):
+        assert f'dashboard-free-cell" data-row="{row}" data-col="1"' not in content
+        assert f'dashboard-free-cell" data-row="{row}" data-col="0"' in content
+    assert 'dashboard-free-cell" data-row="3" data-col="1"' in content
+    assert 'data-row="4"' not in content
+
+
+def test_a_taller_tile_takes_the_free_cells_below(manager, admin_user):
+    DashboardSettings.objects.create(user=admin_user, tiles=[place("open-orders", 0, 0)])
+
+    response = resize(manager, "open-orders", 0, 1, 3)
+
+    assert stored_layout(admin_user) == {"open-orders": (0, 0)}
+    assert stored_heights(admin_user) == {"open-orders": 3}
+    assert sizes(response) == {"open-orders": (1, 3)}
+    assert sizes(dashboard(manager)) == {"open-orders": (1, 3)}
+
+
+def test_a_lower_tile_frees_the_cells_it_no_longer_takes(manager, admin_user):
+    response = resize(manager, "latest-orders", 0, 2, 1)
+
+    assert stored_layout(admin_user) == DEFAULT_LAYOUT
+    assert stored_heights(admin_user)["latest-orders"] == 1
+    content = response.content.decode()
+    assert 'dashboard-free-cell" data-row="5" data-col="0"' in content
+    assert 'dashboard-free-cell" data-row="5" data-col="1"' in content
+
+
+def test_a_taller_tile_makes_a_tall_tile_below_it_lower(manager, admin_user):
+    DashboardSettings.objects.create(
+        user=admin_user, tiles=[place("open-orders", 0, 0), {**place("revenue-per-day", 1, 0, height=2), "width": 2}]
+    )
+
+    resize(manager, "open-orders", 0, 1, 2)
+
+    # Revenue per day gives up the row it loses and keeps its bottom edge and its width.
+    assert stored_layout(admin_user) == {"open-orders": (0, 0), "revenue-per-day": (2, 0)}
+    assert stored_heights(admin_user) == {"open-orders": 2, "revenue-per-day": 1}
+    assert stored_widths(admin_user)["revenue-per-day"] == 2
+
+
+def test_a_tile_below_without_cells_left_moves_on_with_its_size(manager, admin_user):
+    DashboardSettings.objects.create(
+        user=admin_user,
+        tiles=[
+            {**place("open-orders", 0, 0), "width": 2},
+            {**place("revenue-per-day", 1, 0), "width": 2},
+            place("revenue-today", 2, 0),
+        ],
+    )
+
+    resize(manager, "open-orders", 0, 2, 2)
+
+    # Revenue per day keeps no cell and moves to the next free cells behind its place.
+    assert stored_layout(admin_user) == {"open-orders": (0, 0), "revenue-per-day": (1, 2), "revenue-today": (2, 0)}
+    assert (stored_widths(admin_user)["revenue-per-day"], stored_heights(admin_user)["revenue-per-day"]) == (2, 1)
+
+
+def test_a_wider_tile_below_a_taller_one_gets_narrower(manager, admin_user):
+    DashboardSettings.objects.create(
+        user=admin_user, tiles=[place("open-orders", 0, 0), {**place("revenue-per-day", 1, 0), "width": 2}]
+    )
+
+    resize(manager, "open-orders", 0, 1, 2)
+
+    # Revenue per day loses the cell below Open orders and keeps the other one, as it would to a wider tile.
+    assert stored_layout(admin_user) == {"open-orders": (0, 0), "revenue-per-day": (1, 1)}
+    assert stored_widths(admin_user)["revenue-per-day"] == 1
+
+
+def test_a_taller_tile_makes_a_wider_tile_below_it_lower_rather_than_split(manager, admin_user):
+    DashboardSettings.objects.create(
+        user=admin_user, tiles=[place("open-orders", 0, 1), {**place("revenue-per-day", 1, 0, height=2), "width": 4}]
+    )
+
+    resize(manager, "open-orders", 1, 1, 2)
+
+    # Narrowing would split Revenue per day around Open orders; giving up its first row keeps it whole.
+    assert stored_layout(admin_user) == {"open-orders": (0, 1), "revenue-per-day": (2, 0)}
+    assert (stored_widths(admin_user)["revenue-per-day"], stored_heights(admin_user)["revenue-per-day"]) == (4, 1)
+
+
+def test_a_wider_tile_makes_a_tall_neighbour_narrower_over_all_its_rows(manager, admin_user):
+    DashboardSettings.objects.create(
+        user=admin_user,
+        tiles=[place("open-orders", 0, 0, height=2), {**place("revenue-per-day", 0, 1, height=2), "width": 2}],
+    )
+
+    resize(manager, "open-orders", 0, 2, 2)
+
+    assert stored_layout(admin_user) == {"open-orders": (0, 0), "revenue-per-day": (0, 2)}
+    assert stored_widths(admin_user) == {"open-orders": 2, "revenue-per-day": 1}
+    assert stored_heights(admin_user) == {"open-orders": 2, "revenue-per-day": 2}
+
+
+def test_moving_switching_and_swapping_keep_the_height_of_a_tile(manager, admin_user):
+    DashboardSettings.objects.create(
+        user=admin_user, tiles=[place("open-orders", 0, 0, height=3), place("revenue-today", 0, 1)]
+    )
+
+    move(manager, "open-orders", 0, 2)
+    switch_on(manager, ["open-orders", "revenue-today", "revenue-month"])
+    assert stored_heights(admin_user) == {"open-orders": 3, "revenue-today": 1, "revenue-month": 1}
+
+    move(manager, "revenue-today", 0, 2)  # onto Open orders: the two swap places and sizes
+
+    assert stored_layout(admin_user) == {"revenue-today": (0, 2), "open-orders": (0, 1), "revenue-month": (0, 0)}
+    assert stored_heights(admin_user) == {"revenue-today": 3, "open-orders": 1, "revenue-month": 1}
+
+
+def test_a_tall_tile_dropped_on_a_free_cell_pushes_the_tiles_below_it(manager, admin_user):
+    DashboardSettings.objects.create(
+        user=admin_user, tiles=[place("open-orders", 0, 0, height=2), place("revenue-today", 1, 1)]
+    )
+
+    move(manager, "open-orders", 0, 1)
+
+    # Revenue today stood in the second row of the new place and moves into the cells Open orders left.
+    assert stored_layout(admin_user) == {"open-orders": (0, 1), "revenue-today": (0, 0)}
+
+
+def test_a_tile_can_be_dropped_one_row_below_the_lowest_tile(manager, admin_user):
+    DashboardSettings.objects.create(
+        user=admin_user, tiles=[place("open-orders", 0, 0, height=3), place("revenue-today", 0, 1)]
+    )
+
+    move(manager, "revenue-today", 3, 1)
+
+    assert stored_layout(admin_user)["revenue-today"] == (3, 1)
+
+
+def test_switching_on_puts_a_tall_tile_into_the_first_free_cells_of_its_height(manager, admin_user):
+    DashboardSettings.objects.create(
+        user=admin_user, tiles=[place("revenue-today", 0, 0), place("revenue-month", 1, 1)]
+    )
+
+    switch_on(manager, ["revenue-today", "revenue-month", "open-orders"])
+
+    # Open orders (two rows) does not fit into the free cell (0, 1), above Revenue this month.
+    assert stored_layout(admin_user)["open-orders"] == (0, 2)
+    assert stored_heights(admin_user)["open-orders"] == 2
+
+
+@pytest.mark.parametrize("height", [0, 4, -1, "x", ""])
+def test_an_invalid_height_is_refused(manager, admin_user, height):
+    DashboardSettings.objects.create(user=admin_user, tiles=[place("open-orders", 0, 0)])
+
+    response = resize(manager, "open-orders", 0, 1, height)
+
+    assert response.status_code == 400
+    assert stored_heights(admin_user) == {"open-orders": 1}
+
+
+def test_a_resize_without_a_height_is_refused(manager, admin_user):
+    DashboardSettings.objects.create(user=admin_user, tiles=[place("open-orders", 0, 0)])
+
+    response = manager.post(reverse("lfs_manage_dashboard_resize"), {"tile": "open-orders", "col": 0, "width": 2})
+
+    assert response.status_code == 400
+    assert DashboardSettings.objects.get(user=admin_user).tiles == [place("open-orders", 0, 0)]
+
+
+@pytest.mark.parametrize("height", [0, 4, "2", True])
+def test_a_stored_entry_with_an_invalid_height_is_ignored(manager, admin_user, height):
+    DashboardSettings.objects.create(
+        user=admin_user, tiles=[place("revenue-today", 0, 0), {**place("open-orders", 1, 0), "height": height}]
+    )
+
+    assert layout(dashboard(manager)) == {"revenue-today": (0, 0)}
+
+
+def test_a_stored_tile_reaching_into_a_taller_one_above_is_ignored(manager, admin_user):
+    DashboardSettings.objects.create(
+        user=admin_user, tiles=[place("open-orders", 0, 0, height=2), place("revenue-today", 1, 0)]
+    )
+
+    assert layout(dashboard(manager)) == {"open-orders": (0, 0)}
+
+
+# Stored layouts from before tiles had a height
+
+
+def test_an_old_layout_gives_each_tile_its_default_height_and_moves_the_rows_below_apart(manager, admin_user):
+    DashboardSettings.objects.create(
+        user=admin_user,
+        tiles=[
+            old_place("revenue-today", 0, 0),
+            old_place("revenue-month", 0, 1),
+            old_place("open-orders", 1, 0),  # two rows by default
+            old_place("latest-orders", 1, 1, width=2),  # two rows by default
+            old_place("revenue-year", 2, 3),
+            old_place("revenue-per-day", 4, 0, width=2),  # the row 3 before stays free
+        ],
+    )
+
+    response = dashboard(manager)
+
+    # Each old row becomes as many rows as its highest tile has by default; the tiles keep their order and columns.
+    assert layout(response) == {
+        "revenue-today": (0, 0),
+        "revenue-month": (0, 1),
+        "open-orders": (1, 0),
+        "latest-orders": (1, 1),
+        "revenue-year": (3, 3),
+        "revenue-per-day": (5, 0),
+    }
+    assert sizes(response) == {
+        "revenue-today": (1, 1),
+        "revenue-month": (1, 1),
+        "open-orders": (1, 2),
+        "latest-orders": (2, 2),
+        "revenue-year": (1, 1),
+        "revenue-per-day": (2, 2),
+    }
+
+
+def test_an_old_layout_is_stored_with_heights_on_the_next_change(manager, admin_user):
+    DashboardSettings.objects.create(
+        user=admin_user, tiles=[old_place("open-orders", 0, 0), old_place("revenue-today", 1, 0)]
+    )
+
+    resize(manager, "revenue-today", 0, 2)
+
+    assert stored_layout(admin_user) == {"open-orders": (0, 0), "revenue-today": (2, 0)}
+    assert stored_heights(admin_user) == {"open-orders": 2, "revenue-today": 1}
 
 
 # Reset, other users, permission
