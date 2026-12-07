@@ -95,6 +95,9 @@ def test_manager_lays_out_the_dashboard_on_its_grid(manager_page: Page, manager)
 
     page.get_by_role("button", name="Customize").click()
     expect(page.locator("#dashboard-sidebar")).to_be_visible()
+    # Without the quick links the last cell of the fourth row is free, for the steps below.
+    page.locator("#dashboard-sidebar").get_by_role("switch", name="Quick links").uncheck()
+    expect(free_cell(page, 3, 3)).to_have_count(1)
 
     # A tile switched on goes into the first free cells it fits into: the top products, off by default, below the rest.
     page.locator("#dashboard-sidebar").get_by_role("switch", name="Top products of the last 30 days").check()
@@ -179,6 +182,29 @@ def test_manager_lays_out_the_dashboard_on_its_grid(manager_page: Page, manager)
     expect(cell(page, "new-customers")).to_have_count(0)
     expect(cell(page, "latest-orders")).to_have_attribute("data-col", "1")
     assert not DashboardSettings.objects.filter(user=manager).exists()
+
+
+def test_quick_links_lead_to_the_most_used_areas_and_can_be_switched_off(manager_page: Page) -> None:
+    page = manager_page
+    page.set_viewport_size({"width": 1600, "height": 1200})
+    page.goto("/manage/dashboard/")
+    quick_links = page.locator("#quick-links")
+    expect(cell(page, "quick-links")).to_have_attribute("data-row", "3")  # shown by default, in the last cell of the
+    expect(cell(page, "quick-links")).to_have_attribute("data-col", "3")  # fourth row, next to the latest orders
+    for name in ("Orders", "Products", "Categories"):
+        expect(quick_links.get_by_role("link", name=name)).to_be_visible()
+
+    page.get_by_role("button", name="Customize").click()
+    switch = page.locator("#dashboard-sidebar").get_by_role("switch", name="Quick links")
+    switch.uncheck()
+    expect(cell(page, "quick-links")).to_have_count(0)
+    expect(free_cell(page, 3, 3)).to_have_count(1)
+    switch.check()
+    expect(cell(page, "quick-links")).to_have_attribute("data-col", "3")
+
+    page.get_by_role("link", name="Done").click()
+    page.locator("#quick-links").get_by_role("link", name="Products").click()
+    expect(page).to_have_url(re.compile(r"/manage/(product|no-products)"))
 
 
 def test_the_page_scrolls_while_a_tile_is_dragged_to_the_bottom_of_the_window(manager_page: Page) -> None:

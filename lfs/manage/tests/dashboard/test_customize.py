@@ -9,7 +9,7 @@ from django.contrib.auth.models import User
 from django.urls import reverse
 
 from lfs.manage.dashboard import services
-from lfs.manage.dashboard.tiles import TILES
+from lfs.manage.dashboard.tiles import TILES, switch_tiles
 from lfs.manage.models import DashboardSettings
 
 pytestmark = pytest.mark.django_db
@@ -29,7 +29,10 @@ DEFAULT_LAYOUT = {
     "revenue-per-month": (2, 2),
     "average-order-value": (3, 0),
     "latest-orders": (3, 1),
+    "quick-links": (3, 3),
 }
+# The default layout without the quick links, so the last cell of the fourth row is free.
+WITH_A_FREE_CELL = {key: cell for key, cell in DEFAULT_LAYOUT.items() if key != "quick-links"}
 
 
 def layout(response) -> dict[str, tuple[int, int]]:
@@ -361,11 +364,12 @@ def test_a_widened_tile_takes_the_free_cells_to_its_right(manager, admin_user):
 
 
 def test_a_widened_tile_pushes_the_tiles_in_its_way_down_to_the_next_free_cells(manager, admin_user):
+    switch_tiles(admin_user, WITH_A_FREE_CELL)
     resize(manager, "greeting", 0, 4)
 
     # Each into the next free cells behind its place: the last free cell of the grid, then a new row at the bottom.
     expected = {
-        **DEFAULT_LAYOUT,
+        **WITH_A_FREE_CELL,
         "open-orders": (3, 3),
         "reviews-to-moderate": (4, 0),
         "out-of-stock": (4, 1),
@@ -410,9 +414,10 @@ def test_a_tile_growing_to_the_left_makes_its_neighbour_there_narrower(manager, 
 
 
 def test_a_tile_growing_to_the_left_keeps_its_right_edge_and_pushes_a_covered_neighbour(manager, admin_user):
+    switch_tiles(admin_user, WITH_A_FREE_CELL)
     resize(manager, "revenue-year", 2, 2)
 
-    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "revenue-year": (1, 2), "revenue-month": (3, 3)}
+    assert stored_layout(admin_user) == {**WITH_A_FREE_CELL, "revenue-year": (1, 2), "revenue-month": (3, 3)}
 
 
 def test_moving_and_switching_keep_the_width_of_a_tile(manager, admin_user):

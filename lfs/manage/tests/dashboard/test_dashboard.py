@@ -666,3 +666,35 @@ def test_revenue_chart_labels_its_values_and_days(manager):
     for label in ("06.12.", "01.12.", "26.11.", "21.11.", "16.11.", "11.11."):
         assert f">{label}<" in chart
     assert ">07.12.<" not in chart and ">02.12.<" not in chart
+
+
+def quick_links(response) -> list[tuple[str, str]]:
+    """The links of the tile "Quick links" in the page: their targets and names."""
+    content = response.content.decode()
+    section = re.search(r'<section id="quick-links".*?</section>', content, re.S)
+    if section is None:
+        return []
+    return [
+        (href, re.sub(r"<[^>]+>", "", name).strip())
+        for href, name in re.findall(r'<a [^>]*href="([^"]+)"[^>]*>(.*?)</a>', section.group(0), re.S)
+    ]
+
+
+def test_quick_links_lead_to_the_orders_the_products_and_the_categories(manager):
+    response = get(manager)
+
+    assert quick_links(response) == [
+        (reverse("lfs_manage_orders"), "Orders"),
+        (reverse("lfs_manage_products"), "Products"),
+        (reverse("lfs_manage_categories"), "Categories"),
+    ]
+
+
+def test_quick_links_are_gone_when_the_manager_switches_them_off(manager, admin_user):
+    assert quick_links(get(manager))  # shown by default
+
+    switch_tiles(admin_user, [t.key for t in TILES if t.default and t.key != "quick-links"])
+
+    response = get(manager)
+    assert quick_links(response) == []
+    assert tile(response, "latest-orders") is not None  # the other tiles stay
