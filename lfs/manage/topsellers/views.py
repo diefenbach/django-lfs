@@ -1,7 +1,7 @@
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.core.paginator import EmptyPage, Paginator
 from django.db.models import Q
-from django.http import HttpRequest, HttpResponse, HttpResponseBadRequest, HttpResponseRedirect
+from django.http import HttpRequest, HttpResponse, HttpResponseBadRequest, HttpResponseRedirect, QueryDict
 from django.urls import reverse
 from django.views.generic.base import TemplateView, View
 
@@ -35,11 +35,11 @@ class ManageTopsellerView(PermissionRequiredMixin, TemplateView):
         if r.get("keep-filters") or r.get("page"):
             filter_ = r.get("filter", s.get("filter"))
             category_filter = r.get("topseller_category_filter", s.get("topseller_category_filter"))
-            only_active = bool(r.get("topseller_only_active", s.get("topseller_only_active")))
+            only_active = _only_active(r, "topseller_only_active", s.get("topseller_only_active", True))
         else:
             filter_ = r.get("filter")
             category_filter = r.get("topseller_category_filter")
-            only_active = bool(r.get("topseller_only_active"))
+            only_active = _only_active(r, "topseller_only_active", True)
 
         # Save current filters in session
         s["filter"] = filter_
@@ -145,3 +145,10 @@ def _redirect_to_page() -> HttpResponseRedirect:
     """Redirect to the topseller page so that it shows the products with the filters and page stored in the
     session."""
     return HttpResponseRedirect(reverse("lfs_manage_topseller") + "?keep-filters=1")
+
+
+def _only_active(data: QueryDict, key: str, default: bool) -> bool:
+    """Whether to offer only active products. The switch sends a hidden "0" and, when it is on, "1" after it; without
+    either the default applies."""
+    values = data.getlist(key)
+    return values[-1] == "1" if values else default

@@ -49,7 +49,8 @@
                                     hx-select="#products-list"
                                     hx-swap="outerHTML"
                                     hx-trigger="change"
-                                    hx-include="#product-filters">
+                                    hx-include="#product-filters"
+                                    hx-push-url="true">
                                 <option value="All">{% trans "All Categories" %}</option>
                                 <option value="None" {% if category_filter == "None" %}selected{% endif %}>{% trans "No Category" %}</option>
                                 {% for category in categories %}
@@ -64,6 +65,7 @@
                     <div class="col-auto d-flex align-items-center">
                         <!-- Active Filter -->
                         <div class="form-check form-switch mb-0">
+                            <input type="hidden" name="topseller_only_active" value="0">
                             <input type="checkbox"
                                    id="only-active-filter"
                                    class="form-check-input"
@@ -76,7 +78,8 @@
                                    hx-select="#products-list"
                                    hx-swap="outerHTML"
                                    hx-trigger="change"
-                                   hx-include="#product-filters">
+                                   hx-include="#product-filters"
+                                   hx-push-url="true">
                             <label class="form-check-label" for="only-active-filter">{% trans "Only active products" %}</label>
                         </div>
                     </div>
