@@ -22,7 +22,7 @@ def test_header_stays_at_the_top_while_the_page_scrolls(manager_page: Page, shop
 
 
 def test_quick_links_in_the_header_on_a_wide_window(manager_page: Page, shop) -> None:
-    manager_page.set_viewport_size({"width": 1600, "height": 800})
+    manager_page.set_viewport_size({"width": 1800, "height": 800})
     manager_page.goto("/manage/dashboard/")
     quick_links = manager_page.get_by_role("navigation", name="Quick links")
 
@@ -125,7 +125,7 @@ def test_header_names_the_shop_on_a_narrow_window(manager_page: Page, shop) -> N
 @pytest.mark.parametrize("language", ["en", "de"])
 def test_the_header_fits_into_the_window_at_every_width(manager_page: Page, shop, settings, language: str) -> None:
     settings.LANGUAGE_CODE = language
-    shop.name = "Gartenhaus & Co"
+    shop.name = "Gartenhaus & Co – Holz für Haus und Garten"  # long, so it takes all the room it may
     shop.save()
     manager_page.goto("/manage/dashboard/")
     for width in range(992, 1921, 8):
@@ -134,6 +134,25 @@ def test_the_header_fits_into_the_window_at_every_width(manager_page: Page, shop
         right = user_menu.evaluate("element => element.getBoundingClientRect().right")
         overflow = manager_page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
         assert (overflow, right <= width) == (0, True), f"the header reaches out of a window {width} pixels wide"
+        wrapped = manager_page.evaluate(
+            """() => {
+                // The lines a link's visible text takes: the distinct tops of the boxes of its text (not the screen reader's).
+                const lines = link => {
+                    const walker = document.createTreeWalker(link, NodeFilter.SHOW_TEXT);
+                    const tops = new Set();
+                    while (walker.nextNode()) {
+                        if (walker.currentNode.parentElement.closest('.visually-hidden')) continue;
+                        const range = document.createRange();
+                        range.selectNodeContents(walker.currentNode);
+                        for (const box of range.getClientRects()) if (box.width > 1) tops.add(Math.round(box.top));
+                    }
+                    return tops.size;
+                };
+                const links = [...document.querySelectorAll('body > nav.navbar .nav-link')].filter(link => link.offsetParent);
+                return links.filter(link => lines(link) > 1).map(link => link.textContent.trim());
+            }"""
+        )
+        assert wrapped == [], f"names break into two lines in a window {width} pixels wide: {wrapped}"
 
 
 def test_go_to_shop_and_the_user_menu_keep_their_names_as_icons(manager_page: Page, shop) -> None:
@@ -159,7 +178,7 @@ def test_management_has_its_own_colours_not_those_of_the_shop_theme(manager_page
     assert primary.strip().lower() == "#12332e"
 
 
-@pytest.mark.parametrize("width", [1300, 1700])  # icons only, and icons with their names
+@pytest.mark.parametrize("width", [1300, 1800])  # icons only, and icons with their names
 def test_header_icons_stand_level_with_the_menus(manager_page: Page, shop, width: int) -> None:
     manager_page.set_viewport_size({"width": width, "height": 800})
     manager_page.goto("/manage/dashboard/")
@@ -178,7 +197,7 @@ def test_header_icons_stand_level_with_the_menus(manager_page: Page, shop, width
 
 def test_quick_links_label_stands_on_the_line_of_the_links(manager_page: Page, shop) -> None:
     """The smaller label "Quick links:" shares the baseline of the links next to it instead of floating above it."""
-    manager_page.set_viewport_size({"width": 1700, "height": 800})
+    manager_page.set_viewport_size({"width": 1800, "height": 800})
     manager_page.goto("/manage/dashboard/")
 
     baselines = manager_page.evaluate(

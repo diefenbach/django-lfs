@@ -424,7 +424,7 @@
     --bs-navbar-nav-link-padding-x: 0.15rem;
   }
 }
-@media (min-width: 992px) and (max-width: 1599.98px) {
+@media (min-width: 992px) and (max-width: 1699.98px) {
   .lfs-header-label {
     display: none;
   }
@@ -443,6 +443,9 @@
 }
 .lfs-manage-header .navbar-text {
   color: #c3d0c8;
+}
+.lfs-manage-header .nav-link {
+  white-space: nowrap;
 }
 .lfs-manage-header .nav-link:has(> .bi) {
   display: flex;

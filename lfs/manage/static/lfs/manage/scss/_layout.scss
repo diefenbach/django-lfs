@@ -49,10 +49,10 @@
     }
 }
 
-// While the menus stand in one row but the window is narrower than 1600 pixels, Go to shop, the quick links, the help
-// and the user menu show only their icons (their names are tooltips): with the names the German header needs about
-// 1500 pixels.
-@media (min-width: 992px) and (max-width: 1599.98px) {
+// While the menus stand in one row but the window is narrower than 1700 pixels, Go to shop, the quick links, the help
+// and the user menu show only their icons (their names are tooltips): with the names and a long shop name the German
+// header needs about 1650 pixels.
+@media (min-width: 992px) and (max-width: 1699.98px) {
     .lfs-header-label {
         display: none;
     }
@@ -78,6 +78,11 @@
 
     // Icons in the middle of the line, level with the menus' names: on their own an icon sits on the text's
     // baseline, higher in one link than in another.
+    // A name never breaks into two lines; the shop's name gives way instead.
+    .nav-link {
+        white-space: nowrap;
+    }
+
     .nav-link:has(> .bi) {
         display: flex;
         align-items: center;
