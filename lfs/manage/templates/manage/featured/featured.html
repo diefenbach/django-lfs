@@ -63,7 +63,8 @@
         </div>
 
         <!-- Products Lists -->
-        <div class="row">
+        {# Both lists, which adding and removing products swap together. #}
+        <div id="product-lists" class="row">
             <div class="col-6">
                 {% include "manage/featured/_products_list.html" %}
             </div>

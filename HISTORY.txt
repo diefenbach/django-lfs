@@ -1,6 +1,15 @@
 HISTORY
 =======
 
+1.10.1 (unreleased)
+===================
+
+Fixed
+
+* Management: on the Topseller and Featured Products pages, adding or removing products updates both lists at once:
+  an added product leaves the products list and a removed one comes back, and the products list keeps its search
+  and category filter. Before, only the right list changed until the page was reloaded.
+
 1.10.0 (2026-12-06)
 ===================
 

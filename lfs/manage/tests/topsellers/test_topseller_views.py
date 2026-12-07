@@ -82,7 +82,7 @@ class TestChanges:
 
         assert {name for name, _ in entries()} == {"Lamp", "Chair", "Table"}
         assert [position for _, position in entries()] == [10, 20, 30]
-        assert response["Location"] == PAGE
+        assert response["Location"] == PAGE + "?keep-filters=1"  # the products list keeps its search
 
     def test_removes_the_checked_topsellers_and_renumbers_the_rest(self, manager):
         lamp, chair, table = (
@@ -95,7 +95,7 @@ class TestChanges:
 
         assert entries() == [("Lamp", 10), ("Table", 20)]
         assert Product.objects.count() == 3
-        assert response["Location"] == PAGE
+        assert response["Location"] == PAGE + "?keep-filters=1"  # the products list keeps its search
 
     def test_removes_nothing_without_the_remove_action(self, manager):
         lamp = Topseller.objects.create(product=product("Lamp"))

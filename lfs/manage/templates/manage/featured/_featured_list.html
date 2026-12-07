@@ -3,8 +3,8 @@
 <!-- Featured Products Form -->
 <form id="featured-update-form"
       hx-post="{% url 'lfs_manage_delete_featured' %}"
-      hx-target="#featured-list"
-      hx-select="#featured-list"
+      hx-target="#product-lists"
+      hx-select="#product-lists"
       hx-swap="outerHTML">
     {% csrf_token %}
     <input type="hidden" name="keep-filters" value="1">
