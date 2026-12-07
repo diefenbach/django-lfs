@@ -1490,14 +1490,6 @@ msgstr "Sleva byla vytvořena."
 msgid "Discount has been deleted."
 msgstr "Sleva byla smazána"
 
-#: manage/images/views.py:96
-#, python-format
-msgid "%(count)d image"
-msgid_plural "%(count)d images"
-msgstr[0] "%(count)d obrázek"
-msgstr[1] "%(count)d obrázky"
-msgstr[2] "%(count)d obrázků"
-
 #: manage/images/views.py:144
 msgid "Image not found"
 msgstr "Obrázek nenalezen"
@@ -4441,19 +4433,6 @@ msgstr "Dostupné vlastnosti"
 msgid "No properties found."
 msgstr "Nebyly nalezeny žádné vlastnosti."
 
-#: manage/templates/manage/property_groups/tabs/_products.html:55
-msgid "Products per Page"
-msgstr "Produktů na stránku"
-
-#: manage/templates/manage/property_groups/tabs/_products.html:65
-#: manage/templates/manage/property_groups/tabs/_products.html:66
-#: manage/templates/manage/property_groups/tabs/_products.html:67
-#: manage/templates/manage/property_groups/tabs/_properties.html:65
-#: manage/templates/manage/property_groups/tabs/_properties.html:66
-#: manage/templates/manage/property_groups/tabs/_properties.html:67
-msgid "per page"
-msgstr "na stránku"
-
 #: manage/templates/manage/property_groups/tabs/_properties.html:13
 msgid "Search Properties"
 msgstr "Hledat vlastnosti"
@@ -4478,10 +4457,6 @@ msgstr "Text"
 #: manage/templates/manage/property_groups/tabs/_properties.html:49
 msgid "Checkbox"
 msgstr "Zaškrtávací pole"
-
-#: manage/templates/manage/property_groups/tabs/_properties.html:55
-msgid "Properties per Page"
-msgstr "Vlastností na stránku"
 
 #: manage/templates/manage/review_mails/review_mails.html:27
 msgid "There are"
@@ -5748,6 +5723,14 @@ msgstr "Zde nepřijato (nesprávný typ souboru):"
 #: manage/templates/manage/snippets/dropzone.html:12
 msgid "Please drop only one file here."
 msgstr "Přetáhněte sem prosím jen jeden soubor."
+
+#: manage/templates/manage/snippets/load_more.html:20
+msgid "Load previous"
+msgstr "Načíst předchozí"
+
+#: manage/templates/manage/snippets/load_more.html:25
+msgid "Load more"
+msgstr "Načíst další"
 
 #~ msgid "Default Shop Locale"
 #~ msgstr "Výchozí národní nastavení"

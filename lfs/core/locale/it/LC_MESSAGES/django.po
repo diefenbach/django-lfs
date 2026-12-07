@@ -1647,13 +1647,6 @@ msgstr "Sconto creato."
 msgid "Discount has been deleted."
 msgstr "Lo sconto è stato cancellato"
 
-#: manage/images/views.py:96
-#, python-format
-msgid "%(count)d image"
-msgid_plural "%(count)d images"
-msgstr[0] "%(count)d immagine"
-msgstr[1] "%(count)d immagini"
-
 #: manage/images/views.py:144
 msgid "Image not found"
 msgstr "Immagine non trovata"
@@ -4590,19 +4583,6 @@ msgstr "Proprietà disponibili"
 msgid "No properties found."
 msgstr "Nessuna proprietà trovata."
 
-#: manage/templates/manage/property_groups/tabs/_products.html:55
-msgid "Products per Page"
-msgstr "Prodotti per pagina"
-
-#: manage/templates/manage/property_groups/tabs/_products.html:65
-#: manage/templates/manage/property_groups/tabs/_products.html:66
-#: manage/templates/manage/property_groups/tabs/_products.html:67
-#: manage/templates/manage/property_groups/tabs/_properties.html:65
-#: manage/templates/manage/property_groups/tabs/_properties.html:66
-#: manage/templates/manage/property_groups/tabs/_properties.html:67
-msgid "per page"
-msgstr "per pagina"
-
 #: manage/templates/manage/property_groups/tabs/_properties.html:13
 msgid "Search Properties"
 msgstr "Cerca proprietà"
@@ -4627,10 +4607,6 @@ msgstr "Testo"
 #: manage/templates/manage/property_groups/tabs/_properties.html:49
 msgid "Checkbox"
 msgstr "Casella di controllo"
-
-#: manage/templates/manage/property_groups/tabs/_properties.html:55
-msgid "Properties per Page"
-msgstr "Proprietà per pagina"
 
 #: manage/templates/manage/review_mails/review_mails.html:27
 msgid "There are"
@@ -5752,6 +5728,14 @@ msgstr "Non accettato qui (tipo di file errato):"
 #: manage/templates/manage/snippets/dropzone.html:12
 msgid "Please drop only one file here."
 msgstr "Trascina qui un solo file."
+
+#: manage/templates/manage/snippets/load_more.html:20
+msgid "Load previous"
+msgstr "Carica precedenti"
+
+#: manage/templates/manage/snippets/load_more.html:25
+msgid "Load more"
+msgstr "Carica altri"
 
 #~ msgid "Default Shop Locale"
 #~ msgstr "Negozio locale di Default "

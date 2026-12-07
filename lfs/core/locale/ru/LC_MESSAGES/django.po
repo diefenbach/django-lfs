@@ -1490,14 +1490,6 @@ msgstr "Скидка создана."
 msgid "Discount has been deleted."
 msgstr "Скидка удалена."
 
-#: manage/images/views.py:96
-#, python-format
-msgid "%(count)d image"
-msgid_plural "%(count)d images"
-msgstr[0] "%(count)d картинка"
-msgstr[1] "%(count)d картинки"
-msgstr[2] "%(count)d картинок"
-
 #: manage/images/views.py:144
 msgid "Image not found"
 msgstr "Картинка не найдена"
@@ -4437,19 +4429,6 @@ msgstr "Доступные свойства"
 msgid "No properties found."
 msgstr "Свойства не найдены."
 
-#: manage/templates/manage/property_groups/tabs/_products.html:55
-msgid "Products per Page"
-msgstr "Товаров на странице"
-
-#: manage/templates/manage/property_groups/tabs/_products.html:65
-#: manage/templates/manage/property_groups/tabs/_products.html:66
-#: manage/templates/manage/property_groups/tabs/_products.html:67
-#: manage/templates/manage/property_groups/tabs/_properties.html:65
-#: manage/templates/manage/property_groups/tabs/_properties.html:66
-#: manage/templates/manage/property_groups/tabs/_properties.html:67
-msgid "per page"
-msgstr "на странице"
-
 #: manage/templates/manage/property_groups/tabs/_properties.html:13
 msgid "Search Properties"
 msgstr "Поиск свойств"
@@ -4474,10 +4453,6 @@ msgstr "Текст"
 #: manage/templates/manage/property_groups/tabs/_properties.html:49
 msgid "Checkbox"
 msgstr "Флажок"
-
-#: manage/templates/manage/property_groups/tabs/_properties.html:55
-msgid "Properties per Page"
-msgstr "Свойств на странице"
 
 #: manage/templates/manage/review_mails/review_mails.html:27
 msgid "There are"
@@ -5742,6 +5717,14 @@ msgstr "Здесь не принимается (неверный тип файл
 #: manage/templates/manage/snippets/dropzone.html:12
 msgid "Please drop only one file here."
 msgstr "Перетащите сюда только один файл."
+
+#: manage/templates/manage/snippets/load_more.html:20
+msgid "Load previous"
+msgstr "Загрузить предыдущие"
+
+#: manage/templates/manage/snippets/load_more.html:25
+msgid "Load more"
+msgstr "Загрузить ещё"
 
 #~ msgid "Category with products horizontal"
 #~ msgstr "Категория с товарами (горизонтальная)"

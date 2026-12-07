@@ -1641,13 +1641,6 @@ msgstr "Descuento creado."
 msgid "Discount has been deleted."
 msgstr "Descuento eliminado."
 
-#: manage/images/views.py:96
-#, python-format
-msgid "%(count)d image"
-msgid_plural "%(count)d images"
-msgstr[0] "%(count)d imagen"
-msgstr[1] "%(count)d imágenes"
-
 #: manage/images/views.py:144
 msgid "Image not found"
 msgstr "Imagen no encontrada"
@@ -4580,19 +4573,6 @@ msgstr "Propiedades disponibles"
 msgid "No properties found."
 msgstr "No se han encontrado propiedades."
 
-#: manage/templates/manage/property_groups/tabs/_products.html:55
-msgid "Products per Page"
-msgstr "Productos por página"
-
-#: manage/templates/manage/property_groups/tabs/_products.html:65
-#: manage/templates/manage/property_groups/tabs/_products.html:66
-#: manage/templates/manage/property_groups/tabs/_products.html:67
-#: manage/templates/manage/property_groups/tabs/_properties.html:65
-#: manage/templates/manage/property_groups/tabs/_properties.html:66
-#: manage/templates/manage/property_groups/tabs/_properties.html:67
-msgid "per page"
-msgstr "por página"
-
 #: manage/templates/manage/property_groups/tabs/_properties.html:13
 msgid "Search Properties"
 msgstr "Buscar propiedades"
@@ -4617,10 +4597,6 @@ msgstr "Texto"
 #: manage/templates/manage/property_groups/tabs/_properties.html:49
 msgid "Checkbox"
 msgstr "Casilla de verificación"
-
-#: manage/templates/manage/property_groups/tabs/_properties.html:55
-msgid "Properties per Page"
-msgstr "Propiedades por página"
 
 #: manage/templates/manage/review_mails/review_mails.html:27
 msgid "There are"
@@ -5744,6 +5720,14 @@ msgstr "No se acepta aquí (tipo de archivo incorrecto):"
 #: manage/templates/manage/snippets/dropzone.html:12
 msgid "Please drop only one file here."
 msgstr "Suelte aquí un solo archivo, por favor."
+
+#: manage/templates/manage/snippets/load_more.html:20
+msgid "Load previous"
+msgstr "Cargar anteriores"
+
+#: manage/templates/manage/snippets/load_more.html:25
+msgid "Load more"
+msgstr "Cargar más"
 
 #~ msgid "Default template"
 #~ msgstr "Valores por defecto"

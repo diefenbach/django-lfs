@@ -1493,14 +1493,6 @@ msgstr "Rabat został utworzony."
 msgid "Discount has been deleted."
 msgstr "Rabat został usunięty."
 
-#: manage/images/views.py:96
-#, python-format
-msgid "%(count)d image"
-msgid_plural "%(count)d images"
-msgstr[0] "1 obraz"
-msgstr[1] "%(count)d obrazy"
-msgstr[2] "%(count)d obrazów"
-
 #: manage/images/views.py:144
 msgid "Image not found"
 msgstr "Nie znaleziono obrazu"
@@ -4437,19 +4429,6 @@ msgstr "Dostępne cechy"
 msgid "No properties found."
 msgstr "Nie znaleziono cech."
 
-#: manage/templates/manage/property_groups/tabs/_products.html:55
-msgid "Products per Page"
-msgstr "Produktów na stronę"
-
-#: manage/templates/manage/property_groups/tabs/_products.html:65
-#: manage/templates/manage/property_groups/tabs/_products.html:66
-#: manage/templates/manage/property_groups/tabs/_products.html:67
-#: manage/templates/manage/property_groups/tabs/_properties.html:65
-#: manage/templates/manage/property_groups/tabs/_properties.html:66
-#: manage/templates/manage/property_groups/tabs/_properties.html:67
-msgid "per page"
-msgstr "na stronę"
-
 #: manage/templates/manage/property_groups/tabs/_properties.html:13
 msgid "Search Properties"
 msgstr "Szukaj cech"
@@ -4474,10 +4453,6 @@ msgstr "Tekst"
 #: manage/templates/manage/property_groups/tabs/_properties.html:49
 msgid "Checkbox"
 msgstr "Pole wyboru"
-
-#: manage/templates/manage/property_groups/tabs/_properties.html:55
-msgid "Properties per Page"
-msgstr "Cech na stronę"
 
 #: manage/templates/manage/review_mails/review_mails.html:27
 msgid "There are"
@@ -5744,6 +5719,14 @@ msgstr "Niedozwolone tutaj (niewłaściwy typ pliku):"
 #: manage/templates/manage/snippets/dropzone.html:12
 msgid "Please drop only one file here."
 msgstr "Upuść tutaj tylko jeden plik."
+
+#: manage/templates/manage/snippets/load_more.html:20
+msgid "Load previous"
+msgstr "Wczytaj poprzednie"
+
+#: manage/templates/manage/snippets/load_more.html:25
+msgid "Load more"
+msgstr "Wczytaj więcej"
 
 #~ msgid "%s tag needs no argument"
 #~ msgstr "znacznik %s nie wymaga żadnych argumentów"

@@ -1484,12 +1484,6 @@ msgstr "折扣已創建。"
 msgid "Discount has been deleted."
 msgstr "折扣已被刪除。"
 
-#: manage/images/views.py:96
-#, python-format
-msgid "%(count)d image"
-msgid_plural "%(count)d images"
-msgstr[0] "%(count)d 張圖片"
-
 #: manage/images/views.py:144
 msgid "Image not found"
 msgstr "未找到圖片"
@@ -4389,19 +4383,6 @@ msgstr "可選屬性"
 msgid "No properties found."
 msgstr "未找到屬性。"
 
-#: manage/templates/manage/property_groups/tabs/_products.html:55
-msgid "Products per Page"
-msgstr "每頁商品數"
-
-#: manage/templates/manage/property_groups/tabs/_products.html:65
-#: manage/templates/manage/property_groups/tabs/_products.html:66
-#: manage/templates/manage/property_groups/tabs/_products.html:67
-#: manage/templates/manage/property_groups/tabs/_properties.html:65
-#: manage/templates/manage/property_groups/tabs/_properties.html:66
-#: manage/templates/manage/property_groups/tabs/_properties.html:67
-msgid "per page"
-msgstr "每頁"
-
 #: manage/templates/manage/property_groups/tabs/_properties.html:13
 msgid "Search Properties"
 msgstr "搜索屬性"
@@ -4426,10 +4407,6 @@ msgstr "文本"
 #: manage/templates/manage/property_groups/tabs/_properties.html:49
 msgid "Checkbox"
 msgstr "複選框"
-
-#: manage/templates/manage/property_groups/tabs/_properties.html:55
-msgid "Properties per Page"
-msgstr "每頁屬性數"
 
 #: manage/templates/manage/review_mails/review_mails.html:27
 msgid "There are"
@@ -5656,6 +5633,14 @@ msgstr "此處不接受（檔案類型錯誤）："
 #: manage/templates/manage/snippets/dropzone.html:12
 msgid "Please drop only one file here."
 msgstr "請只拖放一個檔案到此處。"
+
+#: manage/templates/manage/snippets/load_more.html:20
+msgid "Load previous"
+msgstr "載入之前的"
+
+#: manage/templates/manage/snippets/load_more.html:25
+msgid "Load more"
+msgstr "載入更多"
 
 #~ msgid "Invoice Phone"
 #~ msgstr "電話"

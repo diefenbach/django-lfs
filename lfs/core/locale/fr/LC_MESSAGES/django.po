@@ -1649,13 +1649,6 @@ msgstr "La remise a été créée."
 msgid "Discount has been deleted."
 msgstr "Le discount a été effacé."
 
-#: manage/images/views.py:96
-#, python-format
-msgid "%(count)d image"
-msgid_plural "%(count)d images"
-msgstr[0] "%(count)d image"
-msgstr[1] "%(count)d images"
-
 #: manage/images/views.py:144
 msgid "Image not found"
 msgstr "Image introuvable"
@@ -4591,19 +4584,6 @@ msgstr "Propriétés disponibles"
 msgid "No properties found."
 msgstr "Aucune propriété trouvée."
 
-#: manage/templates/manage/property_groups/tabs/_products.html:55
-msgid "Products per Page"
-msgstr "Produits par page"
-
-#: manage/templates/manage/property_groups/tabs/_products.html:65
-#: manage/templates/manage/property_groups/tabs/_products.html:66
-#: manage/templates/manage/property_groups/tabs/_products.html:67
-#: manage/templates/manage/property_groups/tabs/_properties.html:65
-#: manage/templates/manage/property_groups/tabs/_properties.html:66
-#: manage/templates/manage/property_groups/tabs/_properties.html:67
-msgid "per page"
-msgstr "par page"
-
 #: manage/templates/manage/property_groups/tabs/_properties.html:13
 msgid "Search Properties"
 msgstr "Rechercher des propriétés"
@@ -4628,10 +4608,6 @@ msgstr "Texte"
 #: manage/templates/manage/property_groups/tabs/_properties.html:49
 msgid "Checkbox"
 msgstr "Case à cocher"
-
-#: manage/templates/manage/property_groups/tabs/_properties.html:55
-msgid "Properties per Page"
-msgstr "Propriétés par page"
 
 #: manage/templates/manage/review_mails/review_mails.html:27
 msgid "There are"
@@ -5755,6 +5731,14 @@ msgstr "Non accepté ici (type de fichier incorrect) :"
 #: manage/templates/manage/snippets/dropzone.html:12
 msgid "Please drop only one file here."
 msgstr "Veuillez déposer un seul fichier ici."
+
+#: manage/templates/manage/snippets/load_more.html:20
+msgid "Load previous"
+msgstr "Charger les précédents"
+
+#: manage/templates/manage/snippets/load_more.html:25
+msgid "Load more"
+msgstr "Charger plus"
 
 #~ msgid "Default Shop Locale"
 #~ msgstr "Valeurs par défaut"

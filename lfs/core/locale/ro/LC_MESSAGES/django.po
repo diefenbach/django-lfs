@@ -1493,14 +1493,6 @@ msgstr "Discountul a fost creat."
 msgid "Discount has been deleted."
 msgstr "Discount-ul a fost șters."
 
-#: manage/images/views.py:96
-#, python-format
-msgid "%(count)d image"
-msgid_plural "%(count)d images"
-msgstr[0] "%(count)d imagine"
-msgstr[1] "%(count)d imagini"
-msgstr[2] "%(count)d de imagini"
-
 #: manage/images/views.py:144
 msgid "Image not found"
 msgstr "Imaginea nu a fost găsită"
@@ -4449,19 +4441,6 @@ msgstr "Proprietăți disponibile"
 msgid "No properties found."
 msgstr "Nu a fost găsită nicio proprietate."
 
-#: manage/templates/manage/property_groups/tabs/_products.html:55
-msgid "Products per Page"
-msgstr "Produse pe pagină"
-
-#: manage/templates/manage/property_groups/tabs/_products.html:65
-#: manage/templates/manage/property_groups/tabs/_products.html:66
-#: manage/templates/manage/property_groups/tabs/_products.html:67
-#: manage/templates/manage/property_groups/tabs/_properties.html:65
-#: manage/templates/manage/property_groups/tabs/_properties.html:66
-#: manage/templates/manage/property_groups/tabs/_properties.html:67
-msgid "per page"
-msgstr "pe pagină"
-
 #: manage/templates/manage/property_groups/tabs/_properties.html:13
 msgid "Search Properties"
 msgstr "Caută proprietăți"
@@ -4486,10 +4465,6 @@ msgstr "Text"
 #: manage/templates/manage/property_groups/tabs/_properties.html:49
 msgid "Checkbox"
 msgstr "Casetă de bifat"
-
-#: manage/templates/manage/property_groups/tabs/_properties.html:55
-msgid "Properties per Page"
-msgstr "Proprietăți pe pagină"
 
 #: manage/templates/manage/review_mails/review_mails.html:27
 msgid "There are"
@@ -5759,6 +5734,14 @@ msgstr "Nu este acceptat aici (tip de fișier greșit):"
 #: manage/templates/manage/snippets/dropzone.html:12
 msgid "Please drop only one file here."
 msgstr "Plasați aici un singur fișier."
+
+#: manage/templates/manage/snippets/load_more.html:20
+msgid "Load previous"
+msgstr "Încarcă anterioarele"
+
+#: manage/templates/manage/snippets/load_more.html:25
+msgid "Load more"
+msgstr "Încarcă mai multe"
 
 #~ msgid "Invoice Phone"
 #~ msgstr "Telefon pentru factură"
