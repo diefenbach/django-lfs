@@ -241,29 +241,16 @@ class ProductAddForm(forms.ModelForm):
         fields = ("sub_type", "name", "slug")
 
 
-class ProductSubTypeForm(forms.ModelForm):
-    """
-    Form to change the sub type.
-    """
-
-    class Meta:
-        model = Product
-        fields = ("sub_type",)
-
-    def __init__(self, *args, **kwargs):
-        super(ProductSubTypeForm, self).__init__(*args, **kwargs)
-        self.fields["sub_type"].choices = PRODUCT_TYPE_FORM_CHOICES
-
-
 class ProductDataForm(forms.ModelForm):
     """
-    Form to add and edit master data of a product.
+    Form to add and edit master data of a product, including its type (not "Variant", which only variants have).
     """
 
     class Meta:
         model = Product
         fields = (
             "active",
+            "sub_type",
             "name",
             "slug",
             "manufacturer",
@@ -293,6 +280,8 @@ class ProductDataForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super(ProductDataForm, self).__init__(*args, **kwargs)
 
+        self.fields["sub_type"].choices = PRODUCT_TYPE_FORM_CHOICES
+        self.fields["sub_type"].label = _("Type")
         choices = [(ord, d["name"]) for (ord, d) in enumerate(PRODUCT_TEMPLATES)]
         self.fields["template"].widget = forms.Select(choices=choices)
         self.fields["active_base_price"].widget = LFSCheckboxInput(check_test=lambda v: v != 0)
