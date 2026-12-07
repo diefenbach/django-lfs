@@ -1,4 +1,23 @@
 {% load i18n %}
-{% comment %}The Products tab of a manufacturer (ManufacturerProductsView).{% endcomment %}
+{% comment %}
+The Products tab of a manufacturer (ManufacturerProductsView). Saving while products of other manufacturers (rows
+marked data-other-manufacturer) are added asks first in the large modal (ManufacturerProductsMoveConfirmView), whose
+Save submits the form with "confirmed"; its Cancel leaves the changes staged.
+{% endcomment %}
 {% trans "Search the products of this manufacturer" as picked_search_label %}
 {% include "manage/snippets/product_list_changes.html" with picked_search_label=picked_search_label %}
+<script>
+    (function () {
+        const form = document.getElementById("product-list-form");
+        const confirmUrl = "{% url 'lfs_manage_manufacturer_products_move_confirm' manufacturer.id %}";
+
+        form.addEventListener("submit", function (event) {
+            if (event.submitter && event.submitter.name === "confirmed") return;
+            const moved = [...form.querySelectorAll('#sortable-table tr[data-other-manufacturer] [name="add"]:checked')];
+            if (!moved.length) return;
+            event.preventDefault();
+            const query = moved.map((input) => "product=" + input.value).join("&");
+            htmx.ajax("GET", confirmUrl + "?" + query, {target: "#modal-body-lg", swap: "innerHTML"});
+        });
+    })();
+</script>

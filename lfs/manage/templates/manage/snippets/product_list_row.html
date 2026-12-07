@@ -7,9 +7,10 @@ the list). The hidden checkbox sends the product with the save pill's form while
 (product-lists.js checks it there); with changes, for a list that is loaded page by page, it sends only a product
 that saving adds ("add") or removes ("remove"). The badges mark what saving changes. The icon tells the kind of product; a variant
 shows its options (product_lists.add_variant_options) and is indented where it follows its parent (product-lists.js).
-With show_manufacturer, an offered product shows the manufacturer it has now (the Products tab of a manufacturer).
+With show_manufacturer, an offered product shows the manufacturer it has now (the Products tab of a manufacturer);
+data-other-manufacturer marks it, as saving it asks first (manufacturers/tabs/_products.html).
 {% endcomment %}
-<tr data-id="{{ product.id }}"{% if product.is_variant %} data-parent="{{ product.parent_id }}"{% endif %}{% if stored %} data-stored{% endif %}>
+<tr data-id="{{ product.id }}"{% if product.is_variant %} data-parent="{{ product.parent_id }}"{% endif %}{% if stored %} data-stored{% endif %}{% if show_manufacturer and not stored and product.manufacturer %} data-other-manufacturer{% endif %}>
     <td class="text-center align-middle">
         <i class="bi bi-grip-vertical text-muted" style="cursor: move;"></i>
         <input type="checkbox" name="{% if not changes %}products{% elif stored %}remove{% else %}add{% endif %}" value="{{ product.id }}" class="d-none" tabindex="-1" data-pick{% if stored and not changes %} checked{% endif %}>
