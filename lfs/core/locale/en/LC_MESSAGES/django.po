@@ -4019,3 +4019,65 @@ msgid ""
 "Your layout is replaced by the default one: all tiles, in their default "
 "places and sizes."
 msgstr ""
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "Filter properties"
+msgstr ""
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property"
+msgid "Use"
+msgstr ""
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property"
+msgid "Type"
+msgstr ""
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Text"
+msgstr ""
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Number"
+msgstr ""
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Select"
+msgstr ""
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "Property groups with this property · products that have it through these groups"
+msgstr ""
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "%(counter)s group"
+msgid_plural "%(counter)s groups"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "%(counter)s product"
+msgid_plural "%(counter)s products"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Filter property groups"
+msgstr ""
+
+#: lfs/manage/templates/manage/properties/property.html
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Without products"
+msgstr ""
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Without properties"
+msgstr ""
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "No property groups found."
+msgstr ""

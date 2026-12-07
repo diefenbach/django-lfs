@@ -5520,6 +5520,127 @@ msgid ""
 "places and sizes."
 msgstr "您的版面配置將被預設版面配置取代：所有磚塊都在其預設位置並採用預設大小。"
 
+#, python-format
+msgid "%(counter)s property"
+msgid_plural "%(counter)s properties"
+msgstr[0] "%(counter)s 個屬性"
+
+#, python-format
+msgid "%(shown)s of %(total)s shown – type to narrow the list."
+msgstr "顯示 %(total)s 個中的 %(shown)s 個 – 輸入以縮小清單。"
+
+msgid "Add property group"
+msgstr "新增屬性群組"
+
+msgid "Edit property"
+msgstr "編輯屬性"
+
+msgid "Edit property group"
+msgstr "編輯屬性群組"
+
+msgid "New"
+msgstr "新"
+
+msgid "No matching property groups."
+msgstr "沒有符合的屬性群組。"
+
+msgid "No property groups assigned yet."
+msgstr "尚未指派屬性群組。"
+
+msgid "Remove property groups"
+msgstr "移除屬性群組"
+
+msgid "Removing a property group must be confirmed. Nothing has been saved."
+msgstr "移除屬性群組需要確認。未儲存任何內容。"
+
+msgid "Save and remove"
+msgstr "儲存並移除"
+
+msgid "Saving removes these property groups from the product:"
+msgstr "儲存時將從商品中移除以下屬性群組："
+
+#, python-format
+msgid "Show all %(counter)s option"
+msgid_plural "Show all %(counter)s options"
+msgstr[0] "顯示全部 %(counter)s 個選項"
+
+msgid "Show fewer"
+msgstr "收合"
+
+msgid "Undo"
+msgstr "復原"
+
+msgid "Will be removed"
+msgstr "將被移除"
+
+#, python-format
+msgid "deletes %(counter)s stored value"
+msgid_plural "deletes %(counter)s stored values"
+msgstr[0] "刪除 %(counter)s 個已儲存的值"
+
+msgid "no stored values"
+msgstr "沒有已儲存的值"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "Filter properties"
+msgstr "篩選屬性"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property"
+msgid "Use"
+msgstr "用途"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property"
+msgid "Type"
+msgstr "欄位類型"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Text"
+msgstr "文字"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Number"
+msgstr "數字"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Select"
+msgstr "選擇"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "Property groups with this property · products that have it through these groups"
+msgstr "包含此屬性的屬性群組 · 透過這些群組擁有此屬性的商品"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "%(counter)s group"
+msgid_plural "%(counter)s groups"
+msgstr[0] "%(counter)s 個群組"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "%(counter)s product"
+msgid_plural "%(counter)s products"
+msgstr[0] "%(counter)s 個商品"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Filter property groups"
+msgstr "篩選屬性群組"
+
+#: lfs/manage/templates/manage/properties/property.html
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Without products"
+msgstr "沒有商品"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Without properties"
+msgstr "沒有屬性"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "No property groups found."
+msgstr "找不到屬性群組。"
+
 #~ msgid "Invoice Phone"
 #~ msgstr "電話"
 
@@ -6057,9 +6178,6 @@ msgstr "您的版面配置將被預設版面配置取代：所有磚塊都在其
 #~ msgstr "更新步長"
 
 #~ msgid "Add property Group"
-#~ msgstr "添加屬性組"
-
-#~ msgid "Add property group"
 #~ msgstr "添加屬性組"
 
 #~ msgid "All properties are selected"

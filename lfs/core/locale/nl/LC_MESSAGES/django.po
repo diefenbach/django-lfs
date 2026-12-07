@@ -5599,6 +5599,132 @@ msgstr ""
 "Uw indeling wordt vervangen door de standaardindeling: alle tegels op hun "
 "standaardplaatsen en in hun standaardformaten."
 
+#, python-format
+msgid "%(counter)s property"
+msgid_plural "%(counter)s properties"
+msgstr[0] "%(counter)s eigenschap"
+msgstr[1] "%(counter)s eigenschappen"
+
+#, python-format
+msgid "%(shown)s of %(total)s shown – type to narrow the list."
+msgstr "%(shown)s van %(total)s getoond – typ om de lijst te verkleinen."
+
+msgid "Add property group"
+msgstr "Eigenschapsgroep toevoegen"
+
+msgid "Edit property"
+msgstr "Eigenschap bewerken"
+
+msgid "Edit property group"
+msgstr "Eigenschapsgroep bewerken"
+
+msgid "New"
+msgstr "Nieuw"
+
+msgid "No matching property groups."
+msgstr "Geen passende eigenschapsgroepen."
+
+msgid "No property groups assigned yet."
+msgstr "Nog geen eigenschapsgroepen toegewezen."
+
+msgid "Remove property groups"
+msgstr "Eigenschapsgroepen verwijderen"
+
+msgid "Removing a property group must be confirmed. Nothing has been saved."
+msgstr "Het verwijderen van een eigenschapsgroep moet worden bevestigd. Er is niets opgeslagen."
+
+msgid "Save and remove"
+msgstr "Opslaan en verwijderen"
+
+msgid "Saving removes these property groups from the product:"
+msgstr "Bij het opslaan worden deze eigenschapsgroepen van het product verwijderd:"
+
+#, python-format
+msgid "Show all %(counter)s option"
+msgid_plural "Show all %(counter)s options"
+msgstr[0] "%(counter)s optie tonen"
+msgstr[1] "Alle %(counter)s opties tonen"
+
+msgid "Show fewer"
+msgstr "Minder tonen"
+
+msgid "Undo"
+msgstr "Ongedaan maken"
+
+msgid "Will be removed"
+msgstr "Wordt verwijderd"
+
+#, python-format
+msgid "deletes %(counter)s stored value"
+msgid_plural "deletes %(counter)s stored values"
+msgstr[0] "verwijdert %(counter)s opgeslagen waarde"
+msgstr[1] "verwijdert %(counter)s opgeslagen waarden"
+
+msgid "no stored values"
+msgstr "geen opgeslagen waarden"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "Filter properties"
+msgstr "Eigenschappen filteren"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property"
+msgid "Use"
+msgstr "Gebruik"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property"
+msgid "Type"
+msgstr "Veldtype"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Text"
+msgstr "Tekst"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Number"
+msgstr "Getal"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Select"
+msgstr "Keuze"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "Property groups with this property · products that have it through these groups"
+msgstr "Eigenschapgroepen met deze eigenschap · producten die haar via deze groepen hebben"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "%(counter)s group"
+msgid_plural "%(counter)s groups"
+msgstr[0] "%(counter)s groep"
+msgstr[1] "%(counter)s groepen"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "%(counter)s product"
+msgid_plural "%(counter)s products"
+msgstr[0] "%(counter)s product"
+msgstr[1] "%(counter)s producten"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Filter property groups"
+msgstr "Eigenschapgroepen filteren"
+
+#: lfs/manage/templates/manage/properties/property.html
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Without products"
+msgstr "Zonder producten"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Without properties"
+msgstr "Zonder eigenschappen"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "No property groups found."
+msgstr "Geen eigenschapgroepen gevonden."
+
 #~ msgid "Invoice Phone"
 #~ msgstr "Telefoonnummer"
 
@@ -6022,9 +6148,6 @@ msgstr ""
 #~ msgstr "URL"
 
 #~ msgid "Add property Group"
-#~ msgstr "Voeg eigenschap groep toe"
-
-#~ msgid "Add property group"
 #~ msgstr "Voeg eigenschap groep toe"
 
 #~ msgid "Price (optional)"

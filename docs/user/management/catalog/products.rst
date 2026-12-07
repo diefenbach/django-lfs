@@ -300,24 +300,43 @@ Display type
 Properties tab
 --------------
 
-This tab assigns properties to the product (through property groups) and sets their values.
+This tab assigns properties to the product (through property groups) and sets their values. Everything on it is
+saved together: changes to the groups and to the values take effect only when you click ``Save`` in the bar at the
+bottom of the screen, and ``Cancel`` there discards all of them.
 
-#. Under ``Select Property Groups`` select the groups of the product (hold Ctrl or Cmd to select several) and click
-   ``Update property groups``.
+Add a property group
+    Type a part of its name into ``Add property group`` at the top and click the group in the list below the field.
+    The list offers only the groups the product does not have yet. The group appears under ``Property groups``,
+    marked ``New``, with the number of its properties, and its properties appear below for their values.
 
-#. Enter the values of the properties and save them. Depending on the property there are up to three kinds of
-   values, each with its own button:
+Remove a property group
+    Click ``Remove`` beside the group. It is marked ``Will be removed`` and its values are greyed out; ``Undo`` takes
+    it back. When you save, a dialog names each group to remove and how many stored values of this product it
+    deletes; ``Save and remove`` saves and removes them, ``Cancel`` returns to the tab without saving.
 
-   Default values
-       The values the product has; saved with ``Update default values``.
+Enter the values
+    Each group has its own heading. Below it are up to three cards side by side, one for each kind of value, with the
+    properties of the group used for it, in the order of the group. A property is at the same height in all cards;
+    where it is not used for a kind of value, its place stays empty.
 
-   Filter values
-       The values used by the filters of the shop; saved with ``Update filter values``.
+    Default values
+        Preselected for the customer of a configurable product (properties with ``Configurable``); one option of a
+        select field.
 
-   Displayed values
-       The values displayed on the product page; saved with ``Update displayed values``.
+    Filter values
+        Used by the filters of the shop (properties with ``Filterable``). Select fields offer their options as
+        checkboxes, several may be checked.
 
-For a product with variants the values of the variant properties are set on the ``Variants`` tab.
+    Displayed values
+        Shown on the product page (properties with ``Display on product``). Select fields offer their options as
+        checkboxes, several may be checked.
+
+    Number and text fields take their value in a text field; a number field stores only a number. When a select
+    field has more options than fit, the list fades out at the bottom; ``Show all … options`` shows all of them.
+    The titles of the groups and properties link to their own pages.
+
+For a product with variants this tab only assigns the property groups; the values are set on its variants, which the
+tab links to.
 
 .. _products_management_accessories:
 

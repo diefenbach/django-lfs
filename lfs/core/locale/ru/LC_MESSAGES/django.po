@@ -5596,6 +5596,137 @@ msgstr ""
 "Ваш макет будет заменён макетом по умолчанию: все плитки на своих местах и "
 "в размерах по умолчанию."
 
+#, python-format
+msgid "%(counter)s property"
+msgid_plural "%(counter)s properties"
+msgstr[0] "%(counter)s свойство"
+msgstr[1] "%(counter)s свойства"
+msgstr[2] "%(counter)s свойств"
+
+#, python-format
+msgid "%(shown)s of %(total)s shown – type to narrow the list."
+msgstr "Показано %(shown)s из %(total)s – введите текст, чтобы сузить список."
+
+msgid "Add property group"
+msgstr "Добавить группу свойств"
+
+msgid "Edit property"
+msgstr "Изменить свойство"
+
+msgid "Edit property group"
+msgstr "Изменить группу свойств"
+
+msgid "New"
+msgstr "Новая"
+
+msgid "No matching property groups."
+msgstr "Нет подходящих групп свойств."
+
+msgid "No property groups assigned yet."
+msgstr "Группы свойств ещё не назначены."
+
+msgid "Remove property groups"
+msgstr "Удалить группы свойств"
+
+msgid "Removing a property group must be confirmed. Nothing has been saved."
+msgstr "Удаление группы свойств нужно подтвердить. Ничего не сохранено."
+
+msgid "Save and remove"
+msgstr "Сохранить и удалить"
+
+msgid "Saving removes these property groups from the product:"
+msgstr "При сохранении эти группы свойств будут удалены из товара:"
+
+#, python-format
+msgid "Show all %(counter)s option"
+msgid_plural "Show all %(counter)s options"
+msgstr[0] "Показать %(counter)s вариант"
+msgstr[1] "Показать все %(counter)s варианта"
+msgstr[2] "Показать все %(counter)s вариантов"
+
+msgid "Show fewer"
+msgstr "Показать меньше"
+
+msgid "Undo"
+msgstr "Отменить"
+
+msgid "Will be removed"
+msgstr "Будет удалена"
+
+#, python-format
+msgid "deletes %(counter)s stored value"
+msgid_plural "deletes %(counter)s stored values"
+msgstr[0] "удаляет %(counter)s сохранённое значение"
+msgstr[1] "удаляет %(counter)s сохранённых значения"
+msgstr[2] "удаляет %(counter)s сохранённых значений"
+
+msgid "no stored values"
+msgstr "нет сохранённых значений"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "Filter properties"
+msgstr "Фильтр свойств"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property"
+msgid "Use"
+msgstr "Использование"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property"
+msgid "Type"
+msgstr "Тип поля"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Text"
+msgstr "Текст"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Number"
+msgstr "Число"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Select"
+msgstr "Выбор"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "Property groups with this property · products that have it through these groups"
+msgstr "Группы свойств с этим свойством · товары, у которых оно есть через эти группы"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "%(counter)s group"
+msgid_plural "%(counter)s groups"
+msgstr[0] "%(counter)s группа"
+msgstr[1] "%(counter)s группы"
+msgstr[2] "%(counter)s групп"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "%(counter)s product"
+msgid_plural "%(counter)s products"
+msgstr[0] "%(counter)s товар"
+msgstr[1] "%(counter)s товара"
+msgstr[2] "%(counter)s товаров"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Filter property groups"
+msgstr "Фильтр групп свойств"
+
+#: lfs/manage/templates/manage/properties/property.html
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Without products"
+msgstr "Без товаров"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Without properties"
+msgstr "Без свойств"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "No property groups found."
+msgstr "Группы свойств не найдены."
+
 #~ msgid "Category with products horizontal"
 #~ msgstr "Категория с товарами (горизонтальная)"
 
@@ -5905,9 +6036,6 @@ msgstr ""
 #~ msgstr "Править вариант"
 
 #~ msgid "Add property Group"
-#~ msgstr "Добавить группу со свойством"
-
-#~ msgid "Add property group"
 #~ msgstr "Добавить группу со свойством"
 
 #~ msgid "Update options"

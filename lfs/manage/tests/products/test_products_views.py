@@ -32,7 +32,6 @@ from lfs.catalog.settings import (
     PRODUCT_WITH_VARIANTS,
     PROPERTY_SELECT_FIELD,
     PROPERTY_VALUE_TYPE_DEFAULT,
-    PROPERTY_VALUE_TYPE_FILTER,
     PROPERTY_VALUE_TYPE_VARIANT,
     STANDARD_PRODUCT,
     VARIANT,
@@ -840,70 +839,6 @@ class TestVariantsTab:
 
         [row] = response.context["variants"]
         assert [o["selected"] for o in row["properties"][0]["options"]] == [False]
-
-
-class TestPropertiesTab:
-    def test_marks_the_assigned_property_groups(self, manager, product):
-        assigned = PropertyGroup.objects.create(name="Assigned")
-        PropertyGroup.objects.create(name="Other")
-        product.property_groups.add(assigned)
-
-        groups = manager.get(url("properties", product)).context["shop_property_groups"]
-
-        assert [g["name"] for g in groups if g["selected"]] == ["Assigned"]
-
-    def test_updating_property_groups_assigns_the_selected_and_removes_the_others(self, manager, product):
-        selected = PropertyGroup.objects.create(name="Selected")
-        removed = PropertyGroup.objects.create(name="Removed")
-        product.property_groups.add(removed)
-
-        response = manager.post(
-            url("properties", product),
-            {"action": "update_property_groups", "selected-property-groups": [str(selected.id)]},
-        )
-
-        assert list(product.property_groups.all()) == [selected]
-        assert response["Location"] == url("properties", product)
-        assert messages_of(response) == ["Property groups have been updated."]
-
-    def test_updating_a_property_stores_its_value(self, manager, product):
-        group = PropertyGroup.objects.create(name="Group")
-        prop = Property.objects.create(name="Colour", title="Colour", type=PROPERTY_SELECT_FIELD)
-        option = PropertyOption.objects.create(name="Red", property=prop)
-        product.property_groups.add(group)
-
-        response = manager.post(
-            url("properties", product),
-            {
-                "action": "update_properties",
-                "type": str(PROPERTY_VALUE_TYPE_DEFAULT),
-                f"property-{group.id}-{prop.id}": [str(option.id)],
-            },
-        )
-
-        values = ProductPropertyValue.objects.filter(product=product, property=prop, type=PROPERTY_VALUE_TYPE_DEFAULT)
-        assert [v.value for v in values] == [str(option.id)]
-        assert response["Location"] == url("properties", product)
-        assert messages_of(response) == ["Properties have been updated."]
-
-    def test_a_filterable_property_stores_several_values(self, manager, product):
-        group = PropertyGroup.objects.create(name="Group")
-        prop = Property.objects.create(name="Colour", title="Colour", type=PROPERTY_SELECT_FIELD, filterable=True)
-        red = PropertyOption.objects.create(name="Red", property=prop)
-        blue = PropertyOption.objects.create(name="Blue", property=prop)
-        product.property_groups.add(group)
-
-        manager.post(
-            url("properties", product),
-            {
-                "action": "update_properties",
-                "type": str(PROPERTY_VALUE_TYPE_FILTER),
-                f"property-{group.id}-{prop.id}": [str(red.id), str(blue.id)],
-            },
-        )
-
-        values = ProductPropertyValue.objects.filter(product=product, property=prop, type=PROPERTY_VALUE_TYPE_FILTER)
-        assert sorted(v.value for v in values) == sorted([str(red.id), str(blue.id)])
 
 
 class TestDeleteProduct:
