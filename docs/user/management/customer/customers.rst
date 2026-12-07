@@ -24,6 +24,9 @@ Filter
 Details
 =======
 
+.. image:: /images/manage_customer.png
+   :alt: The detail page of a customer
+
 The detail page of a customer shows:
 
 * Customer information: name, e-mail, user account.

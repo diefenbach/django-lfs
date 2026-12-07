@@ -71,6 +71,9 @@ changes, ``Cancel`` discards them.
 Criteria tab
 ------------
 
+.. image:: /images/manage_discount_criteria.png
+   :alt: The Criteria tab of a discount
+
 The discount is given only if the cart meets all its criteria, e.g. a minimum cart price or a country. Click
 ``Add criterion``, select the type, operator and value of each criterion, and click ``Save`` at the bottom of the
 screen. The plus button of a row adds another criterion below it, the trash can removes the row.
@@ -81,6 +84,9 @@ screen. The plus button of a row adds another criterion below it, the trash can 
 
 Products tab
 ------------
+
+.. image:: /images/manage_discount_products.png
+   :alt: The Products tab of a discount
 
 Without products the discount applies to the whole cart. With products it applies only to them.
 

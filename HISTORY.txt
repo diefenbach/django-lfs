@@ -25,6 +25,10 @@ Added
 
 Changed
 
+* Docs: new screenshots of the management in its current design, in English and German (the German documentation
+  shows the German management), one for every page and tab the user documentation describes, and a short video of
+  customizing the dashboard. ``bin/screenshots`` takes them all.
+
 * Management: the Properties tab of a product is saved at once with the save bar, like the other tabs with fields:
   property groups and the values of their properties together, and ``Cancel`` discards all changes. Property groups
   are added by searching for them (``Add property group``) instead of a list that needed Ctrl/Cmd, and listed with

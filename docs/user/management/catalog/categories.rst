@@ -144,6 +144,9 @@ Filter
 SEO tab
 -------
 
+.. image:: /images/manage_category_seo.png
+   :alt: The SEO tab of a category
+
 This tab is used to optimize the category page for search engines.
 
 Meta title
@@ -174,6 +177,9 @@ changes, ``Cancel`` discards them.
 
 Portlets tab
 ------------
+
+.. image:: /images/manage_category_portlets.png
+   :alt: The Portlets tab of a category
 
 This tab is used to assign :term:`portlets` to the category.
 

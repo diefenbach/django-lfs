@@ -126,6 +126,9 @@ The settings of the type chosen in ``Type`` are shown right away; they are store
 Property Groups tab
 -------------------
 
+.. image:: /images/manage_property_property_groups.png
+   :alt: The Property Groups tab of a property
+
 The property groups the property belongs to. Click a group to manage it.
 
 .. _properties_management_products:
@@ -134,6 +137,9 @@ The property groups the property belongs to. Click a group to manage it.
 
 Products tab
 ------------
+
+.. image:: /images/manage_property_products.png
+   :alt: The Products tab of a property
 
 The products that have the property through their property groups, each with these groups. Click a product to manage
 it.

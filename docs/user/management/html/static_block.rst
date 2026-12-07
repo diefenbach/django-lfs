@@ -43,6 +43,9 @@ A static block has these tabs, from left to right:
 Data tab
 --------
 
+.. image:: /images/manage_static_block_data.png
+   :alt: The Data tab of a static block
+
 Name
     The name of the static block, used to select it, e.g. on the ``Data`` tab of a category.
 
@@ -58,6 +61,9 @@ changes, ``Cancel`` discards them.
 
 Files tab
 ---------
+
+.. image:: /images/manage_static_block_files.png
+   :alt: The Files tab of a static block
 
 Files attached to the static block are offered as ``Downloads`` where the static block appears on a product (in
 the default theme a tab of its own on the product page); on the start page and on categories only the HTML is shown.

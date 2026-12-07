@@ -198,6 +198,9 @@ Variants
 Categories tab
 --------------
 
+.. image:: /images/manage_product_categories.png
+   :alt: The Categories tab of a product
+
 The categories of the product are shown as chips under ``Assigned categories``; the cross of a chip unchecks the
 category. Below, ``All categories`` shows the category tree: check the categories the product belongs to
 (``Filter categories`` finds a category by name). Then click ``Save`` at the bottom of the screen; ``Cancel``
@@ -241,6 +244,9 @@ Variants
 Attachments tab
 ---------------
 
+.. image:: /images/manage_product_attachments.png
+   :alt: The Attachments tab of a product with a PDF file
+
 Attachments are files the customer can download on the product page, for instance data sheets.
 
 Add attachments
@@ -258,6 +264,9 @@ Delete attachments
 
 Variants tab
 ------------
+
+.. image:: /images/manage_product_variants.png
+   :alt: The Variants tab of a product with variants
 
 This tab manages the variants of a ``Product with variants`` and is only displayed for those.
 
@@ -299,6 +308,9 @@ Display type
 
 Properties tab
 --------------
+
+.. image:: /images/manage_product_properties.png
+   :alt: The Properties tab of a product with the property group Textiles
 
 This tab assigns properties to the product (through property groups) and sets their values. Everything on it is
 saved together: changes to the groups and to the values take effect only when you click ``Save`` in the bar at the
@@ -345,6 +357,9 @@ tab links to.
 Accessories tab
 ---------------
 
+.. image:: /images/manage_product_accessories.png
+   :alt: The Accessories tab of a product with two accessories
+
 :ref:`Accessories <marketing_concepts_accessories>` are products that can be bought together with this product.
 
 Select products
@@ -381,6 +396,9 @@ Save
 
 Related products tab
 --------------------
+
+.. image:: /images/manage_product_related.png
+   :alt: The Related products tab of a product
 
 :ref:`Related products <marketing_concepts_related_products>` are shown to customers who view this product.
 
@@ -476,6 +494,9 @@ Packing unit
 SEO tab
 -------
 
+.. image:: /images/manage_product_seo.png
+   :alt: The SEO tab of a product
+
 This tab is used to optimize the product page for search engines. As soon as you change a field, ``Save`` and
 ``Cancel`` appear at the bottom of the screen: ``Save`` saves the changes, ``Cancel`` discards them.
 
@@ -506,6 +527,9 @@ Meta description
 
 Portlets tab
 ------------
+
+.. image:: /images/manage_product_portlets.png
+   :alt: The Portlets tab of a product
 
 This tab is used to assign :term:`portlets` to the product.
 

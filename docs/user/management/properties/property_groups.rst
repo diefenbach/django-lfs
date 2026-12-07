@@ -44,6 +44,9 @@ A property group has these tabs, from left to right:
 Data tab
 --------
 
+.. image:: /images/manage_property_group_data.png
+   :alt: The Data tab of a property group
+
 Name
     The unique name of the property group, used to assign it to products.
 
@@ -56,6 +59,9 @@ changes, ``Cancel`` discards them.
 
 Products tab
 ------------
+
+.. image:: /images/manage_property_group_products.png
+   :alt: The Products tab of a property group
 
 The products of the group get all its properties.
 
@@ -76,6 +82,9 @@ Remove products
 
 Properties tab
 --------------
+
+.. image:: /images/manage_property_group_properties.png
+   :alt: The Properties tab of a property group
 
 Add properties
     In the section ``Available Properties`` (searchable by name, filtered by type) select the properties and click

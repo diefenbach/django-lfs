@@ -10,6 +10,9 @@ This section describes the products overview (``Catalog / Products Overview``): 
 first, with ``Image``, ``Name``, ``SKU``, ``Type``, ``Categories``, ``Price``, ``Stock`` and ``Status``. Variants are
 not listed; you find them on the :ref:`Variants tab <products_management_variants>` of their product.
 
+.. image:: /images/manage_products_overview.png
+   :alt: The products overview with the filter on the left
+
 Filter
 ======
 

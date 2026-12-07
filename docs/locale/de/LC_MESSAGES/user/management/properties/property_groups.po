@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-lfs 1.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 11:58+0100\n"
+"POT-Creation-Date: 2026-12-07 19:30+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: django-lfs\n"
 "Language: de\n"
@@ -83,6 +83,9 @@ msgstr ":ref:`Eigenschaften <property_groups_management_properties>`"
 msgid "Data tab"
 msgstr "Tab Daten"
 
+msgid "The Data tab of a property group"
+msgstr "Der Tab Daten einer Eigenschaftsgruppe"
+
 msgid "Name"
 msgstr "Name"
 
@@ -102,6 +105,9 @@ msgstr ""
 
 msgid "Products tab"
 msgstr "Tab Produkte"
+
+msgid "The Products tab of a property group"
+msgstr "Der Tab Produkte einer Eigenschaftsgruppe"
 
 msgid "The products of the group get all its properties."
 msgstr "Die Produkte der Gruppe erhalten alle ihre Eigenschaften."
@@ -134,6 +140,9 @@ msgstr "Die Werte der Eigenschaften der Gruppe an diesen Produkten gehen verlore
 
 msgid "Properties tab"
 msgstr "Tab Eigenschaften"
+
+msgid "The Properties tab of a property group"
+msgstr "Der Tab Eigenschaften einer Eigenschaftsgruppe"
 
 msgid "Add properties"
 msgstr "Eigenschaften hinzufügen"

@@ -88,6 +88,9 @@ changes, ``Cancel`` discards them.
 SEO tab
 -------
 
+.. image:: /images/manage_page_seo.png
+   :alt: The SEO tab of a page
+
 This tab is used to optimize the page for search engines. As soon as you change a field, ``Save`` and ``Cancel``
 appear at the bottom of the screen: ``Save`` saves the changes, ``Cancel`` discards them.
 
@@ -116,6 +119,9 @@ Meta keywords
 
 Portlets tab
 ------------
+
+.. image:: /images/manage_page_portlets.png
+   :alt: The Portlets tab of a page
 
 This tab is used to assign :term:`portlets` to the page.
 

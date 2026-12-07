@@ -24,6 +24,9 @@ Filter
 Details
 =======
 
+.. image:: /images/manage_order.png
+   :alt: The detail page of an order
+
 The detail page of an order shows:
 
 * General information: number, customer, e-mail, phone, date, state, total.
