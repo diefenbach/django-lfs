@@ -22,7 +22,7 @@ class ManageFeaturedView(PermissionRequiredMixin, TemplateView):
         context = super().get_context_data(**kwargs)
 
         # Get featured products
-        featured = FeaturedProduct.objects.all().order_by("position")
+        featured = list(FeaturedProduct.objects.select_related("product__parent").order_by("position"))
         featured_ids = [f.product.id for f in featured]
 
         # Get filter parameters
@@ -77,6 +77,8 @@ class ManageFeaturedView(PermissionRequiredMixin, TemplateView):
         except EmptyPage:
             # If the page is out of range, return 0
             page_obj = 0
+
+        product_lists.add_variant_options([entry.product for entry in featured] + list(page_obj or []))
 
         # Get all categories for filter dropdown in hierarchical structure
         categories = self._build_hierarchical_categories()

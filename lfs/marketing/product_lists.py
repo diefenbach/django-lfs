@@ -12,8 +12,8 @@ from django.db import transaction
 from django.db.models import Case, F, QuerySet, Value, When
 from django.db.models.functions import Coalesce, Replace
 
-from lfs.catalog.models import Product
-from lfs.catalog.settings import VARIANT
+from lfs.catalog.models import Product, ProductPropertyValue, PropertyOption
+from lfs.catalog.settings import PROPERTY_VALUE_TYPE_VARIANT, VARIANT
 from lfs.marketing.models import FeaturedProduct, Topseller
 
 ProductList = type[Topseller] | type[FeaturedProduct]
@@ -35,6 +35,39 @@ def by_shown_name(products: QuerySet[Product]) -> QuerySet[Product]:
         .annotate(shown_name=shown_name, is_variant_row=variant)
         .order_by("shown_name", "is_variant_row", "variant_position", "pk")
     )
+
+
+VariantOption = tuple[str, str, str]
+"""An option of a variant as shown: the property's title, the value and the property's unit."""
+
+
+def add_variant_options(products: Iterable[Product]) -> None:
+    """Give each variant among the products ``variant_options``, a list of ``VariantOption`` in the order of
+    ``Product.get_variant_properties``. They are read for all products at once, with two queries, instead of for each
+    variant; options of a select field that no longer exist are left out."""
+    variants = {product.pk: product for product in products if product.sub_type == VARIANT}
+    for variant in variants.values():
+        variant.variant_options = []
+    if not variants:
+        return
+    values = list(
+        ProductPropertyValue.objects.filter(product__in=variants, type=PROPERTY_VALUE_TYPE_VARIANT)
+        .select_related("property")
+        .order_by("property_group__name", "property__position")
+    )
+    option_ids = {_option_id(value) for value in values if value.property.is_select_field}
+    names = dict(PropertyOption.objects.filter(pk__in=option_ids - {None}).values_list("pk", "name"))
+    for value in values:
+        shown = names.get(_option_id(value)) if value.property.is_select_field else value.value
+        if shown is not None:
+            variants[value.product_id].variant_options.append((value.property.title, shown, value.property.unit))
+
+
+def _option_id(value: ProductPropertyValue) -> int | None:
+    try:
+        return int(float(value.value))
+    except ValueError:
+        return None
 
 
 class InvalidIds(ValueError):

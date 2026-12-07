@@ -23,7 +23,7 @@ class ManageTopsellerView(PermissionRequiredMixin, TemplateView):
         context = super().get_context_data(**kwargs)
 
         # Get topseller products
-        topseller = Topseller.objects.all().order_by("position")
+        topseller = list(Topseller.objects.select_related("product__parent").order_by("position"))
         topseller_ids = [t.product.id for t in topseller]
 
         # Get filter parameters
@@ -78,6 +78,8 @@ class ManageTopsellerView(PermissionRequiredMixin, TemplateView):
         except EmptyPage:
             # If the page is out of range, return 0
             page_obj = 0
+
+        product_lists.add_variant_options([entry.product for entry in topseller] + list(page_obj or []))
 
         # Get all categories for filter dropdown in hierarchical structure
         categories = self._build_hierarchical_categories()
