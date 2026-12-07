@@ -3060,16 +3060,8 @@ msgstr ""
 msgid "Product Selection"
 msgstr ""
 
-#: templates/manage/marketing/featured_inline.html:85
-msgid "Add to Featured Products"
-msgstr ""
-
 #: templates/manage/marketing/featured_inline.html:159
 msgid "Save Featured"
-msgstr ""
-
-#: templates/manage/marketing/featured_inline.html:164
-msgid "Remove from Featured"
 msgstr ""
 
 #: templates/manage/marketing/marketing_featured.html:11

@@ -3332,14 +3332,6 @@ msgstr "Prodotti da mettere in vetrina"
 msgid "Sort"
 msgstr "Ordina"
 
-#: manage/templates/manage/featured/_featured_list.html:85
-msgid "Remove from Featured"
-msgstr "Rimuovi dall'eposizione in vetrina"
-
-#: manage/templates/manage/featured/_products_list.html:78
-msgid "Add to Featured Products"
-msgstr "Aggiungi un prodotto da esporre in vetrina"
-
 #: manage/templates/manage/featured/featured.html:24
 #: manage/templates/manage/property_groups/tabs/_products.html:13
 #: manage/templates/manage/topsellers/topseller.html:24
@@ -4949,17 +4941,9 @@ msgstr "Strumenti"
 msgid "Execute"
 msgstr "Esegui"
 
-#: manage/templates/manage/topsellers/_products_list.html:77
-msgid "Add to Topseller"
-msgstr "Aggiungi ai più venduti"
-
 #: manage/templates/manage/topsellers/_topseller_list.html:16
 msgid "Topseller Products"
 msgstr "Più venduti"
-
-#: manage/templates/manage/topsellers/_topseller_list.html:85
-msgid "Remove from Topseller"
-msgstr "Rimuovi dai più venduti"
 
 #: manage/templates/manage/topsellers/topseller.html:9
 msgid "Topsellers"

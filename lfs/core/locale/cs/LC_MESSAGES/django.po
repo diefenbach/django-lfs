@@ -3186,14 +3186,6 @@ msgstr "Oblíbené produkty"
 msgid "Sort"
 msgstr "Seřadit"
 
-#: manage/templates/manage/featured/_featured_list.html:85
-msgid "Remove from Featured"
-msgstr "Odebrat z oblíbených"
-
-#: manage/templates/manage/featured/_products_list.html:78
-msgid "Add to Featured Products"
-msgstr "Přidat mezi oblíbené produkty"
-
 #: manage/templates/manage/featured/featured.html:24
 #: manage/templates/manage/property_groups/tabs/_products.html:13
 #: manage/templates/manage/topsellers/topseller.html:24
@@ -4799,17 +4791,9 @@ msgstr "Nástroje"
 msgid "Execute"
 msgstr "Spustit"
 
-#: manage/templates/manage/topsellers/_products_list.html:77
-msgid "Add to Topseller"
-msgstr "Přidat mezi nejprodávanější"
-
 #: manage/templates/manage/topsellers/_topseller_list.html:16
 msgid "Topseller Products"
 msgstr "Nejprodávanější produkty"
-
-#: manage/templates/manage/topsellers/_topseller_list.html:85
-msgid "Remove from Topseller"
-msgstr "Odebrat z nejprodávanějších"
 
 #: manage/templates/manage/topsellers/topseller.html:9
 msgid "Topsellers"

@@ -3163,14 +3163,6 @@ msgstr "特色商品"
 msgid "Sort"
 msgstr "排序"
 
-#: manage/templates/manage/featured/_featured_list.html:85
-msgid "Remove from Featured"
-msgstr "從特色商品中移除"
-
-#: manage/templates/manage/featured/_products_list.html:78
-msgid "Add to Featured Products"
-msgstr "添加到特色商品"
-
 #: manage/templates/manage/featured/featured.html:24
 #: manage/templates/manage/property_groups/tabs/_products.html:13
 #: manage/templates/manage/topsellers/topseller.html:24
@@ -4740,17 +4732,9 @@ msgstr "工具"
 msgid "Execute"
 msgstr "執行"
 
-#: manage/templates/manage/topsellers/_products_list.html:77
-msgid "Add to Topseller"
-msgstr "添加到熱銷"
-
 #: manage/templates/manage/topsellers/_topseller_list.html:16
 msgid "Topseller Products"
 msgstr "熱銷商品"
-
-#: manage/templates/manage/topsellers/_topseller_list.html:85
-msgid "Remove from Topseller"
-msgstr "從熱銷中移除"
 
 #: manage/templates/manage/topsellers/topseller.html:9
 msgid "Topsellers"

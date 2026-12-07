@@ -3327,14 +3327,6 @@ msgstr "Productos Destacados"
 msgid "Sort"
 msgstr "Ordenar"
 
-#: manage/templates/manage/featured/_featured_list.html:85
-msgid "Remove from Featured"
-msgstr "Quitar de Productos Destacados"
-
-#: manage/templates/manage/featured/_products_list.html:78
-msgid "Add to Featured Products"
-msgstr "Añadir a Productos Destacados"
-
 #: manage/templates/manage/featured/featured.html:24
 #: manage/templates/manage/property_groups/tabs/_products.html:13
 #: manage/templates/manage/topsellers/topseller.html:24
@@ -4942,17 +4934,9 @@ msgstr "Herramientas"
 msgid "Execute"
 msgstr "Ejecutar"
 
-#: manage/templates/manage/topsellers/_products_list.html:77
-msgid "Add to Topseller"
-msgstr "Agregar a los más vendidos"
-
 #: manage/templates/manage/topsellers/_topseller_list.html:16
 msgid "Topseller Products"
 msgstr "Más vendidos"
-
-#: manage/templates/manage/topsellers/_topseller_list.html:85
-msgid "Remove from Topseller"
-msgstr "Quitar de los más vendidos"
 
 #: manage/templates/manage/topsellers/topseller.html:9
 msgid "Topsellers"
