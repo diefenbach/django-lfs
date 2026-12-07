@@ -20,6 +20,9 @@ The page has two tabs, :ref:`List <global_images_management_list>` and :ref:`Upl
 List tab
 ========
 
+.. image:: /images/manage_images_list.png
+   :alt: The List tab of the images
+
 Shows all global images, the newest first. Search them by the beginning of their title, click an image to see a
 preview with its size, and select images (or ``Toggle all``) to delete them with ``Delete selected``, after a
 confirmation.
@@ -30,6 +33,9 @@ confirmation.
 
 Upload tab
 ==========
+
+.. image:: /images/manage_images_upload.png
+   :alt: The Upload tab of the images
 
 Click ``Select Images``, choose one or more image files (at most 10 MB each), and click ``Upload Images``. ``View
 Uploaded Images`` leads back to the list.

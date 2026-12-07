@@ -8,9 +8,6 @@ Categories
 
 This section describes the category management interface (``Catalog / Categories``).
 
-.. image:: /images/manage_category_data.png
-   :alt: The Data tab of a category, with the category tree on the left
-
 On the left is the tree of all categories, on the right the selected category with its tabs.
 
 Site Actions
@@ -68,6 +65,9 @@ A category has these tabs, from left to right:
 Data tab
 --------
 
+.. image:: /images/manage_category_data.png
+   :alt: The Data tab of a category, with the category tree on the left
+
 Name
     The name of the category. It is displayed in several places, e.g. in category overviews and on top of the
     category page.
@@ -123,11 +123,11 @@ changes, ``Cancel`` discards them.
 Products tab
 ------------
 
-This tab puts products into the category and takes them out: the products on the left, the products of the category
-on the right.
-
 .. image:: /images/manage_category_products.png
    :alt: The Products tab of a category: the products on the left, the products of the category on the right
+
+This tab puts products into the category and takes them out: the products on the left, the products of the category
+on the right.
 
 Select products
     Click a row to select it. Ctrl+click (Cmd+click on a Mac) adds a row to the selection or removes it from it;
@@ -160,6 +160,9 @@ Save
 SEO tab
 -------
 
+.. image:: /images/manage_category_seo.png
+   :alt: The SEO tab of a category
+
 This tab is used to optimize the category page for search engines.
 
 Meta title
@@ -190,6 +193,9 @@ changes, ``Cancel`` discards them.
 
 Portlets tab
 ------------
+
+.. image:: /images/manage_category_portlets.png
+   :alt: The Portlets tab of a category
 
 This tab is used to assign :term:`portlets` to the category.
 

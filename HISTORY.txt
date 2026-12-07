@@ -25,6 +25,9 @@ Added
 
 Changed
 
+* Docs: new screenshots of the management in its current design, in English and German (the German documentation
+  shows the German management), one for every page and tab the user documentation describes, and a short video of
+  customizing the dashboard. ``bin/screenshots`` takes them all.
 * Management: the Products tab of a category works like the Related products tab of a product: products are dragged
   from the products on the left (searchable, filtered by a category and by "Only active products", loading more while
   scrolling) into the products of the category on the right and back, and saved at once with the save pill; "Cancel"
@@ -34,6 +37,7 @@ Changed
 * Management: the Help link leads to the section of the documentation that describes the open tab (for instance
   the Stock tab of a product), not only to the top of the page. The Carousel tab of the preferences, which the docs
   do not describe yet, still opens the page.
+
 * Management: the Properties tab of a product is saved at once with the save bar, like the other tabs with fields:
   property groups and the values of their properties together, and ``Cancel`` discards all changes. Property groups
   are added by searching for them (``Add property group``) instead of a list that needed Ctrl/Cmd, and listed with

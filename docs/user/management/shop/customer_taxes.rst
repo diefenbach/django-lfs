@@ -39,6 +39,9 @@ A customer tax has these tabs, from left to right:
 Data tab
 --------
 
+.. image:: /images/manage_customer_tax_data.png
+   :alt: The Data tab of a customer tax
+
 Rate
     The tax rate in percent.
 
@@ -54,6 +57,9 @@ changes, ``Cancel`` discards them.
 
 Criteria tab
 ------------
+
+.. image:: /images/manage_customer_tax_criteria.png
+   :alt: The Criteria tab of a customer tax with a country criterion
 
 The customer tax applies when all its criteria are met, e.g. a ``Country`` criterion for the countries it is valid
 for. Click ``Add criterion``, select the type, operator and value of each criterion, and click ``Save`` at the bottom

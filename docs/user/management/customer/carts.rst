@@ -10,6 +10,9 @@ have not (yet) become orders.
 List
 ====
 
+.. image:: /images/manage_carts.png
+   :alt: The list of carts
+
 The list shows the carts with ``Cart ID``, ``Customer`` (or ``Anonymous``), ``Products``, ``Items``, ``Total`` and
 ``Modified``. Click a cart to see its details.
 
@@ -19,6 +22,9 @@ Filter
 
 Details
 =======
+
+.. image:: /images/manage_cart.png
+   :alt: The detail page of a cart
 
 The detail page of a cart shows its customer and its items with product, quantity, price and total.
 

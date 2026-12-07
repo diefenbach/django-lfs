@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-lfs 1.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 17:14+0100\n"
+"POT-Creation-Date: 2026-12-07 19:30+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: django-lfs\n"
 "Language: de\n"
@@ -95,7 +95,10 @@ msgid ""
 "Where the shop is, such as ``Seligenstadt``. The greeting on the "
 ":ref:`dashboard <dashboard_management>` shows the weather there; leave it"
 " empty to show no weather."
-msgstr "Wo der Shop ist, etwa ``Seligenstadt``. Die Begrüßung im :ref:`Dashboard <dashboard_management>` zeigt das Wetter dort; lassen Sie das Feld leer, wird kein Wetter angezeigt."
+msgstr ""
+"Wo der Shop ist, etwa ``Seligenstadt``. Die Begrüßung im :ref:`Dashboard "
+"<dashboard_management>` zeigt das Wetter dort; lassen Sie das Feld leer, "
+"wird kein Wetter angezeigt."
 
 msgid "E-Mails"
 msgstr "E-Mails"
@@ -326,6 +329,9 @@ msgstr ""
 msgid "Order Numbers tab"
 msgstr "Tab Bestellnummern"
 
+msgid "The Order Numbers tab of the preferences"
+msgstr "Der Tab Bestellnummern der Shop-Einstellungen"
+
 msgid "Last Order Number"
 msgstr "Letzte Bestellnummer"
 
@@ -349,6 +355,9 @@ msgstr ""
 
 msgid "SEO tab"
 msgstr "Tab SEO"
+
+msgid "The SEO tab of the preferences"
+msgstr "Der Tab SEO der Shop-Einstellungen"
 
 msgid "This tab is used to optimize the start page for search engines."
 msgstr "In diesem Tab optimieren Sie die Startseite für Suchmaschinen."
@@ -377,6 +386,9 @@ msgstr "Wird im Meta-Keywords-Tag der Startseite angezeigt."
 
 msgid "Portlets tab"
 msgstr "Tab Portlets"
+
+msgid "The Portlets tab of the preferences"
+msgstr "Der Tab Portlets der Shop-Einstellungen"
 
 msgid ""
 "This tab is used to assign :term:`portlets` to the shop. Categories, "

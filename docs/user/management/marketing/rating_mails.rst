@@ -6,6 +6,9 @@
 Rating Mails
 ============
 
+.. image:: /images/manage_rating_mails.png
+   :alt: The rating mails page
+
 Here you invite customers to review the products they bought (``Marketing / Rating Mails``).
 
 Every order that has been ``Closed`` for at least 14 days and has not yet got a rating mail is eligible; the page

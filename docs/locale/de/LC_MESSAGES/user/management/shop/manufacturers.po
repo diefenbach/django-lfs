@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-lfs 1.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 14:50+0100\n"
+"POT-Creation-Date: 2026-12-07 19:30+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: django-lfs\n"
 "Language: de\n"
@@ -83,6 +83,9 @@ msgstr ":ref:`Portlets <manufacturers_management_portlets>`"
 msgid "Data tab"
 msgstr "Tab Daten"
 
+msgid "The Data tab of a manufacturer"
+msgstr "Der Tab Daten eines Herstellers"
+
 msgid "Name"
 msgstr "Name"
 
@@ -131,6 +134,9 @@ msgstr ""
 msgid "Products tab"
 msgstr "Tab Produkte"
 
+msgid "The Products tab of a manufacturer"
+msgstr "Der Tab Produkte eines Herstellers"
+
 msgid ""
 "This tab assigns products to the manufacturer; the ``Manufacturer`` field"
 " on the :ref:`Data tab of a product <products_management_data>` does the "
@@ -163,6 +169,9 @@ msgstr ""
 
 msgid "SEO tab"
 msgstr "Tab SEO"
+
+msgid "The SEO tab of a manufacturer"
+msgstr "Der Tab SEO eines Herstellers"
 
 msgid ""
 "This tab is used to optimize the manufacturer's page for search engines. "
@@ -215,6 +224,9 @@ msgstr ""
 
 msgid "Portlets tab"
 msgstr "Tab Portlets"
+
+msgid "The Portlets tab of a manufacturer"
+msgstr "Der Tab Portlets eines Herstellers"
 
 msgid ""
 "This tab is used to assign :term:`portlets` to the manufacturer's page. "

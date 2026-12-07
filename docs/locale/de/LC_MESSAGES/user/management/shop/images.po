@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-lfs 1.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 14:50+0100\n"
+"POT-Creation-Date: 2026-12-07 19:30+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: django-lfs\n"
 "Language: de\n"
@@ -42,6 +42,9 @@ msgstr ""
 msgid "List tab"
 msgstr "Tab Liste"
 
+msgid "The List tab of the images"
+msgstr "Der Tab Liste der Bilder"
+
 msgid ""
 "Shows all global images, the newest first. Search them by the beginning "
 "of their title, click an image to see a preview with its size, and select"
@@ -55,6 +58,9 @@ msgstr ""
 
 msgid "Upload tab"
 msgstr "Tab Hochladen"
+
+msgid "The Upload tab of the images"
+msgstr "Der Tab Hochladen der Bilder"
 
 msgid ""
 "Click ``Select Images``, choose one or more image files (at most 10 MB "

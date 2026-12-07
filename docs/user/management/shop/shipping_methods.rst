@@ -8,9 +8,6 @@ Shipping methods
 
 This section describes the management interface of shipping methods (``Shop / Shipping Methods``).
 
-.. image:: /images/manage_shipping_method_data.png
-   :alt: The Data tab of a shipping method
-
 On the left are all shipping methods in alphabetical order, on the right the selected shipping method with its tabs.
 
 Site Actions
@@ -40,6 +37,9 @@ A shipping method has these tabs, from left to right:
 
 Data tab
 --------
+
+.. image:: /images/manage_shipping_method_data.png
+   :alt: The Data tab of a shipping method
 
 Active
     Only active shipping methods are offered to customers.
@@ -76,6 +76,9 @@ changes, ``Cancel`` discards them.
 Criteria tab
 ------------
 
+.. image:: /images/howto_shipping_criteria.png
+   :alt: The Criteria tab of a shipping method
+
 The shipping method is offered to customers only if all its criteria are met, e.g. a country, a cart price, or a
 weight. Click ``Add criterion``, select the type, operator and value of each criterion, and click ``Save`` at the
 bottom of the screen. The plus button of a row adds another criterion below it, the trash can removes the row.
@@ -88,6 +91,9 @@ Please see :ref:`How to manage shipping methods <how_to_shipping_method_criteria
 
 Prices tab
 ----------
+
+.. image:: /images/howto_shipping_prices.png
+   :alt: The Prices tab of a shipping method
 
 Prices that replace the default price when their criteria are met. The first price (lowest ``Priority``) whose
 criteria are all met applies; if none applies, the default price of the ``Data`` tab is taken.

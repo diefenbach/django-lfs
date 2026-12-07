@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-lfs 1.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 20:05+0100\n"
+"POT-Creation-Date: 2026-12-07 20:09+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: django-lfs\n"
 "Language: de\n"
@@ -27,9 +27,6 @@ msgid ""
 msgstr ""
 "Dieser Abschnitt beschreibt die Verwaltung der Kategorien (``Katalog / "
 "Kategorien``)."
-
-msgid "The Data tab of a category, with the category tree on the left"
-msgstr "Der Tab Daten einer Kategorie, links der Kategoriebaum"
 
 msgid ""
 "On the left is the tree of all categories, on the right the selected "
@@ -140,6 +137,9 @@ msgstr ":ref:`Portlets <categories_management_portlets>`"
 msgid "Data tab"
 msgstr "Tab Daten"
 
+msgid "The Data tab of a category, with the category tree on the left"
+msgstr "Der Tab Daten einer Kategorie, links der Kategoriebaum"
+
 msgid "Name"
 msgstr "Name"
 
@@ -244,18 +244,18 @@ msgid "Products tab"
 msgstr "Tab Produkte"
 
 msgid ""
-"This tab puts products into the category and takes them out: the products"
-" on the left, the products of the category on the right."
-msgstr ""
-"Dieser Tab nimmt Produkte in die Kategorie auf und nimmt sie heraus: "
-"links die Produkte, rechts die Produkte der Kategorie."
-
-msgid ""
 "The Products tab of a category: the products on the left, the products of"
 " the category on the right"
 msgstr ""
 "Der Tab Produkte einer Kategorie: links die Produkte, rechts die Produkte"
 " der Kategorie"
+
+msgid ""
+"This tab puts products into the category and takes them out: the products"
+" on the left, the products of the category on the right."
+msgstr ""
+"Dieser Tab nimmt Produkte in die Kategorie auf und nimmt sie heraus: "
+"links die Produkte, rechts die Produkte der Kategorie."
 
 msgid "Select products"
 msgstr "Produkte auswählen"
@@ -339,6 +339,9 @@ msgstr ""
 msgid "SEO tab"
 msgstr "Tab SEO"
 
+msgid "The SEO tab of a category"
+msgstr "Der Tab SEO einer Kategorie"
+
 msgid "This tab is used to optimize the category page for search engines."
 msgstr "In diesem Tab optimieren Sie die Kategorieseite für Suchmaschinen."
 
@@ -385,6 +388,9 @@ msgstr ""
 
 msgid "Portlets tab"
 msgstr "Tab Portlets"
+
+msgid "The Portlets tab of a category"
+msgstr "Der Tab Portlets einer Kategorie"
 
 msgid "This tab is used to assign :term:`portlets` to the category."
 msgstr "In diesem Tab ordnen Sie der Kategorie :term:`Portlets <portlets>` zu."
