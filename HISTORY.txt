@@ -6,9 +6,9 @@ HISTORY
 
 Changed
 
-* Management: the management has the colours of LFS itself, like the website and the docs, the same in every shop:
-  a pine header with a yellow line and a pine footer, and pine as the accent of buttons and active states. It no
-  longer takes the accent of the default shop theme.
+* Management: the management has colours of its own, the same in every shop: a pine header with a yellow line and a
+  pine footer, and pine as the accent of buttons and active states. It no longer takes the accent of the default
+  shop theme.
 
 1.10.0 (2026-12-06)
 ===================

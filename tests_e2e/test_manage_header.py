@@ -143,9 +143,9 @@ def test_go_to_shop_and_the_user_menu_keep_their_names_as_icons(manager_page: Pa
     expect(header.get_by_text("Go to shop", exact=True)).to_be_hidden()
 
 
-def test_management_wears_the_colours_of_lfs_not_of_the_shop_theme(manager_page: Page, shop) -> None:
-    """The management looks the same in every shop, in the colours of LFS's website and docs: a pine header and
-    footer, and pine as the accent of buttons and links, whatever colours the shop's theme uses."""
+def test_management_has_its_own_colours_not_those_of_the_shop_theme(manager_page: Page, shop) -> None:
+    """The management looks the same in every shop, in its own colours: a pine header and footer, and pine as the
+    accent of buttons and links, whatever colours the shop's theme uses."""
     manager_page.goto("/manage/dashboard/")
 
     header = manager_page.locator("body > nav.navbar")

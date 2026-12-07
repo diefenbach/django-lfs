@@ -108,7 +108,7 @@ least 4.5:1, and black otherwise.
 .. note::
 
     The colours are taken over when the CSS is built, not while the shop runs. They change the shop only: the
-    management has the colours of LFS itself (``lfs/manage/static/lfs/manage/scss/_brand.scss``), the same in every
+    management has colours of its own (``lfs/manage/static/lfs/manage/scss/_palette.scss``), the same in every
     shop.
 
 .. note::
