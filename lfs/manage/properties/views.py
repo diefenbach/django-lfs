@@ -30,7 +30,7 @@ PROPERTY_FILTERS: Dict[str, Q] = {
     "text": Q(type=PROPERTY_TEXT_FIELD),
     "number": Q(type=PROPERTY_NUMBER_FIELD),
     "select": Q(type=PROPERTY_SELECT_FIELD),
-    "unused": Q(group_count=0),
+    "without_products": Q(product_count=0),
 }
 
 
@@ -60,8 +60,12 @@ class PropertyNavigationMixin:
     def get_properties_queryset(self) -> "QuerySet[Property]":
         """Return the global properties of the sidebar by name, matching the search query (``q``, in name or title)
         and the filter (``show``, see ``PROPERTY_FILTERS``; an unknown one is ignored), each with the number of
-        groups it is in (``group_count``)."""
-        queryset = Property.objects.filter(local=False).annotate(group_count=Count("groups", distinct=True))
+        groups it is in (``group_count``) and of the products that have it through these groups, each counted once
+        (``product_count``)."""
+        queryset = Property.objects.filter(local=False).annotate(
+            group_count=Count("groups", distinct=True),
+            product_count=Count("groups__products", distinct=True),
+        )
         search_query = self.request.GET.get("q", "").strip()
         if search_query:
             queryset = queryset.filter(Q(name__icontains=search_query) | Q(title__icontains=search_query))

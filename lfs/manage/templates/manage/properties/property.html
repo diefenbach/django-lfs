@@ -49,7 +49,7 @@
                                 <option value="number"{% if show == "number" %} selected{% endif %}>{% translate "Number" context "property type" %}</option>
                                 <option value="select"{% if show == "select" %} selected{% endif %}>{% translate "Select" context "property type" %}</option>
                             </optgroup>
-                            <option value="unused"{% if show == "unused" %} selected{% endif %}>{% trans "Unused (in no group)" %}</option>
+                            <option value="without_products"{% if show == "without_products" %} selected{% endif %}>{% trans "Without products" %}</option>
                         </select>
                     </form>
                     <div class="list-group" id="properties-list">
@@ -72,7 +72,7 @@
                                         {% if p.configurable %}<i class="bi bi-sliders" role="img" title="{% trans 'Configurable' %}" aria-label="{% trans 'Configurable' %}"></i>{% endif %}
                                         {% if p.display_on_product %}<i class="bi bi-eye" role="img" title="{% trans 'Display on product' %}" aria-label="{% trans 'Display on product' %}"></i>{% endif %}
                                     </span>
-                                    <span title="{% trans 'Property groups' %}"><i class="bi bi-collection" aria-hidden="true"></i> {{ p.group_count }}</span>
+                                    <span class="lfs-property-usage" title="{% trans 'Property groups with this property · products that have it through these groups' %}">{% blocktrans count counter=p.group_count %}{{ counter }} group{% plural %}{{ counter }} groups{% endblocktrans %} · {% blocktrans count counter=p.product_count %}{{ counter }} product{% plural %}{{ counter }} products{% endblocktrans %}</span>
                                 </div>
                             </a>
                         {% empty %}

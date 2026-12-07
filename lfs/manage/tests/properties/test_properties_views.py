@@ -87,6 +87,18 @@ def sidebar_entry(response, property: Property) -> str:
     return match.group(0)
 
 
+def usage(entry: str) -> str:
+    """Return the numbers of groups and products an entry of the sidebar names, from the element with a tooltip."""
+    match = re.search(r'<span class="lfs-property-usage" title="[^"]+">(.*?)</span>', entry, re.S)
+    assert match, "the entry names no numbers of groups and products"
+    return " ".join(match.group(1).split())
+
+
+def product(name: str) -> Product:
+    """Create a product with the given name."""
+    return Product.objects.create(name=name, slug=name.lower().replace(" ", "-"))
+
+
 def listed(response) -> list[str]:
     """Return the names of the properties the sidebar lists."""
     return [p.name for p in response.context["properties"]]
@@ -95,12 +107,13 @@ def listed(response) -> list[str]:
 class TestSidebar:
     """The sidebar shows what tells properties apart and filters them by use, type and whether a group uses them."""
 
-    def test_an_entry_shows_title_type_uses_and_number_of_groups(self, manager):
+    def test_an_entry_shows_title_type_uses_and_numbers_of_groups_and_products(self, manager):
         size = Property.objects.create(
             name="Shoe size", title="Größe", type=PROPERTY_SELECT_FIELD, variants=True, filterable=True
         )
-        group_with("Shoes", size)
-        group_with("Boots", size)
+        sneaker = product("Sneaker")
+        group_with("Shoes", size, sneaker, product("Sandal"))
+        group_with("Boots", size, sneaker)
 
         entry = sidebar_entry(manager.get(reverse("lfs_manage_property", kwargs={"id": size.id})), size)
 
@@ -111,7 +124,16 @@ class TestSidebar:
         assert 'title="Filterable"' in entry
         assert 'title="Configurable"' not in entry
         assert 'title="Display on product"' not in entry
-        assert re.search(r'title="Property groups"[^>]*>.*?2\s*<', entry, re.S)
+        # The sneaker is in both groups and counts once.
+        assert usage(entry) == "2 groups · 2 products"
+
+    def test_an_entry_counts_one_group_and_one_product_in_the_singular(self, manager):
+        size = Property.objects.create(name="Size")
+        group_with("Shoes", size, product("Sneaker"))
+
+        entry = sidebar_entry(manager.get(reverse("lfs_manage_property", kwargs={"id": size.id})), size)
+
+        assert usage(entry) == "1 group · 1 product"
 
     def test_an_entry_shows_the_title_only_when_it_differs_from_the_name(self, manager):
         width = Property.objects.create(name="Width", title="Width", type=PROPERTY_NUMBER_FIELD, configurable=True)
@@ -121,7 +143,7 @@ class TestSidebar:
         assert entry.count("Width") == 1
         assert ">Number<" in entry
         assert 'title="Configurable"' in entry
-        assert re.search(r'title="Property groups"[^>]*>.*?0\s*<', entry, re.S)
+        assert usage(entry) == "0 groups · 0 products"
 
     def test_search_by_title_finds_the_property(self, manager):
         size = Property.objects.create(name="Shoe size", title="Größe")
@@ -143,7 +165,8 @@ class TestSidebar:
             ("text", ["Material"]),
             ("number", ["Weight"]),
             ("select", ["Colour", "Size"]),
-            ("unused", ["Material", "Weight"]),
+            ("without_products", ["Material", "Size", "Weight"]),
+            ("unused", ["Colour", "Material", "Size", "Weight"]),
             ("nonsense", ["Colour", "Material", "Size", "Weight"]),
         ],
     )
@@ -153,7 +176,8 @@ class TestSidebar:
         Property.objects.create(name="Material", type=PROPERTY_TEXT_FIELD, configurable=True)
         Property.objects.create(name="Weight", type=PROPERTY_NUMBER_FIELD, filterable=True, display_on_product=True)
         Property.objects.create(name="Local", local=True, filterable=True)
-        group_with("Shirts", colour)
+        group_with("Shirts", colour, product("Polo shirt"))
+        # Size is in a group, but the group has no products.
         group_with("Shoes", size)
 
         response = manager.get(reverse("lfs_manage_property", kwargs={"id": colour.id}), {"show": show})
@@ -180,6 +204,7 @@ class TestSidebar:
         def queries_for(count: int) -> int:
             Property.objects.all().delete()
             group = PropertyGroup.objects.create(name=f"Group {count}")
+            group.products.add(product(f"Lamp {count}"), product(f"Table {count}"))
             properties = [Property.objects.create(name=f"P{i}", title=f"T{i}", filterable=True) for i in range(count)]
             for property in properties:
                 GroupsPropertiesRelation.objects.create(group=group, property=property)
