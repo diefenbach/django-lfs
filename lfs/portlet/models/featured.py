@@ -35,7 +35,7 @@ class FeaturedPortlet(Portlet):
         featured = FeaturedProduct.objects.all()
         if self.current_category:
             featured = featured.filter(product__categories__in=current_category_with_children(context)).distinct()
-        products = [x.product for x in featured[: self.limit]]
+        products = [x.product for x in featured if x.product.is_active()][: self.limit]
 
         return render_to_string(
             "lfs/portlets/featured.html",

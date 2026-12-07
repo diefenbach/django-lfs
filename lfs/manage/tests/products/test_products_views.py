@@ -293,6 +293,169 @@ class TestDataTab:
         assert response["Location"] == url("data", variant_product.parent)
 
 
+class TestChangingTheType:
+    """The type select on the data tab: switching away from "Product with variants" keeps the variants and asks
+    first when there are any."""
+
+    @pytest.fixture
+    def lamp(self, shop) -> Product:
+        """A product with variants with two variants, a variant property value and a property value of its own."""
+        lamp, brass = with_variant("Lamp", "LAMP")
+        Product.objects.create(name="Steel", slug="lamp-v2", sub_type=VARIANT, parent=lamp)
+        colour = Property.objects.create(name="Colour", type=PROPERTY_SELECT_FIELD)
+        ProductPropertyValue.objects.create(product=brass, property=colour, value="1", type=PROPERTY_VALUE_TYPE_VARIANT)
+        ProductPropertyValue.objects.create(product=lamp, property=colour, value="1", type=PROPERTY_VALUE_TYPE_DEFAULT)
+        return lamp
+
+    def post_type(self, client: Client, product: Product, sub_type: str, **extra: str) -> HttpResponse:
+        """Save the data tab of ``product`` unchanged but for its type."""
+        data = form_data(client.get(url("data", product)).context["form"])
+        data.update(sub_type=sub_type, **extra)
+        return client.post(url("data", product), data)
+
+    def data_form(self, client: Client, product: Product) -> str:
+        """Return the HTML of the data tab's form (the sidebar's filter has a type select of its own)."""
+        html = client.get(url("data", product)).content.decode()
+        return re.search(r'<form id="product-data-form".*?</form>', html, re.S).group(0)
+
+    def tab_keys(self, client: Client, product: Product) -> list[str]:
+        """Return the keys of the tabs the product page shows."""
+        return [key for key, _label, _url in client.get(url("data", product)).context["tabs"]]
+
+    @pytest.mark.parametrize(
+        "old, new",
+        [
+            (STANDARD_PRODUCT, CONFIGURABLE_PRODUCT),
+            (CONFIGURABLE_PRODUCT, PRODUCT_WITH_VARIANTS),
+            (PRODUCT_WITH_VARIANTS, STANDARD_PRODUCT),
+        ],
+    )
+    def test_saving_stores_the_new_type_without_asking(self, manager, product, old, new):
+        Product.objects.filter(pk=product.pk).update(sub_type=old)
+
+        response = self.post_type(manager, product, new)
+
+        assert response.status_code == 302
+        assert messages_of(response) == ["Product data has been saved."]
+        product.refresh_from_db()
+        assert product.sub_type == new
+
+    @pytest.mark.parametrize("sub_type", [VARIANT, "9", ""])
+    def test_refuses_a_type_that_cannot_be_chosen(self, manager, product, sub_type):
+        response = self.post_type(manager, product, sub_type)
+
+        assert response.status_code == 200
+        assert response.context["form"].errors["sub_type"]
+        product.refresh_from_db()
+        assert product.sub_type == STANDARD_PRODUCT
+
+    def test_needs_the_permission_to_manage_the_shop(self, client, regular_user, manager, product):
+        data = form_data(manager.get(url("data", product)).context["form"])
+        client.force_login(regular_user)
+
+        response = client.post(url("data", product), {**data, "sub_type": CONFIGURABLE_PRODUCT})
+
+        assert response.status_code in (302, 403)
+        product.refresh_from_db()
+        assert product.sub_type == STANDARD_PRODUCT
+
+    def test_offers_the_types_a_product_can_have(self, manager, product):
+        select = re.search(r'<select name="sub_type".*?</select>', self.data_form(manager, product), re.S)
+
+        assert re.findall(r'<option value="(\d)"', select.group(0)) == [
+            STANDARD_PRODUCT,
+            PRODUCT_WITH_VARIANTS,
+            CONFIGURABLE_PRODUCT,
+        ]
+
+    def test_a_variant_has_no_type_select(self, manager, variant_product):
+        assert 'name="sub_type"' not in self.data_form(manager, variant_product)
+
+    def test_the_form_of_a_product_with_variants_asks_before_the_type_changes(self, manager, lamp):
+        form = tag_attrs(self.data_form(manager, lamp), '<form id="product-data-form"')
+
+        assert form["data-saved-sub-type"] == PRODUCT_WITH_VARIANTS
+        assert form["data-type-change-confirm-url"] == reverse("lfs_manage_product_type_change", kwargs={"id": lamp.id})
+
+    @pytest.mark.parametrize("sub_type", [STANDARD_PRODUCT, PRODUCT_WITH_VARIANTS])
+    def test_the_form_of_a_product_without_variants_does_not_ask(self, manager, shop, sub_type):
+        product = Product.objects.create(name="Spade", slug="spade", sub_type=sub_type)
+
+        form = tag_attrs(self.data_form(manager, product), '<form id="product-data-form"')
+
+        assert "data-type-change-confirm-url" not in form
+
+    def test_the_confirmation_names_the_variants_and_submits_the_data_form(self, manager, lamp):
+        html = manager.get(reverse("lfs_manage_product_type_change", kwargs={"id": lamp.id})).content.decode()
+
+        assert "Change product type" in html
+        assert (
+            "This product has 2 variants. They stay stored but are no longer shown in the shop; switching back to "
+            '"Product with variants" shows them again.'
+        ) in html
+        button = tag_attrs(html, '<button type="submit"')
+        assert (button["form"], button["name"], button["value"]) == ("product-data-form", "confirm_type_change", "1")
+
+    def test_the_confirmation_needs_the_permission_to_manage_the_shop(self, client, regular_user, lamp):
+        client.force_login(regular_user)
+
+        response = client.get(reverse("lfs_manage_product_type_change", kwargs={"id": lamp.id}))
+
+        assert response.status_code in (302, 403)
+        assert "variants" not in response.content.decode()
+
+    @pytest.mark.parametrize("new", [STANDARD_PRODUCT, CONFIGURABLE_PRODUCT])
+    def test_a_switch_away_from_variants_posted_without_confirmation_saves_nothing(self, manager, lamp, new):
+        response = self.post_type(manager, lamp, new, name="Renamed")
+
+        assert response.status_code == 200
+        html = response.content.decode()
+        assert "Not saved yet: the change of the type needs your confirmation." in html
+        lamp.refresh_from_db()
+        assert (lamp.sub_type, lamp.name) == (PRODUCT_WITH_VARIANTS, "Lamp")
+        # The page still belongs to the stored product with variants, with the manager's input kept.
+        assert "variants" in [key for key, _label, _url in response.context["tabs"]]
+        assert response.context["form"]["name"].value() == "Renamed"
+
+    def test_confirmed_switch_keeps_the_variants_and_properties_and_switching_back_shows_them_again(
+        self, manager, lamp
+    ):
+        response = self.post_type(manager, lamp, STANDARD_PRODUCT, confirm_type_change="1")
+
+        assert messages_of(response) == ["Product data has been saved."]
+        lamp.refresh_from_db()
+        assert lamp.sub_type == STANDARD_PRODUCT
+        assert lamp.variants.count() == 2
+        assert ProductPropertyValue.objects.filter(product__in=[lamp, *lamp.variants.all()]).count() == 2
+        assert "variants" not in self.tab_keys(manager, lamp)
+
+        response = self.post_type(manager, lamp, PRODUCT_WITH_VARIANTS)
+
+        assert messages_of(response) == ["Product data has been saved."]
+        assert "variants" in self.tab_keys(manager, lamp)
+        variants_tab = manager.get(url("variants", lamp)).content.decode()
+        assert "lamp-v1" in variants_tab and "lamp-v2" in variants_tab
+
+    def test_a_product_with_variants_without_any_switches_without_asking(self, manager, shop):
+        lamp = Product.objects.create(name="Lamp", slug="lamp", sub_type=PRODUCT_WITH_VARIANTS)
+
+        response = self.post_type(manager, lamp, STANDARD_PRODUCT)
+
+        assert response.status_code == 302
+        lamp.refresh_from_db()
+        assert lamp.sub_type == STANDARD_PRODUCT
+
+    def test_the_shop_drops_the_variants_at_once_though_it_had_cached_them(self, manager, client, lamp):
+        Product.objects.filter(slug="lamp-v1").update(active=True)
+        lamp.active = True
+        lamp.save()
+        assert client.get(reverse("lfs_product", args=["lamp-v1"])).status_code == 200
+
+        self.post_type(manager, lamp, STANDARD_PRODUCT, confirm_type_change="1")
+
+        assert client.get(reverse("lfs_product", args=["lamp-v1"])).status_code == 404
+
+
 class TestStockTab:
     def test_saving_stores_the_stock_data(self, manager, product):
         data = form_data(manager.get(url("stock", product)).context["form"])
@@ -1085,6 +1248,115 @@ class TestProductSidebar:
             "status": "inactive",
             "stock": "out",
         }
+
+
+def many_products(count: int) -> list[Product]:
+    """Create ``count`` standard products named so that they sort in the order they were created."""
+    return [Product.objects.create(name=f"Product {n:03}", slug=f"product-{n:03}", active=True) for n in range(count)]
+
+
+def sidebar_ids(html: str) -> list[int]:
+    """Return the ids of the products and variants the sidebar links, in the order it lists them."""
+    sidebar = html[html.index('id="products-list"') : html.index("</aside>")] if "</aside>" in html else html
+    return [int(i) for i in re.findall(r'href="/manage/product/(\d+)/data/', sidebar)]
+
+
+def next_page_url(html: str) -> str | None:
+    """Return the URL the sidebar loads the next products from when its end scrolls into view."""
+    match = re.search(r'<div[^>]*hx-trigger="intersect once"[^>]*>', html)
+    return tag_attrs(match.group(0), "<div")["hx-get"].replace("&amp;", "&") if match else None
+
+
+class TestProductSidebarPages:
+    """The sidebar lists the products page by page; the next page is loaded when its end scrolls into view."""
+
+    def test_lists_the_first_fifty_products_and_where_the_next_ones_come_from(self, manager, shop):
+        products = many_products(60)
+
+        html = manager.get(url("data", products[0])).content.decode()
+
+        assert sidebar_ids(html) == [p.id for p in products[:50]]
+        assert next_page_url(html) == reverse("lfs_manage_product_sidebar", kwargs={"id": products[0].id}) + "?page=2"
+
+    def test_the_next_page_lists_the_following_products_and_ends_the_list(self, manager, shop):
+        products = many_products(60)
+        html = manager.get(url("data", products[0])).content.decode()
+
+        page = manager.get(next_page_url(html)).content.decode()
+
+        assert (sidebar_ids(page), next_page_url(page)) == ([p.id for p in products[50:]], None)
+
+    def test_lists_the_products_up_to_the_page_of_the_open_product(self, manager, shop):
+        products = many_products(120)
+
+        html = manager.get(url("data", products[75])).content.decode()
+
+        assert sidebar_ids(html) == [p.id for p in products[:100]]
+        assert next_page_url(html).endswith("?page=3")
+
+    def test_the_next_page_keeps_the_search_query(self, manager, shop):
+        products = many_products(60)
+        Product.objects.create(name="Other", slug="other")
+
+        html = manager.get(url("data", products[0]) + "?q=Product").content.decode()
+        page = manager.get(next_page_url(html)).content.decode()
+
+        assert sidebar_ids(page) == [p.id for p in products[50:]]
+
+    def test_the_next_page_keeps_the_stored_filters(self, manager, shop):
+        products = many_products(60)
+        products[55].active = False
+        products[55].save()
+        set_session(manager, **{"product-page-filters": {"status": "active"}})
+
+        html = manager.get(url("data", products[0])).content.decode()
+        page = manager.get(next_page_url(html)).content.decode()
+
+        assert products[55].id not in sidebar_ids(page)
+        assert len(sidebar_ids(html) + sidebar_ids(page)) == 59
+
+    def test_lists_the_variants_only_of_the_open_variants_product(self, manager, shop):
+        parent, variant = with_variant()
+        other, other_variant = with_variant("Other Cord", "OC-PARENT")
+
+        html = manager.get(url("data", variant)).content.decode()
+
+        assert sidebar_ids(html) == [other.id, parent.id, variant.id]
+        assert 'id="active-product"' in html[html.index(f"/manage/product/{variant.id}/data/") - 400 :]
+
+    def test_loads_the_variants_of_a_product_when_asked(self, manager, shop):
+        parent, variant = with_variant()
+
+        html = manager.get(reverse("lfs_manage_product_sidebar_variants", kwargs={"id": parent.id})).content.decode()
+
+        assert sidebar_ids(html) == [variant.id]
+
+    def test_shows_how_many_variants_a_product_has(self, manager, shop):
+        parent, variant = with_variant()
+        Product.objects.create(name="", slug="wc-v2", sub_type=VARIANT, parent=parent)
+
+        html = manager.get(url("data", parent)).content.decode()
+
+        assert re.search(r'<span class="badge[^"]*">2</span>', html)
+
+    def test_takes_as_many_queries_for_many_products_as_for_few(self, manager, shop):
+        def queries() -> int:
+            with CaptureQueriesContext(connection) as context:
+                manager.get(url("data", first))
+            return len(context.captured_queries)
+
+        first, _ = with_variant("A Cord", "A-PARENT")
+        few = queries()
+        for n in range(10):
+            with_variant(f"Cord {n}", f"C{n}-PARENT")
+        assert queries() == few
+
+    @pytest.mark.parametrize("name", ["lfs_manage_product_sidebar", "lfs_manage_product_sidebar_variants"])
+    def test_needs_the_manage_shop_permission(self, client, product, name):
+        response = client.get(reverse(name, kwargs={"id": product.id}))
+
+        assert response.status_code == 302
+        assert "/login/" in response["Location"]
 
 
 class TestProductList:
