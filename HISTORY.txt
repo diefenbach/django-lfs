@@ -4,7 +4,17 @@ HISTORY
 1.10.1 (unreleased)
 ===================
 
+Added
+
+* Management: a dashboard tile ``Quick links`` with links to ``Orders``, ``Products`` and ``Categories``; it is
+  shown by default. Users who customized their dashboard before see it switched off and can switch it on in the
+  customize mode.
+
 Changed
+
+* Management: a calmer header. The shop name at the left edge leads to the shop in a new tab, with an arrow icon
+  after it; ``Go to shop`` and the quick links are gone from the header (the quick links are now a dashboard tile).
+  The help and the user menu show their names from 1400 pixels instead of 1800.
 
 * Management: the dashboard tile ``Out of stock`` is shown also when no product manages its stock amount, and then
   says so; before, it stayed hidden although it was switched on.

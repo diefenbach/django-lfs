@@ -16,14 +16,11 @@ The header at the top of every page of the management interface stays visible wh
 
 Shop name
     At the left edge: the name of the shop (``Name`` in the :ref:`shop preferences <preferences_shop>`), so you see
-    which shop you manage. A long name is cut; point at it to see it in full.
+    which shop you manage, with an arrow icon after it. Click it to open the shop in a new tab. A long name is cut;
+    point at it to see it in full.
 
 Menus
-    The areas of the management interface (``Shop``, ``Catalog``, ``Properties``, ...), the ``Dashboard`` and ``Go to
-    shop`` (an arrow icon), which opens the shop in a new tab.
-
-Quick links
-    Links to ``Orders``, ``Products`` and ``Categories``.
+    The areas of the management interface (``Shop``, ``Catalog``, ``Properties``, ...) and the ``Dashboard``.
 
 Help
     At the right edge, a question mark: opens the page of this documentation that describes the current page, in a
@@ -32,9 +29,9 @@ Help
 User menu
     At the right edge, a person icon: ``Logout`` logs you out and leads to the shop.
 
-On a window from 1800 pixels wide the icons of ``Go to shop``, the quick links, the help and the user menu show
-their names. On a narrower one they show only their icons, so the header fits; point at an icon to see its name. On
-a narrow window the header folds into a button that opens the menus and links, with their names.
+On a window from 1400 pixels wide the icons of the help and the user menu show their names. On a narrower one they
+show only their icons, so the header fits; point at an icon to see its name. On a narrow window the header folds
+into a button that opens the menus and links, with their names; the shop name stays beside it.
 
 Customizing the dashboard
 =========================
@@ -164,6 +161,10 @@ Orders per day against the previous year
 Latest orders
     The 10 newest orders of any state with number, date, total and state. Click a row to open the order. The list shows
     no customer data.
+
+Quick links
+    Links to :doc:`Orders <customer/orders>`, :doc:`Products <catalog/products>` and :doc:`Categories
+    <catalog/categories>`, the most used areas of the management interface.
 
 Top products of the last 30 days
     The 5 products sold most often in the last 30 days, by quantity, among orders that count as revenue. Products
