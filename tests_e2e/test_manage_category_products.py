@@ -100,3 +100,11 @@ def test_searching_the_category_keeps_the_products_moved(manager_page: Page, sho
     expect(row(products(manager_page), "Table").get_by_text("Will be removed")).to_be_visible()
     save(manager_page)
     assert stored(category) == ["Apple", "Desk", "Lamp"]
+
+
+def test_the_help_of_the_category_products_shows_on_hover(manager_page: Page, shop) -> None:
+    manager_page.goto(tab(lights()))
+
+    manager_page.locator("#picked-products [data-bs-toggle=popover]").hover()
+
+    expect(manager_page.locator(".popover")).to_contain_text("The shop sorts them")

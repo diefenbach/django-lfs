@@ -409,6 +409,10 @@
         updateProducts(products, list);
         updateList(list, products);
         mark();
+        // The help of the picked products (a popover) is set up by no other script of these pages.
+        document.querySelectorAll('#picked-products [data-bs-toggle="popover"]').forEach(function (help) {
+            bootstrap.Popover.getOrCreateInstance(help);
+        });
         sortables.push(create(products, { sort: false }));
         sortables.push(create(list, { sort: !unordered(list) }));
     }
