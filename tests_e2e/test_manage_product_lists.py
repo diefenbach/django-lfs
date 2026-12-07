@@ -378,3 +378,22 @@ def test_the_preview_of_a_dragged_product_stands_where_it_will_land(
     expect(rows.last).to_have_class(re.compile(r"\bdrop-space\b"))
     expect(rows.nth(len(entries))).to_contain_text("Apple")
     manager_page.mouse.up()
+
+
+def test_all_selected_rows_move_along_while_dragging(manager_page: Page, list_page: ListPage) -> None:
+    """The preview in the list shows every dragged row at the place it will land, not only the one held."""
+    picked(list_page, "Lamp", "Table")
+    for name in ("Apple", "Banana", "Cherry"):
+        product(name)
+    manager_page.goto(list_page.url)
+
+    click_row(manager_page, products(manager_page), "Apple")
+    click_row(manager_page, products(manager_page), "Cherry", ["ControlOrMeta"])
+    box = row(picks(manager_page), "Lamp").bounding_box()
+    assert box is not None
+    move_to(manager_page, row(products(manager_page), "Apple"), box["x"] + 50, box["y"] + box["height"] - 3)
+
+    names = [name.strip() for name in picks(manager_page).locator("tr:not(.drop-space) a").all_inner_texts()]
+    assert names == ["Lamp", "Apple", "Cherry", "Table"]
+    expect(products(manager_page).locator("tr", has_text="Cherry")).to_have_count(0)
+    manager_page.mouse.up()
