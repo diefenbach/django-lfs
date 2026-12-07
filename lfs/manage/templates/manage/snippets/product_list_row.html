@@ -1,12 +1,13 @@
 {% load i18n l10n %}
 {% comment %}
 A product row of the pages that pick products into a list (topsellers, featured products, accessories, related
-products, the products of a category), for product-lists.js. Context: product, stored when the product is in the stored list, and quantities when
+products, the products of a category or a manufacturer), for product-lists.js. Context: product, stored when the product is in the stored list, and quantities when
 the list has a quantity per product (product.list_quantity, 1 for a new one; sent as quantity-<id> while the row is in
 the list). The hidden checkbox sends the product with the save pill's form while the row is in the list
 (product-lists.js checks it there); with changes, for a list that is loaded page by page, it sends only a product
 that saving adds ("add") or removes ("remove"). The badges mark what saving changes. The icon tells the kind of product; a variant
 shows its options (product_lists.add_variant_options) and is indented where it follows its parent (product-lists.js).
+With show_manufacturer, an offered product shows the manufacturer it has now (the Products tab of a manufacturer).
 {% endcomment %}
 <tr data-id="{{ product.id }}"{% if product.is_variant %} data-parent="{{ product.parent_id }}"{% endif %}{% if stored %} data-stored{% endif %}>
     <td class="text-center align-middle">
@@ -20,6 +21,9 @@ shows its options (product_lists.add_variant_options) and is indented where it f
         <span class="badge text-bg-danger" data-removed-badge hidden>{% trans "Will be removed" %}</span>
         {% if product.variant_options %}
             <div class="small text-muted">{% for title, value, unit in product.variant_options %}{{ title }}: {{ value }}{% if unit %} {{ unit|safe }}{% endif %}{% if not forloop.last %}, {% endif %}{% endfor %}</div>
+        {% endif %}
+        {% if show_manufacturer and not stored and product.manufacturer %}
+            <div class="small text-muted" title="{% trans 'Manufacturer' %}"><i class="bi bi-building me-1" aria-hidden="true"></i>{{ product.manufacturer.name }}</div>
         {% endif %}
     </td>
     <td class="small text-muted">{{ product.get_sku|default:"---" }}</td>

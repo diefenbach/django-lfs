@@ -36,9 +36,11 @@ class OfferedProducts(TypedDict):
     categories: list[CategoryChoice]
 
 
-def offered_products(request: HttpRequest, prefix: str, exclude: Iterable[int]) -> OfferedProducts:
+def offered_products(
+    request: HttpRequest, prefix: str, exclude: Iterable[int], products: QuerySet[Product] | None = None
+) -> OfferedProducts:
     """Return the products to pick from, without those with the ids in ``exclude``, sorted by the name shown, with
-    the filters of the request and the categories to filter by.
+    the filters of the request and the categories to filter by. ``products`` limits them (all products by default).
 
     The request sends the search as "filter", the category as "<prefix>_category_filter" and the active switch as
     "<prefix>_only_active". A request with "page" or "keep-filters" takes the filters it does not send from the
@@ -68,7 +70,9 @@ def offered_products(request: HttpRequest, prefix: str, exclude: Iterable[int]) 
         category = lfs_get_object_or_404(Category, pk=category_filter)
         filters &= Q(categories__in=[category, *category.get_all_children()])
 
-    products = product_lists.by_shown_name(Product.objects.filter(filters).exclude(pk__in=list(exclude)))
+    if products is None:
+        products = Product.objects.all()
+    products = product_lists.by_shown_name(products.filter(filters).exclude(pk__in=list(exclude)))
     paginator = Paginator(products, PAGE_SIZE)
     try:
         page: Page | Literal[0] = paginator.page(data.get("page", 1))

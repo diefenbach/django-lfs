@@ -4,7 +4,8 @@ and related products, and the products of a category.
 Ordered lists store one entry per product with a position (``save_list``); related products are a set (``save_set``).
 The management saves such a list as a whole: the products in their new order, from which entries are added, removed
 and renumbered (10, 20, 30, ...). The products of a category are a set too, but the management loads them page by
-page, so it saves only the products added and removed (``change_set``). Ids come from requests: they are checked
+page, so it saves only the products added and removed (``change_set``); so are the products of a manufacturer, which
+are a foreign key of the product (``change_manufacturer``). Ids come from requests: they are checked
 first, and ``InvalidIds`` is raised without changing anything when one does not fit. The products to pick from are
 offered in the order of the names the shop shows (``by_shown_name``).
 """
@@ -19,6 +20,7 @@ from django.db.models.functions import Coalesce, Replace
 
 from lfs.catalog.models import Category, Product, ProductAccessories, ProductPropertyValue, PropertyOption
 from lfs.catalog.settings import PROPERTY_VALUE_TYPE_VARIANT, VARIANT
+from lfs.manufacturer.models import Manufacturer
 from lfs.marketing.models import FeaturedProduct, Topseller
 
 Entry = Topseller | FeaturedProduct | ProductAccessories
@@ -180,3 +182,32 @@ def change_set(products: Manager[Product], added: list[int], removed: list[int])
     _check_known(added + removed)
     products.add(*added)
     products.remove(*removed)
+
+
+@transaction.atomic
+def change_manufacturer(manufacturer: Manufacturer, added: list[int], removed: list[int]) -> None:
+    """Give the products ``added`` the manufacturer, moving them from the one they had, and leave the products
+    ``removed`` without one; the other products stay as they are. Each product is saved, which clears the shop's
+    caches (also those of the manufacturer a product moved from).
+
+    Raises ``InvalidIds`` without changing anything for an unknown product, a variant to add (the shop shows a variant
+    with its product's manufacturer), a product to remove that is not the manufacturer's, or one that is both added and
+    removed."""
+    both = set(added) & set(removed)
+    if both:
+        raise InvalidIds(f"Both added and removed: {sorted(both)}")
+    _check_known(added + removed)
+    adding = list(Product.objects.filter(pk__in=added))
+    variants = [product.pk for product in adding if product.sub_type == VARIANT]
+    if variants:
+        raise InvalidIds(f"Variants cannot be added: {variants}")
+    removing = list(Product.objects.filter(pk__in=removed, manufacturer=manufacturer))
+    if len(removing) != len(removed):
+        others = sorted(set(removed) - {product.pk for product in removing})
+        raise InvalidIds(f"Not products of the manufacturer: {others}")
+    for product in adding:
+        product.manufacturer = manufacturer
+        product.save()
+    for product in removing:
+        product.manufacturer = None
+        product.save()
