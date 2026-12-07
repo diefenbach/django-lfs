@@ -4,11 +4,20 @@
     height: calc(100vh - 230px);
 }
 
-// On a product's tabs, below the product's header and tabs; high enough for a few rows and the space to drop below
-// them on small screens.
+// On a product's tabs, the tab and its cards reach the bottom of the window (product-lists.js sets the height of the
+// cards); high enough for a few rows and the space to drop below them on small screens. The space below the tabs that
+// other tabs keep for the save pill would only make the page scroll.
 .lfs-products .product-list-card {
     height: calc(100vh - 400px);
     min-height: 20rem;
+}
+
+.lfs-products main:has(.product-list-card) {
+    padding-bottom: 0 !important;
+
+    .padding-bottom-100 {
+        padding-bottom: 0;
+    }
 }
 
 // Rows dropped in an unordered list (the products, related products) go to its top wherever they are dropped, so
