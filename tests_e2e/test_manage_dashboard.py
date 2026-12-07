@@ -316,6 +316,28 @@ def test_a_switch_of_the_sidebar_marks_its_tile_on_hover_and_keyboard_focus(mana
     )
 
 
+def test_a_switch_stays_under_the_pointer_when_its_tile_is_switched_on_in_a_low_window(manager_page: Page) -> None:
+    """In a window lower than the sidebar, scrolled to the bottom, the grid grows when a tile is switched on. The
+    sidebar must not move then: the next click would hit another switch, and another tile would be marked."""
+    page = manager_page
+    page.set_viewport_size({"width": 1600, "height": 700})
+    page.goto("/manage/dashboard/")
+    page.get_by_role("button", name="Customize").click()
+    sidebar = page.locator("#dashboard-sidebar")
+    expect(sidebar).to_be_visible()
+    page.wait_for_function("document.getAnimations().length === 0")
+    page.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)")
+
+    top_products = sidebar.locator(".form-check").filter(has_text="Top products of the last 30 days")
+    top_products.hover()
+    before = top_products.bounding_box()
+    top_products.get_by_role("switch").check()
+
+    expect(cell(page, "top-products")).to_have_class(re.compile(r"\bdashboard-highlight\b"))
+    expect(page.locator(".dashboard-highlight")).to_have_count(1)
+    assert top_products.bounding_box() == before
+
+
 def test_quick_links_lead_to_the_most_used_areas_and_can_be_switched_off(manager_page: Page) -> None:
     page = manager_page
     page.set_viewport_size({"width": 1600, "height": 1200})
