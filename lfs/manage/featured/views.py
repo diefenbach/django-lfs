@@ -68,7 +68,7 @@ class ManageFeaturedView(PermissionRequiredMixin, TemplateView):
                 filters &= Q(categories__in=categories)
 
         # Get products (excluding already featured ones)
-        products = Product.objects.filter(filters).exclude(pk__in=featured_ids)
+        products = product_lists.by_shown_name(Product.objects.filter(filters).exclude(pk__in=featured_ids))
         paginator = Paginator(products, 50)  # Fixed 50 products per page
 
         total = products.count()

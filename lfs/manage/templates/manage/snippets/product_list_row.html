@@ -3,7 +3,7 @@
 A product row of the pages that pick products into an ordered list (topsellers, featured products), for
 product-lists.js. Context: product, and stored when the product is in the stored list. The hidden checkbox sends the
 product with the save pill's form while the row is in the list (product-lists.js checks it there); the badges mark
-what saving changes.
+what saving changes. The icon tells the kind of product; a variant shows its options.
 {% endcomment %}
 <tr data-id="{{ product.id }}"{% if stored %} data-stored{% endif %}>
     <td class="text-center align-middle">
@@ -11,9 +11,13 @@ what saving changes.
         <input type="checkbox" name="products" value="{{ product.id }}" class="d-none" tabindex="-1"{% if stored %} checked{% endif %}>
     </td>
     <td>
-        <a href="{% url 'lfs_manage_product_data' product.id %}" class="text-decoration-none">{{ product.get_name|default:"---" }}</a>
+        <a href="{% url 'lfs_manage_product_data' product.id %}" class="text-decoration-none">
+            <i class="bi {% if product.is_variant %}bi-box-seam{% elif product.is_product_with_variants %}bi-collection{% elif product.is_configurable_product %}bi-gear{% else %}bi-box{% endif %} me-2" aria-hidden="true"></i>{{ product.get_name|default:"---" }}</a>
         <span class="badge text-bg-success" data-new-badge hidden>{% trans "New" %}</span>
         <span class="badge text-bg-danger" data-removed-badge hidden>{% trans "Will be removed" %}</span>
+        {% if product.is_variant %}
+            <div class="small text-muted">{% for property in product.get_variant_properties %}{{ property.title }}: {{ property.value }}{% if property.unit %} {{ property.unit|safe }}{% endif %}{% if not forloop.last %}, {% endif %}{% endfor %}</div>
+        {% endif %}
     </td>
     <td class="small text-muted">{{ product.get_sku|default:"---" }}</td>
     <td class="text-center align-middle">

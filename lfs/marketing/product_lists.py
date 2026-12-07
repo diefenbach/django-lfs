@@ -2,18 +2,39 @@
 
 Both lists store one entry per product with a position. The management saves a list as a whole: the products in their
 new order, from which entries are added, removed and renumbered (10, 20, 30, ...). Ids come from requests: they are
-checked first, and ``InvalidIds`` is raised without changing anything when one does not fit.
+checked first, and ``InvalidIds`` is raised without changing anything when one does not fit. The products to pick
+from are offered in the order of the names the shop shows (``by_shown_name``).
 """
 
 from collections.abc import Callable, Iterable
 
 from django.db import transaction
+from django.db.models import Case, F, QuerySet, Value, When
+from django.db.models.functions import Coalesce, Replace
 
 from lfs.catalog.models import Product
+from lfs.catalog.settings import VARIANT
 from lfs.marketing.models import FeaturedProduct, Topseller
 
 ProductList = type[Topseller] | type[FeaturedProduct]
 Entry = Topseller | FeaturedProduct
+
+
+def by_shown_name(products: QuerySet[Product]) -> QuerySet[Product]:
+    """Order products by the name the shop shows (``Product.get_name``): a variant that takes its parent's name is
+    sorted by it, so it stands right after its parent, followed by the other variants in their position."""
+    parent_name = Coalesce(F("parent__name"), Value(""))
+    shown_name = Case(
+        When(sub_type=VARIANT, active_name=False, parent__isnull=False, then=F("parent__name")),
+        When(sub_type=VARIANT, then=Replace(F("name"), Value("%P"), parent_name)),
+        default=F("name"),
+    )
+    variant = Case(When(sub_type=VARIANT, then=Value(1)), default=Value(0))
+    return (
+        products.select_related("parent")
+        .annotate(shown_name=shown_name, is_variant_row=variant)
+        .order_by("shown_name", "is_variant_row", "variant_position", "pk")
+    )
 
 
 class InvalidIds(ValueError):

@@ -69,7 +69,7 @@ class ManageTopsellerView(PermissionRequiredMixin, TemplateView):
                 filters &= Q(categories__in=categories)
 
         # Get products (excluding already topseller ones)
-        products = Product.objects.filter(filters).exclude(pk__in=topseller_ids)
+        products = product_lists.by_shown_name(Product.objects.filter(filters).exclude(pk__in=topseller_ids))
         paginator = Paginator(products, 50)
 
         total = products.count()
