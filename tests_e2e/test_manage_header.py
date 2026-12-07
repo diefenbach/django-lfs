@@ -26,11 +26,14 @@ def test_quick_links_in_the_header_on_a_wide_window(manager_page: Page, shop) ->
     manager_page.goto("/manage/dashboard/")
     quick_links = manager_page.get_by_role("navigation", name="Quick links")
 
-    # Only their icons, so the header fits in every language; the name is the link's accessible name and tooltip.
+    # On a wide window there is room for the names next to the icons.
     for name in ("Orders", "Products", "Categories"):
         expect(quick_links.get_by_role("link", name=name)).to_be_visible()
-        expect(quick_links.get_by_role("link", name=name)).to_have_attribute("title", name)
-        expect(quick_links.get_by_text(name)).to_be_hidden()
+        expect(quick_links.get_by_text(name)).to_be_visible()
+    header = manager_page.locator("body > nav.navbar")
+    expect(header.get_by_text("Go to shop", exact=True)).to_be_visible()
+    expect(header.get_by_text("Help", exact=True)).to_be_visible()
+    expect(header.get_by_role("button", name="manager")).to_contain_text("manager")
 
     quick_links.get_by_role("link", name="Orders").click()
     expect(manager_page).to_have_url(re.compile(r"/manage/(orders|no-orders)"))
@@ -125,7 +128,7 @@ def test_the_header_fits_into_the_window_at_every_width(manager_page: Page, shop
     shop.name = "Gartenhaus & Co"
     shop.save()
     manager_page.goto("/manage/dashboard/")
-    for width in range(992, 1601, 8):
+    for width in range(992, 1921, 8):
         manager_page.set_viewport_size({"width": width, "height": 800})
         user_menu = manager_page.locator("body > nav.navbar .dropdown-menu-end").locator("..")
         right = user_menu.evaluate("element => element.getBoundingClientRect().right")

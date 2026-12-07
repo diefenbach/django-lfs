@@ -49,6 +49,15 @@
     }
 }
 
+// While the menus stand in one row but the window is narrower than 1600 pixels, Go to shop, the quick links, the help
+// and the user menu show only their icons (their names are tooltips): with the names the German header needs about
+// 1500 pixels.
+@media (min-width: 992px) and (max-width: 1599.98px) {
+    .lfs-header-label {
+        display: none;
+    }
+}
+
 // The header in the management's own colours (_palette.scss): pine with light links and a yellow
 // line. Only the navbar's own variables change, so its dropdown menus stay light.
 .lfs-manage-header {
