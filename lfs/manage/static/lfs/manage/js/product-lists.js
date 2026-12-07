@@ -143,50 +143,9 @@
         return table;
     }
 
-    // Copies of the other dragged rows that move along with the held one, so the list shows all of them where they
-    // will land: MultiDrag takes them out of the list while dragging and only puts them back on the drop.
-    let companions = [];
-
-    function companionOf(row) {
-        const clone = row.cloneNode(true);
-        clone.removeAttribute("data-id");
-        clone.classList.add("drag-companion");
-        clone.setAttribute("aria-hidden", "true");
-        clone.style.pointerEvents = "none";
-        clone.querySelectorAll("[name]").forEach(function (field) {
-            field.removeAttribute("name");
-        });
-        return clone;
-    }
-
-    /** Put the companions right above and below the held row, in the order of the dragged rows. */
-    function placeCompanions(item) {
-        const held = dragged.indexOf(item);
-        let previous = item;
-        companions.forEach(function (companion, index) {
-            if (index < held) {
-                item.parentNode.insertBefore(companion, item);
-            } else {
-                previous.after(companion);
-                previous = companion;
-            }
-        });
-    }
-
-    function onStart(evt) {
-        companions = dragged
-            .filter(function (row) {
-                return row !== evt.item;
-            })
-            .map(companionOf);
-        placeCompanions(evt.item);
-    }
-
-    /** Move the companions along, and keep the drop space below the rows: in an empty list SortableJS puts the dragged
-     * row after the last row there is, which is the drop space, so the preview would stand at the bottom instead of
-     * where the row lands. */
+    /** Keep the drop space below the rows: in an empty list SortableJS puts the dragged row after the last row there
+     * is, which is the drop space, so the preview would stand at the bottom instead of where the row lands. */
     function onChange(evt) {
-        placeCompanions(evt.item);
         const space = evt.to.querySelector("tr.drop-space");
         if (space && space.nextElementSibling) {
             evt.to.appendChild(space);
@@ -215,10 +174,6 @@
 
     function onEnd() {
         dragged = [];
-        companions.forEach(function (companion) {
-            companion.remove();
-        });
-        companions = [];
         if (dragImage) {
             dragImage.remove();
             dragImage = null;
@@ -319,7 +274,6 @@
                     animation: 150,
                     emptyInsertThreshold: 40,
                     onChoose: onChoose,
-                    onStart: onStart,
                     onChange: onChange,
                     setData: setData,
                     onEnd: onEnd,
