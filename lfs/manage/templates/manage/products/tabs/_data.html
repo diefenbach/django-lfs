@@ -1,7 +1,8 @@
 {% load i18n %}
 
 <div class="tab-pane show active" id="data-content" role="tabpanel" aria-labelledby="data-tab">
-    <form method="post" action="{% url 'lfs_manage_product_data' product.id %}{% if search_query %}?q={{ search_query|urlencode }}{% endif %}">
+    <form id="product-data-form" method="post" action="{% url 'lfs_manage_product_data' product.id %}{% if search_query %}?q={{ search_query|urlencode }}{% endif %}"
+          {% if form.sub_type and product.is_product_with_variants and product.variants.exists %}data-saved-sub-type="{{ product.sub_type }}" data-type-change-confirm-url="{% url 'lfs_manage_product_type_change' product.id %}"{% endif %}>
         {% csrf_token %}
         
         <fieldset class="mb-4 border border-dark rounded-2 px-3 py-1">
@@ -17,6 +18,24 @@
                     </div>
                 {% endif %}
             </div>
+            {% if form.sub_type %}
+                <div class="field mb-3">
+                    <label for="{{ form.sub_type.id_for_label }}" class="form-label">
+                        {{ form.sub_type.label }}
+                    </label>
+                    {{ form.sub_type }}
+                    {% if form.sub_type.errors %}
+                        <div class="invalid-feedback d-block">
+                            {{ form.sub_type.errors }}
+                        </div>
+                    {% elif type_change_unconfirmed %}
+                        {# Like a rejected save, so the save pill shows the values are not stored yet. #}
+                        <div class="invalid-feedback d-block">
+                            {% trans "Not saved yet: the change of the type needs your confirmation." %}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endif %}
         </fieldset>
 
         <fieldset class="mb-4 border border-dark rounded-2 px-3 py-1">
@@ -458,6 +477,20 @@
         {% include "manage/snippets/save_pill.html" %}
     </form>
     
+    {% if form.sub_type and product.is_product_with_variants and product.variants.exists %}
+        <script>
+            // Changing the type of a product with variants asks first in the shared modal (shared.js opens it once
+            // the confirmation is loaded); its button submits this form again with confirm_type_change.
+            document.getElementById("product-data-form").addEventListener("submit", (event) => {
+                const form = event.target;
+                if (form.elements.sub_type.value === form.dataset.savedSubType) return;
+                if (event.submitter && event.submitter.name === "confirm_type_change") return;
+                event.preventDefault();
+                htmx.ajax("GET", form.dataset.typeChangeConfirmUrl, {target: "#modal-body-lg", swap: "innerHTML"});
+            });
+        </script>
+    {% endif %}
+
     {% if product.is_variant %}
         <div class="alert alert-info mt-3">
             {% trans "You are editing a variant of a product." %}

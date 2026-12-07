@@ -5636,6 +5636,31 @@ msgid ""
 msgstr ""
 "Введите URL (https://…), путь в магазине (/page/…) или «mailto:» с адресом."
 
+#: manage/products/forms.py
+msgctxt "Product"
+msgid "Type"
+msgstr "Тип"
+
+#: manage/templates/manage/products/tabs/_data.html
+msgid "Not saved yet: the change of the type needs your confirmation."
+msgstr "Ещё не сохранено: смену типа нужно подтвердить."
+
+#: manage/templates/manage/products/change_type.html
+msgid "Change product type"
+msgstr "Изменить тип товара"
+
+#: manage/templates/manage/products/change_type.html
+#, python-format
+msgid "This product has %(counter)s variant. It stays stored but is no longer shown in the shop; switching back to \"Product with variants\" shows it again."
+msgid_plural "This product has %(counter)s variants. They stay stored but are no longer shown in the shop; switching back to \"Product with variants\" shows them again."
+msgstr[0] "У этого товара %(counter)s вариант. Он остаётся сохранённым, но больше не показывается в магазине; возврат к «Товар с вариантами» снова покажет его."
+msgstr[1] "У этого товара %(counter)s варианта. Они остаются сохранёнными, но больше не показываются в магазине; возврат к «Товар с вариантами» снова покажет их."
+msgstr[2] "У этого товара %(counter)s вариантов. Они остаются сохранёнными, но больше не показываются в магазине; возврат к «Товар с вариантами» снова покажет их."
+
+#: manage/templates/manage/products/change_type.html
+msgid "Change type"
+msgstr "Изменить тип"
+
 #: manage/templates/manage/dashboard/tiles/out_of_stock.html:8
 msgid "No product manages its stock amount."
 msgstr "Ни один товар не ведёт учёт остатков."

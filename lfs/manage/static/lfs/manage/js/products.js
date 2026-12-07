@@ -35,9 +35,13 @@ document.addEventListener('DOMContentLoaded', () => {
     scrollActiveProductIntoView();
 });
 
-document.addEventListener('htmx:afterSwap', () => {
+// Products and variants the sidebar loads into its list while one scrolls or opens a product leave the list where
+// it is; htmx fires this event on each product a page of the list brings.
+document.addEventListener('htmx:afterSwap', (event) => {
     initializeCheckboxSelectAllManagers();
-    scrollActiveProductIntoView();
+    if (!event.target.parentElement?.closest('#products-list')) {
+        scrollActiveProductIntoView();
+    }
 });
 /**
  * Categories tab of a product: shows the checked categories as chips (with an × that unchecks them), counts the
