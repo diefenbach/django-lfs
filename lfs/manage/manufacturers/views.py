@@ -119,6 +119,7 @@ class ManufacturerDataView(PermissionRequiredMixin, ManufacturerTabMixin, Update
     model = Manufacturer
     form_class = ManufacturerForm
     tab_name = "data"
+    help_anchor = "manufacturers-management-data"
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
 
@@ -146,6 +147,7 @@ class ManufacturerProductsView(PermissionRequiredMixin, ManufacturerTabMixin, Te
     """View for products tab of a Manufacturer."""
 
     tab_name = "products"
+    help_anchor = "manufacturers-management-products"
     template_name = "manage/manufacturers/manufacturer.html"
     permission_required = "core.manage_shop"
 
@@ -258,6 +260,7 @@ class ManufacturerSEOView(PermissionRequiredMixin, ManufacturerTabMixin, UpdateV
     model = Manufacturer
     fields = ["meta_title", "meta_description", "meta_keywords"]
     tab_name = "seo"
+    help_anchor = "manufacturers-management-seo"
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
 
@@ -276,6 +279,7 @@ class ManufacturerPortletsView(PermissionRequiredMixin, ManufacturerTabMixin, Te
     """View for portlets tab of a Manufacturer."""
 
     tab_name = "portlets"
+    help_anchor = "manufacturers-management-portlets"
     permission_required = "core.manage_shop"
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:

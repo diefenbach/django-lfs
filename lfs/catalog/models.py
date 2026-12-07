@@ -2,6 +2,7 @@ from html import unescape
 import math
 import sys
 import uuid
+from typing import TypedDict
 
 from django.contrib.contenttypes.fields import GenericForeignKey
 from django.contrib.contenttypes.fields import GenericRelation
@@ -459,6 +460,18 @@ class Category(models.Model):
         if self.get_template_name().startswith(CAT_CATEGORY_PATH):
             return CONTENT_CATEGORIES
         return CONTENT_PRODUCTS
+
+
+class DisplayedProperty(TypedDict):
+    """A property shown on the product page with its value, as returned by ``Product.get_displayed_properties``."""
+
+    name: str
+    title: str
+    value: str
+    position: int
+    unit: str
+    property_group: "PropertyGroup | None"
+    property_group_id: int
 
 
 class Product(models.Model):
@@ -1194,9 +1207,13 @@ class Product(models.Model):
         except KeyError:
             return None
 
-    def get_displayed_properties(self):
+    def get_displayed_properties(self) -> list[DisplayedProperty]:
         """
         Returns properties with ``display_on_product`` is True.
+
+        Returns one entry per property and property group, ordered by group name and property position. Several
+        values of a select field are joined by ", " in the order of their options' positions; the entry takes the
+        position of its first value. Values of deleted options are left out. The result is cached.
         """
         from lfs.caching.utils import get_cache_group_id
 
@@ -1208,28 +1225,42 @@ class Product(models.Model):
         if properties:
             return properties
 
-        properties = []
-        for ppv in self.property_values.filter(
-            property__display_on_product=True, type=PROPERTY_VALUE_TYPE_DISPLAY
-        ).order_by("property_group__name", "property__position"):
+        ppvs = list(
+            self.property_values.filter(property__display_on_product=True, type=PROPERTY_VALUE_TYPE_DISPLAY)
+            .select_related("property", "property_group")
+            .order_by("property_group__name", "property__position")
+        )
+        option_ids = set()
+        for ppv in ppvs:
             if ppv.property.is_select_field:
                 try:
-                    po = PropertyOption.objects.get(pk=int(float(ppv.value)))
-                except (PropertyOption.DoesNotExist, ValueError):
-                    continue
-                else:
-                    value = po.name
-                    position = po.position
-            else:
-                value = ppv.value
-                position = 1
+                    option_ids.add(int(float(ppv.value)))
+                except ValueError:
+                    pass
+        options = PropertyOption.objects.in_bulk(option_ids)
 
+        # (property group id, property id) -> the property's first value and its values with their sort keys
+        grouped: dict[tuple[int | None, int], tuple[ProductPropertyValue, list[tuple[tuple[int, int], str]]]] = {}
+        for ppv in ppvs:
+            if ppv.property.is_select_field:
+                try:
+                    po = options[int(float(ppv.value))]
+                except (KeyError, ValueError):
+                    continue
+                sort_key, value = (po.position, po.pk), po.name
+            else:
+                sort_key, value = (1, 0), ppv.value
+            grouped.setdefault((ppv.property_group_id, ppv.property_id), (ppv, []))[1].append((sort_key, value))
+
+        properties: list[DisplayedProperty] = []
+        for ppv, entries in grouped.values():
+            entries.sort()
             properties.append(
                 {
                     "name": ppv.property.name,
                     "title": ppv.property.title,
-                    "value": value,
-                    "position": (ppv.property.position * 1000) + position,
+                    "value": ", ".join(value for _, value in entries),
+                    "position": (ppv.property.position * 1000) + entries[0][0][0],
                     "unit": ppv.property.unit,
                     "property_group": ppv.property_group,
                     "property_group_id": ppv.property_group_id if ppv.property_group else 0,

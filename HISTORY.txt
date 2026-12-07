@@ -29,6 +29,10 @@ Changed
   shows the German management), one for every page and tab the user documentation describes, and a short video of
   customizing the dashboard. ``bin/screenshots`` takes them all.
 
+* Management: the Help link leads to the section of the documentation that describes the open tab (for instance
+  the Stock tab of a product), not only to the top of the page. The Carousel tab of the preferences, which the docs
+  do not describe yet, still opens the page.
+
 * Management: the Properties tab of a product is saved at once with the save bar, like the other tabs with fields:
   property groups and the values of their properties together, and ``Cancel`` discards all changes. Property groups
   are added by searching for them (``Add property group``) instead of a list that needed Ctrl/Cmd, and listed with
@@ -54,6 +58,10 @@ Changed
 * Management: on the Topseller and Featured pages, the products are sorted by the name the shop shows, so variants
   that take their parent's name follow their parent instead of standing at the top; an icon tells the kind of product,
   and variants show their options. Variants right under their parent are indented, in the list too.
+* Shop: several displayed values of one property are shown in one line, separated by commas in the order of the
+  options (e.g. "DIN Richtung: links, rechts"), on the product page, in the cart and in the order mail, instead of one
+  line per value. ``Product.get_displayed_properties()`` returns one entry per property and group with the joined
+  value and reads the options with one query.
 
 Fixed
 

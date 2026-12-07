@@ -108,6 +108,7 @@ class PaymentMethodDataView(PermissionRequiredMixin, PaymentMethodTabMixin, Upda
     model = PaymentMethod
     form_class = PaymentMethodForm
     tab_name = "data"
+    help_anchor = "payment-methods-management-data"
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
 
@@ -131,6 +132,7 @@ class PaymentMethodCriteriaView(PermissionRequiredMixin, PaymentMethodTabMixin, 
     """View for criteria tab of a Payment Method."""
 
     tab_name = "criteria"
+    help_anchor = "payment-methods-management-criteria"
     template_name = "manage/payment_methods/payment_method.html"
     permission_required = "core.manage_shop"
 
@@ -188,6 +190,7 @@ class PaymentMethodPricesView(PermissionRequiredMixin, PaymentMethodTabMixin, Te
     """View for prices tab of a Payment Method."""
 
     tab_name = "prices"
+    help_anchor = "payment-methods-management-prices"
     template_name = "manage/payment_methods/payment_method.html"
     permission_required = "core.manage_shop"
 

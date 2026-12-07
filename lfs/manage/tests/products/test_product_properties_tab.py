@@ -280,7 +280,7 @@ class TestSave:
         assert response["Location"] == tab_url(product)
         assert messages_of(response) == ["Properties have been updated."]
         shown = sorted((p["title"], p["value"]) for p in product.get_displayed_properties())
-        assert shown == [("Colour", "Blue"), ("Colour", "Red"), ("Material", "Wool"), ("Weight", "250")]
+        assert shown == [("Colour", "Red, Blue"), ("Material", "Wool"), ("Weight", "250")]
         filters = {
             "select-filter": {"c": {"property_group_id": clothes.id, "property_id": colour.id, "value": str(blue.id)}},
             "number-filter": {"w": {"property_group_id": clothes.id, "property_id": weight.id, "value": (5, 10)}},

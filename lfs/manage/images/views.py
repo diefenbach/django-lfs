@@ -62,6 +62,7 @@ class ImagesListView(PermissionRequiredMixin, ImagesTabMixin, TemplateView):
     permission_required = "core.manage_shop"
     template_name = "manage/images/images.html"
     tab_name = "list"
+    help_anchor = "global-images-management-list"
     paginate_by = 50
 
     def get_queryset(self):
@@ -241,3 +242,4 @@ class ImagesUploadView(PermissionRequiredMixin, ImagesTabMixin, TemplateView):
     permission_required = "core.manage_shop"
     template_name = "manage/images/images.html"
     tab_name = "upload"
+    help_anchor = "global-images-management-upload"

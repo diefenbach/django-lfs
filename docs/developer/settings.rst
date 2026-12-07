@@ -141,6 +141,12 @@ LFS_DOCS
     ``"https://docs.django-lfs.com/"``; ``""`` hides the help link. With the default and German as the active
     language, the link leads to the German docs (``https://docs.django-lfs.com/de/``).
 
+    The link opens the page of the docs that describes the open management page, and on a page with tabs the
+    section of the open tab. A management template names its page in ``{% block help_link %}`` (for instance
+    ``user/management/catalog/products.html``); a tab view names the section in its attribute ``help_anchor``, the
+    id Sphinx gives the section's label (``.. _products_management_stock:`` becomes ``products-management-stock``).
+    ``help_anchor = None`` leads to the top of the page.
+
 LFS_FORCE_INTEGER_QUANTITY
     If True, quantities in the cart are always whole numbers, also for products whose quantity field allows
     decimals. The default value is ``False``.

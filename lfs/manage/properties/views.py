@@ -126,6 +126,7 @@ class PropertyDataView(PermissionRequiredMixin, PropertyNavigationMixin, UpdateV
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
     tab_name = "data"
+    help_anchor = "properties-management-data"
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
         """Adds the field types whose settings the page shows when they are chosen in the form."""
@@ -348,6 +349,7 @@ class PropertyGroupsView(PermissionRequiredMixin, PropertyNavigationMixin, Templ
 
     permission_required = "core.manage_shop"
     tab_name = "property_groups"
+    help_anchor = "properties-management-property-groups"
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
         """Adds the groups of the property."""
@@ -364,6 +366,7 @@ class PropertyProductsView(PermissionRequiredMixin, PropertyNavigationMixin, Tem
 
     permission_required = "core.manage_shop"
     tab_name = "products"
+    help_anchor = "properties-management-products"
     paginate_by = 25
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
