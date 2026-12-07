@@ -41,18 +41,18 @@
     }
 }
 
-// The header from lg (992px), where the menus stand in one row, to xl: narrower links, so the menus, quick links,
-// help and user menu fit into the window also in languages with long menu names.
+// The header from lg (992px), where the menus stand in one row, to xl: narrower links, so the menus, help and user
+// menu fit into the window also in languages with long menu names.
 @media (min-width: 992px) and (max-width: 1199.98px) {
     .navbar {
         --bs-navbar-nav-link-padding-x: 0.15rem;
     }
 }
 
-// While the menus stand in one row but the window is narrower than 1800 pixels, Go to shop, the quick links, the help
-// and the user menu show only their icons (their names are tooltips): with the names and a long shop name the German
-// header needs about 1650 pixels, and about 1730 with the wider fonts of Linux.
-@media (min-width: 992px) and (max-width: 1799.98px) {
+// While the menus stand in one row but the window is narrower than 1400 pixels, the help and the user menu show only
+// their icons (their names are tooltips): with the names and a long shop name the German header needs about 1270
+// pixels, and about 1320 with the wider fonts of Linux.
+@media (min-width: 992px) and (max-width: 1399.98px) {
     .lfs-header-label {
         display: none;
     }
@@ -72,10 +72,6 @@
     background-color: palette.$manage-pine;
     border-bottom: 3px solid palette.$manage-yellow;
 
-    .navbar-text {
-        color: palette.$manage-on-pine;
-    }
-
     // Icons in the middle of the line, level with the menus' names: on their own an icon sits on the text's
     // baseline, higher in one link than in another.
     // A name never breaks into two lines; the shop's name gives way instead.
@@ -86,12 +82,6 @@
     .nav-link:has(> .bi) {
         display: flex;
         align-items: center;
-    }
-
-    // The arrow of Go to shop has its weight in the square at the bottom and only a thin tip at the top, so centred
-    // it looks lower than its neighbours; lift it a little.
-    .bi-box-arrow-up-right {
-        transform: translateY(-1px);
     }
 }
 

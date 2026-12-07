@@ -424,7 +424,7 @@
     --bs-navbar-nav-link-padding-x: 0.15rem;
   }
 }
-@media (min-width: 992px) and (max-width: 1799.98px) {
+@media (min-width: 992px) and (max-width: 1399.98px) {
   .lfs-header-label {
     display: none;
   }
@@ -441,18 +441,12 @@
   background-color: #12332e;
   border-bottom: 3px solid #f2c230;
 }
-.lfs-manage-header .navbar-text {
-  color: #c3d0c8;
-}
 .lfs-manage-header .nav-link {
   white-space: nowrap;
 }
 .lfs-manage-header .nav-link:has(> .bi) {
   display: flex;
   align-items: center;
-}
-.lfs-manage-header .bi-box-arrow-up-right {
-  transform: translateY(-1px);
 }
 
 .lfs-manage-footer {

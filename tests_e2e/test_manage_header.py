@@ -1,6 +1,6 @@
-"""The management's header: it stays at the top of the window while a long page scrolls, carries quick links to the
-most used areas (icons only while the menus stand in one row, with text in the toggle of a narrow window) and fits
-into the window at every width."""
+"""The management's header: it stays at the top of the window while a long page scrolls, names the shop with a link
+to it, shows the names of the help and the user menu only where there is room for them, and fits into the window at
+every width."""
 
 import re
 
@@ -21,44 +21,24 @@ def test_header_stays_at_the_top_while_the_page_scrolls(manager_page: Page, shop
     assert header.is_visible()
 
 
-def test_quick_links_in_the_header_on_a_wide_window(manager_page: Page, shop) -> None:
-    manager_page.set_viewport_size({"width": 1900, "height": 800})
+def test_help_and_user_menu_show_their_names_on_a_wide_window(manager_page: Page, shop) -> None:
+    manager_page.set_viewport_size({"width": 1400, "height": 800})
     manager_page.goto("/manage/dashboard/")
-    quick_links = manager_page.get_by_role("navigation", name="Quick links")
-
-    # On a wide window there is room for the names next to the icons.
-    for name in ("Orders", "Products", "Categories"):
-        expect(quick_links.get_by_role("link", name=name)).to_be_visible()
-        expect(quick_links.get_by_text(name)).to_be_visible()
     header = manager_page.locator("body > nav.navbar")
-    expect(header.get_by_text("Go to shop", exact=True)).to_be_visible()
+
     expect(header.get_by_text("Help", exact=True)).to_be_visible()
     expect(header.get_by_role("button", name="manager")).to_contain_text("manager")
-
-    quick_links.get_by_role("link", name="Orders").click()
-    expect(manager_page).to_have_url(re.compile(r"/manage/(orders|no-orders)"))
-
-
-def test_quick_links_show_only_icons_on_a_medium_window(manager_page: Page, shop) -> None:
-    manager_page.set_viewport_size({"width": 1050, "height": 800})
-    manager_page.goto("/manage/dashboard/")
-    quick_links = manager_page.get_by_role("navigation", name="Quick links")
-
-    # The name stays the link's accessible name and its tooltip, only the text is hidden.
-    expect(quick_links.get_by_role("link", name="Products")).to_be_visible()
-    expect(quick_links.get_by_text("Products")).to_be_hidden()
 
 
 def test_menu_folds_into_a_toggle_on_a_narrow_window(manager_page: Page, shop) -> None:
     manager_page.set_viewport_size({"width": 800, "height": 800})
     manager_page.goto("/manage/dashboard/")
-    quick_links = manager_page.get_by_role("navigation", name="Quick links")
+    dashboard = manager_page.locator("body > nav.navbar").get_by_role("link", name="Dashboard", exact=True)
 
-    expect(quick_links.get_by_role("link", name="Products")).to_be_hidden()
+    expect(dashboard).to_be_hidden()
     manager_page.get_by_role("button", name="Toggle navigation").click()
 
-    expect(quick_links.get_by_role("link", name="Products")).to_be_visible()
-    expect(quick_links.get_by_text("Products")).to_be_visible()
+    expect(dashboard).to_be_visible()
 
 
 def test_help_and_user_menu_stand_at_the_right_edge(manager_page: Page, shop) -> None:
@@ -66,13 +46,13 @@ def test_help_and_user_menu_stand_at_the_right_edge(manager_page: Page, shop) ->
     manager_page.goto("/manage/dashboard/")
     help_link = manager_page.get_by_role("link", name=re.compile("^Help"))
     user_menu = manager_page.get_by_role("button", name="manager")
-    last_quick_link = manager_page.get_by_role("navigation", name="Quick links").get_by_role("link", name="Categories")
+    last_menu = manager_page.locator("body > nav.navbar").get_by_role("button", name="Utils")
 
     expect(help_link).to_be_visible()
     expect(help_link).to_have_attribute("target", "_blank")
     expect(user_menu).to_be_visible()
-    # Right of the quick links, with the user menu last, at the right edge of the header.
-    assert help_link.bounding_box()["x"] > last_quick_link.bounding_box()["x"]
+    # Right of the menus, with the user menu last, at the right edge of the header.
+    assert help_link.bounding_box()["x"] > last_menu.bounding_box()["x"] + last_menu.bounding_box()["width"]
     assert user_menu.bounding_box()["x"] > help_link.bounding_box()["x"]
     user_box = user_menu.bounding_box()
     assert user_box["x"] + user_box["width"] > 1300 - 60
@@ -155,14 +135,29 @@ def test_the_header_fits_into_the_window_at_every_width(manager_page: Page, shop
         assert wrapped == [], f"names break into two lines in a window {width} pixels wide: {wrapped}"
 
 
-def test_go_to_shop_and_the_user_menu_keep_their_names_as_icons(manager_page: Page, shop) -> None:
+def test_the_shop_name_leads_to_the_shop_in_a_new_tab(manager_page: Page, shop) -> None:
+    shop.name = "Gartenhaus & Co"
+    shop.save()
     manager_page.set_viewport_size({"width": 1300, "height": 800})
     manager_page.goto("/manage/dashboard/")
-    header = manager_page.locator("body > nav.navbar")
 
-    expect(header.get_by_role("link", name="Go to shop (opens in a new tab)")).to_be_visible()
-    expect(header.get_by_role("button", name="manager")).to_be_visible()
-    expect(header.get_by_text("Go to shop", exact=True)).to_be_hidden()
+    shop_link = manager_page.locator("body > nav.navbar").get_by_role(
+        "link", name="Gartenhaus & Co – Go to shop (opens in a new tab)"
+    )
+    expect(shop_link).to_be_visible()
+    with manager_page.expect_popup() as popup:
+        shop_link.click()
+    expect(popup.value).to_have_url(re.compile(r"^http://[^/]+/$"))
+    expect(manager_page).to_have_url(re.compile(r"/manage/dashboard/$"))  # the management stays open
+
+
+def test_the_user_menu_keeps_its_name_as_icon(manager_page: Page, shop) -> None:
+    manager_page.set_viewport_size({"width": 1300, "height": 800})
+    manager_page.goto("/manage/dashboard/")
+    user_menu = manager_page.locator("body > nav.navbar").get_by_role("button", name="manager")
+
+    expect(user_menu).to_be_visible()
+    expect(user_menu.get_by_text("manager")).to_be_hidden()
 
 
 def test_management_has_its_own_colours_not_those_of_the_shop_theme(manager_page: Page, shop) -> None:
