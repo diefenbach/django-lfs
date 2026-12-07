@@ -20,8 +20,8 @@ data fields in detail.
 .. _product_types_label:
 
 LFS provides three types of products: default products, configurable products and products with variants. The
-type is chosen when the product is added (``Subtype``) and cannot be changed later. They are described in more
-detail in the following sections.
+type is chosen when the product is added (``Subtype``) and can be changed later on the product's
+:ref:`Data tab <products_management_data>` (``Type``). They are described in more detail in the following sections.
 
 .. index:: single: Product; Default
 

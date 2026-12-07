@@ -5623,6 +5623,42 @@ msgstr "Il voucher non esiste."
 msgid "The voucher is reserved at the moment."
 msgstr "Il voucher è attualmente riservato."
 
+#: manage/products/forms.py
+msgctxt "Product"
+msgid "Type"
+msgstr "Tipo"
+
+#: manage/templates/manage/products/tabs/_data.html
+msgid "Not saved yet: the change of the type needs your confirmation."
+msgstr "Non ancora salvato: il cambio di tipo richiede la tua conferma."
+
+#: manage/templates/manage/products/change_type.html
+msgid "Change product type"
+msgstr "Cambia il tipo di prodotto"
+
+#: manage/templates/manage/products/change_type.html
+#, python-format
+msgid "This product has %(counter)s variant. It stays stored but is no longer shown in the shop; switching back to \"Product with variants\" shows it again."
+msgid_plural "This product has %(counter)s variants. They stay stored but are no longer shown in the shop; switching back to \"Product with variants\" shows them again."
+msgstr[0] "Questo prodotto ha %(counter)s variante. Resta salvata ma non viene più mostrata nel negozio; tornando a «Prodotto con varianti» viene mostrata di nuovo."
+msgstr[1] "Questo prodotto ha %(counter)s varianti. Restano salvate ma non vengono più mostrate nel negozio; tornando a «Prodotto con varianti» vengono mostrate di nuovo."
+
+#: manage/templates/manage/products/change_type.html
+msgid "Change type"
+msgstr "Cambia tipo"
+
+#: manage/templates/manage/dashboard/tiles/out_of_stock.html:8
+msgid "No product manages its stock amount."
+msgstr "Nessun prodotto gestisce la propria quantità di magazzino."
+
+#: manage/templates/manage/dashboard/dashboard.html:27
+msgid ""
+"Your layout is replaced by the default one: all tiles, in their default "
+"places and sizes."
+msgstr ""
+"Il tuo layout viene sostituito da quello predefinito: tutti i riquadri, "
+"nelle loro posizioni e dimensioni predefinite."
+
 #~ msgid "Default Shop Locale"
 #~ msgstr "Negozio locale di Default "
 

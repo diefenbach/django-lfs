@@ -7,8 +7,8 @@ Upgrade notes
 Below is a description of changes that are useful to know about when upgrading LFS to a newer version. The full
 list of changes is in the :doc:`release_notes`.
 
-Upgrading from 1.9.0 to 1.9.1
-=============================
+Upgrading from 1.11.0 to 1.11.1
+===============================
 
 #. The Topseller and Featured pages of the management save their list as a whole with the save pill. The URL names
    ``lfs_manage_add_topseller``, ``lfs_manage_delete_topseller`` and ``lfs_manage_sort_topseller`` (and the same for
@@ -16,6 +16,38 @@ Upgrading from 1.9.0 to 1.9.1
    ``lfs_manage_save_topseller`` and ``lfs_manage_save_featured``, which take the ids of all products of the list in
    their order as ``products``. The products on the left load more while scrolling instead of paging. Templates that
    override ``manage/topsellers/*`` or ``manage/featured/*`` need to be brought in line with the new ones.
+
+Upgrading from 1.10.0 to 1.11.0
+===============================
+
+#. The quick links to orders, products and categories moved from the header of the management into the new dashboard
+   tile ``Quick links``. Users who never customized their dashboard see it at once; the others switch it on under
+   ``Customize``. The shop name in the header now opens the shop in a new tab instead of ``Go to shop``. If your
+   project overrides ``manage/base.html``, move your changes to the new header.
+
+#. Dashboard tiles have a height in rows. A dashboard layout that a user customized before gets the default heights
+   (lists and charts two rows, the other tiles one): each of its rows becomes as high as its highest tile, and the
+   rows below move down accordingly, so tiles that were stretched next to a list or chart now leave free cells below
+   them. Nothing has to be migrated; the next change in the customize mode stores the heights. Users who never
+   customized their dashboard see the new default layout. The chart templates
+   (``manage/dashboard/tiles/revenue_per_day.html``, ``revenue_per_month.html``, ``orders_per_day.html``) mark their
+   chart with the class ``dashboard-chart`` so it fills its tile; keep it if your project overrides them.
+
+Upgrading from 1.9.0 to 1.10.0
+==============================
+
+#. Run ``python manage.py migrate``: LFS 1.10.0 adds a table for the dashboard settings of each user (``manage.0001``
+   and ``manage.0002``) and the field ``City`` to the shop (``core.0008``).
+
+#. The dashboard has a new tile ``Greeting`` at the top left. Users who never customized their dashboard see it at
+   once; the others switch it on under ``Customize``. Enter the shop's ``City`` under Shop › Preferences to see the
+   weather there; the dashboard then sends the name of the city to Open-Meteo (``open-meteo.com``).
+
+#. Each dashboard tile has its own template in ``manage/dashboard/tiles/``; ``manage/dashboard/dashboard.html`` only
+   includes ``manage/dashboard/tiles.html``, and ``manage/dashboard/revenue_tile.html`` is now
+   ``manage/dashboard/tiles/revenue.html``. The tiles stand on a grid (``manage/dashboard/grid.html``) that decides
+   their place and width, so a tile template has no column (``col-*``) of its own any more. If your project
+   overrides one of them, move your changes to the new templates.
 
 Upgrading from 1.8 to 1.9
 =========================

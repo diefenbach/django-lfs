@@ -88,6 +88,29 @@ Use your own CSS
 
 #. In production, run ``python manage.py collectstatic`` after every change of a static file.
 
+Change the colours
+==================
+
+The colours of the default theme live in one file, ``lfs/theme/static/lfs_theme/scss/_colors.scss``. Two builds
+read it:
+
+* the shop's Bootstrap and theme CSS (``lfs/theme/static/lfs_theme/vendor/bootstrap/bootstrap.min.css`` and
+  ``css/lfs_theme.css``);
+* the colours of the HTML mails (``lfs/theme/templates/lfs/mail/mail_colors.css``).
+
+After changing ``_colors.scss`` in a checkout of django-lfs, rebuild them, with Node.js installed::
+
+    $ cd lfs/theme && npm install && npm run build:css
+
+Keep the accent colours dark enough for white text: Bootstrap writes white on a button only when the contrast is at
+least 4.5:1, and black otherwise.
+
+.. note::
+
+    The colours are taken over when the CSS is built, not while the shop runs. They change the shop only: the
+    management has colours of its own (``lfs/manage/static/lfs/manage/scss/_palette.scss``), the same in every
+    shop.
+
 .. note::
 
     Templates you copy do not get the improvements of later LFS releases. Copy only the templates you really

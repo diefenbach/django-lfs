@@ -1,0 +1,9 @@
+// Bootstrap for the management in its own colours (_palette.scss), built into vendor/bootstrap/bootstrap.min.css (see
+// package.json). The management looks the same in every shop, whatever the colours of the shop's theme; the header
+// uses these colours too (_layout.scss).
+@use "palette" as *;
+
+$primary: $manage-pine;
+$link-color: $manage-link;
+
+@import "../../../../node_modules/bootstrap/scss/bootstrap";

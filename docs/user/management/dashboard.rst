@@ -14,25 +14,105 @@ The header
 
 The header at the top of every page of the management interface stays visible while a page scrolls.
 
-Menus
-    The areas of the management interface (``Shop``, ``Catalog``, ``Properties``, ...), the ``Dashboard`` and ``Go to
-    shop``, which opens the shop in a new tab.
+Shop name
+    At the left edge: the name of the shop (``Name`` in the :ref:`shop preferences <preferences_shop>`), so you see
+    which shop you manage, with an arrow icon after it. Click it to open the shop in a new tab. A long name is cut;
+    point at it to see it in full.
 
-Quick links
-    Links to ``Orders``, ``Products`` and ``Categories``. On a medium-wide window they show only their icons; the
-    name appears when you point at an icon.
+Menus
+    The areas of the management interface (``Shop``, ``Catalog``, ``Properties``, ...) and the ``Dashboard``.
 
 Help
-    At the right edge: opens the page of this documentation that describes the current page, in a new tab. In a
-    German management interface it opens the German documentation.
+    At the right edge, a question mark: opens the page of this documentation that describes the current page, in a
+    new tab. In a German management interface it opens the German documentation.
 
 User menu
-    At the right edge, with your user name: ``Logout`` logs you out and leads to the shop.
+    At the right edge, a person icon: ``Logout`` logs you out and leads to the shop.
 
-On a narrow window the header folds into a button that opens the menus and links.
+On a window from 1400 pixels wide the icons of the help and the user menu show their names. On a narrower one they
+show only their icons, so the header fits; point at an icon to see its name. On a narrow window the header folds
+into a button that opens the menus and links, with their names; the shop name stays beside it.
 
-To do
-=====
+Customizing the dashboard
+=========================
+
+Each user lays out their own dashboard: which tiles they see, where, how wide and how high; this changes only their
+own dashboard. On a wide screen (from 992 pixels, as on a laptop) the dashboard is a grid of four columns and rows of
+the same height, in which every tile has its place and takes one to four columns and one to three rows. Cells may
+stay free, and the tiles do not move up into them. A chart fills the height of its tile, and a list shows as many of
+its entries as fit into it; other content that does not fit can be scrolled inside the tile. On narrower screens the
+tiles follow each other in the order of the grid, row by row, each as high as its content: on a medium screen a tile
+of one column takes half the width and a wider one the whole width; on a small screen every tile takes the whole
+width.
+
+Until a user customizes it, the dashboard shows the tiles described below, except those marked "Off by default",
+which are off until you switch them on. The daily work comes first, the revenue below it. In the first two rows the
+greeting, the latest orders (two columns wide) and the open orders; in the third row the reviews to moderate, out of
+stock, the due rating mails and the quick links; in the fourth row the revenue of today, this month and this year and
+the average order value; in the fifth and sixth row the two charts side by side, each two columns wide. Tiles with a
+number take one row, the others two. No tile is stretched and no cell stays free.
+
+``Customize``
+    At the top right of the dashboard, where it stays while you scroll: switches into the customize mode. A sidebar on the right lists every tile
+    with a switch. On a wide screen the free cells of the grid are shown as tinted, dashed boxes, and the edges of
+    the tiles can be dragged.
+
+Finding a tile
+    Point at an entry in the sidebar, or move the keyboard focus to its switch: the entry gets a grey background, and
+    when the tile is switched on, a dashed frame marks it in the grid.
+
+Switching tiles on and off
+    In the sidebar. The dashboard changes at once: a tile you switch on goes into the first free cells it fits
+    into, row by row from the top left (into a new row at the bottom when there are none); the cells of a tile you
+    switch off stay free. The other tiles keep their place.
+
+Moving
+    Drag a tile by any place onto another tile or onto a free cell. Dropped on another tile, the two swap their
+    places and their sizes: a large tile dropped on a small one becomes small, and the small one large. Change the
+    sizes afterwards if you like. Dropped on a free cell, the tile keeps its size and stands there, and its old
+    cells stay free; a tile dropped so far to the right that it would reach out of the grid moves to the left until
+    it fits. A tile in its way moves into its old place if it fits there, or else to the next free cells behind its
+    own place. Every change is saved at once.
+
+Width
+    Drag the right or left edge of a tile (on a wide screen); the pointer turns into a double arrow there. A tile
+    one column wide at the left or right border of the grid has no edge to drag on that side, as it can neither
+    grow nor shrink there. The dragged edge reaches the column the pointer is in, and the other edge stays where it is;
+    a tile keeps at least one column. While you drag, a dashed frame shows the new width, and the tiles next to it
+    show what happens to them. A tile standing in the cells the dragged tile now takes gets narrower by the cells
+    it loses, and one that loses all its cells moves on to the next free cells behind its place, into a new row at
+    the bottom when there are none. The cells a tile no longer takes stay free.
+
+Height
+    Drag the bottom or top edge of a tile (on a wide screen); the pointer turns into a vertical double arrow there. A
+    tile one row high in the first row of the grid has no top edge, as it can neither grow nor shrink there. The
+    dragged edge reaches the row the pointer is in, and the other edge stays where it is: dragged up, the top edge
+    makes the tile grow into the rows above, dragged down it makes the tile shorter from the top. A tile takes one to
+    three rows. While you drag, a dashed frame shows the new height, and the tiles above or below it show what happens
+    to them, as for the width: a tile standing in the cells the dragged tile now takes gets lower by the rows it loses
+    (or narrower, when only some of its columns are covered), and one that loses all its cells, or would fall apart,
+    moves on to the next free cells behind its place.
+
+``Default``
+    At the bottom of the sidebar: restores the default tiles in their default places and sizes, and the threshold
+    of ``Low stock``, after you confirm it with ``Restore default``.
+
+``Done``
+    Leaves the customize mode, as does the Escape key. Everything is saved already.
+
+The tiles
+=========
+
+Greeting
+    Greets you by the time of day (good morning from 5:00, good afternoon from 11:00, good evening from 18:00) and
+    by your first name, or your user name when it is empty. Below it the weather at the shop's ``City`` (see
+    :ref:`Preferences <preferences>`): the temperature and the sky, from the free service
+    `Open-Meteo <https://open-meteo.com>`_, which gets the name of the city. The weather is fetched at most every
+    half hour; without a city, or when the service does not answer, the tile shows no weather. Under
+    ``To check today`` one line for each kind of task there is: orders to process, reviews to moderate, rating mails
+    due and products out of stock (the same figures as the tiles below). Click a line to see what it counts: the order list filtered by
+    ``Open orders``, the inactive reviews, the rating mails or the product list filtered by ``Out of stock`` (this
+    replaces the filter you set there before).
 
 Open orders
     The number of orders in each state that still needs you: ``Submitted``, ``Paid``, ``Prepared``,
@@ -46,15 +126,13 @@ Reviews to moderate
 
 Out of stock
     The number of products that manage their stock amount (``Manage stock amount`` on the product's stock tab) and
-    have a stock amount of zero or less. The tile is only shown when at least one product manages its stock.
-    ``Show products`` leads to the product list, which has no filter for the stock.
+    have a stock amount of zero or less; a product with variants counts once when one of its variants does. When no
+    product manages its stock, the tile says so instead. ``Show products`` leads to the product list filtered by ``Out of stock`` (this replaces the filter you set there
+    before).
 
 Due rating mails
     The number of orders that would get a rating mail now: closed for at least 14 days and without a rating mail.
     ``Show rating mails`` leads to :ref:`Rating Mails <rating_mails_management>`.
-
-How it is going
-===============
 
 Which orders count as revenue
     All orders except canceled ones and those whose payment failed or was flagged. Submitted orders count, as orders
@@ -71,23 +149,58 @@ Average order value this year
     The revenue of this year divided by the number of orders that count as revenue, compared with the same period
     of the previous year like the revenue. ``–`` without such orders.
 
-Revenue per day of the last 30 days
-    A column for each of the last 30 days, today on the right. The left axis shows the best day's revenue, half of it
-    and zero; the bottom axis shows every fifth day counted back from today. Hover over a column to see its day and
-    revenue, or open ``Show values`` for a table of all days.
+Revenue per day against the previous year
+    Two columns for each of the last 30 days, today on the right: the colored one is the day's revenue, the grey one
+    next to it the same date a year earlier. Today is compared with the same date a year earlier up to the same moment. The left axis shows
+    the best day of both years, half of it and zero; the bottom axis shows every fifth day counted back from today.
+    Hover over a day to see its date, its revenue and the previous year's, or open ``Show values`` for a table of
+    all days with the difference to the previous year in percent (``–`` when the previous year had no revenue that
+    day).
 
 Revenue per month against the previous year
-    A pair of columns for each of the last 12 months including this one: the blue column is the month's revenue, the
-    grey one next to it the same month a year earlier. This month runs up to now and is compared with the same month
-    a year earlier up to the same moment. Hover over a month or open ``Show values`` for a table of all months.
+    A pair of columns for each of the last 12 months including this one: the colored column is the month's revenue,
+    the grey one next to it the same month a year earlier. This month runs up to now and is compared with the same
+    month a year earlier up to the same moment. Hover over a month or open ``Show values`` for a table of all
+    months with the difference to the previous year in percent (``–`` when the previous year had no revenue in that
+    month).
 
-Lists
-=====
+Low stock
+    The 10 products with the least stock among those with a stock amount from 1 up to the threshold, least first.
+    Set the threshold below the list (``Stock amount up to``, 5 until you change it); it belongs to your dashboard.
+    Only active products and variants that manage their stock amount; products out of stock are in ``Out of
+    stock``, and a product with variants counts through its variants. Click a row to open the product. Off by
+    default.
+
+Orders per day against the previous year
+    Two columns for each of the last 30 days, today on the right: the colored one is the number of orders of the
+    day that count as revenue, the grey one next to it the same date a year earlier. Today is compared with the same
+    date a year earlier up to the same moment. The left axis shows the best day of both years, half of it and zero.
+    Hover over a day or open ``Show values`` for a table of all days with the difference to the previous year in
+    percent (``–`` when the previous year had no orders that day). Off by default.
 
 Latest orders
-    The 10 newest orders of any state with number, date, total and state. Click a number to open the order. The list
-    shows no customer data.
+    The 10 newest orders of any state with number, date, total and state. Click a row to open the order. The list shows
+    no customer data.
+
+Quick links
+    Links to :doc:`Orders <customer/orders>`, :doc:`Products <catalog/products>` and :doc:`Categories
+    <catalog/categories>`, the most used areas of the management interface.
 
 Top products of the last 30 days
     The 5 products sold most often in the last 30 days, by quantity, among orders that count as revenue. Products
-    with the same quantity are ordered by name. Click a product to open it.
+    with the same quantity are ordered by name. Click a row to open the product. Off by default.
+
+Latest reviews
+    The 5 newest reviews, active or not, with date, product, score (as stars) and state: ``Active`` or ``To
+    moderate``. Click a row to open the review. The list shows no customer data: neither the reviewer's name nor the
+    comment. Off by default.
+
+Shelf warmers: not sold for 90 days
+    The 5 products with the most stock that no order of the last 90 days contains (among orders that count as
+    revenue), most stock first, with their stock amount and when they sold last (``Never`` when they never sold).
+    Only active products and variants that manage their stock amount, have some, and exist for 90 days at least;
+    a product with variants counts through its variants. Click a row to open the product. Off by default.
+
+New customers of the last 30 days
+    The number of customers who registered in the shop in the last 30 days including today. Customers who order
+    without an account are not counted. ``Show customers`` leads to :doc:`Customers <customer/customers>`. Off by default.

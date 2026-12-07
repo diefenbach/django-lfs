@@ -21,22 +21,7 @@
                                   onsubmit="var s=document.getElementById('product-search'); var h=this.querySelector('input[name=q][type=hidden]'); if (s && h) h.value=s.value;">
                                 {% csrf_token %}
                                 <input type="hidden" name="q" value="{{ search_query }}">
-                                <div class="mb-2">
-                                    {{ filter_form.sub_type }}
-                                    {% if filter_form.sub_type.errors %}
-                                        <div class="invalid-feedback d-block">
-                                            {{ filter_form.sub_type.errors.0 }}
-                                        </div>
-                                    {% endif %}
-                                </div>
-                                <div class="mb-2">
-                                    {{ filter_form.price_calculator }}
-                                    {% if filter_form.price_calculator.errors %}
-                                        <div class="invalid-feedback d-block">
-                                            {{ filter_form.price_calculator.errors.0 }}
-                                        </div>
-                                    {% endif %}
-                                </div>
+                                {% include "manage/products/_filter_fields.html" %}
                                 <div class="btn-group d-flex mt-2">
                                     <button type="submit" class="btn btn-primary btn-sm">
                                         <i class="bi bi-check-circle me-1"></i>{% trans "Apply" %}
@@ -67,43 +52,7 @@
                             aria-label="{% trans 'Search products' %}">
                     </div>
                     <div id="products-list" class="list-group" hx-swap-oob="true">
-                        {% for p in products %}
-                            <div class="list-group-item p-0">
-                                <div class="d-flex justify-content-between align-items-center p-3 {% if p.id == product.id %}bg-primary text-white{% endif %}"{% if p.id == product.id %} id="active-product"{% endif %}>
-                                    <a class="d-flex align-items-center flex-grow-1 text-decoration-none {% if p.id == product.id %}text-white{% else %}text-dark{% endif %}"
-                                       href="{% url 'lfs_manage_product_data' p.id %}?q={{ search_query }}">
-                                        <i class="bi {% if p.is_standard %}bi-box{% elif p.is_product_with_variants %}bi-collection{% elif p.sub_type == '3' %}bi-gear{% else %}bi-box{% endif %} me-2"></i>
-                                        {{ p.get_name }}
-                                    </a>
-                                    {% if p.is_product_with_variants and p.variants.count > 0 %}
-                                        <div class="d-flex align-items-center ms-2">
-                                            <span class="badge bg-secondary me-2">{{ p.variants.count }}</span>
-                                            <button type="button"
-                                                    class="variant-toggle btn btn-sm p-0 border-0 bg-transparent {% if p.id == product.id %}text-white{% else %}text-dark{% endif %}"
-                                                    data-bs-toggle="collapse"
-                                                    data-bs-target="#variants-{{ p.id }}"
-                                                    aria-expanded="false"
-                                                    aria-controls="variants-{{ p.id }}">
-                                                <i class="bi bi-chevron-down"></i>
-                                            </button>
-                                        </div>
-                                    {% endif %}
-                                </div>
-                                {% if p.is_product_with_variants and p.variants.count > 0 %}
-                                    <div class="collapse{% for variant in p.variants.all %}{% if variant.id == product.id %} show{% endif %}{% endfor %}" id="variants-{{ p.id }}">
-                                        {% for variant in p.variants.all %}
-                                            <a class="list-group-item list-group-item-action d-flex align-items-center ps-4 text-muted small border-0 {% if variant.id == product.id %}bg-primary text-white{% endif %}"{% if variant.id == product.id %} id="active-product"{% endif %}
-                                               href="{% url 'lfs_manage_product_data' variant.id %}?q={{ search_query }}">
-                                                <i class="bi bi-box-seam me-2"></i>
-                                                {{ variant.get_name }}
-                                            </a>
-                                        {% endfor %}
-                                    </div>
-                                {% endif %}
-                            </div>
-                        {% empty %}
-                            <div class="text-muted small">{% trans "No products found." %}</div>
-                        {% endfor %}
+                        {% include "manage/products/_sidebar_products.html" %}
                     </div>
                 </div>                            
             </aside>

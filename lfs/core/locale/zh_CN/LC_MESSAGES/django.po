@@ -5532,6 +5532,39 @@ msgid ""
 "with an address."
 msgstr "请输入 URL（https://…）、商城内的路径（/page/…）或带地址的“mailto:”。"
 
+#: manage/products/forms.py
+msgctxt "Product"
+msgid "Type"
+msgstr "类型"
+
+#: manage/templates/manage/products/tabs/_data.html
+msgid "Not saved yet: the change of the type needs your confirmation."
+msgstr "尚未保存：更改类型需要您确认。"
+
+#: manage/templates/manage/products/change_type.html
+msgid "Change product type"
+msgstr "更改商品类型"
+
+#: manage/templates/manage/products/change_type.html
+#, python-format
+msgid "This product has %(counter)s variant. It stays stored but is no longer shown in the shop; switching back to \"Product with variants\" shows it again."
+msgid_plural "This product has %(counter)s variants. They stay stored but are no longer shown in the shop; switching back to \"Product with variants\" shows them again."
+msgstr[0] "此商品有 %(counter)s 个衍生商品。它们仍会保存，但不再在商店中显示；切换回“模板商品”后会再次显示。"
+
+#: manage/templates/manage/products/change_type.html
+msgid "Change type"
+msgstr "更改类型"
+
+#: manage/templates/manage/dashboard/tiles/out_of_stock.html:8
+msgid "No product manages its stock amount."
+msgstr "没有商品启用库存管理。"
+
+#: manage/templates/manage/dashboard/dashboard.html:27
+msgid ""
+"Your layout is replaced by the default one: all tiles, in their default "
+"places and sizes."
+msgstr "您的布局将被默认布局替换：所有磁贴都在其默认位置并采用默认大小。"
+
 #~ msgid "Invoice Phone"
 #~ msgstr "电话"
 

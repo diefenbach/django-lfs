@@ -11,6 +11,7 @@ from django.utils import formats
 from django.utils.translation import gettext_lazy as _
 
 from lfs.catalog.models import Product, PropertyGroup
+from lfs.catalog.settings import PRODUCT_WITH_VARIANTS, VARIANT
 from lfs.catalog.models import Property
 from lfs.catalog.models import PropertyOption
 
@@ -164,14 +165,21 @@ class Cart(models.Model):
 
     def get_items(self):
         """
-        Returns the items of the cart.
+        Returns the items of the cart whose products are active (see ``Product.is_active``); the others stay stored
+        but are neither shown nor ordered: a variant counts only while its product is active and still a product
+        with variants.
         """
         self._update_product_amounts()
         cache_key = "%s-cart-items-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, self.id)
         items = cache.get(cache_key)
         if items is None:
-            items = CartItem.objects.select_related().filter(cart=self, product__active=True)
-            # items = CartItem.objects.filter(cart=self)
+            items = CartItem.objects.select_related().filter(
+                models.Q(cart=self, product__active=True)
+                & (
+                    ~models.Q(product__sub_type=VARIANT)
+                    | models.Q(product__parent__active=True, product__parent__sub_type=PRODUCT_WITH_VARIANTS)
+                )
+            )
             cache.set(cache_key, items)
         return items
 

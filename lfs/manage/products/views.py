@@ -4,6 +4,8 @@ from urllib.parse import parse_qs, urlencode, urlparse
 from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
+from django.db.models import Count, OuterRef, Q, QuerySet, Subquery
+from django.db.models.functions import Coalesce
 from django.http import Http404, HttpRequest, HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
@@ -21,6 +23,7 @@ from lfs.catalog.models import (
     ProductPropertyValue,
     ProductsPropertiesRelation,
 )
+from lfs.catalog.settings import PRODUCT_WITH_VARIANTS
 from lfs.catalog.settings import VARIANT as PRODUCT_VARIANT
 from lfs.catalog.settings import PROPERTY_VALUE_TYPE_VARIANT, PROPERTY_VALUE_TYPE_FILTER, PROPERTY_SELECT_FIELD
 from lfs.catalog.settings import (
@@ -52,6 +55,21 @@ from lfs.manage import utils as manage_utils
 from lfs.caching.listeners import update_product_cache
 from lfs.core.signals import product_removed_property_group
 
+# The product list and the product pages (in their sidebar) each keep their own filters in the session.
+PRODUCT_LIST_FILTERS = "product-filters"
+PRODUCT_PAGE_FILTERS = "product-page-filters"
+
+# The product list beside the product pages (the sidebar) loads this many products at a time.
+SIDEBAR_PAGE_SIZE = 50
+
+
+def _sidebar_slice(products: "QuerySet[Product]", start: int, stop: int, next_page: int) -> Dict[str, Any]:
+    """Return the sidebar's ``products[start:stop]`` and ``next_page``, the page to load after them (None at the end
+    of the list)."""
+    rows = list(products[start : stop + 1])
+    size = stop - start
+    return {"products": rows[:size], "next_page": next_page if len(rows) > size else None}
+
 
 class ProductListView(PermissionRequiredMixin, TemplateView):
     """Shows a table view of all products with filtering and pagination."""
@@ -70,7 +88,7 @@ class ProductListView(PermissionRequiredMixin, TemplateView):
         filter_service = ProductFilterService()
 
         # Get filters from session
-        product_filters = self.request.session.get("product-filters", {})
+        product_filters = self.request.session.get(PRODUCT_LIST_FILTERS, {})
 
         # Filter products
         queryset = Product.objects.exclude(sub_type=PRODUCT_VARIANT).order_by("-creation_date")
@@ -102,6 +120,7 @@ class ProductListView(PermissionRequiredMixin, TemplateView):
                 "sub_type": product_filters.get("sub_type", ""),
                 "price_calculator": product_filters.get("price_calculator", ""),
                 "status": product_filters.get("status", ""),
+                "stock": product_filters.get("stock", ""),
             }
         )
 
@@ -210,34 +229,57 @@ class ProductTabMixin:
 
     def _get_product_filters(self) -> Dict[str, Any]:
         session = getattr(self.request, "session", None) or {}
-        product_filters = session.get("product-filters", {})
+        product_filters = session.get(PRODUCT_PAGE_FILTERS, {})
         if not isinstance(product_filters, dict):
             return {}
         return product_filters
 
     def _get_filter_form(self, product_filters: Dict[str, Any]) -> ProductFilterForm:
+        # Own ids, as the product's form beside it has fields of the same names (name, sku, price_calculator).
         return ProductFilterForm(
+            auto_id="id_filter_%s",
             initial={
                 "name": product_filters.get("name", ""),
                 "sku": product_filters.get("sku", ""),
                 "sub_type": product_filters.get("sub_type", ""),
                 "price_calculator": product_filters.get("price_calculator", ""),
                 "status": product_filters.get("status", ""),
-            }
+                "stock": product_filters.get("stock", ""),
+            },
         )
 
-    def _get_products_queryset(self):
+    def _get_products_queryset(self) -> "QuerySet[Product]":
+        """Return the products of the sidebar: no variants, matching the search query (``q``) and the stored filters,
+        by name, each with the number of its variants (``variant_count``)."""
         q = self.request.GET.get("q", "").strip()
-        # Get all non-variant products (standard, product_with_variants, configurable)
-        # Prefetch variants to avoid N+1 queries
-        qs = Product.objects.exclude(sub_type=PRODUCT_VARIANT).prefetch_related("variants").order_by("name")
+        variant_count = (
+            Product.objects.filter(parent=OuterRef("pk"))
+            .order_by()
+            .values("parent")
+            .annotate(n=Count("pk"))
+            .values("n")
+        )
+        qs = Product.objects.exclude(sub_type=PRODUCT_VARIANT).annotate(
+            variant_count=Coalesce(Subquery(variant_count), 0)
+        )
         if q:
-            from django.db.models import Q
-
             qs = qs.filter(Q(name__icontains=q) | Q(sku__icontains=q))
 
         filter_service = ProductFilterService()
-        return filter_service.filter_products(qs, self._get_product_filters())
+        return filter_service.filter_products(qs, self._get_product_filters()).order_by("name", "id")
+
+    def _get_sidebar_context(self, product: Product) -> Dict[str, Any]:
+        """Return the sidebar's products up to the page that lists ``product`` (its base product for a variant), the
+        page to load after them, and the variants of the base product of an open variant, which the sidebar shows
+        opened."""
+        products = self._get_products_queryset()
+        listed = product.parent if product.is_variant() and product.parent_id else product
+        pages = 1
+        if products.filter(pk=listed.pk).exists():
+            before = products.filter(Q(name__lt=listed.name) | Q(name=listed.name, pk__lt=listed.pk)).count()
+            pages = before // SIDEBAR_PAGE_SIZE + 1
+        open_variants = list(listed.variants.all()) if listed != product else []
+        return {**_sidebar_slice(products, 0, pages * SIDEBAR_PAGE_SIZE, pages + 1), "open_variants": open_variants}
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
         ctx = super().get_context_data(**kwargs)
@@ -249,12 +291,48 @@ class ProductTabMixin:
                 "active_tab": self.tab_name,
                 "tabs": self._get_tabs(product),
                 "addon_tab": get_product_tab(self.tab_name),
-                "products": self._get_products_queryset(),
+                **self._get_sidebar_context(product),
                 "search_query": self.request.GET.get("q", ""),
                 "filter_form": self._get_filter_form(product_filters),
             }
         )
         return ctx
+
+
+class ProductSidebarView(PermissionRequiredMixin, ProductTabMixin, TemplateView):
+    """Returns a further page (``page``) of the product list beside the product pages, loaded when the end of the
+    list scrolls into view. It follows the search query (``q``) and the stored filters like the list does; ``id`` is
+    the open product. Raises Http404 for a page that is not a number."""
+
+    permission_required = "core.manage_shop"
+    template_name = "manage/products/_sidebar_products.html"
+
+    def get_context_data(self, **kwargs) -> Dict[str, Any]:
+        """Return the products of the page, the page after it, and what their links keep (search query, open
+        product)."""
+        try:
+            page = max(int(self.request.GET.get("page", "1")), 1)
+        except ValueError:
+            raise Http404("No such page")
+        start = (page - 1) * SIDEBAR_PAGE_SIZE
+        return {
+            "product": self.get_product(),
+            "search_query": self.request.GET.get("q", ""),
+            **_sidebar_slice(self._get_products_queryset(), start, start + SIDEBAR_PAGE_SIZE, page + 1),
+        }
+
+
+class ProductSidebarVariantsView(PermissionRequiredMixin, TemplateView):
+    """Returns the variants of the product ``id`` for the product list beside the product pages, loaded when the
+    product is opened there. The links keep the search query (``q``)."""
+
+    permission_required = "core.manage_shop"
+    template_name = "manage/products/_sidebar_variants.html"
+
+    def get_context_data(self, **kwargs) -> Dict[str, Any]:
+        """Return the product's variants and the search query."""
+        parent = get_object_or_404(Product, pk=self.kwargs["id"])
+        return {"variants": parent.variants.all(), "product": None, "search_query": self.request.GET.get("q", "")}
 
 
 class ProductAddonTabView(PermissionRequiredMixin, View):
@@ -291,9 +369,24 @@ class ProductDataView(PermissionRequiredMixin, ProductTabMixin, UpdateView):
         return VariantDataForm if is_variant else ProductDataForm
 
     def form_valid(self, form):
+        """Save the product, unless its type changes away from "Product with variants" while it has variants and
+        the manager has not confirmed that: then show the page again with a hint, storing nothing.
+
+        The page asks in a dialog before it sends such a change (ProductTypeChangeConfirmView); this check guards a
+        post without it. The variants stay stored in any case, so switching back shows them again.
+        """
+        if self._type_change_needs_confirmation(form):
+            # The form changed the product in memory; the page around it shows the stored one.
+            self.object = self.get_object()
+            return self.render_to_response(self.get_context_data(form=form, type_change_unconfirmed=True))
         response = super().form_valid(form)
         messages.success(self.request, _("Product data has been saved."))
         return response
+
+    def _type_change_needs_confirmation(self, form: ProductDataForm | VariantDataForm) -> bool:
+        if "sub_type" not in form.changed_data or self.request.POST.get("confirm_type_change"):
+            return False
+        return form.initial["sub_type"] == PRODUCT_WITH_VARIANTS and self.object.variants.exists()
 
     def get_success_url(self) -> str:
         url = reverse("lfs_manage_product_data", kwargs={"id": self.object.pk})
@@ -327,6 +420,21 @@ class ProductDataView(PermissionRequiredMixin, ProductTabMixin, UpdateView):
             url = reverse("lfs_product", kwargs={"slug": product.slug})
             return HttpResponseRedirect(url)
         return super().get(request, *args, **kwargs)
+
+
+class ProductTypeChangeConfirmView(PermissionRequiredMixin, TemplateView):
+    """Asks in the shared modal whether the type of a product with variants should change, naming the number of
+    its variants; its button submits the data tab's form with the confirmation."""
+
+    template_name = "manage/products/change_type.html"
+    permission_required = "core.manage_shop"
+
+    def get_context_data(self, **kwargs: Any) -> Dict[str, Any]:
+        """Add the product and the number of its variants."""
+        context = super().get_context_data(**kwargs)
+        product = get_object_or_404(Product, pk=self.kwargs["id"])
+        context.update(product=product, variants=product.variants.count())
+        return context
 
 
 class ProductStockView(PermissionRequiredMixin, ProductTabMixin, UpdateView):
@@ -1653,17 +1761,24 @@ def _url_with_search_query(request, url: str) -> str:
     return url
 
 
+def _filters_key(kwargs: Dict[str, Any]) -> str:
+    """Return the session key of the filters a filter view changes: those of the product pages when it was called
+    for a product (``id``), else those of the product list."""
+    return PRODUCT_PAGE_FILTERS if "id" in kwargs else PRODUCT_LIST_FILTERS
+
+
 class ApplyProductFiltersView(PermissionRequiredMixin, FormView):
     """Handles filter form submissions and redirects back to product view."""
 
     permission_required = "core.manage_shop"
     form_class = ProductFilterForm
 
-    FILTER_KEYS = ("name", "sku", "sub_type", "price_calculator", "status")
+    FILTER_KEYS = ("name", "sku", "sub_type", "price_calculator", "status", "stock")
 
     def form_valid(self, form):
         """Save submitted filters to session and redirect."""
-        filters = dict(self.request.session.get("product-filters") or {})
+        session_key = _filters_key(self.kwargs)
+        filters = dict(self.request.session.get(session_key) or {})
         submitted_data = getattr(form, "data", None)
 
         for key in self.FILTER_KEYS:
@@ -1677,7 +1792,7 @@ class ApplyProductFiltersView(PermissionRequiredMixin, FormView):
             else:
                 filters.pop(key, None)
 
-        self.request.session["product-filters"] = filters
+        self.request.session[session_key] = filters
 
         # Determine redirect URL based on current context
         if "id" in self.kwargs:
@@ -1703,8 +1818,7 @@ class ResetProductFiltersView(PermissionRequiredMixin, RedirectView):
 
     def get_redirect_url(self, *args, **kwargs):
         """Reset filters and redirect."""
-        if "product-filters" in self.request.session:
-            del self.request.session["product-filters"]
+        self.request.session.pop(_filters_key(self.kwargs), None)
 
         # Determine redirect URL based on current context
         if "id" in self.kwargs:

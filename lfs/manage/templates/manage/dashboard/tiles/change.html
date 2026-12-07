@@ -1,0 +1,2 @@
+{# The change against the previous year in whole percent (``change``), green when it grew; – without a previous year. #}
+{% if change is not None %}<span class="badge {% if change >= 0 %}bg-success-subtle text-success{% else %}bg-danger-subtle text-danger{% endif %}">{% if change > 0 %}+{% endif %}{{ change }} %</span>{% else %}–{% endif %}

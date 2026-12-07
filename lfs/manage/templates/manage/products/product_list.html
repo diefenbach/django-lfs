@@ -17,46 +17,7 @@
                     <div class="card-body py-2">
                         <form method="post" action="{% url 'lfs_apply_product_filters_list' %}">
                             {% csrf_token %}
-                            <div class="mb-2">
-                                {{ filter_form.name }}
-                                {% if filter_form.name.errors %}
-                                    <div class="invalid-feedback d-block">
-                                        {{ filter_form.name.errors.0 }}
-                                    </div>
-                                {% endif %}
-                            </div>
-                            <div class="mb-2">
-                                {{ filter_form.sku }}
-                                {% if filter_form.sku.errors %}
-                                    <div class="invalid-feedback d-block">
-                                        {{ filter_form.sku.errors.0 }}
-                                    </div>
-                                {% endif %}
-                            </div>
-                            <div class="mb-2">
-                                {{ filter_form.sub_type }}
-                                {% if filter_form.sub_type.errors %}
-                                    <div class="invalid-feedback d-block">
-                                        {{ filter_form.sub_type.errors.0 }}
-                                    </div>
-                                {% endif %}
-                            </div>
-                            <div class="mb-2">
-                                {{ filter_form.price_calculator }}
-                                {% if filter_form.price_calculator.errors %}
-                                    <div class="invalid-feedback d-block">
-                                        {{ filter_form.price_calculator.errors.0 }}
-                                    </div>
-                                {% endif %}
-                            </div>
-                            <div class="mb-2">
-                                {{ filter_form.status }}
-                                {% if filter_form.status.errors %}
-                                    <div class="invalid-feedback d-block">
-                                        {{ filter_form.status.errors.0 }}
-                                    </div>
-                                {% endif %}
-                            </div>
+                            {% include "manage/products/_filter_fields.html" %}
                             <div class="btn-group d-flex mt-2">
                                 <button type="submit" class="btn btn-primary btn-sm">
                                     <i class="bi bi-search me-1"></i>{% trans "Search" %}

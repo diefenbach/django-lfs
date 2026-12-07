@@ -1,8 +1,8 @@
 HISTORY
 =======
 
-1.9.1 (unreleased)
-==================
+1.11.1 (unreleased)
+===================
 
 Added
 
@@ -19,6 +19,120 @@ Added
 
 Changed
 
+* Theme: in the variant list of the product page a variant whose name differs from the product's name shows it in a
+  small line below its property values. The list no longer has a ``Name`` column when the names of the variants
+  differ.
+* Management: the empty Topseller and Featured lists no longer show a hint; they are the space to drop products on.
+* Management: on the Topseller and Featured pages, the categories to filter the products by can be searched by name
+  (Tom Select); each category shows the path of its parent categories. The page reads them with one query instead of
+  one per category.
+* Management: on the Topseller and Featured pages, the products are sorted by the name the shop shows, so variants
+  that take their parent's name follow their parent instead of standing at the top; an icon tells the kind of product,
+  and variants show their options. Variants right under their parent are indented, in the list too.
+
+Fixed
+
+* Management: in the product list beside the product pages, the open variant is written in white on its highlight;
+  before, its name stayed grey and could hardly be read on the dark green.
+* Management: saving the topsellers or featured products with unknown or repeated product ids is refused as a whole
+  instead of skipping them or causing a server error.
+
+Removed
+
+* Management: the checkboxes and the buttons "Add to Topseller", "Remove from Topseller", "Add to Featured
+  Products" and "Remove from Featured" of the Topseller and Featured pages, with their URLs
+  (``lfs_manage_add_topseller``, ``lfs_manage_delete_topseller``, ``lfs_manage_sort_topseller`` and the same for
+  ``featured``) and the scripts ``topseller.js`` and ``featured.js``. Both pages save their list with
+  ``lfs_manage_save_topseller`` and ``lfs_manage_save_featured``.
+
+1.11.0 (2026-12-07)
+===================
+
+Added
+
+* Management: the type of a product (Standard, Product with variants, Configurable product) can be changed on its
+  Data tab. Nothing is deleted: the variants of a product with variants stay stored, and switching back shows them
+  again. Before the type of a product with variants changes, the manager confirms it in a dialog that names the
+  number of variants.
+* Management: a dashboard tile ``Quick links`` with links to ``Orders``, ``Products`` and ``Categories``; it is
+  shown by default. Users who customized their dashboard before see it switched off and can switch it on in the
+  customize mode.
+* Management: dashboard tiles have a height of one to three rows, which each user changes in the customize mode by
+  dragging the top or bottom edge of a tile, as the width by its side edges. All rows of the grid are equally high; a chart
+  fills the height of its tile and a list shows as many entries as fit.
+* Management: in the customize mode of the dashboard, pointing at a switch in the sidebar (or focusing it with the
+  keyboard) marks its tile in the grid with a dashed frame.
+
+Changed
+
+* Management: a calmer header. The shop name at the left edge leads to the shop in a new tab, with an arrow icon
+  after it; ``Go to shop`` and the quick links are gone from the header (the quick links are now a dashboard tile).
+  The help and the user menu show their names on windows from 1400 pixels wide.
+* Management: a new default layout of the dashboard, the daily work first and the revenue below it: the greeting,
+  the latest orders and the open orders (two rows high) at the top, then a row with the reviews to moderate, out of
+  stock, the due rating mails and the quick links, a row with the revenue figures and the average order value, and the
+  two charts (two rows high) at the bottom; no tile is stretched and no cell stays free. The sidebar of the customize
+  mode lists the tiles in this order, each switch on a row of its own with a line between the rows. A layout
+  customized before gets the default heights: each of its rows becomes as high as its highest tile, and the tiles keep
+  their order and columns.
+* Management: the dashboard tile ``Out of stock`` is shown also when no product manages its stock amount, and then
+  says so; before, it stayed hidden although it was switched on.
+* Management: the management has colours of its own, the same in every shop: a pine header with a yellow line and a
+  pine footer, and pine as the accent of buttons and active states. It no longer takes the accent of the default
+  shop theme.
+* Shop: the variants of a product that is no longer a product with variants are not shown, found or sold: their
+  pages are not found, they cannot be added to the cart, the topseller portlet leaves them out, and the search no
+  longer finds the product through their texts. One already in a cart is left out of the cart and the order, as
+  the item of an inactive product is.
+* The featured products portlet leaves out inactive products (and variants of a product that is no longer a product
+  with variants).
+* Management: the product list beside the product pages shows 50 products at a time and loads the next ones when
+  the list is scrolled to its end, and loads the variants of a product when its arrow is clicked. Pages of shops
+  with many products open faster.
+
+Fixed
+
+* Shop: a variant in the cart whose product was deactivated is left out of the cart and the order; before, it could
+  still be ordered.
+* Management: on the Topseller and Featured Products pages, adding or removing products updates both lists at once:
+  an added product leaves the products list and a removed one comes back, and the products list keeps its search
+  and category filter. Before, only the right list changed until the page was reloaded.
+* Removing a topseller failed with a server error when the product was a variant whose parent product no longer
+  exists; such a variant now counts as having no categories.
+
+1.10.0 (2026-12-06)
+===================
+
+Added
+
+* Management: each user lays out their dashboard on a grid of four columns: which tiles they see, in which cell
+  and one to four columns wide; cells may stay free. ``Customize`` on the dashboard opens a sidebar with a switch
+  for every tile; the tiles can be dragged onto free cells or onto each other (they swap), and made wider or
+  narrower by dragging their left or right edge. ``Default`` restores the default layout. The layout is stored per
+  user in the new model ``lfs.manage.models.DashboardSettings`` (run ``migrate``). Tiles are entries of
+  ``lfs.manage.dashboard.tiles.TILES``; see the how-to "How to add a dashboard tile". The dashboard computes only the
+  tiles a user sees. By default all tiles but the top products and the new customers are shown, the two revenue
+  charts side by side.
+* Management: a dashboard tile "New customers of the last 30 days".
+* Management: a dashboard tile "Latest reviews": the 5 newest reviews with date, product, score and state.
+* Management: a dashboard tile "Shelf warmers": the 5 products with the most stock that did not sell for 90 days.
+* Management: a dashboard tile "Orders per day against the previous year", a chart of the last 30 days.
+* Management: a dashboard tile "Low stock": the 10 products with the least stock up to a threshold each user sets at
+  the tile (new field ``DashboardSettings.low_stock_threshold``, run ``migrate``).
+* Management: a dashboard tile "Greeting" at the top left: a greeting by the time of day, the weather at the shop's
+  new field ``City`` (from Open-Meteo, cached for half an hour) and what is to do today.
+* Management: the page scrolls while a dashboard tile is dragged near the top or bottom of the window.
+* Management: the Escape key leaves the customize mode of the dashboard.
+* Management: the order list can be filtered by the state "Open orders" (submitted, paid, prepared, payment failed
+  or flagged), the product list by "Out of stock". Each task of the greeting tile leads to its filtered list, and
+  the tile "Out of stock" to the products out of stock.
+
+Changed
+
+* Management: Bootstrap is built from the colours of the default theme (``_colors.scss``), so buttons, links,
+  active menu items, focus, selection and drag and drop use the theme's accent instead of Bootstrap's blue;
+  danger and success use the theme's red and green. The surfaces stay neutral. ``npm run build:css`` in
+  ``lfs/manage`` builds the management's CSS.
 * The translations of the shop and the management are complete in all languages: Chinese (simplified and
   traditional), Czech, Dutch, French, Italian, Polish, Romanian, Russian and Spanish (Spain and Mexico) were brought
   up to date with the current texts. Apart from German they were largely machine-assisted and are not reviewed by
@@ -30,18 +144,19 @@ Changed
 * Management: the help link (with a question mark icon) and a new user menu with the logout stand at the right
   edge of the header; the quick links are labelled "Quick links". The Shop menu no longer lists the Dashboard, which
   has its own link in the menu bar.
-* Management: the empty Topseller and Featured lists no longer show a hint; they are the space to drop products on.
-* Management: on the Topseller and Featured pages, the categories to filter the products by can be searched by name
-  (Tom Select); each category shows the path of its parent categories. The page reads them with one query instead of
-  one per category.
-* Management: on the Topseller and Featured pages, the products are sorted by the name the shop shows, so variants
-  that take their parent's name follow their parent instead of standing at the top; an icon tells the kind of product,
-  and variants show their options. Variants right under their parent are indented, in the list too.
+* Management: the header shows the shop's name at the left edge.
+* Management: the header fits into the window at every width: while the menus stand in one row (from 992 pixels),
+  ``Go to shop``, the quick links, the help and the user menu show only their icons, with their names as tooltips,
+  and the menus stand closer below 1200 pixels. Before, the header reached out of the window at some widths.
+* Management: the dashboard chart of the revenue per day ("Revenue per day against the previous year") shows the
+  same dates a year earlier as a grey column next to each of the last 30 days, in its tooltips and in its table of
+  values.
 
 Fixed
 
-* Management: saving the topsellers or featured products with unknown or repeated product ids is refused as a whole
-  instead of skipping them or causing a server error.
+* Management: the product list beside each product offers all filters of the product overview (name, SKU, status
+  and stock too, not only product type and price calculator), and keeps its own filters: those of the overview, and
+  the out of stock filter the dashboard links set there, no longer narrow it without showing.
 * Management: the help link of the pages Actions, Delivery Times, Product Taxes, Featured, Topseller, Rating Mails
   and of the empty Pages, Properties, Products and Customers pages opens the page of the docs that describes them
   instead of the start page; on Environment it opens the Environment page instead of Miscellaneous.
@@ -54,11 +169,6 @@ Removed
 
 * The unused management template ``manage/marketing/rating_mails.html`` (the page uses
   ``manage/review_mails/review_mails.html``).
-* Management: the checkboxes and the buttons "Add to Topseller", "Remove from Topseller", "Add to Featured
-  Products" and "Remove from Featured" of the Topseller and Featured pages, with their URLs
-  (``lfs_manage_add_topseller``, ``lfs_manage_delete_topseller``, ``lfs_manage_sort_topseller`` and the same for
-  ``featured``) and the scripts ``topseller.js`` and ``featured.js``. Both pages save their list with
-  ``lfs_manage_save_topseller`` and ``lfs_manage_save_featured``.
 
 1.9.0 (2026-12-06)
 ==================

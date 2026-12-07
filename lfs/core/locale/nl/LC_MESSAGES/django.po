@@ -5609,6 +5609,42 @@ msgstr ""
 "Voer een URL (https://…), een pad in de winkel (/page/…) of \"mailto:\" met "
 "een adres in."
 
+#: manage/products/forms.py
+msgctxt "Product"
+msgid "Type"
+msgstr "Type"
+
+#: manage/templates/manage/products/tabs/_data.html
+msgid "Not saved yet: the change of the type needs your confirmation."
+msgstr "Nog niet opgeslagen: de wijziging van het type moet worden bevestigd."
+
+#: manage/templates/manage/products/change_type.html
+msgid "Change product type"
+msgstr "Producttype wijzigen"
+
+#: manage/templates/manage/products/change_type.html
+#, python-format
+msgid "This product has %(counter)s variant. It stays stored but is no longer shown in the shop; switching back to \"Product with variants\" shows it again."
+msgid_plural "This product has %(counter)s variants. They stay stored but are no longer shown in the shop; switching back to \"Product with variants\" shows them again."
+msgstr[0] "Dit product heeft %(counter)s variant. Deze blijft opgeslagen maar wordt niet meer in de winkel getoond; terugzetten naar \"Producten met varianten\" toont hem weer."
+msgstr[1] "Dit product heeft %(counter)s varianten. Ze blijven opgeslagen maar worden niet meer in de winkel getoond; terugzetten naar \"Producten met varianten\" toont ze weer."
+
+#: manage/templates/manage/products/change_type.html
+msgid "Change type"
+msgstr "Type wijzigen"
+
+#: manage/templates/manage/dashboard/tiles/out_of_stock.html:8
+msgid "No product manages its stock amount."
+msgstr "Geen enkel product beheert zijn voorraad."
+
+#: manage/templates/manage/dashboard/dashboard.html:27
+msgid ""
+"Your layout is replaced by the default one: all tiles, in their default "
+"places and sizes."
+msgstr ""
+"Uw indeling wordt vervangen door de standaardindeling: alle tegels op hun "
+"standaardplaatsen en in hun standaardformaten."
+
 #~ msgid "Invoice Phone"
 #~ msgstr "Telefoonnummer"
 

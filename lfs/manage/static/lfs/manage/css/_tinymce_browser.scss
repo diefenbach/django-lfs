@@ -19,8 +19,8 @@
     }
     
     &.selected {
-        border-color: #0d6efd;
-        background-color: #e7f1ff;
+        border-color: var(--bs-primary);
+        background-color: var(--bs-primary-bg-subtle);
     }
 }
 

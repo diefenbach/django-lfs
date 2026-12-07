@@ -1,3 +1,5 @@
+@use "palette";
+
 .pagination {
     .page-link {
         min-height: 31px;
@@ -37,4 +39,53 @@
     &[hidden] {
         display: none;
     }
+}
+
+// The header from lg (992px), where the menus stand in one row, to xl: narrower links, so the menus, help and user
+// menu fit into the window also in languages with long menu names.
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .navbar {
+        --bs-navbar-nav-link-padding-x: 0.15rem;
+    }
+}
+
+// While the menus stand in one row but the window is narrower than 1400 pixels, the help and the user menu show only
+// their icons (their names are tooltips): with the names and a long shop name the German header needs about 1270
+// pixels, and about 1320 with the wider fonts of Linux.
+@media (min-width: 992px) and (max-width: 1399.98px) {
+    .lfs-header-label {
+        display: none;
+    }
+}
+
+// The header in the management's own colours (_palette.scss): pine with light links and a yellow
+// line. Only the navbar's own variables change, so its dropdown menus stay light.
+.lfs-manage-header {
+    --bs-navbar-color: #{palette.$manage-on-pine};
+    --bs-navbar-hover-color: white;
+    --bs-navbar-active-color: white;
+    --bs-navbar-disabled-color: rgba(255, 255, 255, 0.4);
+    --bs-navbar-brand-color: white;
+    --bs-navbar-brand-hover-color: white;
+    --bs-navbar-toggler-border-color: rgba(255, 255, 255, 0.25);
+    --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    background-color: palette.$manage-pine;
+    border-bottom: 3px solid palette.$manage-yellow;
+
+    // Icons in the middle of the line, level with the menus' names: on their own an icon sits on the text's
+    // baseline, higher in one link than in another.
+    // A name never breaks into two lines; the shop's name gives way instead.
+    .nav-link {
+        white-space: nowrap;
+    }
+
+    .nav-link:has(> .bi) {
+        display: flex;
+        align-items: center;
+    }
+}
+
+// The footer matches the header.
+.lfs-manage-footer {
+    background-color: palette.$manage-pine;
 }

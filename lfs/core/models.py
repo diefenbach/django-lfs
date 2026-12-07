@@ -114,6 +114,9 @@ class Shop(models.Model):
        The shop owner. This is displayed within several places for instance the
        checkout page
 
+    city
+       Where the shop is. The management dashboard shows the weather there.
+
     from_email
        This e-mail address is used for the from header of all outgoing e-mails
 
@@ -178,6 +181,12 @@ class Shop(models.Model):
 
     name = models.CharField(_("Name"), max_length=30)
     shop_owner = models.CharField(_("Shop owner"), max_length=100, blank=True)
+    city = models.CharField(
+        _("City"),
+        max_length=100,
+        blank=True,
+        help_text=_("Where the shop is. The dashboard shows the weather there."),
+    )
     from_email = models.EmailField(_("From e-mail address"))
     notification_emails = models.TextField(_("Notification email addresses"))
 
