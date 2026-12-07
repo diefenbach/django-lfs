@@ -22,12 +22,15 @@ Changed
   help and the user menu again next to their icons; narrower windows keep only the icons.
 * Shop: the variants of a product that is no longer a product with variants are not shown, found or sold: their
   pages are not found, they cannot be added to the cart, the topseller portlet leaves them out, and the search no
-  longer finds the product through their texts.
+  longer finds the product through their texts. One already in a cart is left out of the cart and the order, as
+  the item of an inactive product is.
 * The featured products portlet leaves out inactive products (and variants of a product that is no longer a product
   with variants).
 
 Fixed
 
+* Shop: a variant in the cart whose product was deactivated is left out of the cart and the order; before, it could
+  still be ordered.
 * Management: on the Topseller and Featured Products pages, adding or removing products updates both lists at once:
   an added product leaves the products list and a removed one comes back, and the products list keeps its search
   and category filter. Before, only the right list changed until the page was reloaded.
