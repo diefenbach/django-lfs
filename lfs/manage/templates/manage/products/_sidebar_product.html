@@ -19,7 +19,6 @@ opened, except for the base product of the open variant, whose variants come wit
                         aria-controls="variants-{{ p.id }}"
                         aria-label="{% trans 'Variants' %}"
                         {% if p.id != product.parent_id %}
-                            data-sidebar-lazy
                             hx-get="{% url 'lfs_manage_product_sidebar_variants' p.id %}{% if search_query %}?q={{ search_query|urlencode }}{% endif %}"
                             hx-target="#variants-{{ p.id }}"
                             hx-trigger="click once"

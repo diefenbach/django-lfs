@@ -35,10 +35,11 @@ document.addEventListener('DOMContentLoaded', () => {
     scrollActiveProductIntoView();
 });
 
-// Products and variants the sidebar loads while one scrolls or opens a product leave the list where it is.
+// Products and variants the sidebar loads into its list while one scrolls or opens a product leave the list where
+// it is; htmx fires this event on each product a page of the list brings.
 document.addEventListener('htmx:afterSwap', (event) => {
     initializeCheckboxSelectAllManagers();
-    if (!event.detail.elt.matches('[data-sidebar-more], [data-sidebar-lazy]')) {
+    if (!event.target.parentElement?.closest('#products-list')) {
         scrollActiveProductIntoView();
     }
 });

@@ -1100,7 +1100,7 @@ def sidebar_ids(html: str) -> list[int]:
 
 def next_page_url(html: str) -> str | None:
     """Return the URL the sidebar loads the next products from when its end scrolls into view."""
-    match = re.search(r'<div[^>]*data-sidebar-more[^>]*>', html)
+    match = re.search(r'<div[^>]*hx-trigger="intersect once"[^>]*>', html)
     return tag_attrs(match.group(0), "<div")["hx-get"].replace("&amp;", "&") if match else None
 
 
