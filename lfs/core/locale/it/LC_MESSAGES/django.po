@@ -5658,6 +5658,10 @@ msgstr "Il voucher non esiste."
 msgid "The voucher is reserved at the moment."
 msgstr "Il voucher è attualmente riservato."
 
+#: manage/templates/manage/dashboard/tiles/out_of_stock.html:8
+msgid "No product manages its stock amount."
+msgstr "Nessun prodotto gestisce la propria quantità di magazzino."
+
 #~ msgid "Default Shop Locale"
 #~ msgstr "Negozio locale di Default "
 

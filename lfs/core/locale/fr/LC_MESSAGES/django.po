@@ -5661,6 +5661,10 @@ msgstr "Ce coupon n'existe pas."
 msgid "The voucher is reserved at the moment."
 msgstr "Le coupon est actuellement réservé."
 
+#: manage/templates/manage/dashboard/tiles/out_of_stock.html:8
+msgid "No product manages its stock amount."
+msgstr "Aucun produit ne gère sa quantité en stock."
+
 #, fuzzy
 #~ msgid "Default Shop Locale"
 #~ msgstr "Valeurs par défaut"

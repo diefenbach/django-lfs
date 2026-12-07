@@ -6,6 +6,8 @@ HISTORY
 
 Changed
 
+* Management: the dashboard tile ``Out of stock`` is shown also when no product manages its stock amount, and then
+  says so; before, it stayed hidden although it was switched on.
 * Management: the management has colours of its own, the same in every shop: a pine header with a yellow line and a
   pine footer, and pine as the accent of buttons and active states. It no longer takes the accent of the default
   shop theme.
