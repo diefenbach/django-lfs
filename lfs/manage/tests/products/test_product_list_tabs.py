@@ -137,7 +137,8 @@ class TestOffered:
 
         assert re.search(r'<tr[^>]*hx-get="[^"]*\?page=2&amp;keep-filters=1"[^>]*hx-trigger="intersect once"', first)
         assert [p.name for p in second.context["page"]] == ["Lamp 50"]
-        assert 'hx-trigger="intersect once"' not in second.content.decode()
+        offered = re.search(r'<tbody id="products-table".*?</tbody>', second.content.decode(), re.S).group(0)
+        assert 'hx-trigger="intersect once"' not in offered  # the sidebar loads the same way
 
     def test_the_filters_of_one_tab_do_not_filter_the_other(self, manager, host, tab):
         """Both tabs keep their filters for scrolling, each its own."""
