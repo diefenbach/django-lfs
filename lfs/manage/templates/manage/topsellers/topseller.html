@@ -11,72 +11,74 @@
             </ol>
         </nav>                                
 
-        <!-- Filters -->
-        <div class="mb-2">
-            <div class="row" id="product-filters">
-                <div class="col-md-3">
-                    <!-- Search Filter -->
-                    <div class="mb-0">
-                        <div class="input-group">
-                            <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
-                            <input type="search"
-                                   id="product-search"
-                                   class="form-control"
-                                   placeholder="{% trans 'Search Products' %}"
-                                   name="filter"
-                                   value="{{ filter }}"
+        <!-- Filters of the products, above their card -->
+        <div class="row mb-2">
+            <div class="col-6">
+                <div class="row g-2" id="product-filters">
+                    <div class="col">
+                        <!-- Search Filter -->
+                        <div class="mb-0">
+                            <div class="input-group">
+                                <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                                <input type="search"
+                                       id="product-search"
+                                       class="form-control"
+                                       placeholder="{% trans 'Search Products' %}"
+                                       name="filter"
+                                       value="{{ filter }}"
+                                       hx-get="{{ request.path }}"
+                                       hx-target="#products-list"
+                                       hx-select="#products-list"
+                                       hx-trigger="input changed delay:300ms, keyup[key=='Escape'] delay:100ms"
+                                       hx-swap="outerHTML"
+                                       hx-include="#product-filters"
+                                       hx-push-url="true"
+                                       aria-label="{% trans 'Search products' %}">
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="col">
+                        <!-- Category Filter -->
+                        <div class="mb-0">
+                            <select id="category-filter"
+                                    class="form-select"
+                                    name="topseller_category_filter"
+                                    hx-get="{{ request.path }}"
+                                    hx-target="#products-list"
+                                    hx-select="#products-list"
+                                    hx-swap="outerHTML"
+                                    hx-trigger="change"
+                                    hx-include="#product-filters">
+                                <option value="All">{% trans "All Categories" %}</option>
+                                <option value="None" {% if category_filter == "None" %}selected{% endif %}>{% trans "No Category" %}</option>
+                                {% for category in categories %}
+                                    <option value="{{ category.id }}" {% if category_filter == category.id|stringformat:"s" %}selected{% endif %}>
+                                        {{ category.name|safe }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="col-auto d-flex align-items-center">
+                        <!-- Active Filter -->
+                        <div class="form-check form-switch mb-0">
+                            <input type="checkbox"
+                                   id="only-active-filter"
+                                   class="form-check-input"
+                                   role="switch"
+                                   name="topseller_only_active"
+                                   value="1"
+                                   {% if only_active %}checked{% endif %}
                                    hx-get="{{ request.path }}"
                                    hx-target="#products-list"
                                    hx-select="#products-list"
-                                   hx-trigger="input changed delay:300ms, keyup[key=='Escape'] delay:100ms"
                                    hx-swap="outerHTML"
-                                   hx-include="#product-filters"
-                                   hx-push-url="true"
-                                   aria-label="{% trans 'Search products' %}">
+                                   hx-trigger="change"
+                                   hx-include="#product-filters">
+                            <label class="form-check-label" for="only-active-filter">{% trans "Only active products" %}</label>
                         </div>
-                    </div>
-                </div>
-                
-                <div class="col-md-3">
-                    <!-- Category Filter -->
-                    <div class="mb-0">
-                        <select id="category-filter"
-                                class="form-select"
-                                name="topseller_category_filter"
-                                hx-get="{{ request.path }}"
-                                hx-target="#products-list"
-                                hx-select="#products-list"
-                                hx-swap="outerHTML"
-                                hx-trigger="change"
-                                hx-include="#product-filters">
-                            <option value="All">{% trans "All Categories" %}</option>
-                            <option value="None" {% if category_filter == "None" %}selected{% endif %}>{% trans "No Category" %}</option>
-                            {% for category in categories %}
-                                <option value="{{ category.id }}" {% if category_filter == category.id|stringformat:"s" %}selected{% endif %}>
-                                    {{ category.name|safe }}
-                                </option>
-                            {% endfor %}
-                        </select>
-                    </div>
-                </div>
-
-                <div class="col-md-3 d-flex align-items-center">
-                    <!-- Active Filter -->
-                    <div class="form-check form-switch mb-0">
-                        <input type="checkbox"
-                               id="only-active-filter"
-                               class="form-check-input"
-                               role="switch"
-                               name="topseller_only_active"
-                               value="1"
-                               {% if only_active %}checked{% endif %}
-                               hx-get="{{ request.path }}"
-                               hx-target="#products-list"
-                               hx-select="#products-list"
-                               hx-swap="outerHTML"
-                               hx-trigger="change"
-                               hx-include="#product-filters">
-                        <label class="form-check-label" for="only-active-filter">{% trans "Only active products" %}</label>
                     </div>
                 </div>
             </div>
