@@ -2675,14 +2675,6 @@ msgstr "已分配的商品"
 msgid "No products found."
 msgstr "未找到所需商品"
 
-#: manage/templates/manage/categories/tabs/_available_products.html:72
-#: manage/templates/manage/discounts/tabs/_available_products.html:72
-#: manage/templates/manage/manufacturers/tabs/_available_products.html:72
-#: manage/templates/manage/products/tabs/_available_accessories.html:100
-#: manage/templates/manage/products/tabs/_available_related.html:100
-msgid "Try adjusting your search or filter criteria."
-msgstr "請調整您的搜索或篩選條件。"
-
 #: manage/templates/manage/categories/tabs/_data.html:12
 #: manage/templates/manage/manufacturers/tabs/_data.html:12
 msgid "Current Image"
@@ -2720,16 +2712,6 @@ msgstr "所有分類"
 #: manage/templates/manage/topsellers/topseller.html:52
 msgid "No Category"
 msgstr "無分類"
-
-#: manage/templates/manage/categories/tabs/_products.html:47
-#: manage/templates/manage/discounts/tabs/_products.html:57
-msgid "All Manufacturers"
-msgstr "所有生產商"
-
-#: manage/templates/manage/categories/tabs/_products.html:48
-#: manage/templates/manage/discounts/tabs/_products.html:60
-msgid "No Manufacturer"
-msgstr "無生產商"
 
 #: manage/templates/manage/customer_taxes/add_customer_tax.html:4
 #: manage/templates/manage/customer_taxes/add_customer_tax.html:15
@@ -3087,31 +3069,6 @@ msgstr "您還沒有創建任何折扣。通過折扣，您可以為客戶提供
 #: manage/templates/manage/discounts/no_discounts.html:25
 msgid "Create Your First Discount"
 msgstr "創建第一個折扣"
-
-#: manage/templates/manage/discounts/tabs/_assigned_products.html:22
-msgid ""
-"If you assign products to this discount, it will only apply to the selected "
-"products. If you do not select any products, the discount will be applied to "
-"the entire cart."
-msgstr ""
-"如果為此折扣分配了商品，折扣僅適用於這些商品；如果未選擇商品，折扣將適用於整"
-"個購物車。"
-
-#: manage/templates/manage/discounts/tabs/_assigned_products.html:71
-msgid "No products assigned to this discount."
-msgstr "此折扣沒有分配商品。"
-
-#: manage/templates/manage/discounts/tabs/_assigned_products.html:72
-msgid "Select products from the left panel and add them to this discount."
-msgstr "請在左側欄中選擇商品並將其添加到此折扣。"
-
-#: manage/templates/manage/discounts/tabs/_assigned_products.html:82
-msgid "Remove from Discount"
-msgstr "從折扣中移除"
-
-#: manage/templates/manage/discounts/tabs/_available_products.html:80
-msgid "Add to Discount"
-msgstr "添加到折扣"
 
 #: manage/templates/manage/discounts/tabs/_products.html:20
 #: manage/templates/manage/featured/featured.html:34
@@ -5638,6 +5595,22 @@ msgstr "此生產商的商品"
 #: manage/templates/manage/manufacturers/tabs/_products.html:3
 msgid "Search the products of this manufacturer"
 msgstr "搜尋此生產商的商品"
+
+#: manage/discounts/views.py:198
+msgid "The products of the discount have been saved."
+msgstr "折扣的商品已儲存。"
+
+#: manage/discounts/views.py:217
+msgid "Products of this discount"
+msgstr "此折扣的商品"
+
+#: manage/discounts/views.py:222
+msgid "Without products the discount applies to the whole cart."
+msgstr "沒有商品時，折扣適用於整個購物車。"
+
+#: manage/templates/manage/discounts/tabs/_products.html:3
+msgid "Search the products of this discount"
+msgstr "搜尋此折扣的商品"
 
 #~ msgid "Invoice Phone"
 #~ msgstr "電話"

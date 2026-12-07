@@ -2698,14 +2698,6 @@ msgstr "Produse atribuite"
 msgid "No products found."
 msgstr "Nu s-a găsit nici un produs."
 
-#: manage/templates/manage/categories/tabs/_available_products.html:72
-#: manage/templates/manage/discounts/tabs/_available_products.html:72
-#: manage/templates/manage/manufacturers/tabs/_available_products.html:72
-#: manage/templates/manage/products/tabs/_available_accessories.html:100
-#: manage/templates/manage/products/tabs/_available_related.html:100
-msgid "Try adjusting your search or filter criteria."
-msgstr "Ajustează căutarea sau criteriile de filtrare."
-
 #: manage/templates/manage/categories/tabs/_data.html:12
 #: manage/templates/manage/manufacturers/tabs/_data.html:12
 msgid "Current Image"
@@ -2743,16 +2735,6 @@ msgstr "Toate categoriile"
 #: manage/templates/manage/topsellers/topseller.html:52
 msgid "No Category"
 msgstr "Fără categorie"
-
-#: manage/templates/manage/categories/tabs/_products.html:47
-#: manage/templates/manage/discounts/tabs/_products.html:57
-msgid "All Manufacturers"
-msgstr "Toți producătorii"
-
-#: manage/templates/manage/categories/tabs/_products.html:48
-#: manage/templates/manage/discounts/tabs/_products.html:60
-msgid "No Manufacturer"
-msgstr "Fără producător"
 
 #: manage/templates/manage/customer_taxes/add_customer_tax.html:4
 #: manage/templates/manage/customer_taxes/add_customer_tax.html:15
@@ -3116,32 +3098,6 @@ msgstr ""
 #: manage/templates/manage/discounts/no_discounts.html:25
 msgid "Create Your First Discount"
 msgstr "Creează primul discount"
-
-#: manage/templates/manage/discounts/tabs/_assigned_products.html:22
-msgid ""
-"If you assign products to this discount, it will only apply to the selected "
-"products. If you do not select any products, the discount will be applied to "
-"the entire cart."
-msgstr ""
-"Dacă atribui produse acestui discount, acesta se aplică doar produselor "
-"respective. Fără produse, se aplică întregului coș."
-
-#: manage/templates/manage/discounts/tabs/_assigned_products.html:71
-msgid "No products assigned to this discount."
-msgstr "Nu există produse atribuite acestui discount."
-
-#: manage/templates/manage/discounts/tabs/_assigned_products.html:72
-msgid "Select products from the left panel and add them to this discount."
-msgstr ""
-"Selectează produse din panoul din stânga și adaugă-le la acest discount."
-
-#: manage/templates/manage/discounts/tabs/_assigned_products.html:82
-msgid "Remove from Discount"
-msgstr "Elimină din discount"
-
-#: manage/templates/manage/discounts/tabs/_available_products.html:80
-msgid "Add to Discount"
-msgstr "Adaugă la discount"
 
 #: manage/templates/manage/discounts/tabs/_products.html:20
 #: manage/templates/manage/featured/featured.html:34
@@ -5741,6 +5697,22 @@ msgstr "Produsele acestui producător"
 #: manage/templates/manage/manufacturers/tabs/_products.html:3
 msgid "Search the products of this manufacturer"
 msgstr "Caută produsele acestui producător"
+
+#: manage/discounts/views.py:198
+msgid "The products of the discount have been saved."
+msgstr "Produsele discountului au fost salvate."
+
+#: manage/discounts/views.py:217
+msgid "Products of this discount"
+msgstr "Produsele acestui discount"
+
+#: manage/discounts/views.py:222
+msgid "Without products the discount applies to the whole cart."
+msgstr "Fără produse, discountul se aplică întregului coș."
+
+#: manage/templates/manage/discounts/tabs/_products.html:3
+msgid "Search the products of this discount"
+msgstr "Caută produsele acestui discount"
 
 #~ msgid "Invoice Phone"
 #~ msgstr "Telefon pentru factură"

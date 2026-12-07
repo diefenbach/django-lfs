@@ -2691,14 +2691,6 @@ msgstr "Toegewezen producten"
 msgid "No products found."
 msgstr "Geen producten gevonden"
 
-#: manage/templates/manage/categories/tabs/_available_products.html:72
-#: manage/templates/manage/discounts/tabs/_available_products.html:72
-#: manage/templates/manage/manufacturers/tabs/_available_products.html:72
-#: manage/templates/manage/products/tabs/_available_accessories.html:100
-#: manage/templates/manage/products/tabs/_available_related.html:100
-msgid "Try adjusting your search or filter criteria."
-msgstr "Pas je zoekopdracht of de filters aan."
-
 #: manage/templates/manage/categories/tabs/_data.html:12
 #: manage/templates/manage/manufacturers/tabs/_data.html:12
 msgid "Current Image"
@@ -2736,16 +2728,6 @@ msgstr "Alle categorieën"
 #: manage/templates/manage/topsellers/topseller.html:52
 msgid "No Category"
 msgstr "Zonder categorie"
-
-#: manage/templates/manage/categories/tabs/_products.html:47
-#: manage/templates/manage/discounts/tabs/_products.html:57
-msgid "All Manufacturers"
-msgstr "Alle producenten"
-
-#: manage/templates/manage/categories/tabs/_products.html:48
-#: manage/templates/manage/discounts/tabs/_products.html:60
-msgid "No Manufacturer"
-msgstr "Zonder producent"
 
 #: manage/templates/manage/customer_taxes/add_customer_tax.html:4
 #: manage/templates/manage/customer_taxes/add_customer_tax.html:15
@@ -3109,31 +3091,6 @@ msgstr ""
 #: manage/templates/manage/discounts/no_discounts.html:25
 msgid "Create Your First Discount"
 msgstr "Eerste korting aanmaken"
-
-#: manage/templates/manage/discounts/tabs/_assigned_products.html:22
-msgid ""
-"If you assign products to this discount, it will only apply to the selected "
-"products. If you do not select any products, the discount will be applied to "
-"the entire cart."
-msgstr ""
-"Als je producten aan deze korting toewijst, geldt ze alleen voor die "
-"producten. Zonder producten geldt ze voor de hele winkelwagen."
-
-#: manage/templates/manage/discounts/tabs/_assigned_products.html:71
-msgid "No products assigned to this discount."
-msgstr "Aan deze korting zijn geen producten toegewezen."
-
-#: manage/templates/manage/discounts/tabs/_assigned_products.html:72
-msgid "Select products from the left panel and add them to this discount."
-msgstr "Kies producten in de linkerkolom en voeg ze aan deze korting toe."
-
-#: manage/templates/manage/discounts/tabs/_assigned_products.html:82
-msgid "Remove from Discount"
-msgstr "Uit korting verwijderen"
-
-#: manage/templates/manage/discounts/tabs/_available_products.html:80
-msgid "Add to Discount"
-msgstr "Aan korting toevoegen"
 
 #: manage/templates/manage/discounts/tabs/_products.html:20
 #: manage/templates/manage/featured/featured.html:34
@@ -5724,6 +5681,22 @@ msgstr "Producten van deze producent"
 #: manage/templates/manage/manufacturers/tabs/_products.html:3
 msgid "Search the products of this manufacturer"
 msgstr "Producten van deze producent zoeken"
+
+#: manage/discounts/views.py:198
+msgid "The products of the discount have been saved."
+msgstr "De producten van de korting zijn opgeslagen."
+
+#: manage/discounts/views.py:217
+msgid "Products of this discount"
+msgstr "Producten van deze korting"
+
+#: manage/discounts/views.py:222
+msgid "Without products the discount applies to the whole cart."
+msgstr "Zonder producten geldt de korting voor de hele winkelwagen."
+
+#: manage/templates/manage/discounts/tabs/_products.html:3
+msgid "Search the products of this discount"
+msgstr "Producten van deze korting zoeken"
 
 #~ msgid "Invoice Phone"
 #~ msgstr "Telefoonnummer"

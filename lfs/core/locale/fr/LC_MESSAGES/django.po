@@ -2843,14 +2843,6 @@ msgstr "Produits assignés"
 msgid "No products found."
 msgstr "Aucun produit trouvé."
 
-#: manage/templates/manage/categories/tabs/_available_products.html:72
-#: manage/templates/manage/discounts/tabs/_available_products.html:72
-#: manage/templates/manage/manufacturers/tabs/_available_products.html:72
-#: manage/templates/manage/products/tabs/_available_accessories.html:100
-#: manage/templates/manage/products/tabs/_available_related.html:100
-msgid "Try adjusting your search or filter criteria."
-msgstr "Essayez de modifier votre recherche ou vos filtres."
-
 #: manage/templates/manage/categories/tabs/_data.html:12
 #: manage/templates/manage/manufacturers/tabs/_data.html:12
 msgid "Current Image"
@@ -2882,16 +2874,6 @@ msgstr "Toutes les catégories"
 #: manage/templates/manage/topsellers/topseller.html:52
 msgid "No Category"
 msgstr "Sans catégorie"
-
-#: manage/templates/manage/categories/tabs/_products.html:47
-#: manage/templates/manage/discounts/tabs/_products.html:57
-msgid "All Manufacturers"
-msgstr "Tous les fabricants"
-
-#: manage/templates/manage/categories/tabs/_products.html:48
-#: manage/templates/manage/discounts/tabs/_products.html:60
-msgid "No Manufacturer"
-msgstr "Sans fabricant"
 
 #: manage/templates/manage/customer_taxes/add_customer_tax.html:4
 #: manage/templates/manage/customer_taxes/add_customer_tax.html:15
@@ -3255,34 +3237,6 @@ msgstr ""
 #: manage/templates/manage/discounts/no_discounts.html:25
 msgid "Create Your First Discount"
 msgstr "Créer votre première remise"
-
-#: manage/templates/manage/discounts/tabs/_assigned_products.html:22
-msgid ""
-"If you assign products to this discount, it will only apply to the selected "
-"products. If you do not select any products, the discount will be applied to "
-"the entire cart."
-msgstr ""
-"Si vous assignez des produits à cette remise, elle ne s'appliquera qu'aux "
-"produits sélectionnés. Si vous ne sélectionnez aucun produit, la remise "
-"s'appliquera à tout le panier."
-
-#: manage/templates/manage/discounts/tabs/_assigned_products.html:71
-msgid "No products assigned to this discount."
-msgstr "Aucun produit n'est assigné à cette remise."
-
-#: manage/templates/manage/discounts/tabs/_assigned_products.html:72
-msgid "Select products from the left panel and add them to this discount."
-msgstr ""
-"Sélectionnez des produits dans le panneau de gauche et ajoutez-les à cette "
-"remise."
-
-#: manage/templates/manage/discounts/tabs/_assigned_products.html:82
-msgid "Remove from Discount"
-msgstr "Retirer de la remise"
-
-#: manage/templates/manage/discounts/tabs/_available_products.html:80
-msgid "Add to Discount"
-msgstr "Ajouter à la remise"
 
 #: manage/templates/manage/discounts/tabs/_products.html:20
 #: manage/templates/manage/featured/featured.html:34
@@ -5735,6 +5689,22 @@ msgstr "Produits de ce fabricant"
 #: manage/templates/manage/manufacturers/tabs/_products.html:3
 msgid "Search the products of this manufacturer"
 msgstr "Rechercher les produits de ce fabricant"
+
+#: manage/discounts/views.py:198
+msgid "The products of the discount have been saved."
+msgstr "Les produits de la remise ont été enregistrés."
+
+#: manage/discounts/views.py:217
+msgid "Products of this discount"
+msgstr "Produits de cette remise"
+
+#: manage/discounts/views.py:222
+msgid "Without products the discount applies to the whole cart."
+msgstr "Sans produits, la remise s'applique à tout le panier."
+
+#: manage/templates/manage/discounts/tabs/_products.html:3
+msgid "Search the products of this discount"
+msgstr "Rechercher les produits de cette remise"
 
 #~ msgid "Default Shop Locale"
 #~ msgstr "Valeurs par défaut"

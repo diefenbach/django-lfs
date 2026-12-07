@@ -4111,3 +4111,19 @@ msgstr ""
 #: manage/templates/manage/manufacturers/tabs/_products.html:3
 msgid "Search the products of this manufacturer"
 msgstr ""
+
+#: manage/discounts/views.py:198
+msgid "The products of the discount have been saved."
+msgstr ""
+
+#: manage/discounts/views.py:217
+msgid "Products of this discount"
+msgstr ""
+
+#: manage/discounts/views.py:222
+msgid "Without products the discount applies to the whole cart."
+msgstr ""
+
+#: manage/templates/manage/discounts/tabs/_products.html:3
+msgid "Search the products of this discount"
+msgstr ""
