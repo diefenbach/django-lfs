@@ -5682,6 +5682,10 @@ msgstr[1] "Questo prodotto ha %(counter)s varianti. Restano salvate ma non vengo
 msgid "Change type"
 msgstr "Cambia tipo"
 
+#: manage/templates/manage/dashboard/tiles/out_of_stock.html:8
+msgid "No product manages its stock amount."
+msgstr "Nessun prodotto gestisce la propria quantità di magazzino."
+
 #~ msgid "Default Shop Locale"
 #~ msgstr "Negozio locale di Default "
 

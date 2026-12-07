@@ -5916,6 +5916,10 @@ msgstr[1] "Dieses Produkt hat %(counter)s Varianten. Sie bleiben gespeichert, we
 msgid "Change type"
 msgstr "Produktart ändern"
 
+#: manage/templates/manage/dashboard/tiles/out_of_stock.html:8
+msgid "No product manages its stock amount."
+msgstr "Kein Produkt verwaltet seinen Lagerbestand."
+
 #~ msgid "Revenue per day of the last 30 days"
 #~ msgstr "Umsatz pro Tag der letzten 30 Tage"
 

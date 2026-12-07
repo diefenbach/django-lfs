@@ -5671,6 +5671,10 @@ msgstr[1] "Este producto tiene %(counter)s variantes. Se mantienen guardadas, pe
 msgid "Change type"
 msgstr "Cambiar tipo"
 
+#: manage/templates/manage/dashboard/tiles/out_of_stock.html:8
+msgid "No product manages its stock amount."
+msgstr "Ningún producto gestiona su cantidad de estoc."
+
 #, fuzzy
 #~ msgid "Default template"
 #~ msgstr "Valores por defecto"

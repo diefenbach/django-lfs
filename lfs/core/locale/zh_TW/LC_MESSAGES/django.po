@@ -5587,6 +5587,10 @@ msgstr[0] "此商品有 %(counter)s 個衍生商品。它們仍會儲存，但�
 msgid "Change type"
 msgstr "變更類型"
 
+#: manage/templates/manage/dashboard/tiles/out_of_stock.html:8
+msgid "No product manages its stock amount."
+msgstr "沒有商品啟用庫存管理。"
+
 #~ msgid "Invoice Phone"
 #~ msgstr "電話"
 

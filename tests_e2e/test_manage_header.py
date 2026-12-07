@@ -22,15 +22,18 @@ def test_header_stays_at_the_top_while_the_page_scrolls(manager_page: Page, shop
 
 
 def test_quick_links_in_the_header_on_a_wide_window(manager_page: Page, shop) -> None:
-    manager_page.set_viewport_size({"width": 1600, "height": 800})
+    manager_page.set_viewport_size({"width": 1900, "height": 800})
     manager_page.goto("/manage/dashboard/")
     quick_links = manager_page.get_by_role("navigation", name="Quick links")
 
-    # Only their icons, so the header fits in every language; the name is the link's accessible name and tooltip.
+    # On a wide window there is room for the names next to the icons.
     for name in ("Orders", "Products", "Categories"):
         expect(quick_links.get_by_role("link", name=name)).to_be_visible()
-        expect(quick_links.get_by_role("link", name=name)).to_have_attribute("title", name)
-        expect(quick_links.get_by_text(name)).to_be_hidden()
+        expect(quick_links.get_by_text(name)).to_be_visible()
+    header = manager_page.locator("body > nav.navbar")
+    expect(header.get_by_text("Go to shop", exact=True)).to_be_visible()
+    expect(header.get_by_text("Help", exact=True)).to_be_visible()
+    expect(header.get_by_role("button", name="manager")).to_contain_text("manager")
 
     quick_links.get_by_role("link", name="Orders").click()
     expect(manager_page).to_have_url(re.compile(r"/manage/(orders|no-orders)"))
@@ -122,15 +125,34 @@ def test_header_names_the_shop_on_a_narrow_window(manager_page: Page, shop) -> N
 @pytest.mark.parametrize("language", ["en", "de"])
 def test_the_header_fits_into_the_window_at_every_width(manager_page: Page, shop, settings, language: str) -> None:
     settings.LANGUAGE_CODE = language
-    shop.name = "Gartenhaus & Co"
+    shop.name = "Gartenhaus & Co – Holz für Haus und Garten"  # long, so it takes all the room it may
     shop.save()
     manager_page.goto("/manage/dashboard/")
-    for width in range(992, 1601, 8):
+    for width in range(992, 1921, 8):
         manager_page.set_viewport_size({"width": width, "height": 800})
         user_menu = manager_page.locator("body > nav.navbar .dropdown-menu-end").locator("..")
         right = user_menu.evaluate("element => element.getBoundingClientRect().right")
         overflow = manager_page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
         assert (overflow, right <= width) == (0, True), f"the header reaches out of a window {width} pixels wide"
+        wrapped = manager_page.evaluate(
+            """() => {
+                // The lines a link's visible text takes: the distinct tops of the boxes of its text (not the screen reader's).
+                const lines = link => {
+                    const walker = document.createTreeWalker(link, NodeFilter.SHOW_TEXT);
+                    const tops = new Set();
+                    while (walker.nextNode()) {
+                        if (walker.currentNode.parentElement.closest('.visually-hidden')) continue;
+                        const range = document.createRange();
+                        range.selectNodeContents(walker.currentNode);
+                        for (const box of range.getClientRects()) if (box.width > 1) tops.add(Math.round(box.top));
+                    }
+                    return tops.size;
+                };
+                const links = [...document.querySelectorAll('body > nav.navbar .nav-link')].filter(link => link.offsetParent);
+                return links.filter(link => lines(link) > 1).map(link => link.textContent.trim());
+            }"""
+        )
+        assert wrapped == [], f"names break into two lines in a window {width} pixels wide: {wrapped}"
 
 
 def test_go_to_shop_and_the_user_menu_keep_their_names_as_icons(manager_page: Page, shop) -> None:
@@ -141,3 +163,33 @@ def test_go_to_shop_and_the_user_menu_keep_their_names_as_icons(manager_page: Pa
     expect(header.get_by_role("link", name="Go to shop (opens in a new tab)")).to_be_visible()
     expect(header.get_by_role("button", name="manager")).to_be_visible()
     expect(header.get_by_text("Go to shop", exact=True)).to_be_hidden()
+
+
+def test_management_has_its_own_colours_not_those_of_the_shop_theme(manager_page: Page, shop) -> None:
+    """The management looks the same in every shop, in its own colours: a pine header and footer, and pine as the
+    accent of buttons and links, whatever colours the shop's theme uses."""
+    manager_page.goto("/manage/dashboard/")
+
+    header = manager_page.locator("body > nav.navbar")
+    assert header.evaluate("el => getComputedStyle(el).backgroundColor") == "rgb(18, 51, 46)"
+    footer = manager_page.locator("body > footer")
+    assert footer.evaluate("el => getComputedStyle(el).backgroundColor") == "rgb(18, 51, 46)"
+    primary = manager_page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--bs-primary')")
+    assert primary.strip().lower() == "#12332e"
+
+
+@pytest.mark.parametrize("width", [1300, 1900])  # icons only, and icons with their names
+def test_header_icons_stand_level_with_the_menus(manager_page: Page, shop, width: int) -> None:
+    manager_page.set_viewport_size({"width": width, "height": 800})
+    manager_page.goto("/manage/dashboard/")
+
+    middles = manager_page.evaluate(
+        """() => {
+            const middle = element => { const box = element.getBoundingClientRect(); return (box.top + box.bottom) / 2; };
+            const header = document.querySelector('body > nav.navbar');
+            const dashboard = [...header.querySelectorAll('.nav-link')].find(link => link.textContent.trim() === 'Dashboard');
+            return {menus: middle(dashboard), icons: [...header.querySelectorAll('.nav-link > .bi')].map(middle)};
+        }"""
+    )
+    assert middles["icons"], "no icons in the header"
+    assert all(abs(icon - middles["menus"]) <= 1 for icon in middles["icons"]), middles

@@ -13,6 +13,13 @@ Added
 
 Changed
 
+* Management: the dashboard tile ``Out of stock`` is shown also when no product manages its stock amount, and then
+  says so; before, it stayed hidden although it was switched on.
+* Management: the management has colours of its own, the same in every shop: a pine header with a yellow line and a
+  pine footer, and pine as the accent of buttons and active states. It no longer takes the accent of the default
+  shop theme.
+* Management: on a window from 1800 pixels wide the header shows the names of ``Go to shop``, the quick links, the
+  help and the user menu again next to their icons; narrower windows keep only the icons.
 * Shop: the variants of a product that is no longer a product with variants are not shown, found or sold: their
   pages are not found, they cannot be added to the cart, the topseller portlet leaves them out, and the search no
   longer finds the product through their texts.

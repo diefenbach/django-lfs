@@ -5662,6 +5662,11 @@ msgid "Change type"
 msgstr "Zmień typ"
 
 #, python-format
+
+#: manage/templates/manage/dashboard/tiles/out_of_stock.html:8
+msgid "No product manages its stock amount."
+msgstr "Żaden produkt nie zarządza swoim stanem magazynowym."
+
 #~ msgid "%s tag needs no argument"
 #~ msgstr "znacznik %s nie wymaga żadnych argumentów"
 

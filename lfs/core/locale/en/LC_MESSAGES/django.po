@@ -4033,3 +4033,7 @@ msgstr ""
 
 msgid "Average Rating"
 msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/out_of_stock.html:8
+msgid "No product manages its stock amount."
+msgstr ""

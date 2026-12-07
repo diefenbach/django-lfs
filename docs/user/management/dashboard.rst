@@ -23,7 +23,7 @@ Menus
     shop`` (an arrow icon), which opens the shop in a new tab.
 
 Quick links
-    Links to ``Orders``, ``Products`` and ``Categories``, shown as icons.
+    Links to ``Orders``, ``Products`` and ``Categories``.
 
 Help
     At the right edge, a question mark: opens the page of this documentation that describes the current page, in a
@@ -32,8 +32,9 @@ Help
 User menu
     At the right edge, a person icon: ``Logout`` logs you out and leads to the shop.
 
-Point at an icon to see its name. On a narrow window the header folds into a button that opens the menus and links,
-with their names.
+On a window from 1800 pixels wide the icons of ``Go to shop``, the quick links, the help and the user menu show
+their names. On a narrower one they show only their icons, so the header fits; point at an icon to see its name. On
+a narrow window the header folds into a button that opens the menus and links, with their names.
 
 Customizing the dashboard
 =========================
@@ -82,9 +83,6 @@ Width
 ``Done``
     Leaves the customize mode, as does the Escape key. Everything is saved already.
 
-A tile with a condition, such as ``Out of stock``, stays hidden while its condition is not met, even when it is
-switched on.
-
 The tiles
 =========
 
@@ -111,8 +109,8 @@ Reviews to moderate
 
 Out of stock
     The number of products that manage their stock amount (``Manage stock amount`` on the product's stock tab) and
-    have a stock amount of zero or less; a product with variants counts once when one of its variants does. The tile
-    is only shown when at least one product manages its stock. ``Show products`` leads to the product list filtered by ``Out of stock`` (this replaces the filter you set there
+    have a stock amount of zero or less; a product with variants counts once when one of its variants does. When no
+    product manages its stock, the tile says so instead. ``Show products`` leads to the product list filtered by ``Out of stock`` (this replaces the filter you set there
     before).
 
 Due rating mails

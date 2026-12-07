@@ -5680,6 +5680,10 @@ msgstr[2] "Acest produs are %(counter)s de variante. Rămân salvate, dar nu mai
 msgid "Change type"
 msgstr "Schimbă tipul"
 
+#: manage/templates/manage/dashboard/tiles/out_of_stock.html:8
+msgid "No product manages its stock amount."
+msgstr "Niciun produs nu își administrează stocul."
+
 #~ msgid "Invoice Phone"
 #~ msgstr "Telefon pentru factură"
 

@@ -5670,6 +5670,10 @@ msgstr[2] "Tento produkt má %(counter)s kombinací. Zůstanou uloženy, ale v o
 msgid "Change type"
 msgstr "Změnit typ"
 
+#: manage/templates/manage/dashboard/tiles/out_of_stock.html:8
+msgid "No product manages its stock amount."
+msgstr "Žádný produkt nespravuje své skladové zásoby."
+
 #~ msgid "Default Shop Locale"
 #~ msgstr "Výchozí národní nastavení"
 

@@ -5661,6 +5661,10 @@ msgstr[2] "У этого товара %(counter)s вариантов. Они о�
 msgid "Change type"
 msgstr "Изменить тип"
 
+#: manage/templates/manage/dashboard/tiles/out_of_stock.html:8
+msgid "No product manages its stock amount."
+msgstr "Ни один товар не ведёт учёт остатков."
+
 #~ msgid "Category with products horizontal"
 #~ msgstr "Категория с товарами (горизонтальная)"
 

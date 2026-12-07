@@ -5666,6 +5666,10 @@ msgstr[1] "Dit product heeft %(counter)s varianten. Ze blijven opgeslagen maar w
 msgid "Change type"
 msgstr "Type wijzigen"
 
+#: manage/templates/manage/dashboard/tiles/out_of_stock.html:8
+msgid "No product manages its stock amount."
+msgstr "Geen enkel product beheert zijn voorraad."
+
 #~ msgid "Invoice Phone"
 #~ msgstr "Telefoonnummer"
 
