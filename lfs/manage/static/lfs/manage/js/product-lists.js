@@ -167,6 +167,8 @@
             const cell = document.createElement("td");
             cell.colSpan = tbody.closest("table").querySelectorAll("thead th").length;
             cell.style.border = "0";
+            // No hover colour of .table-hover: the space is no row of its own.
+            cell.style.boxShadow = "none";
             space.appendChild(cell);
             tbody.appendChild(space);
         }
