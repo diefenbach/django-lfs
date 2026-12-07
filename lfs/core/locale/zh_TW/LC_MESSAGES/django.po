@@ -1475,7 +1475,6 @@ msgid_plural "%(count)s products are out of stock"
 msgstr[0] "%(count)s 件商品缺貨"
 
 #: manage/dashboard/tiles.py:140
-#
 msgid "Greeting"
 msgstr "問候"
 
@@ -1520,7 +1519,6 @@ msgid "Average order value this year"
 msgstr "今年平均訂單金額"
 
 #: manage/dashboard/tiles.py:179
-#
 msgid "Revenue per day against the previous year"
 msgstr "每日營收與前一年比較"
 
@@ -1529,7 +1527,6 @@ msgid "Revenue per month against the previous year"
 msgstr "每月營業額與上一年對比"
 
 #: manage/dashboard/tiles.py:197
-#
 msgid "New customers of the last 30 days"
 msgstr "最近 30 天的新客戶"
 
@@ -1538,7 +1535,6 @@ msgid "Top products of the last 30 days"
 msgstr "最近 30 天熱銷商品"
 
 #: manage/dashboard/tiles.py:211
-#
 msgid "Latest reviews"
 msgstr "最新評價"
 
@@ -1547,17 +1543,14 @@ msgid "Shelf warmers: not sold for 90 days"
 msgstr "滯銷商品：90 天未售出"
 
 #: manage/dashboard/tiles.py:227
-#
 msgid "Orders per day against the previous year"
 msgstr "每日訂單與前一年比較"
 
 #: manage/dashboard/tiles.py:233
-#
 msgid "Low stock"
 msgstr "低庫存"
 
 #: manage/dashboard/weather.py:40
-#
 msgid "Clear sky"
 msgstr "晴朗"
 
@@ -1686,7 +1679,6 @@ msgid "Manufacturer has been deleted."
 msgstr "生產商已刪除。"
 
 #: manage/models.py:19 manage/templates/manage/dashboard/tiles.html:26
-#
 msgid "Tiles"
 msgstr "磚塊"
 
@@ -1695,7 +1687,6 @@ msgid "Low stock threshold"
 msgstr "低庫存門檻"
 
 #: manage/models.py:23 manage/models.py:24
-#
 msgid "Dashboard settings"
 msgstr "儀表板設定"
 
@@ -1865,7 +1856,6 @@ msgid "Status"
 msgstr "狀態"
 
 #: manage/products/forms.py:64
-#
 msgid "All stock"
 msgstr "全部庫存"
 
@@ -3090,7 +3080,6 @@ msgid "No tiles are shown. Switch them on under Customize."
 msgstr "未顯示任何磚塊。請在「自訂」中開啟。"
 
 #: manage/templates/manage/dashboard/tiles.html:11
-#
 msgid "Customize"
 msgstr "自訂"
 
@@ -3105,7 +3094,6 @@ msgid "Done"
 msgstr "完成"
 
 #: manage/templates/manage/dashboard/tiles.html:44
-#
 msgctxt "dashboard layout"
 msgid "Default"
 msgstr "預設"
@@ -3138,7 +3126,6 @@ msgid "To check today"
 msgstr "今日待查"
 
 #: manage/templates/manage/dashboard/tiles/greeting.html:48
-#
 msgid "Nothing to do today."
 msgstr "今天沒有待辦事項。"
 
@@ -3151,12 +3138,10 @@ msgid "Score"
 msgstr "評分"
 
 #: manage/templates/manage/dashboard/tiles/latest_reviews.html:25
-#
 msgid "To moderate"
 msgstr "待審核"
 
 #: manage/templates/manage/dashboard/tiles/latest_reviews.html:31
-#
 msgid "No reviews yet."
 msgstr "尚無評價。"
 
@@ -3166,7 +3151,6 @@ msgid "No products with a stock amount from 1 to %(threshold)s."
 msgstr "沒有庫存為 1 到 %(threshold)s 的商品。"
 
 #: manage/templates/manage/dashboard/tiles/low_stock.html:34
-#
 msgid "Stock amount up to"
 msgstr "庫存最多"
 
@@ -3175,13 +3159,11 @@ msgid "Customers who registered in the shop."
 msgstr "在商店註冊的客戶。"
 
 #: manage/templates/manage/dashboard/tiles/new_customers.html:11
-#
 msgid "Show customers"
 msgstr "顯示客戶"
 
 #: manage/templates/manage/dashboard/tiles/orders_per_day.html:44
 #: manage/templates/manage/dashboard/tiles/revenue_per_day.html:44
-#
 msgid "Last 30 days"
 msgstr "最近 30 天"
 
@@ -3199,7 +3181,6 @@ msgstr "日期"
 #: manage/templates/manage/dashboard/tiles/orders_per_day.html:51
 #: manage/templates/manage/dashboard/tiles/revenue_per_day.html:51
 #: manage/templates/manage/dashboard/tiles/revenue_per_month.html:51
-#
 msgctxt "difference in percent"
 msgid "Change"
 msgstr "變更"
@@ -3230,7 +3211,6 @@ msgid "Show inactive reviews"
 msgstr "顯示無效的評論"
 
 #: manage/templates/manage/dashboard/tiles/shelf_warmers.html:13
-#
 msgid "Last sold"
 msgstr "最後售出"
 
@@ -3239,7 +3219,6 @@ msgid "Never"
 msgstr "從未"
 
 #: manage/templates/manage/dashboard/tiles/shelf_warmers.html:28
-#
 msgid "No products in stock that have not sold for 90 days."
 msgstr "沒有 90 天未售出的在庫商品。"
 
@@ -4958,7 +4937,6 @@ msgstr ""
 "                    "
 
 #: manage/templates/manage/snippets/product_list_filters.html:64
-#
 msgid "Only active products"
 msgstr "僅限啟用的商品"
 

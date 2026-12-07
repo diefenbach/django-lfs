@@ -1494,7 +1494,6 @@ msgstr[1] "%(count)s produse nu mai sunt în stoc"
 msgstr[2] "%(count)s de produse nu mai sunt în stoc"
 
 #: manage/dashboard/tiles.py:140
-#
 msgid "Greeting"
 msgstr "Salut"
 
@@ -1539,7 +1538,6 @@ msgid "Average order value this year"
 msgstr "Valoarea medie a comenzii anul acesta"
 
 #: manage/dashboard/tiles.py:179
-#
 msgid "Revenue per day against the previous year"
 msgstr "Venituri pe zi față de anul precedent"
 
@@ -1548,7 +1546,6 @@ msgid "Revenue per month against the previous year"
 msgstr "Venituri pe lună comparativ cu anul precedent"
 
 #: manage/dashboard/tiles.py:197
-#
 msgid "New customers of the last 30 days"
 msgstr "Clienți noi din ultimele 30 de zile"
 
@@ -1557,7 +1554,6 @@ msgid "Top products of the last 30 days"
 msgstr "Top produse din ultimele 30 de zile"
 
 #: manage/dashboard/tiles.py:211
-#
 msgid "Latest reviews"
 msgstr "Cele mai noi recenzii"
 
@@ -1566,17 +1562,14 @@ msgid "Shelf warmers: not sold for 90 days"
 msgstr "Produse fără vânzare: nevândute de 90 de zile"
 
 #: manage/dashboard/tiles.py:227
-#
 msgid "Orders per day against the previous year"
 msgstr "Comenzi pe zi față de anul precedent"
 
 #: manage/dashboard/tiles.py:233
-#
 msgid "Low stock"
 msgstr "Stoc redus"
 
 #: manage/dashboard/weather.py:40
-#
 msgid "Clear sky"
 msgstr "Cer senin"
 
@@ -1709,7 +1702,6 @@ msgid "Manufacturer has been deleted."
 msgstr "Producătorul a fost șters."
 
 #: manage/models.py:19 manage/templates/manage/dashboard/tiles.html:26
-#
 msgid "Tiles"
 msgstr "Casete"
 
@@ -1718,7 +1710,6 @@ msgid "Low stock threshold"
 msgstr "Pragul de stoc redus"
 
 #: manage/models.py:23 manage/models.py:24
-#
 msgid "Dashboard settings"
 msgstr "Setările tabloului de bord"
 
@@ -1888,7 +1879,6 @@ msgid "Status"
 msgstr "Stare"
 
 #: manage/products/forms.py:64
-#
 msgid "All stock"
 msgstr "Tot stocul"
 
@@ -3128,7 +3118,6 @@ msgid "No tiles are shown. Switch them on under Customize."
 msgstr "Nu se afișează nicio casetă. Activați-le în Personalizează."
 
 #: manage/templates/manage/dashboard/tiles.html:11
-#
 msgid "Customize"
 msgstr "Personalizează"
 
@@ -3136,14 +3125,15 @@ msgstr "Personalizează"
 msgid ""
 "Switch on the tiles you want to see. Drag a tile onto a free cell or onto "
 "another tile to move it."
-msgstr "Activați casetele pe care doriți să le vedeți. Trageți o casetă pe o celulă liberă sau pe altă casetă pentru a o muta."
+msgstr ""
+"Activați casetele pe care doriți să le vedeți. Trageți o casetă pe o celulă "
+"liberă sau pe altă casetă pentru a o muta."
 
 #: manage/templates/manage/dashboard/tiles.html:42
 msgid "Done"
 msgstr "Gata"
 
 #: manage/templates/manage/dashboard/tiles.html:44
-#
 msgctxt "dashboard layout"
 msgid "Default"
 msgstr "Implicit"
@@ -3176,7 +3166,6 @@ msgid "To check today"
 msgstr "De verificat azi"
 
 #: manage/templates/manage/dashboard/tiles/greeting.html:48
-#
 msgid "Nothing to do today."
 msgstr "Nimic de făcut azi."
 
@@ -3189,12 +3178,10 @@ msgid "Score"
 msgstr "Scor"
 
 #: manage/templates/manage/dashboard/tiles/latest_reviews.html:25
-#
 msgid "To moderate"
 msgstr "De moderat"
 
 #: manage/templates/manage/dashboard/tiles/latest_reviews.html:31
-#
 msgid "No reviews yet."
 msgstr "Încă nu există recenzii."
 
@@ -3204,7 +3191,6 @@ msgid "No products with a stock amount from 1 to %(threshold)s."
 msgstr "Niciun produs cu un stoc de la 1 la %(threshold)s."
 
 #: manage/templates/manage/dashboard/tiles/low_stock.html:34
-#
 msgid "Stock amount up to"
 msgstr "Stoc până la"
 
@@ -3213,13 +3199,11 @@ msgid "Customers who registered in the shop."
 msgstr "Clienți care s-au înregistrat în magazin."
 
 #: manage/templates/manage/dashboard/tiles/new_customers.html:11
-#
 msgid "Show customers"
 msgstr "Afișează clienții"
 
 #: manage/templates/manage/dashboard/tiles/orders_per_day.html:44
 #: manage/templates/manage/dashboard/tiles/revenue_per_day.html:44
-#
 msgid "Last 30 days"
 msgstr "Ultimele 30 de zile"
 
@@ -3237,7 +3221,6 @@ msgstr "Zi"
 #: manage/templates/manage/dashboard/tiles/orders_per_day.html:51
 #: manage/templates/manage/dashboard/tiles/revenue_per_day.html:51
 #: manage/templates/manage/dashboard/tiles/revenue_per_month.html:51
-#
 msgctxt "difference in percent"
 msgid "Change"
 msgstr "Modifică"
@@ -3268,7 +3251,6 @@ msgid "Show inactive reviews"
 msgstr "Afișează recenziile inactive"
 
 #: manage/templates/manage/dashboard/tiles/shelf_warmers.html:13
-#
 msgid "Last sold"
 msgstr "Ultima vânzare"
 
@@ -3277,7 +3259,6 @@ msgid "Never"
 msgstr "Niciodată"
 
 #: manage/templates/manage/dashboard/tiles/shelf_warmers.html:28
-#
 msgid "No products in stock that have not sold for 90 days."
 msgstr "Niciun produs în stoc nevândut de 90 de zile."
 
@@ -5050,7 +5031,6 @@ msgstr ""
 "                    "
 
 #: manage/templates/manage/snippets/product_list_filters.html:64
-#
 msgid "Only active products"
 msgstr "Doar produse active"
 

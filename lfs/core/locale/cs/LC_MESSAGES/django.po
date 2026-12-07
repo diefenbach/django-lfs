@@ -1490,7 +1490,6 @@ msgstr[1] "%(count)s produkty jsou vyprodány"
 msgstr[2] "%(count)s produktů je vyprodáno"
 
 #: manage/dashboard/tiles.py:140
-#
 msgid "Greeting"
 msgstr "Pozdrav"
 
@@ -1535,7 +1534,6 @@ msgid "Average order value this year"
 msgstr "Průměrná hodnota objednávky letos"
 
 #: manage/dashboard/tiles.py:179
-#
 msgid "Revenue per day against the previous year"
 msgstr "Tržby za den ve srovnání s předchozím rokem"
 
@@ -1544,7 +1542,6 @@ msgid "Revenue per month against the previous year"
 msgstr "Tržby za měsíc ve srovnání s předchozím rokem"
 
 #: manage/dashboard/tiles.py:197
-#
 msgid "New customers of the last 30 days"
 msgstr "Noví zákazníci za posledních 30 dní"
 
@@ -1553,7 +1550,6 @@ msgid "Top products of the last 30 days"
 msgstr "Nejprodávanější produkty za posledních 30 dní"
 
 #: manage/dashboard/tiles.py:211
-#
 msgid "Latest reviews"
 msgstr "Nejnovější hodnocení"
 
@@ -1562,17 +1558,14 @@ msgid "Shelf warmers: not sold for 90 days"
 msgstr "Ležáky: 90 dní neprodáno"
 
 #: manage/dashboard/tiles.py:227
-#
 msgid "Orders per day against the previous year"
 msgstr "Objednávky za den ve srovnání s předchozím rokem"
 
 #: manage/dashboard/tiles.py:233
-#
 msgid "Low stock"
 msgstr "Nízká zásoba"
 
 #: manage/dashboard/weather.py:40
-#
 msgid "Clear sky"
 msgstr "Jasno"
 
@@ -1705,7 +1698,6 @@ msgid "Manufacturer has been deleted."
 msgstr "Výrobce byl smazán."
 
 #: manage/models.py:19 manage/templates/manage/dashboard/tiles.html:26
-#
 msgid "Tiles"
 msgstr "Dlaždice"
 
@@ -1714,7 +1706,6 @@ msgid "Low stock threshold"
 msgstr "Hranice nízké zásoby"
 
 #: manage/models.py:23 manage/models.py:24
-#
 msgid "Dashboard settings"
 msgstr "Nastavení nástěnky"
 
@@ -1884,7 +1875,6 @@ msgid "Status"
 msgstr "Stav"
 
 #: manage/products/forms.py:64
-#
 msgid "All stock"
 msgstr "Všechny zásoby"
 
@@ -3121,7 +3111,6 @@ msgid "No tiles are shown. Switch them on under Customize."
 msgstr "Nezobrazují se žádné dlaždice. Zapněte je v části Přizpůsobit."
 
 #: manage/templates/manage/dashboard/tiles.html:11
-#
 msgid "Customize"
 msgstr "Přizpůsobit"
 
@@ -3129,14 +3118,15 @@ msgstr "Přizpůsobit"
 msgid ""
 "Switch on the tiles you want to see. Drag a tile onto a free cell or onto "
 "another tile to move it."
-msgstr "Zapněte dlaždice, které chcete vidět. Dlaždici přesunete přetažením na volné pole nebo na jinou dlaždici."
+msgstr ""
+"Zapněte dlaždice, které chcete vidět. Dlaždici přesunete přetažením na volné "
+"pole nebo na jinou dlaždici."
 
 #: manage/templates/manage/dashboard/tiles.html:42
 msgid "Done"
 msgstr "Hotovo"
 
 #: manage/templates/manage/dashboard/tiles.html:44
-#
 msgctxt "dashboard layout"
 msgid "Default"
 msgstr "Výchozí"
@@ -3169,7 +3159,6 @@ msgid "To check today"
 msgstr "K vyřízení dnes"
 
 #: manage/templates/manage/dashboard/tiles/greeting.html:48
-#
 msgid "Nothing to do today."
 msgstr "Dnes není co dělat."
 
@@ -3182,12 +3171,10 @@ msgid "Score"
 msgstr "Hodnocení"
 
 #: manage/templates/manage/dashboard/tiles/latest_reviews.html:25
-#
 msgid "To moderate"
 msgstr "Ke schválení"
 
 #: manage/templates/manage/dashboard/tiles/latest_reviews.html:31
-#
 msgid "No reviews yet."
 msgstr "Zatím žádná hodnocení."
 
@@ -3197,7 +3184,6 @@ msgid "No products with a stock amount from 1 to %(threshold)s."
 msgstr "Žádné produkty se skladovou zásobou od 1 do %(threshold)s."
 
 #: manage/templates/manage/dashboard/tiles/low_stock.html:34
-#
 msgid "Stock amount up to"
 msgstr "Skladová zásoba do"
 
@@ -3206,13 +3192,11 @@ msgid "Customers who registered in the shop."
 msgstr "Zákazníci, kteří se zaregistrovali v obchodě."
 
 #: manage/templates/manage/dashboard/tiles/new_customers.html:11
-#
 msgid "Show customers"
 msgstr "Zobrazit zákazníky"
 
 #: manage/templates/manage/dashboard/tiles/orders_per_day.html:44
 #: manage/templates/manage/dashboard/tiles/revenue_per_day.html:44
-#
 msgid "Last 30 days"
 msgstr "Posledních 30 dní"
 
@@ -3230,7 +3214,6 @@ msgstr "Den"
 #: manage/templates/manage/dashboard/tiles/orders_per_day.html:51
 #: manage/templates/manage/dashboard/tiles/revenue_per_day.html:51
 #: manage/templates/manage/dashboard/tiles/revenue_per_month.html:51
-#
 msgctxt "difference in percent"
 msgid "Change"
 msgstr "Změnit"
@@ -3261,7 +3244,6 @@ msgid "Show inactive reviews"
 msgstr "Zobrazit neaktivní hodnocení"
 
 #: manage/templates/manage/dashboard/tiles/shelf_warmers.html:13
-#
 msgid "Last sold"
 msgstr "Naposledy prodáno"
 
@@ -3270,7 +3252,6 @@ msgid "Never"
 msgstr "Nikdy"
 
 #: manage/templates/manage/dashboard/tiles/shelf_warmers.html:28
-#
 msgid "No products in stock that have not sold for 90 days."
 msgstr "Žádné produkty na skladě, které se 90 dní neprodaly."
 
@@ -5043,7 +5024,6 @@ msgstr ""
 "                    "
 
 #: manage/templates/manage/snippets/product_list_filters.html:64
-#
 msgid "Only active products"
 msgstr "Jen aktivní produkty"
 

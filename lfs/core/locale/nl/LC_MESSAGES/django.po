@@ -1487,7 +1487,6 @@ msgstr[0] "%(count)s product is uitverkocht"
 msgstr[1] "%(count)s producten zijn uitverkocht"
 
 #: manage/dashboard/tiles.py:140
-#
 msgid "Greeting"
 msgstr "Begroeting"
 
@@ -1532,7 +1531,6 @@ msgid "Average order value this year"
 msgstr "Gemiddelde bestelwaarde dit jaar"
 
 #: manage/dashboard/tiles.py:179
-#
 msgid "Revenue per day against the previous year"
 msgstr "Omzet per dag vergeleken met het vorige jaar"
 
@@ -1541,7 +1539,6 @@ msgid "Revenue per month against the previous year"
 msgstr "Omzet per maand vergeleken met vorig jaar"
 
 #: manage/dashboard/tiles.py:197
-#
 msgid "New customers of the last 30 days"
 msgstr "Nieuwe klanten van de laatste 30 dagen"
 
@@ -1550,7 +1547,6 @@ msgid "Top products of the last 30 days"
 msgstr "Topproducten van de laatste 30 dagen"
 
 #: manage/dashboard/tiles.py:211
-#
 msgid "Latest reviews"
 msgstr "Nieuwste beoordelingen"
 
@@ -1559,17 +1555,14 @@ msgid "Shelf warmers: not sold for 90 days"
 msgstr "Winkeldochters: 90 dagen niet verkocht"
 
 #: manage/dashboard/tiles.py:227
-#
 msgid "Orders per day against the previous year"
 msgstr "Bestellingen per dag vergeleken met het vorige jaar"
 
 #: manage/dashboard/tiles.py:233
-#
 msgid "Low stock"
 msgstr "Lage voorraad"
 
 #: manage/dashboard/weather.py:40
-#
 msgid "Clear sky"
 msgstr "Onbewolkt"
 
@@ -1700,7 +1693,6 @@ msgid "Manufacturer has been deleted."
 msgstr "Producent is verwijderd."
 
 #: manage/models.py:19 manage/templates/manage/dashboard/tiles.html:26
-#
 msgid "Tiles"
 msgstr "Tegels"
 
@@ -1709,7 +1701,6 @@ msgid "Low stock threshold"
 msgstr "Drempel voor lage voorraad"
 
 #: manage/models.py:23 manage/models.py:24
-#
 msgid "Dashboard settings"
 msgstr "Dashboard-instellingen"
 
@@ -1879,7 +1870,6 @@ msgid "Status"
 msgstr "Status"
 
 #: manage/products/forms.py:64
-#
 msgid "All stock"
 msgstr "Alle voorraad"
 
@@ -3119,7 +3109,6 @@ msgid "No tiles are shown. Switch them on under Customize."
 msgstr "Er worden geen tegels getoond. Schakel ze in onder Aanpassen."
 
 #: manage/templates/manage/dashboard/tiles.html:11
-#
 msgid "Customize"
 msgstr "Aanpassen"
 
@@ -3127,14 +3116,15 @@ msgstr "Aanpassen"
 msgid ""
 "Switch on the tiles you want to see. Drag a tile onto a free cell or onto "
 "another tile to move it."
-msgstr "Schakel de tegels in die u wilt zien. Sleep een tegel naar een vrije cel of op een andere tegel om hem te verplaatsen."
+msgstr ""
+"Schakel de tegels in die u wilt zien. Sleep een tegel naar een vrije cel of "
+"op een andere tegel om hem te verplaatsen."
 
 #: manage/templates/manage/dashboard/tiles.html:42
 msgid "Done"
 msgstr "Klaar"
 
 #: manage/templates/manage/dashboard/tiles.html:44
-#
 msgctxt "dashboard layout"
 msgid "Default"
 msgstr "Standaard"
@@ -3167,7 +3157,6 @@ msgid "To check today"
 msgstr "Vandaag te controleren"
 
 #: manage/templates/manage/dashboard/tiles/greeting.html:48
-#
 msgid "Nothing to do today."
 msgstr "Vandaag niets te doen."
 
@@ -3180,12 +3169,10 @@ msgid "Score"
 msgstr "Score"
 
 #: manage/templates/manage/dashboard/tiles/latest_reviews.html:25
-#
 msgid "To moderate"
 msgstr "Te modereren"
 
 #: manage/templates/manage/dashboard/tiles/latest_reviews.html:31
-#
 msgid "No reviews yet."
 msgstr "Nog geen beoordelingen."
 
@@ -3195,7 +3182,6 @@ msgid "No products with a stock amount from 1 to %(threshold)s."
 msgstr "Geen producten met een voorraad van 1 tot %(threshold)s."
 
 #: manage/templates/manage/dashboard/tiles/low_stock.html:34
-#
 msgid "Stock amount up to"
 msgstr "Voorraad tot"
 
@@ -3204,13 +3190,11 @@ msgid "Customers who registered in the shop."
 msgstr "Klanten die zich in de winkel hebben geregistreerd."
 
 #: manage/templates/manage/dashboard/tiles/new_customers.html:11
-#
 msgid "Show customers"
 msgstr "Klanten tonen"
 
 #: manage/templates/manage/dashboard/tiles/orders_per_day.html:44
 #: manage/templates/manage/dashboard/tiles/revenue_per_day.html:44
-#
 msgid "Last 30 days"
 msgstr "Laatste 30 dagen"
 
@@ -3228,7 +3212,6 @@ msgstr "Dag"
 #: manage/templates/manage/dashboard/tiles/orders_per_day.html:51
 #: manage/templates/manage/dashboard/tiles/revenue_per_day.html:51
 #: manage/templates/manage/dashboard/tiles/revenue_per_month.html:51
-#
 msgctxt "difference in percent"
 msgid "Change"
 msgstr "Wijzigen"
@@ -3259,7 +3242,6 @@ msgid "Show inactive reviews"
 msgstr "Inactieve beoordelingen tonen"
 
 #: manage/templates/manage/dashboard/tiles/shelf_warmers.html:13
-#
 msgid "Last sold"
 msgstr "Laatst verkocht"
 
@@ -3268,7 +3250,6 @@ msgid "Never"
 msgstr "Nooit"
 
 #: manage/templates/manage/dashboard/tiles/shelf_warmers.html:28
-#
 msgid "No products in stock that have not sold for 90 days."
 msgstr "Geen producten op voorraad die al 90 dagen niet verkocht zijn."
 
@@ -5037,7 +5018,6 @@ msgstr ""
 "                    "
 
 #: manage/templates/manage/snippets/product_list_filters.html:64
-#
 msgid "Only active products"
 msgstr "Alleen actieve producten"
 
