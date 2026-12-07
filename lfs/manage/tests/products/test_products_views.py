@@ -1087,6 +1087,115 @@ class TestProductSidebar:
         }
 
 
+def many_products(count: int) -> list[Product]:
+    """Create ``count`` standard products named so that they sort in the order they were created."""
+    return [Product.objects.create(name=f"Product {n:03}", slug=f"product-{n:03}", active=True) for n in range(count)]
+
+
+def sidebar_ids(html: str) -> list[int]:
+    """Return the ids of the products and variants the sidebar links, in the order it lists them."""
+    sidebar = html[html.index('id="products-list"') : html.index("</aside>")] if "</aside>" in html else html
+    return [int(i) for i in re.findall(r'href="/manage/product/(\d+)/data/', sidebar)]
+
+
+def next_page_url(html: str) -> str | None:
+    """Return the URL the sidebar loads the next products from when its end scrolls into view."""
+    match = re.search(r'<div[^>]*hx-trigger="intersect once"[^>]*>', html)
+    return tag_attrs(match.group(0), "<div")["hx-get"].replace("&amp;", "&") if match else None
+
+
+class TestProductSidebarPages:
+    """The sidebar lists the products page by page; the next page is loaded when its end scrolls into view."""
+
+    def test_lists_the_first_fifty_products_and_where_the_next_ones_come_from(self, manager, shop):
+        products = many_products(60)
+
+        html = manager.get(url("data", products[0])).content.decode()
+
+        assert sidebar_ids(html) == [p.id for p in products[:50]]
+        assert next_page_url(html) == reverse("lfs_manage_product_sidebar", kwargs={"id": products[0].id}) + "?page=2"
+
+    def test_the_next_page_lists_the_following_products_and_ends_the_list(self, manager, shop):
+        products = many_products(60)
+        html = manager.get(url("data", products[0])).content.decode()
+
+        page = manager.get(next_page_url(html)).content.decode()
+
+        assert (sidebar_ids(page), next_page_url(page)) == ([p.id for p in products[50:]], None)
+
+    def test_lists_the_products_up_to_the_page_of_the_open_product(self, manager, shop):
+        products = many_products(120)
+
+        html = manager.get(url("data", products[75])).content.decode()
+
+        assert sidebar_ids(html) == [p.id for p in products[:100]]
+        assert next_page_url(html).endswith("?page=3")
+
+    def test_the_next_page_keeps_the_search_query(self, manager, shop):
+        products = many_products(60)
+        Product.objects.create(name="Other", slug="other")
+
+        html = manager.get(url("data", products[0]) + "?q=Product").content.decode()
+        page = manager.get(next_page_url(html)).content.decode()
+
+        assert sidebar_ids(page) == [p.id for p in products[50:]]
+
+    def test_the_next_page_keeps_the_stored_filters(self, manager, shop):
+        products = many_products(60)
+        products[55].active = False
+        products[55].save()
+        set_session(manager, **{"product-page-filters": {"status": "active"}})
+
+        html = manager.get(url("data", products[0])).content.decode()
+        page = manager.get(next_page_url(html)).content.decode()
+
+        assert products[55].id not in sidebar_ids(page)
+        assert len(sidebar_ids(html) + sidebar_ids(page)) == 59
+
+    def test_lists_the_variants_only_of_the_open_variants_product(self, manager, shop):
+        parent, variant = with_variant()
+        other, other_variant = with_variant("Other Cord", "OC-PARENT")
+
+        html = manager.get(url("data", variant)).content.decode()
+
+        assert sidebar_ids(html) == [other.id, parent.id, variant.id]
+        assert 'id="active-product"' in html[html.index(f"/manage/product/{variant.id}/data/") - 400 :]
+
+    def test_loads_the_variants_of_a_product_when_asked(self, manager, shop):
+        parent, variant = with_variant()
+
+        html = manager.get(reverse("lfs_manage_product_sidebar_variants", kwargs={"id": parent.id})).content.decode()
+
+        assert sidebar_ids(html) == [variant.id]
+
+    def test_shows_how_many_variants_a_product_has(self, manager, shop):
+        parent, variant = with_variant()
+        Product.objects.create(name="", slug="wc-v2", sub_type=VARIANT, parent=parent)
+
+        html = manager.get(url("data", parent)).content.decode()
+
+        assert re.search(r'<span class="badge[^"]*">2</span>', html)
+
+    def test_takes_as_many_queries_for_many_products_as_for_few(self, manager, shop):
+        def queries() -> int:
+            with CaptureQueriesContext(connection) as context:
+                manager.get(url("data", first))
+            return len(context.captured_queries)
+
+        first, _ = with_variant("A Cord", "A-PARENT")
+        few = queries()
+        for n in range(10):
+            with_variant(f"Cord {n}", f"C{n}-PARENT")
+        assert queries() == few
+
+    @pytest.mark.parametrize("name", ["lfs_manage_product_sidebar", "lfs_manage_product_sidebar_variants"])
+    def test_needs_the_manage_shop_permission(self, client, product, name):
+        response = client.get(reverse(name, kwargs={"id": product.id}))
+
+        assert response.status_code == 302
+        assert "/login/" in response["Location"]
+
+
 class TestProductList:
     def list_page(self, manager: Client, query: str = "") -> HttpResponse:
         """Return the product list page."""

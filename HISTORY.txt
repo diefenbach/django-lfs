@@ -13,6 +13,9 @@ Changed
   shop theme.
 * Management: on a window from 1800 pixels wide the header shows the names of ``Go to shop``, the quick links, the
   help and the user menu again next to their icons; narrower windows keep only the icons.
+* Management: the product list beside the product pages shows 50 products at a time and loads the next ones when
+  the list is scrolled to its end, and loads the variants of a product when its arrow is clicked. Pages of shops
+  with many products open faster.
 
 Fixed
 
