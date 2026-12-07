@@ -60,7 +60,13 @@ Upgrading from 1.11.0 to 1.11.1
    saved. The criteria tabs and the criteria dialogs of payment and shipping prices share
    ``manage/criteria/criteria_tab.html``, ``criteria_table.html`` and ``criteria_modal.html``; overrides of
    ``manage/*/tabs/_criteria.html``, ``manage/shipping_methods/shipping_price_criteria_modal.html`` or
-   ``manage/payment_methods/payment_price_criteria_modal.html`` need to be brought in line with them.
+   ``manage/payment_methods/payment_price_criteria_modal.html`` need to be brought in line with them. The page
+   ``manage/payment_methods/payment_price_criteria.html`` is removed: without htmx, the criteria URLs of payment and
+   shipping prices redirect to the method's Prices tab.
+
+#. The Save buttons of the management translate ``Save`` with the context ``button``
+   (``{% translate "Save" context "button" %}``), so that Django's admin translation does not win. A project that
+   overrides one of these templates or translates ``Save`` for them in its own catalog uses that context too.
 
 Upgrading from 1.10.0 to 1.11.0
 ===============================

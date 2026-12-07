@@ -108,6 +108,17 @@ Fixed
   up under the pointer, and the next click switched the wrong tile.
 * Management: the image of a payment or shipping method is stored when its Data tab is saved; before, the form did
   not send files, and the chosen image was lost.
+* Management: the pages of payment and shipping methods no longer load the scripts ``payment_methods.js`` and
+  ``shipping_methods.js``, which did not exist (the browser got a 404, and a shop with hashed static file names a
+  server error).
+* Management: opening or saving the criteria of a payment or shipping price without htmx leads to the method's Prices
+  tab; before, the shipping price failed with a server error (missing template).
+* Management: changing a criterion row to the type Country, Payment Method or Shipping Method no longer preselects
+  the values of the criterion with the id 1.
+* Management: "Add Price" on the Prices tab of payment and shipping methods uses the management's colours instead of
+  Bootstrap's green.
+* Management: the Save buttons say "Speichern" in German, as the documentation does; before, Django's admin
+  translation "Sichern" won.
 
 Removed
 
@@ -133,6 +144,8 @@ Removed
 * Management: the checkboxes and the buttons "Add to Discount" and "Remove from Discount" and the manufacturer filter
   of the Products tab of a discount, with the templates ``manage/discounts/tabs/_available_products.html`` and
   ``_assigned_products.html`` and the script ``discounts.js``.
+* Management: the page ``manage/payment_methods/payment_price_criteria.html``; the criteria of a price are edited in
+  the dialog of the Prices tab only.
 
 1.11.0 (2026-12-07)
 ===================
