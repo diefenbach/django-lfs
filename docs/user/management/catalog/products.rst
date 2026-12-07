@@ -328,19 +328,33 @@ Accessories tab
 
 :ref:`Accessories <marketing_concepts_accessories>` are products that can be bought together with this product.
 
+Select products
+    Click a row to select it. Ctrl+click (Cmd+click on a Mac) adds a row to the selection or removes it from it;
+    Shift+click selects all rows from the row clicked last to this one. A double click on a row opens the product.
+
 Add accessories
-    In the section ``Products`` (searchable by name and SKU) select the products and click ``Add as Accessories``.
+    In the section ``Products`` (searchable by name, filtered by a category, which can be searched by name, and, with
+    ``Only active products``, which is on at first, limited to active products; more products load as you scroll down)
+    select the products and drag them into the accessories on the right, to the position where they belong, or below
+    the last row to add them at the end. They are marked ``New`` and start with the quantity 1. The products are sorted
+    by name; variants follow their product, indented under it, and show their options, e.g. ``Colour: Red``. The
+    product itself is not offered.
 
 Change accessories
-    In the section ``Accessories`` change the ``Position`` (lower numbers come first) and the ``Quantity`` (the
-    amount the customer adds to the cart with the accessory) and click ``Save Changes``.
+    Drag accessories to their new position: the shop shows them in this order. Change the ``Quantity``, the amount the
+    customer adds to the cart with the accessory; it must be above 0.
 
 Remove accessories
-    In the section ``Accessories`` select the products and click ``Remove Selected``.
+    Select the accessories and drag them to the products on the left, which are marked as the place to drop them.
+    They go to the top of the products, marked ``Will be removed``.
 
 Variants
-    Offer the accessories of their product. To give a variant accessories of its own, check ``Active accessories``
-    and click ``Save``.
+    Offer the accessories of their product. To give a variant accessories of its own, switch on ``Active
+    accessories``.
+
+Save
+    Changes take effect only with ``Save``, which appears at the bottom as soon as something has changed; ``Cancel``
+    brings back the stored accessories. Searching and scrolling the products keeps unsaved changes.
 
 .. _products_management_related_products:
 
@@ -351,15 +365,24 @@ Related products tab
 
 :ref:`Related products <marketing_concepts_related_products>` are shown to customers who view this product.
 
+Select products, search and filter them
+    As on the :ref:`Accessories tab <products_management_accessories>`.
+
 Add related products
-    In the section ``Products`` select the products and click ``Add as Related``.
+    Select the products and drag them into the related products on the right, which are marked as the place to drop
+    them. They go to the top of the related products, marked ``New``. Related products have no order of their own; the
+    tab shows them by name.
 
 Remove related products
-    In the section ``Related Products`` select the products and click ``Remove Selected``.
+    Select the related products and drag them to the products on the left. They go to the top of the products,
+    marked ``Will be removed``.
 
 Variants
-    Show the related products of their product. To give a variant related products of its own, check ``Active
-    related products`` and click ``Save``.
+    Show the related products of their product. To give a variant related products of its own, switch on ``Active
+    related products``.
+
+Save
+    Changes take effect only with ``Save``; ``Cancel`` brings back the stored related products.
 
 .. _products_management_stock:
 
