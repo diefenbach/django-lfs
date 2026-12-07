@@ -378,22 +378,3 @@ def test_the_preview_of_a_dragged_product_stands_where_it_will_land(
     expect(rows.last).to_have_class(re.compile(r"\bdrop-space\b"))
     expect(rows.nth(len(entries))).to_contain_text("Apple")
     manager_page.mouse.up()
-
-
-def test_while_dragging_a_line_shows_where_the_rows_will_land(manager_page: Page, list_page: ListPage) -> None:
-    """The rows are only sorted in on the drop; until then a thin line marks the place, so the list does not move."""
-    picked(list_page, "Lamp", "Table")
-    product("Apple")
-    manager_page.goto(list_page.url)
-    table_before = row(picks(manager_page), "Table").bounding_box()
-    lamp = row(picks(manager_page), "Lamp").bounding_box()
-    assert table_before is not None and lamp is not None
-
-    move_to(manager_page, row(products(manager_page), "Apple"), lamp["x"] + 50, lamp["y"] + lamp["height"] - 3)
-
-    line = picks(manager_page).locator("tr", has_text="Apple").bounding_box()
-    table_during = row(picks(manager_page), "Table").bounding_box()
-    assert line is not None and table_during is not None
-    assert line["height"] <= 6
-    assert table_during["y"] - table_before["y"] <= 6
-    manager_page.mouse.up()
