@@ -53,10 +53,8 @@
                                     hx-push-url="true">
                                 <option value="All">{% trans "All Categories" %}</option>
                                 <option value="None" {% if category_filter == "None" %}selected{% endif %}>{% trans "No Category" %}</option>
-                                {% for category in categories %}
-                                    <option value="{{ category.id }}" {% if category_filter == category.id|stringformat:"s" %}selected{% endif %}>
-                                        {{ category.name|safe }}
-                                    </option>
+                                {% for id, name in categories %}
+                                    <option value="{{ id }}"{% if category_filter == id|stringformat:"s" %} selected{% endif %}>{{ name }}</option>
                                 {% endfor %}
                             </select>
                         </div>

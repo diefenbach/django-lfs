@@ -337,12 +337,26 @@
         sortables.push(create(list, {}));
     }
 
+    /** Let the categories of the products filter be searched by name (Tom Select). Tom Select passes a choice on to
+     * the select as a change event, on which htmx loads the products. */
+    function initCategoryFilter() {
+        const select = document.getElementById("category-filter");
+        if (select && !select.tomselect) {
+            new TomSelect(select, {
+                maxOptions: null, // all categories, not only the first 50
+                // Keeps the results in the order of the tree; naming $score stops it from coming first.
+                sortField: [{ field: "$order" }, { field: "$score" }],
+            });
+        }
+    }
+
     // Listen on the document, so that the lists swapped in by htmx need no listeners of their own. The pointerdown
     // listener captures, so it sees the selection before SortableJS does anything.
     document.addEventListener("pointerdown", onPointerDown, true);
     document.addEventListener("click", onClick);
     document.addEventListener("dblclick", onDoubleClick);
     document.addEventListener("DOMContentLoaded", init);
+    document.addEventListener("DOMContentLoaded", initCategoryFilter);
     document.addEventListener("htmx:beforeSwap", keepRemovedRows);
     document.addEventListener("htmx:afterSwap", init);
 })();
