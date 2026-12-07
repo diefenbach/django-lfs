@@ -5642,6 +5642,11 @@ msgstr ""
 "Voer een URL (https://…), een pad in de winkel (/page/…) of \"mailto:\" met "
 "een adres in."
 
+#: manage/products/forms.py
+msgctxt "Product"
+msgid "Type"
+msgstr "Type"
+
 #: manage/templates/manage/products/tabs/_data.html
 msgid "Not saved yet: the change of the type needs your confirmation."
 msgstr "Nog niet opgeslagen: de wijziging van het type moet worden bevestigd."

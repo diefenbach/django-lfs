@@ -5636,6 +5636,11 @@ msgid ""
 msgstr ""
 "Введите URL (https://…), путь в магазине (/page/…) или «mailto:» с адресом."
 
+#: manage/products/forms.py
+msgctxt "Product"
+msgid "Type"
+msgstr "Тип"
+
 #: manage/templates/manage/products/tabs/_data.html
 msgid "Not saved yet: the change of the type needs your confirmation."
 msgstr "Ещё не сохранено: смену типа нужно подтвердить."

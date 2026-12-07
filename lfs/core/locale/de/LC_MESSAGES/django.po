@@ -5892,13 +5892,18 @@ msgstr ""
 "Geben Sie eine URL (https://…), einen Pfad im Shop (/page/…) oder \"mailto:"
 "\" mit einer Adresse ein."
 
+#: manage/products/forms.py
+msgctxt "Product"
+msgid "Type"
+msgstr "Produktart"
+
 #: manage/templates/manage/products/tabs/_data.html
 msgid "Not saved yet: the change of the type needs your confirmation."
-msgstr "Noch nicht gespeichert: Der Wechsel des Typs braucht Ihre Bestätigung."
+msgstr "Noch nicht gespeichert: Der Wechsel der Produktart braucht Ihre Bestätigung."
 
 #: manage/templates/manage/products/tabs/_data.html
 msgid "Change product type"
-msgstr "Produkttyp ändern"
+msgstr "Produktart ändern"
 
 #: manage/templates/manage/products/tabs/_data.html
 #, python-format
@@ -5909,7 +5914,7 @@ msgstr[1] "Dieses Produkt hat %(counter)s Varianten. Sie bleiben gespeichert, we
 
 #: manage/templates/manage/products/tabs/_data.html
 msgid "Change type"
-msgstr "Typ ändern"
+msgstr "Produktart ändern"
 
 #~ msgid "Revenue per day of the last 30 days"
 #~ msgstr "Umsatz pro Tag der letzten 30 Tage"

@@ -5661,6 +5661,11 @@ msgstr "Ce coupon n'existe pas."
 msgid "The voucher is reserved at the moment."
 msgstr "Le coupon est actuellement réservé."
 
+#: manage/products/forms.py
+msgctxt "Product"
+msgid "Type"
+msgstr "Type"
+
 #: manage/templates/manage/products/tabs/_data.html
 msgid "Not saved yet: the change of the type needs your confirmation."
 msgstr "Pas encore enregistré : le changement de type doit être confirmé."

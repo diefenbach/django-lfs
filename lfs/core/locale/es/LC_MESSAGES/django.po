@@ -5647,6 +5647,11 @@ msgstr "El vale no existe."
 msgid "The voucher is reserved at the moment."
 msgstr "El vale está reservado en este momento."
 
+#: manage/products/forms.py
+msgctxt "Product"
+msgid "Type"
+msgstr "Tipo"
+
 #: manage/templates/manage/products/tabs/_data.html
 msgid "Not saved yet: the change of the type needs your confirmation."
 msgstr "Aún no se ha guardado: el cambio de tipo necesita su confirmación."

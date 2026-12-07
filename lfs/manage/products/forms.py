@@ -5,6 +5,7 @@ from django.forms.widgets import Select, HiddenInput
 from django.template.defaultfilters import slugify
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 
 from crispy_forms.helper import FormHelper
 from crispy_forms.layout import Layout, Fieldset, Field, Div
@@ -281,7 +282,7 @@ class ProductDataForm(forms.ModelForm):
         super(ProductDataForm, self).__init__(*args, **kwargs)
 
         self.fields["sub_type"].choices = PRODUCT_TYPE_FORM_CHOICES
-        self.fields["sub_type"].label = _("Type")
+        self.fields["sub_type"].label = pgettext_lazy("Product", "Type")
         choices = [(ord, d["name"]) for (ord, d) in enumerate(PRODUCT_TEMPLATES)]
         self.fields["template"].widget = forms.Select(choices=choices)
         self.fields["active_base_price"].widget = LFSCheckboxInput(check_test=lambda v: v != 0)
