@@ -8,7 +8,19 @@ Properties
 
 This section describes the management interface for properties (``Properties / Properties``).
 
-On the left are all properties (searchable by name), on the right the selected property with its tabs.
+On the left are all properties in alphabetical order, on the right the selected property with its tabs. Each
+property in the list shows:
+
+* its name and, when it differs, its title, which customers read. Properties with the same title, such as several
+  sizes, are told apart by their name;
+* its field type: ``Text``, ``Number`` or ``Select``;
+* an icon for each use that is switched on: ``For Variants``, ``Filterable``, ``Configurable`` and ``Display on
+  product`` (point at an icon to see its name);
+* the number of property groups it is in.
+
+The search finds properties by name and title. The filter below it shows only the properties with one use, those of
+one field type, or the unused ones, which are in no property group. Search and filter stay while you move between
+properties and tabs.
 
 .. image:: /images/manage_property_data.png
    :alt: The Data tab of a property

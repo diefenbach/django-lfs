@@ -1,6 +1,18 @@
 HISTORY
 =======
 
+1.11.1 (unreleased)
+===================
+
+Changed
+
+* Management: the lists beside the properties and the property groups are useful with many entries. A property shows
+  its title (when it differs from the name), its field type, icons for its uses (For variants, Filterable,
+  Configurable, Display on product) and the number of groups it is in; the search finds it by name and title, and a
+  filter shows the properties of one use or field type, or the unused ones (in no group). A property group shows its
+  numbers of properties and products, and a filter shows the groups without products or without properties. Search
+  and filter stay while moving between entries and tabs.
+
 1.11.0 (2026-12-07)
 ===================
 
