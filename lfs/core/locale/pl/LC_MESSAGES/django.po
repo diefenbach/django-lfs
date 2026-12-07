@@ -3856,17 +3856,9 @@ msgstr "Usuń"
 msgid "Add new portlet"
 msgstr "Dodaj nowy portlet"
 
-#: manage/templates/manage/portlets/portlets_inline.html:114
-msgid "Portlet Type"
-msgstr "Typ portletu"
-
-#: manage/templates/manage/portlets/portlets_inline.html:116
-msgid "Select a portlet type..."
-msgstr "Wybierz typ portletu…"
-
-#: manage/templates/manage/portlets/portlets_inline.html:128
-msgid "Add portlet"
-msgstr "Dodaj portlet"
+#: manage/templates/manage/portlets/portlets_inline.html:11
+msgid "Drag a portlet into a slot, or click it to add it at the end."
+msgstr "Przeciągnij portlet do slotu lub kliknij go, aby dodać go na końcu."
 
 #: manage/templates/manage/product_taxes/add_tax.html:4
 #: manage/templates/manage/product_taxes/add_tax.html:15

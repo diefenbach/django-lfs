@@ -4000,17 +4000,9 @@ msgstr "Rimuovi"
 msgid "Add new portlet"
 msgstr "Aggiungi nuovo portlet"
 
-#: manage/templates/manage/portlets/portlets_inline.html:114
-msgid "Portlet Type"
-msgstr "Tipo di portlet"
-
-#: manage/templates/manage/portlets/portlets_inline.html:116
-msgid "Select a portlet type..."
-msgstr "Seleziona un tipo di portlet…"
-
-#: manage/templates/manage/portlets/portlets_inline.html:128
-msgid "Add portlet"
-msgstr "Aggiungi portlet"
+#: manage/templates/manage/portlets/portlets_inline.html:11
+msgid "Drag a portlet into a slot, or click it to add it at the end."
+msgstr "Trascina un portlet in uno slot oppure fai clic su di esso per aggiungerlo alla fine."
 
 #: manage/templates/manage/product_taxes/add_tax.html:4
 #: manage/templates/manage/product_taxes/add_tax.html:15
