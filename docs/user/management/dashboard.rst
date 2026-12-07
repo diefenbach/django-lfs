@@ -23,7 +23,7 @@ Menus
     shop`` (an arrow icon), which opens the shop in a new tab.
 
 Quick links
-    Links to ``Orders``, ``Products`` and ``Categories``, shown as icons.
+    Links to ``Orders``, ``Products`` and ``Categories``.
 
 Help
     At the right edge, a question mark: opens the page of this documentation that describes the current page, in a
@@ -32,8 +32,9 @@ Help
 User menu
     At the right edge, a person icon: ``Logout`` logs you out and leads to the shop.
 
-Point at an icon to see its name. On a narrow window the header folds into a button that opens the menus and links,
-with their names.
+On a window from 1600 pixels wide the icons of ``Go to shop``, the quick links, the help and the user menu show
+their names. On a narrower one they show only their icons, so the header fits; point at an icon to see its name. On
+a narrow window the header folds into a button that opens the menus and links, with their names.
 
 Customizing the dashboard
 =========================
