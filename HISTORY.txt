@@ -25,6 +25,9 @@ Added
 
 Changed
 
+* Management: the Help link leads to the section of the documentation that describes the open tab (for instance
+  the Stock tab of a product), not only to the top of the page. The Carousel tab of the preferences, which the docs
+  do not describe yet, still opens the page.
 * Management: the Properties tab of a product is saved at once with the save bar, like the other tabs with fields:
   property groups and the values of their properties together, and ``Cancel`` discards all changes. Property groups
   are added by searching for them (``Add property group``) instead of a list that needed Ctrl/Cmd, and listed with

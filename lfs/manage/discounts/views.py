@@ -114,6 +114,7 @@ class DiscountDataView(PermissionRequiredMixin, DiscountTabMixin, UpdateView):
     model = Discount
     form_class = DiscountForm
     tab_name = "data"
+    help_anchor = "discounts-management-data"
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
 
@@ -132,6 +133,7 @@ class DiscountCriteriaView(PermissionRequiredMixin, DiscountTabMixin, TemplateVi
     """View for criteria tab of a Discount."""
 
     tab_name = "criteria"
+    help_anchor = "discounts-management-criteria"
     template_name = "manage/discounts/discount.html"
     permission_required = "core.manage_shop"
 
@@ -177,6 +179,7 @@ class DiscountProductsView(PermissionRequiredMixin, DiscountTabMixin, TemplateVi
     """View for products tab of a Discount."""
 
     tab_name = "products"
+    help_anchor = "discounts-management-products"
     template_name = "manage/discounts/discount.html"
     permission_required = "core.manage_shop"
 

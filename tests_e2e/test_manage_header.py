@@ -1,6 +1,6 @@
 """The management's header: it stays at the top of the window while a long page scrolls, names the shop with a link
-to it, shows the names of the help and the user menu only where there is room for them, and fits into the window at
-every width."""
+to it, shows the names of the help and the user menu only where there is room for them, leads to the help of the open
+tab, and fits into the window at every width."""
 
 import re
 
@@ -188,3 +188,15 @@ def test_header_icons_stand_level_with_the_menus(manager_page: Page, shop, width
     )
     assert middles["icons"], "no icons in the header"
     assert all(abs(icon - middles["menus"]) <= 1 for icon in middles["icons"]), middles
+
+
+def test_help_follows_the_open_tab(manager_page: Page, shop, rose_bush) -> None:
+    manager_page.set_viewport_size({"width": 1400, "height": 800})
+    manager_page.goto(f"/manage/product/{rose_bush.pk}/data/")
+    help_link = manager_page.get_by_role("link", name=re.compile("^Help"))
+    expect(help_link).to_have_attribute("href", re.compile(r"/catalog/products\.html#products-management-data$"))
+
+    manager_page.get_by_role("tab", name="Stock").click()
+
+    expect(manager_page).to_have_url(re.compile(r"/stock/"))
+    expect(help_link).to_have_attribute("href", re.compile(r"/catalog/products\.html#products-management-stock$"))

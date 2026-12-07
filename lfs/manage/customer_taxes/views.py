@@ -107,6 +107,7 @@ class CustomerTaxDataView(PermissionRequiredMixin, CustomerTaxTabMixin, UpdateVi
     model = CustomerTax
     form_class = CustomerTaxForm
     tab_name = "data"
+    help_anchor = "customer-taxes-management-data"
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
 
@@ -125,6 +126,7 @@ class CustomerTaxCriteriaView(PermissionRequiredMixin, CustomerTaxTabMixin, Temp
     """View for criteria tab of a CustomerTax."""
 
     tab_name = "criteria"
+    help_anchor = "customer-taxes-management-criteria"
     template_name = "manage/customer_taxes/customer_tax.html"
     permission_required = "core.manage_shop"
 

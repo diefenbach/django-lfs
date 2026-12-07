@@ -180,6 +180,7 @@ class CategoryDataView(PermissionRequiredMixin, CategoryTabMixin, UpdateView):
     model = Category
     form_class = CategoryForm
     tab_name = "data"
+    help_anchor = "categories-management-data"
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
 
@@ -209,6 +210,7 @@ class CategoryViewView(PermissionRequiredMixin, CategoryTabMixin, UpdateView):
     model = Category
     form_class = CategoryViewForm
     tab_name = "view"
+    help_anchor = "categories-management-view"
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
 
@@ -227,6 +229,7 @@ class CategoryProductsView(PermissionRequiredMixin, CategoryTabMixin, TemplateVi
     """View for products tab of a Category."""
 
     tab_name = "products"
+    help_anchor = "categories-management-products"
     template_name = "manage/categories/category.html"
     permission_required = "core.manage_shop"
 
@@ -351,6 +354,7 @@ class CategorySEOView(PermissionRequiredMixin, CategoryTabMixin, UpdateView):
     model = Category
     fields = ["meta_title", "meta_description", "meta_keywords"]
     tab_name = "seo"
+    help_anchor = "categories-management-seo"
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
 
@@ -369,6 +373,7 @@ class CategoryPortletsView(PermissionRequiredMixin, CategoryTabMixin, TemplateVi
     """View for portlets tab of a Category."""
 
     tab_name = "portlets"
+    help_anchor = "categories-management-portlets"
     permission_required = "core.manage_shop"
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
