@@ -19,6 +19,21 @@ Added
 
 Changed
 
+* Management: the Properties tab of a product is saved at once with the save bar, like the other tabs with fields:
+  property groups and the values of their properties together, and ``Cancel`` discards all changes. Property groups
+  are added by searching for them (``Add property group``) instead of a list that needed Ctrl/Cmd, and listed with
+  their number of properties; a group to remove is marked until saving (``Undo`` takes it back), and saving asks
+  first and names how many stored values of the product each removed group deletes. The values are shown per group,
+  with a card each for default, filter and displayed values side by side and every property at the same height in
+  all cards; options of select fields are checkboxes in columns, and long lists can be shown in full. Saving keeps
+  the values of local properties, which saving one kind of values deleted before.
+* Management: the hint on the Properties tab of a product with variants links to its Variants tab.
+* Management: the lists beside the properties and the property groups are useful with many entries. A property shows
+  its title (when it differs from the name), its field type, icons for its uses (For variants, Filterable,
+  Configurable, Display on product), the number of groups it is in and the number of products that have it through
+  them; the search finds it by name and title, and a filter shows the properties of one use or field type, or those
+  without products. A property group shows its numbers of properties and products, and a filter shows the groups
+  without products or without properties. Search and filter stay while moving between entries and tabs.
 * Theme: in the variant list of the product page a variant whose name differs from the product's name shows it in a
   small line below its property values. The list no longer has a ``Name`` column when the names of the variants
   differ.
@@ -38,6 +53,9 @@ Fixed
   instead of skipping them or causing a server error.
 * A variant whose parent product no longer exists counts as inactive; before, the topseller and featured pages
   failed with a server error when one was in the list.
+* Management: in the customize mode of the dashboard, the sidebar no longer jumps when a tile is switched on in a
+  window lower than the sidebar; its list of switches scrolls on its own instead. Before, another switch could end
+  up under the pointer, and the next click switched the wrong tile.
 
 Removed
 

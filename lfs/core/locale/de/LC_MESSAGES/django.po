@@ -4421,7 +4421,7 @@ msgstr "Eigenschaftswerte"
 
 #: manage/templates/manage/products/tabs/_properties.html:248
 msgid "Please go to the variants to assign property values."
-msgstr "Bitte gehen sie zu Varianten um Eigenschaftswerte zuzuweisen"
+msgstr "Bitte gehen Sie zu den Varianten, um Eigenschaftswerte zuzuweisen."
 
 #: manage/templates/manage/products/tabs/_stock.html:8
 msgid "Dimensions & Weight"
@@ -5896,6 +5896,126 @@ msgstr "Produktart ändern"
 #: manage/templates/manage/dashboard/tiles/out_of_stock.html:8
 msgid "No product manages its stock amount."
 msgstr "Kein Produkt verwaltet seinen Lagerbestand."
+
+#, python-format
+msgid "%(counter)s property"
+msgid_plural "%(counter)s properties"
+msgstr[0] "%(counter)s Eigenschaft"
+msgstr[1] "%(counter)s Eigenschaften"
+
+#, python-format
+msgid "%(shown)s of %(total)s shown – type to narrow the list."
+msgstr "%(shown)s von %(total)s angezeigt – tippen Sie, um die Liste einzugrenzen."
+
+msgid "Add property group"
+msgstr "Eigenschaftsgruppe hinzufügen"
+
+msgid "Edit property"
+msgstr "Eigenschaft bearbeiten"
+
+msgid "Edit property group"
+msgstr "Eigenschaftsgruppe bearbeiten"
+
+msgid "No matching property groups."
+msgstr "Keine passenden Eigenschaftsgruppen."
+
+msgid "No property groups assigned yet."
+msgstr "Noch keine Eigenschaftsgruppen zugeordnet."
+
+msgid "Remove property groups"
+msgstr "Eigenschaftsgruppen entfernen"
+
+msgid "Removing a property group must be confirmed. Nothing has been saved."
+msgstr "Das Entfernen einer Eigenschaftsgruppe muss bestätigt werden. Es wurde nichts gespeichert."
+
+msgid "Save and remove"
+msgstr "Speichern und entfernen"
+
+msgid "Saving removes these property groups from the product:"
+msgstr "Beim Speichern werden diese Eigenschaftsgruppen vom Produkt entfernt:"
+
+#, python-format
+msgid "Show all %(counter)s option"
+msgid_plural "Show all %(counter)s options"
+msgstr[0] "Alle %(counter)s Optionen anzeigen"
+msgstr[1] "Alle %(counter)s Optionen anzeigen"
+
+msgid "Show fewer"
+msgstr "Weniger anzeigen"
+
+msgid "Undo"
+msgstr "Rückgängig"
+
+#, python-format
+msgid "deletes %(counter)s stored value"
+msgid_plural "deletes %(counter)s stored values"
+msgstr[0] "löscht %(counter)s gespeicherten Wert"
+msgstr[1] "löscht %(counter)s gespeicherte Werte"
+
+msgid "no stored values"
+msgstr "keine gespeicherten Werte"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "Filter properties"
+msgstr "Eigenschaften filtern"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property"
+msgid "Use"
+msgstr "Verwendung"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property"
+msgid "Type"
+msgstr "Feldtyp"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Text"
+msgstr "Text"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Number"
+msgstr "Zahl"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Select"
+msgstr "Auswahl"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "Property groups with this property · products that have it through these groups"
+msgstr "Eigenschaftsgruppen mit dieser Eigenschaft · Produkte, die sie über diese Gruppen haben"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "%(counter)s group"
+msgid_plural "%(counter)s groups"
+msgstr[0] "%(counter)s Gruppe"
+msgstr[1] "%(counter)s Gruppen"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "%(counter)s product"
+msgid_plural "%(counter)s products"
+msgstr[0] "%(counter)s Produkt"
+msgstr[1] "%(counter)s Produkte"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Filter property groups"
+msgstr "Eigenschaftsgruppen filtern"
+
+#: lfs/manage/templates/manage/properties/property.html
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Without products"
+msgstr "Ohne Produkte"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Without properties"
+msgstr "Ohne Eigenschaften"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "No property groups found."
+msgstr "Keine Eigenschaftsgruppen gefunden."
 
 #~ msgid "Revenue per day of the last 30 days"
 #~ msgstr "Umsatz pro Tag der letzten 30 Tage"

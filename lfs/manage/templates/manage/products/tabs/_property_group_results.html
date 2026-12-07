@@ -1,0 +1,26 @@
+{% load i18n %}
+{% comment %}
+The property groups the search on the Properties tab offers to add (ProductPropertyGroupSearchView). Picking one puts
+it on the page (ProductPropertyGroupAddView); it is assigned when the tab is saved.
+{% endcomment %}
+{% if groups %}
+    <div class="list-group">
+        {% for group in groups %}
+            <button type="button"
+                    class="list-group-item list-group-item-action"
+                    data-add-property-group="{{ group.id }}"
+                    hx-get="{% url 'lfs_manage_product_property_group_add' product.id group.id %}"
+                    hx-target="#property-group-list"
+                    hx-swap="beforeend">
+                <i class="bi bi-plus-lg me-2" aria-hidden="true"></i>{{ group.name }}
+            </button>
+        {% endfor %}
+    </div>
+    {% if total > groups|length %}
+        <div class="form-text">
+            {% blocktrans with shown=groups|length %}{{ shown }} of {{ total }} shown – type to narrow the list.{% endblocktrans %}
+        </div>
+    {% endif %}
+{% else %}
+    <div class="form-text">{% trans "No matching property groups." %}</div>
+{% endif %}

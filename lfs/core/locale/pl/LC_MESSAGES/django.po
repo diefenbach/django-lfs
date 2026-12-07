@@ -5643,6 +5643,137 @@ msgstr ""
 "Twój układ zostanie zastąpiony domyślnym: wszystkie kafelki w ich "
 "domyślnych miejscach i rozmiarach."
 
+#, python-format
+msgid "%(counter)s property"
+msgid_plural "%(counter)s properties"
+msgstr[0] "%(counter)s właściwość"
+msgstr[1] "%(counter)s właściwości"
+msgstr[2] "%(counter)s właściwości"
+
+#, python-format
+msgid "%(shown)s of %(total)s shown – type to narrow the list."
+msgstr "Wyświetlono %(shown)s z %(total)s – pisz, aby zawęzić listę."
+
+msgid "Add property group"
+msgstr "Dodaj grupę właściwości"
+
+msgid "Edit property"
+msgstr "Edytuj właściwość"
+
+msgid "Edit property group"
+msgstr "Edytuj grupę właściwości"
+
+msgid "New"
+msgstr "Nowa"
+
+msgid "No matching property groups."
+msgstr "Brak pasujących grup właściwości."
+
+msgid "No property groups assigned yet."
+msgstr "Nie przypisano jeszcze grup właściwości."
+
+msgid "Remove property groups"
+msgstr "Usuń grupy właściwości"
+
+msgid "Removing a property group must be confirmed. Nothing has been saved."
+msgstr "Usunięcie grupy właściwości musi zostać potwierdzone. Nic nie zostało zapisane."
+
+msgid "Save and remove"
+msgstr "Zapisz i usuń"
+
+msgid "Saving removes these property groups from the product:"
+msgstr "Zapisanie usunie z produktu te grupy właściwości:"
+
+#, python-format
+msgid "Show all %(counter)s option"
+msgid_plural "Show all %(counter)s options"
+msgstr[0] "Pokaż %(counter)s opcję"
+msgstr[1] "Pokaż wszystkie %(counter)s opcje"
+msgstr[2] "Pokaż wszystkie %(counter)s opcji"
+
+msgid "Show fewer"
+msgstr "Pokaż mniej"
+
+msgid "Undo"
+msgstr "Cofnij"
+
+msgid "Will be removed"
+msgstr "Zostanie usunięta"
+
+#, python-format
+msgid "deletes %(counter)s stored value"
+msgid_plural "deletes %(counter)s stored values"
+msgstr[0] "usuwa %(counter)s zapisaną wartość"
+msgstr[1] "usuwa %(counter)s zapisane wartości"
+msgstr[2] "usuwa %(counter)s zapisanych wartości"
+
+msgid "no stored values"
+msgstr "brak zapisanych wartości"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "Filter properties"
+msgstr "Filtruj właściwości"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property"
+msgid "Use"
+msgstr "Użycie"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property"
+msgid "Type"
+msgstr "Typ pola"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Text"
+msgstr "Tekst"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Number"
+msgstr "Liczba"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Select"
+msgstr "Wybór"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "Property groups with this property · products that have it through these groups"
+msgstr "Grupy właściwości z tą właściwością · produkty, które mają ją przez te grupy"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "%(counter)s group"
+msgid_plural "%(counter)s groups"
+msgstr[0] "%(counter)s grupa"
+msgstr[1] "%(counter)s grupy"
+msgstr[2] "%(counter)s grup"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "%(counter)s product"
+msgid_plural "%(counter)s products"
+msgstr[0] "%(counter)s produkt"
+msgstr[1] "%(counter)s produkty"
+msgstr[2] "%(counter)s produktów"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Filter property groups"
+msgstr "Filtruj grupy właściwości"
+
+#: lfs/manage/templates/manage/properties/property.html
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Without products"
+msgstr "Bez produktów"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Without properties"
+msgstr "Bez właściwości"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "No property groups found."
+msgstr "Nie znaleziono grup właściwości."
+
 #~ msgid "%s tag needs no argument"
 #~ msgstr "znacznik %s nie wymaga żadnych argumentów"
 
@@ -6088,9 +6219,6 @@ msgstr ""
 #~ msgstr "Aktualizuj kroki"
 
 #~ msgid "Add property Group"
-#~ msgstr "Dodaj grupę cech"
-
-#~ msgid "Add property group"
 #~ msgstr "Dodaj grupę cech"
 
 #~ msgid "All properties are selected"

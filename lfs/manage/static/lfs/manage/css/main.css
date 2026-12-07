@@ -490,6 +490,54 @@ tr.indented td:nth-child(2) {
   font-size: 0.875em;
 }
 
+#property-group-list:has(li) + .lfs-empty-hint,
+#property-group-list:not(:has(li)) {
+  display: none;
+}
+
+[data-assigned-property-group].is-removed > a {
+  opacity: 0.5;
+  text-decoration: line-through !important;
+}
+
+[data-property-group-section]:disabled {
+  opacity: 0.5;
+}
+
+.lfs-value-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 992px) {
+  .lfs-value-grid {
+    grid-template-columns: repeat(var(--lfs-cards), minmax(0, 1fr));
+  }
+  .lfs-value-card {
+    display: grid;
+    grid-row: span var(--lfs-rows);
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+}
+.lfs-option-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  column-gap: 1rem;
+  max-height: 7.5rem;
+  overflow: auto;
+}
+.lfs-option-list .form-check {
+  min-width: 0;
+}
+.lfs-option-list .form-check-label {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+.lfs-option-list.is-clipped {
+  mask-image: linear-gradient(to bottom, #000 70%, transparent);
+}
+
 .image-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));

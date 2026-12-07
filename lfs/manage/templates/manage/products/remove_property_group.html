@@ -1,0 +1,29 @@
+{% load i18n %}
+{% comment %}
+Confirms saving the Properties tab while it removes property groups (ProductPropertyGroupRemoveConfirmView), in the
+shared large modal. The confirming button submits the tab's form (#properties-form) with "confirmed".
+{% endcomment %}
+<h5 id="modal-title-lg" class="modal-title" hx-swap-oob="true">
+    {% trans "Remove property groups" %}
+</h5>
+
+<p>{% trans "Saving removes these property groups from the product:" %}</p>
+<ul>
+    {% for group in groups %}
+        <li>
+            <strong>{{ group.name }}</strong> –
+            {% if group.value_count %}
+                <span class="text-danger">{% blocktrans count counter=group.value_count %}deletes {{ counter }} stored value{% plural %}deletes {{ counter }} stored values{% endblocktrans %}</span>
+            {% else %}
+                {% trans "no stored values" %}
+            {% endif %}
+        </li>
+    {% endfor %}
+</ul>
+
+<div class="d-flex justify-content-start gap-2">
+    <button type="submit" form="properties-form" name="confirmed" value="1" class="btn btn-danger" data-bs-dismiss="modal">
+        <i class="bi bi-save me-1" aria-hidden="true"></i>{% trans "Save and remove" %}
+    </button>
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+</div>

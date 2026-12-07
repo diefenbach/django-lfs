@@ -1,0 +1,10 @@
+{% comment %}
+A property group picked in the search of the Properties tab (ProductPropertyGroupAddView), not saved yet: its row for
+the list of groups and, out of band, the section for its values.
+{% endcomment %}
+{% include "manage/products/tabs/_property_group_row.html" with new=True %}
+<div hx-swap-oob="beforeend:#property-value-sections">
+    {% for property_group in property_groups %}
+        {% include "manage/products/tabs/_property_value_section.html" %}
+    {% endfor %}
+</div>

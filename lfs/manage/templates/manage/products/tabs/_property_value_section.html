@@ -1,0 +1,28 @@
+{% load i18n %}
+{% comment %}
+The values of one property group on the Properties tab: a card for each use (default, filter, displayed values),
+side by side on wide screens, with a slot per property in every card (empty where it is not used), aligned across
+the cards by a subgrid.
+A fieldset, so that removing the group on the page disables its inputs and they are not saved.
+{% endcomment %}
+<fieldset class="mb-4" data-property-group-section="{{ property_group.id }}" aria-labelledby="property-values-{{ property_group.id }}">
+    <h5 class="border-bottom pb-2 mb-3" id="property-values-{{ property_group.id }}">
+        <a href="{% url 'lfs_manage_property_group' property_group.id %}?next={{ tab_url|urlencode }}" class="link-underline link-underline-opacity-0 link-underline-opacity-100-hover" title="{% trans 'Edit property group' %}">{{ property_group.name }} <i class="bi bi-pencil-square small" aria-hidden="true"></i></a>
+    </h5>
+    <div class="lfs-value-grid" style="--lfs-cards: {{ property_group.cards|length }};">
+        {% for card in property_group.cards %}
+            <div class="card lfs-value-card overflow-hidden" style="--lfs-rows: {{ property_group.rows|add:1 }};">
+                <div class="card-header">
+                    <h6 class="mb-0">{{ card.label }}</h6>
+                </div>
+                {% for property in card.slots %}
+                    <div class="px-3 py-3{% if forloop.counter|divisibleby:2 %} bg-body-tertiary{% endif %}">
+                        {% if property %}
+                            {% include "manage/products/tabs/_property_value_input.html" %}
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endfor %}
+    </div>
+</fieldset>

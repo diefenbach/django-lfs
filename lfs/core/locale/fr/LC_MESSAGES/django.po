@@ -5661,7 +5661,134 @@ msgstr ""
 "Votre disposition est remplacée par celle par défaut : toutes les tuiles, à "
 "leurs places et dans leurs tailles par défaut."
 
+#: lfs/manage/templates/manage/properties/property.html
+msgid "Filter properties"
+msgstr "Filtrer les propriétés"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property"
+msgid "Use"
+msgstr "Utilisation"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property"
+msgid "Type"
+msgstr "Type de champ"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Text"
+msgstr "Texte"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Number"
+msgstr "Nombre"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgctxt "property type"
+msgid "Select"
+msgstr "Liste"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "Property groups with this property · products that have it through these groups"
+msgstr "Groupes de propriétés contenant cette propriété · produits qui l'ont via ces groupes"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "%(counter)s group"
+msgid_plural "%(counter)s groups"
+msgstr[0] "%(counter)s groupe"
+msgstr[1] "%(counter)s groupes"
+
+#: lfs/manage/templates/manage/properties/property.html
+msgid "%(counter)s product"
+msgid_plural "%(counter)s products"
+msgstr[0] "%(counter)s produit"
+msgstr[1] "%(counter)s produits"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Filter property groups"
+msgstr "Filtrer les groupes de propriétés"
+
+#: lfs/manage/templates/manage/properties/property.html
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Without products"
+msgstr "Sans produits"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "Without properties"
+msgstr "Sans propriétés"
+
+#: lfs/manage/templates/manage/property_groups/property_group.html
+msgid "No property groups found."
+msgstr "Aucun groupe de propriétés trouvé."
+
 #, fuzzy
+
+#, python-format
+msgid "%(counter)s property"
+msgid_plural "%(counter)s properties"
+msgstr[0] "%(counter)s propriété"
+msgstr[1] "%(counter)s propriétés"
+
+#, python-format
+msgid "%(shown)s of %(total)s shown – type to narrow the list."
+msgstr "%(shown)s sur %(total)s affichés – tapez pour affiner la liste."
+
+msgid "Add property group"
+msgstr "Ajouter un groupe de propriétés"
+
+msgid "Edit property"
+msgstr "Modifier la propriété"
+
+msgid "Edit property group"
+msgstr "Modifier le groupe de propriétés"
+
+msgid "New"
+msgstr "Nouveau"
+
+msgid "No matching property groups."
+msgstr "Aucun groupe de propriétés correspondant."
+
+msgid "No property groups assigned yet."
+msgstr "Aucun groupe de propriétés attribué pour l’instant."
+
+msgid "Remove property groups"
+msgstr "Retirer des groupes de propriétés"
+
+msgid "Removing a property group must be confirmed. Nothing has been saved."
+msgstr "Le retrait d’un groupe de propriétés doit être confirmé. Rien n’a été enregistré."
+
+msgid "Save and remove"
+msgstr "Enregistrer et retirer"
+
+msgid "Saving removes these property groups from the product:"
+msgstr "L’enregistrement retire ces groupes de propriétés du produit :"
+
+#, python-format
+msgid "Show all %(counter)s option"
+msgid_plural "Show all %(counter)s options"
+msgstr[0] "Afficher %(counter)s option"
+msgstr[1] "Afficher les %(counter)s options"
+
+msgid "Show fewer"
+msgstr "Afficher moins"
+
+msgid "Undo"
+msgstr "Annuler"
+
+msgid "Will be removed"
+msgstr "Sera retiré"
+
+#, python-format
+msgid "deletes %(counter)s stored value"
+msgid_plural "deletes %(counter)s stored values"
+msgstr[0] "supprime %(counter)s valeur enregistrée"
+msgstr[1] "supprime %(counter)s valeurs enregistrées"
+
+msgid "no stored values"
+msgstr "aucune valeur enregistrée"
+
 #~ msgid "Default Shop Locale"
 #~ msgstr "Valeurs par défaut"
 
@@ -6138,9 +6265,6 @@ msgstr ""
 
 #~ msgid "Add property Group"
 #~ msgstr "Ajouter un Groupe de propriété"
-
-#~ msgid "Add property group"
-#~ msgstr "Ajouter un groupe de propriété"
 
 #, fuzzy
 #~ msgid "All properties are selected"

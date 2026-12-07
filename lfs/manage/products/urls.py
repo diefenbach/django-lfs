@@ -23,6 +23,9 @@ from .views import (
     ProductSEOView,
     ProductStockView,
     ProductPropertiesView,
+    ProductPropertyGroupRemoveConfirmView,
+    ProductPropertyGroupSearchView,
+    ProductPropertyGroupAddView,
     ResetProductFiltersView,
 )
 
@@ -161,5 +164,20 @@ urlpatterns = [
         "update-product-property-groups/<int:id>",
         ProductPropertiesView.as_view(),
         name="lfs_update_product_property_groups",
+    ),
+    path(
+        "product/<int:id>/properties/search-groups/",
+        ProductPropertyGroupSearchView.as_view(),
+        name="lfs_manage_product_property_group_search",
+    ),
+    path(
+        "product/<int:id>/properties/add-group/<int:group_id>/",
+        ProductPropertyGroupAddView.as_view(),
+        name="lfs_manage_product_property_group_add",
+    ),
+    path(
+        "product/<int:id>/properties/remove-groups/",
+        ProductPropertyGroupRemoveConfirmView.as_view(),
+        name="lfs_manage_product_property_group_remove_confirm",
     ),
 ]
