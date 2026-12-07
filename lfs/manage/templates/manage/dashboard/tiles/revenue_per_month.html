@@ -5,7 +5,7 @@
     </div>
     <div class="card-body">
         {% with chart=data.chart %}
-        <div id="monthly-revenue-chart">
+        <div id="monthly-revenue-chart" class="dashboard-chart">
         {# The value axis sits next to the chart only, so its labels line up with the grid lines. #}
         <div class="d-flex">
             {# The value axis: labels at the best month of both years, half of it and zero. #}
@@ -15,17 +15,17 @@
                 <span class="position-absolute end-0 text-nowrap" style="top: 90%; transform: translateY(-50%);">{{ 0|currency }}</span>
             </div>
             <div class="flex-grow-1">
-                <svg role="img" aria-labelledby="monthly-revenue-chart-title" viewBox="0 0 576 60" width="100%" class="d-block">
-                    <line x1="0" y1="6" x2="576" y2="6" stroke="var(--bs-border-color)" stroke-width="0.5" stroke-dasharray="3 3"/>
-                    <line x1="0" y1="30" x2="576" y2="30" stroke="var(--bs-border-color)" stroke-width="0.5" stroke-dasharray="3 3"/>
+                <svg role="img" aria-labelledby="monthly-revenue-chart-title" viewBox="0 0 576 60" preserveAspectRatio="none" width="100%" class="d-block">
+                    <line x1="0" y1="6" x2="576" y2="6" stroke="var(--bs-border-color)" stroke-width="0.5" vector-effect="non-scaling-stroke" stroke-dasharray="3 3"/>
+                    <line x1="0" y1="30" x2="576" y2="30" stroke="var(--bs-border-color)" stroke-width="0.5" vector-effect="non-scaling-stroke" stroke-dasharray="3 3"/>
                     {% for month in chart.months %}
                     <g transform="translate({{ month.x }} 0)">
                         <title>{{ month.month|date:"F Y" }}: {{ month.revenue|currency }} ({% trans 'Previous year' %}: {{ month.previous|currency }})</title>
-                        <rect class="previous-year" x="6" y="{{ month.previous_y }}" width="17" height="{{ month.previous_height }}" fill="var(--bs-secondary-bg)" stroke="var(--bs-secondary-color)" stroke-width="0.5"/>
+                        <rect class="previous-year" x="6" y="{{ month.previous_y }}" width="17" height="{{ month.previous_height }}" fill="var(--bs-secondary-bg)" stroke="var(--bs-secondary-color)" stroke-width="0.5" vector-effect="non-scaling-stroke"/>
                         <rect class="this-year" x="25" y="{{ month.y }}" width="17" height="{{ month.height }}" fill="var(--bs-primary)"/>
                     </g>
                     {% endfor %}
-                    <line x1="0" y1="54" x2="576" y2="54" stroke="var(--bs-border-color)" stroke-width="1"/>
+                    <line x1="0" y1="54" x2="576" y2="54" stroke="var(--bs-border-color)" stroke-width="1" vector-effect="non-scaling-stroke"/>
                 </svg>
             </div>
         </div>

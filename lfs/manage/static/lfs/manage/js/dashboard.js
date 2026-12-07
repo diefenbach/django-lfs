@@ -80,7 +80,7 @@ document.addEventListener("dragend", function () {
     draggedCell = null;
 });
 
-// The edges reach only over the body of the card, below its header and above its footer.
+// The side edges reach only over the body of the card, below its header and above its footer.
 function fitEdges(root) {
     root.querySelectorAll(".dashboard-cell[data-key]").forEach(function (cell) {
         const body = cell.querySelector(".card-body");
@@ -91,25 +91,83 @@ function fitEdges(root) {
     });
 }
 
-htmx.onLoad(fitEdges);
+// A list in a tile shows as many of its entries as fit into the tile; the others are hidden, so the tile needs no
+// scroll bar. It is fitted again whenever the tile changes its size (the window, the sidebar of the customize mode).
+// On narrow windows, where every tile is as high as its content, all entries fit.
+function fitList(body) {
+    const rows = Array.from(
+        body.querySelectorAll(":scope > table > tbody > tr, :scope > .table-responsive > table > tbody > tr")
+    );
+    rows.forEach(function (row) {
+        row.hidden = false;
+    });
+    for (let shown = rows.length; shown > 1 && body.scrollHeight > body.clientHeight; shown--) {
+        rows[shown - 1].hidden = true;
+    }
+}
+
+const listSizes = new ResizeObserver(function (entries) {
+    entries.forEach(function (entry) {
+        fitList(entry.target);
+    });
+});
+
+htmx.onLoad(function (root) {
+    fitEdges(root);
+    root.querySelectorAll(".dashboard-cell[data-key] .card-body").forEach(function (body) {
+        listSizes.observe(body);
+    });
+});
 window.addEventListener("resize", function () {
     fitEdges(document);
 });
 
-// A tile is resized by dragging its left or right edge: while dragging, that edge reaches the column the pointer is
-// in (the other edge stays, and the tile keeps at least one column), and the tile lies above the others. A tile it
-// grows into gets narrower by the cells it loses (as the server will make it); one that loses all its cells shrinks
-// to show that it will make way. On release the new cells are posted to the grid's data-resize-url, whose answer
-// replaces the grid, and the tiles glide to their new places. The tile is not draggable meanwhile, so the drag does
-// not move it.
-function span(cell) {
-    const from = parseInt(cell.dataset.col, 10);
-    return { from: from, to: from + parseInt(getComputedStyle(cell).getPropertyValue("--span"), 10) };
+// A tile is resized by dragging its left, right or bottom edge: while dragging, that edge reaches the column or row
+// the pointer is in (the other edges stay, and the tile keeps at least one column and one row and at most the
+// grid's data-max-height rows), and the tile lies above the others. A tile it grows into gives up the cells it
+// loses (as the server will do it): it gets narrower when the tile grows sideways, lower when it grows down, or else
+// the other way; one that would lose all its cells or fall apart shrinks to show that it will make way. On release
+// the new size is posted to the grid's data-resize-url, whose answer replaces the grid, and the tiles glide to their
+// new places. The tile is not draggable meanwhile, so the drag does not move it.
+function box(cell) {
+    const style = getComputedStyle(cell);
+    return {
+        row: parseInt(cell.dataset.row, 10),
+        col: parseInt(cell.dataset.col, 10),
+        width: parseInt(style.getPropertyValue("--span"), 10),
+        height: parseInt(style.getPropertyValue("--rowspan"), 10),
+    };
 }
 
-function place(cell, from, to) {
-    cell.style.setProperty("--col", from + 1);
-    cell.style.setProperty("--span", to - from);
+function place(cell, b) {
+    cell.style.setProperty("--row", b.row + 1);
+    cell.style.setProperty("--col", b.col + 1);
+    cell.style.setProperty("--span", b.width);
+    cell.style.setProperty("--rowspan", b.height);
+}
+
+// The part of the run from..to (end excluded) outside cut.from..cut.to, when it is one run and not empty.
+function outside(from, to, cut) {
+    if (cut.from <= from && cut.to >= to) {
+        return null;
+    }
+    if (cut.from > from && cut.to < to) {
+        return null; // the cut lies inside: the rest would fall apart
+    }
+    return cut.from <= from ? { from: Math.max(from, cut.to), to: to } : { from: from, to: Math.min(to, cut.from) };
+}
+
+// ``b`` without the cells of ``r`` (see above); null when it has to make way.
+function trimmed(b, r, down) {
+    const overlaps = b.col < r.col + r.width && r.col < b.col + b.width && b.row < r.row + r.height && r.row < b.row + b.height;
+    if (!overlaps) {
+        return b;
+    }
+    const cols = outside(b.col, b.col + b.width, { from: r.col, to: r.col + r.width });
+    const rows = outside(b.row, b.row + b.height, { from: r.row, to: r.row + r.height });
+    const narrower = cols && { ...b, col: cols.from, width: cols.to - cols.from };
+    const lower = rows && { ...b, row: rows.from, height: rows.to - rows.from };
+    return down ? lower || narrower : narrower || lower;
 }
 
 document.addEventListener("pointerdown", function (event) {
@@ -120,52 +178,61 @@ document.addEventListener("pointerdown", function (event) {
     event.preventDefault();
     const cell = edge.closest(".dashboard-cell");
     const grid = cell.closest(".dashboard-editing");
-    const gap = parseFloat(getComputedStyle(grid).columnGap) || 0;
-    const columns = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
-    const column = (grid.getBoundingClientRect().width - (columns - 1) * gap) / columns;
+    const gridStyle = getComputedStyle(grid);
+    const columnGap = parseFloat(gridStyle.columnGap) || 0;
+    const rowGap = parseFloat(gridStyle.rowGap) || 0;
+    const columns = gridStyle.gridTemplateColumns.split(" ").length;
+    const column = (grid.getBoundingClientRect().width - (columns - 1) * columnGap) / columns;
+    const rowHeight = parseFloat(gridStyle.gridAutoRows);
+    const maxHeight = parseInt(grid.dataset.maxHeight, 10);
     const gridLeft = grid.getBoundingClientRect().left;
-    const start = span(cell);
+    const start = box(cell);
     const neighbours = Array.from(grid.querySelectorAll(".dashboard-cell[data-key]"))
         .filter(function (other) {
-            return other !== cell && other.dataset.row === cell.dataset.row;
+            return other !== cell;
         })
         .map(function (other) {
-            return { cell: other, ...span(other) };
+            return { cell: other, box: box(other) };
         });
-    let from = start.from;
-    let to = start.to;
+    let now = start;
     cell.draggable = false;
     cell.classList.add("dashboard-resizing");
     edge.setPointerCapture(event.pointerId);
 
     function resize(move) {
-        const reached = Math.min(Math.max(Math.floor((move.clientX - gridLeft) / (column + gap)), 0), columns - 1);
-        if (edge.dataset.edge === "start") {
-            from = Math.min(reached, start.to - 1);
+        if (edge.dataset.edge === "bottom") {
+            const top = cell.getBoundingClientRect().top;
+            const reached = Math.floor((move.clientY - top) / (rowHeight + rowGap)) + 1;
+            now = { ...start, height: Math.min(Math.max(reached, 1), maxHeight) };
         } else {
-            to = Math.max(reached + 1, start.from + 1);
+            const reached = Math.min(Math.max(Math.floor((move.clientX - gridLeft) / (column + columnGap)), 0), columns - 1);
+            if (edge.dataset.edge === "start") {
+                const col = Math.min(reached, start.col + start.width - 1);
+                now = { ...start, col: col, width: start.col + start.width - col };
+            } else {
+                now = { ...start, width: Math.max(reached + 1 - start.col, 1) };
+            }
         }
-        place(cell, from, to);
+        place(cell, now);
+        const down = now.height !== start.height;
         neighbours.forEach(function (other) {
-            const keptFrom = other.from >= start.from ? Math.max(other.from, to) : other.from;
-            const keptTo = other.from >= start.from ? other.to : Math.min(other.to, from);
-            const covered = keptFrom >= keptTo;
-            place(other.cell, covered ? other.from : keptFrom, covered ? other.to : keptTo);
-            other.cell.classList.toggle("dashboard-making-way", covered);
+            const kept = trimmed(other.box, now, down);
+            place(other.cell, kept || other.box);
+            other.cell.classList.toggle("dashboard-making-way", !kept);
         });
     }
 
     function release() {
         edge.removeEventListener("pointermove", resize);
         cell.draggable = true;
-        if (from === start.from && to === start.to) {
+        if (now.col === start.col && now.width === start.width && now.height === start.height) {
             cell.classList.remove("dashboard-resizing");
             return;
         }
         htmx.ajax("POST", grid.dataset.resizeUrl, {
             target: "#dashboard-grid",
             swap: "outerHTML",
-            values: { tile: cell.dataset.key, col: from, width: to - from },
+            values: { tile: cell.dataset.key, col: now.col, width: now.width, height: now.height },
             headers: { "X-CSRFToken": grid.querySelector("[name=csrfmiddlewaretoken]").value },
         });
     }
