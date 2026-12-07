@@ -10,7 +10,7 @@ Added
   shown by default. Users who customized their dashboard before see it switched off and can switch it on in the
   customize mode.
 * Management: dashboard tiles have a height of one to three rows, which each user changes in the customize mode by
-  dragging the bottom edge of a tile, as the width by its side edges. All rows of the grid are equally high; a chart
+  dragging the top or bottom edge of a tile, as the width by its side edges. All rows of the grid are equally high; a chart
   fills the height of its tile and a list shows as many entries as fit.
 * Management: in the customize mode of the dashboard, pointing at a switch in the sidebar (or focusing it with the
   keyboard) marks its tile in the grid with a dashed frame.

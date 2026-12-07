@@ -83,10 +83,12 @@ Width
     the bottom when there are none. The cells a tile no longer takes stay free.
 
 Height
-    Drag the bottom edge of a tile (on a wide screen); the pointer turns into a vertical double arrow there. The
-    bottom edge reaches the row the pointer is in, and the top of the tile stays where it is; a tile takes one to
-    three rows. While you drag, a dashed frame shows the new height, and the tiles below it show what happens to
-    them, as for the width: a tile standing in the cells the dragged tile now takes gets lower by the rows it loses
+    Drag the bottom or top edge of a tile (on a wide screen); the pointer turns into a vertical double arrow there. A
+    tile one row high in the first row of the grid has no top edge, as it can neither grow nor shrink there. The
+    dragged edge reaches the row the pointer is in, and the other edge stays where it is: dragged up, the top edge
+    makes the tile grow into the rows above, dragged down it makes the tile shorter from the top. A tile takes one to
+    three rows. While you drag, a dashed frame shows the new height, and the tiles above or below it show what happens
+    to them, as for the width: a tile standing in the cells the dragged tile now takes gets lower by the rows it loses
     (or narrower, when only some of its columns are covered), and one that loses all its cells, or would fall apart,
     moves on to the next free cells behind its place.
 
