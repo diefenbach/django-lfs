@@ -13,17 +13,14 @@
     transition: all 0.3s ease;
   }
 
+  // Hovering gives the card the accent colour as its border; nothing else changes.
   .product:hover {
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-color: $theme-primary;
   }
 
   .product-info {
     background-color: $theme-surface;
     padding: 10px 10px 4px;
-  }
-
-  .product:hover .product-info {
-    background-color: $theme-sand;
   }
 
   .product-image {
@@ -40,11 +37,27 @@
     }
   }
 
+  // The name sits on a band across the whole card, below the image, like a portlet's header; at most two lines. It
+  // keeps its colour while the pointer is over the card.
   .product-title {
-    font-weight: bold;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    box-sizing: border-box;
+    height: calc(2 * 1.3em + 2 * 8px + 2px); // always two lines high, so the bands of a row line up
+    margin: -10px -10px 10px; // out to the edges of .product-info's padding
+    padding: 8px 10px;
+    border-top: 1px solid $theme-border;
+    border-bottom: 1px solid $theme-border;
+    background-color: $portlet-band;
     font-size: 1em;
-    min-height: 40px;
-    margin-bottom: 10px;
+    font-weight: 600;
+    line-height: 1.3;
+
+    a {
+      color: $theme-dark;
+    }
   }
 
   // At most three whole lines with an ellipsis, instead of a fixed height that cut a line in half.
@@ -85,6 +98,11 @@
         text-decoration: underline;
       }
     }
+  }
+
+  // The whole card is the link to the product: no underline on its name.
+  .product a {
+    text-decoration: none;
   }
 
   // Image above text; every card fills the height of its row and the price sits at the bottom, so the prices of a

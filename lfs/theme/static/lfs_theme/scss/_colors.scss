@@ -14,3 +14,7 @@ $theme-popup-shadow: 0 8px 24px -12px rgba($theme-dark, 0.35); // menus that ope
 
 // Accent darkened for links on sand-coloured surfaces, where the plain accent is too light to read.
 $theme-primary-on-sand: color-mix(in srgb, #{$theme-primary} 80%, black);
+
+// Band of a portlet card's header and footer and of a product card's name, between the sand of the navigation and
+// the card's surface.
+$portlet-band: color-mix(in srgb, #{$theme-sand} 50%, #{$theme-surface});
