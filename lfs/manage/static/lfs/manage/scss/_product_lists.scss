@@ -1,13 +1,31 @@
-// The products of the topseller and featured pages (product-lists.js). Rows dragged out of the list go to the top
-// of the products wherever they are dropped, so while they are over the products, the whole card is marked as the
-// place to drop them instead of showing a place among the rows.
-#products-list.drop-target {
+// The pages that pick products into a list (product-lists.js): topsellers, featured products, and a product's
+// accessories and related products. Both cards fill the screen below the filters.
+.product-list-card {
+    height: calc(100vh - 230px);
+}
+
+// On a product's tabs, below the product's header and tabs; high enough for a few rows and the space to drop below
+// them on small screens.
+.lfs-products .product-list-card {
+    height: calc(100vh - 400px);
+    min-height: 20rem;
+}
+
+// Rows dropped in an unordered list (the products, related products) go to its top wherever they are dropped, so
+// while they are over it, the whole card is marked as the place to drop them instead of showing a place among the
+// rows.
+.product-list-card.drop-target {
     outline: 2px dashed var(--bs-primary);
     outline-offset: -2px;
 
-    #products-table .sortable-ghost {
+    tbody[data-unordered] .sortable-ghost {
         display: none;
     }
+}
+
+// The quantity of an accessory is part of the list only, not of the products to pick from.
+#offered-products .product-quantity {
+    display: none;
 }
 
 // A variant right under its parent, or under variants of it, is indented (product-lists.js).

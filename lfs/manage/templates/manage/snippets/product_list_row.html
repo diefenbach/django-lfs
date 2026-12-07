@@ -1,10 +1,11 @@
-{% load i18n %}
+{% load i18n l10n %}
 {% comment %}
-A product row of the pages that pick products into an ordered list (topsellers, featured products), for
-product-lists.js. Context: product, and stored when the product is in the stored list. The hidden checkbox sends the
-product with the save pill's form while the row is in the list (product-lists.js checks it there); the badges mark
-what saving changes. The icon tells the kind of product; a variant shows its options (product_lists.add_variant_options) and is indented
-where it follows its parent (product-lists.js).
+A product row of the pages that pick products into a list (topsellers, featured products, accessories, related
+products), for product-lists.js. Context: product, stored when the product is in the stored list, and quantities when
+the list has a quantity per product (product.list_quantity, 1 for a new one; sent as quantity-<id> while the row is in
+the list). The hidden checkbox sends the product with the save pill's form while the row is in the list
+(product-lists.js checks it there); the badges mark what saving changes. The icon tells the kind of product; a variant
+shows its options (product_lists.add_variant_options) and is indented where it follows its parent (product-lists.js).
 {% endcomment %}
 <tr data-id="{{ product.id }}"{% if product.is_variant %} data-parent="{{ product.parent_id }}"{% endif %}{% if stored %} data-stored{% endif %}>
     <td class="text-center align-middle">
@@ -28,4 +29,12 @@ where it follows its parent (product-lists.js).
             <i class="bi bi-x-circle-fill text-danger"></i>
         {% endif %}
     </td>
+    {% if quantities %}
+        <td class="product-quantity align-middle">
+            <input type="number" name="quantity-{{ product.id }}" value="{{ product.list_quantity|default:1|unlocalize }}"
+                   step="any" min="0" required{% if not stored %} disabled{% endif %} class="form-control form-control-sm"
+                   style="width: 5rem;"
+                   aria-label="{% trans 'Quantity' %}">
+        </td>
+    {% endif %}
 </tr>

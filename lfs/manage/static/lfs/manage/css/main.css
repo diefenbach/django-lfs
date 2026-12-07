@@ -473,11 +473,24 @@
   gap: 0.5rem;
 }
 
-#products-list.drop-target {
+.product-list-card {
+  height: calc(100vh - 230px);
+}
+
+.lfs-products .product-list-card {
+  height: calc(100vh - 400px);
+  min-height: 20rem;
+}
+
+.product-list-card.drop-target {
   outline: 2px dashed var(--bs-primary);
   outline-offset: -2px;
 }
-#products-list.drop-target #products-table .sortable-ghost {
+.product-list-card.drop-target tbody[data-unordered] .sortable-ghost {
+  display: none;
+}
+
+#offered-products .product-quantity {
   display: none;
 }
 

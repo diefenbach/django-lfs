@@ -1,14 +1,16 @@
 /**
- * Drag and drop for the management pages that pick products into an ordered list (topsellers, featured products).
+ * Drag and drop for the management pages that pick products into a list (topsellers, featured products, and a
+ * product's accessories and related products).
  *
  * The page has the products on the left (tbody #products-table) and the picked products on the right
- * (tbody #sortable-table); rows carry their id in data-id. Rows are selected like in a file manager: a click selects
+ * (tbody #sortable-table); rows carry their id in data-id. A list marked data-unordered is a set, not sorted by hand:
+ * the products always are, and so are related products. Rows are selected like in a file manager: a click selects
  * one row, Ctrl/Cmd+click adds or removes a row, Shift+click selects the range from the last clicked row. The
  * selected rows are dragged together (SortableJS with its MultiDrag plugin):
  *
- * - from the products into the list: they are added at the drop position,
+ * - from the products into the list: they are added at the drop position (on top of an unordered list),
  * - from the list to the products: they are removed from the list and put on top of the products,
- * - within the list: they are sorted.
+ * - within an ordered list: they are sorted.
  *
  * The dragged rows keep the order the list shows, whatever the order they were clicked in, and arrive where the
  * dragged row is dropped; below the last row (in the empty space of a list) means at the end. The drag image shows
@@ -16,7 +18,8 @@
  *
  * Nothing is saved before the save pill: both lists are in its form (data-product-lists), and each row has a hidden
  * checkbox "products" (manage/snippets/product_list_row.html), checked while the row is in the list, so the form
- * sends the list in its order. Rows that saving adds or removes are marked with their badges. The products load
+ * sends the list in its order; a row's other inputs (the quantity of an accessory) are sent only while it is in the
+ * list. Rows that saving adds or removes are marked with their badges. The products load
  * their next rows when scrolled to the end; in the rows loaded or filtered in, the rows in the list are left out, and
  * rows taken out of the list stay.
  */
@@ -24,6 +27,8 @@
     const SELECTED_CLASS = "table-primary";
     const DROP_TARGET = "drop-target";
     const ROW = "tr[data-id]";
+    // Inputs of a row (the quantity of an accessory) are typed into, not used to select or drag the row.
+    const INPUT = "input, select, textarea, button";
 
     let sortables = [];
     const anchors = new WeakMap();
@@ -149,6 +154,9 @@
             const listed = row.parentNode.id === "sortable-table";
             const stored = row.hasAttribute("data-stored");
             row.querySelector("input[name=products]").checked = listed;
+            row.querySelectorAll("td input:not([name=products])").forEach(function (input) {
+                input.disabled = !listed;
+            });
             row.querySelector("[data-new-badge]").hidden = !listed || stored;
             row.querySelector("[data-removed-badge]").hidden = listed || !stored;
             row.classList.toggle("indented", followsParent(row));
@@ -159,24 +167,40 @@
         droppedIn = evt.to;
     }
 
-    /** Mark the products as the place to drop rows dragged out of the list: they go to the top of the products
-     * (see onEnd), so the place among the rows the pointer is over does not matter and is not shown. */
-    function onMove(evt) {
-        const out = evt.from.id === "sortable-table" && evt.to.id === "products-table";
-        document.getElementById("products-list").classList.toggle(DROP_TARGET, out);
+    function unordered(tbody) {
+        return tbody.hasAttribute("data-unordered");
     }
 
-    /** Put rows taken out of the list on top of the products, in the order of the list, and show them there: the
-     * products are not sorted by hand, and further down rows could get out of sight or among the rows loaded later. */
-    function putOnTop(products) {
-        products.prepend(...dragged);
-        products.closest(".card-body").scrollTop = 0;
+    function unmarkDropTargets(except) {
+        document.querySelectorAll(".card." + DROP_TARGET).forEach(function (card) {
+            if (card !== except) {
+                card.classList.remove(DROP_TARGET);
+            }
+        });
+    }
+
+    /** Mark an unordered list (the products, related products) as the place to drop rows dragged from the other
+     * list: they go to its top (see onEnd), so the place among the rows the pointer is over does not matter and is
+     * not shown. */
+    function onMove(evt) {
+        const card = evt.from !== evt.to && unordered(evt.to) ? evt.to.closest(".card") : null;
+        unmarkDropTargets(card);
+        if (card) {
+            card.classList.add(DROP_TARGET);
+        }
+    }
+
+    /** Put rows dropped in an unordered list on top of it, in the order of their old list, and show them there: the
+     * list is not sorted by hand, and further down rows could get out of sight or among the rows loaded later. */
+    function putOnTop(list) {
+        list.prepend(...dragged);
+        list.closest(".card-body").scrollTop = 0;
     }
 
     function onEnd(evt) {
-        document.getElementById("products-list").classList.remove(DROP_TARGET);
+        unmarkDropTargets(null);
         if (droppedIn) {
-            if (droppedIn.id === "products-table") {
+            if (unordered(droppedIn)) {
                 putOnTop(droppedIn);
             } else {
                 arrange(droppedIn, evt.item);
@@ -218,7 +242,7 @@
     function onClick(event) {
         const tbody = event.target.closest(LISTS);
         const row = event.target.closest(ROW);
-        if (!tbody || !row) {
+        if (!tbody || !row || event.target.closest(INPUT)) {
             return;
         }
         const toggle = event.ctrlKey || event.metaKey;
@@ -260,7 +284,7 @@
     /** Open the product of a double-clicked row. */
     function onDoubleClick(event) {
         const row = event.target.closest(ROW);
-        const link = row && event.target.closest(LISTS) && row.querySelector("a[href]");
+        const link = row && event.target.closest(LISTS) && !event.target.closest(INPUT) && row.querySelector("a[href]");
         if (link) {
             window.location.href = link.href;
         }
@@ -278,6 +302,8 @@
                     selectedClass: SELECTED_CLASS,
                     animation: 150,
                     emptyInsertThreshold: 40,
+                    filter: INPUT,
+                    preventOnFilter: false,
                     onChoose: onChoose,
                     onChange: onChange,
                     onMove: onMove,
@@ -295,7 +321,7 @@
     let removed = [];
 
     function keepRemovedRows(event) {
-        if (event.detail.target.id === "products-list") {
+        if (event.detail.target.id === "offered-products") {
             removed = Array.from(document.querySelectorAll("#products-table " + ROW + "[data-stored]"));
         }
     }
@@ -334,7 +360,7 @@
         updateProducts(products, list);
         mark();
         sortables.push(create(products, { sort: false }));
-        sortables.push(create(list, {}));
+        sortables.push(create(list, { sort: !unordered(list) }));
     }
 
     /** Let the categories of the products filter be searched by name (Tom Select). Tom Select passes a choice on to

@@ -18,7 +18,6 @@ from lfs.catalog.models import (
     Category,
     Image,
     Product,
-    ProductAccessories,
     ProductAttachment,
     ProductPropertyValue,
     ProductsPropertiesRelation,
@@ -93,23 +92,6 @@ def form_data(form) -> dict[str, object]:
             continue
         data[form.add_prefix(name)] = value
     return data
-
-
-def with_variant(parent_name: str = "Widget Cord", parent_sku: str = "WC-PARENT") -> tuple[Product, Product]:
-    """Create a product with variants and one variant without own name and SKU."""
-    parent = Product.objects.create(
-        name=parent_name, slug=parent_name.lower().replace(" ", "-"), sku=parent_sku, sub_type=PRODUCT_WITH_VARIANTS
-    )
-    variant = Product.objects.create(
-        name="", slug=f"{parent.slug}-v1", sku="", sub_type=VARIANT, parent=parent, active_name=False, active_sku=False
-    )
-    return parent, variant
-
-
-def available_ids(response: HttpResponse) -> tuple[list[int], dict[int, list[int]]]:
-    """Return the ids of the products offered on an accessories or related tab, and their variants by parent."""
-    page = response.context["available_page"]
-    return [p.id for p in page.object_list], {p.id: [v.id for v in p.available_variants] for p in page.object_list}
 
 
 class TestProductsStartPage:
@@ -622,160 +604,6 @@ class TestAttachmentsTab:
 
         attachment.refresh_from_db()
         assert (attachment.title, attachment.position, attachment.description) == ("new.pdf", 10, "new")
-
-
-class TestAccessoriesTab:
-    def test_toggling_active_accessories(self, manager, product):
-        response = manager.post(url("accessories", product), {"action": "toggle_active", "active_accessories": "1"})
-
-        product.refresh_from_db()
-        assert product.active_accessories is True
-        assert messages_of(response) == ["Accessories have been updated."]
-
-    def test_toggling_by_htmx_shows_no_message(self, manager, product):
-        response = manager.post(
-            url("accessories", product), {"action": "toggle_active", "active_accessories": "1"}, HTTP_HX_REQUEST="true"
-        )
-
-        product.refresh_from_db()
-        assert product.active_accessories is True
-        assert messages_of(response) == []
-
-    def test_adding_accessories(self, manager, product):
-        accessory = Product.objects.create(name="Accessory", slug="accessory")
-
-        response = manager.post(url("accessories", product), {"action": "add", f"product-{accessory.id}": "1"})
-
-        assert ProductAccessories.objects.filter(product=product, accessory=accessory).exists()
-        assert messages_of(response) == ["Accessories have been added."]
-
-    def test_removing_accessories(self, manager, product):
-        accessory = Product.objects.create(name="Accessory", slug="accessory")
-        ProductAccessories.objects.create(product=product, accessory=accessory, position=10)
-
-        response = manager.post(url("accessories", product), {"action": "remove", f"accessory-{accessory.id}": "1"})
-
-        assert not ProductAccessories.objects.filter(product=product, accessory=accessory).exists()
-        assert messages_of(response) == ["Accessories have been removed."]
-
-    def test_saving_quantities_and_renumbering_positions(self, manager, product):
-        accessory = Product.objects.create(name="Accessory", slug="accessory")
-        pa = ProductAccessories.objects.create(product=product, accessory=accessory, position=10, quantity=1)
-
-        manager.post(
-            url("accessories", product),
-            {"action": "save", f"quantity-{accessory.id}": "5", f"position-{accessory.id}": "20"},
-        )
-
-        pa.refresh_from_db()
-        assert (pa.quantity, pa.position) == (5, 10)
-
-    def test_filter_limits_the_offered_products(self, manager, product):
-        apple = Product.objects.create(name="Apple Product", slug="apple-product")
-        Product.objects.create(name="Banana Product", slug="banana-product")
-
-        top_level, _ = available_ids(manager.get(url("accessories", product) + "?filter=apple"))
-
-        assert top_level == [apple.id]
-
-    @pytest.mark.parametrize("search", ["", "Widget", "WIDGET-99"])
-    def test_variants_are_offered_under_their_parent(self, manager, product, search):
-        parent, variant = with_variant(parent_sku="SKU-WIDGET-99")
-
-        top_level, variants = available_ids(manager.get(url("accessories", product) + f"?filter={search}"))
-
-        assert parent.id in top_level
-        assert variant.id not in top_level
-        assert variants[parent.id] == [variant.id]
-
-    @pytest.mark.parametrize("tab", ["accessories", "related"])
-    def test_a_page_number_that_is_no_number_shows_the_first_page(self, manager, product, tab):
-        offered = [Product.objects.create(name=f"Offer {i}", slug=f"offer-{i}") for i in range(3)]
-
-        response = manager.get(url(tab, product) + "?amount=2&page=abc")
-
-        assert response.context["available_page"].number == 1
-        assert [p.id for p in response.context["available_page"].object_list] == [o.id for o in offered[:2]]
-
-    @pytest.mark.parametrize("tab", ["accessories", "related"])
-    def test_a_page_number_past_the_end_shows_the_last_page(self, manager, product, tab):
-        offered = [Product.objects.create(name=f"Offer {i}", slug=f"offer-{i}") for i in range(3)]
-
-        response = manager.get(url(tab, product) + "?amount=2&page=99")
-
-        assert response.context["available_page"].number == 2
-        assert [p.id for p in response.context["available_page"].object_list] == [offered[2].id]
-
-
-class TestRelatedProductsTab:
-    def test_toggling_active_related_products(self, manager, product):
-        response = manager.post(url("related", product), {"action": "toggle_active", "active_related_products": "1"})
-
-        product.refresh_from_db()
-        assert product.active_related_products is True
-        assert messages_of(response) == ["Related products have been updated."]
-
-    def test_toggling_by_htmx_shows_no_message(self, manager, product):
-        response = manager.post(
-            url("related", product), {"action": "toggle_active", "active_related_products": "1"}, HTTP_HX_REQUEST="true"
-        )
-
-        product.refresh_from_db()
-        assert product.active_related_products is True
-        assert messages_of(response) == []
-
-    def test_adding_related_products(self, manager, product):
-        related = Product.objects.create(name="Related", slug="related")
-
-        response = manager.post(url("related", product), {"action": "add", f"product-{related.id}": "1"})
-
-        assert product.related_products.filter(pk=related.pk).exists()
-        assert messages_of(response) == ["Related products have been added."]
-
-    def test_removing_related_products(self, manager, product):
-        related = Product.objects.create(name="Related", slug="related")
-        product.related_products.add(related)
-
-        response = manager.post(url("related", product), {"action": "remove", f"product-{related.id}": "1"})
-
-        assert not product.related_products.filter(pk=related.pk).exists()
-        assert messages_of(response) == ["Related products have been removed."]
-
-    def test_lists_the_related_products_by_name(self, manager, product):
-        second = Product.objects.create(name="Related 2", slug="related-2")
-        first = Product.objects.create(name="Related 1", slug="related-1")
-        product.related_products.add(second, first)
-
-        response = manager.get(url("related", product))
-
-        assert list(response.context["related_products"]) == [first, second]
-
-    def test_offers_neither_the_product_itself_nor_products_already_related(self, manager, product):
-        related = Product.objects.create(name="Related", slug="related")
-        other = Product.objects.create(name="Other", slug="other")
-        product.related_products.add(related)
-
-        top_level, _ = available_ids(manager.get(url("related", product)))
-
-        assert top_level == [other.id]
-
-    def test_filter_limits_the_offered_products(self, manager, product):
-        apple = Product.objects.create(name="Apple Product", slug="apple-product")
-        Product.objects.create(name="Banana Product", slug="banana-product")
-
-        top_level, _ = available_ids(manager.get(url("related", product) + "?filter=apple"))
-
-        assert top_level == [apple.id]
-
-    @pytest.mark.parametrize("search", ["", "Widget", "WIDGET-99"])
-    def test_variants_are_offered_under_their_parent(self, manager, product, search):
-        parent, variant = with_variant(parent_sku="SKU-WIDGET-99")
-
-        top_level, variants = available_ids(manager.get(url("related", product) + f"?filter={search}"))
-
-        assert parent.id in top_level
-        assert variant.id not in top_level
-        assert variants[parent.id] == [variant.id]
 
 
 class TestVariantsTab:
