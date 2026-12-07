@@ -5,7 +5,7 @@ product-lists.js. Context: product, and stored when the product is in the stored
 product with the save pill's form while the row is in the list (product-lists.js checks it there); the badges mark
 what saving changes. The icon tells the kind of product; a variant shows its options.
 {% endcomment %}
-<tr data-id="{{ product.id }}"{% if stored %} data-stored{% endif %}>
+<tr data-id="{{ product.id }}"{% if product.is_variant %} class="variant"{% endif %}{% if stored %} data-stored{% endif %}>
     <td class="text-center align-middle">
         <i class="bi bi-grip-vertical text-muted" style="cursor: move;"></i>
         <input type="checkbox" name="products" value="{{ product.id }}" class="d-none" tabindex="-1"{% if stored %} checked{% endif %}>
