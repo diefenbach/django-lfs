@@ -271,6 +271,8 @@
                     preventOnFilter: false,
                     multiDrag: true,
                     selectedClass: SELECTED_CLASS,
+                    // Marks the place where the dragged rows will land as a line (see _product_lists.scss).
+                    ghostClass: "drop-line",
                     animation: 150,
                     emptyInsertThreshold: 40,
                     onChoose: onChoose,

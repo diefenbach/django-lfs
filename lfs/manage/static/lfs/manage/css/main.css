@@ -459,6 +459,22 @@
   gap: 0.5rem;
 }
 
+/* Topsellers and featured products (product-lists.js): while dragging, the dragged row stands in the list as a thin
+   line where it will land; the rows are only sorted in on the drop. */
+#products-table tr.drop-line > td,
+#sortable-table tr.drop-line > td {
+  height: 0;
+  padding: 0;
+  border-bottom: 0;
+  border-top: 3px solid var(--bs-primary);
+  font-size: 0;
+  line-height: 0;
+}
+#products-table tr.drop-line > td > *,
+#sortable-table tr.drop-line > td > * {
+  display: none;
+}
+
 .image-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
