@@ -87,7 +87,9 @@ Add products
     with ``Only active products``, which is on at first, limited to active products; more products load as you scroll
     down) select the products and drag them into the products of the manufacturer on the right, which are marked as
     the place to drop them. They go to the top, marked ``New``. A product that has another manufacturer shows it below
-    its name; saving moves it to this manufacturer. Variants are not offered: the shop shows a variant with the
+    its name; saving moves it to this manufacturer. Before such a product is saved, a dialog lists the products that
+    change their manufacturer, each with the one it has now: ``Save`` moves them, ``Cancel`` goes back to the page
+    with the changes still unsaved. Variants are not offered: the shop shows a variant with the
     manufacturer of its product.
 
 Remove products

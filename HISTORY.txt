@@ -38,8 +38,9 @@ Changed
   is gone, as on the other pages that pick products.
 * Management: the Products tab of a manufacturer works like that of a category: products are dragged between the
   products on the left and the products of the manufacturer on the right and saved at once with the save pill. A
-  product of another manufacturer shows it on the left and moves here on saving; a product dragged out is left
-  without manufacturer. Variants are not offered, as before. The search finds products by SKU too, and inactive
+  product of another manufacturer shows it on the left and moves here on saving, after the move is confirmed in a
+  dialog that lists these products with their manufacturer; a product dragged out is left without manufacturer.
+  Variants are not offered, as before. The search finds products by SKU too, and inactive
   products are hidden until "Only active products" is switched off.
 * Management: the Products tab of a discount works like that of a category: products are dragged between the
   products on the left and the products of the discount on the right and saved at once with the save pill. While the
