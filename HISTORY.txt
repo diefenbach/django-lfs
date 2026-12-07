@@ -25,6 +25,8 @@ Added
 
 Changed
 
+* Management: hints such as "There are no attachments" are shown in the management's green instead of Bootstrap's
+  light blue.
 * Docs: new screenshots of the management in its current design, in English and German (the German documentation
   shows the German management), one for every page and tab the user documentation describes, and a short video of
   customizing the dashboard. ``bin/screenshots`` takes them all.
