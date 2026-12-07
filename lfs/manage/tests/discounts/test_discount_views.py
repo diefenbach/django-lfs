@@ -93,7 +93,7 @@ class TestCriteria:
             {
                 "type-1": "lfs.criteria.models.CartPriceCriterion",
                 "operator-1": str(CartPriceCriterion.GREATER_THAN),
-                "position-1": "10",
+                "criterion": "1",
                 "value-1": "100",
             },
         )
@@ -108,7 +108,7 @@ class TestCriteria:
             {
                 "type-1": "lfs.criteria.models.CartPriceCriterion",
                 "operator-1": str(CartPriceCriterion.GREATER_THAN),
-                "position-1": "10",
+                "criterion": "1",
                 "value-1": "123",
             },
             HTTP_HX_REQUEST="true",

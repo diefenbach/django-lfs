@@ -43,43 +43,7 @@
                               hx-swap="innerHTML">
                             {% csrf_token %}
                             
-                            <div class="d-flex justify-content-between align-items-center mb-3">
-                                <h6 class="mb-0">{% trans 'Criteria' %}</h6>
-                                <a href="{% url 'lfs_manage_add_criterion' %}"
-                                   class="btn btn-success btn-sm">
-                                    <i class="bi bi-plus-circle"></i>
-                                    {% trans 'Add Criterion' %}
-                                </a>
-                            </div>
-
-                            <div class="table-responsive">
-                                <table class="table table-sm">
-                                    <thead>
-                                        <tr>
-                                            <th>{% trans 'Criterion' %}</th>
-                                            <th>{% trans 'Value' %}</th>
-                                            <th>{% trans 'Actions' %}</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {% for criterion in criteria %}
-                                            <tr>
-                                                <td colspan="3">
-                                                    {{ criterion|safe }}
-                                                </td>
-                                            </tr>
-                                        {% empty %}
-                                            <tr>
-                                                <td colspan="3" class="text-center py-4 text-muted">
-                                                    <i class="bi bi-funnel text-muted mb-2" style="font-size: 2rem; opacity: 0.5;"></i>
-                                                    <div>{% trans 'No criteria defined yet' %}</div>
-                                                    <small>{% trans 'Click "Add Criterion" to create your first criterion' %}</small>
-                                                </td>
-                                            </tr>
-                                        {% endfor %}
-                                    </tbody>
-                                </table>
-                            </div>
+                            {% include "manage/criteria/criteria_table.html" %}
 
                             <div class="d-flex gap-2 mt-3">
                                 <button type="submit" class="btn btn-primary">

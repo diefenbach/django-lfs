@@ -29,7 +29,7 @@ def test_htmx_save_shows_the_message_and_does_not_leave_it_for_the_shop(manager,
         {
             "type-1": "lfs.criteria.models.CartPriceCriterion",
             "operator-1": str(CartPriceCriterion.GREATER_THAN),
-            "position-1": "10",
+            "criterion": "1",
             "value-1": "100",
         },
         HTTP_HX_REQUEST="true",

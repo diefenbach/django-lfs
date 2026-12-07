@@ -153,12 +153,7 @@ class CustomerTaxCriteriaView(PermissionRequiredMixin, CustomerTaxTabMixin, Temp
         ctx = super().get_context_data(**kwargs)
         customer_tax = self.get_customer_tax()
 
-        criteria = []
-        position = 0
-        for criterion_object in customer_tax.get_criteria():
-            position += 10
-            criterion_html = criterion_object.render(self.request, position)
-            criteria.append(criterion_html)
+        criteria = [criterion.render(self.request) for criterion in customer_tax.get_criteria()]
 
         ctx.update(
             {

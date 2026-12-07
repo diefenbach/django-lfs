@@ -156,22 +156,7 @@ class ShippingMethodCriteriaView(PermissionRequiredMixin, ShippingMethodTabMixin
         ctx = super().get_context_data(**kwargs)
         shipping_method = self.get_shipping_method()
 
-        criteria = []
-        position = 0
-        try:
-            for criterion_object in shipping_method.get_criteria():
-                position += 10
-                try:
-                    criterion_html = criterion_object.render(self.request, position)
-                    criteria.append(criterion_html)
-                except Exception:
-                    # If rendering fails, raise a specific exception for testing
-                    raise Exception("Rendering failed")
-        except Exception as e:
-            if str(e) == "Rendering failed":
-                raise
-            # Handle other potential errors gracefully
-            criteria = []
+        criteria = [criterion.render(self.request) for criterion in shipping_method.get_criteria()]
 
         ctx.update(
             {
@@ -359,12 +344,7 @@ class ShippingMethodPriceCriteriaView(PermissionRequiredMixin, TemplateView):
         ctx = super().get_context_data(**kwargs)
         shipping_price = self.get_shipping_price()
 
-        criteria = []
-        position = 0
-        for criterion_object in shipping_price.get_criteria():
-            position += 10
-            criterion_html = criterion_object.render(self.request, position)
-            criteria.append(criterion_html)
+        criteria = [criterion.render(self.request) for criterion in shipping_price.get_criteria()]
 
         ctx.update(
             {
@@ -413,13 +393,3 @@ class ShippingMethodPriceCriteriaSaveView(PermissionRequiredMixin, TemplateView)
         return HttpResponseRedirect(
             reverse("lfs_manage_shipping_price_criteria", kwargs={"price_id": shipping_price.id})
         )
-
-    def _get_criteria(self, shipping_price: ShippingMethodPrice) -> List[str]:
-        """Get criteria HTML for the shipping price."""
-        criteria = []
-        position = 0
-        for criterion_object in shipping_price.get_criteria():
-            position += 10
-            criterion_html = criterion_object.render(self.request, position)
-            criteria.append(criterion_html)
-        return criteria

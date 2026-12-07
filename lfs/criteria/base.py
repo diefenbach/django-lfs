@@ -1,5 +1,7 @@
 # django imports
 from django.contrib.contenttypes.models import ContentType
+from django.core.exceptions import BadRequest
+from django.http import HttpRequest
 
 # lfs imports
 from django.core.cache import cache
@@ -50,47 +52,43 @@ class Criteria(object):
             cache.set(cache_key, criteria)
         return criteria
 
-    def save_criteria(self, request):
+    def save_criteria(self, request: HttpRequest) -> None:
+        """Replace the criteria of the object with the rows of the management's criteria form (request.POST).
+
+        Each row sends ``type-<row id>``, ``operator-<row id>`` and ``value-<row id>``; ``criterion`` lists the row
+        ids in the order the criteria get (positions 10, 20, 30, ...). A stored criterion's row id is ``ex<pk>``; when
+        its value is sent empty, it keeps the value it had. Rows whose type LFS_CRITERIA does not list are skipped.
+
+        Raises BadRequest, and changes nothing, when ``criterion`` does not name each row of the form exactly once.
         """
-        Saves all passed criteria (via request.POST) to the object.
-        """
-        # Store existing criteria values before deletion
-        existing_criteria = {}
+        order = request.POST.getlist("criterion")
+        rows = [key.removeprefix("type-") for key in request.POST if key.startswith("type-")]
+        if len(order) != len(set(order)) or set(order) != set(rows):
+            raise BadRequest("The order of the criteria does not name each criterion of the form once.")
+
+        # The values of the stored criteria, by their row id, for rows sent with an empty value.
+        existing_values = {}
         for co in self.get_criteria():
-            # Try to match by type and position to preserve values
-            key = f"{co.__class__.__module__}.{co.__class__.__name__}_{co.position}"
-            existing_criteria[key] = co.get_value()
+            existing_values[f"ex{co.id}"] = (f"{co.__class__.__module__}.{co.__class__.__name__}", co.get_value())
             co.delete()
 
-        # Then we add all passed criteria to the object.
-        for key, model in request.POST.items():
-            if key.startswith("type"):
-                try:
-                    id = key.split("-")[1]
-                except (KeyError, IndexError):
-                    continue
+        for index, row_id in enumerate(order):
+            model = request.POST[f"type-{row_id}"]
+            klass = criterion_class(model)
+            if klass is None:
+                continue
+            operator = request.POST.get(f"operator-{row_id}")
+            criterion = klass.objects.create(content=self, operator=operator, position=(index + 1) * 10)
 
-                # Get the values for the criterion
-                operator = request.POST.get("operator-%s" % id)
-                position = request.POST.get("position-%s" % id)
+            if criterion.get_value_type() == criterion.MULTIPLE_SELECT:
+                value = request.POST.getlist(f"value-{row_id}")
+            else:
+                value = request.POST.get(f"value-{row_id}")
 
-                klass = criterion_class(model)
-                if klass is None:
-                    continue
-                criterion = klass.objects.create(content=self, operator=operator, position=position)
+            if (not value or str(value).strip() == "") and existing_values.get(row_id, (None,))[0] == model:
+                value = existing_values[row_id][1]
 
-                if criterion.get_value_type() == criterion.MULTIPLE_SELECT:
-                    value = request.POST.getlist("value-%s" % id)
-                else:
-                    value = request.POST.get("value-%s" % id)
-
-                # If value is empty, try to use existing value
-                if not value or str(value).strip() == "":
-                    criterion_key = f"{model}_{position}"
-                    if criterion_key in existing_criteria:
-                        value = existing_criteria[criterion_key]
-
-                criterion.update(value)
+            criterion.update(value)
 
         content_type = ContentType.objects.get_for_model(self)
         cache_key = "criteria_for_model_{}_{}".format(self.pk, content_type.pk)

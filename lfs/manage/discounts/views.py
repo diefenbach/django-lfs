@@ -160,12 +160,7 @@ class DiscountCriteriaView(PermissionRequiredMixin, DiscountTabMixin, TemplateVi
         ctx = super().get_context_data(**kwargs)
         discount = self.get_discount()
 
-        criteria = []
-        position = 0
-        for criterion_object in discount.get_criteria():
-            position += 10
-            criterion_html = criterion_object.get_content_object().render(self.request, position)
-            criteria.append(criterion_html)
+        criteria = [criterion.get_content_object().render(self.request) for criterion in discount.get_criteria()]
 
         ctx.update(
             {
