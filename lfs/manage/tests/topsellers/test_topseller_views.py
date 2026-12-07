@@ -147,13 +147,14 @@ class TestList:
 
         html = manager.get(PAGE).content.decode()
 
-        options = re.findall(r'<option value="(\d+)"[^>]*>([^<]*)</option>', html)
-        indent = "\N{NO-BREAK SPACE}" * 4
+        options = re.findall(
+            r'<option value="(\d+)" data-level="(\d+)" data-path="([^"]*)"[^>]*>([^<]*)</option>', html
+        )
         assert options == [
-            (str(chairs.id), "Chairs"),
-            (str(lights.id), "Lights"),
-            (str(lamps.id), f"{indent}Lamps"),
-            (str(desk.id), f"{indent * 2}Desk &amp; table"),
+            (str(chairs.id), "0", "", "Chairs"),
+            (str(lights.id), "0", "", "Lights"),
+            (str(lamps.id), "1", "Lights", "Lamps"),
+            (str(desk.id), "2", "Lights › Lamps", "Desk &amp; table"),
         ]
 
     def test_more_categories_need_no_more_queries(self, manager):
