@@ -3,7 +3,8 @@ import json
 # django imports
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.contenttypes.models import ContentType
-from django.http import HttpResponse
+from django.forms import Form, ModelChoiceField
+from django.http import HttpRequest, HttpResponse
 from django.shortcuts import render, redirect
 from django.template.loader import render_to_string
 from django.utils.translation import gettext_lazy as _
@@ -160,11 +161,75 @@ class UpdatePortletsView(PermissionRequiredMixin, View):
             return redirect(get_portlet_management_url(obj))
 
 
+def insert_portlet_assignment(pa: PortletAssignment, index: str | None) -> None:
+    """Moves the new portlet assignment ``pa`` to ``index`` among the other portlets of its slot and object and
+    renumbers the slot.
+
+    ``index`` comes from the request: 0 puts the portlet at the top. Anything that is not a number between 0 and the
+    number of the other portlets puts it at the end.
+    """
+    others = list(
+        PortletAssignment.objects.filter(content_type=pa.content_type, content_id=pa.content_id, slot=pa.slot)
+        .exclude(pk=pa.pk)
+        .order_by("position")
+    )
+    try:
+        position = int(index or "")
+    except ValueError:
+        position = len(others)
+    if not 0 <= position <= len(others):
+        position = len(others)
+
+    others.insert(position, pa)
+    for i, assignment in enumerate(others):
+        assignment.position = (i + 1) * 10
+        assignment.save()
+
+
 class AddPortletView(PermissionRequiredMixin, View):
-    """Form and logic to add a new portlet to the object with given type and id."""
+    """Form and logic to add a new portlet to the object with given type and id.
+
+    The form opens with the slot and the position (index within the slot) the portlet type was dropped at, both
+    passed as ``slot`` and ``position``; without them the first slot is chosen and the portlet goes to the end.
+    """
 
     permission_required = "core.manage_shop"
     template_name = "manage/portlets/portlet_add.html"
+
+    def render_form(
+        self,
+        request: HttpRequest,
+        form: Form,
+        object_ct: ContentType,
+        object_id: int,
+        portlet_type: str,
+        slot_id: str,
+        position: str,
+        slot_error: str = "",
+    ) -> HttpResponse:
+        """Renders the add form with the given slot selected and the position kept for the save."""
+        try:
+            portlet_type_name = PortletRegistration.objects.get(type=portlet_type).name
+        except PortletRegistration.DoesNotExist:
+            portlet_type_name = portlet_type
+
+        return render(
+            request,
+            self.template_name,
+            {
+                "form": form,
+                "object_id": object_id,
+                "object_type_id": object_ct.id,
+                "portlet_type": portlet_type,
+                "portlet_type_name": portlet_type_name,
+                "slots": [
+                    {"id": slot.id, "name": slot.name, "selected": str(slot.id) == slot_id}
+                    for slot in Slot.objects.all()
+                ],
+                "position": position,
+                "slot_error": slot_error,
+            },
+        )
 
     def get(self, request, object_type_id, object_id):
         """Display the add portlet form."""
@@ -184,34 +249,24 @@ class AddPortletView(PermissionRequiredMixin, View):
 
         try:
             mc = registered_portlet_class(portlet_type)
-            form = mc().form(prefix="portlet")
-
-            # Get portlet type name for modal title
-            try:
-                portlet_registration = PortletRegistration.objects.get(type=portlet_type)
-                portlet_type_name = portlet_registration.name
-            except PortletRegistration.DoesNotExist:
-                portlet_type_name = portlet_type
-
-            return render(
-                request,
-                self.template_name,
-                {
-                    "form": form,
-                    "object_id": object_id,
-                    "object_type_id": object_ct.id,
-                    "portlet_type": portlet_type,
-                    "portlet_type_name": portlet_type_name,
-                    "slots": Slot.objects.all(),
-                },
-            )
-
         except ContentType.DoesNotExist:
-            # Handle invalid portlet type
             return HttpResponse("<div class='alert alert-danger'>Invalid portlet type.</div>")
 
+        return self.render_form(
+            request,
+            mc().form(prefix="portlet"),
+            object_ct,
+            object_id,
+            portlet_type,
+            request.GET.get("slot", ""),
+            request.GET.get("position", ""),
+        )
+
     def post(self, request, object_type_id, object_id):
-        """Process the add portlet form."""
+        """Process the add portlet form.
+
+        An unknown slot shows the form again and creates nothing.
+        """
         # Get content type to which the portlet should be added
         try:
             object_ct = ContentType.objects.get(pk=object_type_id)
@@ -228,42 +283,31 @@ class AddPortletView(PermissionRequiredMixin, View):
 
         try:
             mc = registered_portlet_class(portlet_type)
-            form = mc().form(prefix="portlet", data=request.POST)
-
-            if form.is_valid():
-                portlet = form.save()
-
-                slot_id = request.POST.get("slot")
-                pa = PortletAssignment.objects.create(slot_id=slot_id, content=obj, portlet=portlet, position=1000)
-
-                update_portlet_positions(pa)
-
-                messages.success(request, _("Portlet has been added."))
-                return redirect(get_portlet_management_url(obj))
-            else:
-                # Form has errors, re-render the form
-                try:
-                    portlet_registration = PortletRegistration.objects.get(type=portlet_type)
-                    portlet_type_name = portlet_registration.name
-                except PortletRegistration.DoesNotExist:
-                    portlet_type_name = portlet_type
-
-                return render(
-                    request,
-                    self.template_name,
-                    {
-                        "form": form,
-                        "object_id": object_id,
-                        "object_type_id": object_ct.id,
-                        "portlet_type": portlet_type,
-                        "portlet_type_name": portlet_type_name,
-                        "slots": Slot.objects.all(),
-                    },
-                )
-
         except ContentType.DoesNotExist:
-            # Handle invalid portlet type
             return HttpResponse("<div class='alert alert-danger'>Invalid portlet type.</div>")
+
+        form = mc().form(prefix="portlet", data=request.POST)
+        slot_id = request.POST.get("slot", "")
+        position = request.POST.get("position", "")
+        slot = Slot.objects.filter(pk=slot_id).first() if slot_id.isdigit() else None
+
+        if slot is None or not form.is_valid():
+            return self.render_form(
+                request,
+                form,
+                object_ct,
+                object_id,
+                portlet_type,
+                slot_id,
+                position,
+                slot_error=ModelChoiceField.default_error_messages["invalid_choice"] if slot is None else "",
+            )
+
+        pa = PortletAssignment.objects.create(slot=slot, content=obj, portlet=form.save(), position=1000)
+        insert_portlet_assignment(pa, position)
+
+        messages.success(request, _("Portlet has been added."))
+        return redirect(get_portlet_management_url(obj))
 
 
 class DeletePortletView(PermissionRequiredMixin, View):

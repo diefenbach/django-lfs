@@ -129,6 +129,53 @@ class TestAdd:
         assert titles(obj, "Right") == [("Tip", 10)]
         assert response["Location"] == tab
 
+    def test_preselects_the_slot_and_position_it_was_dropped_at(self, manager, page):
+        response = manager.get(
+            reverse("lfs_add_portlet", kwargs=object_kwargs(page)),
+            {"portlet_type": "textportlet", "slot": slot("Right").id, "position": "1"},
+        )
+
+        content = response.content.decode()
+        assert f'<option value="{slot("Right").id}" selected' in content
+        assert f'<option value="{slot("Left").id}" selected' not in content
+        assert 'name="position" value="1"' in content
+
+    @pytest.mark.parametrize("position, expected", [("0", ["New", "A", "B"]), ("1", ["A", "New", "B"])])
+    def test_adds_the_portlet_at_the_position_it_was_dropped_at(self, manager, page, position: str, expected):
+        assign(page, "A", position=10)
+        assign(page, "B", position=20)
+
+        manager.post(
+            reverse("lfs_add_portlet", kwargs=object_kwargs(page)),
+            {"portlet_type": "textportlet", "slot": slot("Left").id, "position": position, "portlet-title": "New"},
+        )
+
+        assert titles(page) == list(zip(expected, [10, 20, 30]))
+
+    @pytest.mark.parametrize("position", ["", "2", "99", "-1", "first"])
+    def test_a_missing_or_invalid_position_adds_at_the_end(self, manager, page, position: str):
+        assign(page, "A", position=10)
+        assign(page, "B", position=20)
+
+        manager.post(
+            reverse("lfs_add_portlet", kwargs=object_kwargs(page)),
+            {"portlet_type": "textportlet", "slot": slot("Left").id, "position": position, "portlet-title": "New"},
+        )
+
+        assert titles(page) == [("A", 10), ("B", 20), ("New", 30)]
+
+    @pytest.mark.parametrize("slot_id", ["", "99999", "left"])
+    def test_an_unknown_slot_is_refused(self, manager, page, slot_id: str):
+        response = manager.post(
+            reverse("lfs_add_portlet", kwargs=object_kwargs(page)),
+            {"portlet_type": "textportlet", "slot": slot_id, "position": "0", "portlet-title": "New"},
+        )
+
+        assert response.status_code == 200
+        assert response.context["slot_error"]
+        assert not PortletAssignment.objects.exists()
+        assert not TextPortlet.objects.exists()
+
     def test_an_invalid_portlet_form_is_shown_again(self, manager, page):
         response = manager.post(
             reverse("lfs_add_portlet", kwargs=object_kwargs(page)),

@@ -10,14 +10,16 @@
         
         <div class="mb-3">
             <label for="id_slot" class="form-label">{% trans 'Slot' %}</label>
-            <select id="id_slot" name="slot" class="form-select">
+            <select id="id_slot" name="slot" class="form-select{% if slot_error %} is-invalid{% endif %}">
                 {% for slot in slots %}
-                    <option value="{{ slot.id }}"
-                        {% if slot.selected %}selected="selected"{% endif %}>
-                        {{ slot.name }}
+                    <option value="{{ slot.id }}"{% if slot.selected %} selected="selected"{% endif %}>
+                        {% trans slot.name %}
                     </option>
                 {% endfor %}
             </select>
+            {% if slot_error %}
+                <div class="invalid-feedback">{{ slot_error }}</div>
+            {% endif %}
         </div>
 
         <div id="portlet-form-inline">
@@ -25,6 +27,7 @@
         </div>
 
         <input type="hidden" name="portlet_type" value="{{ portlet_type }}" />
+        <input type="hidden" name="position" value="{{ position }}" />
     </form>
 </div>
 <div class="modal-footer">
