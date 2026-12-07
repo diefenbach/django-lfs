@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS TRADITIONAL CHINESE\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 21:11+0100\n"
+"POT-Creation-Date: 2026-12-07 22:04+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FRANK FENG <fengxl@tiroxlab.com>\n"
 "Language-Team: GAVIN WU <gavin@tiroxlab.com>\n"
@@ -140,7 +140,7 @@ msgstr "商品"
 #: manage/templates/manage/dashboard/tiles/top_products.html:12
 #: manage/templates/manage/snippets/product_list_offered.html:23
 #: manage/templates/manage/snippets/product_list_picked.html:33
-#: manage/templates/manage/snippets/product_list_row.html:42
+#: manage/templates/manage/snippets/product_list_row.html:43
 msgid "Quantity"
 msgstr "數量"
 
@@ -645,7 +645,7 @@ msgid "SKU Manufacturer"
 msgstr "生產商SKU"
 
 #: catalog/models.py:778
-#: manage/templates/manage/snippets/product_list_row.html:26
+#: manage/templates/manage/snippets/product_list_row.html:27
 msgid "Manufacturer"
 msgstr "生產商"
 
@@ -1386,7 +1386,7 @@ msgid ""
 "sorted here."
 msgstr "此分類中顯示的商品。商店會自動排序，因此這裡不排序。"
 
-#: manage/categories/views.py:298 manage/manufacturers/views.py:224
+#: manage/categories/views.py:298 manage/manufacturers/views.py:248
 #: manage/pages/views.py:172 manage/products/views.py:482
 #: manage/shop/views.py:169
 msgid "SEO data has been saved."
@@ -1662,19 +1662,19 @@ msgstr "無法保存圖片。"
 msgid "Manufacturer data has been saved."
 msgstr "商戶數據被保存。"
 
-#: manage/manufacturers/views.py:172
+#: manage/manufacturers/views.py:173
 msgid "The products of the manufacturer have been saved."
 msgstr "生產商的商品已儲存。"
 
-#: manage/manufacturers/views.py:197
+#: manage/manufacturers/views.py:198
 msgid "Products of this manufacturer"
 msgstr "此生產商的商品"
 
-#: manage/manufacturers/views.py:250
+#: manage/manufacturers/views.py:274
 msgid "Manufacturer has been created."
 msgstr "生產商已創建。"
 
-#: manage/manufacturers/views.py:274
+#: manage/manufacturers/views.py:298
 msgid "Manufacturer has been deleted."
 msgstr "生產商已刪除。"
 
@@ -2368,6 +2368,7 @@ msgstr "添加菜單"
 #: manage/templates/manage/images/delete_images_confirm.html:45
 #: manage/templates/manage/manufacturers/add_manufacturer.html:19
 #: manage/templates/manage/manufacturers/delete_manufacturer.html:46
+#: manage/templates/manage/manufacturers/move_products.html:24
 #: manage/templates/manage/orders/delete_order.html:45
 #: manage/templates/manage/pages/add_page.html:19
 #: manage/templates/manage/pages/delete_page.html:45
@@ -3550,11 +3551,28 @@ msgstr "搜索生產商"
 msgid "View Manufacturer"
 msgstr "查看生產商"
 
+#: manage/templates/manage/manufacturers/move_products.html:8
+msgid "Products change their manufacturer"
+msgstr "商品更換生產商"
+
+#: manage/templates/manage/manufacturers/move_products.html:11
+#, python-format
+msgid "Saving moves these products from their manufacturer to %(name)s:"
+msgstr "儲存後，這些商品將從其生產商轉到 %(name)s："
+
+#: manage/templates/manage/manufacturers/move_products.html:22
+#: manage/templates/manage/products/tabs/_images.html:13
+#: manage/templates/manage/products/tabs/_variants.html:197
+#: manage/templates/manage/snippets/save_pill.html:17
+#: manage/templates/manage/voucher/add_voucher_group.html:10
+msgid "Save"
+msgstr "保存"
+
 #: manage/templates/manage/manufacturers/no_manufacturers.html:15
 msgid "There are no manufacturers yet."
 msgstr "暫無生產商"
 
-#: manage/templates/manage/manufacturers/tabs/_products.html:4
+#: manage/templates/manage/manufacturers/tabs/_products.html:7
 msgid "Search the products of this manufacturer"
 msgstr "搜尋此生產商的商品"
 
@@ -4193,13 +4211,6 @@ msgstr "您正在編輯商品的衍生商品。"
 msgid "Activate Images"
 msgstr "啟用圖片"
 
-#: manage/templates/manage/products/tabs/_images.html:13
-#: manage/templates/manage/products/tabs/_variants.html:197
-#: manage/templates/manage/snippets/save_pill.html:17
-#: manage/templates/manage/voucher/add_voucher_group.html:10
-msgid "Save"
-msgstr "保存"
-
 #: manage/templates/manage/products/tabs/_images.html:38
 msgid "Alt Text"
 msgstr "替代文本"
@@ -4275,12 +4286,12 @@ msgid_plural "%(counter)s properties"
 msgstr[0] "%(counter)s 個屬性"
 
 #: manage/templates/manage/products/tabs/_property_group_row.html:15
-#: manage/templates/manage/snippets/product_list_row.html:20
+#: manage/templates/manage/snippets/product_list_row.html:21
 msgid "New"
 msgstr "新"
 
 #: manage/templates/manage/products/tabs/_property_group_row.html:17
-#: manage/templates/manage/snippets/product_list_row.html:21
+#: manage/templates/manage/snippets/product_list_row.html:22
 msgid "Will be removed"
 msgstr "將被移除"
 

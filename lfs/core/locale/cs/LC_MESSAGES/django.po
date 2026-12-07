@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lfstheme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 21:11+0100\n"
+"POT-Creation-Date: 2026-12-07 22:04+0100\n"
 "PO-Revision-Date: 2013-11-23 16:22+0100\n"
 "Last-Translator: Radim Novotny <novotny.radim@gmail.com>\n"
 "Language-Team: Czech <info@dms4u.cz>\n"
@@ -141,7 +141,7 @@ msgstr "Produkt"
 #: manage/templates/manage/dashboard/tiles/top_products.html:12
 #: manage/templates/manage/snippets/product_list_offered.html:23
 #: manage/templates/manage/snippets/product_list_picked.html:33
-#: manage/templates/manage/snippets/product_list_row.html:42
+#: manage/templates/manage/snippets/product_list_row.html:43
 msgid "Quantity"
 msgstr "Množství"
 
@@ -648,7 +648,7 @@ msgid "SKU Manufacturer"
 msgstr "SKU výrobce"
 
 #: catalog/models.py:778
-#: manage/templates/manage/snippets/product_list_row.html:26
+#: manage/templates/manage/snippets/product_list_row.html:27
 msgid "Manufacturer"
 msgstr "Výrobce"
 
@@ -1393,7 +1393,7 @@ msgid ""
 msgstr ""
 "Produkty zobrazené v této kategorii. Obchod je řadí sám, proto se zde neřadí."
 
-#: manage/categories/views.py:298 manage/manufacturers/views.py:224
+#: manage/categories/views.py:298 manage/manufacturers/views.py:248
 #: manage/pages/views.py:172 manage/products/views.py:482
 #: manage/shop/views.py:169
 msgid "SEO data has been saved."
@@ -1681,19 +1681,19 @@ msgstr "Obrázek se nepodařilo uložit."
 msgid "Manufacturer data has been saved."
 msgstr "Data výrobce byla uložena"
 
-#: manage/manufacturers/views.py:172
+#: manage/manufacturers/views.py:173
 msgid "The products of the manufacturer have been saved."
 msgstr "Produkty výrobce byly uloženy."
 
-#: manage/manufacturers/views.py:197
+#: manage/manufacturers/views.py:198
 msgid "Products of this manufacturer"
 msgstr "Produkty tohoto výrobce"
 
-#: manage/manufacturers/views.py:250
+#: manage/manufacturers/views.py:274
 msgid "Manufacturer has been created."
 msgstr "Výrobce byl vytvořen."
 
-#: manage/manufacturers/views.py:274
+#: manage/manufacturers/views.py:298
 msgid "Manufacturer has been deleted."
 msgstr "Výrobce byl smazán."
 
@@ -2389,6 +2389,7 @@ msgstr "Přidat akci"
 #: manage/templates/manage/images/delete_images_confirm.html:45
 #: manage/templates/manage/manufacturers/add_manufacturer.html:19
 #: manage/templates/manage/manufacturers/delete_manufacturer.html:46
+#: manage/templates/manage/manufacturers/move_products.html:24
 #: manage/templates/manage/orders/delete_order.html:45
 #: manage/templates/manage/pages/add_page.html:19
 #: manage/templates/manage/pages/delete_page.html:45
@@ -3593,11 +3594,28 @@ msgstr "Hledat výrobce"
 msgid "View Manufacturer"
 msgstr "Zobrazit výrobce"
 
+#: manage/templates/manage/manufacturers/move_products.html:8
+msgid "Products change their manufacturer"
+msgstr "Produkty mění výrobce"
+
+#: manage/templates/manage/manufacturers/move_products.html:11
+#, python-format
+msgid "Saving moves these products from their manufacturer to %(name)s:"
+msgstr "Uložení přesune tyto produkty od jejich výrobce k %(name)s:"
+
+#: manage/templates/manage/manufacturers/move_products.html:22
+#: manage/templates/manage/products/tabs/_images.html:13
+#: manage/templates/manage/products/tabs/_variants.html:197
+#: manage/templates/manage/snippets/save_pill.html:17
+#: manage/templates/manage/voucher/add_voucher_group.html:10
+msgid "Save"
+msgstr "Uložit"
+
 #: manage/templates/manage/manufacturers/no_manufacturers.html:15
 msgid "There are no manufacturers yet."
 msgstr "Prozatím nejsou žádní výrobci."
 
-#: manage/templates/manage/manufacturers/tabs/_products.html:4
+#: manage/templates/manage/manufacturers/tabs/_products.html:7
 msgid "Search the products of this manufacturer"
 msgstr "Hledat produkty tohoto výrobce"
 
@@ -4254,13 +4272,6 @@ msgstr "Upravujete variantu produktu."
 msgid "Activate Images"
 msgstr "Aktivovat obrázky"
 
-#: manage/templates/manage/products/tabs/_images.html:13
-#: manage/templates/manage/products/tabs/_variants.html:197
-#: manage/templates/manage/snippets/save_pill.html:17
-#: manage/templates/manage/voucher/add_voucher_group.html:10
-msgid "Save"
-msgstr "Uložit"
-
 #: manage/templates/manage/products/tabs/_images.html:38
 msgid "Alt Text"
 msgstr "Alternativní text"
@@ -4340,12 +4351,12 @@ msgstr[1] "%(counter)s vlastnosti"
 msgstr[2] "%(counter)s vlastností"
 
 #: manage/templates/manage/products/tabs/_property_group_row.html:15
-#: manage/templates/manage/snippets/product_list_row.html:20
+#: manage/templates/manage/snippets/product_list_row.html:21
 msgid "New"
 msgstr "Nová"
 
 #: manage/templates/manage/products/tabs/_property_group_row.html:17
-#: manage/templates/manage/snippets/product_list_row.html:21
+#: manage/templates/manage/snippets/product_list_row.html:22
 msgid "Will be removed"
 msgstr "Bude odebrána"
 

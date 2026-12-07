@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 21:11+0100\n"
+"POT-Creation-Date: 2026-12-07 22:04+0100\n"
 "PO-Revision-Date: 2011-12-13 11:22+0000\n"
 "Last-Translator: Pierpaolo Baldan <pierpaolo.baldan@gmail.com>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -142,7 +142,7 @@ msgstr "Prodotto"
 #: manage/templates/manage/dashboard/tiles/top_products.html:12
 #: manage/templates/manage/snippets/product_list_offered.html:23
 #: manage/templates/manage/snippets/product_list_picked.html:33
-#: manage/templates/manage/snippets/product_list_row.html:42
+#: manage/templates/manage/snippets/product_list_row.html:43
 msgid "Quantity"
 msgstr "Quantità"
 
@@ -651,7 +651,7 @@ msgid "SKU Manufacturer"
 msgstr "SKU"
 
 #: catalog/models.py:778
-#: manage/templates/manage/snippets/product_list_row.html:26
+#: manage/templates/manage/snippets/product_list_row.html:27
 msgid "Manufacturer"
 msgstr "Produttore"
 
@@ -1397,7 +1397,7 @@ msgstr ""
 "I prodotti mostrati in questa categoria. Il negozio li ordina, quindi qui "
 "non vengono ordinati."
 
-#: manage/categories/views.py:298 manage/manufacturers/views.py:224
+#: manage/categories/views.py:298 manage/manufacturers/views.py:248
 #: manage/pages/views.py:172 manage/products/views.py:482
 #: manage/shop/views.py:169
 msgid "SEO data has been saved."
@@ -1679,19 +1679,19 @@ msgstr "Impossibile salvare l'immagine."
 msgid "Manufacturer data has been saved."
 msgstr "Dati del produttore salvati."
 
-#: manage/manufacturers/views.py:172
+#: manage/manufacturers/views.py:173
 msgid "The products of the manufacturer have been saved."
 msgstr "I prodotti del produttore sono stati salvati."
 
-#: manage/manufacturers/views.py:197
+#: manage/manufacturers/views.py:198
 msgid "Products of this manufacturer"
 msgstr "Prodotti di questo produttore"
 
-#: manage/manufacturers/views.py:250
+#: manage/manufacturers/views.py:274
 msgid "Manufacturer has been created."
 msgstr "Produttore creato."
 
-#: manage/manufacturers/views.py:274
+#: manage/manufacturers/views.py:298
 msgid "Manufacturer has been deleted."
 msgstr "Produttore eliminato."
 
@@ -2391,6 +2391,7 @@ msgstr "Aggiungi azione"
 #: manage/templates/manage/images/delete_images_confirm.html:45
 #: manage/templates/manage/manufacturers/add_manufacturer.html:19
 #: manage/templates/manage/manufacturers/delete_manufacturer.html:46
+#: manage/templates/manage/manufacturers/move_products.html:24
 #: manage/templates/manage/orders/delete_order.html:45
 #: manage/templates/manage/pages/add_page.html:19
 #: manage/templates/manage/pages/delete_page.html:45
@@ -3599,11 +3600,28 @@ msgstr "Cerca produttori"
 msgid "View Manufacturer"
 msgstr "Vedi produttore"
 
+#: manage/templates/manage/manufacturers/move_products.html:8
+msgid "Products change their manufacturer"
+msgstr "I prodotti cambiano produttore"
+
+#: manage/templates/manage/manufacturers/move_products.html:11
+#, python-format
+msgid "Saving moves these products from their manufacturer to %(name)s:"
+msgstr "Il salvataggio sposta questi prodotti dal loro produttore a %(name)s:"
+
+#: manage/templates/manage/manufacturers/move_products.html:22
+#: manage/templates/manage/products/tabs/_images.html:13
+#: manage/templates/manage/products/tabs/_variants.html:197
+#: manage/templates/manage/snippets/save_pill.html:17
+#: manage/templates/manage/voucher/add_voucher_group.html:10
+msgid "Save"
+msgstr "Salva"
+
 #: manage/templates/manage/manufacturers/no_manufacturers.html:15
 msgid "There are no manufacturers yet."
 msgstr "Non ci sono ancora produttori."
 
-#: manage/templates/manage/manufacturers/tabs/_products.html:4
+#: manage/templates/manage/manufacturers/tabs/_products.html:7
 msgid "Search the products of this manufacturer"
 msgstr "Cerca i prodotti di questo produttore"
 
@@ -4258,13 +4276,6 @@ msgstr "Stai modificando una variante di un prodotto."
 msgid "Activate Images"
 msgstr "Attiva immagini"
 
-#: manage/templates/manage/products/tabs/_images.html:13
-#: manage/templates/manage/products/tabs/_variants.html:197
-#: manage/templates/manage/snippets/save_pill.html:17
-#: manage/templates/manage/voucher/add_voucher_group.html:10
-msgid "Save"
-msgstr "Salva"
-
 #: manage/templates/manage/products/tabs/_images.html:38
 msgid "Alt Text"
 msgstr "Testo alternativo"
@@ -4341,12 +4352,12 @@ msgstr[0] "%(counter)s proprietà"
 msgstr[1] "%(counter)s proprietà"
 
 #: manage/templates/manage/products/tabs/_property_group_row.html:15
-#: manage/templates/manage/snippets/product_list_row.html:20
+#: manage/templates/manage/snippets/product_list_row.html:21
 msgid "New"
 msgstr "Nuovo"
 
 #: manage/templates/manage/products/tabs/_property_group_row.html:17
-#: manage/templates/manage/snippets/product_list_row.html:21
+#: manage/templates/manage/snippets/product_list_row.html:22
 msgid "Will be removed"
 msgstr "Verrà rimosso"
 
