@@ -16,6 +16,28 @@
   font-weight: bold;
 }
 
+// The link below a portlet ("Go to cart", "More information") is the card's footer: a band across the full width,
+// closed off by a line, as on Bootstrap's cards. The filter portlet's footer sits inside its folding body and keeps
+// its own style.
+.portlet > .portlet-footer {
+  margin: 12px -16px -16px;
+  padding: 10px 16px;
+  border-top: 1px solid $theme-border;
+  border-radius: 0 0 0.5rem 0.5rem;
+  background-color: color-mix(in srgb, #{$theme-sand} 50%, #{$theme-surface});
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 600;
+
+    &::after {
+      content: "\2192";  // →
+    }
+  }
+}
+
 .portlet-footer a {
   text-decoration: none;
 }
