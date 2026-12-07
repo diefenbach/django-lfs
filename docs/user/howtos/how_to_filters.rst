@@ -17,10 +17,10 @@ The filter is a :term:`portlet`. Assigned to the shop, it appears on all categor
 
 #. Go to ``Shop / Preferences``, tab ``Portlets``.
 
-#. Drag the portlet type ``Filter`` from ``Add new portlet`` into the slot ``Left``.
+#. Drag the portlet type ``Filter`` from ``Add new portlet`` into the slot ``Left``. It shows the product filters
+   and the price filters by default; to change that, click the pencil beside it.
 
-#. In the dialog keep ``Show product filters`` and ``Show price filters`` checked, click ``Apply``, and click
-   ``Save`` at the bottom of the screen.
+#. Click ``Save`` at the bottom of the screen.
 
 Add the property
 ================

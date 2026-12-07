@@ -33,7 +33,9 @@ Upgrading from 1.11.0 to 1.11.1
    and ``new-<token>`` for an added portlet), ``data-<key>`` (the urlencoded form data of an added or changed
    portlet, for an added one with ``portlet_type``) and ``block_slot``; portlets of the object left out are deleted.
    ``lfs_add_portlet`` and ``lfs_edit_portlet`` only check the form and send back the portlet's row
-   (``manage/portlets/portlet_row.html``) without storing anything. The URLs ``lfs_update_portlets``,
+   (``manage/portlets/portlet_row.html``) without storing anything; a dropped portlet type posts ``defaults`` to
+   ``lfs_add_portlet``, which fills its form with the form's initial values and the type's name as title, so a
+   portlet's form must be valid with its initial values to be added without a dialog. The URLs ``lfs_update_portlets``,
    ``lfs_sort_portlets`` and ``lfs_delete_portlet``, the template ``manage/portlets/delete_portlet.html`` and the
    global ``window.LFS_SORT_PORTLETS_URL`` are gone. ``manage/portlets/portlets_inline.html`` lists the portlet types
    as tiles (context ``portlet_tiles`` instead of ``portlet_types``), and ``lfs/manage/js/portlets.js`` is loaded by
