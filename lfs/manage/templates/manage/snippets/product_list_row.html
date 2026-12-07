@@ -12,7 +12,7 @@ what saving changes. The icon tells the kind of product; a variant shows its opt
     </td>
     <td>
         <a href="{% url 'lfs_manage_product_data' product.id %}" class="text-decoration-none">
-            <i class="bi {% if product.is_variant %}bi-box-seam{% elif product.is_product_with_variants %}bi-collection{% elif product.is_configurable_product %}bi-gear{% else %}bi-box{% endif %} me-2" aria-hidden="true"></i>{{ product.get_name|default:"---" }}</a>
+            <i class="bi {% if product.is_variant %}bi-box-seam{% elif product.is_product_with_variants %}bi-collection{% elif product.is_configurable_product %}bi-gear{% else %}bi-box{% endif %} me-2" title="{{ product.get_sub_type_display }}" role="img" aria-label="{{ product.get_sub_type_display }}"></i>{{ product.get_name|default:"---" }}</a>
         <span class="badge text-bg-success" data-new-badge hidden>{% trans "New" %}</span>
         <span class="badge text-bg-danger" data-removed-badge hidden>{% trans "Will be removed" %}</span>
         {% if product.is_variant %}
