@@ -338,16 +338,30 @@
     }
 
     /** Let the categories of the products filter be searched by name (Tom Select). Tom Select passes a choice on to
-     * the select as a change event, on which htmx loads the products. */
+     * the select as a change event, on which htmx loads the products. The categories are indented by their level in
+     * the tree (data-level); while searching, which shows them out of the tree, they show the path to them instead
+     * (data-path). */
     function initCategoryFilter() {
         const select = document.getElementById("category-filter");
-        if (select && !select.tomselect) {
-            new TomSelect(select, {
-                maxOptions: null, // all categories, not only the first 50
-                // Keeps the results in the order of the tree; naming $score stops it from coming first.
-                sortField: [{ field: "$order" }, { field: "$score" }],
-            });
+        if (!select || select.tomselect) {
+            return;
         }
+        const tomSelect = new TomSelect(select, {
+            maxOptions: null, // all categories, not only the first 50
+            // Keeps the results in the order of the tree; naming $score stops it from coming first.
+            sortField: [{ field: "$order" }, { field: "$score" }],
+            render: {
+                option: function (data, escape) {
+                    const path = data.path ? '<span class="category-path">' + escape(data.path) + " › </span>" : "";
+                    return '<div data-level="' + escape(data.level || "0") + '">' + path + escape(data.text) + "</div>";
+                },
+            },
+        });
+        const followSearch = function () {
+            tomSelect.dropdown.classList.toggle("searching", tomSelect.control_input.value !== "");
+        };
+        tomSelect.on("type", followSearch);
+        tomSelect.on("dropdown_open", followSearch);
     }
 
     // Listen on the document, so that the lists swapped in by htmx need no listeners of their own. The pointerdown

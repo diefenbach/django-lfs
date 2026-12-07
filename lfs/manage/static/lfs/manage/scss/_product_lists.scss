@@ -14,3 +14,29 @@
 tr.indented td:nth-child(2) {
     padding-left: 1.5rem;
 }
+
+// The categories of the products filter (Tom Select): indented by their level in the tree, or, while searching, which
+// shows them out of the tree, with the path to them.
+#product-filters .ts-dropdown {
+    @for $level from 1 through 6 {
+        .option[data-level="#{$level}"] {
+            padding-left: 0.75rem + $level * 1rem;
+        }
+    }
+
+    .category-path {
+        display: none;
+        color: var(--bs-secondary-color);
+        font-size: 0.875em;
+    }
+
+    &.searching {
+        .option {
+            padding-left: 0.75rem;
+        }
+
+        .category-path {
+            display: inline;
+        }
+    }
+}

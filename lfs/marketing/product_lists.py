@@ -8,6 +8,7 @@ from are offered in the order of the names the shop shows (``by_shown_name``).
 
 from collections import defaultdict
 from collections.abc import Callable, Iterable
+from typing import NamedTuple
 
 from django.db import transaction
 from django.db.models import Case, F, QuerySet, Value, When
@@ -38,20 +39,30 @@ def by_shown_name(products: QuerySet[Product]) -> QuerySet[Product]:
     )
 
 
-def category_choices() -> list[tuple[int, str]]:
-    """The categories to filter the products by, as (id, name): each followed by its subcategories, sorted by name on
-    each level and indented by four no-break spaces per level. Read with one query."""
+class CategoryChoice(NamedTuple):
+    """A category to filter the products by: its level in the tree (0 at the top) and the names of its parent
+    categories, joined by " › "."""
+
+    id: int
+    name: str
+    level: int
+    path: str
+
+
+def category_choices() -> list[CategoryChoice]:
+    """The categories to filter the products by, each followed by its subcategories, sorted by name on each level.
+    Read with one query."""
     children: defaultdict[int | None, list[Category]] = defaultdict(list)
     for category in Category.objects.only("id", "name", "parent_id").order_by("name"):
         children[category.parent_id].append(category)
-    choices: list[tuple[int, str]] = []
+    choices: list[CategoryChoice] = []
 
-    def add(parent_id: int | None, level: int) -> None:
+    def add(parent_id: int | None, parents: list[str]) -> None:
         for category in children[parent_id]:
-            choices.append((category.id, "\N{NO-BREAK SPACE}" * 4 * level + category.name))
-            add(category.id, level + 1)
+            choices.append(CategoryChoice(category.id, category.name, len(parents), " › ".join(parents)))
+            add(category.id, [*parents, category.name])
 
-    add(None, 0)
+    add(None, [])
     return choices
 
 
