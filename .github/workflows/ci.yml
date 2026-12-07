@@ -28,6 +28,9 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: bin/test --cov --cov-report=term:skip-covered --cov-report=json
+        env:
+          # Measure through sys.monitoring (Python 3.12+) instead of the line tracer, which slows every test.
+          COVERAGE_CORE: sysmon
       - name: Coverage
         id: coverage
         run: |
