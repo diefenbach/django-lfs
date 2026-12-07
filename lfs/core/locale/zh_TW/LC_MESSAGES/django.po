@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS TRADITIONAL CHINESE\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 21:11+0100\n"
+"POT-Creation-Date: 2026-12-07 22:06+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FRANK FENG <fengxl@tiroxlab.com>\n"
 "Language-Team: GAVIN WU <gavin@tiroxlab.com>\n"
@@ -681,7 +681,6 @@ msgstr "商品配件"
 #: catalog/models.py:2405 catalog/models.py:2714 catalog/models.py:3066
 #: manage/templates/manage/actions/delete_action.html:19
 #: manage/templates/manage/pages/delete_page.html:19
-#: manage/templates/manage/portlets/delete_portlet.html:19
 #: manage/templates/manage/products/tabs/_attachments.html:21
 #: manage/templates/manage/products/tabs/_images.html:37
 #: manage/templates/manage/static_blocks/tabs/_files.html:24 page/models.py:17
@@ -726,7 +725,6 @@ msgstr "可配置"
 #: manage/templates/manage/customer_taxes/tabs/_criteria.html:28
 #: manage/templates/manage/discounts/tabs/_criteria.html:28
 #: manage/templates/manage/payment_methods/tabs/_criteria.html:26
-#: manage/templates/manage/portlets/delete_portlet.html:22
 #: manage/templates/manage/products/product_list.html:58
 #: manage/templates/manage/properties/delete_property.html:22
 #: manage/templates/manage/property_groups/tabs/_assigned_properties.html:31
@@ -1788,25 +1786,9 @@ msgstr "支付方式已創建。"
 msgid "Payment method has been deleted."
 msgstr "支付方式已被刪除。"
 
-#: manage/portlets/views.py:185 manage/portlets/views.py:192
-msgid "Portlet has been updated."
-msgstr "頁面組件已被更新。"
-
-#: manage/portlets/views.py:341
-msgid "Portlet has been added."
-msgstr "頁面組件已被添加。"
-
-#: manage/portlets/views.py:386
-msgid "Portlet not found."
-msgstr "未找到網頁組件。"
-
-#: manage/portlets/views.py:396
-msgid "Portlet has been deleted."
-msgstr "頁面組件已被刪除。"
-
-#: manage/portlets/views.py:462
-msgid "Portlet has been saved."
-msgstr "頁面組件已被保存。"
+#: manage/portlets/views.py:256
+msgid "Portlets have been saved."
+msgstr "Portlet 已儲存。"
 
 #: manage/product_taxes/views.py:70
 msgid "Tax has been saved."
@@ -2364,9 +2346,9 @@ msgstr "添加菜單"
 #: manage/templates/manage/payment_methods/delete_payment_method.html:42
 #: manage/templates/manage/payment_methods/payment_price_criteria.html:92
 #: manage/templates/manage/payment_methods/payment_price_criteria_modal.html:67
-#: manage/templates/manage/portlets/delete_portlet.html:36
-#: manage/templates/manage/portlets/portlet_add.html:34
-#: manage/templates/manage/portlets/portlet_edit.html:30
+#: manage/templates/manage/portlets/portlet_add.html:40
+#: manage/templates/manage/portlets/portlet_edit.html:34
+#: manage/templates/manage/portlets/remove_portlets.html:21
 #: manage/templates/manage/product_taxes/add_tax.html:19
 #: manage/templates/manage/product_taxes/delete_tax.html:41
 #: manage/templates/manage/products/add_product.html:22
@@ -2413,7 +2395,6 @@ msgstr "菜單項詳情"
 #: manage/templates/manage/manufacturers/delete_manufacturer.html:16
 #: manage/templates/manage/pages/delete_page.html:16
 #: manage/templates/manage/payment_methods/delete_payment_method.html:16
-#: manage/templates/manage/portlets/delete_portlet.html:16
 #: manage/templates/manage/product_taxes/delete_tax.html:16
 #: manage/templates/manage/products/delete_product.html:16
 #: manage/templates/manage/properties/delete_property.html:16
@@ -2671,6 +2652,8 @@ msgstr "月"
 #: manage/templates/manage/customers/customer_list.html:63
 #: manage/templates/manage/orders/order.html:84
 #: manage/templates/manage/orders/order_list.html:81
+#: manage/templates/manage/portlets/portlet_add.html:43
+#: manage/templates/manage/portlets/portlet_edit.html:37
 #: manage/templates/manage/products/product.html:27
 #: manage/templates/manage/reviews/review.html:40
 #: manage/templates/manage/reviews/review_list.html:37
@@ -3953,69 +3936,82 @@ msgstr "更新價格"
 msgid "Delete Selected"
 msgstr "刪除所選"
 
-#: manage/templates/manage/portlets/delete_portlet.html:4
-#: manage/templates/manage/portlets/delete_portlet.html:32
-msgid "Delete Portlet"
-msgstr "刪除網頁組件"
-
-#: manage/templates/manage/portlets/delete_portlet.html:9
-msgid "Are you sure you want to delete this portlet?"
-msgstr "確定要刪除此網頁組件嗎？"
-
-#: manage/templates/manage/portlets/delete_portlet.html:14
-msgid "Portlet Details"
-msgstr "網頁組件詳情"
-
-#: manage/templates/manage/portlets/portlet_add.html:4
+#: manage/templates/manage/portlets/portlet_add.html:7
 #: manage/templates/manage/properties/property.html:252
 msgid "Add"
 msgstr "添加"
 
-#: manage/templates/manage/portlets/portlet_add.html:12
-#: manage/templates/manage/portlets/portlet_edit.html:12
-#: manage/templates/manage/portlets/portlets_inline.html:54
+#: manage/templates/manage/portlets/portlet_add.html:17
+#: manage/templates/manage/portlets/portlet_edit.html:18
+#: manage/templates/manage/portlets/portlets_inline.html:45
 msgid "Slot"
 msgstr "區域"
 
-#: manage/templates/manage/portlets/portlet_add.html:37
-#: manage/templates/manage/portlets/portlet_edit.html:34
-msgid "Save portlet"
-msgstr "保存"
-
-#: manage/templates/manage/portlets/portlet_edit.html:4
-#: manage/templates/manage/portlets/portlets_inline.html:80
+#: manage/templates/manage/portlets/portlet_edit.html:8
+#: manage/templates/manage/portlets/portlet_row.html:32
+#: manage/templates/manage/portlets/portlet_row.html:33
 msgid "Edit"
 msgstr "修改"
 
-#: manage/templates/manage/portlets/portlets_inline.html:9
+#: manage/templates/manage/portlets/portlet_row.html:24
+#: manage/templates/manage/products/tabs/_property_group_row.html:15
+#: manage/templates/manage/snippets/product_list_row.html:18
+msgid "New"
+msgstr "新"
+
+#: manage/templates/manage/portlets/portlet_row.html:26
+msgid "Changed"
+msgstr "已變更"
+
+#: manage/templates/manage/portlets/portlet_row.html:28
+#: manage/templates/manage/products/tabs/_property_group_row.html:17
+#: manage/templates/manage/snippets/product_list_row.html:19
+msgid "Will be removed"
+msgstr "將被移除"
+
+#: manage/templates/manage/portlets/portlet_row.html:37
+#: manage/templates/manage/portlets/portlet_row.html:38
+#: manage/templates/manage/products/tabs/_categories.html:15
+#: manage/templates/manage/products/tabs/_property_group_row.html:23
+msgid "Remove"
+msgstr "移除"
+
+#: manage/templates/manage/portlets/portlet_row.html:38
+#: manage/templates/manage/products/tabs/_property_group_row.html:21
+msgid "Undo"
+msgstr "復原"
+
+#: manage/templates/manage/portlets/portlets_inline.html:12
 msgid "Blocked parent slots"
 msgstr "屏蔽全局組件區域"
 
-#: manage/templates/manage/portlets/portlets_inline.html:33
-msgid "Save blocked parent slots"
-msgstr "保存"
-
-#: manage/templates/manage/portlets/portlets_inline.html:43
+#: manage/templates/manage/portlets/portlets_inline.html:34
 msgid "Slots"
 msgstr "組件區域"
 
-#: manage/templates/manage/portlets/portlets_inline.html:60
+#: manage/templates/manage/portlets/portlets_inline.html:51
 msgid "Portlets can be added here"
 msgstr "可以在這裡添加網頁組件"
 
-#: manage/templates/manage/portlets/portlets_inline.html:88
-#: manage/templates/manage/products/tabs/_variants.html:41
-#: manage/templates/manage/products/tabs/_variants.html:53
-msgid "Delete"
-msgstr "刪除"
-
-#: manage/templates/manage/portlets/portlets_inline.html:105
+#: manage/templates/manage/portlets/portlets_inline.html:69
 msgid "Add new portlet"
 msgstr "添加網頁組件"
 
-#: manage/templates/manage/portlets/portlets_inline.html:108
+#: manage/templates/manage/portlets/portlets_inline.html:72
 msgid "Drag a portlet into a slot, or click it to add it at the end."
 msgstr "將 portlet 拖到插槽中，或點擊它將其新增到末尾。"
+
+#: manage/templates/manage/portlets/remove_portlets.html:7
+msgid "Delete portlets"
+msgstr "刪除 portlet"
+
+#: manage/templates/manage/portlets/remove_portlets.html:10
+msgid "Saving deletes these portlets:"
+msgstr "儲存將刪除這些 portlet："
+
+#: manage/templates/manage/portlets/remove_portlets.html:19
+msgid "Save and delete"
+msgstr "儲存並刪除"
 
 #: manage/templates/manage/product_taxes/add_tax.html:4
 #: manage/templates/manage/product_taxes/add_tax.html:15
@@ -4207,11 +4203,6 @@ msgstr "已分配的分類"
 msgid "The product is not in any category."
 msgstr "此商品不屬於任何分類。"
 
-#: manage/templates/manage/products/tabs/_categories.html:15
-#: manage/templates/manage/products/tabs/_property_group_row.html:23
-msgid "Remove"
-msgstr "移除"
-
 #: manage/templates/manage/products/tabs/_categories.html:21
 msgid "All categories"
 msgstr "所有分類"
@@ -4344,20 +4335,6 @@ msgid "%(counter)s property"
 msgid_plural "%(counter)s properties"
 msgstr[0] "%(counter)s 個屬性"
 
-#: manage/templates/manage/products/tabs/_property_group_row.html:15
-#: manage/templates/manage/snippets/product_list_row.html:18
-msgid "New"
-msgstr "新"
-
-#: manage/templates/manage/products/tabs/_property_group_row.html:17
-#: manage/templates/manage/snippets/product_list_row.html:19
-msgid "Will be removed"
-msgstr "將被移除"
-
-#: manage/templates/manage/products/tabs/_property_group_row.html:21
-msgid "Undo"
-msgstr "復原"
-
 #: manage/templates/manage/products/tabs/_property_value_input.html:11
 #: manage/templates/manage/products/tabs/_property_value_input.html:43
 msgid "Edit property"
@@ -4412,6 +4389,11 @@ msgstr "下"
 #: manage/templates/manage/products/tabs/_variants.html:37
 msgid "Do you really want to delete this property and all its options?"
 msgstr "您確認要刪除該屬性及所屬項嗎？"
+
+#: manage/templates/manage/products/tabs/_variants.html:41
+#: manage/templates/manage/products/tabs/_variants.html:53
+msgid "Delete"
+msgstr "刪除"
 
 #: manage/templates/manage/products/tabs/_variants.html:49
 #: manage/templates/manage/properties/property.html:287

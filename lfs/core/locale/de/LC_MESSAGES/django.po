@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 21:11+0100\n"
+"POT-Creation-Date: 2026-12-07 22:06+0100\n"
 "PO-Revision-Date: 2009-02-22 07:20+0100\n"
 "Last-Translator: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -191,11 +191,11 @@ msgstr "%(name)s muss zwischen %(min)s und %(max)s %(unit)s liegen."
 #: cart/views.py:311
 #, python-format
 msgid ""
-"Your entered value for %(name)s (%(value)s) is not in valid step width, "
-"which is %(step)s."
+"Your entered value for %(name)s (%(value)s) is not in valid step width, which"
+" is %(step)s."
 msgstr ""
-"Ihre Eingabe für %(name)s (%(value)s) ist nicht in der gültigen "
-"Schrittweite. Diese ist: %(step)s"
+"Ihre Eingabe für %(name)s (%(value)s) ist nicht in der gültigen Schrittweite."
+" Diese ist: %(step)s"
 
 #: cart/views.py:329
 #, python-format
@@ -683,7 +683,6 @@ msgstr "Zubehör"
 #: catalog/models.py:2405 catalog/models.py:2714 catalog/models.py:3066
 #: manage/templates/manage/actions/delete_action.html:19
 #: manage/templates/manage/pages/delete_page.html:19
-#: manage/templates/manage/portlets/delete_portlet.html:19
 #: manage/templates/manage/products/tabs/_attachments.html:21
 #: manage/templates/manage/products/tabs/_images.html:37
 #: manage/templates/manage/static_blocks/tabs/_files.html:24 page/models.py:17
@@ -728,7 +727,6 @@ msgstr "Konfigurierbar"
 #: manage/templates/manage/customer_taxes/tabs/_criteria.html:28
 #: manage/templates/manage/discounts/tabs/_criteria.html:28
 #: manage/templates/manage/payment_methods/tabs/_criteria.html:26
-#: manage/templates/manage/portlets/delete_portlet.html:22
 #: manage/templates/manage/products/product_list.html:58
 #: manage/templates/manage/properties/delete_property.html:22
 #: manage/templates/manage/property_groups/tabs/_assigned_properties.html:31
@@ -1065,8 +1063,8 @@ msgstr ""
 msgid ""
 "Too many invalid voucher numbers have been entered. Please try again later."
 msgstr ""
-"Es wurden zu viele ungültige Gutscheinnummern eingegeben. Bitte versuchen "
-"Sie es später noch einmal."
+"Es wurden zu viele ungültige Gutscheinnummern eingegeben. Bitte versuchen Sie"
+" es später noch einmal."
 
 #: criteria/models.py:104
 msgid "Sub type"
@@ -1802,25 +1800,9 @@ msgstr "Bezahlmethode wurde angelegt."
 msgid "Payment method has been deleted."
 msgstr "Bezahlmethode wurde gelöscht."
 
-#: manage/portlets/views.py:185 manage/portlets/views.py:192
-msgid "Portlet has been updated."
-msgstr "Portlet wurde aktualisiert."
-
-#: manage/portlets/views.py:341
-msgid "Portlet has been added."
-msgstr "Portlet wurde hinzugefügt."
-
-#: manage/portlets/views.py:386
-msgid "Portlet not found."
-msgstr "Portlet nicht gefunden."
-
-#: manage/portlets/views.py:396
-msgid "Portlet has been deleted."
-msgstr "Portlet wurde gelöscht."
-
-#: manage/portlets/views.py:462
-msgid "Portlet has been saved."
-msgstr "Portlet wurde gespeichert."
+#: manage/portlets/views.py:256
+msgid "Portlets have been saved."
+msgstr "Die Portlets wurden gespeichert."
 
 #: manage/product_taxes/views.py:70
 msgid "Tax has been saved."
@@ -2087,8 +2069,8 @@ msgstr "Angezeigte Werte"
 #: manage/products/views.py:1564
 msgid "Removing a property group must be confirmed. Nothing has been saved."
 msgstr ""
-"Das Entfernen einer Eigenschaftsgruppe muss bestätigt werden. Es wurde "
-"nichts gespeichert."
+"Das Entfernen einer Eigenschaftsgruppe muss bestätigt werden. Es wurde nichts"
+" gespeichert."
 
 #: manage/products/views.py:1577 manage/property_groups/views.py:364
 msgid "Properties have been updated."
@@ -2381,9 +2363,9 @@ msgstr "Aktion hinzufügen"
 #: manage/templates/manage/payment_methods/delete_payment_method.html:42
 #: manage/templates/manage/payment_methods/payment_price_criteria.html:92
 #: manage/templates/manage/payment_methods/payment_price_criteria_modal.html:67
-#: manage/templates/manage/portlets/delete_portlet.html:36
-#: manage/templates/manage/portlets/portlet_add.html:34
-#: manage/templates/manage/portlets/portlet_edit.html:30
+#: manage/templates/manage/portlets/portlet_add.html:40
+#: manage/templates/manage/portlets/portlet_edit.html:34
+#: manage/templates/manage/portlets/remove_portlets.html:21
 #: manage/templates/manage/product_taxes/add_tax.html:19
 #: manage/templates/manage/product_taxes/delete_tax.html:41
 #: manage/templates/manage/products/add_product.html:22
@@ -2430,7 +2412,6 @@ msgstr "Aktionsdetails"
 #: manage/templates/manage/manufacturers/delete_manufacturer.html:16
 #: manage/templates/manage/pages/delete_page.html:16
 #: manage/templates/manage/payment_methods/delete_payment_method.html:16
-#: manage/templates/manage/portlets/delete_portlet.html:16
 #: manage/templates/manage/product_taxes/delete_tax.html:16
 #: manage/templates/manage/products/delete_product.html:16
 #: manage/templates/manage/properties/delete_property.html:16
@@ -2453,8 +2434,8 @@ msgid ""
 "You haven't created any actions yet. Actions allow you to define custom "
 "behaviors and workflows for your store."
 msgstr ""
-"Sie haben noch keine Aktionen angelegt. Aktionen sind Links im Shop, z. B. "
-"im Footer."
+"Sie haben noch keine Aktionen angelegt. Aktionen sind Links im Shop, z. B. im"
+" Footer."
 
 #: manage/templates/manage/actions/no_actions.html:23
 msgid "Create Your First Action"
@@ -2690,6 +2671,8 @@ msgstr "Monat"
 #: manage/templates/manage/customers/customer_list.html:63
 #: manage/templates/manage/orders/order.html:84
 #: manage/templates/manage/orders/order_list.html:81
+#: manage/templates/manage/portlets/portlet_add.html:43
+#: manage/templates/manage/portlets/portlet_edit.html:37
 #: manage/templates/manage/products/product.html:27
 #: manage/templates/manage/reviews/review.html:40
 #: manage/templates/manage/reviews/review_list.html:37
@@ -2788,8 +2771,8 @@ msgstr "Wollen Sie diesen Warenkorb wirklich löschen?"
 msgid ""
 "This action cannot be undone. All cart items will be permanently deleted."
 msgstr ""
-"Dies kann nicht rückgängig gemacht werden. Alle Artikel des Warenkorbs "
-"werden endgültig gelöscht."
+"Dies kann nicht rückgängig gemacht werden. Alle Artikel des Warenkorbs werden"
+" endgültig gelöscht."
 
 #: manage/templates/manage/carts/no_carts.html:14
 msgid "No Carts Found"
@@ -2872,8 +2855,8 @@ msgid ""
 "You haven't created any categories yet. Categories help organize your "
 "products and make them easier to find."
 msgstr ""
-"Sie haben noch keine Kategorien angelegt. Kategorien ordnen Ihre Produkte "
-"und machen sie leichter auffindbar."
+"Sie haben noch keine Kategorien angelegt. Kategorien ordnen Ihre Produkte und"
+" machen sie leichter auffindbar."
 
 #: manage/templates/manage/categories/no_categories.html:22
 msgid "Create Your First Category"
@@ -3007,8 +2990,8 @@ msgstr "Keine Kunden-Mehrwertsteuern"
 
 #: manage/templates/manage/customer_taxes/no_customer_taxes.html:15
 msgid ""
-"You haven't created any customer taxes yet. Customer taxes allow you to "
-"apply different tax rates based on customer criteria."
+"You haven't created any customer taxes yet. Customer taxes allow you to apply"
+" different tax rates based on customer criteria."
 msgstr ""
 "Sie haben noch keine Kunden-Mehrwertsteuern angelegt. Damit gelten abhängig "
 "von Kriterien des Kunden andere Steuersätze."
@@ -3670,8 +3653,8 @@ msgid ""
 "This manufacturer has products associated with it. The products will not be "
 "affected by this deletion."
 msgstr ""
-"Diesem Hersteller sind Produkte zugeordnet. Die Produkte bleiben beim "
-"Löschen erhalten."
+"Diesem Hersteller sind Produkte zugeordnet. Die Produkte bleiben beim Löschen"
+" erhalten."
 
 #: manage/templates/manage/manufacturers/manufacturer.html:25
 msgid "Search manufacturers"
@@ -4011,71 +3994,84 @@ msgstr "Preise aktualisieren"
 msgid "Delete Selected"
 msgstr "Ausgewählte löschen"
 
-#: manage/templates/manage/portlets/delete_portlet.html:4
-#: manage/templates/manage/portlets/delete_portlet.html:32
-msgid "Delete Portlet"
-msgstr "Portlet löschen"
-
-#: manage/templates/manage/portlets/delete_portlet.html:9
-msgid "Are you sure you want to delete this portlet?"
-msgstr "Wollen Sie dieses Portlet wirklich löschen?"
-
-#: manage/templates/manage/portlets/delete_portlet.html:14
-msgid "Portlet Details"
-msgstr "Portletdetails"
-
-#: manage/templates/manage/portlets/portlet_add.html:4
+#: manage/templates/manage/portlets/portlet_add.html:7
 #: manage/templates/manage/properties/property.html:252
 msgid "Add"
 msgstr "Hinzufügen"
 
-#: manage/templates/manage/portlets/portlet_add.html:12
-#: manage/templates/manage/portlets/portlet_edit.html:12
-#: manage/templates/manage/portlets/portlets_inline.html:54
+#: manage/templates/manage/portlets/portlet_add.html:17
+#: manage/templates/manage/portlets/portlet_edit.html:18
+#: manage/templates/manage/portlets/portlets_inline.html:45
 msgid "Slot"
 msgstr "Slot"
 
-#: manage/templates/manage/portlets/portlet_add.html:37
-#: manage/templates/manage/portlets/portlet_edit.html:34
-msgid "Save portlet"
-msgstr "Portlet speichern"
-
-#: manage/templates/manage/portlets/portlet_edit.html:4
-#: manage/templates/manage/portlets/portlets_inline.html:80
+#: manage/templates/manage/portlets/portlet_edit.html:8
+#: manage/templates/manage/portlets/portlet_row.html:32
+#: manage/templates/manage/portlets/portlet_row.html:33
 msgid "Edit"
 msgstr "Bearbeiten"
 
-#: manage/templates/manage/portlets/portlets_inline.html:9
+#: manage/templates/manage/portlets/portlet_row.html:24
+#: manage/templates/manage/products/tabs/_property_group_row.html:15
+#: manage/templates/manage/snippets/product_list_row.html:18
+msgid "New"
+msgstr "Neu"
+
+#: manage/templates/manage/portlets/portlet_row.html:26
+msgid "Changed"
+msgstr "Geändert"
+
+#: manage/templates/manage/portlets/portlet_row.html:28
+#: manage/templates/manage/products/tabs/_property_group_row.html:17
+#: manage/templates/manage/snippets/product_list_row.html:19
+msgid "Will be removed"
+msgstr "Wird entfernt"
+
+#: manage/templates/manage/portlets/portlet_row.html:37
+#: manage/templates/manage/portlets/portlet_row.html:38
+#: manage/templates/manage/products/tabs/_categories.html:15
+#: manage/templates/manage/products/tabs/_property_group_row.html:23
+msgid "Remove"
+msgstr "Entfernen"
+
+#: manage/templates/manage/portlets/portlet_row.html:38
+#: manage/templates/manage/products/tabs/_property_group_row.html:21
+msgid "Undo"
+msgstr "Rückgängig"
+
+#: manage/templates/manage/portlets/portlets_inline.html:12
 msgid "Blocked parent slots"
 msgstr "Geblockte Slots"
 
-#: manage/templates/manage/portlets/portlets_inline.html:33
-msgid "Save blocked parent slots"
-msgstr "Geblockte Slots speichern"
-
-#: manage/templates/manage/portlets/portlets_inline.html:43
+#: manage/templates/manage/portlets/portlets_inline.html:34
 msgid "Slots"
 msgstr "Slots"
 
-#: manage/templates/manage/portlets/portlets_inline.html:60
+#: manage/templates/manage/portlets/portlets_inline.html:51
 msgid "Portlets can be added here"
 msgstr "Hier können Portlets hinzugefügt werden"
 
-#: manage/templates/manage/portlets/portlets_inline.html:88
-#: manage/templates/manage/products/tabs/_variants.html:41
-#: manage/templates/manage/products/tabs/_variants.html:53
-msgid "Delete"
-msgstr "Löschen"
-
-#: manage/templates/manage/portlets/portlets_inline.html:105
+#: manage/templates/manage/portlets/portlets_inline.html:69
 msgid "Add new portlet"
 msgstr "Neues Portlet hinzufügen"
 
-#: manage/templates/manage/portlets/portlets_inline.html:108
+#: manage/templates/manage/portlets/portlets_inline.html:72
 msgid "Drag a portlet into a slot, or click it to add it at the end."
 msgstr ""
 "Ziehen Sie ein Portlet in einen Slot oder klicken Sie es an, um es am Ende "
 "hinzuzufügen."
+
+#: manage/templates/manage/portlets/remove_portlets.html:7
+msgid "Delete portlets"
+msgstr "Portlets löschen"
+
+#: manage/templates/manage/portlets/remove_portlets.html:10
+msgid "Saving deletes these portlets:"
+msgstr "Speichern löscht diese Portlets:"
+
+#: manage/templates/manage/portlets/remove_portlets.html:19
+msgid "Save and delete"
+msgstr "Speichern und löschen"
 
 #: manage/templates/manage/product_taxes/add_tax.html:4
 #: manage/templates/manage/product_taxes/add_tax.html:15
@@ -4111,8 +4107,8 @@ msgstr "Keine Produkt-Mehrwertsteuern"
 
 #: manage/templates/manage/product_taxes/no_taxes.html:15
 msgid ""
-"You haven't created any product taxes yet. Product taxes define the tax "
-"rates applied to your products."
+"You haven't created any product taxes yet. Product taxes define the tax rates"
+" applied to your products."
 msgstr ""
 "Sie haben noch keine Produkt-Mehrwertsteuern angelegt. Sie legen die "
 "Steuersätze Ihrer Produkte fest."
@@ -4146,13 +4142,13 @@ msgid_plural ""
 "shown in the shop; switching back to \"Product with variants\" shows them "
 "again."
 msgstr[0] ""
-"Dieses Produkt hat %(counter)s Variante. Sie bleibt gespeichert, wird im "
-"Shop aber nicht mehr angezeigt; ein Wechsel zurück zu „Produkt mit "
-"Varianten“ zeigt sie wieder an."
+"Dieses Produkt hat %(counter)s Variante. Sie bleibt gespeichert, wird im Shop"
+" aber nicht mehr angezeigt; ein Wechsel zurück zu „Produkt mit Varianten“ "
+"zeigt sie wieder an."
 msgstr[1] ""
 "Dieses Produkt hat %(counter)s Varianten. Sie bleiben gespeichert, werden im "
-"Shop aber nicht mehr angezeigt; ein Wechsel zurück zu „Produkt mit "
-"Varianten“ zeigt sie wieder an."
+"Shop aber nicht mehr angezeigt; ein Wechsel zurück zu „Produkt mit Varianten“"
+" zeigt sie wieder an."
 
 #: manage/templates/manage/products/change_type.html:15
 msgid "Change type"
@@ -4179,11 +4175,11 @@ msgstr "Keine Produkte"
 
 #: manage/templates/manage/products/no_products.html:15
 msgid ""
-"You haven't created any products yet. Products are the items you sell in "
-"your store."
+"You haven't created any products yet. Products are the items you sell in your"
+" store."
 msgstr ""
-"Sie haben noch keine Produkte angelegt. Produkte sind die Artikel, die Sie "
-"in Ihrem Shop verkaufen."
+"Sie haben noch keine Produkte angelegt. Produkte sind die Artikel, die Sie in"
+" Ihrem Shop verkaufen."
 
 #: manage/templates/manage/products/no_products.html:23
 msgid "Create Your First Product"
@@ -4280,11 +4276,6 @@ msgstr "Zugeordnete Kategorien"
 #: manage/templates/manage/products/tabs/_categories.html:11
 msgid "The product is not in any category."
 msgstr "Das Produkt ist in keiner Kategorie."
-
-#: manage/templates/manage/products/tabs/_categories.html:15
-#: manage/templates/manage/products/tabs/_property_group_row.html:23
-msgid "Remove"
-msgstr "Entfernen"
 
 #: manage/templates/manage/products/tabs/_categories.html:21
 msgid "All categories"
@@ -4421,20 +4412,6 @@ msgid_plural "%(counter)s properties"
 msgstr[0] "%(counter)s Eigenschaft"
 msgstr[1] "%(counter)s Eigenschaften"
 
-#: manage/templates/manage/products/tabs/_property_group_row.html:15
-#: manage/templates/manage/snippets/product_list_row.html:18
-msgid "New"
-msgstr "Neu"
-
-#: manage/templates/manage/products/tabs/_property_group_row.html:17
-#: manage/templates/manage/snippets/product_list_row.html:19
-msgid "Will be removed"
-msgstr "Wird entfernt"
-
-#: manage/templates/manage/products/tabs/_property_group_row.html:21
-msgid "Undo"
-msgstr "Rückgängig"
-
 #: manage/templates/manage/products/tabs/_property_value_input.html:11
 #: manage/templates/manage/products/tabs/_property_value_input.html:43
 msgid "Edit property"
@@ -4490,6 +4467,11 @@ msgstr "Runter"
 #: manage/templates/manage/products/tabs/_variants.html:37
 msgid "Do you really want to delete this property and all its options?"
 msgstr "Wollen Sie wirklich diese Eigenschaft und deren Optionen löschen?"
+
+#: manage/templates/manage/products/tabs/_variants.html:41
+#: manage/templates/manage/products/tabs/_variants.html:53
+msgid "Delete"
+msgstr "Löschen"
 
 #: manage/templates/manage/products/tabs/_variants.html:49
 #: manage/templates/manage/properties/property.html:287
@@ -4566,8 +4548,8 @@ msgstr "Keine Eigenschaften gefunden"
 
 #: manage/templates/manage/properties/no_properties.html:14
 msgid ""
-"You haven't created any properties yet. Properties define the "
-"characteristics of your products."
+"You haven't created any properties yet. Properties define the characteristics"
+" of your products."
 msgstr ""
 "Sie haben noch keine Eigenschaften angelegt. Eigenschaften beschreiben die "
 "Merkmale Ihrer Produkte."
@@ -5119,8 +5101,8 @@ msgid ""
 "You haven't created any static blocks yet. Static blocks allow you to add "
 "custom HTML content to your store pages."
 msgstr ""
-"Sie haben noch keine statischen Blöcke angelegt. Mit statischen Blöcken "
-"fügen Sie eigene HTML-Inhalte in Ihre Shopseiten ein."
+"Sie haben noch keine statischen Blöcke angelegt. Mit statischen Blöcken fügen"
+" Sie eigene HTML-Inhalte in Ihre Shopseiten ein."
 
 #: manage/templates/manage/static_blocks/no_static_blocks.html:22
 msgid "Create Your First Static Block"
@@ -5203,8 +5185,8 @@ msgstr "Keine Gutscheingruppen"
 
 #: manage/templates/manage/voucher/no_voucher_groups.html:14
 msgid ""
-"You haven't created any voucher groups yet. Voucher groups help organize "
-"your discount vouchers and promotional codes."
+"You haven't created any voucher groups yet. Voucher groups help organize your"
+" discount vouchers and promotional codes."
 msgstr ""
 "Sie haben noch keine Gutscheingruppen angelegt. Gutscheingruppen ordnen Ihre "
 "Gutscheine und Aktionscodes."
@@ -5948,11 +5930,11 @@ msgstr "Seite mit der Widerrufsbelehrung"
 
 #: core/models.py:247
 msgid ""
-"Path or URL of the page with the return policy, e.g. /page/"
-"widerrufsbelehrung/."
+"Path or URL of the page with the return policy, e.g. "
+"/page/widerrufsbelehrung/."
 msgstr ""
-"Pfad oder URL der Seite mit der Widerrufsbelehrung, z. B. /page/"
-"widerrufsbelehrung/."
+"Pfad oder URL der Seite mit der Widerrufsbelehrung, z. B. "
+"/page/widerrufsbelehrung/."
 
 #: core/settings.py:10
 msgid "Tabs"
@@ -5980,8 +5962,8 @@ msgid ""
 "Enter a URL (https://…), a path within the shop (/page/…), or \"mailto:\" "
 "with an address."
 msgstr ""
-"Geben Sie eine URL (https://…), einen Pfad im Shop (/page/…) oder \"mailto:"
-"\" mit einer Adresse ein."
+"Geben Sie eine URL (https://…), einen Pfad im Shop (/page/…) oder \"mailto:\""
+" mit einer Adresse ein."
 
 #~ msgid "Select Property Groups"
 #~ msgstr "Eigenschaftsgruppen auswählen"
