@@ -18,6 +18,11 @@ urlpatterns = [
         name="lfs_manage_manufacturer_products",
     ),
     path(
+        "manufacturer/<int:id>/products/move/",
+        lfs.manage.manufacturers.views.ManufacturerProductsMoveConfirmView.as_view(),
+        name="lfs_manage_manufacturer_products_move_confirm",
+    ),
+    path(
         "manufacturer/<int:id>/seo/",
         lfs.manage.manufacturers.views.ManufacturerSEOView.as_view(),
         name="lfs_manage_manufacturer_seo",

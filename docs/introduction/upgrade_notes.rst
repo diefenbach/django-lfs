@@ -28,6 +28,29 @@ Upgrading from 1.11.0 to 1.11.1
    ``manage/snippets/product_list_filters.html``, ``product_list_offered.html`` and ``product_list_picked.html``.
    Overrides of these templates need to be brought in line with the new ones.
 
+#. The Products tab of a category saves with the save pill: a POST to the tab's URL with the ids of the products added
+   as ``add`` and of those removed as ``remove``; the products not sent stay in the category. The former fields
+   ``assign_products``, ``remove_products`` and ``product-<id>`` are gone. The templates
+   ``manage/categories/tabs/_available_products.html`` and ``_assigned_products.html`` are removed;
+   ``manage/categories/tabs/_products.html`` uses the snippets ``manage/snippets/product_list_*.html``. Overrides of
+   these templates need to be brought in line with the new ones.
+
+#. The Products tab of a manufacturer saves with the save pill like that of a category: ``add`` gives the products the
+   manufacturer (moving them from the one they had, which needs ``confirmed``, sent after the manager confirmed it
+   in a dialog; without it the save is refused with 400), ``remove`` leaves them without one. The former fields
+   ``assign_products``, ``remove_products`` and ``product-<id>``, the templates
+   ``manage/manufacturers/tabs/_available_products.html`` and ``_assigned_products.html`` and the script
+   ``lfs/manage/js/manufacturers.js`` are removed. ``manage/manufacturers/tabs/_products.html`` and
+   ``manage/categories/tabs/_products.html`` include the new snippet ``manage/snippets/product_list_changes.html``.
+   Overrides of these templates need to be brought in line with the new ones.
+
+#. The Products tab of a discount saves with the save pill like that of a category (``add`` and ``remove``). The
+   former fields ``assign_products``, ``remove_products`` and ``product-<id>``, the templates
+   ``manage/discounts/tabs/_available_products.html`` and ``_assigned_products.html`` and the script
+   ``lfs/manage/js/discounts.js`` are removed; ``manage/discounts/tabs/_products.html`` includes
+   ``manage/snippets/product_list_changes.html``. Overrides of these templates need to be brought in line with the new
+   ones.
+
 #. Criteria are ordered by drag and drop instead of a position field. The criteria form sends the ids of its rows in
    their order as ``criterion``; ``position-<id>`` is no longer read, and a form whose ``criterion`` does not name
    each of its rows exactly once is refused with status 400 and nothing is saved. A template that overrides

@@ -88,16 +88,35 @@ Products tab
 ------------
 
 .. image:: /images/manage_discount_products.png
-   :alt: The Products tab of a discount
+   :alt: The Products tab of a discount: the products on the left, the products of the discount on the right
 
-Without products the discount applies to the whole cart. With products it applies only to them.
+Without products the discount applies to the whole cart. With products it applies only to them: the products on the
+left, the products of the discount on the right.
+
+Select products
+    Click a row to select it. Ctrl+click (Cmd+click on a Mac) adds a row to the selection or removes it from it;
+    Shift+click selects all rows from the row clicked last to this one. A double click on a row opens the product.
 
 Add products
-    In the section on the left (searchable by name, filtered by category and manufacturer) select the products and
-    click ``Add to Discount``.
+    In the section ``Products`` (searchable by name or SKU, filtered by a category, which can be searched by name, and,
+    with ``Only active products``, which is on at first, limited to active products; more products load as you scroll
+    down) select the products and drag them into the products of the discount on the right, which are marked as the
+    place to drop them. They go to the top, marked ``New``. Variants can be added too; they follow their product,
+    indented under it, and show their options, e.g. ``Colour: Red``.
 
 Remove products
-    In the section ``Assigned Products`` select the products and click ``Remove from Discount``.
+    Select products in ``Products of this discount`` and drag them to the products on the left. They go to the top of
+    the products, marked ``Will be removed``. While the discount has no products, or will have none after saving, a
+    hint above the list says that it then applies to the whole cart.
+
+Products of this discount
+    The list is sorted by name. More products load as you scroll down, and the search above the list finds them by
+    name or SKU.
+
+Save
+    Changes take effect only with ``Save``, which appears at the bottom as soon as something has changed; ``Cancel``
+    brings back the stored products. Searching and scrolling either list keeps unsaved changes. Saving changes only
+    the products you moved, also when not all products of the discount have been loaded.
 
 See Also
 ========
