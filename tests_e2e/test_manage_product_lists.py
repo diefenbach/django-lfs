@@ -9,7 +9,7 @@ from dataclasses import dataclass
 import pytest
 from playwright.sync_api import Locator, Page, expect
 
-from lfs.catalog.models import Product
+from lfs.catalog.models import Category, Product
 from lfs.catalog.settings import PRODUCT_WITH_VARIANTS, VARIANT
 from lfs.marketing.models import FeaturedProduct, Topseller
 
@@ -415,6 +415,25 @@ def test_the_products_load_their_next_rows_when_scrolled_to_the_end(manager_page
     save(manager_page)
 
     assert stored(list_page) == ["Item 59"]
+
+
+def test_the_categories_can_be_searched_to_filter_the_products(manager_page: Page, list_page: ListPage) -> None:
+    lights = Category.objects.create(name="Lights", slug="lights")
+    lamps = Category.objects.create(name="Lamps", slug="lamps", parent=lights)
+    Category.objects.create(name="Chairs", slug="chairs")
+    product("Desk lamp").categories.add(lamps)
+    product("Stool")
+    manager_page.goto(list_page.url)
+
+    options = manager_page.locator("#product-filters .ts-dropdown .option")
+    manager_page.locator("#product-filters .ts-control").click()
+    expect(options).to_have_count(5)  # All Categories, No Category, Chairs, Lights, Lamps
+    manager_page.locator("#category-filter-ts-control").press_sequentially("lam")
+    expect(options).to_have_count(1)
+    options.first.click()
+
+    expect(row(products(manager_page), "Stool")).to_have_count(0)
+    expect(row(products(manager_page), "Desk lamp")).to_be_visible()
 
 
 def names_shown(table: Locator) -> list[str]:

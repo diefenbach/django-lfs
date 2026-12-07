@@ -139,6 +139,34 @@ class TestList:
         assert set(page) == {lamp, red, by_sku}
         assert set(by_parent_sku) == {lamp, red}
 
+    def test_offers_the_categories_as_a_tree_sorted_by_name(self, manager):
+        lights = Category.objects.create(name="Lights", slug="lights")
+        lamps = Category.objects.create(name="Lamps", slug="lamps", parent=lights)
+        desk = Category.objects.create(name="Desk & table", slug="desk", parent=lamps)
+        chairs = Category.objects.create(name="Chairs", slug="chairs", position=99)
+
+        html = manager.get(PAGE).content.decode()
+
+        options = re.findall(r'<option value="(\d+)"[^>]*>([^<]*)</option>', html)
+        indent = "\N{NO-BREAK SPACE}" * 4
+        assert options == [
+            (str(chairs.id), "Chairs"),
+            (str(lights.id), "Lights"),
+            (str(lamps.id), f"{indent}Lamps"),
+            (str(desk.id), f"{indent * 2}Desk &amp; table"),
+        ]
+
+    def test_more_categories_need_no_more_queries(self, manager):
+        parent = Category.objects.create(name="Lights", slug="lights")
+        with CaptureQueriesContext(connection) as one:
+            manager.get(PAGE)
+        for i in range(10):
+            parent = Category.objects.create(name=f"Sub {i}", slug=f"sub-{i}", parent=parent)
+        with CaptureQueriesContext(connection) as eleven:
+            manager.get(PAGE)
+
+        assert len(eleven) == len(one)
+
     def test_filters_by_a_category_with_its_subcategories_or_by_no_category(self, manager):
         lights = Category.objects.create(name="Lights", slug="lights")
         lamps = Category.objects.create(name="Lamps", slug="lamps", parent=lights)
