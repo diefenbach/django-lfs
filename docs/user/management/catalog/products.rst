@@ -224,7 +224,8 @@ The images are displayed on the product page. The first image is the default ima
 in overviews like categories or the search result.
 
 Add images
-    Under ``Add images`` choose one or more image files and click ``Upload images``.
+    Under ``Add images`` drop one or more image files on the upload area, or click it to choose them, and click
+    ``Upload images``.
 
 Change images
     Change the ``Position``, the ``Title`` or the ``Alt Text`` (the text for screen readers and search engines) and
@@ -250,7 +251,8 @@ Attachments tab
 Attachments are files the customer can download on the product page, for instance data sheets.
 
 Add attachments
-    Under ``Add attachments`` choose one or more files and click ``Upload attachments``.
+    Under ``Add attachments`` drop one or more files on the upload area, or click it to choose them, and click
+    ``Upload attachments``.
 
 Change attachments
     Change the ``Title``, the ``Description`` or the ``Position`` and click ``Save Changes``.

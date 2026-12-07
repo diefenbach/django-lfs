@@ -58,7 +58,8 @@ Description
     The detailed description, displayed on the manufacturer's page.
 
 Image
-    The logo of the manufacturer. Check ``Delete image`` beside the ``Current Image`` to remove it.
+    The logo of the manufacturer. Drop an image file on the upload area or click it to choose one; it is stored with
+    ``Save``. Check ``Delete image`` beside the ``Current Image`` to remove it.
 
 As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
 changes, ``Cancel`` discards them.

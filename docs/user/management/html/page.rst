@@ -76,7 +76,8 @@ Text
 .. index:: pair: File; Downloadable
 
 File
-    A file for download. If a file has been uploaded, the page shows a download link below the text.
+    A file for download. Drop it on the upload area or click it to choose one; it is stored with ``Save``. If a
+    file has been uploaded, the page shows a download link below the text.
 
 As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
 changes, ``Cancel`` discards them.
