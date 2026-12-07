@@ -181,11 +181,26 @@
 
 /* A switch of the sidebar under the pointer or with the keyboard focus is marked, and so is its tile in the grid
    (dashboard.js), when it is switched on. */
+/* Each switch is a row of its own, as in a flush list group: a thin line between the rows, and the background of the
+   row under the pointer reaching a little beyond the switch and its label. The label fills the row, so a click
+   anywhere right of the switch toggles it. */
 #dashboard-switches .form-check {
-    /* The background reaches a little beyond the switch and its label, which stay in place. */
-    margin-inline: -0.5rem;
-    padding: 0.125rem 0.5rem 0.125rem calc(2.5em + 0.5rem);
-    border-radius: var(--bs-border-radius);
+    margin: 0 -0.5rem;
+    padding: 0 0.5rem 0 calc(2.5em + 0.5rem);
+    border-bottom: var(--bs-border-width) solid var(--bs-border-color-translucent);
+}
+
+#dashboard-switches .form-check:last-child {
+    border-bottom: 0;
+}
+
+#dashboard-switches .form-check-input {
+    margin-top: calc(0.25em + 0.5rem);
+}
+
+#dashboard-switches .form-check-label {
+    display: block;
+    padding-block: 0.5rem;
 }
 
 #dashboard-switches .form-check:is(:hover, :has(:focus-visible)) {
