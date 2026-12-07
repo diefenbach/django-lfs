@@ -3,9 +3,10 @@
 A product row of the pages that pick products into an ordered list (topsellers, featured products), for
 product-lists.js. Context: product, and stored when the product is in the stored list. The hidden checkbox sends the
 product with the save pill's form while the row is in the list (product-lists.js checks it there); the badges mark
-what saving changes. The icon tells the kind of product; a variant shows its options.
+what saving changes. The icon tells the kind of product; a variant shows its options and is indented
+where it follows its parent (product-lists.js).
 {% endcomment %}
-<tr data-id="{{ product.id }}"{% if product.is_variant %} class="variant"{% endif %}{% if stored %} data-stored{% endif %}>
+<tr data-id="{{ product.id }}"{% if product.is_variant %} data-parent="{{ product.parent_id }}"{% endif %}{% if stored %} data-stored{% endif %}>
     <td class="text-center align-middle">
         <i class="bi bi-grip-vertical text-muted" style="cursor: move;"></i>
         <input type="checkbox" name="products" value="{{ product.id }}" class="d-none" tabindex="-1"{% if stored %} checked{% endif %}>

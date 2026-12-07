@@ -129,7 +129,21 @@
         });
     }
 
-    /** Send the rows of the list with the form and mark the rows that saving adds or removes. */
+    /** Whether a variant's row stands right under its parent's row, or under rows of other variants of it. */
+    function followsParent(row) {
+        const parent = row.dataset.parent;
+        if (!parent) {
+            return false;
+        }
+        let above = row.previousElementSibling;
+        while (above && above.dataset.parent === parent) {
+            above = above.previousElementSibling;
+        }
+        return above !== null && above.dataset.id === parent;
+    }
+
+    /** Send the rows of the list with the form, mark the rows that saving adds or removes and indent the variants
+     * that follow their parent. */
     function mark() {
         document.querySelectorAll("#products-table " + ROW + ", #sortable-table " + ROW).forEach(function (row) {
             const listed = row.parentNode.id === "sortable-table";
@@ -137,6 +151,7 @@
             row.querySelector("input[name=products]").checked = listed;
             row.querySelector("[data-new-badge]").hidden = !listed || stored;
             row.querySelector("[data-removed-badge]").hidden = listed || !stored;
+            row.classList.toggle("indented", followsParent(row));
         });
     }
 
@@ -317,6 +332,7 @@
             return;
         }
         updateProducts(products, list);
+        mark();
         sortables.push(create(products, { sort: false }));
         sortables.push(create(list, {}));
     }

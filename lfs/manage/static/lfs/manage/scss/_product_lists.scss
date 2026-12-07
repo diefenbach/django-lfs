@@ -10,8 +10,7 @@
     }
 }
 
-// Among the products, sorted by name, variants follow their parent and are indented under it; in the list, ordered by
-// hand, they are not.
-#products-table tr.variant td:nth-child(2) {
+// A variant right under its parent, or under variants of it, is indented (product-lists.js).
+tr.indented td:nth-child(2) {
     padding-left: 1.5rem;
 }
