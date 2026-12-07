@@ -3,6 +3,7 @@ from django.forms import ModelForm
 
 # lfs imports
 from lfs.catalog.models import Property
+from lfs.manage.forms import CheckboxClassMixin
 
 
 class PropertyAddForm(ModelForm):
@@ -13,7 +14,7 @@ class PropertyAddForm(ModelForm):
         fields = ["name"]
 
 
-class PropertyDataForm(ModelForm):
+class PropertyDataForm(CheckboxClassMixin, ModelForm):
     """Form to manage all data of a property including type and select field options."""
 
     class Meta:

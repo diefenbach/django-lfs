@@ -64,6 +64,8 @@ Fixed
 * Management: in the customize mode of the dashboard, the sidebar no longer jumps when a tile is switched on in a
   window lower than the sidebar; its list of switches scrolls on its own instead. Before, another switch could end
   up under the pointer, and the next click switched the wrong tile.
+* Management: the checkboxes on the Data tab of a property are shown in the management's colours and lined up with
+  their labels, like on the product tabs, instead of as the browser's own blue checkboxes.
 
 Removed
 
