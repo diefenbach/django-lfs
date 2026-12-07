@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 22:52+0100\n"
+"POT-Creation-Date: 2026-12-07 23:21+0100\n"
 "PO-Revision-Date: 2011-04-10 15:49+0000\n"
 "Last-Translator: Noe Nieto <nnieto@noenieto.com>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -2311,6 +2311,8 @@ msgstr "Acciones"
 
 #: manage/templates/manage/actions/action.html:14
 #: manage/templates/manage/categories/category.html:40
+#: manage/templates/manage/criteria/base.html:67
+#: manage/templates/manage/criteria/base.html:68
 #: manage/templates/manage/delivery_times/delivery_time.html:15
 #: manage/templates/manage/discounts/discount.html:16
 #: manage/templates/manage/manufacturers/manufacturer.html:16
@@ -2891,24 +2893,24 @@ msgstr "Arrastre para mover o presione Alt+flecha arriba/abajo"
 msgid "Move criterion (Alt+Arrow up/down)"
 msgstr "Mover criterio (Alt+flecha arriba/abajo)"
 
-#: manage/templates/manage/criteria/base.html:76
+#: manage/templates/manage/criteria/base.html:90
 #: manage/templates/manage/products/tabs/_property_group_row.html:15
 #: manage/templates/manage/snippets/product_list_row.html:21
 msgid "New"
 msgstr "Nuevo"
 
-#: manage/templates/manage/criteria/base.html:78
+#: manage/templates/manage/criteria/base.html:92
 #: manage/templates/manage/products/tabs/_property_group_row.html:17
 #: manage/templates/manage/snippets/product_list_row.html:22
 msgid "Will be removed"
 msgstr "Se quitará"
 
-#: manage/templates/manage/criteria/base.html:82
-#: manage/templates/manage/criteria/base.html:83
+#: manage/templates/manage/criteria/base.html:96
+#: manage/templates/manage/criteria/base.html:97
 msgid "Remove criterion"
 msgstr "Quitar criterio"
 
-#: manage/templates/manage/criteria/base.html:84
+#: manage/templates/manage/criteria/base.html:98
 #: manage/templates/manage/products/tabs/_property_group_row.html:21
 msgid "Undo"
 msgstr "Deshacer"

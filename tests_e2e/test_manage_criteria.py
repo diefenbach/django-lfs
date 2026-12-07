@@ -1,11 +1,13 @@
 """A shop manager orders criteria by dragging their rows (or with Alt+Arrow keys on the handle), on the criteria tab
 of a discount and in the criteria modal of a shipping price; the order is stored with Save, Cancel brings back the
-stored one, and the trash button marks a stored criterion for removal until saved."""
+stored one, and the trash button marks a stored criterion for removal until saved. Values with several choices are
+ticked as checkboxes, with a search field above a long list."""
 
 import pytest
 from playwright.sync_api import Locator, Page, expect
 
-from lfs.criteria.models import CartPriceCriterion, Criterion, WeightCriterion
+from lfs.core.models import Country, Shop
+from lfs.criteria.models import CartPriceCriterion, CountryCriterion, Criterion, WeightCriterion
 from lfs.discounts.models import Discount
 from lfs.shipping.models import ShippingMethod, ShippingMethodPrice
 
@@ -158,3 +160,82 @@ def test_cancel_in_a_shipping_prices_modal_keeps_the_stored_order(manager_page: 
     manager_page.get_by_role("button", name="Edit Criteria").click()
     expect_types(manager_page.get_by_role("dialog").locator("tbody.criteria tr.criterion"), [CART_PRICE, WEIGHT])
     assert stored_types(price) == [CartPriceCriterion, WeightCriterion]
+
+
+@pytest.fixture
+def germany_only(summer: Discount) -> Discount:
+    """The discount ``summer`` with a third criterion: the shipping country is Germany. The shop ships to the seven
+    countries of its fixture."""
+    criterion = CountryCriterion.objects.create(content=summer, operator=Criterion.IS_SELECTED, position=30)
+    criterion.value.add(Country.objects.get(code="de"))
+    return summer
+
+
+def country_row(page: Page) -> Locator:
+    return page.locator("tbody.criteria tr.criterion").filter(has=page.locator("[data-criterion-checkboxes]"))
+
+
+def stored_codes(discount: Discount) -> set[str]:
+    """The codes of the countries of the discount's country criterion."""
+    criterion = Discount.objects.get(pk=discount.pk).get_criteria()[2]
+    return {country.code for country in criterion.value.all()}
+
+
+def ship_also_to(shop: Shop, *names: str) -> None:
+    """Let the shop also ship to new countries of these names."""
+    for name in names:
+        shop.shipping_countries.add(Country.objects.create(code=name[:2].lower(), name=name))
+
+
+def test_checked_values_are_stored_with_save(manager_page: Page, germany_only: Discount) -> None:
+    manager_page.goto(f"/manage/discount/{germany_only.id}/criteria")
+    row = country_row(manager_page)
+    row.get_by_label("Deutschland", exact=True).uncheck()
+    row.get_by_label("Österreich", exact=True).check()
+    row.get_by_label("France", exact=True).check()
+    manager_page.locator(".lfs-action-bar").get_by_role("button", name="Save", exact=True).click()
+    expect(manager_page.get_by_text("Criteria have been saved.")).to_be_visible()
+
+    manager_page.reload()
+    row = country_row(manager_page)
+    expect(row.get_by_label("Österreich", exact=True)).to_be_checked()
+    expect(row.get_by_label("France", exact=True)).to_be_checked()
+    expect(row.get_by_label("Deutschland", exact=True)).not_to_be_checked()
+    assert stored_codes(germany_only) == {"at", "fr"}
+
+
+def test_the_search_field_shows_only_above_more_than_eight_values(
+    manager_page: Page, shop: Shop, germany_only: Discount
+) -> None:
+    ship_also_to(shop, "Testland")
+    manager_page.goto(f"/manage/discount/{germany_only.id}/criteria")
+    expect(country_row(manager_page).get_by_role("checkbox")).to_have_count(8)
+    expect(country_row(manager_page).get_by_role("searchbox")).to_have_count(0)
+
+    ship_also_to(shop, "Utopia")
+    manager_page.reload()
+    expect(country_row(manager_page).get_by_role("checkbox")).to_have_count(9)
+    expect(country_row(manager_page).get_by_role("searchbox", name="Search")).to_be_visible()
+
+
+def test_the_search_field_filters_case_insensitively_and_enter_does_not_save(
+    manager_page: Page, shop: Shop, germany_only: Discount
+) -> None:
+    ship_also_to(shop, "Testland", "Utopia")
+    manager_page.goto(f"/manage/discount/{germany_only.id}/criteria")
+    row = country_row(manager_page)
+    row.get_by_label("Österreich", exact=True).check()
+    search = row.get_by_role("searchbox", name="Search")
+
+    search.fill("DEUTSCH")
+    expect(row.get_by_label("Deutschland", exact=True)).to_be_visible()
+    expect(row.get_by_label("Österreich", exact=True)).to_be_hidden()
+    expect(row.get_by_label("Utopia", exact=True)).to_be_hidden()
+    search.press("Enter")
+    manager_page.wait_for_timeout(500)
+    expect(manager_page.get_by_text("Criteria have been saved.")).to_have_count(0)
+    assert stored_codes(germany_only) == {"de"}
+
+    search.fill("")
+    expect(row.get_by_label("Österreich", exact=True)).to_be_visible()
+    expect(row.get_by_label("Österreich", exact=True)).to_be_checked()

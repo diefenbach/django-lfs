@@ -57,7 +57,8 @@ class Criteria(object):
 
         Each row sends ``type-<row id>``, ``operator-<row id>`` and ``value-<row id>``; ``criterion`` lists the row
         ids in the order the criteria get (positions 10, 20, 30, ...). A stored criterion's row id is ``ex<pk>``; when
-        its value is sent empty, it keeps the value it had. Rows whose type LFS_CRITERIA does not list are skipped.
+        its single value is sent empty, it keeps the value it had, while a value with several choices (checkboxes)
+        sent without any is stored empty. Rows whose type LFS_CRITERIA does not list are skipped.
 
         Raises BadRequest, and changes nothing, when ``criterion`` does not name each row of the form exactly once.
         """
@@ -81,12 +82,12 @@ class Criteria(object):
             criterion = klass.objects.create(content=self, operator=operator, position=(index + 1) * 10)
 
             if criterion.get_value_type() == criterion.MULTIPLE_SELECT:
+                # No checked value means none: the list is stored as sent, even when it is empty.
                 value = request.POST.getlist(f"value-{row_id}")
             else:
                 value = request.POST.get(f"value-{row_id}")
-
-            if (not value or str(value).strip() == "") and existing_values.get(row_id, (None,))[0] == model:
-                value = existing_values[row_id][1]
+                if (not value or value.strip() == "") and existing_values.get(row_id, (None,))[0] == model:
+                    value = existing_values[row_id][1]
 
             criterion.update(value)
 

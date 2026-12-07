@@ -63,6 +63,19 @@
         button.dispatchEvent(new Event("change", {bubbles: true}));
     });
 
+    // The search field above a long list of checkboxes hides the values that do not contain its text.
+    document.addEventListener("input", function (event) {
+        const filter = event.target.closest("[data-criterion-filter]");
+        if (!filter) return;
+        const text = filter.value.trim().toLowerCase();
+        filter.closest("[data-criterion-checkboxes]").querySelectorAll("[data-criterion-option]").forEach(function (option) {
+            option.hidden = text !== "" && !option.textContent.toLowerCase().includes(text);
+        });
+    });
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" && event.target.closest("[data-criterion-filter]")) event.preventDefault();
+    });
+
     document.addEventListener("DOMContentLoaded", function () {
         initSortables(document);
     });
