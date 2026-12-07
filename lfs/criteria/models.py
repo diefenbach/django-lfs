@@ -351,7 +351,8 @@ class Criterion(models.Model):
                 "id": row_id,
                 "new": not row_id.startswith("ex"),
                 "operator": self.operator,
-                "value": self.get_value(),
+                # The values of a selection are in selectable_values; one not saved yet has none to get.
+                "value": self.get_value() if self.pk or self.get_value_type() == self.INPUT else None,
                 "operators": operators,
                 "criteria": criteria,
                 "selectable_values": self.get_selectable_values(request),
@@ -544,9 +545,11 @@ class CountryCriterion(Criterion):
 
     def get_selectable_values(self, request):
         shop = lfs.core.utils.get_default_shop(request)
+        # A criterion not saved yet (a new row of the management's form) has no countries.
+        selected_countries = self.value.all() if self.pk else []
         countries = []
         for country in shop.shipping_countries.all():
-            if country in self.value.all():
+            if country in selected_countries:
                 selected = True
             else:
                 selected = False
@@ -678,7 +681,7 @@ class PaymentMethodCriterion(Criterion):
         return self.SELECTION_OPERATORS + self.VALID_OPERATORS
 
     def get_selectable_values(self, request):
-        selected_payment_methods = self.value.all()
+        selected_payment_methods = self.value.all() if self.pk else []
         payment_methods = []
         for pm in PaymentMethod.objects.filter(active=True):
             if pm in selected_payment_methods:
@@ -745,7 +748,7 @@ class ShippingMethodCriterion(Criterion):
         return self.SELECTION_OPERATORS + self.VALID_OPERATORS
 
     def get_selectable_values(self, request):
-        selected_shipping_methods = self.value.all()
+        selected_shipping_methods = self.value.all() if self.pk else []
         shipping_methods = []
         for sm in ShippingMethod.objects.filter(active=True):
             if sm in selected_shipping_methods:

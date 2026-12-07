@@ -52,8 +52,7 @@ class ChangeCriterionFormView(PermissionRequiredMixin, View):
         if not ROW_ID.fullmatch(row_id):
             return HttpResponseBadRequest("Invalid criterion row.")
 
-        # A dummy pk, as before: the selectable values of a criterion with many-to-many values need one.
-        return HttpResponse(criterion(pk=1).render(request, row_id))
+        return HttpResponse(criterion().render(request, row_id))
 
 
 # Keep function aliases for backwards compatibility

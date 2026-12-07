@@ -8,6 +8,8 @@ import re
 import pytest
 from django.urls import reverse
 
+from lfs.settings import lfs_setting
+
 pytestmark = pytest.mark.django_db
 
 COUNTRY = "lfs.criteria.models.CountryCriterion"
@@ -67,3 +69,30 @@ def test_a_new_row_is_marked_new_and_a_stored_one_is_not(manager):
 
     assert re.search(r"<tr[^>]* data-new", new)
     assert re.search(r'<tr class="criterion"', tab) and not re.search(r"<tr[^>]* data-new", tab)
+
+
+def test_a_row_changed_to_a_country_criterion_has_no_country_selected(manager, shop):
+    """The form of the new type is rendered from an unsaved criterion; it once took pk 1 and showed the countries of
+    the stored criterion 1."""
+    from lfs.core.models import Country
+    from lfs.criteria.models import CountryCriterion
+    from lfs.discounts.models import Discount
+
+    germany = Country.objects.create(code="de", name="Germany")
+    shop.shipping_countries.add(germany)
+    stored = CountryCriterion.objects.create(pk=1, content=Discount.objects.create(name="Summer", value=1.0))
+    stored.value.add(germany)
+
+    html = manager.post(
+        reverse("lfs_manage_change_criterion_form"), {"type": COUNTRY, "criterion_id": "a1"}
+    ).content.decode()
+
+    assert f'value="{germany.id}"' in html
+    assert "selected" not in html.split('name="value-a1"')[1]
+
+
+@pytest.mark.parametrize("type_", [entry[0] for entry in lfs_setting("LFS_CRITERIA")])
+def test_a_row_can_be_changed_to_every_criterion_type(manager, type_: str):
+    html = manager.post(reverse("lfs_manage_change_criterion_form"), {"type": type_, "criterion_id": "a1"})
+
+    assert selected_type(html.content.decode()) == type_
