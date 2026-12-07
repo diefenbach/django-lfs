@@ -68,6 +68,15 @@ class TestList:
             ("Mirror", "mirror"),
         ]
 
+    def test_the_icon_of_a_product_names_its_kind(self, manager):
+        lamp = product("Lamp", sub_type=PRODUCT_WITH_VARIANTS)
+        product("Red", parent=lamp, sub_type=VARIANT)
+
+        html = manager.get(PAGE).content.decode()
+
+        assert re.search(r'<i class="bi bi-collection[^"]*"[^>]*title="Product with variants"', html)
+        assert re.search(r'<i class="bi bi-box-seam[^"]*"[^>]*title="Variant"', html)
+
     def test_variants_show_their_options(self, manager):
         """Variants that take their parent's name are told apart by their options, in both lists."""
         lamp = product("Lamp", sub_type=PRODUCT_WITH_VARIANTS)
