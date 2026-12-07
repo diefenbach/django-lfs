@@ -10,6 +10,7 @@ import pytest
 from playwright.sync_api import Locator, Page, expect
 
 from lfs.catalog.models import Product
+from lfs.catalog.settings import PRODUCT_WITH_VARIANTS, VARIANT
 from lfs.marketing.models import FeaturedProduct, Topseller
 
 SELECTED = re.compile(r"\btable-primary\b")
@@ -207,6 +208,44 @@ def test_dragging_over_the_products_marks_them_instead_of_showing_where_a_row_wo
     expect(products(manager_page).locator("tr", has_text="Lamp")).to_be_hidden()
     manager_page.mouse.up()
     expect(card).not_to_have_class(re.compile(r"\bdrop-target\b"))
+
+
+INDENTED = re.compile(r"\bindented\b")
+
+
+def variants(parent: str, *names: str) -> Product:
+    """A product with variants of their own names, in this order."""
+    lamp = Product.objects.create(name=parent, slug=parent.lower(), active=True, sub_type=PRODUCT_WITH_VARIANTS)
+    for position, name in enumerate(names):
+        Product.objects.create(
+            name=name,
+            slug=name.lower().replace(" ", "-"),
+            active=True,
+            sub_type=VARIANT,
+            parent=lamp,
+            active_name=True,
+            variant_position=position,
+        )
+    return lamp
+
+
+def test_variants_are_indented_where_they_follow_their_parent(manager_page: Page, list_page: ListPage) -> None:
+    variants("Light", "Lamp blue", "Lamp red", "Lamp green")
+    variants("Sofa", "Sofa grey")
+    product("Chair")
+    for position, name in enumerate(["Light", "Lamp blue", "Chair", "Lamp red"]):
+        list_page.model.objects.create(product=Product.objects.get(name=name), position=position)
+    manager_page.goto(list_page.url)
+
+    expect(row(picks(manager_page), "Lamp blue")).to_have_class(INDENTED)
+    expect(row(picks(manager_page), "Lamp red")).not_to_have_class(INDENTED)
+    expect(row(products(manager_page), "Sofa grey")).to_have_class(INDENTED)
+    expect(row(products(manager_page), "Lamp green")).not_to_have_class(INDENTED)  # its parent is in the list
+
+    drag(manager_page, row(picks(manager_page), "Lamp red"), row(picks(manager_page), "Lamp blue"))
+    expect(row(picks(manager_page), "Lamp red")).to_have_class(INDENTED)
+    drag(manager_page, row(picks(manager_page), "Light"), row(picks(manager_page), "Chair"))
+    expect(row(picks(manager_page), "Lamp blue")).not_to_have_class(INDENTED)
 
 
 def test_dragging_selected_entries_within_the_list_sorts_them(manager_page: Page, list_page: ListPage) -> None:
