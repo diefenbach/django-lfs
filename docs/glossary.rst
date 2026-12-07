@@ -11,42 +11,42 @@ Glossary
         software license. See also: http://en.wikipedia.org/wiki/BSD_licenses
 
     Django
-        The web framework LFS is build upon. See also http://www.djangoproject.com.
+        The web framework LFS is built on. See also http://www.djangoproject.com.
 
     LMI
         Acronym for LFS Management Interface. See also :term:`MI`.
 
     MI
-        Acronym for for Management Interface.
+        Acronym for Management Interface.
 
     Portlet
     Portlets
-        A portlet is a piece of content which are managed in :term:`Slots`.
+        A portlet is a piece of content that is managed in :term:`Slots`.
 
     Shop customer
         The person who buys goods from the shop.
 
     Shop manager
-        The person who puts content into the shop, like products, categories,
-        shipping methods and alike.
+        The person who puts content into the shop, such as products, categories,
+        shipping methods and the like.
 
     Shop owner
-        The person who sells goods within the shop.
+        The person who sells goods in the shop.
 
     Slot
     Slots
-        Slots are display left and right beside the main content.
+        Slots are displayed to the left and right of the main content.
 
     Static Block
-        A static block is a piece of HTML, which is managed on a central
-        location and which can be reused from several content objects like the
+        A static block is a piece of HTML that is managed in a central
+        place and can be reused by several content objects, such as the
         shop, a category, a product or a page.
 
     Templates
         Templates are used to structure the content of a category or product.
 
     Top Level Categories
-        Categories, which has no parent category.
+        Categories that have no parent category.
 
     WYSIWYG
         Acronym for ``What You See Is What You Get``. See also:

@@ -21,7 +21,7 @@ Installation
     path("stripe/", include("lfs_stripe.urls")),
 
 Both keys come from the Stripe dashboard (``Developers / API keys``) and must belong to the same account; use the
-test keys first. Read them from environment variables, never put them into the code.
+test keys first. Read them from environment variables; never put them into the code.
 
 The payment method
 ==================
@@ -36,9 +36,9 @@ How a payment works
 #. The checkout page loads the publishable key from ``/stripe/config/`` and shows the card fields.
 #. When the customer buys, the shop creates a payment of the cart total at Stripe (with the secret key, so the
    amount cannot be changed in the browser), and the browser confirms it with Stripe.
-#. On success the shop creates the order and shows the thank-you page.
+#. On success, the shop creates the order and shows the thank-you page.
 
 .. note::
 
     Payments are in EUR. If the checkout page shows no card fields, check that ``STRIPE_PUBLISHABLE_KEY`` is set:
-    without it ``/stripe/config/`` fails.
+    without it, ``/stripe/config/`` fails.
