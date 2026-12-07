@@ -5667,18 +5667,18 @@ msgstr "Tipo"
 msgid "Not saved yet: the change of the type needs your confirmation."
 msgstr "Non ancora salvato: il cambio di tipo richiede la tua conferma."
 
-#: manage/templates/manage/products/tabs/_data.html
+#: manage/templates/manage/products/change_type.html
 msgid "Change product type"
 msgstr "Cambia il tipo di prodotto"
 
-#: manage/templates/manage/products/tabs/_data.html
+#: manage/templates/manage/products/change_type.html
 #, python-format
 msgid "This product has %(counter)s variant. It stays stored but is no longer shown in the shop; switching back to \"Product with variants\" shows it again."
 msgid_plural "This product has %(counter)s variants. They stay stored but are no longer shown in the shop; switching back to \"Product with variants\" shows them again."
 msgstr[0] "Questo prodotto ha %(counter)s variante. Resta salvata ma non viene più mostrata nel negozio; tornando a «Prodotto con varianti» viene mostrata di nuovo."
 msgstr[1] "Questo prodotto ha %(counter)s varianti. Restano salvate ma non vengono più mostrate nel negozio; tornando a «Prodotto con varianti» vengono mostrate di nuovo."
 
-#: manage/templates/manage/products/tabs/_data.html
+#: manage/templates/manage/products/change_type.html
 msgid "Change type"
 msgstr "Cambia tipo"
 

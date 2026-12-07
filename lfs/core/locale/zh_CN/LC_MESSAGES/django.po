@@ -5573,17 +5573,17 @@ msgstr "类型"
 msgid "Not saved yet: the change of the type needs your confirmation."
 msgstr "尚未保存：更改类型需要您确认。"
 
-#: manage/templates/manage/products/tabs/_data.html
+#: manage/templates/manage/products/change_type.html
 msgid "Change product type"
 msgstr "更改商品类型"
 
-#: manage/templates/manage/products/tabs/_data.html
+#: manage/templates/manage/products/change_type.html
 #, python-format
 msgid "This product has %(counter)s variant. It stays stored but is no longer shown in the shop; switching back to \"Product with variants\" shows it again."
 msgid_plural "This product has %(counter)s variants. They stay stored but are no longer shown in the shop; switching back to \"Product with variants\" shows them again."
 msgstr[0] "此商品有 %(counter)s 个衍生商品。它们仍会保存，但不再在商店中显示；切换回“模板商品”后会再次显示。"
 
-#: manage/templates/manage/products/tabs/_data.html
+#: manage/templates/manage/products/change_type.html
 msgid "Change type"
 msgstr "更改类型"
 
