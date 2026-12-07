@@ -46,8 +46,8 @@ Blocked parent slots
     should not be displayed. The portlets assigned directly to the object are displayed nevertheless.
 
 Slots
-    Lists the portlets assigned directly to the object, per slot (``Left`` and ``Right``), with their type and
-    title. Drag a portlet to change its position within the slot or to move it to the other slot.
+    Lists the portlets assigned directly to the object, per slot (``Left`` and ``Right``), with the icon of their
+    type (pointing at it shows the type's name) and their title. Drag a portlet to change its position within the slot or to move it to the other slot.
 
     Above them, a slot lists the portlets the object inherits, in the order the shop shows them: from the parent
     category, the shop, the ``Root`` of the pages and so on, each with the object it is assigned to (``inherited
