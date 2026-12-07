@@ -1,6 +1,7 @@
 """A shop manager picks topsellers and featured products by drag and drop: rows are selected like in a file manager
 (click, Ctrl/Cmd+click, Shift+click) and the selected rows are dragged together from the products into the list, out
-of it again, or within it to sort them. Both pages share this behaviour, so every test runs on both."""
+of it again, or within it to sort them. Nothing is stored before the save pill's Save. Both pages share this
+behaviour, so every test runs on both."""
 
 import re
 from dataclasses import dataclass
@@ -77,19 +78,23 @@ def move_to(page: Page, source: Locator, x: float, y: float) -> None:
     page.mouse.move(x + 1, y, steps=2)
 
 
-def drop_at(page: Page, source: Locator, x: float, y: float, url: str) -> None:
-    """Drag a row to a point, drop it there and wait for the change to be saved."""
-    with page.expect_response(re.compile(url)) as response:
-        move_to(page, source, x, y)
-        page.mouse.up()
-    assert response.value.status < 400
+def drop_at(page: Page, source: Locator, x: float, y: float) -> None:
+    """Drag a row to a point and drop it there."""
+    move_to(page, source, x, y)
+    page.mouse.up()
 
 
-def drag(page: Page, source: Locator, target: Locator, url: str, below: bool = True) -> None:
-    """Drag a row onto the lower (or upper) edge of a target row and wait for the change to be saved."""
+def drag(page: Page, source: Locator, target: Locator, below: bool = True) -> None:
+    """Drag a row onto the lower (or upper) edge of a target row and drop it there."""
     end = target.bounding_box()
     assert end is not None
-    drop_at(page, source, end["x"] + end["width"] / 2, end["y"] + end["height"] - 3 if below else end["y"] + 3, url)
+    drop_at(page, source, end["x"] + end["width"] / 2, end["y"] + end["height"] - 3 if below else end["y"] + 3)
+
+
+def save(page: Page) -> None:
+    """Save with the save pill and wait for the page it loads."""
+    with page.expect_navigation():
+        page.get_by_role("button", name="Save").click()
 
 
 def below_last_row(table: Locator) -> tuple[float, float]:
@@ -129,13 +134,14 @@ def test_dragging_selected_products_into_the_list_adds_them_at_the_drop_position
         product(name)
     manager_page.goto(list_page.url)
 
-    click_row(manager_page, products(manager_page), "Apple")
-    click_row(manager_page, products(manager_page), "Cherry", ["ControlOrMeta"])
-    drag(manager_page, row(products(manager_page), "Apple"), row(picks(manager_page), "Lamp"), "/add")
+    click_row(manager_page, products(manager_page), "Cherry")
+    click_row(manager_page, products(manager_page), "Apple", ["ControlOrMeta"])  # in the order of the products
+    drag(manager_page, row(products(manager_page), "Apple"), row(picks(manager_page), "Lamp"))
 
     expect(row(picks(manager_page), "Cherry")).to_be_visible()
     expect(row(products(manager_page), "Apple")).to_have_count(0)
     expect(row(products(manager_page), "Banana")).to_be_visible()
+    save(manager_page)
     assert stored(list_page) == ["Lamp", "Apple", "Cherry", "Table"]
 
 
@@ -146,9 +152,10 @@ def test_dragging_a_product_into_the_empty_list_adds_it(manager_page: Page, list
     expect(picks(manager_page).locator("tr:not(.drop-space)")).to_have_count(0)
     expect(picks(manager_page).locator("tr.drop-space")).to_be_visible()
 
-    drag(manager_page, row(products(manager_page), "Apple"), picks(manager_page), "/add")
+    drag(manager_page, row(products(manager_page), "Apple"), picks(manager_page))
 
     expect(row(picks(manager_page), "Apple")).to_be_visible()
+    save(manager_page)
     assert stored(list_page) == ["Apple"]
 
 
@@ -159,10 +166,11 @@ def test_dragging_selected_entries_to_the_products_removes_them(manager_page: Pa
 
     click_row(manager_page, picks(manager_page), "Chair")
     click_row(manager_page, picks(manager_page), "Sofa", ["Shift"])
-    drag(manager_page, row(picks(manager_page), "Chair"), row(products(manager_page), "Apple"), "/update")
+    drag(manager_page, row(picks(manager_page), "Chair"), row(products(manager_page), "Apple"))
 
     expect(row(products(manager_page), "Sofa")).to_be_visible()
     expect(row(picks(manager_page), "Chair")).to_have_count(0)
+    save(manager_page)
     assert stored(list_page) == ["Lamp", "Table"]
 
 
@@ -172,22 +180,9 @@ def test_dragging_selected_entries_within_the_list_sorts_them(manager_page: Page
 
     click_row(manager_page, picks(manager_page), "Sofa")
     click_row(manager_page, picks(manager_page), "Table", ["Shift"])
-    drag(manager_page, row(picks(manager_page), "Table"), row(picks(manager_page), "Lamp"), "/sort", below=False)
-
+    drag(manager_page, row(picks(manager_page), "Table"), row(picks(manager_page), "Lamp"), below=False)
+    save(manager_page)
     assert stored(list_page) == ["Sofa", "Table", "Lamp", "Chair"]
-
-
-def test_checked_products_are_still_added_with_the_button(manager_page: Page, list_page: ListPage) -> None:
-    product("Apple")
-    product("Banana")
-    manager_page.goto(list_page.url)
-
-    row(products(manager_page), "Banana").get_by_role("checkbox").check()
-    manager_page.get_by_role("button", name=re.compile("Add to")).click()
-
-    expect(row(picks(manager_page), "Banana")).to_be_visible()
-    expect(row(products(manager_page), "Banana")).to_have_count(0)
-    assert stored(list_page) == ["Banana"]
 
 
 def test_the_drag_image_shows_all_selected_rows(manager_page: Page, list_page: ListPage) -> None:
@@ -213,9 +208,10 @@ def test_products_dropped_below_the_last_entry_are_added_at_the_end(manager_page
     product("Apple")
     manager_page.goto(list_page.url)
 
-    drop_at(manager_page, row(products(manager_page), "Apple"), *below_last_row(picks(manager_page)), "/add")
+    drop_at(manager_page, row(products(manager_page), "Apple"), *below_last_row(picks(manager_page)))
 
     expect(row(picks(manager_page), "Apple")).to_be_visible()
+    save(manager_page)
     assert stored(list_page) == ["Lamp", "Table", "Apple"]
 
 
@@ -223,8 +219,8 @@ def test_entries_dropped_below_the_last_entry_are_sorted_to_the_end(manager_page
     picked(list_page, "Lamp", "Chair", "Table")
     manager_page.goto(list_page.url)
 
-    drop_at(manager_page, row(picks(manager_page), "Lamp"), *below_last_row(picks(manager_page)), "/sort")
-
+    drop_at(manager_page, row(picks(manager_page), "Lamp"), *below_last_row(picks(manager_page)))
+    save(manager_page)
     assert stored(list_page) == ["Chair", "Table", "Lamp"]
 
 
@@ -235,7 +231,8 @@ def test_entries_dropped_below_a_row_land_below_it(manager_page: Page, list_page
 
     click_row(manager_page, picks(manager_page), "Lamp")
     click_row(manager_page, picks(manager_page), selection[-1], ["Shift"])
-    drag(manager_page, row(picks(manager_page), "Chair"), row(picks(manager_page), "Table"), "/sort")
+    drag(manager_page, row(picks(manager_page), "Chair"), row(picks(manager_page), "Table"))
+    save(manager_page)
 
     rest = [name for name in ("Sofa",) if name not in selection]
     assert stored(list_page) == [*rest, "Table", *selection]
@@ -256,23 +253,57 @@ def test_a_click_on_the_name_selects_the_row_and_a_double_click_opens_the_produc
     expect(manager_page).to_have_url(re.compile(f"/manage/product/{apple.id}/data/$"))
 
 
-@pytest.mark.parametrize("change", ["add", "sort"])
-def test_a_drop_loads_the_page_at_most_once(manager_page: Page, list_page: ListPage, change: str) -> None:
-    """Adding shows the stored lists from the one response to the change; sorting needs no reload at all."""
+def test_a_drop_stores_nothing_until_saved_and_marks_the_changes(manager_page: Page, list_page: ListPage) -> None:
     picked(list_page, "Lamp", "Table")
     product("Apple")
     manager_page.goto(list_page.url)
-    loads: list[str] = []
-    manager_page.on("request", lambda r: loads.append(r.url) if r.url.split("?")[0].endswith(list_page.url) else None)
+    requests: list[str] = []
+    manager_page.on("request", lambda r: requests.append(r.url))
+    pill = manager_page.locator(".lfs-action-bar")
+    expect(pill).to_be_hidden()
 
-    if change == "add":
-        drag(manager_page, row(products(manager_page), "Apple"), row(picks(manager_page), "Lamp"), "/add")
-        expect(row(picks(manager_page), "Apple")).to_be_visible()
-    else:
-        drag(manager_page, row(picks(manager_page), "Table"), row(picks(manager_page), "Lamp"), "/sort", below=False)
+    drag(manager_page, row(products(manager_page), "Apple"), row(picks(manager_page), "Lamp"))
+    drag(manager_page, row(picks(manager_page), "Table"), products(manager_page))
+
+    expect(pill).to_be_visible()
+    expect(row(picks(manager_page), "Apple").get_by_text("New")).to_be_visible()
+    expect(row(picks(manager_page), "Lamp").get_by_text("New")).to_be_hidden()
+    expect(row(products(manager_page), "Table").get_by_text("Will be removed")).to_be_visible()
+    assert requests == []
+    assert stored(list_page) == ["Lamp", "Table"]
+
+
+def test_cancel_brings_back_the_stored_list(manager_page: Page, list_page: ListPage) -> None:
+    picked(list_page, "Lamp", "Table")
+    product("Apple")
+    manager_page.goto(list_page.url)
+
+    drag(manager_page, row(products(manager_page), "Apple"), row(picks(manager_page), "Lamp"))
+    with manager_page.expect_navigation():
+        manager_page.get_by_role("link", name="Cancel").click()
+
+    assert names_shown(picks(manager_page)) == ["Lamp", "Table"]
+    expect(manager_page.locator(".lfs-action-bar")).to_be_hidden()
+    assert stored(list_page) == ["Lamp", "Table"]
+
+
+def test_filtering_the_products_keeps_the_unsaved_changes(manager_page: Page, list_page: ListPage) -> None:
+    """The products swapped in leave out the rows put into the list and show the rows taken out of it."""
+    picked(list_page, "Lamp", "Table")
+    product("Apple")
+    product("Apricot")
+    manager_page.goto(list_page.url)
+
+    drag(manager_page, row(products(manager_page), "Apple"), row(picks(manager_page), "Lamp"))
+    drag(manager_page, row(picks(manager_page), "Table"), row(products(manager_page), "Apricot"))
+    with manager_page.expect_response(re.compile(r"filter=Ap")):
+        manager_page.get_by_role("searchbox").fill("Ap")
     manager_page.wait_for_load_state("networkidle")
 
-    assert len(loads) == (1 if change == "add" else 0)
+    assert names_shown(products(manager_page)) == ["Table", "Apricot"]
+    expect(row(products(manager_page), "Table").get_by_text("Will be removed")).to_be_visible()
+    save(manager_page)
+    assert stored(list_page) == ["Lamp", "Apple"]
 
 
 def test_the_products_can_be_limited_to_active_ones_together_with_the_search(
@@ -301,9 +332,7 @@ def names_shown(table: Locator) -> list[str]:
     return [name.strip() for name in table.locator("tr[data-id] a").all_inner_texts()]
 
 
-def test_dragged_products_are_still_in_the_list_in_their_order_after_a_reload(
-    manager_page: Page, list_page: ListPage
-) -> None:
+def test_the_page_shows_the_saved_list_in_its_order(manager_page: Page, list_page: ListPage) -> None:
     picked(list_page, "Lamp", "Table")
     for name in ("Apple", "Banana", "Cherry"):
         product(name)
@@ -311,9 +340,8 @@ def test_dragged_products_are_still_in_the_list_in_their_order_after_a_reload(
 
     click_row(manager_page, products(manager_page), "Apple")
     click_row(manager_page, products(manager_page), "Cherry", ["ControlOrMeta"])
-    drag(manager_page, row(products(manager_page), "Apple"), row(picks(manager_page), "Lamp"), "/add")
-    expect(row(picks(manager_page), "Cherry")).to_be_visible()
-    manager_page.reload()
+    drag(manager_page, row(products(manager_page), "Apple"), row(picks(manager_page), "Lamp"))
+    save(manager_page)
 
     assert names_shown(picks(manager_page)) == ["Lamp", "Apple", "Cherry", "Table"]
     assert names_shown(products(manager_page)) == ["Banana"]
@@ -329,7 +357,7 @@ document.addEventListener("DOMContentLoaded", () => {
 """
 
 
-def test_dragging_without_the_browsers_drag_and_drop_saves_the_rows(manager_page: Page, list_page: ListPage) -> None:
+def test_dragging_without_the_browsers_drag_and_drop_moves_the_rows(manager_page: Page, list_page: ListPage) -> None:
     picked(list_page, "Lamp", "Table")
     for name in ("Apple", "Banana", "Cherry"):
         product(name)
@@ -338,9 +366,10 @@ def test_dragging_without_the_browsers_drag_and_drop_saves_the_rows(manager_page
 
     click_row(manager_page, products(manager_page), "Apple")
     click_row(manager_page, products(manager_page), "Cherry", ["ControlOrMeta"])
-    drag(manager_page, row(products(manager_page), "Apple"), row(picks(manager_page), "Lamp"), "/add")
+    drag(manager_page, row(products(manager_page), "Apple"), row(picks(manager_page), "Lamp"))
 
     expect(row(picks(manager_page), "Cherry")).to_be_visible()
+    save(manager_page)
     assert stored(list_page) == ["Lamp", "Apple", "Cherry", "Table"]
 
 

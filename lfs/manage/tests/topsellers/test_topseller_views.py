@@ -1,7 +1,7 @@
 """The topseller management, tested through real requests as a shop manager: the list of topsellers and of the
-products that can be added (search, category, paging), adding, removing and sorting."""
+products that can be added (search, category, paging), and saving the list as a whole."""
 
-import json
+import re
 
 import pytest
 from django.urls import reverse
@@ -33,6 +33,18 @@ class TestList:
 
         assert [e.product for e in context["topseller"]] == [lamp]
         assert list(context["page"]) == [chair]
+
+    def test_the_form_sends_the_topsellers_in_their_order(self, manager):
+        lamp, chair, sofa = product("Lamp"), product("Chair"), product("Sofa")
+        Topseller.objects.create(product=lamp, position=20)
+        Topseller.objects.create(product=chair, position=10)
+
+        html = manager.get(PAGE).content.decode()
+
+        sent = re.findall(r'name="products" value="(\d+)"[^>]*checked', html)
+        offered = re.findall(r'name="products" value="(\d+)"', html)
+        assert sent == [str(chair.id), str(lamp.id)]
+        assert str(sofa.id) in offered  # can be moved into the list, but is not sent while it is not there
 
     def test_search_finds_by_name_sku_and_a_variants_inherited_name_or_sku(self, manager):
         lamp = product("Lamp", sku="L-1", sub_type=PRODUCT_WITH_VARIANTS)
@@ -70,7 +82,7 @@ class TestList:
         chair, _ = product("Chair", active=True), product("Sofa", active=False)
         manager.get(PAGE, {"topseller_only_active": "1"})
 
-        response = manager.post(ADD, {f"product-{chair.id}": "on"}, follow=True)
+        response = save(manager, chair, follow=True)
         second_page = manager.get(PAGE, {"page": 2}).context["page"]
 
         assert response.context["only_active"] is True
@@ -93,9 +105,7 @@ class TestList:
         assert manager.get(PAGE, {"page": 5}).context["page"] == 0
 
 
-ADD = reverse("lfs_manage_add_topseller")
-REMOVE = reverse("lfs_manage_delete_topseller")
-SORT = reverse("lfs_manage_sort_topseller")
+SAVE = reverse("lfs_manage_save_topseller")
 
 
 def topsellers(*names: str) -> list[Topseller]:
@@ -103,137 +113,64 @@ def topsellers(*names: str) -> list[Topseller]:
     return [Topseller.objects.create(product=product(n), position=(i + 1) * 10) for i, n in enumerate(names)]
 
 
-def sort(client, ids: list) -> object:
-    return client.post(SORT, json.dumps({"topseller_ids": ids}), content_type="application/json")
+def save(client, *products: Product, **kwargs) -> object:
+    """Save the list of topsellers as the products in the given order, as the save pill does."""
+    return client.post(SAVE, {"products": [p.id for p in products]}, **kwargs)
 
 
-class TestChanges:
-    def test_adds_the_checked_products_at_the_end_in_the_given_order(self, manager):
-        topsellers("Lamp")
-        chair, table = product("Chair"), product("Table")
+class TestSave:
+    def test_stores_the_list_as_given_adding_removing_and_sorting_at_once(self, manager):
+        lamp, chair, table = topsellers("Lamp", "Chair", "Table")
+        sofa = product("Sofa")
 
-        manager.post(ADD, {f"product-{chair.id}": "on", f"product-{table.id}": "on"})
+        response = save(manager, sofa, table.product, lamp.product)
 
-        assert entries() == [("Lamp", 10), ("Chair", 20), ("Table", 30)]
+        assert entries() == [("Sofa", 10), ("Table", 20), ("Lamp", 30)]
+        assert Product.objects.count() == 4
+        assert response["Location"] == PAGE + "?keep-filters=1"
 
-    def test_adds_dropped_products_at_the_drop_position(self, manager):
-        topsellers("Lamp", "Table")
-        chair, sofa = product("Chair"), product("Sofa")
+    def test_keeps_the_entries_that_stay(self, manager):
+        lamp, chair = topsellers("Lamp", "Chair")
 
-        manager.post(ADD, {f"product-{chair.id}": "on", f"product-{sofa.id}": "on", "position": "1"})
+        save(manager, chair.product, lamp.product)
 
-        assert entries() == [("Lamp", 10), ("Chair", 20), ("Sofa", 30), ("Table", 40)]
+        assert set(Topseller.objects.values_list("pk", flat=True)) == {lamp.pk, chair.pk}
 
-    def test_after_a_change_the_page_keeps_the_products_filter(self, manager):
+    def test_saving_an_empty_list_removes_all_topsellers(self, manager):
+        topsellers("Lamp", "Chair")
+
+        save(manager)
+
+        assert entries() == []
+
+    def test_after_saving_the_page_keeps_the_products_filter(self, manager):
         chair = product("Chair")
         product("Lamp")
         manager.get(PAGE, {"filter": "lamp"})
 
-        response = manager.post(ADD, {f"product-{chair.id}": "on"}, follow=True)
+        response = save(manager, chair, follow=True)
 
         assert response.context["filter"] == "lamp"
         assert [p.name for p in response.context["page"]] == ["Lamp"]
 
-    def test_removes_the_checked_topsellers_and_renumbers_the_rest(self, manager):
-        lamp, chair, table, sofa = topsellers("Lamp", "Chair", "Table", "Sofa")
-
-        manager.post(REMOVE, {"action": "remove", f"product-{chair.id}": "on", f"product-{sofa.id}": "on"})
-
-        assert entries() == [("Lamp", 10), ("Table", 20)]
-        assert Product.objects.count() == 4
-
-    def test_removes_nothing_without_the_remove_action(self, manager):
-        (lamp,) = topsellers("Lamp")
-
-        manager.post(REMOVE, {f"product-{lamp.id}": "on"})
-
-        assert Topseller.objects.count() == 1
-
     def test_other_fields_are_ignored(self, manager):
-        (lamp,) = topsellers("Lamp")
         chair = product("Chair")
 
-        manager.post(ADD, {"csrfmiddlewaretoken": "x", "keep-filters": "1", f"product-{chair.id}": "on"})
-        manager.post(REMOVE, {"action": "remove", "keep-filters": "1", "filter": "x", f"product-{lamp.id}": "on"})
+        manager.post(SAVE, {"csrfmiddlewaretoken": "x", "keep-filters": "1", "products": [chair.id]})
 
         assert entries() == [("Chair", 10)]
 
-    def test_sorting_stores_the_new_order(self, manager):
-        lamp, chair = topsellers("Lamp", "Chair")
 
-        sort(manager, [chair.id, lamp.id])
-
-        assert entries() == [("Chair", 10), ("Lamp", 20)]
-
-    def test_sorting_several_moved_topsellers_stores_the_new_order(self, manager):
-        lamp, chair, table, sofa = topsellers("Lamp", "Chair", "Table", "Sofa")
-
-        sort(manager, [table.id, sofa.id, lamp.id, chair.id])
-
-        assert entries() == [("Table", 10), ("Sofa", 20), ("Lamp", 30), ("Chair", 40)]
-
-
-def _fill(key: str, ids: dict[str, str]) -> str:
-    """Replace a placeholder product name in a form key by the product's id."""
-    for name, id_ in ids.items():
-        key = key.replace(name, id_)
-    return key
-
-
-class TestInvalidChanges:
-    """Requests with ids that do not fit are refused as a whole: nothing is stored, so the list cannot end up in a
+class TestInvalidSave:
+    """A list with products that do not fit is refused as a whole: nothing is stored, so the list cannot end up in a
     state the manager did not see."""
 
-    @pytest.mark.parametrize(
-        "data",
-        [
-            {"product-CHAIR": "on", "product-999999": "on"},
-            {"product-CHAIR": "on", "product-abc": "on"},
-            {"product-CHAIR": "on", "product-LAMP": "on"},
-            {"product-CHAIR": "on", "position": "x"},
-            {"product-CHAIR": "on", "position": "-1"},
-            {"position": "1"},
-        ],
-        ids=[
-            "unknown product",
-            "no number",
-            "already a topseller",
-            "position no number",
-            "negative position",
-            "no products",
-        ],
-    )
-    def test_adding_unknown_or_listed_products_or_at_an_invalid_position_is_refused(self, manager, data):
-        (lamp,) = topsellers("Lamp")
-        chair = product("Chair")
-        ids = {"LAMP": str(lamp.product_id), "CHAIR": str(chair.id)}
-        data = {_fill(k, ids): v for k, v in data.items()}
-
-        response = manager.post(ADD, data)
-
-        assert response.status_code == 400
-        assert entries() == [("Lamp", 10)]
-
-    def test_removing_nothing_is_refused(self, manager):
-        """A drop that lost its rows must not look like a saved change."""
-        response = manager.post(REMOVE, {"action": "remove", "keep-filters": "1"})
-
-        assert response.status_code == 400
-
-    @pytest.mark.parametrize("bad_id", ["999999", "abc"])
-    def test_removing_unknown_topsellers_is_refused(self, manager, bad_id):
+    @pytest.mark.parametrize("bad", ["999999", "abc", "-1", "LAMP"], ids=["unknown", "no number", "negative", "twice"])
+    def test_unknown_or_repeated_products_are_refused(self, manager, bad):
         lamp, chair = topsellers("Lamp", "Chair")
+        bad = str(lamp.product_id) if bad == "LAMP" else bad
 
-        response = manager.post(REMOVE, {"action": "remove", f"product-{lamp.id}": "on", f"product-{bad_id}": "on"})
-
-        assert response.status_code == 400
-        assert entries() == [("Lamp", 10), ("Chair", 20)]
-
-    @pytest.mark.parametrize("bad_id", [999999, "abc"])
-    def test_sorting_with_unknown_topsellers_is_refused(self, manager, bad_id):
-        lamp, chair = topsellers("Lamp", "Chair")
-
-        response = sort(manager, [chair.id, bad_id, lamp.id])
+        response = manager.post(SAVE, {"products": [lamp.product_id, bad, chair.product_id]})
 
         assert response.status_code == 400
         assert entries() == [("Lamp", 10), ("Chair", 20)]
@@ -241,12 +178,9 @@ class TestInvalidChanges:
 
 def test_users_without_the_manage_permission_change_nothing(client, regular_user, shop):
     lamp, chair = topsellers("Lamp", "Chair")
-    table = product("Table")
     client.force_login(regular_user)
 
-    client.post(ADD, {f"product-{table.id}": "on", "position": "0"})
-    client.post(REMOVE, {"action": "remove", f"product-{lamp.id}": "on"})
-    sort(client, [chair.id, lamp.id])
+    save(client, chair.product, product("Table"))
 
     assert entries() == [("Lamp", 10), ("Chair", 20)]
 
@@ -259,11 +193,8 @@ def test_the_shop_shows_added_and_removed_topsellers_at_once(manager):
     Topseller.objects.create(product=lamp)
     assert get_topseller() == [lamp]
 
-    manager.post(reverse("lfs_manage_add_topseller"), {f"product-{chair.id}": "on"})
+    save(manager, lamp, chair)
     assert set(get_topseller()) == {lamp, chair}
 
-    manager.post(
-        reverse("lfs_manage_delete_topseller"),
-        {"action": "remove", f"product-{Topseller.objects.get(product=lamp).id}": "on"},
-    )
+    save(manager, chair)
     assert get_topseller() == [chair]
