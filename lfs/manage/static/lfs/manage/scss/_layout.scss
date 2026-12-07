@@ -87,6 +87,12 @@
         display: flex;
         align-items: center;
     }
+
+    // The arrow of Go to shop has its weight in the square at the bottom and only a thin tip at the top, so centred
+    // it looks lower than its neighbours; lift it a little.
+    .bi-box-arrow-up-right {
+        transform: translateY(-1px);
+    }
 }
 
 // The footer matches the header.

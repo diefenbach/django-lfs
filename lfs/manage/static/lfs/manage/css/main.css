@@ -451,6 +451,9 @@
   display: flex;
   align-items: center;
 }
+.lfs-manage-header .bi-box-arrow-up-right {
+  transform: translateY(-1px);
+}
 
 .lfs-manage-footer {
   background-color: #12332e;
