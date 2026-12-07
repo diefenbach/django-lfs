@@ -1,11 +1,14 @@
 import math
 import json
+from typing import TypedDict
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from django.conf import settings
 from django.contrib import messages
 from django.core.cache import cache
 from django.core.paginator import Paginator, EmptyPage, InvalidPage
 from django.urls import reverse
+from django.utils.cache import patch_vary_headers
 from django.utils.http import content_disposition_header, url_has_allowed_host_and_scheme
 from django.http import Http404
 from django.http import HttpRequest
@@ -34,7 +37,7 @@ from lfs.catalog.settings import CONTENT_PRODUCTS
 from lfs.catalog.settings import PROPERTY_VALUE_TYPE_DEFAULT
 from lfs.catalog.settings import SELECT
 from lfs.catalog.settings import SORTING_MAP
-from lfs.core.utils import LazyEncoder, atof, lfs_pagination
+from lfs.core.utils import PRODUCT_LIST_HEADER, LazyEncoder, Pagination, atof, lfs_pagination
 from lfs.core.templatetags import lfs_tags
 from lfs.manufacturer.models import Manufacturer
 from lfs.shipping.utils import get_product_delivery_time
@@ -421,20 +424,43 @@ def set_sorting(request: HttpRequest) -> HttpResponseRedirect:
     referer = request.META.get("HTTP_REFERER", "")
     if not url_has_allowed_host_and_scheme(referer, {request.get_host()}, require_https=request.is_secure()):
         referer = "/"
-    return HttpResponseRedirect(referer)
+    return HttpResponseRedirect(_first_page_url(referer))
 
 
-def category_view(request, slug, template_name="lfs/catalog/category_base.html"):
-    """ """
+def _first_page_url(url: str) -> str:
+    """``url`` without its page parameter (``start``): a changed sorting shows a list from its first page."""
+    parts = urlsplit(url)
+    query = [(key, value) for key, value in parse_qsl(parts.query, keep_blank_values=True) if key != "start"]
+    return urlunsplit(parts._replace(query=urlencode(query)))
+
+
+def category_view(
+    request: HttpRequest, slug: str, template_name: str = "lfs/catalog/category_base.html"
+) -> HttpResponse:
+    """Show the category with ``slug``: its products page by page or its subcategories.
+
+    The products of page ``start`` (GET or POST) come with the pages before it (MAX_LIST_PAGES at most), so a list
+    opened at a later page reads like the one the visitor scrolled through. A request of the theme's product list
+    (header X-LFS-Product-List) gets the products of that page only, without the rest of the page; both answers vary
+    by the header. Remembers the category in the session (``last_category``) and forgets the last manufacturer.
+    """
     start = (request.POST if request.method == "POST" else request.GET).get("start", 1)
     category = lfs_get_object_or_404(Category, slug=slug)
     if category.get_content() == CONTENT_PRODUCTS:
-        inline_dict = category_products(request, slug, start)
+        # A further page for the product list (product_list.js) is that page only; a page opened by its URL shows
+        # the pages before it too.
+        max_pages = 1 if request.headers.get(PRODUCT_LIST_HEADER) else lfs.core.utils.MAX_LIST_PAGES
+        inline_dict = category_products(request, slug, start, max_pages=max_pages)
     else:
         inline_dict = category_categories(request, slug)
 
     inline = inline_dict["html"]
     pagination_data = inline_dict["pagination_data"]
+    if request.headers.get(PRODUCT_LIST_HEADER):
+        # A further page of the products for the theme's product list (product_list.js): the list only.
+        response = HttpResponse(inline)
+        patch_vary_headers(response, [PRODUCT_LIST_HEADER])
+        return response
     # Set last visited category for later use, e.g. Display breadcrumbs,
     # selected menu points, etc.
     request.session["last_category"] = category.id
@@ -444,7 +470,7 @@ def category_view(request, slug, template_name="lfs/catalog/category_base.html")
     # TODO: Factor top_category out to a inclusion tag, so that people can
     # omit if they don't need it.
 
-    return render(
+    response = render(
         request,
         template_name,
         {
@@ -459,6 +485,8 @@ def category_view(request, slug, template_name="lfs/catalog/category_base.html")
             "item_list_tracking": inline_dict.get("item_list_tracking"),
         },
     )
+    patch_vary_headers(response, [PRODUCT_LIST_HEADER])
+    return response
 
 
 def category_categories(request, slug, start=0, template_name="lfs/catalog/categories/category/default.html"):
@@ -507,8 +535,23 @@ def category_categories(request, slug, start=0, template_name="lfs/catalog/categ
     return result
 
 
-def category_products(request, slug, start=1, template_name="lfs/catalog/categories/product/default.html"):
-    """Displays the products of the category with passed slug.
+class CategoryProducts(TypedDict):
+    """The rendered products of a category page (category_products), cached per page, sorting and filters."""
+
+    html: str
+    pagination_data: Pagination
+    item_list_tracking: dict | None
+
+
+def category_products(
+    request: HttpRequest,
+    slug: str,
+    start: int | str = 1,
+    template_name: str = "lfs/catalog/categories/product/default.html",
+    max_pages: int = 1,
+) -> CategoryProducts:
+    """Displays the products of the category with passed slug: those of the page ``start`` and of the pages before
+    it, ``max_pages`` pages at most.
 
     This view is called if the user chooses a template that is situated in settings.PRODUCT_PATH ".
     """
@@ -537,7 +580,12 @@ def category_products(request, slug, start=1, template_name="lfs/catalog/categor
     product_filter = request.session.get("product-filter", {})
 
     cache_key = "%s-category-products-2-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, slug)
-    sub_cache_key = "%s-2-start-%s-sorting-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, start, sorting)
+    sub_cache_key = "%s-2-start-%s-pages-%s-sorting-%s" % (
+        settings.CACHE_MIDDLEWARE_KEY_PREFIX,
+        start,
+        max_pages,
+        sorting,
+    )
 
     filter_key = ["%s-%s" % (i[0], i[1]) for i in product_filter.items()]
     if filter_key:
@@ -590,7 +638,7 @@ def category_products(request, slug, start=1, template_name="lfs/catalog/categor
     row = []
     products = []
     tracking_products = []
-    for i, product in enumerate(current_page.object_list):
+    for i, (page_number, product) in enumerate(lfs.core.utils.pages_up_to(current_page, max_pages)):
         display_product = lfs.catalog.utils.resolve_product_for_category_list(request, product)
         tracking_products.append(display_product)
         product = display_product
@@ -607,6 +655,7 @@ def category_products(request, slug, start=1, template_name="lfs/catalog/categor
                 "image": image,
                 "price_unit": product.get_price_unit(),
                 "price_includes_tax": product.price_includes_tax(request),
+                "page": page_number,
             }
         )
         if (i + 1) % amount_of_cols == 0:
@@ -620,6 +669,7 @@ def category_products(request, slug, start=1, template_name="lfs/catalog/categor
 
     # Calculate urls
     pagination_data = lfs_pagination(request, current_page, url=category.get_absolute_url())
+    pagination_data["range_start"] = max(1, current_page.number - max_pages + 1)
 
     pagination_data["total_text"] = __("%(count)d product", "%(count)d products", amount_of_products) % {
         "count": amount_of_products
@@ -638,7 +688,7 @@ def category_products(request, slug, start=1, template_name="lfs/catalog/categor
 
     result_html = render_to_string(template_name, request=request, context=template_data)
 
-    result = {
+    result: CategoryProducts = {
         "pagination_data": pagination_data,
         "html": result_html,
         "item_list_tracking": lfs.catalog.utils.item_list_to_tracking_snapshot(

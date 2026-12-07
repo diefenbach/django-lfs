@@ -37,13 +37,11 @@
             {% endblocktrans %}
         </p>
         {% endif %}
-        <p>
-            {% include "lfs/catalog/categories/product/products_navigation.html" %}
-        </p>
         {% if products %}
-            <div class="row">
-                {% for product in products %}
-                    <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+            {% comment %}Loads page by page like a category's products (lfs/catalog/categories/product/default.html), but the address stays the search: a reload starts at the top.{% endcomment %}
+            <div class="row" data-product-list>
+                                {% for product in products %}
+                    <div data-list-page="{{ pagination.current_page }}" data-product-id="{{ product.id }}" class="col-12 col-sm-6 col-lg-4 col-xl-3">
                         <div class="product row position-relative">
                             <div class="col-12 product-image">
                                 <a href="{{ product.get_absolute_url }}">
@@ -92,10 +90,8 @@
                         </div>
                     </div>
                 {% endfor %}
+                {% include "lfs/catalog/categories/product/load_more.html" %}
             </div>
-            <p>
-                {% include "lfs/catalog/categories/product/products_navigation.html" %}
-            </p>
 
         {% endif %}
 

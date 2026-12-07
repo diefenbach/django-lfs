@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 00:07+0100\n"
+"POT-Creation-Date: 2026-12-08 05:47+0100\n"
 "PO-Revision-Date: 2011-03-30 09:35+0100\n"
 "Last-Translator: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -41,8 +41,8 @@ msgstr "Kategorien"
 
 #: templates/lfs/base.html:51 templates/lfs/base.html:52
 #: templates/lfs/search/search_results.html:17
-#: templates/lfs/search/search_results.html:23
-#: templates/lfs/search/search_results.html:24
+#: templates/lfs/search/search_results.html:26
+#: templates/lfs/search/search_results.html:27
 msgid "Search"
 msgstr "Suche"
 
@@ -267,57 +267,70 @@ msgstr "Start"
 msgid "You are here:"
 msgstr "Sie sind hier:"
 
-#: templates/lfs/catalog/categories/product/default.html:14
+#: templates/lfs/catalog/categories/product/default.html:20
+msgid "To the start of the list"
+msgstr "Zum Anfang der Liste"
+
+#: templates/lfs/catalog/categories/product/default.html:25
 msgid "No products were found for this filter."
 msgstr "Für diesen Filter wurden keine Produkte gefunden."
 
-#: templates/lfs/catalog/categories/product/default.html:36
-#: templates/lfs/catalog/categories/product/default.html:51
+#: templates/lfs/catalog/categories/product/default.html:47
+#: templates/lfs/catalog/categories/product/default.html:62
 #: templates/lfs/portlets/product_rows.html:22
 #: templates/lfs/portlets/product_rows.html:33 templates/lfs/shop/shop.html:75
 #: templates/lfs/shop/shop.html:90
 msgid "from"
 msgstr "ab"
 
-#: templates/lfs/catalog/categories/product/default.html:60
+#: templates/lfs/catalog/categories/product/default.html:71
 #: templates/lfs/catalog/products/product_inline.html:378
 #: templates/lfs/portlets/featured.html:33
 #: templates/lfs/portlets/forsale.html:33 templates/lfs/portlets/latest.html:33
 #: templates/lfs/portlets/product_rows.html:43
-#: templates/lfs/search/search_results.html:82 templates/lfs/shop/shop.html:98
+#: templates/lfs/search/search_results.html:85 templates/lfs/shop/shop.html:98
 msgid "*inc. VAT"
 msgstr "*inkl. MwSt. zzgl. Versand"
 
-#: templates/lfs/catalog/categories/product/default.html:63
+#: templates/lfs/catalog/categories/product/default.html:74
 #: templates/lfs/catalog/products/product_inline.html:380
 #: templates/lfs/portlets/featured.html:35
 #: templates/lfs/portlets/forsale.html:35 templates/lfs/portlets/latest.html:35
 #: templates/lfs/portlets/product_rows.html:44
-#: templates/lfs/search/search_results.html:84 templates/lfs/shop/shop.html:100
+#: templates/lfs/search/search_results.html:87 templates/lfs/shop/shop.html:100
 msgid "*exc. VAT"
 msgstr "*exkl. MwSt. zzgl. Versand"
 
-#: templates/lfs/catalog/categories/product/products_navigation.html:7
+#: templates/lfs/catalog/categories/product/load_more.html:13
+#, python-format
+msgid "You have seen %(shown)s of %(total)s products"
+msgstr "Sie haben %(shown)s von %(total)s Produkten gesehen"
+
+#: templates/lfs/catalog/categories/product/load_more.html:22
+msgid "Load more products"
+msgstr "Weitere Produkte laden"
+
+#: templates/lfs/catalog/categories/product/products_navigation.html:6
 msgid "Pagination"
 msgstr "Seitennavigation"
 
-#: templates/lfs/catalog/categories/product/products_navigation.html:11
+#: templates/lfs/catalog/categories/product/products_navigation.html:10
 msgid "First page"
 msgstr "Erste Seite"
 
-#: templates/lfs/catalog/categories/product/products_navigation.html:16
+#: templates/lfs/catalog/categories/product/products_navigation.html:15
 #: templates/pagination/pagination.html:5
 #: templates/pagination/pagination.html:7
 msgid "Previous page"
 msgstr "Vorhergende Seite"
 
-#: templates/lfs/catalog/categories/product/products_navigation.html:47
+#: templates/lfs/catalog/categories/product/products_navigation.html:46
 #: templates/pagination/pagination.html:21
 #: templates/pagination/pagination.html:23
 msgid "Next page"
 msgstr "Nächste Seite"
 
-#: templates/lfs/catalog/categories/product/products_navigation.html:52
+#: templates/lfs/catalog/categories/product/products_navigation.html:51
 msgid "Last page"
 msgstr "Letzte Seite"
 
@@ -348,7 +361,7 @@ msgstr "Varianten"
 #: templates/lfs/mail/order_details.html:206
 #: templates/lfs/mail/order_details.txt:36
 #: templates/lfs/order/lfs_order_tmpl.html:127
-#: templates/lfs/portlets/filter.html:24
+#: templates/lfs/portlets/filter.html:25
 #: templates/lfs_theme/addons/bulk_prices.html:20
 #: templates/lfs_theme/addons/bulk_prices.html:21
 msgid "Price"
@@ -391,7 +404,7 @@ msgstr "Angehaktes Zubehör kommt zusammen mit dem Produkt in den Warenkorb."
 msgid "Downloads"
 msgstr "Downloads"
 
-#: templates/lfs/catalog/sorting.html:14 templates/lfs/portlets/filter.html:110
+#: templates/lfs/catalog/sorting.html:14 templates/lfs/portlets/filter.html:111
 msgid "Go!"
 msgstr "Los!"
 
@@ -845,7 +858,7 @@ msgstr "Nachricht vom Kunden"
 msgid "Period"
 msgstr "Zeitraum"
 
-#: templates/lfs/customer/orders.html:23 templates/lfs/portlets/filter.html:185
+#: templates/lfs/customer/orders.html:23 templates/lfs/portlets/filter.html:186
 msgid "All"
 msgstr "Alle"
 
@@ -857,6 +870,7 @@ msgstr[0] "%(counter)s Monat"
 msgstr[1] "%(counter)s Monate"
 
 #: templates/lfs/customer/orders.html:28 templates/lfs/portlets/filter.html:11
+#: templates/lfs/portlets/filter.html:18
 msgid "Filter"
 msgstr "Filter"
 
@@ -1114,23 +1128,23 @@ msgstr "Nicht lieferbar"
 msgid "active"
 msgstr "aktiv"
 
-#: templates/lfs/portlets/filter.html:52 templates/lfs/portlets/filter.html:62
+#: templates/lfs/portlets/filter.html:53 templates/lfs/portlets/filter.html:63
 msgid "Minimum price"
 msgstr "Mindestpreis"
 
-#: templates/lfs/portlets/filter.html:54 templates/lfs/portlets/filter.html:68
+#: templates/lfs/portlets/filter.html:55 templates/lfs/portlets/filter.html:69
 msgid "Maximum price"
 msgstr "Höchstpreis"
 
-#: templates/lfs/portlets/filter.html:96
+#: templates/lfs/portlets/filter.html:97
 msgid "From"
 msgstr "Von"
 
-#: templates/lfs/portlets/filter.html:102
+#: templates/lfs/portlets/filter.html:103
 msgid "To"
 msgstr "Bis"
 
-#: templates/lfs/portlets/filter.html:181
+#: templates/lfs/portlets/filter.html:182
 msgid "Manufacturer"
 msgstr "Hersteller"
 
@@ -1168,11 +1182,11 @@ msgstr "Keine Produkte gefunden"
 msgid "Search results"
 msgstr "Suchergebnisse"
 
-#: templates/lfs/search/search_results.html:30
+#: templates/lfs/search/search_results.html:35
 msgid "You searched for"
 msgstr "Sie suchten nach"
 
-#: templates/lfs/search/search_results.html:31
+#: templates/lfs/search/search_results.html:36
 #, python-format
 msgid "1 product was found."
 msgid_plural "%(counter)s products were found."

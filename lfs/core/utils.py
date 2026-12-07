@@ -5,9 +5,12 @@ import urllib
 from collections import deque
 from itertools import count
 
+from typing import NotRequired, TypedDict
+
 from django.conf import settings
+from django.core.paginator import Page
 from django.contrib.redirects.models import Redirect
-from django.http import HttpResponse
+from django.http import HttpRequest, HttpResponse
 from django.utils.functional import Promise
 from django.utils.encoding import force_str
 
@@ -314,12 +317,53 @@ def paginated_canonical_url(request, path, pagination):
     return request.build_absolute_uri(path)
 
 
-def lfs_pagination(request, current_page, url="", getparam="start"):
-    """Prepare data for pagination
+# The request header of the theme's product list (product_list.js) when it fetches a further page of products; the
+# views answer it with that page only (the category view with the list only).
+PRODUCT_LIST_HEADER = "X-LFS-Product-List"
 
-    @page - number of current page (starting from 1)
-    @paginator - paginator object, eg. Paginator(contact_list, 25)
-    """
+# How many pages a product list shows at most when it is opened at a later page (?start=N): the pages up to N.
+MAX_LIST_PAGES = 5
+
+
+def pages_up_to[T](current_page: Page[T], max_pages: int = MAX_LIST_PAGES) -> list[tuple[int, T]]:
+    """The objects of the pages up to ``current_page``, each with the number of its page: of at most ``max_pages``
+    pages, the last of them ``current_page``. A product list opened at page N shows the products before it too, so
+    that it reads like the list the visitor scrolled through."""
+    paginator = current_page.paginator
+    first = max(1, current_page.number - max_pages + 1)
+    objects = paginator.object_list[(first - 1) * paginator.per_page : current_page.end_index()]
+    return [(first + i // paginator.per_page, obj) for i, obj in enumerate(objects)]
+
+
+class Pagination(TypedDict):
+    """The data of a page of a list for the templates (lfs_pagination): the page numbers around the current page,
+    the links' parameter and the other GET parameters to keep, and the range of objects the page shows."""
+
+    page_range: list[int]
+    current_page: int
+    total_pages: int
+    has_next: bool
+    has_prev: bool
+    next: int
+    prev: int
+    url: str
+    getparam: str
+    first_page: int | None
+    last_page: int | None
+    getvars: str
+    count: int
+    per_page: int
+    start_index: int
+    end_index: int
+    # Set by the views of product lists: the first page the list shows (it shows the pages before the current one
+    # too), and the number of objects as text.
+    range_start: NotRequired[int]
+    total_text: NotRequired[str]
+
+
+def lfs_pagination(request: HttpRequest, current_page: Page, url: str = "", getparam: str = "start") -> Pagination:
+    """Return the pagination data of ``current_page`` for the templates: its links lead to ``url`` with the page
+    number in the GET parameter ``getparam`` and keep the request's other GET parameters."""
     paginator = current_page.paginator
     current_page_no = current_page.number
 
@@ -337,7 +381,7 @@ def lfs_pagination(request, current_page, url="", getparam="start"):
     if last in page_range:
         last = None
 
-    to_return = {
+    to_return: Pagination = {
         "page_range": page_range,
         "current_page": current_page_no,
         "total_pages": paginator.num_pages,
@@ -350,6 +394,10 @@ def lfs_pagination(request, current_page, url="", getparam="start"):
         "first_page": first,
         "last_page": last,
         "getvars": "",
+        "count": paginator.count,
+        "per_page": paginator.per_page,
+        "start_index": current_page.start_index(),
+        "end_index": current_page.end_index(),
     }
 
     getvars = request.GET.copy()

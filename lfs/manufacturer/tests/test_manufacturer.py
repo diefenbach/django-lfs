@@ -72,9 +72,15 @@ class TestManufacturerPage:
         acme.product_rows, acme.product_cols = 1, 2
         acme.save()
 
+        further = client.get(
+            reverse("lfs_manufacturer", kwargs={"slug": "acme"}), {"start": 2}, headers={"X-LFS-Product-List": "1"}
+        )
+
         assert len(shown(page(client))) == 2
-        assert len(shown(page(client, start=2))) == 1
-        assert len(shown(page(client, start=99))) == 1
+        # Opened by its address a page shows the pages before it; the theme's product list fetches it alone.
+        assert len(shown(page(client, start=2))) == 3
+        assert len(shown(page(client, start=99))) == 3
+        assert len(shown(further)) == 1
         assert page(client, start=2).context["canonical_url"] == "http://testserver/manufacturer-acme/?start=2"
 
     def test_an_unknown_manufacturer_is_404(self, client):

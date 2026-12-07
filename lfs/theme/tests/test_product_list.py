@@ -1,0 +1,150 @@
+"""Product lists of categories and manufacturers load page by page (load_more.html, product_list.js) instead of showing
+page numbers: a page opened by its address (?start=N) shows the pages before it too, a request of product_list.js
+(header X-LFS-Product-List) gets the products of that page only, and the end of the list counts what was seen."""
+
+import re
+
+import pytest
+from django.core.management import call_command
+from django.urls import reverse
+
+from lfs.catalog.models import Category, Product
+from lfs.manufacturer.models import Manufacturer
+
+pytestmark = pytest.mark.django_db
+
+LIST_HEADER = {"X-LFS-Product-List": "1"}
+
+
+@pytest.fixture
+def fences():
+    """Thirteen fences by Acme in the category Fences, two per page (seven pages), the cheapest first."""
+    call_command("loaddata", "lfs_shop.xml", verbosity=0)
+    acme = Manufacturer.objects.create(name="Acme", slug="acme", active_formats=True, product_rows=1, product_cols=2)
+    category = Category.objects.create(
+        name="Fences", slug="fences", active_formats=True, product_rows=1, product_cols=2
+    )
+    for i in range(13):
+        product = Product.objects.create(
+            name=f"Fence {i:02d}", slug=f"fence-{i}", active=True, price=i + 1, manufacturer=acme
+        )
+        category.products.add(product)
+    return category
+
+
+def category_page(client, start=None, **headers):
+    params = {} if start is None else {"start": start}
+    return client.get(reverse("lfs_category", kwargs={"slug": "fences"}), params, headers=headers)
+
+
+def manufacturer_page(client, start=None, **headers):
+    params = {} if start is None else {"start": start}
+    return client.get(reverse("lfs_manufacturer", kwargs={"slug": "acme"}), params, headers=headers)
+
+
+def listed(response) -> list[tuple[int, str]]:
+    """The products of the list, in their order, each with the page it belongs to."""
+    names = dict(Product.objects.values_list("id", "name"))
+    cells = re.findall(r'data-list-page="(\d+)" data-product-id="(\d+)"', response.content.decode())
+    return [(int(page), names[int(product)]) for page, product in cells]
+
+
+def fences_on(*pages: int) -> list[tuple[int, str]]:
+    """The fences of the given pages, two per page."""
+    return [(page, f"Fence {i:02d}") for page in pages for i in (2 * page - 2, 2 * page - 1) if i < 13]
+
+
+def next_link(response) -> str | None:
+    """The address of the link that loads the next page, if any."""
+    match = re.search(r'<a [^>]*data-load="next" rel="next"\s+href="([^"]*)"', response.content.decode())
+    return match and match.group(1)
+
+
+class TestCategory:
+    def test_the_first_page_shows_its_products_the_count_and_a_link_to_the_next_page(self, client, fences):
+        response = category_page(client)
+        html = response.content.decode()
+
+        assert listed(response) == fences_on(1)
+        assert "You have seen 2 of 13 products" in html
+        assert 'style="width: 15%"' in html
+        assert next_link(response) == "/category-fences/?start=2"
+        assert "To the start of the list" not in html
+
+    def test_a_later_page_shows_the_pages_before_it_and_scrolls_to_it(self, client, fences):
+        response = category_page(client, start=3)
+        html = response.content.decode()
+
+        assert listed(response) == fences_on(1, 2, 3)
+        assert 'data-scroll-to-page="3"' in html
+        assert "You have seen 6 of 13 products" in html
+        assert next_link(response) == "/category-fences/?start=4"
+        assert "To the start of the list" not in html
+
+    def test_a_page_far_down_shows_five_pages_and_a_link_to_the_start(self, client, fences):
+        response = category_page(client, start=6)
+
+        assert listed(response) == fences_on(2, 3, 4, 5, 6)
+        assert re.search(r'<a href="/category-fences/">\s*To the start of the list', response.content.decode())
+        assert next_link(response) == "/category-fences/?start=7"
+
+    def test_the_last_page_has_no_count_and_no_link(self, client, fences):
+        response = category_page(client, start=7)
+        html = response.content.decode()
+
+        assert listed(response)[-1] == (7, "Fence 12")
+        assert "data-load-more" not in html
+        assert "You have seen" not in html
+        assert next_link(response) is None
+
+    def test_the_product_list_gets_the_products_of_that_page_only(self, client, fences):
+        response = category_page(client, start=2, **LIST_HEADER)
+        html = response.content.decode()
+
+        assert listed(response) == fences_on(2)
+        assert "<html" not in html
+        assert "You have seen 4 of 13 products" in html
+        assert next_link(response) == "/category-fences/?start=3"
+
+    def test_both_answers_vary_by_the_header(self, client, fences):
+        """Else a browser or proxy cache hands the bare list to a visitor who opens the page's address."""
+        assert "X-LFS-Product-List" in category_page(client, start=2)["Vary"]
+        assert "X-LFS-Product-List" in category_page(client, start=2, **LIST_HEADER)["Vary"]
+
+    @pytest.mark.parametrize("start", ["abc", "0", "-1", "9999", ""])
+    def test_an_invalid_page_shows_a_page_of_the_list(self, client, fences, start):
+        response = category_page(client, start=start)
+
+        assert response.status_code == 200
+        assert listed(response)
+
+    def test_another_sorting_starts_the_list_at_its_first_page(self, client, fences):
+        response = client.post(
+            reverse("lfs_catalog_set_sorting"),
+            {"sorting": "-name"},
+            HTTP_REFERER="/category-fences/?start=4&view=grid",
+        )
+
+        assert response["Location"] == "/category-fences/?view=grid"
+
+
+class TestManufacturer:
+    def test_a_later_page_shows_the_pages_before_it(self, client, fences):
+        response = manufacturer_page(client, start=2)
+
+        assert listed(response) == fences_on(1, 2)
+        assert "data-follow-address" in response.content.decode()
+        assert next_link(response) == "/manufacturer-acme/?start=3"
+
+    def test_the_product_list_gets_the_products_of_that_page_only(self, client, fences):
+        response = manufacturer_page(client, start=3, **LIST_HEADER)
+
+        assert listed(response) == fences_on(3)
+        assert "X-LFS-Product-List" in response["Vary"]
+
+    @pytest.mark.parametrize("start", ["abc", "0", "-1", "9999"])
+    def test_an_invalid_page_shows_a_page_of_the_list(self, client, fences, start):
+        response = manufacturer_page(client, start=start)
+
+        assert response.status_code == 200
+        assert listed(response)
