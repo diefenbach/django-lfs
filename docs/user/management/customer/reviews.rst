@@ -6,11 +6,11 @@ Reviews
 
 This section describes the management interface for the product reviews of customers (``Customers / Reviews``).
 
-.. image:: /images/manage_review.png
-   :alt: The detail page of a review
-
 List
 ====
+
+.. image:: /images/manage_reviews.png
+   :alt: The list of reviews
 
 The list shows the reviews with ``ID``, ``User``, ``Product``, ``Rating``, ``Active`` and ``Created``. Click a
 column heading to sort by it, and a review to see the details.
@@ -21,6 +21,9 @@ Filter
 
 Details
 =======
+
+.. image:: /images/manage_review.png
+   :alt: The detail page of a review
 
 The detail page of a review shows the reviewer, the product, the rating and the comment.
 

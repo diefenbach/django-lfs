@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-lfs 1.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 14:50+0100\n"
+"POT-Creation-Date: 2026-12-07 19:30+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: django-lfs\n"
 "Language: de\n"
@@ -161,6 +161,9 @@ msgstr ""
 msgid "SEO tab"
 msgstr "Tab SEO"
 
+msgid "The SEO tab of a page"
+msgstr "Der Tab SEO einer Seite"
+
 msgid ""
 "This tab is used to optimize the page for search engines. As soon as you "
 "change a field, ``Save`` and ``Cancel`` appear at the bottom of the "
@@ -210,6 +213,9 @@ msgstr "Der Kurztext der Seite (nur in Meta Keywords und Meta Description)."
 
 msgid "Portlets tab"
 msgstr "Tab Portlets"
+
+msgid "The Portlets tab of a page"
+msgstr "Der Tab Portlets einer Seite"
 
 msgid "This tab is used to assign :term:`portlets` to the page."
 msgstr "In diesem Tab ordnen Sie der Seite :term:`Portlets <portlets>` zu."

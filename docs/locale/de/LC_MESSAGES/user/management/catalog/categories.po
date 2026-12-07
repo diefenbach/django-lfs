@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-lfs 1.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 14:50+0100\n"
+"POT-Creation-Date: 2026-12-07 19:30+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: django-lfs\n"
 "Language: de\n"
@@ -288,6 +288,9 @@ msgstr ""
 msgid "SEO tab"
 msgstr "Tab SEO"
 
+msgid "The SEO tab of a category"
+msgstr "Der Tab SEO einer Kategorie"
+
 msgid "This tab is used to optimize the category page for search engines."
 msgstr "In diesem Tab optimieren Sie die Kategorieseite für Suchmaschinen."
 
@@ -334,6 +337,9 @@ msgstr ""
 
 msgid "Portlets tab"
 msgstr "Tab Portlets"
+
+msgid "The Portlets tab of a category"
+msgstr "Der Tab Portlets einer Kategorie"
 
 msgid "This tab is used to assign :term:`portlets` to the category."
 msgstr "In diesem Tab ordnen Sie der Kategorie :term:`Portlets <portlets>` zu."

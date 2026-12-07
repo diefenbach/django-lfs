@@ -4,6 +4,9 @@
 Topseller
 =========
 
+.. image:: /images/manage_topseller.png
+   :alt: The topseller page
+
 This section describes the management interface for topsellers (``Marketing / Topseller``). LFS determines the
 topsellers from the orders; here you can add products of your own choice to them, e.g. for a new shop without
 orders yet.

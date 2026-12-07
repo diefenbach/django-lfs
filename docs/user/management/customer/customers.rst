@@ -7,11 +7,11 @@ Customers
 This section describes the management interface for customers (``Customers / Customers``). LFS creates a customer
 for every visitor who puts something into the cart; registered customers have a user account.
 
-.. image:: /images/manage_customers.png
-   :alt: The list of customers
-
 List
 ====
+
+.. image:: /images/manage_customers.png
+   :alt: The list of customers
 
 The list shows the customers with ``ID``, ``Name``, ``Email``, number of ``Orders``, ``Cart Value`` and ``Date
 Joined``. Click a column heading to sort by it, and a customer to see the details.
@@ -23,6 +23,9 @@ Filter
 
 Details
 =======
+
+.. image:: /images/manage_customer.png
+   :alt: The detail page of a customer
 
 The detail page of a customer shows:
 

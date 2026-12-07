@@ -42,6 +42,9 @@ A manufacturer has these tabs, from left to right:
 Data tab
 --------
 
+.. image:: /images/manage_manufacturer_data.png
+   :alt: The Data tab of a manufacturer
+
 Name
     The name of the manufacturer.
 
@@ -67,6 +70,9 @@ changes, ``Cancel`` discards them.
 Products tab
 ------------
 
+.. image:: /images/manage_manufacturer_products.png
+   :alt: The Products tab of a manufacturer
+
 This tab assigns products to the manufacturer; the ``Manufacturer`` field on the :ref:`Data tab of a product
 <products_management_data>` does the same.
 
@@ -83,6 +89,9 @@ Remove products
 
 SEO tab
 -------
+
+.. image:: /images/manage_manufacturer_seo.png
+   :alt: The SEO tab of a manufacturer
 
 This tab is used to optimize the manufacturer's page for search engines. As soon as you change a field, ``Save`` and
 ``Cancel`` appear at the bottom of the screen: ``Save`` saves the changes, ``Cancel`` discards them.
@@ -112,6 +121,9 @@ Meta keywords
 
 Portlets tab
 ------------
+
+.. image:: /images/manage_manufacturer_portlets.png
+   :alt: The Portlets tab of a manufacturer
 
 This tab is used to assign :term:`portlets` to the manufacturer's page. Unlike categories, products and pages it
 has no ``Blocked parent slots``.

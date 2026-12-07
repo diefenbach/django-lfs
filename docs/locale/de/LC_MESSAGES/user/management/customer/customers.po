@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-lfs 1.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 12:20+0100\n"
+"POT-Creation-Date: 2026-12-07 19:30+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: django-lfs\n"
 "Language: de\n"
@@ -62,6 +62,9 @@ msgstr ""
 
 msgid "Details"
 msgstr "Details"
+
+msgid "The detail page of a customer"
+msgstr "Die Detailseite eines Kunden"
 
 msgid "The detail page of a customer shows:"
 msgstr "Die Detailseite eines Kunden zeigt:"

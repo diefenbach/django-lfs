@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-lfs 1.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 14:50+0100\n"
+"POT-Creation-Date: 2026-12-07 19:30+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: django-lfs\n"
 "Language: de\n"
@@ -73,6 +73,9 @@ msgstr ":ref:`Kriterien <customer_taxes_management_criteria>`"
 msgid "Data tab"
 msgstr "Tab Daten"
 
+msgid "The Data tab of a customer tax"
+msgstr "Der Tab Daten einer Kunden-Mehrwertsteuer"
+
 msgid "Rate"
 msgstr "Satz"
 
@@ -96,6 +99,9 @@ msgstr ""
 
 msgid "Criteria tab"
 msgstr "Tab Kriterien"
+
+msgid "The Criteria tab of a customer tax with a country criterion"
+msgstr "Der Tab Kriterien einer Kunden-Mehrwertsteuer mit einem Länder-Kriterium"
 
 msgid ""
 "The customer tax applies when all its criteria are met, e.g. a "
