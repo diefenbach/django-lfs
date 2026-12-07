@@ -49,6 +49,41 @@ $portlet-band: color-mix(in srgb, #{$theme-sand} 50%, #{$theme-surface});
   text-decoration: none;
 }
 
+// Pages portlet: one row per page, divided by lines like the product rows; the page being read is marked.
+.pages-portlet .portlet-item a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 0;
+  color: $theme-dark;
+  text-decoration: none;
+
+  &::after {
+    content: "\203A";  // ›
+    color: $theme-border;
+    transition: color 0.15s ease, transform 0.15s ease;
+  }
+
+  &:hover {
+    color: $theme-primary;
+
+    &::after {
+      color: $theme-primary;
+      transform: translateX(2px);
+    }
+  }
+
+  &[aria-current="page"] {
+    color: $theme-primary;
+    font-weight: 600;
+  }
+}
+
+.pages-portlet .portlet-item:not(:first-child) a {
+  border-top: 1px solid $theme-border;
+}
+
 // Product portlets (for sale, latest, featured, topseller, recent and related products, lfs/portlets/product_rows.html):
 // one row per product with thumbnail, name and price, the whole row a link; thin lines between the rows and the VAT
 // note once below them.

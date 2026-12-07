@@ -32,6 +32,8 @@ Changed
   works with the keyboard and without JavaScript. The list beside a review, order, customer or cart starts with the
   entries around the open one, which stays marked however far down the list it is, and "Load previous" shows those
   before them. The choices "Products per Page" and "Properties per Page" of a property group are gone.
+* Theme: portlets have their title as a header band and their link as a footer band; the pages portlet lists its
+  pages as rows divided by lines and marks the page being read.
 * Theme: the left portlet slot is as wide as the right one on wide screens too (3 of 12 columns); before it narrowed
   to 2 columns from 1400 px.
 * Theme: every portlet is a card like the filter portlet, with a border, rounded corners and its title in bold.
