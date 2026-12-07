@@ -3402,22 +3402,6 @@ msgstr "Podgląd producenta"
 msgid "There are no manufacturers yet."
 msgstr "Nie ma jeszcze żadnych producentów."
 
-#: manage/templates/manage/manufacturers/tabs/_assigned_products.html:65
-msgid "No products assigned to this manufacturer."
-msgstr "Do tego producenta nie przypisano żadnych produktów."
-
-#: manage/templates/manage/manufacturers/tabs/_assigned_products.html:66
-msgid "Select products from the left panel and add them to this manufacturer."
-msgstr "Wybierz produkty w lewym panelu i przypisz je do tego producenta."
-
-#: manage/templates/manage/manufacturers/tabs/_assigned_products.html:76
-msgid "Remove from Manufacturer"
-msgstr "Usuń z producenta"
-
-#: manage/templates/manage/manufacturers/tabs/_available_products.html:80
-msgid "Add to Manufacturer"
-msgstr "Przypisz do producenta"
-
 #: manage/templates/manage/manufacturers/view.html:3
 #: manage/templates/manage/marketing/rating_mails.html:61
 #: manage/templates/manage/marketing/rating_mails.html:88
@@ -5732,6 +5716,18 @@ msgstr ""
 #: manage/templates/manage/categories/tabs/_products.html:18
 msgid "Search the products of this category"
 msgstr "Szukaj produktów tej kategorii"
+
+#: manage/manufacturers/views.py:172
+msgid "The products of the manufacturer have been saved."
+msgstr "Produkty producenta zostały zapisane."
+
+#: manage/manufacturers/views.py:197
+msgid "Products of this manufacturer"
+msgstr "Produkty tego producenta"
+
+#: manage/templates/manage/manufacturers/tabs/_products.html:3
+msgid "Search the products of this manufacturer"
+msgstr "Szukaj produktów tego producenta"
 
 #~ msgid "%s tag needs no argument"
 #~ msgstr "znacznik %s nie wymaga żadnych argumentów"

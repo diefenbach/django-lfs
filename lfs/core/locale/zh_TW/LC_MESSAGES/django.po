@@ -3371,22 +3371,6 @@ msgstr "查看生產商"
 msgid "There are no manufacturers yet."
 msgstr "暫無生產商"
 
-#: manage/templates/manage/manufacturers/tabs/_assigned_products.html:65
-msgid "No products assigned to this manufacturer."
-msgstr "此生產商沒有分配商品。"
-
-#: manage/templates/manage/manufacturers/tabs/_assigned_products.html:66
-msgid "Select products from the left panel and add them to this manufacturer."
-msgstr "請在左側欄中選擇商品並將其添加到此生產商。"
-
-#: manage/templates/manage/manufacturers/tabs/_assigned_products.html:76
-msgid "Remove from Manufacturer"
-msgstr "從生產商中移除"
-
-#: manage/templates/manage/manufacturers/tabs/_available_products.html:80
-msgid "Add to Manufacturer"
-msgstr "添加到生產商"
-
 #: manage/templates/manage/manufacturers/view.html:3
 #: manage/templates/manage/marketing/rating_mails.html:61
 #: manage/templates/manage/marketing/rating_mails.html:88
@@ -5642,6 +5626,18 @@ msgstr "此分類中顯示的商品。商店會自動排序，因此這裡不排
 #: manage/templates/manage/categories/tabs/_products.html:18
 msgid "Search the products of this category"
 msgstr "搜尋此分類的商品"
+
+#: manage/manufacturers/views.py:172
+msgid "The products of the manufacturer have been saved."
+msgstr "生產商的商品已儲存。"
+
+#: manage/manufacturers/views.py:197
+msgid "Products of this manufacturer"
+msgstr "此生產商的商品"
+
+#: manage/templates/manage/manufacturers/tabs/_products.html:3
+msgid "Search the products of this manufacturer"
+msgstr "搜尋此生產商的商品"
 
 #~ msgid "Invoice Phone"
 #~ msgstr "電話"

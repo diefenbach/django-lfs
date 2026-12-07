@@ -3543,24 +3543,6 @@ msgstr "Vedi produttore"
 msgid "There are no manufacturers yet."
 msgstr "Non ci sono ancora produttori."
 
-#: manage/templates/manage/manufacturers/tabs/_assigned_products.html:65
-msgid "No products assigned to this manufacturer."
-msgstr "Nessun prodotto assegnato a questo produttore."
-
-#: manage/templates/manage/manufacturers/tabs/_assigned_products.html:66
-msgid "Select products from the left panel and add them to this manufacturer."
-msgstr ""
-"Seleziona i prodotti nel pannello a sinistra e aggiungili a questo "
-"produttore."
-
-#: manage/templates/manage/manufacturers/tabs/_assigned_products.html:76
-msgid "Remove from Manufacturer"
-msgstr "Rimuovi dal produttore"
-
-#: manage/templates/manage/manufacturers/tabs/_available_products.html:80
-msgid "Add to Manufacturer"
-msgstr "Aggiungi al produttore"
-
 #: manage/templates/manage/manufacturers/view.html:3
 #: manage/templates/manage/marketing/rating_mails.html:61
 #: manage/templates/manage/marketing/rating_mails.html:88
@@ -5739,6 +5721,18 @@ msgstr ""
 #: manage/templates/manage/categories/tabs/_products.html:18
 msgid "Search the products of this category"
 msgstr "Cerca i prodotti di questa categoria"
+
+#: manage/manufacturers/views.py:172
+msgid "The products of the manufacturer have been saved."
+msgstr "I prodotti del produttore sono stati salvati."
+
+#: manage/manufacturers/views.py:197
+msgid "Products of this manufacturer"
+msgstr "Prodotti di questo produttore"
+
+#: manage/templates/manage/manufacturers/tabs/_products.html:3
+msgid "Search the products of this manufacturer"
+msgstr "Cerca i prodotti di questo produttore"
 
 #~ msgid "Default Shop Locale"
 #~ msgstr "Negozio locale di Default "

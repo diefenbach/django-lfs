@@ -3400,22 +3400,6 @@ msgstr "Producent bekijken"
 msgid "There are no manufacturers yet."
 msgstr "Er zijn nog geen producenten."
 
-#: manage/templates/manage/manufacturers/tabs/_assigned_products.html:65
-msgid "No products assigned to this manufacturer."
-msgstr "Aan deze producent zijn geen producten toegewezen."
-
-#: manage/templates/manage/manufacturers/tabs/_assigned_products.html:66
-msgid "Select products from the left panel and add them to this manufacturer."
-msgstr "Kies producten in de linkerkolom en wijs ze aan deze producent toe."
-
-#: manage/templates/manage/manufacturers/tabs/_assigned_products.html:76
-msgid "Remove from Manufacturer"
-msgstr "Van producent verwijderen"
-
-#: manage/templates/manage/manufacturers/tabs/_available_products.html:80
-msgid "Add to Manufacturer"
-msgstr "Aan producent toevoegen"
-
 #: manage/templates/manage/manufacturers/view.html:3
 #: manage/templates/manage/marketing/rating_mails.html:61
 #: manage/templates/manage/marketing/rating_mails.html:88
@@ -5728,6 +5712,18 @@ msgstr ""
 #: manage/templates/manage/categories/tabs/_products.html:18
 msgid "Search the products of this category"
 msgstr "Producten van deze categorie zoeken"
+
+#: manage/manufacturers/views.py:172
+msgid "The products of the manufacturer have been saved."
+msgstr "De producten van de producent zijn opgeslagen."
+
+#: manage/manufacturers/views.py:197
+msgid "Products of this manufacturer"
+msgstr "Producten van deze producent"
+
+#: manage/templates/manage/manufacturers/tabs/_products.html:3
+msgid "Search the products of this manufacturer"
+msgstr "Producten van deze producent zoeken"
 
 #~ msgid "Invoice Phone"
 #~ msgstr "Telefoonnummer"

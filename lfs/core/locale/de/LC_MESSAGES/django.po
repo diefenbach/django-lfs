@@ -3655,24 +3655,6 @@ msgstr "Hersteller ansehen"
 msgid "There are no manufacturers yet."
 msgstr "Es sind noch keine Hersteller vorhanden."
 
-#: manage/templates/manage/manufacturers/tabs/_assigned_products.html:65
-msgid "No products assigned to this manufacturer."
-msgstr "Diesem Hersteller sind keine Produkte zugeordnet."
-
-#: manage/templates/manage/manufacturers/tabs/_assigned_products.html:66
-msgid "Select products from the left panel and add them to this manufacturer."
-msgstr ""
-"Wählen Sie Produkte in der linken Spalte aus und fügen Sie sie diesem "
-"Hersteller hinzu."
-
-#: manage/templates/manage/manufacturers/tabs/_assigned_products.html:76
-msgid "Remove from Manufacturer"
-msgstr "Vom Hersteller entfernen"
-
-#: manage/templates/manage/manufacturers/tabs/_available_products.html:80
-msgid "Add to Manufacturer"
-msgstr "Zum Hersteller hinzufügen"
-
 #: manage/templates/manage/manufacturers/view.html:3
 #: manage/templates/manage/review_mails/review_mails.html:87 page/admin.py:33
 msgid "View"
@@ -5969,6 +5951,18 @@ msgstr ""
 #: manage/templates/manage/categories/tabs/_products.html:18
 msgid "Search the products of this category"
 msgstr "Produkte dieser Kategorie suchen"
+
+#: manage/manufacturers/views.py:172
+msgid "The products of the manufacturer have been saved."
+msgstr "Die Produkte des Herstellers wurden gespeichert."
+
+#: manage/manufacturers/views.py:197
+msgid "Products of this manufacturer"
+msgstr "Produkte dieses Herstellers"
+
+#: manage/templates/manage/manufacturers/tabs/_products.html:3
+msgid "Search the products of this manufacturer"
+msgstr "Produkte dieses Herstellers suchen"
 
 #~ msgid "Revenue per day of the last 30 days"
 #~ msgstr "Umsatz pro Tag der letzten 30 Tage"

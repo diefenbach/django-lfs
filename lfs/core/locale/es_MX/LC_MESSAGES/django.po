@@ -3537,23 +3537,6 @@ msgstr "Ver Fabricante"
 msgid "There are no manufacturers yet."
 msgstr "Aún no se definen ningún fabricante."
 
-#: manage/templates/manage/manufacturers/tabs/_assigned_products.html:65
-msgid "No products assigned to this manufacturer."
-msgstr "No hay productos asignados a este fabricante."
-
-#: manage/templates/manage/manufacturers/tabs/_assigned_products.html:66
-msgid "Select products from the left panel and add them to this manufacturer."
-msgstr ""
-"Seleccione productos en el panel izquierdo y agréguelos a este fabricante."
-
-#: manage/templates/manage/manufacturers/tabs/_assigned_products.html:76
-msgid "Remove from Manufacturer"
-msgstr "Quitar del fabricante"
-
-#: manage/templates/manage/manufacturers/tabs/_available_products.html:80
-msgid "Add to Manufacturer"
-msgstr "Agregar al fabricante"
-
 #: manage/templates/manage/manufacturers/view.html:3
 #: manage/templates/manage/marketing/rating_mails.html:61
 #: manage/templates/manage/marketing/rating_mails.html:88
@@ -5732,6 +5715,18 @@ msgstr ""
 #: manage/templates/manage/categories/tabs/_products.html:18
 msgid "Search the products of this category"
 msgstr "Buscar productos de esta categoría"
+
+#: manage/manufacturers/views.py:172
+msgid "The products of the manufacturer have been saved."
+msgstr "Los productos del fabricante se han guardado."
+
+#: manage/manufacturers/views.py:197
+msgid "Products of this manufacturer"
+msgstr "Productos de este fabricante"
+
+#: manage/templates/manage/manufacturers/tabs/_products.html:3
+msgid "Search the products of this manufacturer"
+msgstr "Buscar productos de este fabricante"
 
 #~ msgid "Invoice Phone"
 #~ msgstr "Teléfono"
