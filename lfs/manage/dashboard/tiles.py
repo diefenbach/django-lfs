@@ -398,27 +398,31 @@ def move_tile(user: AbstractBaseUser | AnonymousUser, key: str, row: int, col: i
     _store(user, _make_way(moved, others, room=moving.cells()))
 
 
-def resize_tile(user: AbstractBaseUser | AnonymousUser, key: str, col: int, width: int, height: int) -> None:
-    """Makes the tile ``key`` of ``user`` start at the column ``col`` of its row and take ``width`` columns and
-    ``height`` rows; its top row stays.
+def resize_tile(
+    user: AbstractBaseUser | AnonymousUser, key: str, col: int, width: int, height: int, row: int | None = None
+) -> None:
+    """Makes the tile ``key`` of ``user`` take ``width`` columns from the column ``col`` and ``height`` rows from the
+    row ``row`` (its own row when None).
 
-    Dragging the right edge of a tile keeps its ``col``, dragging the left edge keeps its right end, dragging the
-    bottom edge changes ``height`` only. The cells the tile no longer takes become free. A tile standing in the cells
-    it newly takes gives them up and keeps the rest of its cells, as long as they form a whole tile: it gets narrower
-    when the tile grows sideways, lower when it grows down, or else the other way. One that loses all its cells, or would fall apart, moves to the
-    next free cells behind its own place (row by row), into new rows at the bottom when there are none. Nothing else
-    moves.
+    Dragging the right edge of a tile keeps its ``col``, dragging the left edge keeps its right end; dragging the
+    bottom edge changes ``height`` only, dragging the top edge keeps its bottom. The cells the tile no longer takes
+    become free. A tile standing in the cells it newly takes gives them up and keeps the rest of its cells, as long
+    as they form a whole tile: it gets narrower when the tile grows sideways, lower when it grows up or down, or else
+    the other way. One that loses all its cells, or would fall apart, moves to the next free cells behind its own
+    place (row by row), into new rows at the bottom when there are none. Nothing else moves.
 
-    Raises ``ValueError`` when ``key`` is not a tile the user sees, the cells reach out of the grid, or ``height`` is
-    not 1 to ``MAX_HEIGHT``.
+    Raises ``ValueError`` when ``key`` is not a tile the user sees, the cells reach out of the grid (also above its
+    first row), or ``height`` is not 1 to ``MAX_HEIGHT``.
     """
     if not (width >= 1 and 0 <= col <= COLUMNS - width):
         raise ValueError(f"A dashboard tile cannot take {width} cells from the column {col}")
     if not 1 <= height <= MAX_HEIGHT:
         raise ValueError(f"A dashboard tile cannot take {height} rows")
+    if row is not None and row < 0:
+        raise ValueError(f"A dashboard tile cannot start in the row {row}")
     layout = get_layout(user)
     tile = _shown(layout, key)
-    resized = tile._replace(col=col, width=width, height=height)
+    resized = tile._replace(row=tile.row if row is None else row, col=col, width=width, height=height)
     down = height != tile.height
     others = [_trimmed(placement, resized, down) for placement in layout if placement != tile]
     _store(user, _make_way(resized, others))

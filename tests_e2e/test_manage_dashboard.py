@@ -81,11 +81,11 @@ def grab_edge(page: Page, key: str, target: Locator, edge: str = "end") -> None:
     expect(cell(page, key)).to_have_class(re.compile(r"\bdashboard-resizing\b"))
 
 
-def grab_bottom_edge(page: Page, key: str, target: Locator) -> None:
-    """Drags the bottom edge of the tile ``key`` into the middle of the row of ``target`` with the mouse, without
-    releasing it yet."""
+def grab_bottom_edge(page: Page, key: str, target: Locator, edge: str = "bottom") -> None:
+    """Drags the bottom (or ``top``) edge of the tile ``key`` into the middle of the row of ``target`` with the mouse,
+    without releasing it yet."""
     page.wait_for_function("document.getAnimations().length === 0")
-    box = cell(page, key).locator('.dashboard-resize-edge[data-edge="bottom"]').bounding_box()
+    box = cell(page, key).locator(f'.dashboard-resize-edge[data-edge="{edge}"]').bounding_box()
     to = target.bounding_box()
     assert box and to
     page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
@@ -235,6 +235,50 @@ def test_manager_makes_tiles_taller_and_lower_by_their_bottom_edge(manager_page:
     assert (heights["revenue-today"], heights["latest-orders"], heights["revenue-per-month"]) == (2, 1, 3)
     page.reload()
     expect(cell(page, "revenue-per-month")).to_have_attribute("style", re.compile(r"--rowspan: 3;"))
+
+
+def test_manager_makes_tiles_taller_and_lower_by_their_top_edge(manager_page: Page, manager) -> None:
+    page = manager_page
+    page.set_viewport_size({"width": 1600, "height": 2200})
+    page.goto("/manage/dashboard/")
+    page.get_by_role("button", name="Customize").click()
+    expect(page.locator("#dashboard-sidebar")).to_be_visible()
+    # A tile one row high in the first row has no top edge; one below it has.
+    expect(cell(page, "revenue-month").locator('[data-edge="top"]')).to_have_count(0)
+    expect(cell(page, "revenue-year").locator('[data-edge="top"]')).to_have_count(1)
+
+    # Dragged up into the first row, Revenue this year takes two rows and keeps its bottom; Revenue today above it
+    # makes way, already while dragging, and moves on to the next free cell behind it.
+    grab_bottom_edge(page, "revenue-year", cell(page, "revenue-today"), edge="top")
+    expect(cell(page, "revenue-year")).to_have_attribute(
+        "style", re.compile(r"--row: 1; --col: 3; --span: 1; --rowspan: 2;")
+    )
+    expect(cell(page, "revenue-today")).to_have_class(re.compile(r"\bdashboard-making-way\b"))
+    release(page)
+    expect(cell(page, "revenue-year")).to_have_attribute("data-row", "0")
+    expect(cell(page, "revenue-year")).to_have_attribute("style", re.compile(r"--rowspan: 2;"))
+    expect(cell(page, "revenue-today")).to_have_attribute("data-row", "6")
+
+    # Dragged down again, it gets shorter from the top and leaves the cell above free.
+    grab_bottom_edge(page, "revenue-year", cell(page, "average-order-value"), edge="top")
+    release(page)
+    expect(cell(page, "revenue-year")).to_have_attribute("data-row", "1")
+    expect(cell(page, "revenue-year")).to_have_attribute("style", re.compile(r"--rowspan: 1;"))
+    expect(free_cell(page, 0, 2)).to_have_count(1)
+
+    # Dragged up four rows, the latest orders reach three rows at most; the revenue per day above them gets lower.
+    grab_bottom_edge(page, "latest-orders", cell(page, "greeting"), edge="top")
+    expect(cell(page, "latest-orders")).to_have_attribute(
+        "style", re.compile(r"--row: 4; --col: 1; --span: 2; --rowspan: 3;")
+    )
+    expect(cell(page, "revenue-per-day")).to_have_attribute(
+        "style", re.compile(r"--row: 3; --col: 1; --span: 2; --rowspan: 1;")
+    )
+    release(page)
+
+    stored = {entry["key"]: entry for entry in DashboardSettings.objects.get(user=manager).tiles}
+    assert (stored["latest-orders"]["row"], stored["latest-orders"]["height"]) == (3, 3)
+    assert (stored["revenue-per-day"]["row"], stored["revenue-per-day"]["height"]) == (2, 1)
 
 
 def test_a_switch_of_the_sidebar_marks_its_tile_on_hover_and_keyboard_focus(manager_page: Page) -> None:

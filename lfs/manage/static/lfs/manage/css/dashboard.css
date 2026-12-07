@@ -18,8 +18,8 @@
     padding-bottom: 3rem;
 }
 
-/* In the customize mode a tile is dragged by any place, and resized by its left, right and bottom edges (on the grid
-   of 4 columns only); its links and buttons do not lead away then. */
+/* In the customize mode a tile is dragged by any place, and resized by its four edges (on the grid of 4 columns
+   only); its links and buttons do not lead away then. */
 .dashboard-editing .dashboard-cell[data-key] {
     position: relative;
     cursor: grab;
@@ -108,13 +108,20 @@
         right: -0.75rem;
     }
 
-    .dashboard-resize-edge[data-edge="bottom"] {
-        top: auto;
-        bottom: -0.75rem;
+    .dashboard-resize-edge:is([data-edge="top"], [data-edge="bottom"]) {
         left: 0;
         width: 100%;
         height: 1.5rem;
         cursor: ns-resize;
+    }
+
+    .dashboard-resize-edge[data-edge="top"] {
+        top: -0.75rem;
+    }
+
+    .dashboard-resize-edge[data-edge="bottom"] {
+        top: auto;
+        bottom: -0.75rem;
     }
 
     /* While a tile is resized it lies above the others, its new extent outlined, and the tiles it covers shrink to

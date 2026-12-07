@@ -81,8 +81,11 @@ def switch_on(client, keys: list[str]):
     return client.post(reverse("lfs_manage_dashboard_customize"), {"tiles": keys})
 
 
-def resize(client, key: str, col: object, width: object, height: object = 1):
+def resize(client, key: str, col: object, width: object, height: object = 1, row: object = None):
+    """Resizes the tile ``key``; with ``row`` its top row moves there (the top edge), else it stays."""
     data = {"tile": key, "col": col, "width": width, "height": height}
+    if row is not None:
+        data["row"] = row
     return client.post(reverse("lfs_manage_dashboard_resize"), data)
 
 
@@ -682,6 +685,77 @@ def test_a_stored_tile_reaching_into_a_taller_one_above_is_ignored(manager, admi
     )
 
     assert layout(dashboard(manager)) == {"open-orders": (0, 0)}
+
+
+@pytest.mark.parametrize(
+    "row, height, top_edge",
+    [
+        (0, 1, False),  # can neither grow over the top of the grid nor shrink
+        (0, 2, True),  # shrinks by its top edge
+        (1, 1, True),  # grows into the row above
+    ],
+)
+def test_a_tile_at_the_top_of_the_grid_has_a_top_edge_only_when_it_can_shrink(
+    manager, admin_user, row, height, top_edge
+):
+    DashboardSettings.objects.create(user=admin_user, tiles=[place("open-orders", row, 0, height=height)])
+
+    content = customize(manager).content.decode()
+
+    assert content.count('data-edge="top"') == (1 if top_edge else 0)
+
+
+def test_a_tile_growing_up_takes_the_rows_above_and_keeps_its_bottom(manager, admin_user):
+    DashboardSettings.objects.create(user=admin_user, tiles=[place("open-orders", 2, 0), place("revenue-today", 0, 1)])
+
+    response = resize(manager, "open-orders", 0, 1, 3, row=0)
+
+    assert stored_layout(admin_user) == {"open-orders": (0, 0), "revenue-today": (0, 1)}
+    assert stored_heights(admin_user)["open-orders"] == 3
+    assert sizes(response)["open-orders"] == (1, 3)
+
+
+def test_a_tile_growing_up_pushes_a_tile_above_it_out_of_the_way(manager, admin_user):
+    DashboardSettings.objects.create(user=admin_user, tiles=[place("revenue-today", 0, 0), place("open-orders", 1, 0)])
+
+    resize(manager, "open-orders", 0, 1, 2, row=0)
+
+    # Revenue today keeps no cell and moves to the next free cell behind its place.
+    assert stored_layout(admin_user) == {"open-orders": (0, 0), "revenue-today": (0, 1)}
+
+
+def test_a_tile_growing_up_makes_a_tall_tile_above_it_lower(manager, admin_user):
+    DashboardSettings.objects.create(
+        user=admin_user, tiles=[place("revenue-per-day", 0, 0, height=2), place("open-orders", 2, 0)]
+    )
+
+    resize(manager, "open-orders", 0, 1, 2, row=1)
+
+    # Revenue per day gives up the row it loses and keeps its top row.
+    assert stored_layout(admin_user) == {"revenue-per-day": (0, 0), "open-orders": (1, 0)}
+    assert stored_heights(admin_user) == {"revenue-per-day": 1, "open-orders": 2}
+
+
+def test_a_tile_shrunk_from_the_top_frees_the_rows_above(manager, admin_user):
+    DashboardSettings.objects.create(user=admin_user, tiles=[place("open-orders", 0, 0, height=3)])
+
+    response = resize(manager, "open-orders", 0, 1, 1, row=2)
+
+    assert stored_layout(admin_user) == {"open-orders": (2, 0)}
+    assert stored_heights(admin_user) == {"open-orders": 1}
+    content = response.content.decode()
+    assert 'dashboard-free-cell" data-row="0" data-col="0"' in content
+    assert 'dashboard-free-cell" data-row="1" data-col="0"' in content
+
+
+@pytest.mark.parametrize("row, height", [(-1, 2), ("x", 1), (0, 4)])
+def test_an_invalid_top_row_is_refused(manager, admin_user, row, height):
+    DashboardSettings.objects.create(user=admin_user, tiles=[place("open-orders", 1, 0)])
+
+    response = resize(manager, "open-orders", 0, 1, height, row=row)
+
+    assert response.status_code == 400
+    assert DashboardSettings.objects.get(user=admin_user).tiles == [place("open-orders", 1, 0)]
 
 
 # Stored layouts from before tiles had a height

@@ -122,13 +122,13 @@ window.addEventListener("resize", function () {
     fitEdges(document);
 });
 
-// A tile is resized by dragging its left, right or bottom edge: while dragging, that edge reaches the column or row
-// the pointer is in (the other edges stay, and the tile keeps at least one column and one row and at most the
-// grid's data-max-height rows), and the tile lies above the others. A tile it grows into gives up the cells it
-// loses (as the server will do it): it gets narrower when the tile grows sideways, lower when it grows down, or else
-// the other way; one that would lose all its cells or fall apart shrinks to show that it will make way. On release
-// the new size is posted to the grid's data-resize-url, whose answer replaces the grid, and the tiles glide to their
-// new places. The tile is not draggable meanwhile, so the drag does not move it.
+// A tile is resized by dragging one of its edges: while dragging, that edge reaches the column or row the pointer is
+// in (the opposite edge stays, and the tile keeps at least one column and one row and at most the grid's
+// data-max-height rows), and the tile lies above the others. A tile it grows into gives up the cells it loses (as the
+// server will do it): it gets narrower when the tile grows sideways, lower when it grows up or down, or else the
+// other way; one that would lose all its cells or fall apart shrinks to show that it will make way. On release the
+// new place and size are posted to the grid's data-resize-url, whose answer replaces the grid, and the tiles glide to
+// their new places. The tile is not draggable meanwhile, so the drag does not move it.
 function box(cell) {
     const style = getComputedStyle(cell);
     return {
@@ -200,7 +200,12 @@ document.addEventListener("pointerdown", function (event) {
     edge.setPointerCapture(event.pointerId);
 
     function resize(move) {
-        if (edge.dataset.edge === "bottom") {
+        if (edge.dataset.edge === "top") {
+            const reached = Math.floor((move.clientY - grid.getBoundingClientRect().top) / (rowHeight + rowGap));
+            const bottom = start.row + start.height;
+            const row = Math.min(Math.max(reached, 0, bottom - maxHeight), bottom - 1);
+            now = { ...start, row: row, height: bottom - row };
+        } else if (edge.dataset.edge === "bottom") {
             const top = cell.getBoundingClientRect().top;
             const reached = Math.floor((move.clientY - top) / (rowHeight + rowGap)) + 1;
             now = { ...start, height: Math.min(Math.max(reached, 1), maxHeight) };
@@ -225,14 +230,14 @@ document.addEventListener("pointerdown", function (event) {
     function release() {
         edge.removeEventListener("pointermove", resize);
         cell.draggable = true;
-        if (now.col === start.col && now.width === start.width && now.height === start.height) {
+        if (now.row === start.row && now.col === start.col && now.width === start.width && now.height === start.height) {
             cell.classList.remove("dashboard-resizing");
             return;
         }
         htmx.ajax("POST", grid.dataset.resizeUrl, {
             target: "#dashboard-grid",
             swap: "outerHTML",
-            values: { tile: cell.dataset.key, col: now.col, width: now.width, height: now.height },
+            values: { tile: cell.dataset.key, row: now.row, col: now.col, width: now.width, height: now.height },
             headers: { "X-CSRFToken": grid.querySelector("[name=csrfmiddlewaretoken]").value },
         });
     }

@@ -31,9 +31,10 @@ from lfs.manage.dashboard.tiles import (
 
 class ShownTile(TypedDict):
     """A tile with the data of its snippet, the row and column of its top left cell, the number of columns and rows
-    it takes, and which of its side edges can be dragged in the customize mode: those over which it can grow, and
-    both when it is wider than one column and can shrink; a tile one column wide has no edge at the border of the
-    grid. The bottom edge can always be dragged, as a tile can grow or shrink by rows."""
+    it takes, and which of its edges can be dragged in the customize mode: the side edges over which it can grow,
+    and both when it is wider than one column and can shrink; a tile one column wide has no edge at the border of
+    the grid. Likewise the top edge, except for a tile one row high in the first row. The bottom edge can always be
+    dragged, as the grid grows downward."""
 
     tile: Tile
     data: Mapping[str, object]
@@ -43,6 +44,7 @@ class ShownTile(TypedDict):
     height: int
     start_edge: bool
     end_edge: bool
+    top_edge: bool
 
 
 class SwitchedTile(TypedDict):
@@ -66,6 +68,7 @@ def _grid(request: HttpRequest, editing: bool) -> dict[str, object]:
             "height": p.height,
             "start_edge": p.col > 0 or p.width > 1,
             "end_edge": p.col + p.width < COLUMNS or p.width > 1,
+            "top_edge": p.row > 0 or p.height > 1,
         }
         for p in layout
     ]
@@ -130,9 +133,10 @@ def move(request: HttpRequest) -> HttpResponse:
 @permission_required("core.manage_shop")
 @require_POST
 def resize(request: HttpRequest) -> HttpResponse:
-    """Lets the posted ``tile`` start at the column ``col`` and take ``width`` columns and ``height`` rows (see
-    ``resize_tile``) and returns the grid of the customize mode. A tile the user does not see, cells outside the grid
-    or a height that is not 1 to ``MAX_HEIGHT`` are refused with 400."""
+    """Lets the posted ``tile`` take ``width`` columns from the column ``col`` and ``height`` rows, from the row
+    ``row`` when posted (the top edge) or else from its own (see ``resize_tile``), and returns the grid of the
+    customize mode. A tile the user does not see, cells outside the grid or a height that is not 1 to ``MAX_HEIGHT``
+    are refused with 400."""
     try:
         resize_tile(
             request.user,
@@ -140,6 +144,7 @@ def resize(request: HttpRequest) -> HttpResponse:
             int(request.POST["col"]),
             int(request.POST["width"]),
             int(request.POST["height"]),
+            int(request.POST["row"]) if "row" in request.POST else None,
         )
     except (KeyError, ValueError):
         return HttpResponseBadRequest("Invalid resize of a dashboard tile")
