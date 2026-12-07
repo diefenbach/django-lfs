@@ -9,8 +9,9 @@ Property Groups
 This section describes the management interface for property groups (``Properties / Property Groups``). A property
 group bundles properties; products get the properties of the groups they belong to.
 
-On the left are all property groups in alphabetical order, searchable by name; on the right the selected group with
-its tabs.
+On the left are all property groups in alphabetical order, each with its number of properties and of products; on
+the right the selected group with its tabs. The search finds groups by name. The filter below it shows only the
+groups without products or those without properties. Search and filter stay while you move between groups and tabs.
 
 Site Actions
 ============

@@ -1,4 +1,5 @@
 import json
+from urllib.parse import urlencode
 from typing import Dict, List, Tuple, Any, Optional
 
 from django.contrib import messages
@@ -6,7 +7,8 @@ from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.auth.decorators import permission_required
 from django.contrib.messages.views import SuccessMessageMixin
 from django.core.paginator import Paginator
-from django.db.models import Q
+from django.db.models import Count, OuterRef, Q, QuerySet, Subquery
+from django.db.models.functions import Coalesce
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
@@ -20,6 +22,21 @@ from lfs.core.utils import LazyEncoder
 from lfs.core.signals import product_removed_property_group
 from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
 from lfs.manage.property_groups.forms import PropertyGroupForm
+
+# The filters of the group list beside the property group pages, by the value of its ``show`` parameter.
+PROPERTY_GROUP_FILTERS: Dict[str, Q] = {
+    "without_products": Q(product_count=0),
+    "without_properties": Q(property_count=0),
+}
+
+
+def _count_of(rows: QuerySet, group_field: str) -> Coalesce:
+    """Return an expression that counts the ``rows`` of a group, as a subquery: ``rows`` link to the group through
+    ``group_field``, which matches the outer group by ``OuterRef``.
+
+    Subqueries keep the two counts of a group apart; two joins would multiply its products by its properties."""
+    rows = rows.filter(**{group_field: OuterRef("pk")}).order_by().values(group_field)
+    return Coalesce(Subquery(rows.annotate(n=Count("pk")).values("n")), 0)
 
 
 class ManagePropertyGroupsView(PermissionRequiredMixin, RedirectView):
@@ -52,15 +69,21 @@ class PropertyGroupTabMixin:
         """Gets the PropertyGroup object."""
         return get_object_or_404(PropertyGroup, pk=self.kwargs["id"])
 
-    def get_property_groups_queryset(self):
-        """Returns filtered PropertyGroups based on search parameter."""
-        queryset = PropertyGroup.objects.all().order_by("name")
+    def get_property_groups_queryset(self) -> "QuerySet[PropertyGroup]":
+        """Return the groups of the sidebar by name, matching the search query (``q``, in the name) and the filter
+        (``show``, see ``PROPERTY_GROUP_FILTERS``; an unknown one is ignored), each with the numbers of its
+        properties (``property_count``) and products (``product_count``)."""
+        queryset = PropertyGroup.objects.annotate(
+            property_count=_count_of(GroupsPropertiesRelation.objects.all(), "group"),
+            product_count=_count_of(PropertyGroup.products.through.objects.all(), "propertygroup"),
+        )
         search_query = self.request.GET.get("q", "").strip()
-
         if search_query:
             queryset = queryset.filter(name__icontains=search_query)
-
-        return queryset
+        lookup = PROPERTY_GROUP_FILTERS.get(self.request.GET.get("show", ""))
+        if lookup is not None:
+            queryset = queryset.filter(lookup)
+        return queryset.order_by("name", "pk")
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
         """Extends context with tab navigation and PropertyGroup."""
@@ -81,37 +104,32 @@ class PropertyGroupTabMixin:
         )
         return ctx
 
+    def _list_query(self) -> str:
+        """Return the query string (with ``?``) that keeps the search and the filter of the sidebar, or ``""``."""
+        params = {key: self.request.GET.get(key, "").strip() for key in ("q", "show")}
+        params = {key: value for key, value in params.items() if value}
+        return "?" + urlencode(params) if params else ""
+
     def _get_tabs(self, property_group: PropertyGroup) -> List[Tuple[str, str]]:
-        """Creates tab navigation URLs with search parameter."""
-        search_query = self.request.GET.get("q", "").strip()
-
-        data_url = reverse("lfs_manage_property_group", args=[property_group.pk])
-        products_url = reverse("lfs_manage_property_group_products", args=[property_group.pk])
-        properties_url = reverse("lfs_manage_property_group_properties", args=[property_group.pk])
-
-        # Add search parameter if present
-        if search_query:
-            from urllib.parse import urlencode
-
-            query_params = urlencode({"q": search_query})
-            data_url += "?" + query_params
-            products_url += "?" + query_params
-            properties_url += "?" + query_params
-
-        tabs = [
-            ("data", data_url),
-            ("products", products_url),
-            ("properties", properties_url),
+        """Returns the key and URL of each tab, keeping the search and the filter of the sidebar."""
+        suffix = self._list_query()
+        return [
+            (key, reverse(url_name, args=[property_group.pk]) + suffix)
+            for key, url_name in [
+                ("data", "lfs_manage_property_group"),
+                ("products", "lfs_manage_property_group_products"),
+                ("properties", "lfs_manage_property_group_properties"),
+            ]
         ]
 
-        return tabs
-
     def _get_navigation_context(self, property_group: PropertyGroup) -> Dict[str, Any]:
-        """Returns navigation context data."""
+        """Return the sidebar's groups, its search, its filter and the query string its links keep."""
         return {
             "property_group": property_group,
             "property_groups": self.get_property_groups_queryset(),
             "search_query": self.request.GET.get("q", ""),
+            "show": self.request.GET.get("show", ""),
+            "list_query": self._list_query(),
         }
 
 

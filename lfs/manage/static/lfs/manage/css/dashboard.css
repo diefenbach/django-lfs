@@ -207,6 +207,21 @@
     background-color: var(--bs-tertiary-bg);
 }
 
+/* The sidebar of the customize mode is never higher than the window (as its aside is at least): in a low window its
+   list of switches scrolls, while the title and Done stay in view. A sidebar higher than the window would be pushed
+   up by the end of its aside and jump down when a switched-on tile makes the grid longer, so another switch would lie
+   under the pointer. */
+.dashboard-sidebar-panel {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 9rem);
+}
+
+.dashboard-sidebar-list {
+    min-height: 0;
+    overflow-y: auto;
+}
+
 /* The sidebar slides in from the right when the customize mode opens and out again on Done. It slides by its
    margin, which gives the grid the room of the sidebar (its 20rem and the gap of 1.5rem), so the tiles grow and
    shrink along with it. */

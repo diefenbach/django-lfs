@@ -7,6 +7,8 @@ from html.parser import HTMLParser
 
 import pytest
 from django.contrib.messages import get_messages
+from django.db import connection
+from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 
 from lfs.catalog.models import (
@@ -76,6 +78,142 @@ class TestStartAndList:
         response = manager.get(reverse("lfs_manage_property", kwargs={"id": colour.id}), {"q": "farb"})
 
         assert list(response.context["properties"]) == [colour]
+
+
+def sidebar_entry(response, property: Property) -> str:
+    """Return the HTML of the property's entry in the sidebar list."""
+    match = re.search(rf'<a [^>]*id="sidebar-property-{property.id}".*?</a>', response.content.decode(), re.S)
+    assert match, f"{property.name} is not in the sidebar"
+    return match.group(0)
+
+
+def usage(entry: str) -> str:
+    """Return the numbers of groups and products an entry of the sidebar names, from the element with a tooltip."""
+    match = re.search(r'<span class="lfs-property-usage" title="[^"]+">(.*?)</span>', entry, re.S)
+    assert match, "the entry names no numbers of groups and products"
+    return " ".join(match.group(1).split())
+
+
+def product(name: str) -> Product:
+    """Create a product with the given name."""
+    return Product.objects.create(name=name, slug=name.lower().replace(" ", "-"))
+
+
+def listed(response) -> list[str]:
+    """Return the names of the properties the sidebar lists."""
+    return [p.name for p in response.context["properties"]]
+
+
+class TestSidebar:
+    """The sidebar shows what tells properties apart and filters them by use, type and whether a group uses them."""
+
+    def test_an_entry_shows_title_type_uses_and_numbers_of_groups_and_products(self, manager):
+        size = Property.objects.create(
+            name="Shoe size", title="Größe", type=PROPERTY_SELECT_FIELD, variants=True, filterable=True
+        )
+        sneaker = product("Sneaker")
+        group_with("Shoes", size, sneaker, product("Sandal"))
+        group_with("Boots", size, sneaker)
+
+        entry = sidebar_entry(manager.get(reverse("lfs_manage_property", kwargs={"id": size.id})), size)
+
+        assert "Shoe size" in entry
+        assert "Größe" in entry
+        assert ">Select<" in entry
+        assert 'title="For Variants"' in entry
+        assert 'title="Filterable"' in entry
+        assert 'title="Configurable"' not in entry
+        assert 'title="Display on product"' not in entry
+        # The sneaker is in both groups and counts once.
+        assert usage(entry) == "2 groups · 2 products"
+
+    def test_an_entry_counts_one_group_and_one_product_in_the_singular(self, manager):
+        size = Property.objects.create(name="Size")
+        group_with("Shoes", size, product("Sneaker"))
+
+        entry = sidebar_entry(manager.get(reverse("lfs_manage_property", kwargs={"id": size.id})), size)
+
+        assert usage(entry) == "1 group · 1 product"
+
+    def test_an_entry_shows_the_title_only_when_it_differs_from_the_name(self, manager):
+        width = Property.objects.create(name="Width", title="Width", type=PROPERTY_NUMBER_FIELD, configurable=True)
+
+        entry = sidebar_entry(manager.get(reverse("lfs_manage_property", kwargs={"id": width.id})), width)
+
+        assert entry.count("Width") == 1
+        assert ">Number<" in entry
+        assert 'title="Configurable"' in entry
+        assert usage(entry) == "0 groups · 0 products"
+
+    def test_search_by_title_finds_the_property(self, manager):
+        size = Property.objects.create(name="Shoe size", title="Größe")
+        other = Property.objects.create(name="Colour", title="Farbe")
+
+        response = manager.get(reverse("lfs_manage_property", kwargs={"id": other.id}), {"q": "größ"})
+
+        assert listed(response) == ["Shoe size"]
+        assert "Shoe size" in sidebar_entry(response, size)
+
+    @pytest.mark.parametrize(
+        "show, expected",
+        [
+            ("", ["Colour", "Material", "Size", "Weight"]),
+            ("variants", ["Size"]),
+            ("filterable", ["Colour", "Weight"]),
+            ("configurable", ["Material"]),
+            ("display_on_product", ["Weight"]),
+            ("text", ["Material"]),
+            ("number", ["Weight"]),
+            ("select", ["Colour", "Size"]),
+            ("without_products", ["Material", "Size", "Weight"]),
+            ("unused", ["Colour", "Material", "Size", "Weight"]),
+            ("nonsense", ["Colour", "Material", "Size", "Weight"]),
+        ],
+    )
+    def test_the_filter_lists_the_matching_properties(self, manager, show: str, expected: list[str]):
+        colour = Property.objects.create(name="Colour", type=PROPERTY_SELECT_FIELD, filterable=True)
+        size = Property.objects.create(name="Size", type=PROPERTY_SELECT_FIELD, variants=True)
+        Property.objects.create(name="Material", type=PROPERTY_TEXT_FIELD, configurable=True)
+        Property.objects.create(name="Weight", type=PROPERTY_NUMBER_FIELD, filterable=True, display_on_product=True)
+        Property.objects.create(name="Local", local=True, filterable=True)
+        group_with("Shirts", colour, product("Polo shirt"))
+        # Size is in a group, but the group has no products.
+        group_with("Shoes", size)
+
+        response = manager.get(reverse("lfs_manage_property", kwargs={"id": colour.id}), {"show": show})
+
+        assert listed(response) == expected
+
+    def test_with_a_filter_the_open_property_stays_highlighted_and_links_keep_the_filter(self, manager):
+        colour = Property.objects.create(name="Colour", filterable=True)
+        volume = Property.objects.create(name="Volume", filterable=True)
+
+        response = manager.get(
+            reverse("lfs_manage_property", kwargs={"id": colour.id}), {"show": "filterable", "q": "o"}
+        )
+
+        assert "active" in sidebar_entry(response, colour).split(">")[0]
+        assert "active" not in sidebar_entry(response, volume).split(">")[0]
+        assert 'href="{}?q=o&amp;show=filterable"'.format(
+            reverse("lfs_manage_property", kwargs={"id": volume.id})
+        ) in sidebar_entry(response, volume)
+        assert all(url.endswith("?q=o&show=filterable") for _, url in response.context["tabs"])
+        assert '<option value="filterable" selected>' in response.content.decode()
+
+    def test_the_number_of_queries_does_not_grow_with_the_number_of_properties(self, manager):
+        def queries_for(count: int) -> int:
+            Property.objects.all().delete()
+            group = PropertyGroup.objects.create(name=f"Group {count}")
+            group.products.add(product(f"Lamp {count}"), product(f"Table {count}"))
+            properties = [Property.objects.create(name=f"P{i}", title=f"T{i}", filterable=True) for i in range(count)]
+            for property in properties:
+                GroupsPropertiesRelation.objects.create(group=group, property=property)
+            url = reverse("lfs_manage_property", kwargs={"id": properties[0].id})
+            with CaptureQueriesContext(connection) as queries:
+                manager.get(url)
+            return len(queries)
+
+        assert queries_for(10) == queries_for(50)
 
 
 class TestAdd:

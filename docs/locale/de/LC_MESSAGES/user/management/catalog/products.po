@@ -652,6 +652,17 @@ msgstr ""
 "der Shop darauf hin. Klicken Sie zum Speichern auf ``Ansichtsart für "
 "Varianten ändern``."
 
+msgid ""
+"In the list each variant shows the values of the properties that tell the"
+" variants apart and its price; a variant with a name of its own that "
+"differs from the product's name shows it in a small line below the "
+"values."
+msgstr ""
+"In der Liste zeigt jede Variante die Werte der Eigenschaften, in denen sich "
+"die Varianten unterscheiden, und ihren Preis; eine Variante mit einem "
+"eigenen Namen, der vom Namen des Produkts abweicht, zeigt ihn in einer "
+"kleinen Zeile unter den Werten."
+
 msgid "Properties tab"
 msgstr "Tab Eigenschaften"
 

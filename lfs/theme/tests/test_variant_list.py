@@ -98,12 +98,30 @@ def test_the_variants_have_no_name_column_when_their_names_are_the_parents(clien
     assert texts(html, "variant-head") == ["Colour Price"]
 
 
-def test_the_variants_show_their_names_when_these_differ(client, shirt):
-    Product.objects.filter(parent=shirt).update(active_name=True)
+def test_a_variant_with_its_own_name_shows_it_below_its_values(client, shirt):
+    """The name is a line in the row, not a column: the columns are for the properties."""
+    Product.objects.filter(slug="red").update(active_name=True, name="%P in red")
+    Product.objects.filter(slug="green").update(active_name=True)
 
     html = variant_list(client)
 
-    assert texts(html, "variant-values") == ["Name Red shirt Colour Red", "Name Green shirt Colour Green"]
+    assert texts(html, "variant-values") == ["Colour Red Shirt in red", "Colour Green Green shirt"]
+    assert texts(html, "variant-name") == ["Shirt in red", "Green shirt"]
+    assert texts(html, "variant-head") == ["Colour Price"]
+
+
+def test_variants_without_an_own_name_show_no_name(client, shirt):
+    assert texts(variant_list(client), "variant-name") == []
+
+
+def test_a_variant_whose_own_name_is_the_parents_shows_no_name(client, shirt):
+    """Repeating the product's title in a row tells nothing apart."""
+    Product.objects.filter(slug="red").update(active_name=True, name="%P")
+    Product.objects.filter(slug="green").update(active_name=True)
+
+    html = variant_list(client)
+
+    assert texts(html, "variant-values") == ["Colour Red", "Colour Green Green shirt"]
 
 
 def test_the_shown_variant_is_checked_and_all_variants_can_be_chosen(client, shirt):

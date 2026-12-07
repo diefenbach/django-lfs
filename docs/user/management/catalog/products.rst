@@ -290,6 +290,9 @@ Display type
     per property; if the customer selects a combination that does not exist, the shop says so. Click ``Change
     variant display type`` to save.
 
+    In the list each variant shows the values of the properties that tell the variants apart and its price; a variant
+    with a name of its own that differs from the product's name shows it in a small line below the values.
+
 .. _products_management_properties:
 
 .. rst-class:: lfs-tab
