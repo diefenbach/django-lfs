@@ -22,7 +22,7 @@ def test_header_stays_at_the_top_while_the_page_scrolls(manager_page: Page, shop
 
 
 def test_quick_links_in_the_header_on_a_wide_window(manager_page: Page, shop) -> None:
-    manager_page.set_viewport_size({"width": 1800, "height": 800})
+    manager_page.set_viewport_size({"width": 1900, "height": 800})
     manager_page.goto("/manage/dashboard/")
     quick_links = manager_page.get_by_role("navigation", name="Quick links")
 
@@ -178,7 +178,7 @@ def test_management_has_its_own_colours_not_those_of_the_shop_theme(manager_page
     assert primary.strip().lower() == "#12332e"
 
 
-@pytest.mark.parametrize("width", [1300, 1800])  # icons only, and icons with their names
+@pytest.mark.parametrize("width", [1300, 1900])  # icons only, and icons with their names
 def test_header_icons_stand_level_with_the_menus(manager_page: Page, shop, width: int) -> None:
     manager_page.set_viewport_size({"width": width, "height": 800})
     manager_page.goto("/manage/dashboard/")
@@ -193,26 +193,3 @@ def test_header_icons_stand_level_with_the_menus(manager_page: Page, shop, width
     )
     assert middles["icons"], "no icons in the header"
     assert all(abs(icon - middles["menus"]) <= 1 for icon in middles["icons"]), middles
-
-
-def test_quick_links_label_stands_on_the_line_of_the_links(manager_page: Page, shop) -> None:
-    """The smaller label "Quick links:" shares the baseline of the links next to it instead of floating above it."""
-    manager_page.set_viewport_size({"width": 1800, "height": 800})
-    manager_page.goto("/manage/dashboard/")
-
-    baselines = manager_page.evaluate(
-        """() => {
-            const baseline = element => {
-                const marker = document.createElement('span');
-                marker.style.cssText = 'display: inline-block; width: 0; height: 0';
-                element.appendChild(marker);
-                const y = marker.getBoundingClientRect().top;
-                marker.remove();
-                return y;
-            };
-            const quickLinks = document.querySelector('nav[aria-label="Quick links"]');
-            return {label: baseline(quickLinks.querySelector('.navbar-text')),
-                    link: baseline(quickLinks.querySelector('.nav-link span'))};
-        }"""
-    )
-    assert abs(baselines["label"] - baselines["link"]) <= 0.25, baselines

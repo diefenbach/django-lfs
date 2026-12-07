@@ -49,10 +49,10 @@
     }
 }
 
-// While the menus stand in one row but the window is narrower than 1700 pixels, Go to shop, the quick links, the help
+// While the menus stand in one row but the window is narrower than 1800 pixels, Go to shop, the quick links, the help
 // and the user menu show only their icons (their names are tooltips): with the names and a long shop name the German
-// header needs about 1650 pixels.
-@media (min-width: 992px) and (max-width: 1699.98px) {
+// header needs about 1650 pixels, and about 1730 with the wider fonts of Linux.
+@media (min-width: 992px) and (max-width: 1799.98px) {
     .lfs-header-label {
         display: none;
     }

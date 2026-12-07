@@ -32,7 +32,7 @@ Help
 User menu
     At the right edge, a person icon: ``Logout`` logs you out and leads to the shop.
 
-On a window from 1700 pixels wide the icons of ``Go to shop``, the quick links, the help and the user menu show
+On a window from 1800 pixels wide the icons of ``Go to shop``, the quick links, the help and the user menu show
 their names. On a narrower one they show only their icons, so the header fits; point at an icon to see its name. On
 a narrow window the header folds into a button that opens the menus and links, with their names.
 

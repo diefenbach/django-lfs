@@ -424,7 +424,7 @@
     --bs-navbar-nav-link-padding-x: 0.15rem;
   }
 }
-@media (min-width: 992px) and (max-width: 1699.98px) {
+@media (min-width: 992px) and (max-width: 1799.98px) {
   .lfs-header-label {
     display: none;
   }
