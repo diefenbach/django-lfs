@@ -4,6 +4,8 @@ products that can be added (search, category, paging), and saving the list as a 
 import re
 
 import pytest
+from django.db import connection
+from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 
 from lfs.catalog.models import Category, Product, ProductPropertyValue, Property, PropertyGroup, PropertyOption
@@ -19,6 +21,33 @@ def product(name: str, **kwargs) -> Product:
     """An active product, unless asked otherwise: the page offers only active products by default."""
     kwargs.setdefault("active", True)
     return Product.objects.create(name=name, slug=name.lower().replace(" ", "-"), **kwargs)
+
+
+def lamp_with_variants(*colours: str) -> list[Product]:
+    """A lamp with a variant of each colour (a select field property), each taking the lamp's name."""
+    lamp = Product.objects.create(
+        name="Lamp", slug=f"lamp-{Product.objects.count()}", active=True, sub_type=PRODUCT_WITH_VARIANTS
+    )
+    color, _ = Property.objects.get_or_create(
+        name="color", defaults={"title": "Colour", "type": PROPERTY_SELECT_FIELD, "variants": True}
+    )
+    group, _ = PropertyGroup.objects.get_or_create(name="Lamps")
+    group.products.add(lamp)
+    variants = []
+    for position, colour in enumerate(colours):
+        option = PropertyOption.objects.create(property=color, name=colour)
+        variant = Product.objects.create(
+            slug=f"{lamp.slug}-{position}", active=True, parent=lamp, sub_type=VARIANT, variant_position=position
+        )
+        ProductPropertyValue.objects.create(
+            product=variant,
+            property=color,
+            property_group=group,
+            value=str(option.id),
+            type=PROPERTY_VALUE_TYPE_VARIANT,
+        )
+        variants.append(variant)
+    return variants
 
 
 def entries() -> list[tuple[str, int]]:
@@ -79,26 +108,24 @@ class TestList:
 
     def test_variants_show_their_options(self, manager):
         """Variants that take their parent's name are told apart by their options, in both lists."""
-        lamp = product("Lamp", sub_type=PRODUCT_WITH_VARIANTS)
-        color = Property.objects.create(name="color", title="Colour", type=PROPERTY_SELECT_FIELD, variants=True)
-        group = PropertyGroup.objects.create(name="Lamps")
-        group.products.add(lamp)
-        for position, value in enumerate(["Red", "Blue"]):
-            option = PropertyOption.objects.create(property=color, name=value)
-            variant = product(f"lamp-{value}", parent=lamp, sub_type=VARIANT, variant_position=position)
-            ProductPropertyValue.objects.create(
-                product=variant,
-                property=color,
-                property_group=group,
-                value=str(option.id),
-                type=PROPERTY_VALUE_TYPE_VARIANT,
-            )
+        variant = lamp_with_variants("Red", "Blue")[-1]
         FeaturedProduct.objects.create(product=variant)
 
         html = manager.get(PAGE).content.decode()
 
         assert re.search(r"Colour: Red", html)
         assert re.search(r"Colour: Blue", html)  # in the list on the right
+
+    def test_the_options_of_more_variants_need_no_more_queries(self, manager):
+        lamp_with_variants("Red", "Blue")
+        with CaptureQueriesContext(connection) as two:
+            manager.get(PAGE)
+        lamp_with_variants(*(f"Colour {i}" for i in range(10)))
+        with CaptureQueriesContext(connection) as twelve:
+            html = manager.get(PAGE).content.decode()
+
+        assert "Colour: Colour 9" in html
+        assert len(twelve) == len(two)
 
     def test_search_finds_by_name_sku_and_a_variants_inherited_name_or_sku(self, manager):
         lamp = product("Lamp", sku="L-1", sub_type=PRODUCT_WITH_VARIANTS)
