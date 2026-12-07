@@ -31,18 +31,24 @@ def test_manager_changes_a_product_with_variants_to_a_standard_product_after_con
 
     form = manager_page.locator("#product-data-form")
     form.get_by_label("Type", exact=True).select_option(label="Standard")
+    # A mark on the loaded page: it is gone if the page is posted and loaded again before the dialog opens.
+    manager_page.evaluate("window.notReloaded = true")
     form.get_by_role("button", name="Save").click()
 
-    dialog = manager_page.get_by_role("dialog", name="Change product type")
+    dialog = manager_page.locator("#lfs-modal-lg")
     expect(dialog).to_be_visible()
+    expect(dialog.locator(".modal-title")).to_have_text("Change product type")
+    assert manager_page.evaluate("window.notReloaded") is True
     expect(dialog).to_contain_text(
         "This product has 2 variants. They stay stored but are no longer shown in the shop; switching back to "
         '"Product with variants" shows them again.'
     )
 
-    # Cancelling stores nothing.
+    # Cancelling sends nothing: the page stays as it is, with the manager's choice.
     dialog.get_by_role("button", name="Cancel").click()
     expect(dialog).to_be_hidden()
+    assert manager_page.evaluate("window.notReloaded") is True
+    expect(form.get_by_label("Type", exact=True)).to_have_value(STANDARD_PRODUCT)
     lamp.refresh_from_db()
     assert lamp.sub_type == PRODUCT_WITH_VARIANTS
 

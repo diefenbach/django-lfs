@@ -301,16 +301,15 @@ class ProductDataView(PermissionRequiredMixin, ProductTabMixin, UpdateView):
 
     def form_valid(self, form):
         """Save the product, unless its type changes away from "Product with variants" while it has variants and
-        the manager has not confirmed that yet: then show the page again with the question, storing nothing.
+        the manager has not confirmed that: then show the page again with a hint, storing nothing.
 
-        The variants stay stored in any case, so switching back shows them again.
+        The page asks in a dialog before it sends such a change (ProductTypeChangeConfirmView); this check guards a
+        post without it. The variants stay stored in any case, so switching back shows them again.
         """
         if self._type_change_needs_confirmation(form):
             # The form changed the product in memory; the page around it shows the stored one.
             self.object = self.get_object()
-            return self.render_to_response(
-                self.get_context_data(form=form, type_change_variants=self.object.variants.count())
-            )
+            return self.render_to_response(self.get_context_data(form=form, type_change_unconfirmed=True))
         response = super().form_valid(form)
         messages.success(self.request, _("Product data has been saved."))
         return response
@@ -352,6 +351,21 @@ class ProductDataView(PermissionRequiredMixin, ProductTabMixin, UpdateView):
             url = reverse("lfs_product", kwargs={"slug": product.slug})
             return HttpResponseRedirect(url)
         return super().get(request, *args, **kwargs)
+
+
+class ProductTypeChangeConfirmView(PermissionRequiredMixin, TemplateView):
+    """Asks in the shared modal whether the type of a product with variants should change, naming the number of
+    its variants; its button submits the data tab's form with the confirmation."""
+
+    template_name = "manage/products/change_type.html"
+    permission_required = "core.manage_shop"
+
+    def get_context_data(self, **kwargs: Any) -> Dict[str, Any]:
+        """Add the product and the number of its variants."""
+        context = super().get_context_data(**kwargs)
+        product = get_object_or_404(Product, pk=self.kwargs["id"])
+        context.update(product=product, variants=product.variants.count())
+        return context
 
 
 class ProductStockView(PermissionRequiredMixin, ProductTabMixin, UpdateView):

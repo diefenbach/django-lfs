@@ -371,17 +371,45 @@ class TestChangingTheType:
     def test_a_variant_has_no_type_select(self, manager, variant_product):
         assert 'name="sub_type"' not in self.data_form(manager, variant_product)
 
-    @pytest.mark.parametrize("new", [STANDARD_PRODUCT, CONFIGURABLE_PRODUCT])
-    def test_switching_away_from_variants_asks_first_and_saves_nothing(self, manager, lamp, new):
-        response = self.post_type(manager, lamp, new, name="Renamed")
+    def test_the_form_of_a_product_with_variants_asks_before_the_type_changes(self, manager, lamp):
+        form = tag_attrs(self.data_form(manager, lamp), '<form id="product-data-form"')
 
-        assert response.status_code == 200
-        html = response.content.decode()
+        assert form["data-saved-sub-type"] == PRODUCT_WITH_VARIANTS
+        assert form["data-type-change-confirm-url"] == reverse("lfs_manage_product_type_change", kwargs={"id": lamp.id})
+
+    @pytest.mark.parametrize("sub_type", [STANDARD_PRODUCT, PRODUCT_WITH_VARIANTS])
+    def test_the_form_of_a_product_without_variants_does_not_ask(self, manager, shop, sub_type):
+        product = Product.objects.create(name="Spade", slug="spade", sub_type=sub_type)
+
+        form = tag_attrs(self.data_form(manager, product), '<form id="product-data-form"')
+
+        assert "data-type-change-confirm-url" not in form
+
+    def test_the_confirmation_names_the_variants_and_submits_the_data_form(self, manager, lamp):
+        html = manager.get(reverse("lfs_manage_product_type_change", kwargs={"id": lamp.id})).content.decode()
+
+        assert "Change product type" in html
         assert (
             "This product has 2 variants. They stay stored but are no longer shown in the shop; switching back to "
             '"Product with variants" shows them again.'
         ) in html
-        assert 'name="confirm_type_change"' in html
+        button = tag_attrs(html, '<button type="submit"')
+        assert (button["form"], button["name"], button["value"]) == ("product-data-form", "confirm_type_change", "1")
+
+    def test_the_confirmation_needs_the_permission_to_manage_the_shop(self, client, regular_user, lamp):
+        client.force_login(regular_user)
+
+        response = client.get(reverse("lfs_manage_product_type_change", kwargs={"id": lamp.id}))
+
+        assert response.status_code in (302, 403)
+        assert "variants" not in response.content.decode()
+
+    @pytest.mark.parametrize("new", [STANDARD_PRODUCT, CONFIGURABLE_PRODUCT])
+    def test_a_switch_away_from_variants_posted_without_confirmation_saves_nothing(self, manager, lamp, new):
+        response = self.post_type(manager, lamp, new, name="Renamed")
+
+        assert response.status_code == 200
+        html = response.content.decode()
         assert "Not saved yet: the change of the type needs your confirmation." in html
         lamp.refresh_from_db()
         assert (lamp.sub_type, lamp.name) == (PRODUCT_WITH_VARIANTS, "Lamp")

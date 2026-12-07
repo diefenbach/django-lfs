@@ -10,6 +10,7 @@ from .views import (
     ManageProductsView,
     NoProductsView,
     ProductDataView,
+    ProductTypeChangeConfirmView,
     ProductCategoriesView,
     ProductImagesView,
     ProductAttachmentsView,
@@ -48,6 +49,11 @@ urlpatterns = [
         "product/<int:id>/data/",
         ProductDataView.as_view(),
         name="lfs_manage_product_data",
+    ),
+    path(
+        "product/<int:id>/change-type/",
+        ProductTypeChangeConfirmView.as_view(),
+        name="lfs_manage_product_type_change",
     ),
     path(
         "product/<int:id>/categories/",

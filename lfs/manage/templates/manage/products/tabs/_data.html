@@ -1,7 +1,8 @@
 {% load i18n %}
 
 <div class="tab-pane show active" id="data-content" role="tabpanel" aria-labelledby="data-tab">
-    <form id="product-data-form" method="post" action="{% url 'lfs_manage_product_data' product.id %}{% if search_query %}?q={{ search_query|urlencode }}{% endif %}">
+    <form id="product-data-form" method="post" action="{% url 'lfs_manage_product_data' product.id %}{% if search_query %}?q={{ search_query|urlencode }}{% endif %}"
+          {% if form.sub_type and product.is_product_with_variants and product.variants.exists %}data-saved-sub-type="{{ product.sub_type }}" data-type-change-confirm-url="{% url 'lfs_manage_product_type_change' product.id %}"{% endif %}>
         {% csrf_token %}
         
         <fieldset class="mb-4 border border-dark rounded-2 px-3 py-1">
@@ -27,7 +28,7 @@
                         <div class="invalid-feedback d-block">
                             {{ form.sub_type.errors }}
                         </div>
-                    {% elif type_change_variants %}
+                    {% elif type_change_unconfirmed %}
                         {# Like a rejected save, so the save pill shows the values are not stored yet. #}
                         <div class="invalid-feedback d-block">
                             {% trans "Not saved yet: the change of the type needs your confirmation." %}
@@ -476,35 +477,16 @@
         {% include "manage/snippets/save_pill.html" %}
     </form>
     
-    {% if type_change_variants %}
-        {# The type changes away from "Product with variants": the manager confirms, which sends the form again. #}
-        <div class="modal" id="type-change-modal" tabindex="-1" aria-labelledby="type-change-modal-title">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="type-change-modal-title">{% trans "Change product type" %}</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="alert alert-warning">
-                            <i class="bi bi-exclamation-triangle me-2"></i>
-                            {% blocktrans count counter=type_change_variants %}This product has {{ counter }} variant. It stays stored but is no longer shown in the shop; switching back to "Product with variants" shows it again.{% plural %}This product has {{ counter }} variants. They stay stored but are no longer shown in the shop; switching back to "Product with variants" shows them again.{% endblocktrans %}
-                        </div>
-                        <div class="d-flex justify-content-start gap-2">
-                            <button type="submit" form="product-data-form" name="confirm_type_change" value="1" class="btn btn-primary">
-                                {% trans "Change type" %}
-                            </button>
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                                {% trans "Cancel" %}
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    {% if form.sub_type and product.is_product_with_variants and product.variants.exists %}
         <script>
-            document.addEventListener("DOMContentLoaded", () => {
-                bootstrap.Modal.getOrCreateInstance(document.getElementById("type-change-modal")).show();
+            // Changing the type of a product with variants asks first in the shared modal (shared.js opens it once
+            // the confirmation is loaded); its button submits this form again with confirm_type_change.
+            document.getElementById("product-data-form").addEventListener("submit", (event) => {
+                const form = event.target;
+                if (form.elements.sub_type.value === form.dataset.savedSubType) return;
+                if (event.submitter && event.submitter.name === "confirm_type_change") return;
+                event.preventDefault();
+                htmx.ajax("GET", form.dataset.typeChangeConfirmUrl, {target: "#modal-body-lg", swap: "innerHTML"});
             });
         </script>
     {% endif %}
