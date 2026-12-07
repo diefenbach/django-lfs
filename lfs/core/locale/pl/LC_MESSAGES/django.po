@@ -5636,6 +5636,31 @@ msgid ""
 msgstr ""
 "Wpisz URL (https://…), ścieżkę w sklepie (/page/…) lub \"mailto:\" z adresem."
 
+#: manage/products/forms.py
+msgctxt "Product"
+msgid "Type"
+msgstr "Typ"
+
+#: manage/templates/manage/products/tabs/_data.html
+msgid "Not saved yet: the change of the type needs your confirmation."
+msgstr "Jeszcze nie zapisano: zmiana typu wymaga potwierdzenia."
+
+#: manage/templates/manage/products/change_type.html
+msgid "Change product type"
+msgstr "Zmień typ produktu"
+
+#: manage/templates/manage/products/change_type.html
+#, python-format
+msgid "This product has %(counter)s variant. It stays stored but is no longer shown in the shop; switching back to \"Product with variants\" shows it again."
+msgid_plural "This product has %(counter)s variants. They stay stored but are no longer shown in the shop; switching back to \"Product with variants\" shows them again."
+msgstr[0] "Ten produkt ma %(counter)s wariant. Pozostaje zapisany, ale nie jest już wyświetlany w sklepie; powrót do „Produkt z wariantami” wyświetli go ponownie."
+msgstr[1] "Ten produkt ma %(counter)s warianty. Pozostają zapisane, ale nie są już wyświetlane w sklepie; powrót do „Produkt z wariantami” wyświetli je ponownie."
+msgstr[2] "Ten produkt ma %(counter)s wariantów. Pozostają zapisane, ale nie są już wyświetlane w sklepie; powrót do „Produkt z wariantami” wyświetli je ponownie."
+
+#: manage/templates/manage/products/change_type.html
+msgid "Change type"
+msgstr "Zmień typ"
+
 #, python-format
 
 #: manage/templates/manage/dashboard/tiles/out_of_stock.html:8

@@ -4,6 +4,13 @@ HISTORY
 1.10.1 (unreleased)
 ===================
 
+Added
+
+* Management: the type of a product (Standard, Product with variants, Configurable product) can be changed on its
+  Data tab. Nothing is deleted: the variants of a product with variants stay stored, and switching back shows them
+  again. Before the type of a product with variants changes, the manager confirms it in a dialog that names the
+  number of variants.
+
 Changed
 
 * Management: the dashboard tile ``Out of stock`` is shown also when no product manages its stock amount, and then
@@ -13,12 +20,20 @@ Changed
   shop theme.
 * Management: on a window from 1800 pixels wide the header shows the names of ``Go to shop``, the quick links, the
   help and the user menu again next to their icons; narrower windows keep only the icons.
+* Shop: the variants of a product that is no longer a product with variants are not shown, found or sold: their
+  pages are not found, they cannot be added to the cart, the topseller portlet leaves them out, and the search no
+  longer finds the product through their texts. One already in a cart is left out of the cart and the order, as
+  the item of an inactive product is.
+* The featured products portlet leaves out inactive products (and variants of a product that is no longer a product
+  with variants).
 * Management: the product list beside the product pages shows 50 products at a time and loads the next ones when
   the list is scrolled to its end, and loads the variants of a product when its arrow is clicked. Pages of shops
   with many products open faster.
 
 Fixed
 
+* Shop: a variant in the cart whose product was deactivated is left out of the cart and the order; before, it could
+  still be ordered.
 * Management: on the Topseller and Featured Products pages, adding or removing products updates both lists at once:
   an added product leaves the products list and a removed one comes back, and the products list keeps its search
   and category filter. Before, only the right list changed until the page was reloaded.
