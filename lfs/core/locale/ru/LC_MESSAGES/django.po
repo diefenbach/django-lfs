@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 22:42+0100\n"
+"POT-Creation-Date: 2026-12-07 22:52+0100\n"
 "PO-Revision-Date: 2010-03-05 12:31+0300\n"
 "Last-Translator: Konstantin Sharikov <sharikovkv@gmail.com>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -394,7 +394,7 @@ msgid "Your unique article number of the product."
 msgstr "Ваш уникальный артикул товара."
 
 #: catalog/models.py:641 catalog/models.py:645 catalog/models.py:2424
-#: catalog/models.py:2598 criteria/models.py:440
+#: catalog/models.py:2598 criteria/models.py:441
 #: manage/templates/manage/carts/cart.html:176
 #: manage/templates/manage/customers/tabs/_data.html:131
 #: manage/templates/manage/orders/order.html:295
@@ -516,19 +516,19 @@ msgstr "Упаковочная единица"
 msgid "Static block"
 msgstr "Статичный блок"
 
-#: catalog/models.py:716 criteria/models.py:811 settings.py:91
+#: catalog/models.py:716 criteria/models.py:814 settings.py:91
 msgid "Weight"
 msgstr "вес"
 
-#: catalog/models.py:717 criteria/models.py:588 settings.py:88
+#: catalog/models.py:717 criteria/models.py:591 settings.py:88
 msgid "Height"
 msgstr "Высота"
 
-#: catalog/models.py:718 criteria/models.py:630 settings.py:89
+#: catalog/models.py:718 criteria/models.py:633 settings.py:89
 msgid "Length"
 msgstr "Длина"
 
-#: catalog/models.py:719 criteria/models.py:853 settings.py:90
+#: catalog/models.py:719 criteria/models.py:856 settings.py:90
 msgid "Width"
 msgstr "Ширина"
 
@@ -1086,19 +1086,19 @@ msgstr "Содержит"
 msgid "%(name)s: %(operator)s %(value)s"
 msgstr "%(name)s: %(operator)s %(value)s"
 
-#: criteria/models.py:482
+#: criteria/models.py:483
 msgid "CLAG"
 msgstr "Обхват плюс длина"
 
-#: criteria/models.py:537 manage/shop/forms.py:90
+#: criteria/models.py:538 manage/shop/forms.py:90
 msgid "Countries"
 msgstr "Страны"
 
-#: criteria/models.py:672
+#: criteria/models.py:675
 msgid "Payment methods"
 msgstr "Способы оплаты"
 
-#: criteria/models.py:739
+#: criteria/models.py:742
 msgid "Shipping methods"
 msgstr "Способы доставки"
 
@@ -1397,8 +1397,8 @@ msgid "Customer tax has been saved."
 msgstr "Налог клиента сохранён."
 
 #: manage/customer_taxes/views.py:142 manage/discounts/views.py:147
-#: manage/payment_methods/views.py:148 manage/payment_methods/views.py:384
-#: manage/shipping_methods/views.py:145 manage/shipping_methods/views.py:379
+#: manage/payment_methods/views.py:147 manage/payment_methods/views.py:384
+#: manage/shipping_methods/views.py:145 manage/shipping_methods/views.py:378
 msgid "Criteria have been saved."
 msgstr "Критерии сохранены."
 
@@ -1755,39 +1755,39 @@ msgstr "Страница создана."
 msgid "Page has been deleted."
 msgstr "Страница удалена."
 
-#: manage/payment_methods/views.py:122
+#: manage/payment_methods/views.py:121
 msgid "Payment method has been saved."
 msgstr "Способ оплаты сохранен."
 
-#: manage/payment_methods/views.py:200 manage/shipping_methods/views.py:195
+#: manage/payment_methods/views.py:199 manage/shipping_methods/views.py:195
 msgid "Invalid price value"
 msgstr "Недопустимая цена"
 
-#: manage/payment_methods/views.py:204 manage/shipping_methods/views.py:199
+#: manage/payment_methods/views.py:203 manage/shipping_methods/views.py:199
 msgid "Price cannot be negative"
 msgstr "Цена не может быть отрицательной"
 
-#: manage/payment_methods/views.py:213 manage/shipping_methods/views.py:208
+#: manage/payment_methods/views.py:212 manage/shipping_methods/views.py:208
 msgid "Price has been added"
 msgstr "Цена добавлена."
 
-#: manage/payment_methods/views.py:223 manage/shipping_methods/views.py:218
+#: manage/payment_methods/views.py:222 manage/shipping_methods/views.py:218
 msgid "Prices have been deleted"
 msgstr "Цена удалена."
 
-#: manage/payment_methods/views.py:238 manage/shipping_methods/views.py:233
+#: manage/payment_methods/views.py:237 manage/shipping_methods/views.py:233
 msgid "Prices have been updated"
 msgstr "Цена обновлена."
 
-#: manage/payment_methods/views.py:266 manage/shipping_methods/views.py:261
+#: manage/payment_methods/views.py:265 manage/shipping_methods/views.py:261
 msgid "No action specified"
 msgstr "Действие не указано"
 
-#: manage/payment_methods/views.py:307
+#: manage/payment_methods/views.py:306
 msgid "Payment method has been created."
 msgstr "Способ оплаты создан."
 
-#: manage/payment_methods/views.py:333
+#: manage/payment_methods/views.py:332
 msgid "Payment method has been deleted."
 msgstr "способ оплаты сохранен."
 
@@ -2370,7 +2370,6 @@ msgstr "Добавить действие"
 #: manage/templates/manage/pages/delete_page.html:45
 #: manage/templates/manage/payment_methods/add_payment_method.html:19
 #: manage/templates/manage/payment_methods/delete_payment_method.html:42
-#: manage/templates/manage/payment_methods/payment_price_criteria.html:56
 #: manage/templates/manage/portlets/delete_portlet.html:36
 #: manage/templates/manage/portlets/portlet_add.html:31
 #: manage/templates/manage/portlets/portlet_edit.html:30
@@ -2922,6 +2921,7 @@ msgstr "Отменить"
 #: manage/templates/manage/products/tabs/_variants.html:197
 #: manage/templates/manage/snippets/save_pill.html:17
 #: manage/templates/manage/voucher/add_voucher_group.html:10
+msgctxt "button"
 msgid "Save"
 msgstr "Сохранить"
 
@@ -3720,7 +3720,6 @@ msgstr "Доставка"
 
 #: manage/templates/manage/orders/order.html:392
 #: manage/templates/manage/payment_methods/payment_method.html:30
-#: manage/templates/manage/payment_methods/payment_price_criteria.html:13
 msgid "Payment"
 msgstr "Оплата"
 
@@ -3833,22 +3832,6 @@ msgstr "Способы оплаты не найдены."
 #: manage/templates/manage/shipping_methods/shipping_method.html:60
 msgid "Prices"
 msgstr "Цены"
-
-#: manage/templates/manage/payment_methods/payment_price_criteria.html:20
-msgid "Price Criteria"
-msgstr "Критерии цены"
-
-#: manage/templates/manage/payment_methods/payment_price_criteria.html:27
-msgid "Back to Prices"
-msgstr "Назад к ценам"
-
-#: manage/templates/manage/payment_methods/payment_price_criteria.html:35
-msgid "Edit criteria for"
-msgstr "Править критерии для"
-
-#: manage/templates/manage/payment_methods/payment_price_criteria.html:51
-msgid "Save Criteria"
-msgstr "Сохранить критерии"
 
 #: manage/templates/manage/payment_methods/payment_price_criteria_modal.html:5
 #: manage/templates/manage/shipping_methods/shipping_price_criteria_modal.html:5

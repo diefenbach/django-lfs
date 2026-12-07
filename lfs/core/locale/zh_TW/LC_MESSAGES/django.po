@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS TRADITIONAL CHINESE\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 22:42+0100\n"
+"POT-Creation-Date: 2026-12-07 22:52+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FRANK FENG <fengxl@tiroxlab.com>\n"
 "Language-Team: GAVIN WU <gavin@tiroxlab.com>\n"
@@ -388,7 +388,7 @@ msgid "Your unique article number of the product."
 msgstr "您的商品統壹編號"
 
 #: catalog/models.py:641 catalog/models.py:645 catalog/models.py:2424
-#: catalog/models.py:2598 criteria/models.py:440
+#: catalog/models.py:2598 criteria/models.py:441
 #: manage/templates/manage/carts/cart.html:176
 #: manage/templates/manage/customers/tabs/_data.html:131
 #: manage/templates/manage/orders/order.html:295
@@ -510,19 +510,19 @@ msgstr "打包單位"
 msgid "Static block"
 msgstr "靜態板塊"
 
-#: catalog/models.py:716 criteria/models.py:811 settings.py:91
+#: catalog/models.py:716 criteria/models.py:814 settings.py:91
 msgid "Weight"
 msgstr "重量"
 
-#: catalog/models.py:717 criteria/models.py:588 settings.py:88
+#: catalog/models.py:717 criteria/models.py:591 settings.py:88
 msgid "Height"
 msgstr "高"
 
-#: catalog/models.py:718 criteria/models.py:630 settings.py:89
+#: catalog/models.py:718 criteria/models.py:633 settings.py:89
 msgid "Length"
 msgstr "長"
 
-#: catalog/models.py:719 criteria/models.py:853 settings.py:90
+#: catalog/models.py:719 criteria/models.py:856 settings.py:90
 msgid "Width"
 msgstr "寬"
 
@@ -1080,19 +1080,19 @@ msgstr "包含"
 msgid "%(name)s: %(operator)s %(value)s"
 msgstr "%(name)s：%(operator)s %(value)s"
 
-#: criteria/models.py:482
+#: criteria/models.py:483
 msgid "CLAG"
 msgstr "周長加長度"
 
-#: criteria/models.py:537 manage/shop/forms.py:90
+#: criteria/models.py:538 manage/shop/forms.py:90
 msgid "Countries"
 msgstr "國家"
 
-#: criteria/models.py:672
+#: criteria/models.py:675
 msgid "Payment methods"
 msgstr "支付方式"
 
-#: criteria/models.py:739
+#: criteria/models.py:742
 msgid "Shipping methods"
 msgstr "送貨方式"
 
@@ -1389,8 +1389,8 @@ msgid "Customer tax has been saved."
 msgstr "消費稅已經保存。"
 
 #: manage/customer_taxes/views.py:142 manage/discounts/views.py:147
-#: manage/payment_methods/views.py:148 manage/payment_methods/views.py:384
-#: manage/shipping_methods/views.py:145 manage/shipping_methods/views.py:379
+#: manage/payment_methods/views.py:147 manage/payment_methods/views.py:384
+#: manage/shipping_methods/views.py:145 manage/shipping_methods/views.py:378
 msgid "Criteria have been saved."
 msgstr "標準已保存。"
 
@@ -1735,39 +1735,39 @@ msgstr "頁面已創建。"
 msgid "Page has been deleted."
 msgstr "頁面已被刪除。"
 
-#: manage/payment_methods/views.py:122
+#: manage/payment_methods/views.py:121
 msgid "Payment method has been saved."
 msgstr "支付方式已被保存。"
 
-#: manage/payment_methods/views.py:200 manage/shipping_methods/views.py:195
+#: manage/payment_methods/views.py:199 manage/shipping_methods/views.py:195
 msgid "Invalid price value"
 msgstr "無效的價格"
 
-#: manage/payment_methods/views.py:204 manage/shipping_methods/views.py:199
+#: manage/payment_methods/views.py:203 manage/shipping_methods/views.py:199
 msgid "Price cannot be negative"
 msgstr "價格不能為負數"
 
-#: manage/payment_methods/views.py:213 manage/shipping_methods/views.py:208
+#: manage/payment_methods/views.py:212 manage/shipping_methods/views.py:208
 msgid "Price has been added"
 msgstr "價格已被添加。"
 
-#: manage/payment_methods/views.py:223 manage/shipping_methods/views.py:218
+#: manage/payment_methods/views.py:222 manage/shipping_methods/views.py:218
 msgid "Prices have been deleted"
 msgstr "價格已被刪除。"
 
-#: manage/payment_methods/views.py:238 manage/shipping_methods/views.py:233
+#: manage/payment_methods/views.py:237 manage/shipping_methods/views.py:233
 msgid "Prices have been updated"
 msgstr "價格已被更新。"
 
-#: manage/payment_methods/views.py:266 manage/shipping_methods/views.py:261
+#: manage/payment_methods/views.py:265 manage/shipping_methods/views.py:261
 msgid "No action specified"
 msgstr "未指定操作"
 
-#: manage/payment_methods/views.py:307
+#: manage/payment_methods/views.py:306
 msgid "Payment method has been created."
 msgstr "支付方式已創建。"
 
-#: manage/payment_methods/views.py:333
+#: manage/payment_methods/views.py:332
 msgid "Payment method has been deleted."
 msgstr "支付方式已被刪除。"
 
@@ -2349,7 +2349,6 @@ msgstr "添加菜單"
 #: manage/templates/manage/pages/delete_page.html:45
 #: manage/templates/manage/payment_methods/add_payment_method.html:19
 #: manage/templates/manage/payment_methods/delete_payment_method.html:42
-#: manage/templates/manage/payment_methods/payment_price_criteria.html:56
 #: manage/templates/manage/portlets/delete_portlet.html:36
 #: manage/templates/manage/portlets/portlet_add.html:31
 #: manage/templates/manage/portlets/portlet_edit.html:30
@@ -2894,6 +2893,7 @@ msgstr "復原"
 #: manage/templates/manage/products/tabs/_variants.html:197
 #: manage/templates/manage/snippets/save_pill.html:17
 #: manage/templates/manage/voucher/add_voucher_group.html:10
+msgctxt "button"
 msgid "Save"
 msgstr "保存"
 
@@ -3677,7 +3677,6 @@ msgstr "送貨"
 
 #: manage/templates/manage/orders/order.html:392
 #: manage/templates/manage/payment_methods/payment_method.html:30
-#: manage/templates/manage/payment_methods/payment_price_criteria.html:13
 msgid "Payment"
 msgstr "支付"
 
@@ -3786,22 +3785,6 @@ msgstr "未找到支付方式。"
 #: manage/templates/manage/shipping_methods/shipping_method.html:60
 msgid "Prices"
 msgstr "價格"
-
-#: manage/templates/manage/payment_methods/payment_price_criteria.html:20
-msgid "Price Criteria"
-msgstr "價格標準"
-
-#: manage/templates/manage/payment_methods/payment_price_criteria.html:27
-msgid "Back to Prices"
-msgstr "返回價格"
-
-#: manage/templates/manage/payment_methods/payment_price_criteria.html:35
-msgid "Edit criteria for"
-msgstr "修改標準"
-
-#: manage/templates/manage/payment_methods/payment_price_criteria.html:51
-msgid "Save Criteria"
-msgstr "保存標準"
 
 #: manage/templates/manage/payment_methods/payment_price_criteria_modal.html:5
 #: manage/templates/manage/shipping_methods/shipping_price_criteria_modal.html:5
