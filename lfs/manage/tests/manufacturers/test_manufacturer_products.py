@@ -135,7 +135,7 @@ class TestShown:
 
         assert re.search(rf'name="remove" value="{lamp.id}"', html)
         assert re.search(rf'name="add" value="{chair.id}"', html)
-        assert not re.search(r'name="(add|remove)"[^>]*checked', html)
+        assert not re.search(r'<input[^>]*name="(add|remove)"[^>]*checked', html)
 
     def test_the_lists_need_the_same_queries_for_10_and_50_products(self, manager, acme, other):
         def queries(count: int) -> int:
