@@ -40,12 +40,10 @@ def by_shown_name(products: QuerySet[Product]) -> QuerySet[Product]:
 
 
 class CategoryChoice(NamedTuple):
-    """A category to filter the products by: its level in the tree (0 at the top) and the names of its parent
-    categories, joined by " › "."""
+    """A category to filter the products by, with the names of its parent categories joined by " › "."""
 
     id: int
     name: str
-    level: int
     path: str
 
 
@@ -59,7 +57,7 @@ def category_choices() -> list[CategoryChoice]:
 
     def add(parent_id: int | None, parents: list[str]) -> None:
         for category in children[parent_id]:
-            choices.append(CategoryChoice(category.id, category.name, len(parents), " › ".join(parents)))
+            choices.append(CategoryChoice(category.id, category.name, " › ".join(parents)))
             add(category.id, [*parents, category.name])
 
     add(None, [])

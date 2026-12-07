@@ -471,34 +471,9 @@ tr.indented td:nth-child(2) {
   padding-left: 1.5rem;
 }
 
-#product-filters .ts-dropdown .option[data-level="1"] {
-  padding-left: 1.75rem;
-}
-#product-filters .ts-dropdown .option[data-level="2"] {
-  padding-left: 2.75rem;
-}
-#product-filters .ts-dropdown .option[data-level="3"] {
-  padding-left: 3.75rem;
-}
-#product-filters .ts-dropdown .option[data-level="4"] {
-  padding-left: 4.75rem;
-}
-#product-filters .ts-dropdown .option[data-level="5"] {
-  padding-left: 5.75rem;
-}
-#product-filters .ts-dropdown .option[data-level="6"] {
-  padding-left: 6.75rem;
-}
-#product-filters .ts-dropdown .category-path {
-  display: none;
+#product-filters .category-path {
   color: var(--bs-secondary-color);
   font-size: 0.875em;
-}
-#product-filters .ts-dropdown.searching .option {
-  padding-left: 0.75rem;
-}
-#product-filters .ts-dropdown.searching .category-path {
-  display: inline;
 }
 
 .image-grid {

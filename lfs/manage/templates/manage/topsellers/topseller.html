@@ -54,7 +54,7 @@
                                 <option value="All">{% trans "All Categories" %}</option>
                                 <option value="None" {% if category_filter == "None" %}selected{% endif %}>{% trans "No Category" %}</option>
                                 {% for category in categories %}
-                                    <option value="{{ category.id }}" data-level="{{ category.level }}" data-path="{{ category.path }}"{% if category_filter == category.id|stringformat:"s" %} selected{% endif %}>{{ category.name }}</option>
+                                    <option value="{{ category.id }}" data-path="{{ category.path }}"{% if category_filter == category.id|stringformat:"s" %} selected{% endif %}>{{ category.name }}</option>
                                 {% endfor %}
                             </select>
                         </div>
