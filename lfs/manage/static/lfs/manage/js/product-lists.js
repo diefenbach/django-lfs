@@ -346,21 +346,6 @@
         }
     }
 
-    /** On a product's tabs, let the tab and its cards reach the bottom of the window, above the fixed footer: the
-     * header above them is higher or lower with the width of the window, so no fixed height fits. */
-    function fitCards() {
-        document.querySelectorAll(".tab-content .product-list-card").forEach(function (card) {
-            const tab = card.closest(".tab-content");
-            const style = getComputedStyle(tab);
-            const footer = document.querySelector("footer.fixed-bottom");
-            const bottom = footer ? footer.getBoundingClientRect().top : window.innerHeight;
-            const below = parseFloat(style.paddingBottom) + parseFloat(style.borderBottomWidth);
-            const scroller = card.closest(".scrollable-content");
-            const top = card.getBoundingClientRect().top + (scroller ? scroller.scrollTop : 0);
-            card.style.height = bottom - top - below + "px";
-        });
-    }
-
     function init() {
         sortables.forEach(function (sortable) {
             sortable.destroy();
@@ -374,7 +359,6 @@
         }
         updateProducts(products, list);
         mark();
-        fitCards();
         sortables.push(create(products, { sort: false }));
         sortables.push(create(list, { sort: !unordered(list) }));
     }
@@ -409,8 +393,4 @@
     document.addEventListener("DOMContentLoaded", initCategoryFilter);
     document.addEventListener("htmx:beforeSwap", keepRemovedRows);
     document.addEventListener("htmx:afterSwap", init);
-    window.addEventListener("resize", function () {
-        fitCards();
-        document.querySelectorAll("#products-table, #sortable-table").forEach(addDropSpace);
-    });
 })();

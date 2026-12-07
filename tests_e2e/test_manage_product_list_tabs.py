@@ -8,7 +8,7 @@ from playwright.sync_api import Locator, Page, expect
 
 from lfs.catalog.models import Product, ProductAccessories
 from lfs.catalog.settings import VARIANT
-from tests_e2e.test_manage_product_lists import click_row, drag, move_to, names_shown, product, row, save
+from tests_e2e.test_manage_product_lists import click_row, drag, drop_at, move_to, names_shown, product, row, save
 
 DROP_TARGET = re.compile(r"\bdrop-target\b")
 
@@ -128,7 +128,12 @@ def test_an_accessory_dragged_out_is_removed_whatever_its_quantity(manager_page:
     manager_page.goto(f"/manage/product/{shown.id}/accessories/")
 
     quantity(manager_page, "Lamp").fill("")
-    drag(manager_page, row(picks(manager_page), "Lamp"), products(manager_page))
+    card = manager_page.locator("#offered-products").bounding_box()
+    assert card is not None
+    drop_at(
+        manager_page, row(picks(manager_page), "Lamp"), card["x"] + card["width"] / 2, card["y"] + card["height"] / 2
+    )
+    expect(row(products(manager_page), "Lamp")).to_be_visible()
     save(manager_page)
 
     assert quantities(shown) == [("Table", 1.0)]
