@@ -306,25 +306,25 @@ def test_filtering_the_products_keeps_the_unsaved_changes(manager_page: Page, li
     assert stored(list_page) == ["Lamp", "Apple"]
 
 
-def test_the_products_can_be_limited_to_active_ones_together_with_the_search(
-    manager_page: Page, list_page: ListPage
-) -> None:
+def test_the_products_are_limited_to_active_ones_until_switched_off(manager_page: Page, list_page: ListPage) -> None:
     product("Apple")
     Product.objects.create(name="Apricot", slug="apricot", active=False)
     product("Cherry")
     manager_page.goto(list_page.url)
+    expect(row(products(manager_page), "Apple")).to_be_visible()
+    expect(row(products(manager_page), "Apricot")).to_have_count(0)
 
     manager_page.get_by_role("searchbox").fill("Ap")
     expect(row(products(manager_page), "Cherry")).to_have_count(0)
-    manager_page.get_by_label("Only active products").check()
-
-    expect(row(products(manager_page), "Apricot")).to_have_count(0)
-    expect(row(products(manager_page), "Apple")).to_be_visible()
+    manager_page.get_by_label("Only active products").uncheck()
+    expect(row(products(manager_page), "Apricot")).to_be_visible()
     expect(row(products(manager_page), "Cherry")).to_have_count(0)
 
-    manager_page.get_by_role("searchbox").fill("")
-    expect(row(products(manager_page), "Cherry")).to_be_visible()
-    expect(row(products(manager_page), "Apricot")).to_have_count(0)
+    manager_page.reload()  # the address holds all filters
+    expect(manager_page.get_by_label("Only active products")).not_to_be_checked()
+    expect(manager_page.get_by_role("searchbox")).to_have_value("Ap")
+    expect(row(products(manager_page), "Apricot")).to_be_visible()
+    expect(row(products(manager_page), "Cherry")).to_have_count(0)
 
 
 def test_the_products_load_their_next_rows_when_scrolled_to_the_end(manager_page: Page, list_page: ListPage) -> None:

@@ -16,6 +16,8 @@ PAGE = reverse("lfs_manage_featured")
 
 
 def product(name: str, **kwargs) -> Product:
+    """An active product, unless asked otherwise: the page offers only active products by default."""
+    kwargs.setdefault("active", True)
     return Product.objects.create(name=name, slug=name.lower().replace(" ", "-"), **kwargs)
 
 
@@ -67,14 +69,25 @@ class TestList:
         assert list(manager.get(PAGE, {"featured_category_filter": lights.id}).context["page"]) == [desk_lamp]
         assert list(manager.get(PAGE, {"featured_category_filter": "None"}).context["page"]) == [chair]
 
-    def test_shows_only_active_products_when_asked(self, manager):
-        lamp, _ = product("Lamp", active=True), product("Chair", active=False)
+    def test_shows_only_active_products_by_default(self, manager):
+        lamp, _ = product("Lamp"), product("Chair", active=False)
 
-        page = manager.get(PAGE, {"featured_only_active": "1"}).context["page"]
-        everything = manager.get(PAGE).context["page"]
+        response = manager.get(PAGE)
 
-        assert list(page) == [lamp]
-        assert len(everything) == 2
+        assert list(response.context["page"]) == [lamp]
+        assert re.search(r'name="featured_only_active"[^>]*value="1"[^>]*checked', response.content.decode())
+
+    def test_shows_inactive_products_too_when_switched_off(self, manager):
+        """Switched off, the form sends only the hidden "0"; switched on, the checkbox's "1" comes after it."""
+        lamp, chair = product("Lamp"), product("Chair", active=False)
+
+        everything = manager.get(PAGE, {"featured_only_active": "0"}).context["page"]
+        kept = manager.get(PAGE, {"keep-filters": "1"}).context["page"]
+        active = manager.get(PAGE, {"featured_only_active": ["0", "1"]}).context["page"]
+
+        assert set(everything) == {lamp, chair}
+        assert set(kept) == {lamp, chair}
+        assert list(active) == [lamp]
 
     def test_only_active_products_stay_after_changes_and_paging(self, manager):
         for i in range(51):
