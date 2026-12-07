@@ -31,6 +31,8 @@ Changed
   edge of the header; the quick links are labelled "Quick links". The Shop menu no longer lists the Dashboard, which
   has its own link in the menu bar.
 * Management: the empty Topseller and Featured lists no longer show a hint; they are the space to drop products on.
+* Management: on the Topseller and Featured pages, the categories to filter the products by can be searched by name
+  (Tom Select), and the page reads them with one query instead of one per category.
 * Management: on the Topseller and Featured pages, the products are sorted by the name the shop shows, so variants
   that take their parent's name follow their parent instead of standing at the top; an icon tells the kind of product,
   and variants show their options. Variants right under their parent are indented, in the list too.
