@@ -2036,25 +2036,9 @@ msgstr "L'option a été supprimée."
 msgid "Accessories have been updated."
 msgstr "Les accessoires ont bien été mis a jour."
 
-#: manage/products/views.py:1071
-msgid "Accessories have been added."
-msgstr "Les accessoires ont bien été ajoutés."
-
-#: manage/products/views.py:1086
-msgid "Accessories have been removed."
-msgstr "Les accessoires ont bien été enlevés."
-
 #: manage/products/views.py:1205
 msgid "Related products have been updated."
 msgstr "Les produits connexes ont bien été actualisés."
-
-#: manage/products/views.py:1220
-msgid "Related products have been added."
-msgstr "Les produits connexes ont bien été ajoutés."
-
-#: manage/products/views.py:1230
-msgid "Related products have been removed."
-msgstr "Les produits connexes ont bien été enlevés."
 
 #: manage/products/views.py:1612 manage/property_groups/views.py:343
 msgid "Properties have been updated."
@@ -4158,27 +4142,12 @@ msgid ""
 msgstr ""
 "Les accessoires sont des produits qui peuvent être achetés avec ce produit."
 
-#: manage/templates/manage/products/tabs/_assigned_accessories.html:82
-msgid "No accessories assigned."
-msgstr "Aucun accessoire assigné."
-
-#: manage/templates/manage/products/tabs/_assigned_accessories.html:83
-msgid "Select products from the left panel and add them as accessories."
-msgstr ""
-"Sélectionnez des produits dans le panneau de gauche et ajoutez-les comme "
-"accessoires."
-
 #: manage/templates/manage/products/tabs/_assigned_accessories.html:92
 #: manage/templates/manage/products/tabs/_attachments.html:57
 #: manage/templates/manage/products/tabs/_images.html:73
 #: manage/templates/manage/static_blocks/tabs/_files.html:53
 msgid "Save Changes"
 msgstr "Enregistrer les modifications"
-
-#: manage/templates/manage/products/tabs/_assigned_accessories.html:98
-#: manage/templates/manage/products/tabs/_assigned_related.html:82
-msgid "Remove Selected"
-msgstr "Retirer la sélection"
 
 #: manage/templates/manage/products/tabs/_assigned_related.html:17
 #: portlet/templatetags/lfs_portlets_tags.py:93
@@ -4189,16 +4158,6 @@ msgstr "Produits connexes"
 msgid "Related products are shown to customers who view this product."
 msgstr ""
 "Les produits associés sont présentés aux clients qui consultent ce produit."
-
-#: manage/templates/manage/products/tabs/_assigned_related.html:72
-msgid "No related products assigned."
-msgstr "Aucun produit associé assigné."
-
-#: manage/templates/manage/products/tabs/_assigned_related.html:73
-msgid "Select products from the left panel and add them as related products."
-msgstr ""
-"Sélectionnez des produits dans le panneau de gauche et ajoutez-les comme "
-"produits associés."
 
 #: manage/templates/manage/products/tabs/_attachments.html:16
 #: manage/templates/manage/products/tabs/_images.html:32
@@ -4229,14 +4188,6 @@ msgstr "Ajouter des pièces jointes"
 #: manage/templates/manage/products/tabs/_attachments.html:84
 msgid "Upload attachments"
 msgstr "Téléverser des pièces jointes"
-
-#: manage/templates/manage/products/tabs/_available_accessories.html:108
-msgid "Add as Accessories"
-msgstr "Ajouter comme accessoires"
-
-#: manage/templates/manage/products/tabs/_available_related.html:108
-msgid "Add as Related"
-msgstr "Ajouter comme produits associés"
 
 #: manage/templates/manage/products/tabs/_categories.html:9
 msgid "Assigned categories"

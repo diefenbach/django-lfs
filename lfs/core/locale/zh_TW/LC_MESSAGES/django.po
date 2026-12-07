@@ -1869,25 +1869,9 @@ msgstr "選項已刪除。"
 msgid "Accessories have been updated."
 msgstr "配件已被更新。"
 
-#: manage/products/views.py:1071
-msgid "Accessories have been added."
-msgstr "配件已被添加。"
-
-#: manage/products/views.py:1086
-msgid "Accessories have been removed."
-msgstr "配件已被移除。"
-
 #: manage/products/views.py:1205
 msgid "Related products have been updated."
 msgstr "相關商品已被更新。"
-
-#: manage/products/views.py:1220
-msgid "Related products have been added."
-msgstr "相關商品已被添加。"
-
-#: manage/products/views.py:1230
-msgid "Related products have been removed."
-msgstr "相關商品已被移除。"
 
 #: manage/products/views.py:1612 manage/property_groups/views.py:343
 msgid "Properties have been updated."
@@ -3965,25 +3949,12 @@ msgid ""
 "Accessories are products that can be purchased together with this product."
 msgstr "配件是可以與此商品一起購買的商品。"
 
-#: manage/templates/manage/products/tabs/_assigned_accessories.html:82
-msgid "No accessories assigned."
-msgstr "未分配配件。"
-
-#: manage/templates/manage/products/tabs/_assigned_accessories.html:83
-msgid "Select products from the left panel and add them as accessories."
-msgstr "請在左側欄中選擇商品並將其添加為配件。"
-
 #: manage/templates/manage/products/tabs/_assigned_accessories.html:92
 #: manage/templates/manage/products/tabs/_attachments.html:57
 #: manage/templates/manage/products/tabs/_images.html:73
 #: manage/templates/manage/static_blocks/tabs/_files.html:53
 msgid "Save Changes"
 msgstr "保存更改"
-
-#: manage/templates/manage/products/tabs/_assigned_accessories.html:98
-#: manage/templates/manage/products/tabs/_assigned_related.html:82
-msgid "Remove Selected"
-msgstr "移除所選"
 
 #: manage/templates/manage/products/tabs/_assigned_related.html:17
 #: portlet/templatetags/lfs_portlets_tags.py:93
@@ -3993,14 +3964,6 @@ msgstr "相關商品"
 #: manage/templates/manage/products/tabs/_assigned_related.html:22
 msgid "Related products are shown to customers who view this product."
 msgstr "相關商品會顯示給正在瀏覽此商品的客戶。"
-
-#: manage/templates/manage/products/tabs/_assigned_related.html:72
-msgid "No related products assigned."
-msgstr "未分配相關商品。"
-
-#: manage/templates/manage/products/tabs/_assigned_related.html:73
-msgid "Select products from the left panel and add them as related products."
-msgstr "請在左側欄中選擇商品並將其添加為相關商品。"
 
 #: manage/templates/manage/products/tabs/_attachments.html:16
 #: manage/templates/manage/products/tabs/_images.html:32
@@ -4031,14 +3994,6 @@ msgstr "添加附件"
 #: manage/templates/manage/products/tabs/_attachments.html:84
 msgid "Upload attachments"
 msgstr "上傳附件"
-
-#: manage/templates/manage/products/tabs/_available_accessories.html:108
-msgid "Add as Accessories"
-msgstr "添加為配件"
-
-#: manage/templates/manage/products/tabs/_available_related.html:108
-msgid "Add as Related"
-msgstr "添加為相關商品"
 
 #: manage/templates/manage/products/tabs/_categories.html:9
 msgid "Assigned categories"

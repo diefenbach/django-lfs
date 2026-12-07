@@ -1,13 +1,78 @@
-// The products of the topseller and featured pages (product-lists.js). Rows dragged out of the list go to the top
-// of the products wherever they are dropped, so while they are over the products, the whole card is marked as the
-// place to drop them instead of showing a place among the rows.
-#products-list.drop-target {
+// The pages that pick products into a list (product-lists.js): topsellers, featured products, and a product's
+// accessories and related products. Both cards fill the screen below the filters.
+$lfs-footer-height: 34px; // the fixed footer of manage/base.html
+
+.product-list-card {
+    height: calc(100vh - 230px);
+}
+
+// On a product's tabs, the tab and its cards reach the bottom of the window, above the fixed footer: everything from
+// the main column down to the cards is a flex column whose last part takes the rest of the height. The cards stay high
+// enough for a few rows and the space to drop below them on small screens. The space below the tabs that other tabs
+// keep for the save pill would only make the page scroll; the pill floats over the cards instead of taking their
+// space when it appears.
+.lfs-products main:has(.product-list-card) {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: $lfs-footer-height !important;
+
+    > .padding-bottom-100,
+    .tab-content,
+    .tab-pane.active,
+    form[data-product-lists] {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
+        padding-bottom: 0;
+    }
+
+    form[data-product-lists] {
+        position: relative;
+
+        // One line, so that the columns are as high as the row instead of as their rows of products.
+        > .row {
+            flex: 1;
+            flex-wrap: nowrap;
+            min-height: 0;
+
+            > * {
+                display: flex;
+                flex-direction: column;
+            }
+        }
+
+        > .lfs-action-bar {
+            position: absolute;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            margin: 0;
+        }
+    }
+
+    .product-list-card {
+        flex: 1;
+        height: auto;
+        min-height: 20rem;
+    }
+}
+
+// Rows dropped in an unordered list (the products, related products) go to its top wherever they are dropped, so
+// while they are over it, the whole card is marked as the place to drop them instead of showing a place among the
+// rows.
+.product-list-card.drop-target {
     outline: 2px dashed var(--bs-primary);
     outline-offset: -2px;
 
-    #products-table .sortable-ghost {
+    tbody[data-unordered] .sortable-ghost {
         display: none;
     }
+}
+
+// The quantity of an accessory is part of the list only, not of the products to pick from.
+#offered-products .product-quantity {
+    display: none;
 }
 
 // A variant right under its parent, or under variants of it, is indented (product-lists.js).

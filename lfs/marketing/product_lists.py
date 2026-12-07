@@ -1,25 +1,26 @@
-"""Ordered lists of products that the shop manager picks by hand: topsellers and featured products.
+"""Lists of products that the shop manager picks by hand: topsellers, featured products, and a product's accessories
+and related products.
 
-Both lists store one entry per product with a position. The management saves a list as a whole: the products in their
-new order, from which entries are added, removed and renumbered (10, 20, 30, ...). Ids come from requests: they are
-checked first, and ``InvalidIds`` is raised without changing anything when one does not fit. The products to pick
-from are offered in the order of the names the shop shows (``by_shown_name``).
+Ordered lists store one entry per product with a position (``save_list``); related products are a set
+(``save_set``). The management saves a list as a whole: the products in their new order, from which entries are
+added, removed and renumbered (10, 20, 30, ...). Ids come from requests: they are checked first, and ``InvalidIds`` is
+raised without changing anything when one does not fit. The products to pick from are offered in the order of the
+names the shop shows (``by_shown_name``).
 """
 
 from collections import defaultdict
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Mapping
 from typing import NamedTuple
 
 from django.db import transaction
-from django.db.models import Case, F, QuerySet, Value, When
+from django.db.models import Case, F, Manager, QuerySet, Value, When
 from django.db.models.functions import Coalesce, Replace
 
-from lfs.catalog.models import Category, Product, ProductPropertyValue, PropertyOption
+from lfs.catalog.models import Category, Product, ProductAccessories, ProductPropertyValue, PropertyOption
 from lfs.catalog.settings import PROPERTY_VALUE_TYPE_VARIANT, VARIANT
 from lfs.marketing.models import FeaturedProduct, Topseller
 
-ProductList = type[Topseller] | type[FeaturedProduct]
-Entry = Topseller | FeaturedProduct
+Entry = Topseller | FeaturedProduct | ProductAccessories
 
 
 def by_shown_name(products: QuerySet[Product]) -> QuerySet[Product]:
@@ -116,25 +117,52 @@ def parse_ids(values: Iterable[object]) -> list[int]:
     return ids
 
 
-@transaction.atomic
-def save_list(
-    model: ProductList, product_ids: list[int], before_delete: Callable[[Entry], object] | None = None
-) -> None:
-    """Make the list hold exactly the given products in this order: entries of other products are removed
-    (``before_delete`` is called with each first), missing ones are added, and all get the positions 10, 20, 30, ...
-    Raises ``InvalidIds`` for an unknown product."""
+def _check_known(product_ids: list[int]) -> None:
+    """Raise ``InvalidIds`` when one of the ids is no product."""
     known = set(Product.objects.filter(pk__in=product_ids).values_list("pk", flat=True))
     unknown = [id_ for id_ in product_ids if id_ not in known]
     if unknown:
         raise InvalidIds(f"Unknown products: {unknown}")
 
-    entries = {entry.product_id: entry for entry in model.objects.all()}
-    for product_id, entry in entries.items():
+
+@transaction.atomic
+def save_list(
+    entries: Manager[Entry],
+    product_ids: list[int],
+    *,
+    field: str = "product",
+    values: Mapping[int, Mapping[str, object]] | None = None,
+    before_delete: Callable[[Entry], object] | None = None,
+) -> None:
+    """Make the list hold exactly the given products in this order: entries of other products are removed
+    (``before_delete`` is called with each first), missing ones are added, and all get the positions 10, 20, 30, ...
+
+    ``entries`` is the manager of the list's entries, e.g. ``Topseller.objects`` or a product's
+    ``productaccessories_product``, which creates new entries for that product. ``field`` names the foreign key of an
+    entry to its product; ``values`` gives further fields of the entries by product id. Raises ``InvalidIds`` for an
+    unknown product."""
+    _check_known(product_ids)
+    values = values or {}
+    stored = {getattr(entry, f"{field}_id"): entry for entry in entries.all()}
+    for product_id, entry in stored.items():
         if product_id not in product_ids:
             if before_delete:
                 before_delete(entry)
             entry.delete()
     for index, product_id in enumerate(product_ids):
-        entry = entries.get(product_id) or model(product_id=product_id)
-        entry.position = (index + 1) * 10
-        entry.save()
+        fields = {"position": (index + 1) * 10, **values.get(product_id, {})}
+        entry = stored.get(product_id)
+        if entry is None:
+            entries.create(**{f"{field}_id": product_id}, **fields)
+        else:
+            for name, value in fields.items():
+                setattr(entry, name, value)
+            entry.save()
+
+
+@transaction.atomic
+def save_set(products: Manager[Product], product_ids: list[int]) -> None:
+    """Make the many-to-many relation ``products`` (e.g. a product's ``related_products``) hold exactly the given
+    products. Raises ``InvalidIds`` for an unknown product."""
+    _check_known(product_ids)
+    products.set(product_ids)

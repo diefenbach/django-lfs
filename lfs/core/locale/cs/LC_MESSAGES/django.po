@@ -1879,25 +1879,9 @@ msgstr "Možnost byla smazána."
 msgid "Accessories have been updated."
 msgstr "Příslušenství bylo aktualizováno"
 
-#: manage/products/views.py:1071
-msgid "Accessories have been added."
-msgstr "Přislušenství bylo přidáno"
-
-#: manage/products/views.py:1086
-msgid "Accessories have been removed."
-msgstr "Příslušenství bylo odebráno"
-
 #: manage/products/views.py:1205
 msgid "Related products have been updated."
 msgstr "Příbuzné produkty byly aktualizovány"
-
-#: manage/products/views.py:1220
-msgid "Related products have been added."
-msgstr "Příbuzné produkty byly přidány"
-
-#: manage/products/views.py:1230
-msgid "Related products have been removed."
-msgstr "Příbuzné produkty byly odebrány"
 
 #: manage/products/views.py:1612 manage/property_groups/views.py:343
 msgid "Properties have been updated."
@@ -4006,25 +3990,12 @@ msgid ""
 "Accessories are products that can be purchased together with this product."
 msgstr "Příslušenství jsou produkty, které lze koupit spolu s tímto produktem."
 
-#: manage/templates/manage/products/tabs/_assigned_accessories.html:82
-msgid "No accessories assigned."
-msgstr "Není přiřazeno žádné příslušenství."
-
-#: manage/templates/manage/products/tabs/_assigned_accessories.html:83
-msgid "Select products from the left panel and add them as accessories."
-msgstr "Vyberte produkty v levém panelu a přidejte je jako příslušenství."
-
 #: manage/templates/manage/products/tabs/_assigned_accessories.html:92
 #: manage/templates/manage/products/tabs/_attachments.html:57
 #: manage/templates/manage/products/tabs/_images.html:73
 #: manage/templates/manage/static_blocks/tabs/_files.html:53
 msgid "Save Changes"
 msgstr "Uložit změny"
-
-#: manage/templates/manage/products/tabs/_assigned_accessories.html:98
-#: manage/templates/manage/products/tabs/_assigned_related.html:82
-msgid "Remove Selected"
-msgstr "Odebrat vybrané"
 
 #: manage/templates/manage/products/tabs/_assigned_related.html:17
 #: portlet/templatetags/lfs_portlets_tags.py:93
@@ -4036,15 +4007,6 @@ msgid "Related products are shown to customers who view this product."
 msgstr ""
 "Související produkty se zobrazují zákazníkům, kteří si prohlížejí tento "
 "produkt."
-
-#: manage/templates/manage/products/tabs/_assigned_related.html:72
-msgid "No related products assigned."
-msgstr "Nejsou přiřazeny žádné související produkty."
-
-#: manage/templates/manage/products/tabs/_assigned_related.html:73
-msgid "Select products from the left panel and add them as related products."
-msgstr ""
-"Vyberte produkty v levém panelu a přidejte je jako související produkty."
 
 #: manage/templates/manage/products/tabs/_attachments.html:16
 #: manage/templates/manage/products/tabs/_images.html:32
@@ -4075,14 +4037,6 @@ msgstr "Přidat přílohy"
 #: manage/templates/manage/products/tabs/_attachments.html:84
 msgid "Upload attachments"
 msgstr "Nahrát přílohy"
-
-#: manage/templates/manage/products/tabs/_available_accessories.html:108
-msgid "Add as Accessories"
-msgstr "Přidat jako příslušenství"
-
-#: manage/templates/manage/products/tabs/_available_related.html:108
-msgid "Add as Related"
-msgstr "Přidat jako související produkty"
 
 #: manage/templates/manage/products/tabs/_categories.html:9
 msgid "Assigned categories"

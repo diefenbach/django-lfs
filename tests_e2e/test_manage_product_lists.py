@@ -1,9 +1,11 @@
-"""A shop manager picks topsellers and featured products by drag and drop: rows are selected like in a file manager
-(click, Ctrl/Cmd+click, Shift+click) and the selected rows are dragged together from the products into the list, out
-of it again, or within it to sort them. Nothing is stored before the save pill's Save. Both pages share this
-behaviour, so every test runs on both."""
+"""A shop manager picks topsellers, featured products and a product's accessories by drag and drop: rows are selected
+like in a file manager (click, Ctrl/Cmd+click, Shift+click) and the selected rows are dragged together from the
+products into the list, out of it again, or within it to sort them. Nothing is stored before the save pill's Save.
+The pages share this behaviour, so every test runs on each. Related products, which are not sorted, and what only
+accessories have are tested in test_manage_product_list_tabs.py."""
 
 import re
+from collections.abc import Callable
 from dataclasses import dataclass
 
 import pytest
@@ -18,18 +20,40 @@ SELECTED = re.compile(r"\btable-primary\b")
 
 @dataclass
 class ListPage:
-    """One of the two management pages with the products on the left and the picked products on the right."""
+    """One of the management pages with the products on the left and the picked products on the right, in order."""
 
     url: str
-    model: type[Topseller] | type[FeaturedProduct]
+    pick: Callable[[Product, int], object]
+    """Store a product in the list at a position."""
+    stored: Callable[[], list[str]]
+    """The names of the products in the list as stored, in their order."""
 
 
-@pytest.fixture(
-    params=[ListPage("/manage/topsellers", Topseller), ListPage("/manage/featured", FeaturedProduct)],
-    ids=["topsellers", "featured"],
-)
+def marketing_list(url: str, model: type[Topseller] | type[FeaturedProduct]) -> ListPage:
+    return ListPage(
+        url,
+        lambda product, position: model.objects.create(product=product, position=position),
+        lambda: list(model.objects.order_by("position").values_list("product__name", flat=True)),
+    )
+
+
+def accessories_tab() -> ListPage:
+    """The accessories tab of a product, which the other products can be picked for."""
+    host = Product.objects.create(name="Host", slug="host", active=True)
+    entries = host.productaccessories_product
+    return ListPage(
+        f"/manage/product/{host.id}/accessories/",
+        lambda product, position: entries.create(accessory=product, position=position),
+        lambda: list(entries.order_by("position").values_list("accessory__name", flat=True)),
+    )
+
+
+@pytest.fixture(params=["topsellers", "featured", "accessories"])
 def list_page(request: pytest.FixtureRequest, shop) -> ListPage:
-    return request.param
+    if request.param == "accessories":
+        return accessories_tab()
+    model = Topseller if request.param == "topsellers" else FeaturedProduct
+    return marketing_list(f"/manage/{request.param}", model)
 
 
 def product(name: str) -> Product:
@@ -39,12 +63,17 @@ def product(name: str) -> Product:
 def picked(list_page: ListPage, *names: str) -> None:
     """Put new products with the given names into the page's list, in this order."""
     for index, name in enumerate(names):
-        list_page.model.objects.create(product=product(name), position=(index + 1) * 10)
+        list_page.pick(product(name), (index + 1) * 10)
 
 
 def stored(list_page: ListPage) -> list[str]:
     """The names of the products in the page's list as stored, in their order."""
-    return list(list_page.model.objects.order_by("position").values_list("product__name", flat=True))
+    return list_page.stored()
+
+
+def search(page: Page) -> Locator:
+    """The search of the products (the product pages have another one, of the products in their sidebar)."""
+    return page.locator("#product-filters").get_by_role("searchbox")
 
 
 def products(page: Page) -> Locator:
@@ -198,7 +227,7 @@ def test_dragging_over_the_products_marks_them_instead_of_showing_where_a_row_wo
     for name in ("Apple", "Banana"):
         product(name)
     manager_page.goto(list_page.url)
-    card = manager_page.locator("#products-list")
+    card = manager_page.locator("#offered-products")
 
     box = row(products(manager_page), "Apple").bounding_box()
     assert box is not None
@@ -234,7 +263,7 @@ def test_variants_are_indented_where_they_follow_their_parent(manager_page: Page
     variants("Sofa", "Sofa grey")
     product("Chair")
     for position, name in enumerate(["Light", "Lamp blue", "Chair", "Lamp red"]):
-        list_page.model.objects.create(product=Product.objects.get(name=name), position=position)
+        list_page.pick(Product.objects.get(name=name), position)
     manager_page.goto(list_page.url)
 
     expect(row(picks(manager_page), "Lamp blue")).to_have_class(INDENTED)
@@ -371,7 +400,7 @@ def test_filtering_the_products_keeps_the_unsaved_changes(manager_page: Page, li
     drag(manager_page, row(products(manager_page), "Apple"), row(picks(manager_page), "Lamp"))
     drag(manager_page, row(picks(manager_page), "Table"), row(products(manager_page), "Apricot"))
     with manager_page.expect_response(re.compile(r"filter=Ap")):
-        manager_page.get_by_role("searchbox").fill("Ap")
+        search(manager_page).fill("Ap")
     manager_page.wait_for_load_state("networkidle")
 
     assert names_shown(products(manager_page)) == ["Table", "Apricot"]
@@ -388,7 +417,7 @@ def test_the_products_are_limited_to_active_ones_until_switched_off(manager_page
     expect(row(products(manager_page), "Apple")).to_be_visible()
     expect(row(products(manager_page), "Apricot")).to_have_count(0)
 
-    manager_page.get_by_role("searchbox").fill("Ap")
+    search(manager_page).fill("Ap")
     expect(row(products(manager_page), "Cherry")).to_have_count(0)
     manager_page.get_by_label("Only active products").uncheck()
     expect(row(products(manager_page), "Apricot")).to_be_visible()
@@ -396,7 +425,7 @@ def test_the_products_are_limited_to_active_ones_until_switched_off(manager_page
 
     manager_page.reload()  # the address holds all filters
     expect(manager_page.get_by_label("Only active products")).not_to_be_checked()
-    expect(manager_page.get_by_role("searchbox")).to_have_value("Ap")
+    expect(search(manager_page)).to_have_value("Ap")
     expect(row(products(manager_page), "Apricot")).to_be_visible()
     expect(row(products(manager_page), "Cherry")).to_have_count(0)
 
