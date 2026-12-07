@@ -25,6 +25,8 @@ Added
 
 Changed
 
+* Management: hints such as "There are no attachments" are shown in the management's green instead of Bootstrap's
+  light blue.
 * Docs: new screenshots of the management in its current design, in English and German (the German documentation
   shows the German management), one for every page and tab the user documentation describes, and a short video of
   customizing the dashboard. ``bin/screenshots`` takes them all.
@@ -62,6 +64,13 @@ Changed
   options (e.g. "DIN Richtung: links, rechts"), on the product page, in the cart and in the order mail, instead of one
   line per value. ``Product.get_displayed_properties()`` returns one entry per property and group with the joined
   value and reads the options with one query.
+* Management: every file upload has a drop zone instead of the browser's bare file button: files are dropped on it
+  or chosen by clicking it (or with Enter or Space). On the Images and Attachments tabs of a product, the static
+  block's Files tab and the image library, dropped files fill the selection that the Upload button stores; on a form's
+  file field (category, manufacturer, shop, page, payment and shipping method) the dropped file is shown with its
+  name and, for an image, a preview, and stored with "Save"; "Cancel" forgets it. Files the field does not accept
+  and more than one file on a field for one file are refused with a message, and a file dropped beside a zone no
+  longer makes the browser leave the page to open it.
 
 Fixed
 
@@ -76,6 +85,8 @@ Fixed
 * Management: in the customize mode of the dashboard, the sidebar no longer jumps when a tile is switched on in a
   window lower than the sidebar; its list of switches scrolls on its own instead. Before, another switch could end
   up under the pointer, and the next click switched the wrong tile.
+* Management: the image of a payment or shipping method is stored when its Data tab is saved; before, the form did
+  not send files, and the chosen image was lost.
 
 Removed
 

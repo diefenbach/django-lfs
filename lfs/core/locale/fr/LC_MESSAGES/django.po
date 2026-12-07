@@ -5740,6 +5740,22 @@ msgstr[1] "supprime %(counter)s valeurs enregistrées"
 msgid "no stored values"
 msgstr "aucune valeur enregistrée"
 
+#: manage/templates/manage/snippets/dropzone.html:9
+msgid "Drop files here or click to choose"
+msgstr "Déposez des fichiers ici ou cliquez pour les choisir"
+
+#: manage/templates/manage/snippets/dropzone.html:10
+msgid "Drop a file here or click to choose"
+msgstr "Déposez un fichier ici ou cliquez pour le choisir"
+
+#: manage/templates/manage/snippets/dropzone.html:11
+msgid "Not accepted here (wrong type of file):"
+msgstr "Non accepté ici (type de fichier incorrect) :"
+
+#: manage/templates/manage/snippets/dropzone.html:12
+msgid "Please drop only one file here."
+msgstr "Veuillez déposer un seul fichier ici."
+
 #~ msgid "Default Shop Locale"
 #~ msgstr "Valeurs par défaut"
 

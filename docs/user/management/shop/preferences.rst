@@ -99,7 +99,8 @@ Description
     The description of the shop, displayed on the start page.
 
 Image
-    The image of the shop.
+    The image of the shop. Drop an image file on the upload area or click it to choose one; it is stored with
+    ``Save``.
 
 Static block
     A :doc:`static block </user/management/html/static_block>` displayed on the start page.

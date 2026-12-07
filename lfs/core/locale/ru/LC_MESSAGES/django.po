@@ -5727,6 +5727,22 @@ msgstr "Без свойств"
 msgid "No property groups found."
 msgstr "Группы свойств не найдены."
 
+#: manage/templates/manage/snippets/dropzone.html:9
+msgid "Drop files here or click to choose"
+msgstr "Перетащите файлы сюда или нажмите, чтобы выбрать"
+
+#: manage/templates/manage/snippets/dropzone.html:10
+msgid "Drop a file here or click to choose"
+msgstr "Перетащите файл сюда или нажмите, чтобы выбрать"
+
+#: manage/templates/manage/snippets/dropzone.html:11
+msgid "Not accepted here (wrong type of file):"
+msgstr "Здесь не принимается (неверный тип файла):"
+
+#: manage/templates/manage/snippets/dropzone.html:12
+msgid "Please drop only one file here."
+msgstr "Перетащите сюда только один файл."
+
 #~ msgid "Category with products horizontal"
 #~ msgstr "Категория с товарами (горизонтальная)"
 

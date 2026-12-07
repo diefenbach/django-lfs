@@ -5968,6 +5968,22 @@ msgstr "Ohne Eigenschaften"
 msgid "No property groups found."
 msgstr "Keine Eigenschaftsgruppen gefunden."
 
+#: manage/templates/manage/snippets/dropzone.html:9
+msgid "Drop files here or click to choose"
+msgstr "Dateien hierher ziehen oder klicken, um sie auszuwählen"
+
+#: manage/templates/manage/snippets/dropzone.html:10
+msgid "Drop a file here or click to choose"
+msgstr "Datei hierher ziehen oder klicken, um sie auszuwählen"
+
+#: manage/templates/manage/snippets/dropzone.html:11
+msgid "Not accepted here (wrong type of file):"
+msgstr "Hier nicht möglich (falscher Dateityp):"
+
+#: manage/templates/manage/snippets/dropzone.html:12
+msgid "Please drop only one file here."
+msgstr "Bitte nur eine Datei hierher ziehen."
+
 #~ msgid "Revenue per day of the last 30 days"
 #~ msgstr "Umsatz pro Tag der letzten 30 Tage"
 

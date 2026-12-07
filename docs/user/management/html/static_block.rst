@@ -69,7 +69,8 @@ Files attached to the static block are offered as ``Downloads`` where the static
 the default theme a tab of its own on the product page); on the start page and on categories only the HTML is shown.
 
 Add files
-    Under ``Add files`` choose one or more files and click ``Upload files``.
+    Under ``Add files`` drop one or more files on the upload area, or click it to choose them, and click
+    ``Upload files``.
 
 Change files
     Change the ``Title`` or the ``Position`` and click ``Save Changes``.

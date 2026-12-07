@@ -4081,3 +4081,19 @@ msgstr ""
 #: lfs/manage/templates/manage/property_groups/property_group.html
 msgid "No property groups found."
 msgstr ""
+
+#: lfs/manage/templates/manage/snippets/dropzone.html
+msgid "Drop files here or click to choose"
+msgstr ""
+
+#: lfs/manage/templates/manage/snippets/dropzone.html
+msgid "Drop a file here or click to choose"
+msgstr ""
+
+#: lfs/manage/templates/manage/snippets/dropzone.html
+msgid "Not accepted here (wrong type of file):"
+msgstr ""
+
+#: lfs/manage/templates/manage/snippets/dropzone.html
+msgid "Please drop only one file here."
+msgstr ""

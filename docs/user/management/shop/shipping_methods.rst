@@ -52,7 +52,7 @@ Description
 
 Note / Image
     A note and an image of the shipping method, for themes that display them; the default theme
-    displays neither.
+    displays neither. Drop the image file on the upload area or click it to choose one; it is stored with ``Save``.
 
 Tax
     The tax included in resp. added to the price.

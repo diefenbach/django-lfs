@@ -5725,6 +5725,22 @@ msgstr "Zonder eigenschappen"
 msgid "No property groups found."
 msgstr "Geen eigenschapgroepen gevonden."
 
+#: manage/templates/manage/snippets/dropzone.html:9
+msgid "Drop files here or click to choose"
+msgstr "Sleep bestanden hierheen of klik om te kiezen"
+
+#: manage/templates/manage/snippets/dropzone.html:10
+msgid "Drop a file here or click to choose"
+msgstr "Sleep een bestand hierheen of klik om te kiezen"
+
+#: manage/templates/manage/snippets/dropzone.html:11
+msgid "Not accepted here (wrong type of file):"
+msgstr "Hier niet toegestaan (verkeerd bestandstype):"
+
+#: manage/templates/manage/snippets/dropzone.html:12
+msgid "Please drop only one file here."
+msgstr "Sleep hier slechts één bestand naartoe."
+
 #~ msgid "Invoice Phone"
 #~ msgstr "Telefoonnummer"
 
