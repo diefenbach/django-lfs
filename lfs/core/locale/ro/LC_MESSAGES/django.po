@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 22:06+0100\n"
+"POT-Creation-Date: 2026-12-07 22:21+0100\n"
 "PO-Revision-Date: 2011-11-28 15:04+0200\n"
 "Last-Translator: bsdwave\n"
 "Language-Team: Romanian <kde-i18n-doc@kde.org>\n"
@@ -1806,7 +1806,7 @@ msgstr "Metoda de plată a fost creată."
 msgid "Payment method has been deleted."
 msgstr "Metoda de plată a fost ștearsă."
 
-#: manage/portlets/views.py:256
+#: manage/portlets/views.py:282
 msgid "Portlets have been saved."
 msgstr "Portleturile au fost salvate."
 
@@ -2370,8 +2370,8 @@ msgstr "Adaugă acțiune"
 #: manage/templates/manage/payment_methods/delete_payment_method.html:42
 #: manage/templates/manage/payment_methods/payment_price_criteria.html:92
 #: manage/templates/manage/payment_methods/payment_price_criteria_modal.html:67
-#: manage/templates/manage/portlets/portlet_add.html:40
-#: manage/templates/manage/portlets/portlet_edit.html:34
+#: manage/templates/manage/portlets/portlet_add.html:32
+#: manage/templates/manage/portlets/portlet_edit.html:25
 #: manage/templates/manage/portlets/remove_portlets.html:21
 #: manage/templates/manage/product_taxes/add_tax.html:19
 #: manage/templates/manage/product_taxes/delete_tax.html:41
@@ -2678,8 +2678,8 @@ msgstr "Lună"
 #: manage/templates/manage/customers/customer_list.html:63
 #: manage/templates/manage/orders/order.html:84
 #: manage/templates/manage/orders/order_list.html:81
-#: manage/templates/manage/portlets/portlet_add.html:43
-#: manage/templates/manage/portlets/portlet_edit.html:37
+#: manage/templates/manage/portlets/portlet_add.html:35
+#: manage/templates/manage/portlets/portlet_edit.html:28
 #: manage/templates/manage/products/product.html:27
 #: manage/templates/manage/reviews/review.html:40
 #: manage/templates/manage/reviews/review_list.html:37
@@ -3993,21 +3993,14 @@ msgid "Delete Selected"
 msgstr "Șterge selecția"
 
 #: manage/templates/manage/portlets/portlet_add.html:7
-#: manage/templates/manage/properties/property.html:252
-msgid "Add"
-msgstr "Adaugă"
-
-#: manage/templates/manage/portlets/portlet_add.html:17
-#: manage/templates/manage/portlets/portlet_edit.html:18
-#: manage/templates/manage/portlets/portlets_inline.html:45
-msgid "Slot"
-msgstr "Slot"
+#, python-format
+msgid "Add portlet “%(portlet)s”"
+msgstr "Adaugă portletul „%(portlet)s”"
 
 #: manage/templates/manage/portlets/portlet_edit.html:8
-#: manage/templates/manage/portlets/portlet_row.html:32
-#: manage/templates/manage/portlets/portlet_row.html:33
-msgid "Edit"
-msgstr "Editează"
+#, python-format
+msgid "Edit portlet “%(portlet)s”"
+msgstr "Editează portletul „%(portlet)s”"
 
 #: manage/templates/manage/portlets/portlet_row.html:24
 #: manage/templates/manage/products/tabs/_property_group_row.html:15
@@ -4024,6 +4017,11 @@ msgstr "Modificat"
 #: manage/templates/manage/snippets/product_list_row.html:19
 msgid "Will be removed"
 msgstr "Va fi eliminat"
+
+#: manage/templates/manage/portlets/portlet_row.html:32
+#: manage/templates/manage/portlets/portlet_row.html:33
+msgid "Edit"
+msgstr "Editează"
 
 #: manage/templates/manage/portlets/portlet_row.html:37
 #: manage/templates/manage/portlets/portlet_row.html:38
@@ -4044,6 +4042,10 @@ msgstr "Sloturi părinte blocate"
 #: manage/templates/manage/portlets/portlets_inline.html:34
 msgid "Slots"
 msgstr "Sloturi"
+
+#: manage/templates/manage/portlets/portlets_inline.html:45
+msgid "Slot"
+msgstr "Slot"
 
 #: manage/templates/manage/portlets/portlets_inline.html:51
 msgid "Portlets can be added here"
@@ -4654,6 +4656,10 @@ msgstr "Opțiuni câmp de selecție"
 #: manage/templates/manage/properties/property.html:240
 msgid "Option name"
 msgstr "Numele opțiunii"
+
+#: manage/templates/manage/properties/property.html:252
+msgid "Add"
+msgstr "Adaugă"
 
 #: manage/templates/manage/properties/property.html:279
 msgid "Save option"

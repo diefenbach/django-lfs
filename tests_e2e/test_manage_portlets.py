@@ -91,7 +91,7 @@ def test_manager_drags_a_portlet_type_between_two_portlets(manager_page: Page, i
 
     drag_below(manager_page, tile, portlets.first)
     dialog = manager_page.get_by_role("dialog")
-    expect(dialog.get_by_label("Slot")).to_have_value(str(Slot.objects.get(name="Left").id))
+    expect(dialog.locator('input[name="slot"]')).to_have_value(str(Slot.objects.get(name="Left").id))
     dialog.get_by_label("Title").fill("Newsletter")
     dialog.get_by_role("button", name="Apply").click()
 

@@ -129,14 +129,6 @@ class PortletManager {
                 this.openAddForm(tile.closest('.portlet-palette'), tile.dataset.portletType);
             }
         });
-        // In the add form, the drop position only belongs to the slot it was dropped in: another slot gets the
-        // portlet at its end.
-        document.addEventListener('change', (evt) => {
-            if (evt.target.matches('#portlet-add-form select[name="slot"]')) {
-                const position = evt.target.form.querySelector('input[name="position"]');
-                if (position) position.value = '';
-            }
-        });
         window.addEventListener('resize', () => this.fitPalette());
         document.addEventListener('htmx:afterSwap', (evt) => {
             if (evt.detail.target.id === 'portlet-staging') {
@@ -156,8 +148,8 @@ class PortletManager {
         });
     }
 
-    // Opens the add form for the portlet type; without slot and position the form chooses the first slot and the
-    // portlet goes to the end.
+    // Opens the add form for the portlet type; without slot and position the portlet goes to the end of the first
+    // slot.
     openAddForm(paletteEl, portletType, slot = '', position = '') {
         const values = {portlet_type: portletType};
         if (slot !== '') {

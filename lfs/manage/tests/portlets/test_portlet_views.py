@@ -104,15 +104,21 @@ class TestAddForm:
         assert response.context["portlet_type_name"] == "Text"
         assert "portlet-title" in response.content.decode()
 
-    def test_preselects_the_slot_and_position_it_was_dropped_at(self, manager, page):
+    def test_keeps_the_slot_and_position_it_was_dropped_at_without_asking_for_a_slot(self, manager, page):
         response = manager.get(
             self.url(page), {"portlet_type": "textportlet", "slot": slot("Right").id, "position": "1"}
         )
 
         content = response.content.decode()
-        assert f'<option value="{slot("Right").id}" selected' in content
-        assert f'<option value="{slot("Left").id}" selected' not in content
-        assert 'name="position" value="1"' in content
+        assert "<select" not in content
+        assert f'<input type="hidden" name="slot" value="{slot("Right").id}"' in content
+        assert '<input type="hidden" name="position" value="1"' in content
+
+    def test_a_click_on_a_tile_adds_at_the_end_of_the_first_slot(self, manager, page):
+        content = manager.get(self.url(page), {"portlet_type": "textportlet"}).content.decode()
+
+        assert f'<input type="hidden" name="slot" value="{Slot.objects.first().id}"' in content
+        assert '<input type="hidden" name="position" value=""' in content
 
     def test_shows_the_staged_values_of_a_new_portlet_again(self, manager, page):
         data = urlencode({"portlet_type": "textportlet", "portlet-title": "Opening hours"})
@@ -205,6 +211,17 @@ class TestEditForm:
 
         assert stored.context["form"]["title"].value() == "Opening hours"
         assert staged.context["form"]["title"].value() == "Hours"
+
+    def test_keeps_the_slot_of_the_row_without_asking_for_a_slot(self, manager, page):
+        pa = assign(page, "Opening hours", "Left")
+        url = reverse("lfs_edit_portlet", kwargs={"portletassignment_id": pa.id})
+
+        stored = manager.get(url).content.decode()
+        moved = manager.get(url, {"slot": slot("Right").id}).content.decode()
+
+        assert "<select" not in stored
+        assert f'<input type="hidden" name="slot" value="{slot("Left").id}"' in stored
+        assert f'<input type="hidden" name="slot" value="{slot("Right").id}"' in moved
 
     def test_apply_marks_the_row_as_changed_and_stores_nothing(self, manager, page):
         pa = assign(page, "Opening hours")
@@ -415,7 +432,7 @@ class TestPortletTypeNames:
 
         assert "<span>Neueste Produkte</span>" in content.split('class="portlet-palette"')[0]
 
-    def test_the_add_and_edit_dialogs_show_the_translated_name(self, manager, page):
+    def test_the_add_and_edit_dialogs_name_the_portlet_type_in_their_heading(self, manager, page):
         pa = PortletAssignment.objects.create(
             slot=slot("Left"), content=page, portlet=LatestPortlet.objects.create(title="New in"), position=10
         )
@@ -423,5 +440,5 @@ class TestPortletTypeNames:
         add = manager.get(reverse("lfs_add_portlet", kwargs=object_kwargs(page)), {"portlet_type": "latestportlet"})
         edit = manager.get(reverse("lfs_edit_portlet", kwargs={"portletassignment_id": pa.id}))
 
-        assert "Neueste Produkte" in add.content.decode().split("</h5>")[0]
-        assert "Neueste Produkte" in edit.content.decode().split("</h5>")[0]
+        assert "Portlet „Neueste Produkte“ hinzufügen" in add.content.decode().split("</h5>")[0]
+        assert "Portlet „Neueste Produkte“ bearbeiten" in edit.content.decode().split("</h5>")[0]

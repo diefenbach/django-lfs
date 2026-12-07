@@ -302,9 +302,10 @@ class AddPortletView(PermissionRequiredMixin, View):
     """The form for a new portlet of the object with given type and id. ``Apply`` validates it and puts the portlet's
     row on the tab (``render_row``); nothing is stored before the tab is saved.
 
-    The form opens with the slot and the position (index within the slot) the portlet type was dropped at, both
-    passed as ``slot`` and ``position``; without them the first slot is chosen and the portlet goes to the end. A
-    portlet added on the page and edited again passes its ``key`` and its staged form ``data``.
+    The form keeps the slot and the position (index within the slot) the portlet type was dropped at, both passed as
+    ``slot`` and ``position``, for ``Apply``; it does not ask for them. Without them (a click on the tile) the portlet
+    goes to the end of the first slot. A portlet added on the page and edited again passes its ``key`` and its staged
+    form ``data``.
     """
 
     permission_required = "core.manage_shop"
@@ -322,7 +323,8 @@ class AddPortletView(PermissionRequiredMixin, View):
         key: str,
         slot_error: str = "",
     ) -> HttpResponse:
-        """Renders the add form with the given slot selected and the position and key kept for ``Apply``."""
+        """Renders the add form with the slot, position and key kept for ``Apply``; an invalid slot is shown as an
+        error of the form."""
         return render(
             request,
             self.template_name,
@@ -332,10 +334,7 @@ class AddPortletView(PermissionRequiredMixin, View):
                 "object_type_id": object_ct.id,
                 "portlet_type": portlet_type,
                 "portlet_type_name": portlet_type_name(portlet_type),
-                "slots": [
-                    {"id": slot.id, "name": slot.name, "selected": str(slot.id) == slot_id}
-                    for slot in Slot.objects.all()
-                ],
+                "slot_id": slot_id,
                 "position": position,
                 "key": key,
                 "slot_error": slot_error,
@@ -370,7 +369,7 @@ class AddPortletView(PermissionRequiredMixin, View):
             object_ct,
             object_id,
             portlet_type,
-            request.GET.get("slot", ""),
+            request.GET.get("slot") or str(Slot.objects.values_list("id", flat=True).first() or ""),
             request.GET.get("position", ""),
             request.GET.get("key", ""),
         )
@@ -442,7 +441,7 @@ class EditPortletView(PermissionRequiredMixin, View):
     template_name = "manage/portlets/portlet_edit.html"
 
     def render_form(self, request: HttpRequest, pa: PortletAssignment, form: Form, slot_id: str) -> HttpResponse:
-        """Renders the edit form with the given slot selected."""
+        """Renders the edit form with the slot the portlet's row is in, kept for ``Apply``."""
         return render(
             request,
             self.template_name,
@@ -450,10 +449,7 @@ class EditPortletView(PermissionRequiredMixin, View):
                 "form": form,
                 "portletassigment_id": pa.id,
                 "portlet_type_name": portlet_type_name(pa.portlet.__class__.__name__),
-                "slots": [
-                    {"id": slot.id, "name": slot.name, "selected": str(slot.id) == slot_id}
-                    for slot in Slot.objects.all()
-                ],
+                "slot_id": slot_id,
             },
         )
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS SIMPLIFIED CHINESE\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 22:06+0100\n"
+"POT-Creation-Date: 2026-12-07 22:21+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FRANK FENG <fengxl@tiroxlab.com>\n"
 "Language-Team: GAVIN WU <gavin@tiroxlab.com>\n"
@@ -1786,7 +1786,7 @@ msgstr "支付方式已创建。"
 msgid "Payment method has been deleted."
 msgstr "支付方式已被删除。"
 
-#: manage/portlets/views.py:256
+#: manage/portlets/views.py:282
 msgid "Portlets have been saved."
 msgstr "Portlet 已保存。"
 
@@ -2346,8 +2346,8 @@ msgstr "添加菜单"
 #: manage/templates/manage/payment_methods/delete_payment_method.html:42
 #: manage/templates/manage/payment_methods/payment_price_criteria.html:92
 #: manage/templates/manage/payment_methods/payment_price_criteria_modal.html:67
-#: manage/templates/manage/portlets/portlet_add.html:40
-#: manage/templates/manage/portlets/portlet_edit.html:34
+#: manage/templates/manage/portlets/portlet_add.html:32
+#: manage/templates/manage/portlets/portlet_edit.html:25
 #: manage/templates/manage/portlets/remove_portlets.html:21
 #: manage/templates/manage/product_taxes/add_tax.html:19
 #: manage/templates/manage/product_taxes/delete_tax.html:41
@@ -2652,8 +2652,8 @@ msgstr "月"
 #: manage/templates/manage/customers/customer_list.html:63
 #: manage/templates/manage/orders/order.html:84
 #: manage/templates/manage/orders/order_list.html:81
-#: manage/templates/manage/portlets/portlet_add.html:43
-#: manage/templates/manage/portlets/portlet_edit.html:37
+#: manage/templates/manage/portlets/portlet_add.html:35
+#: manage/templates/manage/portlets/portlet_edit.html:28
 #: manage/templates/manage/products/product.html:27
 #: manage/templates/manage/reviews/review.html:40
 #: manage/templates/manage/reviews/review_list.html:37
@@ -3937,21 +3937,14 @@ msgid "Delete Selected"
 msgstr "删除所选"
 
 #: manage/templates/manage/portlets/portlet_add.html:7
-#: manage/templates/manage/properties/property.html:252
-msgid "Add"
-msgstr "添加"
-
-#: manage/templates/manage/portlets/portlet_add.html:17
-#: manage/templates/manage/portlets/portlet_edit.html:18
-#: manage/templates/manage/portlets/portlets_inline.html:45
-msgid "Slot"
-msgstr "区域"
+#, python-format
+msgid "Add portlet “%(portlet)s”"
+msgstr "添加 Portlet“%(portlet)s”"
 
 #: manage/templates/manage/portlets/portlet_edit.html:8
-#: manage/templates/manage/portlets/portlet_row.html:32
-#: manage/templates/manage/portlets/portlet_row.html:33
-msgid "Edit"
-msgstr "修改"
+#, python-format
+msgid "Edit portlet “%(portlet)s”"
+msgstr "编辑 Portlet“%(portlet)s”"
 
 #: manage/templates/manage/portlets/portlet_row.html:24
 #: manage/templates/manage/products/tabs/_property_group_row.html:15
@@ -3968,6 +3961,11 @@ msgstr "已更改"
 #: manage/templates/manage/snippets/product_list_row.html:19
 msgid "Will be removed"
 msgstr "将被移除"
+
+#: manage/templates/manage/portlets/portlet_row.html:32
+#: manage/templates/manage/portlets/portlet_row.html:33
+msgid "Edit"
+msgstr "修改"
 
 #: manage/templates/manage/portlets/portlet_row.html:37
 #: manage/templates/manage/portlets/portlet_row.html:38
@@ -3988,6 +3986,10 @@ msgstr "屏蔽全局组件区域"
 #: manage/templates/manage/portlets/portlets_inline.html:34
 msgid "Slots"
 msgstr "组件区域"
+
+#: manage/templates/manage/portlets/portlets_inline.html:45
+msgid "Slot"
+msgstr "区域"
 
 #: manage/templates/manage/portlets/portlets_inline.html:51
 msgid "Portlets can be added here"
@@ -4566,6 +4568,10 @@ msgstr "列表项"
 #: manage/templates/manage/properties/property.html:240
 msgid "Option name"
 msgstr "选项名称"
+
+#: manage/templates/manage/properties/property.html:252
+msgid "Add"
+msgstr "添加"
 
 #: manage/templates/manage/properties/property.html:279
 msgid "Save option"

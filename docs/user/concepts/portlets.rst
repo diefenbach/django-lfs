@@ -51,17 +51,16 @@ Slots
 
 Add new portlet
     Lists the portlet types, beside the slots (on a narrow screen below them). Drag a portlet type into a slot, to
-    the place where the portlet belongs. A dialog opens with that ``Slot`` and the fields of the portlet type, at
-    least its ``Title`` (see :ref:`portlets_concepts_default` below). Click ``Apply`` to put the portlet at that
-    place, marked ``New``, or ``Cancel`` to add nothing. A field with an invalid value keeps the dialog open and
-    shows the error. Choosing another slot in the dialog puts the portlet at the end of that slot.
+    the place where the portlet belongs. A dialog opens with the fields of the portlet type, at least its ``Title``
+    (see :ref:`portlets_concepts_default` below). Click ``Apply`` to put the portlet at that place, marked ``New``,
+    or ``Cancel`` to add nothing. A field with an invalid value keeps the dialog open and shows the error.
 
     Without a mouse, click a portlet type (or select it with the Tab key and press Enter or the space bar): the same
-    dialog opens with the first slot, and the portlet goes to the end of the slot.
+    dialog opens, and the portlet goes to the end of the first slot. Drag it to another place before you save.
 
 Edit a portlet
-    Click the pencil beside the portlet. The same dialog opens; change the slot or the fields and click ``Apply``.
-    The portlet is marked ``Changed``.
+    Click the pencil beside the portlet. The same dialog opens; change the fields and click ``Apply``. The portlet is
+    marked ``Changed``. To move it, drag it.
 
 Remove a portlet
     Click the trash can beside the portlet: it is marked ``Will be removed``; click again to keep it. A portlet added

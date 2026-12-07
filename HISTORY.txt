@@ -29,11 +29,12 @@ Changed
 * Management: the portlet types in the palette of the Portlets tab have more room, so long names wrap inside their
   border.
 * Management: on the Portlets tab, portlets are added by drag and drop. The ``Add new portlet`` card beside the slots
-  lists the portlet types with an icon each; a portlet type dragged into a slot opens the dialog with that slot, and
-  the portlet goes to the place where it was dropped instead of at the end. A click on a portlet type (or Enter
-  or the space bar) opens the dialog with the first slot and puts the portlet at the end. The select and the
-  ``Add portlet`` button are gone. Moving and sorting portlets by drag and drop now works on the Portlets tab of
-  categories, products and manufacturers too, not only on the shop and pages.
+  lists the portlet types with an icon each and their translated names; a portlet type dragged into a slot opens
+  the dialog, and the portlet goes to the place where it was dropped instead of at the end. A click on a portlet
+  type (or Enter or the space bar) opens the dialog and puts the portlet at the end of the first slot. The add and
+  edit dialogs no longer ask for the slot (a portlet is moved by dragging it) and name the portlet type in their
+  heading. The select and the ``Add portlet`` button are gone. Moving and sorting portlets by drag and drop now
+  works on the Portlets tab of categories, products and manufacturers too, not only on the shop and pages.
 * Management: the Portlets tab is saved as a whole with the save pill, like the other tabs: moving and sorting
   portlets, adding and editing them (``Apply`` in the dialog checks the fields and marks the portlet ``New`` or
   ``Changed``), removing them (marked ``Will be removed``, click again to keep) and the blocked parent slots are

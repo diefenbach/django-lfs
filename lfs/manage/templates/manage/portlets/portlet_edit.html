@@ -5,7 +5,7 @@ form comes back, otherwise the portlet's row on the Portlets tab is marked as ch
 tab is saved.
 {% endcomment %}
 <h5 id="modal-title-lg" class="modal-title" hx-swap-oob="true">
-    {% trans 'Edit' %} {{ portlet_type_name }}
+    {% blocktranslate with portlet=portlet_type_name %}Edit portlet “{{ portlet }}”{% endblocktranslate %}
 </h5>
 <div class="modal-body">
     <form id="portlet-edit-form"
@@ -14,20 +14,11 @@ tab is saved.
           hx-swap="innerHTML">
         {% csrf_token %}
 
-        <div class="mb-3">
-            <label for="id_slot" class="form-label">{% trans 'Slot' %}</label>
-            <select id="id_slot" name="slot" class="form-select">
-                {% for slot in slots %}
-                    <option value="{{ slot.id }}"{% if slot.selected %} selected="selected"{% endif %}>
-                        {% trans slot.name %}
-                    </option>
-                {% endfor %}
-            </select>
-        </div>
-
         <div id="portlet-form-inline">
             {{ form|crispy }}
         </div>
+
+        <input type="hidden" name="slot" value="{{ slot_id }}" />
     </form>
 </div>
 <div class="modal-footer">
