@@ -46,10 +46,11 @@ of one column takes half the width and a wider one the whole width; on a small s
 width.
 
 Until a user customizes it, the dashboard shows the tiles described below, except those marked "Off by default",
-which are off until you switch them on. The tiles with a number take one row, the greeting, the open orders, the
-charts and the latest orders two: the greeting and the open orders at the top left with the revenue figures next to
-them, the two charts below side by side, each two columns wide, and the latest orders at the bottom with the
-remaining tiles beside them. No tile is stretched and no cell stays free.
+which are off until you switch them on. The daily work comes first, the revenue below it. In the first two rows the
+greeting, the latest orders (two columns wide) and the open orders; in the third row the reviews to moderate, out of
+stock, the due rating mails and the quick links; in the fourth row the revenue of today, this month and this year and
+the average order value; in the fifth and sixth row the two charts side by side, each two columns wide. Tiles with a
+number take one row, the others two. No tile is stretched and no cell stays free.
 
 ``Customize``
     At the top right of the dashboard, where it stays while you scroll: switches into the customize mode. A sidebar on the right lists every tile
