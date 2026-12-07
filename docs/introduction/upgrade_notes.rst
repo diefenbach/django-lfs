@@ -15,6 +15,14 @@ Upgrading from 1.10.0 to 1.10.1
    ``Customize``. The shop name in the header now opens the shop in a new tab instead of ``Go to shop``. If your
    project overrides ``manage/base.html``, move your changes to the new header.
 
+#. Dashboard tiles have a height in rows. A dashboard layout that a user customized before gets the default heights
+   (lists and charts two rows, the other tiles one): each of its rows becomes as high as its highest tile, and the
+   rows below move down accordingly, so tiles that were stretched next to a list or chart now leave free cells below
+   them. Nothing has to be migrated; the next change in the customize mode stores the heights. Users who never
+   customized their dashboard see the new default layout. The chart templates
+   (``manage/dashboard/tiles/revenue_per_day.html``, ``revenue_per_month.html``, ``orders_per_day.html``) mark their
+   chart with the class ``dashboard-chart`` so it fills its tile; keep it if your project overrides them.
+
 Upgrading from 1.9.0 to 1.10.0
 ==============================
 
