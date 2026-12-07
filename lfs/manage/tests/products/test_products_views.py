@@ -94,6 +94,17 @@ def form_data(form) -> dict[str, object]:
     return data
 
 
+def with_variant(parent_name: str = "Widget Cord", parent_sku: str = "WC-PARENT") -> tuple[Product, Product]:
+    """Create a product with variants and one variant without own name and SKU."""
+    parent = Product.objects.create(
+        name=parent_name, slug=parent_name.lower().replace(" ", "-"), sku=parent_sku, sub_type=PRODUCT_WITH_VARIANTS
+    )
+    variant = Product.objects.create(
+        name="", slug=f"{parent.slug}-v1", sku="", sub_type=VARIANT, parent=parent, active_name=False, active_sku=False
+    )
+    return parent, variant
+
+
 class TestProductsStartPage:
     def test_redirects_to_the_first_product_by_name(self, manager, shop):
         Product.objects.create(name="Zebra", slug="zebra")
