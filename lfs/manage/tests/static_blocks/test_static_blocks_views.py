@@ -1,6 +1,8 @@
 """The static block management, tested through real requests as a shop manager: the list and its search, adding,
 saving, previewing and deleting a block, and uploading, updating and deleting its files."""
 
+import re
+
 import pytest
 from django.contrib.messages import get_messages
 from django.core.files.base import ContentFile
@@ -136,48 +138,85 @@ class TestFiles:
         assert response["Location"] == self.url(block)
         assert messages_of(response) == ["Files have been uploaded successfully."]
 
-    def test_updates_titles_and_positions(self, manager, block):
+    def update_url(self, block) -> str:
+        return reverse("lfs_manage_update_files_sb", kwargs={"id": block.id})
+
+    def stored(self, block) -> list[tuple[str, int]]:
+        return list(block.files.values_list("title", "position"))
+
+    def test_lists_the_files_in_their_stored_order(self, manager, block):
+        first, second = attach(block, "first", 20), attach(block, "second", 10)
+
+        html = manager.get(self.url(block)).content.decode()
+
+        assert re.findall(r'name="item" value="(\d+)"', html) == [str(second.id), str(first.id)]
+
+    def test_saves_the_order_and_the_titles(self, manager, block):
         first, second = attach(block, "first", 10), attach(block, "second", 20)
 
         response = manager.post(
-            self.url(block),
-            {"update": "1", f"title-{first.id}": "Logo", f"position-{first.id}": "30", f"position-{second.id}": "abc"},
+            self.update_url(block), {"update": "1", "item": [second.id, first.id], f"title-{first.id}": "Logo"}
         )
 
-        assert list(block.files.values_list("title", "position")) == [("second", 20), ("Logo", 30)]
+        assert self.stored(block) == [("second", 10), ("Logo", 20)]
+        assert response["Location"] == self.url(block)
         assert messages_of(response) == ["Files have been updated successfully."]
 
-    def test_deletes_the_checked_files_and_renumbers_the_rest(self, manager, block):
-        attach(block, "first", 1)
-        second = attach(block, "second", 2)
-        attach(block, "third", 3)
+    def test_deletes_the_marked_files_with_the_confirmation_and_renumbers_the_rest(self, manager, block):
+        first, second, third = attach(block, "first", 1), attach(block, "second", 2), attach(block, "third", 3)
 
-        response = manager.post(self.url(block), {"delete": "1", f"delete-{second.id}": "on", "delete-abc": "on"})
+        manager.post(
+            self.update_url(block),
+            {"update": "1", "item": [first.id, second.id, third.id], f"delete-{second.id}": "1", "confirmed": "1"},
+        )
 
-        assert list(block.files.values_list("title", "position")) == [("first", 10), ("third", 20)]
-        assert messages_of(response) == ["Files have been deleted successfully."]
+        assert self.stored(block) == [("first", 10), ("third", 20)]
+
+    def test_without_the_confirmation_nothing_is_deleted_or_saved(self, manager, block):
+        first, second = attach(block, "first", 10), attach(block, "second", 20)
+
+        response = manager.post(
+            self.update_url(block), {"update": "1", "item": [second.id, first.id], f"delete-{first.id}": "1"}
+        )
+
+        assert self.stored(block) == [("first", 10), ("second", 20)]
+        assert messages_of(response) == ["Deleting files must be confirmed. Nothing has been saved."]
+
+    def test_malformed_ids_change_nothing(self, manager, block):
+        attach(block, "first", 10)
+
+        response = manager.post(
+            self.update_url(block), {"update": "1", "item": ["abc", ""], "delete-abc": "1", "confirmed": "1"}
+        )
+
+        assert response.status_code == 302
+        assert self.stored(block) == [("first", 10)]
+
+    def test_needs_the_permission_to_manage_the_shop(self, client, regular_user, block):
+        file = attach(block, "first", 10)
+        client.force_login(regular_user)
+
+        client.post(self.update_url(block), {"update": "1", f"delete-{file.id}": "1", "confirmed": "1"})
+
+        assert self.stored(block) == [("first", 10)]
 
 
 class TestFilesOfOtherBlocks:
     """The files tab of one block must not change the files of another block."""
 
-    def test_are_not_updated(self, manager, block):
+    def test_are_not_updated_or_deleted(self, manager, block):
         other = attach(StaticBlock.objects.create(name="Header"), "other", 10)
 
         manager.post(
-            reverse("lfs_manage_static_block_files", kwargs={"id": block.id}),
-            {"update": "1", f"title-{other.id}": "Hacked", f"position-{other.id}": "1"},
+            reverse("lfs_manage_update_files_sb", kwargs={"id": block.id}),
+            {
+                "update": "1",
+                "item": [other.id],
+                f"title-{other.id}": "Hacked",
+                f"delete-{other.id}": "1",
+                "confirmed": "1",
+            },
         )
 
         other.refresh_from_db()
         assert (other.title, other.position) == ("other", 10)
-
-    def test_are_not_deleted(self, manager, block):
-        other = attach(StaticBlock.objects.create(name="Header"), "other")
-
-        manager.post(
-            reverse("lfs_manage_static_block_files", kwargs={"id": block.id}),
-            {"delete": "1", f"delete-{other.id}": "on"},
-        )
-
-        assert File.objects.filter(pk=other.pk).exists()
