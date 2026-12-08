@@ -1,16 +1,19 @@
 {% load i18n %}
 {% comment %}
-Confirms saving a tab of a property group that removes properties or products from it, in the shared large modal
-(mode "properties": the properties it loses; mode "products": the products it loses). Each line says, in products,
-what the shop loses. The confirming button submits the tab's form (#product-list-form) with "confirmed"; Cancel goes
-back to the page with the changes still staged.
+Confirms saving a tab that removes properties from property groups or products from a group, in the shared large
+modal: from the property's side (mode "groups": the groups the property leaves), from the group's side (mode
+"properties": the properties it loses; mode "products": the products it loses). Each line says, in products, what the
+shop loses. The confirming button submits the tab's form (#product-list-form) with "confirmed"; Cancel goes back to
+the page with the changes still staged.
 {% endcomment %}
 <h5 id="modal-title-lg" class="modal-title" hx-swap-oob="true">
-    {% if mode == "properties" %}{% trans "Remove properties" %}{% else %}{% trans "Remove products" %}{% endif %}
+    {% if mode == "groups" %}{% trans "Remove property from groups" %}{% elif mode == "properties" %}{% trans "Remove properties" %}{% else %}{% trans "Remove products" %}{% endif %}
 </h5>
 
 <p>
-    {% if mode == "properties" %}
+    {% if mode == "groups" %}
+        {% blocktrans %}“{{ name }}” will be removed from these groups when saving:{% endblocktrans %}
+    {% elif mode == "properties" %}
         {% blocktrans %}These properties will be removed from “{{ name }}” when saving:{% endblocktrans %}
     {% else %}
         {% blocktrans %}These products will be removed from “{{ name }}” when saving:{% endblocktrans %}
@@ -38,7 +41,11 @@ back to the page with the changes still staged.
                     {% endif %}
                 {% elif count %}
                     <span class="text-danger">
-                        {% blocktrans count counter=count %}{{ counter }} product loses its value for it{% plural %}{{ counter }} products lose their value for it{% endblocktrans %}
+                        {% if mode == "groups" %}
+                            {% blocktrans count counter=count %}{{ counter }} product loses its value for “{{ name }}”{% plural %}{{ counter }} products lose their value for “{{ name }}”{% endblocktrans %}
+                        {% else %}
+                            {% blocktrans count counter=count %}{{ counter }} product loses its value for it{% plural %}{{ counter }} products lose their value for it{% endblocktrans %}
+                        {% endif %}
                     </span>
                 {% else %}
                     {% trans "no products have a value for it" %}

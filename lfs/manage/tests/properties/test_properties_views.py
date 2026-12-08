@@ -20,10 +20,12 @@ from lfs.catalog.models import (
     PropertyOption,
 )
 from lfs.catalog.settings import (
+    VARIANT,
     PROPERTY_NUMBER_FIELD,
     PROPERTY_SELECT_FIELD,
     PROPERTY_TEXT_FIELD,
     PROPERTY_VALUE_TYPE_DEFAULT,
+    PROPERTY_VALUE_TYPE_FILTER,
 )
 
 pytestmark = pytest.mark.django_db
@@ -434,25 +436,123 @@ def group_with(name: str, property: Property, *products: Product) -> PropertyGro
     return group
 
 
-class TestGroupsAndProducts:
+def row_ids(content: str, tbody: str) -> list[int]:
+    """Return the ids of the rows in the table body with the given id, in their order."""
+    body = re.search(rf'<tbody id="{tbody}".*?</tbody>', content, re.S)[0]
+    return [int(i) for i in re.findall(r'<tr data-id="(\d+)"', body)]
+
+
+class TestPropertyGroupsTab:
+    """The groups of a property are picked by drag and drop and saved with the save pill (``groups``). Removing the
+    property from a group deletes the products' values for it there, so it needs the confirmation."""
+
     @pytest.fixture
     def colour(self):
         return Property.objects.create(name="Colour")
 
-    def test_lists_the_groups_of_the_property_linked_to_their_pages(self, manager, colour):
+    def url(self, colour: Property) -> str:
+        return reverse("lfs_manage_property_property_groups", kwargs={"id": colour.id})
+
+    def test_shows_the_groups_of_the_property_and_offers_the_others_found_by_the_search(self, manager, colour):
         shirts = group_with("Shirts", colour)
         caps = group_with("Caps", colour)
-        PropertyGroup.objects.create(name="Shoes")
+        shoes = PropertyGroup.objects.create(name="Shoes")
+        PropertyGroup.objects.create(name="Tables")
 
-        response = manager.get(reverse("lfs_manage_property_property_groups", kwargs={"id": colour.id}))
+        content = manager.get(self.url(colour), {"filter": "sh"}).content.decode()
 
-        assert list(response.context["property_groups"]) == [caps, shirts]
-        assert reverse("lfs_manage_property_group", kwargs={"id": caps.id}) in response.content.decode()
+        assert row_ids(content, "sortable-table") == [caps.id, shirts.id]
+        assert row_ids(content, "products-table") == [shoes.id]
+        assert reverse("lfs_manage_property_group", kwargs={"id": caps.id}) in content
 
-    def test_says_when_the_property_is_in_no_group(self, manager, colour):
-        response = manager.get(reverse("lfs_manage_property_property_groups", kwargs={"id": colour.id}))
+    def test_adds_the_property_at_the_end_of_each_new_group(self, manager, colour):
+        shirts = PropertyGroup.objects.create(name="Shirts")
+        GroupsPropertiesRelation.objects.create(
+            group=shirts, property=Property.objects.create(name="Size"), position=40
+        )
+        caps = PropertyGroup.objects.create(name="Caps")
 
-        assert "This property is in no property group." in response.content.decode()
+        response = manager.post(self.url(colour), {"groups": [shirts.id, caps.id]})
+
+        assert GroupsPropertiesRelation.objects.get(group=shirts, property=colour).position == 50
+        assert GroupsPropertiesRelation.objects.get(group=caps, property=colour).position == 10
+        assert response["Location"] == self.url(colour)
+        assert messages_of(response) == ["The property groups of the property have been saved."]
+
+    def test_removing_after_the_confirmation_deletes_the_values_of_the_property_in_that_group_only(
+        self, manager, colour
+    ):
+        lamp = Product.objects.create(name="Lamp", slug="lamp")
+        size = Property.objects.create(name="Size")
+        shirts = group_with("Shirts", colour, lamp)
+        GroupsPropertiesRelation.objects.create(group=shirts, property=size)
+        caps = group_with("Caps", colour, lamp)
+        for group, property in ((shirts, colour), (shirts, size), (caps, colour)):
+            ProductPropertyValue.objects.create(
+                product=lamp, property=property, property_group=group, value="1", type=PROPERTY_VALUE_TYPE_DEFAULT
+            )
+
+        manager.post(self.url(colour), {"groups": [caps.id], "confirmed": "1"})
+
+        assert list(colour.groups.all()) == [caps]
+        assert set(ProductPropertyValue.objects.values_list("property_group", "property")) == {
+            (shirts.id, size.id),
+            (caps.id, colour.id),
+        }
+
+    def test_without_the_confirmation_nothing_is_removed_or_added(self, manager, colour):
+        shirts = group_with("Shirts", colour)
+        caps = PropertyGroup.objects.create(name="Caps")
+
+        response = manager.post(self.url(colour), {"groups": [caps.id]})
+
+        assert response.status_code == 400
+        assert list(colour.groups.all()) == [shirts]
+
+    @pytest.mark.parametrize("groups", [["999999"], ["shirts"], ["{caps}", "{caps}"]])
+    def test_invalid_groups_are_refused_and_nothing_changes(self, manager, colour, groups: list[str]):
+        caps = PropertyGroup.objects.create(name="Caps")
+
+        response = manager.post(self.url(colour), {"groups": [g.format(caps=caps.id) for g in groups]})
+
+        assert response.status_code == 400
+        assert not colour.groups.exists()
+
+    def test_nothing_changes_for_a_user_without_permission(self, client, django_user_model, colour):
+        caps = PropertyGroup.objects.create(name="Caps")
+        client.force_login(django_user_model.objects.create_user("customer"))
+
+        client.post(self.url(colour), {"groups": [caps.id]})
+
+        assert not colour.groups.exists()
+
+    def test_the_confirmation_counts_the_products_that_lose_their_value_in_each_group(self, manager, colour):
+        lamp = Product.objects.create(name="Lamp", slug="lamp")
+        variant = Product.objects.create(name="Lamp red", slug="lamp-red", parent=lamp, sub_type=VARIANT)
+        shirts = group_with("Shirts", colour, lamp)
+        caps = group_with("Caps", colour)
+        for product, type_ in ((lamp, PROPERTY_VALUE_TYPE_DEFAULT), (lamp, PROPERTY_VALUE_TYPE_FILTER), (variant, 0)):
+            ProductPropertyValue.objects.create(
+                product=product, property=colour, property_group=shirts, value="1", type=type_
+            )
+
+        response = manager.get(
+            reverse("lfs_manage_property_groups_remove_confirm", kwargs={"id": colour.id}),
+            {"group": [shirts.id, caps.id]},
+        )
+
+        text = " ".join(re.sub(r"<[^>]+>", " ", response.content.decode()).split())
+        assert "Remove property from groups" in text
+        assert "“Colour” will be removed from these groups when saving:" in text
+        assert "Shirts – 2 products lose their value for “Colour”" in text
+        assert "Caps – no products have a value for it" in text
+        assert "This cannot be undone." in text
+
+
+class TestGroupsAndProducts:
+    @pytest.fixture
+    def colour(self):
+        return Property.objects.create(name="Colour")
 
     def test_lists_each_product_of_the_groups_once_with_its_groups(self, manager, colour):
         shirt = Product.objects.create(name="Shirt", slug="shirt")
@@ -602,3 +702,14 @@ class TestBackToProduct:
         assert colour.options.get().name == "Blue"
         assert added["Location"] == url + query
         assert updated["Location"] == url + query
+
+    def test_saving_the_property_groups_keeps_next(self, manager, colour, lamp):
+        caps = PropertyGroup.objects.create(name="Caps")
+        url = reverse("lfs_manage_property_property_groups", kwargs={"id": colour.id})
+        query = "?next=" + self.tab_url(lamp).replace("/", "%2F")
+        assert f'action="{url}{query}"' in manager.get(url + query).content.decode()
+
+        response = manager.post(url + query, {"groups": [caps.id]})
+
+        assert list(colour.groups.all()) == [caps]
+        assert response["Location"] == url + query

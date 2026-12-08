@@ -1,15 +1,88 @@
-{% load i18n %}
-<div class="tab-pane show active" id="property_groups-content" role="tabpanel">
-    {% if property_groups %}
-        <div class="list-group">
-            {% for property_group in property_groups %}
-                <a class="list-group-item list-group-item-action"
-                   href="{% url 'lfs_manage_property_group' property_group.id %}">
-                    {{ property_group.name }}
-                </a>
-            {% endfor %}
+{% load i18n static %}
+{% comment %}
+The Property groups tab of a property (PropertyGroupsView): the other groups on the left (found by a search), the
+property's groups on the right, moved by drag and drop (product-lists.js) and saved at once with the save pill. Saving
+while groups are removed asks first, as removing deletes the products' values for the property in them.
+{% endcomment %}
+<div class="tab-pane fade show active" id="property_groups-content" role="tabpanel">
+    <div class="row mb-2">
+        <div class="col-6">
+            <div class="input-group">
+                <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                <input type="search"
+                       class="form-control"
+                       placeholder="{% trans 'Search property groups' %}"
+                       name="filter"
+                       value="{{ filter }}"
+                       hx-get="{{ request.path }}"
+                       hx-target="#offered-products"
+                       hx-select="#offered-products"
+                       hx-trigger="input changed delay:300ms, keyup[key=='Escape'] delay:100ms"
+                       hx-swap="outerHTML"
+                       aria-label="{% trans 'Search property groups' %}">
+            </div>
         </div>
-    {% else %}
-        <p class="text-muted mb-0">{% trans "This property is in no property group." %}</p>
-    {% endif %}
+    </div>
+
+    <form id="product-list-form" method="post" action="{{ form_action }}" data-product-lists>
+        {% csrf_token %}
+        <div class="row">
+            <div class="col-6">
+                <div id="offered-products" class="card shadow product-list-card">
+                    <div class="card-header bg-primary-subtle">
+                        <h2 class="h4 mb-0"><i class="bi bi-collection me-2"></i>{% trans 'Property Groups' %}</h2>
+                    </div>
+                    <div class="card-body overflow-y-auto">
+                        <div class="table-responsive">
+                            <table class="table table-sm table-hover">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 1px;"><span class="visually-hidden">{% trans 'Sort' %}</span></th>
+                                        <th>{% trans 'Name' %}</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="products-table" data-unordered style="user-select: none;">
+                                    {% for group in offered %}
+                                        {% include "manage/properties/tabs/_property_group_row.html" with stored=False %}
+                                    {% empty %}
+                                        <tr class="no-products">
+                                            <td colspan="2" class="text-center text-muted py-4">{% trans "No property groups found." %}</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6">
+                <div id="picked-products" class="card shadow product-list-card">
+                    <div class="card-header bg-primary-subtle">
+                        <h2 class="h4 mb-0"><i class="bi bi-check-circle me-2"></i>{% trans 'Property groups of this property' %}</h2>
+                    </div>
+                    <div class="card-body overflow-y-auto">
+                        <div class="table-responsive">
+                            <table class="table table-sm table-hover">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 1px;"><span class="visually-hidden">{% trans 'Sort' %}</span></th>
+                                        <th>{% trans 'Name' %}</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sortable-table" data-unordered style="user-select: none;">
+                                    {% for group in listed %}
+                                        {% include "manage/properties/tabs/_property_group_row.html" with stored=True %}
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% include "manage/snippets/save_pill.html" %}
+    </form>
 </div>
+<script src="{% static 'lfs/manage/js/product-lists.js' %}"></script>
+{% url "lfs_manage_property_groups_remove_confirm" property.id as confirm_url %}
+{% include "manage/property_groups/tabs/_remove_confirm_script.html" with key="group" confirm_url=confirm_url %}

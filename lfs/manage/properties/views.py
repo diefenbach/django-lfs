@@ -4,22 +4,24 @@ from urllib.parse import urlencode
 from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
-from django.db.models import Count, Prefetch, Q, QuerySet
+from django.db import transaction
+from django.db.models import Count, Max, Prefetch, Q, QuerySet
 from django.forms import Form
-from django.http import HttpRequest, HttpResponse
+from django.http import HttpRequest, HttpResponse, HttpResponseBadRequest, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import UpdateView, CreateView, DeleteView, RedirectView, TemplateView, View
 
 from lfs.caching.listeners import invalidate_cache_group_id
-from lfs.catalog.models import Product, Property, PropertyGroup, PropertyOption
+from lfs.catalog.models import GroupsPropertiesRelation, Product, Property, PropertyGroup, PropertyOption
 from lfs.catalog.settings import PROPERTY_NUMBER_FIELD, PROPERTY_SELECT_FIELD, PROPERTY_TEXT_FIELD
 from lfs.core.signals import property_type_changed
 from lfs.core.utils import atof
 from lfs.manage.load_on_scroll import LoadOnScrollMixin, get_page
 from lfs.manage.mixins import BackToProductMixin, DirectDeleteMixin, HtmxRedirectMixin
 from lfs.manage.properties.forms import PropertyAddForm, PropertyDataForm
+from lfs.marketing import product_lists
 
 # The filters of the property list beside the property pages, by the value of its ``show`` parameter.
 PROPERTY_FILTERS: Dict[str, Q] = {
@@ -102,7 +104,10 @@ class PropertyNavigationMixin(BackToProductMixin):
         """Returns the key and URL of each tab, keeping the search and the filter of the sidebar and ``next``."""
         suffix = self._list_query()
         return [
-            (key, self.with_next(reverse(url_name, kwargs={"id": property.pk}) + suffix))
+            (
+                key,
+                self.with_next(reverse(url_name, kwargs={"id": property.pk}) + suffix),
+            )
             for key, url_name in [
                 ("data", "lfs_manage_property"),
                 ("property_groups", "lfs_manage_property_property_groups"),
@@ -134,7 +139,12 @@ class PropertyDataView(PermissionRequiredMixin, PropertyNavigationMixin, UpdateV
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
         """Adds the field types whose settings the page shows when they are chosen in the form."""
         ctx = super().get_context_data(**kwargs)
-        ctx.update({"select_field_type": PROPERTY_SELECT_FIELD, "number_field_type": PROPERTY_NUMBER_FIELD})
+        ctx.update(
+            {
+                "select_field_type": PROPERTY_SELECT_FIELD,
+                "number_field_type": PROPERTY_NUMBER_FIELD,
+            }
+        )
         return ctx
 
     def get_success_url(self) -> str:
@@ -350,16 +360,102 @@ class PropertyOptionDeleteView(PermissionRequiredMixin, View):
 
 
 class PropertyGroupsView(PermissionRequiredMixin, PropertyNavigationMixin, TemplateView):
-    """Lists the property groups the property belongs to, by name, each linking to its management page. Read-only."""
+    """Property groups tab of a property: the groups offered on the left (found by a search, ``filter``), the
+    property's groups on the right, moved by drag and drop (product-lists.js) and saved at once with the save pill.
+
+    The save pill's form sends the property's groups (``groups``). A group added gets the property at the end of its
+    order. Removing a group deletes the products' values for the property in that group (listener of the relation's
+    ``pre_delete``), so it needs ``confirmed``, which the save pill sends after asking in a modal
+    (PropertyGroupsRemoveConfirmView). Invalid or unknown ids and unconfirmed removals are refused with 400 and
+    nothing is stored."""
 
     permission_required = "core.manage_shop"
     tab_name = "property_groups"
     help_anchor = "properties-management-property-groups"
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
-        """Adds the groups of the property."""
+        """Adds the groups of the property and the other groups, found by the search, by name."""
         ctx = super().get_context_data(**kwargs)
-        ctx["property_groups"] = ctx["property"].groups.order_by("name")
+        property = ctx["property"]
+        search = self.request.GET.get("filter", "").strip()
+        offered = PropertyGroup.objects.exclude(properties=property).order_by("name", "pk")
+        if search:
+            offered = offered.filter(name__icontains=search)
+        ctx.update(
+            {
+                "listed": property.groups.order_by("name", "pk"),
+                "offered": offered,
+                "filter": search,
+                "form_action": self.with_next(self.request.path + self._list_query()),
+            }
+        )
+        return ctx
+
+    def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        """Store the groups sent, then redirect to the tab, keeping the sidebar's search and filter and ``next``."""
+        property = self.get_property()
+        try:
+            group_ids = product_lists.parse_ids(request.POST.getlist("groups"))
+            _save_groups(property, group_ids, bool(request.POST.get("confirmed")))
+        except product_lists.InvalidIds as error:
+            return HttpResponseBadRequest(str(error))
+        messages.success(request, _("The property groups of the property have been saved."))
+        url = reverse("lfs_manage_property_property_groups", kwargs={"id": property.pk})
+        return HttpResponseRedirect(self.with_next(url + self._list_query()))
+
+
+@transaction.atomic
+def _save_groups(property: Property, group_ids: List[int], confirmed: bool) -> None:
+    """Make the property belong to exactly the given groups; in a group it is added to, it comes last. Raises
+    ``InvalidIds`` without changing anything for an unknown group, or when the property is removed from a group
+    without ``confirmed`` (removing deletes the products' values for it in that group)."""
+    known = set(PropertyGroup.objects.filter(pk__in=group_ids).values_list("pk", flat=True))
+    unknown = [i for i in group_ids if i not in known]
+    if unknown:
+        raise product_lists.InvalidIds(f"Unknown property groups: {unknown}")
+    stored = {gp.group_id: gp for gp in GroupsPropertiesRelation.objects.filter(property=property)}
+    removed = [gp for group_id, gp in stored.items() if group_id not in group_ids]
+    if removed and not confirmed:
+        raise product_lists.InvalidIds("Removing property groups must be confirmed")
+    for gp in removed:
+        gp.delete()
+    for group_id in group_ids:
+        if group_id not in stored:
+            last = GroupsPropertiesRelation.objects.filter(group_id=group_id).aggregate(Max("position"))
+            position = (last["position__max"] or 0) + 10
+            GroupsPropertiesRelation.objects.create(group_id=group_id, property=property, position=position)
+
+
+class PropertyGroupsRemoveConfirmView(PermissionRequiredMixin, TemplateView):
+    """Asks in the large modal to confirm saving the Property groups tab of a property while it removes groups
+    (``group``, one or more of the property's), naming how many products lose their value for the property in each.
+    The confirming button submits the tab's form with ``confirmed``."""
+
+    template_name = "manage/property_groups/remove_confirm.html"
+    permission_required = "core.manage_shop"
+
+    def get_context_data(self, **kwargs: Any) -> Dict[str, Any]:
+        """The removed groups with the numbers of the property's values in them."""
+        ctx = super().get_context_data(**kwargs)
+        property = get_object_or_404(Property, pk=self.kwargs["id"])
+        groups = (
+            property.groups.filter(pk__in=[i for i in self.request.GET.getlist("group") if i.isdigit()])
+            .annotate(
+                product_count=Count(
+                    "property_values__product",
+                    distinct=True,
+                    filter=Q(property_values__property=property),
+                )
+            )
+            .order_by("name")
+        )
+        ctx.update(
+            {
+                "mode": "groups",
+                "name": property.name,
+                "items": [(group.name, group.product_count) for group in groups],
+            }
+        )
         return ctx
 
 

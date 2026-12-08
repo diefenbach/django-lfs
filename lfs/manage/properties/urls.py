@@ -33,6 +33,11 @@ urlpatterns = [
         name="lfs_manage_property_property_groups",
     ),
     path(
+        "property/<int:id>/property-groups/remove-confirm",
+        lfs.manage.properties.views.PropertyGroupsRemoveConfirmView.as_view(),
+        name="lfs_manage_property_groups_remove_confirm",
+    ),
+    path(
         "property/<int:id>/products",
         lfs.manage.properties.views.PropertyProductsView.as_view(),
         name="lfs_manage_property_products",
