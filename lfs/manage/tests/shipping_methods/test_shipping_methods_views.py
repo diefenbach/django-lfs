@@ -35,7 +35,7 @@ def url(name: str, pm: ShippingMethod) -> str:
 
 def a_cart_price_criterion(operator: int, value: float) -> dict[str, str]:
     """Return the POST data the criteria form sends for one cart price criterion."""
-    return {"type-1": CART_PRICE, "operator-1": str(operator), "position-1": "10", "value-1": str(value)}
+    return {"type-1": CART_PRICE, "operator-1": str(operator), "criterion": "1", "value-1": str(value)}
 
 
 class TestStartPage:

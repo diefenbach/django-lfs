@@ -1,7 +1,6 @@
 from typing import Dict, Any
 from datetime import timedelta
 
-from django.core.paginator import Paginator
 from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
@@ -18,16 +17,18 @@ import lfs.order.settings
 from lfs.caching.utils import lfs_get_object_or_404
 from lfs.mail import utils as mail_utils
 from lfs.order.models import Order
+from lfs.manage.load_on_scroll import LoadOnScrollMixin, get_page
 from lfs.manage.mixins import DirectDeleteMixin
 from lfs.manage.orders.services import OrderFilterService, OrderDataService
 from lfs.manage.orders.forms import OrderFilterForm
 
 
-class OrderListView(PermissionRequiredMixin, TemplateView):
-    """Shows a table view of all orders with filtering and pagination."""
+class OrderListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
+    """Shows a table view of all orders with filtering; the rows load on scroll."""
 
     permission_required = "core.manage_shop"
     template_name = "manage/orders/order_list.html"
+    rows_template_name = "manage/orders/_order_rows.html"
 
     def get_context_data(self, **kwargs):
         """Extends context with orders and filter form."""
@@ -41,13 +42,9 @@ class OrderListView(PermissionRequiredMixin, TemplateView):
         order_filters = self.request.session.get("order-filters", {})
 
         # Filter orders
-        queryset = Order.objects.all().order_by("-created")
+        queryset = Order.objects.all().order_by("-created", "-id")
         filtered_orders = filter_service.filter_orders(queryset, order_filters)
-
-        # Paginate orders
-        paginator = Paginator(filtered_orders, 50)
-        page_number = self.request.GET.get("page", 1)
-        orders_page = paginator.get_page(page_number)
+        orders_page = get_page(self.request, filtered_orders, 50)
 
         # Enrich orders with data
         orders_with_data = data_service.get_orders_with_data(orders_page)
@@ -96,10 +93,12 @@ class OrderListView(PermissionRequiredMixin, TemplateView):
         }
 
 
-class OrderDataView(PermissionRequiredMixin, TemplateView):
-    """View for data tab of an Order."""
+class OrderDataView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
+    """View for data tab of an Order, with the filtered orders beside it, which load on scroll and start at the page
+    of the order."""
 
     template_name = "manage/orders/order.html"
+    rows_template_name = "manage/orders/_sidebar_rows.html"
     tab_name = "data"
     permission_required = "core.manage_shop"
 
@@ -121,12 +120,10 @@ class OrderDataView(PermissionRequiredMixin, TemplateView):
         # Get filters from session
         order_filters = self.request.session.get("order-filters", {})
 
-        # Get paginated orders for sidebar
-        queryset = Order.objects.all().order_by("-created")
+        # The orders beside it
+        queryset = Order.objects.all().order_by("-created", "-id")
         filtered_orders = filter_service.filter_orders(queryset, order_filters)
-        paginator = Paginator(filtered_orders, 8)
-        page_number = self.request.GET.get("page", 1)
-        orders_page = paginator.get_page(page_number)
+        orders_page = get_page(self.request, filtered_orders, 8, current=order)
 
         # Build states context for template compatibility
         states = []

@@ -21,7 +21,7 @@ lfs_regenerate_thumbs
 
 lfs_generate_products
     Deletes all products, categories, images and properties and creates sample data for development and tests:
-    seven clothing categories and 19 products with images in each of four of them. Do not run it in a shop in
+    seven clothing categories, four of which contain 19 products with images each. Do not run it in a shop in
     production.
 
 Cleanup
@@ -41,6 +41,6 @@ cleanup_addresses
     ``cleanup_customers``.
 
 cleanup_carts
-    Removes carts that have not been changed for 7 days; ``--days`` sets another number of days::
+    Removes carts that have not been changed for 7 days; ``--days`` sets a different number of days::
 
         $ python manage.py cleanup_carts --days 30

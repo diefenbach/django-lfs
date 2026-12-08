@@ -4,7 +4,6 @@ from urllib.parse import urlencode
 from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
-from django.core.paginator import Paginator
 from django.db.models import Count, Prefetch, Q, QuerySet
 from django.forms import Form
 from django.http import HttpRequest, HttpResponse
@@ -18,6 +17,7 @@ from lfs.catalog.models import Product, Property, PropertyGroup, PropertyOption
 from lfs.catalog.settings import PROPERTY_NUMBER_FIELD, PROPERTY_SELECT_FIELD, PROPERTY_TEXT_FIELD
 from lfs.core.signals import property_type_changed
 from lfs.core.utils import atof
+from lfs.manage.load_on_scroll import LoadOnScrollMixin, get_page
 from lfs.manage.mixins import BackToProductMixin, DirectDeleteMixin, HtmxRedirectMixin
 from lfs.manage.properties.forms import PropertyAddForm, PropertyDataForm
 
@@ -129,6 +129,7 @@ class PropertyDataView(PermissionRequiredMixin, PropertyNavigationMixin, UpdateV
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
     tab_name = "data"
+    help_anchor = "properties-management-data"
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
         """Adds the field types whose settings the page shows when they are chosen in the form."""
@@ -353,6 +354,7 @@ class PropertyGroupsView(PermissionRequiredMixin, PropertyNavigationMixin, Templ
 
     permission_required = "core.manage_shop"
     tab_name = "property_groups"
+    help_anchor = "properties-management-property-groups"
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
         """Adds the groups of the property."""
@@ -361,15 +363,18 @@ class PropertyGroupsView(PermissionRequiredMixin, PropertyNavigationMixin, Templ
         return ctx
 
 
-class PropertyProductsView(PermissionRequiredMixin, PropertyNavigationMixin, TemplateView):
-    """Lists the products that have the property through its property groups, 25 per page. Read-only.
+class PropertyProductsView(PermissionRequiredMixin, LoadOnScrollMixin, PropertyNavigationMixin, TemplateView):
+    """Lists the products that have the property through its property groups, 25 at a time, loaded on scroll.
+    Read-only.
 
     Each product appears once, by name, with the groups of the property it belongs to (``groups_with_property``).
     """
 
     permission_required = "core.manage_shop"
     tab_name = "products"
+    help_anchor = "properties-management-products"
     paginate_by = 25
+    rows_template_name = "manage/properties/tabs/_product_rows.html"
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
         """Adds the page of products asked for by the ``page`` parameter."""
@@ -387,5 +392,5 @@ class PropertyProductsView(PermissionRequiredMixin, PropertyNavigationMixin, Tem
                 )
             )
         )
-        ctx["products_page"] = Paginator(products, self.paginate_by).get_page(self.request.GET.get("page"))
+        ctx["products_page"] = get_page(self.request, products, self.paginate_by)
         return ctx

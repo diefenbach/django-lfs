@@ -40,12 +40,14 @@ built from this folder.
 
 ## German Translation
 
-The user documentation (`user/`) is also available in German. English stays the source; the German texts live in
-one `.po` file per page in `locale/de/LC_MESSAGES/user/`. A paragraph without a translation shows in English, and so
-does everything outside `user/` (introduction, add-ons, developer docs).
+The whole documentation is also available in German. English stays the source; the German texts live in one `.po`
+file per page in `locale/de/LC_MESSAGES/`, in the same folders as the pages (`user/`, `introduction/`,
+`developer/`, `addons/`, `misc/`). A paragraph without a translation shows in English. The release notes are the one
+exception: only their title and introduction are translated, the change list included from `HISTORY.txt` stays
+English (`bin/docs-update-po` leaves it out of the `.po` file).
 
-After changing an English page in `user/`, refresh the `.po` files and translate the new or changed entries (empty
-`msgstr`, or marked `#, fuzzy`; remove the `fuzzy` flag once the translation fits again):
+After changing an English page, refresh the `.po` files and translate the new or changed entries (empty `msgstr`, or
+marked `#, fuzzy`; remove the `fuzzy` flag once the translation fits again):
 
 ```bash
 bin/docs-update-po
@@ -102,6 +104,10 @@ readers find the menu entries and buttons; they address the reader with "Sie".
 | Save / Cancel (the save pill at the bottom of the screen) | Speichern / Abbrechen |
 | Data tab (heading of a tab's section) | Tab Daten |
 
+The terms in `glossary.rst` stay English in the German glossary (only their definitions are translated), because
+`:term:` links resolve the term's text; a German paragraph links with its own label, e.g.
+``:term:`Shop-Manager <shop manager>` ``.
+
 Button and field names in ``…`` are given as the German interface shows them. Names that have no German
 translation in the interface and example data (``Linen napkin``, ``Colour``) stay English.
 
@@ -114,7 +120,7 @@ The documentation uses `sphinx-rtd-theme`. `_templates/layout.html` (sidebar hea
 - `conf.py` - Sphinx configuration
 - `index.rst` - Main documentation index
 - `requirements.txt` - Python dependencies
-- `locale/` - German translation of the user documentation
+- `locale/` - German translation of the documentation
 - `Makefile` - Build commands
 - `build_docs.py` - Python build script
 - `_static/` - Static files (CSS, images)

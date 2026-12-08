@@ -21,6 +21,7 @@ from lfs.catalog.models import (
     GroupsPropertiesRelation,
     Product,
     ProductAccessories,
+    ProductPropertyValue,
     Property,
     PropertyGroup,
     PropertyOption,
@@ -32,6 +33,7 @@ from lfs.catalog.settings import (
     PROPERTY_NUMBER_FIELD,
     PROPERTY_SELECT_FIELD,
     PROPERTY_TEXT_FIELD,
+    PROPERTY_VALUE_TYPE_DISPLAY,
 )
 from lfs.discounts.models import Discount
 from lfs.discounts.settings import DISCOUNT_TYPE_ABSOLUTE
@@ -454,6 +456,23 @@ class TestTheCart:
         assert "Total: 20.00 EUR" in text
         assert "Inclusive VAT: 3.19 EUR" in text
         assert "plus shipping costs" in text
+
+    def test_shows_several_displayed_values_of_a_property_in_one_line(self, client, product):
+        hand = Property.objects.create(
+            name="hand", title="DIN Richtung", type=PROPERTY_SELECT_FIELD, display_on_product=True, position=1
+        )
+        right = PropertyOption.objects.create(name="rechts", property=hand, position=2)
+        left = PropertyOption.objects.create(name="links", property=hand, position=1)
+        for option in (right, left):
+            ProductPropertyValue.objects.create(
+                product=product, property=hand, value=str(option.pk), type=PROPERTY_VALUE_TYPE_DISPLAY
+            )
+        add(client, product)
+
+        text = " ".join(client.get(reverse("lfs_cart")).content.decode().split())
+
+        assert text.count("DIN Richtung:") == 1
+        assert "DIN Richtung: links, rechts" in text
 
     def test_without_a_cart_offers_to_go_on_shopping_in_the_last_category(self, client):
         category = Category.objects.create(name="Garden", slug="garden")

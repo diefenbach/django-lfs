@@ -35,6 +35,9 @@ Search
 Data tab
 ========
 
+.. image:: /images/manage_action_data.png
+   :alt: The Data tab of an action
+
 Active
     Only active actions are displayed in the shop.
 

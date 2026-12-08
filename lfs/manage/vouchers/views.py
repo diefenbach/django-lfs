@@ -109,6 +109,7 @@ class VoucherGroupDataView(PermissionRequiredMixin, VoucherGroupTabMixin, Update
     model = VoucherGroup
     fields = ["name"]
     tab_name = "data"
+    help_anchor = "vouchers-management-data"
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
 
@@ -127,6 +128,7 @@ class VoucherGroupVouchersView(PermissionRequiredMixin, VoucherGroupTabMixin, Fo
     """View for vouchers tab of a VoucherGroup."""
 
     tab_name = "vouchers"
+    help_anchor = "vouchers-management-vouchers"
     template_name = "manage/voucher/voucher_group.html"
     permission_required = "core.manage_shop"
     form_class = VoucherForm
@@ -247,6 +249,7 @@ class VoucherGroupOptionsView(PermissionRequiredMixin, VoucherGroupTabMixin, Upd
     model = VoucherOptions
     form_class = VoucherOptionsForm
     tab_name = "options"
+    help_anchor = "vouchers-management-options"
     permission_required = "core.manage_shop"
 
     def get_object(self, queryset=None):

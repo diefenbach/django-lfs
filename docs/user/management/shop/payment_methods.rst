@@ -8,9 +8,6 @@ Payment methods
 
 This section describes the management interface of payment methods (``Shop / Payment Methods``).
 
-.. image:: /images/manage_payment_method_data.png
-   :alt: The Data tab of a payment method
-
 On the left are all payment methods in alphabetical order, on the right the selected payment method with its tabs.
 
 Site Actions
@@ -41,6 +38,9 @@ A payment method has these tabs, from left to right:
 Data tab
 --------
 
+.. image:: /images/manage_payment_method_data.png
+   :alt: The Data tab of a payment method
+
 Active
     Only active payment methods are offered to customers.
 
@@ -52,7 +52,7 @@ Description
 
 Note / Image
     A note and an image of the payment method, for themes that display them; the default theme
-    displays neither.
+    displays neither. Drop the image file on the upload area or click it to choose one; it is stored with ``Save``.
 
 Tax
     The tax included in the price.
@@ -79,9 +79,15 @@ changes, ``Cancel`` discards them.
 Criteria tab
 ------------
 
-The payment method is offered to customers only if all its criteria are met, e.g. a country, a cart price, or a
-weight. Click ``Add criterion``, select the type, operator and value of each criterion, and click ``Save`` at the
-bottom of the screen. The plus button of a row adds another criterion below it, the trash can removes the row.
+.. image:: /images/manage_payment_method_criteria.png
+   :alt: The Criteria tab of a payment method
+
+The payment method is offered to customers only if all its criteria are met, e.g. a country, a cart price, or a weight.
+Click ``Add criterion``, select the type, operator and value of each criterion, and click ``Save`` at the bottom of the
+screen. Values with several choices, such as countries, are ticked as checkboxes; above a list of more than eight
+values, a search field filters it. Drag a row by its handle to change the order of the criteria; with the keyboard,
+focus the handle and press ``Alt`` and the up or down arrow. The trash can marks a criterion ``Will be removed`` (click
+it again to keep it). Nothing changes before ``Save``; ``Cancel`` discards all changes.
 
 Please see :ref:`How to manage payment methods <how_to_payment_method_criteria>` for examples.
 
@@ -92,13 +98,17 @@ Please see :ref:`How to manage payment methods <how_to_payment_method_criteria>`
 Prices tab
 ----------
 
+.. image:: /images/manage_payment_method_prices.png
+   :alt: The Prices tab of a payment method
+
 Prices that replace the default price when their criteria are met. The first price (lowest ``Priority``) whose
 criteria are all met applies; if none applies, the default price of the ``Data`` tab is taken.
 
 * ``Add Price`` adds a price.
 * Change ``Priority`` and ``Price`` in the list and click ``Update Prices``; select prices and click ``Delete
   Selected`` to delete them.
-* ``Edit Criteria`` opens the criteria of a price in a dialog; save them with ``Save Criteria``.
+* ``Edit Criteria`` opens the criteria of a price in a dialog, where they are edited and ordered as on the
+  ``Criteria`` tab; save them with ``Save``, ``Cancel`` discards the changes.
 
 Please see :ref:`How to manage payment methods <how_to_payment_method_prices>` for examples.
 

@@ -333,6 +333,65 @@
   cursor: grabbing;
 }
 
+.lfs-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  width: 100%;
+  padding: 1.25rem 1rem;
+  text-align: center;
+  cursor: pointer;
+  color: #495057;
+  background-color: #f8f9fa;
+  border: 2px dashed #adb5bd;
+  border-radius: var(--bs-border-radius-lg);
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.lfs-dropzone:hover, .lfs-dropzone.is-dragover {
+  border-color: #1b6355;
+  background-color: rgba(27, 99, 85, 0.06);
+}
+.lfs-dropzone.is-dragover {
+  border-style: solid;
+}
+.lfs-dropzone:has(input:focus-visible) {
+  border-color: #1b6355;
+  box-shadow: 0 0 0 0.25rem rgba(27, 99, 85, 0.25);
+}
+.lfs-dropzone.is-invalid {
+  border-color: var(--bs-form-invalid-border-color);
+}
+
+.lfs-dropzone-icon {
+  font-size: 2rem;
+  line-height: 1;
+  color: #1b6355;
+}
+
+.lfs-dropzone-files {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.lfs-dropzone-preview {
+  max-width: 8rem;
+  max-height: 8rem;
+  border-radius: var(--bs-border-radius);
+}
+
+.lfs-dropzone-message {
+  color: var(--bs-danger);
+}
+.lfs-dropzone-message:empty {
+  display: none;
+}
+
+.lfs-dropzone-files:empty {
+  display: none;
+}
+
 .lfs-form fieldset legend {
   font-size: 0.9rem;
   font-weight: 600;
@@ -382,6 +441,33 @@
 
 .ts-dropdown {
   z-index: 1035;
+}
+
+.criteria > tr > td {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.criteria > tr:last-child > td {
+  border-bottom-width: 0;
+}
+
+.criteria [data-criterion-handle] {
+  opacity: 0.35;
+  transition: opacity 0.15s;
+}
+
+.criteria > tr:hover [data-criterion-handle],
+.criteria [data-criterion-handle]:focus-visible {
+  opacity: 1;
+}
+
+.criteria > tr:hover > td {
+  background-color: var(--bs-tertiary-bg);
+}
+
+.criteria > tr:hover > td:first-child {
+  box-shadow: inset 3px 0 0 var(--bs-border-color);
 }
 
 .pagination .page-link {
@@ -463,6 +549,28 @@
   justify-content: center;
   padding: 1rem;
 }
+.lfs-portlets .portlet-item.is-removed [data-portlet-title] {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+.lfs-portlets .portlet-inherited-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--bs-secondary-color);
+  border: 1px dashed var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+}
+.lfs-portlets .portlet-inherited:not(.is-blocked) .portlet-blocked-badge {
+  display: none;
+}
+.lfs-portlets .portlet-inherited.is-blocked .portlet-inherited-title {
+  text-decoration: line-through;
+}
 .lfs-portlets .portlet-empty-info {
   color: #6c757d;
   font-size: 0.875rem;
@@ -472,12 +580,65 @@
   justify-content: center;
   gap: 0.5rem;
 }
+@media (min-width: 992px) {
+  .lfs-portlets .portlet-palette-card {
+    position: sticky;
+    top: 1rem;
+  }
+  .lfs-portlets .portlet-palette-card .card-body {
+    overflow-y: auto;
+  }
+}
+.lfs-portlets .portlet-palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 0.5rem;
+}
+.lfs-portlets .portlet-tile {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  background: var(--bs-body-bg);
+  color: #12332e;
+  cursor: grab;
+  user-select: none;
+}
+.lfs-portlets .portlet-tile .bi {
+  flex-shrink: 0;
+}
+.lfs-portlets .portlet-tile span {
+  min-width: 0;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+.lfs-portlets .portlet-tile:hover {
+  border-color: #12332e;
+}
+.lfs-portlets .portlet-tile:focus-visible {
+  outline: 2px solid #12332e;
+  outline-offset: 2px;
+}
+.lfs-portlets .portlet-slot .portlet-tile {
+  border-style: dashed;
+  border-color: #12332e;
+  margin-bottom: 0.25rem;
+}
 
 .product-list-card {
   height: calc(100vh - 230px);
 }
 
-.lfs-products main:has(.product-list-card) {
+.lfs-products main:has(.product-list-card),
+.lfs-categories main:has(.product-list-card),
+.lfs-manufacturers main:has(.product-list-card),
+.lfs-discounts main:has(.product-list-card) {
+  height: calc(100vh - 57px);
   display: flex;
   flex-direction: column;
   padding-bottom: 34px !important;
@@ -485,33 +646,60 @@
 .lfs-products main:has(.product-list-card) > .padding-bottom-100,
 .lfs-products main:has(.product-list-card) .tab-content,
 .lfs-products main:has(.product-list-card) .tab-pane.active,
-.lfs-products main:has(.product-list-card) form[data-product-lists] {
+.lfs-products main:has(.product-list-card) form[data-product-lists],
+.lfs-categories main:has(.product-list-card) > .padding-bottom-100,
+.lfs-categories main:has(.product-list-card) .tab-content,
+.lfs-categories main:has(.product-list-card) .tab-pane.active,
+.lfs-categories main:has(.product-list-card) form[data-product-lists],
+.lfs-manufacturers main:has(.product-list-card) > .padding-bottom-100,
+.lfs-manufacturers main:has(.product-list-card) .tab-content,
+.lfs-manufacturers main:has(.product-list-card) .tab-pane.active,
+.lfs-manufacturers main:has(.product-list-card) form[data-product-lists],
+.lfs-discounts main:has(.product-list-card) > .padding-bottom-100,
+.lfs-discounts main:has(.product-list-card) .tab-content,
+.lfs-discounts main:has(.product-list-card) .tab-pane.active,
+.lfs-discounts main:has(.product-list-card) form[data-product-lists] {
   display: flex;
   flex-direction: column;
   flex: 1;
   min-height: 0;
   padding-bottom: 0;
 }
-.lfs-products main:has(.product-list-card) form[data-product-lists] {
+.lfs-products main:has(.product-list-card) form[data-product-lists],
+.lfs-categories main:has(.product-list-card) form[data-product-lists],
+.lfs-manufacturers main:has(.product-list-card) form[data-product-lists],
+.lfs-discounts main:has(.product-list-card) form[data-product-lists] {
   position: relative;
 }
-.lfs-products main:has(.product-list-card) form[data-product-lists] > .row {
+.lfs-products main:has(.product-list-card) form[data-product-lists] > .row,
+.lfs-categories main:has(.product-list-card) form[data-product-lists] > .row,
+.lfs-manufacturers main:has(.product-list-card) form[data-product-lists] > .row,
+.lfs-discounts main:has(.product-list-card) form[data-product-lists] > .row {
   flex: 1;
   flex-wrap: nowrap;
   min-height: 0;
 }
-.lfs-products main:has(.product-list-card) form[data-product-lists] > .row > * {
+.lfs-products main:has(.product-list-card) form[data-product-lists] > .row > *,
+.lfs-categories main:has(.product-list-card) form[data-product-lists] > .row > *,
+.lfs-manufacturers main:has(.product-list-card) form[data-product-lists] > .row > *,
+.lfs-discounts main:has(.product-list-card) form[data-product-lists] > .row > * {
   display: flex;
   flex-direction: column;
 }
-.lfs-products main:has(.product-list-card) form[data-product-lists] > .lfs-action-bar {
+.lfs-products main:has(.product-list-card) form[data-product-lists] > .lfs-action-bar,
+.lfs-categories main:has(.product-list-card) form[data-product-lists] > .lfs-action-bar,
+.lfs-manufacturers main:has(.product-list-card) form[data-product-lists] > .lfs-action-bar,
+.lfs-discounts main:has(.product-list-card) form[data-product-lists] > .lfs-action-bar {
   position: absolute;
   bottom: 1rem;
   left: 50%;
   transform: translateX(-50%);
   margin: 0;
 }
-.lfs-products main:has(.product-list-card) .product-list-card {
+.lfs-products main:has(.product-list-card) .product-list-card,
+.lfs-categories main:has(.product-list-card) .product-list-card,
+.lfs-manufacturers main:has(.product-list-card) .product-list-card,
+.lfs-discounts main:has(.product-list-card) .product-list-card {
   flex: 1;
   height: auto;
   min-height: 20rem;

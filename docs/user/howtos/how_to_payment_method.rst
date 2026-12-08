@@ -39,8 +39,8 @@ The payment method is offered only if all its criteria are met. Here: the custom
 
 #. Click ``Save`` at the bottom of the screen.
 
-The plus button of a row adds another criterion below it, the trash can removes the row; both take effect with
-``Save``.
+Further criteria are added the same way. Drag a row by its handle to change the order; the trash can marks a
+criterion to be removed. All of it takes effect with ``Save``.
 
 .. _how_to_payment_method_prices:
 

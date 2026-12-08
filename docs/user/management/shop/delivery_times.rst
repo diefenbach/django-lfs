@@ -29,6 +29,9 @@ View Shop
 Data tab
 ========
 
+.. image:: /images/manage_delivery_time_data.png
+   :alt: The Data tab of a delivery time
+
 Min
     The minimal delivery time.
 

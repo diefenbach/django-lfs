@@ -8,7 +8,7 @@
     <div class="lfs-orders">
         <div class="row">
             <aside class="scrollable-content col-3 bg-white border-end p-4 pt-3">
-                <div class="mb-3 fw-semibold">{% trans "Orders" %}</div>
+                <div class="mb-3 fw-semibold">{% trans "Orders" %} {% include "manage/snippets/list_count.html" with count=orders_page.paginator.count %}</div>
                 
                 <!-- Filter Form in Sidebar -->
                 <div class="card shadow mb-3">
@@ -91,37 +91,9 @@
                     </div>
                 </div>
                 
-                <!-- Order Navigation with Pagination -->
+                <!-- Order Navigation, loaded on scroll -->
                 <div id="navigation" class="padding-bottom-100">
-                    {% for order in orders_page.object_list %}
-                        <a class="d-block p-2 mb-1 border rounded text-decoration-none action-item {% if current_order.id == order.id %}bg-primary text-white{% else %}bg-light text-dark{% endif %}" 
-                           data-id="{{ order.id }}" 
-                           href="{% url 'lfs_manage_order' order.id %}{% if request.GET.page %}?page={{ request.GET.page }}{% endif %}">
-                           <div class="d-flex justify-content-between align-items-center">
-                               <div>
-                                   <strong>Order #{{ order.id }}</strong><br>
-                                   <small class="{% if current_order.id == order.id %}text-white-50{% else %}text-muted{% endif %}">
-                                       {{ order.customer_firstname }} {{ order.customer_lastname }}
-                                   </small>
-                               </div>
-                               <div class="text-end">
-                                   <small class="{% if current_order.id == order.id %}text-white-50{% else %}text-muted{% endif %}">
-                                       {{ order.created|date:"SHORT_DATETIME_FORMAT" }}
-                                   </small>
-                               </div>
-                           </div>
-                        </a>
-                    {% empty %}
-                        <div class="text-center text-muted py-3">
-                            <i class="bi bi-box-seam"></i><br>
-                            <small>{% trans "No orders found" %}</small>
-                        </div>
-                    {% endfor %}
-                    
-                    <!-- Pagination -->
-                    {% if orders_page.paginator.num_pages > 1 %}
-                        {% include 'manage/snippets/pagination.html' with page_obj=orders_page url_name='lfs_manage_order' url_params=current_order.id %}
-                    {% endif %}
+                    {% include "manage/orders/_sidebar_rows.html" %}
                 </div>
             </aside>
 

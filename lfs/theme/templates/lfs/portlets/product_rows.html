@@ -1,0 +1,45 @@
+{% load i18n lfs_tags lfs_theme_tags %}
+{% comment %}
+The rows of a product portlet (for sale, latest, featured, topseller, recent and related products): per product a
+thumbnail, the name and the price of the category view, the whole row a link to the product; below the rows the VAT
+note once. Takes "products".
+{% endcomment %}
+{% for product in products %}
+    <div class="portlet-item{% if forloop.last %} last{% endif %}">
+        {% category_product_prices_gross product %}
+        <a class="portlet-product" href="{{ product.get_absolute_url }}">
+            {% with image=product.get_image %}
+                {% if image %}
+                    <img class="portlet-product-image" alt="" loading="lazy" width="56" height="56"
+                         src="{{ image.image.url_100x100 }}" />
+                {% else %}
+                    <span class="portlet-product-image portlet-product-placeholder" aria-hidden="true"><i class="bi bi-image"></i></span>
+                {% endif %}
+            {% endwith %}
+            <span class="portlet-product-info">
+                <span class="portlet-product-name">{{ product.get_name }}</span>
+                <span class="portlet-product-price">
+                    {% if price_starting_from %}{% trans 'from' %}{% endif %}
+                    {% if product.get_for_sale %}
+                        <del class="for-sale-standard-price">{{ standard_price|currency }}</del>
+                        <strong class="for-sale-price">{{ price|currency }}*</strong>
+                    {% else %}
+                        <span class="standard-price">{{ price|currency }}*</span>
+                    {% endif %}
+                    {% if product.get_price_unit %}/ {{ product.get_price_unit }}{% endif %}
+                </span>
+                {% if product.get_active_base_price %}
+                    <span class="portlet-product-base-price">
+                        {% if base_price_starting_from %}{% trans 'from' %}{% endif %}
+                        {{ base_price|currency }}*{% if product.get_base_price_unit %} / {{ product.get_base_price_unit }}{% endif %}
+                    </span>
+                {% endif %}
+            </span>
+        </a>
+    </div>
+{% endfor %}
+{% prices_include_tax products as includes_tax %}
+<div class="price-disclaimer">
+    {% if True in includes_tax %}<div>{% trans '*inc. VAT' %}</div>{% endif %}
+    {% if False in includes_tax %}<div>{% trans '*exc. VAT' %}</div>{% endif %}
+</div>

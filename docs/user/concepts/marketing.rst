@@ -93,6 +93,10 @@ In the :doc:`Topseller management interface </user/management/marketing/topselle
 choice to the top sellers, e.g. for a new shop without orders. A product chosen manually is placed at its position
 in the list; the counted products fill the remaining places.
 
+The shop lists the top sellers chosen manually on its own page, ``/topseller/``, in their order and with their prices,
+like the products of a category; inactive products are left out. The link ``All topseller`` below the top seller
+portlet leads there.
+
 .. _marketing_concepts_vouchers:
 
 Vouchers

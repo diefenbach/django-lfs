@@ -8,9 +8,6 @@ Preferences
 
 This section describes the preferences of the shop (``Shop / Preferences``).
 
-.. image:: /images/manage_shop_data.png
-   :alt: The Data tab of the shop preferences
-
 .. _preferences_tabs:
 
 Tabs
@@ -25,8 +22,8 @@ The preferences have these tabs, from left to right:
 * :ref:`Portlets <preferences_portlets>`
 * ``Carousel``, only with the add-on :doc:`lfs-carousel </addons/carousel>`
 
-On all tabs but ``Portlets``, ``Save`` and ``Cancel`` appear at the bottom of the screen as soon as you change a
-field: ``Save`` saves the changes, ``Cancel`` discards them.
+On all tabs, ``Save`` and ``Cancel`` appear at the bottom of the screen as soon as you change a field: ``Save``
+saves the changes, ``Cancel`` discards them.
 
 .. _preferences_shop:
 
@@ -34,6 +31,9 @@ field: ``Save`` saves the changes, ``Cancel`` discards them.
 
 Data tab
 --------
+
+.. image:: /images/manage_shop_data.png
+   :alt: The Data tab of the shop preferences
 
 General
 ^^^^^^^
@@ -99,7 +99,8 @@ Description
     The description of the shop, displayed on the start page.
 
 Image
-    The image of the shop.
+    The image of the shop. Drop an image file on the upload area or click it to choose one; it is stored with
+    ``Save``.
 
 Static block
     A :doc:`static block </user/management/html/static_block>` displayed on the start page.
@@ -173,6 +174,9 @@ Return policy page
 Order Numbers tab
 -----------------
 
+.. image:: /images/manage_shop_order_numbers.png
+   :alt: The Order Numbers tab of the preferences
+
 Last Order Number
     The number of the last order. The next order gets this number plus one.
 
@@ -188,6 +192,9 @@ Format
 
 SEO tab
 -------
+
+.. image:: /images/manage_shop_seo.png
+   :alt: The SEO tab of the preferences
 
 This tab is used to optimize the start page for search engines.
 
@@ -208,6 +215,9 @@ Meta keywords
 
 Portlets tab
 ------------
+
+.. image:: /images/manage_shop_portlets.png
+   :alt: The Portlets tab of the preferences
 
 This tab is used to assign :term:`portlets` to the shop. Categories, products and pages inherit them unless they
 block them.

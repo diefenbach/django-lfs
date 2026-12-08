@@ -73,10 +73,7 @@
                                     <i class="bi bi-cart me-2"></i>
                                     {% trans 'Carts' %}
                                 </h2>
-                                <!-- Pagination -->
-                                {% if carts_page.paginator.num_pages > 1 %}
-                                    {% include 'manage/snippets/pagination.html' with page_obj=carts_page url_name='lfs_manage_carts' page_info_position='beside' %}
-                                {% endif %}
+                                {% include "manage/snippets/list_count.html" with count=carts_page.paginator.count %}
                             </div>
                         </div>
                         <div class="card-body overflow-y-auto">
@@ -94,50 +91,7 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        {% for cart_data in carts_with_data %}
-                                        <tr class="cart-row" style="cursor: pointer;" onclick="window.location.href='{% url 'lfs_manage_cart' cart_data.cart.id %}'">
-                                            <td>
-                                                #{{ cart_data.cart.id }}
-                                            </td>
-                                            <td>
-                                                {% if cart_data.customer.user %}
-                                                    {{ cart_data.customer.user.get_full_name|default:cart_data.customer.user.username }}
-                                                {% else %}
-                                                    <span class="text-muted">{% trans "Anonymous" %}</span>
-                                                {% endif %}
-                                            </td>
-                                            <td>
-                                                {{ cart_data.products|truncatechars:50 }}
-                                            </td>
-                                            <td>
-                                                {{ cart_data.item_count }}
-                                            </td>
-                                            <td>
-                                                {{ cart_data.total|currency:request }}
-                                            </td>
-                                            <td>
-                                                <div>{{ cart_data.cart.modification_date|date:"SHORT_DATETIME_FORMAT" }}</div>
-                                            </td>
-                                            <td class="text-center">
-                                                <div class="btn-group btn-group-sm">
-                                                    <a href="{% url 'lfs_manage_cart' cart_data.cart.id %}" 
-                                                        class="btn btn-outline-primary btn-sm" 
-                                                        onclick="event.stopPropagation();"
-                                                        title="{% trans 'View Cart' %}">
-                                                        <i class="bi bi-eye"></i>
-                                                    </a>
-                                                    <button class="btn btn-outline-danger btn-sm" 
-                                                            onclick="event.stopPropagation();"
-                                                            hx-get="{% url 'lfs_manage_delete_cart_confirm' cart_data.cart.id %}" 
-                                                            hx-target="#modal-body-lg"
-                                                            hx-swap="innerHTML"
-                                                            title="{% trans 'Delete Cart' %}">
-                                                        <i class="bi bi-trash"></i>
-                                                    </button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        {% endfor %}
+                                        {% include "manage/carts/_cart_rows.html" %}
                                     </tbody>
                                 </table>
                             </div>

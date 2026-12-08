@@ -35,6 +35,7 @@ from lfs.catalog.settings import (
     PROPERTY_VALUE_TYPE_DISPLAY,
 )
 from lfs.manage.portlets.views import PortletsInlineView
+from lfs.manage.load_on_scroll import LoadOnScrollMixin, get_page
 from lfs.manage.mixins import DirectDeleteMixin
 from lfs.manage.product_lists import offered_products
 from lfs.manage.products.services import ProductFilterService
@@ -75,15 +76,15 @@ def _sidebar_slice(products: "QuerySet[Product]", start: int, stop: int, next_pa
     return {"products": rows[:size], "next_page": next_page if len(rows) > size else None}
 
 
-class ProductListView(PermissionRequiredMixin, TemplateView):
-    """Shows a table view of all products with filtering and pagination."""
+class ProductListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
+    """Shows a table view of all products with filtering; the rows load on scroll."""
 
     permission_required = "core.manage_shop"
     template_name = "manage/products/product_list.html"
+    rows_template_name = "manage/products/_product_rows.html"
 
     def get_context_data(self, **kwargs):
         """Extends context with products and filter form."""
-        from django.core.paginator import Paginator
         from lfs.catalog.settings import VARIANT as PRODUCT_VARIANT, PRODUCT_TYPE_LOOKUP
 
         ctx = super().get_context_data(**kwargs)
@@ -95,13 +96,9 @@ class ProductListView(PermissionRequiredMixin, TemplateView):
         product_filters = self.request.session.get(PRODUCT_LIST_FILTERS, {})
 
         # Filter products
-        queryset = Product.objects.exclude(sub_type=PRODUCT_VARIANT).order_by("-creation_date")
+        queryset = Product.objects.exclude(sub_type=PRODUCT_VARIANT).order_by("-creation_date", "-id")
         filtered_products = filter_service.filter_products(queryset, product_filters)
-
-        # Paginate products
-        paginator = Paginator(filtered_products, 22)
-        page_number = self.request.GET.get("page", 1)
-        products_page = paginator.get_page(page_number)
+        products_page = get_page(self.request, filtered_products, 22)
 
         # Enrich products with data
         products_with_data = []
@@ -364,6 +361,7 @@ class ProductDataView(PermissionRequiredMixin, ProductTabMixin, UpdateView):
 
     model = Product
     tab_name = "data"
+    help_anchor = "products-management-data"
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
 
@@ -447,6 +445,7 @@ class ProductStockView(PermissionRequiredMixin, ProductTabMixin, UpdateView):
     model = Product
     form_class = ProductStockForm
     tab_name = "stock"
+    help_anchor = "products-management-stock"
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
 
@@ -471,6 +470,7 @@ class ProductSEOView(PermissionRequiredMixin, ProductTabMixin, UpdateView):
     model = Product
     form_class = SEOForm
     tab_name = "seo"
+    help_anchor = "products-management-seo"
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
 
@@ -487,6 +487,7 @@ class ProductPortletsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
     """Portlets tab for a Product."""
 
     tab_name = "portlets"
+    help_anchor = "products-management-portlets"
     permission_required = "core.manage_shop"
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
@@ -516,6 +517,7 @@ class ProductCategoriesView(PermissionRequiredMixin, ProductTabMixin, TemplateVi
     """Categories tab for a Product: the chosen categories as chips above a collapsible checkbox tree."""
 
     tab_name = "categories"
+    help_anchor = "products-management-categories"
     permission_required = "core.manage_shop"
 
     def _build_tree(self, selected_ids: List[int]) -> List[CategoryNode]:
@@ -568,6 +570,7 @@ class ProductImagesView(PermissionRequiredMixin, ProductTabMixin, TemplateView):
     """Images tab for a Product (upload + list + edit)."""
 
     tab_name = "images"
+    help_anchor = "products-management-images"
     permission_required = "core.manage_shop"
 
     def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
@@ -637,6 +640,7 @@ class ProductAttachmentsView(PermissionRequiredMixin, ProductTabMixin, TemplateV
     """Attachments tab for a Product (upload + list + edit)."""
 
     tab_name = "attachments"
+    help_anchor = "products-management-attachments"
     permission_required = "core.manage_shop"
 
     def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
@@ -687,6 +691,7 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
     """The variants tab of a product: its variants, the properties they vary by, and its local properties."""
 
     tab_name = "variants"
+    help_anchor = "products-management-variants"
     permission_required = "core.manage_shop"
 
     def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
@@ -1219,6 +1224,7 @@ class ProductAccessoriesView(ProductListTabView):
     (``ProductAccessories``); the form sends each quantity as "quantity-<id>", a number above 0."""
 
     tab_name = "accessories"
+    help_anchor = "products-management-accessories"
     switch = "active_accessories"
     switch_label = _("Active accessories")
     title = _("Accessories")
@@ -1246,6 +1252,7 @@ class ProductRelatedProductsView(ProductListTabView):
     """Related products tab: a set of products, shown by name."""
 
     tab_name = "related"
+    help_anchor = "products-management-related-products"
     switch = "active_related_products"
     switch_label = _("Active related products")
     title = _("Related Products")
@@ -1533,6 +1540,7 @@ class ProductPropertiesView(PermissionRequiredMixin, ProductTabMixin, TemplateVi
     needs ``confirmed`` (``ProductPropertyGroupRemoveConfirmView``); without it nothing is saved."""
 
     tab_name = "properties"
+    help_anchor = "products-management-properties"
     permission_required = "core.manage_shop"
 
     def get_context_data(self, **kwargs: Any) -> Dict[str, Any]:

@@ -75,7 +75,7 @@ class TestTax:
         url = reverse("lfs_manage_customer_tax_criteria", kwargs={"id": tax.id})
 
         response = manager.post(
-            url, {"type-1": CART_PRICE, "operator-1": str(Criterion.GREATER_THAN), "position-1": "10", "value-1": "100"}
+            url, {"type-1": CART_PRICE, "operator-1": str(Criterion.GREATER_THAN), "criterion": "1", "value-1": "100"}
         )
 
         criterion = CartPriceCriterion.objects.get()

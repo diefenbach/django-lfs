@@ -1,0 +1,97 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2009-2026, Kai Diefenbach, et al.
+# This file is distributed under the same license as the django-lfs package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-lfs 1.11\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 19:01+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: django-lfs\n"
+"Language: de\n"
+"Language-Team: German\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Testing LFS"
+msgstr "LFS testen"
+
+msgid ""
+"This section describes how to run the tests of LFS. Set up the checkout "
+"first; see :doc:`developing`."
+msgstr ""
+"Dieser Abschnitt beschreibt, wie Sie die Tests von LFS ausführen. Richten"
+" Sie zuerst den Checkout ein; siehe :doc:`developing`."
+
+msgid "Overview"
+msgstr "Überblick"
+
+msgid ""
+"The tests use `pytest <https://docs.pytest.org/>`_ with `pytest-django "
+"<https://pytest-django.readthedocs.io/>`_. ``uv sync`` installs them. The"
+" tests run against the settings in ``tests/settings.py``: LFS with the "
+"default theme, SQLite in memory, and no optional add-ons. Tests of "
+"features that need an add-on (for instance lfs-paypal or lfs-gtm) skip "
+"themselves when the add-on is not installed; they are marked with "
+"``lfs.tests.utils.requires_addon``."
+msgstr ""
+"Die Tests verwenden `pytest <https://docs.pytest.org/>`_ mit `pytest-"
+"django <https://pytest-django.readthedocs.io/>`_. ``uv sync`` installiert"
+" sie. Die Tests laufen gegen die Einstellungen in ``tests/settings.py``: "
+"LFS mit dem Standard-Theme, SQLite im Speicher und keine optionalen Add-"
+"ons. Tests von Funktionen, die ein Add-on brauchen (zum Beispiel lfs-"
+"paypal oder lfs-gtm), überspringen sich selbst, wenn das Add-on nicht "
+"installiert ist; sie sind mit ``lfs.tests.utils.requires_addon`` "
+"markiert."
+
+msgid ""
+"The tests of an app live in its folder ``tests/``, e.g. "
+"``lfs/catalog/tests/test_products.py``; those of the management interface"
+" in ``lfs/manage/tests/<area>/``. End-to-end tests in a browser are in "
+"``tests_e2e/`` and run with ``bin/test-e2e``, in parallel on all CPU "
+"cores. To watch the browser, run them in one process: ``bin/test-e2e -n 0"
+" --headed --slowmo 500``."
+msgstr ""
+"Die Tests einer App liegen in ihrem Ordner ``tests/``, z. B. "
+"``lfs/catalog/tests/test_products.py``; die der Verwaltung in "
+"``lfs/manage/tests/<area>/``. End-to-End-Tests im Browser liegen in "
+"``tests_e2e/`` und laufen mit ``bin/test-e2e``, parallel auf allen CPU-"
+"Kernen. Um dem Browser zuzusehen, führen Sie sie in einem Prozess aus: "
+"``bin/test-e2e -n 0 --headed --slowmo 500``."
+
+msgid "Examples"
+msgstr "Beispiele"
+
+msgid "Test everything, on all CPU cores::"
+msgstr "Alles testen, auf allen CPU-Kernen::"
+
+msgid "Test only the catalog::"
+msgstr "Nur den Katalog testen::"
+
+msgid ""
+"Run a single test without capturing the output (helpful for debugging it "
+"with ``breakpoint()``)::"
+msgstr ""
+"Einen einzelnen Test ohne Abfangen der Ausgabe ausführen (hilfreich, um "
+"ihn mit ``breakpoint()`` zu debuggen)::"
+
+msgid "Show the slowest tests::"
+msgstr "Die langsamsten Tests anzeigen::"
+
+msgid "See also"
+msgstr "Siehe auch"
+
+msgid "`pytest <https://docs.pytest.org/>`_"
+msgstr "`pytest <https://docs.pytest.org/>`_"
+
+msgid "`pytest-django <https://pytest-django.readthedocs.io/>`_"
+msgstr "`pytest-django <https://pytest-django.readthedocs.io/>`_"
+
+msgid "`pytest-xdist <https://pytest-xdist.readthedocs.io/>`_ (``-n auto``)"
+msgstr "`pytest-xdist <https://pytest-xdist.readthedocs.io/>`_ (``-n auto``)"
+

@@ -1,11 +1,10 @@
 from typing import Dict, List, Tuple, Any, Optional
+from urllib.parse import urlencode
 
 from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
-from django.core.paginator import Paginator, EmptyPage
-from django.db.models import Q
-from django.http import HttpRequest, HttpResponse, HttpResponseRedirect, JsonResponse
+from django.http import HttpRequest, HttpResponse, HttpResponseBadRequest, HttpResponseRedirect, JsonResponse
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
@@ -15,7 +14,10 @@ from lfs.caching.utils import lfs_get_object_or_404
 from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
 from lfs.manage.manufacturers.forms import ManufacturerAddForm, ManufacturerForm
 from lfs.manage.portlets.views import PortletsInlineView
-from lfs.catalog.models import Category, Product
+from lfs.catalog.models import Product
+from lfs.catalog.settings import VARIANT
+from lfs.manage.product_lists import offered_products, picked_products
+from lfs.marketing import product_lists
 from lfs.manufacturer.models import Manufacturer
 
 
@@ -119,6 +121,7 @@ class ManufacturerDataView(PermissionRequiredMixin, ManufacturerTabMixin, Update
     model = Manufacturer
     form_class = ManufacturerForm
     tab_name = "data"
+    help_anchor = "manufacturers-management-data"
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
 
@@ -143,112 +146,85 @@ class ManufacturerDataView(PermissionRequiredMixin, ManufacturerTabMixin, Update
 
 
 class ManufacturerProductsView(PermissionRequiredMixin, ManufacturerTabMixin, TemplateView):
-    """View for products tab of a Manufacturer."""
+    """Products tab of a manufacturer: the products offered on the left, each with the manufacturer it has now, the
+    products of the manufacturer on the right, moved by drag and drop (product-lists.js) and saved at once with the
+    save pill.
+
+    Both lists load page by page, so the save pill's form sends only the changes: the ids of the products added as
+    "add" (moved here from the manufacturer they had) and of those removed as "remove" (left without manufacturer);
+    the other products stay. Moving products from another manufacturer needs "confirmed", which the save pill sends
+    after asking in a modal (ManufacturerProductsMoveConfirmView). Unknown or repeated products, variants to add,
+    products to remove that are not the manufacturer's, unconfirmed moves and invalid values are refused with 400 and
+    nothing is stored. Saving saves each changed product, which clears the shop's caches."""
 
     tab_name = "products"
-    template_name = "manage/manufacturers/manufacturer.html"
+    help_anchor = "manufacturers-management-products"
     permission_required = "core.manage_shop"
 
-    def get_success_url(self) -> str:
-        """Stays on the products tab."""
-        return reverse("lfs_manage_manufacturer_products", kwargs={"id": self.kwargs["id"]})
-
-    def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
-        """Handles product operations (assign/remove)."""
-        if "assign_products" in request.POST:
-            return self._handle_assign_products(request)
-        elif "remove_products" in request.POST:
-            return self._handle_remove_products(request)
-
-        return super().post(request, *args, **kwargs)
-
-    def _handle_assign_products(self, request: HttpRequest) -> HttpResponse:
-        """Assigns the checked products (product-<id>) to the manufacturer; unknown ids are ignored."""
+    def post(self, request: HttpRequest, *args: object, **kwargs: object) -> HttpResponse:
+        """Add and remove the products sent, then redirect to the tab with its products filter."""
         manufacturer = self.get_manufacturer()
-        for product in Product.objects.filter(pk__in=self._checked_product_ids(request)):
-            product.manufacturer = manufacturer
-            product.save()
-        messages.success(self.request, _("Products have been assigned."))
-        return HttpResponseRedirect(self.get_success_url())
-
-    def _handle_remove_products(self, request: HttpRequest) -> HttpResponse:
-        """Removes the checked products (product-<id>) from the manufacturer; other manufacturers' are left alone."""
-        manufacturer = self.get_manufacturer()
-        for product in Product.objects.filter(pk__in=self._checked_product_ids(request), manufacturer=manufacturer):
-            product.manufacturer = None
-            product.save()
-        messages.success(self.request, _("Products have been removed."))
-        return HttpResponseRedirect(self.get_success_url())
-
-    def _checked_product_ids(self, request: HttpRequest) -> list[str]:
-        """Returns the ids of the checked product-<id> boxes."""
-        return [key.removeprefix("product-") for key in request.POST if key.removeprefix("product-").isdigit()]
-
-    def get_context_data(self, **kwargs) -> Dict[str, Any]:
-        """Extends context with products and filters."""
-        ctx = super().get_context_data(**kwargs)
-        manufacturer = self.get_manufacturer()
-
-        # Get assigned products
-        manufacturer_products = Product.objects.filter(manufacturer=manufacturer).order_by("name")
-
-        # Handle filters
-        r = self.request.POST if self.request.method == "POST" else self.request.GET
-        s = self.request.session
-
-        if r.get("keep-filters") or r.get("page"):
-            page = r.get("page", s.get("manufacturer_page", 1))
-            filter_ = r.get("filter", s.get("filter"))
-            category_filter = r.get("products_category_filter", s.get("products_category_filter"))
-        else:
-            page = r.get("page", 1)
-            filter_ = r.get("filter")
-            category_filter = r.get("products_category_filter")
-
-        # Save filters in session (convert None to empty string for display)
-        s["manufacturer_page"] = page
-        s["filter"] = filter_ or ""
-        s["products_category_filter"] = category_filter or ""
-
-        # Apply filters
-        filters = Q()
-        if filter_:
-            filters &= Q(name__icontains=filter_)
-
-        if category_filter:
-            if category_filter == "None":
-                filters &= Q(categories=None)
-            elif category_filter == "All":
-                pass
-            else:
-                filter_category = lfs_get_object_or_404(Category, pk=category_filter)
-                categories = [filter_category]
-                categories.extend(filter_category.get_all_children())
-                filters &= Q(categories__in=categories)
-
-        # Get available products (excluding already assigned)
-        products = Product.objects.filter(filters, parent=None).exclude(name="").order_by("name")
-
-        paginator = Paginator(products.exclude(pk__in=manufacturer_products), 25)
-
         try:
-            page_obj = paginator.page(page)
-        except EmptyPage:
-            page_obj = 0
+            added = product_lists.parse_ids(request.POST.getlist("add"))
+            removed = product_lists.parse_ids(request.POST.getlist("remove"))
+            product_lists.change_manufacturer(manufacturer, added, removed, bool(request.POST.get("confirmed")))
+        except product_lists.InvalidIds as error:
+            return HttpResponseBadRequest(str(error))
+        messages.success(request, _("The products of the manufacturer have been saved."))
+        query = {"keep-filters": "1"}
+        if request.GET.get("q"):
+            query["q"] = request.GET["q"]
+        url = reverse("lfs_manage_manufacturer_products", kwargs={"id": manufacturer.pk})
+        return HttpResponseRedirect(f"{url}?{urlencode(query)}")
 
-        # Get all categories for filter dropdown
-        categories = Category.objects.all().order_by("name")
-
+    def get_context_data(self, **kwargs: Any) -> Dict[str, Any]:
+        """A page of the manufacturer's products, the products offered with the filters of the request, and what the
+        picked list shows."""
+        ctx = super().get_context_data(**kwargs)
+        manufacturer = ctx["manufacturer"]
+        listed = Product.objects.filter(manufacturer=manufacturer)
+        picked = picked_products(self.request, listed)
+        offered = offered_products(
+            self.request,
+            "manufacturer_products",
+            listed.values_list("pk", flat=True),
+            Product.objects.exclude(sub_type=VARIANT).select_related("manufacturer"),
+        )
+        product_lists.add_variant_options(picked["listed"] + list(offered["page"] or []))
+        ctx.update(offered)
+        ctx.update(picked)
         ctx.update(
             {
-                "manufacturer_products": manufacturer_products,
-                "page": page_obj,
-                "paginator": paginator,
-                "filter": filter_ or "",
-                "category_filter": category_filter or "",
-                "categories": categories,
+                "title": _("Products of this manufacturer"),
+                "icon": "bi-check-circle",
+                "unordered": True,
+                "changes": True,
+                "show_manufacturer": True,
             }
         )
+        return ctx
+
+
+class ManufacturerProductsMoveConfirmView(PermissionRequiredMixin, TemplateView):
+    """Asks in the large modal to confirm saving the Products tab of a manufacturer while it moves products here from
+    other manufacturers: of the products added (``product``), those that have another manufacturer, each with it. The
+    confirming button submits the tab's form with ``confirmed``."""
+
+    template_name = "manage/manufacturers/move_products.html"
+    permission_required = "core.manage_shop"
+
+    def get_context_data(self, **kwargs: Any) -> Dict[str, Any]:
+        """The manufacturer and the products added that move here from another manufacturer, by name."""
+        ctx = super().get_context_data(**kwargs)
+        manufacturer = get_object_or_404(Manufacturer, pk=self.kwargs["id"])
+        ids = [i for i in self.request.GET.getlist("product") if i.isdigit()]
+        products = (
+            Product.objects.filter(pk__in=ids, manufacturer__isnull=False)
+            .exclude(manufacturer=manufacturer)
+            .select_related("manufacturer")
+            .order_by("name")
+        )
+        ctx.update({"manufacturer": manufacturer, "products": products})
         return ctx
 
 
@@ -258,6 +234,7 @@ class ManufacturerSEOView(PermissionRequiredMixin, ManufacturerTabMixin, UpdateV
     model = Manufacturer
     fields = ["meta_title", "meta_description", "meta_keywords"]
     tab_name = "seo"
+    help_anchor = "manufacturers-management-seo"
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
 
@@ -276,6 +253,7 @@ class ManufacturerPortletsView(PermissionRequiredMixin, ManufacturerTabMixin, Te
     """View for portlets tab of a Manufacturer."""
 
     tab_name = "portlets"
+    help_anchor = "manufacturers-management-portlets"
     permission_required = "core.manage_shop"
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:

@@ -6,7 +6,7 @@ from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
 from django.core.exceptions import ObjectDoesNotExist
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import UpdateView, CreateView, DeleteView, RedirectView, TemplateView
@@ -110,6 +110,7 @@ class ShippingMethodDataView(PermissionRequiredMixin, ShippingMethodTabMixin, Up
     model = ShippingMethod
     form_class = ShippingMethodForm
     tab_name = "data"
+    help_anchor = "shipping-methods-management-data"
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
 
@@ -128,6 +129,7 @@ class ShippingMethodCriteriaView(PermissionRequiredMixin, ShippingMethodTabMixin
     """View for criteria tab of a Shipping Method."""
 
     tab_name = "criteria"
+    help_anchor = "shipping-methods-management-criteria"
     template_name = "manage/shipping_methods/shipping_method.html"
     permission_required = "core.manage_shop"
 
@@ -154,22 +156,7 @@ class ShippingMethodCriteriaView(PermissionRequiredMixin, ShippingMethodTabMixin
         ctx = super().get_context_data(**kwargs)
         shipping_method = self.get_shipping_method()
 
-        criteria = []
-        position = 0
-        try:
-            for criterion_object in shipping_method.get_criteria():
-                position += 10
-                try:
-                    criterion_html = criterion_object.render(self.request, position)
-                    criteria.append(criterion_html)
-                except Exception:
-                    # If rendering fails, raise a specific exception for testing
-                    raise Exception("Rendering failed")
-        except Exception as e:
-            if str(e) == "Rendering failed":
-                raise
-            # Handle other potential errors gracefully
-            criteria = []
+        criteria = [criterion.render(self.request) for criterion in shipping_method.get_criteria()]
 
         ctx.update(
             {
@@ -183,6 +170,7 @@ class ShippingMethodPricesView(PermissionRequiredMixin, ShippingMethodTabMixin, 
     """View for prices tab of a Shipping Method."""
 
     tab_name = "prices"
+    help_anchor = "shipping-methods-management-prices"
     template_name = "manage/shipping_methods/shipping_method.html"
     permission_required = "core.manage_shop"
 
@@ -342,9 +330,10 @@ class ShippingMethodDeleteView(DirectDeleteMixin, SuccessMessageMixin, Permissio
 
 
 class ShippingMethodPriceCriteriaView(PermissionRequiredMixin, TemplateView):
-    """View for editing criteria of a specific shipping method price."""
+    """The criteria of a shipping method price in the dialog of the Prices tab (opened with htmx); without htmx, the
+    request leads to the Prices tab, the only page with the dialog."""
 
-    template_name = "manage/shipping_methods/shipping_price_criteria.html"
+    template_name = "manage/shipping_methods/shipping_price_criteria_modal.html"
     permission_required = "core.manage_shop"
 
     def get_shipping_price(self) -> ShippingMethodPrice:
@@ -356,12 +345,7 @@ class ShippingMethodPriceCriteriaView(PermissionRequiredMixin, TemplateView):
         ctx = super().get_context_data(**kwargs)
         shipping_price = self.get_shipping_price()
 
-        criteria = []
-        position = 0
-        for criterion_object in shipping_price.get_criteria():
-            position += 10
-            criterion_html = criterion_object.render(self.request, position)
-            criteria.append(criterion_html)
+        criteria = [criterion.render(self.request) for criterion in shipping_price.get_criteria()]
 
         ctx.update(
             {
@@ -372,14 +356,12 @@ class ShippingMethodPriceCriteriaView(PermissionRequiredMixin, TemplateView):
         return ctx
 
     def get(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
-        """Handles GET requests for criteria editing."""
-        # Check if this is an HTMX request for modal
-        if request.headers.get("HX-Request"):
-            return render(
-                request, "manage/shipping_methods/shipping_price_criteria_modal.html", self.get_context_data()
+        """Return the dialog with the criteria for htmx, otherwise redirect to the Prices tab."""
+        if not request.headers.get("HX-Request"):
+            shipping_price = self.get_shipping_price()
+            return HttpResponseRedirect(
+                reverse("lfs_manage_shipping_method_prices", kwargs={"id": shipping_price.shipping_method.id})
             )
-
-        # Regular page request
         return super().get(request, *args, **kwargs)
 
 
@@ -408,15 +390,5 @@ class ShippingMethodPriceCriteriaSaveView(PermissionRequiredMixin, TemplateView)
             return response
 
         return HttpResponseRedirect(
-            reverse("lfs_manage_shipping_price_criteria", kwargs={"price_id": shipping_price.id})
+            reverse("lfs_manage_shipping_method_prices", kwargs={"id": shipping_price.shipping_method.id})
         )
-
-    def _get_criteria(self, shipping_price: ShippingMethodPrice) -> List[str]:
-        """Get criteria HTML for the shipping price."""
-        criteria = []
-        position = 0
-        for criterion_object in shipping_price.get_criteria():
-            position += 10
-            criterion_html = criterion_object.render(self.request, position)
-            criteria.append(criterion_html)
-        return criteria

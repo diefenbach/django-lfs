@@ -127,6 +127,7 @@ information for developers.
    developer/howtos/how_to_addresses.rst
    developer/howtos/how_to_add_action_groups
    developer/howtos/how_to_add_a_dashboard_tile.rst
+   developer/howtos/how_to_add_own_portlets.rst
    developer/howtos/theme/index.rst
    developer/howtos/how_to_add_own_order_numbers/index.rst
    developer/howtos/how_to_shipping_price.rst

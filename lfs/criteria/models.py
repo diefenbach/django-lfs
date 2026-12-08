@@ -1,8 +1,10 @@
+import uuid
+
 from django.contrib.contenttypes.fields import GenericForeignKey
 from django.contrib.contenttypes.models import ContentType
 from django.core.cache import cache
 from django.db import models
-from django.utils import timezone
+from django.http import HttpRequest
 from django.utils.encoding import force_str
 from django.utils.translation import gettext_lazy as _, gettext
 from django.template.loader import render_to_string
@@ -302,10 +304,11 @@ class Criterion(models.Model):
         """
         raise NotImplementedError
 
-    def render(self, request, position):
-        """
-        Renders the criterion as html in order to displayed it within the
-        management form.
+    def render(self, request: HttpRequest, row_id: str | None = None) -> str:
+        """Render the criterion as a row of the management's criteria form (see ``Criteria.save_criteria``).
+
+        ``row_id`` names the row's fields; it defaults to ``ex<pk>`` for a stored criterion and to a new random id
+        otherwise. A row whose id does not start with ``ex`` was added on the page and is marked new.
         """
         operators = []
         for operator in self.get_operators():
@@ -338,19 +341,18 @@ class Criterion(models.Model):
                 }
             )
 
-        if self.id:
-            id = "ex%s" % self.id
-        else:
-            id = timezone.now().microsecond
+        if row_id is None:
+            row_id = f"ex{self.id}" if self.id else uuid.uuid4().hex
 
         return render_to_string(
             self.get_template(request),
             request=request,
             context={
-                "id": id,
+                "id": row_id,
+                "new": not row_id.startswith("ex"),
                 "operator": self.operator,
-                "value": self.get_value(),
-                "position": position,
+                # The values of a selection are in selectable_values; one not saved yet has none to get.
+                "value": self.get_value() if self.pk or self.get_value_type() == self.INPUT else None,
                 "operators": operators,
                 "criteria": criteria,
                 "selectable_values": self.get_selectable_values(request),
@@ -543,9 +545,11 @@ class CountryCriterion(Criterion):
 
     def get_selectable_values(self, request):
         shop = lfs.core.utils.get_default_shop(request)
+        # A criterion not saved yet (a new row of the management's form) has no countries.
+        selected_countries = self.value.all() if self.pk else []
         countries = []
         for country in shop.shipping_countries.all():
-            if country in self.value.all():
+            if country in selected_countries:
                 selected = True
             else:
                 selected = False
@@ -677,7 +681,7 @@ class PaymentMethodCriterion(Criterion):
         return self.SELECTION_OPERATORS + self.VALID_OPERATORS
 
     def get_selectable_values(self, request):
-        selected_payment_methods = self.value.all()
+        selected_payment_methods = self.value.all() if self.pk else []
         payment_methods = []
         for pm in PaymentMethod.objects.filter(active=True):
             if pm in selected_payment_methods:
@@ -744,7 +748,7 @@ class ShippingMethodCriterion(Criterion):
         return self.SELECTION_OPERATORS + self.VALID_OPERATORS
 
     def get_selectable_values(self, request):
-        selected_shipping_methods = self.value.all()
+        selected_shipping_methods = self.value.all() if self.pk else []
         shipping_methods = []
         for sm in ShippingMethod.objects.filter(active=True):
             if sm in selected_shipping_methods:

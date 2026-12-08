@@ -25,8 +25,85 @@ Added
 * Management: a property or property group opened from the Properties tab of a product shows "Back to <product>"
   above its tabs, which returns to that tab. The link stays while moving between the tabs of the property or group
   and after saving there.
+* Documentation: the developer how-to "How to add own portlets": the model, the name and icon of a portlet type in
+  the management, the defaults its form needs to be added without a dialog, and the registration.
+* Shop: a page with the top sellers at ``/topseller/`` (URL name ``lfs_topseller``) shows the top sellers chosen in
+  the management, in their order, as product cards with prices like a category. The link "All topseller" below the
+  top seller portlet leads there.
 
 Changed
+
+* Management: criteria (of discounts, customer taxes, payment and shipping methods, and of their prices) are ordered by
+  dragging their rows by a handle, or with Alt+Arrow up/down on the focused handle, instead of typing a position. The
+  trash button marks a stored criterion "Will be removed" until "Save" (click again to keep it), new rows are marked
+  "New", and "Cancel" brings back the stored criteria; the plus button of each row is gone, "Add criterion" adds a
+  row at the end. The criteria dialogs of payment and shipping prices work the same way as the tabs. A criteria form
+  whose order does not name each of its rows exactly once is refused, and nothing is saved.
+* Management: criterion values with several choices (countries, payment and shipping methods) are ticked as
+  checkboxes in a scrolling box instead of picked in a multiple select; above a list of more than eight values, a
+  search field filters it. Criteria rows have more room, and the row under the pointer is marked and shows its drag
+  handle.
+* Management: the portlets on the Portlets tab show the icon of their type instead of its name; the name is the
+  icon's tooltip.
+* Management: the portlet types in the palette of the Portlets tab have more room, so long names wrap inside their
+  border.
+* Management: on the Portlets tab, portlets are added by drag and drop. The ``Add new portlet`` card beside the slots
+  lists the portlet types with an icon each and their translated names; a portlet type dragged into a slot is added
+  at once at the place where it was dropped, with its type's name as title and the defaults of its other fields,
+  without a dialog (it is edited with the pencil). A click on a portlet type (or Enter or the space bar) adds it at
+  the end of the first slot. The edit dialogs no longer ask for the slot (a portlet is moved by dragging it) and
+  name the portlet type in their heading. The select and the ``Add portlet`` button are gone. Moving and sorting portlets by drag and drop now
+  works on the Portlets tab of categories, products and manufacturers too, not only on the shop and pages.
+* Management: the Portlets tab is saved as a whole with the save pill, like the other tabs: moving and sorting
+  portlets, adding and editing them (``Apply`` in the dialog checks the fields and marks the portlet ``New`` or
+  ``Changed``), removing them (marked ``Will be removed``, click again to keep) and the blocked parent slots are
+  stored together by ``Save``, which asks first when it deletes portlets; ``Cancel`` shows the stored portlets again.
+  Nothing is stored before ``Save``.
+* Management: each slot of the Portlets tab lists the portlets the object inherits (from its parent category, the
+  shop, the root page, ...) above its own, read-only, with a link to the object they come from; they are struck
+  through and marked ``Blocked`` while the slot is blocked, also before saving.
+* Management: the lists of reviews, orders, customers, carts and products, the image library and the image browser of
+  the text editors, the available products and properties of a property group, the products of a property, and the
+  lists beside a review, order, customer or cart load more entries while scrolling down instead of being split into
+  pages; the number of all entries is shown in the heading. Filters, search and sorting stay, and a link "Load more"
+  works with the keyboard and without JavaScript. The list beside a review, order, customer or cart starts with the
+  entries around the open one, which stays marked however far down the list it is, and "Load previous" shows those
+  before them. The choices "Products per Page" and "Properties per Page" of a property group are gone.
+* Theme: portlets have their title as a header band and their link as a footer band; the pages portlet lists its
+  pages as rows divided by lines and marks the page being read.
+* Theme: the left portlet slot is as wide as the right one on wide screens too (3 of 12 columns); before it narrowed
+  to 2 columns from 1400 px.
+* Theme: every portlet is a card like the filter portlet, with a border, rounded corners and its title in bold.
+* Theme: the product portlets (featured, for sale, latest, recent and related products, topseller) show one row per
+  product with a small image (or a placeholder), the name in at most two lines and the price of the category page,
+  with "from" prices and, for sale, the former price struck through beside the sale price in the accent colour. The
+  whole row is the link; the VAT note stands once below the rows instead of under every product. The topseller portlet
+  shows prices too. The slideshow of the featured, for sale and latest portlets is unchanged. The portlets load the
+  images of their products with them, so their queries no longer grow with the number of products.
+* Management: hints such as "There are no attachments" are shown in the management's green instead of Bootstrap's
+  light blue.
+* Docs: new screenshots of the management in its current design, in English and German (the German documentation
+  shows the German management), one for every page and tab the user documentation describes, and a short video of
+  customizing the dashboard. ``bin/screenshots`` takes them all.
+* Management: the Products tab of a category works like the Related products tab of a product: products are dragged
+  from the products on the left (searchable, filtered by a category and by "Only active products", loading more while
+  scrolling) into the products of the category on the right and back, and saved at once with the save pill; "Cancel"
+  brings back the stored products. The products of the category load more while scrolling too and have a search of
+  their own; saving changes only the products moved, also when not all of them are loaded. The filter by manufacturer
+  is gone, as on the other pages that pick products.
+* Management: the Products tab of a manufacturer works like that of a category: products are dragged between the
+  products on the left and the products of the manufacturer on the right and saved at once with the save pill. A
+  product of another manufacturer shows it on the left and moves here on saving, after the move is confirmed in a
+  dialog that lists these products with their manufacturer; a product dragged out is left without manufacturer.
+  Variants are not offered, as before. The search finds products by SKU too, and inactive
+  products are hidden until "Only active products" is switched off.
+* Management: the Products tab of a discount works like that of a category: products are dragged between the
+  products on the left and the products of the discount on the right and saved at once with the save pill. While the
+  discount has no products, or will have none after saving, a hint above the list says that it then applies to the
+  whole cart. The filter by manufacturer is gone, as on the other pages that pick products.
+* Management: the Help link leads to the section of the documentation that describes the open tab (for instance
+  the Stock tab of a product), not only to the top of the page. The Carousel tab of the preferences, which the docs
+  do not describe yet, still opens the page.
 
 * Management: the Properties tab of a product is saved at once with the save bar, like the other tabs with fields:
   property groups and the values of their properties together, and ``Cancel`` discards all changes. Property groups
@@ -53,9 +130,24 @@ Changed
 * Management: on the Topseller and Featured pages, the products are sorted by the name the shop shows, so variants
   that take their parent's name follow their parent instead of standing at the top; an icon tells the kind of product,
   and variants show their options. Variants right under their parent are indented, in the list too.
+* Shop: several displayed values of one property are shown in one line, separated by commas in the order of the
+  options (e.g. "DIN Richtung: links, rechts"), on the product page, in the cart and in the order mail, instead of one
+  line per value. ``Product.get_displayed_properties()`` returns one entry per property and group with the joined
+  value and reads the options with one query.
+* Management: every file upload has a drop zone instead of the browser's bare file button: files are dropped on it
+  or chosen by clicking it (or with Enter or Space). On the Images and Attachments tabs of a product, the static
+  block's Files tab and the image library, dropped files fill the selection that the Upload button stores; on a form's
+  file field (category, manufacturer, shop, page, payment and shipping method) the dropped file is shown with its
+  name and, for an image, a preview, and stored with "Save"; "Cancel" forgets it. Files the field does not accept
+  and more than one file on a field for one file are refused with a message, and a file dropped beside a zone no
+  longer makes the browser leave the page to open it.
 
 Fixed
 
+* Management: saving a stored criterion of countries, payment or shipping methods with none of its values chosen
+  stores it without values; before, it caused a server error.
+* Theme: the link "All topseller" below the top seller portlet led to the list of information pages; it leads to the
+  new top seller page now.
 * Management: in the product list beside the product pages, the open variant is written in white on its highlight;
   before, its name stayed grey and could hardly be read on the dark green.
 * Management: saving the topsellers or featured products with unknown or repeated product ids is refused as a whole
@@ -67,6 +159,19 @@ Fixed
 * Management: in the customize mode of the dashboard, the sidebar no longer jumps when a tile is switched on in a
   window lower than the sidebar; its list of switches scrolls on its own instead. Before, another switch could end
   up under the pointer, and the next click switched the wrong tile.
+* Management: the image of a payment or shipping method is stored when its Data tab is saved; before, the form did
+  not send files, and the chosen image was lost.
+* Management: the pages of payment and shipping methods no longer load the scripts ``payment_methods.js`` and
+  ``shipping_methods.js``, which did not exist (the browser got a 404, and a shop with hashed static file names a
+  server error).
+* Management: opening or saving the criteria of a payment or shipping price without htmx leads to the method's Prices
+  tab; before, the shipping price failed with a server error (missing template).
+* Management: changing a criterion row to the type Country, Payment Method or Shipping Method no longer preselects
+  the values of the criterion with the id 1.
+* Management: "Add Price" on the Prices tab of payment and shipping methods uses the management's colours instead of
+  Bootstrap's green.
+* Management: the Save buttons say "Speichern" in German, as the documentation does; before, Django's admin
+  translation "Sichern" won.
 
 Removed
 
@@ -83,6 +188,20 @@ Removed
   ``_topseller_list.html``, ``manage/featured/_products_list.html`` and ``_featured_list.html`` are replaced by the
   snippets ``manage/snippets/product_list_filters.html``, ``product_list_offered.html`` and
   ``product_list_picked.html``, which all four pages share.
+* Management: the buttons "Save blocked parent slots", "Save portlet" and "Delete Portlet" of the Portlets tab, with
+  the URLs ``lfs_update_portlets``, ``lfs_sort_portlets`` and ``lfs_delete_portlet`` and the template
+  ``manage/portlets/delete_portlet.html``. The tab is saved with ``lfs_save_portlets``.
+* Management: the checkboxes, the buttons "Add to Category" and "Remove from Category" and the manufacturer filter of
+  the Products tab of a category, with the templates ``manage/categories/tabs/_available_products.html`` and
+  ``_assigned_products.html``. The tab uses the snippets ``manage/snippets/product_list_*.html``.
+* Management: the checkboxes and the buttons "Add to Manufacturer" and "Remove from Manufacturer" of the Products tab
+  of a manufacturer, with the templates ``manage/manufacturers/tabs/_available_products.html`` and
+  ``_assigned_products.html`` and the script ``manufacturers.js``.
+* Management: the checkboxes and the buttons "Add to Discount" and "Remove from Discount" and the manufacturer filter
+  of the Products tab of a discount, with the templates ``manage/discounts/tabs/_available_products.html`` and
+  ``_assigned_products.html`` and the script ``discounts.js``.
+* Management: the page ``manage/payment_methods/payment_price_criteria.html``; the criteria of a price are edited in
+  the dialog of the Prices tab only.
 
 1.11.0 (2026-12-07)
 ===================

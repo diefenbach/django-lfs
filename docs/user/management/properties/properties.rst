@@ -23,9 +23,6 @@ The search finds properties by name and title. The filter below it shows only th
 one field type, or those without products: in no property group, or only in groups without products. Search and
 filter stay while you move between properties and tabs.
 
-.. image:: /images/manage_property_data.png
-   :alt: The Data tab of a property
-
 Site Actions
 ============
 
@@ -57,6 +54,9 @@ A property has these tabs, from left to right:
 
 Data tab
 --------
+
+.. image:: /images/manage_property_data.png
+   :alt: The Data tab of a property
 
 Name
     The unique name of the property, used in the management interface to select it.
@@ -126,6 +126,9 @@ The settings of the type chosen in ``Type`` are shown right away; they are store
 Property Groups tab
 -------------------
 
+.. image:: /images/manage_property_property_groups.png
+   :alt: The Property Groups tab of a property
+
 The property groups the property belongs to. Click a group to manage it.
 
 .. _properties_management_products:
@@ -135,8 +138,11 @@ The property groups the property belongs to. Click a group to manage it.
 Products tab
 ------------
 
-The products that have the property through their property groups, each with these groups. Click a product to manage
-it.
+.. image:: /images/manage_property_products.png
+   :alt: The Products tab of a property
+
+The products that have the property through their property groups, each with these groups, and their number. More
+products load while you scroll down. Click a product to manage it.
 
 See also
 =========

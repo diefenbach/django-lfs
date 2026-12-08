@@ -1,0 +1,142 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2009-2026, Kai Diefenbach, et al.
+# This file is distributed under the same license as the django-lfs package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-lfs 1.11\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 19:01+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: django-lfs\n"
+"Language: de\n"
+"Language-Team: German\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Trouble Shooting"
+msgstr "Fehlerbehebung"
+
+msgid ""
+"Problems that come up when setting up a shop with LFS 1.0, and how to "
+"solve them."
+msgstr ""
+"Probleme, die beim Einrichten eines Shops mit LFS 1.0 auftreten, und wie "
+"Sie sie lösen."
+
+msgid "Installation"
+msgstr "Installation"
+
+msgid "``ImproperlyConfigured: COMPRESS_ROOT defaults to STATIC_ROOT``"
+msgstr "``ImproperlyConfigured: COMPRESS_ROOT defaults to STATIC_ROOT``"
+
+msgid ""
+"django-compressor needs ``STATIC_ROOT``. Set it, e.g. ``STATIC_ROOT = "
+"BASE_DIR / \"static\"``."
+msgstr ""
+"django-compressor braucht ``STATIC_ROOT``. Setzen Sie es, z. B. "
+"``STATIC_ROOT = BASE_DIR / \"static\"``."
+
+msgid "The login page fails with an error 500 (``CRISPY_TEMPLATE_PACK``)"
+msgstr "Die Anmeldeseite scheitert mit einem Fehler 500 (``CRISPY_TEMPLATE_PACK``)"
+
+msgid ""
+"Set ``CRISPY_ALLOWED_TEMPLATE_PACKS = \"bootstrap5\"`` and "
+"``CRISPY_TEMPLATE_PACK = \"bootstrap5\"``."
+msgstr ""
+"Setzen Sie ``CRISPY_ALLOWED_TEMPLATE_PACKS = \"bootstrap5\"`` und "
+"``CRISPY_TEMPLATE_PACK = \"bootstrap5\"``."
+
+msgid "``makemigrations`` wants to change the ``id`` of every LFS model"
+msgstr "``makemigrations`` will die ``id`` jedes LFS-Modells ändern"
+
+msgid ""
+"The project uses ``BigAutoField`` (the default of ``startproject``); "
+"LFS's migrations use ``AutoField``. Set ``DEFAULT_AUTO_FIELD = "
+"\"django.db.models.AutoField\"``. Never write migrations into the "
+"installed LFS packages."
+msgstr ""
+"Das Projekt verwendet ``BigAutoField`` (die Vorgabe von "
+"``startproject``); die Migrationen von LFS verwenden ``AutoField``. "
+"Setzen Sie ``DEFAULT_AUTO_FIELD = \"django.db.models.AutoField\"``. "
+"Schreiben Sie niemals Migrationen in die installierten LFS-Pakete."
+
+msgid "``/manage/`` shows \"Page not found\""
+msgstr "``/manage/`` zeigt „Page not found“"
+
+msgid "The management interface starts at ``/manage/dashboard/``."
+msgstr "Die Verwaltung beginnt unter ``/manage/dashboard/``."
+
+msgid "See :doc:`/introduction/installation` for all settings LFS needs."
+msgstr ""
+"Alle Einstellungen, die LFS braucht, finden Sie unter "
+":doc:`/introduction/installation`."
+
+msgid "The Shop"
+msgstr "Der Shop"
+
+msgid "The checkout offers no country, or only USA"
+msgstr "Die Kasse bietet kein Land an oder nur USA"
+
+msgid ""
+"The shop only offers countries that exist in the database, and "
+"``lfs_init`` only creates USA. Add your countries in Django's admin under"
+" ``Core / Countries`` and select them in ``Shop / Preferences``, tab "
+"``Default Values``."
+msgstr ""
+"Der Shop bietet nur Länder an, die in der Datenbank stehen, und "
+"``lfs_init`` legt nur USA an. Fügen Sie Ihre Länder im Django-Admin unter"
+" ``Core / Countries`` hinzu und wählen Sie sie unter ``Shop / "
+"Einstellungen``, Tab ``Standardwerte``, aus."
+
+msgid "``Prepayment`` is offered twice"
+msgstr "``Prepayment`` wird zweimal angeboten"
+
+msgid ""
+"``lfs_init`` of LFS 1.0.0 created it twice when lfs-paypal was not "
+"installed. Delete one of them under ``Shop / Payment Methods``; LFS 1.1.0"
+" and later create it only once."
+msgstr ""
+"``lfs_init`` von LFS 1.0.0 hat sie zweimal angelegt, wenn lfs-paypal "
+"nicht installiert war. Löschen Sie eine davon unter ``Shop / "
+"Zahlungsweisen``; ab LFS 1.1.0 wird sie nur noch einmal angelegt."
+
+msgid "The shop has no sidebars"
+msgstr "Der Shop hat keine Seitenleisten"
+
+msgid ""
+"The default theme only shows a sidebar when its slot has portlets, and "
+"``lfs_init`` assigns none. Add portlets under ``Shop / Preferences``, tab"
+" ``Portlets``, e.g. the filter (:doc:`/user/howtos/how_to_filters`)."
+msgstr ""
+"Das Standard-Theme zeigt eine Seitenleiste nur, wenn ihr Slot Portlets "
+"hat, und ``lfs_init`` weist keine zu. Fügen Sie Portlets unter ``Shop / "
+"Einstellungen``, Tab ``Portlets``, hinzu, z. B. den Filter "
+"(:doc:`/user/howtos/how_to_filters`)."
+
+msgid "The management interface shows no help link"
+msgstr "Die Verwaltung zeigt keinen Hilfe-Link"
+
+msgid ""
+"The project sets ``LFS_DOCS = \"\"``, which hides it. Remove the setting "
+"to link to https://docs.django-lfs.com/, or set it to the base URL of "
+"your own copy of the docs."
+msgstr ""
+"Das Projekt setzt ``LFS_DOCS = \"\"``, was ihn ausblendet. Entfernen Sie "
+"die Einstellung, um auf https://docs.django-lfs.com/ zu verlinken, oder "
+"setzen Sie sie auf die Basis-URL Ihrer eigenen Kopie der Dokumentation."
+
+msgid "The shop shows old content"
+msgstr "Der Shop zeigt alte Inhalte"
+
+msgid ""
+"LFS caches categories, products and more. Clear the cache under ``Utils /"
+" Miscellaneous``."
+msgstr ""
+"LFS speichert Kategorien, Produkte und mehr im Cache. Leeren Sie den "
+"Cache unter ``Werkzeuge / Verschiedenes``."
+

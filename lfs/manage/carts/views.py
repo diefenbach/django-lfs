@@ -4,7 +4,6 @@ from datetime import timedelta
 from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
-from django.core.paginator import Paginator
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
 from django.utils import timezone
@@ -14,14 +13,16 @@ from django.views.generic import FormView, DeleteView, RedirectView, TemplateVie
 from lfs.cart.models import Cart
 from lfs.manage.carts.forms import CartFilterForm
 from lfs.manage.carts.services import CartFilterService, CartDataService
+from lfs.manage.load_on_scroll import LoadOnScrollMixin, get_page
 from lfs.manage.mixins import DirectDeleteMixin
 
 
-class CartListView(PermissionRequiredMixin, TemplateView):
-    """Shows a table view of all carts with filtering and pagination."""
+class CartListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
+    """Shows a table view of all carts with filtering; the rows load on scroll."""
 
     permission_required = "core.manage_shop"
     template_name = "manage/carts/cart_list.html"
+    rows_template_name = "manage/carts/_cart_rows.html"
 
     def get_context_data(self, **kwargs):
         """Extends context with carts and filter form."""
@@ -35,13 +36,9 @@ class CartListView(PermissionRequiredMixin, TemplateView):
         cart_filters = self.request.session.get("cart-filters", {})
 
         # Filter carts
-        queryset = Cart.objects.all().order_by("-modification_date")
+        queryset = Cart.objects.all().order_by("-modification_date", "-id")
         filtered_carts = filter_service.filter_carts(queryset, cart_filters)
-
-        # Paginate carts
-        paginator = Paginator(filtered_carts, 50)
-        page_number = self.request.GET.get("page", 1)
-        carts_page = paginator.get_page(page_number)
+        carts_page = get_page(self.request, filtered_carts, 50)
 
         # Enrich carts with data
         carts_with_data = data_service.get_carts_with_data(carts_page, self.request)
@@ -80,10 +77,12 @@ class NoCartsView(PermissionRequiredMixin, TemplateView):
     template_name = "manage/carts/no_carts.html"
 
 
-class CartDataView(PermissionRequiredMixin, TemplateView):
-    """View for data tab of a Cart."""
+class CartDataView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
+    """View for data tab of a Cart, with the filtered carts beside it, which load on scroll and start at the page of
+    the cart."""
 
     template_name = "manage/carts/cart.html"
+    rows_template_name = "manage/carts/_sidebar_rows.html"
     tab_name = "data"
     permission_required = "core.manage_shop"
 
@@ -105,12 +104,10 @@ class CartDataView(PermissionRequiredMixin, TemplateView):
         # Get filters from session
         cart_filters = self.request.session.get("cart-filters", {})
 
-        # Get paginated carts for sidebar
-        queryset = Cart.objects.all().order_by("-modification_date")
+        # The carts beside it
+        queryset = Cart.objects.all().order_by("-modification_date", "-id")
         filtered_carts = filter_service.filter_carts(queryset, cart_filters)
-        paginator = Paginator(filtered_carts, 10)
-        page_number = self.request.GET.get("page", 1)
-        carts_page = paginator.get_page(page_number)
+        carts_page = get_page(self.request, filtered_carts, 10, current=cart)
 
         # Get enriched cart data (summary + customer) via service
         cart_data = data_service.get_carts_with_data([cart], self.request)

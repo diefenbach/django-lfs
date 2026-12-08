@@ -24,6 +24,7 @@ urlpatterns = [
     re_path(r"", include("lfs.checkout.urls")),
     re_path(r"", include("lfs.customer.urls")),
     re_path(r"", include("lfs.manufacturer.urls")),
+    re_path(r"", include("lfs.marketing.urls")),
     re_path(r"", include("lfs.page.urls")),
     re_path(r"", include("lfs.search.urls")),
     # Contact
