@@ -75,11 +75,13 @@ def test_a_row_changed_to_a_country_criterion_has_no_country_selected(manager, s
     """The form of the new type is rendered from an unsaved criterion; it once took pk 1 and showed the countries of
     the stored criterion 1."""
     from lfs.core.models import Country
+    from lfs.core.utils import get_default_shop
     from lfs.criteria.models import CountryCriterion
     from lfs.discounts.models import Discount
 
     germany = Country.objects.create(code="de", name="Germany")
-    shop.shipping_countries.add(germany)
+    # The shop the view takes; another shop may exist when a session fixture of other tests created one.
+    get_default_shop().shipping_countries.add(germany)
     stored = CountryCriterion.objects.create(pk=1, content=Discount.objects.create(name="Summer", value=1.0))
     stored.value.add(germany)
 
@@ -88,7 +90,7 @@ def test_a_row_changed_to_a_country_criterion_has_no_country_selected(manager, s
     ).content.decode()
 
     assert f'value="{germany.id}"' in html
-    assert "selected" not in html.split('name="value-a1"')[1]
+    assert "checked" not in html.split('name="value-a1"')[1]
 
 
 @pytest.mark.parametrize("type_", [entry[0] for entry in lfs_setting("LFS_CRITERIA")])
