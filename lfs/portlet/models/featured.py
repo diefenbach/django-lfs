@@ -32,7 +32,7 @@ class FeaturedPortlet(Portlet):
         """Renders the portlet as html."""
         request = context.get("request")
 
-        featured = FeaturedProduct.objects.all()
+        featured = FeaturedProduct.objects.select_related("product").prefetch_related("product__images")
         if self.current_category:
             featured = featured.filter(product__categories__in=current_category_with_children(context)).distinct()
         products = [x.product for x in featured if x.product.is_active()][: self.limit]

@@ -15,6 +15,8 @@ List
 The list shows the reviews with ``ID``, ``User``, ``Product``, ``Rating``, ``Active`` and ``Created``. Click a
 column heading to sort by it, and a review to see the details.
 
+The number beside the heading counts all reviews the filter finds. More reviews load while you scroll down.
+
 Filter
     Filter by the name of the reviewer and by ``Active`` (``All``, ``Active``, ``Inactive``). Click ``Apply`` to
     filter and ``Reset`` to show all reviews again.
@@ -24,6 +26,9 @@ Details
 
 .. image:: /images/manage_review.png
    :alt: The detail page of a review
+
+The list on the left shows the reviews of the filter, starting with those around the open review, which is
+marked. More reviews load while you scroll down; ``Load previous`` shows those before them.
 
 The detail page of a review shows the reviewer, the product, the rating and the comment.
 

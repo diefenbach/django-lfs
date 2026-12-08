@@ -47,4 +47,5 @@ Click a row or the pencil (``Edit Product``) to open the product in the :ref:`pr
 <products_management>`. The arrow (``View Product``) opens the product in the shop, the trash can (``Delete
 Product``) deletes it, after a confirmation.
 
-With more than 22 products the table is split into pages; the page navigation is above the table.
+The number above the table counts all products the filter finds. The table shows 22 products at first and loads more
+while you scroll down.

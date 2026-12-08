@@ -49,12 +49,15 @@ def test_only_manufacturers_with_active_products_are_listed(client):
 
 def test_a_products_lastmod_is_its_last_change(client):
     product = Product.objects.create(name="Shirt", slug="shirt", active=True)
-    Product.objects.filter(pk=product.pk).update(creation_date="2020-01-01T00:00:00Z")
+    # 00:30 in Berlin is still the day before in UTC: the date is the shop's, not UTC's.
+    Product.objects.filter(pk=product.pk).update(
+        creation_date="2020-01-01T00:00:00Z", modification_date="2020-06-30T22:30:00Z"
+    )
 
     content = client.get("/sitemap.xml").content.decode()
     entry = re.search(r"<url><loc>http://example.com/product/shirt/</loc><lastmod>(.*?)</lastmod>", content)
 
-    assert entry.group(1) == product.modification_date.date().isoformat()
+    assert entry.group(1) == "2020-07-01"
 
 
 def test_lfs_sitemaps_sets_priority_frequency_and_protocol(settings):

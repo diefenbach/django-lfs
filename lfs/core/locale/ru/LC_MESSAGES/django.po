@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 22:49+0100\n"
+"POT-Creation-Date: 2026-12-08 01:03+0100\n"
 "PO-Revision-Date: 2010-03-05 12:31+0300\n"
 "Last-Translator: Konstantin Sharikov <sharikovkv@gmail.com>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -18,10 +18,10 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #: addresses/models.py:40 customer/models.py:190 customer/models.py:227
-#: manage/templates/manage/carts/cart.html:142
-#: manage/templates/manage/carts/cart_list.html:88
+#: manage/templates/manage/carts/cart.html:112
+#: manage/templates/manage/carts/cart_list.html:85
 #: manage/templates/manage/orders/delete_order.html:19
-#: manage/templates/manage/orders/order_list.html:114
+#: manage/templates/manage/orders/order_list.html:111
 msgid "Customer"
 msgstr "Клиент"
 
@@ -58,9 +58,9 @@ msgstr "Город"
 #: addresses/models.py:52 manage/templates/manage/customers/tabs/_data.html:130
 #: manage/templates/manage/dashboard/tiles/latest_orders.html:15
 #: manage/templates/manage/dashboard/tiles/latest_reviews.html:15
-#: manage/templates/manage/orders/order.html:163
-#: manage/templates/manage/orders/order.html:207
-#: manage/templates/manage/orders/order_list.html:116 order/models.py:69
+#: manage/templates/manage/orders/order.html:135
+#: manage/templates/manage/orders/order.html:179
+#: manage/templates/manage/orders/order_list.html:113 order/models.py:69
 msgid "State"
 msgstr "Состояние"
 
@@ -70,13 +70,13 @@ msgstr "Страна"
 
 #: addresses/models.py:54 manage/templates/manage/carts/delete_cart.html:40
 #: manage/templates/manage/dashboard/tiles/latest_orders.html:13
-#: manage/templates/manage/orders/order_list.html:115
-#: manage/templates/manage/reviews/review_list.html:104 order/models.py:67
+#: manage/templates/manage/orders/order_list.html:112
+#: manage/templates/manage/reviews/review_list.html:101 order/models.py:67
 msgid "Created"
 msgstr "Создан"
 
-#: addresses/models.py:55 manage/templates/manage/carts/cart.html:134
-#: manage/templates/manage/carts/cart_list.html:92
+#: addresses/models.py:55 manage/templates/manage/carts/cart.html:104
+#: manage/templates/manage/carts/cart_list.html:89
 msgid "Modified"
 msgstr "Изменено"
 
@@ -84,7 +84,7 @@ msgstr "Изменено"
 msgid "Company name"
 msgstr "Организация"
 
-#: addresses/models.py:124 manage/templates/manage/orders/order.html:199
+#: addresses/models.py:124 manage/templates/manage/orders/order.html:171
 msgid "Phone"
 msgstr "Телефон"
 
@@ -95,15 +95,15 @@ msgid "E-Mail"
 msgstr "E-Mail"
 
 #: cart/models.py:73 manage/models.py:17
-#: manage/templates/manage/carts/cart.html:145
+#: manage/templates/manage/carts/cart.html:115
 #: manage/templates/manage/carts/delete_cart.html:19
 #: manage/templates/manage/customers/tabs/_data.html:16
 #: manage/templates/manage/reviews/delete_review.html:19
-#: manage/templates/manage/reviews/review_list.html:79 order/models.py:64
+#: manage/templates/manage/reviews/review_list.html:76 order/models.py:64
 msgid "User"
 msgstr "Пользователь"
 
-#: cart/models.py:74 manage/templates/manage/carts/cart.html:153
+#: cart/models.py:74 manage/templates/manage/carts/cart.html:123
 #: manage/templates/manage/customers/tabs/_data.html:26 order/models.py:65
 msgid "Session"
 msgstr "Сессия"
@@ -122,21 +122,21 @@ msgstr "Корзина"
 
 #: cart/models.py:334 catalog/models.py:2265 catalog/models.py:2561
 #: catalog/models.py:2641 catalog/models.py:3070
-#: manage/templates/manage/carts/cart.html:174
+#: manage/templates/manage/carts/cart.html:144
 #: manage/templates/manage/dashboard/tiles/latest_reviews.html:13
 #: manage/templates/manage/dashboard/tiles/low_stock.html:11
 #: manage/templates/manage/dashboard/tiles/shelf_warmers.html:11
 #: manage/templates/manage/dashboard/tiles/top_products.html:11
 #: manage/templates/manage/properties/tabs/_products.html:9
 #: manage/templates/manage/reviews/delete_review.html:22
-#: manage/templates/manage/reviews/review_list.html:87
+#: manage/templates/manage/reviews/review_list.html:84
 #: manage/templates/manage/reviews/tabs/_data.html:22 marketing/models.py:13
 #: marketing/models.py:27 marketing/models.py:37
 msgid "Product"
 msgstr "Товар"
 
 #: cart/models.py:335 catalog/models.py:2271
-#: manage/templates/manage/carts/cart.html:175
+#: manage/templates/manage/carts/cart.html:145
 #: manage/templates/manage/dashboard/tiles/top_products.html:12
 #: manage/templates/manage/snippets/product_list_offered.html:23
 #: manage/templates/manage/snippets/product_list_picked.html:33
@@ -210,14 +210,14 @@ msgstr "Выберите допустимое значение для %(name)s."
 #: discounts/models.py:49 manage/customers/forms.py:9
 #: manage/products/forms.py:33 manage/reviews/forms.py:9
 #: manage/templates/manage/categories/delete_category.html:19
-#: manage/templates/manage/customers/customer_list.html:105
+#: manage/templates/manage/customers/customer_list.html:102
 #: manage/templates/manage/delivery_times/delete_delivery_time.html:19
 #: manage/templates/manage/discounts/delete_discount.html:19
 #: manage/templates/manage/manufacturers/delete_manufacturer.html:19
-#: manage/templates/manage/orders/order.html:293
+#: manage/templates/manage/orders/order.html:265
 #: manage/templates/manage/payment_methods/delete_payment_method.html:19
 #: manage/templates/manage/products/delete_product.html:19
-#: manage/templates/manage/products/product_list.html:56
+#: manage/templates/manage/products/product_list.html:53
 #: manage/templates/manage/products/tabs/_data.html:42
 #: manage/templates/manage/products/tabs/_variants.html:129
 #: manage/templates/manage/properties/delete_property.html:19
@@ -225,8 +225,8 @@ msgstr "Выберите допустимое значение для %(name)s."
 #: manage/templates/manage/property_groups/delete_property_group.html:19
 #: manage/templates/manage/property_groups/tabs/_assigned_products.html:26
 #: manage/templates/manage/property_groups/tabs/_assigned_properties.html:30
-#: manage/templates/manage/property_groups/tabs/_available_products.html:31
-#: manage/templates/manage/property_groups/tabs/_available_properties.html:31
+#: manage/templates/manage/property_groups/tabs/_available_products.html:28
+#: manage/templates/manage/property_groups/tabs/_available_properties.html:28
 #: manage/templates/manage/review_mails/review_mails.html:82
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:19
 #: manage/templates/manage/snippets/product_list_offered.html:20
@@ -258,7 +258,7 @@ msgstr "Показать все товары"
 #: catalog/models.py:182 catalog/models.py:2305 catalog/models.py:2414
 #: catalog/settings.py:71 discounts/models.py:56
 #: manage/templates/manage/base.html:83
-#: manage/templates/manage/carts/cart_list.html:89
+#: manage/templates/manage/carts/cart_list.html:86
 #: manage/templates/manage/dashboard/tiles/quick_links.html:10
 #: manage/templates/manage/discounts/discount.html:74
 #: manage/templates/manage/manufacturers/delete_manufacturer.html:25
@@ -285,8 +285,8 @@ msgid "Description"
 msgstr "Описание"
 
 #: catalog/models.py:185 catalog/models.py:2717
-#: manage/templates/manage/orders/order.html:291
-#: manage/templates/manage/products/product_list.html:55
+#: manage/templates/manage/orders/order.html:263
+#: manage/templates/manage/products/product_list.html:52
 #: manage/templates/manage/products/tabs/_images.html:35
 #: manufacturer/models.py:20 payment/models.py:74 shipping/models.py:77
 #: core/models.py:195
@@ -363,12 +363,12 @@ msgstr "Описание META"
 msgid "Category"
 msgstr "Категория"
 
-#: catalog/models.py:225 catalog/settings.py:72 manage/products/views.py:175
+#: catalog/models.py:225 catalog/settings.py:72 manage/products/views.py:172
 #: manage/templates/manage/base.html:82
 #: manage/templates/manage/categories/category.html:21
 #: manage/templates/manage/categories/category.html:61
 #: manage/templates/manage/dashboard/tiles/quick_links.html:11
-#: manage/templates/manage/products/product_list.html:59
+#: manage/templates/manage/products/product_list.html:56
 #: portlet/templatetags/lfs_portlets_tags.py:55
 msgid "Categories"
 msgstr "Категории"
@@ -382,11 +382,11 @@ msgid "The unique last part of the Product's URL."
 msgstr "Уникальная последняя часть URL товара."
 
 #: catalog/models.py:639 discounts/models.py:54 manage/products/forms.py:37
-#: manage/products/forms.py:38 manage/templates/manage/orders/order.html:292
+#: manage/products/forms.py:38 manage/templates/manage/orders/order.html:264
 #: manage/templates/manage/products/delete_product.html:22
-#: manage/templates/manage/products/product_list.html:57
+#: manage/templates/manage/products/product_list.html:54
 #: manage/templates/manage/property_groups/tabs/_assigned_products.html:27
-#: manage/templates/manage/property_groups/tabs/_available_products.html:32
+#: manage/templates/manage/property_groups/tabs/_available_products.html:29
 #: manage/templates/manage/snippets/product_list_offered.html:21
 #: manage/templates/manage/snippets/product_list_picked.html:31
 msgid "SKU"
@@ -398,13 +398,13 @@ msgstr "Ваш уникальный артикул товара."
 
 #: catalog/models.py:641 catalog/models.py:645 catalog/models.py:2424
 #: catalog/models.py:2598 criteria/models.py:439
-#: manage/templates/manage/carts/cart.html:176
+#: manage/templates/manage/carts/cart.html:146
 #: manage/templates/manage/customers/tabs/_data.html:131
-#: manage/templates/manage/orders/order.html:295
+#: manage/templates/manage/orders/order.html:267
 #: manage/templates/manage/payment_methods/payment_price_criteria_modal.html:36
 #: manage/templates/manage/payment_methods/tabs/_prices.html:28
 #: manage/templates/manage/products/delete_product.html:25
-#: manage/templates/manage/products/product_list.html:60
+#: manage/templates/manage/products/product_list.html:57
 #: manage/templates/manage/products/tabs/_variants.html:136
 #: manage/templates/manage/properties/property.html:227
 #: manage/templates/manage/review_mails/review_mails.html:86
@@ -427,13 +427,13 @@ msgstr "Единица цены"
 msgid "Quantity field unit"
 msgstr "Единица поля количества"
 
-#: catalog/models.py:651 manage/products/views.py:176
+#: catalog/models.py:651 manage/products/views.py:173
 #: manage/templates/manage/base.html:74
 #: manage/templates/manage/images/images.html:20
 msgid "Images"
 msgstr "Картинки"
 
-#: catalog/models.py:660 manage/products/views.py:181
+#: catalog/models.py:660 manage/products/views.py:178
 msgid "Related products"
 msgstr "Сопутствующие товары"
 
@@ -457,12 +457,12 @@ msgstr "Цена распродажи"
 #: manage/templates/manage/discounts/delete_discount.html:32
 #: manage/templates/manage/pages/delete_page.html:25
 #: manage/templates/manage/payment_methods/delete_payment_method.html:22
+#: manage/templates/manage/products/_product_rows.html:56
 #: manage/templates/manage/products/delete_product.html:34
-#: manage/templates/manage/products/product_list.html:118
 #: manage/templates/manage/products/tabs/_variants.html:120
 #: manage/templates/manage/property_groups/tabs/_assigned_products.html:28
-#: manage/templates/manage/property_groups/tabs/_available_products.html:33
-#: manage/templates/manage/reviews/review_list.html:96
+#: manage/templates/manage/property_groups/tabs/_available_products.html:30
+#: manage/templates/manage/reviews/review_list.html:93
 #: manage/templates/manage/reviews/tabs/_data.html:47
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:22
 #: manage/templates/manage/snippets/product_list_offered.html:22
@@ -482,7 +482,7 @@ msgstr "Осуществимо"
 msgid "Manual delivery time"
 msgstr "Индивидуальный срок поставки"
 
-#: catalog/models.py:688 manage/templates/manage/orders/order.html:222
+#: catalog/models.py:688 manage/templates/manage/orders/order.html:194
 #: shipping/models.py:81 core/models.py:205
 msgid "Delivery time"
 msgstr "Срок поставки"
@@ -596,11 +596,11 @@ msgstr "Активная цена распродажи"
 msgid "Active Images"
 msgstr "Активные картинки"
 
-#: catalog/models.py:753 manage/products/views.py:1260
+#: catalog/models.py:753 manage/products/views.py:1257
 msgid "Active related products"
 msgstr "Активные сопутствующие товары"
 
-#: catalog/models.py:754 manage/products/views.py:1232
+#: catalog/models.py:754 manage/products/views.py:1229
 msgid "Active accessories"
 msgstr "Активные аксессуары"
 
@@ -709,10 +709,10 @@ msgstr "Настраиваемое"
 #: manage/templates/manage/customer_taxes/tabs/_criteria.html:28
 #: manage/templates/manage/discounts/tabs/_criteria.html:28
 #: manage/templates/manage/payment_methods/tabs/_criteria.html:26
-#: manage/templates/manage/products/product_list.html:58
+#: manage/templates/manage/products/product_list.html:55
 #: manage/templates/manage/properties/delete_property.html:22
 #: manage/templates/manage/property_groups/tabs/_assigned_properties.html:31
-#: manage/templates/manage/property_groups/tabs/_available_properties.html:32
+#: manage/templates/manage/property_groups/tabs/_available_properties.html:29
 #: manage/templates/manage/shipping_methods/shipping_price_criteria_modal.html:38
 #: manage/templates/manage/shipping_methods/tabs/_criteria.html:26
 #: payment/models.py:82
@@ -745,7 +745,7 @@ msgstr "Знаков после запятой"
 
 #: catalog/models.py:2434
 #: manage/templates/manage/properties/delete_property.html:25
-#: manage/templates/manage/property_groups/tabs/_available_properties.html:33
+#: manage/templates/manage/property_groups/tabs/_available_properties.html:30
 msgid "Required"
 msgstr "Обязательное"
 
@@ -753,7 +753,7 @@ msgstr "Обязательное"
 msgid "Step type"
 msgstr "Тип шага"
 
-#: catalog/models.py:2444 manage/products/views.py:179
+#: catalog/models.py:2444 manage/products/views.py:176
 #: manage/templates/manage/base.html:89 manage/templates/manage/base.html:92
 #: manage/templates/manage/properties/property.html:11
 #: manage/templates/manage/properties/property.html:90
@@ -1149,7 +1149,7 @@ msgid "Verification Number"
 msgstr "Проверочный номер"
 
 #: customer/forms.py:100 customer/forms.py:118 customer/forms.py:141
-#: manage/templates/manage/orders/order.html:195
+#: manage/templates/manage/orders/order.html:167
 msgid "E-mail"
 msgstr "E-Mail"
 
@@ -1205,7 +1205,7 @@ msgstr "БИК"
 msgid "Bank name"
 msgstr "Название банка"
 
-#: customer/models.py:195 manage/templates/manage/orders/order.html:271
+#: customer/models.py:195 manage/templates/manage/orders/order.html:243
 #: order/models.py:102
 msgid "Depositor"
 msgstr "Держатель счета"
@@ -1324,20 +1324,20 @@ msgstr "Дата окончания"
 msgid "Select end date"
 msgstr "Выберите дату окончания"
 
-#: manage/carts/views.py:186
+#: manage/carts/views.py:183
 msgid "Cart filters have been updated."
 msgstr "Фильтры корзин обновлены."
 
-#: manage/carts/views.py:208
+#: manage/carts/views.py:205
 msgid "Cart has been deleted."
 msgstr "Корзина удалена."
 
-#: manage/carts/views.py:224
+#: manage/carts/views.py:221
 msgid "Cart filters have been reset."
 msgstr "Фильтры корзин сброшены."
 
-#: manage/carts/views.py:249 manage/customers/views.py:315
-#: manage/orders/views.py:268 manage/templates/manage/carts/cart.html:24
+#: manage/carts/views.py:246 manage/customers/views.py:298
+#: manage/orders/views.py:265 manage/templates/manage/carts/cart.html:24
 #: manage/templates/manage/carts/cart_list.html:22
 #: manage/templates/manage/customers/customer.html:24
 #: manage/templates/manage/customers/customer_list.html:22
@@ -1346,23 +1346,23 @@ msgstr "Фильтры корзин сброшены."
 msgid "Today"
 msgstr "Сегодня"
 
-#: manage/carts/views.py:253 manage/customers/views.py:319
-#: manage/orders/views.py:272
+#: manage/carts/views.py:250 manage/customers/views.py:302
+#: manage/orders/views.py:269
 msgid "Last 7 Days"
 msgstr "Последние 7 дней"
 
-#: manage/carts/views.py:257 manage/customers/views.py:323
-#: manage/orders/views.py:276
+#: manage/carts/views.py:254 manage/customers/views.py:306
+#: manage/orders/views.py:273
 msgid "This Month"
 msgstr "Этот месяц"
 
-#: manage/carts/views.py:259 manage/customers/views.py:325
-#: manage/orders/views.py:278
+#: manage/carts/views.py:256 manage/customers/views.py:308
+#: manage/orders/views.py:275
 msgid "Invalid filter type."
 msgstr "Недопустимый тип фильтра."
 
-#: manage/carts/views.py:271 manage/customers/views.py:341
-#: manage/orders/views.py:292
+#: manage/carts/views.py:268 manage/customers/views.py:324
+#: manage/orders/views.py:289
 #, python-format
 msgid "Filter applied: %(filter_name)s"
 msgstr "Применён фильтр: %(filter_name)s"
@@ -1392,7 +1392,7 @@ msgstr ""
 "они не сортируются."
 
 #: manage/categories/views.py:298 manage/manufacturers/views.py:248
-#: manage/pages/views.py:172 manage/products/views.py:482
+#: manage/pages/views.py:172 manage/products/views.py:479
 #: manage/shop/views.py:169
 msgid "SEO data has been saved."
 msgstr "Данные SEO сохранены."
@@ -1431,15 +1431,15 @@ msgstr "Налог клиента удалён."
 msgid "Filter by name..."
 msgstr "Фильтр по имени…"
 
-#: manage/customers/views.py:241
+#: manage/customers/views.py:224
 msgid "Customer filters have been updated."
 msgstr "Фильтры клиентов обновлены."
 
-#: manage/customers/views.py:246
+#: manage/customers/views.py:229
 msgid "Invalid filter data provided. Please check your input."
 msgstr "Недопустимые данные фильтра. Проверьте ввод."
 
-#: manage/customers/views.py:260
+#: manage/customers/views.py:243
 msgid "Customer filters have been reset."
 msgstr "Фильтры клиентов сброшены."
 
@@ -1639,27 +1639,19 @@ msgstr "Скидка создана."
 msgid "Discount has been deleted."
 msgstr "Скидка удалена."
 
-#: manage/images/views.py:97
-#, python-format
-msgid "%(count)d image"
-msgid_plural "%(count)d images"
-msgstr[0] "%(count)d картинка"
-msgstr[1] "%(count)d картинки"
-msgstr[2] "%(count)d картинок"
-
-#: manage/images/views.py:145
+#: manage/images/views.py:108
 msgid "Image not found"
 msgstr "Картинка не найдена"
 
-#: manage/images/views.py:153
+#: manage/images/views.py:116
 msgid "Image Preview"
 msgstr "Предпросмотр картинки"
 
-#: manage/images/views.py:153
+#: manage/images/views.py:116
 msgid "Error"
 msgstr "Ошибка"
 
-#: manage/images/views.py:199
+#: manage/images/views.py:162
 #, python-format
 msgid "%(count)d image has been successfully deleted."
 msgid_plural "%(count)d images have been successfully deleted."
@@ -1667,11 +1659,11 @@ msgstr[0] "%(count)d картинка удалена."
 msgstr[1] "%(count)d картинки удалены."
 msgstr[2] "%(count)d картинок удалено."
 
-#: manage/images/views.py:206
+#: manage/images/views.py:169
 msgid "No images were selected for deletion."
 msgstr "Не выбраны картинки для удаления."
 
-#: manage/images/views.py:233
+#: manage/images/views.py:196
 msgid "The image could not be saved."
 msgstr "Не удалось сохранить картинку."
 
@@ -1723,7 +1715,7 @@ msgstr "Статус заказа"
 msgid "All States"
 msgstr "Все статусы"
 
-#: manage/orders/forms.py:29 manage/templates/manage/orders/order.html:261
+#: manage/orders/forms.py:29 manage/templates/manage/orders/order.html:233
 #: order/models.py:94 settings.py:93
 msgid "Payment Method"
 msgstr "Способ оплаты"
@@ -1732,31 +1724,31 @@ msgstr "Способ оплаты"
 msgid "All Payment Methods"
 msgstr "Все способы оплаты"
 
-#: manage/orders/views.py:224
+#: manage/orders/views.py:221
 msgid "Order filters have been updated."
 msgstr "Фильтры заказов обновлены."
 
-#: manage/orders/views.py:229
+#: manage/orders/views.py:226
 msgid "Invalid filter input. Please check the date fields."
 msgstr "Недопустимые данные фильтра. Проверьте поля дат."
 
-#: manage/orders/views.py:243
+#: manage/orders/views.py:240
 msgid "Order filters have been reset."
 msgstr "Фильтры заказов сброшены."
 
-#: manage/orders/views.py:318
+#: manage/orders/views.py:315
 msgid "Order has been deleted."
 msgstr "Заказ удалён."
 
-#: manage/orders/views.py:335
+#: manage/orders/views.py:332
 msgid "Order has been sent."
 msgstr "Заказ отправлен."
 
-#: manage/orders/views.py:356
+#: manage/orders/views.py:353
 msgid "Invalid state selected."
 msgstr "Выбран недопустимый статус."
 
-#: manage/orders/views.py:368
+#: manage/orders/views.py:365
 msgid "Order state has been changed"
 msgstr "Статус заказа изменён"
 
@@ -1808,7 +1800,7 @@ msgstr "Способ оплаты создан."
 msgid "Payment method has been deleted."
 msgstr "способ оплаты сохранен."
 
-#: manage/portlets/views.py:337
+#: manage/portlets/views.py:345
 msgid "Portlets have been saved."
 msgstr "Портлеты сохранены."
 
@@ -1845,13 +1837,13 @@ msgid "All Status"
 msgstr "Все статусы"
 
 #: manage/products/forms.py:57 manage/reviews/forms.py:20
-#: manage/templates/manage/products/product_list.html:120 voucher/models.py:32
+#: manage/templates/manage/products/_product_rows.html:58 voucher/models.py:32
 msgid "Inactive"
 msgstr "Неактивно"
 
 #: manage/products/forms.py:60
 #: manage/templates/manage/orders/delete_order.html:31
-#: manage/templates/manage/products/product_list.html:62
+#: manage/templates/manage/products/product_list.html:59
 #: manage/templates/manage/voucher/tabs/_vouchers.html:93
 msgid "Status"
 msgstr "Статус"
@@ -1860,8 +1852,8 @@ msgstr "Статус"
 msgid "All stock"
 msgstr "Все запасы"
 
-#: manage/products/forms.py:66 manage/products/views.py:182
-#: manage/templates/manage/products/product_list.html:61
+#: manage/products/forms.py:66 manage/products/views.py:179
+#: manage/templates/manage/products/product_list.html:58
 msgid "Stock"
 msgstr "Запас"
 
@@ -1900,11 +1892,11 @@ msgstr "Meta-ключевые слова"
 msgid "Meta Description"
 msgstr "Meta-описание"
 
-#: manage/products/views.py:167
+#: manage/products/views.py:164
 msgid "Product has been added."
 msgstr "Товар создан."
 
-#: manage/products/views.py:174 manage/templates/manage/actions/action.html:82
+#: manage/products/views.py:171 manage/templates/manage/actions/action.html:82
 #: manage/templates/manage/customer_taxes/customer_tax.html:60
 #: manage/templates/manage/delivery_times/delivery_time.html:76
 #: manage/templates/manage/discounts/discount.html:74
@@ -1916,173 +1908,173 @@ msgstr "Товар создан."
 msgid "Data"
 msgstr "Данные"
 
-#: manage/products/views.py:177
+#: manage/products/views.py:174
 msgid "Attachments"
 msgstr "Вложения"
 
-#: manage/products/views.py:178
+#: manage/products/views.py:175
 #: manage/templates/manage/products/_sidebar_product.html:21
 #: manage/templates/manage/products/tabs/_properties.html:84
 msgid "Variants"
 msgstr "Варианты"
 
-#: manage/products/views.py:180 manage/products/views.py:1233
+#: manage/products/views.py:177 manage/products/views.py:1230
 msgid "Accessories"
 msgstr "Аксессуары"
 
-#: manage/products/views.py:183 manage/templates/manage/seo/seo.html:3
+#: manage/products/views.py:180 manage/templates/manage/seo/seo.html:3
 #: page/admin.py:19
 msgid "SEO"
 msgstr "SEO"
 
-#: manage/products/views.py:184
+#: manage/products/views.py:181
 msgid "Portlets"
 msgstr "Портлеты"
 
-#: manage/products/views.py:388
+#: manage/products/views.py:385
 msgid "Product data has been saved."
 msgstr "Данные товара сохранены."
 
-#: manage/products/views.py:418 manage/products/views.py:1697
+#: manage/products/views.py:415 manage/products/views.py:1694
 msgid "Product has been deleted."
 msgstr "Товар удалён."
 
-#: manage/products/views.py:463
+#: manage/products/views.py:460
 msgid "Product stock data has been saved."
 msgstr "Наличие товара сохранено."
 
-#: manage/products/views.py:561
+#: manage/products/views.py:558
 msgid "Categories have been saved."
 msgstr "Категории сохранены."
 
-#: manage/products/views.py:586
+#: manage/products/views.py:583
 msgid "Active images has been updated."
 msgstr "Активные картинки обновлены."
 
-#: manage/products/views.py:600
+#: manage/products/views.py:597
 msgid "Images have been added."
 msgstr "Картинки добавлены."
 
-#: manage/products/views.py:616
+#: manage/products/views.py:613
 msgid "Images have been deleted."
 msgstr "Картинки удалены."
 
-#: manage/products/views.py:637
+#: manage/products/views.py:634
 msgid "Images have been updated."
 msgstr "Картинки обновлены."
 
-#: manage/products/views.py:661
+#: manage/products/views.py:658
 msgid "Attachments have been added."
 msgstr "Вложения добавлены."
 
-#: manage/products/views.py:676
+#: manage/products/views.py:673
 msgid "Attachment has been deleted."
 msgstr "Вложение удалено."
 
-#: manage/products/views.py:688
+#: manage/products/views.py:685
 msgid "Attachment has been updated."
 msgstr "Вложение обновлено."
 
-#: manage/products/views.py:723
+#: manage/products/views.py:720
 msgid "Variants have been deleted."
 msgstr "Варианты удалены."
 
-#: manage/products/views.py:865
+#: manage/products/views.py:862
 msgid "Variants have been saved."
 msgstr "Варианты сохранены."
 
-#: manage/products/views.py:876
+#: manage/products/views.py:873
 msgid "Sub type has been saved."
 msgstr "Подтип сохранён."
 
-#: manage/products/views.py:884
+#: manage/products/views.py:881
 msgid "Category variant has been saved."
 msgstr "Вариант категории сохранён."
 
-#: manage/products/views.py:899
+#: manage/products/views.py:896
 msgid "Property groups have been updated."
 msgstr "Группы свойств обновлены."
 
-#: manage/products/views.py:923 manage/products/views.py:1030
+#: manage/products/views.py:920 manage/products/views.py:1027
 msgid "Invalid option."
 msgstr "Недопустимая опция."
 
-#: manage/products/views.py:965
+#: manage/products/views.py:962
 msgid "Variants have been added."
 msgstr "Варианты добавлены."
 
-#: manage/products/views.py:967
+#: manage/products/views.py:964
 msgid "No variants have been added."
 msgstr "Варианты не добавлены."
 
-#: manage/products/views.py:984
+#: manage/products/views.py:981
 msgid "Property has been added."
 msgstr "Свойство добавлено."
 
-#: manage/products/views.py:986 manage/products/views.py:1004
+#: manage/products/views.py:983 manage/products/views.py:1001
 msgid "Invalid data. Correct it and try again."
 msgstr "Недопустимые данные. Исправьте их и попробуйте снова."
 
-#: manage/products/views.py:993 manage/products/views.py:1009
-#: manage/products/views.py:1044
+#: manage/products/views.py:990 manage/products/views.py:1006
+#: manage/products/views.py:1041
 msgid "Invalid property."
 msgstr "Недопустимое свойство."
 
-#: manage/products/views.py:997 manage/properties/views.py:210
+#: manage/products/views.py:994 manage/properties/views.py:210
 msgid "Property has been deleted."
 msgstr "Свойство удалено."
 
-#: manage/products/views.py:1021 manage/properties/views.py:259
+#: manage/products/views.py:1018 manage/properties/views.py:259
 msgid "Option has been added."
 msgstr "Опция добавлена."
 
-#: manage/products/views.py:1034
+#: manage/products/views.py:1031
 msgid "Option has been deleted."
 msgstr "Опция удалена."
 
-#: manage/products/views.py:1235
+#: manage/products/views.py:1232
 msgid ""
 "Accessories are products that can be purchased together with this product."
 msgstr "Аксессуары — это товары, которые можно купить вместе с этим товаром."
 
-#: manage/products/views.py:1236
+#: manage/products/views.py:1233
 msgid "Accessories have been updated."
 msgstr "Аксессуары обновлены."
 
-#: manage/products/views.py:1261 portlet/templatetags/lfs_portlets_tags.py:93
+#: manage/products/views.py:1258 portlet/templatetags/lfs_portlets_tags.py:93
 msgid "Related Products"
 msgstr "Сопутствующие товары"
 
-#: manage/products/views.py:1263
+#: manage/products/views.py:1260
 msgid "Related products are shown to customers who view this product."
 msgstr ""
 "Сопутствующие товары показываются клиентам, которые смотрят этот товар."
 
-#: manage/products/views.py:1264
+#: manage/products/views.py:1261
 msgid "Related products have been updated."
 msgstr "Сопутствующие товары обновлены."
 
-#: manage/products/views.py:1494
+#: manage/products/views.py:1491
 msgid "Default values"
 msgstr "Значения по умолчанию"
 
-#: manage/products/views.py:1495
+#: manage/products/views.py:1492
 msgid "Filter values"
 msgstr "Значения для фильтра"
 
-#: manage/products/views.py:1496
+#: manage/products/views.py:1493
 msgid "Displayed values"
 msgstr "Отображаемые значения"
 
-#: manage/products/views.py:1564
+#: manage/products/views.py:1561
 msgid "Removing a property group must be confirmed. Nothing has been saved."
 msgstr "Удаление группы свойств нужно подтвердить. Ничего не сохранено."
 
-#: manage/products/views.py:1577 manage/property_groups/views.py:364
+#: manage/products/views.py:1574 manage/property_groups/views.py:358
 msgid "Properties have been updated."
 msgstr "Свойства обновлены."
 
-#: manage/products/views.py:1759
+#: manage/products/views.py:1756
 msgid "Invalid filter data."
 msgstr "Недопустимые данные фильтра."
 
@@ -2114,31 +2106,31 @@ msgstr "Не удалось обновить опцию. Укажите назв
 msgid "Property group has been saved."
 msgstr "Группа по свойствам сохранена."
 
-#: manage/property_groups/views.py:198
+#: manage/property_groups/views.py:200
 msgid "Products have been assigned."
 msgstr "Товары назначены."
 
-#: manage/property_groups/views.py:221
+#: manage/property_groups/views.py:223
 msgid "Products have been removed."
 msgstr "Товары убраны."
 
-#: manage/property_groups/views.py:351
+#: manage/property_groups/views.py:345
 msgid "Properties have been assigned."
 msgstr "Характеристики назначены."
 
-#: manage/property_groups/views.py:385
+#: manage/property_groups/views.py:379
 msgid "Properties have been removed."
 msgstr "Свойства убраны."
 
-#: manage/property_groups/views.py:448
+#: manage/property_groups/views.py:436
 msgid "Property group has been created."
 msgstr "Группа свойств создана."
 
-#: manage/property_groups/views.py:482
+#: manage/property_groups/views.py:470
 msgid "Property group has been deleted."
 msgstr "Группа по свойствам удалена."
 
-#: manage/property_groups/views.py:510
+#: manage/property_groups/views.py:498
 msgid "The Property groups have been sorted."
 msgstr "Группы свойств отсортированы."
 
@@ -2159,31 +2151,31 @@ msgstr "Тестовые письма отправлены на адреса у�
 msgid "Rating mails sent to {} customers."
 msgstr "Письма с просьбой об оценке отправлены {} клиентам."
 
-#: manage/reviews/views.py:193
+#: manage/reviews/views.py:187
 msgid "Review filters have been applied"
 msgstr "Фильтры отзывов применены"
 
-#: manage/reviews/views.py:199
+#: manage/reviews/views.py:193
 msgid "Invalid filter data"
 msgstr "Недопустимые данные фильтра"
 
-#: manage/reviews/views.py:222
+#: manage/reviews/views.py:216
 msgid "Review filters have been reset"
 msgstr "Фильтры мнений сброшены"
 
-#: manage/reviews/views.py:283
+#: manage/reviews/views.py:277
 msgid "Review has been deleted"
 msgstr "Отзыв удалён"
 
-#: manage/reviews/views.py:327
+#: manage/reviews/views.py:321
 msgid "Review state has been updated"
 msgstr "Статус отзыва обновлён"
 
-#: manage/reviews/views.py:329
+#: manage/reviews/views.py:323
 msgid "Review not found"
 msgstr "Отзыв не найден"
 
-#: manage/reviews/views.py:336
+#: manage/reviews/views.py:330
 msgid "Invalid state data"
 msgstr "Недопустимые данные статуса"
 
@@ -2302,18 +2294,18 @@ msgstr "Статичный блок удален."
 #: manage/templates/manage/actions/action.html:9
 #: manage/templates/manage/actions/action.html:47
 #: manage/templates/manage/base.html:66
-#: manage/templates/manage/carts/cart_list.html:93
+#: manage/templates/manage/carts/cart_list.html:90
 #: manage/templates/manage/categories/category.html:76
 #: manage/templates/manage/customer_taxes/tabs/_criteria.html:31
-#: manage/templates/manage/customers/customer_list.html:129
+#: manage/templates/manage/customers/customer_list.html:126
 #: manage/templates/manage/customers/tabs/_data.html:132
 #: manage/templates/manage/discounts/tabs/_criteria.html:31
-#: manage/templates/manage/orders/order_list.html:117
+#: manage/templates/manage/orders/order_list.html:114
 #: manage/templates/manage/payment_methods/payment_price_criteria.html:61
 #: manage/templates/manage/payment_methods/payment_price_criteria_modal.html:37
 #: manage/templates/manage/payment_methods/tabs/_criteria.html:29
-#: manage/templates/manage/products/product_list.html:63
-#: manage/templates/manage/reviews/review_list.html:110
+#: manage/templates/manage/products/product_list.html:60
+#: manage/templates/manage/reviews/review_list.html:107
 #: manage/templates/manage/shipping_methods/shipping_price_criteria_modal.html:41
 #: manage/templates/manage/shipping_methods/tabs/_criteria.html:29
 msgid "Actions"
@@ -2417,11 +2409,11 @@ msgid "Action Details"
 msgstr "Сведения о действии"
 
 #: manage/templates/manage/actions/delete_action.html:16
-#: manage/templates/manage/carts/cart.html:131
+#: manage/templates/manage/carts/cart.html:101
 #: manage/templates/manage/carts/delete_cart.html:16
 #: manage/templates/manage/categories/delete_category.html:16
 #: manage/templates/manage/customer_taxes/delete_customer_tax.html:16
-#: manage/templates/manage/customers/customer_list.html:97
+#: manage/templates/manage/customers/customer_list.html:94
 #: manage/templates/manage/delivery_times/delete_delivery_time.html:16
 #: manage/templates/manage/discounts/delete_discount.html:16
 #: manage/templates/manage/manufacturers/delete_manufacturer.html:16
@@ -2433,7 +2425,7 @@ msgstr "Сведения о действии"
 #: manage/templates/manage/property_groups/delete_property_group.html:16
 #: manage/templates/manage/review_mails/review_mails.html:81
 #: manage/templates/manage/reviews/delete_review.html:16
-#: manage/templates/manage/reviews/review_list.html:71
+#: manage/templates/manage/reviews/review_list.html:68
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:16
 #: manage/templates/manage/static_blocks/delete_static_block.html:16
 #: manage/templates/manage/voucher/delete_voucher_group.html:16
@@ -2546,32 +2538,32 @@ msgstr "Статичные блоки"
 
 #: manage/templates/manage/base.html:107 manage/templates/manage/base.html:111
 #: manage/templates/manage/customers/customer.html:10
-#: manage/templates/manage/customers/customer.html:128
+#: manage/templates/manage/customers/customer.html:86
 #: manage/templates/manage/customers/customer_list.html:82
 msgid "Customers"
 msgstr "Клиенты"
 
 #: manage/templates/manage/base.html:110
 #: manage/templates/manage/carts/cart.html:10
-#: manage/templates/manage/carts/cart.html:107
+#: manage/templates/manage/carts/cart.html:77
 #: manage/templates/manage/carts/cart_list.html:74
 msgid "Carts"
 msgstr "Корзины"
 
 #: manage/templates/manage/base.html:112
-#: manage/templates/manage/customers/customer_list.html:119
+#: manage/templates/manage/customers/customer_list.html:116
 #: manage/templates/manage/customers/tabs/_data.html:120
 #: manage/templates/manage/dashboard/tiles/orders_per_day.html:51
 #: manage/templates/manage/dashboard/tiles/quick_links.html:9
 #: manage/templates/manage/orders/order.html:11
-#: manage/templates/manage/orders/order.html:132
+#: manage/templates/manage/orders/order.html:104
 #: manage/templates/manage/orders/order_list.html:100
 msgid "Orders"
 msgstr "Заказы"
 
 #: manage/templates/manage/base.html:113
 #: manage/templates/manage/reviews/review.html:10
-#: manage/templates/manage/reviews/review.html:94
+#: manage/templates/manage/reviews/review.html:60
 #: manage/templates/manage/reviews/review_list.html:56
 msgid "Reviews"
 msgstr "Мнения"
@@ -2648,6 +2640,28 @@ msgstr "Распространяется под"
 msgid "BSD-License"
 msgstr "лицензией BSD"
 
+#: manage/templates/manage/carts/_cart_rows.html:14
+#: manage/templates/manage/carts/cart.html:119
+#: manage/templates/manage/carts/delete_cart.html:24
+msgid "Anonymous"
+msgstr "Аноним"
+
+#: manage/templates/manage/carts/_cart_rows.html:34
+msgid "View Cart"
+msgstr "Открыть корзину"
+
+#: manage/templates/manage/carts/_cart_rows.html:42
+#: manage/templates/manage/carts/cart.html:89
+#: manage/templates/manage/carts/delete_cart.html:4
+#: manage/templates/manage/carts/delete_cart.html:55
+msgid "Delete Cart"
+msgstr "Удалить корзину"
+
+#: manage/templates/manage/carts/_sidebar_rows.html:28
+#: manage/templates/manage/carts/cart_list.html:106
+msgid "No carts found"
+msgstr "Корзины не найдены"
+
 #: manage/templates/manage/carts/cart.html:16
 #: manage/templates/manage/carts/cart_list.html:14
 #: manage/templates/manage/customers/customer.html:16
@@ -2707,74 +2721,53 @@ msgstr "Применить"
 msgid "Reset"
 msgstr "Сбросить"
 
-#: manage/templates/manage/carts/cart.html:90
-#: manage/templates/manage/carts/cart_list.html:152
-msgid "No carts found"
-msgstr "Корзины не найдены"
-
-#: manage/templates/manage/carts/cart.html:113
+#: manage/templates/manage/carts/cart.html:83
 msgid "All Carts"
 msgstr "Все корзины"
 
-#: manage/templates/manage/carts/cart.html:119
-#: manage/templates/manage/carts/cart_list.html:134
-#: manage/templates/manage/carts/delete_cart.html:4
-#: manage/templates/manage/carts/delete_cart.html:55
-msgid "Delete Cart"
-msgstr "Удалить корзину"
-
-#: manage/templates/manage/carts/cart.html:129
+#: manage/templates/manage/carts/cart.html:99
 #: manage/templates/manage/carts/delete_cart.html:14
 msgid "Cart Details"
 msgstr "Сведения о корзине"
 
-#: manage/templates/manage/carts/cart.html:132
-#: manage/templates/manage/carts/cart_list.html:90
+#: manage/templates/manage/carts/cart.html:102
+#: manage/templates/manage/carts/cart_list.html:87
 #: manage/templates/manage/carts/delete_cart.html:28
 #: manage/templates/manage/customers/tabs/_data.html:95
 msgid "Items"
 msgstr "Предметы"
 
-#: manage/templates/manage/carts/cart.html:133
-#: manage/templates/manage/carts/cart.html:177
-#: manage/templates/manage/carts/cart_list.html:91
+#: manage/templates/manage/carts/cart.html:103
+#: manage/templates/manage/carts/cart.html:147
+#: manage/templates/manage/carts/cart_list.html:88
 #: manage/templates/manage/carts/delete_cart.html:31
 #: manage/templates/manage/dashboard/tiles/latest_orders.html:14
 #: manage/templates/manage/orders/delete_order.html:28
-#: manage/templates/manage/orders/order.html:217
-#: manage/templates/manage/orders/order.html:297
-#: manage/templates/manage/orders/order.html:402
+#: manage/templates/manage/orders/order.html:189
+#: manage/templates/manage/orders/order.html:269
+#: manage/templates/manage/orders/order.html:374
+#: manage/templates/manage/snippets/list_count.html:5
 msgid "Total"
 msgstr "Итого"
 
-#: manage/templates/manage/carts/cart.html:149
-#: manage/templates/manage/carts/cart_list.html:106
-#: manage/templates/manage/carts/delete_cart.html:24
-msgid "Anonymous"
-msgstr "Аноним"
-
-#: manage/templates/manage/carts/cart.html:166
+#: manage/templates/manage/carts/cart.html:136
 msgid "Cart Items"
 msgstr "Товары в корзине"
 
-#: manage/templates/manage/carts/cart_list.html:87
+#: manage/templates/manage/carts/cart_list.html:84
 #: manage/templates/manage/customers/tabs/_data.html:92
 msgid "Cart ID"
 msgstr "ID корзины"
 
-#: manage/templates/manage/carts/cart_list.html:126
-msgid "View Cart"
-msgstr "Открыть корзину"
-
-#: manage/templates/manage/carts/cart_list.html:153
+#: manage/templates/manage/carts/cart_list.html:107
 msgid "No carts match your current filter criteria."
 msgstr "Нет корзин, соответствующих текущим фильтрам."
 
-#: manage/templates/manage/carts/cart_list.html:155
-#: manage/templates/manage/customers/customer_list.html:196
-#: manage/templates/manage/orders/order_list.html:161
-#: manage/templates/manage/products/product_list.html:165
-#: manage/templates/manage/reviews/review_list.html:171
+#: manage/templates/manage/carts/cart_list.html:109
+#: manage/templates/manage/customers/customer_list.html:145
+#: manage/templates/manage/orders/order_list.html:133
+#: manage/templates/manage/products/product_list.html:80
+#: manage/templates/manage/reviews/review_list.html:126
 msgid "Reset Filters"
 msgstr "Сбросить фильтры"
 
@@ -2971,34 +2964,34 @@ msgstr "Критерии ещё не заданы"
 msgid "Click 'Add criterion' to create your first condition"
 msgstr "Нажмите «Добавить критерий», чтобы создать первое условие"
 
-#: manage/templates/manage/customers/customer.html:111
-#: manage/templates/manage/customers/customer_list.html:193
+#: manage/templates/manage/customers/_customer_rows.html:47
+msgid "View Customer"
+msgstr "Открыть клиента"
+
+#: manage/templates/manage/customers/_sidebar_rows.html:40
+#: manage/templates/manage/customers/customer_list.html:142
 #: manage/templates/manage/customers/no_customers.html:12
 msgid "No customers found"
 msgstr "Клиенты не найдены"
 
-#: manage/templates/manage/customers/customer.html:134
+#: manage/templates/manage/customers/customer.html:92
 msgid "All Customers"
 msgstr "Все клиенты"
 
-#: manage/templates/manage/customers/customer_list.html:113
+#: manage/templates/manage/customers/customer_list.html:110
 msgid "Email"
 msgstr "Эл. почта"
 
-#: manage/templates/manage/customers/customer_list.html:120
+#: manage/templates/manage/customers/customer_list.html:117
 #: manage/templates/manage/customers/tabs/_data.html:98
 msgid "Cart Value"
 msgstr "Стоимость корзины"
 
-#: manage/templates/manage/customers/customer_list.html:123
+#: manage/templates/manage/customers/customer_list.html:120
 msgid "Date Joined"
 msgstr "Дата регистрации"
 
-#: manage/templates/manage/customers/customer_list.html:175
-msgid "View Customer"
-msgstr "Открыть клиента"
-
-#: manage/templates/manage/customers/customer_list.html:194
+#: manage/templates/manage/customers/customer_list.html:143
 msgid "No customers match your current filter criteria."
 msgstr "Нет клиентов, соответствующих текущим фильтрам."
 
@@ -3024,7 +3017,7 @@ msgid "Creation Date"
 msgstr "Дата создания"
 
 #: manage/templates/manage/customers/tabs/_data.html:49
-#: manage/templates/manage/orders/order.html:241
+#: manage/templates/manage/orders/order.html:213
 msgid "Shipping Address"
 msgstr "Адрес доставки"
 
@@ -3033,7 +3026,7 @@ msgid "No shipping address set"
 msgstr "Адрес доставки не указан"
 
 #: manage/templates/manage/customers/tabs/_data.html:66
-#: manage/templates/manage/orders/order.html:247
+#: manage/templates/manage/orders/order.html:219
 msgid "Invoice Address"
 msgstr "Адрес для счёта"
 
@@ -3051,7 +3044,7 @@ msgstr "Номер заказа"
 
 #: manage/templates/manage/customers/tabs/_data.html:129
 #: manage/templates/manage/dashboard/tiles/latest_reviews.html:12
-#: manage/templates/manage/orders/order.html:191
+#: manage/templates/manage/orders/order.html:163
 #: manage/templates/manage/review_mails/review_mails.html:84
 msgid "Date"
 msgstr "Дата"
@@ -3366,11 +3359,11 @@ msgstr "Вставить"
 msgid "Loading..."
 msgstr "Загрузка…"
 
-#: manage/templates/manage/image_browser/image_grid.html:83
+#: manage/templates/manage/image_browser/image_grid.html:13
 msgid "No images found matching your search."
 msgstr "По вашему запросу картинки не найдены."
 
-#: manage/templates/manage/image_browser/image_grid.html:85
+#: manage/templates/manage/image_browser/image_grid.html:15
 msgid "No images available."
 msgstr "Картинок нет."
 
@@ -3419,19 +3412,28 @@ msgstr "Размер файла:"
 msgid "Manage images"
 msgstr "Управление картинками"
 
-#: manage/templates/manage/images/tabs/_list.html:21
+#: manage/templates/manage/images/tabs/_image_cards.html:21
+msgid "Preview image"
+msgstr "Предпросмотр картинки"
+
+#: manage/templates/manage/images/tabs/_image_cards.html:31
+#: manage/templates/manage/products/tabs/_images.html:50
+msgid "Select image"
+msgstr "Выбрать картинку"
+
+#: manage/templates/manage/images/tabs/_list.html:22
 msgid "Search images"
 msgstr "Поиск картинок"
 
-#: manage/templates/manage/images/tabs/_list.html:28
+#: manage/templates/manage/images/tabs/_list.html:29
 msgid "Clear"
 msgstr "Очистить"
 
-#: manage/templates/manage/images/tabs/_list.html:40
+#: manage/templates/manage/images/tabs/_list.html:41
 msgid "Global Images"
 msgstr "Глобальные картинки"
 
-#: manage/templates/manage/images/tabs/_list.html:50
+#: manage/templates/manage/images/tabs/_list.html:48
 msgid ""
 "These are global images that can be used throughout your shop within the "
 "WYSIWYG editors."
@@ -3439,46 +3441,37 @@ msgstr ""
 "Глобальные картинки можно вставлять в любом месте магазина через текстовые "
 "редакторы."
 
-#: manage/templates/manage/images/tabs/_list.html:79
-msgid "Preview image"
-msgstr "Предпросмотр картинки"
-
-#: manage/templates/manage/images/tabs/_list.html:89
-#: manage/templates/manage/products/tabs/_images.html:50
-msgid "Select image"
-msgstr "Выбрать картинку"
-
-#: manage/templates/manage/images/tabs/_list.html:109
+#: manage/templates/manage/images/tabs/_list.html:68
 msgid "No images found"
 msgstr "Картинки не найдены"
 
-#: manage/templates/manage/images/tabs/_list.html:112
+#: manage/templates/manage/images/tabs/_list.html:71
 msgid "No images match your search criteria."
 msgstr "Нет картинок, соответствующих условиям поиска."
 
-#: manage/templates/manage/images/tabs/_list.html:114
+#: manage/templates/manage/images/tabs/_list.html:73
 msgid "Show all images"
 msgstr "Показать все картинки"
 
-#: manage/templates/manage/images/tabs/_list.html:117
+#: manage/templates/manage/images/tabs/_list.html:76
 msgid "There are no images yet. Upload some images to get started."
 msgstr "Картинок пока нет. Загрузите картинки, чтобы начать."
 
-#: manage/templates/manage/images/tabs/_list.html:120
+#: manage/templates/manage/images/tabs/_list.html:79
 #: manage/templates/manage/images/tabs/_upload.html:30
 msgid "Upload Images"
 msgstr "Загрузить картинки"
 
-#: manage/templates/manage/images/tabs/_list.html:139
+#: manage/templates/manage/images/tabs/_list.html:98
 msgid "Toggle all"
 msgstr "Выбрать все"
 
-#: manage/templates/manage/images/tabs/_list.html:151
+#: manage/templates/manage/images/tabs/_list.html:110
 #: manage/templates/manage/products/tabs/_variants.html:198
 msgid "Delete selected"
 msgstr "Удалить выбранные"
 
-#: manage/templates/manage/images/tabs/_list.html:154
+#: manage/templates/manage/images/tabs/_list.html:113
 msgid "selected"
 msgstr "выбрано"
 
@@ -3610,9 +3603,18 @@ msgstr "Просмотр"
 msgid "Save View"
 msgstr "Сохранить вид"
 
+#: manage/templates/manage/orders/_order_rows.html:24
+msgid "View Order"
+msgstr "Открыть заказ"
+
+#: manage/templates/manage/orders/_sidebar_rows.html:28
+#: manage/templates/manage/orders/order_list.html:130
+msgid "No orders found"
+msgstr "Заказы не найдены"
+
 #: manage/templates/manage/orders/delete_order.html:4
 #: manage/templates/manage/orders/delete_order.html:41
-#: manage/templates/manage/orders/order.html:152
+#: manage/templates/manage/orders/order.html:124
 msgid "Delete Order"
 msgstr "Удалить заказ"
 
@@ -3625,116 +3627,107 @@ msgid "Order Details"
 msgstr "Сведения о заказе"
 
 #: manage/templates/manage/orders/delete_order.html:16
-#: manage/templates/manage/orders/order_list.html:113
+#: manage/templates/manage/orders/order_list.html:110
 msgid "Order ID"
 msgstr "ID заказа"
 
-#: manage/templates/manage/orders/order.html:117
-#: manage/templates/manage/orders/order_list.html:158
-msgid "No orders found"
-msgstr "Заказы не найдены"
-
-#: manage/templates/manage/orders/order.html:138
+#: manage/templates/manage/orders/order.html:110
 msgid "All Orders"
 msgstr "Все заказы"
 
-#: manage/templates/manage/orders/order.html:141
+#: manage/templates/manage/orders/order.html:113
 msgid "Do you really want to resend this order?"
 msgstr "Вы действительно хотите отправить этот заказ ещё раз?"
 
-#: manage/templates/manage/orders/order.html:144
+#: manage/templates/manage/orders/order.html:116
 msgid "Resend Order"
 msgstr "Отправить заказ повторно"
 
-#: manage/templates/manage/orders/order.html:171
+#: manage/templates/manage/orders/order.html:143
 msgid "Change"
 msgstr "Изменить"
 
-#: manage/templates/manage/orders/order.html:180
+#: manage/templates/manage/orders/order.html:152
 msgid "General Information"
 msgstr "Общая информация"
 
-#: manage/templates/manage/orders/order.html:187
+#: manage/templates/manage/orders/order.html:159
 msgid "Order number"
 msgstr "Номер заказа"
 
-#: manage/templates/manage/orders/order.html:192
-#: manage/templates/manage/orders/order.html:213
+#: manage/templates/manage/orders/order.html:164
+#: manage/templates/manage/orders/order.html:185
 #: manage/templates/manage/review_mails/review_mails.html:105
 #: manage/templates/manage/review_mails/review_mails.html:108
 msgid "DATETIME_FORMAT"
 msgstr "Y-m-d H:i:s"
 
-#: manage/templates/manage/orders/order.html:212 order/models.py:70
+#: manage/templates/manage/orders/order.html:184 order/models.py:70
 msgid "State modified"
 msgstr "Состояние изменено"
 
-#: manage/templates/manage/orders/order.html:236
+#: manage/templates/manage/orders/order.html:208
 msgid "Addresses & Methods"
 msgstr "Адреса и способы"
 
-#: manage/templates/manage/orders/order.html:255
+#: manage/templates/manage/orders/order.html:227
 #: manage/templates/manage/shipping_methods/shipping_price_criteria_modal.html:17
 #: order/models.py:88 settings.py:92
 msgid "Shipping Method"
 msgstr "Способ доставки"
 
-#: manage/templates/manage/orders/order.html:268
+#: manage/templates/manage/orders/order.html:240
 msgid "Account"
 msgstr "Счёт"
 
-#: manage/templates/manage/orders/order.html:269
+#: manage/templates/manage/orders/order.html:241
 msgid "BIC"
 msgstr "BIC"
 
-#: manage/templates/manage/orders/order.html:270 payment/settings.py:26
+#: manage/templates/manage/orders/order.html:242 payment/settings.py:26
 msgid "Bank"
 msgstr "Банк"
 
-#: manage/templates/manage/orders/order.html:283
+#: manage/templates/manage/orders/order.html:255
 msgid "Order Items"
 msgstr "Позиции заказа"
 
-#: manage/templates/manage/orders/order.html:294 manage/vouchers/forms.py:38
+#: manage/templates/manage/orders/order.html:266 manage/vouchers/forms.py:38
 msgid "Amount"
 msgstr "Количество"
 
-#: manage/templates/manage/orders/order.html:296
+#: manage/templates/manage/orders/order.html:268
 msgid "VAT"
 msgstr "НДС"
 
-#: manage/templates/manage/orders/order.html:374
+#: manage/templates/manage/orders/order.html:346
 msgid "Voucher"
 msgstr "Сертификат"
 
-#: manage/templates/manage/orders/order.html:382
+#: manage/templates/manage/orders/order.html:354
 #: manage/templates/manage/shipping_methods/shipping_method.html:30
 msgid "Shipping"
 msgstr "Доставка"
 
-#: manage/templates/manage/orders/order.html:392
+#: manage/templates/manage/orders/order.html:364
 #: manage/templates/manage/payment_methods/payment_method.html:30
 #: manage/templates/manage/payment_methods/payment_price_criteria.html:13
 msgid "Payment"
 msgstr "Оплата"
 
-#: manage/templates/manage/orders/order.html:403
+#: manage/templates/manage/orders/order.html:375
 msgid "Inclusive VAT"
 msgstr "Включая НДС"
 
-#: manage/templates/manage/orders/order.html:416
+#: manage/templates/manage/orders/order.html:388
 msgid "Message from the customer"
 msgstr "Сообщение от клиента"
 
-#: manage/templates/manage/orders/order.html:428
+#: manage/templates/manage/orders/order.html:400
 msgid "PayPal Transaction ID"
 msgstr "ID транзакции PayPal"
 
-#: manage/templates/manage/orders/order_list.html:140
-msgid "View Order"
-msgstr "Открыть заказ"
-
-#: manage/templates/manage/orders/order_list.html:159
+#: manage/templates/manage/orders/order_list.html:131
 msgid "No orders match your current filter criteria."
 msgstr "Нет заказов, соответствующих текущим фильтрам."
 
@@ -3964,24 +3957,24 @@ msgstr "Колонки"
 msgid "Slot"
 msgstr "Колонка"
 
-#: manage/templates/manage/portlets/portlets_inline.html:58
+#: manage/templates/manage/portlets/portlets_inline.html:57
 #, python-format
 msgid "inherited from <a href=\"%(url)s\">%(owner)s</a>"
 msgstr "унаследован от <a href=\"%(url)s\">%(owner)s</a>"
 
-#: manage/templates/manage/portlets/portlets_inline.html:60
+#: manage/templates/manage/portlets/portlets_inline.html:59
 msgid "Blocked"
 msgstr "Заблокирован"
 
-#: manage/templates/manage/portlets/portlets_inline.html:68
+#: manage/templates/manage/portlets/portlets_inline.html:67
 msgid "Portlets can be added here"
 msgstr "Здесь можно добавить портлеты"
 
-#: manage/templates/manage/portlets/portlets_inline.html:86
+#: manage/templates/manage/portlets/portlets_inline.html:85
 msgid "Add new portlet"
 msgstr "Добавить новый портлет"
 
-#: manage/templates/manage/portlets/portlets_inline.html:89
+#: manage/templates/manage/portlets/portlets_inline.html:88
 msgid "Drag a portlet into a slot, or click it to add it at the end."
 msgstr ""
 "Перетащите портлет в слот или нажмите на него, чтобы добавить его в конец."
@@ -4046,8 +4039,28 @@ msgstr "Создать первый налог"
 msgid "No taxes found."
 msgstr "Налоги не найдены."
 
+#: manage/templates/manage/products/_product_rows.html:37
+msgid "No categories"
+msgstr "Нет категорий"
+
+#: manage/templates/manage/products/_product_rows.html:66
+msgid "Edit Product"
+msgstr "Изменить товар"
+
+#: manage/templates/manage/products/_product_rows.html:73
+#: manage/templates/manage/products/product.html:96
+msgid "View Product"
+msgstr "Открыть товар"
+
+#: manage/templates/manage/products/_product_rows.html:81
+#: manage/templates/manage/products/delete_product.html:4
+#: manage/templates/manage/products/delete_product.html:50
+#: manage/templates/manage/products/product.html:91
+msgid "Delete Product"
+msgstr "Удалить товар"
+
 #: manage/templates/manage/products/_sidebar_products.html:8
-#: manage/templates/manage/property_groups/tabs/_available_products.html:64
+#: manage/templates/manage/property_groups/tabs/_available_product_rows.html:32
 #: manage/templates/manage/snippets/product_list_offered.html:32
 msgid "No products found."
 msgstr "Товары не найдены."
@@ -4055,7 +4068,7 @@ msgstr "Товары не найдены."
 #: manage/templates/manage/products/add_product.html:4
 #: manage/templates/manage/products/add_product.html:18
 #: manage/templates/manage/products/product.html:83
-#: manage/templates/manage/products/product_list.html:168
+#: manage/templates/manage/products/product_list.html:83
 msgid "Add Product"
 msgstr "Добавить товар"
 
@@ -4085,13 +4098,6 @@ msgstr[2] ""
 #: manage/templates/manage/products/change_type.html:15
 msgid "Change type"
 msgstr "Изменить тип"
-
-#: manage/templates/manage/products/delete_product.html:4
-#: manage/templates/manage/products/delete_product.html:50
-#: manage/templates/manage/products/product.html:91
-#: manage/templates/manage/products/product_list.html:143
-msgid "Delete Product"
-msgstr "Удалить товар"
 
 #: manage/templates/manage/products/delete_product.html:9
 msgid "Are you sure you want to delete this product?"
@@ -4127,24 +4133,11 @@ msgstr "Поиск товаров"
 msgid "Base Product"
 msgstr "Базовый товар"
 
-#: manage/templates/manage/products/product.html:96
-#: manage/templates/manage/products/product_list.html:135
-msgid "View Product"
-msgstr "Открыть товар"
-
-#: manage/templates/manage/products/product_list.html:99
-msgid "No categories"
-msgstr "Нет категорий"
-
-#: manage/templates/manage/products/product_list.html:128
-msgid "Edit Product"
-msgstr "Изменить товар"
-
-#: manage/templates/manage/products/product_list.html:161
+#: manage/templates/manage/products/product_list.html:76
 msgid "No products found"
 msgstr "Товары не найдены"
 
-#: manage/templates/manage/products/product_list.html:162
+#: manage/templates/manage/products/product_list.html:77
 msgid "No products match your current filter criteria."
 msgstr "Нет товаров, соответствующих текущим фильтрам."
 
@@ -4556,7 +4549,7 @@ msgstr[1] "%(counter)s товара"
 msgstr[2] "%(counter)s товаров"
 
 #: manage/templates/manage/properties/property.html:79
-#: manage/templates/manage/property_groups/tabs/_available_properties.html:64
+#: manage/templates/manage/property_groups/tabs/_available_property_rows.html:32
 msgid "No properties found."
 msgstr "Свойства не найдены."
 
@@ -4605,7 +4598,7 @@ msgstr "Опции ещё не заданы. Добавьте опции выш�
 msgid "The products that have this property through their property groups."
 msgstr "Товары, у которых это свойство есть через их группы свойств."
 
-#: manage/templates/manage/properties/tabs/_products.html:25
+#: manage/templates/manage/properties/tabs/_products.html:19
 msgid "No product has this property."
 msgstr "Ни у одного товара нет этого свойства."
 
@@ -4704,8 +4697,8 @@ msgstr ""
 msgid "Available Products"
 msgstr "Доступные товары"
 
-#: manage/templates/manage/property_groups/tabs/_available_products.html:76
-#: manage/templates/manage/property_groups/tabs/_available_properties.html:76
+#: manage/templates/manage/property_groups/tabs/_available_products.html:43
+#: manage/templates/manage/property_groups/tabs/_available_properties.html:43
 msgid "Add to Property Group"
 msgstr "Добавить в группу свойств"
 
@@ -4732,19 +4725,6 @@ msgstr "Все категории"
 msgid "No Category"
 msgstr "Без категории"
 
-#: manage/templates/manage/property_groups/tabs/_products.html:55
-msgid "Products per Page"
-msgstr "Товаров на странице"
-
-#: manage/templates/manage/property_groups/tabs/_products.html:65
-#: manage/templates/manage/property_groups/tabs/_products.html:66
-#: manage/templates/manage/property_groups/tabs/_products.html:67
-#: manage/templates/manage/property_groups/tabs/_properties.html:65
-#: manage/templates/manage/property_groups/tabs/_properties.html:66
-#: manage/templates/manage/property_groups/tabs/_properties.html:67
-msgid "per page"
-msgstr "на странице"
-
 #: manage/templates/manage/property_groups/tabs/_properties.html:13
 msgid "Search Properties"
 msgstr "Поиск свойств"
@@ -4769,10 +4749,6 @@ msgstr "Текст"
 #: manage/templates/manage/property_groups/tabs/_properties.html:49
 msgid "Checkbox"
 msgstr "Флажок"
-
-#: manage/templates/manage/property_groups/tabs/_properties.html:55
-msgid "Properties per Page"
-msgstr "Свойств на странице"
 
 #: manage/templates/manage/review_mails/review_mails.html:28
 msgid "There are"
@@ -4827,12 +4803,21 @@ msgstr "Просмотр заказа"
 msgid "No e-mails have been sent"
 msgstr "Нет писем к отправке"
 
+#: manage/templates/manage/reviews/_review_rows.html:33
+msgid "View Review"
+msgstr "Открыть отзыв"
+
+#: manage/templates/manage/reviews/_review_rows.html:41
 #: manage/templates/manage/reviews/delete_review.html:4
 #: manage/templates/manage/reviews/delete_review.html:43
-#: manage/templates/manage/reviews/review.html:106
-#: manage/templates/manage/reviews/review_list.html:150
+#: manage/templates/manage/reviews/review.html:72
 msgid "Delete Review"
 msgstr "Удалить отзыв"
+
+#: manage/templates/manage/reviews/_sidebar_rows.html:32
+#: manage/templates/manage/reviews/review_list.html:123
+msgid "No reviews found"
+msgstr "Отзывы не найдены"
 
 #: manage/templates/manage/reviews/delete_review.html:9
 msgid "Are you sure you want to delete this review?"
@@ -4862,25 +4847,16 @@ msgstr ""
 msgid "Manage Products"
 msgstr "Управление товарами"
 
-#: manage/templates/manage/reviews/review.html:77
-#: manage/templates/manage/reviews/review_list.html:168
-msgid "No reviews found"
-msgstr "Отзывы не найдены"
-
-#: manage/templates/manage/reviews/review.html:100
+#: manage/templates/manage/reviews/review.html:66
 msgid "All Reviews"
 msgstr "Все отзывы"
 
-#: manage/templates/manage/reviews/review_list.html:93
+#: manage/templates/manage/reviews/review_list.html:90
 #: manage/templates/manage/reviews/tabs/_data.html:31
 msgid "Rating"
 msgstr "Оценка"
 
-#: manage/templates/manage/reviews/review_list.html:142
-msgid "View Review"
-msgstr "Открыть отзыв"
-
-#: manage/templates/manage/reviews/review_list.html:169
+#: manage/templates/manage/reviews/review_list.html:124
 msgid "No reviews match your current filter criteria."
 msgstr "Нет отзывов, соответствующих текущим фильтрам."
 
@@ -4976,6 +4952,14 @@ msgstr "Здесь не принимается (неверный тип файл
 #: manage/templates/manage/snippets/dropzone.html:12
 msgid "Please drop only one file here."
 msgstr "Перетащите сюда только один файл."
+
+#: manage/templates/manage/snippets/load_more.html:20
+msgid "Load previous"
+msgstr "Загрузить предыдущие"
+
+#: manage/templates/manage/snippets/load_more.html:25
+msgid "Load more"
+msgstr "Загрузить ещё"
 
 #: manage/templates/manage/snippets/pagination.html:22
 msgid "Pagination"
@@ -5917,6 +5901,22 @@ msgid ""
 "with an address."
 msgstr ""
 "Введите URL (https://…), путь в магазине (/page/…) или «mailto:» с адресом."
+
+#, python-format
+#~ msgid "%(count)d image"
+#~ msgid_plural "%(count)d images"
+#~ msgstr[0] "%(count)d картинка"
+#~ msgstr[1] "%(count)d картинки"
+#~ msgstr[2] "%(count)d картинок"
+
+#~ msgid "Products per Page"
+#~ msgstr "Товаров на странице"
+
+#~ msgid "per page"
+#~ msgstr "на странице"
+
+#~ msgid "Properties per Page"
+#~ msgstr "Свойств на странице"
 
 #~ msgid "To do"
 #~ msgstr "Задачи"

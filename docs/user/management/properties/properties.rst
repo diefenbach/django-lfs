@@ -141,8 +141,8 @@ Products tab
 .. image:: /images/manage_property_products.png
    :alt: The Products tab of a property
 
-The products that have the property through their property groups, each with these groups. Click a product to manage
-it.
+The products that have the property through their property groups, each with these groups, and their number. More
+products load while you scroll down. Click a product to manage it.
 
 See also
 =========

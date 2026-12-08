@@ -7,23 +7,7 @@
         </div>
         <div class="portlet-body">
             {% if not slideshow %}
-                {% for product in products %}
-                <div class="portlet-item {% if forloop.last %}last{% endif %}">
-                    <a href="{{ product.get_absolute_url }}">
-                        {{ product.get_name }}
-                    </a>
-                    <div class="product-price">
-                        {{ product.price|currency:request}}*
-                        <div class="price-disclaimer">
-                            {% if product.price_includes_tax %}
-                                {% trans '*inc. VAT' %}
-                            {% else  %}
-                                {% trans '*exc. VAT' %}
-                            {% endif %}
-                        </div>
-                    </div>
-                </div>
-                {% endfor %}
+                {% include "lfs/portlets/product_rows.html" %}
             {% else %}
             <div class="products-wrapper slideshow">
                 {% for product in products %}

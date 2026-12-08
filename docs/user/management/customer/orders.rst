@@ -15,6 +15,8 @@ List
 The list shows all orders, the newest first, with ``Order ID``, ``Customer``, ``Created`` and ``State``. Click an
 order to see its details.
 
+The number beside the heading counts all orders the filter finds. More orders load while you scroll down.
+
 Filter
     Filter by customer name (first or last name), ``State`` and payment method, and by the date with ``Start`` and
     ``End`` or the buttons ``Today``, ``Week`` and ``Month``. The state ``Open orders`` shows the orders that still
@@ -26,6 +28,9 @@ Details
 
 .. image:: /images/manage_order.png
    :alt: The detail page of an order
+
+The list on the left shows the orders of the filter, starting with those around the open order, which is
+marked. More orders load while you scroll down; ``Load previous`` shows those before them.
 
 The detail page of an order shows:
 

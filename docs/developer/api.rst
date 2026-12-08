@@ -543,3 +543,39 @@ ShippingMethodPriceCalculator
     .. py:method:: lfs.plugins.ShippingMethodPriceCalculator.get_tax_rate
 
         Returns the tax rate of the shipping method.
+
+Management
+==========
+
+.. _api_load_on_scroll:
+
+Lists that load on scroll
+-------------------------
+
+The lists of the management interface show one page of their rows and load the next page when its end scrolls into
+view. A list of an add-on does the same with ``lfs.manage.load_on_scroll``:
+
+.. py:function:: lfs.manage.load_on_scroll.get_page(request, items, per_page, current=None)
+
+    Returns the page of ``items`` (a queryset or a list) that the request asks for with its parameter ``page``.
+    Without one it is the first page or, with ``current``, the page that holds this item, as in the lists beside a
+    detail page. Give the queryset an unambiguous order (for instance ending with the id), so that no row is shown on
+    two pages.
+
+.. py:class:: lfs.manage.load_on_scroll.LoadOnScrollMixin
+
+    For a template view: answers the request for a further page with the template ``rows_template_name`` instead of
+    the whole page.
+
+The rows template renders the rows of the page and ends with the snippet ``manage/snippets/load_more.html``, which
+loads the next page and keeps the parameters of the request (filters, search, sorting); the page template includes
+the rows template where the rows go. The rows template of a table with four columns::
+
+    {% for product in page %}
+        <tr>...</tr>
+    {% endfor %}
+    {% include "manage/snippets/load_more.html" with page=page colspan=4 %}
+
+``colspan`` is the number of columns of a table; without it the snippet is a ``div``. A list beside a detail page
+also includes the snippet with ``before=True`` before its rows, to load the pages before the open item. The snippet
+``manage/snippets/list_count.html`` with ``count=page.paginator.count`` shows the number of all rows.

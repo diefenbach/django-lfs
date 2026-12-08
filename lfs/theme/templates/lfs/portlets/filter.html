@@ -14,6 +14,7 @@
             {% endif %}
             <i class="bi bi-chevron-down filter-toggle-icon" aria-hidden="true"></i>
         </button>
+        <div class="portlet-header d-none d-xl-block">{% trans "Filter" %}</div>
         <div class="collapse d-xl-block" id="filter-body">
             <div class="portlet-body row">
                 {% if show_price_filters %}
@@ -198,15 +199,13 @@
             </div>
 
             <div class="portlet-footer">
-                <div class="col-12">
-                    <a class="btn btn-primary w-100 mt-4"
-                       hx-get="{% url 'lfs_reset_all_product_filter' category.slug %}"
-                       hx-target=".cpd"
-                       hx-select=".cpd"
-                       hx-swap="outerHTML">
-                        {% trans 'Reset all filters' %}
-                    </a>
-                </div>
+                <a href="{% url 'lfs_reset_all_product_filter' category.slug %}"
+                   hx-get="{% url 'lfs_reset_all_product_filter' category.slug %}"
+                   hx-target=".cpd"
+                   hx-select=".cpd"
+                   hx-swap="outerHTML">
+                    {% trans 'Reset all filters' %}
+                </a>
             </div>
         </div>
     </div>

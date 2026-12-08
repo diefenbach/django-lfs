@@ -1,0 +1,9 @@
+{% comment %}A page of the products that have the property, followed by the loader of the next page
+(manage/snippets/load_more.html).{% endcomment %}
+{% for product in products_page %}
+    <tr>
+        <td><a href="{% url 'lfs_manage_product_data' product.id %}">{{ product.get_name }}</a></td>
+        <td>{% for group in product.groups_with_property %}{{ group.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+    </tr>
+{% endfor %}
+{% include "manage/snippets/load_more.html" with page=products_page colspan=2 %}

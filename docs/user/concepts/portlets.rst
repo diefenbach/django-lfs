@@ -23,6 +23,12 @@ The default theme shows a slot as a sidebar only when it has portlets. ``lfs_ini
 theme navigates with its menu, so a new shop has no sidebars until you add portlets, e.g. the filter (see
 :doc:`/user/howtos/how_to_filters`).
 
+The portlets that list products (Featured Products, For Sale, Latest Products, Recent Products, Related Products and
+Topseller) show one row per product in the default theme: a small image (a neutral placeholder for a product without
+one), the name in at most two lines and the price as on the category page, including "from" prices and, for a product
+for sale, the former price struck through beside the sale price. The whole row links to the product. The note on VAT
+stands once below the rows; when the products of a portlet differ in it, both notes stand there.
+
 The inheritance path for categories and products is::
 
     shop > category > sub category > product
