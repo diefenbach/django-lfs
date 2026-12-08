@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 10:28+0100\n"
+"POT-Creation-Date: 2026-12-08 10:38+0100\n"
 "PO-Revision-Date: 2009-02-22 07:20+0100\n"
 "Last-Translator: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -217,13 +217,15 @@ msgstr "Bitte wählen Sie für %(name)s eine gültige Option."
 #: manage/templates/manage/products/product_list.html:53
 #: manage/templates/manage/products/tabs/_data.html:42
 #: manage/templates/manage/products/tabs/_variants.html:75
+#: manage/templates/manage/properties/_new_option_row.html:8
+#: manage/templates/manage/properties/_options.html:19
+#: manage/templates/manage/properties/_options.html:30
 #: manage/templates/manage/properties/delete_property.html:19
-#: manage/templates/manage/properties/property.html:227
+#: manage/templates/manage/properties/tabs/_property_groups.html:41
+#: manage/templates/manage/properties/tabs/_property_groups.html:69
 #: manage/templates/manage/property_groups/delete_property_group.html:19
-#: manage/templates/manage/property_groups/tabs/_assigned_products.html:26
-#: manage/templates/manage/property_groups/tabs/_assigned_properties.html:30
-#: manage/templates/manage/property_groups/tabs/_available_products.html:28
-#: manage/templates/manage/property_groups/tabs/_available_properties.html:28
+#: manage/templates/manage/property_groups/tabs/_properties.html:68
+#: manage/templates/manage/property_groups/tabs/_properties.html:107
 #: manage/templates/manage/review_mails/review_mails.html:82
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:19
 #: manage/templates/manage/snippets/product_list_offered.html:20
@@ -350,7 +352,6 @@ msgid "Meta description"
 msgstr "Meta Description"
 
 #: catalog/models.py:224
-#: manage/templates/manage/property_groups/tabs/_products.html:35
 msgid "Category"
 msgstr "Kategorie"
 
@@ -376,8 +377,6 @@ msgstr "Der eindeutige letzte Teil der Produkt-URL."
 #: manage/products/forms.py:39 manage/templates/manage/orders/order.html:264
 #: manage/templates/manage/products/delete_product.html:22
 #: manage/templates/manage/products/product_list.html:54
-#: manage/templates/manage/property_groups/tabs/_assigned_products.html:27
-#: manage/templates/manage/property_groups/tabs/_available_products.html:29
 #: manage/templates/manage/snippets/product_list_offered.html:21
 #: manage/templates/manage/snippets/product_list_picked.html:31
 msgid "SKU"
@@ -396,7 +395,10 @@ msgstr "Ihre eindeutige Artikelnummer des Produkts."
 #: manage/templates/manage/products/delete_product.html:25
 #: manage/templates/manage/products/product_list.html:57
 #: manage/templates/manage/products/tabs/_variants.html:82
-#: manage/templates/manage/properties/property.html:228
+#: manage/templates/manage/properties/_new_option_row.html:9
+#: manage/templates/manage/properties/_options.html:20
+#: manage/templates/manage/properties/_options.html:35
+#: manage/templates/manage/properties/_options.html:60
 #: manage/templates/manage/review_mails/review_mails.html:86
 #: manage/templates/manage/shipping_methods/tabs/_prices.html:28
 #: order/models.py:72 payment/models.py:76 payment/models.py:125
@@ -449,8 +451,6 @@ msgstr "Angebotspreis"
 #: manage/templates/manage/products/_product_rows.html:56
 #: manage/templates/manage/products/delete_product.html:34
 #: manage/templates/manage/products/tabs/_variants.html:66
-#: manage/templates/manage/property_groups/tabs/_assigned_products.html:28
-#: manage/templates/manage/property_groups/tabs/_available_products.html:30
 #: manage/templates/manage/reviews/review_list.html:93
 #: manage/templates/manage/reviews/tabs/_data.html:47
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:22
@@ -700,8 +700,8 @@ msgstr "Konfigurierbar"
 #: manage/templates/manage/criteria/criteria_table.html:26
 #: manage/templates/manage/products/product_list.html:55
 #: manage/templates/manage/properties/delete_property.html:22
-#: manage/templates/manage/property_groups/tabs/_assigned_properties.html:31
-#: manage/templates/manage/property_groups/tabs/_available_properties.html:29
+#: manage/templates/manage/property_groups/tabs/_properties.html:69
+#: manage/templates/manage/property_groups/tabs/_properties.html:108
 #: payment/models.py:82
 msgid "Type"
 msgstr "Typ"
@@ -732,7 +732,6 @@ msgstr "Dezimalstellen"
 
 #: catalog/models.py:2434
 #: manage/templates/manage/properties/delete_property.html:25
-#: manage/templates/manage/property_groups/tabs/_available_properties.html:30
 msgid "Required"
 msgstr "Erforderlich"
 
@@ -746,6 +745,7 @@ msgstr "Schritttyp"
 #: manage/templates/manage/properties/property.html:91
 #: manage/templates/manage/property_groups/delete_property_group.html:22
 #: manage/templates/manage/property_groups/property_group.html:53
+#: manage/templates/manage/property_groups/tabs/_properties.html:60
 msgid "Properties"
 msgstr "Eigenschaften"
 
@@ -867,7 +867,6 @@ msgid "List"
 msgstr "Liste"
 
 #: catalog/settings.py:64
-#: manage/templates/manage/property_groups/tabs/_properties.html:48
 msgid "Select"
 msgstr "Auswahlbox"
 
@@ -1198,7 +1197,6 @@ msgid "Owner"
 msgstr "Eigentümer"
 
 #: customer/models.py:232
-#: manage/templates/manage/property_groups/tabs/_properties.html:47
 #: manage/templates/manage/voucher/tabs/_vouchers.html:87
 msgid "Number"
 msgstr "Nummer"
@@ -2010,7 +2008,7 @@ msgstr ""
 "Das Entfernen einer Eigenschaftsgruppe muss bestätigt werden. Es wurde "
 "nichts gespeichert."
 
-#: manage/products/views.py:1572 manage/property_groups/views.py:361
+#: manage/products/views.py:1572
 msgid "Properties have been updated."
 msgstr "Eigenschaften wurden aktualisiert."
 
@@ -2018,67 +2016,64 @@ msgstr "Eigenschaften wurden aktualisiert."
 msgid "Invalid filter data."
 msgstr "Ungültige Filterdaten."
 
-#: manage/properties/views.py:157
+#: manage/properties/views.py:187
 msgid "Property has been saved."
 msgstr "Eigenschaft wurde gespeichert."
 
-#: manage/properties/views.py:174
+#: manage/properties/views.py:204
 msgid "Property has been created."
 msgstr "Eigenschaft wurde angelegt."
 
-#: manage/properties/views.py:213
+#: manage/properties/views.py:243
 msgid "Property has been deleted."
 msgstr "Eigenschaft wurde gelöscht."
 
-#: manage/properties/views.py:262
-msgid "Option has been added."
-msgstr "Option wurde hinzugefügt."
+#: manage/properties/views.py:310
+msgid "The price of an option must be a number."
+msgstr "Der Preis einer Option muss eine Zahl sein."
 
-#: manage/properties/views.py:264
-msgid "Option could not be added. Name is required."
-msgstr "Option konnte nicht hinzugefügt werden. Ein Name ist erforderlich."
+#: manage/properties/views.py:323 manage/properties/views.py:327
+msgid "Unknown option."
+msgstr "Unbekannte Option."
 
-#: manage/properties/views.py:291
-msgid "Option not found."
-msgstr "Option nicht gefunden."
+#: manage/properties/views.py:329
+msgid "Removing options must be confirmed. Nothing has been saved."
+msgstr ""
+"Das Löschen von Optionen muss bestätigt werden. Es wurde nichts gespeichert."
 
-#: manage/properties/views.py:309
-msgid "Option has been updated."
-msgstr "Option wurde aktualisiert."
+#: manage/properties/views.py:339 manage/properties/views.py:344
+msgid "An option needs a name."
+msgstr "Eine Option braucht einen Namen."
 
-#: manage/properties/views.py:311
-msgid "Option could not be updated. Name is required."
-msgstr "Option konnte nicht aktualisiert werden. Ein Name ist erforderlich."
+#: manage/properties/views.py:420
+msgid "The property groups of the property have been saved."
+msgstr "Die Eigenschaftsgruppen der Eigenschaft wurden gespeichert."
 
-#: manage/property_groups/views.py:160
+#: manage/property_groups/views.py:172
 msgid "Property group has been saved."
 msgstr "Eigenschaftsgruppe wurde gespeichert."
 
-#: manage/property_groups/views.py:203
-msgid "Products have been assigned."
-msgstr "Produkte wurden zugewiesen."
+#: manage/property_groups/views.py:204
+msgid "The products of the property group have been saved."
+msgstr "Die Produkte der Eigenschaftsgruppe wurden gespeichert."
 
-#: manage/property_groups/views.py:226
-msgid "Products have been removed."
-msgstr "Produkte wurden entfernt."
+#: manage/property_groups/views.py:221
+msgid "Products of this property group"
+msgstr "Produkte dieser Eigenschaftsgruppe"
 
-#: manage/property_groups/views.py:348
-msgid "Properties have been assigned."
-msgstr "Eigenschaften wurden aktualisiert."
+#: manage/property_groups/views.py:252
+msgid "The properties of the property group have been saved."
+msgstr "Die Eigenschaften der Eigenschaftsgruppe wurden gespeichert."
 
-#: manage/property_groups/views.py:382
-msgid "Properties have been removed."
-msgstr "Eigenschaften wurde gelöscht."
-
-#: manage/property_groups/views.py:439
+#: manage/property_groups/views.py:373
 msgid "Property group has been created."
 msgstr "Eigenschaftsgruppe wurde angelegt."
 
-#: manage/property_groups/views.py:473
+#: manage/property_groups/views.py:407
 msgid "Property group has been deleted."
 msgstr "Eigenschaftsgruppe wurde gelöscht."
 
-#: manage/property_groups/views.py:501
+#: manage/property_groups/views.py:428
 msgid "The Property groups have been sorted."
 msgstr "Eigenschaftsgruppe wurde sortiert."
 
@@ -2331,6 +2326,7 @@ msgstr "Aktion hinzufügen"
 #: manage/templates/manage/properties/delete_property.html:45
 #: manage/templates/manage/property_groups/add_property_group.html:12
 #: manage/templates/manage/property_groups/delete_property_group.html:36
+#: manage/templates/manage/property_groups/remove_confirm.html:72
 #: manage/templates/manage/reviews/delete_review.html:47
 #: manage/templates/manage/shipping_methods/add_shipping_method.html:19
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:46
@@ -2469,6 +2465,7 @@ msgid "Products Overview"
 msgstr "Produktübersicht"
 
 #: manage/templates/manage/base.html:95
+#: manage/templates/manage/properties/tabs/_property_groups.html:33
 #: manage/templates/manage/property_groups/property_group.html:11
 #: manage/templates/manage/property_groups/property_group.html:70
 msgid "Property Groups"
@@ -2855,6 +2852,9 @@ msgstr "Kriterium verschieben (Alt+Pfeil hoch/runter)"
 #: manage/templates/manage/products/tabs/_variant_row.html:27
 #: manage/templates/manage/products/tabs/_variants_local_property.html:22
 #: manage/templates/manage/products/tabs/_variants_local_property_option.html:28
+#: manage/templates/manage/properties/_new_option_row.html:11
+#: manage/templates/manage/properties/tabs/_property_group_row.html:14
+#: manage/templates/manage/property_groups/tabs/_property_row.html:14
 #: manage/templates/manage/snippets/product_list_row.html:21
 msgid "New"
 msgstr "Neu"
@@ -2865,6 +2865,9 @@ msgstr "Neu"
 #: manage/templates/manage/products/tabs/_variant_row.html:52
 #: manage/templates/manage/products/tabs/_variants_local_property.html:25
 #: manage/templates/manage/products/tabs/_variants_local_property_option.html:30
+#: manage/templates/manage/properties/_options.html:38
+#: manage/templates/manage/properties/tabs/_property_group_row.html:15
+#: manage/templates/manage/property_groups/tabs/_property_row.html:15
 #: manage/templates/manage/snippets/product_list_row.html:22
 #: manage/templates/manage/snippets/sortable_item_remove.html:6
 msgid "Will be removed"
@@ -2881,6 +2884,8 @@ msgstr "Kriterium entfernen"
 #: manage/templates/manage/products/tabs/_variant_row.html:74
 #: manage/templates/manage/products/tabs/_variants_local_property.html:29
 #: manage/templates/manage/products/tabs/_variants_local_property_option.html:36
+#: manage/templates/manage/properties/_options.html:41
+#: manage/templates/manage/properties/_options.html:42
 #: manage/templates/manage/snippets/sortable_item_remove.html:12
 msgid "Undo"
 msgstr "Rückgängig"
@@ -3349,6 +3354,7 @@ msgstr "Einfügen"
 
 #: manage/templates/manage/image_browser/image_browser_modal.html:44
 #: manage/templates/manage/products/_sidebar_products.html:14
+#: manage/templates/manage/property_groups/tabs/_properties.html:87
 #: manage/templates/manage/snippets/product_list_offered.html:43
 #: manage/templates/manage/snippets/product_list_picked.html:47
 msgid "Loading..."
@@ -4011,7 +4017,6 @@ msgid "Delete Product"
 msgstr "Produkt löschen"
 
 #: manage/templates/manage/products/_sidebar_products.html:8
-#: manage/templates/manage/property_groups/tabs/_available_product_rows.html:32
 #: manage/templates/manage/snippets/product_list_offered.html:32
 msgid "No products found."
 msgstr "Es wurden keine Produkte gefunden."
@@ -4074,7 +4079,6 @@ msgid "Create Your First Product"
 msgstr "Erstes Produkt anlegen"
 
 #: manage/templates/manage/products/product.html:52
-#: manage/templates/manage/property_groups/tabs/_products.html:29
 #: manage/templates/manage/snippets/product_list_filters.html:26
 msgid "Search products"
 msgstr "Produkte suchen"
@@ -4112,6 +4116,7 @@ msgstr "keine gespeicherten Werte"
 
 #: manage/templates/manage/products/remove_property_group.html:26
 #: manage/templates/manage/products/tabs/_variants.html:129
+#: manage/templates/manage/property_groups/remove_confirm.html:70
 #: manage/templates/manage/snippets/sortable_items_confirm.html:23
 msgid "Save and remove"
 msgstr "Speichern und entfernen"
@@ -4213,6 +4218,8 @@ msgid "Add property group"
 msgstr "Eigenschaftsgruppe hinzufügen"
 
 #: manage/templates/manage/products/tabs/_properties.html:17
+#: manage/templates/manage/properties/tabs/_property_groups.html:14
+#: manage/templates/manage/properties/tabs/_property_groups.html:22
 #: manage/templates/manage/property_groups/property_group.html:28
 msgid "Search property groups"
 msgstr "Eigenschaftsgruppen suchen"
@@ -4384,6 +4391,24 @@ msgstr "Option „%(name)s“ von „%(property)s“"
 msgid "Move option (Alt+Arrow up/down)"
 msgstr "Option verschieben (Alt+Pfeil hoch/runter)"
 
+#: manage/templates/manage/properties/_new_option_row.html:13
+#: manage/templates/manage/properties/_options.html:41
+#: manage/templates/manage/properties/_options.html:42
+msgid "Delete option"
+msgstr "Option löschen"
+
+#: manage/templates/manage/properties/_options.html:11
+msgid "Select field options"
+msgstr "Optionen Auswahlfeld"
+
+#: manage/templates/manage/properties/_options.html:56
+msgid "Option name"
+msgstr "Name der Option"
+
+#: manage/templates/manage/properties/_options.html:64
+msgid "Add"
+msgstr "Hinzufügen"
+
 #: manage/templates/manage/properties/add_property.html:4
 #: manage/templates/manage/properties/add_property.html:15
 #: manage/templates/manage/properties/property.html:102
@@ -4421,7 +4446,7 @@ msgid "Add Your First Property"
 msgstr "Erste Eigenschaft anlegen"
 
 #: manage/templates/manage/properties/property.html:28
-#: manage/templates/manage/property_groups/tabs/_properties.html:29
+#: manage/templates/manage/property_groups/tabs/_properties.html:27
 msgid "Search properties"
 msgstr "Eigenschaften suchen"
 
@@ -4478,6 +4503,7 @@ msgstr[0] "%(counter)s Gruppe"
 msgstr[1] "%(counter)s Gruppen"
 
 #: manage/templates/manage/properties/property.html:75
+#: manage/templates/manage/property_groups/remove_confirm.html:28
 #, python-format
 msgid "%(counter)s product"
 msgid_plural "%(counter)s products"
@@ -4485,7 +4511,7 @@ msgstr[0] "%(counter)s Produkt"
 msgstr[1] "%(counter)s Produkte"
 
 #: manage/templates/manage/properties/property.html:79
-#: manage/templates/manage/property_groups/tabs/_available_property_rows.html:32
+#: manage/templates/manage/property_groups/tabs/_properties.html:77
 msgid "No properties found."
 msgstr "Keine Eigenschaften gefunden."
 
@@ -4505,35 +4531,6 @@ msgstr "Eigenschaften des Zahlenfelds"
 msgid "Step Properties"
 msgstr "Eigenschaften der Schritte"
 
-#: manage/templates/manage/properties/property.html:222
-msgid "Select field options"
-msgstr "Optionen Auswahlfeld"
-
-#: manage/templates/manage/properties/property.html:241
-msgid "Option name"
-msgstr "Name der Option"
-
-#: manage/templates/manage/properties/property.html:253
-msgid "Add"
-msgstr "Hinzufügen"
-
-#: manage/templates/manage/properties/property.html:280
-msgid "Save option"
-msgstr "Option speichern"
-
-#: manage/templates/manage/properties/property.html:285
-#: manage/templates/manage/properties/property.html:286
-msgid "Delete option"
-msgstr "Option löschen"
-
-#: manage/templates/manage/properties/property.html:288
-msgid "Do you really want to delete this option?"
-msgstr "Wollen Sie wirklich diese Option löschen?"
-
-#: manage/templates/manage/properties/property.html:299
-msgid "No options defined yet. Add options above."
-msgstr "Noch keine Optionen festgelegt. Fügen Sie oben Optionen hinzu."
-
 #: manage/templates/manage/properties/tabs/_products.html:4
 msgid "The products that have this property through their property groups."
 msgstr ""
@@ -4543,9 +4540,23 @@ msgstr ""
 msgid "No product has this property."
 msgstr "Kein Produkt hat diese Eigenschaft."
 
-#: manage/templates/manage/properties/tabs/_property_groups.html:13
-msgid "This property is in no property group."
-msgstr "Diese Eigenschaft ist in keiner Eigenschaftsgruppe."
+#: manage/templates/manage/properties/tabs/_property_groups.html:40
+#: manage/templates/manage/properties/tabs/_property_groups.html:68
+#: manage/templates/manage/property_groups/tabs/_properties.html:67
+#: manage/templates/manage/property_groups/tabs/_properties.html:106
+#: manage/templates/manage/snippets/product_list_offered.html:19
+#: manage/templates/manage/snippets/product_list_picked.html:29
+msgid "Sort"
+msgstr "Sortieren"
+
+#: manage/templates/manage/properties/tabs/_property_groups.html:49
+#: manage/templates/manage/property_groups/property_group.html:58
+msgid "No property groups found."
+msgstr "Keine Eigenschaftsgruppen gefunden."
+
+#: manage/templates/manage/properties/tabs/_property_groups.html:61
+msgid "Property groups of this property"
+msgstr "Eigenschaftsgruppen dieser Eigenschaft"
 
 #: manage/templates/manage/property_groups/add_property_group.html:4
 #: manage/templates/manage/property_groups/add_property_group.html:10
@@ -4591,107 +4602,116 @@ msgstr "Eigenschaftsgruppen filtern"
 msgid "Without properties"
 msgstr "Ohne Eigenschaften"
 
-#: manage/templates/manage/property_groups/property_group.html:58
-msgid "No property groups found."
-msgstr "Keine Eigenschaftsgruppen gefunden."
+#: manage/templates/manage/property_groups/remove_confirm.html:11
+msgid "Remove options"
+msgstr "Optionen löschen"
 
-#: manage/templates/manage/property_groups/tabs/_assigned_products.html:14
-msgid "Assigned Products"
-msgstr "Zugeordnete Produkte"
+#: manage/templates/manage/property_groups/remove_confirm.html:11
+msgid "Remove property from groups"
+msgstr "Eigenschaft aus Gruppen entfernen"
 
-#: manage/templates/manage/property_groups/tabs/_assigned_products.html:63
-msgid "No Products Assigned"
-msgstr "Keine Produkte zugeordnet"
+#: manage/templates/manage/property_groups/remove_confirm.html:11
+msgid "Remove properties"
+msgstr "Eigenschaften entfernen"
 
-#: manage/templates/manage/property_groups/tabs/_assigned_products.html:64
-msgid ""
-"Select products from the left column to assign them to this property group."
-msgstr ""
-"Wählen Sie Produkte in der linken Spalte aus, um sie dieser "
-"Eigenschaftsgruppe zuzuordnen."
+#: manage/templates/manage/property_groups/remove_confirm.html:11
+msgid "Remove products"
+msgstr "Produkte entfernen"
 
-#: manage/templates/manage/property_groups/tabs/_assigned_products.html:72
-#: manage/templates/manage/property_groups/tabs/_assigned_properties.html:72
-msgid "Remove from Property Group"
-msgstr "Von Eigenschaftsgruppe entfernen"
+#: manage/templates/manage/property_groups/remove_confirm.html:16
+#, python-format
+msgid "These options of “%(name)s” will be deleted when saving:"
+msgstr "Diese Optionen von „%(name)s“ werden beim Speichern gelöscht:"
 
-#: manage/templates/manage/property_groups/tabs/_assigned_properties.html:17
-msgid "Assigned Properties"
-msgstr "Zugeordnete Eigenschaften"
+#: manage/templates/manage/property_groups/remove_confirm.html:18
+#, python-format
+msgid "“%(name)s” will be removed from these groups when saving:"
+msgstr "„%(name)s“ wird beim Speichern aus diesen Gruppen entfernt:"
 
-#: manage/templates/manage/property_groups/tabs/_assigned_properties.html:29
-#: manage/templates/manage/snippets/product_list_offered.html:19
-#: manage/templates/manage/snippets/product_list_picked.html:29
-msgid "Sort"
-msgstr "Sortieren"
+#: manage/templates/manage/property_groups/remove_confirm.html:20
+#, python-format
+msgid "These properties will be removed from “%(name)s” when saving:"
+msgstr "Diese Eigenschaften werden beim Speichern aus „%(name)s“ entfernt:"
 
-#: manage/templates/manage/property_groups/tabs/_assigned_properties.html:62
-msgid "No Properties Assigned"
-msgstr "Keine Eigenschaften zugeordnet"
+#: manage/templates/manage/property_groups/remove_confirm.html:22
+#, python-format
+msgid "These products will be removed from “%(name)s” when saving:"
+msgstr "Diese Produkte werden beim Speichern aus „%(name)s“ entfernt:"
 
-#: manage/templates/manage/property_groups/tabs/_assigned_properties.html:63
-msgid ""
-"Select properties from the left column to assign them to this property group."
-msgstr ""
-"Wählen Sie Eigenschaften in der linken Spalte aus, um sie dieser "
-"Eigenschaftsgruppe zuzuordnen."
+#: manage/templates/manage/property_groups/remove_confirm.html:30
+#, python-format
+msgid "%(counter)s of them loses its values for the properties of this group"
+msgid_plural ""
+"%(counter)s of them lose their values for the properties of this group"
+msgstr[0] ""
+"%(counter)s davon verliert seine Werte für die Eigenschaften dieser Gruppe"
+msgstr[1] ""
+"%(counter)s davon verlieren ihre Werte für die Eigenschaften dieser Gruppe"
 
-#: manage/templates/manage/property_groups/tabs/_available_products.html:15
-msgid "Available Products"
-msgstr "Verfügbare Produkte"
+#: manage/templates/manage/property_groups/remove_confirm.html:32
+msgid "none of them has values for the properties of this group"
+msgstr "keines davon hat Werte für die Eigenschaften dieser Gruppe"
 
-#: manage/templates/manage/property_groups/tabs/_available_products.html:43
-#: manage/templates/manage/property_groups/tabs/_available_properties.html:43
-msgid "Add to Property Group"
-msgstr "Zur Eigenschaftsgruppe hinzufügen"
+#: manage/templates/manage/property_groups/remove_confirm.html:41
+#, python-format
+msgid "%(counter)s product loses this option as its value"
+msgid_plural "%(counter)s products lose this option as their value"
+msgstr[0] "%(counter)s Produkt verliert diese Option als Wert"
+msgstr[1] "%(counter)s Produkte verlieren diese Option als Wert"
 
-#: manage/templates/manage/property_groups/tabs/_available_properties.html:15
-msgid "Available Properties"
-msgstr "Verfügbare Eigenschaften"
+#: manage/templates/manage/property_groups/remove_confirm.html:43
+msgid "no products have it as their value"
+msgstr "keine Produkte haben sie als Wert"
 
-#: manage/templates/manage/property_groups/tabs/_products.html:13
-#: manage/templates/manage/snippets/product_list_filters.html:16
-msgid "Search Products"
-msgstr "Produkte suchen"
+#: manage/templates/manage/property_groups/remove_confirm.html:47
+msgid "loses its values for the properties of this group"
+msgstr "verliert seine Werte für die Eigenschaften dieser Gruppe"
 
-#: manage/templates/manage/property_groups/tabs/_products.html:19
-msgid "Search products..."
-msgstr "Produkte suchen …"
+#: manage/templates/manage/property_groups/remove_confirm.html:49
+msgid "has no values for the properties of this group"
+msgstr "hat keine Werte für die Eigenschaften dieser Gruppe"
 
-#: manage/templates/manage/property_groups/tabs/_products.html:45
-#: manage/templates/manage/snippets/product_list_filters.html:40
-msgid "All Categories"
-msgstr "Alle Kategorien"
+#: manage/templates/manage/property_groups/remove_confirm.html:54
+#, python-format
+msgid "%(counter)s product loses its value for “%(name)s”"
+msgid_plural "%(counter)s products lose their value for “%(name)s”"
+msgstr[0] "%(counter)s Produkt verliert seinen Wert für „%(name)s“"
+msgstr[1] "%(counter)s Produkte verlieren ihren Wert für „%(name)s“"
 
-#: manage/templates/manage/property_groups/tabs/_products.html:46
-#: manage/templates/manage/snippets/product_list_filters.html:41
-msgid "No Category"
-msgstr "Ohne Kategorie"
+#: manage/templates/manage/property_groups/remove_confirm.html:56
+#, python-format
+msgid "%(counter)s product loses its value for it"
+msgid_plural "%(counter)s products lose their value for it"
+msgstr[0] "%(counter)s Produkt verliert seinen Wert dafür"
+msgstr[1] "%(counter)s Produkte verlieren ihren Wert dafür"
 
-#: manage/templates/manage/property_groups/tabs/_properties.html:13
-msgid "Search Properties"
-msgstr "Eigenschaften suchen"
+#: manage/templates/manage/property_groups/remove_confirm.html:60
+msgid "no products have a value for it"
+msgstr "keine Produkte haben dafür einen Wert"
 
-#: manage/templates/manage/property_groups/tabs/_properties.html:19
+#: manage/templates/manage/property_groups/remove_confirm.html:66
+msgid "This cannot be undone."
+msgstr "Das lässt sich nicht rückgängig machen."
+
+#: manage/templates/manage/property_groups/tabs/_products.html:6
+msgid "Search the products of this property group"
+msgstr "Produkte dieser Eigenschaftsgruppe suchen"
+
+#: manage/templates/manage/property_groups/tabs/_properties.html:17
 msgid "Search properties..."
 msgstr "Eigenschaften suchen …"
 
-#: manage/templates/manage/property_groups/tabs/_properties.html:35
+#: manage/templates/manage/property_groups/tabs/_properties.html:40
 msgid "Property Type"
 msgstr "Eigenschaftstyp"
 
-#: manage/templates/manage/property_groups/tabs/_properties.html:45
+#: manage/templates/manage/property_groups/tabs/_properties.html:41
 msgid "All Types"
 msgstr "Alle Typen"
 
-#: manage/templates/manage/property_groups/tabs/_properties.html:46
-#: page/models.py:22 portlet/models/text.py:14
-msgid "Text"
-msgstr "Text"
-
-#: manage/templates/manage/property_groups/tabs/_properties.html:49
-msgid "Checkbox"
-msgstr "Checkbox"
+#: manage/templates/manage/property_groups/tabs/_properties.html:99
+msgid "Properties of this property group"
+msgstr "Eigenschaften dieser Eigenschaftsgruppe"
 
 #: manage/templates/manage/review_mails/review_mails.html:28
 msgid "There are"
@@ -4942,6 +4962,18 @@ msgstr ""
 "\n"
 "                    Seite %(current)s von %(total)s\n"
 "                    "
+
+#: manage/templates/manage/snippets/product_list_filters.html:16
+msgid "Search Products"
+msgstr "Produkte suchen"
+
+#: manage/templates/manage/snippets/product_list_filters.html:40
+msgid "All Categories"
+msgstr "Alle Kategorien"
+
+#: manage/templates/manage/snippets/product_list_filters.html:41
+msgid "No Category"
+msgstr "Ohne Kategorie"
 
 #: manage/templates/manage/snippets/product_list_filters.html:64
 msgid "Only active products"
@@ -5602,6 +5634,10 @@ msgstr "Auf der Website ansehen"
 msgid "Short text"
 msgstr "Kurztext"
 
+#: page/models.py:22 portlet/models/text.py:14
+msgid "Text"
+msgstr "Text"
+
 #: payment/models.py:73
 msgid "note"
 msgstr "Notiz"
@@ -5874,30 +5910,6 @@ msgstr ""
 #~ msgid "Attachment has been deleted."
 #~ msgstr "Anhang wurde gelöscht."
 
-#~ msgid "Files have been deleted successfully."
-#~ msgstr "Dateien wurden gelöscht."
-
-#~ msgid "Select all"
-#~ msgstr "Alle auswählen"
-
-#~ msgid "Select attachment"
-#~ msgstr "Anhang auswählen"
-
-#~ msgid "Save Changes"
-#~ msgstr "Änderungen speichern"
-
-#~ msgid "Delete Selected Attachments"
-#~ msgstr "Ausgewählte Anhänge löschen"
-
-#~ msgid "Delete Selected Images"
-#~ msgstr "Ausgewählte Bilder löschen"
-
-#~ msgid "Select file"
-#~ msgstr "Datei auswählen"
-
-#~ msgid "Delete Selected Files"
-#~ msgstr "Ausgewählte Dateien löschen"
-
 #~ msgid "Variants have been deleted."
 #~ msgstr "Varianten wurden gelöscht."
 
@@ -5919,8 +5931,32 @@ msgstr ""
 #~ msgid "Invalid property."
 #~ msgstr "Ungültige Eigenschaft."
 
+#~ msgid "Option has been added."
+#~ msgstr "Option wurde hinzugefügt."
+
 #~ msgid "Option has been deleted."
 #~ msgstr "Option wurde gelöscht."
+
+#~ msgid "Files have been deleted successfully."
+#~ msgstr "Dateien wurden gelöscht."
+
+#~ msgid "Do you really want to resend this order?"
+#~ msgstr "Wollen Sie wirklich diese Bestellung noch einmal senden?"
+
+#~ msgid "Select all"
+#~ msgstr "Alle auswählen"
+
+#~ msgid "Select attachment"
+#~ msgstr "Anhang auswählen"
+
+#~ msgid "Save Changes"
+#~ msgstr "Änderungen speichern"
+
+#~ msgid "Delete Selected Attachments"
+#~ msgstr "Ausgewählte Anhänge löschen"
+
+#~ msgid "Delete Selected Images"
+#~ msgstr "Ausgewählte Bilder löschen"
 
 #~ msgid "Please go to the variants to assign property values."
 #~ msgstr "Bitte gehen Sie zu den Varianten, um Eigenschaftswerte zuzuweisen."
@@ -5934,6 +5970,9 @@ msgstr ""
 #~ msgid "Do you really want to delete this property and all its options?"
 #~ msgstr "Wollen Sie wirklich diese Eigenschaft und deren Optionen löschen?"
 
+#~ msgid "Do you really want to delete this option?"
+#~ msgstr "Wollen Sie wirklich diese Option löschen?"
+
 #~ msgid "No options."
 #~ msgstr "Keine Optionen."
 
@@ -5943,11 +5982,94 @@ msgstr ""
 #~ msgid "Change variant display type"
 #~ msgstr "Ansichtsart für Varianten ändern"
 
-#~ msgid "Do you really want to resend this order?"
-#~ msgstr "Wollen Sie wirklich diese Bestellung noch einmal senden?"
+#~ msgid "Select file"
+#~ msgstr "Datei auswählen"
+
+#~ msgid "Delete Selected Files"
+#~ msgstr "Ausgewählte Dateien löschen"
 
 #~ msgid "Do you really want to delete the selected vouchers?"
 #~ msgstr "Wollen Sie die ausgewählten Gutscheine wirklich löschen?"
+
+#~ msgid "This property is in no property group."
+#~ msgstr "Diese Eigenschaft ist in keiner Eigenschaftsgruppe."
+
+#~ msgid "Option could not be added. Name is required."
+#~ msgstr "Option konnte nicht hinzugefügt werden. Ein Name ist erforderlich."
+
+#~ msgid "Option not found."
+#~ msgstr "Option nicht gefunden."
+
+#~ msgid "Option has been updated."
+#~ msgstr "Option wurde aktualisiert."
+
+#~ msgid "Option could not be updated. Name is required."
+#~ msgstr "Option konnte nicht aktualisiert werden. Ein Name ist erforderlich."
+
+#~ msgid "Products have been assigned."
+#~ msgstr "Produkte wurden zugewiesen."
+
+#~ msgid "Products have been removed."
+#~ msgstr "Produkte wurden entfernt."
+
+#~ msgid "Properties have been assigned."
+#~ msgstr "Eigenschaften wurden aktualisiert."
+
+#~ msgid "Properties have been removed."
+#~ msgstr "Eigenschaften wurde gelöscht."
+
+#~ msgid "Save option"
+#~ msgstr "Option speichern"
+
+#~ msgid "No options defined yet. Add options above."
+#~ msgstr "Noch keine Optionen festgelegt. Fügen Sie oben Optionen hinzu."
+
+#~ msgid "Assigned Products"
+#~ msgstr "Zugeordnete Produkte"
+
+#~ msgid "No Products Assigned"
+#~ msgstr "Keine Produkte zugeordnet"
+
+#~ msgid ""
+#~ "Select products from the left column to assign them to this property "
+#~ "group."
+#~ msgstr ""
+#~ "Wählen Sie Produkte in der linken Spalte aus, um sie dieser "
+#~ "Eigenschaftsgruppe zuzuordnen."
+
+#~ msgid "Remove from Property Group"
+#~ msgstr "Von Eigenschaftsgruppe entfernen"
+
+#~ msgid "Assigned Properties"
+#~ msgstr "Zugeordnete Eigenschaften"
+
+#~ msgid "No Properties Assigned"
+#~ msgstr "Keine Eigenschaften zugeordnet"
+
+#~ msgid ""
+#~ "Select properties from the left column to assign them to this property "
+#~ "group."
+#~ msgstr ""
+#~ "Wählen Sie Eigenschaften in der linken Spalte aus, um sie dieser "
+#~ "Eigenschaftsgruppe zuzuordnen."
+
+#~ msgid "Available Products"
+#~ msgstr "Verfügbare Produkte"
+
+#~ msgid "Add to Property Group"
+#~ msgstr "Zur Eigenschaftsgruppe hinzufügen"
+
+#~ msgid "Available Properties"
+#~ msgstr "Verfügbare Eigenschaften"
+
+#~ msgid "Search products..."
+#~ msgstr "Produkte suchen …"
+
+#~ msgid "Search Properties"
+#~ msgstr "Eigenschaften suchen"
+
+#~ msgid "Checkbox"
+#~ msgstr "Checkbox"
 
 #~ msgid "Save"
 #~ msgstr "Speichern"

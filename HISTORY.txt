@@ -175,6 +175,20 @@ Changed
 * Management: the hint on the Properties tab of a product with variants says that the values of its properties are
   entered on the Properties tab of each variant, and links "To the variants".
 
+* Management: the Products and Properties tabs of a property group and the Property Groups tab of a property work by
+  drag and drop like the Products tab of a category: products, properties or groups are dragged from the left into
+  the list on the right and back, marked "New" or "Will be removed", and saved with the save pill; "Cancel" brings
+  back the stored list. The properties of a group are an ordered list, sorted by dragging, and dropped where they
+  belong; a property added to a group from the property's side comes last. The products of a group are found by name
+  or SKU, a category and "Only active products", and both lists load while scrolling.
+* Management: removing products or properties from a property group, or a property from groups, asks at "Save" in a
+  dialog that says what is lost in products ("Shirts – 312 products lose their value for “Colour”") and that it
+  cannot be undone; without that confirmation the server refuses the save and changes nothing.
+* Management: the options of a select field are edited on the property's Data tab and saved with its save pill
+  instead of one by one. "Add" puts a new option at the end, marked "New"; the trash button marks an option "Will be
+  removed" (click again to keep it), and "Save" asks first in a dialog how many products lose each option as their
+  value. A save refused for an invalid field or option shows the options as they were entered.
+
 Fixed
 
 * Management: saving a stored criterion of countries, payment or shipping methods with none of its values chosen
@@ -207,6 +221,9 @@ Fixed
   translation "Sichern" won.
 * Management: the checkboxes on the Data tab of a property are shown in the management's colours and lined up with
   their labels, like on the product tabs, instead of as the browser's own blue checkboxes.
+* Management: choosing a type in the filter of the properties on the Properties tab of a property group shows the
+  properties of that type; before, every type caused a server error, and the filter offered a type "Checkbox" that
+  does not exist.
 * Management: deleting vouchers with an id that is not a number deletes nothing instead of causing a server error.
 
 Removed
@@ -238,6 +255,14 @@ Removed
   ``_assigned_products.html`` and the script ``discounts.js``.
 * Management: the page ``manage/payment_methods/payment_price_criteria.html``; the criteria of a price are edited in
   the dialog of the Prices tab only.
+* Management: the checkboxes and the buttons "Add to Property Group" and "Remove from Property Group" of the Products
+  and Properties tabs of a property group, the sort URL ``lfs_manage_sort_property_group_properties`` (which saved
+  the order at once), the script ``property_groups.js`` and the templates
+  ``manage/property_groups/tabs/_available_products.html``, ``_assigned_products.html``,
+  ``_available_product_rows.html``, ``_available_properties.html``, ``_assigned_properties.html`` and
+  ``_available_property_rows.html``.
+* Management: the URLs ``lfs_add_property_option``, ``lfs_update_property_option`` and ``lfs_delete_property_option``,
+  which stored a select field's options one by one; the options are saved with the property's Data tab.
 * Management: the buttons of the Variants tab that changed the product at once: ▲/▼ of the local properties, the
   delete buttons of properties and options (with their browser confirmations), "Delete selected" with the checkboxes
   of the variants, "Save" below the variants, "Change category variant" and "Change variant display type", and the

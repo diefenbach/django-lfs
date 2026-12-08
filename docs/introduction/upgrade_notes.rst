@@ -96,6 +96,28 @@ Upgrading from 1.11.0 to 1.11.1
    ``manage/payment_methods/payment_price_criteria.html`` is removed: without htmx, the criteria URLs of payment and
    shipping prices redirect to the method's Prices tab.
 
+#. The Products and Properties tabs of a property group and the Property Groups tab of a property save with the save
+   pill. The Products tab of a group posts ``add`` and ``remove`` like that of a category, the Properties tab the ids
+   of all the group's properties in their order as ``properties``, and the Property Groups tab of a property the ids
+   of all its groups as ``groups``. Removing products, properties or groups needs ``confirmed`` (sent after the
+   manager confirmed it in a dialog, ``lfs_manage_property_group_remove_confirm`` and
+   ``lfs_manage_property_groups_remove_confirm``); without it the save is refused with 400. The former fields
+   ``assign_products``, ``remove_products``, ``assign_properties``, ``update_properties``, ``remove_properties``,
+   ``product-<id>``, ``property-<id>`` and ``position-<id>`` are gone, and so are the URL
+   ``lfs_manage_sort_property_group_properties``, the script ``lfs/manage/js/property_groups.js`` and the templates
+   ``manage/property_groups/tabs/_available_products.html``, ``_assigned_products.html``,
+   ``_available_product_rows.html``, ``_available_properties.html``, ``_assigned_properties.html`` and
+   ``_available_property_rows.html``. ``manage/property_groups/tabs/_products.html`` includes
+   ``manage/snippets/product_list_changes.html``, whose form posts to ``form_action`` when the view sets it. Overrides
+   of these templates need to be brought in line with the new ones.
+
+#. The options of a select field are saved with the property's Data tab: its form sends ``option-<id>-name`` and
+   ``option-<id>-price`` for each option, ``remove_option`` for the options to delete (which needs ``confirmed``, see
+   ``lfs_manage_property_options_remove_confirm``) and ``new_option_name`` and ``new_option_price`` for new ones.
+   The URLs ``lfs_add_property_option``, ``lfs_update_property_option`` and ``lfs_delete_property_option`` are gone.
+   The options are in the new template ``manage/properties/_options.html``, included by
+   ``manage/properties/property.html``; overrides of it need to be brought in line with the new one.
+
 #. The Save buttons of the management translate ``Save`` with the context ``button``
    (``{% translate "Save" context "button" %}``), so that Django's admin translation does not win. A project that
    overrides one of these templates or translates ``Save`` for them in its own catalog uses that context too.

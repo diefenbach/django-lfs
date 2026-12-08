@@ -5,9 +5,10 @@ products offered on the left, the picked products on the right, moved by drag an
 at once with the save pill. Both lists load page by page and have their own search, outside the save pill's form; the
 form sends only the products added ("add") and removed ("remove"). Context: that of
 lfs.manage.product_lists.offered_products and picked_products, title and icon of the picked products, and
-picked_search_label, the placeholder of their search. With empty_hint, a text about what an empty list means (a
-discount without products applies to the whole cart), and picked_total, the number of picked products, the hint shows
-while the list is or will be empty after saving (product-lists.js counts the moved rows).
+picked_search_label, the placeholder of their search, and form_action, where the form posts to when not to the
+page with its search. With empty_hint, a text about what an empty list means (a discount without products applies to
+the whole cart), and picked_total, the number of picked products, the hint shows while the list is or will be empty
+after saving (product-lists.js counts the moved rows).
 {% endcomment %}
 <div class="tab-pane fade show active" id="products-content" role="tabpanel" aria-labelledby="products-tab">
     <div class="row mb-2 align-items-center">
@@ -35,7 +36,7 @@ while the list is or will be empty after saving (product-lists.js counts the mov
 
     <form id="product-list-form"
           method="post"
-          action="{{ request.path }}{% if search_query %}?q={{ search_query|urlencode }}{% endif %}"
+          action="{% if form_action %}{{ form_action }}{% else %}{{ request.path }}{% if search_query %}?q={{ search_query|urlencode }}{% endif %}{% endif %}"
           data-product-lists="changes"{% if empty_hint %} data-picked-total="{{ picked_total }}"{% endif %}>
         {% csrf_token %}
         <div class="row">

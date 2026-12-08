@@ -33,6 +33,11 @@ urlpatterns = [
         name="lfs_manage_property_property_groups",
     ),
     path(
+        "property/<int:id>/property-groups/remove-confirm",
+        lfs.manage.properties.views.PropertyGroupsRemoveConfirmView.as_view(),
+        name="lfs_manage_property_groups_remove_confirm",
+    ),
+    path(
         "property/<int:id>/products",
         lfs.manage.properties.views.PropertyProductsView.as_view(),
         name="lfs_manage_property_products",
@@ -43,18 +48,8 @@ urlpatterns = [
         name="lfs_manage_no_properties",
     ),
     path(
-        "property/<int:property_id>/add-option",
-        lfs.manage.properties.views.PropertyOptionAddView.as_view(),
-        name="lfs_add_property_option",
-    ),
-    path(
-        "property/<int:property_id>/update-option",
-        lfs.manage.properties.views.PropertyOptionUpdateView.as_view(),
-        name="lfs_update_property_option",
-    ),
-    path(
-        "property/<int:option_id>/delete-option",
-        lfs.manage.properties.views.PropertyOptionDeleteView.as_view(),
-        name="lfs_delete_property_option",
+        "property/<int:id>/options/remove-confirm",
+        lfs.manage.properties.views.PropertyOptionsRemoveConfirmView.as_view(),
+        name="lfs_manage_property_options_remove_confirm",
     ),
 ]

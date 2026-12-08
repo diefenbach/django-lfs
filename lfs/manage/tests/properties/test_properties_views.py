@@ -20,10 +20,12 @@ from lfs.catalog.models import (
     PropertyOption,
 )
 from lfs.catalog.settings import (
+    VARIANT,
     PROPERTY_NUMBER_FIELD,
     PROPERTY_SELECT_FIELD,
     PROPERTY_TEXT_FIELD,
     PROPERTY_VALUE_TYPE_DEFAULT,
+    PROPERTY_VALUE_TYPE_FILTER,
 )
 
 pytestmark = pytest.mark.django_db
@@ -343,87 +345,180 @@ class TestTypeSettings:
 
 
 class TestOptions:
+    """The options of a select field are part of the Data tab's form: nothing changes before it is saved, and deleting
+    an option, which deletes the products' values that have it, needs the confirmation."""
+
     @pytest.fixture
     def colour(self):
         return Property.objects.create(name="Colour", type=PROPERTY_SELECT_FIELD)
 
-    def test_adds_an_option_with_its_price(self, manager, colour):
-        response = manager.post(
-            reverse("lfs_add_property_option", kwargs={"property_id": colour.id}), {"name": " Red ", "price": "1.5"}
-        )
+    def url(self, colour: Property) -> str:
+        return reverse("lfs_manage_property", kwargs={"id": colour.id})
 
-        assert list(colour.options.values_list("name", "price")) == [("Red", 1.5)]
-        assert response["Location"] == reverse("lfs_manage_property", kwargs={"id": colour.id})
-        assert messages_of(response) == ["Option has been added."]
+    def save(self, manager, colour: Property, data: dict):
+        """Save the Data tab as loaded, with the options as shown, changed by ``data``."""
+        response = manager.get(self.url(colour))
+        options = {}
+        for option in colour.options.all():
+            options[f"option-{option.id}-name"] = option.name
+            options[f"option-{option.id}-price"] = option.price
+        return manager.post(self.url(colour), form_data(response) | {"title": "Colour"} | options | data)
 
-    def test_an_option_needs_a_name(self, manager, colour):
-        response = manager.post(
-            reverse("lfs_add_property_option", kwargs={"property_id": colour.id}), {"name": " ", "price": "1"}
-        )
+    def test_the_page_shows_the_options_in_the_form_without_native_confirm(self, manager, colour):
+        red = PropertyOption.objects.create(property=colour, name="Red", price=1.5)
 
-        assert not colour.options.exists()
-        assert messages_of(response) == ["Option could not be added. Name is required."]
+        content = manager.get(self.url(colour)).content.decode()
 
-    def test_updates_an_option(self, manager, colour):
+        form = re.search(r'<form method="post" id="property-form".*?</form>', content, re.S)[0]
+        assert f'name="option-{red.id}-name"' in form
+        assert f'name="remove_option" value="{red.id}"' in form
+        assert "hx-confirm" not in content
+
+    def test_adds_options_with_their_prices_at_the_end(self, manager, colour):
+        PropertyOption.objects.create(property=colour, name="Red", position=10)
+
+        response = self.save(manager, colour, {"new_option_name": [" Green ", "Blue"], "new_option_price": ["1.5", ""]})
+
+        assert list(colour.options.values_list("name", "price", "position")) == [
+            ("Red", 0.0, 10),
+            ("Green", 1.5, 20),
+            ("Blue", 0.0, 30),
+        ]
+        assert response["Location"] == self.url(colour)
+        assert messages_of(response) == ["Property has been saved."]
+
+    def test_renames_an_option_and_changes_its_price(self, manager, colour):
         red = PropertyOption.objects.create(property=colour, name="Red", price=1)
 
-        response = manager.post(
-            reverse("lfs_update_property_option", kwargs={"property_id": colour.id}),
-            {"option_id": red.id, "name": "Dark red", "price": "2.5"},
-        )
+        self.save(manager, colour, {f"option-{red.id}-name": "Dark red", f"option-{red.id}-price": "2.5"})
 
         red.refresh_from_db()
         assert (red.name, red.price) == ("Dark red", 2.5)
-        assert messages_of(response) == ["Option has been updated."]
 
-    def test_an_option_of_another_property_is_not_updated(self, manager, colour):
-        other = PropertyOption.objects.create(property=Property.objects.create(name="Size"), name="XL")
-
-        response = manager.post(
-            reverse("lfs_update_property_option", kwargs={"property_id": colour.id}),
-            {"option_id": other.id, "name": "Hacked", "price": "0"},
+    def test_deletes_an_option_with_its_values_after_the_confirmation(self, manager, colour):
+        red = PropertyOption.objects.create(property=colour, name="Red", position=10)
+        PropertyOption.objects.create(property=colour, name="Green", position=20)
+        lamp = Product.objects.create(name="Lamp", slug="lamp")
+        ProductPropertyValue.objects.create(
+            product=lamp, property=colour, value=str(red.id), type=PROPERTY_VALUE_TYPE_DEFAULT
         )
 
-        assert PropertyOption.objects.get(pk=other.pk).name == "XL"
-        assert messages_of(response) == ["Option not found."]
+        response = self.save(manager, colour, {"remove_option": red.id, "confirmed": "1"})
 
-    def test_an_updated_option_keeps_its_name_when_none_is_given(self, manager, colour):
+        assert list(colour.options.values_list("name", "position")) == [("Green", 10)]
+        assert not ProductPropertyValue.objects.exists()
+        assert response["Location"] == self.url(colour)
+
+    def test_without_the_confirmation_nothing_is_deleted_or_saved(self, manager, colour):
         red = PropertyOption.objects.create(property=colour, name="Red")
 
-        manager.post(
-            reverse("lfs_update_property_option", kwargs={"property_id": colour.id}), {"option_id": red.id, "name": ""}
+        response = self.save(
+            manager,
+            colour,
+            {"remove_option": red.id, "title": "Farbe", "new_option_name": "Blue", "new_option_price": ""},
         )
 
+        assert list(colour.options.values_list("name", flat=True)) == ["Red"]
+        assert Property.objects.get(pk=colour.pk).title == ""
+        assert response.status_code == 200
+        assert "Removing options must be confirmed. Nothing has been saved." in response.content.decode()
+
+    @pytest.mark.parametrize(
+        "data",
+        [
+            {"new_option_name": " ", "new_option_price": "1"},
+            {"new_option_name": "Blue", "new_option_price": "cheap"},
+            {"new_option_name": ["Blue", "Green"], "new_option_price": "1"},
+            {"remove_option": "red", "confirmed": "1"},
+        ],
+    )
+    def test_invalid_options_are_refused_and_nothing_is_saved(self, manager, colour, data: dict):
+        PropertyOption.objects.create(property=colour, name="Red")
+
+        response = self.save(manager, colour, data | {"title": "Farbe"})
+
+        assert response.status_code == 200
+        assert response.context["form"].non_field_errors()
+        assert list(colour.options.values_list("name", flat=True)) == ["Red"]
+        assert Property.objects.get(pk=colour.pk).title == ""
+
+    def test_an_option_needs_a_name(self, manager, colour):
+        red = PropertyOption.objects.create(property=colour, name="Red")
+
+        response = self.save(manager, colour, {f"option-{red.id}-name": " "})
+
+        assert "An option needs a name." in response.content.decode()
         assert PropertyOption.objects.get(pk=red.pk).name == "Red"
 
-    def test_deletes_an_option_and_renumbers_the_others(self, manager, colour):
-        red = PropertyOption.objects.create(property=colour, name="Red", position=1)
-        PropertyOption.objects.create(property=colour, name="Green", position=2)
-        PropertyOption.objects.create(property=colour, name="Blue", position=3)
+    def test_an_option_of_another_property_is_neither_changed_nor_deleted(self, manager, colour):
+        other = PropertyOption.objects.create(property=Property.objects.create(name="Size"), name="XL")
 
-        response = manager.delete(reverse("lfs_delete_property_option", kwargs={"option_id": red.id}))
+        response = self.save(
+            manager, colour, {f"option-{other.id}-name": "Hacked", "remove_option": other.id, "confirmed": "1"}
+        )
 
-        assert list(colour.options.values_list("name", "position")) == [("Green", 10), ("Blue", 20)]
-        # The page sends this with htmx and replaces the option's row with the response. A redirect would be
-        # followed with DELETE to the property page, which refuses it, and the row would stay.
-        assert (response.status_code, response.content) == (200, b"")
+        assert response.status_code == 200
+        assert PropertyOption.objects.get(pk=other.pk).name == "XL"
 
-    def test_an_option_is_not_deleted_for_a_user_without_permission(self, client, django_user_model, colour):
+    def test_a_rejected_save_shows_the_staged_options(self, manager, colour):
+        red = PropertyOption.objects.create(property=colour, name="Red", price=1)
+        green = PropertyOption.objects.create(property=colour, name="Green")
+
+        response = self.save(
+            manager,
+            colour,
+            {
+                f"option-{red.id}-name": "Dark red",
+                "remove_option": green.id,
+                "new_option_name": "Blue",
+                "new_option_price": "2",
+            },
+        )
+
+        content = response.content.decode()
+        assert re.search(rf'name="option-{red.id}-name"\s+value="Dark red"', content)
+        assert re.search(rf'name="remove_option" value="{green.id}"[^>]*checked', content)
+        assert re.search(r'name="new_option_name"[^>]*value="Blue"', content)
+        assert list(colour.options.values_list("name", flat=True)) == ["Red", "Green"]
+
+    def test_changing_the_type_leaves_the_options_alone(self, manager, colour):
+        red = PropertyOption.objects.create(property=colour, name="Red")
+
+        self.save(manager, colour, {"type": PROPERTY_TEXT_FIELD, f"option-{red.id}-name": "Blue"})
+
+        assert Property.objects.get(pk=colour.pk).type == PROPERTY_TEXT_FIELD
+        assert PropertyOption.objects.get(pk=red.pk).name == "Red"
+
+    def test_options_are_not_saved_for_a_user_without_permission(self, client, django_user_model, colour):
         red = PropertyOption.objects.create(property=colour, name="Red")
         client.force_login(django_user_model.objects.create_user("customer"))
 
-        client.delete(reverse("lfs_delete_property_option", kwargs={"option_id": red.id}))
+        client.post(self.url(colour), {"name": "Colour", "remove_option": red.id, "confirmed": "1"})
 
         assert PropertyOption.objects.filter(pk=red.pk).exists()
 
-    @pytest.mark.parametrize("method", ["get", "post"])
-    def test_an_option_is_deleted_only_by_delete(self, manager, colour, method: str):
+
+class TestOptionsRemoveConfirmation:
+    def test_names_each_option_with_the_number_of_products_that_lose_it(self, manager):
+        colour = Property.objects.create(name="Colour", type=PROPERTY_SELECT_FIELD)
         red = PropertyOption.objects.create(property=colour, name="Red")
+        green = PropertyOption.objects.create(property=colour, name="Green")
+        lamp = Product.objects.create(name="Lamp", slug="lamp")
+        shade = Product.objects.create(name="Shade", slug="shade")
+        for product, type_ in ((lamp, PROPERTY_VALUE_TYPE_DEFAULT), (lamp, PROPERTY_VALUE_TYPE_FILTER), (shade, 0)):
+            ProductPropertyValue.objects.create(product=product, property=colour, value=str(red.id), type=type_)
 
-        response = getattr(manager, method)(reverse("lfs_delete_property_option", kwargs={"option_id": red.id}))
+        response = manager.get(
+            reverse("lfs_manage_property_options_remove_confirm", kwargs={"id": colour.id}),
+            {"option": [red.id, green.id]},
+        )
 
-        assert response.status_code == 405
-        assert PropertyOption.objects.filter(pk=red.pk).exists()
+        text = " ".join(re.sub(r"<[^>]+>", " ", response.content.decode()).split())
+        assert "These options of “Colour” will be deleted when saving:" in text
+        assert "Red – 2 products lose this option as their value" in text
+        assert "Green – no products have it as their value" in text
+        assert "This cannot be undone." in text
+        assert 'form="property-form" name="confirmed"' in response.content.decode()
 
 
 def group_with(name: str, property: Property, *products: Product) -> PropertyGroup:
@@ -434,25 +529,123 @@ def group_with(name: str, property: Property, *products: Product) -> PropertyGro
     return group
 
 
-class TestGroupsAndProducts:
+def row_ids(content: str, tbody: str) -> list[int]:
+    """Return the ids of the rows in the table body with the given id, in their order."""
+    body = re.search(rf'<tbody id="{tbody}".*?</tbody>', content, re.S)[0]
+    return [int(i) for i in re.findall(r'<tr data-id="(\d+)"', body)]
+
+
+class TestPropertyGroupsTab:
+    """The groups of a property are picked by drag and drop and saved with the save pill (``groups``). Removing the
+    property from a group deletes the products' values for it there, so it needs the confirmation."""
+
     @pytest.fixture
     def colour(self):
         return Property.objects.create(name="Colour")
 
-    def test_lists_the_groups_of_the_property_linked_to_their_pages(self, manager, colour):
+    def url(self, colour: Property) -> str:
+        return reverse("lfs_manage_property_property_groups", kwargs={"id": colour.id})
+
+    def test_shows_the_groups_of_the_property_and_offers_the_others_found_by_the_search(self, manager, colour):
         shirts = group_with("Shirts", colour)
         caps = group_with("Caps", colour)
-        PropertyGroup.objects.create(name="Shoes")
+        shoes = PropertyGroup.objects.create(name="Shoes")
+        PropertyGroup.objects.create(name="Tables")
 
-        response = manager.get(reverse("lfs_manage_property_property_groups", kwargs={"id": colour.id}))
+        content = manager.get(self.url(colour), {"filter": "sh"}).content.decode()
 
-        assert list(response.context["property_groups"]) == [caps, shirts]
-        assert reverse("lfs_manage_property_group", kwargs={"id": caps.id}) in response.content.decode()
+        assert row_ids(content, "sortable-table") == [caps.id, shirts.id]
+        assert row_ids(content, "products-table") == [shoes.id]
+        assert reverse("lfs_manage_property_group", kwargs={"id": caps.id}) in content
 
-    def test_says_when_the_property_is_in_no_group(self, manager, colour):
-        response = manager.get(reverse("lfs_manage_property_property_groups", kwargs={"id": colour.id}))
+    def test_adds_the_property_at_the_end_of_each_new_group(self, manager, colour):
+        shirts = PropertyGroup.objects.create(name="Shirts")
+        GroupsPropertiesRelation.objects.create(
+            group=shirts, property=Property.objects.create(name="Size"), position=40
+        )
+        caps = PropertyGroup.objects.create(name="Caps")
 
-        assert "This property is in no property group." in response.content.decode()
+        response = manager.post(self.url(colour), {"groups": [shirts.id, caps.id]})
+
+        assert GroupsPropertiesRelation.objects.get(group=shirts, property=colour).position == 50
+        assert GroupsPropertiesRelation.objects.get(group=caps, property=colour).position == 10
+        assert response["Location"] == self.url(colour)
+        assert messages_of(response) == ["The property groups of the property have been saved."]
+
+    def test_removing_after_the_confirmation_deletes_the_values_of_the_property_in_that_group_only(
+        self, manager, colour
+    ):
+        lamp = Product.objects.create(name="Lamp", slug="lamp")
+        size = Property.objects.create(name="Size")
+        shirts = group_with("Shirts", colour, lamp)
+        GroupsPropertiesRelation.objects.create(group=shirts, property=size)
+        caps = group_with("Caps", colour, lamp)
+        for group, property in ((shirts, colour), (shirts, size), (caps, colour)):
+            ProductPropertyValue.objects.create(
+                product=lamp, property=property, property_group=group, value="1", type=PROPERTY_VALUE_TYPE_DEFAULT
+            )
+
+        manager.post(self.url(colour), {"groups": [caps.id], "confirmed": "1"})
+
+        assert list(colour.groups.all()) == [caps]
+        assert set(ProductPropertyValue.objects.values_list("property_group", "property")) == {
+            (shirts.id, size.id),
+            (caps.id, colour.id),
+        }
+
+    def test_without_the_confirmation_nothing_is_removed_or_added(self, manager, colour):
+        shirts = group_with("Shirts", colour)
+        caps = PropertyGroup.objects.create(name="Caps")
+
+        response = manager.post(self.url(colour), {"groups": [caps.id]})
+
+        assert response.status_code == 400
+        assert list(colour.groups.all()) == [shirts]
+
+    @pytest.mark.parametrize("groups", [["999999"], ["shirts"], ["{caps}", "{caps}"]])
+    def test_invalid_groups_are_refused_and_nothing_changes(self, manager, colour, groups: list[str]):
+        caps = PropertyGroup.objects.create(name="Caps")
+
+        response = manager.post(self.url(colour), {"groups": [g.format(caps=caps.id) for g in groups]})
+
+        assert response.status_code == 400
+        assert not colour.groups.exists()
+
+    def test_nothing_changes_for_a_user_without_permission(self, client, django_user_model, colour):
+        caps = PropertyGroup.objects.create(name="Caps")
+        client.force_login(django_user_model.objects.create_user("customer"))
+
+        client.post(self.url(colour), {"groups": [caps.id]})
+
+        assert not colour.groups.exists()
+
+    def test_the_confirmation_counts_the_products_that_lose_their_value_in_each_group(self, manager, colour):
+        lamp = Product.objects.create(name="Lamp", slug="lamp")
+        variant = Product.objects.create(name="Lamp red", slug="lamp-red", parent=lamp, sub_type=VARIANT)
+        shirts = group_with("Shirts", colour, lamp)
+        caps = group_with("Caps", colour)
+        for product, type_ in ((lamp, PROPERTY_VALUE_TYPE_DEFAULT), (lamp, PROPERTY_VALUE_TYPE_FILTER), (variant, 0)):
+            ProductPropertyValue.objects.create(
+                product=product, property=colour, property_group=shirts, value="1", type=type_
+            )
+
+        response = manager.get(
+            reverse("lfs_manage_property_groups_remove_confirm", kwargs={"id": colour.id}),
+            {"group": [shirts.id, caps.id]},
+        )
+
+        text = " ".join(re.sub(r"<[^>]+>", " ", response.content.decode()).split())
+        assert "Remove property from groups" in text
+        assert "“Colour” will be removed from these groups when saving:" in text
+        assert "Shirts – 2 products lose their value for “Colour”" in text
+        assert "Caps – no products have a value for it" in text
+        assert "This cannot be undone." in text
+
+
+class TestGroupsAndProducts:
+    @pytest.fixture
+    def colour(self):
+        return Property.objects.create(name="Colour")
 
     def test_lists_each_product_of_the_groups_once_with_its_groups(self, manager, colour):
         shirt = Product.objects.create(name="Shirt", slug="shirt")
@@ -586,19 +779,13 @@ class TestBackToProduct:
         assert Property.objects.get(pk=colour.pk).title == "Farbe"
         assert response["Location"] == url + query
 
-    def test_adding_and_updating_an_option_keep_next(self, manager, colour, lamp):
-        url = reverse("lfs_manage_property", kwargs={"id": colour.id})
+    def test_saving_the_property_groups_keeps_next(self, manager, colour, lamp):
+        caps = PropertyGroup.objects.create(name="Caps")
+        url = reverse("lfs_manage_property_property_groups", kwargs={"id": colour.id})
         query = "?next=" + self.tab_url(lamp).replace("/", "%2F")
-        content = manager.get(url + query).content.decode()
-        add_url = reverse("lfs_add_property_option", kwargs={"property_id": colour.id}) + query
-        assert f'action="{add_url}"' in content
+        assert f'action="{url}{query}"' in manager.get(url + query).content.decode()
 
-        added = manager.post(add_url, {"name": "Red"})
-        option = colour.options.get()
-        update_url = reverse("lfs_update_property_option", kwargs={"property_id": colour.id}) + query
-        assert f'action="{update_url}"' in manager.get(url + query).content.decode()
-        updated = manager.post(update_url, {"option_id": option.id, "name": "Blue"})
+        response = manager.post(url + query, {"groups": [caps.id]})
 
-        assert colour.options.get().name == "Blue"
-        assert added["Location"] == url + query
-        assert updated["Location"] == url + query
+        assert list(colour.groups.all()) == [caps]
+        assert response["Location"] == url + query

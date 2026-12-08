@@ -1,0 +1,18 @@
+{% load i18n %}
+{% comment %}
+A property row of the Properties tab of a property group, for product-lists.js (like
+manage/snippets/product_list_row.html). Context: property, and stored when it is in the group. The hidden checkbox
+sends the property with the save pill's form while the row is in the group's list.
+{% endcomment %}
+<tr data-id="{{ property.id }}"{% if stored %} data-stored{% endif %}>
+    <td class="text-center align-middle">
+        <i class="bi bi-grip-vertical text-muted" style="cursor: move;"></i>
+        <input type="checkbox" name="properties" value="{{ property.id }}" class="d-none" tabindex="-1" data-pick{% if stored %} checked{% endif %}>
+    </td>
+    <td>
+        <a href="{% url 'lfs_manage_property' property.id %}" class="text-decoration-none">{{ property.name }}</a>
+        <span class="badge text-bg-success" data-new-badge hidden>{% trans "New" %}</span>
+        <span class="badge text-bg-danger" data-removed-badge hidden>{% trans "Will be removed" %}</span>
+    </td>
+    <td class="small text-muted"><span class="badge bg-secondary">{{ property.get_type_display }}</span></td>
+</tr>

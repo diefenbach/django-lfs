@@ -1,0 +1,139 @@
+{% load i18n l10n %}
+{% comment %}
+The options of a select field on the Data tab of a property, part of the save pill's form (PropertyDataView). A stored
+option sends its name and price (option-<id>-name, option-<id>-price); its trash button marks it "Will be removed"
+(the hidden checkbox remove_option is checked and its fields are disabled), and again takes the mark back. "Add"
+stages a new option as a row that sends new_option_name and new_option_price; its trash button takes it out at once.
+Saving while options are removed asks first in the large modal (PropertyOptionsRemoveConfirmView), whose Save submits
+the form with "confirmed": removing an option deletes the products' values that have it.
+{% endcomment %}
+<div id="options-management" data-property-type="{{ select_field_type }}" class="mt-4">
+    <h4 class="h5 mb-3">{% trans 'Select field options' %}</h4>
+    {% if form.non_field_errors %}
+        <div class="alert alert-danger py-2">{{ form.non_field_errors|join:" " }}</div>
+    {% endif %}
+    <div class="table-responsive">
+        <table class="table table-sm align-middle">
+            <thead>
+                <tr>
+                    <th>{% trans 'Name' %}</th>
+                    <th>{% trans 'Price' %}</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody id="property-options">
+                {% for option in option_rows %}
+                    {% if option.id %}
+                        <tr data-option{% if option.removed %} class="is-removed"{% endif %}>
+                            <td>
+                                <input class="form-control form-control-sm" type="text" name="option-{{ option.id }}-name"
+                                       value="{{ option.name }}" required aria-label="{% trans 'Name' %}"{% if option.removed %} disabled{% endif %}>
+                            </td>
+                            <td>
+                                <input class="form-control form-control-sm" type="number" step="0.01" min="0"
+                                       name="option-{{ option.id }}-price" value="{{ option.price }}"
+                                       aria-label="{% trans 'Price' %}"{% if option.removed %} disabled{% endif %}>
+                            </td>
+                            <td class="text-nowrap text-end">
+                                <span class="badge text-bg-danger" data-removed-badge{% if not option.removed %} hidden{% endif %}>{% trans "Will be removed" %}</span>
+                                <input type="checkbox" name="remove_option" value="{{ option.id }}" class="d-none" tabindex="-1"{% if option.removed %} checked{% endif %}>
+                                <button type="button" class="btn btn-sm btn-outline-danger" data-remove-option
+                                        data-label-remove="{% trans 'Delete option' %}" data-label-undo="{% trans 'Undo' %}"
+                                        {% if option.removed %}title="{% trans 'Undo' %}" aria-label="{% trans 'Undo' %}"{% else %}title="{% trans 'Delete option' %}" aria-label="{% trans 'Delete option' %}"{% endif %}>
+                                    <i class="bi {% if option.removed %}bi-arrow-counterclockwise{% else %}bi-trash{% endif %}" aria-hidden="true"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    {% else %}
+                        {% include "manage/properties/_new_option_row.html" %}
+                    {% endif %}
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td>
+                        <input class="form-control form-control-sm" type="text" id="new-option-name"
+                               placeholder="{% trans 'Option name' %}" aria-label="{% trans 'Option name' %}">
+                    </td>
+                    <td>
+                        <input class="form-control form-control-sm" type="number" step="0.01" min="0" id="new-option-price"
+                               placeholder="0.00" aria-label="{% trans 'Price' %}">
+                    </td>
+                    <td class="text-end">
+                        <button type="button" class="btn btn-sm btn-success" data-add-option>
+                            <i class="bi bi-plus" aria-hidden="true"></i> {% trans 'Add' %}
+                        </button>
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+    <template id="new-option-row">
+        {% include "manage/properties/_new_option_row.html" with option=None %}
+    </template>
+</div>
+<script>
+    (function () {
+        const form = document.getElementById("property-form");
+        const rows = document.getElementById("property-options");
+        const name = document.getElementById("new-option-name");
+        const price = document.getElementById("new-option-price");
+        const confirmUrl = "{% url 'lfs_manage_property_options_remove_confirm' property.id %}";
+
+        function add() {
+            if (!name.value.trim()) {
+                name.focus();
+                return;
+            }
+            const row = document.getElementById("new-option-row").content.firstElementChild.cloneNode(true);
+            row.querySelector('[name="new_option_name"]').value = name.value.trim();
+            row.querySelector('[name="new_option_price"]').value = price.value;
+            rows.append(row);
+            name.value = "";
+            price.value = "";
+            name.focus();
+        }
+
+        document.querySelector("[data-add-option]").addEventListener("click", add);
+        // Enter in the fields of a new option adds it instead of submitting the form.
+        [name, price].forEach(function (input) {
+            input.addEventListener("keydown", function (event) {
+                if (event.key === "Enter") {
+                    event.preventDefault();
+                    add();
+                }
+            });
+        });
+
+        rows.addEventListener("click", function (event) {
+            const button = event.target.closest("[data-remove-option]");
+            if (!button) return;
+            const row = button.closest("tr");
+            if (row.hasAttribute("data-new")) {
+                row.remove();
+                return;
+            }
+            const removing = !row.classList.contains("is-removed");
+            row.classList.toggle("is-removed", removing);
+            row.querySelectorAll('input[type="text"], input[type="number"]').forEach(function (field) {
+                field.disabled = removing;
+            });
+            row.querySelector('[name="remove_option"]').checked = removing;
+            row.querySelector("[data-removed-badge]").hidden = !removing;
+            const label = removing ? button.dataset.labelUndo : button.dataset.labelRemove;
+            button.setAttribute("aria-label", label);
+            button.title = label;
+            button.querySelector("i").className = removing ? "bi bi-arrow-counterclockwise" : "bi bi-trash";
+            button.dispatchEvent(new Event("change", {bubbles: true}));
+        });
+
+        form.addEventListener("submit", function (event) {
+            if (event.submitter && event.submitter.name === "confirmed") return;
+            const removed = [...form.querySelectorAll('[name="remove_option"]:checked')];
+            if (!removed.length) return;
+            event.preventDefault();
+            const query = removed.map((input) => "option=" + input.value).join("&");
+            htmx.ajax("GET", confirmUrl + "?" + query, {target: "#modal-body-lg", swap: "innerHTML"});
+        });
+    })();
+</script>

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 10:28+0100\n"
+"POT-Creation-Date: 2026-12-08 10:38+0100\n"
 "PO-Revision-Date: 2011-11-28 15:04+0200\n"
 "Last-Translator: bsdwave\n"
 "Language-Team: Romanian <kde-i18n-doc@kde.org>\n"
@@ -219,13 +219,15 @@ msgstr "Alege o opțiune validă pentru %(name)s."
 #: manage/templates/manage/products/product_list.html:53
 #: manage/templates/manage/products/tabs/_data.html:42
 #: manage/templates/manage/products/tabs/_variants.html:75
+#: manage/templates/manage/properties/_new_option_row.html:8
+#: manage/templates/manage/properties/_options.html:19
+#: manage/templates/manage/properties/_options.html:30
 #: manage/templates/manage/properties/delete_property.html:19
-#: manage/templates/manage/properties/property.html:227
+#: manage/templates/manage/properties/tabs/_property_groups.html:41
+#: manage/templates/manage/properties/tabs/_property_groups.html:69
 #: manage/templates/manage/property_groups/delete_property_group.html:19
-#: manage/templates/manage/property_groups/tabs/_assigned_products.html:26
-#: manage/templates/manage/property_groups/tabs/_assigned_properties.html:30
-#: manage/templates/manage/property_groups/tabs/_available_products.html:28
-#: manage/templates/manage/property_groups/tabs/_available_properties.html:28
+#: manage/templates/manage/property_groups/tabs/_properties.html:68
+#: manage/templates/manage/property_groups/tabs/_properties.html:107
 #: manage/templates/manage/review_mails/review_mails.html:82
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:19
 #: manage/templates/manage/snippets/product_list_offered.html:20
@@ -352,7 +354,6 @@ msgid "Meta description"
 msgstr "Descrierea meta"
 
 #: catalog/models.py:224
-#: manage/templates/manage/property_groups/tabs/_products.html:35
 msgid "Category"
 msgstr "Categorie"
 
@@ -378,8 +379,6 @@ msgstr "Ultima parte unică a URL-ului produsului."
 #: manage/products/forms.py:39 manage/templates/manage/orders/order.html:264
 #: manage/templates/manage/products/delete_product.html:22
 #: manage/templates/manage/products/product_list.html:54
-#: manage/templates/manage/property_groups/tabs/_assigned_products.html:27
-#: manage/templates/manage/property_groups/tabs/_available_products.html:29
 #: manage/templates/manage/snippets/product_list_offered.html:21
 #: manage/templates/manage/snippets/product_list_picked.html:31
 msgid "SKU"
@@ -398,7 +397,10 @@ msgstr "Numărul unic al produsului."
 #: manage/templates/manage/products/delete_product.html:25
 #: manage/templates/manage/products/product_list.html:57
 #: manage/templates/manage/products/tabs/_variants.html:82
-#: manage/templates/manage/properties/property.html:228
+#: manage/templates/manage/properties/_new_option_row.html:9
+#: manage/templates/manage/properties/_options.html:20
+#: manage/templates/manage/properties/_options.html:35
+#: manage/templates/manage/properties/_options.html:60
 #: manage/templates/manage/review_mails/review_mails.html:86
 #: manage/templates/manage/shipping_methods/tabs/_prices.html:28
 #: order/models.py:72 payment/models.py:76 payment/models.py:125
@@ -451,8 +453,6 @@ msgstr "Preț la reducere"
 #: manage/templates/manage/products/_product_rows.html:56
 #: manage/templates/manage/products/delete_product.html:34
 #: manage/templates/manage/products/tabs/_variants.html:66
-#: manage/templates/manage/property_groups/tabs/_assigned_products.html:28
-#: manage/templates/manage/property_groups/tabs/_available_products.html:30
 #: manage/templates/manage/reviews/review_list.html:93
 #: manage/templates/manage/reviews/tabs/_data.html:47
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:22
@@ -702,8 +702,8 @@ msgstr "Configurabil"
 #: manage/templates/manage/criteria/criteria_table.html:26
 #: manage/templates/manage/products/product_list.html:55
 #: manage/templates/manage/properties/delete_property.html:22
-#: manage/templates/manage/property_groups/tabs/_assigned_properties.html:31
-#: manage/templates/manage/property_groups/tabs/_available_properties.html:29
+#: manage/templates/manage/property_groups/tabs/_properties.html:69
+#: manage/templates/manage/property_groups/tabs/_properties.html:108
 #: payment/models.py:82
 msgid "Type"
 msgstr "Tip"
@@ -734,7 +734,6 @@ msgstr "Zecimale"
 
 #: catalog/models.py:2434
 #: manage/templates/manage/properties/delete_property.html:25
-#: manage/templates/manage/property_groups/tabs/_available_properties.html:30
 msgid "Required"
 msgstr "Obligatoriu"
 
@@ -748,6 +747,7 @@ msgstr "Tip pas"
 #: manage/templates/manage/properties/property.html:91
 #: manage/templates/manage/property_groups/delete_property_group.html:22
 #: manage/templates/manage/property_groups/property_group.html:53
+#: manage/templates/manage/property_groups/tabs/_properties.html:60
 msgid "Properties"
 msgstr "Proprietăți"
 
@@ -869,7 +869,6 @@ msgid "List"
 msgstr "Listă"
 
 #: catalog/settings.py:64
-#: manage/templates/manage/property_groups/tabs/_properties.html:48
 msgid "Select"
 msgstr "Selectează"
 
@@ -1199,7 +1198,6 @@ msgid "Owner"
 msgstr "Proprietar"
 
 #: customer/models.py:232
-#: manage/templates/manage/property_groups/tabs/_properties.html:47
 #: manage/templates/manage/voucher/tabs/_vouchers.html:87
 msgid "Number"
 msgstr "Număr"
@@ -2020,7 +2018,7 @@ msgid "Removing a property group must be confirmed. Nothing has been saved."
 msgstr ""
 "Eliminarea unui grup de proprietăți trebuie confirmată. Nu s-a salvat nimic."
 
-#: manage/products/views.py:1572 manage/property_groups/views.py:361
+#: manage/products/views.py:1572
 msgid "Properties have been updated."
 msgstr "Proprietățile au fost modificate."
 
@@ -2028,67 +2026,76 @@ msgstr "Proprietățile au fost modificate."
 msgid "Invalid filter data."
 msgstr "Date de filtrare invalide."
 
-#: manage/properties/views.py:157
+#: manage/properties/views.py:187
 msgid "Property has been saved."
 msgstr "Proprietatea a fost salvată."
 
-#: manage/properties/views.py:174
+#: manage/properties/views.py:204
 msgid "Property has been created."
 msgstr "Proprietatea a fost creată."
 
-#: manage/properties/views.py:213
+#: manage/properties/views.py:243
 msgid "Property has been deleted."
 msgstr "Proprietatea a fost ștearsă."
 
-#: manage/properties/views.py:262
-msgid "Option has been added."
-msgstr "Opțiunea a fost adăugată."
+#: manage/properties/views.py:310
+msgid "The price of an option must be a number."
+msgstr ""
 
-#: manage/properties/views.py:264
-msgid "Option could not be added. Name is required."
-msgstr "Opțiunea nu a putut fi adăugată. Numele este obligatoriu."
+#: manage/properties/views.py:323 manage/properties/views.py:327
+#, fuzzy
+#| msgid "No options."
+msgid "Unknown option."
+msgstr "Nicio opțiune."
 
-#: manage/properties/views.py:291
-msgid "Option not found."
-msgstr "Opțiunea nu a fost găsită."
+#: manage/properties/views.py:329
+#, fuzzy
+#| msgid "Removing a property group must be confirmed. Nothing has been saved."
+msgid "Removing options must be confirmed. Nothing has been saved."
+msgstr ""
+"Eliminarea unui grup de proprietăți trebuie confirmată. Nu s-a salvat nimic."
 
-#: manage/properties/views.py:309
-msgid "Option has been updated."
-msgstr "Opțiunea a fost actualizată."
+#: manage/properties/views.py:339 manage/properties/views.py:344
+msgid "An option needs a name."
+msgstr ""
 
-#: manage/properties/views.py:311
-msgid "Option could not be updated. Name is required."
-msgstr "Opțiunea nu a putut fi actualizată. Numele este obligatoriu."
+#: manage/properties/views.py:420
+#, fuzzy
+#| msgid "The products of the category have been saved."
+msgid "The property groups of the property have been saved."
+msgstr "Produsele categoriei au fost salvate."
 
-#: manage/property_groups/views.py:160
+#: manage/property_groups/views.py:172
 msgid "Property group has been saved."
 msgstr "Grupul de proprietăți a fost salvat."
 
-#: manage/property_groups/views.py:203
-msgid "Products have been assigned."
-msgstr "Produsele a fost desemnate."
+#: manage/property_groups/views.py:204
+#, fuzzy
+#| msgid "The products of the category have been saved."
+msgid "The products of the property group have been saved."
+msgstr "Produsele categoriei au fost salvate."
 
-#: manage/property_groups/views.py:226
-msgid "Products have been removed."
-msgstr "Produsele au fost șterse."
+#: manage/property_groups/views.py:221
+#, fuzzy
+#| msgid "Products of this category"
+msgid "Products of this property group"
+msgstr "Produsele acestei categorii"
 
-#: manage/property_groups/views.py:348
-msgid "Properties have been assigned."
-msgstr "Proprietățile au fost desemnate."
+#: manage/property_groups/views.py:252
+#, fuzzy
+#| msgid "The products of the category have been saved."
+msgid "The properties of the property group have been saved."
+msgstr "Produsele categoriei au fost salvate."
 
-#: manage/property_groups/views.py:382
-msgid "Properties have been removed."
-msgstr "Proprietățile au fost șterse."
-
-#: manage/property_groups/views.py:439
+#: manage/property_groups/views.py:373
 msgid "Property group has been created."
 msgstr "Grupul de proprietăți a fost creat."
 
-#: manage/property_groups/views.py:473
+#: manage/property_groups/views.py:407
 msgid "Property group has been deleted."
 msgstr "Grupul de proprietăți a fost șters."
 
-#: manage/property_groups/views.py:501
+#: manage/property_groups/views.py:428
 msgid "The Property groups have been sorted."
 msgstr "Grupurile de proprietăți au fost sortate."
 
@@ -2343,6 +2350,7 @@ msgstr "Adaugă acțiune"
 #: manage/templates/manage/properties/delete_property.html:45
 #: manage/templates/manage/property_groups/add_property_group.html:12
 #: manage/templates/manage/property_groups/delete_property_group.html:36
+#: manage/templates/manage/property_groups/remove_confirm.html:72
 #: manage/templates/manage/reviews/delete_review.html:47
 #: manage/templates/manage/shipping_methods/add_shipping_method.html:19
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:46
@@ -2481,6 +2489,7 @@ msgid "Products Overview"
 msgstr "Sumar Produse"
 
 #: manage/templates/manage/base.html:95
+#: manage/templates/manage/properties/tabs/_property_groups.html:33
 #: manage/templates/manage/property_groups/property_group.html:11
 #: manage/templates/manage/property_groups/property_group.html:70
 msgid "Property Groups"
@@ -2867,6 +2876,9 @@ msgstr "Mutați criteriul (Alt+săgeată sus/jos)"
 #: manage/templates/manage/products/tabs/_variant_row.html:27
 #: manage/templates/manage/products/tabs/_variants_local_property.html:22
 #: manage/templates/manage/products/tabs/_variants_local_property_option.html:28
+#: manage/templates/manage/properties/_new_option_row.html:11
+#: manage/templates/manage/properties/tabs/_property_group_row.html:14
+#: manage/templates/manage/property_groups/tabs/_property_row.html:14
 #: manage/templates/manage/snippets/product_list_row.html:21
 msgid "New"
 msgstr "Nou"
@@ -2877,6 +2889,9 @@ msgstr "Nou"
 #: manage/templates/manage/products/tabs/_variant_row.html:52
 #: manage/templates/manage/products/tabs/_variants_local_property.html:25
 #: manage/templates/manage/products/tabs/_variants_local_property_option.html:30
+#: manage/templates/manage/properties/_options.html:38
+#: manage/templates/manage/properties/tabs/_property_group_row.html:15
+#: manage/templates/manage/property_groups/tabs/_property_row.html:15
 #: manage/templates/manage/snippets/product_list_row.html:22
 #: manage/templates/manage/snippets/sortable_item_remove.html:6
 msgid "Will be removed"
@@ -2893,6 +2908,8 @@ msgstr "Eliminați criteriul"
 #: manage/templates/manage/products/tabs/_variant_row.html:74
 #: manage/templates/manage/products/tabs/_variants_local_property.html:29
 #: manage/templates/manage/products/tabs/_variants_local_property_option.html:36
+#: manage/templates/manage/properties/_options.html:41
+#: manage/templates/manage/properties/_options.html:42
 #: manage/templates/manage/snippets/sortable_item_remove.html:12
 msgid "Undo"
 msgstr "Anulează"
@@ -3359,6 +3376,7 @@ msgstr "Inserează"
 
 #: manage/templates/manage/image_browser/image_browser_modal.html:44
 #: manage/templates/manage/products/_sidebar_products.html:14
+#: manage/templates/manage/property_groups/tabs/_properties.html:87
 #: manage/templates/manage/snippets/product_list_offered.html:43
 #: manage/templates/manage/snippets/product_list_picked.html:47
 msgid "Loading..."
@@ -4018,7 +4036,6 @@ msgid "Delete Product"
 msgstr "Șterge produs"
 
 #: manage/templates/manage/products/_sidebar_products.html:8
-#: manage/templates/manage/property_groups/tabs/_available_product_rows.html:32
 #: manage/templates/manage/snippets/product_list_offered.html:32
 msgid "No products found."
 msgstr "Nu s-a găsit nici un produs."
@@ -4082,7 +4099,6 @@ msgid "Create Your First Product"
 msgstr "Creează primul produs"
 
 #: manage/templates/manage/products/product.html:52
-#: manage/templates/manage/property_groups/tabs/_products.html:29
 #: manage/templates/manage/snippets/product_list_filters.html:26
 msgid "Search products"
 msgstr "Caută produse"
@@ -4121,6 +4137,7 @@ msgstr "nicio valoare salvată"
 
 #: manage/templates/manage/products/remove_property_group.html:26
 #: manage/templates/manage/products/tabs/_variants.html:129
+#: manage/templates/manage/property_groups/remove_confirm.html:70
 #: manage/templates/manage/snippets/sortable_items_confirm.html:23
 msgid "Save and remove"
 msgstr "Salvează și elimină"
@@ -4221,6 +4238,8 @@ msgid "Add property group"
 msgstr "Adaugă grup de proprietăți"
 
 #: manage/templates/manage/products/tabs/_properties.html:17
+#: manage/templates/manage/properties/tabs/_property_groups.html:14
+#: manage/templates/manage/properties/tabs/_property_groups.html:22
 #: manage/templates/manage/property_groups/property_group.html:28
 msgid "Search property groups"
 msgstr "Caută grupuri de proprietăți"
@@ -4404,6 +4423,24 @@ msgstr ""
 msgid "Move option (Alt+Arrow up/down)"
 msgstr "Mutați criteriul (Alt+săgeată sus/jos)"
 
+#: manage/templates/manage/properties/_new_option_row.html:13
+#: manage/templates/manage/properties/_options.html:41
+#: manage/templates/manage/properties/_options.html:42
+msgid "Delete option"
+msgstr "Șterge opțiune"
+
+#: manage/templates/manage/properties/_options.html:11
+msgid "Select field options"
+msgstr "Opțiuni câmp de selecție"
+
+#: manage/templates/manage/properties/_options.html:56
+msgid "Option name"
+msgstr "Numele opțiunii"
+
+#: manage/templates/manage/properties/_options.html:64
+msgid "Add"
+msgstr "Adaugă"
+
 #: manage/templates/manage/properties/add_property.html:4
 #: manage/templates/manage/properties/add_property.html:15
 #: manage/templates/manage/properties/property.html:102
@@ -4441,7 +4478,7 @@ msgid "Add Your First Property"
 msgstr "Creează prima proprietate"
 
 #: manage/templates/manage/properties/property.html:28
-#: manage/templates/manage/property_groups/tabs/_properties.html:29
+#: manage/templates/manage/property_groups/tabs/_properties.html:27
 msgid "Search properties"
 msgstr "Caută proprietăți"
 
@@ -4499,6 +4536,7 @@ msgstr[1] "%(counter)s grupuri"
 msgstr[2] "%(counter)s de grupuri"
 
 #: manage/templates/manage/properties/property.html:75
+#: manage/templates/manage/property_groups/remove_confirm.html:28
 #, python-format
 msgid "%(counter)s product"
 msgid_plural "%(counter)s products"
@@ -4507,7 +4545,7 @@ msgstr[1] "%(counter)s produse"
 msgstr[2] "%(counter)s de produse"
 
 #: manage/templates/manage/properties/property.html:79
-#: manage/templates/manage/property_groups/tabs/_available_property_rows.html:32
+#: manage/templates/manage/property_groups/tabs/_properties.html:77
 msgid "No properties found."
 msgstr "Nu a fost găsită nicio proprietate."
 
@@ -4527,35 +4565,6 @@ msgstr "Setările câmpului numeric"
 msgid "Step Properties"
 msgstr "Setările pașilor"
 
-#: manage/templates/manage/properties/property.html:222
-msgid "Select field options"
-msgstr "Opțiuni câmp de selecție"
-
-#: manage/templates/manage/properties/property.html:241
-msgid "Option name"
-msgstr "Numele opțiunii"
-
-#: manage/templates/manage/properties/property.html:253
-msgid "Add"
-msgstr "Adaugă"
-
-#: manage/templates/manage/properties/property.html:280
-msgid "Save option"
-msgstr "Salvează opțiunea"
-
-#: manage/templates/manage/properties/property.html:285
-#: manage/templates/manage/properties/property.html:286
-msgid "Delete option"
-msgstr "Șterge opțiune"
-
-#: manage/templates/manage/properties/property.html:288
-msgid "Do you really want to delete this option?"
-msgstr "Ești sigur că vrei să ștergi această opțiune?"
-
-#: manage/templates/manage/properties/property.html:299
-msgid "No options defined yet. Add options above."
-msgstr "Nu a fost definită încă nicio opțiune. Adaugă opțiuni mai sus."
-
 #: manage/templates/manage/properties/tabs/_products.html:4
 msgid "The products that have this property through their property groups."
 msgstr ""
@@ -4565,9 +4574,25 @@ msgstr ""
 msgid "No product has this property."
 msgstr "Niciun produs nu are această proprietate."
 
-#: manage/templates/manage/properties/tabs/_property_groups.html:13
-msgid "This property is in no property group."
-msgstr "Această proprietate nu se află în niciun grup de proprietăți."
+#: manage/templates/manage/properties/tabs/_property_groups.html:40
+#: manage/templates/manage/properties/tabs/_property_groups.html:68
+#: manage/templates/manage/property_groups/tabs/_properties.html:67
+#: manage/templates/manage/property_groups/tabs/_properties.html:106
+#: manage/templates/manage/snippets/product_list_offered.html:19
+#: manage/templates/manage/snippets/product_list_picked.html:29
+msgid "Sort"
+msgstr "Sortează"
+
+#: manage/templates/manage/properties/tabs/_property_groups.html:49
+#: manage/templates/manage/property_groups/property_group.html:58
+msgid "No property groups found."
+msgstr "Nu s-au găsit grupuri de proprietăți."
+
+#: manage/templates/manage/properties/tabs/_property_groups.html:61
+#, fuzzy
+#| msgid "Property group has been created."
+msgid "Property groups of this property"
+msgstr "Grupul de proprietăți a fost creat."
 
 #: manage/templates/manage/property_groups/add_property_group.html:4
 #: manage/templates/manage/property_groups/add_property_group.html:10
@@ -4613,107 +4638,136 @@ msgstr "Filtrează grupurile de proprietăți"
 msgid "Without properties"
 msgstr "Fără proprietăți"
 
-#: manage/templates/manage/property_groups/property_group.html:58
-msgid "No property groups found."
-msgstr "Nu s-au găsit grupuri de proprietăți."
+#: manage/templates/manage/property_groups/remove_confirm.html:11
+#, fuzzy
+#| msgid "Remove properties"
+msgid "Remove options"
+msgstr "Șterge proprietăți"
 
-#: manage/templates/manage/property_groups/tabs/_assigned_products.html:14
-msgid "Assigned Products"
-msgstr "Produse atribuite"
+#: manage/templates/manage/property_groups/remove_confirm.html:11
+#, fuzzy
+#| msgid "Remove property groups"
+msgid "Remove property from groups"
+msgstr "Elimină grupuri de proprietăți"
 
-#: manage/templates/manage/property_groups/tabs/_assigned_products.html:63
-msgid "No Products Assigned"
-msgstr "Niciun produs atribuit"
+#: manage/templates/manage/property_groups/remove_confirm.html:11
+msgid "Remove properties"
+msgstr "Șterge proprietăți"
 
-#: manage/templates/manage/property_groups/tabs/_assigned_products.html:64
-msgid ""
-"Select products from the left column to assign them to this property group."
+#: manage/templates/manage/property_groups/remove_confirm.html:11
+#, fuzzy
+#| msgid "Related products"
+msgid "Remove products"
+msgstr "Produse conexe"
+
+#: manage/templates/manage/property_groups/remove_confirm.html:16
+#, python-format
+msgid "These options of “%(name)s” will be deleted when saving:"
 msgstr ""
-"Selectează produse din coloana din stânga pentru a le atribui acestui grup "
-"de proprietăți."
 
-#: manage/templates/manage/property_groups/tabs/_assigned_products.html:72
-#: manage/templates/manage/property_groups/tabs/_assigned_properties.html:72
-msgid "Remove from Property Group"
-msgstr "Elimină din grupul de proprietăți"
-
-#: manage/templates/manage/property_groups/tabs/_assigned_properties.html:17
-msgid "Assigned Properties"
-msgstr "Proprietăți atribuite"
-
-#: manage/templates/manage/property_groups/tabs/_assigned_properties.html:29
-#: manage/templates/manage/snippets/product_list_offered.html:19
-#: manage/templates/manage/snippets/product_list_picked.html:29
-msgid "Sort"
-msgstr "Sortează"
-
-#: manage/templates/manage/property_groups/tabs/_assigned_properties.html:62
-msgid "No Properties Assigned"
-msgstr "Nicio proprietate atribuită"
-
-#: manage/templates/manage/property_groups/tabs/_assigned_properties.html:63
-msgid ""
-"Select properties from the left column to assign them to this property group."
+#: manage/templates/manage/property_groups/remove_confirm.html:18
+#, python-format
+msgid "“%(name)s” will be removed from these groups when saving:"
 msgstr ""
-"Selectează proprietăți din coloana din stânga pentru a le atribui acestui "
-"grup de proprietăți."
 
-#: manage/templates/manage/property_groups/tabs/_available_products.html:15
-msgid "Available Products"
-msgstr "Produse disponibile"
+#: manage/templates/manage/property_groups/remove_confirm.html:20
+#, python-format
+msgid "These properties will be removed from “%(name)s” when saving:"
+msgstr ""
 
-#: manage/templates/manage/property_groups/tabs/_available_products.html:43
-#: manage/templates/manage/property_groups/tabs/_available_properties.html:43
-msgid "Add to Property Group"
-msgstr "Adaugă în grupul de proprietăți"
+#: manage/templates/manage/property_groups/remove_confirm.html:22
+#, python-format
+msgid "These products will be removed from “%(name)s” when saving:"
+msgstr ""
 
-#: manage/templates/manage/property_groups/tabs/_available_properties.html:15
-msgid "Available Properties"
-msgstr "Proprietăți disponibile"
+#: manage/templates/manage/property_groups/remove_confirm.html:30
+#, python-format
+msgid "%(counter)s of them loses its values for the properties of this group"
+msgid_plural ""
+"%(counter)s of them lose their values for the properties of this group"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
-#: manage/templates/manage/property_groups/tabs/_products.html:13
-#: manage/templates/manage/snippets/product_list_filters.html:16
-msgid "Search Products"
-msgstr "Caută produse"
+#: manage/templates/manage/property_groups/remove_confirm.html:32
+msgid "none of them has values for the properties of this group"
+msgstr ""
 
-#: manage/templates/manage/property_groups/tabs/_products.html:19
-msgid "Search products..."
-msgstr "Caută produse…"
+#: manage/templates/manage/property_groups/remove_confirm.html:41
+#, fuzzy, python-format
+#| msgid "%(count)s product is out of stock"
+#| msgid_plural "%(count)s products are out of stock"
+msgid "%(counter)s product loses this option as its value"
+msgid_plural "%(counter)s products lose this option as their value"
+msgstr[0] "%(count)s produs nu mai este în stoc"
+msgstr[1] "%(count)s produse nu mai sunt în stoc"
+msgstr[2] "%(count)s de produse nu mai sunt în stoc"
 
-#: manage/templates/manage/property_groups/tabs/_products.html:45
-#: manage/templates/manage/snippets/product_list_filters.html:40
-msgid "All Categories"
-msgstr "Toate categoriile"
+#: manage/templates/manage/property_groups/remove_confirm.html:43
+#, fuzzy
+#| msgid "Products change their manufacturer"
+msgid "no products have it as their value"
+msgstr "Produsele își schimbă producătorul"
 
-#: manage/templates/manage/property_groups/tabs/_products.html:46
-#: manage/templates/manage/snippets/product_list_filters.html:41
-msgid "No Category"
-msgstr "Fără categorie"
+#: manage/templates/manage/property_groups/remove_confirm.html:47
+msgid "loses its values for the properties of this group"
+msgstr ""
 
-#: manage/templates/manage/property_groups/tabs/_properties.html:13
-msgid "Search Properties"
-msgstr "Caută proprietăți"
+#: manage/templates/manage/property_groups/remove_confirm.html:49
+msgid "has no values for the properties of this group"
+msgstr ""
 
-#: manage/templates/manage/property_groups/tabs/_properties.html:19
+#: manage/templates/manage/property_groups/remove_confirm.html:54
+#, python-format
+msgid "%(counter)s product loses its value for “%(name)s”"
+msgid_plural "%(counter)s products lose their value for “%(name)s”"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: manage/templates/manage/property_groups/remove_confirm.html:56
+#, fuzzy, python-format
+#| msgid "%(count)s product is out of stock"
+#| msgid_plural "%(count)s products are out of stock"
+msgid "%(counter)s product loses its value for it"
+msgid_plural "%(counter)s products lose their value for it"
+msgstr[0] "%(count)s produs nu mai este în stoc"
+msgstr[1] "%(count)s produse nu mai sunt în stoc"
+msgstr[2] "%(count)s de produse nu mai sunt în stoc"
+
+#: manage/templates/manage/property_groups/remove_confirm.html:60
+msgid "no products have a value for it"
+msgstr ""
+
+#: manage/templates/manage/property_groups/remove_confirm.html:66
+#, fuzzy
+#| msgid "Price cannot be negative"
+msgid "This cannot be undone."
+msgstr "Prețul nu poate fi negativ"
+
+#: manage/templates/manage/property_groups/tabs/_products.html:6
+#, fuzzy
+#| msgid "Search the products of this category"
+msgid "Search the products of this property group"
+msgstr "Caută produsele acestei categorii"
+
+#: manage/templates/manage/property_groups/tabs/_properties.html:17
 msgid "Search properties..."
 msgstr "Caută proprietăți…"
 
-#: manage/templates/manage/property_groups/tabs/_properties.html:35
+#: manage/templates/manage/property_groups/tabs/_properties.html:40
 msgid "Property Type"
 msgstr "Tipul proprietății"
 
-#: manage/templates/manage/property_groups/tabs/_properties.html:45
+#: manage/templates/manage/property_groups/tabs/_properties.html:41
 msgid "All Types"
 msgstr "Toate tipurile"
 
-#: manage/templates/manage/property_groups/tabs/_properties.html:46
-#: page/models.py:22 portlet/models/text.py:14
-msgid "Text"
-msgstr "Text"
-
-#: manage/templates/manage/property_groups/tabs/_properties.html:49
-msgid "Checkbox"
-msgstr "Casetă de bifat"
+#: manage/templates/manage/property_groups/tabs/_properties.html:99
+#, fuzzy
+#| msgid "This property is in no property group."
+msgid "Properties of this property group"
+msgstr "Această proprietate nu se află în niciun grup de proprietăți."
 
 #: manage/templates/manage/review_mails/review_mails.html:28
 msgid "There are"
@@ -4963,6 +5017,18 @@ msgstr ""
 "\n"
 "                    Pagina %(current)s din %(total)s\n"
 "                    "
+
+#: manage/templates/manage/snippets/product_list_filters.html:16
+msgid "Search Products"
+msgstr "Caută produse"
+
+#: manage/templates/manage/snippets/product_list_filters.html:40
+msgid "All Categories"
+msgstr "Toate categoriile"
+
+#: manage/templates/manage/snippets/product_list_filters.html:41
+msgid "No Category"
+msgstr "Fără categorie"
 
 #: manage/templates/manage/snippets/product_list_filters.html:64
 msgid "Only active products"
@@ -5637,6 +5703,10 @@ msgstr "Vezi pe site"
 msgid "Short text"
 msgstr "Text scurt"
 
+#: page/models.py:22 portlet/models/text.py:14
+msgid "Text"
+msgstr "Text"
+
 #: payment/models.py:73
 msgid "note"
 msgstr "notă"
@@ -5909,30 +5979,6 @@ msgstr ""
 #~ msgid "Attachment has been deleted."
 #~ msgstr "Atașamentul a fost șters."
 
-#~ msgid "Files have been deleted successfully."
-#~ msgstr "Fișierele au fost șterse."
-
-#~ msgid "Select all"
-#~ msgstr "Selectează tot"
-
-#~ msgid "Select attachment"
-#~ msgstr "Selectează atașamentul"
-
-#~ msgid "Save Changes"
-#~ msgstr "Salvează modificările"
-
-#~ msgid "Delete Selected Attachments"
-#~ msgstr "Șterge atașamentele selectate"
-
-#~ msgid "Delete Selected Images"
-#~ msgstr "Șterge imaginile selectate"
-
-#~ msgid "Select file"
-#~ msgstr "Selectează fișierul"
-
-#~ msgid "Delete Selected Files"
-#~ msgstr "Șterge fișierele selectate"
-
 #~ msgid "Variants have been deleted."
 #~ msgstr "Variantele au fost șterse."
 
@@ -5954,8 +6000,32 @@ msgstr ""
 #~ msgid "Invalid property."
 #~ msgstr "Proprietate invalidă."
 
+#~ msgid "Option has been added."
+#~ msgstr "Opțiunea a fost adăugată."
+
 #~ msgid "Option has been deleted."
 #~ msgstr "Opțiunea a fost ștearsă."
+
+#~ msgid "Files have been deleted successfully."
+#~ msgstr "Fișierele au fost șterse."
+
+#~ msgid "Do you really want to resend this order?"
+#~ msgstr "Ești sigur că vrei să retrimiți această comandă?"
+
+#~ msgid "Select all"
+#~ msgstr "Selectează tot"
+
+#~ msgid "Select attachment"
+#~ msgstr "Selectează atașamentul"
+
+#~ msgid "Save Changes"
+#~ msgstr "Salvează modificările"
+
+#~ msgid "Delete Selected Attachments"
+#~ msgstr "Șterge atașamentele selectate"
+
+#~ msgid "Delete Selected Images"
+#~ msgstr "Șterge imaginile selectate"
 
 #~ msgid "Please go to the variants to assign property values."
 #~ msgstr "Mergi la variante pentru a atribui valorile proprietăților."
@@ -5971,6 +6041,9 @@ msgstr ""
 #~ "Ești sigur că vrei să ștergi această proprietate și toate opțiunile "
 #~ "acesteia?"
 
+#~ msgid "Do you really want to delete this option?"
+#~ msgstr "Ești sigur că vrei să ștergi această opțiune?"
+
 #~ msgid "No options."
 #~ msgstr "Nicio opțiune."
 
@@ -5980,11 +6053,94 @@ msgstr ""
 #~ msgid "Change variant display type"
 #~ msgstr "Modifica tipul afișării variantelor"
 
-#~ msgid "Do you really want to resend this order?"
-#~ msgstr "Ești sigur că vrei să retrimiți această comandă?"
+#~ msgid "Select file"
+#~ msgstr "Selectează fișierul"
+
+#~ msgid "Delete Selected Files"
+#~ msgstr "Șterge fișierele selectate"
 
 #~ msgid "Do you really want to delete the selected vouchers?"
 #~ msgstr "Ești sigur că vrei să ștergi voucherele selectate?"
+
+#~ msgid "This property is in no property group."
+#~ msgstr "Această proprietate nu se află în niciun grup de proprietăți."
+
+#~ msgid "Option could not be added. Name is required."
+#~ msgstr "Opțiunea nu a putut fi adăugată. Numele este obligatoriu."
+
+#~ msgid "Option not found."
+#~ msgstr "Opțiunea nu a fost găsită."
+
+#~ msgid "Option has been updated."
+#~ msgstr "Opțiunea a fost actualizată."
+
+#~ msgid "Option could not be updated. Name is required."
+#~ msgstr "Opțiunea nu a putut fi actualizată. Numele este obligatoriu."
+
+#~ msgid "Products have been assigned."
+#~ msgstr "Produsele a fost desemnate."
+
+#~ msgid "Products have been removed."
+#~ msgstr "Produsele au fost șterse."
+
+#~ msgid "Properties have been assigned."
+#~ msgstr "Proprietățile au fost desemnate."
+
+#~ msgid "Properties have been removed."
+#~ msgstr "Proprietățile au fost șterse."
+
+#~ msgid "Save option"
+#~ msgstr "Salvează opțiunea"
+
+#~ msgid "No options defined yet. Add options above."
+#~ msgstr "Nu a fost definită încă nicio opțiune. Adaugă opțiuni mai sus."
+
+#~ msgid "Assigned Products"
+#~ msgstr "Produse atribuite"
+
+#~ msgid "No Products Assigned"
+#~ msgstr "Niciun produs atribuit"
+
+#~ msgid ""
+#~ "Select products from the left column to assign them to this property "
+#~ "group."
+#~ msgstr ""
+#~ "Selectează produse din coloana din stânga pentru a le atribui acestui "
+#~ "grup de proprietăți."
+
+#~ msgid "Remove from Property Group"
+#~ msgstr "Elimină din grupul de proprietăți"
+
+#~ msgid "Assigned Properties"
+#~ msgstr "Proprietăți atribuite"
+
+#~ msgid "No Properties Assigned"
+#~ msgstr "Nicio proprietate atribuită"
+
+#~ msgid ""
+#~ "Select properties from the left column to assign them to this property "
+#~ "group."
+#~ msgstr ""
+#~ "Selectează proprietăți din coloana din stânga pentru a le atribui acestui "
+#~ "grup de proprietăți."
+
+#~ msgid "Available Products"
+#~ msgstr "Produse disponibile"
+
+#~ msgid "Add to Property Group"
+#~ msgstr "Adaugă în grupul de proprietăți"
+
+#~ msgid "Available Properties"
+#~ msgstr "Proprietăți disponibile"
+
+#~ msgid "Search products..."
+#~ msgstr "Caută produse…"
+
+#~ msgid "Search Properties"
+#~ msgstr "Caută proprietăți"
+
+#~ msgid "Checkbox"
+#~ msgstr "Casetă de bifat"
 
 #~ msgid "Save"
 #~ msgstr "Salvează"
@@ -6525,9 +6681,6 @@ msgstr ""
 
 #~ msgid "All properties are assigned"
 #~ msgstr "Toate proprietățile au fost desemnate"
-
-#~ msgid "Remove properties"
-#~ msgstr "Șterge proprietăți"
 
 #~ msgid "Update properties"
 #~ msgstr "Modifică proprietăți"

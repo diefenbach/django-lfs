@@ -1,25 +1,34 @@
-from typing import Dict, Any, List, Optional, Tuple
+from typing import Dict, Any, List, Optional, Tuple, TypedDict
 from urllib.parse import urlencode
 
 from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
-from django.db.models import Count, Prefetch, Q, QuerySet
+from django.db import transaction
+from django.db.models import Count, Max, Prefetch, Q, QuerySet
 from django.forms import Form
-from django.http import HttpRequest, HttpResponse
+from django.http import HttpRequest, HttpResponse, HttpResponseBadRequest, HttpResponseRedirect, QueryDict
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
-from django.views.generic import UpdateView, CreateView, DeleteView, RedirectView, TemplateView, View
+from django.views.generic import UpdateView, CreateView, DeleteView, RedirectView, TemplateView
 
 from lfs.caching.listeners import invalidate_cache_group_id
-from lfs.catalog.models import Product, Property, PropertyGroup, PropertyOption
+from lfs.catalog.models import (
+    GroupsPropertiesRelation,
+    Product,
+    ProductPropertyValue,
+    Property,
+    PropertyGroup,
+    PropertyOption,
+)
 from lfs.catalog.settings import PROPERTY_NUMBER_FIELD, PROPERTY_SELECT_FIELD, PROPERTY_TEXT_FIELD
 from lfs.core.signals import property_type_changed
 from lfs.core.utils import atof
 from lfs.manage.load_on_scroll import LoadOnScrollMixin, get_page
 from lfs.manage.mixins import BackToProductMixin, DirectDeleteMixin, HtmxRedirectMixin
 from lfs.manage.properties.forms import PropertyAddForm, PropertyDataForm
+from lfs.marketing import product_lists
 
 # The filters of the property list beside the property pages, by the value of its ``show`` parameter.
 PROPERTY_FILTERS: Dict[str, Q] = {
@@ -132,9 +141,17 @@ class PropertyDataView(PermissionRequiredMixin, PropertyNavigationMixin, UpdateV
     help_anchor = "properties-management-data"
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
-        """Adds the field types whose settings the page shows when they are chosen in the form."""
+        """Adds the field types whose settings the page shows when they are chosen in the form, and the options of a
+        select field as they are stored or, after a rejected save, as they were sent."""
         ctx = super().get_context_data(**kwargs)
-        ctx.update({"select_field_type": PROPERTY_SELECT_FIELD, "number_field_type": PROPERTY_NUMBER_FIELD})
+        posted = self.request.POST if self.request.method == "POST" else None
+        ctx.update(
+            {
+                "select_field_type": PROPERTY_SELECT_FIELD,
+                "number_field_type": PROPERTY_NUMBER_FIELD,
+                "option_rows": _option_rows(self.get_property(), posted),
+            }
+        )
         return ctx
 
     def get_success_url(self) -> str:
@@ -142,9 +159,22 @@ class PropertyDataView(PermissionRequiredMixin, PropertyNavigationMixin, UpdateV
         return self.with_next(reverse("lfs_manage_property", kwargs={"id": self.object.pk}))
 
     def form_valid(self, form):
-        """Saves and shows success message."""
-        old_type = self.get_object().type
-        response = super().form_valid(form)
+        """Saves the property and, for a select field that stays one, its options (see ``_save_options``); shows the
+        form again with the error when the options cannot be saved."""
+        stored = self.get_object()
+        old_type = stored.type
+        error: Optional[OptionsError] = None
+        with transaction.atomic():
+            response = super().form_valid(form)
+            if stored.is_select_field and self.object.is_select_field:
+                try:
+                    _save_options(self.object, self.request.POST)
+                except OptionsError as options_error:
+                    transaction.set_rollback(True)
+                    error = options_error
+        if error is not None:
+            form.add_error(None, str(error))
+            return self.form_invalid(form)
 
         # Send signal only when the type changed as all values are deleted.
         if old_type != self.object.type:
@@ -237,129 +267,211 @@ class NoPropertiesView(PermissionRequiredMixin, TemplateView):
     permission_required = "core.manage_shop"
 
 
-class PropertyOptionAddView(PermissionRequiredMixin, BackToProductMixin, RedirectView):
-    """Adds option to property with passed property id, then returns to the property's page, keeping ``next``."""
+class OptionRow(TypedDict):
+    """An option as the Data tab shows it: a stored one (``id``) or a new one staged before saving (``id`` None)."""
 
+    id: Optional[int]
+    name: str
+    price: str
+    removed: bool
+
+
+def _option_rows(property: Property, data: Optional[QueryDict]) -> List[OptionRow]:
+    """The options the Data tab shows: the stored ones, or, after a rejected save (``data``), the options as they were
+    sent, with their names and prices, the marks to remove them and the new ones."""
+    rows: List[OptionRow] = []
+    removed = data.getlist("remove_option") if data is not None else []
+    for option in property.options.all():
+        row: OptionRow = {
+            "id": option.pk,
+            "name": option.name,
+            "price": str(option.price or 0),
+            "removed": str(option.pk) in removed,
+        }
+        if data is not None and f"option-{option.pk}-name" in data:
+            row["name"] = data[f"option-{option.pk}-name"]
+            row["price"] = data.get(f"option-{option.pk}-price", "")
+        rows.append(row)
+    if data is not None:
+        for name, price in zip(data.getlist("new_option_name"), data.getlist("new_option_price")):
+            rows.append({"id": None, "name": name, "price": price, "removed": False})
+    return rows
+
+
+class OptionsError(ValueError):
+    """Raised when the options sent with the Data tab of a select field cannot be saved; nothing has been changed."""
+
+
+def _price(value: str) -> float:
+    """The price of an option as typed (empty is 0). Raises ``OptionsError`` for a value that is no number."""
+    try:
+        return abs(atof(value)) if value.strip() else 0.0
+    except (TypeError, ValueError):
+        raise OptionsError(_("The price of an option must be a number.")) from None
+
+
+def _save_options(property: Property, data: QueryDict) -> None:
+    """Store the options of a select field as sent with the Data tab: the name and price of each stored option
+    (``option-<id>-name``, ``option-<id>-price``), the options to remove (``remove_option``) and the new ones
+    (``new_option_name`` and ``new_option_price``, in pairs), which come last. Removing an option deletes the products'
+    values that have it (listener of its ``pre_delete``), so it needs ``confirmed``. Raises ``OptionsError`` for an
+    empty name, a price that is no number, an option of another property, new names and prices that do not pair up, or
+    an unconfirmed removal."""
+    options = {option.pk: option for option in property.options.all()}
+    removed_values = data.getlist("remove_option")
+    if not all(value.isdigit() and int(value) in options for value in removed_values):
+        raise OptionsError(_("Unknown option."))
+    removed = [int(value) for value in removed_values]
+    new_names, new_prices = data.getlist("new_option_name"), data.getlist("new_option_price")
+    if len(new_names) != len(new_prices):
+        raise OptionsError(_("Unknown option."))
+    if removed and not data.get("confirmed"):
+        raise OptionsError(_("Removing options must be confirmed. Nothing has been saved."))
+    for option_id, option in options.items():
+        if option_id in removed:
+            option.delete()
+            continue
+        if f"option-{option_id}-name" not in data:
+            continue
+        option.name = data[f"option-{option_id}-name"].strip()
+        option.price = _price(data.get(f"option-{option_id}-price", ""))
+        if not option.name:
+            raise OptionsError(_("An option needs a name."))
+        option.save()
+    position = max([o.position for o in options.values()] + [0])
+    for name, price in zip(new_names, new_prices):
+        if not name.strip():
+            raise OptionsError(_("An option needs a name."))
+        position += 10
+        PropertyOption.objects.create(property=property, name=name.strip(), price=_price(price), position=position)
+    for i, option in enumerate(property.options.all()):
+        option.position = (i + 1) * 10
+        option.save()
+    invalidate_cache_group_id("global-properties-version")
+
+
+class PropertyOptionsRemoveConfirmView(PermissionRequiredMixin, TemplateView):
+    """Asks in the large modal to confirm saving the Data tab of a select field while it removes options
+    (``option``), naming how many products lose each as their value. The confirming button submits the tab's form
+    with ``confirmed``."""
+
+    template_name = "manage/property_groups/remove_confirm.html"
     permission_required = "core.manage_shop"
 
-    def post(self, request, *args, **kwargs):
-        property = get_object_or_404(Property, pk=kwargs["property_id"])
-
-        name = request.POST.get("name", "").strip()
-        price_str = request.POST.get("price", "")
-
-        if name:
-            try:
-                price = abs(atof(str(price_str))) if price_str else 0.0
-            except (TypeError, ValueError):
-                price = 0.0
-
-            PropertyOption.objects.create(name=name, price=price, property=property)
-
-            # invalidate global properties version number (all product property caches will be invalidated)
-            invalidate_cache_group_id("global-properties-version")
-
-            messages.success(request, _("Option has been added."))
-        else:
-            messages.error(request, _("Option could not be added. Name is required."))
-
-        return super().post(request, *args, **kwargs)
-
-    def get_redirect_url(self, *args: Any, **kwargs: Any) -> str:
-        """Return the property's page, keeping ``next``."""
-        return self.with_next(reverse("lfs_manage_property", kwargs={"id": kwargs["property_id"]}))
-
-    def _update_positions(self, property):
-        """Updates position of options of given property."""
-        for i, option in enumerate(property.options.all()):
-            option.position = (i + 1) * 10
-            option.save()
-
-
-class PropertyOptionUpdateView(PermissionRequiredMixin, BackToProductMixin, RedirectView):
-    """Updates option of property with passed property id, then returns to the property's page, keeping ``next``."""
-
-    permission_required = "core.manage_shop"
-
-    def post(self, request, *args, **kwargs):
-        property = get_object_or_404(Property, pk=kwargs["property_id"])
-        option_id = request.POST.get("option_id")
-
-        try:
-            option = PropertyOption.objects.get(pk=option_id, property=property)
-        except PropertyOption.DoesNotExist:
-            messages.error(request, _("Option not found."))
-        else:
-            name = request.POST.get("name", "").strip()
-            price_str = request.POST.get("price", "")
-
-            if name:
-                try:
-                    price = abs(atof(str(price_str))) if price_str else 0.0
-                except (TypeError, ValueError):
-                    price = 0.0
-
-                option.name = name
-                option.price = price
-                option.save()
-
-                # invalidate global properties version number (all product property caches will be invalidated)
-                invalidate_cache_group_id("global-properties-version")
-
-                messages.success(request, _("Option has been updated."))
-            else:
-                messages.error(request, _("Option could not be updated. Name is required."))
-
-        return super().post(request, *args, **kwargs)
-
-    def get_redirect_url(self, *args: Any, **kwargs: Any) -> str:
-        """Return the property's page, keeping ``next``."""
-        return self.with_next(reverse("lfs_manage_property", kwargs={"id": kwargs["property_id"]}))
-
-    def _update_positions(self, property):
-        """Updates position of options of given property."""
-        for i, option in enumerate(property.options.all()):
-            option.position = (i + 1) * 10
-            option.save()
-
-
-class PropertyOptionDeleteView(PermissionRequiredMixin, View):
-    """Deletes the option with the given id, renumbers the remaining options and invalidates the property caches.
-
-    Only DELETE: the property page sends it with htmx and replaces the option's row with the empty response.
-    """
-
-    http_method_names = ["delete"]
-    permission_required = "core.manage_shop"
-
-    def delete(self, request: HttpRequest, option_id: int) -> HttpResponse:
-        """Deletes the option and returns an empty response that removes its row."""
-        option = get_object_or_404(PropertyOption, pk=option_id)
-        property = option.property
-        option.delete()
-        self._update_positions(property)
-        # invalidate global properties version number (all product property caches will be invalidated)
-        invalidate_cache_group_id("global-properties-version")
-        return HttpResponse()
-
-    def _update_positions(self, property):
-        """Updates position of options of given property."""
-        for i, option in enumerate(property.options.all()):
-            option.position = (i + 1) * 10
-            option.save()
+    def get_context_data(self, **kwargs: Any) -> Dict[str, Any]:
+        """The removed options with the numbers of products that have them."""
+        ctx = super().get_context_data(**kwargs)
+        property = get_object_or_404(Property, pk=self.kwargs["id"])
+        options = property.options.filter(pk__in=[i for i in self.request.GET.getlist("option") if i.isdigit()])
+        items = [
+            (
+                option.name,
+                ProductPropertyValue.objects.filter(property=property, value=str(option.pk))
+                .values("product")
+                .distinct()
+                .count(),
+            )
+            for option in options
+        ]
+        ctx.update({"mode": "options", "name": property.name, "items": items, "form_id": "property-form"})
+        return ctx
 
 
 class PropertyGroupsView(PermissionRequiredMixin, PropertyNavigationMixin, TemplateView):
-    """Lists the property groups the property belongs to, by name, each linking to its management page. Read-only."""
+    """Property groups tab of a property: the groups offered on the left (found by a search, ``filter``), the
+    property's groups on the right, moved by drag and drop (product-lists.js) and saved at once with the save pill.
+
+    The save pill's form sends the property's groups (``groups``). A group added gets the property at the end of its
+    order. Removing a group deletes the products' values for the property in that group (listener of the relation's
+    ``pre_delete``), so it needs ``confirmed``, which the save pill sends after asking in a modal
+    (PropertyGroupsRemoveConfirmView). Invalid or unknown ids and unconfirmed removals are refused with 400 and
+    nothing is stored."""
 
     permission_required = "core.manage_shop"
     tab_name = "property_groups"
     help_anchor = "properties-management-property-groups"
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
-        """Adds the groups of the property."""
+        """Adds the groups of the property and the other groups, found by the search, by name."""
         ctx = super().get_context_data(**kwargs)
-        ctx["property_groups"] = ctx["property"].groups.order_by("name")
+        property = ctx["property"]
+        search = self.request.GET.get("filter", "").strip()
+        offered = PropertyGroup.objects.exclude(properties=property).order_by("name", "pk")
+        if search:
+            offered = offered.filter(name__icontains=search)
+        ctx.update(
+            {
+                "listed": property.groups.order_by("name", "pk"),
+                "offered": offered,
+                "filter": search,
+                "form_action": self.with_next(self.request.path + self._list_query()),
+            }
+        )
+        return ctx
+
+    def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        """Store the groups sent, then redirect to the tab, keeping the sidebar's search and filter and ``next``."""
+        property = self.get_property()
+        try:
+            group_ids = product_lists.parse_ids(request.POST.getlist("groups"))
+            _save_groups(property, group_ids, bool(request.POST.get("confirmed")))
+        except product_lists.InvalidIds as error:
+            return HttpResponseBadRequest(str(error))
+        messages.success(request, _("The property groups of the property have been saved."))
+        url = reverse("lfs_manage_property_property_groups", kwargs={"id": property.pk})
+        return HttpResponseRedirect(self.with_next(url + self._list_query()))
+
+
+@transaction.atomic
+def _save_groups(property: Property, group_ids: List[int], confirmed: bool) -> None:
+    """Make the property belong to exactly the given groups; in a group it is added to, it comes last. Raises
+    ``InvalidIds`` without changing anything for an unknown group, or when the property is removed from a group
+    without ``confirmed`` (removing deletes the products' values for it in that group)."""
+    known = set(PropertyGroup.objects.filter(pk__in=group_ids).values_list("pk", flat=True))
+    unknown = [i for i in group_ids if i not in known]
+    if unknown:
+        raise product_lists.InvalidIds(f"Unknown property groups: {unknown}")
+    stored = {gp.group_id: gp for gp in GroupsPropertiesRelation.objects.filter(property=property)}
+    removed = [gp for group_id, gp in stored.items() if group_id not in group_ids]
+    if removed and not confirmed:
+        raise product_lists.InvalidIds("Removing property groups must be confirmed")
+    for gp in removed:
+        gp.delete()
+    for group_id in group_ids:
+        if group_id not in stored:
+            last = GroupsPropertiesRelation.objects.filter(group_id=group_id).aggregate(Max("position"))
+            position = (last["position__max"] or 0) + 10
+            GroupsPropertiesRelation.objects.create(group_id=group_id, property=property, position=position)
+
+
+class PropertyGroupsRemoveConfirmView(PermissionRequiredMixin, TemplateView):
+    """Asks in the large modal to confirm saving the Property groups tab of a property while it removes groups
+    (``group``, one or more of the property's), naming how many products lose their value for the property in each.
+    The confirming button submits the tab's form with ``confirmed``."""
+
+    template_name = "manage/property_groups/remove_confirm.html"
+    permission_required = "core.manage_shop"
+
+    def get_context_data(self, **kwargs: Any) -> Dict[str, Any]:
+        """The removed groups with the numbers of the property's values in them."""
+        ctx = super().get_context_data(**kwargs)
+        property = get_object_or_404(Property, pk=self.kwargs["id"])
+        groups = (
+            property.groups.filter(pk__in=[i for i in self.request.GET.getlist("group") if i.isdigit()])
+            .annotate(
+                product_count=Count(
+                    "property_values__product", distinct=True, filter=Q(property_values__property=property)
+                )
+            )
+            .order_by("name")
+        )
+        ctx.update(
+            {
+                "mode": "groups",
+                "name": property.name,
+                "items": [(group.name, group.product_count) for group in groups],
+            }
+        )
         return ctx
 
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS SIMPLIFIED CHINESE\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 10:28+0100\n"
+"POT-Creation-Date: 2026-12-08 10:38+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FRANK FENG <fengxl@tiroxlab.com>\n"
 "Language-Team: GAVIN WU <gavin@tiroxlab.com>\n"
@@ -215,13 +215,15 @@ msgstr "请为%(name)s选择有效的选项。"
 #: manage/templates/manage/products/product_list.html:53
 #: manage/templates/manage/products/tabs/_data.html:42
 #: manage/templates/manage/products/tabs/_variants.html:75
+#: manage/templates/manage/properties/_new_option_row.html:8
+#: manage/templates/manage/properties/_options.html:19
+#: manage/templates/manage/properties/_options.html:30
 #: manage/templates/manage/properties/delete_property.html:19
-#: manage/templates/manage/properties/property.html:227
+#: manage/templates/manage/properties/tabs/_property_groups.html:41
+#: manage/templates/manage/properties/tabs/_property_groups.html:69
 #: manage/templates/manage/property_groups/delete_property_group.html:19
-#: manage/templates/manage/property_groups/tabs/_assigned_products.html:26
-#: manage/templates/manage/property_groups/tabs/_assigned_properties.html:30
-#: manage/templates/manage/property_groups/tabs/_available_products.html:28
-#: manage/templates/manage/property_groups/tabs/_available_properties.html:28
+#: manage/templates/manage/property_groups/tabs/_properties.html:68
+#: manage/templates/manage/property_groups/tabs/_properties.html:107
 #: manage/templates/manage/review_mails/review_mails.html:82
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:19
 #: manage/templates/manage/snippets/product_list_offered.html:20
@@ -348,7 +350,6 @@ msgid "Meta description"
 msgstr "Meta 描述"
 
 #: catalog/models.py:224
-#: manage/templates/manage/property_groups/tabs/_products.html:35
 msgid "Category"
 msgstr "分类"
 
@@ -374,8 +375,6 @@ msgstr "商品唯一的URL名称"
 #: manage/products/forms.py:39 manage/templates/manage/orders/order.html:264
 #: manage/templates/manage/products/delete_product.html:22
 #: manage/templates/manage/products/product_list.html:54
-#: manage/templates/manage/property_groups/tabs/_assigned_products.html:27
-#: manage/templates/manage/property_groups/tabs/_available_products.html:29
 #: manage/templates/manage/snippets/product_list_offered.html:21
 #: manage/templates/manage/snippets/product_list_picked.html:31
 msgid "SKU"
@@ -394,7 +393,10 @@ msgstr "您的商品统一编号"
 #: manage/templates/manage/products/delete_product.html:25
 #: manage/templates/manage/products/product_list.html:57
 #: manage/templates/manage/products/tabs/_variants.html:82
-#: manage/templates/manage/properties/property.html:228
+#: manage/templates/manage/properties/_new_option_row.html:9
+#: manage/templates/manage/properties/_options.html:20
+#: manage/templates/manage/properties/_options.html:35
+#: manage/templates/manage/properties/_options.html:60
 #: manage/templates/manage/review_mails/review_mails.html:86
 #: manage/templates/manage/shipping_methods/tabs/_prices.html:28
 #: order/models.py:72 payment/models.py:76 payment/models.py:125
@@ -447,8 +449,6 @@ msgstr "促销价"
 #: manage/templates/manage/products/_product_rows.html:56
 #: manage/templates/manage/products/delete_product.html:34
 #: manage/templates/manage/products/tabs/_variants.html:66
-#: manage/templates/manage/property_groups/tabs/_assigned_products.html:28
-#: manage/templates/manage/property_groups/tabs/_available_products.html:30
 #: manage/templates/manage/reviews/review_list.html:93
 #: manage/templates/manage/reviews/tabs/_data.html:47
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:22
@@ -698,8 +698,8 @@ msgstr "可配置"
 #: manage/templates/manage/criteria/criteria_table.html:26
 #: manage/templates/manage/products/product_list.html:55
 #: manage/templates/manage/properties/delete_property.html:22
-#: manage/templates/manage/property_groups/tabs/_assigned_properties.html:31
-#: manage/templates/manage/property_groups/tabs/_available_properties.html:29
+#: manage/templates/manage/property_groups/tabs/_properties.html:69
+#: manage/templates/manage/property_groups/tabs/_properties.html:108
 #: payment/models.py:82
 msgid "Type"
 msgstr "类型"
@@ -730,7 +730,6 @@ msgstr "小数位"
 
 #: catalog/models.py:2434
 #: manage/templates/manage/properties/delete_property.html:25
-#: manage/templates/manage/property_groups/tabs/_available_properties.html:30
 msgid "Required"
 msgstr "必须"
 
@@ -744,6 +743,7 @@ msgstr "步长类型"
 #: manage/templates/manage/properties/property.html:91
 #: manage/templates/manage/property_groups/delete_property_group.html:22
 #: manage/templates/manage/property_groups/property_group.html:53
+#: manage/templates/manage/property_groups/tabs/_properties.html:60
 msgid "Properties"
 msgstr "属性"
 
@@ -865,7 +865,6 @@ msgid "List"
 msgstr "列表"
 
 #: catalog/settings.py:64
-#: manage/templates/manage/property_groups/tabs/_properties.html:48
 msgid "Select"
 msgstr "下拉列表"
 
@@ -1190,7 +1189,6 @@ msgid "Owner"
 msgstr "持卡人"
 
 #: customer/models.py:232
-#: manage/templates/manage/property_groups/tabs/_properties.html:47
 #: manage/templates/manage/voucher/tabs/_vouchers.html:87
 msgid "Number"
 msgstr "号码"
@@ -1995,7 +1993,7 @@ msgstr "显示值"
 msgid "Removing a property group must be confirmed. Nothing has been saved."
 msgstr "移除属性组需要确认。未保存任何内容。"
 
-#: manage/products/views.py:1572 manage/property_groups/views.py:361
+#: manage/products/views.py:1572
 msgid "Properties have been updated."
 msgstr "属性已被更新。"
 
@@ -2003,67 +2001,75 @@ msgstr "属性已被更新。"
 msgid "Invalid filter data."
 msgstr "筛选数据无效。"
 
-#: manage/properties/views.py:157
+#: manage/properties/views.py:187
 msgid "Property has been saved."
 msgstr "属性已保存。"
 
-#: manage/properties/views.py:174
+#: manage/properties/views.py:204
 msgid "Property has been created."
 msgstr "属性已创建。"
 
-#: manage/properties/views.py:213
+#: manage/properties/views.py:243
 msgid "Property has been deleted."
 msgstr "属性已被删除。"
 
-#: manage/properties/views.py:262
-msgid "Option has been added."
-msgstr "选项已被添加。"
+#: manage/properties/views.py:310
+msgid "The price of an option must be a number."
+msgstr ""
 
-#: manage/properties/views.py:264
-msgid "Option could not be added. Name is required."
-msgstr "无法添加选项，名称为必填项。"
+#: manage/properties/views.py:323 manage/properties/views.py:327
+#, fuzzy
+#| msgid "No options."
+msgid "Unknown option."
+msgstr "没有选项。"
 
-#: manage/properties/views.py:291
-msgid "Option not found."
-msgstr "未找到选项。"
+#: manage/properties/views.py:329
+#, fuzzy
+#| msgid "Removing a property group must be confirmed. Nothing has been saved."
+msgid "Removing options must be confirmed. Nothing has been saved."
+msgstr "移除属性组需要确认。未保存任何内容。"
 
-#: manage/properties/views.py:309
-msgid "Option has been updated."
-msgstr "选项已更新。"
+#: manage/properties/views.py:339 manage/properties/views.py:344
+msgid "An option needs a name."
+msgstr ""
 
-#: manage/properties/views.py:311
-msgid "Option could not be updated. Name is required."
-msgstr "无法更新选项，名称为必填项。"
+#: manage/properties/views.py:420
+#, fuzzy
+#| msgid "The products of the category have been saved."
+msgid "The property groups of the property have been saved."
+msgstr "分类的商品已保存。"
 
-#: manage/property_groups/views.py:160
+#: manage/property_groups/views.py:172
 msgid "Property group has been saved."
 msgstr "属性组已被保存。"
 
-#: manage/property_groups/views.py:203
-msgid "Products have been assigned."
-msgstr "商品已被分配。"
+#: manage/property_groups/views.py:204
+#, fuzzy
+#| msgid "The products of the category have been saved."
+msgid "The products of the property group have been saved."
+msgstr "分类的商品已保存。"
 
-#: manage/property_groups/views.py:226
-msgid "Products have been removed."
-msgstr "商品已被移除。"
+#: manage/property_groups/views.py:221
+#, fuzzy
+#| msgid "Products of this category"
+msgid "Products of this property group"
+msgstr "此分类的商品"
 
-#: manage/property_groups/views.py:348
-msgid "Properties have been assigned."
-msgstr "属性已被分配。"
+#: manage/property_groups/views.py:252
+#, fuzzy
+#| msgid "The products of the category have been saved."
+msgid "The properties of the property group have been saved."
+msgstr "分类的商品已保存。"
 
-#: manage/property_groups/views.py:382
-msgid "Properties have been removed."
-msgstr "属性已被移除。"
-
-#: manage/property_groups/views.py:439
+#: manage/property_groups/views.py:373
 msgid "Property group has been created."
 msgstr "属性组已创建。"
 
-#: manage/property_groups/views.py:473
+#: manage/property_groups/views.py:407
 msgid "Property group has been deleted."
 msgstr "属性组已被删除。"
 
-#: manage/property_groups/views.py:501
+#: manage/property_groups/views.py:428
 msgid "The Property groups have been sorted."
 msgstr "属性组已排序。"
 
@@ -2316,6 +2322,7 @@ msgstr "添加菜单"
 #: manage/templates/manage/properties/delete_property.html:45
 #: manage/templates/manage/property_groups/add_property_group.html:12
 #: manage/templates/manage/property_groups/delete_property_group.html:36
+#: manage/templates/manage/property_groups/remove_confirm.html:72
 #: manage/templates/manage/reviews/delete_review.html:47
 #: manage/templates/manage/shipping_methods/add_shipping_method.html:19
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:46
@@ -2452,6 +2459,7 @@ msgid "Products Overview"
 msgstr "商品概况"
 
 #: manage/templates/manage/base.html:95
+#: manage/templates/manage/properties/tabs/_property_groups.html:33
 #: manage/templates/manage/property_groups/property_group.html:11
 #: manage/templates/manage/property_groups/property_group.html:70
 msgid "Property Groups"
@@ -2832,6 +2840,9 @@ msgstr "移动标准（Alt+上/下箭头）"
 #: manage/templates/manage/products/tabs/_variant_row.html:27
 #: manage/templates/manage/products/tabs/_variants_local_property.html:22
 #: manage/templates/manage/products/tabs/_variants_local_property_option.html:28
+#: manage/templates/manage/properties/_new_option_row.html:11
+#: manage/templates/manage/properties/tabs/_property_group_row.html:14
+#: manage/templates/manage/property_groups/tabs/_property_row.html:14
 #: manage/templates/manage/snippets/product_list_row.html:21
 msgid "New"
 msgstr "新"
@@ -2842,6 +2853,9 @@ msgstr "新"
 #: manage/templates/manage/products/tabs/_variant_row.html:52
 #: manage/templates/manage/products/tabs/_variants_local_property.html:25
 #: manage/templates/manage/products/tabs/_variants_local_property_option.html:30
+#: manage/templates/manage/properties/_options.html:38
+#: manage/templates/manage/properties/tabs/_property_group_row.html:15
+#: manage/templates/manage/property_groups/tabs/_property_row.html:15
 #: manage/templates/manage/snippets/product_list_row.html:22
 #: manage/templates/manage/snippets/sortable_item_remove.html:6
 msgid "Will be removed"
@@ -2858,6 +2872,8 @@ msgstr "移除标准"
 #: manage/templates/manage/products/tabs/_variant_row.html:74
 #: manage/templates/manage/products/tabs/_variants_local_property.html:29
 #: manage/templates/manage/products/tabs/_variants_local_property_option.html:36
+#: manage/templates/manage/properties/_options.html:41
+#: manage/templates/manage/properties/_options.html:42
 #: manage/templates/manage/snippets/sortable_item_remove.html:12
 msgid "Undo"
 msgstr "撤销"
@@ -3314,6 +3330,7 @@ msgstr "插入"
 
 #: manage/templates/manage/image_browser/image_browser_modal.html:44
 #: manage/templates/manage/products/_sidebar_products.html:14
+#: manage/templates/manage/property_groups/tabs/_properties.html:87
 #: manage/templates/manage/snippets/product_list_offered.html:43
 #: manage/templates/manage/snippets/product_list_picked.html:47
 msgid "Loading..."
@@ -3958,7 +3975,6 @@ msgid "Delete Product"
 msgstr "删除商品"
 
 #: manage/templates/manage/products/_sidebar_products.html:8
-#: manage/templates/manage/property_groups/tabs/_available_product_rows.html:32
 #: manage/templates/manage/snippets/product_list_offered.html:32
 msgid "No products found."
 msgstr "未找到所需商品"
@@ -4014,7 +4030,6 @@ msgid "Create Your First Product"
 msgstr "创建第一个商品"
 
 #: manage/templates/manage/products/product.html:52
-#: manage/templates/manage/property_groups/tabs/_products.html:29
 #: manage/templates/manage/snippets/product_list_filters.html:26
 msgid "Search products"
 msgstr "搜索商品"
@@ -4051,6 +4066,7 @@ msgstr "没有已保存的值"
 
 #: manage/templates/manage/products/remove_property_group.html:26
 #: manage/templates/manage/products/tabs/_variants.html:129
+#: manage/templates/manage/property_groups/remove_confirm.html:70
 #: manage/templates/manage/snippets/sortable_items_confirm.html:23
 msgid "Save and remove"
 msgstr "保存并移除"
@@ -4151,6 +4167,8 @@ msgid "Add property group"
 msgstr "添加属性组"
 
 #: manage/templates/manage/products/tabs/_properties.html:17
+#: manage/templates/manage/properties/tabs/_property_groups.html:14
+#: manage/templates/manage/properties/tabs/_property_groups.html:22
 #: manage/templates/manage/property_groups/property_group.html:28
 msgid "Search property groups"
 msgstr "搜索属性组"
@@ -4329,6 +4347,24 @@ msgstr ""
 msgid "Move option (Alt+Arrow up/down)"
 msgstr "移动标准（Alt+上/下箭头）"
 
+#: manage/templates/manage/properties/_new_option_row.html:13
+#: manage/templates/manage/properties/_options.html:41
+#: manage/templates/manage/properties/_options.html:42
+msgid "Delete option"
+msgstr "删除属性项"
+
+#: manage/templates/manage/properties/_options.html:11
+msgid "Select field options"
+msgstr "列表项"
+
+#: manage/templates/manage/properties/_options.html:56
+msgid "Option name"
+msgstr "选项名称"
+
+#: manage/templates/manage/properties/_options.html:64
+msgid "Add"
+msgstr "添加"
+
 #: manage/templates/manage/properties/add_property.html:4
 #: manage/templates/manage/properties/add_property.html:15
 #: manage/templates/manage/properties/property.html:102
@@ -4364,7 +4400,7 @@ msgid "Add Your First Property"
 msgstr "创建第一个属性"
 
 #: manage/templates/manage/properties/property.html:28
-#: manage/templates/manage/property_groups/tabs/_properties.html:29
+#: manage/templates/manage/property_groups/tabs/_properties.html:27
 msgid "Search properties"
 msgstr "搜索属性"
 
@@ -4418,13 +4454,14 @@ msgid_plural "%(counter)s groups"
 msgstr[0] "%(counter)s 个组"
 
 #: manage/templates/manage/properties/property.html:75
+#: manage/templates/manage/property_groups/remove_confirm.html:28
 #, python-format
 msgid "%(counter)s product"
 msgid_plural "%(counter)s products"
 msgstr[0] "%(counter)s 个商品"
 
 #: manage/templates/manage/properties/property.html:79
-#: manage/templates/manage/property_groups/tabs/_available_property_rows.html:32
+#: manage/templates/manage/property_groups/tabs/_properties.html:77
 msgid "No properties found."
 msgstr "未找到属性。"
 
@@ -4444,35 +4481,6 @@ msgstr "数字字段属性"
 msgid "Step Properties"
 msgstr "步长属性"
 
-#: manage/templates/manage/properties/property.html:222
-msgid "Select field options"
-msgstr "列表项"
-
-#: manage/templates/manage/properties/property.html:241
-msgid "Option name"
-msgstr "选项名称"
-
-#: manage/templates/manage/properties/property.html:253
-msgid "Add"
-msgstr "添加"
-
-#: manage/templates/manage/properties/property.html:280
-msgid "Save option"
-msgstr "保存选项"
-
-#: manage/templates/manage/properties/property.html:285
-#: manage/templates/manage/properties/property.html:286
-msgid "Delete option"
-msgstr "删除属性项"
-
-#: manage/templates/manage/properties/property.html:288
-msgid "Do you really want to delete this option?"
-msgstr "您确认要删除该项吗？"
-
-#: manage/templates/manage/properties/property.html:299
-msgid "No options defined yet. Add options above."
-msgstr "尚未定义选项，请在上方添加选项。"
-
 #: manage/templates/manage/properties/tabs/_products.html:4
 msgid "The products that have this property through their property groups."
 msgstr "通过属性组拥有此属性的商品。"
@@ -4481,9 +4489,25 @@ msgstr "通过属性组拥有此属性的商品。"
 msgid "No product has this property."
 msgstr "没有商品拥有此属性。"
 
-#: manage/templates/manage/properties/tabs/_property_groups.html:13
-msgid "This property is in no property group."
-msgstr "此属性不属于任何属性组。"
+#: manage/templates/manage/properties/tabs/_property_groups.html:40
+#: manage/templates/manage/properties/tabs/_property_groups.html:68
+#: manage/templates/manage/property_groups/tabs/_properties.html:67
+#: manage/templates/manage/property_groups/tabs/_properties.html:106
+#: manage/templates/manage/snippets/product_list_offered.html:19
+#: manage/templates/manage/snippets/product_list_picked.html:29
+msgid "Sort"
+msgstr "排序"
+
+#: manage/templates/manage/properties/tabs/_property_groups.html:49
+#: manage/templates/manage/property_groups/property_group.html:58
+msgid "No property groups found."
+msgstr "未找到属性组。"
+
+#: manage/templates/manage/properties/tabs/_property_groups.html:61
+#, fuzzy
+#| msgid "Property group has been created."
+msgid "Property groups of this property"
+msgstr "属性组已创建。"
 
 #: manage/templates/manage/property_groups/add_property_group.html:4
 #: manage/templates/manage/property_groups/add_property_group.html:10
@@ -4527,103 +4551,130 @@ msgstr "筛选属性组"
 msgid "Without properties"
 msgstr "没有属性"
 
-#: manage/templates/manage/property_groups/property_group.html:58
-msgid "No property groups found."
-msgstr "未找到属性组。"
+#: manage/templates/manage/property_groups/remove_confirm.html:11
+#, fuzzy
+#| msgid "Remove criterion"
+msgid "Remove options"
+msgstr "移除标准"
 
-#: manage/templates/manage/property_groups/tabs/_assigned_products.html:14
-msgid "Assigned Products"
-msgstr "已分配的商品"
+#: manage/templates/manage/property_groups/remove_confirm.html:11
+#, fuzzy
+#| msgid "Remove property groups"
+msgid "Remove property from groups"
+msgstr "移除属性组"
 
-#: manage/templates/manage/property_groups/tabs/_assigned_products.html:63
-msgid "No Products Assigned"
-msgstr "未分配商品"
+#: manage/templates/manage/property_groups/remove_confirm.html:11
+#, fuzzy
+#| msgid "Remove property groups"
+msgid "Remove properties"
+msgstr "移除属性组"
 
-#: manage/templates/manage/property_groups/tabs/_assigned_products.html:64
-msgid ""
-"Select products from the left column to assign them to this property group."
-msgstr "请在左侧栏中选择商品，将其分配给此属性组。"
+#: manage/templates/manage/property_groups/remove_confirm.html:11
+#, fuzzy
+#| msgid "Related products"
+msgid "Remove products"
+msgstr "相关商品"
 
-#: manage/templates/manage/property_groups/tabs/_assigned_products.html:72
-#: manage/templates/manage/property_groups/tabs/_assigned_properties.html:72
-msgid "Remove from Property Group"
-msgstr "从属性组移除"
+#: manage/templates/manage/property_groups/remove_confirm.html:16
+#, python-format
+msgid "These options of “%(name)s” will be deleted when saving:"
+msgstr ""
 
-#: manage/templates/manage/property_groups/tabs/_assigned_properties.html:17
-msgid "Assigned Properties"
-msgstr "已分配的属性"
+#: manage/templates/manage/property_groups/remove_confirm.html:18
+#, python-format
+msgid "“%(name)s” will be removed from these groups when saving:"
+msgstr ""
 
-#: manage/templates/manage/property_groups/tabs/_assigned_properties.html:29
-#: manage/templates/manage/snippets/product_list_offered.html:19
-#: manage/templates/manage/snippets/product_list_picked.html:29
-msgid "Sort"
-msgstr "排序"
+#: manage/templates/manage/property_groups/remove_confirm.html:20
+#, python-format
+msgid "These properties will be removed from “%(name)s” when saving:"
+msgstr ""
 
-#: manage/templates/manage/property_groups/tabs/_assigned_properties.html:62
-msgid "No Properties Assigned"
-msgstr "未分配属性"
+#: manage/templates/manage/property_groups/remove_confirm.html:22
+#, python-format
+msgid "These products will be removed from “%(name)s” when saving:"
+msgstr ""
 
-#: manage/templates/manage/property_groups/tabs/_assigned_properties.html:63
-msgid ""
-"Select properties from the left column to assign them to this property group."
-msgstr "请在左侧栏中选择属性，将其分配给此属性组。"
+#: manage/templates/manage/property_groups/remove_confirm.html:30
+#, python-format
+msgid "%(counter)s of them loses its values for the properties of this group"
+msgid_plural ""
+"%(counter)s of them lose their values for the properties of this group"
+msgstr[0] ""
 
-#: manage/templates/manage/property_groups/tabs/_available_products.html:15
-msgid "Available Products"
-msgstr "可选商品"
+#: manage/templates/manage/property_groups/remove_confirm.html:32
+msgid "none of them has values for the properties of this group"
+msgstr ""
 
-#: manage/templates/manage/property_groups/tabs/_available_products.html:43
-#: manage/templates/manage/property_groups/tabs/_available_properties.html:43
-msgid "Add to Property Group"
-msgstr "添加到属性组"
+#: manage/templates/manage/property_groups/remove_confirm.html:41
+#, fuzzy, python-format
+#| msgid "%(count)s product is out of stock"
+#| msgid_plural "%(count)s products are out of stock"
+msgid "%(counter)s product loses this option as its value"
+msgid_plural "%(counter)s products lose this option as their value"
+msgstr[0] "%(count)s 个商品缺货"
 
-#: manage/templates/manage/property_groups/tabs/_available_properties.html:15
-msgid "Available Properties"
-msgstr "可选属性"
+#: manage/templates/manage/property_groups/remove_confirm.html:43
+#, fuzzy
+#| msgid "Products change their manufacturer"
+msgid "no products have it as their value"
+msgstr "商品更换生产商"
 
-#: manage/templates/manage/property_groups/tabs/_products.html:13
-#: manage/templates/manage/snippets/product_list_filters.html:16
-msgid "Search Products"
-msgstr "搜索商品"
+#: manage/templates/manage/property_groups/remove_confirm.html:47
+msgid "loses its values for the properties of this group"
+msgstr ""
 
-#: manage/templates/manage/property_groups/tabs/_products.html:19
-msgid "Search products..."
-msgstr "搜索商品…"
+#: manage/templates/manage/property_groups/remove_confirm.html:49
+msgid "has no values for the properties of this group"
+msgstr ""
 
-#: manage/templates/manage/property_groups/tabs/_products.html:45
-#: manage/templates/manage/snippets/product_list_filters.html:40
-msgid "All Categories"
-msgstr "所有分类"
+#: manage/templates/manage/property_groups/remove_confirm.html:54
+#, python-format
+msgid "%(counter)s product loses its value for “%(name)s”"
+msgid_plural "%(counter)s products lose their value for “%(name)s”"
+msgstr[0] ""
 
-#: manage/templates/manage/property_groups/tabs/_products.html:46
-#: manage/templates/manage/snippets/product_list_filters.html:41
-msgid "No Category"
-msgstr "无分类"
+#: manage/templates/manage/property_groups/remove_confirm.html:56
+#, fuzzy, python-format
+#| msgid "%(count)s product is out of stock"
+#| msgid_plural "%(count)s products are out of stock"
+msgid "%(counter)s product loses its value for it"
+msgid_plural "%(counter)s products lose their value for it"
+msgstr[0] "%(count)s 个商品缺货"
 
-#: manage/templates/manage/property_groups/tabs/_properties.html:13
-msgid "Search Properties"
-msgstr "搜索属性"
+#: manage/templates/manage/property_groups/remove_confirm.html:60
+msgid "no products have a value for it"
+msgstr ""
 
-#: manage/templates/manage/property_groups/tabs/_properties.html:19
+#: manage/templates/manage/property_groups/remove_confirm.html:66
+#, fuzzy
+#| msgid "Price cannot be negative"
+msgid "This cannot be undone."
+msgstr "价格不能为负数"
+
+#: manage/templates/manage/property_groups/tabs/_products.html:6
+#, fuzzy
+#| msgid "Search the products of this category"
+msgid "Search the products of this property group"
+msgstr "搜索此分类的商品"
+
+#: manage/templates/manage/property_groups/tabs/_properties.html:17
 msgid "Search properties..."
 msgstr "搜索属性…"
 
-#: manage/templates/manage/property_groups/tabs/_properties.html:35
+#: manage/templates/manage/property_groups/tabs/_properties.html:40
 msgid "Property Type"
 msgstr "属性类型"
 
-#: manage/templates/manage/property_groups/tabs/_properties.html:45
+#: manage/templates/manage/property_groups/tabs/_properties.html:41
 msgid "All Types"
 msgstr "所有类型"
 
-#: manage/templates/manage/property_groups/tabs/_properties.html:46
-#: page/models.py:22 portlet/models/text.py:14
-msgid "Text"
-msgstr "文本"
-
-#: manage/templates/manage/property_groups/tabs/_properties.html:49
-msgid "Checkbox"
-msgstr "复选框"
+#: manage/templates/manage/property_groups/tabs/_properties.html:99
+#, fuzzy
+#| msgid "This property is in no property group."
+msgid "Properties of this property group"
+msgstr "此属性不属于任何属性组。"
 
 #: manage/templates/manage/review_mails/review_mails.html:28
 msgid "There are"
@@ -4867,6 +4918,18 @@ msgstr ""
 "\n"
 "                    第 %(current)s 页，共 %(total)s 页\n"
 "                    "
+
+#: manage/templates/manage/snippets/product_list_filters.html:16
+msgid "Search Products"
+msgstr "搜索商品"
+
+#: manage/templates/manage/snippets/product_list_filters.html:40
+msgid "All Categories"
+msgstr "所有分类"
+
+#: manage/templates/manage/snippets/product_list_filters.html:41
+msgid "No Category"
+msgstr "无分类"
 
 #: manage/templates/manage/snippets/product_list_filters.html:64
 msgid "Only active products"
@@ -5518,6 +5581,10 @@ msgstr "在网站上查看"
 msgid "Short text"
 msgstr "简短文本"
 
+#: page/models.py:22 portlet/models/text.py:14
+msgid "Text"
+msgstr "文本"
+
 #: payment/models.py:73
 msgid "note"
 msgstr "留言"
@@ -5784,30 +5851,6 @@ msgstr "请输入 URL（https://…）、商城内的路径（/page/…）或带
 #~ msgid "Attachment has been deleted."
 #~ msgstr "附件已被删除。"
 
-#~ msgid "Files have been deleted successfully."
-#~ msgstr "文件已删除。"
-
-#~ msgid "Select all"
-#~ msgstr "全选"
-
-#~ msgid "Select attachment"
-#~ msgstr "选择附件"
-
-#~ msgid "Save Changes"
-#~ msgstr "保存更改"
-
-#~ msgid "Delete Selected Attachments"
-#~ msgstr "删除所选附件"
-
-#~ msgid "Delete Selected Images"
-#~ msgstr "删除所选图片"
-
-#~ msgid "Select file"
-#~ msgstr "选择文件"
-
-#~ msgid "Delete Selected Files"
-#~ msgstr "删除所选文件"
-
 #~ msgid "Variants have been deleted."
 #~ msgstr "衍生商品被删除。"
 
@@ -5829,8 +5872,32 @@ msgstr "请输入 URL（https://…）、商城内的路径（/page/…）或带
 #~ msgid "Invalid property."
 #~ msgstr "无效的属性。"
 
+#~ msgid "Option has been added."
+#~ msgstr "选项已被添加。"
+
 #~ msgid "Option has been deleted."
 #~ msgstr "选项已删除。"
+
+#~ msgid "Files have been deleted successfully."
+#~ msgstr "文件已删除。"
+
+#~ msgid "Do you really want to resend this order?"
+#~ msgstr "您确认要重发该订单吗？"
+
+#~ msgid "Select all"
+#~ msgstr "全选"
+
+#~ msgid "Select attachment"
+#~ msgstr "选择附件"
+
+#~ msgid "Save Changes"
+#~ msgstr "保存更改"
+
+#~ msgid "Delete Selected Attachments"
+#~ msgstr "删除所选附件"
+
+#~ msgid "Delete Selected Images"
+#~ msgstr "删除所选图片"
 
 #~ msgid "Please go to the variants to assign property values."
 #~ msgstr "请给衍生商品分配属性值。"
@@ -5844,6 +5911,9 @@ msgstr "请输入 URL（https://…）、商城内的路径（/page/…）或带
 #~ msgid "Do you really want to delete this property and all its options?"
 #~ msgstr "您确认要删除该属性及所属项吗？"
 
+#~ msgid "Do you really want to delete this option?"
+#~ msgstr "您确认要删除该项吗？"
+
 #~ msgid "No options."
 #~ msgstr "没有选项。"
 
@@ -5853,11 +5923,90 @@ msgstr "请输入 URL（https://…）、商城内的路径（/page/…）或带
 #~ msgid "Change variant display type"
 #~ msgstr "保存"
 
-#~ msgid "Do you really want to resend this order?"
-#~ msgstr "您确认要重发该订单吗？"
+#~ msgid "Select file"
+#~ msgstr "选择文件"
+
+#~ msgid "Delete Selected Files"
+#~ msgstr "删除所选文件"
 
 #~ msgid "Do you really want to delete the selected vouchers?"
 #~ msgstr "确定要删除所选优惠券吗？"
+
+#~ msgid "This property is in no property group."
+#~ msgstr "此属性不属于任何属性组。"
+
+#~ msgid "Option could not be added. Name is required."
+#~ msgstr "无法添加选项，名称为必填项。"
+
+#~ msgid "Option not found."
+#~ msgstr "未找到选项。"
+
+#~ msgid "Option has been updated."
+#~ msgstr "选项已更新。"
+
+#~ msgid "Option could not be updated. Name is required."
+#~ msgstr "无法更新选项，名称为必填项。"
+
+#~ msgid "Products have been assigned."
+#~ msgstr "商品已被分配。"
+
+#~ msgid "Products have been removed."
+#~ msgstr "商品已被移除。"
+
+#~ msgid "Properties have been assigned."
+#~ msgstr "属性已被分配。"
+
+#~ msgid "Properties have been removed."
+#~ msgstr "属性已被移除。"
+
+#~ msgid "Save option"
+#~ msgstr "保存选项"
+
+#~ msgid "No options defined yet. Add options above."
+#~ msgstr "尚未定义选项，请在上方添加选项。"
+
+#~ msgid "Assigned Products"
+#~ msgstr "已分配的商品"
+
+#~ msgid "No Products Assigned"
+#~ msgstr "未分配商品"
+
+#~ msgid ""
+#~ "Select products from the left column to assign them to this property "
+#~ "group."
+#~ msgstr "请在左侧栏中选择商品，将其分配给此属性组。"
+
+#~ msgid "Remove from Property Group"
+#~ msgstr "从属性组移除"
+
+#~ msgid "Assigned Properties"
+#~ msgstr "已分配的属性"
+
+#~ msgid "No Properties Assigned"
+#~ msgstr "未分配属性"
+
+#~ msgid ""
+#~ "Select properties from the left column to assign them to this property "
+#~ "group."
+#~ msgstr "请在左侧栏中选择属性，将其分配给此属性组。"
+
+#~ msgid "Available Products"
+#~ msgstr "可选商品"
+
+#~ msgid "Add to Property Group"
+#~ msgstr "添加到属性组"
+
+#~ msgid "Available Properties"
+#~ msgstr "可选属性"
+
+#~ msgid "Search products..."
+#~ msgstr "搜索商品…"
+
+#~ msgid "Search Properties"
+#~ msgstr "搜索属性"
+
+#~ msgid "Checkbox"
+#~ msgstr "复选框"
 
 #~ msgid "Save"
 #~ msgstr "保存"

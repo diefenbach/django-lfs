@@ -61,20 +61,39 @@ Products tab
 ------------
 
 .. image:: /images/manage_property_group_products.png
-   :alt: The Products tab of a property group
+   :alt: The Products tab of a property group: the products on the left, the products of the group on the right
 
-The products of the group get all its properties.
+This tab puts products into the group and takes them out: the products on the left, the products of the group on the
+right. The products of the group get all its properties.
+
+Select products
+    Click a row to select it. Ctrl+click (Cmd+click on a Mac) adds a row to the selection or removes it from it;
+    Shift+click selects all rows from the row clicked last to this one. A double click on a row opens the product.
 
 Add products
-    In the section ``Available Products`` (searchable by name, filtered by category) select the products
-    and click ``Add to Property Group``. More products load while you scroll down.
+    In the section ``Products`` (searchable by name or SKU, filtered by a category, which can be searched by name, and,
+    with ``Only active products``, which is on at first, limited to active products; more products load as you scroll
+    down) select the products and drag them into the products of the group on the right. They go to the top, marked
+    ``New``.
 
 Remove products
-    In the section ``Assigned Products`` select the products and click ``Remove from Property Group``.
+    Select products in ``Products of this property group`` and drag them to the products on the left. They go to the
+    top of the products, marked ``Will be removed``.
+
+Products of this property group
+    The list is sorted by name. More products load as you scroll down, and the search above the list finds them by
+    name or SKU.
+
+Save
+    Changes take effect only with ``Save``, which appears at the bottom as soon as something has changed; ``Cancel``
+    brings back the stored products. Saving changes only the products you moved, also when not all products of the
+    group have been loaded. When products are removed, ``Save`` first asks in a dialog that names each product and
+    says whether it loses values (with many products, how many of them do); ``Save and remove`` saves, ``Cancel``
+    goes back to the tab with the changes kept.
 
     .. warning::
 
-        The values of the group's properties on these products get lost.
+        The values of the group's properties on the removed products get lost. This cannot be undone.
 
 .. _property_groups_management_properties:
 
@@ -84,21 +103,32 @@ Properties tab
 --------------
 
 .. image:: /images/manage_property_group_properties.png
-   :alt: The Properties tab of a property group
+   :alt: The Properties tab of a property group: the properties on the left, those of the group on the right
+
+This tab puts properties into the group, sorts them and takes them out: the properties on the left, the properties
+of the group on the right, in the order the shop shows them. Rows are selected as on the ``Products`` tab, and a
+double click opens the property.
 
 Add properties
-    In the section ``Available Properties`` (searchable by name, filtered by type) select the properties and click
-    ``Add to Property Group``. More properties load while you scroll down.
+    In the section ``Properties`` (searchable by name, filtered by type; more properties load as you scroll down)
+    select the properties and drag them into the properties of the group, to the place where they belong (below the
+    last row for the end). They are marked ``New``.
 
 Sort properties
-    Drag a property in the section ``Assigned Properties`` by its handle in the ``Sort`` column.
+    Drag properties within ``Properties of this property group`` to their new place.
 
 Remove properties
-    In the section ``Assigned Properties`` select the properties and click ``Remove from Property Group``.
+    Select properties in ``Properties of this property group`` and drag them to the properties on the left. They go
+    to the top there, marked ``Will be removed``.
+
+Save
+    Changes take effect only with ``Save``; ``Cancel`` brings back the stored properties and their order. When
+    properties are removed, ``Save`` first asks in a dialog that names each property with the number of products that
+    lose their value for it; ``Save and remove`` saves, ``Cancel`` goes back to the tab with the changes kept.
 
     .. warning::
 
-        The values of the removed properties on the group's products get lost.
+        The values of the removed properties on the group's products get lost. This cannot be undone.
 
 The values of the properties are entered per product, on the :ref:`Properties tab of the product
 <products_management_properties>`.
