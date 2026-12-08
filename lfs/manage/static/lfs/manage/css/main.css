@@ -774,6 +774,69 @@ tr.indented td:nth-child(2) {
   mask-image: linear-gradient(to bottom, #000 70%, transparent);
 }
 
+[data-sort-handle] {
+  opacity: 0.35;
+  transition: opacity 0.15s;
+}
+
+[data-sort-item]:hover > * > [data-sort-handle],
+[data-sort-item]:hover > td > [data-sort-handle],
+[data-sort-handle]:focus-visible {
+  opacity: 1;
+}
+
+.local-property-options > tbody > tr > td {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.local-property-options > tbody > tr:last-child > td {
+  border-bottom-width: 0;
+}
+
+.local-property-options > tbody > tr:hover > td,
+.variants > tr:hover > td {
+  background-color: var(--bs-tertiary-bg);
+}
+
+.local-property-options > tbody > tr:hover > td:first-child,
+.variants > tr:hover > td:first-child {
+  box-shadow: inset 3px 0 0 var(--bs-border-color);
+}
+
+.is-removed [data-removable-name],
+tr.is-removed > td > * {
+  opacity: 0.5;
+}
+
+.is-removed [data-removable-name] {
+  text-decoration: line-through;
+}
+
+tr.is-removed > td > [data-remove-toggle],
+tr.is-removed > td > .input-group + [data-removed-badge] {
+  opacity: 1;
+}
+
+[data-sortable-items] [data-item] {
+  cursor: grab;
+}
+[data-sortable-items] [data-item] input,
+[data-sortable-items] [data-item] textarea {
+  cursor: auto;
+}
+
+[data-sortable-items] .lfs-item-ghost {
+  opacity: 0.4;
+}
+
+[data-sortable-items] [data-item].is-removed img,
+[data-sortable-items] [data-item].is-removed input,
+[data-sortable-items] [data-item].is-removed textarea,
+[data-sortable-items] [data-item].is-removed .bi-file-earmark {
+  opacity: 0.5;
+}
+
 .image-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
@@ -831,47 +894,3 @@ tr.indented td:nth-child(2) {
 }
 
 /*# sourceMappingURL=main.css.map */
-
-[data-sort-handle] {
-  opacity: 0.35;
-  transition: opacity 0.15s;
-}
-
-[data-sort-item]:hover > * > [data-sort-handle],
-[data-sort-item]:hover > td > [data-sort-handle],
-[data-sort-handle]:focus-visible {
-  opacity: 1;
-}
-
-.local-property-options > tbody > tr > td {
-  padding-top: 0.5rem;
-  padding-bottom: 0.5rem;
-}
-
-.local-property-options > tbody > tr:last-child > td {
-  border-bottom-width: 0;
-}
-
-.local-property-options > tbody > tr:hover > td,
-.variants > tr:hover > td {
-  background-color: var(--bs-tertiary-bg);
-}
-
-.local-property-options > tbody > tr:hover > td:first-child,
-.variants > tr:hover > td:first-child {
-  box-shadow: inset 3px 0 0 var(--bs-border-color);
-}
-
-.is-removed [data-removable-name],
-tr.is-removed > td > * {
-  opacity: 0.5;
-}
-
-.is-removed [data-removable-name] {
-  text-decoration: line-through;
-}
-
-tr.is-removed > td > [data-remove-toggle],
-tr.is-removed > td > .input-group + [data-removed-badge] {
-  opacity: 1;
-}

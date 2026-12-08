@@ -90,42 +90,18 @@ def test_manager_deletes_static_block(manager_page: Page, static_block: StaticBl
     assert not StaticBlock.objects.exists()
 
 
-def test_select_all_selects_and_reflects_every_file(manager_page: Page, static_block_with_files: StaticBlock) -> None:
-    manager_page.goto(f"/manage/static-block/{static_block_with_files.id}/files/")
-    select_all = manager_page.get_by_label("Select all")
-    files = manager_page.get_by_label("Select file")
-    expect(files).to_have_count(3)
-
-    select_all.check()
-    for i in range(3):
-        expect(files.nth(i)).to_be_checked()
-
-    files.first.uncheck()
-    expect(select_all).not_to_be_checked()
-
-    files.first.check()
-    expect(select_all).to_be_checked()
-
-
-def test_manager_deletes_one_file(manager_page: Page, static_block_with_files: StaticBlock) -> None:
-    manager_page.goto(f"/manage/static-block/{static_block_with_files.id}/files/")
-    manager_page.get_by_label("Select file").first.check()
-    manager_page.get_by_role("button", name="Delete Selected Files").click()
-
-    expect(manager_page.get_by_text("Files have been deleted successfully.")).to_be_visible()
-    expect(manager_page.get_by_label("Select file")).to_have_count(2)
-    assert file_titles(static_block_with_files) == ["File 2", "File 3"]
-
-
 def test_manager_deletes_several_files(manager_page: Page, static_block_with_files: StaticBlock) -> None:
     manager_page.goto(f"/manage/static-block/{static_block_with_files.id}/files/")
-    files = manager_page.get_by_label("Select file")
-    files.nth(0).check()
-    files.nth(2).check()
-    manager_page.get_by_role("button", name="Delete Selected Files").click()
+    files = manager_page.locator("[data-item]")
+    files.nth(0).get_by_role("button", name="Remove").click()
+    files.nth(2).get_by_role("button", name="Remove").click()
+    manager_page.locator(".lfs-action-bar").get_by_role("button", name="Save", exact=True).click()
+    dialog = manager_page.get_by_role("dialog")
+    expect(dialog).to_contain_text("Saving deletes the 2 files marked")
+    dialog.get_by_role("button", name="Save and remove").click()
 
-    expect(manager_page.get_by_text("Files have been deleted successfully.")).to_be_visible()
-    expect(manager_page.get_by_label("Select file")).to_have_count(1)
+    expect(manager_page.get_by_text("Files have been updated successfully.")).to_be_visible()
+    expect(files).to_have_count(1)
     assert file_titles(static_block_with_files) == ["File 2"]
 
 

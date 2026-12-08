@@ -36,7 +36,7 @@ def test_uploaded_images_get_thumbnails_and_show_in_the_shop(
     manager_page.goto(f"/manage/product/{rose_bush.id}/images/")
     upload(manager_page, picture(tmp_path, "rose.png", "red"))
 
-    expect(manager_page.get_by_role("row", name="Select image 10 rose.png")).to_be_visible()
+    expect(manager_page.locator('[data-item] input[value="rose.png"]')).to_be_visible()
     files = sorted(path.name for path in media_root.rglob("*") if path.is_file())
     assert files == [
         "rose.100x100.png",
@@ -57,12 +57,13 @@ def test_manager_orders_describes_and_deletes_images(
 ) -> None:
     manager_page.goto(f"/manage/product/{rose_bush.id}/images/")
     upload(manager_page, picture(tmp_path, "red.png", "red"), picture(tmp_path, "white.png", "white"))
-    expect(manager_page.get_by_label("Select image", exact=True)).to_have_count(2)
+    cards = manager_page.locator("[data-item]")
+    expect(cards).to_have_count(2)
 
-    white = manager_page.get_by_role("row").filter(has=manager_page.locator('input[value="white.png"]'))
-    white.get_by_role("spinbutton").fill("1")
-    white.get_by_role("textbox").last.fill("A white rose")
-    manager_page.get_by_role("button", name="Save Changes").click()
+    white = cards.filter(has=manager_page.locator('input[value="white.png"]'))
+    white.locator("[data-item-handle]").press("Alt+ArrowLeft")
+    white.get_by_label("Alt Text").fill("A white rose")
+    manager_page.locator(".lfs-action-bar").get_by_role("button", name="Save", exact=True).click()
     expect(manager_page.get_by_role("main").locator('input[value="A white rose"]')).to_have_count(1)
     assert [(i.title, i.alt) for i in Image.objects.order_by("position")] == [
         ("white.png", "A white rose"),
@@ -76,11 +77,12 @@ def test_manager_orders_describes_and_deletes_images(
     )
     expect(visitor_page.get_by_role("img", name="A white rose").first).to_be_visible()
 
-    red = manager_page.get_by_role("row").filter(has=manager_page.locator('input[value="red.png"]'))
-    red.get_by_label("Select image", exact=True).check()
-    manager_page.get_by_role("button", name="Delete Selected Images").click()
+    red = cards.filter(has=manager_page.locator('input[value="red.png"]'))
+    red.get_by_role("button", name="Remove").click()
+    manager_page.locator(".lfs-action-bar").get_by_role("button", name="Save", exact=True).click()
+    manager_page.get_by_role("dialog").get_by_role("button", name="Save and remove").click()
 
-    expect(manager_page.get_by_label("Select image", exact=True)).to_have_count(1)
+    expect(cards).to_have_count(1)
     assert list(Image.objects.values_list("title", flat=True)) == ["white.png"]
     assert not any(path.name.startswith("red") for path in media_root.rglob("*"))
 

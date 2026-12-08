@@ -36,7 +36,9 @@ def test_images_tab_does_not_delete_another_products_image(manager, products):
     lamp, chair = products
     other = Image.objects.create(content=chair, title="chair.jpg")
 
-    manager.post(tab("lfs_manage_product_images", lamp), {"action": "delete", f"delete-{other.id}": "1"})
+    manager.post(
+        tab("lfs_manage_product_images", lamp), {"action": "update", f"delete-{other.id}": "1", "confirmed": "1"}
+    )
 
     assert Image.objects.filter(pk=other.pk).exists()
 
@@ -55,7 +57,9 @@ def test_images_tab_still_deletes_the_products_own_image(manager, products):
     lamp, _ = products
     own = Image.objects.create(content=lamp, title="lamp.jpg")
 
-    manager.post(tab("lfs_manage_product_images", lamp), {"action": "delete", f"delete-{own.id}": "1"})
+    manager.post(
+        tab("lfs_manage_product_images", lamp), {"action": "update", f"delete-{own.id}": "1", "confirmed": "1"}
+    )
 
     assert not Image.objects.filter(pk=own.pk).exists()
 
@@ -64,7 +68,9 @@ def test_attachments_tab_does_not_delete_another_products_attachment(manager, pr
     lamp, chair = products
     other = ProductAttachment.objects.create(product=chair, title="chair.pdf")
 
-    manager.post(tab("lfs_manage_product_attachments", lamp), {"action": "delete", f"delete-{other.id}": "1"})
+    manager.post(
+        tab("lfs_manage_product_attachments", lamp), {"action": "update", f"delete-{other.id}": "1", "confirmed": "1"}
+    )
 
     assert ProductAttachment.objects.filter(pk=other.pk).exists()
 

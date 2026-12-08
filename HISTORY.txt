@@ -37,6 +37,12 @@ Added
   variants for every combination that no variant or new row has yet. "Save" creates them, in the order shown. The
   trash button marks a property, option or variant "Will be removed" (Undo takes it back), and "Save" lists what it
   deletes and asks before deleting it.
+* Management: the images and attachments of a product and the files of a static block are sorted by drag and drop
+  (images as cards, attachments and files as rows) or with Alt+Arrow keys on their handle, instead of with position
+  numbers. A trash button marks an entry "Will be removed" (click again to undo); everything is saved at once with the
+  save pill, "Cancel" brings back the stored list, and deleting asks for a confirmation ("Save and remove"), which
+  the server checks too. Add-ons can sort their own lists the same way (``sortable-items.js``, the snippets
+  ``manage/snippets/sortable_item_*.html`` and ``lfs.manage.utils.save_sorted_items``).
 
 Changed
 
@@ -239,6 +245,10 @@ Removed
   ``add_local_property_option``, ``delete_local_property``, ``delete_local_property_option``,
   ``move_local_property``, ``add_variants``, ``update``, ``delete``, ``edit_sub_type`` and
   ``update_category_variant`` for ``save`` and ``preview_variants``, and the form ``DefaultVariantForm`` is gone.
+* Management: the checkboxes, the position inputs and the buttons "Save Changes", "Delete Selected Images", "Delete
+  Selected Attachments" and "Delete Selected Files" of the Images and Attachments tabs of a product and the Files tab
+  of a static block, and the script ``static-blocks.js``. The tabs no longer read ``position-<id>``, and their
+  separate delete actions are gone.
 
 1.11.0 (2026-12-07)
 ===================

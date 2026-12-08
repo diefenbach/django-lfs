@@ -598,41 +598,12 @@ class ProductImagesView(PermissionRequiredMixin, ProductTabMixin, TemplateView):
             messages.success(self.request, _("Images have been added."))
             return self.get(request, *args, **kwargs)
 
-        # Update/delete
-        action = request.POST.get("action")
-        if action == "delete":
-            deleted = 0
-            for key in request.POST.keys():
-                if key.startswith("delete-"):
-                    img_id = key.split("-", 1)[1]
-                    try:
-                        product.images.get(pk=img_id).delete()
-                        deleted += 1
-                    except Image.DoesNotExist:
-                        pass
-            if deleted:
-                messages.success(self.request, _("Images have been deleted."))
-        elif action == "update":
-            for key, value in request.POST.items():
-                if key.startswith("title-") or key.startswith("alt-") or key.startswith("position-"):
-                    field, img_id = key.split("-", 1)
-                    try:
-                        img = product.images.get(pk=img_id)
-                    except Image.DoesNotExist:
-                        continue
-                    if field == "title":
-                        img.title = value
-                    elif field == "alt":
-                        img.alt = value
-                    elif field == "position":
-                        img.position = value
-                    img.save()
-            # Refresh positions
-            for i, image in enumerate(product.images.all()):
-                image.position = (i + 1) * 10
-                image.save()
-            product_changed.send(product, request=request)
-            messages.success(self.request, _("Images have been updated."))
+        if request.POST.get("action") == "update":
+            if manage_utils.save_sorted_items(product.images.all(), request.POST, {"title": 100, "alt": 255}):
+                product_changed.send(product, request=request)
+                messages.success(self.request, _("Images have been updated."))
+            else:
+                messages.error(self.request, _("Deleting files must be confirmed. Nothing has been saved."))
 
         return self.get(request, *args, **kwargs)
 
@@ -659,31 +630,13 @@ class ProductAttachmentsView(PermissionRequiredMixin, ProductTabMixin, TemplateV
             messages.success(self.request, _("Attachments have been added."))
             return self.get(request, *args, **kwargs)
 
-        action = request.POST.get("action")
-        if action == "delete":
-            deleted = 0
-            for key in request.POST.keys():
-                if key.startswith("delete-"):
-                    att_id = key.split("-", 1)[1]
-                    try:
-                        product.attachments.get(pk=att_id).delete()
-                        deleted += 1
-                    except ProductAttachment.DoesNotExist:
-                        pass
-            if deleted:
-                messages.success(self.request, _("Attachment has been deleted."))
-        elif action == "update":
-            for att in product.attachments.all():
-                att.title = request.POST.get(f"title-{att.id}", att.title)[:50]
-                att.position = request.POST.get(f"position-{att.id}", att.position)
-                att.description = request.POST.get(f"description-{att.id}", att.description)
-                att.save()
-            # Refresh positions
-            for i, a in enumerate(product.attachments.all()):
-                a.position = (i + 1) * 10
-                a.save()
-            product_changed.send(product, request=request)
-            messages.success(self.request, _("Attachment has been updated."))
+        if request.POST.get("action") == "update":
+            attachments = product.attachments.all()
+            if manage_utils.save_sorted_items(attachments, request.POST, {"title": 50, "description": None}):
+                product_changed.send(product, request=request)
+                messages.success(self.request, _("Attachment has been updated."))
+            else:
+                messages.error(self.request, _("Deleting files must be confirmed. Nothing has been saved."))
 
         return self.get(request, *args, **kwargs)
 
