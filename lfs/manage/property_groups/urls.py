@@ -23,9 +23,9 @@ urlpatterns = [
         name="lfs_manage_sort_property_groups",
     ),
     path(
-        "property-group/<int:id>/sort-properties",
-        views.sort_property_group_properties,
-        name="lfs_manage_sort_property_group_properties",
+        "property-group/<int:id>/remove-confirm",
+        views.PropertyGroupRemoveConfirmView.as_view(),
+        name="lfs_manage_property_group_remove_confirm",
     ),
     path(
         "property-group/<int:id>/products/",

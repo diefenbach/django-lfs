@@ -1,70 +1,127 @@
 {% load i18n static %}
-
-<div class="tab-pane {% if active_tab == 'properties' %}show active{% endif %}" 
-     id="properties-content" 
-     role="tabpanel" 
-     aria-labelledby="properties-tab">
-     
-     <div class="lfs-property-group-properties" data-property-group-id="{{ property_group.id }}">
-         <!-- Filters -->
-         <div class="row">
-             <div class="col-md-4">
-                 <!-- Search Filter -->
-                 <label for="property-search" class="form-label">{% trans 'Search Properties' %}</label>
-                 <div class="input-group">
-                     <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
-                     <input type="search"
-                            id="property-search"
-                            class="form-control"
-                            placeholder="{% trans 'Search properties...' %}"
-                            name="filter"
-                            value="{{ filter }}"
-                            hx-get="{% url 'lfs_manage_property_group_properties' property_group.id %}"
-                            hx-target="#properties-content"
-                            hx-select="#properties-content"
-                            hx-trigger="input changed delay:300ms, keyup[key=='Escape'] delay:100ms"
+{% comment %}
+The Properties tab of a property group (PropertyGroupPropertiesView): the properties offered on the left (filtered by
+a search and the type, loaded on scroll), the group's properties in their order on the right, moved and sorted by drag
+and drop (product-lists.js) and saved at once with the save pill. Saving while properties are removed asks first, as
+removing deletes the products' values for them in this group.
+{% endcomment %}
+<div class="tab-pane fade show active" id="properties-content" role="tabpanel" aria-labelledby="properties-tab">
+    <div class="row mb-2 align-items-center">
+        <div class="col-6">
+            <div class="row g-2" id="property-filters">
+                <div class="col">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                        <input type="search"
+                               class="form-control"
+                               placeholder="{% trans 'Search properties...' %}"
+                               name="filter"
+                               value="{{ filter }}"
+                               hx-get="{{ request.path }}"
+                               hx-target="#offered-products"
+                               hx-select="#offered-products"
+                               hx-trigger="input changed delay:300ms, keyup[key=='Escape'] delay:100ms"
+                               hx-swap="outerHTML"
+                               hx-include="#property-filters"
+                               hx-push-url="true"
+                               aria-label="{% trans 'Search properties' %}">
+                    </div>
+                </div>
+                <div class="col">
+                    <select class="form-select"
+                            name="properties_type_filter"
+                            hx-get="{{ request.path }}"
+                            hx-target="#offered-products"
+                            hx-select="#offered-products"
                             hx-swap="outerHTML"
-                            hx-include="this"
+                            hx-trigger="change"
+                            hx-include="#property-filters"
                             hx-push-url="true"
-                            aria-label="{% trans 'Search properties' %}">
-                 </div>
-             </div>
-             
-             <div class="col-md-4">
-                 <!-- Property Type Filter -->
-                 <label for="type-filter" class="form-label">{% trans 'Property Type' %}</label>
-                 <select id="type-filter"
-                         class="form-select"
-                         name="properties_type_filter"
-                         hx-get="{% url 'lfs_manage_property_group_properties' property_group.id %}"
-                         hx-target="#properties-content"
-                         hx-select="#properties-content"
-                         hx-swap="outerHTML"
-                         hx-trigger="change"
-                         hx-include="this">
-                     <option value="All">{% trans "All Types" %}</option>
-                     <option value="text" {% if type_filter == "text" %}selected{% endif %}>{% trans "Text" %}</option>
-                     <option value="number" {% if type_filter == "number" %}selected{% endif %}>{% trans "Number" %}</option>
-                     <option value="select" {% if type_filter == "select" %}selected{% endif %}>{% trans "Select" %}</option>
-                     <option value="checkbox" {% if type_filter == "checkbox" %}selected{% endif %}>{% trans "Checkbox" %}</option>
-                 </select>
-             </div>
-         </div>
+                            aria-label="{% trans 'Property Type' %}">
+                        <option value="All">{% trans "All Types" %}</option>
+                        {% for value, label in type_choices %}
+                            <option value="{{ value }}"{% if type_filter == value|stringformat:"s" %} selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
 
-         <!-- Properties Lists -->
-         <div class="row mt-4">
-             <div class="col-6">
-                 {% include "manage/property_groups/tabs/_available_properties.html" %}
-             </div>
-
-             <div class="col-6">
-                 {% include "manage/property_groups/tabs/_assigned_properties.html" %}
-             </div>
-         </div>
-     </div>
-
-     <script>
-         $("#manage-tabs").show();
-         align_buttons("#properties");
-     </script>
+    <form id="product-list-form"
+          method="post"
+          action="{{ form_action }}"
+          data-product-lists>
+        {% csrf_token %}
+        <div class="row">
+            <div class="col-6">
+                <div id="offered-products" class="card shadow product-list-card">
+                    <div class="card-header bg-primary-subtle">
+                        <h2 class="h4 mb-0"><i class="bi bi-tags me-2"></i>{% trans 'Properties' %}</h2>
+                    </div>
+                    <div class="card-body overflow-y-auto">
+                        <div class="table-responsive">
+                            <table class="table table-sm table-hover">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 1px;"><span class="visually-hidden">{% trans 'Sort' %}</span></th>
+                                        <th>{% trans 'Name' %}</th>
+                                        <th class="small">{% trans 'Type' %}</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="products-table" data-unordered style="user-select: none;">
+                                    {% for property in page.object_list %}
+                                        {% include "manage/property_groups/tabs/_property_row.html" with stored=False %}
+                                    {% empty %}
+                                        <tr class="no-products">
+                                            <td colspan="3" class="text-center text-muted py-4">{% trans "No properties found." %}</td>
+                                        </tr>
+                                    {% endfor %}
+                                    {% if page and page.has_next %}
+                                        {# Loads the next properties when scrolled into view and is replaced by them. #}
+                                        <tr hx-get="{{ request.path }}?page={{ page.next_page_number }}&amp;keep-filters=1"
+                                            hx-trigger="intersect once"
+                                            hx-select="#products-table > tr"
+                                            hx-target="this"
+                                            hx-swap="outerHTML">
+                                            <td colspan="3" class="text-center text-muted small py-2">{% trans "Loading..." %}</td>
+                                        </tr>
+                                    {% endif %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6">
+                <div id="picked-products" class="card shadow product-list-card">
+                    <div class="card-header bg-primary-subtle">
+                        <h2 class="h4 mb-0"><i class="bi bi-check-circle me-2"></i>{% trans 'Properties of this property group' %}</h2>
+                    </div>
+                    <div class="card-body overflow-y-auto">
+                        <div class="table-responsive">
+                            <table class="table table-sm table-hover">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 1px;"><span class="visually-hidden">{% trans 'Sort' %}</span></th>
+                                        <th>{% trans 'Name' %}</th>
+                                        <th class="small">{% trans 'Type' %}</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sortable-table" style="user-select: none;">
+                                    {% for property in listed %}
+                                        {% include "manage/property_groups/tabs/_property_row.html" with stored=True %}
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% include "manage/snippets/save_pill.html" %}
+    </form>
 </div>
+<script src="{% static 'lfs/manage/js/product-lists.js' %}"></script>
+{% url "lfs_manage_property_group_remove_confirm" property_group.id as confirm_url %}
+{% include "manage/property_groups/tabs/_remove_confirm_script.html" with key="property" confirm_url=confirm_url %}

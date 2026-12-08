@@ -1,0 +1,57 @@
+{% load i18n %}
+{% comment %}
+Confirms saving a tab of a property group that removes properties or products from it, in the shared large modal
+(mode "properties": the properties it loses; mode "products": the products it loses). Each line says, in products,
+what the shop loses. The confirming button submits the tab's form (#product-list-form) with "confirmed"; Cancel goes
+back to the page with the changes still staged.
+{% endcomment %}
+<h5 id="modal-title-lg" class="modal-title" hx-swap-oob="true">
+    {% if mode == "properties" %}{% trans "Remove properties" %}{% else %}{% trans "Remove products" %}{% endif %}
+</h5>
+
+<p>
+    {% if mode == "properties" %}
+        {% blocktrans %}These properties will be removed from “{{ name }}” when saving:{% endblocktrans %}
+    {% else %}
+        {% blocktrans %}These products will be removed from “{{ name }}” when saving:{% endblocktrans %}
+    {% endif %}
+</p>
+<ul>
+    {% if mode == "products" and many %}
+        <li>
+            {% blocktrans count counter=items|length %}{{ counter }} product{% plural %}{{ counter }} products{% endblocktrans %} –
+            {% if with_values %}
+                <span class="text-danger">{% blocktrans count counter=with_values %}{{ counter }} of them loses its values for the properties of this group{% plural %}{{ counter }} of them lose their values for the properties of this group{% endblocktrans %}</span>
+            {% else %}
+                {% trans "none of them has values for the properties of this group" %}
+            {% endif %}
+        </li>
+    {% else %}
+        {% for item_name, count in items %}
+            <li>
+                <strong>{{ item_name }}</strong> –
+                {% if mode == "products" %}
+                    {% if count %}
+                        <span class="text-danger">{% trans "loses its values for the properties of this group" %}</span>
+                    {% else %}
+                        {% trans "has no values for the properties of this group" %}
+                    {% endif %}
+                {% elif count %}
+                    <span class="text-danger">
+                        {% blocktrans count counter=count %}{{ counter }} product loses its value for it{% plural %}{{ counter }} products lose their value for it{% endblocktrans %}
+                    </span>
+                {% else %}
+                    {% trans "no products have a value for it" %}
+                {% endif %}
+            </li>
+        {% endfor %}
+    {% endif %}
+</ul>
+<p class="fw-semibold">{% trans "This cannot be undone." %}</p>
+
+<div class="d-flex justify-content-start gap-2">
+    <button type="submit" form="product-list-form" name="confirmed" value="1" class="btn btn-danger" data-bs-dismiss="modal">
+        <i class="bi bi-save me-1" aria-hidden="true"></i>{% trans "Save and remove" %}
+    </button>
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+</div>

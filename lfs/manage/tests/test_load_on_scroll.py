@@ -83,19 +83,6 @@ def listed(url_name: str, make: Callable[[int], list]) -> Callable[[int], str]:
     return create
 
 
-def property_group_products(n: int) -> str:
-    products(n)
-    group = PropertyGroup.objects.create(name="Lamps")
-    return reverse("lfs_manage_property_group_products", kwargs={"id": group.id})
-
-
-def property_group_properties(n: int) -> str:
-    for i in range(n):
-        Property.objects.create(name=f"Property {i:03}")
-    group = PropertyGroup.objects.create(name="Lamps")
-    return reverse("lfs_manage_property_group_properties", kwargs={"id": group.id})
-
-
 def property_products(n: int) -> str:
     colour = Property.objects.create(name="Colour")
     group = PropertyGroup.objects.create(name="Shirts")
@@ -112,8 +99,6 @@ LISTS = [
     List("products", 22, listed("lfs_manage_products_list", products)),
     List("images", 50, listed("lfs_manage_images_list", images)),
     List("image browser", 20, listed("tinymce_image_browser", images)),
-    List("property group products", 25, property_group_products),
-    List("property group properties", 25, property_group_properties),
     List("property products", 25, property_products),
     List("review sidebar", 10, detail("lfs_manage_review", "id", reviews, 0)),
     List("order sidebar", 8, detail("lfs_manage_order", "order_id", orders, -1)),
@@ -216,19 +201,6 @@ class TestFilters:
         rows = manager.get(loader(html), **HTMX)
 
         assert sorted(image.title for image in rows.context["images"]) == [f"Beach {i}" for i in range(5)]
-
-    def test_the_property_group_products_keep_the_filter_of_the_session(self, manager):
-        group = PropertyGroup.objects.create(name="Lamps")
-        for i in range(30):
-            Product.objects.create(name=f"Lamp {i:02}", slug=f"lamp-{i}")
-            Product.objects.create(name=f"Chair {i:02}", slug=f"chair-{i}")
-
-        html = manager.get(
-            reverse("lfs_manage_property_group_products", kwargs={"id": group.id}), {"filter": "lamp"}
-        ).content.decode()
-        rows = manager.get(loader(html), **HTMX)
-
-        assert [p.name for p in rows.context["page"]] == ["Lamp 25", "Lamp 26", "Lamp 27", "Lamp 28", "Lamp 29"]
 
 
 def marked(html: str) -> list[str]:

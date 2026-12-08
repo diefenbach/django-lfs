@@ -1,6 +1,8 @@
 /**
  * Drag and drop for the management pages that pick products into a list (topsellers, featured products, a product's
- * accessories and related products, and the products of a category).
+ * accessories and related products, the products of a category, a manufacturer, a discount or a property group). The
+ * Properties tab of a property group picks properties the same way: their rows are built like product rows (data-id,
+ * the hidden checkbox data-pick and the badges).
  *
  * The page has the products on the left (tbody #products-table) and the picked products on the right
  * (tbody #sortable-table); rows carry their id in data-id. A list marked data-unordered is a set, not sorted by hand:
