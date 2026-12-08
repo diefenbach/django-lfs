@@ -3,7 +3,7 @@
 <!-- Assigned Properties Form -->
 <form id="remove-properties-form"
       method="post"
-      action="{% url 'lfs_manage_property_group_properties' property_group.id %}">
+      action="{% url 'lfs_manage_property_group_properties' property_group.id %}{{ next_query }}">
     {% csrf_token %}
     <input type="hidden" name="keep-filters" value="1">
     

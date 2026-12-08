@@ -1,0 +1,8 @@
+{% load i18n %}
+{# The way back to the product whose Properties tab opened this page (see BackToProductMixin). #}
+{% if back_to_product %}
+    <a class="d-inline-block mb-2 small link-underline link-underline-opacity-0 link-underline-opacity-100-hover" href="{% url 'lfs_manage_product_properties' back_to_product.pk %}">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i>
+        {% blocktranslate with name=back_to_product.get_name %}Back to {{ name }}{% endblocktranslate %}
+    </a>
+{% endif %}

@@ -3005,6 +3005,11 @@ msgstr "Er zijn nog geen klanten."
 msgid "Back to Customers"
 msgstr "Terug naar de klanten"
 
+#: manage/templates/manage/_back_to_product.html:6
+#, python-format
+msgid "Back to %(name)s"
+msgstr "Terug naar %(name)s"
+
 #: manage/templates/manage/customers/tabs/_data.html:8
 msgid "Customer Information"
 msgstr "Klantgegevens"

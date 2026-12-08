@@ -3012,6 +3012,11 @@ msgstr "Il n'y a encore aucun client."
 msgid "Back to Customers"
 msgstr "Retour aux clients"
 
+#: manage/templates/manage/_back_to_product.html:6
+#, python-format
+msgid "Back to %(name)s"
+msgstr "Retour à %(name)s"
+
 #: manage/templates/manage/customers/tabs/_data.html:8
 msgid "Customer Information"
 msgstr "Informations client"

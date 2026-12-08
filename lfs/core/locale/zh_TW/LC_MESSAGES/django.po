@@ -2978,6 +2978,11 @@ msgstr "還沒有客戶。"
 msgid "Back to Customers"
 msgstr "返回客戶列表"
 
+#: manage/templates/manage/_back_to_product.html:6
+#, python-format
+msgid "Back to %(name)s"
+msgstr "返回 %(name)s"
+
 #: manage/templates/manage/customers/tabs/_data.html:8
 msgid "Customer Information"
 msgstr "客戶信息"

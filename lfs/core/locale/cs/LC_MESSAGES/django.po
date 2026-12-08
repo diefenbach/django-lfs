@@ -3006,6 +3006,11 @@ msgstr "Zatím nejsou žádní zákazníci."
 msgid "Back to Customers"
 msgstr "Zpět na zákazníky"
 
+#: manage/templates/manage/_back_to_product.html:6
+#, python-format
+msgid "Back to %(name)s"
+msgstr "Zpět na %(name)s"
+
 #: manage/templates/manage/customers/tabs/_data.html:8
 msgid "Customer Information"
 msgstr "Informace o zákazníkovi"

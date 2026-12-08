@@ -22,6 +22,9 @@ Added
   Accessories are sorted by drag and drop and keep a quantity input per row; related products are a set, so products
   dropped there go to its top. A variant's "Active accessories" and "Active related products" switch is saved with
   the save pill too.
+* Management: a property or property group opened from the Properties tab of a product shows "Back to <product>"
+  above its tabs, which returns to that tab. The link stays while moving between the tabs of the property or group
+  and after saving there.
 * Documentation: the developer how-to "How to add own portlets": the model, the name and icon of a portlet type in
   the management, the defaults its form needs to be added without a dialog, and the registration.
 * Shop: a page with the top sellers at ``/topseller/`` (URL name ``lfs_topseller``) shows the top sellers chosen in
