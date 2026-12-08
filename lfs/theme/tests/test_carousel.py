@@ -1,14 +1,15 @@
 """Carousel slides of the optional lfs_carousel add-on, as the theme renders them."""
 
+import re
 from types import SimpleNamespace
 
 from django.template.loader import render_to_string
 
 
-def slide(link: str) -> SimpleNamespace:
+def slide(link: str = "", text: str = "On stock") -> SimpleNamespace:
     """A carousel item as the add-on's `carousel_show` tag passes it to the template."""
     image = SimpleNamespace(url="/media/images/fence.png", width=600, height=300)
-    return SimpleNamespace(image=image, title="Fences", text="On stock", link=link)
+    return SimpleNamespace(image=image, title="Fences", text=text, link=link)
 
 
 def test_slide_image_links_to_the_url_of_the_item():
@@ -20,3 +21,17 @@ def test_slide_image_without_url_is_not_a_link():
     html = render_to_string("lfs_carousel/carousel.html", {"items": [slide("")]})
     assert "<a " not in html
     assert '<img class="slide-image"' in html
+
+
+def test_slide_text_is_a_block_without_the_editors_empty_paragraphs():
+    text = "<p>&nbsp;</p><ul><li>Larch</li></ul><p><br /></p>"
+    html = render_to_string("lfs_carousel/carousel.html", {"items": [slide(text=text)]})
+    assert '<div class="slide-body"><ul><li>Larch</li></ul></div>' in html
+
+
+def test_arrows_and_bullets_are_one_row_below_the_slides():
+    html = render_to_string("lfs_carousel/carousel.html", {"items": [slide()]})
+    controls = re.search(r'</div>\s*<div class="carousel-controls">(.*?)</div>\s*</div>', html, re.DOTALL)
+    assert controls is not None
+    classes = re.findall(r'class="(swiper-[a-z-]+)"', controls.group(1))
+    assert classes == ["swiper-button-prev", "swiper-pagination", "swiper-button-next"]
