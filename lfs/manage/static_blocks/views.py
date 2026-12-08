@@ -13,6 +13,7 @@ from django.views.generic import UpdateView, FormView, CreateView, DeleteView, R
 from lfs.catalog.models import StaticBlock, File
 from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
 from lfs.manage.static_blocks.forms import FileUploadForm
+from lfs.manage.utils import save_sorted_items
 
 
 class ManageStaticBlocksView(PermissionRequiredMixin, RedirectView):
@@ -148,8 +149,6 @@ class StaticBlockFilesView(PermissionRequiredMixin, StaticBlockTabMixin, FormVie
             return self._handle_file_upload(request)
         elif "update" in request.POST:
             return self._handle_file_update(request)
-        elif "delete" in request.POST:
-            return self._handle_file_delete(request)
 
         return super().post(request, *args, **kwargs)
 
@@ -166,16 +165,11 @@ class StaticBlockFilesView(PermissionRequiredMixin, StaticBlockTabMixin, FormVie
         return HttpResponseRedirect(self.get_success_url())
 
     def _handle_file_update(self, request: HttpRequest) -> HttpResponse:
-        """Handles file update actions."""
-        self._update_files_by_keys(request)
-        messages.success(self.request, _("Files have been updated successfully."))
-        return HttpResponseRedirect(self.get_success_url())
-
-    def _handle_file_delete(self, request: HttpRequest) -> HttpResponse:
-        """Handles file delete actions."""
-        self._delete_files_by_keys(request)
-        self._refresh_file_positions()
-        messages.success(self.request, _("Files have been deleted successfully."))
+        """Deletes the marked files (once confirmed) and saves the titles and the order of the others."""
+        if save_sorted_items(self.get_static_block().files.all(), request.POST, {"title": 100}):
+            messages.success(self.request, _("Files have been updated successfully."))
+        else:
+            messages.error(self.request, _("Deleting files must be confirmed. Nothing has been saved."))
         return HttpResponseRedirect(self.get_success_url())
 
     def _refresh_file_positions(self) -> None:
@@ -184,34 +178,6 @@ class StaticBlockFilesView(PermissionRequiredMixin, StaticBlockTabMixin, FormVie
         for i, file in enumerate(static_block.files.all()):
             file.position = (i + 1) * 10
             file.save()
-
-    def _delete_files_by_keys(self, request: HttpRequest) -> None:
-        """Deletes the block's files named by delete-<id> keys; ids of other files are ignored."""
-        files = self.get_static_block().files
-        for key in request.POST.keys():
-            file_id = key.removeprefix("delete-")
-            if key.startswith("delete-") and file_id.isdigit():
-                files.filter(pk=file_id).delete()
-
-    def _update_files_by_keys(self, request: HttpRequest) -> None:
-        """Updates the titles (title-<id>) and positions (position-<id>) of the block's files.
-
-        Ids of other files and positions that are not whole numbers are ignored.
-        """
-        files = self.get_static_block().files
-        for key, value in request.POST.items():
-            field, _, file_id = key.partition("-")
-            if field not in ("title", "position") or not file_id.isdigit():
-                continue
-            if field == "position":
-                try:
-                    value = int(value)
-                except ValueError:
-                    continue
-            file = files.filter(pk=file_id).first()
-            if file is not None:
-                setattr(file, field, value)
-                file.save()
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
         """Extends context with static block."""

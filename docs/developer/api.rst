@@ -585,3 +585,49 @@ the rows template where the rows go. The rows template of a table with four colu
 ``colspan`` is the number of columns of a table; without it the snippet is a ``div``. A list beside a detail page
 also includes the snippet with ``before=True`` before its rows, to load the pages before the open item. The snippet
 ``manage/snippets/list_count.html`` with ``count=page.paginator.count`` shows the number of all rows.
+
+.. _api_sorted_lists:
+
+Lists sorted by hand
+--------------------
+
+The images and attachments of a product and the files of a static block are sorted by drag and drop and saved with the
+save pill. A list of an add-on works the same way with the script ``lfs/manage/js/sortable-items.js``, which every
+management page loads, three snippets, and a helper for the view.
+
+The list is an element with ``data-sortable-items`` inside the form of the save pill; each item in it has
+``data-item`` and includes the two snippets with the item's id::
+
+    <form method="post">
+        {% csrf_token %}
+        <table class="table">
+            <tbody data-sortable-items>
+                {% for file in files %}
+                    <tr data-item>
+                        <td>{% include "manage/snippets/sortable_item_handle.html" with id=file.id %}</td>
+                        <td><input type="text" name="title-{{ file.id }}" value="{{ file.title }}" class="form-control"></td>
+                        <td>{% include "manage/snippets/sortable_item_remove.html" %}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% include "manage/snippets/save_pill.html" %}
+        {% include "manage/snippets/sortable_items_confirm.html" %}
+    </form>
+
+``sortable_item_handle.html`` holds the handle, which moves the item with Alt+Arrow keys, the hidden input ``item``,
+which sends the ids in the order shown, and ``delete-<id>``, which is sent while the item is marked for removal.
+``sortable_item_remove.html`` is the trash button with the badge "Will be removed"; a marked item's fields are
+disabled. ``sortable_items_confirm.html`` is the modal that asks before saving while items are marked; its button
+submits the form with ``confirmed``. Include it after the save pill: Enter in a field submits the form with its first
+submit button. The items are dragged anywhere but on their fields; give the list fields of its own (such as a title),
+because the save pill sees a changed order by the order of the fields.
+
+.. py:function:: lfs.manage.utils.save_sorted_items(items, data, fields)
+
+    Saves the posted list ``data`` (``request.POST``) for ``items``, a queryset of objects with a ``position`` field:
+    deletes the items marked with ``delete-<id>``, sets each field named in ``fields`` from ``<field>-<id>`` (the
+    dictionary maps a field to the length the value is cut to, or ``None``) and numbers the items 10, 20, 30 … in
+    the posted order; items that were not posted follow in their stored order. Ids of other objects are ignored.
+    Deleting needs ``confirmed``: without it nothing is saved and the function returns ``False``, otherwise
+    ``True``.

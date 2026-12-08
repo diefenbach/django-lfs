@@ -774,6 +774,25 @@ tr.indented td:nth-child(2) {
   mask-image: linear-gradient(to bottom, #000 70%, transparent);
 }
 
+[data-sortable-items] [data-item] {
+  cursor: grab;
+}
+[data-sortable-items] [data-item] input,
+[data-sortable-items] [data-item] textarea {
+  cursor: auto;
+}
+
+[data-sortable-items] .lfs-item-ghost {
+  opacity: 0.4;
+}
+
+[data-sortable-items] [data-item].is-removed img,
+[data-sortable-items] [data-item].is-removed input,
+[data-sortable-items] [data-item].is-removed textarea,
+[data-sortable-items] [data-item].is-removed .bi-file-earmark {
+  opacity: 0.5;
+}
+
 .image-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));

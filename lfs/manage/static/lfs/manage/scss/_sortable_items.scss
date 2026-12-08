@@ -1,0 +1,23 @@
+// The lists of files sorted by hand (sortable-items.js): an item is dragged anywhere but its fields; an item marked
+// for removal is faded until the list is saved.
+[data-sortable-items] [data-item] {
+  cursor: grab;
+
+  input,
+  textarea {
+    cursor: auto;
+  }
+}
+
+[data-sortable-items] .lfs-item-ghost {
+  opacity: 0.4;
+}
+
+[data-sortable-items] [data-item].is-removed {
+  img,
+  input,
+  textarea,
+  .bi-file-earmark {
+    opacity: 0.5;
+  }
+}

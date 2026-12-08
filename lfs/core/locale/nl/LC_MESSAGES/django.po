@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 09:59+0100\n"
+"POT-Creation-Date: 2026-12-08 10:16+0100\n"
 "PO-Revision-Date: 2011-12-13 09:59+0000\n"
 "Last-Translator: bastichelaar <bas@30loops.net>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -256,7 +256,7 @@ msgstr "Toon alle producten"
 
 #: catalog/models.py:182 catalog/models.py:2305 catalog/models.py:2414
 #: catalog/settings.py:71 discounts/models.py:56
-#: manage/templates/manage/base.html:84
+#: manage/templates/manage/base.html:85
 #: manage/templates/manage/carts/cart_list.html:86
 #: manage/templates/manage/dashboard/tiles/quick_links.html:10
 #: manage/templates/manage/discounts/discount.html:74
@@ -277,7 +277,8 @@ msgstr "Korte beschrijving"
 #: catalog/models.py:3067 customer_tax/models.py:23
 #: manage/templates/manage/customer_taxes/delete_customer_tax.html:22
 #: manage/templates/manage/product_taxes/delete_tax.html:22
-#: manage/templates/manage/products/tabs/_attachments.html:22
+#: manage/templates/manage/products/tabs/_attachments.html:15
+#: manage/templates/manage/products/tabs/_attachments.html:37
 #: manufacturer/models.py:18 payment/models.py:72 shipping/models.py:75
 #: tax/models.py:19 core/models.py:193
 msgid "Description"
@@ -286,7 +287,6 @@ msgstr "Beschrijving"
 #: catalog/models.py:185 catalog/models.py:2717
 #: manage/templates/manage/orders/order.html:263
 #: manage/templates/manage/products/product_list.html:52
-#: manage/templates/manage/products/tabs/_images.html:35
 #: manufacturer/models.py:20 payment/models.py:74 shipping/models.py:77
 #: core/models.py:195
 msgid "Image"
@@ -297,10 +297,9 @@ msgstr "Afbeelding"
 #: catalog/models.py:2599 catalog/models.py:2719 catalog/models.py:2812
 #: catalog/models.py:3072 criteria/models.py:108
 #: manage/templates/manage/criteria/criteria_table.html:25
-#: manage/templates/manage/products/tabs/_attachments.html:20
-#: manage/templates/manage/products/tabs/_images.html:36
+#: manage/templates/manage/products/tabs/_attachments.html:12
 #: manage/templates/manage/products/tabs/_variants.html:117
-#: manage/templates/manage/static_blocks/tabs/_files.html:23
+#: manage/templates/manage/static_blocks/tabs/_files.html:14
 #: manufacturer/models.py:22 marketing/models.py:14 marketing/models.py:38
 #: page/models.py:19 core/models.py:95
 msgid "Position"
@@ -359,7 +358,7 @@ msgid "Category"
 msgstr "Categorie"
 
 #: catalog/models.py:225 catalog/settings.py:72 manage/products/views.py:172
-#: manage/templates/manage/base.html:83
+#: manage/templates/manage/base.html:84
 #: manage/templates/manage/categories/category.html:21
 #: manage/templates/manage/categories/category.html:61
 #: manage/templates/manage/dashboard/tiles/quick_links.html:11
@@ -421,7 +420,7 @@ msgid "Quantity field unit"
 msgstr "Eenheid van het aantalveld"
 
 #: catalog/models.py:651 manage/products/views.py:173
-#: manage/templates/manage/base.html:75
+#: manage/templates/manage/base.html:76
 #: manage/templates/manage/images/images.html:20
 msgid "Images"
 msgstr "Afbeeldingen"
@@ -589,11 +588,11 @@ msgstr "Actieve aanbiedingsprijs"
 msgid "Active Images"
 msgstr "Actieve afbeeldingen"
 
-#: catalog/models.py:753 manage/products/views.py:1257
+#: catalog/models.py:753 manage/products/views.py:1210
 msgid "Active related products"
 msgstr "Actieve gerelateerde producten"
 
-#: catalog/models.py:754 manage/products/views.py:1229
+#: catalog/models.py:754 manage/products/views.py:1182
 msgid "Active accessories"
 msgstr "Actieve accessoires"
 
@@ -658,8 +657,10 @@ msgstr "Accessoire"
 #: catalog/models.py:2405 catalog/models.py:2714 catalog/models.py:3066
 #: manage/templates/manage/actions/delete_action.html:19
 #: manage/templates/manage/pages/delete_page.html:19
-#: manage/templates/manage/products/tabs/_attachments.html:21
-#: manage/templates/manage/products/tabs/_images.html:37
+#: manage/templates/manage/products/tabs/_attachments.html:14
+#: manage/templates/manage/products/tabs/_attachments.html:34
+#: manage/templates/manage/products/tabs/_images.html:36
+#: manage/templates/manage/static_blocks/tabs/_files.html:15
 #: manage/templates/manage/static_blocks/tabs/_files.html:24 page/models.py:17
 #: core/models.py:92
 msgid "Title"
@@ -743,7 +744,7 @@ msgid "Step type"
 msgstr "Stap type"
 
 #: catalog/models.py:2444 manage/products/views.py:176
-#: manage/templates/manage/base.html:90 manage/templates/manage/base.html:93
+#: manage/templates/manage/base.html:91 manage/templates/manage/base.html:94
 #: manage/templates/manage/properties/property.html:11
 #: manage/templates/manage/properties/property.html:91
 #: manage/templates/manage/property_groups/delete_property_group.html:22
@@ -779,7 +780,7 @@ msgstr "Alt-tekst"
 msgid "Display files"
 msgstr "Geef bestanden weer"
 
-#: catalog/models.py:2808 manage/templates/manage/base.html:99
+#: catalog/models.py:2808 manage/templates/manage/base.html:100
 msgid "HTML"
 msgstr "HTML"
 
@@ -1894,7 +1895,7 @@ msgstr "Bijlagen"
 msgid "Variants"
 msgstr "Varianten"
 
-#: manage/products/views.py:177 manage/products/views.py:1230
+#: manage/products/views.py:177 manage/products/views.py:1183
 msgid "Accessories"
 msgstr "Accessoires"
 
@@ -1911,7 +1912,7 @@ msgstr "Portlets"
 msgid "Product data has been saved."
 msgstr "Productgegevens zijn opgeslagen."
 
-#: manage/products/views.py:415 manage/products/views.py:1694
+#: manage/products/views.py:415 manage/products/views.py:1647
 msgid "Product has been deleted."
 msgstr "Product is verwijderd."
 
@@ -1931,129 +1932,130 @@ msgstr "Actieve afbeeldingen zijn aagepast."
 msgid "Images have been added."
 msgstr "Afbeeldingen zijn toegevoegd."
 
-#: manage/products/views.py:613
-msgid "Images have been deleted."
-msgstr "Afbeeldingen zijn verwijderd."
-
-#: manage/products/views.py:634
+#: manage/products/views.py:603
 msgid "Images have been updated."
 msgstr "Afbeeldingen zijn bijgewerkt."
 
-#: manage/products/views.py:658
+#: manage/products/views.py:605 manage/products/views.py:638
+#: manage/static_blocks/views.py:172
+#, fuzzy
+#| msgid "Removing a property group must be confirmed. Nothing has been saved."
+msgid "Deleting files must be confirmed. Nothing has been saved."
+msgstr ""
+"Het verwijderen van een eigenschapsgroep moet worden bevestigd. Er is niets "
+"opgeslagen."
+
+#: manage/products/views.py:629
 msgid "Attachments have been added."
 msgstr "Bijlagen zijn toegevoegd."
 
-#: manage/products/views.py:673
-msgid "Attachment has been deleted."
-msgstr "Bijlage is verwijderd."
-
-#: manage/products/views.py:685
+#: manage/products/views.py:636
 msgid "Attachment has been updated."
 msgstr "Bijlage is bijgewerkt."
 
-#: manage/products/views.py:720
+#: manage/products/views.py:673
 msgid "Variants have been deleted."
 msgstr "De varianten zijn verwijderd."
 
-#: manage/products/views.py:862
+#: manage/products/views.py:815
 msgid "Variants have been saved."
 msgstr "De varianten zijn opgeslagen."
 
-#: manage/products/views.py:873
+#: manage/products/views.py:826
 msgid "Sub type has been saved."
 msgstr "Subtype is opgeslagen."
 
-#: manage/products/views.py:881
+#: manage/products/views.py:834
 msgid "Category variant has been saved."
 msgstr "Categorievariant is opgeslagen."
 
-#: manage/products/views.py:896
+#: manage/products/views.py:849
 msgid "Property groups have been updated."
 msgstr "Eigenschapsgroepen zijn bijgewerkt."
 
-#: manage/products/views.py:920 manage/products/views.py:1027
+#: manage/products/views.py:873 manage/products/views.py:980
 msgid "Invalid option."
 msgstr "Ongeldige optie."
 
-#: manage/products/views.py:962
+#: manage/products/views.py:915
 msgid "Variants have been added."
 msgstr "De varianten zijn toegevoegd."
 
-#: manage/products/views.py:964
+#: manage/products/views.py:917
 msgid "No variants have been added."
 msgstr "Er zijn geen varianten toegevoegd."
 
-#: manage/products/views.py:981
+#: manage/products/views.py:934
 msgid "Property has been added."
 msgstr "De eigenschap is toegevoegd."
 
-#: manage/products/views.py:983 manage/products/views.py:1001
+#: manage/products/views.py:936 manage/products/views.py:954
 msgid "Invalid data. Correct it and try again."
 msgstr "Ongeldige gegevens. Corrigeer ze en probeer het opnieuw."
 
-#: manage/products/views.py:990 manage/products/views.py:1006
-#: manage/products/views.py:1041
+#: manage/products/views.py:943 manage/products/views.py:959
+#: manage/products/views.py:994
 msgid "Invalid property."
 msgstr "Ongeldige eigenschap."
 
-#: manage/products/views.py:994 manage/properties/views.py:213
+#: manage/products/views.py:947 manage/properties/views.py:213
 msgid "Property has been deleted."
 msgstr "De eigenschap is verwijderd."
 
-#: manage/products/views.py:1018 manage/properties/views.py:262
+#: manage/products/views.py:971 manage/properties/views.py:262
 msgid "Option has been added."
 msgstr "De optie is toegevoegd."
 
-#: manage/products/views.py:1031
+#: manage/products/views.py:984
 msgid "Option has been deleted."
 msgstr "Optie is verwijderd."
 
-#: manage/products/views.py:1232
+#: manage/products/views.py:1185
 msgid ""
 "Accessories are products that can be purchased together with this product."
 msgstr ""
 "Accessoires zijn producten die samen met dit product gekocht kunnen worden."
 
-#: manage/products/views.py:1233
+#: manage/products/views.py:1186
 msgid "Accessories have been updated."
 msgstr "Accessoires zijn aangepast."
 
-#: manage/products/views.py:1258 portlet/templatetags/lfs_portlets_tags.py:93
+#: manage/products/views.py:1211 portlet/templatetags/lfs_portlets_tags.py:93
 msgid "Related Products"
 msgstr "Gerelateerde producten"
 
-#: manage/products/views.py:1260
+#: manage/products/views.py:1213
 msgid "Related products are shown to customers who view this product."
 msgstr ""
 "Gerelateerde producten worden getoond aan klanten die dit product bekijken."
 
-#: manage/products/views.py:1261
+#: manage/products/views.py:1214
 msgid "Related products have been updated."
 msgstr "Gerelateerde producten zijn aangepast."
 
-#: manage/products/views.py:1491
+#: manage/products/views.py:1444
 msgid "Default values"
 msgstr "Standaard waarden"
 
-#: manage/products/views.py:1492
+#: manage/products/views.py:1445
 msgid "Filter values"
 msgstr "Filter waarden"
 
-#: manage/products/views.py:1493
+#: manage/products/views.py:1446
 msgid "Displayed values"
 msgstr "Weergegeven waarden"
 
-#: manage/products/views.py:1561
+#: manage/products/views.py:1514
 msgid "Removing a property group must be confirmed. Nothing has been saved."
 msgstr ""
 "Het verwijderen van een eigenschapsgroep moet worden bevestigd. Er is niets "
 "opgeslagen."
 
-#: manage/products/views.py:1574 manage/property_groups/views.py:361
+#: manage/products/views.py:1527 manage/property_groups/views.py:361
 msgid "Properties have been updated."
 msgstr "EIgenschappen zijn aangepast."
 
-#: manage/products/views.py:1756
+#: manage/products/views.py:1709
 msgid "Invalid filter data."
 msgstr "Ongeldige filtergegevens."
 
@@ -2246,27 +2248,23 @@ msgstr "Ook gebruikt in:"
 msgid "and %(count)s more"
 msgstr "en nog %(count)s"
 
-#: manage/static_blocks/views.py:118
+#: manage/static_blocks/views.py:119
 msgid "Static block has been saved."
 msgstr "Tekstblok is opgeslagen."
 
-#: manage/static_blocks/views.py:165
+#: manage/static_blocks/views.py:164
 msgid "Files have been uploaded successfully."
 msgstr "Bestanden zijn geüpload."
 
-#: manage/static_blocks/views.py:171
+#: manage/static_blocks/views.py:170
 msgid "Files have been updated successfully."
 msgstr "Bestanden zijn bijgewerkt."
 
-#: manage/static_blocks/views.py:178
-msgid "Files have been deleted successfully."
-msgstr "Bestanden zijn verwijderd."
-
-#: manage/static_blocks/views.py:235
+#: manage/static_blocks/views.py:201
 msgid "Static block has been created."
 msgstr "Tekstblok is aangemaakt."
 
-#: manage/static_blocks/views.py:259
+#: manage/static_blocks/views.py:225
 msgid "Static block has been deleted."
 msgstr "Tekstblok is verwijderd."
 
@@ -2277,7 +2275,7 @@ msgstr "Terug naar %(name)s"
 
 #: manage/templates/manage/actions/action.html:9
 #: manage/templates/manage/actions/action.html:47
-#: manage/templates/manage/base.html:67
+#: manage/templates/manage/base.html:68
 #: manage/templates/manage/carts/cart_list.html:90
 #: manage/templates/manage/categories/category.html:76
 #: manage/templates/manage/criteria/criteria_table.html:29
@@ -2285,7 +2283,9 @@ msgstr "Terug naar %(name)s"
 #: manage/templates/manage/customers/tabs/_data.html:132
 #: manage/templates/manage/orders/order_list.html:114
 #: manage/templates/manage/products/product_list.html:60
+#: manage/templates/manage/products/tabs/_attachments.html:16
 #: manage/templates/manage/reviews/review_list.html:107
+#: manage/templates/manage/static_blocks/tabs/_files.html:16
 msgid "Actions"
 msgstr "Acties"
 
@@ -2367,6 +2367,7 @@ msgstr "Actie toevoegen"
 #: manage/templates/manage/shipping_methods/add_shipping_method.html:19
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:46
 #: manage/templates/manage/snippets/save_pill.html:13
+#: manage/templates/manage/snippets/sortable_items_confirm.html:20
 #: manage/templates/manage/static_blocks/add_static_block.html:19
 #: manage/templates/manage/static_blocks/delete_static_block.html:42
 #: manage/templates/manage/voucher/add_voucher_group.html:12
@@ -2428,35 +2429,35 @@ msgstr ""
 msgid "Create Your First Action"
 msgstr "Eerste actie aanmaken"
 
-#: manage/templates/manage/base.html:51
+#: manage/templates/manage/base.html:52
 msgid "Go to shop"
 msgstr "Naar de winkel"
 
-#: manage/templates/manage/base.html:51 manage/templates/manage/base.html:144
+#: manage/templates/manage/base.html:52 manage/templates/manage/base.html:145
 msgid "opens in a new tab"
 msgstr "opent in een nieuw tabblad"
 
-#: manage/templates/manage/base.html:54
+#: manage/templates/manage/base.html:55
 msgid "Toggle navigation"
 msgstr "Navigatie in-/uitklappen"
 
-#: manage/templates/manage/base.html:60
+#: manage/templates/manage/base.html:61
 #: manage/templates/manage/dashboard/dashboard.html:4
 #: manage/templates/manage/dashboard/tiles.html:7
 msgid "Dashboard"
 msgstr "Dashboard"
 
-#: manage/templates/manage/base.html:64
+#: manage/templates/manage/base.html:65
 msgid "Shop"
 msgstr "Winkel"
 
-#: manage/templates/manage/base.html:68
+#: manage/templates/manage/base.html:69
 #: manage/templates/manage/delivery_times/delivery_time.html:10
 #: manage/templates/manage/delivery_times/delivery_time.html:44
 msgid "Delivery Times"
 msgstr "Leveringstijden"
 
-#: manage/templates/manage/base.html:69
+#: manage/templates/manage/base.html:70
 #: manage/templates/manage/manufacturers/manufacturer.html:11
 #: manage/templates/manage/manufacturers/manufacturer.html:43
 #: manage/templates/manage/manufacturers/no_manufacturers.html:14
@@ -2464,73 +2465,73 @@ msgstr "Leveringstijden"
 msgid "Manufacturers"
 msgstr "Leveranciers"
 
-#: manage/templates/manage/base.html:70
+#: manage/templates/manage/base.html:71
 #: manage/templates/manage/payment_methods/payment_method.html:11
 msgid "Payment Methods"
 msgstr "Betalingswijzen"
 
-#: manage/templates/manage/base.html:71
+#: manage/templates/manage/base.html:72
 msgid "Preferences"
 msgstr "Voorkeuren"
 
-#: manage/templates/manage/base.html:72
+#: manage/templates/manage/base.html:73
 #: manage/templates/manage/shipping_methods/no_shipping_methods.html:15
 #: manage/templates/manage/shipping_methods/shipping_method.html:11
 msgid "Shipping Methods"
 msgstr "Verzendwijzen"
 
-#: manage/templates/manage/base.html:73
+#: manage/templates/manage/base.html:74
 #: manage/templates/manage/product_taxes/tax.html:10
 #: manage/templates/manage/product_taxes/tax.html:32
 msgid "Product Taxes"
 msgstr "Product-btw"
 
-#: manage/templates/manage/base.html:74
+#: manage/templates/manage/base.html:75
 #: manage/templates/manage/customer_taxes/customer_tax.html:11
 #: manage/templates/manage/customer_taxes/customer_tax.html:30
 msgid "Customer Taxes"
 msgstr "Klant-btw"
 
-#: manage/templates/manage/base.html:80
+#: manage/templates/manage/base.html:81
 msgid "Catalog"
 msgstr "Catalogus"
 
-#: manage/templates/manage/base.html:85
+#: manage/templates/manage/base.html:86
 msgid "Products Overview"
 msgstr "Productoverzicht"
 
-#: manage/templates/manage/base.html:94
+#: manage/templates/manage/base.html:95
 #: manage/templates/manage/property_groups/property_group.html:11
 #: manage/templates/manage/property_groups/property_group.html:70
 msgid "Property Groups"
 msgstr "Eigenschap groepen"
 
-#: manage/templates/manage/base.html:102
+#: manage/templates/manage/base.html:103
 #: manage/templates/manage/pages/page.html:11
 #: manage/templates/manage/pages/page.html:47
 msgid "Pages"
 msgstr "Paginas"
 
-#: manage/templates/manage/base.html:103
+#: manage/templates/manage/base.html:104
 #: manage/templates/manage/static_blocks/static_block.html:11
 msgid "Static blocks"
 msgstr "Tekstblokken"
 
-#: manage/templates/manage/base.html:108 manage/templates/manage/base.html:112
+#: manage/templates/manage/base.html:109 manage/templates/manage/base.html:113
 #: manage/templates/manage/customers/customer.html:10
 #: manage/templates/manage/customers/customer.html:86
 #: manage/templates/manage/customers/customer_list.html:82
 msgid "Customers"
 msgstr "Klanten"
 
-#: manage/templates/manage/base.html:111
+#: manage/templates/manage/base.html:112
 #: manage/templates/manage/carts/cart.html:10
 #: manage/templates/manage/carts/cart.html:77
 #: manage/templates/manage/carts/cart_list.html:74
 msgid "Carts"
 msgstr "Winkelwagens"
 
-#: manage/templates/manage/base.html:113
+#: manage/templates/manage/base.html:114
 #: manage/templates/manage/customers/customer_list.html:116
 #: manage/templates/manage/customers/tabs/_data.html:120
 #: manage/templates/manage/dashboard/tiles/orders_per_day.html:51
@@ -2541,82 +2542,82 @@ msgstr "Winkelwagens"
 msgid "Orders"
 msgstr "Bestellingen"
 
-#: manage/templates/manage/base.html:114
+#: manage/templates/manage/base.html:115
 #: manage/templates/manage/reviews/review.html:10
 #: manage/templates/manage/reviews/review.html:60
 #: manage/templates/manage/reviews/review_list.html:56
 msgid "Reviews"
 msgstr "Waarderingen"
 
-#: manage/templates/manage/base.html:119
+#: manage/templates/manage/base.html:120
 msgid "Marketing"
 msgstr "Marketing"
 
-#: manage/templates/manage/base.html:122
+#: manage/templates/manage/base.html:123
 #: manage/templates/manage/featured/featured.html:10
 msgid "Featured"
 msgstr "Populair"
 
-#: manage/templates/manage/base.html:123
+#: manage/templates/manage/base.html:124
 #: portlet/templatetags/lfs_portlets_tags.py:105
 msgid "Topseller"
 msgstr "Topproducten"
 
-#: manage/templates/manage/base.html:124
+#: manage/templates/manage/base.html:125
 #: manage/templates/manage/voucher/delete_voucher_group.html:22
 #: manage/templates/manage/voucher/voucher_group.html:75
 msgid "Vouchers"
 msgstr "Kortingscodes"
 
-#: manage/templates/manage/base.html:125
+#: manage/templates/manage/base.html:126
 #: manage/templates/manage/discounts/discount.html:11
 #: manage/templates/manage/discounts/discount.html:44
 msgid "Discounts"
 msgstr "Kortingen"
 
-#: manage/templates/manage/base.html:126
+#: manage/templates/manage/base.html:127
 #: manage/templates/manage/review_mails/review_mails.html:11
 #: manage/templates/manage/review_mails/review_mails.html:21
 msgid "Rating Mails"
 msgstr "Rating mails"
 
-#: manage/templates/manage/base.html:131
+#: manage/templates/manage/base.html:132
 msgid "Utils"
 msgstr "Tools"
 
-#: manage/templates/manage/base.html:134
+#: manage/templates/manage/base.html:135
 msgid "Miscellaneous"
 msgstr "Overig"
 
-#: manage/templates/manage/base.html:135
+#: manage/templates/manage/base.html:136
 msgid "Environment"
 msgstr "Omgeving"
 
-#: manage/templates/manage/base.html:144
+#: manage/templates/manage/base.html:145
 msgid "Help"
 msgstr "Help"
 
-#: manage/templates/manage/base.html:153
+#: manage/templates/manage/base.html:154
 msgid "Logout"
 msgstr "Uitloggen"
 
-#: manage/templates/manage/base.html:174
+#: manage/templates/manage/base.html:175
 msgid "by"
 msgstr "door"
 
-#: manage/templates/manage/base.html:174
+#: manage/templates/manage/base.html:175
 msgid "and contributors"
 msgstr "en bijdragers"
 
-#: manage/templates/manage/base.html:174
+#: manage/templates/manage/base.html:175
 msgid "All rights reserved"
 msgstr "Alle rechten voorbehouden"
 
-#: manage/templates/manage/base.html:175
+#: manage/templates/manage/base.html:176
 msgid "Distributed under the"
 msgstr "Gedistribueerd onder de"
 
-#: manage/templates/manage/base.html:175
+#: manage/templates/manage/base.html:176
 msgid "BSD-License"
 msgstr "BSD licentie"
 
@@ -2888,6 +2889,7 @@ msgstr "Nieuw"
 #: manage/templates/manage/portlets/portlet_row.html:28
 #: manage/templates/manage/products/tabs/_property_group_row.html:17
 #: manage/templates/manage/snippets/product_list_row.html:22
+#: manage/templates/manage/snippets/sortable_item_remove.html:6
 msgid "Will be removed"
 msgstr "Wordt verwijderd"
 
@@ -2899,6 +2901,7 @@ msgstr "Criterium verwijderen"
 #: manage/templates/manage/criteria/base.html:98
 #: manage/templates/manage/portlets/portlet_row.html:38
 #: manage/templates/manage/products/tabs/_property_group_row.html:21
+#: manage/templates/manage/snippets/sortable_item_remove.html:12
 msgid "Undo"
 msgstr "Ongedaan maken"
 
@@ -3068,6 +3071,7 @@ msgstr "De standaardindeling herstellen?"
 #: manage/templates/manage/snippets/modals/modal-lg.html:7
 #: manage/templates/manage/snippets/modals/modal-sm.html:7
 #: manage/templates/manage/snippets/modals/modal-xl.html:7
+#: manage/templates/manage/snippets/sortable_items_confirm.html:12
 #: manage/templates/manage/static_blocks/preview.html:10
 #: manage/templates/manage/voucher/delete_vouchers.html:33
 msgid "Close"
@@ -3427,7 +3431,6 @@ msgid "Preview image"
 msgstr "Afbeeldingsvoorbeeld"
 
 #: manage/templates/manage/images/tabs/_image_cards.html:31
-#: manage/templates/manage/products/tabs/_images.html:50
 msgid "Select image"
 msgstr "Afbeelding kiezen"
 
@@ -3901,6 +3904,9 @@ msgstr "Wijzigen"
 #: manage/templates/manage/portlets/portlet_row.html:38
 #: manage/templates/manage/products/tabs/_categories.html:15
 #: manage/templates/manage/products/tabs/_property_group_row.html:23
+#: manage/templates/manage/snippets/sortable_item_remove.html:10
+#: manage/templates/manage/snippets/sortable_item_remove.html:11
+#: manage/templates/manage/snippets/sortable_items_confirm.html:11
 msgid "Remove"
 msgstr "Verwijderen"
 
@@ -4121,42 +4127,23 @@ msgid "no stored values"
 msgstr "geen opgeslagen waarden"
 
 #: manage/templates/manage/products/remove_property_group.html:26
+#: manage/templates/manage/snippets/sortable_items_confirm.html:23
 msgid "Save and remove"
 msgstr "Opslaan en verwijderen"
 
-#: manage/templates/manage/products/tabs/_attachments.html:16
-#: manage/templates/manage/products/tabs/_images.html:32
-#: manage/templates/manage/static_blocks/tabs/_files.html:20
-msgid "Select all"
-msgstr "Alles selecteren"
-
-#: manage/templates/manage/products/tabs/_attachments.html:19 page/models.py:23
+#: manage/templates/manage/products/tabs/_attachments.html:13 page/models.py:23
 msgid "File"
 msgstr "Bestand"
 
-#: manage/templates/manage/products/tabs/_attachments.html:34
-msgid "Select attachment"
-msgstr "Bijlage selecteren"
-
-#: manage/templates/manage/products/tabs/_attachments.html:57
-#: manage/templates/manage/products/tabs/_images.html:73
-#: manage/templates/manage/static_blocks/tabs/_files.html:53
-msgid "Save Changes"
-msgstr "Wijzigingen opslaan"
-
-#: manage/templates/manage/products/tabs/_attachments.html:60
-msgid "Delete Selected Attachments"
-msgstr "Geselecteerde bijlagen verwijderen"
-
-#: manage/templates/manage/products/tabs/_attachments.html:66
+#: manage/templates/manage/products/tabs/_attachments.html:51
 msgid "There are no attachments"
 msgstr "Er zijn geen bijlagen"
 
-#: manage/templates/manage/products/tabs/_attachments.html:73
+#: manage/templates/manage/products/tabs/_attachments.html:58
 msgid "Add attachments"
 msgstr "Bijlagen toevoegen"
 
-#: manage/templates/manage/products/tabs/_attachments.html:84
+#: manage/templates/manage/products/tabs/_attachments.html:69
 msgid "Upload attachments"
 msgstr "Bijlagen uploaden"
 
@@ -4223,19 +4210,15 @@ msgstr "Afbeeldingen activeren"
 msgid "Alt Text"
 msgstr "Alt-tekst"
 
-#: manage/templates/manage/products/tabs/_images.html:76
-msgid "Delete Selected Images"
-msgstr "Geselecteerde afbeeldingen verwijderen"
-
-#: manage/templates/manage/products/tabs/_images.html:82
+#: manage/templates/manage/products/tabs/_images.html:51
 msgid "There are no images"
 msgstr "Er zijn geen afbeeldingen"
 
-#: manage/templates/manage/products/tabs/_images.html:89
+#: manage/templates/manage/products/tabs/_images.html:58
 msgid "Add images"
 msgstr "Voeg afbeeldingen toe"
 
-#: manage/templates/manage/products/tabs/_images.html:100
+#: manage/templates/manage/products/tabs/_images.html:69
 msgid "Upload images"
 msgstr "Afbeeldingen uploaden"
 
@@ -4964,6 +4947,24 @@ msgstr ""
 msgid "Only active products"
 msgstr "Alleen actieve producten"
 
+#: manage/templates/manage/snippets/sortable_item_handle.html:12
+#, fuzzy
+#| msgid "Drag to move, or press Alt+Arrow up/down"
+msgid "Drag to move, or press Alt+Arrow"
+msgstr "Sleep om te verplaatsen, of druk op Alt+pijl omhoog/omlaag"
+
+#: manage/templates/manage/snippets/sortable_item_handle.html:13
+#, fuzzy
+#| msgid "Move criterion (Alt+Arrow up/down)"
+msgid "Move (Alt+Arrow)"
+msgstr "Criterium verplaatsen (Alt+pijl omhoog/omlaag)"
+
+#: manage/templates/manage/snippets/sortable_items_confirm.html:16
+msgid ""
+"Saving deletes the <strong data-remove-count></strong> files marked “Will be "
+"removed”. This cannot be undone."
+msgstr ""
+
 #: manage/templates/manage/static_blocks/add_static_block.html:4
 #: manage/templates/manage/static_blocks/add_static_block.html:15
 #: manage/templates/manage/static_blocks/static_block.html:56
@@ -5008,23 +5009,15 @@ msgstr "Tekstblokken zoeken"
 msgid "No static blocks found."
 msgstr "Geen tekstblokken gevonden."
 
-#: manage/templates/manage/static_blocks/tabs/_files.html:36
-msgid "Select file"
-msgstr "Bestand selecteren"
-
-#: manage/templates/manage/static_blocks/tabs/_files.html:56
-msgid "Delete Selected Files"
-msgstr "Geselecteerde bestanden verwijderen"
-
-#: manage/templates/manage/static_blocks/tabs/_files.html:62
+#: manage/templates/manage/static_blocks/tabs/_files.html:38
 msgid "There are no files"
 msgstr "Er zijn geen bestanden"
 
-#: manage/templates/manage/static_blocks/tabs/_files.html:69
+#: manage/templates/manage/static_blocks/tabs/_files.html:45
 msgid "Add files"
 msgstr "Voeg bestanden toe"
 
-#: manage/templates/manage/static_blocks/tabs/_files.html:79
+#: manage/templates/manage/static_blocks/tabs/_files.html:55
 msgid "Upload files"
 msgstr "Bestanden uploaden"
 
@@ -5882,6 +5875,36 @@ msgstr ""
 
 #~ msgid "Do you really want to delete the selected vouchers?"
 #~ msgstr "Wil je de geselecteerde kortingscodes echt verwijderen?"
+
+#~ msgid "Images have been deleted."
+#~ msgstr "Afbeeldingen zijn verwijderd."
+
+#~ msgid "Attachment has been deleted."
+#~ msgstr "Bijlage is verwijderd."
+
+#~ msgid "Files have been deleted successfully."
+#~ msgstr "Bestanden zijn verwijderd."
+
+#~ msgid "Select all"
+#~ msgstr "Alles selecteren"
+
+#~ msgid "Select attachment"
+#~ msgstr "Bijlage selecteren"
+
+#~ msgid "Save Changes"
+#~ msgstr "Wijzigingen opslaan"
+
+#~ msgid "Delete Selected Attachments"
+#~ msgstr "Geselecteerde bijlagen verwijderen"
+
+#~ msgid "Delete Selected Images"
+#~ msgstr "Geselecteerde afbeeldingen verwijderen"
+
+#~ msgid "Select file"
+#~ msgstr "Bestand selecteren"
+
+#~ msgid "Delete Selected Files"
+#~ msgstr "Geselecteerde bestanden verwijderen"
 
 #~ msgid "Save"
 #~ msgstr "Opslaan"

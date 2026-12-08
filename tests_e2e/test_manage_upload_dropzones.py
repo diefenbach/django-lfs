@@ -66,7 +66,7 @@ def test_images_dropped_on_the_product_images_tab_are_uploaded(
     expect(manager_page.locator(".lfs-dropzone")).to_contain_text("tulip.png")
     manager_page.get_by_role("button", name="Upload images").click()
 
-    expect(manager_page.get_by_label("Select image", exact=True)).to_have_count(2)
+    expect(manager_page.locator("[data-item]")).to_have_count(2)
     assert sorted(image.title for image in Image.objects.all()) == ["rose.png", "tulip.png"]
 
 

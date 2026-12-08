@@ -72,11 +72,17 @@ Add files
     Under ``Add files`` drop one or more files on the upload area, or click it to choose them, and click
     ``Upload files``.
 
+Sort files
+    Drag a row to its new place, or move the focus to its handle and press Alt+Arrow up or down.
+
 Change files
-    Change the ``Title`` or the ``Position`` and click ``Save Changes``.
+    Change the ``Title``.
 
 Delete files
-    Select the files and click ``Delete Selected Files``.
+    Click the trash button of a file: it is marked ``Will be removed``. Click again (``Undo``) to keep it.
+
+Nothing is stored until you click ``Save`` at the bottom of the screen; ``Cancel`` brings back the stored files. If
+files are marked for removal, LFS asks before deleting them: ``Save and remove`` saves and deletes them for good.
 
 See also
 ========

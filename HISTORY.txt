@@ -30,6 +30,12 @@ Added
 * Shop: a page with the top sellers at ``/topseller/`` (URL name ``lfs_topseller``) shows the top sellers chosen in
   the management, in their order, as product cards with prices like a category. The link "All topseller" below the
   top seller portlet leads there.
+* Management: the images and attachments of a product and the files of a static block are sorted by drag and drop
+  (images as cards, attachments and files as rows) or with Alt+Arrow keys on their handle, instead of with position
+  numbers. A trash button marks an entry "Will be removed" (click again to undo); everything is saved at once with the
+  save pill, "Cancel" brings back the stored list, and deleting asks for a confirmation ("Save and remove"), which
+  the server checks too. Add-ons can sort their own lists the same way (``sortable-items.js``, the snippets
+  ``manage/snippets/sortable_item_*.html`` and ``lfs.manage.utils.save_sorted_items``).
 
 Changed
 
@@ -223,6 +229,10 @@ Removed
   ``_assigned_products.html`` and the script ``discounts.js``.
 * Management: the page ``manage/payment_methods/payment_price_criteria.html``; the criteria of a price are edited in
   the dialog of the Prices tab only.
+* Management: the checkboxes, the position inputs and the buttons "Save Changes", "Delete Selected Images", "Delete
+  Selected Attachments" and "Delete Selected Files" of the Images and Attachments tabs of a product and the Files tab
+  of a static block, and the script ``static-blocks.js``. The tabs no longer read ``position-<id>``, and their
+  separate delete actions are gone.
 
 1.11.0 (2026-12-07)
 ===================
