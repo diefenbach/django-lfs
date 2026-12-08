@@ -5,7 +5,7 @@ from django.db.models import Q, QuerySet
 from lfs.manage.utils import day_range
 
 from lfs.manage.orders.forms import OPEN
-from lfs.order.settings import OPEN_ORDER_STATES, ORDER_STATES
+import lfs.order.settings
 
 
 class OrderFilterService:
@@ -29,7 +29,7 @@ class OrderFilterService:
         # Apply state filter
         state_id = filters.get("state")
         if state_id == OPEN:
-            queryset = queryset.filter(state__in=OPEN_ORDER_STATES)
+            queryset = queryset.filter(state__in=lfs.order.settings.OPEN_ORDER_STATES)
         elif state_id and state_id != "":
             try:
                 state_id = int(state_id)
@@ -118,9 +118,9 @@ class OrderDataService:
         result = self.get_orders_with_data([order])
         return result[0] if result else None
 
-    def _get_state_name(self, state_id):
-        """Get the display name for a state ID."""
-        for state_tuple in ORDER_STATES:
+    def _get_state_name(self, state_id: int) -> str:
+        """Get the display name for a state ID, or the ID itself for an unknown or hidden state."""
+        for state_tuple in lfs.order.settings.ORDER_STATES:
             if state_tuple[0] == state_id:
                 return str(state_tuple[1])
         return str(state_id)
