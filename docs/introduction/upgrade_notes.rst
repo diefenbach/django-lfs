@@ -7,7 +7,7 @@ Upgrade notes
 This page describes the changes you should know about when upgrading LFS to a newer version. The full list of
 changes is in the :doc:`release_notes`.
 
-Upgrading from 1.11.0 to 1.11.1
+Upgrading from 1.11.0 to 1.12.0
 ===============================
 
 #. The Topseller and Featured pages of the management interface save their list as a whole with the save pill. The URL names
