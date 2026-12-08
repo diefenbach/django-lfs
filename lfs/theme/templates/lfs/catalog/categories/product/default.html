@@ -4,10 +4,21 @@
 {% comment %}A category's heading and description stand in category_base.html; the manufacturer page fills this.{% endcomment %}
 {% block products-header %}{% endblock %}
 
-<div class="row cpd">
-    <div class="col-12">
-        {% include "lfs/catalog/categories/product/products_navigation.html" with swap_product_list=True %}
-    </div>
+{% comment %}
+The products load page by page: load_more.html links to the next page, and product_list.js puts its products
+([data-list-page]) into this list and keeps the address at the page in view (data-follow-address). Opened at a later
+page (?start=N) the list shows the pages before it too (at most lfs.core.utils.MAX_LIST_PAGES) and scrolls to the
+first product of page N (data-scroll-to-page); when it does not reach back to the first page, a link leads there.
+{% endcomment %}
+<div class="row cpd" data-product-list data-follow-address data-scroll-to-page="{{ pagination.current_page }}">
+    {% if pagination.total_pages > 1 %}
+        <div class="col-12 lfs-list-total">{{ pagination.total_text }}</div>
+    {% endif %}
+    {% if pagination.range_start > 1 %}
+        <div class="col-12 lfs-list-start">
+            <a href="{{ pagination.url }}{% if pagination.getvars %}?{{ pagination.getvars|slice:'1:' }}{% endif %}">{% trans "To the start of the list" %}</a>
+        </div>
+    {% endif %}
     {% if not products %}
         <div class="col-12">
             <p>{% trans 'No products were found for this filter.' %}</p>
@@ -16,7 +27,7 @@
     {% for col in products %}
         {% for product in col %}
             {% category_product_prices_gross product.obj.id %}
-            <div class="col-12 col-sm-6 {% if SlotRight and SlotLeft %}col-xxl-4{% elif SlotRight or SlotLeft %}col-xl-4{% else %}col-lg-4 col-xl-3{% endif %}">
+            <div data-list-page="{{ product.page }}" data-product-id="{{ product.obj.id }}" class="col-12 col-sm-6 {% if SlotRight and SlotLeft %}col-xxl-4{% elif SlotRight or SlotLeft %}col-xl-4{% else %}col-lg-4 col-xl-3{% endif %}">
                 <div class="product row position-relative">
                     <div class="product-image col-12">
                         {% if product.image.url_200x200 %}
@@ -68,8 +79,6 @@
             </div>
         {% endfor %}
     {% endfor %}
-    <div class="col-12">
-        {% include "lfs/catalog/categories/product/products_navigation.html" with swap_product_list=True scroll_to_list=True %}
-    </div>
+    {% include "lfs/catalog/categories/product/load_more.html" %}
 </div>
 

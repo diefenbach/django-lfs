@@ -1,10 +1,9 @@
 {% load i18n %}
 {% if pagination.total_pages > 1 %}
 {% comment %}
-With swap_product_list (category pages) a page link replaces only the product list (.cpd) instead of reloading the page.
-scroll_to_list (the bar below the list) scrolls to the start of the new list; without it the page stays where it is.
+Page numbers for lists that do not load page by page (the list of manufacturers); product lists use load_more.html.
 {% endcomment %}
-<nav class="lfs-pagination mt-3" aria-label="{% trans 'Pagination' %}"{% if swap_product_list %} hx-boost="true" hx-target=".cpd" hx-select=".cpd" hx-swap="outerHTML {% if scroll_to_list %}show:.cpd:top{% else %}show:none{% endif %}"{% endif %}>
+<nav class="lfs-pagination mt-3" aria-label="{% trans 'Pagination' %}">
     <ul class="pagination mb-0">
         {% if pagination.has_prev %}
             <li class="page-item">

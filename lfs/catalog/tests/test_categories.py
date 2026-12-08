@@ -124,9 +124,15 @@ class TestCategoryPage:
         second = client.get(reverse("lfs_category", args=["garden"]), {"start": 2})
         beyond = client.get(reverse("lfs_category", args=["garden"]), {"start": 9})
 
+        further = client.get(
+            reverse("lfs_category", args=["garden"]), {"start": 2}, headers={"X-LFS-Product-List": "1"}
+        )
+
         assert [[p["name"] for p in row] for row in first.context["products"]] == [["Rose", "Shovel"]]
-        assert [[p["name"] for p in row] for row in second.context["products"]] == [["Spade"]]
-        assert [[p["name"] for p in row] for row in beyond.context["products"]] == [["Spade"]]
+        # Opened by its address a page shows the pages before it; the theme's product list fetches it alone.
+        assert [[p["name"] for p in row] for row in second.context["products"]] == [["Rose", "Shovel"], ["Spade"]]
+        assert [[p["name"] for p in row] for row in beyond.context["products"]] == [["Rose", "Shovel"], ["Spade"]]
+        assert [[p["name"] for p in row] for row in further.context["products"]] == [["Spade"]]
         assert first.context["amount_of_products"] == 3
 
     def test_remembers_the_category_and_forgets_the_manufacturer(self, client, tree):

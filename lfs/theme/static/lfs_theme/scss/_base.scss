@@ -67,6 +67,53 @@ form .errorlist {
   max-width: 400px;
 }
 
+// Product lists that load page by page (product_list.js): the number of products above, the link to the first page of
+// a list that starts later, and at the end how many products were seen, as text and a thin bar, above the link to the
+// next page.
+.lfs-list-total {
+  color: $theme-muted;
+  margin-bottom: 4px;
+}
+
+.lfs-list-start {
+  margin-bottom: 4px;
+}
+
+.lfs-load-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 16px 0;
+}
+
+.lfs-load-more-count {
+  color: $theme-muted;
+  margin-bottom: 8px;
+}
+
+.lfs-load-more-progress {
+  --bs-progress-height: 3px;
+  --bs-progress-bg: #{$theme-border};
+  --bs-progress-bar-bg: #{$theme-primary};
+  width: 100%;
+  max-width: 280px;
+  margin-bottom: 16px;
+}
+
+// The spinner turns while the page loads.
+.lfs-load-spinner {
+  display: none;
+  margin-left: 8px;
+}
+
+.lfs-load-more-button.is-loading {
+  pointer-events: none;
+
+  .lfs-load-spinner {
+    display: inline-block;
+  }
+}
+
 // Payment methods in the checkout: the note lines up with the label, next to the radio button.
 .payment-method-note {
   margin-left: 26px;

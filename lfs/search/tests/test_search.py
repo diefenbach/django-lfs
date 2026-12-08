@@ -71,11 +71,13 @@ def test_the_shops_default_sorting_applies_until_the_customer_chooses_one(client
     assert found(client, "box") == ["Apple box", "Banana box", "Cherry box"]
 
 
-def test_the_results_come_ten_per_page(client):
-    for i in range(12):
+def test_the_results_come_page_by_page_in_the_shops_format(client, shop):
+    shop.product_rows, shop.product_cols = 2, 3
+    shop.save()
+    for i in range(8):
         product(f"Box {i:02d}")
 
-    assert len(found(client, "box")) == 10
+    assert len(found(client, "box")) == 6
     assert len(found(client, "box", start=2)) == 2
     assert len(found(client, "box", start=99)) == 2
 

@@ -1,8 +1,6 @@
 @use "colors" as *;
 @use "breakpoints" as *;
 
-// Header and footer band of a portlet card, between the sand of the navigation and the card's surface.
-$portlet-band: color-mix(in srgb, #{$theme-sand} 50%, #{$theme-surface});
 
 // Every portlet is a card like the product cards: a border, rounded corners and room inside.
 .portlet {

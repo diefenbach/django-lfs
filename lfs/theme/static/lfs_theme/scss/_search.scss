@@ -44,6 +44,24 @@
   max-width: 400px;
 }
 
+.search-page-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin: 8px 0 12px;
+
+  .search-page-form {
+    flex: 1 1 320px;
+  }
+
+  // The sorting stands on the right, above the right edge of the product list.
+  .sorting {
+    flex: 0 1 260px;
+    margin: 0 0 0 auto !important; // replaces the sorting's my-4, the bar sets the spacing
+  }
+}
+
 .search {
   .search-form {
     display: block;
