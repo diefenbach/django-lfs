@@ -109,6 +109,12 @@ Upgrading from 1.11.0 to 1.11.1
    ``{% include "lfs/portlets/product_rows.html" %}`` (for the topseller with ``with products=topseller``). The
    template tag ``category_product_prices_gross`` also takes a product instead of its id.
 
+#. The shop has a new page with the top sellers at ``/topseller/`` (URL name ``lfs_topseller``, template
+   ``lfs/marketing/topseller.html``). The link ``All topseller`` below the top seller portlet leads there instead of
+   to the information pages (``lfs_pages``). If your theme or project overrides ``lfs/portlets/topseller.html``,
+   change the link in the override to ``{% url 'lfs_topseller' %}``. If your project has its own URL ``/topseller/``,
+   it keeps it as long as its URL patterns come before those of LFS.
+
 Upgrading from 1.10.0 to 1.11.0
 ===============================
 

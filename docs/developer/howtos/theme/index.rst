@@ -19,6 +19,18 @@ Look up where the default theme is installed::
 Its ``templates/lfs/`` folder holds all storefront templates, for instance ``base.html`` (the frame of every page)
 and ``portlets/cart.html`` (the cart portlet).
 
+The top seller page
+===================
+
+The page with the top sellers (URL ``/topseller/``, URL name ``lfs_topseller``, so ``{% url 'lfs_topseller' %}`` in a
+template) is rendered with ``lfs/marketing/topseller.html``. It lists the top sellers chosen in the management, in
+their order, at most 24, through ``lfs.marketing.utils.get_topseller``. Its context variable ``products`` holds one
+row of product cards in the form of the product grid of a category, which the template includes
+(``lfs/catalog/categories/product/default.html``): each card has the product (``obj``, the default variant for a
+product with variants), ``slug``, ``name``, ``image`` and ``price_includes_tax``. Without top sellers ``products`` is
+empty and the template shows a hint instead of the grid. The top seller portlet (``lfs/portlets/topseller.html``)
+links to the page.
+
 Small changes: templates in the project
 =======================================
 
