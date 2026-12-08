@@ -1,58 +1,45 @@
 from datetime import datetime, date
-from typing import Dict, Any, Optional
+from typing import Any, Dict, Literal, Optional
 
-from django.db.models import Q, QuerySet
-from lfs.core.utils import day_range
+from django.db.models import QuerySet
 
 from lfs.manage.orders.forms import OPEN
 import lfs.order.settings
+from lfs.order.filters import filter_orders
+from lfs.order.models import Order
 
 
 class OrderFilterService:
     """Service for filtering orders based on various criteria."""
 
-    def filter_orders(self, queryset: QuerySet, filters: Dict[str, Any]) -> QuerySet:
-        """Filter orders based on session filters.
+    def filter_orders(self, queryset: QuerySet[Order], filters: Dict[str, Any]) -> QuerySet[Order]:
+        """Filter orders by the filters of the order list stored in the session (see ``lfs.order.filters``).
 
         ``start`` and ``end`` are calendar days (YYYY-MM-DD) in the shop's time zone; both days are included.
-        An empty or invalid day leaves that side open.
+        A state or payment method that is no number, or an empty or invalid day, leaves that filter open.
         """
         if not filters:
             return queryset
-
-        # Apply name filter
-        name = filters.get("name", "").strip()
-        if name:
-            name_filter = Q(customer_lastname__icontains=name) | Q(customer_firstname__icontains=name)
-            queryset = queryset.filter(name_filter)
-
-        # Apply state filter
-        state_id = filters.get("state")
-        if state_id == OPEN:
-            queryset = queryset.filter(state__in=lfs.order.settings.OPEN_ORDER_STATES)
-        elif state_id and state_id != "":
-            try:
-                state_id = int(state_id)
-                queryset = queryset.filter(state=state_id)
-            except (ValueError, TypeError):
-                pass
-
-        # Apply payment method filter
-        payment_method_id = filters.get("payment_method")
-        if payment_method_id and payment_method_id != "":
-            try:
-                queryset = queryset.filter(payment_method_id=int(payment_method_id))
-            except (ValueError, TypeError):
-                pass
-
-        start_dt, end_dt = day_range(
-            self.parse_iso_date(filters.get("start", "")), self.parse_iso_date(filters.get("end", ""))
+        return filter_orders(
+            queryset,
+            state=self._parse_state(filters.get("state")),
+            payment_method_id=self._parse_id(filters.get("payment_method")),
+            start=self.parse_iso_date(filters.get("start", "")),
+            end=self.parse_iso_date(filters.get("end", "")),
+            name=filters.get("name", ""),
         )
-        if start_dt:
-            queryset = queryset.filter(created__gte=start_dt)
-        if end_dt:
-            queryset = queryset.filter(created__lt=end_dt)
-        return queryset
+
+    def _parse_state(self, value: Any) -> int | Literal["open"] | None:
+        return "open" if value == OPEN else self._parse_id(value)
+
+    def _parse_id(self, value: Any) -> int | None:
+        """The number of a non-empty session value, None when it is empty or no number."""
+        if not value:
+            return None
+        try:
+            return int(value)
+        except (ValueError, TypeError):
+            return None
 
     def parse_iso_date(self, date_string: str) -> Optional[date]:
         """Parse ISO format date string (YYYY-MM-DD) and return a date."""

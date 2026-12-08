@@ -158,6 +158,15 @@ class TestList:
         assert manager.session["order-filters"] == {"name": "ann"}
         assert messages_of(response)[-1] == "Invalid filter input. Please check the date fields."
 
+    def test_a_stored_state_or_payment_method_that_is_no_number_leaves_that_filter_open(self, manager):
+        order("Anna", state=PAID)
+        order("Bob", state=CLOSED)
+        session = manager.session
+        session["order-filters"] = {"state": "paid", "payment_method": "card"}
+        session.save()
+
+        assert sorted(listed(manager)) == ["Anna", "Bob"]
+
     def test_reset_clears_the_filters(self, manager):
         jane = order()
         manager.post(reverse("lfs_manage_set_order_filter"), {"name": "ann"})
