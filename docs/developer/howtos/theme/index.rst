@@ -31,6 +31,40 @@ product with variants), ``slug``, ``name``, ``image`` and ``price_includes_tax``
 empty and the template shows a hint instead of the grid. The top seller portlet (``lfs/portlets/topseller.html``)
 links to the page.
 
+Product lists that load page by page
+====================================
+
+The product lists of categories, manufacturers and the search load their pages one after another instead of showing
+page numbers. Three parts work together:
+
+* ``lfs/catalog/categories/product/load_more.html`` ends a list while there is a next page: the text "You have seen
+  X of Y products", a bar, and the link "Load more products" to the next page's address (``rel="next"``). It is a
+  real link, so crawlers and visitors without JavaScript page through it. Its context is ``pagination``
+  (``lfs.core.utils.lfs_pagination``, typed as ``lfs.core.utils.Pagination``). On the last page it renders nothing.
+* ``lfs_theme/js/product_list.js``, loaded by ``lfs/base.html``, works on the element marked ``data-product-list``.
+  Each product in it carries ``data-list-page`` (the number of its page) and ``data-product-id``. A click on the
+  link, or the end of the list coming near (twice by itself, then only on a click), fetches the link's address with
+  the request header ``X-LFS-Product-List: 1`` and appends the ``[data-list-page]`` elements of the answer, then
+  replaces the ``[data-load-more]`` block with the answer's one. With ``data-follow-address`` (categories and
+  manufacturers) it keeps the address at the page in view (``history.replaceState``), scrolls to the page in
+  ``data-scroll-to-page`` when the list is opened at a later page, and scrolls back to the product the visitor
+  comes back from. The search has no ``data-follow-address``; its address stays the search.
+* The views read the page from the parameter ``start`` (GET or POST). Opened by its address, a category or
+  manufacturer page with ``?start=N`` shows the products of the pages before N too, at most
+  ``lfs.core.utils.MAX_LIST_PAGES`` (5) pages; ``pagination.range_start`` is the first of them, and above 1 the
+  list shows a link "To the start of the list". A request with the header ``X-LFS-Product-List`` gets the products
+  of page N only; the category view then answers with the product list alone, without the rest of the page. Both
+  answers send ``Vary: X-LFS-Product-List``. A ``start`` that is no number shows the first page, any other page that does
+  not exist the last.
+  Changing the sorting (``lfs_catalog_set_sorting``) goes back to the referring address without ``start``.
+
+The search shows as many products on a page as the shop's format sets for categories (``Shop.product_rows`` ×
+``Shop.product_cols``), and only the products of page ``start``.
+
+A theme that overrides ``lfs/catalog/categories/product/default.html`` or ``lfs/search/search_results.html`` keeps
+loading page by page as long as its list has ``data-product-list``, its products ``data-list-page`` and
+``data-product-id``, and it includes ``load_more.html`` at the end of the list.
+
 Small changes: templates in the project
 =======================================
 

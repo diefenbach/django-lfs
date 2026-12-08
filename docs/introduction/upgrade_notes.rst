@@ -115,6 +115,25 @@ Upgrading from 1.11.0 to 1.11.1
    change the link in the override to ``{% url 'lfs_topseller' %}``. If your project has its own URL ``/topseller/``,
    it keeps it as long as its URL patterns come before those of LFS.
 
+#. The product lists of categories, manufacturers and the search load page by page instead of showing page numbers
+   (see "Product lists that load page by page" in :doc:`/developer/howtos/theme/index`). The new template
+   ``lfs/catalog/categories/product/load_more.html`` ends the list and the new script ``lfs_theme/js/product_list.js``
+   is loaded by ``lfs/base.html``. A theme that overrides ``lfs/base.html``,
+   ``lfs/catalog/categories/product/default.html``, ``lfs/manufacturers/products.html`` or
+   ``lfs/search/search_results.html``, or includes ``lfs/catalog/categories/product/products_navigation.html`` in a
+   product list, keeps its page numbers; to load page by page, load ``product_list.js`` in its ``base.html``, mark
+   the list and its products as in the new templates (``data-product-list``, ``data-follow-address``,
+   ``data-list-page``, ``data-product-id``) and include ``load_more.html`` at its end instead of
+   ``products_navigation.html``. ``products_navigation.html`` no longer takes ``swap_product_list`` and
+   ``scroll_to_list``; the list of manufacturers still uses it. A category or manufacturer page opened at
+   ``?start=N`` now shows the products of the pages before N too (at most five pages), so code that reads the
+   ``products`` of such a page gets more of them. Pages of a category or manufacturer answer with
+   ``Vary: X-LFS-Product-List``.
+
+#. The search shows as many products on a page as the shop's format sets for categories (``Shop.product_rows`` ×
+   ``Shop.product_cols``, 10 × 1 by default) instead of always ten. A shop with another format shows another number
+   of results per page.
+
 Upgrading from 1.10.0 to 1.11.0
 ===============================
 

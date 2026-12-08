@@ -33,6 +33,20 @@ Added
 
 Changed
 
+* Shop: the product lists of categories, manufacturers and the search load page by page instead of showing page
+  numbers. Near the end of the list the next page loads by itself, twice, then with the button "Load more products";
+  above it the shop tells how many of the products the visitor has seen ("You have seen 24 of 80 products") and shows
+  a bar. The button is a real link to the next page (``rel="next"``). On categories and manufacturers the address
+  follows the page in view (``?start=N``); opened at such an address the list shows the pages up to N (at most five,
+  with a link "To the start of the list" when it does not reach back to the first) and scrolls there, and the way back
+  from a product lands at that product. The search keeps its address. Changing the sorting starts the list at its
+  first page. New: the template ``lfs/catalog/categories/product/load_more.html`` and the script
+  ``lfs_theme/js/product_list.js``.
+* Shop: the search shows as many products on a page as the shop's format sets for categories (product rows × product
+  columns) instead of always ten.
+* Shop: on the search page the search field and the sorting stand side by side (below each other on narrow screens).
+* Shop: product cards show the product name on a band across the whole card, always two lines high, so the prices of
+  a row line up; links in the cards are not underlined, and hovering only colours the border.
 * Management: criteria (of discounts, customer taxes, payment and shipping methods, and of their prices) are ordered by
   dragging their rows by a handle, or with Alt+Arrow up/down on the focused handle, instead of typing a position. The
   trash button marks a stored criterion "Will be removed" until "Save" (click again to keep it), new rows are marked
