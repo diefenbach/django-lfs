@@ -2,17 +2,20 @@
 products it lists, where it redirects, and the messages the manager sees."""
 
 import importlib.util
+import io
 import re
 from urllib.parse import parse_qs, urlparse
 
 import pytest
 from django.contrib.messages import get_messages
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.http import HttpResponse
 from django.test import Client
 from django.db import connection
 from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 from django.utils import timezone
+from PIL import Image as PILImage
 
 from lfs.catalog.models import (
     Category,
@@ -554,7 +557,28 @@ class TestCategoriesTab:
         assert len(many) == len(few)
 
 
+def png(name: str) -> SimpleUploadedFile:
+    """A small PNG image to upload."""
+    buffer = io.BytesIO()
+    PILImage.new("RGB", (4, 3), "red").save(buffer, format="PNG")
+    return SimpleUploadedFile(name, buffer.getvalue(), content_type="image/png")
+
+
+def posted_order(html: str) -> list[int]:
+    """The ids the page's list sorted by hand sends as ``item``, in their order."""
+    return [int(pk) for pk in re.findall(r'name="item" value="(\d+)"', html)]
+
+
 class TestImagesTab:
+    """The images are sorted by dragging their cards and saved with the save pill; deleting needs the confirmation."""
+
+    @pytest.fixture
+    def images(self, product) -> list[Image]:
+        return [Image.objects.create(content=product, title=title, position=n * 10) for n, title in enumerate("abc", 1)]
+
+    def stored(self, product) -> list[tuple[str, str, int]]:
+        return list(product.images.values_list("title", "alt", "position"))
+
     def test_toggling_active_images(self, manager, product):
         response = manager.post(url("images", product), {"toggle_active_images": "1", "active_images": "1"})
 
@@ -562,58 +586,189 @@ class TestImagesTab:
         assert product.active_images is True
         assert messages_of(response) == ["Active images has been updated."]
 
-    def test_deleting_selected_images(self, manager, product):
-        image = Image.objects.create(content=product, title="test.jpg", position=10)
+    def test_lists_the_images_in_their_stored_order(self, manager, product, images):
+        images[0].position = 40
+        images[0].save()
 
-        response = manager.post(url("images", product), {"action": "delete", f"delete-{image.id}": "1"})
+        html = manager.get(url("images", product)).content.decode()
 
-        assert not Image.objects.filter(id=image.id).exists()
-        assert messages_of(response) == ["Images have been deleted."]
+        assert posted_order(html) == [images[1].id, images[2].id, images[0].id]
+
+    def test_saving_stores_the_order_titles_and_alt_texts(self, manager, product, images):
+        a, b, c = images
+
+        response = manager.post(
+            url("images", product),
+            {"action": "update", "item": [c.id, a.id, b.id], f"title-{c.id}": "C", f"alt-{a.id}": "Red rose"},
+        )
+
+        assert self.stored(product) == [("C", "", 10), ("a", "Red rose", 20), ("b", "", 30)]
+        assert messages_of(response) == ["Images have been updated."]
+
+    def test_images_left_out_of_the_order_come_after_the_posted_ones(self, manager, product, images):
+        """An image uploaded in another tab while the list was open is not in the posted order."""
+        a, b, c = images
+
+        manager.post(url("images", product), {"action": "update", "item": [c.id]})
+
+        assert self.stored(product) == [("c", "", 10), ("a", "", 20), ("b", "", 30)]
+
+    def test_marked_images_are_deleted_with_the_confirmation(self, manager, product, images):
+        a, b, c = images
+
+        response = manager.post(
+            url("images", product),
+            {"action": "update", "item": [a.id, b.id, c.id], f"delete-{b.id}": "1", "confirmed": "1"},
+        )
+
+        assert self.stored(product) == [("a", "", 10), ("c", "", 20)]
+        assert messages_of(response) == ["Images have been updated."]
+
+    def test_without_the_confirmation_nothing_is_deleted_or_saved(self, manager, product, images):
+        a, b, c = images
+
+        response = manager.post(
+            url("images", product),
+            {"action": "update", "item": [c.id, a.id, b.id], f"delete-{b.id}": "1", f"title-{a.id}": "A"},
+        )
+
+        assert self.stored(product) == [("a", "", 10), ("b", "", 20), ("c", "", 30)]
+        assert messages_of(response) == ["Deleting files must be confirmed. Nothing has been saved."]
 
     def test_a_deleted_image_is_gone_from_the_product_images(self, manager, product, settings):
         settings.CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
         image = Image.objects.create(content=product, title="test.jpg", position=10)
         assert list(Product.objects.get(pk=product.pk).get_images()) == [image]
 
-        manager.post(url("images", product), {"action": "delete", f"delete-{image.id}": "1"})
+        manager.post(url("images", product), {"action": "update", f"delete-{image.id}": "1", "confirmed": "1"})
 
         assert list(Product.objects.get(pk=product.pk).get_images()) == []
 
-    def test_updating_images_stores_the_title_and_renumbers_the_positions(self, manager, product):
-        image = Image.objects.create(content=product, title="old.jpg", position=10)
+    def test_images_of_other_products_and_malformed_ids_are_left_alone(self, manager, product, images):
+        other = Image.objects.create(content=Product.objects.create(slug="other"), title="other", position=10)
 
-        manager.post(
-            url("images", product), {"action": "update", f"title-{image.id}": "new.jpg", f"position-{image.id}": "20"}
+        response = manager.post(
+            url("images", product),
+            {
+                "action": "update",
+                "item": ["abc", str(other.id), "", str(images[2].id)],
+                f"delete-{other.id}": "1",
+                f"title-{other.id}": "Hacked",
+                "delete-abc": "1",
+                "confirmed": "1",
+            },
         )
 
-        image.refresh_from_db()
-        assert (image.title, image.position) == ("new.jpg", 10)
+        assert response.status_code == 200
+        other.refresh_from_db()
+        assert (other.title, other.position) == ("other", 10)
+        assert self.stored(product) == [("c", "", 10), ("a", "", 20), ("b", "", 30)]
+
+    def test_uploading_adds_the_images_after_the_others(self, manager, product, images, media_root):
+        response = manager.post(url("images", product), {"files[]": [png("rose.png"), png("tulip.png")]})
+
+        assert [title for title, _, _ in self.stored(product)] == ["a", "b", "c", "rose.png", "tulip.png"]
+        assert [position for _, _, position in self.stored(product)] == [10, 20, 30, 40, 50]
+        assert messages_of(response) == ["Images have been added."]
+
+    def test_needs_the_permission_to_manage_the_shop(self, client, regular_user, product, images):
+        client.force_login(regular_user)
+
+        response = client.post(
+            url("images", product), {"action": "update", f"delete-{images[0].id}": "1", "confirmed": "1"}
+        )
+
+        assert response.status_code in (302, 403)
+        assert product.images.count() == 3
 
 
 class TestAttachmentsTab:
-    def test_deleting_selected_attachments(self, manager, product):
-        attachment = ProductAttachment.objects.create(product=product, title="test.pdf", position=10)
+    """The attachments are sorted by dragging their rows and saved with the save pill; deleting needs the
+    confirmation."""
 
-        response = manager.post(url("attachments", product), {"action": "delete", f"delete-{attachment.id}": "1"})
+    @pytest.fixture
+    def attachments(self, product) -> list[ProductAttachment]:
+        return [
+            ProductAttachment.objects.create(product=product, title=title, position=n * 10)
+            for n, title in enumerate("ab", 1)
+        ]
 
-        assert not ProductAttachment.objects.filter(id=attachment.id).exists()
-        assert messages_of(response) == ["Attachment has been deleted."]
+    def stored(self, product) -> list[tuple[str, str, int]]:
+        return list(product.attachments.values_list("title", "description", "position"))
 
-    def test_updating_attachments(self, manager, product):
-        attachment = ProductAttachment.objects.create(product=product, title="old.pdf", position=10, description="old")
+    def test_saving_stores_the_order_titles_and_descriptions(self, manager, product, attachments):
+        a, b = attachments
+
+        response = manager.post(
+            url("attachments", product),
+            {"action": "update", "item": [b.id, a.id], f"title-{a.id}": "x" * 60, f"description-{b.id}": "Sheet"},
+        )
+
+        # The title is cut to 50 characters.
+        assert self.stored(product) == [("b", "Sheet", 10), ("x" * 50, "", 20)]
+        assert messages_of(response) == ["Attachment has been updated."]
+
+    def test_lists_the_attachments_in_their_stored_order(self, manager, product, attachments):
+        attachments[0].position = 30
+        attachments[0].save()
+
+        html = manager.get(url("attachments", product)).content.decode()
+
+        assert posted_order(html) == [attachments[1].id, attachments[0].id]
+
+    def test_marked_attachments_are_deleted_with_the_confirmation(self, manager, product, attachments):
+        a, b = attachments
+
+        manager.post(
+            url("attachments", product),
+            {"action": "update", "item": [a.id, b.id], f"delete-{a.id}": "1", "confirmed": "1"},
+        )
+
+        assert self.stored(product) == [("b", "", 10)]
+
+    def test_without_the_confirmation_nothing_is_deleted_or_saved(self, manager, product, attachments):
+        a, b = attachments
+
+        response = manager.post(
+            url("attachments", product), {"action": "update", "item": [b.id, a.id], f"delete-{a.id}": "1"}
+        )
+
+        assert self.stored(product) == [("a", "", 10), ("b", "", 20)]
+        assert messages_of(response) == ["Deleting files must be confirmed. Nothing has been saved."]
+
+    def test_attachments_of_other_products_are_left_alone(self, manager, product, attachments):
+        other = ProductAttachment.objects.create(product=Product.objects.create(slug="other"), title="o", position=10)
 
         manager.post(
             url("attachments", product),
             {
                 "action": "update",
-                f"title-{attachment.id}": "new.pdf",
-                f"position-{attachment.id}": "20",
-                f"description-{attachment.id}": "new",
+                "item": [other.id],
+                f"delete-{other.id}": "1",
+                f"title-{other.id}": "x",
+                "confirmed": "1",
             },
         )
 
-        attachment.refresh_from_db()
-        assert (attachment.title, attachment.position, attachment.description) == ("new.pdf", 10, "new")
+        other.refresh_from_db()
+        assert (other.title, other.position) == ("o", 10)
+
+    def test_uploading_adds_the_attachments(self, manager, product, attachments, media_root):
+        response = manager.post(url("attachments", product), {"files[]": [SimpleUploadedFile("sheet.pdf", b"%PDF")]})
+
+        assert sorted(title for title, _, _ in self.stored(product)) == ["a", "b", "sheet.pdf"]
+        assert [position for _, _, position in self.stored(product)] == [10, 20, 30]
+        assert product.attachments.get(title="sheet.pdf").file.read() == b"%PDF"
+        assert messages_of(response) == ["Attachments have been added."]
+
+    def test_needs_the_permission_to_manage_the_shop(self, client, regular_user, product, attachments):
+        client.force_login(regular_user)
+
+        client.post(
+            url("attachments", product), {"action": "update", f"delete-{attachments[0].id}": "1", "confirmed": "1"}
+        )
+
+        assert product.attachments.count() == 2
 
 
 class TestVariantsTab:

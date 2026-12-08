@@ -1,6 +1,4 @@
 function initializeCheckboxSelectAllManagers() {
-    new CheckboxSelectAllManager('.select-all-images', '.select-image');
-    new CheckboxSelectAllManager('.select-all-attachments', '.select-attachment');
     new CheckboxSelectAllManager('.select-all-variants', '.select-variant');
     new CheckboxSelectAllManager('.select-all-active', '.select-active');
     new CheckboxSelectAllManager('.select-all-sku', '.select-sku');
