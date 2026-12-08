@@ -28,6 +28,11 @@ Changed
   search term first, then those that match only in other texts; within both, deliverable products before not
   deliverable ones, then the shop's default sorting. The sorting of the search page offers "Relevance" to go back to
   this order.
+* The figures of the dashboard and the filter of the order list moved out of the management, so that add-ons compute
+  the same numbers: revenue, average order value and top products to ``lfs.order.figures`` (for any period of days,
+  compared with the same days a year earlier), the stock figures to ``lfs.catalog.stock`` (with the number of low
+  stock products and the shelf warmer days as arguments), and the order filter to ``lfs.order.filters.filter_orders``.
+  ``day_range`` moved from ``lfs.manage.utils`` to ``lfs.core.utils``. The management pages work as before.
 
 Fixed
 

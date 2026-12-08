@@ -550,6 +550,74 @@ ShippingMethodPriceCalculator
 
         Returns the tax rate of the shipping method.
 
+.. _api_shop_figures:
+
+Shop figures
+============
+
+The management dashboard and the order list compute their figures with the following functions, outside the
+management, so that an add-on (such as a report or an assistant) gets the same numbers. Days are calendar days in
+the shop's time zone (``TIME_ZONE``), and a period includes its first and its last day.
+
+Revenue and orders
+------------------
+
+.. py:data:: lfs.order.figures.NOT_REVENUE_STATES
+
+    The order states that bring no money: Canceled, Payment failed and Payment flagged.
+
+.. py:function:: lfs.order.figures.revenue_orders()
+
+    Returns the orders that count as revenue: all orders except those in ``NOT_REVENUE_STATES``. Submitted orders
+    and custom states count.
+
+.. py:function:: lfs.order.figures.get_period_revenue(start, end, until=None)
+
+    Returns the revenue (gross order prices of ``revenue_orders``) of the days ``start`` to ``end`` and of the same
+    days a year earlier as ``{"revenue", "previous", "change"}``; ``change`` is the difference in whole percent, or
+    ``None`` when the previous year had no revenue. With the datetime ``until`` the period ends at that moment and
+    the previous year at the same moment a year earlier; the dashboard passes the current moment for today, this
+    month and this year.
+
+.. py:function:: lfs.order.figures.get_average_order_value(start, end, until=None)
+
+    Returns the average order value of ``revenue_orders`` of the days ``start`` to ``end`` and of the same days a
+    year earlier as ``{"value", "previous", "change"}``; a period without orders has ``None``. ``until`` works as
+    for ``get_period_revenue``.
+
+.. py:function:: lfs.order.figures.get_top_products(start, end, limit=5)
+
+    Returns the ``limit`` products sold most (by quantity) in revenue orders of the days ``start`` to ``end``, as
+    ``{"product_id", "name", "quantity"}``, most first and then by name.
+
+.. py:function:: lfs.order.filters.filter_orders(orders, *, state=None, payment_method_id=None, start=None, end=None, name="")
+
+    Returns the orders of the queryset ``orders`` that match every given filter, as the order list of the management
+    does: ``state`` is a state code or ``"open"`` for all open states (``lfs.order.settings.OPEN_ORDER_STATES``), ``start`` and
+    ``end`` are days, and ``name`` matches the customer's first or last name. A filter that is ``None`` or empty is
+    left open.
+
+Stock
+-----
+
+Only products that manage their stock count; a product with variants counts through its variants.
+
+.. py:function:: lfs.catalog.stock.get_products_out_of_stock()
+
+    Returns the number of products out of stock as the product list shows them (a product with variants once when one
+    of its variants is out of stock), or ``None`` when no product manages its stock.
+
+.. py:function:: lfs.catalog.stock.get_low_stock(threshold, limit=10)
+
+    Returns the ``limit`` active products with the least stock above zero and up to ``threshold``, as
+    ``{"product_id", "name", "stock"}``, least first.
+
+.. py:function:: lfs.catalog.stock.get_shelf_warmers(days=90)
+
+    Returns the five active products with the most stock that no revenue order of the last ``days`` days contains
+    and that exist for ``days`` days at least, as ``{"product_id", "name", "stock", "last_sold"}``; ``last_sold`` is
+    ``None`` when the product never sold.
+
 Management
 ==========
 
