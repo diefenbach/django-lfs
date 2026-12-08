@@ -83,6 +83,18 @@ Upgrading from 1.11.0 to 1.11.1
    ``pagination``, and the products and properties tabs of a property group no longer have ``amount``. LFS itself no
    longer uses the snippet ``manage/snippets/pagination.html``; it stays for add-ons that include it.
 
+#. The product portlets of the default theme render their rows with the new template
+   ``lfs/portlets/product_rows.html``: ``forsale.html``, ``latest.html`` and ``featured.html`` (without slideshow),
+   ``topseller.html``, ``recent_products.html`` and ``related_products.html`` in ``lfs/portlets/`` include it instead
+   of their own list. Outer classes (``forsale-products-portlet portlet`` and so on, ``portlet-header``,
+   ``portlet-body``, ``portlet-item``) stay. ``related_products.html`` lists the new context variable ``products``
+   (the related products with their images) and no longer calls ``product.get_related_products`` itself. A shop that
+   overrides one of these templates keeps its own look; check that it still shows the right prices (the old
+   templates showed the plain price field of latest and featured products) and, for the related products, that
+   ``product`` is still what the override uses. To take the new rows, replace the list in the override with
+   ``{% include "lfs/portlets/product_rows.html" %}`` (for the topseller with ``with products=topseller``). The
+   template tag ``category_product_prices_gross`` also takes a product instead of its id.
+
 Upgrading from 1.10.0 to 1.11.0
 ===============================
 

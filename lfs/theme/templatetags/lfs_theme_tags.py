@@ -291,3 +291,13 @@ def active_filter_count(
     if manufacturer_filters:
         count += sum(1 for item in manufacturer_filters["items"] if item["selected"])
     return count
+
+
+@register.simple_tag(takes_context=True)
+def prices_include_tax(context: Context, products: Iterable[Product]) -> set[bool]:
+    """Return whether the prices of ``products`` include VAT: ``{True}``, ``{False}``, or both when the products have
+    price calculators that differ in it. A product portlet shows its VAT note once below its rows, and both notes
+    when the products differ, so the note is right for every product.
+    """
+    request = context.get("request")
+    return {product.price_includes_tax(request) for product in products}

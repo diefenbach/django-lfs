@@ -19,6 +19,8 @@ class RelatedProductsPortlet(Portlet):
         """Renders the portlet as html."""
         product = context.get("product")
         request = context.get("request")
+        # With their images, so the rows cost no query each.
+        products = list(product.get_related_products().prefetch_related("images")) if product else []
 
         return render_to_string(
             "lfs/portlets/related_products.html",
@@ -26,6 +28,7 @@ class RelatedProductsPortlet(Portlet):
             context={
                 "title": self.title,
                 "product": product,
+                "products": products,
             },
         )
 

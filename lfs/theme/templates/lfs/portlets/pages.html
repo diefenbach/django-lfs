@@ -7,9 +7,9 @@
         <div class="portlet-body">
             {% for page in pages %}
                 <div class="portlet-item {% if forloop.last %}last{% endif %}">
-                    <a href="{{page.get_absolute_url}}">
-                        {{page.title}}
-                    </a>
+                    {% with url=page.get_absolute_url %}
+                        <a href="{{ url }}"{% if request.path == url %} aria-current="page"{% endif %}>{{ page.title }}</a>
+                    {% endwith %}
                 </div>
             {% endfor %}
         </div>

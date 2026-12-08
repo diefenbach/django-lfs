@@ -50,7 +50,8 @@ def get_topseller(limit=5):
         return topseller[:limit]
 
     products = []
-    for explicit_ts in Topseller.objects.all():
+    # The portlet shows image and price of each product; loaded here, they cost no query per product.
+    for explicit_ts in Topseller.objects.select_related("product").prefetch_related("product__images"):
         if explicit_ts.product.is_active():
             products.append(explicit_ts.product)
 
@@ -76,11 +77,19 @@ def get_topseller_for_category(category, limit=5):
     pss = (
         ProductSales.objects.filter(product__categories__in=category_ids, product__active=True)
         .distinct()
+        .select_related("product")
+        .prefetch_related("product__images")
         .order_by("-sales")[:limit]
     )
 
     objects = [ps.product for ps in pss]
-    for explicit_ts in Topseller.objects.filter(product__categories__in=category_ids).distinct():
+    explicit = (
+        Topseller.objects.filter(product__categories__in=category_ids)
+        .distinct()
+        .select_related("product")
+        .prefetch_related("product__images")
+    )
+    for explicit_ts in explicit:
         if explicit_ts.product.is_active():
             # Remove explicit_ts if it's already in the object list
             if explicit_ts.product in objects:
