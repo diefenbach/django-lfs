@@ -213,98 +213,13 @@
                                     {{ form.step|as_crispy_field }}
                                 </div>
                                 
+                                {# The options belong to a select field as saved; changing the type before saving hides them. #}
+                                {% if property.is_select_field %}
+                                    {% include "manage/properties/_options.html" %}
+                                {% endif %}
+
                                 {% include "manage/snippets/save_pill.html" %}
                             </form>
-                            
-                            {# The options belong to a select field as saved; changing the type before saving hides them. #}
-                            {% if property.is_select_field %}
-                            <div id="options-management" data-property-type="{{ select_field_type }}" class="mt-4">
-                                <h4 class="h5 mb-3">{% trans 'Select field options' %}</h4>
-                                <div class="table-responsive">
-                                    <table class="table table-sm">
-                                        <thead>
-                                            <tr>
-                                                <th>{% trans 'Name' %}</th>
-                                                <th>{% trans 'Price' %}</th>
-                                                <th></th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <!-- Add new option row -->
-                                            <tr>
-                                                <form method="post" action="{% url 'lfs_add_property_option' property.id %}{{ next_query }}" class="add-option-form">
-                                                    {% csrf_token %}
-                                                    <td>
-                                                        <input class="form-control form-control-sm" 
-                                                               type="text" 
-                                                               name="name" 
-                                                               placeholder="{% trans 'Option name' %}" 
-                                                               required/>
-                                                    </td>
-                                                    <td>
-                                                        <input class="form-control form-control-sm" 
-                                                               type="number" 
-                                                               step="0.01" 
-                                                               name="price" 
-                                                               placeholder="0.00"/>
-                                                    </td>
-                                                    <td>
-                                                        <button type="submit" name="action" value="add" class="btn btn-sm btn-success">
-                                                            <i class="bi bi-plus" aria-hidden="true"></i> {% trans 'Add' %}
-                                                        </button>
-                                                    </td>
-                                                </form>
-                                            </tr>
-                                            
-                                            <!-- Existing options -->
-                                            {% for option in property.options.all %}
-                                            <tr>
-                                                <form method="post" action="{% url 'lfs_update_property_option' property.id %}{{ next_query }}" class="update-option-form">
-                                                    {% csrf_token %}
-                                                    <input type="hidden" name="option_id" value="{{ option.id }}"/>
-                                                    <td>
-                                                        <input class="form-control form-control-sm" 
-                                                               type="text" 
-                                                               name="name" 
-                                                               value="{{ option.name }}"/>
-                                                    </td>
-                                                    <td>
-                                                        <input class="form-control form-control-sm" 
-                                                               type="number" 
-                                                               step="0.01" 
-                                                               name="price" 
-                                                               value="{{ option.price }}"/>
-                                                    </td>
-                                                    <td>
-                                                        <button type="submit" name="action" value="update" class="btn btn-sm btn-primary me-1"
-                                                                aria-label="{% trans 'Save option' %}" title="{% trans 'Save option' %}">
-                                                            <i class="bi bi-save" aria-hidden="true"></i>
-                                                        </button>
-                                                        <button type="button" 
-                                                                class="btn btn-sm btn-outline-danger delete-option-btn"
-                                                                aria-label="{% trans 'Delete option' %}"
-                                                                title="{% trans 'Delete option' %}"
-                                                                hx-delete="{% url 'lfs_delete_property_option' option.id %}"
-                                                                hx-confirm="{% trans 'Do you really want to delete this option?' %}"
-                                                                hx-target="closest tr"
-                                                                hx-swap="outerHTML swap:0.5s">
-                                                            <i class="bi bi-trash" aria-hidden="true"></i>
-                                                        </button>
-                                                    </td>
-                                                </form>
-                                            </tr>
-                                            {% empty %}
-                                            <tr class="no-options">
-                                                <td colspan="3" class="text-muted text-center py-3">
-                                                    {% trans 'No options defined yet. Add options above.' %}
-                                                </td>
-                                            </tr>
-                                            {% endfor %}
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                            {% endif %}
                         </div>
                         {% endif %}
                     </div>

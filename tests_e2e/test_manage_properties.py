@@ -1,6 +1,6 @@
 """A shop manager adds the first property through the add dialog, sees the settings that belong to a property's field
-type, manages the options of a select field, puts a property into groups by drag and drop and sees the property
-groups and products that use a property."""
+type, manages the options of a select field with the save pill (deleting one asks first), puts a property into groups
+by drag and drop and sees the property groups and products that use a property."""
 
 import re
 
@@ -60,12 +60,12 @@ def width(shop) -> Property:
 
 def options_table(page: Page) -> Locator:
     """The table of the select field's options."""
-    return page.get_by_role("table")
+    return page.locator("#options-management table")
 
 
 def option_row(page: Page, name: str) -> Locator:
     """The table row of the option with the given name."""
-    return options_table(page).get_by_role("row").filter(has=page.locator(f'input[name="name"][value="{name}"]'))
+    return options_table(page).locator("tr[data-option]").filter(has=page.locator(f'input[value="{name}"]'))
 
 
 def test_select_field_shows_its_settings_and_options(manager_page: Page, colour: Property) -> None:
@@ -78,31 +78,58 @@ def test_select_field_shows_its_settings_and_options(manager_page: Page, colour:
     expect(manager_page.get_by_label("Decimal places")).to_be_hidden()
 
 
-def test_manager_adds_updates_and_deletes_an_option(manager_page: Page, colour: Property) -> None:
+def test_manager_adds_and_renames_options_and_saves_them_with_the_save_pill(
+    manager_page: Page, colour: Property
+) -> None:
+    PropertyOption.objects.create(property=colour, name="Red", price=1)
     manager_page.goto(f"/manage/property/{colour.id}/data")
 
-    manager_page.get_by_placeholder("Option name").fill("Red")
+    manager_page.get_by_placeholder("Option name").fill("Blue")
     manager_page.get_by_placeholder("0.00").fill("1.50")
     manager_page.get_by_role("button", name="Add", exact=True).click()
+    option_row(manager_page, "Red").locator('input[type="text"]').fill("Dark red")
 
-    expect(manager_page.get_by_text("Option has been added.")).to_be_visible()
-    expect(option_row(manager_page, "Red")).to_be_visible()
-    assert list(colour.options.values_list("name", "price")) == [("Red", 1.5)]
+    new_row = options_table(manager_page).locator("tr[data-new]")
+    expect(new_row.locator('input[type="text"]')).to_have_value("Blue")
+    expect(new_row.get_by_text("New")).to_be_visible()
+    assert list(colour.options.values_list("name", flat=True)) == ["Red"]
+    with manager_page.expect_navigation():
+        manager_page.get_by_role("button", name="Save", exact=True).click()
 
-    row = option_row(manager_page, "Red")
-    row.locator('input[name="name"]').fill("Dark red")
-    row.locator('input[name="price"]').fill("2.5")
-    row.get_by_role("button", name="Save option").click()
+    expect(manager_page.get_by_text("Property has been saved.")).to_be_visible()
+    assert list(colour.options.values_list("name", "price")) == [("Dark red", 1.0), ("Blue", 1.5)]
 
-    expect(manager_page.get_by_text("Option has been updated.")).to_be_visible()
-    expect(option_row(manager_page, "Dark red")).to_be_visible()
-    assert list(colour.options.values_list("name", "price")) == [("Dark red", 2.5)]
 
-    manager_page.once("dialog", lambda dialog: dialog.accept())
-    option_row(manager_page, "Dark red").get_by_role("button", name="Delete option").click()
+def test_deleting_an_option_marks_it_and_saving_asks_how_many_products_lose_it(
+    manager_page: Page, colour: Property
+) -> None:
+    red = PropertyOption.objects.create(property=colour, name="Red")
+    PropertyOption.objects.create(property=colour, name="Green")
+    lamp = Product.objects.create(name="Lamp", slug="lamp")
+    ProductPropertyValue.objects.create(
+        product=lamp, property=colour, value=str(red.id), type=PROPERTY_VALUE_TYPE_DEFAULT
+    )
+    manager_page.goto(f"/manage/property/{colour.id}/data")
+    pill = manager_page.locator(".lfs-action-bar")
 
-    expect(option_row(manager_page, "Dark red")).to_have_count(0)
-    assert not colour.options.exists()
+    option_row(manager_page, "Red").get_by_role("button", name="Delete option").click()
+    expect(option_row(manager_page, "Red").get_by_text("Will be removed")).to_be_visible()
+    expect(pill).to_be_visible()
+    option_row(manager_page, "Red").get_by_role("button", name="Undo").click()
+    expect(option_row(manager_page, "Red").get_by_text("Will be removed")).to_be_hidden()
+    expect(pill).to_be_hidden()
+
+    option_row(manager_page, "Red").get_by_role("button", name="Delete option").click()
+    pill.get_by_role("button", name="Save").click()
+    dialog = manager_page.get_by_role("dialog")
+    expect(dialog).to_contain_text("Red – 1 product loses this option as its value")
+    expect(dialog).to_contain_text("This cannot be undone.")
+    assert colour.options.count() == 2
+    with manager_page.expect_navigation():
+        dialog.get_by_role("button", name="Save and remove").click()
+
+    assert list(colour.options.values_list("name", flat=True)) == ["Green"]
+    assert not ProductPropertyValue.objects.exists()
 
 
 def test_number_field_shows_its_settings_and_no_options(manager_page: Page, width: Property) -> None:

@@ -1,17 +1,20 @@
 {% load i18n %}
 {% comment %}
-Confirms saving a tab that removes properties from property groups or products from a group, in the shared large
-modal: from the property's side (mode "groups": the groups the property leaves), from the group's side (mode
-"properties": the properties it loses; mode "products": the products it loses). Each line says, in products, what the
-shop loses. The confirming button submits the tab's form (#product-list-form) with "confirmed"; Cancel goes back to
-the page with the changes still staged.
+Confirms saving a tab that deletes options of a select field or removes properties from property groups or
+products from a group, in the shared large modal: on the property's Data tab (mode "options": the options deleted),
+from the property's side (mode "groups": the groups the property leaves), from the group's side (mode "properties":
+the properties it loses; mode "products": the products it loses). Each line says, in products, what the shop loses.
+The confirming button submits the tab's form (form_id, #product-list-form by default) with "confirmed"; Cancel goes
+back to the page with the changes still staged.
 {% endcomment %}
 <h5 id="modal-title-lg" class="modal-title" hx-swap-oob="true">
-    {% if mode == "groups" %}{% trans "Remove property from groups" %}{% elif mode == "properties" %}{% trans "Remove properties" %}{% else %}{% trans "Remove products" %}{% endif %}
+    {% if mode == "options" %}{% trans "Remove options" %}{% elif mode == "groups" %}{% trans "Remove property from groups" %}{% elif mode == "properties" %}{% trans "Remove properties" %}{% else %}{% trans "Remove products" %}{% endif %}
 </h5>
 
 <p>
-    {% if mode == "groups" %}
+    {% if mode == "options" %}
+        {% blocktrans %}These options of “{{ name }}” will be deleted when saving:{% endblocktrans %}
+    {% elif mode == "groups" %}
         {% blocktrans %}“{{ name }}” will be removed from these groups when saving:{% endblocktrans %}
     {% elif mode == "properties" %}
         {% blocktrans %}These properties will be removed from “{{ name }}” when saving:{% endblocktrans %}
@@ -33,7 +36,13 @@ the page with the changes still staged.
         {% for item_name, count in items %}
             <li>
                 <strong>{{ item_name }}</strong> –
-                {% if mode == "products" %}
+                {% if mode == "options" %}
+                    {% if count %}
+                        <span class="text-danger">{% blocktrans count counter=count %}{{ counter }} product loses this option as its value{% plural %}{{ counter }} products lose this option as their value{% endblocktrans %}</span>
+                    {% else %}
+                        {% trans "no products have it as their value" %}
+                    {% endif %}
+                {% elif mode == "products" %}
                     {% if count %}
                         <span class="text-danger">{% trans "loses its values for the properties of this group" %}</span>
                     {% else %}
@@ -57,7 +66,7 @@ the page with the changes still staged.
 <p class="fw-semibold">{% trans "This cannot be undone." %}</p>
 
 <div class="d-flex justify-content-start gap-2">
-    <button type="submit" form="product-list-form" name="confirmed" value="1" class="btn btn-danger" data-bs-dismiss="modal">
+    <button type="submit" form="{{ form_id|default:'product-list-form' }}" name="confirmed" value="1" class="btn btn-danger" data-bs-dismiss="modal">
         <i class="bi bi-save me-1" aria-hidden="true"></i>{% trans "Save and remove" %}
     </button>
     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
