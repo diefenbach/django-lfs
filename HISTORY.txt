@@ -33,11 +33,19 @@ Changed
   compared with the same days a year earlier), the stock figures to ``lfs.catalog.stock`` (with the number of low
   stock products and the shelf warmer days as arguments), and the order filter to ``lfs.order.filters.filter_orders``.
   ``day_range`` moved from ``lfs.manage.utils`` to ``lfs.core.utils``. The management pages work as before.
+* Theme: the carousel shows its arrows left and right of the bullets in one row below the slides, on phones too, so
+  they no longer cover the image or the text. On phones each slide is as high as its own content. Autoplay pauses
+  while the pointer or the keyboard focus is in the carousel and is off for visitors who prefer reduced motion. A link
+  in a heading of the slide text is shown as a button in the dark accent colour, readable in every theme colour.
+  The arrows, bullets and slides are labelled for screen readers in the shop's language.
 
 Fixed
 
 * Management: the Data tab of a product shows the price unit again. It was missing since the tab was rewritten, and
   saving the tab emptied the product's price unit.
+* Theme: empty paragraphs, paragraphs with only ``&nbsp;`` or line breaks, and line breaks at the start or end of a
+  carousel text no longer leave large gaps in the slide; the new template filter ``tidy_editor_html`` of
+  ``lfs_theme_tags`` removes them.
 
 1.13.0 (2026-12-08)
 ===================
