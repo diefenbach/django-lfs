@@ -17,6 +17,24 @@ Upgrading from 1.11.0 to 1.11.1
    their order as ``products``. The products on the left load more entries while scrolling instead of paging. Templates that
    override ``manage/topsellers/*`` or ``manage/featured/*`` have to be brought in line with the new ones.
 
+#. The Variants tab of a product saves as a whole with the save pill: a POST to the tab's URL with ``action`` ``save``
+   and, in the order of the rows, ``local_property`` (ids, or ``new-<n>`` with ``new_property_name-<key>`` for a
+   property added on the page), ``local_property_option`` (ids, or ``new-<n>`` with ``new_option_name-<key>`` and
+   ``new_option_property-<property key>``) and ``variant`` (ids, or ``new-<token>`` with
+   ``new_variant_options-<key>``, the ``<group id>|<property id>|<option id>`` of the new variant, comma separated),
+   the fields ``variant-<key>``, ``name-<key>``, ``sku-<key>``, ``price-<key>``, ``slug-<key>``, ``active*-<key>``
+   and ``property-<key>|<group id>|<property id>`` of each variant, ``default_variant``, ``category_variant`` and
+   ``variants_display_type``. ``remove_local_property``, ``remove_local_property_option`` and ``remove_variant``
+   delete what they name, but only together with ``confirmed``; without it nothing is saved. ``action``
+   ``preview_variants`` renders the rows of the variants that the fields ``property_<group id>_<property id>`` would
+   add (``manage/products/tabs/_variant_rows.html``) without creating them. The former actions
+   ``add_local_property``, ``add_local_property_option``, ``delete_local_property``,
+   ``delete_local_property_option``, ``move_local_property``, ``add_variants``, ``update``, ``delete``,
+   ``edit_sub_type`` and ``update_category_variant`` and the form ``DefaultVariantForm`` are gone. The rows of
+   ``manage/products/tabs/_variants.html`` moved to the new templates ``_variant_row.html``,
+   ``_variants_local_property.html`` and ``_variants_local_property_option.html``; overrides of ``_variants.html``
+   need to be brought in line with the new ones.
+
 #. The Accessories and Related products tabs of a product save their list as a whole with the save pill: a POST to
    the tab's URL with the ids of all its products as ``products``, for accessories in their order and with
    ``quantity-<id>`` each, and for a variant ``active_accessories`` or ``active_related_products``. The former

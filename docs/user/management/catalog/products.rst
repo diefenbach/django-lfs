@@ -270,36 +270,50 @@ Variants tab
 .. image:: /images/manage_product_variants.png
    :alt: The Variants tab of a product with variants
 
-This tab manages the variants of a ``Product with variants`` and is only displayed for those.
+This tab manages the variants of a ``Product with variants`` and is only displayed for those. Everything on it is
+saved together: changes take effect only when you click ``Save`` in the bar at the bottom of the screen, and
+``Cancel`` there discards all of them, including properties, options and variants added on the page.
 
 Local properties
-    Properties that belong only to this product. Enter a name and click ``Add property``, then add its options
-    (comma separated) with ``Add option``. The properties of the product's property groups (see
-    ``Properties``) are offered as well.
+    Properties that belong only to this product. Enter a name and click ``Add property``; the new property appears
+    marked ``New``, with its name to change. Add its options (comma separated) with ``Add option``. The properties of
+    the product's property groups (see ``Properties``) are offered as well.
 
     .. note::
 
         Local properties cannot be used for filtering.
 
+Order
+    Drag a property, an option or a variant by its handle (the dotted bar on the left) to another place, or focus
+    the handle and press ``Alt`` + arrow up or down. The order is stored with ``Save``. The order of the properties is
+    the order of their columns in the list of variants; the order of the variants is the order on the product page.
+
+Remove
+    The trash button marks a property, an option or a variant ``Will be removed``; clicking it again (``Undo``)
+    takes the mark back. ``Save`` then lists what it deletes and asks for confirmation (``Save and remove``). A
+    property is deleted with its options; its variants stay, but lose their value for it. Something added on the
+    page and not saved yet is taken out at once.
+
 Add Variants
-    Select an option for each property, or ``All`` to create a variant for every option, and click ``Add
-    variants``. LFS creates a variant for every combination that does not exist yet; it gets the price of the
-    product and the product's SKU with a number.
+    Select an option for each property, ``All`` for every option, or ``---`` to leave the property out, and click
+    ``Add variants``. The list of variants gets a row, marked ``New``, for every combination that neither a variant
+    nor a new row has yet: with a slug from the option names, the price of the product and the product's SKU with a
+    number. Change them like the other rows; ``Save`` creates the variants, inactive unless you check ``Active``. A
+    property added on the page is offered here once it is saved.
 
 Variants list
-    Shows all variants with ``Position``, ``Active``, ``Slug``, ``SKU``, ``Name``, ``Price`` and ``Default`` (the
-    variant preselected on the product page). Change the values and click ``Save``; select variants and click
-    ``Delete selected`` to delete them. Every other field of a variant is changed on its own page.
+    Shows all variants with ``Active``, ``Slug``, ``SKU``, ``Name``, their property values, ``Price`` and ``Default``
+    (the variant preselected on the product page). The checkbox in a column heading checks or unchecks the column
+    for all variants. Every other field of a variant is changed on its own page (the pencil); the arrow opens the
+    variant in the shop.
 
 Category variant
     Which variant the category overviews display: ``Default`` (the default variant), ``Cheapest price``,
     ``Cheapest base price``, ``Cheapest prices`` (cheapest price and cheapest base price), or a selected variant.
-    Click ``Change category variant`` to save.
 
 Display type
     How the product page offers the variants: ``List`` shows all variants in a list, ``Select`` shows a select box
-    per property; if the customer selects a combination that does not exist, the shop says so. Click ``Change
-    variant display type`` to save.
+    per property; if the customer selects a combination that does not exist, the shop says so.
 
     In the list each variant shows the values of the properties that tell the variants apart and its price; a variant
     with a name of its own that differs from the product's name shows it in a small line below the values.

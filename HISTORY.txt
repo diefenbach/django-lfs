@@ -30,6 +30,13 @@ Added
 * Shop: a page with the top sellers at ``/topseller/`` (URL name ``lfs_topseller``) shows the top sellers chosen in
   the management, in their order, as product cards with prices like a category. The link "All topseller" below the
   top seller portlet leads there.
+* Management: the Variants tab of a product is saved as a whole with the save pill, like the other product tabs:
+  nothing changes before "Save", and "Cancel" brings back the stored state. Local properties, their options and the
+  variants are sorted by dragging their handle (or with Alt+Arrow up/down on it). "Add property" and "Add option" put
+  the new property or option on the page, marked "New"; "Add variants" puts a row, marked "New", into the list of
+  variants for every combination that no variant or new row has yet. "Save" creates them, in the order shown. The
+  trash button marks a property, option or variant "Will be removed" (Undo takes it back), and "Save" lists what it
+  deletes and asks before deleting it.
 
 Changed
 
@@ -159,6 +166,8 @@ Changed
   instead of the browser's own dialog. For vouchers it says how many will be deleted and how many of them have already
   been used; for an order, the address the mail goes to. Vouchers are deleted only from the modal; a POST to the
   vouchers tab deletes none any more.
+* Management: the hint on the Properties tab of a product with variants says that the values of its properties are
+  entered on the Properties tab of each variant, and links "To the variants".
 
 Fixed
 
@@ -223,6 +232,13 @@ Removed
   ``_assigned_products.html`` and the script ``discounts.js``.
 * Management: the page ``manage/payment_methods/payment_price_criteria.html``; the criteria of a price are edited in
   the dialog of the Prices tab only.
+* Management: the buttons of the Variants tab that changed the product at once: ▲/▼ of the local properties, the
+  delete buttons of properties and options (with their browser confirmations), "Delete selected" with the checkboxes
+  of the variants, "Save" below the variants, "Change category variant" and "Change variant display type", and the
+  "Position" column of the variants. The tab's view drops the actions ``add_local_property``,
+  ``add_local_property_option``, ``delete_local_property``, ``delete_local_property_option``,
+  ``move_local_property``, ``add_variants``, ``update``, ``delete``, ``edit_sub_type`` and
+  ``update_category_variant`` for ``save`` and ``preview_variants``, and the form ``DefaultVariantForm`` is gone.
 
 1.11.0 (2026-12-07)
 ===================
