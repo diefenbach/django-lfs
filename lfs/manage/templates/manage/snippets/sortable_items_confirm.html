@@ -1,0 +1,28 @@
+{% load i18n %}
+{% comment %}
+Asks before saving a list sorted by hand (sortable-items.js) while items are marked for removal. Include it inside the
+list's <form>; its button submits the form with "confirmed". The script puts the number of marked items in
+[data-remove-count].
+{% endcomment %}
+<div class="modal fade" tabindex="-1" aria-hidden="true" data-remove-confirm>
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{% trans "Remove" %}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-0">
+                    {% blocktrans %}Saving deletes the <strong data-remove-count></strong> files marked “Will be removed”. This cannot be undone.{% endblocktrans %}
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+                <button type="submit" name="confirmed" value="1" class="btn btn-danger">
+                    <i class="bi bi-trash" aria-hidden="true"></i>
+                    {% trans "Save and remove" %}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
