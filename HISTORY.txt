@@ -172,6 +172,8 @@ Fixed
   Bootstrap's green.
 * Management: the Save buttons say "Speichern" in German, as the documentation does; before, Django's admin
   translation "Sichern" won.
+* Management: the checkboxes on the Data tab of a property are shown in the management's colours and lined up with
+  their labels, like on the product tabs, instead of as the browser's own blue checkboxes.
 
 Removed
 

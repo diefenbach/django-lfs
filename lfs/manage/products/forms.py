@@ -20,6 +20,7 @@ from lfs.catalog.settings import CATEGORY_VARIANT_CHOICES
 from lfs.catalog.settings import PRODUCT_TEMPLATES
 from lfs.catalog.settings import PRODUCT_TYPE_FORM_CHOICES
 from lfs.core.widgets.checkbox import LFSCheckboxInput
+from lfs.manage.forms import CheckboxClassMixin
 from lfs.manage.static_blocks.forms import setup_static_block_field
 from lfs.settings import lfs_setting
 
@@ -242,7 +243,7 @@ class ProductAddForm(forms.ModelForm):
         fields = ("sub_type", "name", "slug")
 
 
-class ProductDataForm(forms.ModelForm):
+class ProductDataForm(CheckboxClassMixin, forms.ModelForm):
     """
     Form to add and edit master data of a product, including its type (not "Variant", which only variants have).
     """
@@ -276,7 +277,9 @@ class ProductDataForm(forms.ModelForm):
             "base_price_amount",
         )
 
-    active_base_price = forms.IntegerField(label=_("Active base price"), required=False)
+    active_base_price = forms.IntegerField(
+        label=_("Active base price"), required=False, widget=LFSCheckboxInput(check_test=lambda v: v != 0)
+    )
 
     def __init__(self, *args, **kwargs):
         super(ProductDataForm, self).__init__(*args, **kwargs)
@@ -285,7 +288,6 @@ class ProductDataForm(forms.ModelForm):
         self.fields["sub_type"].label = pgettext_lazy("Product", "Type")
         choices = [(ord, d["name"]) for (ord, d) in enumerate(PRODUCT_TEMPLATES)]
         self.fields["template"].widget = forms.Select(choices=choices)
-        self.fields["active_base_price"].widget = LFSCheckboxInput(check_test=lambda v: v != 0)
         setup_static_block_field(
             self, "static_block", reverse("lfs_manage_product_data", kwargs={"id": self.instance.pk})
         )
@@ -306,8 +308,6 @@ class ProductDataForm(forms.ModelForm):
                     field.widget.attrs["class"] = field.widget.attrs.get("class", "") + " form-control"
                 elif isinstance(field.widget, Select):
                     field.widget.attrs["class"] = field.widget.attrs.get("class", "") + " form-select"
-                elif widget_class in ["CheckboxInput", "LFSCheckboxInput"]:
-                    field.widget.attrs["class"] = field.widget.attrs.get("class", "") + " form-check-input"
 
     def clean(self):
         super(ProductDataForm, self).clean()
@@ -325,7 +325,7 @@ class ProductDataForm(forms.ModelForm):
         return self.cleaned_data
 
 
-class VariantDataForm(forms.ModelForm):
+class VariantDataForm(CheckboxClassMixin, forms.ModelForm):
     """
     Form to add and edit master data of a variant.
     """
@@ -384,8 +384,6 @@ class VariantDataForm(forms.ModelForm):
                     field.widget.attrs["class"] = field.widget.attrs.get("class", "") + " form-control"
                 elif isinstance(field.widget, Select):
                     field.widget.attrs["class"] = field.widget.attrs.get("class", "") + " form-select"
-                elif widget_class in ["CheckboxInput"]:
-                    field.widget.attrs["class"] = field.widget.attrs.get("class", "") + " form-check-input"
 
     def clean(self):
         if self.instance:
@@ -406,7 +404,7 @@ class PaginationDataForm(forms.Form):
     page = forms.IntegerField(label=_("Page"), widget=HiddenInput)
 
 
-class ProductStockForm(forms.ModelForm):
+class ProductStockForm(CheckboxClassMixin, forms.ModelForm):
     """
     Form to add and edit stock data of a product.
     """
@@ -416,8 +414,6 @@ class ProductStockForm(forms.ModelForm):
 
         if kwargs.get("instance").is_variant():
             self.fields["active_packing_unit"].widget = Select(choices=CHOICES)
-        else:
-            self.fields["active_packing_unit"].widget = LFSCheckboxInput(check_test=lambda v: v != 0)
 
         # Add Bootstrap classes to form fields
         for field_name, field in self.fields.items():
@@ -435,8 +431,6 @@ class ProductStockForm(forms.ModelForm):
                     field.widget.attrs["class"] = field.widget.attrs.get("class", "") + " form-control"
                 elif widget_class in ["Select"]:
                     field.widget.attrs["class"] = field.widget.attrs.get("class", "") + " form-select"
-                elif widget_class in ["CheckboxInput", "LFSCheckboxInput"]:
-                    field.widget.attrs["class"] = field.widget.attrs.get("class", "") + " form-check-input"
 
     class Meta:
         model = Product
@@ -457,9 +451,10 @@ class ProductStockForm(forms.ModelForm):
             "packing_unit_unit",
             "active_packing_unit",
         )
+        widgets = {"active_packing_unit": LFSCheckboxInput(check_test=lambda v: v != 0)}
 
 
-class SEOForm(ModelForm):
+class SEOForm(CheckboxClassMixin, ModelForm):
     """Form to add/edit seo properties of a product."""
 
     def __init__(self, *args, **kwargs):
@@ -481,8 +476,6 @@ class SEOForm(ModelForm):
                     field.widget.attrs["class"] = field.widget.attrs.get("class", "") + " form-control"
                 elif widget_class in ["Select"]:
                     field.widget.attrs["class"] = field.widget.attrs.get("class", "") + " form-select"
-                elif widget_class in ["CheckboxInput", "LFSCheckboxInput"]:
-                    field.widget.attrs["class"] = field.widget.attrs.get("class", "") + " form-check-input"
 
         # Crispy forms helper for SEO data
         self.helper = FormHelper()
