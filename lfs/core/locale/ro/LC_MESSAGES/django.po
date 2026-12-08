@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 01:22+0100\n"
+"POT-Creation-Date: 2026-12-08 09:53+0100\n"
 "PO-Revision-Date: 2011-11-28 15:04+0200\n"
 "Last-Translator: bsdwave\n"
 "Language-Team: Romanian <kde-i18n-doc@kde.org>\n"
@@ -207,7 +207,7 @@ msgstr "Alege o opțiune validă pentru %(name)s."
 #: catalog/models.py:174 catalog/models.py:634 catalog/models.py:2304
 #: catalog/models.py:2404 catalog/models.py:2597 catalog/models.py:2806
 #: discounts/models.py:49 manage/customers/forms.py:9
-#: manage/products/forms.py:33 manage/reviews/forms.py:9
+#: manage/products/forms.py:34 manage/reviews/forms.py:9
 #: manage/templates/manage/categories/delete_category.html:19
 #: manage/templates/manage/customers/customer_list.html:102
 #: manage/templates/manage/delivery_times/delete_delivery_time.html:19
@@ -220,7 +220,7 @@ msgstr "Alege o opțiune validă pentru %(name)s."
 #: manage/templates/manage/products/tabs/_data.html:42
 #: manage/templates/manage/products/tabs/_variants.html:129
 #: manage/templates/manage/properties/delete_property.html:19
-#: manage/templates/manage/properties/property.html:226
+#: manage/templates/manage/properties/property.html:227
 #: manage/templates/manage/property_groups/delete_property_group.html:19
 #: manage/templates/manage/property_groups/tabs/_assigned_products.html:26
 #: manage/templates/manage/property_groups/tabs/_assigned_properties.html:30
@@ -256,7 +256,7 @@ msgstr "Arată toate produsele"
 
 #: catalog/models.py:182 catalog/models.py:2305 catalog/models.py:2414
 #: catalog/settings.py:71 discounts/models.py:56
-#: manage/templates/manage/base.html:84
+#: manage/templates/manage/base.html:85
 #: manage/templates/manage/carts/cart_list.html:86
 #: manage/templates/manage/dashboard/tiles/quick_links.html:10
 #: manage/templates/manage/discounts/discount.html:74
@@ -277,7 +277,8 @@ msgstr "Scurtă descriere"
 #: catalog/models.py:3067 customer_tax/models.py:23
 #: manage/templates/manage/customer_taxes/delete_customer_tax.html:22
 #: manage/templates/manage/product_taxes/delete_tax.html:22
-#: manage/templates/manage/products/tabs/_attachments.html:22
+#: manage/templates/manage/products/tabs/_attachments.html:15
+#: manage/templates/manage/products/tabs/_attachments.html:37
 #: manufacturer/models.py:18 payment/models.py:72 shipping/models.py:75
 #: tax/models.py:19 core/models.py:193
 msgid "Description"
@@ -286,7 +287,6 @@ msgstr "Descriere"
 #: catalog/models.py:185 catalog/models.py:2717
 #: manage/templates/manage/orders/order.html:263
 #: manage/templates/manage/products/product_list.html:52
-#: manage/templates/manage/products/tabs/_images.html:35
 #: manufacturer/models.py:20 payment/models.py:74 shipping/models.py:77
 #: core/models.py:195
 msgid "Image"
@@ -297,10 +297,9 @@ msgstr "Imagine"
 #: catalog/models.py:2599 catalog/models.py:2719 catalog/models.py:2812
 #: catalog/models.py:3072 criteria/models.py:108
 #: manage/templates/manage/criteria/criteria_table.html:25
-#: manage/templates/manage/products/tabs/_attachments.html:20
-#: manage/templates/manage/products/tabs/_images.html:36
+#: manage/templates/manage/products/tabs/_attachments.html:12
 #: manage/templates/manage/products/tabs/_variants.html:117
-#: manage/templates/manage/static_blocks/tabs/_files.html:23
+#: manage/templates/manage/static_blocks/tabs/_files.html:14
 #: manufacturer/models.py:22 marketing/models.py:14 marketing/models.py:38
 #: page/models.py:19 core/models.py:95
 msgid "Position"
@@ -359,7 +358,7 @@ msgid "Category"
 msgstr "Categorie"
 
 #: catalog/models.py:225 catalog/settings.py:72 manage/products/views.py:172
-#: manage/templates/manage/base.html:83
+#: manage/templates/manage/base.html:84
 #: manage/templates/manage/categories/category.html:21
 #: manage/templates/manage/categories/category.html:61
 #: manage/templates/manage/dashboard/tiles/quick_links.html:11
@@ -376,8 +375,8 @@ msgstr "Numele produsului."
 msgid "The unique last part of the Product's URL."
 msgstr "Ultima parte unică a URL-ului produsului."
 
-#: catalog/models.py:639 discounts/models.py:54 manage/products/forms.py:37
-#: manage/products/forms.py:38 manage/templates/manage/orders/order.html:264
+#: catalog/models.py:639 discounts/models.py:54 manage/products/forms.py:38
+#: manage/products/forms.py:39 manage/templates/manage/orders/order.html:264
 #: manage/templates/manage/products/delete_product.html:22
 #: manage/templates/manage/products/product_list.html:54
 #: manage/templates/manage/property_groups/tabs/_assigned_products.html:27
@@ -400,7 +399,7 @@ msgstr "Numărul unic al produsului."
 #: manage/templates/manage/products/delete_product.html:25
 #: manage/templates/manage/products/product_list.html:57
 #: manage/templates/manage/products/tabs/_variants.html:136
-#: manage/templates/manage/properties/property.html:227
+#: manage/templates/manage/properties/property.html:228
 #: manage/templates/manage/review_mails/review_mails.html:86
 #: manage/templates/manage/shipping_methods/tabs/_prices.html:28
 #: order/models.py:72 payment/models.py:76 payment/models.py:125
@@ -421,7 +420,7 @@ msgid "Quantity field unit"
 msgstr "Unitatea câmpului de cantitate"
 
 #: catalog/models.py:651 manage/products/views.py:173
-#: manage/templates/manage/base.html:75
+#: manage/templates/manage/base.html:76
 #: manage/templates/manage/images/images.html:20
 msgid "Images"
 msgstr "Imagini"
@@ -442,7 +441,7 @@ msgstr "La reducere"
 msgid "For sale price"
 msgstr "Preț la reducere"
 
-#: catalog/models.py:677 discounts/models.py:50 manage/products/forms.py:56
+#: catalog/models.py:677 discounts/models.py:50 manage/products/forms.py:57
 #: manage/reviews/forms.py:16 manage/reviews/forms.py:19
 #: manage/reviews/forms.py:31
 #: manage/templates/manage/actions/delete_action.html:25
@@ -589,11 +588,11 @@ msgstr "Preț redus activ"
 msgid "Active Images"
 msgstr "Imagini activ"
 
-#: catalog/models.py:753 manage/products/views.py:1257
+#: catalog/models.py:753 manage/products/views.py:1210
 msgid "Active related products"
 msgstr "Produse conexe active"
 
-#: catalog/models.py:754 manage/products/views.py:1229
+#: catalog/models.py:754 manage/products/views.py:1182
 msgid "Active accessories"
 msgstr "Accesorii activ"
 
@@ -625,7 +624,7 @@ msgstr "Calculare activă a prețului"
 msgid "Price Calculation"
 msgstr "Calcularea prețului"
 
-#: catalog/models.py:768 manage/products/forms.py:279
+#: catalog/models.py:768 manage/products/forms.py:281
 #: manage/products/forms.py:363
 msgid "Active base price"
 msgstr "Activează prețul de bază"
@@ -658,8 +657,10 @@ msgstr "Accesoriu"
 #: catalog/models.py:2405 catalog/models.py:2714 catalog/models.py:3066
 #: manage/templates/manage/actions/delete_action.html:19
 #: manage/templates/manage/pages/delete_page.html:19
-#: manage/templates/manage/products/tabs/_attachments.html:21
-#: manage/templates/manage/products/tabs/_images.html:37
+#: manage/templates/manage/products/tabs/_attachments.html:14
+#: manage/templates/manage/products/tabs/_attachments.html:34
+#: manage/templates/manage/products/tabs/_images.html:36
+#: manage/templates/manage/static_blocks/tabs/_files.html:15
 #: manage/templates/manage/static_blocks/tabs/_files.html:24 page/models.py:17
 #: core/models.py:92
 msgid "Title"
@@ -678,7 +679,7 @@ msgstr "Unitate"
 msgid "Display on product"
 msgstr "Afișează pe produs"
 
-#: catalog/models.py:2419 manage/products/forms.py:113
+#: catalog/models.py:2419 manage/products/forms.py:114
 msgid "Local"
 msgstr "Local"
 
@@ -708,11 +709,11 @@ msgstr "Configurabil"
 msgid "Type"
 msgstr "Tip"
 
-#: catalog/models.py:2425 manage/templates/manage/properties/property.html:188
+#: catalog/models.py:2425 manage/templates/manage/properties/property.html:189
 msgid "Display price"
 msgstr "Afișează preț"
 
-#: catalog/models.py:2426 manage/templates/manage/properties/property.html:195
+#: catalog/models.py:2426 manage/templates/manage/properties/property.html:196
 msgid "Add price"
 msgstr "Adaugă preț"
 
@@ -743,9 +744,9 @@ msgid "Step type"
 msgstr "Tip pas"
 
 #: catalog/models.py:2444 manage/products/views.py:176
-#: manage/templates/manage/base.html:90 manage/templates/manage/base.html:93
+#: manage/templates/manage/base.html:91 manage/templates/manage/base.html:94
 #: manage/templates/manage/properties/property.html:11
-#: manage/templates/manage/properties/property.html:90
+#: manage/templates/manage/properties/property.html:91
 #: manage/templates/manage/property_groups/delete_property_group.html:22
 #: manage/templates/manage/property_groups/property_group.html:53
 msgid "Properties"
@@ -779,7 +780,7 @@ msgstr "Text alternativ"
 msgid "Display files"
 msgstr "Afișează fișiere"
 
-#: catalog/models.py:2808 manage/templates/manage/base.html:99
+#: catalog/models.py:2808 manage/templates/manage/base.html:100
 msgid "HTML"
 msgstr "HTML"
 
@@ -961,15 +962,15 @@ msgstr "Nume crescător"
 msgid "Name descending"
 msgstr "Nume descrescător"
 
-#: catalog/views.py:62 catalog/views.py:198
+#: catalog/views.py:65 catalog/views.py:201
 msgid "The product has been changed according to your selection."
 msgstr "Produsul a fost modificat potrivit selecției."
 
-#: catalog/views.py:167
+#: catalog/views.py:170
 msgid "Price has been changed according to your selection."
 msgstr "Produsul a fost modificat potrivit selecției."
 
-#: catalog/views.py:195 catalog/views.py:865
+#: catalog/views.py:198 catalog/views.py:915
 msgid "The chosen combination of properties is not deliverable."
 msgstr "Combinația de proprietăți aleasă nu este livrabilă"
 
@@ -1124,7 +1125,7 @@ msgid "Is not"
 msgstr "Nu este"
 
 #: customer/forms.py:34 customer/forms.py:78 manage/products/forms.py:323
-#: manage/products/forms.py:400
+#: manage/products/forms.py:398
 msgid "This field is required."
 msgstr "Acest câmp este necesar."
 
@@ -1487,7 +1488,7 @@ msgstr "Comenzi deschise"
 msgid "Reviews to moderate"
 msgstr "Recenzii de moderat"
 
-#: manage/dashboard/tiles.py:158 manage/products/forms.py:64
+#: manage/dashboard/tiles.py:158 manage/products/forms.py:65
 msgid "Out of stock"
 msgstr "Stoc epuizat"
 
@@ -1800,78 +1801,78 @@ msgstr "Taxa a fost adăugată."
 msgid "Tax has been deleted."
 msgstr "Taxa a fost ștearsă."
 
-#: manage/products/forms.py:32 order/models.py:174
+#: manage/products/forms.py:33 order/models.py:174
 msgid "Product name"
 msgstr "Nume produs"
 
-#: manage/products/forms.py:42 other_translations.py:9
+#: manage/products/forms.py:43 other_translations.py:9
 msgid "All Producttypes"
 msgstr "Toate tipurile de produs"
 
-#: manage/products/forms.py:44
+#: manage/products/forms.py:45
 msgid "Product Type"
 msgstr "Tip de produs"
 
-#: manage/products/forms.py:50 manage/shop/forms.py:82 shipping/models.py:84
+#: manage/products/forms.py:51 manage/shop/forms.py:82 shipping/models.py:84
 msgid "Price Calculator"
 msgstr "Calculator preț"
 
-#: manage/products/forms.py:55
+#: manage/products/forms.py:56
 msgid "All Status"
 msgstr "Toate stările"
 
-#: manage/products/forms.py:57 manage/reviews/forms.py:20
+#: manage/products/forms.py:58 manage/reviews/forms.py:20
 #: manage/templates/manage/products/_product_rows.html:58 voucher/models.py:32
 msgid "Inactive"
 msgstr "Inactiv"
 
-#: manage/products/forms.py:60
+#: manage/products/forms.py:61
 #: manage/templates/manage/orders/delete_order.html:31
 #: manage/templates/manage/products/product_list.html:59
 #: manage/templates/manage/voucher/tabs/_vouchers.html:93
 msgid "Status"
 msgstr "Stare"
 
-#: manage/products/forms.py:64
+#: manage/products/forms.py:65
 msgid "All stock"
 msgstr "Tot stocul"
 
-#: manage/products/forms.py:66 manage/products/views.py:179
+#: manage/products/forms.py:67 manage/products/views.py:179
 #: manage/templates/manage/products/product_list.html:58
 msgid "Stock"
 msgstr "Stoc"
 
-#: manage/products/forms.py:76 other_translations.py:8
+#: manage/products/forms.py:77 other_translations.py:8
 msgid "All Calculators"
 msgstr "Toate calculatoarele de preț"
 
-#: manage/products/forms.py:115 manage/reviews/forms.py:18
+#: manage/products/forms.py:116 manage/reviews/forms.py:18
 #: manage/templates/manage/products/tabs/_variants.html:88
 #: manage/templates/manage/properties/property.html:40
 #: manage/templates/manage/property_groups/property_group.html:40
 msgid "All"
 msgstr "Toate"
 
-#: manage/products/forms.py:285
+#: manage/products/forms.py:288
 msgctxt "Product"
 msgid "Type"
 msgstr "Tip"
 
-#: manage/products/forms.py:406
+#: manage/products/forms.py:404
 msgid "Page"
 msgstr "Pagină"
 
-#: manage/products/forms.py:493
+#: manage/products/forms.py:486
 #: manage/templates/manage/products/tabs/_seo.html:8
 msgid "Meta Title"
 msgstr "Meta titlu"
 
-#: manage/products/forms.py:502
+#: manage/products/forms.py:495
 #: manage/templates/manage/products/tabs/_seo.html:38
 msgid "Meta Keywords"
 msgstr "Meta cuvinte cheie"
 
-#: manage/products/forms.py:511
+#: manage/products/forms.py:504
 #: manage/templates/manage/products/tabs/_seo.html:68
 msgid "Meta Description"
 msgstr "Meta descriere"
@@ -1902,7 +1903,7 @@ msgstr "Atașamente"
 msgid "Variants"
 msgstr "Variante"
 
-#: manage/products/views.py:177 manage/products/views.py:1230
+#: manage/products/views.py:177 manage/products/views.py:1183
 msgid "Accessories"
 msgstr "Accesorii"
 
@@ -1919,7 +1920,7 @@ msgstr "Portleturi"
 msgid "Product data has been saved."
 msgstr "Datele produsului au fost salvate."
 
-#: manage/products/views.py:415 manage/products/views.py:1694
+#: manage/products/views.py:415 manage/products/views.py:1647
 msgid "Product has been deleted."
 msgstr "Produsul a fost șters."
 
@@ -1939,183 +1940,183 @@ msgstr "Imaginile active au fost modificate."
 msgid "Images have been added."
 msgstr "Imaginile au fost adăugate."
 
-#: manage/products/views.py:613
-msgid "Images have been deleted."
-msgstr "Imaginile au fost șterse."
-
-#: manage/products/views.py:634
+#: manage/products/views.py:603
 msgid "Images have been updated."
 msgstr "Imaginile au fost actualizate."
 
-#: manage/products/views.py:658
+#: manage/products/views.py:605 manage/products/views.py:638
+#: manage/static_blocks/views.py:172
+#, fuzzy
+#| msgid "Removing a property group must be confirmed. Nothing has been saved."
+msgid "Deleting files must be confirmed. Nothing has been saved."
+msgstr ""
+"Eliminarea unui grup de proprietăți trebuie confirmată. Nu s-a salvat nimic."
+
+#: manage/products/views.py:629
 msgid "Attachments have been added."
 msgstr "Atașamentele au fost adăugate."
 
-#: manage/products/views.py:673
-msgid "Attachment has been deleted."
-msgstr "Atașamentul a fost șters."
-
-#: manage/products/views.py:685
+#: manage/products/views.py:636
 msgid "Attachment has been updated."
 msgstr "Atașamentul a fost actualizat."
 
-#: manage/products/views.py:720
+#: manage/products/views.py:673
 msgid "Variants have been deleted."
 msgstr "Variantele au fost șterse."
 
-#: manage/products/views.py:862
+#: manage/products/views.py:815
 msgid "Variants have been saved."
 msgstr "Variantele au fost salvate."
 
-#: manage/products/views.py:873
+#: manage/products/views.py:826
 msgid "Sub type has been saved."
 msgstr "Subtipul a fost salvat."
 
-#: manage/products/views.py:881
+#: manage/products/views.py:834
 msgid "Category variant has been saved."
 msgstr "Varianta de categorie a fost salvată."
 
-#: manage/products/views.py:896
+#: manage/products/views.py:849
 msgid "Property groups have been updated."
 msgstr "Grupurile de proprietăți au fost actualizate."
 
-#: manage/products/views.py:920 manage/products/views.py:1027
+#: manage/products/views.py:873 manage/products/views.py:980
 msgid "Invalid option."
 msgstr "Opțiune invalidă."
 
-#: manage/products/views.py:962
+#: manage/products/views.py:915
 msgid "Variants have been added."
 msgstr "Variantele au fost adăugate."
 
-#: manage/products/views.py:964
+#: manage/products/views.py:917
 msgid "No variants have been added."
 msgstr "Nu a fost adăugată nicio variantă."
 
-#: manage/products/views.py:981
+#: manage/products/views.py:934
 msgid "Property has been added."
 msgstr "Proprietatea a fost adăugată."
 
-#: manage/products/views.py:983 manage/products/views.py:1001
+#: manage/products/views.py:936 manage/products/views.py:954
 msgid "Invalid data. Correct it and try again."
 msgstr "Date invalide. Corectează-le și încearcă din nou."
 
-#: manage/products/views.py:990 manage/products/views.py:1006
-#: manage/products/views.py:1041
+#: manage/products/views.py:943 manage/products/views.py:959
+#: manage/products/views.py:994
 msgid "Invalid property."
 msgstr "Proprietate invalidă."
 
-#: manage/products/views.py:994 manage/properties/views.py:210
+#: manage/products/views.py:947 manage/properties/views.py:213
 msgid "Property has been deleted."
 msgstr "Proprietatea a fost ștearsă."
 
-#: manage/products/views.py:1018 manage/properties/views.py:259
+#: manage/products/views.py:971 manage/properties/views.py:262
 msgid "Option has been added."
 msgstr "Opțiunea a fost adăugată."
 
-#: manage/products/views.py:1031
+#: manage/products/views.py:984
 msgid "Option has been deleted."
 msgstr "Opțiunea a fost ștearsă."
 
-#: manage/products/views.py:1232
+#: manage/products/views.py:1185
 msgid ""
 "Accessories are products that can be purchased together with this product."
 msgstr ""
 "Accesoriile sunt produse care pot fi cumpărate împreună cu acest produs."
 
-#: manage/products/views.py:1233
+#: manage/products/views.py:1186
 msgid "Accessories have been updated."
 msgstr "Accesoriile au fost modificate."
 
-#: manage/products/views.py:1258 portlet/templatetags/lfs_portlets_tags.py:93
+#: manage/products/views.py:1211 portlet/templatetags/lfs_portlets_tags.py:93
 msgid "Related Products"
 msgstr "Produse conexe"
 
-#: manage/products/views.py:1260
+#: manage/products/views.py:1213
 msgid "Related products are shown to customers who view this product."
 msgstr "Produsele similare sunt afișate clienților care văd acest produs."
 
-#: manage/products/views.py:1261
+#: manage/products/views.py:1214
 msgid "Related products have been updated."
 msgstr "Produsele relaționate au fost modificate."
 
-#: manage/products/views.py:1491
+#: manage/products/views.py:1444
 msgid "Default values"
 msgstr "Valori Implicite"
 
-#: manage/products/views.py:1492
+#: manage/products/views.py:1445
 msgid "Filter values"
 msgstr "Valori filtru"
 
-#: manage/products/views.py:1493
+#: manage/products/views.py:1446
 msgid "Displayed values"
 msgstr "Valori afișate"
 
-#: manage/products/views.py:1561
+#: manage/products/views.py:1514
 msgid "Removing a property group must be confirmed. Nothing has been saved."
 msgstr ""
 "Eliminarea unui grup de proprietăți trebuie confirmată. Nu s-a salvat nimic."
 
-#: manage/products/views.py:1574 manage/property_groups/views.py:358
+#: manage/products/views.py:1527 manage/property_groups/views.py:361
 msgid "Properties have been updated."
 msgstr "Proprietățile au fost modificate."
 
-#: manage/products/views.py:1756
+#: manage/products/views.py:1709
 msgid "Invalid filter data."
 msgstr "Date de filtrare invalide."
 
-#: manage/properties/views.py:154
+#: manage/properties/views.py:157
 msgid "Property has been saved."
 msgstr "Proprietatea a fost salvată."
 
-#: manage/properties/views.py:171
+#: manage/properties/views.py:174
 msgid "Property has been created."
 msgstr "Proprietatea a fost creată."
 
-#: manage/properties/views.py:261
+#: manage/properties/views.py:264
 msgid "Option could not be added. Name is required."
 msgstr "Opțiunea nu a putut fi adăugată. Numele este obligatoriu."
 
-#: manage/properties/views.py:287
+#: manage/properties/views.py:291
 msgid "Option not found."
 msgstr "Opțiunea nu a fost găsită."
 
-#: manage/properties/views.py:305
+#: manage/properties/views.py:309
 msgid "Option has been updated."
 msgstr "Opțiunea a fost actualizată."
 
-#: manage/properties/views.py:307
+#: manage/properties/views.py:311
 msgid "Option could not be updated. Name is required."
 msgstr "Opțiunea nu a putut fi actualizată. Numele este obligatoriu."
 
-#: manage/property_groups/views.py:157
+#: manage/property_groups/views.py:160
 msgid "Property group has been saved."
 msgstr "Grupul de proprietăți a fost salvat."
 
-#: manage/property_groups/views.py:200
+#: manage/property_groups/views.py:203
 msgid "Products have been assigned."
 msgstr "Produsele a fost desemnate."
 
-#: manage/property_groups/views.py:223
+#: manage/property_groups/views.py:226
 msgid "Products have been removed."
 msgstr "Produsele au fost șterse."
 
-#: manage/property_groups/views.py:345
+#: manage/property_groups/views.py:348
 msgid "Properties have been assigned."
 msgstr "Proprietățile au fost desemnate."
 
-#: manage/property_groups/views.py:379
+#: manage/property_groups/views.py:382
 msgid "Properties have been removed."
 msgstr "Proprietățile au fost șterse."
 
-#: manage/property_groups/views.py:436
+#: manage/property_groups/views.py:439
 msgid "Property group has been created."
 msgstr "Grupul de proprietăți a fost creat."
 
-#: manage/property_groups/views.py:470
+#: manage/property_groups/views.py:473
 msgid "Property group has been deleted."
 msgstr "Grupul de proprietăți a fost șters."
 
-#: manage/property_groups/views.py:498
+#: manage/property_groups/views.py:501
 msgid "The Property groups have been sorted."
 msgstr "Grupurile de proprietăți au fost sortate."
 
@@ -2254,33 +2255,34 @@ msgstr "Folosit și în:"
 msgid "and %(count)s more"
 msgstr "și încă %(count)s"
 
-#: manage/static_blocks/views.py:118
+#: manage/static_blocks/views.py:119
 msgid "Static block has been saved."
 msgstr "Blocul static a fost salvat."
 
-#: manage/static_blocks/views.py:165
+#: manage/static_blocks/views.py:164
 msgid "Files have been uploaded successfully."
 msgstr "Fișierele au fost încărcate."
 
-#: manage/static_blocks/views.py:171
+#: manage/static_blocks/views.py:170
 msgid "Files have been updated successfully."
 msgstr "Fișierele au fost actualizate."
 
-#: manage/static_blocks/views.py:178
-msgid "Files have been deleted successfully."
-msgstr "Fișierele au fost șterse."
-
-#: manage/static_blocks/views.py:235
+#: manage/static_blocks/views.py:201
 msgid "Static block has been created."
 msgstr "Blocul static a fost creat."
 
-#: manage/static_blocks/views.py:259
+#: manage/static_blocks/views.py:225
 msgid "Static block has been deleted."
 msgstr "Blocul static a fost șters."
 
+#: manage/templates/manage/_back_to_product.html:6
+#, python-format
+msgid "Back to %(name)s"
+msgstr "Înapoi la %(name)s"
+
 #: manage/templates/manage/actions/action.html:9
 #: manage/templates/manage/actions/action.html:47
-#: manage/templates/manage/base.html:67
+#: manage/templates/manage/base.html:68
 #: manage/templates/manage/carts/cart_list.html:90
 #: manage/templates/manage/categories/category.html:76
 #: manage/templates/manage/criteria/criteria_table.html:29
@@ -2288,7 +2290,9 @@ msgstr "Blocul static a fost șters."
 #: manage/templates/manage/customers/tabs/_data.html:132
 #: manage/templates/manage/orders/order_list.html:114
 #: manage/templates/manage/products/product_list.html:60
+#: manage/templates/manage/products/tabs/_attachments.html:16
 #: manage/templates/manage/reviews/review_list.html:107
+#: manage/templates/manage/static_blocks/tabs/_files.html:16
 msgid "Actions"
 msgstr "Acțiuni"
 
@@ -2369,6 +2373,7 @@ msgstr "Adaugă acțiune"
 #: manage/templates/manage/shipping_methods/add_shipping_method.html:19
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:46
 #: manage/templates/manage/snippets/save_pill.html:13
+#: manage/templates/manage/snippets/sortable_items_confirm.html:20
 #: manage/templates/manage/static_blocks/add_static_block.html:19
 #: manage/templates/manage/static_blocks/delete_static_block.html:42
 #: manage/templates/manage/voucher/add_voucher_group.html:12
@@ -2429,35 +2434,35 @@ msgstr ""
 msgid "Create Your First Action"
 msgstr "Creează prima acțiune"
 
-#: manage/templates/manage/base.html:51
+#: manage/templates/manage/base.html:52
 msgid "Go to shop"
 msgstr "Mergi la magazin"
 
-#: manage/templates/manage/base.html:51 manage/templates/manage/base.html:144
+#: manage/templates/manage/base.html:52 manage/templates/manage/base.html:145
 msgid "opens in a new tab"
 msgstr "se deschide într-o filă nouă"
 
-#: manage/templates/manage/base.html:54
+#: manage/templates/manage/base.html:55
 msgid "Toggle navigation"
 msgstr "Afișează/ascunde navigarea"
 
-#: manage/templates/manage/base.html:60
+#: manage/templates/manage/base.html:61
 #: manage/templates/manage/dashboard/dashboard.html:4
 #: manage/templates/manage/dashboard/tiles.html:7
 msgid "Dashboard"
 msgstr "Dashboard"
 
-#: manage/templates/manage/base.html:64
+#: manage/templates/manage/base.html:65
 msgid "Shop"
 msgstr "Magazin"
 
-#: manage/templates/manage/base.html:68
+#: manage/templates/manage/base.html:69
 #: manage/templates/manage/delivery_times/delivery_time.html:10
 #: manage/templates/manage/delivery_times/delivery_time.html:44
 msgid "Delivery Times"
 msgstr "Timp de Livrare"
 
-#: manage/templates/manage/base.html:69
+#: manage/templates/manage/base.html:70
 #: manage/templates/manage/manufacturers/manufacturer.html:11
 #: manage/templates/manage/manufacturers/manufacturer.html:43
 #: manage/templates/manage/manufacturers/no_manufacturers.html:14
@@ -2465,73 +2470,73 @@ msgstr "Timp de Livrare"
 msgid "Manufacturers"
 msgstr "Producători"
 
-#: manage/templates/manage/base.html:70
+#: manage/templates/manage/base.html:71
 #: manage/templates/manage/payment_methods/payment_method.html:11
 msgid "Payment Methods"
 msgstr "Metode de Plată"
 
-#: manage/templates/manage/base.html:71
+#: manage/templates/manage/base.html:72
 msgid "Preferences"
 msgstr "Preferințe"
 
-#: manage/templates/manage/base.html:72
+#: manage/templates/manage/base.html:73
 #: manage/templates/manage/shipping_methods/no_shipping_methods.html:15
 #: manage/templates/manage/shipping_methods/shipping_method.html:11
 msgid "Shipping Methods"
 msgstr "Metode de Livrare"
 
-#: manage/templates/manage/base.html:73
+#: manage/templates/manage/base.html:74
 #: manage/templates/manage/product_taxes/tax.html:10
 #: manage/templates/manage/product_taxes/tax.html:32
 msgid "Product Taxes"
 msgstr "Taxe produse"
 
-#: manage/templates/manage/base.html:74
+#: manage/templates/manage/base.html:75
 #: manage/templates/manage/customer_taxes/customer_tax.html:11
 #: manage/templates/manage/customer_taxes/customer_tax.html:30
 msgid "Customer Taxes"
 msgstr "Taxe clienți"
 
-#: manage/templates/manage/base.html:80
+#: manage/templates/manage/base.html:81
 msgid "Catalog"
 msgstr "Catalog"
 
-#: manage/templates/manage/base.html:85
+#: manage/templates/manage/base.html:86
 msgid "Products Overview"
 msgstr "Sumar Produse"
 
-#: manage/templates/manage/base.html:94
+#: manage/templates/manage/base.html:95
 #: manage/templates/manage/property_groups/property_group.html:11
-#: manage/templates/manage/property_groups/property_group.html:69
+#: manage/templates/manage/property_groups/property_group.html:70
 msgid "Property Groups"
 msgstr "Grupuri de Proprietăți"
 
-#: manage/templates/manage/base.html:102
+#: manage/templates/manage/base.html:103
 #: manage/templates/manage/pages/page.html:11
 #: manage/templates/manage/pages/page.html:47
 msgid "Pages"
 msgstr "Pagini"
 
-#: manage/templates/manage/base.html:103
+#: manage/templates/manage/base.html:104
 #: manage/templates/manage/static_blocks/static_block.html:11
 msgid "Static blocks"
 msgstr "Blocuri statice"
 
-#: manage/templates/manage/base.html:108 manage/templates/manage/base.html:112
+#: manage/templates/manage/base.html:109 manage/templates/manage/base.html:113
 #: manage/templates/manage/customers/customer.html:10
 #: manage/templates/manage/customers/customer.html:86
 #: manage/templates/manage/customers/customer_list.html:82
 msgid "Customers"
 msgstr "Clienți"
 
-#: manage/templates/manage/base.html:111
+#: manage/templates/manage/base.html:112
 #: manage/templates/manage/carts/cart.html:10
 #: manage/templates/manage/carts/cart.html:77
 #: manage/templates/manage/carts/cart_list.html:74
 msgid "Carts"
 msgstr "Coșuri"
 
-#: manage/templates/manage/base.html:113
+#: manage/templates/manage/base.html:114
 #: manage/templates/manage/customers/customer_list.html:116
 #: manage/templates/manage/customers/tabs/_data.html:120
 #: manage/templates/manage/dashboard/tiles/orders_per_day.html:51
@@ -2542,82 +2547,82 @@ msgstr "Coșuri"
 msgid "Orders"
 msgstr "Comenzi"
 
-#: manage/templates/manage/base.html:114
+#: manage/templates/manage/base.html:115
 #: manage/templates/manage/reviews/review.html:10
 #: manage/templates/manage/reviews/review.html:60
 #: manage/templates/manage/reviews/review_list.html:56
 msgid "Reviews"
 msgstr "Recenzii"
 
-#: manage/templates/manage/base.html:119
+#: manage/templates/manage/base.html:120
 msgid "Marketing"
 msgstr "Marketing"
 
-#: manage/templates/manage/base.html:122
+#: manage/templates/manage/base.html:123
 #: manage/templates/manage/featured/featured.html:10
 msgid "Featured"
 msgstr "Promovate"
 
-#: manage/templates/manage/base.html:123
+#: manage/templates/manage/base.html:124
 #: portlet/templatetags/lfs_portlets_tags.py:105
 msgid "Topseller"
 msgstr "Topseller"
 
-#: manage/templates/manage/base.html:124
+#: manage/templates/manage/base.html:125
 #: manage/templates/manage/voucher/delete_voucher_group.html:22
 #: manage/templates/manage/voucher/voucher_group.html:75
 msgid "Vouchers"
 msgstr "Vouchere"
 
-#: manage/templates/manage/base.html:125
+#: manage/templates/manage/base.html:126
 #: manage/templates/manage/discounts/discount.html:11
 #: manage/templates/manage/discounts/discount.html:44
 msgid "Discounts"
 msgstr "Disconturi"
 
-#: manage/templates/manage/base.html:126
+#: manage/templates/manage/base.html:127
 #: manage/templates/manage/review_mails/review_mails.html:11
 #: manage/templates/manage/review_mails/review_mails.html:21
 msgid "Rating Mails"
 msgstr "Mailuri evaluări"
 
-#: manage/templates/manage/base.html:131
+#: manage/templates/manage/base.html:132
 msgid "Utils"
 msgstr "Utile"
 
-#: manage/templates/manage/base.html:134
+#: manage/templates/manage/base.html:135
 msgid "Miscellaneous"
 msgstr "Altele"
 
-#: manage/templates/manage/base.html:135
+#: manage/templates/manage/base.html:136
 msgid "Environment"
 msgstr "Mediu"
 
-#: manage/templates/manage/base.html:144
+#: manage/templates/manage/base.html:145
 msgid "Help"
 msgstr "Ajutor"
 
-#: manage/templates/manage/base.html:153
+#: manage/templates/manage/base.html:154
 msgid "Logout"
 msgstr "Ieșire"
 
-#: manage/templates/manage/base.html:174
+#: manage/templates/manage/base.html:175
 msgid "by"
 msgstr "de"
 
-#: manage/templates/manage/base.html:174
+#: manage/templates/manage/base.html:175
 msgid "and contributors"
 msgstr "și contribuitorii"
 
-#: manage/templates/manage/base.html:174
+#: manage/templates/manage/base.html:175
 msgid "All rights reserved"
 msgstr "Toate drepturile rezervate"
 
-#: manage/templates/manage/base.html:175
+#: manage/templates/manage/base.html:176
 msgid "Distributed under the"
 msgstr "Distribuit sub"
 
-#: manage/templates/manage/base.html:175
+#: manage/templates/manage/base.html:176
 msgid "BSD-License"
 msgstr "Licența BSD"
 
@@ -2889,6 +2894,7 @@ msgstr "Nou"
 #: manage/templates/manage/portlets/portlet_row.html:28
 #: manage/templates/manage/products/tabs/_property_group_row.html:17
 #: manage/templates/manage/snippets/product_list_row.html:22
+#: manage/templates/manage/snippets/sortable_item_remove.html:6
 msgid "Will be removed"
 msgstr "Va fi eliminat"
 
@@ -2900,6 +2906,7 @@ msgstr "Eliminați criteriul"
 #: manage/templates/manage/criteria/base.html:98
 #: manage/templates/manage/portlets/portlet_row.html:38
 #: manage/templates/manage/products/tabs/_property_group_row.html:21
+#: manage/templates/manage/snippets/sortable_item_remove.html:12
 msgid "Undo"
 msgstr "Anulează"
 
@@ -3013,11 +3020,6 @@ msgstr "Nu există încă niciun client."
 msgid "Back to Customers"
 msgstr "Înapoi la clienți"
 
-#: manage/templates/manage/_back_to_product.html:6
-#, python-format
-msgid "Back to %(name)s"
-msgstr "Înapoi la %(name)s"
-
 #: manage/templates/manage/customers/tabs/_data.html:8
 msgid "Customer Information"
 msgstr "Informații despre client"
@@ -3074,6 +3076,7 @@ msgstr "Restabiliți aspectul implicit?"
 #: manage/templates/manage/snippets/modals/modal-lg.html:7
 #: manage/templates/manage/snippets/modals/modal-sm.html:7
 #: manage/templates/manage/snippets/modals/modal-xl.html:7
+#: manage/templates/manage/snippets/sortable_items_confirm.html:12
 #: manage/templates/manage/static_blocks/preview.html:10
 msgid "Close"
 msgstr "Închide"
@@ -3432,7 +3435,6 @@ msgid "Preview image"
 msgstr "Previzualizare imagine"
 
 #: manage/templates/manage/images/tabs/_image_cards.html:31
-#: manage/templates/manage/products/tabs/_images.html:50
 msgid "Select image"
 msgstr "Alege imaginea"
 
@@ -3896,6 +3898,9 @@ msgstr "Editează"
 #: manage/templates/manage/portlets/portlet_row.html:38
 #: manage/templates/manage/products/tabs/_categories.html:15
 #: manage/templates/manage/products/tabs/_property_group_row.html:23
+#: manage/templates/manage/snippets/sortable_item_remove.html:10
+#: manage/templates/manage/snippets/sortable_item_remove.html:11
+#: manage/templates/manage/snippets/sortable_items_confirm.html:11
 msgid "Remove"
 msgstr "Elimină"
 
@@ -4117,42 +4122,23 @@ msgid "no stored values"
 msgstr "nicio valoare salvată"
 
 #: manage/templates/manage/products/remove_property_group.html:26
+#: manage/templates/manage/snippets/sortable_items_confirm.html:23
 msgid "Save and remove"
 msgstr "Salvează și elimină"
 
-#: manage/templates/manage/products/tabs/_attachments.html:16
-#: manage/templates/manage/products/tabs/_images.html:32
-#: manage/templates/manage/static_blocks/tabs/_files.html:20
-msgid "Select all"
-msgstr "Selectează tot"
-
-#: manage/templates/manage/products/tabs/_attachments.html:19 page/models.py:23
+#: manage/templates/manage/products/tabs/_attachments.html:13 page/models.py:23
 msgid "File"
 msgstr "Fișier"
 
-#: manage/templates/manage/products/tabs/_attachments.html:34
-msgid "Select attachment"
-msgstr "Selectează atașamentul"
-
-#: manage/templates/manage/products/tabs/_attachments.html:57
-#: manage/templates/manage/products/tabs/_images.html:73
-#: manage/templates/manage/static_blocks/tabs/_files.html:53
-msgid "Save Changes"
-msgstr "Salvează modificările"
-
-#: manage/templates/manage/products/tabs/_attachments.html:60
-msgid "Delete Selected Attachments"
-msgstr "Șterge atașamentele selectate"
-
-#: manage/templates/manage/products/tabs/_attachments.html:66
+#: manage/templates/manage/products/tabs/_attachments.html:51
 msgid "There are no attachments"
 msgstr "Nu există atașamente"
 
-#: manage/templates/manage/products/tabs/_attachments.html:73
+#: manage/templates/manage/products/tabs/_attachments.html:58
 msgid "Add attachments"
 msgstr "Adaugă atașamente"
 
-#: manage/templates/manage/products/tabs/_attachments.html:84
+#: manage/templates/manage/products/tabs/_attachments.html:69
 msgid "Upload attachments"
 msgstr "Încarcă atașamente"
 
@@ -4219,19 +4205,15 @@ msgstr "Activează imaginile"
 msgid "Alt Text"
 msgstr "Text alternativ"
 
-#: manage/templates/manage/products/tabs/_images.html:76
-msgid "Delete Selected Images"
-msgstr "Șterge imaginile selectate"
-
-#: manage/templates/manage/products/tabs/_images.html:82
+#: manage/templates/manage/products/tabs/_images.html:51
 msgid "There are no images"
 msgstr "Nu există imagini"
 
-#: manage/templates/manage/products/tabs/_images.html:89
+#: manage/templates/manage/products/tabs/_images.html:58
 msgid "Add images"
 msgstr "Adaugă imagini"
 
-#: manage/templates/manage/products/tabs/_images.html:100
+#: manage/templates/manage/products/tabs/_images.html:69
 msgid "Upload images"
 msgstr "Încarcă imagini"
 
@@ -4356,7 +4338,7 @@ msgid "Delete"
 msgstr "Șterge"
 
 #: manage/templates/manage/products/tabs/_variants.html:49
-#: manage/templates/manage/properties/property.html:287
+#: manage/templates/manage/properties/property.html:288
 msgid "Do you really want to delete this option?"
 msgstr "Ești sigur că vrei să ștergi această opțiune?"
 
@@ -4406,13 +4388,13 @@ msgstr "Modifica tipul afișării variantelor"
 
 #: manage/templates/manage/properties/add_property.html:4
 #: manage/templates/manage/properties/add_property.html:15
-#: manage/templates/manage/properties/property.html:101
+#: manage/templates/manage/properties/property.html:102
 msgid "Add Property"
 msgstr "Adaugă Proprietatet"
 
 #: manage/templates/manage/properties/delete_property.html:4
 #: manage/templates/manage/properties/delete_property.html:41
-#: manage/templates/manage/properties/property.html:110
+#: manage/templates/manage/properties/property.html:111
 msgid "Delete Property"
 msgstr "Șterge Proprietate"
 
@@ -4511,44 +4493,44 @@ msgstr[2] "%(counter)s de produse"
 msgid "No properties found."
 msgstr "Nu a fost găsită nicio proprietate."
 
-#: manage/templates/manage/properties/property.html:180
+#: manage/templates/manage/properties/property.html:181
 msgid "Field Type"
 msgstr "Tipul câmpului"
 
-#: manage/templates/manage/properties/property.html:184
+#: manage/templates/manage/properties/property.html:185
 msgid "Select Field Properties"
 msgstr "Setările câmpului de selecție"
 
-#: manage/templates/manage/properties/property.html:201
+#: manage/templates/manage/properties/property.html:202
 msgid "Number Field Properties"
 msgstr "Setările câmpului numeric"
 
-#: manage/templates/manage/properties/property.html:210
+#: manage/templates/manage/properties/property.html:211
 msgid "Step Properties"
 msgstr "Setările pașilor"
 
-#: manage/templates/manage/properties/property.html:221
+#: manage/templates/manage/properties/property.html:222
 msgid "Select field options"
 msgstr "Opțiuni câmp de selecție"
 
-#: manage/templates/manage/properties/property.html:240
+#: manage/templates/manage/properties/property.html:241
 msgid "Option name"
 msgstr "Numele opțiunii"
 
-#: manage/templates/manage/properties/property.html:252
+#: manage/templates/manage/properties/property.html:253
 msgid "Add"
 msgstr "Adaugă"
 
-#: manage/templates/manage/properties/property.html:279
+#: manage/templates/manage/properties/property.html:280
 msgid "Save option"
 msgstr "Salvează opțiunea"
 
-#: manage/templates/manage/properties/property.html:284
 #: manage/templates/manage/properties/property.html:285
+#: manage/templates/manage/properties/property.html:286
 msgid "Delete option"
 msgstr "Șterge opțiune"
 
-#: manage/templates/manage/properties/property.html:298
+#: manage/templates/manage/properties/property.html:299
 msgid "No options defined yet. Add options above."
 msgstr "Nu a fost definită încă nicio opțiune. Adaugă opțiuni mai sus."
 
@@ -4567,13 +4549,13 @@ msgstr "Această proprietate nu se află în niciun grup de proprietăți."
 
 #: manage/templates/manage/property_groups/add_property_group.html:4
 #: manage/templates/manage/property_groups/add_property_group.html:10
-#: manage/templates/manage/property_groups/property_group.html:80
+#: manage/templates/manage/property_groups/property_group.html:81
 msgid "Add Property Group"
 msgstr "Adaugă Grup Proprietăți"
 
 #: manage/templates/manage/property_groups/delete_property_group.html:4
 #: manage/templates/manage/property_groups/delete_property_group.html:32
-#: manage/templates/manage/property_groups/property_group.html:89
+#: manage/templates/manage/property_groups/property_group.html:90
 msgid "Delete Property Group"
 msgstr "Șterge Grup Proprietăți"
 
@@ -4964,6 +4946,24 @@ msgstr ""
 msgid "Only active products"
 msgstr "Doar produse active"
 
+#: manage/templates/manage/snippets/sortable_item_handle.html:12
+#, fuzzy
+#| msgid "Drag to move, or press Alt+Arrow up/down"
+msgid "Drag to move, or press Alt+Arrow"
+msgstr "Trageți pentru a muta sau apăsați Alt+săgeată sus/jos"
+
+#: manage/templates/manage/snippets/sortable_item_handle.html:13
+#, fuzzy
+#| msgid "Move criterion (Alt+Arrow up/down)"
+msgid "Move (Alt+Arrow)"
+msgstr "Mutați criteriul (Alt+săgeată sus/jos)"
+
+#: manage/templates/manage/snippets/sortable_items_confirm.html:16
+msgid ""
+"Saving deletes the <strong data-remove-count></strong> files marked “Will be "
+"removed”. This cannot be undone."
+msgstr ""
+
 #: manage/templates/manage/static_blocks/add_static_block.html:4
 #: manage/templates/manage/static_blocks/add_static_block.html:15
 #: manage/templates/manage/static_blocks/static_block.html:56
@@ -5008,23 +5008,15 @@ msgstr "Caută blocuri statice"
 msgid "No static blocks found."
 msgstr "Nu a fost găsit niciun bloc static."
 
-#: manage/templates/manage/static_blocks/tabs/_files.html:36
-msgid "Select file"
-msgstr "Selectează fișierul"
-
-#: manage/templates/manage/static_blocks/tabs/_files.html:56
-msgid "Delete Selected Files"
-msgstr "Șterge fișierele selectate"
-
-#: manage/templates/manage/static_blocks/tabs/_files.html:62
+#: manage/templates/manage/static_blocks/tabs/_files.html:38
 msgid "There are no files"
 msgstr "Nu există fișiere"
 
-#: manage/templates/manage/static_blocks/tabs/_files.html:69
+#: manage/templates/manage/static_blocks/tabs/_files.html:45
 msgid "Add files"
 msgstr "Adaugă fișiere"
 
-#: manage/templates/manage/static_blocks/tabs/_files.html:79
+#: manage/templates/manage/static_blocks/tabs/_files.html:55
 msgid "Upload files"
 msgstr "Încarcă fișiere"
 
@@ -5382,7 +5374,7 @@ msgstr "Grupul de vouchere a fost creat."
 msgid "Voucher group and assigned vouchers have been deleted."
 msgstr "Grup voucher și vouchere asignate șterse."
 
-#: manufacturer/views.py:34
+#: manufacturer/views.py:45
 #, python-format
 msgid "%(count)d manufacturer"
 msgid_plural "%(count)d manufacturers"
@@ -5390,7 +5382,7 @@ msgstr[0] "%(count)d producător"
 msgstr[1] "%(count)d producători"
 msgstr[2] "%(count)d de producători"
 
-#: manufacturer/views.py:141 search/views.py:123
+#: manufacturer/views.py:177 search/views.py:124
 #, python-format
 msgid "%(count)d product"
 msgid_plural "%(count)d products"
@@ -5863,6 +5855,36 @@ msgid ""
 msgstr ""
 "Introdu un URL (https://…), o cale în magazin (/page/…) sau \"mailto:\" cu o "
 "adresă."
+
+#~ msgid "Images have been deleted."
+#~ msgstr "Imaginile au fost șterse."
+
+#~ msgid "Attachment has been deleted."
+#~ msgstr "Atașamentul a fost șters."
+
+#~ msgid "Files have been deleted successfully."
+#~ msgstr "Fișierele au fost șterse."
+
+#~ msgid "Select all"
+#~ msgstr "Selectează tot"
+
+#~ msgid "Select attachment"
+#~ msgstr "Selectează atașamentul"
+
+#~ msgid "Save Changes"
+#~ msgstr "Salvează modificările"
+
+#~ msgid "Delete Selected Attachments"
+#~ msgstr "Șterge atașamentele selectate"
+
+#~ msgid "Delete Selected Images"
+#~ msgstr "Șterge imaginile selectate"
+
+#~ msgid "Select file"
+#~ msgstr "Selectează fișierul"
+
+#~ msgid "Delete Selected Files"
+#~ msgstr "Șterge fișierele selectate"
 
 #~ msgid "Save"
 #~ msgstr "Salvează"
