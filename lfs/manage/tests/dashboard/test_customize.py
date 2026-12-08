@@ -11,6 +11,7 @@ from django.urls import reverse
 from lfs.manage.dashboard import services
 from lfs.manage.dashboard.tiles import TILES, switch_tiles
 from lfs.manage.models import DashboardSettings
+from lfs.order import figures
 
 pytestmark = pytest.mark.django_db
 
@@ -175,7 +176,14 @@ def test_the_customize_mode_makes_the_tiles_draggable_and_shows_the_free_cells(m
 
 def test_the_customize_mode_computes_only_the_shown_tiles(manager, admin_user, mocker):
     DashboardSettings.objects.create(user=admin_user, tiles=[place("top-products", 0, 0)])
-    spies = [mocker.spy(services, name) for name in ("get_open_orders", "get_period_revenue", "get_top_products")]
+    spies = [
+        mocker.spy(module, name)
+        for module, name in (
+            (services, "get_open_orders"),
+            (figures, "get_period_revenue"),
+            (figures, "get_top_products"),
+        )
+    ]
 
     customize(manager)
 
@@ -843,18 +851,18 @@ def test_another_users_settings_do_not_change_my_dashboard(manager):
 def test_hidden_tiles_are_not_computed(manager, admin_user, mocker):
     DashboardSettings.objects.create(user=admin_user, tiles=[place("reviews-to-moderate", 0, 0)])
     computed = [
-        mocker.spy(services, name)
-        for name in (
-            "get_open_orders",
-            "get_products_out_of_stock",
-            "get_due_rating_mails",
-            "get_period_revenue",
-            "get_average_order_value",
-            "get_daily_revenue",
-            "get_monthly_revenue",
-            "get_latest_orders",
-            "get_top_products",
-            "get_new_customers",
+        mocker.spy(module, name)
+        for module, name in (
+            (services, "get_open_orders"),
+            (services, "get_products_out_of_stock"),
+            (services, "get_due_rating_mails"),
+            (figures, "get_period_revenue"),
+            (figures, "get_average_order_value"),
+            (services, "get_daily_revenue"),
+            (services, "get_monthly_revenue"),
+            (services, "get_latest_orders"),
+            (figures, "get_top_products"),
+            (services, "get_new_customers"),
         )
     ]
     reviews = mocker.spy(services, "get_reviews_to_moderate")

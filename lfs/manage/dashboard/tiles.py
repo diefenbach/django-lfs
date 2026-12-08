@@ -9,13 +9,15 @@ computes the data only for the tiles a user sees. A user without settings sees t
 in the order of ``TILES`` into the first free cells.
 """
 
+import datetime
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from itertools import count
-from typing import NamedTuple
+from typing import Literal, NamedTuple
 
 from django.contrib.auth.models import AbstractBaseUser, AnonymousUser
 from django.http import HttpRequest
+from django.utils import timezone
 from django.utils.functional import Promise
 from django.utils.translation import gettext_lazy as _
 
@@ -23,6 +25,7 @@ from lfs.core.utils import get_default_shop
 from lfs.manage.dashboard import services
 from lfs.manage.dashboard.weather import describe, get_weather
 from lfs.manage.models import DashboardSettings
+from lfs.order import figures
 
 
 @dataclass(frozen=True)
@@ -72,20 +75,33 @@ def _due_rating_mails(request: HttpRequest) -> Mapping[str, object]:
     return {"count": services.get_due_rating_mails()}
 
 
+def _so_far(period: Literal["today", "month", "year"]) -> tuple[datetime.date, datetime.date, datetime.datetime]:
+    """The first and the last day of today, this month or this year so far, and the current local moment."""
+    now = timezone.localtime()
+    return services.period_start(now, period).date(), now.date(), now
+
+
+def _revenue(period: Literal["today", "month", "year"]) -> Mapping[str, object]:
+    """The revenue of the period so far against the previous year up to the same moment."""
+    start, end, now = _so_far(period)
+    return {"period": figures.get_period_revenue(start, end, until=now)}
+
+
 def _revenue_today(request: HttpRequest) -> Mapping[str, object]:
-    return {"period": services.get_period_revenue("today")}
+    return _revenue("today")
 
 
 def _revenue_month(request: HttpRequest) -> Mapping[str, object]:
-    return {"period": services.get_period_revenue("month")}
+    return _revenue("month")
 
 
 def _revenue_year(request: HttpRequest) -> Mapping[str, object]:
-    return {"period": services.get_period_revenue("year")}
+    return _revenue("year")
 
 
 def _average_order_value(request: HttpRequest) -> Mapping[str, object]:
-    return {"average": services.get_average_order_value()}
+    start, end, now = _so_far("year")
+    return {"average": figures.get_average_order_value(start, end, until=now)}
 
 
 def _revenue_per_day(request: HttpRequest) -> Mapping[str, object]:
@@ -126,7 +142,9 @@ def _quick_links(request: HttpRequest) -> Mapping[str, object]:
 
 
 def _top_products(request: HttpRequest) -> Mapping[str, object]:
-    return {"products": services.get_top_products()}
+    today = timezone.localtime().date()
+    first_day = today - datetime.timedelta(days=services.CHART_DAYS - 1)
+    return {"products": figures.get_top_products(first_day, today)}
 
 
 def _new_customers(request: HttpRequest) -> Mapping[str, object]:
