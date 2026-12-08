@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 09:59+0100\n"
+"POT-Creation-Date: 2026-12-08 10:16+0100\n"
 "PO-Revision-Date: 2010-03-05 12:31+0300\n"
 "Last-Translator: Konstantin Sharikov <sharikovkv@gmail.com>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -220,7 +220,7 @@ msgstr "Выберите допустимое значение для %(name)s."
 #: manage/templates/manage/products/delete_product.html:19
 #: manage/templates/manage/products/product_list.html:53
 #: manage/templates/manage/products/tabs/_data.html:42
-#: manage/templates/manage/products/tabs/_variants.html:129
+#: manage/templates/manage/products/tabs/_variants.html:75
 #: manage/templates/manage/properties/delete_property.html:19
 #: manage/templates/manage/properties/property.html:227
 #: manage/templates/manage/property_groups/delete_property_group.html:19
@@ -301,7 +301,6 @@ msgstr "Картинка"
 #: manage/templates/manage/criteria/criteria_table.html:25
 #: manage/templates/manage/products/tabs/_attachments.html:20
 #: manage/templates/manage/products/tabs/_images.html:36
-#: manage/templates/manage/products/tabs/_variants.html:117
 #: manage/templates/manage/static_blocks/tabs/_files.html:23
 #: manufacturer/models.py:22 marketing/models.py:14 marketing/models.py:38
 #: page/models.py:19 core/models.py:95
@@ -360,7 +359,7 @@ msgstr "Описание META"
 msgid "Category"
 msgstr "Категория"
 
-#: catalog/models.py:225 catalog/settings.py:72 manage/products/views.py:172
+#: catalog/models.py:225 catalog/settings.py:72 manage/products/views.py:173
 #: manage/templates/manage/base.html:83
 #: manage/templates/manage/categories/category.html:21
 #: manage/templates/manage/categories/category.html:61
@@ -401,7 +400,7 @@ msgstr "Ваш уникальный артикул товара."
 #: manage/templates/manage/payment_methods/tabs/_prices.html:28
 #: manage/templates/manage/products/delete_product.html:25
 #: manage/templates/manage/products/product_list.html:57
-#: manage/templates/manage/products/tabs/_variants.html:136
+#: manage/templates/manage/products/tabs/_variants.html:82
 #: manage/templates/manage/properties/property.html:228
 #: manage/templates/manage/review_mails/review_mails.html:86
 #: manage/templates/manage/shipping_methods/tabs/_prices.html:28
@@ -422,13 +421,13 @@ msgstr "Единица цены"
 msgid "Quantity field unit"
 msgstr "Единица поля количества"
 
-#: catalog/models.py:651 manage/products/views.py:173
+#: catalog/models.py:651 manage/products/views.py:174
 #: manage/templates/manage/base.html:75
 #: manage/templates/manage/images/images.html:20
 msgid "Images"
 msgstr "Картинки"
 
-#: catalog/models.py:660 manage/products/views.py:178
+#: catalog/models.py:660 manage/products/views.py:179
 msgid "Related products"
 msgstr "Сопутствующие товары"
 
@@ -454,7 +453,7 @@ msgstr "Цена распродажи"
 #: manage/templates/manage/payment_methods/delete_payment_method.html:22
 #: manage/templates/manage/products/_product_rows.html:56
 #: manage/templates/manage/products/delete_product.html:34
-#: manage/templates/manage/products/tabs/_variants.html:120
+#: manage/templates/manage/products/tabs/_variants.html:66
 #: manage/templates/manage/property_groups/tabs/_assigned_products.html:28
 #: manage/templates/manage/property_groups/tabs/_available_products.html:30
 #: manage/templates/manage/reviews/review_list.html:93
@@ -547,7 +546,7 @@ msgid "Default variant"
 msgstr "Обычный вариант"
 
 #: catalog/models.py:730
-#: manage/templates/manage/products/tabs/_variants.html:211
+#: manage/templates/manage/products/tabs/_variants.html:100
 msgid "Category variant"
 msgstr "Вариант категории"
 
@@ -591,11 +590,11 @@ msgstr "Активная цена распродажи"
 msgid "Active Images"
 msgstr "Активные картинки"
 
-#: catalog/models.py:753 manage/products/views.py:1257
+#: catalog/models.py:753 manage/products/views.py:1302
 msgid "Active related products"
 msgstr "Активные сопутствующие товары"
 
-#: catalog/models.py:754 manage/products/views.py:1229
+#: catalog/models.py:754 manage/products/views.py:1274
 msgid "Active accessories"
 msgstr "Активные аксессуары"
 
@@ -627,8 +626,8 @@ msgstr "Включить расчёт цены"
 msgid "Price Calculation"
 msgstr "Расчёт цены"
 
-#: catalog/models.py:768 manage/products/forms.py:281
-#: manage/products/forms.py:363
+#: catalog/models.py:768 manage/products/forms.py:264
+#: manage/products/forms.py:346
 msgid "Active base price"
 msgstr "Включить базовую цену"
 
@@ -744,7 +743,7 @@ msgstr "Обязательное"
 msgid "Step type"
 msgstr "Тип шага"
 
-#: catalog/models.py:2444 manage/products/views.py:176
+#: catalog/models.py:2444 manage/products/views.py:177
 #: manage/templates/manage/base.html:90 manage/templates/manage/base.html:93
 #: manage/templates/manage/properties/property.html:11
 #: manage/templates/manage/properties/property.html:91
@@ -850,7 +849,7 @@ msgid "Configurable product"
 msgstr "Настраиваемый товар"
 
 #: catalog/settings.py:54 catalog/settings.py:146
-#: manage/templates/manage/products/tabs/_variants.html:138
+#: manage/templates/manage/products/tabs/_variants.html:84
 msgid "Default"
 msgstr "По умолчанию"
 
@@ -1120,8 +1119,8 @@ msgstr "Является"
 msgid "Is not"
 msgstr "Не является"
 
-#: customer/forms.py:34 customer/forms.py:78 manage/products/forms.py:323
-#: manage/products/forms.py:398
+#: customer/forms.py:34 customer/forms.py:78 manage/products/forms.py:306
+#: manage/products/forms.py:381
 msgid "This field is required."
 msgstr "Поле обязательно к заполнению."
 
@@ -1373,7 +1372,7 @@ msgstr ""
 "они не сортируются."
 
 #: manage/categories/views.py:298 manage/manufacturers/views.py:248
-#: manage/pages/views.py:172 manage/products/views.py:479
+#: manage/pages/views.py:172 manage/products/views.py:480
 #: manage/shop/views.py:169
 msgid "SEO data has been saved."
 msgstr "Данные SEO сохранены."
@@ -1833,7 +1832,7 @@ msgstr "Статус"
 msgid "All stock"
 msgstr "Все запасы"
 
-#: manage/products/forms.py:67 manage/products/views.py:179
+#: manage/products/forms.py:67 manage/products/views.py:180
 #: manage/templates/manage/products/product_list.html:58
 msgid "Stock"
 msgstr "Запас"
@@ -1843,41 +1842,41 @@ msgid "All Calculators"
 msgstr "Все калькуляторы цены"
 
 #: manage/products/forms.py:116 manage/reviews/forms.py:18
-#: manage/templates/manage/products/tabs/_variants.html:88
+#: manage/templates/manage/products/tabs/_variants.html:40
 #: manage/templates/manage/properties/property.html:40
 #: manage/templates/manage/property_groups/property_group.html:40
 msgid "All"
 msgstr "Все"
 
-#: manage/products/forms.py:288
+#: manage/products/forms.py:271
 msgctxt "Product"
 msgid "Type"
 msgstr "Тип"
 
-#: manage/products/forms.py:404
+#: manage/products/forms.py:387
 msgid "Page"
 msgstr "Страница"
 
-#: manage/products/forms.py:486
+#: manage/products/forms.py:469
 #: manage/templates/manage/products/tabs/_seo.html:8
 msgid "Meta Title"
 msgstr "Meta-заголовок"
 
-#: manage/products/forms.py:495
+#: manage/products/forms.py:478
 #: manage/templates/manage/products/tabs/_seo.html:38
 msgid "Meta Keywords"
 msgstr "Meta-ключевые слова"
 
-#: manage/products/forms.py:504
+#: manage/products/forms.py:487
 #: manage/templates/manage/products/tabs/_seo.html:68
 msgid "Meta Description"
 msgstr "Meta-описание"
 
-#: manage/products/views.py:164
+#: manage/products/views.py:165
 msgid "Product has been added."
 msgstr "Товар создан."
 
-#: manage/products/views.py:171 manage/templates/manage/actions/action.html:82
+#: manage/products/views.py:172 manage/templates/manage/actions/action.html:82
 #: manage/templates/manage/customer_taxes/customer_tax.html:60
 #: manage/templates/manage/delivery_times/delivery_time.html:76
 #: manage/templates/manage/discounts/discount.html:74
@@ -1889,173 +1888,137 @@ msgstr "Товар создан."
 msgid "Data"
 msgstr "Данные"
 
-#: manage/products/views.py:174
+#: manage/products/views.py:175
 msgid "Attachments"
 msgstr "Вложения"
 
-#: manage/products/views.py:175
+#: manage/products/views.py:176
 #: manage/templates/manage/products/_sidebar_product.html:21
-#: manage/templates/manage/products/tabs/_properties.html:84
 msgid "Variants"
 msgstr "Варианты"
 
-#: manage/products/views.py:177 manage/products/views.py:1230
+#: manage/products/views.py:178 manage/products/views.py:1275
 msgid "Accessories"
 msgstr "Аксессуары"
 
-#: manage/products/views.py:180 manage/templates/manage/seo/seo.html:3
+#: manage/products/views.py:181 manage/templates/manage/seo/seo.html:3
 #: page/admin.py:19
 msgid "SEO"
 msgstr "SEO"
 
-#: manage/products/views.py:181
+#: manage/products/views.py:182
 msgid "Portlets"
 msgstr "Портлеты"
 
-#: manage/products/views.py:385
+#: manage/products/views.py:386
 msgid "Product data has been saved."
 msgstr "Данные товара сохранены."
 
-#: manage/products/views.py:415 manage/products/views.py:1694
+#: manage/products/views.py:416 manage/products/views.py:1739
 msgid "Product has been deleted."
 msgstr "Товар удалён."
 
-#: manage/products/views.py:460
+#: manage/products/views.py:461
 msgid "Product stock data has been saved."
 msgstr "Наличие товара сохранено."
 
-#: manage/products/views.py:558
+#: manage/products/views.py:559
 msgid "Categories have been saved."
 msgstr "Категории сохранены."
 
-#: manage/products/views.py:583
+#: manage/products/views.py:584
 msgid "Active images has been updated."
 msgstr "Активные картинки обновлены."
 
-#: manage/products/views.py:597
+#: manage/products/views.py:598
 msgid "Images have been added."
 msgstr "Картинки добавлены."
 
-#: manage/products/views.py:613
+#: manage/products/views.py:614
 msgid "Images have been deleted."
 msgstr "Картинки удалены."
 
-#: manage/products/views.py:634
+#: manage/products/views.py:635
 msgid "Images have been updated."
 msgstr "Картинки обновлены."
 
-#: manage/products/views.py:658
+#: manage/products/views.py:659
 msgid "Attachments have been added."
 msgstr "Вложения добавлены."
 
-#: manage/products/views.py:673
+#: manage/products/views.py:674
 msgid "Attachment has been deleted."
 msgstr "Вложение удалено."
 
-#: manage/products/views.py:685
+#: manage/products/views.py:686
 msgid "Attachment has been updated."
 msgstr "Вложение обновлено."
 
-#: manage/products/views.py:720
-msgid "Variants have been deleted."
-msgstr "Варианты удалены."
-
-#: manage/products/views.py:862
-msgid "Variants have been saved."
-msgstr "Варианты сохранены."
-
-#: manage/products/views.py:873
-msgid "Sub type has been saved."
-msgstr "Подтип сохранён."
-
-#: manage/products/views.py:881
-msgid "Category variant has been saved."
-msgstr "Вариант категории сохранён."
-
-#: manage/products/views.py:896
+#: manage/products/views.py:845
 msgid "Property groups have been updated."
 msgstr "Группы свойств обновлены."
 
-#: manage/products/views.py:920 manage/products/views.py:1027
+#: manage/products/views.py:860
 msgid "Invalid option."
 msgstr "Недопустимая опция."
 
-#: manage/products/views.py:962
-msgid "Variants have been added."
-msgstr "Варианты добавлены."
-
-#: manage/products/views.py:964
+#: manage/products/views.py:899
 msgid "No variants have been added."
 msgstr "Варианты не добавлены."
 
-#: manage/products/views.py:981
-msgid "Property has been added."
-msgstr "Свойство добавлено."
+#: manage/products/views.py:929
+#, fuzzy
+#| msgid "Removing a property group must be confirmed. Nothing has been saved."
+msgid "Removing must be confirmed. Nothing has been saved."
+msgstr "Удаление группы свойств нужно подтвердить. Ничего не сохранено."
 
-#: manage/products/views.py:983 manage/products/views.py:1001
-msgid "Invalid data. Correct it and try again."
-msgstr "Недопустимые данные. Исправьте их и попробуйте снова."
+#: manage/products/views.py:1128
+msgid "Variants have been saved."
+msgstr "Варианты сохранены."
 
-#: manage/products/views.py:990 manage/products/views.py:1006
-#: manage/products/views.py:1041
-msgid "Invalid property."
-msgstr "Недопустимое свойство."
-
-#: manage/products/views.py:994 manage/properties/views.py:213
-msgid "Property has been deleted."
-msgstr "Свойство удалено."
-
-#: manage/products/views.py:1018 manage/properties/views.py:262
-msgid "Option has been added."
-msgstr "Опция добавлена."
-
-#: manage/products/views.py:1031
-msgid "Option has been deleted."
-msgstr "Опция удалена."
-
-#: manage/products/views.py:1232
+#: manage/products/views.py:1277
 msgid ""
 "Accessories are products that can be purchased together with this product."
 msgstr "Аксессуары — это товары, которые можно купить вместе с этим товаром."
 
-#: manage/products/views.py:1233
+#: manage/products/views.py:1278
 msgid "Accessories have been updated."
 msgstr "Аксессуары обновлены."
 
-#: manage/products/views.py:1258 portlet/templatetags/lfs_portlets_tags.py:93
+#: manage/products/views.py:1303 portlet/templatetags/lfs_portlets_tags.py:93
 msgid "Related Products"
 msgstr "Сопутствующие товары"
 
-#: manage/products/views.py:1260
+#: manage/products/views.py:1305
 msgid "Related products are shown to customers who view this product."
 msgstr ""
 "Сопутствующие товары показываются клиентам, которые смотрят этот товар."
 
-#: manage/products/views.py:1261
+#: manage/products/views.py:1306
 msgid "Related products have been updated."
 msgstr "Сопутствующие товары обновлены."
 
-#: manage/products/views.py:1491
+#: manage/products/views.py:1536
 msgid "Default values"
 msgstr "Значения по умолчанию"
 
-#: manage/products/views.py:1492
+#: manage/products/views.py:1537
 msgid "Filter values"
 msgstr "Значения для фильтра"
 
-#: manage/products/views.py:1493
+#: manage/products/views.py:1538
 msgid "Displayed values"
 msgstr "Отображаемые значения"
 
-#: manage/products/views.py:1561
+#: manage/products/views.py:1606
 msgid "Removing a property group must be confirmed. Nothing has been saved."
 msgstr "Удаление группы свойств нужно подтвердить. Ничего не сохранено."
 
-#: manage/products/views.py:1574 manage/property_groups/views.py:361
+#: manage/products/views.py:1619 manage/property_groups/views.py:361
 msgid "Properties have been updated."
 msgstr "Свойства обновлены."
 
-#: manage/products/views.py:1756
+#: manage/products/views.py:1801
 msgid "Invalid filter data."
 msgstr "Недопустимые данные фильтра."
 
@@ -2066,6 +2029,14 @@ msgstr "Свойство сохранено."
 #: manage/properties/views.py:174
 msgid "Property has been created."
 msgstr "Свойство создано."
+
+#: manage/properties/views.py:213
+msgid "Property has been deleted."
+msgstr "Свойство удалено."
+
+#: manage/properties/views.py:262
+msgid "Option has been added."
+msgstr "Опция добавлена."
 
 #: manage/properties/views.py:264
 msgid "Option could not be added. Name is required."
@@ -2361,6 +2332,7 @@ msgstr "Добавить действие"
 #: manage/templates/manage/products/change_type.html:18
 #: manage/templates/manage/products/delete_product.html:54
 #: manage/templates/manage/products/remove_property_group.html:28
+#: manage/templates/manage/products/tabs/_variants.html:131
 #: manage/templates/manage/properties/add_property.html:19
 #: manage/templates/manage/properties/delete_property.html:45
 #: manage/templates/manage/property_groups/add_property_group.html:12
@@ -2871,6 +2843,9 @@ msgid "Search the products of this category"
 msgstr "Искать товары этой категории"
 
 #: manage/templates/manage/criteria/base.html:15
+#: manage/templates/manage/products/tabs/_variant_row.html:20
+#: manage/templates/manage/products/tabs/_variants_local_property.html:15
+#: manage/templates/manage/products/tabs/_variants_local_property_option.html:20
 msgid "Drag to move, or press Alt+Arrow up/down"
 msgstr "Перетащите, чтобы переместить, или нажмите Alt+стрелка вверх/вниз"
 
@@ -2881,6 +2856,9 @@ msgstr "Переместить критерий (Alt+стрелка вверх/�
 #: manage/templates/manage/criteria/base.html:90
 #: manage/templates/manage/portlets/portlet_row.html:24
 #: manage/templates/manage/products/tabs/_property_group_row.html:15
+#: manage/templates/manage/products/tabs/_variant_row.html:27
+#: manage/templates/manage/products/tabs/_variants_local_property.html:22
+#: manage/templates/manage/products/tabs/_variants_local_property_option.html:28
 #: manage/templates/manage/snippets/product_list_row.html:21
 msgid "New"
 msgstr "Новая"
@@ -2888,6 +2866,9 @@ msgstr "Новая"
 #: manage/templates/manage/criteria/base.html:92
 #: manage/templates/manage/portlets/portlet_row.html:28
 #: manage/templates/manage/products/tabs/_property_group_row.html:17
+#: manage/templates/manage/products/tabs/_variant_row.html:52
+#: manage/templates/manage/products/tabs/_variants_local_property.html:25
+#: manage/templates/manage/products/tabs/_variants_local_property_option.html:30
 #: manage/templates/manage/snippets/product_list_row.html:22
 msgid "Will be removed"
 msgstr "Будет удалена"
@@ -2900,13 +2881,15 @@ msgstr "Удалить критерий"
 #: manage/templates/manage/criteria/base.html:98
 #: manage/templates/manage/portlets/portlet_row.html:38
 #: manage/templates/manage/products/tabs/_property_group_row.html:21
+#: manage/templates/manage/products/tabs/_variant_row.html:74
+#: manage/templates/manage/products/tabs/_variants_local_property.html:29
+#: manage/templates/manage/products/tabs/_variants_local_property_option.html:36
 msgid "Undo"
 msgstr "Отменить"
 
 #: manage/templates/manage/criteria/criteria_modal.html:21
 #: manage/templates/manage/manufacturers/move_products.html:22
 #: manage/templates/manage/products/tabs/_images.html:13
-#: manage/templates/manage/products/tabs/_variants.html:197
 #: manage/templates/manage/snippets/save_pill.html:17
 #: manage/templates/manage/voucher/add_voucher_group.html:10
 msgctxt "button"
@@ -3478,7 +3461,6 @@ msgid "Toggle all"
 msgstr "Выбрать все"
 
 #: manage/templates/manage/images/tabs/_list.html:110
-#: manage/templates/manage/products/tabs/_variants.html:198
 msgid "Delete selected"
 msgstr "Удалить выбранные"
 
@@ -3901,6 +3883,10 @@ msgstr "Правка"
 #: manage/templates/manage/portlets/portlet_row.html:38
 #: manage/templates/manage/products/tabs/_categories.html:15
 #: manage/templates/manage/products/tabs/_property_group_row.html:23
+#: manage/templates/manage/products/tabs/_variant_row.html:73
+#: manage/templates/manage/products/tabs/_variants.html:134
+#: manage/templates/manage/products/tabs/_variants_local_property.html:28
+#: manage/templates/manage/products/tabs/_variants_local_property_option.html:35
 msgid "Remove"
 msgstr "Убрать"
 
@@ -4121,6 +4107,7 @@ msgid "no stored values"
 msgstr "нет сохранённых значений"
 
 #: manage/templates/manage/products/remove_property_group.html:26
+#: manage/templates/manage/products/tabs/_variants.html:129
 msgid "Save and remove"
 msgstr "Сохранить и удалить"
 
@@ -4270,8 +4257,16 @@ msgid "Property values"
 msgstr "Значения свойств"
 
 #: manage/templates/manage/products/tabs/_properties.html:82
-msgid "Please go to the variants to assign property values."
-msgstr "Значения свойств назначаются в вариантах."
+msgid ""
+"This product has variants. Enter the values of its properties for each "
+"variant, on its tab “Properties”."
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_properties.html:84
+#, fuzzy
+#| msgid "No variants"
+msgid "To the variants"
+msgstr "Нет вариантов"
 
 #: manage/templates/manage/products/tabs/_property_group_results.html:21
 #, python-format
@@ -4328,84 +4323,95 @@ msgstr "Доставка"
 msgid "Packing"
 msgstr "Упаковка"
 
-#: manage/templates/manage/products/tabs/_variants.html:8
-msgid "Local properties"
-msgstr "Локальные свойства"
+#: manage/templates/manage/products/tabs/_variant_row.html:9
+#, python-format
+msgid "Variant „%(name)s“"
+msgstr ""
 
-#: manage/templates/manage/products/tabs/_variants.html:13
-msgid "New property name"
-msgstr "Название нового свойства"
+#: manage/templates/manage/products/tabs/_variant_row.html:21
+#, fuzzy
+#| msgid "Move criterion (Alt+Arrow up/down)"
+msgid "Move variant (Alt+Arrow up/down)"
+msgstr "Переместить критерий (Alt+стрелка вверх/вниз)"
 
-#: manage/templates/manage/products/tabs/_variants.html:15
-msgid "Add property"
-msgstr "Добавить свойство"
-
-#: manage/templates/manage/products/tabs/_variants.html:28
-msgid "Up"
-msgstr "Вверх"
-
-#: manage/templates/manage/products/tabs/_variants.html:35
-msgid "Down"
-msgstr "Вниз"
-
-#: manage/templates/manage/products/tabs/_variants.html:37
-msgid "Do you really want to delete this property and all its options?"
-msgstr "Вы действительно хотите удалить это свойство и все его опции?"
-
-#: manage/templates/manage/products/tabs/_variants.html:41
-#: manage/templates/manage/products/tabs/_variants.html:53
-#: manage/templates/manage/voucher/delete_vouchers.html:23
-msgid "Delete"
-msgstr "Удалить"
-
-#: manage/templates/manage/products/tabs/_variants.html:49
-#: manage/templates/manage/properties/property.html:288
-msgid "Do you really want to delete this option?"
-msgstr "Вы действительно хотите удалить эту опцию?"
-
-#: manage/templates/manage/products/tabs/_variants.html:57
-msgid "No options."
-msgstr "Нет опций."
-
-#: manage/templates/manage/products/tabs/_variants.html:64
-msgid "Comma separated option names"
-msgstr "Названия опций через запятую"
-
-#: manage/templates/manage/products/tabs/_variants.html:65
-msgid "Add option"
-msgstr "Добавить опцию"
-
-#: manage/templates/manage/products/tabs/_variants.html:78
-msgid "Add Variants"
-msgstr "Добавить варианты"
-
-#: manage/templates/manage/products/tabs/_variants.html:99
-msgid "Add variants"
-msgstr "Добавить варианты"
-
-#: manage/templates/manage/products/tabs/_variants.html:148
+#: manage/templates/manage/products/tabs/_variant_row.html:30
 msgid "Manage"
 msgstr "Управление"
 
-#: manage/templates/manage/products/tabs/_variants.html:151
+#: manage/templates/manage/products/tabs/_variant_row.html:33
 msgid "View product"
 msgstr "Открыть товар"
 
-#: manage/templates/manage/products/tabs/_variants.html:192
+#: manage/templates/manage/products/tabs/_variants.html:17
+msgid "Local properties"
+msgstr "Локальные свойства"
+
+#: manage/templates/manage/products/tabs/_variants.html:20
+msgid "New property name"
+msgstr "Название нового свойства"
+
+#: manage/templates/manage/products/tabs/_variants.html:21
+msgid "Add property"
+msgstr "Добавить свойство"
+
+#: manage/templates/manage/products/tabs/_variants.html:32
+msgid "Add Variants"
+msgstr "Добавить варианты"
+
+#: manage/templates/manage/products/tabs/_variants.html:54
+msgid "Add variants"
+msgstr "Добавить варианты"
+
+#: manage/templates/manage/products/tabs/_variants.html:92
 msgid "No variants"
 msgstr "Нет вариантов"
 
-#: manage/templates/manage/products/tabs/_variants.html:216
-msgid "Change category variant"
-msgstr "Изменить вариант категории"
-
-#: manage/templates/manage/products/tabs/_variants.html:222
+#: manage/templates/manage/products/tabs/_variants.html:104
 msgid "Display type"
 msgstr "Тип отображения"
 
-#: manage/templates/manage/products/tabs/_variants.html:227
-msgid "Change variant display type"
-msgstr "Изменить тип отображения варианта"
+#: manage/templates/manage/products/tabs/_variants.html:125
+#, fuzzy
+#| msgid "Save and delete"
+msgid "Saving deletes:"
+msgstr "Сохранить и удалить"
+
+#: manage/templates/manage/products/tabs/_variants_local_property.html:9
+#, python-format
+msgid "Property „%(name)s“ and its options"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_variants_local_property.html:16
+#, fuzzy
+#| msgid "Move criterion (Alt+Arrow up/down)"
+msgid "Move property (Alt+Arrow up/down)"
+msgstr "Переместить критерий (Alt+стрелка вверх/вниз)"
+
+#: manage/templates/manage/products/tabs/_variants_local_property.html:21
+#, fuzzy
+#| msgid "New property name"
+msgid "Property name"
+msgstr "Название нового свойства"
+
+#: manage/templates/manage/products/tabs/_variants_local_property.html:44
+#: manage/templates/manage/products/tabs/_variants_local_property.html:45
+msgid "Comma separated option names"
+msgstr "Названия опций через запятую"
+
+#: manage/templates/manage/products/tabs/_variants_local_property.html:46
+msgid "Add option"
+msgstr "Добавить опцию"
+
+#: manage/templates/manage/products/tabs/_variants_local_property_option.html:9
+#, python-format
+msgid "Option „%(name)s“ of „%(property)s“"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_variants_local_property_option.html:21
+#, fuzzy
+#| msgid "Move criterion (Alt+Arrow up/down)"
+msgid "Move option (Alt+Arrow up/down)"
+msgstr "Переместить критерий (Alt+стрелка вверх/вниз)"
 
 #: manage/templates/manage/properties/add_property.html:4
 #: manage/templates/manage/properties/add_property.html:15
@@ -4549,6 +4555,10 @@ msgstr "Сохранить опцию"
 #: manage/templates/manage/properties/property.html:286
 msgid "Delete option"
 msgstr "Удалить опцию"
+
+#: manage/templates/manage/properties/property.html:288
+msgid "Do you really want to delete this option?"
+msgstr "Вы действительно хотите удалить эту опцию?"
 
 #: manage/templates/manage/properties/property.html:299
 msgid "No options defined yet. Add options above."
@@ -5092,6 +5102,10 @@ msgid_plural "%(counter)s of them have already been used."
 msgstr[0] "Удалено сертификатов: %(count)d."
 msgstr[1] "Удалено сертификатов: %(count)d."
 msgstr[2] "Удалено сертификатов: %(count)d."
+
+#: manage/templates/manage/voucher/delete_vouchers.html:23
+msgid "Delete"
+msgstr "Удалить"
 
 #: manage/templates/manage/voucher/delete_vouchers.html:31
 #, fuzzy
@@ -5878,6 +5892,51 @@ msgid ""
 "with an address."
 msgstr ""
 "Введите URL (https://…), путь в магазине (/page/…) или «mailto:» с адресом."
+
+#~ msgid "Variants have been deleted."
+#~ msgstr "Варианты удалены."
+
+#~ msgid "Sub type has been saved."
+#~ msgstr "Подтип сохранён."
+
+#~ msgid "Category variant has been saved."
+#~ msgstr "Вариант категории сохранён."
+
+#~ msgid "Variants have been added."
+#~ msgstr "Варианты добавлены."
+
+#~ msgid "Property has been added."
+#~ msgstr "Свойство добавлено."
+
+#~ msgid "Invalid data. Correct it and try again."
+#~ msgstr "Недопустимые данные. Исправьте их и попробуйте снова."
+
+#~ msgid "Invalid property."
+#~ msgstr "Недопустимое свойство."
+
+#~ msgid "Option has been deleted."
+#~ msgstr "Опция удалена."
+
+#~ msgid "Please go to the variants to assign property values."
+#~ msgstr "Значения свойств назначаются в вариантах."
+
+#~ msgid "Up"
+#~ msgstr "Вверх"
+
+#~ msgid "Down"
+#~ msgstr "Вниз"
+
+#~ msgid "Do you really want to delete this property and all its options?"
+#~ msgstr "Вы действительно хотите удалить это свойство и все его опции?"
+
+#~ msgid "No options."
+#~ msgstr "Нет опций."
+
+#~ msgid "Change category variant"
+#~ msgstr "Изменить вариант категории"
+
+#~ msgid "Change variant display type"
+#~ msgstr "Изменить тип отображения варианта"
 
 #~ msgid "Do you really want to resend this order?"
 #~ msgstr "Вы действительно хотите отправить этот заказ ещё раз?"
