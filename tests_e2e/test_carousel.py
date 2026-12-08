@@ -170,3 +170,11 @@ def test_autoplay_pauses_while_the_keyboard_focus_is_in_the_carousel(open_carous
 def test_autoplay_is_off_for_visitors_who_prefer_reduced_motion(open_carousel: Callable[..., Page]) -> None:
     page = open_carousel(reduced_motion="reduce", autoplay=True)
     assert page.evaluate("document.querySelector('.carousel').swiper.autoplay.running") is False
+
+
+def test_screen_reader_labels_are_in_the_shops_language(open_carousel: Callable[..., Page]) -> None:
+    page = open_carousel(language="de")
+    assert page.locator(".swiper-button-next").get_attribute("aria-label") == "Nächstes Bild"
+    assert page.locator(".swiper-button-prev").get_attribute("aria-label") == "Vorheriges Bild"
+    assert page.locator(".swiper-pagination-bullet").nth(1).get_attribute("aria-label") == "Zu Bild 2"
+    assert page.locator(".swiper-slide-active").get_attribute("aria-label") == "1 von 2"

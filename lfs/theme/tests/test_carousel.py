@@ -4,6 +4,7 @@ import re
 from types import SimpleNamespace
 
 from django.template.loader import render_to_string
+from django.utils import translation
 
 
 def slide(link: str = "", text: str = "On stock") -> SimpleNamespace:
@@ -35,3 +36,12 @@ def test_arrows_and_bullets_are_one_row_below_the_slides():
     assert controls is not None
     classes = re.findall(r'class="(swiper-[a-z-]+)"', controls.group(1))
     assert classes == ["swiper-button-prev", "swiper-pagination", "swiper-button-next"]
+
+
+def test_screen_reader_labels_are_translated():
+    with translation.override("de"):
+        html = render_to_string("lfs_carousel/carousel.html", {"items": [slide()]})
+    assert 'data-prev-slide-message="Vorheriges Bild"' in html
+    assert 'data-next-slide-message="Nächstes Bild"' in html
+    assert 'data-pagination-bullet-message="Zu Bild {{index}}"' in html
+    assert 'data-slide-label-message="{{index}} von {{slidesLength}}"' in html
