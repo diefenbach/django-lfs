@@ -16,7 +16,7 @@ from django.utils.translation import ngettext
 import lfs.catalog.utils
 from lfs.catalog.models import Product
 from lfs.catalog.settings import PRODUCT_WITH_VARIANTS, VARIANT
-from lfs.core.utils import lfs_pagination
+from lfs.core.utils import get_default_shop, lfs_pagination
 
 SEARCH_FIELDS = ("name", "short_description", "description", "manufacturer__name", "sku_manufacturer")
 # Longer search terms are cut: no product text needs more, and SQLite refuses LIKE patterns over 50,000 bytes.
@@ -85,7 +85,7 @@ def livesearch(request: HttpRequest, template_name: str = "lfs/search/livesearch
 
 def search(request: HttpRequest, template_name: str = "lfs/search/search_results.html") -> HttpResponse:
     """Returns the search result according to given query (via get request, cut to MAX_QUERY_LENGTH characters)
-    ordered by the globally set sorting.
+    ordered by the globally set sorting, page ``start`` of it with the shop's product rows × cols per page.
     """
     q = request.GET.get("q", "")[:MAX_QUERY_LENGTH]
 
@@ -110,8 +110,9 @@ def search(request: HttpRequest, template_name: str = "lfs/search/search_results
     sorting = request.session.get("sorting") or getattr(settings, "LFS_PRODUCTS_SORTING", "effective_price")
     products = products.order_by(sorting)
 
-    # prepare paginator
-    paginator = Paginator(products, 10)
+    # A page holds as many products as a category of the shop's format.
+    shop = get_default_shop(request)
+    paginator = Paginator(products, shop.product_rows * shop.product_cols)
 
     try:
         current_page = paginator.page(start)

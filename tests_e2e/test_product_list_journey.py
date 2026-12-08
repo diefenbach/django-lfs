@@ -1,5 +1,6 @@
 """A visitor scrolls through a product list: the next pages load by themselves twice, then on a click; on a category
-the address follows the page in view, so a reload or the way back from a product lands where the visitor was."""
+the address follows the page in view, so a reload or the way back from a product lands where the visitor was. The
+search loads the same way but keeps its address."""
 
 import re
 
@@ -92,3 +93,13 @@ def test_back_from_a_product_lands_at_that_product(visitor_page: Page, fences) -
 
     expect(visitor_page).to_have_url(re.compile(r"/category-fences/\?start=3$"))
     expect(visitor_page.get_by_role("link", name="Fence 30")).to_be_in_viewport()
+
+
+def test_the_search_loads_the_same_way_and_keeps_its_address(visitor_page: Page, fences) -> None:
+    visitor_page.goto("/search/?q=fence")
+    expect(products(visitor_page)).to_have_count(PER_PAGE)
+
+    scroll_to_the_end(visitor_page)
+    scroll_to_the_end(visitor_page)
+    expect(products(visitor_page)).to_have_count(3 * PER_PAGE)
+    expect(visitor_page).to_have_url(re.compile(r"/search/\?q=fence$"))

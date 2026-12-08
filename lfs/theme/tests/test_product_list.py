@@ -1,6 +1,7 @@
 """Product lists of categories and manufacturers load page by page (load_more.html, product_list.js) instead of showing
 page numbers: a page opened by its address (?start=N) shows the pages before it too, a request of product_list.js
-(header X-LFS-Product-List) gets the products of that page only, and the end of the list counts what was seen."""
+(header X-LFS-Product-List) gets the products of that page only, and the end of the list counts what was seen. The
+search loads the same way, one page per address, with the shop's rows and columns per page."""
 
 import re
 
@@ -9,6 +10,7 @@ from django.core.management import call_command
 from django.urls import reverse
 
 from lfs.catalog.models import Category, Product
+from lfs.core.models import Shop
 from lfs.manufacturer.models import Manufacturer
 
 pytestmark = pytest.mark.django_db
@@ -148,3 +150,33 @@ class TestManufacturer:
 
         assert response.status_code == 200
         assert listed(response)
+
+
+class TestSearch:
+    @pytest.fixture
+    def two_by_two(self, fences):
+        """The shop shows two rows of two products per page; the search has no format of its own."""
+        Shop.objects.update(product_rows=2, product_cols=2)
+
+    def search(self, client, start=None):
+        params = {"q": "fence"} if start is None else {"q": "fence", "start": start}
+        return client.get(reverse("lfs_search"), params)
+
+    def test_a_page_has_as_many_products_as_the_shops_rows_and_columns(self, client, two_by_two):
+        response = self.search(client)
+
+        assert [name for _, name in listed(response)] == [f"Fence {i:02d}" for i in range(4)]
+        assert "You have seen 4 of 13 products" in response.content.decode()
+        assert next_link(response) == "/search/?start=2&amp;q=fence"
+
+    def test_a_later_page_shows_only_its_products_and_keeps_the_address(self, client, two_by_two):
+        response = self.search(client, start=2)
+
+        assert [name for _, name in listed(response)] == [f"Fence {i:02d}" for i in range(4, 8)]
+        assert "data-follow-address" not in response.content.decode()
+
+    def test_the_last_page_has_no_count_and_no_link(self, client, two_by_two):
+        response = self.search(client, start=4)
+
+        assert [name for _, name in listed(response)] == ["Fence 12"]
+        assert "data-load-more" not in response.content.decode()
