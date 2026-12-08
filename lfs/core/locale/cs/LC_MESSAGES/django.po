@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lfstheme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 01:22+0100\n"
+"POT-Creation-Date: 2026-12-08 10:03+0100\n"
 "PO-Revision-Date: 2013-11-23 16:22+0100\n"
 "Last-Translator: Radim Novotny <novotny.radim@gmail.com>\n"
 "Language-Team: Czech <info@dms4u.cz>\n"
@@ -206,7 +206,7 @@ msgstr "Zvolte platnou možnost pro %(name)s."
 #: catalog/models.py:174 catalog/models.py:634 catalog/models.py:2304
 #: catalog/models.py:2404 catalog/models.py:2597 catalog/models.py:2806
 #: discounts/models.py:49 manage/customers/forms.py:9
-#: manage/products/forms.py:33 manage/reviews/forms.py:9
+#: manage/products/forms.py:34 manage/reviews/forms.py:9
 #: manage/templates/manage/categories/delete_category.html:19
 #: manage/templates/manage/customers/customer_list.html:102
 #: manage/templates/manage/delivery_times/delete_delivery_time.html:19
@@ -218,13 +218,15 @@ msgstr "Zvolte platnou možnost pro %(name)s."
 #: manage/templates/manage/products/product_list.html:53
 #: manage/templates/manage/products/tabs/_data.html:42
 #: manage/templates/manage/products/tabs/_variants.html:129
+#: manage/templates/manage/properties/_new_option_row.html:8
+#: manage/templates/manage/properties/_options.html:19
+#: manage/templates/manage/properties/_options.html:30
 #: manage/templates/manage/properties/delete_property.html:19
-#: manage/templates/manage/properties/property.html:226
+#: manage/templates/manage/properties/tabs/_property_groups.html:41
+#: manage/templates/manage/properties/tabs/_property_groups.html:69
 #: manage/templates/manage/property_groups/delete_property_group.html:19
-#: manage/templates/manage/property_groups/tabs/_assigned_products.html:26
-#: manage/templates/manage/property_groups/tabs/_assigned_properties.html:30
-#: manage/templates/manage/property_groups/tabs/_available_products.html:28
-#: manage/templates/manage/property_groups/tabs/_available_properties.html:28
+#: manage/templates/manage/property_groups/tabs/_properties.html:68
+#: manage/templates/manage/property_groups/tabs/_properties.html:107
 #: manage/templates/manage/review_mails/review_mails.html:82
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:19
 #: manage/templates/manage/snippets/product_list_offered.html:20
@@ -353,7 +355,6 @@ msgid "Meta description"
 msgstr "Meta popis"
 
 #: catalog/models.py:224
-#: manage/templates/manage/property_groups/tabs/_products.html:35
 msgid "Category"
 msgstr "Kategorie"
 
@@ -375,12 +376,10 @@ msgstr "Jméno produktu"
 msgid "The unique last part of the Product's URL."
 msgstr "Unikátní poslední část URL produktu."
 
-#: catalog/models.py:639 discounts/models.py:54 manage/products/forms.py:37
-#: manage/products/forms.py:38 manage/templates/manage/orders/order.html:264
+#: catalog/models.py:639 discounts/models.py:54 manage/products/forms.py:38
+#: manage/products/forms.py:39 manage/templates/manage/orders/order.html:264
 #: manage/templates/manage/products/delete_product.html:22
 #: manage/templates/manage/products/product_list.html:54
-#: manage/templates/manage/property_groups/tabs/_assigned_products.html:27
-#: manage/templates/manage/property_groups/tabs/_available_products.html:29
 #: manage/templates/manage/snippets/product_list_offered.html:21
 #: manage/templates/manage/snippets/product_list_picked.html:31
 msgid "SKU"
@@ -399,7 +398,10 @@ msgstr "Unikátní číslo produktu"
 #: manage/templates/manage/products/delete_product.html:25
 #: manage/templates/manage/products/product_list.html:57
 #: manage/templates/manage/products/tabs/_variants.html:136
-#: manage/templates/manage/properties/property.html:227
+#: manage/templates/manage/properties/_new_option_row.html:9
+#: manage/templates/manage/properties/_options.html:20
+#: manage/templates/manage/properties/_options.html:35
+#: manage/templates/manage/properties/_options.html:60
 #: manage/templates/manage/review_mails/review_mails.html:86
 #: manage/templates/manage/shipping_methods/tabs/_prices.html:28
 #: order/models.py:72 payment/models.py:76 payment/models.py:125
@@ -441,7 +443,7 @@ msgstr "Produkt v akci"
 msgid "For sale price"
 msgstr "Akční cena"
 
-#: catalog/models.py:677 discounts/models.py:50 manage/products/forms.py:56
+#: catalog/models.py:677 discounts/models.py:50 manage/products/forms.py:57
 #: manage/reviews/forms.py:16 manage/reviews/forms.py:19
 #: manage/reviews/forms.py:31
 #: manage/templates/manage/actions/delete_action.html:25
@@ -452,8 +454,6 @@ msgstr "Akční cena"
 #: manage/templates/manage/products/_product_rows.html:56
 #: manage/templates/manage/products/delete_product.html:34
 #: manage/templates/manage/products/tabs/_variants.html:120
-#: manage/templates/manage/property_groups/tabs/_assigned_products.html:28
-#: manage/templates/manage/property_groups/tabs/_available_products.html:30
 #: manage/templates/manage/reviews/review_list.html:93
 #: manage/templates/manage/reviews/tabs/_data.html:47
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:22
@@ -624,7 +624,7 @@ msgstr "Aktuální výpočet ceny"
 msgid "Price Calculation"
 msgstr "Výpočet ceny"
 
-#: catalog/models.py:768 manage/products/forms.py:279
+#: catalog/models.py:768 manage/products/forms.py:281
 #: manage/products/forms.py:363
 msgid "Active base price"
 msgstr "Zobrazit základní cenu"
@@ -677,7 +677,7 @@ msgstr "Jednotka"
 msgid "Display on product"
 msgstr "Zobrazit u produktu"
 
-#: catalog/models.py:2419 manage/products/forms.py:113
+#: catalog/models.py:2419 manage/products/forms.py:114
 msgid "Local"
 msgstr "Lokální"
 
@@ -701,17 +701,17 @@ msgstr "Konfigurovatelné"
 #: manage/templates/manage/criteria/criteria_table.html:26
 #: manage/templates/manage/products/product_list.html:55
 #: manage/templates/manage/properties/delete_property.html:22
-#: manage/templates/manage/property_groups/tabs/_assigned_properties.html:31
-#: manage/templates/manage/property_groups/tabs/_available_properties.html:29
+#: manage/templates/manage/property_groups/tabs/_properties.html:69
+#: manage/templates/manage/property_groups/tabs/_properties.html:108
 #: payment/models.py:82
 msgid "Type"
 msgstr "Typ"
 
-#: catalog/models.py:2425 manage/templates/manage/properties/property.html:188
+#: catalog/models.py:2425 manage/templates/manage/properties/property.html:189
 msgid "Display price"
 msgstr "Zobrazit cenu"
 
-#: catalog/models.py:2426 manage/templates/manage/properties/property.html:195
+#: catalog/models.py:2426 manage/templates/manage/properties/property.html:196
 msgid "Add price"
 msgstr "Navýšit cenu"
 
@@ -733,7 +733,6 @@ msgstr "Počet desetinných míst"
 
 #: catalog/models.py:2434
 #: manage/templates/manage/properties/delete_property.html:25
-#: manage/templates/manage/property_groups/tabs/_available_properties.html:30
 msgid "Required"
 msgstr "Vyžadováno"
 
@@ -744,9 +743,10 @@ msgstr "Typ kroku"
 #: catalog/models.py:2444 manage/products/views.py:176
 #: manage/templates/manage/base.html:90 manage/templates/manage/base.html:93
 #: manage/templates/manage/properties/property.html:11
-#: manage/templates/manage/properties/property.html:90
+#: manage/templates/manage/properties/property.html:91
 #: manage/templates/manage/property_groups/delete_property_group.html:22
 #: manage/templates/manage/property_groups/property_group.html:53
+#: manage/templates/manage/property_groups/tabs/_properties.html:60
 msgid "Properties"
 msgstr "Vlastnosti"
 
@@ -868,7 +868,6 @@ msgid "List"
 msgstr "Seznam"
 
 #: catalog/settings.py:64
-#: manage/templates/manage/property_groups/tabs/_properties.html:48
 msgid "Select"
 msgstr "Výběr"
 
@@ -960,15 +959,15 @@ msgstr "Název vzestupně"
 msgid "Name descending"
 msgstr "Název sestupně"
 
-#: catalog/views.py:62 catalog/views.py:198
+#: catalog/views.py:65 catalog/views.py:201
 msgid "The product has been changed according to your selection."
 msgstr "Nastavení produktu bylo změněno podle vašeho výběru"
 
-#: catalog/views.py:167
+#: catalog/views.py:170
 msgid "Price has been changed according to your selection."
 msgstr "Cena byla změněna podle vašeho výběru"
 
-#: catalog/views.py:195 catalog/views.py:865
+#: catalog/views.py:198 catalog/views.py:915
 msgid "The chosen combination of properties is not deliverable."
 msgstr "Vybraná kombinace vlastností není dostupná"
 
@@ -1121,7 +1120,7 @@ msgid "Is not"
 msgstr "není"
 
 #: customer/forms.py:34 customer/forms.py:78 manage/products/forms.py:323
-#: manage/products/forms.py:400
+#: manage/products/forms.py:398
 msgid "This field is required."
 msgstr "Pole je povinné"
 
@@ -1196,7 +1195,6 @@ msgid "Owner"
 msgstr "Majitel"
 
 #: customer/models.py:232
-#: manage/templates/manage/property_groups/tabs/_properties.html:47
 #: manage/templates/manage/voucher/tabs/_vouchers.html:88
 msgid "Number"
 msgstr "Číslo"
@@ -1483,7 +1481,7 @@ msgstr "Otevřené objednávky"
 msgid "Reviews to moderate"
 msgstr "Hodnocení ke schválení"
 
-#: manage/dashboard/tiles.py:158 manage/products/forms.py:64
+#: manage/dashboard/tiles.py:158 manage/products/forms.py:65
 msgid "Out of stock"
 msgstr "Není skladem"
 
@@ -1796,78 +1794,78 @@ msgstr "Daň byla přidána"
 msgid "Tax has been deleted."
 msgstr "Daň byla smazána"
 
-#: manage/products/forms.py:32 order/models.py:174
+#: manage/products/forms.py:33 order/models.py:174
 msgid "Product name"
 msgstr "Název"
 
-#: manage/products/forms.py:42 other_translations.py:9
+#: manage/products/forms.py:43 other_translations.py:9
 msgid "All Producttypes"
 msgstr "Všechny typy produktů"
 
-#: manage/products/forms.py:44
+#: manage/products/forms.py:45
 msgid "Product Type"
 msgstr "Typ produktu"
 
-#: manage/products/forms.py:50 manage/shop/forms.py:82 shipping/models.py:84
+#: manage/products/forms.py:51 manage/shop/forms.py:82 shipping/models.py:84
 msgid "Price Calculator"
 msgstr "Výpočet ceny"
 
-#: manage/products/forms.py:55
+#: manage/products/forms.py:56
 msgid "All Status"
 msgstr "Všechny stavy"
 
-#: manage/products/forms.py:57 manage/reviews/forms.py:20
+#: manage/products/forms.py:58 manage/reviews/forms.py:20
 #: manage/templates/manage/products/_product_rows.html:58 voucher/models.py:32
 msgid "Inactive"
 msgstr "Neaktivní"
 
-#: manage/products/forms.py:60
+#: manage/products/forms.py:61
 #: manage/templates/manage/orders/delete_order.html:31
 #: manage/templates/manage/products/product_list.html:59
 #: manage/templates/manage/voucher/tabs/_vouchers.html:93
 msgid "Status"
 msgstr "Stav"
 
-#: manage/products/forms.py:64
+#: manage/products/forms.py:65
 msgid "All stock"
 msgstr "Všechny zásoby"
 
-#: manage/products/forms.py:66 manage/products/views.py:179
+#: manage/products/forms.py:67 manage/products/views.py:179
 #: manage/templates/manage/products/product_list.html:58
 msgid "Stock"
 msgstr "Sklad"
 
-#: manage/products/forms.py:76 other_translations.py:8
+#: manage/products/forms.py:77 other_translations.py:8
 msgid "All Calculators"
 msgstr "Všechny výpočty ceny"
 
-#: manage/products/forms.py:115 manage/reviews/forms.py:18
+#: manage/products/forms.py:116 manage/reviews/forms.py:18
 #: manage/templates/manage/products/tabs/_variants.html:88
 #: manage/templates/manage/properties/property.html:40
 #: manage/templates/manage/property_groups/property_group.html:40
 msgid "All"
 msgstr "Vše"
 
-#: manage/products/forms.py:285
+#: manage/products/forms.py:288
 msgctxt "Product"
 msgid "Type"
 msgstr "Typ"
 
-#: manage/products/forms.py:406
+#: manage/products/forms.py:404
 msgid "Page"
 msgstr "Stránka"
 
-#: manage/products/forms.py:493
+#: manage/products/forms.py:486
 #: manage/templates/manage/products/tabs/_seo.html:8
 msgid "Meta Title"
 msgstr "Meta titulek"
 
-#: manage/products/forms.py:502
+#: manage/products/forms.py:495
 #: manage/templates/manage/products/tabs/_seo.html:38
 msgid "Meta Keywords"
 msgstr "Meta klíčová slova"
 
-#: manage/products/forms.py:511
+#: manage/products/forms.py:504
 #: manage/templates/manage/products/tabs/_seo.html:68
 msgid "Meta Description"
 msgstr "Meta popis"
@@ -2000,11 +1998,11 @@ msgstr "Neplatná data. Opravte je a zkuste to znovu."
 msgid "Invalid property."
 msgstr "Neplatná vlastnost."
 
-#: manage/products/views.py:994 manage/properties/views.py:210
+#: manage/products/views.py:994 manage/properties/views.py:243
 msgid "Property has been deleted."
 msgstr "Vlastnost byla smazána."
 
-#: manage/products/views.py:1018 manage/properties/views.py:259
+#: manage/products/views.py:1018
 msgid "Option has been added."
 msgstr "Volba přidána"
 
@@ -2051,7 +2049,7 @@ msgstr "Zobrazené hodnoty"
 msgid "Removing a property group must be confirmed. Nothing has been saved."
 msgstr "Odebrání skupiny vlastností je nutné potvrdit. Nic nebylo uloženo."
 
-#: manage/products/views.py:1574 manage/property_groups/views.py:358
+#: manage/products/views.py:1574
 msgid "Properties have been updated."
 msgstr "Vlastnosti byly aktualizovány"
 
@@ -2059,59 +2057,71 @@ msgstr "Vlastnosti byly aktualizovány"
 msgid "Invalid filter data."
 msgstr "Neplatná data filtru."
 
-#: manage/properties/views.py:154
+#: manage/properties/views.py:187
 msgid "Property has been saved."
 msgstr "Vlastnost byla uložena."
 
-#: manage/properties/views.py:171
+#: manage/properties/views.py:204
 msgid "Property has been created."
 msgstr "Vlastnost byla vytvořena."
 
-#: manage/properties/views.py:261
-msgid "Option could not be added. Name is required."
-msgstr "Možnost se nepodařilo přidat. Název je povinný."
+#: manage/properties/views.py:310
+msgid "The price of an option must be a number."
+msgstr ""
 
-#: manage/properties/views.py:287
-msgid "Option not found."
-msgstr "Možnost nenalezena."
+#: manage/properties/views.py:323 manage/properties/views.py:327
+#, fuzzy
+#| msgid "No options."
+msgid "Unknown option."
+msgstr "Žádné možnosti."
 
-#: manage/properties/views.py:305
-msgid "Option has been updated."
-msgstr "Možnost byla aktualizována."
+#: manage/properties/views.py:329
+#, fuzzy
+#| msgid "Removing a property group must be confirmed. Nothing has been saved."
+msgid "Removing options must be confirmed. Nothing has been saved."
+msgstr "Odebrání skupiny vlastností je nutné potvrdit. Nic nebylo uloženo."
 
-#: manage/properties/views.py:307
-msgid "Option could not be updated. Name is required."
-msgstr "Možnost se nepodařilo aktualizovat. Název je povinný."
+#: manage/properties/views.py:339 manage/properties/views.py:344
+msgid "An option needs a name."
+msgstr ""
 
-#: manage/property_groups/views.py:157
+#: manage/properties/views.py:420
+#, fuzzy
+#| msgid "The products of the category have been saved."
+msgid "The property groups of the property have been saved."
+msgstr "Produkty kategorie byly uloženy."
+
+#: manage/property_groups/views.py:172
 msgid "Property group has been saved."
 msgstr "Skupina vlastností byla uložena"
 
-#: manage/property_groups/views.py:200
-msgid "Products have been assigned."
-msgstr "Produkty byly přiřazeny"
+#: manage/property_groups/views.py:204
+#, fuzzy
+#| msgid "The products of the category have been saved."
+msgid "The products of the property group have been saved."
+msgstr "Produkty kategorie byly uloženy."
 
-#: manage/property_groups/views.py:223
-msgid "Products have been removed."
-msgstr "Produkty byly odebrány"
+#: manage/property_groups/views.py:221
+#, fuzzy
+#| msgid "Products of this category"
+msgid "Products of this property group"
+msgstr "Produkty této kategorie"
 
-#: manage/property_groups/views.py:345
-msgid "Properties have been assigned."
-msgstr "Vlastnosti byly přiřazeny"
+#: manage/property_groups/views.py:252
+#, fuzzy
+#| msgid "The products of the category have been saved."
+msgid "The properties of the property group have been saved."
+msgstr "Produkty kategorie byly uloženy."
 
-#: manage/property_groups/views.py:379
-msgid "Properties have been removed."
-msgstr "Vlastnosti byly odebrány"
-
-#: manage/property_groups/views.py:436
+#: manage/property_groups/views.py:373
 msgid "Property group has been created."
 msgstr "Skupina vlastností byla vytvořena."
 
-#: manage/property_groups/views.py:470
+#: manage/property_groups/views.py:407
 msgid "Property group has been deleted."
 msgstr "Skupina vlastností byla smazána"
 
-#: manage/property_groups/views.py:498
+#: manage/property_groups/views.py:428
 msgid "The Property groups have been sorted."
 msgstr "Skupiny vlastností byly seřazeny."
 
@@ -2272,6 +2282,11 @@ msgstr "Statický blok byl vytvořen."
 msgid "Static block has been deleted."
 msgstr "Statický blok byl smazán"
 
+#: manage/templates/manage/_back_to_product.html:6
+#, python-format
+msgid "Back to %(name)s"
+msgstr "Zpět na %(name)s"
+
 #: manage/templates/manage/actions/action.html:9
 #: manage/templates/manage/actions/action.html:47
 #: manage/templates/manage/base.html:67
@@ -2359,6 +2374,7 @@ msgstr "Přidat akci"
 #: manage/templates/manage/properties/delete_property.html:45
 #: manage/templates/manage/property_groups/add_property_group.html:12
 #: manage/templates/manage/property_groups/delete_property_group.html:36
+#: manage/templates/manage/property_groups/remove_confirm.html:71
 #: manage/templates/manage/reviews/delete_review.html:47
 #: manage/templates/manage/shipping_methods/add_shipping_method.html:19
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:46
@@ -2495,8 +2511,9 @@ msgid "Products Overview"
 msgstr "Přehled produktů"
 
 #: manage/templates/manage/base.html:94
+#: manage/templates/manage/properties/tabs/_property_groups.html:33
 #: manage/templates/manage/property_groups/property_group.html:11
-#: manage/templates/manage/property_groups/property_group.html:69
+#: manage/templates/manage/property_groups/property_group.html:70
 msgid "Property Groups"
 msgstr "Skupiny vlastností"
 
@@ -2874,6 +2891,9 @@ msgstr "Přesunout podmínku (Alt+šipka nahoru/dolů)"
 #: manage/templates/manage/criteria/base.html:90
 #: manage/templates/manage/portlets/portlet_row.html:24
 #: manage/templates/manage/products/tabs/_property_group_row.html:15
+#: manage/templates/manage/properties/_new_option_row.html:11
+#: manage/templates/manage/properties/tabs/_property_group_row.html:14
+#: manage/templates/manage/property_groups/tabs/_property_row.html:14
 #: manage/templates/manage/snippets/product_list_row.html:21
 msgid "New"
 msgstr "Nová"
@@ -2881,6 +2901,9 @@ msgstr "Nová"
 #: manage/templates/manage/criteria/base.html:92
 #: manage/templates/manage/portlets/portlet_row.html:28
 #: manage/templates/manage/products/tabs/_property_group_row.html:17
+#: manage/templates/manage/properties/_options.html:38
+#: manage/templates/manage/properties/tabs/_property_group_row.html:15
+#: manage/templates/manage/property_groups/tabs/_property_row.html:15
 #: manage/templates/manage/snippets/product_list_row.html:22
 msgid "Will be removed"
 msgstr "Bude odebrána"
@@ -2893,6 +2916,8 @@ msgstr "Odebrat podmínku"
 #: manage/templates/manage/criteria/base.html:98
 #: manage/templates/manage/portlets/portlet_row.html:38
 #: manage/templates/manage/products/tabs/_property_group_row.html:21
+#: manage/templates/manage/properties/_options.html:41
+#: manage/templates/manage/properties/_options.html:42
 msgid "Undo"
 msgstr "Zpět"
 
@@ -3005,11 +3030,6 @@ msgstr "Zatím nejsou žádní zákazníci."
 #: manage/templates/manage/customers/no_customers.html:15
 msgid "Back to Customers"
 msgstr "Zpět na zákazníky"
-
-#: manage/templates/manage/_back_to_product.html:6
-#, python-format
-msgid "Back to %(name)s"
-msgstr "Zpět na %(name)s"
 
 #: manage/templates/manage/customers/tabs/_data.html:8
 msgid "Customer Information"
@@ -3362,6 +3382,7 @@ msgstr "Vložit"
 
 #: manage/templates/manage/image_browser/image_browser_modal.html:44
 #: manage/templates/manage/products/_sidebar_products.html:14
+#: manage/templates/manage/property_groups/tabs/_properties.html:87
 #: manage/templates/manage/snippets/product_list_offered.html:43
 #: manage/templates/manage/snippets/product_list_picked.html:47
 msgid "Loading..."
@@ -4008,7 +4029,6 @@ msgid "Delete Product"
 msgstr "Smazat produkt"
 
 #: manage/templates/manage/products/_sidebar_products.html:8
-#: manage/templates/manage/property_groups/tabs/_available_product_rows.html:32
 #: manage/templates/manage/snippets/product_list_offered.html:32
 msgid "No products found."
 msgstr "Nebyly nalezeny žádné produkty"
@@ -4072,7 +4092,6 @@ msgid "Create Your First Product"
 msgstr "Vytvořit první produkt"
 
 #: manage/templates/manage/products/product.html:52
-#: manage/templates/manage/property_groups/tabs/_products.html:29
 #: manage/templates/manage/snippets/product_list_filters.html:26
 msgid "Search products"
 msgstr "Hledat produkty"
@@ -4110,6 +4129,7 @@ msgid "no stored values"
 msgstr "žádné uložené hodnoty"
 
 #: manage/templates/manage/products/remove_property_group.html:26
+#: manage/templates/manage/property_groups/remove_confirm.html:69
 msgid "Save and remove"
 msgstr "Uložit a odebrat"
 
@@ -4233,6 +4253,8 @@ msgid "Add property group"
 msgstr "Přidat skupinu vlastností"
 
 #: manage/templates/manage/products/tabs/_properties.html:17
+#: manage/templates/manage/properties/tabs/_property_groups.html:14
+#: manage/templates/manage/properties/tabs/_property_groups.html:22
 #: manage/templates/manage/property_groups/property_group.html:28
 msgid "Search property groups"
 msgstr "Hledat skupiny vlastností"
@@ -4349,7 +4371,6 @@ msgid "Delete"
 msgstr "Smazat"
 
 #: manage/templates/manage/products/tabs/_variants.html:49
-#: manage/templates/manage/properties/property.html:287
 msgid "Do you really want to delete this option?"
 msgstr "Opravdu chcete smazat tuto možnost?"
 
@@ -4397,15 +4418,33 @@ msgstr "Způsob zobrazení"
 msgid "Change variant display type"
 msgstr "Změnit způsob zobrazení kombinace"
 
+#: manage/templates/manage/properties/_new_option_row.html:13
+#: manage/templates/manage/properties/_options.html:41
+#: manage/templates/manage/properties/_options.html:42
+msgid "Delete option"
+msgstr "Odebrat možnost"
+
+#: manage/templates/manage/properties/_options.html:11
+msgid "Select field options"
+msgstr "Vybrat možnosti pole"
+
+#: manage/templates/manage/properties/_options.html:56
+msgid "Option name"
+msgstr "Název možnosti"
+
+#: manage/templates/manage/properties/_options.html:64
+msgid "Add"
+msgstr "Přidat"
+
 #: manage/templates/manage/properties/add_property.html:4
 #: manage/templates/manage/properties/add_property.html:15
-#: manage/templates/manage/properties/property.html:101
+#: manage/templates/manage/properties/property.html:102
 msgid "Add Property"
 msgstr "Přidat vlastnost"
 
 #: manage/templates/manage/properties/delete_property.html:4
 #: manage/templates/manage/properties/delete_property.html:41
-#: manage/templates/manage/properties/property.html:110
+#: manage/templates/manage/properties/property.html:111
 msgid "Delete Property"
 msgstr "Odebrat vlastnost"
 
@@ -4434,7 +4473,7 @@ msgid "Add Your First Property"
 msgstr "Vytvořit první vlastnost"
 
 #: manage/templates/manage/properties/property.html:28
-#: manage/templates/manage/property_groups/tabs/_properties.html:29
+#: manage/templates/manage/property_groups/tabs/_properties.html:27
 msgid "Search properties"
 msgstr "Hledat vlastnosti"
 
@@ -4492,6 +4531,7 @@ msgstr[1] "%(counter)s skupiny"
 msgstr[2] "%(counter)s skupin"
 
 #: manage/templates/manage/properties/property.html:75
+#: manage/templates/manage/property_groups/remove_confirm.html:27
 #, python-format
 msgid "%(counter)s product"
 msgid_plural "%(counter)s products"
@@ -4500,50 +4540,25 @@ msgstr[1] "%(counter)s produkty"
 msgstr[2] "%(counter)s produktů"
 
 #: manage/templates/manage/properties/property.html:79
-#: manage/templates/manage/property_groups/tabs/_available_property_rows.html:32
+#: manage/templates/manage/property_groups/tabs/_properties.html:77
 msgid "No properties found."
 msgstr "Nebyly nalezeny žádné vlastnosti."
 
-#: manage/templates/manage/properties/property.html:180
+#: manage/templates/manage/properties/property.html:181
 msgid "Field Type"
 msgstr "Typ pole"
 
-#: manage/templates/manage/properties/property.html:184
+#: manage/templates/manage/properties/property.html:185
 msgid "Select Field Properties"
 msgstr "Nastavení výběrového pole"
 
-#: manage/templates/manage/properties/property.html:201
+#: manage/templates/manage/properties/property.html:202
 msgid "Number Field Properties"
 msgstr "Nastavení číselného pole"
 
-#: manage/templates/manage/properties/property.html:210
+#: manage/templates/manage/properties/property.html:211
 msgid "Step Properties"
 msgstr "Nastavení kroků"
-
-#: manage/templates/manage/properties/property.html:221
-msgid "Select field options"
-msgstr "Vybrat možnosti pole"
-
-#: manage/templates/manage/properties/property.html:240
-msgid "Option name"
-msgstr "Název možnosti"
-
-#: manage/templates/manage/properties/property.html:252
-msgid "Add"
-msgstr "Přidat"
-
-#: manage/templates/manage/properties/property.html:279
-msgid "Save option"
-msgstr "Uložit možnost"
-
-#: manage/templates/manage/properties/property.html:284
-#: manage/templates/manage/properties/property.html:285
-msgid "Delete option"
-msgstr "Odebrat možnost"
-
-#: manage/templates/manage/properties/property.html:298
-msgid "No options defined yet. Add options above."
-msgstr "Zatím nejsou definovány žádné možnosti. Přidejte možnosti výše."
 
 #: manage/templates/manage/properties/tabs/_products.html:4
 msgid "The products that have this property through their property groups."
@@ -4554,19 +4569,35 @@ msgstr ""
 msgid "No product has this property."
 msgstr "Žádný produkt nemá tuto vlastnost."
 
-#: manage/templates/manage/properties/tabs/_property_groups.html:13
-msgid "This property is in no property group."
-msgstr "Tato vlastnost není v žádné skupině vlastností."
+#: manage/templates/manage/properties/tabs/_property_groups.html:40
+#: manage/templates/manage/properties/tabs/_property_groups.html:68
+#: manage/templates/manage/property_groups/tabs/_properties.html:67
+#: manage/templates/manage/property_groups/tabs/_properties.html:106
+#: manage/templates/manage/snippets/product_list_offered.html:19
+#: manage/templates/manage/snippets/product_list_picked.html:29
+msgid "Sort"
+msgstr "Seřadit"
+
+#: manage/templates/manage/properties/tabs/_property_groups.html:49
+#: manage/templates/manage/property_groups/property_group.html:58
+msgid "No property groups found."
+msgstr "Nebyly nalezeny žádné skupiny vlastností."
+
+#: manage/templates/manage/properties/tabs/_property_groups.html:61
+#, fuzzy
+#| msgid "Property group has been created."
+msgid "Property groups of this property"
+msgstr "Skupina vlastností byla vytvořena."
 
 #: manage/templates/manage/property_groups/add_property_group.html:4
 #: manage/templates/manage/property_groups/add_property_group.html:10
-#: manage/templates/manage/property_groups/property_group.html:80
+#: manage/templates/manage/property_groups/property_group.html:81
 msgid "Add Property Group"
 msgstr "Přidat skupinu vlastností"
 
 #: manage/templates/manage/property_groups/delete_property_group.html:4
 #: manage/templates/manage/property_groups/delete_property_group.html:32
-#: manage/templates/manage/property_groups/property_group.html:89
+#: manage/templates/manage/property_groups/property_group.html:90
 msgid "Delete Property Group"
 msgstr "Odebrat skupinu vlastností"
 
@@ -4602,105 +4633,136 @@ msgstr "Filtrovat skupiny vlastností"
 msgid "Without properties"
 msgstr "Bez vlastností"
 
-#: manage/templates/manage/property_groups/property_group.html:58
-msgid "No property groups found."
-msgstr "Nebyly nalezeny žádné skupiny vlastností."
+#: manage/templates/manage/property_groups/remove_confirm.html:10
+#, fuzzy
+#| msgid "Remove properties"
+msgid "Remove options"
+msgstr "Odebrat vlastnosti"
 
-#: manage/templates/manage/property_groups/tabs/_assigned_products.html:14
-msgid "Assigned Products"
-msgstr "Přiřazené produkty"
+#: manage/templates/manage/property_groups/remove_confirm.html:10
+#, fuzzy
+#| msgid "Remove property groups"
+msgid "Remove property from groups"
+msgstr "Odebrat skupiny vlastností"
 
-#: manage/templates/manage/property_groups/tabs/_assigned_products.html:63
-msgid "No Products Assigned"
-msgstr "Nejsou přiřazeny žádné produkty"
+#: manage/templates/manage/property_groups/remove_confirm.html:10
+msgid "Remove properties"
+msgstr "Odebrat vlastnosti"
 
-#: manage/templates/manage/property_groups/tabs/_assigned_products.html:64
-msgid ""
-"Select products from the left column to assign them to this property group."
+#: manage/templates/manage/property_groups/remove_confirm.html:10
+#, fuzzy
+#| msgid "Related products"
+msgid "Remove products"
+msgstr "Příbuzné produkty"
+
+#: manage/templates/manage/property_groups/remove_confirm.html:15
+#, python-format
+msgid "These options of “%(name)s” will be deleted when saving:"
 msgstr ""
-"Vyberte produkty v levém sloupci a přiřaďte je této skupině vlastností."
 
-#: manage/templates/manage/property_groups/tabs/_assigned_products.html:72
-#: manage/templates/manage/property_groups/tabs/_assigned_properties.html:72
-msgid "Remove from Property Group"
-msgstr "Odebrat ze skupiny vlastností"
-
-#: manage/templates/manage/property_groups/tabs/_assigned_properties.html:17
-msgid "Assigned Properties"
-msgstr "Přiřazené vlastnosti"
-
-#: manage/templates/manage/property_groups/tabs/_assigned_properties.html:29
-#: manage/templates/manage/snippets/product_list_offered.html:19
-#: manage/templates/manage/snippets/product_list_picked.html:29
-msgid "Sort"
-msgstr "Seřadit"
-
-#: manage/templates/manage/property_groups/tabs/_assigned_properties.html:62
-msgid "No Properties Assigned"
-msgstr "Nejsou přiřazeny žádné vlastnosti"
-
-#: manage/templates/manage/property_groups/tabs/_assigned_properties.html:63
-msgid ""
-"Select properties from the left column to assign them to this property group."
+#: manage/templates/manage/property_groups/remove_confirm.html:17
+#, python-format
+msgid "“%(name)s” will be removed from these groups when saving:"
 msgstr ""
-"Vyberte vlastnosti v levém sloupci a přiřaďte je této skupině vlastností."
 
-#: manage/templates/manage/property_groups/tabs/_available_products.html:15
-msgid "Available Products"
-msgstr "Dostupné produkty"
+#: manage/templates/manage/property_groups/remove_confirm.html:19
+#, python-format
+msgid "These properties will be removed from “%(name)s” when saving:"
+msgstr ""
 
-#: manage/templates/manage/property_groups/tabs/_available_products.html:43
-#: manage/templates/manage/property_groups/tabs/_available_properties.html:43
-msgid "Add to Property Group"
-msgstr "Přidat do skupiny vlastností"
+#: manage/templates/manage/property_groups/remove_confirm.html:21
+#, python-format
+msgid "These products will be removed from “%(name)s” when saving:"
+msgstr ""
 
-#: manage/templates/manage/property_groups/tabs/_available_properties.html:15
-msgid "Available Properties"
-msgstr "Dostupné vlastnosti"
+#: manage/templates/manage/property_groups/remove_confirm.html:29
+#, python-format
+msgid "%(counter)s of them loses its values for the properties of this group"
+msgid_plural ""
+"%(counter)s of them lose their values for the properties of this group"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
-#: manage/templates/manage/property_groups/tabs/_products.html:13
-#: manage/templates/manage/snippets/product_list_filters.html:16
-msgid "Search Products"
-msgstr "Hledat produkty"
+#: manage/templates/manage/property_groups/remove_confirm.html:31
+msgid "none of them has values for the properties of this group"
+msgstr ""
 
-#: manage/templates/manage/property_groups/tabs/_products.html:19
-msgid "Search products..."
-msgstr "Hledat produkty…"
+#: manage/templates/manage/property_groups/remove_confirm.html:40
+#, fuzzy, python-format
+#| msgid "%(count)s product is out of stock"
+#| msgid_plural "%(count)s products are out of stock"
+msgid "%(counter)s product loses this option as its value"
+msgid_plural "%(counter)s products lose this option as their value"
+msgstr[0] "%(count)s produkt je vyprodán"
+msgstr[1] "%(count)s produkty jsou vyprodány"
+msgstr[2] "%(count)s produktů je vyprodáno"
 
-#: manage/templates/manage/property_groups/tabs/_products.html:45
-#: manage/templates/manage/snippets/product_list_filters.html:40
-msgid "All Categories"
-msgstr "Všechny kategorie"
+#: manage/templates/manage/property_groups/remove_confirm.html:42
+#, fuzzy
+#| msgid "Products change their manufacturer"
+msgid "no products have it as their value"
+msgstr "Produkty mění výrobce"
 
-#: manage/templates/manage/property_groups/tabs/_products.html:46
-#: manage/templates/manage/snippets/product_list_filters.html:41
-msgid "No Category"
-msgstr "Bez kategorie"
+#: manage/templates/manage/property_groups/remove_confirm.html:46
+msgid "loses its values for the properties of this group"
+msgstr ""
 
-#: manage/templates/manage/property_groups/tabs/_properties.html:13
-msgid "Search Properties"
-msgstr "Hledat vlastnosti"
+#: manage/templates/manage/property_groups/remove_confirm.html:48
+msgid "has no values for the properties of this group"
+msgstr ""
 
-#: manage/templates/manage/property_groups/tabs/_properties.html:19
+#: manage/templates/manage/property_groups/remove_confirm.html:53
+#, python-format
+msgid "%(counter)s product loses its value for “%(name)s”"
+msgid_plural "%(counter)s products lose their value for “%(name)s”"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: manage/templates/manage/property_groups/remove_confirm.html:55
+#, fuzzy, python-format
+#| msgid "%(count)s product is out of stock"
+#| msgid_plural "%(count)s products are out of stock"
+msgid "%(counter)s product loses its value for it"
+msgid_plural "%(counter)s products lose their value for it"
+msgstr[0] "%(count)s produkt je vyprodán"
+msgstr[1] "%(count)s produkty jsou vyprodány"
+msgstr[2] "%(count)s produktů je vyprodáno"
+
+#: manage/templates/manage/property_groups/remove_confirm.html:59
+msgid "no products have a value for it"
+msgstr ""
+
+#: manage/templates/manage/property_groups/remove_confirm.html:65
+#, fuzzy
+#| msgid "Price cannot be negative"
+msgid "This cannot be undone."
+msgstr "Cena nesmí být záporná"
+
+#: manage/templates/manage/property_groups/tabs/_products.html:6
+#, fuzzy
+#| msgid "Search the products of this category"
+msgid "Search the products of this property group"
+msgstr "Hledat produkty této kategorie"
+
+#: manage/templates/manage/property_groups/tabs/_properties.html:17
 msgid "Search properties..."
 msgstr "Hledat vlastnosti…"
 
-#: manage/templates/manage/property_groups/tabs/_properties.html:35
+#: manage/templates/manage/property_groups/tabs/_properties.html:40
 msgid "Property Type"
 msgstr "Typ vlastnosti"
 
-#: manage/templates/manage/property_groups/tabs/_properties.html:45
+#: manage/templates/manage/property_groups/tabs/_properties.html:41
 msgid "All Types"
 msgstr "Všechny typy"
 
-#: manage/templates/manage/property_groups/tabs/_properties.html:46
-#: page/models.py:22 portlet/models/text.py:14
-msgid "Text"
-msgstr "Text"
-
-#: manage/templates/manage/property_groups/tabs/_properties.html:49
-msgid "Checkbox"
-msgstr "Zaškrtávací pole"
+#: manage/templates/manage/property_groups/tabs/_properties.html:99
+#, fuzzy
+#| msgid "This property is in no property group."
+msgid "Properties of this property group"
+msgstr "Tato vlastnost není v žádné skupině vlastností."
 
 #: manage/templates/manage/review_mails/review_mails.html:28
 msgid "There are"
@@ -4951,6 +5013,18 @@ msgstr ""
 "\n"
 "                    Stránka %(current)s z %(total)s\n"
 "                    "
+
+#: manage/templates/manage/snippets/product_list_filters.html:16
+msgid "Search Products"
+msgstr "Hledat produkty"
+
+#: manage/templates/manage/snippets/product_list_filters.html:40
+msgid "All Categories"
+msgstr "Všechny kategorie"
+
+#: manage/templates/manage/snippets/product_list_filters.html:41
+msgid "No Category"
+msgstr "Bez kategorie"
 
 #: manage/templates/manage/snippets/product_list_filters.html:64
 msgid "Only active products"
@@ -5372,7 +5446,7 @@ msgstr "Skupina kupónů byla vytvořena."
 msgid "Voucher group and assigned vouchers have been deleted."
 msgstr "Skupina kupónů a všechny přiřazené kupóny byly odstraněny."
 
-#: manufacturer/views.py:34
+#: manufacturer/views.py:45
 #, python-format
 msgid "%(count)d manufacturer"
 msgid_plural "%(count)d manufacturers"
@@ -5380,7 +5454,7 @@ msgstr[0] "%(count)d výrobce"
 msgstr[1] "%(count)d výrobci"
 msgstr[2] "%(count)d výrobců"
 
-#: manufacturer/views.py:141 search/views.py:123
+#: manufacturer/views.py:177 search/views.py:124
 #, python-format
 msgid "%(count)d product"
 msgid_plural "%(count)d products"
@@ -5587,6 +5661,10 @@ msgstr "Zobrazit na webu"
 #: page/models.py:21
 msgid "Short text"
 msgstr "Krátký text"
+
+#: page/models.py:22 portlet/models/text.py:14
+msgid "Text"
+msgstr "Text"
 
 #: payment/models.py:73
 msgid "note"
@@ -5851,6 +5929,81 @@ msgid ""
 msgstr ""
 "Zadejte URL (https://…), cestu v obchodě (/page/…) nebo \"mailto:\" s "
 "adresou."
+
+#~ msgid "Option could not be added. Name is required."
+#~ msgstr "Možnost se nepodařilo přidat. Název je povinný."
+
+#~ msgid "Option not found."
+#~ msgstr "Možnost nenalezena."
+
+#~ msgid "Option has been updated."
+#~ msgstr "Možnost byla aktualizována."
+
+#~ msgid "Option could not be updated. Name is required."
+#~ msgstr "Možnost se nepodařilo aktualizovat. Název je povinný."
+
+#~ msgid "Products have been assigned."
+#~ msgstr "Produkty byly přiřazeny"
+
+#~ msgid "Products have been removed."
+#~ msgstr "Produkty byly odebrány"
+
+#~ msgid "Properties have been assigned."
+#~ msgstr "Vlastnosti byly přiřazeny"
+
+#~ msgid "Properties have been removed."
+#~ msgstr "Vlastnosti byly odebrány"
+
+#~ msgid "Save option"
+#~ msgstr "Uložit možnost"
+
+#~ msgid "No options defined yet. Add options above."
+#~ msgstr "Zatím nejsou definovány žádné možnosti. Přidejte možnosti výše."
+
+#~ msgid "Assigned Products"
+#~ msgstr "Přiřazené produkty"
+
+#~ msgid "No Products Assigned"
+#~ msgstr "Nejsou přiřazeny žádné produkty"
+
+#~ msgid ""
+#~ "Select products from the left column to assign them to this property "
+#~ "group."
+#~ msgstr ""
+#~ "Vyberte produkty v levém sloupci a přiřaďte je této skupině vlastností."
+
+#~ msgid "Remove from Property Group"
+#~ msgstr "Odebrat ze skupiny vlastností"
+
+#~ msgid "Assigned Properties"
+#~ msgstr "Přiřazené vlastnosti"
+
+#~ msgid "No Properties Assigned"
+#~ msgstr "Nejsou přiřazeny žádné vlastnosti"
+
+#~ msgid ""
+#~ "Select properties from the left column to assign them to this property "
+#~ "group."
+#~ msgstr ""
+#~ "Vyberte vlastnosti v levém sloupci a přiřaďte je této skupině vlastností."
+
+#~ msgid "Available Products"
+#~ msgstr "Dostupné produkty"
+
+#~ msgid "Add to Property Group"
+#~ msgstr "Přidat do skupiny vlastností"
+
+#~ msgid "Available Properties"
+#~ msgstr "Dostupné vlastnosti"
+
+#~ msgid "Search products..."
+#~ msgstr "Hledat produkty…"
+
+#~ msgid "Search Properties"
+#~ msgstr "Hledat vlastnosti"
+
+#~ msgid "Checkbox"
+#~ msgstr "Zaškrtávací pole"
 
 #~ msgid "Save"
 #~ msgstr "Uložit"
@@ -6715,9 +6868,6 @@ msgstr ""
 
 #~ msgid "Assign properties"
 #~ msgstr "Přiřadit vlastnosti"
-
-#~ msgid "Remove properties"
-#~ msgstr "Odebrat vlastnosti"
 
 #~ msgid "Property data"
 #~ msgstr "Hodnota vlastnosti"
