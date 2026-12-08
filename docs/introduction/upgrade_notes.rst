@@ -134,6 +134,16 @@ Upgrading from 1.11.0 to 1.11.1
    ``Shop.product_cols``, 10 × 1 by default) instead of always ten. A shop with another format shows another number
    of results per page.
 
+#. Deleting vouchers and sending an order again are confirmed in a modal of the management instead of the
+   browser's confirmation dialog. The vouchers tab of a voucher group no longer deletes vouchers: a POST to it with
+   ``delete_vouchers`` deletes nothing. The modal comes from ``lfs_manage_delete_vouchers_confirm`` (template
+   ``manage/voucher/delete_vouchers.html``, the selected ``voucher-ids`` as GET parameters) and posts the
+   ``voucher-ids`` to the new ``lfs_manage_delete_vouchers``. The button "Resend Order" loads the modal from
+   ``lfs_manage_send_order_confirm`` (template ``manage/orders/send_order.html``), whose form posts to
+   ``lfs_manage_send_order`` as before. Overrides of ``manage/voucher/tabs/_vouchers.html`` or
+   ``manage/orders/order.html`` keep the old buttons; vouchers deleted from an override's own form are not deleted any
+   more, so bring it in line with the new template.
+
 Upgrading from 1.10.0 to 1.11.0
 ===============================
 

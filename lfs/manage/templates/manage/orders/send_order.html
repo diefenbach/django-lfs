@@ -1,0 +1,24 @@
+{% load i18n %}
+
+<h5 id="modal-title-lg" class="modal-title" hx-swap-oob="true">
+    {% trans 'Resend Order' %}
+</h5>
+
+<p>
+    {% blocktrans with order_id=order.id %}The order mail for order #{{ order_id }} is sent again to:{% endblocktrans %}
+</p>
+<p class="fw-semibold">
+    <i class="bi bi-envelope me-1"></i>{{ order.customer_email }}
+</p>
+
+<div class="d-flex justify-content-start gap-2">
+    <form method="post" action="{% url 'lfs_manage_send_order' order.id %}" class="d-inline">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-primary">
+            <i class="bi bi-envelope me-1"></i>{% trans 'Send again' %}
+        </button>
+    </form>
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+        {% trans 'Cancel' %}
+    </button>
+</div>

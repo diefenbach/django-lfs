@@ -318,6 +318,18 @@ class OrderDeleteView(DirectDeleteMixin, SuccessMessageMixin, PermissionRequired
         return reverse("lfs_manage_orders")
 
 
+class SendOrderConfirmView(PermissionRequiredMixin, TemplateView):
+    """Provides a modal to confirm sending the order mail again, naming the address it goes to."""
+
+    template_name = "manage/orders/send_order.html"
+    permission_required = "core.manage_shop"
+
+    def get_context_data(self, **kwargs: Any) -> Dict[str, Any]:
+        context = super().get_context_data(**kwargs)
+        context["order"] = get_object_or_404(Order, pk=self.kwargs["order_id"])
+        return context
+
+
 class SendOrderView(PermissionRequiredMixin, View):
     """Sends order with passed order id to the customer of this order."""
 

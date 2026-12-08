@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 01:22+0100\n"
+"POT-Creation-Date: 2026-12-08 09:59+0100\n"
 "PO-Revision-Date: 2011-12-13 09:59+0000\n"
 "Last-Translator: bastichelaar <bas@30loops.net>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -207,7 +207,7 @@ msgstr "Kies een geldige optie voor %(name)s."
 #: catalog/models.py:174 catalog/models.py:634 catalog/models.py:2304
 #: catalog/models.py:2404 catalog/models.py:2597 catalog/models.py:2806
 #: discounts/models.py:49 manage/customers/forms.py:9
-#: manage/products/forms.py:33 manage/reviews/forms.py:9
+#: manage/products/forms.py:34 manage/reviews/forms.py:9
 #: manage/templates/manage/categories/delete_category.html:19
 #: manage/templates/manage/customers/customer_list.html:102
 #: manage/templates/manage/delivery_times/delete_delivery_time.html:19
@@ -220,7 +220,7 @@ msgstr "Kies een geldige optie voor %(name)s."
 #: manage/templates/manage/products/tabs/_data.html:42
 #: manage/templates/manage/products/tabs/_variants.html:129
 #: manage/templates/manage/properties/delete_property.html:19
-#: manage/templates/manage/properties/property.html:226
+#: manage/templates/manage/properties/property.html:227
 #: manage/templates/manage/property_groups/delete_property_group.html:19
 #: manage/templates/manage/property_groups/tabs/_assigned_products.html:26
 #: manage/templates/manage/property_groups/tabs/_assigned_properties.html:30
@@ -376,8 +376,8 @@ msgstr "De naam van het product"
 msgid "The unique last part of the Product's URL."
 msgstr "Het unieke gedeelte van de product URL."
 
-#: catalog/models.py:639 discounts/models.py:54 manage/products/forms.py:37
-#: manage/products/forms.py:38 manage/templates/manage/orders/order.html:264
+#: catalog/models.py:639 discounts/models.py:54 manage/products/forms.py:38
+#: manage/products/forms.py:39 manage/templates/manage/orders/order.html:264
 #: manage/templates/manage/products/delete_product.html:22
 #: manage/templates/manage/products/product_list.html:54
 #: manage/templates/manage/property_groups/tabs/_assigned_products.html:27
@@ -400,7 +400,7 @@ msgstr "Het unieke artikel nummer van het product."
 #: manage/templates/manage/products/delete_product.html:25
 #: manage/templates/manage/products/product_list.html:57
 #: manage/templates/manage/products/tabs/_variants.html:136
-#: manage/templates/manage/properties/property.html:227
+#: manage/templates/manage/properties/property.html:228
 #: manage/templates/manage/review_mails/review_mails.html:86
 #: manage/templates/manage/shipping_methods/tabs/_prices.html:28
 #: order/models.py:72 payment/models.py:76 payment/models.py:125
@@ -442,7 +442,7 @@ msgstr "Aanbieding"
 msgid "For sale price"
 msgstr "Aanbiedingsprijs"
 
-#: catalog/models.py:677 discounts/models.py:50 manage/products/forms.py:56
+#: catalog/models.py:677 discounts/models.py:50 manage/products/forms.py:57
 #: manage/reviews/forms.py:16 manage/reviews/forms.py:19
 #: manage/reviews/forms.py:31
 #: manage/templates/manage/actions/delete_action.html:25
@@ -625,7 +625,7 @@ msgstr "Actieve prijs berekening"
 msgid "Price Calculation"
 msgstr "Prijs Berekening"
 
-#: catalog/models.py:768 manage/products/forms.py:279
+#: catalog/models.py:768 manage/products/forms.py:281
 #: manage/products/forms.py:363
 msgid "Active base price"
 msgstr "Basisprijs activeren"
@@ -678,7 +678,7 @@ msgstr "Eenheid"
 msgid "Display on product"
 msgstr "Geef weer op product"
 
-#: catalog/models.py:2419 manage/products/forms.py:113
+#: catalog/models.py:2419 manage/products/forms.py:114
 msgid "Local"
 msgstr "Lokaal"
 
@@ -708,11 +708,11 @@ msgstr "Configureerbaar"
 msgid "Type"
 msgstr "Type"
 
-#: catalog/models.py:2425 manage/templates/manage/properties/property.html:188
+#: catalog/models.py:2425 manage/templates/manage/properties/property.html:189
 msgid "Display price"
 msgstr "Weergegeven prijs"
 
-#: catalog/models.py:2426 manage/templates/manage/properties/property.html:195
+#: catalog/models.py:2426 manage/templates/manage/properties/property.html:196
 msgid "Add price"
 msgstr "Prijs toevoegen"
 
@@ -745,7 +745,7 @@ msgstr "Stap type"
 #: catalog/models.py:2444 manage/products/views.py:176
 #: manage/templates/manage/base.html:90 manage/templates/manage/base.html:93
 #: manage/templates/manage/properties/property.html:11
-#: manage/templates/manage/properties/property.html:90
+#: manage/templates/manage/properties/property.html:91
 #: manage/templates/manage/property_groups/delete_property_group.html:22
 #: manage/templates/manage/property_groups/property_group.html:53
 msgid "Properties"
@@ -754,7 +754,7 @@ msgstr "Eigenschappen"
 #: catalog/models.py:2652 discounts/models.py:51
 #: manage/templates/manage/criteria/criteria_table.html:28
 #: manage/templates/manage/discounts/delete_discount.html:22
-#: manage/templates/manage/voucher/tabs/_vouchers.html:90
+#: manage/templates/manage/voucher/tabs/_vouchers.html:89
 #: manage/vouchers/forms.py:39
 msgid "Value"
 msgstr "Waarde"
@@ -961,15 +961,15 @@ msgstr "Naam oplopend"
 msgid "Name descending"
 msgstr "Naam aflopend"
 
-#: catalog/views.py:62 catalog/views.py:198
+#: catalog/views.py:65 catalog/views.py:201
 msgid "The product has been changed according to your selection."
 msgstr "Dit product is aangepast volgens jouw selectie"
 
-#: catalog/views.py:167
+#: catalog/views.py:170
 msgid "Price has been changed according to your selection."
 msgstr "De prijs is aangepast volgens jouw selectie"
 
-#: catalog/views.py:195 catalog/views.py:865
+#: catalog/views.py:198 catalog/views.py:915
 msgid "The chosen combination of properties is not deliverable."
 msgstr "De gekozen combinatie van eigenschappen is niet leverbaar"
 
@@ -1121,7 +1121,7 @@ msgid "Is not"
 msgstr "Is niet"
 
 #: customer/forms.py:34 customer/forms.py:78 manage/products/forms.py:323
-#: manage/products/forms.py:400
+#: manage/products/forms.py:398
 msgid "This field is required."
 msgstr "Dit veld is verplicht"
 
@@ -1197,7 +1197,7 @@ msgstr "Eigenaar"
 
 #: customer/models.py:232
 #: manage/templates/manage/property_groups/tabs/_properties.html:47
-#: manage/templates/manage/voucher/tabs/_vouchers.html:88
+#: manage/templates/manage/voucher/tabs/_vouchers.html:87
 msgid "Number"
 msgstr "Nummer"
 
@@ -1244,13 +1244,13 @@ msgid "Sums up with other discounts/vouchers"
 msgstr "Cumuleerbaar met andere kortingen/kortingscodes"
 
 #: discounts/settings.py:7
-#: manage/templates/manage/voucher/tabs/_vouchers.html:107
+#: manage/templates/manage/voucher/tabs/_vouchers.html:106
 #: voucher/settings.py:7
 msgid "Absolute"
 msgstr "Absoluut"
 
 #: discounts/settings.py:8
-#: manage/templates/manage/voucher/tabs/_vouchers.html:109
+#: manage/templates/manage/voucher/tabs/_vouchers.html:108
 #: voucher/settings.py:8
 msgid "Percentage"
 msgstr "Percentage"
@@ -1285,7 +1285,7 @@ msgstr "De actie is verwijderd."
 
 #: manage/carts/forms.py:9 manage/customers/forms.py:21
 #: manage/orders/forms.py:36
-#: manage/templates/manage/voucher/tabs/_vouchers.html:91
+#: manage/templates/manage/voucher/tabs/_vouchers.html:90
 msgid "Start Date"
 msgstr "Startdatum"
 
@@ -1296,7 +1296,7 @@ msgstr "Startdatum kiezen"
 
 #: manage/carts/forms.py:16 manage/customers/forms.py:32
 #: manage/orders/forms.py:44
-#: manage/templates/manage/voucher/tabs/_vouchers.html:92
+#: manage/templates/manage/voucher/tabs/_vouchers.html:91
 msgid "End Date"
 msgstr "Einddatum"
 
@@ -1480,7 +1480,7 @@ msgstr "Openstaande bestellingen"
 msgid "Reviews to moderate"
 msgstr "Te controleren beoordelingen"
 
-#: manage/dashboard/tiles.py:158 manage/products/forms.py:64
+#: manage/dashboard/tiles.py:158 manage/products/forms.py:65
 msgid "Out of stock"
 msgstr "Niet op voorraad"
 
@@ -1716,15 +1716,15 @@ msgstr "Bestelfilters zijn teruggezet."
 msgid "Order has been deleted."
 msgstr "Bestelling is verwijderd."
 
-#: manage/orders/views.py:332
+#: manage/orders/views.py:344
 msgid "Order has been sent."
 msgstr "De order is verzonden."
 
-#: manage/orders/views.py:353
+#: manage/orders/views.py:365
 msgid "Invalid state selected."
 msgstr "Ongeldige status geselecteerd."
 
-#: manage/orders/views.py:365
+#: manage/orders/views.py:377
 msgid "Order state has been changed"
 msgstr "Bestelstatus is gewijzigd"
 
@@ -1792,78 +1792,78 @@ msgstr "BTW is toegevoegd."
 msgid "Tax has been deleted."
 msgstr "BTW is verwijderd."
 
-#: manage/products/forms.py:32 order/models.py:174
+#: manage/products/forms.py:33 order/models.py:174
 msgid "Product name"
 msgstr "Product naam"
 
-#: manage/products/forms.py:42 other_translations.py:9
+#: manage/products/forms.py:43 other_translations.py:9
 msgid "All Producttypes"
 msgstr "Alle producttypen"
 
-#: manage/products/forms.py:44
+#: manage/products/forms.py:45
 msgid "Product Type"
 msgstr "Producttype"
 
-#: manage/products/forms.py:50 manage/shop/forms.py:82 shipping/models.py:84
+#: manage/products/forms.py:51 manage/shop/forms.py:82 shipping/models.py:84
 msgid "Price Calculator"
 msgstr "Prijs berekening"
 
-#: manage/products/forms.py:55
+#: manage/products/forms.py:56
 msgid "All Status"
 msgstr "Alle statussen"
 
-#: manage/products/forms.py:57 manage/reviews/forms.py:20
+#: manage/products/forms.py:58 manage/reviews/forms.py:20
 #: manage/templates/manage/products/_product_rows.html:58 voucher/models.py:32
 msgid "Inactive"
 msgstr "Inactief"
 
-#: manage/products/forms.py:60
+#: manage/products/forms.py:61
 #: manage/templates/manage/orders/delete_order.html:31
 #: manage/templates/manage/products/product_list.html:59
-#: manage/templates/manage/voucher/tabs/_vouchers.html:93
+#: manage/templates/manage/voucher/tabs/_vouchers.html:92
 msgid "Status"
 msgstr "Status"
 
-#: manage/products/forms.py:64
+#: manage/products/forms.py:65
 msgid "All stock"
 msgstr "Alle voorraad"
 
-#: manage/products/forms.py:66 manage/products/views.py:179
+#: manage/products/forms.py:67 manage/products/views.py:179
 #: manage/templates/manage/products/product_list.html:58
 msgid "Stock"
 msgstr "Voorraad"
 
-#: manage/products/forms.py:76 other_translations.py:8
+#: manage/products/forms.py:77 other_translations.py:8
 msgid "All Calculators"
 msgstr "Alle prijsberekeningen"
 
-#: manage/products/forms.py:115 manage/reviews/forms.py:18
+#: manage/products/forms.py:116 manage/reviews/forms.py:18
 #: manage/templates/manage/products/tabs/_variants.html:88
 #: manage/templates/manage/properties/property.html:40
 #: manage/templates/manage/property_groups/property_group.html:40
 msgid "All"
 msgstr "Alles"
 
-#: manage/products/forms.py:285
+#: manage/products/forms.py:288
 msgctxt "Product"
 msgid "Type"
 msgstr "Type"
 
-#: manage/products/forms.py:406
+#: manage/products/forms.py:404
 msgid "Page"
 msgstr "Pagina"
 
-#: manage/products/forms.py:493
+#: manage/products/forms.py:486
 #: manage/templates/manage/products/tabs/_seo.html:8
 msgid "Meta Title"
 msgstr "Metatitel"
 
-#: manage/products/forms.py:502
+#: manage/products/forms.py:495
 #: manage/templates/manage/products/tabs/_seo.html:38
 msgid "Meta Keywords"
 msgstr "Metatrefwoorden"
 
-#: manage/products/forms.py:511
+#: manage/products/forms.py:504
 #: manage/templates/manage/products/tabs/_seo.html:68
 msgid "Meta Description"
 msgstr "Metabeschrijving"
@@ -1996,11 +1996,11 @@ msgstr "Ongeldige gegevens. Corrigeer ze en probeer het opnieuw."
 msgid "Invalid property."
 msgstr "Ongeldige eigenschap."
 
-#: manage/products/views.py:994 manage/properties/views.py:210
+#: manage/products/views.py:994 manage/properties/views.py:213
 msgid "Property has been deleted."
 msgstr "De eigenschap is verwijderd."
 
-#: manage/products/views.py:1018 manage/properties/views.py:259
+#: manage/products/views.py:1018 manage/properties/views.py:262
 msgid "Option has been added."
 msgstr "De optie is toegevoegd."
 
@@ -2049,7 +2049,7 @@ msgstr ""
 "Het verwijderen van een eigenschapsgroep moet worden bevestigd. Er is niets "
 "opgeslagen."
 
-#: manage/products/views.py:1574 manage/property_groups/views.py:358
+#: manage/products/views.py:1574 manage/property_groups/views.py:361
 msgid "Properties have been updated."
 msgstr "EIgenschappen zijn aangepast."
 
@@ -2057,59 +2057,59 @@ msgstr "EIgenschappen zijn aangepast."
 msgid "Invalid filter data."
 msgstr "Ongeldige filtergegevens."
 
-#: manage/properties/views.py:154
+#: manage/properties/views.py:157
 msgid "Property has been saved."
 msgstr "Eigenschap is opgeslagen."
 
-#: manage/properties/views.py:171
+#: manage/properties/views.py:174
 msgid "Property has been created."
 msgstr "Eigenschap is aangemaakt."
 
-#: manage/properties/views.py:261
+#: manage/properties/views.py:264
 msgid "Option could not be added. Name is required."
 msgstr "Optie kon niet worden toegevoegd. Een naam is verplicht."
 
-#: manage/properties/views.py:287
+#: manage/properties/views.py:291
 msgid "Option not found."
 msgstr "Optie niet gevonden."
 
-#: manage/properties/views.py:305
+#: manage/properties/views.py:309
 msgid "Option has been updated."
 msgstr "Optie is bijgewerkt."
 
-#: manage/properties/views.py:307
+#: manage/properties/views.py:311
 msgid "Option could not be updated. Name is required."
 msgstr "Optie kon niet worden bijgewerkt. Een naam is verplicht."
 
-#: manage/property_groups/views.py:157
+#: manage/property_groups/views.py:160
 msgid "Property group has been saved."
 msgstr "Eigenschap groep is opgeslagen."
 
-#: manage/property_groups/views.py:200
+#: manage/property_groups/views.py:203
 msgid "Products have been assigned."
 msgstr "Producten zijn toegewezen."
 
-#: manage/property_groups/views.py:223
+#: manage/property_groups/views.py:226
 msgid "Products have been removed."
 msgstr "Producten zijn verwijderd."
 
-#: manage/property_groups/views.py:345
+#: manage/property_groups/views.py:348
 msgid "Properties have been assigned."
 msgstr "Eigenschappen zijn toegewezen."
 
-#: manage/property_groups/views.py:379
+#: manage/property_groups/views.py:382
 msgid "Properties have been removed."
 msgstr "Eigenschappen zijn verwijderd."
 
-#: manage/property_groups/views.py:436
+#: manage/property_groups/views.py:439
 msgid "Property group has been created."
 msgstr "Eigenschapsgroep is aangemaakt."
 
-#: manage/property_groups/views.py:470
+#: manage/property_groups/views.py:473
 msgid "Property group has been deleted."
 msgstr "Eigenschap groep is verwijderd."
 
-#: manage/property_groups/views.py:498
+#: manage/property_groups/views.py:501
 msgid "The Property groups have been sorted."
 msgstr "De eigenschapsgroepen zijn gesorteerd."
 
@@ -2270,6 +2270,11 @@ msgstr "Tekstblok is aangemaakt."
 msgid "Static block has been deleted."
 msgstr "Tekstblok is verwijderd."
 
+#: manage/templates/manage/_back_to_product.html:6
+#, python-format
+msgid "Back to %(name)s"
+msgstr "Terug naar %(name)s"
+
 #: manage/templates/manage/actions/action.html:9
 #: manage/templates/manage/actions/action.html:47
 #: manage/templates/manage/base.html:67
@@ -2340,6 +2345,7 @@ msgstr "Actie toevoegen"
 #: manage/templates/manage/manufacturers/delete_manufacturer.html:46
 #: manage/templates/manage/manufacturers/move_products.html:24
 #: manage/templates/manage/orders/delete_order.html:45
+#: manage/templates/manage/orders/send_order.html:22
 #: manage/templates/manage/pages/add_page.html:19
 #: manage/templates/manage/pages/delete_page.html:45
 #: manage/templates/manage/payment_methods/add_payment_method.html:19
@@ -2365,6 +2371,7 @@ msgstr "Actie toevoegen"
 #: manage/templates/manage/static_blocks/delete_static_block.html:42
 #: manage/templates/manage/voucher/add_voucher_group.html:12
 #: manage/templates/manage/voucher/delete_voucher_group.html:41
+#: manage/templates/manage/voucher/delete_vouchers.html:27
 msgid "Cancel"
 msgstr "Annuleren"
 
@@ -2494,7 +2501,7 @@ msgstr "Productoverzicht"
 
 #: manage/templates/manage/base.html:94
 #: manage/templates/manage/property_groups/property_group.html:11
-#: manage/templates/manage/property_groups/property_group.html:69
+#: manage/templates/manage/property_groups/property_group.html:70
 msgid "Property Groups"
 msgstr "Eigenschap groepen"
 
@@ -3005,11 +3012,6 @@ msgstr "Er zijn nog geen klanten."
 msgid "Back to Customers"
 msgstr "Terug naar de klanten"
 
-#: manage/templates/manage/_back_to_product.html:6
-#, python-format
-msgid "Back to %(name)s"
-msgstr "Terug naar %(name)s"
-
 #: manage/templates/manage/customers/tabs/_data.html:8
 msgid "Customer Information"
 msgstr "Klantgegevens"
@@ -3067,6 +3069,7 @@ msgstr "De standaardindeling herstellen?"
 #: manage/templates/manage/snippets/modals/modal-sm.html:7
 #: manage/templates/manage/snippets/modals/modal-xl.html:7
 #: manage/templates/manage/static_blocks/preview.html:10
+#: manage/templates/manage/voucher/delete_vouchers.html:33
 msgid "Close"
 msgstr "Sluiten"
 
@@ -3635,11 +3638,8 @@ msgstr "Bestel-ID"
 msgid "All Orders"
 msgstr "Alle bestellingen"
 
-#: manage/templates/manage/orders/order.html:113
-msgid "Do you really want to resend this order?"
-msgstr "Wil je deze order echte opnieuw verzenden?"
-
-#: manage/templates/manage/orders/order.html:116
+#: manage/templates/manage/orders/order.html:117
+#: manage/templates/manage/orders/send_order.html:4
 msgid "Resend Order"
 msgstr "Bestelling opnieuw versturen"
 
@@ -3728,6 +3728,17 @@ msgstr "PayPal-transactie-ID"
 #: manage/templates/manage/orders/order_list.html:131
 msgid "No orders match your current filter criteria."
 msgstr "Er zijn geen bestellingen die aan de huidige filtercriteria voldoen."
+
+#: manage/templates/manage/orders/send_order.html:8
+#, python-format
+msgid "The order mail for order #%(order_id)s is sent again to:"
+msgstr ""
+
+#: manage/templates/manage/orders/send_order.html:18
+#, fuzzy
+#| msgid "Send rating mails"
+msgid "Send again"
+msgstr "Verzend rating mails"
 
 #: manage/templates/manage/pages/add_page.html:4
 #: manage/templates/manage/pages/add_page.html:15
@@ -4341,11 +4352,12 @@ msgstr "Wil je deze eigenschap en alle opties echt verwijderen?"
 
 #: manage/templates/manage/products/tabs/_variants.html:41
 #: manage/templates/manage/products/tabs/_variants.html:53
+#: manage/templates/manage/voucher/delete_vouchers.html:23
 msgid "Delete"
 msgstr "Verwijderen"
 
 #: manage/templates/manage/products/tabs/_variants.html:49
-#: manage/templates/manage/properties/property.html:287
+#: manage/templates/manage/properties/property.html:288
 msgid "Do you really want to delete this option?"
 msgstr "Wil je deze optie echt verwijderen?"
 
@@ -4395,13 +4407,13 @@ msgstr "Wijzig variant weergave type"
 
 #: manage/templates/manage/properties/add_property.html:4
 #: manage/templates/manage/properties/add_property.html:15
-#: manage/templates/manage/properties/property.html:101
+#: manage/templates/manage/properties/property.html:102
 msgid "Add Property"
 msgstr "Voeg eigenschap toe"
 
 #: manage/templates/manage/properties/delete_property.html:4
 #: manage/templates/manage/properties/delete_property.html:41
-#: manage/templates/manage/properties/property.html:110
+#: manage/templates/manage/properties/property.html:111
 msgid "Delete Property"
 msgstr "Verwijder eigenschap"
 
@@ -4498,44 +4510,44 @@ msgstr[1] "%(counter)s producten"
 msgid "No properties found."
 msgstr "Geen eigenschappen gevonden."
 
-#: manage/templates/manage/properties/property.html:180
+#: manage/templates/manage/properties/property.html:181
 msgid "Field Type"
 msgstr "Veldtype"
 
-#: manage/templates/manage/properties/property.html:184
+#: manage/templates/manage/properties/property.html:185
 msgid "Select Field Properties"
 msgstr "Eigenschappen van het keuzeveld"
 
-#: manage/templates/manage/properties/property.html:201
+#: manage/templates/manage/properties/property.html:202
 msgid "Number Field Properties"
 msgstr "Eigenschappen van het getalveld"
 
-#: manage/templates/manage/properties/property.html:210
+#: manage/templates/manage/properties/property.html:211
 msgid "Step Properties"
 msgstr "Eigenschappen van de stappen"
 
-#: manage/templates/manage/properties/property.html:221
+#: manage/templates/manage/properties/property.html:222
 msgid "Select field options"
 msgstr "Selecteer veld opties"
 
-#: manage/templates/manage/properties/property.html:240
+#: manage/templates/manage/properties/property.html:241
 msgid "Option name"
 msgstr "Naam van de optie"
 
-#: manage/templates/manage/properties/property.html:252
+#: manage/templates/manage/properties/property.html:253
 msgid "Add"
 msgstr "Toevoegen"
 
-#: manage/templates/manage/properties/property.html:279
+#: manage/templates/manage/properties/property.html:280
 msgid "Save option"
 msgstr "Optie opslaan"
 
-#: manage/templates/manage/properties/property.html:284
 #: manage/templates/manage/properties/property.html:285
+#: manage/templates/manage/properties/property.html:286
 msgid "Delete option"
 msgstr "Verwijder optie"
 
-#: manage/templates/manage/properties/property.html:298
+#: manage/templates/manage/properties/property.html:299
 msgid "No options defined yet. Add options above."
 msgstr "Nog geen opties vastgelegd. Voeg hierboven opties toe."
 
@@ -4553,13 +4565,13 @@ msgstr "Deze eigenschap zit in geen enkele eigenschapsgroep."
 
 #: manage/templates/manage/property_groups/add_property_group.html:4
 #: manage/templates/manage/property_groups/add_property_group.html:10
-#: manage/templates/manage/property_groups/property_group.html:80
+#: manage/templates/manage/property_groups/property_group.html:81
 msgid "Add Property Group"
 msgstr "Voeg eigenschap groep toe"
 
 #: manage/templates/manage/property_groups/delete_property_group.html:4
 #: manage/templates/manage/property_groups/delete_property_group.html:32
-#: manage/templates/manage/property_groups/property_group.html:89
+#: manage/templates/manage/property_groups/property_group.html:90
 msgid "Delete Property Group"
 msgstr "Verwijder eigenschap groep"
 
@@ -5059,6 +5071,33 @@ msgstr ""
 "Hiermee worden ook alle kortingscodes van deze groep verwijderd. Dit kan "
 "niet ongedaan worden gemaakt."
 
+#: manage/templates/manage/voucher/delete_vouchers.html:4
+#: manage/templates/manage/voucher/tabs/_vouchers.html:140
+msgid "Delete selected vouchers"
+msgstr "Geselecteerde kortingscodes verwijderen"
+
+#: manage/templates/manage/voucher/delete_vouchers.html:10
+#, fuzzy, python-format
+#| msgid "%(count)d vouchers have been deleted."
+msgid "%(counter)s voucher will be deleted."
+msgid_plural "%(counter)s vouchers will be deleted."
+msgstr[0] "%(count)d kortingscodes zijn verwijderd."
+msgstr[1] "%(count)d kortingscodes zijn verwijderd."
+
+#: manage/templates/manage/voucher/delete_vouchers.html:12
+#, fuzzy, python-format
+#| msgid "%(count)d vouchers have been deleted."
+msgid "%(counter)s of them has already been used."
+msgid_plural "%(counter)s of them have already been used."
+msgstr[0] "%(count)d kortingscodes zijn verwijderd."
+msgstr[1] "%(count)d kortingscodes zijn verwijderd."
+
+#: manage/templates/manage/voucher/delete_vouchers.html:31
+#, fuzzy
+#| msgid "Are you sure you want to delete this tax?"
+msgid "Please select the vouchers you want to delete first."
+msgstr "Wil je deze btw echt verwijderen?"
+
 #: manage/templates/manage/voucher/no_voucher_groups.html:12
 msgid "No Voucher Groups"
 msgstr "Geen kortingscodegroepen"
@@ -5138,35 +5177,27 @@ msgstr "alleen ongebruikte"
 msgid "Clear filters"
 msgstr "Filters terugzetten"
 
-#: manage/templates/manage/voucher/tabs/_vouchers.html:89
+#: manage/templates/manage/voucher/tabs/_vouchers.html:88
 msgid "Kind"
 msgstr "Soort"
 
-#: manage/templates/manage/voucher/tabs/_vouchers.html:94
+#: manage/templates/manage/voucher/tabs/_vouchers.html:93
 msgid "Uses"
 msgstr "Gebruik"
 
-#: manage/templates/manage/voucher/tabs/_vouchers.html:95 voucher/models.py:36
+#: manage/templates/manage/voucher/tabs/_vouchers.html:94 voucher/models.py:36
 msgid "Reserved"
 msgstr "Gereserveerd"
 
-#: manage/templates/manage/voucher/tabs/_vouchers.html:136
-msgid "Do you really want to delete the selected vouchers?"
-msgstr "Wil je de geselecteerde kortingscodes echt verwijderen?"
-
-#: manage/templates/manage/voucher/tabs/_vouchers.html:138
-msgid "Delete selected vouchers"
-msgstr "Geselecteerde kortingscodes verwijderen"
-
-#: manage/templates/manage/voucher/tabs/_vouchers.html:144
+#: manage/templates/manage/voucher/tabs/_vouchers.html:146
 msgid "No vouchers found."
 msgstr "Geen kortingscodes gevonden."
 
-#: manage/templates/manage/voucher/tabs/_vouchers.html:151
+#: manage/templates/manage/voucher/tabs/_vouchers.html:153
 msgid "Add New Vouchers"
 msgstr "Nieuwe kortingscodes aanmaken"
 
-#: manage/templates/manage/voucher/tabs/_vouchers.html:158
+#: manage/templates/manage/voucher/tabs/_vouchers.html:160
 msgid "Add vouchers"
 msgstr "Voeg kortingscodes toe"
 
@@ -5340,39 +5371,39 @@ msgstr "Bepaalt of de kortingscode met andere kortingen gecumuleerd kan worden"
 msgid "Voucher group has been saved."
 msgstr "Kortingscodegroep is opgeslagen."
 
-#: manage/vouchers/views.py:170
+#: manage/vouchers/views.py:168
 msgid "Unable to create unique Vouchers for the options specified."
 msgstr "Met deze opties kunnen geen unieke kortingscodes worden aangemaakt."
 
-#: manage/vouchers/views.py:189
+#: manage/vouchers/views.py:187
 msgid "Vouchers have been created."
 msgstr "Vouchers zijn aangemaakt."
 
-#: manage/vouchers/views.py:200
+#: manage/vouchers/views.py:256
+msgid "Voucher options have been saved."
+msgstr "Kortingscode-opties zijn opgeslagen."
+
+#: manage/vouchers/views.py:290
+msgid "Voucher group has been created."
+msgstr "Kortingscodegroep is aangemaakt."
+
+#: manage/vouchers/views.py:344
 #, python-format
 msgid "%(count)d vouchers have been deleted."
 msgstr "%(count)d kortingscodes zijn verwijderd."
 
-#: manage/vouchers/views.py:269
-msgid "Voucher options have been saved."
-msgstr "Kortingscode-opties zijn opgeslagen."
-
-#: manage/vouchers/views.py:303
-msgid "Voucher group has been created."
-msgstr "Kortingscodegroep is aangemaakt."
-
-#: manage/vouchers/views.py:329
+#: manage/vouchers/views.py:366
 msgid "Voucher group and assigned vouchers have been deleted."
 msgstr "De kortingscode groep en toegewezen kortingscodes zijn verwijderd."
 
-#: manufacturer/views.py:34
+#: manufacturer/views.py:45
 #, python-format
 msgid "%(count)d manufacturer"
 msgid_plural "%(count)d manufacturers"
 msgstr[0] "%(count)d producent"
 msgstr[1] "%(count)d producenten"
 
-#: manufacturer/views.py:141 search/views.py:123
+#: manufacturer/views.py:177 search/views.py:124
 #, python-format
 msgid "%(count)d product"
 msgid_plural "%(count)d products"
@@ -5845,6 +5876,12 @@ msgid ""
 msgstr ""
 "Voer een URL (https://…), een pad in de winkel (/page/…) of \"mailto:\" met "
 "een adres in."
+
+#~ msgid "Do you really want to resend this order?"
+#~ msgstr "Wil je deze order echte opnieuw verzenden?"
+
+#~ msgid "Do you really want to delete the selected vouchers?"
+#~ msgstr "Wil je de geselecteerde kortingscodes echt verwijderen?"
 
 #~ msgid "Save"
 #~ msgstr "Opslaan"

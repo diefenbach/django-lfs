@@ -23,6 +23,11 @@ urlpatterns = [
         name="lfs_manage_delete_order",
     ),
     path(
+        "order/<int:order_id>/send-confirm/",
+        lfs.manage.orders.views.SendOrderConfirmView.as_view(),
+        name="lfs_manage_send_order_confirm",
+    ),
+    path(
         "order/<int:order_id>/send/",
         lfs.manage.orders.views.SendOrderView.as_view(),
         name="lfs_manage_send_order",
