@@ -134,6 +134,15 @@ Upgrading from 1.11.0 to 1.11.1
    ``Shop.product_cols``, 10 × 1 by default) instead of always ten. A shop with another format shows another number
    of results per page.
 
+#. The Images and Attachments tabs of a product and the Files tab of a static block are sorted by drag and drop and
+   saved with the save pill. Their form posts ``item`` (the ids in their order), the fields ``<field>-<id>`` and
+   ``delete-<id>`` for each entry marked for removal, with ``action=update`` on the product tabs and ``update`` on
+   the Files tab; deleting needs ``confirmed`` as well, otherwise nothing is saved. ``position-<id>`` is no longer
+   read, and the separate delete actions (``action=delete`` on the product tabs, ``delete`` on the Files tab) are
+   gone. Overrides of ``manage/products/tabs/_images.html``, ``_attachments.html`` or
+   ``manage/static_blocks/tabs/_files.html`` need to be brought in line with the new ones. The script
+   ``lfs/manage/js/static-blocks.js`` is removed.
+
 Upgrading from 1.10.0 to 1.11.0
 ===============================
 

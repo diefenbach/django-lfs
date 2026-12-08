@@ -221,18 +221,24 @@ Images tab
    :alt: The Images tab of a product
 
 The images are displayed on the product page. The first image is the default image of the product, also displayed
-in overviews like categories or the search result.
+in overviews like categories or the search result. The tab shows them as cards in their order.
 
 Add images
     Under ``Add images`` drop one or more image files on the upload area, or click it to choose them, and click
     ``Upload images``.
 
+Sort images
+    Drag a card to its new place. With the keyboard, move the focus to the handle at the top left of a card and press
+    Alt+Arrow keys to move the image one place.
+
 Change images
-    Change the ``Position``, the ``Title`` or the ``Alt Text`` (the text for screen readers and search engines) and
-    click ``Save Changes``. Images with lower positions come first.
+    Change the ``Title`` or the ``Alt Text`` (the text for screen readers and search engines).
 
 Delete images
-    Select the images and click ``Delete Selected Images``.
+    Click the trash button of an image: it is marked ``Will be removed``. Click again (``Undo``) to keep it.
+
+Nothing is stored until you click ``Save`` at the bottom of the screen; ``Cancel`` brings back the stored images. If
+images are marked for removal, LFS asks before deleting them: ``Save and remove`` saves and deletes them for good.
 
 Variants
     Show the images of their product. To give a variant images of its own, check ``Activate Images`` at the top of
@@ -254,11 +260,17 @@ Add attachments
     Under ``Add attachments`` drop one or more files on the upload area, or click it to choose them, and click
     ``Upload attachments``.
 
+Sort attachments
+    Drag a row to its new place, or move the focus to its handle and press Alt+Arrow up or down.
+
 Change attachments
-    Change the ``Title``, the ``Description`` or the ``Position`` and click ``Save Changes``.
+    Change the ``Title`` or the ``Description``.
 
 Delete attachments
-    Select the attachments and click ``Delete Selected Attachments``.
+    Click the trash button of an attachment: it is marked ``Will be removed``. Click again (``Undo``) to keep it.
+
+As on the Images tab, ``Save`` stores the changes, ``Cancel`` brings back the stored attachments, and deleting
+attachments is confirmed with ``Save and remove``.
 
 .. _products_management_variants:
 
