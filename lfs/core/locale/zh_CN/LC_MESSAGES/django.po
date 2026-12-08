@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS SIMPLIFIED CHINESE\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 09:53+0100\n"
+"POT-Creation-Date: 2026-12-08 10:16+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FRANK FENG <fengxl@tiroxlab.com>\n"
 "Language-Team: GAVIN WU <gavin@tiroxlab.com>\n"
@@ -751,7 +751,7 @@ msgstr "属性"
 #: catalog/models.py:2652 discounts/models.py:51
 #: manage/templates/manage/criteria/criteria_table.html:28
 #: manage/templates/manage/discounts/delete_discount.html:22
-#: manage/templates/manage/voucher/tabs/_vouchers.html:90
+#: manage/templates/manage/voucher/tabs/_vouchers.html:89
 #: manage/vouchers/forms.py:39
 msgid "Value"
 msgstr "值"
@@ -1192,7 +1192,7 @@ msgstr "持卡人"
 
 #: customer/models.py:232
 #: manage/templates/manage/property_groups/tabs/_properties.html:47
-#: manage/templates/manage/voucher/tabs/_vouchers.html:88
+#: manage/templates/manage/voucher/tabs/_vouchers.html:87
 msgid "Number"
 msgstr "号码"
 
@@ -1239,13 +1239,13 @@ msgid "Sums up with other discounts/vouchers"
 msgstr "可与其他折扣/优惠券叠加"
 
 #: discounts/settings.py:7
-#: manage/templates/manage/voucher/tabs/_vouchers.html:107
+#: manage/templates/manage/voucher/tabs/_vouchers.html:106
 #: voucher/settings.py:7
 msgid "Absolute"
 msgstr "绝对"
 
 #: discounts/settings.py:8
-#: manage/templates/manage/voucher/tabs/_vouchers.html:109
+#: manage/templates/manage/voucher/tabs/_vouchers.html:108
 #: voucher/settings.py:8
 msgid "Percentage"
 msgstr "百分比"
@@ -1280,7 +1280,7 @@ msgstr "菜单项已被删除。"
 
 #: manage/carts/forms.py:9 manage/customers/forms.py:21
 #: manage/orders/forms.py:36
-#: manage/templates/manage/voucher/tabs/_vouchers.html:91
+#: manage/templates/manage/voucher/tabs/_vouchers.html:90
 msgid "Start Date"
 msgstr "开始日期"
 
@@ -1291,7 +1291,7 @@ msgstr "选择开始日期"
 
 #: manage/carts/forms.py:16 manage/customers/forms.py:32
 #: manage/orders/forms.py:44
-#: manage/templates/manage/voucher/tabs/_vouchers.html:92
+#: manage/templates/manage/voucher/tabs/_vouchers.html:91
 msgid "End Date"
 msgstr "结束日期"
 
@@ -1704,15 +1704,15 @@ msgstr "订单筛选条件已重置。"
 msgid "Order has been deleted."
 msgstr "订单已删除。"
 
-#: manage/orders/views.py:332
+#: manage/orders/views.py:344
 msgid "Order has been sent."
 msgstr "订单已经发出。"
 
-#: manage/orders/views.py:353
+#: manage/orders/views.py:365
 msgid "Invalid state selected."
 msgstr "所选状态无效。"
 
-#: manage/orders/views.py:365
+#: manage/orders/views.py:377
 msgid "Order state has been changed"
 msgstr "订单状态已更改"
 
@@ -1808,7 +1808,7 @@ msgstr "无效"
 #: manage/products/forms.py:61
 #: manage/templates/manage/orders/delete_order.html:31
 #: manage/templates/manage/products/product_list.html:59
-#: manage/templates/manage/voucher/tabs/_vouchers.html:93
+#: manage/templates/manage/voucher/tabs/_vouchers.html:92
 msgid "Status"
 msgstr "状态"
 
@@ -2326,6 +2326,7 @@ msgstr "添加菜单"
 #: manage/templates/manage/manufacturers/delete_manufacturer.html:46
 #: manage/templates/manage/manufacturers/move_products.html:24
 #: manage/templates/manage/orders/delete_order.html:45
+#: manage/templates/manage/orders/send_order.html:22
 #: manage/templates/manage/pages/add_page.html:19
 #: manage/templates/manage/pages/delete_page.html:45
 #: manage/templates/manage/payment_methods/add_payment_method.html:19
@@ -2352,6 +2353,7 @@ msgstr "添加菜单"
 #: manage/templates/manage/static_blocks/delete_static_block.html:42
 #: manage/templates/manage/voucher/add_voucher_group.html:12
 #: manage/templates/manage/voucher/delete_voucher_group.html:41
+#: manage/templates/manage/voucher/delete_vouchers.html:27
 msgid "Cancel"
 msgstr "取消"
 
@@ -3042,6 +3044,7 @@ msgstr "恢复默认布局？"
 #: manage/templates/manage/snippets/modals/modal-xl.html:7
 #: manage/templates/manage/snippets/sortable_items_confirm.html:12
 #: manage/templates/manage/static_blocks/preview.html:10
+#: manage/templates/manage/voucher/delete_vouchers.html:33
 msgid "Close"
 msgstr "关闭"
 
@@ -3594,11 +3597,8 @@ msgstr "订单 ID"
 msgid "All Orders"
 msgstr "所有订单"
 
-#: manage/templates/manage/orders/order.html:113
-msgid "Do you really want to resend this order?"
-msgstr "您确认要重发该订单吗？"
-
-#: manage/templates/manage/orders/order.html:116
+#: manage/templates/manage/orders/order.html:117
+#: manage/templates/manage/orders/send_order.html:4
 msgid "Resend Order"
 msgstr "重新发送订单"
 
@@ -3687,6 +3687,17 @@ msgstr "PayPal 交易 ID"
 #: manage/templates/manage/orders/order_list.html:131
 msgid "No orders match your current filter criteria."
 msgstr "没有符合当前筛选条件的订单。"
+
+#: manage/templates/manage/orders/send_order.html:8
+#, python-format
+msgid "The order mail for order #%(order_id)s is sent again to:"
+msgstr ""
+
+#: manage/templates/manage/orders/send_order.html:18
+#, fuzzy
+#| msgid "Send rating mails"
+msgid "Send again"
+msgstr "发送邮件评价"
 
 #: manage/templates/manage/pages/add_page.html:4
 #: manage/templates/manage/pages/add_page.html:15
@@ -4259,6 +4270,7 @@ msgstr "您确认要删除该属性及所属项吗？"
 
 #: manage/templates/manage/products/tabs/_variants.html:41
 #: manage/templates/manage/products/tabs/_variants.html:53
+#: manage/templates/manage/voucher/delete_vouchers.html:23
 msgid "Delete"
 msgstr "删除"
 
@@ -4964,6 +4976,31 @@ msgid ""
 "undone."
 msgstr "此组中的所有优惠券也将被删除。此操作无法撤销。"
 
+#: manage/templates/manage/voucher/delete_vouchers.html:4
+#: manage/templates/manage/voucher/tabs/_vouchers.html:140
+msgid "Delete selected vouchers"
+msgstr "删除所选优惠券"
+
+#: manage/templates/manage/voucher/delete_vouchers.html:10
+#, fuzzy, python-format
+#| msgid "%(count)d vouchers have been deleted."
+msgid "%(counter)s voucher will be deleted."
+msgid_plural "%(counter)s vouchers will be deleted."
+msgstr[0] "已删除 %(count)d 张优惠券。"
+
+#: manage/templates/manage/voucher/delete_vouchers.html:12
+#, fuzzy, python-format
+#| msgid "%(count)d vouchers have been deleted."
+msgid "%(counter)s of them has already been used."
+msgid_plural "%(counter)s of them have already been used."
+msgstr[0] "已删除 %(count)d 张优惠券。"
+
+#: manage/templates/manage/voucher/delete_vouchers.html:31
+#, fuzzy
+#| msgid "Are you sure you want to delete this tax?"
+msgid "Please select the vouchers you want to delete first."
+msgstr "确定要删除此税种吗？"
+
 #: manage/templates/manage/voucher/no_voucher_groups.html:12
 msgid "No Voucher Groups"
 msgstr "没有优惠券组"
@@ -5037,35 +5074,27 @@ msgstr "仅未使用"
 msgid "Clear filters"
 msgstr "清除筛选"
 
-#: manage/templates/manage/voucher/tabs/_vouchers.html:89
+#: manage/templates/manage/voucher/tabs/_vouchers.html:88
 msgid "Kind"
 msgstr "种类"
 
-#: manage/templates/manage/voucher/tabs/_vouchers.html:94
+#: manage/templates/manage/voucher/tabs/_vouchers.html:93
 msgid "Uses"
 msgstr "使用次数"
 
-#: manage/templates/manage/voucher/tabs/_vouchers.html:95 voucher/models.py:36
+#: manage/templates/manage/voucher/tabs/_vouchers.html:94 voucher/models.py:36
 msgid "Reserved"
 msgstr "已预留"
 
-#: manage/templates/manage/voucher/tabs/_vouchers.html:136
-msgid "Do you really want to delete the selected vouchers?"
-msgstr "确定要删除所选优惠券吗？"
-
-#: manage/templates/manage/voucher/tabs/_vouchers.html:138
-msgid "Delete selected vouchers"
-msgstr "删除所选优惠券"
-
-#: manage/templates/manage/voucher/tabs/_vouchers.html:144
+#: manage/templates/manage/voucher/tabs/_vouchers.html:146
 msgid "No vouchers found."
 msgstr "未找到优惠券。"
 
-#: manage/templates/manage/voucher/tabs/_vouchers.html:151
+#: manage/templates/manage/voucher/tabs/_vouchers.html:153
 msgid "Add New Vouchers"
 msgstr "创建新优惠券"
 
-#: manage/templates/manage/voucher/tabs/_vouchers.html:158
+#: manage/templates/manage/voucher/tabs/_vouchers.html:160
 msgid "Add vouchers"
 msgstr "添加优惠券"
 
@@ -5238,28 +5267,28 @@ msgstr "决定优惠券是否可与其他折扣叠加"
 msgid "Voucher group has been saved."
 msgstr "优惠券组已保存。"
 
-#: manage/vouchers/views.py:170
+#: manage/vouchers/views.py:168
 msgid "Unable to create unique Vouchers for the options specified."
 msgstr "无法按指定选项创建唯一的优惠券。"
 
-#: manage/vouchers/views.py:189
+#: manage/vouchers/views.py:187
 msgid "Vouchers have been created."
 msgstr "优惠券已被生成。"
 
-#: manage/vouchers/views.py:200
+#: manage/vouchers/views.py:256
+msgid "Voucher options have been saved."
+msgstr "优惠券选项已保存。"
+
+#: manage/vouchers/views.py:290
+msgid "Voucher group has been created."
+msgstr "优惠券组已创建。"
+
+#: manage/vouchers/views.py:344
 #, python-format
 msgid "%(count)d vouchers have been deleted."
 msgstr "已删除 %(count)d 张优惠券。"
 
-#: manage/vouchers/views.py:269
-msgid "Voucher options have been saved."
-msgstr "优惠券选项已保存。"
-
-#: manage/vouchers/views.py:303
-msgid "Voucher group has been created."
-msgstr "优惠券组已创建。"
-
-#: manage/vouchers/views.py:329
+#: manage/vouchers/views.py:366
 msgid "Voucher group and assigned vouchers have been deleted."
 msgstr "优惠券组及所属优惠券已被删除。"
 
@@ -5734,6 +5763,12 @@ msgid ""
 "Enter a URL (https://…), a path within the shop (/page/…), or \"mailto:\" "
 "with an address."
 msgstr "请输入 URL（https://…）、商城内的路径（/page/…）或带地址的“mailto:”。"
+
+#~ msgid "Do you really want to resend this order?"
+#~ msgstr "您确认要重发该订单吗？"
+
+#~ msgid "Do you really want to delete the selected vouchers?"
+#~ msgstr "确定要删除所选优惠券吗？"
 
 #~ msgid "Images have been deleted."
 #~ msgstr "图片已删除。"

@@ -51,7 +51,8 @@ Change state
     ``Closed``, ``Canceled``, ``Payment Failed`` and ``Payment Flagged``.
 
 Resend Order
-    Sends the order confirmation to the customer again, after a confirmation.
+    Sends the order confirmation to the customer again. A dialog shows the address it goes to; it is sent only when
+    you click ``Send again`` there, ``Cancel`` sends nothing.
 
 Delete Order
     Deletes the order, after a confirmation.

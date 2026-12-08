@@ -86,7 +86,9 @@ Add New Vouchers
 
 Existing Vouchers
     Lists the vouchers of the group. Search them by number and filter them by usage (``All vouchers``, ``Used
-    vouchers``, ``Unused vouchers``); select vouchers and click ``Delete selected vouchers`` to delete them.
+    vouchers``, ``Unused vouchers``); select vouchers and click ``Delete selected vouchers`` to delete them. A
+    dialog says how many vouchers will be deleted and how many of them have already been used; they are deleted
+    only when you click ``Delete`` there, ``Cancel`` keeps them.
 
     The list has these columns:
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 09:53+0100\n"
+"POT-Creation-Date: 2026-12-08 10:16+0100\n"
 "PO-Revision-Date: 2009-11-08 02:07+0100\n"
 "Last-Translator: Robert Ramírez Vique <robertrv@gmail.com>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -753,7 +753,7 @@ msgstr "Propiedades"
 #: catalog/models.py:2652 discounts/models.py:51
 #: manage/templates/manage/criteria/criteria_table.html:28
 #: manage/templates/manage/discounts/delete_discount.html:22
-#: manage/templates/manage/voucher/tabs/_vouchers.html:90
+#: manage/templates/manage/voucher/tabs/_vouchers.html:89
 #: manage/vouchers/forms.py:39
 msgid "Value"
 msgstr "Valor"
@@ -1196,7 +1196,7 @@ msgstr "Propietario"
 
 #: customer/models.py:232
 #: manage/templates/manage/property_groups/tabs/_properties.html:47
-#: manage/templates/manage/voucher/tabs/_vouchers.html:88
+#: manage/templates/manage/voucher/tabs/_vouchers.html:87
 msgid "Number"
 msgstr "Número"
 
@@ -1243,13 +1243,13 @@ msgid "Sums up with other discounts/vouchers"
 msgstr "Acumulable con otros descuentos/vales"
 
 #: discounts/settings.py:7
-#: manage/templates/manage/voucher/tabs/_vouchers.html:107
+#: manage/templates/manage/voucher/tabs/_vouchers.html:106
 #: voucher/settings.py:7
 msgid "Absolute"
 msgstr "Absoluto"
 
 #: discounts/settings.py:8
-#: manage/templates/manage/voucher/tabs/_vouchers.html:109
+#: manage/templates/manage/voucher/tabs/_vouchers.html:108
 #: voucher/settings.py:8
 msgid "Percentage"
 msgstr "Porcentaje"
@@ -1284,7 +1284,7 @@ msgstr "Acción borrada"
 
 #: manage/carts/forms.py:9 manage/customers/forms.py:21
 #: manage/orders/forms.py:36
-#: manage/templates/manage/voucher/tabs/_vouchers.html:91
+#: manage/templates/manage/voucher/tabs/_vouchers.html:90
 msgid "Start Date"
 msgstr "Fecha de inicio"
 
@@ -1295,7 +1295,7 @@ msgstr "Seleccionar fecha de inicio"
 
 #: manage/carts/forms.py:16 manage/customers/forms.py:32
 #: manage/orders/forms.py:44
-#: manage/templates/manage/voucher/tabs/_vouchers.html:92
+#: manage/templates/manage/voucher/tabs/_vouchers.html:91
 msgid "End Date"
 msgstr "Fecha de fin"
 
@@ -1715,15 +1715,15 @@ msgstr "Filtros de pedidos restablecidos."
 msgid "Order has been deleted."
 msgstr "Pedido eliminado."
 
-#: manage/orders/views.py:332
+#: manage/orders/views.py:344
 msgid "Order has been sent."
 msgstr "Pedido enviado"
 
-#: manage/orders/views.py:353
+#: manage/orders/views.py:365
 msgid "Invalid state selected."
 msgstr "Estado seleccionado no válido."
 
-#: manage/orders/views.py:365
+#: manage/orders/views.py:377
 msgid "Order state has been changed"
 msgstr "Estado del pedido cambiado"
 
@@ -1819,7 +1819,7 @@ msgstr "Inactivo"
 #: manage/products/forms.py:61
 #: manage/templates/manage/orders/delete_order.html:31
 #: manage/templates/manage/products/product_list.html:59
-#: manage/templates/manage/voucher/tabs/_vouchers.html:93
+#: manage/templates/manage/voucher/tabs/_vouchers.html:92
 msgid "Status"
 msgstr "Estado"
 
@@ -2344,6 +2344,7 @@ msgstr "Añadir acción"
 #: manage/templates/manage/manufacturers/delete_manufacturer.html:46
 #: manage/templates/manage/manufacturers/move_products.html:24
 #: manage/templates/manage/orders/delete_order.html:45
+#: manage/templates/manage/orders/send_order.html:22
 #: manage/templates/manage/pages/add_page.html:19
 #: manage/templates/manage/pages/delete_page.html:45
 #: manage/templates/manage/payment_methods/add_payment_method.html:19
@@ -2370,6 +2371,7 @@ msgstr "Añadir acción"
 #: manage/templates/manage/static_blocks/delete_static_block.html:42
 #: manage/templates/manage/voucher/add_voucher_group.html:12
 #: manage/templates/manage/voucher/delete_voucher_group.html:41
+#: manage/templates/manage/voucher/delete_vouchers.html:27
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -3070,6 +3072,7 @@ msgstr "¿Restablecer el diseño predeterminado?"
 #: manage/templates/manage/snippets/modals/modal-xl.html:7
 #: manage/templates/manage/snippets/sortable_items_confirm.html:12
 #: manage/templates/manage/static_blocks/preview.html:10
+#: manage/templates/manage/voucher/delete_vouchers.html:33
 msgid "Close"
 msgstr "Cerrar"
 
@@ -3637,11 +3640,8 @@ msgstr "ID del pedido"
 msgid "All Orders"
 msgstr "Todos los pedidos"
 
-#: manage/templates/manage/orders/order.html:113
-msgid "Do you really want to resend this order?"
-msgstr "¿Seguro que desea reenviar este pedido?"
-
-#: manage/templates/manage/orders/order.html:116
+#: manage/templates/manage/orders/order.html:117
+#: manage/templates/manage/orders/send_order.html:4
 msgid "Resend Order"
 msgstr "Reenviar pedido"
 
@@ -3730,6 +3730,17 @@ msgstr "ID de transacción de PayPal"
 #: manage/templates/manage/orders/order_list.html:131
 msgid "No orders match your current filter criteria."
 msgstr "Ningún pedido coincide con los criterios de filtro actuales."
+
+#: manage/templates/manage/orders/send_order.html:8
+#, python-format
+msgid "The order mail for order #%(order_id)s is sent again to:"
+msgstr ""
+
+#: manage/templates/manage/orders/send_order.html:18
+#, fuzzy
+#| msgid "Send rating mails"
+msgid "Send again"
+msgstr "Enviar emails de valoración"
 
 #: manage/templates/manage/pages/add_page.html:4
 #: manage/templates/manage/pages/add_page.html:15
@@ -4321,6 +4332,7 @@ msgstr "¿Seguro que desea eliminar esta propiedad y todas sus opciones?"
 
 #: manage/templates/manage/products/tabs/_variants.html:41
 #: manage/templates/manage/products/tabs/_variants.html:53
+#: manage/templates/manage/voucher/delete_vouchers.html:23
 msgid "Delete"
 msgstr "Borrar"
 
@@ -5049,6 +5061,33 @@ msgstr ""
 "También se eliminarán todos los vales de este grupo. Esta acción no se puede "
 "deshacer."
 
+#: manage/templates/manage/voucher/delete_vouchers.html:4
+#: manage/templates/manage/voucher/tabs/_vouchers.html:140
+msgid "Delete selected vouchers"
+msgstr "Eliminar vales seleccionados"
+
+#: manage/templates/manage/voucher/delete_vouchers.html:10
+#, fuzzy, python-format
+#| msgid "%(count)d vouchers have been deleted."
+msgid "%(counter)s voucher will be deleted."
+msgid_plural "%(counter)s vouchers will be deleted."
+msgstr[0] "%(count)d vales eliminados."
+msgstr[1] "%(count)d vales eliminados."
+
+#: manage/templates/manage/voucher/delete_vouchers.html:12
+#, fuzzy, python-format
+#| msgid "%(count)d vouchers have been deleted."
+msgid "%(counter)s of them has already been used."
+msgid_plural "%(counter)s of them have already been used."
+msgstr[0] "%(count)d vales eliminados."
+msgstr[1] "%(count)d vales eliminados."
+
+#: manage/templates/manage/voucher/delete_vouchers.html:31
+#, fuzzy
+#| msgid "Are you sure you want to delete this tax?"
+msgid "Please select the vouchers you want to delete first."
+msgstr "¿Seguro que desea eliminar este impuesto?"
+
 #: manage/templates/manage/voucher/no_voucher_groups.html:12
 msgid "No Voucher Groups"
 msgstr "No hay grupos de vales"
@@ -5128,35 +5167,27 @@ msgstr "solo sin usar"
 msgid "Clear filters"
 msgstr "Restablecer filtros"
 
-#: manage/templates/manage/voucher/tabs/_vouchers.html:89
+#: manage/templates/manage/voucher/tabs/_vouchers.html:88
 msgid "Kind"
 msgstr "Tipo"
 
-#: manage/templates/manage/voucher/tabs/_vouchers.html:94
+#: manage/templates/manage/voucher/tabs/_vouchers.html:93
 msgid "Uses"
 msgstr "Usos"
 
-#: manage/templates/manage/voucher/tabs/_vouchers.html:95 voucher/models.py:36
+#: manage/templates/manage/voucher/tabs/_vouchers.html:94 voucher/models.py:36
 msgid "Reserved"
 msgstr "Reservado"
 
-#: manage/templates/manage/voucher/tabs/_vouchers.html:136
-msgid "Do you really want to delete the selected vouchers?"
-msgstr "¿Seguro que desea eliminar los vales seleccionados?"
-
-#: manage/templates/manage/voucher/tabs/_vouchers.html:138
-msgid "Delete selected vouchers"
-msgstr "Eliminar vales seleccionados"
-
-#: manage/templates/manage/voucher/tabs/_vouchers.html:144
+#: manage/templates/manage/voucher/tabs/_vouchers.html:146
 msgid "No vouchers found."
 msgstr "No se han encontrado vales."
 
-#: manage/templates/manage/voucher/tabs/_vouchers.html:151
+#: manage/templates/manage/voucher/tabs/_vouchers.html:153
 msgid "Add New Vouchers"
 msgstr "Crear vales nuevos"
 
-#: manage/templates/manage/voucher/tabs/_vouchers.html:158
+#: manage/templates/manage/voucher/tabs/_vouchers.html:160
 msgid "Add vouchers"
 msgstr "Añadir vales"
 
@@ -5331,28 +5362,28 @@ msgstr "Determina si el vale es acumulable con otros descuentos"
 msgid "Voucher group has been saved."
 msgstr "Grupo de vales guardado."
 
-#: manage/vouchers/views.py:170
+#: manage/vouchers/views.py:168
 msgid "Unable to create unique Vouchers for the options specified."
 msgstr "No se pueden crear vales únicos con las opciones indicadas."
 
-#: manage/vouchers/views.py:189
+#: manage/vouchers/views.py:187
 msgid "Vouchers have been created."
 msgstr "Vales de decuento creados."
 
-#: manage/vouchers/views.py:200
+#: manage/vouchers/views.py:256
+msgid "Voucher options have been saved."
+msgstr "Opciones de vales guardadas."
+
+#: manage/vouchers/views.py:290
+msgid "Voucher group has been created."
+msgstr "Grupo de vales creado."
+
+#: manage/vouchers/views.py:344
 #, python-format
 msgid "%(count)d vouchers have been deleted."
 msgstr "%(count)d vales eliminados."
 
-#: manage/vouchers/views.py:269
-msgid "Voucher options have been saved."
-msgstr "Opciones de vales guardadas."
-
-#: manage/vouchers/views.py:303
-msgid "Voucher group has been created."
-msgstr "Grupo de vales creado."
-
-#: manage/vouchers/views.py:329
+#: manage/vouchers/views.py:366
 msgid "Voucher group and assigned vouchers have been deleted."
 msgstr "Grupo de vales y vales asignados eliminados."
 
@@ -5833,6 +5864,12 @@ msgid ""
 msgstr ""
 "Introduzca una URL (https://…), una ruta dentro de la tienda (/page/…) o "
 "\"mailto:\" con una dirección."
+
+#~ msgid "Do you really want to resend this order?"
+#~ msgstr "¿Seguro que desea reenviar este pedido?"
+
+#~ msgid "Do you really want to delete the selected vouchers?"
+#~ msgstr "¿Seguro que desea eliminar los vales seleccionados?"
 
 #~ msgid "Images have been deleted."
 #~ msgstr "Imágenes eliminadas."

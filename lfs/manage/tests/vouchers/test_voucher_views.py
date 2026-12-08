@@ -170,24 +170,113 @@ class TestListingAndDeletingVouchers:
         assert self.listed(manager, xmas, usage_filter="used") == ["SUMMER1"]
         assert self.listed(manager, xmas, usage_filter="unused") == ["SUMMER2", "WINTER"]
 
-    def test_deletes_the_selected_vouchers(self, manager, xmas):
+
+class TestDeletingVouchers:
+    """Deleting vouchers is confirmed in a modal; only the modal's form posts to the delete endpoint."""
+
+    def confirm(self, client, group: VoucherGroup, *ids) -> str:
+        """Return the content of the confirmation modal for the vouchers ``ids`` of ``group``."""
+        response = client.get(
+            reverse("lfs_manage_delete_vouchers_confirm", kwargs={"id": group.id}), {"voucher-ids": ids}
+        )
+        assert response.status_code == 200
+        return response.content.decode()
+
+    def delete(self, client, group: VoucherGroup, *ids):
+        """Post the confirmation of deleting the vouchers ``ids`` of ``group``."""
+        return client.post(reverse("lfs_manage_delete_vouchers", kwargs={"id": group.id}), {"voucher-ids": ids})
+
+    def test_confirmation_says_how_many_are_deleted_and_how_many_were_used(self, manager, xmas):
+        new, used = voucher(xmas, "NEW"), voucher(xmas, "USED", used_amount=1)
+        voucher(xmas, "UNSELECTED")
+
+        content = self.confirm(manager, xmas, new.id, used.id)
+
+        assert "2 vouchers will be deleted." in content
+        assert "1 of them has already been used." in content
+        assert xmas.vouchers.count() == 3
+
+    def test_confirmation_without_used_vouchers_does_not_mention_uses(self, manager, xmas):
+        content = self.confirm(manager, xmas, voucher(xmas, "NEW").id)
+
+        assert "1 voucher will be deleted." in content
+        assert "already been used" not in content
+
+    def test_confirmation_without_selection_asks_to_select(self, manager, xmas):
+        voucher(xmas, "NEW")
+
+        content = self.confirm(manager, xmas)
+
+        assert "Please select the vouchers you want to delete first." in content
+        assert "will be deleted" not in content
+
+    def test_confirmation_ignores_vouchers_of_another_group_and_malformed_ids(self, manager, xmas):
+        other = voucher(VoucherGroup.objects.create(name="Easter"), "EASTER")
+
+        content = self.confirm(manager, xmas, other.id, "abc")
+
+        assert "Please select the vouchers you want to delete first." in content
+
+    def test_deletes_the_confirmed_vouchers(self, manager, xmas):
         keep, delete = voucher(xmas, "KEEP"), voucher(xmas, "DELETE")
 
-        response = manager.post(
-            tab("lfs_manage_voucher_group_vouchers", xmas), {"delete_vouchers": "1", "voucher-ids": [delete.id]}
-        )
+        response = self.delete(manager, xmas, delete.id)
 
         assert list(xmas.vouchers.all()) == [keep]
+        assert response["Location"] == tab("lfs_manage_voucher_group_vouchers", xmas)
         assert messages_of(response) == ["1 vouchers have been deleted."]
+
+    def test_the_tab_form_without_confirmation_deletes_nothing(self, manager, xmas):
+        v = voucher(xmas, "KEEP")
+
+        manager.post(tab("lfs_manage_voucher_group_vouchers", xmas), {"delete_vouchers": "1", "voucher-ids": [v.id]})
+
+        assert list(xmas.vouchers.all()) == [v]
+
+    def test_deleting_needs_a_post(self, manager, xmas):
+        v = voucher(xmas, "KEEP")
+
+        response = manager.get(reverse("lfs_manage_delete_vouchers", kwargs={"id": xmas.id}), {"voucher-ids": v.id})
+
+        assert response.status_code == 405
+        assert list(xmas.vouchers.all()) == [v]
 
     def test_does_not_delete_vouchers_of_another_group(self, manager, xmas):
         other = voucher(VoucherGroup.objects.create(name="Easter"), "EASTER")
 
-        manager.post(
-            tab("lfs_manage_voucher_group_vouchers", xmas), {"delete_vouchers": "1", "voucher-ids": [other.id]}
-        )
+        response = self.delete(manager, xmas, other.id)
 
         assert Voucher.objects.filter(pk=other.pk).exists()
+        assert messages_of(response) == []
+
+    def test_no_selection_or_malformed_ids_delete_nothing(self, manager, xmas):
+        v = voucher(xmas, "KEEP")
+
+        for ids in [(), ("abc",)]:
+            response = self.delete(manager, xmas, *ids)
+            assert response["Location"] == tab("lfs_manage_voucher_group_vouchers", xmas)
+
+        assert list(xmas.vouchers.all()) == [v]
+
+    def test_unknown_group_gives_404(self, manager, xmas):
+        v = voucher(xmas, "KEEP")
+        unknown = VoucherGroup(id=xmas.id + 1)
+
+        assert self.delete(manager, unknown, v.id).status_code == 404
+        assert manager.get(reverse("lfs_manage_delete_vouchers_confirm", kwargs={"id": xmas.id + 1})).status_code == 404
+        assert list(xmas.vouchers.all()) == [v]
+
+    def test_users_without_the_manage_permission_delete_nothing(self, client, regular_user, xmas):
+        v = voucher(xmas, "KEEP")
+        client.force_login(regular_user)
+
+        self.delete(client, xmas, v.id)
+        confirmation = client.get(
+            reverse("lfs_manage_delete_vouchers_confirm", kwargs={"id": xmas.id}), {"voucher-ids": v.id}
+        )
+
+        assert list(xmas.vouchers.all()) == [v]
+        assert "will be deleted" not in confirmation.content.decode()
 
 
 TODAY = datetime.date.today()
