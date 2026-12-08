@@ -27,6 +27,16 @@ Added
 
 Changed
 
+* Management: criteria (of discounts, customer taxes, payment and shipping methods, and of their prices) are ordered by
+  dragging their rows by a handle, or with Alt+Arrow up/down on the focused handle, instead of typing a position. The
+  trash button marks a stored criterion "Will be removed" until "Save" (click again to keep it), new rows are marked
+  "New", and "Cancel" brings back the stored criteria; the plus button of each row is gone, "Add criterion" adds a
+  row at the end. The criteria dialogs of payment and shipping prices work the same way as the tabs. A criteria form
+  whose order does not name each of its rows exactly once is refused, and nothing is saved.
+* Management: criterion values with several choices (countries, payment and shipping methods) are ticked as
+  checkboxes in a scrolling box instead of picked in a multiple select; above a list of more than eight values, a
+  search field filters it. Criteria rows have more room, and the row under the pointer is marked and shows its drag
+  handle.
 * Management: the portlets on the Portlets tab show the icon of their type instead of its name; the name is the
   icon's tooltip.
 * Management: the portlet types in the palette of the Portlets tab have more room, so long names wrap inside their
@@ -128,6 +138,8 @@ Changed
 
 Fixed
 
+* Management: saving a stored criterion of countries, payment or shipping methods with none of its values chosen
+  stores it without values; before, it caused a server error.
 * Management: in the product list beside the product pages, the open variant is written in white on its highlight;
   before, its name stayed grey and could hardly be read on the dark green.
 * Management: saving the topsellers or featured products with unknown or repeated product ids is refused as a whole
@@ -141,6 +153,17 @@ Fixed
   up under the pointer, and the next click switched the wrong tile.
 * Management: the image of a payment or shipping method is stored when its Data tab is saved; before, the form did
   not send files, and the chosen image was lost.
+* Management: the pages of payment and shipping methods no longer load the scripts ``payment_methods.js`` and
+  ``shipping_methods.js``, which did not exist (the browser got a 404, and a shop with hashed static file names a
+  server error).
+* Management: opening or saving the criteria of a payment or shipping price without htmx leads to the method's Prices
+  tab; before, the shipping price failed with a server error (missing template).
+* Management: changing a criterion row to the type Country, Payment Method or Shipping Method no longer preselects
+  the values of the criterion with the id 1.
+* Management: "Add Price" on the Prices tab of payment and shipping methods uses the management's colours instead of
+  Bootstrap's green.
+* Management: the Save buttons say "Speichern" in German, as the documentation does; before, Django's admin
+  translation "Sichern" won.
 
 Removed
 
@@ -169,6 +192,8 @@ Removed
 * Management: the checkboxes and the buttons "Add to Discount" and "Remove from Discount" and the manufacturer filter
   of the Products tab of a discount, with the templates ``manage/discounts/tabs/_available_products.html`` and
   ``_assigned_products.html`` and the script ``discounts.js``.
+* Management: the page ``manage/payment_methods/payment_price_criteria.html``; the criteria of a price are edited in
+  the dialog of the Prices tab only.
 
 1.11.0 (2026-12-07)
 ===================

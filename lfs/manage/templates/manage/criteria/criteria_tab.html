@@ -1,0 +1,15 @@
+{% load i18n %}
+{% comment %}
+The criteria tab of a discount, customer tax, payment or shipping method: the criteria (criteria_table.html) in a form
+with the save pill. Context: save_url, the URL the tab is saved to (and answers with this tab again), and criteria.
+{% endcomment %}
+<div class="mb-4">
+    <form method="post"
+          hx-post="{{ save_url }}"
+          hx-target="closest .tab-content"
+          hx-swap="innerHTML">
+        {% csrf_token %}
+        {% include "manage/criteria/criteria_table.html" %}
+        {% include "manage/snippets/save_pill.html" %}
+    </form>
+</div>

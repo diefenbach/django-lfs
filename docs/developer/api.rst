@@ -138,7 +138,8 @@ Criterion
 
     .. py:method:: lfs.criteria.models.Criterion.get_template(request)
 
-        Returns the template to render the criterion.
+        Returns the template to render the criterion. A template of your own extends ``manage/criteria/base.html``
+        and fills its blocks ``criteria``, ``operators`` or ``values``.
 
     .. py:method:: lfs.criteria.models.Criterion.get_value_type
 
@@ -148,6 +149,9 @@ Criterion
         * self.SELECT
         * self.MULTIPLE_SELECT
 
+        The management shows MULTIPLE_SELECT values as checkboxes (with a search field above more than eight values);
+        the checked ones reach ``update`` as a list, which is empty when none is checked.
+
     .. py:method:: lfs.criteria.models.Criterion.get_value
 
         Returns the current value of the criterion.
@@ -156,10 +160,12 @@ Criterion
 
         Returns ``True`` if the criterion is valid, otherwise ``False``.
 
-    .. py:method:: lfs.criteria.models.Criterion.render(request, position)
+    .. py:method:: lfs.criteria.models.Criterion.render(request, row_id=None)
 
-        Renders the criterion as HTML to display it in the management
-        form.
+        Renders the criterion as a row of the management's criteria form. ``row_id`` names the row's fields
+        (``type-<row_id>``, ``operator-<row_id>``, ``value-<row_id>``); it defaults to ``ex<id>`` for a stored
+        criterion and to a new random id otherwise. Each row sends its id in the hidden input ``criterion``, so the
+        form sends the ids in the order of its rows, which is the order the criteria are saved in.
 
     .. py:method:: lfs.criteria.models.Criterion.update(value)
 

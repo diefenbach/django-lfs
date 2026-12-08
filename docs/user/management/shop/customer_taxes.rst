@@ -61,9 +61,12 @@ Criteria tab
 .. image:: /images/manage_customer_tax_criteria.png
    :alt: The Criteria tab of a customer tax with a country criterion
 
-The customer tax applies when all its criteria are met, e.g. a ``Country`` criterion for the countries it is valid
-for. Click ``Add criterion``, select the type, operator and value of each criterion, and click ``Save`` at the bottom
-of the screen. The plus button of a row adds another criterion below it, the trash can removes the row.
+The customer tax applies when all its criteria are met, e.g. a ``Country`` criterion for the countries it is valid for.
+Click ``Add criterion``, select the type, operator and value of each criterion, and click ``Save`` at the bottom of the
+screen. Values with several choices, such as countries, are ticked as checkboxes; above a list of more than eight
+values, a search field filters it. Drag a row by its handle to change the order of the criteria; with the keyboard,
+focus the handle and press ``Alt`` and the up or down arrow. The trash can marks a criterion ``Will be removed`` (click
+it again to keep it). Nothing changes before ``Save``; ``Cancel`` discards all changes.
 
 See also
 ========
