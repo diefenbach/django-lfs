@@ -186,6 +186,17 @@ LFS_EXTRA_ORDER_STATES
             pass
         order_state_changed.connect(handle_order_state_changed)
 
+LFS_HIDDEN_ORDER_STATES
+    Built-in order states the shop does not use, as a list of their ids. They are not offered in the management
+    (order state, order filter) and not counted as open orders (dashboard, "Open orders" filter). An order that
+    still has a hidden state keeps it and shows the state's number. The extra states of LFS_EXTRA_ORDER_STATES are
+    not affected. Default: ``[]``. An example value that hides the built-in state Prepared, e.g. because the shop
+    has a custom state of its own for it:
+
+    .. code-block:: python
+
+        LFS_HIDDEN_ORDER_STATES = [7]
+
 
 LFS_ONE_PAGE_CHECKOUT_FORM
     The form used on the checkout page. This setting is optional; the
