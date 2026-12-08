@@ -1,7 +1,9 @@
+from typing import Any
+
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
-from lfs.order.settings import ORDER_STATES
+import lfs.order.settings
 from lfs.payment.models import PaymentMethod
 
 # The value of the state filter that shows all open orders (lfs.order.settings.OPEN_ORDER_STATES).
@@ -9,7 +11,10 @@ OPEN = "open"
 
 
 class OrderFilterForm(forms.Form):
-    """Form for filtering orders by various criteria."""
+    """Form for filtering orders by various criteria.
+
+    The states are read when the form is created, so they follow lfs.order.settings (without hidden states).
+    """
 
     name = forms.CharField(
         label=_("Customer Name"),
@@ -21,7 +26,7 @@ class OrderFilterForm(forms.Form):
     state = forms.ChoiceField(
         label=_("Order State"),
         required=False,
-        choices=[("", _("All States")), (OPEN, _("Open orders"))] + list(ORDER_STATES),
+        choices=[],
         widget=forms.Select(attrs={"class": "form-select form-select-sm"}),
     )
 
@@ -48,8 +53,11 @@ class OrderFilterForm(forms.Form):
         ),
     )
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
+        self.fields["state"].choices = [("", _("All States")), (OPEN, _("Open orders"))] + list(
+            lfs.order.settings.ORDER_STATES
+        )
         choices = [("", _("All Payment Methods"))]
         for pm in PaymentMethod.objects.all().order_by("name"):
             choices.append((str(pm.id), pm.name))

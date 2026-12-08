@@ -107,6 +107,20 @@ def test_counts_the_open_orders_by_state(manager):
     ]
 
 
+def test_does_not_count_a_hidden_state_as_open(manager, prepared_hidden):
+    for state in (SUBMITTED, PREPARED):
+        order(state)
+
+    open_orders = tile(get(manager), "open-orders")["open_orders"]
+
+    assert [(o["state"], o["count"]) for o in open_orders] == [
+        (SUBMITTED, 1),
+        (PAID, 0),
+        (PAYMENT_FAILED, 0),
+        (PAYMENT_FLAGGED, 0),
+    ]
+
+
 def test_each_open_order_state_leads_to_the_order_list_filtered_by_it(manager):
     order(PAYMENT_FLAGGED)
     content = get(manager).content.decode()

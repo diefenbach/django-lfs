@@ -1,6 +1,14 @@
 HISTORY
 =======
 
+1.12.1 (unreleased)
+===================
+
+Added
+
+* Setting ``LFS_HIDDEN_ORDER_STATES``: built-in order states a shop does not use, e.g. ``[7]`` for Prepared when the
+  shop has a custom state of its own for it, are no longer offered in the management and not counted as open orders.
+
 1.12.0 (2026-12-08)
 ===================
 

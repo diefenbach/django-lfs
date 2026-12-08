@@ -22,7 +22,8 @@ from lfs.marketing.models import OrderRatingMail
 from lfs.marketing.utils import get_orders
 from lfs.order.models import Order, OrderItem
 from lfs.manage.products.services import listed_out_of_stock
-from lfs.order.settings import CANCELED, OPEN_ORDER_STATES, ORDER_STATES, PAYMENT_FAILED, PAYMENT_FLAGGED
+import lfs.order.settings
+from lfs.order.settings import CANCELED, PAYMENT_FAILED, PAYMENT_FLAGGED
 
 # Orders that bring no money: canceled ones, and those whose payment failed or was flagged by the payment provider.
 NOT_REVENUE_STATES = (CANCELED, PAYMENT_FAILED, PAYMENT_FLAGGED)
@@ -203,15 +204,16 @@ def revenue_orders() -> QuerySet[Order]:
 
 def get_open_orders() -> list[OpenOrders]:
     """Returns the number of orders in each of the ``OPEN_ORDER_STATES``, in that order, zero included."""
+    open_states = lfs.order.settings.OPEN_ORDER_STATES
     counts = dict(
-        Order.objects.filter(state__in=OPEN_ORDER_STATES)
+        Order.objects.filter(state__in=open_states)
         .order_by()
         .values("state")
         .annotate(count=Count("id"))
         .values_list("state", "count")
     )
-    names = dict(ORDER_STATES)
-    return [{"state": state, "name": str(names[state]), "count": counts.get(state, 0)} for state in OPEN_ORDER_STATES]
+    names = dict(lfs.order.settings.ORDER_STATES)
+    return [{"state": state, "name": str(names[state]), "count": counts.get(state, 0)} for state in open_states]
 
 
 def get_reviews_to_moderate() -> int:

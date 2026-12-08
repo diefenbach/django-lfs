@@ -7,8 +7,11 @@ if not settings.configured:
     os.environ.setdefault("DJANGO_SETTINGS_MODULE", "project.settings.testing")
     django.setup()
 
+import importlib
+
 import pytest
 from django.contrib.auth import get_user_model
+from django.test import override_settings
 from django.test import RequestFactory
 
 from lfs.catalog.models import StaticBlock, Product, Category
@@ -19,6 +22,7 @@ from lfs.voucher.models import VoucherGroup, VoucherOptions, Voucher
 from lfs.tax.models import Tax
 from lfs.core.models import Shop
 from lfs.cart.models import Cart
+import lfs.order.settings
 from lfs.order.models import Order
 from lfs.customer.models import Customer
 from lfs.shipping.models import ShippingMethod
@@ -328,6 +332,18 @@ def manager(client, admin_user, shop):
     """A test client logged in as a shop manager."""
     client.force_login(admin_user)
     return client
+
+
+@pytest.fixture
+def prepared_hidden():
+    """The shop hides the built-in state Prepared with LFS_HIDDEN_ORDER_STATES.
+
+    lfs.order.settings reads the setting when it is imported, so it is read again here and once more afterwards.
+    """
+    with override_settings(LFS_HIDDEN_ORDER_STATES=[lfs.order.settings.PREPARED]):
+        importlib.reload(lfs.order.settings)
+        yield
+    importlib.reload(lfs.order.settings)
 
 
 @pytest.fixture

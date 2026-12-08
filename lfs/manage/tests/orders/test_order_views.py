@@ -184,6 +184,34 @@ class TestList:
         assert len(listed(manager, page=2)) == 2
 
 
+class TestHiddenState:
+    """A state in LFS_HIDDEN_ORDER_STATES is neither offered nor counted as open."""
+
+    def test_the_filter_does_not_offer_a_hidden_state(self, manager, prepared_hidden):
+        content = manager.get(LIST).content.decode()
+
+        assert f'<option value="{PAID}">Paid</option>' in content
+        assert f'<option value="{PREPARED}">' not in content
+
+    def test_the_open_filter_does_not_show_orders_in_a_hidden_state(self, manager, prepared_hidden):
+        order("Anna", state=SUBMITTED)
+        order("Carl", state=PREPARED)
+
+        manager.post(reverse("lfs_manage_set_order_filter"), {"state": "open"})
+
+        assert listed(manager) == ["Anna"]
+
+    def test_an_order_in_a_hidden_state_is_listed_and_shown_with_the_number_of_its_state(
+        self, manager, prepared_hidden
+    ):
+        carl = order("Carl", state=PREPARED)
+
+        assert manager.get(LIST).context["orders_with_data"][0]["state_name"] == str(PREPARED)
+        content = manager.get(reverse("lfs_manage_order", kwargs={"order_id": carl.id})).content.decode()
+        assert f'<option value="{SUBMITTED}"' in content
+        assert f'<option value="{PREPARED}"' not in content
+
+
 class TestOrder:
     def test_shows_the_order_with_its_items_and_the_filtered_orders_beside_it(self, manager):
         jane = order("Jane", price=42.0)
