@@ -316,7 +316,7 @@ class TestSavingCriteria:
                 {
                     "type-1": "lfs.criteria.models.CartPriceCriterion",
                     "operator-1": str(LT),
-                    "position-1": "10",
+                    "criterion": "1",
                     "value-1": "500",
                 }
             )
@@ -334,7 +334,7 @@ class TestSavingCriteria:
                 {
                     "type-1": "lfs.criteria.models.WidthCriterion",
                     "operator-1": str(LT),
-                    "position-1": "10",
+                    "criterion": "1",
                     "value-1": "30",
                 }
             )
@@ -343,15 +343,16 @@ class TestSavingCriteria:
         assert [(type(c), c.value) for c in method.get_criteria()] == [(WidthCriterion, 30.0)]
 
     def test_an_empty_value_keeps_the_value_the_criterion_had(self, method):
-        CartPriceCriterion.objects.create(content=method, operator=GT, value=100, position=10)
+        stored = CartPriceCriterion.objects.create(content=method, operator=GT, value=100, position=10)
+        row = f"ex{stored.pk}"
 
         method.save_criteria(
             self.post(
                 {
-                    "type-1": "lfs.criteria.models.CartPriceCriterion",
-                    "operator-1": str(LT),
-                    "position-1": "10",
-                    "value-1": "",
+                    f"type-{row}": "lfs.criteria.models.CartPriceCriterion",
+                    f"operator-{row}": str(LT),
+                    "criterion": row,
+                    f"value-{row}": "",
                 }
             )
         )
@@ -367,7 +368,7 @@ class TestSavingCriteria:
                     {
                         "type-1": "lfs.criteria.models.CartPriceCriterion",
                         "operator-1": str(LT),
-                        "position-1": "10",
+                        "criterion": "1",
                         "value-1": entered,
                     }
                 )
@@ -380,7 +381,7 @@ class TestSavingCriteria:
         data = {
             "type-1": "lfs.criteria.models.CountryCriterion",
             "operator-1": str(Criterion.IS_SELECTED),
-            "position-1": "10",
+            "criterion": "1",
         }
         request = RequestFactory().post("/", {**data, "value-1": [de.pk, at.pk]})
 
@@ -390,7 +391,7 @@ class TestSavingCriteria:
 
     @pytest.mark.parametrize("type_", ["lfs.catalog.models.Product", "lfs.criteria.models.Criterion"])
     def test_ignores_a_type_that_is_not_listed(self, method, type_: str):
-        method.save_criteria(self.post({"type-1": type_, "operator-1": "0", "position-1": "10", "value-1": "1"}))
+        method.save_criteria(self.post({"type-1": type_, "operator-1": "0", "criterion": "1", "value-1": "1"}))
 
         assert method.get_criteria() == []
         assert not Product.objects.exists()

@@ -8,9 +8,6 @@ Products
 
 This section describes the product management interface (``Catalog / Products``).
 
-.. image:: /images/manage_product_data.png
-   :alt: The Data tab of a product, with the product list on the left
-
 On the left is the list of all products, on the right the selected product with its tabs.
 
 Product List
@@ -76,6 +73,9 @@ Add-ons can add tabs of their own after these.
 
 Data tab
 --------
+
+.. image:: /images/manage_product_data.png
+   :alt: The Data tab of a product, with the product list on the left
 
 Active
     Only active products are displayed to customers, can be found, and can be bought.
@@ -198,6 +198,9 @@ Variants
 Categories tab
 --------------
 
+.. image:: /images/manage_product_categories.png
+   :alt: The Categories tab of a product
+
 The categories of the product are shown as chips under ``Assigned categories``; the cross of a chip unchecks the
 category. Below, ``All categories`` shows the category tree: check the categories the product belongs to
 (``Filter categories`` finds a category by name). Then click ``Save`` at the bottom of the screen; ``Cancel``
@@ -221,7 +224,8 @@ The images are displayed on the product page. The first image is the default ima
 in overviews like categories or the search result.
 
 Add images
-    Under ``Add images`` choose one or more image files and click ``Upload images``.
+    Under ``Add images`` drop one or more image files on the upload area, or click it to choose them, and click
+    ``Upload images``.
 
 Change images
     Change the ``Position``, the ``Title`` or the ``Alt Text`` (the text for screen readers and search engines) and
@@ -241,10 +245,14 @@ Variants
 Attachments tab
 ---------------
 
+.. image:: /images/manage_product_attachments.png
+   :alt: The Attachments tab of a product with a PDF file
+
 Attachments are files the customer can download on the product page, for instance data sheets.
 
 Add attachments
-    Under ``Add attachments`` choose one or more files and click ``Upload attachments``.
+    Under ``Add attachments`` drop one or more files on the upload area, or click it to choose them, and click
+    ``Upload attachments``.
 
 Change attachments
     Change the ``Title``, the ``Description`` or the ``Position`` and click ``Save Changes``.
@@ -258,6 +266,9 @@ Delete attachments
 
 Variants tab
 ------------
+
+.. image:: /images/manage_product_variants.png
+   :alt: The Variants tab of a product with variants
 
 This tab manages the variants of a ``Product with variants`` and is only displayed for those.
 
@@ -290,6 +301,9 @@ Display type
     per property; if the customer selects a combination that does not exist, the shop says so. Click ``Change
     variant display type`` to save.
 
+    In the list each variant shows the values of the properties that tell the variants apart and its price; a variant
+    with a name of its own that differs from the product's name shows it in a small line below the values.
+
 .. _products_management_properties:
 
 .. rst-class:: lfs-tab
@@ -297,24 +311,47 @@ Display type
 Properties tab
 --------------
 
-This tab assigns properties to the product (through property groups) and sets their values.
+.. image:: /images/manage_product_properties.png
+   :alt: The Properties tab of a product with the property group Textiles
 
-#. Under ``Select Property Groups`` select the groups of the product (hold Ctrl or Cmd to select several) and click
-   ``Update property groups``.
+This tab assigns properties to the product (through property groups) and sets their values. Everything on it is
+saved together: changes to the groups and to the values take effect only when you click ``Save`` in the bar at the
+bottom of the screen, and ``Cancel`` there discards all of them.
 
-#. Enter the values of the properties and save them. Depending on the property there are up to three kinds of
-   values, each with its own button:
+Add a property group
+    Type a part of its name into ``Add property group`` at the top and click the group in the list below the field.
+    The list offers only the groups the product does not have yet. The group appears under ``Property groups``,
+    marked ``New``, with the number of its properties, and its properties appear below for their values.
 
-   Default values
-       The values the product has; saved with ``Update default values``.
+Remove a property group
+    Click ``Remove`` beside the group. It is marked ``Will be removed`` and its values are greyed out; ``Undo`` takes
+    it back. When you save, a dialog names each group to remove and how many stored values of this product it
+    deletes; ``Save and remove`` saves and removes them, ``Cancel`` returns to the tab without saving.
 
-   Filter values
-       The values used by the filters of the shop; saved with ``Update filter values``.
+Enter the values
+    Each group has its own heading. Below it are up to three cards side by side, one for each kind of value, with the
+    properties of the group used for it, in the order of the group. A property is at the same height in all cards;
+    where it is not used for a kind of value, its place stays empty.
 
-   Displayed values
-       The values displayed on the product page; saved with ``Update displayed values``.
+    Default values
+        Preselected for the customer of a configurable product (properties with ``Configurable``); one option of a
+        select field.
 
-For a product with variants the values of the variant properties are set on the ``Variants`` tab.
+    Filter values
+        Used by the filters of the shop (properties with ``Filterable``). Select fields offer their options as
+        checkboxes, several may be checked.
+
+    Displayed values
+        Shown on the product page (properties with ``Display on product``). Select fields offer their options as
+        checkboxes, several may be checked; the shop shows them in one line, separated by commas.
+
+    Number and text fields take their value in a text field; a number field stores only a number. When a select
+    field has more options than fit, the list fades out at the bottom; ``Show all … options`` shows all of them.
+    The titles of the groups and properties link to their own pages, which then show ``Back to <product>`` above
+    their tabs to return to this tab.
+
+For a product with variants this tab only assigns the property groups; the values are set on its variants, which the
+tab links to.
 
 .. _products_management_accessories:
 
@@ -323,21 +360,38 @@ For a product with variants the values of the variant properties are set on the 
 Accessories tab
 ---------------
 
+.. image:: /images/manage_product_accessories.png
+   :alt: The Accessories tab of a product with two accessories
+
 :ref:`Accessories <marketing_concepts_accessories>` are products that can be bought together with this product.
 
+Select products
+    Click a row to select it. Ctrl+click (Cmd+click on a Mac) adds a row to the selection or removes it from it;
+    Shift+click selects all rows from the row clicked last to this one. A double click on a row opens the product.
+
 Add accessories
-    In the section ``Products`` (searchable by name and SKU) select the products and click ``Add as Accessories``.
+    In the section ``Products`` (searchable by name, filtered by a category, which can be searched by name, and, with
+    ``Only active products``, which is on at first, limited to active products; more products load as you scroll down)
+    select the products and drag them into the accessories on the right, to the position where they belong, or below
+    the last row to add them at the end. They are marked ``New`` and start with the quantity 1. The products are sorted
+    by name; variants follow their product, indented under it, and show their options, e.g. ``Colour: Red``. The
+    product itself is not offered.
 
 Change accessories
-    In the section ``Accessories`` change the ``Position`` (lower numbers come first) and the ``Quantity`` (the
-    amount the customer adds to the cart with the accessory) and click ``Save Changes``.
+    Drag accessories to their new position: the shop shows them in this order. Change the ``Quantity``, the amount the
+    customer adds to the cart with the accessory; it must be above 0.
 
 Remove accessories
-    In the section ``Accessories`` select the products and click ``Remove Selected``.
+    Select the accessories and drag them to the products on the left, which are marked as the place to drop them.
+    They go to the top of the products, marked ``Will be removed``.
 
 Variants
-    Offer the accessories of their product. To give a variant accessories of its own, check ``Active accessories``
-    and click ``Save``.
+    Offer the accessories of their product. To give a variant accessories of its own, switch on ``Active
+    accessories``.
+
+Save
+    Changes take effect only with ``Save``, which appears at the bottom as soon as something has changed; ``Cancel``
+    brings back the stored accessories. Searching and scrolling the products keeps unsaved changes.
 
 .. _products_management_related_products:
 
@@ -346,17 +400,29 @@ Variants
 Related products tab
 --------------------
 
+.. image:: /images/manage_product_related.png
+   :alt: The Related products tab of a product
+
 :ref:`Related products <marketing_concepts_related_products>` are shown to customers who view this product.
 
+Select products, search and filter them
+    As on the :ref:`Accessories tab <products_management_accessories>`.
+
 Add related products
-    In the section ``Products`` select the products and click ``Add as Related``.
+    Select the products and drag them into the related products on the right, which are marked as the place to drop
+    them. They go to the top of the related products, marked ``New``. Related products have no order of their own; the
+    tab shows them by name.
 
 Remove related products
-    In the section ``Related Products`` select the products and click ``Remove Selected``.
+    Select the related products and drag them to the products on the left. They go to the top of the products,
+    marked ``Will be removed``.
 
 Variants
-    Show the related products of their product. To give a variant related products of its own, check ``Active
-    related products`` and click ``Save``.
+    Show the related products of their product. To give a variant related products of its own, switch on ``Active
+    related products``.
+
+Save
+    Changes take effect only with ``Save``; ``Cancel`` brings back the stored related products.
 
 .. _products_management_stock:
 
@@ -431,6 +497,9 @@ Packing unit
 SEO tab
 -------
 
+.. image:: /images/manage_product_seo.png
+   :alt: The SEO tab of a product
+
 This tab is used to optimize the product page for search engines. As soon as you change a field, ``Save`` and
 ``Cancel`` appear at the bottom of the screen: ``Save`` saves the changes, ``Cancel`` discards them.
 
@@ -462,11 +531,13 @@ Meta description
 Portlets tab
 ------------
 
+.. image:: /images/manage_product_portlets.png
+   :alt: The Portlets tab of a product
+
 This tab is used to assign :term:`portlets` to the product.
 
 Blocked parent slots
-    By default the product inherits the portlets of its category. To block them, check the slots and click ``Save
-    blocked parent slots``.
+    By default the product inherits the portlets of its category. To block them, check the slots and click ``Save``.
 
 To add, edit, delete and sort portlets see :ref:`Managing portlets <portlets_concepts_manage>`.
 

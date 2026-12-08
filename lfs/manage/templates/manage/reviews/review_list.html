@@ -55,10 +55,7 @@
                                     <i class="bi bi-star me-2"></i>
                                     {% trans 'Reviews' %}
                                 </h2>
-                                <!-- Pagination -->
-                                {% if reviews_page.paginator.num_pages > 1 %}
-                                    {% include 'manage/snippets/pagination.html' with page_obj=reviews_page url_name='lfs_manage_reviews' page_info_position='beside' %}
-                                {% endif %}
+                                {% include "manage/snippets/list_count.html" with count=reviews_page.paginator.count %}
                             </div>
                         </div>
                         <div class="card-body overflow-y-auto">
@@ -111,49 +108,7 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        {% for review_data in reviews_with_data %}
-                                        <tr class="review-row" style="cursor: pointer;" onclick="window.location.href='{% url 'lfs_manage_review' review_data.review.id %}'">
-                                            <td>
-                                                #{{ review_data.review.id }}
-                                            </td>
-                                            <td>
-                                                {{ review_data.user_display }}
-                                            </td>
-                                            <td>
-                                                {{ review_data.product_name|truncatechars:50 }}
-                                            </td>
-                                            <td>
-                                                {{ review_data.rating_display }}
-                                            </td>
-                                            <td>
-                                                {% if review_data.review.active %}
-                                                    <span class="badge bg-success"><i class="bi bi-check"></i></span>
-                                                {% else %}
-                                                    <span class="badge bg-secondary"><i class="bi bi-x"></i></span>
-                                                {% endif %}
-                                            </td>
-                                            <td>
-                                                <div>{{ review_data.review.creation_date|date:"SHORT_DATETIME_FORMAT" }}</div>
-                                            </td>
-                                            <td class="text-center">
-                                                <div class="btn-group btn-group-sm">
-                                                    <a href="{% url 'lfs_manage_review' review_data.review.id %}" 
-                                                        class="btn btn-outline-primary btn-sm"
-                                                        title="{% trans 'View Review' %}">
-                                                        <i class="bi bi-eye"></i>
-                                                    </a>
-                                                    <button class="btn btn-outline-danger btn-sm"
-                                                            onclick="event.stopPropagation();"
-                                                            hx-get="{% url 'lfs_manage_delete_review_confirm' review_data.review.id %}" 
-                                                            hx-target="#modal-body-lg"
-                                                            hx-swap="innerHTML"
-                                                            title="{% trans 'Delete Review' %}">
-                                                        <i class="bi bi-trash"></i>
-                                                    </button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        {% endfor %}
+                                        {% include "manage/reviews/_review_rows.html" %}
                                     </tbody>
                                 </table>
                             </div>

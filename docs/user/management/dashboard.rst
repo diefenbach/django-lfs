@@ -36,6 +36,27 @@ into a button that opens the menus and links, with their names; the shop name st
 Customizing the dashboard
 =========================
 
+.. The video of customizing the dashboard, in the language of the build (see setup() in docs/conf.py); it is
+   recorded by bin/screenshots dashboard_video.
+
+.. only:: not language_de
+
+   .. raw:: html
+
+      <video autoplay muted loop playsinline controls width="100%"
+             poster="../../_static/videos/dashboard_customize.png">
+        <source src="../../_static/videos/dashboard_customize.webm" type="video/webm">
+      </video>
+
+.. only:: language_de
+
+   .. raw:: html
+
+      <video autoplay muted loop playsinline controls width="100%"
+             poster="../../_static/videos/dashboard_customize.de.png">
+        <source src="../../_static/videos/dashboard_customize.de.webm" type="video/webm">
+      </video>
+
 Each user lays out their own dashboard: which tiles they see, where, how wide and how high; this changes only their
 own dashboard. On a wide screen (from 992 pixels, as on a laptop) the dashboard is a grid of four columns and rows of
 the same height, in which every tile has its place and takes one to four columns and one to three rows. Cells may
@@ -54,7 +75,7 @@ number take one row, the others two. No tile is stretched and no cell stays free
 
 ``Customize``
     At the top right of the dashboard, where it stays while you scroll: switches into the customize mode. A sidebar on the right lists every tile
-    with a switch. On a wide screen the free cells of the grid are shown as tinted, dashed boxes, and the edges of
+    with a switch; in a low window the list scrolls on its own, so the sidebar stays in place. On a wide screen the free cells of the grid are shown as tinted, dashed boxes, and the edges of
     the tiles can be dragged.
 
 Finding a tile
@@ -102,6 +123,9 @@ Height
 
 The tiles
 =========
+
+.. image:: /images/manage_dashboard.png
+   :alt: The dashboard with its default tiles
 
 Greeting
     Greets you by the time of day (good morning from 5:00, good afternoon from 11:00, good evening from 18:00) and

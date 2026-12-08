@@ -19,6 +19,11 @@
     padding: 4px !important;
 }
 
+/* The loader of the next images (manage/snippets/load_more.html) spans the whole row. */
+.image-grid-container > .lfs-load-more {
+    grid-column: 1 / -1;
+}
+
 #imageContainer,
 #imageContainer .image-grid {
     display: block !important;

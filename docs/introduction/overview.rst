@@ -8,10 +8,10 @@ What is LFS?
 ============
 
 LFS (Lightning Fast Shop) is an open source online shop built on Python and
-Django. It covers the whole way from the catalog to the paid order and comes
-with its own management interface for the daily work in a shop. Prices, taxes,
-shipping and payment follow configurable rules instead of code changes in the
-core.
+Django. It covers everything from the catalog to the paid order and comes with
+its own management interface for the day-to-day work in a shop. Prices, taxes,
+shipping and payment follow configurable rules instead of requiring code
+changes in the core.
 
 Features
 ========
@@ -22,8 +22,8 @@ How To Read This Documentation
 ==============================
 
 Start with the :doc:`installation <installation>`, then follow :ref:`getting started <getting_started>` from an
-empty shop to a first product. The :ref:`concepts of LFS <index_users_concepts>` explain what it can do and what not.
-When you get stuck, look into the :ref:`how-tos for users <index_users_howtos>` or the
+empty shop to a first product. The :ref:`concepts of LFS <index_users_concepts>` explain what it can and cannot do.
+If you get stuck, look at the :ref:`how-tos for users <index_users_howtos>` or the
 :ref:`management interface reference <index_users_management_interface>`. Upgrading an existing shop is described
 in the :doc:`upgrade notes <upgrade_notes>`.
 

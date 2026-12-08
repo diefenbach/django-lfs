@@ -1,0 +1,131 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2009-2026, Kai Diefenbach, et al.
+# This file is distributed under the same license as the django-lfs package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-lfs 1.11\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 19:01+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: django-lfs\n"
+"Language: de\n"
+"Language-Team: German\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Glossary"
+msgstr "Glossar"
+
+msgid "BSD-License"
+msgstr "BSD-License"
+
+msgid ""
+"LFS is distributed under the BSD-License, which is a permissive free "
+"software license. See also: http://en.wikipedia.org/wiki/BSD_licenses"
+msgstr ""
+"LFS steht unter der BSD-Lizenz, einer freizügigen Lizenz für freie "
+"Software. Siehe auch: http://en.wikipedia.org/wiki/BSD_licenses"
+
+msgid "Django"
+msgstr "Django"
+
+msgid "The web framework LFS is built on. See also http://www.djangoproject.com."
+msgstr ""
+"Das Web-Framework, auf dem LFS aufbaut. Siehe auch "
+"http://www.djangoproject.com."
+
+msgid "LMI"
+msgstr "LMI"
+
+msgid "Acronym for LFS Management Interface. See also :term:`MI`."
+msgstr ""
+"Abkürzung für LFS Management Interface, die Verwaltung von LFS. Siehe "
+"auch :term:`MI`."
+
+msgid "MI"
+msgstr "MI"
+
+msgid "Acronym for Management Interface."
+msgstr "Abkürzung für Management Interface, die Verwaltung."
+
+msgid "Portlet"
+msgstr "Portlet"
+
+msgid "Portlets"
+msgstr "Portlets"
+
+msgid "A portlet is a piece of content that is managed in :term:`Slots`."
+msgstr "Ein Portlet ist ein Inhaltsbaustein, der in :term:`Slots` verwaltet wird."
+
+msgid "Shop customer"
+msgstr "Shop customer"
+
+msgid "The person who buys goods from the shop."
+msgstr "Der Kunde, der im Shop Waren kauft."
+
+msgid "Shop manager"
+msgstr "Shop manager"
+
+msgid ""
+"The person who puts content into the shop, such as products, categories, "
+"shipping methods and the like."
+msgstr ""
+"Die Person, die Inhalte in den Shop einpflegt, etwa Produkte, Kategorien,"
+" Lieferarten und Ähnliches."
+
+msgid "Shop owner"
+msgstr "Shop owner"
+
+msgid "The person who sells goods in the shop."
+msgstr "Der Shopbetreiber, der im Shop Waren verkauft."
+
+msgid "Slot"
+msgstr "Slot"
+
+msgid "Slots"
+msgstr "Slots"
+
+msgid "Slots are displayed to the left and right of the main content."
+msgstr "Slots werden links und rechts neben dem Hauptinhalt angezeigt."
+
+msgid "Static Block"
+msgstr "Static Block"
+
+msgid ""
+"A static block is a piece of HTML that is managed in a central place and "
+"can be reused by several content objects, such as the shop, a category, a"
+" product or a page."
+msgstr ""
+"Ein statischer Block ist ein Stück HTML, das an zentraler Stelle "
+"verwaltet wird und von mehreren Inhaltsobjekten wiederverwendet werden "
+"kann, etwa vom Shop, einer Kategorie, einem Produkt oder einer Seite."
+
+msgid "Templates"
+msgstr "Templates"
+
+msgid "Templates are used to structure the content of a category or product."
+msgstr ""
+"Schablonen (Templates) legen den Aufbau des Inhalts einer Kategorie oder "
+"eines Produkts fest."
+
+msgid "Top Level Categories"
+msgstr "Top Level Categories"
+
+msgid "Categories that have no parent category."
+msgstr "Kategorien ohne übergeordnete Kategorie (Hauptkategorien)."
+
+msgid "WYSIWYG"
+msgstr "WYSIWYG"
+
+msgid ""
+"Acronym for ``What You See Is What You Get``. See also: "
+"http://en.wikipedia.org/wiki/WYSIWYG."
+msgstr ""
+"Abkürzung für ``What You See Is What You Get``. Siehe auch: "
+"http://en.wikipedia.org/wiki/WYSIWYG."
+

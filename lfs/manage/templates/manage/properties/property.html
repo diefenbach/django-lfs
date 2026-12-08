@@ -9,27 +9,74 @@
             <aside class="col-3 bg-white border-end p-4 pt-3 overflow-y-auto" style="height: calc(100vh - 57px);">
                 <div class="padding-bottom-100">
                     <div class="mb-3 fw-semibold">{% trans "Properties" %}</div>
-                    <div class="input-group mb-3">
-                        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
-                        <input type="search" 
-                            class="form-control" 
-                            placeholder="{% trans 'Search' %}" 
-                            name="q"
-                            value="{{ search_query }}"
-                            hx-get="{{ request.path }}"
-                            hx-target="#properties-list"
-                            hx-select="#properties-list"
-                            hx-trigger="input changed delay:300ms, keyup[key=='Escape'] delay:100ms"
-                            hx-include="this"
-                            hx-push-url="true"
-                            aria-label="{% trans 'Search properties' %}">
-                    </div>
+                    {# Search and filter go into the query string, so the links of the list and the tabs keep them. #}
+                    <form method="get" action="{{ request.path }}">
+                        <div class="input-group mb-2">
+                            <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                            <input type="search"
+                                class="form-control"
+                                placeholder="{% trans 'Search' %}"
+                                name="q"
+                                value="{{ search_query }}"
+                                hx-get="{{ request.path }}"
+                                hx-target="#properties-list"
+                                hx-select="#properties-list"
+                                hx-swap="outerHTML"
+                                hx-trigger="input changed delay:300ms, keyup[key=='Escape'] delay:100ms"
+                                hx-include="closest form"
+                                hx-push-url="true"
+                                aria-label="{% trans 'Search properties' %}">
+                        </div>
+                        <select name="show"
+                                class="form-select form-select-sm mb-3"
+                                hx-get="{{ request.path }}"
+                                hx-target="#properties-list"
+                                hx-select="#properties-list"
+                                hx-swap="outerHTML"
+                                hx-trigger="change"
+                                hx-include="closest form"
+                                hx-push-url="true"
+                                aria-label="{% trans 'Filter properties' %}">
+                            <option value="">{% trans "All" %}</option>
+                            <optgroup label="{% translate 'Use' context 'property' %}">
+                                <option value="variants"{% if show == "variants" %} selected{% endif %}>{% trans "For Variants" %}</option>
+                                <option value="filterable"{% if show == "filterable" %} selected{% endif %}>{% trans "Filterable" %}</option>
+                                <option value="configurable"{% if show == "configurable" %} selected{% endif %}>{% trans "Configurable" %}</option>
+                                <option value="display_on_product"{% if show == "display_on_product" %} selected{% endif %}>{% trans "Display on product" %}</option>
+                            </optgroup>
+                            <optgroup label="{% translate 'Type' context 'property' %}">
+                                <option value="text"{% if show == "text" %} selected{% endif %}>{% translate "Text" context "property type" %}</option>
+                                <option value="number"{% if show == "number" %} selected{% endif %}>{% translate "Number" context "property type" %}</option>
+                                <option value="select"{% if show == "select" %} selected{% endif %}>{% translate "Select" context "property type" %}</option>
+                            </optgroup>
+                            <option value="without_products"{% if show == "without_products" %} selected{% endif %}>{% trans "Without products" %}</option>
+                        </select>
+                    </form>
                     <div class="list-group" id="properties-list">
-                        {% for p in page %}
-                            <a class="list-group-item list-group-item-action {% if p.id == property.id %}active{% endif %}"
-                               href="{% url 'lfs_manage_property' p.id %}{% if search_query %}?q={{ search_query }}{% endif %}">
-                                {{ p.name }}
+                        {% for p in properties %}
+                            <a id="sidebar-property-{{ p.id }}"
+                               class="list-group-item list-group-item-action {% if p.id == property.id %}active{% endif %}"
+                               {% if p.id == property.id %}aria-current="page"{% endif %}
+                               href="{% url 'lfs_manage_property' p.id %}{{ list_query }}">
+                                <div class="d-flex justify-content-between align-items-start gap-2">
+                                    <span class="text-break">{{ p.name }}</span>
+                                    <span class="badge rounded-pill text-bg-light border fw-normal">{% if p.is_number_field %}{% translate "Number" context "property type" %}{% elif p.is_select_field %}{% translate "Select" context "property type" %}{% else %}{% translate "Text" context "property type" %}{% endif %}</span>
+                                </div>
+                                {% if p.title and p.title != p.name %}
+                                    <div class="small opacity-75 text-break">{{ p.title }}</div>
+                                {% endif %}
+                                <div class="d-flex justify-content-between align-items-center small opacity-75 mt-1">
+                                    <span class="d-flex gap-2">
+                                        {% if p.variants %}<i class="bi bi-diagram-3" role="img" title="{% trans 'For Variants' %}" aria-label="{% trans 'For Variants' %}"></i>{% endif %}
+                                        {% if p.filterable %}<i class="bi bi-funnel" role="img" title="{% trans 'Filterable' %}" aria-label="{% trans 'Filterable' %}"></i>{% endif %}
+                                        {% if p.configurable %}<i class="bi bi-sliders" role="img" title="{% trans 'Configurable' %}" aria-label="{% trans 'Configurable' %}"></i>{% endif %}
+                                        {% if p.display_on_product %}<i class="bi bi-eye" role="img" title="{% trans 'Display on product' %}" aria-label="{% trans 'Display on product' %}"></i>{% endif %}
+                                    </span>
+                                    <span class="lfs-property-usage" title="{% trans 'Property groups with this property · products that have it through these groups' %}">{% blocktrans count counter=p.group_count %}{{ counter }} group{% plural %}{{ counter }} groups{% endblocktrans %} · {% blocktrans count counter=p.product_count %}{{ counter }} product{% plural %}{{ counter }} products{% endblocktrans %}</span>
+                                </div>
                             </a>
+                        {% empty %}
+                            <div class="text-body-secondary small">{% trans "No properties found." %}</div>
                         {% endfor %}
                     </div>
                 </div>
@@ -37,6 +84,7 @@
 
             <main class="col-9 p-4 pt-3 scrollable-content">
                 <div class="padding-bottom-100">
+                    {% include "manage/_back_to_product.html" %}
                     <div class="d-flex justify-content-between fw-semibold">
                         <nav aria-label="Breadcrumb" class="me-2">
                             <ol class="breadcrumb mb-0 small">
@@ -184,7 +232,7 @@
                                         <tbody>
                                             <!-- Add new option row -->
                                             <tr>
-                                                <form method="post" action="{% url 'lfs_add_property_option' property.id %}" class="add-option-form">
+                                                <form method="post" action="{% url 'lfs_add_property_option' property.id %}{{ next_query }}" class="add-option-form">
                                                     {% csrf_token %}
                                                     <td>
                                                         <input class="form-control form-control-sm" 
@@ -211,7 +259,7 @@
                                             <!-- Existing options -->
                                             {% for option in property.options.all %}
                                             <tr>
-                                                <form method="post" action="{% url 'lfs_update_property_option' property.id %}" class="update-option-form">
+                                                <form method="post" action="{% url 'lfs_update_property_option' property.id %}{{ next_query }}" class="update-option-form">
                                                     {% csrf_token %}
                                                     <input type="hidden" name="option_id" value="{{ option.id }}"/>
                                                     <td>

@@ -13,7 +13,6 @@ from django.template.loader import get_template, render_to_string
 from django.urls import reverse
 from django.utils.safestring import SafeString, mark_safe
 from django.utils.translation import get_language
-from django.utils.translation import gettext as _
 
 from crispy_forms.exceptions import CrispyError
 from crispy_forms.utils import TEMPLATE_PACK
@@ -221,10 +220,12 @@ def review_summary(reviews: Iterable[Any]) -> ReviewSummary:
 
 
 class VariantRow(TypedDict):
-    """A variant with the (title, value) pairs that tell it apart from the other variants."""
+    """A variant with the (title, value) pairs that tell it apart from the other variants, and its own name, which is
+    empty when it is its parent's."""
 
     variant: Product
     values: list[tuple[str, str]]
+    name: str
 
 
 class VariantList(TypedDict):
@@ -235,16 +236,22 @@ class VariantList(TypedDict):
     shared: list[tuple[str, str]]
 
 
+def _own_name(variant: Product) -> str:
+    """Return the name of ``variant`` when it differs from its parent's, else an empty string."""
+    name = variant.get_name()
+    return name if variant.parent is None or name != variant.parent.get_name() else ""
+
+
 @register.simple_tag
 def variant_list(variants: list[Product]) -> VariantList:
     """Split the properties of ``variants`` into those that tell them apart, one column each, and those that all
-    variants share, which the list shows once. The name gets a column only when the names differ, since mostly every
-    variant has the name of its product."""
+    variants share, which the list shows once. A variant's own name is no column, since mostly every variant has the
+    name of its product; the row carries it only where it differs from the parent's, as a line below the values.
+
+    Takes the variants as ``Product.get_variants`` returns them, which know their parent without a query of their own.
+    """
     properties = [[(p["title"], p["value"]) for p in variant.get_variant_properties()] for variant in variants]
-    names = [variant.get_name() for variant in variants]
-    columns: list[list[tuple[str, str]]] = (
-        [[(_("Name"), name)] for name in names] if len(set(names)) > 1 else [[] for _variant in variants]
-    )
+    columns: list[list[tuple[str, str]]] = [[] for _variant in variants]
     shared: list[tuple[str, str]] = []
     titles = [title for title, _value in properties[0]] if properties else []
     for index, title in enumerate(titles):
@@ -256,7 +263,10 @@ def variant_list(variants: list[Product]) -> VariantList:
                 column.append((title, value))
     return {
         "titles": [title for title, _value in columns[0]] if columns else [],
-        "rows": [{"variant": variant, "values": values} for variant, values in zip(variants, columns)],
+        "rows": [
+            {"variant": variant, "values": values, "name": _own_name(variant)}
+            for variant, values in zip(variants, columns)
+        ],
         "shared": shared,
     }
 
@@ -281,3 +291,13 @@ def active_filter_count(
     if manufacturer_filters:
         count += sum(1 for item in manufacturer_filters["items"] if item["selected"])
     return count
+
+
+@register.simple_tag(takes_context=True)
+def prices_include_tax(context: Context, products: Iterable[Product]) -> set[bool]:
+    """Return whether the prices of ``products`` include VAT: ``{True}``, ``{False}``, or both when the products have
+    price calculators that differ in it. A product portlet shows its VAT note once below its rows, and both notes
+    when the products differ, so the note is right for every product.
+    """
+    request = context.get("request")
+    return {product.price_includes_tax(request) for product in products}

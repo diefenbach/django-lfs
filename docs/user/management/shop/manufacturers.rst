@@ -42,6 +42,9 @@ A manufacturer has these tabs, from left to right:
 Data tab
 --------
 
+.. image:: /images/manage_manufacturer_data.png
+   :alt: The Data tab of a manufacturer
+
 Name
     The name of the manufacturer.
 
@@ -55,7 +58,8 @@ Description
     The detailed description, displayed on the manufacturer's page.
 
 Image
-    The logo of the manufacturer. Check ``Delete image`` beside the ``Current Image`` to remove it.
+    The logo of the manufacturer. Drop an image file on the upload area or click it to choose one; it is stored with
+    ``Save``. Check ``Delete image`` beside the ``Current Image`` to remove it.
 
 As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
 changes, ``Cancel`` discards them.
@@ -67,15 +71,39 @@ changes, ``Cancel`` discards them.
 Products tab
 ------------
 
-This tab assigns products to the manufacturer; the ``Manufacturer`` field on the :ref:`Data tab of a product
-<products_management_data>` does the same.
+.. image:: /images/manage_manufacturer_products.png
+   :alt: The Products tab of a manufacturer: the products on the left, the products of the manufacturer on the right
+
+This tab gives products the manufacturer and takes it from them: the products on the left, the products of the
+manufacturer on the right. The ``Manufacturer`` field on the :ref:`Data tab of a product <products_management_data>`
+does the same for one product. A product has at most one manufacturer.
+
+Select products
+    Click a row to select it. Ctrl+click (Cmd+click on a Mac) adds a row to the selection or removes it from it;
+    Shift+click selects all rows from the row clicked last to this one. A double click on a row opens the product.
 
 Add products
-    In the section ``Products`` (searchable by name, filtered by category) select the products and click
-    ``Add to Manufacturer``.
+    In the section ``Products`` (searchable by name or SKU, filtered by a category, which can be searched by name, and,
+    with ``Only active products``, which is on at first, limited to active products; more products load as you scroll
+    down) select the products and drag them into the products of the manufacturer on the right, which are marked as
+    the place to drop them. They go to the top, marked ``New``. A product that has another manufacturer shows it below
+    its name; saving moves it to this manufacturer. Before such a product is saved, a dialog lists the products that
+    change their manufacturer, each with the one it has now: ``Save`` moves them, ``Cancel`` goes back to the page
+    with the changes still unsaved. Variants are not offered: the shop shows a variant with the
+    manufacturer of its product.
 
 Remove products
-    In the section ``Assigned Products`` select the products and click ``Remove from Manufacturer``.
+    Select products in ``Products of this manufacturer`` and drag them to the products on the left. They go to the
+    top of the products, marked ``Will be removed``; saving leaves them without manufacturer.
+
+Products of this manufacturer
+    The list is sorted by name. More products load as you scroll down, and the search above the list finds them by
+    name or SKU.
+
+Save
+    Changes take effect only with ``Save``, which appears at the bottom as soon as something has changed; ``Cancel``
+    brings back the stored products. Searching and scrolling either list keeps unsaved changes. Saving changes only
+    the products you moved, also when not all products of the manufacturer have been loaded.
 
 .. _manufacturers_management_seo:
 
@@ -83,6 +111,9 @@ Remove products
 
 SEO tab
 -------
+
+.. image:: /images/manage_manufacturer_seo.png
+   :alt: The SEO tab of a manufacturer
 
 This tab is used to optimize the manufacturer's page for search engines. As soon as you change a field, ``Save`` and
 ``Cancel`` appear at the bottom of the screen: ``Save`` saves the changes, ``Cancel`` discards them.
@@ -112,6 +143,9 @@ Meta keywords
 
 Portlets tab
 ------------
+
+.. image:: /images/manage_manufacturer_portlets.png
+   :alt: The Portlets tab of a manufacturer
 
 This tab is used to assign :term:`portlets` to the manufacturer's page. Unlike categories, products and pages it
 has no ``Blocked parent slots``.

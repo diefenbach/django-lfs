@@ -29,7 +29,7 @@ class ForsalePortlet(Portlet):
         """Renders the portlet as html."""
         request = context.get("request")
 
-        products = Product.objects.filter(for_sale=True, active=True)
+        products = Product.objects.filter(for_sale=True, active=True).prefetch_related("images")
         if self.current_category:
             products = products.filter(categories__in=current_category_with_children(context)).distinct()
         products = products[: self.limit]

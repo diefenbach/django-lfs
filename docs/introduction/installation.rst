@@ -13,10 +13,10 @@ To look at LFS before installing it, start the demo image. It needs only `Docker
 
 Then open http://localhost:8000/ for a shop with demo categories, products, and pages, and
 http://localhost:8000/manage/dashboard/ for the management interface (user ``admin``, password ``admin``). Stop it
-with Ctrl+C; every start begins with the same fresh demo shop, so what you change is gone. For a shop in another
-language add ``-e DJANGO_LANGUAGE_CODE=de``.
+with Ctrl+C; every start begins with the same fresh demo shop, so your changes are lost. For a shop in another
+language, add ``-e DJANGO_LANGUAGE_CODE=de``.
 
-The image is for trying LFS only: it runs with debug on, SQLite, and a known password. For a real shop install LFS
+The image is for trying LFS only: it runs with debug on, SQLite, and a known password. For a real shop, install LFS
 as described below. The image is built from `lfs-docker <https://github.com/diefenbach/lfs-docker>`_.
 
 Requirements
@@ -32,7 +32,7 @@ existing Django project.
 New shop with lfs-starter
 =========================
 
-`lfs-starter <https://github.com/diefenbach/lfs-starter>`_ is a ready Django project with LFS, the default theme
+`lfs-starter <https://github.com/diefenbach/lfs-starter>`_ is a ready-made Django project with LFS, the default theme
 and the standard add-ons. Its settings come from environment variables, so the same code runs locally and in
 production. It uses `uv <https://docs.astral.sh/uv/>`_::
 
@@ -59,8 +59,8 @@ Add LFS to an existing Django project
     $ pip install django-lfs
 
 #. Put the apps LFS needs into ``INSTALLED_APPS``. ``LFS_APPS`` contains the Django apps, LFS with its default
-   theme, and the packages LFS depends on, in an order that works. Your own theme, if any, goes before them, so its
-   templates win::
+   theme, and the packages LFS depends on, in an order that works. Your own theme, if you have one, goes before them, so that
+   its templates take precedence::
 
     from lfs.settings import LFS_APPS
 
@@ -101,8 +101,8 @@ Add LFS to an existing Django project
     # Only active products can be reviewed.
     REVIEWS_IS_REVIEWABLE = "lfs.catalog.utils.is_reviewable"
 
-   and the context processor ``lfs.core.context_processors.main`` to ``TEMPLATES``. The shop and the management
-   interface show their notices ("You have been logged in.", ...) with Django's messages framework, so keep
+   Also add the context processor ``lfs.core.context_processors.main`` to ``TEMPLATES``. The shop and the
+   management interface show their notices ("You have been logged in.", ...) with Django's messages framework, so keep
    ``django.contrib.messages.middleware.MessageMiddleware`` in ``MIDDLEWARE`` and its context processor, as
    ``startproject`` sets them up::
 
@@ -123,7 +123,7 @@ Add LFS to an existing Django project
         },
     ]
 
-   LFS has defaults for its own settings (price calculators, units, criteria, ...), so you set only those you want
+   LFS has defaults for its own settings (price calculators, units, criteria, ...), so you only set those you want
    to change, for example ``LFS_CURRENCY = "EUR"``; see :doc:`/developer/settings`.
 
 #. Add the URLs to the project's ``urls.py``::
@@ -179,10 +179,10 @@ lfs-samples         ``lfs_samples``          Product samples
 Production
 ==========
 
-For running the shop on a server see :doc:`production`.
+For running the shop on a server, see :doc:`production`.
 
 What's next?
 ============
 
-Move on to :doc:`getting_started`. If you upgrade an existing shop, read :doc:`upgrade_notes` first. If something
+Move on to :doc:`getting_started`. If you are upgrading an existing shop, read :doc:`upgrade_notes` first. If something
 does not work, see :doc:`/misc/trouble_shooting`.

@@ -496,8 +496,13 @@ class TestVouchers:
         assert json_of(response)["is_valid_voucher"] is True
 
     def test_refused_numbers_older_than_an_hour_no_longer_count(self, customer_client, voucher, mocker):
+        """Starts at 23:30, so the hour later is already the next day; the voucher is valid then too."""
+        voucher.end_date = TODAY + datetime.timedelta(days=1)
+        voucher.save()
+        late_evening = datetime.datetime.combine(TODAY, datetime.time(23, 30)).timestamp()
+        mocker.patch("time.time", return_value=late_evening)
         self.refuse(customer_client, 10)
-        mocker.patch("time.time", return_value=time.time() + 3601)
+        mocker.patch("time.time", return_value=late_evening + 3601)
 
         response = customer_client.post(reverse("lfs_set_voucher"), {"voucher": "TEN"})
 

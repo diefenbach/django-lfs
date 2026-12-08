@@ -56,3 +56,33 @@
 .ts-dropdown {
     z-index: 1035;
 }
+
+// Criteria rows have room between them; the last one has no line below it.
+.criteria > tr > td {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+}
+
+.criteria > tr:last-child > td {
+    border-bottom-width: 0;
+}
+
+// The criterion under the pointer gets a quiet background and a grey mark on its left, and its drag handle shows
+// itself.
+.criteria [data-criterion-handle] {
+    opacity: 0.35;
+    transition: opacity 0.15s;
+}
+
+.criteria > tr:hover [data-criterion-handle],
+.criteria [data-criterion-handle]:focus-visible {
+    opacity: 1;
+}
+
+.criteria > tr:hover > td {
+    background-color: var(--bs-tertiary-bg);
+}
+
+.criteria > tr:hover > td:first-child {
+    box-shadow: inset 3px 0 0 var(--bs-border-color);
+}

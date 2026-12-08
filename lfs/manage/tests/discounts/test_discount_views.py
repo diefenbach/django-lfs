@@ -1,15 +1,13 @@
 """The discount management, tested through real requests as a shop manager: the start page and search, adding,
-saving and deleting a discount, its criteria, and assigning products to it with the product filters."""
+saving and deleting a discount, and its criteria. The Products tab is tested in test_discount_products.py."""
 
 import pytest
 from django.contrib.messages import get_messages
 from django.urls import reverse
 
-from lfs.catalog.models import Category, Product
 from lfs.criteria.models import CartPriceCriterion
 from lfs.discounts.models import Discount
 from lfs.discounts.settings import DISCOUNT_TYPE_ABSOLUTE, DISCOUNT_TYPE_PERCENTAGE
-from lfs.manufacturer.models import Manufacturer
 
 pytestmark = pytest.mark.django_db
 
@@ -93,7 +91,7 @@ class TestCriteria:
             {
                 "type-1": "lfs.criteria.models.CartPriceCriterion",
                 "operator-1": str(CartPriceCriterion.GREATER_THAN),
-                "position-1": "10",
+                "criterion": "1",
                 "value-1": "100",
             },
         )
@@ -108,7 +106,7 @@ class TestCriteria:
             {
                 "type-1": "lfs.criteria.models.CartPriceCriterion",
                 "operator-1": str(CartPriceCriterion.GREATER_THAN),
-                "position-1": "10",
+                "criterion": "1",
                 "value-1": "123",
             },
             HTTP_HX_REQUEST="true",
@@ -120,59 +118,3 @@ class TestCriteria:
         CartPriceCriterion.objects.create(content=summer, operator=CartPriceCriterion.LESS_THAN, value=512)
 
         assert 'value="512.0"' in manager.get(tab("lfs_manage_discount_criteria", summer)).content.decode()
-
-
-class TestProducts:
-    @pytest.fixture
-    def products(self, shop) -> list[Product]:
-        """Three products."""
-        return [Product.objects.create(name=n, slug=n.lower()) for n in ("Lamp", "Chair", "Table")]
-
-    def offered(self, manager, summer, **params) -> list[str]:
-        """Return the names of the products the tab offers to assign."""
-        page = manager.get(tab("lfs_manage_discount_products", summer), params).context["page"]
-        return [p.name for p in page.object_list] if page else []
-
-    def test_assigns_products(self, manager, summer, products):
-        lamp, chair, _ = products
-
-        response = manager.post(
-            tab("lfs_manage_discount_products", summer),
-            {"assign_products": "1", f"product-{lamp.id}": "on", f"product-{chair.id}": "on"},
-        )
-
-        assert set(summer.products.all()) == {lamp, chair}
-        assert messages_of(response) == ["Products have been assigned."]
-
-    def test_removes_products(self, manager, summer, products):
-        lamp, chair, _ = products
-        summer.products.add(lamp, chair)
-
-        manager.post(tab("lfs_manage_discount_products", summer), {"remove_products": "1", f"product-{chair.id}": "on"})
-
-        assert list(summer.products.all()) == [lamp]
-
-    def test_offers_only_unassigned_products(self, manager, summer, products):
-        summer.products.add(products[0])
-
-        assert sorted(self.offered(manager, summer)) == ["Chair", "Table"]
-
-    def test_filters_by_name_category_and_manufacturer(self, manager, summer, products):
-        lamp, chair, table = products
-        furniture = Category.objects.create(name="Furniture", slug="furniture")
-        chairs = Category.objects.create(name="Chairs", slug="chairs", parent=furniture)
-        chair.categories.add(chairs)
-        acme = Manufacturer.objects.create(name="Acme", slug="acme")
-        Product.objects.filter(pk=table.pk).update(manufacturer=acme)
-
-        assert self.offered(manager, summer, filter="lam") == ["Lamp"]
-        assert self.offered(manager, summer, products_category_filter=furniture.id) == ["Chair"]
-        assert sorted(self.offered(manager, summer, products_category_filter="None")) == ["Lamp", "Table"]
-        assert self.offered(manager, summer, products_manufacturer_filter=acme.id) == ["Table"]
-
-    def test_offers_25_products_per_page(self, manager, summer, shop):
-        for i in range(30):
-            Product.objects.create(name=f"Product {i:02d}", slug=f"product-{i}")
-
-        assert len(self.offered(manager, summer)) == 25
-        assert len(self.offered(manager, summer, page=2)) == 5

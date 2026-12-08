@@ -1,7 +1,9 @@
 """Helpers shared by the portlets."""
 
+from django.contrib.contenttypes.models import ContentType
+from django.db import models
 from django.template import Context
-from portlets.models import Slot
+from portlets.models import Portlet, PortletAssignment, Slot
 
 import lfs.core.utils
 from lfs.catalog.models import Category
@@ -23,6 +25,47 @@ def current_category_with_children(context: Context) -> list[Category]:
     if category is None:
         return []
     return [category, *category.get_all_children()]
+
+
+def slot_portlets(slot: Slot, obj: models.Model, inherit: bool = True) -> list[tuple[models.Model, Portlet]]:
+    """Returns the portlets the shop shows in ``slot`` for ``obj``, each with the object it is assigned to, in the
+    shop's order: those inherited from the parents (``get_parent_for_portlets``) first, the farthest parent's first,
+    then ``obj``'s own.
+
+    A parent that blocks the slot passes on its own portlets but none of its parents'. ``inherit=False`` leaves out
+    all inherited ones, for an ``obj`` that blocks the slot itself; the Portlets tab inherits anyway, to show what
+    blocking the slot hides. A portlet assigned more than once shows only at its nearest place. The queries grow with
+    the parents and the portlet types, not with the portlets.
+    """
+    owners = [obj]
+    parent = obj
+    while inherit:
+        get_parent = getattr(parent, "get_parent_for_portlets", None)
+        parent = get_parent() if get_parent else None
+        if parent is None:
+            break
+        owners.append(parent)
+        if slot.is_blocked(parent):
+            break
+
+    levels = []
+    seen: set[Portlet] = set()
+    for owner in owners:
+        assignments = (
+            PortletAssignment.objects.filter(
+                slot=slot, content_type=ContentType.objects.get_for_model(owner), content_id=owner.id
+            )
+            .order_by("position")
+            .prefetch_related("portlet")
+        )
+        level = [
+            (owner, pa.portlet)
+            for pa in assignments
+            if pa.portlet is not None and (owner is obj or pa.portlet not in seen)
+        ]
+        seen.update(portlet for _, portlet in level)
+        levels.append(level)
+    return [item for level in reversed(levels) for item in level]
 
 
 def render_slot(context: Context, slot_name: str) -> list[str]:
@@ -53,17 +96,7 @@ def render_slot(context: Context, slot_name: str) -> list[str]:
         rendered[slot_name] = []
         return []
 
-    portlets = slot.get_portlets(instance)
-    parent = instance
-    while not slot.is_blocked(parent):
-        get_parent = getattr(parent, "get_parent_for_portlets", None)
-        parent = get_parent() if get_parent else None
-        if parent is None:
-            break
-        for portlet in reversed(slot.get_portlets(parent)):
-            if portlet not in portlets:
-                portlets.insert(0, portlet)
-
+    portlets = [portlet for _, portlet in slot_portlets(slot, instance, inherit=not slot.is_blocked(instance))]
     html = [str(portlet.render(context)) for portlet in portlets]
     rendered[slot_name] = [h for h in html if h.strip()]
     return rendered[slot_name]

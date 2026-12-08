@@ -64,3 +64,14 @@ def test_catalog_menu_links_the_product_overview_in_german(authenticated_client,
     content = authenticated_client.get(reverse("lfs_manage_category", args=[category.pk])).content.decode()
 
     assert f'href="{reverse("lfs_manage_products_list")}">Produktübersicht</a>' in content
+
+
+def test_the_save_button_says_speichern_not_the_admins_sichern(authenticated_client, category, settings):
+    """Django's admin, installed before LFS, translates "Save" as "Sichern"; the management and its docs say
+    "Speichern"."""
+    settings.LANGUAGE_CODE = "de"
+
+    content = authenticated_client.get(reverse("lfs_manage_category", args=[category.pk])).content.decode()
+
+    assert "Speichern" in content
+    assert "Sichern" not in content

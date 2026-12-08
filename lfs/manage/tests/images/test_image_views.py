@@ -2,6 +2,7 @@
 and paging, the preview, uploading and deleting. The library holds the images that belong to no product."""
 
 import io
+import re
 
 import pytest
 from django.contrib.messages import get_messages
@@ -49,19 +50,22 @@ class TestList:
 
         assert list(manager.get(LIST, {"q": "bea"}).context["images"]) == [beach]
 
-    def test_htmx_search_returns_only_the_list(self, manager):
+    def test_htmx_search_returns_only_the_list_with_the_number_of_images_found(self, manager):
         library_image("Beach")
+        library_image("Forest")
 
-        response = manager.get(LIST, {"q": "bea"}, HTTP_HX_REQUEST="true")
+        html = manager.get(LIST, {"q": "bea"}, HTTP_HX_REQUEST="true").content.decode()
 
-        assert response.content.decode().startswith('<div id="files-list"')
+        assert "<html" not in html and "Beach" in html and "Forest" not in html
+        count = re.search(r'id="images-count">\s*<span[^>]*data-list-count><span[^>]*>[^<]*</span>(\d+)<', html)
+        assert count.group(1) == "1"
 
     def test_shows_50_per_page_and_the_last_page_for_a_page_beyond_it(self, manager):
         for i in range(52):
             library_image(f"Image {i}")
 
         assert len(manager.get(LIST).context["images"]) == 50
-        assert len(manager.get(LIST, {"page": 9}).context["images"]) == 2
+        assert len(manager.get(LIST, {"page": 9}).context["images"]) == 2  # a link to the page without JavaScript
         assert len(manager.get(LIST, {"page": "x"}).context["images"]) == 50
 
     def test_the_tabs_keep_the_search(self, manager):

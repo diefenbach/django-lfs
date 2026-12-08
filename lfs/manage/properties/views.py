@@ -4,8 +4,7 @@ from urllib.parse import urlencode
 from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
-from django.core.paginator import Paginator
-from django.db.models import Prefetch
+from django.db.models import Count, Prefetch, Q, QuerySet
 from django.forms import Form
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404
@@ -15,11 +14,24 @@ from django.views.generic import UpdateView, CreateView, DeleteView, RedirectVie
 
 from lfs.caching.listeners import invalidate_cache_group_id
 from lfs.catalog.models import Product, Property, PropertyGroup, PropertyOption
-from lfs.catalog.settings import PROPERTY_NUMBER_FIELD, PROPERTY_SELECT_FIELD
+from lfs.catalog.settings import PROPERTY_NUMBER_FIELD, PROPERTY_SELECT_FIELD, PROPERTY_TEXT_FIELD
 from lfs.core.signals import property_type_changed
 from lfs.core.utils import atof
-from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
+from lfs.manage.load_on_scroll import LoadOnScrollMixin, get_page
+from lfs.manage.mixins import BackToProductMixin, DirectDeleteMixin, HtmxRedirectMixin
 from lfs.manage.properties.forms import PropertyAddForm, PropertyDataForm
+
+# The filters of the property list beside the property pages, by the value of its ``show`` parameter.
+PROPERTY_FILTERS: Dict[str, Q] = {
+    "variants": Q(variants=True),
+    "filterable": Q(filterable=True),
+    "configurable": Q(configurable=True),
+    "display_on_product": Q(display_on_product=True),
+    "text": Q(type=PROPERTY_TEXT_FIELD),
+    "number": Q(type=PROPERTY_NUMBER_FIELD),
+    "select": Q(type=PROPERTY_SELECT_FIELD),
+    "without_products": Q(product_count=0),
+}
 
 
 class ManagePropertiesView(PermissionRequiredMixin, RedirectView):
@@ -35,8 +47,9 @@ class ManagePropertiesView(PermissionRequiredMixin, RedirectView):
         return reverse("lfs_manage_property", kwargs={"id": property.id})
 
 
-class PropertyNavigationMixin:
-    """Mixin for navigation in Property views: the sidebar with the properties and the tabs of the property."""
+class PropertyNavigationMixin(BackToProductMixin):
+    """Mixin for navigation in Property views: the sidebar with the properties and the tabs of the property, and the
+    way back to the product the manager came from (see ``BackToProductMixin``)."""
 
     template_name = "manage/properties/property.html"
     tab_name: Optional[str] = None
@@ -45,17 +58,22 @@ class PropertyNavigationMixin:
         """Gets the Property object."""
         return get_object_or_404(Property, pk=self.kwargs["id"])
 
-    def get_properties_queryset(self):
-        """Returns filtered Properties based on search parameter."""
-        queryset = Property.objects.filter(local=False).order_by("name")
+    def get_properties_queryset(self) -> "QuerySet[Property]":
+        """Return the global properties of the sidebar by name, matching the search query (``q``, in name or title)
+        and the filter (``show``, see ``PROPERTY_FILTERS``; an unknown one is ignored), each with the number of
+        groups it is in (``group_count``) and of the products that have it through these groups, each counted once
+        (``product_count``)."""
+        queryset = Property.objects.filter(local=False).annotate(
+            group_count=Count("groups", distinct=True),
+            product_count=Count("groups__products", distinct=True),
+        )
         search_query = self.request.GET.get("q", "").strip()
-
         if search_query:
-            from django.db.models import Q
-
             queryset = queryset.filter(Q(name__icontains=search_query) | Q(title__icontains=search_query))
-
-        return queryset
+        lookup = PROPERTY_FILTERS.get(self.request.GET.get("show", ""))
+        if lookup is not None:
+            queryset = queryset.filter(lookup)
+        return queryset.order_by("name", "pk")
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
         """Extends context with navigation and Property."""
@@ -67,17 +85,24 @@ class PropertyNavigationMixin:
                 "property": property,
                 "active_tab": self.tab_name,
                 "tabs": self._get_tabs(property),
+                "back_to_product": self.back_to_product,
+                "next_query": self.with_next(""),
                 **self._get_navigation_context(property),
             }
         )
         return ctx
 
+    def _list_query(self) -> str:
+        """Return the query string (with ``?``) that keeps the search and the filter of the sidebar, or ``""``."""
+        params = {key: self.request.GET.get(key, "").strip() for key in ("q", "show")}
+        params = {key: value for key, value in params.items() if value}
+        return "?" + urlencode(params) if params else ""
+
     def _get_tabs(self, property: Property) -> List[Tuple[str, str]]:
-        """Returns the key and URL of each tab, keeping the search of the sidebar."""
-        search_query = self.request.GET.get("q", "").strip()
-        suffix = "?" + urlencode({"q": search_query}) if search_query else ""
+        """Returns the key and URL of each tab, keeping the search and the filter of the sidebar and ``next``."""
+        suffix = self._list_query()
         return [
-            (key, reverse(url_name, kwargs={"id": property.pk}) + suffix)
+            (key, self.with_next(reverse(url_name, kwargs={"id": property.pk}) + suffix))
             for key, url_name in [
                 ("data", "lfs_manage_property"),
                 ("property_groups", "lfs_manage_property_property_groups"),
@@ -86,14 +111,13 @@ class PropertyNavigationMixin:
         ]
 
     def _get_navigation_context(self, property: Property) -> Dict[str, Any]:
-        """Returns navigation context data."""
-        properties = self.get_properties_queryset()
-
+        """Return the sidebar's properties, its search, its filter and the query string its links keep."""
         return {
             "property": property,
-            "properties": properties,
-            "page": properties,  # Use properties directly instead of paginated page
+            "properties": self.get_properties_queryset(),
             "search_query": self.request.GET.get("q", ""),
+            "show": self.request.GET.get("show", ""),
+            "list_query": self._list_query(),
         }
 
 
@@ -105,6 +129,7 @@ class PropertyDataView(PermissionRequiredMixin, PropertyNavigationMixin, UpdateV
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
     tab_name = "data"
+    help_anchor = "properties-management-data"
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
         """Adds the field types whose settings the page shows when they are chosen in the form."""
@@ -113,8 +138,8 @@ class PropertyDataView(PermissionRequiredMixin, PropertyNavigationMixin, UpdateV
         return ctx
 
     def get_success_url(self) -> str:
-        """Stays on the data tab after successful save."""
-        return reverse("lfs_manage_property", kwargs={"id": self.object.pk})
+        """Stays on the data tab after successful save, keeping ``next``."""
+        return self.with_next(reverse("lfs_manage_property", kwargs={"id": self.object.pk}))
 
     def form_valid(self, form):
         """Saves and shows success message."""
@@ -212,8 +237,8 @@ class NoPropertiesView(PermissionRequiredMixin, TemplateView):
     permission_required = "core.manage_shop"
 
 
-class PropertyOptionAddView(PermissionRequiredMixin, RedirectView):
-    """Adds option to property with passed property id."""
+class PropertyOptionAddView(PermissionRequiredMixin, BackToProductMixin, RedirectView):
+    """Adds option to property with passed property id, then returns to the property's page, keeping ``next``."""
 
     permission_required = "core.manage_shop"
 
@@ -240,8 +265,9 @@ class PropertyOptionAddView(PermissionRequiredMixin, RedirectView):
 
         return super().post(request, *args, **kwargs)
 
-    def get_redirect_url(self, *args, **kwargs):
-        return reverse("lfs_manage_property", kwargs={"id": kwargs["property_id"]})
+    def get_redirect_url(self, *args: Any, **kwargs: Any) -> str:
+        """Return the property's page, keeping ``next``."""
+        return self.with_next(reverse("lfs_manage_property", kwargs={"id": kwargs["property_id"]}))
 
     def _update_positions(self, property):
         """Updates position of options of given property."""
@@ -250,8 +276,8 @@ class PropertyOptionAddView(PermissionRequiredMixin, RedirectView):
             option.save()
 
 
-class PropertyOptionUpdateView(PermissionRequiredMixin, RedirectView):
-    """Updates option of property with passed property id."""
+class PropertyOptionUpdateView(PermissionRequiredMixin, BackToProductMixin, RedirectView):
+    """Updates option of property with passed property id, then returns to the property's page, keeping ``next``."""
 
     permission_required = "core.manage_shop"
 
@@ -286,8 +312,9 @@ class PropertyOptionUpdateView(PermissionRequiredMixin, RedirectView):
 
         return super().post(request, *args, **kwargs)
 
-    def get_redirect_url(self, *args, **kwargs):
-        return reverse("lfs_manage_property", kwargs={"id": kwargs["property_id"]})
+    def get_redirect_url(self, *args: Any, **kwargs: Any) -> str:
+        """Return the property's page, keeping ``next``."""
+        return self.with_next(reverse("lfs_manage_property", kwargs={"id": kwargs["property_id"]}))
 
     def _update_positions(self, property):
         """Updates position of options of given property."""
@@ -327,6 +354,7 @@ class PropertyGroupsView(PermissionRequiredMixin, PropertyNavigationMixin, Templ
 
     permission_required = "core.manage_shop"
     tab_name = "property_groups"
+    help_anchor = "properties-management-property-groups"
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
         """Adds the groups of the property."""
@@ -335,15 +363,18 @@ class PropertyGroupsView(PermissionRequiredMixin, PropertyNavigationMixin, Templ
         return ctx
 
 
-class PropertyProductsView(PermissionRequiredMixin, PropertyNavigationMixin, TemplateView):
-    """Lists the products that have the property through its property groups, 25 per page. Read-only.
+class PropertyProductsView(PermissionRequiredMixin, LoadOnScrollMixin, PropertyNavigationMixin, TemplateView):
+    """Lists the products that have the property through its property groups, 25 at a time, loaded on scroll.
+    Read-only.
 
     Each product appears once, by name, with the groups of the property it belongs to (``groups_with_property``).
     """
 
     permission_required = "core.manage_shop"
     tab_name = "products"
+    help_anchor = "properties-management-products"
     paginate_by = 25
+    rows_template_name = "manage/properties/tabs/_product_rows.html"
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
         """Adds the page of products asked for by the ``page`` parameter."""
@@ -361,5 +392,5 @@ class PropertyProductsView(PermissionRequiredMixin, PropertyNavigationMixin, Tem
                 )
             )
         )
-        ctx["products_page"] = Paginator(products, self.paginate_by).get_page(self.request.GET.get("page"))
+        ctx["products_page"] = get_page(self.request, products, self.paginate_by)
         return ctx

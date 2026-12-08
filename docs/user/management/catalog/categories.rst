@@ -8,9 +8,6 @@ Categories
 
 This section describes the category management interface (``Catalog / Categories``).
 
-.. image:: /images/manage_category_data.png
-   :alt: The Data tab of a category, with the category tree on the left
-
 On the left is the tree of all categories, on the right the selected category with its tabs.
 
 Site Actions
@@ -68,6 +65,9 @@ A category has these tabs, from left to right:
 Data tab
 --------
 
+.. image:: /images/manage_category_data.png
+   :alt: The Data tab of a category, with the category tree on the left
+
 Name
     The name of the category. It is displayed in several places, e.g. in category overviews and on top of the
     category page.
@@ -85,8 +85,9 @@ Exclude from navigation
     If checked, the category is not displayed in the navigation of the shop.
 
 Image
-    The image of the category, displayed in category overviews and on the category page. Check ``Delete image``
-    beside the ``Current Image`` to remove it.
+    The image of the category, displayed in category overviews and on the category page. Drop an image file on the
+    upload area or click it to choose one; it is stored with ``Save``. Check ``Delete image`` beside the ``Current
+    Image`` to remove it.
 
 Static block Above / Static block Below
     An optional :ref:`static block <static_blocks_concepts>`, displayed above resp. below the products or sub
@@ -123,19 +124,35 @@ changes, ``Cancel`` discards them.
 Products tab
 ------------
 
-This tab assigns products to the category and removes them.
-
 .. image:: /images/manage_category_products.png
-   :alt: The Products tab of a category: all products on the left, the assigned products on the right
+   :alt: The Products tab of a category: the products on the left, the products of the category on the right
+
+This tab puts products into the category and takes them out: the products on the left, the products of the category
+on the right.
+
+Select products
+    Click a row to select it. Ctrl+click (Cmd+click on a Mac) adds a row to the selection or removes it from it;
+    Shift+click selects all rows from the row clicked last to this one. A double click on a row opens the product.
 
 Add products
-    Select the products in the section ``Products`` and click ``Add to Category``.
+    In the section ``Products`` (searchable by name or SKU, filtered by a category, which can be searched by name, and,
+    with ``Only active products``, which is on at first, limited to active products; more products load as you scroll
+    down) select the products and drag them into the products of the category on the right, which are marked as the
+    place to drop them. They go to the top, marked ``New``. Variants can be put into a category too; they follow their
+    product, indented under it, and show their options, e.g. ``Colour: Red``.
 
 Remove products
-    Select the products in the section ``Assigned Products`` and click ``Remove from Category``.
+    Select products in ``Products of this category`` and drag them to the products on the left. They go to the top of
+    the products, marked ``Will be removed``.
 
-Filter
-    Above both sections you can search products by name or SKU and filter them by category and manufacturer.
+Products of this category
+    The list is sorted by name; the shop sorts the products itself (the customer chooses the sorting). More products
+    load as you scroll down, and the search above the list finds them by name or SKU.
+
+Save
+    Changes take effect only with ``Save``, which appears at the bottom as soon as something has changed; ``Cancel``
+    brings back the stored products. Searching and scrolling either list keeps unsaved changes. Saving changes only
+    the products you moved, also when not all products of the category have been loaded.
 
 .. _categories_management_seo:
 
@@ -143,6 +160,9 @@ Filter
 
 SEO tab
 -------
+
+.. image:: /images/manage_category_seo.png
+   :alt: The SEO tab of a category
 
 This tab is used to optimize the category page for search engines.
 
@@ -175,11 +195,14 @@ changes, ``Cancel`` discards them.
 Portlets tab
 ------------
 
+.. image:: /images/manage_category_portlets.png
+   :alt: The Portlets tab of a category
+
 This tab is used to assign :term:`portlets` to the category.
 
 Blocked parent slots
     By default the category inherits the portlets of its parent category. To block them, check the slots and click
-    ``Save blocked parent slots``.
+    ``Save``.
 
 To add, edit, delete and sort portlets see :ref:`Managing portlets <portlets_concepts_manage>`.
 

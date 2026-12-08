@@ -1,10 +1,9 @@
 from typing import Dict, List, Tuple, Any, Optional
+from urllib.parse import urlencode
 
 from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
-from django.core.paginator import Paginator, EmptyPage
-from django.db.models import Q
 from django.forms import Form
 from django.http import HttpRequest, HttpResponse, HttpResponseBadRequest, HttpResponseRedirect
 from django.shortcuts import get_object_or_404, render
@@ -17,8 +16,10 @@ from lfs.caching.utils import lfs_get_object_or_404
 from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
 from lfs.manage.categories.forms import CategoryAddForm, CategoryForm, CategoryViewForm
 from lfs.manage.portlets.views import PortletsInlineView
-from lfs.catalog.models import Category, Product
-from lfs.manufacturer.models import Manufacturer
+from lfs.catalog.models import Category
+from lfs.core.signals import category_changed
+from lfs.manage.product_lists import offered_products, picked_products
+from lfs.marketing import product_lists
 from lfs.core.utils import set_category_levels
 from django.template.loader import render_to_string
 
@@ -180,6 +181,7 @@ class CategoryDataView(PermissionRequiredMixin, CategoryTabMixin, UpdateView):
     model = Category
     form_class = CategoryForm
     tab_name = "data"
+    help_anchor = "categories-management-data"
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
 
@@ -209,6 +211,7 @@ class CategoryViewView(PermissionRequiredMixin, CategoryTabMixin, UpdateView):
     model = Category
     form_class = CategoryViewForm
     tab_name = "view"
+    help_anchor = "categories-management-view"
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
 
@@ -224,122 +227,52 @@ class CategoryViewView(PermissionRequiredMixin, CategoryTabMixin, UpdateView):
 
 
 class CategoryProductsView(PermissionRequiredMixin, CategoryTabMixin, TemplateView):
-    """View for products tab of a Category."""
+    """Products tab of a category: the products offered on the left, the products of the category on the right, moved
+    by drag and drop (product-lists.js) and saved at once with the save pill.
+
+    Both lists load page by page, so the save pill's form sends only the changes: the ids of the products added as
+    "add" and of those removed as "remove"; the products of the category that are not sent stay. Unknown or repeated
+    products, a product both added and removed and invalid values are refused with 400 and nothing is stored. Saving
+    sends ``category_changed``, which clears the shop's caches."""
 
     tab_name = "products"
-    template_name = "manage/categories/category.html"
+    help_anchor = "categories-management-products"
     permission_required = "core.manage_shop"
 
-    def get_success_url(self) -> str:
-        """Stays on the products tab."""
-        return reverse("lfs_manage_category_products", kwargs={"id": self.kwargs["id"]})
-
-    def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
-        """Handles product operations (assign/remove)."""
-        if "assign_products" in request.POST:
-            return self._handle_assign_products(request)
-        elif "remove_products" in request.POST:
-            return self._handle_remove_products(request)
-
-        return super().post(request, *args, **kwargs)
-
-    def _handle_assign_products(self, request: HttpRequest) -> HttpResponse:
-        """Assigns the checked products (product-<id>) to the category; unknown ids are ignored."""
+    def post(self, request: HttpRequest, *args: object, **kwargs: object) -> HttpResponse:
+        """Add and remove the products sent, then redirect to the tab with its products filter."""
         category = self.get_category()
-        category.products.add(*Product.objects.filter(pk__in=self._checked_product_ids(request)))
-        messages.success(self.request, _("Products have been assigned."))
-        return HttpResponseRedirect(self.get_success_url())
-
-    def _handle_remove_products(self, request: HttpRequest) -> HttpResponse:
-        """Removes the checked products (product-<id>) from the category; unknown ids are ignored."""
-        category = self.get_category()
-        category.products.remove(*Product.objects.filter(pk__in=self._checked_product_ids(request)))
-        messages.success(self.request, _("Products have been removed."))
-        return HttpResponseRedirect(self.get_success_url())
-
-    def _checked_product_ids(self, request: HttpRequest) -> list[str]:
-        """Returns the ids of the checked product-<id> boxes."""
-        return [key.removeprefix("product-") for key in request.POST if key.removeprefix("product-").isdigit()]
-
-    def get_context_data(self, **kwargs) -> Dict[str, Any]:
-        """Extends context with products and filters."""
-        ctx = super().get_context_data(**kwargs)
-        category = self.get_category()
-
-        # Get assigned products
-        category_products = category.products.all().select_related("parent")
-
-        # Handle filters
-        r = self.request.POST if self.request.method == "POST" else self.request.GET
-        s = self.request.session
-
-        if r.get("keep-filters") or r.get("page"):
-            page = r.get("page", s.get("category_page", 1))
-            filter_ = r.get("filter", s.get("filter"))
-            category_filter = r.get("products_category_filter", s.get("products_category_filter"))
-            manufacturer_filter = r.get("products_manufacturer_filter", s.get("products_manufacturer_filter"))
-        else:
-            page = r.get("page", 1)
-            filter_ = r.get("filter")
-            category_filter = r.get("products_category_filter")
-            manufacturer_filter = r.get("products_manufacturer_filter")
-
-        # Save filters in session (convert None to empty string for display)
-        s["category_page"] = page
-        s["filter"] = filter_ or ""
-        s["products_category_filter"] = category_filter or ""
-        s["products_manufacturer_filter"] = manufacturer_filter or ""
-
-        # Apply filters
-        filters = Q()
-        if filter_:
-            filters &= Q(name__icontains=filter_)
-
-        if category_filter:
-            if category_filter == "None":
-                filters &= Q(categories=None)
-            elif category_filter == "All":
-                pass
-            else:
-                filter_category = lfs_get_object_or_404(Category, pk=category_filter)
-                categories = [filter_category]
-                categories.extend(filter_category.get_all_children())
-                filters &= Q(categories__in=categories)
-
-        if manufacturer_filter:
-            if manufacturer_filter == "None":
-                filters &= Q(manufacturer=None)
-            elif manufacturer_filter == "All":
-                pass
-            else:
-                manufacturer = lfs_get_object_or_404(Manufacturer, pk=manufacturer_filter)
-                filters &= Q(manufacturer=manufacturer)
-
-        # Get available products (excluding already assigned)
-        products = Product.objects.select_related("parent").filter(filters)
-        paginator = Paginator(products.exclude(pk__in=category_products), 25)
-
         try:
-            page_obj = paginator.page(page)
-        except EmptyPage:
-            page_obj = 0
+            added = product_lists.parse_ids(request.POST.getlist("add"))
+            removed = product_lists.parse_ids(request.POST.getlist("remove"))
+            product_lists.change_set(category.products, added, removed)
+        except product_lists.InvalidIds as error:
+            return HttpResponseBadRequest(str(error))
+        category_changed.send(category)
+        messages.success(request, _("The products of the category have been saved."))
+        query = {"keep-filters": "1"}
+        if request.GET.get("q"):
+            query["q"] = request.GET["q"]
+        url = reverse("lfs_manage_category_products", kwargs={"id": category.pk})
+        return HttpResponseRedirect(f"{url}?{urlencode(query)}")
 
-        # Get all categories for filter dropdown in hierarchical structure
-        categories = self._build_hierarchical_categories()
-
-        # Get all manufacturers for filter dropdown
-        manufacturers = Manufacturer.objects.all().order_by("name")
-
+    def get_context_data(self, **kwargs: Any) -> Dict[str, Any]:
+        """A page of the category's products, the products offered with the filters of the request, and what the
+        picked list shows."""
+        ctx = super().get_context_data(**kwargs)
+        category = ctx["category"]
+        picked = picked_products(self.request, category.products.all())
+        offered = offered_products(self.request, "products", category.products.values_list("pk", flat=True))
+        product_lists.add_variant_options(picked["listed"] + list(offered["page"] or []))
+        ctx.update(offered)
+        ctx.update(picked)
         ctx.update(
             {
-                "category_products": category_products,
-                "page": page_obj,
-                "paginator": paginator,
-                "filter": filter_ or "",
-                "category_filter": category_filter or "",
-                "manufacturer_filter": manufacturer_filter or "",
-                "categories": categories,
-                "manufacturers": manufacturers,
+                "title": _("Products of this category"),
+                "icon": "bi-check-circle",
+                "help": _("The products shown in this category. The shop sorts them, so they are not sorted here."),
+                "unordered": True,
+                "changes": True,
             }
         )
         return ctx
@@ -351,6 +284,7 @@ class CategorySEOView(PermissionRequiredMixin, CategoryTabMixin, UpdateView):
     model = Category
     fields = ["meta_title", "meta_description", "meta_keywords"]
     tab_name = "seo"
+    help_anchor = "categories-management-seo"
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
 
@@ -369,6 +303,7 @@ class CategoryPortletsView(PermissionRequiredMixin, CategoryTabMixin, TemplateVi
     """View for portlets tab of a Category."""
 
     tab_name = "portlets"
+    help_anchor = "categories-management-portlets"
     permission_required = "core.manage_shop"
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:

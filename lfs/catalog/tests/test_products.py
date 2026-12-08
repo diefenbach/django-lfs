@@ -9,7 +9,9 @@ from types import SimpleNamespace
 
 import pytest
 from django.core.cache import cache
+from django.db import connection
 from django.core.files.base import ContentFile
+from django.test.utils import CaptureQueriesContext
 from PIL import Image as PILImage
 
 from lfs.catalog.models import (
@@ -22,6 +24,7 @@ from lfs.catalog.models import (
     ProductPropertyValue,
     ProductsPropertiesRelation,
     Property,
+    PropertyGroup,
     PropertyOption,
 )
 from lfs.catalog.settings import (
@@ -283,6 +286,73 @@ class TestVariants:
             ("Material", "Cotton"),
             ("Colour", "Red"),
         ]
+
+    def test_several_values_of_a_property_are_shown_once_joined_in_the_order_of_the_options(self, shirt):
+        Property.objects.filter(pk=shirt.colour.pk).update(display_on_product=True)
+        PropertyOption.objects.filter(pk=shirt.red.pk).update(position=2)
+        PropertyOption.objects.filter(pk=shirt.green.pk).update(position=1)
+        blue = PropertyOption.objects.create(name="Blue", property=shirt.colour, position=3)
+        for option in (shirt.red, blue, shirt.green):
+            ProductPropertyValue.objects.create(
+                product=shirt.product, property=shirt.colour, value=str(option.pk), type=PROPERTY_VALUE_TYPE_DISPLAY
+            )
+
+        assert [(p["name"], p["value"], p["position"]) for p in shirt.product.get_displayed_properties()] == [
+            ("Colour", "Green, Red, Blue", 20 * 1000 + 1),
+        ]
+
+    def test_values_of_a_property_in_two_groups_stay_apart(self, shirt):
+        Property.objects.filter(pk=shirt.colour.pk).update(display_on_product=True)
+        front, back = (PropertyGroup.objects.create(name=n) for n in ("Front", "Back"))
+        for group, option in ((front, shirt.red), (back, shirt.green)):
+            ProductPropertyValue.objects.create(
+                product=shirt.product,
+                property=shirt.colour,
+                property_group=group,
+                value=str(option.pk),
+                type=PROPERTY_VALUE_TYPE_DISPLAY,
+            )
+
+        assert [(p["property_group"].name, p["value"]) for p in shirt.product.get_displayed_properties()] == [
+            ("Back", "Green"),
+            ("Front", "Red"),
+        ]
+
+    def test_the_value_of_a_deleted_option_is_left_out(self, shirt):
+        Property.objects.filter(pk=shirt.colour.pk).update(display_on_product=True)
+        for option in (shirt.red, shirt.green):
+            ProductPropertyValue.objects.create(
+                product=shirt.product, property=shirt.colour, value=str(option.pk), type=PROPERTY_VALUE_TYPE_DISPLAY
+            )
+        PropertyOption.objects.filter(pk=shirt.green.pk).delete()
+
+        assert [(p["name"], p["value"]) for p in shirt.product.get_displayed_properties()] == [("Colour", "Red")]
+
+    def test_a_property_whose_options_are_all_deleted_is_not_shown(self, shirt):
+        Property.objects.filter(pk=shirt.colour.pk).update(display_on_product=True)
+        ProductPropertyValue.objects.create(
+            product=shirt.product, property=shirt.colour, value=str(shirt.red.pk), type=PROPERTY_VALUE_TYPE_DISPLAY
+        )
+        PropertyOption.objects.filter(pk=shirt.red.pk).delete()
+
+        assert shirt.product.get_displayed_properties() == []
+
+    def test_more_values_do_not_need_more_queries(self, shirt):
+        Property.objects.filter(pk=shirt.colour.pk).update(display_on_product=True)
+
+        def queries_with(number_of_values: int) -> int:
+            ProductPropertyValue.objects.filter(product=shirt.product).delete()
+            for i in range(number_of_values):
+                option = PropertyOption.objects.create(name=f"Colour {i}", property=shirt.colour)
+                ProductPropertyValue.objects.create(
+                    product=shirt.product, property=shirt.colour, value=str(option.pk), type=PROPERTY_VALUE_TYPE_DISPLAY
+                )
+            product = reload(shirt.product)
+            with CaptureQueriesContext(connection) as queries:
+                product.get_displayed_properties()
+            return len(queries)
+
+        assert queries_with(5) == queries_with(1)
 
 
 class TestPrices:

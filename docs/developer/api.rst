@@ -23,10 +23,10 @@ Criterion
         The content object the criterion belongs to.
 
     operator
-        The current selected operator for the criterion.
+        The currently selected operator of the criterion.
 
     position
-        The position of the criterion within a list of criteria of the
+        The position of the criterion in the list of criteria of the
         content object.
 
     product
@@ -39,11 +39,11 @@ Criterion
     **Constants:**
 
     EQUAL, LESS_THAN, LESS_THAN_EQUAL, GREATER_THAN, GREATER_THAN_EQUAL, IS_SELECTED, IS_NOT_SELECTED, IS_VALID, IS_NOT_VALID, CONTAINS
-        Integers which represents certain operators.
+        Integers that represent certain operators.
 
     INPUT, SELECT, MULTIPLE_SELECT
-        Constants which represents the types of selectable values. One of
-        these must be returned from ``get_value_type``.
+        Constants that represent the types of selectable values.
+        ``get_value_type`` must return one of them.
 
     NUMBER_OPERATORS
         A list of operators which can be returned from ``get_operators``.
@@ -80,7 +80,7 @@ Criterion
             ]
 
     STRING_OPERATORS
-        A list of operators which can be return from ``get_operators``.
+        A list of operators which can be returned from ``get_operators``.
 
         .. code-block:: python
 
@@ -91,10 +91,10 @@ Criterion
 
     .. py:method:: lfs.criteria.models.Criterion.get_operators
 
-        Returns the selectable operators of the criterion which are displayed to
-        the shop manager. This is a list of list, whereas the the first value is
-        integer, which is stored within the criterion and the second value is
-        the string which is displayed to the shop manager, e.g.:
+        Returns the selectable operators of the criterion, which are displayed
+        to the shop manager. This is a list of lists: the first value is an
+        integer that is stored in the criterion, the second value is the
+        string displayed to the shop manager, e.g.:
 
         .. code-block:: python
 
@@ -108,7 +108,7 @@ Criterion
 
         .. note::
 
-            You can use one of the provided class attributes, see above.
+            You can use one of the provided class attributes (see above):
 
             * NUMBER_OPERATORS
             * SELECTION_OPERATORS
@@ -117,8 +117,8 @@ Criterion
 
     .. py:method:: lfs.criteria.models.Criterion.get_selectable_values(request)
 
-        Returns the selectable values as a list of dictionary, see below. This
-        is only called when ``get_value_type`` returns SELECT or
+        Returns the selectable values as a list of dictionaries (see below).
+        This is only called when ``get_value_type`` returns SELECT or
         MULTIPLE_SELECT.
 
         .. code-block:: python
@@ -138,7 +138,8 @@ Criterion
 
     .. py:method:: lfs.criteria.models.Criterion.get_template(request)
 
-        Returns the template to render the criterion.
+        Returns the template to render the criterion. A template of your own extends ``manage/criteria/base.html``
+        and fills its blocks ``criteria``, ``operators`` or ``values``.
 
     .. py:method:: lfs.criteria.models.Criterion.get_value_type
 
@@ -148,18 +149,23 @@ Criterion
         * self.SELECT
         * self.MULTIPLE_SELECT
 
+        The management shows MULTIPLE_SELECT values as checkboxes (with a search field above more than eight values);
+        the checked ones reach ``update`` as a list, which is empty when none is checked.
+
     .. py:method:: lfs.criteria.models.Criterion.get_value
 
         Returns the current value of the criterion.
 
     .. py:method:: lfs.criteria.models.Criterion.is_valid(request, product=None)
 
-        Returns ``True`` if the criterion is valid otherwise ``False``.
+        Returns ``True`` if the criterion is valid, otherwise ``False``.
 
-    .. py:method:: lfs.criteria.models.Criterion.render(request, position)
+    .. py:method:: lfs.criteria.models.Criterion.render(request, row_id=None)
 
-        Renders the criterion as html in order to displayed it within the
-        management form.
+        Renders the criterion as a row of the management's criteria form. ``row_id`` names the row's fields
+        (``type-<row_id>``, ``operator-<row_id>``, ``value-<row_id>``); it defaults to ``ex<id>`` for a stored
+        criterion and to a new random id otherwise. Each row sends its id in the hidden input ``criterion``, so the
+        form sends the ids in the order of its rows, which is the order the criteria are saved in.
 
     .. py:method:: lfs.criteria.models.Criterion.update(value)
 
@@ -177,7 +183,7 @@ OrderNumberGenerator
 
 .. py:class::  lfs.plugins.OrderNumberGenerator
 
-    Base class from which all order number generators should inherit.
+    The base class all order number generators should inherit from.
 
     **Attributes:**
 
@@ -195,7 +201,7 @@ OrderNumberGenerator
 
     request
 
-        The current request
+        The current request.
 
     user
 
@@ -203,32 +209,31 @@ OrderNumberGenerator
 
     .. py:method:: lfs.plugins.OrderNumberGenerator.get_form(**kwargs)
 
-        Returns the form which is used within the shop preferences management
+        Returns the form that is used in the shop preferences of the management
         interface.
 
         All parameters are passed to the form.
 
     .. py:method:: lfs.plugins.OrderNumberGenerator.get_next(formatted=True)
 
-        Returns the next order number as string. Derived classes must implement
-        this method.
+        Returns the next order number as a string. Derived classes must
+        implement this method.
 
         **Parameters:**
 
         formatted
-            If True the number will be returned within the stored format, which
-            is based on Python default string formatting operators, e.g.
-            ``%04d``.
+            If True, the number is returned in the stored format, which is
+            based on Python's string formatting operators, e.g. ``%04d``.
 
     .. py:method:: lfs.plugins.OrderNumberGenerator.exclude_form_fields
 
-        Returns a list of fields, which are excluded from the model form, see
+        Returns a list of fields that are excluded from the model form; see
         also ``get_form``.
 
     .. py:method:: lfs.plugins.OrderNumberGenerator.init(request, order)
 
-        Initializes the order number generator. This method is called
-        automatically from LFS.
+        Initializes the order number generator. LFS calls this method
+        automatically.
 
 .. _payment_method_proccessor:
 
@@ -237,15 +242,15 @@ PaymentMethodProcessor
 
 .. py:class:: lfs.plugins.PaymentMethodProcessor(request, cart=None, order=None)
 
-    Base class from which all 3rd-party payment method processors should inherit.
+    The base class all third-party payment method processors should inherit from.
 
     **Attributes:**
 
     cart
-        The current cart. This is only set, when create order time is ACCEPTED.
+        The current cart. This is only set when the create order time is ACCEPTED.
 
     order
-        The current order. This is only set, when create order time is
+        The current order. This is only set when the create order time is
         IMMEDIATELY.
 
     request
@@ -264,10 +269,9 @@ PaymentMethodProcessor
 
     .. py:method:: lfs.plugins.PaymentMethodProcessor.get_pay_link
 
-        Returns a link to the payment service to pay the current order, which
-        is displayed on the thank-you page and the order confirmation mail. In
-        this way the customer can pay the order again if something has gone
-        wrong.
+        Returns a link to the payment service to pay the current order. It is
+        displayed on the thank-you page and in the order confirmation e-mail,
+        so the customer can pay the order again if something has gone wrong.
 
     .. py:method:: lfs.plugins.PaymentMethodProcessor.process
 
@@ -276,29 +280,29 @@ PaymentMethodProcessor
 
         **Return Values:**
 
-        This values are returned within a dictionary.
+        These values are returned in a dictionary.
 
         accepted (mandatory)
-            Indicates whether the payment is accepted or not. if this is
-            ``False`` the customer keeps on the checkout page and gets
-            ``message`` (if given) below. If this is ``True`` the customer will
-            be redirected to next_url (if given).
+            Indicates whether the payment has been accepted. If this is
+            ``False``, the customer stays on the checkout page and sees
+            ``message`` (if given). If this is ``True``, the customer is
+            redirected to next_url (if given).
 
         message (optional)
-            This message is displayed on the checkout page, when the order is
+            This message is displayed on the checkout page when the order is
             not accepted.
 
         message_location (optional)
-            The location, where the message is displayed.
+            The location where the message is displayed.
 
         next_url (optional)
-            The url to which the user is redirect after the payment has been
-            processed. if this is not given the customer is redirected to the
+            The URL the customer is redirected to after the payment has been
+            processed. If this is not given, the customer is redirected to the
             default thank-you page.
 
         order_state (optional)
-            The state in which the order should be set. It's just PAID. If it's
-            not given the state keeps in SUBMITTED.
+            The state the order should be set to. Only PAID is possible. If it
+            is not given, the order stays in SUBMITTED.
 
 .. _price_calculator:
 
@@ -307,7 +311,7 @@ PriceCalculator
 
 .. py:class:: lfs.plugins.PriceCalculator(request, product, **kwargs)
 
-    This is the base class that pricing calculators must inherit from.
+    The base class that price calculators must inherit from.
 
     **Attributes:**
 
@@ -325,7 +329,7 @@ PriceCalculator
 
         with_properties
             If the instance is a configurable product and with_properties is
-            True the prices of the default properties are added to the price.
+            True, the prices of the default properties are added to the price.
 
     .. py:method:: lfs.plugins.PriceCalculator.get_base_price_net(with_properties=True)
 
@@ -335,7 +339,7 @@ PriceCalculator
 
         with_properties
             If the instance is a configurable product and with_properties is
-            True the prices of the default properties are added to the price.
+            True, the prices of the default properties are added to the price.
 
     .. py:method:: lfs.plugins.PriceCalculator.get_base_price_gross(with_properties=True)
 
@@ -345,7 +349,7 @@ PriceCalculator
 
         with_properties
             If the instance is a configurable product and with_properties is
-            True the prices of the default properties are added to the price.
+            True, the prices of the default properties are added to the price.
 
     .. py:method:: lfs.plugins.PriceCalculator.get_base_packing_price(with_properties=True)
 
@@ -355,7 +359,7 @@ PriceCalculator
 
         with_properties
             If the instance is a configurable product and with_properties is
-            True the prices of the default properties are added to the price.
+            True, the prices of the default properties are added to the price.
 
     .. py:method:: lfs.plugins.PriceCalculator.get_base_packing_price_net(with_properties=True)
 
@@ -365,7 +369,7 @@ PriceCalculator
 
         with_properties
             If the instance is a configurable product and with_properties is
-            True the prices of the default properties are added to the price.
+            True, the prices of the default properties are added to the price.
 
     .. py:method:: lfs.plugins.PriceCalculator.get_base_packing_price_gross(with_properties=True)
 
@@ -375,7 +379,7 @@ PriceCalculator
 
         with_properties
             If the instance is a configurable product and with_properties is
-            True the prices of the default properties are added to the price.
+            True, the prices of the default properties are added to the price.
 
     .. py:method:: lfs.plugins.PriceCalculator.get_customer_tax(with_properties=True)
 
@@ -385,7 +389,7 @@ PriceCalculator
 
         with_properties
             If the instance is a configurable product and with_properties is
-            True the taxes of the default properties are added to the price.
+            True, the taxes of the default properties are added to the price.
 
     .. py:method:: lfs.plugins.PriceCalculator.get_customer_tax_rate
 
@@ -393,9 +397,9 @@ PriceCalculator
 
     .. py:method:: lfs.plugins.PriceCalculator.get_effective_price
 
-        Effective price is used for sorting and filtering. Usually it is same as
-        value from get_price but in some cases it might differ (eg. if we add
-        eco tax to product price)
+        The effective price is used for sorting and filtering. Usually it is the
+        same as the value of get_price, but in some cases it may differ (e.g. if
+        an eco tax is added to the product price).
 
     .. py:method:: lfs.plugins.PriceCalculator.get_for_sale_price(with_properties=True)
 
@@ -405,7 +409,7 @@ PriceCalculator
 
         with_properties
             If the instance is a configurable product and with_properties is
-            True the prices of the default properties are added to the price.
+            True, the prices of the default properties are added to the price.
 
     .. py:method:: lfs.plugins.PriceCalculator.get_for_sale_price_net(with_properties=True)
 
@@ -415,7 +419,7 @@ PriceCalculator
 
         with_properties
             If the instance is a configurable product and with_properties is
-            True the prices of the default properties are added to the price.
+            True, the prices of the default properties are added to the price.
 
     .. py:method:: lfs.plugins.PriceCalculator.get_for_sale_price_gross(with_properties=True)
 
@@ -425,7 +429,7 @@ PriceCalculator
 
         with_properties
             If the instance is a configurable product and with_properties is
-            True the prices of the default properties are added to the price.
+            True, the prices of the default properties are added to the price.
 
     .. py:method:: lfs.plugins.PriceCalculator.get_price(with_properties=True)
 
@@ -436,7 +440,7 @@ PriceCalculator
 
         with_properties
             If the instance is a configurable product and with_properties is
-            True the prices of the default properties are added to the price.
+            True, the prices of the default properties are added to the price.
 
     .. py:method:: lfs.plugins.PriceCalculator.get_price_net(with_properties=True)
 
@@ -446,7 +450,7 @@ PriceCalculator
 
         with_properties
             If the instance is a configurable product and with_properties is
-            True the prices of the default properties are added to the price.
+            True, the prices of the default properties are added to the price.
 
     .. py:method:: lfs.plugins.PriceCalculator.get_price_gross(with_properties=True)
 
@@ -457,57 +461,57 @@ PriceCalculator
 
         with_properties
             If the instance is a configurable product and with_properties is
-            True the prices of the default properties are added to the price.
+            True, the prices of the default properties are added to the price.
 
     .. py:method:: lfs.plugins.PriceCalculator.get_standard_price(with_properties=True)
 
-        Returns always the stored standard price for the product. Independent
-        whether the product is for sale or not. If you want the real price of
-        the product use ``get_price`` instead.
+        Always returns the stored standard price of the product, regardless of
+        whether the product is on sale. If you want the real price of the
+        product, use ``get_price`` instead.
 
         **Parameters:**
 
         with_properties
             If the instance is a configurable product and with_properties is
-            True the prices of the default properties are added to the price.
+            True, the prices of the default properties are added to the price.
 
     .. py:method:: lfs.plugins.PriceCalculator.get_standard_price_net(with_properties=True)
 
-        Returns always the standard net price for the product. Independent
-        whether the product is for sale or not. If you want the real net price
-        of the product use ``get_price_net`` instead.
+        Always returns the standard net price of the product, regardless of
+        whether the product is on sale. If you want the real net price of the
+        product, use ``get_price_net`` instead.
 
         **Parameters:**
 
         with_properties
             If the instance is a configurable product and with_properties is
-            True the prices of the default properties are added to the price.
+            True, the prices of the default properties are added to the price.
 
     .. py:method:: lfs.plugins.PriceCalculator.get_standard_price_gross(with_properties=True)
 
-        Returns always the gross standard price for the product. Independent
-        whether the product is for sale or not. If you want the real gross
-        price of the product use ``get_price_gross`` instead.
+        Always returns the gross standard price of the product, regardless of
+        whether the product is on sale. If you want the real gross price of
+        the product, use ``get_price_gross`` instead.
 
         **Parameters:**
 
         with_properties
             If the instance is a configurable product and with_properties is
-            True the prices of the default properties are added to the price.
+            True, the prices of the default properties are added to the price.
 
     .. py:method:: lfs.plugins.PriceCalculator.get_product_tax(with_properties=True)
 
-        Returns the calculated tax for the current product independent of the
+        Returns the calculated tax of the current product, independent of the
         customer.
 
     .. py:method:: lfs.plugins.PriceCalculator.get_product_tax_rate
 
-        Returns the stored tax rate of the product. If the product is a variant
+        Returns the stored tax rate of the product. If the product is a variant,
         it returns the parent's tax rate.
 
     .. py:method:: lfs.plugins.PriceCalculator.price_includes_tax
 
-        Returns True if stored price includes tax. False if not.
+        Returns True if the stored price includes tax, otherwise False.
 
 .. _shipping_method_price_calculator:
 
@@ -516,7 +520,7 @@ ShippingMethodPriceCalculator
 
 .. py:class:: lfs.plugins.ShippingMethodPriceCalculator(request, shipping_method)
 
-    Base class from which all 3rd-party shipping method prices should inherit.
+    The base class all third-party shipping method price calculators should inherit from.
 
     **Attributes:**
 
@@ -545,3 +549,39 @@ ShippingMethodPriceCalculator
     .. py:method:: lfs.plugins.ShippingMethodPriceCalculator.get_tax_rate
 
         Returns the tax rate of the shipping method.
+
+Management
+==========
+
+.. _api_load_on_scroll:
+
+Lists that load on scroll
+-------------------------
+
+The lists of the management interface show one page of their rows and load the next page when its end scrolls into
+view. A list of an add-on does the same with ``lfs.manage.load_on_scroll``:
+
+.. py:function:: lfs.manage.load_on_scroll.get_page(request, items, per_page, current=None)
+
+    Returns the page of ``items`` (a queryset or a list) that the request asks for with its parameter ``page``.
+    Without one it is the first page or, with ``current``, the page that holds this item, as in the lists beside a
+    detail page. Give the queryset an unambiguous order (for instance ending with the id), so that no row is shown on
+    two pages.
+
+.. py:class:: lfs.manage.load_on_scroll.LoadOnScrollMixin
+
+    For a template view: answers the request for a further page with the template ``rows_template_name`` instead of
+    the whole page.
+
+The rows template renders the rows of the page and ends with the snippet ``manage/snippets/load_more.html``, which
+loads the next page and keeps the parameters of the request (filters, search, sorting); the page template includes
+the rows template where the rows go. The rows template of a table with four columns::
+
+    {% for product in page %}
+        <tr>...</tr>
+    {% endfor %}
+    {% include "manage/snippets/load_more.html" with page=page colspan=4 %}
+
+``colspan`` is the number of columns of a table; without it the snippet is a ``div``. A list beside a detail page
+also includes the snippet with ``before=True`` before its rows, to load the pages before the open item. The snippet
+``manage/snippets/list_count.html`` with ``count=page.paginator.count`` shows the number of all rows.

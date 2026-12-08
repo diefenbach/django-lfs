@@ -27,6 +27,9 @@
         <script src="{% static 'lfs/manage/js/utils.js' %}"></script>
         <script src="{% static 'lfs/manage/js/shared.js' %}"></script>
         <script src="{% static 'lfs/manage/js/static-block-select.js' %}"></script>
+        <script src="{% static 'lfs/manage/js/portlets.js' %}"></script>
+        <script src="{% static 'lfs/manage/js/dropzone.js' %}"></script>
+        <script src="{% static 'lfs/manage/js/criteria.js' %}"></script>
         
         <!-- HTMX Configuration -->
         <script>
@@ -133,11 +136,12 @@
                         </ul>
                     </li>
                 </ul>
+                {# The help link opens the page's help; on a page with tabs the section of the open tab (help_anchor of the tab's view). #}
                 {# Help and the user menu at the right edge: from lg to 1400 pixels only their icons (names as tooltips), so the header fits. #}
                 <ul class="navbar-nav align-items-lg-center mb-2 mb-lg-0">
                     {% if LFS_DOCS %}
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ LFS_DOCS }}{% block help_link %}{% endblock %}" target="_blank" rel="noopener" title="{% trans 'Help' %}" aria-label="{% trans 'Help' %} ({% trans 'opens in a new tab' %})"><i class="bi bi-question-circle" aria-hidden="true"></i><span class="lfs-header-label ms-1">{% trans "Help" %}</span></a>
+                        <a class="nav-link" href="{{ LFS_DOCS }}{% block help_link %}{% endblock %}{% if view.help_anchor %}#{{ view.help_anchor }}{% endif %}" target="_blank" rel="noopener" title="{% trans 'Help' %}" aria-label="{% trans 'Help' %} ({% trans 'opens in a new tab' %})"><i class="bi bi-question-circle" aria-hidden="true"></i><span class="lfs-header-label ms-1">{% trans "Help" %}</span></a>
                     </li>
                     {% endif %}
                     <li class="nav-item dropdown">
@@ -172,6 +176,8 @@
                 </div>
             </footer>
         {% endblock %}
+
+        {% include 'manage/snippets/dropzone.html' %}
 
         <!-- Image Browser Modal -->
         {% include 'manage/image_browser/image_browser_modal.html' %}

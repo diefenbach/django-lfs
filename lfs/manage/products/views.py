@@ -1,12 +1,14 @@
-from typing import Any, Dict, List, Optional, Tuple, TypedDict
+import math
+from typing import Any, Dict, Iterable, List, Optional, Set, Tuple, TypedDict
 from urllib.parse import parse_qs, urlencode, urlparse
 
 from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
+from django.db import transaction
 from django.db.models import Count, OuterRef, Q, QuerySet, Subquery
 from django.db.models.functions import Coalesce
-from django.http import Http404, HttpRequest, HttpResponse, HttpResponseRedirect
+from django.http import Http404, HttpRequest, HttpResponse, HttpResponseBadRequest, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
@@ -33,7 +35,9 @@ from lfs.catalog.settings import (
     PROPERTY_VALUE_TYPE_DISPLAY,
 )
 from lfs.manage.portlets.views import PortletsInlineView
+from lfs.manage.load_on_scroll import LoadOnScrollMixin, get_page
 from lfs.manage.mixins import DirectDeleteMixin
+from lfs.manage.product_lists import offered_products
 from lfs.manage.products.services import ProductFilterService
 from lfs.manage.products.tabs import get_product_tab, product_tabs
 
@@ -53,6 +57,7 @@ from lfs.core.signals import category_changed, product_changed
 from lfs.core.utils import atof
 from lfs.manage import utils as manage_utils
 from lfs.caching.listeners import update_product_cache
+from lfs.marketing import product_lists
 from lfs.core.signals import product_removed_property_group
 
 # The product list and the product pages (in their sidebar) each keep their own filters in the session.
@@ -71,15 +76,15 @@ def _sidebar_slice(products: "QuerySet[Product]", start: int, stop: int, next_pa
     return {"products": rows[:size], "next_page": next_page if len(rows) > size else None}
 
 
-class ProductListView(PermissionRequiredMixin, TemplateView):
-    """Shows a table view of all products with filtering and pagination."""
+class ProductListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
+    """Shows a table view of all products with filtering; the rows load on scroll."""
 
     permission_required = "core.manage_shop"
     template_name = "manage/products/product_list.html"
+    rows_template_name = "manage/products/_product_rows.html"
 
     def get_context_data(self, **kwargs):
         """Extends context with products and filter form."""
-        from django.core.paginator import Paginator
         from lfs.catalog.settings import VARIANT as PRODUCT_VARIANT, PRODUCT_TYPE_LOOKUP
 
         ctx = super().get_context_data(**kwargs)
@@ -91,13 +96,9 @@ class ProductListView(PermissionRequiredMixin, TemplateView):
         product_filters = self.request.session.get(PRODUCT_LIST_FILTERS, {})
 
         # Filter products
-        queryset = Product.objects.exclude(sub_type=PRODUCT_VARIANT).order_by("-creation_date")
+        queryset = Product.objects.exclude(sub_type=PRODUCT_VARIANT).order_by("-creation_date", "-id")
         filtered_products = filter_service.filter_products(queryset, product_filters)
-
-        # Paginate products
-        paginator = Paginator(filtered_products, 22)
-        page_number = self.request.GET.get("page", 1)
-        products_page = paginator.get_page(page_number)
+        products_page = get_page(self.request, filtered_products, 22)
 
         # Enrich products with data
         products_with_data = []
@@ -360,6 +361,7 @@ class ProductDataView(PermissionRequiredMixin, ProductTabMixin, UpdateView):
 
     model = Product
     tab_name = "data"
+    help_anchor = "products-management-data"
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
 
@@ -443,6 +445,7 @@ class ProductStockView(PermissionRequiredMixin, ProductTabMixin, UpdateView):
     model = Product
     form_class = ProductStockForm
     tab_name = "stock"
+    help_anchor = "products-management-stock"
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
 
@@ -467,6 +470,7 @@ class ProductSEOView(PermissionRequiredMixin, ProductTabMixin, UpdateView):
     model = Product
     form_class = SEOForm
     tab_name = "seo"
+    help_anchor = "products-management-seo"
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
 
@@ -483,6 +487,7 @@ class ProductPortletsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
     """Portlets tab for a Product."""
 
     tab_name = "portlets"
+    help_anchor = "products-management-portlets"
     permission_required = "core.manage_shop"
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
@@ -512,6 +517,7 @@ class ProductCategoriesView(PermissionRequiredMixin, ProductTabMixin, TemplateVi
     """Categories tab for a Product: the chosen categories as chips above a collapsible checkbox tree."""
 
     tab_name = "categories"
+    help_anchor = "products-management-categories"
     permission_required = "core.manage_shop"
 
     def _build_tree(self, selected_ids: List[int]) -> List[CategoryNode]:
@@ -564,6 +570,7 @@ class ProductImagesView(PermissionRequiredMixin, ProductTabMixin, TemplateView):
     """Images tab for a Product (upload + list + edit)."""
 
     tab_name = "images"
+    help_anchor = "products-management-images"
     permission_required = "core.manage_shop"
 
     def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
@@ -633,6 +640,7 @@ class ProductAttachmentsView(PermissionRequiredMixin, ProductTabMixin, TemplateV
     """Attachments tab for a Product (upload + list + edit)."""
 
     tab_name = "attachments"
+    help_anchor = "products-management-attachments"
     permission_required = "core.manage_shop"
 
     def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
@@ -683,6 +691,7 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
     """The variants tab of a product: its variants, the properties they vary by, and its local properties."""
 
     tab_name = "variants"
+    help_anchor = "products-management-variants"
     permission_required = "core.manage_shop"
 
     def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
@@ -1139,588 +1148,529 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
         return ctx
 
 
-class ProductAccessoriesView(PermissionRequiredMixin, ProductTabMixin, TemplateView):
-    """Accessories tab (Bootstrap, non-AJAX)."""
+class ProductListTabView(PermissionRequiredMixin, ProductTabMixin, TemplateView):
+    """A tab that picks products for the product by drag and drop (product-lists.js): the products offered on the
+    left, the picked ones on the right, all saved at once with the save pill.
+
+    The save pill's form sends the picked products as "products" and, for a variant, the switch whether it has its
+    own list instead of its parent's (``switch``). Unknown or repeated products, the product itself and invalid values
+    are refused with 400 and nothing is stored. Saving sends ``product_changed``, which clears the shop's caches."""
+
+    permission_required = "core.manage_shop"
+    switch: str
+    switch_label: str
+    title: str
+    icon: str
+    help: str
+    updated: str
+    quantities = False
+    unordered = False
+
+    def listed(self, product: Product) -> list[Product]:
+        """The products picked for the product, in the order the tab shows them."""
+        raise NotImplementedError
+
+    def save(self, product: Product, product_ids: list[int]) -> None:
+        """Store the picked products. Raises ``ValueError`` (``InvalidIds`` for ids) for values that do not fit."""
+        raise NotImplementedError
+
+    def post(self, request: HttpRequest, *args: object, **kwargs: object) -> HttpResponse:
+        """Store the picked products and the variant switch, then redirect to the tab with its products filter."""
+        product = self.get_product()
+        try:
+            product_ids = product_lists.parse_ids(request.POST.getlist("products"))
+            if product.pk in product_ids:
+                raise product_lists.InvalidIds("A product cannot be picked for itself.")
+            self.save(product, product_ids)
+        except ValueError as error:
+            return HttpResponseBadRequest(str(error))
+        if product.is_variant():
+            setattr(product, self.switch, bool(request.POST.get(self.switch)))
+            product.save()
+        product_changed.send(product)
+        messages.success(request, self.updated)
+        query = {"keep-filters": "1"}
+        if request.GET.get("q"):
+            query["q"] = request.GET["q"]
+        url = reverse(f"lfs_manage_product_{self.tab_name}", kwargs={"id": product.pk})
+        return HttpResponseRedirect(f"{url}?{urlencode(query)}")
+
+    def get_context_data(self, **kwargs: Any) -> Dict[str, Any]:
+        """The picked products, the products offered with the filters of the request, and what the tab shows."""
+        ctx = super().get_context_data(**kwargs)
+        product = ctx["product"]
+        listed = self.listed(product)
+        offered = offered_products(self.request, self.tab_name, [product.pk, *(p.pk for p in listed)])
+        product_lists.add_variant_options(listed + list(offered["page"] or []))
+        ctx.update(offered)
+        ctx.update(
+            {
+                "listed": listed,
+                "title": self.title,
+                "icon": self.icon,
+                "help": self.help,
+                "quantities": self.quantities,
+                "unordered": self.unordered,
+                "switch": self.switch if product.is_variant() else None,
+                "switch_label": self.switch_label,
+                "switch_on": getattr(product, self.switch),
+            }
+        )
+        return ctx
+
+
+class ProductAccessoriesView(ProductListTabView):
+    """Accessories tab: an ordered list of products with the quantity proposed to buy along
+    (``ProductAccessories``); the form sends each quantity as "quantity-<id>", a number above 0."""
 
     tab_name = "accessories"
-    permission_required = "core.manage_shop"
+    help_anchor = "products-management-accessories"
+    switch = "active_accessories"
+    switch_label = _("Active accessories")
+    title = _("Accessories")
+    icon = "bi-check-circle"
+    help = _("Accessories are products that can be purchased together with this product.")
+    updated = _("Accessories have been updated.")
+    quantities = True
 
-    def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
-        from lfs.catalog.models import ProductAccessories
+    def listed(self, product: Product) -> list[Product]:
+        """The accessories in their order, each with its quantity as ``list_quantity``."""
+        entries = product.productaccessories_product.select_related("accessory__parent").order_by("position", "pk")
+        listed = []
+        for entry in entries:
+            entry.accessory.list_quantity = entry.quantity
+            listed.append(entry.accessory)
+        return listed
 
-        product = self.get_product()
-        action = request.POST.get("action")
-
-        if action == "toggle_active":
-            product.active_accessories = bool(request.POST.get("active_accessories"))
-            product.save()
-            product_changed.send(product)
-            # For HTMX requests, don't show success message to avoid page disruption
-            if not request.headers.get("HX-Request"):
-                messages.success(self.request, _("Accessories have been updated."))
-            return self.get(request, *args, **kwargs)
-
-        if action == "add":
-            selected_ids = [k.split("-", 1)[1] for k in request.POST.keys() if k.startswith("product-")]
-            for sid in selected_ids:
-                try:
-                    acc = Product.objects.get(pk=sid)
-                except Product.DoesNotExist:
-                    continue
-                ProductAccessories.objects.get_or_create(product=product, accessory=acc)
-
-            # refresh positions
-            for i, pa in enumerate(ProductAccessories.objects.filter(product=product).order_by("position", "pk")):
-                pa.position = (i + 1) * 10
-                pa.save()
-            product_changed.send(product)
-            # For HTMX requests, don't show success message to avoid page disruption
-            if not request.headers.get("HX-Request"):
-                messages.success(self.request, _("Accessories have been added."))
-            return self.get(request, *args, **kwargs)
-
-        if action == "remove":
-            selected_ids = [k.split("-", 1)[1] for k in request.POST.keys() if k.startswith("accessory-")]
-            from lfs.catalog.models import ProductAccessories as PA
-
-            PA.objects.filter(product=product, accessory_id__in=selected_ids).delete()
-            # refresh positions
-            for i, pa in enumerate(PA.objects.filter(product=product).order_by("position", "pk")):
-                pa.position = (i + 1) * 10
-                pa.save()
-            product_changed.send(product)
-            # For HTMX requests, don't show success message to avoid page disruption
-            if not request.headers.get("HX-Request"):
-                messages.success(self.request, _("Accessories have been removed."))
-            return self.get(request, *args, **kwargs)
-
-        if action == "save":
-            from lfs.catalog.models import ProductAccessories as PA
-
-            for pa in PA.objects.filter(product=product):
-                qty = request.POST.get(f"quantity-{pa.accessory_id}")
-                pos = request.POST.get(f"position-{pa.accessory_id}")
-                if qty is not None:
-                    try:
-                        pa.quantity = int(qty)
-                    except (TypeError, ValueError):
-                        pass
-                if pos is not None:
-                    try:
-                        pa.position = int(pos)
-                    except (TypeError, ValueError):
-                        pass
-                pa.save()
-            # normalize positions
-            for i, pa in enumerate(PA.objects.filter(product=product).order_by("position", "pk")):
-                pa.position = (i + 1) * 10
-                pa.save()
-            product_changed.send(product)
-            # For HTMX requests, don't show success message to avoid page disruption
-            if not request.headers.get("HX-Request"):
-                messages.success(self.request, _("Accessories have been updated."))
-            return self.get(request, *args, **kwargs)
-
-        return self.get(request, *args, **kwargs)
-
-    def get_context_data(self, **kwargs) -> Dict[str, Any]:
-        from django.core.paginator import Paginator
-        from django.db.models import Prefetch, Q
-        from lfs.catalog.models import ProductAccessories as PA
-
-        ctx = super().get_context_data(**kwargs)
-        product = self.get_product()
-
-        # Handle both GET and POST parameters for HTMX compatibility
-        request_data = (
-            self.request.POST
-            if self.request.method == "POST" and self.request.POST.get("keep-filters")
-            else self.request.GET
-        )
-
-        filter_q = request_data.get("filter", "").strip()
-        try:
-            amount = int(request_data.get("amount", 25))
-        except (TypeError, ValueError):
-            amount = 25
-        page_num = request_data.get("page", 1)
-
-        product_accessories = PA.objects.filter(product=product).select_related("accessory").order_by("position", "pk")
-        accessory_ids = list(product_accessories.values_list("accessory_id", flat=True))
-
-        filters = Q()
-        if filter_q:
-            matching_parent_ids = (
-                Product.objects.filter(sub_type=PRODUCT_VARIANT)
-                .filter(
-                    Q(name__icontains=filter_q)
-                    | Q(sku__icontains=filter_q)
-                    | Q(parent__name__icontains=filter_q)
-                    | Q(parent__sku__icontains=filter_q)
-                )
-                .values_list("parent_id", flat=True)
-            )
-            filters &= Q(name__icontains=filter_q) | Q(sku__icontains=filter_q) | Q(pk__in=matching_parent_ids)
-
-        available_qs = (
-            Product.objects.filter(filters)
-            .exclude(sub_type=PRODUCT_VARIANT)
-            .exclude(pk=product.pk)
-            .exclude(pk__in=accessory_ids)
-            .prefetch_related(
-                Prefetch(
-                    "variants",
-                    queryset=Product.objects.exclude(pk__in=accessory_ids)
-                    .exclude(pk=product.pk)
-                    .order_by("variant_position", "pk"),
-                    to_attr="available_variants",
-                )
-            )
-            .order_by("name")
-        )
-        paginator = Paginator(available_qs, amount)
-        available_page = paginator.get_page(page_num)
-
-        ctx.update(
-            {
-                "product_accessories": product_accessories,
-                "filter": filter_q,
-                "amount": amount,
-                "page_sizes": [10, 25, 50, 100],
-                "available_page": available_page,
-                "available_paginator": paginator,
-            }
-        )
-        return ctx
+    def save(self, product: Product, product_ids: list[int]) -> None:
+        """Store the accessories in the given order with their quantities."""
+        quantities = {id_: {"quantity": _quantity(self.request.POST.get(f"quantity-{id_}"))} for id_ in product_ids}
+        product_lists.save_list(product.productaccessories_product, product_ids, field="accessory", values=quantities)
 
 
-class ProductRelatedProductsView(PermissionRequiredMixin, ProductTabMixin, TemplateView):
-    """Related products tab (Bootstrap, non-AJAX)."""
+class ProductRelatedProductsView(ProductListTabView):
+    """Related products tab: a set of products, shown by name."""
 
     tab_name = "related"
-    permission_required = "core.manage_shop"
+    help_anchor = "products-management-related-products"
+    switch = "active_related_products"
+    switch_label = _("Active related products")
+    title = _("Related Products")
+    icon = "bi-link"
+    help = _("Related products are shown to customers who view this product.")
+    updated = _("Related products have been updated.")
+    unordered = True
 
-    def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
-        product = self.get_product()
-        action = request.POST.get("action")
+    def listed(self, product: Product) -> list[Product]:
+        """The related products by the name shown."""
+        return list(product_lists.by_shown_name(product.related_products.all()))
 
-        if action == "toggle_active":
-            product.active_related_products = bool(request.POST.get("active_related_products"))
-            product.save()
-            product_changed.send(product)
-            # For HTMX requests, don't show success message to avoid page disruption
-            if not request.headers.get("HX-Request"):
-                messages.success(self.request, _("Related products have been updated."))
-            return self.get(request, *args, **kwargs)
+    def save(self, product: Product, product_ids: list[int]) -> None:
+        """Store the related products."""
+        product_lists.save_set(product.related_products, product_ids)
 
-        if action == "add":
-            selected_ids = [k.split("-", 1)[1] for k in request.POST.keys() if k.startswith("product-")]
-            for sid in selected_ids:
+
+def _quantity(value: str | None) -> float:
+    """The quantity of an accessory as sent by the form. Raises ``ValueError`` unless it is a number above 0."""
+    quantity = float(value or "nan")
+    if not math.isfinite(quantity) or quantity <= 0:
+        raise ValueError(f"Invalid quantity: {value!r}")
+    return quantity
+
+
+def _property_values_context(
+    product: Product, property_groups: Optional[Iterable[PropertyGroup]] = None
+) -> Dict[str, Any]:
+    """Return the property values of ``product`` that the Properties tab shows, one section per property group with a
+    card for each use (default, filter and displayed values), and the options that make a variant a variant.
+    ``property_groups`` are the groups to show; by default the product's (others for a group about to be added)."""
+    if property_groups is None:
+        property_groups = list(product.property_groups.all())
+    # Generate lists of properties. For entering values.
+    configurables = []
+    filterables = []
+    displayables = []
+    product_variant_properties = []
+
+    # Configurable
+    if not product.is_product_with_variants():
+        for property_group in property_groups:
+            properties = []
+            for prop in property_group.properties.filter(configurable=True).order_by("groupspropertiesrelation"):
                 try:
-                    rp = Product.objects.get(pk=sid)
-                except Product.DoesNotExist:
-                    continue
-                product.related_products.add(rp)
-            product.save()
-            product_changed.send(product)
-            # For HTMX requests, don't show success message to avoid page disruption
-            if not request.headers.get("HX-Request"):
-                messages.success(self.request, _("Related products have been added."))
-            return self.get(request, *args, **kwargs)
+                    ppv = ProductPropertyValue.objects.get(
+                        property=prop,
+                        property_group=property_group,
+                        product=product,
+                        type=PROPERTY_VALUE_TYPE_DEFAULT,
+                    )
+                except ProductPropertyValue.DoesNotExist:
+                    ppv_value = ""
+                else:
+                    ppv_value = ppv.value
 
-        if action == "remove":
-            selected_ids = [k.split("-", 1)[1] for k in request.POST.keys() if k.startswith("product-")]
-            product.related_products.remove(*selected_ids)
-            product.save()
-            product_changed.send(product)
-            # For HTMX requests, don't show success message to avoid page disruption
-            if not request.headers.get("HX-Request"):
-                messages.success(self.request, _("Related products have been removed."))
-            return self.get(request, *args, **kwargs)
+                # Mark selected options
+                options = []
+                for option in prop.options.all():
+                    if str(option.id) == ppv_value:
+                        selected = True
+                    else:
+                        selected = False
 
-        return self.get(request, *args, **kwargs)
+                    options.append(
+                        {
+                            "id": option.id,
+                            "name": option.name,
+                            "selected": selected,
+                        }
+                    )
 
-    def get_context_data(self, **kwargs) -> Dict[str, Any]:
-        from django.core.paginator import Paginator
-        from django.db.models import Prefetch, Q
-
-        ctx = super().get_context_data(**kwargs)
-        product = self.get_product()
-
-        # Handle both GET and POST parameters for HTMX compatibility
-        request_data = (
-            self.request.POST
-            if self.request.method == "POST" and self.request.POST.get("keep-filters")
-            else self.request.GET
-        )
-
-        filter_q = request_data.get("filter", "").strip()
-        try:
-            amount = int(request_data.get("amount", 25))
-        except (TypeError, ValueError):
-            amount = 25
-        page_num = request_data.get("page", 1)
-
-        related_qs = product.related_products.all().order_by("name")
-        related_ids = list(related_qs.values_list("id", flat=True))
-
-        filters = Q()
-        if filter_q:
-            matching_parent_ids = (
-                Product.objects.filter(sub_type=PRODUCT_VARIANT)
-                .filter(
-                    Q(name__icontains=filter_q)
-                    | Q(sku__icontains=filter_q)
-                    | Q(parent__name__icontains=filter_q)
-                    | Q(parent__sku__icontains=filter_q)
+                properties.append(
+                    {
+                        "id": prop.id,
+                        "name": prop.name,
+                        "title": prop.title,
+                        "type": prop.type,
+                        "options": options,
+                        "display_number_field": prop.type == PROPERTY_NUMBER_FIELD,
+                        "display_text_field": prop.type == PROPERTY_TEXT_FIELD,
+                        "display_select_field": prop.type == PROPERTY_SELECT_FIELD,
+                        "value": ppv_value,
+                    }
                 )
-                .values_list("parent_id", flat=True)
-            )
-            filters &= Q(name__icontains=filter_q) | Q(sku__icontains=filter_q) | Q(pk__in=matching_parent_ids)
 
-        available_qs = (
-            Product.objects.filter(filters)
-            .exclude(sub_type=PRODUCT_VARIANT)
-            .exclude(pk=product.pk)
-            .exclude(pk__in=related_ids)
-            .prefetch_related(
-                Prefetch(
-                    "variants",
-                    queryset=Product.objects.exclude(pk__in=related_ids)
-                    .exclude(pk=product.pk)
-                    .order_by("variant_position", "pk"),
-                    to_attr="available_variants",
+            if properties:
+                configurables.append(
+                    {
+                        "id": property_group.id,
+                        "name": property_group.name,
+                        "properties": properties,
+                    }
                 )
-            )
-            .order_by("name")
-        )
-        paginator = Paginator(available_qs, amount)
-        available_page = paginator.get_page(page_num)
 
-        ctx.update(
-            {
-                "related_products": related_qs,
-                "filter": filter_q,
-                "amount": amount,
-                "page_sizes": [10, 25, 50, 100],
-                "available_page": available_page,
-                "available_paginator": paginator,
-            }
-        )
-        return ctx
+        # Filterable
+        for property_group in property_groups:
+            properties = []
+            for prop in property_group.properties.filter(filterable=True).order_by("groupspropertiesrelation"):
+                # Try to get the value, if it already exists.
+                ppvs = ProductPropertyValue.objects.filter(
+                    property=prop, property_group=property_group, product=product, type=PROPERTY_VALUE_TYPE_FILTER
+                )
+                value_ids = [p.value for p in ppvs]
+
+                # Mark selected options
+                options = []
+                for option in prop.options.all():
+                    if str(option.id) in value_ids:
+                        selected = True
+                    else:
+                        selected = False
+
+                    options.append(
+                        {
+                            "id": option.id,
+                            "name": option.name,
+                            "selected": selected,
+                        }
+                    )
+
+                value = ""
+                if prop.type == PROPERTY_SELECT_FIELD:
+                    display_select_field = True
+                else:
+                    display_select_field = False
+                    try:
+                        value = value_ids[0]
+                    except IndexError:
+                        pass
+
+                properties.append(
+                    {
+                        "id": prop.id,
+                        "name": prop.name,
+                        "title": prop.title,
+                        "type": prop.type,
+                        "options": options,
+                        "value": value,
+                        "display_on_product": prop.display_on_product,
+                        "display_number_field": prop.type == PROPERTY_NUMBER_FIELD,
+                        "display_text_field": prop.type == PROPERTY_TEXT_FIELD,
+                        "display_select_field": display_select_field,
+                    }
+                )
+            if properties:
+                filterables.append(
+                    {
+                        "id": property_group.id,
+                        "name": property_group.name,
+                        "properties": properties,
+                    }
+                )
+
+        # Displayable
+        for property_group in property_groups:
+            properties = []
+            for prop in property_group.properties.filter(display_on_product=True).order_by("groupspropertiesrelation"):
+                # Try to get the value, if it already exists.
+                ppvs = ProductPropertyValue.objects.filter(
+                    property=prop, property_group=property_group, product=product, type=PROPERTY_VALUE_TYPE_DISPLAY
+                )
+                value_ids = [p.value for p in ppvs]
+
+                # Mark selected options
+                options = []
+                for option in prop.options.all():
+                    if str(option.id) in value_ids:
+                        selected = True
+                    else:
+                        selected = False
+
+                    options.append(
+                        {
+                            "id": option.id,
+                            "name": option.name,
+                            "selected": selected,
+                        }
+                    )
+
+                value = ""
+                if prop.type == PROPERTY_SELECT_FIELD:
+                    display_select_field = True
+                else:
+                    display_select_field = False
+                    try:
+                        value = value_ids[0]
+                    except IndexError:
+                        pass
+
+                properties.append(
+                    {
+                        "id": prop.id,
+                        "name": prop.name,
+                        "title": prop.title,
+                        "type": prop.type,
+                        "options": options,
+                        "value": value,
+                        "filterable": prop.filterable,
+                        "display_number_field": prop.type == PROPERTY_NUMBER_FIELD,
+                        "display_text_field": prop.type == PROPERTY_TEXT_FIELD,
+                        "display_select_field": display_select_field,
+                    }
+                )
+
+            if properties:
+                displayables.append(
+                    {
+                        "id": property_group.id,
+                        "name": property_group.name,
+                        "properties": properties,
+                    }
+                )
+
+    if product.is_variant():
+        product_variant_properties_dict = {}
+        qs = ProductPropertyValue.objects.filter(product=product, type=PROPERTY_VALUE_TYPE_VARIANT)
+        for ppv in qs:
+            try:
+                property_option = PropertyOption.objects.get(property_id=ppv.property_id, pk=ppv.value)
+                property_group_name = ppv.property_group.name if ppv.property_group_id else ""
+                group_dict = product_variant_properties_dict.setdefault(
+                    ppv.property_group_id or 0, {"property_group_name": property_group_name, "properties": []}
+                )
+                group_dict["properties"].append(property_option)
+            except (ProductPropertyValue.DoesNotExist, PropertyOption.DoesNotExist):
+                continue
+
+        groups = product_variant_properties_dict.values()
+        sorted_groups = sorted(groups, key=lambda group: group["property_group_name"])
+        for group in sorted_groups:
+            product_variant_properties.append(group)
+
+    # One section per property group, with a card for each use that has properties in the group.
+    uses = [
+        (PROPERTY_VALUE_TYPE_DEFAULT, _("Default values"), configurables),
+        (PROPERTY_VALUE_TYPE_FILTER, _("Filter values"), filterables),
+        (PROPERTY_VALUE_TYPE_DISPLAY, _("Displayed values"), displayables),
+    ]
+    sections = []
+    # Each card has a slot for every property of the group that any card shows, in the group's order, empty where
+    # the property is not used for the card's values, so that a property is at the same height in all cards.
+    for property_group in property_groups if not product.is_product_with_variants() else []:
+        cards = [
+            {"type": value_type, "label": label, "properties": {p["id"]: p for p in group["properties"]}}
+            for value_type, label, groups in uses
+            for group in groups
+            if group["id"] == property_group.id
+        ]
+        if not cards:
+            continue
+        shown = set().union(*(card["properties"] for card in cards))
+        order = [
+            prop_id
+            for prop_id in property_group.properties.order_by("groupspropertiesrelation").values_list("id", flat=True)
+            if prop_id in shown
+        ]
+        for card in cards:
+            card["slots"] = [card["properties"].get(prop_id) for prop_id in order]
+        sections.append({"id": property_group.id, "name": property_group.name, "cards": cards, "rows": len(order)})
+
+    return {
+        "property_groups": sections,
+        "product_variant_properties": product_variant_properties,
+    }
+
+
+def _properties_tab_context(product: Product) -> Dict[str, Any]:
+    """Return what the Properties tab (manage/products/tabs/_properties.html) shows of ``product``: its property
+    groups with their number of properties and the values of their properties."""
+    return {
+        "product": product,
+        "has_property_groups": PropertyGroup.objects.exists(),
+        "tab_url": reverse("lfs_manage_product_properties", kwargs={"id": product.pk}),
+        "assigned_groups": product.property_groups.annotate(property_count=Count("properties")),
+        **_property_values_context(product),
+    }
 
 
 class ProductPropertiesView(PermissionRequiredMixin, ProductTabMixin, TemplateView):
-    """Properties tab for a Product."""
+    """Properties tab for a Product. POST (``action=update_properties``) saves the whole tab at once: the product's
+    property groups (``groups``, one per group to keep or add) and, for products without variants, its default, filter
+    and displayed values of these groups (``property-<type>-<group>-<property>``), which replace the stored ones.
+    Removing a group deletes the product's values for it (listener of ``product_removed_property_group``), so it
+    needs ``confirmed`` (``ProductPropertyGroupRemoveConfirmView``); without it nothing is saved."""
 
     tab_name = "properties"
+    help_anchor = "products-management-properties"
     permission_required = "core.manage_shop"
 
-    def get_context_data(self, **kwargs) -> Dict[str, Any]:
+    def get_context_data(self, **kwargs: Any) -> Dict[str, Any]:
         ctx = super().get_context_data(**kwargs)
+        ctx.update(_properties_tab_context(ctx["product"]))
+        return ctx
+
+    def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        """Save the property groups and the values of the tab (see the class)."""
         product = self.get_product()
+        tab_url = reverse("lfs_manage_product_properties", kwargs={"id": product.pk})
+        if request.POST.get("action", "") != "update_properties":
+            return HttpResponseRedirect(tab_url)
 
-        # Generate lists of properties. For entering values.
-        display_configurables = False
-        display_filterables = False
-        display_displayables = False
-        configurables = []
-        filterables = []
-        displayables = []
-        product_variant_properties = []
+        wanted = PropertyGroup.objects.filter(pk__in=[i for i in request.POST.getlist("groups") if i.isdigit()])
+        removed = product.property_groups.exclude(pk__in=wanted)
+        if removed.exists() and not request.POST.get("confirmed"):
+            messages.error(request, _("Removing a property group must be confirmed. Nothing has been saved."))
+            return HttpResponseRedirect(tab_url)
 
-        # Configurable
-        if not product.is_product_with_variants():
-            for property_group in product.property_groups.all():
-                properties = []
-                for prop in property_group.properties.filter(configurable=True).order_by("groupspropertiesrelation"):
-                    display_configurables = True
+        with transaction.atomic():
+            for group in removed:
+                group.products.remove(product)
+                product_removed_property_group.send(sender=group, product=product)
+            for group in wanted:
+                group.products.add(product)
+            if not product.is_product_with_variants():
+                self._save_values(request, product, {group.id for group in wanted})
 
-                    try:
-                        ppv = ProductPropertyValue.objects.get(
-                            property=prop,
-                            property_group=property_group,
-                            product=product,
-                            type=PROPERTY_VALUE_TYPE_DEFAULT,
-                        )
-                    except ProductPropertyValue.DoesNotExist:
-                        ppv_value = ""
-                    else:
-                        ppv_value = ppv.value
+        update_product_cache(product)
+        messages.success(request, _("Properties have been updated."))
+        return HttpResponseRedirect(tab_url)
 
-                    # Mark selected options
-                    options = []
-                    for option in prop.options.all():
-                        if str(option.id) == ppv_value:
-                            selected = True
-                        else:
-                            selected = False
+    def _save_values(self, request: HttpRequest, product: Product, group_ids: Set[int]) -> None:
+        """Replace the product's default, filter and displayed values of the groups ``group_ids`` with the posted
+        ones; values posted for other groups are ignored."""
+        value_types = (PROPERTY_VALUE_TYPE_DEFAULT, PROPERTY_VALUE_TYPE_FILTER, PROPERTY_VALUE_TYPE_DISPLAY)
+        ProductPropertyValue.objects.filter(
+            product=product.pk, type__in=value_types, property_group__in=group_ids
+        ).delete()
 
-                        options.append(
-                            {
-                                "id": option.id,
-                                "name": option.name,
-                                "selected": selected,
-                            }
-                        )
+        for key in request.POST.keys():
+            if not key.startswith("property"):
+                continue
 
-                    properties.append(
-                        {
-                            "id": prop.id,
-                            "name": prop.name,
-                            "title": prop.title,
-                            "type": prop.type,
-                            "options": options,
-                            "display_number_field": prop.type == PROPERTY_NUMBER_FIELD,
-                            "display_text_field": prop.type == PROPERTY_TEXT_FIELD,
-                            "display_select_field": prop.type == PROPERTY_SELECT_FIELD,
-                            "value": ppv_value,
-                        }
-                    )
-
-                if properties:
-                    configurables.append(
-                        {
-                            "id": property_group.id,
-                            "name": property_group.name,
-                            "properties": properties,
-                        }
-                    )
-
-            # Filterable
-            for property_group in product.property_groups.all():
-                properties = []
-                for prop in property_group.properties.filter(filterable=True).order_by("groupspropertiesrelation"):
-                    display_filterables = True
-
-                    # Try to get the value, if it already exists.
-                    ppvs = ProductPropertyValue.objects.filter(
-                        property=prop, property_group=property_group, product=product, type=PROPERTY_VALUE_TYPE_FILTER
-                    )
-                    value_ids = [p.value for p in ppvs]
-
-                    # Mark selected options
-                    options = []
-                    for option in prop.options.all():
-                        if str(option.id) in value_ids:
-                            selected = True
-                        else:
-                            selected = False
-
-                        options.append(
-                            {
-                                "id": option.id,
-                                "name": option.name,
-                                "selected": selected,
-                            }
-                        )
-
-                    value = ""
-                    if prop.type == PROPERTY_SELECT_FIELD:
-                        display_select_field = True
-                    else:
-                        display_select_field = False
-                        try:
-                            value = value_ids[0]
-                        except IndexError:
-                            pass
-
-                    properties.append(
-                        {
-                            "id": prop.id,
-                            "name": prop.name,
-                            "title": prop.title,
-                            "type": prop.type,
-                            "options": options,
-                            "value": value,
-                            "display_on_product": prop.display_on_product,
-                            "display_number_field": prop.type == PROPERTY_NUMBER_FIELD,
-                            "display_text_field": prop.type == PROPERTY_TEXT_FIELD,
-                            "display_select_field": display_select_field,
-                        }
-                    )
-                if properties:
-                    filterables.append(
-                        {
-                            "id": property_group.id,
-                            "name": property_group.name,
-                            "properties": properties,
-                        }
-                    )
-
-            # Displayable
-            for property_group in product.property_groups.all():
-                properties = []
-                for prop in property_group.properties.filter(display_on_product=True).order_by(
-                    "groupspropertiesrelation"
-                ):
-                    display_displayables = True
-
-                    # Try to get the value, if it already exists.
-                    ppvs = ProductPropertyValue.objects.filter(
-                        property=prop, property_group=property_group, product=product, type=PROPERTY_VALUE_TYPE_DISPLAY
-                    )
-                    value_ids = [p.value for p in ppvs]
-
-                    # Mark selected options
-                    options = []
-                    for option in prop.options.all():
-                        if str(option.id) in value_ids:
-                            selected = True
-                        else:
-                            selected = False
-
-                        options.append(
-                            {
-                                "id": option.id,
-                                "name": option.name,
-                                "selected": selected,
-                            }
-                        )
-
-                    value = ""
-                    if prop.type == PROPERTY_SELECT_FIELD:
-                        display_select_field = True
-                    else:
-                        display_select_field = False
-                        try:
-                            value = value_ids[0]
-                        except IndexError:
-                            pass
-
-                    properties.append(
-                        {
-                            "id": prop.id,
-                            "name": prop.name,
-                            "title": prop.title,
-                            "type": prop.type,
-                            "options": options,
-                            "value": value,
-                            "filterable": prop.filterable,
-                            "display_number_field": prop.type == PROPERTY_NUMBER_FIELD,
-                            "display_text_field": prop.type == PROPERTY_TEXT_FIELD,
-                            "display_select_field": display_select_field,
-                        }
-                    )
-
-                if properties:
-                    displayables.append(
-                        {
-                            "id": property_group.id,
-                            "name": property_group.name,
-                            "properties": properties,
-                        }
-                    )
-
-        if product.is_variant():
-            product_variant_properties_dict = {}
-            qs = ProductPropertyValue.objects.filter(product=product, type=PROPERTY_VALUE_TYPE_VARIANT)
-            for ppv in qs:
-                try:
-                    property_option = PropertyOption.objects.get(property_id=ppv.property_id, pk=ppv.value)
-                    property_group_name = ppv.property_group.name if ppv.property_group_id else ""
-                    group_dict = product_variant_properties_dict.setdefault(
-                        ppv.property_group_id or 0, {"property_group_name": property_group_name, "properties": []}
-                    )
-                    group_dict["properties"].append(property_option)
-                except (ProductPropertyValue.DoesNotExist, PropertyOption.DoesNotExist):
+            try:
+                _property, ppv_type, property_group_id, property_id = key.split("-")
+                ppv_type = int(ppv_type)
+                if ppv_type not in value_types or int(property_group_id) not in group_ids:
                     continue
+                prop = Property.objects.get(pk=property_id)
 
-            groups = product_variant_properties_dict.values()
-            sorted_groups = sorted(groups, key=lambda group: group["property_group_name"])
-            for group in sorted_groups:
-                product_variant_properties.append(group)
+                for value in request.POST.getlist(key):
+                    if prop.is_valid_value(value):
+                        # we have to use get_or_create because it is possible that we get same property values twice
+                        ProductPropertyValue.objects.get_or_create(
+                            product=product,
+                            property_group_id=property_group_id,
+                            property=prop,
+                            value=value,
+                            type=ppv_type,
+                        )
+            except (ValueError, Property.DoesNotExist):
+                continue
 
-        # Generate list of all property groups; used for group selection
-        product_property_group_ids = [p.id for p in product.property_groups.all()]
-        shop_property_groups = []
-        for property_group in PropertyGroup.objects.all():
-            shop_property_groups.append(
-                {
-                    "id": property_group.id,
-                    "name": property_group.name,
-                    "selected": property_group.id in product_property_group_ids,
-                }
-            )
 
+class ProductPropertyGroupSearchView(PermissionRequiredMixin, TemplateView):
+    """The property groups whose name contains ``q`` that are neither assigned to a product nor on its Properties tab
+    already (``groups``, the groups the tab holds), to add one (the first ones by name; all of them for an empty
+    ``q``)."""
+
+    template_name = "manage/products/tabs/_property_group_results.html"
+    permission_required = "core.manage_shop"
+    limit = 10
+
+    def get_context_data(self, **kwargs: Any) -> Dict[str, Any]:
+        ctx = super().get_context_data(**kwargs)
+        product = get_object_or_404(Product, pk=self.kwargs["id"])
+        groups = (
+            PropertyGroup.objects.exclude(products=product)
+            .exclude(pk__in=[i for i in self.request.GET.getlist("groups") if i.isdigit()])
+            .filter(name__icontains=self.request.GET.get("q", "").strip())
+            .order_by("name", "id")
+        )
+        ctx.update({"product": product, "groups": groups[: self.limit], "total": groups.count()})
+        return ctx
+
+
+class ProductPropertyGroupAddView(PermissionRequiredMixin, TemplateView):
+    """A property group to add on the Properties tab of a product, before it is saved: its row for the list of groups
+    and (out of band) the section with its cards for the values. Changes nothing; answers 404 for an unknown group
+    and for one that is assigned already."""
+
+    template_name = "manage/products/tabs/_property_group_added.html"
+    permission_required = "core.manage_shop"
+
+    def get_context_data(self, **kwargs: Any) -> Dict[str, Any]:
+        ctx = super().get_context_data(**kwargs)
+        product = get_object_or_404(Product, pk=self.kwargs["id"])
+        group = get_object_or_404(
+            PropertyGroup.objects.exclude(products=product).annotate(property_count=Count("properties")),
+            pk=self.kwargs["group_id"],
+        )
         ctx.update(
             {
-                "filterables": filterables,
-                "display_filterables": display_filterables,
-                "configurables": configurables,
-                "display_configurables": display_configurables,
-                "displayables": displayables,
-                "display_displayables": display_displayables,
-                "product_property_groups": product.property_groups.all(),
-                "shop_property_groups": shop_property_groups,
-                "product_variant_properties": product_variant_properties,
+                "product": product,
+                "group": group,
+                "tab_url": reverse("lfs_manage_product_properties", kwargs={"id": product.pk}),
+                **_property_values_context(product, [group]),
             }
         )
         return ctx
 
-    def post(self, request, *args, **kwargs):
-        """Handle property updates."""
-        from django.contrib import messages
-        from django.shortcuts import redirect
-        from django.urls import reverse
-        from lfs.core.signals import product_removed_property_group
-        from lfs.caching.listeners import update_product_cache
 
-        product = self.get_product()
-        action = request.POST.get("action", "")
+class ProductPropertyGroupRemoveConfirmView(PermissionRequiredMixin, TemplateView):
+    """Asks in a modal to confirm saving the Properties tab of a product while it removes property groups
+    (``group``, one or more of the product's), naming how many stored values of the product each one deletes. The
+    confirming button submits the tab's form with ``confirmed``."""
 
-        if action == "update_property_groups":
-            # Handle property group updates
-            selected_group_ids = request.POST.getlist("selected-property-groups")
+    template_name = "manage/products/remove_property_group.html"
+    permission_required = "core.manage_shop"
 
-            for property_group in PropertyGroup.objects.all():
-                # if the group is within selected groups we try to add it to the product
-                # otherwise we try do delete it
-                if str(property_group.id) in selected_group_ids:
-                    if not property_group.products.filter(pk=product.pk).exists():
-                        property_group.products.add(product.pk)
-                else:
-                    if property_group.products.filter(pk=product.pk).exists():
-                        property_group.products.remove(product.pk)
-                        product_removed_property_group.send(sender=property_group, product=product)
-
-            update_product_cache(product)
-            messages.success(request, _("Property groups have been updated."))
-
-        elif action == "update_properties":
-            # Handle individual property updates
-            ppv_type = int(request.POST.get("type", PROPERTY_VALUE_TYPE_DEFAULT))
-            ProductPropertyValue.objects.filter(product=product.pk, type=ppv_type).delete()
-
-            # Update property values
-            for key in request.POST.keys():
-                if not key.startswith("property"):
-                    continue
-
-                try:
-                    _property, property_group_id, property_id = key.split("-")
-                    if property_group_id == "0":
-                        property_group_id = None
-                    prop = Property.objects.get(pk=property_id)
-
-                    for value in request.POST.getlist(key):
-                        if prop.is_valid_value(value):
-                            # we have to use get_or_create because it is possible that we get same property values twice
-                            ProductPropertyValue.objects.get_or_create(
-                                product=product,
-                                property_group_id=property_group_id,
-                                property=prop,
-                                value=value,
-                                type=ppv_type,
-                            )
-                except (ValueError, Property.DoesNotExist):
-                    continue
-
-            update_product_cache(product)
-            messages.success(request, _("Properties have been updated."))
-
-        # Redirect back to the properties tab
-        return redirect(reverse("lfs_manage_product_properties", kwargs={"id": product.pk}))
+    def get_context_data(self, **kwargs: Any) -> Dict[str, Any]:
+        ctx = super().get_context_data(**kwargs)
+        product = get_object_or_404(Product, pk=self.kwargs["id"])
+        groups = product.property_groups.filter(
+            pk__in=[i for i in self.request.GET.getlist("group") if i.isdigit()]
+        ).annotate(value_count=Count("property_values", filter=Q(property_values__product=product)))
+        ctx.update({"product": product, "groups": groups})
+        return ctx
 
 
 class ProductDeleteConfirmView(PermissionRequiredMixin, TemplateView):

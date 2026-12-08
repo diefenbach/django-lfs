@@ -1,12 +1,13 @@
 import json
+from urllib.parse import urlencode
 from typing import Dict, List, Tuple, Any, Optional
 
 from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.auth.decorators import permission_required
 from django.contrib.messages.views import SuccessMessageMixin
-from django.core.paginator import Paginator
-from django.db.models import Q
+from django.db.models import Count, OuterRef, Q, QuerySet, Subquery
+from django.db.models.functions import Coalesce
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
@@ -18,8 +19,24 @@ from lfs.caching.utils import lfs_get_object_or_404
 from lfs.catalog.models import Category, GroupsPropertiesRelation, Product, Property, PropertyGroup
 from lfs.core.utils import LazyEncoder
 from lfs.core.signals import product_removed_property_group
-from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
+from lfs.manage.load_on_scroll import LoadOnScrollMixin, get_page
+from lfs.manage.mixins import BackToProductMixin, DirectDeleteMixin, HtmxRedirectMixin
 from lfs.manage.property_groups.forms import PropertyGroupForm
+
+# The filters of the group list beside the property group pages, by the value of its ``show`` parameter.
+PROPERTY_GROUP_FILTERS: Dict[str, Q] = {
+    "without_products": Q(product_count=0),
+    "without_properties": Q(property_count=0),
+}
+
+
+def _count_of(rows: QuerySet, group_field: str) -> Coalesce:
+    """Return an expression that counts the ``rows`` of a group, as a subquery: ``rows`` link to the group through
+    ``group_field``, which matches the outer group by ``OuterRef``.
+
+    Subqueries keep the two counts of a group apart; two joins would multiply its products by its properties."""
+    rows = rows.filter(**{group_field: OuterRef("pk")}).order_by().values(group_field)
+    return Coalesce(Subquery(rows.annotate(n=Count("pk")).values("n")), 0)
 
 
 class ManagePropertyGroupsView(PermissionRequiredMixin, RedirectView):
@@ -42,8 +59,9 @@ class ManagePropertyGroupsView(PermissionRequiredMixin, RedirectView):
             return reverse("lfs_manage_no_property_groups")
 
 
-class PropertyGroupTabMixin:
-    """Mixin for tab navigation in PropertyGroup views."""
+class PropertyGroupTabMixin(BackToProductMixin):
+    """Mixin for tab navigation in PropertyGroup views, with the way back to the product the manager came from (see
+    ``BackToProductMixin``)."""
 
     template_name = "manage/property_groups/property_group.html"
     tab_name: Optional[str] = None
@@ -52,15 +70,21 @@ class PropertyGroupTabMixin:
         """Gets the PropertyGroup object."""
         return get_object_or_404(PropertyGroup, pk=self.kwargs["id"])
 
-    def get_property_groups_queryset(self):
-        """Returns filtered PropertyGroups based on search parameter."""
-        queryset = PropertyGroup.objects.all().order_by("name")
+    def get_property_groups_queryset(self) -> "QuerySet[PropertyGroup]":
+        """Return the groups of the sidebar by name, matching the search query (``q``, in the name) and the filter
+        (``show``, see ``PROPERTY_GROUP_FILTERS``; an unknown one is ignored), each with the numbers of its
+        properties (``property_count``) and products (``product_count``)."""
+        queryset = PropertyGroup.objects.annotate(
+            property_count=_count_of(GroupsPropertiesRelation.objects.all(), "group"),
+            product_count=_count_of(PropertyGroup.products.through.objects.all(), "propertygroup"),
+        )
         search_query = self.request.GET.get("q", "").strip()
-
         if search_query:
             queryset = queryset.filter(name__icontains=search_query)
-
-        return queryset
+        lookup = PROPERTY_GROUP_FILTERS.get(self.request.GET.get("show", ""))
+        if lookup is not None:
+            queryset = queryset.filter(lookup)
+        return queryset.order_by("name", "pk")
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
         """Extends context with tab navigation and PropertyGroup."""
@@ -76,42 +100,39 @@ class PropertyGroupTabMixin:
                 "property_group": property_group,
                 "active_tab": self.tab_name,
                 "tabs": self._get_tabs(property_group),
+                "back_to_product": self.back_to_product,
+                "next_query": self.with_next(""),
                 **self._get_navigation_context(property_group),
             }
         )
         return ctx
 
+    def _list_query(self) -> str:
+        """Return the query string (with ``?``) that keeps the search and the filter of the sidebar, or ``""``."""
+        params = {key: self.request.GET.get(key, "").strip() for key in ("q", "show")}
+        params = {key: value for key, value in params.items() if value}
+        return "?" + urlencode(params) if params else ""
+
     def _get_tabs(self, property_group: PropertyGroup) -> List[Tuple[str, str]]:
-        """Creates tab navigation URLs with search parameter."""
-        search_query = self.request.GET.get("q", "").strip()
-
-        data_url = reverse("lfs_manage_property_group", args=[property_group.pk])
-        products_url = reverse("lfs_manage_property_group_products", args=[property_group.pk])
-        properties_url = reverse("lfs_manage_property_group_properties", args=[property_group.pk])
-
-        # Add search parameter if present
-        if search_query:
-            from urllib.parse import urlencode
-
-            query_params = urlencode({"q": search_query})
-            data_url += "?" + query_params
-            products_url += "?" + query_params
-            properties_url += "?" + query_params
-
-        tabs = [
-            ("data", data_url),
-            ("products", products_url),
-            ("properties", properties_url),
+        """Returns the key and URL of each tab, keeping the search and the filter of the sidebar and ``next``."""
+        suffix = self._list_query()
+        return [
+            (key, self.with_next(reverse(url_name, args=[property_group.pk]) + suffix))
+            for key, url_name in [
+                ("data", "lfs_manage_property_group"),
+                ("products", "lfs_manage_property_group_products"),
+                ("properties", "lfs_manage_property_group_properties"),
+            ]
         ]
 
-        return tabs
-
     def _get_navigation_context(self, property_group: PropertyGroup) -> Dict[str, Any]:
-        """Returns navigation context data."""
+        """Return the sidebar's groups, its search, its filter and the query string its links keep."""
         return {
             "property_group": property_group,
             "property_groups": self.get_property_groups_queryset(),
             "search_query": self.request.GET.get("q", ""),
+            "show": self.request.GET.get("show", ""),
+            "list_query": self._list_query(),
         }
 
 
@@ -121,6 +142,7 @@ class PropertyGroupDataView(PermissionRequiredMixin, PropertyGroupTabMixin, Upda
     model = PropertyGroup
     form_class = PropertyGroupForm
     tab_name = "data"
+    help_anchor = "property-groups-management-data"
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
 
@@ -129,8 +151,8 @@ class PropertyGroupDataView(PermissionRequiredMixin, PropertyGroupTabMixin, Upda
         return self.get_property_group()
 
     def get_success_url(self) -> str:
-        """Stays on the data tab after successful save."""
-        return reverse("lfs_manage_property_group", kwargs={"id": self.object.pk})
+        """Stays on the data tab after successful save, keeping ``next``."""
+        return self.with_next(reverse("lfs_manage_property_group", kwargs={"id": self.object.pk}))
 
     def form_valid(self, form):
         """Saves and shows success message."""
@@ -139,15 +161,18 @@ class PropertyGroupDataView(PermissionRequiredMixin, PropertyGroupTabMixin, Upda
         return response
 
 
-class PropertyGroupProductsView(PermissionRequiredMixin, PropertyGroupTabMixin, TemplateView):
-    """View for products tab of a PropertyGroup."""
+class PropertyGroupProductsView(PermissionRequiredMixin, LoadOnScrollMixin, PropertyGroupTabMixin, TemplateView):
+    """View for products tab of a PropertyGroup; the products to add load on scroll."""
+
+    rows_template_name = "manage/property_groups/tabs/_available_product_rows.html"
 
     tab_name = "products"
+    help_anchor = "property-groups-management-products"
     permission_required = "core.manage_shop"
 
     def get_success_url(self) -> str:
-        """Stays on the products tab."""
-        return reverse("lfs_manage_property_group_products", kwargs={"id": self.kwargs["id"]})
+        """Stays on the products tab, keeping ``next``."""
+        return self.with_next(reverse("lfs_manage_property_group_products", kwargs={"id": self.kwargs["id"]}))
 
     def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
         """Handles product operations (assign/remove)."""
@@ -214,21 +239,15 @@ class PropertyGroupProductsView(PermissionRequiredMixin, PropertyGroupTabMixin, 
         s = self.request.session
 
         if r.get("keep-filters") or r.get("page"):
-            page = r.get("page", s.get("property_group_page", 1))
             filter_ = r.get("filter", s.get("filter"))
             category_filter = r.get("products_category_filter", s.get("products_category_filter"))
-            amount = int(r.get("products-amount", s.get("products_amount", 25)))
         else:
-            page = r.get("page", 1)
             filter_ = r.get("filter")
             category_filter = r.get("products_category_filter")
-            amount = int(r.get("products-amount", 25))
 
         # Save filters in session (convert None to empty string for display)
-        s["property_group_page"] = page
         s["filter"] = filter_ or ""
         s["products_category_filter"] = category_filter or ""
-        s["products_amount"] = amount
 
         # Apply filters
         filters = Q()
@@ -247,10 +266,8 @@ class PropertyGroupProductsView(PermissionRequiredMixin, PropertyGroupTabMixin, 
                 filters &= Q(categories__in=categories)
 
         # Get available products (excluding already assigned)
-        products = Product.objects.select_related("parent").filter(filters)
-        paginator = Paginator(products.exclude(pk__in=group_products), amount)
-
-        page_obj = paginator.get_page(page)
+        products = Product.objects.select_related("parent").filter(filters).order_by("name", "id")
+        page_obj = get_page(self.request, products.exclude(pk__in=group_products), 25)
 
         # Get all categories for filter dropdown in hierarchical structure
         categories = self._build_hierarchical_categories()
@@ -259,11 +276,9 @@ class PropertyGroupProductsView(PermissionRequiredMixin, PropertyGroupTabMixin, 
             {
                 "group_products": group_products,
                 "page": page_obj,
-                "paginator": paginator,
                 "filter": filter_ or "",
                 "category_filter": category_filter or "",
                 "categories": categories,
-                "amount": amount,
             }
         )
         return ctx
@@ -296,15 +311,18 @@ class PropertyGroupProductsView(PermissionRequiredMixin, PropertyGroupTabMixin, 
         return categories
 
 
-class PropertyGroupPropertiesView(PermissionRequiredMixin, PropertyGroupTabMixin, TemplateView):
-    """View for properties tab of a PropertyGroup."""
+class PropertyGroupPropertiesView(PermissionRequiredMixin, LoadOnScrollMixin, PropertyGroupTabMixin, TemplateView):
+    """View for properties tab of a PropertyGroup; the properties to add load on scroll."""
+
+    rows_template_name = "manage/property_groups/tabs/_available_property_rows.html"
 
     tab_name = "properties"
+    help_anchor = "property-groups-management-properties"
     permission_required = "core.manage_shop"
 
     def get_success_url(self) -> str:
-        """Stays on the properties tab."""
-        return reverse("lfs_manage_property_group_properties", kwargs={"id": self.kwargs["id"]})
+        """Stays on the properties tab, keeping ``next``."""
+        return self.with_next(reverse("lfs_manage_property_group_properties", kwargs={"id": self.kwargs["id"]}))
 
     def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
         """Handles property operations (assign/update/remove)."""
@@ -372,7 +390,6 @@ class PropertyGroupPropertiesView(PermissionRequiredMixin, PropertyGroupTabMixin
         # Get filters from request
         filter_value = self.request.GET.get("filter", "")
         type_filter = self.request.GET.get("properties_type_filter", "All")
-        amount = int(self.request.GET.get("properties-amount", 25))
 
         gps = GroupsPropertiesRelation.objects.filter(group=property_group.id).select_related("property")
         group_properties = gps
@@ -388,12 +405,8 @@ class PropertyGroupPropertiesView(PermissionRequiredMixin, PropertyGroupTabMixin
         if type_filter != "All":
             assignable_properties = assignable_properties.filter(type=type_filter)
 
-        assignable_properties = assignable_properties.order_by("name")
-
-        # Pagination
-        paginator = Paginator(assignable_properties, amount)
-        page_number = self.request.GET.get("page", 1)
-        page = paginator.get_page(page_number)
+        assignable_properties = assignable_properties.order_by("name", "id")
+        page = get_page(self.request, assignable_properties, 25)
 
         ctx.update(
             {
@@ -404,7 +417,6 @@ class PropertyGroupPropertiesView(PermissionRequiredMixin, PropertyGroupTabMixin
                 "page": page,
                 "filter": filter_value,
                 "type_filter": type_filter,
-                "amount": amount,
             }
         )
         return ctx

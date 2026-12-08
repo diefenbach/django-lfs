@@ -22,9 +22,9 @@
         {# The aside stretches over the whole height of the tiles (at least down to the bottom of the window), so its #}
         {# line runs from top to bottom; its content stays in view while the page scrolls. #}
         <aside id="dashboard-sidebar" class="flex-shrink-0 border-start border-2 ps-4{% if opening %} dashboard-sidebar-opening{% endif %}" style="width: 20rem; min-height: calc(100vh - 9rem);">
-            <div class="position-sticky" style="top: 5rem;">
+            <div class="dashboard-sidebar-panel position-sticky" style="top: 5rem;">
                 <h2 class="h5 mb-3"><i class="bi bi-sliders me-1"></i>{% trans 'Tiles' %}</h2>
-                <div>
+                <div class="dashboard-sidebar-list">
                     <p class="small text-muted">{% trans 'Switch on the tiles you want to see. Drag a tile onto a free cell or onto another tile to move it.' %}</p>
                     <form id="dashboard-switches" hx-post="{% url 'lfs_manage_dashboard_customize' %}" hx-trigger="change"
                           hx-target="#dashboard-grid" hx-swap="outerHTML">

@@ -206,7 +206,6 @@ class CheckboxSelectAllManager {
         this.itemCheckboxSelector = itemCheckboxSelector;
         
         this.selectAllCheckbox = this.container.querySelector(selectAllSelector);
-        this.itemCheckboxes = this.container.querySelectorAll(itemCheckboxSelector);
         
         if (!this.selectAllCheckbox || this.itemCheckboxes.length === 0) {
             return;
@@ -216,17 +215,22 @@ class CheckboxSelectAllManager {
         this.updateSelectAllState();
     }
     
+    // Looked up each time, as rows load on scroll (lfs.manage.load_on_scroll).
+    get itemCheckboxes() {
+        return this.container.querySelectorAll(this.itemCheckboxSelector);
+    }
+
     bindEvents() {
         // Handle select all checkbox change
         this.selectAllCheckbox.addEventListener('change', () => {
             this.handleSelectAllChange();
         });
         
-        // Handle individual checkbox changes
-        this.itemCheckboxes.forEach(checkbox => {
-            checkbox.addEventListener('change', () => {
+        // Handle individual checkbox changes, also of rows loaded later
+        this.container.addEventListener('change', (event) => {
+            if (event.target.matches(this.itemCheckboxSelector)) {
                 this.updateSelectAllState();
-            });
+            }
         });
     }
     
@@ -255,6 +259,11 @@ class CheckboxSelectAllManager {
         this.handleSelectAllChange();
     }
 }
+// A detail page's sidebar starts at the page of the open item (lfs.manage.load_on_scroll), which it shows.
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelector('#navigation [aria-current="page"]')?.scrollIntoView({ block: 'center' });
+});
+
 // The messages of a page (manage/snippets/messages.html) fade out after two seconds and are then removed.
 function dismissMessagesLater(root) {
     root.querySelectorAll('.alert[data-auto-dismiss]').forEach((alert) => {

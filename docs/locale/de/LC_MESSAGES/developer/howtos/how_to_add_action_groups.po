@@ -1,0 +1,84 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2009-2026, Kai Diefenbach, et al.
+# This file is distributed under the same license as the django-lfs package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-lfs 1.11\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 19:01+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: django-lfs\n"
+"Language: de\n"
+"Language-Team: German\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "How to add your own action groups"
+msgstr "Eigene Aktionsgruppen hinzufügen"
+
+msgid "Overview"
+msgstr "Überblick"
+
+msgid ""
+"In this how-to you will learn how to add new ``Action Groups`` and how to"
+" use them in your templates."
+msgstr ""
+"In dieser Anleitung lernen Sie, wie Sie neue ``Aktionsgruppen`` "
+"hinzufügen und in Ihren Templates verwenden."
+
+msgid "Add a new action group"
+msgstr "Eine neue Aktionsgruppe hinzufügen"
+
+msgid ""
+"Action groups are not part of the management interface; create one in the"
+" Django shell::"
+msgstr ""
+"Aktionsgruppen sind nicht Teil der Verwaltung; legen Sie eine in der "
+"Django-Shell an::"
+
+msgid "Display the actions in your templates"
+msgstr "Die Aktionen in Ihren Templates anzeigen"
+
+msgid "Insert the ``actions`` tag of ``lfs_tags`` into your template:"
+msgstr "Fügen Sie das Tag ``actions`` aus ``lfs_tags`` in Ihr Template ein:"
+
+msgid ""
+"We pass the group name given above to the ``actions`` tag, in this case "
+"``Sidebar``."
+msgstr ""
+"Wir übergeben dem Tag ``actions`` den oben angegebenen Gruppennamen, in "
+"diesem Fall ``Sidebar``."
+
+msgid "Add actions to the group"
+msgstr "Aktionen zur Gruppe hinzufügen"
+
+msgid "Go to ``Shop / Actions``."
+msgstr "Gehen Sie zu ``Shop / Aktionen``."
+
+msgid "Click the ``Add Action`` button."
+msgstr "Klicken Sie auf den Button ``Aktion hinzufügen``."
+
+msgid ""
+"Enter the title and the link, select your new group, and click ``Add "
+"Action``."
+msgstr ""
+"Geben Sie den Titel und den Link ein, wählen Sie Ihre neue Gruppe und "
+"klicken Sie auf ``Aktion hinzufügen``."
+
+msgid "Check ``Active`` and click ``Save``."
+msgstr "Aktivieren Sie ``Aktiv`` und klicken Sie auf ``Speichern``."
+
+msgid "See also"
+msgstr "Siehe auch"
+
+msgid ":ref:`Actions in general <actions_concepts>`"
+msgstr ":ref:`Aktionen allgemein <actions_concepts>`"
+
+msgid ":ref:`Actions management interface <actions_management>`"
+msgstr ":ref:`Verwaltung der Aktionen <actions_management>`"
+

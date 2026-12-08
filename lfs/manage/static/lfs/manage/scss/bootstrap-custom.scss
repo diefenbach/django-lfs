@@ -5,5 +5,7 @@
 
 $primary: $manage-pine;
 $link-color: $manage-link;
+// Hints (alert-info and the other info classes) in the palette instead of Bootstrap's cyan.
+$info: $manage-link;
 
 @import "../../../../node_modules/bootstrap/scss/bootstrap";

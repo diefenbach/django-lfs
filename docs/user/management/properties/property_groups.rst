@@ -9,8 +9,9 @@ Property Groups
 This section describes the management interface for property groups (``Properties / Property Groups``). A property
 group bundles properties; products get the properties of the groups they belong to.
 
-On the left are all property groups in alphabetical order, searchable by name; on the right the selected group with
-its tabs.
+On the left are all property groups in alphabetical order, each with its number of properties and of products; on
+the right the selected group with its tabs. The search finds groups by name. The filter below it shows only the
+groups without products or those without properties. Search and filter stay while you move between groups and tabs.
 
 Site Actions
 ============
@@ -43,6 +44,9 @@ A property group has these tabs, from left to right:
 Data tab
 --------
 
+.. image:: /images/manage_property_group_data.png
+   :alt: The Data tab of a property group
+
 Name
     The unique name of the property group, used to assign it to products.
 
@@ -56,11 +60,14 @@ changes, ``Cancel`` discards them.
 Products tab
 ------------
 
+.. image:: /images/manage_property_group_products.png
+   :alt: The Products tab of a property group
+
 The products of the group get all its properties.
 
 Add products
     In the section ``Available Products`` (searchable by name, filtered by category) select the products
-    and click ``Add to Property Group``. ``Products per Page`` shows 25, 50 or 100 products per page.
+    and click ``Add to Property Group``. More products load while you scroll down.
 
 Remove products
     In the section ``Assigned Products`` select the products and click ``Remove from Property Group``.
@@ -76,9 +83,12 @@ Remove products
 Properties tab
 --------------
 
+.. image:: /images/manage_property_group_properties.png
+   :alt: The Properties tab of a property group
+
 Add properties
     In the section ``Available Properties`` (searchable by name, filtered by type) select the properties and click
-    ``Add to Property Group``. ``Properties per Page`` shows 25, 50 or 100 properties per page.
+    ``Add to Property Group``. More properties load while you scroll down.
 
 Sort properties
     Drag a property in the section ``Assigned Properties`` by its handle in the ``Sort`` column.

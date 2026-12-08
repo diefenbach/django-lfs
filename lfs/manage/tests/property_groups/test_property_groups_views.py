@@ -2,8 +2,12 @@
 saving and deleting a group, assigning and removing products (removing drops their values of the group) and
 properties."""
 
+import re
+
 import pytest
 from django.contrib.messages import get_messages
+from django.db import connection
+from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 
 from lfs.catalog.models import (
@@ -54,6 +58,95 @@ class TestStartAndList:
 
         assert list(response.context["property_groups"]) == [group]
         assert all(url.endswith("?q=lam") for _, url in response.context["tabs"])
+
+
+def sidebar_entry(response, group: PropertyGroup) -> str:
+    """Return the HTML of the group's entry in the sidebar list."""
+    match = re.search(rf'<a [^>]*id="sidebar-property-group-{group.id}".*?</a>', response.content.decode(), re.S)
+    assert match, f"{group.name} is not in the sidebar"
+    return match.group(0)
+
+
+def listed(response) -> list[str]:
+    """Return the names of the groups the sidebar lists."""
+    return [g.name for g in response.context["property_groups"]]
+
+
+class TestSidebar:
+    """The sidebar shows how many properties and products each group has and filters out the incomplete ones."""
+
+    @pytest.fixture
+    def groups(self) -> dict[str, PropertyGroup]:
+        """Lamps with two properties and three products, Tables with a property only, Empty with a product only."""
+        colour = Property.objects.create(name="Colour")
+        size = Property.objects.create(name="Size")
+        lamps = PropertyGroup.objects.create(name="Lamps")
+        tables = PropertyGroup.objects.create(name="Tables")
+        empty = PropertyGroup.objects.create(name="Empty")
+        GroupsPropertiesRelation.objects.create(group=lamps, property=colour)
+        GroupsPropertiesRelation.objects.create(group=lamps, property=size)
+        GroupsPropertiesRelation.objects.create(group=tables, property=size)
+        lamps.products.add(product("Lamp 1"), product("Lamp 2"), product("Lamp 3"))
+        empty.products.add(product("Chair"))
+        return {"lamps": lamps, "tables": tables, "empty": empty}
+
+    def test_an_entry_shows_the_numbers_of_properties_and_products(self, manager, groups):
+        response = manager.get(reverse("lfs_manage_property_group", kwargs={"id": groups["lamps"].id}))
+
+        lamps = sidebar_entry(response, groups["lamps"])
+        assert re.search(r'title="Properties"[^>]*>.*?2\s*<', lamps, re.S)
+        assert re.search(r'title="Products"[^>]*>.*?3\s*<', lamps, re.S)
+        tables = sidebar_entry(response, groups["tables"])
+        assert re.search(r'title="Properties"[^>]*>.*?1\s*<', tables, re.S)
+        assert re.search(r'title="Products"[^>]*>.*?0\s*<', tables, re.S)
+
+    @pytest.mark.parametrize(
+        "show, expected",
+        [
+            ("", ["Empty", "Lamps", "Tables"]),
+            ("without_products", ["Tables"]),
+            ("without_properties", ["Empty"]),
+            ("nonsense", ["Empty", "Lamps", "Tables"]),
+        ],
+    )
+    def test_the_filter_lists_the_matching_groups(self, manager, groups, show: str, expected: list[str]):
+        response = manager.get(reverse("lfs_manage_property_group", kwargs={"id": groups["lamps"].id}), {"show": show})
+
+        assert listed(response) == expected
+
+    def test_with_a_filter_the_open_group_stays_highlighted_and_links_keep_the_filter(self, manager, groups):
+        PropertyGroup.objects.create(name="Tents")
+
+        response = manager.get(
+            reverse("lfs_manage_property_group", kwargs={"id": groups["tables"].id}),
+            {"show": "without_products", "q": "t"},
+        )
+
+        assert listed(response) == ["Tables", "Tents"]
+        assert "active" in sidebar_entry(response, groups["tables"]).split(">")[0]
+        tents = PropertyGroup.objects.get(name="Tents")
+        assert "active" not in sidebar_entry(response, tents).split(">")[0]
+        assert 'href="{}?q=t&amp;show=without_products"'.format(
+            reverse("lfs_manage_property_group", kwargs={"id": tents.id})
+        ) in sidebar_entry(response, tents)
+        assert all(url.endswith("?q=t&show=without_products") for _, url in response.context["tabs"])
+        assert '<option value="without_products" selected>' in response.content.decode()
+
+    def test_the_number_of_queries_does_not_grow_with_the_number_of_groups(self, manager):
+        def queries_for(count: int) -> int:
+            PropertyGroup.objects.all().delete()
+            colour = Property.objects.create(name=f"Colour {count}")
+            lamp = product(f"Lamp {count}")
+            groups = [PropertyGroup.objects.create(name=f"G{i}") for i in range(count)]
+            for group in groups:
+                GroupsPropertiesRelation.objects.create(group=group, property=colour)
+                group.products.add(lamp)
+            url = reverse("lfs_manage_property_group", kwargs={"id": groups[0].id})
+            with CaptureQueriesContext(connection) as queries:
+                manager.get(url)
+            return len(queries)
+
+        assert queries_for(10) == queries_for(50)
 
 
 class TestAddSaveDelete:
@@ -143,17 +236,6 @@ class TestProducts:
         assert list(page) == [desk_lamp]
         assert list(uncategorized) == [lamp_shade]
 
-    def test_paging_keeps_the_filters_in_the_session(self, manager, group):
-        for i in range(3):
-            product(f"Lamp {i}")
-        product("Chair")
-        first_page = manager.get(self.url(group), {"filter": "lamp", "products-amount": 2})
-        assert f'href="{self.url(group)}?' in first_page.content.decode()  # the page links point to this group
-
-        page = manager.get(self.url(group), {"page": 2}).context["page"]
-
-        assert [p.name for p in page] == ["Lamp 2"]
-
 
 class TestProperties:
     def url(self, group) -> str:
@@ -192,3 +274,75 @@ class TestProperties:
         response = manager.get(self.url(group), {"filter": "colour", "properties_type_filter": PROPERTY_SELECT_FIELD})
 
         assert list(response.context["page"]) == [colour]
+
+
+class TestBackToProduct:
+    """A group opened from a product's Properties tab (``?next=<the tab's URL>``) links back to the product."""
+
+    @pytest.fixture
+    def lamp(self):
+        return product("Desk Lamp")
+
+    def query(self, product: Product) -> str:
+        return "?next=" + reverse("lfs_manage_product_properties", kwargs={"id": product.id}).replace("/", "%2F")
+
+    def test_links_back_to_the_products_properties_tab(self, manager, group, lamp):
+        tab_url = reverse("lfs_manage_product_properties", kwargs={"id": lamp.id})
+
+        response = manager.get(reverse("lfs_manage_property_group", kwargs={"id": group.id}), {"next": tab_url})
+
+        assert re.search(
+            rf'<a[^>]*href="{tab_url}"[^>]*>\s*<i[^>]*></i>\s*Back to Desk Lamp\s*</a>', response.content.decode()
+        )
+        assert dict(response.context["tabs"])["products"] == (
+            reverse("lfs_manage_property_group_products", kwargs={"id": group.id}) + self.query(lamp)
+        )
+        assert response.context["list_query"] == ""
+
+    @pytest.mark.parametrize(
+        "next_url",
+        ["https://evil.example/manage/product/{id}/properties/", "//evil.example/manage/product/{id}/properties/"],
+    )
+    def test_a_next_on_another_host_shows_no_link_and_is_not_kept(self, manager, group, lamp, next_url):
+        response = manager.get(
+            reverse("lfs_manage_property_group", kwargs={"id": group.id}), {"next": next_url.format(id=lamp.id)}
+        )
+
+        assert "Back to" not in response.content.decode()
+        assert not any("next=" in tab_url for _, tab_url in response.context["tabs"])
+
+    def test_without_next_shows_no_link(self, manager, group):
+        response = manager.get(reverse("lfs_manage_property_group", kwargs={"id": group.id}))
+
+        assert "Back to" not in response.content.decode()
+        assert dict(response.context["tabs"])["products"] == reverse(
+            "lfs_manage_property_group_products", kwargs={"id": group.id}
+        )
+
+    def test_saving_the_name_keeps_next(self, manager, group, lamp):
+        url = reverse("lfs_manage_property_group", kwargs={"id": group.id})
+
+        response = manager.post(url + self.query(lamp), {"name": "Lights"})
+
+        assert PropertyGroup.objects.get(pk=group.pk).name == "Lights"
+        assert response["Location"] == url + self.query(lamp)
+
+    def test_assigning_products_keeps_next(self, manager, group, lamp):
+        url = reverse("lfs_manage_property_group_products", kwargs={"id": group.id}) + self.query(lamp)
+        assert manager.get(url).content.decode().count(f'action="{url}"') == 2
+
+        response = manager.post(url, {"assign_products": "1", f"product-{lamp.id}": "on"})
+
+        assert list(group.products.all()) == [lamp]
+        assert response["Location"] == url
+
+    def test_assigning_properties_keeps_next(self, manager, group, lamp):
+        colour = Property.objects.create(name="Colour")
+        GroupsPropertiesRelation.objects.create(group=group, property=Property.objects.create(name="Size"))
+        url = reverse("lfs_manage_property_group_properties", kwargs={"id": group.id}) + self.query(lamp)
+        assert manager.get(url).content.decode().count(f'action="{url}"') == 2
+
+        response = manager.post(url, {"assign_properties": "1", f"property-{colour.id}": "on"})
+
+        assert group.groupproperties.filter(property=colour).exists()
+        assert response["Location"] == url

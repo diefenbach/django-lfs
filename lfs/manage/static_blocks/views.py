@@ -98,6 +98,7 @@ class StaticBlockDataView(PermissionRequiredMixin, StaticBlockTabMixin, UpdateVi
     model = StaticBlock
     fields = ["name", "html"]
     tab_name = "data"
+    help_anchor = "static-blocks-management-data"
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
 
@@ -127,6 +128,7 @@ class StaticBlockFilesView(PermissionRequiredMixin, StaticBlockTabMixin, FormVie
     """View for files tab of a StaticBlock."""
 
     tab_name = "files"
+    help_anchor = "static-blocks-management-files"
     template_name = "manage/static_blocks/static_block.html"
     permission_required = "core.manage_shop"
     form_class = FileUploadForm

@@ -229,6 +229,11 @@
     line-height: 1.25;
   }
 
+  // A variant's own name, where it differs from the product's: a line of its own below the values.
+  .variant-name {
+    flex-basis: 100%;
+  }
+
   .variant-row small,
   .variant-head {
     color: $theme-muted;
@@ -299,6 +304,16 @@
       small {
         display: none;
       }
+    }
+
+    // Below the values, across their columns; input and price stay in the first line.
+    .variant-row:has(.variant-name) {
+      row-gap: 2px;
+    }
+
+    .variant-name {
+      grid-row: 2;
+      grid-column: 2 / -2;
     }
   }
 

@@ -1,0 +1,20 @@
+{% load i18n %}
+{% comment %}
+The upload zone that dropzone.js puts around every file input of the management: a file can be dropped on it or
+chosen by clicking it. base.html includes it once; the script copies it for each input and moves the input, visually
+hidden but still reachable by keyboard, into it, so the form sends the file as before. The texts of the zone and of
+its messages come from the data attributes, in the language of the management.
+{% endcomment %}
+<template id="lfs-dropzone-template"
+          data-text-multiple="{% trans 'Drop files here or click to choose' %}"
+          data-text-single="{% trans 'Drop a file here or click to choose' %}"
+          data-refused="{% trans 'Not accepted here (wrong type of file):' %}"
+          data-too-many="{% trans 'Please drop only one file here.' %}">
+    <label class="lfs-dropzone">
+        <i class="bi bi-cloud-arrow-up lfs-dropzone-icon" aria-hidden="true"></i>
+        <span class="lfs-dropzone-text"></span>
+        <img class="lfs-dropzone-preview" alt="" hidden>
+        <span class="lfs-dropzone-files"></span>
+        <span class="lfs-dropzone-message" role="alert"></span>
+    </label>
+</template>

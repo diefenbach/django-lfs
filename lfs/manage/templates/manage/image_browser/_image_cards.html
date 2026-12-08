@@ -1,0 +1,21 @@
+{% load i18n %}
+{% comment %}A page of the images of the image browser, followed by the loader of the next page
+(manage/snippets/load_more.html).{% endcomment %}
+{% for image in images %}
+    <div class="image-card" 
+         data-image-url="{{ image.url }}" 
+         data-image-title="{{ image.title }}"
+         data-image-id="{{ image.id }}">
+        <div class="image-thumb-wrapper">
+            <img src="{{ image.thumb }}" 
+                 alt="{{ image.alt }}" 
+                 class="image-thumb"
+                 loading="lazy"
+                 onerror="this.onerror=null; this.src='{{ image.url }}'">
+        </div>
+        <div class="image-title" title="{{ image.title }}">
+            {{ image.title }}
+        </div>
+    </div>
+{% endfor %}
+{% include "manage/snippets/load_more.html" with page=images_page %}

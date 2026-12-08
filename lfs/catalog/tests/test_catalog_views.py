@@ -20,7 +20,15 @@ from lfs.catalog.models import (
     PropertyGroup,
     PropertyOption,
 )
-from lfs.catalog.settings import CHOICES_YES, PRODUCT_WITH_VARIANTS, PROPERTY_VALUE_TYPE_VARIANT, VARIANT
+from lfs.catalog.settings import (
+    CHOICES_YES,
+    PRODUCT_WITH_VARIANTS,
+    PROPERTY_SELECT_FIELD,
+    PROPERTY_TEXT_FIELD,
+    PROPERTY_VALUE_TYPE_DISPLAY,
+    PROPERTY_VALUE_TYPE_VARIANT,
+    VARIANT,
+)
 
 pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("shop", "media_root")]
 
@@ -106,6 +114,27 @@ class TestProductPage:
         assert visit("p0", "p1", "p0") == ["p0", "p1"]  # each product once
         # one more than the limit, as the portlet leaves out the product that is being viewed
         assert visit("p2", "p3") == ["p3", "p2", "p0"]
+
+    def test_shows_several_displayed_values_of_a_property_in_one_line(self, client):
+        door = Product.objects.create(name="Door", slug="door", price=10, active=True)
+        hand = Property.objects.create(
+            name="hand", title="DIN Richtung", type=PROPERTY_SELECT_FIELD, display_on_product=True, position=1
+        )
+        material = Property.objects.create(
+            name="material", title="Material", type=PROPERTY_TEXT_FIELD, display_on_product=True, position=2
+        )
+        right = PropertyOption.objects.create(name="rechts", property=hand, position=2)
+        left = PropertyOption.objects.create(name="links", property=hand, position=1)
+        for prop, value in ((hand, right.pk), (hand, left.pk), (material, "Holz")):
+            ProductPropertyValue.objects.create(
+                product=door, property=prop, value=str(value), type=PROPERTY_VALUE_TYPE_DISPLAY
+            )
+
+        text = " ".join(client.get(reverse("lfs_product", args=["door"])).content.decode().split())
+
+        assert text.count("DIN Richtung:") == 1
+        assert "DIN Richtung: links, rechts" in text
+        assert "Material: Holz" in text
 
 
 class TestSwitchingVariants:

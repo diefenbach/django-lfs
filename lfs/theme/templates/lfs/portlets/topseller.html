@@ -8,17 +8,11 @@
         </div>
 
         <div class="portlet-body">
-            {% for product in topseller %}
-                <div class="portlet-item {% if forloop.last %}last{% endif %}">
-                    <a href="{{product.get_absolute_url}}">
-                        {{ product.get_name }}
-                    </a>
-                </div>
-            {% endfor %}
+            {% include "lfs/portlets/product_rows.html" with products=topseller %}
         </div>
 
         <div class="portlet-footer">
-            <a href="{% url 'lfs_pages' %}">
+            <a href="{% url 'lfs_topseller' %}">
                 {% trans 'All topseller' %}
             </a>
         </div>

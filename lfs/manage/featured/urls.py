@@ -8,18 +8,8 @@ urlpatterns = [
         name="lfs_manage_featured",
     ),
     path(
-        "featured/add",
-        featured_views.AddFeaturedView.as_view(),
-        name="lfs_manage_add_featured",
-    ),
-    path(
-        "featured/update",
-        featured_views.RemoveFeaturedView.as_view(),
-        name="lfs_manage_delete_featured",
-    ),
-    path(
-        "featured/sort",
-        featured_views.SortFeaturedView.as_view(),
-        name="lfs_manage_sort_featured",
+        "featured/save",
+        featured_views.SaveFeaturedView.as_view(),
+        name="lfs_manage_save_featured",
     ),
 ]

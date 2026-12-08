@@ -1,0 +1,27 @@
+{% load i18n %}
+{% comment %}
+Loads further rows of a list of the management while it is scrolled (lfs.manage.load_on_scroll). Include it after
+the rows of a page; it loads the next page when it scrolls into view or is clicked, and is replaced by that page's
+rows, which end with this snippet for the page after them. On the last page it shows nothing.
+
+A detail page's sidebar, which starts at the page of the open item, includes it with before=True before the rows
+too: there it loads the page before them, only on a click, so that the list does not move while it is read.
+
+The request keeps the parameters of the page (filters, search, sorting). Without JavaScript it is a link to the page.
+
+Context:
+- page: the page of rows (a Django Page)
+- colspan: in a table, the number of its columns; the snippet is then a table row
+- before: True for the snippet before the rows
+{% endcomment %}
+{% if before %}
+    {% if page.has_previous and not request.GET.page or page.has_previous and request.GET.direction == "previous" %}
+        {% querystring page=page.previous_page_number direction="previous" as query %}
+        {% trans "Load previous" as label %}
+        {% include "manage/snippets/load_more_link.html" with direction="previous" trigger="click" %}
+    {% endif %}
+{% elif page.has_next and request.GET.direction != "previous" %}
+    {% querystring page=page.next_page_number direction=None as query %}
+    {% trans "Load more" as label %}
+    {% include "manage/snippets/load_more_link.html" with direction="next" trigger="intersect once, click" %}
+{% endif %}
