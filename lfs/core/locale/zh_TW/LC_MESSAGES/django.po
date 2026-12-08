@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS TRADITIONAL CHINESE\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 10:16+0100\n"
+"POT-Creation-Date: 2026-12-08 10:28+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FRANK FENG <fengxl@tiroxlab.com>\n"
 "Language-Team: GAVIN WU <gavin@tiroxlab.com>\n"
@@ -214,7 +214,7 @@ msgstr "請為%(name)s選擇有效的選項。"
 #: manage/templates/manage/products/delete_product.html:19
 #: manage/templates/manage/products/product_list.html:53
 #: manage/templates/manage/products/tabs/_data.html:42
-#: manage/templates/manage/products/tabs/_variants.html:129
+#: manage/templates/manage/products/tabs/_variants.html:75
 #: manage/templates/manage/properties/delete_property.html:19
 #: manage/templates/manage/properties/property.html:227
 #: manage/templates/manage/property_groups/delete_property_group.html:19
@@ -294,7 +294,6 @@ msgstr "圖片"
 #: catalog/models.py:3072 criteria/models.py:108
 #: manage/templates/manage/criteria/criteria_table.html:25
 #: manage/templates/manage/products/tabs/_attachments.html:12
-#: manage/templates/manage/products/tabs/_variants.html:117
 #: manage/templates/manage/static_blocks/tabs/_files.html:14
 #: manufacturer/models.py:22 marketing/models.py:14 marketing/models.py:38
 #: page/models.py:19 core/models.py:95
@@ -353,7 +352,7 @@ msgstr "Meta 描述"
 msgid "Category"
 msgstr "分類"
 
-#: catalog/models.py:225 catalog/settings.py:72 manage/products/views.py:172
+#: catalog/models.py:225 catalog/settings.py:72 manage/products/views.py:173
 #: manage/templates/manage/base.html:84
 #: manage/templates/manage/categories/category.html:21
 #: manage/templates/manage/categories/category.html:61
@@ -394,7 +393,7 @@ msgstr "您的商品統壹編號"
 #: manage/templates/manage/payment_methods/tabs/_prices.html:28
 #: manage/templates/manage/products/delete_product.html:25
 #: manage/templates/manage/products/product_list.html:57
-#: manage/templates/manage/products/tabs/_variants.html:136
+#: manage/templates/manage/products/tabs/_variants.html:82
 #: manage/templates/manage/properties/property.html:228
 #: manage/templates/manage/review_mails/review_mails.html:86
 #: manage/templates/manage/shipping_methods/tabs/_prices.html:28
@@ -415,13 +414,13 @@ msgstr "價格單位"
 msgid "Quantity field unit"
 msgstr "數量字段單位"
 
-#: catalog/models.py:651 manage/products/views.py:173
+#: catalog/models.py:651 manage/products/views.py:174
 #: manage/templates/manage/base.html:76
 #: manage/templates/manage/images/images.html:20
 msgid "Images"
 msgstr "圖片"
 
-#: catalog/models.py:660 manage/products/views.py:178
+#: catalog/models.py:660 manage/products/views.py:179
 msgid "Related products"
 msgstr "相關商品"
 
@@ -447,7 +446,7 @@ msgstr "促銷價"
 #: manage/templates/manage/payment_methods/delete_payment_method.html:22
 #: manage/templates/manage/products/_product_rows.html:56
 #: manage/templates/manage/products/delete_product.html:34
-#: manage/templates/manage/products/tabs/_variants.html:120
+#: manage/templates/manage/products/tabs/_variants.html:66
 #: manage/templates/manage/property_groups/tabs/_assigned_products.html:28
 #: manage/templates/manage/property_groups/tabs/_available_products.html:30
 #: manage/templates/manage/reviews/review_list.html:93
@@ -540,7 +539,7 @@ msgid "Default variant"
 msgstr "默認衍生商品"
 
 #: catalog/models.py:730
-#: manage/templates/manage/products/tabs/_variants.html:211
+#: manage/templates/manage/products/tabs/_variants.html:100
 msgid "Category variant"
 msgstr "分類中衍生商品優先顯示"
 
@@ -584,11 +583,11 @@ msgstr "使用模板商品促銷價"
 msgid "Active Images"
 msgstr "使用模板商品圖片"
 
-#: catalog/models.py:753 manage/products/views.py:1210
+#: catalog/models.py:753 manage/products/views.py:1255
 msgid "Active related products"
 msgstr "使用模板商品的相關商品"
 
-#: catalog/models.py:754 manage/products/views.py:1182
+#: catalog/models.py:754 manage/products/views.py:1227
 msgid "Active accessories"
 msgstr "使用模板商品的商品配件"
 
@@ -620,8 +619,8 @@ msgstr "使用模板商品價格計算"
 msgid "Price Calculation"
 msgstr "價格計算"
 
-#: catalog/models.py:768 manage/products/forms.py:281
-#: manage/products/forms.py:363
+#: catalog/models.py:768 manage/products/forms.py:264
+#: manage/products/forms.py:346
 msgid "Active base price"
 msgstr "使用模板商品基價"
 
@@ -739,7 +738,7 @@ msgstr "必須"
 msgid "Step type"
 msgstr "步長類型"
 
-#: catalog/models.py:2444 manage/products/views.py:176
+#: catalog/models.py:2444 manage/products/views.py:177
 #: manage/templates/manage/base.html:91 manage/templates/manage/base.html:94
 #: manage/templates/manage/properties/property.html:11
 #: manage/templates/manage/properties/property.html:91
@@ -845,7 +844,7 @@ msgid "Configurable product"
 msgstr "配置商品"
 
 #: catalog/settings.py:54 catalog/settings.py:146
-#: manage/templates/manage/products/tabs/_variants.html:138
+#: manage/templates/manage/products/tabs/_variants.html:84
 msgid "Default"
 msgstr "預設"
 
@@ -1115,8 +1114,8 @@ msgstr "是"
 msgid "Is not"
 msgstr "不是"
 
-#: customer/forms.py:34 customer/forms.py:78 manage/products/forms.py:323
-#: manage/products/forms.py:398
+#: customer/forms.py:34 customer/forms.py:78 manage/products/forms.py:306
+#: manage/products/forms.py:381
 msgid "This field is required."
 msgstr "請您輸入相關信息。"
 
@@ -1366,7 +1365,7 @@ msgid ""
 msgstr "此分類中顯示的商品。商店會自動排序，因此這裡不排序。"
 
 #: manage/categories/views.py:298 manage/manufacturers/views.py:248
-#: manage/pages/views.py:172 manage/products/views.py:479
+#: manage/pages/views.py:172 manage/products/views.py:480
 #: manage/shop/views.py:169
 msgid "SEO data has been saved."
 msgstr "SEO 數據已被保存。"
@@ -1816,7 +1815,7 @@ msgstr "狀態"
 msgid "All stock"
 msgstr "全部庫存"
 
-#: manage/products/forms.py:67 manage/products/views.py:179
+#: manage/products/forms.py:67 manage/products/views.py:180
 #: manage/templates/manage/products/product_list.html:58
 msgid "Stock"
 msgstr "庫存"
@@ -1826,41 +1825,41 @@ msgid "All Calculators"
 msgstr "所有價格計算器"
 
 #: manage/products/forms.py:116 manage/reviews/forms.py:18
-#: manage/templates/manage/products/tabs/_variants.html:88
+#: manage/templates/manage/products/tabs/_variants.html:40
 #: manage/templates/manage/properties/property.html:40
 #: manage/templates/manage/property_groups/property_group.html:40
 msgid "All"
 msgstr "所有"
 
-#: manage/products/forms.py:288
+#: manage/products/forms.py:271
 msgctxt "Product"
 msgid "Type"
 msgstr "類型"
 
-#: manage/products/forms.py:404
+#: manage/products/forms.py:387
 msgid "Page"
 msgstr "頁面"
 
-#: manage/products/forms.py:486
+#: manage/products/forms.py:469
 #: manage/templates/manage/products/tabs/_seo.html:8
 msgid "Meta Title"
 msgstr "Meta 標題"
 
-#: manage/products/forms.py:495
+#: manage/products/forms.py:478
 #: manage/templates/manage/products/tabs/_seo.html:38
 msgid "Meta Keywords"
 msgstr "Meta 關鍵詞"
 
-#: manage/products/forms.py:504
+#: manage/products/forms.py:487
 #: manage/templates/manage/products/tabs/_seo.html:68
 msgid "Meta Description"
 msgstr "Meta 描述"
 
-#: manage/products/views.py:164
+#: manage/products/views.py:165
 msgid "Product has been added."
 msgstr "商品已創建。"
 
-#: manage/products/views.py:171 manage/templates/manage/actions/action.html:82
+#: manage/products/views.py:172 manage/templates/manage/actions/action.html:82
 #: manage/templates/manage/customer_taxes/customer_tax.html:60
 #: manage/templates/manage/delivery_times/delivery_time.html:76
 #: manage/templates/manage/discounts/discount.html:74
@@ -1872,171 +1871,135 @@ msgstr "商品已創建。"
 msgid "Data"
 msgstr "數據"
 
-#: manage/products/views.py:174
+#: manage/products/views.py:175
 msgid "Attachments"
 msgstr "附件"
 
-#: manage/products/views.py:175
+#: manage/products/views.py:176
 #: manage/templates/manage/products/_sidebar_product.html:21
-#: manage/templates/manage/products/tabs/_properties.html:84
 msgid "Variants"
 msgstr "衍生商品"
 
-#: manage/products/views.py:177 manage/products/views.py:1183
+#: manage/products/views.py:178 manage/products/views.py:1228
 msgid "Accessories"
 msgstr "配件"
 
-#: manage/products/views.py:180 manage/templates/manage/seo/seo.html:3
+#: manage/products/views.py:181 manage/templates/manage/seo/seo.html:3
 #: page/admin.py:19
 msgid "SEO"
 msgstr "搜索優化"
 
-#: manage/products/views.py:181
+#: manage/products/views.py:182
 msgid "Portlets"
 msgstr "網頁組件"
 
-#: manage/products/views.py:385
+#: manage/products/views.py:386
 msgid "Product data has been saved."
 msgstr "商品數已據被保存。"
 
-#: manage/products/views.py:415 manage/products/views.py:1647
+#: manage/products/views.py:416 manage/products/views.py:1692
 msgid "Product has been deleted."
 msgstr "商品已刪除。"
 
-#: manage/products/views.py:460
+#: manage/products/views.py:461
 msgid "Product stock data has been saved."
 msgstr "商品庫存數據已被保存。"
 
-#: manage/products/views.py:558
+#: manage/products/views.py:559
 msgid "Categories have been saved."
 msgstr "分類已被保存。"
 
-#: manage/products/views.py:583
+#: manage/products/views.py:584
 msgid "Active images has been updated."
 msgstr "啟用圖片操作已經生效。"
 
-#: manage/products/views.py:597
+#: manage/products/views.py:598
 msgid "Images have been added."
 msgstr "圖片已添加。"
 
-#: manage/products/views.py:603
+#: manage/products/views.py:604
 msgid "Images have been updated."
 msgstr "圖片已更新。"
 
-#: manage/products/views.py:605 manage/products/views.py:638
+#: manage/products/views.py:606 manage/products/views.py:639
 #: manage/static_blocks/views.py:172
 #, fuzzy
 #| msgid "Removing a property group must be confirmed. Nothing has been saved."
 msgid "Deleting files must be confirmed. Nothing has been saved."
 msgstr "移除屬性群組需要確認。未儲存任何內容。"
 
-#: manage/products/views.py:629
+#: manage/products/views.py:630
 msgid "Attachments have been added."
 msgstr "附件已被添加。"
 
-#: manage/products/views.py:636
+#: manage/products/views.py:637
 msgid "Attachment has been updated."
 msgstr "附件已被更新。"
 
-#: manage/products/views.py:673
-msgid "Variants have been deleted."
-msgstr "衍生商品被刪除。"
-
-#: manage/products/views.py:815
-msgid "Variants have been saved."
-msgstr "衍生商品被保存。"
-
-#: manage/products/views.py:826
-msgid "Sub type has been saved."
-msgstr "子類型已保存。"
-
-#: manage/products/views.py:834
-msgid "Category variant has been saved."
-msgstr "分類衍生商品已保存。"
-
-#: manage/products/views.py:849
+#: manage/products/views.py:798
 msgid "Property groups have been updated."
 msgstr "屬性組已更新。"
 
-#: manage/products/views.py:873 manage/products/views.py:980
+#: manage/products/views.py:813
 msgid "Invalid option."
 msgstr "無效的選項。"
 
-#: manage/products/views.py:915
-msgid "Variants have been added."
-msgstr "衍生商品被添加。"
-
-#: manage/products/views.py:917
+#: manage/products/views.py:852
 msgid "No variants have been added."
 msgstr "未添加任何衍生商品。"
 
-#: manage/products/views.py:934
-msgid "Property has been added."
-msgstr "屬性已被添加。"
+#: manage/products/views.py:882
+#, fuzzy
+#| msgid "Removing a property group must be confirmed. Nothing has been saved."
+msgid "Removing must be confirmed. Nothing has been saved."
+msgstr "移除屬性群組需要確認。未儲存任何內容。"
 
-#: manage/products/views.py:936 manage/products/views.py:954
-msgid "Invalid data. Correct it and try again."
-msgstr "數據無效，請更正後重試。"
+#: manage/products/views.py:1081
+msgid "Variants have been saved."
+msgstr "衍生商品被保存。"
 
-#: manage/products/views.py:943 manage/products/views.py:959
-#: manage/products/views.py:994
-msgid "Invalid property."
-msgstr "無效的屬性。"
-
-#: manage/products/views.py:947 manage/properties/views.py:213
-msgid "Property has been deleted."
-msgstr "屬性已被刪除。"
-
-#: manage/products/views.py:971 manage/properties/views.py:262
-msgid "Option has been added."
-msgstr "選項已被添加。"
-
-#: manage/products/views.py:984
-msgid "Option has been deleted."
-msgstr "選項已刪除。"
-
-#: manage/products/views.py:1185
+#: manage/products/views.py:1230
 msgid ""
 "Accessories are products that can be purchased together with this product."
 msgstr "配件是可以與此商品一起購買的商品。"
 
-#: manage/products/views.py:1186
+#: manage/products/views.py:1231
 msgid "Accessories have been updated."
 msgstr "配件已被更新。"
 
-#: manage/products/views.py:1211 portlet/templatetags/lfs_portlets_tags.py:93
+#: manage/products/views.py:1256 portlet/templatetags/lfs_portlets_tags.py:93
 msgid "Related Products"
 msgstr "相關商品"
 
-#: manage/products/views.py:1213
+#: manage/products/views.py:1258
 msgid "Related products are shown to customers who view this product."
 msgstr "相關商品會顯示給正在瀏覽此商品的客戶。"
 
-#: manage/products/views.py:1214
+#: manage/products/views.py:1259
 msgid "Related products have been updated."
 msgstr "相關商品已被更新。"
 
-#: manage/products/views.py:1444
+#: manage/products/views.py:1489
 msgid "Default values"
 msgstr "默認值"
 
-#: manage/products/views.py:1445
+#: manage/products/views.py:1490
 msgid "Filter values"
 msgstr "過濾值"
 
-#: manage/products/views.py:1446
+#: manage/products/views.py:1491
 msgid "Displayed values"
 msgstr "顯示值"
 
-#: manage/products/views.py:1514
+#: manage/products/views.py:1559
 msgid "Removing a property group must be confirmed. Nothing has been saved."
 msgstr "移除屬性群組需要確認。未儲存任何內容。"
 
-#: manage/products/views.py:1527 manage/property_groups/views.py:361
+#: manage/products/views.py:1572 manage/property_groups/views.py:361
 msgid "Properties have been updated."
 msgstr "屬性已被更新。"
 
-#: manage/products/views.py:1709
+#: manage/products/views.py:1754
 msgid "Invalid filter data."
 msgstr "篩選數據無效。"
 
@@ -2047,6 +2010,14 @@ msgstr "屬性已保存。"
 #: manage/properties/views.py:174
 msgid "Property has been created."
 msgstr "屬性已創建。"
+
+#: manage/properties/views.py:213
+msgid "Property has been deleted."
+msgstr "屬性已被刪除。"
+
+#: manage/properties/views.py:262
+msgid "Option has been added."
+msgstr "選項已被添加。"
 
 #: manage/properties/views.py:264
 msgid "Option could not be added. Name is required."
@@ -2340,6 +2311,7 @@ msgstr "添加菜單"
 #: manage/templates/manage/products/change_type.html:18
 #: manage/templates/manage/products/delete_product.html:54
 #: manage/templates/manage/products/remove_property_group.html:28
+#: manage/templates/manage/products/tabs/_variants.html:131
 #: manage/templates/manage/properties/add_property.html:19
 #: manage/templates/manage/properties/delete_property.html:45
 #: manage/templates/manage/property_groups/add_property_group.html:12
@@ -2844,6 +2816,9 @@ msgid "Search the products of this category"
 msgstr "搜尋此分類的商品"
 
 #: manage/templates/manage/criteria/base.html:15
+#: manage/templates/manage/products/tabs/_variant_row.html:20
+#: manage/templates/manage/products/tabs/_variants_local_property.html:15
+#: manage/templates/manage/products/tabs/_variants_local_property_option.html:20
 msgid "Drag to move, or press Alt+Arrow up/down"
 msgstr "拖曳以移動，或按 Alt+上/下方向鍵"
 
@@ -2854,6 +2829,9 @@ msgstr "移動標準（Alt+上/下方向鍵）"
 #: manage/templates/manage/criteria/base.html:90
 #: manage/templates/manage/portlets/portlet_row.html:24
 #: manage/templates/manage/products/tabs/_property_group_row.html:15
+#: manage/templates/manage/products/tabs/_variant_row.html:27
+#: manage/templates/manage/products/tabs/_variants_local_property.html:22
+#: manage/templates/manage/products/tabs/_variants_local_property_option.html:28
 #: manage/templates/manage/snippets/product_list_row.html:21
 msgid "New"
 msgstr "新"
@@ -2861,6 +2839,9 @@ msgstr "新"
 #: manage/templates/manage/criteria/base.html:92
 #: manage/templates/manage/portlets/portlet_row.html:28
 #: manage/templates/manage/products/tabs/_property_group_row.html:17
+#: manage/templates/manage/products/tabs/_variant_row.html:52
+#: manage/templates/manage/products/tabs/_variants_local_property.html:25
+#: manage/templates/manage/products/tabs/_variants_local_property_option.html:30
 #: manage/templates/manage/snippets/product_list_row.html:22
 #: manage/templates/manage/snippets/sortable_item_remove.html:6
 msgid "Will be removed"
@@ -2874,6 +2855,9 @@ msgstr "移除標準"
 #: manage/templates/manage/criteria/base.html:98
 #: manage/templates/manage/portlets/portlet_row.html:38
 #: manage/templates/manage/products/tabs/_property_group_row.html:21
+#: manage/templates/manage/products/tabs/_variant_row.html:74
+#: manage/templates/manage/products/tabs/_variants_local_property.html:29
+#: manage/templates/manage/products/tabs/_variants_local_property_option.html:36
 #: manage/templates/manage/snippets/sortable_item_remove.html:12
 msgid "Undo"
 msgstr "復原"
@@ -2881,7 +2865,6 @@ msgstr "復原"
 #: manage/templates/manage/criteria/criteria_modal.html:21
 #: manage/templates/manage/manufacturers/move_products.html:22
 #: manage/templates/manage/products/tabs/_images.html:13
-#: manage/templates/manage/products/tabs/_variants.html:197
 #: manage/templates/manage/snippets/save_pill.html:17
 #: manage/templates/manage/voucher/add_voucher_group.html:10
 msgctxt "button"
@@ -3440,7 +3423,6 @@ msgid "Toggle all"
 msgstr "全選"
 
 #: manage/templates/manage/images/tabs/_list.html:110
-#: manage/templates/manage/products/tabs/_variants.html:198
 msgid "Delete selected"
 msgstr "刪除所選"
 
@@ -3857,6 +3839,10 @@ msgstr "修改"
 #: manage/templates/manage/portlets/portlet_row.html:38
 #: manage/templates/manage/products/tabs/_categories.html:15
 #: manage/templates/manage/products/tabs/_property_group_row.html:23
+#: manage/templates/manage/products/tabs/_variant_row.html:73
+#: manage/templates/manage/products/tabs/_variants.html:134
+#: manage/templates/manage/products/tabs/_variants_local_property.html:28
+#: manage/templates/manage/products/tabs/_variants_local_property_option.html:35
 #: manage/templates/manage/snippets/sortable_item_remove.html:10
 #: manage/templates/manage/snippets/sortable_item_remove.html:11
 #: manage/templates/manage/snippets/sortable_items_confirm.html:11
@@ -4065,6 +4051,7 @@ msgid "no stored values"
 msgstr "沒有已儲存的值"
 
 #: manage/templates/manage/products/remove_property_group.html:26
+#: manage/templates/manage/products/tabs/_variants.html:129
 #: manage/templates/manage/snippets/sortable_items_confirm.html:23
 msgid "Save and remove"
 msgstr "儲存並移除"
@@ -4191,8 +4178,16 @@ msgid "Property values"
 msgstr "屬性值"
 
 #: manage/templates/manage/products/tabs/_properties.html:82
-msgid "Please go to the variants to assign property values."
-msgstr "請給衍生商品分配屬性值。"
+msgid ""
+"This product has variants. Enter the values of its properties for each "
+"variant, on its tab “Properties”."
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_properties.html:84
+#, fuzzy
+#| msgid "No variants"
+msgid "To the variants"
+msgstr "沒有衍生商品"
 
 #: manage/templates/manage/products/tabs/_property_group_results.html:21
 #, python-format
@@ -4245,84 +4240,95 @@ msgstr "送貨"
 msgid "Packing"
 msgstr "打包"
 
-#: manage/templates/manage/products/tabs/_variants.html:8
-msgid "Local properties"
-msgstr "本地屬性"
+#: manage/templates/manage/products/tabs/_variant_row.html:9
+#, python-format
+msgid "Variant „%(name)s“"
+msgstr ""
 
-#: manage/templates/manage/products/tabs/_variants.html:13
-msgid "New property name"
-msgstr "新屬性名稱"
+#: manage/templates/manage/products/tabs/_variant_row.html:21
+#, fuzzy
+#| msgid "Move criterion (Alt+Arrow up/down)"
+msgid "Move variant (Alt+Arrow up/down)"
+msgstr "移動標準（Alt+上/下方向鍵）"
 
-#: manage/templates/manage/products/tabs/_variants.html:15
-msgid "Add property"
-msgstr "添加屬性"
-
-#: manage/templates/manage/products/tabs/_variants.html:28
-msgid "Up"
-msgstr "上"
-
-#: manage/templates/manage/products/tabs/_variants.html:35
-msgid "Down"
-msgstr "下"
-
-#: manage/templates/manage/products/tabs/_variants.html:37
-msgid "Do you really want to delete this property and all its options?"
-msgstr "您確認要刪除該屬性及所屬項嗎？"
-
-#: manage/templates/manage/products/tabs/_variants.html:41
-#: manage/templates/manage/products/tabs/_variants.html:53
-#: manage/templates/manage/voucher/delete_vouchers.html:23
-msgid "Delete"
-msgstr "刪除"
-
-#: manage/templates/manage/products/tabs/_variants.html:49
-#: manage/templates/manage/properties/property.html:288
-msgid "Do you really want to delete this option?"
-msgstr "您確認要刪除該項嗎？"
-
-#: manage/templates/manage/products/tabs/_variants.html:57
-msgid "No options."
-msgstr "沒有選項。"
-
-#: manage/templates/manage/products/tabs/_variants.html:64
-msgid "Comma separated option names"
-msgstr "選項名稱，以逗號分隔"
-
-#: manage/templates/manage/products/tabs/_variants.html:65
-msgid "Add option"
-msgstr "添加屬性項"
-
-#: manage/templates/manage/products/tabs/_variants.html:78
-msgid "Add Variants"
-msgstr "添加衍生商品"
-
-#: manage/templates/manage/products/tabs/_variants.html:99
-msgid "Add variants"
-msgstr "添加衍生商品"
-
-#: manage/templates/manage/products/tabs/_variants.html:148
+#: manage/templates/manage/products/tabs/_variant_row.html:30
 msgid "Manage"
 msgstr "管理"
 
-#: manage/templates/manage/products/tabs/_variants.html:151
+#: manage/templates/manage/products/tabs/_variant_row.html:33
 msgid "View product"
 msgstr "查看商品"
 
-#: manage/templates/manage/products/tabs/_variants.html:192
+#: manage/templates/manage/products/tabs/_variants.html:17
+msgid "Local properties"
+msgstr "本地屬性"
+
+#: manage/templates/manage/products/tabs/_variants.html:20
+msgid "New property name"
+msgstr "新屬性名稱"
+
+#: manage/templates/manage/products/tabs/_variants.html:21
+msgid "Add property"
+msgstr "添加屬性"
+
+#: manage/templates/manage/products/tabs/_variants.html:32
+msgid "Add Variants"
+msgstr "添加衍生商品"
+
+#: manage/templates/manage/products/tabs/_variants.html:54
+msgid "Add variants"
+msgstr "添加衍生商品"
+
+#: manage/templates/manage/products/tabs/_variants.html:92
 msgid "No variants"
 msgstr "沒有衍生商品"
 
-#: manage/templates/manage/products/tabs/_variants.html:216
-msgid "Change category variant"
-msgstr "保存"
-
-#: manage/templates/manage/products/tabs/_variants.html:222
+#: manage/templates/manage/products/tabs/_variants.html:104
 msgid "Display type"
 msgstr "顯示類型"
 
-#: manage/templates/manage/products/tabs/_variants.html:227
-msgid "Change variant display type"
-msgstr "保存"
+#: manage/templates/manage/products/tabs/_variants.html:125
+#, fuzzy
+#| msgid "Save and delete"
+msgid "Saving deletes:"
+msgstr "儲存並刪除"
+
+#: manage/templates/manage/products/tabs/_variants_local_property.html:9
+#, python-format
+msgid "Property „%(name)s“ and its options"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_variants_local_property.html:16
+#, fuzzy
+#| msgid "Move criterion (Alt+Arrow up/down)"
+msgid "Move property (Alt+Arrow up/down)"
+msgstr "移動標準（Alt+上/下方向鍵）"
+
+#: manage/templates/manage/products/tabs/_variants_local_property.html:21
+#, fuzzy
+#| msgid "New property name"
+msgid "Property name"
+msgstr "新屬性名稱"
+
+#: manage/templates/manage/products/tabs/_variants_local_property.html:44
+#: manage/templates/manage/products/tabs/_variants_local_property.html:45
+msgid "Comma separated option names"
+msgstr "選項名稱，以逗號分隔"
+
+#: manage/templates/manage/products/tabs/_variants_local_property.html:46
+msgid "Add option"
+msgstr "添加屬性項"
+
+#: manage/templates/manage/products/tabs/_variants_local_property_option.html:9
+#, python-format
+msgid "Option „%(name)s“ of „%(property)s“"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_variants_local_property_option.html:21
+#, fuzzy
+#| msgid "Move criterion (Alt+Arrow up/down)"
+msgid "Move option (Alt+Arrow up/down)"
+msgstr "移動標準（Alt+上/下方向鍵）"
 
 #: manage/templates/manage/properties/add_property.html:4
 #: manage/templates/manage/properties/add_property.html:15
@@ -4459,6 +4465,10 @@ msgstr "保存選項"
 #: manage/templates/manage/properties/property.html:286
 msgid "Delete option"
 msgstr "刪除屬性項"
+
+#: manage/templates/manage/properties/property.html:288
+msgid "Do you really want to delete this option?"
+msgstr "您確認要刪除該項嗎？"
 
 #: manage/templates/manage/properties/property.html:299
 msgid "No options defined yet. Add options above."
@@ -4995,6 +5005,10 @@ msgstr[0] "已刪除 %(count)d 張優惠券。"
 msgid "%(counter)s of them has already been used."
 msgid_plural "%(counter)s of them have already been used."
 msgstr[0] "已刪除 %(count)d 張優惠券。"
+
+#: manage/templates/manage/voucher/delete_vouchers.html:23
+msgid "Delete"
+msgstr "刪除"
 
 #: manage/templates/manage/voucher/delete_vouchers.html:31
 #, fuzzy
@@ -5766,12 +5780,6 @@ msgid ""
 msgstr ""
 "請輸入 URL（https://…）、商城內的路徑（/page/…）或帶地址的「mailto:」。"
 
-#~ msgid "Do you really want to resend this order?"
-#~ msgstr "您確認要重發該訂單嗎？"
-
-#~ msgid "Do you really want to delete the selected vouchers?"
-#~ msgstr "確定要刪除所選優惠券嗎？"
-
 #~ msgid "Images have been deleted."
 #~ msgstr "圖片已刪除。"
 
@@ -5801,6 +5809,57 @@ msgstr ""
 
 #~ msgid "Delete Selected Files"
 #~ msgstr "刪除所選文件"
+
+#~ msgid "Variants have been deleted."
+#~ msgstr "衍生商品被刪除。"
+
+#~ msgid "Sub type has been saved."
+#~ msgstr "子類型已保存。"
+
+#~ msgid "Category variant has been saved."
+#~ msgstr "分類衍生商品已保存。"
+
+#~ msgid "Variants have been added."
+#~ msgstr "衍生商品被添加。"
+
+#~ msgid "Property has been added."
+#~ msgstr "屬性已被添加。"
+
+#~ msgid "Invalid data. Correct it and try again."
+#~ msgstr "數據無效，請更正後重試。"
+
+#~ msgid "Invalid property."
+#~ msgstr "無效的屬性。"
+
+#~ msgid "Option has been deleted."
+#~ msgstr "選項已刪除。"
+
+#~ msgid "Please go to the variants to assign property values."
+#~ msgstr "請給衍生商品分配屬性值。"
+
+#~ msgid "Up"
+#~ msgstr "上"
+
+#~ msgid "Down"
+#~ msgstr "下"
+
+#~ msgid "Do you really want to delete this property and all its options?"
+#~ msgstr "您確認要刪除該屬性及所屬項嗎？"
+
+#~ msgid "No options."
+#~ msgstr "沒有選項。"
+
+#~ msgid "Change category variant"
+#~ msgstr "保存"
+
+#~ msgid "Change variant display type"
+#~ msgstr "保存"
+
+#~ msgid "Do you really want to resend this order?"
+#~ msgstr "您確認要重發該訂單嗎？"
+
+#~ msgid "Do you really want to delete the selected vouchers?"
+#~ msgstr "確定要刪除所選優惠券嗎？"
 
 #~ msgid "Save"
 #~ msgstr "保存"

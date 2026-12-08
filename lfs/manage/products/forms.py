@@ -212,23 +212,6 @@ class DisplayTypeForm(ModelForm):
         widgets = {"variants_display_type": Select(attrs={"class": "form-select"})}
 
 
-class DefaultVariantForm(ModelForm):
-    """Form to edit the default variant."""
-
-    def __init__(self, *args, **kwargs):
-        super(DefaultVariantForm, self).__init__(*args, **kwargs)
-        instance = kwargs.get("instance")
-
-        choices = [("", "------")]
-        choices.extend([(v.id, "%s (%s)" % (v.get_name(), v.variant_position)) for v in instance.variants.all()])
-
-        self.fields["default_variant"].choices = choices
-
-    class Meta:
-        model = Product
-        fields = ("default_variant",)
-
-
 class ProductAddForm(forms.ModelForm):
     """
     Form to add a new product.

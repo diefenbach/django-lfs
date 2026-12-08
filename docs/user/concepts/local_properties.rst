@@ -16,8 +16,8 @@ used only to create its variants. It suits a choice that only this product has, 
 would only clutter the list of :doc:`global properties </user/concepts/properties>`.
 
 A local property is created on the :ref:`Variants tab <products_management_variants>` of the product: enter its name
-and click ``Add property``, then add its options, separated by commas, with ``Add option``. The variants are then
-created from its options, alone or combined with other properties of the product.
+and click ``Add property``, then add its options, separated by commas, with ``Add option``, and click ``Save``. The
+variants are then created from its options, alone or combined with other properties of the product.
 
 Compared with global properties
 ===============================
@@ -33,8 +33,9 @@ A local property
 Changing and deleting
 =====================
 
-The local properties of a product, their options and their order are managed on its Variants tab. When a local
-property is deleted, its variants stay, but lose the value they had for it.
+The local properties of a product, their options and their order are managed on its Variants tab, and saved with
+the other changes of the tab. When a local property is deleted, its variants stay, but lose the value they had for
+it.
 
 See Also
 ========

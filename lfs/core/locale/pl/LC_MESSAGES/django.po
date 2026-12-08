@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 10:16+0100\n"
+"POT-Creation-Date: 2026-12-08 10:28+0100\n"
 "PO-Revision-Date: 2016-07-03 22:57+0100\n"
 "Last-Translator: Maciej Wiśniowski <maciej.wisniowski@natcam.pl>\n"
 "Language-Team: natcam.pl <hello@natcam.pl>\n"
@@ -220,7 +220,7 @@ msgstr "Wybierz prawidłową opcję dla %(name)s."
 #: manage/templates/manage/products/delete_product.html:19
 #: manage/templates/manage/products/product_list.html:53
 #: manage/templates/manage/products/tabs/_data.html:42
-#: manage/templates/manage/products/tabs/_variants.html:129
+#: manage/templates/manage/products/tabs/_variants.html:75
 #: manage/templates/manage/properties/delete_property.html:19
 #: manage/templates/manage/properties/property.html:227
 #: manage/templates/manage/property_groups/delete_property_group.html:19
@@ -300,7 +300,6 @@ msgstr "Grafika"
 #: catalog/models.py:3072 criteria/models.py:108
 #: manage/templates/manage/criteria/criteria_table.html:25
 #: manage/templates/manage/products/tabs/_attachments.html:12
-#: manage/templates/manage/products/tabs/_variants.html:117
 #: manage/templates/manage/static_blocks/tabs/_files.html:14
 #: manufacturer/models.py:22 marketing/models.py:14 marketing/models.py:38
 #: page/models.py:19 core/models.py:95
@@ -359,7 +358,7 @@ msgstr "Meta opis"
 msgid "Category"
 msgstr "Kategoria"
 
-#: catalog/models.py:225 catalog/settings.py:72 manage/products/views.py:172
+#: catalog/models.py:225 catalog/settings.py:72 manage/products/views.py:173
 #: manage/templates/manage/base.html:84
 #: manage/templates/manage/categories/category.html:21
 #: manage/templates/manage/categories/category.html:61
@@ -400,7 +399,7 @@ msgstr "Twój unikalny numer produktu."
 #: manage/templates/manage/payment_methods/tabs/_prices.html:28
 #: manage/templates/manage/products/delete_product.html:25
 #: manage/templates/manage/products/product_list.html:57
-#: manage/templates/manage/products/tabs/_variants.html:136
+#: manage/templates/manage/products/tabs/_variants.html:82
 #: manage/templates/manage/properties/property.html:228
 #: manage/templates/manage/review_mails/review_mails.html:86
 #: manage/templates/manage/shipping_methods/tabs/_prices.html:28
@@ -421,13 +420,13 @@ msgstr "Jednostka ceny"
 msgid "Quantity field unit"
 msgstr "Jednostka pola z ilością"
 
-#: catalog/models.py:651 manage/products/views.py:173
+#: catalog/models.py:651 manage/products/views.py:174
 #: manage/templates/manage/base.html:76
 #: manage/templates/manage/images/images.html:20
 msgid "Images"
 msgstr "Obrazy"
 
-#: catalog/models.py:660 manage/products/views.py:178
+#: catalog/models.py:660 manage/products/views.py:179
 msgid "Related products"
 msgstr "Powiązane produkty"
 
@@ -453,7 +452,7 @@ msgstr "Cena wyprzedażowa"
 #: manage/templates/manage/payment_methods/delete_payment_method.html:22
 #: manage/templates/manage/products/_product_rows.html:56
 #: manage/templates/manage/products/delete_product.html:34
-#: manage/templates/manage/products/tabs/_variants.html:120
+#: manage/templates/manage/products/tabs/_variants.html:66
 #: manage/templates/manage/property_groups/tabs/_assigned_products.html:28
 #: manage/templates/manage/property_groups/tabs/_available_products.html:30
 #: manage/templates/manage/reviews/review_list.html:93
@@ -546,7 +545,7 @@ msgid "Default variant"
 msgstr "Domyślny wariant"
 
 #: catalog/models.py:730
-#: manage/templates/manage/products/tabs/_variants.html:211
+#: manage/templates/manage/products/tabs/_variants.html:100
 msgid "Category variant"
 msgstr "Wariant kategorii"
 
@@ -590,11 +589,11 @@ msgstr "Aktywna cena wyprzedażowa"
 msgid "Active Images"
 msgstr "Aktywne obrazy"
 
-#: catalog/models.py:753 manage/products/views.py:1210
+#: catalog/models.py:753 manage/products/views.py:1255
 msgid "Active related products"
 msgstr "Aktywne powiązane produkty"
 
-#: catalog/models.py:754 manage/products/views.py:1182
+#: catalog/models.py:754 manage/products/views.py:1227
 msgid "Active accessories"
 msgstr "Aktywne akcesoria"
 
@@ -626,8 +625,8 @@ msgstr "Aktywna kalkulacja ceny"
 msgid "Price Calculation"
 msgstr "Kalkulacja ceny"
 
-#: catalog/models.py:768 manage/products/forms.py:281
-#: manage/products/forms.py:363
+#: catalog/models.py:768 manage/products/forms.py:264
+#: manage/products/forms.py:346
 msgid "Active base price"
 msgstr "Aktywna cena bazowa"
 
@@ -745,7 +744,7 @@ msgstr "Wymagane"
 msgid "Step type"
 msgstr "Rodzaj kroku"
 
-#: catalog/models.py:2444 manage/products/views.py:176
+#: catalog/models.py:2444 manage/products/views.py:177
 #: manage/templates/manage/base.html:91 manage/templates/manage/base.html:94
 #: manage/templates/manage/properties/property.html:11
 #: manage/templates/manage/properties/property.html:91
@@ -851,7 +850,7 @@ msgid "Configurable product"
 msgstr "Konfigurowalny produkt"
 
 #: catalog/settings.py:54 catalog/settings.py:146
-#: manage/templates/manage/products/tabs/_variants.html:138
+#: manage/templates/manage/products/tabs/_variants.html:84
 msgid "Default"
 msgstr "Domyślny"
 
@@ -1124,8 +1123,8 @@ msgstr "Jest"
 msgid "Is not"
 msgstr "Nie jest"
 
-#: customer/forms.py:34 customer/forms.py:78 manage/products/forms.py:323
-#: manage/products/forms.py:398
+#: customer/forms.py:34 customer/forms.py:78 manage/products/forms.py:306
+#: manage/products/forms.py:381
 msgid "This field is required."
 msgstr "To pole jest wymagane."
 
@@ -1377,7 +1376,7 @@ msgstr ""
 "tu sortowane."
 
 #: manage/categories/views.py:298 manage/manufacturers/views.py:248
-#: manage/pages/views.py:172 manage/products/views.py:479
+#: manage/pages/views.py:172 manage/products/views.py:480
 #: manage/shop/views.py:169
 msgid "SEO data has been saved."
 msgstr "Dane SEO zostały zapisane"
@@ -1837,7 +1836,7 @@ msgstr "Status"
 msgid "All stock"
 msgstr "Cały stan magazynowy"
 
-#: manage/products/forms.py:67 manage/products/views.py:179
+#: manage/products/forms.py:67 manage/products/views.py:180
 #: manage/templates/manage/products/product_list.html:58
 msgid "Stock"
 msgstr "Magazyn"
@@ -1847,41 +1846,41 @@ msgid "All Calculators"
 msgstr "Wszystkie kalkulatory cen"
 
 #: manage/products/forms.py:116 manage/reviews/forms.py:18
-#: manage/templates/manage/products/tabs/_variants.html:88
+#: manage/templates/manage/products/tabs/_variants.html:40
 #: manage/templates/manage/properties/property.html:40
 #: manage/templates/manage/property_groups/property_group.html:40
 msgid "All"
 msgstr "Wszystko"
 
-#: manage/products/forms.py:288
+#: manage/products/forms.py:271
 msgctxt "Product"
 msgid "Type"
 msgstr "Typ"
 
-#: manage/products/forms.py:404
+#: manage/products/forms.py:387
 msgid "Page"
 msgstr "Strona"
 
-#: manage/products/forms.py:486
+#: manage/products/forms.py:469
 #: manage/templates/manage/products/tabs/_seo.html:8
 msgid "Meta Title"
 msgstr "Metatytuł"
 
-#: manage/products/forms.py:495
+#: manage/products/forms.py:478
 #: manage/templates/manage/products/tabs/_seo.html:38
 msgid "Meta Keywords"
 msgstr "Metasłowa kluczowe"
 
-#: manage/products/forms.py:504
+#: manage/products/forms.py:487
 #: manage/templates/manage/products/tabs/_seo.html:68
 msgid "Meta Description"
 msgstr "Metaopis"
 
-#: manage/products/views.py:164
+#: manage/products/views.py:165
 msgid "Product has been added."
 msgstr "Produkt został utworzony."
 
-#: manage/products/views.py:171 manage/templates/manage/actions/action.html:82
+#: manage/products/views.py:172 manage/templates/manage/actions/action.html:82
 #: manage/templates/manage/customer_taxes/customer_tax.html:60
 #: manage/templates/manage/delivery_times/delivery_time.html:76
 #: manage/templates/manage/discounts/discount.html:74
@@ -1893,58 +1892,57 @@ msgstr "Produkt został utworzony."
 msgid "Data"
 msgstr "Dane"
 
-#: manage/products/views.py:174
+#: manage/products/views.py:175
 msgid "Attachments"
 msgstr "Załączniki"
 
-#: manage/products/views.py:175
+#: manage/products/views.py:176
 #: manage/templates/manage/products/_sidebar_product.html:21
-#: manage/templates/manage/products/tabs/_properties.html:84
 msgid "Variants"
 msgstr "Warianty"
 
-#: manage/products/views.py:177 manage/products/views.py:1183
+#: manage/products/views.py:178 manage/products/views.py:1228
 msgid "Accessories"
 msgstr "Akcesoria"
 
-#: manage/products/views.py:180 manage/templates/manage/seo/seo.html:3
+#: manage/products/views.py:181 manage/templates/manage/seo/seo.html:3
 #: page/admin.py:19
 msgid "SEO"
 msgstr "SEO"
 
-#: manage/products/views.py:181
+#: manage/products/views.py:182
 msgid "Portlets"
 msgstr "Portlety"
 
-#: manage/products/views.py:385
+#: manage/products/views.py:386
 msgid "Product data has been saved."
 msgstr "Dane Produktu zostały zapisane."
 
-#: manage/products/views.py:415 manage/products/views.py:1647
+#: manage/products/views.py:416 manage/products/views.py:1692
 msgid "Product has been deleted."
 msgstr "Produkt został usunięty."
 
-#: manage/products/views.py:460
+#: manage/products/views.py:461
 msgid "Product stock data has been saved."
 msgstr "Dane magazynowe produktu zostały zapisane."
 
-#: manage/products/views.py:558
+#: manage/products/views.py:559
 msgid "Categories have been saved."
 msgstr "Kategorie zostały zapisane."
 
-#: manage/products/views.py:583
+#: manage/products/views.py:584
 msgid "Active images has been updated."
 msgstr "Aktywne obrazy zostały uaktualnione."
 
-#: manage/products/views.py:597
+#: manage/products/views.py:598
 msgid "Images have been added."
 msgstr "Obrazy zostały dodane."
 
-#: manage/products/views.py:603
+#: manage/products/views.py:604
 msgid "Images have been updated."
 msgstr "Obrazy zostały zaktualizowane."
 
-#: manage/products/views.py:605 manage/products/views.py:638
+#: manage/products/views.py:606 manage/products/views.py:639
 #: manage/static_blocks/views.py:172
 #, fuzzy
 #| msgid "Removing a property group must be confirmed. Nothing has been saved."
@@ -1953,116 +1951,83 @@ msgstr ""
 "Usunięcie grupy właściwości musi zostać potwierdzone. Nic nie zostało "
 "zapisane."
 
-#: manage/products/views.py:629
+#: manage/products/views.py:630
 msgid "Attachments have been added."
 msgstr "Załączniki zostały dodane."
 
-#: manage/products/views.py:636
+#: manage/products/views.py:637
 msgid "Attachment has been updated."
 msgstr "Załącznik został uaktualniony."
 
-#: manage/products/views.py:673
-msgid "Variants have been deleted."
-msgstr "Warianty zostały usunięte."
-
-#: manage/products/views.py:815
-msgid "Variants have been saved."
-msgstr "Warianty zostały zapisane."
-
-#: manage/products/views.py:826
-msgid "Sub type has been saved."
-msgstr "Podtyp został zapisany."
-
-#: manage/products/views.py:834
-msgid "Category variant has been saved."
-msgstr "Dane wariantu kategorii zostały zapisane."
-
-#: manage/products/views.py:849
+#: manage/products/views.py:798
 msgid "Property groups have been updated."
 msgstr "Grupy cech zostały zaktualizowane."
 
-#: manage/products/views.py:873 manage/products/views.py:980
+#: manage/products/views.py:813
 msgid "Invalid option."
 msgstr "Nieprawidłowa opcja."
 
-#: manage/products/views.py:915
-msgid "Variants have been added."
-msgstr "Warianty zostały dodane."
-
-#: manage/products/views.py:917
+#: manage/products/views.py:852
 msgid "No variants have been added."
 msgstr "Nie dodano żadnych  wariantów."
 
-#: manage/products/views.py:934
-msgid "Property has been added."
-msgstr "Cecha została dodana."
+#: manage/products/views.py:882
+#, fuzzy
+#| msgid "Removing a property group must be confirmed. Nothing has been saved."
+msgid "Removing must be confirmed. Nothing has been saved."
+msgstr ""
+"Usunięcie grupy właściwości musi zostać potwierdzone. Nic nie zostało "
+"zapisane."
 
-#: manage/products/views.py:936 manage/products/views.py:954
-msgid "Invalid data. Correct it and try again."
-msgstr "Nieprawidłowe dane. Popraw je i spróbuj ponownie"
+#: manage/products/views.py:1081
+msgid "Variants have been saved."
+msgstr "Warianty zostały zapisane."
 
-#: manage/products/views.py:943 manage/products/views.py:959
-#: manage/products/views.py:994
-msgid "Invalid property."
-msgstr "Nieprawidłowa cecha."
-
-#: manage/products/views.py:947 manage/properties/views.py:213
-msgid "Property has been deleted."
-msgstr "Cecha została usunięta."
-
-#: manage/products/views.py:971 manage/properties/views.py:262
-msgid "Option has been added."
-msgstr "Opcja została dodana."
-
-#: manage/products/views.py:984
-msgid "Option has been deleted."
-msgstr "Opcja została usunięta."
-
-#: manage/products/views.py:1185
+#: manage/products/views.py:1230
 msgid ""
 "Accessories are products that can be purchased together with this product."
 msgstr "Akcesoria to produkty, które można kupić razem z tym produktem."
 
-#: manage/products/views.py:1186
+#: manage/products/views.py:1231
 msgid "Accessories have been updated."
 msgstr "Akcesoria zostały uaktualnione."
 
-#: manage/products/views.py:1211 portlet/templatetags/lfs_portlets_tags.py:93
+#: manage/products/views.py:1256 portlet/templatetags/lfs_portlets_tags.py:93
 msgid "Related Products"
 msgstr "Powiązane produkty"
 
-#: manage/products/views.py:1213
+#: manage/products/views.py:1258
 msgid "Related products are shown to customers who view this product."
 msgstr ""
 "Produkty powiązane są pokazywane klientom, którzy oglądają ten produkt."
 
-#: manage/products/views.py:1214
+#: manage/products/views.py:1259
 msgid "Related products have been updated."
 msgstr "Powiązane produkty zostały uaktualnione."
 
-#: manage/products/views.py:1444
+#: manage/products/views.py:1489
 msgid "Default values"
 msgstr "Wartości domyślne"
 
-#: manage/products/views.py:1445
+#: manage/products/views.py:1490
 msgid "Filter values"
 msgstr "Wartości filtra"
 
-#: manage/products/views.py:1446
+#: manage/products/views.py:1491
 msgid "Displayed values"
 msgstr "Wyświetlane wartości"
 
-#: manage/products/views.py:1514
+#: manage/products/views.py:1559
 msgid "Removing a property group must be confirmed. Nothing has been saved."
 msgstr ""
 "Usunięcie grupy właściwości musi zostać potwierdzone. Nic nie zostało "
 "zapisane."
 
-#: manage/products/views.py:1527 manage/property_groups/views.py:361
+#: manage/products/views.py:1572 manage/property_groups/views.py:361
 msgid "Properties have been updated."
 msgstr "Cechy zostały uaktualnione"
 
-#: manage/products/views.py:1709
+#: manage/products/views.py:1754
 msgid "Invalid filter data."
 msgstr "Nieprawidłowe dane filtra."
 
@@ -2073,6 +2038,14 @@ msgstr "Cecha została zapisana."
 #: manage/properties/views.py:174
 msgid "Property has been created."
 msgstr "Cecha została utworzona."
+
+#: manage/properties/views.py:213
+msgid "Property has been deleted."
+msgstr "Cecha została usunięta."
+
+#: manage/properties/views.py:262
+msgid "Option has been added."
+msgstr "Opcja została dodana."
 
 #: manage/properties/views.py:264
 msgid "Option could not be added. Name is required."
@@ -2366,6 +2339,7 @@ msgstr "Dodaj akcję"
 #: manage/templates/manage/products/change_type.html:18
 #: manage/templates/manage/products/delete_product.html:54
 #: manage/templates/manage/products/remove_property_group.html:28
+#: manage/templates/manage/products/tabs/_variants.html:131
 #: manage/templates/manage/properties/add_property.html:19
 #: manage/templates/manage/properties/delete_property.html:45
 #: manage/templates/manage/property_groups/add_property_group.html:12
@@ -2877,6 +2851,9 @@ msgid "Search the products of this category"
 msgstr "Szukaj produktów tej kategorii"
 
 #: manage/templates/manage/criteria/base.html:15
+#: manage/templates/manage/products/tabs/_variant_row.html:20
+#: manage/templates/manage/products/tabs/_variants_local_property.html:15
+#: manage/templates/manage/products/tabs/_variants_local_property_option.html:20
 msgid "Drag to move, or press Alt+Arrow up/down"
 msgstr "Przeciągnij, aby przenieść, lub naciśnij Alt+strzałka w górę/w dół"
 
@@ -2887,6 +2864,9 @@ msgstr "Przenieś kryterium (Alt+strzałka w górę/w dół)"
 #: manage/templates/manage/criteria/base.html:90
 #: manage/templates/manage/portlets/portlet_row.html:24
 #: manage/templates/manage/products/tabs/_property_group_row.html:15
+#: manage/templates/manage/products/tabs/_variant_row.html:27
+#: manage/templates/manage/products/tabs/_variants_local_property.html:22
+#: manage/templates/manage/products/tabs/_variants_local_property_option.html:28
 #: manage/templates/manage/snippets/product_list_row.html:21
 msgid "New"
 msgstr "Nowa"
@@ -2894,6 +2874,9 @@ msgstr "Nowa"
 #: manage/templates/manage/criteria/base.html:92
 #: manage/templates/manage/portlets/portlet_row.html:28
 #: manage/templates/manage/products/tabs/_property_group_row.html:17
+#: manage/templates/manage/products/tabs/_variant_row.html:52
+#: manage/templates/manage/products/tabs/_variants_local_property.html:25
+#: manage/templates/manage/products/tabs/_variants_local_property_option.html:30
 #: manage/templates/manage/snippets/product_list_row.html:22
 #: manage/templates/manage/snippets/sortable_item_remove.html:6
 msgid "Will be removed"
@@ -2907,6 +2890,9 @@ msgstr "Usuń kryterium"
 #: manage/templates/manage/criteria/base.html:98
 #: manage/templates/manage/portlets/portlet_row.html:38
 #: manage/templates/manage/products/tabs/_property_group_row.html:21
+#: manage/templates/manage/products/tabs/_variant_row.html:74
+#: manage/templates/manage/products/tabs/_variants_local_property.html:29
+#: manage/templates/manage/products/tabs/_variants_local_property_option.html:36
 #: manage/templates/manage/snippets/sortable_item_remove.html:12
 msgid "Undo"
 msgstr "Cofnij"
@@ -2914,7 +2900,6 @@ msgstr "Cofnij"
 #: manage/templates/manage/criteria/criteria_modal.html:21
 #: manage/templates/manage/manufacturers/move_products.html:22
 #: manage/templates/manage/products/tabs/_images.html:13
-#: manage/templates/manage/products/tabs/_variants.html:197
 #: manage/templates/manage/snippets/save_pill.html:17
 #: manage/templates/manage/voucher/add_voucher_group.html:10
 msgctxt "button"
@@ -3485,7 +3470,6 @@ msgid "Toggle all"
 msgstr "Zaznacz wszystkie"
 
 #: manage/templates/manage/images/tabs/_list.html:110
-#: manage/templates/manage/products/tabs/_variants.html:198
 msgid "Delete selected"
 msgstr "Usuń zaznaczone"
 
@@ -3908,6 +3892,10 @@ msgstr "Edycja"
 #: manage/templates/manage/portlets/portlet_row.html:38
 #: manage/templates/manage/products/tabs/_categories.html:15
 #: manage/templates/manage/products/tabs/_property_group_row.html:23
+#: manage/templates/manage/products/tabs/_variant_row.html:73
+#: manage/templates/manage/products/tabs/_variants.html:134
+#: manage/templates/manage/products/tabs/_variants_local_property.html:28
+#: manage/templates/manage/products/tabs/_variants_local_property_option.html:35
 #: manage/templates/manage/snippets/sortable_item_remove.html:10
 #: manage/templates/manage/snippets/sortable_item_remove.html:11
 #: manage/templates/manage/snippets/sortable_items_confirm.html:11
@@ -4133,6 +4121,7 @@ msgid "no stored values"
 msgstr "brak zapisanych wartości"
 
 #: manage/templates/manage/products/remove_property_group.html:26
+#: manage/templates/manage/products/tabs/_variants.html:129
 #: manage/templates/manage/snippets/sortable_items_confirm.html:23
 msgid "Save and remove"
 msgstr "Zapisz i usuń"
@@ -4259,8 +4248,16 @@ msgid "Property values"
 msgstr "Wartości cech"
 
 #: manage/templates/manage/products/tabs/_properties.html:82
-msgid "Please go to the variants to assign property values."
-msgstr "Proszę przejść do Wariantów aby przypisać im wartości cech."
+msgid ""
+"This product has variants. Enter the values of its properties for each "
+"variant, on its tab “Properties”."
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_properties.html:84
+#, fuzzy
+#| msgid "No variants"
+msgid "To the variants"
+msgstr "Brak wariantów"
 
 #: manage/templates/manage/products/tabs/_property_group_results.html:21
 #, python-format
@@ -4317,84 +4314,95 @@ msgstr "Dostawa"
 msgid "Packing"
 msgstr "Pakowanie"
 
-#: manage/templates/manage/products/tabs/_variants.html:8
-msgid "Local properties"
-msgstr "Lokalne cechy"
+#: manage/templates/manage/products/tabs/_variant_row.html:9
+#, python-format
+msgid "Variant „%(name)s“"
+msgstr ""
 
-#: manage/templates/manage/products/tabs/_variants.html:13
-msgid "New property name"
-msgstr "Nazwa nowej cechy"
+#: manage/templates/manage/products/tabs/_variant_row.html:21
+#, fuzzy
+#| msgid "Move criterion (Alt+Arrow up/down)"
+msgid "Move variant (Alt+Arrow up/down)"
+msgstr "Przenieś kryterium (Alt+strzałka w górę/w dół)"
 
-#: manage/templates/manage/products/tabs/_variants.html:15
-msgid "Add property"
-msgstr "Dodaj cechę"
-
-#: manage/templates/manage/products/tabs/_variants.html:28
-msgid "Up"
-msgstr "W górę"
-
-#: manage/templates/manage/products/tabs/_variants.html:35
-msgid "Down"
-msgstr "W dół"
-
-#: manage/templates/manage/products/tabs/_variants.html:37
-msgid "Do you really want to delete this property and all its options?"
-msgstr "Czy na pewno chcesz usunąć tę cechę i wszystkie jej opcje?"
-
-#: manage/templates/manage/products/tabs/_variants.html:41
-#: manage/templates/manage/products/tabs/_variants.html:53
-#: manage/templates/manage/voucher/delete_vouchers.html:23
-msgid "Delete"
-msgstr "Usuń"
-
-#: manage/templates/manage/products/tabs/_variants.html:49
-#: manage/templates/manage/properties/property.html:288
-msgid "Do you really want to delete this option?"
-msgstr "Czy na pewno chcesz usunąć tę opcję?"
-
-#: manage/templates/manage/products/tabs/_variants.html:57
-msgid "No options."
-msgstr "Brak opcji."
-
-#: manage/templates/manage/products/tabs/_variants.html:64
-msgid "Comma separated option names"
-msgstr "Nazwy opcji oddzielone przecinkami"
-
-#: manage/templates/manage/products/tabs/_variants.html:65
-msgid "Add option"
-msgstr "Dodaj opcję"
-
-#: manage/templates/manage/products/tabs/_variants.html:78
-msgid "Add Variants"
-msgstr "Dodaj warianty"
-
-#: manage/templates/manage/products/tabs/_variants.html:99
-msgid "Add variants"
-msgstr "Dodaj warianty"
-
-#: manage/templates/manage/products/tabs/_variants.html:148
+#: manage/templates/manage/products/tabs/_variant_row.html:30
 msgid "Manage"
 msgstr "Zarządzaj"
 
-#: manage/templates/manage/products/tabs/_variants.html:151
+#: manage/templates/manage/products/tabs/_variant_row.html:33
 msgid "View product"
 msgstr "Zobacz produkt"
 
-#: manage/templates/manage/products/tabs/_variants.html:192
+#: manage/templates/manage/products/tabs/_variants.html:17
+msgid "Local properties"
+msgstr "Lokalne cechy"
+
+#: manage/templates/manage/products/tabs/_variants.html:20
+msgid "New property name"
+msgstr "Nazwa nowej cechy"
+
+#: manage/templates/manage/products/tabs/_variants.html:21
+msgid "Add property"
+msgstr "Dodaj cechę"
+
+#: manage/templates/manage/products/tabs/_variants.html:32
+msgid "Add Variants"
+msgstr "Dodaj warianty"
+
+#: manage/templates/manage/products/tabs/_variants.html:54
+msgid "Add variants"
+msgstr "Dodaj warianty"
+
+#: manage/templates/manage/products/tabs/_variants.html:92
 msgid "No variants"
 msgstr "Brak wariantów"
 
-#: manage/templates/manage/products/tabs/_variants.html:216
-msgid "Change category variant"
-msgstr "Wariant kategorii"
-
-#: manage/templates/manage/products/tabs/_variants.html:222
+#: manage/templates/manage/products/tabs/_variants.html:104
 msgid "Display type"
 msgstr "Sposób wyświetlania"
 
-#: manage/templates/manage/products/tabs/_variants.html:227
-msgid "Change variant display type"
-msgstr "Zmień sposób wyświetlania wariantu"
+#: manage/templates/manage/products/tabs/_variants.html:125
+#, fuzzy
+#| msgid "Save and delete"
+msgid "Saving deletes:"
+msgstr "Zapisz i usuń"
+
+#: manage/templates/manage/products/tabs/_variants_local_property.html:9
+#, python-format
+msgid "Property „%(name)s“ and its options"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_variants_local_property.html:16
+#, fuzzy
+#| msgid "Move criterion (Alt+Arrow up/down)"
+msgid "Move property (Alt+Arrow up/down)"
+msgstr "Przenieś kryterium (Alt+strzałka w górę/w dół)"
+
+#: manage/templates/manage/products/tabs/_variants_local_property.html:21
+#, fuzzy
+#| msgid "New property name"
+msgid "Property name"
+msgstr "Nazwa nowej cechy"
+
+#: manage/templates/manage/products/tabs/_variants_local_property.html:44
+#: manage/templates/manage/products/tabs/_variants_local_property.html:45
+msgid "Comma separated option names"
+msgstr "Nazwy opcji oddzielone przecinkami"
+
+#: manage/templates/manage/products/tabs/_variants_local_property.html:46
+msgid "Add option"
+msgstr "Dodaj opcję"
+
+#: manage/templates/manage/products/tabs/_variants_local_property_option.html:9
+#, python-format
+msgid "Option „%(name)s“ of „%(property)s“"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_variants_local_property_option.html:21
+#, fuzzy
+#| msgid "Move criterion (Alt+Arrow up/down)"
+msgid "Move option (Alt+Arrow up/down)"
+msgstr "Przenieś kryterium (Alt+strzałka w górę/w dół)"
 
 #: manage/templates/manage/properties/add_property.html:4
 #: manage/templates/manage/properties/add_property.html:15
@@ -4537,6 +4545,10 @@ msgstr "Zapisz opcję"
 #: manage/templates/manage/properties/property.html:286
 msgid "Delete option"
 msgstr "Usuń opcję"
+
+#: manage/templates/manage/properties/property.html:288
+msgid "Do you really want to delete this option?"
+msgstr "Czy na pewno chcesz usunąć tę opcję?"
 
 #: manage/templates/manage/properties/property.html:299
 msgid "No options defined yet. Add options above."
@@ -5090,6 +5102,10 @@ msgid_plural "%(counter)s of them have already been used."
 msgstr[0] "Usunięte kupony: %(count)d."
 msgstr[1] "Usunięte kupony: %(count)d."
 msgstr[2] "Usunięte kupony: %(count)d."
+
+#: manage/templates/manage/voucher/delete_vouchers.html:23
+msgid "Delete"
+msgstr "Usuń"
 
 #: manage/templates/manage/voucher/delete_vouchers.html:31
 #, fuzzy
@@ -5876,12 +5892,6 @@ msgid ""
 msgstr ""
 "Wpisz URL (https://…), ścieżkę w sklepie (/page/…) lub \"mailto:\" z adresem."
 
-#~ msgid "Do you really want to resend this order?"
-#~ msgstr "Czy na pewno chcesz ponownie wysłać to zamówienie?"
-
-#~ msgid "Do you really want to delete the selected vouchers?"
-#~ msgstr "Czy na pewno chcesz usunąć zaznaczone kupony?"
-
 #~ msgid "Images have been deleted."
 #~ msgstr "Obrazy zostały usunięte."
 
@@ -5911,6 +5921,57 @@ msgstr ""
 
 #~ msgid "Delete Selected Files"
 #~ msgstr "Usuń zaznaczone pliki"
+
+#~ msgid "Variants have been deleted."
+#~ msgstr "Warianty zostały usunięte."
+
+#~ msgid "Sub type has been saved."
+#~ msgstr "Podtyp został zapisany."
+
+#~ msgid "Category variant has been saved."
+#~ msgstr "Dane wariantu kategorii zostały zapisane."
+
+#~ msgid "Variants have been added."
+#~ msgstr "Warianty zostały dodane."
+
+#~ msgid "Property has been added."
+#~ msgstr "Cecha została dodana."
+
+#~ msgid "Invalid data. Correct it and try again."
+#~ msgstr "Nieprawidłowe dane. Popraw je i spróbuj ponownie"
+
+#~ msgid "Invalid property."
+#~ msgstr "Nieprawidłowa cecha."
+
+#~ msgid "Option has been deleted."
+#~ msgstr "Opcja została usunięta."
+
+#~ msgid "Please go to the variants to assign property values."
+#~ msgstr "Proszę przejść do Wariantów aby przypisać im wartości cech."
+
+#~ msgid "Up"
+#~ msgstr "W górę"
+
+#~ msgid "Down"
+#~ msgstr "W dół"
+
+#~ msgid "Do you really want to delete this property and all its options?"
+#~ msgstr "Czy na pewno chcesz usunąć tę cechę i wszystkie jej opcje?"
+
+#~ msgid "No options."
+#~ msgstr "Brak opcji."
+
+#~ msgid "Change category variant"
+#~ msgstr "Wariant kategorii"
+
+#~ msgid "Change variant display type"
+#~ msgstr "Zmień sposób wyświetlania wariantu"
+
+#~ msgid "Do you really want to resend this order?"
+#~ msgstr "Czy na pewno chcesz ponownie wysłać to zamówienie?"
+
+#~ msgid "Do you really want to delete the selected vouchers?"
+#~ msgstr "Czy na pewno chcesz usunąć zaznaczone kupony?"
 
 #~ msgid "Save"
 #~ msgstr "Zapisz"

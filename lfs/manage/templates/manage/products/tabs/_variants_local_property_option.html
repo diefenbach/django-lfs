@@ -1,0 +1,40 @@
+{% load i18n %}
+{% comment %}
+One option of a local property on the Variants tab (_variants_local_property_body.html, products.js). A stored one is
+"option" of the property with the key "key"; a new one (new, in the template of new rows) has the key "__key__" and
+its name and property in the hidden inputs, which products.js fills. The checkbox "local_property_option" sends the
+key in the order of the rows.
+{% endcomment %}
+<tr data-sort-item="option-{% if new %}__property__{% else %}{{ key }}{% endif %}" data-removable
+    {% if new %}data-new{% else %}data-remove-label="{% blocktrans with name=option.name property=prop.name %}Option „{{ name }}“ of „{{ property }}“{% endblocktrans %}"{% endif %}>
+    <td class="ps-2" style="width: 2rem;">
+        <input type="checkbox" name="local_property_option" value="{% if new %}__key__{% else %}{{ option.id }}{% endif %}" checked hidden>
+        {% if new %}
+            <input type="hidden" name="new_option_name-__key__" value="">
+            <input type="hidden" name="new_option_property-__key__" value="__property__">
+        {% else %}
+            <input type="checkbox" name="remove_local_property_option" value="{{ option.id }}" hidden data-remove-mark>
+        {% endif %}
+        <button type="button" class="btn btn-sm btn-link text-body-secondary p-0" style="cursor: move;"
+                data-sort-handle="option-{% if new %}__property__{% else %}{{ key }}{% endif %}"
+                title="{% trans 'Drag to move, or press Alt+Arrow up/down' %}"
+                aria-label="{% trans 'Move option (Alt+Arrow up/down)' %}">
+            <i class="bi bi-grip-vertical" aria-hidden="true"></i>
+        </button>
+    </td>
+    <td>
+        <span data-removable-name>{% if not new %}{{ option.name }}{% endif %}</span>
+        {% if new %}
+            <span class="badge text-bg-success ms-2">{% trans "New" %}</span>
+        {% else %}
+            <span class="badge text-bg-danger ms-2" data-removed-badge hidden>{% trans "Will be removed" %}</span>
+        {% endif %}
+    </td>
+    <td class="text-end pe-2">
+        <button type="button" class="btn btn-sm btn-link text-danger p-0" data-remove-toggle
+                title="{% trans 'Remove' %}" aria-label="{% trans 'Remove' %}"
+                data-label-undo="{% trans 'Undo' %}">
+            <i class="bi bi-trash" aria-hidden="true"></i>
+        </button>
+    </td>
+</tr>

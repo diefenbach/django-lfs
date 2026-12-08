@@ -1,120 +1,66 @@
 {% load i18n %}
-
+{% comment %}
+The Variants tab (ProductVariantsView). Everything that is edited here is one form (#variants-form) saved by the save
+pill: the order of the local properties and of their options, the variants (fields, order, default) and the display
+settings. Rows are sorted by dragging their handle or with Alt+Arrow up/down; the trash button marks a property, an
+option or a variant "Will be removed" (Undo takes it back), and saving asks in the large modal before it deletes them
+(products.js). "Add property" and "Add option" put new rows into the form (from the templates at the end), "Add
+variants" asks the view for the rows of the new variants (action preview_variants); saving creates them. The fields
+of "Add variants" belong to the empty form #add-variants-form, so they are not part of the saved form.
+{% endcomment %}
 <div class="tab-pane fade show active" id="variants-content" role="tabpanel" aria-labelledby="variants-tab">
+    <form id="variants-form" method="post" class="mb-4">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="save">
 
-    <div class="row g-4 mb-4">
-        <div class="col">
-            <div class="border rounded p-3">
-                <h6 class="mb-3">{% trans "Local properties" %}</h6>
-                <form method="post" class="mb-3">
-                    {% csrf_token %}
-                    <input type="hidden" name="action" value="add_local_property">
-                    <div class="mb-2">
-                        <input type="text" class="form-control" name="name" placeholder="{% trans 'New property name' %}">
-                    </div>
-                    <button class="btn btn-primary" type="submit">{% trans "Add property" %}</button>
-                </form>
+        <section class="border rounded p-3 mb-4" aria-labelledby="local-properties-heading">
+            <h6 class="mb-3" id="local-properties-heading">{% trans "Local properties" %}</h6>
+            <div class="input-group mb-3" style="max-width: 32rem;">
+                <input type="text" class="form-control" data-new-property-name
+                       placeholder="{% trans 'New property name' %}" aria-label="{% trans 'New property name' %}">
+                <button class="btn btn-outline-primary" type="button" data-add-property>{% trans "Add property" %}</button>
+            </div>
 
+            <div data-sortable-list="local-property">
                 {% for lp in local_properties %}
-                    {% with prop=lp.property %}
-                        <div class="d-flex align-items-center justify-content-between mb-2">
-                            <div class="fw-semibold">{{ prop.name }}</div>
-                            <div class="d-flex gap-2">
-                                <form method="post">
-                                    {% csrf_token %}
-                                    <input type="hidden" name="action" value="move_local_property">
-                                    <input type="hidden" name="property_id" value="{{ prop.id }}">
-                                    <input type="hidden" name="direction" value="up">
-                                    <button class="btn btn-sm btn-outline-secondary" type="submit" title="{% trans 'Up' %}">▲</button>
-                                </form>
-                                <form method="post">
-                                    {% csrf_token %}
-                                    <input type="hidden" name="action" value="move_local_property">
-                                    <input type="hidden" name="property_id" value="{{ prop.id }}">
-                                    <input type="hidden" name="direction" value="down">
-                                    <button class="btn btn-sm btn-outline-secondary" type="submit" title="{% trans 'Down' %}">▼</button>
-                                </form>
-                                <form method="post" onsubmit="return confirm('{% trans 'Do you really want to delete this property and all its options?' %}')">
-                                    {% csrf_token %}
-                                    <input type="hidden" name="action" value="delete_local_property">
-                                    <input type="hidden" name="property_id" value="{{ prop.id }}">
-                                    <button class="btn btn-sm btn-outline-danger" type="submit" title="{% trans 'Delete' %}">✕</button>
-                                </form>
-                            </div>
-                        </div>
-                        <div class="ms-2 mb-3">
-                            {% for option in prop.options.all %}
-                                <div class="d-flex align-items-center gap-2 mb-1">
-                                    <span>{{ option.name }}</span>
-                                    <form method="post" onsubmit="return confirm('{% trans 'Do you really want to delete this option?' %}')">
-                                        {% csrf_token %}
-                                        <input type="hidden" name="action" value="delete_local_property_option">
-                                        <input type="hidden" name="option_id" value="{{ option.id }}">
-                                        <button class="btn btn-xs btn-outline-danger" type="submit">{% trans 'Delete' %}</button>
-                                    </form>
-                                </div>
-                            {% empty %}
-                                <div class="text-muted small">{% trans "No options." %}</div>
-                            {% endfor %}
-                            <form method="post" class="mt-2">
-                                {% csrf_token %}
-                                <input type="hidden" name="action" value="add_local_property_option">
-                                <input type="hidden" name="property_id" value="{{ prop.id }}">
-                                <div class="input-group input-group-sm">
-                                    <input type="text" class="form-control" name="option_names" placeholder="{% trans 'Comma separated option names' %}">
-                                    <button class="btn btn-outline-primary" type="submit">{% trans 'Add option' %}</button>
-                                </div>
-                            </form>
+                    {% include "manage/products/tabs/_variants_local_property.html" with prop=lp.property key=lp.property.id %}
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="border rounded p-3 mb-4" aria-labelledby="add-variants-heading">
+            <h6 class="mb-3" id="add-variants-heading">{% trans "Add Variants" %}</h6>
+            <div class="row g-2">
+                {% for pd in all_properties %}
+                    {% with prop=pd.property pg=pd.property_group %}
+                        <div class="col-12 col-md-6">
+                            <label class="form-label small">{% if pg %}[{{ pg.name }}]{% endif %} {{ prop.name }}</label>
+                            <select class="form-select form-select-sm" form="add-variants-form"
+                                    name="property_{% if pg %}{{ pg.id }}{% else %}0{% endif %}_{{ prop.id }}">
+                                <option value="all">{% trans "All" %}</option>
+                                <option value="">---</option>
+                                {% for opt in prop.options.all %}
+                                    <option value="{{ opt.id }}">{{ opt.name }}</option>
+                                {% endfor %}
+                            </select>
                         </div>
                     {% endwith %}
                 {% endfor %}
             </div>
-        </div>
-    </div>
-
-    <div class="row g-4 mb-4">
-        <div class="col-12">
-            <div class="border rounded p-3">
-                <h6 class="mb-3">{% trans "Add Variants" %}</h6>
-                <form method="post">
-                    {% csrf_token %}
-                    <input type="hidden" name="action" value="add_variants">
-                    <div class="row g-2">
-                        {% for pd in all_properties %}
-                            {% with prop=pd.property pg=pd.property_group %}
-                                <div class="col-12 col-md-6">
-                                    <label class="form-label small">{% if pg %}[{{ pg.name }}]{% endif %} {{ prop.name }}</label>
-                                    <select class="form-select form-select-sm" name="property_{% if pg %}{{ pg.id }}{% else %}0{% endif %}_{{ prop.id }}">
-                                        <option value="all">{% trans "All" %}</option>
-                                        <option value="">---</option>
-                                        {% for opt in prop.options.all %}
-                                            <option value="{{ opt.id }}">{{ opt.name }}</option>
-                                        {% endfor %}
-                                    </select>
-                                </div>
-                            {% endwith %}
-                        {% endfor %}
-                    </div>
-                    <div class="mt-2">
-                        <button type="submit" class="btn btn-primary">{% trans "Add variants" %}</button>
-                    </div>
-                </form>
+            <div class="mt-2">
+                <button type="button" class="btn btn-outline-primary"
+                        hx-post="{{ request.path }}" hx-vals='{"action": "preview_variants"}'
+                        hx-include="#add-variants-form, #variants-rows [name^='new_variant_options-']"
+                        hx-target="#variants-rows" hx-swap="beforeend">{% trans "Add variants" %}</button>
             </div>
-        </div>
-    </div>
+        </section>
 
-    <form method="post" class="mb-4">
-        {% csrf_token %}
-        <input type="hidden" name="action" value="update">
-        <div class="form-group">
-            <div class="table-responsive border rounded p-3">
-            <table class="table table-sm align-middle">
+        <div class="table-responsive border rounded p-3 mb-4">
+            <table class="table table-sm align-middle mb-0">
                 <thead>
                     <tr>
-                        <th style="width:2rem;">
-                            <input type="checkbox" class="form-check-input select-all-variants" />
-                        </th>
-                        <th style="width:6rem;">{% trans "Position" %}</th>
+                        <th style="width:2rem;"></th>
+                        <th style="width:3rem;"></th>
                         <th style="width:5rem;">
                             <input type="checkbox" class="form-check-input select-all-active" />
                             {% trans "Active" %}
@@ -136,97 +82,54 @@
                             {% trans "Price" %}
                         </th>
                         <th style="width:6rem;">{% trans "Default" %}</th>
+                        <th style="width:2rem;"></th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody class="variants" id="variants-rows" data-sortable-list="variant">
                     {% for v in variants %}
-                        <tr>
-                            <td>
-                                <div class="d-flex align-items-center gap-2">
-                                    <input type="hidden" name="variant-{{ v.id }}" value="1">
-                                    <input type="checkbox" class="form-check-input select-variant" name="delete-{{ v.id }}" form="variants-delete-form">
-                                    <a href="{% url 'lfs_manage_product_data' id=v.id %}" class="small" title="{% trans 'Manage' %}" aria-label="{% trans 'Manage' %}">
-                                        <i class="bi bi-pencil"></i>
-                                    </a>
-                                    <a href="{% url 'lfs_manage_product_data' id=v.id %}?view=1" class="small" title="{% trans 'View product' %}" aria-label="{% trans 'View product' %}">
-                                        <i class="bi bi-box-arrow-up-right"></i>
-                                    </a>
-                                </div>
-                            </td>
-                            <td><input type="number" class="form-control form-control-sm" name="position-{{ v.id }}" value="{{ v.position }}"></td>
-                            <td><input type="checkbox" class="form-check-input select-active" name="active-{{ v.id }}" {% if v.active %}checked{% endif %}></td>
-                            <td><input type="text" class="form-control form-control-sm" name="slug-{{ v.id }}" value="{{ v.slug }}"></td>
-                            <td>
-                                <div class="input-group input-group-sm">
-                                    <div class="input-group-text"><input class="form-check-input mt-0 select-sku" type="checkbox" name="active_sku-{{ v.id }}" {% if v.active_sku %}checked{% endif %}></div>
-                                    <input type="text" class="form-control" name="sku-{{ v.id }}" value="{{ v.sku }}">
-                                </div>
-                            </td>
-                            <td>
-                                <div class="input-group input-group-sm">
-                                    <div class="input-group-text"><input class="form-check-input mt-0 select-name" type="checkbox" name="active_name-{{ v.id }}" {% if v.active_name %}checked{% endif %}></div>
-                                    <input type="text" class="form-control" name="name-{{ v.id }}" value="{{ v.name }}">
-                                </div>
-                            </td>
-                            {% for prop in v.properties %}
-                                <td>
-                                    <select class="form-select form-select-sm" name="property-{{ v.id }}|{{ prop.property_group_id }}|{{ prop.id }}">
-                                        <option value=""></option>
-                                        {% for opt in prop.options %}
-                                            <option value="{{ opt.id }}" {% if opt.selected %}selected{% endif %}>{{ opt.name }}</option>
-                                        {% endfor %}
-                                    </select>
-                                </td>
-                            {% endfor %}
-                            <td>
-                                <div class="input-group input-group-sm">
-                                    <div class="input-group-text"><input class="form-check-input mt-0 select-price" type="checkbox" name="active_price-{{ v.id }}" {% if v.active_price %}checked{% endif %}></div>
-                                    <input type="text" class="form-control" name="price-{{ v.id }}" value="{{ v.price }}">
-                                </div>
-                            </td>
-
-
-                            <td class="text-center"><input type="radio" class="form-check-input" name="default_variant" value="{{ v.id }}" {% if default_variant_form.instance.default_variant.id == v.id %}checked{% endif %}></td>
-                        </tr>
+                        {% include "manage/products/tabs/_variant_row.html" %}
                     {% empty %}
-                        <tr><td colspan="{{ variant_columns }}" class="text-muted">{% trans "No variants" %}</td></tr>
+                        <tr data-empty-row><td colspan="{{ variant_columns }}" class="text-muted">{% trans "No variants" %}</td></tr>
                     {% endfor %}
                 </tbody>
             </table>
-            <div class="d-flex gap-2">
-                <button type="submit" class="btn btn-primary">{% translate "Save" context "button" %}</button>
-                <button type="submit" class="btn btn-outline-danger" form="variants-delete-form">{% trans "Delete selected" %}</button>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <label class="form-label" for="{{ category_variant_form.category_variant.id_for_label }}">{% trans "Category variant" %}</label>
+                {{ category_variant_form.category_variant }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="{{ display_type_form.variants_display_type.id_for_label }}">{% trans "Display type" %}</label>
+                {{ display_type_form.variants_display_type }}
             </div>
         </div>
+
+        {% include "manage/snippets/save_pill.html" %}
     </form>
 
-    <form id="variants-delete-form" method="post">
-        {% csrf_token %}
-        <input type="hidden" name="action" value="delete">
-    </form>
+    {# The fields of Add variants point here with the form attribute, so they are not part of the saved form. #}
+    <form id="add-variants-form"></form>
 
-    <div class="row g-4 mt-4">
-        <div class="col-md-6">
-            <div class="border rounded p-3">
-                <h6 class="mb-3">{% trans "Category variant" %}</h6>
-                <form method="post">
-                    {% csrf_token %}
-                    <input type="hidden" name="action" value="update_category_variant">
-                    <div class="mb-2">{{ category_variant_form.category_variant }}</div>
-                    <button class="btn btn-outline-secondary" type="submit">{% trans "Change category variant" %}</button>
-                </form>
-            </div>
+    {# New rows, filled in by products.js: "__key__" becomes the row's key ("new-<n>"). #}
+    <template id="variants-new-property">
+        {% include "manage/products/tabs/_variants_local_property.html" with new=True key="__key__" %}
+    </template>
+    <template id="variants-new-option">
+        {% include "manage/products/tabs/_variants_local_property_option.html" with new=True %}
+    </template>
+
+    {# The body of the large modal that confirms saving while things are marked for removal (products.js). #}
+    <template id="variants-remove-confirm">
+        <p>{% trans "Saving deletes:" %}</p>
+        <ul data-remove-list></ul>
+        <div class="d-flex justify-content-start gap-2">
+            <button type="submit" form="variants-form" name="confirmed" value="1" class="btn btn-danger" data-bs-dismiss="modal">
+                <i class="bi bi-save me-1" aria-hidden="true"></i>{% trans "Save and remove" %}
+            </button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
         </div>
-        <div class="col-md-6">
-            <div class="border rounded p-3">
-                <h6 class="mb-3">{% trans "Display type" %}</h6>
-                <form method="post">
-                    {% csrf_token %}
-                    <input type="hidden" name="action" value="edit_sub_type">
-                    <div class="mb-2">{{ display_type_form.variants_display_type }}</div>
-                    <button class="btn btn-outline-secondary" type="submit">{% trans "Change variant display type" %}</button>
-                </form>
-            </div>
-        </div>
-    </div>
+    </template>
+    <span id="variants-remove-confirm-title" hidden>{% trans "Remove" %}</span>
 </div>

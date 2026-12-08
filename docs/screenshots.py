@@ -625,16 +625,29 @@ def create_product_with_variants() -> None:
     client = Client()
     client.login(username="admin", password=PASSWORD)
     url = f"/manage/product/{napkin.id}/variants/"
-    client.post(url, {"action": "add_local_property", "name": "Colour"})
+    colours = ["Sage", "Charcoal", "Natural"]
+    client.post(
+        url,
+        {
+            "action": "save",
+            "local_property": "new-1",
+            "new_property_name-new-1": "Colour",
+            "local_property_option": [f"new-{i}" for i in range(2, 5)],
+            **{f"new_option_name-new-{i}": name for i, name in enumerate(colours, start=2)},
+            **{f"new_option_property-new-{i}": "new-1" for i in range(2, 5)},
+        },
+    )
     colour = Property.objects.get(name="Colour", local=True)
-    options = {
-        "action": "add_local_property_option",
-        "property_id": colour.id,
-        "option_names": "Sage, Charcoal, Natural",
-    }
-    client.post(url, options)
-    # Local properties have no property group; the form names them property_0_<id>.
-    client.post(url, {"action": "add_variants", f"property_0_{colour.id}": "all"})
+    # Local properties have no property group; their options are named 0|<property id>|<option id>.
+    keys = [f"new-{option.id}" for option in colour.options.all()]
+    client.post(
+        url,
+        {
+            "action": "save",
+            "variant": keys,
+            **{f"new_variant_options-new-{o.id}": f"0|{colour.id}|{o.id}" for o in colour.options.all()},
+        },
+    )
     variants = napkin.variants.order_by("variant_position")
     variants.update(active=True)
     napkin.default_variant = variants.first()

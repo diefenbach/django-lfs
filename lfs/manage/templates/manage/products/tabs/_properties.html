@@ -79,9 +79,9 @@ until saved, and saving asks first (ProductPropertyGroupRemoveConfirmView), as i
     {% if has_property_groups and product.is_product_with_variants %}
         <div class="alert alert-info">
             <h5 class="alert-heading">{% trans "Property values" %}</h5>
-            <p class="mb-2">{% trans "Please go to the variants to assign property values." %}</p>
+            <p class="mb-2">{% trans "This product has variants. Enter the values of its properties for each variant, on its tab “Properties”." %}</p>
             <a href="{% url 'lfs_manage_product_variants' product.id %}" class="alert-link">
-                {% trans "Variants" %} <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                {% trans "To the variants" %} <i class="bi bi-arrow-right" aria-hidden="true"></i>
             </a>
         </div>
     {% endif %}
