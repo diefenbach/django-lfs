@@ -1,4 +1,5 @@
 import math
+import uuid
 from typing import Any, Dict, Iterable, List, Optional, Set, Tuple, TypedDict
 from urllib.parse import parse_qs, urlencode, urlparse
 
@@ -9,7 +10,8 @@ from django.db import transaction
 from django.db.models import Count, OuterRef, Q, QuerySet, Subquery
 from django.db.models.functions import Coalesce
 from django.http import Http404, HttpRequest, HttpResponse, HttpResponseBadRequest, HttpResponseRedirect
-from django.shortcuts import get_object_or_404
+from django.shortcuts import get_object_or_404, render
+from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import RedirectView, TemplateView, UpdateView, CreateView, DeleteView, FormView, View
@@ -44,7 +46,6 @@ from lfs.manage.products.tabs import get_product_tab, product_tabs
 from .forms import (
     ProductFilterForm,
     CategoryVariantForm,
-    DefaultVariantForm,
     DisplayTypeForm,
     ProductAddForm,
     ProductDataForm,
@@ -687,6 +688,128 @@ class ProductAttachmentsView(PermissionRequiredMixin, ProductTabMixin, TemplateV
         return self.get(request, *args, **kwargs)
 
 
+def _ids(values: Iterable[str]) -> List[int]:
+    """The integers among ``values`` (posted ids), in their order; others are skipped."""
+    ids = []
+    for value in values:
+        try:
+            ids.append(int(value))
+        except (TypeError, ValueError):
+            continue
+    return ids
+
+
+def _variant_combinations(request: HttpRequest, product: Product) -> List[List[str]]:
+    """The option combinations ("<group id>|<property id>|<option id>", group 0 for a local property) chosen in the
+    "Add variants" fields ``property_<group>_<property>``: one option, "all" of them, or none (left out).
+
+    Raises ValueError for an option that is not one of the property's.
+    """
+    properties = []
+    for pd in product.get_variants_properties():
+        prop = pd["property"]
+        pg = pd["property_group"]
+        pg_id = pg.pk if pg else 0  # the form names local properties property_0_<id>
+        val = request.POST.get(f"property_{pg_id}_{prop.id}")
+        if val == "all":
+            properties.append(
+                [f"{pg_id}|{prop.id}|{option.id}" for option in PropertyOption.objects.filter(property=prop.id)]
+            )
+        elif val in (None, ""):
+            continue
+        else:
+            try:
+                option = prop.options.get(pk=int(val))
+            except (ValueError, PropertyOption.DoesNotExist):
+                raise ValueError(val)
+            properties.append([f"{pg_id}|{prop.id}|{option.id}"])
+    return list(manage_utils.cartesian_product(*properties)) if properties else []
+
+
+def _variant_option_items(product: Product) -> Set[str]:
+    """Every "<group id>|<property id>|<option id>" a variant of ``product`` can have (see ``_variant_combinations``)."""
+    items = set()
+    for pd in product.get_variants_properties():
+        pg_id = pd["property_group"].pk if pd["property_group"] else 0
+        for option_id in pd["property"].options.values_list("pk", flat=True):
+            items.add(f"{pg_id}|{pd['property'].pk}|{option_id}")
+    return items
+
+
+def _create_variant(product: Product, options: List[str]) -> Product:
+    """Create a variant of ``product`` with the option combination ``options`` (see ``_variant_combinations``): its
+    slug from the option names, the product's price and property groups, and its variant (and filter) values."""
+    position = product.variants.count() + 1
+    pvcf = ProductVariantCreateForm(options=options, product=product, data={"slug": "", "name": ""})
+    pvcf.is_valid()
+    variant = pvcf.save(commit=False)
+    variant.price = product.price
+    variant.sku = f"{product.sku}-{position}"
+    variant.parent = product
+    variant.variant_position = position * 10
+    variant.sub_type = PRODUCT_VARIANT
+    variant.save()
+    for pg in product.property_groups.all():
+        variant.property_groups.add(pg)
+    for item in options:
+        pg_id, prop_id, opt_id = item.split("|")
+        pg_id = None if pg_id == "0" else pg_id
+        ProductPropertyValue.objects.create(
+            product=variant,
+            property_group_id=pg_id,
+            property_id=prop_id,
+            value=opt_id,
+            type=PROPERTY_VALUE_TYPE_VARIANT,
+        )
+        if Property.objects.get(pk=prop_id).filterable:
+            ProductPropertyValue.objects.create(
+                product=variant,
+                property_group_id=pg_id,
+                property_id=prop_id,
+                value=opt_id,
+                type=PROPERTY_VALUE_TYPE_FILTER,
+            )
+    return variant
+
+
+def _options_by_property(props_dicts: List[Dict[str, Any]]) -> Dict[int, Dict[str, Dict[str, Any]]]:
+    """The options of the properties of ``props_dicts`` (``Product.get_variants_properties``) by property id, then by
+    option id (as string), as dicts for the selects of the variants table."""
+    props_options: Dict[int, Dict[str, Dict[str, Any]]] = {}
+    for o in PropertyOption.objects.filter(property__in=[pd["property"] for pd in props_dicts]):
+        props_options.setdefault(o.property_id, {})[str(o.pk)] = {"id": o.pk, "name": o.name, "selected": False}
+    return props_options
+
+
+def _property_columns(
+    props_dicts: List[Dict[str, Any]],
+    props_options: Dict[int, Dict[str, Dict[str, Any]]],
+    selected: Dict[int, Dict[int, str]],
+) -> List[Dict[str, Any]]:
+    """The property columns of one row of the variants table; ``selected`` holds the row's option id by property
+    group id (0 for a local property) and property id."""
+    properties = []
+    for pd in props_dicts:
+        prop = pd["property"]
+        property_group = pd["property_group"]
+        property_group_id = property_group.pk if property_group else 0
+        options = {k: dict(v) for k, v in props_options.get(prop.pk, {}).items()}
+        try:
+            options[str(selected[property_group_id][prop.pk])]["selected"] = True
+        except KeyError:  # no option chosen, or the chosen one is gone
+            pass
+        properties.append(
+            {
+                "id": prop.pk,
+                "name": prop.name,
+                "options": options.values(),
+                "property_group_id": property_group_id,
+                "property_group": property_group,
+            }
+        )
+    return properties
+
+
 class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView):
     """The variants tab of a product: its variants, the properties they vary by, and its local properties."""
 
@@ -695,43 +818,194 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
     permission_required = "core.manage_shop"
 
     def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
-        """Run the posted ``action`` on the product and show the tab again.
+        """Run the posted ``action``: ``save`` (the save pill, see ``_save``), ``preview_variants`` (the rows of
+        "Add variants", see ``_preview_variants``) or ``update_property_groups``; anything else shows the tab again.
 
         Actions reach only the product's own variants, its local properties and their options; ids of other objects
-        are skipped, or answered with an error message where a single object is addressed.
+        are skipped.
         """
         product = self.get_product()
         action = request.POST.get("action")
 
-        if action == "delete":
-            # delete selected variants
-            to_delete = []
-            for key in request.POST.keys():
-                if key.startswith("delete-"):
-                    try:
-                        to_delete.append(int(key.split("-", 1)[1]))
-                    except ValueError:
-                        continue
-            for v in product.variants.filter(pk__in=to_delete):
-                if product.default_variant_id == v.id:
-                    product.default_variant = None
-                    product.save()
-                v.delete()
-            messages.success(self.request, _("Variants have been deleted."))
+        if action == "save":
+            return self._save(request, product, *args, **kwargs)
+
+        if action == "update_property_groups":
+            selected_group_ids = request.POST.getlist("selected-property-groups")
+            # assign/remove m2m
+            for pg in PropertyGroup.objects.all():
+                if str(pg.id) in selected_group_ids:
+                    if not pg.products.filter(pk=product.pk).exists():
+                        pg.products.add(product.pk)
+                else:
+                    if pg.products.filter(pk=product.pk).exists():
+                        pg.products.remove(product.pk)
+                        product_removed_property_group.send(sender=pg, product=product)
+            update_product_cache(product)
+            messages.success(self.request, _("Property groups have been updated."))
             return self.get(request, *args, **kwargs)
 
-        if action == "update":
-            # update variants
+        if action == "preview_variants":
+            return self._preview_variants(request, product)
+
+        return self.get(request, *args, **kwargs)
+
+    def _preview_variants(self, request: HttpRequest, product: Product) -> HttpResponse:
+        """Render the rows of the variants the chosen options (``property_<group>_<property>``: an option id, "all" or
+        empty) would add, without creating them; combinations of a stored variant or of a row already on the page
+        (``new_variant_options-<key>``) are left out. Saving the tab creates them (see ``_save``)."""
+        try:
+            combinations = _variant_combinations(request, product)
+        except ValueError:
+            messages.error(request, _("Invalid option."))
+            combinations = []
+        staged = {value for key, value in request.POST.items() if key.startswith("new_variant_options-") and value}
+        props_dicts = product.get_variants_properties()
+        props_options = _options_by_property(props_dicts)
+        number = product.variants.count() + len(staged)
+        rows = []
+        for options in combinations:
+            # Sorted, local properties first, as the slug always named them (Product.get_variant sorted them).
+            options = sorted(options)
+            options_key = ",".join(options)
+            if options_key in staged or product.has_variant(list(options), only_active=False):
+                continue
+            staged.add(options_key)
+            number += 1
+            selected: Dict[int, Dict[int, str]] = {}
+            for item in options:
+                pg_id, prop_id, opt_id = item.split("|")
+                selected.setdefault(int(pg_id), {})[int(prop_id)] = opt_id
+            rows.append(
+                {
+                    "id": f"new-{uuid.uuid4().hex[:8]}",
+                    "new": True,
+                    "options_key": options_key,
+                    "active": False,
+                    "slug": ProductVariantCreateForm(options=options, product=product).prepare_slug(""),
+                    "sku": f"{product.sku}-{number}",
+                    "name": "",
+                    "price": product.price,
+                    "active_price": False,
+                    "active_sku": False,
+                    "active_name": False,
+                    "properties": _property_columns(props_dicts, props_options, selected),
+                }
+            )
+        if rows:
+            return render(request, "manage/products/tabs/_variant_rows.html", {"variants": rows})
+        # Nothing to add: the answer is only the message, at the end of the page.
+        if combinations or not list(messages.get_messages(request)):
+            messages.info(request, _("No variants have been added."))
+        response = HttpResponse(render_to_string("manage/snippets/messages.html", request=request))
+        response["HX-Retarget"] = "body"
+        response["HX-Reswap"] = "beforeend"
+        return response
+
+    def _save(self, request: HttpRequest, product: Product, *args: Any, **kwargs: Any) -> HttpResponse:
+        """Save everything the tab's save pill holds, in one go: the variants (fields, order, and those marked for
+        removal), the local properties and their options (order, and those marked for removal), the default variant,
+        the category variant and the display type. Properties, options and variants added on the page (keys
+        ``new-<...>``) are created, all in one transaction; then the tab is loaded again.
+
+        Removing variants, local properties or options must be ``confirmed``; without it nothing is saved and the tab
+        is shown with an error message.
+        """
+        local_rels = list(
+            ProductsPropertiesRelation.objects.filter(product=product, property__local=True).select_related("property")
+        )
+        removed_property_ids = _ids(request.POST.getlist("remove_local_property"))
+        removed_properties = [rel.property for rel in local_rels if rel.property_id in removed_property_ids]
+        removed_options = PropertyOption.objects.filter(
+            pk__in=_ids(request.POST.getlist("remove_local_property_option")),
+            property__in=[rel.property for rel in local_rels],
+        ).exclude(property__in=removed_properties)
+        removed_variant_ids = _ids(request.POST.getlist("remove_variant"))
+        removed_variants = product.variants.filter(pk__in=removed_variant_ids)
+
+        if (removed_properties or removed_options.exists() or removed_variants.exists()) and not request.POST.get(
+            "confirmed"
+        ):
+            messages.error(request, _("Removing must be confirmed. Nothing has been saved."))
+            return self.get(request, *args, **kwargs)
+
+        with transaction.atomic():
+            if removed_variants.filter(pk=product.default_variant_id).exists():
+                product.default_variant = None
+                product.save()
+            for variant in removed_variants:
+                variant.delete()
+            removed_options.delete()
+            for prop in removed_properties:
+                prop.delete()
+
+            # The properties and options in the order of their rows; new ones (keys "new-<n>", added on the page)
+            # are created here.
+            local_ids = {rel.property_id: rel for rel in local_rels}
+            properties: Dict[str, Property] = {}
+            position = 0
+            for key in request.POST.getlist("local_property"):
+                if key.startswith("new-"):
+                    name = (request.POST.get(f"new_property_name-{key}") or "").strip()
+                    if not name:
+                        continue
+                    prop = Property.objects.create(
+                        name=name, title=name, type=PROPERTY_SELECT_FIELD, local=True, filterable=False
+                    )
+                    ProductsPropertiesRelation.objects.create(product=product, property=prop, position=position)
+                    properties[key] = prop
+                    position += 1
+                    continue
+                pk = _ids([key])
+                if not pk or pk[0] not in local_ids or pk[0] in removed_property_ids:
+                    continue
+                rel = local_ids[pk[0]]
+                properties[key] = rel.property
+                if rel.position != position:
+                    rel.position = position
+                    rel.save()
+                position += 1
+
+            for position, key in enumerate(request.POST.getlist("local_property_option")):
+                if key.startswith("new-"):
+                    name = (request.POST.get(f"new_option_name-{key}") or "").strip()
+                    prop = properties.get(request.POST.get(f"new_option_property-{key}", ""))
+                    if name and prop is not None:
+                        PropertyOption.objects.create(property=prop, name=name, position=position)
+                    continue
+                PropertyOption.objects.filter(pk__in=_ids([key]), property__in=properties.values()).exclude(
+                    position=position
+                ).update(position=position)
+
+            # The variants by the key of their rows: stored ones by id, new ones ("new-<...>", added by
+            # _preview_variants) are created here.
+            # Combinations that are not the product's (a crafted form) or that a variant has by now are skipped.
+            rows: Dict[str, Product] = {str(v.pk): v for v in product.variants.exclude(pk__in=removed_variant_ids)}
+            option_items = _variant_option_items(product)
+            for key in request.POST.getlist("variant"):
+                if key.startswith("new-"):
+                    options = [o for o in request.POST.get(f"new_variant_options-{key}", "").split(",") if o]
+                    properties_of_options = [o.rsplit("|", 1)[0] for o in options]
+                    if (
+                        options
+                        and set(options) <= option_items
+                        and len(set(properties_of_options)) == len(options)
+                        and not product.has_variant(list(options), only_active=False)
+                    ):
+                        rows[key] = _create_variant(product, options)
+
+            # the variants in the order of their rows
+            for i, key in enumerate(request.POST.getlist("variant")):
+                if key in rows:
+                    Product.objects.filter(pk=rows[key].pk).update(variant_position=(i + 1) * 10)
+
+            # the fields of the variants
             for key in request.POST.keys():
                 if key.startswith("variant-"):
-                    try:
-                        vid = int(key.split("-", 1)[1])
-                    except ValueError:
+                    vid = key.split("-", 1)[1]
+                    if vid not in rows:
                         continue
-                    try:
-                        variant = product.variants.get(pk=vid)
-                    except Product.DoesNotExist:
-                        continue
+                    variant = Product.objects.get(pk=rows[vid].pk)
 
                     # fields
                     slug = request.POST.get(f"slug-{vid}")
@@ -758,12 +1032,6 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
                     variant.active_sku = bool(request.POST.get(f"active_sku-{vid}"))
                     variant.active_name = bool(request.POST.get(f"active_name-{vid}"))
 
-                    pos = request.POST.get(f"position-{vid}")
-                    try:
-                        variant.variant_position = int(pos)
-                    except (TypeError, ValueError):
-                        pass
-
                     price_val = request.POST.get(f"price-{vid}")
                     if price_val is not None:
                         try:
@@ -775,12 +1043,9 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
 
             # default variant
             dv = request.POST.get("default_variant")
-            if dv:
-                try:
-                    product.default_variant = product.variants.get(pk=int(dv))
-                    product.save()
-                except (TypeError, ValueError, Product.DoesNotExist):
-                    pass
+            if dv in rows:
+                product.default_variant = rows[dv]
+                product.save()
 
             # update property values for variants
             for key, value in request.POST.items():
@@ -788,16 +1053,14 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
                     try:
                         temp = key.split("-", 1)[1]
                         variant_id, property_group_id, property_id = temp.split("|")
-                        variant_id = int(variant_id)
                         property_group_id = int(property_group_id) or None  # 0 means a local property
                         property_id = int(property_id)
                     except ValueError:
                         continue
 
-                    try:
-                        variant = product.variants.get(pk=variant_id)
-                    except Product.DoesNotExist:
+                    if variant_id not in rows:
                         continue
+                    variant = rows[variant_id]
 
                     try:
                         prop = Property.objects.get(pk=property_id)
@@ -853,220 +1116,24 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
                         ppv.delete()
                         ppv_filterables.delete()
 
-            # normalize positions
-            for i, variant in enumerate(product.variants.order_by("variant_position", "pk")):
-                variant.variant_position = (i + 1) * 10
-                variant.save()
-
-            product_changed.send(product)
-            messages.success(self.request, _("Variants have been saved."))
-            return self.get(request, *args, **kwargs)
-
-        if action == "edit_sub_type":
-            form = DisplayTypeForm(instance=product, data=request.POST)
-            if form.is_valid():
-                product.variants_display_type = form.cleaned_data.get(
-                    "variants_display_type", product.variants_display_type
-                )
+            display_type_form = DisplayTypeForm(instance=product, data=request.POST)
+            if display_type_form.is_valid():
+                product.variants_display_type = display_type_form.cleaned_data["variants_display_type"]
                 product.save()
-                product_changed.send(product)
-                messages.success(self.request, _("Sub type has been saved."))
-            return self.get(request, *args, **kwargs)
+            category_variant_form = CategoryVariantForm(instance=product, data=request.POST)
+            if category_variant_form.is_valid():
+                category_variant_form.save()
 
-        if action == "update_category_variant":
-            form = CategoryVariantForm(instance=product, data=request.POST)
-            if form.is_valid():
-                form.save()
-                product_changed.send(product)
-                messages.success(self.request, _("Category variant has been saved."))
-            return self.get(request, *args, **kwargs)
-
-        if action == "update_property_groups":
-            selected_group_ids = request.POST.getlist("selected-property-groups")
-            # assign/remove m2m
-            for pg in PropertyGroup.objects.all():
-                if str(pg.id) in selected_group_ids:
-                    if not pg.products.filter(pk=product.pk).exists():
-                        pg.products.add(product.pk)
-                else:
-                    if pg.products.filter(pk=product.pk).exists():
-                        pg.products.remove(product.pk)
-                        product_removed_property_group.send(sender=pg, product=product)
-            update_product_cache(product)
-            messages.success(self.request, _("Property groups have been updated."))
-            return self.get(request, *args, **kwargs)
-
-        if action == "add_variants":
-            # Build cartesian set from selected property options
-            all_properties = product.get_variants_properties()
-            properties = []
-            for pd in all_properties:
-                prop = pd["property"]
-                pg = pd["property_group"]
-                pg_id = pg.pk if pg else 0  # the form names local properties property_0_<id>
-                key = f"property_{pg_id}_{prop.id}"
-                val = request.POST.get(key)
-                if val == "all":
-                    tmp = []
-                    for option in PropertyOption.objects.filter(property=prop.id):
-                        tmp.append(f"{pg_id}|{prop.id}|{option.id}")
-                    properties.append(tmp)
-                elif val in (None, ""):
-                    continue
-                else:
-                    try:
-                        option = prop.options.get(pk=int(val))
-                    except (ValueError, PropertyOption.DoesNotExist):
-                        messages.error(self.request, _("Invalid option."))
-                        return self.get(request, *args, **kwargs)
-                    properties.append([f"{pg_id}|{prop.id}|{option.id}"])
-
-            added_count = 0
-            variants_count = product.variants.count()
-            for i, options in enumerate(manage_utils.cartesian_product(*properties)) if properties else []:
-                # skip if variant already exists (legacy check)
-                if getattr(product, "has_variant", None) and product.has_variant(options, only_active=False):
-                    continue
-                pvcf = ProductVariantCreateForm(options=options, product=product, data=request.POST)
-                if pvcf.is_valid():
-                    variant = pvcf.save(commit=False)
-                    variant.price = product.price
-                    variant.sku = f"{product.sku}-{variants_count + i + 1}"
-                    variant.parent = product
-                    variant.variant_position = (variants_count + i + 1) * 10
-                    variant.sub_type = PRODUCT_VARIANT
-                    variant.save()
-                    added_count += 1
-                    for pg in product.property_groups.all():
-                        variant.property_groups.add(pg)
-                    for item in options:
-                        pg_id, prop_id, opt_id = item.split("|")
-                        pg_id = None if pg_id == "0" else pg_id
-                        ProductPropertyValue.objects.create(
-                            product=variant,
-                            property_group_id=pg_id,
-                            property_id=prop_id,
-                            value=opt_id,
-                            type=PROPERTY_VALUE_TYPE_VARIANT,
-                        )
-                        if Property.objects.get(pk=prop_id).filterable:
-                            ProductPropertyValue.objects.create(
-                                product=variant,
-                                property_group_id=pg_id,
-                                property_id=prop_id,
-                                value=opt_id,
-                                type=PROPERTY_VALUE_TYPE_FILTER,
-                            )
-            product_changed.send(product)
-            if added_count:
-                messages.success(self.request, _("Variants have been added."))
-            else:
-                messages.info(self.request, _("No variants have been added."))
-            return self.get(request, *args, **kwargs)
-
-        if action == "add_local_property":
-            name = (request.POST.get("name") or "").strip()
-            if name:
-                prop = Property(name=name, title=name, type=PROPERTY_SELECT_FIELD)
-                prop.local = True
-                prop.filterable = False
-                prop.save()
-                ppr = ProductsPropertiesRelation(product=product, property=prop, position=999)
-                ppr.save()
-                # refresh positions
-                for i, ppr in enumerate(product.productsproperties.all()):
-                    ppr.position = i
-                    ppr.save()
-                product_changed.send(product)
-                messages.success(self.request, _("Property has been added."))
-            else:
-                messages.error(self.request, _("Invalid data. Correct it and try again."))
-            return self.get(request, *args, **kwargs)
-
-        if action == "delete_local_property":
-            try:
-                prop = product.properties.get(pk=int(request.POST.get("property_id")), local=True)
-            except (TypeError, ValueError, Property.DoesNotExist):
-                messages.error(self.request, _("Invalid property."))
-                return self.get(request, *args, **kwargs)
-            prop.delete()
-            product_changed.send(product)
-            messages.success(self.request, _("Property has been deleted."))
-            return self.get(request, *args, **kwargs)
-
-        if action == "add_local_property_option":
-            prop_id = request.POST.get("property_id")
-            names = (request.POST.get("option_names") or "").strip()
-            if not prop_id or not names:
-                messages.error(self.request, _("Invalid data. Correct it and try again."))
-                return self.get(request, *args, **kwargs)
-            try:
-                prop = product.properties.get(pk=int(prop_id), local=True)
-            except (ValueError, Property.DoesNotExist):
-                messages.error(self.request, _("Invalid property."))
-                return self.get(request, *args, **kwargs)
-            position = 999
-            for name in [x.strip() for x in names.split(",") if x.strip()]:
-                po = PropertyOption(name=name, property=prop, position=position)
-                po.save()
-                position += 1
-            # normalize positions
-            for i, opt in enumerate(PropertyOption.objects.filter(property=prop).order_by("position", "pk")):
-                opt.position = i
-                opt.save()
-            product_changed.send(product)
-            messages.success(self.request, _("Option has been added."))
-            return self.get(request, *args, **kwargs)
-
-        if action == "delete_local_property_option":
-            try:
-                option = PropertyOption.objects.get(
-                    pk=int(request.POST.get("option_id")), property__in=product.properties.filter(local=True)
-                )
-            except (TypeError, ValueError, PropertyOption.DoesNotExist):
-                messages.error(self.request, _("Invalid option."))
-                return self.get(request, *args, **kwargs)
-            option.delete()
-            product_changed.send(product)
-            messages.success(self.request, _("Option has been deleted."))
-            return self.get(request, *args, **kwargs)
-
-        if action == "move_local_property":
-            direction = request.POST.get("direction")
-            try:
-                ppr = ProductsPropertiesRelation.objects.get(
-                    product=product, property_id=int(request.POST.get("property_id")), property__local=True
-                )
-            except (TypeError, ValueError, ProductsPropertiesRelation.DoesNotExist):
-                messages.error(self.request, _("Invalid property."))
-                return self.get(request, *args, **kwargs)
-            if direction == "up":
-                ppr.position = (ppr.position or 0) - 3
-            else:
-                ppr.position = (ppr.position or 0) + 3
-            ppr.save()
-            # normalize
-            for i, rel in enumerate(
-                ProductsPropertiesRelation.objects.filter(product=product).order_by("position", "pk")
-            ):
-                rel.position = i * 2
-                rel.save()
-            product_changed.send(product)
-            return self.get(request, *args, **kwargs)
-
-        return self.get(request, *args, **kwargs)
+        product_changed.send(product)
+        messages.success(request, _("Variants have been saved."))
+        return HttpResponseRedirect(reverse("lfs_manage_product_variants", kwargs={"id": product.pk}))
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
         ctx = super().get_context_data(**kwargs)
         product = self.get_product()
 
-        # prepare properties and options
         props_dicts = product.get_variants_properties()
-        all_props = [pd["property"] for pd in props_dicts]
-        props_options: Dict[int, Dict[str, Dict[str, Any]]] = {}
-        for o in PropertyOption.objects.filter(property__in=all_props):
-            props_options.setdefault(o.property_id, {})
-            props_options[o.property_id][str(o.pk)] = {"id": o.pk, "name": o.name, "selected": False}
+        props_options = _options_by_property(props_dicts)
 
         # selected options per variant
         product_variants = product.variants.all().order_by("variant_position")
@@ -1086,29 +1153,7 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
 
         variants: List[Dict[str, Any]] = []
         for variant in product_variants:
-            properties = []
-            for pd in props_dicts:
-                prop = pd["property"]
-                property_group = pd["property_group"]
-                property_group_id = property_group.pk if property_group else 0
-
-                options = {k: dict(v) for k, v in props_options.get(prop.pk, {}).items()}
-                try:
-                    sop = selected_options[variant.pk][property_group_id][prop.pk]
-                    options[str(sop)]["selected"] = True
-                except KeyError:  # no option chosen, or the chosen one is gone
-                    pass
-
-                properties.append(
-                    {
-                        "id": prop.pk,
-                        "name": prop.name,
-                        "options": options.values(),
-                        "property_group_id": property_group_id,
-                        "property_group": property_group,
-                    }
-                )
-
+            properties = _property_columns(props_dicts, props_options, selected_options.get(variant.pk, {}))
             variants.append(
                 {
                     "id": variant.id,
@@ -1128,12 +1173,12 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
         ctx.update(
             {
                 "variants": variants,
+                "default_variant_id": product.default_variant_id,
                 "all_properties": props_dicts,
                 "local_properties": product.get_local_properties(),
                 "display_type_form": DisplayTypeForm(instance=product),
-                "default_variant_form": DefaultVariantForm(instance=product),
                 "category_variant_form": CategoryVariantForm(instance=product),
-                "variant_columns": 9 + len(props_dicts),
+                "variant_columns": 10 + len(props_dicts),
                 # Property groups (selection)
                 "shop_property_groups": [
                     {

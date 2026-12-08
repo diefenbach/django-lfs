@@ -616,110 +616,371 @@ class TestAttachmentsTab:
         assert (attachment.title, attachment.position, attachment.description) == ("new.pdf", 10, "new")
 
 
+def local_property(product: Product, name: str, options: tuple[str, ...] = (), position: int = 1) -> Property:
+    """Create a local select property ``name`` of ``product`` with ``options``, in this order."""
+    prop = Property.objects.create(name=name, title=name, type=PROPERTY_SELECT_FIELD, local=True)
+    ProductsPropertiesRelation.objects.create(product=product, property=prop, position=position)
+    for i, option in enumerate(options):
+        PropertyOption.objects.create(name=option, property=prop, position=i)
+    return prop
+
+
+def colour_group(product: Product, *options: str) -> tuple[PropertyGroup, Property]:
+    """Give ``product`` a property group with the variant property "Colour" and its ``options``."""
+    group = PropertyGroup.objects.create(name="Group")
+    colour = Property.objects.create(name="Colour", title="Colour", type=PROPERTY_SELECT_FIELD, variants=True)
+    group.properties.add(colour)
+    for i, option in enumerate(options):
+        PropertyOption.objects.create(name=option, property=colour, position=i)
+    product.property_groups.add(group)
+    return group, colour
+
+
+def variant(product: Product, slug: str, position: int = 10, **fields) -> Product:
+    """Create a variant of ``product``."""
+    return Product.objects.create(
+        slug=slug, parent=product, sub_type=VARIANT, variant_position=position, **{"name": slug, **fields}
+    )
+
+
+def new_rows(html: str) -> dict[str, str]:
+    """Return the new variant rows of a preview answer: their options by row key."""
+    return dict(re.findall(r'name="new_variant_options-(new-[0-9a-f]+)" value="([^"]+)"', html))
+
+
 class TestVariantsTab:
-    def test_deleting_the_default_variant_clears_the_default(self, manager, product):
-        variant = Product.objects.create(name="Variant", slug="variant", parent=product, sub_type=VARIANT)
-        product.default_variant = variant
-        product.save()
+    """Everything the tab changes is saved with action "save" (the save pill): orders, fields, new rows, and the
+    removals, which need "confirmed". "Add variants" only previews the new rows (action "preview_variants")."""
 
-        response = manager.post(url("variants", product), {"action": "delete", f"delete-{variant.id}": "1"})
+    def save(self, manager, product: Product, data: dict) -> HttpResponse:
+        return manager.post(url("variants", product), {"action": "save", **data})
 
-        assert not Product.objects.filter(id=variant.id).exists()
-        product.refresh_from_db()
-        assert product.default_variant_id is None
-        assert messages_of(response) == ["Variants have been deleted."]
+    def preview(self, manager, product: Product, data: dict) -> HttpResponse:
+        return manager.post(url("variants", product), {"action": "preview_variants", **data})
 
-    def test_updating_variants_stores_their_data_and_the_default_variant(self, manager, product):
-        variant = Product.objects.create(name="Variant", slug="variant", sku="VAR001", parent=product, sub_type=VARIANT)
+    def test_saving_stores_the_order_of_the_local_properties(self, manager, product):
+        size = local_property(product, "Size", position=1)
+        weight = local_property(product, "Weight", position=2)
 
-        response = manager.post(
-            url("variants", product),
+        response = self.save(manager, product, {"local_property": [weight.id, size.id]})
+
+        assert [d["property"] for d in product.get_local_properties()] == [weight, size]
+        assert messages_of(response) == ["Variants have been saved."]
+
+    def test_saving_stores_the_order_of_the_options(self, manager, product):
+        size = local_property(product, "Size", ("S", "M", "L"))
+        small, medium, large = size.options.all()
+
+        self.save(
+            manager, product, {"local_property": size.id, "local_property_option": [large.id, small.id, medium.id]}
+        )
+
+        assert [o.name for o in size.options.all()] == ["L", "S", "M"]
+
+    def test_saving_stores_the_order_of_the_variants(self, manager, product):
+        first, second, third = variant(product, "a", 10), variant(product, "b", 20), variant(product, "c", 30)
+
+        self.save(manager, product, {"variant": [third.id, first.id, second.id]})
+
+        assert list(product.variants.order_by("variant_position").values_list("slug", "variant_position")) == [
+            ("c", 10),
+            ("a", 20),
+            ("b", 30),
+        ]
+
+    def test_saving_stores_the_data_of_the_variants_and_the_default_variant(self, manager, product):
+        stored = variant(product, "variant", sku="VAR001")
+
+        response = self.save(
+            manager,
+            product,
             {
-                "action": "update",
-                f"variant-{variant.id}": "1",
-                f"name-{variant.id}": "Updated Variant",
-                f"sku-{variant.id}": "UPD001",
-                f"price-{variant.id}": "15.0",
-                f"active-{variant.id}": "1",
-                f"active_price-{variant.id}": "1",
-                f"active_sku-{variant.id}": "1",
-                f"active_name-{variant.id}": "1",
-                f"position-{variant.id}": "20",
-                "default_variant": str(variant.id),
+                "variant": stored.id,
+                f"variant-{stored.id}": "1",
+                f"name-{stored.id}": "Updated Variant",
+                f"sku-{stored.id}": "UPD001",
+                f"price-{stored.id}": "15.0",
+                f"active-{stored.id}": "1",
+                f"active_price-{stored.id}": "1",
+                f"active_sku-{stored.id}": "1",
+                f"active_name-{stored.id}": "1",
+                "default_variant": str(stored.id),
             },
         )
 
-        variant.refresh_from_db()
-        assert (variant.name, variant.sku, variant.price) == ("Updated Variant", "UPD001", 15.0)
-        assert variant.active and variant.active_price and variant.active_sku and variant.active_name
-        assert variant.variant_position == 10
+        stored.refresh_from_db()
+        assert (stored.name, stored.sku, stored.price) == ("Updated Variant", "UPD001", 15.0)
+        assert stored.active and stored.active_price and stored.active_sku and stored.active_name
         product.refresh_from_db()
-        assert product.default_variant_id == variant.id
+        assert product.default_variant_id == stored.id
         assert messages_of(response) == ["Variants have been saved."]
 
-    def test_adding_variants_creates_one_per_option_with_slug_and_properties(self, manager, product):
-        group = PropertyGroup.objects.create(name="Group")
-        colour = Property.objects.create(name="Colour", title="Colour", type=PROPERTY_SELECT_FIELD, variants=True)
-        group.properties.add(colour)
-        red = PropertyOption.objects.create(name="Red", property=colour)
-        blue = PropertyOption.objects.create(name="Blue", property=colour)
-        product.property_groups.add(group)
+    def test_saving_stores_the_display_type_and_the_category_variant(self, manager, product):
+        stored = variant(product, "variant")
 
-        response = manager.post(
-            url("variants", product), {"action": "add_variants", f"property_{group.id}_{colour.id}": "all"}
-        )
-
-        variants = Product.objects.filter(parent=product).order_by("variant_position")
-        assert [v.slug for v in variants] == [f"{product.slug}-red", f"{product.slug}-blue"]
-        assert [v.sku for v in variants] == [f"{product.sku}-1", f"{product.sku}-2"]
-        values = ProductPropertyValue.objects.filter(product__in=variants, property=colour)
-        assert sorted(v.value for v in values) == sorted([str(red.id), str(blue.id)])
-        assert messages_of(response) == ["Variants have been added."]
-
-    def test_adding_a_variant_of_a_local_property(self, manager, product):
-        """The form names local properties property_0_<id> (no property group)."""
-        size = Property.objects.create(name="Size", title="Size", type=PROPERTY_SELECT_FIELD)
-        medium = PropertyOption.objects.create(name="M", property=size)
-        ProductsPropertiesRelation.objects.create(product=product, property=size, position=1)
-
-        manager.post(url("variants", product), {"action": "add_variants", f"property_0_{size.id}": medium.id})
-
-        variant = Product.objects.get(parent=product)
-        assert variant.slug == f"{product.slug}-m"
-        assert ProductPropertyValue.objects.filter(product=variant, property=size, value=str(medium.id)).exists()
-
-    @pytest.mark.parametrize("option_id", ["abc", "999999"])
-    def test_adding_a_variant_with_an_invalid_option_shows_a_message(self, manager, product, option_id):
-        size = Property.objects.create(name="Size", title="Size", type=PROPERTY_SELECT_FIELD)
-        ProductsPropertiesRelation.objects.create(product=product, property=size, position=1)
-
-        response = manager.post(
-            url("variants", product), {"action": "add_variants", f"property_0_{size.id}": option_id}
-        )
-
-        assert not Product.objects.filter(parent=product).exists()
-        assert messages_of(response) == ["Invalid option."]
-
-    def test_added_variant_gets_a_unique_slug(self, manager, product):
-        group = PropertyGroup.objects.create(name="Group")
-        colour = Property.objects.create(name="Colour", title="Colour", type=PROPERTY_SELECT_FIELD, variants=True)
-        group.properties.add(colour)
-        red = PropertyOption.objects.create(name="Red", property=colour)
-        product.property_groups.add(group)
-        Product.objects.create(name="Taken", slug=f"{product.slug}-red")
-
-        manager.post(
-            url("variants", product), {"action": "add_variants", f"property_{group.id}_{colour.id}": str(red.id)}
-        )
-
-        assert Product.objects.get(parent=product).slug == f"{product.slug}-red-1"
-
-    def test_changing_the_display_type(self, manager, product):
-        response = manager.post(url("variants", product), {"action": "edit_sub_type", "variants_display_type": "1"})
+        self.save(manager, product, {"variants_display_type": "1", "category_variant": str(stored.id)})
 
         product.refresh_from_db()
-        assert product.variants_display_type == 1
-        assert messages_of(response) == ["Sub type has been saved."]
+        assert (product.variants_display_type, product.category_variant) == (1, stored.id)
+
+    def test_saving_creates_new_local_properties_and_options_in_the_order_shown(self, manager, product):
+        size = local_property(product, "Size", ("M",))
+        medium = size.options.get()
+
+        self.save(
+            manager,
+            product,
+            {
+                "local_property": ["new-1", size.id],
+                "new_property_name-new-1": " Colour ",
+                "local_property_option": ["new-2", "new-3", "new-4", medium.id],
+                "new_option_name-new-2": "Red",
+                "new_option_property-new-2": "new-1",
+                "new_option_name-new-3": "Blue",
+                "new_option_property-new-3": "new-1",
+                "new_option_name-new-4": "S",
+                "new_option_property-new-4": size.id,
+            },
+        )
+
+        colour, stored = [d["property"] for d in product.get_local_properties()]
+        assert (colour.name, colour.title, colour.local, colour.filterable) == ("Colour", "Colour", True, False)
+        assert [o.name for o in colour.options.all()] == ["Red", "Blue"]
+        assert stored == size and [o.name for o in size.options.all()] == ["S", "M"]
+
+    def test_saving_skips_new_properties_and_options_without_a_name(self, manager, product):
+        size = local_property(product, "Size")
+
+        self.save(
+            manager,
+            product,
+            {
+                "local_property": ["new-1", size.id],
+                "new_property_name-new-1": "  ",
+                "local_property_option": ["new-2", "new-3"],
+                "new_option_name-new-2": "Red",
+                "new_option_property-new-2": "new-1",
+                "new_option_name-new-3": "",
+                "new_option_property-new-3": size.id,
+            },
+        )
+
+        assert [d["property"] for d in product.get_local_properties()] == [size]
+        assert not PropertyOption.objects.exists()
+
+    def test_preview_shows_the_new_variants_and_creates_nothing(self, manager, product):
+        group, colour = colour_group(product, "Red", "Blue")
+        red, blue = colour.options.all()
+
+        response = self.preview(manager, product, {f"property_{group.id}_{colour.id}": "all"})
+
+        html = response.content.decode()
+        assert sorted(new_rows(html).values()) == sorted(
+            [f"{group.id}|{colour.id}|{red.id}", f"{group.id}|{colour.id}|{blue.id}"]
+        )
+        assert f'value="{product.slug}-red"' in html and f'value="{product.sku}-2"' in html
+        assert not product.variants.exists()
+
+    def test_preview_proposes_a_unique_slug(self, manager, product):
+        group, colour = colour_group(product, "Red")
+        Product.objects.create(name="Taken", slug=f"{product.slug}-red")
+
+        response = self.preview(manager, product, {f"property_{group.id}_{colour.id}": "all"})
+
+        assert f'value="{product.slug}-red-1"' in response.content.decode()
+
+    def test_preview_leaves_out_stored_and_staged_combinations(self, manager, product):
+        size = local_property(product, "Size", ("S", "M", "L"))
+        small, medium, large = size.options.all()
+        stored = variant(product, "s")
+        ProductPropertyValue.objects.create(
+            product=stored, property=size, value=str(small.id), type=PROPERTY_VALUE_TYPE_VARIANT
+        )
+
+        response = self.preview(
+            manager, product, {f"property_0_{size.id}": "all", "new_variant_options-new-x": f"0|{size.id}|{medium.id}"}
+        )
+
+        assert list(new_rows(response.content.decode()).values()) == [f"0|{size.id}|{large.id}"]
+
+    def test_preview_says_so_when_nothing_is_new(self, manager, product):
+        size = local_property(product, "Size", ("S",))
+
+        response = self.preview(
+            manager,
+            product,
+            {f"property_0_{size.id}": "all", "new_variant_options-new-x": f"0|{size.id}|{size.options.get().id}"},
+        )
+
+        assert "No variants have been added." in response.content.decode()
+        assert response["HX-Retarget"] == "body"
+
+    @pytest.mark.parametrize("option_id", ["abc", "999999"])
+    def test_preview_with_an_invalid_option_shows_a_message(self, manager, product, option_id):
+        size = local_property(product, "Size", ("S",))
+
+        response = self.preview(manager, product, {f"property_0_{size.id}": option_id})
+
+        assert "Invalid option." in response.content.decode()
+        assert not new_rows(response.content.decode())
+
+    def test_saving_creates_the_new_variants_in_the_order_shown_with_their_data(self, manager, product):
+        size = local_property(product, "Size", ("S", "M"))
+        s, m = size.options.all()
+        stored = variant(product, "stored")
+        data = {"variant": ["new-m", stored.id, "new-s"], "default_variant": "new-m"}
+        for key, option in (("new-m", m), ("new-s", s)):
+            data.update(
+                {
+                    f"variant-{key}": "1",
+                    f"new_variant_options-{key}": f"0|{size.id}|{option.id}",
+                    f"name-{key}": f"Size {option.name}",
+                    f"sku-{key}": f"SKU-{option.name}",
+                    f"price-{key}": "12.5",
+                    f"active-{key}": "on",
+                    f"property-{key}|0|{size.id}": str(option.id),
+                }
+            )
+
+        self.save(manager, product, data)
+
+        variants = list(product.variants.order_by("variant_position"))
+        assert [(v.name, v.sku, v.price, v.active) for v in variants] == [
+            ("Size M", "SKU-M", 12.5, True),
+            ("stored", "", 0.0, False),
+            ("Size S", "SKU-S", 12.5, True),
+        ]
+        assert [v.slug for v in variants] == [f"{product.slug}-m", "stored", f"{product.slug}-s"]
+        assert ProductPropertyValue.objects.get(product=variants[0], type=PROPERTY_VALUE_TYPE_VARIANT).value == str(
+            m.id
+        )
+        product.refresh_from_db()
+        assert product.default_variant == variants[0]
+
+    @pytest.mark.parametrize("options", ["abc", "0|abc|1", "0|{size}|999999", "0|{size}|{s},0|{size}|{m}", "{s}"])
+    def test_saving_skips_new_variants_with_options_that_are_not_the_products(self, manager, product, options):
+        size = local_property(product, "Size", ("S", "M"))
+        s, m = size.options.all()
+
+        response = self.save(
+            manager,
+            product,
+            {
+                "variant": "new-1",
+                "variant-new-1": "1",
+                "new_variant_options-new-1": options.format(size=size.id, s=s.id, m=m.id),
+            },
+        )
+
+        assert response.status_code == 302
+        assert not product.variants.exists()
+
+    def test_saving_skips_a_new_variant_whose_options_a_variant_has_by_now(self, manager, product):
+        size = local_property(product, "Size", ("S",))
+        options = f"0|{size.id}|{size.options.get().id}"
+        rows = {
+            "variant": ["new-1", "new-2"],
+            "new_variant_options-new-1": options,
+            "new_variant_options-new-2": options,
+        }
+
+        self.save(manager, product, rows)
+
+        assert product.variants.count() == 1
+
+    def test_removals_without_the_confirmation_delete_and_save_nothing(self, manager, product):
+        size = local_property(product, "Size", ("S", "M"))
+        medium = size.options.get(name="M")
+        weight = local_property(product, "Weight", position=2)
+        stored = variant(product, "variant")
+
+        response = self.save(
+            manager,
+            product,
+            {
+                "remove_variant": stored.id,
+                "remove_local_property": weight.id,
+                "remove_local_property_option": medium.id,
+                "variant": stored.id,
+                f"variant-{stored.id}": "1",
+                f"name-{stored.id}": "Changed",
+            },
+        )
+
+        assert Product.objects.filter(pk=stored.pk, name="variant").exists()
+        assert Property.objects.filter(pk=weight.pk).exists() and PropertyOption.objects.filter(pk=medium.pk).exists()
+        assert messages_of(response) == ["Removing must be confirmed. Nothing has been saved."]
+
+    def test_confirmed_removals_delete_the_variants_properties_and_options(self, manager, product):
+        size = local_property(product, "Size", ("S", "M"))
+        medium = size.options.get(name="M")
+        weight = local_property(product, "Weight", ("1 kg",), position=2)
+        stored, kept = variant(product, "variant"), variant(product, "kept", 20)
+        product.default_variant = stored
+        product.save()
+
+        self.save(
+            manager,
+            product,
+            {
+                "confirmed": "1",
+                "remove_variant": stored.id,
+                "remove_local_property": weight.id,
+                "remove_local_property_option": medium.id,
+            },
+        )
+
+        assert list(product.variants.all()) == [kept]
+        assert [d["property"] for d in product.get_local_properties()] == [size]
+        assert not Property.objects.filter(pk=weight.pk).exists()
+        assert [o.name for o in size.options.all()] == ["S"]
+        product.refresh_from_db()
+        assert product.default_variant_id is None
+
+    def test_needs_the_permission_to_manage_the_shop(self, client, regular_user, product):
+        stored = variant(product, "variant")
+        client.force_login(regular_user)
+
+        response = client.post(
+            url("variants", product), {"action": "save", "confirmed": "1", "remove_variant": stored.id}
+        )
+
+        assert response.status_code in (302, 403)
+        assert Product.objects.filter(pk=stored.pk).exists()
+
+    @pytest.mark.parametrize(
+        "data",
+        [
+            {"variant": ["abc", "", "999999"], "variant-abc": "1", "name-abc": "x"},
+            {"local_property": ["abc", "new-", "999999"], "local_property_option": ["abc", "new-x", "999999"]},
+            {"remove_variant": "abc", "remove_local_property": "abc", "remove_local_property_option": "abc"},
+            {"default_variant": "abc", "variants_display_type": "abc", "category_variant": "abc"},
+        ],
+    )
+    def test_saving_malformed_input_changes_nothing(self, manager, product, data):
+        size = local_property(product, "Size", ("S",))
+        variant(product, "variant")
+
+        response = self.save(manager, product, data)
+
+        assert response.status_code == 302
+        assert list(product.variants.values_list("name", "variant_position")) == [("variant", 10)]
+        assert [d["property"] for d in product.get_local_properties()] == [size]
+        assert [o.name for o in size.options.all()] == ["S"]
+
+    @pytest.mark.parametrize("key", ["property-abc", "property-{variant}|{group}|abc", "property-{variant}|abc|{prop}"])
+    def test_saving_skips_broken_property_keys(self, manager, product, key):
+        group, colour = colour_group(product, "Red")
+        stored = variant(product, "variant")
+
+        response = self.save(
+            manager,
+            product,
+            {key.format(variant=stored.id, group=group.id, prop=colour.id): str(colour.options.get().id)},
+        )
+
+        assert response.status_code == 302
+        assert not ProductPropertyValue.objects.filter(product=stored).exists()
 
     def test_assigning_property_groups(self, manager, product):
         group = PropertyGroup.objects.create(name="Group")
@@ -732,107 +993,18 @@ class TestVariantsTab:
         assert messages_of(response) == ["Property groups have been updated."]
 
     def test_links_each_variant_to_its_management_and_shop_page(self, manager, product):
-        variant = Product.objects.create(parent=product, name="Variant", slug="variant", sub_type=VARIANT)
+        stored = variant(product, "variant")
 
         content = manager.get(url("variants", product)).content.decode()
 
-        assert url("data", variant) in content
-        assert url("data", variant) + "?view=1" in content
-
-    def test_deleting_skips_keys_without_a_variant_id(self, manager, product):
-        variant = Product.objects.create(name="Variant", slug="variant", parent=product, sub_type=VARIANT)
-
-        response = manager.post(
-            url("variants", product), {"action": "delete", "delete-abc": "1", f"delete-{variant.id}": "1"}
-        )
-
-        assert not Product.objects.filter(id=variant.id).exists()
-        assert messages_of(response) == ["Variants have been deleted."]
-
-    def test_updating_skips_keys_without_a_variant_id(self, manager, product):
-        variant = Product.objects.create(name="Variant", slug="variant", parent=product, sub_type=VARIANT)
-
-        response = manager.post(
-            url("variants", product),
-            {"action": "update", "variant-abc": "1", f"variant-{variant.id}": "1", f"name-{variant.id}": "New"},
-        )
-
-        variant.refresh_from_db()
-        assert variant.name == "New"
-        assert messages_of(response) == ["Variants have been saved."]
-
-    @pytest.mark.parametrize("key", ["property-abc", "property-{variant}|{group}|abc", "property-{variant}|abc|{prop}"])
-    def test_updating_skips_broken_property_keys(self, manager, product, key):
-        group = PropertyGroup.objects.create(name="Group")
-        colour = Property.objects.create(name="Colour", title="Colour", type=PROPERTY_SELECT_FIELD, variants=True)
-        group.properties.add(colour)
-        red = PropertyOption.objects.create(name="Red", property=colour)
-        product.property_groups.add(group)
-        variant = Product.objects.create(name="Variant", slug="variant", parent=product, sub_type=VARIANT)
-
-        response = manager.post(
-            url("variants", product),
-            {"action": "update", key.format(variant=variant.id, group=group.id, prop=colour.id): str(red.id)},
-        )
-
-        assert response.status_code == 200
-        assert not ProductPropertyValue.objects.filter(product=variant).exists()
-        assert messages_of(response) == ["Variants have been saved."]
-
-    def test_deleting_a_local_property(self, manager, product):
-        size = Property.objects.create(name="Size", title="Size", type=PROPERTY_SELECT_FIELD, local=True)
-        ProductsPropertiesRelation.objects.create(product=product, property=size, position=1)
-
-        response = manager.post(url("variants", product), {"action": "delete_local_property", "property_id": size.id})
-
-        assert not Property.objects.filter(id=size.id).exists()
-        assert messages_of(response) == ["Property has been deleted."]
-
-    def test_deleting_a_local_property_option(self, manager, product):
-        size = Property.objects.create(name="Size", title="Size", type=PROPERTY_SELECT_FIELD, local=True)
-        ProductsPropertiesRelation.objects.create(product=product, property=size, position=1)
-        medium = PropertyOption.objects.create(name="M", property=size)
-
-        response = manager.post(
-            url("variants", product), {"action": "delete_local_property_option", "option_id": medium.id}
-        )
-
-        assert not PropertyOption.objects.filter(id=medium.id).exists()
-        assert messages_of(response) == ["Option has been deleted."]
-
-    @pytest.mark.parametrize("property_id", ["", "abc", "999999"])
-    def test_deleting_an_invalid_local_property_shows_a_message(self, manager, product, property_id):
-        response = manager.post(
-            url("variants", product), {"action": "delete_local_property", "property_id": property_id}
-        )
-
-        assert messages_of(response) == ["Invalid property."]
-
-    @pytest.mark.parametrize("property_id", ["", "abc", "999999"])
-    def test_moving_an_invalid_local_property_shows_a_message(self, manager, product, property_id):
-        response = manager.post(
-            url("variants", product), {"action": "move_local_property", "property_id": property_id, "direction": "up"}
-        )
-
-        assert messages_of(response) == ["Invalid property."]
-
-    @pytest.mark.parametrize("option_id", ["", "abc", "999999"])
-    def test_deleting_an_invalid_local_property_option_shows_a_message(self, manager, product, option_id):
-        response = manager.post(
-            url("variants", product), {"action": "delete_local_property_option", "option_id": option_id}
-        )
-
-        assert messages_of(response) == ["Invalid option."]
+        assert url("data", stored) in content
+        assert url("data", stored) + "?view=1" in content
 
     def test_variant_whose_option_is_gone_shows_no_option_selected(self, manager, product):
-        group = PropertyGroup.objects.create(name="Group")
-        colour = Property.objects.create(name="Colour", title="Colour", type=PROPERTY_SELECT_FIELD, variants=True)
-        group.properties.add(colour)
-        PropertyOption.objects.create(name="Red", property=colour)
-        product.property_groups.add(group)
-        variant = Product.objects.create(name="Variant", slug="variant", parent=product, sub_type=VARIANT)
+        group, colour = colour_group(product, "Red")
+        stored = variant(product, "variant")
         ProductPropertyValue.objects.create(
-            product=variant, property=colour, property_group=group, value="999999", type=PROPERTY_VALUE_TYPE_VARIANT
+            product=stored, property=colour, property_group=group, value="999999", type=PROPERTY_VALUE_TYPE_VARIANT
         )
 
         response = manager.get(url("variants", product))

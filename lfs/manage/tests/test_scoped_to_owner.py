@@ -109,24 +109,25 @@ def local_property_of(product: Product) -> Property:
     return prop
 
 
-def messages_in(response) -> list[str]:
-    """Return the texts of the messages shown in ``response``."""
-    return [str(m) for m in response.context["messages"]]
-
-
 class TestVariantsTab:
+    """The tab saves everything with action "save"; removals need "confirmed", which these posts give, so only the
+    scoping keeps the other product's objects."""
+
+    def save(self, manager, product: Product, data: dict) -> None:
+        manager.post(tab("lfs_manage_product_variants", product), {"action": "save", "confirmed": "1", **data})
+
     def test_does_not_delete_another_products_variant(self, manager, products):
         lamp, chair = products
         other = variant_of(chair)
 
-        manager.post(tab("lfs_manage_product_variants", lamp), {"action": "delete", f"delete-{other.id}": "1"})
+        self.save(manager, lamp, {"remove_variant": other.id})
 
         assert Product.objects.filter(pk=other.pk).exists()
 
     def test_does_not_delete_another_product(self, manager, products):
         lamp, chair = products
 
-        manager.post(tab("lfs_manage_product_variants", lamp), {"action": "delete", f"delete-{chair.id}": "1"})
+        self.save(manager, lamp, {"remove_variant": chair.id})
 
         assert Product.objects.filter(pk=chair.pk).exists()
 
@@ -134,10 +135,7 @@ class TestVariantsTab:
         lamp, chair = products
         other = variant_of(chair)
 
-        manager.post(
-            tab("lfs_manage_product_variants", lamp),
-            {"action": "update", f"variant-{other.id}": "1", f"name-{other.id}": "hacked"},
-        )
+        self.save(manager, lamp, {"variant": other.id, f"variant-{other.id}": "1", f"name-{other.id}": "hacked"})
 
         other.refresh_from_db()
         assert other.name == "Variant"
@@ -147,10 +145,7 @@ class TestVariantsTab:
         other = variant_of(chair)
         size = local_property_of(chair)
 
-        manager.post(
-            tab("lfs_manage_product_variants", lamp),
-            {"action": "update", f"property-{other.id}|0|{size.id}": str(size.options.get().id)},
-        )
+        self.save(manager, lamp, {f"property-{other.id}|0|{size.id}": str(size.options.get().id)})
 
         assert not ProductPropertyValue.objects.filter(product=other).exists()
 
@@ -158,7 +153,7 @@ class TestVariantsTab:
         lamp, chair = products
         other = variant_of(chair)
 
-        manager.post(tab("lfs_manage_product_variants", lamp), {"action": "update", "default_variant": str(other.id)})
+        self.save(manager, lamp, {"default_variant": str(other.id)})
 
         lamp.refresh_from_db()
         assert lamp.default_variant_id is None
@@ -166,83 +161,89 @@ class TestVariantsTab:
     def test_does_not_delete_a_global_property(self, manager, products):
         lamp, _ = products
         colour = Property.objects.create(name="Colour", title="Colour", type=PROPERTY_SELECT_FIELD)
+        ProductsPropertiesRelation.objects.create(product=lamp, property=colour, position=1)
 
-        response = manager.post(
-            tab("lfs_manage_product_variants", lamp), {"action": "delete_local_property", "property_id": colour.id}
-        )
+        self.save(manager, lamp, {"remove_local_property": colour.id})
 
         assert Property.objects.filter(pk=colour.pk).exists()
-        assert messages_in(response) == ["Invalid property."]
 
     def test_does_not_delete_another_products_local_property(self, manager, products):
         lamp, chair = products
         size = local_property_of(chair)
 
-        response = manager.post(
-            tab("lfs_manage_product_variants", lamp), {"action": "delete_local_property", "property_id": size.id}
-        )
+        self.save(manager, lamp, {"remove_local_property": size.id})
 
         assert Property.objects.filter(pk=size.pk).exists()
-        assert messages_in(response) == ["Invalid property."]
 
     def test_does_not_delete_an_option_of_a_global_property(self, manager, products):
         lamp, _ = products
         colour = Property.objects.create(name="Colour", title="Colour", type=PROPERTY_SELECT_FIELD)
         red = PropertyOption.objects.create(name="Red", property=colour)
 
-        response = manager.post(
-            tab("lfs_manage_product_variants", lamp), {"action": "delete_local_property_option", "option_id": red.id}
-        )
+        self.save(manager, lamp, {"remove_local_property_option": red.id})
 
         assert PropertyOption.objects.filter(pk=red.pk).exists()
-        assert messages_in(response) == ["Invalid option."]
 
     def test_does_not_delete_an_option_of_another_products_local_property(self, manager, products):
         lamp, chair = products
         medium = local_property_of(chair).options.get()
 
-        response = manager.post(
-            tab("lfs_manage_product_variants", lamp), {"action": "delete_local_property_option", "option_id": medium.id}
-        )
+        self.save(manager, lamp, {"remove_local_property_option": medium.id})
 
         assert PropertyOption.objects.filter(pk=medium.pk).exists()
-        assert messages_in(response) == ["Invalid option."]
 
     def test_does_not_add_an_option_to_a_global_property(self, manager, products):
         lamp, _ = products
         colour = Property.objects.create(name="Colour", title="Colour", type=PROPERTY_SELECT_FIELD)
+        ProductsPropertiesRelation.objects.create(product=lamp, property=colour, position=1)
 
-        response = manager.post(
-            tab("lfs_manage_product_variants", lamp),
-            {"action": "add_local_property_option", "property_id": colour.id, "option_names": "Red"},
+        self.save(
+            manager,
+            lamp,
+            {
+                "local_property": colour.id,
+                "local_property_option": "new-1",
+                "new_option_name-new-1": "Red",
+                "new_option_property-new-1": colour.id,
+            },
         )
 
         assert not colour.options.exists()
-        assert messages_in(response) == ["Invalid property."]
 
     def test_does_not_add_an_option_to_another_products_local_property(self, manager, products):
         lamp, chair = products
         size = local_property_of(chair)
 
-        response = manager.post(
-            tab("lfs_manage_product_variants", lamp),
-            {"action": "add_local_property_option", "property_id": size.id, "option_names": "XL"},
+        self.save(
+            manager,
+            lamp,
+            {
+                "local_property": size.id,
+                "local_property_option": "new-1",
+                "new_option_name-new-1": "XL",
+                "new_option_property-new-1": size.id,
+            },
         )
 
         assert [o.name for o in size.options.all()] == ["M"]
-        assert messages_in(response) == ["Invalid property."]
 
     def test_still_adds_options_to_the_products_own_local_property(self, manager, products):
         lamp, _ = products
         size = local_property_of(lamp)
+        medium = size.options.get()
 
-        response = manager.post(
-            tab("lfs_manage_product_variants", lamp),
-            {"action": "add_local_property_option", "property_id": size.id, "option_names": "L, XL"},
+        self.save(
+            manager,
+            lamp,
+            {
+                "local_property": size.id,
+                "local_property_option": [medium.id, "new-1"],
+                "new_option_name-new-1": "XL",
+                "new_option_property-new-1": size.id,
+            },
         )
 
-        assert [o.name for o in size.options.order_by("position")] == ["M", "L", "XL"]
-        assert messages_in(response) == ["Option has been added."]
+        assert [o.name for o in size.options.order_by("position")] == ["M", "XL"]
 
     def test_does_not_move_a_global_property(self, manager, products):
         lamp, _ = products
@@ -250,27 +251,18 @@ class TestVariantsTab:
         colour = Property.objects.create(name="Colour", title="Colour", type=PROPERTY_SELECT_FIELD)
         ProductsPropertiesRelation.objects.create(product=lamp, property=colour, position=2)
 
-        response = manager.post(
-            tab("lfs_manage_product_variants", lamp),
-            {"action": "move_local_property", "property_id": colour.id, "direction": "up"},
-        )
+        self.save(manager, lamp, {"local_property": [colour.id, size.id]})
 
-        assert list(lamp.productsproperties.order_by("position").values_list("property", flat=True)) == [
-            size.id,
-            colour.id,
-        ]
-        assert messages_in(response) == ["Invalid property."]
+        assert ProductsPropertiesRelation.objects.get(product=lamp, property=colour).position == 2
 
     def test_does_not_move_another_products_local_property(self, manager, products):
         lamp, chair = products
+        local_property_of(lamp)
         size = local_property_of(chair)
 
-        response = manager.post(
-            tab("lfs_manage_product_variants", lamp),
-            {"action": "move_local_property", "property_id": size.id, "direction": "up"},
-        )
+        self.save(manager, lamp, {"local_property": [size.id]})
 
-        assert messages_in(response) == ["Invalid property."]
+        assert ProductsPropertiesRelation.objects.get(product=chair, property=size).position == 1
 
     def test_still_moves_the_products_own_local_property(self, manager, products):
         lamp, _ = products
@@ -278,25 +270,36 @@ class TestVariantsTab:
         weight = Property.objects.create(name="Weight", title="Weight", type=PROPERTY_SELECT_FIELD, local=True)
         ProductsPropertiesRelation.objects.create(product=lamp, property=weight, position=2)
 
-        manager.post(
-            tab("lfs_manage_product_variants", lamp),
-            {"action": "move_local_property", "property_id": weight.id, "direction": "up"},
-        )
+        self.save(manager, lamp, {"local_property": [weight.id, size.id]})
 
         assert list(lamp.productsproperties.order_by("position").values_list("property", flat=True)) == [
             weight.id,
             size.id,
         ]
 
-    def test_does_not_add_a_variant_with_an_option_of_another_property(self, manager, products):
+    def test_does_not_offer_a_variant_with_an_option_of_another_property(self, manager, products):
         lamp, _ = products
         size = local_property_of(lamp)
         colour = Property.objects.create(name="Colour", title="Colour", type=PROPERTY_SELECT_FIELD)
         red = PropertyOption.objects.create(name="Red", property=colour)
 
         response = manager.post(
-            tab("lfs_manage_product_variants", lamp), {"action": "add_variants", f"property_0_{size.id}": red.id}
+            tab("lfs_manage_product_variants", lamp), {"action": "preview_variants", f"property_0_{size.id}": red.id}
+        )
+
+        assert 'name="variant"' not in response.content.decode()
+        assert "Invalid option." in response.content.decode()
+
+    def test_does_not_create_a_variant_with_an_option_of_another_property(self, manager, products):
+        lamp, _ = products
+        size = local_property_of(lamp)
+        colour = Property.objects.create(name="Colour", title="Colour", type=PROPERTY_SELECT_FIELD)
+        red = PropertyOption.objects.create(name="Red", property=colour)
+
+        self.save(
+            manager,
+            lamp,
+            {"variant": "new-1", "variant-new-1": "1", "new_variant_options-new-1": f"0|{size.id}|{red.id}"},
         )
 
         assert not lamp.variants.exists()
-        assert messages_in(response) == ["Invalid option."]

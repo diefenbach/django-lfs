@@ -1,7 +1,6 @@
 function initializeCheckboxSelectAllManagers() {
     new CheckboxSelectAllManager('.select-all-images', '.select-image');
     new CheckboxSelectAllManager('.select-all-attachments', '.select-attachment');
-    new CheckboxSelectAllManager('.select-all-variants', '.select-variant');
     new CheckboxSelectAllManager('.select-all-active', '.select-active');
     new CheckboxSelectAllManager('.select-all-sku', '.select-sku');
     new CheckboxSelectAllManager('.select-all-name', '.select-name');
@@ -122,3 +121,163 @@ function initializeProductCategories() {
 
 document.addEventListener('DOMContentLoaded', initializeProductCategories);
 document.addEventListener('htmx:afterSwap', initializeProductCategories);
+/**
+ * The Variants tab (manage/products/tabs/_variants.html), one form saved by the save pill.
+ *
+ * - Sorting: each [data-sortable-list="<kind>"] sorts its [data-sort-item="<kind>"] children by dragging their
+ *   [data-sort-handle="<kind>"] (SortableJS); with the keyboard, Alt+Arrow up/down on the focused handle moves one
+ *   place. The kinds keep the lists apart, so the handle of an option does not drag its property. Each item sends its
+ *   id in a hidden checkbox, so the form sends them in the order shown; the save pill sees moved rows by itself.
+ * - Removing: the trash button of a [data-removable] item marks it "Will be removed" (checks its [data-remove-mark],
+ *   disables its other fields); clicking again (Undo) takes the mark back. An item added on the page (data-new) is
+ *   taken out at once.
+ * - Adding: "Add property" and "Add option" put new rows (from the templates #variants-new-property and
+ *   #variants-new-option, keys "new-<n>") into the form; "Add variants" asks the server for the rows of the new
+ *   variants (htmx, _variant_rows.html) and appends them to the table. All are created when the form is saved.
+ * - Saving while items are marked asks first in the large modal, which lists them; its button submits the form with
+ *   "confirmed".
+ */
+(function () {
+    function initSortables(root) {
+        root.querySelectorAll('[data-sortable-list]').forEach(function (list) {
+            if (list.hasAttribute('data-sortable')) return;
+            list.setAttribute('data-sortable', '');
+            const kind = list.dataset.sortableList;
+            Sortable.create(list, {
+                handle: '[data-sort-handle="' + kind + '"]',
+                draggable: '[data-sort-item="' + kind + '"]',
+                animation: 150,
+            });
+        });
+    }
+
+    document.addEventListener('keydown', function (event) {
+        const handle = event.target.closest && event.target.closest('[data-sort-handle]');
+        if (!handle || !event.altKey || (event.key !== 'ArrowUp' && event.key !== 'ArrowDown')) return;
+        event.preventDefault();
+        const selector = '[data-sort-item="' + handle.dataset.sortHandle + '"]';
+        const item = handle.closest(selector);
+        const sibling = event.key === 'ArrowUp' ? item.previousElementSibling : item.nextElementSibling;
+        if (!sibling || !sibling.matches(selector)) return;
+        if (event.key === 'ArrowUp') sibling.before(item); else sibling.after(item);
+        handle.focus();
+    });
+
+    let newCount = 0;
+
+    function newRow(templateId, replacements) {
+        let html = document.getElementById(templateId).innerHTML;
+        for (const [placeholder, value] of Object.entries(replacements)) html = html.replaceAll(placeholder, value);
+        const holder = document.createElement('template');
+        holder.innerHTML = html.trim();
+        return holder.content.firstElementChild;
+    }
+
+    function addProperty(tab) {
+        const input = tab.querySelector('[data-new-property-name]');
+        const key = 'new-' + (++newCount);
+        const item = newRow('variants-new-property', {'__key__': key});
+        item.querySelector('[name="new_property_name-' + key + '"]').value = input.value.trim();
+        tab.querySelector('[data-sortable-list="local-property"]').append(item);
+        initSortables(item);
+        input.value = '';
+        (item.querySelector('[data-new-option-names]')).focus();
+    }
+
+    function addOptions(property) {
+        const input = property.querySelector('[data-new-option-names]');
+        const list = property.querySelector('[data-sortable-list^="option-"]');
+        input.value.split(',').map((name) => name.trim()).filter(Boolean).forEach(function (name) {
+            const key = 'new-' + (++newCount);
+            const row = newRow('variants-new-option', {'__key__': key, '__property__': property.dataset.propertyKey});
+            row.querySelector('[name="new_option_name-' + key + '"]').value = name;
+            row.querySelector('[data-removable-name]').textContent = name;
+            list.append(row);
+        });
+        input.value = '';
+        input.focus();
+    }
+
+    document.addEventListener('click', function (event) {
+        const tab = event.target.closest('#variants-content');
+        if (!tab) return;
+        if (event.target.closest('[data-add-property]')) addProperty(tab);
+        const addOption = event.target.closest('[data-add-option]');
+        if (addOption) addOptions(addOption.closest('[data-property-key]'));
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key !== 'Enter') return;
+        const tab = event.target.closest && event.target.closest('#variants-content');
+        if (!tab) return;
+        if (event.target.matches('[data-new-property-name]')) {
+            event.preventDefault();
+            addProperty(tab);
+        } else if (event.target.matches('[data-new-option-names]')) {
+            event.preventDefault();
+            addOptions(event.target.closest('[data-property-key]'));
+        }
+    });
+
+    document.addEventListener('click', function (event) {
+        const button = event.target.closest('[data-remove-toggle]');
+        if (!button) return;
+        const item = button.closest('[data-removable]');
+        if (item.hasAttribute('data-new')) {
+            item.remove();
+            return;
+        }
+        const removing = !item.classList.contains('is-removed');
+        item.classList.toggle('is-removed', removing);
+        const mark = item.querySelector('[data-remove-mark]');
+        mark.checked = removing;
+        // The fields of the item itself, not those of items nested in it (the options of a property).
+        item.querySelectorAll('input:not([type="hidden"]):not([data-remove-mark]), select, textarea').forEach(function (field) {
+            if (field.closest('[data-removable]') === item && field.form && field.form.id === 'variants-form' &&
+                field.name !== 'variant' && field.name !== 'local_property' && field.name !== 'local_property_option') {
+                field.disabled = removing;
+            }
+        });
+        item.querySelectorAll('[data-removed-badge]').forEach(function (badge) {
+            if (badge.closest('[data-removable]') === item) badge.hidden = !removing;
+        });
+        if (!button.dataset.labelRemove) button.dataset.labelRemove = button.getAttribute('aria-label');
+        const label = removing ? button.dataset.labelUndo : button.dataset.labelRemove;
+        button.setAttribute('aria-label', label);
+        button.title = label;
+        button.querySelector('i').className = removing ? 'bi bi-arrow-counterclockwise' : 'bi bi-trash';
+        mark.dispatchEvent(new Event('change', {bubbles: true}));
+    });
+
+    document.addEventListener('submit', function (event) {
+        const form = event.target;
+        if (form.id !== 'variants-form') return;
+        if (event.submitter && event.submitter.name === 'confirmed') return;
+        const marked = [...form.querySelectorAll('[data-removable].is-removed')]
+            // An option of a removed property goes with it.
+            .filter((item) => !item.parentElement.closest('[data-removable].is-removed'));
+        if (!marked.length) return;
+        event.preventDefault();
+        const body = document.getElementById('variants-remove-confirm').content.cloneNode(true);
+        const list = body.querySelector('[data-remove-list]');
+        marked.forEach(function (item) {
+            const li = document.createElement('li');
+            li.textContent = item.dataset.removeLabel;
+            list.append(li);
+        });
+        document.getElementById('modal-title-lg').textContent =
+            document.getElementById('variants-remove-confirm-title').textContent;
+        document.getElementById('modal-body-lg').replaceChildren(body);
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('lfs-modal-lg')).show();
+    }, true);
+
+    document.addEventListener('DOMContentLoaded', function () {
+        initSortables(document);
+    });
+    document.addEventListener('htmx:afterSettle', function (event) {
+        initSortables(event.detail.elt);
+        if (event.detail.elt.id === 'variants-rows') {
+            event.detail.elt.querySelectorAll('[data-empty-row]').forEach((row) => row.remove());
+        }
+    });
+})();
