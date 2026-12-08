@@ -2,7 +2,7 @@ from datetime import datetime, date
 from typing import Dict, Any, Optional
 
 from django.db.models import Q, QuerySet
-from lfs.manage.utils import day_range
+from lfs.core.utils import day_range
 
 from lfs.manage.orders.forms import OPEN
 import lfs.order.settings

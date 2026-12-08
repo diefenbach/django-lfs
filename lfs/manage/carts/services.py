@@ -7,7 +7,7 @@ from django.http import HttpRequest
 from lfs.cart.models import Cart
 from lfs.customer.models import Customer
 
-from lfs.manage.utils import day_range
+from lfs.core.utils import day_range
 
 
 class CartFilterService:
