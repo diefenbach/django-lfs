@@ -100,6 +100,26 @@ class TestSlot:
 
         assert "Opening hours" not in slot(request_, category=tools)
 
+    def test_inherited_portlets_come_first_farthest_parent_first_up_to_a_parent_that_blocks(
+        self, request_, shop, tools
+    ):
+        garden = Category.objects.get(slug="garden")
+        assign(TextPortlet(title="Opening hours", text="Mon-Fri"), "Left", shop)
+        assign(TextPortlet(title="Tools news", text="New spades"), "Left", tools)
+        assign(TextPortlet(title="Garden news", text="New rakes"), "Left", garden)
+
+        page = slot(request_, category=garden)
+        assert page.index("Opening hours") < page.index("Tools news") < page.index("Garden news")
+
+        PortletBlocking.objects.create(
+            slot=Slot.objects.get(name="Left"),
+            content_type=ContentType.objects.get_for_model(tools),
+            content_id=tools.id,
+        )
+        page = slot(request_, category=garden)
+        assert "Opening hours" not in page
+        assert page.index("Tools news") < page.index("Garden news")
+
     def test_a_removed_portlet_is_gone_at_once(self, request_, shop, tools):
         assignment = assign(TextPortlet(title="Opening hours", text="Mon-Fri"), "Left", shop)
         assert "Opening hours" in slot(request_, category=tools)

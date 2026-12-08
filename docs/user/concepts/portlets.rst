@@ -43,30 +43,43 @@ Managing portlets
 =================
 
 The shop, categories, products, pages and manufacturers have a ``Portlets`` tab in the management interface. It
-works the same everywhere:
+works the same everywhere. Nothing on it is stored at once: as soon as you change something, ``Save`` and ``Cancel``
+appear at the bottom of the screen. ``Save`` stores all changes of the tab together, ``Cancel`` discards them and
+shows the stored portlets again. Leaving the page with unsaved changes asks first.
 
 Blocked parent slots
     Shown only where portlets are inherited (categories, products, pages). Check the slots whose inherited portlets
-    should not be displayed and click ``Save blocked parent slots``. The portlets assigned directly to the object are
-    displayed nevertheless.
+    should not be displayed. The portlets assigned directly to the object are displayed nevertheless.
 
 Slots
-    Lists the portlets assigned directly to the object, per slot (``Left`` and ``Right``), with their type and
-    title. Drag a portlet to change its position within the slot or to move it to the other slot; the new order is
-    saved at once.
+    Lists the portlets assigned directly to the object, per slot (``Left`` and ``Right``), with the icon of their
+    type (pointing at it shows the type's name) and their title. Drag a portlet to change its position within the slot or to move it to the other slot.
+
+    Above them, a slot lists the portlets the object inherits, in the order the shop shows them: from the parent
+    category, the shop, the ``Root`` of the pages and so on, each with the object it is assigned to (``inherited
+    from …``; the link opens that object's Portlets tab, where it is changed). While the slot is checked under
+    ``Blocked parent slots``, the inherited portlets are struck through and marked ``Blocked``, already before you
+    save.
 
 Add new portlet
-    Select the ``Portlet Type`` and click ``Add portlet``. A dialog opens with the ``Slot`` the portlet is displayed
-    in and the fields of the portlet type, at least its ``Title`` (see :ref:`portlets_concepts_default` below).
-    Click ``Save portlet`` to add the portlet at the end of the slot, or ``Cancel``.
+    Lists the portlet types, beside the slots (on a narrow screen below them). Drag a portlet type into a slot, to
+    the place where the portlet belongs: the portlet is put there at once, marked ``New``, with the name of its type
+    as ``Title`` and the default values of its other fields (see :ref:`portlets_concepts_default` below). To change
+    them, edit it (see below), before or after you save. A portlet type that cannot do without input opens its
+    dialog right away; the portlet types of LFS all can.
+
+    Without a mouse, click a portlet type (or select it with the Tab key and press Enter or the space bar): the
+    portlet goes to the end of the first slot. Drag it to another place before you save.
 
 Edit a portlet
-    Click the pencil beside the portlet. The same dialog opens; change the slot or the fields and click ``Save
-    portlet``.
+    Click the pencil beside the portlet. A dialog opens with the fields of the portlet type; change them and click
+    ``Apply``. A field with an invalid value keeps the dialog open and shows the error. A stored portlet is marked
+    ``Changed``. To move a portlet, drag it.
 
-Delete a portlet
-    Click the trash can beside the portlet and confirm with ``Delete Portlet``. Only the portlet of this object is
-    deleted; the portlets of other objects are not affected.
+Remove a portlet
+    Click the trash can beside the portlet: it is marked ``Will be removed``; click again to keep it. A portlet added
+    since the last save is taken out right away. ``Save`` lists the portlets it will delete and deletes them after
+    ``Save and delete``. Only the portlet of this object is deleted; the portlets of other objects are not affected.
 
 .. _portlets_concepts_default:
 

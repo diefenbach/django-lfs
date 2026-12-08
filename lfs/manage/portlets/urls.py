@@ -8,23 +8,18 @@ urlpatterns = [
         name="lfs_add_portlet",
     ),
     path(
-        "portlets/update/<int:object_type_id>/<int:object_id>",
-        lfs_portlets.UpdatePortletsView.as_view(),
-        name="lfs_update_portlets",
+        "portlets/save/<int:object_type_id>/<int:object_id>",
+        lfs_portlets.SavePortletsView.as_view(),
+        name="lfs_save_portlets",
     ),
     path(
-        "portlets/delete/<int:portletassignment_id>",
-        lfs_portlets.DeletePortletView.as_view(),
-        name="lfs_delete_portlet",
+        "portlets/remove-confirm/<int:object_type_id>/<int:object_id>",
+        lfs_portlets.RemovePortletsConfirmView.as_view(),
+        name="lfs_remove_portlets_confirm",
     ),
     path(
         "portlets/edit/<int:portletassignment_id>",
         lfs_portlets.EditPortletView.as_view(),
         name="lfs_edit_portlet",
-    ),
-    path(
-        "portlets/sort",
-        lfs_portlets.SortPortletsView.as_view(),
-        name="lfs_sort_portlets",
     ),
 ]

@@ -22,9 +22,30 @@ Added
   Accessories are sorted by drag and drop and keep a quantity input per row; related products are a set, so products
   dropped there go to its top. A variant's "Active accessories" and "Active related products" switch is saved with
   the save pill too.
+* Documentation: the developer how-to "How to add own portlets": the model, the name and icon of a portlet type in
+  the management, the defaults its form needs to be added without a dialog, and the registration.
 
 Changed
 
+* Management: the portlets on the Portlets tab show the icon of their type instead of its name; the name is the
+  icon's tooltip.
+* Management: the portlet types in the palette of the Portlets tab have more room, so long names wrap inside their
+  border.
+* Management: on the Portlets tab, portlets are added by drag and drop. The ``Add new portlet`` card beside the slots
+  lists the portlet types with an icon each and their translated names; a portlet type dragged into a slot is added
+  at once at the place where it was dropped, with its type's name as title and the defaults of its other fields,
+  without a dialog (it is edited with the pencil). A click on a portlet type (or Enter or the space bar) adds it at
+  the end of the first slot. The edit dialogs no longer ask for the slot (a portlet is moved by dragging it) and
+  name the portlet type in their heading. The select and the ``Add portlet`` button are gone. Moving and sorting portlets by drag and drop now
+  works on the Portlets tab of categories, products and manufacturers too, not only on the shop and pages.
+* Management: the Portlets tab is saved as a whole with the save pill, like the other tabs: moving and sorting
+  portlets, adding and editing them (``Apply`` in the dialog checks the fields and marks the portlet ``New`` or
+  ``Changed``), removing them (marked ``Will be removed``, click again to keep) and the blocked parent slots are
+  stored together by ``Save``, which asks first when it deletes portlets; ``Cancel`` shows the stored portlets again.
+  Nothing is stored before ``Save``.
+* Management: each slot of the Portlets tab lists the portlets the object inherits (from its parent category, the
+  shop, the root page, ...) above its own, read-only, with a link to the object they come from; they are struck
+  through and marked ``Blocked`` while the slot is blocked, also before saving.
 * Management: the lists of reviews, orders, customers, carts and products, the image library and the image browser of
   the text editors, the available products and properties of a property group, the products of a property, and the
   lists beside a review, order, customer or cart load more entries while scrolling down instead of being split into
@@ -136,6 +157,9 @@ Removed
   ``_topseller_list.html``, ``manage/featured/_products_list.html`` and ``_featured_list.html`` are replaced by the
   snippets ``manage/snippets/product_list_filters.html``, ``product_list_offered.html`` and
   ``product_list_picked.html``, which all four pages share.
+* Management: the buttons "Save blocked parent slots", "Save portlet" and "Delete Portlet" of the Portlets tab, with
+  the URLs ``lfs_update_portlets``, ``lfs_sort_portlets`` and ``lfs_delete_portlet`` and the template
+  ``manage/portlets/delete_portlet.html``. The tab is saved with ``lfs_save_portlets``.
 * Management: the checkboxes, the buttons "Add to Category" and "Remove from Category" and the manufacturer filter of
   the Products tab of a category, with the templates ``manage/categories/tabs/_available_products.html`` and
   ``_assigned_products.html``. The tab uses the snippets ``manage/snippets/product_list_*.html``.

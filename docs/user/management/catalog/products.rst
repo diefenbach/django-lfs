@@ -536,8 +536,7 @@ Portlets tab
 This tab is used to assign :term:`portlets` to the product.
 
 Blocked parent slots
-    By default the product inherits the portlets of its category. To block them, check the slots and click ``Save
-    blocked parent slots``.
+    By default the product inherits the portlets of its category. To block them, check the slots and click ``Save``.
 
 To add, edit, delete and sort portlets see :ref:`Managing portlets <portlets_concepts_manage>`.
 

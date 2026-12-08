@@ -22,8 +22,8 @@ The preferences have these tabs, from left to right:
 * :ref:`Portlets <preferences_portlets>`
 * ``Carousel``, only with the add-on :doc:`lfs-carousel </addons/carousel>`
 
-On all tabs but ``Portlets``, ``Save`` and ``Cancel`` appear at the bottom of the screen as soon as you change a
-field: ``Save`` saves the changes, ``Cancel`` discards them.
+On all tabs, ``Save`` and ``Cancel`` appear at the bottom of the screen as soon as you change a field: ``Save``
+saves the changes, ``Cancel`` discards them.
 
 .. _preferences_shop:
 
