@@ -155,6 +155,10 @@ Changed
   name and, for an image, a preview, and stored with "Save"; "Cancel" forgets it. Files the field does not accept
   and more than one file on a field for one file are refused with a message, and a file dropped beside a zone no
   longer makes the browser leave the page to open it.
+* Management: deleting selected vouchers and sending an order again are confirmed in a modal of the management
+  instead of the browser's own dialog. For vouchers it says how many will be deleted and how many of them have already
+  been used; for an order, the address the mail goes to. Vouchers are deleted only from the modal; a POST to the
+  vouchers tab deletes none any more.
 
 Fixed
 
@@ -188,6 +192,7 @@ Fixed
   translation "Sichern" won.
 * Management: the checkboxes on the Data tab of a property are shown in the management's colours and lined up with
   their labels, like on the product tabs, instead of as the browser's own blue checkboxes.
+* Management: deleting vouchers with an id that is not a number deletes nothing instead of causing a server error.
 
 Removed
 
