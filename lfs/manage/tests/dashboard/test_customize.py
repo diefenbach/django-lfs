@@ -8,6 +8,7 @@ import pytest
 from django.contrib.auth.models import User
 from django.urls import reverse
 
+from lfs.catalog import stock
 from lfs.manage.dashboard import services
 from lfs.manage.dashboard.tiles import TILES, switch_tiles
 from lfs.manage.models import DashboardSettings
@@ -854,7 +855,7 @@ def test_hidden_tiles_are_not_computed(manager, admin_user, mocker):
         mocker.spy(module, name)
         for module, name in (
             (services, "get_open_orders"),
-            (services, "get_products_out_of_stock"),
+            (stock, "get_products_out_of_stock"),
             (services, "get_due_rating_mails"),
             (figures, "get_period_revenue"),
             (figures, "get_average_order_value"),

@@ -21,6 +21,7 @@ from django.utils import timezone
 from django.utils.functional import Promise
 from django.utils.translation import gettext_lazy as _
 
+from lfs.catalog import stock
 from lfs.core.utils import get_default_shop
 from lfs.manage.dashboard import services
 from lfs.manage.dashboard.weather import describe, get_weather
@@ -68,7 +69,7 @@ def _reviews_to_moderate(request: HttpRequest) -> Mapping[str, object]:
 
 
 def _out_of_stock(request: HttpRequest) -> Mapping[str, object]:
-    return {"count": services.get_products_out_of_stock()}
+    return {"count": stock.get_products_out_of_stock()}
 
 
 def _due_rating_mails(request: HttpRequest) -> Mapping[str, object]:
@@ -121,7 +122,7 @@ def _latest_reviews(request: HttpRequest) -> Mapping[str, object]:
 
 
 def _shelf_warmers(request: HttpRequest) -> Mapping[str, object]:
-    return {"products": services.get_shelf_warmers()}
+    return {"products": stock.get_shelf_warmers()}
 
 
 def _orders_per_day(request: HttpRequest) -> Mapping[str, object]:
@@ -131,7 +132,7 @@ def _orders_per_day(request: HttpRequest) -> Mapping[str, object]:
 def _low_stock(request: HttpRequest) -> Mapping[str, object]:
     threshold = get_low_stock_threshold(request.user)
     return {
-        "products": services.get_low_stock(threshold),
+        "products": stock.get_low_stock(threshold),
         "threshold": threshold,
         "max_threshold": MAX_LOW_STOCK_THRESHOLD,
     }

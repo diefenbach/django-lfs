@@ -1,15 +1,16 @@
 """The figures of the management dashboard: what the shop manager has to do and how the shop is going.
 
-The revenue figures of the shop itself live in ``lfs.order.figures``; this module adds the charts, tasks and lists
-only the dashboard shows. Every figure is computed by a few aggregate queries in the database. Days, months and years are the shop's local
-ones (``timezone.localtime()``), not UTC.
+The figures of the shop itself (revenue, top products, stock) live in ``lfs.order.figures`` and
+``lfs.catalog.stock``; this module adds the charts, tasks and lists only the dashboard shows. Every figure is computed
+by a few aggregate queries in the database. Days, months and years are the shop's local ones
+(``timezone.localtime()``), not UTC.
 """
 
 import datetime
 from typing import Literal, TypedDict
 
 from django.contrib.contenttypes.models import ContentType
-from django.db.models import Count, Max, Q, QuerySet, Sum
+from django.db.models import Count, Q, QuerySet, Sum
 from django.db.models.functions import TruncDate, TruncMonth
 from django.utils import timezone
 from django.utils.translation import gettext as _
@@ -17,13 +18,12 @@ from django.utils.translation import ngettext
 from reviews.models import Review
 
 from lfs.catalog.models import Product
-from lfs.catalog.settings import PRODUCT_WITH_VARIANTS
+from lfs.catalog import stock
 from lfs.customer.models import Customer
 from lfs.marketing.models import OrderRatingMail
 from lfs.marketing.utils import get_orders
-from lfs.order.figures import NOT_REVENUE_STATES, a_year_earlier, percent_change, revenue_orders
-from lfs.order.models import Order, OrderItem
-from lfs.manage.products.services import listed_out_of_stock
+from lfs.order.figures import a_year_earlier, percent_change, revenue_orders
+from lfs.order.models import Order
 import lfs.order.settings
 
 CHART_DAYS = 30
@@ -36,9 +36,6 @@ CHART_HEIGHT = 60
 CHART_PADDING = 6
 LATEST_ORDERS = 10
 LATEST_REVIEWS = 5
-SHELF_WARMERS = 5
-SHELF_WARMER_DAYS = 90
-LOW_STOCK = 10
 
 
 class OpenOrders(TypedDict):
@@ -145,23 +142,6 @@ class LatestReview(TypedDict):
     product: str | None
 
 
-class ShelfWarmer(TypedDict):
-    """A product in stock that did not sell lately: its stock amount and when it sold last (None when never)."""
-
-    product_id: int
-    name: str
-    stock: float
-    last_sold: datetime.datetime | None
-
-
-class LowStockProduct(TypedDict):
-    """A product whose stock runs low, and its stock amount."""
-
-    product_id: int
-    name: str
-    stock: float
-
-
 def get_open_orders() -> list[OpenOrders]:
     """Returns the number of orders in each of the ``OPEN_ORDER_STATES``, in that order, zero included."""
     open_states = lfs.order.settings.OPEN_ORDER_STATES
@@ -179,16 +159,6 @@ def get_open_orders() -> list[OpenOrders]:
 def get_reviews_to_moderate() -> int:
     """Returns the number of reviews that are not active yet."""
     return Review.objects.filter(active=False).count()
-
-
-def get_products_out_of_stock() -> int | None:
-    """Returns the number of products out of stock as the product list filtered by them shows them (a product with
-    variants once when one of its variants is out of stock), or None when no product manages its stock."""
-    stock = Product.objects.aggregate(
-        managed=Count("id", filter=Q(manage_stock_amount=True)),
-        out=Count("id", filter=listed_out_of_stock()),
-    )
-    return stock["out"] if stock["managed"] else None
 
 
 def get_due_rating_mails() -> int:
@@ -386,46 +356,6 @@ def get_latest_reviews() -> list[LatestReview]:
     ]
 
 
-def get_shelf_warmers() -> list[ShelfWarmer]:
-    """Returns the 5 products with the most stock that no revenue order of the last 90 days contains, most stock first
-    (then by name).
-
-    Only active products and variants that manage their stock, have some, and exist for 90 days at least (a new
-    product has not had the time to sell); products with variants count through their variants.
-    """
-    since = timezone.now() - datetime.timedelta(days=SHELF_WARMER_DAYS)
-    sold_lately = OrderItem.objects.filter(
-        order__in=revenue_orders().filter(created__gte=since), product__isnull=False
-    ).values("product_id")
-    products = (
-        Product.objects.filter(active=True, manage_stock_amount=True, stock_amount__gt=0, creation_date__lte=since)
-        .exclude(sub_type=PRODUCT_WITH_VARIANTS)
-        .exclude(pk__in=sold_lately)
-        .annotate(last_sold=Max("orderitem__order__created", filter=~Q(orderitem__order__state__in=NOT_REVENUE_STATES)))
-        .select_related("parent")
-        .order_by("-stock_amount", "name")[:SHELF_WARMERS]
-    )
-    return [
-        {"product_id": p.pk, "name": p.get_name(), "stock": p.stock_amount, "last_sold": p.last_sold} for p in products
-    ]
-
-
-def get_low_stock(threshold: int) -> list[LowStockProduct]:
-    """Returns the 10 products with the least stock among those with a stock amount above zero and up to
-    ``threshold``, least first (then by name).
-
-    Only active products and variants that manage their stock; products out of stock are left out (the tile "Out of
-    stock" counts them), and products with variants count through their variants.
-    """
-    products = (
-        Product.objects.filter(active=True, manage_stock_amount=True, stock_amount__gt=0, stock_amount__lte=threshold)
-        .exclude(sub_type=PRODUCT_WITH_VARIANTS)
-        .select_related("parent")
-        .order_by("stock_amount", "name")[:LOW_STOCK]
-    )
-    return [{"product_id": p.pk, "name": p.get_name(), "stock": p.stock_amount} for p in products]
-
-
 def get_salutation() -> str:
     """The greeting for the shop's local time of day: good morning from 5:00, good afternoon from 11:00, good
     evening from 18:00 (and through the night)."""
@@ -444,7 +374,7 @@ def get_todays_tasks() -> list[Task]:
     orders = sum(state["count"] for state in get_open_orders())
     reviews = get_reviews_to_moderate()
     mails = get_due_rating_mails()
-    out_of_stock = get_products_out_of_stock() or 0
+    out_of_stock = stock.get_products_out_of_stock() or 0
     lines = [
         ("orders", orders, ngettext("%(count)s order to process", "%(count)s orders to process", orders)),
         ("reviews", reviews, ngettext("%(count)s review to moderate", "%(count)s reviews to moderate", reviews)),
