@@ -28,6 +28,20 @@ Upgrading from 1.11.0 to 1.11.1
    ``manage/snippets/product_list_filters.html``, ``product_list_offered.html`` and ``product_list_picked.html``.
    Overrides of these templates need to be brought in line with the new ones.
 
+#. The Portlets tab is saved as a whole with the save pill: a POST to ``lfs_save_portlets`` with ``portlets``
+   (``<slot id>:<key>`` per portlet in the order of the slots, the key ``pa-<id>`` for a stored portlet assignment
+   and ``new-<token>`` for an added portlet), ``data-<key>`` (the urlencoded form data of an added or changed
+   portlet, for an added one with ``portlet_type``) and ``block_slot``; portlets of the object left out are deleted.
+   ``lfs_add_portlet`` and ``lfs_edit_portlet`` only check the form and send back the portlet's row
+   (``manage/portlets/portlet_row.html``) without storing anything; a dropped portlet type posts ``defaults`` to
+   ``lfs_add_portlet``, which fills its form with the form's initial values and the type's name as title, so a
+   portlet's form must be valid with its initial values to be added without a dialog. The URLs ``lfs_update_portlets``,
+   ``lfs_sort_portlets`` and ``lfs_delete_portlet``, the template ``manage/portlets/delete_portlet.html`` and the
+   global ``window.LFS_SORT_PORTLETS_URL`` are gone. ``manage/portlets/portlets_inline.html`` lists the portlet types
+   as tiles (context ``portlet_tiles`` instead of ``portlet_types``), and ``lfs/manage/js/portlets.js`` is loaded by
+   ``manage/base.html`` instead of the Portlets tabs of the shop and the pages. Overrides of ``manage/base.html`` or
+   of the templates in ``manage/portlets/`` need to be brought in line with the new ones.
+
 #. The Products tab of a category saves with the save pill: a POST to the tab's URL with the ids of the products added
    as ``add`` and of those removed as ``remove``; the products not sent stay in the category. The former fields
    ``assign_products``, ``remove_products`` and ``product-<id>`` are gone. The templates

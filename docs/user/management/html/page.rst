@@ -127,8 +127,7 @@ Portlets tab
 This tab is used to assign :term:`portlets` to the page.
 
 Blocked parent slots
-    By default a page inherits the portlets of the root. To block them, check the slots and click ``Save blocked
-    parent slots``.
+    By default a page inherits the portlets of the root. To block them, check the slots and click ``Save``.
 
 To add, edit, delete and sort portlets see :ref:`Managing portlets <portlets_concepts_manage>`.
 

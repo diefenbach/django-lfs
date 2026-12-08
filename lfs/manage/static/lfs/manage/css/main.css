@@ -549,6 +549,28 @@
   justify-content: center;
   padding: 1rem;
 }
+.lfs-portlets .portlet-item.is-removed [data-portlet-title] {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+.lfs-portlets .portlet-inherited-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--bs-secondary-color);
+  border: 1px dashed var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+}
+.lfs-portlets .portlet-inherited:not(.is-blocked) .portlet-blocked-badge {
+  display: none;
+}
+.lfs-portlets .portlet-inherited.is-blocked .portlet-inherited-title {
+  text-decoration: line-through;
+}
 .lfs-portlets .portlet-empty-info {
   color: #6c757d;
   font-size: 0.875rem;
@@ -557,6 +579,55 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+}
+@media (min-width: 992px) {
+  .lfs-portlets .portlet-palette-card {
+    position: sticky;
+    top: 1rem;
+  }
+  .lfs-portlets .portlet-palette-card .card-body {
+    overflow-y: auto;
+  }
+}
+.lfs-portlets .portlet-palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 0.5rem;
+}
+.lfs-portlets .portlet-tile {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  background: var(--bs-body-bg);
+  color: #12332e;
+  cursor: grab;
+  user-select: none;
+}
+.lfs-portlets .portlet-tile .bi {
+  flex-shrink: 0;
+}
+.lfs-portlets .portlet-tile span {
+  min-width: 0;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+.lfs-portlets .portlet-tile:hover {
+  border-color: #12332e;
+}
+.lfs-portlets .portlet-tile:focus-visible {
+  outline: 2px solid #12332e;
+  outline-offset: 2px;
+}
+.lfs-portlets .portlet-slot .portlet-tile {
+  border-style: dashed;
+  border-color: #12332e;
+  margin-bottom: 0.25rem;
 }
 
 .product-list-card {

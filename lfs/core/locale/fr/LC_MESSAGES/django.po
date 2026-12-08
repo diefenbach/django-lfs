@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 00:55+0100\n"
+"POT-Creation-Date: 2026-12-08 01:22+0100\n"
 "PO-Revision-Date: 2013-11-04 23:37+0100\n"
 "Last-Translator: Maciej Wiśniowski <pigletto@gmail.com>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -260,7 +260,7 @@ msgstr "Afficher tous les produits"
 
 #: catalog/models.py:182 catalog/models.py:2305 catalog/models.py:2414
 #: catalog/settings.py:71 discounts/models.py:56
-#: manage/templates/manage/base.html:83
+#: manage/templates/manage/base.html:84
 #: manage/templates/manage/carts/cart_list.html:86
 #: manage/templates/manage/dashboard/tiles/quick_links.html:10
 #: manage/templates/manage/discounts/discount.html:74
@@ -363,7 +363,7 @@ msgid "Category"
 msgstr "Catégorie"
 
 #: catalog/models.py:225 catalog/settings.py:72 manage/products/views.py:172
-#: manage/templates/manage/base.html:82
+#: manage/templates/manage/base.html:83
 #: manage/templates/manage/categories/category.html:21
 #: manage/templates/manage/categories/category.html:61
 #: manage/templates/manage/dashboard/tiles/quick_links.html:11
@@ -425,7 +425,7 @@ msgid "Quantity field unit"
 msgstr "Unité du champ quantité"
 
 #: catalog/models.py:651 manage/products/views.py:173
-#: manage/templates/manage/base.html:74
+#: manage/templates/manage/base.html:75
 #: manage/templates/manage/images/images.html:20
 msgid "Images"
 msgstr "Images"
@@ -662,7 +662,6 @@ msgstr "Accessoires"
 #: catalog/models.py:2405 catalog/models.py:2714 catalog/models.py:3066
 #: manage/templates/manage/actions/delete_action.html:19
 #: manage/templates/manage/pages/delete_page.html:19
-#: manage/templates/manage/portlets/delete_portlet.html:19
 #: manage/templates/manage/products/tabs/_attachments.html:21
 #: manage/templates/manage/products/tabs/_images.html:37
 #: manage/templates/manage/static_blocks/tabs/_files.html:24 page/models.py:17
@@ -705,7 +704,6 @@ msgstr "Configurable"
 #: catalog/models.py:2423 catalog/models.py:2654 customer/models.py:230
 #: discounts/models.py:52 manage/templates/manage/actions/delete_action.html:22
 #: manage/templates/manage/criteria/criteria_table.html:26
-#: manage/templates/manage/portlets/delete_portlet.html:22
 #: manage/templates/manage/products/product_list.html:55
 #: manage/templates/manage/properties/delete_property.html:22
 #: manage/templates/manage/property_groups/tabs/_assigned_properties.html:31
@@ -749,7 +747,7 @@ msgid "Step type"
 msgstr "Type d'étape"
 
 #: catalog/models.py:2444 manage/products/views.py:176
-#: manage/templates/manage/base.html:89 manage/templates/manage/base.html:92
+#: manage/templates/manage/base.html:90 manage/templates/manage/base.html:93
 #: manage/templates/manage/properties/property.html:11
 #: manage/templates/manage/properties/property.html:90
 #: manage/templates/manage/property_groups/delete_property_group.html:22
@@ -785,7 +783,7 @@ msgstr "Texte alternatif"
 msgid "Display files"
 msgstr "Afficher les fichiers"
 
-#: catalog/models.py:2808 manage/templates/manage/base.html:98
+#: catalog/models.py:2808 manage/templates/manage/base.html:99
 msgid "HTML"
 msgstr "HTML"
 
@@ -1784,25 +1782,9 @@ msgstr "Le mode de paiement a été créé."
 msgid "Payment method has been deleted."
 msgstr "Le mode de paiement a été effacé."
 
-#: manage/portlets/views.py:152 manage/portlets/views.py:159
-msgid "Portlet has been updated."
-msgstr "Le portlet a été mis à jour."
-
-#: manage/portlets/views.py:241
-msgid "Portlet has been added."
-msgstr "Le portlet a été ajouté."
-
-#: manage/portlets/views.py:310
-msgid "Portlet not found."
-msgstr "Portlet introuvable."
-
-#: manage/portlets/views.py:320
-msgid "Portlet has been deleted."
-msgstr "Le portlet a été effacé."
-
-#: manage/portlets/views.py:386
-msgid "Portlet has been saved."
-msgstr "Le portlet a été enregistré."
+#: manage/portlets/views.py:345
+msgid "Portlets have been saved."
+msgstr "Les portlets ont été enregistrés."
 
 #: manage/product_taxes/views.py:70
 msgid "Tax has been saved."
@@ -2296,7 +2278,7 @@ msgstr "Le bloc statique a bien été effacé."
 
 #: manage/templates/manage/actions/action.html:9
 #: manage/templates/manage/actions/action.html:47
-#: manage/templates/manage/base.html:66
+#: manage/templates/manage/base.html:67
 #: manage/templates/manage/carts/cart_list.html:90
 #: manage/templates/manage/categories/category.html:76
 #: manage/templates/manage/criteria/criteria_table.html:29
@@ -2368,9 +2350,9 @@ msgstr "Ajouter une action"
 #: manage/templates/manage/pages/delete_page.html:45
 #: manage/templates/manage/payment_methods/add_payment_method.html:19
 #: manage/templates/manage/payment_methods/delete_payment_method.html:42
-#: manage/templates/manage/portlets/delete_portlet.html:36
-#: manage/templates/manage/portlets/portlet_add.html:31
-#: manage/templates/manage/portlets/portlet_edit.html:30
+#: manage/templates/manage/portlets/portlet_add.html:38
+#: manage/templates/manage/portlets/portlet_edit.html:25
+#: manage/templates/manage/portlets/remove_portlets.html:21
 #: manage/templates/manage/product_taxes/add_tax.html:19
 #: manage/templates/manage/product_taxes/delete_tax.html:41
 #: manage/templates/manage/products/add_product.html:22
@@ -2416,7 +2398,6 @@ msgstr "Détails de l'action"
 #: manage/templates/manage/manufacturers/delete_manufacturer.html:16
 #: manage/templates/manage/pages/delete_page.html:16
 #: manage/templates/manage/payment_methods/delete_payment_method.html:16
-#: manage/templates/manage/portlets/delete_portlet.html:16
 #: manage/templates/manage/product_taxes/delete_tax.html:16
 #: manage/templates/manage/products/delete_product.html:16
 #: manage/templates/manage/properties/delete_property.html:16
@@ -2446,35 +2427,35 @@ msgstr ""
 msgid "Create Your First Action"
 msgstr "Créer votre première action"
 
-#: manage/templates/manage/base.html:50
+#: manage/templates/manage/base.html:51
 msgid "Go to shop"
 msgstr "Aller à la boutique"
 
-#: manage/templates/manage/base.html:50 manage/templates/manage/base.html:143
+#: manage/templates/manage/base.html:51 manage/templates/manage/base.html:144
 msgid "opens in a new tab"
 msgstr "s'ouvre dans un nouvel onglet"
 
-#: manage/templates/manage/base.html:53
+#: manage/templates/manage/base.html:54
 msgid "Toggle navigation"
 msgstr "Afficher/masquer la navigation"
 
-#: manage/templates/manage/base.html:59
+#: manage/templates/manage/base.html:60
 #: manage/templates/manage/dashboard/dashboard.html:4
 #: manage/templates/manage/dashboard/tiles.html:7
 msgid "Dashboard"
 msgstr "Tableau de bord"
 
-#: manage/templates/manage/base.html:63
+#: manage/templates/manage/base.html:64
 msgid "Shop"
 msgstr "Boutique"
 
-#: manage/templates/manage/base.html:67
+#: manage/templates/manage/base.html:68
 #: manage/templates/manage/delivery_times/delivery_time.html:10
 #: manage/templates/manage/delivery_times/delivery_time.html:44
 msgid "Delivery Times"
 msgstr "Délais de livraison"
 
-#: manage/templates/manage/base.html:68
+#: manage/templates/manage/base.html:69
 #: manage/templates/manage/manufacturers/manufacturer.html:11
 #: manage/templates/manage/manufacturers/manufacturer.html:43
 #: manage/templates/manage/manufacturers/no_manufacturers.html:14
@@ -2482,73 +2463,73 @@ msgstr "Délais de livraison"
 msgid "Manufacturers"
 msgstr "Fabricants"
 
-#: manage/templates/manage/base.html:69
+#: manage/templates/manage/base.html:70
 #: manage/templates/manage/payment_methods/payment_method.html:11
 msgid "Payment Methods"
 msgstr "Modes de paiement"
 
-#: manage/templates/manage/base.html:70
+#: manage/templates/manage/base.html:71
 msgid "Preferences"
 msgstr "Préférences"
 
-#: manage/templates/manage/base.html:71
+#: manage/templates/manage/base.html:72
 #: manage/templates/manage/shipping_methods/no_shipping_methods.html:15
 #: manage/templates/manage/shipping_methods/shipping_method.html:11
 msgid "Shipping Methods"
 msgstr "Modes de livraison"
 
-#: manage/templates/manage/base.html:72
+#: manage/templates/manage/base.html:73
 #: manage/templates/manage/product_taxes/tax.html:10
 #: manage/templates/manage/product_taxes/tax.html:32
 msgid "Product Taxes"
 msgstr "Taxes produits"
 
-#: manage/templates/manage/base.html:73
+#: manage/templates/manage/base.html:74
 #: manage/templates/manage/customer_taxes/customer_tax.html:11
 #: manage/templates/manage/customer_taxes/customer_tax.html:30
 msgid "Customer Taxes"
 msgstr "Taxes clients"
 
-#: manage/templates/manage/base.html:79
+#: manage/templates/manage/base.html:80
 msgid "Catalog"
 msgstr "Catalogue"
 
-#: manage/templates/manage/base.html:84
+#: manage/templates/manage/base.html:85
 msgid "Products Overview"
 msgstr "Aperçu des produits"
 
-#: manage/templates/manage/base.html:93
+#: manage/templates/manage/base.html:94
 #: manage/templates/manage/property_groups/property_group.html:11
 #: manage/templates/manage/property_groups/property_group.html:69
 msgid "Property Groups"
 msgstr "Groupes de propriétés"
 
-#: manage/templates/manage/base.html:101
+#: manage/templates/manage/base.html:102
 #: manage/templates/manage/pages/page.html:11
 #: manage/templates/manage/pages/page.html:47
 msgid "Pages"
 msgstr "Pages"
 
-#: manage/templates/manage/base.html:102
+#: manage/templates/manage/base.html:103
 #: manage/templates/manage/static_blocks/static_block.html:11
 msgid "Static blocks"
 msgstr "Blocs statiques"
 
-#: manage/templates/manage/base.html:107 manage/templates/manage/base.html:111
+#: manage/templates/manage/base.html:108 manage/templates/manage/base.html:112
 #: manage/templates/manage/customers/customer.html:10
 #: manage/templates/manage/customers/customer.html:86
 #: manage/templates/manage/customers/customer_list.html:82
 msgid "Customers"
 msgstr "Clients"
 
-#: manage/templates/manage/base.html:110
+#: manage/templates/manage/base.html:111
 #: manage/templates/manage/carts/cart.html:10
 #: manage/templates/manage/carts/cart.html:77
 #: manage/templates/manage/carts/cart_list.html:74
 msgid "Carts"
 msgstr "Paniers"
 
-#: manage/templates/manage/base.html:112
+#: manage/templates/manage/base.html:113
 #: manage/templates/manage/customers/customer_list.html:116
 #: manage/templates/manage/customers/tabs/_data.html:120
 #: manage/templates/manage/dashboard/tiles/orders_per_day.html:51
@@ -2559,82 +2540,82 @@ msgstr "Paniers"
 msgid "Orders"
 msgstr "Commandes"
 
-#: manage/templates/manage/base.html:113
+#: manage/templates/manage/base.html:114
 #: manage/templates/manage/reviews/review.html:10
 #: manage/templates/manage/reviews/review.html:60
 #: manage/templates/manage/reviews/review_list.html:56
 msgid "Reviews"
 msgstr "Revues"
 
-#: manage/templates/manage/base.html:118
+#: manage/templates/manage/base.html:119
 msgid "Marketing"
 msgstr "Marketing"
 
-#: manage/templates/manage/base.html:121
+#: manage/templates/manage/base.html:122
 #: manage/templates/manage/featured/featured.html:10
 msgid "Featured"
 msgstr "Mis en avant"
 
-#: manage/templates/manage/base.html:122
+#: manage/templates/manage/base.html:123
 #: portlet/templatetags/lfs_portlets_tags.py:105
 msgid "Topseller"
 msgstr "Nos meilleures ventes"
 
-#: manage/templates/manage/base.html:123
+#: manage/templates/manage/base.html:124
 #: manage/templates/manage/voucher/delete_voucher_group.html:22
 #: manage/templates/manage/voucher/voucher_group.html:75
 msgid "Vouchers"
 msgstr "Coupons"
 
-#: manage/templates/manage/base.html:124
+#: manage/templates/manage/base.html:125
 #: manage/templates/manage/discounts/discount.html:11
 #: manage/templates/manage/discounts/discount.html:44
 msgid "Discounts"
 msgstr "Discounts"
 
-#: manage/templates/manage/base.html:125
+#: manage/templates/manage/base.html:126
 #: manage/templates/manage/review_mails/review_mails.html:11
 #: manage/templates/manage/review_mails/review_mails.html:21
 msgid "Rating Mails"
 msgstr "Mails d'évaluation"
 
-#: manage/templates/manage/base.html:130
+#: manage/templates/manage/base.html:131
 msgid "Utils"
 msgstr "Outils"
 
-#: manage/templates/manage/base.html:133
+#: manage/templates/manage/base.html:134
 msgid "Miscellaneous"
 msgstr "Divers"
 
-#: manage/templates/manage/base.html:134
+#: manage/templates/manage/base.html:135
 msgid "Environment"
 msgstr "Environnement"
 
-#: manage/templates/manage/base.html:143
+#: manage/templates/manage/base.html:144
 msgid "Help"
 msgstr "Aide"
 
-#: manage/templates/manage/base.html:152
+#: manage/templates/manage/base.html:153
 msgid "Logout"
 msgstr "Se déconnecter"
 
-#: manage/templates/manage/base.html:173
+#: manage/templates/manage/base.html:174
 msgid "by"
 msgstr "par"
 
-#: manage/templates/manage/base.html:173
+#: manage/templates/manage/base.html:174
 msgid "and contributors"
 msgstr "et contributeurs"
 
-#: manage/templates/manage/base.html:173
+#: manage/templates/manage/base.html:174
 msgid "All rights reserved"
 msgstr "Tous droits réservés"
 
-#: manage/templates/manage/base.html:174
+#: manage/templates/manage/base.html:175
 msgid "Distributed under the"
 msgstr "Distribué sous"
 
-#: manage/templates/manage/base.html:174
+#: manage/templates/manage/base.html:175
 msgid "BSD-License"
 msgstr "License BSD"
 
@@ -2698,6 +2679,8 @@ msgstr "Mois"
 #: manage/templates/manage/customers/customer_list.html:63
 #: manage/templates/manage/orders/order.html:84
 #: manage/templates/manage/orders/order_list.html:81
+#: manage/templates/manage/portlets/portlet_add.html:41
+#: manage/templates/manage/portlets/portlet_edit.html:28
 #: manage/templates/manage/products/product.html:27
 #: manage/templates/manage/reviews/review.html:40
 #: manage/templates/manage/reviews/review_list.html:37
@@ -2895,12 +2878,14 @@ msgid "Move criterion (Alt+Arrow up/down)"
 msgstr "Déplacer le critère (Alt+flèche haut/bas)"
 
 #: manage/templates/manage/criteria/base.html:90
+#: manage/templates/manage/portlets/portlet_row.html:24
 #: manage/templates/manage/products/tabs/_property_group_row.html:15
 #: manage/templates/manage/snippets/product_list_row.html:21
 msgid "New"
 msgstr "Nouveau"
 
 #: manage/templates/manage/criteria/base.html:92
+#: manage/templates/manage/portlets/portlet_row.html:28
 #: manage/templates/manage/products/tabs/_property_group_row.html:17
 #: manage/templates/manage/snippets/product_list_row.html:22
 msgid "Will be removed"
@@ -2912,6 +2897,7 @@ msgid "Remove criterion"
 msgstr "Retirer le critère"
 
 #: manage/templates/manage/criteria/base.html:98
+#: manage/templates/manage/portlets/portlet_row.html:38
 #: manage/templates/manage/products/tabs/_property_group_row.html:21
 msgid "Undo"
 msgstr "Annuler"
@@ -3884,77 +3870,79 @@ msgstr "Mettre à jour les prix"
 msgid "Delete Selected"
 msgstr "Supprimer la sélection"
 
-#: manage/templates/manage/portlets/delete_portlet.html:4
-#: manage/templates/manage/portlets/delete_portlet.html:32
-msgid "Delete Portlet"
-msgstr "Supprimer le portlet"
+#: manage/templates/manage/portlets/portlet_add.html:9
+#, python-format
+msgid "Add portlet “%(portlet)s”"
+msgstr "Ajouter le portlet « %(portlet)s »"
 
-#: manage/templates/manage/portlets/delete_portlet.html:9
-msgid "Are you sure you want to delete this portlet?"
-msgstr "Voulez-vous vraiment supprimer ce portlet ?"
+#: manage/templates/manage/portlets/portlet_add.html:11
+#: manage/templates/manage/portlets/portlet_edit.html:8
+#, python-format
+msgid "Edit portlet “%(portlet)s”"
+msgstr "Modifier le portlet « %(portlet)s »"
 
-#: manage/templates/manage/portlets/delete_portlet.html:14
-msgid "Portlet Details"
-msgstr "Détails du portlet"
+#: manage/templates/manage/portlets/portlet_row.html:26
+msgid "Changed"
+msgstr "Modifié"
 
-#: manage/templates/manage/portlets/portlet_add.html:4
-#: manage/templates/manage/properties/property.html:252
-msgid "Add"
-msgstr "Ajouter"
-
-#: manage/templates/manage/portlets/portlet_add.html:12
-#: manage/templates/manage/portlets/portlet_edit.html:12
-#: manage/templates/manage/portlets/portlets_inline.html:52
-msgid "Slot"
-msgstr "Slot"
-
-#: manage/templates/manage/portlets/portlet_add.html:34
-#: manage/templates/manage/portlets/portlet_edit.html:34
-msgid "Save portlet"
-msgstr "Enregistrer le portlet"
-
-#: manage/templates/manage/portlets/portlet_edit.html:4
-#: manage/templates/manage/portlets/portlets_inline.html:78
+#: manage/templates/manage/portlets/portlet_row.html:32
+#: manage/templates/manage/portlets/portlet_row.html:33
 msgid "Edit"
 msgstr "Editer"
 
-#: manage/templates/manage/portlets/portlets_inline.html:7
+#: manage/templates/manage/portlets/portlet_row.html:37
+#: manage/templates/manage/portlets/portlet_row.html:38
+#: manage/templates/manage/products/tabs/_categories.html:15
+#: manage/templates/manage/products/tabs/_property_group_row.html:23
+msgid "Remove"
+msgstr "Retirer"
+
+#: manage/templates/manage/portlets/portlets_inline.html:12
 msgid "Blocked parent slots"
 msgstr "Slots parents bloqués"
 
-#: manage/templates/manage/portlets/portlets_inline.html:31
-msgid "Save blocked parent slots"
-msgstr "Enregistrer le blocage des slots parents"
-
-#: manage/templates/manage/portlets/portlets_inline.html:41
+#: manage/templates/manage/portlets/portlets_inline.html:34
 msgid "Slots"
 msgstr "Slots"
 
-#: manage/templates/manage/portlets/portlets_inline.html:58
+#: manage/templates/manage/portlets/portlets_inline.html:45
+msgid "Slot"
+msgstr "Slot"
+
+#: manage/templates/manage/portlets/portlets_inline.html:57
+#, python-format
+msgid "inherited from <a href=\"%(url)s\">%(owner)s</a>"
+msgstr "hérité de <a href=\"%(url)s\">%(owner)s</a>"
+
+#: manage/templates/manage/portlets/portlets_inline.html:59
+msgid "Blocked"
+msgstr "Bloqué"
+
+#: manage/templates/manage/portlets/portlets_inline.html:67
 msgid "Portlets can be added here"
 msgstr "Vous pouvez ajouter des portlets ici"
 
-#: manage/templates/manage/portlets/portlets_inline.html:86
-#: manage/templates/manage/products/tabs/_variants.html:41
-#: manage/templates/manage/products/tabs/_variants.html:53
-msgid "Delete"
-msgstr "Effacer"
-
-#: manage/templates/manage/portlets/portlets_inline.html:102
+#: manage/templates/manage/portlets/portlets_inline.html:85
 msgid "Add new portlet"
 msgstr "Ajouter un nouveau portlet"
 
-#: manage/templates/manage/portlets/portlets_inline.html:114
-msgid "Portlet Type"
-msgstr "Type de portlet"
+#: manage/templates/manage/portlets/portlets_inline.html:88
+msgid "Drag a portlet into a slot, or click it to add it at the end."
+msgstr ""
+"Faites glisser un portlet dans un emplacement, ou cliquez dessus pour "
+"l'ajouter à la fin."
 
-#: manage/templates/manage/portlets/portlets_inline.html:116
-msgid "Select a portlet type..."
-msgstr "Choisir un type de portlet…"
+#: manage/templates/manage/portlets/remove_portlets.html:7
+msgid "Delete portlets"
+msgstr "Supprimer les portlets"
 
-#: manage/templates/manage/portlets/portlets_inline.html:128
-msgid "Add portlet"
-msgstr "Ajouter un portlet"
+#: manage/templates/manage/portlets/remove_portlets.html:10
+msgid "Saving deletes these portlets:"
+msgstr "L'enregistrement supprime ces portlets :"
+
+#: manage/templates/manage/portlets/remove_portlets.html:19
+msgid "Save and delete"
+msgstr "Enregistrer et supprimer"
 
 #: manage/templates/manage/product_taxes/add_tax.html:4
 #: manage/templates/manage/product_taxes/add_tax.html:15
@@ -4172,11 +4160,6 @@ msgstr "Catégories assignées"
 msgid "The product is not in any category."
 msgstr "Le produit n'est dans aucune catégorie."
 
-#: manage/templates/manage/products/tabs/_categories.html:15
-#: manage/templates/manage/products/tabs/_property_group_row.html:23
-msgid "Remove"
-msgstr "Retirer"
-
 #: manage/templates/manage/products/tabs/_categories.html:21
 msgid "All categories"
 msgstr "Toutes les catégories"
@@ -4359,6 +4342,11 @@ msgstr "Bas"
 msgid "Do you really want to delete this property and all its options?"
 msgstr "Voulez-vous vraiment supprimer cette propriété et toutes ses options ?"
 
+#: manage/templates/manage/products/tabs/_variants.html:41
+#: manage/templates/manage/products/tabs/_variants.html:53
+msgid "Delete"
+msgstr "Effacer"
+
 #: manage/templates/manage/products/tabs/_variants.html:49
 #: manage/templates/manage/properties/property.html:287
 msgid "Do you really want to delete this option?"
@@ -4536,6 +4524,10 @@ msgstr "Sélectionnez les options du champ"
 #: manage/templates/manage/properties/property.html:240
 msgid "Option name"
 msgstr "Nom de l'option"
+
+#: manage/templates/manage/properties/property.html:252
+msgid "Add"
+msgstr "Ajouter"
 
 #: manage/templates/manage/properties/property.html:279
 msgid "Save option"
@@ -5881,6 +5873,45 @@ msgstr ""
 #~ msgid "Edit Criteria for"
 #~ msgstr "Modifier les critères de"
 
+#~ msgid "Portlet has been updated."
+#~ msgstr "Le portlet a été mis à jour."
+
+#~ msgid "Portlet has been added."
+#~ msgstr "Le portlet a été ajouté."
+
+#~ msgid "Portlet not found."
+#~ msgstr "Portlet introuvable."
+
+#~ msgid "Portlet has been deleted."
+#~ msgstr "Le portlet a été effacé."
+
+#~ msgid "Portlet has been saved."
+#~ msgstr "Le portlet a été enregistré."
+
+#~ msgid "Delete Portlet"
+#~ msgstr "Supprimer le portlet"
+
+#~ msgid "Are you sure you want to delete this portlet?"
+#~ msgstr "Voulez-vous vraiment supprimer ce portlet ?"
+
+#~ msgid "Portlet Details"
+#~ msgstr "Détails du portlet"
+
+#~ msgid "Save portlet"
+#~ msgstr "Enregistrer le portlet"
+
+#~ msgid "Save blocked parent slots"
+#~ msgstr "Enregistrer le blocage des slots parents"
+
+#~ msgid "Portlet Type"
+#~ msgstr "Type de portlet"
+
+#~ msgid "Select a portlet type..."
+#~ msgstr "Choisir un type de portlet…"
+
+#~ msgid "Add portlet"
+#~ msgstr "Ajouter un portlet"
+
 #, python-format
 #~ msgid "%(count)d image"
 #~ msgid_plural "%(count)d images"
@@ -5896,6 +5927,36 @@ msgstr ""
 #~ msgid "Properties per Page"
 #~ msgstr "Propriétés par page"
 
+#~ msgid "Saved"
+#~ msgstr "Enregistré"
+
+#~ msgid "To do"
+#~ msgstr "À faire"
+
+#~ msgid "How it is going"
+#~ msgstr "Comment ça se passe"
+
+#~ msgid "Revenue per day of the last 30 days"
+#~ msgstr "Chiffre d'affaires par jour sur les 30 derniers jours"
+
+#~ msgid "Select Property Groups"
+#~ msgstr "Choisir les groupes de propriétés"
+
+#~ msgid "Hold Ctrl/Cmd to select multiple groups"
+#~ msgstr "Maintenez Ctrl/Cmd pour sélectionner plusieurs groupes"
+
+#~ msgid "Update property groups"
+#~ msgstr "Actualiser les groupes de propriétés"
+
+#~ msgid "Update default values"
+#~ msgstr "Actualiser les valeurs par défaut"
+
+#~ msgid "Update filter values"
+#~ msgstr "Actualiser les valeurs filtrées"
+
+#~ msgid "Update displayed values"
+#~ msgstr "Actualiser les valeurs affichées"
+
 #~ msgid "Default Shop Locale"
 #~ msgstr "Valeurs par défaut"
 
@@ -5910,10 +5971,6 @@ msgstr ""
 
 #~ msgid "Cheapest"
 #~ msgstr "Moins cher"
-
-#, fuzzy
-#~ msgid "The action has been saved."
-#~ msgstr "L'action a été enregistrée."
 
 #, fuzzy
 #~ msgid "The actions have been sorted."
@@ -6563,3 +6620,7 @@ msgstr ""
 
 #~ msgid "Delete group"
 #~ msgstr "Effacer le groupe"
+
+#, fuzzy
+#~ msgid "The action has been saved."
+#~ msgstr "L'action a été enregistrée."
