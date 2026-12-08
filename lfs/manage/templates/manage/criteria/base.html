@@ -1,11 +1,21 @@
 {% load i18n static %}
-<tr class="criterion" id="criterion-{{ id }}">
+{% comment %}
+One row of a criteria form (manage/criteria/criteria_table.html, criteria.js), rendered by Criterion.render. The hidden
+input "criterion" sends the row's id in the order of the rows, which is the order the criteria are saved in; the handle
+drags the row, or moves it with Alt+Arrow up/down. The trash button marks a stored row "Will be removed" (its fields
+are disabled, so not sent) until it is clicked again, and takes a row added on the page (new) out.
+{% endcomment %}
+<tr class="criterion" id="criterion-{{ id }}"{% if new %} data-new{% endif %}>
     <td class="px-2">
-        <input type="text" 
-               class="form-control form-control-sm position" 
-               name="position-{{ id }}" 
-               value="{{ position }}" 
-               style="width: 3rem;" />
+        <input type="hidden" name="criterion" value="{{ id }}">
+        <button type="button"
+                class="btn btn-sm btn-link text-body-secondary p-0 mt-2"
+                style="cursor: move;"
+                data-criterion-handle
+                title="{% trans 'Drag to move, or press Alt+Arrow up/down' %}"
+                aria-label="{% trans 'Move criterion (Alt+Arrow up/down)' %}">
+            <i class="bi bi-grip-vertical" aria-hidden="true"></i>
+        </button>
     </td>
     <td class="px-2">
         {% block criteria %}
@@ -50,33 +60,43 @@
                 </select>
             {% endif %}
             {% if value_type == criterion.MULTIPLE_SELECT %}
-                <select name="value-{{ id }}"
-                        class="form-select form-select-sm"
-                        multiple="multiple"
-                        size="5">
-                    {% for value in selectable_values %}
-                        <option value="{{ value.id }}" {% if value.selected %}selected="selected"{% endif %}>{{ value.name }}</option>
-                    {% endfor %}
-                </select>
+                <div class="criterion-checkboxes" data-criterion-checkboxes>
+                    {% if selectable_values|length > 8 %}
+                        <input type="search"
+                               class="form-control form-control-sm mb-1"
+                               placeholder="{% trans 'Search' %}"
+                               aria-label="{% trans 'Search' %}"
+                               data-criterion-filter>
+                    {% endif %}
+                    <div class="border rounded px-2 py-1 overflow-auto small" style="max-height: 12rem;">
+                        {% for value in selectable_values %}
+                            <div class="form-check" data-criterion-option>
+                                <input class="form-check-input"
+                                       type="checkbox"
+                                       name="value-{{ id }}"
+                                       value="{{ value.id }}"
+                                       id="value-{{ id }}-{{ value.id }}"
+                                       {% if value.selected %}checked{% endif %}>
+                                <label class="form-check-label" for="value-{{ id }}-{{ value.id }}">{{ value.name }}</label>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
             {% endif %}
         {% endblock %}
     </td>
-    <td class="px-2">
-        <div class="btn-group" role="group">
-            <button type="button" 
-                    class="btn btn-sm btn-outline-success criterion-add-button"
-                    hx-get="{% url 'lfs_manage_add_criterion' %}"
-                    hx-target="closest tr"
-                    hx-swap="afterend">
-                <i class="bi bi-plus"></i>
-            </button>
-            <button type="button" 
-                    class="btn btn-sm btn-outline-danger criterion-delete-button"
-                    hx-delete="{% url 'lfs_manage_delete_criterion' %}"
-                    hx-target="closest tr"
-                    hx-swap="outerHTML">
-                <i class="bi bi-trash"></i>
-            </button>
-        </div>
+    <td class="px-2 text-nowrap text-end">
+        {% if new %}
+            <span class="badge text-bg-success">{% trans "New" %}</span>
+        {% endif %}
+        <span class="badge text-bg-danger" data-removed-badge hidden>{% trans "Will be removed" %}</span>
+        <button type="button"
+                class="btn btn-sm btn-outline-danger criterion-delete-button"
+                data-remove-criterion
+                title="{% trans 'Remove criterion' %}"
+                aria-label="{% trans 'Remove criterion' %}"
+                data-label-undo="{% trans 'Undo' %}">
+            <i class="bi bi-trash" aria-hidden="true"></i>
+        </button>
     </td>
 </tr>

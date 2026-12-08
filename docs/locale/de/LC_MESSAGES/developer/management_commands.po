@@ -1,0 +1,122 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2009-2026, Kai Diefenbach, et al.
+# This file is distributed under the same license as the django-lfs package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-lfs 1.11\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 19:01+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: django-lfs\n"
+"Language: de\n"
+"Language-Team: German\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Management commands"
+msgstr "Management-Befehle"
+
+msgid ""
+"LFS provides these management commands. Run them with ``python manage.py "
+"<command>``."
+msgstr ""
+"LFS stellt diese Management-Befehle bereit. Führen Sie sie mit ``python "
+"manage.py <command>`` aus."
+
+msgid "Setup"
+msgstr "Einrichtung"
+
+msgid "lfs_init"
+msgstr "lfs_init"
+
+msgid ""
+"Fills an empty database with a working shop: the shop with its "
+"preferences, a delivery time, a shipping method, payment methods, the "
+"pages for terms and imprint, and the country USA. Run it once after the "
+"first ``migrate``."
+msgstr ""
+"Füllt eine leere Datenbank mit einem funktionierenden Shop: der Shop mit "
+"seinen Einstellungen, eine Lieferzeit, eine Lieferart, Zahlungsweisen, "
+"die Seiten für AGB und Impressum und das Land USA. Führen Sie ihn einmal "
+"nach dem ersten ``migrate`` aus."
+
+msgid "lfs_regenerate_thumbs"
+msgstr "lfs_regenerate_thumbs"
+
+msgid ""
+"Creates the missing thumbnails of the images of the shop, the categories "
+"and the products, for instance after :ref:`LFS_THUMBNAIL_SIZES "
+"<settings_miscellaneous>` has been changed."
+msgstr ""
+"Erzeugt die fehlenden Thumbnails der Bilder des Shops, der Kategorien und"
+" der Produkte, zum Beispiel nachdem :ref:`LFS_THUMBNAIL_SIZES "
+"<settings_miscellaneous>` geändert wurde."
+
+msgid "lfs_generate_products"
+msgstr "lfs_generate_products"
+
+msgid ""
+"Deletes all products, categories, images and properties and creates "
+"sample data for development and tests: seven clothing categories, four of"
+" which contain 19 products with images each. Do not run it in a shop in "
+"production."
+msgstr ""
+"Löscht alle Produkte, Kategorien, Bilder und Eigenschaften und erzeugt "
+"Beispieldaten für Entwicklung und Tests: sieben Bekleidungskategorien, "
+"von denen vier je 19 Produkte mit Bildern enthalten. Führen Sie ihn nicht"
+" in einem Shop in Produktion aus."
+
+msgid "Cleanup"
+msgstr "Aufräumen"
+
+msgid ""
+"These commands keep the database small. Run ``lfs_cleanup`` regularly, "
+"for instance daily with cron."
+msgstr ""
+"Diese Befehle halten die Datenbank klein. Führen Sie ``lfs_cleanup`` "
+"regelmäßig aus, zum Beispiel täglich mit cron."
+
+msgid "lfs_cleanup"
+msgstr "lfs_cleanup"
+
+msgid "Runs all cleanup commands below at once."
+msgstr "Führt alle Aufräumbefehle unten auf einmal aus."
+
+msgid "cleanup_customers"
+msgstr "cleanup_customers"
+
+msgid ""
+"LFS creates a customer for every visitor who puts something into the "
+"cart. This command removes the customers who did not register and have "
+"neither a cart nor an order."
+msgstr ""
+"LFS legt für jeden Besucher, der etwas in den Warenkorb legt, einen "
+"Kunden an. Dieser Befehl entfernt die Kunden, die sich nicht registriert "
+"haben und weder einen Warenkorb noch eine Bestellung haben."
+
+msgid "cleanup_addresses"
+msgstr "cleanup_addresses"
+
+msgid ""
+"Removes addresses that belong neither to a customer nor to an order, for "
+"instance those of customers removed by ``cleanup_customers``."
+msgstr ""
+"Entfernt Adressen, die weder zu einem Kunden noch zu einer Bestellung "
+"gehören, zum Beispiel die von Kunden, die ``cleanup_customers`` entfernt "
+"hat."
+
+msgid "cleanup_carts"
+msgstr "cleanup_carts"
+
+msgid ""
+"Removes carts that have not been changed for 7 days; ``--days`` sets a "
+"different number of days::"
+msgstr ""
+"Entfernt Warenkörbe, die seit 7 Tagen nicht geändert wurden; ``--days`` "
+"legt eine andere Anzahl von Tagen fest::"
+

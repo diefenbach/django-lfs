@@ -3,7 +3,6 @@
 # This file is distributed under the same license as the django-lfs package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: django-lfs 1.9\n"

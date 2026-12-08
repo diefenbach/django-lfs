@@ -10,9 +10,18 @@ where the two disagree.
   - `docs/developer/` for settings, APIs, signals, management commands, templates and template blocks;
   - `docs/introduction/upgrade_notes.rst` for anything an existing shop has to do when upgrading;
   - `HISTORY.txt` (Added / Changed / Fixed / Removed) for every user-visible change.
-- The user documentation exists in English and German. English (`.rst`) is the source; German lives in
-  `docs/locale/de/LC_MESSAGES/` as Sphinx gettext `.po` files. After changing English user docs, refresh the `.po`
-  files and translate every new or changed entry (see `docs/README.md`); no untranslated or fuzzy entries may remain
-  in `docs/user`. Use the terms of the German management interface (`lfs/core/locale/de/LC_MESSAGES/django.po`).
+- The whole documentation exists in English and German: user docs, introduction (including the upgrade notes),
+  developer docs, add-ons and the other pages. English (`.rst`) is the source; German lives in
+  `docs/locale/de/LC_MESSAGES/` as Sphinx gettext `.po` files. After changing any English page, refresh the `.po`
+  files and translate every new or changed entry (see `docs/README.md`); no untranslated or fuzzy entries may remain.
+  Only the change list included from `HISTORY.txt` stays English. Use the terms of the German management interface
+  (`lfs/core/locale/de/LC_MESSAGES/django.po`).
 - New strings in code and templates get their German translation in `lfs/core/locale/de/LC_MESSAGES/django.po`
   (and a compiled `.mo`) in the same change.
+
+## Tests
+
+- A test that depends on the date or time fixes the clock itself (patch `time.time` with `mocker`, or set the stored
+  datetimes explicitly) and compares dates in the shop's time zone (`Europe/Berlin` in `tests/settings.py`, via
+  `django.utils.timezone.localtime`), never `datetime.date()` of a UTC datetime. A test must pass at every hour of the
+  day: CI runs at night too, and a test that only fails around midnight blocks every merge for that time.

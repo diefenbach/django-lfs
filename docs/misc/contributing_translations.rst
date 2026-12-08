@@ -17,7 +17,7 @@ checkout set up as described in :doc:`/developer/developing`.
 Update and translate the catalog of django-lfs
 ==============================================
 
-#. Collect the texts. The catalog lists its sources relative to ``lfs/``, so run ``makemessages`` there, through a
+#. Collect the texts. The catalog lists its sources relative to ``lfs/``, so run ``makemessages`` there, using a
    temporary link to the catalog::
 
     $ cd lfs
@@ -30,14 +30,14 @@ Update and translate the catalog of django-lfs
 #. Translate ``lfs/core/locale/de/LC_MESSAGES/django.po`` with an editor such as Poedit, or any text editor: fill
    the empty ``msgstr`` entries and check the ``fuzzy`` ones (then remove the ``fuzzy`` flag).
 
-#. Compile it and look at the result in a shop with your checkout (see :doc:`/developer/developing`)::
+#. Compile it and check the result in a shop that uses your checkout (see :doc:`/developer/developing`)::
 
     $ cd lfs/core
     $ uv run django-admin compilemessages -l de
 
 #. Commit the ``.po`` and ``.mo`` files and open a pull request.
 
-For the default theme run ``makemessages`` and ``compilemessages`` in ``lfs/theme``; there the catalog is in the
+For the default theme, run ``makemessages`` and ``compilemessages`` in ``lfs/theme``; its catalog is in the
 usual place, so no link is needed.
 
 See also

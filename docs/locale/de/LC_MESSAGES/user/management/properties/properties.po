@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-lfs 1.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 12:32+0100\n"
+"POT-Creation-Date: 2026-12-07 22:33+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: django-lfs\n"
 "Language: de\n"
@@ -79,9 +79,6 @@ msgstr ""
 " Produkte. Suche und Filter bleiben erhalten, während Sie zwischen "
 "Eigenschaften und Tabs wechseln."
 
-msgid "The Data tab of a property"
-msgstr "Der Tab Daten einer Eigenschaft"
-
 msgid "Site Actions"
 msgstr "Schaltflächen der Seite"
 
@@ -126,6 +123,9 @@ msgstr ":ref:`Produkte <properties_management_products>`"
 
 msgid "Data tab"
 msgstr "Tab Daten"
+
+msgid "The Data tab of a property"
+msgstr "Der Tab Daten einer Eigenschaft"
 
 msgid "Name"
 msgstr "Name"
@@ -296,6 +296,9 @@ msgstr ""
 msgid "Property Groups tab"
 msgstr "Tab Eigenschaftsgruppen"
 
+msgid "The Property Groups tab of a property"
+msgstr "Der Tab Eigenschaftsgruppen einer Eigenschaft"
+
 msgid "The property groups the property belongs to. Click a group to manage it."
 msgstr ""
 "Die Eigenschaftsgruppen, zu denen die Eigenschaft gehört. Klicken Sie auf"
@@ -304,12 +307,17 @@ msgstr ""
 msgid "Products tab"
 msgstr "Tab Produkte"
 
+msgid "The Products tab of a property"
+msgstr "Der Tab Produkte einer Eigenschaft"
+
 msgid ""
 "The products that have the property through their property groups, each "
-"with these groups. Click a product to manage it."
+"with these groups, and their number. More products load while you scroll "
+"down. Click a product to manage it."
 msgstr ""
 "Die Produkte, die die Eigenschaft über ihre Eigenschaftsgruppen haben, "
-"jeweils mit diesen Gruppen. Klicken Sie auf ein Produkt, um es zu "
+"jeweils mit diesen Gruppen, und ihre Anzahl. Beim Herunterscrollen werden"
+" weitere Produkte nachgeladen. Klicken Sie auf ein Produkt, um es zu "
 "verwalten."
 
 msgid "See also"

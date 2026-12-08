@@ -1,0 +1,640 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2009-2026, Kai Diefenbach, et al.
+# This file is distributed under the same license as the django-lfs package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-lfs 1.11\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:56+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: django-lfs\n"
+"Language: de\n"
+"Language-Team: German\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "API"
+msgstr "API"
+
+msgid "Plug-ins"
+msgstr "Plug-ins"
+
+msgid "Criterion"
+msgstr "Criterion"
+
+msgid "Base class for all criteria."
+msgstr "Basisklasse für alle Kriterien."
+
+msgid "**Attributes:**"
+msgstr "**Attribute:**"
+
+msgid "cart"
+msgstr "cart"
+
+msgid "The current cart of the current customer."
+msgstr "Der aktuelle Warenkorb des aktuellen Kunden."
+
+msgid "content"
+msgstr "content"
+
+msgid "The content object the criterion belongs to."
+msgstr "Das Inhaltsobjekt, zu dem das Kriterium gehört."
+
+msgid "operator"
+msgstr "operator"
+
+msgid "The currently selected operator of the criterion."
+msgstr "Der aktuell gewählte Operator des Kriteriums."
+
+msgid "position"
+msgstr "position"
+
+msgid ""
+"The position of the criterion in the list of criteria of the content "
+"object."
+msgstr "Die Position des Kriteriums in der Liste der Kriterien des Inhaltsobjekts."
+
+msgid "product"
+msgstr "product"
+
+msgid ""
+"The product, if the criterion is called from a product detail view. "
+"Otherwise this is None."
+msgstr ""
+"Das Produkt, wenn das Kriterium aus einer Produkt-Detailansicht "
+"aufgerufen wird. Andernfalls ist es None."
+
+msgid "request"
+msgstr "request"
+
+msgid "The current request."
+msgstr "Der aktuelle Request."
+
+msgid "**Constants:**"
+msgstr "**Konstanten:**"
+
+msgid ""
+"EQUAL, LESS_THAN, LESS_THAN_EQUAL, GREATER_THAN, GREATER_THAN_EQUAL, "
+"IS_SELECTED, IS_NOT_SELECTED, IS_VALID, IS_NOT_VALID, CONTAINS"
+msgstr ""
+"EQUAL, LESS_THAN, LESS_THAN_EQUAL, GREATER_THAN, GREATER_THAN_EQUAL, "
+"IS_SELECTED, IS_NOT_SELECTED, IS_VALID, IS_NOT_VALID, CONTAINS"
+
+msgid "Integers that represent certain operators."
+msgstr "Ganzzahlen, die bestimmte Operatoren darstellen."
+
+msgid "INPUT, SELECT, MULTIPLE_SELECT"
+msgstr "INPUT, SELECT, MULTIPLE_SELECT"
+
+msgid ""
+"Constants that represent the types of selectable values. "
+"``get_value_type`` must return one of them."
+msgstr ""
+"Konstanten, die die Arten auswählbarer Werte darstellen. "
+"``get_value_type`` muss eine davon zurückgeben."
+
+msgid "NUMBER_OPERATORS"
+msgstr "NUMBER_OPERATORS"
+
+msgid "A list of operators which can be returned from ``get_operators``."
+msgstr "Eine Liste von Operatoren, die ``get_operators`` zurückgeben kann."
+
+msgid "SELECTION_OPERATORS"
+msgstr "SELECTION_OPERATORS"
+
+msgid "VALID_OPERATORS"
+msgstr "VALID_OPERATORS"
+
+msgid "STRING_OPERATORS"
+msgstr "STRING_OPERATORS"
+
+msgid ""
+"Returns the selectable operators of the criterion, which are displayed to"
+" the shop manager. This is a list of lists: the first value is an integer"
+" that is stored in the criterion, the second value is the string "
+"displayed to the shop manager, e.g.:"
+msgstr ""
+"Gibt die auswählbaren Operatoren des Kriteriums zurück, die dem Shop-"
+"Manager angezeigt werden. Das ist eine Liste von Listen: Der erste Wert "
+"ist eine Ganzzahl, die im Kriterium gespeichert wird, der zweite der "
+"Text, der dem Shop-Manager angezeigt wird, z. B.:"
+
+msgid "You can use one of the provided class attributes (see above):"
+msgstr ""
+"Sie können eines der bereitgestellten Klassenattribute verwenden (siehe "
+"oben):"
+
+msgid ""
+"Returns the selectable values as a list of dictionaries (see below). This"
+" is only called when ``get_value_type`` returns SELECT or "
+"MULTIPLE_SELECT."
+msgstr ""
+"Gibt die auswählbaren Werte als Liste von Dictionaries zurück (siehe "
+"unten). Wird nur aufgerufen, wenn ``get_value_type`` SELECT oder "
+"MULTIPLE_SELECT zurückgibt."
+
+msgid ""
+"Returns the template to render the criterion. A template of your own "
+"extends ``manage/criteria/base.html`` and fills its blocks ``criteria``, "
+"``operators`` or ``values``."
+msgstr ""
+"Gibt das Template zurück, mit dem das Kriterium dargestellt wird. Ein "
+"eigenes Template erweitert ``manage/criteria/base.html`` und füllt dessen"
+" Blöcke ``criteria``, ``operators`` oder ``values``."
+
+msgid "Returns the type of the selectable values field. Must return one of:"
+msgstr ""
+"Gibt die Art des Felds für die auswählbaren Werte zurück. Muss eines "
+"davon zurückgeben:"
+
+msgid "self.INPUT"
+msgstr "self.INPUT"
+
+msgid "self.SELECT"
+msgstr "self.SELECT"
+
+msgid "self.MULTIPLE_SELECT"
+msgstr "self.MULTIPLE_SELECT"
+
+msgid ""
+"The management shows MULTIPLE_SELECT values as checkboxes (with a search "
+"field above more than eight values); the checked ones reach ``update`` as"
+" a list, which is empty when none is checked."
+msgstr ""
+"Die Verwaltung zeigt Werte mit MULTIPLE_SELECT als Checkboxen (mit einem "
+"Suchfeld über mehr als acht Werten); die angehakten erreichen ``update`` "
+"als Liste, die leer ist, wenn keiner angehakt ist."
+
+msgid "Returns the current value of the criterion."
+msgstr "Gibt den aktuellen Wert des Kriteriums zurück."
+
+msgid "Returns ``True`` if the criterion is valid, otherwise ``False``."
+msgstr ""
+"Gibt ``True`` zurück, wenn das Kriterium gültig ist, andernfalls "
+"``False``."
+
+msgid ""
+"Renders the criterion as a row of the management's criteria form. "
+"``row_id`` names the row's fields (``type-<row_id>``, "
+"``operator-<row_id>``, ``value-<row_id>``); it defaults to ``ex<id>`` for"
+" a stored criterion and to a new random id otherwise. Each row sends its "
+"id in the hidden input ``criterion``, so the form sends the ids in the "
+"order of its rows, which is the order the criteria are saved in."
+msgstr ""
+"Stellt das Kriterium als Zeile des Kriterien-Formulars der Verwaltung "
+"dar. ``row_id`` benennt die Felder der Zeile (``type-<row_id>``, "
+"``operator-<row_id>``, ``value-<row_id>``); ohne Angabe ist es ``ex<id>``"
+" für ein gespeichertes Kriterium und sonst eine neue zufällige ID. Jede "
+"Zeile sendet ihre ID im versteckten Feld ``criterion``, so sendet das "
+"Formular die IDs in der Reihenfolge seiner Zeilen, und in dieser "
+"Reihenfolge werden die Kriterien gespeichert."
+
+msgid "Updates the value of the criterion."
+msgstr "Aktualisiert den Wert des Kriteriums."
+
+msgid "**Parameters:**"
+msgstr "**Parameter:**"
+
+msgid "value"
+msgstr "value"
+
+msgid "The value the shop user has entered for the criterion."
+msgstr "Der Wert, den der Shop-Anwender für das Kriterium eingegeben hat."
+
+msgid "OrderNumberGenerator"
+msgstr "OrderNumberGenerator"
+
+msgid "The base class all order number generators should inherit from."
+msgstr "Die Basisklasse, von der alle Bestellnummern-Generatoren erben sollten."
+
+msgid "The current cart of the customer."
+msgstr "Der aktuelle Warenkorb des Kunden."
+
+msgid "customer"
+msgstr "customer"
+
+msgid "The customer of the order."
+msgstr "Der Kunde der Bestellung."
+
+msgid "order"
+msgstr "order"
+
+msgid "The order for which a new number is generated."
+msgstr "Die Bestellung, für die eine neue Nummer erzeugt wird."
+
+msgid "user"
+msgstr "user"
+
+msgid "The user of the order."
+msgstr "Der Benutzer der Bestellung."
+
+msgid ""
+"Returns the form that is used in the shop preferences of the management "
+"interface."
+msgstr ""
+"Gibt das Formular zurück, das in den Shop-Einstellungen der Verwaltung "
+"verwendet wird."
+
+msgid "All parameters are passed to the form."
+msgstr "Alle Parameter werden an das Formular übergeben."
+
+msgid ""
+"Returns the next order number as a string. Derived classes must implement"
+" this method."
+msgstr ""
+"Gibt die nächste Bestellnummer als String zurück. Abgeleitete Klassen "
+"müssen diese Methode implementieren."
+
+msgid "formatted"
+msgstr "formatted"
+
+#, python-format
+msgid ""
+"If True, the number is returned in the stored format, which is based on "
+"Python's string formatting operators, e.g. ``%04d``."
+msgstr ""
+"Wenn True, wird die Nummer im gespeicherten Format zurückgegeben, das auf"
+" den String-Formatierungsoperatoren von Python beruht, z. B. ``%04d``."
+
+msgid ""
+"Returns a list of fields that are excluded from the model form; see also "
+"``get_form``."
+msgstr ""
+"Gibt eine Liste von Feldern zurück, die aus dem Model-Formular "
+"ausgeschlossen werden; siehe auch ``get_form``."
+
+msgid ""
+"Initializes the order number generator. LFS calls this method "
+"automatically."
+msgstr ""
+"Initialisiert den Bestellnummern-Generator. LFS ruft diese Methode "
+"automatisch auf."
+
+msgid "PaymentMethodProcessor"
+msgstr "PaymentMethodProcessor"
+
+msgid ""
+"The base class all third-party payment method processors should inherit "
+"from."
+msgstr ""
+"Die Basisklasse, von der alle Zahlungsprozessoren von Drittanbietern "
+"erben sollten."
+
+msgid "The current cart. This is only set when the create order time is ACCEPTED."
+msgstr ""
+"Der aktuelle Warenkorb. Er ist nur gesetzt, wenn der Zeitpunkt der "
+"Bestellanlage ACCEPTED ist."
+
+msgid ""
+"The current order. This is only set when the create order time is "
+"IMMEDIATELY."
+msgstr ""
+"Die aktuelle Bestellung. Sie ist nur gesetzt, wenn der Zeitpunkt der "
+"Bestellanlage IMMEDIATELY ist."
+
+msgid "Returns the time when the order should be created. It is one of:"
+msgstr ""
+"Gibt den Zeitpunkt zurück, zu dem die Bestellung angelegt werden soll. "
+"Einer von:"
+
+msgid "PM_ORDER_IMMEDIATELY"
+msgstr "PM_ORDER_IMMEDIATELY"
+
+msgid "The order is created immediately before the payment is processed."
+msgstr "Die Bestellung wird unmittelbar vor der Verarbeitung der Zahlung angelegt."
+
+msgid "PM_ORDER_ACCEPTED"
+msgstr "PM_ORDER_ACCEPTED"
+
+msgid "The order is created when the payment has been processed and accepted."
+msgstr ""
+"Die Bestellung wird angelegt, wenn die Zahlung verarbeitet und akzeptiert"
+" wurde."
+
+msgid ""
+"Returns a link to the payment service to pay the current order. It is "
+"displayed on the thank-you page and in the order confirmation e-mail, so "
+"the customer can pay the order again if something has gone wrong."
+msgstr ""
+"Gibt einen Link zum Zahlungsdienst zurück, um die aktuelle Bestellung zu "
+"bezahlen. Er wird auf der Danke-Seite und in der E-Mail mit der "
+"Bestellbestätigung angezeigt, damit der Kunde die Bestellung erneut "
+"bezahlen kann, falls etwas schiefgegangen ist."
+
+msgid ""
+"Implements the processing of the payment method. Returns a dictionary "
+"with several status codes, see below."
+msgstr ""
+"Implementiert die Verarbeitung der Zahlungsweise. Gibt ein Dictionary mit"
+" mehreren Statuscodes zurück, siehe unten."
+
+msgid "**Return Values:**"
+msgstr "**Rückgabewerte:**"
+
+msgid "These values are returned in a dictionary."
+msgstr "Diese Werte werden in einem Dictionary zurückgegeben."
+
+msgid "accepted (mandatory)"
+msgstr "accepted (Pflicht)"
+
+msgid ""
+"Indicates whether the payment has been accepted. If this is ``False``, "
+"the customer stays on the checkout page and sees ``message`` (if given). "
+"If this is ``True``, the customer is redirected to next_url (if given)."
+msgstr ""
+"Gibt an, ob die Zahlung akzeptiert wurde. Ist der Wert ``False``, bleibt "
+"der Kunde auf der Kassenseite und sieht ``message`` (falls angegeben). "
+"Ist er ``True``, wird der Kunde auf next_url umgeleitet (falls "
+"angegeben)."
+
+msgid "message (optional)"
+msgstr "message (optional)"
+
+msgid ""
+"This message is displayed on the checkout page when the order is not "
+"accepted."
+msgstr ""
+"Diese Meldung wird auf der Kassenseite angezeigt, wenn die Bestellung "
+"nicht akzeptiert wird."
+
+msgid "message_location (optional)"
+msgstr "message_location (optional)"
+
+msgid "The location where the message is displayed."
+msgstr "Die Stelle, an der die Meldung angezeigt wird."
+
+msgid "next_url (optional)"
+msgstr "next_url (optional)"
+
+msgid ""
+"The URL the customer is redirected to after the payment has been "
+"processed. If this is not given, the customer is redirected to the "
+"default thank-you page."
+msgstr ""
+"Die URL, auf die der Kunde umgeleitet wird, nachdem die Zahlung "
+"verarbeitet wurde. Fehlt sie, wird der Kunde auf die Standard-Danke-Seite"
+" umgeleitet."
+
+msgid "order_state (optional)"
+msgstr "order_state (optional)"
+
+msgid ""
+"The state the order should be set to. Only PAID is possible. If it is not"
+" given, the order stays in SUBMITTED."
+msgstr ""
+"Der Status, auf den die Bestellung gesetzt werden soll. Nur PAID ist "
+"möglich. Fehlt er, bleibt die Bestellung in SUBMITTED."
+
+msgid "PriceCalculator"
+msgstr "PriceCalculator"
+
+msgid "The base class that price calculators must inherit from."
+msgstr "Die Basisklasse, von der Preiskalkulatoren erben müssen."
+
+msgid "The product for which the price is calculated."
+msgstr "Das Produkt, dessen Preis berechnet wird."
+
+msgid "Returns the base price of the product."
+msgstr "Gibt den Grundpreis des Produkts zurück."
+
+msgid "with_properties"
+msgstr "with_properties"
+
+msgid ""
+"If the instance is a configurable product and with_properties is True, "
+"the prices of the default properties are added to the price."
+msgstr ""
+"Wenn die Instanz ein konfigurierbares Produkt ist und with_properties "
+"True ist, werden die Preise der Standard-Eigenschaften zum Preis addiert."
+
+msgid "Returns the net base price of the product."
+msgstr "Gibt den Netto-Grundpreis des Produkts zurück."
+
+msgid "Returns the gross base price of the product."
+msgstr "Gibt den Brutto-Grundpreis des Produkts zurück."
+
+msgid "Returns the base packing price of the product."
+msgstr "Gibt den Grundpreis der Verpackungseinheit des Produkts zurück."
+
+msgid "Returns the base packing net price of the product."
+msgstr "Gibt den Netto-Grundpreis der Verpackungseinheit des Produkts zurück."
+
+msgid "Returns the base packing gross price of the product."
+msgstr "Gibt den Brutto-Grundpreis der Verpackungseinheit des Produkts zurück."
+
+msgid "Returns the calculated tax for the current customer and product."
+msgstr ""
+"Gibt die berechnete Steuer für den aktuellen Kunden und das Produkt "
+"zurück."
+
+msgid ""
+"If the instance is a configurable product and with_properties is True, "
+"the taxes of the default properties are added to the price."
+msgstr ""
+"Wenn die Instanz ein konfigurierbares Produkt ist und with_properties "
+"True ist, werden die Steuern der Standard-Eigenschaften zum Preis "
+"addiert."
+
+msgid "Returns the tax rate for the current customer and product."
+msgstr "Gibt den Steuersatz für den aktuellen Kunden und das Produkt zurück."
+
+msgid ""
+"The effective price is used for sorting and filtering. Usually it is the "
+"same as the value of get_price, but in some cases it may differ (e.g. if "
+"an eco tax is added to the product price)."
+msgstr ""
+"Der effektive Preis wird zum Sortieren und Filtern verwendet. "
+"Normalerweise ist er gleich dem Wert von get_price, kann aber in manchen "
+"Fällen abweichen (z. B. wenn eine Öko-Abgabe zum Produktpreis addiert "
+"wird)."
+
+msgid "Returns the sale price for the product."
+msgstr "Gibt den Angebotspreis des Produkts zurück."
+
+msgid "Returns the sale net price for the product."
+msgstr "Gibt den Netto-Angebotspreis des Produkts zurück."
+
+msgid ""
+"Returns the stored price of the product without any tax calculations. It "
+"takes variants, properties and sale prices into account, though."
+msgstr ""
+"Gibt den gespeicherten Preis des Produkts ohne Steuerberechnung zurück. "
+"Varianten, Eigenschaften und Angebotspreise berücksichtigt er aber."
+
+msgid "Returns the net price of the product."
+msgstr "Gibt den Nettopreis des Produkts zurück."
+
+msgid ""
+"Returns the real gross price of the product. This is the base of all "
+"price and tax calculations."
+msgstr ""
+"Gibt den tatsächlichen Bruttopreis des Produkts zurück. Er ist die "
+"Grundlage aller Preis- und Steuerberechnungen."
+
+msgid ""
+"Always returns the stored standard price of the product, regardless of "
+"whether the product is on sale. If you want the real price of the "
+"product, use ``get_price`` instead."
+msgstr ""
+"Gibt immer den gespeicherten Standardpreis des Produkts zurück, "
+"unabhängig davon, ob das Produkt im Angebot ist. Wenn Sie den "
+"tatsächlichen Preis des Produkts möchten, verwenden Sie stattdessen "
+"``get_price``."
+
+msgid ""
+"Always returns the standard net price of the product, regardless of "
+"whether the product is on sale. If you want the real net price of the "
+"product, use ``get_price_net`` instead."
+msgstr ""
+"Gibt immer den Netto-Standardpreis des Produkts zurück, unabhängig davon,"
+" ob das Produkt im Angebot ist. Wenn Sie den tatsächlichen Nettopreis des"
+" Produkts möchten, verwenden Sie stattdessen ``get_price_net``."
+
+msgid ""
+"Always returns the gross standard price of the product, regardless of "
+"whether the product is on sale. If you want the real gross price of the "
+"product, use ``get_price_gross`` instead."
+msgstr ""
+"Gibt immer den Brutto-Standardpreis des Produkts zurück, unabhängig "
+"davon, ob das Produkt im Angebot ist. Wenn Sie den tatsächlichen "
+"Bruttopreis des Produkts möchten, verwenden Sie stattdessen "
+"``get_price_gross``."
+
+msgid ""
+"Returns the calculated tax of the current product, independent of the "
+"customer."
+msgstr ""
+"Gibt die berechnete Steuer des aktuellen Produkts zurück, unabhängig vom "
+"Kunden."
+
+msgid ""
+"Returns the stored tax rate of the product. If the product is a variant, "
+"it returns the parent's tax rate."
+msgstr ""
+"Gibt den gespeicherten Steuersatz des Produkts zurück. Ist das Produkt "
+"eine Variante, gibt sie den Steuersatz des Elternprodukts zurück."
+
+msgid "Returns True if the stored price includes tax, otherwise False."
+msgstr ""
+"Gibt True zurück, wenn der gespeicherte Preis die Steuer enthält, "
+"andernfalls False."
+
+msgid "ShippingMethodPriceCalculator"
+msgstr "ShippingMethodPriceCalculator"
+
+msgid ""
+"The base class all third-party shipping method price calculators should "
+"inherit from."
+msgstr ""
+"Die Basisklasse, von der alle Preiskalkulatoren für Lieferarten von "
+"Drittanbietern erben sollten."
+
+msgid "shipping_method"
+msgstr "shipping_method"
+
+msgid "The shipping method for which the price is calculated."
+msgstr "Die Lieferart, deren Preis berechnet wird."
+
+msgid "Returns the stored price without any calculations."
+msgstr "Gibt den gespeicherten Preis ohne Berechnungen zurück."
+
+msgid "Returns the gross price of the shipping method."
+msgstr "Gibt den Bruttopreis der Lieferart zurück."
+
+msgid "Returns the net price of the shipping method."
+msgstr "Gibt den Nettopreis der Lieferart zurück."
+
+msgid "Returns the total tax of the shipping method."
+msgstr "Gibt die gesamte Steuer der Lieferart zurück."
+
+msgid "Returns the tax rate of the shipping method."
+msgstr "Gibt den Steuersatz der Lieferart zurück."
+
+msgid "Management"
+msgstr "Verwaltung"
+
+msgid "Lists that load on scroll"
+msgstr "Listen, die beim Scrollen nachladen"
+
+msgid ""
+"The lists of the management interface show one page of their rows and "
+"load the next page when its end scrolls into view. A list of an add-on "
+"does the same with ``lfs.manage.load_on_scroll``:"
+msgstr ""
+"Die Listen der Verwaltung zeigen eine Seite ihrer Zeilen und laden die "
+"nächste Seite, wenn ihr Ende ins Bild scrollt. Die Liste eines Add-ons "
+"macht es ebenso mit ``lfs.manage.load_on_scroll``:"
+
+msgid ""
+"Returns the page of ``items`` (a queryset or a list) that the request "
+"asks for with its parameter ``page``. Without one it is the first page "
+"or, with ``current``, the page that holds this item, as in the lists "
+"beside a detail page. Give the queryset an unambiguous order (for "
+"instance ending with the id), so that no row is shown on two pages."
+msgstr ""
+"Gibt die Seite von ``items`` (ein Queryset oder eine Liste) zurück, die "
+"die Anfrage mit ihrem Parameter ``page`` verlangt. Ohne ihn ist es die "
+"erste Seite oder, mit ``current``, die Seite, die dieses Element enthält,"
+" wie in den Listen neben einer Detailseite. Geben Sie dem Queryset eine "
+"eindeutige Reihenfolge (zum Beispiel mit der ID am Ende), damit keine "
+"Zeile auf zwei Seiten erscheint."
+
+msgid ""
+"For a template view: answers the request for a further page with the "
+"template ``rows_template_name`` instead of the whole page."
+msgstr ""
+"Für eine Template-View: beantwortet die Anfrage einer weiteren Seite mit "
+"dem Template ``rows_template_name`` statt mit der ganzen Seite."
+
+msgid ""
+"The rows template renders the rows of the page and ends with the snippet "
+"``manage/snippets/load_more.html``, which loads the next page and keeps "
+"the parameters of the request (filters, search, sorting); the page "
+"template includes the rows template where the rows go. The rows template "
+"of a table with four columns::"
+msgstr ""
+"Das Zeilen-Template rendert die Zeilen der Seite und endet mit dem "
+"Snippet ``manage/snippets/load_more.html``, das die nächste Seite lädt "
+"und die Parameter der Anfrage (Filter, Suche, Sortierung) behält; das "
+"Template der Seite bindet das Zeilen-Template dort ein, wo die Zeilen "
+"stehen. Das Zeilen-Template einer Tabelle mit vier Spalten::"
+
+msgid ""
+"``colspan`` is the number of columns of a table; without it the snippet "
+"is a ``div``. A list beside a detail page also includes the snippet with "
+"``before=True`` before its rows, to load the pages before the open item. "
+"The snippet ``manage/snippets/list_count.html`` with "
+"``count=page.paginator.count`` shows the number of all rows."
+msgstr ""
+"``colspan`` ist die Zahl der Spalten einer Tabelle; ohne sie ist das "
+"Snippet ein ``div``. Eine Liste neben einer Detailseite bindet das "
+"Snippet zusätzlich mit ``before=True`` vor ihren Zeilen ein, um die "
+"Seiten vor dem offenen Element zu laden. Das Snippet "
+"``manage/snippets/list_count.html`` mit ``count=page.paginator.count`` "
+"zeigt die Zahl aller Zeilen."
+
+#~ msgid ""
+#~ "The rows template renders the rows "
+#~ "of the page and ends with the "
+#~ "snippet ``manage/snippets/load_more.html``, which "
+#~ "loads the next page and keeps the"
+#~ " parameters of the request (filters, "
+#~ "search, sorting). The page template "
+#~ "includes the rows template where the "
+#~ "rows go::"
+#~ msgstr ""
+
+#~ msgid "Returns the template to render the criterion."
+#~ msgstr "Gibt das Template zurück, mit dem das Kriterium ausgegeben wird."
+
+#~ msgid "Renders the criterion as HTML to display it in the management form."
+#~ msgstr ""
+#~ "Gibt das Kriterium als HTML aus, "
+#~ "um es im Formular der Verwaltung "
+#~ "anzuzeigen."
+

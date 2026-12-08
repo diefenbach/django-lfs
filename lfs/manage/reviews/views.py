@@ -11,19 +11,19 @@ from django.views.generic import FormView, DeleteView, RedirectView, TemplateVie
 from reviews.models import Review
 from lfs.manage.reviews.forms import ReviewFilterForm, ReviewStateForm
 from lfs.manage.reviews.services import ReviewFilterService, ReviewDataService
+from lfs.manage.load_on_scroll import LoadOnScrollMixin, get_page
 from lfs.manage.mixins import DirectDeleteMixin
 
 
-class ReviewListView(PermissionRequiredMixin, TemplateView):
-    """Shows a table view of all reviews with filtering and pagination."""
+class ReviewListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
+    """Shows a table view of all reviews with filtering; the rows load on scroll."""
 
     permission_required = "core.manage_shop"
     template_name = "manage/reviews/review_list.html"
+    rows_template_name = "manage/reviews/_review_rows.html"
 
     def get_context_data(self, **kwargs):
         """Extends context with reviews and filter form."""
-        from django.core.paginator import Paginator
-
         ctx = super().get_context_data(**kwargs)
 
         # Initialize services
@@ -51,12 +51,9 @@ class ReviewListView(PermissionRequiredMixin, TemplateView):
             filtered_reviews = reviews_list
         else:
             ordering_str = filter_service.get_ordering(ordering, ordering_order)
-            filtered_reviews = filtered_reviews.order_by(ordering_str)
+            filtered_reviews = filtered_reviews.order_by(ordering_str, "pk")
 
-        # Paginate reviews
-        paginator = Paginator(filtered_reviews, 30)
-        page_number = self.request.GET.get("page", 1)
-        reviews_page = paginator.get_page(page_number)
+        reviews_page = get_page(self.request, filtered_reviews, 30)
 
         # Enrich reviews with data
         reviews_with_data = data_service.get_reviews_with_data(reviews_page)
@@ -88,10 +85,12 @@ class NoReviewsView(PermissionRequiredMixin, TemplateView):
     template_name = "manage/reviews/no_reviews.html"
 
 
-class ReviewDataView(PermissionRequiredMixin, TemplateView):
-    """View for displaying review data tab."""
+class ReviewDataView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
+    """View for displaying review data tab, with the filtered reviews beside it, which load on scroll and start at
+    the page of the review."""
 
     template_name = "manage/reviews/review.html"
+    rows_template_name = "manage/reviews/_sidebar_rows.html"
     tab_name = "data"
     permission_required = "core.manage_shop"
 
@@ -101,8 +100,6 @@ class ReviewDataView(PermissionRequiredMixin, TemplateView):
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
         """Extends context for data tab."""
-        from django.core.paginator import Paginator
-
         ctx = super().get_context_data(**kwargs)
 
         # Initialize services
@@ -133,12 +130,9 @@ class ReviewDataView(PermissionRequiredMixin, TemplateView):
             filtered_reviews = reviews_list
         else:
             ordering_str = filter_service.get_ordering(ordering, ordering_order)
-            filtered_reviews = filtered_reviews.order_by(ordering_str)
+            filtered_reviews = filtered_reviews.order_by(ordering_str, "pk")
 
-        # Paginate for sidebar
-        paginator = Paginator(filtered_reviews, 10)
-        page_number = self.request.GET.get("page", 1)
-        reviews_page = paginator.get_page(page_number)
+        reviews_page = get_page(self.request, filtered_reviews, 10, current=review)
 
         # Get enriched review data via service
         review_data = data_service.get_review_with_data(review)

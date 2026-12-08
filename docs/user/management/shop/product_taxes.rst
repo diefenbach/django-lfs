@@ -34,6 +34,9 @@ View Shop
 Data tab
 ========
 
+.. image:: /images/manage_product_tax_data.png
+   :alt: The Data tab of a product tax
+
 Rate
     The tax rate in percent, e.g. ``19``.
 

@@ -1,0 +1,47 @@
+{% load i18n %}
+{% comment %}A page of the review list's rows, followed by the loader of the next page
+(manage/snippets/load_more.html).{% endcomment %}
+{% for review_data in reviews_with_data %}
+<tr class="review-row" style="cursor: pointer;" onclick="window.location.href='{% url 'lfs_manage_review' review_data.review.id %}'">
+    <td>
+        #{{ review_data.review.id }}
+    </td>
+    <td>
+        {{ review_data.user_display }}
+    </td>
+    <td>
+        {{ review_data.product_name|truncatechars:50 }}
+    </td>
+    <td>
+        {{ review_data.rating_display }}
+    </td>
+    <td>
+        {% if review_data.review.active %}
+            <span class="badge bg-success"><i class="bi bi-check"></i></span>
+        {% else %}
+            <span class="badge bg-secondary"><i class="bi bi-x"></i></span>
+        {% endif %}
+    </td>
+    <td>
+        <div>{{ review_data.review.creation_date|date:"SHORT_DATETIME_FORMAT" }}</div>
+    </td>
+    <td class="text-center">
+        <div class="btn-group btn-group-sm">
+            <a href="{% url 'lfs_manage_review' review_data.review.id %}" 
+                class="btn btn-outline-primary btn-sm"
+                title="{% trans 'View Review' %}">
+                <i class="bi bi-eye"></i>
+            </a>
+            <button class="btn btn-outline-danger btn-sm"
+                    onclick="event.stopPropagation();"
+                    hx-get="{% url 'lfs_manage_delete_review_confirm' review_data.review.id %}" 
+                    hx-target="#modal-body-lg"
+                    hx-swap="innerHTML"
+                    title="{% trans 'Delete Review' %}">
+                <i class="bi bi-trash"></i>
+            </button>
+        </div>
+    </td>
+</tr>
+{% endfor %}
+{% include "manage/snippets/load_more.html" with page=reviews_page colspan=7 %}

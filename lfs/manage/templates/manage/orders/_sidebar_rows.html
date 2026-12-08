@@ -1,0 +1,30 @@
+{% load i18n %}
+{% comment %}The orders beside an order's page, one page of them, with the loaders before and after them
+(manage/snippets/load_more.html). The open order is marked.{% endcomment %}
+{% include "manage/snippets/load_more.html" with page=orders_page before=True %}
+{% for order in orders_page.object_list %}
+    <a class="d-block p-2 mb-1 border rounded text-decoration-none action-item {% if current_order.id == order.id %}bg-primary text-white{% else %}bg-light text-dark{% endif %}" 
+       data-id="{{ order.id }}" 
+       {% if current_order.id == order.id %}aria-current="page"{% endif %}
+       href="{% url 'lfs_manage_order' order.id %}">
+       <div class="d-flex justify-content-between align-items-center">
+           <div>
+               <strong>Order #{{ order.id }}</strong><br>
+               <small class="{% if current_order.id == order.id %}text-white-50{% else %}text-muted{% endif %}">
+                   {{ order.customer_firstname }} {{ order.customer_lastname }}
+               </small>
+           </div>
+           <div class="text-end">
+               <small class="{% if current_order.id == order.id %}text-white-50{% else %}text-muted{% endif %}">
+                   {{ order.created|date:"SHORT_DATETIME_FORMAT" }}
+               </small>
+           </div>
+       </div>
+    </a>
+{% empty %}
+    <div class="text-center text-muted py-3">
+        <i class="bi bi-box-seam"></i><br>
+        <small>{% trans "No orders found" %}</small>
+    </div>
+{% endfor %}
+{% include "manage/snippets/load_more.html" with page=orders_page %}

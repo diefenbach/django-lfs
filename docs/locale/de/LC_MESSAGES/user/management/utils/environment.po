@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-lfs 1.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 12:20+0100\n"
+"POT-Creation-Date: 2026-12-07 19:30+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: django-lfs\n"
 "Language: de\n"
@@ -20,6 +20,9 @@ msgstr ""
 
 msgid "Environment"
 msgstr "Umgebung"
+
+msgid "The environment page"
+msgstr "Die Seite Umgebung"
 
 msgid ""
 "``Utils / Environment`` shows the version of LFS and the versions of all "

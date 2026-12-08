@@ -8,9 +8,6 @@ Products
 
 This section describes the product management interface (``Catalog / Products``).
 
-.. image:: /images/manage_product_data.png
-   :alt: The Data tab of a product, with the product list on the left
-
 On the left is the list of all products, on the right the selected product with its tabs.
 
 Product List
@@ -76,6 +73,9 @@ Add-ons can add tabs of their own after these.
 
 Data tab
 --------
+
+.. image:: /images/manage_product_data.png
+   :alt: The Data tab of a product, with the product list on the left
 
 Active
     Only active products are displayed to customers, can be found, and can be bought.
@@ -198,6 +198,9 @@ Variants
 Categories tab
 --------------
 
+.. image:: /images/manage_product_categories.png
+   :alt: The Categories tab of a product
+
 The categories of the product are shown as chips under ``Assigned categories``; the cross of a chip unchecks the
 category. Below, ``All categories`` shows the category tree: check the categories the product belongs to
 (``Filter categories`` finds a category by name). Then click ``Save`` at the bottom of the screen; ``Cancel``
@@ -221,7 +224,8 @@ The images are displayed on the product page. The first image is the default ima
 in overviews like categories or the search result.
 
 Add images
-    Under ``Add images`` choose one or more image files and click ``Upload images``.
+    Under ``Add images`` drop one or more image files on the upload area, or click it to choose them, and click
+    ``Upload images``.
 
 Change images
     Change the ``Position``, the ``Title`` or the ``Alt Text`` (the text for screen readers and search engines) and
@@ -241,10 +245,14 @@ Variants
 Attachments tab
 ---------------
 
+.. image:: /images/manage_product_attachments.png
+   :alt: The Attachments tab of a product with a PDF file
+
 Attachments are files the customer can download on the product page, for instance data sheets.
 
 Add attachments
-    Under ``Add attachments`` choose one or more files and click ``Upload attachments``.
+    Under ``Add attachments`` drop one or more files on the upload area, or click it to choose them, and click
+    ``Upload attachments``.
 
 Change attachments
     Change the ``Title``, the ``Description`` or the ``Position`` and click ``Save Changes``.
@@ -258,6 +266,9 @@ Delete attachments
 
 Variants tab
 ------------
+
+.. image:: /images/manage_product_variants.png
+   :alt: The Variants tab of a product with variants
 
 This tab manages the variants of a ``Product with variants`` and is only displayed for those.
 
@@ -300,6 +311,9 @@ Display type
 Properties tab
 --------------
 
+.. image:: /images/manage_product_properties.png
+   :alt: The Properties tab of a product with the property group Textiles
+
 This tab assigns properties to the product (through property groups) and sets their values. Everything on it is
 saved together: changes to the groups and to the values take effect only when you click ``Save`` in the bar at the
 bottom of the screen, and ``Cancel`` there discards all of them.
@@ -329,7 +343,7 @@ Enter the values
 
     Displayed values
         Shown on the product page (properties with ``Display on product``). Select fields offer their options as
-        checkboxes, several may be checked.
+        checkboxes, several may be checked; the shop shows them in one line, separated by commas.
 
     Number and text fields take their value in a text field; a number field stores only a number. When a select
     field has more options than fit, the list fades out at the bottom; ``Show all … options`` shows all of them.
@@ -344,6 +358,9 @@ tab links to.
 
 Accessories tab
 ---------------
+
+.. image:: /images/manage_product_accessories.png
+   :alt: The Accessories tab of a product with two accessories
 
 :ref:`Accessories <marketing_concepts_accessories>` are products that can be bought together with this product.
 
@@ -381,6 +398,9 @@ Save
 
 Related products tab
 --------------------
+
+.. image:: /images/manage_product_related.png
+   :alt: The Related products tab of a product
 
 :ref:`Related products <marketing_concepts_related_products>` are shown to customers who view this product.
 
@@ -476,6 +496,9 @@ Packing unit
 SEO tab
 -------
 
+.. image:: /images/manage_product_seo.png
+   :alt: The SEO tab of a product
+
 This tab is used to optimize the product page for search engines. As soon as you change a field, ``Save`` and
 ``Cancel`` appear at the bottom of the screen: ``Save`` saves the changes, ``Cancel`` discards them.
 
@@ -507,11 +530,13 @@ Meta description
 Portlets tab
 ------------
 
+.. image:: /images/manage_product_portlets.png
+   :alt: The Portlets tab of a product
+
 This tab is used to assign :term:`portlets` to the product.
 
 Blocked parent slots
-    By default the product inherits the portlets of its category. To block them, check the slots and click ``Save
-    blocked parent slots``.
+    By default the product inherits the portlets of its category. To block them, check the slots and click ``Save``.
 
 To add, edit, delete and sort portlets see :ref:`Managing portlets <portlets_concepts_manage>`.
 

@@ -8,7 +8,6 @@ from portlets.models import Portlet
 
 # lfs imports
 from lfs.catalog.models import Product
-from lfs.caching.utils import lfs_get_object
 from lfs.settings import lfs_setting
 
 
@@ -34,11 +33,14 @@ class RecentProductsPortlet(Portlet):
 
         request = context.get("request")
 
+        slugs = [slug for slug in request.session.get("RECENT_PRODUCTS", [])[:limit] if slug != slug_not_to_display]
+        # One query for all products with their images, so the rows cost no query each.
+        by_slug = {
+            product.slug: product for product in Product.objects.filter(slug__in=slugs).prefetch_related("images")
+        }
         products = []
-        for slug in request.session.get("RECENT_PRODUCTS", [])[:limit]:
-            if slug == slug_not_to_display:
-                continue
-            product = lfs_get_object(Product, slug=slug)
+        for slug in slugs:
+            product = by_slug.get(slug)
             # A product deleted or deactivated since the visit is left out.
             if product is None or not product.is_active():
                 continue

@@ -130,6 +130,7 @@ class PageDataView(PermissionRequiredMixin, PageTabMixin, UpdateView):
     model = Page
     form_class = PageForm
     tab_name = "data"
+    help_anchor = "pages-management-data"
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
 
@@ -157,6 +158,7 @@ class PageSEOView(PermissionRequiredMixin, PageTabMixin, UpdateView):
     model = Page
     fields = ["meta_title", "meta_description", "meta_keywords"]
     tab_name = "seo"
+    help_anchor = "pages-management-seo"
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
 
@@ -187,6 +189,7 @@ class PagePortletsView(PermissionRequiredMixin, PageTabMixin, TemplateView):
     """View for portlets tab of a Page."""
 
     tab_name = "portlets"
+    help_anchor = "pages-management-portlets"
     permission_required = "core.manage_shop"
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:

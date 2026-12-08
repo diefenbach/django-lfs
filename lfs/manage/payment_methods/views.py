@@ -10,7 +10,6 @@ from django.views.generic import CreateView, DeleteView
 from django.contrib.messages.views import SuccessMessageMixin
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
 from django.core.exceptions import ObjectDoesNotExist
-from django.shortcuts import render
 from django.contrib import messages
 
 # lfs imports
@@ -108,6 +107,7 @@ class PaymentMethodDataView(PermissionRequiredMixin, PaymentMethodTabMixin, Upda
     model = PaymentMethod
     form_class = PaymentMethodForm
     tab_name = "data"
+    help_anchor = "payment-methods-management-data"
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
 
@@ -131,6 +131,7 @@ class PaymentMethodCriteriaView(PermissionRequiredMixin, PaymentMethodTabMixin, 
     """View for criteria tab of a Payment Method."""
 
     tab_name = "criteria"
+    help_anchor = "payment-methods-management-criteria"
     template_name = "manage/payment_methods/payment_method.html"
     permission_required = "core.manage_shop"
 
@@ -159,22 +160,7 @@ class PaymentMethodCriteriaView(PermissionRequiredMixin, PaymentMethodTabMixin, 
 
         payment_method = self.get_payment_method()
 
-        criteria = []
-        position = 0
-        try:
-            for criterion_object in payment_method.get_criteria():
-                position += 10
-                try:
-                    criterion_html = criterion_object.render(self.request, position)
-                    criteria.append(criterion_html)
-                except Exception:
-                    # If rendering fails, raise a specific exception for testing
-                    raise Exception("Rendering failed")
-        except Exception as e:
-            if str(e) == "Rendering failed":
-                raise
-            # Handle other potential errors gracefully
-            criteria = []
+        criteria = [criterion.render(self.request) for criterion in payment_method.get_criteria()]
 
         ctx.update(
             {
@@ -188,6 +174,7 @@ class PaymentMethodPricesView(PermissionRequiredMixin, PaymentMethodTabMixin, Te
     """View for prices tab of a Payment Method."""
 
     tab_name = "prices"
+    help_anchor = "payment-methods-management-prices"
     template_name = "manage/payment_methods/payment_method.html"
     permission_required = "core.manage_shop"
 
@@ -349,9 +336,10 @@ class PaymentMethodDeleteView(DirectDeleteMixin, SuccessMessageMixin, Permission
 
 
 class PaymentMethodPriceCriteriaView(PermissionRequiredMixin, TemplateView):
-    """View for editing criteria of a specific payment method price."""
+    """The criteria of a payment method price in the dialog of the Prices tab (opened with htmx); without htmx, the
+    request leads to the Prices tab, the only page with the dialog."""
 
-    template_name = "manage/payment_methods/payment_price_criteria.html"
+    template_name = "manage/payment_methods/payment_price_criteria_modal.html"
     permission_required = "core.manage_shop"
 
     def get_payment_price(self) -> PaymentMethodPrice:
@@ -363,12 +351,7 @@ class PaymentMethodPriceCriteriaView(PermissionRequiredMixin, TemplateView):
         ctx = super().get_context_data(**kwargs)
         payment_price = self.get_payment_price()
 
-        criteria = []
-        position = 0
-        for criterion_object in payment_price.get_criteria():
-            position += 10
-            criterion_html = criterion_object.render(self.request, position)
-            criteria.append(criterion_html)
+        criteria = [criterion.render(self.request) for criterion in payment_price.get_criteria()]
 
         ctx.update(
             {
@@ -379,12 +362,12 @@ class PaymentMethodPriceCriteriaView(PermissionRequiredMixin, TemplateView):
         return ctx
 
     def get(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
-        """Handles GET requests for criteria editing."""
-        # Check if this is an HTMX request for modal
-        if request.headers.get("HX-Request"):
-            return render(request, "manage/payment_methods/payment_price_criteria_modal.html", self.get_context_data())
-
-        # Regular page request
+        """Return the dialog with the criteria for htmx, otherwise redirect to the Prices tab."""
+        if not request.headers.get("HX-Request"):
+            payment_price = self.get_payment_price()
+            return HttpResponseRedirect(
+                reverse("lfs_manage_payment_method_prices", kwargs={"id": payment_price.payment_method.id})
+            )
         return super().get(request, *args, **kwargs)
 
 
@@ -412,14 +395,6 @@ class PaymentMethodPriceCriteriaSaveView(PermissionRequiredMixin, TemplateView):
 
             return response
 
-        return HttpResponseRedirect(reverse("lfs_manage_payment_price_criteria", kwargs={"price_id": payment_price.id}))
-
-    def _get_criteria(self, payment_price: PaymentMethodPrice) -> List[str]:
-        """Get criteria HTML for the payment price."""
-        criteria = []
-        position = 0
-        for criterion_object in payment_price.get_criteria():
-            position += 10
-            criterion_html = criterion_object.render(self.request, position)
-            criteria.append(criterion_html)
-        return criteria
+        return HttpResponseRedirect(
+            reverse("lfs_manage_payment_method_prices", kwargs={"id": payment_price.payment_method.id})
+        )

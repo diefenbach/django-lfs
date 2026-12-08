@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS TRADITIONAL CHINESE\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 14:14+0100\n"
+"POT-Creation-Date: 2026-12-08 01:22+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FRANK FENG <fengxl@tiroxlab.com>\n"
 "Language-Team: GAVIN WU <gavin@tiroxlab.com>\n"
@@ -18,14 +18,15 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0\n"
 
 #: addresses/models.py:40 customer/models.py:190 customer/models.py:227
-#: manage/templates/manage/carts/cart.html:142
-#: manage/templates/manage/carts/cart_list.html:88
+#: manage/templates/manage/carts/cart.html:112
+#: manage/templates/manage/carts/cart_list.html:85
 #: manage/templates/manage/orders/delete_order.html:19
-#: manage/templates/manage/orders/order_list.html:114
+#: manage/templates/manage/orders/order_list.html:111
 msgid "Customer"
 msgstr "客戶"
 
-#: addresses/models.py:43 manage/templates/manage/dashboard/dashboard.html:239
+#: addresses/models.py:43
+#: manage/templates/manage/dashboard/tiles/latest_orders.html:12
 #: marketing/models.py:52 order/models.py:261
 msgid "Order"
 msgstr "訂單"
@@ -50,15 +51,16 @@ msgstr "第 2 行"
 msgid "Zip code"
 msgstr "郵編"
 
-#: addresses/models.py:51
+#: addresses/models.py:51 core/models.py:185
 msgid "City"
 msgstr "城市"
 
 #: addresses/models.py:52 manage/templates/manage/customers/tabs/_data.html:130
-#: manage/templates/manage/dashboard/dashboard.html:242
-#: manage/templates/manage/orders/order.html:163
-#: manage/templates/manage/orders/order.html:207
-#: manage/templates/manage/orders/order_list.html:116 order/models.py:69
+#: manage/templates/manage/dashboard/tiles/latest_orders.html:15
+#: manage/templates/manage/dashboard/tiles/latest_reviews.html:15
+#: manage/templates/manage/orders/order.html:135
+#: manage/templates/manage/orders/order.html:179
+#: manage/templates/manage/orders/order_list.html:113 order/models.py:69
 msgid "State"
 msgstr "狀態"
 
@@ -67,14 +69,14 @@ msgid "Country"
 msgstr "國家"
 
 #: addresses/models.py:54 manage/templates/manage/carts/delete_cart.html:40
-#: manage/templates/manage/dashboard/dashboard.html:240
-#: manage/templates/manage/orders/order_list.html:115
-#: manage/templates/manage/reviews/review_list.html:104 order/models.py:67
+#: manage/templates/manage/dashboard/tiles/latest_orders.html:13
+#: manage/templates/manage/orders/order_list.html:112
+#: manage/templates/manage/reviews/review_list.html:101 order/models.py:67
 msgid "Created"
 msgstr "創建時間"
 
-#: addresses/models.py:55 manage/templates/manage/carts/cart.html:134
-#: manage/templates/manage/carts/cart_list.html:92
+#: addresses/models.py:55 manage/templates/manage/carts/cart.html:104
+#: manage/templates/manage/carts/cart_list.html:89
 msgid "Modified"
 msgstr "修改時間"
 
@@ -82,163 +84,156 @@ msgstr "修改時間"
 msgid "Company name"
 msgstr "公司名"
 
-#: addresses/models.py:124 manage/templates/manage/orders/order.html:199
+#: addresses/models.py:124 manage/templates/manage/orders/order.html:171
 msgid "Phone"
 msgstr "電話"
 
 #: addresses/models.py:125 checkout/views.py:56 customer/views.py:61
-#: customer/views.py:68 manage/templates/manage/marketing/rating_mails.html:49
-#: manage/templates/manage/review_mails/review_mails.html:82
+#: customer/views.py:68
+#: manage/templates/manage/review_mails/review_mails.html:83
 msgid "E-Mail"
 msgstr "電子郵件"
 
-#: cart/models.py:72 manage/templates/manage/carts/cart.html:145
+#: cart/models.py:73 manage/models.py:17
+#: manage/templates/manage/carts/cart.html:115
 #: manage/templates/manage/carts/delete_cart.html:19
 #: manage/templates/manage/customers/tabs/_data.html:16
 #: manage/templates/manage/reviews/delete_review.html:19
-#: manage/templates/manage/reviews/review_list.html:79 order/models.py:64
+#: manage/templates/manage/reviews/review_list.html:76 order/models.py:64
 msgid "User"
 msgstr "用戶"
 
-#: cart/models.py:73 manage/templates/manage/carts/cart.html:153
+#: cart/models.py:74 manage/templates/manage/carts/cart.html:123
 #: manage/templates/manage/customers/tabs/_data.html:26 order/models.py:65
 msgid "Session"
 msgstr "事務"
 
-#: cart/models.py:74 cart/models.py:344 catalog/models.py:665
+#: cart/models.py:75 cart/models.py:336 catalog/models.py:678
 msgid "Creation date"
 msgstr "創建日期"
 
-#: cart/models.py:75 cart/models.py:345 catalog/models.py:666
+#: cart/models.py:76 cart/models.py:337 catalog/models.py:679
 msgid "Modification date"
 msgstr "修改日期"
 
-#: cart/models.py:341 portlet/templatetags/lfs_portlets_tags.py:43
+#: cart/models.py:333 portlet/templatetags/lfs_portlets_tags.py:43
 msgid "Cart"
 msgstr "購物車"
 
-#: cart/models.py:342 catalog/models.py:2226 catalog/models.py:2522
-#: catalog/models.py:2602 catalog/models.py:3031
-#: manage/templates/manage/carts/cart.html:174
-#: manage/templates/manage/dashboard/dashboard.html:275
+#: cart/models.py:334 catalog/models.py:2265 catalog/models.py:2561
+#: catalog/models.py:2641 catalog/models.py:3070
+#: manage/templates/manage/carts/cart.html:144
+#: manage/templates/manage/dashboard/tiles/latest_reviews.html:13
+#: manage/templates/manage/dashboard/tiles/low_stock.html:11
+#: manage/templates/manage/dashboard/tiles/shelf_warmers.html:11
+#: manage/templates/manage/dashboard/tiles/top_products.html:11
 #: manage/templates/manage/properties/tabs/_products.html:9
 #: manage/templates/manage/reviews/delete_review.html:22
-#: manage/templates/manage/reviews/review_list.html:87
+#: manage/templates/manage/reviews/review_list.html:84
 #: manage/templates/manage/reviews/tabs/_data.html:22 marketing/models.py:13
 #: marketing/models.py:27 marketing/models.py:37
 msgid "Product"
 msgstr "商品"
 
-#: cart/models.py:343 catalog/models.py:2232
-#: manage/templates/manage/carts/cart.html:175
-#: manage/templates/manage/dashboard/dashboard.html:276
-#: manage/templates/manage/products/tabs/_assigned_accessories.html:38
+#: cart/models.py:335 catalog/models.py:2271
+#: manage/templates/manage/carts/cart.html:145
+#: manage/templates/manage/dashboard/tiles/top_products.html:12
+#: manage/templates/manage/snippets/product_list_offered.html:23
+#: manage/templates/manage/snippets/product_list_picked.html:33
+#: manage/templates/manage/snippets/product_list_row.html:43
 msgid "Quantity"
 msgstr "數量"
 
-#: cart/models.py:518
+#: cart/models.py:510
 msgid "Cart item"
 msgstr "購物商品"
 
-#: cart/models.py:519 catalog/models.py:2462 catalog/models.py:2493
-#: catalog/models.py:2523 catalog/models.py:2556 catalog/models.py:2604
+#: cart/models.py:511 catalog/models.py:2501 catalog/models.py:2532
+#: catalog/models.py:2562 catalog/models.py:2595 catalog/models.py:2643
 #: order/models.py:253
 msgid "Property"
 msgstr "屬性"
 
-#: cart/models.py:521 catalog/models.py:2608
+#: cart/models.py:513 catalog/models.py:2647
 msgid "Property group"
 msgstr "屬性組"
 
-#: cart/views.py:238 cart/views.py:567
+#: cart/views.py:222 cart/views.py:551
 #, python-format
 msgid "Sorry, but '%(product)s' is not available anymore."
 msgstr "對不起，商品 '%(product)s' 已售完。"
 
-#: cart/views.py:240 cart/views.py:569
+#: cart/views.py:224 cart/views.py:553
 #, python-format
 msgid "Sorry, but '%(product)s' is only one time available."
 msgstr "對不起，商品 '%(product)s' 只有壹件可用。"
 
-#: cart/views.py:242 cart/views.py:571
+#: cart/views.py:226 cart/views.py:555
 #, python-format
 msgid "Sorry, but '%(product)s' is only %(amount)s times available."
 msgstr "對不起，商品 '%(product)s' 僅有 %(amount)s 可用。"
 
-#: cart/views.py:304
+#: cart/views.py:288
 #, python-format
 msgid "%(name)s must be given."
 msgstr "必須填寫%(name)s。"
 
-#: cart/views.py:308
+#: cart/views.py:292
 #, python-format
 msgid "%(name)s must be a number."
 msgstr "%(name)s必須是數字。"
 
-#: cart/views.py:311
+#: cart/views.py:295
 #, python-format
 msgid "%(name)s must be between %(min)s and %(max)s %(unit)s."
 msgstr "%(name)s 必須介於 %(min)s 和 %(max)s %(unit)s 之間。"
 
-#: cart/views.py:327
+#: cart/views.py:311
 #, python-format
 msgid ""
 "Your entered value for %(name)s (%(value)s) is not in valid step width, "
 "which is %(step)s."
 msgstr "您輸入的 %(name)s (%(value)s)不是有效的步長，有效步長是 %(step)s."
 
-#: cart/views.py:345
+#: cart/views.py:329
 #, python-format
 msgid "Please choose a valid %(name)s."
 msgstr "請為%(name)s選擇有效的選項。"
 
-#: catalog/models.py:173 catalog/models.py:621 catalog/models.py:2265
-#: catalog/models.py:2365 catalog/models.py:2558 catalog/models.py:2767
+#: catalog/models.py:174 catalog/models.py:634 catalog/models.py:2304
+#: catalog/models.py:2404 catalog/models.py:2597 catalog/models.py:2806
 #: discounts/models.py:49 manage/customers/forms.py:9
-#: manage/products/forms.py:32 manage/reviews/forms.py:9
+#: manage/products/forms.py:33 manage/reviews/forms.py:9
 #: manage/templates/manage/categories/delete_category.html:19
-#: manage/templates/manage/categories/tabs/_assigned_products.html:29
-#: manage/templates/manage/categories/tabs/_available_products.html:35
-#: manage/templates/manage/customers/customer_list.html:105
+#: manage/templates/manage/customers/customer_list.html:102
 #: manage/templates/manage/delivery_times/delete_delivery_time.html:19
 #: manage/templates/manage/discounts/delete_discount.html:19
-#: manage/templates/manage/discounts/tabs/_assigned_products.html:35
-#: manage/templates/manage/discounts/tabs/_available_products.html:35
-#: manage/templates/manage/featured/_featured_list.html:29
-#: manage/templates/manage/featured/_products_list.html:34
 #: manage/templates/manage/manufacturers/delete_manufacturer.html:19
-#: manage/templates/manage/manufacturers/tabs/_assigned_products.html:29
-#: manage/templates/manage/manufacturers/tabs/_available_products.html:35
-#: manage/templates/manage/marketing/rating_mails.html:46
-#: manage/templates/manage/orders/order.html:293
+#: manage/templates/manage/orders/order.html:265
 #: manage/templates/manage/payment_methods/delete_payment_method.html:19
 #: manage/templates/manage/products/delete_product.html:19
-#: manage/templates/manage/products/product_list.html:95
-#: manage/templates/manage/products/tabs/_assigned_accessories.html:35
-#: manage/templates/manage/products/tabs/_assigned_related.html:35
-#: manage/templates/manage/products/tabs/_available_accessories.html:35
-#: manage/templates/manage/products/tabs/_available_related.html:35
-#: manage/templates/manage/products/tabs/_data.html:23
+#: manage/templates/manage/products/product_list.html:53
+#: manage/templates/manage/products/tabs/_data.html:42
 #: manage/templates/manage/products/tabs/_variants.html:129
 #: manage/templates/manage/properties/delete_property.html:19
-#: manage/templates/manage/properties/property.html:179
+#: manage/templates/manage/properties/property.html:226
 #: manage/templates/manage/property_groups/delete_property_group.html:19
 #: manage/templates/manage/property_groups/tabs/_assigned_products.html:26
 #: manage/templates/manage/property_groups/tabs/_assigned_properties.html:30
-#: manage/templates/manage/property_groups/tabs/_available_products.html:31
-#: manage/templates/manage/property_groups/tabs/_available_properties.html:31
-#: manage/templates/manage/review_mails/review_mails.html:81
+#: manage/templates/manage/property_groups/tabs/_available_products.html:28
+#: manage/templates/manage/property_groups/tabs/_available_properties.html:28
+#: manage/templates/manage/review_mails/review_mails.html:82
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:19
+#: manage/templates/manage/snippets/product_list_offered.html:20
+#: manage/templates/manage/snippets/product_list_picked.html:30
 #: manage/templates/manage/static_blocks/delete_static_block.html:19
-#: manage/templates/manage/topsellers/_products_list.html:33
-#: manage/templates/manage/topsellers/_topseller_list.html:29
 #: manage/templates/manage/voucher/delete_voucher_group.html:19
 #: manufacturer/models.py:14 payment/models.py:71 shipping/models.py:74
-#: core/models.py:32 core/models.py:53 core/models.py:179
+#: core/models.py:32 core/models.py:53 core/models.py:182
 msgid "Name"
 msgstr "名稱"
 
-#: catalog/models.py:174 catalog/models.py:623
+#: catalog/models.py:175 catalog/models.py:636
 #: manage/templates/manage/categories/delete_category.html:22
 #: manage/templates/manage/manufacturers/delete_manufacturer.html:22
 #: manage/templates/manage/pages/delete_page.html:22 manufacturer/models.py:15
@@ -246,452 +241,419 @@ msgstr "名稱"
 msgid "Slug"
 msgstr "URL中唯壹名稱"
 
-#: catalog/models.py:175 catalog/models.py:729 catalog/models.py:2603
+#: catalog/models.py:176 catalog/models.py:742 catalog/models.py:2642
 #: manage/templates/manage/categories/delete_category.html:26 core/models.py:96
 msgid "Parent"
 msgstr "上級"
 
-#: catalog/models.py:179
+#: catalog/models.py:180
 msgid "Show all products"
 msgstr "展示所有商品"
 
-#: catalog/models.py:181 catalog/models.py:2266 catalog/models.py:2375
+#: catalog/models.py:182 catalog/models.py:2305 catalog/models.py:2414
 #: catalog/settings.py:71 discounts/models.py:56
-#: manage/templates/manage/base.html:78 manage/templates/manage/base.html:150
-#: manage/templates/manage/carts/cart_list.html:89
-#: manage/templates/manage/categories/tabs/_available_products.html:18
+#: manage/templates/manage/base.html:84
+#: manage/templates/manage/carts/cart_list.html:86
+#: manage/templates/manage/dashboard/tiles/quick_links.html:10
 #: manage/templates/manage/discounts/discount.html:74
-#: manage/templates/manage/discounts/tabs/_available_products.html:18
-#: manage/templates/manage/featured/_products_list.html:17
 #: manage/templates/manage/manufacturers/delete_manufacturer.html:25
-#: manage/templates/manage/manufacturers/tabs/_available_products.html:18
 #: manage/templates/manage/products/product.html:12
-#: manage/templates/manage/products/product.html:116
-#: manage/templates/manage/products/product_list.html:81
-#: manage/templates/manage/products/tabs/_available_accessories.html:18
-#: manage/templates/manage/products/tabs/_available_related.html:18
-#: manage/templates/manage/topsellers/_products_list.html:17
+#: manage/templates/manage/products/product.html:65
+#: manage/templates/manage/products/product_list.html:42
+#: manage/templates/manage/property_groups/property_group.html:54
+#: manage/templates/manage/snippets/product_list_offered.html:11
 msgid "Products"
 msgstr "商品"
 
-#: catalog/models.py:182 catalog/models.py:635 manufacturer/models.py:17
+#: catalog/models.py:183 catalog/models.py:648 manufacturer/models.py:17
 msgid "Short description"
 msgstr "簡述"
 
-#: catalog/models.py:183 catalog/models.py:636 catalog/models.py:2808
-#: catalog/models.py:3028 customer_tax/models.py:23
+#: catalog/models.py:184 catalog/models.py:649 catalog/models.py:2847
+#: catalog/models.py:3067 customer_tax/models.py:23
 #: manage/templates/manage/customer_taxes/delete_customer_tax.html:22
 #: manage/templates/manage/product_taxes/delete_tax.html:22
 #: manage/templates/manage/products/tabs/_attachments.html:22
 #: manufacturer/models.py:18 payment/models.py:72 shipping/models.py:75
-#: tax/models.py:19 core/models.py:184
+#: tax/models.py:19 core/models.py:193
 msgid "Description"
 msgstr "描述"
 
-#: catalog/models.py:184 catalog/models.py:2678
-#: manage/templates/manage/orders/order.html:291
-#: manage/templates/manage/products/product_list.html:94
+#: catalog/models.py:185 catalog/models.py:2717
+#: manage/templates/manage/orders/order.html:263
+#: manage/templates/manage/products/product_list.html:52
 #: manage/templates/manage/products/tabs/_images.html:35
 #: manufacturer/models.py:20 payment/models.py:74 shipping/models.py:77
-#: core/models.py:186
+#: core/models.py:195
 msgid "Image"
 msgstr "圖片"
 
-#: catalog/models.py:185 catalog/models.py:2231 catalog/models.py:2267
-#: catalog/models.py:2377 catalog/models.py:2494 catalog/models.py:2524
-#: catalog/models.py:2560 catalog/models.py:2680 catalog/models.py:2773
-#: catalog/models.py:3033 criteria/models.py:106
-#: manage/templates/manage/customer_taxes/tabs/_criteria.html:27
-#: manage/templates/manage/discounts/tabs/_criteria.html:27
-#: manage/templates/manage/payment_methods/tabs/_criteria.html:25
-#: manage/templates/manage/products/tabs/_assigned_accessories.html:37
+#: catalog/models.py:186 catalog/models.py:2270 catalog/models.py:2306
+#: catalog/models.py:2416 catalog/models.py:2533 catalog/models.py:2563
+#: catalog/models.py:2599 catalog/models.py:2719 catalog/models.py:2812
+#: catalog/models.py:3072 criteria/models.py:108
+#: manage/templates/manage/criteria/criteria_table.html:25
 #: manage/templates/manage/products/tabs/_attachments.html:20
 #: manage/templates/manage/products/tabs/_images.html:36
 #: manage/templates/manage/products/tabs/_variants.html:117
-#: manage/templates/manage/shipping_methods/shipping_price_criteria_modal.html:37
-#: manage/templates/manage/shipping_methods/tabs/_criteria.html:25
 #: manage/templates/manage/static_blocks/tabs/_files.html:23
 #: manufacturer/models.py:22 marketing/models.py:14 marketing/models.py:38
 #: page/models.py:19 core/models.py:95
 msgid "Position"
 msgstr "順序"
 
-#: catalog/models.py:186 page/models.py:20
+#: catalog/models.py:187 page/models.py:20
 msgid "Exclude from navigation"
 msgstr "不出現在導航菜單"
 
-#: catalog/models.py:189
+#: catalog/models.py:190
 msgid "Static block Above"
 msgstr "上方靜態板塊"
 
-#: catalog/models.py:198
+#: catalog/models.py:199
 msgid "Static block Below"
 msgstr "下方靜態板塊"
 
-#: catalog/models.py:206
+#: catalog/models.py:207
 msgid "Category template"
 msgstr "商品分類模板"
 
-#: catalog/models.py:208 manufacturer/models.py:24
+#: catalog/models.py:209 manufacturer/models.py:24
 msgid "Active formats"
 msgstr "啟用格式"
 
-#: catalog/models.py:210 manufacturer/models.py:26 core/models.py:193
+#: catalog/models.py:211 manufacturer/models.py:26 core/models.py:202
 msgid "Product rows"
 msgstr "頁面顯示商品行數"
 
-#: catalog/models.py:211 manufacturer/models.py:27 core/models.py:192
+#: catalog/models.py:212 manufacturer/models.py:27 core/models.py:201
 msgid "Product cols"
 msgstr "頁面顯示商品列數"
 
-#: catalog/models.py:212 core/models.py:194
+#: catalog/models.py:213 core/models.py:203
 msgid "Category cols"
 msgstr "頁面顯示商品分類列數"
 
-#: catalog/models.py:214 catalog/models.py:641 manufacturer/models.py:29
-#: page/models.py:25 core/models.py:222
+#: catalog/models.py:215 catalog/models.py:654 manufacturer/models.py:29
+#: page/models.py:25 core/models.py:231
 msgid "Meta title"
 msgstr "Meta 標題"
 
-#: catalog/models.py:215 catalog/models.py:642 manufacturer/models.py:30
-#: page/models.py:26 core/models.py:223
+#: catalog/models.py:216 catalog/models.py:655 manufacturer/models.py:30
+#: page/models.py:26 core/models.py:232
 msgid "Meta keywords"
 msgstr "Meta 關鍵詞"
 
-#: catalog/models.py:216 catalog/models.py:643 manufacturer/models.py:31
-#: page/models.py:27 core/models.py:224
+#: catalog/models.py:217 catalog/models.py:656 manufacturer/models.py:31
+#: page/models.py:27 core/models.py:233
 msgid "Meta description"
 msgstr "Meta 描述"
 
-#: catalog/models.py:223
+#: catalog/models.py:224
 #: manage/templates/manage/property_groups/tabs/_products.html:35
 msgid "Category"
 msgstr "分類"
 
-#: catalog/models.py:224 catalog/settings.py:72 manage/products/views.py:152
-#: manage/templates/manage/base.html:77 manage/templates/manage/base.html:153
+#: catalog/models.py:225 catalog/settings.py:72 manage/products/views.py:172
+#: manage/templates/manage/base.html:83
 #: manage/templates/manage/categories/category.html:21
 #: manage/templates/manage/categories/category.html:61
-#: manage/templates/manage/products/product_list.html:98
+#: manage/templates/manage/dashboard/tiles/quick_links.html:11
+#: manage/templates/manage/products/product_list.html:56
 #: portlet/templatetags/lfs_portlets_tags.py:55
 msgid "Categories"
 msgstr "分類"
 
-#: catalog/models.py:621
+#: catalog/models.py:634
 msgid "The name of the product."
 msgstr "商品名稱"
 
-#: catalog/models.py:623
+#: catalog/models.py:636
 msgid "The unique last part of the Product's URL."
 msgstr "商品唯壹的URL名稱"
 
-#: catalog/models.py:626 discounts/models.py:54 manage/products/forms.py:36
-#: manage/products/forms.py:37
-#: manage/templates/manage/categories/tabs/_assigned_products.html:30
-#: manage/templates/manage/categories/tabs/_available_products.html:36
-#: manage/templates/manage/discounts/tabs/_assigned_products.html:36
-#: manage/templates/manage/discounts/tabs/_available_products.html:36
-#: manage/templates/manage/featured/_featured_list.html:30
-#: manage/templates/manage/featured/_products_list.html:35
-#: manage/templates/manage/manufacturers/tabs/_assigned_products.html:30
-#: manage/templates/manage/manufacturers/tabs/_available_products.html:36
-#: manage/templates/manage/orders/order.html:292
+#: catalog/models.py:639 discounts/models.py:54 manage/products/forms.py:37
+#: manage/products/forms.py:38 manage/templates/manage/orders/order.html:264
 #: manage/templates/manage/products/delete_product.html:22
-#: manage/templates/manage/products/product_list.html:96
-#: manage/templates/manage/products/tabs/_assigned_accessories.html:36
-#: manage/templates/manage/products/tabs/_assigned_related.html:36
-#: manage/templates/manage/products/tabs/_available_accessories.html:36
-#: manage/templates/manage/products/tabs/_available_related.html:36
+#: manage/templates/manage/products/product_list.html:54
 #: manage/templates/manage/property_groups/tabs/_assigned_products.html:27
-#: manage/templates/manage/property_groups/tabs/_available_products.html:32
-#: manage/templates/manage/topsellers/_products_list.html:34
-#: manage/templates/manage/topsellers/_topseller_list.html:30
+#: manage/templates/manage/property_groups/tabs/_available_products.html:29
+#: manage/templates/manage/snippets/product_list_offered.html:21
+#: manage/templates/manage/snippets/product_list_picked.html:31
 msgid "SKU"
 msgstr "貨號"
 
-#: catalog/models.py:626
+#: catalog/models.py:639
 msgid "Your unique article number of the product."
 msgstr "您的商品統壹編號"
 
-#: catalog/models.py:628 catalog/models.py:632 catalog/models.py:2385
-#: catalog/models.py:2559 criteria/models.py:439
-#: manage/templates/manage/carts/cart.html:176
+#: catalog/models.py:641 catalog/models.py:645 catalog/models.py:2424
+#: catalog/models.py:2598 criteria/models.py:441
+#: manage/templates/manage/carts/cart.html:146
 #: manage/templates/manage/customers/tabs/_data.html:131
-#: manage/templates/manage/marketing/rating_mails.html:58
-#: manage/templates/manage/orders/order.html:295
-#: manage/templates/manage/payment_methods/payment_price_criteria_modal.html:36
+#: manage/templates/manage/orders/order.html:267
 #: manage/templates/manage/payment_methods/tabs/_prices.html:28
 #: manage/templates/manage/products/delete_product.html:25
-#: manage/templates/manage/products/product_list.html:99
+#: manage/templates/manage/products/product_list.html:57
 #: manage/templates/manage/products/tabs/_variants.html:136
-#: manage/templates/manage/properties/property.html:180
-#: manage/templates/manage/review_mails/review_mails.html:85
-#: manage/templates/manage/shipping_methods/shipping_price_criteria_modal.html:15
+#: manage/templates/manage/properties/property.html:227
+#: manage/templates/manage/review_mails/review_mails.html:86
 #: manage/templates/manage/shipping_methods/tabs/_prices.html:28
 #: order/models.py:72 payment/models.py:76 payment/models.py:125
 #: shipping/models.py:79 shipping/models.py:164
 msgid "Price"
 msgstr "價格"
 
-#: catalog/models.py:630 core/models.py:214
+#: catalog/models.py:643 core/models.py:223
 msgid "Price calculator"
 msgstr "價格計算"
 
-#: catalog/models.py:633
+#: catalog/models.py:646
 msgid "Price unit"
 msgstr "價格單位"
 
-#: catalog/models.py:634
+#: catalog/models.py:647
 msgid "Quantity field unit"
 msgstr "數量字段單位"
 
-#: catalog/models.py:638 manage/products/views.py:153
-#: manage/templates/manage/base.html:69
+#: catalog/models.py:651 manage/products/views.py:173
+#: manage/templates/manage/base.html:75
 #: manage/templates/manage/images/images.html:20
 msgid "Images"
 msgstr "圖片"
 
-#: catalog/models.py:647 manage/products/views.py:158
+#: catalog/models.py:660 manage/products/views.py:178
 msgid "Related products"
 msgstr "相關商品"
 
-#: catalog/models.py:655
+#: catalog/models.py:668
 msgid "Acessories"
 msgstr "相關配件"
 
-#: catalog/models.py:662
+#: catalog/models.py:675
 msgid "For sale"
 msgstr "啟用促銷價"
 
-#: catalog/models.py:663
+#: catalog/models.py:676
 msgid "For sale price"
 msgstr "促銷價"
 
-#: catalog/models.py:664 discounts/models.py:50 manage/products/forms.py:55
+#: catalog/models.py:677 discounts/models.py:50 manage/products/forms.py:56
 #: manage/reviews/forms.py:16 manage/reviews/forms.py:19
 #: manage/reviews/forms.py:31
 #: manage/templates/manage/actions/delete_action.html:25
-#: manage/templates/manage/categories/tabs/_assigned_products.html:31
-#: manage/templates/manage/categories/tabs/_available_products.html:37
+#: manage/templates/manage/dashboard/tiles/latest_reviews.html:25
 #: manage/templates/manage/discounts/delete_discount.html:32
-#: manage/templates/manage/discounts/tabs/_assigned_products.html:37
-#: manage/templates/manage/discounts/tabs/_available_products.html:37
-#: manage/templates/manage/featured/_featured_list.html:31
-#: manage/templates/manage/featured/_products_list.html:36
-#: manage/templates/manage/manufacturers/tabs/_assigned_products.html:31
-#: manage/templates/manage/manufacturers/tabs/_available_products.html:37
 #: manage/templates/manage/pages/delete_page.html:25
 #: manage/templates/manage/payment_methods/delete_payment_method.html:22
+#: manage/templates/manage/products/_product_rows.html:56
 #: manage/templates/manage/products/delete_product.html:34
-#: manage/templates/manage/products/product_list.html:157
-#: manage/templates/manage/products/tabs/_assigned_related.html:37
-#: manage/templates/manage/products/tabs/_available_accessories.html:37
-#: manage/templates/manage/products/tabs/_available_related.html:37
 #: manage/templates/manage/products/tabs/_variants.html:120
 #: manage/templates/manage/property_groups/tabs/_assigned_products.html:28
-#: manage/templates/manage/property_groups/tabs/_available_products.html:33
-#: manage/templates/manage/reviews/review_list.html:96
+#: manage/templates/manage/property_groups/tabs/_available_products.html:30
+#: manage/templates/manage/reviews/review_list.html:93
 #: manage/templates/manage/reviews/tabs/_data.html:47
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:22
+#: manage/templates/manage/snippets/product_list_offered.html:22
+#: manage/templates/manage/snippets/product_list_picked.html:32
 #: manage/templates/manage/static_blocks/delete_static_block.html:22
-#: manage/templates/manage/topsellers/_products_list.html:35
-#: manage/templates/manage/topsellers/_topseller_list.html:31
 #: marketing/models.py:39 page/models.py:16 payment/models.py:69
 #: payment/models.py:127 shipping/models.py:72 shipping/models.py:166
 #: core/models.py:91
 msgid "Active"
 msgstr "有效"
 
-#: catalog/models.py:670
+#: catalog/models.py:683
 msgid "Deliverable"
 msgstr "可送貨"
 
-#: catalog/models.py:671
+#: catalog/models.py:684
 msgid "Manual delivery time"
 msgstr "人工送貨時間"
 
-#: catalog/models.py:675 manage/templates/manage/orders/order.html:222
-#: shipping/models.py:81 core/models.py:196
+#: catalog/models.py:688 manage/templates/manage/orders/order.html:194
+#: shipping/models.py:81 core/models.py:205
 msgid "Delivery time"
 msgstr "送貨時間"
 
-#: catalog/models.py:683
+#: catalog/models.py:696
 msgid "Order time"
 msgstr "下單時間"
 
-#: catalog/models.py:688
+#: catalog/models.py:701
 msgid "Ordered at"
 msgstr "下單"
 
-#: catalog/models.py:689
+#: catalog/models.py:702
 msgid "Manage stock amount"
 msgstr "自動庫存管理"
 
-#: catalog/models.py:690
+#: catalog/models.py:703
+#: manage/templates/manage/dashboard/tiles/low_stock.html:12
+#: manage/templates/manage/dashboard/tiles/shelf_warmers.html:12
 msgid "Stock amount"
 msgstr "庫存數量"
 
-#: catalog/models.py:692
+#: catalog/models.py:705
 msgid "Active packing"
 msgstr "啟用包裝"
 
-#: catalog/models.py:693
+#: catalog/models.py:706
 msgid "Amount per packing"
 msgstr "數量/包"
 
-#: catalog/models.py:695
+#: catalog/models.py:708
 msgid "Packing unit"
 msgstr "打包單位"
 
-#: catalog/models.py:699 core/models.py:189
+#: catalog/models.py:712 core/models.py:198
 msgid "Static block"
 msgstr "靜態板塊"
 
-#: catalog/models.py:703 criteria/models.py:810 settings.py:91
+#: catalog/models.py:716 criteria/models.py:814 settings.py:91
 msgid "Weight"
 msgstr "重量"
 
-#: catalog/models.py:704 criteria/models.py:587 settings.py:88
+#: catalog/models.py:717 criteria/models.py:591 settings.py:88
 msgid "Height"
 msgstr "高"
 
-#: catalog/models.py:705 criteria/models.py:629 settings.py:89
+#: catalog/models.py:718 criteria/models.py:633 settings.py:89
 msgid "Length"
 msgstr "長"
 
-#: catalog/models.py:706 criteria/models.py:852 settings.py:90
+#: catalog/models.py:719 criteria/models.py:856 settings.py:90
 msgid "Width"
 msgstr "寬"
 
-#: catalog/models.py:709 discounts/models.py:53 manage/vouchers/forms.py:46
+#: catalog/models.py:722 discounts/models.py:53 manage/vouchers/forms.py:46
 #: order/models.py:73 order/models.py:165 payment/models.py:75
 #: shipping/models.py:78 voucher/models.py:129
 msgid "Tax"
 msgstr "稅"
 
-#: catalog/models.py:710
+#: catalog/models.py:723
 msgid "Subtype"
 msgstr "子類"
 
-#: catalog/models.py:714
+#: catalog/models.py:727
 msgid "Default variant"
 msgstr "默認衍生商品"
 
-#: catalog/models.py:717
+#: catalog/models.py:730
 #: manage/templates/manage/products/tabs/_variants.html:211
 msgid "Category variant"
 msgstr "分類中衍生商品優先顯示"
 
-#: catalog/models.py:723
+#: catalog/models.py:736
 msgid "Variants display type"
 msgstr "衍生商品顯示方式"
 
-#: catalog/models.py:731
+#: catalog/models.py:744
 msgid "Active name"
 msgstr "使用模板商品名稱"
 
-#: catalog/models.py:732
+#: catalog/models.py:745
 msgid "Active SKU"
 msgstr "使用模板商品SKU"
 
-#: catalog/models.py:733
+#: catalog/models.py:746
 msgid "Active short description"
 msgstr "使用模板商品簡述"
 
-#: catalog/models.py:734
+#: catalog/models.py:747
 msgid "Active static bock"
 msgstr "使用模板商品靜態板塊"
 
-#: catalog/models.py:735
+#: catalog/models.py:748
 msgid "Active description"
 msgstr "使用模板商品描述"
 
-#: catalog/models.py:736
+#: catalog/models.py:749
 msgid "Active price"
 msgstr "使用模板商品價格"
 
-#: catalog/models.py:737
+#: catalog/models.py:750
 msgid "Active for sale"
 msgstr "使用模板商品促銷設置"
 
-#: catalog/models.py:738
+#: catalog/models.py:751
 msgid "Active for sale price"
 msgstr "使用模板商品促銷價"
 
-#: catalog/models.py:739
+#: catalog/models.py:752
 msgid "Active Images"
 msgstr "使用模板商品圖片"
 
-#: catalog/models.py:740 manage/templates/manage/products/tabs/_related.html:42
+#: catalog/models.py:753 manage/products/views.py:1257
 msgid "Active related products"
 msgstr "使用模板商品的相關商品"
 
-#: catalog/models.py:741
-#: manage/templates/manage/products/tabs/_accessories.html:42
+#: catalog/models.py:754 manage/products/views.py:1229
 msgid "Active accessories"
 msgstr "使用模板商品的商品配件"
 
-#: catalog/models.py:742
+#: catalog/models.py:755
 msgid "Active meta title"
 msgstr "使用模板商品的 Meta Title"
 
-#: catalog/models.py:743
+#: catalog/models.py:756
 msgid "Active meta description"
 msgstr "使用模板商品的 Meta Description"
 
-#: catalog/models.py:744
+#: catalog/models.py:757
 msgid "Active meta keywords"
 msgstr "使用模板商品的 Meta Keyworlds"
 
-#: catalog/models.py:745
+#: catalog/models.py:758
 msgid "Active dimensions"
 msgstr "使用模板商品尺寸"
 
-#: catalog/models.py:747
+#: catalog/models.py:760
 msgid "Product template"
 msgstr "商品顯示頁面模板"
 
-#: catalog/models.py:751
+#: catalog/models.py:764
 msgid "Active price calculation"
 msgstr "使用模板商品價格計算"
 
-#: catalog/models.py:752
+#: catalog/models.py:765
 msgid "Price Calculation"
 msgstr "價格計算"
 
-#: catalog/models.py:755 manage/products/forms.py:285
-#: manage/products/forms.py:367
+#: catalog/models.py:768 manage/products/forms.py:279
+#: manage/products/forms.py:363
 msgid "Active base price"
 msgstr "使用模板商品基價"
 
-#: catalog/models.py:757
+#: catalog/models.py:770
 msgid "Base price unit"
 msgstr "基價單位"
 
-#: catalog/models.py:759
+#: catalog/models.py:772
 msgid "Base price amount"
 msgstr "基價數量"
 
-#: catalog/models.py:762
+#: catalog/models.py:775
 msgid "SKU Manufacturer"
 msgstr "生產商SKU"
 
-#: catalog/models.py:765
+#: catalog/models.py:778
+#: manage/templates/manage/snippets/product_list_row.html:27
 msgid "Manufacturer"
 msgstr "生產商"
 
-#: catalog/models.py:772
+#: catalog/models.py:785
 msgid "Type of quantity field"
 msgstr "商品數量類型"
 
-#: catalog/models.py:2229
+#: catalog/models.py:2268
 msgid "Accessory"
 msgstr "商品配件"
 
-#: catalog/models.py:2366 catalog/models.py:2675 catalog/models.py:3027
+#: catalog/models.py:2405 catalog/models.py:2714 catalog/models.py:3066
 #: manage/templates/manage/actions/delete_action.html:19
 #: manage/templates/manage/pages/delete_page.html:19
-#: manage/templates/manage/portlets/delete_portlet.html:19
 #: manage/templates/manage/products/tabs/_attachments.html:21
 #: manage/templates/manage/products/tabs/_images.html:37
 #: manage/templates/manage/static_blocks/tabs/_files.html:24 page/models.py:17
@@ -699,131 +661,125 @@ msgstr "商品配件"
 msgid "Title"
 msgstr "標題"
 
-#: catalog/models.py:2369 catalog/models.py:2492 core/models.py:94
+#: catalog/models.py:2408 catalog/models.py:2531 core/models.py:94
 msgid "Group"
 msgstr "組"
 
-#: catalog/models.py:2378 catalog/models.py:2806
+#: catalog/models.py:2417 catalog/models.py:2845
 msgid "Unit"
 msgstr "單位"
 
-#: catalog/models.py:2379
+#: catalog/models.py:2418 manage/templates/manage/properties/property.html:45
+#: manage/templates/manage/properties/property.html:73
 msgid "Display on product"
 msgstr "顯示在商品頁面"
 
-#: catalog/models.py:2380 manage/products/forms.py:106
+#: catalog/models.py:2419 manage/products/forms.py:113
 msgid "Local"
 msgstr "個體屬性"
 
-#: catalog/models.py:2381
+#: catalog/models.py:2420 manage/templates/manage/properties/property.html:42
+#: manage/templates/manage/properties/property.html:70
 msgid "For Variants"
 msgstr "用於衍生商品"
 
-#: catalog/models.py:2382
+#: catalog/models.py:2421 manage/templates/manage/properties/property.html:43
+#: manage/templates/manage/properties/property.html:71
 msgid "Filterable"
 msgstr "過濾導航"
 
-#: catalog/models.py:2383
+#: catalog/models.py:2422 manage/templates/manage/properties/property.html:44
+#: manage/templates/manage/properties/property.html:72
 msgid "Configurable"
 msgstr "可配置"
 
-#: catalog/models.py:2384 catalog/models.py:2615 customer/models.py:230
+#: catalog/models.py:2423 catalog/models.py:2654 customer/models.py:230
 #: discounts/models.py:52 manage/templates/manage/actions/delete_action.html:22
-#: manage/templates/manage/customer_taxes/tabs/_criteria.html:28
-#: manage/templates/manage/discounts/tabs/_criteria.html:28
-#: manage/templates/manage/payment_methods/tabs/_criteria.html:26
-#: manage/templates/manage/portlets/delete_portlet.html:22
-#: manage/templates/manage/products/product_list.html:97
+#: manage/templates/manage/criteria/criteria_table.html:26
+#: manage/templates/manage/products/product_list.html:55
 #: manage/templates/manage/properties/delete_property.html:22
 #: manage/templates/manage/property_groups/tabs/_assigned_properties.html:31
-#: manage/templates/manage/property_groups/tabs/_available_properties.html:32
-#: manage/templates/manage/shipping_methods/shipping_price_criteria_modal.html:38
-#: manage/templates/manage/shipping_methods/tabs/_criteria.html:26
+#: manage/templates/manage/property_groups/tabs/_available_properties.html:29
 #: payment/models.py:82
 msgid "Type"
 msgstr "類型"
 
-#: catalog/models.py:2386 manage/templates/manage/properties/property.html:141
+#: catalog/models.py:2425 manage/templates/manage/properties/property.html:188
 msgid "Display price"
 msgstr "顯示價格"
 
-#: catalog/models.py:2387 manage/templates/manage/properties/property.html:148
+#: catalog/models.py:2426 manage/templates/manage/properties/property.html:195
 msgid "Add price"
 msgstr "添加價格"
 
-#: catalog/models.py:2390 catalog/models.py:2803
+#: catalog/models.py:2429 catalog/models.py:2842
 msgid "Min"
 msgstr "最小"
 
-#: catalog/models.py:2391 catalog/models.py:2804
+#: catalog/models.py:2430 catalog/models.py:2843
 msgid "Max"
 msgstr "最大"
 
-#: catalog/models.py:2392 catalog/models.py:2400
+#: catalog/models.py:2431 catalog/models.py:2439
 msgid "Step"
 msgstr "步長"
 
-#: catalog/models.py:2393
+#: catalog/models.py:2432
 msgid "Decimal places"
 msgstr "小數位"
 
-#: catalog/models.py:2395
+#: catalog/models.py:2434
 #: manage/templates/manage/properties/delete_property.html:25
-#: manage/templates/manage/property_groups/tabs/_available_properties.html:33
+#: manage/templates/manage/property_groups/tabs/_available_properties.html:30
 msgid "Required"
 msgstr "必須"
 
-#: catalog/models.py:2398
+#: catalog/models.py:2437
 msgid "Step type"
 msgstr "步長類型"
 
-#: catalog/models.py:2405 manage/products/views.py:156
-#: manage/templates/manage/base.html:84 manage/templates/manage/base.html:87
+#: catalog/models.py:2444 manage/products/views.py:176
+#: manage/templates/manage/base.html:90 manage/templates/manage/base.html:93
 #: manage/templates/manage/properties/property.html:11
-#: manage/templates/manage/properties/property.html:43
+#: manage/templates/manage/properties/property.html:90
 #: manage/templates/manage/property_groups/delete_property_group.html:22
+#: manage/templates/manage/property_groups/property_group.html:53
 msgid "Properties"
 msgstr "屬性"
 
-#: catalog/models.py:2613 discounts/models.py:51
-#: manage/templates/manage/customer_taxes/tabs/_criteria.html:30
+#: catalog/models.py:2652 discounts/models.py:51
+#: manage/templates/manage/criteria/criteria_table.html:28
 #: manage/templates/manage/discounts/delete_discount.html:22
-#: manage/templates/manage/discounts/tabs/_criteria.html:30
-#: manage/templates/manage/payment_methods/payment_price_criteria.html:60
-#: manage/templates/manage/payment_methods/payment_price_criteria_modal.html:35
-#: manage/templates/manage/payment_methods/tabs/_criteria.html:28
-#: manage/templates/manage/shipping_methods/shipping_price_criteria_modal.html:40
-#: manage/templates/manage/shipping_methods/tabs/_criteria.html:28
 #: manage/templates/manage/voucher/tabs/_vouchers.html:90
 #: manage/vouchers/forms.py:39
 msgid "Value"
 msgstr "值"
 
-#: catalog/models.py:2614
+#: catalog/models.py:2653
 msgid "Value as float"
 msgstr "數值類型"
 
-#: catalog/models.py:2670 catalog/models.py:2725 criteria/models.py:100
+#: catalog/models.py:2709 catalog/models.py:2764 criteria/models.py:102
 msgid "Content type"
 msgstr "內容類型"
 
-#: catalog/models.py:2672 catalog/models.py:2727 criteria/models.py:102
+#: catalog/models.py:2711 catalog/models.py:2766 criteria/models.py:104
 msgid "Content id"
 msgstr "內容ID"
 
-#: catalog/models.py:2676
+#: catalog/models.py:2715
 msgid "Alt"
 msgstr "替代文本"
 
-#: catalog/models.py:2768
+#: catalog/models.py:2807
 msgid "Display files"
 msgstr "顯示文件下載鏈接"
 
-#: catalog/models.py:2769 manage/templates/manage/base.html:93
+#: catalog/models.py:2808 manage/templates/manage/base.html:99
 msgid "HTML"
 msgstr "網頁"
 
-#: catalog/models.py:2771
+#: catalog/models.py:2810
 #: manage/templates/manage/static_blocks/static_block.html:83
 msgid "Files"
 msgstr "文件"
@@ -851,8 +807,8 @@ msgstr "標準商品"
 #: manage/templates/manage/pages/delete_page.html:28
 #: manage/templates/manage/payment_methods/delete_payment_method.html:25
 #: manage/templates/manage/products/delete_product.html:37
-#: manage/templates/manage/products/tabs/_data.html:215
-#: manage/templates/manage/products/tabs/_data.html:337
+#: manage/templates/manage/products/tabs/_data.html:234
+#: manage/templates/manage/products/tabs/_data.html:356
 #: manage/templates/manage/products/tabs/_stock.html:263
 #: manage/templates/manage/properties/delete_property.html:28
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:25
@@ -866,8 +822,8 @@ msgstr "是"
 #: manage/templates/manage/pages/delete_page.html:30
 #: manage/templates/manage/payment_methods/delete_payment_method.html:27
 #: manage/templates/manage/products/delete_product.html:39
-#: manage/templates/manage/products/tabs/_data.html:217
-#: manage/templates/manage/products/tabs/_data.html:339
+#: manage/templates/manage/products/tabs/_data.html:236
+#: manage/templates/manage/products/tabs/_data.html:358
 #: manage/templates/manage/products/tabs/_stock.html:265
 #: manage/templates/manage/properties/delete_property.html:30
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:27
@@ -890,7 +846,7 @@ msgstr "配置商品"
 #: catalog/settings.py:54 catalog/settings.py:146
 #: manage/templates/manage/products/tabs/_variants.html:138
 msgid "Default"
-msgstr "默認"
+msgstr "預設"
 
 #: catalog/settings.py:55
 msgid "Cheapest price"
@@ -1049,7 +1005,7 @@ msgstr "您已經登錄。"
 msgid "You have been registered and logged in."
 msgstr "您已近註冊並登錄。"
 
-#: checkout/views.py:257
+#: checkout/views.py:241
 msgid "Please confirm our terms and conditions"
 msgstr "請您確認已經閱讀並同意我們的服務條款"
 
@@ -1067,78 +1023,74 @@ msgid ""
 "Too many invalid voucher numbers have been entered. Please try again later."
 msgstr "輸入的無效優惠券號碼過多，請稍後再試。"
 
-#: criteria/models.py:104
+#: criteria/models.py:106
 msgid "Sub type"
 msgstr "子類"
 
-#: criteria/models.py:107
-#: manage/templates/manage/customer_taxes/tabs/_criteria.html:29
-#: manage/templates/manage/discounts/tabs/_criteria.html:29
-#: manage/templates/manage/payment_methods/tabs/_criteria.html:27
-#: manage/templates/manage/shipping_methods/shipping_price_criteria_modal.html:39
-#: manage/templates/manage/shipping_methods/tabs/_criteria.html:27
+#: criteria/models.py:109
+#: manage/templates/manage/criteria/criteria_table.html:27
 msgid "Operator"
 msgstr "操作"
 
-#: criteria/models.py:129 criteria/models.py:147 criteria/settings.py:16
+#: criteria/models.py:131 criteria/models.py:149 criteria/settings.py:16
 #: criteria/settings.py:24
 msgid "Equal to"
 msgstr "等於"
 
-#: criteria/models.py:130 criteria/settings.py:17
+#: criteria/models.py:132 criteria/settings.py:17
 msgid "Less than"
 msgstr "小於"
 
-#: criteria/models.py:131
+#: criteria/models.py:133
 msgid "Less than equal to"
 msgstr "小於等於"
 
-#: criteria/models.py:132 criteria/settings.py:19
+#: criteria/models.py:134 criteria/settings.py:19
 msgid "Greater than"
 msgstr "大於"
 
-#: criteria/models.py:133
+#: criteria/models.py:135
 msgid "Greater than equal to"
 msgstr "大於等於"
 
-#: criteria/models.py:137
+#: criteria/models.py:139
 msgid "Is selected"
 msgstr "已選擇"
 
-#: criteria/models.py:138
+#: criteria/models.py:140
 msgid "Is not selected"
 msgstr "未選擇"
 
-#: criteria/models.py:142 criteria/settings.py:31
+#: criteria/models.py:144 criteria/settings.py:31
 msgid "Is valid"
 msgstr "有效"
 
-#: criteria/models.py:143 criteria/settings.py:32
+#: criteria/models.py:145 criteria/settings.py:32
 msgid "Is not valid"
 msgstr "無效"
 
-#: criteria/models.py:148
+#: criteria/models.py:150
 msgid "Contains"
 msgstr "包含"
 
-#: criteria/models.py:159
+#: criteria/models.py:161
 #, python-format
 msgid "%(name)s: %(operator)s %(value)s"
 msgstr "%(name)s：%(operator)s %(value)s"
 
-#: criteria/models.py:481
+#: criteria/models.py:483
 msgid "CLAG"
 msgstr "周長加長度"
 
-#: criteria/models.py:536 manage/shop/forms.py:88
+#: criteria/models.py:538 manage/shop/forms.py:90
 msgid "Countries"
 msgstr "國家"
 
-#: criteria/models.py:671
+#: criteria/models.py:675
 msgid "Payment methods"
 msgstr "支付方式"
 
-#: criteria/models.py:738
+#: criteria/models.py:742
 msgid "Shipping methods"
 msgstr "送貨方式"
 
@@ -1162,8 +1114,8 @@ msgstr "是"
 msgid "Is not"
 msgstr "不是"
 
-#: customer/forms.py:34 customer/forms.py:78 manage/products/forms.py:327
-#: manage/products/forms.py:404
+#: customer/forms.py:34 customer/forms.py:78 manage/products/forms.py:323
+#: manage/products/forms.py:400
 msgid "This field is required."
 msgstr "請您輸入相關信息。"
 
@@ -1172,7 +1124,7 @@ msgid "Verification Number"
 msgstr "驗證碼(信用卡背面)"
 
 #: customer/forms.py:100 customer/forms.py:118 customer/forms.py:141
-#: manage/templates/manage/orders/order.html:195
+#: manage/templates/manage/orders/order.html:167
 msgid "E-mail"
 msgstr "電子郵件"
 
@@ -1228,7 +1180,7 @@ msgstr "銀行代碼"
 msgid "Bank name"
 msgstr "銀行名稱"
 
-#: customer/models.py:195 manage/templates/manage/orders/order.html:271
+#: customer/models.py:195 manage/templates/manage/orders/order.html:243
 #: order/models.py:102
 msgid "Depositor"
 msgstr "戶主"
@@ -1326,41 +1278,41 @@ msgid "Action has been deleted."
 msgstr "菜單項已被刪除。"
 
 #: manage/carts/forms.py:9 manage/customers/forms.py:21
-#: manage/orders/forms.py:33
+#: manage/orders/forms.py:36
 #: manage/templates/manage/voucher/tabs/_vouchers.html:91
 msgid "Start Date"
 msgstr "開始日期"
 
 #: manage/carts/forms.py:12 manage/customers/forms.py:26
-#: manage/orders/forms.py:36
+#: manage/orders/forms.py:39
 msgid "Select start date"
 msgstr "選擇開始日期"
 
 #: manage/carts/forms.py:16 manage/customers/forms.py:32
-#: manage/orders/forms.py:41
+#: manage/orders/forms.py:44
 #: manage/templates/manage/voucher/tabs/_vouchers.html:92
 msgid "End Date"
 msgstr "結束日期"
 
 #: manage/carts/forms.py:19 manage/customers/forms.py:37
-#: manage/orders/forms.py:44
+#: manage/orders/forms.py:47
 msgid "Select end date"
 msgstr "選擇結束日期"
 
-#: manage/carts/views.py:186
+#: manage/carts/views.py:183
 msgid "Cart filters have been updated."
 msgstr "購物車篩選條件已更新。"
 
-#: manage/carts/views.py:208
+#: manage/carts/views.py:205
 msgid "Cart has been deleted."
 msgstr "購物車已刪除。"
 
-#: manage/carts/views.py:224
+#: manage/carts/views.py:221
 msgid "Cart filters have been reset."
 msgstr "購物車篩選條件已重置。"
 
-#: manage/carts/views.py:249 manage/customers/views.py:315
-#: manage/orders/views.py:268 manage/templates/manage/carts/cart.html:24
+#: manage/carts/views.py:246 manage/customers/views.py:298
+#: manage/orders/views.py:265 manage/templates/manage/carts/cart.html:24
 #: manage/templates/manage/carts/cart_list.html:22
 #: manage/templates/manage/customers/customer.html:24
 #: manage/templates/manage/customers/customer_list.html:22
@@ -1369,78 +1321,82 @@ msgstr "購物車篩選條件已重置。"
 msgid "Today"
 msgstr "今天"
 
-#: manage/carts/views.py:253 manage/customers/views.py:319
-#: manage/orders/views.py:272
+#: manage/carts/views.py:250 manage/customers/views.py:302
+#: manage/orders/views.py:269
 msgid "Last 7 Days"
 msgstr "最近 7 天"
 
-#: manage/carts/views.py:257 manage/customers/views.py:323
-#: manage/orders/views.py:276
+#: manage/carts/views.py:254 manage/customers/views.py:306
+#: manage/orders/views.py:273
 msgid "This Month"
 msgstr "本月"
 
-#: manage/carts/views.py:259 manage/customers/views.py:325
-#: manage/orders/views.py:278
+#: manage/carts/views.py:256 manage/customers/views.py:308
+#: manage/orders/views.py:275
 msgid "Invalid filter type."
 msgstr "無效的篩選類型。"
 
-#: manage/carts/views.py:271 manage/customers/views.py:341
-#: manage/orders/views.py:292
+#: manage/carts/views.py:268 manage/customers/views.py:324
+#: manage/orders/views.py:289
 #, python-format
 msgid "Filter applied: %(filter_name)s"
 msgstr "已應用篩選：%(filter_name)s"
 
-#: manage/categories/views.py:202
+#: manage/categories/views.py:204
 msgid "Category data has been saved."
 msgstr "分類數據已保存。"
 
-#: manage/categories/views.py:222
+#: manage/categories/views.py:225
 msgid "View data has been saved."
 msgstr "顯示樣式已被保存。"
 
-#: manage/categories/views.py:250 manage/discounts/views.py:206
-#: manage/manufacturers/views.py:171 manage/property_groups/views.py:178
-msgid "Products have been assigned."
-msgstr "商品已被分配。"
+#: manage/categories/views.py:252
+msgid "The products of the category have been saved."
+msgstr "分類的商品已儲存。"
 
-#: manage/categories/views.py:257 manage/discounts/views.py:219
-#: manage/manufacturers/views.py:180 manage/property_groups/views.py:201
-msgid "Products have been removed."
-msgstr "商品已被移除。"
+#: manage/categories/views.py:271
+msgid "Products of this category"
+msgstr "此分類的商品"
 
-#: manage/categories/views.py:364 manage/manufacturers/views.py:271
-#: manage/pages/views.py:170 manage/products/views.py:367
-#: manage/shop/views.py:165
+#: manage/categories/views.py:273
+msgid ""
+"The products shown in this category. The shop sorts them, so they are not "
+"sorted here."
+msgstr "此分類中顯示的商品。商店會自動排序，因此這裡不排序。"
+
+#: manage/categories/views.py:298 manage/manufacturers/views.py:248
+#: manage/pages/views.py:172 manage/products/views.py:479
+#: manage/shop/views.py:169
 msgid "SEO data has been saved."
 msgstr "SEO 數據已被保存。"
 
-#: manage/categories/views.py:389
+#: manage/categories/views.py:324
 msgid "Category has been created."
 msgstr "分類已創建。"
 
-#: manage/categories/views.py:449
+#: manage/categories/views.py:384
 msgid "Category has been deleted."
 msgstr "分類已刪除。"
 
-#: manage/categories/views.py:541
+#: manage/categories/views.py:476
 msgid "The categories have been sorted."
 msgstr "分類數據已被排序。"
 
-#: manage/customer_taxes/views.py:120
+#: manage/customer_taxes/views.py:121
 msgid "Customer tax has been saved."
 msgstr "消費稅已經保存。"
 
-#: manage/customer_taxes/views.py:140 manage/discounts/views.py:147
-#: manage/payment_methods/views.py:146 manage/payment_methods/views.py:401
-#: manage/shipping_methods/views.py:143 manage/shipping_methods/views.py:396
+#: manage/customer_taxes/views.py:142 manage/discounts/views.py:147
+#: manage/payment_methods/views.py:147 manage/payment_methods/views.py:384
+#: manage/shipping_methods/views.py:145 manage/shipping_methods/views.py:378
 msgid "Criteria have been saved."
 msgstr "標準已保存。"
 
-#: manage/customer_taxes/views.py:181
+#: manage/customer_taxes/views.py:178
 msgid "Customer tax has been created."
 msgstr "客戶稅已創建。"
 
-#: manage/customer_taxes/views.py:207
+#: manage/customer_taxes/views.py:204
 msgid "Customer tax has been deleted."
 msgstr "消費稅已經刪除。"
 
@@ -1448,17 +1404,169 @@ msgstr "消費稅已經刪除。"
 msgid "Filter by name..."
 msgstr "按名稱篩選…"
 
-#: manage/customers/views.py:241
+#: manage/customers/views.py:224
 msgid "Customer filters have been updated."
 msgstr "客戶篩選條件已更新。"
 
-#: manage/customers/views.py:246
+#: manage/customers/views.py:229
 msgid "Invalid filter data provided. Please check your input."
 msgstr "篩選數據無效，請檢查您的輸入。"
 
-#: manage/customers/views.py:260
+#: manage/customers/views.py:243
 msgid "Customer filters have been reset."
 msgstr "客戶篩選條件已重置。"
+
+#: manage/dashboard/services.py:538
+msgid "Good morning"
+msgstr "早安"
+
+#: manage/dashboard/services.py:540
+msgid "Good afternoon"
+msgstr "午安"
+
+#: manage/dashboard/services.py:541
+msgid "Good evening"
+msgstr "晚安"
+
+#: manage/dashboard/services.py:553
+#, python-format
+msgid "%(count)s order to process"
+msgid_plural "%(count)s orders to process"
+msgstr[0] "%(count)s 筆待處理訂單"
+
+#: manage/dashboard/services.py:554
+#, python-format
+msgid "%(count)s review to moderate"
+msgid_plural "%(count)s reviews to moderate"
+msgstr[0] "%(count)s 則評價待審核"
+
+#: manage/dashboard/services.py:555
+#, python-format
+msgid "%(count)s rating mail is due"
+msgid_plural "%(count)s rating mails are due"
+msgstr[0] "%(count)s 封評價郵件待寄送"
+
+#: manage/dashboard/services.py:559
+#, python-format
+msgid "%(count)s product is out of stock"
+msgid_plural "%(count)s products are out of stock"
+msgstr[0] "%(count)s 件商品缺貨"
+
+#: manage/dashboard/tiles.py:140
+msgid "Greeting"
+msgstr "問候"
+
+#: manage/dashboard/tiles.py:143
+msgid "Latest orders"
+msgstr "最新訂單"
+
+#: manage/dashboard/tiles.py:150 manage/orders/forms.py:24
+msgid "Open orders"
+msgstr "未完成訂單"
+
+#: manage/dashboard/tiles.py:153
+msgid "Reviews to moderate"
+msgstr "待審核的評論"
+
+#: manage/dashboard/tiles.py:158 manage/products/forms.py:64
+msgid "Out of stock"
+msgstr "缺貨"
+
+#: manage/dashboard/tiles.py:161
+msgid "Due rating mails"
+msgstr "待發送的評價郵件"
+
+#: manage/dashboard/tiles.py:166
+msgid "Quick links"
+msgstr "快捷鏈接"
+
+#: manage/dashboard/tiles.py:167
+msgid "Revenue today"
+msgstr "今日營業額"
+
+#: manage/dashboard/tiles.py:168
+msgid "Revenue this month"
+msgstr "本月營業額"
+
+#: manage/dashboard/tiles.py:169
+msgid "Revenue this year"
+msgstr "今年營業額"
+
+#: manage/dashboard/tiles.py:172
+msgid "Average order value this year"
+msgstr "今年平均訂單金額"
+
+#: manage/dashboard/tiles.py:179
+msgid "Revenue per day against the previous year"
+msgstr "每日營收與前一年比較"
+
+#: manage/dashboard/tiles.py:188
+msgid "Revenue per month against the previous year"
+msgstr "每月營業額與上一年對比"
+
+#: manage/dashboard/tiles.py:197
+msgid "New customers of the last 30 days"
+msgstr "最近 30 天的新客戶"
+
+#: manage/dashboard/tiles.py:203
+msgid "Top products of the last 30 days"
+msgstr "最近 30 天熱銷商品"
+
+#: manage/dashboard/tiles.py:211
+msgid "Latest reviews"
+msgstr "最新評價"
+
+#: manage/dashboard/tiles.py:219
+msgid "Shelf warmers: not sold for 90 days"
+msgstr "滯銷商品：90 天未售出"
+
+#: manage/dashboard/tiles.py:227
+msgid "Orders per day against the previous year"
+msgstr "每日訂單與前一年比較"
+
+#: manage/dashboard/tiles.py:233
+msgid "Low stock"
+msgstr "低庫存"
+
+#: manage/dashboard/weather.py:40
+msgid "Clear sky"
+msgstr "晴朗"
+
+#: manage/dashboard/weather.py:41
+msgid "Partly cloudy"
+msgstr "局部多雲"
+
+#: manage/dashboard/weather.py:42
+msgid "Overcast"
+msgstr "陰天"
+
+#: manage/dashboard/weather.py:43
+msgid "Fog"
+msgstr "霧"
+
+#: manage/dashboard/weather.py:44
+msgid "Drizzle"
+msgstr "毛毛雨"
+
+#: manage/dashboard/weather.py:45
+msgid "Rain"
+msgstr "雨"
+
+#: manage/dashboard/weather.py:46
+msgid "Snow"
+msgstr "雪"
+
+#: manage/dashboard/weather.py:47
+msgid "Rain showers"
+msgstr "陣雨"
+
+#: manage/dashboard/weather.py:48
+msgid "Snow showers"
+msgstr "陣雪"
+
+#: manage/dashboard/weather.py:49
+msgid "Thunderstorm"
+msgstr "雷雨"
 
 #: manage/delivery_times/views.py:106
 msgid "Delivery time has been saved."
@@ -1472,124 +1580,150 @@ msgstr "送貨時間已被添加。"
 msgid "Delivery time has been deleted."
 msgstr "送貨時間已被刪除。"
 
-#: manage/discounts/views.py:127
+#: manage/discounts/views.py:126
 msgid "Discount has been saved."
 msgstr "折扣已保存。"
 
-#: manage/discounts/views.py:345
+#: manage/discounts/views.py:193
+msgid "The products of the discount have been saved."
+msgstr "折扣的商品已儲存。"
+
+#: manage/discounts/views.py:212
+msgid "Products of this discount"
+msgstr "此折扣的商品"
+
+#: manage/discounts/views.py:217
+msgid "Without products the discount applies to the whole cart."
+msgstr "沒有商品時，折扣適用於整個購物車。"
+
+#: manage/discounts/views.py:235
 msgid "Discount has been created."
 msgstr "折扣已創建。"
 
-#: manage/discounts/views.py:371
+#: manage/discounts/views.py:261
 msgid "Discount has been deleted."
 msgstr "折扣已被刪除。"
 
-#: manage/images/views.py:96
-#, python-format
-msgid "%(count)d image"
-msgid_plural "%(count)d images"
-msgstr[0] "%(count)d 張圖片"
-
-#: manage/images/views.py:144
+#: manage/images/views.py:108
 msgid "Image not found"
 msgstr "未找到圖片"
 
-#: manage/images/views.py:152
+#: manage/images/views.py:116
 msgid "Image Preview"
 msgstr "圖片預覽"
 
-#: manage/images/views.py:152
+#: manage/images/views.py:116
 msgid "Error"
 msgstr "錯誤"
 
-#: manage/images/views.py:198
+#: manage/images/views.py:162
 #, python-format
 msgid "%(count)d image has been successfully deleted."
 msgid_plural "%(count)d images have been successfully deleted."
 msgstr[0] "已刪除 %(count)d 張圖片。"
 
-#: manage/images/views.py:205
+#: manage/images/views.py:169
 msgid "No images were selected for deletion."
 msgstr "未選擇要刪除的圖片。"
 
-#: manage/images/views.py:232
+#: manage/images/views.py:196
 msgid "The image could not be saved."
 msgstr "無法保存圖片。"
 
-#: manage/manufacturers/views.py:141
+#: manage/manufacturers/views.py:144
 msgid "Manufacturer data has been saved."
 msgstr "商戶數據被保存。"
 
-#: manage/manufacturers/views.py:296
+#: manage/manufacturers/views.py:173
+msgid "The products of the manufacturer have been saved."
+msgstr "生產商的商品已儲存。"
+
+#: manage/manufacturers/views.py:198
+msgid "Products of this manufacturer"
+msgstr "此生產商的商品"
+
+#: manage/manufacturers/views.py:274
 msgid "Manufacturer has been created."
 msgstr "生產商已創建。"
 
-#: manage/manufacturers/views.py:320
+#: manage/manufacturers/views.py:298
 msgid "Manufacturer has been deleted."
 msgstr "生產商已刪除。"
 
-#: manage/orders/forms.py:12
+#: manage/models.py:19 manage/templates/manage/dashboard/tiles.html:26
+msgid "Tiles"
+msgstr "磚塊"
+
+#: manage/models.py:20
+msgid "Low stock threshold"
+msgstr "低庫存門檻"
+
+#: manage/models.py:23 manage/models.py:24
+msgid "Dashboard settings"
+msgstr "儀表板設定"
+
+#: manage/orders/forms.py:15
 msgid "Customer Name"
 msgstr "客戶姓名"
 
-#: manage/orders/forms.py:15
+#: manage/orders/forms.py:18
 msgid "Customer name"
 msgstr "客戶姓名"
 
-#: manage/orders/forms.py:19
+#: manage/orders/forms.py:22
 msgid "Order State"
 msgstr "訂單狀態"
 
-#: manage/orders/forms.py:21
+#: manage/orders/forms.py:24
 msgid "All States"
 msgstr "所有狀態"
 
-#: manage/orders/forms.py:26 manage/templates/manage/orders/order.html:261
+#: manage/orders/forms.py:29 manage/templates/manage/orders/order.html:233
 #: order/models.py:94 settings.py:93
 msgid "Payment Method"
 msgstr "支付方式"
 
-#: manage/orders/forms.py:50
+#: manage/orders/forms.py:53
 msgid "All Payment Methods"
 msgstr "所有支付方式"
 
-#: manage/orders/views.py:224
+#: manage/orders/views.py:221
 msgid "Order filters have been updated."
 msgstr "訂單篩選條件已更新。"
 
-#: manage/orders/views.py:229
+#: manage/orders/views.py:226
 msgid "Invalid filter input. Please check the date fields."
 msgstr "篩選輸入無效，請檢查日期字段。"
 
-#: manage/orders/views.py:243
+#: manage/orders/views.py:240
 msgid "Order filters have been reset."
 msgstr "訂單篩選條件已重置。"
 
-#: manage/orders/views.py:318
+#: manage/orders/views.py:315
 msgid "Order has been deleted."
 msgstr "訂單已刪除。"
 
-#: manage/orders/views.py:335
+#: manage/orders/views.py:332
 msgid "Order has been sent."
 msgstr "訂單已經發出。"
 
-#: manage/orders/views.py:356
+#: manage/orders/views.py:353
 msgid "Invalid state selected."
 msgstr "所選狀態無效。"
 
-#: manage/orders/views.py:368
+#: manage/orders/views.py:365
 msgid "Order state has been changed"
 msgstr "訂單狀態已更改"
 
-#: manage/pages/views.py:150
+#: manage/pages/views.py:151
 msgid "Page has been saved."
 msgstr "頁面已保存。"
 
-#: manage/pages/views.py:207
+#: manage/pages/views.py:210
 msgid "Page has been created."
 msgstr "頁面已創建。"
 
-#: manage/pages/views.py:236
+#: manage/pages/views.py:239
 msgid "Page has been deleted."
 msgstr "頁面已被刪除。"
 
@@ -1597,57 +1731,41 @@ msgstr "頁面已被刪除。"
 msgid "Payment method has been saved."
 msgstr "支付方式已被保存。"
 
-#: manage/payment_methods/views.py:212 manage/shipping_methods/views.py:207
+#: manage/payment_methods/views.py:199 manage/shipping_methods/views.py:195
 msgid "Invalid price value"
 msgstr "無效的價格"
 
-#: manage/payment_methods/views.py:216 manage/shipping_methods/views.py:211
+#: manage/payment_methods/views.py:203 manage/shipping_methods/views.py:199
 msgid "Price cannot be negative"
 msgstr "價格不能為負數"
 
-#: manage/payment_methods/views.py:225 manage/shipping_methods/views.py:220
+#: manage/payment_methods/views.py:212 manage/shipping_methods/views.py:208
 msgid "Price has been added"
 msgstr "價格已被添加。"
 
-#: manage/payment_methods/views.py:235 manage/shipping_methods/views.py:230
+#: manage/payment_methods/views.py:222 manage/shipping_methods/views.py:218
 msgid "Prices have been deleted"
 msgstr "價格已被刪除。"
 
-#: manage/payment_methods/views.py:250 manage/shipping_methods/views.py:245
+#: manage/payment_methods/views.py:237 manage/shipping_methods/views.py:233
 msgid "Prices have been updated"
 msgstr "價格已被更新。"
 
-#: manage/payment_methods/views.py:278 manage/shipping_methods/views.py:273
+#: manage/payment_methods/views.py:265 manage/shipping_methods/views.py:261
 msgid "No action specified"
 msgstr "未指定操作"
 
-#: manage/payment_methods/views.py:319
+#: manage/payment_methods/views.py:306
 msgid "Payment method has been created."
 msgstr "支付方式已創建。"
 
-#: manage/payment_methods/views.py:345
+#: manage/payment_methods/views.py:332
 msgid "Payment method has been deleted."
 msgstr "支付方式已被刪除。"
 
-#: manage/portlets/views.py:152 manage/portlets/views.py:159
-msgid "Portlet has been updated."
-msgstr "頁面組件已被更新。"
-
-#: manage/portlets/views.py:241
-msgid "Portlet has been added."
-msgstr "頁面組件已被添加。"
-
-#: manage/portlets/views.py:310
-msgid "Portlet not found."
-msgstr "未找到網頁組件。"
-
-#: manage/portlets/views.py:320
-msgid "Portlet has been deleted."
-msgstr "頁面組件已被刪除。"
-
-#: manage/portlets/views.py:386
-msgid "Portlet has been saved."
-msgstr "頁面組件已被保存。"
+#: manage/portlets/views.py:345
+msgid "Portlets have been saved."
+msgstr "Portlet 已儲存。"
 
 #: manage/product_taxes/views.py:70
 msgid "Tax has been saved."
@@ -1661,271 +1779,320 @@ msgstr "稅已被添加。"
 msgid "Tax has been deleted."
 msgstr "稅已被刪除。"
 
-#: manage/products/forms.py:31 order/models.py:174
+#: manage/products/forms.py:32 order/models.py:174
 msgid "Product name"
 msgstr "商品名"
 
-#: manage/products/forms.py:41 other_translations.py:9
+#: manage/products/forms.py:42 other_translations.py:9
 msgid "All Producttypes"
 msgstr "所有商品類型"
 
-#: manage/products/forms.py:43
+#: manage/products/forms.py:44
 msgid "Product Type"
 msgstr "商品類型"
 
-#: manage/products/forms.py:49 manage/shop/forms.py:80 shipping/models.py:84
+#: manage/products/forms.py:50 manage/shop/forms.py:82 shipping/models.py:84
 msgid "Price Calculator"
 msgstr "價格計算"
 
-#: manage/products/forms.py:54
+#: manage/products/forms.py:55
 msgid "All Status"
 msgstr "所有狀態"
 
-#: manage/products/forms.py:56 manage/reviews/forms.py:20
-#: manage/templates/manage/products/product_list.html:159 voucher/models.py:32
+#: manage/products/forms.py:57 manage/reviews/forms.py:20
+#: manage/templates/manage/products/_product_rows.html:58 voucher/models.py:32
 msgid "Inactive"
 msgstr "無效"
 
-#: manage/products/forms.py:59
+#: manage/products/forms.py:60
 #: manage/templates/manage/orders/delete_order.html:31
-#: manage/templates/manage/products/product_list.html:101
+#: manage/templates/manage/products/product_list.html:59
 #: manage/templates/manage/voucher/tabs/_vouchers.html:93
 msgid "Status"
 msgstr "狀態"
 
-#: manage/products/forms.py:69 other_translations.py:8
+#: manage/products/forms.py:64
+msgid "All stock"
+msgstr "全部庫存"
+
+#: manage/products/forms.py:66 manage/products/views.py:179
+#: manage/templates/manage/products/product_list.html:58
+msgid "Stock"
+msgstr "庫存"
+
+#: manage/products/forms.py:76 other_translations.py:8
 msgid "All Calculators"
 msgstr "所有價格計算器"
 
-#: manage/products/forms.py:108 manage/reviews/forms.py:18
+#: manage/products/forms.py:115 manage/reviews/forms.py:18
 #: manage/templates/manage/products/tabs/_variants.html:88
+#: manage/templates/manage/properties/property.html:40
+#: manage/templates/manage/property_groups/property_group.html:40
 msgid "All"
 msgstr "所有"
 
-#: manage/products/forms.py:410
+#: manage/products/forms.py:285
+msgctxt "Product"
+msgid "Type"
+msgstr "類型"
+
+#: manage/products/forms.py:406
 msgid "Page"
 msgstr "頁面"
 
-#: manage/products/forms.py:497
+#: manage/products/forms.py:493
 #: manage/templates/manage/products/tabs/_seo.html:8
 msgid "Meta Title"
 msgstr "Meta 標題"
 
-#: manage/products/forms.py:506
+#: manage/products/forms.py:502
 #: manage/templates/manage/products/tabs/_seo.html:38
 msgid "Meta Keywords"
 msgstr "Meta 關鍵詞"
 
-#: manage/products/forms.py:515
+#: manage/products/forms.py:511
 #: manage/templates/manage/products/tabs/_seo.html:68
 msgid "Meta Description"
 msgstr "Meta 描述"
 
-#: manage/products/views.py:144
+#: manage/products/views.py:164
 msgid "Product has been added."
 msgstr "商品已創建。"
 
-#: manage/products/views.py:151 manage/templates/manage/actions/action.html:81
+#: manage/products/views.py:171 manage/templates/manage/actions/action.html:82
 #: manage/templates/manage/customer_taxes/customer_tax.html:60
-#: manage/templates/manage/delivery_times/delivery_time.html:75
+#: manage/templates/manage/delivery_times/delivery_time.html:76
 #: manage/templates/manage/discounts/discount.html:74
 #: manage/templates/manage/payment_methods/payment_method.html:60
-#: manage/templates/manage/product_taxes/tax.html:63
+#: manage/templates/manage/product_taxes/tax.html:64
 #: manage/templates/manage/shipping_methods/shipping_method.html:60
 #: manage/templates/manage/static_blocks/static_block.html:83
 #: manage/templates/manage/voucher/voucher_group.html:75
 msgid "Data"
 msgstr "數據"
 
-#: manage/products/views.py:154
+#: manage/products/views.py:174
 msgid "Attachments"
 msgstr "附件"
 
-#: manage/products/views.py:155
+#: manage/products/views.py:175
+#: manage/templates/manage/products/_sidebar_product.html:21
+#: manage/templates/manage/products/tabs/_properties.html:84
 msgid "Variants"
 msgstr "衍生商品"
 
-#: manage/products/views.py:157
-#: manage/templates/manage/products/tabs/_assigned_accessories.html:17
+#: manage/products/views.py:177 manage/products/views.py:1230
 msgid "Accessories"
 msgstr "配件"
 
-#: manage/products/views.py:159
-#: manage/templates/manage/products/product_list.html:100
-msgid "Stock"
-msgstr "庫存"
-
-#: manage/products/views.py:160 manage/templates/manage/seo/seo.html:3
+#: manage/products/views.py:180 manage/templates/manage/seo/seo.html:3
 #: page/admin.py:19
 msgid "SEO"
 msgstr "搜索優化"
 
-#: manage/products/views.py:161
+#: manage/products/views.py:181
 msgid "Portlets"
 msgstr "網頁組件"
 
-#: manage/products/views.py:295
+#: manage/products/views.py:385
 msgid "Product data has been saved."
 msgstr "商品數已據被保存。"
 
-#: manage/products/views.py:320 manage/products/views.py:1636
+#: manage/products/views.py:415 manage/products/views.py:1694
 msgid "Product has been deleted."
 msgstr "商品已刪除。"
 
-#: manage/products/views.py:349
+#: manage/products/views.py:460
 msgid "Product stock data has been saved."
 msgstr "商品庫存數據已被保存。"
 
-#: manage/products/views.py:444
+#: manage/products/views.py:558
 msgid "Categories have been saved."
 msgstr "分類已被保存。"
 
-#: manage/products/views.py:468
+#: manage/products/views.py:583
 msgid "Active images has been updated."
 msgstr "啟用圖片操作已經生效。"
 
-#: manage/products/views.py:482
+#: manage/products/views.py:597
 msgid "Images have been added."
 msgstr "圖片已添加。"
 
-#: manage/products/views.py:498
+#: manage/products/views.py:613
 msgid "Images have been deleted."
 msgstr "圖片已刪除。"
 
-#: manage/products/views.py:519
+#: manage/products/views.py:634
 msgid "Images have been updated."
 msgstr "圖片已更新。"
 
-#: manage/products/views.py:542
+#: manage/products/views.py:658
 msgid "Attachments have been added."
 msgstr "附件已被添加。"
 
-#: manage/products/views.py:557
+#: manage/products/views.py:673
 msgid "Attachment has been deleted."
 msgstr "附件已被刪除。"
 
-#: manage/products/views.py:569
+#: manage/products/views.py:685
 msgid "Attachment has been updated."
 msgstr "附件已被更新。"
 
-#: manage/products/views.py:603
+#: manage/products/views.py:720
 msgid "Variants have been deleted."
 msgstr "衍生商品被刪除。"
 
-#: manage/products/views.py:745
+#: manage/products/views.py:862
 msgid "Variants have been saved."
 msgstr "衍生商品被保存。"
 
-#: manage/products/views.py:756
+#: manage/products/views.py:873
 msgid "Sub type has been saved."
 msgstr "子類型已保存。"
 
-#: manage/products/views.py:764
+#: manage/products/views.py:881
 msgid "Category variant has been saved."
 msgstr "分類衍生商品已保存。"
 
-#: manage/products/views.py:779 manage/products/views.py:1580
+#: manage/products/views.py:896
 msgid "Property groups have been updated."
 msgstr "屬性組已更新。"
 
-#: manage/products/views.py:803 manage/products/views.py:910
+#: manage/products/views.py:920 manage/products/views.py:1027
 msgid "Invalid option."
 msgstr "無效的選項。"
 
-#: manage/products/views.py:845
+#: manage/products/views.py:962
 msgid "Variants have been added."
 msgstr "衍生商品被添加。"
 
-#: manage/products/views.py:847
+#: manage/products/views.py:964
 msgid "No variants have been added."
 msgstr "未添加任何衍生商品。"
 
-#: manage/products/views.py:864
+#: manage/products/views.py:981
 msgid "Property has been added."
 msgstr "屬性已被添加。"
 
-#: manage/products/views.py:866 manage/products/views.py:884
+#: manage/products/views.py:983 manage/products/views.py:1001
 msgid "Invalid data. Correct it and try again."
 msgstr "數據無效，請更正後重試。"
 
-#: manage/products/views.py:873 manage/products/views.py:889
-#: manage/products/views.py:924
+#: manage/products/views.py:990 manage/products/views.py:1006
+#: manage/products/views.py:1041
 msgid "Invalid property."
 msgstr "無效的屬性。"
 
-#: manage/products/views.py:877 manage/properties/views.py:188
+#: manage/products/views.py:994 manage/properties/views.py:210
 msgid "Property has been deleted."
 msgstr "屬性已被刪除。"
 
-#: manage/products/views.py:901 manage/properties/views.py:237
+#: manage/products/views.py:1018 manage/properties/views.py:259
 msgid "Option has been added."
 msgstr "選項已被添加。"
 
-#: manage/products/views.py:914
+#: manage/products/views.py:1031
 msgid "Option has been deleted."
 msgstr "選項已刪除。"
 
-#: manage/products/views.py:1052 manage/products/views.py:1113
+#: manage/products/views.py:1232
+msgid ""
+"Accessories are products that can be purchased together with this product."
+msgstr "配件是可以與此商品一起購買的商品。"
+
+#: manage/products/views.py:1233
 msgid "Accessories have been updated."
 msgstr "配件已被更新。"
 
-#: manage/products/views.py:1205
+#: manage/products/views.py:1258 portlet/templatetags/lfs_portlets_tags.py:93
+msgid "Related Products"
+msgstr "相關商品"
+
+#: manage/products/views.py:1260
+msgid "Related products are shown to customers who view this product."
+msgstr "相關商品會顯示給正在瀏覽此商品的客戶。"
+
+#: manage/products/views.py:1261
 msgid "Related products have been updated."
 msgstr "相關商品已被更新。"
 
-#: manage/products/views.py:1612 manage/property_groups/views.py:343
+#: manage/products/views.py:1491
+msgid "Default values"
+msgstr "默認值"
+
+#: manage/products/views.py:1492
+msgid "Filter values"
+msgstr "過濾值"
+
+#: manage/products/views.py:1493
+msgid "Displayed values"
+msgstr "顯示值"
+
+#: manage/products/views.py:1561
+msgid "Removing a property group must be confirmed. Nothing has been saved."
+msgstr "移除屬性群組需要確認。未儲存任何內容。"
+
+#: manage/products/views.py:1574 manage/property_groups/views.py:358
 msgid "Properties have been updated."
 msgstr "屬性已被更新。"
 
-#: manage/products/views.py:1691
+#: manage/products/views.py:1756
 msgid "Invalid filter data."
 msgstr "篩選數據無效。"
 
-#: manage/properties/views.py:132
+#: manage/properties/views.py:154
 msgid "Property has been saved."
 msgstr "屬性已保存。"
 
-#: manage/properties/views.py:149
+#: manage/properties/views.py:171
 msgid "Property has been created."
 msgstr "屬性已創建。"
 
-#: manage/properties/views.py:239
+#: manage/properties/views.py:261
 msgid "Option could not be added. Name is required."
 msgstr "無法添加選項，名稱為必填項。"
 
-#: manage/properties/views.py:265
+#: manage/properties/views.py:287
 msgid "Option not found."
 msgstr "未找到選項。"
 
-#: manage/properties/views.py:283
+#: manage/properties/views.py:305
 msgid "Option has been updated."
 msgstr "選項已更新。"
 
-#: manage/properties/views.py:285
+#: manage/properties/views.py:307
 msgid "Option could not be updated. Name is required."
 msgstr "無法更新選項，名稱為必填項。"
 
-#: manage/property_groups/views.py:138
+#: manage/property_groups/views.py:157
 msgid "Property group has been saved."
 msgstr "屬性組已被保存。"
 
-#: manage/property_groups/views.py:330
+#: manage/property_groups/views.py:200
+msgid "Products have been assigned."
+msgstr "商品已被分配。"
+
+#: manage/property_groups/views.py:223
+msgid "Products have been removed."
+msgstr "商品已被移除。"
+
+#: manage/property_groups/views.py:345
 msgid "Properties have been assigned."
 msgstr "屬性已被分配。"
 
-#: manage/property_groups/views.py:364
+#: manage/property_groups/views.py:379
 msgid "Properties have been removed."
 msgstr "屬性已被移除。"
 
-#: manage/property_groups/views.py:427
+#: manage/property_groups/views.py:436
 msgid "Property group has been created."
 msgstr "屬性組已創建。"
 
-#: manage/property_groups/views.py:461
+#: manage/property_groups/views.py:470
 msgid "Property group has been deleted."
 msgstr "屬性組已被刪除。"
 
-#: manage/property_groups/views.py:489
+#: manage/property_groups/views.py:498
 msgid "The Property groups have been sorted."
 msgstr "屬性組已排序。"
 
@@ -1946,88 +2113,88 @@ msgstr "測試郵件已發送至商城的通知郵箱。"
 msgid "Rating mails sent to {} customers."
 msgstr "已向 {} 位客戶發送評價郵件。"
 
-#: manage/reviews/views.py:193
+#: manage/reviews/views.py:187
 msgid "Review filters have been applied"
 msgstr "評論篩選條件已應用"
 
-#: manage/reviews/views.py:199
+#: manage/reviews/views.py:193
 msgid "Invalid filter data"
 msgstr "篩選數據無效"
 
-#: manage/reviews/views.py:222
+#: manage/reviews/views.py:216
 msgid "Review filters have been reset"
 msgstr "評論過濾已被設置"
 
-#: manage/reviews/views.py:283
+#: manage/reviews/views.py:277
 msgid "Review has been deleted"
 msgstr "評論已刪除"
 
-#: manage/reviews/views.py:327
+#: manage/reviews/views.py:321
 msgid "Review state has been updated"
 msgstr "評論狀態已更新"
 
-#: manage/reviews/views.py:329
+#: manage/reviews/views.py:323
 msgid "Review not found"
 msgstr "未找到評論"
 
-#: manage/reviews/views.py:336
+#: manage/reviews/views.py:330
 msgid "Invalid state data"
 msgstr "狀態數據無效"
 
-#: manage/shipping_methods/views.py:123
+#: manage/shipping_methods/views.py:124
 msgid "Shipping method has been saved."
 msgstr "送貨方式已被保存。"
 
-#: manage/shipping_methods/views.py:312
+#: manage/shipping_methods/views.py:300
 msgid "Shipping method has been created."
 msgstr "送貨方式已創建。"
 
-#: manage/shipping_methods/views.py:338
+#: manage/shipping_methods/views.py:326
 msgid "Shipping method has been deleted."
 msgstr "送貨方式已被刪除。"
 
-#: manage/shop/forms.py:24 manage/templates/manage/products/tabs/_data.html:8
+#: manage/shop/forms.py:24 manage/templates/manage/products/tabs/_data.html:9
 msgid "General"
 msgstr "通用"
 
-#: manage/shop/forms.py:29
+#: manage/shop/forms.py:30
 msgid "E-Mails"
 msgstr "電子郵件"
 
-#: manage/shop/forms.py:34
+#: manage/shop/forms.py:35
 msgid "Checkout"
 msgstr "結算"
 
-#: manage/shop/forms.py:39
+#: manage/shop/forms.py:40
 msgid "Google"
 msgstr "Google"
 
-#: manage/shop/forms.py:45 manage/templates/manage/products/tabs/_data.html:393
+#: manage/shop/forms.py:46 manage/templates/manage/products/tabs/_data.html:412
 #: page/admin.py:18
 msgid "Content"
 msgstr "內容"
 
-#: manage/shop/forms.py:84
+#: manage/shop/forms.py:86
 msgid "Delivery Time"
 msgstr "送貨時間"
 
-#: manage/shop/forms.py:94
+#: manage/shop/forms.py:96
 msgid "Returns"
 msgstr "退貨"
 
-#: manage/shop/views.py:80
+#: manage/shop/views.py:81
 msgid "Shop data has been saved."
 msgstr "商城數據被保存。"
 
-#: manage/shop/views.py:104
+#: manage/shop/views.py:106
 msgid "Shop default values have been saved."
 msgstr "商城默認值已被保存。"
 
-#: manage/shop/views.py:138
+#: manage/shop/views.py:141
 msgid "Order numbers have been saved."
 msgstr "訂單編號已保存。"
 
-#: manage/shop/views.py:140
+#: manage/shop/views.py:143
 msgid "Please correct the indicated errors."
 msgstr "請您修改指出的錯誤。"
 
@@ -2062,77 +2229,73 @@ msgstr "也用於："
 msgid "and %(count)s more"
 msgstr "以及另外 %(count)s 個"
 
-#: manage/static_blocks/views.py:117
+#: manage/static_blocks/views.py:118
 msgid "Static block has been saved."
 msgstr "靜態板塊已被保存。"
 
-#: manage/static_blocks/views.py:163
+#: manage/static_blocks/views.py:165
 msgid "Files have been uploaded successfully."
 msgstr "文件已上傳。"
 
-#: manage/static_blocks/views.py:169
+#: manage/static_blocks/views.py:171
 msgid "Files have been updated successfully."
 msgstr "文件已更新。"
 
-#: manage/static_blocks/views.py:176
+#: manage/static_blocks/views.py:178
 msgid "Files have been deleted successfully."
 msgstr "文件已刪除。"
 
-#: manage/static_blocks/views.py:233
+#: manage/static_blocks/views.py:235
 msgid "Static block has been created."
 msgstr "靜態板塊已創建。"
 
-#: manage/static_blocks/views.py:257
+#: manage/static_blocks/views.py:259
 msgid "Static block has been deleted."
 msgstr "靜態板塊已被刪除。"
 
-#: manage/templates/manage/actions/action.html:8
-#: manage/templates/manage/actions/action.html:46
-#: manage/templates/manage/base.html:60
-#: manage/templates/manage/carts/cart_list.html:93
+#: manage/templates/manage/actions/action.html:9
+#: manage/templates/manage/actions/action.html:47
+#: manage/templates/manage/base.html:67
+#: manage/templates/manage/carts/cart_list.html:90
 #: manage/templates/manage/categories/category.html:76
-#: manage/templates/manage/customer_taxes/tabs/_criteria.html:31
-#: manage/templates/manage/customers/customer_list.html:129
+#: manage/templates/manage/criteria/criteria_table.html:29
+#: manage/templates/manage/customers/customer_list.html:126
 #: manage/templates/manage/customers/tabs/_data.html:132
-#: manage/templates/manage/discounts/tabs/_criteria.html:31
-#: manage/templates/manage/orders/order_list.html:117
-#: manage/templates/manage/payment_methods/payment_price_criteria.html:61
-#: manage/templates/manage/payment_methods/payment_price_criteria_modal.html:37
-#: manage/templates/manage/payment_methods/tabs/_criteria.html:29
-#: manage/templates/manage/products/product_list.html:102
-#: manage/templates/manage/reviews/review_list.html:110
-#: manage/templates/manage/shipping_methods/shipping_price_criteria_modal.html:41
-#: manage/templates/manage/shipping_methods/tabs/_criteria.html:29
+#: manage/templates/manage/orders/order_list.html:114
+#: manage/templates/manage/products/product_list.html:60
+#: manage/templates/manage/reviews/review_list.html:107
 msgid "Actions"
 msgstr "菜單"
 
-#: manage/templates/manage/actions/action.html:13
+#: manage/templates/manage/actions/action.html:14
 #: manage/templates/manage/categories/category.html:40
-#: manage/templates/manage/delivery_times/delivery_time.html:14
+#: manage/templates/manage/criteria/base.html:67
+#: manage/templates/manage/criteria/base.html:68
+#: manage/templates/manage/delivery_times/delivery_time.html:15
 #: manage/templates/manage/discounts/discount.html:16
 #: manage/templates/manage/manufacturers/manufacturer.html:16
 #: manage/templates/manage/pages/page.html:16
-#: manage/templates/manage/products/product.html:58
-#: manage/templates/manage/products/product_list.html:62
-#: manage/templates/manage/properties/property.html:16
-#: manage/templates/manage/property_groups/property_group.html:16
+#: manage/templates/manage/products/product.html:43
+#: manage/templates/manage/products/product_list.html:23
+#: manage/templates/manage/properties/property.html:18
+#: manage/templates/manage/property_groups/property_group.html:18
 #: manage/templates/manage/static_blocks/static_block.html:16
 #: manage/templates/manage/voucher/voucher_group.html:16
 msgid "Search"
 msgstr "搜索"
 
-#: manage/templates/manage/actions/action.html:58
+#: manage/templates/manage/actions/action.html:59
 msgid "Add action"
 msgstr "添加菜單項"
 
-#: manage/templates/manage/actions/action.html:68
+#: manage/templates/manage/actions/action.html:69
 msgid "Delete action"
 msgstr "刪除菜單項"
 
-#: manage/templates/manage/actions/action.html:74
-#: manage/templates/manage/delivery_times/delivery_time.html:68
+#: manage/templates/manage/actions/action.html:75
+#: manage/templates/manage/delivery_times/delivery_time.html:69
 #: manage/templates/manage/information/environment.html:15
-#: manage/templates/manage/product_taxes/tax.html:56
+#: manage/templates/manage/product_taxes/tax.html:57
 #: manage/templates/manage/tools/tools.html:20
 msgid "View Shop"
 msgstr "商城效果"
@@ -2147,8 +2310,10 @@ msgstr "添加菜單"
 #: manage/templates/manage/carts/delete_cart.html:59
 #: manage/templates/manage/categories/add_category.html:29
 #: manage/templates/manage/categories/delete_category.html:57
+#: manage/templates/manage/criteria/criteria_modal.html:17
 #: manage/templates/manage/customer_taxes/add_customer_tax.html:19
 #: manage/templates/manage/customer_taxes/delete_customer_tax.html:36
+#: manage/templates/manage/dashboard/dashboard.html:31
 #: manage/templates/manage/delivery_times/add_delivery_time.html:19
 #: manage/templates/manage/delivery_times/delete_delivery_time.html:39
 #: manage/templates/manage/discounts/add_discount.html:19
@@ -2156,20 +2321,21 @@ msgstr "添加菜單"
 #: manage/templates/manage/images/delete_images_confirm.html:45
 #: manage/templates/manage/manufacturers/add_manufacturer.html:19
 #: manage/templates/manage/manufacturers/delete_manufacturer.html:46
+#: manage/templates/manage/manufacturers/move_products.html:24
 #: manage/templates/manage/orders/delete_order.html:45
 #: manage/templates/manage/pages/add_page.html:19
 #: manage/templates/manage/pages/delete_page.html:45
 #: manage/templates/manage/payment_methods/add_payment_method.html:19
 #: manage/templates/manage/payment_methods/delete_payment_method.html:42
-#: manage/templates/manage/payment_methods/payment_price_criteria.html:92
-#: manage/templates/manage/payment_methods/payment_price_criteria_modal.html:67
-#: manage/templates/manage/portlets/delete_portlet.html:36
-#: manage/templates/manage/portlets/portlet_add.html:31
-#: manage/templates/manage/portlets/portlet_edit.html:30
+#: manage/templates/manage/portlets/portlet_add.html:38
+#: manage/templates/manage/portlets/portlet_edit.html:25
+#: manage/templates/manage/portlets/remove_portlets.html:21
 #: manage/templates/manage/product_taxes/add_tax.html:19
 #: manage/templates/manage/product_taxes/delete_tax.html:41
 #: manage/templates/manage/products/add_product.html:22
+#: manage/templates/manage/products/change_type.html:18
 #: manage/templates/manage/products/delete_product.html:54
+#: manage/templates/manage/products/remove_property_group.html:28
 #: manage/templates/manage/properties/add_property.html:19
 #: manage/templates/manage/properties/delete_property.html:45
 #: manage/templates/manage/property_groups/add_property_group.html:12
@@ -2177,7 +2343,6 @@ msgstr "添加菜單"
 #: manage/templates/manage/reviews/delete_review.html:47
 #: manage/templates/manage/shipping_methods/add_shipping_method.html:19
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:46
-#: manage/templates/manage/shipping_methods/shipping_price_criteria_modal.html:65
 #: manage/templates/manage/snippets/save_pill.html:13
 #: manage/templates/manage/static_blocks/add_static_block.html:19
 #: manage/templates/manage/static_blocks/delete_static_block.html:42
@@ -2200,25 +2365,23 @@ msgid "Action Details"
 msgstr "菜單項詳情"
 
 #: manage/templates/manage/actions/delete_action.html:16
-#: manage/templates/manage/carts/cart.html:131
+#: manage/templates/manage/carts/cart.html:101
 #: manage/templates/manage/carts/delete_cart.html:16
 #: manage/templates/manage/categories/delete_category.html:16
 #: manage/templates/manage/customer_taxes/delete_customer_tax.html:16
-#: manage/templates/manage/customers/customer_list.html:97
+#: manage/templates/manage/customers/customer_list.html:94
 #: manage/templates/manage/delivery_times/delete_delivery_time.html:16
 #: manage/templates/manage/discounts/delete_discount.html:16
 #: manage/templates/manage/manufacturers/delete_manufacturer.html:16
-#: manage/templates/manage/marketing/rating_mails.html:43
 #: manage/templates/manage/pages/delete_page.html:16
 #: manage/templates/manage/payment_methods/delete_payment_method.html:16
-#: manage/templates/manage/portlets/delete_portlet.html:16
 #: manage/templates/manage/product_taxes/delete_tax.html:16
 #: manage/templates/manage/products/delete_product.html:16
 #: manage/templates/manage/properties/delete_property.html:16
 #: manage/templates/manage/property_groups/delete_property_group.html:16
-#: manage/templates/manage/review_mails/review_mails.html:80
+#: manage/templates/manage/review_mails/review_mails.html:81
 #: manage/templates/manage/reviews/delete_review.html:16
-#: manage/templates/manage/reviews/review_list.html:71
+#: manage/templates/manage/reviews/review_list.html:68
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:16
 #: manage/templates/manage/static_blocks/delete_static_block.html:16
 #: manage/templates/manage/voucher/delete_voucher_group.html:16
@@ -2239,27 +2402,35 @@ msgstr "您還沒有創建任何菜單項。菜單項是商城中的鏈接，例
 msgid "Create Your First Action"
 msgstr "創建第一個菜單項"
 
-#: manage/templates/manage/base.html:47
+#: manage/templates/manage/base.html:51
+msgid "Go to shop"
+msgstr "前往商城"
+
+#: manage/templates/manage/base.html:51 manage/templates/manage/base.html:144
+msgid "opens in a new tab"
+msgstr "在新標籤頁中打開"
+
+#: manage/templates/manage/base.html:54
 msgid "Toggle navigation"
 msgstr "展開/收起導航"
 
-#: manage/templates/manage/base.html:53 manage/templates/manage/base.html:61
+#: manage/templates/manage/base.html:60
 #: manage/templates/manage/dashboard/dashboard.html:4
-#: manage/templates/manage/dashboard/dashboard.html:9
+#: manage/templates/manage/dashboard/tiles.html:7
 msgid "Dashboard"
 msgstr "公告板"
 
-#: manage/templates/manage/base.html:57
+#: manage/templates/manage/base.html:64
 msgid "Shop"
 msgstr "商城"
 
-#: manage/templates/manage/base.html:62
-#: manage/templates/manage/delivery_times/delivery_time.html:9
-#: manage/templates/manage/delivery_times/delivery_time.html:43
+#: manage/templates/manage/base.html:68
+#: manage/templates/manage/delivery_times/delivery_time.html:10
+#: manage/templates/manage/delivery_times/delivery_time.html:44
 msgid "Delivery Times"
 msgstr "送貨時間"
 
-#: manage/templates/manage/base.html:63
+#: manage/templates/manage/base.html:69
 #: manage/templates/manage/manufacturers/manufacturer.html:11
 #: manage/templates/manage/manufacturers/manufacturer.html:43
 #: manage/templates/manage/manufacturers/no_manufacturers.html:14
@@ -2267,169 +2438,183 @@ msgstr "送貨時間"
 msgid "Manufacturers"
 msgstr "生產商"
 
-#: manage/templates/manage/base.html:64
+#: manage/templates/manage/base.html:70
 #: manage/templates/manage/payment_methods/payment_method.html:11
 msgid "Payment Methods"
 msgstr "支付方式"
 
-#: manage/templates/manage/base.html:65
+#: manage/templates/manage/base.html:71
 msgid "Preferences"
 msgstr "商城參數"
 
-#: manage/templates/manage/base.html:66
+#: manage/templates/manage/base.html:72
 #: manage/templates/manage/shipping_methods/no_shipping_methods.html:15
 #: manage/templates/manage/shipping_methods/shipping_method.html:11
 msgid "Shipping Methods"
 msgstr "送貨方式"
 
-#: manage/templates/manage/base.html:67
-#: manage/templates/manage/product_taxes/tax.html:9
-#: manage/templates/manage/product_taxes/tax.html:31
+#: manage/templates/manage/base.html:73
+#: manage/templates/manage/product_taxes/tax.html:10
+#: manage/templates/manage/product_taxes/tax.html:32
 msgid "Product Taxes"
 msgstr "商品稅"
 
-#: manage/templates/manage/base.html:68
+#: manage/templates/manage/base.html:74
 #: manage/templates/manage/customer_taxes/customer_tax.html:11
 #: manage/templates/manage/customer_taxes/customer_tax.html:30
 msgid "Customer Taxes"
 msgstr "消費稅"
 
-#: manage/templates/manage/base.html:74
+#: manage/templates/manage/base.html:80
 msgid "Catalog"
 msgstr "分類"
 
-#: manage/templates/manage/base.html:79
+#: manage/templates/manage/base.html:85
 msgid "Products Overview"
 msgstr "商品概況"
 
-#: manage/templates/manage/base.html:88
-#: manage/templates/manage/products/tabs/_properties.html:5
+#: manage/templates/manage/base.html:94
 #: manage/templates/manage/property_groups/property_group.html:11
-#: manage/templates/manage/property_groups/property_group.html:43
+#: manage/templates/manage/property_groups/property_group.html:69
 msgid "Property Groups"
 msgstr "屬性組"
 
-#: manage/templates/manage/base.html:96
+#: manage/templates/manage/base.html:102
 #: manage/templates/manage/pages/page.html:11
 #: manage/templates/manage/pages/page.html:47
 msgid "Pages"
 msgstr "頁"
 
-#: manage/templates/manage/base.html:97
+#: manage/templates/manage/base.html:103
 #: manage/templates/manage/static_blocks/static_block.html:11
 msgid "Static blocks"
 msgstr "靜態板塊"
 
-#: manage/templates/manage/base.html:102 manage/templates/manage/base.html:106
+#: manage/templates/manage/base.html:108 manage/templates/manage/base.html:112
 #: manage/templates/manage/customers/customer.html:10
-#: manage/templates/manage/customers/customer.html:128
+#: manage/templates/manage/customers/customer.html:86
 #: manage/templates/manage/customers/customer_list.html:82
 msgid "Customers"
 msgstr "客戶"
 
-#: manage/templates/manage/base.html:105
+#: manage/templates/manage/base.html:111
 #: manage/templates/manage/carts/cart.html:10
-#: manage/templates/manage/carts/cart.html:107
+#: manage/templates/manage/carts/cart.html:77
 #: manage/templates/manage/carts/cart_list.html:74
 msgid "Carts"
 msgstr "購物車"
 
-#: manage/templates/manage/base.html:107 manage/templates/manage/base.html:147
-#: manage/templates/manage/customers/customer_list.html:119
+#: manage/templates/manage/base.html:113
+#: manage/templates/manage/customers/customer_list.html:116
 #: manage/templates/manage/customers/tabs/_data.html:120
+#: manage/templates/manage/dashboard/tiles/orders_per_day.html:51
+#: manage/templates/manage/dashboard/tiles/quick_links.html:9
 #: manage/templates/manage/orders/order.html:11
-#: manage/templates/manage/orders/order.html:132
+#: manage/templates/manage/orders/order.html:104
 #: manage/templates/manage/orders/order_list.html:100
 msgid "Orders"
 msgstr "訂單"
 
-#: manage/templates/manage/base.html:108
+#: manage/templates/manage/base.html:114
 #: manage/templates/manage/reviews/review.html:10
-#: manage/templates/manage/reviews/review.html:94
+#: manage/templates/manage/reviews/review.html:60
 #: manage/templates/manage/reviews/review_list.html:56
 msgid "Reviews"
 msgstr "評論"
 
-#: manage/templates/manage/base.html:113
+#: manage/templates/manage/base.html:119
 msgid "Marketing"
 msgstr "市場"
 
-#: manage/templates/manage/base.html:116
-#: manage/templates/manage/featured/featured.html:9
+#: manage/templates/manage/base.html:122
+#: manage/templates/manage/featured/featured.html:10
 msgid "Featured"
 msgstr "特色"
 
-#: manage/templates/manage/base.html:117
+#: manage/templates/manage/base.html:123
 #: portlet/templatetags/lfs_portlets_tags.py:105
 msgid "Topseller"
 msgstr "熱銷"
 
-#: manage/templates/manage/base.html:118
+#: manage/templates/manage/base.html:124
 #: manage/templates/manage/voucher/delete_voucher_group.html:22
 #: manage/templates/manage/voucher/voucher_group.html:75
 msgid "Vouchers"
 msgstr "優惠券"
 
-#: manage/templates/manage/base.html:119
+#: manage/templates/manage/base.html:125
 #: manage/templates/manage/discounts/discount.html:11
 #: manage/templates/manage/discounts/discount.html:44
 msgid "Discounts"
 msgstr "折扣"
 
-#: manage/templates/manage/base.html:120
-#: manage/templates/manage/marketing/rating_mails.html:11
-#: manage/templates/manage/review_mails/review_mails.html:10
-#: manage/templates/manage/review_mails/review_mails.html:20
+#: manage/templates/manage/base.html:126
+#: manage/templates/manage/review_mails/review_mails.html:11
+#: manage/templates/manage/review_mails/review_mails.html:21
 msgid "Rating Mails"
 msgstr "郵件評論"
 
-#: manage/templates/manage/base.html:125
+#: manage/templates/manage/base.html:131
 msgid "Utils"
 msgstr "操作"
 
-#: manage/templates/manage/base.html:128
+#: manage/templates/manage/base.html:134
 msgid "Miscellaneous"
 msgstr "其它"
 
-#: manage/templates/manage/base.html:129
+#: manage/templates/manage/base.html:135
 msgid "Environment"
 msgstr "環境"
 
-#: manage/templates/manage/base.html:135
+#: manage/templates/manage/base.html:144
 msgid "Help"
 msgstr "幫助"
 
-#: manage/templates/manage/base.html:140
-msgid "Go to shop"
-msgstr "前往商城"
+#: manage/templates/manage/base.html:153
+msgid "Logout"
+msgstr "退出"
 
-#: manage/templates/manage/base.html:140
-msgid "opens in a new tab"
-msgstr "在新標籤頁中打開"
-
-#: manage/templates/manage/base.html:144
-msgid "Quick links"
-msgstr "快捷鏈接"
-
-#: manage/templates/manage/base.html:172
+#: manage/templates/manage/base.html:174
 msgid "by"
 msgstr "由"
 
-#: manage/templates/manage/base.html:172
+#: manage/templates/manage/base.html:174
 msgid "and contributors"
 msgstr "及貢獻者"
 
-#: manage/templates/manage/base.html:172
+#: manage/templates/manage/base.html:174
 msgid "All rights reserved"
 msgstr "保留版權"
 
-#: manage/templates/manage/base.html:173
+#: manage/templates/manage/base.html:175
 msgid "Distributed under the"
 msgstr "本軟件依據以下許可證發佈："
 
-#: manage/templates/manage/base.html:173
+#: manage/templates/manage/base.html:175
 msgid "BSD-License"
 msgstr "BSD 許可證"
+
+#: manage/templates/manage/carts/_cart_rows.html:14
+#: manage/templates/manage/carts/cart.html:119
+#: manage/templates/manage/carts/delete_cart.html:24
+msgid "Anonymous"
+msgstr "匿名"
+
+#: manage/templates/manage/carts/_cart_rows.html:34
+msgid "View Cart"
+msgstr "查看購物車"
+
+#: manage/templates/manage/carts/_cart_rows.html:42
+#: manage/templates/manage/carts/cart.html:89
+#: manage/templates/manage/carts/delete_cart.html:4
+#: manage/templates/manage/carts/delete_cart.html:55
+msgid "Delete Cart"
+msgstr "刪除購物車"
+
+#: manage/templates/manage/carts/_sidebar_rows.html:28
+#: manage/templates/manage/carts/cart_list.html:106
+msgid "No carts found"
+msgstr "未找到購物車"
 
 #: manage/templates/manage/carts/cart.html:16
 #: manage/templates/manage/carts/cart_list.html:14
@@ -2457,7 +2642,7 @@ msgstr "本周"
 #: manage/templates/manage/carts/cart_list.html:30
 #: manage/templates/manage/customers/customer.html:32
 #: manage/templates/manage/customers/customer_list.html:30
-#: manage/templates/manage/dashboard/dashboard.html:212
+#: manage/templates/manage/dashboard/tiles/revenue_per_month.html:51
 #: manage/templates/manage/orders/order.html:33
 #: manage/templates/manage/orders/order_list.html:32
 msgid "Month"
@@ -2469,7 +2654,9 @@ msgstr "月"
 #: manage/templates/manage/customers/customer_list.html:63
 #: manage/templates/manage/orders/order.html:84
 #: manage/templates/manage/orders/order_list.html:81
-#: manage/templates/manage/products/product.html:42
+#: manage/templates/manage/portlets/portlet_add.html:41
+#: manage/templates/manage/portlets/portlet_edit.html:28
+#: manage/templates/manage/products/product.html:27
 #: manage/templates/manage/reviews/review.html:40
 #: manage/templates/manage/reviews/review_list.html:37
 msgid "Apply"
@@ -2481,81 +2668,60 @@ msgstr "應用"
 #: manage/templates/manage/customers/customer_list.html:66
 #: manage/templates/manage/orders/order.html:87
 #: manage/templates/manage/orders/order_list.html:84
-#: manage/templates/manage/products/product.html:47
-#: manage/templates/manage/products/product_list.html:65
+#: manage/templates/manage/products/product.html:32
+#: manage/templates/manage/products/product_list.html:26
 #: manage/templates/manage/reviews/review.html:43
 #: manage/templates/manage/reviews/review_list.html:40
 msgid "Reset"
 msgstr "重置"
 
-#: manage/templates/manage/carts/cart.html:90
-#: manage/templates/manage/carts/cart_list.html:152
-msgid "No carts found"
-msgstr "未找到購物車"
-
-#: manage/templates/manage/carts/cart.html:113
+#: manage/templates/manage/carts/cart.html:83
 msgid "All Carts"
 msgstr "所有購物車"
 
-#: manage/templates/manage/carts/cart.html:119
-#: manage/templates/manage/carts/cart_list.html:134
-#: manage/templates/manage/carts/delete_cart.html:4
-#: manage/templates/manage/carts/delete_cart.html:55
-msgid "Delete Cart"
-msgstr "刪除購物車"
-
-#: manage/templates/manage/carts/cart.html:129
+#: manage/templates/manage/carts/cart.html:99
 #: manage/templates/manage/carts/delete_cart.html:14
 msgid "Cart Details"
 msgstr "購物車詳情"
 
-#: manage/templates/manage/carts/cart.html:132
-#: manage/templates/manage/carts/cart_list.html:90
+#: manage/templates/manage/carts/cart.html:102
+#: manage/templates/manage/carts/cart_list.html:87
 #: manage/templates/manage/carts/delete_cart.html:28
 #: manage/templates/manage/customers/tabs/_data.html:95
 msgid "Items"
 msgstr "數量"
 
-#: manage/templates/manage/carts/cart.html:133
-#: manage/templates/manage/carts/cart.html:177
-#: manage/templates/manage/carts/cart_list.html:91
+#: manage/templates/manage/carts/cart.html:103
+#: manage/templates/manage/carts/cart.html:147
+#: manage/templates/manage/carts/cart_list.html:88
 #: manage/templates/manage/carts/delete_cart.html:31
-#: manage/templates/manage/dashboard/dashboard.html:241
+#: manage/templates/manage/dashboard/tiles/latest_orders.html:14
 #: manage/templates/manage/orders/delete_order.html:28
-#: manage/templates/manage/orders/order.html:217
-#: manage/templates/manage/orders/order.html:297
-#: manage/templates/manage/orders/order.html:402
+#: manage/templates/manage/orders/order.html:189
+#: manage/templates/manage/orders/order.html:269
+#: manage/templates/manage/orders/order.html:374
+#: manage/templates/manage/snippets/list_count.html:5
 msgid "Total"
 msgstr "總計"
 
-#: manage/templates/manage/carts/cart.html:149
-#: manage/templates/manage/carts/cart_list.html:106
-#: manage/templates/manage/carts/delete_cart.html:24
-msgid "Anonymous"
-msgstr "匿名"
-
-#: manage/templates/manage/carts/cart.html:166
+#: manage/templates/manage/carts/cart.html:136
 msgid "Cart Items"
 msgstr "購物車中的商品"
 
-#: manage/templates/manage/carts/cart_list.html:87
+#: manage/templates/manage/carts/cart_list.html:84
 #: manage/templates/manage/customers/tabs/_data.html:92
 msgid "Cart ID"
 msgstr "購物車 ID"
 
-#: manage/templates/manage/carts/cart_list.html:126
-msgid "View Cart"
-msgstr "查看購物車"
-
-#: manage/templates/manage/carts/cart_list.html:153
+#: manage/templates/manage/carts/cart_list.html:107
 msgid "No carts match your current filter criteria."
 msgstr "沒有符合當前篩選條件的購物車。"
 
-#: manage/templates/manage/carts/cart_list.html:155
-#: manage/templates/manage/customers/customer_list.html:196
-#: manage/templates/manage/orders/order_list.html:161
-#: manage/templates/manage/products/product_list.html:204
-#: manage/templates/manage/reviews/review_list.html:171
+#: manage/templates/manage/carts/cart_list.html:109
+#: manage/templates/manage/customers/customer_list.html:145
+#: manage/templates/manage/orders/order_list.html:133
+#: manage/templates/manage/products/product_list.html:80
+#: manage/templates/manage/reviews/review_list.html:126
 msgid "Reset Filters"
 msgstr "重置篩選"
 
@@ -2656,49 +2822,6 @@ msgstr "創建第一個分類"
 msgid "The categories could not be sorted."
 msgstr "無法對分類進行排序。"
 
-#: manage/templates/manage/categories/tabs/_assigned_products.html:17
-#: manage/templates/manage/discounts/tabs/_assigned_products.html:17
-#: manage/templates/manage/manufacturers/tabs/_assigned_products.html:17
-#: manage/templates/manage/property_groups/tabs/_assigned_products.html:14
-msgid "Assigned Products"
-msgstr "已分配的商品"
-
-#: manage/templates/manage/categories/tabs/_assigned_products.html:65
-msgid "No products assigned to this category."
-msgstr "此分類中沒有分配商品。"
-
-#: manage/templates/manage/categories/tabs/_assigned_products.html:66
-msgid "Select products from the left panel and add them to this category."
-msgstr "請在左側欄中選擇商品並將其添加到此分類。"
-
-#: manage/templates/manage/categories/tabs/_assigned_products.html:76
-msgid "Remove from Category"
-msgstr "從分類中移除"
-
-#: manage/templates/manage/categories/tabs/_available_products.html:71
-#: manage/templates/manage/discounts/tabs/_available_products.html:71
-#: manage/templates/manage/featured/_products_list.html:66
-#: manage/templates/manage/manufacturers/tabs/_available_products.html:71
-#: manage/templates/manage/products/product.html:105
-#: manage/templates/manage/products/tabs/_available_accessories.html:99
-#: manage/templates/manage/products/tabs/_available_related.html:99
-#: manage/templates/manage/property_groups/tabs/_available_products.html:64
-#: manage/templates/manage/topsellers/_products_list.html:65
-msgid "No products found."
-msgstr "未找到所需商品"
-
-#: manage/templates/manage/categories/tabs/_available_products.html:72
-#: manage/templates/manage/discounts/tabs/_available_products.html:72
-#: manage/templates/manage/manufacturers/tabs/_available_products.html:72
-#: manage/templates/manage/products/tabs/_available_accessories.html:100
-#: manage/templates/manage/products/tabs/_available_related.html:100
-msgid "Try adjusting your search or filter criteria."
-msgstr "請調整您的搜索或篩選條件。"
-
-#: manage/templates/manage/categories/tabs/_available_products.html:80
-msgid "Add to Category"
-msgstr "添加到分類"
-
 #: manage/templates/manage/categories/tabs/_data.html:12
 #: manage/templates/manage/manufacturers/tabs/_data.html:12
 msgid "Current Image"
@@ -2710,42 +2833,64 @@ msgstr "當前圖片"
 msgid "Delete image"
 msgstr "刪除圖片"
 
-#: manage/templates/manage/categories/tabs/_products.html:11
-#: manage/templates/manage/discounts/tabs/_products.html:10
-#: manage/templates/manage/manufacturers/tabs/_products.html:11
-#: manage/templates/manage/products/tabs/_accessories.html:11
-#: manage/templates/manage/products/tabs/_related.html:11
-#: manage/templates/manage/property_groups/tabs/_products.html:19
-msgid "Search products..."
-msgstr "搜索商品…"
+#: manage/templates/manage/categories/tabs/_products.html:4
+msgid "Search the products of this category"
+msgstr "搜尋此分類的商品"
 
-#: manage/templates/manage/categories/tabs/_products.html:30
-#: manage/templates/manage/discounts/tabs/_products.html:34
-#: manage/templates/manage/featured/featured.html:51
-#: manage/templates/manage/manufacturers/tabs/_products.html:30
-#: manage/templates/manage/property_groups/tabs/_products.html:45
-#: manage/templates/manage/topsellers/topseller.html:51
-msgid "All Categories"
-msgstr "所有分類"
+#: manage/templates/manage/criteria/base.html:15
+msgid "Drag to move, or press Alt+Arrow up/down"
+msgstr "拖曳以移動，或按 Alt+上/下方向鍵"
 
-#: manage/templates/manage/categories/tabs/_products.html:31
-#: manage/templates/manage/discounts/tabs/_products.html:37
-#: manage/templates/manage/featured/featured.html:52
-#: manage/templates/manage/manufacturers/tabs/_products.html:31
-#: manage/templates/manage/property_groups/tabs/_products.html:46
-#: manage/templates/manage/topsellers/topseller.html:52
-msgid "No Category"
-msgstr "無分類"
+#: manage/templates/manage/criteria/base.html:16
+msgid "Move criterion (Alt+Arrow up/down)"
+msgstr "移動標準（Alt+上/下方向鍵）"
 
-#: manage/templates/manage/categories/tabs/_products.html:47
-#: manage/templates/manage/discounts/tabs/_products.html:57
-msgid "All Manufacturers"
-msgstr "所有生產商"
+#: manage/templates/manage/criteria/base.html:90
+#: manage/templates/manage/portlets/portlet_row.html:24
+#: manage/templates/manage/products/tabs/_property_group_row.html:15
+#: manage/templates/manage/snippets/product_list_row.html:21
+msgid "New"
+msgstr "新"
 
-#: manage/templates/manage/categories/tabs/_products.html:48
-#: manage/templates/manage/discounts/tabs/_products.html:60
-msgid "No Manufacturer"
-msgstr "無生產商"
+#: manage/templates/manage/criteria/base.html:92
+#: manage/templates/manage/portlets/portlet_row.html:28
+#: manage/templates/manage/products/tabs/_property_group_row.html:17
+#: manage/templates/manage/snippets/product_list_row.html:22
+msgid "Will be removed"
+msgstr "將被移除"
+
+#: manage/templates/manage/criteria/base.html:96
+#: manage/templates/manage/criteria/base.html:97
+msgid "Remove criterion"
+msgstr "移除標準"
+
+#: manage/templates/manage/criteria/base.html:98
+#: manage/templates/manage/portlets/portlet_row.html:38
+#: manage/templates/manage/products/tabs/_property_group_row.html:21
+msgid "Undo"
+msgstr "復原"
+
+#: manage/templates/manage/criteria/criteria_modal.html:21
+#: manage/templates/manage/manufacturers/move_products.html:22
+#: manage/templates/manage/products/tabs/_images.html:13
+#: manage/templates/manage/products/tabs/_variants.html:197
+#: manage/templates/manage/snippets/save_pill.html:17
+#: manage/templates/manage/voucher/add_voucher_group.html:10
+msgctxt "button"
+msgid "Save"
+msgstr "保存"
+
+#: manage/templates/manage/criteria/criteria_table.html:17
+msgid "Add criterion"
+msgstr "添加標準"
+
+#: manage/templates/manage/criteria/criteria_table.html:40
+msgid "No criteria defined yet"
+msgstr "尚未定義標準"
+
+#: manage/templates/manage/criteria/criteria_table.html:41
+msgid "Click 'Add criterion' to create your first condition"
+msgstr "點擊「添加標準」以創建第一個條件"
 
 #: manage/templates/manage/customer_taxes/add_customer_tax.html:4
 #: manage/templates/manage/customer_taxes/add_customer_tax.html:15
@@ -2766,7 +2911,6 @@ msgstr "刪除消費稅"
 #: manage/templates/manage/customer_taxes/customer_tax.html:60
 #: manage/templates/manage/discounts/discount.html:74
 #: manage/templates/manage/payment_methods/payment_method.html:60
-#: manage/templates/manage/payment_methods/payment_price_criteria.html:47
 #: manage/templates/manage/payment_methods/tabs/_prices.html:29
 #: manage/templates/manage/shipping_methods/shipping_method.html:60
 #: manage/templates/manage/shipping_methods/tabs/_prices.html:29
@@ -2795,68 +2939,42 @@ msgstr "您還沒有創建任何客戶稅。客戶稅可根據客戶的標準使
 msgid "Create Your First Customer Tax"
 msgstr "創建第一個客戶稅"
 
-#: manage/templates/manage/customer_taxes/tabs/_criteria.html:19
-#: manage/templates/manage/discounts/tabs/_criteria.html:19
-#: manage/templates/manage/payment_methods/tabs/_criteria.html:17
-#: manage/templates/manage/shipping_methods/shipping_price_criteria_modal.html:29
-#: manage/templates/manage/shipping_methods/tabs/_criteria.html:17
-msgid "Add criterion"
-msgstr "添加標準"
+#: manage/templates/manage/customers/_customer_rows.html:47
+msgid "View Customer"
+msgstr "查看客戶"
 
-#: manage/templates/manage/customer_taxes/tabs/_criteria.html:42
-#: manage/templates/manage/discounts/tabs/_criteria.html:42
-#: manage/templates/manage/payment_methods/payment_price_criteria.html:75
-#: manage/templates/manage/payment_methods/payment_price_criteria_modal.html:49
-#: manage/templates/manage/payment_methods/tabs/_criteria.html:40
-#: manage/templates/manage/shipping_methods/shipping_price_criteria_modal.html:52
-#: manage/templates/manage/shipping_methods/tabs/_criteria.html:40
-msgid "No criteria defined yet"
-msgstr "尚未定義標準"
-
-#: manage/templates/manage/customer_taxes/tabs/_criteria.html:43
-#: manage/templates/manage/discounts/tabs/_criteria.html:43
-#: manage/templates/manage/payment_methods/tabs/_criteria.html:41
-#: manage/templates/manage/shipping_methods/shipping_price_criteria_modal.html:53
-#: manage/templates/manage/shipping_methods/tabs/_criteria.html:41
-msgid "Click 'Add criterion' to create your first condition"
-msgstr "點擊「添加標準」以創建第一個條件"
-
-#: manage/templates/manage/customers/customer.html:111
-#: manage/templates/manage/customers/customer_list.html:193
-#: manage/templates/manage/customers/no_customers.html:11
+#: manage/templates/manage/customers/_sidebar_rows.html:40
+#: manage/templates/manage/customers/customer_list.html:142
+#: manage/templates/manage/customers/no_customers.html:12
 msgid "No customers found"
 msgstr "未找到客戶"
 
-#: manage/templates/manage/customers/customer.html:134
+#: manage/templates/manage/customers/customer.html:92
 msgid "All Customers"
 msgstr "所有客戶"
 
-#: manage/templates/manage/customers/customer_list.html:113
+#: manage/templates/manage/customers/customer_list.html:110
 msgid "Email"
 msgstr "電子郵件"
 
-#: manage/templates/manage/customers/customer_list.html:120
+#: manage/templates/manage/customers/customer_list.html:117
 #: manage/templates/manage/customers/tabs/_data.html:98
 msgid "Cart Value"
 msgstr "購物車金額"
 
-#: manage/templates/manage/customers/customer_list.html:123
+#: manage/templates/manage/customers/customer_list.html:120
 msgid "Date Joined"
 msgstr "註冊日期"
 
-#: manage/templates/manage/customers/customer_list.html:175
-msgid "View Customer"
-msgstr "查看客戶"
-
-#: manage/templates/manage/customers/customer_list.html:194
+#: manage/templates/manage/customers/customer_list.html:143
 msgid "No customers match your current filter criteria."
 msgstr "沒有符合當前篩選條件的客戶。"
 
-#: manage/templates/manage/customers/no_customers.html:12
+#: manage/templates/manage/customers/no_customers.html:13
 msgid "There are no customers in the system yet."
 msgstr "還沒有客戶。"
 
-#: manage/templates/manage/customers/no_customers.html:14
+#: manage/templates/manage/customers/no_customers.html:15
 msgid "Back to Customers"
 msgstr "返回客戶列表"
 
@@ -2874,7 +2992,7 @@ msgid "Creation Date"
 msgstr "創建日期"
 
 #: manage/templates/manage/customers/tabs/_data.html:49
-#: manage/templates/manage/orders/order.html:241
+#: manage/templates/manage/orders/order.html:213
 msgid "Shipping Address"
 msgstr "收貨地址"
 
@@ -2883,7 +3001,7 @@ msgid "No shipping address set"
 msgstr "未設置收貨地址"
 
 #: manage/templates/manage/customers/tabs/_data.html:66
-#: manage/templates/manage/orders/order.html:247
+#: manage/templates/manage/orders/order.html:219
 msgid "Invoice Address"
 msgstr "帳單地址"
 
@@ -2900,127 +3018,204 @@ msgid "Order Number"
 msgstr "訂單編號"
 
 #: manage/templates/manage/customers/tabs/_data.html:129
-#: manage/templates/manage/marketing/rating_mails.html:52
-#: manage/templates/manage/orders/order.html:191
-#: manage/templates/manage/review_mails/review_mails.html:83
+#: manage/templates/manage/dashboard/tiles/latest_reviews.html:12
+#: manage/templates/manage/orders/order.html:163
+#: manage/templates/manage/review_mails/review_mails.html:84
 msgid "Date"
 msgstr "日期"
 
-#: manage/templates/manage/dashboard/dashboard.html:12
-msgid "To do"
-msgstr "待辦事項"
+#: manage/templates/manage/dashboard/dashboard.html:23
+msgid "Restore the default layout?"
+msgstr "還原預設版面？"
 
-#: manage/templates/manage/dashboard/dashboard.html:17
-msgid "Open orders"
-msgstr "未完成訂單"
+#: manage/templates/manage/dashboard/dashboard.html:24
+#: manage/templates/manage/image_browser/image_browser_modal.html:10
+#: manage/templates/manage/images/delete_images_confirm.html:51
+#: manage/templates/manage/snippets/modals/modal-lg.html:7
+#: manage/templates/manage/snippets/modals/modal-sm.html:7
+#: manage/templates/manage/snippets/modals/modal-xl.html:7
+#: manage/templates/manage/static_blocks/preview.html:10
+msgid "Close"
+msgstr "關閉"
 
-#: manage/templates/manage/dashboard/dashboard.html:39
-msgid "Reviews to moderate"
-msgstr "待審核的評論"
+#: manage/templates/manage/dashboard/dashboard.html:27
+msgid ""
+"Your layout is replaced by the default one: all tiles, in their default "
+"places and sizes."
+msgstr ""
+"您的版面配置將被預設版面配置取代：所有磚塊都在其預設位置並採用預設大小。"
 
-#: manage/templates/manage/dashboard/dashboard.html:46
-msgid "Show inactive reviews"
-msgstr "顯示無效的評論"
+#: manage/templates/manage/dashboard/dashboard.html:32
+msgid "Restore default"
+msgstr "還原預設"
 
-#: manage/templates/manage/dashboard/dashboard.html:56
-msgid "Out of stock"
-msgstr "缺貨"
+#: manage/templates/manage/dashboard/grid.html:11
+#: manage/templates/manage/dashboard/grid.html:12
+#: manage/templates/manage/dashboard/grid.html:13
+#: manage/templates/manage/dashboard/grid.html:14
+msgid "Drag to resize"
+msgstr "拖曳以調整大小"
 
-#: manage/templates/manage/dashboard/dashboard.html:60
-msgid "Products that manage their stock and have none left."
-msgstr "啟用庫存管理且已無庫存的商品。"
+#: manage/templates/manage/dashboard/grid.html:17
+msgid "No tiles are shown. Switch them on under Customize."
+msgstr "未顯示任何磚塊。請在「自訂」中開啟。"
 
-#: manage/templates/manage/dashboard/dashboard.html:61
-msgid "Show products"
-msgstr "顯示商品"
+#: manage/templates/manage/dashboard/tiles.html:11
+msgid "Customize"
+msgstr "自訂"
 
-#: manage/templates/manage/dashboard/dashboard.html:70
-msgid "Due rating mails"
-msgstr "待發送的評價郵件"
+#: manage/templates/manage/dashboard/tiles.html:28
+msgid ""
+"Switch on the tiles you want to see. Drag a tile onto a free cell or onto "
+"another tile to move it."
+msgstr "開啟您想看到的磚塊。將磚塊拖曳到空白格或另一個磚塊上即可移動。"
 
-#: manage/templates/manage/dashboard/dashboard.html:74
-msgid "Show rating mails"
-msgstr "顯示評價郵件"
+#: manage/templates/manage/dashboard/tiles.html:42
+msgid "Done"
+msgstr "完成"
 
-#: manage/templates/manage/dashboard/dashboard.html:81
-msgid "How it is going"
-msgstr "經營概況"
+#: manage/templates/manage/dashboard/tiles.html:44
+msgctxt "dashboard layout"
+msgid "Default"
+msgstr "預設"
 
-#: manage/templates/manage/dashboard/dashboard.html:83
-msgid "Revenue today"
-msgstr "今日營業額"
-
-#: manage/templates/manage/dashboard/dashboard.html:84
-msgid "Revenue this month"
-msgstr "本月營業額"
-
-#: manage/templates/manage/dashboard/dashboard.html:85
-msgid "Revenue this year"
-msgstr "今年營業額"
-
-#: manage/templates/manage/dashboard/dashboard.html:90
-msgid "Average order value this year"
-msgstr "今年平均訂單金額"
-
-#: manage/templates/manage/dashboard/dashboard.html:96
-#: manage/templates/manage/dashboard/dashboard.html:184
-#: manage/templates/manage/dashboard/dashboard.html:206
-#: manage/templates/manage/dashboard/dashboard.html:212
-#: manage/templates/manage/dashboard/revenue_tile.html:10
+#: manage/templates/manage/dashboard/tiles/average_order_value.html:10
+#: manage/templates/manage/dashboard/tiles/orders_per_day.html:23
+#: manage/templates/manage/dashboard/tiles/orders_per_day.html:45
+#: manage/templates/manage/dashboard/tiles/orders_per_day.html:51
+#: manage/templates/manage/dashboard/tiles/revenue.html:9
+#: manage/templates/manage/dashboard/tiles/revenue_per_day.html:23
+#: manage/templates/manage/dashboard/tiles/revenue_per_day.html:45
+#: manage/templates/manage/dashboard/tiles/revenue_per_day.html:51
+#: manage/templates/manage/dashboard/tiles/revenue_per_month.html:23
+#: manage/templates/manage/dashboard/tiles/revenue_per_month.html:45
+#: manage/templates/manage/dashboard/tiles/revenue_per_month.html:51
 msgid "Previous year"
 msgstr "上一年"
 
-#: manage/templates/manage/dashboard/dashboard.html:112
-msgid "Revenue per day of the last 30 days"
-msgstr "最近 30 天每日營業額"
+#: manage/templates/manage/dashboard/tiles/due_rating_mails.html:10
+msgid "Show rating mails"
+msgstr "顯示評價郵件"
 
-#: manage/templates/manage/dashboard/dashboard.html:148
-#: manage/templates/manage/dashboard/dashboard.html:210
-msgid "Show values"
-msgstr "顯示數值"
+#: manage/templates/manage/dashboard/tiles/greeting.html:12
+#, python-format
+msgid "The weather in %(city)s: %(temperature)s °C"
+msgstr "%(city)s 的天氣：%(temperature)s °C"
 
-#: manage/templates/manage/dashboard/dashboard.html:150
-msgid "Day"
-msgstr "日期"
+#: manage/templates/manage/dashboard/tiles/greeting.html:15
+msgid "To check today"
+msgstr "今日待查"
 
-#: manage/templates/manage/dashboard/dashboard.html:150
-#: manage/templates/manage/dashboard/dashboard.html:212
-msgid "Revenue"
-msgstr "營業額"
+#: manage/templates/manage/dashboard/tiles/greeting.html:48
+msgid "Nothing to do today."
+msgstr "今天沒有待辦事項。"
 
-#: manage/templates/manage/dashboard/dashboard.html:165
-msgid "Revenue per month against the previous year"
-msgstr "每月營業額與上一年對比"
-
-#: manage/templates/manage/dashboard/dashboard.html:205
-msgid "Last 12 months"
-msgstr "最近 12 個月"
-
-#: manage/templates/manage/dashboard/dashboard.html:231
-msgid "Latest orders"
-msgstr "最新訂單"
-
-#: manage/templates/manage/dashboard/dashboard.html:258
+#: manage/templates/manage/dashboard/tiles/latest_orders.html:33
 msgid "No orders yet."
 msgstr "還沒有訂單。"
 
-#: manage/templates/manage/dashboard/dashboard.html:268
-msgid "Top products of the last 30 days"
-msgstr "最近 30 天熱銷商品"
+#: manage/templates/manage/dashboard/tiles/latest_reviews.html:14
+msgid "Score"
+msgstr "評分"
 
-#: manage/templates/manage/dashboard/dashboard.html:289
+#: manage/templates/manage/dashboard/tiles/latest_reviews.html:25
+msgid "To moderate"
+msgstr "待審核"
+
+#: manage/templates/manage/dashboard/tiles/latest_reviews.html:31
+msgid "No reviews yet."
+msgstr "尚無評價。"
+
+#: manage/templates/manage/dashboard/tiles/low_stock.html:26
+#, python-format
+msgid "No products with a stock amount from 1 to %(threshold)s."
+msgstr "沒有庫存為 1 到 %(threshold)s 的商品。"
+
+#: manage/templates/manage/dashboard/tiles/low_stock.html:34
+msgid "Stock amount up to"
+msgstr "庫存最多"
+
+#: manage/templates/manage/dashboard/tiles/new_customers.html:8
+msgid "Customers who registered in the shop."
+msgstr "在商店註冊的客戶。"
+
+#: manage/templates/manage/dashboard/tiles/new_customers.html:11
+msgid "Show customers"
+msgstr "顯示客戶"
+
+#: manage/templates/manage/dashboard/tiles/orders_per_day.html:44
+#: manage/templates/manage/dashboard/tiles/revenue_per_day.html:44
+msgid "Last 30 days"
+msgstr "最近 30 天"
+
+#: manage/templates/manage/dashboard/tiles/orders_per_day.html:49
+#: manage/templates/manage/dashboard/tiles/revenue_per_day.html:49
+#: manage/templates/manage/dashboard/tiles/revenue_per_month.html:49
+msgid "Show values"
+msgstr "顯示數值"
+
+#: manage/templates/manage/dashboard/tiles/orders_per_day.html:51
+#: manage/templates/manage/dashboard/tiles/revenue_per_day.html:51
+msgid "Day"
+msgstr "日期"
+
+#: manage/templates/manage/dashboard/tiles/orders_per_day.html:51
+#: manage/templates/manage/dashboard/tiles/revenue_per_day.html:51
+#: manage/templates/manage/dashboard/tiles/revenue_per_month.html:51
+msgctxt "difference in percent"
+msgid "Change"
+msgstr "變更"
+
+#: manage/templates/manage/dashboard/tiles/out_of_stock.html:8
+msgid "No product manages its stock amount."
+msgstr "沒有商品啟用庫存管理。"
+
+#: manage/templates/manage/dashboard/tiles/out_of_stock.html:11
+msgid "Products that manage their stock and have none left."
+msgstr "啟用庫存管理且已無庫存的商品。"
+
+#: manage/templates/manage/dashboard/tiles/out_of_stock.html:25
+msgid "Show products"
+msgstr "顯示商品"
+
+#: manage/templates/manage/dashboard/tiles/revenue_per_day.html:51
+#: manage/templates/manage/dashboard/tiles/revenue_per_month.html:51
+msgid "Revenue"
+msgstr "營業額"
+
+#: manage/templates/manage/dashboard/tiles/revenue_per_month.html:44
+msgid "Last 12 months"
+msgstr "最近 12 個月"
+
+#: manage/templates/manage/dashboard/tiles/reviews_to_moderate.html:13
+msgid "Show inactive reviews"
+msgstr "顯示無效的評論"
+
+#: manage/templates/manage/dashboard/tiles/shelf_warmers.html:13
+msgid "Last sold"
+msgstr "最後售出"
+
+#: manage/templates/manage/dashboard/tiles/shelf_warmers.html:22
+msgid "Never"
+msgstr "從未"
+
+#: manage/templates/manage/dashboard/tiles/shelf_warmers.html:28
+msgid "No products in stock that have not sold for 90 days."
+msgstr "沒有 90 天未售出的在庫商品。"
+
+#: manage/templates/manage/dashboard/tiles/top_products.html:26
 msgid "No products sold in the last 30 days."
 msgstr "最近 30 天沒有售出任何商品。"
 
 #: manage/templates/manage/delivery_times/add_delivery_time.html:4
 #: manage/templates/manage/delivery_times/add_delivery_time.html:15
-#: manage/templates/manage/delivery_times/delivery_time.html:54
+#: manage/templates/manage/delivery_times/delivery_time.html:55
 msgid "Add Delivery Time"
 msgstr "添加送貨時間"
 
 #: manage/templates/manage/delivery_times/delete_delivery_time.html:4
 #: manage/templates/manage/delivery_times/delete_delivery_time.html:35
-#: manage/templates/manage/delivery_times/delivery_time.html:63
+#: manage/templates/manage/delivery_times/delivery_time.html:64
 msgid "Delete Delivery Time"
 msgstr "刪除送貨時間"
 
@@ -3040,11 +3235,11 @@ msgstr "最少天數"
 msgid "Max Days"
 msgstr "最多天數"
 
-#: manage/templates/manage/delivery_times/delivery_time.html:23
+#: manage/templates/manage/delivery_times/delivery_time.html:24
 msgid "Search delivery times"
 msgstr "搜索送貨時間"
 
-#: manage/templates/manage/delivery_times/delivery_time.html:32
+#: manage/templates/manage/delivery_times/delivery_time.html:33
 msgid "No delivery times found."
 msgstr "未找到送貨時間。"
 
@@ -3104,67 +3299,17 @@ msgstr "您還沒有創建任何折扣。通過折扣，您可以為客戶提供
 msgid "Create Your First Discount"
 msgstr "創建第一個折扣"
 
-#: manage/templates/manage/discounts/tabs/_assigned_products.html:22
-msgid ""
-"If you assign products to this discount, it will only apply to the selected "
-"products. If you do not select any products, the discount will be applied to "
-"the entire cart."
-msgstr ""
-"如果為此折扣分配了商品，折扣僅適用於這些商品；如果未選擇商品，折扣將適用於整"
-"個購物車。"
+#: manage/templates/manage/discounts/tabs/_products.html:4
+msgid "Search the products of this discount"
+msgstr "搜尋此折扣的商品"
 
-#: manage/templates/manage/discounts/tabs/_assigned_products.html:71
-msgid "No products assigned to this discount."
-msgstr "此折扣沒有分配商品。"
-
-#: manage/templates/manage/discounts/tabs/_assigned_products.html:72
-msgid "Select products from the left panel and add them to this discount."
-msgstr "請在左側欄中選擇商品並將其添加到此折扣。"
-
-#: manage/templates/manage/discounts/tabs/_assigned_products.html:82
-msgid "Remove from Discount"
-msgstr "從折扣中移除"
-
-#: manage/templates/manage/discounts/tabs/_available_products.html:80
-msgid "Add to Discount"
-msgstr "添加到折扣"
-
-#: manage/templates/manage/discounts/tabs/_products.html:20
-#: manage/templates/manage/featured/featured.html:34
-#: manage/templates/manage/products/product.html:67
-#: manage/templates/manage/property_groups/tabs/_products.html:29
-#: manage/templates/manage/topsellers/topseller.html:34
-msgid "Search products"
-msgstr "搜索商品"
-
-#: manage/templates/manage/featured/_featured_list.html:16
+#: manage/templates/manage/featured/featured.html:30
 msgid "Featured Products"
 msgstr "特色商品"
-
-#: manage/templates/manage/featured/_featured_list.html:28
-#: manage/templates/manage/property_groups/tabs/_assigned_properties.html:29
-#: manage/templates/manage/topsellers/_topseller_list.html:28
-msgid "Sort"
-msgstr "排序"
-
-#: manage/templates/manage/featured/featured.html:24
-#: manage/templates/manage/property_groups/tabs/_products.html:13
-#: manage/templates/manage/topsellers/topseller.html:24
-msgid "Search Products"
-msgstr "搜索商品"
 
 #: manage/templates/manage/image_browser/image_browser_modal.html:9
 msgid "Select Image"
 msgstr "選擇圖片"
-
-#: manage/templates/manage/image_browser/image_browser_modal.html:10
-#: manage/templates/manage/images/delete_images_confirm.html:51
-#: manage/templates/manage/snippets/modals/modal-lg.html:7
-#: manage/templates/manage/snippets/modals/modal-sm.html:7
-#: manage/templates/manage/snippets/modals/modal-xl.html:7
-#: manage/templates/manage/static_blocks/preview.html:10
-msgid "Close"
-msgstr "關閉"
 
 #: manage/templates/manage/image_browser/image_browser_modal.html:24
 #: manage/templates/manage/images/tabs/_list.html:12
@@ -3176,14 +3321,17 @@ msgid "Insert"
 msgstr "插入"
 
 #: manage/templates/manage/image_browser/image_browser_modal.html:44
+#: manage/templates/manage/products/_sidebar_products.html:14
+#: manage/templates/manage/snippets/product_list_offered.html:43
+#: manage/templates/manage/snippets/product_list_picked.html:47
 msgid "Loading..."
 msgstr "正在加載…"
 
-#: manage/templates/manage/image_browser/image_grid.html:83
+#: manage/templates/manage/image_browser/image_grid.html:13
 msgid "No images found matching your search."
 msgstr "沒有找到符合搜索條件的圖片。"
 
-#: manage/templates/manage/image_browser/image_grid.html:85
+#: manage/templates/manage/image_browser/image_grid.html:15
 msgid "No images available."
 msgstr "沒有可用的圖片。"
 
@@ -3230,64 +3378,64 @@ msgstr "文件大小："
 msgid "Manage images"
 msgstr "圖片管理"
 
-#: manage/templates/manage/images/tabs/_list.html:21
+#: manage/templates/manage/images/tabs/_image_cards.html:21
+msgid "Preview image"
+msgstr "預覽圖片"
+
+#: manage/templates/manage/images/tabs/_image_cards.html:31
+#: manage/templates/manage/products/tabs/_images.html:50
+msgid "Select image"
+msgstr "選擇圖片"
+
+#: manage/templates/manage/images/tabs/_list.html:22
 msgid "Search images"
 msgstr "搜索圖片"
 
-#: manage/templates/manage/images/tabs/_list.html:28
+#: manage/templates/manage/images/tabs/_list.html:29
 msgid "Clear"
 msgstr "清除"
 
-#: manage/templates/manage/images/tabs/_list.html:40
+#: manage/templates/manage/images/tabs/_list.html:41
 msgid "Global Images"
 msgstr "全局圖片"
 
-#: manage/templates/manage/images/tabs/_list.html:50
+#: manage/templates/manage/images/tabs/_list.html:48
 msgid ""
 "These are global images that can be used throughout your shop within the "
 "WYSIWYG editors."
 msgstr "全局圖片可以通過文本編輯器插入到商城的任何位置。"
 
-#: manage/templates/manage/images/tabs/_list.html:79
-msgid "Preview image"
-msgstr "預覽圖片"
-
-#: manage/templates/manage/images/tabs/_list.html:89
-#: manage/templates/manage/products/tabs/_images.html:50
-msgid "Select image"
-msgstr "選擇圖片"
-
-#: manage/templates/manage/images/tabs/_list.html:109
+#: manage/templates/manage/images/tabs/_list.html:68
 msgid "No images found"
 msgstr "未找到圖片"
 
-#: manage/templates/manage/images/tabs/_list.html:112
+#: manage/templates/manage/images/tabs/_list.html:71
 msgid "No images match your search criteria."
 msgstr "沒有符合搜索條件的圖片。"
 
-#: manage/templates/manage/images/tabs/_list.html:114
+#: manage/templates/manage/images/tabs/_list.html:73
 msgid "Show all images"
 msgstr "顯示所有圖片"
 
-#: manage/templates/manage/images/tabs/_list.html:117
+#: manage/templates/manage/images/tabs/_list.html:76
 msgid "There are no images yet. Upload some images to get started."
 msgstr "還沒有圖片。請上傳圖片以開始使用。"
 
-#: manage/templates/manage/images/tabs/_list.html:120
+#: manage/templates/manage/images/tabs/_list.html:79
 #: manage/templates/manage/images/tabs/_upload.html:30
 msgid "Upload Images"
 msgstr "上傳圖片"
 
-#: manage/templates/manage/images/tabs/_list.html:139
+#: manage/templates/manage/images/tabs/_list.html:98
 msgid "Toggle all"
 msgstr "全選"
 
-#: manage/templates/manage/images/tabs/_list.html:151
+#: manage/templates/manage/images/tabs/_list.html:110
 #: manage/templates/manage/products/tabs/_variants.html:198
 msgid "Delete selected"
 msgstr "刪除所選"
 
-#: manage/templates/manage/images/tabs/_list.html:154
+#: manage/templates/manage/images/tabs/_list.html:113
 msgid "selected"
 msgstr "已選擇"
 
@@ -3344,7 +3492,7 @@ msgstr "已安裝的軟件包"
 msgid "Package"
 msgstr "軟件包"
 
-#: manage/templates/manage/information/environment.html:56 core/models.py:294
+#: manage/templates/manage/information/environment.html:56 core/models.py:303
 msgid "Version"
 msgstr "版本"
 
@@ -3383,30 +3531,25 @@ msgstr "搜索生產商"
 msgid "View Manufacturer"
 msgstr "查看生產商"
 
+#: manage/templates/manage/manufacturers/move_products.html:8
+msgid "Products change their manufacturer"
+msgstr "商品更換生產商"
+
+#: manage/templates/manage/manufacturers/move_products.html:11
+#, python-format
+msgid "Saving moves these products from their manufacturer to %(name)s:"
+msgstr "儲存後，這些商品將從其生產商轉到 %(name)s："
+
 #: manage/templates/manage/manufacturers/no_manufacturers.html:15
 msgid "There are no manufacturers yet."
 msgstr "暫無生產商"
 
-#: manage/templates/manage/manufacturers/tabs/_assigned_products.html:65
-msgid "No products assigned to this manufacturer."
-msgstr "此生產商沒有分配商品。"
-
-#: manage/templates/manage/manufacturers/tabs/_assigned_products.html:66
-msgid "Select products from the left panel and add them to this manufacturer."
-msgstr "請在左側欄中選擇商品並將其添加到此生產商。"
-
-#: manage/templates/manage/manufacturers/tabs/_assigned_products.html:76
-msgid "Remove from Manufacturer"
-msgstr "從生產商中移除"
-
-#: manage/templates/manage/manufacturers/tabs/_available_products.html:80
-msgid "Add to Manufacturer"
-msgstr "添加到生產商"
+#: manage/templates/manage/manufacturers/tabs/_products.html:7
+msgid "Search the products of this manufacturer"
+msgstr "搜尋此生產商的商品"
 
 #: manage/templates/manage/manufacturers/view.html:3
-#: manage/templates/manage/marketing/rating_mails.html:61
-#: manage/templates/manage/marketing/rating_mails.html:88
-#: manage/templates/manage/review_mails/review_mails.html:86 page/admin.py:33
+#: manage/templates/manage/review_mails/review_mails.html:87 page/admin.py:33
 msgid "View"
 msgstr "視圖"
 
@@ -3414,66 +3557,18 @@ msgstr "視圖"
 msgid "Save View"
 msgstr "保存"
 
-#: manage/templates/manage/marketing/rating_mails.html:16
-#: manage/templates/manage/marketing/rating_mails.html:33
-#: manage/templates/manage/review_mails/review_mails.html:61
-msgid "Send rating mails"
-msgstr "發送郵件評價"
-
-#: manage/templates/manage/marketing/rating_mails.html:23
-#: manage/templates/manage/review_mails/review_mails.html:41
-msgid "Test"
-msgstr "測試"
-
-#: manage/templates/manage/marketing/rating_mails.html:23
-#: manage/templates/manage/review_mails/review_mails.html:41
-msgid "The mails will get to the shop notification email adresses"
-msgstr "這些郵件將會發送到商城的通知郵件地址"
-
-#: manage/templates/manage/marketing/rating_mails.html:28
-#: manage/templates/manage/review_mails/review_mails.html:53
-msgid "Send copy"
-msgstr "發送副本"
-
-#: manage/templates/manage/marketing/rating_mails.html:28
-#: manage/templates/manage/review_mails/review_mails.html:53
-msgid ""
-"The mails will also send to the shop notification email adresses (if not in "
-"test mode)"
-msgstr "這些郵件也會發送到商城通知郵件地址(非測試模式下)"
-
-#: manage/templates/manage/marketing/rating_mails.html:38
-#: manage/templates/manage/review_mails/review_mails.html:74
-msgid "Rating mails sent"
-msgstr "發送評論郵件"
-
-#: manage/templates/manage/marketing/rating_mails.html:55
-#: manage/templates/manage/review_mails/review_mails.html:84
-msgid "Date Closed"
-msgstr "結束日期"
-
-#: manage/templates/manage/marketing/rating_mails.html:77
-#: manage/templates/manage/marketing/rating_mails.html:80
-#: manage/templates/manage/orders/order.html:192
-#: manage/templates/manage/orders/order.html:213
-#: manage/templates/manage/review_mails/review_mails.html:104
-#: manage/templates/manage/review_mails/review_mails.html:107
-msgid "DATETIME_FORMAT"
-msgstr "Y-m-d H:i:s"
-
-#: manage/templates/manage/marketing/rating_mails.html:89
-#: manage/templates/manage/review_mails/review_mails.html:115
-msgid "View order"
+#: manage/templates/manage/orders/_order_rows.html:24
+msgid "View Order"
 msgstr "查看訂單"
 
-#: manage/templates/manage/marketing/rating_mails.html:96
-#: manage/templates/manage/review_mails/review_mails.html:127
-msgid "No e-mails have been sent"
-msgstr "沒有郵件可發送"
+#: manage/templates/manage/orders/_sidebar_rows.html:28
+#: manage/templates/manage/orders/order_list.html:130
+msgid "No orders found"
+msgstr "未找到訂單"
 
 #: manage/templates/manage/orders/delete_order.html:4
 #: manage/templates/manage/orders/delete_order.html:41
-#: manage/templates/manage/orders/order.html:152
+#: manage/templates/manage/orders/order.html:124
 msgid "Delete Order"
 msgstr "刪除訂單"
 
@@ -3486,109 +3581,105 @@ msgid "Order Details"
 msgstr "訂單詳情"
 
 #: manage/templates/manage/orders/delete_order.html:16
-#: manage/templates/manage/orders/order_list.html:113
+#: manage/templates/manage/orders/order_list.html:110
 msgid "Order ID"
 msgstr "訂單 ID"
 
-#: manage/templates/manage/orders/order.html:117
-#: manage/templates/manage/orders/order_list.html:158
-msgid "No orders found"
-msgstr "未找到訂單"
-
-#: manage/templates/manage/orders/order.html:138
+#: manage/templates/manage/orders/order.html:110
 msgid "All Orders"
 msgstr "所有訂單"
 
-#: manage/templates/manage/orders/order.html:141
+#: manage/templates/manage/orders/order.html:113
 msgid "Do you really want to resend this order?"
 msgstr "您確認要重發該訂單嗎？"
 
-#: manage/templates/manage/orders/order.html:144
+#: manage/templates/manage/orders/order.html:116
 msgid "Resend Order"
 msgstr "重新發送訂單"
 
-#: manage/templates/manage/orders/order.html:171
+#: manage/templates/manage/orders/order.html:143
 msgid "Change"
 msgstr "變更"
 
-#: manage/templates/manage/orders/order.html:180
+#: manage/templates/manage/orders/order.html:152
 msgid "General Information"
 msgstr "基本信息"
 
-#: manage/templates/manage/orders/order.html:187
+#: manage/templates/manage/orders/order.html:159
 msgid "Order number"
 msgstr "訂單號碼"
 
-#: manage/templates/manage/orders/order.html:212 order/models.py:70
+#: manage/templates/manage/orders/order.html:164
+#: manage/templates/manage/orders/order.html:185
+#: manage/templates/manage/review_mails/review_mails.html:105
+#: manage/templates/manage/review_mails/review_mails.html:108
+msgid "DATETIME_FORMAT"
+msgstr "Y-m-d H:i:s"
+
+#: manage/templates/manage/orders/order.html:184 order/models.py:70
 msgid "State modified"
 msgstr "狀態修改時間"
 
-#: manage/templates/manage/orders/order.html:236
+#: manage/templates/manage/orders/order.html:208
 msgid "Addresses & Methods"
 msgstr "地址和方式"
 
-#: manage/templates/manage/orders/order.html:255
-#: manage/templates/manage/shipping_methods/shipping_price_criteria_modal.html:17
-#: order/models.py:88 settings.py:92
+#: manage/templates/manage/orders/order.html:227 order/models.py:88
+#: settings.py:92
 msgid "Shipping Method"
 msgstr "送貨方式"
 
-#: manage/templates/manage/orders/order.html:268
+#: manage/templates/manage/orders/order.html:240
 msgid "Account"
 msgstr "帳戶"
 
-#: manage/templates/manage/orders/order.html:269
+#: manage/templates/manage/orders/order.html:241
 msgid "BIC"
 msgstr "BIC"
 
-#: manage/templates/manage/orders/order.html:270 payment/settings.py:26
+#: manage/templates/manage/orders/order.html:242 payment/settings.py:26
 msgid "Bank"
 msgstr "銀行"
 
-#: manage/templates/manage/orders/order.html:283
+#: manage/templates/manage/orders/order.html:255
 msgid "Order Items"
 msgstr "訂單項目"
 
-#: manage/templates/manage/orders/order.html:294 manage/vouchers/forms.py:38
+#: manage/templates/manage/orders/order.html:266 manage/vouchers/forms.py:38
 msgid "Amount"
 msgstr "數量"
 
-#: manage/templates/manage/orders/order.html:296
+#: manage/templates/manage/orders/order.html:268
 msgid "VAT"
 msgstr "增值稅"
 
-#: manage/templates/manage/orders/order.html:374
+#: manage/templates/manage/orders/order.html:346
 msgid "Voucher"
 msgstr "優惠券"
 
-#: manage/templates/manage/orders/order.html:382
+#: manage/templates/manage/orders/order.html:354
 #: manage/templates/manage/shipping_methods/shipping_method.html:30
 msgid "Shipping"
 msgstr "送貨"
 
-#: manage/templates/manage/orders/order.html:392
+#: manage/templates/manage/orders/order.html:364
 #: manage/templates/manage/payment_methods/payment_method.html:30
-#: manage/templates/manage/payment_methods/payment_price_criteria.html:13
 msgid "Payment"
 msgstr "支付"
 
-#: manage/templates/manage/orders/order.html:403
+#: manage/templates/manage/orders/order.html:375
 msgid "Inclusive VAT"
 msgstr "不含稅"
 
-#: manage/templates/manage/orders/order.html:416
+#: manage/templates/manage/orders/order.html:388
 msgid "Message from the customer"
 msgstr "客戶留言"
 
-#: manage/templates/manage/orders/order.html:428
+#: manage/templates/manage/orders/order.html:400
 msgid "PayPal Transaction ID"
 msgstr "PayPal 交易 ID"
 
-#: manage/templates/manage/orders/order_list.html:140
-msgid "View Order"
-msgstr "查看訂單"
-
-#: manage/templates/manage/orders/order_list.html:159
+#: manage/templates/manage/orders/order_list.html:131
 msgid "No orders match your current filter criteria."
 msgstr "沒有符合當前篩選條件的訂單。"
 
@@ -3612,17 +3703,17 @@ msgstr "確定要刪除此頁面嗎？"
 msgid "Page Details"
 msgstr "頁面詳情"
 
-#: manage/templates/manage/pages/no_pages.html:11
+#: manage/templates/manage/pages/no_pages.html:12
 msgid "No Pages Found"
 msgstr "未找到頁面"
 
-#: manage/templates/manage/pages/no_pages.html:13
+#: manage/templates/manage/pages/no_pages.html:14
 msgid ""
 "You haven't created any pages yet. Pages hold content such as your terms and "
 "conditions or imprint."
 msgstr "您還沒有創建任何頁面。頁面包含您的銷售條款或公司信息等內容。"
 
-#: manage/templates/manage/pages/no_pages.html:21
+#: manage/templates/manage/pages/no_pages.html:22
 msgid "Add Your First Page"
 msgstr "創建第一個頁面"
 
@@ -3673,60 +3764,27 @@ msgid "No payment methods found."
 msgstr "未找到支付方式。"
 
 #: manage/templates/manage/payment_methods/payment_method.html:60
-#: manage/templates/manage/products/tabs/_data.html:137
+#: manage/templates/manage/products/tabs/_data.html:156
 #: manage/templates/manage/shipping_methods/shipping_method.html:60
 msgid "Prices"
 msgstr "價格"
 
-#: manage/templates/manage/payment_methods/payment_price_criteria.html:20
-msgid "Price Criteria"
-msgstr "價格標準"
-
-#: manage/templates/manage/payment_methods/payment_price_criteria.html:27
-msgid "Back to Prices"
-msgstr "返回價格"
-
-#: manage/templates/manage/payment_methods/payment_price_criteria.html:35
-msgid "Edit criteria for"
-msgstr "修改標準"
-
-#: manage/templates/manage/payment_methods/payment_price_criteria.html:51
-#: manage/templates/manage/payment_methods/payment_price_criteria_modal.html:25
-msgid "Add Criterion"
-msgstr "添加標準"
-
-#: manage/templates/manage/payment_methods/payment_price_criteria.html:59
-#: manage/templates/manage/payment_methods/payment_price_criteria_modal.html:34
-msgid "Criterion"
-msgstr "標準"
-
-#: manage/templates/manage/payment_methods/payment_price_criteria.html:76
-#: manage/templates/manage/payment_methods/payment_price_criteria_modal.html:50
-msgid "Click \"Add Criterion\" to create your first criterion"
-msgstr "點擊「添加標準」以創建第一個標準"
-
-#: manage/templates/manage/payment_methods/payment_price_criteria.html:87
-#: manage/templates/manage/payment_methods/payment_price_criteria_modal.html:61
-#: manage/templates/manage/shipping_methods/shipping_price_criteria_modal.html:69
-msgid "Save Criteria"
-msgstr "保存標準"
-
 #: manage/templates/manage/payment_methods/payment_price_criteria_modal.html:5
-msgid "Edit Criteria for"
-msgstr "編輯標準："
+#: manage/templates/manage/shipping_methods/shipping_price_criteria_modal.html:5
+msgid "Edit Price Criteria"
+msgstr "編輯價格標準"
 
-#: manage/templates/manage/payment_methods/payment_price_criteria_modal.html:33
+#: manage/templates/manage/payment_methods/tabs/_prices.html:18
+#: manage/templates/manage/shipping_methods/tabs/_prices.html:18
+msgid "Add Price"
+msgstr "添加價格"
+
 #: manage/templates/manage/payment_methods/tabs/_prices.html:27
 #: manage/templates/manage/shipping_methods/tabs/_prices.html:27
 #: payment/models.py:70 payment/models.py:126 shipping/models.py:73
 #: shipping/models.py:165
 msgid "Priority"
 msgstr "優先級"
-
-#: manage/templates/manage/payment_methods/tabs/_prices.html:18
-#: manage/templates/manage/shipping_methods/tabs/_prices.html:18
-msgid "Add Price"
-msgstr "添加價格"
 
 #: manage/templates/manage/payment_methods/tabs/_prices.html:64
 #: manage/templates/manage/shipping_methods/tabs/_prices.html:64
@@ -3758,87 +3816,87 @@ msgstr "更新價格"
 msgid "Delete Selected"
 msgstr "刪除所選"
 
-#: manage/templates/manage/portlets/delete_portlet.html:4
-#: manage/templates/manage/portlets/delete_portlet.html:32
-msgid "Delete Portlet"
-msgstr "刪除網頁組件"
+#: manage/templates/manage/portlets/portlet_add.html:9
+#, python-format
+msgid "Add portlet “%(portlet)s”"
+msgstr "新增 Portlet「%(portlet)s」"
 
-#: manage/templates/manage/portlets/delete_portlet.html:9
-msgid "Are you sure you want to delete this portlet?"
-msgstr "確定要刪除此網頁組件嗎？"
+#: manage/templates/manage/portlets/portlet_add.html:11
+#: manage/templates/manage/portlets/portlet_edit.html:8
+#, python-format
+msgid "Edit portlet “%(portlet)s”"
+msgstr "編輯 Portlet「%(portlet)s」"
 
-#: manage/templates/manage/portlets/delete_portlet.html:14
-msgid "Portlet Details"
-msgstr "網頁組件詳情"
+#: manage/templates/manage/portlets/portlet_row.html:26
+msgid "Changed"
+msgstr "已變更"
 
-#: manage/templates/manage/portlets/portlet_add.html:4
-#: manage/templates/manage/properties/property.html:205
-msgid "Add"
-msgstr "添加"
-
-#: manage/templates/manage/portlets/portlet_add.html:12
-#: manage/templates/manage/portlets/portlet_edit.html:12
-#: manage/templates/manage/portlets/portlets_inline.html:52
-msgid "Slot"
-msgstr "區域"
-
-#: manage/templates/manage/portlets/portlet_add.html:34
-#: manage/templates/manage/portlets/portlet_edit.html:34
-msgid "Save portlet"
-msgstr "保存"
-
-#: manage/templates/manage/portlets/portlet_edit.html:4
-#: manage/templates/manage/portlets/portlets_inline.html:78
+#: manage/templates/manage/portlets/portlet_row.html:32
+#: manage/templates/manage/portlets/portlet_row.html:33
 msgid "Edit"
 msgstr "修改"
 
-#: manage/templates/manage/portlets/portlets_inline.html:7
+#: manage/templates/manage/portlets/portlet_row.html:37
+#: manage/templates/manage/portlets/portlet_row.html:38
+#: manage/templates/manage/products/tabs/_categories.html:15
+#: manage/templates/manage/products/tabs/_property_group_row.html:23
+msgid "Remove"
+msgstr "移除"
+
+#: manage/templates/manage/portlets/portlets_inline.html:12
 msgid "Blocked parent slots"
 msgstr "屏蔽全局組件區域"
 
-#: manage/templates/manage/portlets/portlets_inline.html:31
-msgid "Save blocked parent slots"
-msgstr "保存"
-
-#: manage/templates/manage/portlets/portlets_inline.html:41
+#: manage/templates/manage/portlets/portlets_inline.html:34
 msgid "Slots"
 msgstr "組件區域"
 
-#: manage/templates/manage/portlets/portlets_inline.html:58
+#: manage/templates/manage/portlets/portlets_inline.html:45
+msgid "Slot"
+msgstr "區域"
+
+#: manage/templates/manage/portlets/portlets_inline.html:57
+#, python-format
+msgid "inherited from <a href=\"%(url)s\">%(owner)s</a>"
+msgstr "繼承自 <a href=\"%(url)s\">%(owner)s</a>"
+
+#: manage/templates/manage/portlets/portlets_inline.html:59
+msgid "Blocked"
+msgstr "已封鎖"
+
+#: manage/templates/manage/portlets/portlets_inline.html:67
 msgid "Portlets can be added here"
 msgstr "可以在這裡添加網頁組件"
 
-#: manage/templates/manage/portlets/portlets_inline.html:86
-#: manage/templates/manage/products/tabs/_variants.html:41
-#: manage/templates/manage/products/tabs/_variants.html:53
-msgid "Delete"
-msgstr "刪除"
-
-#: manage/templates/manage/portlets/portlets_inline.html:102
+#: manage/templates/manage/portlets/portlets_inline.html:85
 msgid "Add new portlet"
 msgstr "添加網頁組件"
 
-#: manage/templates/manage/portlets/portlets_inline.html:114
-msgid "Portlet Type"
-msgstr "網頁組件類型"
+#: manage/templates/manage/portlets/portlets_inline.html:88
+msgid "Drag a portlet into a slot, or click it to add it at the end."
+msgstr "將 portlet 拖到插槽中，或點擊它將其新增到末尾。"
 
-#: manage/templates/manage/portlets/portlets_inline.html:116
-msgid "Select a portlet type..."
-msgstr "選擇網頁組件類型…"
+#: manage/templates/manage/portlets/remove_portlets.html:7
+msgid "Delete portlets"
+msgstr "刪除 portlet"
 
-#: manage/templates/manage/portlets/portlets_inline.html:128
-msgid "Add portlet"
-msgstr "添加網頁組件"
+#: manage/templates/manage/portlets/remove_portlets.html:10
+msgid "Saving deletes these portlets:"
+msgstr "儲存將刪除這些 portlet："
+
+#: manage/templates/manage/portlets/remove_portlets.html:19
+msgid "Save and delete"
+msgstr "儲存並刪除"
 
 #: manage/templates/manage/product_taxes/add_tax.html:4
 #: manage/templates/manage/product_taxes/add_tax.html:15
-#: manage/templates/manage/product_taxes/tax.html:42
+#: manage/templates/manage/product_taxes/tax.html:43
 msgid "Add Tax"
 msgstr "添加商品稅"
 
 #: manage/templates/manage/product_taxes/delete_tax.html:4
 #: manage/templates/manage/product_taxes/delete_tax.html:37
-#: manage/templates/manage/product_taxes/tax.html:51
+#: manage/templates/manage/product_taxes/tax.html:52
 msgid "Delete Tax"
 msgstr "刪除稅種"
 
@@ -3870,23 +3928,63 @@ msgstr "您還沒有創建任何商品稅。商品稅定義了適用於您商品
 msgid "Create Your First Tax"
 msgstr "創建第一個稅種"
 
-#: manage/templates/manage/product_taxes/tax.html:20
+#: manage/templates/manage/product_taxes/tax.html:21
 msgid "No taxes found."
 msgstr "未找到稅種。"
 
+#: manage/templates/manage/products/_product_rows.html:37
+msgid "No categories"
+msgstr "無分類"
+
+#: manage/templates/manage/products/_product_rows.html:66
+msgid "Edit Product"
+msgstr "編輯商品"
+
+#: manage/templates/manage/products/_product_rows.html:73
+#: manage/templates/manage/products/product.html:96
+msgid "View Product"
+msgstr "商品效果展示"
+
+#: manage/templates/manage/products/_product_rows.html:81
+#: manage/templates/manage/products/delete_product.html:4
+#: manage/templates/manage/products/delete_product.html:50
+#: manage/templates/manage/products/product.html:91
+msgid "Delete Product"
+msgstr "刪除商品"
+
+#: manage/templates/manage/products/_sidebar_products.html:8
+#: manage/templates/manage/property_groups/tabs/_available_product_rows.html:32
+#: manage/templates/manage/snippets/product_list_offered.html:32
+msgid "No products found."
+msgstr "未找到所需商品"
+
 #: manage/templates/manage/products/add_product.html:4
 #: manage/templates/manage/products/add_product.html:18
-#: manage/templates/manage/products/product.html:134
-#: manage/templates/manage/products/product_list.html:207
+#: manage/templates/manage/products/product.html:83
+#: manage/templates/manage/products/product_list.html:83
 msgid "Add Product"
 msgstr "添加商品"
 
-#: manage/templates/manage/products/delete_product.html:4
-#: manage/templates/manage/products/delete_product.html:50
-#: manage/templates/manage/products/product.html:142
-#: manage/templates/manage/products/product_list.html:182
-msgid "Delete Product"
-msgstr "刪除商品"
+#: manage/templates/manage/products/change_type.html:4
+msgid "Change product type"
+msgstr "變更商品類型"
+
+#: manage/templates/manage/products/change_type.html:9
+#, python-format
+msgid ""
+"This product has %(counter)s variant. It stays stored but is no longer shown "
+"in the shop; switching back to \"Product with variants\" shows it again."
+msgid_plural ""
+"This product has %(counter)s variants. They stay stored but are no longer "
+"shown in the shop; switching back to \"Product with variants\" shows them "
+"again."
+msgstr[0] ""
+"此商品有 %(counter)s 個衍生商品。它們仍會儲存，但不再於商店中顯示；切換回「模"
+"板商品」後會再次顯示。"
+
+#: manage/templates/manage/products/change_type.html:15
+msgid "Change type"
+msgstr "變更類型"
 
 #: manage/templates/manage/products/delete_product.html:9
 msgid "Are you sure you want to delete this product?"
@@ -3896,74 +3994,59 @@ msgstr "確定要刪除此商品嗎？"
 msgid "Product Details"
 msgstr "商品詳情"
 
-#: manage/templates/manage/products/no_products.html:12
+#: manage/templates/manage/products/no_products.html:13
 msgid "No Products"
 msgstr "暫無商品"
 
-#: manage/templates/manage/products/no_products.html:14
+#: manage/templates/manage/products/no_products.html:15
 msgid ""
 "You haven't created any products yet. Products are the items you sell in "
 "your store."
 msgstr "您還沒有創建任何商品。商品就是您在商城中銷售的物品。"
 
-#: manage/templates/manage/products/no_products.html:22
+#: manage/templates/manage/products/no_products.html:23
 msgid "Create Your First Product"
 msgstr "創建第一個商品"
 
-#: manage/templates/manage/products/product.html:125
+#: manage/templates/manage/products/product.html:52
+#: manage/templates/manage/property_groups/tabs/_products.html:29
+#: manage/templates/manage/snippets/product_list_filters.html:26
+msgid "Search products"
+msgstr "搜索商品"
+
+#: manage/templates/manage/products/product.html:74
 msgid "Base Product"
 msgstr "基礎商品"
 
-#: manage/templates/manage/products/product.html:147
-#: manage/templates/manage/products/product_list.html:174
-msgid "View Product"
-msgstr "商品效果展示"
-
-#: manage/templates/manage/products/product_list.html:138
-msgid "No categories"
-msgstr "無分類"
-
-#: manage/templates/manage/products/product_list.html:167
-msgid "Edit Product"
-msgstr "編輯商品"
-
-#: manage/templates/manage/products/product_list.html:200
+#: manage/templates/manage/products/product_list.html:76
 msgid "No products found"
 msgstr "未找到商品"
 
-#: manage/templates/manage/products/product_list.html:201
+#: manage/templates/manage/products/product_list.html:77
 msgid "No products match your current filter criteria."
 msgstr "沒有符合當前篩選條件的商品。"
 
-#: manage/templates/manage/products/tabs/_accessories.html:45
-#: manage/templates/manage/products/tabs/_images.html:13
-#: manage/templates/manage/products/tabs/_related.html:45
-#: manage/templates/manage/products/tabs/_variants.html:197
-#: manage/templates/manage/snippets/save_pill.html:17
-#: manage/templates/manage/voucher/add_voucher_group.html:10
-msgid "Save"
-msgstr "保存"
+#: manage/templates/manage/products/remove_property_group.html:7
+msgid "Remove property groups"
+msgstr "移除屬性群組"
 
-#: manage/templates/manage/products/tabs/_assigned_accessories.html:22
-msgid ""
-"Accessories are products that can be purchased together with this product."
-msgstr "配件是可以與此商品一起購買的商品。"
+#: manage/templates/manage/products/remove_property_group.html:10
+msgid "Saving removes these property groups from the product:"
+msgstr "儲存時將從商品中移除以下屬性群組："
 
-#: manage/templates/manage/products/tabs/_assigned_accessories.html:92
-#: manage/templates/manage/products/tabs/_attachments.html:57
-#: manage/templates/manage/products/tabs/_images.html:73
-#: manage/templates/manage/static_blocks/tabs/_files.html:53
-msgid "Save Changes"
-msgstr "保存更改"
+#: manage/templates/manage/products/remove_property_group.html:16
+#, python-format
+msgid "deletes %(counter)s stored value"
+msgid_plural "deletes %(counter)s stored values"
+msgstr[0] "刪除 %(counter)s 個已儲存的值"
 
-#: manage/templates/manage/products/tabs/_assigned_related.html:17
-#: portlet/templatetags/lfs_portlets_tags.py:93
-msgid "Related Products"
-msgstr "相關商品"
+#: manage/templates/manage/products/remove_property_group.html:18
+msgid "no stored values"
+msgstr "沒有已儲存的值"
 
-#: manage/templates/manage/products/tabs/_assigned_related.html:22
-msgid "Related products are shown to customers who view this product."
-msgstr "相關商品會顯示給正在瀏覽此商品的客戶。"
+#: manage/templates/manage/products/remove_property_group.html:26
+msgid "Save and remove"
+msgstr "儲存並移除"
 
 #: manage/templates/manage/products/tabs/_attachments.html:16
 #: manage/templates/manage/products/tabs/_images.html:32
@@ -3978,6 +4061,12 @@ msgstr "文件"
 #: manage/templates/manage/products/tabs/_attachments.html:34
 msgid "Select attachment"
 msgstr "選擇附件"
+
+#: manage/templates/manage/products/tabs/_attachments.html:57
+#: manage/templates/manage/products/tabs/_images.html:73
+#: manage/templates/manage/static_blocks/tabs/_files.html:53
+msgid "Save Changes"
+msgstr "保存更改"
 
 #: manage/templates/manage/products/tabs/_attachments.html:60
 msgid "Delete Selected Attachments"
@@ -4003,10 +4092,6 @@ msgstr "已分配的分類"
 msgid "The product is not in any category."
 msgstr "此商品不屬於任何分類。"
 
-#: manage/templates/manage/products/tabs/_categories.html:15
-msgid "Remove"
-msgstr "移除"
-
 #: manage/templates/manage/products/tabs/_categories.html:21
 msgid "All categories"
 msgstr "所有分類"
@@ -4020,31 +4105,35 @@ msgstr "篩選分類"
 msgid "Show subcategories"
 msgstr "顯示子分類"
 
-#: manage/templates/manage/products/tabs/_data.html:52
+#: manage/templates/manage/products/tabs/_data.html:34
+msgid "Not saved yet: the change of the type needs your confirmation."
+msgstr "尚未儲存：變更類型需要您確認。"
+
+#: manage/templates/manage/products/tabs/_data.html:71
 msgid "URLs"
 msgstr "URL"
 
-#: manage/templates/manage/products/tabs/_data.html:78
+#: manage/templates/manage/products/tabs/_data.html:97
 msgid "Article numbers"
 msgstr "商品編號"
 
-#: manage/templates/manage/products/tabs/_data.html:271
+#: manage/templates/manage/products/tabs/_data.html:290
 msgid "Price calculation"
 msgstr "價格計算"
 
-#: manage/templates/manage/products/tabs/_data.html:297
+#: manage/templates/manage/products/tabs/_data.html:316
 msgid "Quantity field"
 msgstr "數量"
 
-#: manage/templates/manage/products/tabs/_data.html:324
+#: manage/templates/manage/products/tabs/_data.html:343
 msgid "Base price"
 msgstr "基價"
 
-#: manage/templates/manage/products/tabs/_data.html:426
+#: manage/templates/manage/products/tabs/_data.html:445
 msgid "Appearance"
 msgstr "外觀"
 
-#: manage/templates/manage/products/tabs/_data.html:463
+#: manage/templates/manage/products/tabs/_data.html:496
 #: manage/templates/manage/products/tabs/_seo.html:102
 #: manage/templates/manage/products/tabs/_stock.html:323
 msgid "You are editing a variant of a product."
@@ -4075,56 +4164,73 @@ msgid "Upload images"
 msgstr "上傳圖片"
 
 #: manage/templates/manage/products/tabs/_properties.html:10
+msgid "Add property group"
+msgstr "新增屬性群組"
+
+#: manage/templates/manage/products/tabs/_properties.html:17
+#: manage/templates/manage/property_groups/property_group.html:28
+msgid "Search property groups"
+msgstr "搜索屬性組"
+
+#: manage/templates/manage/products/tabs/_properties.html:33
+#: manage/templates/manage/properties/tabs/_products.html:10
+msgid "Property groups"
+msgstr "屬性組"
+
+#: manage/templates/manage/products/tabs/_properties.html:38
 msgid "There are no property groups yet."
 msgstr "尚未定義屬性組"
 
-#: manage/templates/manage/products/tabs/_properties.html:18
-msgid "Select Property Groups"
-msgstr "選擇屬性組"
+#: manage/templates/manage/products/tabs/_properties.html:46
+msgid "No property groups assigned yet."
+msgstr "尚未指派屬性群組。"
 
-#: manage/templates/manage/products/tabs/_properties.html:31
-msgid "Hold Ctrl/Cmd to select multiple groups"
-msgstr "按住 Ctrl/Cmd 可選擇多個組"
-
-#: manage/templates/manage/products/tabs/_properties.html:36
-msgid "Update property groups"
-msgstr "更新屬性組"
-
-#: manage/templates/manage/products/tabs/_properties.html:44
-msgid "Default values"
-msgstr "默認值"
-
-#: manage/templates/manage/products/tabs/_properties.html:97
-msgid "Update default values"
-msgstr "更新默認值"
-
-#: manage/templates/manage/products/tabs/_properties.html:105
-msgid "Filter values"
-msgstr "過濾值"
-
-#: manage/templates/manage/products/tabs/_properties.html:159
-msgid "Update filter values"
-msgstr "更新過濾值"
-
-#: manage/templates/manage/products/tabs/_properties.html:167
-msgid "Displayed values"
-msgstr "顯示值"
-
-#: manage/templates/manage/products/tabs/_properties.html:219
-msgid "Update displayed values"
-msgstr "更新顯示值"
-
-#: manage/templates/manage/products/tabs/_properties.html:226
+#: manage/templates/manage/products/tabs/_properties.html:60
 msgid "Variant properties"
 msgstr "衍生商品屬性"
 
-#: manage/templates/manage/products/tabs/_properties.html:247
+#: manage/templates/manage/products/tabs/_properties.html:81
 msgid "Property values"
 msgstr "屬性值"
 
-#: manage/templates/manage/products/tabs/_properties.html:248
+#: manage/templates/manage/products/tabs/_properties.html:82
 msgid "Please go to the variants to assign property values."
 msgstr "請給衍生商品分配屬性值。"
+
+#: manage/templates/manage/products/tabs/_property_group_results.html:21
+#, python-format
+msgid "%(shown)s of %(total)s shown – type to narrow the list."
+msgstr "顯示 %(total)s 個中的 %(shown)s 個 – 輸入以縮小清單。"
+
+#: manage/templates/manage/products/tabs/_property_group_results.html:25
+msgid "No matching property groups."
+msgstr "沒有符合的屬性群組。"
+
+#: manage/templates/manage/products/tabs/_property_group_row.html:10
+#: manage/templates/manage/products/tabs/_property_value_section.html:10
+msgid "Edit property group"
+msgstr "編輯屬性群組"
+
+#: manage/templates/manage/products/tabs/_property_group_row.html:12
+#, python-format
+msgid "%(counter)s property"
+msgid_plural "%(counter)s properties"
+msgstr[0] "%(counter)s 個屬性"
+
+#: manage/templates/manage/products/tabs/_property_value_input.html:11
+#: manage/templates/manage/products/tabs/_property_value_input.html:43
+msgid "Edit property"
+msgstr "編輯屬性"
+
+#: manage/templates/manage/products/tabs/_property_value_input.html:35
+msgid "Show fewer"
+msgstr "收合"
+
+#: manage/templates/manage/products/tabs/_property_value_input.html:38
+#, python-format
+msgid "Show all %(counter)s option"
+msgid_plural "Show all %(counter)s options"
+msgstr[0] "顯示全部 %(counter)s 個選項"
 
 #: manage/templates/manage/products/tabs/_stock.html:8
 msgid "Dimensions & Weight"
@@ -4166,8 +4272,13 @@ msgstr "下"
 msgid "Do you really want to delete this property and all its options?"
 msgstr "您確認要刪除該屬性及所屬項嗎？"
 
+#: manage/templates/manage/products/tabs/_variants.html:41
+#: manage/templates/manage/products/tabs/_variants.html:53
+msgid "Delete"
+msgstr "刪除"
+
 #: manage/templates/manage/products/tabs/_variants.html:49
-#: manage/templates/manage/properties/property.html:240
+#: manage/templates/manage/properties/property.html:287
 msgid "Do you really want to delete this option?"
 msgstr "您確認要刪除該項嗎？"
 
@@ -4217,13 +4328,13 @@ msgstr "保存"
 
 #: manage/templates/manage/properties/add_property.html:4
 #: manage/templates/manage/properties/add_property.html:15
-#: manage/templates/manage/properties/property.html:54
+#: manage/templates/manage/properties/property.html:101
 msgid "Add Property"
 msgstr "添加屬性"
 
 #: manage/templates/manage/properties/delete_property.html:4
 #: manage/templates/manage/properties/delete_property.html:41
-#: manage/templates/manage/properties/property.html:63
+#: manage/templates/manage/properties/property.html:110
 msgid "Delete Property"
 msgstr "刪除屬性"
 
@@ -4235,59 +4346,123 @@ msgstr "確定要刪除此屬性嗎？"
 msgid "Property Details"
 msgstr "屬性詳情"
 
-#: manage/templates/manage/properties/no_properties.html:11
+#: manage/templates/manage/properties/no_properties.html:12
 msgid "No Properties Found"
 msgstr "未找到屬性"
 
-#: manage/templates/manage/properties/no_properties.html:13
+#: manage/templates/manage/properties/no_properties.html:14
 msgid ""
 "You haven't created any properties yet. Properties define the "
 "characteristics of your products."
 msgstr "您還沒有創建任何屬性。屬性描述您商品的特徵。"
 
-#: manage/templates/manage/properties/no_properties.html:21
+#: manage/templates/manage/properties/no_properties.html:22
 msgid "Add Your First Property"
 msgstr "創建第一個屬性"
 
-#: manage/templates/manage/properties/property.html:25
+#: manage/templates/manage/properties/property.html:28
 #: manage/templates/manage/property_groups/tabs/_properties.html:29
 msgid "Search properties"
 msgstr "搜索屬性"
 
-#: manage/templates/manage/properties/property.html:133
+#: manage/templates/manage/properties/property.html:39
+msgid "Filter properties"
+msgstr "篩選屬性"
+
+#: manage/templates/manage/properties/property.html:41
+msgctxt "property"
+msgid "Use"
+msgstr "用途"
+
+#: manage/templates/manage/properties/property.html:47
+msgctxt "property"
+msgid "Type"
+msgstr "欄位類型"
+
+#: manage/templates/manage/properties/property.html:48
+#: manage/templates/manage/properties/property.html:63
+msgctxt "property type"
+msgid "Text"
+msgstr "文字"
+
+#: manage/templates/manage/properties/property.html:49
+#: manage/templates/manage/properties/property.html:63
+msgctxt "property type"
+msgid "Number"
+msgstr "數字"
+
+#: manage/templates/manage/properties/property.html:50
+#: manage/templates/manage/properties/property.html:63
+msgctxt "property type"
+msgid "Select"
+msgstr "選擇"
+
+#: manage/templates/manage/properties/property.html:52
+#: manage/templates/manage/property_groups/property_group.html:41
+msgid "Without products"
+msgstr "沒有商品"
+
+#: manage/templates/manage/properties/property.html:75
+msgid ""
+"Property groups with this property · products that have it through these "
+"groups"
+msgstr "包含此屬性的屬性群組 · 透過這些群組擁有此屬性的商品"
+
+#: manage/templates/manage/properties/property.html:75
+#, python-format
+msgid "%(counter)s group"
+msgid_plural "%(counter)s groups"
+msgstr[0] "%(counter)s 個群組"
+
+#: manage/templates/manage/properties/property.html:75
+#, python-format
+msgid "%(counter)s product"
+msgid_plural "%(counter)s products"
+msgstr[0] "%(counter)s 個商品"
+
+#: manage/templates/manage/properties/property.html:79
+#: manage/templates/manage/property_groups/tabs/_available_property_rows.html:32
+msgid "No properties found."
+msgstr "未找到屬性。"
+
+#: manage/templates/manage/properties/property.html:180
 msgid "Field Type"
 msgstr "字段類型"
 
-#: manage/templates/manage/properties/property.html:137
+#: manage/templates/manage/properties/property.html:184
 msgid "Select Field Properties"
 msgstr "選擇字段屬性"
 
-#: manage/templates/manage/properties/property.html:154
+#: manage/templates/manage/properties/property.html:201
 msgid "Number Field Properties"
 msgstr "數字字段屬性"
 
-#: manage/templates/manage/properties/property.html:163
+#: manage/templates/manage/properties/property.html:210
 msgid "Step Properties"
 msgstr "步長屬性"
 
-#: manage/templates/manage/properties/property.html:174
+#: manage/templates/manage/properties/property.html:221
 msgid "Select field options"
 msgstr "列表項"
 
-#: manage/templates/manage/properties/property.html:193
+#: manage/templates/manage/properties/property.html:240
 msgid "Option name"
 msgstr "選項名稱"
 
-#: manage/templates/manage/properties/property.html:232
+#: manage/templates/manage/properties/property.html:252
+msgid "Add"
+msgstr "添加"
+
+#: manage/templates/manage/properties/property.html:279
 msgid "Save option"
 msgstr "保存選項"
 
-#: manage/templates/manage/properties/property.html:237
-#: manage/templates/manage/properties/property.html:238
+#: manage/templates/manage/properties/property.html:284
+#: manage/templates/manage/properties/property.html:285
 msgid "Delete option"
 msgstr "刪除屬性項"
 
-#: manage/templates/manage/properties/property.html:251
+#: manage/templates/manage/properties/property.html:298
 msgid "No options defined yet. Add options above."
 msgstr "尚未定義選項，請在上方添加選項。"
 
@@ -4295,11 +4470,7 @@ msgstr "尚未定義選項，請在上方添加選項。"
 msgid "The products that have this property through their property groups."
 msgstr "通過屬性組擁有此屬性的商品。"
 
-#: manage/templates/manage/properties/tabs/_products.html:10
-msgid "Property groups"
-msgstr "屬性組"
-
-#: manage/templates/manage/properties/tabs/_products.html:25
+#: manage/templates/manage/properties/tabs/_products.html:19
 msgid "No product has this property."
 msgstr "沒有商品擁有此屬性。"
 
@@ -4309,13 +4480,13 @@ msgstr "此屬性不屬於任何屬性組。"
 
 #: manage/templates/manage/property_groups/add_property_group.html:4
 #: manage/templates/manage/property_groups/add_property_group.html:10
-#: manage/templates/manage/property_groups/property_group.html:54
+#: manage/templates/manage/property_groups/property_group.html:80
 msgid "Add Property Group"
 msgstr "添加屬性組"
 
 #: manage/templates/manage/property_groups/delete_property_group.html:4
 #: manage/templates/manage/property_groups/delete_property_group.html:32
-#: manage/templates/manage/property_groups/property_group.html:63
+#: manage/templates/manage/property_groups/property_group.html:89
 msgid "Delete Property Group"
 msgstr "刪除屬性組"
 
@@ -4341,9 +4512,21 @@ msgstr "您還沒有創建任何屬性組。屬性組將商品屬性歸類，便
 msgid "Create Your First Property Group"
 msgstr "創建第一個屬性組"
 
-#: manage/templates/manage/property_groups/property_group.html:25
-msgid "Search property groups"
-msgstr "搜索屬性組"
+#: manage/templates/manage/property_groups/property_group.html:39
+msgid "Filter property groups"
+msgstr "篩選屬性群組"
+
+#: manage/templates/manage/property_groups/property_group.html:42
+msgid "Without properties"
+msgstr "沒有屬性"
+
+#: manage/templates/manage/property_groups/property_group.html:58
+msgid "No property groups found."
+msgstr "找不到屬性群組。"
+
+#: manage/templates/manage/property_groups/tabs/_assigned_products.html:14
+msgid "Assigned Products"
+msgstr "已分配的商品"
 
 #: manage/templates/manage/property_groups/tabs/_assigned_products.html:63
 msgid "No Products Assigned"
@@ -4363,6 +4546,12 @@ msgstr "從屬性組移除"
 msgid "Assigned Properties"
 msgstr "已分配的屬性"
 
+#: manage/templates/manage/property_groups/tabs/_assigned_properties.html:29
+#: manage/templates/manage/snippets/product_list_offered.html:19
+#: manage/templates/manage/snippets/product_list_picked.html:29
+msgid "Sort"
+msgstr "排序"
+
 #: manage/templates/manage/property_groups/tabs/_assigned_properties.html:62
 msgid "No Properties Assigned"
 msgstr "未分配屬性"
@@ -4376,8 +4565,8 @@ msgstr "請在左側欄中選擇屬性，將其分配給此屬性組。"
 msgid "Available Products"
 msgstr "可選商品"
 
-#: manage/templates/manage/property_groups/tabs/_available_products.html:76
-#: manage/templates/manage/property_groups/tabs/_available_properties.html:76
+#: manage/templates/manage/property_groups/tabs/_available_products.html:43
+#: manage/templates/manage/property_groups/tabs/_available_properties.html:43
 msgid "Add to Property Group"
 msgstr "添加到屬性組"
 
@@ -4385,22 +4574,24 @@ msgstr "添加到屬性組"
 msgid "Available Properties"
 msgstr "可選屬性"
 
-#: manage/templates/manage/property_groups/tabs/_available_properties.html:64
-msgid "No properties found."
-msgstr "未找到屬性。"
+#: manage/templates/manage/property_groups/tabs/_products.html:13
+#: manage/templates/manage/snippets/product_list_filters.html:16
+msgid "Search Products"
+msgstr "搜索商品"
 
-#: manage/templates/manage/property_groups/tabs/_products.html:55
-msgid "Products per Page"
-msgstr "每頁商品數"
+#: manage/templates/manage/property_groups/tabs/_products.html:19
+msgid "Search products..."
+msgstr "搜索商品…"
 
-#: manage/templates/manage/property_groups/tabs/_products.html:65
-#: manage/templates/manage/property_groups/tabs/_products.html:66
-#: manage/templates/manage/property_groups/tabs/_products.html:67
-#: manage/templates/manage/property_groups/tabs/_properties.html:65
-#: manage/templates/manage/property_groups/tabs/_properties.html:66
-#: manage/templates/manage/property_groups/tabs/_properties.html:67
-msgid "per page"
-msgstr "每頁"
+#: manage/templates/manage/property_groups/tabs/_products.html:45
+#: manage/templates/manage/snippets/product_list_filters.html:40
+msgid "All Categories"
+msgstr "所有分類"
+
+#: manage/templates/manage/property_groups/tabs/_products.html:46
+#: manage/templates/manage/snippets/product_list_filters.html:41
+msgid "No Category"
+msgstr "無分類"
 
 #: manage/templates/manage/property_groups/tabs/_properties.html:13
 msgid "Search Properties"
@@ -4427,28 +4618,71 @@ msgstr "文本"
 msgid "Checkbox"
 msgstr "複選框"
 
-#: manage/templates/manage/property_groups/tabs/_properties.html:55
-msgid "Properties per Page"
-msgstr "每頁屬性數"
-
-#: manage/templates/manage/review_mails/review_mails.html:27
+#: manage/templates/manage/review_mails/review_mails.html:28
 msgid "There are"
 msgstr "共有"
 
-#: manage/templates/manage/review_mails/review_mails.html:27
+#: manage/templates/manage/review_mails/review_mails.html:28
 msgid "orders eligible for rating mails."
 msgstr "個訂單可以發送評價郵件。"
 
-#: manage/templates/manage/review_mails/review_mails.html:68
+#: manage/templates/manage/review_mails/review_mails.html:42
+msgid "Test"
+msgstr "測試"
+
+#: manage/templates/manage/review_mails/review_mails.html:42
+msgid "The mails will get to the shop notification email adresses"
+msgstr "這些郵件將會發送到商城的通知郵件地址"
+
+#: manage/templates/manage/review_mails/review_mails.html:54
+msgid "Send copy"
+msgstr "發送副本"
+
+#: manage/templates/manage/review_mails/review_mails.html:54
+msgid ""
+"The mails will also send to the shop notification email adresses (if not in "
+"test mode)"
+msgstr "這些郵件也會發送到商城通知郵件地址(非測試模式下)"
+
+#: manage/templates/manage/review_mails/review_mails.html:62
+msgid "Send rating mails"
+msgstr "發送郵件評價"
+
+#: manage/templates/manage/review_mails/review_mails.html:69
 msgid "No orders are currently eligible for rating mails."
 msgstr "目前沒有可以發送評價郵件的訂單。"
 
+#: manage/templates/manage/review_mails/review_mails.html:75
+msgid "Rating mails sent"
+msgstr "發送評論郵件"
+
+#: manage/templates/manage/review_mails/review_mails.html:85
+msgid "Date Closed"
+msgstr "結束日期"
+
+#: manage/templates/manage/review_mails/review_mails.html:116
+msgid "View order"
+msgstr "查看訂單"
+
+#: manage/templates/manage/review_mails/review_mails.html:128
+msgid "No e-mails have been sent"
+msgstr "沒有郵件可發送"
+
+#: manage/templates/manage/reviews/_review_rows.html:33
+msgid "View Review"
+msgstr "查看評論"
+
+#: manage/templates/manage/reviews/_review_rows.html:41
 #: manage/templates/manage/reviews/delete_review.html:4
 #: manage/templates/manage/reviews/delete_review.html:43
-#: manage/templates/manage/reviews/review.html:106
-#: manage/templates/manage/reviews/review_list.html:150
+#: manage/templates/manage/reviews/review.html:72
 msgid "Delete Review"
 msgstr "刪除評論"
+
+#: manage/templates/manage/reviews/_sidebar_rows.html:32
+#: manage/templates/manage/reviews/review_list.html:123
+msgid "No reviews found"
+msgstr "未找到評論"
 
 #: manage/templates/manage/reviews/delete_review.html:9
 msgid "Are you sure you want to delete this review?"
@@ -4476,25 +4710,16 @@ msgstr "目前沒有評論。客戶開始評價商品後，評論會顯示在這
 msgid "Manage Products"
 msgstr "商品管理"
 
-#: manage/templates/manage/reviews/review.html:77
-#: manage/templates/manage/reviews/review_list.html:168
-msgid "No reviews found"
-msgstr "未找到評論"
-
-#: manage/templates/manage/reviews/review.html:100
+#: manage/templates/manage/reviews/review.html:66
 msgid "All Reviews"
 msgstr "所有評論"
 
-#: manage/templates/manage/reviews/review_list.html:93
+#: manage/templates/manage/reviews/review_list.html:90
 #: manage/templates/manage/reviews/tabs/_data.html:31
 msgid "Rating"
 msgstr "評分"
 
-#: manage/templates/manage/reviews/review_list.html:142
-msgid "View Review"
-msgstr "查看評論"
-
-#: manage/templates/manage/reviews/review_list.html:169
+#: manage/templates/manage/reviews/review_list.html:124
 msgid "No reviews match your current filter criteria."
 msgstr "沒有符合當前篩選條件的評論。"
 
@@ -4565,13 +4790,33 @@ msgstr "暫無送貨方式"
 msgid "No shipping methods found."
 msgstr "未找到送貨方式。"
 
-#: manage/templates/manage/shipping_methods/shipping_price_criteria_modal.html:4
-msgid "Edit Price Criteria"
-msgstr "編輯價格標準"
-
 #: manage/templates/manage/shop/shop.html:14
 msgid "Shop Settings"
 msgstr "商城設置"
+
+#: manage/templates/manage/snippets/dropzone.html:9
+msgid "Drop files here or click to choose"
+msgstr "將檔案拖放到此處或點擊選擇"
+
+#: manage/templates/manage/snippets/dropzone.html:10
+msgid "Drop a file here or click to choose"
+msgstr "將一個檔案拖放到此處或點擊選擇"
+
+#: manage/templates/manage/snippets/dropzone.html:11
+msgid "Not accepted here (wrong type of file):"
+msgstr "此處不接受（檔案類型錯誤）："
+
+#: manage/templates/manage/snippets/dropzone.html:12
+msgid "Please drop only one file here."
+msgstr "請只拖放一個檔案到此處。"
+
+#: manage/templates/manage/snippets/load_more.html:20
+msgid "Load previous"
+msgstr "載入之前的"
+
+#: manage/templates/manage/snippets/load_more.html:25
+msgid "Load more"
+msgstr "載入更多"
 
 #: manage/templates/manage/snippets/pagination.html:22
 msgid "Pagination"
@@ -4615,6 +4860,10 @@ msgstr ""
 "\n"
 "                    第 %(current)s 頁，共 %(total)s 頁\n"
 "                    "
+
+#: manage/templates/manage/snippets/product_list_filters.html:64
+msgid "Only active products"
+msgstr "僅限啟用的商品"
 
 #: manage/templates/manage/static_blocks/add_static_block.html:4
 #: manage/templates/manage/static_blocks/add_static_block.html:15
@@ -4687,12 +4936,12 @@ msgstr "工具"
 msgid "Execute"
 msgstr "執行"
 
-#: manage/templates/manage/topsellers/_topseller_list.html:16
-msgid "Topseller Products"
+#: manage/templates/manage/topsellers/topseller.html:10
+msgid "Topsellers"
 msgstr "熱銷商品"
 
-#: manage/templates/manage/topsellers/topseller.html:9
-msgid "Topsellers"
+#: manage/templates/manage/topsellers/topseller.html:30
+msgid "Topseller Products"
 msgstr "熱銷商品"
 
 #: manage/templates/manage/voucher/add_voucher_group.html:4
@@ -4990,32 +5239,32 @@ msgstr "優惠券可使用的次數"
 msgid "Determines if voucher can be summed up with other discounts"
 msgstr "決定優惠券是否可與其他折扣疊加"
 
-#: manage/vouchers/views.py:122
+#: manage/vouchers/views.py:123
 msgid "Voucher group has been saved."
 msgstr "優惠券組已保存。"
 
-#: manage/vouchers/views.py:168
+#: manage/vouchers/views.py:170
 msgid "Unable to create unique Vouchers for the options specified."
 msgstr "無法按指定選項創建唯一的優惠券。"
 
-#: manage/vouchers/views.py:187
+#: manage/vouchers/views.py:189
 msgid "Vouchers have been created."
 msgstr "優惠券已被生成。"
 
-#: manage/vouchers/views.py:198
+#: manage/vouchers/views.py:200
 #, python-format
 msgid "%(count)d vouchers have been deleted."
 msgstr "已刪除 %(count)d 張優惠券。"
 
-#: manage/vouchers/views.py:266
+#: manage/vouchers/views.py:269
 msgid "Voucher options have been saved."
 msgstr "優惠券選項已保存。"
 
-#: manage/vouchers/views.py:300
+#: manage/vouchers/views.py:303
 msgid "Voucher group has been created."
 msgstr "優惠券組已創建。"
 
-#: manage/vouchers/views.py:326
+#: manage/vouchers/views.py:329
 msgid "Voucher group and assigned vouchers have been deleted."
 msgstr "優惠券組及所屬優惠券已被刪除。"
 
@@ -5025,7 +5274,7 @@ msgid "%(count)d manufacturer"
 msgid_plural "%(count)d manufacturers"
 msgstr[0] "%(count)d 個生產商"
 
-#: manufacturer/views.py:141 search/views.py:118
+#: manufacturer/views.py:141 search/views.py:123
 #, python-format
 msgid "%(count)d product"
 msgid_plural "%(count)d products"
@@ -5386,75 +5635,79 @@ msgstr "國家代碼"
 msgid "Link"
 msgstr "鏈接"
 
-#: core/models.py:180
+#: core/models.py:183
 msgid "Shop owner"
 msgstr "店主"
 
-#: core/models.py:181
+#: core/models.py:188
+msgid "Where the shop is. The dashboard shows the weather there."
+msgstr "商店所在地。儀表板會顯示當地天氣。"
+
+#: core/models.py:190
 msgid "From e-mail address"
 msgstr "外發郵件地址"
 
-#: core/models.py:182
+#: core/models.py:191
 msgid "Notification email addresses"
 msgstr "通知郵件地址"
 
-#: core/models.py:199
+#: core/models.py:208
 msgid "Google Analytics ID"
 msgstr "Google Analytics 標識（ID）"
 
-#: core/models.py:200
+#: core/models.py:209
 msgid "Google Analytics Site Tracking"
 msgstr "Google Aanlytics 網站跟蹤記錄"
 
-#: core/models.py:201
+#: core/models.py:210
 msgid "Google Analytics E-Commerce Tracking"
 msgstr "Google Analytics 電子商務跟蹤記錄"
 
-#: core/models.py:203
+#: core/models.py:212
 msgid "Invoice countries"
 msgstr "發票國家"
 
-#: core/models.py:204
+#: core/models.py:213
 msgid "Shipping countries"
 msgstr "送貨國家"
 
-#: core/models.py:206
+#: core/models.py:215
 msgid "Default shipping country"
 msgstr "默認的送貨國家"
 
-#: core/models.py:209
+#: core/models.py:218
 msgid "Use international currency codes"
 msgstr "使用國際貨幣代碼"
 
-#: core/models.py:218
+#: core/models.py:227
 msgid "Checkout type"
 msgstr "結算方式"
 
-#: core/models.py:220
+#: core/models.py:229
 msgid "Confirm TOC"
 msgstr "確認閱讀並認可我們的服務條款"
 
-#: core/models.py:228
+#: core/models.py:237
 msgid "Return days"
 msgstr "退貨期限（天）"
 
-#: core/models.py:228
+#: core/models.py:237
 msgid "Days to return a product; 0 means no returns."
 msgstr "商品可退貨的天數；0 表示不支持退貨。"
 
-#: core/models.py:230
+#: core/models.py:239
 msgid "Return fees"
 msgstr "退貨費用"
 
-#: core/models.py:232
+#: core/models.py:241
 msgid "Return method"
 msgstr "退貨方式"
 
-#: core/models.py:235
+#: core/models.py:244
 msgid "Return policy page"
 msgstr "退貨政策頁面"
 
-#: core/models.py:238
+#: core/models.py:247
 msgid ""
 "Path or URL of the page with the return policy, e.g. /page/"
 "widerrufsbelehrung/."
@@ -5485,161 +5738,115 @@ msgstr "請在 mailto: 後輸入電子郵件地址。"
 msgid ""
 "Enter a URL (https://…), a path within the shop (/page/…), or \"mailto:\" "
 "with an address."
-msgstr "請輸入 URL（https://…）、商城內的路徑（/page/…）或帶地址的「mailto:」。"
+msgstr ""
+"請輸入 URL（https://…）、商城內的路徑（/page/…）或帶地址的「mailto:」。"
 
-#: manage/products/forms.py
-msgctxt "Product"
-msgid "Type"
-msgstr "類型"
+#~ msgid "Save"
+#~ msgstr "保存"
 
-#: manage/templates/manage/products/tabs/_data.html
-msgid "Not saved yet: the change of the type needs your confirmation."
-msgstr "尚未儲存：變更類型需要您確認。"
+#~ msgid "Price Criteria"
+#~ msgstr "價格標準"
 
-#: manage/templates/manage/products/change_type.html
-msgid "Change product type"
-msgstr "變更商品類型"
+#~ msgid "Back to Prices"
+#~ msgstr "返回價格"
 
-#: manage/templates/manage/products/change_type.html
-#, python-format
-msgid "This product has %(counter)s variant. It stays stored but is no longer shown in the shop; switching back to \"Product with variants\" shows it again."
-msgid_plural "This product has %(counter)s variants. They stay stored but are no longer shown in the shop; switching back to \"Product with variants\" shows them again."
-msgstr[0] "此商品有 %(counter)s 個衍生商品。它們仍會儲存，但不再於商店中顯示；切換回「模板商品」後會再次顯示。"
+#~ msgid "Edit criteria for"
+#~ msgstr "修改標準"
 
-#: manage/templates/manage/products/change_type.html
-msgid "Change type"
-msgstr "變更類型"
+#~ msgid "Add Criterion"
+#~ msgstr "添加標準"
 
-#: manage/templates/manage/dashboard/tiles/out_of_stock.html:8
-msgid "No product manages its stock amount."
-msgstr "沒有商品啟用庫存管理。"
+#~ msgid "Criterion"
+#~ msgstr "標準"
 
-#: manage/templates/manage/dashboard/dashboard.html:27
-msgid ""
-"Your layout is replaced by the default one: all tiles, in their default "
-"places and sizes."
-msgstr "您的版面配置將被預設版面配置取代：所有磚塊都在其預設位置並採用預設大小。"
+#~ msgid "Click \"Add Criterion\" to create your first criterion"
+#~ msgstr "點擊「添加標準」以創建第一個標準"
 
-#, python-format
-msgid "%(counter)s property"
-msgid_plural "%(counter)s properties"
-msgstr[0] "%(counter)s 個屬性"
+#~ msgid "Save Criteria"
+#~ msgstr "保存標準"
 
-#, python-format
-msgid "%(shown)s of %(total)s shown – type to narrow the list."
-msgstr "顯示 %(total)s 個中的 %(shown)s 個 – 輸入以縮小清單。"
+#~ msgid "Edit Criteria for"
+#~ msgstr "編輯標準："
 
-msgid "Add property group"
-msgstr "新增屬性群組"
+#~ msgid "Portlet has been updated."
+#~ msgstr "頁面組件已被更新。"
 
-msgid "Edit property"
-msgstr "編輯屬性"
+#~ msgid "Portlet has been added."
+#~ msgstr "頁面組件已被添加。"
 
-msgid "Edit property group"
-msgstr "編輯屬性群組"
+#~ msgid "Portlet not found."
+#~ msgstr "未找到網頁組件。"
 
-msgid "New"
-msgstr "新"
+#~ msgid "Portlet has been deleted."
+#~ msgstr "頁面組件已被刪除。"
 
-msgid "No matching property groups."
-msgstr "沒有符合的屬性群組。"
+#~ msgid "Portlet has been saved."
+#~ msgstr "頁面組件已被保存。"
 
-msgid "No property groups assigned yet."
-msgstr "尚未指派屬性群組。"
+#~ msgid "Delete Portlet"
+#~ msgstr "刪除網頁組件"
 
-msgid "Remove property groups"
-msgstr "移除屬性群組"
+#~ msgid "Are you sure you want to delete this portlet?"
+#~ msgstr "確定要刪除此網頁組件嗎？"
 
-msgid "Removing a property group must be confirmed. Nothing has been saved."
-msgstr "移除屬性群組需要確認。未儲存任何內容。"
+#~ msgid "Portlet Details"
+#~ msgstr "網頁組件詳情"
 
-msgid "Save and remove"
-msgstr "儲存並移除"
+#~ msgid "Save portlet"
+#~ msgstr "保存"
 
-msgid "Saving removes these property groups from the product:"
-msgstr "儲存時將從商品中移除以下屬性群組："
+#~ msgid "Save blocked parent slots"
+#~ msgstr "保存"
+
+#~ msgid "Portlet Type"
+#~ msgstr "網頁組件類型"
+
+#~ msgid "Select a portlet type..."
+#~ msgstr "選擇網頁組件類型…"
+
+#~ msgid "Add portlet"
+#~ msgstr "添加網頁組件"
 
 #, python-format
-msgid "Show all %(counter)s option"
-msgid_plural "Show all %(counter)s options"
-msgstr[0] "顯示全部 %(counter)s 個選項"
+#~ msgid "%(count)d image"
+#~ msgid_plural "%(count)d images"
+#~ msgstr[0] "%(count)d 張圖片"
 
-msgid "Show fewer"
-msgstr "收合"
+#~ msgid "Products per Page"
+#~ msgstr "每頁商品數"
 
-msgid "Undo"
-msgstr "復原"
+#~ msgid "per page"
+#~ msgstr "每頁"
 
-msgid "Will be removed"
-msgstr "將被移除"
+#~ msgid "Properties per Page"
+#~ msgstr "每頁屬性數"
 
-#, python-format
-msgid "deletes %(counter)s stored value"
-msgid_plural "deletes %(counter)s stored values"
-msgstr[0] "刪除 %(counter)s 個已儲存的值"
+#~ msgid "To do"
+#~ msgstr "待辦事項"
 
-msgid "no stored values"
-msgstr "沒有已儲存的值"
+#~ msgid "How it is going"
+#~ msgstr "經營概況"
 
-#: lfs/manage/templates/manage/properties/property.html
-msgid "Filter properties"
-msgstr "篩選屬性"
+#~ msgid "Revenue per day of the last 30 days"
+#~ msgstr "最近 30 天每日營業額"
 
-#: lfs/manage/templates/manage/properties/property.html
-msgctxt "property"
-msgid "Use"
-msgstr "用途"
+#~ msgid "Select Property Groups"
+#~ msgstr "選擇屬性組"
 
-#: lfs/manage/templates/manage/properties/property.html
-msgctxt "property"
-msgid "Type"
-msgstr "欄位類型"
+#~ msgid "Hold Ctrl/Cmd to select multiple groups"
+#~ msgstr "按住 Ctrl/Cmd 可選擇多個組"
 
-#: lfs/manage/templates/manage/properties/property.html
-msgctxt "property type"
-msgid "Text"
-msgstr "文字"
+#~ msgid "Update property groups"
+#~ msgstr "更新屬性組"
 
-#: lfs/manage/templates/manage/properties/property.html
-msgctxt "property type"
-msgid "Number"
-msgstr "數字"
+#~ msgid "Update default values"
+#~ msgstr "更新默認值"
 
-#: lfs/manage/templates/manage/properties/property.html
-msgctxt "property type"
-msgid "Select"
-msgstr "選擇"
+#~ msgid "Update filter values"
+#~ msgstr "更新過濾值"
 
-#: lfs/manage/templates/manage/properties/property.html
-msgid "Property groups with this property · products that have it through these groups"
-msgstr "包含此屬性的屬性群組 · 透過這些群組擁有此屬性的商品"
-
-#: lfs/manage/templates/manage/properties/property.html
-msgid "%(counter)s group"
-msgid_plural "%(counter)s groups"
-msgstr[0] "%(counter)s 個群組"
-
-#: lfs/manage/templates/manage/properties/property.html
-msgid "%(counter)s product"
-msgid_plural "%(counter)s products"
-msgstr[0] "%(counter)s 個商品"
-
-#: lfs/manage/templates/manage/property_groups/property_group.html
-msgid "Filter property groups"
-msgstr "篩選屬性群組"
-
-#: lfs/manage/templates/manage/properties/property.html
-#: lfs/manage/templates/manage/property_groups/property_group.html
-msgid "Without products"
-msgstr "沒有商品"
-
-#: lfs/manage/templates/manage/property_groups/property_group.html
-msgid "Without properties"
-msgstr "沒有屬性"
-
-#: lfs/manage/templates/manage/property_groups/property_group.html
-msgid "No property groups found."
-msgstr "找不到屬性群組。"
+#~ msgid "Update displayed values"
+#~ msgstr "更新顯示值"
 
 #~ msgid "Invoice Phone"
 #~ msgstr "電話"
@@ -5747,9 +5954,6 @@ msgstr "找不到屬性群組。"
 #, python-format
 #~ msgid "Welcome to %s"
 #~ msgstr "歡迎來到 %s"
-
-#~ msgid "The action has been saved."
-#~ msgstr "菜單項保存。"
 
 #~ msgid "The actions have been sorted."
 #~ msgstr "菜單項已經做了排序。"
@@ -5889,9 +6093,6 @@ msgstr "找不到屬性群組。"
 #~ msgid "Voucher data has been saved."
 #~ msgstr "優惠券已被保存。"
 
-#~ msgid "Logout"
-#~ msgstr "退出"
-
 #~ msgid "Login"
 #~ msgstr "登錄"
 
@@ -5936,9 +6137,6 @@ msgstr "找不到屬性群組。"
 
 #~ msgid "of"
 #~ msgstr "/"
-
-#~ msgid "Last"
-#~ msgstr "末頁"
 
 #~ msgid "Add category"
 #~ msgstr "添加分類"
@@ -6183,9 +6381,6 @@ msgstr "找不到屬性群組。"
 #~ msgid "All properties are selected"
 #~ msgstr "所有屬性都被選用"
 
-#~ msgid "Score"
-#~ msgstr "評分"
-
 #~ msgid "There are no reviews yet."
 #~ msgstr "暫無評論"
 
@@ -6221,3 +6416,6 @@ msgstr "找不到屬性群組。"
 
 #~ msgid "There are no vouchers for this group yet."
 #~ msgstr "該組暫無優惠券"
+
+#~ msgid "The action has been saved."
+#~ msgstr "菜單項保存。"

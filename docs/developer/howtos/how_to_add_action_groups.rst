@@ -1,14 +1,14 @@
 .. _how_to_add_own_action_groups:
 
-============================
-How to add own action groups
-============================
+=================================
+How to add your own action groups
+=================================
 
 Overview
 ========
 
-In this how-to you will learn how to add new ``Actions Groups`` and how to use
-them within your templates.
+In this how-to you will learn how to add new ``Action Groups`` and how to use
+them in your templates.
 
 Add a new action group
 ======================
@@ -17,8 +17,8 @@ Action groups are not part of the management interface; create one in the Django
 
     $ python manage.py shell -c "from lfs.core.models import ActionGroup; ActionGroup.objects.create(name='Sidebar')"
 
-Display the actions within your templates
-=========================================
+Display the actions in your templates
+=====================================
 
 Insert the ``actions`` tag of ``lfs_tags`` into your template:
 
@@ -37,7 +37,7 @@ Insert the ``actions`` tag of ``lfs_tags`` into your template:
 
 .. note::
 
-    We pass the above given group name to the ``actions`` tab. In this case
+    We pass the group name given above to the ``actions`` tag, in this case
     ``Sidebar``.
 
 Add actions to the group
@@ -45,7 +45,7 @@ Add actions to the group
 
 1. Go to ``Shop / Actions``.
 
-2. Click on the ``Add Action`` button.
+2. Click the ``Add Action`` button.
 
 3. Enter the title and the link, select your new group, and click ``Add Action``.
 
@@ -54,5 +54,5 @@ Add actions to the group
 See also
 ========
 
-* :ref:`General about actions <actions_concepts>`
-* :ref:`Actions management interace <actions_management>`
+* :ref:`Actions in general <actions_concepts>`
+* :ref:`Actions management interface <actions_management>`
