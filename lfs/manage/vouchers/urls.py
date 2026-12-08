@@ -23,6 +23,16 @@ urlpatterns = [
         name="lfs_manage_voucher_group_options",
     ),
     path(
+        "voucher-group/<int:id>/delete-vouchers-confirm",
+        lfs.manage.vouchers.views.VouchersDeleteConfirmView.as_view(),
+        name="lfs_manage_delete_vouchers_confirm",
+    ),
+    path(
+        "voucher-group/<int:id>/delete-vouchers",
+        lfs.manage.vouchers.views.VouchersDeleteView.as_view(),
+        name="lfs_manage_delete_vouchers",
+    ),
+    path(
         "add-voucher-group",
         lfs.manage.vouchers.views.VoucherGroupCreateView.as_view(),
         name="lfs_manage_add_voucher_group",

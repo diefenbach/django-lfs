@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 10:03+0100\n"
+"POT-Creation-Date: 2026-12-08 10:38+0100\n"
 "PO-Revision-Date: 2009-02-22 07:20+0100\n"
 "Last-Translator: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -216,7 +216,7 @@ msgstr "Bitte wählen Sie für %(name)s eine gültige Option."
 #: manage/templates/manage/products/delete_product.html:19
 #: manage/templates/manage/products/product_list.html:53
 #: manage/templates/manage/products/tabs/_data.html:42
-#: manage/templates/manage/products/tabs/_variants.html:129
+#: manage/templates/manage/products/tabs/_variants.html:75
 #: manage/templates/manage/properties/_new_option_row.html:8
 #: manage/templates/manage/properties/_options.html:19
 #: manage/templates/manage/properties/_options.html:30
@@ -256,7 +256,7 @@ msgstr "Alle Produkte anzeigen"
 
 #: catalog/models.py:182 catalog/models.py:2305 catalog/models.py:2414
 #: catalog/settings.py:71 discounts/models.py:56
-#: manage/templates/manage/base.html:84
+#: manage/templates/manage/base.html:85
 #: manage/templates/manage/carts/cart_list.html:86
 #: manage/templates/manage/dashboard/tiles/quick_links.html:10
 #: manage/templates/manage/discounts/discount.html:74
@@ -277,7 +277,8 @@ msgstr "Kurzbeschreibung"
 #: catalog/models.py:3067 customer_tax/models.py:23
 #: manage/templates/manage/customer_taxes/delete_customer_tax.html:22
 #: manage/templates/manage/product_taxes/delete_tax.html:22
-#: manage/templates/manage/products/tabs/_attachments.html:22
+#: manage/templates/manage/products/tabs/_attachments.html:15
+#: manage/templates/manage/products/tabs/_attachments.html:37
 #: manufacturer/models.py:18 payment/models.py:72 shipping/models.py:75
 #: tax/models.py:19 core/models.py:193
 msgid "Description"
@@ -286,7 +287,6 @@ msgstr "Beschreibung"
 #: catalog/models.py:185 catalog/models.py:2717
 #: manage/templates/manage/orders/order.html:263
 #: manage/templates/manage/products/product_list.html:52
-#: manage/templates/manage/products/tabs/_images.html:35
 #: manufacturer/models.py:20 payment/models.py:74 shipping/models.py:77
 #: core/models.py:195
 msgid "Image"
@@ -297,10 +297,8 @@ msgstr "Bild"
 #: catalog/models.py:2599 catalog/models.py:2719 catalog/models.py:2812
 #: catalog/models.py:3072 criteria/models.py:108
 #: manage/templates/manage/criteria/criteria_table.html:25
-#: manage/templates/manage/products/tabs/_attachments.html:20
-#: manage/templates/manage/products/tabs/_images.html:36
-#: manage/templates/manage/products/tabs/_variants.html:117
-#: manage/templates/manage/static_blocks/tabs/_files.html:23
+#: manage/templates/manage/products/tabs/_attachments.html:12
+#: manage/templates/manage/static_blocks/tabs/_files.html:14
 #: manufacturer/models.py:22 marketing/models.py:14 marketing/models.py:38
 #: page/models.py:19 core/models.py:95
 msgid "Position"
@@ -357,8 +355,8 @@ msgstr "Meta Description"
 msgid "Category"
 msgstr "Kategorie"
 
-#: catalog/models.py:225 catalog/settings.py:72 manage/products/views.py:172
-#: manage/templates/manage/base.html:83
+#: catalog/models.py:225 catalog/settings.py:72 manage/products/views.py:173
+#: manage/templates/manage/base.html:84
 #: manage/templates/manage/categories/category.html:21
 #: manage/templates/manage/categories/category.html:61
 #: manage/templates/manage/dashboard/tiles/quick_links.html:11
@@ -396,7 +394,7 @@ msgstr "Ihre eindeutige Artikelnummer des Produkts."
 #: manage/templates/manage/payment_methods/tabs/_prices.html:28
 #: manage/templates/manage/products/delete_product.html:25
 #: manage/templates/manage/products/product_list.html:57
-#: manage/templates/manage/products/tabs/_variants.html:136
+#: manage/templates/manage/products/tabs/_variants.html:82
 #: manage/templates/manage/properties/_new_option_row.html:9
 #: manage/templates/manage/properties/_options.html:20
 #: manage/templates/manage/properties/_options.html:35
@@ -420,13 +418,13 @@ msgstr "Preiseinheit"
 msgid "Quantity field unit"
 msgstr " Einheit Anzahlfeld"
 
-#: catalog/models.py:651 manage/products/views.py:173
-#: manage/templates/manage/base.html:75
+#: catalog/models.py:651 manage/products/views.py:174
+#: manage/templates/manage/base.html:76
 #: manage/templates/manage/images/images.html:20
 msgid "Images"
 msgstr "Bilder"
 
-#: catalog/models.py:660 manage/products/views.py:178
+#: catalog/models.py:660 manage/products/views.py:179
 msgid "Related products"
 msgstr "Zugehörige Produkte"
 
@@ -452,7 +450,7 @@ msgstr "Angebotspreis"
 #: manage/templates/manage/payment_methods/delete_payment_method.html:22
 #: manage/templates/manage/products/_product_rows.html:56
 #: manage/templates/manage/products/delete_product.html:34
-#: manage/templates/manage/products/tabs/_variants.html:120
+#: manage/templates/manage/products/tabs/_variants.html:66
 #: manage/templates/manage/reviews/review_list.html:93
 #: manage/templates/manage/reviews/tabs/_data.html:47
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:22
@@ -543,7 +541,7 @@ msgid "Default variant"
 msgstr "Standard Variante"
 
 #: catalog/models.py:730
-#: manage/templates/manage/products/tabs/_variants.html:211
+#: manage/templates/manage/products/tabs/_variants.html:100
 msgid "Category variant"
 msgstr "Kategorievariante"
 
@@ -587,11 +585,11 @@ msgstr "Angebotspreis aktivieren"
 msgid "Active Images"
 msgstr "Bilder aktivieren"
 
-#: catalog/models.py:753 manage/products/views.py:1257
+#: catalog/models.py:753 manage/products/views.py:1255
 msgid "Active related products"
 msgstr "Zugehörige Produkte aktivieren"
 
-#: catalog/models.py:754 manage/products/views.py:1229
+#: catalog/models.py:754 manage/products/views.py:1227
 msgid "Active accessories"
 msgstr "Zubehör aktivieren"
 
@@ -623,8 +621,8 @@ msgstr "Preisberechnung aktivieren"
 msgid "Price Calculation"
 msgstr "Preisberechnung"
 
-#: catalog/models.py:768 manage/products/forms.py:281
-#: manage/products/forms.py:363
+#: catalog/models.py:768 manage/products/forms.py:264
+#: manage/products/forms.py:346
 msgid "Active base price"
 msgstr "Grundpreis aktivieren"
 
@@ -656,8 +654,10 @@ msgstr "Zubehör"
 #: catalog/models.py:2405 catalog/models.py:2714 catalog/models.py:3066
 #: manage/templates/manage/actions/delete_action.html:19
 #: manage/templates/manage/pages/delete_page.html:19
-#: manage/templates/manage/products/tabs/_attachments.html:21
-#: manage/templates/manage/products/tabs/_images.html:37
+#: manage/templates/manage/products/tabs/_attachments.html:14
+#: manage/templates/manage/products/tabs/_attachments.html:34
+#: manage/templates/manage/products/tabs/_images.html:36
+#: manage/templates/manage/static_blocks/tabs/_files.html:15
 #: manage/templates/manage/static_blocks/tabs/_files.html:24 page/models.py:17
 #: core/models.py:92
 msgid "Title"
@@ -739,8 +739,8 @@ msgstr "Erforderlich"
 msgid "Step type"
 msgstr "Schritttyp"
 
-#: catalog/models.py:2444 manage/products/views.py:176
-#: manage/templates/manage/base.html:90 manage/templates/manage/base.html:93
+#: catalog/models.py:2444 manage/products/views.py:177
+#: manage/templates/manage/base.html:91 manage/templates/manage/base.html:94
 #: manage/templates/manage/properties/property.html:11
 #: manage/templates/manage/properties/property.html:91
 #: manage/templates/manage/property_groups/delete_property_group.html:22
@@ -752,7 +752,7 @@ msgstr "Eigenschaften"
 #: catalog/models.py:2652 discounts/models.py:51
 #: manage/templates/manage/criteria/criteria_table.html:28
 #: manage/templates/manage/discounts/delete_discount.html:22
-#: manage/templates/manage/voucher/tabs/_vouchers.html:90
+#: manage/templates/manage/voucher/tabs/_vouchers.html:89
 #: manage/vouchers/forms.py:39
 msgid "Value"
 msgstr "Wert"
@@ -777,7 +777,7 @@ msgstr "Alt-Text"
 msgid "Display files"
 msgstr "Dateien anzeigen"
 
-#: catalog/models.py:2808 manage/templates/manage/base.html:99
+#: catalog/models.py:2808 manage/templates/manage/base.html:100
 msgid "HTML"
 msgstr "HTML"
 
@@ -846,7 +846,7 @@ msgid "Configurable product"
 msgstr "Konfigurierbares Produkt"
 
 #: catalog/settings.py:54 catalog/settings.py:146
-#: manage/templates/manage/products/tabs/_variants.html:138
+#: manage/templates/manage/products/tabs/_variants.html:84
 msgid "Default"
 msgstr "Standard"
 
@@ -1119,8 +1119,8 @@ msgstr "Ist"
 msgid "Is not"
 msgstr "Ist nicht"
 
-#: customer/forms.py:34 customer/forms.py:78 manage/products/forms.py:323
-#: manage/products/forms.py:398
+#: customer/forms.py:34 customer/forms.py:78 manage/products/forms.py:306
+#: manage/products/forms.py:381
 msgid "This field is required."
 msgstr "Dieses Feld ist erforderlich."
 
@@ -1197,7 +1197,7 @@ msgid "Owner"
 msgstr "Eigentümer"
 
 #: customer/models.py:232
-#: manage/templates/manage/voucher/tabs/_vouchers.html:88
+#: manage/templates/manage/voucher/tabs/_vouchers.html:87
 msgid "Number"
 msgstr "Nummer"
 
@@ -1244,13 +1244,13 @@ msgid "Sums up with other discounts/vouchers"
 msgstr "Mit anderen Rabatten/Gutscheinen summierbar"
 
 #: discounts/settings.py:7
-#: manage/templates/manage/voucher/tabs/_vouchers.html:107
+#: manage/templates/manage/voucher/tabs/_vouchers.html:106
 #: voucher/settings.py:7
 msgid "Absolute"
 msgstr "Absolut"
 
 #: discounts/settings.py:8
-#: manage/templates/manage/voucher/tabs/_vouchers.html:109
+#: manage/templates/manage/voucher/tabs/_vouchers.html:108
 #: voucher/settings.py:8
 msgid "Percentage"
 msgstr "Prozentual"
@@ -1285,7 +1285,7 @@ msgstr "Aktion wurde gelöscht."
 
 #: manage/carts/forms.py:9 manage/customers/forms.py:21
 #: manage/orders/forms.py:36
-#: manage/templates/manage/voucher/tabs/_vouchers.html:91
+#: manage/templates/manage/voucher/tabs/_vouchers.html:90
 msgid "Start Date"
 msgstr "Startdatum"
 
@@ -1296,7 +1296,7 @@ msgstr "Startdatum auswählen"
 
 #: manage/carts/forms.py:16 manage/customers/forms.py:32
 #: manage/orders/forms.py:44
-#: manage/templates/manage/voucher/tabs/_vouchers.html:92
+#: manage/templates/manage/voucher/tabs/_vouchers.html:91
 msgid "End Date"
 msgstr "Enddatum"
 
@@ -1373,7 +1373,7 @@ msgstr ""
 "daher werden sie hier nicht sortiert."
 
 #: manage/categories/views.py:298 manage/manufacturers/views.py:248
-#: manage/pages/views.py:172 manage/products/views.py:479
+#: manage/pages/views.py:172 manage/products/views.py:480
 #: manage/shop/views.py:169
 msgid "SEO data has been saved."
 msgstr "SEO Daten wurden gespeichert."
@@ -1716,15 +1716,15 @@ msgstr "Bestellfilter wurden zurückgesetzt."
 msgid "Order has been deleted."
 msgstr "Bestellung wurde gelöscht."
 
-#: manage/orders/views.py:332
+#: manage/orders/views.py:344
 msgid "Order has been sent."
 msgstr "Bestellung wurde gesendet."
 
-#: manage/orders/views.py:353
+#: manage/orders/views.py:365
 msgid "Invalid state selected."
 msgstr "Ungültiger Status ausgewählt."
 
-#: manage/orders/views.py:365
+#: manage/orders/views.py:377
 msgid "Order state has been changed"
 msgstr "Bestellstatus wurde geändert"
 
@@ -1820,7 +1820,7 @@ msgstr "Inaktiv"
 #: manage/products/forms.py:61
 #: manage/templates/manage/orders/delete_order.html:31
 #: manage/templates/manage/products/product_list.html:59
-#: manage/templates/manage/voucher/tabs/_vouchers.html:93
+#: manage/templates/manage/voucher/tabs/_vouchers.html:92
 msgid "Status"
 msgstr "Status"
 
@@ -1828,7 +1828,7 @@ msgstr "Status"
 msgid "All stock"
 msgstr "Alle Bestände"
 
-#: manage/products/forms.py:67 manage/products/views.py:179
+#: manage/products/forms.py:67 manage/products/views.py:180
 #: manage/templates/manage/products/product_list.html:58
 msgid "Stock"
 msgstr "Lagerdaten"
@@ -1838,41 +1838,41 @@ msgid "All Calculators"
 msgstr "Alle Preiskalkulatoren"
 
 #: manage/products/forms.py:116 manage/reviews/forms.py:18
-#: manage/templates/manage/products/tabs/_variants.html:88
+#: manage/templates/manage/products/tabs/_variants.html:40
 #: manage/templates/manage/properties/property.html:40
 #: manage/templates/manage/property_groups/property_group.html:40
 msgid "All"
 msgstr "Alle"
 
-#: manage/products/forms.py:288
+#: manage/products/forms.py:271
 msgctxt "Product"
 msgid "Type"
 msgstr "Produktart"
 
-#: manage/products/forms.py:404
+#: manage/products/forms.py:387
 msgid "Page"
 msgstr "Seite"
 
-#: manage/products/forms.py:486
+#: manage/products/forms.py:469
 #: manage/templates/manage/products/tabs/_seo.html:8
 msgid "Meta Title"
 msgstr "Meta-Titel"
 
-#: manage/products/forms.py:495
+#: manage/products/forms.py:478
 #: manage/templates/manage/products/tabs/_seo.html:38
 msgid "Meta Keywords"
 msgstr "Meta-Keywords"
 
-#: manage/products/forms.py:504
+#: manage/products/forms.py:487
 #: manage/templates/manage/products/tabs/_seo.html:68
 msgid "Meta Description"
 msgstr "Meta-Beschreibung"
 
-#: manage/products/views.py:164
+#: manage/products/views.py:165
 msgid "Product has been added."
 msgstr "Produkt wurde angelegt."
 
-#: manage/products/views.py:171 manage/templates/manage/actions/action.html:82
+#: manage/products/views.py:172 manage/templates/manage/actions/action.html:82
 #: manage/templates/manage/customer_taxes/customer_tax.html:60
 #: manage/templates/manage/delivery_times/delivery_time.html:76
 #: manage/templates/manage/discounts/discount.html:74
@@ -1884,175 +1884,135 @@ msgstr "Produkt wurde angelegt."
 msgid "Data"
 msgstr "Daten"
 
-#: manage/products/views.py:174
+#: manage/products/views.py:175
 msgid "Attachments"
 msgstr "Anhänge"
 
-#: manage/products/views.py:175
+#: manage/products/views.py:176
 #: manage/templates/manage/products/_sidebar_product.html:21
-#: manage/templates/manage/products/tabs/_properties.html:84
 msgid "Variants"
 msgstr "Varianten"
 
-#: manage/products/views.py:177 manage/products/views.py:1230
+#: manage/products/views.py:178 manage/products/views.py:1228
 msgid "Accessories"
 msgstr "Zubehör"
 
-#: manage/products/views.py:180 manage/templates/manage/seo/seo.html:3
+#: manage/products/views.py:181 manage/templates/manage/seo/seo.html:3
 #: page/admin.py:19
 msgid "SEO"
 msgstr "SEO"
 
-#: manage/products/views.py:181
+#: manage/products/views.py:182
 msgid "Portlets"
 msgstr "Portlets"
 
-#: manage/products/views.py:385
+#: manage/products/views.py:386
 msgid "Product data has been saved."
 msgstr "Produktdaten wurden gespeichert."
 
-#: manage/products/views.py:415 manage/products/views.py:1694
+#: manage/products/views.py:416 manage/products/views.py:1692
 msgid "Product has been deleted."
 msgstr "Produkt wurde gelöscht."
 
-#: manage/products/views.py:460
+#: manage/products/views.py:461
 msgid "Product stock data has been saved."
 msgstr "Produkt-Lagerdaten wurden gespeichert."
 
-#: manage/products/views.py:558
+#: manage/products/views.py:559
 msgid "Categories have been saved."
 msgstr "Kategorien wurden gespeichert."
 
-#: manage/products/views.py:583
+#: manage/products/views.py:584
 msgid "Active images has been updated."
 msgstr "Bilderstatus wurden aktualisiert."
 
-#: manage/products/views.py:597
+#: manage/products/views.py:598
 msgid "Images have been added."
 msgstr "Bilder wurden hinzugefügt."
 
-#: manage/products/views.py:613
-msgid "Images have been deleted."
-msgstr "Bilder wurden gelöscht."
-
-#: manage/products/views.py:634
+#: manage/products/views.py:604
 msgid "Images have been updated."
 msgstr "Bilder wurden aktualisiert."
 
-#: manage/products/views.py:658
+#: manage/products/views.py:606 manage/products/views.py:639
+#: manage/static_blocks/views.py:172
+msgid "Deleting files must be confirmed. Nothing has been saved."
+msgstr ""
+"Das Löschen von Dateien muss bestätigt werden. Es wurde nichts gespeichert."
+
+#: manage/products/views.py:630
 msgid "Attachments have been added."
 msgstr "Anhang wurden hinzugefügt."
 
-#: manage/products/views.py:673
-msgid "Attachment has been deleted."
-msgstr "Anhang wurde gelöscht."
-
-#: manage/products/views.py:685
+#: manage/products/views.py:637
 msgid "Attachment has been updated."
 msgstr "Anhang wurde aktualisiert."
 
-#: manage/products/views.py:720
-msgid "Variants have been deleted."
-msgstr "Varianten wurden gelöscht."
-
-#: manage/products/views.py:862
-msgid "Variants have been saved."
-msgstr "Varianten wurden gespeichert."
-
-#: manage/products/views.py:873
-msgid "Sub type has been saved."
-msgstr "Untertyp wurde gespeichert."
-
-#: manage/products/views.py:881
-msgid "Category variant has been saved."
-msgstr "Kategorievariante wurde gespeichert."
-
-#: manage/products/views.py:896
+#: manage/products/views.py:798
 msgid "Property groups have been updated."
 msgstr "Eigenschaftsgruppen wurden aktualisiert."
 
-#: manage/products/views.py:920 manage/products/views.py:1027
+#: manage/products/views.py:813
 msgid "Invalid option."
 msgstr "Ungültige Option."
 
-#: manage/products/views.py:962
-msgid "Variants have been added."
-msgstr "Varianten wurden hinzugefügt."
-
-#: manage/products/views.py:964
+#: manage/products/views.py:852
 msgid "No variants have been added."
 msgstr "Keine Varianten wurden hinzugefügt."
 
-#: manage/products/views.py:981
-msgid "Property has been added."
-msgstr "Eigenschaft wurde hinzugefügt."
+#: manage/products/views.py:882
+msgid "Removing must be confirmed. Nothing has been saved."
+msgstr "Das Entfernen muss bestätigt werden. Es wurde nichts gespeichert."
 
-#: manage/products/views.py:983 manage/products/views.py:1001
-msgid "Invalid data. Correct it and try again."
-msgstr "Ungültige Daten. Bitte korrigieren und noch einmal versuchen."
+#: manage/products/views.py:1081
+msgid "Variants have been saved."
+msgstr "Varianten wurden gespeichert."
 
-#: manage/products/views.py:990 manage/products/views.py:1006
-#: manage/products/views.py:1041
-msgid "Invalid property."
-msgstr "Ungültige Eigenschaft."
-
-#: manage/products/views.py:994 manage/properties/views.py:243
-msgid "Property has been deleted."
-msgstr "Eigenschaft wurde gelöscht."
-
-#: manage/products/views.py:1018
-msgid "Option has been added."
-msgstr "Option wurde hinzugefügt."
-
-#: manage/products/views.py:1031
-msgid "Option has been deleted."
-msgstr "Option wurde gelöscht."
-
-#: manage/products/views.py:1232
+#: manage/products/views.py:1230
 msgid ""
 "Accessories are products that can be purchased together with this product."
 msgstr ""
 "Zubehör sind Produkte, die zusammen mit diesem Produkt gekauft werden können."
 
-#: manage/products/views.py:1233
+#: manage/products/views.py:1231
 msgid "Accessories have been updated."
 msgstr "Zubehör wurde aktualisiert."
 
-#: manage/products/views.py:1258 portlet/templatetags/lfs_portlets_tags.py:93
+#: manage/products/views.py:1256 portlet/templatetags/lfs_portlets_tags.py:93
 msgid "Related Products"
 msgstr "Zugehörige Produkte"
 
-#: manage/products/views.py:1260
+#: manage/products/views.py:1258
 msgid "Related products are shown to customers who view this product."
 msgstr "Ähnliche Produkte werden Kunden angezeigt, die dieses Produkt ansehen."
 
-#: manage/products/views.py:1261
+#: manage/products/views.py:1259
 msgid "Related products have been updated."
 msgstr "Zugehörige Produkte wurden aktualisiert."
 
-#: manage/products/views.py:1491
+#: manage/products/views.py:1489
 msgid "Default values"
 msgstr "Standardwerte"
 
-#: manage/products/views.py:1492
+#: manage/products/views.py:1490
 msgid "Filter values"
 msgstr "Filterwerte"
 
-#: manage/products/views.py:1493
+#: manage/products/views.py:1491
 msgid "Displayed values"
 msgstr "Angezeigte Werte"
 
-#: manage/products/views.py:1561
+#: manage/products/views.py:1559
 msgid "Removing a property group must be confirmed. Nothing has been saved."
 msgstr ""
 "Das Entfernen einer Eigenschaftsgruppe muss bestätigt werden. Es wurde "
 "nichts gespeichert."
 
-#: manage/products/views.py:1574
+#: manage/products/views.py:1572
 msgid "Properties have been updated."
 msgstr "Eigenschaften wurden aktualisiert."
 
-#: manage/products/views.py:1756
+#: manage/products/views.py:1754
 msgid "Invalid filter data."
 msgstr "Ungültige Filterdaten."
 
@@ -2063,6 +2023,10 @@ msgstr "Eigenschaft wurde gespeichert."
 #: manage/properties/views.py:204
 msgid "Property has been created."
 msgstr "Eigenschaft wurde angelegt."
+
+#: manage/properties/views.py:243
+msgid "Property has been deleted."
+msgstr "Eigenschaft wurde gelöscht."
 
 #: manage/properties/views.py:310
 msgid "The price of an option must be a number."
@@ -2246,27 +2210,23 @@ msgstr "Auch verwendet in:"
 msgid "and %(count)s more"
 msgstr "und %(count)s weitere"
 
-#: manage/static_blocks/views.py:118
+#: manage/static_blocks/views.py:119
 msgid "Static block has been saved."
 msgstr "Statischer Block wurde gespeichert."
 
-#: manage/static_blocks/views.py:165
+#: manage/static_blocks/views.py:164
 msgid "Files have been uploaded successfully."
 msgstr "Dateien wurden hochgeladen."
 
-#: manage/static_blocks/views.py:171
+#: manage/static_blocks/views.py:170
 msgid "Files have been updated successfully."
 msgstr "Dateien wurden aktualisiert."
 
-#: manage/static_blocks/views.py:178
-msgid "Files have been deleted successfully."
-msgstr "Dateien wurden gelöscht."
-
-#: manage/static_blocks/views.py:235
+#: manage/static_blocks/views.py:201
 msgid "Static block has been created."
 msgstr "Statischer Block wurde angelegt."
 
-#: manage/static_blocks/views.py:259
+#: manage/static_blocks/views.py:225
 msgid "Static block has been deleted."
 msgstr "Statischer Block wurde hinzugefügt."
 
@@ -2277,7 +2237,7 @@ msgstr "Zurück zu %(name)s"
 
 #: manage/templates/manage/actions/action.html:9
 #: manage/templates/manage/actions/action.html:47
-#: manage/templates/manage/base.html:67
+#: manage/templates/manage/base.html:68
 #: manage/templates/manage/carts/cart_list.html:90
 #: manage/templates/manage/categories/category.html:76
 #: manage/templates/manage/criteria/criteria_table.html:29
@@ -2285,7 +2245,9 @@ msgstr "Zurück zu %(name)s"
 #: manage/templates/manage/customers/tabs/_data.html:132
 #: manage/templates/manage/orders/order_list.html:114
 #: manage/templates/manage/products/product_list.html:60
+#: manage/templates/manage/products/tabs/_attachments.html:16
 #: manage/templates/manage/reviews/review_list.html:107
+#: manage/templates/manage/static_blocks/tabs/_files.html:16
 msgid "Actions"
 msgstr "Aktionen"
 
@@ -2345,6 +2307,7 @@ msgstr "Aktion hinzufügen"
 #: manage/templates/manage/manufacturers/delete_manufacturer.html:46
 #: manage/templates/manage/manufacturers/move_products.html:24
 #: manage/templates/manage/orders/delete_order.html:45
+#: manage/templates/manage/orders/send_order.html:22
 #: manage/templates/manage/pages/add_page.html:19
 #: manage/templates/manage/pages/delete_page.html:45
 #: manage/templates/manage/payment_methods/add_payment_method.html:19
@@ -2358,19 +2321,22 @@ msgstr "Aktion hinzufügen"
 #: manage/templates/manage/products/change_type.html:18
 #: manage/templates/manage/products/delete_product.html:54
 #: manage/templates/manage/products/remove_property_group.html:28
+#: manage/templates/manage/products/tabs/_variants.html:131
 #: manage/templates/manage/properties/add_property.html:19
 #: manage/templates/manage/properties/delete_property.html:45
 #: manage/templates/manage/property_groups/add_property_group.html:12
 #: manage/templates/manage/property_groups/delete_property_group.html:36
-#: manage/templates/manage/property_groups/remove_confirm.html:71
+#: manage/templates/manage/property_groups/remove_confirm.html:72
 #: manage/templates/manage/reviews/delete_review.html:47
 #: manage/templates/manage/shipping_methods/add_shipping_method.html:19
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:46
 #: manage/templates/manage/snippets/save_pill.html:13
+#: manage/templates/manage/snippets/sortable_items_confirm.html:20
 #: manage/templates/manage/static_blocks/add_static_block.html:19
 #: manage/templates/manage/static_blocks/delete_static_block.html:42
 #: manage/templates/manage/voucher/add_voucher_group.html:12
 #: manage/templates/manage/voucher/delete_voucher_group.html:41
+#: manage/templates/manage/voucher/delete_vouchers.html:27
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -2427,35 +2393,35 @@ msgstr ""
 msgid "Create Your First Action"
 msgstr "Erste Aktion anlegen"
 
-#: manage/templates/manage/base.html:51
+#: manage/templates/manage/base.html:52
 msgid "Go to shop"
 msgstr "Zum Shop"
 
-#: manage/templates/manage/base.html:51 manage/templates/manage/base.html:144
+#: manage/templates/manage/base.html:52 manage/templates/manage/base.html:145
 msgid "opens in a new tab"
 msgstr "öffnet in einem neuen Tab"
 
-#: manage/templates/manage/base.html:54
+#: manage/templates/manage/base.html:55
 msgid "Toggle navigation"
 msgstr "Navigation ein- und ausklappen"
 
-#: manage/templates/manage/base.html:60
+#: manage/templates/manage/base.html:61
 #: manage/templates/manage/dashboard/dashboard.html:4
 #: manage/templates/manage/dashboard/tiles.html:7
 msgid "Dashboard"
 msgstr "Dashboard"
 
-#: manage/templates/manage/base.html:64
+#: manage/templates/manage/base.html:65
 msgid "Shop"
 msgstr "Shop"
 
-#: manage/templates/manage/base.html:68
+#: manage/templates/manage/base.html:69
 #: manage/templates/manage/delivery_times/delivery_time.html:10
 #: manage/templates/manage/delivery_times/delivery_time.html:44
 msgid "Delivery Times"
 msgstr "Lieferzeiten"
 
-#: manage/templates/manage/base.html:69
+#: manage/templates/manage/base.html:70
 #: manage/templates/manage/manufacturers/manufacturer.html:11
 #: manage/templates/manage/manufacturers/manufacturer.html:43
 #: manage/templates/manage/manufacturers/no_manufacturers.html:14
@@ -2463,74 +2429,74 @@ msgstr "Lieferzeiten"
 msgid "Manufacturers"
 msgstr "Hersteller"
 
-#: manage/templates/manage/base.html:70
+#: manage/templates/manage/base.html:71
 #: manage/templates/manage/payment_methods/payment_method.html:11
 msgid "Payment Methods"
 msgstr "Zahlungsweisen"
 
-#: manage/templates/manage/base.html:71
+#: manage/templates/manage/base.html:72
 msgid "Preferences"
 msgstr "Einstellungen"
 
-#: manage/templates/manage/base.html:72
+#: manage/templates/manage/base.html:73
 #: manage/templates/manage/shipping_methods/no_shipping_methods.html:15
 #: manage/templates/manage/shipping_methods/shipping_method.html:11
 msgid "Shipping Methods"
 msgstr "Lieferarten"
 
-#: manage/templates/manage/base.html:73
+#: manage/templates/manage/base.html:74
 #: manage/templates/manage/product_taxes/tax.html:10
 #: manage/templates/manage/product_taxes/tax.html:32
 msgid "Product Taxes"
 msgstr "MwSt. Produkt"
 
-#: manage/templates/manage/base.html:74
+#: manage/templates/manage/base.html:75
 #: manage/templates/manage/customer_taxes/customer_tax.html:11
 #: manage/templates/manage/customer_taxes/customer_tax.html:30
 msgid "Customer Taxes"
 msgstr "MwSt. Kunden"
 
-#: manage/templates/manage/base.html:80
+#: manage/templates/manage/base.html:81
 msgid "Catalog"
 msgstr "Katalog"
 
-#: manage/templates/manage/base.html:85
+#: manage/templates/manage/base.html:86
 msgid "Products Overview"
 msgstr "Produktübersicht"
 
-#: manage/templates/manage/base.html:94
+#: manage/templates/manage/base.html:95
 #: manage/templates/manage/properties/tabs/_property_groups.html:33
 #: manage/templates/manage/property_groups/property_group.html:11
 #: manage/templates/manage/property_groups/property_group.html:70
 msgid "Property Groups"
 msgstr "Eigenschaftsgruppen"
 
-#: manage/templates/manage/base.html:102
+#: manage/templates/manage/base.html:103
 #: manage/templates/manage/pages/page.html:11
 #: manage/templates/manage/pages/page.html:47
 msgid "Pages"
 msgstr "Seiten"
 
-#: manage/templates/manage/base.html:103
+#: manage/templates/manage/base.html:104
 #: manage/templates/manage/static_blocks/static_block.html:11
 msgid "Static blocks"
 msgstr "Statische Blöcke"
 
-#: manage/templates/manage/base.html:108 manage/templates/manage/base.html:112
+#: manage/templates/manage/base.html:109 manage/templates/manage/base.html:113
 #: manage/templates/manage/customers/customer.html:10
 #: manage/templates/manage/customers/customer.html:86
 #: manage/templates/manage/customers/customer_list.html:82
 msgid "Customers"
 msgstr "Kunden"
 
-#: manage/templates/manage/base.html:111
+#: manage/templates/manage/base.html:112
 #: manage/templates/manage/carts/cart.html:10
 #: manage/templates/manage/carts/cart.html:77
 #: manage/templates/manage/carts/cart_list.html:74
 msgid "Carts"
 msgstr "Warenkörbe"
 
-#: manage/templates/manage/base.html:113
+#: manage/templates/manage/base.html:114
 #: manage/templates/manage/customers/customer_list.html:116
 #: manage/templates/manage/customers/tabs/_data.html:120
 #: manage/templates/manage/dashboard/tiles/orders_per_day.html:51
@@ -2541,82 +2507,82 @@ msgstr "Warenkörbe"
 msgid "Orders"
 msgstr "Bestellungen"
 
-#: manage/templates/manage/base.html:114
+#: manage/templates/manage/base.html:115
 #: manage/templates/manage/reviews/review.html:10
 #: manage/templates/manage/reviews/review.html:60
 #: manage/templates/manage/reviews/review_list.html:56
 msgid "Reviews"
 msgstr "Bewertungen"
 
-#: manage/templates/manage/base.html:119
+#: manage/templates/manage/base.html:120
 msgid "Marketing"
 msgstr "Marketing"
 
-#: manage/templates/manage/base.html:122
+#: manage/templates/manage/base.html:123
 #: manage/templates/manage/featured/featured.html:10
 msgid "Featured"
 msgstr "Herausgestellt"
 
-#: manage/templates/manage/base.html:123
+#: manage/templates/manage/base.html:124
 #: portlet/templatetags/lfs_portlets_tags.py:105
 msgid "Topseller"
 msgstr "Topseller"
 
-#: manage/templates/manage/base.html:124
+#: manage/templates/manage/base.html:125
 #: manage/templates/manage/voucher/delete_voucher_group.html:22
 #: manage/templates/manage/voucher/voucher_group.html:75
 msgid "Vouchers"
 msgstr "Gutscheine"
 
-#: manage/templates/manage/base.html:125
+#: manage/templates/manage/base.html:126
 #: manage/templates/manage/discounts/discount.html:11
 #: manage/templates/manage/discounts/discount.html:44
 msgid "Discounts"
 msgstr "Rabatte"
 
-#: manage/templates/manage/base.html:126
+#: manage/templates/manage/base.html:127
 #: manage/templates/manage/review_mails/review_mails.html:11
 #: manage/templates/manage/review_mails/review_mails.html:21
 msgid "Rating Mails"
 msgstr "Bewertungsmails"
 
-#: manage/templates/manage/base.html:131
+#: manage/templates/manage/base.html:132
 msgid "Utils"
 msgstr "Werkzeuge"
 
-#: manage/templates/manage/base.html:134
+#: manage/templates/manage/base.html:135
 msgid "Miscellaneous"
 msgstr "Verschiedenes"
 
-#: manage/templates/manage/base.html:135
+#: manage/templates/manage/base.html:136
 msgid "Environment"
 msgstr "Umgebung"
 
-#: manage/templates/manage/base.html:144
+#: manage/templates/manage/base.html:145
 msgid "Help"
 msgstr "Hilfe"
 
-#: manage/templates/manage/base.html:153
+#: manage/templates/manage/base.html:154
 msgid "Logout"
 msgstr "Abmelden"
 
-#: manage/templates/manage/base.html:174
+#: manage/templates/manage/base.html:175
 msgid "by"
 msgstr "bei"
 
-#: manage/templates/manage/base.html:174
+#: manage/templates/manage/base.html:175
 msgid "and contributors"
 msgstr "und Mitwirkende"
 
-#: manage/templates/manage/base.html:174
+#: manage/templates/manage/base.html:175
 msgid "All rights reserved"
 msgstr "Alle Rechte vorbehalten"
 
-#: manage/templates/manage/base.html:175
+#: manage/templates/manage/base.html:176
 msgid "Distributed under the"
 msgstr "Veröffentlicht unter der"
 
-#: manage/templates/manage/base.html:175
+#: manage/templates/manage/base.html:176
 msgid "BSD-License"
 msgstr "BSD-Lizenz"
 
@@ -2870,6 +2836,9 @@ msgid "Search the products of this category"
 msgstr "Produkte dieser Kategorie suchen"
 
 #: manage/templates/manage/criteria/base.html:15
+#: manage/templates/manage/products/tabs/_variant_row.html:20
+#: manage/templates/manage/products/tabs/_variants_local_property.html:15
+#: manage/templates/manage/products/tabs/_variants_local_property_option.html:20
 msgid "Drag to move, or press Alt+Arrow up/down"
 msgstr "Zum Verschieben ziehen oder Alt+Pfeil hoch/runter drücken"
 
@@ -2880,6 +2849,9 @@ msgstr "Kriterium verschieben (Alt+Pfeil hoch/runter)"
 #: manage/templates/manage/criteria/base.html:90
 #: manage/templates/manage/portlets/portlet_row.html:24
 #: manage/templates/manage/products/tabs/_property_group_row.html:15
+#: manage/templates/manage/products/tabs/_variant_row.html:27
+#: manage/templates/manage/products/tabs/_variants_local_property.html:22
+#: manage/templates/manage/products/tabs/_variants_local_property_option.html:28
 #: manage/templates/manage/properties/_new_option_row.html:11
 #: manage/templates/manage/properties/tabs/_property_group_row.html:14
 #: manage/templates/manage/property_groups/tabs/_property_row.html:14
@@ -2890,10 +2862,14 @@ msgstr "Neu"
 #: manage/templates/manage/criteria/base.html:92
 #: manage/templates/manage/portlets/portlet_row.html:28
 #: manage/templates/manage/products/tabs/_property_group_row.html:17
+#: manage/templates/manage/products/tabs/_variant_row.html:52
+#: manage/templates/manage/products/tabs/_variants_local_property.html:25
+#: manage/templates/manage/products/tabs/_variants_local_property_option.html:30
 #: manage/templates/manage/properties/_options.html:38
 #: manage/templates/manage/properties/tabs/_property_group_row.html:15
 #: manage/templates/manage/property_groups/tabs/_property_row.html:15
 #: manage/templates/manage/snippets/product_list_row.html:22
+#: manage/templates/manage/snippets/sortable_item_remove.html:6
 msgid "Will be removed"
 msgstr "Wird entfernt"
 
@@ -2905,15 +2881,18 @@ msgstr "Kriterium entfernen"
 #: manage/templates/manage/criteria/base.html:98
 #: manage/templates/manage/portlets/portlet_row.html:38
 #: manage/templates/manage/products/tabs/_property_group_row.html:21
+#: manage/templates/manage/products/tabs/_variant_row.html:74
+#: manage/templates/manage/products/tabs/_variants_local_property.html:29
+#: manage/templates/manage/products/tabs/_variants_local_property_option.html:36
 #: manage/templates/manage/properties/_options.html:41
 #: manage/templates/manage/properties/_options.html:42
+#: manage/templates/manage/snippets/sortable_item_remove.html:12
 msgid "Undo"
 msgstr "Rückgängig"
 
 #: manage/templates/manage/criteria/criteria_modal.html:21
 #: manage/templates/manage/manufacturers/move_products.html:22
 #: manage/templates/manage/products/tabs/_images.html:13
-#: manage/templates/manage/products/tabs/_variants.html:197
 #: manage/templates/manage/snippets/save_pill.html:17
 #: manage/templates/manage/voucher/add_voucher_group.html:10
 msgctxt "button"
@@ -3077,7 +3056,9 @@ msgstr "Standard-Layout wiederherstellen?"
 #: manage/templates/manage/snippets/modals/modal-lg.html:7
 #: manage/templates/manage/snippets/modals/modal-sm.html:7
 #: manage/templates/manage/snippets/modals/modal-xl.html:7
+#: manage/templates/manage/snippets/sortable_items_confirm.html:12
 #: manage/templates/manage/static_blocks/preview.html:10
+#: manage/templates/manage/voucher/delete_vouchers.html:33
 msgid "Close"
 msgstr "Schließen"
 
@@ -3437,7 +3418,6 @@ msgid "Preview image"
 msgstr "Bildvorschau"
 
 #: manage/templates/manage/images/tabs/_image_cards.html:31
-#: manage/templates/manage/products/tabs/_images.html:50
 msgid "Select image"
 msgstr "Bild auswählen"
 
@@ -3486,7 +3466,6 @@ msgid "Toggle all"
 msgstr "Alle auswählen"
 
 #: manage/templates/manage/images/tabs/_list.html:110
-#: manage/templates/manage/products/tabs/_variants.html:198
 msgid "Delete selected"
 msgstr "Ausgewählte löschen"
 
@@ -3650,11 +3629,8 @@ msgstr "Bestell-ID"
 msgid "All Orders"
 msgstr "Alle Bestellungen"
 
-#: manage/templates/manage/orders/order.html:113
-msgid "Do you really want to resend this order?"
-msgstr "Wollen Sie wirklich diese Bestellung noch einmal senden?"
-
-#: manage/templates/manage/orders/order.html:116
+#: manage/templates/manage/orders/order.html:117
+#: manage/templates/manage/orders/send_order.html:4
 msgid "Resend Order"
 msgstr "Bestellung erneut senden"
 
@@ -3743,6 +3719,16 @@ msgstr "PayPal-Transaktions-ID"
 #: manage/templates/manage/orders/order_list.html:131
 msgid "No orders match your current filter criteria."
 msgstr "Keine Bestellungen entsprechen den aktuellen Filterkriterien."
+
+#: manage/templates/manage/orders/send_order.html:8
+#, python-format
+msgid "The order mail for order #%(order_id)s is sent again to:"
+msgstr ""
+"Die Bestellmail zur Bestellung #%(order_id)s wird noch einmal gesendet an:"
+
+#: manage/templates/manage/orders/send_order.html:18
+msgid "Send again"
+msgstr "Erneut senden"
 
 #: manage/templates/manage/pages/add_page.html:4
 #: manage/templates/manage/pages/add_page.html:15
@@ -3905,6 +3891,13 @@ msgstr "Bearbeiten"
 #: manage/templates/manage/portlets/portlet_row.html:38
 #: manage/templates/manage/products/tabs/_categories.html:15
 #: manage/templates/manage/products/tabs/_property_group_row.html:23
+#: manage/templates/manage/products/tabs/_variant_row.html:73
+#: manage/templates/manage/products/tabs/_variants.html:134
+#: manage/templates/manage/products/tabs/_variants_local_property.html:28
+#: manage/templates/manage/products/tabs/_variants_local_property_option.html:35
+#: manage/templates/manage/snippets/sortable_item_remove.html:10
+#: manage/templates/manage/snippets/sortable_item_remove.html:11
+#: manage/templates/manage/snippets/sortable_items_confirm.html:11
 msgid "Remove"
 msgstr "Entfernen"
 
@@ -4122,43 +4115,25 @@ msgid "no stored values"
 msgstr "keine gespeicherten Werte"
 
 #: manage/templates/manage/products/remove_property_group.html:26
-#: manage/templates/manage/property_groups/remove_confirm.html:69
+#: manage/templates/manage/products/tabs/_variants.html:129
+#: manage/templates/manage/property_groups/remove_confirm.html:70
+#: manage/templates/manage/snippets/sortable_items_confirm.html:23
 msgid "Save and remove"
 msgstr "Speichern und entfernen"
 
-#: manage/templates/manage/products/tabs/_attachments.html:16
-#: manage/templates/manage/products/tabs/_images.html:32
-#: manage/templates/manage/static_blocks/tabs/_files.html:20
-msgid "Select all"
-msgstr "Alle auswählen"
-
-#: manage/templates/manage/products/tabs/_attachments.html:19 page/models.py:23
+#: manage/templates/manage/products/tabs/_attachments.html:13 page/models.py:23
 msgid "File"
 msgstr "Datei"
 
-#: manage/templates/manage/products/tabs/_attachments.html:34
-msgid "Select attachment"
-msgstr "Anhang auswählen"
-
-#: manage/templates/manage/products/tabs/_attachments.html:57
-#: manage/templates/manage/products/tabs/_images.html:73
-#: manage/templates/manage/static_blocks/tabs/_files.html:53
-msgid "Save Changes"
-msgstr "Änderungen speichern"
-
-#: manage/templates/manage/products/tabs/_attachments.html:60
-msgid "Delete Selected Attachments"
-msgstr "Ausgewählte Anhänge löschen"
-
-#: manage/templates/manage/products/tabs/_attachments.html:66
+#: manage/templates/manage/products/tabs/_attachments.html:51
 msgid "There are no attachments"
 msgstr "Es sind keine Anhänge vorhanden"
 
-#: manage/templates/manage/products/tabs/_attachments.html:73
+#: manage/templates/manage/products/tabs/_attachments.html:58
 msgid "Add attachments"
 msgstr "Anhänge hinzufügen"
 
-#: manage/templates/manage/products/tabs/_attachments.html:84
+#: manage/templates/manage/products/tabs/_attachments.html:69
 msgid "Upload attachments"
 msgstr "Anhänge hochladen"
 
@@ -4226,19 +4201,15 @@ msgstr "Bilder aktivieren"
 msgid "Alt Text"
 msgstr "Alt-Text"
 
-#: manage/templates/manage/products/tabs/_images.html:76
-msgid "Delete Selected Images"
-msgstr "Ausgewählte Bilder löschen"
-
-#: manage/templates/manage/products/tabs/_images.html:82
+#: manage/templates/manage/products/tabs/_images.html:51
 msgid "There are no images"
 msgstr "Es sind keine Bilder vorhanden"
 
-#: manage/templates/manage/products/tabs/_images.html:89
+#: manage/templates/manage/products/tabs/_images.html:58
 msgid "Add images"
 msgstr "Bilder hinzufügen"
 
-#: manage/templates/manage/products/tabs/_images.html:100
+#: manage/templates/manage/products/tabs/_images.html:69
 msgid "Upload images"
 msgstr "Bilder hochladen"
 
@@ -4275,8 +4246,16 @@ msgid "Property values"
 msgstr "Eigenschaftswerte"
 
 #: manage/templates/manage/products/tabs/_properties.html:82
-msgid "Please go to the variants to assign property values."
-msgstr "Bitte gehen Sie zu den Varianten, um Eigenschaftswerte zuzuweisen."
+msgid ""
+"This product has variants. Enter the values of its properties for each "
+"variant, on its tab “Properties”."
+msgstr ""
+"Dieses Produkt hat Varianten. Die Werte seiner Eigenschaften tragen Sie bei "
+"jeder Variante ein, auf deren Tab „Eigenschaften“."
+
+#: manage/templates/manage/products/tabs/_properties.html:84
+msgid "To the variants"
+msgstr "Zu den Varianten"
 
 #: manage/templates/manage/products/tabs/_property_group_results.html:21
 #, python-format
@@ -4332,82 +4311,85 @@ msgstr "Lieferung"
 msgid "Packing"
 msgstr "Verpackungseinheit"
 
-#: manage/templates/manage/products/tabs/_variants.html:8
-msgid "Local properties"
-msgstr "Lokale Eigenschaften"
+#: manage/templates/manage/products/tabs/_variant_row.html:9
+#, python-format
+msgid "Variant „%(name)s“"
+msgstr "Variante „%(name)s“"
 
-#: manage/templates/manage/products/tabs/_variants.html:13
-msgid "New property name"
-msgstr "Name der neuen Eigenschaft"
+#: manage/templates/manage/products/tabs/_variant_row.html:21
+msgid "Move variant (Alt+Arrow up/down)"
+msgstr "Variante verschieben (Alt+Pfeil hoch/runter)"
 
-#: manage/templates/manage/products/tabs/_variants.html:15
-msgid "Add property"
-msgstr "Eigenschaft hinzufügen"
-
-#: manage/templates/manage/products/tabs/_variants.html:28
-msgid "Up"
-msgstr "Hoch"
-
-#: manage/templates/manage/products/tabs/_variants.html:35
-msgid "Down"
-msgstr "Runter"
-
-#: manage/templates/manage/products/tabs/_variants.html:37
-msgid "Do you really want to delete this property and all its options?"
-msgstr "Wollen Sie wirklich diese Eigenschaft und deren Optionen löschen?"
-
-#: manage/templates/manage/products/tabs/_variants.html:41
-#: manage/templates/manage/products/tabs/_variants.html:53
-msgid "Delete"
-msgstr "Löschen"
-
-#: manage/templates/manage/products/tabs/_variants.html:49
-msgid "Do you really want to delete this option?"
-msgstr "Wollen Sie wirklich diese Option löschen?"
-
-#: manage/templates/manage/products/tabs/_variants.html:57
-msgid "No options."
-msgstr "Keine Optionen."
-
-#: manage/templates/manage/products/tabs/_variants.html:64
-msgid "Comma separated option names"
-msgstr "Optionsnamen, durch Komma getrennt"
-
-#: manage/templates/manage/products/tabs/_variants.html:65
-msgid "Add option"
-msgstr "Option hinzufügen"
-
-#: manage/templates/manage/products/tabs/_variants.html:78
-msgid "Add Variants"
-msgstr "Varianten hinzufügen"
-
-#: manage/templates/manage/products/tabs/_variants.html:99
-msgid "Add variants"
-msgstr "Varianten hinzufügen"
-
-#: manage/templates/manage/products/tabs/_variants.html:148
+#: manage/templates/manage/products/tabs/_variant_row.html:30
 msgid "Manage"
 msgstr "Verwalten"
 
-#: manage/templates/manage/products/tabs/_variants.html:151
+#: manage/templates/manage/products/tabs/_variant_row.html:33
 msgid "View product"
 msgstr "Produkt ansehen"
 
-#: manage/templates/manage/products/tabs/_variants.html:192
+#: manage/templates/manage/products/tabs/_variants.html:17
+msgid "Local properties"
+msgstr "Lokale Eigenschaften"
+
+#: manage/templates/manage/products/tabs/_variants.html:20
+msgid "New property name"
+msgstr "Name der neuen Eigenschaft"
+
+#: manage/templates/manage/products/tabs/_variants.html:21
+msgid "Add property"
+msgstr "Eigenschaft hinzufügen"
+
+#: manage/templates/manage/products/tabs/_variants.html:32
+msgid "Add Variants"
+msgstr "Varianten hinzufügen"
+
+#: manage/templates/manage/products/tabs/_variants.html:54
+msgid "Add variants"
+msgstr "Varianten hinzufügen"
+
+#: manage/templates/manage/products/tabs/_variants.html:92
 msgid "No variants"
 msgstr "Keine Varianten"
 
-#: manage/templates/manage/products/tabs/_variants.html:216
-msgid "Change category variant"
-msgstr "Kategorievariante ändern"
-
-#: manage/templates/manage/products/tabs/_variants.html:222
+#: manage/templates/manage/products/tabs/_variants.html:104
 msgid "Display type"
 msgstr "Ansichtsart"
 
-#: manage/templates/manage/products/tabs/_variants.html:227
-msgid "Change variant display type"
-msgstr "Ansichtsart für Varianten ändern"
+#: manage/templates/manage/products/tabs/_variants.html:125
+msgid "Saving deletes:"
+msgstr "Beim Speichern wird gelöscht:"
+
+#: manage/templates/manage/products/tabs/_variants_local_property.html:9
+#, python-format
+msgid "Property „%(name)s“ and its options"
+msgstr "Eigenschaft „%(name)s“ mit ihren Optionen"
+
+#: manage/templates/manage/products/tabs/_variants_local_property.html:16
+msgid "Move property (Alt+Arrow up/down)"
+msgstr "Eigenschaft verschieben (Alt+Pfeil hoch/runter)"
+
+#: manage/templates/manage/products/tabs/_variants_local_property.html:21
+msgid "Property name"
+msgstr "Name der Eigenschaft"
+
+#: manage/templates/manage/products/tabs/_variants_local_property.html:44
+#: manage/templates/manage/products/tabs/_variants_local_property.html:45
+msgid "Comma separated option names"
+msgstr "Optionsnamen, durch Komma getrennt"
+
+#: manage/templates/manage/products/tabs/_variants_local_property.html:46
+msgid "Add option"
+msgstr "Option hinzufügen"
+
+#: manage/templates/manage/products/tabs/_variants_local_property_option.html:9
+#, python-format
+msgid "Option „%(name)s“ of „%(property)s“"
+msgstr "Option „%(name)s“ von „%(property)s“"
+
+#: manage/templates/manage/products/tabs/_variants_local_property_option.html:21
+msgid "Move option (Alt+Arrow up/down)"
+msgstr "Option verschieben (Alt+Pfeil hoch/runter)"
 
 #: manage/templates/manage/properties/_new_option_row.html:13
 #: manage/templates/manage/properties/_options.html:41
@@ -4521,7 +4503,7 @@ msgstr[0] "%(counter)s Gruppe"
 msgstr[1] "%(counter)s Gruppen"
 
 #: manage/templates/manage/properties/property.html:75
-#: manage/templates/manage/property_groups/remove_confirm.html:27
+#: manage/templates/manage/property_groups/remove_confirm.html:28
 #, python-format
 msgid "%(counter)s product"
 msgid_plural "%(counter)s products"
@@ -4620,43 +4602,43 @@ msgstr "Eigenschaftsgruppen filtern"
 msgid "Without properties"
 msgstr "Ohne Eigenschaften"
 
-#: manage/templates/manage/property_groups/remove_confirm.html:10
+#: manage/templates/manage/property_groups/remove_confirm.html:11
 msgid "Remove options"
 msgstr "Optionen löschen"
 
-#: manage/templates/manage/property_groups/remove_confirm.html:10
+#: manage/templates/manage/property_groups/remove_confirm.html:11
 msgid "Remove property from groups"
 msgstr "Eigenschaft aus Gruppen entfernen"
 
-#: manage/templates/manage/property_groups/remove_confirm.html:10
+#: manage/templates/manage/property_groups/remove_confirm.html:11
 msgid "Remove properties"
 msgstr "Eigenschaften entfernen"
 
-#: manage/templates/manage/property_groups/remove_confirm.html:10
+#: manage/templates/manage/property_groups/remove_confirm.html:11
 msgid "Remove products"
 msgstr "Produkte entfernen"
 
-#: manage/templates/manage/property_groups/remove_confirm.html:15
+#: manage/templates/manage/property_groups/remove_confirm.html:16
 #, python-format
 msgid "These options of “%(name)s” will be deleted when saving:"
 msgstr "Diese Optionen von „%(name)s“ werden beim Speichern gelöscht:"
 
-#: manage/templates/manage/property_groups/remove_confirm.html:17
+#: manage/templates/manage/property_groups/remove_confirm.html:18
 #, python-format
 msgid "“%(name)s” will be removed from these groups when saving:"
 msgstr "„%(name)s“ wird beim Speichern aus diesen Gruppen entfernt:"
 
-#: manage/templates/manage/property_groups/remove_confirm.html:19
+#: manage/templates/manage/property_groups/remove_confirm.html:20
 #, python-format
 msgid "These properties will be removed from “%(name)s” when saving:"
 msgstr "Diese Eigenschaften werden beim Speichern aus „%(name)s“ entfernt:"
 
-#: manage/templates/manage/property_groups/remove_confirm.html:21
+#: manage/templates/manage/property_groups/remove_confirm.html:22
 #, python-format
 msgid "These products will be removed from “%(name)s” when saving:"
 msgstr "Diese Produkte werden beim Speichern aus „%(name)s“ entfernt:"
 
-#: manage/templates/manage/property_groups/remove_confirm.html:29
+#: manage/templates/manage/property_groups/remove_confirm.html:30
 #, python-format
 msgid "%(counter)s of them loses its values for the properties of this group"
 msgid_plural ""
@@ -4666,48 +4648,48 @@ msgstr[0] ""
 msgstr[1] ""
 "%(counter)s davon verlieren ihre Werte für die Eigenschaften dieser Gruppe"
 
-#: manage/templates/manage/property_groups/remove_confirm.html:31
+#: manage/templates/manage/property_groups/remove_confirm.html:32
 msgid "none of them has values for the properties of this group"
 msgstr "keines davon hat Werte für die Eigenschaften dieser Gruppe"
 
-#: manage/templates/manage/property_groups/remove_confirm.html:40
+#: manage/templates/manage/property_groups/remove_confirm.html:41
 #, python-format
 msgid "%(counter)s product loses this option as its value"
 msgid_plural "%(counter)s products lose this option as their value"
 msgstr[0] "%(counter)s Produkt verliert diese Option als Wert"
 msgstr[1] "%(counter)s Produkte verlieren diese Option als Wert"
 
-#: manage/templates/manage/property_groups/remove_confirm.html:42
+#: manage/templates/manage/property_groups/remove_confirm.html:43
 msgid "no products have it as their value"
 msgstr "keine Produkte haben sie als Wert"
 
-#: manage/templates/manage/property_groups/remove_confirm.html:46
+#: manage/templates/manage/property_groups/remove_confirm.html:47
 msgid "loses its values for the properties of this group"
 msgstr "verliert seine Werte für die Eigenschaften dieser Gruppe"
 
-#: manage/templates/manage/property_groups/remove_confirm.html:48
+#: manage/templates/manage/property_groups/remove_confirm.html:49
 msgid "has no values for the properties of this group"
 msgstr "hat keine Werte für die Eigenschaften dieser Gruppe"
 
-#: manage/templates/manage/property_groups/remove_confirm.html:53
+#: manage/templates/manage/property_groups/remove_confirm.html:54
 #, python-format
 msgid "%(counter)s product loses its value for “%(name)s”"
 msgid_plural "%(counter)s products lose their value for “%(name)s”"
 msgstr[0] "%(counter)s Produkt verliert seinen Wert für „%(name)s“"
 msgstr[1] "%(counter)s Produkte verlieren ihren Wert für „%(name)s“"
 
-#: manage/templates/manage/property_groups/remove_confirm.html:55
+#: manage/templates/manage/property_groups/remove_confirm.html:56
 #, python-format
 msgid "%(counter)s product loses its value for it"
 msgid_plural "%(counter)s products lose their value for it"
 msgstr[0] "%(counter)s Produkt verliert seinen Wert dafür"
 msgstr[1] "%(counter)s Produkte verlieren ihren Wert dafür"
 
-#: manage/templates/manage/property_groups/remove_confirm.html:59
+#: manage/templates/manage/property_groups/remove_confirm.html:60
 msgid "no products have a value for it"
 msgstr "keine Produkte haben dafür einen Wert"
 
-#: manage/templates/manage/property_groups/remove_confirm.html:65
+#: manage/templates/manage/property_groups/remove_confirm.html:66
 msgid "This cannot be undone."
 msgstr "Das lässt sich nicht rückgängig machen."
 
@@ -4997,6 +4979,22 @@ msgstr "Ohne Kategorie"
 msgid "Only active products"
 msgstr "Nur aktive Produkte"
 
+#: manage/templates/manage/snippets/sortable_item_handle.html:12
+msgid "Drag to move, or press Alt+Arrow"
+msgstr "Zum Verschieben ziehen oder Alt+Pfeiltaste drücken"
+
+#: manage/templates/manage/snippets/sortable_item_handle.html:13
+msgid "Move (Alt+Arrow)"
+msgstr "Verschieben (Alt+Pfeiltaste)"
+
+#: manage/templates/manage/snippets/sortable_items_confirm.html:16
+msgid ""
+"Saving deletes the <strong data-remove-count></strong> files marked “Will be "
+"removed”. This cannot be undone."
+msgstr ""
+"Speichern löscht die <strong data-remove-count></strong> als „Wird entfernt“ "
+"markierten Dateien. Das kann nicht rückgängig gemacht werden."
+
 #: manage/templates/manage/static_blocks/add_static_block.html:4
 #: manage/templates/manage/static_blocks/add_static_block.html:15
 #: manage/templates/manage/static_blocks/static_block.html:56
@@ -5041,23 +5039,15 @@ msgstr "Statische Blöcke suchen"
 msgid "No static blocks found."
 msgstr "Keine statischen Blöcke gefunden."
 
-#: manage/templates/manage/static_blocks/tabs/_files.html:36
-msgid "Select file"
-msgstr "Datei auswählen"
-
-#: manage/templates/manage/static_blocks/tabs/_files.html:56
-msgid "Delete Selected Files"
-msgstr "Ausgewählte Dateien löschen"
-
-#: manage/templates/manage/static_blocks/tabs/_files.html:62
+#: manage/templates/manage/static_blocks/tabs/_files.html:38
 msgid "There are no files"
 msgstr "Es sind keine Dateien vorhanden"
 
-#: manage/templates/manage/static_blocks/tabs/_files.html:69
+#: manage/templates/manage/static_blocks/tabs/_files.html:45
 msgid "Add files"
 msgstr "Dateien hinzufügen"
 
-#: manage/templates/manage/static_blocks/tabs/_files.html:79
+#: manage/templates/manage/static_blocks/tabs/_files.html:55
 msgid "Upload files"
 msgstr "Dateien hochladen"
 
@@ -5103,6 +5093,34 @@ msgid ""
 msgstr ""
 "Dabei werden auch alle Gutscheine dieser Gruppe gelöscht. Dies kann nicht "
 "rückgängig gemacht werden."
+
+#: manage/templates/manage/voucher/delete_vouchers.html:4
+#: manage/templates/manage/voucher/tabs/_vouchers.html:140
+msgid "Delete selected vouchers"
+msgstr "Ausgewählte Gutscheine löschen"
+
+#: manage/templates/manage/voucher/delete_vouchers.html:10
+#, python-format
+msgid "%(counter)s voucher will be deleted."
+msgid_plural "%(counter)s vouchers will be deleted."
+msgstr[0] "%(counter)s Gutschein wird gelöscht."
+msgstr[1] "%(counter)s Gutscheine werden gelöscht."
+
+#: manage/templates/manage/voucher/delete_vouchers.html:12
+#, python-format
+msgid "%(counter)s of them has already been used."
+msgid_plural "%(counter)s of them have already been used."
+msgstr[0] "Davon wurde %(counter)s bereits benutzt."
+msgstr[1] "Davon wurden %(counter)s bereits benutzt."
+
+#: manage/templates/manage/voucher/delete_vouchers.html:23
+msgid "Delete"
+msgstr "Löschen"
+
+#: manage/templates/manage/voucher/delete_vouchers.html:31
+msgid "Please select the vouchers you want to delete first."
+msgstr ""
+"Bitte wählen Sie zuerst die Gutscheine aus, die gelöscht werden sollen."
 
 #: manage/templates/manage/voucher/no_voucher_groups.html:12
 msgid "No Voucher Groups"
@@ -5183,35 +5201,27 @@ msgstr "nur unbenutzte"
 msgid "Clear filters"
 msgstr "Filter zurücksetzen"
 
-#: manage/templates/manage/voucher/tabs/_vouchers.html:89
+#: manage/templates/manage/voucher/tabs/_vouchers.html:88
 msgid "Kind"
 msgstr "Art"
 
-#: manage/templates/manage/voucher/tabs/_vouchers.html:94
+#: manage/templates/manage/voucher/tabs/_vouchers.html:93
 msgid "Uses"
 msgstr "Nutzungen"
 
-#: manage/templates/manage/voucher/tabs/_vouchers.html:95 voucher/models.py:36
+#: manage/templates/manage/voucher/tabs/_vouchers.html:94 voucher/models.py:36
 msgid "Reserved"
 msgstr "Reserviert"
 
-#: manage/templates/manage/voucher/tabs/_vouchers.html:136
-msgid "Do you really want to delete the selected vouchers?"
-msgstr "Wollen Sie die ausgewählten Gutscheine wirklich löschen?"
-
-#: manage/templates/manage/voucher/tabs/_vouchers.html:138
-msgid "Delete selected vouchers"
-msgstr "Ausgewählte Gutscheine löschen"
-
-#: manage/templates/manage/voucher/tabs/_vouchers.html:144
+#: manage/templates/manage/voucher/tabs/_vouchers.html:146
 msgid "No vouchers found."
 msgstr "Keine Gutscheine gefunden."
 
-#: manage/templates/manage/voucher/tabs/_vouchers.html:151
+#: manage/templates/manage/voucher/tabs/_vouchers.html:153
 msgid "Add New Vouchers"
 msgstr "Neue Gutscheine anlegen"
 
-#: manage/templates/manage/voucher/tabs/_vouchers.html:158
+#: manage/templates/manage/voucher/tabs/_vouchers.html:160
 msgid "Add vouchers"
 msgstr "Gutscheine hinzufügen"
 
@@ -5384,29 +5394,29 @@ msgstr "Legt fest, ob der Gutschein mit anderen Rabatten summiert werden kann"
 msgid "Voucher group has been saved."
 msgstr "Gutscheingruppe wurde gespeichert."
 
-#: manage/vouchers/views.py:170
+#: manage/vouchers/views.py:168
 msgid "Unable to create unique Vouchers for the options specified."
 msgstr ""
 "Es können keine eindeutigen Gutschein für diese Optionen erstellt werden."
 
-#: manage/vouchers/views.py:189
+#: manage/vouchers/views.py:187
 msgid "Vouchers have been created."
 msgstr "Gutscheine wurden erzeugt."
 
-#: manage/vouchers/views.py:200
+#: manage/vouchers/views.py:256
+msgid "Voucher options have been saved."
+msgstr "Gutscheinoptionen wurden gespeichert."
+
+#: manage/vouchers/views.py:290
+msgid "Voucher group has been created."
+msgstr "Gutscheingruppe wurde angelegt."
+
+#: manage/vouchers/views.py:344
 #, python-format
 msgid "%(count)d vouchers have been deleted."
 msgstr "%(count)d Gutscheine wurden gelöscht."
 
-#: manage/vouchers/views.py:269
-msgid "Voucher options have been saved."
-msgstr "Gutscheinoptionen wurden gespeichert."
-
-#: manage/vouchers/views.py:303
-msgid "Voucher group has been created."
-msgstr "Gutscheingruppe wurde angelegt."
-
-#: manage/vouchers/views.py:329
+#: manage/vouchers/views.py:366
 msgid "Voucher group and assigned vouchers have been deleted."
 msgstr "Gutscheingruppe und zugewiesene Gutscheine wurden gelöscht."
 
@@ -5893,6 +5903,96 @@ msgid ""
 msgstr ""
 "Geben Sie eine URL (https://…), einen Pfad im Shop (/page/…) oder \"mailto:"
 "\" mit einer Adresse ein."
+
+#~ msgid "Images have been deleted."
+#~ msgstr "Bilder wurden gelöscht."
+
+#~ msgid "Attachment has been deleted."
+#~ msgstr "Anhang wurde gelöscht."
+
+#~ msgid "Variants have been deleted."
+#~ msgstr "Varianten wurden gelöscht."
+
+#~ msgid "Sub type has been saved."
+#~ msgstr "Untertyp wurde gespeichert."
+
+#~ msgid "Category variant has been saved."
+#~ msgstr "Kategorievariante wurde gespeichert."
+
+#~ msgid "Variants have been added."
+#~ msgstr "Varianten wurden hinzugefügt."
+
+#~ msgid "Property has been added."
+#~ msgstr "Eigenschaft wurde hinzugefügt."
+
+#~ msgid "Invalid data. Correct it and try again."
+#~ msgstr "Ungültige Daten. Bitte korrigieren und noch einmal versuchen."
+
+#~ msgid "Invalid property."
+#~ msgstr "Ungültige Eigenschaft."
+
+#~ msgid "Option has been added."
+#~ msgstr "Option wurde hinzugefügt."
+
+#~ msgid "Option has been deleted."
+#~ msgstr "Option wurde gelöscht."
+
+#~ msgid "Files have been deleted successfully."
+#~ msgstr "Dateien wurden gelöscht."
+
+#~ msgid "Do you really want to resend this order?"
+#~ msgstr "Wollen Sie wirklich diese Bestellung noch einmal senden?"
+
+#~ msgid "Select all"
+#~ msgstr "Alle auswählen"
+
+#~ msgid "Select attachment"
+#~ msgstr "Anhang auswählen"
+
+#~ msgid "Save Changes"
+#~ msgstr "Änderungen speichern"
+
+#~ msgid "Delete Selected Attachments"
+#~ msgstr "Ausgewählte Anhänge löschen"
+
+#~ msgid "Delete Selected Images"
+#~ msgstr "Ausgewählte Bilder löschen"
+
+#~ msgid "Please go to the variants to assign property values."
+#~ msgstr "Bitte gehen Sie zu den Varianten, um Eigenschaftswerte zuzuweisen."
+
+#~ msgid "Up"
+#~ msgstr "Hoch"
+
+#~ msgid "Down"
+#~ msgstr "Runter"
+
+#~ msgid "Do you really want to delete this property and all its options?"
+#~ msgstr "Wollen Sie wirklich diese Eigenschaft und deren Optionen löschen?"
+
+#~ msgid "Do you really want to delete this option?"
+#~ msgstr "Wollen Sie wirklich diese Option löschen?"
+
+#~ msgid "No options."
+#~ msgstr "Keine Optionen."
+
+#~ msgid "Change category variant"
+#~ msgstr "Kategorievariante ändern"
+
+#~ msgid "Change variant display type"
+#~ msgstr "Ansichtsart für Varianten ändern"
+
+#~ msgid "Select file"
+#~ msgstr "Datei auswählen"
+
+#~ msgid "Delete Selected Files"
+#~ msgstr "Ausgewählte Dateien löschen"
+
+#~ msgid "Do you really want to delete the selected vouchers?"
+#~ msgstr "Wollen Sie die ausgewählten Gutscheine wirklich löschen?"
+
+#~ msgid "This property is in no property group."
+#~ msgstr "Diese Eigenschaft ist in keiner Eigenschaftsgruppe."
 
 #~ msgid "Option could not be added. Name is required."
 #~ msgstr "Option konnte nicht hinzugefügt werden. Ein Name ist erforderlich."

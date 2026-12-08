@@ -3,13 +3,13 @@ from typing import Dict, List, Tuple, Any, Optional
 from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
-from django.db.models import Count, Q
+from django.db.models import Count, Q, QuerySet
 from django.forms import Form
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
-from django.views.generic import UpdateView, FormView, CreateView, DeleteView, RedirectView, TemplateView
+from django.views.generic import UpdateView, FormView, CreateView, DeleteView, RedirectView, TemplateView, View
 
 import lfs.core.utils
 import lfs.voucher.utils
@@ -142,11 +142,9 @@ class VoucherGroupVouchersView(PermissionRequiredMixin, VoucherGroupTabMixin, Fo
         return reverse("lfs_manage_voucher_group_vouchers", kwargs={"id": self.kwargs["id"]})
 
     def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
-        """Handles voucher operations (add/delete)."""
+        """Handles adding vouchers; deleting them goes through ``VouchersDeleteView`` after a confirmation."""
         if "add_vouchers" in request.POST:
             return self._handle_add_vouchers(request)
-        elif "delete_vouchers" in request.POST:
-            return self._handle_delete_vouchers(request)
 
         return super().post(request, *args, **kwargs)
 
@@ -187,17 +185,6 @@ class VoucherGroupVouchersView(PermissionRequiredMixin, VoucherGroupTabMixin, Fo
 
             if created_count > 0:
                 messages.success(self.request, _("Vouchers have been created."))
-
-        return HttpResponseRedirect(self.get_success_url())
-
-    def _handle_delete_vouchers(self, request: HttpRequest) -> HttpResponse:
-        """Handles deleting vouchers."""
-        voucher_ids = request.POST.getlist("voucher-ids")
-        if voucher_ids:
-            vouchers = self.get_voucher_group().vouchers.filter(pk__in=voucher_ids)
-            count = vouchers.count()
-            vouchers.delete()
-            messages.success(self.request, _("%(count)d vouchers have been deleted.") % {"count": count})
 
         return HttpResponseRedirect(self.get_success_url())
 
@@ -306,6 +293,56 @@ class VoucherGroupCreateView(HtmxRedirectMixin, PermissionRequiredMixin, CreateV
     def get_success_url(self):
         """Return the URL to redirect to after successful form submission."""
         return reverse("lfs_manage_voucher_group", kwargs={"id": self.object.id})
+
+
+def selected_vouchers(voucher_group: VoucherGroup, voucher_ids: List[str]) -> QuerySet[Voucher]:
+    """Return the vouchers of ``voucher_group`` among the posted ``voucher_ids``; ids that are not numbers or belong
+    to another group are left out."""
+    return voucher_group.vouchers.filter(pk__in=[i for i in voucher_ids if i.isdigit()])
+
+
+class VouchersDeleteConfirmView(PermissionRequiredMixin, TemplateView):
+    """Provides a modal to confirm deleting the vouchers selected on the vouchers tab of a voucher group.
+
+    Reads the selected ids from ``voucher-ids`` (GET) and shows how many of them will be deleted and how many of
+    those were already used. Deletes nothing; its form posts to ``VouchersDeleteView``.
+    """
+
+    template_name = "manage/voucher/delete_vouchers.html"
+    permission_required = "core.manage_shop"
+
+    def get_context_data(self, **kwargs: Any) -> Dict[str, Any]:
+        context = super().get_context_data(**kwargs)
+        voucher_group = get_object_or_404(VoucherGroup, pk=self.kwargs["id"])
+        vouchers = selected_vouchers(voucher_group, self.request.GET.getlist("voucher-ids"))
+        context.update(
+            {
+                "voucher_group": voucher_group,
+                "voucher_ids": list(vouchers.values_list("pk", flat=True)),
+                "used_count": vouchers.filter(used_amount__gt=0).count(),
+            }
+        )
+        return context
+
+
+class VouchersDeleteView(PermissionRequiredMixin, View):
+    """Deletes the vouchers confirmed in the modal of ``VouchersDeleteConfirmView`` and returns to the vouchers tab.
+
+    Only POST; ids of other groups and malformed ids are ignored.
+    """
+
+    permission_required = "core.manage_shop"
+    http_method_names = ["post"]
+
+    def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        """Delete the posted ``voucher-ids`` of the group and tell the manager how many were deleted."""
+        voucher_group = get_object_or_404(VoucherGroup, pk=kwargs["id"])
+        vouchers = selected_vouchers(voucher_group, request.POST.getlist("voucher-ids"))
+        count = vouchers.count()
+        if count:
+            vouchers.delete()
+            messages.success(request, _("%(count)d vouchers have been deleted.") % {"count": count})
+        return HttpResponseRedirect(reverse("lfs_manage_voucher_group_vouchers", kwargs={"id": voucher_group.id}))
 
 
 class VoucherGroupDeleteConfirmView(PermissionRequiredMixin, TemplateView):

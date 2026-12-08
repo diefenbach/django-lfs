@@ -4,7 +4,7 @@ account, and sends the order confirmation again."""
 import pytest
 from django.contrib.auth.models import User
 from django.core import mail
-from playwright.sync_api import Page, expect
+from playwright.sync_api import Dialog, Locator, Page, expect
 
 from lfs.addresses.models import Address
 from lfs.core.models import Country, Shop
@@ -81,21 +81,35 @@ def test_other_states_send_no_mail(manager_page: Page, order: Order) -> None:
     assert mail.outbox == []
 
 
+def open_resend_modal(page: Page, order: Order) -> tuple[Locator, list[Dialog]]:
+    """Clicks "Resend Order" on the order's page; returns the confirmation modal and the native dialogs that opened."""
+    dialogs: list[Dialog] = []
+    page.on("dialog", lambda dialog: (dialogs.append(dialog), dialog.dismiss()))
+    page.goto(f"/manage/order/{order.id}/")
+    page.get_by_role("button", name="Resend Order").click()
+    modal = page.locator("#lfs-modal-lg")
+    expect(modal.get_by_text(f"The order mail for order #{order.id} is sent again to:")).to_be_visible()
+    return modal, dialogs
+
+
 def test_manager_sends_the_order_confirmation_again(manager_page: Page, order: Order) -> None:
-    manager_page.goto(f"/manage/order/{order.id}/")
-    manager_page.once("dialog", lambda dialog: dialog.accept())
-    manager_page.get_by_role("button", name="Resend Order").click()
+    modal, dialogs = open_resend_modal(manager_page, order)
+    expect(modal.get_by_text("jane@example.com")).to_be_visible()
+    assert mail.outbox == []
+
+    modal.get_by_role("button", name="Send again").click()
 
     expect(manager_page.get_by_text("Order has been sent.")).to_be_visible()
     assert [m.to for m in mail.outbox] == [["jane@example.com"]]
     assert "Rose Bush" in mail.outbox[0].body
+    assert dialogs == []
 
 
 def test_the_confirmation_is_not_sent_again_when_the_manager_cancels(manager_page: Page, order: Order) -> None:
-    manager_page.goto(f"/manage/order/{order.id}/")
-    manager_page.once("dialog", lambda dialog: dialog.dismiss())
-    manager_page.get_by_role("button", name="Resend Order").click()
-    manager_page.wait_for_load_state("networkidle")
+    modal, dialogs = open_resend_modal(manager_page, order)
 
-    expect(manager_page.get_by_text("Order has been sent.")).to_have_count(0)
+    modal.get_by_role("button", name="Cancel").click()
+
+    expect(modal).to_be_hidden()
     assert mail.outbox == []
+    assert dialogs == []

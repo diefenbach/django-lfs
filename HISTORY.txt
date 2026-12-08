@@ -30,6 +30,19 @@ Added
 * Shop: a page with the top sellers at ``/topseller/`` (URL name ``lfs_topseller``) shows the top sellers chosen in
   the management, in their order, as product cards with prices like a category. The link "All topseller" below the
   top seller portlet leads there.
+* Management: the Variants tab of a product is saved as a whole with the save pill, like the other product tabs:
+  nothing changes before "Save", and "Cancel" brings back the stored state. Local properties, their options and the
+  variants are sorted by dragging their handle (or with Alt+Arrow up/down on it). "Add property" and "Add option" put
+  the new property or option on the page, marked "New"; "Add variants" puts a row, marked "New", into the list of
+  variants for every combination that no variant or new row has yet. "Save" creates them, in the order shown. The
+  trash button marks a property, option or variant "Will be removed" (Undo takes it back), and "Save" lists what it
+  deletes and asks before deleting it.
+* Management: the images and attachments of a product and the files of a static block are sorted by drag and drop
+  (images as cards, attachments and files as rows) or with Alt+Arrow keys on their handle, instead of with position
+  numbers. A trash button marks an entry "Will be removed" (click again to undo); everything is saved at once with the
+  save pill, "Cancel" brings back the stored list, and deleting asks for a confirmation ("Save and remove"), which
+  the server checks too. Add-ons can sort their own lists the same way (``sortable-items.js``, the snippets
+  ``manage/snippets/sortable_item_*.html`` and ``lfs.manage.utils.save_sorted_items``).
 
 Changed
 
@@ -155,6 +168,12 @@ Changed
   name and, for an image, a preview, and stored with "Save"; "Cancel" forgets it. Files the field does not accept
   and more than one file on a field for one file are refused with a message, and a file dropped beside a zone no
   longer makes the browser leave the page to open it.
+* Management: deleting selected vouchers and sending an order again are confirmed in a modal of the management
+  instead of the browser's own dialog. For vouchers it says how many will be deleted and how many of them have already
+  been used; for an order, the address the mail goes to. Vouchers are deleted only from the modal; a POST to the
+  vouchers tab deletes none any more.
+* Management: the hint on the Properties tab of a product with variants says that the values of its properties are
+  entered on the Properties tab of each variant, and links "To the variants".
 
 * Management: the Products and Properties tabs of a property group and the Property Groups tab of a property work by
   drag and drop like the Products tab of a category: products, properties or groups are dragged from the left into
@@ -205,6 +224,7 @@ Fixed
 * Management: choosing a type in the filter of the properties on the Properties tab of a property group shows the
   properties of that type; before, every type caused a server error, and the filter offered a type "Checkbox" that
   does not exist.
+* Management: deleting vouchers with an id that is not a number deletes nothing instead of causing a server error.
 
 Removed
 
@@ -243,6 +263,17 @@ Removed
   ``_available_property_rows.html``.
 * Management: the URLs ``lfs_add_property_option``, ``lfs_update_property_option`` and ``lfs_delete_property_option``,
   which stored a select field's options one by one; the options are saved with the property's Data tab.
+* Management: the buttons of the Variants tab that changed the product at once: ▲/▼ of the local properties, the
+  delete buttons of properties and options (with their browser confirmations), "Delete selected" with the checkboxes
+  of the variants, "Save" below the variants, "Change category variant" and "Change variant display type", and the
+  "Position" column of the variants. The tab's view drops the actions ``add_local_property``,
+  ``add_local_property_option``, ``delete_local_property``, ``delete_local_property_option``,
+  ``move_local_property``, ``add_variants``, ``update``, ``delete``, ``edit_sub_type`` and
+  ``update_category_variant`` for ``save`` and ``preview_variants``, and the form ``DefaultVariantForm`` is gone.
+* Management: the checkboxes, the position inputs and the buttons "Save Changes", "Delete Selected Images", "Delete
+  Selected Attachments" and "Delete Selected Files" of the Images and Attachments tabs of a product and the Files tab
+  of a static block, and the script ``static-blocks.js``. The tabs no longer read ``position-<id>``, and their
+  separate delete actions are gone.
 
 1.11.0 (2026-12-07)
 ===================

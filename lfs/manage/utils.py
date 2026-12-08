@@ -3,7 +3,8 @@
 from datetime import date, datetime, time, timedelta
 from typing import Any
 
-from django.http import HttpRequest, HttpResponse
+from django.db.models import QuerySet
+from django.http import HttpRequest, HttpResponse, QueryDict
 from django.template.loader import render_to_string
 from django.utils import timezone
 
@@ -68,3 +69,30 @@ def render_with_messages(request: HttpRequest, template_name: str, context: dict
     html = render_to_string(template_name, context, request=request)
     html += render_to_string("manage/snippets/messages.html", request=request)
     return HttpResponse(html)
+
+
+def save_sorted_items(items: QuerySet, data: QueryDict, fields: dict[str, int | None]) -> bool:
+    """Save a list of files sorted by hand (manage/snippets/sortable_item_handle.html, sortable-items.js).
+
+    Deletes the items marked with ``delete-<id>``, sets each field from ``<field>-<id>`` (cut to the given length, if
+    any) and the positions from the order of the posted ``item`` ids; items not posted (uploaded meanwhile) come
+    after them in their old order. Ids of other objects and ids that are no numbers are ignored.
+
+    Deleting needs ``confirmed`` (the modal manage/snippets/sortable_items_confirm.html): without it nothing is saved
+    and the function returns False.
+    """
+    by_id = {str(item.pk): item for item in items}
+    marked = [pk for pk in by_id if data.get(f"delete-{pk}")]
+    if marked and not data.get("confirmed"):
+        return False
+    for pk in marked:
+        by_id.pop(pk).delete()
+    posted = [by_id.pop(pk) for pk in dict.fromkeys(data.getlist("item")) if pk in by_id]
+    for position, item in enumerate(posted + list(by_id.values()), start=1):
+        for field, length in fields.items():
+            value = data.get(f"{field}-{item.pk}")
+            if value is not None:
+                setattr(item, field, value[:length] if length else value)
+        item.position = position * 10
+        item.save()
+    return True

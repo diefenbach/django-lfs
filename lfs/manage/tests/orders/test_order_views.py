@@ -270,13 +270,45 @@ class TestSendAndDelete:
         assert response.status_code == 405
         assert mail.outbox == []
 
-    def test_the_order_page_resends_with_a_form(self, manager):
+    def test_the_order_page_asks_for_confirmation_before_resending(self, manager):
+        """The button loads the confirmation modal; the page itself has no form that sends the mail at once."""
         jane = order()
-        url = reverse("lfs_manage_send_order", kwargs={"order_id": jane.id})
+        confirm = reverse("lfs_manage_send_order_confirm", kwargs={"order_id": jane.id})
+        send = reverse("lfs_manage_send_order", kwargs={"order_id": jane.id})
 
         page = manager.get(reverse("lfs_manage_order", kwargs={"order_id": jane.id})).content.decode()
 
-        assert f'<form method="post" action="{url}"' in page
+        assert f'hx-get="{confirm}"' in page
+        assert f'action="{send}"' not in page
+
+    def test_resend_confirmation_names_the_order_and_the_address(self, manager):
+        jane = order()
+
+        content = manager.get(reverse("lfs_manage_send_order_confirm", kwargs={"order_id": jane.id})).content.decode()
+
+        assert f"The order mail for order #{jane.id} is sent again to:" in content
+        assert "jane@example.com" in content
+        assert f'action="{reverse("lfs_manage_send_order", kwargs={"order_id": jane.id})}"' in content
+        assert mail.outbox == []
+
+    def test_resending_an_unknown_order_gives_404(self, manager):
+        jane = order()
+
+        unknown = {"order_id": jane.id + 1}
+
+        assert manager.get(reverse("lfs_manage_send_order_confirm", kwargs=unknown)).status_code == 404
+        assert manager.post(reverse("lfs_manage_send_order", kwargs=unknown)).status_code == 404
+        assert mail.outbox == []
+
+    def test_users_without_the_manage_permission_cannot_resend(self, client, regular_user):
+        jane = order()
+        client.force_login(regular_user)
+
+        confirmation = client.get(reverse("lfs_manage_send_order_confirm", kwargs={"order_id": jane.id}))
+        client.post(reverse("lfs_manage_send_order", kwargs={"order_id": jane.id}))
+
+        assert "jane@example.com" not in confirmation.content.decode()
+        assert mail.outbox == []
 
     def test_confirmation_names_the_order(self, manager):
         jane = order()

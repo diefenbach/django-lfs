@@ -1,0 +1,48 @@
+{% load i18n %}
+{% comment %}
+One local property on the Variants tab (_variants.html, products.js): its name, its options and the input that adds
+options. A stored one is "prop" with key its id; a new one (new, in the template of new rows) has the key "__key__",
+which products.js replaces by "new-<n>", and an input for its name. The checkbox "local_property" sends the key in the
+order of the rows.
+{% endcomment %}
+<div class="local-property border rounded mb-3" data-sort-item="local-property" data-removable data-property-key="{{ key }}"
+     {% if new %}data-new{% else %}data-remove-label="{% blocktrans with name=prop.name %}Property „{{ name }}“ and its options{% endblocktrans %}"{% endif %}>
+    <input type="checkbox" name="local_property" value="{{ key }}" checked hidden>
+    {% if not new %}<input type="checkbox" name="remove_local_property" value="{{ key }}" hidden data-remove-mark>{% endif %}
+    <div class="d-flex align-items-center gap-2 px-2 py-2 border-bottom">
+        <button type="button" class="btn btn-sm btn-link text-body-secondary p-0" style="cursor: move;"
+                data-sort-handle="local-property"
+                title="{% trans 'Drag to move, or press Alt+Arrow up/down' %}"
+                aria-label="{% trans 'Move property (Alt+Arrow up/down)' %}">
+            <i class="bi bi-grip-vertical" aria-hidden="true"></i>
+        </button>
+        {% if new %}
+            <input type="text" class="form-control form-control-sm fw-semibold" style="max-width: 20rem;"
+                   name="new_property_name-{{ key }}" aria-label="{% trans 'Property name' %}" required>
+            <span class="badge text-bg-success">{% trans "New" %}</span>
+        {% else %}
+            <span class="fw-semibold" data-removable-name>{{ prop.name }}</span>
+            <span class="badge text-bg-danger" data-removed-badge hidden>{% trans "Will be removed" %}</span>
+        {% endif %}
+        <button type="button" class="btn btn-sm btn-link text-danger ms-auto" data-remove-toggle
+                title="{% trans 'Remove' %}" aria-label="{% trans 'Remove' %}"
+                data-label-undo="{% trans 'Undo' %}">
+            <i class="bi bi-trash" aria-hidden="true"></i>
+        </button>
+    </div>
+    <table class="table table-sm align-middle mb-0 local-property-options">
+        <tbody data-sortable-list="option-{{ key }}">
+            {% if not new %}
+                {% for option in prop.options.all %}
+                    {% include "manage/products/tabs/_variants_local_property_option.html" %}
+                {% endfor %}
+            {% endif %}
+        </tbody>
+    </table>
+    <div class="input-group input-group-sm p-2 border-top">
+        <input type="text" class="form-control" data-new-option-names
+               placeholder="{% trans 'Comma separated option names' %}"
+               aria-label="{% trans 'Comma separated option names' %}">
+        <button class="btn btn-outline-primary" type="button" data-add-option>{% trans 'Add option' %}</button>
+    </div>
+</div>

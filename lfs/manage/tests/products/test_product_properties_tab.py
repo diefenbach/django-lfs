@@ -193,7 +193,7 @@ class TestTab:
 
         assert listed_group_ids(html) == [clothes.id]
         assert value_fields(html) == set()
-        assert "Please go to the variants to assign property values." in html
+        assert "Enter the values of its properties for each variant, on its tab “Properties”." in html
         assert reverse("lfs_manage_product_variants", kwargs={"id": product.id}) in html
 
     def test_a_variant_lists_its_variant_properties_and_takes_values(self, manager, product, clothes):
