@@ -43,6 +43,23 @@ def form_data(response, form: str = "form") -> dict:
     return data
 
 
+def checkboxes(html: str, name: str) -> list[str]:
+    """Return the checkbox tags named ``name`` in ``html``."""
+    return [tag for tag in re.findall(r'<input type="checkbox"[^>]*>', html) if f'name="{name}"' in tag]
+
+
+def checkbox_values(html: str, name: str) -> set[str]:
+    """Return the values of the checkboxes named ``name`` in ``html``."""
+    return {re.search(r'value="([^"]*)"', tag).group(1) for tag in checkboxes(html, name)}
+
+
+def checked_countries(html: str, name: str) -> set[str]:
+    """Return the values of the checked checkboxes named ``name`` in ``html``."""
+    return {
+        re.search(r'value="([^"]*)"', tag).group(1) for tag in checkboxes(html, name) if re.search(r"\bchecked\b", tag)
+    }
+
+
 def shop() -> Shop:
     """Return the shop the views edit; other test folders may leave a shop of their own behind."""
     return get_default_shop()
@@ -133,6 +150,39 @@ class TestDefaultValues:
         assert list(shop().invoice_countries.all()) == [austria]
         assert (shop().default_country, shop().return_days) == (austria, 30)
         assert messages_of(response) == ["Shop default values have been saved."]
+
+    def test_offers_the_countries_as_checkboxes_with_the_shop_s_countries_checked(self, manager):
+        austria = Country.objects.create(code="at", name="Austria")
+        france = Country.objects.create(code="fr", name="France")
+        shop().invoice_countries.set([austria])
+
+        html = manager.get(self.URL).content.decode()
+
+        assert checked_countries(html, "invoice_countries") == {str(austria.id)}
+        assert str(france.id) in checkbox_values(html, "invoice_countries")
+
+    def test_unchecking_a_country_removes_it(self, manager):
+        austria = Country.objects.create(code="at", name="Austria")
+        france = Country.objects.create(code="fr", name="France")
+        shop().invoice_countries.set([austria, france])
+        response = manager.get(self.URL)
+        html = response.content.decode()
+        checked = checked_countries(html, "invoice_countries") - {str(france.id)}
+
+        manager.post(self.URL, form_data(response) | {"invoice_countries": sorted(checked)})
+
+        assert list(shop().invoice_countries.all()) == [austria]
+
+    def test_refuses_to_save_without_any_country_checked(self, manager):
+        austria = Country.objects.create(code="at", name="Austria")
+        shop().shipping_countries.set([austria])
+        data = form_data(manager.get(self.URL))
+        del data["shipping_countries"]
+
+        response = manager.post(self.URL, data)
+
+        assert response.context["form"].errors["shipping_countries"] == ["This field is required."]
+        assert list(shop().shipping_countries.all()) == [austria]
 
 
 class TestOrderNumbers:

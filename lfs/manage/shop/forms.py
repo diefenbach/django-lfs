@@ -3,7 +3,7 @@ from django.forms import ClearableFileInput
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 from crispy_forms.helper import FormHelper
-from crispy_forms.layout import Layout, Fieldset
+from crispy_forms.layout import Field, Fieldset, Layout
 
 from lfs.core.models import Shop
 from lfs.manage.static_blocks.forms import setup_static_block_field
@@ -92,8 +92,8 @@ class ShopDefaultValuesForm(forms.ModelForm):
             Fieldset(
                 _("Countries"),
                 "default_country",
-                "invoice_countries",
-                "shipping_countries",
+                Field("invoice_countries", wrapper_class="lfs-checkbox-list"),
+                Field("shipping_countries", wrapper_class="lfs-checkbox-list"),
                 css_class="lfs-form-section",
             ),
             Fieldset(
@@ -119,3 +119,7 @@ class ShopDefaultValuesForm(forms.ModelForm):
             "return_method",
             "return_policy_url",
         )
+        widgets = {
+            "invoice_countries": forms.CheckboxSelectMultiple,
+            "shipping_countries": forms.CheckboxSelectMultiple,
+        }

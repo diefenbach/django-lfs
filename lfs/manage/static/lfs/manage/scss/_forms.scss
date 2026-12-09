@@ -30,12 +30,10 @@
     }
 }
 
-// The chosen options of a multiple select (the countries of the shop's default values) look chosen, not greyed out
-// as browsers show them while the list has no focus. The gradient makes Chrome use this colour.
-select[multiple].form-select option:checked,
-select[multiple].form-control option:checked {
-    color: white;
-    background: var(--bs-primary) linear-gradient(var(--bs-primary), var(--bs-primary));
+// Checkbox lists (the countries of the shop's default values) scroll when they hold many entries.
+.lfs-checkbox-list fieldset > div {
+    max-height: 15rem;
+    overflow-y: auto;
 }
 
 // The pencil beside a static block select is hidden while no block is chosen; its d-flex would show it anyway. The
