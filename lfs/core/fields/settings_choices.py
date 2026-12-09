@@ -22,7 +22,7 @@ class SettingsChoicesMixin:
 
 
 class SettingsChoicesCharField(SettingsChoicesMixin, models.CharField):
-    """A CharField whose choices (and default) come from the settings, e.g. price calculators or units."""
+    """A CharField whose choices (and default) come from the settings, e.g. price calculators."""
 
 
 class SettingsChoicesPositiveSmallIntegerField(SettingsChoicesMixin, models.PositiveSmallIntegerField):

@@ -62,8 +62,6 @@ LFS_APPS = [
     "lfs_order_numbers",
 ]
 
-_UNITS = ["l", "m", "qm", "cm", "lfm", "kg", "pcs."]
-
 DEFAULTS: dict[str, Any] = {
     "LFS_AFTER_ADD_TO_CART": "lfs_added_to_cart",
     "LFS_DOCS": "https://docs.django-lfs.com/",
@@ -77,10 +75,6 @@ DEFAULTS: dict[str, Any] = {
         ["lfs.shipping.calculator.GrossShippingMethodPriceCalculator", _("Price includes tax")],
         ["lfs.shipping.calculator.NetShippingMethodPriceCalculator", _("Price excludes tax")],
     ],
-    "LFS_UNITS": _UNITS,
-    "LFS_PRICE_UNITS": _UNITS,
-    "LFS_BASE_PRICE_UNITS": _UNITS,
-    "LFS_PACKING_UNITS": _UNITS,
     "LFS_CRITERIA": [
         ["lfs.criteria.models.CartPriceCriterion", _("Cart Price")],
         ["lfs.criteria.models.CombinedLengthAndGirthCriterion", _("Combined Length and Girth")],
