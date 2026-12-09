@@ -1,7 +1,5 @@
 // The upload zone around the file inputs (manage/snippets/dropzone.html, js/dropzone.js): a dashed box in the
 // management's colours (_palette.scss) that lights up while files are dragged over it.
-@use "sass:color";
-@use "palette";
 
 .lfs-dropzone {
     display: flex;
@@ -13,16 +11,16 @@
     padding: 1.25rem 1rem;
     text-align: center;
     cursor: pointer;
-    color: #495057;
-    background-color: #f8f9fa;
-    border: 2px dashed #adb5bd;
+    color: var(--bs-secondary-color);
+    background-color: var(--bs-tertiary-bg);
+    border: 2px dashed var(--bs-border-color);
     border-radius: var(--bs-border-radius-lg);
     transition: background-color 0.15s, border-color 0.15s;
 
     &:hover,
     &.is-dragover {
-        border-color: palette.$manage-link;
-        background-color: color.change(palette.$manage-link, $alpha: 0.06);
+        border-color: var(--bs-link-color);
+        background-color: rgba(var(--bs-link-color-rgb), 0.08);
     }
 
     &.is-dragover {
@@ -31,8 +29,8 @@
 
     // The input inside is hidden; the zone shows its keyboard focus.
     &:has(input:focus-visible) {
-        border-color: palette.$manage-link;
-        box-shadow: 0 0 0 0.25rem color.change(palette.$manage-link, $alpha: 0.25);
+        border-color: var(--bs-link-color);
+        box-shadow: 0 0 0 0.25rem rgba(var(--bs-link-color-rgb), 0.25);
     }
 
     &.is-invalid {
@@ -43,7 +41,7 @@
 .lfs-dropzone-icon {
     font-size: 2rem;
     line-height: 1;
-    color: palette.$manage-link;
+    color: var(--bs-link-color);
 }
 
 .lfs-dropzone-files {

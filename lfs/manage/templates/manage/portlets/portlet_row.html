@@ -6,7 +6,7 @@ the order of the checkboxes is the order of the portlets. "data-<key>" holds the
 of an added or changed portlet. The badges mark what saving changes. Rendered alone (by Apply of the add and edit
 forms) it carries the position it was dropped at.
 {% endcomment %}
-<div class="portlet-item p-2 mb-1 border rounded bg-light text-dark"
+<div class="portlet-item p-2 mb-1 border rounded bg-body-tertiary text-body"
      data-key="{{ row.key }}"
      data-edit-url="{{ row.edit_url }}"
      {% if row.stored %}data-stored{% else %}data-new{% endif %}

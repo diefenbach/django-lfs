@@ -3,7 +3,7 @@
 (manage/snippets/load_more.html). The open cart is marked.{% endcomment %}
 {% include "manage/snippets/load_more.html" with page=carts_page before=True %}
 {% for c in carts_page %}
-    <a class="d-block p-2 mb-1 border rounded text-decoration-none action-item {% if cart.id == c.id %}bg-primary text-white{% else %}bg-light text-dark{% endif %}" 
+    <a class="d-block p-2 mb-1 border rounded text-decoration-none action-item {% if cart.id == c.id %}bg-primary text-white{% else %}bg-body-tertiary text-body{% endif %}" 
        data-id="{{ c.id }}" 
        {% if cart.id == c.id %}aria-current="page"{% endif %}
        href="{% url 'lfs_manage_cart' c.id %}">

@@ -750,10 +750,18 @@ PREPAYMENT = {"name": "Prepayment"}
 CASH = {"name": "Cash on delivery"}
 
 
+def dark_mode(page: "Page") -> None:
+    """Show the page in dark mode, as with a system in dark mode (take_screenshots goes back to light)."""
+    page.emulate_media(color_scheme="dark")
+    page.reload()
+    page.wait_for_load_state("networkidle")
+
+
 # File name in docs/images/ (without .png), a function that returns the path to show, and optionally what to do on
 # the page before the screenshot.
 SHOTS: list[tuple[str, Callable[[], str]] | tuple[str, Callable[[], str], Callable[["Page"], None]]] = [
     ("manage_dashboard", manage("lfs_manage_dashboard")),
+    ("manage_dashboard_dark", manage("lfs_manage_dashboard"), dark_mode),
     ("manage_product_data", manage("lfs_manage_product_data", Product, **APRON)),
     ("manage_product_categories", manage("lfs_manage_product_categories", Product, **APRON)),
     ("manage_product_images", manage("lfs_manage_product_images", Product, **APRON)),
@@ -901,6 +909,7 @@ def take_screenshots(base: str, only: list[str]) -> None:
             context.add_cookies([{"name": "sessionid", "value": session, "url": base}])
             page = context.new_page()
             for name, url, action in paths:
+                page.emulate_media(color_scheme="light")
                 response = page.goto(base + url)
                 page.wait_for_load_state("networkidle")
                 if response is None or response.status != 200:

@@ -4,6 +4,18 @@
 {% get_current_language as LANGUAGE_CODE %}<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="{{ LANGUAGE_CODE }}" lang="{{ LANGUAGE_CODE }}" data-date-format="{% picker_format 'DATE_INPUT_FORMATS' %}" data-datetime-format="{% picker_format 'DATETIME_INPUT_FORMATS' %}">
     <head>
         <title>{% block title %}{% endblock %}</title>
+        {# The colour mode (light, dark, or the system's) before anything paints, so a dark page does not flash light; #}
+        {# chosen in the user menu and stored per browser (shared.js). #}
+        <script>
+            (function() {
+                var mode = null;
+                try { mode = localStorage.getItem('lfs-manage-theme'); } catch (e) {}
+                if (mode !== 'light' && mode !== 'dark') {
+                    mode = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                }
+                document.documentElement.setAttribute('data-bs-theme', mode);
+            })();
+        </script>
         <link rel="shortcut icon" href="{% static 'favicon.ico' %}" type="image/ico" />
 
         <script type="text/javascript">
@@ -42,7 +54,7 @@
 
         {% block javascript %}{% endblock %}
     </head>
-    <body class="d-flex flex-column min-vh-100 bg-white">
+    <body class="d-flex flex-column min-vh-100 bg-body">
 
         <nav class="navbar navbar-expand-lg lfs-manage-header sticky-top">
             <div class="container-fluid">
@@ -148,6 +160,11 @@
                     <li class="nav-item dropdown">
                         <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="{{ request.user.get_username }}" aria-label="{{ request.user.get_username }}"><i class="bi bi-person-circle" aria-hidden="true"></i><span class="lfs-header-label ms-1">{{ request.user.get_username }}</span></button>
                         <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header">{% trans "Appearance" %}</h6></li>
+                            <li><button class="dropdown-item d-flex align-items-center" type="button" data-lfs-theme="light" aria-pressed="false"><i class="bi bi-sun me-2" aria-hidden="true"></i>{% translate "Light" context "colour mode" %}<i class="bi bi-check2 ms-auto ps-3 lfs-theme-check" aria-hidden="true"></i></button></li>
+                            <li><button class="dropdown-item d-flex align-items-center" type="button" data-lfs-theme="dark" aria-pressed="false"><i class="bi bi-moon-stars me-2" aria-hidden="true"></i>{% translate "Dark" context "colour mode" %}<i class="bi bi-check2 ms-auto ps-3 lfs-theme-check" aria-hidden="true"></i></button></li>
+                            <li><button class="dropdown-item d-flex align-items-center" type="button" data-lfs-theme="system" aria-pressed="false"><i class="bi bi-circle-half me-2" aria-hidden="true"></i>{% translate "System" context "colour mode" %}<i class="bi bi-check2 ms-auto ps-3 lfs-theme-check" aria-hidden="true"></i></button></li>
+                            <li><hr class="dropdown-divider"></li>
                             <li>
                                 <form action="{% url 'lfs_logout' %}" method="post">
                                     {% csrf_token %}

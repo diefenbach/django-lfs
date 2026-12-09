@@ -6,13 +6,13 @@
 {% block content %}
     <div class="lfs-property-groups">
         <div class="row">
-            <aside class="col-12 col-md-3 bg-white border-end p-4 pt-3 scrollable-content">
+            <aside class="col-12 col-md-3 bg-body border-end p-4 pt-3 scrollable-content">
                 <div class="padding-bottom-100">
                     <div class="mb-3 fw-semibold">{% trans "Property Groups" %}</div>
                     {# Search and filter go into the query string, so the links of the list and the tabs keep them. #}
                     <form method="get" action="{{ request.path }}">
                         <div class="input-group mb-2">
-                            <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                            <span class="input-group-text bg-body"><i class="bi bi-search"></i></span>
                             <input type="search"
                                 class="form-control"
                                 placeholder="{% trans 'Search' %}"
@@ -106,7 +106,7 @@
                             {% endfor %}
                         </ul>
                         
-                        <div class="tab-content border border-top-0 bg-white p-4" id="propertyGroupTabsContent">
+                        <div class="tab-content border border-top-0 bg-body p-4" id="propertyGroupTabsContent">
                             {% if active_tab == "data" %}
                                 {% include "manage/property_groups/tabs/_data.html" %}
                             {% elif active_tab == "products" %}

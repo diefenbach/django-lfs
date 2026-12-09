@@ -71,6 +71,12 @@ function flatpickrLocale() {
     return flatpickr.l10ns[language] ? language : 'default';
 }
 
+// Every text editor of the page, also those of add-ons, in the page's colour mode (set in base.html before this
+// script runs); a switch of the mode takes effect on the next load.
+if (document.documentElement.getAttribute('data-bs-theme') === 'dark') {
+    tinymce.overrideDefaults({skin: 'oxide-dark', content_css: 'dark'});
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     // The formats of the active language (base.html), in which Django renders the fields and reads them back.
     const formats = document.documentElement.dataset;
@@ -295,3 +301,51 @@ function showErrorMessage(text) {
 document.addEventListener('DOMContentLoaded', () => dismissMessagesLater(document));
 // Messages that come with an htmx answer (see lfs.manage.utils.render_with_messages) fade out the same way.
 document.addEventListener('htmx:afterSwap', () => dismissMessagesLater(document));
+
+// The colour mode, chosen in the user menu (base.html): light, dark, or the system's, stored per browser. The inline
+// script in base.html applies it before the page paints; this keeps it in step with the menu and the system.
+const THEME_KEY = 'lfs-manage-theme';
+
+function storedThemeMode() {
+    try {
+        const mode = localStorage.getItem(THEME_KEY);
+        return mode === 'light' || mode === 'dark' ? mode : 'system';
+    } catch (e) {
+        return 'system';
+    }
+}
+
+function applyThemeMode(mode) {
+    const dark = mode === 'dark' || (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.setAttribute('data-bs-theme', dark ? 'dark' : 'light');
+    document.querySelectorAll('[data-lfs-theme]').forEach((button) => {
+        const active = button.dataset.lfsTheme === mode;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    applyThemeMode(storedThemeMode());
+    document.querySelectorAll('[data-lfs-theme]').forEach((button) => {
+        button.addEventListener('click', () => {
+            const mode = button.dataset.lfsTheme;
+            try {
+                if (mode === 'system') {
+                    localStorage.removeItem(THEME_KEY);
+                } else {
+                    localStorage.setItem(THEME_KEY, mode);
+                }
+            } catch (e) {
+                // Without storage the choice holds for this page only.
+            }
+            applyThemeMode(mode);
+        });
+    });
+});
+
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    if (storedThemeMode() === 'system') {
+        applyThemeMode('system');
+    }
+});

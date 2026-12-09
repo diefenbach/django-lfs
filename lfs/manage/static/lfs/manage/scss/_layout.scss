@@ -65,7 +65,7 @@
     width: fit-content;
     margin: 1rem auto 0;
     padding: 0.4rem;
-    background: white;
+    background: var(--bs-body-bg);
     border: 1px solid var(--bs-border-color);
     border-radius: 999px;
     box-shadow: 0 0.6rem 1.6rem rgba(0, 0, 0, 0.14);
@@ -123,4 +123,9 @@
 // The footer matches the header.
 .lfs-manage-footer {
     background-color: palette.$manage-pine;
+}
+
+// The colour mode switch in the user menu (base.html, shared.js) marks the chosen mode with a check.
+.dropdown-item:not(.active) .lfs-theme-check {
+    visibility: hidden;
 }

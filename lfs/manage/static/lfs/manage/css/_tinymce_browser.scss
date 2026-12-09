@@ -34,10 +34,10 @@
 .search-container {
     position: sticky;
     top: 0;
-    background: white;
+    background: var(--bs-body-bg);
     z-index: 10;
     padding: 1rem 0;
-    border-bottom: 1px solid #dee2e6;
+    border-bottom: 1px solid var(--bs-border-color);
 }
 
 .loading {
@@ -48,7 +48,7 @@
 .no-images {
     text-align: center;
     padding: 3rem;
-    color: #6c757d;
+    color: var(--bs-secondary-color);
 }
 
 // Modal-specific styles

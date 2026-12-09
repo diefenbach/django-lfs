@@ -9,8 +9,8 @@
     }
 
     .card-header {
-      background-color: #f8f9fa;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.125);
+      background-color: var(--bs-tertiary-bg);
+      border-bottom: 1px solid var(--bs-border-color-translucent);
 
       &.bg-light {
         background-color: var(--bs-primary-bg-subtle) !important;
@@ -28,7 +28,7 @@
       .form-label {
         font-size: 0.85rem;
         margin-bottom: 0.5rem;
-        color: #6c757d;
+        color: var(--bs-secondary-color);
       }
 
       .input-group-text {

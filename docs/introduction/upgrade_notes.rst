@@ -16,6 +16,14 @@ Upgrading from 1.14.0 to 1.15.0
    :ref:`how_to_add_a_shop_tab`). The pages with a list on the left use ``col-12 col-md-3`` and ``col-12 col-md-9``;
    an override that still uses ``col-3`` and ``col-9`` keeps the list beside the content on a phone.
 
+#. The management has a dark mode (``data-bs-theme="dark"`` on ``<html>``, see :ref:`colour_modes`). A template of
+   an add-on or a shop that sets light colours itself (``bg-white``, ``bg-light``, ``text-dark``, ``table-light``,
+   ``#fff``, ``#f8f9fa`` ...) shows a light box on the dark page. LFS keeps ``bg-white``, ``bg-light``,
+   ``text-dark`` and ``table-light`` readable in dark mode for the time being, but such templates should use
+   ``bg-body``, ``bg-body-tertiary``, ``text-body`` and Bootstrap's CSS variables (``var(--bs-body-bg)``,
+   ``var(--bs-border-color)``, ``var(--bs-secondary-color)`` ...) instead, which suit both modes. Text editors
+   (TinyMCE) of add-ons get the dark skin without a change.
+
 Upgrading from 1.13.0 to 1.14.0
 ===============================
 

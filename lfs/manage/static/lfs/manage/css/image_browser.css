@@ -32,8 +32,8 @@
 
 /* Image Card */
 .image-grid .image-card {
-    background: #fff;
-    border: 2px solid #dee2e6;
+    background: var(--bs-body-bg);
+    border: 2px solid var(--bs-border-color);
     border-radius: 6px;
     cursor: pointer;
     transition: all 0.2s ease;
@@ -41,7 +41,7 @@
 }
 
 .image-grid .image-card:hover {
-    border-color: #adb5bd;
+    border-color: var(--bs-secondary-color);
     box-shadow: 0 4px 8px rgba(0,0,0,0.1);
     transform: translateY(-2px);
 }
@@ -55,7 +55,7 @@
 .image-grid .image-thumb-wrapper {
     aspect-ratio: 1 / 1;
     overflow: hidden;
-    background-color: #f8f9fa;
+    background-color: var(--bs-tertiary-bg);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -76,12 +76,12 @@
 .image-grid .image-title {
     padding: 6px 8px;
     font-size: 11px;
-    color: #495057;
-    background: #f8f9fa;
+    color: var(--bs-secondary-color);
+    background: var(--bs-tertiary-bg);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    border-top: 1px solid #dee2e6;
+    border-top: 1px solid var(--bs-border-color);
 }
 
 /* HTMX Loading Indicator */
@@ -113,7 +113,7 @@
 }
 
 .image-grid .pagination .page-item.disabled .page-link {
-    color: #6c757d;
+    color: var(--bs-secondary-color);
     background-color: transparent;
 }
 

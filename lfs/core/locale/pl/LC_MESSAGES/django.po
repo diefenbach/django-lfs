@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 15:36+0100\n"
+"POT-Creation-Date: 2026-12-09 16:01+0100\n"
 "PO-Revision-Date: 2016-07-03 22:57+0100\n"
 "Last-Translator: Maciej Wiśniowski <maciej.wisniowski@natcam.pl>\n"
 "Language-Team: natcam.pl <hello@natcam.pl>\n"
@@ -262,7 +262,7 @@ msgstr "Pokaż wszystkie produkty"
 
 #: catalog/models.py:165 catalog/models.py:2292 catalog/models.py:2401
 #: catalog/settings.py:71 discounts/models.py:56
-#: manage/templates/manage/base.html:85
+#: manage/templates/manage/base.html:97
 #: manage/templates/manage/carts/cart_list.html:86
 #: manage/templates/manage/dashboard/tiles/quick_links.html:10
 #: manage/templates/manage/discounts/discount.html:74
@@ -363,7 +363,7 @@ msgid "Category"
 msgstr "Kategoria"
 
 #: catalog/models.py:208 catalog/settings.py:72 manage/products/views.py:173
-#: manage/templates/manage/base.html:84
+#: manage/templates/manage/base.html:96
 #: manage/templates/manage/categories/category.html:21
 #: manage/templates/manage/categories/category.html:61
 #: manage/templates/manage/dashboard/tiles/quick_links.html:11
@@ -426,7 +426,7 @@ msgid "Quantity field unit"
 msgstr "Jednostka pola z ilością"
 
 #: catalog/models.py:635 manage/products/views.py:174
-#: manage/templates/manage/base.html:76
+#: manage/templates/manage/base.html:88
 #: manage/templates/manage/images/images.html:20
 msgid "Images"
 msgstr "Obrazy"
@@ -747,7 +747,7 @@ msgid "Step type"
 msgstr "Rodzaj kroku"
 
 #: catalog/models.py:2431 manage/products/views.py:177
-#: manage/templates/manage/base.html:91 manage/templates/manage/base.html:94
+#: manage/templates/manage/base.html:103 manage/templates/manage/base.html:106
 #: manage/templates/manage/properties/property.html:11
 #: manage/templates/manage/properties/property.html:91
 #: manage/templates/manage/property_groups/delete_property_group.html:22
@@ -784,7 +784,7 @@ msgstr "Tekst alternatywny"
 msgid "Display files"
 msgstr "Wyświetlaj pliki"
 
-#: catalog/models.py:2795 manage/templates/manage/base.html:100
+#: catalog/models.py:2795 manage/templates/manage/base.html:112
 msgid "HTML"
 msgstr "HTML"
 
@@ -2295,7 +2295,7 @@ msgstr "Powrót do %(name)s"
 
 #: manage/templates/manage/actions/action.html:9
 #: manage/templates/manage/actions/action.html:47
-#: manage/templates/manage/base.html:68
+#: manage/templates/manage/base.html:80
 #: manage/templates/manage/carts/cart_list.html:90
 #: manage/templates/manage/categories/category.html:76
 #: manage/templates/manage/criteria/criteria_table.html:29
@@ -2451,35 +2451,35 @@ msgstr ""
 msgid "Create Your First Action"
 msgstr "Utwórz pierwszą akcję"
 
-#: manage/templates/manage/base.html:52
+#: manage/templates/manage/base.html:64
 msgid "Go to shop"
 msgstr "Przejdź do sklepu"
 
-#: manage/templates/manage/base.html:52 manage/templates/manage/base.html:145
+#: manage/templates/manage/base.html:64 manage/templates/manage/base.html:157
 msgid "opens in a new tab"
 msgstr "otwiera się w nowej karcie"
 
-#: manage/templates/manage/base.html:55
+#: manage/templates/manage/base.html:67
 msgid "Toggle navigation"
 msgstr "Pokaż/ukryj nawigację"
 
-#: manage/templates/manage/base.html:61
+#: manage/templates/manage/base.html:73
 #: manage/templates/manage/dashboard/dashboard.html:4
 #: manage/templates/manage/dashboard/tiles.html:7
 msgid "Dashboard"
 msgstr "Panel zarządczy"
 
-#: manage/templates/manage/base.html:65
+#: manage/templates/manage/base.html:77
 msgid "Shop"
 msgstr "Sklep"
 
-#: manage/templates/manage/base.html:69
+#: manage/templates/manage/base.html:81
 #: manage/templates/manage/delivery_times/delivery_time.html:10
 #: manage/templates/manage/delivery_times/delivery_time.html:44
 msgid "Delivery Times"
 msgstr "Czasy dostawy"
 
-#: manage/templates/manage/base.html:70
+#: manage/templates/manage/base.html:82
 #: manage/templates/manage/manufacturers/manufacturer.html:11
 #: manage/templates/manage/manufacturers/manufacturer.html:43
 #: manage/templates/manage/manufacturers/no_manufacturers.html:14
@@ -2487,74 +2487,74 @@ msgstr "Czasy dostawy"
 msgid "Manufacturers"
 msgstr "Producenci"
 
-#: manage/templates/manage/base.html:71
+#: manage/templates/manage/base.html:83
 #: manage/templates/manage/payment_methods/payment_method.html:11
 msgid "Payment Methods"
 msgstr "Sposoby płatności"
 
-#: manage/templates/manage/base.html:72
+#: manage/templates/manage/base.html:84
 msgid "Preferences"
 msgstr "Ustawienia"
 
-#: manage/templates/manage/base.html:73
+#: manage/templates/manage/base.html:85
 #: manage/templates/manage/shipping_methods/no_shipping_methods.html:15
 #: manage/templates/manage/shipping_methods/shipping_method.html:11
 msgid "Shipping Methods"
 msgstr "Sposoby wysyłki"
 
-#: manage/templates/manage/base.html:74
+#: manage/templates/manage/base.html:86
 #: manage/templates/manage/product_taxes/tax.html:10
 #: manage/templates/manage/product_taxes/tax.html:32
 msgid "Product Taxes"
 msgstr "Podatki dla produktów"
 
-#: manage/templates/manage/base.html:75
+#: manage/templates/manage/base.html:87
 #: manage/templates/manage/customer_taxes/customer_tax.html:11
 #: manage/templates/manage/customer_taxes/customer_tax.html:30
 msgid "Customer Taxes"
 msgstr "Podatki wg. krajów"
 
-#: manage/templates/manage/base.html:81
+#: manage/templates/manage/base.html:93
 msgid "Catalog"
 msgstr "Katalog"
 
-#: manage/templates/manage/base.html:86
+#: manage/templates/manage/base.html:98
 msgid "Products Overview"
 msgstr "Przegąd Produktów"
 
-#: manage/templates/manage/base.html:95
+#: manage/templates/manage/base.html:107
 #: manage/templates/manage/properties/tabs/_property_groups.html:33
 #: manage/templates/manage/property_groups/property_group.html:11
 #: manage/templates/manage/property_groups/property_group.html:70
 msgid "Property Groups"
 msgstr "Grupy Cech"
 
-#: manage/templates/manage/base.html:103
+#: manage/templates/manage/base.html:115
 #: manage/templates/manage/pages/page.html:11
 #: manage/templates/manage/pages/page.html:47
 msgid "Pages"
 msgstr "Strony"
 
-#: manage/templates/manage/base.html:104
+#: manage/templates/manage/base.html:116
 #: manage/templates/manage/static_blocks/static_block.html:11
 msgid "Static blocks"
 msgstr "Bloki statyczne"
 
-#: manage/templates/manage/base.html:109 manage/templates/manage/base.html:113
+#: manage/templates/manage/base.html:121 manage/templates/manage/base.html:125
 #: manage/templates/manage/customers/customer.html:10
 #: manage/templates/manage/customers/customer.html:86
 #: manage/templates/manage/customers/customer_list.html:82
 msgid "Customers"
 msgstr "Klienci"
 
-#: manage/templates/manage/base.html:112
+#: manage/templates/manage/base.html:124
 #: manage/templates/manage/carts/cart.html:10
 #: manage/templates/manage/carts/cart.html:77
 #: manage/templates/manage/carts/cart_list.html:74
 msgid "Carts"
 msgstr "Koszyki"
 
-#: manage/templates/manage/base.html:114
+#: manage/templates/manage/base.html:126
 #: manage/templates/manage/customers/customer_list.html:116
 #: manage/templates/manage/customers/tabs/_data.html:120
 #: manage/templates/manage/dashboard/tiles/orders_per_day.html:51
@@ -2565,82 +2565,102 @@ msgstr "Koszyki"
 msgid "Orders"
 msgstr "Zamówienia"
 
-#: manage/templates/manage/base.html:115
+#: manage/templates/manage/base.html:127
 #: manage/templates/manage/reviews/review.html:10
 #: manage/templates/manage/reviews/review.html:60
 #: manage/templates/manage/reviews/review_list.html:56
 msgid "Reviews"
 msgstr "Opinie"
 
-#: manage/templates/manage/base.html:120
+#: manage/templates/manage/base.html:132
 msgid "Marketing"
 msgstr "Marketing"
 
-#: manage/templates/manage/base.html:123
+#: manage/templates/manage/base.html:135
 #: manage/templates/manage/featured/featured.html:10
 msgid "Featured"
 msgstr "Polecane"
 
-#: manage/templates/manage/base.html:124
+#: manage/templates/manage/base.html:136
 #: portlet/templatetags/lfs_portlets_tags.py:105
 msgid "Topseller"
 msgstr "Bestseller"
 
-#: manage/templates/manage/base.html:125
+#: manage/templates/manage/base.html:137
 #: manage/templates/manage/voucher/delete_voucher_group.html:22
 #: manage/templates/manage/voucher/voucher_group.html:75
 msgid "Vouchers"
 msgstr "Kupony"
 
-#: manage/templates/manage/base.html:126
+#: manage/templates/manage/base.html:138
 #: manage/templates/manage/discounts/discount.html:11
 #: manage/templates/manage/discounts/discount.html:44
 msgid "Discounts"
 msgstr "Rabaty"
 
-#: manage/templates/manage/base.html:127
+#: manage/templates/manage/base.html:139
 #: manage/templates/manage/review_mails/review_mails.html:11
 #: manage/templates/manage/review_mails/review_mails.html:21
 msgid "Rating Mails"
 msgstr "E-maile z oceną"
 
-#: manage/templates/manage/base.html:132
+#: manage/templates/manage/base.html:144
 msgid "Utils"
 msgstr "Narzędzia"
 
-#: manage/templates/manage/base.html:135
+#: manage/templates/manage/base.html:147
 msgid "Miscellaneous"
 msgstr "Inne ustawienia"
 
-#: manage/templates/manage/base.html:136
+#: manage/templates/manage/base.html:148
 msgid "Environment"
 msgstr "Środowisko"
 
-#: manage/templates/manage/base.html:145
+#: manage/templates/manage/base.html:157
 msgid "Help"
 msgstr "Pomoc"
 
-#: manage/templates/manage/base.html:154
+#: manage/templates/manage/base.html:163
+#: manage/templates/manage/products/tabs/_data.html:477
+msgid "Appearance"
+msgstr "Sposób prezentacji"
+
+#: manage/templates/manage/base.html:164
+msgctxt "colour mode"
+msgid "Light"
+msgstr "Jasny"
+
+#: manage/templates/manage/base.html:165
+msgctxt "colour mode"
+msgid "Dark"
+msgstr "Ciemny"
+
+#: manage/templates/manage/base.html:166
+msgctxt "colour mode"
+msgid "System"
+msgstr "Systemowy"
+
+#: manage/templates/manage/base.html:171
 msgid "Logout"
 msgstr "Wyloguj się"
 
-#: manage/templates/manage/base.html:175
+#: manage/templates/manage/base.html:192
 msgid "by"
 msgstr "autorzy:"
 
-#: manage/templates/manage/base.html:175
+#: manage/templates/manage/base.html:192
 msgid "and contributors"
 msgstr "i współtwórcy"
 
-#: manage/templates/manage/base.html:175
+#: manage/templates/manage/base.html:192
 msgid "All rights reserved"
 msgstr "Wszystkie prawa zastrzeżone"
 
-#: manage/templates/manage/base.html:176
+#: manage/templates/manage/base.html:193
 msgid "Distributed under the"
 msgstr "Dystrybuowany na zasadach"
 
-#: manage/templates/manage/base.html:176
+#: manage/templates/manage/base.html:193
 msgid "BSD-License"
 msgstr "Licencji BSD"
 
@@ -4240,10 +4260,6 @@ msgstr "Pole z ilością"
 #: manage/templates/manage/products/tabs/_data.html:369
 msgid "Base price"
 msgstr "Cena bazowa"
-
-#: manage/templates/manage/products/tabs/_data.html:477
-msgid "Appearance"
-msgstr "Sposób prezentacji"
 
 #: manage/templates/manage/products/tabs/_data.html:528
 #: manage/templates/manage/products/tabs/_seo.html:99

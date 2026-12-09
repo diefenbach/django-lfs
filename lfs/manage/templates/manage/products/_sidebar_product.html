@@ -3,7 +3,7 @@
 opened, except for the base product of the open variant, whose variants come with the page.{% endcomment %}
 <div class="list-group-item p-0">
     <div class="d-flex justify-content-between align-items-center p-3 {% if p.id == product.id %}bg-primary text-white{% endif %}"{% if p.id == product.id %} id="active-product"{% endif %}>
-        <a class="d-flex align-items-center flex-grow-1 text-decoration-none {% if p.id == product.id %}text-white{% else %}text-dark{% endif %}"
+        <a class="d-flex align-items-center flex-grow-1 text-decoration-none {% if p.id == product.id %}text-white{% else %}text-body{% endif %}"
            href="{% url 'lfs_manage_product_data' p.id %}?q={{ search_query }}">
             <i class="bi {% if p.is_standard %}bi-box{% elif p.is_product_with_variants %}bi-collection{% elif p.sub_type == '3' %}bi-gear{% else %}bi-box{% endif %} me-2"></i>
             {{ p.get_name }}
@@ -12,7 +12,7 @@ opened, except for the base product of the open variant, whose variants come wit
             <div class="d-flex align-items-center ms-2">
                 <span class="badge bg-secondary me-2">{{ p.variant_count }}</span>
                 <button type="button"
-                        class="variant-toggle btn btn-sm p-0 border-0 bg-transparent {% if p.id == product.id %}text-white{% else %}text-dark{% endif %}"
+                        class="variant-toggle btn btn-sm p-0 border-0 bg-transparent {% if p.id == product.id %}text-white{% else %}text-body{% endif %}"
                         data-bs-toggle="collapse"
                         data-bs-target="#variants-{{ p.id }}"
                         aria-expanded="{% if p.id == product.parent_id %}true{% else %}false{% endif %}"
