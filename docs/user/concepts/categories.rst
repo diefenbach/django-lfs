@@ -47,6 +47,11 @@ again.
 The page of a manufacturer loads its products the same way. So do the search results, with as many products on a page
 as the shop's format sets for categories; their address stays that of the search, so a reload starts at the top.
 
+The search results come by relevance until the visitor chooses a sorting: first the products whose name contains the
+search term, then those that match only elsewhere (descriptions, manufacturer, manufacturer's SKU); within both,
+deliverable products before not deliverable ones, and otherwise the shop's default sorting. "Relevance" in the
+sorting of the search page goes back to this order.
+
 Please see the description of the :doc:`Category Management Interface </user/management/catalog/categories>`
 in order to see more details of the information categories provide.
 

@@ -84,6 +84,23 @@ msgstr ""
 "stattdessen mit ``lfs.catalog.units.unit_names()``. Die Produkte werden "
 "beim Upgrade nicht verändert."
 
+#, python-format, python-brace-format
+msgid ""
+"The search orders its results by relevance until the customer chooses a "
+"sorting: products whose name contains the search term first, deliverable "
+"before not deliverable products, then ``LFS_PRODUCTS_SORTING``. A theme that "
+"overrides ``lfs/search/search_results.html`` or ``lfs/catalog/sorting.html`` "
+"gets the \"Relevance\" entry of the sorting select only with ``{% sorting "
+"relevance=True %}`` and the ``relevance`` option of the new ``sorting.html``."
+msgstr ""
+"Die Suche ordnet ihre Ergebnisse nach Relevanz, bis der Kunde eine Sortierung "
+"wählt: zuerst Produkte, deren Name den Suchbegriff enthält, lieferbare vor "
+"nicht lieferbaren Produkten, dann ``LFS_PRODUCTS_SORTING``. Ein Theme, das "
+"``lfs/search/search_results.html`` oder ``lfs/catalog/sorting.html`` "
+"überschreibt, bekommt den Eintrag \"Relevanz\" der Sortierauswahl nur mit "
+"``{% sorting relevance=True %}`` und der Option ``relevance`` der neuen "
+"``sorting.html``."
+
 msgid "Upgrading from 1.11.0 to 1.12.0"
 msgstr "Upgrade von 1.11.0 auf 1.12.0"
 

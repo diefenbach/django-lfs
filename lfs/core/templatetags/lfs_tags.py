@@ -20,6 +20,7 @@ import lfs.core.utils
 from lfs.catalog.models import Category
 from lfs.catalog.settings import CATEGORY_VARIANT_CHEAPEST_PRICES
 from lfs.catalog.settings import SORTING_MAP
+from lfs.theme.navigation import NavCategory, get_category_tree
 from lfs.catalog.models import Product
 from lfs.core.models import Action
 from lfs.manufacturer.models import Manufacturer
@@ -70,6 +71,17 @@ def category_tree(context):
         "category_tree": ct.get_category_tree(),
         "request": request,
     }
+
+
+@register.simple_tag
+def top_categories() -> list[NavCategory]:
+    """The top-level categories of the shop's menu, in their order, for a theme's own markup (e.g. category tiles).
+
+    They come from the cached category tree of the navigation (``lfs.theme.navigation``), so the tag needs no query
+    once the tree is cached and leaves out what the menu leaves out (categories excluded from the navigation). Each
+    entry has ``id``, ``name``, ``url``, ``image`` (URL of the 60x60 thumbnail, or None) and ``children``.
+    """
+    return get_category_tree()["categories"]
 
 
 @register.inclusion_tag("lfs/catalog/category_tree_children.html", takes_context=True)
@@ -146,15 +158,19 @@ def shipping(context, variant):
 
 
 @register.inclusion_tag("lfs/catalog/sorting.html", takes_context=True)
-def sorting(context):
-    """ """
+def sorting(context, relevance: bool = False) -> dict:
+    """The sorting select: the sortings of ``SORTING_MAP`` and the customer's current one.
+
+    With ``relevance`` (the search) it offers "Relevance" first, selected while the customer has chosen no sorting;
+    choosing it removes the customer's sorting.
+    """
     request = context.get("request")
     sorting = request.session.get("sorting")
     # prepare list of available sort options, sorted by SORTING_MAP_ORDER
     sort_options = []
     for item in SORTING_MAP:
         sort_options.append(item)
-    return {"current": sorting, "sort_options": sort_options}
+    return {"current": sorting, "sort_options": sort_options, "relevance": relevance}
 
 
 @register.inclusion_tag("lfs/catalog/breadcrumbs.html", takes_context=True)

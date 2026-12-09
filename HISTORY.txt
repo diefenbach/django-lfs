@@ -16,12 +16,18 @@ Added
   cannot be deleted, and the tab says how many products use it. The product forms offer this one list for the price
   unit, the quantity field unit, the base price unit and the packing unit, and a product keeps a unit that is no longer
   in the list.
+* Template tag ``{% top_categories as categories %}`` (``lfs_tags``): the top-level categories of the shop's menu with
+  name, URL and image, from the cached navigation tree, for a theme's category tiles on pages that show nothing else.
 
 Changed
 
 * The settings ``LFS_UNITS``, ``LFS_PRICE_UNITS``, ``LFS_BASE_PRICE_UNITS`` and ``LFS_PACKING_UNITS`` are removed; a
   migration takes over their values once as the shop's units, followed by every other unit the products use (see the
   upgrade notes).
+* The search orders its results by relevance until the customer chooses a sorting: products whose name contains the
+  search term first, then those that match only in other texts; within both, deliverable products before not
+  deliverable ones, then the shop's default sorting. The sorting of the search page offers "Relevance" to go back to
+  this order.
 
 Fixed
 

@@ -365,3 +365,29 @@ class TestOtherTags:
         assert whole["lfs_form"] is form and whole["lfs_form_is_form"] is True
         single = lfs_tags.lfs_form(Context({}), form["name"])
         assert [f.name for f in single["lfs_form"]] == ["name"] and single["lfs_form_is_form"] is False
+
+
+class TestTopCategories:
+    """``{% top_categories as categories %}`` gives a theme the top-level categories of the menu, e.g. for tiles."""
+
+    TILES = (
+        "{% top_categories as categories %}"
+        "{% for c in categories %}[{{ c.name }}|{{ c.url }}|{{ c.image|default:'-' }}]{% endfor %}"
+    )
+
+    def test_lists_the_top_level_categories_of_the_menu_in_their_order(self):
+        fences = Category.objects.create(name="Fences", slug="fences", position=20, image="images/fence.jpg")
+        Category.objects.create(name="Slats", slug="slats", parent=fences)
+        Category.objects.create(name="Boards", slug="boards", position=10)
+        Category.objects.create(name="Internal", slug="internal", position=5, exclude_from_navigation=True)
+
+        assert render(self.TILES) == (
+            "[Boards|/category-boards/|-][Fences|/category-fences/|/media/images/fence.60x60.jpg]"
+        )
+
+    def test_takes_them_from_the_cached_menu_without_queries(self, django_assert_num_queries):
+        Category.objects.create(name="Boards", slug="boards")
+        render(self.TILES)
+
+        with django_assert_num_queries(0):
+            assert render(self.TILES) == "[Boards|/category-boards/|-]"

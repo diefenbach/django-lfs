@@ -25,6 +25,12 @@ Upgrading from 1.13.0
    from ``lfs.catalog.models`` reads the units with ``lfs.catalog.units.unit_names()`` instead. Products are not
    changed by the upgrade.
 
+#. The search orders its results by relevance until the customer chooses a sorting: products whose name contains the
+   search term first, deliverable before not deliverable products, then ``LFS_PRODUCTS_SORTING``. A theme that
+   overrides ``lfs/search/search_results.html`` or ``lfs/catalog/sorting.html`` gets the "Relevance" entry of the
+   sorting select only with ``{% sorting relevance=True %}`` and the ``relevance`` option of the new
+   ``sorting.html``.
+
 Upgrading from 1.11.0 to 1.12.0
 ===============================
 
