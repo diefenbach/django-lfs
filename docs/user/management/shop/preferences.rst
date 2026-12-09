@@ -20,6 +20,7 @@ The preferences have these tabs, from left to right:
 * :ref:`Order Numbers <preferences_order_numbers>`
 * :ref:`SEO <preferences_seo>`
 * :ref:`Portlets <preferences_portlets>`
+* :ref:`Units <preferences_units>`
 * ``Carousel``, only with the add-on :doc:`lfs-carousel </addons/carousel>`
 
 On all tabs, ``Save`` and ``Cancel`` appear at the bottom of the screen as soon as you change a field: ``Save``
@@ -223,3 +224,34 @@ This tab is used to assign :term:`portlets` to the shop. Categories, products an
 block them.
 
 To add, edit, delete and sort portlets see :ref:`Managing portlets <portlets_concepts_manage>`.
+
+.. _preferences_units:
+
+.. index:: Units
+
+.. rst-class:: lfs-tab
+
+Units tab
+---------
+
+This tab holds the units of the shop, such as ``pcs.``, ``Paket``, ``qm`` or ``lfm``. The product forms offer them, in
+the order of this list, for the price unit, the quantity field unit, the packing unit and the base price unit of a
+product.
+
+Add
+    Type the name into the empty field below the list and click ``Add`` (or press Enter). The new unit appears at
+    the end of the list, marked ``New``.
+
+Rename
+    Change the name in its field. Saving renames the unit in all products that use it as well.
+
+Reorder
+    Drag a unit by its handle to another place, or focus the handle and press Alt+Arrow up or down.
+
+Delete
+    Click the trash button of a unit; it is marked ``Will be removed`` until you click the button again. A unit that
+    products still use cannot be deleted: saving is refused with the number of these products, and nothing is
+    changed. Choose another unit for these products first.
+
+``Save`` stores all changes of the list at once; ``Cancel`` discards them. Each name can be used only once and can
+have at most 20 characters.
