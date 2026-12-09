@@ -20,6 +20,7 @@ import lfs.core.utils
 from lfs.catalog.models import Category
 from lfs.catalog.settings import CATEGORY_VARIANT_CHEAPEST_PRICES
 from lfs.catalog.settings import SORTING_MAP
+from lfs.theme.navigation import NavCategory, get_category_tree
 from lfs.catalog.models import Product
 from lfs.core.models import Action
 from lfs.manufacturer.models import Manufacturer
@@ -70,6 +71,17 @@ def category_tree(context):
         "category_tree": ct.get_category_tree(),
         "request": request,
     }
+
+
+@register.simple_tag
+def top_categories() -> list[NavCategory]:
+    """The top-level categories of the shop's menu, in their order, for a theme's own markup (e.g. category tiles).
+
+    They come from the cached category tree of the navigation (``lfs.theme.navigation``), so the tag needs no query
+    once the tree is cached and leaves out what the menu leaves out (categories excluded from the navigation). Each
+    entry has ``id``, ``name``, ``url``, ``image`` (URL of the 60x60 thumbnail, or None) and ``children``.
+    """
+    return get_category_tree()["categories"]
 
 
 @register.inclusion_tag("lfs/catalog/category_tree_children.html", takes_context=True)
