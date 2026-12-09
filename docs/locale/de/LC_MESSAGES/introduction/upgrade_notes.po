@@ -29,8 +29,8 @@ msgstr ""
 "auf eine neuere Version aktualisieren. Die vollständige Liste der Änderungen "
 "steht in den :doc:`release_notes`."
 
-msgid "Upgrading from 1.13.0"
-msgstr "Upgrade von 1.13.0"
+msgid "Upgrading from 1.13.0 to 1.14.0"
+msgstr "Upgrade von 1.13.0 auf 1.14.0"
 
 msgid ""
 "The template ``manage/shop/shop.html`` gets the tabs of the Shop settings "
