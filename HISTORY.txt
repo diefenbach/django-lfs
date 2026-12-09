@@ -20,7 +20,8 @@ Added
 Changed
 
 * The settings ``LFS_UNITS``, ``LFS_PRICE_UNITS``, ``LFS_BASE_PRICE_UNITS`` and ``LFS_PACKING_UNITS`` are removed; a
-  migration takes over their values once as the shop's units (see the upgrade notes).
+  migration takes over their values once as the shop's units, followed by every other unit the products use (see the
+  upgrade notes).
 
 Fixed
 

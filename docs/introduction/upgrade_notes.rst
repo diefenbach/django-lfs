@@ -19,8 +19,8 @@ Upgrading from 1.13.0
    (:ref:`preferences_units`). The settings ``LFS_UNITS``, ``LFS_PRICE_UNITS``, ``LFS_BASE_PRICE_UNITS`` and
    ``LFS_PACKING_UNITS`` are no longer read. The migration ``catalog.0018_seed_units`` takes over their values once,
    in this order and without duplicates (LFS's former default ``l``, ``m``, ``qm``, ``cm``, ``lfm``, ``kg``,
-   ``pcs.`` for a setting the shop did not set), so run ``migrate`` while the settings are still in place, then
-   remove them. The product forms offer one list for all four unit fields; a product keeps a unit that is not in the
+   ``pcs.`` for a setting the shop did not set), followed by every other unit the products use in one of their four
+   unit fields, sorted by name; so run ``migrate`` while the settings are still in place, then remove them. The product forms offer one list for all four unit fields; a product keeps a unit that is not in the
    list. Code that imported ``LFS_UNITS``, ``LFS_PRICE_UNITS``, ``LFS_BASE_PRICE_UNITS`` or ``LFS_PACKING_UNITS``
    from ``lfs.catalog.models`` reads the units with ``lfs.catalog.units.unit_names()`` instead. Products are not
    changed by the upgrade.

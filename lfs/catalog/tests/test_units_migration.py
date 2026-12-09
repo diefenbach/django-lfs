@@ -6,7 +6,7 @@ import importlib
 import pytest
 from django.apps import apps
 
-from lfs.catalog.models import Unit
+from lfs.catalog.models import Product, Unit
 from lfs.catalog.units import unit_names
 
 pytestmark = pytest.mark.django_db
@@ -42,6 +42,18 @@ def test_a_shop_without_the_settings_gets_lfs_former_default_units(settings):
     seed_units(apps, None)
 
     assert unit_names() == ["l", "m", "qm", "cm", "lfm", "kg", "pcs."]
+
+
+@pytest.mark.usefixtures("shop")
+def test_adds_the_units_products_use_that_are_not_in_the_settings_after_them(settings):
+    settings.LFS_UNITS = ["Stück", "Paket"]
+    settings.LFS_PRICE_UNITS = settings.LFS_BASE_PRICE_UNITS = settings.LFS_PACKING_UNITS = []
+    Product.objects.create(name="a", slug="a", unit="Stück", price_unit="lfm", packing_unit_unit="Paket(e)")
+    Product.objects.create(name="b", slug="b", base_price_unit="Gebinde", unit="lfm")
+
+    seed_units(apps, None)
+
+    assert unit_names() == ["Stück", "Paket", "Gebinde", "Paket(e)", "lfm"]
 
 
 def test_leaves_units_that_are_already_there_alone(settings):
