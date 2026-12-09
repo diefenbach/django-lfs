@@ -1,0 +1,275 @@
+// Dark mode (data-bs-theme="dark" on <html>, set in base.html). Bootstrap switches its own colours; the pine of the
+// management (_palette.scss) is too dark on a dark page, so buttons, active states and charts take a lighter pine and
+// links a light one. Bootstrap compiles the primary colour into its components, so each gets it here again.
+// Third-party widgets (Tom Select, flatpickr) bring fixed light colours and follow below.
+
+$dark-pine: #2f7d6d;         // buttons, active items, chart bars: white text 4.9:1, 3.1:1 on the page
+$dark-pine-hover: #3a8f7e;
+$dark-pine-rgb: 47, 125, 109;
+$dark-link: #6fc2ae;         // links and accented text: 7.3:1 on the page
+$dark-link-hover: #8fd0bf;
+$dark-link-rgb: 111, 194, 174;
+
+[data-bs-theme="dark"] {
+    --bs-primary: #{$dark-pine};
+    --bs-primary-rgb: #{$dark-pine-rgb};
+    --bs-primary-text-emphasis: #{$dark-link-hover};
+    --bs-primary-bg-subtle: #16332d;
+    --bs-primary-border-subtle: #24564c;
+    --bs-info: #{$dark-pine};
+    --bs-info-rgb: #{$dark-pine-rgb};
+    --bs-info-text-emphasis: #{$dark-link-hover};
+    --bs-info-bg-subtle: #16332d;
+    --bs-info-border-subtle: #24564c;
+    --bs-link-color: #{$dark-link};
+    --bs-link-color-rgb: #{$dark-link-rgb};
+    --bs-link-hover-color: #{$dark-link-hover};
+    --bs-link-hover-color-rgb: 143, 208, 191;
+    --bs-focus-ring-color: #{rgba($dark-link, 0.3)};
+
+    // Text in the primary colour (badges on a subtle background, icons) in the light pine.
+    .text-primary,
+    .text-info,
+    .link-primary {
+        color: #{$dark-link} !important;
+    }
+
+    .btn-primary,
+    .btn-info {
+        --bs-btn-color: #fff;
+        --bs-btn-bg: #{$dark-pine};
+        --bs-btn-border-color: #{$dark-pine};
+        --bs-btn-hover-color: #fff;
+        --bs-btn-hover-bg: #{$dark-pine-hover};
+        --bs-btn-hover-border-color: #{$dark-pine-hover};
+        --bs-btn-focus-shadow-rgb: #{$dark-link-rgb};
+        --bs-btn-active-color: #fff;
+        --bs-btn-active-bg: #{$dark-pine-hover};
+        --bs-btn-active-border-color: #{$dark-pine-hover};
+        --bs-btn-disabled-color: #fff;
+        --bs-btn-disabled-bg: #{$dark-pine};
+        --bs-btn-disabled-border-color: #{$dark-pine};
+    }
+
+    .btn-outline-primary,
+    .btn-outline-info {
+        --bs-btn-color: #{$dark-link};
+        --bs-btn-border-color: #{$dark-link};
+        --bs-btn-hover-color: #fff;
+        --bs-btn-hover-bg: #{$dark-pine};
+        --bs-btn-hover-border-color: #{$dark-pine};
+        --bs-btn-focus-shadow-rgb: #{$dark-link-rgb};
+        --bs-btn-active-color: #fff;
+        --bs-btn-active-bg: #{$dark-pine};
+        --bs-btn-active-border-color: #{$dark-pine};
+        --bs-btn-disabled-color: #{$dark-link};
+        --bs-btn-disabled-border-color: #{$dark-link};
+    }
+
+    // The header's menus are light text on pine; Bootstrap's dark dropdowns would mark the active item in dark pine.
+    .dropdown-menu {
+        --bs-dropdown-link-active-bg: #{$dark-pine};
+    }
+
+    .nav-pills {
+        --bs-nav-pills-link-active-bg: #{$dark-pine};
+    }
+
+    .pagination {
+        --bs-pagination-active-bg: #{$dark-pine};
+        --bs-pagination-active-border-color: #{$dark-pine};
+        --bs-pagination-focus-box-shadow: 0 0 0 0.25rem rgba($dark-link, 0.3);
+    }
+
+    .list-group {
+        --bs-list-group-active-bg: #{$dark-pine};
+        --bs-list-group-active-border-color: #{$dark-pine};
+    }
+
+    .progress,
+    .progress-stacked {
+        --bs-progress-bar-bg: #{$dark-pine};
+    }
+
+    .form-control:focus,
+    .form-select:focus,
+    .form-check-input:focus {
+        border-color: #{$dark-link};
+        box-shadow: 0 0 0 0.25rem rgba($dark-link, 0.3);
+    }
+
+    .form-check-input:checked {
+        background-color: #{$dark-pine};
+        border-color: #{$dark-pine};
+    }
+
+    .form-check-input[type="checkbox"]:indeterminate {
+        background-color: #{$dark-pine};
+        border-color: #{$dark-pine};
+    }
+
+    .form-switch .form-check-input:focus:not(:checked) {
+        --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%236fc2ae'/%3e%3c/svg%3e");
+    }
+
+    .btn-close {
+        --bs-btn-close-focus-shadow: 0 0 0 0.25rem rgba($dark-link, 0.3);
+    }
+
+    .accordion {
+        --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem rgba($dark-link, 0.3);
+    }
+
+    // A light table head (Bootstrap keeps .table-light light in dark mode).
+    .table-light {
+        --bs-table-color: var(--bs-emphasis-color);
+        --bs-table-bg: var(--bs-tertiary-bg);
+        --bs-table-border-color: var(--bs-border-color);
+        --bs-table-striped-bg: var(--bs-secondary-bg);
+        --bs-table-hover-bg: var(--bs-secondary-bg);
+        color: var(--bs-table-color);
+        border-color: var(--bs-table-border-color);
+    }
+
+    // A highlighted row (Bootstrap mixes .table-primary from the light pine).
+    .table-primary {
+        --bs-table-color: var(--bs-emphasis-color);
+        --bs-table-bg: var(--bs-primary-bg-subtle);
+        --bs-table-border-color: var(--bs-primary-border-subtle);
+        --bs-table-striped-bg: var(--bs-primary-bg-subtle);
+        --bs-table-hover-bg: var(--bs-primary-border-subtle);
+        color: var(--bs-table-color);
+        border-color: var(--bs-table-border-color);
+    }
+
+    // The floating save pill casts a darker shadow.
+    .lfs-action-bar {
+        box-shadow: 0 0.6rem 1.6rem rgba(0, 0, 0, 0.5);
+    }
+
+    // Tom Select: its Bootstrap theme fixes dark text and light chips.
+    .ts-control,
+    .ts-control input,
+    .ts-dropdown {
+        color: var(--bs-body-color);
+    }
+
+    .ts-wrapper.multi .ts-control > div {
+        background: var(--bs-secondary-bg);
+        color: var(--bs-body-color);
+        border-color: var(--bs-border-color);
+    }
+
+    .ts-wrapper.multi .ts-control > div.active {
+        background: #{$dark-pine};
+        color: #fff;
+    }
+
+    .ts-wrapper.plugin-remove_button:not(.rtl) .item .remove {
+        border-left-color: var(--bs-border-color);
+    }
+
+    .ts-wrapper .dropdown-header-close {
+        color: var(--bs-body-color);
+    }
+
+    .ts-dropdown .create {
+        color: var(--bs-secondary-color);
+    }
+
+    .ts-dropdown [data-selectable] .highlight {
+        background: rgba(242, 194, 48, 0.35);
+    }
+
+    .ts-wrapper.focus .ts-control {
+        border-color: #{$dark-link};
+        box-shadow: 0 0 0 0.25rem rgba($dark-link, 0.3);
+    }
+
+    // flatpickr's calendar is white with dark text.
+    .flatpickr-calendar {
+        background: var(--bs-tertiary-bg);
+        box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.5);
+
+        &.arrowTop::after {
+            border-bottom-color: var(--bs-tertiary-bg);
+        }
+
+        &.arrowBottom::after {
+            border-top-color: var(--bs-tertiary-bg);
+        }
+    }
+
+    .flatpickr-months .flatpickr-month,
+    .flatpickr-months .flatpickr-prev-month,
+    .flatpickr-months .flatpickr-next-month,
+    .flatpickr-current-month .flatpickr-monthDropdown-months,
+    .flatpickr-current-month input.cur-year,
+    span.flatpickr-weekday,
+    .flatpickr-time input,
+    .flatpickr-time .flatpickr-am-pm,
+    .flatpickr-time .flatpickr-time-separator {
+        color: var(--bs-body-color);
+        fill: var(--bs-body-color);
+        background: transparent;
+    }
+
+    .flatpickr-current-month .flatpickr-monthDropdown-months option {
+        background: var(--bs-tertiary-bg);
+    }
+
+    .flatpickr-months .flatpickr-prev-month svg,
+    .flatpickr-months .flatpickr-next-month svg {
+        fill: var(--bs-body-color);
+    }
+
+    .flatpickr-day {
+        color: var(--bs-body-color);
+
+        &:hover,
+        &:focus,
+        &.inRange {
+            background: var(--bs-secondary-bg);
+            border-color: var(--bs-secondary-bg);
+        }
+
+        &.today {
+            border-color: #{$dark-link};
+        }
+
+        &.selected,
+        &.selected:hover,
+        &.startRange,
+        &.endRange {
+            background: #{$dark-pine};
+            border-color: #{$dark-pine};
+            color: #fff;
+        }
+
+        &.prevMonthDay,
+        &.nextMonthDay,
+        &.flatpickr-disabled,
+        &.flatpickr-disabled:hover {
+            color: var(--bs-tertiary-color);
+        }
+    }
+
+    .flatpickr-time {
+        border-top-color: var(--bs-border-color);
+
+        input:hover,
+        input:focus,
+        .flatpickr-am-pm:hover,
+        .flatpickr-am-pm:focus {
+            background: var(--bs-secondary-bg);
+        }
+    }
+
+    .numInputWrapper span.arrowUp::after {
+        border-bottom-color: var(--bs-body-color);
+    }
+
+    .numInputWrapper span.arrowDown::after {
+        border-top-color: var(--bs-body-color);
+    }
+}

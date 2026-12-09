@@ -71,6 +71,12 @@ function flatpickrLocale() {
     return flatpickr.l10ns[language] ? language : 'default';
 }
 
+// Every text editor of the page, also those of add-ons, in the page's colour mode (set in base.html before this
+// script runs); a switch of the mode takes effect on the next load.
+if (document.documentElement.getAttribute('data-bs-theme') === 'dark') {
+    tinymce.overrideDefaults({skin: 'oxide-dark', content_css: 'dark'});
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     // The formats of the active language (base.html), in which Django renders the fields and reads them back.
     const formats = document.documentElement.dataset;

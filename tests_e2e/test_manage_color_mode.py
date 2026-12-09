@@ -1,8 +1,11 @@
 """The management's colour mode: it follows the system's light or dark mode until the manager picks Light or Dark in
 the user menu, keeps that choice in the browser across pages and reloads, is set before the page first paints (no
-light flash on a dark page)."""
+light flash on a dark page), keeps buttons and links readable in dark mode, and gives the text editors their dark
+skin."""
 
 from playwright.sync_api import Page, expect
+
+from lfs.catalog.models import Category
 
 
 def theme(page: Page) -> str | None:
@@ -115,3 +118,63 @@ def test_the_mode_is_set_before_the_page_paints(manager_page: Page, shop) -> Non
 
     assert manager_page.evaluate("window.themeWhenBodyAppeared") == "dark"
 
+
+def contrast(page: Page, foreground: str, background: str) -> float:
+    """The WCAG contrast ratio of two computed CSS colours."""
+    return page.evaluate(
+        """([a, b]) => {
+            const luminance = (colour) => {
+                const [r, g, b] = colour.match(/[\\d.]+/g).slice(0, 3).map((v) => {
+                    v = Number(v) / 255;
+                    return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+                });
+                return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            };
+            const [x, y] = [luminance(a), luminance(b)];
+            return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+        }""",
+        [foreground, background],
+    )
+
+
+def test_buttons_and_links_stay_readable_in_dark_mode(manager_page: Page, shop) -> None:
+    manager_page.emulate_media(color_scheme="dark")
+    manager_page.goto("/manage/dashboard/")
+    assert theme(manager_page) == "dark"
+    colours = manager_page.evaluate(
+        """() => {
+            const button = document.createElement('button');
+            button.className = 'btn btn-primary';
+            button.textContent = 'Save';
+            const link = document.createElement('a');
+            link.href = '#';
+            link.textContent = 'Products';
+            const container = document.querySelector('.container-fluid');
+            container.append(button, link);
+            const style = (element) => getComputedStyle(element);
+            return {
+                page: style(document.body).backgroundColor,
+                buttonText: style(button).color,
+                buttonBackground: style(button).backgroundColor,
+                link: style(link).color,
+            };
+        }"""
+    )
+
+    # Text 4.5:1 (WCAG AA); the button itself 3:1 against the page, as a control.
+    assert contrast(manager_page, colours["buttonText"], colours["buttonBackground"]) >= 4.5
+    assert contrast(manager_page, colours["buttonBackground"], colours["page"]) >= 3
+    assert contrast(manager_page, colours["link"], colours["page"]) >= 4.5
+
+
+def test_text_editors_take_the_dark_skin_in_dark_mode(manager_page: Page, shop) -> None:
+    decking = Category.objects.create(name="Decking", slug="decking", description="<p>Hard wood.</p>")
+    manager_page.emulate_media(color_scheme="dark")
+    manager_page.goto(f"/manage/category/{decking.id}/data")
+    manager_page.wait_for_function("tinymce.get('id_description') && tinymce.get('id_description').initialized")
+
+    assert manager_page.evaluate("tinymce.get('id_description').options.get('skin')") == "oxide-dark"
+    # The text inside the editor is light on dark as well.
+    editor_body = manager_page.frame_locator("#id_description_ifr").locator("body")
+    expect(editor_body).to_have_text("Hard wood.")
+    assert manager_page.evaluate("tinymce.get('id_description').options.get('content_css')") == ["dark"]
