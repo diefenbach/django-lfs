@@ -124,3 +124,8 @@
 .lfs-manage-footer {
     background-color: palette.$manage-pine;
 }
+
+// The colour mode switch in the user menu (base.html, shared.js) marks the chosen mode with a check.
+.dropdown-item:not(.active) .lfs-theme-check {
+    visibility: hidden;
+}

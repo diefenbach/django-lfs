@@ -10,7 +10,7 @@
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #6c757d;
+  color: var(--bs-secondary-color);
   margin: 1rem 0 0.5rem;
 }
 .lfs-actions .action-group {
@@ -18,7 +18,7 @@
 }
 .lfs-actions .action-group:not(:has(.action-item)) {
   min-height: 40px;
-  border: 1px dashed #aaa;
+  border: 1px dashed var(--bs-border-color);
   border-radius: 4px;
   box-sizing: border-box;
 }
@@ -30,8 +30,8 @@
   box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
 }
 #bulk-prices-content .bulk-price-card .card-header {
-  background-color: #f8f9fa;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.125);
+  background-color: var(--bs-tertiary-bg);
+  border-bottom: 1px solid var(--bs-border-color-translucent);
 }
 #bulk-prices-content .bulk-price-card .card-header.bg-light {
   background-color: var(--bs-primary-bg-subtle) !important;
@@ -45,7 +45,7 @@
 #bulk-prices-content .bulk-price-card .card-body .form-label {
   font-size: 0.85rem;
   margin-bottom: 0.5rem;
-  color: #6c757d;
+  color: var(--bs-secondary-color);
 }
 #bulk-prices-content .bulk-price-card .card-body .input-group-text {
   min-width: 50px;
@@ -116,15 +116,15 @@
 }
 
 .level-1 > li {
-  background-color: #f8f9fa;
-  border: 1px solid #dee2e6;
+  background-color: var(--bs-tertiary-bg);
+  border: 1px solid var(--bs-border-color);
   border-radius: 6px;
   margin-bottom: 6px;
   padding: 6px 10px;
 }
 
 .level-1 > li:hover {
-  background-color: #e9ecef;
+  background-color: var(--bs-secondary-bg);
 }
 
 /* Ebene 2 - Unterpunkte */
@@ -135,15 +135,15 @@
 }
 
 .level-2 > li {
-  background-color: #ffffff;
-  border: 1px solid #ced4da;
+  background-color: var(--bs-body-bg);
+  border: 1px solid var(--bs-border-color);
   border-radius: 4px;
   margin-bottom: 3px;
   padding: 4px 10px;
 }
 
 .level-2 > li:hover {
-  background-color: #f8f9fa;
+  background-color: var(--bs-tertiary-bg);
 }
 
 /* Ebene 3 - Unter-Unterpunkte */
@@ -154,15 +154,15 @@
 }
 
 .level-3 > li {
-  background-color: #f8f9fa;
-  border: 1px solid #adb5bd;
+  background-color: var(--bs-tertiary-bg);
+  border: 1px solid var(--bs-border-color);
   border-radius: 4px;
   margin-bottom: 3px;
   padding: 4px 10px;
 }
 
 .level-3 > li:hover {
-  background-color: #e9ecef;
+  background-color: var(--bs-secondary-bg);
 }
 
 /* Ebene 4 - Unter-Unter-Unterpunkte */
@@ -173,20 +173,20 @@
 }
 
 .level-4 > li {
-  background-color: #ffffff;
-  border: 1px solid #adb5bd;
+  background-color: var(--bs-body-bg);
+  border: 1px solid var(--bs-border-color);
   border-radius: 3px;
   margin-bottom: 3px;
   padding: 4px 10px;
 }
 
 .level-4 > li:hover {
-  background-color: #f8f9fa;
+  background-color: var(--bs-tertiary-bg);
 }
 
 .drag-handle {
   margin-right: 2px;
-  color: #adb5bd;
+  color: var(--bs-tertiary-color);
   font-size: 13px;
   cursor: grab;
   user-select: none;
@@ -220,7 +220,7 @@
 }
 
 .drag-handle:hover {
-  color: #495057;
+  color: var(--bs-emphasis-color);
   cursor: grabbing;
 }
 
@@ -265,7 +265,7 @@
 .toggle-btn {
   background: none;
   border: none;
-  color: #6c757d;
+  color: var(--bs-secondary-color);
   cursor: pointer;
   font-size: 12px;
   margin-right: 0;
@@ -281,8 +281,8 @@
 }
 
 .toggle-btn:hover {
-  background-color: #e9ecef;
-  color: #495057;
+  background-color: var(--bs-secondary-bg);
+  color: var(--bs-emphasis-color);
   transform: scale(1.1);
 }
 
@@ -343,22 +343,22 @@
   padding: 1.25rem 1rem;
   text-align: center;
   cursor: pointer;
-  color: #495057;
-  background-color: #f8f9fa;
-  border: 2px dashed #adb5bd;
+  color: var(--bs-secondary-color);
+  background-color: var(--bs-tertiary-bg);
+  border: 2px dashed var(--bs-border-color);
   border-radius: var(--bs-border-radius-lg);
   transition: background-color 0.15s, border-color 0.15s;
 }
 .lfs-dropzone:hover, .lfs-dropzone.is-dragover {
-  border-color: #1b6355;
-  background-color: rgba(27, 99, 85, 0.06);
+  border-color: var(--bs-link-color);
+  background-color: rgba(var(--bs-link-color-rgb), 0.08);
 }
 .lfs-dropzone.is-dragover {
   border-style: solid;
 }
 .lfs-dropzone:has(input:focus-visible) {
-  border-color: #1b6355;
-  box-shadow: 0 0 0 0.25rem rgba(27, 99, 85, 0.25);
+  border-color: var(--bs-link-color);
+  box-shadow: 0 0 0 0.25rem rgba(var(--bs-link-color-rgb), 0.25);
 }
 .lfs-dropzone.is-invalid {
   border-color: var(--bs-form-invalid-border-color);
@@ -367,7 +367,7 @@
 .lfs-dropzone-icon {
   font-size: 2rem;
   line-height: 1;
-  color: #1b6355;
+  color: var(--bs-link-color);
 }
 
 .lfs-dropzone-files {
@@ -556,9 +556,13 @@
   background-color: #12332e;
 }
 
+.dropdown-item:not(.active) .lfs-theme-check {
+  visibility: hidden;
+}
+
 .lfs-portlets .portlet-slot-empty {
   min-height: 50px;
-  border: 1px dashed #aaa;
+  border: 1px dashed var(--bs-border-color);
   border-radius: 4px;
   box-sizing: border-box;
   display: flex;
@@ -589,7 +593,7 @@
   text-decoration: line-through;
 }
 .lfs-portlets .portlet-empty-info {
-  color: #6c757d;
+  color: var(--bs-secondary-color);
   font-size: 0.875rem;
   text-align: center;
   display: flex;
@@ -622,7 +626,7 @@
   border: 1px solid var(--bs-border-color);
   border-radius: var(--bs-border-radius);
   background: var(--bs-body-bg);
-  color: #12332e;
+  color: var(--bs-primary-text-emphasis);
   cursor: grab;
   user-select: none;
 }
@@ -634,15 +638,15 @@
   overflow-wrap: break-word;
 }
 .lfs-portlets .portlet-tile:hover {
-  border-color: #12332e;
+  border-color: var(--bs-primary);
 }
 .lfs-portlets .portlet-tile:focus-visible {
-  outline: 2px solid #12332e;
+  outline: 2px solid var(--bs-primary);
   outline-offset: 2px;
 }
 .lfs-portlets .portlet-slot .portlet-tile {
   border-style: dashed;
-  border-color: #12332e;
+  border-color: var(--bs-primary);
   margin-bottom: 0.25rem;
 }
 
@@ -885,10 +889,10 @@ tr.is-removed > td > .input-group + [data-removed-badge] {
 .search-container {
   position: sticky;
   top: 0;
-  background: white;
+  background: var(--bs-body-bg);
   z-index: 10;
   padding: 1rem 0;
-  border-bottom: 1px solid #dee2e6;
+  border-bottom: 1px solid var(--bs-border-color);
 }
 
 .loading {
@@ -899,7 +903,7 @@ tr.is-removed > td > .input-group + [data-removed-badge] {
 .no-images {
   text-align: center;
   padding: 3rem;
-  color: #6c757d;
+  color: var(--bs-secondary-color);
 }
 
 #imageBrowserModal {
