@@ -5,7 +5,7 @@
           {% if form.sub_type and product.is_product_with_variants and product.variants.exists %}data-saved-sub-type="{{ product.sub_type }}" data-type-change-confirm-url="{% url 'lfs_manage_product_type_change' product.id %}"{% endif %}>
         {% csrf_token %}
         
-        <fieldset class="mb-4 border border-dark rounded-2 px-3 py-1">
+        <fieldset class="lfs-form-section">
             <legend>{% trans "General" %}</legend>
             <div class="field mb-3">
                 {{ form.active }}
@@ -36,10 +36,6 @@
                     {% endif %}
                 </div>
             {% endif %}
-        </fieldset>
-
-        <fieldset class="mb-4 border border-dark rounded-2 px-3 py-1">
-            <legend>{% trans "Name" %}</legend>
             <div class="field mb-3">
                 <label for="{{ form.name.id_for_label }}" class="form-label">
                     {% if product.is_variant %}
@@ -65,10 +61,6 @@
                     </div>
                 </div>
             </div>
-        </fieldset>
-
-        <fieldset class="mb-4 border border-dark rounded-2 px-3 py-1">
-            <legend>{% trans "URLs" %}</legend>
             <div class="field mb-3">
                 <label for="{{ form.slug.id_for_label }}" class="form-label">
                     {{ form.slug.label }}
@@ -93,7 +85,7 @@
             </div>
         </fieldset>
 
-        <fieldset class="mb-4 border border-dark rounded-2 px-3 py-1">
+        <fieldset class="lfs-form-section">
             <legend>{% trans "Article numbers" %}</legend>
             <div class="field mb-3">
                 <label for="{{ form.sku.id_for_label }}" class="form-label">
@@ -152,7 +144,7 @@
             </div>
         </fieldset>
 
-        <fieldset class="mb-4 border border-dark rounded-2 px-3 py-1">
+        <fieldset class="lfs-form-section">
             <legend>{% trans "Prices" %}</legend>
             <div class="field mb-3">
                 <label for="{{ form.price.id_for_label }}" class="form-label">
@@ -303,7 +295,7 @@
         </fieldset>
 
         {% if product.is_configurable_product %}
-            <fieldset class="mb-4 border border-dark rounded-2 px-3 py-1">
+            <fieldset class="lfs-form-section">
                 <legend>{% trans "Price calculation" %}</legend>
                 <div class="field mb-3">
                     <div class="form-check">
@@ -329,7 +321,7 @@
         {% endif %}
 
         {% if not product.is_variant %}
-            <fieldset class="mb-4 border border-dark rounded-2 px-3 py-1">
+            <fieldset class="lfs-form-section">
                 <legend>{% trans "Quantity field" %}</legend>
                 <div class="field mb-3">
                     <label for="{{ form.unit.id_for_label }}" class="form-label">
@@ -356,7 +348,7 @@
             </fieldset>
         {% endif %}
         
-        <fieldset class="mb-4 border border-dark rounded-2 px-3 py-1">
+        <fieldset class="lfs-form-section">
             <legend>{% trans "Base price" %}</legend>
             <div class="field mb-3">
                 <label for="{{ form.active_base_price.id_for_label }}" class="form-label">
@@ -425,7 +417,7 @@
             </div>
         </fieldset>
 
-        <fieldset class="mb-4 border border-dark rounded-2 px-3 py-1">
+        <fieldset class="lfs-form-section">
             <legend>{% trans "Content" %}</legend>
             <div class="field mb-3">
                 <label for="{{ form.short_description.id_for_label }}" class="form-label">
@@ -458,7 +450,7 @@
             </div>
         </fieldset>
 
-        <fieldset class="mb-4 border border-dark rounded-2 px-3 py-1">
+        <fieldset class="lfs-form-section">
             <legend>{% trans "Appearance" %}</legend>
             <div class="field mb-3">
                 <label for="{{ form.static_block.id_for_label }}" class="form-label">

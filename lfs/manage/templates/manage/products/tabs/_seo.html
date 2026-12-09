@@ -4,8 +4,7 @@
     <form class="lfs-form-width" method="post" action="{% url 'lfs_manage_product_seo' product.id %}">
         {% csrf_token %}
 
-        <fieldset class="mb-4 border border-dark rounded-2 px-3 py-1">
-            <legend>{% trans "Meta Title" %}</legend>
+        <fieldset class="lfs-form-section">
 
             <div class="field mb-3">
                 {% if product.is_variant %}
@@ -32,10 +31,6 @@
                     </div>
                 </div>
             </div>
-        </fieldset>
-
-        <fieldset class="mb-4 border border-dark rounded-2 px-3 py-1">
-            <legend>{% trans "Meta Keywords" %}</legend>
 
             <div class="field mb-3">
                 {% if product.is_variant %}
@@ -62,10 +57,6 @@
                     </div>
                 </div>
             </div>
-        </fieldset>
-
-        <fieldset class="mb-4 border border-dark rounded-2 px-3 py-1">
-            <legend>{% trans "Meta Description" %}</legend>
 
             <div class="field mb-3">
                 {% if product.is_variant %}

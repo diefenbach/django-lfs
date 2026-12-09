@@ -5,7 +5,7 @@
     <form method="post" action="" id="product-categories">
         {% csrf_token %}
 
-        <fieldset class="mb-4 border border-dark rounded-2 px-3 py-2">
+        <fieldset class="lfs-form-section">
             <legend>{% trans "Assigned categories" %}</legend>
             <div class="d-flex flex-wrap gap-2 mb-2" data-category-chips></div>
             <p class="text-muted mb-2" data-category-none hidden>{% trans "The product is not in any category." %}</p>
@@ -17,7 +17,7 @@
             </template>
         </fieldset>
 
-        <fieldset class="mb-4 border border-dark rounded-2 px-3 py-2">
+        <fieldset class="lfs-form-section">
             <legend>{% trans "All categories" %}</legend>
             <input type="search" class="form-control mb-3" placeholder="{% trans 'Filter categories' %}"
                    aria-label="{% trans 'Filter categories' %}" data-category-filter>

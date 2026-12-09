@@ -4,7 +4,7 @@
     <form class="lfs-form-width" method="post" enctype="multipart/form-data" action="{% url 'lfs_manage_shop_data' %}">
         {% csrf_token %}
         <div class="row">
-            <div class="col-12 lfs-form-with-border">
+            <div class="col-12">
                 {% crispy form %}
             </div>
         </div>

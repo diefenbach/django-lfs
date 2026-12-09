@@ -4,7 +4,7 @@
     <form class="lfs-form-width" method="post" action="{% url 'lfs_manage_product_stock' product.id %}">
         {% csrf_token %}
 
-        <fieldset class="mb-4 border border-dark rounded-2 px-3 py-1">
+        <fieldset class="lfs-form-section">
             <legend>{% trans "Dimensions & Weight" %}</legend>
 
             <div class="field mb-3">
@@ -103,7 +103,7 @@
             </div>
         </fieldset>
 
-        <fieldset class="mb-4 border border-dark rounded-2 px-3 py-1">
+        <fieldset class="lfs-form-section">
             <legend>{% trans "Stock Management" %}</legend>
 
             <div class="field mb-3">
@@ -144,7 +144,7 @@
             </div>
         </fieldset>
 
-        <fieldset class="mb-4 border border-dark rounded-2 px-3 py-1">
+        <fieldset class="lfs-form-section">
             <legend>{% trans "Delivery" %}</legend>
 
             <div class="field mb-3">
@@ -245,7 +245,7 @@
             </div>
         </fieldset>
 
-        <fieldset class="mb-4 border border-dark rounded-2 px-3 py-1">
+        <fieldset class="lfs-form-section">
             <legend>{% trans "Packing" %}</legend>
 
             <div class="field mb-3">

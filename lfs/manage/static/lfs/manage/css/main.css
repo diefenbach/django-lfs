@@ -392,41 +392,28 @@
   display: none;
 }
 
-.lfs-form fieldset legend {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #495057;
-  padding: 0;
-  margin-bottom: 0;
-  background-color: white;
-  width: fit-content;
-  position: relative;
-  top: -0.95rem;
-  margin-left: 0.2rem;
-  display: inline;
-  padding: 0 0.25rem;
+.lfs-form-section {
+  min-width: 0;
+  margin: 0 0 1.5rem;
+  padding: 1rem;
+  border: var(--bs-border-width) solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
 }
-
-.lfs-form-with-border fieldset {
-  border: 1px solid rgb(33, 37, 41) !important;
-  border-radius: var(--bs-border-radius) !important;
-  border-radius: 0.25rem !important;
-  padding: 0.25rem 1rem !important;
-  margin-bottom: 1.5rem !important;
-}
-.lfs-form-with-border fieldset legend {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #495057;
+.lfs-form-section > legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 1rem;
   padding: 0;
-  margin-bottom: 0;
-  background-color: white;
-  width: fit-content;
-  position: relative;
-  top: -0.95rem;
-  margin-left: 0.2rem;
-  display: inline;
-  padding: 0 0.25rem;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.lfs-form-section > legend + * {
+  clear: left;
+}
+.lfs-form-section > :last-child,
+.lfs-form-section > :last-child > :last-child {
+  margin-bottom: 0 !important;
 }
 
 .input-group > .btn[hidden] {

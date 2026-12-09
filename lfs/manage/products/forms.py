@@ -493,7 +493,7 @@ class SEOForm(CheckboxClassMixin, ModelForm):
                     Field("meta_title", wrapper_class="col-md-10"),
                     css_class="row",
                 ),
-                css_class="mb-4 border border-dark rounded-2 px-3 py-1",
+                css_class="lfs-form-section",
             ),
             Fieldset(
                 _("Meta Keywords"),
@@ -502,7 +502,7 @@ class SEOForm(CheckboxClassMixin, ModelForm):
                     Field("meta_keywords", wrapper_class="col-md-10"),
                     css_class="row",
                 ),
-                css_class="mb-4 border border-dark rounded-2 px-3 py-1",
+                css_class="lfs-form-section",
             ),
             Fieldset(
                 _("Meta Description"),
@@ -511,7 +511,7 @@ class SEOForm(CheckboxClassMixin, ModelForm):
                     Field("meta_description", wrapper_class="col-md-10"),
                     css_class="row",
                 ),
-                css_class="mb-4 border border-dark rounded-2 px-3 py-1",
+                css_class="lfs-form-section",
             ),
         )
 
