@@ -32,4 +32,9 @@ urlpatterns = [
         lfs.manage.shop.views.ShopCarouselView.as_view(),
         name="lfs_manage_shop_carousel",
     ),
+    path(
+        "shop/tabs/<str:key>/",
+        lfs.manage.shop.views.ShopAddonTabView.as_view(),
+        name="lfs_manage_shop_tab",
+    ),
 ]
