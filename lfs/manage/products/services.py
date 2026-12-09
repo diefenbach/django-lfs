@@ -3,18 +3,7 @@ from typing import Dict, Any, Optional
 
 from django.db.models import Q
 
-from lfs.catalog.models import Product
-from lfs.catalog.settings import VARIANT
-
-# Products out of stock: those that manage their stock and have none left.
-OUT_OF_STOCK = Q(manage_stock_amount=True, stock_amount__lte=0)
-
-
-def listed_out_of_stock() -> Q:
-    """The products of the product list (which shows no variants) that are out of stock: those out of stock
-    themselves, and those with a variant out of stock, so each is listed and counted once."""
-    variants_out = Product.objects.filter(OUT_OF_STOCK, sub_type=VARIANT).values("parent")
-    return ~Q(sub_type=VARIANT) & (OUT_OF_STOCK | Q(pk__in=variants_out))
+from lfs.catalog.stock import listed_out_of_stock
 
 
 class ProductFilterService:

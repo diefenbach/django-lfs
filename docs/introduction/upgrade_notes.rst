@@ -31,6 +31,17 @@ Upgrading from 1.13.0
    sorting select only with ``{% sorting relevance=True %}`` and the ``relevance`` option of the new
    ``sorting.html``.
 
+#. The figures of the dashboard moved out of ``lfs.manage.dashboard.services``: ``NOT_REVENUE_STATES``,
+   ``revenue_orders``, ``get_top_products`` and the ``TypedDict`` classes ``PeriodRevenue``, ``AverageOrderValue``
+   and ``TopProduct`` to ``lfs.order.figures``; ``get_products_out_of_stock``, ``get_low_stock``,
+   ``get_shelf_warmers``, ``ShelfWarmer`` and ``LowStockProduct`` to ``lfs.catalog.stock``, together with
+   ``OUT_OF_STOCK`` and ``listed_out_of_stock`` from ``lfs.manage.products.services``. ``get_period_revenue`` and
+   ``get_average_order_value`` now take the first and last day of the period and an optional ``until`` instead of
+   ``"today"``, ``"month"`` or ``"year"``, and ``get_top_products`` takes the first and last day (see
+   :ref:`api_shop_figures`). The order filter is ``lfs.order.filters.filter_orders`` with keyword arguments;
+   ``OrderFilterService.filter_orders`` of the management still takes the session filters. ``day_range`` moved from
+   ``lfs.manage.utils`` to ``lfs.core.utils``. Code that imports the old paths has to be changed.
+
 Upgrading from 1.11.0 to 1.12.0
 ===============================
 

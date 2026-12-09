@@ -3,6 +3,7 @@ import sys
 import urllib
 
 from collections import deque
+from datetime import date, datetime, time, timedelta
 from itertools import count
 
 from typing import NotRequired, TypedDict
@@ -11,10 +12,22 @@ from django.conf import settings
 from django.core.paginator import Page
 from django.contrib.redirects.models import Redirect
 from django.http import HttpRequest, HttpResponse
+from django.utils import timezone
 from django.utils.functional import Promise
 from django.utils.encoding import force_str
 
 from babel.numbers import parse_decimal
+
+
+def day_range(start: date | None, end: date | None) -> tuple[datetime | None, datetime | None]:
+    """Turn the calendar days ``start`` and ``end`` of a date filter into aware datetimes in the shop's time zone.
+
+    Returns the start of ``start`` and the start of the day after ``end``, so that ``>= start`` and ``< end``
+    include both days completely. A missing day gives ``None``.
+    """
+    start_dt = timezone.make_aware(datetime.combine(start, time.min)) if start else None
+    end_dt = timezone.make_aware(datetime.combine(end + timedelta(days=1), time.min)) if end else None
+    return start_dt, end_dt
 
 
 def is_ajax(request):

@@ -13,7 +13,8 @@ sees. A tile needs four things.
 ==================
 
 Add a function to ``lfs/manage/dashboard/services.py`` that computes the figures with a few aggregate queries,
-independent of how many orders or products the shop has. Describe what it returns with a ``TypedDict``::
+independent of how many orders or products the shop has. Describe what it returns with a ``TypedDict``. Build on the
+:ref:`shop figures <api_shop_figures>` (such as ``revenue_orders``) instead of computing revenue or stock anew::
 
     def get_new_customers() -> int:
         """Returns the number of customers registered in the last 30 days."""

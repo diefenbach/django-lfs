@@ -3,7 +3,7 @@ from typing import Dict, Any, List, Optional
 from django.db.models import QuerySet, Q
 from django.http import HttpRequest
 from lfs.customer.models import Customer
-from lfs.manage.utils import day_range
+from lfs.core.utils import day_range
 from lfs.cart.models import Cart
 from lfs.order.models import Order
 
