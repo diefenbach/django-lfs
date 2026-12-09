@@ -12,6 +12,7 @@ from crispy_forms.layout import Layout, Fieldset, Field, Div
 
 import lfs.core.utils
 from lfs.catalog.models import Product
+from lfs.catalog.units import UNIT_FIELDS, unit_names
 from lfs.catalog.models import Property
 from lfs.catalog.models import PropertyOption
 from lfs.catalog.settings import CHOICES
@@ -23,6 +24,23 @@ from lfs.core.widgets.checkbox import LFSCheckboxInput
 from lfs.manage.forms import CheckboxClassMixin
 from lfs.manage.static_blocks.forms import setup_static_block_field
 from lfs.settings import lfs_setting
+
+
+def setup_unit_fields(form: forms.ModelForm) -> None:
+    """Let the unit fields of ``form`` (those of ``UNIT_FIELDS`` it has) offer the shop's units, in their order.
+
+    A product's unit that is no longer one of the shop's units is offered too, so the form shows it and saving the
+    product keeps it; any other value is refused. Call it before the form's widgets get their CSS classes.
+    """
+    names = unit_names()
+    for name in UNIT_FIELDS:
+        if name not in form.fields:
+            continue
+        current = getattr(form.instance, name, "")
+        choices = [("", "---------")] + [(unit, unit) for unit in names]
+        if current and current not in names:
+            choices.append((current, current))
+        form.fields[name] = forms.ChoiceField(label=form.fields[name].label, choices=choices, required=False)
 
 
 class ProductFilterForm(forms.Form):
@@ -274,6 +292,7 @@ class ProductDataForm(CheckboxClassMixin, forms.ModelForm):
         setup_static_block_field(
             self, "static_block", reverse("lfs_manage_product_data", kwargs={"id": self.instance.pk})
         )
+        setup_unit_fields(self)
 
         # Add Bootstrap classes to form fields
         for field_name, field in self.fields.items():
@@ -351,6 +370,7 @@ class VariantDataForm(CheckboxClassMixin, forms.ModelForm):
         setup_static_block_field(
             self, "static_block", reverse("lfs_manage_product_data", kwargs={"id": self.instance.pk})
         )
+        setup_unit_fields(self)
         # Add Bootstrap classes to form fields
         for field_name, field in self.fields.items():
             if hasattr(field.widget, "attrs"):
@@ -394,6 +414,7 @@ class ProductStockForm(CheckboxClassMixin, forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super(ProductStockForm, self).__init__(*args, **kwargs)
+        setup_unit_fields(self)
 
         if kwargs.get("instance").is_variant():
             self.fields["active_packing_unit"].widget = Select(choices=CHOICES)
