@@ -7,7 +7,7 @@
 {% block content %}
     <div class="lfs-products">
         <div class="row">
-            <aside class="col-12 col-md-3 bg-white border-end p-4 pt-3 scrollable-content">
+            <aside class="col-12 col-md-3 bg-body border-end p-4 pt-3 scrollable-content">
                 <div class="padding-bottom-100">
                     <div class="mb-3 fw-semibold">{% trans "Products" %}</div>
                     <div class="card shadow mb-3">
@@ -36,7 +36,7 @@
                         </div>
                     </div>
                     <div class="input-group mb-3">
-                        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                        <span class="input-group-text bg-body"><i class="bi bi-search"></i></span>
                         <input type="search"
                             id="product-search"
                             class="form-control"
@@ -110,7 +110,7 @@
                         {% endfor %}
                     </ul>
 
-                    <div class="tab-content border border-top-0 bg-white p-4" id="productTabsContent">
+                    <div class="tab-content border border-top-0 bg-body p-4" id="productTabsContent">
                         {% if active_tab == "data" %}
                             {% include "manage/products/tabs/_data.html" %}
                         {% elif active_tab == "categories" %}

@@ -5,10 +5,10 @@
 {% block content %}
     <div class="lfs-actions">
         <div class="row">
-            <aside class="scrollable-content col-12 col-md-3 bg-white border-end p-4 pt-3">
+            <aside class="scrollable-content col-12 col-md-3 bg-body border-end p-4 pt-3">
                 <div class="mb-3 fw-semibold">{% trans "Actions" %}</div>
                 <div class="input-group">
-                    <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                    <span class="input-group-text bg-body"><i class="bi bi-search"></i></span>
                     <input type="search" 
                            class="form-control" 
                            placeholder="{% trans 'Search' %}" 
@@ -28,7 +28,7 @@
                         <div class="action-group-name mt-3 mb-2">{{ group.name }}</div>
                         <div class="action-group" data-list="{{ group.id }}">
                             {% for group_action in group.filtered_actions %}
-                                <a class="d-block p-2 mb-1 border rounded text-decoration-none action-item {% if group_action.id == action.id %}bg-primary text-white{% else %}bg-light text-dark{% endif %}" 
+                                <a class="d-block p-2 mb-1 border rounded text-decoration-none action-item {% if group_action.id == action.id %}bg-primary text-white{% else %}bg-body-tertiary text-body{% endif %}" 
                                     data-id="{{ group_action.id }}" 
                                     href="{% url 'lfs_manage_action' group_action.id %}?q={{ search_query }}">
                                     {{ group_action.title }}
@@ -83,7 +83,7 @@
                 </li>
             </ul>
             
-            <div class="tab-content border border-top-0 bg-white p-4" id="actionTabsContent">
+            <div class="tab-content border border-top-0 bg-body p-4" id="actionTabsContent">
                 <div class="tab-pane show active" 
                         id="data-content" 
                         role="tabpanel" 

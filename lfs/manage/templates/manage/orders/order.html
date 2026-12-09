@@ -7,7 +7,7 @@
 {% block content %}
     <div class="lfs-orders">
         <div class="row">
-            <aside class="scrollable-content col-12 col-md-3 bg-white border-end p-4 pt-3">
+            <aside class="scrollable-content col-12 col-md-3 bg-body border-end p-4 pt-3">
                 <div class="mb-3 fw-semibold">{% trans "Orders" %} {% include "manage/snippets/list_count.html" with count=orders_page.paginator.count %}</div>
                 
                 <!-- Filter Form in Sidebar -->
@@ -211,13 +211,13 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <h6>{% trans "Shipping Address" %}</h6>
-                                    <div class="border rounded p-3 bg-light">
+                                    <div class="border rounded p-3 bg-body-tertiary">
                                         {{ current_order.shipping_address.as_html|safe }}
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <h6>{% trans "Invoice Address" %}</h6>
-                                    <div class="border rounded p-3 bg-light">
+                                    <div class="border rounded p-3 bg-body-tertiary">
                                         {{ current_order.invoice_address.as_html|safe }}
                                     </div>
                                 </div>
@@ -225,13 +225,13 @@
                             <div class="row mt-3">
                                 <div class="col-md-6">
                                     <h6>{% trans "Shipping Method" %}</h6>
-                                    <div class="border rounded p-3 bg-light">
+                                    <div class="border rounded p-3 bg-body-tertiary">
                                         {{ current_order.shipping_method }}
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <h6>{% trans "Payment Method" %}</h6>
-                                    <div class="border rounded p-3 bg-light">
+                                    <div class="border rounded p-3 bg-body-tertiary">
                                         {{ current_order.payment_method.name }}
                                     </div>
                                     {% if current_order.payment_method.id == 1 %}

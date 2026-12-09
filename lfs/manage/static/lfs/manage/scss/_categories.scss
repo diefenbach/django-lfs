@@ -25,15 +25,15 @@
 }
 
 .level-1 > li {
-    background-color: #f8f9fa;
-    border: 1px solid #dee2e6;
+    background-color: var(--bs-tertiary-bg);
+    border: 1px solid var(--bs-border-color);
     border-radius: 6px;
     margin-bottom: 6px;
     padding: 6px 10px;
 }
 
 .level-1 > li:hover {
-    background-color: #e9ecef;
+    background-color: var(--bs-secondary-bg);
 }
 
 /* Ebene 2 - Unterpunkte */
@@ -44,15 +44,15 @@
 }
 
 .level-2 > li {
-    background-color: #ffffff;
-    border: 1px solid #ced4da;
+    background-color: var(--bs-body-bg);
+    border: 1px solid var(--bs-border-color);
     border-radius: 4px;
     margin-bottom: 3px;
     padding: 4px 10px;
 }
 
 .level-2 > li:hover {
-    background-color: #f8f9fa;
+    background-color: var(--bs-tertiary-bg);
 }
 
 /* Ebene 3 - Unter-Unterpunkte */
@@ -63,15 +63,15 @@
 }
 
 .level-3 > li {
-    background-color: #f8f9fa;
-    border: 1px solid #adb5bd;
+    background-color: var(--bs-tertiary-bg);
+    border: 1px solid var(--bs-border-color);
     border-radius: 4px;
     margin-bottom: 3px;
     padding: 4px 10px;
 }
 
 .level-3 > li:hover {
-    background-color: #e9ecef;
+    background-color: var(--bs-secondary-bg);
 }
 
 /* Ebene 4 - Unter-Unter-Unterpunkte */
@@ -82,20 +82,20 @@
 }
 
 .level-4 > li {
-    background-color: #ffffff;
-    border: 1px solid #adb5bd;
+    background-color: var(--bs-body-bg);
+    border: 1px solid var(--bs-border-color);
     border-radius: 3px;
     margin-bottom: 3px;
     padding: 4px 10px;
 }
 
 .level-4 > li:hover {
-    background-color: #f8f9fa;
+    background-color: var(--bs-tertiary-bg);
 }
 
 .drag-handle {
     margin-right: 2px;
-    color: #adb5bd;
+    color: var(--bs-tertiary-color);
     font-size: 13px;
     cursor: grab;
     user-select: none;
@@ -129,7 +129,7 @@
 }
 
 .drag-handle:hover {
-    color: #495057;
+    color: var(--bs-emphasis-color);
     cursor: grabbing;
 }
 
@@ -175,7 +175,7 @@
 .toggle-btn {
     background: none;
     border: none;
-    color: #6c757d;
+    color: var(--bs-secondary-color);
     cursor: pointer;
     font-size: 12px;
     margin-right: 0;
@@ -191,8 +191,8 @@
 }
 
 .toggle-btn:hover {
-    background-color: #e9ecef;
-    color: #495057;
+    background-color: var(--bs-secondary-bg);
+    color: var(--bs-emphasis-color);
     transform: scale(1.1);
 }
 

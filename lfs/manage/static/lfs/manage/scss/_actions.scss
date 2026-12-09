@@ -12,7 +12,7 @@
         font-size: .75rem;
         text-transform: uppercase;
         letter-spacing: .06em;
-        color: #6c757d;
+        color: var(--bs-secondary-color);
         margin: 1rem 0 .5rem;
     }
 
@@ -22,7 +22,7 @@
 
     .action-group:not(:has(.action-item)) {
         min-height: 40px;
-        border: 1px dashed #aaa;
+        border: 1px dashed var(--bs-border-color);
         border-radius: 4px;
         box-sizing: border-box;
     }

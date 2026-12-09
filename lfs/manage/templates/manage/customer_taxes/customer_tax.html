@@ -6,7 +6,7 @@
 {% block content %}
     <div class="lfs-customer-taxes">
         <div class="row">
-            <aside class="col-12 col-md-3 bg-white border-end p-4 pt-3 scrollable-content">
+            <aside class="col-12 col-md-3 bg-body border-end p-4 pt-3 scrollable-content">
                 <div class="padding-bottom-100">
                     <div class="mb-3 fw-semibold">{% trans "Customer Taxes" %}</div>
                     <div class="list-group" id="navigation">
@@ -63,7 +63,7 @@
                         {% endfor %}
                     </ul>
                     
-                    <div class="tab-content border border-top-0 bg-white p-4">
+                    <div class="tab-content border border-top-0 bg-body p-4">
                         <div class="tab-pane show active">
                             {% if active_tab == "data" %}
                                 {% include "manage/customer_taxes/tabs/_data.html" %}

@@ -23,11 +23,11 @@
                                 <td>
                                     {% if attachment.file %}
                                         <a href="{{ attachment.file.url }}" target="_blank" rel="noopener" title="{{ attachment.file.name }}">
-                                            <i class="bi bi-file-earmark" style="font-size: 2rem; color: #6c757d;" aria-hidden="true"></i>
+                                            <i class="bi bi-file-earmark text-secondary" style="font-size: 2rem;" aria-hidden="true"></i>
                                             <span class="visually-hidden">{{ attachment.file.name }}</span>
                                         </a>
                                     {% else %}
-                                        <i class="bi bi-file-earmark" style="font-size: 2rem; color: #6c757d;" aria-hidden="true"></i>
+                                        <i class="bi bi-file-earmark text-secondary" style="font-size: 2rem;" aria-hidden="true"></i>
                                     {% endif %}
                                 </td>
                                 <td>

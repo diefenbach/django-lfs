@@ -6,7 +6,7 @@
 {% block content %}
     <div class="lfs-payments">
         <div class="row">
-            <aside class="col-12 col-md-3 bg-white border-end p-4 pt-3 scrollable-content">
+            <aside class="col-12 col-md-3 bg-body border-end p-4 pt-3 scrollable-content">
                 <div class="padding-bottom-100">
                     <div class="mb-3 fw-semibold">{% trans "Payment Methods" %}</div>
                     <div class="list-group">
@@ -63,7 +63,7 @@
                         {% endfor %}
                     </ul>
                     
-                    <div class="tab-content border border-top-0 bg-white p-4">
+                    <div class="tab-content border border-top-0 bg-body p-4">
                         <div class="tab-pane show active">
                             {% if active_tab == "data" %}
                                 {% include "manage/payment_methods/tabs/_data.html" %}

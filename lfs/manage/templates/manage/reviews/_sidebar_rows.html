@@ -3,7 +3,7 @@
 (manage/snippets/load_more.html). The open review is marked.{% endcomment %}
 {% include "manage/snippets/load_more.html" with page=reviews_page before=True %}
 {% for r in reviews_page %}
-    <a class="d-block p-2 mb-1 border rounded text-decoration-none action-item {% if review.id == r.id %}bg-primary text-white{% else %}bg-light text-dark{% endif %}" 
+    <a class="d-block p-2 mb-1 border rounded text-decoration-none action-item {% if review.id == r.id %}bg-primary text-white{% else %}bg-body-tertiary text-body{% endif %}" 
        data-id="{{ r.id }}" 
        {% if review.id == r.id %}aria-current="page"{% endif %}
        href="{% url 'lfs_manage_review' r.id %}">

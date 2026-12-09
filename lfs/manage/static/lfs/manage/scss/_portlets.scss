@@ -1,11 +1,10 @@
-@use "palette";
 
 // Portlet drag and drop styles
 .lfs-portlets {
 
     .portlet-slot-empty {
         min-height: 50px;
-        border: 1px dashed #aaa;
+        border: 1px dashed var(--bs-border-color);
         border-radius: 4px;
         box-sizing: border-box;
         display: flex;
@@ -44,7 +43,7 @@
     }
 
     .portlet-empty-info {
-        color: #6c757d;
+        color: var(--bs-secondary-color);
         font-size: 0.875rem;
         text-align: center;
         display: flex;
@@ -84,7 +83,7 @@
         border: 1px solid var(--bs-border-color);
         border-radius: var(--bs-border-radius);
         background: var(--bs-body-bg);
-        color: palette.$manage-pine;
+        color: var(--bs-primary-text-emphasis);
         cursor: grab;
         user-select: none;
 
@@ -100,11 +99,11 @@
         }
 
         &:hover {
-            border-color: palette.$manage-pine;
+            border-color: var(--bs-primary);
         }
 
         &:focus-visible {
-            outline: 2px solid palette.$manage-pine;
+            outline: 2px solid var(--bs-primary);
             outline-offset: 2px;
         }
     }
@@ -112,7 +111,7 @@
     // A tile while it is dragged over a slot shows where the portlet will go.
     .portlet-slot .portlet-tile {
         border-style: dashed;
-        border-color: palette.$manage-pine;
+        border-color: var(--bs-primary);
         margin-bottom: 0.25rem;
     }
 }

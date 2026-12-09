@@ -3,7 +3,7 @@
 (manage/snippets/load_more.html). The open customer is marked.{% endcomment %}
 {% include "manage/snippets/load_more.html" with page=customers_page before=True %}
 {% for c in customers_page %}
-    <a class="d-block p-2 mb-1 border rounded text-decoration-none action-item {% if customer.id == c.id %}bg-primary text-white{% else %}bg-light text-dark{% endif %}" 
+    <a class="d-block p-2 mb-1 border rounded text-decoration-none action-item {% if customer.id == c.id %}bg-primary text-white{% else %}bg-body-tertiary text-body{% endif %}" 
        data-id="{{ c.id }}" 
        {% if customer.id == c.id %}aria-current="page"{% endif %}
        href="{% url 'lfs_manage_customer' c.id %}">
