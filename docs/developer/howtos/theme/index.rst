@@ -59,7 +59,9 @@ page numbers. Three parts work together:
   Changing the sorting (``lfs_catalog_set_sorting``) goes back to the referring address without ``start``.
 
 The search shows as many products on a page as the shop's format sets for categories (``Shop.product_rows`` ×
-``Shop.product_cols``), and only the products of page ``start``.
+``Shop.product_cols``), and only the products of page ``start``. Until the customer chooses a sorting it orders them
+by relevance (``lfs.search.views.order_by_relevance``); ``{% sorting relevance=True %}`` offers "Relevance" in the
+sorting select, which removes the customer's sorting again.
 
 A theme that overrides ``lfs/catalog/categories/product/default.html`` or ``lfs/search/search_results.html`` keeps
 loading page by page as long as its list has ``data-product-list``, its products ``data-list-page`` and

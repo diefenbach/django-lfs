@@ -153,9 +153,9 @@ LFS_IS_LOCAL
     hint on a local or staging installation. The default value is ``False``.
 
 LFS_PRODUCTS_SORTING
-    The default sorting of products in categories, manufacturers and the search, until the customer chooses
-    another one: ``effective_price``, ``-effective_price``, ``name`` or ``-name``. The default value is
-    ``effective_price``.
+    The default sorting of products in categories and manufacturers until the customer chooses another one:
+    ``effective_price``, ``-effective_price``, ``name`` or ``-name``. The search orders by relevance instead and
+    uses it only to order products of equal relevance. The default value is ``effective_price``.
 
 LFS_RECENT_PRODUCTS_LIMIT
     The number of recent products displayed in the recent products portlet,

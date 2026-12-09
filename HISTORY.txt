@@ -22,6 +22,10 @@ Changed
 * The settings ``LFS_UNITS``, ``LFS_PRICE_UNITS``, ``LFS_BASE_PRICE_UNITS`` and ``LFS_PACKING_UNITS`` are removed; a
   migration takes over their values once as the shop's units, followed by every other unit the products use (see the
   upgrade notes).
+* The search orders its results by relevance until the customer chooses a sorting: products whose name contains the
+  search term first, then those that match only in other texts; within both, deliverable products before not
+  deliverable ones, then the shop's default sorting. The sorting of the search page offers "Relevance" to go back to
+  this order.
 
 Fixed
 
