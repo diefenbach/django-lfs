@@ -106,6 +106,10 @@ SKU Manufacturer
 Price
     The price of the product. Whether it is net or gross depends on the price calculator (see below).
 
+Price unit
+    The unit the price refers to, displayed after the price, e.g. ``12.00 € / qm``. Variants use the price unit of
+    their product. The units come from the :ref:`Units tab <preferences_units>` of the preferences.
+
 Tax
     The tax rate of the product. Whether it is included in the price or added to it depends on the price
     calculator.
@@ -122,7 +126,7 @@ For sale / For sale price
     through and the for sale price emphasized.
 
 Quantity field unit
-    Displayed before the quantity field on the product page and after the amount in the cart and in orders.
+    Displayed before the quantity field on the product page and after the amount in the cart and in orders. The units come from the :ref:`Units tab <preferences_units>` of the preferences.
 
 Type of quantity field
     ``Integer``: the quantity is a whole number, decimal places are ignored. ``Decimal 0.1``: the quantity has one
@@ -132,7 +136,7 @@ Active base price
     If checked, the base price of the product is displayed on the product page and in category overviews.
 
 Base price unit
-    The unit displayed after the base price.
+    The unit displayed after the base price. The units come from the :ref:`Units tab <preferences_units>` of the preferences.
 
 Base price amount
     The amount used to calculate the base price::
@@ -512,7 +516,7 @@ Amount per packing
     The amount of products per packing.
 
 Packing unit
-    The unit of the packing, displayed after the amount.
+    The unit of the packing, displayed after the amount. The units come from the :ref:`Units tab <preferences_units>` of the preferences.
 
 .. index:: SEO
 

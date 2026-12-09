@@ -79,23 +79,6 @@ def get_unique_id_str():
     return str(uuid.uuid4())
 
 
-LFS_UNITS = []
-for u in lfs_setting("LFS_UNITS"):
-    LFS_UNITS.append([u, u])
-
-LFS_PRICE_UNITS = []
-for u in lfs_setting("LFS_PRICE_UNITS"):
-    LFS_PRICE_UNITS.append([u, u])
-
-LFS_BASE_PRICE_UNITS = []
-for u in lfs_setting("LFS_BASE_PRICE_UNITS"):
-    LFS_BASE_PRICE_UNITS.append([u, u])
-
-LFS_PACKING_UNITS = []
-for u in lfs_setting("LFS_PACKING_UNITS"):
-    LFS_PACKING_UNITS.append([u, u])
-
-
 class Category(models.Model):
     """A category is used to browse through the shop products. A category can
     have one parent category and several child categories.
@@ -643,8 +626,9 @@ class Product(models.Model):
         _("Price calculator"), null=True, blank=True, choices=lfs_setting("LFS_PRICE_CALCULATORS"), max_length=255
     )
     effective_price = models.FloatField(_("Price"), blank=True)
-    price_unit = SettingsChoicesCharField(_("Price unit"), blank=True, max_length=20, choices=LFS_PRICE_UNITS)
-    unit = SettingsChoicesCharField(_("Quantity field unit"), blank=True, max_length=20, choices=LFS_UNITS)
+    # The four unit fields hold the name of one of the shop's units (Unit, lfs.catalog.units) as text.
+    price_unit = models.CharField(_("Price unit"), blank=True, max_length=20)
+    unit = models.CharField(_("Quantity field unit"), blank=True, max_length=20)
     short_description = models.TextField(_("Short description"), blank=True)
     description = models.TextField(_("Description"), blank=True)
     images = GenericRelation(
@@ -704,9 +688,7 @@ class Product(models.Model):
 
     active_packing_unit = models.PositiveSmallIntegerField(_("Active packing"), default=0, blank=True)
     packing_unit = models.FloatField(_("Amount per packing"), blank=True, null=True)
-    packing_unit_unit = SettingsChoicesCharField(
-        _("Packing unit"), blank=True, default="", max_length=30, choices=LFS_PACKING_UNITS
-    )
+    packing_unit_unit = models.CharField(_("Packing unit"), blank=True, default="", max_length=30)
 
     static_block = models.ForeignKey(
         "StaticBlock", models.SET_NULL, verbose_name=_("Static block"), blank=True, null=True, related_name="products"
@@ -766,9 +748,7 @@ class Product(models.Model):
 
     # Base price
     active_base_price = models.PositiveSmallIntegerField(_("Active base price"), default=0)
-    base_price_unit = SettingsChoicesCharField(
-        _("Base price unit"), blank=True, default="", max_length=30, choices=LFS_BASE_PRICE_UNITS
-    )
+    base_price_unit = models.CharField(_("Base price unit"), blank=True, default="", max_length=30)
     base_price_amount = models.FloatField(_("Base price amount"), default=0.0, blank=True, null=True)
 
     # Manufacturer
@@ -3079,3 +3059,25 @@ class ProductAttachment(models.Model):
         if self.file.url:
             return self.file.url
         return None
+
+
+class Unit(models.Model):
+    """A unit the shop's products are sold, priced or packed in (pcs., Paket, qm, lfm, ...).
+
+    The shop manages one list of units on the Units tab of the shop settings; the product forms offer it for all four
+    unit fields of a product (``price_unit``, ``unit``, ``packing_unit_unit``, ``base_price_unit``). The products store
+    the unit's name as text, so renaming a unit has to rename it in the products too (``lfs.catalog.units``).
+
+    ``name`` has room for the widest of the four fields (30 characters), so the units a shop had in its settings fit;
+    new and renamed units are limited to 20 characters, which every field holds.
+    """
+
+    name = models.CharField(_("Name"), max_length=30, unique=True)
+    position = models.IntegerField(_("Position"), default=10)
+
+    class Meta:
+        ordering = ("position", "pk")
+        app_label = "catalog"
+
+    def __str__(self) -> str:
+        return self.name

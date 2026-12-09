@@ -280,23 +280,6 @@ LFS_SHIPPING_EMAIL_REQUIRED
     If True, the e-mail of the shipping address is required. This setting is
     optional; the default value is ``False``.
 
-.. _settings_units:
-
-Units
-=====
-
-LFS_UNITS
-    A list of available units for the product.
-
-LFS_PRICE_UNITS
-    A list of available units for the product price.
-
-LFS_BASE_PRICE_UNITS
-    A list of available units for the product base price.
-
-LFS_PACKING_UNITS
-    A list of available units for the product packaging.
-
 .. _settings_email:
 
 E-Mails

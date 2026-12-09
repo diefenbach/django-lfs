@@ -1,0 +1,8 @@
+{% load i18n %}
+{% comment %}
+The drag handle of a row of the Units tab (manage/shop/tabs/_units.html, sortable-items.js).
+{% endcomment %}
+<button type="button" class="btn btn-sm btn-link text-body-secondary p-0" style="cursor: move;" data-item-handle
+        title="{% trans 'Drag to move, or press Alt+Arrow' %}" aria-label="{% trans 'Move (Alt+Arrow)' %}">
+    <i class="bi bi-grip-vertical" aria-hidden="true"></i>
+</button>

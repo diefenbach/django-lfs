@@ -28,6 +28,11 @@ urlpatterns = [
         name="lfs_manage_shop_portlets",
     ),
     path(
+        "shop/units/",
+        lfs.manage.shop.views.ShopUnitsView.as_view(),
+        name="lfs_manage_shop_units",
+    ),
+    path(
         "shop/carousel/",
         lfs.manage.shop.views.ShopCarouselView.as_view(),
         name="lfs_manage_shop_carousel",

@@ -10,6 +10,23 @@ Added
   template) with ``lfs.manage.shop.tabs.register_shop_tab``, LFS lists it after its own tabs and serves its view under
   ``/manage/shop/tabs/<key>/`` (URL name ``lfs_manage_shop_tab``) after checking the ``manage_shop`` permission. See
   the developer how-to "How to add a tab to the shop settings".
+* Management: a Units tab on the Shop settings page holds the units of the products (pcs., Paket, qm, ...), so a shop
+  owner adds, renames, sorts (drag and drop or Alt+Arrow) and deletes them without a code change; everything is saved
+  at once with the save pill. Renaming a unit renames it in the products that use it; a unit that products still use
+  cannot be deleted, and the tab says how many products use it. The product forms offer this one list for the price
+  unit, the quantity field unit, the base price unit and the packing unit, and a product keeps a unit that is no longer
+  in the list.
+
+Changed
+
+* The settings ``LFS_UNITS``, ``LFS_PRICE_UNITS``, ``LFS_BASE_PRICE_UNITS`` and ``LFS_PACKING_UNITS`` are removed; a
+  migration takes over their values once as the shop's units, followed by every other unit the products use (see the
+  upgrade notes).
+
+Fixed
+
+* Management: the Data tab of a product shows the price unit again. It was missing since the tab was rewritten, and
+  saving the tab emptied the product's price unit.
 
 1.13.0 (2026-12-08)
 ===================

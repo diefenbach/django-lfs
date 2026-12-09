@@ -26,6 +26,7 @@ TAB_LABELS = {
     "properties": pgettext_lazy("tab", "Properties"),
     "property_groups": pgettext_lazy("tab", "Property Groups"),
     "seo": pgettext_lazy("tab", "SEO"),
+    "units": pgettext_lazy("tab", "Units"),
     "upload": pgettext_lazy("tab", "Upload"),
     "view": pgettext_lazy("tab", "View"),
 }

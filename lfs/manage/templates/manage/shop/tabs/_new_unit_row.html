@@ -1,0 +1,22 @@
+{% load i18n %}
+{% comment %}
+A new unit staged on the Units tab (manage/shop/tabs/_units.html): the template row that "Add" copies, or, after a
+refused save, a new unit as it was sent (row.name). Its trash button takes it out at once.
+{% endcomment %}
+<tr data-item data-new>
+    <td>
+        <input type="hidden" name="item" value="new">
+        {% include "manage/shop/tabs/_unit_handle.html" %}
+    </td>
+    <td>
+        <input class="form-control form-control-sm" type="text" name="new_name" value="{{ row.name }}" required maxlength="20"
+               aria-label="{% trans 'Name' %}">
+    </td>
+    <td class="text-end text-nowrap">
+        <span class="badge text-bg-success">{% trans "New" %}</span>
+        <button type="button" class="btn btn-sm btn-outline-danger" data-remove-new
+                title="{% trans 'Remove' %}" aria-label="{% trans 'Remove' %}">
+            <i class="bi bi-trash" aria-hidden="true"></i>
+        </button>
+    </td>
+</tr>

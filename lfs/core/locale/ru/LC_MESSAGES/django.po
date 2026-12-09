@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 10:38+0100\n"
+"POT-Creation-Date: 2026-12-09 07:42+0100\n"
 "PO-Revision-Date: 2010-03-05 12:31+0300\n"
 "Last-Translator: Konstantin Sharikov <sharikovkv@gmail.com>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -208,7 +208,7 @@ msgstr "Выберите допустимое значение для %(name)s."
 
 #: catalog/models.py:174 catalog/models.py:634 catalog/models.py:2304
 #: catalog/models.py:2404 catalog/models.py:2597 catalog/models.py:2806
-#: discounts/models.py:49 manage/customers/forms.py:9
+#: catalog/models.py:3095 discounts/models.py:49 manage/customers/forms.py:9
 #: manage/products/forms.py:34 manage/reviews/forms.py:9
 #: manage/templates/manage/categories/delete_category.html:19
 #: manage/templates/manage/customers/customer_list.html:102
@@ -232,6 +232,9 @@ msgstr "Выберите допустимое значение для %(name)s."
 #: manage/templates/manage/property_groups/tabs/_properties.html:107
 #: manage/templates/manage/review_mails/review_mails.html:82
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:19
+#: manage/templates/manage/shop/tabs/_new_unit_row.html:13
+#: manage/templates/manage/shop/tabs/_units.html:25
+#: manage/templates/manage/shop/tabs/_units.html:40
 #: manage/templates/manage/snippets/product_list_offered.html:20
 #: manage/templates/manage/snippets/product_list_picked.html:30
 #: manage/templates/manage/static_blocks/delete_static_block.html:19
@@ -299,9 +302,10 @@ msgstr "Картинка"
 #: catalog/models.py:186 catalog/models.py:2270 catalog/models.py:2306
 #: catalog/models.py:2416 catalog/models.py:2533 catalog/models.py:2563
 #: catalog/models.py:2599 catalog/models.py:2719 catalog/models.py:2812
-#: catalog/models.py:3072 criteria/models.py:108
+#: catalog/models.py:3072 catalog/models.py:3096 criteria/models.py:108
 #: manage/templates/manage/criteria/criteria_table.html:25
 #: manage/templates/manage/products/tabs/_attachments.html:12
+#: manage/templates/manage/shop/tabs/_units.html:24
 #: manage/templates/manage/static_blocks/tabs/_files.html:14
 #: manufacturer/models.py:22 marketing/models.py:14 marketing/models.py:38
 #: page/models.py:19 core/models.py:95
@@ -962,6 +966,35 @@ msgstr "Название от А до Я"
 msgid "Name descending"
 msgstr "Название от Я до А"
 
+#: catalog/units.py:66 manage/shop/views.py:266 manage/shop/views.py:271
+#, fuzzy
+#| msgid "No options."
+msgid "Unknown unit."
+msgstr "Нет опций."
+
+#: catalog/units.py:77
+#, python-format
+msgid "The unit “%(name)s” is listed twice."
+msgstr ""
+
+#: catalog/units.py:84
+#, python-format
+msgid "The unit “%(name)s” is used by %(count)d product and cannot be deleted."
+msgid_plural ""
+"The unit “%(name)s” is used by %(count)d products and cannot be deleted."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: catalog/units.py:114
+msgid "A unit needs a name."
+msgstr ""
+
+#: catalog/units.py:116
+#, python-format
+msgid "A unit’s name can have at most %(max)d characters."
+msgstr ""
+
 #: catalog/views.py:65 catalog/views.py:201
 msgid "The product has been changed according to your selection."
 msgstr "Товар был изменен в соответствии с вашим выбором."
@@ -1282,24 +1315,24 @@ msgid "Action has been deleted."
 msgstr "Действие удалено."
 
 #: manage/carts/forms.py:9 manage/customers/forms.py:21
-#: manage/orders/forms.py:36
+#: manage/orders/forms.py:41
 #: manage/templates/manage/voucher/tabs/_vouchers.html:90
 msgid "Start Date"
 msgstr "Дата начала"
 
 #: manage/carts/forms.py:12 manage/customers/forms.py:26
-#: manage/orders/forms.py:39
+#: manage/orders/forms.py:44
 msgid "Select start date"
 msgstr "Выберите дату начала"
 
 #: manage/carts/forms.py:16 manage/customers/forms.py:32
-#: manage/orders/forms.py:44
+#: manage/orders/forms.py:49
 #: manage/templates/manage/voucher/tabs/_vouchers.html:91
 msgid "End Date"
 msgstr "Дата окончания"
 
 #: manage/carts/forms.py:19 manage/customers/forms.py:37
-#: manage/orders/forms.py:47
+#: manage/orders/forms.py:52
 msgid "Select end date"
 msgstr "Выберите дату окончания"
 
@@ -1372,7 +1405,7 @@ msgstr ""
 
 #: manage/categories/views.py:298 manage/manufacturers/views.py:248
 #: manage/pages/views.py:172 manage/products/views.py:480
-#: manage/shop/views.py:169
+#: manage/shop/views.py:195
 msgid "SEO data has been saved."
 msgstr "Данные SEO сохранены."
 
@@ -1422,19 +1455,19 @@ msgstr "Недопустимые данные фильтра. Проверьте
 msgid "Customer filters have been reset."
 msgstr "Фильтры клиентов сброшены."
 
-#: manage/dashboard/services.py:538
+#: manage/dashboard/services.py:540
 msgid "Good morning"
 msgstr "Доброе утро"
 
-#: manage/dashboard/services.py:540
+#: manage/dashboard/services.py:542
 msgid "Good afternoon"
 msgstr "Добрый день"
 
-#: manage/dashboard/services.py:541
+#: manage/dashboard/services.py:543
 msgid "Good evening"
 msgstr "Добрый вечер"
 
-#: manage/dashboard/services.py:553
+#: manage/dashboard/services.py:555
 #, python-format
 msgid "%(count)s order to process"
 msgid_plural "%(count)s orders to process"
@@ -1442,7 +1475,7 @@ msgstr[0] "%(count)s заказ к обработке"
 msgstr[1] "%(count)s заказа к обработке"
 msgstr[2] "%(count)s заказов к обработке"
 
-#: manage/dashboard/services.py:554
+#: manage/dashboard/services.py:556
 #, python-format
 msgid "%(count)s review to moderate"
 msgid_plural "%(count)s reviews to moderate"
@@ -1450,7 +1483,7 @@ msgstr[0] "%(count)s отзыв на модерацию"
 msgstr[1] "%(count)s отзыва на модерацию"
 msgstr[2] "%(count)s отзывов на модерацию"
 
-#: manage/dashboard/services.py:555
+#: manage/dashboard/services.py:557
 #, python-format
 msgid "%(count)s rating mail is due"
 msgid_plural "%(count)s rating mails are due"
@@ -1458,7 +1491,7 @@ msgstr[0] "%(count)s письмо с просьбой об отзыве к от�
 msgstr[1] "%(count)s письма с просьбой об отзыве к отправке"
 msgstr[2] "%(count)s писем с просьбой об отзыве к отправке"
 
-#: manage/dashboard/services.py:559
+#: manage/dashboard/services.py:561
 #, python-format
 msgid "%(count)s product is out of stock"
 msgid_plural "%(count)s products are out of stock"
@@ -1474,7 +1507,7 @@ msgstr "Приветствие"
 msgid "Latest orders"
 msgstr "Последние заказы"
 
-#: manage/dashboard/tiles.py:150 manage/orders/forms.py:24
+#: manage/dashboard/tiles.py:150 manage/orders/forms.py:58
 msgid "Open orders"
 msgstr "Открытые заказы"
 
@@ -1678,28 +1711,28 @@ msgstr "Порог низкого запаса"
 msgid "Dashboard settings"
 msgstr "Настройки панели"
 
-#: manage/orders/forms.py:15
+#: manage/orders/forms.py:20
 msgid "Customer Name"
 msgstr "Имя клиента"
 
-#: manage/orders/forms.py:18
+#: manage/orders/forms.py:23
 msgid "Customer name"
 msgstr "Имя клиента"
 
-#: manage/orders/forms.py:22
+#: manage/orders/forms.py:27
 msgid "Order State"
 msgstr "Статус заказа"
 
-#: manage/orders/forms.py:24
-msgid "All States"
-msgstr "Все статусы"
-
-#: manage/orders/forms.py:29 manage/templates/manage/orders/order.html:233
+#: manage/orders/forms.py:34 manage/templates/manage/orders/order.html:233
 #: order/models.py:94 settings.py:93
 msgid "Payment Method"
 msgstr "Способ оплаты"
 
-#: manage/orders/forms.py:53
+#: manage/orders/forms.py:58
+msgid "All States"
+msgstr "Все статусы"
+
+#: manage/orders/forms.py:61
 msgid "All Payment Methods"
 msgstr "Все способы оплаты"
 
@@ -2178,21 +2211,27 @@ msgstr "Срок поставки"
 msgid "Returns"
 msgstr "Возвраты"
 
-#: manage/shop/views.py:81
+#: manage/shop/views.py:107
 msgid "Shop data has been saved."
 msgstr "Данные магазина сохранены."
 
-#: manage/shop/views.py:106
+#: manage/shop/views.py:132
 msgid "Shop default values have been saved."
 msgstr "Стандартные значения магазина сохранены."
 
-#: manage/shop/views.py:141
+#: manage/shop/views.py:167
 msgid "Order numbers have been saved."
 msgstr "Номера заказов сохранены."
 
-#: manage/shop/views.py:143
+#: manage/shop/views.py:169
 msgid "Please correct the indicated errors."
 msgstr "Исправьте обозначенные ошибки."
+
+#: manage/shop/views.py:252
+#, fuzzy
+#| msgid "Variants have been saved."
+msgid "Units have been saved."
+msgstr "Варианты сохранены."
 
 #: manage/static_blocks/forms.py:48
 #: manage/templates/manage/static_blocks/preview.html:3
@@ -2262,6 +2301,7 @@ msgstr "Назад к %(name)s"
 #: manage/templates/manage/products/product_list.html:60
 #: manage/templates/manage/products/tabs/_attachments.html:16
 #: manage/templates/manage/reviews/review_list.html:107
+#: manage/templates/manage/shop/tabs/_units.html:26
 #: manage/templates/manage/static_blocks/tabs/_files.html:16
 msgid "Actions"
 msgstr "Действия"
@@ -2869,6 +2909,7 @@ msgstr "Переместить критерий (Alt+стрелка вверх/�
 #: manage/templates/manage/properties/_new_option_row.html:11
 #: manage/templates/manage/properties/tabs/_property_group_row.html:14
 #: manage/templates/manage/property_groups/tabs/_property_row.html:14
+#: manage/templates/manage/shop/tabs/_new_unit_row.html:16
 #: manage/templates/manage/snippets/product_list_row.html:21
 msgid "New"
 msgstr "Новая"
@@ -2882,6 +2923,7 @@ msgstr "Новая"
 #: manage/templates/manage/properties/_options.html:38
 #: manage/templates/manage/properties/tabs/_property_group_row.html:15
 #: manage/templates/manage/property_groups/tabs/_property_row.html:15
+#: manage/templates/manage/shop/tabs/_units.html:43
 #: manage/templates/manage/snippets/product_list_row.html:22
 #: manage/templates/manage/snippets/sortable_item_remove.html:6
 msgid "Will be removed"
@@ -2900,6 +2942,8 @@ msgstr "Удалить критерий"
 #: manage/templates/manage/products/tabs/_variants_local_property_option.html:36
 #: manage/templates/manage/properties/_options.html:41
 #: manage/templates/manage/properties/_options.html:42
+#: manage/templates/manage/shop/tabs/_units.html:45
+#: manage/templates/manage/shop/tabs/_units.html:46
 #: manage/templates/manage/snippets/sortable_item_remove.html:12
 msgid "Undo"
 msgstr "Отменить"
@@ -3905,6 +3949,9 @@ msgstr "Правка"
 #: manage/templates/manage/products/tabs/_variants.html:134
 #: manage/templates/manage/products/tabs/_variants_local_property.html:28
 #: manage/templates/manage/products/tabs/_variants_local_property_option.html:35
+#: manage/templates/manage/shop/tabs/_new_unit_row.html:18
+#: manage/templates/manage/shop/tabs/_units.html:45
+#: manage/templates/manage/shop/tabs/_units.html:46
 #: manage/templates/manage/snippets/sortable_item_remove.html:10
 #: manage/templates/manage/snippets/sortable_item_remove.html:11
 #: manage/templates/manage/snippets/sortable_items_confirm.html:11
@@ -4427,6 +4474,7 @@ msgid "Option name"
 msgstr "Название опции"
 
 #: manage/templates/manage/properties/_options.html:64
+#: manage/templates/manage/shop/tabs/_units.html:65
 msgid "Add"
 msgstr "Добавить"
 
@@ -4939,6 +4987,33 @@ msgstr "Способы доставки не найдены."
 msgid "Shop Settings"
 msgstr "Настройки магазина"
 
+#: manage/templates/manage/shop/tabs/_unit_handle.html:6
+#: manage/templates/manage/snippets/sortable_item_handle.html:12
+#, fuzzy
+#| msgid "Drag to move, or press Alt+Arrow up/down"
+msgid "Drag to move, or press Alt+Arrow"
+msgstr "Перетащите, чтобы переместить, или нажмите Alt+стрелка вверх/вниз"
+
+#: manage/templates/manage/shop/tabs/_unit_handle.html:6
+#: manage/templates/manage/snippets/sortable_item_handle.html:13
+#, fuzzy
+#| msgid "Move criterion (Alt+Arrow up/down)"
+msgid "Move (Alt+Arrow)"
+msgstr "Переместить критерий (Alt+стрелка вверх/вниз)"
+
+#: manage/templates/manage/shop/tabs/_units.html:12
+msgid ""
+"The units the product forms offer for the price unit, the quantity field "
+"unit, the packing unit and the base price unit. Renaming a unit renames it "
+"in the products that use it; a unit products still use cannot be deleted."
+msgstr ""
+
+#: manage/templates/manage/shop/tabs/_units.html:61
+#, fuzzy
+#| msgid "Price unit"
+msgid "New unit"
+msgstr "Единица цены"
+
 #: manage/templates/manage/snippets/dropzone.html:9
 msgid "Drop files here or click to choose"
 msgstr "Перетащите файлы сюда или нажмите, чтобы выбрать"
@@ -5021,18 +5096,6 @@ msgstr "Без категории"
 #: manage/templates/manage/snippets/product_list_filters.html:64
 msgid "Only active products"
 msgstr "Только активные товары"
-
-#: manage/templates/manage/snippets/sortable_item_handle.html:12
-#, fuzzy
-#| msgid "Drag to move, or press Alt+Arrow up/down"
-msgid "Drag to move, or press Alt+Arrow"
-msgstr "Перетащите, чтобы переместить, или нажмите Alt+стрелка вверх/вниз"
-
-#: manage/templates/manage/snippets/sortable_item_handle.html:13
-#, fuzzy
-#| msgid "Move criterion (Alt+Arrow up/down)"
-msgid "Move (Alt+Arrow)"
-msgstr "Переместить критерий (Alt+стрелка вверх/вниз)"
 
 #: manage/templates/manage/snippets/sortable_items_confirm.html:16
 msgid ""
@@ -5349,11 +5412,18 @@ msgid "SEO"
 msgstr "SEO"
 
 #: manage/templatetags/lfs_manage_tags.py:29
+#, fuzzy
+#| msgid "Unit"
+msgctxt "tab"
+msgid "Units"
+msgstr "Единица"
+
+#: manage/templatetags/lfs_manage_tags.py:30
 msgctxt "tab"
 msgid "Upload"
 msgstr "Загрузка"
 
-#: manage/templatetags/lfs_manage_tags.py:30
+#: manage/templatetags/lfs_manage_tags.py:31
 msgctxt "tab"
 msgid "View"
 msgstr "Вид"

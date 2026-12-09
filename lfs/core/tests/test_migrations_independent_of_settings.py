@@ -1,4 +1,4 @@
-"""LFS's migrations must not depend on a shop's settings (price calculators, units, payment modules, order states).
+"""LFS's migrations must not depend on a shop's settings (price calculators, payment modules, order states).
 
 Otherwise every shop with other settings sees a pending migration, and makemigrations would write one into the
 installed django-lfs package.

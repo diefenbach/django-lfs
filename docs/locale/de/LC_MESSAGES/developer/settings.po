@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-lfs 1.11\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 15:35+0100\n"
+"POT-Creation-Date: 2026-12-09 07:48+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: django-lfs\n"
 "Language: de\n"
@@ -519,33 +519,6 @@ msgstr ""
 "Wenn True, ist die E-Mail-Adresse der Lieferadresse Pflicht. Diese "
 "Einstellung ist optional; der Standardwert ist ``False``."
 
-msgid "Units"
-msgstr "Einheiten"
-
-msgid "LFS_UNITS"
-msgstr "LFS_UNITS"
-
-msgid "A list of available units for the product."
-msgstr "Eine Liste der verfügbaren Einheiten für das Produkt."
-
-msgid "LFS_PRICE_UNITS"
-msgstr "LFS_PRICE_UNITS"
-
-msgid "A list of available units for the product price."
-msgstr "Eine Liste der verfügbaren Einheiten für den Produktpreis."
-
-msgid "LFS_BASE_PRICE_UNITS"
-msgstr "LFS_BASE_PRICE_UNITS"
-
-msgid "A list of available units for the product base price."
-msgstr "Eine Liste der verfügbaren Einheiten für den Grundpreis des Produkts."
-
-msgid "LFS_PACKING_UNITS"
-msgstr "LFS_PACKING_UNITS"
-
-msgid "A list of available units for the product packaging."
-msgstr "Eine Liste der verfügbaren Einheiten für die Verpackung des Produkts."
-
 msgid "E-Mails"
 msgstr "E-Mails"
 
@@ -692,3 +665,29 @@ msgstr "PAYPAL_CLIENT_SECRET"
 msgid "The secret of your PayPal REST app."
 msgstr "Das Secret Ihrer PayPal-REST-App."
 
+#~ msgid "Units"
+#~ msgstr "Einheiten"
+
+#~ msgid "LFS_UNITS"
+#~ msgstr "LFS_UNITS"
+
+#~ msgid "A list of available units for the product."
+#~ msgstr "Eine Liste der verfügbaren Einheiten für das Produkt."
+
+#~ msgid "LFS_PRICE_UNITS"
+#~ msgstr "LFS_PRICE_UNITS"
+
+#~ msgid "A list of available units for the product price."
+#~ msgstr "Eine Liste der verfügbaren Einheiten für den Produktpreis."
+
+#~ msgid "LFS_BASE_PRICE_UNITS"
+#~ msgstr "LFS_BASE_PRICE_UNITS"
+
+#~ msgid "A list of available units for the product base price."
+#~ msgstr "Eine Liste der verfügbaren Einheiten für den Grundpreis des Produkts."
+
+#~ msgid "LFS_PACKING_UNITS"
+#~ msgstr "LFS_PACKING_UNITS"
+
+#~ msgid "A list of available units for the product packaging."
+#~ msgstr "Eine Liste der verfügbaren Einheiten für die Verpackung des Produkts."
