@@ -7,6 +7,15 @@ Upgrade notes
 This page describes the changes you should know about when upgrading LFS to a newer version. The full list of
 changes is in the :doc:`release_notes`.
 
+Upgrading from 1.14.0 to 1.15.0
+===============================
+
+#. The management's CSS classes ``lfs-form`` and ``lfs-form-with-border`` are gone. A template of an add-on or a shop
+   that used them for its form sections marks each ``<fieldset>`` (or crispy ``Fieldset``) with
+   ``lfs-form-section`` instead, and can make its form narrower with ``lfs-form-width`` (see
+   :ref:`how_to_add_a_shop_tab`). The pages with a list on the left use ``col-12 col-md-3`` and ``col-12 col-md-9``;
+   an override that still uses ``col-3`` and ``col-9`` keeps the list beside the content on a phone.
+
 Upgrading from 1.13.0 to 1.14.0
 ===============================
 

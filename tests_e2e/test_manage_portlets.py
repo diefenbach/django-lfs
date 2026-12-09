@@ -210,24 +210,45 @@ PALETTE_IN_VIEW = """() => {
     body.scrollTop = body.scrollHeight;
     const tiles = body.querySelectorAll('.portlet-tile');
     const last = tiles[tiles.length - 1].getBoundingClientRect();
-    const below_header = document.querySelector('.scrollable-content').getBoundingClientRect().top;
+    const below_header = document.querySelector('main.scrollable-content').getBoundingClientRect().top;
     const above_footer = document.querySelector('.lfs-manage-footer').getBoundingClientRect().top;
     return card.getBoundingClientRect().top >= below_header && last.bottom <= above_footer;
 }"""
 
 
 @pytest.mark.parametrize("width, height", [(1280, 800), (1920, 1080)])
-def test_palette_stays_between_header_and_footer_before_and_after_scrolling(
+def test_palette_scrolls_with_the_slots_and_then_stays_between_header_and_footer(
     manager_page: Page, imprint: ShopPage, width: int, height: int
 ) -> None:
+    """Before scrolling the palette starts below the header, beside the slots; once the slots scroll it stays at the
+    top of the scrolling area and ends above the footer."""
     manager_page.set_viewport_size({"width": width, "height": height})
     manager_page.goto(reverse("lfs_manage_page_portlets", kwargs={"id": imprint.id}))
+    scroller = manager_page.locator("main.scrollable-content")
 
-    assert manager_page.evaluate(PALETTE_IN_VIEW)
+    assert manager_page.locator(".portlet-palette-card").bounding_box()["y"] >= scroller.bounding_box()["y"]
 
-    manager_page.locator(".scrollable-content").evaluate("el => el.scrollTo(0, el.scrollHeight)")
+    scroller.evaluate("el => el.scrollTo(0, el.scrollHeight)")
     manager_page.wait_for_timeout(100)
     assert manager_page.evaluate(PALETTE_IN_VIEW)
+
+
+def test_scrolled_palette_rises_to_the_top_of_the_scrolling_area(manager_page: Page, imprint: ShopPage) -> None:
+    """Once the slots scroll, the palette leaves its place below the page's heading and tabs and sticks just below
+    the header, instead of keeping the space above it."""
+    manager_page.set_viewport_size({"width": 1280, "height": 500})
+    manager_page.goto(reverse("lfs_manage_page_portlets", kwargs={"id": imprint.id}))
+    scroller = manager_page.locator("main.scrollable-content")
+    card = manager_page.locator(".portlet-palette-card")
+    start = card.bounding_box()["y"] - scroller.bounding_box()["y"]
+
+    scroller.evaluate("el => el.scrollTo(0, 150)")
+    manager_page.wait_for_timeout(100)
+
+    assert scroller.evaluate("el => el.scrollTop") == 150
+    top = card.bounding_box()["y"] - scroller.bounding_box()["y"]
+    # 1rem sticky offset (portlets.js) below the area's own 1rem padding.
+    assert top <= 32 < start
 
 
 def test_blocking_a_slot_marks_the_inherited_portlets_before_saving(manager_page: Page, shop: Shop) -> None:

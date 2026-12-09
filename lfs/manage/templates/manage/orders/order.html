@@ -7,7 +7,7 @@
 {% block content %}
     <div class="lfs-orders">
         <div class="row">
-            <aside class="scrollable-content col-3 bg-white border-end p-4 pt-3">
+            <aside class="scrollable-content col-12 col-md-3 bg-white border-end p-4 pt-3">
                 <div class="mb-3 fw-semibold">{% trans "Orders" %} {% include "manage/snippets/list_count.html" with count=orders_page.paginator.count %}</div>
                 
                 <!-- Filter Form in Sidebar -->
@@ -97,7 +97,7 @@
                 </div>
             </aside>
 
-            <main class="col-9 p-4 pt-3 scrollable-content">
+            <main class="col-12 col-md-9 p-4 pt-3 scrollable-content">
                 <div class="d-flex justify-content-between fw-semibold">
                     <nav aria-label="Breadcrumb" class="me-2">
                         <ol class="breadcrumb mb-0 small">
@@ -105,7 +105,7 @@
                             <li class="breadcrumb-item active" aria-current="page">{{ current_order.id }}</li>
                         </ol>
                     </nav>
-                    <div class="d-flex gap-2 mb-2">
+                    <div class="d-flex flex-wrap gap-2 mb-2">
                         <a href="{% url 'lfs_manage_orders' %}" class="btn btn-outline-primary btn-sm">
                             <i class="bi bi-list"></i> {% trans "All Orders" %}
                         </a>
@@ -130,7 +130,7 @@
                     <!-- Order State Change -->
                     <div class="card shadow mb-4">
                         <div class="card-body">
-                            <form action="{% url 'lfs_manage_change_order_state' %}" method="post" class="d-flex align-items-center gap-2">
+                            <form action="{% url 'lfs_manage_change_order_state' %}" method="post" class="d-flex flex-wrap align-items-center gap-2">
                                 {% csrf_token %}
                                 <label class="form-label mb-0">{% trans "State" %}:</label>
                                 <select id="states-filter" name="new-state" class="form-select form-select-sm" style="width: auto;">

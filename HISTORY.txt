@@ -1,6 +1,28 @@
 HISTORY
 =======
 
+1.15.0 (unreleased)
+===================
+
+Changed
+
+* Management: the forms fit the screen. On a phone the pages with a list on the left (delivery times, products,
+  orders, ...) show the list above the content, and no page scrolls sideways any more. On a wide screen forms of
+  labels and fields (shop settings, payment and shipping methods, taxes, SEO, a product's data, ...) are at most 48rem
+  wide and the units at most 32rem, instead of running over the whole window, and the fields of a product form are
+  equally wide; a variant's data keep the parent's values beside the fields, and tables and the editors for the main
+  texts stay wide. Templates can use the CSS classes ``lfs-form-width`` and ``lfs-form-width-narrow`` for this.
+* Management: the sections of a form are light cards with their heading inside (class ``lfs-form-section``) instead
+  of dark boxes with the heading on the border. Sections that held a single field under a heading repeating its label
+  are merged: a product's general data, name and URL; its three SEO fields; the shop's price calculator and delivery
+  time (now under "General").
+* Management: the shop's invoice and shipping countries are lists of checkboxes (class ``lfs-checkbox-list``, which
+  scrolls when long) instead of multiple selects, where a click without Ctrl lost the other countries.
+* Management: the units table on the Shop settings page highlights the row under the pointer and keeps its Add button
+  on one line.
+* Management: the portlet palette scrolls with the slots until it reaches the top of the page, then stays in view; its
+  tiles are a little wider, and long portlet names wrap between words instead of being hyphenated.
+
 1.14.0 (2026-12-09)
 ===================
 

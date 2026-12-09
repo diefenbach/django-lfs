@@ -3,7 +3,7 @@ from django.forms import ClearableFileInput
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 from crispy_forms.helper import FormHelper
-from crispy_forms.layout import Layout, Fieldset
+from crispy_forms.layout import Field, Fieldset, Layout
 
 from lfs.core.models import Shop
 from lfs.manage.static_blocks.forms import setup_static_block_field
@@ -25,28 +25,33 @@ class ShopDataForm(forms.ModelForm):
                 "name",
                 "shop_owner",
                 "city",
+                css_class="lfs-form-section",
             ),
             Fieldset(
                 _("E-Mails"),
                 "from_email",
                 "notification_emails",
+                css_class="lfs-form-section",
             ),
             Fieldset(
                 _("Checkout"),
                 "checkout_type",
                 "confirm_toc",
+                css_class="lfs-form-section",
             ),
             Fieldset(
                 _("Google"),
                 "google_analytics_id",
                 "ga_site_tracking",
                 "ga_ecommerce_tracking",
+                css_class="lfs-form-section",
             ),
             Fieldset(
                 _("Content"),
                 "description",
                 "image",
                 "static_block",
+                css_class="lfs-form-section",
             ),
         )
 
@@ -79,18 +84,17 @@ class ShopDefaultValuesForm(forms.ModelForm):
         self.helper.form_tag = False
         self.helper.layout = Layout(
             Fieldset(
-                _("Price Calculator"),
+                _("General"),
                 "price_calculator",
-            ),
-            Fieldset(
-                _("Delivery Time"),
                 "delivery_time",
+                css_class="lfs-form-section",
             ),
             Fieldset(
                 _("Countries"),
                 "default_country",
-                "invoice_countries",
-                "shipping_countries",
+                Field("invoice_countries", wrapper_class="lfs-checkbox-list"),
+                Field("shipping_countries", wrapper_class="lfs-checkbox-list"),
+                css_class="lfs-form-section",
             ),
             Fieldset(
                 _("Returns"),
@@ -98,6 +102,7 @@ class ShopDefaultValuesForm(forms.ModelForm):
                 "return_fees",
                 "return_method",
                 "return_policy_url",
+                css_class="lfs-form-section",
             ),
         )
 
@@ -114,3 +119,7 @@ class ShopDefaultValuesForm(forms.ModelForm):
             "return_method",
             "return_policy_url",
         )
+        widgets = {
+            "invoice_countries": forms.CheckboxSelectMultiple,
+            "shipping_countries": forms.CheckboxSelectMultiple,
+        }

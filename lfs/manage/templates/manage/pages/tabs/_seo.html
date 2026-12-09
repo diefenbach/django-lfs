@@ -3,7 +3,7 @@
      id="seo-content" 
      role="tabpanel" 
      aria-labelledby="seo-tab">
-    <form method="post">
+    <form class="lfs-form-width" method="post">
         {% csrf_token %}
         {{ form|crispy }}
         {% include "manage/snippets/save_pill.html" %}

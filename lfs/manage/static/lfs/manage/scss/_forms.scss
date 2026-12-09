@@ -1,44 +1,41 @@
-.lfs-form {
-    fieldset legend {
-        font-size: 0.9rem;
-        font-weight: 600;
-        color: #495057;
+// A form section is a light card with its heading inside, as the sections of the product's variants tab
+// (border rounded p-3 mb-4 with an h6). Used on the hand-written fieldsets (product tabs) and in crispy layouts
+// (Fieldset(..., css_class="lfs-form-section")).
+.lfs-form-section {
+    min-width: 0;
+    margin: 0 0 1.5rem;
+    padding: 1rem;
+    border: var(--bs-border-width) solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius);
+
+    > legend {
+        float: left;
+        width: 100%;
+        margin-bottom: 1rem;
         padding: 0;
-        margin-bottom: 0;
-        background-color: white;
-        width: fit-content;
-        position: relative;
-        top: -0.95rem;
-        margin-left: 0.2rem;
-        display: inline;
-        padding: 0 0.25rem;
+        font-size: 1rem;
+        font-weight: 500;
+        line-height: 1.2;
+
+        // The legend floats (as in Bootstrap's reboot), so it stays inside the card instead of sitting in its border.
+        + * {
+            clear: left;
+        }
+    }
+
+    // The last field's margin (Bootstrap's mb-3, which is !important) would add to the card's padding.
+    > :last-child,
+    > :last-child > :last-child {
+        margin-bottom: 0 !important;
     }
 }
 
-.lfs-form-with-border {
-    fieldset {
-        border: 1px solid rgb(33, 37, 41) !important;
-        border-radius: var(--bs-border-radius) !important;
-        border-radius: 0.25rem !important;
-        padding: 0.25rem 1rem !important;
-        margin-bottom: 1.5rem !important;
-    }
-
-    fieldset legend {
-        font-size: 0.9rem;
-        font-weight: 600;
-        color: #495057;
-        padding: 0;
-        margin-bottom: 0;
-        background-color: white;
-        width: fit-content;
-        position: relative;
-        top: -0.95rem;
-        margin-left: 0.2rem;
-        display: inline;
-        padding: 0 0.25rem;
-    }
+// Checkbox lists (the countries of the shop's default values) scroll when they hold many entries.
+.lfs-checkbox-list fieldset > div {
+    max-height: 15rem;
+    overflow-y: auto;
 }
+
 // The pencil beside a static block select is hidden while no block is chosen; its d-flex would show it anyway. The
 // select then ends the input group and keeps its round right corners; Tom Select puts its control into a .ts-wrapper
 // beside the hidden select.

@@ -6,7 +6,7 @@
     {% trans "These options apply globally to all voucher groups." %}
 </div>
 
-<form method="post">
+<form class="lfs-form-width" method="post">
     {% csrf_token %}
     {{ form|crispy }}
     {% include "manage/snippets/save_pill.html" %}

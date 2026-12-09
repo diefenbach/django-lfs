@@ -116,14 +116,11 @@ Default Values tab
 .. image:: /images/manage_shop_default_values.png
    :alt: The Default Values tab of the shop preferences
 
-Price Calculator
-^^^^^^^^^^^^^^^^
+General
+^^^^^^^
 
 Price calculator
     The price calculator of all products that do not select one themselves.
-
-Delivery Time
-^^^^^^^^^^^^^
 
 Delivery time
     The delivery time used when none can be calculated for a product.
@@ -136,10 +133,10 @@ Default shipping country
     a country.
 
 Invoice countries
-    The countries customers can select in the invoice address.
+    The countries customers can select in the invoice address: check each one. A long list scrolls.
 
 Shipping countries
-    The countries customers can select in the shipping address.
+    The countries customers can select in the shipping address: check each one. A long list scrolls.
 
 .. note::
 
