@@ -7,21 +7,18 @@
 .swiper.carousel {
   max-width: 1320px;
   margin: 1rem auto 0;
-  padding-bottom: 2rem; // room for the bullets below the card
 
-  // The arrows are round 40px buttons, 12px inside the card's edges and centred on the card, not on the card plus
-  // the bullets. Swiper positions them with these properties; its rules win over ours of the same specificity.
-  --swiper-navigation-size: 40px;
-  --swiper-navigation-sides-offset: 12px;
-  --swiper-navigation-top-offset: calc(50% - 1rem);
+  --swiper-navigation-size: 40px; // also the touch target on phones
   --swiper-navigation-color: #{$theme-dark};
   --swiper-pagination-color: #{$theme-primary};
   --swiper-pagination-bullet-inactive-color: #{$theme-border};
   --swiper-pagination-bullet-inactive-opacity: 1;
+  --swiper-pagination-bullet-size: 10px;
 }
 
 .carousel {
-  // All slides are as high as the highest, so the page below does not move when the slide changes.
+  // From 768px all slides are as high as the highest, so the page below does not move when the slide changes; below,
+  // each slide is as high as its own content (Swiper's autoHeight sets the wrapper's height).
   .swiper-slide {
     display: flex;
     height: auto;
@@ -57,7 +54,7 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 2rem 3.5rem 2rem 2.5rem;
+    padding: 2rem 2.5rem;
 
     h2 {
       margin: 0 0 0.75rem;
@@ -73,51 +70,81 @@
       padding-left: 1.2rem;
     }
 
-    // The text comes from an editor and often has empty paragraphs and line breaks for spacing; the card spaces
-    // its content itself.
-    p:empty,
-    > p > br:first-child,
-    > br,
-    h3 br {
+    // The template strips the editor's empty paragraphs; the browser still makes empty ones around a heading that
+    // the editor put inside a paragraph.
+    p:empty {
       display: none;
     }
 
-    // A link in a heading is the slide's call to action: shown as a button.
+    // A link in a heading is the slide's call to action: shown as a button in the dark accent, which carries white
+    // text in every theme (the plain accent may be too light for it).
     h3 {
-      margin: 1rem 0 0;
+      margin: 0.75rem 0 0;
       font-size: 1rem;
       text-align: left !important; // overrides the editor's inline alignment
     }
 
-    h3 a {
+    h3 a,
+    a.btn-primary {
       display: inline-block;
       padding: 0.55rem 1.1rem;
+      border: 0;
       border-radius: 0.375rem;
-      background-color: $theme-primary;
+      background-color: $theme-primary-on-sand;
       color: white;
       font-weight: 600;
       text-decoration: none;
+
+      &:hover,
+      &:focus-visible {
+        background-color: color-mix(in srgb, #{$theme-primary-on-sand} 85%, black);
+        color: white;
+      }
     }
   }
 
-  .swiper-button-next,
-  .swiper-button-prev {
-    border-radius: 50%;
-    background-color: white;
-    box-shadow: 0 2px 8px rgba($theme-dark, 0.2);
+  // Arrows and bullets in one row below the card, so they cover neither the image nor the text. Nested in
+  // `.carousel-controls` to win over Swiper's positioning, e.g. `.swiper-horizontal .swiper-button-next`.
+  .carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
 
-    // Swiper's arrow icon fills its button.
-    svg {
-      height: 16px;
+    .swiper-button-next,
+    .swiper-button-prev {
+      position: static;
+      box-sizing: border-box; // 40px with the border, the size of a touch target
+      margin: 0;
+      border: 1px solid $theme-border;
+      border-radius: 50%;
+      background-color: white;
+      box-shadow: 0 1px 4px rgba($theme-dark, 0.15);
+
+      svg {
+        height: 14px;
+      }
+
+      &:hover {
+        border-color: $theme-primary;
+      }
+    }
+
+    .swiper-pagination {
+      position: static;
+      display: flex;
+      width: auto;
+      transform: none;
     }
   }
 
-  .swiper-pagination {
-    bottom: 0;
-  }
-
-  // Image above text; on a phone the slides are swiped, so the arrows would only cover the text.
+  // Image above text.
   @include down(md) {
+    .swiper-wrapper {
+      align-items: flex-start;
+    }
+
     .swiper-slide {
       flex-direction: column;
     }
@@ -129,16 +156,11 @@
 
     .slide-text {
       justify-content: flex-start;
-      padding: 1.25rem 1.25rem 1.5rem;
+      padding: 1.25rem;
 
       h2 {
         font-size: 1.3rem;
       }
-    }
-
-    .swiper-button-next,
-    .swiper-button-prev {
-      display: none;
     }
   }
 }

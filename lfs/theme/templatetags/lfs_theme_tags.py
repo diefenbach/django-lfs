@@ -301,3 +301,32 @@ def prices_include_tax(context: Context, products: Iterable[Product]) -> set[boo
     """
     request = context.get("request")
     return {product.price_includes_tax(request) for product in products}
+
+
+# Spacing an HTML editor leaves in content: blanks (also as entities), line breaks, and inline tags a block starts with.
+_BLANK = r"(?:\s|&nbsp;|&#160;|&#xa0;|\xa0)"
+_BLANK_OR_BR = rf"(?:{_BLANK}|<br\s*/?>)"
+_BLOCK = r"(?:p|div|ul|ol|li|h[1-6]|blockquote|table)"
+_EMPTY_PARAGRAPH = re.compile(rf"<p\b[^>]*>{_BLANK_OR_BR}*</p>", re.IGNORECASE)
+_BLANKS_AFTER_BLOCK_START = re.compile(
+    rf"(\A|<{_BLOCK}\b[^>]*>|</{_BLOCK}>)((?:\s*<(?:strong|b|em|i|span|a)\b[^>]*>)*){_BLANK_OR_BR}+", re.IGNORECASE
+)
+_BLANKS_BEFORE_BLOCK_END = re.compile(rf"{_BLANK_OR_BR}+(?=</?{_BLOCK}\b|\Z)", re.IGNORECASE)
+
+
+@register.filter(is_safe=True)
+def tidy_editor_html(html: str | None) -> str:
+    """Remove the spacing an HTML editor leaves in content, so the theme's CSS spaces it alone.
+
+    Drops empty paragraphs (also those holding only `&nbsp;` or `<br>`, which CSS cannot hide) and blanks and line
+    breaks at the start and end of the content and of its blocks. Line breaks within text stay. The result is only as
+    safe as the content: HTML marked safe (`|safe`) stays HTML, anything else is escaped by the template.
+    """
+    previous = None
+    html = html or ""
+    while html != previous:
+        previous = html
+        html = _EMPTY_PARAGRAPH.sub("", html)
+        html = _BLANKS_AFTER_BLOCK_START.sub(r"\1\2", html)
+        html = _BLANKS_BEFORE_BLOCK_END.sub("", html)
+    return html.strip()

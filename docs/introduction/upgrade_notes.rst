@@ -42,6 +42,12 @@ Upgrading from 1.13.0
    ``OrderFilterService.filter_orders`` of the management still takes the session filters. ``day_range`` moved from
    ``lfs.manage.utils`` to ``lfs.core.utils``. Code that imports the old paths has to be changed.
 
+#. The theme's carousel template ``lfs_carousel/carousel.html`` puts the arrows and bullets into a new
+   ``<div class="carousel-controls">`` below the slides, the slide text into ``<div class="slide-body">`` instead of
+   a ``<p>``, runs it through the new filter ``tidy_editor_html`` and passes Swiper's screen reader labels as
+   ``data-*`` attributes; ``lfs_theme/js/addons/carousel.js`` reads them. A theme that overrides the template, the
+   script or ``_swiper.scss`` should take over these changes.
+
 Upgrading from 1.11.0 to 1.12.0
 ===============================
 

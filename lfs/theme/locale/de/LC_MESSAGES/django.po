@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 05:47+0100\n"
+"POT-Creation-Date: 2026-12-08 19:59+0100\n"
 "PO-Revision-Date: 2011-03-30 09:35+0100\n"
 "Last-Translator: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -1196,6 +1196,22 @@ msgid "1 product was found."
 msgid_plural "%(counter)s products were found."
 msgstr[0] "1 Produkt wurde gefunden."
 msgstr[1] "%(counter)s Produkte wurden gefunden."
+
+#: templates/lfs_carousel/carousel.html:6
+msgid "Previous slide"
+msgstr "Vorheriges Bild"
+
+#: templates/lfs_carousel/carousel.html:6
+msgid "Next slide"
+msgstr "Nächstes Bild"
+
+#: templates/lfs_carousel/carousel.html:6
+msgid "Go to slide {{index}}"
+msgstr "Zu Bild {{index}}"
+
+#: templates/lfs_carousel/carousel.html:6
+msgid "{{index}} of {{slidesLength}}"
+msgstr "{{index}} von {{slidesLength}}"
 
 #: templates/lfs_paypal/back_to_checkout.html:4
 msgid "Back to “Review & order”"
