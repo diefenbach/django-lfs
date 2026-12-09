@@ -51,7 +51,7 @@ def shop() -> Shop:
 def test_the_tabs_lead_to_every_setting(manager):
     tabs = manager.get(reverse("lfs_manage_shop_data")).context["tabs"]
 
-    assert [name for name, _ in tabs][:5] == ["data", "default_values", "order_numbers", "seo", "portlets"]
+    assert [key for key, _label, _url in tabs][:5] == ["data", "default_values", "order_numbers", "seo", "portlets"]
 
 
 class TestData:

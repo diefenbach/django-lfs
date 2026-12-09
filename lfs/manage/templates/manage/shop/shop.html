@@ -17,14 +17,14 @@
                     </div>
 
                     <ul class="nav nav-tabs" id="shopTabs" role="tablist" hx-swap-oob="true">
-                        {% for key, url in tabs %}
+                        {% for key, label, url in tabs %}
                             <li class="nav-item" role="presentation">
                                 <a class="nav-link {% if active_tab == key %}active{% endif %}" 
                                 href="{{ url }}"
                                 role="tab"
                                 aria-controls="{{ key }}-content"
                                 aria-selected="{% if active_tab == key %}true{% else %}false{% endif %}">
-                                    {{ key|tab_label }}
+                                    {{ label }}
                                 </a>
                             </li>
                         {% endfor %}
@@ -43,6 +43,8 @@
                             {% include "manage/shop/tabs/_portlets.html" %}
                         {% elif active_tab == "carousel" %}
                             {% include "manage/shop/tabs/_carousel.html" %}
+                        {% elif addon_tab %}
+                            {% include addon_tab.template %}
                         {% endif %}
                     </div>
                 </div>

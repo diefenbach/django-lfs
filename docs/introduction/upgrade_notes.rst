@@ -7,6 +7,14 @@ Upgrade notes
 This page describes the changes you should know about when upgrading LFS to a newer version. The full list of
 changes is in the :doc:`release_notes`.
 
+Upgrading from 1.13.0
+=====================
+
+#. The template ``manage/shop/shop.html`` gets the tabs of the Shop settings page as ``(key, label, url)`` instead
+   of ``(key, url)``, so that tabs of add-ons show their own label. An override of the template has to loop over
+   ``{% for key, label, url in tabs %}``, show ``{{ label }}`` instead of ``{{ key|tab_label }}``, and include
+   ``addon_tab.template`` when ``addon_tab`` is set (see :ref:`how_to_add_a_shop_tab`).
+
 Upgrading from 1.11.0 to 1.12.0
 ===============================
 

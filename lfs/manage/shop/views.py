@@ -6,7 +6,7 @@ from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.http import Http404, HttpRequest, HttpResponse, HttpResponseRedirect
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
-from django.views.generic import UpdateView, TemplateView
+from django.views.generic import UpdateView, TemplateView, View
 
 import lfs.core.utils
 from lfs.core.models import Shop
@@ -14,11 +14,17 @@ from lfs.core.signals import shop_changed
 from lfs.core.utils import import_symbol
 from lfs.manage.portlets.views import PortletsInlineView
 from lfs.manage.shop.forms import ShopDataForm, ShopDefaultValuesForm
+from lfs.manage.shop.tabs import get_shop_tab, shop_tabs
+from lfs.manage.templatetags.lfs_manage_tags import tab_label
 from lfs.settings import lfs_setting
 
 
 class ShopTabMixin:
-    """Mixin for tab navigation in Shop views."""
+    """Mixin for tab navigation in Shop views.
+
+    Add-on tab views (lfs.manage.shop.tabs) use it too, with ``tab_name`` set to their tab's key; the registered tab
+    is then in the context as ``addon_tab``, so ``manage/shop/shop.html`` includes its template.
+    """
 
     template_name = "manage/shop/shop.html"
     tab_name: Optional[str] = None
@@ -37,22 +43,40 @@ class ShopTabMixin:
                 "shop": shop,
                 "active_tab": self.tab_name,
                 "tabs": self._get_tabs(shop),
+                "addon_tab": get_shop_tab(self.tab_name),
             }
         )
         return ctx
 
-    def _get_tabs(self, shop: Shop) -> List[Tuple[str, str]]:
-        """Creates tab navigation URLs."""
-        tabs = [
-            ("data", reverse("lfs_manage_shop_data")),
-            ("default_values", reverse("lfs_manage_shop_default_values")),
-            ("order_numbers", reverse("lfs_manage_shop_order_numbers")),
-            ("seo", reverse("lfs_manage_shop_seo")),
-            ("portlets", reverse("lfs_manage_shop_portlets")),
-        ]
+    def _get_tabs(self, shop: Shop) -> List[Tuple[str, str, str]]:
+        """Return the shop's tabs as (key, label, url): the built-in tabs, then those registered by add-ons."""
+        keys = ["data", "default_values", "order_numbers", "seo", "portlets"]
         if apps.is_installed("lfs_carousel"):
-            tabs.append(("carousel", reverse("lfs_manage_shop_carousel")))
+            keys.append("carousel")
+        tabs = [(key, tab_label(key), reverse(f"lfs_manage_shop_{key}")) for key in keys]
+        tabs += [
+            (tab.key, str(tab.label), reverse("lfs_manage_shop_tab", kwargs={"key": tab.key})) for tab in shop_tabs()
+        ]
         return tabs
+
+
+class ShopAddonTabView(PermissionRequiredMixin, View):
+    """Serves the shop tab an add-on registered under ``key`` by handing the request to the tab's view.
+
+    The ``core.manage_shop`` permission is checked before the tab is looked up, so a visitor without it learns nothing
+    about the registered tabs. Raises Http404 if no tab is registered under ``key``.
+    """
+
+    permission_required = "core.manage_shop"
+
+    def dispatch(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
+        """Check the permission, then call the tab's view with the request."""
+        if not self.has_permission():
+            return self.handle_no_permission()
+        tab = get_shop_tab(kwargs["key"])
+        if tab is None:
+            raise Http404("No such shop tab.")
+        return tab.view(request)
 
 
 class ShopDataView(PermissionRequiredMixin, ShopTabMixin, UpdateView):
