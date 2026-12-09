@@ -273,3 +273,18 @@ $dark-link-rgb: 111, 194, 174;
         border-top-color: var(--bs-body-color);
     }
 }
+
+// Templates of add-ons that still use the light utility classes follow the dark page too.
+[data-bs-theme="dark"] {
+    .bg-white {
+        background-color: var(--bs-body-bg) !important;
+    }
+
+    .bg-light {
+        background-color: var(--bs-tertiary-bg) !important;
+    }
+
+    .text-dark {
+        color: var(--bs-body-color) !important;
+    }
+}

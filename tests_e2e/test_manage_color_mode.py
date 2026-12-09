@@ -167,6 +167,40 @@ def test_buttons_and_links_stay_readable_in_dark_mode(manager_page: Page, shop) 
     assert contrast(manager_page, colours["link"], colours["page"]) >= 4.5
 
 
+def test_light_utility_classes_of_add_ons_follow_dark_mode(manager_page: Page, shop) -> None:
+    """Templates of add-ons may still use bg-white, bg-light and text-dark; in dark mode they must not show a light
+    box on the dark page or dark text on it."""
+    manager_page.emulate_media(color_scheme="dark")
+    manager_page.goto("/manage/dashboard/")
+    assert theme(manager_page) == "dark"
+    colours = manager_page.evaluate(
+        """() => {
+            const box = (className) => {
+                const element = document.createElement('div');
+                element.className = className;
+                element.textContent = 'Add-on';
+                document.querySelector('.container-fluid').append(element);
+                return getComputedStyle(element);
+            };
+            const white = box('bg-white text-dark');
+            const light = box('bg-light');
+            return {
+                page: getComputedStyle(document.body).backgroundColor,
+                white: white.backgroundColor,
+                whiteText: white.color,
+                light: light.backgroundColor,
+                lightText: light.color,
+            };
+        }"""
+    )
+
+    assert colours["white"] == colours["page"]
+    assert contrast(manager_page, colours["whiteText"], colours["white"]) >= 4.5
+    # bg-light stays a shade apart from the page, but dark.
+    assert contrast(manager_page, colours["light"], "rgb(255, 255, 255)") >= 4.5
+    assert contrast(manager_page, colours["lightText"], colours["light"]) >= 4.5
+
+
 def test_text_editors_take_the_dark_skin_in_dark_mode(manager_page: Page, shop) -> None:
     decking = Category.objects.create(name="Decking", slug="decking", description="<p>Hard wood.</p>")
     manager_page.emulate_media(color_scheme="dark")

@@ -1122,4 +1122,14 @@ tr.is-removed > td > .input-group + [data-removed-badge] {
   border-top-color: var(--bs-body-color);
 }
 
+[data-bs-theme=dark] .bg-white {
+  background-color: var(--bs-body-bg) !important;
+}
+[data-bs-theme=dark] .bg-light {
+  background-color: var(--bs-tertiary-bg) !important;
+}
+[data-bs-theme=dark] .text-dark {
+  color: var(--bs-body-color) !important;
+}
+
 /*# sourceMappingURL=main.css.map */
