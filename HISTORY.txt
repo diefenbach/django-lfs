@@ -1,6 +1,16 @@
 HISTORY
 =======
 
+Unreleased
+==========
+
+Added
+
+* Management: add-ons can add tabs to the Shop settings page: they register a ``ShopTab`` (key, label, view,
+  template) with ``lfs.manage.shop.tabs.register_shop_tab``, LFS lists it after its own tabs and serves its view under
+  ``/manage/shop/tabs/<key>/`` (URL name ``lfs_manage_shop_tab``) after checking the ``manage_shop`` permission. See
+  the developer how-to "How to add a tab to the shop settings".
+
 1.13.0 (2026-12-08)
 ===================
 
