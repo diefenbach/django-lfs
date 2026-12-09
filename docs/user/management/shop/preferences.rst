@@ -255,3 +255,6 @@ Delete
 
 ``Save`` stores all changes of the list at once; ``Cancel`` discards them. Each name can be used only once and can
 have at most 20 characters.
+
+A product keeps a unit that is no longer in the list: its form still shows it, and saving the product does not
+remove it.
