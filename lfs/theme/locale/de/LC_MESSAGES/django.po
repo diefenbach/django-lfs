@@ -404,6 +404,10 @@ msgstr "Angehaktes Zubehör kommt zusammen mit dem Produkt in den Warenkorb."
 msgid "Downloads"
 msgstr "Downloads"
 
+#: templates/lfs/catalog/sorting.html:10
+msgid "Relevance"
+msgstr "Relevanz"
+
 #: templates/lfs/catalog/sorting.html:14 templates/lfs/portlets/filter.html:111
 msgid "Go!"
 msgstr "Los!"

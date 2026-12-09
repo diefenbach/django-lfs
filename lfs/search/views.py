@@ -7,7 +7,7 @@ from django.core.paginator import InvalidPage
 from django.core.paginator import Paginator
 from django.urls import reverse
 from django.db import connection
-from django.db.models import Q
+from django.db.models import BooleanField, Case, Q, QuerySet, Value, When
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import render
 from django.template.loader import render_to_string
@@ -23,6 +23,13 @@ SEARCH_FIELDS = ("name", "short_description", "description", "manufacturer__name
 MAX_QUERY_LENGTH = 200
 
 
+def _contains_lookup() -> str:
+    """The lookup for "contains, ignoring case": with unaccent on PostgreSQL with django.contrib.postgres."""
+    if connection.vendor == "postgresql" and apps.is_installed("django.contrib.postgres"):
+        return "unaccent__icontains"
+    return "icontains"
+
+
 def product_search_query(q: str) -> Q:
     """Return the filter for active products whose text fields, or those of an active variant, contain ``q``,
     ignoring case. Variants themselves are not returned; a product whose type is no longer "product with variants"
@@ -30,10 +37,7 @@ def product_search_query(q: str) -> Q:
 
     On PostgreSQL with django.contrib.postgres accents are ignored too (unaccent); other databases have no unaccent.
     """
-    if connection.vendor == "postgresql" and apps.is_installed("django.contrib.postgres"):
-        lookup = "unaccent__icontains"
-    else:
-        lookup = "icontains"
+    lookup = _contains_lookup()
     own = Q()
     in_variant = Q()
     for field in SEARCH_FIELDS:
@@ -45,6 +49,21 @@ def product_search_query(q: str) -> Q:
         & ~Q(sub_type=VARIANT)
         & (own | (Q(sub_type=PRODUCT_WITH_VARIANTS, variants__active=True) & in_variant))
     )
+
+
+def order_by_relevance(products: QuerySet[Product], q: str, sorting: str) -> QuerySet[Product]:
+    """Order found ``products`` by relevance for ``q``: those whose name contains ``q`` first, then the others;
+    within each, deliverable products (as ``Product.is_deliverable``) before not deliverable ones; then ``sorting``."""
+    return products.annotate(
+        name_matches=Case(
+            When(Q(**{f"name__{_contains_lookup()}": q}), then=Value(True)),
+            default=Value(False),
+            output_field=BooleanField(),
+        ),
+        deliverable_first=Case(
+            When(Product.deliverable_q(), then=Value(True)), default=Value(False), output_field=BooleanField()
+        ),
+    ).order_by("-name_matches", "-deliverable_first", sorting)
 
 
 def livesearch(request: HttpRequest, template_name: str = "lfs/search/livesearch_results.html") -> HttpResponse:
@@ -85,7 +104,8 @@ def livesearch(request: HttpRequest, template_name: str = "lfs/search/livesearch
 
 def search(request: HttpRequest, template_name: str = "lfs/search/search_results.html") -> HttpResponse:
     """Returns the search result according to given query (via get request, cut to MAX_QUERY_LENGTH characters)
-    ordered by the globally set sorting, page ``start`` of it with the shop's product rows × cols per page.
+    ordered by the customer's chosen sorting, else by relevance (``order_by_relevance`` with the shop's default
+    sorting as tie-breaker), page ``start`` of it with the shop's product rows × cols per page.
     """
     q = request.GET.get("q", "")[:MAX_QUERY_LENGTH]
 
@@ -106,9 +126,12 @@ def search(request: HttpRequest, template_name: str = "lfs/search/search_results
     products = Product.objects.filter(product_search_query(q)).distinct()
     amount_of_products = products.count()
 
-    # Sorting: the customer's choice, else the shop's default (as in categories)
-    sorting = request.session.get("sorting") or getattr(settings, "LFS_PRODUCTS_SORTING", "effective_price")
-    products = products.order_by(sorting)
+    # Sorting: the customer's choice, else relevance with the shop's default sorting as tie-breaker
+    sorting = request.session.get("sorting")
+    if sorting:
+        products = products.order_by(sorting)
+    else:
+        products = order_by_relevance(products, q, getattr(settings, "LFS_PRODUCTS_SORTING", "effective_price"))
 
     # A page holds as many products as a category of the shop's format.
     shop = get_default_shop(request)

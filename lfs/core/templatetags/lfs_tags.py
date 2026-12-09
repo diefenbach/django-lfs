@@ -146,15 +146,19 @@ def shipping(context, variant):
 
 
 @register.inclusion_tag("lfs/catalog/sorting.html", takes_context=True)
-def sorting(context):
-    """ """
+def sorting(context, relevance: bool = False) -> dict:
+    """The sorting select: the sortings of ``SORTING_MAP`` and the customer's current one.
+
+    With ``relevance`` (the search) it offers "Relevance" first, selected while the customer has chosen no sorting;
+    choosing it removes the customer's sorting.
+    """
     request = context.get("request")
     sorting = request.session.get("sorting")
     # prepare list of available sort options, sorted by SORTING_MAP_ORDER
     sort_options = []
     for item in SORTING_MAP:
         sort_options.append(item)
-    return {"current": sorting, "sort_options": sort_options}
+    return {"current": sorting, "sort_options": sort_options, "relevance": relevance}
 
 
 @register.inclusion_tag("lfs/catalog/breadcrumbs.html", takes_context=True)

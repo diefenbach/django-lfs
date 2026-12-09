@@ -2123,6 +2123,13 @@ class Product(models.Model):
             else:
                 return self.deliverable
 
+    @staticmethod
+    def deliverable_q() -> models.Q:
+        """The filter for products that are not variants and that ``is_deliverable`` calls deliverable, for ordering
+        or filtering in the database. Keep both rules in step."""
+        out_of_stock = models.Q(manage_stock_amount=True, stock_amount__lte=0, order_time__isnull=True)
+        return models.Q(deliverable=True) & ~out_of_stock
+
     def get_manual_delivery_time(self):
         """
         Returns the manual delivery time of a product or None.

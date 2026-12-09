@@ -5,6 +5,9 @@
         {% csrf_token %}
         <select class="form-select" name="sorting"
                 onchange="this.form.submit()">
+            {% if relevance %}
+            <option value=""{% if not current %} selected="selected"{% endif %}>{% trans 'Relevance' %}</option>
+            {% endif %}
             {% for item in sort_options %}
             <option value="{{ item.default }}"
                 {% if item.default == current %}selected="selected"{% endif %}>{{ item.title }}</option>
