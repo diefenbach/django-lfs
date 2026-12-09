@@ -4,6 +4,15 @@ HISTORY
 1.15.0 (unreleased)
 ===================
 
+Added
+
+* Management: a dark mode. The management follows the system's light or dark mode; the user menu (top right) has
+  Light, Dark and System to choose one for the browser, which it keeps across pages and visits. Buttons, links and
+  active states take a lighter pine in dark mode, and the text editors, date pickers and searchable selects follow
+  the mode. Templates of add-ons use Bootstrap's ``bg-body``, ``bg-body-tertiary`` and colour variables instead of
+  ``bg-white``, ``bg-light`` and fixed colours (see the upgrade notes); text editors of add-ons get the dark skin
+  without a change.
+
 Changed
 
 * Management: the forms fit the screen. On a phone the pages with a list on the left (delivery times, products,

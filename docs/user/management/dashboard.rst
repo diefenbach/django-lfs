@@ -27,11 +27,36 @@ Help
     new tab. In a German management interface it opens the German documentation.
 
 User menu
-    At the right edge, a person icon: ``Logout`` logs you out and leads to the shop.
+    At the right edge, a person icon: ``Light``, ``Dark`` and ``System`` choose the colours of the management
+    interface (see :ref:`dashboard_colour_mode`); ``Logout`` logs you out and leads to the shop.
 
 On a window from 1400 pixels wide the icons of the help and the user menu show their names. On a narrower one they
 show only their icons, so the header fits; point at an icon to see its name. On a narrow window the header folds
 into a button that opens the menus and links, with their names; the shop name stays beside it.
+
+.. _dashboard_colour_mode:
+
+Light and dark mode
+===================
+
+The management interface follows the light or dark mode of your system: with a dark system it shows light text on
+a dark background. To choose a mode yourself, open the user menu at the right edge of the header and click
+
+``Light``
+    Always light.
+
+``Dark``
+    Always dark.
+
+``System``
+    Follows the system again, also when the system changes its mode while a page is open. This is the default.
+
+The menu marks the chosen mode with a check. The choice applies at once and is kept in this browser, for every page
+and the next visits; another browser or computer has its own. The text editors change their colours on the next
+page.
+
+.. image:: /images/manage_dashboard_dark.png
+   :alt: The dashboard in dark mode
 
 Customizing the dashboard
 =========================
