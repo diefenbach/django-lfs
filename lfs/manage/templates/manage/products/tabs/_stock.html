@@ -1,7 +1,7 @@
 {% load i18n %}
 
 <div class="tab-pane fade show active" id="stock-content" role="tabpanel" aria-labelledby="stock-tab">
-    <form method="post" action="{% url 'lfs_manage_product_stock' product.id %}">
+    <form class="lfs-form-width" method="post" action="{% url 'lfs_manage_product_stock' product.id %}">
         {% csrf_token %}
 
         <fieldset class="mb-4 border border-dark rounded-2 px-3 py-1">

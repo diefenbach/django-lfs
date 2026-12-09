@@ -6,6 +6,13 @@ HISTORY
 
 Changed
 
+* Management: the forms fit the screen. On a phone the pages with a list on the left (delivery times, products,
+  orders, ...) show the list above the content, and no page scrolls sideways any more. On a wide screen forms of
+  labels and fields (shop settings, payment and shipping methods, taxes, SEO, ...) are at most 48rem wide and the
+  units at most 32rem, instead of running over the whole window; tables and the editors for the main texts stay
+  wide. Templates can use the CSS classes ``lfs-form-width`` and ``lfs-form-width-narrow`` for this.
+* Management: the units table on the Shop settings page highlights the row under the pointer and keeps its Add button
+  on one line.
 * Management: the portlet palette scrolls with the slots until it reaches the top of the page, then stays in view; its
   tiles are a little wider, and long portlet names wrap between words instead of being hyphenated.
 

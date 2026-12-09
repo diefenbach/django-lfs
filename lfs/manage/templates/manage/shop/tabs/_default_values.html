@@ -1,10 +1,10 @@
 {% load i18n crispy_forms_tags %}
 
 <div class="tab-pane fade show active" id="default_values-content" role="tabpanel" aria-labelledby="default_values-tab">
-    <form method="post" action="{% url 'lfs_manage_shop_default_values' %}">
+    <form class="lfs-form-width" method="post" action="{% url 'lfs_manage_shop_default_values' %}">
         {% csrf_token %}
         <div class="row">
-            <div class="col-md-8">
+            <div class="col-12">
                 <div class="lfs-form-with-border">
                     {% crispy form %}
                 </div>

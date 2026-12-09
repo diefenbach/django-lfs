@@ -65,11 +65,15 @@ the view's context (``form``, ``shop`` and what the view adds). Post the form to
 .. code-block:: html+django
 
     {% load i18n crispy_forms_tags %}
-    <form method="post" action="{% url 'lfs_manage_shop_tab' key='gtm' %}">
+    <form class="lfs-form-width" method="post" action="{% url 'lfs_manage_shop_tab' key='gtm' %}">
         {% csrf_token %}
         {{ form|crispy }}
         <button type="submit" class="btn btn-primary">{% translate "Save" %}</button>
     </form>
+
+The class ``lfs-form-width`` makes the form as wide as the window on a phone and at most 48rem on a wider screen, like
+the forms of LFS; ``lfs-form-width-narrow`` (at most 32rem) suits a short list such as the units. Leave a wide table
+without either.
 
 The registration
 ================

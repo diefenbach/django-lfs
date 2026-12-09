@@ -483,6 +483,31 @@
   overflow-y: auto;
 }
 
+@media (max-width: 767.98px) {
+  .scrollable-content {
+    height: auto;
+    overflow-y: visible;
+  }
+  .row > aside.border-end {
+    border-right: 0 !important;
+    border-bottom: var(--bs-border-width) solid var(--bs-border-color);
+  }
+  .row > aside.scrollable-content {
+    max-height: 50vh;
+    overflow-y: auto;
+  }
+  .row > aside.scrollable-content .padding-bottom-100 {
+    padding-bottom: 0;
+  }
+}
+.lfs-form-width {
+  max-width: 48rem;
+}
+
+.lfs-form-width-narrow {
+  max-width: 32rem;
+}
+
 .padding-bottom-100 {
   padding-bottom: 100px;
 }

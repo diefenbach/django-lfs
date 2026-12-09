@@ -4,7 +4,8 @@
    in reading order, each as high as its content: on 2 columns a tile wider than one column takes the whole row. */
 .dashboard-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    /* minmax(0, ...): a tile's table never makes its column wider than the window; it scrolls within the tile. */
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
     margin-bottom: 1.5rem;
 }

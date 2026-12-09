@@ -5,7 +5,7 @@
 {% block content %}
     <div class="lfs-actions">
         <div class="row">
-            <aside class="scrollable-content col-3 bg-white border-end p-4 pt-3">
+            <aside class="scrollable-content col-12 col-md-3 bg-white border-end p-4 pt-3">
                 <div class="mb-3 fw-semibold">{% trans "Actions" %}</div>
                 <div class="input-group">
                     <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
@@ -39,7 +39,7 @@
                 </div>
             </aside>
 
-        <main class="col-9 p-4 pt-3 scrollable-content">
+        <main class="col-12 col-md-9 p-4 pt-3 scrollable-content">
             <div class="padding-bottom-100">
                 <div class="d-flex justify-content-between fw-semibold">
                     <nav aria-label="Breadcrumb" class="me-2">
@@ -88,7 +88,7 @@
                         id="data-content" 
                         role="tabpanel" 
                         aria-labelledby="data-tab">
-                    <form action="{% url 'lfs_manage_action' action.pk %}" method="post">
+                    <form class="lfs-form-width" action="{% url 'lfs_manage_action' action.pk %}" method="post">
                         {% csrf_token %}
                         <input type="hidden" name="q" value="{{ search_query }}" id="search-query" hx-swap-oob="true">
                         {{ form|crispy }}
