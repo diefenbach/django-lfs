@@ -31,6 +31,23 @@ product with variants), ``slug``, ``name``, ``image`` and ``price_includes_tax``
 empty and the template shows a hint instead of the grid. The top seller portlet (``lfs/portlets/topseller.html``)
 links to the page.
 
+Category tiles
+==============
+
+``{% top_categories as categories %}`` (from ``lfs_tags``) gives a template the top-level categories of the shop's
+menu, in their order, for instance to show category tiles on a page that has nothing else to show (a search without
+hits, an empty cart, the 404 page). It leaves out what the menu leaves out (categories excluded from the navigation)
+and takes them from the cached category tree of the navigation, so it adds no queries. Each entry has ``id``,
+``name``, ``url``, ``image`` (the URL of the 60x60 thumbnail of the category's image, or ``None``) and ``children``.
+The template renders the tiles itself::
+
+    {% load lfs_tags %}
+    {% top_categories as categories %}
+    {% for category in categories %}
+        <a href="{{ category.url }}">{% if category.image %}<img src="{{ category.image }}" alt="">{% endif %}
+            {{ category.name }}</a>
+    {% endfor %}
+
 Product lists that load page by page
 ====================================
 

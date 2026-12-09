@@ -16,6 +16,8 @@ Added
   cannot be deleted, and the tab says how many products use it. The product forms offer this one list for the price
   unit, the quantity field unit, the base price unit and the packing unit, and a product keeps a unit that is no longer
   in the list.
+* Template tag ``{% top_categories as categories %}`` (``lfs_tags``): the top-level categories of the shop's menu with
+  name, URL and image, from the cached navigation tree, for a theme's category tiles on pages that show nothing else.
 
 Changed
 
