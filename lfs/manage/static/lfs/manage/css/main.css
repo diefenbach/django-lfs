@@ -591,7 +591,7 @@
 }
 .lfs-portlets .portlet-palette {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
   gap: 0.5rem;
 }
 .lfs-portlets .portlet-tile {
@@ -615,7 +615,6 @@
 .lfs-portlets .portlet-tile span {
   min-width: 0;
   overflow-wrap: break-word;
-  hyphens: auto;
 }
 .lfs-portlets .portlet-tile:hover {
   border-color: #12332e;

@@ -53,8 +53,8 @@
         gap: 0.5rem;
     }
 
-    // Next to the slots on wide screens, it stays in view while the slots scroll; portlets.js (fitPalette) sets its
-    // offset and max-height, so that it stays below the tabs and ends above the fixed footer.
+    // Next to the slots on wide screens, it scrolls with them until it reaches the top, then stays in view;
+    // portlets.js (fitPalette) sets its offset and max-height, so that it ends above the fixed footer.
     @media (min-width: 992px) {
         .portlet-palette-card {
             position: sticky;
@@ -69,7 +69,7 @@
     // The portlet types, dragged into a slot or clicked to add one.
     .portlet-palette {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
         gap: 0.5rem;
     }
 
@@ -92,11 +92,11 @@
             flex-shrink: 0;
         }
 
-        // Long names ("Durchschnittliche Bewertung") wrap inside the tile instead of running over its border.
+        // Long names ("Durchschnittliche Bewertung") wrap between words; a single word longer than the tile still
+        // breaks instead of running over its border.
         span {
             min-width: 0;
             overflow-wrap: break-word;
-            hyphens: auto;
         }
 
         &:hover {

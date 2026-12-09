@@ -1,6 +1,14 @@
 HISTORY
 =======
 
+1.14.1 (unreleased)
+===================
+
+Changed
+
+* Management: the portlet palette scrolls with the slots until it reaches the top of the page, then stays in view; its
+  tiles are a little wider, and long portlet names wrap between words instead of being hyphenated.
+
 1.14.0 (2026-12-09)
 ===================
 
