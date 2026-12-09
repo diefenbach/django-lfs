@@ -3079,3 +3079,25 @@ class ProductAttachment(models.Model):
         if self.file.url:
             return self.file.url
         return None
+
+
+class Unit(models.Model):
+    """A unit the shop's products are sold, priced or packed in (pcs., Paket, qm, lfm, ...).
+
+    The shop manages one list of units on the Units tab of the shop settings; the product forms offer it for all four
+    unit fields of a product (``price_unit``, ``unit``, ``packing_unit_unit``, ``base_price_unit``). The products store
+    the unit's name as text, so renaming a unit has to rename it in the products too (``lfs.catalog.units``).
+
+    ``name`` has room for the widest of the four fields (30 characters), so the units a shop had in its settings fit;
+    new and renamed units are limited to 20 characters, which every field holds.
+    """
+
+    name = models.CharField(_("Name"), max_length=30, unique=True)
+    position = models.IntegerField(_("Position"), default=10)
+
+    class Meta:
+        ordering = ("position", "pk")
+        app_label = "catalog"
+
+    def __str__(self) -> str:
+        return self.name
