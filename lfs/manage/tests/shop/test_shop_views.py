@@ -165,13 +165,15 @@ class TestDefaultValues:
         austria = Country.objects.create(code="at", name="Austria")
         france = Country.objects.create(code="fr", name="France")
         shop().invoice_countries.set([austria, france])
+        shop().shipping_countries.set([austria])
         response = manager.get(self.URL)
         html = response.content.decode()
         checked = checked_countries(html, "invoice_countries") - {str(france.id)}
 
-        manager.post(self.URL, form_data(response) | {"invoice_countries": sorted(checked)})
+        response = manager.post(self.URL, form_data(response) | {"invoice_countries": sorted(checked)})
 
         assert list(shop().invoice_countries.all()) == [austria]
+        assert messages_of(response) == ["Shop default values have been saved."]
 
     def test_refuses_to_save_without_any_country_checked(self, manager):
         austria = Country.objects.create(code="at", name="Austria")
