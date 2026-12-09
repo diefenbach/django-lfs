@@ -15,7 +15,7 @@
                     {{ form.weight.label }}
                 </label>
                 <div class="row">
-                    <div class="col-md-8">
+                    <div class="col-12 col-md">
                         {{ form.weight }}
                         {% if form.weight.errors %}
                             <div class="invalid-feedback d-block">
@@ -23,13 +23,15 @@
                             </div>
                         {% endif %}
                     </div>
-                    <div class="col-md-4">
+                    {% if product.is_variant %}
+                    <div class="col-12 col-md-4">
                         {% if product.is_variant %}
                             <span class="form-control-plaintext">
                                 {{ product.parent.weight|floatformat:2 }} kg
                             </span>
                         {% endif %}
                     </div>
+                    {% endif %}
                 </div>
             </div>
 
@@ -38,7 +40,7 @@
                     {{ form.width.label }}
                 </label>
                 <div class="row">
-                    <div class="col-md-8">
+                    <div class="col-12 col-md">
                         {{ form.width }}
                         {% if form.width.errors %}
                             <div class="invalid-feedback d-block">
@@ -46,13 +48,15 @@
                             </div>
                         {% endif %}
                     </div>
-                    <div class="col-md-4">
+                    {% if product.is_variant %}
+                    <div class="col-12 col-md-4">
                         {% if product.is_variant %}
                             <span class="form-control-plaintext">
                                 {{ product.parent.width|floatformat:2 }} cm
                             </span>
                         {% endif %}
                     </div>
+                    {% endif %}
                 </div>
             </div>
 
@@ -61,7 +65,7 @@
                     {{ form.height.label }}
                 </label>
                 <div class="row">
-                    <div class="col-md-8">
+                    <div class="col-12 col-md">
                         {{ form.height }}
                         {% if form.height.errors %}
                             <div class="invalid-feedback d-block">
@@ -69,13 +73,15 @@
                             </div>
                         {% endif %}
                     </div>
-                    <div class="col-md-4">
+                    {% if product.is_variant %}
+                    <div class="col-12 col-md-4">
                         {% if product.is_variant %}
                             <span class="form-control-plaintext">
                                 {{ product.parent.height|floatformat:2 }} cm
                             </span>
                         {% endif %}
                     </div>
+                    {% endif %}
                 </div>
             </div>
 
@@ -84,7 +90,7 @@
                     {{ form.length.label }}
                 </label>
                 <div class="row">
-                    <div class="col-md-8">
+                    <div class="col-12 col-md">
                         {{ form.length }}
                         {% if form.length.errors %}
                             <div class="invalid-feedback d-block">
@@ -92,13 +98,15 @@
                             </div>
                         {% endif %}
                     </div>
-                    <div class="col-md-4">
+                    {% if product.is_variant %}
+                    <div class="col-12 col-md-4">
                         {% if product.is_variant %}
                             <span class="form-control-plaintext">
                                 {{ product.parent.length|floatformat:2 }} cm
                             </span>
                         {% endif %}
                     </div>
+                    {% endif %}
                 </div>
             </div>
         </fieldset>
@@ -125,7 +133,7 @@
                     {{ form.stock_amount.label }}
                 </label>
                 <div class="row">
-                    <div class="col-md-8">
+                    <div class="col-12 col-md">
                         {{ form.stock_amount }}
                         {% if form.stock_amount.errors %}
                             <div class="invalid-feedback d-block">
@@ -133,13 +141,15 @@
                             </div>
                         {% endif %}
                     </div>
-                    <div class="col-md-4">
+                    {% if product.is_variant %}
+                    <div class="col-12 col-md-4">
                         {% if product.is_variant %}
                             <span class="form-control-plaintext">
                                 {{ product.parent.stock_amount }}
                             </span>
                         {% endif %}
                     </div>
+                    {% endif %}
                 </div>
             </div>
         </fieldset>
@@ -180,7 +190,7 @@
                     {{ form.delivery_time.label }}
                 </label>
                 <div class="row">
-                    <div class="col-md-8">
+                    <div class="col-12 col-md">
                         {{ form.delivery_time }}
                         {% if form.delivery_time.errors %}
                             <div class="invalid-feedback d-block">
@@ -188,13 +198,15 @@
                             </div>
                         {% endif %}
                     </div>
-                    <div class="col-md-4">
+                    {% if product.is_variant %}
+                    <div class="col-12 col-md-4">
                         {% if product.is_variant %}
                             <span class="form-control-plaintext">
                                 {{ product.parent.delivery_time }}
                             </span>
                         {% endif %}
                     </div>
+                    {% endif %}
                 </div>
             </div>
 
@@ -203,7 +215,7 @@
                     {{ form.order_time.label }}
                 </label>
                 <div class="row">
-                    <div class="col-md-8">
+                    <div class="col-12 col-md">
                         {{ form.order_time }}
                         {% if form.order_time.errors %}
                             <div class="invalid-feedback d-block">
@@ -211,13 +223,15 @@
                             </div>
                         {% endif %}
                     </div>
-                    <div class="col-md-4">
+                    {% if product.is_variant %}
+                    <div class="col-12 col-md-4">
                         {% if product.is_variant %}
                             <span class="form-control-plaintext">
                                 {{ product.parent.order_time }}
                             </span>
                         {% endif %}
                     </div>
+                    {% endif %}
                 </div>
             </div>
 
@@ -226,7 +240,7 @@
                     {{ form.ordered_at.label }}
                 </label>
                 <div class="row">
-                    <div class="col-md-8">
+                    <div class="col-12 col-md">
                         {{ form.ordered_at }}
                         {% if form.ordered_at.errors %}
                             <div class="invalid-feedback d-block">
@@ -234,13 +248,15 @@
                             </div>
                         {% endif %}
                     </div>
-                    <div class="col-md-4">
+                    {% if product.is_variant %}
+                    <div class="col-12 col-md-4">
                         {% if product.is_variant %}
                             <span class="form-control-plaintext">
                                 {{ product.parent.ordered_at|date:"d.m.Y" }}
                             </span>
                         {% endif %}
                     </div>
+                    {% endif %}
                 </div>
             </div>
         </fieldset>
@@ -253,10 +269,11 @@
                     {{ form.active_packing_unit.label }}
                 </label>
                 <div class="row">
-                    <div class="col-md-8">
+                    <div class="col-12 col-md">
                         {{ form.active_packing_unit }}
                     </div>
-                    <div class="col-md-4">
+                    {% if product.is_variant %}
+                    <div class="col-12 col-md-4">
                         {% if product.is_variant %}
                             <span class="form-control-plaintext">
                                 {% if product.parent.active_packing_unit %}
@@ -267,6 +284,7 @@
                             </span>
                         {% endif %}
                     </div>
+                    {% endif %}
                 </div>
             </div>
             <div class="field mb-3">
@@ -274,7 +292,7 @@
                     {{ form.packing_unit.label }}
                 </label>
                 <div class="row">
-                    <div class="col-md-8">
+                    <div class="col-12 col-md">
                         {{ form.packing_unit }}
                         {% if form.packing_unit.errors %}
                             <div class="invalid-feedback d-block">
@@ -282,13 +300,15 @@
                             </div>
                         {% endif %}
                     </div>
-                    <div class="col-md-4">
+                    {% if product.is_variant %}
+                    <div class="col-12 col-md-4">
                         {% if product.is_variant %}
                             <span class="form-control-plaintext">
                                 {{ product.parent.packing_unit }}
                             </span>
                         {% endif %}
                     </div>
+                    {% endif %}
                 </div>
             </div>
             <div class="field mb-3">
@@ -296,7 +316,7 @@
                     {{ form.packing_unit_unit.label }}
                 </label>
                 <div class="row">
-                    <div class="col-md-8">
+                    <div class="col-12 col-md">
                         {{ form.packing_unit_unit }}
                         {% if form.packing_unit_unit.errors %}
                             <div class="invalid-feedback d-block">
@@ -304,13 +324,15 @@
                             </div>
                         {% endif %}
                     </div>
-                    <div class="col-md-4">
+                    {% if product.is_variant %}
+                    <div class="col-12 col-md-4">
                         {% if product.is_variant %}
                             <span class="form-control-plaintext">
                                 {{ product.parent.packing_unit_unit }}
                             </span>
                         {% endif %}
                     </div>
+                    {% endif %}
                 </div>
             </div>
         </fieldset>

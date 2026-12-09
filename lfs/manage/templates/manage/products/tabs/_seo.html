@@ -14,7 +14,7 @@
                     {{ form.meta_title.label }}
                 </label>
                 <div class="row">
-                    <div class="col-md-10">
+                    <div class="col-12 col-md">
                         {{ form.meta_title }}
                         {% if form.meta_title.errors %}
                             <div class="invalid-feedback d-block">
@@ -22,13 +22,15 @@
                             </div>
                         {% endif %}
                     </div>
-                    <div class="col-md-2">
+                    {% if product.is_variant %}
+                    <div class="col-12 col-md-2">
                         {% if product.is_variant %}
                             <span class="form-control-plaintext">
                                 {{ product.parent.meta_title|default:"-" }}
                             </span>
                         {% endif %}
                     </div>
+                    {% endif %}
                 </div>
             </div>
 
@@ -40,7 +42,7 @@
                     {{ form.meta_keywords.label }}
                 </label>
                 <div class="row">
-                    <div class="col-md-10">
+                    <div class="col-12 col-md">
                         {{ form.meta_keywords }}
                         {% if form.meta_keywords.errors %}
                             <div class="invalid-feedback d-block">
@@ -48,13 +50,15 @@
                             </div>
                         {% endif %}
                     </div>
-                    <div class="col-md-2">
+                    {% if product.is_variant %}
+                    <div class="col-12 col-md-2">
                         {% if product.is_variant %}
                             <span class="form-control-plaintext">
                                 {{ product.parent.meta_keywords|default:"-" }}
                             </span>
                         {% endif %}
                     </div>
+                    {% endif %}
                 </div>
             </div>
 
@@ -66,7 +70,7 @@
                     {{ form.meta_description.label }}
                 </label>
                 <div class="row">
-                    <div class="col-md-10">
+                    <div class="col-12 col-md">
                         {{ form.meta_description }}
                         {% if form.meta_description.errors %}
                             <div class="invalid-feedback d-block">
@@ -74,13 +78,15 @@
                             </div>
                         {% endif %}
                     </div>
-                    <div class="col-md-2">
+                    {% if product.is_variant %}
+                    <div class="col-12 col-md-2">
                         {% if product.is_variant %}
                             <span class="form-control-plaintext">
                                 {{ product.parent.meta_description|default:"-" }}
                             </span>
                         {% endif %}
                     </div>
+                    {% endif %}
                 </div>
             </div>
         </fieldset>

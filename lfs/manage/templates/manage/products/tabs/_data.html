@@ -1,7 +1,7 @@
 {% load i18n %}
 
 <div class="tab-pane show active" id="data-content" role="tabpanel" aria-labelledby="data-tab">
-    <form id="product-data-form" method="post" action="{% url 'lfs_manage_product_data' product.id %}{% if search_query %}?q={{ search_query|urlencode }}{% endif %}"
+    <form id="product-data-form"{% if not product.is_variant %} class="lfs-form-width"{% endif %} method="post" action="{% url 'lfs_manage_product_data' product.id %}{% if search_query %}?q={{ search_query|urlencode }}{% endif %}"
           {% if form.sub_type and product.is_product_with_variants and product.variants.exists %}data-saved-sub-type="{{ product.sub_type }}" data-type-change-confirm-url="{% url 'lfs_manage_product_type_change' product.id %}"{% endif %}>
         {% csrf_token %}
         
@@ -44,7 +44,7 @@
                     {{ form.name.label }}
                 </label>
                 <div class="row">
-                    <div class="col-md-8">
+                    <div class="col-12 col-md">
                         {{ form.name }}
                         {% if form.name.errors %}
                             <div class="invalid-feedback d-block">
@@ -52,13 +52,15 @@
                             </div>
                         {% endif %}
                     </div>
-                    <div class="col-md-4">
+                    {% if product.is_variant %}
+                    <div class="col-12 col-md-4">
                         <span class="form-control-plaintext">
                             {% if product.is_variant %}
                                 {{ product.parent.name }}
                             {% endif %}
                         </span>
                     </div>
+                    {% endif %}
                 </div>
             </div>
             <div class="field mb-3">
@@ -66,7 +68,7 @@
                     {{ form.slug.label }}
                 </label>
                 <div class="row">
-                    <div class="col-md-8">
+                    <div class="col-12 col-md">
                         {{ form.slug }}
                         {% if form.slug.errors %}
                             <div class="invalid-feedback d-block">
@@ -74,13 +76,15 @@
                             </div>
                         {% endif %}
                     </div>
-                    <div class="col-md-4">
+                    {% if product.is_variant %}
+                    <div class="col-12 col-md-4">
                         <span class="form-control-plaintext">
                             {% if product.is_variant %}
                                 {{ product.parent.slug }}
                             {% endif %}
                         </span>
                     </div>
+                    {% endif %}
                 </div>
             </div>
         </fieldset>
@@ -95,7 +99,7 @@
                     {{ form.sku.label }}
                 </label>
                 <div class="row">
-                    <div class="col-md-8">
+                    <div class="col-12 col-md">
                         {{ form.sku }}
                         {% if form.sku.errors %}
                             <div class="invalid-feedback d-block">
@@ -103,13 +107,15 @@
                             </div>
                         {% endif %}
                     </div>
-                    <div class="col-md-4">
+                    {% if product.is_variant %}
+                    <div class="col-12 col-md-4">
                         <span class="form-control-plaintext">
                             {% if product.is_variant %}
                                 {{ product.parent.sku }}
                             {% endif %}
                         </span>
                     </div>
+                    {% endif %}
                 </div>
             </div>
             
@@ -154,7 +160,7 @@
                     {{ form.price.label }}
                 </label>
                 <div class="row">
-                    <div class="col-md-8">
+                    <div class="col-12 col-md">
                         {{ form.price }}
                         {% if form.price.errors %}
                             <div class="invalid-feedback d-block">
@@ -162,13 +168,15 @@
                             </div>
                         {% endif %}
                     </div>
-                    <div class="col-md-4">
+                    {% if product.is_variant %}
+                    <div class="col-12 col-md-4">
                         <span class="form-control-plaintext">
                             {% if product.is_variant %}
                                 {{ product.parent.price|floatformat:"2g" }} €
                             {% endif %}
                         </span>
                     </div>
+                    {% endif %}
                 </div>
             </div>
             {% if not product.is_variant %}
@@ -177,7 +185,7 @@
                         {{ form.price_unit.label }}
                     </label>
                     <div class="row">
-                        <div class="col-md-8">
+                        <div class="col-12 col-md">
                             {{ form.price_unit }}
                             {% if form.price_unit.errors %}
                                 <div class="invalid-feedback d-block">
@@ -185,6 +193,7 @@
                                 </div>
                             {% endif %}
                         </div>
+                        {% if product.is_variant %}<div class="col-12 col-md-4"></div>{% endif %}
                     </div>
                 </div>
             {% endif %}
@@ -194,7 +203,7 @@
                         {{ form.tax.label }}
                     </label>
                     <div class="row">
-                        <div class="col-md-8">
+                        <div class="col-12 col-md">
                             {{ form.tax }}
                             {% if form.tax.errors %}
                                 <div class="invalid-feedback d-block">
@@ -202,6 +211,7 @@
                                 </div>
                             {% endif %}
                         </div>
+                        {% if product.is_variant %}<div class="col-12 col-md-4"></div>{% endif %}
                     </div>
                 </div>
             {% endif %}
@@ -210,7 +220,7 @@
                     {{ form.price_calculator.label }}
                 </label>
                 <div class="row">
-                    <div class="col-md-8">
+                    <div class="col-12 col-md">
                         {{ form.price_calculator }}
                         {% if form.price_calculator.errors %}
                             <div class="invalid-feedback d-block">
@@ -218,12 +228,15 @@
                             </div>
                         {% endif %}
                     </div>
+                    {% if product.is_variant %}<div class="col-12 col-md-4"></div>{% endif %}
                     {% if product.is_variant %}
-                        <div class="col-md-4">
+                        {% if product.is_variant %}
+                        <div class="col-12 col-md-4">
                             <span class="form-control-plaintext">
                                 {{ product.parent.get_price_calculator_display }}
                             </span>
                         </div>
+                        {% endif %}
                     {% endif %}
                 </div>
             </div>
@@ -234,10 +247,11 @@
                         {{ form.active_for_sale.label }}
                     </label>
                     <div class="row">
-                        <div class="col-md-8">
+                        <div class="col-12 col-md">
                             {{ form.active_for_sale }}
                         </div>
-                        <div class="col-md-4">
+                        {% if product.is_variant %}
+                        <div class="col-12 col-md-4">
                             <span class="form-control-plaintext">
                                 {% if product.parent.for_sale %}
                                     {% trans 'Yes' %}
@@ -246,6 +260,7 @@
                                 {% endif %}
                             </span>
                         </div>
+                        {% endif %}
                     </div>
                 </div>
                 
@@ -255,7 +270,7 @@
                         {{ form.for_sale_price.label }}
                     </label>
                     <div class="row">
-                        <div class="col-md-8">
+                        <div class="col-12 col-md">
                             {{ form.for_sale_price }}
                             {% if form.for_sale_price.errors %}
                                 <div class="invalid-feedback d-block">
@@ -263,11 +278,13 @@
                                 </div>
                             {% endif %}
                         </div>
-                        <div class="col-md-4">
+                        {% if product.is_variant %}
+                        <div class="col-12 col-md-4">
                             <span class="form-control-plaintext">
                                 {{ product.parent.for_sale_price|floatformat:"2g" }} €
                             </span>
                         </div>
+                        {% endif %}
                     </div>
                 </div>
             {% else %}
@@ -355,10 +372,11 @@
                     {{ form.active_base_price.label }}
                 </label>
                 <div class="row">
-                    <div class="col-md-8">
+                    <div class="col-12 col-md">
                         {{ form.active_base_price }}
                     </div>
-                    <div class="col-md-4">
+                    {% if product.is_variant %}
+                    <div class="col-12 col-md-4">
                         {% if product.is_variant %}
                             <span class="form-control-plaintext">
                                 {% if product.parent.active_base_price %}
@@ -369,6 +387,7 @@
                             </span>
                         {% endif %}
                     </div>
+                    {% endif %}
                 </div>
             </div>
             
@@ -377,7 +396,7 @@
                     {{ form.base_price_unit.label }}
                 </label>
                 <div class="row">
-                    <div class="col-md-8">
+                    <div class="col-12 col-md">
                         {{ form.base_price_unit }}
                         {% if form.base_price_unit.errors %}
                             <div class="invalid-feedback d-block">
@@ -385,13 +404,15 @@
                             </div>
                         {% endif %}
                     </div>
-                    <div class="col-md-4">
+                    {% if product.is_variant %}
+                    <div class="col-12 col-md-4">
                         {% if product.is_variant and product.parent.base_price_unit %}
                             <span class="form-control-plaintext">
                                 {{ product.parent.base_price_unit }}
                             </span>
                         {% endif %}
                     </div>
+                    {% endif %}
                 </div>
             </div>
             
@@ -400,7 +421,7 @@
                     {{ form.base_price_amount.label }}
                 </label>
                 <div class="row">
-                    <div class="col-md-8">
+                    <div class="col-12 col-md">
                         {{ form.base_price_amount }}
                         {% if form.base_price_amount.errors %}
                             <div class="invalid-feedback d-block">
@@ -408,11 +429,13 @@
                             </div>
                         {% endif %}
                     </div>
-                    <div class="col-md-4">
+                    {% if product.is_variant %}
+                    <div class="col-12 col-md-4">
                         <span class="form-control-plaintext">
                             {{ product.parent.base_price_amount }}
                         </span>
                     </div>
+                    {% endif %}
                 </div>
             </div>
         </fieldset>
