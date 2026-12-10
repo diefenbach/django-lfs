@@ -50,6 +50,8 @@ dependencies = [
 ]
 
 [project.urls]
+Documentation = "https://docs.django-lfs.com/"
+Changelog = "https://docs.django-lfs.com/introduction/release_notes.html"
 Source = "https://github.com/diefenbach/django-lfs"
 
 [tool.setuptools.dynamic]

@@ -33,6 +33,10 @@ Added
   the mode. Templates of add-ons use Bootstrap's ``bg-body``, ``bg-body-tertiary`` and colour variables instead of
   ``bg-white``, ``bg-light`` and fixed colours (see the upgrade notes); text editors of add-ons get the dark skin
   without a change.
+* Documentation: the release notes are available in German too
+  (https://docs.django-lfs.com/de/introduction/release_notes.html). ``HISTORY.txt`` stays the English source; its
+  entries are translated in ``docs/locale/de/LC_MESSAGES/introduction/release_notes.po``.
+* The package on PyPI links to the documentation and to the release notes as changelog.
 * Management: the product pages show at the end of the search field how many products the list holds for the search
   and the filter (variants not counted); the number follows the search as you type.
 * Management: the stock filter of the product list and of the product pages has ``Low stock``: the products of the
