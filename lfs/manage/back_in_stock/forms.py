@@ -2,13 +2,14 @@
 
 from django import forms
 from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 
 # The states a notification can be in, for the filter.
 STATUS_CHOICES = [
     ("", _("All")),
     ("waiting", _("Waiting")),
     ("unconfirmed", _("Unconfirmed")),
-    ("notified", _("Notified")),
+    ("notified", pgettext_lazy("back-in-stock state", "Notified")),
 ]
 
 

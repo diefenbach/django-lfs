@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 14:42+0100\n"
+"POT-Creation-Date: 2026-12-10 14:55+0100\n"
 "PO-Revision-Date: 2009-02-22 07:20+0100\n"
 "Last-Translator: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -832,7 +832,7 @@ msgstr "E-Mail"
 msgid "Confirmed"
 msgstr "Bestätigt am"
 
-#: catalog/models.py:3115 manage/back_in_stock/forms.py:11
+#: catalog/models.py:3115
 #: manage/templates/manage/back_in_stock/back_in_stock_list.html:71
 msgid "Notified"
 msgstr "Benachrichtigt am"
@@ -1375,7 +1375,7 @@ msgstr "Aktion wurde hinzugefügt."
 msgid "Action has been deleted."
 msgstr "Aktion wurde gelöscht."
 
-#: manage/back_in_stock/forms.py:8 manage/products/forms.py:134
+#: manage/back_in_stock/forms.py:9 manage/products/forms.py:134
 #: manage/reviews/forms.py:18
 #: manage/templates/manage/products/tabs/_variants.html:40
 #: manage/templates/manage/properties/property.html:40
@@ -1383,16 +1383,21 @@ msgstr "Aktion wurde gelöscht."
 msgid "All"
 msgstr "Alle"
 
-#: manage/back_in_stock/forms.py:9
+#: manage/back_in_stock/forms.py:10
 #: manage/templates/manage/review_mails/_main.html:72
 msgid "Waiting"
 msgstr "Wartend"
 
-#: manage/back_in_stock/forms.py:10
+#: manage/back_in_stock/forms.py:11
 msgid "Unconfirmed"
 msgstr "Unbestätigt"
 
-#: manage/back_in_stock/forms.py:19
+#: manage/back_in_stock/forms.py:12
+msgctxt "back-in-stock state"
+msgid "Notified"
+msgstr "Benachrichtigt"
+
+#: manage/back_in_stock/forms.py:20
 #: manage/templates/manage/actions/action.html:14
 #: manage/templates/manage/categories/category.html:40
 #: manage/templates/manage/criteria/base.html:67
@@ -1410,11 +1415,11 @@ msgstr "Unbestätigt"
 msgid "Search"
 msgstr "Suchen"
 
-#: manage/back_in_stock/forms.py:23
+#: manage/back_in_stock/forms.py:24
 msgid "Product or e-mail..."
 msgstr "Produkt oder E-Mail …"
 
-#: manage/back_in_stock/forms.py:27 manage/products/forms.py:79
+#: manage/back_in_stock/forms.py:28 manage/products/forms.py:79
 #: manage/templates/manage/orders/delete_order.html:31
 #: manage/templates/manage/products/product_list.html:59
 #: manage/templates/manage/voucher/tabs/_vouchers.html:92
@@ -2595,7 +2600,7 @@ msgid "No notification matches the filter."
 msgstr "Keine Benachrichtigung passt zum Filter."
 
 #: manage/templates/manage/back_in_stock/back_in_stock_list.html:89
-#: manage/templates/manage/dashboard/tiles/back_in_stock.html:17
+#: manage/templates/manage/dashboard/tiles/back_in_stock.html:19
 msgid "No customer waits for a product."
 msgstr "Kein Kunde wartet auf ein Produkt."
 
@@ -3345,7 +3350,7 @@ msgstr "Bestellungen anzeigen"
 msgid "Confirmed back-in-stock notifications."
 msgstr "Bestätigte Benachrichtigungen bei Lieferbarkeit."
 
-#: manage/templates/manage/dashboard/tiles/back_in_stock.html:21
+#: manage/templates/manage/dashboard/tiles/back_in_stock.html:23
 msgid "Show notifications"
 msgstr "Benachrichtigungen anzeigen"
 
@@ -5224,11 +5229,11 @@ msgstr "Hier nicht möglich (falscher Dateityp):"
 msgid "Please drop only one file here."
 msgstr "Bitte nur eine Datei hierher ziehen."
 
-#: manage/templates/manage/snippets/load_more.html:20
+#: manage/templates/manage/snippets/load_more.html:21
 msgid "Load previous"
 msgstr "Vorherige laden"
 
-#: manage/templates/manage/snippets/load_more.html:25
+#: manage/templates/manage/snippets/load_more.html:26
 msgid "Load more"
 msgstr "Mehr laden"
 
