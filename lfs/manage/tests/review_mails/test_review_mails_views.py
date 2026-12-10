@@ -71,6 +71,29 @@ def test_lists_orders_closed_for_two_weeks_without_a_rating_mail(manager):
     assert response.context["eligible_orders"] == [due]
 
 
+def test_shows_the_number_of_due_orders_as_a_stat_and_not_as_an_alert(manager):
+    for i in range(3):
+        order(f"due{i}@example.com")
+
+    html = manager.get(reverse("lfs_manage_rating_mails")).content.decode()
+
+    assert '<p class="h3 fw-bold mb-0">3</p>' in html
+    assert "orders wait for a rating mail" in html
+    assert "alert-info" not in html
+    assert '<button type="submit" class="btn btn-primary">' in html
+
+
+def test_without_due_orders_it_says_so_and_the_send_button_is_disabled(manager):
+    order("recent@example.com", closed_days_ago=3)
+
+    html = manager.get(reverse("lfs_manage_rating_mails")).content.decode()
+
+    assert "No orders for rating mails" in html
+    assert 'class="h3 fw-bold' not in html
+    assert '<button type="submit" class="btn btn-primary" disabled>' in html
+    assert 'id="test-checkbox"' in html
+
+
 def test_sends_each_due_customer_a_mail_and_marks_the_order(manager):
     first = order("first@example.com")
     second = order("second@example.com")

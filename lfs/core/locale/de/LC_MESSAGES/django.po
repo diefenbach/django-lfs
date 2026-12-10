@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 10:51+0100\n"
+"POT-Creation-Date: 2026-12-10 12:35+0100\n"
 "PO-Revision-Date: 2009-02-22 07:20+0100\n"
 "Last-Translator: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -92,7 +92,7 @@ msgstr "Telefon"
 
 #: addresses/models.py:125 checkout/views.py:56 customer/views.py:61
 #: customer/views.py:68
-#: manage/templates/manage/review_mails/review_mails.html:83
+#: manage/templates/manage/review_mails/review_mails.html:82
 msgid "E-Mail"
 msgstr "E-Mail"
 
@@ -251,7 +251,7 @@ msgstr ""
 #: manage/templates/manage/property_groups/delete_property_group.html:19
 #: manage/templates/manage/property_groups/tabs/_properties.html:68
 #: manage/templates/manage/property_groups/tabs/_properties.html:107
-#: manage/templates/manage/review_mails/review_mails.html:82
+#: manage/templates/manage/review_mails/review_mails.html:81
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:19
 #: manage/templates/manage/shop/tabs/_new_unit_row.html:13
 #: manage/templates/manage/shop/tabs/_units.html:24
@@ -428,7 +428,7 @@ msgstr "Ihre eindeutige Artikelnummer des Produkts."
 #: manage/templates/manage/properties/_options.html:20
 #: manage/templates/manage/properties/_options.html:35
 #: manage/templates/manage/properties/_options.html:60
-#: manage/templates/manage/review_mails/review_mails.html:86
+#: manage/templates/manage/review_mails/review_mails.html:85
 #: manage/templates/manage/shipping_methods/tabs/_prices.html:28
 #: order/models.py:72 payment/models.py:76 payment/models.py:125
 #: shipping/models.py:79 shipping/models.py:164
@@ -2469,7 +2469,7 @@ msgstr "Aktionsdetails"
 #: manage/templates/manage/products/delete_product.html:16
 #: manage/templates/manage/properties/delete_property.html:16
 #: manage/templates/manage/property_groups/delete_property_group.html:16
-#: manage/templates/manage/review_mails/review_mails.html:81
+#: manage/templates/manage/review_mails/review_mails.html:80
 #: manage/templates/manage/reviews/delete_review.html:16
 #: manage/templates/manage/reviews/review_list.html:68
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:16
@@ -3204,7 +3204,7 @@ msgstr "Bestellnummer"
 #: manage/templates/manage/customers/tabs/_data.html:129
 #: manage/templates/manage/dashboard/tiles/latest_reviews.html:12
 #: manage/templates/manage/orders/order.html:163
-#: manage/templates/manage/review_mails/review_mails.html:84
+#: manage/templates/manage/review_mails/review_mails.html:83
 msgid "Date"
 msgstr "Datum"
 
@@ -3759,7 +3759,7 @@ msgid "Search the products of this manufacturer"
 msgstr "Produkte dieses Herstellers suchen"
 
 #: manage/templates/manage/manufacturers/view.html:3
-#: manage/templates/manage/review_mails/review_mails.html:87 page/admin.py:33
+#: manage/templates/manage/review_mails/review_mails.html:86 page/admin.py:33
 msgid "View"
 msgstr "Ansicht"
 
@@ -3818,8 +3818,8 @@ msgstr "Bestellungnummer"
 
 #: manage/templates/manage/orders/order.html:164
 #: manage/templates/manage/orders/order.html:185
-#: manage/templates/manage/review_mails/review_mails.html:105
-#: manage/templates/manage/review_mails/review_mails.html:108
+#: manage/templates/manage/review_mails/review_mails.html:104
+#: manage/templates/manage/review_mails/review_mails.html:107
 msgid "DATETIME_FORMAT"
 msgstr "DATETIME_FORMAT"
 
@@ -4879,28 +4879,30 @@ msgstr "Alle Typen"
 msgid "Properties of this property group"
 msgstr "Eigenschaften dieser Eigenschaftsgruppe"
 
-#: manage/templates/manage/review_mails/review_mails.html:28
-msgid "There are"
-msgstr "Es gibt"
+#: manage/templates/manage/review_mails/review_mails.html:29
+msgid "order waits for a rating mail"
+msgid_plural "orders wait for a rating mail"
+msgstr[0] "Bestellung wartet auf eine Bewertungsmail"
+msgstr[1] "Bestellungen warten auf eine Bewertungsmail"
 
-#: manage/templates/manage/review_mails/review_mails.html:28
-msgid "orders eligible for rating mails."
-msgstr "Bestellungen für Bewertungsmails."
+#: manage/templates/manage/review_mails/review_mails.html:31
+msgid "No orders for rating mails"
+msgstr "Keine Bestellungen für Bewertungsmails"
 
-#: manage/templates/manage/review_mails/review_mails.html:42
+#: manage/templates/manage/review_mails/review_mails.html:47
 msgid "Test"
 msgstr "Test"
 
-#: manage/templates/manage/review_mails/review_mails.html:42
+#: manage/templates/manage/review_mails/review_mails.html:47
 msgid "The mails will get to the shop notification email adresses"
 msgstr ""
 "Die E-Mails werden zu den Benachrichtigungsadressen des Shops versendet"
 
-#: manage/templates/manage/review_mails/review_mails.html:54
+#: manage/templates/manage/review_mails/review_mails.html:59
 msgid "Send copy"
 msgstr "Kopie versenden"
 
-#: manage/templates/manage/review_mails/review_mails.html:54
+#: manage/templates/manage/review_mails/review_mails.html:59
 msgid ""
 "The mails will also send to the shop notification email adresses (if not in "
 "test mode)"
@@ -4908,27 +4910,23 @@ msgstr ""
 "Die E-Mails werden zusätzlich zu den Benachrichtigungsadressen des Shops "
 "versendet (wenn nicht im Test-Modus)"
 
-#: manage/templates/manage/review_mails/review_mails.html:62
+#: manage/templates/manage/review_mails/review_mails.html:67
 msgid "Send rating mails"
 msgstr "Bewertungsmails versenden"
 
-#: manage/templates/manage/review_mails/review_mails.html:69
-msgid "No orders are currently eligible for rating mails."
-msgstr "Zurzeit gibt es keine Bestellungen für Bewertungsmails."
-
-#: manage/templates/manage/review_mails/review_mails.html:75
+#: manage/templates/manage/review_mails/review_mails.html:74
 msgid "Rating mails sent"
 msgstr "Bewertungsmails wurden versendet."
 
-#: manage/templates/manage/review_mails/review_mails.html:85
+#: manage/templates/manage/review_mails/review_mails.html:84
 msgid "Date Closed"
 msgstr "Geschlossen am"
 
-#: manage/templates/manage/review_mails/review_mails.html:116
+#: manage/templates/manage/review_mails/review_mails.html:115
 msgid "View order"
 msgstr "Bestellung ansehen"
 
-#: manage/templates/manage/review_mails/review_mails.html:128
+#: manage/templates/manage/review_mails/review_mails.html:127
 msgid "No e-mails have been sent"
 msgstr "Es wurden keine Bewertungsmails versendet."
 

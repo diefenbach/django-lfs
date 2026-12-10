@@ -22,53 +22,52 @@
                     </h1>
                 </div>
                 <div class="card-body">
-                    {% if eligible_orders %}
-                        <div class="alert alert-info mb-4">
-                            <i class="bi bi-info-circle me-2"></i>
-                            {% trans "There are" %} <strong>{{ eligible_orders|length }}</strong> {% trans "orders eligible for rating mails." %}
-                        </div>
-                        
-                        <form action="{% url 'lfs_send_rating_mails' %}" method="post" class="mb-4">
-                            {% csrf_token %}
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-check mb-3">
-                                        <input type="checkbox" 
-                                                class="form-check-input" 
-                                                name="test" 
-                                                id="test-checkbox"
-                                                checked="checked">
-                                        <label class="form-check-label" for="test-checkbox">
-                                            <strong>{% trans "Test" %}</strong> - {% trans "The mails will get to the shop notification email adresses" %}
-                                        </label>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-check mb-3">
-                                        <input type="checkbox" 
-                                                class="form-check-input" 
-                                                name="bcc" 
-                                                id="bcc-checkbox"
-                                                checked="checked">
-                                        <label class="form-check-label" for="bcc-checkbox">
-                                            <strong>{% trans "Send copy" %}</strong> - {% trans "The mails will also send to the shop notification email adresses (if not in test mode)" %}
-                                        </label>
-                                    </div>
+                    <div class="mb-4">
+                        {% with count=eligible_orders|length %}
+                        {% if count %}
+                            <p class="h3 fw-bold mb-0">{{ count|floatformat:"0g" }}</p>
+                            <p class="small text-muted mb-0">{% blocktrans count counter=count %}order waits for a rating mail{% plural %}orders wait for a rating mail{% endblocktrans %}</p>
+                        {% else %}
+                            <p class="text-muted mb-0">{% trans "No orders for rating mails" %}</p>
+                        {% endif %}
+                        {% endwith %}
+                    </div>
+
+                    <form action="{% url 'lfs_send_rating_mails' %}" method="post" class="mb-4">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-check mb-3">
+                                    <input type="checkbox" 
+                                            class="form-check-input" 
+                                            name="test" 
+                                            id="test-checkbox"
+                                            checked="checked">
+                                    <label class="form-check-label" for="test-checkbox">
+                                        <strong>{% trans "Test" %}</strong> - {% trans "The mails will get to the shop notification email adresses" %}
+                                    </label>
                                 </div>
                             </div>
-                            <div class="d-grid gap-2 d-md-flex justify-content-md-start">
-                                <button type="submit" class="btn btn-primary">
-                                    <i class="bi bi-send me-2"></i>
-                                    {% trans "Send rating mails" %}
-                                </button>
+                            <div class="col-md-6">
+                                <div class="form-check mb-3">
+                                    <input type="checkbox" 
+                                            class="form-check-input" 
+                                            name="bcc" 
+                                            id="bcc-checkbox"
+                                            checked="checked">
+                                    <label class="form-check-label" for="bcc-checkbox">
+                                        <strong>{% trans "Send copy" %}</strong> - {% trans "The mails will also send to the shop notification email adresses (if not in test mode)" %}
+                                    </label>
+                                </div>
                             </div>
-                        </form>
-                    {% else %}
-                        <div class="alert alert-warning">
-                            <i class="bi bi-exclamation-triangle me-2"></i>
-                            {% trans "No orders are currently eligible for rating mails." %}
                         </div>
-                    {% endif %}
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+                            <button type="submit" class="btn btn-primary"{% if not eligible_orders %} disabled{% endif %}>
+                                <i class="bi bi-send me-2"></i>
+                                {% trans "Send rating mails" %}
+                            </button>
+                        </div>
+                    </form>
 
                     {% if display_orders_sent %}
                         <hr class="my-4">
