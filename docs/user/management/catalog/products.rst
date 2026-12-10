@@ -15,7 +15,8 @@ Product List
 
 Filter
     Shows only products with the entered name and SKU, of the selected product type, price calculator and status,
-    and, with ``Out of stock``, only those out of stock. Click ``Apply`` to filter and ``Reset`` to show all
+    and, with ``Out of stock`` or ``Low stock``, only those out of stock or running low (as in the
+    :ref:`product overview <products_overview_management_interface>`). Click ``Apply`` to filter and ``Reset`` to show all
     products again. The list keeps its filter while you move from product to product; it is independent of the
     filter of the product overview (``Catalog / Products Overview``) and of the links of the dashboard.
 
