@@ -17,4 +17,11 @@
             {% endfor %}
         </div>
     </div>
+    <div class="card-footer text-end">
+        <form method="post" action="{% url 'lfs_manage_set_order_filter' %}">
+            {% csrf_token %}
+            <input type="hidden" name="state" value="open">
+            <button type="submit" class="btn btn-outline-primary btn-sm">{% trans 'Show open orders' %}</button>
+        </form>
+    </div>
 </section>

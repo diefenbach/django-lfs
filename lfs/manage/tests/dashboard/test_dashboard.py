@@ -19,6 +19,7 @@ from lfs.catalog.models import Product
 from lfs.catalog.settings import PRODUCT_WITH_VARIANTS, VARIANT
 from lfs.customer.models import Customer
 from lfs.manage.dashboard.tiles import TILES, switch_tiles
+from lfs.manage.orders.forms import OPEN
 from lfs.marketing.models import OrderRatingMail
 from lfs.order.models import Order, OrderItem
 from lfs.order.settings import (
@@ -738,3 +739,48 @@ def test_quick_links_are_gone_when_the_manager_switches_them_off(manager, admin_
     response = get(manager)
     assert quick_links(response) == []
     assert tile(response, "latest-orders") is not None  # the other tiles stay
+
+
+def footer(html: str, key: str) -> str | None:
+    """Return the footer of the tile with the given key, None if it has none."""
+    section = html.split(f'<section id="{key}"')[1].split("</section>")[0]
+    return section.split('class="card-footer')[1] if 'class="card-footer' in section else None
+
+
+ORDERS = reverse("lfs_manage_orders")
+# What each tile's footer leads to: a link (href) or a form (action, with the filter it sets).
+FOOTERS = {
+    "latest-orders": f'href="{ORDERS}"',
+    "open-orders": f'action="{reverse("lfs_manage_set_order_filter")}"',
+    "reviews-to-moderate": f'action="{reverse("lfs_apply_review_filters_list")}"',
+    "out-of-stock": f'action="{reverse("lfs_apply_product_filters_list")}"',
+    "due-rating-mails": f'href="{reverse("lfs_manage_rating_mails")}"',
+    "revenue-today": f'href="{ORDERS}"',
+    "revenue-month": f'href="{ORDERS}"',
+    "revenue-year": f'href="{ORDERS}"',
+    "average-order-value": f'href="{ORDERS}"',
+    "revenue-per-day": f'href="{ORDERS}"',
+    "revenue-per-month": f'href="{ORDERS}"',
+    "orders-per-day": f'href="{ORDERS}"',
+    "new-customers": f'href="{reverse("lfs_manage_customers")}"',
+    "latest-reviews": f'href="{reverse("lfs_manage_reviews")}"',
+    "back-in-stock": f'href="{reverse("lfs_manage_back_in_stock")}"',
+}
+
+
+def test_every_tile_with_a_list_leads_to_it_from_its_footer(manager, admin_user):
+    show_all_tiles(admin_user)
+    product("Lamp", manage_stock_amount=True, stock_amount=0)  # the stock tile has a footer only then
+
+    html = get(manager).content.decode()
+
+    for key, target in FOOTERS.items():
+        assert target in (footer(html, key) or ""), key
+    for key in ("greeting", "quick-links", "top-products", "shelf-warmers"):
+        assert footer(html, key) is None, key
+
+
+def test_the_open_orders_footer_shows_all_open_orders(manager):
+    html = get(manager).content.decode()
+
+    assert f'name="state" value="{OPEN}"' in footer(html, "open-orders")

@@ -27,7 +27,7 @@
         {% endif %}
     </div>
     {# The threshold belongs to the user's dashboard; changing it reloads this tile only. #}
-    <div class="card-footer bg-transparent">
+    <div class="card-footer">
         <form class="d-flex align-items-center justify-content-end gap-2 small" hx-post="{% url 'lfs_manage_dashboard_low_stock' %}"
               hx-trigger="change, submit" hx-target="#{{ tile.key }}" hx-swap="outerHTML">
             {% csrf_token %}
