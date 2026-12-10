@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 10:16+0100\n"
+"POT-Creation-Date: 2026-12-10 10:51+0100\n"
 "PO-Revision-Date: 2009-02-22 07:20+0100\n"
 "Last-Translator: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -68,7 +68,7 @@ msgstr "Status"
 msgid "Country"
 msgstr "Land"
 
-#: addresses/models.py:54 catalog/models.py:3112
+#: addresses/models.py:54 catalog/models.py:3113
 #: manage/templates/manage/back_in_stock/back_in_stock_list.html:25
 #: manage/templates/manage/carts/delete_cart.html:40
 #: manage/templates/manage/dashboard/tiles/latest_orders.html:13
@@ -123,7 +123,7 @@ msgid "Cart"
 msgstr "Warenkorb"
 
 #: cart/models.py:334 catalog/models.py:2253 catalog/models.py:2549
-#: catalog/models.py:2629 catalog/models.py:3058 catalog/models.py:3108
+#: catalog/models.py:2629 catalog/models.py:3058 catalog/models.py:3109
 #: manage/templates/manage/back_in_stock/back_in_stock_list.html:23
 #: manage/templates/manage/carts/cart.html:144
 #: manage/templates/manage/dashboard/tiles/latest_reviews.html:13
@@ -205,23 +205,23 @@ msgstr ""
 msgid "Please choose a valid %(name)s."
 msgstr "Bitte wählen Sie für %(name)s eine gültige Option."
 
-#: catalog/back_in_stock_views.py:50
+#: catalog/back_in_stock_views.py:51
 msgid "Back-in-stock notifications are not available."
 msgstr "Benachrichtigungen bei Lieferbarkeit sind nicht verfügbar."
 
-#: catalog/back_in_stock_views.py:53
+#: catalog/back_in_stock_views.py:54
 msgid "The product does not exist."
 msgstr "Das Produkt existiert nicht."
 
-#: catalog/back_in_stock_views.py:58
+#: catalog/back_in_stock_views.py:59
 msgid "Please enter a valid e-mail address."
 msgstr "Bitte geben Sie eine gültige E-Mail-Adresse ein."
 
-#: catalog/back_in_stock_views.py:60
+#: catalog/back_in_stock_views.py:61
 msgid "This product is deliverable."
 msgstr "Dieses Produkt ist lieferbar."
 
-#: catalog/back_in_stock_views.py:71
+#: catalog/back_in_stock_views.py:74
 msgid ""
 "Please check your inbox. We have sent you an e-mail about the notification."
 msgstr ""
@@ -815,17 +815,22 @@ msgstr "HTML"
 msgid "Files"
 msgstr "Dateien"
 
-#: catalog/models.py:3110 customer/forms.py:100 customer/forms.py:118
+#: catalog/models.py:3111 customer/forms.py:100 customer/forms.py:118
 #: customer/forms.py:141
 #: manage/templates/manage/back_in_stock/back_in_stock_list.html:24
 #: manage/templates/manage/orders/order.html:167
 msgid "E-mail"
 msgstr "E-Mail"
 
-#: catalog/models.py:3113
+#: catalog/models.py:3114
 #: manage/templates/manage/back_in_stock/back_in_stock_list.html:26
 msgid "Confirmed"
 msgstr "Bestätigt am"
+
+#: catalog/models.py:3115
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:27
+msgid "Notified"
+msgstr "Benachrichtigt am"
 
 #: catalog/settings.py:10
 msgid "Integer"
@@ -1509,40 +1514,40 @@ msgstr "Ungültige Filterdaten. Bitte prüfen Sie Ihre Eingabe."
 msgid "Customer filters have been reset."
 msgstr "Kundenfilter wurden zurückgesetzt."
 
-#: manage/dashboard/services.py:395
+#: manage/dashboard/services.py:396
 msgid "Good morning"
 msgstr "Guten Morgen"
 
-#: manage/dashboard/services.py:397
+#: manage/dashboard/services.py:398
 msgid "Good afternoon"
 msgstr "Guten Tag"
 
-#: manage/dashboard/services.py:398
+#: manage/dashboard/services.py:399
 msgid "Good evening"
 msgstr "Guten Abend"
 
-#: manage/dashboard/services.py:410
+#: manage/dashboard/services.py:411
 #, python-format
 msgid "%(count)s order to process"
 msgid_plural "%(count)s orders to process"
 msgstr[0] "%(count)s Bestellung zu bearbeiten"
 msgstr[1] "%(count)s Bestellungen zu bearbeiten"
 
-#: manage/dashboard/services.py:411
+#: manage/dashboard/services.py:412
 #, python-format
 msgid "%(count)s review to moderate"
 msgid_plural "%(count)s reviews to moderate"
 msgstr[0] "%(count)s Bewertung zu prüfen"
 msgstr[1] "%(count)s Bewertungen zu prüfen"
 
-#: manage/dashboard/services.py:412
+#: manage/dashboard/services.py:413
 #, python-format
 msgid "%(count)s rating mail is due"
 msgid_plural "%(count)s rating mails are due"
 msgstr[0] "%(count)s Bewertungsmail ist fällig"
 msgstr[1] "%(count)s Bewertungsmails sind fällig"
 
-#: manage/dashboard/services.py:416
+#: manage/dashboard/services.py:417
 #, python-format
 msgid "%(count)s product is out of stock"
 msgid_plural "%(count)s products are out of stock"
@@ -2330,7 +2335,7 @@ msgstr "Zurück zu %(name)s"
 
 #: manage/templates/manage/actions/action.html:9
 #: manage/templates/manage/actions/action.html:47
-#: manage/templates/manage/back_in_stock/back_in_stock_list.html:27
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:28
 #: manage/templates/manage/base.html:80
 #: manage/templates/manage/carts/cart_list.html:90
 #: manage/templates/manage/categories/category.html:76
@@ -2493,19 +2498,19 @@ msgstr "Erste Aktion anlegen"
 msgid "Not confirmed"
 msgstr "Nicht bestätigt"
 
-#: manage/templates/manage/back_in_stock/_back_in_stock_rows.html:22
 #: manage/templates/manage/back_in_stock/_back_in_stock_rows.html:23
+#: manage/templates/manage/back_in_stock/_back_in_stock_rows.html:24
 #: manage/templates/manage/back_in_stock/delete_back_in_stock.html:16
 #: manage/templates/manage/voucher/delete_vouchers.html:23
 msgid "Delete"
 msgstr "Löschen"
 
-#: manage/templates/manage/back_in_stock/back_in_stock_list.html:41
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:42
 #: manage/templates/manage/dashboard/tiles/back_in_stock.html:17
 msgid "No customer waits for a product."
 msgstr "Kein Kunde wartet auf ein Produkt."
 
-#: manage/templates/manage/back_in_stock/back_in_stock_list.html:42
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:43
 msgid ""
 "Customers who ask to be notified when a product is deliverable again appear "
 "here."

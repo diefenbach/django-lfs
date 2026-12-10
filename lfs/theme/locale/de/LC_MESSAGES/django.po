@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 10:16+0100\n"
+"POT-Creation-Date: 2026-12-10 10:51+0100\n"
 "PO-Revision-Date: 2011-03-30 09:35+0100\n"
 "Last-Translator: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -1052,9 +1052,12 @@ msgstr "Zum Produkt"
 
 #: templates/lfs/mail/back_in_stock_mail.html:11
 #: templates/lfs/mail/back_in_stock_mail.txt:5
-msgid "This is the only notification; your e-mail address has been deleted."
+msgid ""
+"This is the only notification. Your e-mail address will be deleted in 30 "
+"days."
 msgstr ""
-"Dies ist die einzige Benachrichtigung; Ihre E-Mail-Adresse wurde gelöscht."
+"Dies ist die einzige Benachrichtigung. Ihre E-Mail-Adresse wird in 30 Tagen "
+"gelöscht."
 
 #: templates/lfs/mail/contact_mail.html:7
 msgid "A new mail has been received:"
