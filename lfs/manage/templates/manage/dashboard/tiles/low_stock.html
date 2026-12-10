@@ -16,7 +16,7 @@
                 {% for product in data.products %}
                 {# The link stretches over the whole row: a click anywhere in it opens the product. #}
                 <tr class="position-relative">
-                    <td><a class="stretched-link text-reset text-decoration-none" href="{% url 'lfs_manage_product_data' product.product_id %}">{{ product.name }}</a></td>
+                    <td class="dashboard-name text-truncate"><a class="stretched-link text-reset text-decoration-none" href="{% url 'lfs_manage_product_data' product.product_id %}" title="{{ product.name }}">{{ product.name }}</a></td>
                     <td class="text-end">{{ product.stock|floatformat:"-2g" }}</td>
                 </tr>
                 {% endfor %}

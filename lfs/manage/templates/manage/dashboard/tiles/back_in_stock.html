@@ -1,20 +1,22 @@
 {% load i18n %}
-{# One row over the whole width: the number on the left, the products waited for most in one line; the link to the list in the footer. #}
+{# The number on the left, the products waited for most on the right, one line each and as many as fit; the link to the list in the footer. #}
 <section id="{{ tile.key }}" class="card border-0 shadow-sm h-100">
     <div class="card-header bg-primary-subtle d-flex align-items-center gap-2">
         <h3 class="h6 card-title mb-0"><i class="bi bi-bell me-1"></i>{{ tile.title }}</h3>
     </div>
-    <div class="card-body d-flex flex-wrap align-items-center gap-3">
+    <div class="card-body d-flex align-items-start gap-3">
         {% if data.count %}
         <p class="h3 fw-bold mb-0" title="{% trans 'Confirmed back-in-stock notifications.' %}">{{ data.count|floatformat:"0g" }}</p>
-        <p class="mb-0 flex-grow-1 small">
+        <ul class="list-unstyled small mb-0 flex-grow-1 dashboard-fit">
             {% for product in data.products %}
-            <a class="text-reset" href="{% url 'lfs_manage_product_data' product.product_id %}">{{ product.name }}</a>
-            <span class="badge rounded-pill text-bg-secondary">{{ product.count|floatformat:"0g" }}</span>{% if not forloop.last %}<span class="text-muted mx-1">·</span>{% endif %}
+            <li class="d-flex align-items-center gap-2">
+                <a class="text-reset text-truncate" href="{% url 'lfs_manage_product_data' product.product_id %}" title="{{ product.name }}">{{ product.name }}</a>
+                <span class="badge rounded-pill text-bg-secondary">{{ product.count|floatformat:"0g" }}</span>
+            </li>
             {% endfor %}
-        </p>
+        </ul>
         {% else %}
-        <p class="text-muted mb-0 flex-grow-1">{% trans 'No customer waits for a product.' %}</p>
+        <p class="text-muted mb-0">{% trans 'No customer waits for a product.' %}</p>
         {% endif %}
     </div>
     <div class="card-footer text-end">

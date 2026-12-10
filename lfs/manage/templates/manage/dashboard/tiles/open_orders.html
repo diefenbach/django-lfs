@@ -4,7 +4,7 @@
         <h3 class="h6 card-title mb-0"><i class="bi bi-cart me-1"></i>{{ tile.title }}</h3>
     </div>
     <div class="card-body">
-        <div class="list-group list-group-flush">
+        <div class="list-group list-group-flush dashboard-fit">
             {% for open in data.open_orders %}
             <form method="post" action="{% url 'lfs_manage_set_order_filter' %}">
                 {% csrf_token %}
