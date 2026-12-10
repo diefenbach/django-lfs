@@ -101,6 +101,18 @@ const updateConfigurablePrice = async (container, form) => {
  * product form around it. On success the server's answer replaces the whole form; on an error the answer shows
  * above the note and the form stays for a retry.
  */
+/** Show ``message`` in the back-in-stock answer, after a green check (success) or a red exclamation mark (error). */
+const showBackInStockAnswer = (answer, message, ok) => {
+    const icon = document.createElement('i');
+    icon.className = `bi ${ok ? 'bi-check-circle-fill text-success' : 'bi-exclamation-circle-fill'} flex-shrink-0`;
+    icon.setAttribute('aria-hidden', 'true');
+    const text = document.createElement('span');
+    text.textContent = message;
+    answer.replaceChildren(icon, text);
+    answer.classList.add('d-flex', 'align-items-baseline', 'gap-2');
+    answer.classList.toggle('text-danger', !ok);
+};
+
 const subscribeBackInStock = async (form, box) => {
     const input = box.querySelector('input[name="back_in_stock_email"]');
     const answer = box.querySelector('.back-in-stock-answer');
@@ -113,14 +125,12 @@ const subscribeBackInStock = async (form, box) => {
     try {
         const response = await fetch(box.dataset.url, {method: 'POST', body, headers: {Accept: 'application/json'}});
         const data = await response.json();
-        answer.textContent = data.message;
-        answer.classList.toggle('text-danger', !data.ok);
+        showBackInStockAnswer(answer, data.message, data.ok);
         // Done: only the answer stays; the label, the field and the note about the confirmation link are past.
         if (data.ok) box.replaceChildren(answer);
     } catch (error) {
         console.error('Subscribing to the back-in-stock notification failed:', error);
-        answer.textContent = box.dataset.errorMessage;
-        answer.classList.add('text-danger');
+        showBackInStockAnswer(answer, box.dataset.errorMessage, false);
     } finally {
         answer.hidden = false;
         button.disabled = false;
