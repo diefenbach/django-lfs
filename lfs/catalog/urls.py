@@ -1,5 +1,5 @@
-from django.urls import re_path
-from . import views
+from django.urls import path, re_path
+from . import back_in_stock_views, views
 
 urlpatterns = [
     re_path(r"^category-(?P<slug>[-\w]*)/$", views.category_view, name="lfs_category"),
@@ -55,4 +55,11 @@ urlpatterns = [
     re_path(r"^file/(?P<file_id>[-\w]*)/$", views.file_download, name="lfs_file"),
     re_path(r"^calculate-price/(?P<id>[-\w]*)/$", views.calculate_price, name="lfs_calculate_price"),
     re_path(r"^calculate-packing/(?P<id>[-\w]*)/$", views.calculate_packing, name="lfs_calculate_packing"),
+    path("back-in-stock/subscribe/", back_in_stock_views.subscribe, name="lfs_back_in_stock_subscribe"),
+    path("back-in-stock/confirm/<str:token>/", back_in_stock_views.confirm, name="lfs_back_in_stock_confirm"),
+    path(
+        "back-in-stock/unsubscribe/<str:token>/",
+        back_in_stock_views.unsubscribe,
+        name="lfs_back_in_stock_unsubscribe",
+    ),
 ]

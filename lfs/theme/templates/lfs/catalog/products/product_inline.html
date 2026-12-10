@@ -370,7 +370,10 @@
                             {% trans 'Add to cart' %}
                         </button>
                     </div>
-                    {% endif %}
+                {% elif SHOP.back_in_stock_notifications and product.is_active %}
+                    {# Instead of the cart button: an e-mail when the product is deliverable again. #}
+                    {% include "lfs/catalog/back_in_stock/form.html" %}
+                {% endif %}
 
                 {# Price Disclaimer #}                    
                 <div class="price-disclaimer text-end pt-4">

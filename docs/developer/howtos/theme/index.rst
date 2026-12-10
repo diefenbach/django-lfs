@@ -84,6 +84,42 @@ A theme that overrides ``lfs/catalog/categories/product/default.html`` or ``lfs/
 loading page by page as long as its list has ``data-product-list``, its products ``data-list-page`` and
 ``data-product-id``, and it includes ``load_more.html`` at the end of the list.
 
+Back-in-stock form
+==================
+
+Where a product that is not deliverable shows no cart button, ``lfs/catalog/products/product_inline.html`` includes
+``lfs/catalog/back_in_stock/form.html`` if the shop's ``back_in_stock_notifications`` is on (``SHOP`` in the
+context). The form has no ``<form>`` element of its own, as it sits inside the product form: its fields are
+``back_in_stock_product_id`` and ``back_in_stock_email``, and its button posts the product form to
+``{% url 'lfs_back_in_stock_subscribe' %}``, which answers with a redirect to the product and a message. With the
+header ``Accept: application/json`` the view answers ``{"ok": ..., "message": ...}`` instead (status 400 when
+``ok`` is false); the default theme's ``product.js`` sends the form this way and shows the message in the form's
+``.back-in-stock-answer``, with a green check or a red exclamation mark. The form links to the shop's
+``privacy_policy_url`` when it is set.
+
+The links of the mails open ``lfs/catalog/back_in_stock/confirm.html`` and ``unsubscribe.html``, each with a form
+whose button posts to the same URL; only that POST confirms or deletes the subscription, so a link checker that
+opens the links changes nothing. The pages after the button are ``confirmed.html`` and ``unsubscribed.html``. In the
+default theme the confirm page confirms by itself: its ``back_in_stock.js`` sends the POST with ``fetch`` when the
+page has loaded, then shows the texts of the page's ``data-done-heading`` and ``data-done-text`` attributes and the
+links below, or on an error ``data-error-heading``, ``data-error-text`` and a button to try again. The page has the
+layout of the confirmed page from the start, so nothing moves; without JavaScript it shows the form with its button
+in a ``<noscript>`` instead.
+``unsubscribe.html`` gets only the ``token`` and looks the same for an unknown token. The mails are
+``lfs/mail/back_in_stock_confirm_mail.html`` and ``.txt`` (with ``confirm_url`` and ``unsubscribe_url``),
+``lfs/mail/back_in_stock_already_subscribed_mail.html`` and ``.txt`` (to a confirmed address that subscribes
+again, with ``unsubscribe_url``) and ``lfs/mail/back_in_stock_mail.html`` and ``.txt`` (with ``product_url``),
+all with ``product_name``, the product's name as the shop shows it (a variant with its properties).
+
+Page spacing and delivery flags
+===============================
+
+In the default theme every page starts its content at the same distance below the header: ``#content`` has a top
+padding of 24 pixels, and the breadcrumbs stand 10 pixels below the header. A template does not add a top margin of
+its own to its first heading. ``lfs/shipping/shipping_tag.html`` shows the delivery time as a flag with a notched
+end: green with a clock for a deliverable product (``.deliverable``), red with a cross for one that is not
+(``.not-deliverable``); the colours are ``$theme-success`` and ``$theme-danger`` of ``_colors.scss``.
+
 Small changes: templates in the project
 =======================================
 

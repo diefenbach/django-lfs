@@ -1,0 +1,13 @@
+{% extends "lfs/mail/base.html" %}
+{% load i18n %}
+{% block content %}
+    <p style="margin:0 0 12px 0;">
+        {% blocktrans with name=product_name %}Good news: {{ name }} is deliverable again.{% endblocktrans %}
+    </p>
+    <p style="margin:0 0 24px 0;">
+        <a href="{{ product_url }}" style="color:{{ colors.primary }};font-weight:bold;">{% trans "To the product" %}</a>
+    </p>
+    <p style="margin:0;">
+        {% trans "This is the only notification. Your e-mail address will be deleted in 30 days." %}
+    </p>
+{% endblock %}

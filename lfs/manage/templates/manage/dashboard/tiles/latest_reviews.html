@@ -31,4 +31,7 @@
         <p class="text-muted mb-0">{% trans 'No reviews yet.' %}</p>
         {% endif %}
     </div>
+    <div class="card-footer text-end">
+        <a class="btn btn-outline-primary btn-sm" href="{% url 'lfs_manage_reviews' %}">{% trans 'Show reviews' %}</a>
+    </div>
 </section>

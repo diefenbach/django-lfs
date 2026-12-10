@@ -109,6 +109,8 @@ def test_manager_lays_out_the_dashboard_on_its_grid(manager_page: Page, manager)
 
     page.get_by_role("button", name="Customize").click()
     expect(page.locator("#dashboard-sidebar")).to_be_visible()
+    # The products customers wait for fill the last row of the default layout; without them the rows below are free.
+    page.locator("#dashboard-sidebar").get_by_role("switch", name="Waiting for products").uncheck()
     # Without the quick links the last cell of the third row is free, for the steps below.
     page.locator("#dashboard-sidebar").get_by_role("switch", name="Quick links").uncheck()
     expect(free_cell(page, 2, 3)).to_have_count(1)
@@ -203,6 +205,8 @@ def test_manager_makes_tiles_taller_and_lower_by_their_bottom_edge(manager_page:
     page.goto("/manage/dashboard/")
     page.get_by_role("button", name="Customize").click()
     expect(page.locator("#dashboard-sidebar")).to_be_visible()
+    # The products customers wait for fill the last row of the default layout; without them the rows below are free.
+    page.locator("#dashboard-sidebar").get_by_role("switch", name="Waiting for products").uncheck()
 
     # A tile takes three rows at most: dragged into the fourth row, the greeting reaches three, and the reviews to
     # moderate in its way make way, already while dragging; the revenue of today below them does not.
@@ -241,6 +245,8 @@ def test_manager_makes_tiles_taller_and_lower_by_their_top_edge(manager_page: Pa
     page.goto("/manage/dashboard/")
     page.get_by_role("button", name="Customize").click()
     expect(page.locator("#dashboard-sidebar")).to_be_visible()
+    # The products customers wait for fill the last row of the default layout; without them the rows below are free.
+    page.locator("#dashboard-sidebar").get_by_role("switch", name="Waiting for products").uncheck()
     # A tile below the first row has a top edge, and so has one in the first row that can shrink from the top.
     expect(cell(page, "revenue-year").locator('[data-edge="top"]')).to_have_count(1)
     expect(cell(page, "greeting").locator('[data-edge="top"]')).to_have_count(1)

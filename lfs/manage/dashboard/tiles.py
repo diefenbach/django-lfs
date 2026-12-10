@@ -56,7 +56,7 @@ def _greeting(request: HttpRequest) -> Mapping[str, object]:
         "name": request.user.first_name or request.user.get_username(),
         "weather": weather,
         "weather_description": describe(weather["code"]) if weather else None,
-        "tasks": services.get_todays_tasks(),
+        "tasks": services.get_todays_tasks(shop),
     }
 
 
@@ -73,7 +73,10 @@ def _out_of_stock(request: HttpRequest) -> Mapping[str, object]:
 
 
 def _due_rating_mails(request: HttpRequest) -> Mapping[str, object]:
-    return {"count": services.get_due_rating_mails()}
+    return {
+        "count": services.get_due_rating_mails(get_default_shop(request)),
+        "sent": services.get_sent_rating_mails(),
+    }
 
 
 def _so_far(period: Literal["today", "month", "year"]) -> tuple[datetime.date, datetime.date, datetime.datetime]:
@@ -146,6 +149,10 @@ def _top_products(request: HttpRequest) -> Mapping[str, object]:
     today = timezone.localtime().date()
     first_day = today - datetime.timedelta(days=services.CHART_DAYS - 1)
     return {"products": figures.get_top_products(first_day, today)}
+
+
+def _back_in_stock(request: HttpRequest) -> Mapping[str, object]:
+    return services.get_back_in_stock_waiting()
 
 
 def _new_customers(request: HttpRequest) -> Mapping[str, object]:
@@ -250,6 +257,14 @@ TILES: list[Tile] = [
         height=2,
     ),
     Tile("low-stock", _("Low stock"), _SNIPPETS + "low_stock.html", _low_stock, width=2, height=2),
+    Tile(
+        "back-in-stock",
+        _("Waiting for products"),
+        _SNIPPETS + "back_in_stock.html",
+        _back_in_stock,
+        default=True,
+        width=4,
+    ),
 ]
 
 

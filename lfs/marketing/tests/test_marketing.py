@@ -9,8 +9,15 @@ from django.utils import timezone
 from lfs.addresses.models import Address
 from lfs.catalog.models import Category, Product
 from lfs.catalog.settings import PRODUCT_WITH_VARIANTS, VARIANT
-from lfs.marketing.models import ProductSales, Topseller
-from lfs.marketing.utils import calculate_product_sales, get_orders, get_topseller, get_topseller_for_category
+from lfs.marketing.models import OrderRatingMail, ProductSales, Topseller
+from lfs.marketing.utils import (
+    calculate_product_sales,
+    get_orders,
+    get_orders_due_for_rating_mail,
+    get_orders_waiting_for_rating_mail,
+    get_topseller,
+    get_topseller_for_category,
+)
 from lfs.order.models import Order, OrderItem
 from lfs.order.settings import CLOSED, SUBMITTED
 
@@ -65,14 +72,46 @@ class TestProductSales:
         assert dict(ProductSales.objects.values_list("product__name", "sales")) == {"Spade": 5, "Shirt": 4}
 
 
+def closed(days_ago: float, **fields) -> Order:
+    o = order(state=CLOSED, **fields)
+    Order.objects.filter(pk=o.pk).update(state_modified=timezone.now() - timedelta(days=days_ago))
+    return o
+
+
 def test_orders_closed_for_two_weeks_are_due_for_a_rating_mail():
-    due = order(state=CLOSED)
-    Order.objects.filter(pk=due.pk).update(state_modified=timezone.now() - timedelta(days=15))
-    order(state=CLOSED)
+    due = closed(15)
+    closed(13)
     late_but_open = order(state=SUBMITTED)
     Order.objects.filter(pk=late_but_open.pk).update(state_modified=timezone.now() - timedelta(days=15))
 
     assert list(get_orders()) == [due]
+
+
+def test_the_shop_sets_the_delay_and_the_maximum_age_of_a_due_order(shop):
+    shop.rating_mail_delay = 3
+    shop.rating_mail_max_age = 10
+    shop.save()
+    due = closed(4)
+    closed(2)  # inside the delay
+    closed(11)  # too old: never mailed
+
+    assert list(get_orders()) == [due]
+
+
+def test_waiting_orders_include_those_inside_the_delay_with_the_day_they_become_due():
+    mailed = closed(20)
+    OrderRatingMail.objects.create(order=mailed)
+    due = closed(20)
+    soon = closed(10)
+    closed(61)  # too old
+    order(state=SUBMITTED)
+
+    waiting = list(get_orders_waiting_for_rating_mail())
+
+    assert waiting == [due, soon]  # the earliest due first
+    soon.refresh_from_db()
+    assert waiting[1].rating_mail_due == soon.state_modified + timedelta(days=14)
+    assert list(get_orders_due_for_rating_mail()) == [due]
 
 
 class TestTopseller:

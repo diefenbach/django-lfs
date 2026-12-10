@@ -2,9 +2,12 @@ from datetime import timedelta
 
 from django.conf import settings
 from django.core.cache import cache
+from django.db.models import DateTimeField, ExpressionWrapper, F, QuerySet
 from django.utils import timezone
 
-from lfs.marketing.models import Topseller
+from lfs.core.models import Shop
+from lfs.core.utils import get_default_shop
+from lfs.marketing.models import OrderRatingMail, Topseller
 from lfs.marketing.models import ProductSales
 from lfs.order.models import Order
 from lfs.order.settings import CLOSED
@@ -34,12 +37,39 @@ def calculate_product_sales():
         product.save()
 
 
-def get_orders(days=14):
-    """Returns closed orders which are closed for given amount of days."""
-    limit = timezone.now() - timedelta(days=days)
+def _closed_orders_with_rating_mail_due(shop: Shop | None = None) -> QuerySet[Order]:
+    """The closed orders that may still get a rating mail (closed at most the shop's ``rating_mail_max_age`` days ago),
+    each annotated with ``rating_mail_due``: the time it becomes due, the shop's ``rating_mail_delay`` days after it was
+    closed. The one place that computes when an order is due."""
+    shop = shop or get_default_shop()
+    oldest = timezone.now() - timedelta(days=shop.rating_mail_max_age)
+    return Order.objects.filter(state=CLOSED, state_modified__gte=oldest).annotate(
+        rating_mail_due=ExpressionWrapper(
+            F("state_modified") + timedelta(days=shop.rating_mail_delay), output_field=DateTimeField()
+        )
+    )
 
-    orders = Order.objects.filter(state=CLOSED, state_modified__lte=limit)
-    return orders
+
+def get_orders(shop: Shop | None = None) -> QuerySet[Order]:
+    """The closed orders due for a rating mail by time: closed at least the shop's ``rating_mail_delay`` and at most
+    its ``rating_mail_max_age`` days ago, whether a mail went out already or not."""
+    return _closed_orders_with_rating_mail_due(shop).filter(rating_mail_due__lte=timezone.now())
+
+
+def get_orders_due_for_rating_mail(shop: Shop | None = None) -> QuerySet[Order]:
+    """Returns the orders the rating mails go to: due by time (``get_orders``) and without a rating mail yet, the
+    newest order first."""
+    return get_orders(shop).exclude(pk__in=OrderRatingMail.objects.values("order_id")).order_by("-created", "-pk")
+
+
+def get_orders_waiting_for_rating_mail(shop: Shop | None = None) -> QuerySet[Order]:
+    """The closed orders without a rating mail that are due or become due, the earliest due first, each with
+    ``rating_mail_due`` (see ``_closed_orders_with_rating_mail_due``)."""
+    return (
+        _closed_orders_with_rating_mail_due(shop)
+        .exclude(pk__in=OrderRatingMail.objects.values("order_id"))
+        .order_by("rating_mail_due", "pk")
+    )
 
 
 def get_topseller(limit=5):

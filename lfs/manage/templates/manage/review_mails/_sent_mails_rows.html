@@ -1,0 +1,21 @@
+{% load i18n lfs_tags %}
+{% comment %}A page of the rows of the sent rating mails, followed by the loader of the next page
+(manage/snippets/load_more.html).{% endcomment %}
+{% for mail in page %}
+<tr>
+    <td class="text-nowrap">{{ mail.send_date|date:"SHORT_DATETIME_FORMAT" }}</td>
+    <td><a href="{% url 'lfs_manage_order' mail.order_id %}">{{ mail.order.number|default:mail.order_id }}</a></td>
+    <td class="text-nowrap">{{ mail.order.created|date:"SHORT_DATE_FORMAT" }}</td>
+    <td>{{ mail.order.customer_firstname }} {{ mail.order.customer_lastname }}</td>
+    <td><a href="mailto:{{ mail.order.customer_email }}">{{ mail.order.customer_email }}</a></td>
+    <td class="text-end text-nowrap">{{ mail.order.price|currency:request }}</td>
+    <td class="text-center">
+        {% if mail.review_id %}
+            <a href="{% url 'lfs_manage_review' mail.review_id %}" title="{% trans 'Show review' %}"><i class="bi bi-star-fill text-warning" aria-hidden="true"></i><span class="visually-hidden">{% trans "Yes" %}</span></a>
+        {% else %}
+            <span class="text-muted">–</span>
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+{% include "manage/snippets/load_more.html" with page=page colspan=7 %}
