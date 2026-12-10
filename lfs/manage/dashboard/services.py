@@ -211,8 +211,8 @@ def get_sent_rating_mails() -> SentRatingMails:
 
 
 def get_due_rating_mails(shop: Shop) -> int:
-    """Returns the number of closed orders due for a rating mail that got none yet, by the shop's delay and maximum
-    age."""
+    """Returns the number of orders due for a rating mail that got none yet, by the shop's order states, delay and
+    maximum age."""
     return get_orders_due_for_rating_mail(shop).count()
 
 

@@ -14,6 +14,7 @@ from lfs.catalog.models import StaticBlock
 from lfs.settings import lfs_setting
 from lfs.core.fields.settings_choices import SettingsChoicesCharField
 from lfs.core.validators import validate_link
+from lfs.order.settings import CLOSED
 
 # schema.org values of MerchantReturnPolicy.returnFees and .returnMethod
 RETURN_FEES_CHOICES = [
@@ -104,6 +105,11 @@ class Action(models.Model):
         app_label = "core"
 
 
+def default_rating_mail_states() -> list[int]:
+    """The order states that get a rating mail in a new shop: closed only."""
+    return [CLOSED]
+
+
 class Shop(models.Model):
     """
     Holds all shop related information.
@@ -189,6 +195,11 @@ class Shop(models.Model):
 
     rating_mail_max_age
        Orders closed longer ago than this many days get no rating mail.
+
+    rating_mail_states
+       The order states (numbers) whose orders get a rating mail, by default
+       closed only. Delay and maximum age count from the order's last change
+       of state. No state means no rating mails.
 
     meta*
         This information is used within HTML meta tags of the shop view.
@@ -285,6 +296,12 @@ class Shop(models.Model):
         _("Rating mail maximum age (days)"),
         default=60,
         help_text=_("Orders closed longer ago than this get no rating mail."),
+    )
+    rating_mail_states = models.JSONField(
+        _("Rating mail order states"),
+        default=default_rating_mail_states,
+        blank=True,
+        help_text=_("Orders in these states get a rating mail; none chosen, no rating mails are sent."),
     )
 
     class Meta:

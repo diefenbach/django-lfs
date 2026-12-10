@@ -10,7 +10,6 @@ from lfs.core.utils import get_default_shop
 from lfs.marketing.models import OrderRatingMail, Topseller
 from lfs.marketing.models import ProductSales
 from lfs.order.models import Order
-from lfs.order.settings import CLOSED
 from lfs.order.models import OrderItem
 
 
@@ -38,12 +37,13 @@ def calculate_product_sales():
 
 
 def _closed_orders_with_rating_mail_due(shop: Shop | None = None) -> QuerySet[Order]:
-    """The closed orders that may still get a rating mail (closed at most the shop's ``rating_mail_max_age`` days ago),
-    each annotated with ``rating_mail_due``: the time it becomes due, the shop's ``rating_mail_delay`` days after it was
-    closed. The one place that computes when an order is due."""
+    """The orders that may still get a rating mail: in one of the shop's ``rating_mail_states`` (closed by default)
+    since at most its ``rating_mail_max_age`` days, each annotated with ``rating_mail_due``: the time it becomes due,
+    the shop's ``rating_mail_delay`` days after its last change of state. The one place that computes when an order is
+    due."""
     shop = shop or get_default_shop()
     oldest = timezone.now() - timedelta(days=shop.rating_mail_max_age)
-    return Order.objects.filter(state=CLOSED, state_modified__gte=oldest).annotate(
+    return Order.objects.filter(state__in=shop.rating_mail_states, state_modified__gte=oldest).annotate(
         rating_mail_due=ExpressionWrapper(
             F("state_modified") + timedelta(days=shop.rating_mail_delay), output_field=DateTimeField()
         )
@@ -51,8 +51,8 @@ def _closed_orders_with_rating_mail_due(shop: Shop | None = None) -> QuerySet[Or
 
 
 def get_orders(shop: Shop | None = None) -> QuerySet[Order]:
-    """The closed orders due for a rating mail by time: closed at least the shop's ``rating_mail_delay`` and at most
-    its ``rating_mail_max_age`` days ago, whether a mail went out already or not."""
+    """The orders due for a rating mail by time: in one of the shop's ``rating_mail_states`` since at least its
+    ``rating_mail_delay`` and at most its ``rating_mail_max_age`` days, whether a mail went out already or not."""
     return _closed_orders_with_rating_mail_due(shop).filter(rating_mail_due__lte=timezone.now())
 
 
@@ -63,7 +63,7 @@ def get_orders_due_for_rating_mail(shop: Shop | None = None) -> QuerySet[Order]:
 
 
 def get_orders_waiting_for_rating_mail(shop: Shop | None = None) -> QuerySet[Order]:
-    """The closed orders without a rating mail that are due or become due, the earliest due first, each with
+    """The orders without a rating mail that are due or become due, the earliest due first, each with
     ``rating_mail_due`` (see ``_closed_orders_with_rating_mail_due``)."""
     return (
         _closed_orders_with_rating_mail_due(shop)
