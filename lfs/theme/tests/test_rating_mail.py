@@ -12,10 +12,11 @@ from django.urls import reverse
 from django.utils import timezone
 
 from lfs.addresses.models import Address
-from lfs.catalog.models import Product
+from lfs.catalog.models import Image, Product
 from lfs.core.utils import get_default_shop
 from lfs.order.models import Order, OrderItem
 from lfs.order.settings import CLOSED
+from lfs.theme.tests.test_product_images import png
 
 
 @pytest.fixture
@@ -100,3 +101,33 @@ def test_rating_mail_shows_names_unescaped_in_the_text_part(manager):
     assert f"sent automatically from {name}" in message.body
     assert "&amp;" not in message.body and "&#x27;" not in message.body
     assert "Tom &amp; Jerry&#x27;s" in message.alternatives[0][0]
+
+
+def test_rating_mail_shows_the_product_image(manager, settings, tmp_path):
+    """Customers recognise what they bought by its picture; the mail used to list bare names."""
+    settings.MEDIA_ROOT = tmp_path
+    Site.objects.filter(id=settings.SITE_ID).update(domain="shop.example")
+    lamp = Product.objects.create(name="Lamp", slug="lamp")
+    Image(content=lamp, title="Lamp", position=0).image.save("lamp.png", png(200, 150))
+    chair = Product.objects.create(name="Chair", slug="chair")
+    closed_order(lamp, chair)
+
+    manager.post(reverse("lfs_send_rating_mails"))
+
+    [message] = mail.outbox
+    html = message.alternatives[0][0]
+    assert f'<img src="http://shop.example{lamp.get_image().image.url_100x100}" alt="Lamp"' in html
+    assert 'alt="Chair"' not in html
+
+
+def test_rating_mail_shows_the_day_of_the_order(manager):
+    """Without the date customers of several orders cannot tell which purchase the mail is about."""
+    lamp = Product.objects.create(name="Lamp", slug="lamp")
+    order = closed_order(lamp)
+    Order.objects.filter(pk=order.pk).update(created=datetime.datetime(2026, 11, 3, 10, 0, tzinfo=datetime.UTC))
+
+    manager.post(reverse("lfs_send_rating_mails"))
+
+    [message] = mail.outbox
+    assert "Bought on Nov. 3, 2026" in message.body
+    assert "Bought on Nov. 3, 2026" in message.alternatives[0][0]

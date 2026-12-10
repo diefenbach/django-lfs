@@ -1,6 +1,16 @@
 HISTORY
 =======
 
+1.15.1 (unreleased)
+===================
+
+Changed
+
+* Rating mails: each product shows its image, and the mail says on which day the order was placed ("Bought on ...").
+  The items of ``lfs/reviews/rating_mail.html`` and ``.txt`` have ``image_url``, the absolute URL of the product's
+  image (empty without one); themes that override the templates can show it. In German "Sie" is capitalised in the
+  heading.
+
 1.15.0 (2026-12-10)
 ===================
 

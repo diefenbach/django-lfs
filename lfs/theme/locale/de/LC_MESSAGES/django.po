@@ -1396,7 +1396,13 @@ msgstr "Alle Topseller"
 #: theme/templates/lfs/reviews/rating_mail.html:4
 #: theme/templates/lfs/reviews/rating_mail.txt:2
 msgid "Please, review the articles you've bought in our shop."
-msgstr "Bitte bewerten Sie die Artikel, die sie in unserem Shop gekauft haben."
+msgstr "Bitte bewerten Sie die Artikel, die Sie in unserem Shop gekauft haben."
+
+#: theme/templates/lfs/reviews/rating_mail.html:18
+#: theme/templates/lfs/reviews/rating_mail.txt:3
+#, python-format
+msgid "Bought on %(date)s"
+msgstr "Gekauft am %(date)s"
 
 #: theme/templates/lfs/search/livesearch_results.html:34
 msgid "All results"

@@ -25,6 +25,7 @@ class RatingMailItem(TypedDict):
 
     product_id: int
     product_name: str
+    image_url: str
 
 
 class RatingMailContent(TypedDict):
@@ -51,7 +52,8 @@ class RatingMailService:
     def generate_email_content(self, order: Order) -> RatingMailContent:
         """Render the text and HTML rating mail of the order.
 
-        Both list the bought products, a variant as its parent; items whose product was deleted are left out."""
+        Both list the bought products, a variant as its parent, each with the absolute URL of its image; items whose
+        product was deleted are left out."""
         order_items: list[RatingMailItem] = []
         for order_item in order.items.all():
             product = order_item.product
@@ -60,10 +62,13 @@ class RatingMailService:
             if product.is_variant():
                 product = product.parent
 
+            image = product.get_image()
             order_items.append(
                 {
                     "product_id": product.id,
                     "product_name": product.name,
+                    # Absolute, as mail clients have no base URL; "" when the product has no image.
+                    "image_url": self.site + image.image.url_100x100 if image and image.image else "",
                 }
             )
 
