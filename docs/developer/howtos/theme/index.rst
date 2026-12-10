@@ -84,6 +84,23 @@ A theme that overrides ``lfs/catalog/categories/product/default.html`` or ``lfs/
 loading page by page as long as its list has ``data-product-list``, its products ``data-list-page`` and
 ``data-product-id``, and it includes ``load_more.html`` at the end of the list.
 
+Back-in-stock form
+==================
+
+Where a product that is not deliverable shows no cart button, ``lfs/catalog/products/product_inline.html`` includes
+``lfs/catalog/back_in_stock/form.html`` if the shop's ``back_in_stock_notifications`` is on (``SHOP`` in the
+context). The form has no ``<form>`` element of its own, as it sits inside the product form: its fields are
+``back_in_stock_product_id`` and ``back_in_stock_email``, and its button posts the product form to
+``{% url 'lfs_back_in_stock_subscribe' %}``, which answers with a redirect to the product and a message. With the
+header ``Accept: application/json`` the view answers ``{"ok": ..., "message": ...}`` instead (status 400 when
+``ok`` is false); the default theme's ``product.js`` sends the form this way and shows the message in the form's
+``.back-in-stock-answer``. The form links to the shop's ``privacy_policy_url`` when it is set.
+
+The customer's pages are ``lfs/catalog/back_in_stock/confirmed.html`` and ``unsubscribed.html``; the mails are
+``lfs/mail/back_in_stock_confirm_mail.html`` and ``.txt`` (with ``confirm_url`` and ``unsubscribe_url``) and
+``lfs/mail/back_in_stock_mail.html`` and ``.txt`` (with ``product_url``), all with ``product_name``, the product's
+name as the shop shows it (a variant with its properties).
+
 Small changes: templates in the project
 =======================================
 

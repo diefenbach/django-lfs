@@ -10,6 +10,19 @@ changes is in the :doc:`release_notes`.
 Upgrading from 1.14.0 to 1.15.0
 ===============================
 
+#. Back-in-stock notifications are on after the upgrade: a product that is not deliverable shows a form in which
+   customers leave their e-mail address, and they get one mail when the product is deliverable again (see
+   :ref:`back_in_stock_management`). The shop stores these addresses, so before you go live with the upgrade either
+   describe this in your privacy policy, and enter its page as ``Privacy policy page`` in the shop preferences so the
+   form links to it, or uncheck ``Back-in-stock notifications`` there (:ref:`preferences_shop`). Run ``migrate`` for
+   the new table and the two new fields of the shop; the shop does not need to change ``INSTALLED_APPS`` or its URLs.
+   Add ``cleanup_back_in_stock`` to your cron jobs, or run ``lfs_cleanup``, which includes it, to delete the
+   notifications that were never confirmed (:ref:`management_commands`). A theme that overrides
+   ``lfs/catalog/products/product_inline.html`` shows the form only if it includes
+   ``lfs/catalog/back_in_stock/form.html`` where the product shows no cart button, inside the product form, and
+   loads the default theme's ``product.js`` or its own script for it; without a script the form still works through
+   a page load.
+
 #. The management's CSS classes ``lfs-form`` and ``lfs-form-with-border`` are gone. A template of an add-on or a shop
    that used them for its form sections marks each ``<fieldset>`` (or crispy ``Fieldset``) with
    ``lfs-form-section`` instead, and can make its form narrower with ``lfs-form-width`` (see

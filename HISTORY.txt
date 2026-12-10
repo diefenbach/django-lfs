@@ -6,6 +6,15 @@ HISTORY
 
 Added
 
+* Back-in-stock notifications: on a product that is not deliverable (also a variant or a product out of stock) the
+  default theme shows a form instead of the cart button. The customer confirms the address through a mail (double
+  opt-in) and gets one mail when the product is active and deliverable again; the notification is then deleted.
+  Every mail and the confirmation page link to cancelling it. The shop preferences switch the notifications on and
+  off (on by default) and take the page of the privacy policy, which the form links to. The management lists and
+  deletes the notifications (Marketing / Back-in-stock notifications), the dashboard has a tile with the products
+  customers wait for, and the command ``cleanup_back_in_stock`` (also run by ``lfs_cleanup``) deletes notifications
+  not confirmed within 7 days. See the upgrade notes.
+
 * Management: a dark mode. The management follows the system's light or dark mode; the user menu (top right) has
   Light, Dark and System to choose one for the browser, which it keeps across pages and visits. Buttons, links and
   active states take a lighter pine in dark mode, and the text editors, date pickers and searchable selects follow
