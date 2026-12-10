@@ -3,14 +3,15 @@ from typing import Dict, Any, Optional
 
 from django.db.models import Q
 
-from lfs.catalog.stock import listed_out_of_stock
+from lfs.catalog.stock import listed_low_stock, listed_out_of_stock
 
 
 class ProductFilterService:
     """Service for filtering products based on various criteria."""
 
-    def filter_products(self, queryset, filters: Dict[str, Any]):
-        """Filter products based on session filters."""
+    def filter_products(self, queryset, filters: Dict[str, Any], *, low_stock_threshold: int):
+        """Filter products based on session filters. The stock filter ``low`` lists the products whose stock runs
+        low up to ``low_stock_threshold`` (the threshold of the user's dashboard tile "Low stock")."""
         # Handle case where filters might be a string (corrupted session data)
         if not isinstance(filters, dict):
             filters = {}
@@ -51,6 +52,8 @@ class ProductFilterService:
 
         if filters.get("stock") == "out":
             queryset = queryset.filter(listed_out_of_stock())
+        elif filters.get("stock") == "low":
+            queryset = queryset.filter(listed_low_stock(low_stock_threshold))
 
         # Apply status filter
         status = filters.get("status", "").strip()

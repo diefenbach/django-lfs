@@ -73,7 +73,7 @@ class TestProductFilterService:
         """Should return all products when no filters are applied."""
         queryset = Product.objects.all()
 
-        result = product_filter_service.filter_products(queryset, {})
+        result = product_filter_service.filter_products(queryset, {}, low_stock_threshold=5)
 
         assert result.count() == 3
         assert list(result) == list(queryset)
@@ -82,7 +82,7 @@ class TestProductFilterService:
         """Should handle corrupted session data (non-dict filters) gracefully."""
         queryset = Product.objects.all()
 
-        result = product_filter_service.filter_products(queryset, "corrupted_string")
+        result = product_filter_service.filter_products(queryset, "corrupted_string", low_stock_threshold=5)
 
         assert result.count() == 3  # Should return all products
 
@@ -91,7 +91,7 @@ class TestProductFilterService:
         queryset = Product.objects.all()
         filters = {"name": "Test Product One"}
 
-        result = product_filter_service.filter_products(queryset, filters)
+        result = product_filter_service.filter_products(queryset, filters, low_stock_threshold=5)
 
         assert result.count() == 1
         assert result.first().name == "Test Product One"
@@ -101,7 +101,7 @@ class TestProductFilterService:
         queryset = Product.objects.all()
         filters = {"name": "Different"}
 
-        result = product_filter_service.filter_products(queryset, filters)
+        result = product_filter_service.filter_products(queryset, filters, low_stock_threshold=5)
 
         assert result.count() == 1
         assert "Different" in result.first().short_description
@@ -111,7 +111,7 @@ class TestProductFilterService:
         queryset = Product.objects.all()
         filters = {"name": "test product"}
 
-        result = product_filter_service.filter_products(queryset, filters)
+        result = product_filter_service.filter_products(queryset, filters, low_stock_threshold=5)
 
         assert result.count() == 2  # Should match "Test Product One" and "Test Product Two"
 
@@ -120,7 +120,7 @@ class TestProductFilterService:
         queryset = Product.objects.all()
         filters = {"name": ""}
 
-        result = product_filter_service.filter_products(queryset, filters)
+        result = product_filter_service.filter_products(queryset, filters, low_stock_threshold=5)
 
         assert result.count() == 3
 
@@ -129,7 +129,7 @@ class TestProductFilterService:
         queryset = Product.objects.all()
         filters = {"name": "   "}
 
-        result = product_filter_service.filter_products(queryset, filters)
+        result = product_filter_service.filter_products(queryset, filters, low_stock_threshold=5)
 
         assert result.count() == 3
 
@@ -138,7 +138,7 @@ class TestProductFilterService:
         queryset = Product.objects.all()
         filters = {"sku": "SERVICES001"}
 
-        result = product_filter_service.filter_products(queryset, filters)
+        result = product_filter_service.filter_products(queryset, filters, low_stock_threshold=5)
 
         assert result.count() == 1
         assert result.first().sku == "SERVICES001"
@@ -148,7 +148,7 @@ class TestProductFilterService:
         queryset = Product.objects.all()
         filters = {"sku": "SERVICES"}
 
-        result = product_filter_service.filter_products(queryset, filters)
+        result = product_filter_service.filter_products(queryset, filters, low_stock_threshold=5)
 
         assert result.count() == 3  # SERVICES001, SERVICES002, and SERVICES003
 
@@ -157,7 +157,7 @@ class TestProductFilterService:
         queryset = Product.objects.all()
         filters = {"sku": ""}
 
-        result = product_filter_service.filter_products(queryset, filters)
+        result = product_filter_service.filter_products(queryset, filters, low_stock_threshold=5)
 
         assert result.count() == 3
 
@@ -166,7 +166,7 @@ class TestProductFilterService:
         queryset = Product.objects.all()
         filters = {"sub_type": "configurable"}
 
-        result = product_filter_service.filter_products(queryset, filters)
+        result = product_filter_service.filter_products(queryset, filters, low_stock_threshold=5)
 
         assert result.count() == 2  # product1 and product3
         for product in result:
@@ -177,7 +177,7 @@ class TestProductFilterService:
         queryset = Product.objects.all()
         filters = {"sub_type": ""}
 
-        result = product_filter_service.filter_products(queryset, filters)
+        result = product_filter_service.filter_products(queryset, filters, low_stock_threshold=5)
 
         assert result.count() == 3
 
@@ -186,7 +186,7 @@ class TestProductFilterService:
         queryset = Product.objects.all()
         filters = {"status": "active"}
 
-        result = product_filter_service.filter_products(queryset, filters)
+        result = product_filter_service.filter_products(queryset, filters, low_stock_threshold=5)
 
         assert result.count() == 2  # product1 and product3
         for product in result:
@@ -197,7 +197,7 @@ class TestProductFilterService:
         queryset = Product.objects.all()
         filters = {"status": "inactive"}
 
-        result = product_filter_service.filter_products(queryset, filters)
+        result = product_filter_service.filter_products(queryset, filters, low_stock_threshold=5)
 
         assert result.count() == 1  # product2
         assert result.first().active is False
@@ -207,7 +207,7 @@ class TestProductFilterService:
         queryset = Product.objects.all()
         filters = {"status": ""}
 
-        result = product_filter_service.filter_products(queryset, filters)
+        result = product_filter_service.filter_products(queryset, filters, low_stock_threshold=5)
 
         assert result.count() == 3
 
@@ -217,7 +217,7 @@ class TestProductFilterService:
         """Products without own calculator inherit the shop's (gross); filtering by net finds only explicit ones."""
         filters = {"price_calculator": "lfs.net_price.calculator.NetPriceCalculator"}
 
-        result = product_filter_service.filter_products(Product.objects.all(), filters)
+        result = product_filter_service.filter_products(Product.objects.all(), filters, low_stock_threshold=5)
 
         assert list(result) == [sample_products[1]]
 
@@ -226,7 +226,7 @@ class TestProductFilterService:
     ):
         filters = {"price_calculator": "lfs.gross_price.calculator.GrossPriceCalculator"}
 
-        result = product_filter_service.filter_products(Product.objects.all(), filters)
+        result = product_filter_service.filter_products(Product.objects.all(), filters, low_stock_threshold=5)
 
         assert set(result) == {sample_products[0], sample_products[2]}
 
@@ -235,7 +235,7 @@ class TestProductFilterService:
         queryset = Product.objects.all()
         filters = {"price_calculator": ""}
 
-        result = product_filter_service.filter_products(queryset, filters)
+        result = product_filter_service.filter_products(queryset, filters, low_stock_threshold=5)
 
         assert result.count() == 3
 
@@ -244,7 +244,7 @@ class TestProductFilterService:
         queryset = Product.objects.all()
         filters = {"name": "Test", "sub_type": "configurable", "status": "active"}
 
-        result = product_filter_service.filter_products(queryset, filters)
+        result = product_filter_service.filter_products(queryset, filters, low_stock_threshold=5)
 
         assert result.count() == 1  # Only product1 matches all criteria
         product = result.first()

@@ -39,7 +39,9 @@ from lfs.catalog.settings import (
     STANDARD_PRODUCT,
     VARIANT,
 )
+from lfs.catalog.stock import get_low_stock
 from lfs.core.models import Shop
+from lfs.manage.models import DashboardSettings
 
 # The bulk prices filter uses the optional lfs_bulk_prices add-on.
 requires_bulk_prices = pytest.mark.skipif(
@@ -1490,6 +1492,15 @@ class TestProductCount:
 
         assert product_count(manager.get(url("data", apple) + "?q=Apple").content.decode()) == "2"
 
+    def test_counts_the_products_with_low_stock_when_filtered_by_them(self, manager, product):
+        for n in range(3):
+            Product.objects.create(
+                name=f"Low {n}", slug=f"low-{n}", active=True, manage_stock_amount=True, stock_amount=n + 1
+            )
+        set_session(manager, **{"product-page-filters": {"stock": "low"}})
+
+        assert product_count(manager.get(url("data", product)).content.decode()) == "3"
+
     def test_shows_zero_when_nothing_matches(self, manager, product):
         assert product_count(manager.get(url("data", product) + "?q=nothing-like-this").content.decode()) == "0"
 
@@ -1571,6 +1582,48 @@ class TestProductList:
             "Shirt",
         ]
         assert '<option value="out" selected>' in response.content.decode()
+
+    def test_the_low_stock_filter_shows_the_products_of_the_dashboard_tile_low_stock(self, manager, admin_user, shop):
+        """The filter takes the threshold the manager set at the tile and lists what the tile lists, a product with
+        variants once for its variants."""
+        DashboardSettings.objects.create(user=admin_user, low_stock_threshold=3)
+        stock = {"active": True, "manage_stock_amount": True}
+        Product.objects.create(name="Low", slug="low", stock_amount=1, **stock)
+        Product.objects.create(name="At Threshold", slug="at-threshold", stock_amount=3, **stock)
+        Product.objects.create(name="Above", slug="above", stock_amount=4, **stock)
+        Product.objects.create(name="Empty", slug="empty", stock_amount=0, **stock)
+        Product.objects.create(name="Unmanaged", slug="unmanaged", stock_amount=1, active=True)
+        Product.objects.create(name="Inactive", slug="inactive", stock_amount=1, manage_stock_amount=True)
+        shirt = Product.objects.create(name="Shirt", slug="shirt", sub_type=PRODUCT_WITH_VARIANTS, **stock)
+        # The stock of a product with variants is that of its variants: its own amount does not count.
+        pants = Product.objects.create(
+            name="Pants", slug="pants", sub_type=PRODUCT_WITH_VARIANTS, stock_amount=1, **stock
+        )
+        for parent, size, amount in [(shirt, "s", 1), (shirt, "m", 2), (pants, "m", 9)]:
+            Product.objects.create(
+                name=f"{parent.name} {size}", slug=f"{parent.slug}-{size}", sub_type=VARIANT, parent=parent,
+                stock_amount=amount, **stock,
+            )  # fmt: skip
+
+        manager.post(reverse("lfs_apply_product_filters_list"), {"stock": "low"})
+        response = self.list_page(manager)
+
+        assert manager.session["product-filters"] == {"stock": "low"}
+        listed = sorted(r["product"].name for r in response.context["products_with_data"])
+        assert listed == ["At Threshold", "Low", "Shirt"]
+        tile = get_low_stock(3)
+        tile_products = Product.objects.filter(pk__in=[p["product_id"] for p in tile])
+        assert sorted({(p.parent or p).name for p in tile_products}) == listed
+        assert '<option value="low" selected>' in response.content.decode()
+
+    def test_the_low_stock_filter_follows_a_changed_threshold(self, manager, admin_user, shop):
+        Product.objects.create(name="Seven", slug="seven", active=True, manage_stock_amount=True, stock_amount=7)
+        set_session(manager, **{"product-filters": {"stock": "low"}})
+        assert self.list_page(manager).context["products_with_data"] == []  # above the default threshold 5
+
+        DashboardSettings.objects.create(user=admin_user, low_stock_threshold=7)
+
+        assert [r["product"].name for r in self.list_page(manager).context["products_with_data"]] == ["Seven"]
 
     def test_shows_22_products_per_page_newest_first(self, manager, shop):
         now = timezone.now()
