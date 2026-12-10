@@ -38,6 +38,10 @@ Stock
     ``Out of stock``: products that manage their stock amount and have a stock amount of zero or less, and products
     with a variant that does.
 
+    ``Low stock``: the products of the tile ``Low stock`` of the :ref:`dashboard <dashboard_management>`: active
+    products that manage their stock amount and have a stock amount from 1 up to the threshold you set at the tile (5
+    until you change it), and products with a variant that does.
+
 Click ``Search`` to filter and ``Reset`` to show all products again.
 
 Actions

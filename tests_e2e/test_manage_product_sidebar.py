@@ -116,3 +116,17 @@ def test_filtering_pages_through_the_matching_products(manager_page: Page, produ
 
     expect(sidebar_links(manager_page)).to_have_count(110)
     expect(manager_page.locator("#products-list")).not_to_contain_text("Product 065")
+
+
+def test_the_count_beside_the_search_follows_the_search(manager_page: Page, products: list[Product]) -> None:
+    """The count comes with the list htmx swaps in while the manager types, not only with a page load."""
+    manager_page.goto(f"/manage/product/{products[0].id}/data/")
+    count = manager_page.locator("#product-count")
+    expect(count).to_have_text(re.compile(r"\b120\s*$"))
+
+    manager_page.get_by_role("searchbox", name="Search products").fill("Product 00")
+    expect(sidebar_links(manager_page)).to_have_count(10)
+    expect(count).to_have_text(re.compile(r"\b10\s*$"))
+
+    manager_page.get_by_role("searchbox", name="Search products").fill("nothing like this")
+    expect(count).to_have_text(re.compile(r"\b0\s*$"))

@@ -41,6 +41,23 @@ class LowStockProduct(TypedDict):
     stock: float
 
 
+def low_stock(threshold: int) -> Q:
+    """The products whose stock runs low: active products and variants that manage their stock and have more than
+    none and at most ``threshold`` left. Products out of stock are left out (see ``OUT_OF_STOCK``), and products with
+    variants count through their variants. The dashboard tile "Low stock" and the stock filter of the product list
+    use this rule."""
+    return Q(active=True, manage_stock_amount=True, stock_amount__gt=0, stock_amount__lte=threshold) & ~Q(
+        sub_type=PRODUCT_WITH_VARIANTS
+    )
+
+
+def listed_low_stock(threshold: int) -> Q:
+    """The products of the product list (which shows no variants) whose stock runs low (see ``low_stock``): those
+    running low themselves, and those with a variant running low, so each is listed and counted once."""
+    variants_low = Product.objects.filter(low_stock(threshold), sub_type=VARIANT).values("parent")
+    return ~Q(sub_type=VARIANT) & (low_stock(threshold) | Q(pk__in=variants_low))
+
+
 def listed_out_of_stock() -> Q:
     """The products of the product list (which shows no variants) that are out of stock: those out of stock
     themselves, and those with a variant out of stock, so each is listed and counted once."""
@@ -83,16 +100,8 @@ def get_shelf_warmers(days: int = SHELF_WARMER_DAYS) -> list[ShelfWarmer]:
 
 
 def get_low_stock(threshold: int, limit: int = LOW_STOCK) -> list[LowStockProduct]:
-    """Returns the ``limit`` products with the least stock among those with a stock amount above zero and up to
-    ``threshold``, least first (then by name).
-
-    Only active products and variants that manage their stock; products out of stock are left out (see
-    ``get_products_out_of_stock``), and products with variants count through their variants.
-    """
-    products = (
-        Product.objects.filter(active=True, manage_stock_amount=True, stock_amount__gt=0, stock_amount__lte=threshold)
-        .exclude(sub_type=PRODUCT_WITH_VARIANTS)
-        .select_related("parent")
-        .order_by("stock_amount", "name")[:limit]
-    )
+    """Returns the ``limit`` products with the least stock among those whose stock runs low (see ``low_stock``),
+    least first (then by name)."""
+    products = Product.objects.filter(low_stock(threshold)).select_related("parent").order_by("stock_amount", "name")
+    products = products[:limit]
     return [{"product_id": p.pk, "name": p.get_name(), "stock": p.stock_amount} for p in products]

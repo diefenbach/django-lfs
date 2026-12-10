@@ -33,6 +33,11 @@ Added
   the mode. Templates of add-ons use Bootstrap's ``bg-body``, ``bg-body-tertiary`` and colour variables instead of
   ``bg-white``, ``bg-light`` and fixed colours (see the upgrade notes); text editors of add-ons get the dark skin
   without a change.
+* Management: the product pages show at the end of the search field how many products the list holds for the search
+  and the filter (variants not counted); the number follows the search as you type.
+* Management: the stock filter of the product list and of the product pages has ``Low stock``: the products of the
+  dashboard tile "Low stock", up to the threshold the manager set there (a product with variants once for its
+  variants). The tile and the filter share the rule ``lfs.catalog.stock.low_stock(threshold)``.
 * Shop: who writes a review gets a thank-you mail with a link to the product, sent from the shop's sender address in
   the shop's mail layout; if reviews are moderated, it says that the review appears after a check. It goes only to
   reviewers with an e-mail address (entered in the form, or of their account).

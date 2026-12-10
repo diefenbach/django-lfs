@@ -46,10 +46,12 @@
                             hx-get="{{ request.path }}"
                             hx-target="#products-list"
                             hx-select="#products-list"
+                            hx-select-oob="#product-count"
                             hx-trigger="input changed delay:300ms, keyup[key=='Escape'] delay:100ms"
                             hx-include="this"
                             hx-push-url="true"
                             aria-label="{% trans 'Search products' %}">
+                        <span class="input-group-text bg-body" id="product-count">{% include "manage/snippets/list_count.html" with count=product_count %}</span>
                     </div>
                     <div id="products-list" class="list-group" hx-swap-oob="true">
                         {% include "manage/products/_sidebar_products.html" %}

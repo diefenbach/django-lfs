@@ -80,7 +80,7 @@ class ProductFilterForm(forms.Form):
     )
     stock = forms.ChoiceField(
         required=False,
-        choices=[("", _("All stock")), ("out", _("Out of stock"))],
+        choices=[("", _("All stock")), ("out", _("Out of stock")), ("low", _("Low stock"))],
         widget=forms.Select(attrs={"class": "form-control form-control-sm"}),
         label=_("Stock"),
     )

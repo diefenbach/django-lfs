@@ -37,6 +37,7 @@ from lfs.catalog.settings import (
     PROPERTY_VALUE_TYPE_DISPLAY,
 )
 from lfs.manage.portlets.views import PortletsInlineView
+from lfs.manage.dashboard.tiles import get_low_stock_threshold
 from lfs.manage.load_on_scroll import LoadOnScrollMixin, get_page
 from lfs.manage.mixins import DirectDeleteMixin
 from lfs.manage.product_lists import offered_products
@@ -98,7 +99,9 @@ class ProductListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
 
         # Filter products
         queryset = Product.objects.exclude(sub_type=PRODUCT_VARIANT).order_by("-creation_date", "-id")
-        filtered_products = filter_service.filter_products(queryset, product_filters)
+        filtered_products = filter_service.filter_products(
+            queryset, product_filters, low_stock_threshold=get_low_stock_threshold(self.request.user)
+        )
         products_page = get_page(self.request, filtered_products, 22)
 
         # Enrich products with data
@@ -268,7 +271,9 @@ class ProductTabMixin:
             qs = qs.filter(Q(name__icontains=q) | Q(sku__icontains=q))
 
         filter_service = ProductFilterService()
-        return filter_service.filter_products(qs, self._get_product_filters()).order_by("name", "id")
+        return filter_service.filter_products(
+            qs, self._get_product_filters(), low_stock_threshold=get_low_stock_threshold(self.request.user)
+        ).order_by("name", "id")
 
     def _get_sidebar_context(self, product: Product) -> Dict[str, Any]:
         """Return the sidebar's products up to the page that lists ``product`` (its base product for a variant), the
@@ -281,7 +286,11 @@ class ProductTabMixin:
             before = products.filter(Q(name__lt=listed.name) | Q(name=listed.name, pk__lt=listed.pk)).count()
             pages = before // SIDEBAR_PAGE_SIZE + 1
         open_variants = list(listed.variants.all()) if listed != product else []
-        return {**_sidebar_slice(products, 0, pages * SIDEBAR_PAGE_SIZE, pages + 1), "open_variants": open_variants}
+        return {
+            **_sidebar_slice(products, 0, pages * SIDEBAR_PAGE_SIZE, pages + 1),
+            "open_variants": open_variants,
+            "product_count": products.count(),
+        }
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
         ctx = super().get_context_data(**kwargs)
