@@ -13,6 +13,7 @@
             <span class="badge text-bg-secondary">{% trans "Not confirmed" %}</span>
         {% endif %}
     </td>
+    <td class="text-nowrap">{{ subscription.notified|date:"SHORT_DATETIME_FORMAT" }}</td>
     <td class="text-center">
         <button class="btn btn-outline-danger btn-sm"
                 hx-get="{% url 'lfs_manage_delete_back_in_stock_confirm' subscription.pk %}"
@@ -25,4 +26,4 @@
     </td>
 </tr>
 {% endfor %}
-{% include "manage/snippets/load_more.html" with page=page colspan=5 %}
+{% include "manage/snippets/load_more.html" with page=page colspan=6 %}

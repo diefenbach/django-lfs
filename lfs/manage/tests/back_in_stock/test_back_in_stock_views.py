@@ -7,6 +7,7 @@ import datetime
 import pytest
 from django.contrib.messages import get_messages
 from django.urls import reverse
+from django.utils.formats import date_format
 from django.utils import timezone
 
 from lfs.catalog.models import BackInStockSubscription, Product
@@ -38,6 +39,22 @@ def test_lists_every_subscription_newest_first_with_product_address_and_confirma
     assert "Not confirmed" in html
     assert '<a href="mailto:new@example.com">new@example.com</a>' in html
     assert reverse("lfs_manage_delete_back_in_stock_confirm", kwargs={"pk": old.pk}) in html
+
+
+def test_shows_when_a_subscription_was_notified(manager):
+    lamp = Product.objects.create(name="Lamp", slug="lamp")
+    notified_at = datetime.datetime(2026, 3, 2, 14, 5, tzinfo=datetime.UTC)
+    notified = subscription(lamp, "notified@example.com", days_ago=3, confirmed=True)
+    BackInStockSubscription.objects.filter(pk=notified.pk).update(notified=notified_at)
+    subscription(lamp, "waiting@example.com", days_ago=2, confirmed=True)
+
+    html = manager.get(LIST).content.decode()
+
+    assert "<th>Notified</th>" in html
+    rows = {row.split("mailto:")[1].split('"')[0]: row for row in html.split("<tr>")[2:]}
+    shown = date_format(timezone.localtime(notified_at), "SHORT_DATETIME_FORMAT")
+    assert shown in rows["notified@example.com"]
+    assert shown not in rows["waiting@example.com"]
 
 
 def test_says_so_when_nobody_waits(manager):
