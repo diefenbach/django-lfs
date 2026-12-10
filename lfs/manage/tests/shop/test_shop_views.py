@@ -132,6 +132,29 @@ class TestData:
         manager.post(self.URL, data | {"image-clear": "on"})
         assert not shop().image
 
+    def test_turns_the_back_in_stock_notifications_off_and_on_with_the_privacy_page(self, manager):
+        data = form_data(manager.get(self.URL))
+        assert data["back_in_stock_notifications"] is True  # on by default
+
+        del data["back_in_stock_notifications"]  # an unchecked box is not sent
+        manager.post(self.URL, data | {"privacy_policy_url": "/page/datenschutz/"})
+        assert (shop().back_in_stock_notifications, shop().privacy_policy_url) == (False, "/page/datenschutz/")
+
+        manager.post(self.URL, data | {"back_in_stock_notifications": "on"})
+        assert shop().back_in_stock_notifications is True
+
+    def test_turning_the_back_in_stock_notifications_off_removes_the_form_from_cached_product_pages(
+        self, manager, client
+    ):
+        lamp = Product.objects.create(name="Lamp", slug="lamp", active=True, deliverable=False, price=10)
+        assert 'name="back_in_stock_email"' in client.get(lamp.get_absolute_url()).content.decode()  # now cached
+        data = form_data(manager.get(self.URL))
+        del data["back_in_stock_notifications"]
+
+        manager.post(self.URL, data)
+
+        assert 'name="back_in_stock_email"' not in client.get(lamp.get_absolute_url()).content.decode()
+
 
 class TestDefaultValues:
     URL = reverse("lfs_manage_shop_default_values")
