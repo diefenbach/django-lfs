@@ -1,0 +1,12 @@
+{% autoescape off %}{% load i18n lfs_theme_tags %}{% if review.name %}{% blocktrans with name=review.name %}Hello {{ name }},{% endblocktrans %}{% else %}{% trans "Hello," %}{% endif %}
+
+{% blocktrans with product=product.get_name %}thank you for taking the time to review {{ product }}. Your experience helps other customers to choose.{% endblocktrans %}
+{% if not review.active %}
+{% trans "Your review will appear on the product page after we have checked it." %}
+{% endif %}
+{% trans "View the product" %}: {{ site }}{{ product.get_absolute_url }}
+
+{% trans "Kind regards" %}
+{{ shop.name }}
+
+{% email_text_footer %}{% endautoescape %}

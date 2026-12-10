@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 16:01+0100\n"
+"POT-Creation-Date: 2026-12-10 14:24+0100\n"
 "PO-Revision-Date: 2011-11-28 15:04+0200\n"
 "Last-Translator: bsdwave\n"
 "Language-Team: Romanian <kde-i18n-doc@kde.org>\n"
@@ -1288,21 +1288,26 @@ msgstr "Absolut"
 msgid "Percentage"
 msgstr "Procent"
 
-#: mail/utils.py:34
+#: mail/utils.py:38
 msgid "Your order has been sent"
 msgstr "Comanda ta a fost expediată"
 
-#: mail/utils.py:66
+#: mail/utils.py:70
 msgid "Your order has been paid"
 msgstr "Comanda ta a fost plătită"
 
-#: mail/utils.py:104
+#: mail/utils.py:108
 msgid "Your order has been received"
 msgstr "Comanda ta a fost primită"
 
-#: mail/utils.py:168
+#: mail/utils.py:172
 msgid "New review has been added"
 msgstr "O nouă recenzie a fost adăugată"
+
+#: mail/utils.py:216
+#, python-format
+msgid "Thank you for your review of %(product)s"
+msgstr ""
 
 #: manage/actions/views.py:82
 msgid "Action has been saved."

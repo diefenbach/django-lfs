@@ -43,3 +43,4 @@ def customer_added_listener(sender, **kwargs):
 def review_added_listener(sender, **kwargs):
     """Listens to review added signal"""
     mail_utils.send_review_added(sender)
+    mail_utils.send_review_thanks(sender)

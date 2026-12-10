@@ -1,6 +1,7 @@
 """The mails the shop sends to customers and to the shop's notification addresses."""
 
 import logging
+from typing import TYPE_CHECKING
 
 from django.contrib.contenttypes.models import ContentType
 from django.contrib.sites.models import Site
@@ -9,6 +10,9 @@ from django.template import TemplateDoesNotExist
 from django.template.loader import render_to_string
 from django.core.mail import EmailMessage
 from django.utils.translation import gettext_lazy as _
+
+if TYPE_CHECKING:
+    from reviews.models import Review
 
 logger = logging.getLogger(__name__)
 
@@ -190,5 +194,36 @@ def send_review_added(review):
         },
     )
 
+    mail.attach_alternative(html, "text/html")
+    _send(mail)
+
+
+def send_review_thanks(review: "Review") -> None:
+    """Sends a thank-you mail to the author of ``review``, if the review has an e-mail address.
+
+    If the review is not active yet, the mail says that it appears after a check.
+    """
+    import lfs.core.utils
+
+    if not review.email:
+        return
+
+    shop = lfs.core.utils.get_default_shop()
+
+    ctype = ContentType.objects.get_for_id(review.content_type_id)
+    product = ctype.get_object_for_this_type(pk=review.content_id)
+
+    subject = _("Thank you for your review of %(product)s") % {"product": product.get_name()}
+    context = {
+        "site": "http://%s" % Site.objects.first(),
+        "shop": shop,
+        "review": review,
+        "product": product,
+    }
+
+    text = render_to_string("lfs/mail/review_thanks_mail.txt", context=context)
+    mail = EmailMultiAlternatives(subject=subject, body=text, from_email=shop.from_email, to=[review.email])
+
+    html = render_to_string("lfs/mail/review_thanks_mail.html", context)
     mail.attach_alternative(html, "text/html")
     _send(mail)

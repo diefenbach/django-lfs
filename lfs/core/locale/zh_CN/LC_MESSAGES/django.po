@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS SIMPLIFIED CHINESE\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 16:01+0100\n"
+"POT-Creation-Date: 2026-12-10 14:24+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FRANK FENG <fengxl@tiroxlab.com>\n"
 "Language-Team: GAVIN WU <gavin@tiroxlab.com>\n"
@@ -1277,21 +1277,26 @@ msgstr "绝对"
 msgid "Percentage"
 msgstr "百分比"
 
-#: mail/utils.py:34
+#: mail/utils.py:38
 msgid "Your order has been sent"
 msgstr "您的订单已经提交。"
 
-#: mail/utils.py:66
+#: mail/utils.py:70
 msgid "Your order has been paid"
 msgstr "您的订单已经付款。"
 
-#: mail/utils.py:104
+#: mail/utils.py:108
 msgid "Your order has been received"
 msgstr "您的订单已经收到。"
 
-#: mail/utils.py:168
+#: mail/utils.py:172
 msgid "New review has been added"
 msgstr "有新评论"
+
+#: mail/utils.py:216
+#, python-format
+msgid "Thank you for your review of %(product)s"
+msgstr ""
 
 #: manage/actions/views.py:82
 msgid "Action has been saved."

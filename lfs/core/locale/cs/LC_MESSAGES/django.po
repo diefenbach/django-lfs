@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lfstheme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 16:01+0100\n"
+"POT-Creation-Date: 2026-12-10 14:24+0100\n"
 "PO-Revision-Date: 2013-11-23 16:22+0100\n"
 "Last-Translator: Radim Novotny <novotny.radim@gmail.com>\n"
 "Language-Team: Czech <info@dms4u.cz>\n"
@@ -1285,21 +1285,26 @@ msgstr "Absolutně"
 msgid "Percentage"
 msgstr "Percentuelně"
 
-#: mail/utils.py:34
+#: mail/utils.py:38
 msgid "Your order has been sent"
 msgstr "Vaše objednávka byla odeslána"
 
-#: mail/utils.py:66
+#: mail/utils.py:70
 msgid "Your order has been paid"
 msgstr "Vaše objednávka byla zaplacena"
 
-#: mail/utils.py:104
+#: mail/utils.py:108
 msgid "Your order has been received"
 msgstr "Vaše objednávka byla přijata"
 
-#: mail/utils.py:168
+#: mail/utils.py:172
 msgid "New review has been added"
 msgstr "Vaše hodnocení bylo přidáno"
+
+#: mail/utils.py:216
+#, python-format
+msgid "Thank you for your review of %(product)s"
+msgstr ""
 
 #: manage/actions/views.py:82
 msgid "Action has been saved."

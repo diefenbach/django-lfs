@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 16:01+0100\n"
+"POT-Creation-Date: 2026-12-10 14:24+0100\n"
 "PO-Revision-Date: 2011-12-13 09:59+0000\n"
 "Last-Translator: bastichelaar <bas@30loops.net>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1284,21 +1284,26 @@ msgstr "Absoluut"
 msgid "Percentage"
 msgstr "Percentage"
 
-#: mail/utils.py:34
+#: mail/utils.py:38
 msgid "Your order has been sent"
 msgstr "Je bestelling is verzonden"
 
-#: mail/utils.py:66
+#: mail/utils.py:70
 msgid "Your order has been paid"
 msgstr "Je bestelling is betaald"
 
-#: mail/utils.py:104
+#: mail/utils.py:108
 msgid "Your order has been received"
 msgstr "Je opdracht is ontvangen"
 
-#: mail/utils.py:168
+#: mail/utils.py:172
 msgid "New review has been added"
 msgstr "Er is een nieuwe review toegevoegd"
+
+#: mail/utils.py:216
+#, python-format
+msgid "Thank you for your review of %(product)s"
+msgstr ""
 
 #: manage/actions/views.py:82
 msgid "Action has been saved."
