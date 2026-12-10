@@ -136,3 +136,9 @@ form .errorlist {
     }
   }
 }
+
+// The one top spacing of every page: the content starts this far below the breadcrumbs (on a phone, which hides them,
+// below the header). Templates do not add their own margin above their first element.
+#content {
+  padding-top: 24px;
+}
