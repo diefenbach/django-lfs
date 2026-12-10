@@ -254,7 +254,14 @@ TILES: list[Tile] = [
         height=2,
     ),
     Tile("low-stock", _("Low stock"), _SNIPPETS + "low_stock.html", _low_stock, width=2, height=2),
-    Tile("back-in-stock", _("Waiting for products"), _SNIPPETS + "back_in_stock.html", _back_in_stock, height=2),
+    Tile(
+        "back-in-stock",
+        _("Waiting for products"),
+        _SNIPPETS + "back_in_stock.html",
+        _back_in_stock,
+        default=True,
+        width=4,
+    ),
 ]
 
 

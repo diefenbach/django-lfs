@@ -1,34 +1,21 @@
 {% load i18n %}
+{# One row over the whole width: the number on the left, the products waited for most in one line, the list on the right. #}
 <section id="{{ tile.key }}" class="card border-0 shadow-sm h-100">
     <div class="card-header bg-primary-subtle d-flex align-items-center gap-2">
         <h3 class="h6 card-title mb-0"><i class="bi bi-bell me-1"></i>{{ tile.title }}</h3>
     </div>
-    <div class="card-body">
+    <div class="card-body d-flex flex-wrap align-items-center gap-3">
         {% if data.count %}
-        <p class="h3 fw-bold">{{ data.count|floatformat:"0g" }}</p>
-        <p class="small text-muted">{% trans 'Confirmed back-in-stock notifications.' %}</p>
-        <table class="table table-sm table-hover mb-0">
-            <thead>
-                <tr>
-                    <th>{% trans 'Product' %}</th>
-                    <th class="text-end">{% trans 'Customers' %}</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for product in data.products %}
-                {# The link stretches over the whole row: a click anywhere in it opens the product. #}
-                <tr class="position-relative">
-                    <td><a class="stretched-link text-reset text-decoration-none" href="{% url 'lfs_manage_product_data' product.product_id %}">{{ product.name }}</a></td>
-                    <td class="text-end">{{ product.count|floatformat:"0g" }}</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+        <p class="h3 fw-bold mb-0" title="{% trans 'Confirmed back-in-stock notifications.' %}">{{ data.count|floatformat:"0g" }}</p>
+        <p class="mb-0 flex-grow-1 small">
+            {% for product in data.products %}
+            <a class="text-reset" href="{% url 'lfs_manage_product_data' product.product_id %}">{{ product.name }}</a>
+            <span class="badge rounded-pill text-bg-secondary">{{ product.count|floatformat:"0g" }}</span>{% if not forloop.last %}<span class="text-muted mx-1">·</span>{% endif %}
+            {% endfor %}
+        </p>
         {% else %}
-        <p class="text-muted mb-0">{% trans 'No customer waits for a product.' %}</p>
+        <p class="text-muted mb-0 flex-grow-1">{% trans 'No customer waits for a product.' %}</p>
         {% endif %}
-    </div>
-    <div class="card-footer bg-transparent text-end">
         <a class="btn btn-outline-primary btn-sm" href="{% url 'lfs_manage_back_in_stock' %}">{% trans 'Show notifications' %}</a>
     </div>
 </section>

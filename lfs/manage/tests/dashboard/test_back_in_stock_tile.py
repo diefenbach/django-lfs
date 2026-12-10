@@ -72,3 +72,9 @@ def test_says_so_when_nobody_waits(dashboard):
 
     assert data(response) == {"count": 0, "products": []}
     assert "No customer waits for a product." in section(response)
+
+
+def test_is_shown_without_customizing_the_dashboard(manager):
+    response = manager.get(reverse("lfs_manage_dashboard"))
+
+    assert KEY in [item["tile"].key for item in response.context["tiles"]]

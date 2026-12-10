@@ -95,8 +95,9 @@ Until a user customizes it, the dashboard shows the tiles described below, excep
 which are off until you switch them on. The daily work comes first, the revenue below it. In the first two rows the
 greeting, the latest orders (two columns wide) and the open orders; in the third row the reviews to moderate, out of
 stock, the due rating mails and the quick links; in the fourth row the revenue of today, this month and this year and
-the average order value; in the fifth and sixth row the two charts side by side, each two columns wide. Tiles with a
-number take one row, the others two. No tile is stretched and no cell stays free.
+the average order value; in the fifth and sixth row the two charts side by side, each two columns wide; in the
+seventh row the products customers wait for, over all four columns. Tiles with a number take one row, the others two.
+No tile is stretched and no cell stays free.
 
 ``Customize``
     At the top right of the dashboard, where it stays while you scroll: switches into the customize mode. A sidebar on the right lists every tile
@@ -221,9 +222,10 @@ Low stock
     default.
 
 Waiting for products
-    The number of confirmed :doc:`back-in-stock notifications <marketing/back_in_stock>` and the 5 products the
-    most customers wait for, with their number; products with the same number are ordered by name. Click a row to
-    open the product, ``Show notifications`` for the list of all notifications. Off by default.
+    In one row over the whole width: the number of confirmed :doc:`back-in-stock notifications
+    <marketing/back_in_stock>` and the 5 products the most customers wait for, each with its number; products with
+    the same number are ordered by name. Click a product to open it, ``Show notifications`` for the list of all
+    notifications.
 
 Orders per day against the previous year
     Two columns for each of the last 30 days, today on the right: the colored one is the number of orders of the
