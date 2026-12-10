@@ -19,7 +19,7 @@ from lfs.marketing.utils import (
     get_topseller_for_category,
 )
 from lfs.order.models import Order, OrderItem
-from lfs.order.settings import CLOSED, SUBMITTED
+from lfs.order.settings import CLOSED, PAID, SENT, SUBMITTED
 
 pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("shop")]
 
@@ -72,8 +72,8 @@ class TestProductSales:
         assert dict(ProductSales.objects.values_list("product__name", "sales")) == {"Spade": 5, "Shirt": 4}
 
 
-def closed(days_ago: float, **fields) -> Order:
-    o = order(state=CLOSED, **fields)
+def closed(days_ago: float, state: int = CLOSED, **fields) -> Order:
+    o = order(state=state, **fields)
     Order.objects.filter(pk=o.pk).update(state_modified=timezone.now() - timedelta(days=days_ago))
     return o
 
@@ -96,6 +96,36 @@ def test_the_shop_sets_the_delay_and_the_maximum_age_of_a_due_order(shop):
     closed(11)  # too old: never mailed
 
     assert list(get_orders()) == [due]
+
+
+def test_only_closed_orders_are_due_by_default():
+    due = closed(15)
+    closed(15, state=SENT)
+
+    assert list(get_orders()) == [due]
+
+
+def test_the_shop_chooses_the_states_whose_orders_get_a_rating_mail(shop):
+    """A shop whose orders stay "sent" asks its customers too; the delay counts from the last change of state."""
+    shop.rating_mail_states = [SENT, CLOSED]
+    shop.save()
+    sent = closed(16, state=SENT)
+    done = closed(15)
+    closed(15, state=PAID)
+    soon = closed(10, state=SENT)  # inside the delay
+
+    assert list(get_orders_due_for_rating_mail()) == [done, sent]  # the newest order first
+    assert list(get_orders_waiting_for_rating_mail()) == [sent, done, soon]  # the earliest due first
+
+
+def test_no_state_chosen_means_no_rating_mails(shop):
+    shop.rating_mail_states = []
+    shop.save()
+    closed(15)
+    closed(5)
+
+    assert list(get_orders_due_for_rating_mail()) == []
+    assert list(get_orders_waiting_for_rating_mail()) == []
 
 
 def test_waiting_orders_include_those_inside_the_delay_with_the_day_they_become_due():

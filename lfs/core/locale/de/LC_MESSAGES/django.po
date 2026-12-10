@@ -6623,3 +6623,15 @@ msgstr "Vielen Dank für Ihre Bewertung von %(product)s"
 
 #~ msgid "No tiles shown here."
 #~ msgstr "Hier werden keine Kacheln angezeigt."
+
+msgid "Rating mail order states"
+msgstr "Status für Bewertungsmails"
+
+msgid "Orders in these states get a rating mail; none chosen, no rating mails are sent."
+msgstr "Bestellungen in diesen Status bekommen eine Bewertungsmail; ist keiner gewählt, gehen keine Bewertungsmails raus."
+
+msgid "Last change of state"
+msgstr "Letzte Statusänderung"
+
+msgid "Orders in the states chosen for rating mails appear here until their rating mail is sent."
+msgstr "Bestellungen in den für Bewertungsmails gewählten Status erscheinen hier, bis ihre Bewertungsmail gesendet ist."

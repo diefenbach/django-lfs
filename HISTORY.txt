@@ -1,6 +1,15 @@
 HISTORY
 =======
 
+1.16.0 (unreleased)
+===================
+
+Added
+
+* Rating mails: the shop's preferences choose the order states whose orders get a rating mail (``Rating mail order
+  states``, ``Shop.rating_mail_states``); ``Closed`` by default, as before. Delay and maximum age count from the
+  order's last change of state. With no state chosen, no rating mails are sent.
+
 1.15.1 (2026-12-10)
 ===================
 

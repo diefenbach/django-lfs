@@ -91,12 +91,16 @@ Privacy policy page
 Rating mails
 ^^^^^^^^^^^^
 
+Rating mail order states
+    The order states whose orders get a :ref:`rating mail <rating_mails_management>`; ``Closed`` by default. Choose
+    ``Sent`` too if your orders often stay sent. With no state chosen, no rating mails are sent.
+
 Rating mail delay (days)
-    The days after an order is closed until it is due for a :ref:`rating mail <rating_mails_management>`; 14 by
-    default.
+    The days after an order's last change of state until it is due for a rating mail; 14 by default.
 
 Rating mail maximum age (days)
-    Orders closed longer ago than this many days get no rating mail; 60 by default. It must be longer than the delay.
+    Orders whose state changed longer ago than this many days get no rating mail; 60 by default. It must be longer
+    than the delay.
 
 Google
 ^^^^^^

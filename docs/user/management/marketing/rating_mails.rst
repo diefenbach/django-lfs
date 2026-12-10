@@ -11,15 +11,16 @@ Rating Mails
 
 Here you invite customers to review the products they bought (``Marketing / Rating Mails``).
 
-An order is due for a rating mail when it has been ``Closed`` for the ``Rating mail delay`` (14 days unless you
-change it) and has not yet got a rating mail. Orders closed longer ago than the ``Rating mail maximum age`` (60 days)
-never get one. You set both in the shop's preferences (see :ref:`preferences_shop`). The mail contains links to a
+An order is due for a rating mail when it has been in one of the ``Rating mail order states`` (``Closed`` unless you
+choose others) for the ``Rating mail delay`` (14 days unless you change it) and has not yet got a rating mail. Orders
+whose state changed longer ago than the ``Rating mail maximum age`` (60 days) never get one. You set all three in the
+shop's preferences (see :ref:`preferences_shop`). The mail contains links to a
 review form for every product of the order. LFS remembers which orders got a mail, so each order gets only one.
 
 The page has two tabs:
 
 ``Waiting``
-    The closed orders without a rating mail, the earliest due first, with order, order date, the day the mail is due
+    The orders without a rating mail, the earliest due first, with order, order date, the day the mail is due
     (``Due on``; ``now`` for the orders that are due), customer, e-mail address and total. Only the orders shown as
     ``now`` get a mail when you send; the others wait until their day.
 
