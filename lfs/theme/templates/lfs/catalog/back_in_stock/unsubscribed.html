@@ -1,0 +1,9 @@
+{% extends "lfs/base.html" %}
+{% load i18n lfs_theme_tags %}
+{% block title %}{% trans "Notification cancelled" %} | {% site_name %}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+    <h1 class="first-heading">{% trans "Notification cancelled" %}</h1>
+    <p>{% trans "You will not get a notification. Your e-mail address has been deleted." %}</p>
+    {% if product %}<p><a href="{{ product.get_absolute_url }}">{% trans "Back to the product" %}</a></p>{% endif %}
+{% endblock %}

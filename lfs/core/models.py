@@ -175,6 +175,14 @@ class Shop(models.Model):
        If this is activated the shop customer has to confirm terms and
        conditions to checkout.
 
+    back_in_stock_notifications
+       If this is activated, a product that is not deliverable offers a form
+       to get one mail when it is deliverable again (with double opt-in).
+
+    privacy_policy_url
+       The page with the shop's privacy policy; forms that ask for an e-mail
+       address link to it.
+
     meta*
         This information is used within HTML meta tags of the shop view.
     """
@@ -245,6 +253,21 @@ class Shop(models.Model):
         blank=True,
         max_length=255,
         help_text=_("Path or URL of the page with the return policy, e.g. /page/widerrufsbelehrung/."),
+    )
+
+    back_in_stock_notifications = models.BooleanField(
+        _("Back-in-stock notifications"),
+        default=True,
+        help_text=_(
+            "Customers can leave their e-mail address on a product that is not deliverable and get one mail when it "
+            "is deliverable again."
+        ),
+    )
+    privacy_policy_url = models.CharField(
+        _("Privacy policy page"),
+        blank=True,
+        max_length=255,
+        help_text=_("Path or URL of the page with the privacy policy, e.g. /page/datenschutz/."),
     )
 
     class Meta:

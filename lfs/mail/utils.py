@@ -8,18 +8,25 @@ from django.core.mail import EmailMultiAlternatives
 from django.template import TemplateDoesNotExist
 from django.template.loader import render_to_string
 from django.core.mail import EmailMessage
+from django.urls import reverse
+from django.utils.translation import gettext
 from django.utils.translation import gettext_lazy as _
+
+from lfs.catalog.models import BackInStockSubscription
+from lfs.core.templatetags.lfs_seo_tags import variant_name
 
 logger = logging.getLogger(__name__)
 
 
-def _send(mail: EmailMessage) -> None:
-    """Sends ``mail``; if the mail server fails, the error is logged with its traceback instead of being swallowed,
-    and the order, payment or registration that caused the mail goes on."""
+def _send(mail: EmailMessage) -> bool:
+    """Sends ``mail`` and returns whether it went out; if the mail server fails, the error is logged with its
+    traceback instead of being swallowed, and the order, payment or registration that caused the mail goes on."""
     try:
         mail.send()
     except Exception:
         logger.exception("Could not send the mail %r to %s", str(mail.subject), ", ".join(mail.recipients()))
+        return False
+    return True
 
 
 def send_order_sent_mail(order):
@@ -192,3 +199,40 @@ def send_review_added(review):
 
     mail.attach_alternative(html, "text/html")
     _send(mail)
+
+
+def _send_back_in_stock(subscription: BackInStockSubscription, subject: str, template: str, base_url: str) -> bool:
+    """Renders ``lfs/mail/<template>.txt`` and ``.html`` for ``subscription``, sends them from the shop's address to
+    the subscribed address and returns whether the mail went out. Links start with ``base_url``."""
+    import lfs.core.utils
+
+    shop = lfs.core.utils.get_default_shop()
+    product = subscription.product
+    context = {
+        "shop": shop,
+        "product": product,
+        "product_name": variant_name(product),
+        "product_url": base_url + product.get_absolute_url(),
+        "confirm_url": base_url + reverse("lfs_back_in_stock_confirm", args=[subscription.token]),
+        "unsubscribe_url": base_url + reverse("lfs_back_in_stock_unsubscribe", args=[subscription.token]),
+    }
+    text = render_to_string(f"lfs/mail/{template}.txt", context)
+    mail = EmailMultiAlternatives(subject=subject, body=text, from_email=shop.from_email, to=[subscription.email])
+    mail.attach_alternative(render_to_string(f"lfs/mail/{template}.html", context), "text/html")
+    return _send(mail)
+
+
+def send_back_in_stock_confirmation_mail(subscription: BackInStockSubscription, base_url: str) -> bool:
+    """Asks the customer to confirm the back-in-stock notification through its link (double opt-in). ``base_url``
+    is the shop's address of the current request, e.g. ``https://shop.example.com``."""
+    subject = gettext("Please confirm: notification for %(product)s") % {"product": variant_name(subscription.product)}
+    return _send_back_in_stock(subscription, subject, "back_in_stock_confirm_mail", base_url)
+
+
+def send_back_in_stock_mail(subscription: BackInStockSubscription) -> bool:
+    """Tells the customer that the product is deliverable again; returns whether the mail went out. Sent without a
+    request, so the links start with the current ``Site``'s domain and https."""
+    subject = gettext("%(product)s is deliverable again") % {"product": variant_name(subscription.product)}
+    return _send_back_in_stock(
+        subscription, subject, "back_in_stock_mail", f"https://{Site.objects.get_current().domain}"
+    )

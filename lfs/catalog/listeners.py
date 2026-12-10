@@ -1,10 +1,11 @@
 import os
 
+from django.db import transaction
 from django.db.models.signals import post_delete, post_save
 from django.db.models.signals import pre_delete
 from django.dispatch import receiver
 
-from lfs.catalog.models import File, Property
+from lfs.catalog.models import BackInStockSubscription, File, Product, Property
 from lfs.catalog.models import Image
 from lfs.catalog.models import ProductAttachment
 from lfs.catalog.models import PropertyGroup
@@ -16,6 +17,8 @@ from lfs.catalog.settings import DELETE_IMAGES
 from lfs.catalog.settings import THUMBNAIL_SIZES
 from lfs.core.signals import property_type_changed
 from lfs.core.signals import product_removed_property_group
+from lfs.core.utils import get_default_shop
+from lfs.mail.utils import send_back_in_stock_mail
 
 
 @receiver(pre_delete, sender=PropertyOption)
@@ -129,3 +132,34 @@ def delete_file_files(sender, **kwargs):
                 os.remove(path)
             except OSError:
                 pass
+
+
+def notify_back_in_stock(product_ids: list[int]) -> None:
+    """Sends the back-in-stock mail to every confirmed subscription of these products that are now active and
+    deliverable, and deletes the subscriptions whose mail went out; one the mail server refused waits for the next
+    save. Nothing is sent while the shop's back-in-stock notifications are off.
+
+    The products are read again from the database: the saved instance may hold an F() expression as stock amount
+    (``Product.decrease_stock_amount``), and a variant's deliverability depends on its parent.
+    """
+    if not get_default_shop().back_in_stock_notifications:
+        return
+    deliverable: dict[int, bool] = {}
+    subscriptions = BackInStockSubscription.objects.filter(product_id__in=product_ids, confirmed__isnull=False)
+    for subscription in subscriptions.select_related("product").order_by("pk"):
+        if subscription.product_id not in deliverable:
+            product = Product.objects.get(pk=subscription.product_id)
+            deliverable[product.pk] = product.is_active() and product.is_deliverable()
+        if deliverable[subscription.product_id] and send_back_in_stock_mail(subscription):
+            subscription.delete()
+
+
+@receiver(post_save, sender=Product)
+def product_saved_back_in_stock_listener(sender: type[Product], instance: Product, **kwargs: object) -> None:
+    """Checks the saved product and, for a product with variants, its variants (whose deliverability follows the
+    parent's) for back-in-stock mails, once the transaction is committed: a rolled back save sends nothing."""
+    product_ids = [instance.pk]
+    if instance.is_product_with_variants():
+        product_ids += list(Product.objects.filter(parent_id=instance.pk).values_list("pk", flat=True))
+    if BackInStockSubscription.objects.filter(product_id__in=product_ids, confirmed__isnull=False).exists():
+        transaction.on_commit(lambda: notify_back_in_stock(product_ids))

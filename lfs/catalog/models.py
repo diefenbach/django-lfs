@@ -1,5 +1,6 @@
 from html import unescape
 import math
+import secrets
 import sys
 import uuid
 from typing import TypedDict
@@ -3088,3 +3089,35 @@ class Unit(models.Model):
 
     def __str__(self) -> str:
         return self.name
+
+
+def _new_back_in_stock_token() -> str:
+    return secrets.token_urlsafe(32)
+
+
+class BackInStockSubscription(models.Model):
+    """A customer's wish to get a mail when ``product`` is deliverable again (back-in-stock notification).
+
+    It counts only once ``confirmed`` is set (double opt-in through the link of the confirmation mail). It is deleted
+    when the back-in-stock mail has been sent or the customer cancels it through the ``token`` link; unconfirmed ones
+    are deleted after a week by the command ``cleanup_back_in_stock``. ``product`` is the variant when the customer
+    subscribed on a variant's page.
+    """
+
+    product = models.ForeignKey(
+        Product, models.CASCADE, verbose_name=_("Product"), related_name="back_in_stock_subscriptions"
+    )
+    email = models.EmailField(_("E-mail"))
+    token = models.CharField(max_length=64, unique=True, default=_new_back_in_stock_token, editable=False)
+    created = models.DateTimeField(_("Created"), auto_now_add=True)
+    confirmed = models.DateTimeField(_("Confirmed"), null=True, blank=True)
+
+    class Meta:
+        app_label = "catalog"
+        ordering = ("-created", "-pk")
+        constraints = [
+            models.UniqueConstraint(fields=["product", "email"], name="catalog_back_in_stock_unique_product_email"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.product_id}: {self.email}"
