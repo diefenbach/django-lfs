@@ -1,5 +1,5 @@
 // Product page: image gallery, variant selection, the price of configurable products, and adding them to the cart
-// with the server's errors shown at their fields.
+// with the server's errors shown at their fields, and the back-in-stock form of a product that is not deliverable.
 // All handlers are delegated from #product-inline, because variant changes replace its content.
 
 /** Show ``text`` as the error of a property field, or remove its error when ``text`` is null. */
@@ -96,6 +96,35 @@ const updateConfigurablePrice = async (container, form) => {
     }
 };
 
+/**
+ * Send the back-in-stock form (product_inline.html) with fetch: only its own fields and the CSRF token, not the
+ * product form around it. The server's answer replaces the address field; on an error the field stays for a retry.
+ */
+const subscribeBackInStock = async (form, box) => {
+    const input = box.querySelector('input[name="back_in_stock_email"]');
+    const answer = box.querySelector('.back-in-stock-answer');
+    const button = box.querySelector('.back-in-stock-submit');
+    if (!input.reportValidity()) return;
+    const body = new FormData();
+    body.append('csrfmiddlewaretoken', form.querySelector('[name="csrfmiddlewaretoken"]').value);
+    box.querySelectorAll('input[name]').forEach((field) => body.append(field.name, field.value));
+    button.disabled = true;
+    try {
+        const response = await fetch(box.dataset.url, {method: 'POST', body, headers: {Accept: 'application/json'}});
+        const data = await response.json();
+        answer.textContent = data.message;
+        answer.classList.toggle('text-danger', !data.ok);
+        if (data.ok) box.querySelector('.input-group').hidden = true;
+    } catch (error) {
+        console.error('Subscribing to the back-in-stock notification failed:', error);
+        answer.textContent = box.dataset.errorMessage;
+        answer.classList.add('text-danger');
+    } finally {
+        answer.hidden = false;
+        button.disabled = false;
+    }
+};
+
 /** Line the variant list up as a table when its columns fit into the box; otherwise its rows' values wrap. */
 const fitVariantList = () => {
     const list = document.querySelector('#product-inline .variant-list');
@@ -161,6 +190,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     container.addEventListener('submit', (event) => {
         const form = event.target;
+        // The back-in-stock button, or Enter in its address field (the form's only submit button then).
+        const backInStock = event.submitter?.closest('.back-in-stock');
+        if (backInStock) {
+            event.preventDefault();
+            subscribeBackInStock(form, backInStock);
+            return;
+        }
         const configurable = form.querySelector('.property-control');
         if (!configurable || event.submitter?.value !== 'add-to-cart' || 'native' in form.dataset) return;
         event.preventDefault();
