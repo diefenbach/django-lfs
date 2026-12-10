@@ -71,6 +71,10 @@ Changed
   on one line.
 * Management: the portlet palette scrolls with the slots until it reaches the top of the page, then stays in view; its
   tiles are a little wider, and long portlet names wrap between words instead of being hyphenated.
+* Default theme: the product portlets (for sale, latest, featured, topseller, recent and related products) show the
+  price in one left-aligned line under the name: a sale price first in bold, the former price small and struck
+  through, and a badge with the discount in whole percent. A price unit that only counts pieces ("Stück", "pcs.") is
+  left out; the base price stays on a line of its own, and the names are a little smaller.
 
 1.14.0 (2026-12-09)
 ===================
