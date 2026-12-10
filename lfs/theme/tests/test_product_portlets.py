@@ -148,7 +148,7 @@ def test_variants_with_cheapest_prices_show_the_from_price_of_the_category_view(
 
     (row,) = rows(portlet_html(fences_page(client), "latest"))
 
-    assert re.search(r"from\s*<span class=\"standard-price\">\s*20\.00 EUR\*", row)
+    assert re.search(r"from</span>\s*<span class=\"standard-price\">\s*20\.00 EUR\*", row)
 
 
 def test_vat_note_stands_once_below_the_rows(client, boards):
@@ -284,3 +284,46 @@ def test_queries_of_related_products_do_not_grow(client, boards, django_assert_n
     cache.clear()
     with django_assert_num_queries(two):
         client.get(url)
+
+
+def test_sale_row_shows_the_sale_price_first_and_the_discount_in_whole_percent(client, boards):
+    """The old price stood first and nearly as heavy as the sale price; nothing told how much the customer saves."""
+    add_board(boards, 1, for_sale=True, for_sale_price=7.6)
+    assign(ForsalePortlet.objects.create(), boards.parent)
+
+    (row,) = rows(portlet_html(fences_page(client), "forsale"))
+
+    assert row.index('class="for-sale-price"') < row.index('class="for-sale-standard-price"')
+    assert re.search(r'<span class="portlet-product-discount">&minus;24&nbsp;%</span>', row)
+
+
+def test_sale_price_above_the_standard_price_shows_no_discount(client, boards):
+    """A sale price above the standard price would show a negative saving as a discount."""
+    add_board(boards, 1, for_sale=True, for_sale_price=12)
+    assign(ForsalePortlet.objects.create(), boards.parent)
+
+    (row,) = rows(portlet_html(fences_page(client), "forsale"))
+
+    assert "portlet-product-discount" not in row
+
+
+@pytest.mark.parametrize("unit", ["Stück", "pcs.", " stk. "])
+def test_price_unit_that_counts_pieces_is_left_out(client, boards, unit):
+    """The unit "/ Stück" wrapped to a line of its own in the narrow column and told the customer nothing."""
+    add_board(boards, 1, price_unit=unit)
+    assign(LatestPortlet.objects.create(), boards.parent)
+
+    (row,) = rows(portlet_html(fences_page(client), "latest"))
+
+    assert unit.strip() not in row
+    assert "portlet-product-unit" not in row
+
+
+@pytest.mark.parametrize("unit", ["lfm", "100 Stück", "Paket(e)"])
+def test_other_price_units_are_shown(client, boards, unit):
+    add_board(boards, 1, price_unit=unit)
+    assign(LatestPortlet.objects.create(), boards.parent)
+
+    (row,) = rows(portlet_html(fences_page(client), "latest"))
+
+    assert re.search(rf'<span class="portlet-product-unit">/&nbsp;{re.escape(unit)}</span>', row)

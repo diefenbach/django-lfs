@@ -1,0 +1,23 @@
+{% extends "lfs/mail/base.html" %}
+{% load i18n %}
+{% block content %}
+    <h1 style="margin:0 0 16px 0;font-size:20px;line-height:1.3;color:{{ colors.dark }};">{% trans "Thank you for your review" %}</h1>
+    <p style="margin:0 0 12px 0;">
+        {% if review.name %}{% blocktrans with name=review.name %}Hello {{ name }},{% endblocktrans %}{% else %}{% trans "Hello," %}{% endif %}
+    </p>
+    <p style="margin:0 0 12px 0;">
+        {% blocktrans with product=product.get_name %}thank you for taking the time to review {{ product }}. Your experience helps other customers to choose.{% endblocktrans %}
+    </p>
+    {% if not review.active %}
+    <p style="margin:0 0 12px 0;">
+        {% trans "Your review will appear on the product page after we have checked it." %}
+    </p>
+    {% endif %}
+    <p style="margin:0 0 12px 0;">
+        <a href="{{ site }}{{ product.get_absolute_url }}" style="color:{{ colors.primary }};font-weight:bold;">{% trans "View the product" %}</a>
+    </p>
+    <p style="margin:0;">
+        {% trans "Kind regards" %}<br>
+        {{ shop.name }}
+    </p>
+{% endblock %}

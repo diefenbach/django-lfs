@@ -330,3 +330,21 @@ def tidy_editor_html(html: str | None) -> str:
         html = _BLANKS_AFTER_BLOCK_START.sub(r"\1\2", html)
         html = _BLANKS_BEFORE_BLOCK_END.sub("", html)
     return html.strip()
+
+
+# Units that just count pieces; a price "per piece" says nothing the buyer does not assume, so short rows leave it out.
+PIECE_UNITS = {"stück", "stk", "stk.", "pcs", "pcs.", "piece", "pieces"}
+
+
+@register.filter
+def unless_piece(unit: str) -> str:
+    """Return the price unit, or "" when it only counts pieces (Stück, pcs., ...)."""
+    return "" if (unit or "").strip().lower() in PIECE_UNITS else unit
+
+
+@register.filter
+def discount_percent(price: float, standard_price: float) -> int:
+    """Return how many whole percent ``price`` lies below ``standard_price``; 0 when it is not lower."""
+    if not standard_price or not price or price >= standard_price:
+        return 0
+    return round((1 - price / standard_price) * 100)

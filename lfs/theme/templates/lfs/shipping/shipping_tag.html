@@ -3,10 +3,12 @@
 <div class="shipping-information">
     {% if deliverable %}
         <div class="deliverable">
+            <i class="bi bi-clock" aria-hidden="true"></i>
             {% trans 'Delivery time' %}: {{ delivery_time }}
         </div>
     {% else %}
         <div class="not-deliverable">
+            <i class="bi bi-x-circle" aria-hidden="true"></i>
             {% trans 'Not deliverable' %}
         </div>        
     {% endif %}

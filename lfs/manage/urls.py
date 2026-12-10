@@ -5,6 +5,7 @@ from django.urls import path, include
 
 urlpatterns = [
     path("", include("lfs.manage.actions.urls")),
+    path("", include("lfs.manage.back_in_stock.urls")),
     path("", include("lfs.manage.carts.urls")),
     path("", include("lfs.manage.categories.urls")),
     path("", include("lfs.manage.criteria.urls")),

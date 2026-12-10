@@ -12,7 +12,7 @@
         {% endif %}
     </div>
     {% if data.count is not None %}
-    <div class="card-footer bg-transparent text-end">
+    <div class="card-footer text-end">
         <form method="post" action="{% url 'lfs_apply_product_filters_list' %}">
             {% csrf_token %}
             {# only the products out of stock: the other product filters are cleared #}

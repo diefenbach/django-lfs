@@ -1,0 +1,7 @@
+{% autoescape off %}{% load i18n %}{% blocktrans with name=product_name %}Good news: {{ name }} is deliverable again.{% endblocktrans %}
+
+{{ product_url }}
+
+{% trans "This is the only notification. Your e-mail address will be deleted in 30 days." %}
+
+{% include "lfs/mail/mail_text_footer.html" %}{% endautoescape %}

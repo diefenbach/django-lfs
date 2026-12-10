@@ -13,6 +13,7 @@ Context:
 - page: the page of rows (a Django Page)
 - colspan: in a table, the number of its columns; the snippet is then a table row
 - before: True for the snippet before the rows
+- list_path: the list's path, when the rows come in the answer of another URL (default: the request's path)
 {% endcomment %}
 {% if before %}
     {% if page.has_previous and not request.GET.page or page.has_previous and request.GET.direction == "previous" %}

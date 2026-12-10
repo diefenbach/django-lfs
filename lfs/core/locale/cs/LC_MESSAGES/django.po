@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lfstheme\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 16:01+0100\n"
+"POT-Creation-Date: 2026-12-10 10:13+0100\n"
 "PO-Revision-Date: 2013-11-23 16:22+0100\n"
 "Last-Translator: Radim Novotny <novotny.radim@gmail.com>\n"
 "Language-Team: Czech <info@dms4u.cz>\n"
@@ -109,11 +109,11 @@ msgstr "Uživatel"
 msgid "Session"
 msgstr "Sezení"
 
-#: cart/models.py:75 cart/models.py:336 catalog/models.py:662
+#: cart/models.py:75 cart/models.py:336 catalog/models.py:663
 msgid "Creation date"
 msgstr "Datum vytvoření"
 
-#: cart/models.py:76 cart/models.py:337 catalog/models.py:663
+#: cart/models.py:76 cart/models.py:337 catalog/models.py:664
 msgid "Modification date"
 msgstr "Datum změny"
 
@@ -121,8 +121,8 @@ msgstr "Datum změny"
 msgid "Cart"
 msgstr "Košík"
 
-#: cart/models.py:334 catalog/models.py:2252 catalog/models.py:2548
-#: catalog/models.py:2628 catalog/models.py:3057
+#: cart/models.py:334 catalog/models.py:2254 catalog/models.py:2565
+#: catalog/models.py:2645 catalog/models.py:3074
 #: manage/templates/manage/carts/cart.html:144
 #: manage/templates/manage/dashboard/tiles/latest_reviews.html:13
 #: manage/templates/manage/dashboard/tiles/low_stock.html:11
@@ -136,7 +136,7 @@ msgstr "Košík"
 msgid "Product"
 msgstr "Produkt"
 
-#: cart/models.py:335 catalog/models.py:2258
+#: cart/models.py:335 catalog/models.py:2260
 #: manage/templates/manage/carts/cart.html:145
 #: manage/templates/manage/dashboard/tiles/top_products.html:12
 #: manage/templates/manage/snippets/product_list_offered.html:23
@@ -149,13 +149,13 @@ msgstr "Množství"
 msgid "Cart item"
 msgstr "Položka"
 
-#: cart/models.py:511 catalog/models.py:2488 catalog/models.py:2519
-#: catalog/models.py:2549 catalog/models.py:2582 catalog/models.py:2630
+#: cart/models.py:511 catalog/models.py:2505 catalog/models.py:2536
+#: catalog/models.py:2566 catalog/models.py:2599 catalog/models.py:2647
 #: order/models.py:253
 msgid "Property"
 msgstr "Vlastnost"
 
-#: cart/models.py:513 catalog/models.py:2634
+#: cart/models.py:513 catalog/models.py:2651
 msgid "Property group"
 msgstr "Skupina vlastností"
 
@@ -203,9 +203,10 @@ msgstr ""
 msgid "Please choose a valid %(name)s."
 msgstr "Zvolte platnou možnost pro %(name)s."
 
-#: catalog/models.py:157 catalog/models.py:617 catalog/models.py:2291
-#: catalog/models.py:2391 catalog/models.py:2584 catalog/models.py:2793
-#: catalog/models.py:3082 discounts/models.py:49 manage/customers/forms.py:9
+#: catalog/models.py:158 catalog/models.py:618 catalog/models.py:2293
+#: catalog/models.py:2397 catalog/models.py:2601 catalog/models.py:2810
+#: catalog/models.py:3099 core/models.py:32 core/models.py:53
+#: core/models.py:182 discounts/models.py:49 manage/customers/forms.py:9
 #: manage/products/forms.py:52 manage/reviews/forms.py:9
 #: manage/templates/manage/categories/delete_category.html:19
 #: manage/templates/manage/customers/customer_list.html:102
@@ -236,11 +237,10 @@ msgstr "Zvolte platnou možnost pro %(name)s."
 #: manage/templates/manage/static_blocks/delete_static_block.html:19
 #: manage/templates/manage/voucher/delete_voucher_group.html:19
 #: manufacturer/models.py:14 payment/models.py:71 shipping/models.py:74
-#: core/models.py:32 core/models.py:53 core/models.py:182
 msgid "Name"
 msgstr "Název"
 
-#: catalog/models.py:158 catalog/models.py:619
+#: catalog/models.py:159 catalog/models.py:620
 #: manage/templates/manage/categories/delete_category.html:22
 #: manage/templates/manage/manufacturers/delete_manufacturer.html:22
 #: manage/templates/manage/pages/delete_page.html:22 manufacturer/models.py:15
@@ -248,16 +248,16 @@ msgstr "Název"
 msgid "Slug"
 msgstr "Slug"
 
-#: catalog/models.py:159 catalog/models.py:724 catalog/models.py:2629
-#: manage/templates/manage/categories/delete_category.html:26 core/models.py:96
+#: catalog/models.py:160 catalog/models.py:725 catalog/models.py:2646
+#: core/models.py:96 manage/templates/manage/categories/delete_category.html:26
 msgid "Parent"
 msgstr "Nadřazená položka"
 
-#: catalog/models.py:163
+#: catalog/models.py:164
 msgid "Show all products"
 msgstr "Zobrazit všechny produkty"
 
-#: catalog/models.py:165 catalog/models.py:2292 catalog/models.py:2401
+#: catalog/models.py:166 catalog/models.py:2294 catalog/models.py:2407
 #: catalog/settings.py:71 discounts/models.py:56
 #: manage/templates/manage/base.html:97
 #: manage/templates/manage/carts/cart_list.html:86
@@ -272,94 +272,94 @@ msgstr "Zobrazit všechny produkty"
 msgid "Products"
 msgstr "Produkty"
 
-#: catalog/models.py:166 catalog/models.py:632 manufacturer/models.py:17
+#: catalog/models.py:167 catalog/models.py:633 manufacturer/models.py:17
 msgid "Short description"
 msgstr "Krátký popis"
 
-#: catalog/models.py:167 catalog/models.py:633 catalog/models.py:2834
-#: catalog/models.py:3054 customer_tax/models.py:23
+#: catalog/models.py:168 catalog/models.py:634 catalog/models.py:2851
+#: catalog/models.py:3071 core/models.py:193 customer_tax/models.py:23
 #: manage/templates/manage/customer_taxes/delete_customer_tax.html:22
 #: manage/templates/manage/product_taxes/delete_tax.html:22
 #: manage/templates/manage/products/tabs/_attachments.html:15
 #: manage/templates/manage/products/tabs/_attachments.html:37
 #: manufacturer/models.py:18 payment/models.py:72 shipping/models.py:75
-#: tax/models.py:19 core/models.py:193
+#: tax/models.py:19
 msgid "Description"
 msgstr "Popis"
 
-#: catalog/models.py:168 catalog/models.py:2704
+#: catalog/models.py:169 catalog/models.py:2721 core/models.py:195
 #: manage/templates/manage/orders/order.html:263
 #: manage/templates/manage/products/product_list.html:52
 #: manufacturer/models.py:20 payment/models.py:74 shipping/models.py:77
-#: core/models.py:195
 msgid "Image"
 msgstr "Obrázek"
 
-#: catalog/models.py:169 catalog/models.py:2257 catalog/models.py:2293
-#: catalog/models.py:2403 catalog/models.py:2520 catalog/models.py:2550
-#: catalog/models.py:2586 catalog/models.py:2706 catalog/models.py:2799
-#: catalog/models.py:3059 catalog/models.py:3083 criteria/models.py:108
+#: catalog/models.py:170 catalog/models.py:2259 catalog/models.py:2295
+#: catalog/models.py:2409 catalog/models.py:2537 catalog/models.py:2567
+#: catalog/models.py:2603 catalog/models.py:2723 catalog/models.py:2816
+#: catalog/models.py:3076 catalog/models.py:3100 core/models.py:95
+#: criteria/models.py:108
 #: manage/templates/manage/criteria/criteria_table.html:25
 #: manage/templates/manage/products/tabs/_attachments.html:12
 #: manage/templates/manage/shop/tabs/_units.html:23
 #: manage/templates/manage/static_blocks/tabs/_files.html:14
 #: manufacturer/models.py:22 marketing/models.py:14 marketing/models.py:38
-#: page/models.py:19 core/models.py:95
+#: page/models.py:19
 msgid "Position"
 msgstr "Pozice"
 
-#: catalog/models.py:170 page/models.py:20
+#: catalog/models.py:171 page/models.py:20
 msgid "Exclude from navigation"
 msgstr "Vyloučit z navigace"
 
-#: catalog/models.py:173
+#: catalog/models.py:174
 msgid "Static block Above"
 msgstr "Statický blok nahoře"
 
-#: catalog/models.py:182
+#: catalog/models.py:183
 msgid "Static block Below"
 msgstr "Statický blok dole"
 
-#: catalog/models.py:190
+#: catalog/models.py:191
 msgid "Category template"
 msgstr "Šablona kategorie"
 
-#: catalog/models.py:192 manufacturer/models.py:24
+#: catalog/models.py:193 manufacturer/models.py:24
 msgid "Active formats"
 msgstr "Aktivní formáty"
 
-#: catalog/models.py:194 manufacturer/models.py:26 core/models.py:202
+#: catalog/models.py:195 core/models.py:202 manufacturer/models.py:26
 msgid "Product rows"
 msgstr "Počet řádků s produkty"
 
-#: catalog/models.py:195 manufacturer/models.py:27 core/models.py:201
+#: catalog/models.py:196 core/models.py:201 manufacturer/models.py:27
 msgid "Product cols"
 msgstr "Počet sloupců s produkty"
 
-#: catalog/models.py:196 core/models.py:203
+#: catalog/models.py:197 core/models.py:203
 msgid "Category cols"
 msgstr "Počet sloupců kategorií"
 
-#: catalog/models.py:198 catalog/models.py:638 manufacturer/models.py:29
-#: page/models.py:25 core/models.py:231
+#: catalog/models.py:199 catalog/models.py:639 core/models.py:231
+#: manufacturer/models.py:29 page/models.py:25
 msgid "Meta title"
 msgstr "Meta nadpis"
 
-#: catalog/models.py:199 catalog/models.py:639 manufacturer/models.py:30
-#: page/models.py:26 core/models.py:232
+#: catalog/models.py:200 catalog/models.py:640 core/models.py:232
+#: manufacturer/models.py:30 page/models.py:26
 msgid "Meta keywords"
 msgstr "Meta klíčová slova"
 
-#: catalog/models.py:200 catalog/models.py:640 manufacturer/models.py:31
-#: page/models.py:27 core/models.py:233
+#: catalog/models.py:201 catalog/models.py:641 core/models.py:233
+#: manufacturer/models.py:31 page/models.py:27
 msgid "Meta description"
 msgstr "Meta popis"
 
-#: catalog/models.py:207
+#: catalog/models.py:208
 msgid "Category"
 msgstr "Kategorie"
 
-#: catalog/models.py:208 catalog/settings.py:72 manage/products/views.py:173
+#: catalog/models.py:209 catalog/settings.py:72 manage/products/views.py:173
 #: manage/templates/manage/base.html:96
 #: manage/templates/manage/categories/category.html:21
 #: manage/templates/manage/categories/category.html:61
@@ -369,15 +369,15 @@ msgstr "Kategorie"
 msgid "Categories"
 msgstr "Kategorie"
 
-#: catalog/models.py:617
+#: catalog/models.py:618
 msgid "The name of the product."
 msgstr "Jméno produktu"
 
-#: catalog/models.py:619
+#: catalog/models.py:620
 msgid "The unique last part of the Product's URL."
 msgstr "Unikátní poslední část URL produktu."
 
-#: catalog/models.py:622 discounts/models.py:54 manage/products/forms.py:56
+#: catalog/models.py:623 discounts/models.py:54 manage/products/forms.py:56
 #: manage/products/forms.py:57 manage/templates/manage/orders/order.html:264
 #: manage/templates/manage/products/delete_product.html:22
 #: manage/templates/manage/products/product_list.html:54
@@ -386,12 +386,12 @@ msgstr "Unikátní poslední část URL produktu."
 msgid "SKU"
 msgstr "SKU"
 
-#: catalog/models.py:622
+#: catalog/models.py:623
 msgid "Your unique article number of the product."
 msgstr "Unikátní číslo produktu"
 
-#: catalog/models.py:624 catalog/models.py:628 catalog/models.py:2411
-#: catalog/models.py:2585 criteria/models.py:441
+#: catalog/models.py:625 catalog/models.py:629 catalog/models.py:2417
+#: catalog/models.py:2602 criteria/models.py:441
 #: manage/templates/manage/carts/cart.html:146
 #: manage/templates/manage/customers/tabs/_data.html:131
 #: manage/templates/manage/orders/order.html:267
@@ -410,43 +410,43 @@ msgstr "Unikátní číslo produktu"
 msgid "Price"
 msgstr "Cena"
 
-#: catalog/models.py:626 core/models.py:223
+#: catalog/models.py:627 core/models.py:223
 msgid "Price calculator"
 msgstr "Výpočet ceny"
 
-#: catalog/models.py:630
+#: catalog/models.py:631
 msgid "Price unit"
 msgstr "Jednotka ceny"
 
-#: catalog/models.py:631
+#: catalog/models.py:632
 msgid "Quantity field unit"
 msgstr "Jednotka množství"
 
-#: catalog/models.py:635 manage/products/views.py:174
+#: catalog/models.py:636 manage/products/views.py:174
 #: manage/templates/manage/base.html:88
 #: manage/templates/manage/images/images.html:20
 msgid "Images"
 msgstr "Obrázky"
 
-#: catalog/models.py:644 manage/products/views.py:179
+#: catalog/models.py:645 manage/products/views.py:179
 msgid "Related products"
 msgstr "Příbuzné produkty"
 
-#: catalog/models.py:652
+#: catalog/models.py:653
 msgid "Acessories"
 msgstr "Příslušenství"
 
-#: catalog/models.py:659
+#: catalog/models.py:660
 msgid "For sale"
 msgstr "Produkt v akci"
 
-#: catalog/models.py:660
+#: catalog/models.py:661
 msgid "For sale price"
 msgstr "Akční cena"
 
-#: catalog/models.py:661 discounts/models.py:50 manage/products/forms.py:75
-#: manage/reviews/forms.py:16 manage/reviews/forms.py:19
-#: manage/reviews/forms.py:31
+#: catalog/models.py:662 core/models.py:91 discounts/models.py:50
+#: manage/products/forms.py:75 manage/reviews/forms.py:16
+#: manage/reviews/forms.py:19 manage/reviews/forms.py:31
 #: manage/templates/manage/actions/delete_action.html:25
 #: manage/templates/manage/dashboard/tiles/latest_reviews.html:25
 #: manage/templates/manage/discounts/delete_discount.html:32
@@ -463,243 +463,241 @@ msgstr "Akční cena"
 #: manage/templates/manage/static_blocks/delete_static_block.html:22
 #: marketing/models.py:39 page/models.py:16 payment/models.py:69
 #: payment/models.py:127 shipping/models.py:72 shipping/models.py:166
-#: core/models.py:91
 msgid "Active"
 msgstr "Aktivní"
 
-#: catalog/models.py:667
+#: catalog/models.py:668
 msgid "Deliverable"
 msgstr "K dodání"
 
-#: catalog/models.py:668
+#: catalog/models.py:669
 msgid "Manual delivery time"
 msgstr "Vlastní doba dodání"
 
-#: catalog/models.py:672 manage/templates/manage/orders/order.html:194
-#: shipping/models.py:81 core/models.py:205
+#: catalog/models.py:673 core/models.py:205
+#: manage/templates/manage/orders/order.html:194 shipping/models.py:81
 msgid "Delivery time"
 msgstr "Doba dodání"
 
-#: catalog/models.py:680
+#: catalog/models.py:681
 msgid "Order time"
 msgstr "Doba objednání"
 
-#: catalog/models.py:685
+#: catalog/models.py:686
 msgid "Ordered at"
 msgstr "Objednáno"
 
-#: catalog/models.py:686
+#: catalog/models.py:687
 msgid "Manage stock amount"
 msgstr "Spravovat skladové zásoby"
 
-#: catalog/models.py:687
+#: catalog/models.py:688
 #: manage/templates/manage/dashboard/tiles/low_stock.html:12
 #: manage/templates/manage/dashboard/tiles/shelf_warmers.html:12
 msgid "Stock amount"
 msgstr "Počet položek skladem"
 
-#: catalog/models.py:689
+#: catalog/models.py:690
 msgid "Active packing"
 msgstr "Aktivní balení"
 
-#: catalog/models.py:690
+#: catalog/models.py:691
 msgid "Amount per packing"
 msgstr "Množství v balení"
 
-#: catalog/models.py:691
+#: catalog/models.py:692
 msgid "Packing unit"
 msgstr "Jednotka balení"
 
-#: catalog/models.py:694 core/models.py:198
+#: catalog/models.py:695 core/models.py:198
 msgid "Static block"
 msgstr "Statický blok"
 
-#: catalog/models.py:698 criteria/models.py:814 settings.py:85
+#: catalog/models.py:699 criteria/models.py:814 settings.py:85
 msgid "Weight"
 msgstr "Váha"
 
-#: catalog/models.py:699 criteria/models.py:591 settings.py:82
+#: catalog/models.py:700 criteria/models.py:591 settings.py:82
 msgid "Height"
 msgstr "Výška"
 
-#: catalog/models.py:700 criteria/models.py:633 settings.py:83
+#: catalog/models.py:701 criteria/models.py:633 settings.py:83
 msgid "Length"
 msgstr "Délka"
 
-#: catalog/models.py:701 criteria/models.py:856 settings.py:84
+#: catalog/models.py:702 criteria/models.py:856 settings.py:84
 msgid "Width"
 msgstr "Šířka"
 
-#: catalog/models.py:704 discounts/models.py:53 manage/vouchers/forms.py:46
+#: catalog/models.py:705 discounts/models.py:53 manage/vouchers/forms.py:46
 #: order/models.py:73 order/models.py:165 payment/models.py:75
 #: shipping/models.py:78 voucher/models.py:129
 msgid "Tax"
 msgstr "Daň"
 
-#: catalog/models.py:705
+#: catalog/models.py:706
 msgid "Subtype"
 msgstr "Podtyp"
 
-#: catalog/models.py:709
+#: catalog/models.py:710
 msgid "Default variant"
 msgstr "Výchozí kombinace"
 
-#: catalog/models.py:712
+#: catalog/models.py:713
 #: manage/templates/manage/products/tabs/_variants.html:100
 msgid "Category variant"
 msgstr "Kombinace zobrazená na stránce výpisu kategorie"
 
-#: catalog/models.py:718
+#: catalog/models.py:719
 msgid "Variants display type"
 msgstr "Způsob zobrazení kombinace"
 
-#: catalog/models.py:726
+#: catalog/models.py:727
 msgid "Active name"
 msgstr "Aktuální název"
 
-#: catalog/models.py:727
+#: catalog/models.py:728
 msgid "Active SKU"
 msgstr "Aktuální SKU"
 
-#: catalog/models.py:728
+#: catalog/models.py:729
 msgid "Active short description"
 msgstr "Aktuální popis"
 
-#: catalog/models.py:729
+#: catalog/models.py:730
 msgid "Active static bock"
 msgstr "Aktuální statický blok"
 
-#: catalog/models.py:730
+#: catalog/models.py:731
 msgid "Active description"
 msgstr "Aktální popis"
 
-#: catalog/models.py:731
+#: catalog/models.py:732
 msgid "Active price"
 msgstr "Aktuální cena"
 
-#: catalog/models.py:732
+#: catalog/models.py:733
 msgid "Active for sale"
 msgstr "Aktuální akce"
 
-#: catalog/models.py:733
+#: catalog/models.py:734
 msgid "Active for sale price"
 msgstr "Aktuální akční cena"
 
-#: catalog/models.py:734
+#: catalog/models.py:735
 msgid "Active Images"
 msgstr "Aktuální obrázky"
 
-#: catalog/models.py:735 manage/products/views.py:1255
+#: catalog/models.py:736 manage/products/views.py:1255
 msgid "Active related products"
 msgstr "Aktuální příbuzné produkty"
 
-#: catalog/models.py:736 manage/products/views.py:1227
+#: catalog/models.py:737 manage/products/views.py:1227
 msgid "Active accessories"
 msgstr "Aktuální příslušenství"
 
-#: catalog/models.py:737
+#: catalog/models.py:738
 msgid "Active meta title"
 msgstr "Aktuální meta nadpis"
 
-#: catalog/models.py:738
+#: catalog/models.py:739
 msgid "Active meta description"
 msgstr "Aktuální meta popis"
 
-#: catalog/models.py:739
+#: catalog/models.py:740
 msgid "Active meta keywords"
 msgstr "Aktuální meta klíčová slova"
 
-#: catalog/models.py:740
+#: catalog/models.py:741
 msgid "Active dimensions"
 msgstr "Aktuální rozměry"
 
-#: catalog/models.py:742
+#: catalog/models.py:743
 msgid "Product template"
 msgstr "Šablona produktu"
 
-#: catalog/models.py:746
+#: catalog/models.py:747
 msgid "Active price calculation"
 msgstr "Aktuální výpočet ceny"
 
-#: catalog/models.py:747
+#: catalog/models.py:748
 msgid "Price Calculation"
 msgstr "Výpočet ceny"
 
-#: catalog/models.py:750 manage/products/forms.py:282
+#: catalog/models.py:751 manage/products/forms.py:282
 #: manage/products/forms.py:365
 msgid "Active base price"
 msgstr "Zobrazit základní cenu"
 
-#: catalog/models.py:751
+#: catalog/models.py:752
 msgid "Base price unit"
 msgstr "Jednotka základní ceny"
 
-#: catalog/models.py:752
+#: catalog/models.py:753
 msgid "Base price amount"
 msgstr "Základní cena (hodnota)"
 
-#: catalog/models.py:755
+#: catalog/models.py:756
 msgid "SKU Manufacturer"
 msgstr "SKU výrobce"
 
-#: catalog/models.py:758
+#: catalog/models.py:759
 #: manage/templates/manage/snippets/product_list_row.html:27
 msgid "Manufacturer"
 msgstr "Výrobce"
 
-#: catalog/models.py:765
+#: catalog/models.py:766
 msgid "Type of quantity field"
 msgstr "Typ pole množství"
 
-#: catalog/models.py:2255
+#: catalog/models.py:2257
 msgid "Accessory"
 msgstr "Přislušenství"
 
-#: catalog/models.py:2392 catalog/models.py:2701 catalog/models.py:3053
-#: manage/templates/manage/actions/delete_action.html:19
+#: catalog/models.py:2398 catalog/models.py:2718 catalog/models.py:3070
+#: core/models.py:92 manage/templates/manage/actions/delete_action.html:19
 #: manage/templates/manage/pages/delete_page.html:19
 #: manage/templates/manage/products/tabs/_attachments.html:14
 #: manage/templates/manage/products/tabs/_attachments.html:34
 #: manage/templates/manage/products/tabs/_images.html:36
 #: manage/templates/manage/static_blocks/tabs/_files.html:15
 #: manage/templates/manage/static_blocks/tabs/_files.html:24 page/models.py:17
-#: core/models.py:92
 msgid "Title"
 msgstr "Nadpis"
 
-#: catalog/models.py:2395 catalog/models.py:2518 core/models.py:94
+#: catalog/models.py:2401 catalog/models.py:2535 core/models.py:94
 msgid "Group"
 msgstr "Skupina"
 
-#: catalog/models.py:2404 catalog/models.py:2832
+#: catalog/models.py:2410 catalog/models.py:2849
 msgid "Unit"
 msgstr "Jednotka"
 
-#: catalog/models.py:2405 manage/templates/manage/properties/property.html:45
+#: catalog/models.py:2411 manage/templates/manage/properties/property.html:45
 #: manage/templates/manage/properties/property.html:73
 msgid "Display on product"
 msgstr "Zobrazit u produktu"
 
-#: catalog/models.py:2406 manage/products/forms.py:132
+#: catalog/models.py:2412 manage/products/forms.py:132
 msgid "Local"
 msgstr "Lokální"
 
-#: catalog/models.py:2407 manage/templates/manage/properties/property.html:42
+#: catalog/models.py:2413 manage/templates/manage/properties/property.html:42
 #: manage/templates/manage/properties/property.html:70
 msgid "For Variants"
 msgstr "Pro varianty"
 
-#: catalog/models.py:2408 manage/templates/manage/properties/property.html:43
+#: catalog/models.py:2414 manage/templates/manage/properties/property.html:43
 #: manage/templates/manage/properties/property.html:71
 msgid "Filterable"
 msgstr "Filtrovatelné"
 
-#: catalog/models.py:2409 manage/templates/manage/properties/property.html:44
+#: catalog/models.py:2415 manage/templates/manage/properties/property.html:44
 #: manage/templates/manage/properties/property.html:72
 msgid "Configurable"
 msgstr "Konfigurovatelné"
 
-#: catalog/models.py:2410 catalog/models.py:2641 customer/models.py:230
+#: catalog/models.py:2416 catalog/models.py:2658 customer/models.py:230
 #: discounts/models.py:52 manage/templates/manage/actions/delete_action.html:22
 #: manage/templates/manage/criteria/criteria_table.html:26
 #: manage/templates/manage/products/product_list.html:55
@@ -710,40 +708,51 @@ msgstr "Konfigurovatelné"
 msgid "Type"
 msgstr "Typ"
 
-#: catalog/models.py:2412 manage/templates/manage/properties/property.html:189
+#: catalog/models.py:2418 manage/templates/manage/properties/property.html:191
 msgid "Display price"
 msgstr "Zobrazit cenu"
 
-#: catalog/models.py:2413 manage/templates/manage/properties/property.html:196
+#: catalog/models.py:2419 manage/templates/manage/properties/property.html:198
 msgid "Add price"
 msgstr "Navýšit cenu"
 
-#: catalog/models.py:2416 catalog/models.py:2829
+#: catalog/models.py:2421
+msgid "Google attribute"
+msgstr ""
+
+#: catalog/models.py:2427
+msgid ""
+"What the values of the property are for Google. Variants differ by it in the "
+"structured data of the product page; without it the property only names the "
+"variant."
+msgstr ""
+
+#: catalog/models.py:2433 catalog/models.py:2846
 msgid "Min"
 msgstr "Min"
 
-#: catalog/models.py:2417 catalog/models.py:2830
+#: catalog/models.py:2434 catalog/models.py:2847
 msgid "Max"
 msgstr "Max"
 
-#: catalog/models.py:2418 catalog/models.py:2426
+#: catalog/models.py:2435 catalog/models.py:2443
 msgid "Step"
 msgstr "Krok"
 
-#: catalog/models.py:2419
+#: catalog/models.py:2436
 msgid "Decimal places"
 msgstr "Počet desetinných míst"
 
-#: catalog/models.py:2421
+#: catalog/models.py:2438
 #: manage/templates/manage/properties/delete_property.html:25
 msgid "Required"
 msgstr "Vyžadováno"
 
-#: catalog/models.py:2424
+#: catalog/models.py:2441
 msgid "Step type"
 msgstr "Typ kroku"
 
-#: catalog/models.py:2431 manage/products/views.py:177
+#: catalog/models.py:2448 manage/products/views.py:177
 #: manage/templates/manage/base.html:103 manage/templates/manage/base.html:106
 #: manage/templates/manage/properties/property.html:11
 #: manage/templates/manage/properties/property.html:91
@@ -753,7 +762,7 @@ msgstr "Typ kroku"
 msgid "Properties"
 msgstr "Vlastnosti"
 
-#: catalog/models.py:2639 discounts/models.py:51
+#: catalog/models.py:2656 discounts/models.py:51
 #: manage/templates/manage/criteria/criteria_table.html:28
 #: manage/templates/manage/discounts/delete_discount.html:22
 #: manage/templates/manage/voucher/tabs/_vouchers.html:89
@@ -761,31 +770,31 @@ msgstr "Vlastnosti"
 msgid "Value"
 msgstr "Hodnota"
 
-#: catalog/models.py:2640
+#: catalog/models.py:2657
 msgid "Value as float"
 msgstr "Hodnota (desetinné číslo)"
 
-#: catalog/models.py:2696 catalog/models.py:2751 criteria/models.py:102
+#: catalog/models.py:2713 catalog/models.py:2768 criteria/models.py:102
 msgid "Content type"
 msgstr "Typ položky"
 
-#: catalog/models.py:2698 catalog/models.py:2753 criteria/models.py:104
+#: catalog/models.py:2715 catalog/models.py:2770 criteria/models.py:104
 msgid "Content id"
 msgstr "ID položky"
 
-#: catalog/models.py:2702
+#: catalog/models.py:2719
 msgid "Alt"
 msgstr "Alternativní text"
 
-#: catalog/models.py:2794
+#: catalog/models.py:2811
 msgid "Display files"
 msgstr "Zobrazit soubory"
 
-#: catalog/models.py:2795 manage/templates/manage/base.html:112
+#: catalog/models.py:2812 manage/templates/manage/base.html:112
 msgid "HTML"
 msgstr "HTML"
 
-#: catalog/models.py:2797
+#: catalog/models.py:2814
 #: manage/templates/manage/static_blocks/static_block.html:83
 msgid "Files"
 msgstr "Soubory"
@@ -849,7 +858,7 @@ msgstr "Varianta"
 msgid "Configurable product"
 msgstr "Konfigurovatelný produkt"
 
-#: catalog/settings.py:54 catalog/settings.py:146
+#: catalog/settings.py:54 catalog/settings.py:157
 #: manage/templates/manage/products/tabs/_variants.html:84
 msgid "Default"
 msgstr "Výchozí"
@@ -926,39 +935,61 @@ msgstr "Textové pole"
 msgid "Select field"
 msgstr "Pole s výběrem"
 
+#: catalog/settings.py:113
+msgid "None"
+msgstr "Žádná"
+
 #: catalog/settings.py:114
+msgid "Size"
+msgstr ""
+
+#: catalog/settings.py:115
+msgid "Color"
+msgstr ""
+
+#: catalog/settings.py:116
+#, fuzzy
+#| msgid "Criteria"
+msgid "Material"
+msgstr "Podmínky"
+
+#: catalog/settings.py:117
+msgid "Pattern"
+msgstr ""
+
+#: catalog/settings.py:125
 msgid "Automatic"
 msgstr "Aumtomaticky"
 
-#: catalog/settings.py:115
+#: catalog/settings.py:126
 msgid "Fixed step"
 msgstr "Pevný krok"
 
-#: catalog/settings.py:116
+#: catalog/settings.py:127
 msgid "Manual steps"
 msgstr "Manuální krok"
 
-#: catalog/settings.py:130
+#: catalog/settings.py:141
 msgid "Category with products"
 msgstr "Kategorie s produkty"
 
-#: catalog/settings.py:135
+#: catalog/settings.py:146
 msgid "Category with subcategories"
 msgstr "Kategorie s podkategoriemi"
 
-#: catalog/settings.py:159 catalog/settings.py:166
+#: catalog/settings.py:170 catalog/settings.py:177
 msgid "Price ascending"
 msgstr "Cena vzestupně"
 
-#: catalog/settings.py:160 catalog/settings.py:167
+#: catalog/settings.py:171 catalog/settings.py:178
 msgid "Price descending"
 msgstr "Cena sestupně"
 
-#: catalog/settings.py:161 catalog/settings.py:168
+#: catalog/settings.py:172 catalog/settings.py:179
 msgid "Name ascending"
 msgstr "Název vzestupně"
 
-#: catalog/settings.py:162 catalog/settings.py:169
+#: catalog/settings.py:173 catalog/settings.py:180
 msgid "Name descending"
 msgstr "Název sestupně"
 
@@ -1059,6 +1090,162 @@ msgid ""
 "Too many invalid voucher numbers have been entered. Please try again later."
 msgstr ""
 "Bylo zadáno příliš mnoho neplatných čísel kupónů. Zkuste to prosím později."
+
+#: core/models.py:19
+msgid "Free return"
+msgstr "Bezplatné vrácení"
+
+#: core/models.py:20
+msgid "Customer pays the return"
+msgstr "Zákazník hradí náklady na vrácení"
+
+#: core/models.py:23
+msgid "By mail"
+msgstr "Poštou"
+
+#: core/models.py:24
+msgid "In store"
+msgstr "V prodejně"
+
+#: core/models.py:31
+msgid "Country code"
+msgstr "Kód země"
+
+#: core/models.py:93
+msgid "Link"
+msgstr "Odkaz"
+
+#: core/models.py:183
+msgid "Shop owner"
+msgstr "Vlastník obchodu"
+
+#: core/models.py:188
+msgid "Where the shop is. The dashboard shows the weather there."
+msgstr "Kde se obchod nachází. Nástěnka tam ukazuje počasí."
+
+#: core/models.py:190
+msgid "From e-mail address"
+msgstr "Adresa odesílatele"
+
+#: core/models.py:191
+msgid "Notification email addresses"
+msgstr "Notifikační e-mail adresy"
+
+#: core/models.py:208
+msgid "Google Analytics ID"
+msgstr "Google Analytics ID"
+
+#: core/models.py:209
+msgid "Google Analytics Site Tracking"
+msgstr "Google Analytics sledování (Tracking)"
+
+#: core/models.py:210
+msgid "Google Analytics E-Commerce Tracking"
+msgstr "Google Analytics sledování shopu (E-commerce Tracking)"
+
+#: core/models.py:212
+msgid "Invoice countries"
+msgstr "Fakturace - země"
+
+#: core/models.py:213
+msgid "Shipping countries"
+msgstr "Země"
+
+#: core/models.py:215
+msgid "Default shipping country"
+msgstr "Výchozí země dodání"
+
+#: core/models.py:218
+msgid "Use international currency codes"
+msgstr "Použít mezinárodní kódy měn"
+
+#: core/models.py:227
+msgid "Checkout type"
+msgstr "Možnost nákupu"
+
+#: core/models.py:229
+msgid "Confirm TOC"
+msgstr "Potvrdit obchodní podmínky"
+
+#: core/models.py:237
+msgid "Return days"
+msgstr "Lhůta pro vrácení ve dnech"
+
+#: core/models.py:237
+msgid "Days to return a product; 0 means no returns."
+msgstr ""
+"Počet dní, během kterých lze produkt vrátit; 0 znamená bez možnosti vrácení."
+
+#: core/models.py:239
+msgid "Return fees"
+msgstr "Náklady na vrácení"
+
+#: core/models.py:241
+msgid "Return method"
+msgstr "Způsob vrácení"
+
+#: core/models.py:244
+msgid "Return policy page"
+msgstr "Stránka s podmínkami vrácení"
+
+#: core/models.py:247
+msgid ""
+"Path or URL of the page with the return policy, e.g. /page/"
+"widerrufsbelehrung/."
+msgstr ""
+"Cesta nebo URL stránky s podmínkami vrácení, např. /page/widerrufsbelehrung/."
+
+#: core/models.py:303 manage/templates/manage/information/environment.html:56
+msgid "Version"
+msgstr "Verze"
+
+#: core/settings.py:10
+msgid "Tabs"
+msgstr "Záložky"
+
+#: core/settings.py:11
+msgid "Footer"
+msgstr "Patička"
+
+#: core/templatetags/lfs_tags.py:224 core/templatetags/lfs_tags.py:251
+#: manage/templates/manage/base.html:82
+#: manage/templates/manage/manufacturers/manufacturer.html:11
+#: manage/templates/manage/manufacturers/manufacturer.html:43
+#: manage/templates/manage/manufacturers/no_manufacturers.html:14
+msgid "Manufacturers"
+msgstr "Výrobci"
+
+#: core/templatetags/lfs_tags.py:243
+#: portlet/templatetags/lfs_portlets_tags.py:69
+msgid "Information"
+msgstr "Informace"
+
+#: core/templatetags/lfs_tags.py:287
+#, python-format
+msgid "%s tag needs group id as argument"
+msgstr "Značka %s vyžaduje jako parametr id skupiny."
+
+#: core/validators.py:19
+msgid "Enter a link without spaces or control characters."
+msgstr "Zadejte odkaz bez mezer a řídicích znaků."
+
+#: core/validators.py:27
+msgid "Enter an e-mail address after mailto:."
+msgstr "Za mailto: zadejte e-mailovou adresu."
+
+#: core/validators.py:33
+msgid ""
+"Enter a URL (https://…), a path within the shop (/page/…), or \"mailto:\" "
+"with an address."
+msgstr ""
+"Zadejte URL (https://…), cestu v obchodě (/page/…) nebo \"mailto:\" s "
+"adresou."
+
+#: core/widgets/image.py:21
+#: manage/templates/manage/categories/tabs/_data.html:18
+#: manage/templates/manage/manufacturers/tabs/_data.html:18
+msgid "Delete image"
+msgstr "Smazat obrázek"
 
 #: criteria/models.py:106
 msgid "Sub type"
@@ -2469,14 +2656,6 @@ msgstr "Obchod"
 msgid "Delivery Times"
 msgstr "Dodací lhůty"
 
-#: manage/templates/manage/base.html:82
-#: manage/templates/manage/manufacturers/manufacturer.html:11
-#: manage/templates/manage/manufacturers/manufacturer.html:43
-#: manage/templates/manage/manufacturers/no_manufacturers.html:14
-#: core/templatetags/lfs_tags.py:224 core/templatetags/lfs_tags.py:251
-msgid "Manufacturers"
-msgstr "Výrobci"
-
 #: manage/templates/manage/base.html:83
 #: manage/templates/manage/payment_methods/payment_method.html:11
 msgid "Payment Methods"
@@ -2891,12 +3070,6 @@ msgstr "Kategorie se nepodařilo seřadit."
 #: manage/templates/manage/manufacturers/tabs/_data.html:12
 msgid "Current Image"
 msgstr "Aktuální obrázek"
-
-#: manage/templates/manage/categories/tabs/_data.html:18
-#: manage/templates/manage/manufacturers/tabs/_data.html:18
-#: core/widgets/image.py:21
-msgid "Delete image"
-msgstr "Smazat obrázek"
 
 #: manage/templates/manage/categories/tabs/_products.html:4
 msgid "Search the products of this category"
@@ -3595,10 +3768,6 @@ msgstr "Nainstalované balíčky"
 #: manage/templates/manage/information/environment.html:55
 msgid "Package"
 msgstr "Balíček"
-
-#: manage/templates/manage/information/environment.html:56 core/models.py:303
-msgid "Version"
-msgstr "Verze"
 
 #: manage/templates/manage/manufacturers/add_manufacturer.html:4
 #: manage/templates/manage/manufacturers/add_manufacturer.html:15
@@ -4591,19 +4760,19 @@ msgstr[2] "%(counter)s produktů"
 msgid "No properties found."
 msgstr "Nebyly nalezeny žádné vlastnosti."
 
-#: manage/templates/manage/properties/property.html:181
+#: manage/templates/manage/properties/property.html:183
 msgid "Field Type"
 msgstr "Typ pole"
 
-#: manage/templates/manage/properties/property.html:185
+#: manage/templates/manage/properties/property.html:187
 msgid "Select Field Properties"
 msgstr "Nastavení výběrového pole"
 
-#: manage/templates/manage/properties/property.html:202
+#: manage/templates/manage/properties/property.html:204
 msgid "Number Field Properties"
 msgstr "Nastavení číselného pole"
 
-#: manage/templates/manage/properties/property.html:211
+#: manage/templates/manage/properties/property.html:213
 msgid "Step Properties"
 msgstr "Nastavení kroků"
 
@@ -5836,11 +6005,6 @@ msgstr "Produkt v akci"
 msgid "Latest products"
 msgstr "Nejnovější produkty"
 
-#: portlet/templatetags/lfs_portlets_tags.py:69
-#: core/templatetags/lfs_tags.py:243
-msgid "Information"
-msgstr "Informace"
-
 #: portlet/templatetags/lfs_portlets_tags.py:81
 msgid "Recent Products"
 msgstr "Nejnovější produkty"
@@ -5901,138 +6065,10 @@ msgstr "Kupón neexistuje"
 msgid "The voucher is reserved at the moment."
 msgstr "Kupón je momentálně rezervován."
 
-#: core/models.py:19
-msgid "Free return"
-msgstr "Bezplatné vrácení"
-
-#: core/models.py:20
-msgid "Customer pays the return"
-msgstr "Zákazník hradí náklady na vrácení"
-
-#: core/models.py:23
-msgid "By mail"
-msgstr "Poštou"
-
-#: core/models.py:24
-msgid "In store"
-msgstr "V prodejně"
-
-#: core/models.py:31
-msgid "Country code"
-msgstr "Kód země"
-
-#: core/models.py:93
-msgid "Link"
-msgstr "Odkaz"
-
-#: core/models.py:183
-msgid "Shop owner"
-msgstr "Vlastník obchodu"
-
-#: core/models.py:188
-msgid "Where the shop is. The dashboard shows the weather there."
-msgstr "Kde se obchod nachází. Nástěnka tam ukazuje počasí."
-
-#: core/models.py:190
-msgid "From e-mail address"
-msgstr "Adresa odesílatele"
-
-#: core/models.py:191
-msgid "Notification email addresses"
-msgstr "Notifikační e-mail adresy"
-
-#: core/models.py:208
-msgid "Google Analytics ID"
-msgstr "Google Analytics ID"
-
-#: core/models.py:209
-msgid "Google Analytics Site Tracking"
-msgstr "Google Analytics sledování (Tracking)"
-
-#: core/models.py:210
-msgid "Google Analytics E-Commerce Tracking"
-msgstr "Google Analytics sledování shopu (E-commerce Tracking)"
-
-#: core/models.py:212
-msgid "Invoice countries"
-msgstr "Fakturace - země"
-
-#: core/models.py:213
-msgid "Shipping countries"
-msgstr "Země"
-
-#: core/models.py:215
-msgid "Default shipping country"
-msgstr "Výchozí země dodání"
-
-#: core/models.py:218
-msgid "Use international currency codes"
-msgstr "Použít mezinárodní kódy měn"
-
-#: core/models.py:227
-msgid "Checkout type"
-msgstr "Možnost nákupu"
-
-#: core/models.py:229
-msgid "Confirm TOC"
-msgstr "Potvrdit obchodní podmínky"
-
-#: core/models.py:237
-msgid "Return days"
-msgstr "Lhůta pro vrácení ve dnech"
-
-#: core/models.py:237
-msgid "Days to return a product; 0 means no returns."
-msgstr ""
-"Počet dní, během kterých lze produkt vrátit; 0 znamená bez možnosti vrácení."
-
-#: core/models.py:239
-msgid "Return fees"
-msgstr "Náklady na vrácení"
-
-#: core/models.py:241
-msgid "Return method"
-msgstr "Způsob vrácení"
-
-#: core/models.py:244
-msgid "Return policy page"
-msgstr "Stránka s podmínkami vrácení"
-
-#: core/models.py:247
-msgid ""
-"Path or URL of the page with the return policy, e.g. /page/"
-"widerrufsbelehrung/."
-msgstr ""
-"Cesta nebo URL stránky s podmínkami vrácení, např. /page/widerrufsbelehrung/."
-
-#: core/settings.py:10
-msgid "Tabs"
-msgstr "Záložky"
-
-#: core/settings.py:11
-msgid "Footer"
-msgstr "Patička"
-
-#: core/templatetags/lfs_tags.py:287
+#: mail/utils.py:216
 #, python-format
-msgid "%s tag needs group id as argument"
-msgstr "Značka %s vyžaduje jako parametr id skupiny."
-
-#: core/validators.py:19
-msgid "Enter a link without spaces or control characters."
-msgstr "Zadejte odkaz bez mezer a řídicích znaků."
-
-#: core/validators.py:27
-msgid "Enter an e-mail address after mailto:."
-msgstr "Za mailto: zadejte e-mailovou adresu."
-
-#: core/validators.py:33
-msgid ""
-"Enter a URL (https://…), a path within the shop (/page/…), or \"mailto:\" "
-"with an address."
+msgid "Thank you for your review of %(product)s"
 msgstr ""
-"Zadejte URL (https://…), cestu v obchodě (/page/…) nebo \"mailto:\" s "
-"adresou."
 
 #~ msgid "Delivery Time"
 #~ msgstr "Doba dodání"
@@ -6553,9 +6589,6 @@ msgstr ""
 
 #~ msgid "Add category"
 #~ msgstr "Přidat kategorii"
-
-#~ msgid "None"
-#~ msgstr "Žádná"
 
 #~ msgid "Save data"
 #~ msgstr "Uložit údaje"

@@ -10,11 +10,45 @@ changes is in the :doc:`release_notes`.
 Upgrading from 1.14.0 to 1.15.0
 ===============================
 
+#. Back-in-stock notifications are on after the upgrade: a product that is not deliverable shows a form in which
+   customers leave their e-mail address, and they get one mail when the product is deliverable again (see
+   :ref:`back_in_stock_management`). The shop stores these addresses, so before you go live with the upgrade either
+   describe this in your privacy policy, and enter its page as ``Privacy policy page`` in the shop preferences so the
+   form links to it, or uncheck ``Back-in-stock notifications`` there (:ref:`preferences_shop`). Run ``migrate`` for
+   the new table and the two new fields of the shop; the shop does not need to change ``INSTALLED_APPS`` or its URLs.
+   Add ``cleanup_back_in_stock`` to your cron jobs, or run ``lfs_cleanup``, which includes it, to delete the
+   notifications that were never confirmed within 7 days and those notified more than 30 days ago
+   (:ref:`management_commands`); state these periods in your privacy policy. A theme that overrides
+   ``lfs/catalog/products/product_inline.html`` shows the form only if it includes
+   ``lfs/catalog/back_in_stock/form.html`` where the product shows no cart button, inside the product form, and
+   loads the default theme's ``product.js`` or its own script for it; without a script the form still works through
+   a page load. The dashboard's new tile ``Waiting for products`` is on by default; a user who customized the
+   dashboard before switches it on under ``Customize``.
+#. Rating mails go only to orders closed at most 60 days ago (``Rating mail maximum age`` in the shop preferences,
+   :ref:`preferences_shop`); older closed orders without a rating mail no longer get one and leave the list of the
+   rating mails page. Raise the maximum age before you send if you still want to mail them. The delay stays 14
+   days. ``migrate`` adds both fields to the shop. To send the due mails every day, add ``lfs_send_rating_mails`` to
+   your cron jobs (:ref:`management_commands`). Code that calls ``lfs.marketing.utils.get_orders(days=...)`` passes
+   the shop instead (or nothing for the default shop): the days come from the shop now.
+#. A theme that overrides templates of the default theme: ``#content`` now has a top padding of 24 pixels, and the
+   default templates of the category, login, thank-you, review and PayPal pages lost their own top margin; a theme
+   whose templates still add one gets a larger gap. ``lfs/shipping/shipping_tag.html`` shows the delivery flags with
+   icons (``bi-clock``, ``bi-x-circle``). The back-in-stock confirm page loads ``lfs_theme/js/back_in_stock.js`` and
+   keeps its form in a ``<noscript>``; a theme that overrides ``confirm.html`` keeps its button page as before.
+#. Templates of add-ons that include ``manage/snippets/load_more.html`` in an htmx answer of another URL than the
+   list's pass ``list_path`` (the list's path), so the next rows load from the list.
+
 #. The management's CSS classes ``lfs-form`` and ``lfs-form-with-border`` are gone. A template of an add-on or a shop
    that used them for its form sections marks each ``<fieldset>`` (or crispy ``Fieldset``) with
    ``lfs-form-section`` instead, and can make its form narrower with ``lfs-form-width`` (see
    :ref:`how_to_add_a_shop_tab`). The pages with a list on the left use ``col-12 col-md-3`` and ``col-12 col-md-9``;
    an override that still uses ``col-3`` and ``col-9`` keeps the list beside the content on a phone.
+
+#. Who writes a review now gets a thank-you mail from the shop's sender address, with a link to the product and, if
+   reviews are moderated, the note that the review appears after a check; it goes only to reviewers who entered an
+   e-mail address or are logged in. A shop with its own mail templates can adapt the new
+   ``lfs/mail/review_thanks_mail.html`` and ``review_thanks_mail.txt``; the subject is "Thank you for your review of
+   <product>".
 
 #. The management has a dark mode (``data-bs-theme="dark"`` on ``<html>``, see :ref:`colour_modes`). A template of
    an add-on or a shop that sets light colours itself (``bg-white``, ``bg-light``, ``text-dark``, ``table-light``,
@@ -23,6 +57,14 @@ Upgrading from 1.14.0 to 1.15.0
    ``bg-body``, ``bg-body-tertiary``, ``text-body`` and Bootstrap's CSS variables (``var(--bs-body-bg)``,
    ``var(--bs-border-color)``, ``var(--bs-secondary-color)`` ...) instead, which suit both modes. Text editors
    (TinyMCE) of add-ons get the dark skin without a change.
+
+#. Which property of a variant is its size, colour or material in the structured data of a product page (schema.org
+   ``variesBy``) is no longer guessed from the property's title but set in its new field ``Google attribute`` (see
+   :ref:`properties_management_data`). The migration ``catalog.0022_prefill_property_google_aspect`` sets it once
+   from the title by the keywords LFS used so far, and also makes titles with "Abmessung" a size, so the structured
+   data stay as they were. Check the field of your variant properties after the upgrade. ``VARIANT_ASPECTS`` and
+   ``variant_aspect`` of ``lfs.core.templatetags.lfs_seo_tags`` are gone; ``Product.get_variant_properties()`` gives
+   each property's ``google_aspect``.
 
 Upgrading from 1.13.0 to 1.14.0
 ===============================

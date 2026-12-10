@@ -7,7 +7,6 @@ import pytest
 from django.core.management import call_command
 from django.urls import reverse
 
-from lfs.core.templatetags.lfs_seo_tags import variant_aspect
 from lfs.catalog.models import Product, ProductPropertyValue, Property, PropertyGroup, PropertyOption
 from lfs.catalog.settings import (
     PRODUCT_WITH_VARIANTS,
@@ -32,7 +31,7 @@ def parent(db):
         sub_type=PRODUCT_WITH_VARIANTS,
     )
     length = Property.objects.create(
-        name="Länge amerikanisch", title="Länge", type=PROPERTY_SELECT_FIELD, variants=True
+        name="Länge amerikanisch", title="Länge", type=PROPERTY_SELECT_FIELD, variants=True, google_aspect="size"
     )
     group = PropertyGroup.objects.create(name="amerikanische Längen")
     group.products.add(parent)
@@ -126,21 +125,31 @@ def test_product_without_variants_keeps_its_sku(client, parent):
     assert json_ld(client, "schraube")["Product"]["sku"] == "12-345"
 
 
-@pytest.mark.parametrize(
-    ("title", "aspect"),
-    [
-        ("Länge", "size"),
-        ("Zaunhöhe", "size"),
-        ("Scheerer Marwede Größe", "size"),
-        ("Farbe", "color"),
-        ("Scheerer Lasur + unbehandelt 2022", "color"),
-        ("Holzart", "material"),
-        ("DIN Richtung", None),
-        ("Befestigung", None),
-    ],
-)
-def test_variant_aspect_maps_property_titles_to_schema_org(title, aspect):
-    assert variant_aspect(title) == aspect
+def test_variants_get_the_google_aspect_set_on_the_property_whatever_its_title(client, parent):
+    Property.objects.filter(title="Länge").update(title="Ausführung", google_aspect="color")
+
+    group = json_ld(client, "decking-board-215-m")["ProductGroup"]
+
+    assert group["variesBy"] == ["https://schema.org/color"]
+    shown, other = group["hasVariant"]
+    assert shown == {"@id": f"{BASE}/product/decking-board-215-m/#product", "color": "2,15 m"}
+    assert other["color"] == "2,44 m"
+    assert "size" not in other
+
+
+def test_a_property_without_google_aspect_only_names_the_variant(client, parent):
+    """A title that sounds like a size does not make one: only the property's field does."""
+    Property.objects.filter(title="Länge").update(google_aspect="")
+
+    blocks = json_ld(client, "decking-board-215-m")
+
+    group = blocks["ProductGroup"]
+    assert "variesBy" not in group
+    shown, other = group["hasVariant"]
+    assert shown == {"@id": f"{BASE}/product/decking-board-215-m/#product"}
+    assert "size" not in other
+    assert other["name"] == "Decking board – Länge 2,44 m"
+    assert blocks["Product"]["name"] == "Decking board – Länge 2,15 m"
 
 
 def test_all_offers_have_the_return_policy_of_the_shop(client, parent):

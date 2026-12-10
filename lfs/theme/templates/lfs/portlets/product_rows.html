@@ -19,19 +19,20 @@ note once. Takes "products".
             <span class="portlet-product-info">
                 <span class="portlet-product-name">{{ product.get_name }}</span>
                 <span class="portlet-product-price">
-                    {% if price_starting_from %}{% trans 'from' %}{% endif %}
+                    {% if price_starting_from %}<span class="portlet-product-from">{% trans 'from' %}</span>{% endif %}
                     {% if product.get_for_sale %}
-                        <del class="for-sale-standard-price">{{ standard_price|currency }}</del>
                         <strong class="for-sale-price">{{ price|currency }}*</strong>
+                        <del class="for-sale-standard-price">{{ standard_price|currency }}</del>
+                        {% with percent=price|discount_percent:standard_price %}{% if percent %}<span class="portlet-product-discount">&minus;{{ percent }}&nbsp;%</span>{% endif %}{% endwith %}
                     {% else %}
                         <span class="standard-price">{{ price|currency }}*</span>
                     {% endif %}
-                    {% if product.get_price_unit %}/ {{ product.get_price_unit }}{% endif %}
+                    {% with unit=product.get_price_unit|unless_piece %}{% if unit %}<span class="portlet-product-unit">/&nbsp;{{ unit }}</span>{% endif %}{% endwith %}
                 </span>
                 {% if product.get_active_base_price %}
                     <span class="portlet-product-base-price">
                         {% if base_price_starting_from %}{% trans 'from' %}{% endif %}
-                        {{ base_price|currency }}*{% if product.get_base_price_unit %} / {{ product.get_base_price_unit }}{% endif %}
+                        {{ base_price|currency }}*{% if product.get_base_price_unit %}/{{ product.get_base_price_unit }}{% endif %}
                     </span>
                 {% endif %}
             </span>

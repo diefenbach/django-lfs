@@ -25,9 +25,11 @@ theme navigates with its menu, so a new shop has no sidebars until you add portl
 
 The portlets that list products (Featured Products, For Sale, Latest Products, Recent Products, Related Products and
 Topseller) show one row per product in the default theme: a small image (a neutral placeholder for a product without
-one), the name in at most two lines and the price as on the category page, including "from" prices and, for a product
-for sale, the former price struck through beside the sale price. The whole row links to the product. The note on VAT
-stands once below the rows; when the products of a portlet differ in it, both notes stand there.
+one), the name in at most two lines and below it one line with the price as on the category page, including "from"
+prices. For a product for sale the sale price comes first, then the former price, small and struck through, and a
+badge with the discount in whole percent. The price unit follows the price unless it only counts pieces ("Stück",
+"Stk.", "pcs.", "piece"); the base price stands small on a line of its own. The whole row links to the product. The
+note on VAT stands once below the rows; when the products of a portlet differ in it, both notes stand there.
 
 The inheritance path for categories and products is::
 

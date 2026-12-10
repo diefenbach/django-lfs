@@ -6,6 +6,27 @@ HISTORY
 
 Added
 
+* Back-in-stock notifications: on a product that is not deliverable (also a variant or a product out of stock) the
+  default theme shows a form instead of the cart button. The customer confirms the address with the button of the
+  page the mail links to (double opt-in) and gets one mail when the product is active and deliverable again; the
+  notification is then marked as notified and gets no further mail (sending the form again starts over with a new
+  confirmation). The confirmation mail and page link to a page whose button cancels it; opening a
+  link alone changes nothing. A confirmed address that subscribes again gets a mail that it is on the list; the
+  shop's answer is the same for every address. The shop preferences switch the notifications on and
+  off (on by default) and take the page of the privacy policy, which the form links to. The management lists and
+  deletes the notifications (Marketing / Back-in-stock notifications), the dashboard has a tile with the products
+  customers wait for (on by default, in a new last row), and the command ``cleanup_back_in_stock`` (also run by ``lfs_cleanup``) deletes notifications
+  not confirmed within 7 days and notified ones 30 days after their mail. The management list filters by product,
+  address and state and shows whether the notifications are on. See the upgrade notes.
+
+* Rating mails: the shop preferences set the delay after which a closed order is due (14 days, as before) and a
+  maximum age (60 days): older orders get no rating mail. The command ``lfs_send_rating_mails`` sends the due mails
+  as the button does (with ``--dry-run`` it only counts them), for a daily cron job. The rating mails page lists the
+  waiting orders with the day their mail is due ("now" for the due ones) and their total, and has a tab of the sent
+  mails that marks the customers who wrote a review since. It sends in place with a busy button and no page load, and
+  reloading the page after sending sends nothing again. The dashboard tile shows the mails sent today and the last
+  sending.
+
 * Management: a dark mode. The management follows the system's light or dark mode; the user menu (top right) has
   Light, Dark and System to choose one for the browser, which it keeps across pages and visits. Buttons, links and
   active states take a lighter pine in dark mode, and the text editors, date pickers and searchable selects follow
@@ -16,9 +37,33 @@ Added
   (https://docs.django-lfs.com/de/introduction/release_notes.html). ``HISTORY.txt`` stays the English source; its
   entries are translated in ``docs/locale/de/LC_MESSAGES/introduction/release_notes.po``.
 * The package on PyPI links to the documentation and to the release notes as changelog.
+* Management: the product pages show at the end of the search field how many products the list holds for the search
+  and the filter (variants not counted); the number follows the search as you type.
+* Management: the stock filter of the product list and of the product pages has ``Low stock``: the products of the
+  dashboard tile "Low stock", up to the threshold the manager set there (a product with variants once for its
+  variants). The tile and the filter share the rule ``lfs.catalog.stock.low_stock(threshold)``.
+* Shop: who writes a review gets a thank-you mail with a link to the product, sent from the shop's sender address in
+  the shop's mail layout; if reviews are moderated, it says that the review appears after a check. It goes only to
+  reviewers with an e-mail address (entered in the form, or of their account).
 
 Changed
 
+* Properties have a "Google attribute" (size, colour, material, pattern or none) that decides how their values of a
+  variant appear in the structured data of the product page (schema.org ``variesBy``), instead of keywords in the
+  property's title. A migration sets it from the title as before, and "Abmessung" now counts as a size; see the
+  upgrade notes.
+* Dashboard: every tile whose figures come from a list of the management has a footer that leads to it (orders,
+  open orders, reviews, ...), and the card footers of the management are tinted. Every tile fits a single row at any
+  width: lists show as many entries as fit (also the open orders, the greeting's tasks and the products waited for),
+  long names take one line, and charts may be lower.
+* Default theme: every page starts its content at the same distance below the header (``#content`` has a top
+  padding; the templates lost their own top margins), the back-in-stock pages have breadcrumbs, and the delivery time
+  of a product is a green or red flag with an icon. The back-in-stock form is one row of field and button with a
+  small bell label and a privacy link, its answer shows a check or an exclamation mark, and the confirm page
+  confirms by itself with JavaScript (with a retry on an error; without JavaScript it keeps its button).
+* Management: the rating mails and the back-in-stock list have the sidebar layout of the other lists.
+* ``lfs.marketing.utils.get_orders`` takes the shop instead of a number of days and returns the orders due by the
+  shop's delay and maximum age.
 * Management: the forms fit the screen. On a phone the pages with a list on the left (delivery times, products,
   orders, ...) show the list above the content, and no page scrolls sideways any more. On a wide screen forms of
   labels and fields (shop settings, payment and shipping methods, taxes, SEO, a product's data, ...) are at most 48rem
@@ -35,6 +80,10 @@ Changed
   on one line.
 * Management: the portlet palette scrolls with the slots until it reaches the top of the page, then stays in view; its
   tiles are a little wider, and long portlet names wrap between words instead of being hyphenated.
+* Default theme: the product portlets (for sale, latest, featured, topseller, recent and related products) show the
+  price in one left-aligned line under the name: a sale price first in bold, the former price small and struck
+  through, and a badge with the discount in whole percent. A price unit that only counts pieces ("Stück", "pcs.") is
+  left out; the base price stays on a line of its own, and the names are a little smaller.
 
 1.14.0 (2026-12-09)
 ===================

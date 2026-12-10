@@ -1,5 +1,6 @@
 from html import unescape
 import math
+import secrets
 import sys
 import uuid
 from typing import TypedDict
@@ -40,6 +41,7 @@ from lfs.catalog.settings import DELIVERY_TIME_UNIT_DAYS
 from lfs.catalog.settings import DELIVERY_TIME_UNIT_WEEKS
 from lfs.catalog.settings import DELIVERY_TIME_UNIT_MONTHS
 from lfs.catalog.settings import PROPERTY_FIELD_CHOICES
+from lfs.catalog.settings import PROPERTY_GOOGLE_ASPECT_CHOICES
 from lfs.catalog.settings import PROPERTY_NUMBER_FIELD
 from lfs.catalog.settings import PROPERTY_SELECT_FIELD
 from lfs.catalog.settings import PROPERTY_TEXT_FIELD
@@ -1285,6 +1287,7 @@ class Product(models.Model):
                     "title": ppv.property.title,
                     "value": value,
                     "unit": ppv.property.unit,
+                    "google_aspect": ppv.property.google_aspect,
                     "property_group": ppv.property_group,
                     "property_group_id": ppv.property_group_id if ppv.property_group else 0,
                 }
@@ -2386,6 +2389,10 @@ class Property(models.Model):
         if True the option price is added to the product price (for select
         field)
 
+    google_aspect
+        The schema.org property its values are to Google (size, color, ...), by which the variants of a product
+        differ in the structured data (``variesBy``); empty for none.
+
     """
 
     name = models.CharField(_("Name"), max_length=100)
@@ -2411,6 +2418,17 @@ class Property(models.Model):
     price = models.FloatField(_("Price"), blank=True, null=True)
     display_price = models.BooleanField(_("Display price"), default=True)
     add_price = models.BooleanField(_("Add price"), default=True)
+    google_aspect = models.CharField(
+        _("Google attribute"),
+        max_length=20,
+        blank=True,
+        default="",
+        choices=PROPERTY_GOOGLE_ASPECT_CHOICES,
+        help_text=_(
+            "What the values of the property are for Google. Variants differ by it in the structured data of the "
+            "product page; without it the property only names the variant."
+        ),
+    )
 
     # Number input field
     unit_min = models.FloatField(_("Min"), blank=True, null=True)
@@ -3088,3 +3106,45 @@ class Unit(models.Model):
 
     def __str__(self) -> str:
         return self.name
+
+
+def _new_back_in_stock_token() -> str:
+    return secrets.token_urlsafe(32)
+
+
+class BackInStockSubscription(models.Model):
+    """A customer's wish to get a mail when ``product`` is deliverable again (back-in-stock notification).
+
+    It counts only once ``confirmed`` is set (double opt-in through the link of the confirmation mail). ``notified`` is
+    set when the back-in-stock mail has been sent; a notified subscription gets no further mail. The command
+    ``cleanup_back_in_stock`` deletes unconfirmed ones after 7 days and notified ones 30 days after the mail; the
+    customer deletes it through the ``token`` link. ``product`` is the variant when the customer subscribed on a
+    variant's page.
+    """
+
+    product = models.ForeignKey(
+        Product, models.CASCADE, verbose_name=_("Product"), related_name="back_in_stock_subscriptions"
+    )
+    email = models.EmailField(_("E-mail"))
+    token = models.CharField(max_length=64, unique=True, default=_new_back_in_stock_token, editable=False)
+    created = models.DateTimeField(_("Created"), auto_now_add=True)
+    confirmed = models.DateTimeField(_("Confirmed"), null=True, blank=True)
+    notified = models.DateTimeField(_("Notified"), null=True, blank=True)
+
+    class Meta:
+        app_label = "catalog"
+        ordering = ("-created", "-pk")
+        constraints = [
+            models.UniqueConstraint(fields=["product", "email"], name="catalog_back_in_stock_unique_product_email"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.product_id}: {self.email}"
+
+    def start_over(self) -> None:
+        """Makes a notified subscription new again: unconfirmed, not notified, with a new token (the links of the
+        old mails no longer work). Saves it."""
+        self.confirmed = None
+        self.notified = None
+        self.token = _new_back_in_stock_token()
+        self.save(update_fields=["confirmed", "notified", "token"])
