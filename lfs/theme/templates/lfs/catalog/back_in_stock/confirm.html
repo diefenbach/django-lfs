@@ -1,15 +1,19 @@
 {% extends "lfs/base.html" %}
-{% load i18n lfs_seo_tags lfs_theme_tags %}
+{% load i18n lfs_seo_tags lfs_theme_tags static %}
 {% block title %}{% trans "Confirm the notification" %} | {% site_name %}{% endblock %}
 {% block head %}<meta name="robots" content="noindex">{% endblock %}
 {% block content %}
+    <div id="back-in-stock-page">
     <h1 class="first-heading">{% trans "Confirm the notification" %}</h1>
     <p>
         {% blocktrans with name=subscription.product|variant_name %}Get one e-mail as soon as {{ name }} is deliverable again.{% endblocktrans %}
     </p>
-    {# Only the button confirms: a mail scanner that opens the link does not. #}
-    <form method="post" action="{% url 'lfs_back_in_stock_confirm' subscription.token %}">
+    {% comment %}Only the POST confirms: a mail scanner that opens the link does not. With JavaScript, back_in_stock.js
+    sends it on load and shows the confirmed page in place; the button is for browsers without JavaScript.{% endcomment %}
+    <form data-auto-confirm method="post" action="{% url 'lfs_back_in_stock_confirm' subscription.token %}">
         {% csrf_token %}
         <button type="submit" class="btn btn-primary">{% trans "Confirm" %}</button>
     </form>
+    </div>
 {% endblock %}
+{% block scripts %}<script defer src="{% static 'lfs_theme/js/back_in_stock.js' %}"></script>{% endblock %}

@@ -3,7 +3,8 @@
 {% block title %}{% trans "Notification confirmed" %} | {% site_name %}{% endblock %}
 {% block head %}<meta name="robots" content="noindex">{% endblock %}
 {% block content %}
-    <h1 class="first-heading">{% trans "Thank you" %}</h1>
+    <div id="back-in-stock-page">
+    <h1 class="first-heading"><i class="bi bi-check-circle-fill text-success me-2" aria-hidden="true"></i>{% trans "Thank you" %}</h1>
     <p>
         {% blocktrans with name=subscription.product|variant_name %}We will notify you as soon as {{ name }} is deliverable again.{% endblocktrans %}
     </p>
@@ -12,4 +13,5 @@
         {% trans "Changed your mind?" %}
         <a href="{% url 'lfs_back_in_stock_unsubscribe' subscription.token %}">{% trans "Cancel the notification" %}</a>
     </p>
+    </div>
 {% endblock %}
