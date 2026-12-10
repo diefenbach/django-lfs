@@ -5,6 +5,7 @@ The mail texts come from the theme; the tests use minimal templates of their own
 
 import datetime
 import logging
+import re
 
 import pytest
 from django.contrib.messages import get_messages
@@ -68,7 +69,26 @@ def test_lists_orders_closed_for_two_weeks_without_a_rating_mail(manager):
 
     response = manager.get(reverse("lfs_manage_rating_mails"))
 
-    assert response.context["eligible_orders"] == [due]
+    assert list(response.context["page"].object_list) == [due]
+
+
+def test_lists_exactly_the_orders_the_send_action_mails(manager):
+    due = order("due@example.com")
+    Order.objects.filter(pk=due.pk).update(customer_firstname="Jane", customer_lastname="Doe")
+    other = order("other@example.com", closed_days_ago=30)
+    order("recent@example.com", closed_days_ago=3)
+    OrderRatingMail.objects.create(order=order("asked@example.com"))
+
+    html = manager.get(reverse("lfs_manage_rating_mails")).content.decode()
+    rows = html.split("<tbody>")[1].split("</tbody>")[0]
+    manager.post(reverse("lfs_send_rating_mails"))  # not a test run: the customers get the mails
+
+    listed = re.findall(r'href="mailto:([^"]+)"', rows)
+    assert listed == ["other@example.com", "due@example.com"]  # the newest order first
+    assert sorted(listed) == sorted(m.to[0] for m in mail.outbox)
+    assert f'href="{reverse("lfs_manage_order", kwargs={"order_id": due.id})}"' in rows
+    assert "Jane Doe" in rows
+    assert str(other.id) in rows
 
 
 def test_shows_the_number_of_due_orders_as_a_stat_and_not_as_an_alert(manager):
@@ -151,4 +171,4 @@ def test_a_mail_that_cannot_be_sent_is_logged_and_the_order_stays_due(manager, s
         (f"Rating mail for order {due.pk} could not be sent", True)
     ]
     assert messages_of(response) == ["Rating mails sent to 0 customers."]
-    assert manager.get(reverse("lfs_manage_rating_mails")).context["eligible_orders"] == [due]
+    assert list(manager.get(reverse("lfs_manage_rating_mails")).context["page"].object_list) == [due]

@@ -23,7 +23,7 @@
                 </div>
                 <div class="card-body">
                     <div class="mb-4">
-                        {% with count=eligible_orders|length %}
+                        {% with count=page.paginator.count %}
                         {% if count %}
                             <p class="h3 fw-bold mb-0">{{ count|floatformat:"0g" }}</p>
                             <p class="small text-muted mb-0">{% blocktrans count counter=count %}order waits for a rating mail{% plural %}orders wait for a rating mail{% endblocktrans %}</p>
@@ -62,12 +62,32 @@
                             </div>
                         </div>
                         <div class="d-grid gap-2 d-md-flex justify-content-md-start">
-                            <button type="submit" class="btn btn-primary"{% if not eligible_orders %} disabled{% endif %}>
+                            <button type="submit" class="btn btn-primary"{% if not page.paginator.count %} disabled{% endif %}>
                                 <i class="bi bi-send me-2"></i>
                                 {% trans "Send rating mails" %}
                             </button>
                         </div>
                     </form>
+
+                    {% if page.paginator.count %}
+                        <h2 class="h5 mt-4">{% trans "Orders waiting for a rating mail" %}</h2>
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>{% trans "Order" %}</th>
+                                        <th>{% trans "Order date" %}</th>
+                                        <th>{% trans "Customer" %}</th>
+                                        <th>{% trans "E-mail" %}</th>
+                                        <th class="text-end">{% trans "Total" %}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% include "manage/review_mails/_due_orders_rows.html" %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% endif %}
 
                     {% if display_orders_sent %}
                         <hr class="my-4">

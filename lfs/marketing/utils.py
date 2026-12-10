@@ -2,9 +2,10 @@ from datetime import timedelta
 
 from django.conf import settings
 from django.core.cache import cache
+from django.db.models import QuerySet
 from django.utils import timezone
 
-from lfs.marketing.models import Topseller
+from lfs.marketing.models import OrderRatingMail, Topseller
 from lfs.marketing.models import ProductSales
 from lfs.order.models import Order
 from lfs.order.settings import CLOSED
@@ -40,6 +41,12 @@ def get_orders(days=14):
 
     orders = Order.objects.filter(state=CLOSED, state_modified__lte=limit)
     return orders
+
+
+def get_orders_due_for_rating_mail() -> QuerySet[Order]:
+    """Returns the orders the rating mails go to: closed for 14 days and without a rating mail yet, the newest order
+    first."""
+    return get_orders().exclude(pk__in=OrderRatingMail.objects.values("order_id")).order_by("-created", "-pk")
 
 
 def get_topseller(limit=5):

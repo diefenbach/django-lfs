@@ -6,6 +6,7 @@ from django.conf import settings
 from django.contrib.contenttypes.models import ContentType
 from django.contrib.sites.models import Site
 from django.core.mail import EmailMultiAlternatives
+from django.db.models import QuerySet
 from django.template.loader import render_to_string
 from django.utils.translation import gettext_lazy as _
 
@@ -43,17 +44,9 @@ class RatingMailService:
         self.site = "http://%s" % Site.objects.get(id=settings.SITE_ID)
         self.shop = lfs.core.utils.get_default_shop()
 
-    def get_orders_for_rating_mails(self):
-        """Get orders that are eligible for rating mails."""
-        eligible_orders = []
-
-        for order in lfs.marketing.utils.get_orders():
-            try:
-                OrderRatingMail.objects.get(order=order)
-            except OrderRatingMail.DoesNotExist:
-                eligible_orders.append(order)
-
-        return eligible_orders
+    def get_orders_for_rating_mails(self) -> QuerySet[Order]:
+        """Get orders that are eligible for rating mails (lfs.marketing.utils.get_orders_due_for_rating_mail)."""
+        return lfs.marketing.utils.get_orders_due_for_rating_mail()
 
     def generate_email_content(self, order: Order) -> RatingMailContent:
         """Render the text and HTML rating mail of the order.

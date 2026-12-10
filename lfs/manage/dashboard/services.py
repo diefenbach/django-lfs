@@ -21,8 +21,7 @@ from lfs.catalog.models import BackInStockSubscription, Product
 from lfs.catalog import stock
 from lfs.core.templatetags.lfs_seo_tags import variant_name
 from lfs.customer.models import Customer
-from lfs.marketing.models import OrderRatingMail
-from lfs.marketing.utils import get_orders
+from lfs.marketing.utils import get_orders_due_for_rating_mail
 from lfs.order.figures import a_year_earlier, percent_change, revenue_orders
 from lfs.order.models import Order
 import lfs.order.settings
@@ -195,8 +194,7 @@ def get_back_in_stock_waiting(limit: int = 5) -> BackInStockWaiting:
 
 def get_due_rating_mails() -> int:
     """Returns the number of closed orders due for a rating mail that got none yet."""
-    # The orders the rating mail page would send now: due orders without a mail (not "due minus all mails").
-    return get_orders().exclude(pk__in=OrderRatingMail.objects.values("order_id")).count()
+    return get_orders_due_for_rating_mail().count()
 
 
 def _chart_y(revenue: float, best: float) -> int:
