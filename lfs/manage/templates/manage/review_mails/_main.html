@@ -130,13 +130,14 @@ for a rating mail. Also the answer to the send form's htmx request (_sent.html).
                         <tr>
                             <th>{% trans "Order" %}</th>
                             <th>{% trans "Order date" %}</th>
+                            <th>{% trans "Due on" %}</th>
                             <th>{% trans "Customer" %}</th>
                             <th>{% trans "E-mail" %}</th>
                             <th class="text-end">{% trans "Total" %}</th>
                         </tr>
                     </thead>
                     <tbody>
-                        {% include "manage/review_mails/_due_orders_rows.html" %}
+                        {% include "manage/review_mails/_waiting_orders_rows.html" %}
                     </tbody>
                 </table>
             </div>

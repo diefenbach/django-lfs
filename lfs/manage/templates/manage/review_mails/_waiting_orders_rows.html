@@ -1,13 +1,15 @@
 {% load i18n lfs_tags %}
-{% comment %}A page of the rows of the orders due for a rating mail, followed by the loader of the next page
-(manage/snippets/load_more.html).{% endcomment %}
+{% comment %}A page of the rows of the orders waiting for a rating mail, each with the day it becomes due ("now" for
+the due orders, which the send button mails), followed by the loader of the next page (manage/snippets/load_more.html).
+{% endcomment %}
 {% for order in page %}
 <tr>
     <td><a href="{% url 'lfs_manage_order' order.id %}">{{ order.number|default:order.id }}</a></td>
     <td class="text-nowrap">{{ order.created|date:"SHORT_DATETIME_FORMAT" }}</td>
+    <td class="text-nowrap">{% if order.rating_mail_due <= now %}<span class="text-success fw-semibold">{% trans "now" %}</span>{% else %}{{ order.rating_mail_due|date:"SHORT_DATE_FORMAT" }}{% endif %}</td>
     <td>{{ order.customer_firstname }} {{ order.customer_lastname }}</td>
     <td><a href="mailto:{{ order.customer_email }}">{{ order.customer_email }}</a></td>
     <td class="text-end text-nowrap">{{ order.price|currency:request }}</td>
 </tr>
 {% endfor %}
-{% include "manage/snippets/load_more.html" with page=page colspan=5 %}
+{% include "manage/snippets/load_more.html" with page=page colspan=6 %}
