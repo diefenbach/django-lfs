@@ -6257,6 +6257,77 @@ msgstr ""
 "Geben Sie eine URL (https://…), einen Pfad im Shop (/page/…) oder \"mailto:"
 "\" mit einer Adresse ein."
 
+#: catalog/models.py:2421
+msgid "Google attribute"
+msgstr "Google-Merkmal"
+
+#: catalog/models.py:2427
+msgid ""
+"What the values of the property are for Google. Variants differ by it in the "
+"structured data of the product page; without it the property only names the "
+"variant."
+msgstr ""
+"Was die Werte der Eigenschaft für Google sind. In den strukturierten Daten "
+"der Produktseite unterscheiden sich die Varianten danach; ohne Merkmal "
+"benennt die Eigenschaft nur die Variante."
+
+#: catalog/settings.py:113
+msgid "None"
+msgstr "Keins"
+
+#: catalog/settings.py:114
+msgid "Size"
+msgstr "Größe"
+
+#: catalog/settings.py:115
+msgid "Color"
+msgstr "Farbe"
+
+#: catalog/settings.py:116
+msgid "Material"
+msgstr "Material"
+
+#: catalog/settings.py:117
+msgid "Pattern"
+msgstr "Muster"
+
+#: manage/review_mails/views.py:30
+msgid "Rating mails have been sent successfully."
+msgstr "Bewertungsmails wurden versendet."
+
+#: manage/templates/manage/review_mails/review_mails.html:28
+msgid "There are"
+msgstr "Es gibt"
+
+#: manage/templates/manage/review_mails/review_mails.html:28
+msgid "orders eligible for rating mails."
+msgstr "Bestellungen für Bewertungsmails."
+
+#: manage/templates/manage/review_mails/review_mails.html:42
+msgid "The mails will get to the shop notification email adresses"
+msgstr ""
+"Die E-Mails werden zu den Benachrichtigungsadressen des Shops versendet"
+
+#: manage/templates/manage/review_mails/review_mails.html:54
+msgid "Send copy"
+msgstr "Kopie versenden"
+
+#: manage/templates/manage/review_mails/review_mails.html:54
+msgid ""
+"The mails will also send to the shop notification email adresses (if not in "
+"test mode)"
+msgstr ""
+"Die E-Mails werden zusätzlich zu den Benachrichtigungsadressen des Shops "
+"versendet (wenn nicht im Test-Modus)"
+
+#: manage/templates/manage/review_mails/review_mails.html:62
+msgid "Send rating mails"
+msgstr "Bewertungsmails versenden"
+
+#: manage/templates/manage/review_mails/review_mails.html:69
+msgid "No orders are currently eligible for rating mails."
+msgstr "Zurzeit gibt es keine Bestellungen für Bewertungsmails."
+
 #~ msgid "Delivery Time"
 #~ msgstr "Lieferzeit"
 
