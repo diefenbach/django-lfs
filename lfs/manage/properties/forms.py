@@ -25,6 +25,7 @@ class PropertyDataForm(CheckboxClassMixin, ModelForm):
             "unit",
             "type",
             "variants",
+            "google_aspect",
             "filterable",
             "configurable",
             "required",

@@ -106,6 +106,17 @@ PROPERTY_FIELD_CHOICES = (
     (PROPERTY_SELECT_FIELD, _("Select field")),
 )
 
+# What a property's values are to Google: the schema.org property a ProductGroup's variants differ by (variesBy).
+# Only the ones Google supports there and LFS can state as plain text on a variant; suggestedAge and suggestedGender
+# would need an audience with fixed values.
+PROPERTY_GOOGLE_ASPECT_CHOICES = (
+    ("", _("None")),
+    ("size", _("Size")),
+    ("color", _("Color")),
+    ("material", _("Material")),
+    ("pattern", _("Pattern")),
+)
+
 PROPERTY_STEP_TYPE_AUTOMATIC = 1
 PROPERTY_STEP_TYPE_FIXED_STEP = 2
 PROPERTY_STEP_TYPE_MANUAL_STEPS = 3

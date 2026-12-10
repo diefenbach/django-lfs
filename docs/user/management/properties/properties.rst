@@ -71,6 +71,12 @@ Unit
 For Variants
     If checked, the property can be used to create variants. Only select fields can be used for variants.
 
+Google attribute
+    What the values of the property are for Google: ``Size``, ``Color``, ``Material``, ``Pattern`` or ``None``. LFS
+    writes the structured data (schema.org) of a product with variants with it: Google learns that the variants differ
+    by size, colour, material or pattern, and the value of each variant. A property with ``None`` only names the
+    variant there. The title does not matter, so a property titled ``Abmessung (B x H)`` can be a size.
+
 Filterable
     If checked, the property is offered in the filter of the shop.
 

@@ -44,6 +44,12 @@ Upgrading from 1.14.0 to 1.15.0
    :ref:`how_to_add_a_shop_tab`). The pages with a list on the left use ``col-12 col-md-3`` and ``col-12 col-md-9``;
    an override that still uses ``col-3`` and ``col-9`` keeps the list beside the content on a phone.
 
+#. Who writes a review now gets a thank-you mail from the shop's sender address, with a link to the product and, if
+   reviews are moderated, the note that the review appears after a check; it goes only to reviewers who entered an
+   e-mail address or are logged in. A shop with its own mail templates can adapt the new
+   ``lfs/mail/review_thanks_mail.html`` and ``review_thanks_mail.txt``; the subject is "Thank you for your review of
+   <product>".
+
 #. The management has a dark mode (``data-bs-theme="dark"`` on ``<html>``, see :ref:`colour_modes`). A template of
    an add-on or a shop that sets light colours itself (``bg-white``, ``bg-light``, ``text-dark``, ``table-light``,
    ``#fff``, ``#f8f9fa`` ...) shows a light box on the dark page. LFS keeps ``bg-white``, ``bg-light``,
@@ -51,6 +57,14 @@ Upgrading from 1.14.0 to 1.15.0
    ``bg-body``, ``bg-body-tertiary``, ``text-body`` and Bootstrap's CSS variables (``var(--bs-body-bg)``,
    ``var(--bs-border-color)``, ``var(--bs-secondary-color)`` ...) instead, which suit both modes. Text editors
    (TinyMCE) of add-ons get the dark skin without a change.
+
+#. Which property of a variant is its size, colour or material in the structured data of a product page (schema.org
+   ``variesBy``) is no longer guessed from the property's title but set in its new field ``Google attribute`` (see
+   :ref:`properties_management_data`). The migration ``catalog.0022_prefill_property_google_aspect`` sets it once
+   from the title by the keywords LFS used so far, and also makes titles with "Abmessung" a size, so the structured
+   data stay as they were. Check the field of your variant properties after the upgrade. ``VARIANT_ASPECTS`` and
+   ``variant_aspect`` of ``lfs.core.templatetags.lfs_seo_tags`` are gone; ``Product.get_variant_properties()`` gives
+   each property's ``google_aspect``.
 
 Upgrading from 1.13.0 to 1.14.0
 ===============================

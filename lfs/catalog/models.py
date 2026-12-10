@@ -41,6 +41,7 @@ from lfs.catalog.settings import DELIVERY_TIME_UNIT_DAYS
 from lfs.catalog.settings import DELIVERY_TIME_UNIT_WEEKS
 from lfs.catalog.settings import DELIVERY_TIME_UNIT_MONTHS
 from lfs.catalog.settings import PROPERTY_FIELD_CHOICES
+from lfs.catalog.settings import PROPERTY_GOOGLE_ASPECT_CHOICES
 from lfs.catalog.settings import PROPERTY_NUMBER_FIELD
 from lfs.catalog.settings import PROPERTY_SELECT_FIELD
 from lfs.catalog.settings import PROPERTY_TEXT_FIELD
@@ -1286,6 +1287,7 @@ class Product(models.Model):
                     "title": ppv.property.title,
                     "value": value,
                     "unit": ppv.property.unit,
+                    "google_aspect": ppv.property.google_aspect,
                     "property_group": ppv.property_group,
                     "property_group_id": ppv.property_group_id if ppv.property_group else 0,
                 }
@@ -2387,6 +2389,10 @@ class Property(models.Model):
         if True the option price is added to the product price (for select
         field)
 
+    google_aspect
+        The schema.org property its values are to Google (size, color, ...), by which the variants of a product
+        differ in the structured data (``variesBy``); empty for none.
+
     """
 
     name = models.CharField(_("Name"), max_length=100)
@@ -2412,6 +2418,17 @@ class Property(models.Model):
     price = models.FloatField(_("Price"), blank=True, null=True)
     display_price = models.BooleanField(_("Display price"), default=True)
     add_price = models.BooleanField(_("Add price"), default=True)
+    google_aspect = models.CharField(
+        _("Google attribute"),
+        max_length=20,
+        blank=True,
+        default="",
+        choices=PROPERTY_GOOGLE_ASPECT_CHOICES,
+        help_text=_(
+            "What the values of the property are for Google. Variants differ by it in the structured data of the "
+            "product page; without it the property only names the variant."
+        ),
+    )
 
     # Number input field
     unit_min = models.FloatField(_("Min"), blank=True, null=True)

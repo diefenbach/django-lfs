@@ -38,9 +38,16 @@ Added
 * Management: the stock filter of the product list and of the product pages has ``Low stock``: the products of the
   dashboard tile "Low stock", up to the threshold the manager set there (a product with variants once for its
   variants). The tile and the filter share the rule ``lfs.catalog.stock.low_stock(threshold)``.
+* Shop: who writes a review gets a thank-you mail with a link to the product, sent from the shop's sender address in
+  the shop's mail layout; if reviews are moderated, it says that the review appears after a check. It goes only to
+  reviewers with an e-mail address (entered in the form, or of their account).
 
 Changed
 
+* Properties have a "Google attribute" (size, colour, material, pattern or none) that decides how their values of a
+  variant appear in the structured data of the product page (schema.org ``variesBy``), instead of keywords in the
+  property's title. A migration sets it from the title as before, and "Abmessung" now counts as a size; see the
+  upgrade notes.
 * Dashboard: every tile whose figures come from a list of the management has a footer that leads to it (orders,
   open orders, reviews, ...), and the card footers of the management are tinted. Every tile fits a single row at any
   width: lists show as many entries as fit (also the open orders, the greeting's tasks and the products waited for),
