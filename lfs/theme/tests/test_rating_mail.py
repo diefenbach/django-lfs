@@ -47,7 +47,7 @@ def test_rating_mail_links_to_the_review_form_on_the_shops_domain(manager, setti
     manager.post(reverse("lfs_send_rating_mails"))
 
     [message] = mail.outbox
-    url = "http://shop.example" + reverse("reviews_add", args=[ContentType.objects.get_for_model(Product).id, lamp.id])
+    url = "https://shop.example" + reverse("reviews_add", args=[ContentType.objects.get_for_model(Product).id, lamp.id])
     assert f"Lamp: {url}" in message.body
     assert f'href="{url}"' in message.alternatives[0][0]
 
@@ -116,7 +116,7 @@ def test_rating_mail_shows_the_product_image(manager, settings, tmp_path):
 
     [message] = mail.outbox
     html = message.alternatives[0][0]
-    assert f'<img src="http://shop.example{lamp.get_image().image.url_100x100}" alt="Lamp"' in html
+    assert f'<img src="https://shop.example{lamp.get_image().image.url_100x100}" alt="Lamp"' in html
     assert 'alt="Chair"' not in html
 
 

@@ -195,7 +195,7 @@ def send_review_added(review):
     html = render_to_string(
         "lfs/mail/review_added_mail.html",
         {
-            "site": "http://%s" % Site.objects.first(),
+            "site": f"https://{Site.objects.get_current().domain}",
             "review": review,
             "product": product,
         },
@@ -222,7 +222,7 @@ def send_review_thanks(review: "Review") -> None:
 
     subject = _("Thank you for your review of %(product)s") % {"product": product.get_name()}
     context = {
-        "site": "http://%s" % Site.objects.first(),
+        "site": f"https://{Site.objects.get_current().domain}",
         "shop": shop,
         "review": review,
         "product": product,

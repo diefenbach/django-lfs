@@ -11,6 +11,11 @@ Changed
   image (empty without one); themes that override the templates can show it. In German "Sie" is capitalised in the
   heading.
 
+Fixed
+
+* The rating mail, the thank-you mail for a review and the shop's mail about a new review link to the shop with https
+  instead of http.
+
 1.15.0 (2026-12-10)
 ===================
 

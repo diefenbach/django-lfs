@@ -49,6 +49,16 @@ msgstr ""
 "überschreiben, können es anzeigen. Auf Deutsch ist „Sie“ in der "
 "Überschrift großgeschrieben."
 
+msgid "Fixed"
+msgstr "Behoben"
+
+msgid ""
+"The rating mail, the thank-you mail for a review and the shop's mail "
+"about a new review link to the shop with https instead of http."
+msgstr ""
+"Die Bewertungsmail, die Dankesmail für eine Bewertung und die Mail an den "
+"Shop über eine neue Bewertung verlinken den Shop mit https statt http."
+
 msgid "1.15.0 (2026-12-10)"
 msgstr "1.15.0 (2026-12-10)"
 
@@ -477,9 +487,6 @@ msgstr ""
 "des Slide-Textes wird als Button in der dunklen Akzentfarbe angezeigt, "
 "lesbar in jeder Theme-Farbe. Die Pfeile, Punkte und Slides sind für "
 "Screenreader in der Sprache des Shops beschriftet."
-
-msgid "Fixed"
-msgstr "Behoben"
 
 msgid ""
 "Management: the Data tab of a product shows the price unit again. It was "

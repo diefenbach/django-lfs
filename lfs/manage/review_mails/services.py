@@ -2,7 +2,6 @@ import logging
 from typing import TypedDict
 
 # django imports
-from django.conf import settings
 from django.contrib.contenttypes.models import ContentType
 from django.contrib.sites.models import Site
 from django.core.mail import EmailMultiAlternatives
@@ -42,7 +41,7 @@ class RatingMailService:
     def __init__(self, request=None):
         self.request = request
         self.ctype = ContentType.objects.get_for_model(Product)
-        self.site = "http://%s" % Site.objects.get(id=settings.SITE_ID)
+        self.site = f"https://{Site.objects.get_current().domain}"
         self.shop = lfs.core.utils.get_default_shop()
 
     def get_orders_for_rating_mails(self) -> QuerySet[Order]:
