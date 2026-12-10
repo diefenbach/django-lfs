@@ -17,7 +17,8 @@ Upgrading from 1.14.0 to 1.15.0
    form links to it, or uncheck ``Back-in-stock notifications`` there (:ref:`preferences_shop`). Run ``migrate`` for
    the new table and the two new fields of the shop; the shop does not need to change ``INSTALLED_APPS`` or its URLs.
    Add ``cleanup_back_in_stock`` to your cron jobs, or run ``lfs_cleanup``, which includes it, to delete the
-   notifications that were never confirmed (:ref:`management_commands`). A theme that overrides
+   notifications that were never confirmed within 7 days and those notified more than 30 days ago
+   (:ref:`management_commands`); state these periods in your privacy policy. A theme that overrides
    ``lfs/catalog/products/product_inline.html`` shows the form only if it includes
    ``lfs/catalog/back_in_stock/form.html`` where the product shows no cart button, inside the product form, and
    loads the default theme's ``product.js`` or its own script for it; without a script the form still works through

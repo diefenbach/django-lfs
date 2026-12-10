@@ -47,7 +47,8 @@ cleanup_carts
 
 cleanup_back_in_stock
     Removes :ref:`back-in-stock notifications <back_in_stock_management>` that the customer did not confirm within 7
-    days. Confirmed notifications stay until their product is deliverable again or they are deleted. A crontab entry
+    days, and notified ones 30 days after their back-in-stock mail. Confirmed notifications stay until their product
+    is deliverable again or they are deleted. A crontab entry
     that runs all cleanup commands every night at 3 o'clock::
 
         0 3 * * * cd /path/to/shop && python manage.py lfs_cleanup

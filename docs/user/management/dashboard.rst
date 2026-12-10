@@ -223,7 +223,7 @@ Low stock
 
 Waiting for products
     In one row over the whole width: the number of confirmed :doc:`back-in-stock notifications
-    <marketing/back_in_stock>` and the 5 products the most customers wait for, each with its number; products with
+    <marketing/back_in_stock>` that wait for their mail and the 5 products the most customers wait for, each with its number; products with
     the same number are ordered by name. Click a product to open it, ``Show notifications`` for the list of all
     notifications.
 
