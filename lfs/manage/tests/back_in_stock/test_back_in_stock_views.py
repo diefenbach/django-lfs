@@ -104,3 +104,98 @@ def test_users_without_the_manage_permission_see_and_delete_nothing(client, regu
     assert [r.status_code for r in responses] == [403, 403, 403]
     assert all("jane@example.com" not in r.content.decode() for r in responses)
     assert BackInStockSubscription.objects.filter(pk=s.pk).exists()
+
+
+APPLY = reverse("lfs_manage_apply_back_in_stock_filters")
+RESET = reverse("lfs_manage_reset_back_in_stock_filters")
+
+
+def listed(response) -> list[str]:
+    return [s.email for s in response.context["page"]]
+
+
+@pytest.fixture
+def three_states() -> None:
+    """One subscription in each state: waiting (confirmed), unconfirmed and notified."""
+    lamp = Product.objects.create(name="Lamp", slug="lamp")
+    vase = Product.objects.create(name="Vase", slug="vase")
+    subscription(lamp, "waiting@example.com", days_ago=3, confirmed=True)
+    subscription(vase, "unconfirmed@example.com", days_ago=2, confirmed=False)
+    notified = subscription(vase, "notified@example.com", days_ago=1, confirmed=True)
+    BackInStockSubscription.objects.filter(pk=notified.pk).update(notified=timezone.now())
+
+
+@pytest.mark.parametrize(
+    "status, emails",
+    [
+        ("waiting", ["waiting@example.com"]),
+        ("unconfirmed", ["unconfirmed@example.com"]),
+        ("notified", ["notified@example.com"]),
+        ("", ["notified@example.com", "unconfirmed@example.com", "waiting@example.com"]),
+    ],
+)
+def test_the_status_filter_lists_only_subscriptions_in_that_state(manager, three_states, status, emails):
+    response = manager.post(APPLY, {"status": status}, follow=True)
+
+    assert listed(response) == emails
+
+
+def test_the_search_finds_the_product_name_and_the_address(manager, three_states):
+    assert listed(manager.post(APPLY, {"search": "lAmP"}, follow=True)) == ["waiting@example.com"]
+    assert listed(manager.post(APPLY, {"search": "unconfirmed@"}, follow=True)) == ["unconfirmed@example.com"]
+
+
+def test_the_search_finds_a_variant_by_its_parents_name(manager):
+    shirt = Product.objects.create(name="Shirt", slug="shirt", sub_type="1")
+    red = Product.objects.create(name="", slug="shirt-red", parent=shirt, sub_type="2")
+    subscription(red, "jane@example.com", days_ago=1, confirmed=True)
+    subscription(Product.objects.create(name="Lamp", slug="lamp"), "john@example.com", days_ago=1, confirmed=True)
+
+    assert listed(manager.post(APPLY, {"search": "shirt"}, follow=True)) == ["jane@example.com"]
+
+
+def test_the_filter_stays_until_it_is_reset(manager, three_states):
+    manager.post(APPLY, {"status": "waiting"})
+
+    kept = manager.get(LIST)
+    assert listed(kept) == ["waiting@example.com"]
+    assert 'value="waiting" selected' in kept.content.decode()
+
+    response = manager.get(RESET, follow=True)
+    assert len(listed(response)) == 3
+
+
+def test_says_so_when_nothing_matches_the_filter(manager, three_states):
+    html = manager.post(APPLY, {"search": "nobody"}, follow=True).content.decode()
+
+    assert "No notification matches the filter." in html
+    assert "No customer waits for a product." not in html
+
+
+def test_an_invalid_filter_keeps_the_previous_one(manager, three_states):
+    manager.post(APPLY, {"status": "waiting"})
+
+    response = manager.post(APPLY, {"status": "bogus", "search": "x" * 101}, follow=True)
+
+    assert listed(response) == ["waiting@example.com"]
+
+
+@pytest.mark.parametrize(
+    "on, shown", [(True, "Products that are not deliverable show the form."), (False, "no mail goes out")]
+)
+def test_shows_whether_the_notifications_are_switched_on_and_links_the_setting(manager, shop, on, shown):
+    shop.back_in_stock_notifications = on
+    shop.save()
+
+    html = manager.get(LIST).content.decode()
+
+    assert shown in html
+    assert f'href="{reverse("lfs_manage_shop_data")}"' in html
+
+
+def test_users_without_the_manage_permission_cannot_filter(client, regular_user, shop):
+    client.force_login(regular_user)
+
+    assert client.post(APPLY, {"status": "waiting"}).status_code == 403
+    assert client.get(RESET).status_code == 403
+    assert "back-in-stock-filters" not in client.session

@@ -4,46 +4,94 @@
 {% block help_link %}user/management/marketing/back_in_stock.html{% endblock %}
 
 {% block content %}
-    <div class="lfs-back-in-stock p-4">
-        {% if page.paginator.count %}
-            <div class="card shadow" style="height: calc(100vh - 170px);">
-                <div class="card-header bg-primary-subtle">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <h2 class="h4 mb-0">
-                            <i class="bi bi-bell me-2"></i>{% trans 'Back-in-stock notifications' %}
-                        </h2>
-                        {% include "manage/snippets/list_count.html" with count=page.paginator.count %}
+    <div class="lfs-back-in-stock">
+        <div class="row">
+            <aside class="col-12 col-md-3 bg-body border-end p-4">
+                <div class="card shadow mb-3">
+                    <div class="card-header bg-primary-subtle p-2">
+                        <h6 class="card-title mb-0">
+                            <i class="bi bi-funnel me-1"></i>{% trans "Filter" %}
+                        </h6>
+                    </div>
+                    <div class="card-body py-2">
+                        <form method="post" action="{% url 'lfs_manage_apply_back_in_stock_filters' %}">
+                            {% csrf_token %}
+                            <div class="mb-2">{{ filter_form.search }}</div>
+                            <div class="mb-2">{{ filter_form.status }}</div>
+                            <div class="btn-group d-flex mt-2">
+                                <button type="submit" class="btn btn-primary btn-sm">
+                                    <i class="bi bi-check-circle me-1"></i>{% trans "Apply" %}
+                                </button>
+                                <a href="{% url 'lfs_manage_reset_back_in_stock_filters' %}" class="btn btn-outline-secondary btn-sm">
+                                    <i class="bi bi-arrow-clockwise me-1"></i>{% trans "Reset" %}
+                                </a>
+                            </div>
+                        </form>
                     </div>
                 </div>
-                <div class="card-body overflow-y-auto">
-                    <div class="table-responsive">
-                        <table class="table table-striped table-hover mb-0">
-                            <thead>
-                                <tr>
-                                    <th>{% trans "Product" %}</th>
-                                    <th>{% trans "E-mail" %}</th>
-                                    <th>{% trans "Created" %}</th>
-                                    <th>{% trans "Confirmed" %}</th>
-                                    <th>{% trans "Notified" %}</th>
-                                    <th class="text-center">{% trans "Actions" %}</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {% include "manage/back_in_stock/_back_in_stock_rows.html" %}
-                            </tbody>
-                        </table>
+                <div class="card shadow mb-3">
+                    <div class="card-header bg-primary-subtle p-2">
+                        <h6 class="card-title mb-0">
+                            <i class="bi bi-toggles me-1"></i>{% trans "Back-in-stock notifications" %}
+                        </h6>
+                    </div>
+                    <div class="card-body py-2 small">
+                        {% if notifications_on %}
+                            <p class="mb-2"><span class="badge text-bg-success">{% trans "On" %}</span> {% trans "Products that are not deliverable show the form." %}</p>
+                        {% else %}
+                            <p class="mb-2"><span class="badge text-bg-secondary">{% trans "Off" %}</span> {% trans "Products show no form and no mail goes out." %}</p>
+                        {% endif %}
+                        <a href="{% url 'lfs_manage_shop_data' %}">{% trans "Shop settings" %}</a>
                     </div>
                 </div>
-            </div>
-        {% else %}
-            <div class="card">
-                <div class="card-body text-center py-5">
-                    <i class="bi bi-bell-slash display-1 text-muted"></i>
-                    <h3 class="h4 mt-3">{% trans "No customer waits for a product." %}</h3>
-                    <p class="text-muted mb-0">{% trans "Customers who ask to be notified when a product is deliverable again appear here." %}</p>
-                </div>
-            </div>
-        {% endif %}
+            </aside>
+
+            <main class="col p-4">
+                {% if page.paginator.count %}
+                    <div class="card shadow" style="height: calc(100vh - 170px);">
+                        <div class="card-header bg-primary-subtle">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h2 class="h4 mb-0">
+                                    <i class="bi bi-bell me-2"></i>{% trans 'Back-in-stock notifications' %}
+                                </h2>
+                                {% include "manage/snippets/list_count.html" with count=page.paginator.count %}
+                            </div>
+                        </div>
+                        <div class="card-body overflow-y-auto">
+                            <div class="table-responsive">
+                                <table class="table table-striped table-hover mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>{% trans "Product" %}</th>
+                                            <th>{% trans "E-mail" %}</th>
+                                            <th>{% trans "Created" %}</th>
+                                            <th>{% trans "Confirmed" %}</th>
+                                            <th>{% trans "Notified" %}</th>
+                                            <th class="text-center">{% trans "Actions" %}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% include "manage/back_in_stock/_back_in_stock_rows.html" %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="card">
+                        <div class="card-body text-center py-5">
+                            <i class="bi bi-bell-slash display-1 text-muted"></i>
+                            {% if filtered %}
+                                <h3 class="h4 mt-3">{% trans "No notification matches the filter." %}</h3>
+                            {% else %}
+                                <h3 class="h4 mt-3">{% trans "No customer waits for a product." %}</h3>
+                                <p class="text-muted mb-0">{% trans "Customers who ask to be notified when a product is deliverable again appear here." %}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endif %}
+            </main>
+        </div>
     </div>
 
     {% include 'manage/snippets/modals/modal-lg.html' %}
