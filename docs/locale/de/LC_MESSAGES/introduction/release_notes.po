@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-lfs 1.11\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 15:33+0100\n"
+"POT-Creation-Date: 2026-12-10 15:50+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: django-lfs\n"
 "Language: de\n"
@@ -28,8 +28,8 @@ msgstr ""
 "Alle Änderungen jeder LFS-Version, die neueste zuerst. Was beim "
 "Aktualisieren zu tun ist, steht in den :doc:`upgrade_notes`."
 
-msgid "1.15.0 (unreleased)"
-msgstr "1.15.0 (unveröffentlicht)"
+msgid "1.15.0 (2026-12-10)"
+msgstr "1.15.0 (2026-12-10)"
 
 msgid "Added"
 msgstr "Hinzugefügt"
@@ -5103,4 +5103,7 @@ msgstr "0.5.0 beta 1 (2009-12-27)"
 
 msgid "First public beta release"
 msgstr "Erste öffentliche Beta-Version"
+
+#~ msgid "1.15.0 (unreleased)"
+#~ msgstr "1.15.0 (unveröffentlicht)"
 
