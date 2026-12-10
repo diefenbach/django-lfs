@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 10:02+0100\n"
+"POT-Creation-Date: 2026-12-10 10:12+0100\n"
 "PO-Revision-Date: 2009-02-22 07:20+0100\n"
 "Last-Translator: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -206,23 +206,23 @@ msgstr ""
 msgid "Please choose a valid %(name)s."
 msgstr "Bitte wählen Sie für %(name)s eine gültige Option."
 
-#: catalog/back_in_stock_views.py:49
+#: catalog/back_in_stock_views.py:50
 msgid "Back-in-stock notifications are not available."
 msgstr "Benachrichtigungen bei Lieferbarkeit sind nicht verfügbar."
 
-#: catalog/back_in_stock_views.py:52
+#: catalog/back_in_stock_views.py:53
 msgid "The product does not exist."
 msgstr "Das Produkt existiert nicht."
 
-#: catalog/back_in_stock_views.py:57
+#: catalog/back_in_stock_views.py:58
 msgid "Please enter a valid e-mail address."
 msgstr "Bitte geben Sie eine gültige E-Mail-Adresse ein."
 
-#: catalog/back_in_stock_views.py:59
+#: catalog/back_in_stock_views.py:60
 msgid "This product is deliverable."
 msgstr "Dieses Produkt ist lieferbar."
 
-#: catalog/back_in_stock_views.py:67
+#: catalog/back_in_stock_views.py:68
 msgid ""
 "Almost done: please confirm your address with the link in the e-mail we have "
 "just sent you."

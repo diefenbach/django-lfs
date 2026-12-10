@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 10:02+0100\n"
+"POT-Creation-Date: 2026-12-10 10:12+0100\n"
 "PO-Revision-Date: 2011-03-30 09:35+0100\n"
 "Last-Translator: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -249,6 +249,21 @@ msgstr "zzgl. Versandkosten"
 msgid "Your Cart is empty"
 msgstr "Ihr Warenkorb ist leer"
 
+#: templates/lfs/catalog/back_in_stock/confirm.html:3
+#: templates/lfs/catalog/back_in_stock/confirm.html:6
+#: templates/lfs/mail/back_in_stock_confirm_mail.html:8
+msgid "Confirm the notification"
+msgstr "Benachrichtigung bestätigen"
+
+#: templates/lfs/catalog/back_in_stock/confirm.html:8
+#, python-format
+msgid "Get one e-mail as soon as %(name)s is deliverable again."
+msgstr "Erhalten Sie eine E-Mail, sobald %(name)s wieder lieferbar ist."
+
+#: templates/lfs/catalog/back_in_stock/confirm.html:13
+msgid "Confirm"
+msgstr "Bestätigen"
+
 #: templates/lfs/catalog/back_in_stock/confirmed.html:3
 msgid "Notification confirmed"
 msgstr "Benachrichtigung bestätigt"
@@ -275,6 +290,8 @@ msgid "Changed your mind?"
 msgstr "Anders überlegt?"
 
 #: templates/lfs/catalog/back_in_stock/confirmed.html:13
+#: templates/lfs/catalog/back_in_stock/unsubscribe.html:3
+#: templates/lfs/catalog/back_in_stock/unsubscribe.html:7
 #: templates/lfs/mail/back_in_stock_confirm_mail.html:14
 msgid "Cancel the notification"
 msgstr "Benachrichtigung abbestellen"
@@ -307,6 +324,16 @@ msgstr ""
 #: templates/lfs/catalog/back_in_stock/form.html:21
 msgid "Privacy policy"
 msgstr "Datenschutzerklärung"
+
+#: templates/lfs/catalog/back_in_stock/unsubscribe.html:8
+msgid ""
+"You will not get a notification, and your e-mail address will be deleted."
+msgstr ""
+"Sie erhalten keine Benachrichtigung, und Ihre E-Mail-Adresse wird gelöscht."
+
+#: templates/lfs/catalog/back_in_stock/unsubscribe.html:11
+msgid "Unsubscribe"
+msgstr "Abmelden"
 
 #: templates/lfs/catalog/back_in_stock/unsubscribed.html:3
 #: templates/lfs/catalog/back_in_stock/unsubscribed.html:6
@@ -976,10 +1003,6 @@ msgid "You asked to be notified when %(name)s is deliverable again."
 msgstr ""
 "Sie möchten benachrichtigt werden, sobald %(name)s wieder lieferbar ist."
 
-#: templates/lfs/mail/back_in_stock_confirm_mail.html:8
-msgid "Confirm the notification"
-msgstr "Benachrichtigung bestätigen"
-
 #: templates/lfs/mail/back_in_stock_confirm_mail.html:11
 #: templates/lfs/mail/back_in_stock_confirm_mail.txt:6
 msgid ""
@@ -990,12 +1013,14 @@ msgstr ""
 "schreiben Ihnen nicht wieder."
 
 #: templates/lfs/mail/back_in_stock_confirm_mail.txt:3
-msgid "Please confirm with this link:"
-msgstr "Bitte bestätigen Sie mit diesem Link:"
+msgid "Open this link and confirm the notification there:"
+msgstr "Öffnen Sie diesen Link und bestätigen Sie dort die Benachrichtigung:"
 
 #: templates/lfs/mail/back_in_stock_confirm_mail.txt:8
-msgid "Cancel the notification:"
-msgstr "Benachrichtigung abbestellen:"
+msgid "Changed your mind? Open this link to cancel the notification:"
+msgstr ""
+"Anders überlegt? Öffnen Sie diesen Link, um die Benachrichtigung "
+"abzubestellen:"
 
 #: templates/lfs/mail/back_in_stock_mail.html:5
 #: templates/lfs/mail/back_in_stock_mail.txt:1
