@@ -11,6 +11,7 @@ import pytest
 from django.contrib.auth.models import User
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.formats import date_format
 from reviews.models import Review
 
 from lfs.addresses.models import Address
@@ -185,6 +186,30 @@ def test_counts_the_orders_due_for_a_rating_mail(manager):
 
     assert tile(response, "due-rating-mails")["count"] == 1
     assert f'href="{reverse("lfs_manage_rating_mails")}"' in response.content.decode()
+
+
+def mailed_at(sent: datetime.datetime) -> None:
+    mail = OrderRatingMail.objects.create(order=order(CLOSED, closed_days_ago=20))
+    OrderRatingMail.objects.filter(pk=mail.pk).update(send_date=sent)
+
+
+def test_the_rating_mails_tile_shows_the_mails_sent_today_in_the_shops_time_zone_and_the_last_sending(manager):
+    mailed_at(local(2026, 12, 5, 23, 50))  # yesterday
+    mailed_at(local(2026, 12, 6, 0, 30))  # today in Berlin, still yesterday in UTC
+    mailed_at(local(2026, 12, 6, 10, 0))
+
+    response = get(manager)
+
+    assert tile(response, "due-rating-mails")["sent"] == {"today": 2, "last": local(2026, 12, 6, 10, 0)}
+    section = response.content.decode().split('<section id="due-rating-mails"')[1].split("</section>")[0]
+    assert f'href="{reverse("lfs_manage_rating_mails")}?tab=sent">sent today: 2</a>' in section
+    assert f"last sent: {date_format(local(2026, 12, 6, 10, 0), 'SHORT_DATETIME_FORMAT')}" in section
+
+
+def test_the_rating_mails_tile_says_nothing_of_sent_mails_before_the_first_one(manager):
+    section = get(manager).content.decode().split('<section id="due-rating-mails"')[1].split("</section>")[0]
+
+    assert "sent today" not in section and "last sent" not in section
 
 
 def customer(username: str | None, joined: datetime.datetime | None = None) -> Customer:
@@ -649,9 +674,9 @@ def test_needs_few_queries_however_many_orders_there_are(manager, admin_user, dj
         review(lamp, 5, True, local(2026, 12, 1, 9, i))
 
     # One query per figure tile (computed only when shown; two for the reviews and their products, two for the low
-    # stock and its threshold, two for the back-in-stock notifications and the products waited for), plus the user's
-    # dashboard settings, session and shop.
-    with django_assert_max_num_queries(31):  # the greeting counts the tasks again and reads the shop and its country
+    # stock and its threshold, two for the back-in-stock notifications and the products waited for, two for the due
+    # and the sent rating mails), plus the user's dashboard settings, session and shop.
+    with django_assert_max_num_queries(32):  # the greeting counts the tasks again and reads the shop and its country
         get(manager)
 
 

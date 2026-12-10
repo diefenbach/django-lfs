@@ -10,7 +10,7 @@ import datetime
 from typing import Literal, TypedDict
 
 from django.contrib.contenttypes.models import ContentType
-from django.db.models import Count, Q, QuerySet, Sum
+from django.db.models import Count, Max, Q, QuerySet, Sum
 from django.db.models.functions import TruncDate, TruncMonth
 from django.utils import timezone
 from django.utils.translation import gettext as _
@@ -21,6 +21,7 @@ from lfs.catalog.models import BackInStockSubscription, Product
 from lfs.catalog import stock
 from lfs.core.templatetags.lfs_seo_tags import variant_name
 from lfs.customer.models import Customer
+from lfs.marketing.models import OrderRatingMail
 from lfs.marketing.utils import get_orders_due_for_rating_mail
 from lfs.order.figures import a_year_earlier, percent_change, revenue_orders
 from lfs.order.models import Order
@@ -190,6 +191,22 @@ def get_back_in_stock_waiting(limit: int = 5) -> BackInStockWaiting:
             for row in top
         ],
     }
+
+
+class SentRatingMails(TypedDict):
+    """How many rating mails went out today (in the shop's time zone) and when the last one went out (None if
+    never)."""
+
+    today: int
+    last: datetime.datetime | None
+
+
+def get_sent_rating_mails() -> SentRatingMails:
+    """Returns the rating mails sent today and the time of the last one."""
+    start_of_today = timezone.localtime().replace(hour=0, minute=0, second=0, microsecond=0)
+    return OrderRatingMail.objects.aggregate(
+        today=Count("pk", filter=Q(send_date__gte=start_of_today)), last=Max("send_date")
+    )  # type: ignore[return-value]
 
 
 def get_due_rating_mails() -> int:

@@ -73,7 +73,7 @@ def _out_of_stock(request: HttpRequest) -> Mapping[str, object]:
 
 
 def _due_rating_mails(request: HttpRequest) -> Mapping[str, object]:
-    return {"count": services.get_due_rating_mails()}
+    return {"count": services.get_due_rating_mails(), "sent": services.get_sent_rating_mails()}
 
 
 def _so_far(period: Literal["today", "month", "year"]) -> tuple[datetime.date, datetime.date, datetime.datetime]:
