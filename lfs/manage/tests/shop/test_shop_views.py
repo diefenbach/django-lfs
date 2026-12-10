@@ -14,6 +14,7 @@ from PIL import Image
 from lfs.catalog.models import Category, Product, StaticBlock
 from lfs.core.models import Country, Shop
 from lfs.core.utils import get_default_shop
+from lfs.order.settings import CLOSED, ORDER_STATES, SENT
 from lfs_order_numbers.models import OrderNumberGenerator
 
 pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("media_root")]
@@ -139,6 +140,20 @@ class TestData:
         manager.post(self.URL, data | {"rating_mail_delay": "7", "rating_mail_max_age": "30"})
 
         assert (shop().rating_mail_delay, shop().rating_mail_max_age) == (7, 30)
+
+    def test_chooses_the_order_states_that_get_a_rating_mail(self, manager):
+        response = manager.get(self.URL)
+        boxes = checkboxes(response.content.decode(), "rating_mail_states")
+        assert [re.search(r'value="(\d+)"', b).group(1) for b in boxes if "checked" in b] == [str(CLOSED)]  # default
+        assert {re.search(r'value="(\d+)"', b).group(1) for b in boxes} == {str(s) for s, _name in ORDER_STATES}
+
+        manager.post(self.URL, form_data(response) | {"rating_mail_states": [str(SENT), str(CLOSED)]})
+        assert sorted(shop().rating_mail_states) == sorted([SENT, CLOSED])
+
+        data = form_data(manager.get(self.URL))
+        del data["rating_mail_states"]  # the browser sends nothing when no box is checked
+        manager.post(self.URL, data)
+        assert shop().rating_mail_states == []
 
     @pytest.mark.parametrize("delay, max_age", [("30", "30"), ("40", "30"), ("-1", "30"), ("", "30")])
     def test_refuses_a_rating_mail_age_that_would_never_mail_an_order(self, manager, delay, max_age):

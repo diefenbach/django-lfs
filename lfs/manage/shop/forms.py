@@ -6,6 +6,7 @@ from crispy_forms.helper import FormHelper
 from crispy_forms.layout import Field, Fieldset, Layout
 
 from lfs.core.models import Shop
+from lfs.order.settings import ORDER_STATES
 from lfs.manage.static_blocks.forms import setup_static_block_field
 
 
@@ -16,6 +17,15 @@ class ShopDataForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
 
         self.fields["image"].widget = ClearableFileInput()
+        # Stored as a list of state numbers; the shop's states include its own (LFS_EXTRA_ORDER_STATES).
+        self.fields["rating_mail_states"] = forms.TypedMultipleChoiceField(
+            label=Shop._meta.get_field("rating_mail_states").verbose_name,
+            help_text=Shop._meta.get_field("rating_mail_states").help_text,
+            choices=ORDER_STATES,
+            coerce=int,
+            required=False,
+            widget=forms.CheckboxSelectMultiple,
+        )
         setup_static_block_field(self, "static_block", reverse("lfs_manage_shop_data"))
         self.helper = FormHelper()
         self.helper.form_tag = False
@@ -47,6 +57,7 @@ class ShopDataForm(forms.ModelForm):
             ),
             Fieldset(
                 _("Rating mails"),
+                "rating_mail_states",
                 "rating_mail_delay",
                 "rating_mail_max_age",
                 css_class="lfs-form-section",
@@ -82,6 +93,7 @@ class ShopDataForm(forms.ModelForm):
             "confirm_toc",
             "back_in_stock_notifications",
             "privacy_policy_url",
+            "rating_mail_states",
             "rating_mail_delay",
             "rating_mail_max_age",
             "google_analytics_id",

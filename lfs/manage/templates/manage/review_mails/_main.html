@@ -17,7 +17,7 @@ for a rating mail. Also the answer to the send form's htmx request (_sent.html).
                         <th scope="col">{% trans "Name" %}</th>
                         <th scope="col">{% trans "E-Mail" %}</th>
                         <th scope="col">{% trans "Date" %}</th>
-                        <th scope="col">{% trans "Date Closed" %}</th>
+                        <th scope="col">{% trans "Last change of state" %}</th>
                         <th scope="col" class="text-end">{% trans "Price" %}</th>
                         <th scope="col" class="text-center">{% trans "View" %}</th>
                     </tr>
@@ -146,7 +146,7 @@ for a rating mail. Also the answer to the send form's htmx request (_sent.html).
         <div class="card-body text-center py-5">
             <i class="bi bi-envelope-slash display-1 text-muted"></i>
             <h3 class="h4 mt-3">{% trans "No orders for rating mails" %}</h3>
-            <p class="text-muted mb-0">{% trans "Closed orders appear here until their rating mail is sent." %}</p>
+            <p class="text-muted mb-0">{% trans "Orders in the states chosen for rating mails appear here until their rating mail is sent." %}</p>
         </div>
     {% endif %}
 </div>
