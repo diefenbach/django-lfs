@@ -19,6 +19,7 @@ from reviews.models import Review
 
 from lfs.catalog.models import BackInStockSubscription, Product
 from lfs.catalog import stock
+from lfs.core.models import Shop
 from lfs.core.templatetags.lfs_seo_tags import variant_name
 from lfs.customer.models import Customer
 from lfs.marketing.models import OrderRatingMail
@@ -209,9 +210,10 @@ def get_sent_rating_mails() -> SentRatingMails:
     )  # type: ignore[return-value]
 
 
-def get_due_rating_mails() -> int:
-    """Returns the number of closed orders due for a rating mail that got none yet."""
-    return get_orders_due_for_rating_mail().count()
+def get_due_rating_mails(shop: Shop) -> int:
+    """Returns the number of closed orders due for a rating mail that got none yet, by the shop's delay and maximum
+    age."""
+    return get_orders_due_for_rating_mail(shop).count()
 
 
 def _chart_y(revenue: float, best: float) -> int:
@@ -414,13 +416,13 @@ def get_salutation() -> str:
     return _("Good evening")
 
 
-def get_todays_tasks() -> list[Task]:
+def get_todays_tasks(shop: Shop) -> list[Task]:
     """What the shop manager has to do, one task for each kind there is: open orders, reviews to moderate, due rating
     mails and products out of stock (only when a product manages its stock). The greeting tile links each kind to
     the list of its things by ``key``."""
     orders = sum(state["count"] for state in get_open_orders())
     reviews = get_reviews_to_moderate()
-    mails = get_due_rating_mails()
+    mails = get_due_rating_mails(shop)
     out_of_stock = stock.get_products_out_of_stock() or 0
     lines = [
         ("orders", orders, ngettext("%(count)s order to process", "%(count)s orders to process", orders)),

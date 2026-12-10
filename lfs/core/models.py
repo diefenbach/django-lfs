@@ -1,6 +1,7 @@
 # django imports
 from django.conf import settings
 from django.core.cache import cache
+from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
@@ -183,6 +184,12 @@ class Shop(models.Model):
        The page with the shop's privacy policy; forms that ask for an e-mail
        address link to it.
 
+    rating_mail_delay
+       Days after an order is closed until it is due for a rating mail.
+
+    rating_mail_max_age
+       Orders closed longer ago than this many days get no rating mail.
+
     meta*
         This information is used within HTML meta tags of the shop view.
     """
@@ -269,6 +276,16 @@ class Shop(models.Model):
         max_length=255,
         help_text=_("Path or URL of the page with the privacy policy, e.g. /page/datenschutz/."),
     )
+    rating_mail_delay = models.PositiveSmallIntegerField(
+        _("Rating mail delay (days)"),
+        default=14,
+        help_text=_("Days after an order is closed until its customer is asked to rate the products."),
+    )
+    rating_mail_max_age = models.PositiveSmallIntegerField(
+        _("Rating mail maximum age (days)"),
+        default=60,
+        help_text=_("Orders closed longer ago than this get no rating mail."),
+    )
 
     class Meta:
         permissions = (("manage_shop", "Manage shop"),)
@@ -276,6 +293,17 @@ class Shop(models.Model):
 
     def __str__(self):
         return self.name
+
+    def clean(self) -> None:
+        """Refuses a rating mail maximum age that is not longer than the delay: no order would ever be mailed."""
+        if (
+            self.rating_mail_delay is not None
+            and self.rating_mail_max_age is not None
+            and self.rating_mail_max_age <= self.rating_mail_delay
+        ):
+            raise ValidationError(
+                {"rating_mail_max_age": _("The maximum age must be longer than the delay, or no order is mailed.")}
+            )
 
     def get_format_info(self):
         """Returns the global format info."""

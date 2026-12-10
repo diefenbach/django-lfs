@@ -46,7 +46,7 @@ class RatingMailService:
 
     def get_orders_for_rating_mails(self) -> QuerySet[Order]:
         """Get orders that are eligible for rating mails (lfs.marketing.utils.get_orders_due_for_rating_mail)."""
-        return lfs.marketing.utils.get_orders_due_for_rating_mail()
+        return lfs.marketing.utils.get_orders_due_for_rating_mail(self.shop)
 
     def generate_email_content(self, order: Order) -> RatingMailContent:
         """Render the text and HTML rating mail of the order.

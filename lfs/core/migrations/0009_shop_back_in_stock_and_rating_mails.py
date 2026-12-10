@@ -28,4 +28,22 @@ class Migration(migrations.Migration):
                 verbose_name="Privacy policy page",
             ),
         ),
+        migrations.AddField(
+            model_name="shop",
+            name="rating_mail_delay",
+            field=models.PositiveSmallIntegerField(
+                default=14,
+                help_text="Days after an order is closed until its customer is asked to rate the products.",
+                verbose_name="Rating mail delay (days)",
+            ),
+        ),
+        migrations.AddField(
+            model_name="shop",
+            name="rating_mail_max_age",
+            field=models.PositiveSmallIntegerField(
+                default=60,
+                help_text="Orders closed longer ago than this get no rating mail.",
+                verbose_name="Rating mail maximum age (days)",
+            ),
+        ),
     ]

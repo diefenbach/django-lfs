@@ -56,7 +56,7 @@ def _greeting(request: HttpRequest) -> Mapping[str, object]:
         "name": request.user.first_name or request.user.get_username(),
         "weather": weather,
         "weather_description": describe(weather["code"]) if weather else None,
-        "tasks": services.get_todays_tasks(),
+        "tasks": services.get_todays_tasks(shop),
     }
 
 
@@ -73,7 +73,10 @@ def _out_of_stock(request: HttpRequest) -> Mapping[str, object]:
 
 
 def _due_rating_mails(request: HttpRequest) -> Mapping[str, object]:
-    return {"count": services.get_due_rating_mails(), "sent": services.get_sent_rating_mails()}
+    return {
+        "count": services.get_due_rating_mails(get_default_shop(request)),
+        "sent": services.get_sent_rating_mails(),
+    }
 
 
 def _so_far(period: Literal["today", "month", "year"]) -> tuple[datetime.date, datetime.date, datetime.datetime]:

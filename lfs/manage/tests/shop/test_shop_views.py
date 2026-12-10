@@ -132,6 +132,23 @@ class TestData:
         manager.post(self.URL, data | {"image-clear": "on"})
         assert not shop().image
 
+    def test_sets_the_rating_mail_delay_and_maximum_age(self, manager):
+        data = form_data(manager.get(self.URL))
+        assert (data["rating_mail_delay"], data["rating_mail_max_age"]) == (14, 60)  # the defaults
+
+        manager.post(self.URL, data | {"rating_mail_delay": "7", "rating_mail_max_age": "30"})
+
+        assert (shop().rating_mail_delay, shop().rating_mail_max_age) == (7, 30)
+
+    @pytest.mark.parametrize("delay, max_age", [("30", "30"), ("40", "30"), ("-1", "30"), ("", "30")])
+    def test_refuses_a_rating_mail_age_that_would_never_mail_an_order(self, manager, delay, max_age):
+        data = form_data(manager.get(self.URL))
+
+        response = manager.post(self.URL, data | {"rating_mail_delay": delay, "rating_mail_max_age": max_age})
+
+        assert response.context["form"].errors
+        assert (shop().rating_mail_delay, shop().rating_mail_max_age) == (14, 60)
+
     def test_turns_the_back_in_stock_notifications_off_and_on_with_the_privacy_page(self, manager):
         data = form_data(manager.get(self.URL))
         assert data["back_in_stock_notifications"] is True  # on by default

@@ -46,6 +46,12 @@ class ShopDataForm(forms.ModelForm):
                 css_class="lfs-form-section",
             ),
             Fieldset(
+                _("Rating mails"),
+                "rating_mail_delay",
+                "rating_mail_max_age",
+                css_class="lfs-form-section",
+            ),
+            Fieldset(
                 _("Google"),
                 "google_analytics_id",
                 "ga_site_tracking",
@@ -76,6 +82,8 @@ class ShopDataForm(forms.ModelForm):
             "confirm_toc",
             "back_in_stock_notifications",
             "privacy_policy_url",
+            "rating_mail_delay",
+            "rating_mail_max_age",
             "google_analytics_id",
             "ga_site_tracking",
             "ga_ecommerce_tracking",
