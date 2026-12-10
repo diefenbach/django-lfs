@@ -220,6 +220,11 @@ Low stock
     stock``, and a product with variants counts through its variants. Click a row to open the product. Off by
     default.
 
+Waiting for products
+    The number of confirmed :doc:`back-in-stock notifications <marketing/back_in_stock>` and the 5 products the
+    most customers wait for, with their number; products with the same number are ordered by name. Click a row to
+    open the product, ``Show notifications`` for the list of all notifications. Off by default.
+
 Orders per day against the previous year
     Two columns for each of the last 30 days, today on the right: the colored one is the number of orders of the
     day that count as revenue, the grey one next to it the same date a year earlier. Today is compared with the same

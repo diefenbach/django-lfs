@@ -148,6 +148,10 @@ def _top_products(request: HttpRequest) -> Mapping[str, object]:
     return {"products": figures.get_top_products(first_day, today)}
 
 
+def _back_in_stock(request: HttpRequest) -> Mapping[str, object]:
+    return services.get_back_in_stock_waiting()
+
+
 def _new_customers(request: HttpRequest) -> Mapping[str, object]:
     return {"count": services.get_new_customers()}
 
@@ -250,6 +254,7 @@ TILES: list[Tile] = [
         height=2,
     ),
     Tile("low-stock", _("Low stock"), _SNIPPETS + "low_stock.html", _low_stock, width=2, height=2),
+    Tile("back-in-stock", _("Waiting for products"), _SNIPPETS + "back_in_stock.html", _back_in_stock, height=2),
 ]
 
 

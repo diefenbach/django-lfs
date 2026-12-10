@@ -17,8 +17,9 @@ from django.utils.translation import gettext as _
 from django.utils.translation import ngettext
 from reviews.models import Review
 
-from lfs.catalog.models import Product
+from lfs.catalog.models import BackInStockSubscription, Product
 from lfs.catalog import stock
+from lfs.core.templatetags.lfs_seo_tags import variant_name
 from lfs.customer.models import Customer
 from lfs.marketing.models import OrderRatingMail
 from lfs.marketing.utils import get_orders
@@ -159,6 +160,36 @@ def get_open_orders() -> list[OpenOrders]:
 def get_reviews_to_moderate() -> int:
     """Returns the number of reviews that are not active yet."""
     return Review.objects.filter(active=False).count()
+
+
+class WaitedForProduct(TypedDict):
+    """A product customers wait for with a confirmed back-in-stock notification, and how many of them."""
+
+    product_id: int
+    name: str
+    count: int
+
+
+class BackInStockWaiting(TypedDict):
+    """The confirmed back-in-stock notifications that wait, and the products waited for most."""
+
+    count: int
+    products: list[WaitedForProduct]
+
+
+def get_back_in_stock_waiting(limit: int = 5) -> BackInStockWaiting:
+    """Returns the number of confirmed back-in-stock notifications and the ``limit`` products with the most of them
+    (by number, then by name), each named as the shop names it (a variant with its properties)."""
+    confirmed = BackInStockSubscription.objects.filter(confirmed__isnull=False)
+    top = list(confirmed.values("product").annotate(n=Count("id")).order_by("-n", "product__name", "product")[:limit])
+    products = Product.objects.select_related("parent").in_bulk([row["product"] for row in top])
+    return {
+        "count": confirmed.count(),
+        "products": [
+            {"product_id": row["product"], "name": variant_name(products[row["product"]]), "count": row["n"]}
+            for row in top
+        ],
+    }
 
 
 def get_due_rating_mails() -> int:

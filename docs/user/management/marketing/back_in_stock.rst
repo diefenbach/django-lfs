@@ -33,6 +33,9 @@ Confirmed
 Delete
     Click the trash can and confirm: the customer gets no mail for this product.
 
+The dashboard's tile ``Waiting for products`` shows how many confirmed notifications wait and for which products
+(see :ref:`dashboard_management`).
+
 You switch the notifications on and off in the shop's preferences (see :ref:`preferences_shop`). While they are off,
 products show no form and no mail goes out; the stored notifications wait until you switch them on again.
 
