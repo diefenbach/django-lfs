@@ -19,6 +19,17 @@ customer sends the form again: it gets a new confirmation mail. A notification m
 confirmation page carry a link to a page where the customer cancels the notification with a button. Only the buttons
 confirm and cancel: programs that open the links of a mail to check them, as some mail servers do, change nothing.
 
+The sidebar holds
+
+Filter
+    Search the product name (also a variant's by its product's) and the e-mail address, and choose a state:
+    ``Waiting`` (confirmed, not yet notified), ``Unconfirmed`` or ``Notified``. ``Apply`` keeps the filter until you
+    click ``Reset``.
+
+Back-in-stock notifications
+    Whether the notifications are switched on (``On``) or off (``Off``); ``Shop settings`` leads to the preferences
+    where you switch them.
+
 The list shows each notification, the newest first:
 
 Product

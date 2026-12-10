@@ -16,7 +16,16 @@ Added
   off (on by default) and take the page of the privacy policy, which the form links to. The management lists and
   deletes the notifications (Marketing / Back-in-stock notifications), the dashboard has a tile with the products
   customers wait for (on by default, in a new last row), and the command ``cleanup_back_in_stock`` (also run by ``lfs_cleanup``) deletes notifications
-  not confirmed within 7 days and notified ones 30 days after their mail. See the upgrade notes.
+  not confirmed within 7 days and notified ones 30 days after their mail. The management list filters by product,
+  address and state and shows whether the notifications are on. See the upgrade notes.
+
+* Rating mails: the shop preferences set the delay after which a closed order is due (14 days, as before) and a
+  maximum age (60 days): older orders get no rating mail. The command ``lfs_send_rating_mails`` sends the due mails
+  as the button does (with ``--dry-run`` it only counts them), for a daily cron job. The rating mails page lists the
+  waiting orders with the day their mail is due ("now" for the due ones) and their total, and has a tab of the sent
+  mails that marks the customers who wrote a review since. It sends in place with a busy button and no page load, and
+  reloading the page after sending sends nothing again. The dashboard tile shows the mails sent today and the last
+  sending.
 
 * Management: a dark mode. The management follows the system's light or dark mode; the user menu (top right) has
   Light, Dark and System to choose one for the browser, which it keeps across pages and visits. Buttons, links and
@@ -27,6 +36,18 @@ Added
 
 Changed
 
+* Dashboard: every tile whose figures come from a list of the management has a footer that leads to it (orders,
+  open orders, reviews, ...), and the card footers of the management are tinted. Every tile fits a single row at any
+  width: lists show as many entries as fit (also the open orders, the greeting's tasks and the products waited for),
+  long names take one line, and charts may be lower.
+* Default theme: every page starts its content at the same distance below the header (``#content`` has a top
+  padding; the templates lost their own top margins), the back-in-stock pages have breadcrumbs, and the delivery time
+  of a product is a green or red flag with an icon. The back-in-stock form is one row of field and button with a
+  small bell label and a privacy link, its answer shows a check or an exclamation mark, and the confirm page
+  confirms by itself with JavaScript (with a retry on an error; without JavaScript it keeps its button).
+* Management: the rating mails and the back-in-stock list have the sidebar layout of the other lists.
+* ``lfs.marketing.utils.get_orders`` takes the shop instead of a number of days and returns the orders due by the
+  shop's delay and maximum age.
 * Management: the forms fit the screen. On a phone the pages with a list on the left (delivery times, products,
   orders, ...) show the list above the content, and no page scrolls sideways any more. On a wide screen forms of
   labels and fields (shop settings, payment and shipping methods, taxes, SEO, a product's data, ...) are at most 48rem

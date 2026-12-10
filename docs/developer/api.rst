@@ -651,7 +651,9 @@ the rows template where the rows go. The rows template of a table with four colu
     {% include "manage/snippets/load_more.html" with page=page colspan=4 %}
 
 ``colspan`` is the number of columns of a table; without it the snippet is a ``div``. A list beside a detail page
-also includes the snippet with ``before=True`` before its rows, to load the pages before the open item. The snippet
+also includes the snippet with ``before=True`` before its rows, to load the pages before the open item. When the
+rows are rendered into the answer of another URL (an htmx action that shows the list again), ``list_path`` in the
+context names the list's path, so the next rows load from the list instead of that URL. The snippet
 ``manage/snippets/list_count.html`` with ``count=page.paginator.count`` shows the number of all rows.
 
 .. _api_sorted_lists:

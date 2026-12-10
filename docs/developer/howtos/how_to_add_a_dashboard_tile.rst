@@ -29,7 +29,11 @@ and ``data`` (what the tile's ``get_data`` returns) into a cell of the grid, whi
 so the snippet has no column of its own: its root is the card, with ``h-100`` so that all tiles in a row have the
 same height. Use ``tile.key`` as the id of the card and ``tile.title`` as its heading. The grid adds what the
 customize mode needs (the tile can be dragged, and its edges resize it), so the snippet does not have to. It must be
-readable at widths from one to four columns.
+readable at widths from one to four columns and fit a single row: a list in it shows as many entries as fit when its
+entries are the rows of a table directly in the card's body, or the children of an element with the class
+``dashboard-fit`` (``dashboard.js`` hides the others). Cut a long name to one line with ``text-truncate`` (in a
+table cell also with the class ``dashboard-name``) and give it a ``title``. When the tile's figure comes from a list
+of the management interface, a footer leads to it, as in the example.
 
 .. code-block:: html+django
 
@@ -40,6 +44,9 @@ readable at widths from one to four columns.
         </div>
         <div class="card-body">
             <p class="h3 fw-bold">{{ data.count|floatformat:"0g" }}</p>
+        </div>
+        <div class="card-footer text-end">
+            <a class="btn btn-outline-primary btn-sm" href="{% url 'lfs_manage_customers' %}">{% trans 'Show customers' %}</a>
         </div>
     </section>
 

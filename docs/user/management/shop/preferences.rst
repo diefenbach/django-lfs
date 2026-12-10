@@ -88,6 +88,16 @@ Privacy policy page
     Path or URL of the page with your privacy policy, e.g. ``/page/datenschutz/``. The back-in-stock form links to
     it; leave it empty to show no link.
 
+Rating mails
+^^^^^^^^^^^^
+
+Rating mail delay (days)
+    The days after an order is closed until it is due for a :ref:`rating mail <rating_mails_management>`; 14 by
+    default.
+
+Rating mail maximum age (days)
+    Orders closed longer ago than this many days get no rating mail; 60 by default. It must be longer than the delay.
+
 Google
 ^^^^^^
 

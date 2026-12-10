@@ -86,7 +86,8 @@ Each user lays out their own dashboard: which tiles they see, where, how wide an
 own dashboard. On a wide screen (from 992 pixels, as on a laptop) the dashboard is a grid of four columns and rows of
 the same height, in which every tile has its place and takes one to four columns and one to three rows. Cells may
 stay free, and the tiles do not move up into them. A chart fills the height of its tile, and a list shows as many of
-its entries as fit into it; other content that does not fit can be scrolled inside the tile. On narrower screens the
+its entries as fit into it, a long name cut to one line (point at it to see it in full); other content that does not
+fit can be scrolled inside the tile. On narrower screens the
 tiles follow each other in the order of the grid, row by row, each as high as its content: on a medium screen a tile
 of one column takes half the width and a wider one the whole width; on a small screen every tile takes the whole
 width.
@@ -153,6 +154,9 @@ The tiles
 .. image:: /images/manage_dashboard.png
    :alt: The dashboard with its default tiles
 
+A tile whose figures come from a list of the management interface has a button at its bottom that leads to that
+list.
+
 Greeting
     Greets you by the time of day (good morning from 5:00, good afternoon from 11:00, good evening from 18:00) and
     by your first name, or your user name when it is empty. Below it the weather at the shop's ``City`` (see
@@ -167,8 +171,8 @@ Greeting
 Open orders
     The number of orders in each state that still needs you: ``Submitted``, ``Paid``, ``Prepared``,
     ``Payment Failed`` and ``Payment Flagged``. Sent, closed and canceled orders are done and not counted, nor are
-    custom order states. Click a state to see the order list filtered by that state (this replaces the filter you
-    set there before).
+    custom order states. Click a state to see the order list filtered by that state, or ``Show open orders`` for all
+    of them (this replaces the filter you set there before).
 
 Reviews to moderate
     The number of reviews that are not active yet. ``Show inactive reviews`` leads to the review list filtered by
@@ -181,8 +185,9 @@ Out of stock
     before).
 
 Due rating mails
-    The number of orders that would get a rating mail now: closed for at least 14 days and without a rating mail.
-    ``Show rating mails`` leads to :ref:`Rating Mails <rating_mails_management>`.
+    The number of orders that would get a rating mail now (see :ref:`Rating Mails <rating_mails_management>`).
+    Below it, once a rating mail was sent, how many went out today (click it for the sent mails) and when the last
+    one went out. ``Show rating mails`` leads to :ref:`Rating Mails <rating_mails_management>`.
 
 Which orders count as revenue
     All orders except canceled ones and those whose payment failed or was flagged. Submitted orders count, as orders
@@ -193,7 +198,7 @@ Revenue today, this month, this year
     The revenue so far, and below it the revenue of the same period of the previous year up to the same moment
     (``Previous year``): at 14:00 on 6 December the figure for today is compared with 6 December of the previous
     year until 14:00. The badge shows the difference in percent; it is missing when the previous year had no
-    revenue in that period.
+    revenue in that period. ``Show orders`` leads to the order list, as on every tile of revenue and orders.
 
 Average order value this year
     The revenue of this year divided by the number of orders that count as revenue, compared with the same period
@@ -222,10 +227,10 @@ Low stock
     default.
 
 Waiting for products
-    In one row over the whole width: the number of confirmed :doc:`back-in-stock notifications
-    <marketing/back_in_stock>` that wait for their mail and the 5 products the most customers wait for, each with its number; products with
-    the same number are ordered by name. Click a product to open it, ``Show notifications`` for the list of all
-    notifications.
+    In one row over the whole width: on the left the number of confirmed :doc:`back-in-stock notifications
+    <marketing/back_in_stock>` that wait for their mail, on the right the 5 products the most customers wait for,
+    one line each with its number, as many as fit; products with the same number are ordered by name. Click a
+    product to open it, ``Show notifications`` for the list of all notifications.
 
 Orders per day against the previous year
     Two columns for each of the last 30 days, today on the right: the colored one is the number of orders of the
@@ -235,8 +240,8 @@ Orders per day against the previous year
     percent (``–`` when the previous year had no orders that day). Off by default.
 
 Latest orders
-    The 10 newest orders of any state with number, date, total and state. Click a row to open the order. The list shows
-    no customer data.
+    The 10 newest orders of any state with number, date, total and state. Click a row to open the order, ``Show
+    orders`` for the order list. The list shows no customer data.
 
 Quick links
     Links to :doc:`Orders <customer/orders>`, :doc:`Products <catalog/products>` and :doc:`Categories
@@ -248,8 +253,8 @@ Top products of the last 30 days
 
 Latest reviews
     The 5 newest reviews, active or not, with date, product, score (as stars) and state: ``Active`` or ``To
-    moderate``. Click a row to open the review. The list shows no customer data: neither the reviewer's name nor the
-    comment. Off by default.
+    moderate``. Click a row to open the review, ``Show reviews`` for the review list. The list shows no customer data:
+    neither the reviewer's name nor the comment. Off by default.
 
 Shelf warmers: not sold for 90 days
     The 5 products with the most stock that no order of the last 90 days contains (among orders that count as

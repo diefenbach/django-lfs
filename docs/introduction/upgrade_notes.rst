@@ -24,6 +24,19 @@ Upgrading from 1.14.0 to 1.15.0
    loads the default theme's ``product.js`` or its own script for it; without a script the form still works through
    a page load. The dashboard's new tile ``Waiting for products`` is on by default; a user who customized the
    dashboard before switches it on under ``Customize``.
+#. Rating mails go only to orders closed at most 60 days ago (``Rating mail maximum age`` in the shop preferences,
+   :ref:`preferences_shop`); older closed orders without a rating mail no longer get one and leave the list of the
+   rating mails page. Raise the maximum age before you send if you still want to mail them. The delay stays 14
+   days. ``migrate`` adds both fields to the shop. To send the due mails every day, add ``lfs_send_rating_mails`` to
+   your cron jobs (:ref:`management_commands`). Code that calls ``lfs.marketing.utils.get_orders(days=...)`` passes
+   the shop instead (or nothing for the default shop): the days come from the shop now.
+#. A theme that overrides templates of the default theme: ``#content`` now has a top padding of 24 pixels, and the
+   default templates of the category, login, thank-you, review and PayPal pages lost their own top margin; a theme
+   whose templates still add one gets a larger gap. ``lfs/shipping/shipping_tag.html`` shows the delivery flags with
+   icons (``bi-clock``, ``bi-x-circle``). The back-in-stock confirm page loads ``lfs_theme/js/back_in_stock.js`` and
+   keeps its form in a ``<noscript>``; a theme that overrides ``confirm.html`` keeps its button page as before.
+#. Templates of add-ons that include ``manage/snippets/load_more.html`` in an htmx answer of another URL than the
+   list's pass ``list_path`` (the list's path), so the next rows load from the list.
 
 #. The management's CSS classes ``lfs-form`` and ``lfs-form-with-border`` are gone. A template of an add-on or a shop
    that used them for its form sections marks each ``<fieldset>`` (or crispy ``Fieldset``) with
