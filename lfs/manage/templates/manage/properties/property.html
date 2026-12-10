@@ -149,7 +149,9 @@
                                         {{ form.variants.label }}
                                     </label>
                                 </div>
-                                
+
+                                {{ form.google_aspect|as_crispy_field }}
+
                                 <div class="form-check mb-3">
                                     {{ form.filterable }}
                                     <label class="form-check-label" for="{{ form.filterable.id_for_label }}">
