@@ -15,6 +15,10 @@ Added
 
 Changed
 
+* Properties have a "Google attribute" (size, colour, material, pattern or none) that decides how their values of a
+  variant appear in the structured data of the product page (schema.org ``variesBy``), instead of keywords in the
+  property's title. A migration sets it from the title as before, and "Abmessung" now counts as a size; see the
+  upgrade notes.
 * Management: the forms fit the screen. On a phone the pages with a list on the left (delivery times, products,
   orders, ...) show the list above the content, and no page scrolls sideways any more. On a wide screen forms of
   labels and fields (shop settings, payment and shipping methods, taxes, SEO, a product's data, ...) are at most 48rem
