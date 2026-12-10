@@ -1,5 +1,6 @@
 {% autoescape off %}{% load i18n lfs_theme_tags %}
 {% trans "Please, review the articles you've bought in our shop." %}
+{% blocktrans with date=order.created|date %}Bought on {{ date }}{% endblocktrans %}
 
 {% for item in order_items %}
     {{ item.product_name }}: {{ site }}{% url 'reviews_add' content_type_id item.product_id %}

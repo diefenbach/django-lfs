@@ -114,6 +114,7 @@ def test_a_new_review_is_reported_to_the_shop():
 
     [message] = [m for m in mail.outbox if m.to == ["owner@example.com", "staff@example.com"]]
     assert "Spade" in message.body
+    assert 'href="https://example.com/product/spade/"' in html_of(message)
 
 
 def test_a_failing_mail_server_is_logged_and_does_not_stop_the_order(order, settings, caplog):
@@ -285,8 +286,8 @@ def test_who_writes_a_review_with_an_email_address_is_thanked_from_the_shop_addr
     assert message.from_email == "shop@example.com"
     assert message.subject == "Thank you for your review of Spade"
     assert "Hello Joe," in message.body
-    assert "http://example.com/product/spade/" in message.body
-    assert 'href="http://example.com/product/spade/"' in html_of(message)
+    assert "https://example.com/product/spade/" in message.body
+    assert 'href="https://example.com/product/spade/"' in html_of(message)
     assert "after we have checked it" not in message.body
 
 
