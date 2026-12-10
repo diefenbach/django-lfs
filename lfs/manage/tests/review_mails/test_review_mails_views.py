@@ -128,6 +128,22 @@ def test_sends_each_due_customer_a_mail_and_marks_the_order(manager):
     assert mail.outbox == []
 
 
+def test_sending_redirects_so_a_refresh_sends_nothing_and_shows_the_result_once(manager):
+    sent = order("first@example.com")
+
+    response = manager.post(reverse("lfs_send_rating_mails"))
+
+    assert response.status_code == 303
+    assert response["Location"] == reverse("lfs_manage_rating_mails")
+    assert len(mail.outbox) == 1
+    shown = manager.get(response["Location"]).content.decode()
+    assert "Rating mails sent to 1 customers." in shown
+    assert f'href="{reverse("lfs_manage_order", kwargs={"order_id": sent.id})}"' in shown  # in the sent card
+    again = manager.get(response["Location"]).content.decode()  # the refresh
+    assert "Rating mails sent" not in again
+    assert len(mail.outbox) == 1
+
+
 def test_bcc_sends_a_copy_to_the_shops_notification_addresses(manager):
     order("customer@example.com")
 

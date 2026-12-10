@@ -3,15 +3,20 @@
 # django imports
 from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
-from django.contrib.messages.views import SuccessMessageMixin
-from django.http import HttpRequest, HttpResponse
+from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
+from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
-from django.views.generic.base import TemplateView
+from django.views.generic.base import TemplateView, View
 
 # lfs imports
 from lfs.manage.load_on_scroll import LoadOnScrollMixin, get_page
+from lfs.order.models import Order
 
 from .services import RatingMailService
+
+
+# The session key of the orders the last sending mailed, shown once on the rating mails page.
+SENT_SESSION_KEY = "lfs_rating_mails_sent"
 
 
 class RatingMailManageView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
@@ -27,35 +32,33 @@ class RatingMailManageView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateV
         context = super().get_context_data(**kwargs)
         service = RatingMailService(request=self.request)
         context["page"] = get_page(self.request, service.get_orders_for_rating_mails(), 50)
+        sent = self.request.session.pop(SENT_SESSION_KEY, None)
+        if sent is not None:
+            context["display_orders_sent"] = True
+            context["orders_sent"] = Order.objects.filter(pk__in=sent).order_by("-created", "-pk")
         return context
 
 
-class RatingMailSendView(SuccessMessageMixin, RatingMailManageView):
-    """Handles sending rating mails; the page shows the orders that are still due afterwards."""
+class RatingMailSendView(PermissionRequiredMixin, View):
+    """Sends the rating mails (POST only) and redirects to the rating mails page (post/redirect/get), so a refresh
+    sends nothing again. The page shows the sent orders once (``SENT_SESSION_KEY``) and a message."""
 
-    success_message = _("Rating mails have been sent successfully.")
+    permission_required = "core.manage_shop"
+    http_method_names = ["post"]
 
     def post(self, request: HttpRequest, *args: object, **kwargs: object) -> HttpResponse:
         """Send the rating mails to the due orders (to the shop only in a test run)."""
         service = RatingMailService(request=request)
-
-        # Determine if this is a test run
         is_test = request.POST.get("test") is not None
         include_bcc = request.POST.get("bcc") is not None
 
-        # Send mails
         sent_orders = service.send_rating_mails_batch(
             list(service.get_orders_for_rating_mails()), is_test=is_test, include_bcc=include_bcc
         )
 
-        # Prepare context for response
-        context = self.get_context_data(**kwargs)
-        context["display_orders_sent"] = True
-        context["orders_sent"] = sent_orders
-
+        request.session[SENT_SESSION_KEY] = [order.pk for order in sent_orders]
         if is_test:
             messages.info(request, _("Test mails sent to shop notification emails."))
         else:
             messages.success(request, _("Rating mails sent to {} customers.").format(len(sent_orders)))
-
-        return self.render_to_response(context)
+        return HttpResponseRedirect(reverse("lfs_manage_rating_mails"), status=303)
