@@ -44,3 +44,10 @@ cleanup_carts
     Removes carts that have not been changed for 7 days; ``--days`` sets a different number of days::
 
         $ python manage.py cleanup_carts --days 30
+
+cleanup_back_in_stock
+    Removes :ref:`back-in-stock notifications <back_in_stock_management>` that the customer did not confirm within 7
+    days. Confirmed notifications stay until their product is deliverable again or they are deleted. A crontab entry
+    that runs all cleanup commands every night at 3 o'clock::
+
+        0 3 * * * cd /path/to/shop && python manage.py lfs_cleanup
