@@ -9,7 +9,7 @@ from playwright.sync_api import Page, expect
 
 from lfs.catalog.models import BackInStockSubscription, Product
 
-NOTE = "We first send you a link to confirm."
+NOTE = "Only for this notification, confirmed by e-mail."
 
 
 def test_a_visitor_subscribes_confirms_and_gets_the_mail_when_the_product_is_back(

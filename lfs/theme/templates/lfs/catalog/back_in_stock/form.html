@@ -5,19 +5,19 @@
     subscribe view, which answers with a message on the product page; product.js sends only these fields with fetch
     and shows the answer in place.
 {% endcomment %}
-<div class="back-in-stock mt-5" data-url="{% url 'lfs_back_in_stock_subscribe' %}" data-error-message="{% trans 'Sorry, that did not work. Please try again later.' %}">
+<div class="back-in-stock mt-4" data-url="{% url 'lfs_back_in_stock_subscribe' %}" data-error-message="{% trans 'Sorry, that did not work. Please try again later.' %}">
     <input type="hidden" name="back_in_stock_product_id" value="{{ product.id }}">
-    <label class="form-label" for="back-in-stock-email">{% trans "Get an e-mail when this product is deliverable again" %}</label>
-    <div class="input-group">
+    <label class="form-label small fw-semibold mb-1" for="back-in-stock-email"><i class="bi bi-bell me-1" aria-hidden="true"></i>{% trans "Get an e-mail when this product is deliverable again" %}</label>
+    <div class="d-flex gap-2">
         <input class="form-control" type="email" id="back-in-stock-email" name="back_in_stock_email" autocomplete="email"
                placeholder="{% trans 'Your e-mail address' %}">
-        <button class="btn btn-primary back-in-stock-submit" type="submit" formaction="{% url 'lfs_back_in_stock_subscribe' %}" formnovalidate>
+        <button class="btn btn-primary back-in-stock-submit text-nowrap" type="submit" formaction="{% url 'lfs_back_in_stock_subscribe' %}" formnovalidate>
             {% trans "Notify me" %}
         </button>
     </div>
     <p class="back-in-stock-answer mt-2 mb-0" role="status" aria-live="polite" hidden></p>
-    <p class="form-text">
-        {% trans "We first send you a link to confirm. Your address is used only for this notification." %}
-        {% if SHOP.privacy_policy_url %}<a href="{{ SHOP.privacy_policy_url }}" target="_blank" rel="noopener">{% trans "Privacy policy" %}</a>{% endif %}
+    <p class="form-text mb-0">
+        {% trans "Only for this notification, confirmed by e-mail." %}
+        {% if SHOP.privacy_policy_url %}<a href="{{ SHOP.privacy_policy_url }}" target="_blank" rel="noopener">{% trans "Privacy" %}</a>{% endif %}
     </p>
 </div>
