@@ -37,11 +37,13 @@
                     </div>
                     <div class="card-body py-2 small">
                         {% if notifications_on %}
-                            <p class="mb-2"><span class="badge text-bg-success">{% trans "On" %}</span> {% trans "Products that are not deliverable show the form." %}</p>
+                            <p class="mb-0"><span class="badge text-bg-success">{% trans "On" %}</span> {% trans "Products that are not deliverable show the form." %}</p>
                         {% else %}
-                            <p class="mb-2"><span class="badge text-bg-secondary">{% trans "Off" %}</span> {% trans "Products show no form and no mail goes out." %}</p>
+                            <p class="mb-0"><span class="badge text-bg-secondary">{% trans "Off" %}</span> {% trans "Products show no form and no mail goes out." %}</p>
                         {% endif %}
-                        <a href="{% url 'lfs_manage_shop_data' %}">{% trans "Shop settings" %}</a>
+                    </div>
+                    <div class="card-footer bg-transparent text-end">
+                        <a class="btn btn-outline-primary btn-sm" href="{% url 'lfs_manage_shop_data' %}">{% trans "Shop settings" %}</a>
                     </div>
                 </div>
             </aside>
