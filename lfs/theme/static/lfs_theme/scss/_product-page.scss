@@ -53,14 +53,28 @@
     animation: variant-changed 1.2s ease-out;
   }
 
-  .deliverable {
-    color: $theme-success;
-    font-size: 13px;
+  // Delivery time and not deliverable: a small flag with a notched end, in the success or the danger colour. It
+  // hangs from the product box's left edge (the box's padding is 24px).
+  .deliverable,
+  .not-deliverable {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 22px 4px 12px;
+    background-color: $theme-success;
+    color: white;
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 50%, 100% 100%, 0 100%);
   }
 
   .not-deliverable {
-    color: $theme-danger;
-    font-size: 0.8em;
+    background-color: $theme-danger;
+  }
+
+  .product-box .shipping-information {
+    margin-left: -24px;
   }
 
   .standard-price {
