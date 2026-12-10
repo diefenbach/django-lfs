@@ -6079,6 +6079,11 @@ msgstr "Acest voucher nu există."
 msgid "The voucher is reserved at the moment."
 msgstr "Voucherul este rezervat în acest moment."
 
+#: mail/utils.py:216
+#, python-format
+msgid "Thank you for your review of %(product)s"
+msgstr ""
+
 #~ msgid "Delivery Time"
 #~ msgstr "Timp de Livrare"
 

@@ -6328,6 +6328,11 @@ msgstr "Bewertungsmails versenden"
 msgid "No orders are currently eligible for rating mails."
 msgstr "Zurzeit gibt es keine Bestellungen für Bewertungsmails."
 
+#: mail/utils.py:216
+#, python-format
+msgid "Thank you for your review of %(product)s"
+msgstr "Vielen Dank für Ihre Bewertung von %(product)s"
+
 #~ msgid "Delivery Time"
 #~ msgstr "Lieferzeit"
 

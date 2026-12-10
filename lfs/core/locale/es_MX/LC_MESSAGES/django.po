@@ -6056,6 +6056,11 @@ msgstr "El cupón no existe."
 msgid "The voucher is reserved at the moment."
 msgstr "El cupón está reservado en este momento."
 
+#: mail/utils.py:216
+#, python-format
+msgid "Thank you for your review of %(product)s"
+msgstr ""
+
 #~ msgid "Delivery Time"
 #~ msgstr "Tiempo de Entrega"
 

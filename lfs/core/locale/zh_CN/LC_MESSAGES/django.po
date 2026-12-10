@@ -5949,6 +5949,11 @@ msgstr "优惠券不存在。"
 msgid "The voucher is reserved at the moment."
 msgstr "该优惠券目前已被预留。"
 
+#: mail/utils.py:216
+#, python-format
+msgid "Thank you for your review of %(product)s"
+msgstr ""
+
 #~ msgid "Delivery Time"
 #~ msgstr "送货时间"
 

@@ -6065,6 +6065,11 @@ msgstr "Kupón neexistuje"
 msgid "The voucher is reserved at the moment."
 msgstr "Kupón je momentálně rezervován."
 
+#: mail/utils.py:216
+#, python-format
+msgid "Thank you for your review of %(product)s"
+msgstr ""
+
 #~ msgid "Delivery Time"
 #~ msgstr "Doba dodání"
 

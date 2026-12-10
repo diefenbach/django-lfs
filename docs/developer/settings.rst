@@ -374,11 +374,12 @@ REVIEWS_IS_NAME_REQUIRED
     True or False. If True, the reviewer's name is required.
 
 REVIEWS_IS_EMAIL_REQUIRED
-    True or False. If True, the reviewer's e-mail address is required.
+    True or False. If True, the reviewer's e-mail address is required. Reviewers with an address (or an account)
+    get a thank-you mail (templates ``lfs/mail/review_thanks_mail.html`` and ``.txt``).
 
 REVIEWS_IS_MODERATED
     True or False. If True, a review must be moderated and published before it
-    becomes public.
+    becomes public; the thank-you mail to the reviewer then says so.
 
 .. _settings_paypal:
 

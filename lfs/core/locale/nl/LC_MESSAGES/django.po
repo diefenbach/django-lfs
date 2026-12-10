@@ -6058,6 +6058,11 @@ msgstr "Deze kortingscode bestatus niet."
 msgid "The voucher is reserved at the moment."
 msgstr "De kortingscode is op dit moment gereserveerd."
 
+#: mail/utils.py:216
+#, python-format
+msgid "Thank you for your review of %(product)s"
+msgstr ""
+
 #~ msgid "Delivery Time"
 #~ msgstr "Levertijd"
 

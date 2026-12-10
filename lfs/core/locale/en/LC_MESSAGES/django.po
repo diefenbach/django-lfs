@@ -5887,3 +5887,8 @@ msgstr ""
 #: voucher/settings.py:19
 msgid "The voucher is reserved at the moment."
 msgstr ""
+
+#: mail/utils.py:216
+#, python-format
+msgid "Thank you for your review of %(product)s"
+msgstr ""
