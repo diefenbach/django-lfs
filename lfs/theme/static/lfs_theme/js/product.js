@@ -98,7 +98,8 @@ const updateConfigurablePrice = async (container, form) => {
 
 /**
  * Send the back-in-stock form (product_inline.html) with fetch: only its own fields and the CSRF token, not the
- * product form around it. The server's answer replaces the address field; on an error the field stays for a retry.
+ * product form around it. On success the server's answer replaces the whole form; on an error the answer shows
+ * above the note and the form stays for a retry.
  */
 const subscribeBackInStock = async (form, box) => {
     const input = box.querySelector('input[name="back_in_stock_email"]');
@@ -114,7 +115,8 @@ const subscribeBackInStock = async (form, box) => {
         const data = await response.json();
         answer.textContent = data.message;
         answer.classList.toggle('text-danger', !data.ok);
-        if (data.ok) box.querySelector('.input-group').hidden = true;
+        // Done: only the answer stays; the label, the field and the note about the confirmation link are past.
+        if (data.ok) box.replaceChildren(answer);
     } catch (error) {
         console.error('Subscribing to the back-in-stock notification failed:', error);
         answer.textContent = box.dataset.errorMessage;
