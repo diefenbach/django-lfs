@@ -12,6 +12,8 @@ Added
   the mode. Templates of add-ons use Bootstrap's ``bg-body``, ``bg-body-tertiary`` and colour variables instead of
   ``bg-white``, ``bg-light`` and fixed colours (see the upgrade notes); text editors of add-ons get the dark skin
   without a change.
+* Management: the product pages show at the end of the search field how many products the list holds for the search
+  and the filter (variants not counted); the number follows the search as you type.
 
 Changed
 

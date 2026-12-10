@@ -20,7 +20,8 @@ Filter
     filter of the product overview (``Catalog / Products Overview``) and of the links of the dashboard.
 
 Search
-    Filters the list by name or SKU.
+    Filters the list by name or SKU. The number at the end of the search field shows how many products the list holds
+    for the search and the filter, including those not loaded yet; variants are not counted.
 
 Products
     The list shows 50 products at a time and loads the next ones when you scroll to its end; filter and search apply
