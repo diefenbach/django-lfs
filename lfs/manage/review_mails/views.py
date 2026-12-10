@@ -4,6 +4,7 @@
 from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
+from django.shortcuts import render
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 from django.views.generic.base import TemplateView, View
@@ -56,9 +57,26 @@ class RatingMailSendView(PermissionRequiredMixin, View):
             list(service.get_orders_for_rating_mails()), is_test=is_test, include_bcc=include_bcc
         )
 
+        if is_test:
+            message = _("Test mails sent to shop notification emails.")
+        else:
+            message = _("Rating mails sent to {} customers.").format(len(sent_orders))
+
+        if request.headers.get("HX-Request") == "true":
+            # In place: the result, the list of the orders still due and the button with their number.
+            page_view = RatingMailManageView(request=request, kwargs={})
+            context = page_view.get_context_data()
+            context.update(
+                display_orders_sent=True,
+                orders_sent=sent_orders,
+                sent_message=message,
+                list_path=reverse("lfs_manage_rating_mails"),
+            )
+            return render(request, "manage/review_mails/_sent.html", context)
+
         request.session[SENT_SESSION_KEY] = [order.pk for order in sent_orders]
         if is_test:
-            messages.info(request, _("Test mails sent to shop notification emails."))
+            messages.info(request, message)
         else:
-            messages.success(request, _("Rating mails sent to {} customers.").format(len(sent_orders)))
+            messages.success(request, message)
         return HttpResponseRedirect(reverse("lfs_manage_rating_mails"), status=303)

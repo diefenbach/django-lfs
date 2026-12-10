@@ -144,6 +144,26 @@ def test_sending_redirects_so_a_refresh_sends_nothing_and_shows_the_result_once(
     assert len(mail.outbox) == 1
 
 
+def test_sending_with_htmx_answers_with_the_result_and_the_updated_list_in_place(manager):
+    sent = order("sent@example.com")
+    still_due = order("still-due@example.com")
+    OrderRatingMail.objects.create(order=still_due)  # mailed meanwhile: neither sent nor listed
+    waiting = order("waiting@example.com", closed_days_ago=3)  # not due yet
+    del waiting
+
+    response = manager.post(reverse("lfs_send_rating_mails"), HTTP_HX_REQUEST="true")
+
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert "<html" not in html
+    assert "Rating mails sent to 1 customers." in html
+    assert f'href="{reverse("lfs_manage_order", kwargs={"order_id": sent.id})}"' in html
+    assert "No orders for rating mails" in html  # the list is empty now
+    assert 'hx-swap-oob="true"' in html and "Send rating mails (0)" in html
+    assert messages_of(response) == []  # the result is in the answer, not left for the next page
+    assert manager.get(reverse("lfs_manage_rating_mails")).content.decode().count("Rating mails sent") == 0
+
+
 def test_bcc_sends_a_copy_to_the_shops_notification_addresses(manager):
     order("customer@example.com")
 

@@ -54,6 +54,24 @@
 .padding-bottom-100 {
     padding-bottom: 100px;
 }
+
+// A button that shows a spinner and a busy label instead of its own while its htmx request runs (hx-indicator on the
+// button; htmx gives it the class htmx-request).
+.lfs-busy-button {
+    .lfs-busy {
+        display: none;
+    }
+
+    &.htmx-request {
+        .lfs-idle {
+            display: none;
+        }
+
+        .lfs-busy {
+            display: inline;
+        }
+    }
+}
 // The page actions of a long form float as a pill at the bottom of the screen, above the fixed footer, so saving
 // stays reachable while editing. Sticky within the form: at its end the pill comes to rest below the last field.
 .lfs-action-bar {
