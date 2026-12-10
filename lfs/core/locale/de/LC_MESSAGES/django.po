@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 10:12+0100\n"
+"POT-Creation-Date: 2026-12-10 10:16+0100\n"
 "PO-Revision-Date: 2009-02-22 07:20+0100\n"
 "Last-Translator: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -126,7 +126,6 @@ msgstr "Warenkorb"
 #: catalog/models.py:2629 catalog/models.py:3058 catalog/models.py:3108
 #: manage/templates/manage/back_in_stock/back_in_stock_list.html:23
 #: manage/templates/manage/carts/cart.html:144
-#: manage/templates/manage/dashboard/tiles/back_in_stock.html:13
 #: manage/templates/manage/dashboard/tiles/latest_reviews.html:13
 #: manage/templates/manage/dashboard/tiles/low_stock.html:11
 #: manage/templates/manage/dashboard/tiles/shelf_warmers.html:11
@@ -222,13 +221,12 @@ msgstr "Bitte geben Sie eine gültige E-Mail-Adresse ein."
 msgid "This product is deliverable."
 msgstr "Dieses Produkt ist lieferbar."
 
-#: catalog/back_in_stock_views.py:68
+#: catalog/back_in_stock_views.py:71
 msgid ""
-"Almost done: please confirm your address with the link in the e-mail we have "
-"just sent you."
+"Please check your inbox. We have sent you an e-mail about the notification."
 msgstr ""
-"Fast geschafft: Bitte bestätigen Sie Ihre Adresse mit dem Link in der E-"
-"Mail, die wir Ihnen gerade geschickt haben."
+"Bitte prüfen Sie Ihr Postfach. Wir haben Ihnen eine E-Mail zu dieser "
+"Benachrichtigung geschickt."
 
 #: catalog/models.py:158 catalog/models.py:618 catalog/models.py:2292
 #: catalog/models.py:2392 catalog/models.py:2585 catalog/models.py:2794
@@ -1344,7 +1342,12 @@ msgstr "Neue Bewertung wurde hinzugefügt."
 msgid "Please confirm: notification for %(product)s"
 msgstr "Bitte bestätigen: Benachrichtigung für %(product)s"
 
-#: mail/utils.py:235
+#: mail/utils.py:236
+#, python-format
+msgid "You are already on the list for %(product)s"
+msgstr "Sie stehen bereits auf der Liste für %(product)s"
+
+#: mail/utils.py:243
 #, python-format
 msgid "%(product)s is deliverable again"
 msgstr "%(product)s ist wieder lieferbar"
@@ -1622,7 +1625,7 @@ msgstr "Bestellungen pro Tag im Vergleich zum Vorjahr"
 msgid "Low stock"
 msgstr "Niedriger Bestand"
 
-#: manage/dashboard/tiles.py:257
+#: manage/dashboard/tiles.py:259
 msgid "Waiting for products"
 msgstr "Warten auf Produkte"
 
@@ -2498,7 +2501,7 @@ msgid "Delete"
 msgstr "Löschen"
 
 #: manage/templates/manage/back_in_stock/back_in_stock_list.html:41
-#: manage/templates/manage/dashboard/tiles/back_in_stock.html:28
+#: manage/templates/manage/dashboard/tiles/back_in_stock.html:17
 msgid "No customer waits for a product."
 msgstr "Kein Kunde wartet auf ein Produkt."
 
@@ -2616,7 +2619,6 @@ msgstr "Statische Blöcke"
 #: manage/templates/manage/customers/customer.html:10
 #: manage/templates/manage/customers/customer.html:86
 #: manage/templates/manage/customers/customer_list.html:82
-#: manage/templates/manage/dashboard/tiles/back_in_stock.html:14
 msgid "Customers"
 msgstr "Kunden"
 
@@ -3280,7 +3282,7 @@ msgstr "Vorjahr"
 msgid "Confirmed back-in-stock notifications."
 msgstr "Bestätigte Benachrichtigungen bei Lieferbarkeit."
 
-#: manage/templates/manage/dashboard/tiles/back_in_stock.html:32
+#: manage/templates/manage/dashboard/tiles/back_in_stock.html:19
 msgid "Show notifications"
 msgstr "Benachrichtigungen anzeigen"
 

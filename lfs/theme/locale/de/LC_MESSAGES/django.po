@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 10:12+0100\n"
+"POT-Creation-Date: 2026-12-10 10:16+0100\n"
 "PO-Revision-Date: 2011-03-30 09:35+0100\n"
 "Last-Translator: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -285,6 +285,7 @@ msgid "Back to the product"
 msgstr "Zurück zum Produkt"
 
 #: templates/lfs/catalog/back_in_stock/confirmed.html:12
+#: templates/lfs/mail/back_in_stock_already_subscribed_mail.html:11
 #: templates/lfs/mail/back_in_stock_confirm_mail.html:14
 msgid "Changed your mind?"
 msgstr "Anders überlegt?"
@@ -292,6 +293,7 @@ msgstr "Anders überlegt?"
 #: templates/lfs/catalog/back_in_stock/confirmed.html:13
 #: templates/lfs/catalog/back_in_stock/unsubscribe.html:3
 #: templates/lfs/catalog/back_in_stock/unsubscribe.html:7
+#: templates/lfs/mail/back_in_stock_already_subscribed_mail.html:11
 #: templates/lfs/mail/back_in_stock_confirm_mail.html:14
 msgid "Cancel the notification"
 msgstr "Benachrichtigung abbestellen"
@@ -996,6 +998,28 @@ msgstr ""
 "Bitte geben Sie aus Sicherheitsgründen Ihr altes Passwort ein und danach "
 "zweimal Ihr neues."
 
+#: templates/lfs/mail/back_in_stock_already_subscribed_mail.html:5
+#: templates/lfs/mail/back_in_stock_already_subscribed_mail.txt:1
+#, python-format
+msgid ""
+"You are already on the list for %(name)s: we will send you one e-mail as "
+"soon as it is deliverable again."
+msgstr ""
+"Sie stehen bereits auf der Liste für %(name)s: Wir schicken Ihnen eine E-"
+"Mail, sobald es wieder lieferbar ist."
+
+#: templates/lfs/mail/back_in_stock_already_subscribed_mail.html:8
+#: templates/lfs/mail/back_in_stock_already_subscribed_mail.txt:3
+msgid "If you did not ask for this, ignore this e-mail."
+msgstr "Wenn Sie das nicht angefordert haben, ignorieren Sie diese E-Mail."
+
+#: templates/lfs/mail/back_in_stock_already_subscribed_mail.txt:5
+#: templates/lfs/mail/back_in_stock_confirm_mail.txt:8
+msgid "Changed your mind? Open this link to cancel the notification:"
+msgstr ""
+"Anders überlegt? Öffnen Sie diesen Link, um die Benachrichtigung "
+"abzubestellen:"
+
 #: templates/lfs/mail/back_in_stock_confirm_mail.html:5
 #: templates/lfs/mail/back_in_stock_confirm_mail.txt:1
 #, python-format
@@ -1015,12 +1039,6 @@ msgstr ""
 #: templates/lfs/mail/back_in_stock_confirm_mail.txt:3
 msgid "Open this link and confirm the notification there:"
 msgstr "Öffnen Sie diesen Link und bestätigen Sie dort die Benachrichtigung:"
-
-#: templates/lfs/mail/back_in_stock_confirm_mail.txt:8
-msgid "Changed your mind? Open this link to cancel the notification:"
-msgstr ""
-"Anders überlegt? Öffnen Sie diesen Link, um die Benachrichtigung "
-"abzubestellen:"
 
 #: templates/lfs/mail/back_in_stock_mail.html:5
 #: templates/lfs/mail/back_in_stock_mail.txt:1
