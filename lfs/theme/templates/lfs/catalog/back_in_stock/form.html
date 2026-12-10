@@ -16,8 +16,7 @@
         </button>
     </div>
     <p class="back-in-stock-answer mt-2 mb-0" role="status" aria-live="polite" hidden></p>
-    <p class="form-text mb-0">
-        {% trans "Only for this notification, confirmed by e-mail." %}
-        {% if SHOP.privacy_policy_url %}<a href="{{ SHOP.privacy_policy_url }}" target="_blank" rel="noopener">{% trans "Privacy" %}</a>{% endif %}
-    </p>
+    {% if SHOP.privacy_policy_url %}
+        <p class="form-text small text-end mb-0"><a class="text-body-secondary" href="{{ SHOP.privacy_policy_url }}" target="_blank" rel="noopener">{% trans "Privacy" %}</a></p>
+    {% endif %}
 </div>

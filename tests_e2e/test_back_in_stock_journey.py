@@ -9,8 +9,6 @@ from playwright.sync_api import Page, expect
 
 from lfs.catalog.models import BackInStockSubscription, Product
 
-NOTE = "Only for this notification, confirmed by e-mail."
-
 
 def test_a_visitor_subscribes_confirms_and_gets_the_mail_when_the_product_is_back(
     visitor_page: Page, rose_bush: Product
@@ -23,9 +21,8 @@ def test_a_visitor_subscribes_confirms_and_gets_the_mail_when_the_product_is_bac
     visitor_page.get_by_role("button", name="Notify me").click()
 
     expect(visitor_page.get_by_role("status")).to_have_text(re.compile("Please check your inbox"))
-    # Only the answer is left of the form: the note that a link to confirm comes first is past.
+    # Only the answer is left of the form.
     expect(visitor_page.get_by_label("Get an e-mail when this product is deliverable again")).to_have_count(0)
-    expect(visitor_page.get_by_text(NOTE)).to_have_count(0)
     assert visitor_page.url.endswith("/product/rose-bush/")  # answered in place, no page load
     assert [message.to for message in mail.outbox] == [["jane@example.com"]]
 
@@ -56,11 +53,10 @@ def test_an_invalid_address_is_answered_in_place_and_can_be_corrected(visitor_pa
     expect(field).to_be_visible()
     assert not BackInStockSubscription.objects.exists()
 
-    field.fill("jane@example")  # the browser takes it, the shop refuses it: the form and its note stay for a retry
+    field.fill("jane@example")  # the browser takes it, the shop refuses it: the form stays for a retry
     field.press("Enter")
     expect(visitor_page.get_by_role("status")).to_have_text("Please enter a valid e-mail address.")
     expect(field).to_be_visible()
-    expect(visitor_page.get_by_text(NOTE)).to_be_visible()
     assert not BackInStockSubscription.objects.exists()
 
     field.fill("jane@example.com")

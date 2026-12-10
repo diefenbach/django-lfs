@@ -52,7 +52,7 @@ def test_a_product_that_is_not_deliverable_offers_the_form_instead_of_the_cart_b
     assert f'name="back_in_stock_product_id" value="{lamp.id}"' in form
     assert re.search(r'<input[^>]*type="email"[^>]*name="back_in_stock_email"', form)
     assert f'formaction="{reverse("lfs_back_in_stock_subscribe")}"' in form
-    assert '<a href="/page/datenschutz/"' in form
+    assert 'href="/page/datenschutz/"' in form
 
 
 def test_a_product_out_of_stock_offers_the_form(client):
@@ -87,7 +87,7 @@ def test_without_a_privacy_page_the_form_has_no_privacy_link(client, shop):
 
     form = form_of(page(client, lamp))
 
-    assert "Privacy policy" not in form
+    assert "Privacy" not in form
 
 
 def test_a_variant_chosen_on_the_page_brings_the_form_for_itself(client):
