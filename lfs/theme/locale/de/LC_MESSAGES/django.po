@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 19:59+0100\n"
+"POT-Creation-Date: 2026-12-10 10:02+0100\n"
 "PO-Revision-Date: 2011-03-30 09:35+0100\n"
 "Last-Translator: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -119,8 +119,8 @@ msgid "Checkout"
 msgstr "Zur Kasse"
 
 #: templates/lfs/cart/added_to_cart.html:28
-#: templates/lfs/catalog/products/product_inline.html:410
-#: templates/lfs/catalog/products/product_inline.html:448
+#: templates/lfs/catalog/products/product_inline.html:413
+#: templates/lfs/catalog/products/product_inline.html:451
 msgid "Accessories"
 msgstr "Zubehör"
 
@@ -156,7 +156,7 @@ msgid "Your Cart"
 msgstr "Ihr Warenkorb"
 
 #: templates/lfs/cart/cart_inline.html:17
-#: templates/lfs/catalog/products/product_inline.html:402
+#: templates/lfs/catalog/products/product_inline.html:405
 #: templates/lfs/checkout/checkout_cart_inline.html:7
 msgid "Description"
 msgstr "Beschreibung"
@@ -249,6 +249,75 @@ msgstr "zzgl. Versandkosten"
 msgid "Your Cart is empty"
 msgstr "Ihr Warenkorb ist leer"
 
+#: templates/lfs/catalog/back_in_stock/confirmed.html:3
+msgid "Notification confirmed"
+msgstr "Benachrichtigung bestätigt"
+
+#: templates/lfs/catalog/back_in_stock/confirmed.html:6
+msgid "Thank you"
+msgstr "Vielen Dank!"
+
+#: templates/lfs/catalog/back_in_stock/confirmed.html:8
+#, python-format
+msgid "We will notify you as soon as %(name)s is deliverable again."
+msgstr "Wir benachrichtigen Sie, sobald %(name)s wieder lieferbar ist."
+
+#: templates/lfs/catalog/back_in_stock/confirmed.html:10
+#: templates/lfs/catalog/back_in_stock/unsubscribed.html:8
+#: templates/reviews/already_rated.html:13
+#: templates/reviews/review_form.html:60 templates/reviews/thank_you.html:27
+msgid "Back to the product"
+msgstr "Zurück zum Produkt"
+
+#: templates/lfs/catalog/back_in_stock/confirmed.html:12
+#: templates/lfs/mail/back_in_stock_confirm_mail.html:14
+msgid "Changed your mind?"
+msgstr "Anders überlegt?"
+
+#: templates/lfs/catalog/back_in_stock/confirmed.html:13
+#: templates/lfs/mail/back_in_stock_confirm_mail.html:14
+msgid "Cancel the notification"
+msgstr "Benachrichtigung abbestellen"
+
+#: templates/lfs/catalog/back_in_stock/form.html:8
+msgid "Sorry, that did not work. Please try again later."
+msgstr ""
+"Das hat leider nicht geklappt. Bitte versuchen Sie es später noch einmal."
+
+#: templates/lfs/catalog/back_in_stock/form.html:10
+msgid "Get an e-mail when this product is deliverable again"
+msgstr "E-Mail erhalten, sobald dieses Produkt wieder lieferbar ist"
+
+#: templates/lfs/catalog/back_in_stock/form.html:13
+msgid "Your e-mail address"
+msgstr "Ihre E-Mail-Adresse"
+
+#: templates/lfs/catalog/back_in_stock/form.html:15
+msgid "Notify me"
+msgstr "Benachrichtigen"
+
+#: templates/lfs/catalog/back_in_stock/form.html:20
+msgid ""
+"We first send you a link to confirm. Your address is used only for this "
+"notification."
+msgstr ""
+"Wir schicken Ihnen zuerst einen Link zur Bestätigung. Ihre Adresse wird nur "
+"für diese Benachrichtigung verwendet."
+
+#: templates/lfs/catalog/back_in_stock/form.html:21
+msgid "Privacy policy"
+msgstr "Datenschutzerklärung"
+
+#: templates/lfs/catalog/back_in_stock/unsubscribed.html:3
+#: templates/lfs/catalog/back_in_stock/unsubscribed.html:6
+msgid "Notification cancelled"
+msgstr "Benachrichtigung abbestellt"
+
+#: templates/lfs/catalog/back_in_stock/unsubscribed.html:7
+msgid "You will not get a notification. Your e-mail address has been deleted."
+msgstr ""
+"Sie erhalten keine Benachrichtigung. Ihre E-Mail-Adresse wurde gelöscht."
+
 #: templates/lfs/catalog/breadcrumbs.html:3
 #: templates/lfs/catalog/breadcrumbs.html:30 templates/lfs/shop/menu.html:3
 #: templates/lfs/shop/shop.html:45 templates/lfs/shop/tabs.html:7
@@ -284,7 +353,7 @@ msgid "from"
 msgstr "ab"
 
 #: templates/lfs/catalog/categories/product/default.html:71
-#: templates/lfs/catalog/products/product_inline.html:378
+#: templates/lfs/catalog/products/product_inline.html:381
 #: templates/lfs/portlets/featured.html:33
 #: templates/lfs/portlets/forsale.html:33 templates/lfs/portlets/latest.html:33
 #: templates/lfs/portlets/product_rows.html:43
@@ -293,7 +362,7 @@ msgid "*inc. VAT"
 msgstr "*inkl. MwSt. zzgl. Versand"
 
 #: templates/lfs/catalog/categories/product/default.html:74
-#: templates/lfs/catalog/products/product_inline.html:380
+#: templates/lfs/catalog/products/product_inline.html:383
 #: templates/lfs/portlets/featured.html:35
 #: templates/lfs/portlets/forsale.html:35 templates/lfs/portlets/latest.html:35
 #: templates/lfs/portlets/product_rows.html:44
@@ -376,39 +445,39 @@ msgstr "Menge"
 msgid "Add to cart"
 msgstr "In den Warenkorb"
 
-#: templates/lfs/catalog/products/product_inline.html:383
+#: templates/lfs/catalog/products/product_inline.html:386
 msgid "** price previously asked in the shop"
 msgstr "** zuvor im Shop verlangter Preis"
 
-#: templates/lfs/catalog/products/product_inline.html:390
+#: templates/lfs/catalog/products/product_inline.html:393
 msgid "Shipping weight"
 msgstr "Versandgewicht"
 
-#: templates/lfs/catalog/products/product_inline.html:417
+#: templates/lfs/catalog/products/product_inline.html:420
 #: templates/lfs/portlets/average_rating.html:9
 #: templates/reviews/average_for_instance.html:4
 #: templates/reviews/reviews_for_instance.html:6
 msgid "Reviews"
 msgstr "Bewertungen"
 
-#: templates/lfs/catalog/products/product_inline.html:433
-#: templates/lfs/catalog/products/product_inline.html:494
+#: templates/lfs/catalog/products/product_inline.html:436
+#: templates/lfs/catalog/products/product_inline.html:497
 msgid "Attachments"
 msgstr "Anhänge"
 
-#: templates/lfs/catalog/products/product_inline.html:449
+#: templates/lfs/catalog/products/product_inline.html:452
 msgid "Checked accessories go into the cart together with the product."
 msgstr "Angehaktes Zubehör kommt zusammen mit dem Produkt in den Warenkorb."
 
-#: templates/lfs/catalog/products/product_inline.html:477
+#: templates/lfs/catalog/products/product_inline.html:480
 msgid "Downloads"
 msgstr "Downloads"
 
-#: templates/lfs/catalog/sorting.html:10
+#: templates/lfs/catalog/sorting.html:9
 msgid "Relevance"
 msgstr "Relevanz"
 
-#: templates/lfs/catalog/sorting.html:14 templates/lfs/portlets/filter.html:111
+#: templates/lfs/catalog/sorting.html:17 templates/lfs/portlets/filter.html:111
 msgid "Go!"
 msgstr "Los!"
 
@@ -899,6 +968,50 @@ msgid ""
 msgstr ""
 "Bitte geben Sie aus Sicherheitsgründen Ihr altes Passwort ein und danach "
 "zweimal Ihr neues."
+
+#: templates/lfs/mail/back_in_stock_confirm_mail.html:5
+#: templates/lfs/mail/back_in_stock_confirm_mail.txt:1
+#, python-format
+msgid "You asked to be notified when %(name)s is deliverable again."
+msgstr ""
+"Sie möchten benachrichtigt werden, sobald %(name)s wieder lieferbar ist."
+
+#: templates/lfs/mail/back_in_stock_confirm_mail.html:8
+msgid "Confirm the notification"
+msgstr "Benachrichtigung bestätigen"
+
+#: templates/lfs/mail/back_in_stock_confirm_mail.html:11
+#: templates/lfs/mail/back_in_stock_confirm_mail.txt:6
+msgid ""
+"If you did not ask for this, ignore this e-mail; we will not write to you "
+"again."
+msgstr ""
+"Wenn Sie das nicht angefordert haben, ignorieren Sie diese E-Mail; wir "
+"schreiben Ihnen nicht wieder."
+
+#: templates/lfs/mail/back_in_stock_confirm_mail.txt:3
+msgid "Please confirm with this link:"
+msgstr "Bitte bestätigen Sie mit diesem Link:"
+
+#: templates/lfs/mail/back_in_stock_confirm_mail.txt:8
+msgid "Cancel the notification:"
+msgstr "Benachrichtigung abbestellen:"
+
+#: templates/lfs/mail/back_in_stock_mail.html:5
+#: templates/lfs/mail/back_in_stock_mail.txt:1
+#, python-format
+msgid "Good news: %(name)s is deliverable again."
+msgstr "Gute Nachricht: %(name)s ist wieder lieferbar."
+
+#: templates/lfs/mail/back_in_stock_mail.html:8
+msgid "To the product"
+msgstr "Zum Produkt"
+
+#: templates/lfs/mail/back_in_stock_mail.html:11
+#: templates/lfs/mail/back_in_stock_mail.txt:5
+msgid "This is the only notification; your e-mail address has been deleted."
+msgstr ""
+"Dies ist die einzige Benachrichtigung; Ihre E-Mail-Adresse wurde gelöscht."
 
 #: templates/lfs/mail/contact_mail.html:7
 msgid "A new mail has been received:"
@@ -1445,11 +1558,6 @@ msgstr "Bewertung"
 msgid "You have already rated this product."
 msgstr "Sie haben dieses Produkt bereits bewertet."
 
-#: templates/reviews/already_rated.html:13
-#: templates/reviews/review_form.html:60 templates/reviews/thank_you.html:27
-msgid "Back to the product"
-msgstr "Zurück zum Produkt"
-
 #: templates/reviews/review_form.html:8
 msgid "Add Review"
 msgstr "Bewertung hinzufügen"
@@ -1563,9 +1671,6 @@ msgstr "Ihre Bewertung hilft anderen Kunden bei der Auswahl."
 
 #~ msgid "Add review"
 #~ msgstr "Bewertung hinzufügen"
-
-#~ msgid "Thank you"
-#~ msgstr "Vielen Dank!"
 
 #~ msgid "Go to the reviewed product"
 #~ msgstr "Zum bewerteten Produkt"
