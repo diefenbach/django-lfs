@@ -1,7 +1,8 @@
 """Subscribe, confirm and cancel: the customer's side of the back-in-stock notifications.
 
 The form on a product that is not deliverable posts to ``subscribe``; the confirmation mail links to ``confirm``,
-every mail and the confirmation page to ``unsubscribe``. The mail that the product is deliverable again is sent by
+the confirmation mail and the confirmation page to ``unsubscribe``. Both links open a page whose button acts. The
+mail that the product is deliverable again is sent by
 ``lfs.catalog.listeners.notify_back_in_stock``.
 """
 
@@ -12,7 +13,7 @@ from django.http import HttpRequest, HttpResponse, HttpResponseRedirect, JsonRes
 from django.shortcuts import get_object_or_404, render
 from django.utils import timezone
 from django.utils.translation import gettext as _
-from django.views.decorators.http import require_GET, require_POST
+from django.views.decorators.http import require_http_methods, require_POST
 
 import lfs.core.utils
 from lfs.catalog.models import BackInStockSubscription, Product
@@ -69,19 +70,32 @@ def subscribe(request: HttpRequest) -> HttpResponse:
     )
 
 
-@require_GET
+@require_http_methods(["GET", "POST"])
 def confirm(request: HttpRequest, token: str) -> HttpResponse:
-    """Confirms the subscription of ``token`` (the link of the confirmation mail); 404 for an unknown token."""
+    """The page of the confirmation mail's link; 404 for an unknown token.
+
+    A GET only shows the page with its button, so a mail scanner that opens the link confirms nothing; the button's
+    POST confirms the subscription (a second time keeps the first date) and thanks the customer.
+    """
     subscription = get_object_or_404(BackInStockSubscription.objects.select_related("product"), token=token)
+    if request.method == "GET":
+        return render(request, "lfs/catalog/back_in_stock/confirm.html", {"subscription": subscription})
     if subscription.confirmed is None:
         subscription.confirmed = timezone.now()
         subscription.save(update_fields=["confirmed"])
     return render(request, "lfs/catalog/back_in_stock/confirmed.html", {"subscription": subscription})
 
 
-@require_GET
+@require_http_methods(["GET", "POST"])
 def unsubscribe(request: HttpRequest, token: str) -> HttpResponse:
-    """Deletes the subscription of ``token``. An unknown token shows the same page: it may be gone already."""
+    """The page of the cancel link of the mails and the confirmation page.
+
+    A GET only shows the page with its button, so a mail scanner that opens the link deletes nothing; the button's
+    POST deletes the subscription. Both pages look the same for an unknown token: the subscription may be gone
+    already, and the page must not tell whether an address is subscribed.
+    """
+    if request.method == "GET":
+        return render(request, "lfs/catalog/back_in_stock/unsubscribe.html", {"token": token})
     subscription = BackInStockSubscription.objects.select_related("product").filter(token=token).first()
     product = subscription.product if subscription else None
     if subscription:

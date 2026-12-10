@@ -1,6 +1,6 @@
 """A visitor asks to be told when a product that is not deliverable is back: the form on the product page answers in
-place (product.js), the link of the confirmation mail confirms, and saving the product deliverable sends the one
-back-in-stock mail."""
+place (product.js), the button on the page of the confirmation mail's link confirms, and saving the product
+deliverable sends the one back-in-stock mail."""
 
 import re
 
@@ -27,6 +27,8 @@ def test_a_visitor_subscribes_confirms_and_gets_the_mail_when_the_product_is_bac
 
     confirm_url = re.search(r"https?://\S+/back-in-stock/confirm/\S+/", mail.outbox[0].body)[0]
     visitor_page.goto(confirm_url)
+    assert BackInStockSubscription.objects.get().confirmed is None  # opening the link confirms nothing
+    visitor_page.get_by_role("button", name="Confirm").click()
     expect(visitor_page.get_by_role("heading", name="Thank you")).to_be_visible()
     assert BackInStockSubscription.objects.get().confirmed is not None
 

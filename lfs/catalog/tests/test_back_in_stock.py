@@ -5,9 +5,11 @@ Django's test outbox."""
 
 import datetime
 import logging
+import re
 
 import pytest
 from django.core import mail
+from django.test import Client
 from django.urls import reverse
 from django.utils import timezone
 
@@ -196,13 +198,36 @@ def test_a_failing_mail_server_is_logged_and_the_customer_gets_the_answer(client
     assert caplog.records and caplog.records[0].exc_info is not None  # with its traceback
 
 
-# Confirming and cancelling
+# Confirming and cancelling: the links of the mails open a page with a button; only its POST acts, so a mail
+# scanner that opens the links confirms or cancels nothing.
 
 
-def test_the_confirmation_link_confirms_the_subscription(client, lamp):
+def post_button(client: Client, url: str):
+    """Open ``url`` and press the page's button, sending its form with the CSRF token as a browser does."""
+    page = client.get(url).content.decode()
+    form = re.search(r'<form[^>]*method="post"[^>]*action="([^"]*)"[^>]*>(.*?)</form>', page, re.S)
+    token = re.search(r'name="csrfmiddlewaretoken" value="([^"]+)"', form[2])[1]
+    return client.post(form[1], {"csrfmiddlewaretoken": token})
+
+
+def test_opening_the_confirmation_link_confirms_nothing(client, lamp):
     subscription = BackInStockSubscription.objects.create(product=lamp, email="jane@example.com")
 
     response = client.get(reverse("lfs_back_in_stock_confirm", args=[subscription.token]))
+
+    assert response.status_code == 200
+    subscription.refresh_from_db()
+    assert subscription.confirmed is None
+    assert "Confirm" in response.content.decode()
+
+
+def test_the_button_of_the_confirmation_page_confirms_the_subscription():
+    """Through a client that checks the CSRF token, as the shop does."""
+    client = Client(enforce_csrf_checks=True)
+    lamp = Product.objects.create(name="Lamp", slug="lamp", active=True, deliverable=False, price=10)
+    subscription = BackInStockSubscription.objects.create(product=lamp, email="jane@example.com")
+
+    response = post_button(client, reverse("lfs_back_in_stock_confirm", args=[subscription.token]))
 
     assert response.status_code == 200
     subscription.refresh_from_db()
@@ -212,28 +237,51 @@ def test_the_confirmation_link_confirms_the_subscription(client, lamp):
     assert reverse("lfs_back_in_stock_unsubscribe", args=[subscription.token]) in content
 
 
+def test_a_post_without_the_csrf_token_confirms_nothing(lamp):
+    subscription = BackInStockSubscription.objects.create(product=lamp, email="jane@example.com")
+
+    response = Client(enforce_csrf_checks=True).post(reverse("lfs_back_in_stock_confirm", args=[subscription.token]))
+
+    assert response.status_code == 403
+    subscription.refresh_from_db()
+    assert subscription.confirmed is None
+
+
 def test_confirming_twice_keeps_the_first_date(client, lamp):
     subscription = BackInStockSubscription.objects.create(
         product=lamp, email="jane@example.com", confirmed=timezone.now() - datetime.timedelta(days=3)
     )
     first = subscription.confirmed
 
-    client.get(reverse("lfs_back_in_stock_confirm", args=[subscription.token]))
+    client.post(reverse("lfs_back_in_stock_confirm", args=[subscription.token]))
 
     subscription.refresh_from_db()
     assert subscription.confirmed == first
 
 
-def test_an_unknown_confirmation_token_is_not_found(client, lamp):
-    response = client.get(reverse("lfs_back_in_stock_confirm", args=["unknown"]))
+@pytest.mark.parametrize("method", ["get", "post"])
+def test_an_unknown_confirmation_token_is_not_found(client, lamp, method):
+    response = getattr(client, method)(reverse("lfs_back_in_stock_confirm", args=["unknown"]))
 
     assert response.status_code == 404
 
 
-def test_the_cancel_link_deletes_the_subscription(client, lamp):
+def test_opening_the_cancel_link_deletes_nothing(client, lamp):
     subscription = confirmed(lamp)
 
     response = client.get(reverse("lfs_back_in_stock_unsubscribe", args=[subscription.token]))
+
+    assert response.status_code == 200
+    assert BackInStockSubscription.objects.filter(pk=subscription.pk).exists()
+    assert "Unsubscribe" in response.content.decode()
+
+
+def test_the_button_of_the_cancel_page_deletes_the_subscription(lamp):
+    subscription = confirmed(lamp)
+
+    response = post_button(
+        Client(enforce_csrf_checks=True), reverse("lfs_back_in_stock_unsubscribe", args=[subscription.token])
+    )
 
     assert response.status_code == 200
     assert not BackInStockSubscription.objects.exists()
@@ -242,11 +290,33 @@ def test_the_cancel_link_deletes_the_subscription(client, lamp):
     assert lamp.get_absolute_url() in content
 
 
-def test_an_unknown_cancel_token_shows_the_same_page(client, lamp):
-    response = client.get(reverse("lfs_back_in_stock_unsubscribe", args=["unknown"]))
+def test_a_cancel_post_without_the_csrf_token_deletes_nothing(lamp):
+    subscription = confirmed(lamp)
 
+    response = Client(enforce_csrf_checks=True).post(
+        reverse("lfs_back_in_stock_unsubscribe", args=[subscription.token])
+    )
+
+    assert response.status_code == 403
+    assert BackInStockSubscription.objects.exists()
+
+
+def test_an_unknown_cancel_token_shows_the_same_pages(client, lamp):
+    """The pages do not tell whether a subscription exists: it may be gone already."""
+    known = confirmed(lamp)
+    url = reverse("lfs_back_in_stock_unsubscribe", args=["unknown"])
+    known_url = reverse("lfs_back_in_stock_unsubscribe", args=[known.token])
+
+    def page(u: str) -> str:
+        return re.sub(r'name="csrfmiddlewaretoken" value="[^"]+"', "", client.get(u).content.decode())
+
+    unknown_page, known_page = page(url), page(known_url)
+    response = client.post(url)
+
+    assert unknown_page == known_page.replace(known_url, url)
     assert response.status_code == 200
     assert "Your e-mail address has been deleted." in response.content.decode()
+    assert BackInStockSubscription.objects.exists()
 
 
 # The back-in-stock mail

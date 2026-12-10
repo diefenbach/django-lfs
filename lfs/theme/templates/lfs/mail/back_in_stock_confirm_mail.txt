@@ -1,11 +1,11 @@
 {% autoescape off %}{% load i18n %}{% blocktrans with name=product_name %}You asked to be notified when {{ name }} is deliverable again.{% endblocktrans %}
 
-{% trans "Please confirm with this link:" %}
+{% trans "Open this link and confirm the notification there:" %}
 {{ confirm_url }}
 
 {% trans "If you did not ask for this, ignore this e-mail; we will not write to you again." %}
 
-{% trans "Cancel the notification:" %}
+{% trans "Changed your mind? Open this link to cancel the notification:" %}
 {{ unsubscribe_url }}
 
 {% include "lfs/mail/mail_text_footer.html" %}{% endautoescape %}
