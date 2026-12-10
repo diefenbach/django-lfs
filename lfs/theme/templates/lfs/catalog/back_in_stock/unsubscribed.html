@@ -1,7 +1,8 @@
 {% extends "lfs/base.html" %}
-{% load i18n lfs_theme_tags %}
+{% load i18n lfs_theme_tags lfs_tags %}
 {% block title %}{% trans "Notification cancelled" %} | {% site_name %}{% endblock %}
 {% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block breadcrumbs %}{% breadcrumbs _("Notification cancelled") %}{% endblock %}
 {% block content %}
     <h1 class="first-heading">{% trans "Notification cancelled" %}</h1>
     <p>{% trans "You will not get a notification. Your e-mail address has been deleted." %}</p>

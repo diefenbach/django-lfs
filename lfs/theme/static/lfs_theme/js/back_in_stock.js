@@ -16,6 +16,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         const confirmed = html.getElementById('back-in-stock-page');
         if (!confirmed) throw new Error('The answer has no confirmed page');
         page.replaceWith(confirmed);
+        const crumbs = html.getElementById('breadcrumbs');
+        if (crumbs) document.getElementById('breadcrumbs')?.replaceWith(crumbs);
         document.title = html.title;
     } catch (error) {
         console.error('Confirming the back-in-stock notification failed:', error);
