@@ -10,7 +10,9 @@ Here you see the customers who wait for a product (``Marketing / Back-in-stock n
 
 On the page of a product that is not deliverable, the shop shows a form instead of the cart button: the customer
 enters an e-mail address and gets a mail with a link to a page where they confirm it with a button (double
-opt-in). As soon as the product is active
+opt-in). An address that is confirmed for the product already gets a mail instead that it is on the list, with
+the link to cancel; the shop answers the same in both cases, so nobody learns from the form whether an address is
+subscribed. As soon as the product is active
 and deliverable again, every confirmed address gets one mail with a link to the product, and LFS deletes the
 notification. A notification made on a variant's page belongs to that variant. The confirmation mail and the
 confirmation page carry a link to a page where the customer cancels the notification with a button. Only the buttons

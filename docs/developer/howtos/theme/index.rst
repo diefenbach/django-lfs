@@ -100,9 +100,10 @@ The links of the mails open ``lfs/catalog/back_in_stock/confirm.html`` and ``uns
 whose button posts to the same URL; only that POST confirms or deletes the subscription, so a link checker that
 opens the links changes nothing. The pages after the button are ``confirmed.html`` and ``unsubscribed.html``.
 ``unsubscribe.html`` gets only the ``token`` and looks the same for an unknown token. The mails are
-``lfs/mail/back_in_stock_confirm_mail.html`` and ``.txt`` (with ``confirm_url`` and ``unsubscribe_url``) and
-``lfs/mail/back_in_stock_mail.html`` and ``.txt`` (with ``product_url``), all with ``product_name``, the product's
-name as the shop shows it (a variant with its properties).
+``lfs/mail/back_in_stock_confirm_mail.html`` and ``.txt`` (with ``confirm_url`` and ``unsubscribe_url``),
+``lfs/mail/back_in_stock_already_subscribed_mail.html`` and ``.txt`` (to a confirmed address that subscribes
+again, with ``unsubscribe_url``) and ``lfs/mail/back_in_stock_mail.html`` and ``.txt`` (with ``product_url``),
+all with ``product_name``, the product's name as the shop shows it (a variant with its properties).
 
 Small changes: templates in the project
 =======================================
