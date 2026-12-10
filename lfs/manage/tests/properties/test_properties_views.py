@@ -258,6 +258,25 @@ class TestSave:
         assert response["Location"] == url
         assert messages_of(response) == ["Property has been saved."]
 
+    def test_saves_the_google_aspect(self, manager):
+        size = Property.objects.create(name="Abmessung", title="Abmessung (B x H)")
+        url = reverse("lfs_manage_property", kwargs={"id": size.id})
+        page = manager.get(url)
+        assert 'name="google_aspect"' in page.content.decode()
+
+        manager.post(url, form_data(page) | {"google_aspect": "size"})
+
+        assert Property.objects.get(pk=size.pk).google_aspect == "size"
+
+    def test_an_unknown_google_aspect_is_refused(self, manager):
+        size = Property.objects.create(name="Abmessung", title="Abmessung (B x H)", google_aspect="size")
+        url = reverse("lfs_manage_property", kwargs={"id": size.id})
+
+        response = manager.post(url, form_data(manager.get(url)) | {"google_aspect": "suggestedGender"})
+
+        assert response.context["form"].errors["google_aspect"]
+        assert Property.objects.get(pk=size.pk).google_aspect == "size"
+
     def test_changing_the_type_drops_the_stored_values(self, manager):
         colour = Property.objects.create(name="Colour", title="Colour", type=PROPERTY_TEXT_FIELD)
         stored_value(colour)

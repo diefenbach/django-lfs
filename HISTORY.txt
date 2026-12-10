@@ -39,6 +39,10 @@ Added
 
 Changed
 
+* Properties have a "Google attribute" (size, colour, material, pattern or none) that decides how their values of a
+  variant appear in the structured data of the product page (schema.org ``variesBy``), instead of keywords in the
+  property's title. A migration sets it from the title as before, and "Abmessung" now counts as a size; see the
+  upgrade notes.
 * Dashboard: every tile whose figures come from a list of the management has a footer that leads to it (orders,
   open orders, reviews, ...), and the card footers of the management are tinted. Every tile fits a single row at any
   width: lists show as many entries as fit (also the open orders, the greeting's tasks and the products waited for),

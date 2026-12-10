@@ -61,24 +61,6 @@ def image_size(image):
     return (width, height) if width and height else None
 
 
-# Google supports only these schema.org properties in ProductGroup.variesBy; LFS property titles are
-# free text, so they are matched by keyword. Properties without a match still name the variant.
-VARIANT_ASPECTS = (
-    ("size", ("länge", "höhe", "größe", "breite", "stärke", "dicke", "format", "maß")),
-    ("color", ("farbe", "lasur")),
-    ("material", ("holzart", "material")),
-)
-
-
-def variant_aspect(title):
-    """Return the schema.org property ("size", "color", "material") for an LFS property title, or None."""
-    lowered = title.lower()
-    for aspect, keywords in VARIANT_ASPECTS:
-        if any(keyword in lowered for keyword in keywords):
-            return aspect
-    return None
-
-
 def _property_text(prop):
     """Return a variant property's value with its unit, e.g. "2,15 m"."""
     return f"{prop['value']} {prop['unit']}".strip()
@@ -110,10 +92,11 @@ def own_sku(product):
 
 
 def _aspects(variant):
-    """Return the variant's schema.org aspects, e.g. {"size": "2,15 m"}."""
+    """Return the variant's schema.org aspects by the Google attribute of its properties, e.g. {"size": "2,15 m"}."""
     aspects = {}
     for prop in variant.get_variant_properties():
-        aspect = variant_aspect(prop["title"])
+        # .get: variant properties cached before the field existed lack it until the cache expires.
+        aspect = prop.get("google_aspect")
         if aspect:
             aspects[aspect] = ", ".join(filter(None, (aspects.get(aspect), _property_text(prop))))
     return aspects

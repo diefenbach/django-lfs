@@ -58,6 +58,14 @@ Upgrading from 1.14.0 to 1.15.0
    ``var(--bs-border-color)``, ``var(--bs-secondary-color)`` ...) instead, which suit both modes. Text editors
    (TinyMCE) of add-ons get the dark skin without a change.
 
+#. Which property of a variant is its size, colour or material in the structured data of a product page (schema.org
+   ``variesBy``) is no longer guessed from the property's title but set in its new field ``Google attribute`` (see
+   :ref:`properties_management_data`). The migration ``catalog.0022_prefill_property_google_aspect`` sets it once
+   from the title by the keywords LFS used so far, and also makes titles with "Abmessung" a size, so the structured
+   data stay as they were. Check the field of your variant properties after the upgrade. ``VARIANT_ASPECTS`` and
+   ``variant_aspect`` of ``lfs.core.templatetags.lfs_seo_tags`` are gone; ``Product.get_variant_properties()`` gives
+   each property's ``google_aspect``.
+
 Upgrading from 1.13.0 to 1.14.0
 ===============================
 

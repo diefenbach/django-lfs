@@ -6257,10 +6257,39 @@ msgstr ""
 "Geben Sie eine URL (https://…), einen Pfad im Shop (/page/…) oder \"mailto:"
 "\" mit einer Adresse ein."
 
-#: mail/utils.py:216
-#, python-format
-msgid "Thank you for your review of %(product)s"
-msgstr "Vielen Dank für Ihre Bewertung von %(product)s"
+#: catalog/models.py:2421
+msgid "Google attribute"
+msgstr "Google-Merkmal"
+
+#: catalog/models.py:2427
+msgid ""
+"What the values of the property are for Google. Variants differ by it in the "
+"structured data of the product page; without it the property only names the "
+"variant."
+msgstr ""
+"Was die Werte der Eigenschaft für Google sind. In den strukturierten Daten "
+"der Produktseite unterscheiden sich die Varianten danach; ohne Merkmal "
+"benennt die Eigenschaft nur die Variante."
+
+#: catalog/settings.py:113
+msgid "None"
+msgstr "Keins"
+
+#: catalog/settings.py:114
+msgid "Size"
+msgstr "Größe"
+
+#: catalog/settings.py:115
+msgid "Color"
+msgstr "Farbe"
+
+#: catalog/settings.py:116
+msgid "Material"
+msgstr "Material"
+
+#: catalog/settings.py:117
+msgid "Pattern"
+msgstr "Muster"
 
 #: manage/review_mails/views.py:30
 msgid "Rating mails have been sent successfully."
@@ -6298,6 +6327,11 @@ msgstr "Bewertungsmails versenden"
 #: manage/templates/manage/review_mails/review_mails.html:69
 msgid "No orders are currently eligible for rating mails."
 msgstr "Zurzeit gibt es keine Bestellungen für Bewertungsmails."
+
+#: mail/utils.py:216
+#, python-format
+msgid "Thank you for your review of %(product)s"
+msgstr "Vielen Dank für Ihre Bewertung von %(product)s"
 
 #~ msgid "Delivery Time"
 #~ msgstr "Lieferzeit"
