@@ -1,5 +1,5 @@
 {% load i18n %}
-{# One row over the whole width: the number on the left, the products waited for most in one line, the list on the right. #}
+{# One row over the whole width: the number on the left, the products waited for most in one line; the link to the list in the footer. #}
 <section id="{{ tile.key }}" class="card border-0 shadow-sm h-100">
     <div class="card-header bg-primary-subtle d-flex align-items-center gap-2">
         <h3 class="h6 card-title mb-0"><i class="bi bi-bell me-1"></i>{{ tile.title }}</h3>
@@ -16,6 +16,8 @@
         {% else %}
         <p class="text-muted mb-0 flex-grow-1">{% trans 'No customer waits for a product.' %}</p>
         {% endif %}
+    </div>
+    <div class="card-footer bg-transparent text-end">
         <a class="btn btn-outline-primary btn-sm" href="{% url 'lfs_manage_back_in_stock' %}">{% trans 'Show notifications' %}</a>
     </div>
 </section>
