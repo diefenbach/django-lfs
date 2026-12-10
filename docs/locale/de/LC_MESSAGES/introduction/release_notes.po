@@ -28,8 +28,8 @@ msgstr ""
 "Alle Änderungen jeder LFS-Version, die neueste zuerst. Was beim "
 "Aktualisieren zu tun ist, steht in den :doc:`upgrade_notes`."
 
-msgid "1.15.1 (unreleased)"
-msgstr "1.15.1 (unveröffentlicht)"
+msgid "1.15.1 (2026-12-10)"
+msgstr "1.15.1 (2026-12-10)"
 
 msgid "Changed"
 msgstr "Geändert"
