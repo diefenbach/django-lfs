@@ -63,6 +63,21 @@
         overflow-y: auto;
     }
 
+    /* A name in a tile's list takes one line, cut off with an ellipsis; its title shows it whole. */
+    .dashboard-cell .dashboard-name {
+        max-width: 0;
+        width: 100%;
+    }
+
+    .dashboard-fit {
+        min-width: 0;
+    }
+
+    /* A hidden entry stays hidden also when a utility class (d-flex) sets its display. */
+    .dashboard-fit > [hidden] {
+        display: none !important;
+    }
+
     /* A chart fills the height of its tile: its columns grow taller, its axes and legend keep their size. */
     .dashboard-cell .card-body:has(> .dashboard-chart) {
         display: flex;
@@ -71,7 +86,7 @@
 
     .dashboard-chart {
         flex: 1 1 auto;
-        min-height: 6rem;
+        min-height: 3rem;
         display: flex;
         flex-direction: column;
     }

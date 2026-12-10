@@ -11,7 +11,7 @@ from reviews.models import Review
 
 from lfs.caching.utils import get_cache_group_id, lfs_get_object_or_404
 from lfs.cart.models import Cart
-from lfs.catalog.models import Category, DeliveryTime, Product, Property, PropertyGroup
+from lfs.catalog.models import BackInStockSubscription, Category, DeliveryTime, Product, Property, PropertyGroup
 from lfs.customer_tax.models import CustomerTax
 from lfs.discounts.models import Discount
 from lfs.customer.models import Customer
@@ -19,6 +19,7 @@ from lfs.customer.models import Customer
 # Every delete URL of the management interface with the keyword of its id.
 DELETE_URLS = [
     ("lfs_manage_delete_action", "pk"),
+    ("lfs_manage_delete_back_in_stock", "pk"),
     ("lfs_manage_delete_cart", "id"),
     ("lfs_manage_delete_category", "id"),
     ("lfs_manage_delete_customer_tax", "id"),
@@ -55,6 +56,9 @@ def _review(request: pytest.FixtureRequest) -> Review:
 # A function per delete URL that creates an object the URL can delete; fixtures come from the conftest.
 OBJECTS: dict[str, Callable[[pytest.FixtureRequest], Model]] = {
     "lfs_manage_delete_action": lambda request: request.getfixturevalue("action"),
+    "lfs_manage_delete_back_in_stock": lambda request: BackInStockSubscription.objects.create(
+        product=_product(request), email="jane@example.com"
+    ),
     "lfs_manage_delete_cart": lambda request: Cart.objects.create(session="session"),
     "lfs_manage_delete_category": lambda request: request.getfixturevalue("category"),
     "lfs_manage_delete_customer_tax": lambda request: CustomerTax.objects.create(rate=19),

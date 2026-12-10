@@ -10,3 +10,4 @@ class Command(BaseCommand):
         management.call_command("cleanup_carts")
         management.call_command("cleanup_customers")
         management.call_command("cleanup_addresses")
+        management.call_command("cleanup_back_in_stock")

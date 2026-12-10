@@ -1,0 +1,18 @@
+{% extends "lfs/base.html" %}
+{% load i18n lfs_seo_tags lfs_theme_tags lfs_tags %}
+{% block title %}{% trans "Notification confirmed" %} | {% site_name %}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block breadcrumbs %}{% breadcrumbs _("Back-in-stock notification") %}{% endblock %}
+{% block content %}
+    <div id="back-in-stock-page">
+    <h1 class="first-heading"><i class="bi bi-check-circle-fill text-success me-2" aria-hidden="true"></i>{% trans "Thank you" %}</h1>
+    <p>
+        {% blocktrans with name=subscription.product|variant_name %}We will notify you as soon as {{ name }} is deliverable again.{% endblocktrans %}
+    </p>
+    <p><a href="{{ subscription.product.get_absolute_url }}">{% trans "Back to the product" %}</a></p>
+    <p class="text-muted small">
+        {% trans "Changed your mind?" %}
+        <a href="{% url 'lfs_back_in_stock_unsubscribe' subscription.token %}">{% trans "Cancel the notification" %}</a>
+    </p>
+    </div>
+{% endblock %}

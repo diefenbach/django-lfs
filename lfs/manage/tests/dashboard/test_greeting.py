@@ -147,7 +147,7 @@ def test_each_task_leads_to_the_filtered_list_of_what_is_to_do(manager):
 
     orders = follow(manager, html, "orders to process").context["orders_with_data"]
     reviews = follow(manager, html, "review to moderate").context["reviews_with_data"]
-    mails = follow(manager, html, "rating mail is due").context["eligible_orders"]
+    mails = list(follow(manager, html, "rating mail is due").context["page"].object_list)
     products = follow(manager, html, "product is out of stock").context["products_with_data"]
 
     assert {row["order"] for row in orders} == {waiting, flagged}
