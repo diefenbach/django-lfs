@@ -13,6 +13,8 @@ from django.core import mail
 from django.urls import reverse
 from django.utils import timezone
 
+from reviews.models import Review
+
 from lfs.addresses.models import Address
 from lfs.catalog.models import Product
 from lfs.core.utils import get_default_shop
@@ -206,3 +208,98 @@ def test_a_mail_that_cannot_be_sent_is_logged_and_the_order_stays_due(manager, s
     ]
     assert messages_of(response) == ["Rating mails sent to 0 customers."]
     assert list(manager.get(reverse("lfs_manage_rating_mails")).context["page"].object_list) == [due]
+
+
+PAGE = reverse("lfs_manage_rating_mails")
+
+
+def mailed(o: Order, days_ago: int) -> OrderRatingMail:
+    """Record a rating mail sent to the order the given number of days ago."""
+    m = OrderRatingMail.objects.create(order=o)
+    OrderRatingMail.objects.filter(pk=m.pk).update(send_date=timezone.now() - datetime.timedelta(days=days_ago))
+    m.refresh_from_db()
+    return m
+
+
+def review(email: str, days_ago: int) -> Review:
+    lamp = Product.objects.create(name=f"Lamp {email}", slug=f"lamp-{email}")
+    r = Review.objects.create(content=lamp, user_email=email, score=5)
+    Review.objects.filter(pk=r.pk).update(creation_date=timezone.now() - datetime.timedelta(days=days_ago))
+    return r
+
+
+def test_the_waiting_list_shows_each_orders_total(manager):
+    due = order("due@example.com")
+    Order.objects.filter(pk=due.pk).update(price=1234.5)
+
+    html = manager.get(PAGE).content.decode()
+
+    assert re.search(r"<td[^>]*>[^<]*1[.,]234[.,]50", html)
+
+
+def test_the_sent_tab_lists_the_sent_mails_newest_first_and_not_the_waiting_orders(manager):
+    older = mailed(order("older@example.com"), days_ago=5)
+    newer = mailed(order("newer@example.com"), days_ago=1)
+    order("waiting@example.com")
+
+    response = manager.get(PAGE, {"tab": "sent"})
+
+    assert [m.pk for m in response.context["page"]] == [newer.pk, older.pk]
+    html = response.content.decode()
+    assert "waiting@example.com" not in html
+    assert f'href="{reverse("lfs_manage_order", kwargs={"order_id": older.order_id})}"' in html
+    assert "Send rating mails (1)" in html  # the button still counts the waiting orders
+
+
+def test_the_sent_tab_links_the_review_the_customer_wrote_after_the_mail(manager):
+    reviewed = mailed(order("Reviewed@Example.com"), days_ago=5)
+    before = mailed(order("before@example.com"), days_ago=5)
+    mailed(order("silent@example.com"), days_ago=5)
+    mailed(order(""), days_ago=5)  # an order without an address
+    written = review("reviewed@example.com", days_ago=2)  # the address in other case
+    review("before@example.com", days_ago=9)  # written before the mail: not an answer to it
+    review("", days_ago=1)  # anonymous reviews belong to nobody
+
+    response = manager.get(PAGE, {"tab": "sent"})
+
+    reviews = {m.order.customer_email: m.review_id for m in response.context["page"]}
+    assert reviews == {
+        "Reviewed@Example.com": written.pk,
+        "before@example.com": None,
+        "silent@example.com": None,
+        "": None,
+    }
+    html = response.content.decode()
+    assert html.count(reverse("lfs_manage_review", kwargs={"id": written.pk})) == 1
+    del reviewed, before
+
+
+def test_the_sent_tab_says_so_when_no_mail_was_sent(manager):
+    order("waiting@example.com")
+
+    html = manager.get(PAGE, {"tab": "sent"}).content.decode()
+
+    assert "No rating mails have been sent yet" in html
+
+
+def test_the_next_sent_mails_load_on_the_sent_tab(manager):
+    for i in range(51):
+        mailed(order(f"c{i}@example.com"), days_ago=1)
+
+    html = manager.get(PAGE, {"tab": "sent"}).content.decode()
+    url = re.search(r'data-load-more="next" href="([^"]*)"', html).group(1).replace("&amp;", "&")
+    rows = manager.get(url, HTTP_HX_REQUEST="true")
+
+    assert "tab=sent" in url
+    assert len(rows.context["page"]) == 1 and isinstance(rows.context["page"][0], OrderRatingMail)
+
+
+def test_the_list_sent_in_place_loads_its_next_orders_from_the_page_not_from_the_send_action(manager):
+    for i in range(51):
+        order(f"c{i}@example.com")
+
+    html = manager.post(reverse("lfs_send_rating_mails"), {"test": "on"}, HTTP_HX_REQUEST="true").content.decode()
+
+    url = re.search(r'data-load-more="next" href="([^"]*)"', html).group(1).replace("&amp;", "&")
+    assert url.startswith(PAGE + "?")
+    assert len(manager.get(url, HTTP_HX_REQUEST="true").context["page"]) == 1

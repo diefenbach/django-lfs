@@ -3,14 +3,17 @@
 # django imports
 from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
+from django.db.models import OuterRef, QuerySet, Subquery
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
 from django.shortcuts import render
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 from django.views.generic.base import TemplateView, View
+from reviews.models import Review
 
 # lfs imports
 from lfs.manage.load_on_scroll import LoadOnScrollMixin, get_page
+from lfs.marketing.models import OrderRatingMail
 from lfs.order.models import Order
 
 from .services import RatingMailService
@@ -20,19 +23,45 @@ from .services import RatingMailService
 SENT_SESSION_KEY = "lfs_rating_mails_sent"
 
 
+def sent_rating_mails() -> QuerySet[OrderRatingMail]:
+    """The rating mails sent, the newest first, each with its order and ``review_id``: the first review the order's
+    customer (by e-mail address) wrote since the mail, None if there is none."""
+    reviews = Review.objects.filter(
+        user_email__iexact=OuterRef("order__customer_email"), creation_date__gte=OuterRef("send_date")
+    ).exclude(user_email="")
+    return (
+        OrderRatingMail.objects.select_related("order")
+        .annotate(review_id=Subquery(reviews.order_by("creation_date").values("pk")[:1]))
+        .order_by("-send_date", "-pk")
+    )
+
+
 class RatingMailManageView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
     """Displays the manage view for rating mails: the number of due orders and their list, whose rows load on
     scroll."""
 
     template_name = "manage/review_mails/review_mails.html"
-    rows_template_name = "manage/review_mails/_due_orders_rows.html"
     permission_required = "core.manage_shop"
 
+    @property
+    def tab(self) -> str:
+        """The open tab: "waiting" (the default) or "sent" (``?tab=sent``)."""
+        return "sent" if self.request.GET.get("tab") == "sent" else "waiting"
+
+    @property
+    def rows_template_name(self) -> str:  # type: ignore[override]
+        """The rows of the open tab's list."""
+        return f"manage/review_mails/_{'sent_mails' if self.tab == 'sent' else 'due_orders'}_rows.html"
+
     def get_context_data(self, **kwargs: object) -> dict[str, object]:
-        """Adds the requested page of the orders due for a rating mail as ``page``."""
+        """Adds the open ``tab``, the requested page of its list as ``page`` and the number of due orders (for the
+        send button) as ``due_count``."""
         context = super().get_context_data(**kwargs)
         service = RatingMailService(request=self.request)
-        context["page"] = get_page(self.request, service.get_orders_for_rating_mails(), 50)
+        due = service.get_orders_for_rating_mails()
+        context["tab"] = self.tab
+        context["due_count"] = due.count()
+        context["page"] = get_page(self.request, sent_rating_mails() if self.tab == "sent" else due, 50)
         sent = self.request.session.pop(SENT_SESSION_KEY, None)
         if sent is not None:
             context["display_orders_sent"] = True
