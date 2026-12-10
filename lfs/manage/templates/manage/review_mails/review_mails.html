@@ -16,7 +16,7 @@
                         </h6>
                     </div>
                     <div class="card-body py-2">
-                        <form action="{% url 'lfs_send_rating_mails' %}" method="post">
+                        <form action="{% url 'lfs_send_rating_mails' %}" method="post" id="rating-mails-form">
                             {% csrf_token %}
                             <div class="form-check form-switch mb-2">
                                 <input type="checkbox" class="form-check-input" role="switch" name="test" id="test-checkbox" checked="checked">
@@ -29,7 +29,8 @@
                                 <div class="form-text mt-0">{% trans "The shop's notification addresses get a copy of each mail (not in a test)." %}</div>
                             </div>
                             <button type="submit" class="btn btn-primary btn-sm w-100"{% if not page.paginator.count %} disabled{% endif %}>
-                                <i class="bi bi-send me-1"></i>{% blocktrans with count=page.paginator.count %}Send rating mails ({{ count }}){% endblocktrans %}
+                                <span class="lfs-idle"><i class="bi bi-send me-1"></i>{% blocktrans with count=page.paginator.count %}Send rating mails ({{ count }}){% endblocktrans %}</span>
+                                <span class="lfs-busy d-none"><span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>{% trans "Sending…" %}</span>
                             </button>
                         </form>
                     </div>
@@ -141,4 +142,20 @@
             </main>
         </div>
     </div>
+    <script>
+        // Sending takes a while: the button shows a spinner and cannot be clicked twice. A page restored from the
+        // browser's back cache gets its button back.
+        (() => {
+            const form = document.getElementById('rating-mails-form');
+            const button = form.querySelector('button[type="submit"]');
+            const busy = (on) => {
+                button.disabled = on;
+                button.setAttribute('aria-busy', on ? 'true' : 'false');
+                button.querySelector('.lfs-idle').classList.toggle('d-none', on);
+                button.querySelector('.lfs-busy').classList.toggle('d-none', !on);
+            };
+            form.addEventListener('submit', () => busy(true));
+            window.addEventListener('pageshow', (event) => { if (event.persisted) busy(false); });
+        })();
+    </script>
 {% endblock %}
