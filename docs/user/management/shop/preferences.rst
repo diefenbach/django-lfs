@@ -75,6 +75,29 @@ Checkout type
 Confirm TOC
     If checked, customers have to confirm the terms and conditions of the shop to check out.
 
+Back-in-stock notifications
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Back-in-stock notifications
+    If checked (the default), a product that is not deliverable shows a form instead of the cart button: customers
+    leave their e-mail address and get one mail when the product is deliverable again (see
+    :ref:`back_in_stock_management`). Uncheck it to remove the form; no mail goes out then, and the stored
+    notifications wait until you check it again.
+
+Privacy policy page
+    Path or URL of the page with your privacy policy, e.g. ``/page/datenschutz/``. The back-in-stock form links to
+    it; leave it empty to show no link.
+
+Rating mails
+^^^^^^^^^^^^
+
+Rating mail delay (days)
+    The days after an order is closed until it is due for a :ref:`rating mail <rating_mails_management>`; 14 by
+    default.
+
+Rating mail maximum age (days)
+    Orders closed longer ago than this many days get no rating mail; 60 by default. It must be longer than the delay.
+
 Google
 ^^^^^^
 

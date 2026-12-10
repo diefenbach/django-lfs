@@ -482,6 +482,11 @@ def create_order_history(tax: Tax) -> None:
         for order, _, created in orders
         if order.state == CLOSED and created < NOW - timedelta(days=17)
     )
+    # Each mail went out 14 days after its order was closed (the shop's default delay).
+    mails = list(OrderRatingMail.objects.select_related("order"))
+    for mail in mails:
+        mail.send_date = mail.order.state_modified + timedelta(days=14)
+    OrderRatingMail.objects.bulk_update(mails, ["send_date"])
 
 
 # The dashboard of the video: the default layout without "Out of stock", "Due rating mails" and "Quick links", so the

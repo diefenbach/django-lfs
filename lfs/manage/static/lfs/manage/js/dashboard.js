@@ -92,16 +92,20 @@ function fitEdges(root) {
 }
 
 // A list in a tile shows as many of its entries as fit into the tile; the others are hidden, so the tile needs no
-// scroll bar. It is fitted again whenever the tile changes its size (the window, the sidebar of the customize mode).
-// On narrow windows, where every tile is as high as its content, all entries fit.
+// scroll bar (its footer leads to the whole list). The entries are the rows of a table in the tile's body and the
+// children of an element with the class dashboard-fit. It is fitted again whenever the tile changes its size (the
+// window, the sidebar of the customize mode). On narrow windows, where every tile is as high as its content, all
+// entries fit.
 function fitList(body) {
     const rows = Array.from(
-        body.querySelectorAll(":scope > table > tbody > tr, :scope > .table-responsive > table > tbody > tr")
+        body.querySelectorAll(
+            ":scope > table > tbody > tr, :scope > .table-responsive > table > tbody > tr, .dashboard-fit > *"
+        )
     );
     rows.forEach(function (row) {
         row.hidden = false;
     });
-    for (let shown = rows.length; shown > 1 && body.scrollHeight > body.clientHeight; shown--) {
+    for (let shown = rows.length; shown > 0 && body.scrollHeight > body.clientHeight; shown--) {
         rows[shown - 1].hidden = true;
     }
 }

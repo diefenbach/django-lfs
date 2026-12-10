@@ -13,7 +13,8 @@
     display: inline-block;
   }
 
-  margin: 10px 0;
+  // Only above: the space below the breadcrumbs is the content's (#content in _base.scss), also when a phone hides them.
+  margin: 10px 0 0;
 }
 
 @include down(md) {

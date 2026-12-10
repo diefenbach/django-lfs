@@ -15,7 +15,7 @@
         <h4 class="h6 mb-2">{% trans 'To check today' %}</h4>
         {% if data.tasks %}
         {# A list of whole clickable rows, as in the tile of the open orders. #}
-        <ul class="list-group list-group-flush mb-0">
+        <ul class="list-group list-group-flush mb-0 dashboard-fit">
             {% for task in data.tasks %}
             <li class="list-group-item p-0">
                 {% if task.key == "rating-mails" %}

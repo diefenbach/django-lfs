@@ -1,0 +1,14 @@
+{% extends "lfs/base.html" %}
+{% load i18n lfs_theme_tags lfs_tags %}
+{% block title %}{% trans "Cancel the notification" %} | {% site_name %}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block breadcrumbs %}{% breadcrumbs _("Cancel the notification") %}{% endblock %}
+{% block content %}
+    {# The same page for every token: it must not tell whether an address is subscribed. Only the button deletes. #}
+    <h1 class="first-heading">{% trans "Cancel the notification" %}</h1>
+    <p>{% trans "You will not get a notification, and your e-mail address will be deleted." %}</p>
+    <form method="post" action="{% url 'lfs_back_in_stock_unsubscribe' token %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-primary">{% trans "Unsubscribe" %}</button>
+    </form>
+{% endblock %}

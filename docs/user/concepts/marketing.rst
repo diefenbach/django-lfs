@@ -58,7 +58,8 @@ Rating Mails
 ============
 
 Shop owners can send :ref:`rating mails <rating_mails_management>` to ask customers to review the products they
-bought. The mails go to the customers of orders that have been closed for at least 14 days, at most one per order.
+bought. The mails go to the customers of orders that have been closed for a number of days you set (14 by default),
+at most one per order; orders closed too long ago (60 days by default) get none.
 See also
 :ref:`reviews <reviews_concept>`.
 
