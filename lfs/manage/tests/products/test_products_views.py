@@ -1460,6 +1460,40 @@ class TestProductSidebarPages:
         assert "/login/" in response["Location"]
 
 
+def product_count(html: str) -> str:
+    """Return the number the pill beside the search field of the product list shows."""
+    pill = re.search(r'id="product-count".*?data-list-count>(.*?)</span>\s*</span>', html, re.S).group(1)
+    return re.sub(r"<[^>]+>|Total:", "", pill).strip()
+
+
+class TestProductCount:
+    """The pill beside the search field shows how many products the list holds for the search and the filters,
+    counting the products not loaded yet but not the variants (the list shows them only under an opened product)."""
+
+    def test_counts_the_products_beyond_the_first_page(self, manager, shop):
+        products = many_products(60)
+
+        assert product_count(manager.get(url("data", products[0])).content.decode()) == "60"
+
+    def test_does_not_count_variants(self, manager, shop):
+        parent, variant = with_variant()
+        Product.objects.create(name="Apron", slug="apron")
+
+        assert product_count(manager.get(url("data", variant)).content.decode()) == "2"
+
+    def test_counts_only_the_products_matching_the_search_and_the_stored_filters(self, manager, shop):
+        apple = Product.objects.create(name="Apple Standard", slug="apple-standard", sub_type=STANDARD_PRODUCT)
+        Product.objects.create(name="Apple Pie", slug="apple-pie", sub_type=STANDARD_PRODUCT)
+        Product.objects.create(name="Banana Standard", slug="banana-standard", sub_type=STANDARD_PRODUCT)
+        Product.objects.create(name="Apple Configurable", slug="apple-configurable", sub_type=CONFIGURABLE_PRODUCT)
+        set_session(manager, **{"product-page-filters": {"sub_type": STANDARD_PRODUCT}})
+
+        assert product_count(manager.get(url("data", apple) + "?q=Apple").content.decode()) == "2"
+
+    def test_shows_zero_when_nothing_matches(self, manager, product):
+        assert product_count(manager.get(url("data", product) + "?q=nothing-like-this").content.decode()) == "0"
+
+
 class TestProductList:
     def list_page(self, manager: Client, query: str = "") -> HttpResponse:
         """Return the product list page."""

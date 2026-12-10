@@ -281,7 +281,11 @@ class ProductTabMixin:
             before = products.filter(Q(name__lt=listed.name) | Q(name=listed.name, pk__lt=listed.pk)).count()
             pages = before // SIDEBAR_PAGE_SIZE + 1
         open_variants = list(listed.variants.all()) if listed != product else []
-        return {**_sidebar_slice(products, 0, pages * SIDEBAR_PAGE_SIZE, pages + 1), "open_variants": open_variants}
+        return {
+            **_sidebar_slice(products, 0, pages * SIDEBAR_PAGE_SIZE, pages + 1),
+            "open_variants": open_variants,
+            "product_count": products.count(),
+        }
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
         ctx = super().get_context_data(**kwargs)
