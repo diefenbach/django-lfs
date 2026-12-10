@@ -11,6 +11,7 @@ import pytest
 from django.contrib.auth.models import User
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.formats import date_format
 from reviews.models import Review
 
 from lfs.addresses.models import Address
@@ -18,6 +19,7 @@ from lfs.catalog.models import Product
 from lfs.catalog.settings import PRODUCT_WITH_VARIANTS, VARIANT
 from lfs.customer.models import Customer
 from lfs.manage.dashboard.tiles import TILES, switch_tiles
+from lfs.manage.orders.forms import OPEN
 from lfs.marketing.models import OrderRatingMail
 from lfs.order.models import Order, OrderItem
 from lfs.order.settings import (
@@ -185,6 +187,30 @@ def test_counts_the_orders_due_for_a_rating_mail(manager):
 
     assert tile(response, "due-rating-mails")["count"] == 1
     assert f'href="{reverse("lfs_manage_rating_mails")}"' in response.content.decode()
+
+
+def mailed_at(sent: datetime.datetime) -> None:
+    mail = OrderRatingMail.objects.create(order=order(CLOSED, closed_days_ago=20))
+    OrderRatingMail.objects.filter(pk=mail.pk).update(send_date=sent)
+
+
+def test_the_rating_mails_tile_shows_the_mails_sent_today_in_the_shops_time_zone_and_the_last_sending(manager):
+    mailed_at(local(2026, 12, 5, 23, 50))  # yesterday
+    mailed_at(local(2026, 12, 6, 0, 30))  # today in Berlin, still yesterday in UTC
+    mailed_at(local(2026, 12, 6, 10, 0))
+
+    response = get(manager)
+
+    assert tile(response, "due-rating-mails")["sent"] == {"today": 2, "last": local(2026, 12, 6, 10, 0)}
+    section = response.content.decode().split('<section id="due-rating-mails"')[1].split("</section>")[0]
+    assert f'href="{reverse("lfs_manage_rating_mails")}?tab=sent">sent today: 2</a>' in section
+    assert f"last sent: {date_format(local(2026, 12, 6, 10, 0), 'SHORT_DATETIME_FORMAT')}" in section
+
+
+def test_the_rating_mails_tile_says_nothing_of_sent_mails_before_the_first_one(manager):
+    section = get(manager).content.decode().split('<section id="due-rating-mails"')[1].split("</section>")[0]
+
+    assert "sent today" not in section and "last sent" not in section
 
 
 def customer(username: str | None, joined: datetime.datetime | None = None) -> Customer:
@@ -649,8 +675,9 @@ def test_needs_few_queries_however_many_orders_there_are(manager, admin_user, dj
         review(lamp, 5, True, local(2026, 12, 1, 9, i))
 
     # One query per figure tile (computed only when shown; two for the reviews and their products, two for the low
-    # stock and its threshold), plus the user's dashboard settings, session and shop.
-    with django_assert_max_num_queries(29):  # the greeting counts the tasks again and reads the shop and its country
+    # stock and its threshold, two for the back-in-stock notifications and the products waited for, two for the due
+    # and the sent rating mails), plus the user's dashboard settings, session and shop.
+    with django_assert_max_num_queries(32):  # the greeting counts the tasks again and reads the shop and its country
         get(manager)
 
 
@@ -712,3 +739,48 @@ def test_quick_links_are_gone_when_the_manager_switches_them_off(manager, admin_
     response = get(manager)
     assert quick_links(response) == []
     assert tile(response, "latest-orders") is not None  # the other tiles stay
+
+
+def footer(html: str, key: str) -> str | None:
+    """Return the footer of the tile with the given key, None if it has none."""
+    section = html.split(f'<section id="{key}"')[1].split("</section>")[0]
+    return section.split('class="card-footer')[1] if 'class="card-footer' in section else None
+
+
+ORDERS = reverse("lfs_manage_orders")
+# What each tile's footer leads to: a link (href) or a form (action, with the filter it sets).
+FOOTERS = {
+    "latest-orders": f'href="{ORDERS}"',
+    "open-orders": f'action="{reverse("lfs_manage_set_order_filter")}"',
+    "reviews-to-moderate": f'action="{reverse("lfs_apply_review_filters_list")}"',
+    "out-of-stock": f'action="{reverse("lfs_apply_product_filters_list")}"',
+    "due-rating-mails": f'href="{reverse("lfs_manage_rating_mails")}"',
+    "revenue-today": f'href="{ORDERS}"',
+    "revenue-month": f'href="{ORDERS}"',
+    "revenue-year": f'href="{ORDERS}"',
+    "average-order-value": f'href="{ORDERS}"',
+    "revenue-per-day": f'href="{ORDERS}"',
+    "revenue-per-month": f'href="{ORDERS}"',
+    "orders-per-day": f'href="{ORDERS}"',
+    "new-customers": f'href="{reverse("lfs_manage_customers")}"',
+    "latest-reviews": f'href="{reverse("lfs_manage_reviews")}"',
+    "back-in-stock": f'href="{reverse("lfs_manage_back_in_stock")}"',
+}
+
+
+def test_every_tile_with_a_list_leads_to_it_from_its_footer(manager, admin_user):
+    show_all_tiles(admin_user)
+    product("Lamp", manage_stock_amount=True, stock_amount=0)  # the stock tile has a footer only then
+
+    html = get(manager).content.decode()
+
+    for key, target in FOOTERS.items():
+        assert target in (footer(html, key) or ""), key
+    for key in ("greeting", "quick-links", "top-products", "shelf-warmers"):
+        assert footer(html, key) is None, key
+
+
+def test_the_open_orders_footer_shows_all_open_orders(manager):
+    html = get(manager).content.decode()
+
+    assert f'name="state" value="{OPEN}"' in footer(html, "open-orders")

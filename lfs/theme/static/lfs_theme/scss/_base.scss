@@ -136,3 +136,18 @@ form .errorlist {
     }
   }
 }
+
+// The one top spacing of every page: the content starts this far below the breadcrumbs (on a phone, which hides them,
+// below the header). Templates do not add their own margin above their first element.
+#content {
+  padding-top: 24px;
+}
+
+// The pending spinner of the back-in-stock confirm page's heading, as large as the icon that replaces it, so the
+// heading's text does not move.
+.back-in-stock-spinner {
+  width: 1em;
+  height: 1em;
+  border-width: 0.12em;
+  vertical-align: -0.125em;
+}

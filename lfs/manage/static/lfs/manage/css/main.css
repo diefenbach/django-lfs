@@ -504,6 +504,20 @@
   padding-bottom: 100px;
 }
 
+.card-footer {
+  background-color: var(--bs-tertiary-bg);
+}
+
+.lfs-busy-button .lfs-busy {
+  display: none;
+}
+.lfs-busy-button.htmx-request .lfs-idle {
+  display: none;
+}
+.lfs-busy-button.htmx-request .lfs-busy {
+  display: inline;
+}
+
 .lfs-action-bar {
   position: sticky;
   bottom: 3.5rem;

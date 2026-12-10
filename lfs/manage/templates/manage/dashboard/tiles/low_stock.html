@@ -16,7 +16,7 @@
                 {% for product in data.products %}
                 {# The link stretches over the whole row: a click anywhere in it opens the product. #}
                 <tr class="position-relative">
-                    <td><a class="stretched-link text-reset text-decoration-none" href="{% url 'lfs_manage_product_data' product.product_id %}">{{ product.name }}</a></td>
+                    <td class="dashboard-name text-truncate"><a class="stretched-link text-reset text-decoration-none" href="{% url 'lfs_manage_product_data' product.product_id %}" title="{{ product.name }}">{{ product.name }}</a></td>
                     <td class="text-end">{{ product.stock|floatformat:"-2g" }}</td>
                 </tr>
                 {% endfor %}
@@ -27,7 +27,7 @@
         {% endif %}
     </div>
     {# The threshold belongs to the user's dashboard; changing it reloads this tile only. #}
-    <div class="card-footer bg-transparent">
+    <div class="card-footer">
         <form class="d-flex align-items-center justify-content-end gap-2 small" hx-post="{% url 'lfs_manage_dashboard_low_stock' %}"
               hx-trigger="change, submit" hx-target="#{{ tile.key }}" hx-swap="outerHTML">
             {% csrf_token %}

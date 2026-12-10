@@ -4,6 +4,7 @@ the next page, the loader's request returns only the rows of its page and the lo
 page has no loader, the filters stay, and a request costs as many queries for page 5 as for page 1. The sidebars of
 the detail pages start at the page that holds the open item."""
 
+import datetime
 import re
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -13,13 +14,15 @@ from django.contrib.auth.models import User
 from django.db import connection
 from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
+from django.utils import timezone
 from reviews.models import Review
 
 from lfs.addresses.models import Address
 from lfs.cart.models import Cart
-from lfs.catalog.models import Image, Product, Property, PropertyGroup
+from lfs.catalog.models import BackInStockSubscription, Image, Product, Property, PropertyGroup
 from lfs.customer.models import Customer
 from lfs.order.models import Order
+from lfs.order.settings import CLOSED
 
 pytestmark = pytest.mark.django_db
 
@@ -49,6 +52,22 @@ def carts(n: int) -> list[Cart]:
 
 def products(n: int) -> list[Product]:
     return [Product.objects.create(name=f"Product {i:03}", slug=f"product-{i}") for i in range(n)]
+
+
+def back_in_stock_subscriptions(n: int) -> list[BackInStockSubscription]:
+    lamp = Product.objects.create(name="Lamp", slug="lamp")
+    return [BackInStockSubscription.objects.create(product=lamp, email=f"customer{i}@example.com") for i in range(n)]
+
+
+def due_orders(n: int) -> list[Order]:
+    """Orders closed three weeks ago: due for a rating mail."""
+    address = Address.objects.create()
+    made = [
+        Order.objects.create(invoice_address=address, shipping_address=address, customer_email=f"c{i}@example.com")
+        for i in range(n)
+    ]
+    Order.objects.update(state=CLOSED, state_modified=timezone.now() - datetime.timedelta(days=21))
+    return made
 
 
 def images(n: int) -> list[Image]:
@@ -98,6 +117,8 @@ LISTS = [
     List("carts", 50, listed("lfs_manage_carts", carts)),
     List("products", 22, listed("lfs_manage_products_list", products)),
     List("images", 50, listed("lfs_manage_images_list", images)),
+    List("back-in-stock", 50, listed("lfs_manage_back_in_stock", back_in_stock_subscriptions)),
+    List("rating mails", 50, listed("lfs_manage_rating_mails", due_orders)),
     List("image browser", 20, listed("tinymce_image_browser", images)),
     List("property products", 25, property_products),
     List("review sidebar", 10, detail("lfs_manage_review", "id", reviews, 0)),

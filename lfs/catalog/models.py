@@ -1,5 +1,6 @@
 from html import unescape
 import math
+import secrets
 import sys
 import uuid
 from typing import TypedDict
@@ -3088,3 +3089,45 @@ class Unit(models.Model):
 
     def __str__(self) -> str:
         return self.name
+
+
+def _new_back_in_stock_token() -> str:
+    return secrets.token_urlsafe(32)
+
+
+class BackInStockSubscription(models.Model):
+    """A customer's wish to get a mail when ``product`` is deliverable again (back-in-stock notification).
+
+    It counts only once ``confirmed`` is set (double opt-in through the link of the confirmation mail). ``notified`` is
+    set when the back-in-stock mail has been sent; a notified subscription gets no further mail. The command
+    ``cleanup_back_in_stock`` deletes unconfirmed ones after 7 days and notified ones 30 days after the mail; the
+    customer deletes it through the ``token`` link. ``product`` is the variant when the customer subscribed on a
+    variant's page.
+    """
+
+    product = models.ForeignKey(
+        Product, models.CASCADE, verbose_name=_("Product"), related_name="back_in_stock_subscriptions"
+    )
+    email = models.EmailField(_("E-mail"))
+    token = models.CharField(max_length=64, unique=True, default=_new_back_in_stock_token, editable=False)
+    created = models.DateTimeField(_("Created"), auto_now_add=True)
+    confirmed = models.DateTimeField(_("Confirmed"), null=True, blank=True)
+    notified = models.DateTimeField(_("Notified"), null=True, blank=True)
+
+    class Meta:
+        app_label = "catalog"
+        ordering = ("-created", "-pk")
+        constraints = [
+            models.UniqueConstraint(fields=["product", "email"], name="catalog_back_in_stock_unique_product_email"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.product_id}: {self.email}"
+
+    def start_over(self) -> None:
+        """Makes a notified subscription new again: unconfirmed, not notified, with a new token (the links of the
+        old mails no longer work). Saves it."""
+        self.confirmed = None
+        self.notified = None
+        self.token = _new_back_in_stock_token()
+        self.save(update_fields=["confirmed", "notified", "token"])

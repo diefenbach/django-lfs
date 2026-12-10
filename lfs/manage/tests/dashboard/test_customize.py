@@ -18,8 +18,8 @@ pytestmark = pytest.mark.django_db
 
 DEFAULT_KEYS = [tile.key for tile in TILES if tile.default]
 # The daily work at the top, the revenue below. Number tiles take one cell; the greeting, the latest orders, the open
-# orders and the charts two rows, the latest orders and the charts also two columns. The rows are full, so no tile is
-# stretched and no cell stays free.
+# orders and the charts two rows, the latest orders and the charts also two columns, the products customers wait for
+# the whole last row. The rows are full, so no tile is stretched and no cell stays free.
 DEFAULT_LAYOUT = {
     "greeting": (0, 0),
     "latest-orders": (0, 1),
@@ -34,6 +34,7 @@ DEFAULT_LAYOUT = {
     "average-order-value": (3, 3),
     "revenue-per-day": (4, 0),  # the two charts side by side in the fifth and sixth row
     "revenue-per-month": (4, 2),
+    "back-in-stock": (6, 0),  # four columns wide in the seventh row
 }
 TWO_ROWS = {"greeting", "open-orders", "revenue-per-day", "revenue-per-month", "latest-orders"}
 # The default layout without the quick links, so the last cell of the third row is free.
@@ -116,7 +117,7 @@ def test_the_default_layout_gives_lists_and_charts_two_rows_and_leaves_no_cell_f
         for down in range(item["height"])
         for across in range(item["width"])
     ]
-    assert sorted(taken) == [(row, col) for row in range(6) for col in range(4)]  # no gaps, no overlaps
+    assert sorted(taken) == [(row, col) for row in range(7) for col in range(4)]  # no gaps, no overlaps
 
 
 def test_a_tile_that_is_off_by_default_is_not_shown(manager):
@@ -271,9 +272,9 @@ def test_invalid_stored_entries_are_ignored(manager, admin_user):
 
 
 def test_moving_a_tile_to_a_free_cell_leaves_its_old_cells_free(manager, admin_user):
-    response = move(manager, "latest-orders", 6, 0)
+    response = move(manager, "latest-orders", 7, 0)
 
-    expected = {**DEFAULT_LAYOUT, "latest-orders": (6, 0)}
+    expected = {**DEFAULT_LAYOUT, "latest-orders": (7, 0)}
     assert stored_layout(admin_user) == expected
     assert layout(response) == expected
     assert layout(dashboard(manager)) == expected
@@ -287,9 +288,9 @@ def test_moving_a_tile_onto_another_one_swaps_them(manager, admin_user):
 
 
 def test_a_wide_tile_dropped_on_the_last_column_stays_inside_the_grid(manager, admin_user):
-    move(manager, "latest-orders", 6, 3)
+    move(manager, "latest-orders", 7, 3)
 
-    assert stored_layout(admin_user)["latest-orders"] == (6, 2)
+    assert stored_layout(admin_user)["latest-orders"] == (7, 2)
 
 
 def test_a_wide_tile_dropped_on_a_small_one_swaps_place_and_size_with_it(manager, admin_user):
@@ -421,7 +422,7 @@ def test_a_widened_tile_pushes_the_tiles_in_its_way_down_to_the_next_free_cells(
 
     # The latest orders (two columns, two rows) lose all their cells and do not fit into the free cell of the third
     # row, so they move on into new rows at the bottom; the open orders at the right edge stay.
-    expected = {**WITH_A_FREE_CELL, "latest-orders": (6, 0)}
+    expected = {**WITH_A_FREE_CELL, "latest-orders": (7, 0)}
     assert stored_layout(admin_user) == expected
     assert stored_widths(admin_user)["greeting"] == 3
     assert stored_widths(admin_user)["latest-orders"] == 2
@@ -448,7 +449,7 @@ def test_a_widened_tile_makes_its_neighbour_narrower(manager, admin_user):
 def test_a_neighbour_without_cells_left_moves_on_with_its_width(manager, admin_user):
     resize(manager, "revenue-per-day", 0, 4, 2)
 
-    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "revenue-per-month": (6, 0)}
+    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "revenue-per-month": (7, 0)}
     assert stored_widths(admin_user)["revenue-per-month"] == 2
 
 

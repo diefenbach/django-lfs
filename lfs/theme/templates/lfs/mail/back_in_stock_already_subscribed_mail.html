@@ -1,0 +1,13 @@
+{% extends "lfs/mail/base.html" %}
+{% load i18n %}
+{% block content %}
+    <p style="margin:0 0 12px 0;">
+        {% blocktrans with name=product_name %}You are already on the list for {{ name }}: we will send you one e-mail as soon as it is deliverable again.{% endblocktrans %}
+    </p>
+    <p style="margin:0 0 12px 0;">
+        {% trans "If you did not ask for this, ignore this e-mail." %}
+    </p>
+    <p style="margin:0;font-size:13px;color:{{ colors.muted }};">
+        {% trans "Changed your mind?" %} <a href="{{ unsubscribe_url }}" style="color:{{ colors.muted }};">{% trans "Cancel the notification" %}</a>
+    </p>
+{% endblock %}

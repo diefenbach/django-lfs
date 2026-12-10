@@ -10,18 +10,20 @@ import datetime
 from typing import Literal, TypedDict
 
 from django.contrib.contenttypes.models import ContentType
-from django.db.models import Count, Q, QuerySet, Sum
+from django.db.models import Count, Max, Q, QuerySet, Sum
 from django.db.models.functions import TruncDate, TruncMonth
 from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.utils.translation import ngettext
 from reviews.models import Review
 
-from lfs.catalog.models import Product
+from lfs.catalog.models import BackInStockSubscription, Product
 from lfs.catalog import stock
+from lfs.core.models import Shop
+from lfs.core.templatetags.lfs_seo_tags import variant_name
 from lfs.customer.models import Customer
 from lfs.marketing.models import OrderRatingMail
-from lfs.marketing.utils import get_orders
+from lfs.marketing.utils import get_orders_due_for_rating_mail
 from lfs.order.figures import a_year_earlier, percent_change, revenue_orders
 from lfs.order.models import Order
 import lfs.order.settings
@@ -161,10 +163,57 @@ def get_reviews_to_moderate() -> int:
     return Review.objects.filter(active=False).count()
 
 
-def get_due_rating_mails() -> int:
-    """Returns the number of closed orders due for a rating mail that got none yet."""
-    # The orders the rating mail page would send now: due orders without a mail (not "due minus all mails").
-    return get_orders().exclude(pk__in=OrderRatingMail.objects.values("order_id")).count()
+class WaitedForProduct(TypedDict):
+    """A product customers wait for with a confirmed back-in-stock notification, and how many of them."""
+
+    product_id: int
+    name: str
+    count: int
+
+
+class BackInStockWaiting(TypedDict):
+    """The confirmed back-in-stock notifications that wait, and the products waited for most."""
+
+    count: int
+    products: list[WaitedForProduct]
+
+
+def get_back_in_stock_waiting(limit: int = 5) -> BackInStockWaiting:
+    """Returns the number of waiting back-in-stock notifications (confirmed, not yet notified) and the ``limit``
+    products with the most of them (by number, then by name), each named as the shop names it (a variant with its
+    properties)."""
+    confirmed = BackInStockSubscription.objects.filter(confirmed__isnull=False, notified__isnull=True)
+    top = list(confirmed.values("product").annotate(n=Count("id")).order_by("-n", "product__name", "product")[:limit])
+    products = Product.objects.select_related("parent").in_bulk([row["product"] for row in top])
+    return {
+        "count": confirmed.count(),
+        "products": [
+            {"product_id": row["product"], "name": variant_name(products[row["product"]]), "count": row["n"]}
+            for row in top
+        ],
+    }
+
+
+class SentRatingMails(TypedDict):
+    """How many rating mails went out today (in the shop's time zone) and when the last one went out (None if
+    never)."""
+
+    today: int
+    last: datetime.datetime | None
+
+
+def get_sent_rating_mails() -> SentRatingMails:
+    """Returns the rating mails sent today and the time of the last one."""
+    start_of_today = timezone.localtime().replace(hour=0, minute=0, second=0, microsecond=0)
+    return OrderRatingMail.objects.aggregate(
+        today=Count("pk", filter=Q(send_date__gte=start_of_today)), last=Max("send_date")
+    )  # type: ignore[return-value]
+
+
+def get_due_rating_mails(shop: Shop) -> int:
+    """Returns the number of closed orders due for a rating mail that got none yet, by the shop's delay and maximum
+    age."""
+    return get_orders_due_for_rating_mail(shop).count()
 
 
 def _chart_y(revenue: float, best: float) -> int:
@@ -367,13 +416,13 @@ def get_salutation() -> str:
     return _("Good evening")
 
 
-def get_todays_tasks() -> list[Task]:
+def get_todays_tasks(shop: Shop) -> list[Task]:
     """What the shop manager has to do, one task for each kind there is: open orders, reviews to moderate, due rating
     mails and products out of stock (only when a product manages its stock). The greeting tile links each kind to
     the list of its things by ``key``."""
     orders = sum(state["count"] for state in get_open_orders())
     reviews = get_reviews_to_moderate()
-    mails = get_due_rating_mails()
+    mails = get_due_rating_mails(shop)
     out_of_stock = stock.get_products_out_of_stock() or 0
     lines = [
         ("orders", orders, ngettext("%(count)s order to process", "%(count)s orders to process", orders)),
