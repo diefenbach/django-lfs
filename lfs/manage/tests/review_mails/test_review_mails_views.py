@@ -91,16 +91,15 @@ def test_lists_exactly_the_orders_the_send_action_mails(manager):
     assert str(other.id) in rows
 
 
-def test_shows_the_number_of_due_orders_as_a_stat_and_not_as_an_alert(manager):
+def test_the_send_button_names_the_number_of_due_orders(manager):
     for i in range(3):
         order(f"due{i}@example.com")
 
     html = manager.get(reverse("lfs_manage_rating_mails")).content.decode()
 
-    assert '<p class="h3 fw-bold mb-0">3</p>' in html
-    assert "orders wait for a rating mail" in html
+    assert "Send rating mails (3)" in html
     assert "alert-info" not in html
-    assert '<button type="submit" class="btn btn-primary">' in html
+    assert "disabled>" not in html.split('id="bcc-checkbox"')[1].split("</form>")[0]
 
 
 def test_without_due_orders_it_says_so_and_the_send_button_is_disabled(manager):
@@ -109,8 +108,7 @@ def test_without_due_orders_it_says_so_and_the_send_button_is_disabled(manager):
     html = manager.get(reverse("lfs_manage_rating_mails")).content.decode()
 
     assert "No orders for rating mails" in html
-    assert 'class="h3 fw-bold' not in html
-    assert '<button type="submit" class="btn btn-primary" disabled>' in html
+    assert "disabled>" in html.split('id="bcc-checkbox"')[1].split("</form>")[0]
     assert 'id="test-checkbox"' in html
 
 

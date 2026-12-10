@@ -153,8 +153,7 @@ class TestEveryList:
         html = manager.get(url, **(HTMX if lst.name == "image browser" else {})).content.decode()
 
         assert page_of(loader(html)) == "2"
-        # The image browser shows no count; the rating mails show theirs as a large number above the list.
-        assert count(html) == (None if lst.name in ("image browser", "rating mails") else str(lst.per_page + 1))
+        assert count(html) == (None if lst.name == "image browser" else str(lst.per_page + 1))
         assert loader(html).startswith(url.split("?")[0] + "?")
         assert 'class="pagination' not in html
 
