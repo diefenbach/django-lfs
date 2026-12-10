@@ -32,7 +32,7 @@ def prefill_google_aspects(apps, schema_editor) -> None:
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("catalog", "0020_property_google_aspect"),
+        ("catalog", "0021_property_google_aspect"),
     ]
 
     operations = [

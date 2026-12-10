@@ -11,7 +11,7 @@ from lfs.catalog.models import Property
 pytestmark = pytest.mark.django_db
 
 prefill_google_aspects = importlib.import_module(
-    "lfs.catalog.migrations.0021_prefill_property_google_aspect"
+    "lfs.catalog.migrations.0022_prefill_property_google_aspect"
 ).prefill_google_aspects
 
 

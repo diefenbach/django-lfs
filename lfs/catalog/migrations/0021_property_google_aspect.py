@@ -5,7 +5,7 @@ from django.db import migrations, models
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("catalog", "0019_plain_unit_fields"),
+        ("catalog", "0020_back_in_stock_subscription"),
     ]
 
     operations = [

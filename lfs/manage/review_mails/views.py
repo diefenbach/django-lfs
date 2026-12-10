@@ -1,63 +1,115 @@
+"""The rating mails in the management: the orders due for a rating mail, and sending the mails."""
+
 # django imports
 from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
-from django.contrib.messages.views import SuccessMessageMixin
+from django.db.models import OuterRef, QuerySet, Subquery
+from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
+from django.shortcuts import render
+from django.urls import reverse
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
-from django.views.generic.base import TemplateView
+from django.views.generic.base import TemplateView, View
+from reviews.models import Review
 
 # lfs imports
+from lfs.manage.load_on_scroll import LoadOnScrollMixin, get_page
+from lfs.marketing.models import OrderRatingMail
+from lfs.marketing.utils import get_orders_waiting_for_rating_mail
+from lfs.order.models import Order
+
 from .services import RatingMailService
 
 
-class RatingMailManageView(PermissionRequiredMixin, TemplateView):
-    """Displays the manage view for rating mails."""
+# The session key of the orders the last sending mailed, shown once on the rating mails page.
+SENT_SESSION_KEY = "lfs_rating_mails_sent"
+
+
+def sent_rating_mails() -> QuerySet[OrderRatingMail]:
+    """The rating mails sent, the newest first, each with its order and ``review_id``: the first review the order's
+    customer (by e-mail address) wrote since the mail, None if there is none."""
+    reviews = Review.objects.filter(
+        user_email__iexact=OuterRef("order__customer_email"), creation_date__gte=OuterRef("send_date")
+    ).exclude(user_email="")
+    return (
+        OrderRatingMail.objects.select_related("order")
+        .annotate(review_id=Subquery(reviews.order_by("creation_date").values("pk")[:1]))
+        .order_by("-send_date", "-pk")
+    )
+
+
+class RatingMailManageView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
+    """Displays the manage view for rating mails: the number of due orders and their list, whose rows load on
+    scroll."""
 
     template_name = "manage/review_mails/review_mails.html"
     permission_required = "core.manage_shop"
 
-    def get_context_data(self, **kwargs):
+    @property
+    def tab(self) -> str:
+        """The open tab: "waiting" (the default) or "sent" (``?tab=sent``)."""
+        return "sent" if self.request.GET.get("tab") == "sent" else "waiting"
+
+    @property
+    def rows_template_name(self) -> str:  # type: ignore[override]
+        """The rows of the open tab's list."""
+        return f"manage/review_mails/_{'sent_mails' if self.tab == 'sent' else 'waiting_orders'}_rows.html"
+
+    def get_context_data(self, **kwargs: object) -> dict[str, object]:
+        """Adds the open ``tab``, the requested page of its list as ``page`` (the sent mails, or the orders waiting
+        for a mail, due or not yet), the number of due orders (for the send button) as ``due_count``, and ``now``,
+        which tells the due orders from the others."""
         context = super().get_context_data(**kwargs)
         service = RatingMailService(request=self.request)
-        context["eligible_orders"] = service.get_orders_for_rating_mails()
+        context["tab"] = self.tab
+        context["due_count"] = service.get_orders_for_rating_mails().count()
+        waiting = sent_rating_mails() if self.tab == "sent" else get_orders_waiting_for_rating_mail(service.shop)
+        context["page"] = get_page(self.request, waiting, 50)
+        context["now"] = timezone.now()
+        sent = self.request.session.pop(SENT_SESSION_KEY, None)
+        if sent is not None:
+            context["display_orders_sent"] = True
+            context["orders_sent"] = Order.objects.filter(pk__in=sent).order_by("-created", "-pk")
         return context
 
 
-class RatingMailSendView(PermissionRequiredMixin, SuccessMessageMixin, TemplateView):
-    """Handles sending rating mails."""
+class RatingMailSendView(PermissionRequiredMixin, View):
+    """Sends the rating mails (POST only) and redirects to the rating mails page (post/redirect/get), so a refresh
+    sends nothing again. The page shows the sent orders once (``SENT_SESSION_KEY``) and a message."""
 
-    template_name = "manage/review_mails/review_mails.html"
     permission_required = "core.manage_shop"
-    success_message = _("Rating mails have been sent successfully.")
+    http_method_names = ["post"]
 
-    def post(self, request, *args, **kwargs):
-        """Handle POST request to send rating mails."""
+    def post(self, request: HttpRequest, *args: object, **kwargs: object) -> HttpResponse:
+        """Send the rating mails to the due orders (to the shop only in a test run)."""
         service = RatingMailService(request=request)
-
-        # Get eligible orders
-        eligible_orders = service.get_orders_for_rating_mails()
-
-        # Determine if this is a test run
         is_test = request.POST.get("test") is not None
         include_bcc = request.POST.get("bcc") is not None
 
-        # Send mails
-        sent_orders = service.send_rating_mails_batch(eligible_orders, is_test=is_test, include_bcc=include_bcc)
-
-        # Prepare context for response
-        context = self.get_context_data(**kwargs)
-        context["display_orders_sent"] = True
-        context["orders_sent"] = sent_orders
-        context["eligible_orders"] = eligible_orders
+        sent_orders = service.send_rating_mails_batch(
+            list(service.get_orders_for_rating_mails()), is_test=is_test, include_bcc=include_bcc
+        )
 
         if is_test:
-            messages.info(request, _("Test mails sent to shop notification emails."))
+            message = _("Test mails sent to shop notification emails.")
         else:
-            messages.success(request, _("Rating mails sent to {} customers.").format(len(sent_orders)))
+            message = _("Rating mails sent to {} customers.").format(len(sent_orders))
 
-        return self.render_to_response(context)
+        if request.headers.get("HX-Request") == "true":
+            # In place: the result, the list of the orders still due and the button with their number.
+            page_view = RatingMailManageView(request=request, kwargs={})
+            context = page_view.get_context_data()
+            context.update(
+                display_orders_sent=True,
+                orders_sent=sent_orders,
+                sent_message=message,
+                list_path=reverse("lfs_manage_rating_mails"),
+            )
+            return render(request, "manage/review_mails/_sent.html", context)
 
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        service = RatingMailService(request=self.request)
-        context["eligible_orders"] = service.get_orders_for_rating_mails()
-        return context
+        request.session[SENT_SESSION_KEY] = [order.pk for order in sent_orders]
+        if is_test:
+            messages.info(request, message)
+        else:
+            messages.success(request, message)
+        return HttpResponseRedirect(reverse("lfs_manage_rating_mails"), status=303)
