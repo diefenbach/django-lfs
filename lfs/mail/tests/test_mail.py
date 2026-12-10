@@ -1,5 +1,6 @@
 """The shop's mails: order received, sent and paid to the customer with a copy to the shop, the welcome mail of a
-new customer, the note about a new review to the shop, and what happens when the mail server fails."""
+new customer, the note about a new review to the shop, the thank-you to the reviewer, and what happens when the mail
+server fails."""
 
 import logging
 import re
@@ -12,6 +13,7 @@ from django.contrib.sessions.backends.db import SessionStore
 from django.core import mail
 from django.core.mail.backends.base import BaseEmailBackend
 from django.test import RequestFactory
+from django.urls import reverse
 from reviews.models import Review
 
 from lfs.addresses.models import Address
@@ -110,8 +112,7 @@ def test_a_new_review_is_reported_to_the_shop():
 
     review_added.send(sender=review)
 
-    [message] = mail.outbox
-    assert message.to == ["owner@example.com", "staff@example.com"]
+    [message] = [m for m in mail.outbox if m.to == ["owner@example.com", "staff@example.com"]]
     assert "Spade" in message.body
 
 
@@ -254,3 +255,97 @@ def test_review_mail_shows_the_review_unescaped_in_the_text_part():
 
     [message] = mail.outbox
     assert_text_unescaped_and_html_escaped(message)
+
+
+# The thank-you mail to who wrote a review, sent when the review form is saved.
+
+
+def write_review(client, product: Product, **fields: str):
+    """Send the review form for ``product`` as a visitor does, with ``fields`` (user_name, user_email, ...)."""
+    content_type_id = ContentType.objects.get_for_model(Product).id
+    form = {"score": "5.0", "comment": "Sturdy", "content_type_id": content_type_id, "content_id": product.id} | fields
+    return client.post(reverse("reviews_add", args=[content_type_id, product.id]), form)
+
+
+def thanks_mails() -> list:
+    """The mails of the outbox that do not go to the shop's notification addresses."""
+    return [m for m in mail.outbox if m.to != ["owner@example.com", "staff@example.com"]]
+
+
+@pytest.fixture
+def spade():
+    return Product.objects.create(name="Spade", slug="spade", active=True)
+
+
+def test_who_writes_a_review_with_an_email_address_is_thanked_from_the_shop_address(client, spade):
+    write_review(client, spade, user_name="Joe", user_email="joe@example.com")
+
+    [message] = thanks_mails()
+    assert message.to == ["joe@example.com"]
+    assert message.from_email == "shop@example.com"
+    assert message.subject == "Thank you for your review of Spade"
+    assert "Hello Joe," in message.body
+    assert "http://example.com/product/spade/" in message.body
+    assert 'href="http://example.com/product/spade/"' in html_of(message)
+    assert "after we have checked it" not in message.body
+
+
+def test_the_thank_you_says_a_moderated_review_appears_after_a_check(client, spade, settings):
+    settings.REVIEWS_IS_MODERATED = True
+
+    write_review(client, spade, user_email="joe@example.com")
+
+    [message] = thanks_mails()
+    assert "Your review will appear on the product page after we have checked it." in message.body
+    assert "after we have checked it" in html_of(message)
+
+
+def test_a_customer_who_is_logged_in_is_thanked_at_the_address_of_the_account(client, spade):
+    """The form leaves the e-mail field empty for customers; the review takes the address from the account."""
+    user = User.objects.create_user(username="joe", email="joe@example.com", password="x")
+    client.force_login(user)
+
+    write_review(client, spade)
+
+    [message] = thanks_mails()
+    assert message.to == ["joe@example.com"]
+
+
+def test_a_failing_mail_server_is_logged_and_the_review_is_still_saved(client, spade, settings, caplog):
+    settings.EMAIL_BACKEND = "lfs.mail.tests.test_mail.FailingBackend"
+
+    with caplog.at_level(logging.ERROR, logger="lfs.mail.utils"):
+        response = write_review(client, spade, user_email="joe@example.com")
+
+    assert response["Location"] == reverse("reviews_thank_you")
+    assert Review.objects.count() == 1
+    [_, record] = caplog.records
+    assert "joe@example.com" in record.getMessage()
+    assert record.exc_info[0] is ConnectionRefusedError
+
+
+def test_the_thank_you_uses_the_shop_layout_and_shows_names_unescaped_in_the_text_part(client, shop):
+    shop.name = NAME
+    shop.save()
+    product = Product.objects.create(name=NAME, slug="tom-and-jerry", active=True)
+
+    write_review(client, product, user_name=NAME, user_email="joe@example.com")
+
+    [message] = thanks_mails()
+    assert_text_unescaped_and_html_escaped(message)
+    assert message.subject == f"Thank you for your review of {NAME}"
+    assert theme_accent() in html_of(message)
+
+
+def test_a_german_shop_thanks_in_german(client, spade, settings):
+    settings.LANGUAGE_CODE = "de"
+    settings.REVIEWS_IS_MODERATED = True
+
+    write_review(client, spade, user_name="Joe", user_email="joe@example.com")
+
+    [message] = thanks_mails()
+    assert message.subject == "Vielen Dank für Ihre Bewertung von Spade"
+    assert "Hallo Joe," in message.body
+    assert "dass Sie sich die Zeit genommen haben, Spade zu bewerten" in message.body
+    assert "sobald wir sie geprüft haben" in message.body
+    assert "Zum Produkt" in html_of(message)

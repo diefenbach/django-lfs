@@ -1733,6 +1733,36 @@ msgstr "Vielen Dank für Ihre Bewertung!"
 msgid "Your review helps other customers to choose."
 msgstr "Ihre Bewertung hilft anderen Kunden bei der Auswahl."
 
+#: templates/lfs/mail/review_thanks_mail.html
+msgid "Thank you for your review"
+msgstr "Vielen Dank für Ihre Bewertung"
+
+#: templates/lfs/mail/review_thanks_mail.html
+#, python-format
+msgid "Hello %(name)s,"
+msgstr "Hallo %(name)s,"
+
+#: templates/lfs/mail/review_thanks_mail.html
+msgid "Hello,"
+msgstr "Hallo,"
+
+#: templates/lfs/mail/review_thanks_mail.html
+#, python-format
+msgid "thank you for taking the time to review %(product)s. Your experience helps other customers to choose."
+msgstr "vielen Dank, dass Sie sich die Zeit genommen haben, %(product)s zu bewerten. Ihre Erfahrung hilft anderen Kunden bei der Auswahl."
+
+#: templates/lfs/mail/review_thanks_mail.html
+msgid "Your review will appear on the product page after we have checked it."
+msgstr "Ihre Bewertung erscheint auf der Produktseite, sobald wir sie geprüft haben."
+
+#: templates/lfs/mail/review_thanks_mail.html
+msgid "View the product"
+msgstr "Zum Produkt"
+
+#: templates/lfs/mail/review_thanks_mail.html
+msgid "Kind regards"
+msgstr "Viele Grüße"
+
 #~ msgid "Payment and shipping"
 #~ msgstr "Zahlung und Versand"
 
