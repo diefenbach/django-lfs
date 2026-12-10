@@ -42,9 +42,11 @@ built from this folder.
 
 The whole documentation is also available in German. English stays the source; the German texts live in one `.po`
 file per page in `locale/de/LC_MESSAGES/`, in the same folders as the pages (`user/`, `introduction/`,
-`developer/`, `addons/`, `misc/`). A paragraph without a translation shows in English. The release notes are the one
-exception: only their title and introduction are translated, the change list included from `HISTORY.txt` stays
-English (`bin/docs-update-po` leaves it out of the `.po` file).
+`developer/`, `addons/`, `misc/`). A paragraph without a translation shows in English. The release notes include
+`HISTORY.txt`; Sphinx extracts its entries (versions, headings and every change) into
+`locale/de/LC_MESSAGES/introduction/release_notes.po`, so they are translated there like any other page.
+`HISTORY.txt` stays the single English source: with each release, and whenever a branch adds entries to it, run
+`bin/docs-update-po` and translate the new entries.
 
 After changing an English page, refresh the `.po` files and translate the new or changed entries (empty `msgstr`, or
 marked `#, fuzzy`; remove the `fuzzy` flag once the translation fits again):

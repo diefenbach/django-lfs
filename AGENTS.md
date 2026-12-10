@@ -14,7 +14,8 @@ where the two disagree.
   developer docs, add-ons and the other pages. English (`.rst`) is the source; German lives in
   `docs/locale/de/LC_MESSAGES/` as Sphinx gettext `.po` files. After changing any English page, refresh the `.po`
   files and translate every new or changed entry (see `docs/README.md`); no untranslated or fuzzy entries may remain.
-  Only the change list included from `HISTORY.txt` stays English. Use the terms of the German management interface
+  This includes the entries of `HISTORY.txt`, which the release notes include: their German text is in
+  `docs/locale/de/LC_MESSAGES/introduction/release_notes.po`. Use the terms of the German management interface
   (`lfs/core/locale/de/LC_MESSAGES/django.po`).
 - New strings in code and templates get their German translation in `lfs/core/locale/de/LC_MESSAGES/django.po`
   (and a compiled `.mo`) in the same change.
