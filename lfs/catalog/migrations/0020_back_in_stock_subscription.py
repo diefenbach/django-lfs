@@ -42,6 +42,10 @@ class Migration(migrations.Migration):
                     models.DateTimeField(blank=True, null=True, verbose_name="Confirmed"),
                 ),
                 (
+                    "notified",
+                    models.DateTimeField(blank=True, null=True, verbose_name="Notified"),
+                ),
+                (
                     "product",
                     models.ForeignKey(
                         on_delete=django.db.models.deletion.CASCADE,

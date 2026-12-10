@@ -43,6 +43,9 @@ def test_counts_the_confirmed_notifications_and_lists_the_5_products_waited_for_
     for name, n in zip("ABCDEF", (1, 4, 2, 3, 2, 1)):
         waiting(products[name], n)
     waiting(products["F"], 5, confirmed=False)  # unconfirmed ones do not wait
+    gone = Product.objects.create(name="G", slug="g")
+    waiting(gone, 6)
+    gone.back_in_stock_subscriptions.update(notified=timezone.now())  # notified ones wait no more
 
     response = dashboard()
 

@@ -2,6 +2,6 @@
 
 {{ product_url }}
 
-{% trans "This is the only notification; your e-mail address has been deleted." %}
+{% trans "This is the only notification. Your e-mail address will be deleted in 30 days." %}
 
 {% include "lfs/mail/mail_text_footer.html" %}{% endautoescape %}

@@ -188,6 +188,22 @@ def test_a_confirmed_subscription_gets_a_mail_that_it_is_on_the_list_and_no_conf
     assert subscription.confirmed is not None
 
 
+def test_subscribing_again_after_the_notification_starts_over_with_a_new_confirmation(client, lamp):
+    subscription = confirmed(lamp)
+    BackInStockSubscription.objects.filter(pk=subscription.pk).update(notified=timezone.now())
+    answer_for_a_new_address = subscribe(client, lamp.id, "new@example.com").json()
+    mail.outbox.clear()
+
+    answer = subscribe(client, lamp.id).json()
+
+    again = BackInStockSubscription.objects.get(pk=subscription.pk)
+    assert (again.confirmed, again.notified) == (None, None)
+    assert again.token != subscription.token
+    assert answer == answer_for_a_new_address
+    assert len(mail.outbox) == 1
+    assert "/back-in-stock/confirm/" + again.token in mail.outbox[0].body
+
+
 def test_subscribing_again_before_confirming_sends_the_same_link_again(client, lamp):
     subscribe(client, lamp.id)
     subscribe(client, lamp.id)
@@ -335,7 +351,7 @@ def test_a_product_that_becomes_deliverable_mails_its_confirmed_subscriptions_on
     lamp, django_capture_on_commit_callbacks
 ):
     confirmed(lamp, "jane@example.com")
-    waiting = BackInStockSubscription.objects.create(product=lamp, email="unconfirmed@example.com")
+    BackInStockSubscription.objects.create(product=lamp, email="unconfirmed@example.com")
 
     make_deliverable(lamp, django_capture_on_commit_callbacks)
 
@@ -345,10 +361,29 @@ def test_a_product_that_becomes_deliverable_mails_its_confirmed_subscriptions_on
     assert message.from_email == "shop@example.com"
     assert "https://example.com/product/lamp/" in message.body
     assert "https://example.com/product/lamp/" in message.alternatives[0][0]
-    assert list(BackInStockSubscription.objects.all()) == [waiting]
+    assert "Your e-mail address will be deleted in 30 days." in message.body
+    assert "Your e-mail address will be deleted in 30 days." in message.alternatives[0][0]
+    # Kept, marked as notified; the unconfirmed one waits as it was.
+    assert [(s.email, s.notified is not None) for s in BackInStockSubscription.objects.order_by("email")] == [
+        ("jane@example.com", True),
+        ("unconfirmed@example.com", False),
+    ]
 
     with django_capture_on_commit_callbacks(execute=True):
         lamp.save()  # saved again: nobody is left to notify
+
+    assert len(mail.outbox) == 1
+
+
+def test_a_notified_subscription_gets_no_second_mail_when_the_product_comes_back_again(
+    lamp, django_capture_on_commit_callbacks
+):
+    confirmed(lamp)
+    make_deliverable(lamp, django_capture_on_commit_callbacks)
+    lamp.deliverable = False
+    lamp.save()
+
+    make_deliverable(lamp, django_capture_on_commit_callbacks)
 
     assert len(mail.outbox) == 1
 
@@ -407,7 +442,7 @@ def test_stock_coming_in_makes_a_managed_product_deliverable(shop, django_captur
         vase.save()
 
     assert [message.subject for message in mail.outbox] == ["Vase is deliverable again"]
-    assert not BackInStockSubscription.objects.exists()
+    assert BackInStockSubscription.objects.get().notified is not None
 
 
 def test_selling_stock_away_sends_nothing(shop, django_capture_on_commit_callbacks):
@@ -442,7 +477,9 @@ def test_saving_the_parent_notifies_the_subscriptions_of_its_variants(shop, djan
     assert [(message.to, message.subject) for message in mail.outbox] == [
         (["red@example.com"], "Red shirt is deliverable again")
     ]
-    assert list(BackInStockSubscription.objects.values_list("email", flat=True)) == ["blue@example.com"]
+    assert list(BackInStockSubscription.objects.filter(notified=None).values_list("email", flat=True)) == [
+        "blue@example.com"
+    ]
 
 
 def test_a_failing_mail_server_keeps_the_subscription_for_the_next_save(
@@ -455,4 +492,4 @@ def test_a_failing_mail_server_keeps_the_subscription_for_the_next_save(
         make_deliverable(lamp, django_capture_on_commit_callbacks)
 
     assert caplog.records and caplog.records[0].exc_info is not None
-    assert BackInStockSubscription.objects.exists()
+    assert BackInStockSubscription.objects.get().notified is None  # tried again on the next save

@@ -178,9 +178,10 @@ class BackInStockWaiting(TypedDict):
 
 
 def get_back_in_stock_waiting(limit: int = 5) -> BackInStockWaiting:
-    """Returns the number of confirmed back-in-stock notifications and the ``limit`` products with the most of them
-    (by number, then by name), each named as the shop names it (a variant with its properties)."""
-    confirmed = BackInStockSubscription.objects.filter(confirmed__isnull=False)
+    """Returns the number of waiting back-in-stock notifications (confirmed, not yet notified) and the ``limit``
+    products with the most of them (by number, then by name), each named as the shop names it (a variant with its
+    properties)."""
+    confirmed = BackInStockSubscription.objects.filter(confirmed__isnull=False, notified__isnull=True)
     top = list(confirmed.values("product").annotate(n=Count("id")).order_by("-n", "product__name", "product")[:limit])
     products = Product.objects.select_related("parent").in_bulk([row["product"] for row in top])
     return {

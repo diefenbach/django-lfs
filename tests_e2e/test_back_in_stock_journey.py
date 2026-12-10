@@ -1,6 +1,6 @@
 """A visitor asks to be told when a product that is not deliverable is back: the form on the product page answers in
 place (product.js), the button on the page of the confirmation mail's link confirms, and saving the product
-deliverable sends the one back-in-stock mail."""
+deliverable sends the one back-in-stock mail and marks the subscription as notified."""
 
 import re
 
@@ -41,7 +41,7 @@ def test_a_visitor_subscribes_confirms_and_gets_the_mail_when_the_product_is_bac
     rose_bush.save()
 
     assert [message.subject for message in mail.outbox[1:]] == ["Rose Bush is deliverable again"]
-    assert not BackInStockSubscription.objects.exists()
+    assert BackInStockSubscription.objects.get().notified is not None
 
 
 def test_an_invalid_address_is_answered_in_place_and_can_be_corrected(visitor_page: Page, rose_bush: Product) -> None:
