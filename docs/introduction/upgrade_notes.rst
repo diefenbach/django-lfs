@@ -21,7 +21,8 @@ Upgrading from 1.14.0 to 1.15.0
    ``lfs/catalog/products/product_inline.html`` shows the form only if it includes
    ``lfs/catalog/back_in_stock/form.html`` where the product shows no cart button, inside the product form, and
    loads the default theme's ``product.js`` or its own script for it; without a script the form still works through
-   a page load.
+   a page load. The dashboard's new tile ``Waiting for products`` is on by default; a user who customized the
+   dashboard before switches it on under ``Customize``.
 
 #. The management's CSS classes ``lfs-form`` and ``lfs-form-with-border`` are gone. A template of an add-on or a shop
    that used them for its form sections marks each ``<fieldset>`` (or crispy ``Fieldset``) with

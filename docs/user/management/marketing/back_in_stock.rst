@@ -9,10 +9,12 @@ Back-in-stock notifications
 Here you see the customers who wait for a product (``Marketing / Back-in-stock notifications``).
 
 On the page of a product that is not deliverable, the shop shows a form instead of the cart button: the customer
-enters an e-mail address and gets a mail with a link to confirm it (double opt-in). As soon as the product is active
+enters an e-mail address and gets a mail with a link to a page where they confirm it with a button (double
+opt-in). As soon as the product is active
 and deliverable again, every confirmed address gets one mail with a link to the product, and LFS deletes the
 notification. A notification made on a variant's page belongs to that variant. The confirmation mail and the
-confirmation page carry a link with which the customer cancels the notification.
+confirmation page carry a link to a page where the customer cancels the notification with a button. Only the buttons
+confirm and cancel: programs that open the links of a mail to check them, as some mail servers do, change nothing.
 
 The list shows each notification, the newest first:
 
@@ -26,7 +28,7 @@ Created
     When the customer sent the form.
 
 Confirmed
-    When the customer clicked the link of the confirmation mail, or ``Not confirmed``. Only confirmed notifications
+    When the customer confirmed with the button behind the link of the confirmation mail, or ``Not confirmed``. Only confirmed notifications
     get the mail. Unconfirmed ones are deleted after seven days by the command ``cleanup_back_in_stock`` (see
     :ref:`management_commands`).
 
