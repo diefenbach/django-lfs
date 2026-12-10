@@ -36,6 +36,7 @@ def test_lists_every_subscription_newest_first_with_product_address_and_confirma
     assert html.index("new@example.com") < html.index("old@example.com")
     assert f'href="{reverse("lfs_manage_product_data", kwargs={"id": lamp.id})}"' in html
     assert "Not confirmed" in html
+    assert '<a href="mailto:new@example.com">new@example.com</a>' in html
     assert reverse("lfs_manage_delete_back_in_stock_confirm", kwargs={"pk": old.pk}) in html
 
 

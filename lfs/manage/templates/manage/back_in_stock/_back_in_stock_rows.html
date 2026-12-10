@@ -4,7 +4,7 @@
 {% for subscription in page %}
 <tr>
     <td><a href="{% url 'lfs_manage_product_data' subscription.product_id %}">{{ subscription.product|variant_name }}</a></td>
-    <td>{{ subscription.email }}</td>
+    <td><a href="mailto:{{ subscription.email }}">{{ subscription.email }}</a></td>
     <td class="text-nowrap">{{ subscription.created|date:"SHORT_DATETIME_FORMAT" }}</td>
     <td class="text-nowrap">
         {% if subscription.confirmed %}
