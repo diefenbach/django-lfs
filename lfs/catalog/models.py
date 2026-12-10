@@ -1286,6 +1286,7 @@ class Product(models.Model):
                     "title": ppv.property.title,
                     "value": value,
                     "unit": ppv.property.unit,
+                    "google_aspect": ppv.property.google_aspect,
                     "property_group": ppv.property_group,
                     "property_group_id": ppv.property_group_id if ppv.property_group else 0,
                 }

@@ -17,7 +17,6 @@ from lfs.core.templatetags.lfs_seo_tags import (
     merchant_return_policy,
     own_sku,
     thumbnail_size,
-    variant_aspect,
     variant_name,
 )
 from lfs.core.utils import get_default_shop
@@ -43,7 +42,9 @@ def parent(shop):
     parent = Product.objects.create(
         name="Terrassendiele", slug="diele", sku="07-006", active=True, price=20, sub_type=PRODUCT_WITH_VARIANTS
     )
-    length = Property.objects.create(name="Länge", title="Länge", type=PROPERTY_SELECT_FIELD, variants=True)
+    length = Property.objects.create(
+        name="Länge", title="Länge", type=PROPERTY_SELECT_FIELD, variants=True, google_aspect="size"
+    )
     group = PropertyGroup.objects.create(name="Längen")
     group.products.add(parent)
     for position, value in enumerate(["2,15 m", "2,44 m"]):
@@ -85,20 +86,6 @@ def test_image_and_thumbnail_sizes_and_missing_files(shop, settings, tmp_path):
     (tmp_path / image.image.name).unlink()
     # Fresh from the database: a field file keeps the dimensions it has read once.
     assert image_size(Image.objects.get(pk=image.pk).image) is None
-
-
-@pytest.mark.parametrize(
-    ("title", "aspect"),
-    [
-        ("Länge", "size"),
-        ("Höhe in cm", "size"),
-        ("Farbe", "color"),
-        ("Holzart", "material"),
-        ("Ausführung", None),
-    ],
-)
-def test_variant_aspect_maps_property_titles_to_schema_org(title, aspect):
-    assert variant_aspect(title) == aspect
 
 
 def test_variants_are_named_by_their_properties_and_keep_only_their_own_sku(parent):
