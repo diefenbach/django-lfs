@@ -229,6 +229,14 @@ def send_back_in_stock_confirmation_mail(subscription: BackInStockSubscription, 
     return _send_back_in_stock(subscription, subject, "back_in_stock_confirm_mail", base_url)
 
 
+def send_back_in_stock_already_subscribed_mail(subscription: BackInStockSubscription, base_url: str) -> bool:
+    """Tells the owner of a confirmed address that subscribed again that it is on the list already, with the link to
+    cancel. The shop's answer is the same as for a new address, so only the owner learns this. ``base_url`` is the
+    shop's address of the current request."""
+    subject = gettext("You are already on the list for %(product)s") % {"product": variant_name(subscription.product)}
+    return _send_back_in_stock(subscription, subject, "back_in_stock_already_subscribed_mail", base_url)
+
+
 def send_back_in_stock_mail(subscription: BackInStockSubscription) -> bool:
     """Tells the customer that the product is deliverable again; returns whether the mail went out. Sent without a
     request, so the links start with the current ``Site``'s domain and https."""

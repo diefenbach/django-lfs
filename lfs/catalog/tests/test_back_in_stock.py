@@ -80,7 +80,7 @@ def test_without_javascript_the_answer_is_a_message_on_the_product_page(client, 
     assert response.status_code == 302
     assert response["Location"] == lamp.get_absolute_url()
     page = client.get(response["Location"]).content.decode()
-    assert "please confirm your address with the link in the e-mail" in page
+    assert "Please check your inbox." in page
 
 
 @pytest.mark.parametrize("email", ["", "jane", "jane@", "<script>@example.com"])
@@ -169,12 +169,21 @@ def test_the_answer_does_not_tell_whether_the_address_was_subscribed_before(clie
     assert BackInStockSubscription.objects.filter(email="known@example.com").count() == 1
 
 
-def test_a_confirmed_subscription_gets_no_new_confirmation_mail(client, lamp):
+def test_a_confirmed_subscription_gets_a_mail_that_it_is_on_the_list_and_no_confirmation_mail(client, lamp, shop):
+    """The shop's answer cannot tell (see above); the mail tells only the owner of the address."""
     subscription = confirmed(lamp)
 
     subscribe(client, lamp.id)
 
-    assert mail.outbox == []
+    assert len(mail.outbox) == 1
+    message = mail.outbox[0]
+    assert (message.to, message.from_email) == (["jane@example.com"], "shop@example.com")
+    assert message.subject == "You are already on the list for Lamp"
+    unsubscribe_url = "http://testserver" + reverse("lfs_back_in_stock_unsubscribe", args=[subscription.token])
+    html = message.alternatives[0][0]
+    assert unsubscribe_url in message.body and unsubscribe_url in html
+    assert "/back-in-stock/confirm/" not in message.body + html
+    assert "This e-mail was sent automatically from" in html  # LFS's mail layout
     subscription.refresh_from_db()
     assert subscription.confirmed is not None
 

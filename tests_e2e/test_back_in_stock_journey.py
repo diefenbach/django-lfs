@@ -20,7 +20,7 @@ def test_a_visitor_subscribes_confirms_and_gets_the_mail_when_the_product_is_bac
     visitor_page.get_by_label("Get an e-mail when this product is deliverable again").fill("jane@example.com")
     visitor_page.get_by_role("button", name="Notify me").click()
 
-    expect(visitor_page.get_by_role("status")).to_have_text(re.compile("please confirm your address"))
+    expect(visitor_page.get_by_role("status")).to_have_text(re.compile("Please check your inbox"))
     expect(visitor_page.get_by_label("Get an e-mail when this product is deliverable again")).to_be_hidden()
     assert visitor_page.url.endswith("/product/rose-bush/")  # answered in place, no page load
     assert [message.to for message in mail.outbox] == [["jane@example.com"]]
@@ -53,5 +53,5 @@ def test_an_invalid_address_is_answered_in_place_and_can_be_corrected(visitor_pa
     assert not BackInStockSubscription.objects.exists()
     field.fill("jane@example.com")
     field.press("Enter")
-    expect(visitor_page.get_by_role("status")).to_have_text(re.compile("please confirm your address"))
+    expect(visitor_page.get_by_role("status")).to_have_text(re.compile("Please check your inbox"))
     assert BackInStockSubscription.objects.filter(email="jane@example.com").exists()

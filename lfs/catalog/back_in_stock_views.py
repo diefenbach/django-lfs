@@ -17,7 +17,7 @@ from django.views.decorators.http import require_http_methods, require_POST
 
 import lfs.core.utils
 from lfs.catalog.models import BackInStockSubscription, Product
-from lfs.mail.utils import send_back_in_stock_confirmation_mail
+from lfs.mail.utils import send_back_in_stock_already_subscribed_mail, send_back_in_stock_confirmation_mail
 
 
 def _answer(request: HttpRequest, product: Product | None, message: str, ok: bool) -> HttpResponse:
@@ -43,8 +43,8 @@ def subscribe(request: HttpRequest) -> HttpResponse:
 
     Fields: ``back_in_stock_product_id`` and ``back_in_stock_email``. Refused while the shop's back-in-stock
     notifications are off, and for an unknown, inactive or deliverable product. The answer is the same whether the
-    address was subscribed before or not; a confirmed subscription gets no new mail, an unconfirmed one gets its link
-    again.
+    address was subscribed before or not: an unconfirmed subscription gets the confirmation mail (again), a
+    confirmed one a mail that it is on the list already.
     """
     if not lfs.core.utils.get_default_shop(request).back_in_stock_notifications:
         return _answer(request, None, _("Back-in-stock notifications are not available."), ok=False)
@@ -60,12 +60,15 @@ def subscribe(request: HttpRequest) -> HttpResponse:
         return _answer(request, product, _("This product is deliverable."), ok=False)
 
     subscription, _created = BackInStockSubscription.objects.get_or_create(product=product, email=email)
+    base_url = request.build_absolute_uri("/").rstrip("/")
     if subscription.confirmed is None:
-        send_back_in_stock_confirmation_mail(subscription, request.build_absolute_uri("/").rstrip("/"))
+        send_back_in_stock_confirmation_mail(subscription, base_url)
+    else:
+        send_back_in_stock_already_subscribed_mail(subscription, base_url)
     return _answer(
         request,
         product,
-        _("Almost done: please confirm your address with the link in the e-mail we have just sent you."),
+        _("Please check your inbox. We have sent you an e-mail about the notification."),
         ok=True,
     )
 
