@@ -141,6 +141,19 @@ class TestVouchersThatCannotBeRedeemed:
         assert Order.objects.get().price == pytest.approx(FULL_PRICE)
 
 
+class TestVouchersWithoutLimit:
+    @pytest.mark.parametrize("limit", [None, 0], ids=["empty limit", "limit 0"])
+    def test_a_voucher_without_limit_is_redeemed_with_the_order(self, customer_client, limit):
+        voucher(limit=limit)
+
+        set_voucher(customer_client, "TEN")
+        place_order(customer_client)
+
+        order = Order.objects.get()
+        assert (order.price, order.voucher_price, order.voucher_number) == (pytest.approx(FULL_PRICE - 10), 10, "TEN")
+        assert used_amount() == 1
+
+
 class TestUsingAVoucherMoreOftenThanAllowed:
     def test_an_attacker_applying_a_voucher_twice_gets_it_once(self, customer_client):
         voucher(limit=5)

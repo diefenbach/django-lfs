@@ -45,7 +45,10 @@ class VoucherForm(forms.Form):
     )
     tax = forms.ChoiceField(label=_("Tax"), required=False)
     limit = forms.IntegerField(
-        label=_("Limit"), initial=1, required=True, help_text=_("How many times voucher can be used")
+        label=_("Limit"),
+        initial=1,
+        required=True,
+        help_text=_("How many times the voucher can be used; 0 for unlimited."),
     )
     sums_up = forms.BooleanField(
         label=_("Sums up"),
