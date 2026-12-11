@@ -5693,8 +5693,8 @@ msgid "Limit"
 msgstr "Limit"
 
 #: manage/vouchers/forms.py:48
-msgid "How many times voucher can be used"
-msgstr "Wie oft ein Gutschein eingelöst werden kann"
+msgid "How many times the voucher can be used; 0 for unlimited."
+msgstr "Wie oft der Gutschein eingelöst werden kann; 0 für unbegrenzt."
 
 #: manage/vouchers/forms.py:54
 msgid "Determines if voucher can be summed up with other discounts"

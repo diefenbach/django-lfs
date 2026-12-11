@@ -14,6 +14,7 @@ Changed
 
 * German mails greet the customer with "Sehr geehrte(r) <first name> <last name>," instead of "Sehr geehrte
   Frau/geehrter Herr <first name> <last name>," (order received, paid and sent mails, and the rating mail).
+* Vouchers: the form that creates vouchers says that a limit of 0 makes them unlimited.
 
 Fixed
 
