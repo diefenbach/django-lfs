@@ -601,8 +601,8 @@ def get_option_mapping():
 def get_property_mapping():
     """Returns a dictionary with property id to property name."""
     properties = {}
-    for property in lfs.catalog.models.Property.objects.all():
-        properties[property.id] = property
+    for prop in lfs.catalog.models.Property.objects.all():
+        properties[prop.id] = prop
 
     return properties
 

@@ -33,18 +33,18 @@ class CategoriesPortlet(Portlet):
 
         product = context.get("product")
         category = context.get("category")
-        object = category or product
+        current_object = category or product
 
-        if object is None:
+        if current_object is None:
             object_id = None
         else:
-            object_id = object.id
+            object_id = current_object.id
 
         # Per portlet and its settings: two portlets on one page, or a portlet whose title or levels were
         # changed, must not show cached HTML of another configuration.
         cache_key = "%s-categories-portlet-%s-%s-%s-%s-%s-%s" % (
             settings.CACHE_MIDDLEWARE_KEY_PREFIX,
-            object.__class__.__name__,
+            current_object.__class__.__name__,
             object_id,
             self.id,
             self.start_level,
@@ -57,7 +57,7 @@ class CategoriesPortlet(Portlet):
         if result is not None:
             return result
 
-        current_categories = lfs.core.utils.get_current_categories(request, object)
+        current_categories = lfs.core.utils.get_current_categories(request, current_object)
 
         ct = lfs.core.utils.CategoryTree(current_categories, self.start_level, self.expand_level)
         category_tree = ct.get_category_tree()

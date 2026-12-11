@@ -203,21 +203,21 @@ class PriceCalculator(object):
         amount
             The amount of products for which the price is calculated.
         """
-        object = self.product
+        product = self.product
 
-        if object.is_product_with_variants() and object.get_default_variant():
-            object = object.get_default_variant()
+        if product.is_product_with_variants() and product.get_default_variant():
+            product = product.get_default_variant()
 
-        if object.get_for_sale():
-            if object.is_variant() and not object.active_for_sale_price:
-                price = object.parent.get_for_sale_price(self.request, with_properties)
+        if product.get_for_sale():
+            if product.is_variant() and not product.active_for_sale_price:
+                price = product.parent.get_for_sale_price(self.request, with_properties)
             else:
-                price = object.get_for_sale_price(self.request, with_properties)
+                price = product.get_for_sale_price(self.request, with_properties)
         else:
-            if object.is_variant() and not object.active_price:
-                price = object.parent.price
+            if product.is_variant() and not product.active_price:
+                price = product.parent.price
             else:
-                price = object.price
+                price = product.price
 
         return price
 
@@ -267,17 +267,17 @@ class PriceCalculator(object):
         amount
             The amount of products for which the price is calculated.
         """
-        object = self.product
+        product = self.product
 
-        if object.is_product_with_variants() and object.get_default_variant():
-            object = object.get_default_variant()
+        if product.is_product_with_variants() and product.get_default_variant():
+            product = product.get_default_variant()
 
-        if object.is_variant() and not object.active_price:
-            object = object.parent
+        if product.is_variant() and not product.active_price:
+            product = product.parent
 
-        price = object.price
-        if with_properties and object.is_configurable_product():
-            price += object.get_default_properties_price()
+        price = product.price
+        if with_properties and product.is_configurable_product():
+            price += product.get_default_properties_price()
 
         return price
 
@@ -328,17 +328,17 @@ class PriceCalculator(object):
         amount
             The amount of products for which the price is calculated.
         """
-        object = self.product
+        product = self.product
 
-        if object.is_product_with_variants() and object.get_default_variant():
-            object = object.get_default_variant()
+        if product.is_product_with_variants() and product.get_default_variant():
+            product = product.get_default_variant()
 
-        if object.is_variant() and not object.active_for_sale_price:
-            object = object.parent
+        if product.is_variant() and not product.active_for_sale_price:
+            product = product.parent
 
-        price = object.for_sale_price
-        if with_properties and object.is_configurable_product():
-            price += object.get_default_properties_price()
+        price = product.for_sale_price
+        if with_properties and product.is_configurable_product():
+            price += product.get_default_properties_price()
 
         return price
 

@@ -222,10 +222,10 @@ class ShippingMethodPricesView(PermissionRequiredMixin, ShippingMethodTabMixin, 
                         parts = key.split("-")
                         if len(parts) < 2:
                             continue
-                        id = parts[1]
-                        if not id.isdigit():
+                        price_id = parts[1]
+                        if not price_id.isdigit():
                             continue
-                        price = get_object_or_404(shipping_method.prices, pk=id)
+                        price = get_object_or_404(shipping_method.prices, pk=price_id)
                         price.delete()
                     except (IndexError, ObjectDoesNotExist, ValueError):
                         continue
@@ -237,10 +237,10 @@ class ShippingMethodPricesView(PermissionRequiredMixin, ShippingMethodTabMixin, 
                         parts = key.split("-")
                         if len(parts) < 2:
                             continue
-                        id = parts[1]
-                        if not id.isdigit():
+                        price_id = parts[1]
+                        if not price_id.isdigit():
                             continue
-                        price = get_object_or_404(shipping_method.prices, pk=id)
+                        price = get_object_or_404(shipping_method.prices, pk=price_id)
                         try:
                             value = float(value)
                             if value < 0:
@@ -248,7 +248,7 @@ class ShippingMethodPricesView(PermissionRequiredMixin, ShippingMethodTabMixin, 
                         except (ValueError, TypeError):
                             value = 0.0
                         price.price = value
-                        priority_key = "priority-%s" % id
+                        priority_key = "priority-%s" % price_id
                         try:
                             priority = int(request.POST.get(priority_key, 0))
                         except (ValueError, TypeError):

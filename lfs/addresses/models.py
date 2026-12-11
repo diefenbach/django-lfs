@@ -68,13 +68,13 @@ class BaseAddress(models.Model):
         """
         return self._get_values(attributes="values_after_postal")
 
-    def as_html(self, request=None, type=None):
+    def as_html(self, request=None, address_type=None):
         """
         Returns the address as html.
         """
         templates = ["lfs/addresses/address_view.html"]
-        if type:
-            templates.insert(0, "lfs/addresses/%s_address_view.html" % type)
+        if address_type:
+            templates.insert(0, "lfs/addresses/%s_address_view.html" % address_type)
 
         if request:
             return render_to_string(

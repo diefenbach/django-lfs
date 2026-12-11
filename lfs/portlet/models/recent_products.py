@@ -22,13 +22,13 @@ class RecentProductsPortlet(Portlet):
 
     def render(self, context):
         """Renders the portlet as html."""
-        object = context.get("product")
+        current_product = context.get("product")
         slug_not_to_display = ""
         limit = lfs_setting("LFS_RECENT_PRODUCTS_LIMIT")
-        if object:
-            ctype = ContentType.objects.get_for_model(object)
+        if current_product:
+            ctype = ContentType.objects.get_for_model(current_product)
             if ctype.name == "product":
-                slug_not_to_display = object.slug
+                slug_not_to_display = current_product.slug
                 limit = lfs_setting("LFS_RECENT_PRODUCTS_LIMIT") + 1
 
         request = context.get("request")

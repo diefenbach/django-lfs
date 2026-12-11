@@ -45,7 +45,7 @@ class CategoryViewForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        choices = [(ord, d["name"]) for (ord, d) in enumerate(CATEGORY_TEMPLATES)]
+        choices = [(index, d["name"]) for (index, d) in enumerate(CATEGORY_TEMPLATES)]
         self.fields["template"].widget = forms.Select(choices=choices)
 
     class Meta:

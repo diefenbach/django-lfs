@@ -260,8 +260,8 @@ class OrderItemPropertyValue(models.Model):
 class OrderDeliveryTime(DeliveryTimeBase):
     order = models.OneToOneField(Order, models.CASCADE, verbose_name=_("Order"), related_name="delivery_time")
 
-    def _get_instance(self, min, max, unit):
-        return self.__class__(min=min, max=max, unit=unit, order=self.order)
+    def _get_instance(self, min_value, max_value, unit):
+        return self.__class__(min=min_value, max=max_value, unit=unit, order=self.order)
 
     def __str__(self):
         return "[{0}] {1}".format(self.order.number, self.round().as_string())

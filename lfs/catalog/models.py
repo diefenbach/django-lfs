@@ -73,8 +73,8 @@ from lfs.settings import lfs_setting
 from lfs.core.fields.settings_choices import SettingsChoicesCharField, SettingsChoicesPositiveSmallIntegerField
 
 
-PRODUCT_TEMPLATES_CHOICES = [(ord, d["name"]) for (ord, d) in enumerate(PRODUCT_TEMPLATES)]
-CATEGORY_TEMPLATES_CHOICES = [(ord, d["name"]) for (ord, d) in enumerate(CATEGORY_TEMPLATES)]
+PRODUCT_TEMPLATES_CHOICES = [(index, d["name"]) for (index, d) in enumerate(PRODUCT_TEMPLATES)]
+CATEGORY_TEMPLATES_CHOICES = [(index, d["name"]) for (index, d) in enumerate(CATEGORY_TEMPLATES)]
 
 
 def get_unique_id_str():
@@ -904,20 +904,20 @@ class Product(models.Model):
         if categories is not None:
             return categories
 
-        object = self.get_parent()
-        if object is None:
+        product = self.get_parent()
+        if product is None:
             # A variant whose parent is gone (Product.parent is SET_NULL) has no categories.
             return []
 
         if with_parents:
             categories = []
-            for category in object.categories.all():
+            for category in product.categories.all():
                 while category:
                     categories.append(category)
                     category = category.parent
             categories = categories
         else:
-            categories = object.categories.all()
+            categories = product.categories.all()
 
         cache.set(cache_key, categories)
         return categories
@@ -926,10 +926,10 @@ class Product(models.Model):
         """
         Returns the first category of a product.
         """
-        object = self.get_parent()
+        product = self.get_parent()
 
         try:
-            return object.get_categories()[0]
+            return product.get_categories()[0]
         except IndexError:
             return None
 
@@ -2851,8 +2851,8 @@ class DeliveryTimeBase(models.Model):
     def __str__(self):
         return self.round().as_string()
 
-    def _get_instance(self, min, max, unit):
-        return self.__class__(min=min, max=max, unit=unit)
+    def _get_instance(self, min_value, max_value, unit):
+        return self.__class__(min=min_value, max=max_value, unit=unit)
 
     def __gt__(self, other):
         if self.max > other.max:
@@ -2878,7 +2878,7 @@ class DeliveryTimeBase(models.Model):
         max_new = a.max + b.max
         unit_new = a.unit
 
-        return self._get_instance(min=min_new, max=max_new, unit=unit_new)
+        return self._get_instance(min_value=min_new, max_value=max_new, unit=unit_new)
 
     @property
     def name(self):
@@ -2910,83 +2910,83 @@ class DeliveryTimeBase(models.Model):
         if max_new < 0:
             max_new = 0
 
-        return self._get_instance(min=min_new, max=max_new, unit=self.unit)
+        return self._get_instance(min_value=min_new, max_value=max_new, unit=self.unit)
 
     def as_hours(self):
         """
         Returns the delivery time in hours.
         """
         if self.unit == DELIVERY_TIME_UNIT_HOURS:
-            max = self.max
-            min = self.min
+            max_value = self.max
+            min_value = self.min
         elif self.unit == DELIVERY_TIME_UNIT_DAYS:
-            max = self.max * 24
-            min = self.min * 24
+            max_value = self.max * 24
+            min_value = self.min * 24
         elif self.unit == DELIVERY_TIME_UNIT_WEEKS:
-            max = self.max * 24 * 7
-            min = self.min * 24 * 7
+            max_value = self.max * 24 * 7
+            min_value = self.min * 24 * 7
         elif self.unit == DELIVERY_TIME_UNIT_MONTHS:
-            max = self.max * 24 * 30
-            min = self.min * 24 * 30
+            max_value = self.max * 24 * 30
+            min_value = self.min * 24 * 30
 
-        return self._get_instance(min=min, max=max, unit=DELIVERY_TIME_UNIT_HOURS)
+        return self._get_instance(min_value=min_value, max_value=max_value, unit=DELIVERY_TIME_UNIT_HOURS)
 
     def as_days(self):
         """
         Returns the delivery time in days.
         """
         if self.unit == DELIVERY_TIME_UNIT_HOURS:
-            min = self.min / 24
-            max = self.max / 24
+            min_value = self.min / 24
+            max_value = self.max / 24
         elif self.unit == DELIVERY_TIME_UNIT_DAYS:
-            max = self.max
-            min = self.min
+            max_value = self.max
+            min_value = self.min
         elif self.unit == DELIVERY_TIME_UNIT_WEEKS:
-            max = self.max * 7
-            min = self.min * 7
+            max_value = self.max * 7
+            min_value = self.min * 7
         elif self.unit == DELIVERY_TIME_UNIT_MONTHS:
-            max = self.max * 30
-            min = self.min * 30
+            max_value = self.max * 30
+            min_value = self.min * 30
 
-        return self._get_instance(min=min, max=max, unit=DELIVERY_TIME_UNIT_DAYS)
+        return self._get_instance(min_value=min_value, max_value=max_value, unit=DELIVERY_TIME_UNIT_DAYS)
 
     def as_weeks(self):
         """
         Returns the delivery time in weeks.
         """
         if self.unit == DELIVERY_TIME_UNIT_HOURS:
-            min = self.min / (24 * 7)
-            max = self.max / (24 * 7)
+            min_value = self.min / (24 * 7)
+            max_value = self.max / (24 * 7)
         elif self.unit == DELIVERY_TIME_UNIT_DAYS:
-            max = self.max / 7
-            min = self.min / 7
+            max_value = self.max / 7
+            min_value = self.min / 7
         elif self.unit == DELIVERY_TIME_UNIT_WEEKS:
-            max = self.max
-            min = self.min
+            max_value = self.max
+            min_value = self.min
         elif self.unit == DELIVERY_TIME_UNIT_MONTHS:
-            max = self.max * 4
-            min = self.min * 4
+            max_value = self.max * 4
+            min_value = self.min * 4
 
-        return self._get_instance(min=min, max=max, unit=DELIVERY_TIME_UNIT_WEEKS)
+        return self._get_instance(min_value=min_value, max_value=max_value, unit=DELIVERY_TIME_UNIT_WEEKS)
 
     def as_months(self):
         """
         Returns the delivery time in months.
         """
         if self.unit == DELIVERY_TIME_UNIT_HOURS:
-            min = self.min / (24 * 30)
-            max = self.max / (24 * 30)
+            min_value = self.min / (24 * 30)
+            max_value = self.max / (24 * 30)
         elif self.unit == DELIVERY_TIME_UNIT_DAYS:
-            max = self.max / 30
-            min = self.min / 30
+            max_value = self.max / 30
+            min_value = self.min / 30
         elif self.unit == DELIVERY_TIME_UNIT_WEEKS:
-            max = self.max / 4
-            min = self.min / 4
+            max_value = self.max / 4
+            min_value = self.min / 4
         elif self.unit == DELIVERY_TIME_UNIT_MONTHS:
-            max = self.max
-            min = self.min
+            max_value = self.max
+            min_value = self.min
 
-        return self._get_instance(min=int(min), max=int(max), unit=DELIVERY_TIME_UNIT_MONTHS)
+        return self._get_instance(min_value=int(min_value), max_value=int(max_value), unit=DELIVERY_TIME_UNIT_MONTHS)
 
     def as_reasonable_unit(self):
         """
@@ -3027,10 +3027,10 @@ class DeliveryTimeBase(models.Model):
         Rounds the min/max of the delivery time to an integer and returns a new
         DeliveryTime object.
         """
-        min = int("%.0f" % (self.min + 0.001))
-        max = int("%.0f" % (self.max + 0.001))
+        min_value = int("%.0f" % (self.min + 0.001))
+        max_value = int("%.0f" % (self.max + 0.001))
 
-        return self._get_instance(min=min, max=max, unit=self.unit)
+        return self._get_instance(min_value=min_value, max_value=max_value, unit=self.unit)
 
 
 class DeliveryTime(DeliveryTimeBase):

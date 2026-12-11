@@ -77,7 +77,7 @@ def select_variant(request: HttpRequest) -> HttpResponse:
 
 def calculate_packing(
     request: HttpRequest,
-    id: str,
+    product_id: str,
     quantity: float | None = None,
     with_properties: bool = False,
     as_string: bool = False,
@@ -86,9 +86,9 @@ def calculate_packing(
     """Calculates the actual amount of pieces to buy on base on packing
     information.
 
-    Returns the rendered HTML if ``as_string`` is set, else a JSON response. Raises Http404 if ``id`` names no product.
+    Returns the rendered HTML if ``as_string`` is set, else a JSON response. Raises Http404 if ``product_id`` names no product.
     """
-    product = lfs_get_object_or_404(Product, pk=id)
+    product = lfs_get_object_or_404(Product, pk=product_id)
 
     if quantity is None:
         try:
@@ -134,13 +134,13 @@ def calculate_packing(
     return HttpResponse(result, content_type="application/json")
 
 
-def calculate_price(request: HttpRequest, id: str) -> HttpResponse:
+def calculate_price(request: HttpRequest, product_id: str) -> HttpResponse:
     """Calculates the price of the product on base of choosen properties after
     a customer has selected a property on product view.
 
-    Raises Http404 if ``id`` names no product.
+    Raises Http404 if ``product_id`` names no product.
     """
-    product = lfs_get_object_or_404(Product, pk=id)
+    product = lfs_get_object_or_404(Product, pk=product_id)
     property_price = _calculate_property_price(request)
 
     if product.for_sale:
@@ -157,7 +157,7 @@ def calculate_price(request: HttpRequest, id: str) -> HttpResponse:
     price += property_price
 
     if product.get_active_packing_unit():
-        packing_result = calculate_packing(request, id, with_properties=True, as_string=True)
+        packing_result = calculate_packing(request, product_id, with_properties=True, as_string=True)
     else:
         packing_result = ""
 
@@ -243,7 +243,7 @@ def set_number_filter(request: HttpRequest) -> HttpResponse:
     return HttpResponseRedirect(url)
 
 
-def set_filter(request, category_slug, property_group_id, property_id, value=None, min=None, max=None):
+def set_filter(request, category_slug, property_group_id, property_id, value=None):
     """Saves the given filter to session. Redirects to the category with given
     slug.
     """

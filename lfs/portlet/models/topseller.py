@@ -26,14 +26,14 @@ class TopsellerPortlet(Portlet):
     def render(self, context):
         """Renders the portlet as html."""
         request = context.get("request")
-        object = context.get("category") or context.get("product")
-        if object is None:
+        current_object = context.get("category") or context.get("product")
+        if current_object is None:
             topseller = lfs.marketing.utils.get_topseller(self.limit)
-        elif isinstance(object, lfs.catalog.models.Product):
-            category = object.get_current_category(context.get("request"))
+        elif isinstance(current_object, lfs.catalog.models.Product):
+            category = current_object.get_current_category(context.get("request"))
             topseller = lfs.marketing.utils.get_topseller_for_category(category, self.limit)
         else:
-            topseller = lfs.marketing.utils.get_topseller_for_category(object, self.limit)
+            topseller = lfs.marketing.utils.get_topseller_for_category(current_object, self.limit)
 
         return render_to_string(
             "lfs/portlets/topseller.html",
