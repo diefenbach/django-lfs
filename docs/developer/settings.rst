@@ -177,14 +177,8 @@ LFS_EXTRA_ORDER_STATES
     and a label. The ids should start at a high number (20 or higher) to avoid conflicts when new ORDER_STATES are
     added to the LFS core. An example value: [(20, _('Delivered'))]
 
-    The signal order_state_changed is sent when the state of an order has changed and can be used for special
-    processing.
-
-    .. code-block:: python
-
-        def handle_order_state_changed(sender, order, request, old_state, **kwargs):
-            pass
-        order_state_changed.connect(handle_order_state_changed)
+    The signal ``order_state_changed`` is sent when the state of an order has changed and can be used for special
+    processing; see :ref:`signals` for its arguments and how to connect a receiver.
 
 LFS_HIDDEN_ORDER_STATES
     Built-in order states the shop does not use, as a list of their ids. They are not offered in the management
