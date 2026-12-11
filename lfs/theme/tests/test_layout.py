@@ -102,6 +102,10 @@ def test_search_field_is_shown_on_small_screens_instead_of_a_search_icon(client,
     assert "bi-search" not in actions[: actions.index('class="cart-link"')]
 
 
+STAR = "https://github.com/diefenbach/django-lfs"
+ISSUES = "https://github.com/diefenbach/django-lfs/issues"
+
+
 def powered_by(client) -> str:
     """Return the line "Powered by LFS" of the footer."""
     html = client.get(reverse("lfs_shop_view")).content.decode()
@@ -114,3 +118,21 @@ def test_footer_has_no_github_links_by_default(client, shop):
 
     assert 'href="https://django-lfs.com/"' in line
     assert "github.com" not in line
+
+
+def test_footer_links_to_the_repository_with_lfs_show_github_star(client, shop, settings):
+    settings.LFS_SHOW_GITHUB_STAR = True
+
+    line = powered_by(client)
+
+    assert re.search(rf'<a href="{STAR}">\s*<i class="bi bi-star" aria-hidden="true"></i>\s*Star on GitHub</a>', line)
+    assert ISSUES not in line
+
+
+def test_footer_links_to_the_issues_with_lfs_show_bug_report_link(client, shop, settings):
+    settings.LFS_SHOW_BUG_REPORT_LINK = True
+
+    line = powered_by(client)
+
+    assert re.search(rf'Found a bug\?\s*<a href="{ISSUES}">Report it on GitHub</a>', line)
+    assert f'href="{STAR}"' not in line

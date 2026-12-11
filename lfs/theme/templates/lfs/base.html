@@ -185,7 +185,7 @@
             {% endfor %}
             {% addon_include "lfs_cookie_consent" "lfs_theme/addons/cookie_consent_link.html" %}
         </nav>
-        <p class="powered-by text-end">{% trans 'Powered by' %} <a href="https://django-lfs.com/">LFS</a></p>
+        <p class="powered-by text-end">{% trans 'Powered by' %} <a href="https://django-lfs.com/">LFS</a>{% if LFS_SHOW_GITHUB_STAR %} · <a href="https://github.com/diefenbach/django-lfs"><i class="bi bi-star" aria-hidden="true"></i> {% trans 'Star on GitHub' %}</a>{% endif %}{% if LFS_SHOW_BUG_REPORT_LINK %} · {% trans 'Found a bug?' %} <a href="https://github.com/diefenbach/django-lfs/issues">{% trans 'Report it on GitHub' %}</a>{% endif %}</p>
     </div>
 </footer>
 
