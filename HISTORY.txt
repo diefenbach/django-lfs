@@ -19,6 +19,10 @@ Added
   chosen default variant is not deliverable, as the shop then shows the product as not deliverable.
 * Developer documentation lists all signals: when LFS sends them, their sender and arguments, and how to connect a
   receiver (#9).
+* Shop preferences: the ``Shipping costs page`` (tab ``Default values``) is the page the note ``*inc. VAT`` below
+  the prices on category pages and in the search results links to; without one the note is plain text. Before, it
+  always linked to ``/page/versandkosten``, a dead link in shops without that page. The upgrade chooses the page
+  ``versandkosten`` where it exists.
 
 Changed
 
@@ -34,6 +38,8 @@ Changed
 
 Fixed
 
+* Search results: the note ``*exc. VAT`` below a net price links to the shipping costs page like ``*inc. VAT``;
+  before, its link had no target.
 * Reviews: the text part of the mail about a new review links the product with the shop's domain; before, the link
   had no domain.
 * Products with variants but no chosen default variant show their first deliverable active variant on the category

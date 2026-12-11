@@ -15,6 +15,7 @@ from lfs.catalog.models import Category, Product, StaticBlock
 from lfs.core.models import Country, Shop
 from lfs.core.utils import get_default_shop
 from lfs.order.settings import CLOSED, ORDER_STATES, SENT
+from lfs.page.models import Page
 from lfs_order_numbers.models import OrderNumberGenerator
 
 pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("media_root")]
@@ -204,6 +205,18 @@ class TestDefaultValues:
 
         assert list(shop().invoice_countries.all()) == [austria]
         assert (shop().default_country, shop().return_days) == (austria, 30)
+        assert messages_of(response) == ["Shop default values have been saved."]
+
+    def test_chooses_and_clears_the_page_with_the_shipping_costs(self, manager):
+        page = Page.objects.create(title="Delivery", slug="delivery")
+        response = manager.get(self.URL)
+        assert f'<option value="{page.id}">Delivery</option>' in response.content.decode()
+
+        manager.post(self.URL, form_data(response) | {"shipping_costs_page": page.id})
+        assert shop().shipping_costs_page == page
+
+        response = manager.post(self.URL, form_data(manager.get(self.URL)) | {"shipping_costs_page": ""})
+        assert shop().shipping_costs_page is None
         assert messages_of(response) == ["Shop default values have been saved."]
 
     def test_offers_the_countries_as_checkboxes_with_the_shop_s_countries_checked(self, manager):

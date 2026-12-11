@@ -10,6 +10,13 @@ changes is in the :doc:`release_notes`.
 Upgrading from 1.16.0 to 1.16.1
 ===============================
 
+#. The note ``*inc. VAT`` below the prices on category pages and in the search results linked to the fixed address
+   ``/page/versandkosten``; it now links to the ``Shipping costs page`` of the shop preferences (tab ``Default
+   values``, :ref:`preferences_default_values`) and is plain text without one. ``migrate`` adds the field and
+   chooses the page with the slug ``versandkosten`` if the shop has one, so its link stays; otherwise choose the page
+   yourself. A theme that overrides ``lfs/catalog/categories/product/default.html`` or
+   ``lfs/search/search_results.html`` keeps its own link: include ``lfs/catalog/price_disclaimer.html`` there, or
+   link to ``SHOP.shipping_costs_page.get_absolute_url`` when ``SHOP.shipping_costs_page`` is set.
 #. On PostgreSQL ``migrate`` creates the extension ``unaccent``, which the search uses when ``django.contrib.postgres``
    is installed (migration ``search.0001_unaccent_extension``); a database that has it already is left as it is, and
    other databases need nothing. If the database user may not create extensions, the migration fails: let a database

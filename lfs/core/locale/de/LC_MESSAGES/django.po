@@ -6170,6 +6170,18 @@ msgid "Return method"
 msgstr "Rückgabeweg"
 
 #: core/models.py:259
+msgid "Shipping costs page"
+msgstr "Seite mit den Versandkosten"
+
+#: core/models.py
+msgid ""
+"The note \"inc. VAT\" below prices links to this page; without a page it is "
+"plain text."
+msgstr ""
+"Der Hinweis „inkl. MwSt. zzgl. Versand“ unter den Preisen verlinkt auf diese "
+"Seite; ohne Seite ist er reiner Text."
+
+#: core/models.py
 msgid "Return policy page"
 msgstr "Seite mit der Widerrufsbelehrung"
 
