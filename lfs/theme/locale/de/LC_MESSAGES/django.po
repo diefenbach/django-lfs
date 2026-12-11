@@ -1409,6 +1409,11 @@ msgstr "Bitte bewerten Sie die Artikel, die Sie in unserem Shop gekauft haben."
 msgid "Bought on %(date)s"
 msgstr "Gekauft am %(date)s"
 
+#: theme/templates/lfs/reviews/rating_mail.html:27
+#: theme/templates/lfs/reviews/rating_mail.txt:11
+msgid "Thank you in advance!"
+msgstr "Vielen Dank im Voraus!"
+
 #: theme/templates/lfs/search/livesearch_results.html:34
 msgid "All results"
 msgstr "Alle Ergebnisse"

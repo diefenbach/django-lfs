@@ -12,6 +12,7 @@ Added
 * Reviews: if reviews are moderated, the mail about a new review links the review's page in the management
   (``Approve review``), where it is activated with ``Update``; the link only opens the page. Reviews that are
   published at once get no link.
+* Rating mails: the mail thanks the customer in advance ("Thank you in advance!") below the list of products.
 
 Changed
 
