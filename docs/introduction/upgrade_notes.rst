@@ -25,6 +25,26 @@ Upgrading from 1.16.0 to 1.16.1
    such as ``{% url 'lfs_my_order' order.id %}`` in templates, keep working. ``lfs.catalog.views.set_filter`` lost
    its unused parameters ``min`` and ``max``. A subclass of ``DeliveryTimeBase`` that overrides ``_get_instance``
    names its parameters ``min_value``, ``max_value`` and ``unit``.
+#. The default theme was rebuilt (see the :doc:`release_notes`). A shop that uses it unchanged needs to do nothing
+   but check these points:
+
+   * Product lists place two cards in a row on phones and at most two between a left and a right portlet column;
+     before, one card filled a row on phones. ``Product cols`` of 2 or more in the format of the shop, a manufacturer
+     or a category is now the most cards in a row; ``1``, the shop's default, sets no limit.
+   * The start page shows the first four featured products under "Featured products", or the top sellers under "Top
+     sellers" when there are none; before, it showed up to five top sellers without a heading.
+   * The header shows the shop's name as text instead of the shop's image, and the footer no longer lists the
+     categories.
+
+   A theme that overrides templates of the default theme keeps its own templates, but they meet new markup and CSS
+   around them. Compare every overridden template with the new version, above all ``lfs/base.html``,
+   ``lfs/shop/shop.html``, ``lfs/catalog/categories/product/default.html``,
+   ``lfs/catalog/products/product_inline.html``, ``lfs/cart/cart_inline.html``,
+   ``lfs/checkout/checkout_cart_inline.html``, the checkout steps and ``lfs/search/search_results.html``. The
+   template tag ``categories_footer`` and the template ``lfs_theme/categories_footer.html`` are gone; a template that
+   still loads the tag raises ``TemplateSyntaxError``. ``lfs/catalog/products/_product_properties.html`` (checkout cart,
+   order page of the account, order mail, live search) shows a product's properties without the name of their
+   property group in brackets (``.property-group-label``), and the cart shows them as a list (``<dl>``, template ``lfs_theme/cart_item_properties.html``).
 
 Upgrading from 1.14.0 to 1.15.0
 ===============================

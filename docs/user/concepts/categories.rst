@@ -36,7 +36,12 @@ product columns, taken from the parent category or the shop unless the category 
 numbers: when the visitor scrolls near the end of the list, the next page loads by itself, twice; after that a button
 "Load more products" loads the next page on a click, so the footer of the page stays reachable. Above the button the
 shop tells how many of the products the visitor has seen ("You have seen 24 of 80 products") and shows it as a bar.
-At the end of the list the text, the bar and the button are gone.
+At the end of the list the text, the bar and the button are gone. The number of all products of the list stands
+beside the category's name.
+
+How many products stand in a row depends on the width of the screen and on the portlet columns beside the list: two
+on phones, up to four on a wide screen without portlets, three beside one portlet column and two between a left and
+a right one. Product columns of 2 or more in the category's format are the most products in a row.
 
 While the visitor scrolls, the address of the page follows the page of products in view, e.g. ``?start=3`` for the
 third page. A reload, a shared link or the way back from a product therefore lands where the visitor was: the shop
