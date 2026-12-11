@@ -77,14 +77,7 @@
                                     {% if product.price_unit %}
                                         / {{ product.price_unit }}
                                     {% endif %}
-                                    <div class="price-disclaimer">
-                                        {% if product.price_includes_tax %}
-                                            <a target="_blank" rel="nofollow"
-                                               href="/page/versandkosten">{% trans '*inc. VAT' %}</a>
-                                        {% else %}
-                                            <a target="_blank" rel="/page/versandkosten">{% trans '*exc. VAT' %}</a>
-                                        {% endif %}
-                                    </div>
+                                    {% include "lfs/catalog/price_disclaimer.html" %}
                                 </div>
                             </div>
                         </div>
