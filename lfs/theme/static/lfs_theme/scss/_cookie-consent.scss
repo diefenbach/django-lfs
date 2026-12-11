@@ -1,0 +1,133 @@
+@use "colors" as *;
+@use "breakpoints" as *;
+
+// lfs-cookie-consent's banner and settings dialog in the theme's look: surface and border like the portlets,
+// theme buttons (see the templates in lfs_cookie_consent/). Overrides the add-on's lfs_cookie_consent.css, which
+// base.html loads before lfs_theme.css.
+
+.lcc-cookie-banner {
+  min-height: 0;
+  padding: 16px 0;
+  background: white;
+  border: 0;
+  border-top: 3px solid $theme-primary;
+  box-shadow: 0 -8px 24px -12px rgba($theme-dark, 0.35);
+}
+
+.lcc-cookie-content {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+
+  @include up(md) {
+    flex-direction: row;
+    align-items: center;
+    gap: 32px;
+  }
+}
+
+.lcc-cookie-text {
+  color: $theme-dark;
+  font-size: 0.875rem;
+  line-height: 1.45;
+
+  p {
+    margin-bottom: 0.35rem;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  .lcc-title {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+}
+
+// Accept and decline side by side and equally large, so that declining is as easy as accepting.
+.lcc-cookie-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  flex: 0 0 auto;
+
+  @include up(md) {
+    width: 300px;
+  }
+
+  .btn-link {
+    grid-column: 1 / -1;
+    padding-block: 2px;
+    color: $theme-primary-on-sand;
+    font-size: 0.875rem;
+  }
+}
+
+.lcc-modal-content {
+  max-width: 480px;
+  padding: 0;
+  overflow: hidden;
+  background: $theme-surface;
+  border: 1px solid $theme-border;
+  border-radius: 0.5rem;
+  box-shadow: $theme-popup-shadow;
+}
+
+// Header band like a portlet's.
+.lcc-modal-header {
+  margin: 0;
+  padding: 12px 20px;
+  border-bottom: 1px solid $theme-border;
+  background-color: $portlet-band;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.lcc-modal-body {
+  padding: 12px 20px 4px;
+  font-size: 0.9rem;
+
+  > p {
+    margin-bottom: 4px;
+    color: $theme-muted;
+  }
+
+  small {
+    color: $theme-muted;
+  }
+}
+
+.lcc-toggle-row {
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid $theme-border;
+}
+
+.lcc-toggle {
+  flex: 0 0 auto;
+  background: mix($theme-dark, white, 25%);
+
+  &.lcc-active,
+  &.lcc-disabled {
+    background: $theme-success;
+  }
+}
+
+.lcc-modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 20px;
+  border-top: 1px solid $theme-border;
+  background-color: $portlet-band;
+}
+
+// The add-on hides the banner only by moving it out of view; its buttons stayed in the tab order, three invisible
+// stops at the start of every page. Hidden for keyboards and screen readers too, after the slide-out.
+.lcc-cookie-banner:not(.lcc-show) {
+  visibility: hidden;
+  transition: transform 0.4s ease, opacity 0.4s, visibility 0s linear 0.4s;
+}

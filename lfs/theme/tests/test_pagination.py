@@ -49,3 +49,16 @@ def test_last_page_cannot_go_forward(client, makers):
 def test_current_page_is_marked(client, makers):
     bar = pagination(client, "?start=2")
     assert re.search(r'<li class="page-item active" aria-current="page">\s*<span class="page-link">2</span>', bar)
+
+
+@pytest.fixture
+def manufacturers(db):
+    """More manufacturers than fit on three pages of 25."""
+    call_command("loaddata", "lfs_shop.xml", verbosity=0)
+    Manufacturer.objects.bulk_create(Manufacturer(name=f"Maker {i:02}", slug=f"maker-{i:02}") for i in range(60))
+
+
+def test_pagination_links_only_to_real_pages(client, manufacturers):
+    """LFS leaves out the first/last page (None) when the page range shows it already."""
+    starts = set(re.findall(r'href="/manufacturers/\?start=([^"&]*)', pagination(client)))
+    assert starts == {"2", "3"}

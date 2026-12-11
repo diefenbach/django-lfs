@@ -1,6 +1,6 @@
 """Every page of the shop starts its content at the same distance below the header: the breadcrumbs 10 pixels below
 it and the content 24 pixels below them (#content's padding in lfs_theme), not a margin of each template's own. A
-phone shows no breadcrumbs: there the content starts 24 pixels below the header."""
+phone shows the breadcrumbs in one line that can be swiped sideways, at the same distances."""
 
 import pytest
 from playwright.sync_api import Page
@@ -17,7 +17,6 @@ MEASURE = """() => {
          && !/^(H1|H2|P|FORM|TABLE|IMG)$/.test(first.tagName)) first = first.firstElementChild;
   const header = bottom(document.querySelector('header'));
   const crumbs = document.querySelector('#breadcrumbs');
-  if (!crumbs.offsetParent) return [null, Math.round(top(first) - header)];
   return [Math.round(top(crumbs) - header), Math.round(top(first) - bottom(crumbs))];
 }"""
 
@@ -38,9 +37,9 @@ def pages(rose_bush: Product) -> dict[str, str]:
     }
 
 
-@pytest.mark.parametrize("width, expected", [(1440, [10, 24]), (390, [None, 24])], ids=["desktop", "phone"])
+@pytest.mark.parametrize("width, expected", [(1440, [10, 24]), (390, [10, 24])], ids=["desktop", "phone"])
 def test_every_page_starts_its_content_at_the_same_distance_below_the_header(
-    visitor_page: Page, pages: dict[str, str], width: int, expected: list[int | None]
+    visitor_page: Page, pages: dict[str, str], width: int, expected: list[int]
 ) -> None:
     visitor_page.set_viewport_size({"width": width, "height": 900})
 

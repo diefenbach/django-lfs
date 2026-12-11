@@ -1,10 +1,11 @@
-"""Category page: Open Graph tags and sizes of the product images."""
+"""Category page: Open Graph tags, sizes of the product images and the static block below the products."""
 
 import re
 
 from django.urls import reverse
 
 from lfs.theme.tests.test_product_images import png
+from lfs.catalog.models import Category, StaticBlock
 from lfs.core.models import Shop
 
 BASE = "http://testserver"
@@ -47,3 +48,21 @@ def test_product_tiles_have_the_real_thumbnail_size(client, categories):
     tile = re.search(r'<div class="product-image[^"]*">\s*(<img[^>]*>)', html).group(1)
     assert 'width="200"' in tile and 'height="150"' in tile
     assert 'alt="Decking board"' in tile
+
+
+def test_static_block_below_is_set_apart_from_the_products(client, categories):
+    """The divider marks where the category's text starts below the products."""
+    block = StaticBlock.objects.create(name="Terrace guide", html="<p>How to build your terrace.</p>")
+    Category.objects.filter(pk=categories.pk).update(static_block_below=block)
+
+    html = render(client, "terraces")
+
+    below = re.search(r'<div class="container static-block static-block-below">(.*?)</div>', html, re.S)
+    assert below.group(1).strip() == "<p>How to build your terrace.</p>"
+
+
+def test_category_without_static_block_below_has_no_divider(client, categories):
+    """Without a block there is no empty container whose line would stand alone under the products."""
+    html = render(client, "terraces")
+
+    assert html.count('<div class="container static-block') == 0

@@ -13,8 +13,15 @@
 
     <link rel="stylesheet" href="{% static 'lfs_theme/vendor/bootstrap/bootstrap.min.css' %}">
     <link rel="stylesheet" href="{% static 'lfs_theme/vendor/bootstrap-icons/bootstrap-icons.min.css' %}">
-    <link rel="stylesheet" href="{% static 'lfs_theme/css/lfs_theme.css' %}">
+    {% comment %}
+    The icon font loads only once the CSS is parsed, so the header's icons were blank for a moment on every page.
+    The URL must be the one bootstrap-icons.min.css asks for, query included, or the font is fetched twice.
+    {% endcomment %}
+    <link rel="preload" as="font" type="font/woff2" crossorigin
+          href="{% static 'lfs_theme/vendor/bootstrap-icons/fonts/bootstrap-icons.woff2' %}?e34853135f9e39acf64315236852cd5a">
+    {# Before the theme's CSS, which restyles the cookie banner and dialog. #}
     {% addon_include "lfs_cookie_consent" "lfs_theme/addons/cookie_consent_head.html" %}
+    <link rel="stylesheet" href="{% static 'lfs_theme/css/lfs_theme.css' %}">
     {% addon_include "lfs_gtm" "lfs_theme/addons/gtm/gtm_script.html" %}
 
     <meta property="og:site_name" content="{% site_name %}">
@@ -31,13 +38,8 @@
 <header id="header">
     <div class="container">
         <div class="header-bar">
-            <a href="{% url 'lfs_shop_view' %}" class="shop-logo">
-                {% if SHOP.image %}
-                    <img src="{{ SHOP.image.url }}" alt="{{ SHOP.name }}" class="logo">
-                {% else %}
-                    <span class="shop-name">{{ SHOP.name }}</span>
-                {% endif %}
-            </a>
+            {# The shop's name as the brand, also when the shop has a logo image (that one goes to JSON-LD and the share card). #}
+            <a href="{% url 'lfs_shop_view' %}" class="shop-brand"><span class="shop-name">{{ SHOP.name }}</span></a>
 
             <div class="header-band">
                 <button type="button" class="mobile-nav-toggle-btn" aria-controls="mobile-nav" aria-expanded="false">
@@ -95,6 +97,7 @@
                         <i class="bi bi-person" aria-hidden="true"></i>
                     </a>
                 {% endif %}
+                {% addon_include "lfs_support_chat" "lfs_theme/addons/support_chat_link.html" %}
                 <a href="{% url 'lfs_cart' %}" class="cart-link" aria-label="{% trans 'Cart' %}">
                     <i class="bi bi-cart" aria-hidden="true"></i>
                     {% include "lfs_theme/cart_badge.html" %}
@@ -152,13 +155,10 @@
     </div>
 
     {% if category.static_block_below %}
-        <div class="container static-block">{{ category.static_block_below.html|safe }}</div>
+        <div class="container static-block static-block-below">{{ category.static_block_below.html|safe }}</div>
     {% endif %}
 </main>
 
-<nav class="categories-footer" aria-label="{% trans 'Categories' %}">
-    {% categories_footer %}
-</nav>
 
 <footer id="footer">
     {% footer %}
@@ -166,7 +166,7 @@
         <div class="container">
             <div class="row">
                 {% for block in footer %}
-                    <div class="col-12 col-md-4">
+                    <div class="col-12 col-md">
                         <h2 class="footer-title">{{ block.name }}</h2>
                         {{ block.html|safe }}
                     </div>
@@ -185,7 +185,7 @@
             {% endfor %}
             {% addon_include "lfs_cookie_consent" "lfs_theme/addons/cookie_consent_link.html" %}
         </nav>
-        <p class="powered-by">{% trans 'Powered by' %} <a href="https://github.com/diefenbach/django-lfs">LFS</a></p>
+        <p class="powered-by text-end">{% trans 'Powered by' %} <a href="https://django-lfs.com/">LFS</a></p>
     </div>
 </footer>
 
@@ -193,8 +193,10 @@
 <script src="{% static 'lfs_theme/vendor/htmx/htmx.min.js' %}"></script>
 <script defer src="{% static 'lfs_theme/js/main.js' %}"></script>
 <script defer src="{% static 'lfs_theme/js/product_list.js' %}"></script>
+<script defer src="{% static 'lfs_theme/js/portlets.js' %}"></script>
 {% addon_include "lfs_cookie_consent" "lfs_theme/addons/cookie_consent_scripts.html" %}
 {% addon_include "lfs_gtm" "lfs_theme/addons/gtm/consent_script.html" %}
+{% addon_include "lfs_support_chat" "lfs_theme/addons/support_chat.html" %}
 {% block scripts %}{% endblock %}
 </body>
 </html>

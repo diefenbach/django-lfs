@@ -1,7 +1,10 @@
 """Fixtures that several test modules share."""
 
 import pytest
+from django.conf import settings
+from django.contrib.sites.models import Site
 from django.core.management import call_command
+from django.urls import reverse
 from portlets.models import PortletAssignment, Slot
 
 from lfs.catalog.models import (
@@ -15,10 +18,15 @@ from lfs.catalog.models import (
     PropertyOption,
 )
 from lfs.catalog.settings import PROPERTY_SELECT_FIELD, PROPERTY_VALUE_TYPE_FILTER
+from lfs.checkout.settings import CHECKOUT_TYPE_ANON
+from lfs.core.models import Shop
+from lfs.customer.models import Customer
 from lfs.manufacturer.models import Manufacturer
 from lfs.marketing.models import Topseller
 from lfs.page.models import Page
+from lfs.payment.models import PaymentMethod
 from lfs.portlet.models import FilterPortlet
+from lfs.shipping.models import ShippingMethod
 from lfs.theme.tests.test_product_images import png
 
 
@@ -55,8 +63,12 @@ def fences(db):
 
 @pytest.fixture
 def shop(db):
-    """A shop with a category, a subcategory, and a product that is also a topseller."""
+    """A shop with a category, a subcategory, and a product that is also a topseller.
+
+    Three product cols, so the grid's upper limit shows; the model's default of 1 sets no limit.
+    """
     call_command("loaddata", "lfs_shop.xml", verbosity=0)
+    Shop.objects.update(product_cols=3)
     fences = Category.objects.create(name="Fences", slug="fences", template=1)  # with subcategories
     Category.objects.create(name="Wooden fences", slug="wooden-fences", parent=fences)
     product = Product.objects.create(name="Fence board", slug="fence-board", active=True, price=10)
@@ -95,3 +107,22 @@ def page(db):
     if not Page.objects.filter(pk=1).exists():
         Page.objects.create(pk=1, title="Root", slug="root")  # LFS serves no page with id 1
     return Page.objects.create(title="Terms", slug="terms", active=True, meta_title="<title>")
+
+
+@pytest.fixture
+def checkout_client(client, transactional_db):
+    """A visitor with a deck board in the cart and an address who chose shipping and payment and sent that step."""
+    call_command("loaddata", "lfs_shop.xml", verbosity=0)
+    Site.objects.update_or_create(id=settings.SITE_ID, defaults={"domain": "shop.example", "name": "shop"})
+    Shop.objects.update(checkout_type=CHECKOUT_TYPE_ANON)
+    shipping = ShippingMethod.objects.create(name="Spedition", active=True, priority=1)
+    payment, _ = PaymentMethod.objects.get_or_create(name="Vorkasse", defaults={"active": True, "priority": 1})
+    board = Product.objects.create(name="Terrassendiele", slug="terrassendiele", price=10, active=True)
+    client.post(reverse("lfs_add_to_cart"), {"action": "add-to-cart", "product_id": board.id, "quantity": 2})
+    # Check and pay sends a visitor without a complete address back to the addresses step.
+    address = {"firstname": "Bob", "lastname": "Builder", "line1": "Main Street 1", "city": "Hamburg", "code": "20095"}
+    address.update({"country": "DE", "email": "bob@example.com", "phone": "040 1234"})
+    client.post(reverse("lfs_checkout_addresses"), {f"invoice-{key}": value for key, value in address.items()})
+    Customer.objects.update(selected_shipping_method=shipping, selected_payment_method=payment)
+    client.post(reverse("lfs_checkout_payment_and_shipping"))
+    return client

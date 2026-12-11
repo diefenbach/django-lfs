@@ -1,0 +1,24 @@
+.login {
+  // Section headings a step below the page title, as in the shop's texts.
+  h2.authenticate {
+    font-size: 1.5rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  // The explanation stood right on top of the first label.
+  .description {
+    margin-bottom: 1rem;
+  }
+
+  .forgot-password-link {
+    margin-left: 1rem;
+  }
+
+  @media (max-width: 767px) {
+    .register,
+    .anonymous-checkout {
+      margin-top: 2rem;
+    }
+  }
+}

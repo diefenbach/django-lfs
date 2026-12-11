@@ -231,90 +231,53 @@ const initMobileMenu = () => {
     });
 };
 
-// Price slider in the filter portlet: two range inputs on one track for the lowest and highest price. They move in
-// whole euros between the category's lowest and highest price, keep the text fields of the form in step (and the
-// other way round), and leave the request to the form, which filters on "change", i.e. when a handle is released.
-const initPriceSliders = (root) => {
-    root.querySelectorAll('.price-slider:not([data-ready])').forEach((slider) => {
-        slider.dataset.ready = '';
-        const form = slider.closest('form');
-        const low = slider.querySelector('.price-slider-min');
-        const high = slider.querySelector('.price-slider-max');
-        const range = slider.querySelector('.price-slider-range');
-        const minField = form.querySelector('input[name="min"]');
-        const maxField = form.querySelector('input[name="max"]');
-        const lower = Math.floor(parseFloat(slider.dataset.lower));
-        const upper = Math.ceil(parseFloat(slider.dataset.upper));
-        const parse = (text) => parseFloat(String(text).replace(/\./g, '').replace(',', '.'));
-        // Like the server writes the fields: two decimals in the page's language, no thousands separator.
-        const amount = new Intl.NumberFormat(document.documentElement.lang || undefined, {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2,
-            useGrouping: false,
-        });
-
-        [low, high].forEach((input) => {
-            input.min = lower;
-            input.max = upper;
-            input.step = 1;
-        });
-        // From the attributes: the inputs clipped their values to the default range 0–100 before min and max were set.
-        low.value = Math.floor(parseFloat(low.getAttribute('value')));
-        high.value = Math.ceil(parseFloat(high.getAttribute('value')));
-
-        const paint = () => {
-            const span = upper - lower;
-            range.style.left = `${((low.value - lower) / span) * 100}%`;
-            range.style.right = `${((upper - high.value) / span) * 100}%`;
-        };
-
-        // A handle cannot pass the other one.
-        low.addEventListener('input', () => {
-            low.value = Math.min(low.value, high.value);
-            minField.value = amount.format(low.value);
-            paint();
-        });
-        high.addEventListener('input', () => {
-            high.value = Math.max(high.value, low.value);
-            maxField.value = amount.format(high.value);
-            paint();
-        });
-        [minField, maxField].forEach((field) => field.addEventListener('change', () => {
-            low.value = Math.floor(parse(minField.value));
-            high.value = Math.ceil(parse(maxField.value));
-            paint();
-        }));
-        paint();
+// The header bands of the product cards (name, stars) are as high as their content; the bands of one visual row
+// get the height of the highest, so they line up without reserving room for a second line or for stars nobody has.
+// Runs again when the width changes, the filter swaps the list, or more products are appended.
+const alignCardHeaders = () => {
+    const headers = [...document.querySelectorAll('.cpd .product-header')];
+    headers.forEach((header) => { header.style.minHeight = ''; });
+    const rows = new Map();
+    headers.forEach((header) => {
+        const top = Math.round(header.closest('.product').getBoundingClientRect().top + window.scrollY);
+        if (!rows.has(top)) rows.set(top, []);
+        rows.get(top).push(header);
+    });
+    rows.forEach((row) => {
+        if (row.length < 2) return;
+        const highest = Math.max(...row.map((header) => header.offsetHeight));
+        row.forEach((header) => { header.style.minHeight = `${highest}px`; });
     });
 };
 
-// htmx:load fires for the page and for every swapped-in part, but only after htmx's settle delay, so the new filter
-// portlet would show its slider hidden for a moment; htmx:oobAfterSwap comes right after the portlet is swapped in.
-document.addEventListener('htmx:load', (event) => initPriceSliders(event.target));
-document.addEventListener('htmx:oobAfterSwap', (event) => initPriceSliders(event.target));
+const initCardHeaders = () => {
+    let scheduled = false;
+    const schedule = () => {
+        if (scheduled) return;
+        scheduled = true;
+        requestAnimationFrame(() => {
+            scheduled = false;
+            alignCardHeaders();
+        });
+    };
+    schedule();
+    window.addEventListener('resize', schedule);
+    window.addEventListener('load', schedule);
+    document.fonts?.ready.then(schedule);
+    // The filter swaps the list, "load more" appends products: both add .product elements.
+    new MutationObserver((mutations) => {
+        const addsCards = (node) => node.nodeType === 1 && (node.matches('.product') || node.querySelector('.product'));
+        if (mutations.some((mutation) => [...mutation.addedNodes].some(addsCards))) schedule();
+    }).observe(document.body, {childList: true, subtree: true});
+};
 
-// Below xl the filters are folded behind a button (Bootstrap collapse). Every filter request swaps the portlet in
-// again, closed as the server renders it; open it again when the visitor had it open, without the slide animation.
-// htmx sets the new classes of elements with an id only when it settles, so this waits for afterSettle.
-let filterOpen = false;
-document.addEventListener('shown.bs.collapse', (event) => {
-    if (event.target.id === 'filter-body') filterOpen = true;
-});
-document.addEventListener('hidden.bs.collapse', (event) => {
-    if (event.target.id === 'filter-body') filterOpen = false;
-});
-document.addEventListener('htmx:afterSettle', () => {
-    const body = document.getElementById('filter-body');
-    if (!filterOpen || !body) return;
-    body.classList.add('show');
-    document.querySelector('[data-bs-target="#filter-body"]').setAttribute('aria-expanded', 'true');
-});
+// The price slider and the filter collapse live in portlets.js.
 
 document.addEventListener('DOMContentLoaded', () => {
-    initPriceSliders(document);
     initLiveSearch();
     initNavigation();
     initMobileMenu();
+    initCardHeaders();
 
     initMessages();
 
@@ -324,9 +287,92 @@ document.addEventListener('DOMContentLoaded', () => {
         link.rel = 'noopener noreferrer';
     });
 
+    // The chat icon in the phone's header opens lfs-support-chat through its own button, hidden there.
+    document.querySelector('.chat-link')?.addEventListener('click', () => {
+        document.querySelector('#lfs-support-chat .lsc-toggle')?.click();
+    });
+
     // "Cookie settings" link of the optional lfs_cookie_consent add-on.
     document.querySelector('.cookie-settings-link')?.addEventListener('click', (event) => {
         event.preventDefault();
         window.showCookieSettings?.();
+    });
+
+    // The stars in the product's buy box open the reviews tab and scroll to it; the plain #reviews link led to a
+    // hidden tab pane. Delegated, as choosing a variant replaces the buy box.
+    document.addEventListener('click', (event) => {
+        const link = event.target.closest('.average-rating[href="#reviews"]');
+        const tab = document.getElementById('reviews-tab');
+        if (!link || !tab || !window.bootstrap) return;
+        event.preventDefault();
+        window.bootstrap.Tab.getOrCreateInstance(tab).show();
+        tab.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // Choosing a sorting reloads the list: a spinner in the field and the dimmed products show that it is working.
+    document.addEventListener('change', (event) => {
+        const select = event.target.closest('.sorting select');
+        if (!select) return;
+        const spinner = select.form.querySelector('.sorting-spinner');
+        if (spinner) spinner.hidden = false;
+        document.querySelector('[data-product-list]')?.classList.add('is-sorting');
+        select.form.submit();
+    });
+
+    // Back from the sorted page the browser may show this page from its cache, still spinning.
+    window.addEventListener('pageshow', () => {
+        document.querySelectorAll('.sorting-spinner').forEach((spinner) => { spinner.hidden = true; });
+        document.querySelector('[data-product-list].is-sorting')?.classList.remove('is-sorting');
+    });
+
+    // Below the desktop menu the header moves away while scrolling down and comes back when scrolling up (see
+    // _header.scss). It stays while the menu is open or something in it has the focus (typing a search).
+    const header = document.getElementById('header');
+    const narrow = window.matchMedia('(max-width: 991.98px)');
+    if (header) {
+        let lastY = window.scrollY;
+        let ticking = false;
+        const setHeight = () => header.style.setProperty('--header-height', `${header.offsetHeight}px`);
+        const update = () => {
+            ticking = false;
+            const y = window.scrollY;
+            const busy = document.body.classList.contains('mobile-nav-is-toggled') || header.contains(document.activeElement);
+            if (!narrow.matches || busy || y <= header.offsetHeight) {
+                header.classList.remove('header-hidden');
+            } else if (y > lastY + 4) {
+                header.classList.add('header-hidden');
+            } else if (y < lastY - 4) {
+                header.classList.remove('header-hidden');
+            }
+            if (Math.abs(y - lastY) > 4) lastY = y;
+        };
+        setHeight();
+        window.addEventListener('resize', setHeight);
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                ticking = true;
+                window.requestAnimationFrame(update);
+            }
+        }, { passive: true });
+    }
+
+    // Breadcrumbs on phones: one line to swipe; fade out the edge on the side where the trail goes on.
+    const trail = document.querySelector('#breadcrumbs ul.breadcrumbs');
+    if (trail) {
+        const markCut = () => {
+            const max = trail.scrollWidth - trail.clientWidth;
+            trail.classList.toggle('is-cut-start', trail.scrollLeft > 1);
+            trail.classList.toggle('is-cut-end', max > 1 && trail.scrollLeft < max - 1);
+        };
+        markCut();
+        trail.addEventListener('scroll', markCut, { passive: true });
+        window.addEventListener('resize', markCut);
+    }
+
+    // Escape closes the cookie settings dialog like its cancel button does; lfs_cookie_consent's script binds no keys.
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && document.querySelector('#lcc-cookie-modal.lcc-show')) {
+            document.querySelector('#lcc-close-modal')?.click();
+        }
     });
 });

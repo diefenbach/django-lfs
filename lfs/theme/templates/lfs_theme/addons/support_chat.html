@@ -1,0 +1,4 @@
+{% load lfs_theme_tags %}
+{# The chat widget of the optional lfs_support_chat add-on, for the users who may use the chat. #}
+{% support_chat_allowed as chat_allowed %}
+{% if chat_allowed %}{% include "lfs_support_chat/widget.html" %}{% endif %}

@@ -46,18 +46,19 @@
     </ul>
 {% endblock %}
 
-
 {% block content %}
     {% addon_include "lfs_carousel" "lfs_theme/addons/carousel.html" %}
     <div class="shop">
-        {% topseller %}
-        {% if topseller %}
+        {% home_products 4 as home %}
+        {% if home.products %}
+            <h2 class="home-products-title mt-5">{{ home.title }}</h2>
             <div class="row cpd">
-                {% for line in topseller %}
-                    {% for product in line %}
+                {% card_ratings as ratings %}
+                    {% for product in home.products %}
                         {% category_product_prices_gross product.id %}
-                        <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+                        <div class="col-6 col-lg-4 col-xl-3">
                             <div class="product row position-relative">
+                                {% include "lfs_theme/card_flags.html" with product=product %}
                                 <div class="product-image col-12">
                                     {% if product.get_image.image.url_200x200 %}
                                         {% with size=product.get_image.image|thumbnail_size:"200x200" %}
@@ -69,8 +70,11 @@
                                     {% endif %}
                                 </div>
                                 <div class="product-info col-12">
-                                    <h2 class="product-title"><a class="stretched-link" href="{{ product.get_absolute_url }}">{{ product.get_name }}</a></h2>
-                                    <div class="product-description">{{ product.get_short_description|safe }}</div>
+                                    <div class="product-header">
+                                        <h2 class="product-title"><a class="stretched-link" href="{{ product.get_absolute_url }}">{{ product.get_name }}</a></h2>
+                                        {% card_rating product ratings %}
+                                    </div>
+                                    {% with description=product.get_short_description %}{% if description|differs_from:product.get_name %}<div class="product-description">{{ description|safe }}</div>{% endif %}{% endwith %}
                                     <div class="product-price">
                                         {% if price_starting_from %}{% trans 'from' %}{% endif %}
                                         {% if product.get_for_sale %}
@@ -93,23 +97,18 @@
                                                     {{ product.get_base_price_unit }}{% endif %}
                                             </div>
                                         {% endif %}
-                                        <div class="price-disclaimer">
-                                            {% if product.price_includes_tax %}
-                                                {% trans '*inc. VAT' %}
-                                            {% else %}
-                                                {% trans '*exc. VAT' %}
-                                            {% endif %}
-                                        </div>
+                                        {% include "lfs_theme/price_disclaimer.html" with product=product %}
                                     </div>
                                 </div>
                             </div>
                         </div>
                     {% endfor %}
-                {% endfor %}
             </div>
         {% endif %}
     </div>  
 
-    {{ SHOP.static_block.html|safe }}
-    {{ SHOP.description|safe }}
+    <div class="shop-text mt-5">
+        {{ SHOP.static_block.html|safe }}
+        {{ SHOP.description|safe }}
+    </div>
 {% endblock %}

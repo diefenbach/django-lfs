@@ -25,11 +25,22 @@
 }
 
 #livesearch-result a:hover {
-  color: $theme-primary;
+  color: $theme-primary-on-sand;
 }
 
 #livesearch-result .image {
+  width: calc(60px + var(--bs-gutter-x));
   min-height: 60px;
+}
+
+#livesearch-result .livesearch-price {
+  white-space: nowrap;
+
+  // Phones: below the name, indented like it; in a third column the price broke into three or four lines.
+  @media (max-width: 575.98px) {
+    padding-left: calc(60px + 1.5 * var(--bs-gutter-x));
+    font-size: 0.9rem;
+  }
 }
 
 #livesearch-result .container {
@@ -40,31 +51,57 @@
   padding: 5px 25px;
 }
 
-.search-page-form {
-  max-width: 400px;
-}
-
-.search-page-bar {
+// The search field and, at the right end of its line, the sorting; on phones the sorting goes below the field.
+.search-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 16px;
-  margin: 8px 0 12px;
+  gap: 12px 24px;
+  margin-bottom: 10px;
 
   .search-page-form {
-    flex: 1 1 320px;
+    flex: 1 1 280px;
+    max-width: 400px;
   }
 
-  // The sorting stands on the right, above the right edge of the product list.
   .sorting {
-    flex: 0 1 260px;
-    margin: 0 0 0 auto !important; // replaces the sorting's my-4, the bar sets the spacing
+    flex: 0 1 300px;
+    margin-left: auto;
   }
 }
 
 .search {
+  // Not the buttons of the help block: their label went light green on the light green hover.
+  a:not(.btn) {
+    color: black;
+    text-decoration: none;
+  }
+
+  a:not(.btn):hover {
+    color: $theme-primary-on-sand;
+  }
+
   .search-form {
     display: block;
     margin-bottom: 10px;
   }
+}
+
+// Sorting: the spinner sits in the field left of the arrow while the sorted page loads.
+.sorting-field {
+  position: relative;
+}
+
+.sorting-spinner {
+  position: absolute;
+  top: 50%;
+  right: 2.5rem;
+  margin-top: -0.5rem;
+  color: $theme-muted;
+}
+
+[data-product-list].is-sorting {
+  opacity: 0.5;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
 }

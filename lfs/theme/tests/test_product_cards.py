@@ -6,6 +6,7 @@ from html.parser import HTMLParser
 import pytest
 from django.urls import reverse
 from lfs.catalog.models import Category, Image, Product
+from lfs.core.models import Shop
 
 from lfs.theme.tests.test_product_images import png
 
@@ -60,19 +61,19 @@ class Cards(HTMLParser):
     ],
     ids=["topseller", "products of a category", "subcategories", "search results"],
 )
-def test_cards_stand_two_in_a_row_with_the_image_above_the_text(client, shop, url):
-    """Image and text side by side in a card of half the width left too little room for title, text and price."""
+def test_cards_stand_two_in_a_row_on_phones_with_the_image_above_the_text(client, shop, url):
+    """Two cards in a row from the smallest width; image and text beside each other left too little room in a card."""
     cards = Cards()
     cards.feed(client.get(url).content.decode())
 
     assert cards.columns
-    assert all("col-sm-6" in column for column in cards.columns)
+    assert all("col-6" in column for column in cards.columns)
     assert cards.parts and all(part == {"col-12"} for part in cards.parts)
 
 
 def card_images(html: str) -> list[str]:
     """Return the img tag of every product card, in page order."""
-    return re.findall(r'class="product-image[^"]*">\s*(?:<a [^>]*>\s*)?(<img\b[^>]*>)', html)
+    return re.findall(r'class="[^"]*product-image[^"]*">\s*(?:<a [^>]*>\s*)?(<img\b[^>]*>)', html)
 
 
 def with_image(product: Product) -> Product:
@@ -118,3 +119,85 @@ def test_topseller_images_on_the_start_page_load_lazily(client, shop, settings, 
     [img] = card_images(client.get(reverse("lfs_shop_view")).content.decode())
 
     assert 'loading="lazy"' in img
+
+
+@pytest.mark.parametrize(
+    "url",
+    [reverse("lfs_category", kwargs={"slug": "boards"}), reverse("lfs_search") + "?q=fence"],
+    ids=["category", "search results"],
+)
+def test_card_images_carry_their_size_so_the_list_does_not_jump(client, shop, settings, tmp_path, url):
+    """Without width and height the cards grow while the images load and push the list down (layout shift)."""
+    settings.MEDIA_ROOT = tmp_path
+    with_image(Product.objects.get(slug="fence-board"))
+
+    [img] = card_images(client.get(url).content.decode())
+
+    assert 'width="200"' in img and 'height="150"' in img
+
+
+def with_portlets(*slot_names: str) -> None:
+    """Put a text portlet into each of the given slots of the shop, so every page shows that side column."""
+    from portlets.models import PortletAssignment, Slot
+
+    from lfs.core.models import Shop
+    from lfs.portlet.models import TextPortlet
+
+    for name in slot_names:
+        PortletAssignment.objects.create(
+            slot=Slot.objects.get_or_create(name=name)[0],
+            content=Shop.objects.get(),
+            portlet=TextPortlet.objects.create(title="Service", text="Call us"),
+        )
+
+
+def card_columns(client, url: str) -> set[str]:
+    """Return the grid classes of the product cards' columns on the page, each card's as one sorted string."""
+    cards = Cards()
+    cards.feed(client.get(url).content.decode())
+    return {" ".join(sorted(column)) for column in cards.columns}
+
+
+CATEGORY = reverse("lfs_category", kwargs={"slug": "boards"})
+
+
+def test_grid_between_both_portlet_columns_has_at_most_two_cards_in_a_row(client, shop):
+    """Between both side columns the products have only half of the page; three or four cards there were too narrow."""
+    Category.objects.filter(slug="boards").update(active_formats=True, product_cols=4)
+    with_portlets("Left", "Right")
+
+    assert card_columns(client, CATEGORY) == {"col-6"}
+
+
+def test_grid_beside_one_portlet_column_has_three_cards_in_a_row_from_xl(client, shop):
+    with_portlets("Right")
+
+    assert card_columns(client, CATEGORY) == {"col-6 col-xl-4"}
+
+
+def test_search_results_fill_the_width_up_to_the_shops_product_cols(client, shop):
+    """The search shows no portlet columns, so their flags must not narrow its grid; the shop's cols (3) limit it."""
+    with_portlets("Left", "Right")
+
+    assert card_columns(client, reverse("lfs_search") + "?q=fence") == {"col-6 col-lg-4"}
+
+
+def test_grid_without_portlets_has_up_to_four_cards_in_a_row(client, shop):
+    Category.objects.filter(slug="boards").update(active_formats=True, product_cols=4)
+
+    assert card_columns(client, CATEGORY) == {"col-6 col-lg-4 col-xl-3"}
+
+
+def test_product_cols_of_the_category_is_the_upper_limit_of_cards_in_a_row(client, shop):
+    """The category's "Product cols" lowered nothing: a category set to two columns showed four on wide screens."""
+    Category.objects.filter(slug="boards").update(active_formats=True, product_cols=2)
+
+    assert card_columns(client, CATEGORY) == {"col-6"}
+
+
+def test_the_shops_default_of_one_product_col_sets_no_limit(client, shop):
+    """The management offers no field for the format any more, and a shop's product cols are 1 unless set long ago:
+    one card a row would be the grid of nearly every shop."""
+    Shop.objects.update(product_cols=1)
+
+    assert card_columns(client, CATEGORY) == {"col-6 col-lg-4 col-xl-3"}

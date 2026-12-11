@@ -1,6 +1,6 @@
 {% extends "lfs/base.html" %}
 {% load lfs_theme_tags %}
-{% load i18n lfs_tags %}
+{% load i18n lfs_tags lfs_seo_tags %}
 
 {% block title %}
     {% trans 'Search results' %} | {% site_name %}
@@ -14,77 +14,80 @@
 
 {% block wrapper %}
     <div class="search">
-        <h1 class="first-heading mt-5">{% trans 'Search' %}</h1>
-
-        {% comment %}The search field and the sorting stand side by side, and below each other on narrow screens.{% endcomment %}
-        <div class="search-page-bar">
-            <form class="search-page-form"
-                  action="{% url 'lfs_search' %}">
-                <div class="input-group">
-                    <input class="form-control" id="search-page-input" type="search" name="q" value="{{ q|default:'' }}"
-                           placeholder="{% trans 'Search' %}" aria-label="{% trans 'Search' %}"/>
-                    <button class="btn btn-primary" type="submit">{% trans 'Search' %}</button>
-                </div>
-            </form>
-            {% if products %}{% sorting relevance=True %}{% endif %}
+        <div class="list-heading mt-5">
+            <h1 class="first-heading">{% trans 'Search' %}</h1>
+            {% if products %}<span class="lfs-list-total">{{ pagination.total_text }}</span>{% endif %}
         </div>
 
-        {% if q %}
-        <p class="search-results-description">
-            {% trans 'You searched for' %} <span class="search-results-query">"{{ q }}"</span>.
-            {% blocktrans trimmed count total as counter %}1 product was found.{% plural %}
-                {{ counter }} products were found.
-            {% endblocktrans %}
-        </p>
+        {# The sorting on the line of the search field, at its right end. #}
+        <div class="search-bar mt-2">
+        {# Below lg the header shows its search field as a row of its own; a second one here was too much. #}
+        <form class="search-page-form d-none d-lg-block"
+              action="{% url 'lfs_search' %}">
+            <div class="input-group">
+                <input class="form-control" id="search-page-input" type="search" name="q" value="{{ q|default:'' }}"
+                       placeholder="{% trans 'Search' %}" aria-label="{% trans 'Search' %}"/>
+                <button class="btn btn-primary" type="submit">{% trans 'Search' %}</button>
+            </div>
+        </form>
+        {% if products %}{% sorting relevance=True %}{% endif %}
+        </div>
+
+        {% if q and not products %}
+            <p class="search-no-results mt-4">{% trans 'No products were found.' %}</p>
+            {% include "lfs_theme/next_steps.html" with search_tips=True %}
         {% endif %}
         {% if products %}
             {% comment %}Loads page by page like a category's products (lfs/catalog/categories/product/default.html), but the address stays the search: a reload starts at the top.{% endcomment %}
             <div class="row" data-product-list>
-                                {% for product in products %}
-                    <div data-list-page="{{ pagination.current_page }}" data-product-id="{{ product.id }}" class="col-12 col-sm-6 col-lg-4 col-xl-3">
+                {% card_ratings as ratings %}
+                {# The search fills the whole width (block wrapper, without the portlet columns). #}
+                {% product_grid_class SHOP.product_cols beside_portlets=False as grid_class %}
+                {% for product in products %}
+                    <div data-list-page="{{ pagination.current_page }}" data-product-id="{{ product.id }}" class="{{ grid_class }}">
                         <div class="product row position-relative">
+                            {% include "lfs_theme/card_flags.html" with product=product %}
                             <div class="col-12 product-image">
-                                <a href="{{ product.get_absolute_url }}">
-                                    {% if product.get_image.image.url_200x200 %}
-                                        <img alt="{{ product.get_name }}"
-                                             src="{{ product.get_image.image.url_200x200 }}"/>
-                                    {% endif %}
-                                </a>
+                                {% if product.get_image.image.url_200x200 %}
+                                    {% with size=product.get_image.image|thumbnail_size:"200x200" %}
+                                    <img alt="{{ product.get_name }}"
+                                         src="{{ product.get_image.image.url_200x200 }}"
+                                         {% if not forloop.first %}loading="lazy"{% endif %}
+                                         {% if size %}width="{{ size.0 }}" height="{{ size.1 }}"{% endif %}/>
+                                    {% endwith %}
+                                {% endif %}
                             </div>
                             <div class="product-info col-12">
-                                <h3 class="product-title">
-                                    <a href="{{ product.get_absolute_url }}">
-                                        {{ product.get_name }}
-                                    </a>
-                                </h3>
-                                <div class="product-description">{{ product.short_description|safe }}</div>
+                                <div class="product-header">
+                                    <h3 class="product-title"><a class="stretched-link" href="{{ product.get_absolute_url }}">{{ product.get_name }}</a></h3>
+                                    {% card_rating product ratings %}
+                                </div>
+                                {% if product.short_description|differs_from:product.get_name %}<div class="product-description">{{ product.short_description|safe }}</div>{% endif %}
+                                {# The price as on a category's card: "from" the lowest variant price, packing and base price. #}
+                                {% category_product_prices_gross product.id %}
                                 <div class="product-price">
+                                    {% if price_starting_from %}{% trans 'from' %}{% endif %}
                                     {% if product.get_for_sale %}
-                                        {% if product.price %}
-                                            <span class="for-sale-standard-price">{{ product.price|currency }}</span>
-                                            <span class="for-sale-price">{{ product.for_sale_price|currency }}*</span>
-                                        {% else %}
-                                            <span class="for-sale-standard-price">{{ product.get_standard_price|currency }}</span>
-                                            <span class="for-sale-price">{{ product.get_for_sale_price|currency }}*</span>
-                                        {% endif %}
+                                        <span class="for-sale-standard-price">{{ standard_price|currency }}</span>
+                                        <span class="for-sale-price">{{ price|currency }}*</span>
                                     {% else %}
-                                        {% if product.price %}
-                                            <span class="standard-price">{{ product.price|currency }}*</span>
-                                        {% else %}
-                                            <span class="standard-price">{{ product.get_price|currency }}*</span>
-                                        {% endif %}
+                                        {% if price %}<span class="standard-price">{{ price|currency }}*</span>{% else %}<span class="standard-price free-of-charge">{% trans 'free of charge' %}</span>{% endif %}
                                     {% endif %}
-                                    {% if product.price_unit %}
-                                        / {{ product.price_unit }}
+                                    {% if price and product.get_price_unit %} / {{ product.get_price_unit }} {% endif %}
+                                    {% if product.get_active_packing_unit %}
+                                        <div class="base-price">
+                                            {{ base_packing_price|currency }}* / {{ product.get_packing_info.1 }}
+                                        </div>
                                     {% endif %}
-                                    <div class="price-disclaimer">
-                                        {% if product.price_includes_tax %}
-                                            <a target="_blank" rel="nofollow"
-                                               href="/page/versandkosten">{% trans '*inc. VAT' %}</a>
-                                        {% else %}
-                                            <a target="_blank" rel="/page/versandkosten">{% trans '*exc. VAT' %}</a>
-                                        {% endif %}
-                                    </div>
+                                    {% if product.get_active_base_price %}
+                                        <div class="base-price">
+                                            {% if base_price_starting_from %}{% trans 'from' %}{% endif %}
+                                            {{ base_price|currency }}*
+                                            {% if product.get_base_price_unit %} /
+                                                {{ product.get_base_price_unit }}{% endif %}
+                                        </div>
+                                    {% endif %}
+                                    {% include "lfs_theme/price_disclaimer.html" with product=product %}
                                 </div>
                             </div>
                         </div>

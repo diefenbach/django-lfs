@@ -13,9 +13,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const text = page.querySelector('[data-text]');
     const retry = page.querySelector('[data-retry]');
     const done = page.querySelector('[data-done]');
-    const icon = (name) => {
+    const icon = (state) => {
         const i = document.createElement('i');
-        i.className = `bi ${name} me-2`;
+        i.className = `bi ${state === 'done' ? 'bi-check-circle-fill' : 'bi-exclamation-circle-fill'} back-in-stock-icon is-${state}`;
         i.setAttribute('aria-hidden', 'true');
         return i;
     };
@@ -29,14 +29,14 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             const response = await fetch(page.dataset.url, {method: 'POST', body});
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
-            heading.before(icon('bi-check-circle-fill text-success'));
+            heading.before(icon('done'));
             heading.textContent = page.dataset.doneHeading;
             text.textContent = page.dataset.doneText;
             done.style.visibility = '';
             document.title = document.title.replace(/^[^|]*/, `${page.dataset.doneHeading} `);
         } catch (error) {
             console.error('Confirming the back-in-stock notification failed:', error);
-            heading.before(icon('bi-exclamation-circle-fill text-danger'));
+            heading.before(icon('error'));
             heading.textContent = page.dataset.errorHeading;
             text.textContent = page.dataset.errorText;
             retry.hidden = false;

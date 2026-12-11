@@ -6,7 +6,8 @@ import pytest
 from django.core.management import call_command
 from django.urls import reverse
 
-from lfs.core.models import Action, ActionGroup
+from lfs.core.models import Action, ActionGroup, Shop
+from lfs.theme.tests.test_product_images import png
 
 
 @pytest.fixture
@@ -14,9 +15,19 @@ def shop(db):
     call_command("loaddata", "lfs_shop.xml", verbosity=0)
 
 
-def test_header_shows_the_shop_name_without_a_logo(client, shop):
+def test_header_shows_the_shop_name_as_a_link_to_the_home_page(client, shop):
     html = client.get(reverse("lfs_shop_view")).content.decode()
-    assert '<span class="shop-name">LFS</span>' in html
+    assert '<a href="/" class="shop-brand"><span class="shop-name">LFS</span></a>' in html
+
+
+def test_header_shows_the_shop_name_also_when_the_shop_has_a_logo(client, shop):
+    """The header showed the logo image instead of the name; the name is the brand now."""
+    shop_ = Shop.objects.get()
+    shop_.image.save("logo.png", png(400, 100))
+    html = client.get(reverse("lfs_shop_view")).content.decode()
+    [header] = re.findall(r"<header.*?</header>", html, re.S)
+    assert '<span class="shop-name">LFS</span>' in header
+    assert "logo" not in header
 
 
 def test_cart_badge_is_hidden_while_the_cart_is_empty(client, shop):
@@ -89,3 +100,17 @@ def test_search_field_is_shown_on_small_screens_instead_of_a_search_icon(client,
     assert "d-none" not in form.split()
     actions = html[html.index('<div class="header-actions">') :]
     assert "bi-search" not in actions[: actions.index('class="cart-link"')]
+
+
+def powered_by(client) -> str:
+    """Return the line "Powered by LFS" of the footer."""
+    html = client.get(reverse("lfs_shop_view")).content.decode()
+    return re.search(r'<p class="powered-by[^"]*">(.*?)</p>', html, re.S).group(1)
+
+
+def test_footer_has_no_github_links_by_default(client, shop):
+    """A shop that runs LFS should not advertise its repository or send its customers there with bugs."""
+    line = powered_by(client)
+
+    assert 'href="https://django-lfs.com/"' in line
+    assert "github.com" not in line

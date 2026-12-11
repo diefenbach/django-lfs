@@ -18,7 +18,7 @@ from lfs.core.utils import get_default_shop
 
 pytestmark = pytest.mark.django_db
 
-FORM = '<div class="back-in-stock '
+FORM = '<div class="back-in-stock" '
 
 
 @pytest.fixture(autouse=True)

@@ -1,36 +1,8 @@
 @use "colors" as *;
 
-// Category footer, footer columns, and the bottom bar with the footer links.
-.categories-footer {
-  background-color: $theme-sand;
-  color: $theme-dark;
-  padding: 20px;
-  margin-top: 40px;
-
-  .footer-sub-category {
-    display: block;
-  }
-
-  .footer-main-category {
-    color: $theme-primary-on-sand;
-    text-decoration: none;
-  }
-
-  .footer-sub-category {
-    color: $theme-muted;
-    text-decoration: none;
-    font-size: 0.8em;
-  }
-
-  .footer-sub-category:hover {
-    color: $theme-primary-on-sand;
-  }
-  .footer-main-category:hover {
-    color: $theme-dark;
-  }
-}
-
+// Footer columns, and the bottom bar with the footer links.
 #footer {
+  margin-top: 40px;
   background-color: $theme-sand-dark;
   color: $theme-dark;
 }

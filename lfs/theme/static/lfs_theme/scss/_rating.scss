@@ -1,5 +1,6 @@
 @use "colors" as *;
 
+// Ported from lfs-theme (lfs/theme/static/lfs_theme/scss/_rating.scss).
 // Star ratings (Bootstrap Icons) in the accent colour: product average, reviews, and the review form.
 .stars {
   display: inline-flex;
@@ -64,7 +65,7 @@
   gap: 8px;
   border: 1px solid $theme-primary;
   background-color: white;
-  color: $theme-primary;
+  color: $theme-primary-on-sand;
 
   &:hover {
     background-color: $theme-primary;
@@ -130,8 +131,21 @@
 }
 
 .average-rating {
-  float: right;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: $theme-dark;
+  text-decoration: none;
   cursor: pointer;
+
+  &:hover .average-rating-amount {
+    text-decoration: underline;
+  }
+}
+
+.average-rating-amount {
+  color: $theme-muted;
+  font-size: 0.85rem;
 }
 
 // Review form: the product on the left, the form in a card on the right.

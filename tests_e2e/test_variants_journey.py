@@ -72,20 +72,28 @@ def add_to_cart_and_open_it(page: Page) -> Locator:
     return page.get_by_role("main")
 
 
+def chosen_property(cart, title: str):
+    """A property of the cart item as the cart lists it: its title as a term, its value (and surcharge) beside it."""
+    return cart.locator(".item-properties > div").filter(has=cart.page.locator("dt", has_text=title))
+
+
 def test_visitor_picks_a_variant_from_the_list(visitor_page: Page, tax: Tax) -> None:
     shirt_with_sizes(tax, LIST)
 
     visitor_page.goto("/product/shirt/")
     expect(visitor_page.get_by_role("heading", level=1)).to_have_text("Shirt L")
-    # Each variant is a radio button labelled with its size, its own name below it, and its price.
-    visitor_page.get_by_role("radio", name=re.compile(r"\bM Shirt M\b")).check()
+    # Each variant is a row labelled with its size, its own name below it, and its price; the row is the label of a
+    # visually hidden radio button, so the visitor clicks the row.
+    visitor_page.locator("label").filter(
+        has=visitor_page.get_by_role("radio", name=re.compile(r"\bM Shirt M\b"))
+    ).click()
 
     expect(visitor_page.get_by_role("heading", level=1)).to_have_text("Shirt M")
     expect(visitor_page.get_by_role("main").get_by_text("20.00 EUR*")).to_be_visible()
     cart = add_to_cart_and_open_it(visitor_page)
 
     expect(cart.get_by_role("link", name="Shirt M")).to_be_visible()
-    expect(cart.get_by_text("Size: M")).to_be_visible()
+    expect(chosen_property(cart, "Size")).to_have_text(re.compile(r"Size\s*M$"))
     assert [item.product.name for item in CartItem.objects.all()] == ["Shirt M"]
 
 
@@ -132,7 +140,7 @@ def test_visitor_configures_a_product_and_pays_for_the_chosen_option(visitor_pag
     expect(price).to_contain_text("15.00 EUR*")
     cart = add_to_cart_and_open_it(visitor_page)
 
-    expect(cart.get_by_text("Colour: Gold (5.00 EUR)")).to_be_visible()
+    expect(chosen_property(cart, "Colour")).to_have_text(re.compile(r"Colour\s*Gold \+5\.00 EUR"))
     # 10.00 for the sign and 5.00 for gold
     expect(cart.get_by_text("Total: 15.00 EUR")).to_be_visible()
     item = CartItem.objects.get()
@@ -155,7 +163,7 @@ def test_visitor_configures_an_accessory_offered_after_adding_a_product(
     visitor_page.get_by_role("main").get_by_role("combobox").select_option(label="Gold / 5.00 EUR")
     cart = add_to_cart_and_open_it(visitor_page)
 
-    expect(cart.get_by_text("Colour: Gold (5.00 EUR)")).to_be_visible()
+    expect(chosen_property(cart, "Colour")).to_have_text(re.compile(r"Colour\s*Gold \+5\.00 EUR"))
     assert [item.product.name for item in CartItem.objects.order_by("pk")] == ["Rose Bush", "Sign"]
 
 

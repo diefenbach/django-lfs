@@ -471,8 +471,8 @@ class TestTheCart:
 
         text = " ".join(client.get(reverse("lfs_cart")).content.decode().split())
 
-        assert text.count("DIN Richtung:") == 1
-        assert "DIN Richtung: links, rechts" in text
+        assert text.count("<dt>DIN Richtung</dt>") == 1
+        assert "<dt>DIN Richtung</dt><dd>links, rechts</dd>" in text
 
     def test_without_a_cart_offers_to_go_on_shopping_in_the_last_category(self, client):
         category = Category.objects.create(name="Garden", slug="garden")

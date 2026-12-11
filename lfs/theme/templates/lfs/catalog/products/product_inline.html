@@ -158,7 +158,19 @@
         </div>
         <div class="col-12 col-lg-6 col-xl-7">
             <div class="product-box position-relative">
-                
+                {# Top line: delivery status on the left; the flags (sale) at the right edge, the rating below them. #}
+                {% sale_discount product as discount %}
+                <div class="product-status">
+                    {% shipping product %}
+                    <div class="product-status-end">
+                        {% if discount %}
+                            <div class="product-flags">
+                                <div class="product-flag sale-flag"><i class="bi bi-percent" aria-hidden="true"></i> {% blocktrans %}Sale −{{ discount }} %{% endblocktrans %}</div>
+                            </div>
+                        {% endif %}
+                        {% average_for_instance product %}
+                    </div>
+                </div>
                 {# Displayed properties #}
                 {% if product.get_displayed_properties %}
                     <div class="product-properties">
@@ -170,16 +182,13 @@
                     </div>
                 {% endif %}
                 
-                <div class="row">
-                    <div class="col-6">
-                        {% shipping product %}
-                    </div>
-                    <div class="col-6 text-end">
-                        {% average_for_instance product %}
-                    </div>
-                </div>
                 {# Prices #}
                 <div class="prices pb-3">
+                    {# The short description (the product's key facts) beside the price. #}
+                    <div class="buy-summary">
+                    {% with description=product.get_short_description %}{% if description|differs_from:product.get_name %}
+                        <div class="buy-short-description">{{ description|safe }}</div>
+                    {% endif %}{% endwith %}
                     <div class="product-price text-end">
                         {% if product.get_for_sale %}
                             <div>
@@ -191,7 +200,7 @@
                                 </p>
                                 <p class="for-sale-price" nowrap="nowrap">
                                             <span class="for-sale-price-value">{{ product|get_price:request|currency }}</span>*
-                                    {% if product.price_unit %}/ {{ product.price_unit }}{% endif %}
+                                    {% if product.price_unit %}<span class="price-unit">{% trans 'per' %} {{ product.price_unit }}</span>{% endif %}
                                 </p>
                             </div>
                         {% else %}
@@ -199,7 +208,7 @@
                                     nowrap="nowrap">
                                         {# The asterisk is inside the value: the bulk prices add-on replaces it with one that has its own. #}
                                         <span class="standard-price-value">{{ product|get_price:request|currency }}*</span>
-                                {% if product.price_unit %}/ {{ product.price_unit }}{% endif %}
+                                {% if product.price_unit %}<span class="price-unit">{% trans 'per' %} {{ product.price_unit }}</span>{% endif %}
                             </div>
                         {% endif %}
                         <div class="packing-result">{{ packing_result }}</div>
@@ -210,6 +219,7 @@
                                 / {{ product.get_base_price_unit }}
                             </div>
                         {% endif %}
+                    </div>
                     </div>
                     
                     {# Properties for Configurable Product #}
@@ -295,14 +305,15 @@
                                 <p class="variant-shared">{% for title, value in vl.shared %}{{ title }}: <strong>{{ value }}</strong>{% if not forloop.last %} · {% endif %}{% endfor %}</p>
                             {% endif %}
                             <div class="variant-list" style="--variant-columns: {{ vl.titles|length }}">
-                                <div class="variant-head" aria-hidden="true"><span></span>{% for title in vl.titles %}<span>{{ title }}</span>{% endfor %}<span>{% trans 'Price' %}</span></div>
+                                <div class="variant-head" aria-hidden="true">{% for title in vl.titles %}<span>{{ title }}</span>{% endfor %}<span>{% trans 'Price' %}</span></div>
                                 {% for row in vl.rows %}
-                                    <label class="variant-row">
-                                        <input type="radio" class="variant" name="variant_id" value="{{ row.variant.id }}"{% if row.variant.id == product.id %} checked{% endif %}>
+                                    <label class="variant-row{% if not row.variant.is_deliverable %} is-not-deliverable{% endif %}">
+                                        <input type="radio" class="variant visually-hidden" name="variant_id" value="{{ row.variant.id }}"{% if row.variant.id == product.id %} checked{% endif %}>
                                         <span class="variant-values">{% for title, value in row.values %}<span class="variant-value"><small>{{ title }}</small> {{ value }}</span>{% endfor %}{% if row.name %}<small class="variant-name">{{ row.name }}</small>{% endif %}</span>
                                         <span class="variant-price">
                                             <span class="variant-amount">{% if row.variant.get_for_sale %}<span class="for-sale-standard-price">{{ row.variant|get_standard_price:request|currency }}</span> {{ row.variant|get_for_sale_price:request|currency }}{% else %}{{ row.variant|get_price:request|currency }}{% endif %}</span>
                                             {% if row.variant.get_price_unit %}<small>/ {{ row.variant.get_price_unit }}</small>{% endif %}
+                                            {% if not row.variant.is_deliverable %}<small class="variant-not-deliverable">{% trans 'Not deliverable' %}</small>{% endif %}
                                         </span>
                                     </label>
                                 {% endfor %}
@@ -310,17 +321,20 @@
                         {% else %}
                             {# Select Fields #}
                             <div class="properties-list">
+                                {% undeliverable_options product as undeliverable %}
                                 {% for property in properties %}
                                     <span class="property-label">
                                         {{ property.title }}:
                                     </span>
                                     <div>
-                                        <select class="property form-select form-select-sm"
+                                        <select class="property form-select"
                                                 name="property_{{ property.property_group_id }}|{{ property.id }}">
                                             {% for option in property.options %}
+                                                {% option_in undeliverable property option as not_deliverable %}
                                                 <option value="{{ option.id }}"
+                                                        {% if not_deliverable %}class="is-not-deliverable"{% endif %}
                                                         {% if option.selected %}selected="selected"{% endif %}>
-                                                    {{ option.name }}
+                                                    {{ option.name }}{% if not_deliverable %} ({% trans 'Not deliverable' %}){% endif %}
                                                 </option>
                                             {% endfor %}
                                         </select>
@@ -333,13 +347,34 @@
 
                 {# Quantity Field #}
                 {% if product.is_deliverable %}
-                    <div class="d-flex justify-content-end align-items-center">
+                    {# Accessories in the buy box, above the cart button they go into the cart with. #}
+                    {% if product_accessories %}
+                        <details class="buy-accessories">
+                            <summary>{% trans 'Matching accessories' %} ({{ product_accessories|length }})</summary>
+                            <p class="accessories-hint">{% trans 'Checked accessories go into the cart together with the product.' %}</p>
+                            <div class="accessory-list">
+                                {% for product_accessory in product_accessories %}
+                                    {% with accessory=product_accessory.accessory %}
+                                        <label class="accessory-row">
+                                            <input type="checkbox" class="form-check-input" name="accessory-{{ accessory.id }}">
+                                            <input type="hidden" name="quantity-{{ accessory.id }}" value="{{ product_accessory.quantity|unlocalize }}">
+                                            <span class="accessory-image">{% if accessory.get_image %}<img src="{{ accessory.get_image.image.url_60x60 }}" alt="" loading="lazy">{% endif %}</span>
+                                            <span class="accessory-name"><a href="{{ accessory.get_absolute_url }}">{{ accessory.get_name }}</a></span>
+                                            <span class="accessory-price">{% if product_accessory.quantity != 1 %}<small>{{ product_accessory.quantity|quantity }} × {{ accessory|get_price:request|currency }} =</small> {{ product_accessory|get_price:request|currency }}{% else %}{{ accessory|get_price:request|currency }}{% if accessory.get_price_unit %}<small> / {{ accessory.get_price_unit }}</small>{% endif %}{% endif %}</span>
+                                        </label>
+                                    {% endwith %}
+                                {% endfor %}
+                            </div>
+                        </details>
+                    {% endif %}
+                    {# Quantity and button stay on one line. #}
+                    <div class="d-flex justify-content-end align-items-center mt-4 buy-row">
                         <div class="product-quantity">
                             {% if product.active_packing_unit %}
                                 <div class="product-quantity packing-unit"
                                         id="packing-url"
                                         data="{% url 'lfs_calculate_packing' product.id %}">
-                                    <div class="input-group mt-5">
+                                    <div class="input-group">
                                         <input class="number form-control"
                                                 aria-label="{% trans 'Quantity' %}"
                                                 name="quantity"
@@ -347,11 +382,11 @@
                                                 type="text"
                                                 {% if has_bulk_prices %}bulk_prices_update_url="{% url 'lfs_bulk_prices_update_prices' product.id %}"{% endif %}
                                                 value="{{ quantity }}"/>
-                                        {% if product.get_unit %}<span class="input-group-text bg-primary text-white">{{ product.get_unit }}</span>{% endif %}
+                                        {% if product.get_unit %}<span class="input-group-text product-unit">{{ product.get_unit }}</span>{% endif %}
                                     </div>
                                 </div>
                             {% else %}
-                                <div class="input-group mt-5">
+                                <div class="input-group">
                                     <input class="number form-control"
                                             aria-label="{% trans 'Quantity' %}"
                                             name="quantity"
@@ -359,29 +394,37 @@
                                             type="text"
                                             {% if has_bulk_prices %}bulk_prices_update_url="{% url 'lfs_bulk_prices_update_prices' product.id %}"{% endif %}
                                             value="{{ quantity }}"/>
-                                    {% if product.get_unit %}<span class="input-group-text bg-primary text-white">{{ product.get_unit }}</span>{% endif %}
+                                    {% if product.get_unit %}<span class="input-group-text product-unit">{{ product.get_unit }}</span>{% endif %}
                                 </div>
                             {% endif %}                            
                         </div>
 
                         {# Add to Cart Button #}
-                        <button class="button-cart btn btn-primary ms-2 mt-5" type="submit" name="action" value="add-to-cart">
+                        <button class="button-cart btn btn-primary ms-2 text-nowrap" type="submit" name="action" value="add-to-cart">
                             <i class="pe-2 bi bi-cart-check-fill"></i> 
                             {% trans 'Add to cart' %}
                         </button>
                     </div>
-                {% elif SHOP.back_in_stock_notifications and product.is_active %}
-                    {# Instead of the cart button: an e-mail when the product is deliverable again. #}
-                    {% include "lfs/catalog/back_in_stock/form.html" %}
-                {% endif %}
+                    {% else %}
+                    {% comment %}
+                    What to do instead of buying: choose another variant, but only when one is deliverable (ifchanged
+                    with an argument writes the hint at the first deliverable variant and not again), and leave an
+                    e-mail address for this one.
+                    {% endcomment %}
+                    {% if product.is_variant %}
+                        {% for variant in variants %}{% if variant.is_deliverable %}{% ifchanged True %}
+                            <p class="not-deliverable-hint">{% trans 'Please choose another variant.' %}</p>
+                        {% endifchanged %}{% endif %}{% endfor %}
+                    {% endif %}
+                    {% if SHOP.back_in_stock_notifications and product.is_active %}
+                        {% include "lfs/catalog/back_in_stock/form.html" %}
+                    {% endif %}
+                    {% endif %}
 
                 {# Price Disclaimer #}                    
                 <div class="price-disclaimer text-end pt-4">
-                    {% if price_includes_tax %}
-                        {% trans '*inc. VAT' %}
-                    {% else %}
-                        {% trans '*exc. VAT' %}
-                    {% endif %}
+                    {# The note links to the page about shipping costs. #}
+                    <a target="_blank" rel="nofollow" href="/page/versandkosten">{% if price_includes_tax %}{% trans '*inc. VAT' %}{% else %}{% trans '*exc. VAT' %}{% endif %}</a>
                     {% if product.get_for_sale %}
                         <div>{% trans '** price previously asked in the shop' %}</div>
                     {% endif %}
@@ -405,15 +448,6 @@
                     {% trans "Description" %}
                 </button>
             </li>
-            {% if product_accessories %}
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="accessories-tab" data-bs-toggle="tab" data-bs-target="#accessories"
-                            type="button"
-                            role="tab" aria-controls="accessories" aria-selected="false">
-                        {% trans "Accessories" %}
-                    </button>
-                </li>
-            {% endif %}
             <li class="nav-item" role="presentation">
                 <button class="nav-link" id="reviews-tab" data-bs-toggle="tab" data-bs-target="#reviews" type="button"
                         role="tab" aria-controls="reviews" aria-selected="false">
@@ -445,27 +479,6 @@
                     {{ product.get_description|safe }}
                 </div>
             </div>
-            {% if product_accessories %}
-                <div class="tab-pane" id="accessories" role="tabpanel" aria-labelledby="accessories-tab">
-                    <div class="accessories-tab">
-                        <h4 class="tab-content-title section">{% trans 'Accessories' %}</h4>
-                        <p class="accessories-hint">{% trans 'Checked accessories go into the cart together with the product.' %}</p>
-                        <div class="accessory-list">
-                            {% for product_accessory in product_accessories %}
-                                {% with accessory=product_accessory.accessory %}
-                                    <label class="accessory-row">
-                                        <input type="checkbox" name="accessory-{{ accessory.id }}">
-                                        <input type="hidden" name="quantity-{{ accessory.id }}" value="{{ product_accessory.quantity|unlocalize }}">
-                                        <span class="accessory-image">{% if accessory.get_image %}<img src="{{ accessory.get_image.image.url_60x60 }}" alt="" loading="lazy">{% endif %}</span>
-                                        <span class="accessory-name"><a href="{{ accessory.get_absolute_url }}">{{ accessory.get_name }}</a></span>
-                                        <span class="accessory-price">{% if product_accessory.quantity != 1 %}<small>{{ product_accessory.quantity|quantity }} × {{ accessory|get_price:request|currency }} =</small> {{ product_accessory|get_price:request|currency }}{% else %}{{ accessory|get_price:request|currency }}{% if accessory.get_price_unit %}<small> / {{ accessory.get_price_unit }}</small>{% endif %}{% endif %}</span>
-                                    </label>
-                                {% endwith %}
-                            {% endfor %}
-                        </div>
-                    </div>
-                </div>
-            {% endif %}
             <div class="tab-pane " id="reviews" role="tabpanel" aria-labelledby="reviews-tab">
                 <div class="reviews-tab">
                     {% reviews_for_instance product %}
@@ -476,18 +489,21 @@
                     <div class="block-tab">
                         {{ product.get_static_block.html|safe }}
 
-                        {% if product.get_static_block.display_files %}
-                            <h4 class="section">{% trans 'Downloads' %}</h4>
-                            <ul>
-                                {% for file in product.get_static_block.files.all %}
-                                    <li>
-                                        <a href="{{ file.get_absolute_url }}">
-                                            {{ file.title }}
-                                        </a>
-                                    </li>
-                                {% endfor %}
-                            </ul>
-                        {% endif %}
+                        {# No "Downloads" heading above an empty list. #}
+                        {% with files=product.get_static_block.files.all %}
+                            {% if product.get_static_block.display_files and files %}
+                                <h4 class="section">{% trans 'Downloads' %}</h4>
+                                <ul>
+                                    {% for file in files %}
+                                        <li>
+                                            <a href="{{ file.get_absolute_url }}">
+                                                {{ file.title }}
+                                            </a>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        {% endwith %}
                     </div>
                 </div>
             {% endif %}
