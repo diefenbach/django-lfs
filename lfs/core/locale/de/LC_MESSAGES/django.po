@@ -6673,3 +6673,14 @@ msgstr "keiner, es werden keine Mails gesendet"
 
 msgid "Change settings"
 msgstr "Einstellungen ändern"
+
+#: manage/templates/manage/products/tabs/_variants.html:105
+msgid ""
+"No default variant is chosen. Category pages and the product page show the "
+"first deliverable variant, or the first active one if none is deliverable. "
+"Choose one in the column “Default” to show a particular variant."
+msgstr ""
+"Es ist keine Standardvariante gewählt. Kategorieseiten und die Produktseite "
+"zeigen die erste lieferbare Variante oder die erste aktive, wenn keine "
+"lieferbar ist. Wählen Sie eine in der Spalte „Standard“, um eine bestimmte "
+"Variante zu zeigen."

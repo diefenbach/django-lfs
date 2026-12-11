@@ -99,6 +99,12 @@ of "Add variants" belong to the empty form #add-variants-form, so they are not p
             <div class="col-md-6">
                 <label class="form-label" for="{{ category_variant_form.category_variant.id_for_label }}">{% trans "Category variant" %}</label>
                 {{ category_variant_form.category_variant }}
+                {% if default_variant_missing %}
+                    <div class="alert alert-warning mt-2 mb-0">
+                        <i class="bi bi-exclamation-triangle me-2" aria-hidden="true"></i>
+                        {% trans "No default variant is chosen. Category pages and the product page show the first deliverable variant, or the first active one if none is deliverable. Choose one in the column “Default” to show a particular variant." %}
+                    </div>
+                {% endif %}
             </div>
             <div class="col-md-6">
                 <label class="form-label" for="{{ display_type_form.variants_display_type.id_for_label }}">{% trans "Display type" %}</label>
