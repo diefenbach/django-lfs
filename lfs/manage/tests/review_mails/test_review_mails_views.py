@@ -6,10 +6,13 @@ The mail texts come from the theme; the tests use minimal templates of their own
 import datetime
 import logging
 import re
+import smtplib
 
 import pytest
+from django.contrib import messages
 from django.contrib.messages import get_messages
 from django.core import mail
+from django.core.mail.backends.locmem import EmailBackend
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.formats import date_format
@@ -229,8 +232,66 @@ def test_a_mail_that_cannot_be_sent_is_logged_and_the_order_stays_due(manager, s
     assert [(r.getMessage(), r.exc_info is not None) for r in caplog.records] == [
         (f"Rating mail for order {due.pk} could not be sent", True)
     ]
-    assert messages_of(response) == ["Rating mails sent to 0 customers."]
+    assert messages_of(response) == ["Rating mails sent to 0 customers. 1 could not be sent and stay due."]
     assert list(manager.get(reverse("lfs_manage_rating_mails")).context["page"].object_list) == [due]
+
+
+class RejectingBackend(EmailBackend):
+    """Like the test outbox, but the mail server refuses every mail to an address starting with "rejected", as a
+    provider does once its limit of outgoing mails is reached."""
+
+    def send_messages(self, email_messages):
+        for message in email_messages:
+            if any(address.startswith("rejected") for address in message.recipients()):
+                raise smtplib.SMTPDataError(554, b"5.7.0 limit on the number of allowed outgoing messages exceeded")
+        return super().send_messages(email_messages)
+
+
+@pytest.fixture
+def rejecting_mail_server(settings):
+    settings.EMAIL_BACKEND = f"{__name__}.RejectingBackend"
+
+
+def test_rejected_mails_are_reported_as_a_warning_and_their_orders_stay_due(manager, rejecting_mail_server):
+    sent = order("sent@example.com")
+    rejected = [order("rejected-1@example.com"), order("rejected-2@example.com")]
+
+    response = manager.post(reverse("lfs_send_rating_mails"))
+
+    assert [(m.level, str(m)) for m in get_messages(response.wsgi_request)] == [
+        (messages.WARNING, "Rating mails sent to 1 customers. 2 could not be sent and stay due.")
+    ]
+    assert list(OrderRatingMail.objects.values_list("order", flat=True)) == [sent.pk]
+    assert set(manager.get(reverse("lfs_manage_rating_mails")).context["page"].object_list) == set(rejected)
+
+
+def test_rejected_mails_are_reported_as_a_warning_in_place_with_htmx(manager, rejecting_mail_server):
+    order("sent@example.com")
+    order("rejected@example.com")
+
+    response = manager.post(reverse("lfs_send_rating_mails"), HTTP_HX_REQUEST="true")
+
+    html = response.content.decode()
+    assert (
+        '<p class="alert alert-warning">Rating mails sent to 1 customers. 1 could not be sent and stay due.</p>' in html
+    )
+    assert list(rows_of(html)) == ["rejected@example.com"]
+    assert "Send rating mails (1)" in html
+
+
+def test_a_test_run_whose_mails_are_rejected_says_so(manager, rejecting_mail_server):
+    shop = get_default_shop()
+    shop.notification_emails = "rejected@example.com"
+    shop.save()
+    order("customer@example.com")
+    order("other@example.com")
+
+    response = manager.post(reverse("lfs_send_rating_mails"), {"test": "on"})
+
+    assert [(m.level, str(m)) for m in get_messages(response.wsgi_request)] == [
+        (messages.WARNING, "Test mails sent to shop notification emails. 2 could not be sent.")
+    ]
+    assert mail.outbox == []
 
 
 PAGE = reverse("lfs_manage_rating_mails")

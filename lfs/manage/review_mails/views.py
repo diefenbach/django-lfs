@@ -75,7 +75,8 @@ class RatingMailManageView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateV
 
 class RatingMailSendView(PermissionRequiredMixin, View):
     """Sends the rating mails (POST only) and redirects to the rating mails page (post/redirect/get), so a refresh
-    sends nothing again. The page shows the sent orders once (``SENT_SESSION_KEY``) and a message."""
+    sends nothing again. The page shows the sent orders once (``SENT_SESSION_KEY``) and a message, a warning when
+    mails could not be sent (their orders stay due)."""
 
     permission_required = "core.manage_shop"
     http_method_names = ["post"]
@@ -86,12 +87,20 @@ class RatingMailSendView(PermissionRequiredMixin, View):
         is_test = request.POST.get("test") is not None
         include_bcc = request.POST.get("bcc") is not None
 
-        sent_orders = service.send_rating_mails_batch(
-            list(service.get_orders_for_rating_mails()), is_test=is_test, include_bcc=include_bcc
-        )
+        due_orders = list(service.get_orders_for_rating_mails())
+        sent_orders = service.send_rating_mails_batch(due_orders, is_test=is_test, include_bcc=include_bcc)
+        failed = len(due_orders) - len(sent_orders)
 
-        if is_test:
+        if is_test and failed:
+            message = _("Test mails sent to shop notification emails. {failed} could not be sent.").format(
+                failed=failed
+            )
+        elif is_test:
             message = _("Test mails sent to shop notification emails.")
+        elif failed:
+            message = _("Rating mails sent to {sent} customers. {failed} could not be sent and stay due.").format(
+                sent=len(sent_orders), failed=failed
+            )
         else:
             message = _("Rating mails sent to {} customers.").format(len(sent_orders))
 
@@ -103,12 +112,15 @@ class RatingMailSendView(PermissionRequiredMixin, View):
                 display_orders_sent=True,
                 orders_sent=sent_orders,
                 sent_message=message,
+                sent_warning=bool(failed),
                 list_path=reverse("lfs_manage_rating_mails"),
             )
             return render(request, "manage/review_mails/_sent.html", context)
 
         request.session[SENT_SESSION_KEY] = [order.pk for order in sent_orders]
-        if is_test:
+        if failed:
+            messages.warning(request, message)
+        elif is_test:
             messages.info(request, message)
         else:
             messages.success(request, message)

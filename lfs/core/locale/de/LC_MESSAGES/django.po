@@ -6635,3 +6635,11 @@ msgstr "Letzte Statusänderung"
 
 msgid "Orders in the states chosen for rating mails appear here until their rating mail is sent."
 msgstr "Bestellungen in den für Bewertungsmails gewählten Status erscheinen hier, bis ihre Bewertungsmail gesendet ist."
+
+#, python-brace-format
+msgid "Test mails sent to shop notification emails. {failed} could not be sent."
+msgstr "Testmails wurden an die Benachrichtigungsadressen des Shops gesendet. {failed} konnten nicht gesendet werden."
+
+#, python-brace-format
+msgid "Rating mails sent to {sent} customers. {failed} could not be sent and stay due."
+msgstr "Bewertungsmails an {sent} Kunden versendet. {failed} konnten nicht gesendet werden und bleiben fällig."
