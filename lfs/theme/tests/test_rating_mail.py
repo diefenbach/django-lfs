@@ -157,5 +157,5 @@ def test_rating_mail_greets_the_customer_in_german(manager, settings):
     manager.post(reverse("lfs_send_rating_mails"), HTTP_ACCEPT_LANGUAGE="de")
 
     [message] = mail.outbox
-    assert "Sehr geehrte Frau/geehrter Herr Jane Doe," in message.body
-    assert "Sehr geehrte Frau/geehrter Herr Jane Doe," in message.alternatives[0][0]
+    assert "Sehr geehrte(r) Jane Doe," in message.body
+    assert "Sehr geehrte(r) Jane Doe," in message.alternatives[0][0]
