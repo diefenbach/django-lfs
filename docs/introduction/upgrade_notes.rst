@@ -32,6 +32,10 @@ Upgrading from 1.16.0 to 1.16.1
    such as ``{% url 'lfs_my_order' order.id %}`` in templates, keep working. ``lfs.catalog.views.set_filter`` lost
    its unused parameters ``min`` and ``max``. A subclass of ``DeliveryTimeBase`` that overrides ``_get_instance``
    names its parameters ``min_value``, ``max_value`` and ``unit``.
+#. If reviews are moderated, the mail about a new review links the review's page in the management (``manage_url``
+   in the template context). A theme with its own ``lfs/mail/review_added_mail.html`` or ``review_added_mail.txt``
+   shows the link only if it adds it, for example ``{% if not review.active %}<a href="{{ manage_url }}">{% trans
+   "Approve review" %}</a>{% endif %}``.
 #. A product with variants but no chosen default variant now shows its first deliverable active variant (by
    position, then name, then id), and its first active variant only if none is deliverable. Where the first variant
    is sold out, the product and category pages now show another variant and its price. Choose the default variant in

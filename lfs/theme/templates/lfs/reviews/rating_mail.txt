@@ -8,4 +8,6 @@
     {{ item.product_name }}: {{ site }}{% url 'reviews_add' content_type_id item.product_id %}
 {% endfor %}
 
+{% trans "Thank you in advance!" %}
+
 {% email_text_footer %}{% endautoescape %}

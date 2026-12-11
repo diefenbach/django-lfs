@@ -9,6 +9,10 @@ Added
 * Rating mails: the management page shows the shop's rating mail settings (delay, maximum age and the order states
   that get a mail) in a card ``Settings`` below ``Sending``, with a link to the shop preferences where they are
   changed.
+* Reviews: if reviews are moderated, the mail about a new review links the review's page in the management
+  (``Approve review``), where it is activated with ``Update``; the link only opens the page. Reviews that are
+  published at once get no link.
+* Rating mails: the mail thanks the customer in advance ("Thank you in advance!") below the list of products.
 * Products: the column ``Default`` of the variants tab offers ``None (first deliverable variant)``, which removes a
   chosen default variant again; before, a default variant could only be replaced by another one.
 * Products: the variants tab warns below ``Category variant`` when it is ``Default`` or ``Cheapest prices`` and the
@@ -30,6 +34,8 @@ Changed
 
 Fixed
 
+* Reviews: the text part of the mail about a new review links the product with the shop's domain; before, the link
+  had no domain.
 * Products with variants but no chosen default variant show their first deliverable active variant on the category
   and product pages; before, they showed the first active variant even when it was sold out, so the whole product
   looked not deliverable, with that variant's price, although other variants could be bought. If no variant is

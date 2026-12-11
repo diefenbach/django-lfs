@@ -35,7 +35,8 @@ The detail page of a review shows the reviewer, the product, the rating and the 
 Publish or hide a review
     Select ``Active`` ``Yes`` or ``No`` and click ``Update``. Only active reviews are displayed in the shop. Whether
     new reviews must be activated first depends on the setting ``REVIEWS_IS_MODERATED``; in that case the reviewer
-    was told by e-mail that the review appears after a check (see :ref:`reviews_concept`).
+    was told by e-mail that the review appears after a check (see :ref:`reviews_concept`). The mail about a new
+    review to the shop's notification addresses links this page (``Approve review``).
 
 Delete Review
     Deletes the review, after a confirmation.

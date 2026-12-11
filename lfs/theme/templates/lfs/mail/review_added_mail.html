@@ -41,4 +41,10 @@
         {% endif %}
     </div>
     {% endwith %}
+
+    {% if not review.active %}
+    <p style="margin:16px 0 0 0;">
+        <a href="{{ manage_url }}" style="color:{{ colors.primary }};font-weight:bold;">{% trans "Approve review" %}</a>
+    </p>
+    {% endif %}
 {% endblock %}
