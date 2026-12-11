@@ -294,8 +294,9 @@ saved together: changes take effect only when you click ``Save`` in the bar at t
 
 Local properties
     Properties that belong only to this product. Enter a name and click ``Add property``; the new property appears
-    marked ``New``, with its name to change. Add its options (comma separated) with ``Add option``. The properties of
-    the product's property groups (see ``Properties``) are offered as well.
+    marked ``New``, with its name to change. Add its options with ``Add option`` (or Enter), several at once separated
+    by semicolons (``S; M; L``); a name may contain a comma, such as ``1,2 m``. The properties of the product's
+    property groups (see ``Properties``) are offered as well.
 
     .. note::
 
