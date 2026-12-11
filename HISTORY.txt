@@ -4,6 +4,12 @@ HISTORY
 1.16.1 (unreleased)
 ===================
 
+Added
+
+* Rating mails: the management page shows the shop's rating mail settings (delay, maximum age and the order states
+  that get a mail) in a card ``Settings`` below ``Sending``, with a link to the shop preferences where they are
+  changed.
+
 Fixed
 
 * Rating mails: when the mail server refuses some of the mails (for example once the provider's limit of outgoing

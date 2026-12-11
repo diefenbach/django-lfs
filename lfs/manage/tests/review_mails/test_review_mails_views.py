@@ -24,7 +24,7 @@ from lfs.catalog.models import Product
 from lfs.core.utils import get_default_shop
 from lfs.marketing.models import OrderRatingMail
 from lfs.order.models import Order, OrderItem
-from lfs.order.settings import CLOSED, SUBMITTED
+from lfs.order.settings import CLOSED, SENT, SUBMITTED
 
 pytestmark = pytest.mark.django_db
 
@@ -387,3 +387,40 @@ def test_the_list_sent_in_place_loads_its_next_orders_from_the_page_not_from_the
     url = re.search(r'data-load-more="next" href="([^"]*)"', html).group(1).replace("&amp;", "&")
     assert url.startswith(PAGE + "?")
     assert len(manager.get(url, HTTP_HX_REQUEST="true").context["page"]) == 1
+
+
+def settings_card(html: str) -> str:
+    """Return the text of the settings card in the aside, tags removed and spaces collapsed."""
+    card = html.split('id="rating-mail-settings"')[1].split("</aside>")[0]
+    return " ".join(re.sub(r"<[^>]+>", " ", card).split())
+
+
+def test_the_page_shows_the_shops_rating_mail_settings_and_links_to_where_they_are_changed(manager):
+    shop = get_default_shop()
+    shop.rating_mail_delay, shop.rating_mail_max_age, shop.rating_mail_states = 21, 42, [CLOSED, SENT]
+    shop.save()
+
+    html = manager.get(reverse("lfs_manage_rating_mails")).content.decode()
+
+    card = settings_card(html)
+    assert "Delay 21 days after the change of state" in card
+    assert "Maximum age 42 days" in card
+    assert "Order states Sent, Closed" in card
+    link = re.search(
+        r'href="([^"]+)"[^>]*>\s*(?:<[^>]+>\s*)*Change settings', html.split('id="rating-mail-settings"')[1]
+    )
+    path, anchor = link.group(1).split("#")
+    assert path == reverse("lfs_manage_shop_data")
+    target = manager.get(path).content.decode().split(f'id="{anchor}"')[1]  # the section the link jumps to
+    assert 'name="rating_mail_delay"' in target.split("lfs-form-section")[1]  # up to the next section
+
+
+def test_the_settings_card_says_that_no_mails_are_sent_without_order_states(manager):
+    shop = get_default_shop()
+    shop.rating_mail_delay, shop.rating_mail_states = 1, []
+    shop.save()
+
+    card = settings_card(manager.get(reverse("lfs_manage_rating_mails")).content.decode())
+
+    assert "Delay 1 day after the change of state" in card
+    assert "Order states none, no mails are sent" in card

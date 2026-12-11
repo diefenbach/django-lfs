@@ -17,6 +17,7 @@ from lfs.manage.load_on_scroll import LoadOnScrollMixin, get_page
 from lfs.marketing.models import OrderRatingMail
 from lfs.marketing.utils import get_orders_waiting_for_rating_mail
 from lfs.order.models import Order
+from lfs.order.settings import ORDER_STATES
 
 from .services import RatingMailService
 
@@ -58,7 +59,8 @@ class RatingMailManageView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateV
     def get_context_data(self, **kwargs: object) -> dict[str, object]:
         """Adds the open ``tab``, the requested page of its list as ``page`` (the sent mails, or the orders waiting
         for a mail, due or not yet), the number of due orders (for the send button) as ``due_count``, and ``now``,
-        which tells the due orders from the others."""
+        which tells the due orders from the others; for the settings card the ``shop`` and the names of its
+        ``rating_mail_states`` as ``rating_mail_state_names``."""
         context = super().get_context_data(**kwargs)
         service = RatingMailService(request=self.request)
         context["tab"] = self.tab
@@ -66,6 +68,10 @@ class RatingMailManageView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateV
         waiting = sent_rating_mails() if self.tab == "sent" else get_orders_waiting_for_rating_mail(service.shop)
         context["page"] = get_page(self.request, waiting, 50)
         context["now"] = timezone.now()
+        context["shop"] = service.shop
+        context["rating_mail_state_names"] = [
+            str(name) for state, name in ORDER_STATES if state in service.shop.rating_mail_states
+        ]
         sent = self.request.session.pop(SENT_SESSION_KEY, None)
         if sent is not None:
             context["display_orders_sent"] = True

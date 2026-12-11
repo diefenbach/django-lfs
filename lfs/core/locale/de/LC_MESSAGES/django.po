@@ -6643,3 +6643,33 @@ msgstr "Testmails wurden an die Benachrichtigungsadressen des Shops gesendet. {f
 #, python-brace-format
 msgid "Rating mails sent to {sent} customers. {failed} could not be sent and stay due."
 msgstr "Bewertungsmails an {sent} Kunden versendet. {failed} konnten nicht gesendet werden und bleiben fällig."
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "Delay"
+msgstr "Wartezeit"
+
+#, python-format
+msgid "%(days)s day after the change of state"
+msgid_plural "%(days)s days after the change of state"
+msgstr[0] "%(days)s Tag nach der Statusänderung"
+msgstr[1] "%(days)s Tage nach der Statusänderung"
+
+msgid "Maximum age"
+msgstr "Höchstalter"
+
+#, python-format
+msgid "%(days)s day"
+msgid_plural "%(days)s days"
+msgstr[0] "%(days)s Tag"
+msgstr[1] "%(days)s Tage"
+
+msgid "Order states"
+msgstr "Bestellstatus"
+
+msgid "none, no mails are sent"
+msgstr "keiner, es werden keine Mails gesendet"
+
+msgid "Change settings"
+msgstr "Einstellungen ändern"
