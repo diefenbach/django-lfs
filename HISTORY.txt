@@ -1,6 +1,14 @@
 HISTORY
 =======
 
+1.17.1 (unreleased)
+===================
+
+Fixed
+
+* Default theme: the account menu links to the management for every user who may manage the shop (permission
+  ``core.manage_shop``), such as a shop manager who is no superuser; before, only superusers got the link.
+
 1.17.0 (2026-12-11)
 ===================
 
