@@ -42,6 +42,9 @@ Fixed
 * A product with variants whose variants are all inactive is treated as inactive: it is no longer listed in
   categories, the search, on manufacturer pages and in product portlets, and its page is not found (except for
   superusers); before, it was shown with empty selections and an "Add to cart" button that failed (#98).
+* Search on PostgreSQL: a migration creates the extension ``unaccent``, which the search uses with
+  ``django.contrib.postgres``; on a new database the search failed with "function unaccent(character varying) does
+  not exist".
 
 1.16.0 (2026-12-10)
 ===================
