@@ -6685,3 +6685,19 @@ msgstr "keiner, es werden keine Mails gesendet"
 
 msgid "Change settings"
 msgstr "Einstellungen ändern"
+
+#: manage/templates/manage/products/tabs/_variants.html:118
+#, python-format
+msgid ""
+"The default variant “%(name)s” is not deliverable, so category pages and "
+"the product page show the product as not deliverable. Choose “None (first "
+"deliverable variant)” or another variant in the column “Default”."
+msgstr ""
+"Die Standardvariante „%(name)s“ ist nicht lieferbar, deshalb zeigen "
+"Kategorieseiten und die Produktseite das Produkt als nicht lieferbar. Wählen "
+"Sie in der Spalte „Standard“ „Keine (erste lieferbare Variante)“ oder eine "
+"andere Variante."
+
+#: manage/templates/manage/products/tabs/_variants.html:94
+msgid "None (first deliverable variant)"
+msgstr "Keine (erste lieferbare Variante)"

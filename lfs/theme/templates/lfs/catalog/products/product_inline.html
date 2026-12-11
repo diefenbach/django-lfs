@@ -175,7 +175,7 @@
                         {% shipping product %}
                     </div>
                     <div class="col-6 text-end">
-                        {% average_for_instance product %}
+                        {% average_for_instance product.get_parent %}
                     </div>
                 </div>
                 {# Prices #}
@@ -468,7 +468,7 @@
             {% endif %}
             <div class="tab-pane " id="reviews" role="tabpanel" aria-labelledby="reviews-tab">
                 <div class="reviews-tab">
-                    {% reviews_for_instance product %}
+                    {% reviews_for_instance product.get_parent %}
                 </div>
             </div>
             {% if product.get_static_block %}

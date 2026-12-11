@@ -827,11 +827,11 @@ class Product(models.Model):
         """
         return "product"
 
-    def get_average_rating(self):
-        """
-        Returns the average rating of the product.
-        """
-        return reviews_utils.get_average_for_instance(self)
+    def get_average_rating(self) -> tuple[float | None, int]:
+        """Return the average score and the number of active reviews of the product.
+
+        Reviews of a product with variants belong to the parent, so a variant returns its parent's rating."""
+        return reviews_utils.get_average_for_instance(self.get_parent())
 
     def decrease_stock_amount(self, amount):
         """
@@ -1775,9 +1775,11 @@ class Product(models.Model):
         Returns the default variant, which is supposed to be displayed within
         the product view.
 
-        This is either the selected variant or the first active variant by its position (``variant_position``), then
-        its name, then its id. Variants often have no name of their own, so ordering by name alone (the model's
-        default) left the choice to the database. If the product has no active variants it is None.
+        This is either the selected variant or the first of ``_variants_to_show``: the first active variant that is
+        deliverable, or the first active one if none is. If the product has no active variants it is None.
+
+        The result is cached; saving a product clears the cache (``lfs.caching.listeners``), so the default follows
+        when an order or a manager changes a variant's stock.
         """
         cache_key = "%s-default-variant-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, self.id)
         default_variant = cache.get(cache_key)
@@ -1788,13 +1790,24 @@ class Product(models.Model):
         if self.default_variant is not None:
             default_variant = self.default_variant
         elif self.is_product_with_variants():
-            try:
-                default_variant = self.variants.filter(active=True).order_by("variant_position", "name", "id")[0]
-            except IndexError:
+            variants = self._variants_to_show()
+            if not variants:
                 return None
+            default_variant = variants[0]
 
         cache.set(cache_key, default_variant)
         return default_variant
+
+    def _variants_to_show(self) -> list["Product"]:
+        """The active variants the shop chooses from when it shows the product (default variant, cheapest variant,
+        cheapest prices): the deliverable ones (``is_deliverable``), or all active ones if none is deliverable, so
+        that a sold-out variant neither is shown nor sets the price while another one can be bought.
+
+        They are ordered by position (``variant_position``), then name, then id. Variants often have no name of their
+        own, so ordering by name alone (the model's default) left the choice to the database.
+        """
+        variants = list(self.variants.filter(active=True).order_by("variant_position", "name", "id"))
+        return [variant for variant in variants if variant.is_deliverable()] or variants
 
     def get_variant_for_category(self, request):
         """
@@ -1822,11 +1835,11 @@ class Product(models.Model):
 
     def get_cheapest_variant(self, request):
         """
-        Returns the cheapest variant by gross price.
+        Returns the cheapest variant by gross price among ``_variants_to_show`` (the deliverable ones, if any).
         """
         cheapest_variant = None
         min_price = None
-        for variant in Product.objects.filter(parent=self, active=True):
+        for variant in self._variants_to_show():
             price = variant.get_price_gross(request)
             if price == 0:
                 continue
@@ -1838,11 +1851,11 @@ class Product(models.Model):
 
     def get_cheapest_variant_by_base_price(self, request):
         """
-        Returns the cheapest variant by base gross price.
+        Returns the cheapest variant by base gross price among ``_variants_to_show`` (the deliverable ones, if any).
         """
         cheapest_variant = None
         min_price = None
-        for variant in Product.objects.filter(parent=self, active=True):
+        for variant in self._variants_to_show():
             price = variant.get_base_price_gross(request, amount=sys.maxsize)
             if price == 0:
                 continue
@@ -1875,27 +1888,28 @@ class Product(models.Model):
         }
 
     def get_cheapest_price(self, request, price: str) -> "CheapestPrice":
-        """Return the cheapest ``price`` of the product's active variants and whether they have different ones.
+        """Return the cheapest ``price`` of the product's variants and whether they have different ones.
 
+        Only ``_variants_to_show`` count: the deliverable active variants, or all active ones if none is deliverable.
         ``price`` names a price of the variants, such as ``price_gross`` for ``get_price_gross``. The prices are
         compared to the cent; without active variants the price is 0.
         """
         prices = {
             float("%.2f" % getattr(variant, f"get_{price}")(request, amount=sys.maxsize))
-            for variant in Product.objects.filter(parent=self, active=True)
+            for variant in self._variants_to_show()
         }
         return {"price": min(prices, default=0), "starting_from": len(prices) > 1}
 
     def get_cheapest_standard_price_gross(self, request):
-        """Return the cheapest gross standard price of the active variants, see ``get_cheapest_price``."""
+        """Return the cheapest gross standard price of the variants, see ``get_cheapest_price``."""
         return self.get_cheapest_price(request, "standard_price_gross")
 
     def get_cheapest_price_gross(self, request):
-        """Return the cheapest gross price of the active variants, see ``get_cheapest_price``."""
+        """Return the cheapest gross price of the variants, see ``get_cheapest_price``."""
         return self.get_cheapest_price(request, "price_gross")
 
     def get_cheapest_base_price_gross(self, request):
-        """Return the cheapest gross base price of the active variants, see ``get_cheapest_price``."""
+        """Return the cheapest gross base price of the variants, see ``get_cheapest_price``."""
         return self.get_cheapest_price(request, "base_price_gross")
 
     def get_static_block(self):

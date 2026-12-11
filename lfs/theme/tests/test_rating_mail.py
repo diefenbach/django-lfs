@@ -159,3 +159,22 @@ def test_rating_mail_greets_the_customer_in_german(manager, settings):
     [message] = mail.outbox
     assert "Sehr geehrte(r) Jane Doe," in message.body
     assert "Sehr geehrte(r) Jane Doe," in message.alternatives[0][0]
+
+
+@pytest.mark.parametrize(
+    "language, thanks",
+    [("en", "Thank you in advance!"), ("de", "Vielen Dank im Voraus!")],
+)
+def test_rating_mail_thanks_the_customer_in_advance_below_the_products(manager, settings, language, thanks):
+    settings.LANGUAGE_CODE = language
+    lamp = Product.objects.create(name="Lamp", slug="lamp")
+    closed_order(lamp)
+
+    manager.post(reverse("lfs_send_rating_mails"))
+
+    [message] = mail.outbox
+    link = reverse("reviews_add", args=[ContentType.objects.get_for_model(Product).id, lamp.id])
+    html = message.alternatives[0][0]
+    for part in (message.body, html):
+        assert thanks in part
+        assert part.index(link) < part.index(thanks)

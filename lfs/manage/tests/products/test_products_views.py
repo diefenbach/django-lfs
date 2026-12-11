@@ -872,6 +872,31 @@ class TestVariantsTab:
         assert product.default_variant_id == stored.id
         assert messages_of(response) == ["Variants have been saved."]
 
+    def test_saving_none_removes_the_chosen_default_variant(self, manager, product):
+        """The radio "None" in the column Default posts an empty value: the shop then shows the first deliverable
+        variant again."""
+        stored = variant(product, "variant")
+        self.save(manager, product, {"variant": stored.id, "default_variant": str(stored.id)})
+        product.refresh_from_db()
+        assert product.default_variant_id == stored.id
+
+        self.save(manager, product, {"variant": stored.id, "default_variant": ""})
+
+        product.refresh_from_db()
+        assert product.default_variant_id is None
+
+    def test_none_is_offered_in_the_default_column_and_checked_without_a_default_variant(self, manager, product):
+        stored = variant(product, "variant")
+        none_radio = r'<input type="radio"[^>]*name="default_variant" value=""[^>]*>'
+
+        unchosen = re.search(none_radio, manager.get(url("variants", product)).content.decode())
+        product.default_variant = stored
+        product.save()
+        chosen = re.search(none_radio, manager.get(url("variants", product)).content.decode())
+
+        assert "checked" in unchosen[0]
+        assert "checked" not in chosen[0]
+
     def test_saving_stores_the_display_type_and_the_category_variant(self, manager, product):
         stored = variant(product, "variant")
 
