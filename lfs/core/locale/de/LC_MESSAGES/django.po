@@ -4619,8 +4619,8 @@ msgstr "Name der Eigenschaft"
 
 #: manage/templates/manage/products/tabs/_variants_local_property.html:44
 #: manage/templates/manage/products/tabs/_variants_local_property.html:45
-msgid "Comma separated option names"
-msgstr "Optionsnamen, durch Komma getrennt"
+msgid "Option names, separated by semicolons"
+msgstr "Optionsnamen, durch Semikolon getrennt"
 
 #: manage/templates/manage/products/tabs/_variants_local_property.html:46
 msgid "Add option"

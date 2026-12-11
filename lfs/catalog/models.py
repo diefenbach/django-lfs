@@ -361,7 +361,7 @@ class Category(models.Model):
         if products is not None:
             return products
 
-        products = self.products.filter(active=True).exclude(sub_type=VARIANT)
+        products = self.products.filter(Product.active_q()).exclude(sub_type=VARIANT)
         cache.set(cache_key, products)
 
         return products
@@ -401,7 +401,7 @@ class Category(models.Model):
 
         products = (
             lfs.catalog.models.Product.objects.distinct()
-            .filter(active=True, categories__in=categories)
+            .filter(Product.active_q(), categories__in=categories)
             .exclude(sub_type=VARIANT)
             .distinct()
         )
@@ -445,6 +445,13 @@ class Category(models.Model):
         if self.get_template_name().startswith(CAT_CATEGORY_PATH):
             return CONTENT_CATEGORIES
         return CONTENT_PRODUCTS
+
+
+class CheapestPrice(TypedDict):
+    """The cheapest price of a product's variants, and whether the variants have different prices ("from")."""
+
+    price: float
+    starting_from: bool
 
 
 class DisplayedProperty(TypedDict):
@@ -1867,64 +1874,29 @@ class Product(models.Model):
             "starting_from": len(prices) > 1,
         }
 
-    def get_cheapest_standard_price_gross(self, request):
-        """
-        Returns the min price and min base price as dict.
-        """
-        prices = []
-        for variant in Product.objects.filter(parent=self, active=True):
-            price = variant.get_standard_price_gross(request, amount=sys.maxsize)
-            if price not in prices:
-                prices.append(price)
+    def get_cheapest_price(self, request, price: str) -> "CheapestPrice":
+        """Return the cheapest ``price`` of the product's active variants and whether they have different ones.
 
-        try:
-            price = min(prices)
-        except ValueError:
-            price = 0
-
-        return {
-            "price": price,
-            "starting_from": len(prices) > 1,
+        ``price`` names a price of the variants, such as ``price_gross`` for ``get_price_gross``. The prices are
+        compared to the cent; without active variants the price is 0.
+        """
+        prices = {
+            float("%.2f" % getattr(variant, f"get_{price}")(request, amount=sys.maxsize))
+            for variant in Product.objects.filter(parent=self, active=True)
         }
+        return {"price": min(prices, default=0), "starting_from": len(prices) > 1}
+
+    def get_cheapest_standard_price_gross(self, request):
+        """Return the cheapest gross standard price of the active variants, see ``get_cheapest_price``."""
+        return self.get_cheapest_price(request, "standard_price_gross")
 
     def get_cheapest_price_gross(self, request):
-        """
-        Returns the min price and min base price as dict.
-        """
-        prices = []
-        for variant in Product.objects.filter(parent=self, active=True):
-            price = variant.get_price_gross(request, amount=sys.maxsize)
-            if price not in prices:
-                prices.append(price)
-
-        try:
-            price = min(prices)
-        except ValueError:
-            price = 0
-
-        return {
-            "price": price,
-            "starting_from": len(prices) > 1,
-        }
+        """Return the cheapest gross price of the active variants, see ``get_cheapest_price``."""
+        return self.get_cheapest_price(request, "price_gross")
 
     def get_cheapest_base_price_gross(self, request):
-        """
-        Returns the min price and min base price as dict.
-        """
-        prices = []
-        for variant in Product.objects.filter(parent=self, active=True):
-            price = float("%.2f" % variant.get_base_price_gross(request, amount=sys.maxsize))
-            if price not in prices:
-                prices.append(price)
-        try:
-            price = min(prices)
-        except ValueError:
-            price = 0
-
-        return {
-            "price": price,
-            "starting_from": len(prices) > 1,
-        }
+        """Return the cheapest gross base price of the active variants, see ``get_cheapest_price``."""
+        return self.get_cheapest_price(request, "base_price_gross")
 
     def get_static_block(self):
         """
@@ -2106,13 +2078,34 @@ class Product(models.Model):
 
         A variant is active only while its parent is active and still a product with variants: when the manager
         changes the parent's type, its variants stay stored but are no longer part of the shop. A variant whose parent
-        no longer exists is not active.
+        no longer exists is not active. A product with variants is active only while one of its variants is.
         """
         if self.is_variant():
             parent = self.parent
             return self.active and parent is not None and parent.active and parent.is_product_with_variants()
-        else:
-            return self.active
+        if self.is_product_with_variants():
+            if not self.active:
+                return False
+            # Lists annotate it (see ``active_variant_exists``), so that their rows need no query each.
+            annotated = self.__dict__.get("has_an_active_variant")
+            if annotated is not None:
+                return annotated
+            return self.variants.filter(active=True).exists()
+        return self.active
+
+    @staticmethod
+    def active_variant_exists() -> models.Exists:
+        """The database expression whether a product has an active variant; annotated as ``has_an_active_variant``,
+        ``is_active`` uses it instead of a query."""
+        return models.Exists(Product.objects.filter(parent=models.OuterRef("pk"), active=True))
+
+    @staticmethod
+    def active_q() -> models.Q:
+        """The filter for products that are not variants and that ``is_active`` calls active, for filtering in the
+        database: active, and a product with variants only with an active variant (#98). Keep both rules in step."""
+        return models.Q(active=True) & (
+            ~models.Q(sub_type=PRODUCT_WITH_VARIANTS) | models.Q(Product.active_variant_exists())
+        )
 
     def is_deliverable(self):
         """

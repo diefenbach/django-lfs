@@ -7,6 +7,14 @@ Upgrade notes
 This page describes the changes you should know about when upgrading LFS to a newer version. The full list of
 changes is in the :doc:`release_notes`.
 
+Upgrading from 1.16.0 to 1.16.1
+===============================
+
+#. On PostgreSQL ``migrate`` creates the extension ``unaccent``, which the search uses when ``django.contrib.postgres``
+   is installed (migration ``search.0001_unaccent_extension``); a database that has it already is left as it is, and
+   other databases need nothing. If the database user may not create extensions, the migration fails: let a database
+   administrator run ``CREATE EXTENSION unaccent;`` in the shop's database, then run ``migrate`` again.
+
 Upgrading from 1.14.0 to 1.15.0
 ===============================
 

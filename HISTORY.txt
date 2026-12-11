@@ -30,6 +30,21 @@ Fixed
   management, when the portlet is added or edited; before, its dialog showed the raw HTML in a plain text field. The
   editor comes back each time the dialog is opened again, and its dialogs (link, source code) take input inside the
   portlet dialog.
+* Products: an option of a local property on the variants tab may contain a comma, such as ``1,2 m``; before, it
+  was split into the options ``1`` and ``2 m``. Several options entered at once are separated by semicolons
+  (``S; M; L``) instead of commas (#140).
+* Orders: the total of an order always matches its items, also when the customer changes the cart in another tab
+  while the order is placed; before, the order could keep the total of the old cart with the items of the changed
+  one (#201).
+* Category pages show a price that excludes tax (price calculator ``Price excludes tax``) without tax, like the
+  product page and the portlets, also as the cheapest price of a product's variants; before, they added the
+  customer's tax and still said "exc. VAT" (#194).
+* A product with variants whose variants are all inactive is treated as inactive: it is no longer listed in
+  categories, the search, on manufacturer pages and in product portlets, and its page is not found (except for
+  superusers); before, it was shown with empty selections and an "Add to cart" button that failed (#98).
+* Search on PostgreSQL: a migration creates the extension ``unaccent``, which the search uses with
+  ``django.contrib.postgres``; on a new database the search failed with "function unaccent(character varying) does
+  not exist".
 
 1.16.0 (2026-12-10)
 ===================

@@ -567,7 +567,7 @@ def get_filtered_products_for_category(category, filters, price_filter, sorting,
         if category.show_all_products:
             categories.extend(category.get_all_children())
         products = lfs.catalog.models.Product.objects.filter(
-            active=True,
+            lfs.catalog.models.Product.active_q(),
             categories__in=categories,
             sub_type__in=[STANDARD_PRODUCT, PRODUCT_WITH_VARIANTS, CONFIGURABLE_PRODUCT],
         ).distinct()

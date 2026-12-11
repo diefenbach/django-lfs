@@ -80,7 +80,8 @@ Data tab
    :alt: The Data tab of a product, with the product list on the left
 
 Active
-    Only active products are displayed to customers, can be found, and can be bought.
+    Only active products are displayed to customers, can be found, and can be bought. A product with variants also
+    needs at least one active variant; without one it is treated as inactive, and the product list marks it so.
 
 Type
     The :ref:`type of the product <product_types_label>`: ``Standard``, ``Product with variants`` or
@@ -294,8 +295,9 @@ saved together: changes take effect only when you click ``Save`` in the bar at t
 
 Local properties
     Properties that belong only to this product. Enter a name and click ``Add property``; the new property appears
-    marked ``New``, with its name to change. Add its options (comma separated) with ``Add option``. The properties of
-    the product's property groups (see ``Properties``) are offered as well.
+    marked ``New``, with its name to change. Add its options with ``Add option`` (or Enter), several at once separated
+    by semicolons (``S; M; L``); a name may contain a comma, such as ``1,2 m``. The properties of the product's
+    property groups (see ``Properties``) are offered as well.
 
     .. note::
 
