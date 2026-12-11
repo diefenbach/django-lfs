@@ -33,7 +33,7 @@ management interface for the daily work in a shop. Prices, taxes, shipping and
 payment follow configurable rules instead of code changes in the core.
 
 * Open source since 2009, more than 3,000 commits, BSD licensed
-* In production in several B2B and B2C shops
+* In production in several online shops
 * Actively developed: runs on Django 5.2 LTS and Python 3.12+, with more than
   500 commits since 2025
 
