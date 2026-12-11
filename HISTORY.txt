@@ -1,6 +1,13 @@
 HISTORY
 =======
 
+1.16.1 (unreleased)
+===================
+
+Fixed
+
+* The rating mail greets the customer by name ("Dear <first name> <last name>,") like the shop's other mails.
+
 1.16.0 (2026-12-10)
 ===================
 
