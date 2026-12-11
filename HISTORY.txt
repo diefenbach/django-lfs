@@ -21,6 +21,8 @@ Fixed
   mails is reached), the management page now says, as a warning, how many mails were sent and how many could not be
   sent and stay due; before, it only named the mails sent. A test run says how many test mails could not be sent.
 * The rating mail greets the customer by name ("Dear <first name> <last name>,") like the shop's other mails.
+* Vouchers with an empty limit, which count as unlimited, can be redeemed again; before, the order was refused
+  with "The voucher has been used up meanwhile".
 
 1.16.0 (2026-12-10)
 ===================
