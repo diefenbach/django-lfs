@@ -112,10 +112,10 @@ of "Add variants" belong to the empty form #add-variants-form, so they are not p
             <div class="col-md-6">
                 <label class="form-label" for="{{ category_variant_form.category_variant.id_for_label }}">{% trans "Category variant" %}</label>
                 {{ category_variant_form.category_variant }}
-                {% if default_variant_missing %}
+                {% if undeliverable_default_variant %}
                     <div class="alert alert-warning mt-2 mb-0">
                         <i class="bi bi-exclamation-triangle me-2" aria-hidden="true"></i>
-                        {% trans "No default variant is chosen. Category pages and the product page show the first deliverable variant, or the first active one if none is deliverable. Choose one in the column “Default” to show a particular variant." %}
+                        {% blocktrans with name=undeliverable_default_variant.get_name|default:undeliverable_default_variant.slug %}The default variant “{{ name }}” is not deliverable, so category pages and the product page show the product as not deliverable. Choose “None (first deliverable variant)” or another variant in the column “Default”.{% endblocktrans %}
                     </div>
                 {% endif %}
             </div>

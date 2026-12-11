@@ -772,6 +772,18 @@ def _property_columns(
     return properties
 
 
+def _undeliverable_default_variant(product: Product) -> Product | None:
+    """The chosen default variant if it is not deliverable while category pages show the default variant (``Default``,
+    which an unset category variant shows as, or ``Cheapest prices``, which shows its name, image and
+    deliverability): the shop then shows the product as not deliverable. Otherwise None."""
+    variant = product.default_variant
+    if product.category_variant not in (CATEGORY_VARIANT_DEFAULT, None, CATEGORY_VARIANT_CHEAPEST_PRICES):
+        return None
+    if variant is None or variant.is_deliverable():
+        return None
+    return variant
+
+
 class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView):
     """The variants tab of a product: its variants, the properties they vary by, and its local properties."""
 
@@ -1139,12 +1151,7 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
             {
                 "variants": variants,
                 "default_variant_id": product.default_variant_id,
-                # Category pages show the default variant (None shows as Default in the select; Cheapest prices
-                # shows its name, image and deliverability), but none is chosen while there are active variants.
-                "default_variant_missing": product.category_variant
-                in (CATEGORY_VARIANT_DEFAULT, None, CATEGORY_VARIANT_CHEAPEST_PRICES)
-                and product.default_variant_id is None
-                and product.variants.filter(active=True).exists(),
+                "undeliverable_default_variant": _undeliverable_default_variant(product),
                 "all_properties": props_dicts,
                 "local_properties": product.get_local_properties(),
                 "display_type_form": DisplayTypeForm(instance=product),

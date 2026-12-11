@@ -333,9 +333,10 @@ Variants list
 Category variant
     Which variant the category overviews display: ``Default`` (the default variant), ``Cheapest price``,
     ``Cheapest base price``, ``Cheapest prices`` (cheapest price and cheapest base price), or a selected variant.
-    With ``Default`` and ``Cheapest prices`` (which shows the default variant's name and image) choose a default
-    variant as well (column ``Default`` of the variants list); until you do, a warning below the field says that the
-    shop shows the first deliverable variant. The warning follows the saved settings.
+    With ``Default`` and ``Cheapest prices`` (which shows the default variant's name and image) a warning below the
+    field says when the chosen default variant is not deliverable: the shop then shows the product as not
+    deliverable. Choose ``None (first deliverable variant)`` or another variant in the column ``Default``. The
+    warning follows the saved settings.
 
     All settings look only at the deliverable variants: a sold-out variant is neither shown nor counted for the
     cheapest price or base price while another variant can be bought. If no variant is deliverable, all active
