@@ -70,7 +70,7 @@
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end">
                             <li><a class="dropdown-item" href="{% url 'lfs_my_account' %}">{% trans 'My account' %}</a></li>
-                            {% if user.is_superuser %}
+                            {% if perms.core.manage_shop %}
                                 <li>
                                     {% if category %}
                                         <a class="dropdown-item" href="{% url 'lfs_manage_category' category.id %}">{% trans 'Manage' %}</a>
