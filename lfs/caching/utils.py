@@ -56,17 +56,17 @@ def lfs_get_object(
     """
     queryset = _get_queryset(klass)
     cache_key = object_cache_key(queryset.model, **kwargs)
-    object = cache.get(cache_key)
-    if object is not None:
-        return object
+    obj = cache.get(cache_key)
+    if obj is not None:
+        return obj
 
     try:
-        object = queryset.get(**kwargs)
+        obj = queryset.get(**kwargs)
     except (queryset.model.DoesNotExist, ValueError):
         return None
     else:
-        cache.set(cache_key, object)
-        return object
+        cache.set(cache_key, obj)
+        return obj
 
 
 def lfs_get_object_or_404(
@@ -75,11 +75,11 @@ def lfs_get_object_or_404(
     """
     Like ``lfs_get_object``, but raises Http404 if no object matches (also for a value the field cannot take).
     """
-    object = lfs_get_object(klass, **kwargs)
-    if object is None:
+    obj = lfs_get_object(klass, **kwargs)
+    if obj is None:
         model = _get_queryset(klass).model
         raise Http404("No %s matches the given query." % model._meta.object_name)
-    return object
+    return obj
 
 
 def clear_cache() -> None:

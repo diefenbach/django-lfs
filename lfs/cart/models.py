@@ -380,14 +380,14 @@ class CartItem(models.Model):
                 # Only properties of the product count: a cart item stored before add_to_cart checked them may hold
                 # a property of another product.
                 configurable_property_keys = self.product.get_configurable_property_keys()
-                for property in self.properties.all():
-                    property_key = (str(property.property_group_id or 0), str(property.property_id))
+                for cart_property in self.properties.all():
+                    property_key = (str(cart_property.property_group_id or 0), str(cart_property.property_id))
                     if property_key not in configurable_property_keys:
                         continue
-                    if property.property.is_select_field:
+                    if cart_property.property.is_select_field:
                         try:
                             option = PropertyOption.objects.get(
-                                pk=int(float(property.value)), property=property.property
+                                pk=int(float(cart_property.value)), property=cart_property.property
                             )
                         except (PropertyOption.DoesNotExist, AttributeError, ValueError):
                             pass

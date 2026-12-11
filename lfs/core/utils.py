@@ -170,8 +170,8 @@ def getLOL(objects, objects_per_row=3):
     """
     result = []
     row = []
-    for i, object in enumerate(objects):
-        row.append(object)
+    for i, obj in enumerate(objects):
+        row.append(obj)
         if (i + 1) % objects_per_row == 0:
             result.append(row)
             row = []

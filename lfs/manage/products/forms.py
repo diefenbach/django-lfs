@@ -287,7 +287,7 @@ class ProductDataForm(CheckboxClassMixin, forms.ModelForm):
 
         self.fields["sub_type"].choices = PRODUCT_TYPE_FORM_CHOICES
         self.fields["sub_type"].label = pgettext_lazy("Product", "Type")
-        choices = [(ord, d["name"]) for (ord, d) in enumerate(PRODUCT_TEMPLATES)]
+        choices = [(index, d["name"]) for (index, d) in enumerate(PRODUCT_TEMPLATES)]
         self.fields["template"].widget = forms.Select(choices=choices)
         setup_static_block_field(
             self, "static_block", reverse("lfs_manage_product_data", kwargs={"id": self.instance.pk})
