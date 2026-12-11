@@ -28,7 +28,9 @@ Upgrading from 1.16.0 to 1.16.1
 #. A product with variants but no chosen default variant now shows its first deliverable active variant (by
    position, then name, then id), and its first active variant only if none is deliverable. Where the first variant
    is sold out, the product and category pages now show another variant and its price. Choose the default variant in
-   the management where a particular one should be shown anyway.
+   the management where a particular one should be shown anyway. Likewise the category variant settings ``Cheapest
+   price``, ``Cheapest base price`` and ``Cheapest prices`` skip sold-out variants, so the price shown on category
+   pages can rise where the cheapest variant is sold out.
 
 Upgrading from 1.14.0 to 1.15.0
 ===============================

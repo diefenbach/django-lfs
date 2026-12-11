@@ -326,8 +326,8 @@ Variants list
     (the variant preselected on the product page). Without a default variant the shop shows the first active
     variant in the list that is deliverable, and the first active one if none is; so a sold-out first variant does
     not make the product look not deliverable. A default variant you check is shown even when it is sold out. The
-    checkbox in a column heading checks or unchecks the column for all variants. Every other field of a variant is changed on its own page (the pencil); the arrow opens the
-    variant in the shop.
+    checkbox in a column heading checks or unchecks the column for all variants. Every other field of a variant is
+    changed on its own page (the pencil); the arrow opens the variant in the shop.
 
 Category variant
     Which variant the category overviews display: ``Default`` (the default variant), ``Cheapest price``,
@@ -335,6 +335,10 @@ Category variant
     With ``Default`` and ``Cheapest prices`` (which shows the default variant's name and image) choose a default
     variant as well (column ``Default`` of the variants list); until you do, a warning below the field says that the
     shop shows the first deliverable variant. The warning follows the saved settings.
+
+    All settings look only at the deliverable variants: a sold-out variant is neither shown nor counted for the
+    cheapest price or base price while another variant can be bought. If no variant is deliverable, all active
+    variants count.
 
 Display type
     How the product page offers the variants: ``List`` shows all variants in a list, ``Select`` shows a select box
