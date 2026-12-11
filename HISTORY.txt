@@ -21,6 +21,10 @@ Fixed
   mails is reached), the management page now says, as a warning, how many mails were sent and how many could not be
   sent and stay due; before, it only named the mails sent. A test run says how many test mails could not be sent.
 * The rating mail greets the customer by name ("Dear <first name> <last name>,") like the shop's other mails.
+* Portlets: the text of a text portlet is written in the text editor (TinyMCE), like the other texts of the
+  management, when the portlet is added or edited; before, its dialog showed the raw HTML in a plain text field. The
+  editor comes back each time the dialog is opened again, and its dialogs (link, source code) take input inside the
+  portlet dialog.
 
 1.16.0 (2026-12-10)
 ===================
