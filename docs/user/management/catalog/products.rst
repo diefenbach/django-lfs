@@ -80,7 +80,8 @@ Data tab
    :alt: The Data tab of a product, with the product list on the left
 
 Active
-    Only active products are displayed to customers, can be found, and can be bought.
+    Only active products are displayed to customers, can be found, and can be bought. A product with variants also
+    needs at least one active variant; without one it is treated as inactive, and the product list marks it so.
 
 Type
     The :ref:`type of the product <product_types_label>`: ``Standard``, ``Product with variants`` or

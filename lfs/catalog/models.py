@@ -361,7 +361,7 @@ class Category(models.Model):
         if products is not None:
             return products
 
-        products = self.products.filter(active=True).exclude(sub_type=VARIANT)
+        products = self.products.filter(Product.active_q()).exclude(sub_type=VARIANT)
         cache.set(cache_key, products)
 
         return products
@@ -401,7 +401,7 @@ class Category(models.Model):
 
         products = (
             lfs.catalog.models.Product.objects.distinct()
-            .filter(active=True, categories__in=categories)
+            .filter(Product.active_q(), categories__in=categories)
             .exclude(sub_type=VARIANT)
             .distinct()
         )
@@ -2078,13 +2078,34 @@ class Product(models.Model):
 
         A variant is active only while its parent is active and still a product with variants: when the manager
         changes the parent's type, its variants stay stored but are no longer part of the shop. A variant whose parent
-        no longer exists is not active.
+        no longer exists is not active. A product with variants is active only while one of its variants is.
         """
         if self.is_variant():
             parent = self.parent
             return self.active and parent is not None and parent.active and parent.is_product_with_variants()
-        else:
-            return self.active
+        if self.is_product_with_variants():
+            if not self.active:
+                return False
+            # Lists annotate it (see ``active_variant_exists``), so that their rows need no query each.
+            annotated = self.__dict__.get("has_an_active_variant")
+            if annotated is not None:
+                return annotated
+            return self.variants.filter(active=True).exists()
+        return self.active
+
+    @staticmethod
+    def active_variant_exists() -> models.Exists:
+        """The database expression whether a product has an active variant; annotated as ``has_an_active_variant``,
+        ``is_active`` uses it instead of a query."""
+        return models.Exists(Product.objects.filter(parent=models.OuterRef("pk"), active=True))
+
+    @staticmethod
+    def active_q() -> models.Q:
+        """The filter for products that are not variants and that ``is_active`` calls active, for filtering in the
+        database: active, and a product with variants only with an active variant (#98). Keep both rules in step."""
+        return models.Q(active=True) & (
+            ~models.Q(sub_type=PRODUCT_WITH_VARIANTS) | models.Q(Product.active_variant_exists())
+        )
 
     def is_deliverable(self):
         """

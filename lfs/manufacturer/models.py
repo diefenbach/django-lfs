@@ -92,7 +92,9 @@ class Manufacturer(models.Model):
         if products is not None:
             return products
 
-        products = self.products.filter(active=True).exclude(sub_type=VARIANT).distinct()
+        from lfs.catalog.models import Product
+
+        products = self.products.filter(Product.active_q()).exclude(sub_type=VARIANT).distinct()
 
         cache.set(cache_key, products)
         return products

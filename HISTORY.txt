@@ -39,6 +39,9 @@ Fixed
 * Category pages show a price that excludes tax (price calculator ``Price excludes tax``) without tax, like the
   product page and the portlets, also as the cheapest price of a product's variants; before, they added the
   customer's tax and still said "exc. VAT" (#194).
+* A product with variants whose variants are all inactive is treated as inactive: it is no longer listed in
+  categories, the search, on manufacturer pages and in product portlets, and its page is not found (except for
+  superusers); before, it was shown with empty selections and an "Add to cart" button that failed (#98).
 
 1.16.0 (2026-12-10)
 ===================
