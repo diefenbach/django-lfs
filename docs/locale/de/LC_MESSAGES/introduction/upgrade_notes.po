@@ -30,8 +30,8 @@ msgstr ""
 "LFS auf eine neuere Version aktualisieren. Die vollständige Liste der "
 "Änderungen steht in den :doc:`release_notes`."
 
-msgid "Upgrading from 1.16.0 to 1.16.1"
-msgstr "Upgrade von 1.16.0 auf 1.16.1"
+msgid "Upgrading from 1.16.0 to 1.17.0"
+msgstr "Upgrade von 1.16.0 auf 1.17.0"
 
 msgid ""
 "The note ``*inc. VAT`` below the prices on category pages, in the search "
