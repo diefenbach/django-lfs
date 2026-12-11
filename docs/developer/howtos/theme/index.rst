@@ -84,6 +84,10 @@ A theme that overrides ``lfs/catalog/categories/product/default.html`` or ``lfs/
 loading page by page as long as its list has ``data-product-list``, its products ``data-list-page`` and
 ``data-product-id``, and it includes ``load_more.html`` at the end of the list.
 
+Both lists show the VAT note below each price with ``lfs/catalog/price_disclaimer.html``: ``*inc. VAT`` or ``*exc.
+VAT`` by the card's ``price_includes_tax``, linked to the shop's ``shipping_costs_page`` (``SHOP`` in the context)
+when it is set, plain text otherwise.
+
 Back-in-stock form
 ==================
 

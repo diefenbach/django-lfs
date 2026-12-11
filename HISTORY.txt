@@ -11,6 +11,10 @@ Added
   changed.
 * Developer documentation lists all signals: when LFS sends them, their sender and arguments, and how to connect a
   receiver (#9).
+* Shop preferences: the ``Shipping costs page`` (tab ``Default values``) is the page the note ``*inc. VAT`` below
+  the prices on category pages and in the search results links to; without one the note is plain text. Before, it
+  always linked to ``/page/versandkosten``, a dead link in shops without that page. The upgrade chooses the page
+  ``versandkosten`` where it exists.
 
 Changed
 
@@ -26,6 +30,8 @@ Changed
 
 Fixed
 
+* Search results: the note ``*exc. VAT`` below a net price links to the shipping costs page like ``*inc. VAT``;
+  before, its link had no target.
 * Rating mails: when the mail server refuses some of the mails (for example once the provider's limit of outgoing
   mails is reached), the management page now says, as a warning, how many mails were sent and how many could not be
   sent and stay due; before, it only named the mails sent. A test run says how many test mails could not be sent.
