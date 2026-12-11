@@ -170,8 +170,8 @@ def send_customer_added(user):
     _send(mail)
 
 
-def send_review_added(review):
-    """Sends a mail to shop admins that a new review has been added"""
+def send_review_added(review: "Review") -> None:
+    """Sends a mail to the shop's notification addresses that ``review`` has been added."""
     import lfs.core.utils
 
     shop = lfs.core.utils.get_default_shop()
@@ -182,24 +182,16 @@ def send_review_added(review):
 
     ctype = ContentType.objects.get_for_id(review.content_type_id)
     product = ctype.get_object_for_this_type(pk=review.content_id)
+    context = {
+        "site": f"https://{Site.objects.get_current().domain}",
+        "review": review,
+        "product": product,
+    }
 
-    # text
-    text = render_to_string(
-        "lfs/mail/review_added_mail.txt",
-        context={"review": review, "product": product},
-    )
-
+    text = render_to_string("lfs/mail/review_added_mail.txt", context=context)
     mail = EmailMultiAlternatives(subject=subject, body=text, from_email=from_email, to=to)
 
-    # html
-    html = render_to_string(
-        "lfs/mail/review_added_mail.html",
-        {
-            "site": f"https://{Site.objects.get_current().domain}",
-            "review": review,
-            "product": product,
-        },
-    )
+    html = render_to_string("lfs/mail/review_added_mail.html", context)
 
     mail.attach_alternative(html, "text/html")
     _send(mail)

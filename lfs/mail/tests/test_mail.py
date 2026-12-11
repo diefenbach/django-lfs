@@ -117,6 +117,20 @@ def test_a_new_review_is_reported_to_the_shop():
     assert 'href="https://example.com/product/spade/"' in html_of(message)
 
 
+def shop_mail() -> "mail.EmailMultiAlternatives":
+    """The one mail of the outbox that goes to the shop's notification addresses."""
+    [message] = [m for m in mail.outbox if m.to == ["owner@example.com", "staff@example.com"]]
+    return message
+
+
+def test_the_text_part_of_the_review_mail_links_the_product_with_the_site_domain(client):
+    spade = Product.objects.create(name="Spade", slug="spade", active=True)
+
+    write_review(client, spade)
+
+    assert "(https://example.com/product/spade/)" in shop_mail().body
+
+
 def test_a_failing_mail_server_is_logged_and_does_not_stop_the_order(order, settings, caplog):
     settings.EMAIL_BACKEND = "lfs.mail.tests.test_mail.FailingBackend"
 
