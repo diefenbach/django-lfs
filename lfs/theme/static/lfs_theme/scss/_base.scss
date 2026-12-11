@@ -23,7 +23,6 @@ form .errorlist {
   color: $theme-danger;
 }
 
-// Pagination and sorting of product lists
 // Page buttons on the left, the number of products on the right.
 .lfs-pagination {
   display: flex;
@@ -67,53 +66,6 @@ form .errorlist {
   max-width: 400px;
 }
 
-// Product lists that load page by page (product_list.js): the number of products above, the link to the first page of
-// a list that starts later, and at the end how many products were seen, as text and a thin bar, above the link to the
-// next page.
-.lfs-list-total {
-  color: $theme-muted;
-  margin-bottom: 4px;
-}
-
-.lfs-list-start {
-  margin-bottom: 4px;
-}
-
-.lfs-load-more {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 16px 0;
-}
-
-.lfs-load-more-count {
-  color: $theme-muted;
-  margin-bottom: 8px;
-}
-
-.lfs-load-more-progress {
-  --bs-progress-height: 3px;
-  --bs-progress-bg: #{$theme-border};
-  --bs-progress-bar-bg: #{$theme-primary};
-  width: 100%;
-  max-width: 280px;
-  margin-bottom: 16px;
-}
-
-// The spinner turns while the page loads.
-.lfs-load-spinner {
-  display: none;
-  margin-left: 8px;
-}
-
-.lfs-load-more-button.is-loading {
-  pointer-events: none;
-
-  .lfs-load-spinner {
-    display: inline-block;
-  }
-}
-
 // Payment methods in the checkout: the note lines up with the label, next to the radio button.
 .payment-method-note {
   margin-left: 26px;
@@ -150,4 +102,223 @@ form .errorlist {
   height: 1em;
   border-width: 0.12em;
   vertical-align: -0.125em;
+}
+
+// Long words in shop texts  break instead of widening the page on phones, and
+// the texts' tables scroll inside their own box.
+main#content {
+  overflow-wrap: break-word;
+}
+
+.page-body table,
+.static-block table,
+.description-tab table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+// Phones: tables with images are layouts from the editor (image | text | price, as on the shipping costs page);
+// side by side their columns were cut off, so their cells stand one below the other. Data tables without images
+// keep their columns and scroll.
+@media (max-width: 767.98px) {
+  .page-body table:has(img),
+  .static-block table:has(img),
+  .description-tab table:has(img) {
+    overflow-x: visible;
+
+    tbody,
+    tr {
+      display: block;
+    }
+
+    td,
+    th {
+      display: flow-root; // keeps the editor's floated images inside their cell
+      width: auto !important; // overrides the editor's width="30%"
+    }
+  }
+}
+
+// Images in the texts carry fixed widths and margins from the editor (width="450px", margin-right: 30px).
+.page-body img,
+.static-block img,
+.description-tab img {
+  max-width: 100%;
+  height: auto;
+
+  @media (max-width: 575.98px) {
+    margin-inline: 0 !important; // overrides the editor's inline margin, which pushed the image past the edge
+  }
+}
+
+// Embedded videos in the texts carry the editor's fixed width (width="560"); they widened the page on phones.
+.page-body iframe,
+.static-block iframe,
+.description-tab iframe {
+  max-width: 100%;
+}
+
+.page-body iframe[src*="youtube"],
+.static-block iframe[src*="youtube"],
+.description-tab iframe[src*="youtube"] {
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+// Shop texts pasted from other editors wrap each list item in a paragraph (<li><p>…</p></li>); its bottom margin
+// pulled the items a paragraph apart.
+li > p:last-child {
+  margin-bottom: 0;
+}
+
+// Ways on from a page that shows nothing (lfs_theme/next_steps.html).
+.next-steps {
+  max-width: 640px;
+  margin: 16px 0 48px;
+
+  .next-steps-tips {
+    padding-left: 1.2em;
+  }
+
+  // The shop's main categories as tiles: two per row on phones, up to four beside each other.
+  .category-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .category-tile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 56px;
+    padding: 8px 12px;
+    border: 1px solid $theme-border;
+    border-radius: 0.5rem;
+    background-color: $theme-surface;
+    color: $theme-dark;
+    font-weight: 600;
+    text-decoration: none;
+
+    img {
+      flex: 0 0 40px;
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
+
+    &:hover {
+      border-color: $theme-primary;
+    }
+  }
+
+  .next-steps-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+}
+
+// Headings inside the shop's texts (category texts, static blocks, pages, start page, product tabs): space above that
+// sets a new section apart from the paragraph before, and sizes a step below the page's h1 (1.5 / 1.25 / 1.1 rem).
+.static-block,
+.category-description,
+.page-body,
+.shop-text,
+.description-tab,
+.reviews-tab,
+.block-tab {
+  h2,
+  h3,
+  h4 {
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.25;
+  }
+
+  h3,
+  h4 {
+    margin-top: 1.5rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+
+  h4 {
+    font-size: 1.1rem;
+  }
+
+  > :first-child {
+    margin-top: 0;
+  }
+}
+
+// Desktop: the texts ran across the full container (170 characters a line), and the eye lost the start of the next
+// line. Text stops at about 75 characters; paragraphs with images, and tables, keep the full width.
+.static-block,
+.category-description,
+.page-body,
+.shop-text,
+.description-tab {
+  p:not(:has(img)),
+  ul,
+  ol,
+  h2,
+  h3,
+  h4 {
+    max-width: 75ch;
+  }
+}
+
+// One look for checkboxes and radios everywhere (checkout, filter, accessories): 20 px, a border of 4.5:1 instead of
+// Bootstrap's light grey (1.3:1), Bootstrap's green when checked.
+.form-check-input {
+  width: 1.25rem;
+  height: 1.25rem;
+
+  &:not(:checked):not(.is-invalid) {
+    border-color: $theme-muted;
+  }
+}
+
+// Phones: fields and option rows at least 44 px high, so a finger hits them; desktop keeps Bootstrap's 38 px.
+@media (max-width: 767.98px) {
+  .form-control,
+  .form-select,
+  .buy-row .button-cart {
+    min-height: 44px;
+  }
+
+  // A checkbox or radio row: 44 px from row to row; the label stays text, so long labels wrap as before.
+  .form-check {
+    min-height: 44px;
+    margin-bottom: 0;
+    padding-block: 0.625rem;
+  }
+
+  .filter-option {
+    min-height: 44px;
+  }
+}
+
+// One keyboard focus ring for links, buttons and other controls instead of the browser's blue, in the text colour of
+// the accent. Form fields keep Bootstrap's glow.
+a,
+button,
+.btn,
+summary,
+[tabindex] {
+  &:focus-visible {
+    outline: 2px solid $theme-primary-on-sand;
+    outline-offset: 2px;
+    box-shadow: none;
+  }
 }

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 10:13+0100\n"
+"POT-Creation-Date: 2026-12-11 19:01+0100\n"
 "PO-Revision-Date: 2011-11-28 15:04+0200\n"
 "Last-Translator: bsdwave\n"
 "Language-Team: Romanian <kde-i18n-doc@kde.org>\n"
@@ -24,12 +24,16 @@ msgstr ""
 #: manage/templates/manage/carts/cart_list.html:85
 #: manage/templates/manage/orders/delete_order.html:19
 #: manage/templates/manage/orders/order_list.html:111
+#: manage/templates/manage/review_mails/_main.html:97
+#: manage/templates/manage/review_mails/_main.html:135
 msgid "Customer"
 msgstr "Client"
 
 #: addresses/models.py:43
 #: manage/templates/manage/dashboard/tiles/latest_orders.html:12
-#: marketing/models.py:52 order/models.py:261
+#: manage/templates/manage/review_mails/_main.html:95
+#: manage/templates/manage/review_mails/_main.html:132 marketing/models.py:52
+#: order/models.py:261
 msgid "Order"
 msgstr "Comandă"
 
@@ -53,7 +57,7 @@ msgstr "Linia 2"
 msgid "Zip code"
 msgstr "Cod poștal"
 
-#: addresses/models.py:51 core/models.py:185
+#: addresses/models.py:51 core/models.py:215
 msgid "City"
 msgstr "Oraș"
 
@@ -66,11 +70,13 @@ msgstr "Oraș"
 msgid "State"
 msgstr "Status"
 
-#: addresses/models.py:53 settings.py:81
+#: addresses/models.py:53 settings.py:83
 msgid "Country"
 msgstr "Țară"
 
-#: addresses/models.py:54 manage/templates/manage/carts/delete_cart.html:40
+#: addresses/models.py:54 catalog/models.py:3137
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:69
+#: manage/templates/manage/carts/delete_cart.html:40
 #: manage/templates/manage/dashboard/tiles/latest_orders.html:13
 #: manage/templates/manage/orders/order_list.html:112
 #: manage/templates/manage/reviews/review_list.html:101 order/models.py:67
@@ -91,8 +97,7 @@ msgid "Phone"
 msgstr "Telefon"
 
 #: addresses/models.py:125 checkout/views.py:56 customer/views.py:61
-#: customer/views.py:68
-#: manage/templates/manage/review_mails/review_mails.html:83
+#: customer/views.py:68 manage/templates/manage/review_mails/_main.html:19
 msgid "E-Mail"
 msgstr "E-Mail"
 
@@ -110,11 +115,11 @@ msgstr "Utilizator"
 msgid "Session"
 msgstr "Sesiune"
 
-#: cart/models.py:75 cart/models.py:336 catalog/models.py:663
+#: cart/models.py:75 cart/models.py:336 catalog/models.py:671
 msgid "Creation date"
 msgstr "Data creare"
 
-#: cart/models.py:76 cart/models.py:337 catalog/models.py:664
+#: cart/models.py:76 cart/models.py:337 catalog/models.py:672
 msgid "Modification date"
 msgstr "Data modificare"
 
@@ -122,8 +127,9 @@ msgstr "Data modificare"
 msgid "Cart"
 msgstr "Coș"
 
-#: cart/models.py:334 catalog/models.py:2254 catalog/models.py:2565
-#: catalog/models.py:2645 catalog/models.py:3074
+#: cart/models.py:334 catalog/models.py:2262 catalog/models.py:2573
+#: catalog/models.py:2653 catalog/models.py:3082 catalog/models.py:3133
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:67
 #: manage/templates/manage/carts/cart.html:144
 #: manage/templates/manage/dashboard/tiles/latest_reviews.html:13
 #: manage/templates/manage/dashboard/tiles/low_stock.html:11
@@ -137,7 +143,7 @@ msgstr "Coș"
 msgid "Product"
 msgstr "Produs"
 
-#: cart/models.py:335 catalog/models.py:2260
+#: cart/models.py:335 catalog/models.py:2268
 #: manage/templates/manage/carts/cart.html:145
 #: manage/templates/manage/dashboard/tiles/top_products.html:12
 #: manage/templates/manage/snippets/product_list_offered.html:23
@@ -150,47 +156,47 @@ msgstr "Cantitate"
 msgid "Cart item"
 msgstr "Item coș"
 
-#: cart/models.py:511 catalog/models.py:2505 catalog/models.py:2536
-#: catalog/models.py:2566 catalog/models.py:2599 catalog/models.py:2647
+#: cart/models.py:511 catalog/models.py:2513 catalog/models.py:2544
+#: catalog/models.py:2574 catalog/models.py:2607 catalog/models.py:2655
 #: order/models.py:253
 msgid "Property"
 msgstr "Proprietate"
 
-#: cart/models.py:513 catalog/models.py:2651
+#: cart/models.py:513 catalog/models.py:2659
 msgid "Property group"
 msgstr "Grup de proprietăți"
 
-#: cart/views.py:222 cart/views.py:551
+#: cart/views.py:223 cart/views.py:561
 #, python-format
 msgid "Sorry, but '%(product)s' is not available anymore."
 msgstr "Ne pare rău, dar '%(product)s' nu mai este disponibil."
 
-#: cart/views.py:224 cart/views.py:553
+#: cart/views.py:225 cart/views.py:563
 #, python-format
 msgid "Sorry, but '%(product)s' is only one time available."
 msgstr "Ne pare rău, dar '%(product)s' este disponibil o singură dată."
 
-#: cart/views.py:226 cart/views.py:555
+#: cart/views.py:227 cart/views.py:565
 #, python-format
 msgid "Sorry, but '%(product)s' is only %(amount)s times available."
 msgstr "Ne pare rău, dar '%(product)s' este disponibil doar de %(amount)s ori."
 
-#: cart/views.py:288
+#: cart/views.py:290
 #, python-format
 msgid "%(name)s must be given."
 msgstr "%(name)s este obligatoriu."
 
-#: cart/views.py:292
+#: cart/views.py:294
 #, python-format
 msgid "%(name)s must be a number."
 msgstr "%(name)s trebuie să fie un număr."
 
-#: cart/views.py:295
+#: cart/views.py:297
 #, python-format
 msgid "%(name)s must be between %(min)s and %(max)s %(unit)s."
 msgstr "%(name)s trebuie sa fie între %(min)s și %(max)s %(unit)s."
 
-#: cart/views.py:311
+#: cart/views.py:313
 #, python-format
 msgid ""
 "Your entered value for %(name)s (%(value)s) is not in valid step width, "
@@ -199,15 +205,39 @@ msgstr ""
 "Valoarea (%(value)s) introdusă pentru %(name)s nu corespunde cu pașii "
 "%(step)s."
 
-#: cart/views.py:329
+#: cart/views.py:331
 #, python-format
 msgid "Please choose a valid %(name)s."
 msgstr "Alege o opțiune validă pentru %(name)s."
 
-#: catalog/models.py:158 catalog/models.py:618 catalog/models.py:2293
-#: catalog/models.py:2397 catalog/models.py:2601 catalog/models.py:2810
-#: catalog/models.py:3099 core/models.py:32 core/models.py:53
-#: core/models.py:182 discounts/models.py:49 manage/customers/forms.py:9
+#: catalog/back_in_stock_views.py:51
+msgid "Back-in-stock notifications are not available."
+msgstr ""
+
+#: catalog/back_in_stock_views.py:54
+#, fuzzy
+#| msgid "The voucher doesn't exist."
+msgid "The product does not exist."
+msgstr "Acest voucher nu există."
+
+#: catalog/back_in_stock_views.py:59
+#, fuzzy
+#| msgid "Please choose a valid %(name)s."
+msgid "Please enter a valid e-mail address."
+msgstr "Alege o opțiune validă pentru %(name)s."
+
+#: catalog/back_in_stock_views.py:61
+msgid "This product is deliverable."
+msgstr ""
+
+#: catalog/back_in_stock_views.py:74
+msgid ""
+"Please check your inbox. We have sent you an e-mail about the notification."
+msgstr ""
+
+#: catalog/models.py:159 catalog/models.py:626 catalog/models.py:2301
+#: catalog/models.py:2405 catalog/models.py:2609 catalog/models.py:2818
+#: catalog/models.py:3107 discounts/models.py:49 manage/customers/forms.py:9
 #: manage/products/forms.py:52 manage/reviews/forms.py:9
 #: manage/templates/manage/categories/delete_category.html:19
 #: manage/templates/manage/customers/customer_list.html:102
@@ -228,7 +258,7 @@ msgstr "Alege o opțiune validă pentru %(name)s."
 #: manage/templates/manage/property_groups/delete_property_group.html:19
 #: manage/templates/manage/property_groups/tabs/_properties.html:68
 #: manage/templates/manage/property_groups/tabs/_properties.html:107
-#: manage/templates/manage/review_mails/review_mails.html:82
+#: manage/templates/manage/review_mails/_main.html:18
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:19
 #: manage/templates/manage/shop/tabs/_new_unit_row.html:13
 #: manage/templates/manage/shop/tabs/_units.html:24
@@ -238,10 +268,11 @@ msgstr "Alege o opțiune validă pentru %(name)s."
 #: manage/templates/manage/static_blocks/delete_static_block.html:19
 #: manage/templates/manage/voucher/delete_voucher_group.html:19
 #: manufacturer/models.py:14 payment/models.py:71 shipping/models.py:74
+#: core/models.py:34 core/models.py:55 core/models.py:212
 msgid "Name"
 msgstr "Nume"
 
-#: catalog/models.py:159 catalog/models.py:620
+#: catalog/models.py:160 catalog/models.py:628
 #: manage/templates/manage/categories/delete_category.html:22
 #: manage/templates/manage/manufacturers/delete_manufacturer.html:22
 #: manage/templates/manage/pages/delete_page.html:22 manufacturer/models.py:15
@@ -249,16 +280,16 @@ msgstr "Nume"
 msgid "Slug"
 msgstr "Scurtătură"
 
-#: catalog/models.py:160 catalog/models.py:725 catalog/models.py:2646
-#: core/models.py:96 manage/templates/manage/categories/delete_category.html:26
+#: catalog/models.py:161 catalog/models.py:733 catalog/models.py:2654
+#: manage/templates/manage/categories/delete_category.html:26 core/models.py:98
 msgid "Parent"
 msgstr "Părinte"
 
-#: catalog/models.py:164
+#: catalog/models.py:165
 msgid "Show all products"
 msgstr "Arată toate produsele"
 
-#: catalog/models.py:166 catalog/models.py:2294 catalog/models.py:2407
+#: catalog/models.py:167 catalog/models.py:2302 catalog/models.py:2415
 #: catalog/settings.py:71 discounts/models.py:56
 #: manage/templates/manage/base.html:97
 #: manage/templates/manage/carts/cart_list.html:86
@@ -266,101 +297,101 @@ msgstr "Arată toate produsele"
 #: manage/templates/manage/discounts/discount.html:74
 #: manage/templates/manage/manufacturers/delete_manufacturer.html:25
 #: manage/templates/manage/products/product.html:12
-#: manage/templates/manage/products/product.html:65
+#: manage/templates/manage/products/product.html:67
 #: manage/templates/manage/products/product_list.html:42
 #: manage/templates/manage/property_groups/property_group.html:54
 #: manage/templates/manage/snippets/product_list_offered.html:11
 msgid "Products"
 msgstr "Produse"
 
-#: catalog/models.py:167 catalog/models.py:633 manufacturer/models.py:17
+#: catalog/models.py:168 catalog/models.py:641 manufacturer/models.py:17
 msgid "Short description"
 msgstr "Scurtă descriere"
 
-#: catalog/models.py:168 catalog/models.py:634 catalog/models.py:2851
-#: catalog/models.py:3071 core/models.py:193 customer_tax/models.py:23
+#: catalog/models.py:169 catalog/models.py:642 catalog/models.py:2859
+#: catalog/models.py:3079 customer_tax/models.py:23
 #: manage/templates/manage/customer_taxes/delete_customer_tax.html:22
 #: manage/templates/manage/product_taxes/delete_tax.html:22
 #: manage/templates/manage/products/tabs/_attachments.html:15
 #: manage/templates/manage/products/tabs/_attachments.html:37
 #: manufacturer/models.py:18 payment/models.py:72 shipping/models.py:75
-#: tax/models.py:19
+#: tax/models.py:19 core/models.py:223
 msgid "Description"
 msgstr "Descriere"
 
-#: catalog/models.py:169 catalog/models.py:2721 core/models.py:195
+#: catalog/models.py:170 catalog/models.py:2729
 #: manage/templates/manage/orders/order.html:263
 #: manage/templates/manage/products/product_list.html:52
 #: manufacturer/models.py:20 payment/models.py:74 shipping/models.py:77
+#: core/models.py:225
 msgid "Image"
 msgstr "Imagine"
 
-#: catalog/models.py:170 catalog/models.py:2259 catalog/models.py:2295
-#: catalog/models.py:2409 catalog/models.py:2537 catalog/models.py:2567
-#: catalog/models.py:2603 catalog/models.py:2723 catalog/models.py:2816
-#: catalog/models.py:3076 catalog/models.py:3100 core/models.py:95
-#: criteria/models.py:108
+#: catalog/models.py:171 catalog/models.py:2267 catalog/models.py:2303
+#: catalog/models.py:2417 catalog/models.py:2545 catalog/models.py:2575
+#: catalog/models.py:2611 catalog/models.py:2731 catalog/models.py:2824
+#: catalog/models.py:3084 catalog/models.py:3108 criteria/models.py:108
 #: manage/templates/manage/criteria/criteria_table.html:25
 #: manage/templates/manage/products/tabs/_attachments.html:12
 #: manage/templates/manage/shop/tabs/_units.html:23
 #: manage/templates/manage/static_blocks/tabs/_files.html:14
 #: manufacturer/models.py:22 marketing/models.py:14 marketing/models.py:38
-#: page/models.py:19
+#: page/models.py:19 core/models.py:97
 msgid "Position"
 msgstr "Poziție"
 
-#: catalog/models.py:171 page/models.py:20
+#: catalog/models.py:172 page/models.py:20
 msgid "Exclude from navigation"
 msgstr "Exclude din navigație"
 
-#: catalog/models.py:174
+#: catalog/models.py:175
 msgid "Static block Above"
 msgstr "Bloc static deasupra"
 
-#: catalog/models.py:183
+#: catalog/models.py:184
 msgid "Static block Below"
 msgstr "Bloc static dedesubt"
 
-#: catalog/models.py:191
+#: catalog/models.py:192
 msgid "Category template"
 msgstr "Template categorie"
 
-#: catalog/models.py:193 manufacturer/models.py:24
+#: catalog/models.py:194 manufacturer/models.py:24
 msgid "Active formats"
 msgstr "Formate active"
 
-#: catalog/models.py:195 core/models.py:202 manufacturer/models.py:26
+#: catalog/models.py:196 manufacturer/models.py:26 core/models.py:232
 msgid "Product rows"
 msgstr "Linii produse"
 
-#: catalog/models.py:196 core/models.py:201 manufacturer/models.py:27
+#: catalog/models.py:197 manufacturer/models.py:27 core/models.py:231
 msgid "Product cols"
 msgstr "Coloane produse"
 
-#: catalog/models.py:197 core/models.py:203
+#: catalog/models.py:198 core/models.py:233
 msgid "Category cols"
 msgstr "Coloane categorii"
 
-#: catalog/models.py:199 catalog/models.py:639 core/models.py:231
-#: manufacturer/models.py:29 page/models.py:25
+#: catalog/models.py:200 catalog/models.py:647 manufacturer/models.py:29
+#: page/models.py:25 core/models.py:261
 msgid "Meta title"
 msgstr "Titlu meta"
 
-#: catalog/models.py:200 catalog/models.py:640 core/models.py:232
-#: manufacturer/models.py:30 page/models.py:26
+#: catalog/models.py:201 catalog/models.py:648 manufacturer/models.py:30
+#: page/models.py:26 core/models.py:262
 msgid "Meta keywords"
 msgstr "Cuvinte cheie meta"
 
-#: catalog/models.py:201 catalog/models.py:641 core/models.py:233
-#: manufacturer/models.py:31 page/models.py:27
+#: catalog/models.py:202 catalog/models.py:649 manufacturer/models.py:31
+#: page/models.py:27 core/models.py:263
 msgid "Meta description"
 msgstr "Descrierea meta"
 
-#: catalog/models.py:208
+#: catalog/models.py:209
 msgid "Category"
 msgstr "Categorie"
 
-#: catalog/models.py:209 catalog/settings.py:72 manage/products/views.py:173
+#: catalog/models.py:210 catalog/settings.py:72 manage/products/views.py:176
 #: manage/templates/manage/base.html:96
 #: manage/templates/manage/categories/category.html:21
 #: manage/templates/manage/categories/category.html:61
@@ -370,15 +401,15 @@ msgstr "Categorie"
 msgid "Categories"
 msgstr "Categorii"
 
-#: catalog/models.py:618
+#: catalog/models.py:626
 msgid "The name of the product."
 msgstr "Numele produsului."
 
-#: catalog/models.py:620
+#: catalog/models.py:628
 msgid "The unique last part of the Product's URL."
 msgstr "Ultima parte unică a URL-ului produsului."
 
-#: catalog/models.py:623 discounts/models.py:54 manage/products/forms.py:56
+#: catalog/models.py:631 discounts/models.py:54 manage/products/forms.py:56
 #: manage/products/forms.py:57 manage/templates/manage/orders/order.html:264
 #: manage/templates/manage/products/delete_product.html:22
 #: manage/templates/manage/products/product_list.html:54
@@ -387,12 +418,12 @@ msgstr "Ultima parte unică a URL-ului produsului."
 msgid "SKU"
 msgstr "SKU"
 
-#: catalog/models.py:623
+#: catalog/models.py:631
 msgid "Your unique article number of the product."
 msgstr "Numărul unic al produsului."
 
-#: catalog/models.py:625 catalog/models.py:629 catalog/models.py:2417
-#: catalog/models.py:2602 criteria/models.py:441
+#: catalog/models.py:633 catalog/models.py:637 catalog/models.py:2425
+#: catalog/models.py:2610 criteria/models.py:441
 #: manage/templates/manage/carts/cart.html:146
 #: manage/templates/manage/customers/tabs/_data.html:131
 #: manage/templates/manage/orders/order.html:267
@@ -404,50 +435,50 @@ msgstr "Numărul unic al produsului."
 #: manage/templates/manage/properties/_options.html:20
 #: manage/templates/manage/properties/_options.html:35
 #: manage/templates/manage/properties/_options.html:60
-#: manage/templates/manage/review_mails/review_mails.html:86
+#: manage/templates/manage/review_mails/_main.html:22
 #: manage/templates/manage/shipping_methods/tabs/_prices.html:28
 #: order/models.py:72 payment/models.py:76 payment/models.py:125
 #: shipping/models.py:79 shipping/models.py:164
 msgid "Price"
 msgstr "Preț"
 
-#: catalog/models.py:627 core/models.py:223
+#: catalog/models.py:635 core/models.py:253
 msgid "Price calculator"
 msgstr "Calculator preț"
 
-#: catalog/models.py:631
+#: catalog/models.py:639
 msgid "Price unit"
 msgstr "Preț unitar"
 
-#: catalog/models.py:632
+#: catalog/models.py:640
 msgid "Quantity field unit"
 msgstr "Unitatea câmpului de cantitate"
 
-#: catalog/models.py:636 manage/products/views.py:174
+#: catalog/models.py:644 manage/products/views.py:177
 #: manage/templates/manage/base.html:88
 #: manage/templates/manage/images/images.html:20
 msgid "Images"
 msgstr "Imagini"
 
-#: catalog/models.py:645 manage/products/views.py:179
+#: catalog/models.py:653 manage/products/views.py:182
 msgid "Related products"
 msgstr "Produse conexe"
 
-#: catalog/models.py:653
+#: catalog/models.py:661
 msgid "Acessories"
 msgstr "Accesorii"
 
-#: catalog/models.py:660
+#: catalog/models.py:668
 msgid "For sale"
 msgstr "La reducere"
 
-#: catalog/models.py:661
+#: catalog/models.py:669
 msgid "For sale price"
 msgstr "Preț la reducere"
 
-#: catalog/models.py:662 core/models.py:91 discounts/models.py:50
-#: manage/products/forms.py:75 manage/reviews/forms.py:16
-#: manage/reviews/forms.py:19 manage/reviews/forms.py:31
+#: catalog/models.py:670 discounts/models.py:50 manage/products/forms.py:75
+#: manage/reviews/forms.py:16 manage/reviews/forms.py:19
+#: manage/reviews/forms.py:31
 #: manage/templates/manage/actions/delete_action.html:25
 #: manage/templates/manage/dashboard/tiles/latest_reviews.html:25
 #: manage/templates/manage/discounts/delete_discount.html:32
@@ -464,241 +495,243 @@ msgstr "Preț la reducere"
 #: manage/templates/manage/static_blocks/delete_static_block.html:22
 #: marketing/models.py:39 page/models.py:16 payment/models.py:69
 #: payment/models.py:127 shipping/models.py:72 shipping/models.py:166
+#: core/models.py:93
 msgid "Active"
 msgstr "Activ"
 
-#: catalog/models.py:668
+#: catalog/models.py:676
 msgid "Deliverable"
 msgstr "Livrabil"
 
-#: catalog/models.py:669
+#: catalog/models.py:677
 msgid "Manual delivery time"
 msgstr "Timp de livrare manual"
 
-#: catalog/models.py:673 core/models.py:205
-#: manage/templates/manage/orders/order.html:194 shipping/models.py:81
+#: catalog/models.py:681 manage/templates/manage/orders/order.html:194
+#: shipping/models.py:81 core/models.py:235
 msgid "Delivery time"
 msgstr "Timp de livrare"
 
-#: catalog/models.py:681
+#: catalog/models.py:689
 msgid "Order time"
 msgstr "Timpul comenzii"
 
-#: catalog/models.py:686
+#: catalog/models.py:694
 msgid "Ordered at"
 msgstr "Comandat la"
 
-#: catalog/models.py:687
+#: catalog/models.py:695
 msgid "Manage stock amount"
 msgstr "Administrare stocuri"
 
-#: catalog/models.py:688
+#: catalog/models.py:696
 #: manage/templates/manage/dashboard/tiles/low_stock.html:12
 #: manage/templates/manage/dashboard/tiles/shelf_warmers.html:12
 msgid "Stock amount"
 msgstr "Cantitate în stoc"
 
-#: catalog/models.py:690
+#: catalog/models.py:698
 msgid "Active packing"
 msgstr "Activează unitatea de ambalare"
 
-#: catalog/models.py:691
+#: catalog/models.py:699
 msgid "Amount per packing"
 msgstr "Cantitate per unitate de ambalare"
 
-#: catalog/models.py:692
+#: catalog/models.py:700
 msgid "Packing unit"
 msgstr "Unitate de ambalare"
 
-#: catalog/models.py:695 core/models.py:198
+#: catalog/models.py:703 core/models.py:228
 msgid "Static block"
 msgstr "Bloc static"
 
-#: catalog/models.py:699 criteria/models.py:814 settings.py:85
+#: catalog/models.py:707 criteria/models.py:814 settings.py:87
 msgid "Weight"
 msgstr "Greutate"
 
-#: catalog/models.py:700 criteria/models.py:591 settings.py:82
+#: catalog/models.py:708 criteria/models.py:591 settings.py:84
 msgid "Height"
 msgstr "Înălțime"
 
-#: catalog/models.py:701 criteria/models.py:633 settings.py:83
+#: catalog/models.py:709 criteria/models.py:633 settings.py:85
 msgid "Length"
 msgstr "Lungime"
 
-#: catalog/models.py:702 criteria/models.py:856 settings.py:84
+#: catalog/models.py:710 criteria/models.py:856 settings.py:86
 msgid "Width"
 msgstr "Lățime"
 
-#: catalog/models.py:705 discounts/models.py:53 manage/vouchers/forms.py:46
+#: catalog/models.py:713 discounts/models.py:53 manage/vouchers/forms.py:46
 #: order/models.py:73 order/models.py:165 payment/models.py:75
 #: shipping/models.py:78 voucher/models.py:129
 msgid "Tax"
 msgstr "Taxă"
 
-#: catalog/models.py:706
+#: catalog/models.py:714
 msgid "Subtype"
 msgstr "Subtip"
 
-#: catalog/models.py:710
+#: catalog/models.py:718
 msgid "Default variant"
 msgstr "Variantă implicită"
 
-#: catalog/models.py:713
-#: manage/templates/manage/products/tabs/_variants.html:100
+#: catalog/models.py:721
+#: manage/templates/manage/products/tabs/_variants.html:114
 msgid "Category variant"
 msgstr "Variantă de categorie"
 
-#: catalog/models.py:719
+#: catalog/models.py:727
 msgid "Variants display type"
 msgstr "Tip de afișare al variantelor"
 
-#: catalog/models.py:727
+#: catalog/models.py:735
 msgid "Active name"
 msgstr "Nume activ"
 
-#: catalog/models.py:728
+#: catalog/models.py:736
 msgid "Active SKU"
 msgstr "SKU activ"
 
-#: catalog/models.py:729
+#: catalog/models.py:737
 msgid "Active short description"
 msgstr "Scurtă descriere activ"
 
-#: catalog/models.py:730
+#: catalog/models.py:738
 msgid "Active static bock"
 msgstr "Bloc static activ"
 
-#: catalog/models.py:731
+#: catalog/models.py:739
 msgid "Active description"
 msgstr "Descrierea activ"
 
-#: catalog/models.py:732
+#: catalog/models.py:740
 msgid "Active price"
 msgstr "Preț activ"
 
-#: catalog/models.py:733
+#: catalog/models.py:741
 msgid "Active for sale"
 msgstr "Activ la reducere"
 
-#: catalog/models.py:734
+#: catalog/models.py:742
 msgid "Active for sale price"
 msgstr "Preț redus activ"
 
-#: catalog/models.py:735
+#: catalog/models.py:743
 msgid "Active Images"
 msgstr "Imagini activ"
 
-#: catalog/models.py:736 manage/products/views.py:1255
+#: catalog/models.py:744 manage/products/views.py:1280
 msgid "Active related products"
 msgstr "Produse conexe active"
 
-#: catalog/models.py:737 manage/products/views.py:1227
+#: catalog/models.py:745 manage/products/views.py:1252
 msgid "Active accessories"
 msgstr "Accesorii activ"
 
-#: catalog/models.py:738
+#: catalog/models.py:746
 msgid "Active meta title"
 msgstr "Titlu meta activ"
 
-#: catalog/models.py:739
+#: catalog/models.py:747
 msgid "Active meta description"
 msgstr "Descriere meta activ"
 
-#: catalog/models.py:740
+#: catalog/models.py:748
 msgid "Active meta keywords"
 msgstr "Cuvinte cheie activ"
 
-#: catalog/models.py:741
+#: catalog/models.py:749
 msgid "Active dimensions"
 msgstr "Dimensiuni activ"
 
-#: catalog/models.py:743
+#: catalog/models.py:751
 msgid "Product template"
 msgstr "Template produs"
 
-#: catalog/models.py:747
+#: catalog/models.py:755
 msgid "Active price calculation"
 msgstr "Calculare activă a prețului"
 
-#: catalog/models.py:748
+#: catalog/models.py:756
 msgid "Price Calculation"
 msgstr "Calcularea prețului"
 
-#: catalog/models.py:751 manage/products/forms.py:282
+#: catalog/models.py:759 manage/products/forms.py:282
 #: manage/products/forms.py:365
 msgid "Active base price"
 msgstr "Activează prețul de bază"
 
-#: catalog/models.py:752
+#: catalog/models.py:760
 msgid "Base price unit"
 msgstr "Unitatea prețului de bază"
 
-#: catalog/models.py:753
+#: catalog/models.py:761
 msgid "Base price amount"
 msgstr "Cantitatea pentru prețul de bază"
 
-#: catalog/models.py:756
+#: catalog/models.py:764
 msgid "SKU Manufacturer"
 msgstr "SKU Producător"
 
-#: catalog/models.py:759
+#: catalog/models.py:767
 #: manage/templates/manage/snippets/product_list_row.html:27
 msgid "Manufacturer"
 msgstr "Producător"
 
-#: catalog/models.py:766
+#: catalog/models.py:774
 msgid "Type of quantity field"
 msgstr "Tipul câmpului de cantitate"
 
-#: catalog/models.py:2257
+#: catalog/models.py:2265
 msgid "Accessory"
 msgstr "Accesoriu"
 
-#: catalog/models.py:2398 catalog/models.py:2718 catalog/models.py:3070
-#: core/models.py:92 manage/templates/manage/actions/delete_action.html:19
+#: catalog/models.py:2406 catalog/models.py:2726 catalog/models.py:3078
+#: manage/templates/manage/actions/delete_action.html:19
 #: manage/templates/manage/pages/delete_page.html:19
 #: manage/templates/manage/products/tabs/_attachments.html:14
 #: manage/templates/manage/products/tabs/_attachments.html:34
 #: manage/templates/manage/products/tabs/_images.html:36
 #: manage/templates/manage/static_blocks/tabs/_files.html:15
 #: manage/templates/manage/static_blocks/tabs/_files.html:24 page/models.py:17
+#: core/models.py:94
 msgid "Title"
 msgstr "Titlu"
 
-#: catalog/models.py:2401 catalog/models.py:2535 core/models.py:94
+#: catalog/models.py:2409 catalog/models.py:2543 core/models.py:96
 msgid "Group"
 msgstr "Grup"
 
-#: catalog/models.py:2410 catalog/models.py:2849
+#: catalog/models.py:2418 catalog/models.py:2857
 msgid "Unit"
 msgstr "Unitate"
 
-#: catalog/models.py:2411 manage/templates/manage/properties/property.html:45
+#: catalog/models.py:2419 manage/templates/manage/properties/property.html:45
 #: manage/templates/manage/properties/property.html:73
 msgid "Display on product"
 msgstr "Afișează pe produs"
 
-#: catalog/models.py:2412 manage/products/forms.py:132
+#: catalog/models.py:2420 manage/products/forms.py:132
 msgid "Local"
 msgstr "Local"
 
-#: catalog/models.py:2413 manage/templates/manage/properties/property.html:42
+#: catalog/models.py:2421 manage/templates/manage/properties/property.html:42
 #: manage/templates/manage/properties/property.html:70
 msgid "For Variants"
 msgstr "Pentru variante"
 
-#: catalog/models.py:2414 manage/templates/manage/properties/property.html:43
+#: catalog/models.py:2422 manage/templates/manage/properties/property.html:43
 #: manage/templates/manage/properties/property.html:71
 msgid "Filterable"
 msgstr "Filtrabil"
 
-#: catalog/models.py:2415 manage/templates/manage/properties/property.html:44
+#: catalog/models.py:2423 manage/templates/manage/properties/property.html:44
 #: manage/templates/manage/properties/property.html:72
 msgid "Configurable"
 msgstr "Configurabil"
 
-#: catalog/models.py:2416 catalog/models.py:2658 customer/models.py:230
+#: catalog/models.py:2424 catalog/models.py:2666 customer/models.py:230
 #: discounts/models.py:52 manage/templates/manage/actions/delete_action.html:22
 #: manage/templates/manage/criteria/criteria_table.html:26
 #: manage/templates/manage/products/product_list.html:55
@@ -709,51 +742,51 @@ msgstr "Configurabil"
 msgid "Type"
 msgstr "Tip"
 
-#: catalog/models.py:2418 manage/templates/manage/properties/property.html:191
+#: catalog/models.py:2426 manage/templates/manage/properties/property.html:191
 msgid "Display price"
 msgstr "Afișează preț"
 
-#: catalog/models.py:2419 manage/templates/manage/properties/property.html:198
+#: catalog/models.py:2427 manage/templates/manage/properties/property.html:198
 msgid "Add price"
 msgstr "Adaugă preț"
 
-#: catalog/models.py:2421
+#: catalog/models.py:2429
 msgid "Google attribute"
 msgstr ""
 
-#: catalog/models.py:2427
+#: catalog/models.py:2435
 msgid ""
 "What the values of the property are for Google. Variants differ by it in the "
 "structured data of the product page; without it the property only names the "
 "variant."
 msgstr ""
 
-#: catalog/models.py:2433 catalog/models.py:2846
+#: catalog/models.py:2441 catalog/models.py:2854
 msgid "Min"
 msgstr "Min"
 
-#: catalog/models.py:2434 catalog/models.py:2847
+#: catalog/models.py:2442 catalog/models.py:2855
 msgid "Max"
 msgstr "Max"
 
-#: catalog/models.py:2435 catalog/models.py:2443
+#: catalog/models.py:2443 catalog/models.py:2451
 msgid "Step"
 msgstr "Pas"
 
-#: catalog/models.py:2436
+#: catalog/models.py:2444
 msgid "Decimal places"
 msgstr "Zecimale"
 
-#: catalog/models.py:2438
+#: catalog/models.py:2446
 #: manage/templates/manage/properties/delete_property.html:25
 msgid "Required"
 msgstr "Obligatoriu"
 
-#: catalog/models.py:2441
+#: catalog/models.py:2449
 msgid "Step type"
 msgstr "Tip pas"
 
-#: catalog/models.py:2448 manage/products/views.py:177
+#: catalog/models.py:2456 manage/products/views.py:180
 #: manage/templates/manage/base.html:103 manage/templates/manage/base.html:106
 #: manage/templates/manage/properties/property.html:11
 #: manage/templates/manage/properties/property.html:91
@@ -763,7 +796,7 @@ msgstr "Tip pas"
 msgid "Properties"
 msgstr "Proprietăți"
 
-#: catalog/models.py:2656 discounts/models.py:51
+#: catalog/models.py:2664 discounts/models.py:51
 #: manage/templates/manage/criteria/criteria_table.html:28
 #: manage/templates/manage/discounts/delete_discount.html:22
 #: manage/templates/manage/voucher/tabs/_vouchers.html:89
@@ -771,34 +804,57 @@ msgstr "Proprietăți"
 msgid "Value"
 msgstr "Valoare"
 
-#: catalog/models.py:2657
+#: catalog/models.py:2665
 msgid "Value as float"
 msgstr "Valoare număr real"
 
-#: catalog/models.py:2713 catalog/models.py:2768 criteria/models.py:102
+#: catalog/models.py:2721 catalog/models.py:2776 criteria/models.py:102
 msgid "Content type"
 msgstr "Tip conținut"
 
-#: catalog/models.py:2715 catalog/models.py:2770 criteria/models.py:104
+#: catalog/models.py:2723 catalog/models.py:2778 criteria/models.py:104
 msgid "Content id"
 msgstr "Id conținut"
 
-#: catalog/models.py:2719
+#: catalog/models.py:2727
 msgid "Alt"
 msgstr "Text alternativ"
 
-#: catalog/models.py:2811
+#: catalog/models.py:2819
 msgid "Display files"
 msgstr "Afișează fișiere"
 
-#: catalog/models.py:2812 manage/templates/manage/base.html:112
+#: catalog/models.py:2820 manage/templates/manage/base.html:112
 msgid "HTML"
 msgstr "HTML"
 
-#: catalog/models.py:2814
+#: catalog/models.py:2822
 #: manage/templates/manage/static_blocks/static_block.html:83
 msgid "Files"
 msgstr "Fișiere"
+
+#: catalog/models.py:3135 customer/forms.py:100 customer/forms.py:118
+#: customer/forms.py:141
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:68
+#: manage/templates/manage/orders/order.html:167
+#: manage/templates/manage/review_mails/_main.html:98
+#: manage/templates/manage/review_mails/_main.html:136
+msgid "E-mail"
+msgstr "E-mail"
+
+#: catalog/models.py:3138
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:70
+#, fuzzy
+#| msgid "Confirm TOC"
+msgid "Confirmed"
+msgstr "Confirmă TOC"
+
+#: catalog/models.py:3139
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:71
+#, fuzzy
+#| msgid "Modified"
+msgid "Notified"
+msgstr "Modificat"
 
 #: catalog/settings.py:10
 msgid "Integer"
@@ -827,6 +883,7 @@ msgstr "Standard"
 #: manage/templates/manage/products/tabs/_data.html:383
 #: manage/templates/manage/products/tabs/_stock.html:280
 #: manage/templates/manage/properties/delete_property.html:28
+#: manage/templates/manage/review_mails/_sent_mails_rows.html:15
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:25
 #: manage/templates/manage/static_blocks/delete_static_block.html:25
 msgid "Yes"
@@ -1076,181 +1133,23 @@ msgid "Please confirm our terms and conditions"
 msgstr ""
 "Vă rugăm confirmați faptul că sunteți de acord cu termenii si condițiile"
 
-#: checkout/views_new.py:191
+#: checkout/views_new.py:192
 msgid "Your cart is empty, no order has been placed."
 msgstr "Coșul tău este gol, nu a fost plasată nicio comandă."
 
-#: checkout/views_new.py:207
+#: checkout/views_new.py:208
 msgid ""
 "Your shipping or payment method has been changed, please check your order."
 msgstr ""
 "Metoda de livrare sau metoda de plată s-a schimbat, te rog verifică-ți "
 "comanda."
 
-#: checkout/views_new.py:268
+#: checkout/views_new.py:271
 msgid ""
 "Too many invalid voucher numbers have been entered. Please try again later."
 msgstr ""
 "Au fost introduse prea multe coduri de voucher invalide. Te rog încearcă mai "
 "târziu."
-
-#: core/models.py:19
-msgid "Free return"
-msgstr "Retur gratuit"
-
-#: core/models.py:20
-msgid "Customer pays the return"
-msgstr "Clientul plătește returul"
-
-#: core/models.py:23
-msgid "By mail"
-msgstr "Prin poștă"
-
-#: core/models.py:24
-msgid "In store"
-msgstr "În magazin"
-
-#: core/models.py:31
-msgid "Country code"
-msgstr "Cod țară"
-
-#: core/models.py:93
-msgid "Link"
-msgstr "Legătură"
-
-#: core/models.py:183
-msgid "Shop owner"
-msgstr "Proprietar magazin"
-
-#: core/models.py:188
-msgid "Where the shop is. The dashboard shows the weather there."
-msgstr "Unde se află magazinul. Tabloul de bord arată vremea de acolo."
-
-#: core/models.py:190
-msgid "From e-mail address"
-msgstr "Adresă email pt. trimițător"
-
-#: core/models.py:191
-msgid "Notification email addresses"
-msgstr "Adrese de email pt notificare"
-
-#: core/models.py:208
-msgid "Google Analytics ID"
-msgstr "ID Google Analytics"
-
-#: core/models.py:209
-msgid "Google Analytics Site Tracking"
-msgstr "Google Analytics Site Tracking"
-
-#: core/models.py:210
-msgid "Google Analytics E-Commerce Tracking"
-msgstr "Google Analytics E-Commerce Tracking"
-
-#: core/models.py:212
-msgid "Invoice countries"
-msgstr "Țări facturare"
-
-#: core/models.py:213
-msgid "Shipping countries"
-msgstr "Țări livrare"
-
-#: core/models.py:215
-msgid "Default shipping country"
-msgstr "Țară livrare implicită"
-
-#: core/models.py:218
-msgid "Use international currency codes"
-msgstr "Folosește codurile internaționale pentru valută"
-
-#: core/models.py:227
-msgid "Checkout type"
-msgstr "Tipul de finalizare comandă"
-
-#: core/models.py:229
-msgid "Confirm TOC"
-msgstr "Confirmă TOC"
-
-#: core/models.py:237
-msgid "Return days"
-msgstr "Termen de retur în zile"
-
-#: core/models.py:237
-msgid "Days to return a product; 0 means no returns."
-msgstr ""
-"Numărul de zile în care un produs poate fi returnat; 0 înseamnă fără "
-"retururi."
-
-#: core/models.py:239
-msgid "Return fees"
-msgstr "Costuri de retur"
-
-#: core/models.py:241
-msgid "Return method"
-msgstr "Metoda de retur"
-
-#: core/models.py:244
-msgid "Return policy page"
-msgstr "Pagina cu politica de retur"
-
-#: core/models.py:247
-msgid ""
-"Path or URL of the page with the return policy, e.g. /page/"
-"widerrufsbelehrung/."
-msgstr ""
-"Calea sau URL-ul paginii cu politica de retur, de ex. /page/"
-"widerrufsbelehrung/."
-
-#: core/models.py:303 manage/templates/manage/information/environment.html:56
-msgid "Version"
-msgstr "Versiune"
-
-#: core/settings.py:10
-msgid "Tabs"
-msgstr "Tab-uri"
-
-#: core/settings.py:11
-msgid "Footer"
-msgstr "Footer"
-
-#: core/templatetags/lfs_tags.py:224 core/templatetags/lfs_tags.py:251
-#: manage/templates/manage/base.html:82
-#: manage/templates/manage/manufacturers/manufacturer.html:11
-#: manage/templates/manage/manufacturers/manufacturer.html:43
-#: manage/templates/manage/manufacturers/no_manufacturers.html:14
-msgid "Manufacturers"
-msgstr "Producători"
-
-#: core/templatetags/lfs_tags.py:243
-#: portlet/templatetags/lfs_portlets_tags.py:69
-msgid "Information"
-msgstr "Informații"
-
-#: core/templatetags/lfs_tags.py:287
-#, python-format
-msgid "%s tag needs group id as argument"
-msgstr "Cuvântul cheie %s are nevoie de id-ul grupului ca și argument"
-
-#: core/validators.py:19
-msgid "Enter a link without spaces or control characters."
-msgstr "Introdu un link fără spații sau caractere de control."
-
-#: core/validators.py:27
-msgid "Enter an e-mail address after mailto:."
-msgstr "Introdu o adresă de e-mail după mailto:."
-
-#: core/validators.py:33
-msgid ""
-"Enter a URL (https://…), a path within the shop (/page/…), or \"mailto:\" "
-"with an address."
-msgstr ""
-"Introdu un URL (https://…), o cale în magazin (/page/…) sau \"mailto:\" cu o "
-"adresă."
-
-#: core/widgets/image.py:21
-#: manage/templates/manage/categories/tabs/_data.html:18
-#: manage/templates/manage/manufacturers/tabs/_data.html:18
-msgid "Delete image"
-msgstr "Șterge imagine"
 
 #: criteria/models.py:106
 msgid "Sub type"
@@ -1311,7 +1210,7 @@ msgstr "%(name)s: %(operator)s %(value)s"
 msgid "CLAG"
 msgstr "Lungime plus circumferință"
 
-#: criteria/models.py:538 manage/shop/forms.py:93
+#: criteria/models.py:538 manage/shop/forms.py:123
 msgid "Countries"
 msgstr "Țări"
 
@@ -1351,11 +1250,6 @@ msgstr "Acest câmp este necesar."
 #: customer/forms.py:62
 msgid "Verification Number"
 msgstr "Număr de verificare"
-
-#: customer/forms.py:100 customer/forms.py:118 customer/forms.py:141
-#: manage/templates/manage/orders/order.html:167
-msgid "E-mail"
-msgstr "E-mail"
 
 #: customer/forms.py:113 customer/forms.py:207
 msgid "That email address is already in use."
@@ -1457,7 +1351,7 @@ msgstr "Parola ta a fost schimbată."
 msgid "Rate"
 msgstr "Rată"
 
-#: discounts/models.py:55 manage/vouchers/forms.py:51 voucher/models.py:134
+#: discounts/models.py:55 manage/vouchers/forms.py:54 voucher/models.py:134
 msgid "Sums up"
 msgstr "Cumulabil"
 
@@ -1477,21 +1371,43 @@ msgstr "Absolut"
 msgid "Percentage"
 msgstr "Procent"
 
-#: mail/utils.py:34
+#: mail/utils.py:45
 msgid "Your order has been sent"
 msgstr "Comanda ta a fost expediată"
 
-#: mail/utils.py:66
+#: mail/utils.py:77
 msgid "Your order has been paid"
 msgstr "Comanda ta a fost plătită"
 
-#: mail/utils.py:104
+#: mail/utils.py:115
 msgid "Your order has been received"
 msgstr "Comanda ta a fost primită"
 
-#: mail/utils.py:168
+#: mail/utils.py:183
 msgid "New review has been added"
 msgstr "O nouă recenzie a fost adăugată"
+
+#: mail/utils.py:221
+#, python-format
+msgid "Thank you for your review of %(product)s"
+msgstr ""
+
+#: mail/utils.py:261
+#, fuzzy, python-format
+#| msgid "Please rate your products on "
+msgid "Please confirm: notification for %(product)s"
+msgstr "Te rugăm evaluează produsele pe "
+
+#: mail/utils.py:269
+#, fuzzy, python-format
+#| msgid "You are editing a variant of a product."
+msgid "You are already on the list for %(product)s"
+msgstr "Editezi o variantă a unui produs."
+
+#: mail/utils.py:276
+#, python-format
+msgid "%(product)s is deliverable again"
+msgstr ""
 
 #: manage/actions/views.py:82
 msgid "Action has been saved."
@@ -1503,6 +1419,69 @@ msgstr "Acțiunea a fost adaugată."
 
 #: manage/actions/views.py:147
 msgid "Action has been deleted."
+msgstr "Acțiunea a fost ștearsă."
+
+#: manage/back_in_stock/forms.py:9 manage/products/forms.py:134
+#: manage/reviews/forms.py:18
+#: manage/templates/manage/products/tabs/_variants.html:40
+#: manage/templates/manage/properties/property.html:40
+#: manage/templates/manage/property_groups/property_group.html:40
+msgid "All"
+msgstr "Toate"
+
+#: manage/back_in_stock/forms.py:10
+#: manage/templates/manage/review_mails/_main.html:72
+#, fuzzy
+#| msgid "Rating"
+msgid "Waiting"
+msgstr "Evaluare"
+
+#: manage/back_in_stock/forms.py:11
+msgid "Unconfirmed"
+msgstr ""
+
+#: manage/back_in_stock/forms.py:12
+#, fuzzy
+#| msgid "Modified"
+msgctxt "back-in-stock state"
+msgid "Notified"
+msgstr "Modificat"
+
+#: manage/back_in_stock/forms.py:20
+#: manage/templates/manage/actions/action.html:14
+#: manage/templates/manage/categories/category.html:40
+#: manage/templates/manage/criteria/base.html:67
+#: manage/templates/manage/criteria/base.html:68
+#: manage/templates/manage/delivery_times/delivery_time.html:15
+#: manage/templates/manage/discounts/discount.html:16
+#: manage/templates/manage/manufacturers/manufacturer.html:16
+#: manage/templates/manage/pages/page.html:16
+#: manage/templates/manage/products/product.html:43
+#: manage/templates/manage/products/product_list.html:23
+#: manage/templates/manage/properties/property.html:18
+#: manage/templates/manage/property_groups/property_group.html:18
+#: manage/templates/manage/static_blocks/static_block.html:16
+#: manage/templates/manage/voucher/voucher_group.html:16
+msgid "Search"
+msgstr "Caută"
+
+#: manage/back_in_stock/forms.py:24
+#, fuzzy
+#| msgid "Product Details"
+msgid "Product or e-mail..."
+msgstr "Detaliile produsului"
+
+#: manage/back_in_stock/forms.py:28 manage/products/forms.py:79
+#: manage/templates/manage/orders/delete_order.html:31
+#: manage/templates/manage/products/product_list.html:59
+#: manage/templates/manage/voucher/tabs/_vouchers.html:92
+msgid "Status"
+msgstr "Stare"
+
+#: manage/back_in_stock/views.py:80
+#, fuzzy
+#| msgid "Action has been deleted."
+msgid "The notification has been deleted."
 msgstr "Acțiunea a fost ștearsă."
 
 #: manage/carts/forms.py:9 manage/customers/forms.py:21
@@ -1595,7 +1574,7 @@ msgstr ""
 "sunt sortate aici."
 
 #: manage/categories/views.py:298 manage/manufacturers/views.py:248
-#: manage/pages/views.py:172 manage/products/views.py:480
+#: manage/pages/views.py:172 manage/products/views.py:489
 #: manage/shop/views.py:195
 msgid "SEO data has been saved."
 msgstr "Datele SEO au fost salvate."
@@ -1646,19 +1625,19 @@ msgstr "Date de filtrare invalide. Te rog verifică datele introduse."
 msgid "Customer filters have been reset."
 msgstr "Filtrele clienților au fost resetate."
 
-#: manage/dashboard/services.py:364
+#: manage/dashboard/services.py:413
 msgid "Good morning"
 msgstr "Bună dimineața"
 
-#: manage/dashboard/services.py:366
+#: manage/dashboard/services.py:415
 msgid "Good afternoon"
 msgstr "Bună ziua"
 
-#: manage/dashboard/services.py:367
+#: manage/dashboard/services.py:416
 msgid "Good evening"
 msgstr "Bună seara"
 
-#: manage/dashboard/services.py:379
+#: manage/dashboard/services.py:428
 #, python-format
 msgid "%(count)s order to process"
 msgid_plural "%(count)s orders to process"
@@ -1666,7 +1645,7 @@ msgstr[0] "%(count)s comandă de procesat"
 msgstr[1] "%(count)s comenzi de procesat"
 msgstr[2] "%(count)s de comenzi de procesat"
 
-#: manage/dashboard/services.py:380
+#: manage/dashboard/services.py:429
 #, python-format
 msgid "%(count)s review to moderate"
 msgid_plural "%(count)s reviews to moderate"
@@ -1674,7 +1653,7 @@ msgstr[0] "%(count)s recenzie de moderat"
 msgstr[1] "%(count)s recenzii de moderat"
 msgstr[2] "%(count)s de recenzii de moderat"
 
-#: manage/dashboard/services.py:381
+#: manage/dashboard/services.py:430
 #, python-format
 msgid "%(count)s rating mail is due"
 msgid_plural "%(count)s rating mails are due"
@@ -1682,7 +1661,7 @@ msgstr[0] "%(count)s e-mail de evaluare de trimis"
 msgstr[1] "%(count)s e-mailuri de evaluare de trimis"
 msgstr[2] "%(count)s de e-mailuri de evaluare de trimis"
 
-#: manage/dashboard/services.py:385
+#: manage/dashboard/services.py:434
 #, python-format
 msgid "%(count)s product is out of stock"
 msgid_plural "%(count)s products are out of stock"
@@ -1690,81 +1669,87 @@ msgstr[0] "%(count)s produs nu mai este în stoc"
 msgstr[1] "%(count)s produse nu mai sunt în stoc"
 msgstr[2] "%(count)s de produse nu mai sunt în stoc"
 
-#: manage/dashboard/tiles.py:159
+#: manage/dashboard/tiles.py:166
 msgid "Greeting"
 msgstr "Salut"
 
-#: manage/dashboard/tiles.py:162
+#: manage/dashboard/tiles.py:169
 msgid "Latest orders"
 msgstr "Cele mai recente comenzi"
 
-#: manage/dashboard/tiles.py:169 manage/orders/forms.py:58
+#: manage/dashboard/tiles.py:176 manage/orders/forms.py:58
 msgid "Open orders"
 msgstr "Comenzi deschise"
 
-#: manage/dashboard/tiles.py:172
+#: manage/dashboard/tiles.py:179
 msgid "Reviews to moderate"
 msgstr "Recenzii de moderat"
 
-#: manage/dashboard/tiles.py:177 manage/products/forms.py:83
+#: manage/dashboard/tiles.py:184 manage/products/forms.py:83
 msgid "Out of stock"
 msgstr "Stoc epuizat"
 
-#: manage/dashboard/tiles.py:180
+#: manage/dashboard/tiles.py:187
 msgid "Due rating mails"
 msgstr "E-mailuri pentru recenzii de trimis"
 
-#: manage/dashboard/tiles.py:185
+#: manage/dashboard/tiles.py:192
 msgid "Quick links"
 msgstr "Linkuri rapide"
 
-#: manage/dashboard/tiles.py:186
+#: manage/dashboard/tiles.py:193
 msgid "Revenue today"
 msgstr "Venituri astăzi"
 
-#: manage/dashboard/tiles.py:187
+#: manage/dashboard/tiles.py:194
 msgid "Revenue this month"
 msgstr "Venituri luna aceasta"
 
-#: manage/dashboard/tiles.py:188
+#: manage/dashboard/tiles.py:195
 msgid "Revenue this year"
 msgstr "Venituri anul acesta"
 
-#: manage/dashboard/tiles.py:191
+#: manage/dashboard/tiles.py:198
 msgid "Average order value this year"
 msgstr "Valoarea medie a comenzii anul acesta"
 
-#: manage/dashboard/tiles.py:198
+#: manage/dashboard/tiles.py:205
 msgid "Revenue per day against the previous year"
 msgstr "Venituri pe zi față de anul precedent"
 
-#: manage/dashboard/tiles.py:207
+#: manage/dashboard/tiles.py:214
 msgid "Revenue per month against the previous year"
 msgstr "Venituri pe lună comparativ cu anul precedent"
 
-#: manage/dashboard/tiles.py:216
+#: manage/dashboard/tiles.py:223
 msgid "New customers of the last 30 days"
 msgstr "Clienți noi din ultimele 30 de zile"
 
-#: manage/dashboard/tiles.py:222
+#: manage/dashboard/tiles.py:229
 msgid "Top products of the last 30 days"
 msgstr "Top produse din ultimele 30 de zile"
 
-#: manage/dashboard/tiles.py:230
+#: manage/dashboard/tiles.py:237
 msgid "Latest reviews"
 msgstr "Cele mai noi recenzii"
 
-#: manage/dashboard/tiles.py:238
+#: manage/dashboard/tiles.py:245
 msgid "Shelf warmers: not sold for 90 days"
 msgstr "Produse fără vânzare: nevândute de 90 de zile"
 
-#: manage/dashboard/tiles.py:246
+#: manage/dashboard/tiles.py:253
 msgid "Orders per day against the previous year"
 msgstr "Comenzi pe zi față de anul precedent"
 
-#: manage/dashboard/tiles.py:252
+#: manage/dashboard/tiles.py:259 manage/products/forms.py:83
 msgid "Low stock"
 msgstr "Stoc redus"
+
+#: manage/dashboard/tiles.py:262
+#, fuzzy
+#| msgid "Without products"
+msgid "Waiting for products"
+msgstr "Fără produse"
 
 #: manage/dashboard/weather.py:40
 msgid "Clear sky"
@@ -1915,7 +1900,7 @@ msgid "Order State"
 msgstr "Starea comenzii"
 
 #: manage/orders/forms.py:34 manage/templates/manage/orders/order.html:233
-#: order/models.py:94 settings.py:87
+#: order/models.py:94 settings.py:89
 msgid "Payment Method"
 msgstr "Metoda de Plată"
 
@@ -2044,18 +2029,11 @@ msgstr "Toate stările"
 msgid "Inactive"
 msgstr "Inactiv"
 
-#: manage/products/forms.py:79
-#: manage/templates/manage/orders/delete_order.html:31
-#: manage/templates/manage/products/product_list.html:59
-#: manage/templates/manage/voucher/tabs/_vouchers.html:92
-msgid "Status"
-msgstr "Stare"
-
 #: manage/products/forms.py:83
 msgid "All stock"
 msgstr "Tot stocul"
 
-#: manage/products/forms.py:85 manage/products/views.py:180
+#: manage/products/forms.py:85 manage/products/views.py:183
 #: manage/templates/manage/products/product_list.html:58
 msgid "Stock"
 msgstr "Stoc"
@@ -2063,13 +2041,6 @@ msgstr "Stoc"
 #: manage/products/forms.py:95 other_translations.py:8
 msgid "All Calculators"
 msgstr "Toate calculatoarele de preț"
-
-#: manage/products/forms.py:134 manage/reviews/forms.py:18
-#: manage/templates/manage/products/tabs/_variants.html:40
-#: manage/templates/manage/properties/property.html:40
-#: manage/templates/manage/property_groups/property_group.html:40
-msgid "All"
-msgstr "Toate"
 
 #: manage/products/forms.py:289
 msgctxt "Product"
@@ -2092,11 +2063,11 @@ msgstr "Meta cuvinte cheie"
 msgid "Meta Description"
 msgstr "Meta descriere"
 
-#: manage/products/views.py:165
+#: manage/products/views.py:168
 msgid "Product has been added."
 msgstr "Produsul a fost creat."
 
-#: manage/products/views.py:172 manage/templates/manage/actions/action.html:82
+#: manage/products/views.py:175 manage/templates/manage/actions/action.html:82
 #: manage/templates/manage/customer_taxes/customer_tax.html:60
 #: manage/templates/manage/delivery_times/delivery_time.html:76
 #: manage/templates/manage/discounts/discount.html:74
@@ -2108,57 +2079,57 @@ msgstr "Produsul a fost creat."
 msgid "Data"
 msgstr "Date"
 
-#: manage/products/views.py:175
+#: manage/products/views.py:178
 msgid "Attachments"
 msgstr "Atașamente"
 
-#: manage/products/views.py:176
+#: manage/products/views.py:179
 #: manage/templates/manage/products/_sidebar_product.html:21
 msgid "Variants"
 msgstr "Variante"
 
-#: manage/products/views.py:178 manage/products/views.py:1228
+#: manage/products/views.py:181 manage/products/views.py:1253
 msgid "Accessories"
 msgstr "Accesorii"
 
-#: manage/products/views.py:181 manage/templates/manage/seo/seo.html:3
+#: manage/products/views.py:184 manage/templates/manage/seo/seo.html:3
 #: page/admin.py:19
 msgid "SEO"
 msgstr "SEO"
 
-#: manage/products/views.py:182
+#: manage/products/views.py:185
 msgid "Portlets"
 msgstr "Portleturi"
 
-#: manage/products/views.py:386
+#: manage/products/views.py:395
 msgid "Product data has been saved."
 msgstr "Datele produsului au fost salvate."
 
-#: manage/products/views.py:416 manage/products/views.py:1692
+#: manage/products/views.py:425 manage/products/views.py:1717
 msgid "Product has been deleted."
 msgstr "Produsul a fost șters."
 
-#: manage/products/views.py:461
+#: manage/products/views.py:470
 msgid "Product stock data has been saved."
 msgstr "Datele de stoc ale produsului a fost salvate."
 
-#: manage/products/views.py:559
+#: manage/products/views.py:568
 msgid "Categories have been saved."
 msgstr "Categoriile au fost salvate."
 
-#: manage/products/views.py:584
+#: manage/products/views.py:593
 msgid "Active images has been updated."
 msgstr "Imaginile active au fost modificate."
 
-#: manage/products/views.py:598
+#: manage/products/views.py:607
 msgid "Images have been added."
 msgstr "Imaginile au fost adăugate."
 
-#: manage/products/views.py:604
+#: manage/products/views.py:613
 msgid "Images have been updated."
 msgstr "Imaginile au fost actualizate."
 
-#: manage/products/views.py:606 manage/products/views.py:639
+#: manage/products/views.py:615 manage/products/views.py:648
 #: manage/static_blocks/views.py:172
 #, fuzzy
 #| msgid "Removing a property group must be confirmed. Nothing has been saved."
@@ -2166,81 +2137,81 @@ msgid "Deleting files must be confirmed. Nothing has been saved."
 msgstr ""
 "Eliminarea unui grup de proprietăți trebuie confirmată. Nu s-a salvat nimic."
 
-#: manage/products/views.py:630
+#: manage/products/views.py:639
 msgid "Attachments have been added."
 msgstr "Atașamentele au fost adăugate."
 
-#: manage/products/views.py:637
+#: manage/products/views.py:646
 msgid "Attachment has been updated."
 msgstr "Atașamentul a fost actualizat."
 
-#: manage/products/views.py:798
+#: manage/products/views.py:819
 msgid "Property groups have been updated."
 msgstr "Grupurile de proprietăți au fost actualizate."
 
-#: manage/products/views.py:813
+#: manage/products/views.py:834
 msgid "Invalid option."
 msgstr "Opțiune invalidă."
 
-#: manage/products/views.py:852
+#: manage/products/views.py:873
 msgid "No variants have been added."
 msgstr "Nu a fost adăugată nicio variantă."
 
-#: manage/products/views.py:882
+#: manage/products/views.py:903
 #, fuzzy
 #| msgid "Removing a property group must be confirmed. Nothing has been saved."
 msgid "Removing must be confirmed. Nothing has been saved."
 msgstr ""
 "Eliminarea unui grup de proprietăți trebuie confirmată. Nu s-a salvat nimic."
 
-#: manage/products/views.py:1081
+#: manage/products/views.py:1105
 msgid "Variants have been saved."
 msgstr "Variantele au fost salvate."
 
-#: manage/products/views.py:1230
+#: manage/products/views.py:1255
 msgid ""
 "Accessories are products that can be purchased together with this product."
 msgstr ""
 "Accesoriile sunt produse care pot fi cumpărate împreună cu acest produs."
 
-#: manage/products/views.py:1231
+#: manage/products/views.py:1256
 msgid "Accessories have been updated."
 msgstr "Accesoriile au fost modificate."
 
-#: manage/products/views.py:1256 portlet/templatetags/lfs_portlets_tags.py:93
+#: manage/products/views.py:1281 portlet/templatetags/lfs_portlets_tags.py:93
 msgid "Related Products"
 msgstr "Produse conexe"
 
-#: manage/products/views.py:1258
+#: manage/products/views.py:1283
 msgid "Related products are shown to customers who view this product."
 msgstr "Produsele similare sunt afișate clienților care văd acest produs."
 
-#: manage/products/views.py:1259
+#: manage/products/views.py:1284
 msgid "Related products have been updated."
 msgstr "Produsele relaționate au fost modificate."
 
-#: manage/products/views.py:1489
+#: manage/products/views.py:1514
 msgid "Default values"
 msgstr "Valori Implicite"
 
-#: manage/products/views.py:1490
+#: manage/products/views.py:1515
 msgid "Filter values"
 msgstr "Valori filtru"
 
-#: manage/products/views.py:1491
+#: manage/products/views.py:1516
 msgid "Displayed values"
 msgstr "Valori afișate"
 
-#: manage/products/views.py:1559
+#: manage/products/views.py:1584
 msgid "Removing a property group must be confirmed. Nothing has been saved."
 msgstr ""
 "Eliminarea unui grup de proprietăți trebuie confirmată. Nu s-a salvat nimic."
 
-#: manage/products/views.py:1572
+#: manage/products/views.py:1597
 msgid "Properties have been updated."
 msgstr "Proprietățile au fost modificate."
 
-#: manage/products/views.py:1754
+#: manage/products/views.py:1779
 msgid "Invalid filter data."
 msgstr "Date de filtrare invalide."
 
@@ -2317,21 +2288,34 @@ msgstr "Grupul de proprietăți a fost șters."
 msgid "The Property groups have been sorted."
 msgstr "Grupurile de proprietăți au fost sortate."
 
-#: manage/review_mails/services.py:113
+#: manage/review_mails/services.py:110
 msgid "Please rate your products on "
 msgstr "Te rugăm evaluează produsele pe "
 
-#: manage/review_mails/views.py:30
-msgid "Rating mails have been sent successfully."
-msgstr "E-mailurile pentru recenzii au fost trimise."
+#: manage/review_mails/views.py:101
+#, fuzzy, python-brace-format
+#| msgid "Test mails sent to shop notification emails."
+msgid ""
+"Test mails sent to shop notification emails. {failed} could not be sent."
+msgstr ""
+"E-mailurile de test au fost trimise la adresele de notificare ale "
+"magazinului."
 
-#: manage/review_mails/views.py:53
+#: manage/review_mails/views.py:105
 msgid "Test mails sent to shop notification emails."
 msgstr ""
 "E-mailurile de test au fost trimise la adresele de notificare ale "
 "magazinului."
 
-#: manage/review_mails/views.py:55
+#: manage/review_mails/views.py:107
+#, fuzzy, python-brace-format
+#| msgid "Rating mails sent to {} customers."
+msgid ""
+"Rating mails sent to {sent} customers. {failed} could not be sent and stay "
+"due."
+msgstr "E-mailuri pentru recenzii trimise către {} clienți."
+
+#: manage/review_mails/views.py:111
 #, python-brace-format
 msgid "Rating mails sent to {} customers."
 msgstr "E-mailuri pentru recenzii trimise către {} clienți."
@@ -2376,29 +2360,44 @@ msgstr "Metoda de livrare a fost creată."
 msgid "Shipping method has been deleted."
 msgstr "Metoda de livrare a fost ștearsă."
 
-#: manage/shop/forms.py:24 manage/shop/forms.py:87
+#: manage/shop/forms.py:34 manage/shop/forms.py:116
 #: manage/templates/manage/products/tabs/_data.html:9
 msgid "General"
 msgstr "General"
 
-#: manage/shop/forms.py:31
+#: manage/shop/forms.py:41
 msgid "E-Mails"
 msgstr "E-Mail-uri"
 
-#: manage/shop/forms.py:37
+#: manage/shop/forms.py:47
 msgid "Checkout"
 msgstr "Finalizare comandă"
 
-#: manage/shop/forms.py:43
+#: manage/shop/forms.py:53
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:35
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:57
+#: manage/templates/manage/base.html:140 core/models.py:290
+#, fuzzy
+#| msgid "Bank identification code"
+msgid "Back-in-stock notifications"
+msgstr "Cod identificare bancă"
+
+#: manage/shop/forms.py:59
+#, fuzzy
+#| msgid "Rating Mails"
+msgid "Rating mails"
+msgstr "Mailuri evaluări"
+
+#: manage/shop/forms.py:67
 msgid "Google"
 msgstr "Google"
 
-#: manage/shop/forms.py:50 manage/templates/manage/products/tabs/_data.html:444
+#: manage/shop/forms.py:74 manage/templates/manage/products/tabs/_data.html:444
 #: page/admin.py:18
 msgid "Content"
 msgstr "Conținut"
 
-#: manage/shop/forms.py:100
+#: manage/shop/forms.py:130
 msgid "Returns"
 msgstr "Retururi"
 
@@ -2482,6 +2481,7 @@ msgstr "Înapoi la %(name)s"
 
 #: manage/templates/manage/actions/action.html:9
 #: manage/templates/manage/actions/action.html:47
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:72
 #: manage/templates/manage/base.html:80
 #: manage/templates/manage/carts/cart_list.html:90
 #: manage/templates/manage/categories/category.html:76
@@ -2496,23 +2496,6 @@ msgstr "Înapoi la %(name)s"
 #: manage/templates/manage/static_blocks/tabs/_files.html:16
 msgid "Actions"
 msgstr "Acțiuni"
-
-#: manage/templates/manage/actions/action.html:14
-#: manage/templates/manage/categories/category.html:40
-#: manage/templates/manage/criteria/base.html:67
-#: manage/templates/manage/criteria/base.html:68
-#: manage/templates/manage/delivery_times/delivery_time.html:15
-#: manage/templates/manage/discounts/discount.html:16
-#: manage/templates/manage/manufacturers/manufacturer.html:16
-#: manage/templates/manage/pages/page.html:16
-#: manage/templates/manage/products/product.html:43
-#: manage/templates/manage/products/product_list.html:23
-#: manage/templates/manage/properties/property.html:18
-#: manage/templates/manage/property_groups/property_group.html:18
-#: manage/templates/manage/static_blocks/static_block.html:16
-#: manage/templates/manage/voucher/voucher_group.html:16
-msgid "Search"
-msgstr "Caută"
 
 #: manage/templates/manage/actions/action.html:59
 msgid "Add action"
@@ -2537,6 +2520,7 @@ msgstr "Adaugă acțiune"
 
 #: manage/templates/manage/actions/add_action.html:19
 #: manage/templates/manage/actions/delete_action.html:45
+#: manage/templates/manage/back_in_stock/delete_back_in_stock.html:20
 #: manage/templates/manage/carts/delete_cart.html:59
 #: manage/templates/manage/categories/add_category.html:29
 #: manage/templates/manage/categories/delete_category.html:57
@@ -2567,7 +2551,7 @@ msgstr "Adaugă acțiune"
 #: manage/templates/manage/products/change_type.html:18
 #: manage/templates/manage/products/delete_product.html:54
 #: manage/templates/manage/products/remove_property_group.html:28
-#: manage/templates/manage/products/tabs/_variants.html:131
+#: manage/templates/manage/products/tabs/_variants.html:151
 #: manage/templates/manage/properties/add_property.html:19
 #: manage/templates/manage/properties/delete_property.html:45
 #: manage/templates/manage/property_groups/add_property_group.html:12
@@ -2614,7 +2598,7 @@ msgstr "Detaliile acțiunii"
 #: manage/templates/manage/products/delete_product.html:16
 #: manage/templates/manage/properties/delete_property.html:16
 #: manage/templates/manage/property_groups/delete_property_group.html:16
-#: manage/templates/manage/review_mails/review_mails.html:81
+#: manage/templates/manage/review_mails/_main.html:17
 #: manage/templates/manage/reviews/delete_review.html:16
 #: manage/templates/manage/reviews/review_list.html:68
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:16
@@ -2639,11 +2623,119 @@ msgstr ""
 msgid "Create Your First Action"
 msgstr "Creează prima acțiune"
 
+#: manage/templates/manage/back_in_stock/_back_in_stock_rows.html:14
+msgid "Not confirmed"
+msgstr ""
+
+#: manage/templates/manage/back_in_stock/_back_in_stock_rows.html:23
+#: manage/templates/manage/back_in_stock/_back_in_stock_rows.html:24
+#: manage/templates/manage/back_in_stock/delete_back_in_stock.html:16
+#: manage/templates/manage/voucher/delete_vouchers.html:23
+msgid "Delete"
+msgstr "Șterge"
+
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:13
+#: manage/templates/manage/carts/cart.html:16
+#: manage/templates/manage/carts/cart_list.html:14
+#: manage/templates/manage/customers/customer.html:16
+#: manage/templates/manage/customers/customer_list.html:14
+#: manage/templates/manage/orders/order.html:17
+#: manage/templates/manage/orders/order_list.html:16
+#: manage/templates/manage/products/product.html:16
+#: manage/templates/manage/products/product_list.html:14
+#: manage/templates/manage/reviews/review.html:16
+#: manage/templates/manage/reviews/review_list.html:13
+msgid "Filter"
+msgstr "Filtru"
+
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:23
+#: manage/templates/manage/carts/cart.html:57
+#: manage/templates/manage/carts/cart_list.html:55
+#: manage/templates/manage/customers/customer.html:66
+#: manage/templates/manage/customers/customer_list.html:63
+#: manage/templates/manage/orders/order.html:84
+#: manage/templates/manage/orders/order_list.html:81
+#: manage/templates/manage/portlets/portlet_add.html:41
+#: manage/templates/manage/portlets/portlet_edit.html:28
+#: manage/templates/manage/products/product.html:27
+#: manage/templates/manage/reviews/review.html:40
+#: manage/templates/manage/reviews/review_list.html:37
+msgid "Apply"
+msgstr "Aplică"
+
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:26
+#: manage/templates/manage/carts/cart.html:60
+#: manage/templates/manage/carts/cart_list.html:58
+#: manage/templates/manage/customers/customer.html:69
+#: manage/templates/manage/customers/customer_list.html:66
+#: manage/templates/manage/orders/order.html:87
+#: manage/templates/manage/orders/order_list.html:84
+#: manage/templates/manage/products/product.html:32
+#: manage/templates/manage/products/product_list.html:26
+#: manage/templates/manage/reviews/review.html:43
+#: manage/templates/manage/reviews/review_list.html:40
+msgid "Reset"
+msgstr "Resetează"
+
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:40
+msgid "On"
+msgstr ""
+
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:40
+#, fuzzy
+#| msgid "Products that manage their stock and have none left."
+msgid "Products that are not deliverable show the form."
+msgstr "Produse cu gestiunea stocului care nu mai sunt în stoc."
+
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:42
+msgid "Off"
+msgstr ""
+
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:42
+msgid "Products show no form and no mail goes out."
+msgstr ""
+
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:46
+#, fuzzy
+#| msgid "Shop Settings"
+msgid "Shop settings"
+msgstr "Setările magazinului"
+
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:87
+msgid "No notification matches the filter."
+msgstr ""
+
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:89
+#: manage/templates/manage/dashboard/tiles/back_in_stock.html:19
+#, fuzzy
+#| msgid "No customer taxes found."
+msgid "No customer waits for a product."
+msgstr "Nu a fost găsită nicio taxă pentru clienți."
+
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:90
+msgid ""
+"Customers who ask to be notified when a product is deliverable again appear "
+"here."
+msgstr ""
+
+#: manage/templates/manage/back_in_stock/delete_back_in_stock.html:4
+#, fuzzy
+#| msgid "Delete action"
+msgid "Delete notification"
+msgstr "Șterge acțiune"
+
+#: manage/templates/manage/back_in_stock/delete_back_in_stock.html:9
+#, python-format
+msgid ""
+"Delete the notification of %(email)s for %(name)s? The customer will not be "
+"told when the product is deliverable again."
+msgstr ""
+
 #: manage/templates/manage/base.html:64
 msgid "Go to shop"
 msgstr "Mergi la magazin"
 
-#: manage/templates/manage/base.html:64 manage/templates/manage/base.html:157
+#: manage/templates/manage/base.html:64 manage/templates/manage/base.html:158
 msgid "opens in a new tab"
 msgstr "se deschide într-o filă nouă"
 
@@ -2666,6 +2758,14 @@ msgstr "Magazin"
 #: manage/templates/manage/delivery_times/delivery_time.html:44
 msgid "Delivery Times"
 msgstr "Timp de Livrare"
+
+#: manage/templates/manage/base.html:82
+#: manage/templates/manage/manufacturers/manufacturer.html:11
+#: manage/templates/manage/manufacturers/manufacturer.html:43
+#: manage/templates/manage/manufacturers/no_manufacturers.html:14
+#: core/templatetags/lfs_tags.py:224 core/templatetags/lfs_tags.py:251
+msgid "Manufacturers"
+msgstr "Producători"
 
 #: manage/templates/manage/base.html:83
 #: manage/templates/manage/payment_methods/payment_method.html:11
@@ -2779,68 +2879,66 @@ msgid "Discounts"
 msgstr "Disconturi"
 
 #: manage/templates/manage/base.html:139
-#: manage/templates/manage/review_mails/review_mails.html:11
-#: manage/templates/manage/review_mails/review_mails.html:21
 msgid "Rating Mails"
 msgstr "Mailuri evaluări"
 
-#: manage/templates/manage/base.html:144
+#: manage/templates/manage/base.html:145
 msgid "Utils"
 msgstr "Utile"
 
-#: manage/templates/manage/base.html:147
+#: manage/templates/manage/base.html:148
 msgid "Miscellaneous"
 msgstr "Altele"
 
-#: manage/templates/manage/base.html:148
+#: manage/templates/manage/base.html:149
 msgid "Environment"
 msgstr "Mediu"
 
-#: manage/templates/manage/base.html:157
+#: manage/templates/manage/base.html:158
 msgid "Help"
 msgstr "Ajutor"
 
-#: manage/templates/manage/base.html:163
+#: manage/templates/manage/base.html:164
 #: manage/templates/manage/products/tabs/_data.html:477
 msgid "Appearance"
 msgstr "Aspect"
 
-#: manage/templates/manage/base.html:164
+#: manage/templates/manage/base.html:165
 msgctxt "colour mode"
 msgid "Light"
 msgstr "Luminos"
 
-#: manage/templates/manage/base.html:165
+#: manage/templates/manage/base.html:166
 msgctxt "colour mode"
 msgid "Dark"
 msgstr "Întunecat"
 
-#: manage/templates/manage/base.html:166
+#: manage/templates/manage/base.html:167
 msgctxt "colour mode"
 msgid "System"
 msgstr "Sistem"
 
-#: manage/templates/manage/base.html:171
+#: manage/templates/manage/base.html:172
 msgid "Logout"
 msgstr "Ieșire"
 
-#: manage/templates/manage/base.html:192
+#: manage/templates/manage/base.html:193
 msgid "by"
 msgstr "de"
 
-#: manage/templates/manage/base.html:192
+#: manage/templates/manage/base.html:193
 msgid "and contributors"
 msgstr "și contribuitorii"
 
-#: manage/templates/manage/base.html:192
+#: manage/templates/manage/base.html:193
 msgid "All rights reserved"
 msgstr "Toate drepturile rezervate"
 
-#: manage/templates/manage/base.html:193
+#: manage/templates/manage/base.html:194
 msgid "Distributed under the"
 msgstr "Distribuit sub"
 
-#: manage/templates/manage/base.html:193
+#: manage/templates/manage/base.html:194
 msgid "BSD-License"
 msgstr "Licența BSD"
 
@@ -2866,19 +2964,6 @@ msgstr "Șterge coșul"
 msgid "No carts found"
 msgstr "Nu a fost găsit niciun coș"
 
-#: manage/templates/manage/carts/cart.html:16
-#: manage/templates/manage/carts/cart_list.html:14
-#: manage/templates/manage/customers/customer.html:16
-#: manage/templates/manage/customers/customer_list.html:14
-#: manage/templates/manage/orders/order.html:17
-#: manage/templates/manage/orders/order_list.html:16
-#: manage/templates/manage/products/product.html:16
-#: manage/templates/manage/products/product_list.html:14
-#: manage/templates/manage/reviews/review.html:16
-#: manage/templates/manage/reviews/review_list.html:13
-msgid "Filter"
-msgstr "Filtru"
-
 #: manage/templates/manage/carts/cart.html:28
 #: manage/templates/manage/carts/cart_list.html:26
 #: manage/templates/manage/customers/customer.html:28
@@ -2897,33 +2982,6 @@ msgstr "Săptămână"
 #: manage/templates/manage/orders/order_list.html:32
 msgid "Month"
 msgstr "Lună"
-
-#: manage/templates/manage/carts/cart.html:57
-#: manage/templates/manage/carts/cart_list.html:55
-#: manage/templates/manage/customers/customer.html:66
-#: manage/templates/manage/customers/customer_list.html:63
-#: manage/templates/manage/orders/order.html:84
-#: manage/templates/manage/orders/order_list.html:81
-#: manage/templates/manage/portlets/portlet_add.html:41
-#: manage/templates/manage/portlets/portlet_edit.html:28
-#: manage/templates/manage/products/product.html:27
-#: manage/templates/manage/reviews/review.html:40
-#: manage/templates/manage/reviews/review_list.html:37
-msgid "Apply"
-msgstr "Aplică"
-
-#: manage/templates/manage/carts/cart.html:60
-#: manage/templates/manage/carts/cart_list.html:58
-#: manage/templates/manage/customers/customer.html:69
-#: manage/templates/manage/customers/customer_list.html:66
-#: manage/templates/manage/orders/order.html:87
-#: manage/templates/manage/orders/order_list.html:84
-#: manage/templates/manage/products/product.html:32
-#: manage/templates/manage/products/product_list.html:26
-#: manage/templates/manage/reviews/review.html:43
-#: manage/templates/manage/reviews/review_list.html:40
-msgid "Reset"
-msgstr "Resetează"
 
 #: manage/templates/manage/carts/cart.html:83
 msgid "All Carts"
@@ -2950,6 +3008,8 @@ msgstr "Elemente"
 #: manage/templates/manage/orders/order.html:189
 #: manage/templates/manage/orders/order.html:269
 #: manage/templates/manage/orders/order.html:374
+#: manage/templates/manage/review_mails/_main.html:99
+#: manage/templates/manage/review_mails/_main.html:137
 #: manage/templates/manage/snippets/list_count.html:5
 msgid "Total"
 msgstr "Total"
@@ -3082,6 +3142,12 @@ msgstr "Categoriile nu au putut fi sortate."
 #: manage/templates/manage/manufacturers/tabs/_data.html:12
 msgid "Current Image"
 msgstr "Imaginea curentă"
+
+#: manage/templates/manage/categories/tabs/_data.html:18
+#: manage/templates/manage/manufacturers/tabs/_data.html:18
+#: core/widgets/image.py:21
+msgid "Delete image"
+msgstr "Șterge imagine"
 
 #: manage/templates/manage/categories/tabs/_products.html:4
 msgid "Search the products of this category"
@@ -3297,7 +3363,7 @@ msgstr "Numărul comenzii"
 #: manage/templates/manage/customers/tabs/_data.html:129
 #: manage/templates/manage/dashboard/tiles/latest_reviews.html:12
 #: manage/templates/manage/orders/order.html:163
-#: manage/templates/manage/review_mails/review_mails.html:84
+#: manage/templates/manage/review_mails/_main.html:20
 msgid "Date"
 msgstr "Dată"
 
@@ -3375,7 +3441,38 @@ msgstr "Implicit"
 msgid "Previous year"
 msgstr "Anul precedent"
 
+#: manage/templates/manage/dashboard/tiles/average_order_value.html:18
+#: manage/templates/manage/dashboard/tiles/latest_orders.html:37
+#: manage/templates/manage/dashboard/tiles/orders_per_day.html:61
+#: manage/templates/manage/dashboard/tiles/revenue.html:16
+#: manage/templates/manage/dashboard/tiles/revenue_per_day.html:61
+#: manage/templates/manage/dashboard/tiles/revenue_per_month.html:62
+#, fuzzy
+#| msgid "Show customers"
+msgid "Show orders"
+msgstr "Afișează clienții"
+
+#: manage/templates/manage/dashboard/tiles/back_in_stock.html:9
+msgid "Confirmed back-in-stock notifications."
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/back_in_stock.html:23
+msgid "Show notifications"
+msgstr ""
+
 #: manage/templates/manage/dashboard/tiles/due_rating_mails.html:10
+#, fuzzy
+#| msgid "Revenue today"
+msgid "sent today"
+msgstr "Venituri astăzi"
+
+#: manage/templates/manage/dashboard/tiles/due_rating_mails.html:11
+#, fuzzy
+#| msgid "Last used date"
+msgid "last sent"
+msgstr "Data ultimei folosiri"
+
+#: manage/templates/manage/dashboard/tiles/due_rating_mails.html:16
 msgid "Show rating mails"
 msgstr "Afișează e-mailurile pentru recenzii"
 
@@ -3408,6 +3505,12 @@ msgstr "De moderat"
 msgid "No reviews yet."
 msgstr "Încă nu există recenzii."
 
+#: manage/templates/manage/dashboard/tiles/latest_reviews.html:35
+#, fuzzy
+#| msgid "Show inactive reviews"
+msgid "Show reviews"
+msgstr "Afișează recenziile inactive"
+
 #: manage/templates/manage/dashboard/tiles/low_stock.html:26
 #, python-format
 msgid "No products with a stock amount from 1 to %(threshold)s."
@@ -3424,6 +3527,12 @@ msgstr "Clienți care s-au înregistrat în magazin."
 #: manage/templates/manage/dashboard/tiles/new_customers.html:11
 msgid "Show customers"
 msgstr "Afișează clienții"
+
+#: manage/templates/manage/dashboard/tiles/open_orders.html:24
+#, fuzzy
+#| msgid "Open orders"
+msgid "Show open orders"
+msgstr "Comenzi deschise"
 
 #: manage/templates/manage/dashboard/tiles/orders_per_day.html:44
 #: manage/templates/manage/dashboard/tiles/revenue_per_day.html:44
@@ -3782,6 +3891,10 @@ msgstr "Pachete instalate"
 msgid "Package"
 msgstr "Pachet"
 
+#: manage/templates/manage/information/environment.html:56 core/models.py:384
+msgid "Version"
+msgstr "Versiune"
+
 #: manage/templates/manage/manufacturers/add_manufacturer.html:4
 #: manage/templates/manage/manufacturers/add_manufacturer.html:15
 #: manage/templates/manage/manufacturers/manufacturer.html:54
@@ -3835,7 +3948,7 @@ msgid "Search the products of this manufacturer"
 msgstr "Caută produsele acestui producător"
 
 #: manage/templates/manage/manufacturers/view.html:3
-#: manage/templates/manage/review_mails/review_mails.html:87 page/admin.py:33
+#: manage/templates/manage/review_mails/_main.html:23 page/admin.py:33
 msgid "View"
 msgstr "Vezi"
 
@@ -3894,8 +4007,8 @@ msgstr "Numărul comenzii"
 
 #: manage/templates/manage/orders/order.html:164
 #: manage/templates/manage/orders/order.html:185
-#: manage/templates/manage/review_mails/review_mails.html:105
-#: manage/templates/manage/review_mails/review_mails.html:108
+#: manage/templates/manage/review_mails/_main.html:41
+#: manage/templates/manage/review_mails/_main.html:44
 msgid "DATETIME_FORMAT"
 msgstr "DATETIME_FORMAT"
 
@@ -3908,7 +4021,7 @@ msgid "Addresses & Methods"
 msgstr "Adrese și metode"
 
 #: manage/templates/manage/orders/order.html:227 order/models.py:88
-#: settings.py:86
+#: settings.py:88
 msgid "Shipping Method"
 msgstr "Metoda de Livrare"
 
@@ -4139,7 +4252,7 @@ msgstr "Editează"
 #: manage/templates/manage/products/tabs/_categories.html:15
 #: manage/templates/manage/products/tabs/_property_group_row.html:23
 #: manage/templates/manage/products/tabs/_variant_row.html:73
-#: manage/templates/manage/products/tabs/_variants.html:134
+#: manage/templates/manage/products/tabs/_variants.html:154
 #: manage/templates/manage/products/tabs/_variants_local_property.html:28
 #: manage/templates/manage/products/tabs/_variants_local_property_option.html:35
 #: manage/templates/manage/shop/tabs/_new_unit_row.html:18
@@ -4255,14 +4368,14 @@ msgid "Edit Product"
 msgstr "Editează produsul"
 
 #: manage/templates/manage/products/_product_rows.html:73
-#: manage/templates/manage/products/product.html:96
+#: manage/templates/manage/products/product.html:98
 msgid "View Product"
 msgstr "Vezi produs"
 
 #: manage/templates/manage/products/_product_rows.html:81
 #: manage/templates/manage/products/delete_product.html:4
 #: manage/templates/manage/products/delete_product.html:50
-#: manage/templates/manage/products/product.html:91
+#: manage/templates/manage/products/product.html:93
 msgid "Delete Product"
 msgstr "Șterge produs"
 
@@ -4273,7 +4386,7 @@ msgstr "Nu s-a găsit nici un produs."
 
 #: manage/templates/manage/products/add_product.html:4
 #: manage/templates/manage/products/add_product.html:18
-#: manage/templates/manage/products/product.html:83
+#: manage/templates/manage/products/product.html:85
 #: manage/templates/manage/products/product_list.html:83
 msgid "Add Product"
 msgstr "Adaugă produs"
@@ -4329,12 +4442,12 @@ msgstr ""
 msgid "Create Your First Product"
 msgstr "Creează primul produs"
 
-#: manage/templates/manage/products/product.html:52
+#: manage/templates/manage/products/product.html:53
 #: manage/templates/manage/snippets/product_list_filters.html:26
 msgid "Search products"
 msgstr "Caută produse"
 
-#: manage/templates/manage/products/product.html:74
+#: manage/templates/manage/products/product.html:76
 msgid "Base Product"
 msgstr "Produs de bază"
 
@@ -4367,7 +4480,7 @@ msgid "no stored values"
 msgstr "nicio valoare salvată"
 
 #: manage/templates/manage/products/remove_property_group.html:26
-#: manage/templates/manage/products/tabs/_variants.html:129
+#: manage/templates/manage/products/tabs/_variants.html:149
 #: manage/templates/manage/property_groups/remove_confirm.html:70
 #: manage/templates/manage/snippets/sortable_items_confirm.html:23
 msgid "Save and remove"
@@ -4595,15 +4708,27 @@ msgstr "Adaugă variante"
 msgid "Add variants"
 msgstr "Adaugă variante"
 
-#: manage/templates/manage/products/tabs/_variants.html:92
+#: manage/templates/manage/products/tabs/_variants.html:95
+msgid "None (first deliverable variant)"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_variants.html:106
 msgid "No variants"
 msgstr "Nicio variantă"
 
-#: manage/templates/manage/products/tabs/_variants.html:104
+#: manage/templates/manage/products/tabs/_variants.html:119
+#, python-format
+msgid ""
+"The default variant “%(name)s” is not deliverable, so category pages and the "
+"product page show the product as not deliverable. Choose “None (first "
+"deliverable variant)” or another variant in the column “Default”."
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_variants.html:124
 msgid "Display type"
 msgstr "Tip afișare"
 
-#: manage/templates/manage/products/tabs/_variants.html:125
+#: manage/templates/manage/products/tabs/_variants.html:145
 #, fuzzy
 #| msgid "Save and delete"
 msgid "Saving deletes:"
@@ -4628,8 +4753,8 @@ msgstr "Numele noii proprietăți"
 
 #: manage/templates/manage/products/tabs/_variants_local_property.html:44
 #: manage/templates/manage/products/tabs/_variants_local_property.html:45
-msgid "Comma separated option names"
-msgstr "Numele opțiunilor, separate prin virgulă"
+msgid "Option names, separated by semicolons"
+msgstr ""
 
 #: manage/templates/manage/products/tabs/_variants_local_property.html:46
 msgid "Add option"
@@ -4993,57 +5118,177 @@ msgstr "Toate tipurile"
 msgid "Properties of this property group"
 msgstr "Această proprietate nu se află în niciun grup de proprietăți."
 
-#: manage/templates/manage/review_mails/review_mails.html:28
-msgid "There are"
-msgstr "Există"
-
-#: manage/templates/manage/review_mails/review_mails.html:28
-msgid "orders eligible for rating mails."
-msgstr "comenzi eligibile pentru e-mailurile de recenzie."
-
-#: manage/templates/manage/review_mails/review_mails.html:42
-msgid "Test"
-msgstr "Test"
-
-#: manage/templates/manage/review_mails/review_mails.html:42
-msgid "The mails will get to the shop notification email adresses"
-msgstr "Emailurile vor ajunge in căsuța de mail a magazinului"
-
-#: manage/templates/manage/review_mails/review_mails.html:54
-msgid "Send copy"
-msgstr "Trimite copie"
-
-#: manage/templates/manage/review_mails/review_mails.html:54
-msgid ""
-"The mails will also send to the shop notification email adresses (if not in "
-"test mode)"
-msgstr ""
-"Mailurile vor fi trimise și pe adresa de notificări a magazinului ( Dacă nu "
-"ești in modul test)"
-
-#: manage/templates/manage/review_mails/review_mails.html:62
-msgid "Send rating mails"
-msgstr "Trimite mailuri evaluare"
-
-#: manage/templates/manage/review_mails/review_mails.html:69
-msgid "No orders are currently eligible for rating mails."
-msgstr "Momentan nu există comenzi eligibile pentru e-mailurile de recenzie."
-
-#: manage/templates/manage/review_mails/review_mails.html:75
+#: manage/templates/manage/review_mails/_main.html:8
 msgid "Rating mails sent"
 msgstr "Mailurile de evaluare au fost trimise"
 
-#: manage/templates/manage/review_mails/review_mails.html:85
-msgid "Date Closed"
-msgstr "Dată inchidere"
+#: manage/templates/manage/review_mails/_main.html:21
+msgid "Last change of state"
+msgstr ""
 
-#: manage/templates/manage/review_mails/review_mails.html:116
+#: manage/templates/manage/review_mails/_main.html:52
 msgid "View order"
 msgstr "Vezi comandă"
 
-#: manage/templates/manage/review_mails/review_mails.html:128
+#: manage/templates/manage/review_mails/_main.html:64
 msgid "No e-mails have been sent"
 msgstr "Nu s-a trimis nici un email"
+
+#: manage/templates/manage/review_mails/_main.html:75 order/settings.py:17
+msgid "Sent"
+msgstr "Trimis"
+
+#: manage/templates/manage/review_mails/_main.html:83
+#, fuzzy
+#| msgid "Send rating mails"
+msgid "Sent rating mails"
+msgstr "Trimite mailuri evaluare"
+
+#: manage/templates/manage/review_mails/_main.html:94
+#, fuzzy
+#| msgid "Sent"
+msgid "Sent at"
+msgstr "Trimis"
+
+#: manage/templates/manage/review_mails/_main.html:96
+#: manage/templates/manage/review_mails/_main.html:133
+#, fuzzy
+#| msgid "Order State"
+msgid "Order date"
+msgstr "Starea comenzii"
+
+#: manage/templates/manage/review_mails/_main.html:100
+#, fuzzy
+#| msgid "Reviews"
+msgid "Review"
+msgstr "Recenzii"
+
+#: manage/templates/manage/review_mails/_main.html:112
+#, fuzzy
+#| msgid "No e-mails have been sent"
+msgid "No rating mails have been sent yet"
+msgstr "Nu s-a trimis nici un email"
+
+#: manage/templates/manage/review_mails/_main.html:121
+#, fuzzy
+#| msgid "Latest orders"
+msgid "Waiting orders"
+msgstr "Cele mai recente comenzi"
+
+#: manage/templates/manage/review_mails/_main.html:134
+msgid "Due on"
+msgstr ""
+
+#: manage/templates/manage/review_mails/_main.html:149
+#, fuzzy
+#| msgid "orders eligible for rating mails."
+msgid "No orders for rating mails"
+msgstr "comenzi eligibile pentru e-mailurile de recenzie."
+
+#: manage/templates/manage/review_mails/_main.html:150
+msgid ""
+"Orders in the states chosen for rating mails appear here until their rating "
+"mail is sent."
+msgstr ""
+
+#: manage/templates/manage/review_mails/_send_button.html:6
+#, fuzzy, python-format
+#| msgid "Send rating mails"
+msgid "Send rating mails (%(count)s)"
+msgstr "Trimite mailuri evaluare"
+
+#: manage/templates/manage/review_mails/_send_button.html:7
+#, fuzzy
+#| msgid "Send rating mails"
+msgid "Sending…"
+msgstr "Trimite mailuri evaluare"
+
+#: manage/templates/manage/review_mails/_sent_mails_rows.html:15
+#, fuzzy
+#| msgid "Show inactive reviews"
+msgid "Show review"
+msgstr "Afișează recenziile inactive"
+
+#: manage/templates/manage/review_mails/_waiting_orders_rows.html:9
+#, fuzzy
+#| msgid "Snow"
+msgid "now"
+msgstr "Ninsoare"
+
+#: manage/templates/manage/review_mails/review_mails.html:15
+#, fuzzy
+#| msgid "Send rating mails"
+msgid "Sending"
+msgstr "Trimite mailuri evaluare"
+
+#: manage/templates/manage/review_mails/review_mails.html:25
+msgid "Test"
+msgstr "Test"
+
+#: manage/templates/manage/review_mails/review_mails.html:26
+#, fuzzy
+#| msgid "The mails will get to the shop notification email adresses"
+msgid "The mails go only to the shop's notification addresses."
+msgstr "Emailurile vor ajunge in căsuța de mail a magazinului"
+
+#: manage/templates/manage/review_mails/review_mails.html:30
+#, fuzzy
+#| msgid "Go to shop"
+msgid "Copy to the shop"
+msgstr "Mergi la magazin"
+
+#: manage/templates/manage/review_mails/review_mails.html:31
+msgid ""
+"The shop's notification addresses get a copy of each mail (not in a test)."
+msgstr ""
+
+#: manage/templates/manage/review_mails/review_mails.html:40
+#, fuzzy
+#| msgid "Shop Settings"
+msgid "Settings"
+msgstr "Setările magazinului"
+
+#: manage/templates/manage/review_mails/review_mails.html:45
+msgid "Delay"
+msgstr ""
+
+#: manage/templates/manage/review_mails/review_mails.html:46
+#, python-format
+msgid "%(days)s day after the change of state"
+msgid_plural "%(days)s days after the change of state"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: manage/templates/manage/review_mails/review_mails.html:47
+msgid "Maximum age"
+msgstr ""
+
+#: manage/templates/manage/review_mails/review_mails.html:48
+#, python-format
+msgid "%(days)s day"
+msgid_plural "%(days)s days"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: manage/templates/manage/review_mails/review_mails.html:49
+#, fuzzy
+#| msgid "Order State"
+msgid "Order states"
+msgstr "Starea comenzii"
+
+#: manage/templates/manage/review_mails/review_mails.html:50
+#, fuzzy
+#| msgid "No e-mails have been sent"
+msgid "none, no mails are sent"
+msgstr "Nu s-a trimis nici un email"
+
+#: manage/templates/manage/review_mails/review_mails.html:53
+#, fuzzy
+#| msgid "Dashboard settings"
+msgid "Change settings"
+msgstr "Setările tabloului de bord"
 
 #: manage/templates/manage/reviews/_review_rows.html:33
 msgid "View Review"
@@ -5218,11 +5463,11 @@ msgstr "Nu este acceptat aici (tip de fișier greșit):"
 msgid "Please drop only one file here."
 msgstr "Plasați aici un singur fișier."
 
-#: manage/templates/manage/snippets/load_more.html:20
+#: manage/templates/manage/snippets/load_more.html:21
 msgid "Load previous"
 msgstr "Încarcă anterioarele"
 
-#: manage/templates/manage/snippets/load_more.html:25
+#: manage/templates/manage/snippets/load_more.html:26
 msgid "Load more"
 msgstr "Încarcă mai multe"
 
@@ -5412,10 +5657,6 @@ msgid_plural "%(counter)s of them have already been used."
 msgstr[0] "Vouchere șterse: %(count)d."
 msgstr[1] "Vouchere șterse: %(count)d."
 msgstr[2] "Vouchere șterse: %(count)d."
-
-#: manage/templates/manage/voucher/delete_vouchers.html:23
-msgid "Delete"
-msgstr "Șterge"
 
 #: manage/templates/manage/voucher/delete_vouchers.html:31
 #, fuzzy
@@ -5696,11 +5937,13 @@ msgstr "Valoarea minimă a coșului de la care voucherele sunt valabile"
 msgid "Limit"
 msgstr "Limită"
 
-#: manage/vouchers/forms.py:48
-msgid "How many times voucher can be used"
+#: manage/vouchers/forms.py:51
+#, fuzzy
+#| msgid "How many times voucher can be used"
+msgid "How many times the voucher can be used; 0 for unlimited."
 msgstr "De câte ori poate fi folosit un voucher"
 
-#: manage/vouchers/forms.py:54
+#: manage/vouchers/forms.py:57
 msgid "Determines if voucher can be summed up with other discounts"
 msgstr "Stabilește dacă voucherul poate fi cumulat cu alte discounturi"
 
@@ -5865,10 +6108,6 @@ msgstr "Plătit"
 msgid "Prepared"
 msgstr "Pregătită"
 
-#: order/settings.py:17
-msgid "Sent"
-msgstr "Trimis"
-
 #: order/settings.py:18
 msgid "Closed"
 msgstr "Închis"
@@ -5885,11 +6124,11 @@ msgstr "Plată Eșuată"
 msgid "Payment Flagged"
 msgstr "Plată Semnalată"
 
-#: other_translations.py:5 settings.py:72 settings.py:76
+#: other_translations.py:5 settings.py:74 settings.py:78
 msgid "Price excludes tax"
 msgstr "Prețul nu include taxe"
 
-#: other_translations.py:6 settings.py:71 settings.py:75
+#: other_translations.py:6 settings.py:73 settings.py:77
 msgid "Price includes tax"
 msgstr "Prețul include taxe"
 
@@ -5925,11 +6164,11 @@ msgstr "Ultimul număr de comandă"
 msgid "Format"
 msgstr "Format"
 
-#: other_translations.py:17 settings.py:79
+#: other_translations.py:17 settings.py:81
 msgid "Cart Price"
 msgstr "Preț Coș"
 
-#: other_translations.py:18 settings.py:80
+#: other_translations.py:18 settings.py:82
 msgid "Combined Length and Girth"
 msgstr "Lungime plus circumferință"
 
@@ -6019,6 +6258,11 @@ msgstr "Produs de vânzare"
 msgid "Latest products"
 msgstr "Cele mai noi produse"
 
+#: portlet/templatetags/lfs_portlets_tags.py:69
+#: core/templatetags/lfs_tags.py:243
+msgid "Information"
+msgstr "Informații"
+
 #: portlet/templatetags/lfs_portlets_tags.py:81
 msgid "Recent Products"
 msgstr "Produse Recente"
@@ -6079,10 +6323,237 @@ msgstr "Acest voucher nu există."
 msgid "The voucher is reserved at the moment."
 msgstr "Voucherul este rezervat în acest moment."
 
-#: mail/utils.py:216
-#, python-format
-msgid "Thank you for your review of %(product)s"
+#: core/models.py:21
+msgid "Free return"
+msgstr "Retur gratuit"
+
+#: core/models.py:22
+msgid "Customer pays the return"
+msgstr "Clientul plătește returul"
+
+#: core/models.py:25
+msgid "By mail"
+msgstr "Prin poștă"
+
+#: core/models.py:26
+msgid "In store"
+msgstr "În magazin"
+
+#: core/models.py:33
+msgid "Country code"
+msgstr "Cod țară"
+
+#: core/models.py:95
+msgid "Link"
+msgstr "Legătură"
+
+#: core/models.py:213
+msgid "Shop owner"
+msgstr "Proprietar magazin"
+
+#: core/models.py:218
+msgid "Where the shop is. The dashboard shows the weather there."
+msgstr "Unde se află magazinul. Tabloul de bord arată vremea de acolo."
+
+#: core/models.py:220
+msgid "From e-mail address"
+msgstr "Adresă email pt. trimițător"
+
+#: core/models.py:221
+msgid "Notification email addresses"
+msgstr "Adrese de email pt notificare"
+
+#: core/models.py:238
+msgid "Google Analytics ID"
+msgstr "ID Google Analytics"
+
+#: core/models.py:239
+msgid "Google Analytics Site Tracking"
+msgstr "Google Analytics Site Tracking"
+
+#: core/models.py:240
+msgid "Google Analytics E-Commerce Tracking"
+msgstr "Google Analytics E-Commerce Tracking"
+
+#: core/models.py:242
+msgid "Invoice countries"
+msgstr "Țări facturare"
+
+#: core/models.py:243
+msgid "Shipping countries"
+msgstr "Țări livrare"
+
+#: core/models.py:245
+msgid "Default shipping country"
+msgstr "Țară livrare implicită"
+
+#: core/models.py:248
+msgid "Use international currency codes"
+msgstr "Folosește codurile internaționale pentru valută"
+
+#: core/models.py:257
+msgid "Checkout type"
+msgstr "Tipul de finalizare comandă"
+
+#: core/models.py:259
+msgid "Confirm TOC"
+msgstr "Confirmă TOC"
+
+#: core/models.py:267
+msgid "Return days"
+msgstr "Termen de retur în zile"
+
+#: core/models.py:267
+msgid "Days to return a product; 0 means no returns."
 msgstr ""
+"Numărul de zile în care un produs poate fi returnat; 0 înseamnă fără "
+"retururi."
+
+#: core/models.py:269
+msgid "Return fees"
+msgstr "Costuri de retur"
+
+#: core/models.py:271
+msgid "Return method"
+msgstr "Metoda de retur"
+
+#: core/models.py:276
+#, fuzzy
+#| msgid "Shipping State"
+msgid "Shipping costs page"
+msgstr "Livrare județ"
+
+#: core/models.py:280
+msgid ""
+"The note \"inc. VAT\" below prices links to this page; without a page it is "
+"plain text."
+msgstr ""
+
+#: core/models.py:283
+msgid "Return policy page"
+msgstr "Pagina cu politica de retur"
+
+#: core/models.py:286
+msgid ""
+"Path or URL of the page with the return policy, e.g. /page/"
+"widerrufsbelehrung/."
+msgstr ""
+"Calea sau URL-ul paginii cu politica de retur, de ex. /page/"
+"widerrufsbelehrung/."
+
+#: core/models.py:293
+msgid ""
+"Customers can leave their e-mail address on a product that is not "
+"deliverable and get one mail when it is deliverable again."
+msgstr ""
+
+#: core/models.py:298
+#, fuzzy
+#| msgid "Return policy page"
+msgid "Privacy policy page"
+msgstr "Pagina cu politica de retur"
+
+#: core/models.py:301
+#, fuzzy
+#| msgid ""
+#| "Path or URL of the page with the return policy, e.g. /page/"
+#| "widerrufsbelehrung/."
+msgid ""
+"Path or URL of the page with the privacy policy, e.g. /page/datenschutz/."
+msgstr ""
+"Calea sau URL-ul paginii cu politica de retur, de ex. /page/"
+"widerrufsbelehrung/."
+
+#: core/models.py:304
+#, fuzzy
+#| msgid "Rating mails sent"
+msgid "Rating mail delay (days)"
+msgstr "Mailurile de evaluare au fost trimise"
+
+#: core/models.py:306
+msgid ""
+"Days after an order is closed until its customer is asked to rate the "
+"products."
+msgstr ""
+
+#: core/models.py:309
+msgid "Rating mail maximum age (days)"
+msgstr ""
+
+#: core/models.py:311
+msgid "Orders closed longer ago than this get no rating mail."
+msgstr ""
+
+#: core/models.py:314
+#, fuzzy
+#| msgid "Rating mails sent"
+msgid "Rating mail order states"
+msgstr "Mailurile de evaluare au fost trimise"
+
+#: core/models.py:317
+msgid ""
+"Orders in these states get a rating mail; none chosen, no rating mails are "
+"sent."
+msgstr ""
+
+#: core/models.py:335
+msgid "The maximum age must be longer than the delay, or no order is mailed."
+msgstr ""
+
+#: core/settings.py:10
+msgid "Tabs"
+msgstr "Tab-uri"
+
+#: core/settings.py:11
+msgid "Footer"
+msgstr "Footer"
+
+#: core/templatetags/lfs_tags.py:287
+#, python-format
+msgid "%s tag needs group id as argument"
+msgstr "Cuvântul cheie %s are nevoie de id-ul grupului ca și argument"
+
+#: core/validators.py:19
+msgid "Enter a link without spaces or control characters."
+msgstr "Introdu un link fără spații sau caractere de control."
+
+#: core/validators.py:27
+msgid "Enter an e-mail address after mailto:."
+msgstr "Introdu o adresă de e-mail după mailto:."
+
+#: core/validators.py:33
+msgid ""
+"Enter a URL (https://…), a path within the shop (/page/…), or \"mailto:\" "
+"with an address."
+msgstr ""
+"Introdu un URL (https://…), o cale în magazin (/page/…) sau \"mailto:\" cu o "
+"adresă."
+
+#~ msgid "Rating mails have been sent successfully."
+#~ msgstr "E-mailurile pentru recenzii au fost trimise."
+
+#~ msgid "Comma separated option names"
+#~ msgstr "Numele opțiunilor, separate prin virgulă"
+
+#~ msgid "There are"
+#~ msgstr "Există"
+
+#~ msgid "Send copy"
+#~ msgstr "Trimite copie"
+
+#~ msgid ""
+#~ "The mails will also send to the shop notification email adresses (if not "
+#~ "in test mode)"
+#~ msgstr ""
+#~ "Mailurile vor fi trimise și pe adresa de notificări a magazinului ( Dacă "
+#~ "nu ești in modul test)"
+
+#~ msgid "No orders are currently eligible for rating mails."
+#~ msgstr ""
+#~ "Momentan nu există comenzi eligibile pentru e-mailurile de recenzie."
+
+#~ msgid "Date Closed"
+#~ msgstr "Dată inchidere"
 
 #~ msgid "Delivery Time"
 #~ msgstr "Timp de Livrare"
@@ -6583,9 +7054,6 @@ msgstr ""
 #~ msgid "Shipping City"
 #~ msgstr "Livrare oraș"
 
-#~ msgid "Shipping State"
-#~ msgstr "Livrare județ"
-
 #~ msgid "Shipping Postal Code"
 #~ msgstr "Livrare județ"
 
@@ -6849,9 +7317,6 @@ msgstr ""
 
 #~ msgid "Core data"
 #~ msgstr "Date importante"
-
-#~ msgid "Last used date"
-#~ msgstr "Data ultimei folosiri"
 
 #~ msgid "Supplier"
 #~ msgstr "Furnizor"

@@ -275,3 +275,104 @@ def test_blocking_a_slot_marks_the_inherited_portlets_before_saving(manager_page
 
     manager_page.locator("#block-slot-%d" % left.id).uncheck()
     expect(blocked).to_be_hidden()
+
+
+def text_editor(dialog: Locator) -> Locator:
+    """The body of the text editor (TinyMCE) in the portlet dialog, in which the manager writes."""
+    return dialog.frame_locator("iframe").locator("body")
+
+
+def write_bold(dialog: Locator, text: str) -> None:
+    """Replaces the editor's content with the text in bold, typed as a manager does."""
+    body = text_editor(dialog)
+    body.click()
+    body.press("ControlOrMeta+a")
+    body.press("Delete")
+    body.press("ControlOrMeta+b")
+    body.press_sequentially(text)
+
+
+def test_text_portlet_is_written_in_the_text_editor_and_shown_formatted_in_the_shop(
+    manager_page: Page, imprint: ShopPage
+) -> None:
+    manager_page.goto(reverse("lfs_manage_page_portlets", kwargs={"id": imprint.id}))
+    contact = left_slot(manager_page).locator(".portlet-item").nth(1)
+
+    contact.get_by_role("button", name="Edit").click()
+    dialog = manager_page.get_by_role("dialog")
+    expect(dialog.locator(".tox-tinymce")).to_be_visible()
+    write_bold(dialog, "Call us")
+    dialog.get_by_role("button", name="Apply").click()
+    expect(contact).to_contain_text("Changed")
+
+    # Opened again, the dialog has an editor again, with the text applied before.
+    contact.get_by_role("button", name="Edit").click()
+    expect(dialog.locator(".tox-tinymce")).to_have_count(1)
+    expect(text_editor(dialog).locator("strong")).to_have_text("Call us")
+    dialog.get_by_role("button", name="Cancel").click()
+    expect(dialog).to_be_hidden()
+    contact.get_by_role("button", name="Edit").click()
+    expect(dialog.locator(".tox-tinymce")).to_have_count(1)
+    expect(text_editor(dialog).locator("strong")).to_have_text("Call us")
+    dialog.get_by_role("button", name="Cancel").click()
+
+    save_pill(manager_page).get_by_role("button", name="Save").click()
+    expect(manager_page.get_by_text("Portlets have been saved.")).to_be_visible()
+    assert TextPortlet.objects.get(title="Contact").text == "<p><strong>Call us</strong></p>"
+
+    manager_page.goto(imprint.get_absolute_url())
+    expect(manager_page.locator(".portlet-body strong")).to_have_text("Call us")
+
+
+def test_added_text_portlet_is_written_in_the_text_editor(manager_page: Page, imprint: ShopPage) -> None:
+    manager_page.goto(reverse("lfs_manage_page_portlets", kwargs={"id": imprint.id}))
+    added = left_slot(manager_page).locator(".portlet-item").nth(2)
+
+    manager_page.get_by_role("button", name="Text").click()
+    added.get_by_role("button", name="Edit").click()
+    dialog = manager_page.get_by_role("dialog")
+    dialog.get_by_label("Title").fill("Newsletter")
+    write_bold(dialog, "Sign up")
+    dialog.get_by_role("button", name="Apply").click()
+    expect(added).to_contain_text("Newsletter")
+    save_pill(manager_page).get_by_role("button", name="Save").click()
+
+    expect(manager_page.get_by_text("Portlets have been saved.")).to_be_visible()
+    assert TextPortlet.objects.get(title="Newsletter").text == "<p><strong>Sign up</strong></p>"
+
+
+def test_text_editor_of_the_portlet_dialog_takes_the_dark_skin_in_dark_mode(
+    manager_page: Page, imprint: ShopPage
+) -> None:
+    manager_page.emulate_media(color_scheme="dark")
+    manager_page.goto(reverse("lfs_manage_page_portlets", kwargs={"id": imprint.id}))
+
+    left_slot(manager_page).locator(".portlet-item").nth(1).get_by_role("button", name="Edit").click()
+    manager_page.wait_for_function("tinymce.get('id_portlet-text') && tinymce.get('id_portlet-text').initialized")
+
+    assert manager_page.evaluate("tinymce.get('id_portlet-text').options.get('skin')") == "oxide-dark"
+    assert manager_page.evaluate("tinymce.get('id_portlet-text').options.get('content_css')") == ["dark"]
+
+
+def test_link_dialog_of_the_text_editor_takes_input_in_the_portlet_dialog(
+    manager_page: Page, imprint: ShopPage
+) -> None:
+    """The editor's link dialog lies outside the portlet dialog, whose focus trap must not take the focus from it."""
+    manager_page.goto(reverse("lfs_manage_page_portlets", kwargs={"id": imprint.id}))
+    contact = left_slot(manager_page).locator(".portlet-item").nth(1)
+    contact.get_by_role("button", name="Edit").click()
+    dialog = manager_page.locator("#lfs-modal-lg")
+    body = text_editor(dialog)
+    body.click()
+    body.press_sequentially("Write to us")
+    body.press("ControlOrMeta+a")
+
+    dialog.locator(".tox-tinymce").get_by_role("button", name="Insert/edit link").click()
+    manager_page.locator(".tox-dialog").get_by_label("URL").press_sequentially("https://example.com/contact")
+    manager_page.locator(".tox-dialog").get_by_role("button", name="Save").click()
+    dialog.get_by_role("button", name="Apply").click()
+    expect(contact).to_contain_text("Changed")
+    save_pill(manager_page).get_by_role("button", name="Save").click()
+
+    expect(manager_page.get_by_text("Portlets have been saved.")).to_be_visible()
+    assert 'href="https://example.com/contact"' in TextPortlet.objects.get(title="Contact").text

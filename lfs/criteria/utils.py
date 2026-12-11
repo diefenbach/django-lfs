@@ -8,7 +8,7 @@ def get_first_valid(request, objects, product=None):
     Passed object is an object which can have criteria. At the moment these are
     discounts, shipping/payment methods and shipping/payment prices.
     """
-    for object in objects:
-        if object.is_valid(request, product):
-            return object
+    for obj in objects:
+        if obj.is_valid(request, product):
+            return obj
     return None

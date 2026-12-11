@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 10:13+0100\n"
+"POT-Creation-Date: 2026-12-11 19:01+0100\n"
 "PO-Revision-Date: 2011-12-13 09:59+0000\n"
 "Last-Translator: bastichelaar <bas@30loops.net>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -23,12 +23,16 @@ msgstr ""
 #: manage/templates/manage/carts/cart_list.html:85
 #: manage/templates/manage/orders/delete_order.html:19
 #: manage/templates/manage/orders/order_list.html:111
+#: manage/templates/manage/review_mails/_main.html:97
+#: manage/templates/manage/review_mails/_main.html:135
 msgid "Customer"
 msgstr "Klant"
 
 #: addresses/models.py:43
 #: manage/templates/manage/dashboard/tiles/latest_orders.html:12
-#: marketing/models.py:52 order/models.py:261
+#: manage/templates/manage/review_mails/_main.html:95
+#: manage/templates/manage/review_mails/_main.html:132 marketing/models.py:52
+#: order/models.py:261
 msgid "Order"
 msgstr "Bestelling"
 
@@ -52,7 +56,7 @@ msgstr "Regel 2"
 msgid "Zip code"
 msgstr "Postcode"
 
-#: addresses/models.py:51 core/models.py:185
+#: addresses/models.py:51 core/models.py:215
 msgid "City"
 msgstr "Stad"
 
@@ -65,11 +69,13 @@ msgstr "Stad"
 msgid "State"
 msgstr "Status"
 
-#: addresses/models.py:53 settings.py:81
+#: addresses/models.py:53 settings.py:83
 msgid "Country"
 msgstr "Land"
 
-#: addresses/models.py:54 manage/templates/manage/carts/delete_cart.html:40
+#: addresses/models.py:54 catalog/models.py:3137
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:69
+#: manage/templates/manage/carts/delete_cart.html:40
 #: manage/templates/manage/dashboard/tiles/latest_orders.html:13
 #: manage/templates/manage/orders/order_list.html:112
 #: manage/templates/manage/reviews/review_list.html:101 order/models.py:67
@@ -90,8 +96,7 @@ msgid "Phone"
 msgstr "Telefoonnummer"
 
 #: addresses/models.py:125 checkout/views.py:56 customer/views.py:61
-#: customer/views.py:68
-#: manage/templates/manage/review_mails/review_mails.html:83
+#: customer/views.py:68 manage/templates/manage/review_mails/_main.html:19
 msgid "E-Mail"
 msgstr "E-mail"
 
@@ -109,11 +114,11 @@ msgstr "Gebruiker"
 msgid "Session"
 msgstr "Sessie"
 
-#: cart/models.py:75 cart/models.py:336 catalog/models.py:663
+#: cart/models.py:75 cart/models.py:336 catalog/models.py:671
 msgid "Creation date"
 msgstr "Aangemaakt op"
 
-#: cart/models.py:76 cart/models.py:337 catalog/models.py:664
+#: cart/models.py:76 cart/models.py:337 catalog/models.py:672
 msgid "Modification date"
 msgstr "Gewijzigd op"
 
@@ -121,8 +126,9 @@ msgstr "Gewijzigd op"
 msgid "Cart"
 msgstr "Winkelwagen"
 
-#: cart/models.py:334 catalog/models.py:2254 catalog/models.py:2565
-#: catalog/models.py:2645 catalog/models.py:3074
+#: cart/models.py:334 catalog/models.py:2262 catalog/models.py:2573
+#: catalog/models.py:2653 catalog/models.py:3082 catalog/models.py:3133
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:67
 #: manage/templates/manage/carts/cart.html:144
 #: manage/templates/manage/dashboard/tiles/latest_reviews.html:13
 #: manage/templates/manage/dashboard/tiles/low_stock.html:11
@@ -136,7 +142,7 @@ msgstr "Winkelwagen"
 msgid "Product"
 msgstr "Product"
 
-#: cart/models.py:335 catalog/models.py:2260
+#: cart/models.py:335 catalog/models.py:2268
 #: manage/templates/manage/carts/cart.html:145
 #: manage/templates/manage/dashboard/tiles/top_products.html:12
 #: manage/templates/manage/snippets/product_list_offered.html:23
@@ -149,48 +155,48 @@ msgstr "Aantal"
 msgid "Cart item"
 msgstr "Artikel in winkelwagen"
 
-#: cart/models.py:511 catalog/models.py:2505 catalog/models.py:2536
-#: catalog/models.py:2566 catalog/models.py:2599 catalog/models.py:2647
+#: cart/models.py:511 catalog/models.py:2513 catalog/models.py:2544
+#: catalog/models.py:2574 catalog/models.py:2607 catalog/models.py:2655
 #: order/models.py:253
 msgid "Property"
 msgstr "Eigenschap"
 
-#: cart/models.py:513 catalog/models.py:2651
+#: cart/models.py:513 catalog/models.py:2659
 msgid "Property group"
 msgstr "Eigenschapsgroep"
 
-#: cart/views.py:222 cart/views.py:551
+#: cart/views.py:223 cart/views.py:561
 #, python-format
 msgid "Sorry, but '%(product)s' is not available anymore."
 msgstr "Sorry, maar '%(product)s' is niet meer leverbaar."
 
-#: cart/views.py:224 cart/views.py:553
+#: cart/views.py:225 cart/views.py:563
 #, python-format
 msgid "Sorry, but '%(product)s' is only one time available."
 msgstr "Sorry, maar '%(product)s' is maar een keer leverbaar"
 
-#: cart/views.py:226 cart/views.py:555
+#: cart/views.py:227 cart/views.py:565
 #, python-format
 msgid "Sorry, but '%(product)s' is only %(amount)s times available."
 msgstr "Sorry, maar '%(product)s' is maar %(amount)s keer leverbaar."
 
-#: cart/views.py:288
+#: cart/views.py:290
 #, python-format
 msgid "%(name)s must be given."
 msgstr "%(name)s is verplicht."
 
-#: cart/views.py:292
+#: cart/views.py:294
 #, python-format
 msgid "%(name)s must be a number."
 msgstr "%(name)s moet een getal zijn."
 
-#: cart/views.py:295
+#: cart/views.py:297
 #, python-format
 msgid "%(name)s must be between %(min)s and %(max)s %(unit)s."
 msgstr ""
 "%(name)s mag mogen minimaal %(min)s en maximaal %(max)s %(unit)s bevatten"
 
-#: cart/views.py:311
+#: cart/views.py:313
 #, python-format
 msgid ""
 "Your entered value for %(name)s (%(value)s) is not in valid step width, "
@@ -199,15 +205,39 @@ msgstr ""
 "Het ingevoerde aantal voor %(name)s (%(value)s) is niet geldig, welke "
 "%(step)s is."
 
-#: cart/views.py:329
+#: cart/views.py:331
 #, python-format
 msgid "Please choose a valid %(name)s."
 msgstr "Kies een geldige optie voor %(name)s."
 
-#: catalog/models.py:158 catalog/models.py:618 catalog/models.py:2293
-#: catalog/models.py:2397 catalog/models.py:2601 catalog/models.py:2810
-#: catalog/models.py:3099 core/models.py:32 core/models.py:53
-#: core/models.py:182 discounts/models.py:49 manage/customers/forms.py:9
+#: catalog/back_in_stock_views.py:51
+msgid "Back-in-stock notifications are not available."
+msgstr ""
+
+#: catalog/back_in_stock_views.py:54
+#, fuzzy
+#| msgid "The voucher doesn't exist."
+msgid "The product does not exist."
+msgstr "Deze kortingscode bestatus niet."
+
+#: catalog/back_in_stock_views.py:59
+#, fuzzy
+#| msgid "Please choose a valid %(name)s."
+msgid "Please enter a valid e-mail address."
+msgstr "Kies een geldige optie voor %(name)s."
+
+#: catalog/back_in_stock_views.py:61
+msgid "This product is deliverable."
+msgstr ""
+
+#: catalog/back_in_stock_views.py:74
+msgid ""
+"Please check your inbox. We have sent you an e-mail about the notification."
+msgstr ""
+
+#: catalog/models.py:159 catalog/models.py:626 catalog/models.py:2301
+#: catalog/models.py:2405 catalog/models.py:2609 catalog/models.py:2818
+#: catalog/models.py:3107 discounts/models.py:49 manage/customers/forms.py:9
 #: manage/products/forms.py:52 manage/reviews/forms.py:9
 #: manage/templates/manage/categories/delete_category.html:19
 #: manage/templates/manage/customers/customer_list.html:102
@@ -228,7 +258,7 @@ msgstr "Kies een geldige optie voor %(name)s."
 #: manage/templates/manage/property_groups/delete_property_group.html:19
 #: manage/templates/manage/property_groups/tabs/_properties.html:68
 #: manage/templates/manage/property_groups/tabs/_properties.html:107
-#: manage/templates/manage/review_mails/review_mails.html:82
+#: manage/templates/manage/review_mails/_main.html:18
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:19
 #: manage/templates/manage/shop/tabs/_new_unit_row.html:13
 #: manage/templates/manage/shop/tabs/_units.html:24
@@ -238,10 +268,11 @@ msgstr "Kies een geldige optie voor %(name)s."
 #: manage/templates/manage/static_blocks/delete_static_block.html:19
 #: manage/templates/manage/voucher/delete_voucher_group.html:19
 #: manufacturer/models.py:14 payment/models.py:71 shipping/models.py:74
+#: core/models.py:34 core/models.py:55 core/models.py:212
 msgid "Name"
 msgstr "Naam"
 
-#: catalog/models.py:159 catalog/models.py:620
+#: catalog/models.py:160 catalog/models.py:628
 #: manage/templates/manage/categories/delete_category.html:22
 #: manage/templates/manage/manufacturers/delete_manufacturer.html:22
 #: manage/templates/manage/pages/delete_page.html:22 manufacturer/models.py:15
@@ -249,16 +280,16 @@ msgstr "Naam"
 msgid "Slug"
 msgstr "Verkorte naam"
 
-#: catalog/models.py:160 catalog/models.py:725 catalog/models.py:2646
-#: core/models.py:96 manage/templates/manage/categories/delete_category.html:26
+#: catalog/models.py:161 catalog/models.py:733 catalog/models.py:2654
+#: manage/templates/manage/categories/delete_category.html:26 core/models.py:98
 msgid "Parent"
 msgstr "Hoofdcategorie"
 
-#: catalog/models.py:164
+#: catalog/models.py:165
 msgid "Show all products"
 msgstr "Toon alle producten"
 
-#: catalog/models.py:166 catalog/models.py:2294 catalog/models.py:2407
+#: catalog/models.py:167 catalog/models.py:2302 catalog/models.py:2415
 #: catalog/settings.py:71 discounts/models.py:56
 #: manage/templates/manage/base.html:97
 #: manage/templates/manage/carts/cart_list.html:86
@@ -266,101 +297,101 @@ msgstr "Toon alle producten"
 #: manage/templates/manage/discounts/discount.html:74
 #: manage/templates/manage/manufacturers/delete_manufacturer.html:25
 #: manage/templates/manage/products/product.html:12
-#: manage/templates/manage/products/product.html:65
+#: manage/templates/manage/products/product.html:67
 #: manage/templates/manage/products/product_list.html:42
 #: manage/templates/manage/property_groups/property_group.html:54
 #: manage/templates/manage/snippets/product_list_offered.html:11
 msgid "Products"
 msgstr "Producten"
 
-#: catalog/models.py:167 catalog/models.py:633 manufacturer/models.py:17
+#: catalog/models.py:168 catalog/models.py:641 manufacturer/models.py:17
 msgid "Short description"
 msgstr "Korte beschrijving"
 
-#: catalog/models.py:168 catalog/models.py:634 catalog/models.py:2851
-#: catalog/models.py:3071 core/models.py:193 customer_tax/models.py:23
+#: catalog/models.py:169 catalog/models.py:642 catalog/models.py:2859
+#: catalog/models.py:3079 customer_tax/models.py:23
 #: manage/templates/manage/customer_taxes/delete_customer_tax.html:22
 #: manage/templates/manage/product_taxes/delete_tax.html:22
 #: manage/templates/manage/products/tabs/_attachments.html:15
 #: manage/templates/manage/products/tabs/_attachments.html:37
 #: manufacturer/models.py:18 payment/models.py:72 shipping/models.py:75
-#: tax/models.py:19
+#: tax/models.py:19 core/models.py:223
 msgid "Description"
 msgstr "Beschrijving"
 
-#: catalog/models.py:169 catalog/models.py:2721 core/models.py:195
+#: catalog/models.py:170 catalog/models.py:2729
 #: manage/templates/manage/orders/order.html:263
 #: manage/templates/manage/products/product_list.html:52
 #: manufacturer/models.py:20 payment/models.py:74 shipping/models.py:77
+#: core/models.py:225
 msgid "Image"
 msgstr "Afbeelding"
 
-#: catalog/models.py:170 catalog/models.py:2259 catalog/models.py:2295
-#: catalog/models.py:2409 catalog/models.py:2537 catalog/models.py:2567
-#: catalog/models.py:2603 catalog/models.py:2723 catalog/models.py:2816
-#: catalog/models.py:3076 catalog/models.py:3100 core/models.py:95
-#: criteria/models.py:108
+#: catalog/models.py:171 catalog/models.py:2267 catalog/models.py:2303
+#: catalog/models.py:2417 catalog/models.py:2545 catalog/models.py:2575
+#: catalog/models.py:2611 catalog/models.py:2731 catalog/models.py:2824
+#: catalog/models.py:3084 catalog/models.py:3108 criteria/models.py:108
 #: manage/templates/manage/criteria/criteria_table.html:25
 #: manage/templates/manage/products/tabs/_attachments.html:12
 #: manage/templates/manage/shop/tabs/_units.html:23
 #: manage/templates/manage/static_blocks/tabs/_files.html:14
 #: manufacturer/models.py:22 marketing/models.py:14 marketing/models.py:38
-#: page/models.py:19
+#: page/models.py:19 core/models.py:97
 msgid "Position"
 msgstr "Positie"
 
-#: catalog/models.py:171 page/models.py:20
+#: catalog/models.py:172 page/models.py:20
 msgid "Exclude from navigation"
 msgstr "Niet weergeven in navigatie"
 
-#: catalog/models.py:174
+#: catalog/models.py:175
 msgid "Static block Above"
 msgstr "Tekstblok boven"
 
-#: catalog/models.py:183
+#: catalog/models.py:184
 msgid "Static block Below"
 msgstr "Tekstblok onder"
 
-#: catalog/models.py:191
+#: catalog/models.py:192
 msgid "Category template"
 msgstr "Categorie template"
 
-#: catalog/models.py:193 manufacturer/models.py:24
+#: catalog/models.py:194 manufacturer/models.py:24
 msgid "Active formats"
 msgstr "Actieve formaten"
 
-#: catalog/models.py:195 core/models.py:202 manufacturer/models.py:26
+#: catalog/models.py:196 manufacturer/models.py:26 core/models.py:232
 msgid "Product rows"
 msgstr "Product rijen"
 
-#: catalog/models.py:196 core/models.py:201 manufacturer/models.py:27
+#: catalog/models.py:197 manufacturer/models.py:27 core/models.py:231
 msgid "Product cols"
 msgstr "Product kolommen"
 
-#: catalog/models.py:197 core/models.py:203
+#: catalog/models.py:198 core/models.py:233
 msgid "Category cols"
 msgstr "Categorie kolommen"
 
-#: catalog/models.py:199 catalog/models.py:639 core/models.py:231
-#: manufacturer/models.py:29 page/models.py:25
+#: catalog/models.py:200 catalog/models.py:647 manufacturer/models.py:29
+#: page/models.py:25 core/models.py:261
 msgid "Meta title"
 msgstr "Meta titel"
 
-#: catalog/models.py:200 catalog/models.py:640 core/models.py:232
-#: manufacturer/models.py:30 page/models.py:26
+#: catalog/models.py:201 catalog/models.py:648 manufacturer/models.py:30
+#: page/models.py:26 core/models.py:262
 msgid "Meta keywords"
 msgstr "Meta steekwoorden"
 
-#: catalog/models.py:201 catalog/models.py:641 core/models.py:233
-#: manufacturer/models.py:31 page/models.py:27
+#: catalog/models.py:202 catalog/models.py:649 manufacturer/models.py:31
+#: page/models.py:27 core/models.py:263
 msgid "Meta description"
 msgstr "Meta beschrijving"
 
-#: catalog/models.py:208
+#: catalog/models.py:209
 msgid "Category"
 msgstr "Categorie"
 
-#: catalog/models.py:209 catalog/settings.py:72 manage/products/views.py:173
+#: catalog/models.py:210 catalog/settings.py:72 manage/products/views.py:176
 #: manage/templates/manage/base.html:96
 #: manage/templates/manage/categories/category.html:21
 #: manage/templates/manage/categories/category.html:61
@@ -370,15 +401,15 @@ msgstr "Categorie"
 msgid "Categories"
 msgstr "Categorieen"
 
-#: catalog/models.py:618
+#: catalog/models.py:626
 msgid "The name of the product."
 msgstr "De naam van het product"
 
-#: catalog/models.py:620
+#: catalog/models.py:628
 msgid "The unique last part of the Product's URL."
 msgstr "Het unieke gedeelte van de product URL."
 
-#: catalog/models.py:623 discounts/models.py:54 manage/products/forms.py:56
+#: catalog/models.py:631 discounts/models.py:54 manage/products/forms.py:56
 #: manage/products/forms.py:57 manage/templates/manage/orders/order.html:264
 #: manage/templates/manage/products/delete_product.html:22
 #: manage/templates/manage/products/product_list.html:54
@@ -387,12 +418,12 @@ msgstr "Het unieke gedeelte van de product URL."
 msgid "SKU"
 msgstr "SKU"
 
-#: catalog/models.py:623
+#: catalog/models.py:631
 msgid "Your unique article number of the product."
 msgstr "Het unieke artikel nummer van het product."
 
-#: catalog/models.py:625 catalog/models.py:629 catalog/models.py:2417
-#: catalog/models.py:2602 criteria/models.py:441
+#: catalog/models.py:633 catalog/models.py:637 catalog/models.py:2425
+#: catalog/models.py:2610 criteria/models.py:441
 #: manage/templates/manage/carts/cart.html:146
 #: manage/templates/manage/customers/tabs/_data.html:131
 #: manage/templates/manage/orders/order.html:267
@@ -404,50 +435,50 @@ msgstr "Het unieke artikel nummer van het product."
 #: manage/templates/manage/properties/_options.html:20
 #: manage/templates/manage/properties/_options.html:35
 #: manage/templates/manage/properties/_options.html:60
-#: manage/templates/manage/review_mails/review_mails.html:86
+#: manage/templates/manage/review_mails/_main.html:22
 #: manage/templates/manage/shipping_methods/tabs/_prices.html:28
 #: order/models.py:72 payment/models.py:76 payment/models.py:125
 #: shipping/models.py:79 shipping/models.py:164
 msgid "Price"
 msgstr "Prijs"
 
-#: catalog/models.py:627 core/models.py:223
+#: catalog/models.py:635 core/models.py:253
 msgid "Price calculator"
 msgstr "Prijs berekening"
 
-#: catalog/models.py:631
+#: catalog/models.py:639
 msgid "Price unit"
 msgstr "Prijs eenheid"
 
-#: catalog/models.py:632
+#: catalog/models.py:640
 msgid "Quantity field unit"
 msgstr "Eenheid van het aantalveld"
 
-#: catalog/models.py:636 manage/products/views.py:174
+#: catalog/models.py:644 manage/products/views.py:177
 #: manage/templates/manage/base.html:88
 #: manage/templates/manage/images/images.html:20
 msgid "Images"
 msgstr "Afbeeldingen"
 
-#: catalog/models.py:645 manage/products/views.py:179
+#: catalog/models.py:653 manage/products/views.py:182
 msgid "Related products"
 msgstr "Gerelateerde producten"
 
-#: catalog/models.py:653
+#: catalog/models.py:661
 msgid "Acessories"
 msgstr "Accessoires"
 
-#: catalog/models.py:660
+#: catalog/models.py:668
 msgid "For sale"
 msgstr "Aanbieding"
 
-#: catalog/models.py:661
+#: catalog/models.py:669
 msgid "For sale price"
 msgstr "Aanbiedingsprijs"
 
-#: catalog/models.py:662 core/models.py:91 discounts/models.py:50
-#: manage/products/forms.py:75 manage/reviews/forms.py:16
-#: manage/reviews/forms.py:19 manage/reviews/forms.py:31
+#: catalog/models.py:670 discounts/models.py:50 manage/products/forms.py:75
+#: manage/reviews/forms.py:16 manage/reviews/forms.py:19
+#: manage/reviews/forms.py:31
 #: manage/templates/manage/actions/delete_action.html:25
 #: manage/templates/manage/dashboard/tiles/latest_reviews.html:25
 #: manage/templates/manage/discounts/delete_discount.html:32
@@ -464,241 +495,243 @@ msgstr "Aanbiedingsprijs"
 #: manage/templates/manage/static_blocks/delete_static_block.html:22
 #: marketing/models.py:39 page/models.py:16 payment/models.py:69
 #: payment/models.py:127 shipping/models.py:72 shipping/models.py:166
+#: core/models.py:93
 msgid "Active"
 msgstr "Actief"
 
-#: catalog/models.py:668
+#: catalog/models.py:676
 msgid "Deliverable"
 msgstr "Leverbaar"
 
-#: catalog/models.py:669
+#: catalog/models.py:677
 msgid "Manual delivery time"
 msgstr "Aangepaste levertijd"
 
-#: catalog/models.py:673 core/models.py:205
-#: manage/templates/manage/orders/order.html:194 shipping/models.py:81
+#: catalog/models.py:681 manage/templates/manage/orders/order.html:194
+#: shipping/models.py:81 core/models.py:235
 msgid "Delivery time"
 msgstr "Levertijd"
 
-#: catalog/models.py:681
+#: catalog/models.py:689
 msgid "Order time"
 msgstr "Besteltijd"
 
-#: catalog/models.py:686
+#: catalog/models.py:694
 msgid "Ordered at"
 msgstr "Besteld op"
 
-#: catalog/models.py:687
+#: catalog/models.py:695
 msgid "Manage stock amount"
 msgstr "Beheer voorraad"
 
-#: catalog/models.py:688
+#: catalog/models.py:696
 #: manage/templates/manage/dashboard/tiles/low_stock.html:12
 #: manage/templates/manage/dashboard/tiles/shelf_warmers.html:12
 msgid "Stock amount"
 msgstr "Voorraad"
 
-#: catalog/models.py:690
+#: catalog/models.py:698
 msgid "Active packing"
 msgstr "Verpakkingseenheid activeren"
 
-#: catalog/models.py:691
+#: catalog/models.py:699
 msgid "Amount per packing"
 msgstr "Aantal per verpakkingseenheid"
 
-#: catalog/models.py:692
+#: catalog/models.py:700
 msgid "Packing unit"
 msgstr "Verpakkingseenheid"
 
-#: catalog/models.py:695 core/models.py:198
+#: catalog/models.py:703 core/models.py:228
 msgid "Static block"
 msgstr "Tekstblok"
 
-#: catalog/models.py:699 criteria/models.py:814 settings.py:85
+#: catalog/models.py:707 criteria/models.py:814 settings.py:87
 msgid "Weight"
 msgstr "Gewicht"
 
-#: catalog/models.py:700 criteria/models.py:591 settings.py:82
+#: catalog/models.py:708 criteria/models.py:591 settings.py:84
 msgid "Height"
 msgstr "Hoogte"
 
-#: catalog/models.py:701 criteria/models.py:633 settings.py:83
+#: catalog/models.py:709 criteria/models.py:633 settings.py:85
 msgid "Length"
 msgstr "Lengte"
 
-#: catalog/models.py:702 criteria/models.py:856 settings.py:84
+#: catalog/models.py:710 criteria/models.py:856 settings.py:86
 msgid "Width"
 msgstr "Breedte"
 
-#: catalog/models.py:705 discounts/models.py:53 manage/vouchers/forms.py:46
+#: catalog/models.py:713 discounts/models.py:53 manage/vouchers/forms.py:46
 #: order/models.py:73 order/models.py:165 payment/models.py:75
 #: shipping/models.py:78 voucher/models.py:129
 msgid "Tax"
 msgstr "BTW"
 
-#: catalog/models.py:706
+#: catalog/models.py:714
 msgid "Subtype"
 msgstr "Subtype"
 
-#: catalog/models.py:710
+#: catalog/models.py:718
 msgid "Default variant"
 msgstr "Standaard variant"
 
-#: catalog/models.py:713
-#: manage/templates/manage/products/tabs/_variants.html:100
+#: catalog/models.py:721
+#: manage/templates/manage/products/tabs/_variants.html:114
 msgid "Category variant"
 msgstr "Categorievariant"
 
-#: catalog/models.py:719
+#: catalog/models.py:727
 msgid "Variants display type"
 msgstr "Varianten weergavetype"
 
-#: catalog/models.py:727
+#: catalog/models.py:735
 msgid "Active name"
 msgstr "Actieve naam"
 
-#: catalog/models.py:728
+#: catalog/models.py:736
 msgid "Active SKU"
 msgstr "Actieve SKU"
 
-#: catalog/models.py:729
+#: catalog/models.py:737
 msgid "Active short description"
 msgstr "Actieve korte beschrijving"
 
-#: catalog/models.py:730
+#: catalog/models.py:738
 msgid "Active static bock"
 msgstr "Actieve tekstblok"
 
-#: catalog/models.py:731
+#: catalog/models.py:739
 msgid "Active description"
 msgstr "Actieve beschrijving"
 
-#: catalog/models.py:732
+#: catalog/models.py:740
 msgid "Active price"
 msgstr "Actieve prijs"
 
-#: catalog/models.py:733
+#: catalog/models.py:741
 msgid "Active for sale"
 msgstr "Actieve aanbieding"
 
-#: catalog/models.py:734
+#: catalog/models.py:742
 msgid "Active for sale price"
 msgstr "Actieve aanbiedingsprijs"
 
-#: catalog/models.py:735
+#: catalog/models.py:743
 msgid "Active Images"
 msgstr "Actieve afbeeldingen"
 
-#: catalog/models.py:736 manage/products/views.py:1255
+#: catalog/models.py:744 manage/products/views.py:1280
 msgid "Active related products"
 msgstr "Actieve gerelateerde producten"
 
-#: catalog/models.py:737 manage/products/views.py:1227
+#: catalog/models.py:745 manage/products/views.py:1252
 msgid "Active accessories"
 msgstr "Actieve accessoires"
 
-#: catalog/models.py:738
+#: catalog/models.py:746
 msgid "Active meta title"
 msgstr "Actieve meta titel"
 
-#: catalog/models.py:739
+#: catalog/models.py:747
 msgid "Active meta description"
 msgstr "Actieve meta beschrijving"
 
-#: catalog/models.py:740
+#: catalog/models.py:748
 msgid "Active meta keywords"
 msgstr "Actieve meta steekwoorden"
 
-#: catalog/models.py:741
+#: catalog/models.py:749
 msgid "Active dimensions"
 msgstr "Actieve afmetingen"
 
-#: catalog/models.py:743
+#: catalog/models.py:751
 msgid "Product template"
 msgstr "Product template"
 
-#: catalog/models.py:747
+#: catalog/models.py:755
 msgid "Active price calculation"
 msgstr "Actieve prijs berekening"
 
-#: catalog/models.py:748
+#: catalog/models.py:756
 msgid "Price Calculation"
 msgstr "Prijs Berekening"
 
-#: catalog/models.py:751 manage/products/forms.py:282
+#: catalog/models.py:759 manage/products/forms.py:282
 #: manage/products/forms.py:365
 msgid "Active base price"
 msgstr "Basisprijs activeren"
 
-#: catalog/models.py:752
+#: catalog/models.py:760
 msgid "Base price unit"
 msgstr "Eenheid basisprijs"
 
-#: catalog/models.py:753
+#: catalog/models.py:761
 msgid "Base price amount"
 msgstr "Hoeveelheid basisprijs"
 
-#: catalog/models.py:756
+#: catalog/models.py:764
 msgid "SKU Manufacturer"
 msgstr "Leverancier"
 
-#: catalog/models.py:759
+#: catalog/models.py:767
 #: manage/templates/manage/snippets/product_list_row.html:27
 msgid "Manufacturer"
 msgstr "Producent"
 
-#: catalog/models.py:766
+#: catalog/models.py:774
 msgid "Type of quantity field"
 msgstr "Soort aantalveld"
 
-#: catalog/models.py:2257
+#: catalog/models.py:2265
 msgid "Accessory"
 msgstr "Accessoire"
 
-#: catalog/models.py:2398 catalog/models.py:2718 catalog/models.py:3070
-#: core/models.py:92 manage/templates/manage/actions/delete_action.html:19
+#: catalog/models.py:2406 catalog/models.py:2726 catalog/models.py:3078
+#: manage/templates/manage/actions/delete_action.html:19
 #: manage/templates/manage/pages/delete_page.html:19
 #: manage/templates/manage/products/tabs/_attachments.html:14
 #: manage/templates/manage/products/tabs/_attachments.html:34
 #: manage/templates/manage/products/tabs/_images.html:36
 #: manage/templates/manage/static_blocks/tabs/_files.html:15
 #: manage/templates/manage/static_blocks/tabs/_files.html:24 page/models.py:17
+#: core/models.py:94
 msgid "Title"
 msgstr "Titel"
 
-#: catalog/models.py:2401 catalog/models.py:2535 core/models.py:94
+#: catalog/models.py:2409 catalog/models.py:2543 core/models.py:96
 msgid "Group"
 msgstr "Groep"
 
-#: catalog/models.py:2410 catalog/models.py:2849
+#: catalog/models.py:2418 catalog/models.py:2857
 msgid "Unit"
 msgstr "Eenheid"
 
-#: catalog/models.py:2411 manage/templates/manage/properties/property.html:45
+#: catalog/models.py:2419 manage/templates/manage/properties/property.html:45
 #: manage/templates/manage/properties/property.html:73
 msgid "Display on product"
 msgstr "Geef weer op product"
 
-#: catalog/models.py:2412 manage/products/forms.py:132
+#: catalog/models.py:2420 manage/products/forms.py:132
 msgid "Local"
 msgstr "Lokaal"
 
-#: catalog/models.py:2413 manage/templates/manage/properties/property.html:42
+#: catalog/models.py:2421 manage/templates/manage/properties/property.html:42
 #: manage/templates/manage/properties/property.html:70
 msgid "For Variants"
 msgstr "Voor varianten"
 
-#: catalog/models.py:2414 manage/templates/manage/properties/property.html:43
+#: catalog/models.py:2422 manage/templates/manage/properties/property.html:43
 #: manage/templates/manage/properties/property.html:71
 msgid "Filterable"
 msgstr "Filterbaar"
 
-#: catalog/models.py:2415 manage/templates/manage/properties/property.html:44
+#: catalog/models.py:2423 manage/templates/manage/properties/property.html:44
 #: manage/templates/manage/properties/property.html:72
 msgid "Configurable"
 msgstr "Configureerbaar"
 
-#: catalog/models.py:2416 catalog/models.py:2658 customer/models.py:230
+#: catalog/models.py:2424 catalog/models.py:2666 customer/models.py:230
 #: discounts/models.py:52 manage/templates/manage/actions/delete_action.html:22
 #: manage/templates/manage/criteria/criteria_table.html:26
 #: manage/templates/manage/products/product_list.html:55
@@ -709,51 +742,51 @@ msgstr "Configureerbaar"
 msgid "Type"
 msgstr "Type"
 
-#: catalog/models.py:2418 manage/templates/manage/properties/property.html:191
+#: catalog/models.py:2426 manage/templates/manage/properties/property.html:191
 msgid "Display price"
 msgstr "Weergegeven prijs"
 
-#: catalog/models.py:2419 manage/templates/manage/properties/property.html:198
+#: catalog/models.py:2427 manage/templates/manage/properties/property.html:198
 msgid "Add price"
 msgstr "Prijs toevoegen"
 
-#: catalog/models.py:2421
+#: catalog/models.py:2429
 msgid "Google attribute"
 msgstr ""
 
-#: catalog/models.py:2427
+#: catalog/models.py:2435
 msgid ""
 "What the values of the property are for Google. Variants differ by it in the "
 "structured data of the product page; without it the property only names the "
 "variant."
 msgstr ""
 
-#: catalog/models.py:2433 catalog/models.py:2846
+#: catalog/models.py:2441 catalog/models.py:2854
 msgid "Min"
 msgstr "Minimum"
 
-#: catalog/models.py:2434 catalog/models.py:2847
+#: catalog/models.py:2442 catalog/models.py:2855
 msgid "Max"
 msgstr "Maximum"
 
-#: catalog/models.py:2435 catalog/models.py:2443
+#: catalog/models.py:2443 catalog/models.py:2451
 msgid "Step"
 msgstr "Stap"
 
-#: catalog/models.py:2436
+#: catalog/models.py:2444
 msgid "Decimal places"
 msgstr "Aantal decimalen"
 
-#: catalog/models.py:2438
+#: catalog/models.py:2446
 #: manage/templates/manage/properties/delete_property.html:25
 msgid "Required"
 msgstr "Verplicht"
 
-#: catalog/models.py:2441
+#: catalog/models.py:2449
 msgid "Step type"
 msgstr "Stap type"
 
-#: catalog/models.py:2448 manage/products/views.py:177
+#: catalog/models.py:2456 manage/products/views.py:180
 #: manage/templates/manage/base.html:103 manage/templates/manage/base.html:106
 #: manage/templates/manage/properties/property.html:11
 #: manage/templates/manage/properties/property.html:91
@@ -763,7 +796,7 @@ msgstr "Stap type"
 msgid "Properties"
 msgstr "Eigenschappen"
 
-#: catalog/models.py:2656 discounts/models.py:51
+#: catalog/models.py:2664 discounts/models.py:51
 #: manage/templates/manage/criteria/criteria_table.html:28
 #: manage/templates/manage/discounts/delete_discount.html:22
 #: manage/templates/manage/voucher/tabs/_vouchers.html:89
@@ -771,34 +804,57 @@ msgstr "Eigenschappen"
 msgid "Value"
 msgstr "Waarde"
 
-#: catalog/models.py:2657
+#: catalog/models.py:2665
 msgid "Value as float"
 msgstr "Waarde als float"
 
-#: catalog/models.py:2713 catalog/models.py:2768 criteria/models.py:102
+#: catalog/models.py:2721 catalog/models.py:2776 criteria/models.py:102
 msgid "Content type"
 msgstr "Inhoud type"
 
-#: catalog/models.py:2715 catalog/models.py:2770 criteria/models.py:104
+#: catalog/models.py:2723 catalog/models.py:2778 criteria/models.py:104
 msgid "Content id"
 msgstr "Inhoud id"
 
-#: catalog/models.py:2719
+#: catalog/models.py:2727
 msgid "Alt"
 msgstr "Alt-tekst"
 
-#: catalog/models.py:2811
+#: catalog/models.py:2819
 msgid "Display files"
 msgstr "Geef bestanden weer"
 
-#: catalog/models.py:2812 manage/templates/manage/base.html:112
+#: catalog/models.py:2820 manage/templates/manage/base.html:112
 msgid "HTML"
 msgstr "HTML"
 
-#: catalog/models.py:2814
+#: catalog/models.py:2822
 #: manage/templates/manage/static_blocks/static_block.html:83
 msgid "Files"
 msgstr "Bestanden"
+
+#: catalog/models.py:3135 customer/forms.py:100 customer/forms.py:118
+#: customer/forms.py:141
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:68
+#: manage/templates/manage/orders/order.html:167
+#: manage/templates/manage/review_mails/_main.html:98
+#: manage/templates/manage/review_mails/_main.html:136
+msgid "E-mail"
+msgstr "E-mail"
+
+#: catalog/models.py:3138
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:70
+#, fuzzy
+#| msgid "Confirm TOC"
+msgid "Confirmed"
+msgstr "Bevestig de algemene voorwaarden"
+
+#: catalog/models.py:3139
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:71
+#, fuzzy
+#| msgid "Modified"
+msgid "Notified"
+msgstr "Gewijzigd"
 
 #: catalog/settings.py:10
 msgid "Integer"
@@ -827,6 +883,7 @@ msgstr "Standaard"
 #: manage/templates/manage/products/tabs/_data.html:383
 #: manage/templates/manage/products/tabs/_stock.html:280
 #: manage/templates/manage/properties/delete_property.html:28
+#: manage/templates/manage/review_mails/_sent_mails_rows.html:15
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:25
 #: manage/templates/manage/static_blocks/delete_static_block.html:25
 msgid "Yes"
@@ -1074,179 +1131,21 @@ msgstr "Je bent geregistreerd en ingelogd"
 msgid "Please confirm our terms and conditions"
 msgstr "Bevestig onze algemene voorwaarden"
 
-#: checkout/views_new.py:191
+#: checkout/views_new.py:192
 msgid "Your cart is empty, no order has been placed."
 msgstr "Je winkelwagen is leeg, er is geen bestelling geplaatst."
 
-#: checkout/views_new.py:207
+#: checkout/views_new.py:208
 msgid ""
 "Your shipping or payment method has been changed, please check your order."
 msgstr ""
 "Je verzendwijze of betalingswijze is gewijzigd, controleer je bestelling."
 
-#: checkout/views_new.py:268
+#: checkout/views_new.py:271
 msgid ""
 "Too many invalid voucher numbers have been entered. Please try again later."
 msgstr ""
 "Er zijn te veel ongeldige kortingscodes ingevoerd. Probeer het later opnieuw."
-
-#: core/models.py:19
-msgid "Free return"
-msgstr "Gratis retourneren"
-
-#: core/models.py:20
-msgid "Customer pays the return"
-msgstr "Klant betaalt de retourkosten"
-
-#: core/models.py:23
-msgid "By mail"
-msgstr "Per post"
-
-#: core/models.py:24
-msgid "In store"
-msgstr "In de winkel"
-
-#: core/models.py:31
-msgid "Country code"
-msgstr "Land code"
-
-#: core/models.py:93
-msgid "Link"
-msgstr "Link"
-
-#: core/models.py:183
-msgid "Shop owner"
-msgstr "Winkel eigenaar"
-
-#: core/models.py:188
-msgid "Where the shop is. The dashboard shows the weather there."
-msgstr "Waar de winkel is. Het dashboard toont daar het weer."
-
-#: core/models.py:190
-msgid "From e-mail address"
-msgstr "Van e-mail adres"
-
-#: core/models.py:191
-msgid "Notification email addresses"
-msgstr "Notificatie e-mail adressen"
-
-#: core/models.py:208
-msgid "Google Analytics ID"
-msgstr "Google Analytics ID"
-
-#: core/models.py:209
-msgid "Google Analytics Site Tracking"
-msgstr "Google Analytics statistieken"
-
-#: core/models.py:210
-msgid "Google Analytics E-Commerce Tracking"
-msgstr "Google Analytics e-commerce statistieken"
-
-#: core/models.py:212
-msgid "Invoice countries"
-msgstr "Landen"
-
-#: core/models.py:213
-msgid "Shipping countries"
-msgstr "Landen"
-
-#: core/models.py:215
-msgid "Default shipping country"
-msgstr "Standaard land"
-
-#: core/models.py:218
-msgid "Use international currency codes"
-msgstr "Gebruik internationale munteenheden"
-
-#: core/models.py:227
-msgid "Checkout type"
-msgstr "Kassa soort"
-
-#: core/models.py:229
-msgid "Confirm TOC"
-msgstr "Bevestig de algemene voorwaarden"
-
-#: core/models.py:237
-msgid "Return days"
-msgstr "Retourtermijn in dagen"
-
-#: core/models.py:237
-msgid "Days to return a product; 0 means no returns."
-msgstr ""
-"Aantal dagen waarin een product geretourneerd kan worden; 0 betekent geen "
-"retouren."
-
-#: core/models.py:239
-msgid "Return fees"
-msgstr "Retourkosten"
-
-#: core/models.py:241
-msgid "Return method"
-msgstr "Retourwijze"
-
-#: core/models.py:244
-msgid "Return policy page"
-msgstr "Pagina met het herroepingsbeleid"
-
-#: core/models.py:247
-msgid ""
-"Path or URL of the page with the return policy, e.g. /page/"
-"widerrufsbelehrung/."
-msgstr ""
-"Pad of URL van de pagina met het herroepingsbeleid, bijv. /page/"
-"widerrufsbelehrung/."
-
-#: core/models.py:303 manage/templates/manage/information/environment.html:56
-msgid "Version"
-msgstr "Versie"
-
-#: core/settings.py:10
-msgid "Tabs"
-msgstr "Tabs"
-
-#: core/settings.py:11
-msgid "Footer"
-msgstr "Footer"
-
-#: core/templatetags/lfs_tags.py:224 core/templatetags/lfs_tags.py:251
-#: manage/templates/manage/base.html:82
-#: manage/templates/manage/manufacturers/manufacturer.html:11
-#: manage/templates/manage/manufacturers/manufacturer.html:43
-#: manage/templates/manage/manufacturers/no_manufacturers.html:14
-msgid "Manufacturers"
-msgstr "Leveranciers"
-
-#: core/templatetags/lfs_tags.py:243
-#: portlet/templatetags/lfs_portlets_tags.py:69
-msgid "Information"
-msgstr "Informatie"
-
-#: core/templatetags/lfs_tags.py:287
-#, python-format
-msgid "%s tag needs group id as argument"
-msgstr "%s tag heeft group id als argument nodig"
-
-#: core/validators.py:19
-msgid "Enter a link without spaces or control characters."
-msgstr "Voer een link in zonder spaties of stuurtekens."
-
-#: core/validators.py:27
-msgid "Enter an e-mail address after mailto:."
-msgstr "Voer na mailto: een e-mailadres in."
-
-#: core/validators.py:33
-msgid ""
-"Enter a URL (https://…), a path within the shop (/page/…), or \"mailto:\" "
-"with an address."
-msgstr ""
-"Voer een URL (https://…), een pad in de winkel (/page/…) of \"mailto:\" met "
-"een adres in."
-
-#: core/widgets/image.py:21
-#: manage/templates/manage/categories/tabs/_data.html:18
-#: manage/templates/manage/manufacturers/tabs/_data.html:18
-msgid "Delete image"
-msgstr "Verwijder afbeelding"
 
 #: criteria/models.py:106
 msgid "Sub type"
@@ -1307,7 +1206,7 @@ msgstr "%(name)s: %(operator)s %(value)s"
 msgid "CLAG"
 msgstr "Lengte plus omtrek"
 
-#: criteria/models.py:538 manage/shop/forms.py:93
+#: criteria/models.py:538 manage/shop/forms.py:123
 msgid "Countries"
 msgstr "Landen"
 
@@ -1347,11 +1246,6 @@ msgstr "Dit veld is verplicht"
 #: customer/forms.py:62
 msgid "Verification Number"
 msgstr "Verificatie nummer"
-
-#: customer/forms.py:100 customer/forms.py:118 customer/forms.py:141
-#: manage/templates/manage/orders/order.html:167
-msgid "E-mail"
-msgstr "E-mail"
 
 #: customer/forms.py:113 customer/forms.py:207
 msgid "That email address is already in use."
@@ -1453,7 +1347,7 @@ msgstr "Je wachtwoord is gewijzigd."
 msgid "Rate"
 msgstr "Waardering"
 
-#: discounts/models.py:55 manage/vouchers/forms.py:51 voucher/models.py:134
+#: discounts/models.py:55 manage/vouchers/forms.py:54 voucher/models.py:134
 msgid "Sums up"
 msgstr "Cumuleerbaar"
 
@@ -1473,21 +1367,43 @@ msgstr "Absoluut"
 msgid "Percentage"
 msgstr "Percentage"
 
-#: mail/utils.py:34
+#: mail/utils.py:45
 msgid "Your order has been sent"
 msgstr "Je bestelling is verzonden"
 
-#: mail/utils.py:66
+#: mail/utils.py:77
 msgid "Your order has been paid"
 msgstr "Je bestelling is betaald"
 
-#: mail/utils.py:104
+#: mail/utils.py:115
 msgid "Your order has been received"
 msgstr "Je opdracht is ontvangen"
 
-#: mail/utils.py:168
+#: mail/utils.py:183
 msgid "New review has been added"
 msgstr "Er is een nieuwe review toegevoegd"
+
+#: mail/utils.py:221
+#, python-format
+msgid "Thank you for your review of %(product)s"
+msgstr ""
+
+#: mail/utils.py:261
+#, fuzzy, python-format
+#| msgid "Please rate your products on "
+msgid "Please confirm: notification for %(product)s"
+msgstr "Waardeer uw producten op"
+
+#: mail/utils.py:269
+#, fuzzy, python-format
+#| msgid "You are editing a variant of a product."
+msgid "You are already on the list for %(product)s"
+msgstr "Je bewerkt een variant van een product."
+
+#: mail/utils.py:276
+#, python-format
+msgid "%(product)s is deliverable again"
+msgstr ""
 
 #: manage/actions/views.py:82
 msgid "Action has been saved."
@@ -1499,6 +1415,69 @@ msgstr "De actie is toegevoegd."
 
 #: manage/actions/views.py:147
 msgid "Action has been deleted."
+msgstr "De actie is verwijderd."
+
+#: manage/back_in_stock/forms.py:9 manage/products/forms.py:134
+#: manage/reviews/forms.py:18
+#: manage/templates/manage/products/tabs/_variants.html:40
+#: manage/templates/manage/properties/property.html:40
+#: manage/templates/manage/property_groups/property_group.html:40
+msgid "All"
+msgstr "Alles"
+
+#: manage/back_in_stock/forms.py:10
+#: manage/templates/manage/review_mails/_main.html:72
+#, fuzzy
+#| msgid "Rating"
+msgid "Waiting"
+msgstr "Beoordeling"
+
+#: manage/back_in_stock/forms.py:11
+msgid "Unconfirmed"
+msgstr ""
+
+#: manage/back_in_stock/forms.py:12
+#, fuzzy
+#| msgid "Modified"
+msgctxt "back-in-stock state"
+msgid "Notified"
+msgstr "Gewijzigd"
+
+#: manage/back_in_stock/forms.py:20
+#: manage/templates/manage/actions/action.html:14
+#: manage/templates/manage/categories/category.html:40
+#: manage/templates/manage/criteria/base.html:67
+#: manage/templates/manage/criteria/base.html:68
+#: manage/templates/manage/delivery_times/delivery_time.html:15
+#: manage/templates/manage/discounts/discount.html:16
+#: manage/templates/manage/manufacturers/manufacturer.html:16
+#: manage/templates/manage/pages/page.html:16
+#: manage/templates/manage/products/product.html:43
+#: manage/templates/manage/products/product_list.html:23
+#: manage/templates/manage/properties/property.html:18
+#: manage/templates/manage/property_groups/property_group.html:18
+#: manage/templates/manage/static_blocks/static_block.html:16
+#: manage/templates/manage/voucher/voucher_group.html:16
+msgid "Search"
+msgstr "Zoeken"
+
+#: manage/back_in_stock/forms.py:24
+#, fuzzy
+#| msgid "Product Details"
+msgid "Product or e-mail..."
+msgstr "Productgegevens"
+
+#: manage/back_in_stock/forms.py:28 manage/products/forms.py:79
+#: manage/templates/manage/orders/delete_order.html:31
+#: manage/templates/manage/products/product_list.html:59
+#: manage/templates/manage/voucher/tabs/_vouchers.html:92
+msgid "Status"
+msgstr "Status"
+
+#: manage/back_in_stock/views.py:80
+#, fuzzy
+#| msgid "Action has been deleted."
+msgid "The notification has been deleted."
 msgstr "De actie is verwijderd."
 
 #: manage/carts/forms.py:9 manage/customers/forms.py:21
@@ -1591,7 +1570,7 @@ msgstr ""
 "daarom worden ze hier niet gesorteerd."
 
 #: manage/categories/views.py:298 manage/manufacturers/views.py:248
-#: manage/pages/views.py:172 manage/products/views.py:480
+#: manage/pages/views.py:172 manage/products/views.py:489
 #: manage/shop/views.py:195
 msgid "SEO data has been saved."
 msgstr "SEO gegevens zijn opgeslagen."
@@ -1642,121 +1621,127 @@ msgstr "Ongeldige filtergegevens. Controleer je invoer."
 msgid "Customer filters have been reset."
 msgstr "Klantfilters zijn teruggezet."
 
-#: manage/dashboard/services.py:364
+#: manage/dashboard/services.py:413
 msgid "Good morning"
 msgstr "Goedemorgen"
 
-#: manage/dashboard/services.py:366
+#: manage/dashboard/services.py:415
 msgid "Good afternoon"
 msgstr "Goedemiddag"
 
-#: manage/dashboard/services.py:367
+#: manage/dashboard/services.py:416
 msgid "Good evening"
 msgstr "Goedenavond"
 
-#: manage/dashboard/services.py:379
+#: manage/dashboard/services.py:428
 #, python-format
 msgid "%(count)s order to process"
 msgid_plural "%(count)s orders to process"
 msgstr[0] "%(count)s bestelling te verwerken"
 msgstr[1] "%(count)s bestellingen te verwerken"
 
-#: manage/dashboard/services.py:380
+#: manage/dashboard/services.py:429
 #, python-format
 msgid "%(count)s review to moderate"
 msgid_plural "%(count)s reviews to moderate"
 msgstr[0] "%(count)s beoordeling te modereren"
 msgstr[1] "%(count)s beoordelingen te modereren"
 
-#: manage/dashboard/services.py:381
+#: manage/dashboard/services.py:430
 #, python-format
 msgid "%(count)s rating mail is due"
 msgid_plural "%(count)s rating mails are due"
 msgstr[0] "%(count)s beoordelingsmail staat klaar"
 msgstr[1] "%(count)s beoordelingsmails staan klaar"
 
-#: manage/dashboard/services.py:385
+#: manage/dashboard/services.py:434
 #, python-format
 msgid "%(count)s product is out of stock"
 msgid_plural "%(count)s products are out of stock"
 msgstr[0] "%(count)s product is uitverkocht"
 msgstr[1] "%(count)s producten zijn uitverkocht"
 
-#: manage/dashboard/tiles.py:159
+#: manage/dashboard/tiles.py:166
 msgid "Greeting"
 msgstr "Begroeting"
 
-#: manage/dashboard/tiles.py:162
+#: manage/dashboard/tiles.py:169
 msgid "Latest orders"
 msgstr "Nieuwste bestellingen"
 
-#: manage/dashboard/tiles.py:169 manage/orders/forms.py:58
+#: manage/dashboard/tiles.py:176 manage/orders/forms.py:58
 msgid "Open orders"
 msgstr "Openstaande bestellingen"
 
-#: manage/dashboard/tiles.py:172
+#: manage/dashboard/tiles.py:179
 msgid "Reviews to moderate"
 msgstr "Te controleren beoordelingen"
 
-#: manage/dashboard/tiles.py:177 manage/products/forms.py:83
+#: manage/dashboard/tiles.py:184 manage/products/forms.py:83
 msgid "Out of stock"
 msgstr "Niet op voorraad"
 
-#: manage/dashboard/tiles.py:180
+#: manage/dashboard/tiles.py:187
 msgid "Due rating mails"
 msgstr "Te versturen beoordelingsmails"
 
-#: manage/dashboard/tiles.py:185
+#: manage/dashboard/tiles.py:192
 msgid "Quick links"
 msgstr "Snelkoppelingen"
 
-#: manage/dashboard/tiles.py:186
+#: manage/dashboard/tiles.py:193
 msgid "Revenue today"
 msgstr "Omzet vandaag"
 
-#: manage/dashboard/tiles.py:187
+#: manage/dashboard/tiles.py:194
 msgid "Revenue this month"
 msgstr "Omzet deze maand"
 
-#: manage/dashboard/tiles.py:188
+#: manage/dashboard/tiles.py:195
 msgid "Revenue this year"
 msgstr "Omzet dit jaar"
 
-#: manage/dashboard/tiles.py:191
+#: manage/dashboard/tiles.py:198
 msgid "Average order value this year"
 msgstr "Gemiddelde bestelwaarde dit jaar"
 
-#: manage/dashboard/tiles.py:198
+#: manage/dashboard/tiles.py:205
 msgid "Revenue per day against the previous year"
 msgstr "Omzet per dag vergeleken met het vorige jaar"
 
-#: manage/dashboard/tiles.py:207
+#: manage/dashboard/tiles.py:214
 msgid "Revenue per month against the previous year"
 msgstr "Omzet per maand vergeleken met vorig jaar"
 
-#: manage/dashboard/tiles.py:216
+#: manage/dashboard/tiles.py:223
 msgid "New customers of the last 30 days"
 msgstr "Nieuwe klanten van de laatste 30 dagen"
 
-#: manage/dashboard/tiles.py:222
+#: manage/dashboard/tiles.py:229
 msgid "Top products of the last 30 days"
 msgstr "Topproducten van de laatste 30 dagen"
 
-#: manage/dashboard/tiles.py:230
+#: manage/dashboard/tiles.py:237
 msgid "Latest reviews"
 msgstr "Nieuwste beoordelingen"
 
-#: manage/dashboard/tiles.py:238
+#: manage/dashboard/tiles.py:245
 msgid "Shelf warmers: not sold for 90 days"
 msgstr "Winkeldochters: 90 dagen niet verkocht"
 
-#: manage/dashboard/tiles.py:246
+#: manage/dashboard/tiles.py:253
 msgid "Orders per day against the previous year"
 msgstr "Bestellingen per dag vergeleken met het vorige jaar"
 
-#: manage/dashboard/tiles.py:252
+#: manage/dashboard/tiles.py:259 manage/products/forms.py:83
 msgid "Low stock"
 msgstr "Lage voorraad"
+
+#: manage/dashboard/tiles.py:262
+#, fuzzy
+#| msgid "Without products"
+msgid "Waiting for products"
+msgstr "Zonder producten"
 
 #: manage/dashboard/weather.py:40
 msgid "Clear sky"
@@ -1906,7 +1891,7 @@ msgid "Order State"
 msgstr "Bestelstatus"
 
 #: manage/orders/forms.py:34 manage/templates/manage/orders/order.html:233
-#: order/models.py:94 settings.py:87
+#: order/models.py:94 settings.py:89
 msgid "Payment Method"
 msgstr "Betaalwijze"
 
@@ -2035,18 +2020,11 @@ msgstr "Alle statussen"
 msgid "Inactive"
 msgstr "Inactief"
 
-#: manage/products/forms.py:79
-#: manage/templates/manage/orders/delete_order.html:31
-#: manage/templates/manage/products/product_list.html:59
-#: manage/templates/manage/voucher/tabs/_vouchers.html:92
-msgid "Status"
-msgstr "Status"
-
 #: manage/products/forms.py:83
 msgid "All stock"
 msgstr "Alle voorraad"
 
-#: manage/products/forms.py:85 manage/products/views.py:180
+#: manage/products/forms.py:85 manage/products/views.py:183
 #: manage/templates/manage/products/product_list.html:58
 msgid "Stock"
 msgstr "Voorraad"
@@ -2054,13 +2032,6 @@ msgstr "Voorraad"
 #: manage/products/forms.py:95 other_translations.py:8
 msgid "All Calculators"
 msgstr "Alle prijsberekeningen"
-
-#: manage/products/forms.py:134 manage/reviews/forms.py:18
-#: manage/templates/manage/products/tabs/_variants.html:40
-#: manage/templates/manage/properties/property.html:40
-#: manage/templates/manage/property_groups/property_group.html:40
-msgid "All"
-msgstr "Alles"
 
 #: manage/products/forms.py:289
 msgctxt "Product"
@@ -2083,11 +2054,11 @@ msgstr "Metatrefwoorden"
 msgid "Meta Description"
 msgstr "Metabeschrijving"
 
-#: manage/products/views.py:165
+#: manage/products/views.py:168
 msgid "Product has been added."
 msgstr "Product is aangemaakt."
 
-#: manage/products/views.py:172 manage/templates/manage/actions/action.html:82
+#: manage/products/views.py:175 manage/templates/manage/actions/action.html:82
 #: manage/templates/manage/customer_taxes/customer_tax.html:60
 #: manage/templates/manage/delivery_times/delivery_time.html:76
 #: manage/templates/manage/discounts/discount.html:74
@@ -2099,57 +2070,57 @@ msgstr "Product is aangemaakt."
 msgid "Data"
 msgstr "Gegevens"
 
-#: manage/products/views.py:175
+#: manage/products/views.py:178
 msgid "Attachments"
 msgstr "Bijlagen"
 
-#: manage/products/views.py:176
+#: manage/products/views.py:179
 #: manage/templates/manage/products/_sidebar_product.html:21
 msgid "Variants"
 msgstr "Varianten"
 
-#: manage/products/views.py:178 manage/products/views.py:1228
+#: manage/products/views.py:181 manage/products/views.py:1253
 msgid "Accessories"
 msgstr "Accessoires"
 
-#: manage/products/views.py:181 manage/templates/manage/seo/seo.html:3
+#: manage/products/views.py:184 manage/templates/manage/seo/seo.html:3
 #: page/admin.py:19
 msgid "SEO"
 msgstr "SEO"
 
-#: manage/products/views.py:182
+#: manage/products/views.py:185
 msgid "Portlets"
 msgstr "Portlets"
 
-#: manage/products/views.py:386
+#: manage/products/views.py:395
 msgid "Product data has been saved."
 msgstr "Productgegevens zijn opgeslagen."
 
-#: manage/products/views.py:416 manage/products/views.py:1692
+#: manage/products/views.py:425 manage/products/views.py:1717
 msgid "Product has been deleted."
 msgstr "Product is verwijderd."
 
-#: manage/products/views.py:461
+#: manage/products/views.py:470
 msgid "Product stock data has been saved."
 msgstr "Product voorraad gegevens zijn opgeslagen."
 
-#: manage/products/views.py:559
+#: manage/products/views.py:568
 msgid "Categories have been saved."
 msgstr "Categorieen zijn opgeslagen."
 
-#: manage/products/views.py:584
+#: manage/products/views.py:593
 msgid "Active images has been updated."
 msgstr "Actieve afbeeldingen zijn aagepast."
 
-#: manage/products/views.py:598
+#: manage/products/views.py:607
 msgid "Images have been added."
 msgstr "Afbeeldingen zijn toegevoegd."
 
-#: manage/products/views.py:604
+#: manage/products/views.py:613
 msgid "Images have been updated."
 msgstr "Afbeeldingen zijn bijgewerkt."
 
-#: manage/products/views.py:606 manage/products/views.py:639
+#: manage/products/views.py:615 manage/products/views.py:648
 #: manage/static_blocks/views.py:172
 #, fuzzy
 #| msgid "Removing a property group must be confirmed. Nothing has been saved."
@@ -2158,27 +2129,27 @@ msgstr ""
 "Het verwijderen van een eigenschapsgroep moet worden bevestigd. Er is niets "
 "opgeslagen."
 
-#: manage/products/views.py:630
+#: manage/products/views.py:639
 msgid "Attachments have been added."
 msgstr "Bijlagen zijn toegevoegd."
 
-#: manage/products/views.py:637
+#: manage/products/views.py:646
 msgid "Attachment has been updated."
 msgstr "Bijlage is bijgewerkt."
 
-#: manage/products/views.py:798
+#: manage/products/views.py:819
 msgid "Property groups have been updated."
 msgstr "Eigenschapsgroepen zijn bijgewerkt."
 
-#: manage/products/views.py:813
+#: manage/products/views.py:834
 msgid "Invalid option."
 msgstr "Ongeldige optie."
 
-#: manage/products/views.py:852
+#: manage/products/views.py:873
 msgid "No variants have been added."
 msgstr "Er zijn geen varianten toegevoegd."
 
-#: manage/products/views.py:882
+#: manage/products/views.py:903
 #, fuzzy
 #| msgid "Removing a property group must be confirmed. Nothing has been saved."
 msgid "Removing must be confirmed. Nothing has been saved."
@@ -2186,56 +2157,56 @@ msgstr ""
 "Het verwijderen van een eigenschapsgroep moet worden bevestigd. Er is niets "
 "opgeslagen."
 
-#: manage/products/views.py:1081
+#: manage/products/views.py:1105
 msgid "Variants have been saved."
 msgstr "De varianten zijn opgeslagen."
 
-#: manage/products/views.py:1230
+#: manage/products/views.py:1255
 msgid ""
 "Accessories are products that can be purchased together with this product."
 msgstr ""
 "Accessoires zijn producten die samen met dit product gekocht kunnen worden."
 
-#: manage/products/views.py:1231
+#: manage/products/views.py:1256
 msgid "Accessories have been updated."
 msgstr "Accessoires zijn aangepast."
 
-#: manage/products/views.py:1256 portlet/templatetags/lfs_portlets_tags.py:93
+#: manage/products/views.py:1281 portlet/templatetags/lfs_portlets_tags.py:93
 msgid "Related Products"
 msgstr "Gerelateerde producten"
 
-#: manage/products/views.py:1258
+#: manage/products/views.py:1283
 msgid "Related products are shown to customers who view this product."
 msgstr ""
 "Gerelateerde producten worden getoond aan klanten die dit product bekijken."
 
-#: manage/products/views.py:1259
+#: manage/products/views.py:1284
 msgid "Related products have been updated."
 msgstr "Gerelateerde producten zijn aangepast."
 
-#: manage/products/views.py:1489
+#: manage/products/views.py:1514
 msgid "Default values"
 msgstr "Standaard waarden"
 
-#: manage/products/views.py:1490
+#: manage/products/views.py:1515
 msgid "Filter values"
 msgstr "Filter waarden"
 
-#: manage/products/views.py:1491
+#: manage/products/views.py:1516
 msgid "Displayed values"
 msgstr "Weergegeven waarden"
 
-#: manage/products/views.py:1559
+#: manage/products/views.py:1584
 msgid "Removing a property group must be confirmed. Nothing has been saved."
 msgstr ""
 "Het verwijderen van een eigenschapsgroep moet worden bevestigd. Er is niets "
 "opgeslagen."
 
-#: manage/products/views.py:1572
+#: manage/products/views.py:1597
 msgid "Properties have been updated."
 msgstr "EIgenschappen zijn aangepast."
 
-#: manage/products/views.py:1754
+#: manage/products/views.py:1779
 msgid "Invalid filter data."
 msgstr "Ongeldige filtergegevens."
 
@@ -2313,19 +2284,30 @@ msgstr "Eigenschap groep is verwijderd."
 msgid "The Property groups have been sorted."
 msgstr "De eigenschapsgroepen zijn gesorteerd."
 
-#: manage/review_mails/services.py:113
+#: manage/review_mails/services.py:110
 msgid "Please rate your products on "
 msgstr "Waardeer uw producten op"
 
-#: manage/review_mails/views.py:30
-msgid "Rating mails have been sent successfully."
-msgstr "Beoordelingsmails zijn verzonden."
+#: manage/review_mails/views.py:101
+#, fuzzy, python-brace-format
+#| msgid "Test mails sent to shop notification emails."
+msgid ""
+"Test mails sent to shop notification emails. {failed} could not be sent."
+msgstr "Testmails zijn verzonden naar de meldingsadressen van de winkel."
 
-#: manage/review_mails/views.py:53
+#: manage/review_mails/views.py:105
 msgid "Test mails sent to shop notification emails."
 msgstr "Testmails zijn verzonden naar de meldingsadressen van de winkel."
 
-#: manage/review_mails/views.py:55
+#: manage/review_mails/views.py:107
+#, fuzzy, python-brace-format
+#| msgid "Rating mails sent to {} customers."
+msgid ""
+"Rating mails sent to {sent} customers. {failed} could not be sent and stay "
+"due."
+msgstr "Beoordelingsmails verzonden naar {} klanten."
+
+#: manage/review_mails/views.py:111
 #, python-brace-format
 msgid "Rating mails sent to {} customers."
 msgstr "Beoordelingsmails verzonden naar {} klanten."
@@ -2370,29 +2352,44 @@ msgstr "Verzendwijze is aangemaakt."
 msgid "Shipping method has been deleted."
 msgstr "De verzendwijze is verwijderd."
 
-#: manage/shop/forms.py:24 manage/shop/forms.py:87
+#: manage/shop/forms.py:34 manage/shop/forms.py:116
 #: manage/templates/manage/products/tabs/_data.html:9
 msgid "General"
 msgstr "Algemeen"
 
-#: manage/shop/forms.py:31
+#: manage/shop/forms.py:41
 msgid "E-Mails"
 msgstr "E-mails"
 
-#: manage/shop/forms.py:37
+#: manage/shop/forms.py:47
 msgid "Checkout"
 msgstr "Afrekenen"
 
-#: manage/shop/forms.py:43
+#: manage/shop/forms.py:53
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:35
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:57
+#: manage/templates/manage/base.html:140 core/models.py:290
+#, fuzzy
+#| msgid "Bank identification code"
+msgid "Back-in-stock notifications"
+msgstr "Bank identificatie code"
+
+#: manage/shop/forms.py:59
+#, fuzzy
+#| msgid "Rating Mails"
+msgid "Rating mails"
+msgstr "Rating mails"
+
+#: manage/shop/forms.py:67
 msgid "Google"
 msgstr "Google"
 
-#: manage/shop/forms.py:50 manage/templates/manage/products/tabs/_data.html:444
+#: manage/shop/forms.py:74 manage/templates/manage/products/tabs/_data.html:444
 #: page/admin.py:18
 msgid "Content"
 msgstr "Inhoud"
 
-#: manage/shop/forms.py:100
+#: manage/shop/forms.py:130
 msgid "Returns"
 msgstr "Retourneren"
 
@@ -2476,6 +2473,7 @@ msgstr "Terug naar %(name)s"
 
 #: manage/templates/manage/actions/action.html:9
 #: manage/templates/manage/actions/action.html:47
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:72
 #: manage/templates/manage/base.html:80
 #: manage/templates/manage/carts/cart_list.html:90
 #: manage/templates/manage/categories/category.html:76
@@ -2490,23 +2488,6 @@ msgstr "Terug naar %(name)s"
 #: manage/templates/manage/static_blocks/tabs/_files.html:16
 msgid "Actions"
 msgstr "Acties"
-
-#: manage/templates/manage/actions/action.html:14
-#: manage/templates/manage/categories/category.html:40
-#: manage/templates/manage/criteria/base.html:67
-#: manage/templates/manage/criteria/base.html:68
-#: manage/templates/manage/delivery_times/delivery_time.html:15
-#: manage/templates/manage/discounts/discount.html:16
-#: manage/templates/manage/manufacturers/manufacturer.html:16
-#: manage/templates/manage/pages/page.html:16
-#: manage/templates/manage/products/product.html:43
-#: manage/templates/manage/products/product_list.html:23
-#: manage/templates/manage/properties/property.html:18
-#: manage/templates/manage/property_groups/property_group.html:18
-#: manage/templates/manage/static_blocks/static_block.html:16
-#: manage/templates/manage/voucher/voucher_group.html:16
-msgid "Search"
-msgstr "Zoeken"
 
 #: manage/templates/manage/actions/action.html:59
 msgid "Add action"
@@ -2531,6 +2512,7 @@ msgstr "Actie toevoegen"
 
 #: manage/templates/manage/actions/add_action.html:19
 #: manage/templates/manage/actions/delete_action.html:45
+#: manage/templates/manage/back_in_stock/delete_back_in_stock.html:20
 #: manage/templates/manage/carts/delete_cart.html:59
 #: manage/templates/manage/categories/add_category.html:29
 #: manage/templates/manage/categories/delete_category.html:57
@@ -2561,7 +2543,7 @@ msgstr "Actie toevoegen"
 #: manage/templates/manage/products/change_type.html:18
 #: manage/templates/manage/products/delete_product.html:54
 #: manage/templates/manage/products/remove_property_group.html:28
-#: manage/templates/manage/products/tabs/_variants.html:131
+#: manage/templates/manage/products/tabs/_variants.html:151
 #: manage/templates/manage/properties/add_property.html:19
 #: manage/templates/manage/properties/delete_property.html:45
 #: manage/templates/manage/property_groups/add_property_group.html:12
@@ -2608,7 +2590,7 @@ msgstr "Actiegegevens"
 #: manage/templates/manage/products/delete_product.html:16
 #: manage/templates/manage/properties/delete_property.html:16
 #: manage/templates/manage/property_groups/delete_property_group.html:16
-#: manage/templates/manage/review_mails/review_mails.html:81
+#: manage/templates/manage/review_mails/_main.html:17
 #: manage/templates/manage/reviews/delete_review.html:16
 #: manage/templates/manage/reviews/review_list.html:68
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:16
@@ -2633,11 +2615,119 @@ msgstr ""
 msgid "Create Your First Action"
 msgstr "Eerste actie aanmaken"
 
+#: manage/templates/manage/back_in_stock/_back_in_stock_rows.html:14
+msgid "Not confirmed"
+msgstr ""
+
+#: manage/templates/manage/back_in_stock/_back_in_stock_rows.html:23
+#: manage/templates/manage/back_in_stock/_back_in_stock_rows.html:24
+#: manage/templates/manage/back_in_stock/delete_back_in_stock.html:16
+#: manage/templates/manage/voucher/delete_vouchers.html:23
+msgid "Delete"
+msgstr "Verwijderen"
+
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:13
+#: manage/templates/manage/carts/cart.html:16
+#: manage/templates/manage/carts/cart_list.html:14
+#: manage/templates/manage/customers/customer.html:16
+#: manage/templates/manage/customers/customer_list.html:14
+#: manage/templates/manage/orders/order.html:17
+#: manage/templates/manage/orders/order_list.html:16
+#: manage/templates/manage/products/product.html:16
+#: manage/templates/manage/products/product_list.html:14
+#: manage/templates/manage/reviews/review.html:16
+#: manage/templates/manage/reviews/review_list.html:13
+msgid "Filter"
+msgstr "Filter"
+
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:23
+#: manage/templates/manage/carts/cart.html:57
+#: manage/templates/manage/carts/cart_list.html:55
+#: manage/templates/manage/customers/customer.html:66
+#: manage/templates/manage/customers/customer_list.html:63
+#: manage/templates/manage/orders/order.html:84
+#: manage/templates/manage/orders/order_list.html:81
+#: manage/templates/manage/portlets/portlet_add.html:41
+#: manage/templates/manage/portlets/portlet_edit.html:28
+#: manage/templates/manage/products/product.html:27
+#: manage/templates/manage/reviews/review.html:40
+#: manage/templates/manage/reviews/review_list.html:37
+msgid "Apply"
+msgstr "Toepassen"
+
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:26
+#: manage/templates/manage/carts/cart.html:60
+#: manage/templates/manage/carts/cart_list.html:58
+#: manage/templates/manage/customers/customer.html:69
+#: manage/templates/manage/customers/customer_list.html:66
+#: manage/templates/manage/orders/order.html:87
+#: manage/templates/manage/orders/order_list.html:84
+#: manage/templates/manage/products/product.html:32
+#: manage/templates/manage/products/product_list.html:26
+#: manage/templates/manage/reviews/review.html:43
+#: manage/templates/manage/reviews/review_list.html:40
+msgid "Reset"
+msgstr "Terugzetten"
+
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:40
+msgid "On"
+msgstr ""
+
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:40
+#, fuzzy
+#| msgid "Products that manage their stock and have none left."
+msgid "Products that are not deliverable show the form."
+msgstr "Producten met voorraadbeheer zonder voorraad."
+
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:42
+msgid "Off"
+msgstr ""
+
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:42
+msgid "Products show no form and no mail goes out."
+msgstr ""
+
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:46
+#, fuzzy
+#| msgid "Shop Settings"
+msgid "Shop settings"
+msgstr "Winkelinstellingen"
+
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:87
+msgid "No notification matches the filter."
+msgstr ""
+
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:89
+#: manage/templates/manage/dashboard/tiles/back_in_stock.html:19
+#, fuzzy
+#| msgid "No customer taxes found."
+msgid "No customer waits for a product."
+msgstr "Geen klant-btw gevonden."
+
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:90
+msgid ""
+"Customers who ask to be notified when a product is deliverable again appear "
+"here."
+msgstr ""
+
+#: manage/templates/manage/back_in_stock/delete_back_in_stock.html:4
+#, fuzzy
+#| msgid "Delete action"
+msgid "Delete notification"
+msgstr "Verwijder actie"
+
+#: manage/templates/manage/back_in_stock/delete_back_in_stock.html:9
+#, python-format
+msgid ""
+"Delete the notification of %(email)s for %(name)s? The customer will not be "
+"told when the product is deliverable again."
+msgstr ""
+
 #: manage/templates/manage/base.html:64
 msgid "Go to shop"
 msgstr "Naar de winkel"
 
-#: manage/templates/manage/base.html:64 manage/templates/manage/base.html:157
+#: manage/templates/manage/base.html:64 manage/templates/manage/base.html:158
 msgid "opens in a new tab"
 msgstr "opent in een nieuw tabblad"
 
@@ -2660,6 +2750,14 @@ msgstr "Winkel"
 #: manage/templates/manage/delivery_times/delivery_time.html:44
 msgid "Delivery Times"
 msgstr "Leveringstijden"
+
+#: manage/templates/manage/base.html:82
+#: manage/templates/manage/manufacturers/manufacturer.html:11
+#: manage/templates/manage/manufacturers/manufacturer.html:43
+#: manage/templates/manage/manufacturers/no_manufacturers.html:14
+#: core/templatetags/lfs_tags.py:224 core/templatetags/lfs_tags.py:251
+msgid "Manufacturers"
+msgstr "Leveranciers"
 
 #: manage/templates/manage/base.html:83
 #: manage/templates/manage/payment_methods/payment_method.html:11
@@ -2773,68 +2871,66 @@ msgid "Discounts"
 msgstr "Kortingen"
 
 #: manage/templates/manage/base.html:139
-#: manage/templates/manage/review_mails/review_mails.html:11
-#: manage/templates/manage/review_mails/review_mails.html:21
 msgid "Rating Mails"
 msgstr "Rating mails"
 
-#: manage/templates/manage/base.html:144
+#: manage/templates/manage/base.html:145
 msgid "Utils"
 msgstr "Tools"
 
-#: manage/templates/manage/base.html:147
+#: manage/templates/manage/base.html:148
 msgid "Miscellaneous"
 msgstr "Overig"
 
-#: manage/templates/manage/base.html:148
+#: manage/templates/manage/base.html:149
 msgid "Environment"
 msgstr "Omgeving"
 
-#: manage/templates/manage/base.html:157
+#: manage/templates/manage/base.html:158
 msgid "Help"
 msgstr "Help"
 
-#: manage/templates/manage/base.html:163
+#: manage/templates/manage/base.html:164
 #: manage/templates/manage/products/tabs/_data.html:477
 msgid "Appearance"
 msgstr "Uiterlijk"
 
-#: manage/templates/manage/base.html:164
+#: manage/templates/manage/base.html:165
 msgctxt "colour mode"
 msgid "Light"
 msgstr "Licht"
 
-#: manage/templates/manage/base.html:165
+#: manage/templates/manage/base.html:166
 msgctxt "colour mode"
 msgid "Dark"
 msgstr "Donker"
 
-#: manage/templates/manage/base.html:166
+#: manage/templates/manage/base.html:167
 msgctxt "colour mode"
 msgid "System"
 msgstr "Systeem"
 
-#: manage/templates/manage/base.html:171
+#: manage/templates/manage/base.html:172
 msgid "Logout"
 msgstr "Uitloggen"
 
-#: manage/templates/manage/base.html:192
+#: manage/templates/manage/base.html:193
 msgid "by"
 msgstr "door"
 
-#: manage/templates/manage/base.html:192
+#: manage/templates/manage/base.html:193
 msgid "and contributors"
 msgstr "en bijdragers"
 
-#: manage/templates/manage/base.html:192
+#: manage/templates/manage/base.html:193
 msgid "All rights reserved"
 msgstr "Alle rechten voorbehouden"
 
-#: manage/templates/manage/base.html:193
+#: manage/templates/manage/base.html:194
 msgid "Distributed under the"
 msgstr "Gedistribueerd onder de"
 
-#: manage/templates/manage/base.html:193
+#: manage/templates/manage/base.html:194
 msgid "BSD-License"
 msgstr "BSD licentie"
 
@@ -2860,19 +2956,6 @@ msgstr "Winkelwagen verwijderen"
 msgid "No carts found"
 msgstr "Geen winkelwagens gevonden"
 
-#: manage/templates/manage/carts/cart.html:16
-#: manage/templates/manage/carts/cart_list.html:14
-#: manage/templates/manage/customers/customer.html:16
-#: manage/templates/manage/customers/customer_list.html:14
-#: manage/templates/manage/orders/order.html:17
-#: manage/templates/manage/orders/order_list.html:16
-#: manage/templates/manage/products/product.html:16
-#: manage/templates/manage/products/product_list.html:14
-#: manage/templates/manage/reviews/review.html:16
-#: manage/templates/manage/reviews/review_list.html:13
-msgid "Filter"
-msgstr "Filter"
-
 #: manage/templates/manage/carts/cart.html:28
 #: manage/templates/manage/carts/cart_list.html:26
 #: manage/templates/manage/customers/customer.html:28
@@ -2891,33 +2974,6 @@ msgstr "Week"
 #: manage/templates/manage/orders/order_list.html:32
 msgid "Month"
 msgstr "Maand"
-
-#: manage/templates/manage/carts/cart.html:57
-#: manage/templates/manage/carts/cart_list.html:55
-#: manage/templates/manage/customers/customer.html:66
-#: manage/templates/manage/customers/customer_list.html:63
-#: manage/templates/manage/orders/order.html:84
-#: manage/templates/manage/orders/order_list.html:81
-#: manage/templates/manage/portlets/portlet_add.html:41
-#: manage/templates/manage/portlets/portlet_edit.html:28
-#: manage/templates/manage/products/product.html:27
-#: manage/templates/manage/reviews/review.html:40
-#: manage/templates/manage/reviews/review_list.html:37
-msgid "Apply"
-msgstr "Toepassen"
-
-#: manage/templates/manage/carts/cart.html:60
-#: manage/templates/manage/carts/cart_list.html:58
-#: manage/templates/manage/customers/customer.html:69
-#: manage/templates/manage/customers/customer_list.html:66
-#: manage/templates/manage/orders/order.html:87
-#: manage/templates/manage/orders/order_list.html:84
-#: manage/templates/manage/products/product.html:32
-#: manage/templates/manage/products/product_list.html:26
-#: manage/templates/manage/reviews/review.html:43
-#: manage/templates/manage/reviews/review_list.html:40
-msgid "Reset"
-msgstr "Terugzetten"
 
 #: manage/templates/manage/carts/cart.html:83
 msgid "All Carts"
@@ -2944,6 +3000,8 @@ msgstr "Artikelen"
 #: manage/templates/manage/orders/order.html:189
 #: manage/templates/manage/orders/order.html:269
 #: manage/templates/manage/orders/order.html:374
+#: manage/templates/manage/review_mails/_main.html:99
+#: manage/templates/manage/review_mails/_main.html:137
 #: manage/templates/manage/snippets/list_count.html:5
 msgid "Total"
 msgstr "Totaal"
@@ -3076,6 +3134,12 @@ msgstr "De categorieën konden niet worden gesorteerd."
 #: manage/templates/manage/manufacturers/tabs/_data.html:12
 msgid "Current Image"
 msgstr "Huidige afbeelding"
+
+#: manage/templates/manage/categories/tabs/_data.html:18
+#: manage/templates/manage/manufacturers/tabs/_data.html:18
+#: core/widgets/image.py:21
+msgid "Delete image"
+msgstr "Verwijder afbeelding"
 
 #: manage/templates/manage/categories/tabs/_products.html:4
 msgid "Search the products of this category"
@@ -3291,7 +3355,7 @@ msgstr "Bestelnummer"
 #: manage/templates/manage/customers/tabs/_data.html:129
 #: manage/templates/manage/dashboard/tiles/latest_reviews.html:12
 #: manage/templates/manage/orders/order.html:163
-#: manage/templates/manage/review_mails/review_mails.html:84
+#: manage/templates/manage/review_mails/_main.html:20
 msgid "Date"
 msgstr "Datum"
 
@@ -3369,7 +3433,38 @@ msgstr "Standaard"
 msgid "Previous year"
 msgstr "Vorig jaar"
 
+#: manage/templates/manage/dashboard/tiles/average_order_value.html:18
+#: manage/templates/manage/dashboard/tiles/latest_orders.html:37
+#: manage/templates/manage/dashboard/tiles/orders_per_day.html:61
+#: manage/templates/manage/dashboard/tiles/revenue.html:16
+#: manage/templates/manage/dashboard/tiles/revenue_per_day.html:61
+#: manage/templates/manage/dashboard/tiles/revenue_per_month.html:62
+#, fuzzy
+#| msgid "Show customers"
+msgid "Show orders"
+msgstr "Klanten tonen"
+
+#: manage/templates/manage/dashboard/tiles/back_in_stock.html:9
+msgid "Confirmed back-in-stock notifications."
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/back_in_stock.html:23
+msgid "Show notifications"
+msgstr ""
+
 #: manage/templates/manage/dashboard/tiles/due_rating_mails.html:10
+#, fuzzy
+#| msgid "Revenue today"
+msgid "sent today"
+msgstr "Omzet vandaag"
+
+#: manage/templates/manage/dashboard/tiles/due_rating_mails.html:11
+#, fuzzy
+#| msgid "Last used date"
+msgid "last sent"
+msgstr "Laatst gebruikte datum"
+
+#: manage/templates/manage/dashboard/tiles/due_rating_mails.html:16
 msgid "Show rating mails"
 msgstr "Beoordelingsmails tonen"
 
@@ -3402,6 +3497,12 @@ msgstr "Te modereren"
 msgid "No reviews yet."
 msgstr "Nog geen beoordelingen."
 
+#: manage/templates/manage/dashboard/tiles/latest_reviews.html:35
+#, fuzzy
+#| msgid "Show inactive reviews"
+msgid "Show reviews"
+msgstr "Inactieve beoordelingen tonen"
+
 #: manage/templates/manage/dashboard/tiles/low_stock.html:26
 #, python-format
 msgid "No products with a stock amount from 1 to %(threshold)s."
@@ -3418,6 +3519,12 @@ msgstr "Klanten die zich in de winkel hebben geregistreerd."
 #: manage/templates/manage/dashboard/tiles/new_customers.html:11
 msgid "Show customers"
 msgstr "Klanten tonen"
+
+#: manage/templates/manage/dashboard/tiles/open_orders.html:24
+#, fuzzy
+#| msgid "Open orders"
+msgid "Show open orders"
+msgstr "Openstaande bestellingen"
 
 #: manage/templates/manage/dashboard/tiles/orders_per_day.html:44
 #: manage/templates/manage/dashboard/tiles/revenue_per_day.html:44
@@ -3776,6 +3883,10 @@ msgstr "Geïnstalleerde pakketten"
 msgid "Package"
 msgstr "Pakket"
 
+#: manage/templates/manage/information/environment.html:56 core/models.py:384
+msgid "Version"
+msgstr "Versie"
+
 #: manage/templates/manage/manufacturers/add_manufacturer.html:4
 #: manage/templates/manage/manufacturers/add_manufacturer.html:15
 #: manage/templates/manage/manufacturers/manufacturer.html:54
@@ -3831,7 +3942,7 @@ msgid "Search the products of this manufacturer"
 msgstr "Producten van deze producent zoeken"
 
 #: manage/templates/manage/manufacturers/view.html:3
-#: manage/templates/manage/review_mails/review_mails.html:87 page/admin.py:33
+#: manage/templates/manage/review_mails/_main.html:23 page/admin.py:33
 msgid "View"
 msgstr "Weergave"
 
@@ -3890,8 +4001,8 @@ msgstr "Bestelnummer"
 
 #: manage/templates/manage/orders/order.html:164
 #: manage/templates/manage/orders/order.html:185
-#: manage/templates/manage/review_mails/review_mails.html:105
-#: manage/templates/manage/review_mails/review_mails.html:108
+#: manage/templates/manage/review_mails/_main.html:41
+#: manage/templates/manage/review_mails/_main.html:44
 msgid "DATETIME_FORMAT"
 msgstr "DATETIME_FORMAT"
 
@@ -3904,7 +4015,7 @@ msgid "Addresses & Methods"
 msgstr "Adressen & methoden"
 
 #: manage/templates/manage/orders/order.html:227 order/models.py:88
-#: settings.py:86
+#: settings.py:88
 msgid "Shipping Method"
 msgstr "Verzendwijze"
 
@@ -4135,7 +4246,7 @@ msgstr "Wijzigen"
 #: manage/templates/manage/products/tabs/_categories.html:15
 #: manage/templates/manage/products/tabs/_property_group_row.html:23
 #: manage/templates/manage/products/tabs/_variant_row.html:73
-#: manage/templates/manage/products/tabs/_variants.html:134
+#: manage/templates/manage/products/tabs/_variants.html:154
 #: manage/templates/manage/products/tabs/_variants_local_property.html:28
 #: manage/templates/manage/products/tabs/_variants_local_property_option.html:35
 #: manage/templates/manage/shop/tabs/_new_unit_row.html:18
@@ -4251,14 +4362,14 @@ msgid "Edit Product"
 msgstr "Product bewerken"
 
 #: manage/templates/manage/products/_product_rows.html:73
-#: manage/templates/manage/products/product.html:96
+#: manage/templates/manage/products/product.html:98
 msgid "View Product"
 msgstr "Bekijk product"
 
 #: manage/templates/manage/products/_product_rows.html:81
 #: manage/templates/manage/products/delete_product.html:4
 #: manage/templates/manage/products/delete_product.html:50
-#: manage/templates/manage/products/product.html:91
+#: manage/templates/manage/products/product.html:93
 msgid "Delete Product"
 msgstr "Verwijder product"
 
@@ -4269,7 +4380,7 @@ msgstr "Geen producten gevonden"
 
 #: manage/templates/manage/products/add_product.html:4
 #: manage/templates/manage/products/add_product.html:18
-#: manage/templates/manage/products/product.html:83
+#: manage/templates/manage/products/product.html:85
 #: manage/templates/manage/products/product_list.html:83
 msgid "Add Product"
 msgstr "Voeg product toe"
@@ -4324,12 +4435,12 @@ msgstr ""
 msgid "Create Your First Product"
 msgstr "Eerste product aanmaken"
 
-#: manage/templates/manage/products/product.html:52
+#: manage/templates/manage/products/product.html:53
 #: manage/templates/manage/snippets/product_list_filters.html:26
 msgid "Search products"
 msgstr "Producten zoeken"
 
-#: manage/templates/manage/products/product.html:74
+#: manage/templates/manage/products/product.html:76
 msgid "Base Product"
 msgstr "Basisproduct"
 
@@ -4362,7 +4473,7 @@ msgid "no stored values"
 msgstr "geen opgeslagen waarden"
 
 #: manage/templates/manage/products/remove_property_group.html:26
-#: manage/templates/manage/products/tabs/_variants.html:129
+#: manage/templates/manage/products/tabs/_variants.html:149
 #: manage/templates/manage/property_groups/remove_confirm.html:70
 #: manage/templates/manage/snippets/sortable_items_confirm.html:23
 msgid "Save and remove"
@@ -4587,15 +4698,27 @@ msgstr "Varianten toevoegen"
 msgid "Add variants"
 msgstr "Varianten toevoegen"
 
-#: manage/templates/manage/products/tabs/_variants.html:92
+#: manage/templates/manage/products/tabs/_variants.html:95
+msgid "None (first deliverable variant)"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_variants.html:106
 msgid "No variants"
 msgstr "Geen varianten"
 
-#: manage/templates/manage/products/tabs/_variants.html:104
+#: manage/templates/manage/products/tabs/_variants.html:119
+#, python-format
+msgid ""
+"The default variant “%(name)s” is not deliverable, so category pages and the "
+"product page show the product as not deliverable. Choose “None (first "
+"deliverable variant)” or another variant in the column “Default”."
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_variants.html:124
 msgid "Display type"
 msgstr "Weergave type"
 
-#: manage/templates/manage/products/tabs/_variants.html:125
+#: manage/templates/manage/products/tabs/_variants.html:145
 #, fuzzy
 #| msgid "Save and delete"
 msgid "Saving deletes:"
@@ -4620,8 +4743,8 @@ msgstr "Naam van de nieuwe eigenschap"
 
 #: manage/templates/manage/products/tabs/_variants_local_property.html:44
 #: manage/templates/manage/products/tabs/_variants_local_property.html:45
-msgid "Comma separated option names"
-msgstr "Optienamen, gescheiden door komma's"
+msgid "Option names, separated by semicolons"
+msgstr ""
 
 #: manage/templates/manage/products/tabs/_variants_local_property.html:46
 msgid "Add option"
@@ -4978,59 +5101,175 @@ msgstr "Alle typen"
 msgid "Properties of this property group"
 msgstr "Deze eigenschap zit in geen enkele eigenschapsgroep."
 
-#: manage/templates/manage/review_mails/review_mails.html:28
-msgid "There are"
-msgstr "Er zijn"
-
-#: manage/templates/manage/review_mails/review_mails.html:28
-msgid "orders eligible for rating mails."
-msgstr "bestellingen die in aanmerking komen voor beoordelingsmails."
-
-#: manage/templates/manage/review_mails/review_mails.html:42
-msgid "Test"
-msgstr "Test"
-
-#: manage/templates/manage/review_mails/review_mails.html:42
-msgid "The mails will get to the shop notification email adresses"
-msgstr "De mails worden verzonden naar het notificatie adres"
-
-#: manage/templates/manage/review_mails/review_mails.html:54
-msgid "Send copy"
-msgstr "Verzend kopie"
-
-#: manage/templates/manage/review_mails/review_mails.html:54
-msgid ""
-"The mails will also send to the shop notification email adresses (if not in "
-"test mode)"
-msgstr ""
-"De mails worden ook verzonden naar het notificatie adres (als de testmode "
-"uit status)"
-
-#: manage/templates/manage/review_mails/review_mails.html:62
-msgid "Send rating mails"
-msgstr "Verzend rating mails"
-
-#: manage/templates/manage/review_mails/review_mails.html:69
-msgid "No orders are currently eligible for rating mails."
-msgstr ""
-"Er zijn momenteel geen bestellingen die in aanmerking komen voor "
-"beoordelingsmails."
-
-#: manage/templates/manage/review_mails/review_mails.html:75
+#: manage/templates/manage/review_mails/_main.html:8
 msgid "Rating mails sent"
 msgstr "Rating mails verzonden"
 
-#: manage/templates/manage/review_mails/review_mails.html:85
-msgid "Date Closed"
-msgstr "Datum gesloten"
+#: manage/templates/manage/review_mails/_main.html:21
+msgid "Last change of state"
+msgstr ""
 
-#: manage/templates/manage/review_mails/review_mails.html:116
+#: manage/templates/manage/review_mails/_main.html:52
 msgid "View order"
 msgstr "Bekijk bestelling"
 
-#: manage/templates/manage/review_mails/review_mails.html:128
+#: manage/templates/manage/review_mails/_main.html:64
 msgid "No e-mails have been sent"
 msgstr "Er zijn geen e-mails verzonden"
+
+#: manage/templates/manage/review_mails/_main.html:75 order/settings.py:17
+msgid "Sent"
+msgstr "Verzonden"
+
+#: manage/templates/manage/review_mails/_main.html:83
+#, fuzzy
+#| msgid "Send rating mails"
+msgid "Sent rating mails"
+msgstr "Verzend rating mails"
+
+#: manage/templates/manage/review_mails/_main.html:94
+#, fuzzy
+#| msgid "Sent"
+msgid "Sent at"
+msgstr "Verzonden"
+
+#: manage/templates/manage/review_mails/_main.html:96
+#: manage/templates/manage/review_mails/_main.html:133
+#, fuzzy
+#| msgid "Order State"
+msgid "Order date"
+msgstr "Bestelstatus"
+
+#: manage/templates/manage/review_mails/_main.html:100
+#, fuzzy
+#| msgid "Reviews"
+msgid "Review"
+msgstr "Waarderingen"
+
+#: manage/templates/manage/review_mails/_main.html:112
+#, fuzzy
+#| msgid "No e-mails have been sent"
+msgid "No rating mails have been sent yet"
+msgstr "Er zijn geen e-mails verzonden"
+
+#: manage/templates/manage/review_mails/_main.html:121
+#, fuzzy
+#| msgid "Latest orders"
+msgid "Waiting orders"
+msgstr "Nieuwste bestellingen"
+
+#: manage/templates/manage/review_mails/_main.html:134
+msgid "Due on"
+msgstr ""
+
+#: manage/templates/manage/review_mails/_main.html:149
+#, fuzzy
+#| msgid "orders eligible for rating mails."
+msgid "No orders for rating mails"
+msgstr "bestellingen die in aanmerking komen voor beoordelingsmails."
+
+#: manage/templates/manage/review_mails/_main.html:150
+msgid ""
+"Orders in the states chosen for rating mails appear here until their rating "
+"mail is sent."
+msgstr ""
+
+#: manage/templates/manage/review_mails/_send_button.html:6
+#, fuzzy, python-format
+#| msgid "Send rating mails"
+msgid "Send rating mails (%(count)s)"
+msgstr "Verzend rating mails"
+
+#: manage/templates/manage/review_mails/_send_button.html:7
+#, fuzzy
+#| msgid "Send rating mails"
+msgid "Sending…"
+msgstr "Verzend rating mails"
+
+#: manage/templates/manage/review_mails/_sent_mails_rows.html:15
+#, fuzzy
+#| msgid "Show inactive reviews"
+msgid "Show review"
+msgstr "Inactieve beoordelingen tonen"
+
+#: manage/templates/manage/review_mails/_waiting_orders_rows.html:9
+#, fuzzy
+#| msgid "Snow"
+msgid "now"
+msgstr "Sneeuw"
+
+#: manage/templates/manage/review_mails/review_mails.html:15
+#, fuzzy
+#| msgid "Send rating mails"
+msgid "Sending"
+msgstr "Verzend rating mails"
+
+#: manage/templates/manage/review_mails/review_mails.html:25
+msgid "Test"
+msgstr "Test"
+
+#: manage/templates/manage/review_mails/review_mails.html:26
+#, fuzzy
+#| msgid "The mails will get to the shop notification email adresses"
+msgid "The mails go only to the shop's notification addresses."
+msgstr "De mails worden verzonden naar het notificatie adres"
+
+#: manage/templates/manage/review_mails/review_mails.html:30
+#, fuzzy
+#| msgid "Go to shop"
+msgid "Copy to the shop"
+msgstr "Naar de winkel"
+
+#: manage/templates/manage/review_mails/review_mails.html:31
+msgid ""
+"The shop's notification addresses get a copy of each mail (not in a test)."
+msgstr ""
+
+#: manage/templates/manage/review_mails/review_mails.html:40
+#, fuzzy
+#| msgid "Shop Settings"
+msgid "Settings"
+msgstr "Winkelinstellingen"
+
+#: manage/templates/manage/review_mails/review_mails.html:45
+msgid "Delay"
+msgstr ""
+
+#: manage/templates/manage/review_mails/review_mails.html:46
+#, python-format
+msgid "%(days)s day after the change of state"
+msgid_plural "%(days)s days after the change of state"
+msgstr[0] ""
+msgstr[1] ""
+
+#: manage/templates/manage/review_mails/review_mails.html:47
+msgid "Maximum age"
+msgstr ""
+
+#: manage/templates/manage/review_mails/review_mails.html:48
+#, python-format
+msgid "%(days)s day"
+msgid_plural "%(days)s days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: manage/templates/manage/review_mails/review_mails.html:49
+#, fuzzy
+#| msgid "Order State"
+msgid "Order states"
+msgstr "Bestelstatus"
+
+#: manage/templates/manage/review_mails/review_mails.html:50
+#, fuzzy
+#| msgid "No e-mails have been sent"
+msgid "none, no mails are sent"
+msgstr "Er zijn geen e-mails verzonden"
+
+#: manage/templates/manage/review_mails/review_mails.html:53
+#, fuzzy
+#| msgid "Dashboard settings"
+msgid "Change settings"
+msgstr "Dashboard-instellingen"
 
 #: manage/templates/manage/reviews/_review_rows.html:33
 msgid "View Review"
@@ -5205,11 +5444,11 @@ msgstr "Hier niet toegestaan (verkeerd bestandstype):"
 msgid "Please drop only one file here."
 msgstr "Sleep hier slechts één bestand naartoe."
 
-#: manage/templates/manage/snippets/load_more.html:20
+#: manage/templates/manage/snippets/load_more.html:21
 msgid "Load previous"
 msgstr "Vorige laden"
 
-#: manage/templates/manage/snippets/load_more.html:25
+#: manage/templates/manage/snippets/load_more.html:26
 msgid "Load more"
 msgstr "Meer laden"
 
@@ -5397,10 +5636,6 @@ msgid "%(counter)s of them has already been used."
 msgid_plural "%(counter)s of them have already been used."
 msgstr[0] "%(count)d kortingscodes zijn verwijderd."
 msgstr[1] "%(count)d kortingscodes zijn verwijderd."
-
-#: manage/templates/manage/voucher/delete_vouchers.html:23
-msgid "Delete"
-msgstr "Verwijderen"
 
 #: manage/templates/manage/voucher/delete_vouchers.html:31
 #, fuzzy
@@ -5676,11 +5911,13 @@ msgstr "Minimale winkelwagenwaarde vanaf welke de kortingscodes gelden"
 msgid "Limit"
 msgstr "Limiet"
 
-#: manage/vouchers/forms.py:48
-msgid "How many times voucher can be used"
+#: manage/vouchers/forms.py:51
+#, fuzzy
+#| msgid "How many times voucher can be used"
+msgid "How many times the voucher can be used; 0 for unlimited."
 msgstr "Hoe vaak een kortingscode gebruikt kan worden"
 
-#: manage/vouchers/forms.py:54
+#: manage/vouchers/forms.py:57
 msgid "Determines if voucher can be summed up with other discounts"
 msgstr "Bepaalt of de kortingscode met andere kortingen gecumuleerd kan worden"
 
@@ -5843,10 +6080,6 @@ msgstr "Betaald"
 msgid "Prepared"
 msgstr "Voorbereid"
 
-#: order/settings.py:17
-msgid "Sent"
-msgstr "Verzonden"
-
 #: order/settings.py:18
 msgid "Closed"
 msgstr "Gesloten"
@@ -5863,11 +6096,11 @@ msgstr "Betaling mislukt"
 msgid "Payment Flagged"
 msgstr "Betaling geflagged"
 
-#: other_translations.py:5 settings.py:72 settings.py:76
+#: other_translations.py:5 settings.py:74 settings.py:78
 msgid "Price excludes tax"
 msgstr "Prijs inclusief BTW"
 
-#: other_translations.py:6 settings.py:71 settings.py:75
+#: other_translations.py:6 settings.py:73 settings.py:77
 msgid "Price includes tax"
 msgstr "Prijzen inclusief BTW"
 
@@ -5904,11 +6137,11 @@ msgstr "Laatste bestelnummer"
 msgid "Format"
 msgstr "Formaat"
 
-#: other_translations.py:17 settings.py:79
+#: other_translations.py:17 settings.py:81
 msgid "Cart Price"
 msgstr "Winkelwagen Prijs"
 
-#: other_translations.py:18 settings.py:80
+#: other_translations.py:18 settings.py:82
 msgid "Combined Length and Girth"
 msgstr "Lengte plus omtrek"
 
@@ -5998,6 +6231,11 @@ msgstr "Producten in de aanbieding"
 msgid "Latest products"
 msgstr "Nieuwste producten"
 
+#: portlet/templatetags/lfs_portlets_tags.py:69
+#: core/templatetags/lfs_tags.py:243
+msgid "Information"
+msgstr "Informatie"
+
 #: portlet/templatetags/lfs_portlets_tags.py:81
 msgid "Recent Products"
 msgstr "Recente producten"
@@ -6058,10 +6296,238 @@ msgstr "Deze kortingscode bestatus niet."
 msgid "The voucher is reserved at the moment."
 msgstr "De kortingscode is op dit moment gereserveerd."
 
-#: mail/utils.py:216
-#, python-format
-msgid "Thank you for your review of %(product)s"
+#: core/models.py:21
+msgid "Free return"
+msgstr "Gratis retourneren"
+
+#: core/models.py:22
+msgid "Customer pays the return"
+msgstr "Klant betaalt de retourkosten"
+
+#: core/models.py:25
+msgid "By mail"
+msgstr "Per post"
+
+#: core/models.py:26
+msgid "In store"
+msgstr "In de winkel"
+
+#: core/models.py:33
+msgid "Country code"
+msgstr "Land code"
+
+#: core/models.py:95
+msgid "Link"
+msgstr "Link"
+
+#: core/models.py:213
+msgid "Shop owner"
+msgstr "Winkel eigenaar"
+
+#: core/models.py:218
+msgid "Where the shop is. The dashboard shows the weather there."
+msgstr "Waar de winkel is. Het dashboard toont daar het weer."
+
+#: core/models.py:220
+msgid "From e-mail address"
+msgstr "Van e-mail adres"
+
+#: core/models.py:221
+msgid "Notification email addresses"
+msgstr "Notificatie e-mail adressen"
+
+#: core/models.py:238
+msgid "Google Analytics ID"
+msgstr "Google Analytics ID"
+
+#: core/models.py:239
+msgid "Google Analytics Site Tracking"
+msgstr "Google Analytics statistieken"
+
+#: core/models.py:240
+msgid "Google Analytics E-Commerce Tracking"
+msgstr "Google Analytics e-commerce statistieken"
+
+#: core/models.py:242
+msgid "Invoice countries"
+msgstr "Landen"
+
+#: core/models.py:243
+msgid "Shipping countries"
+msgstr "Landen"
+
+#: core/models.py:245
+msgid "Default shipping country"
+msgstr "Standaard land"
+
+#: core/models.py:248
+msgid "Use international currency codes"
+msgstr "Gebruik internationale munteenheden"
+
+#: core/models.py:257
+msgid "Checkout type"
+msgstr "Kassa soort"
+
+#: core/models.py:259
+msgid "Confirm TOC"
+msgstr "Bevestig de algemene voorwaarden"
+
+#: core/models.py:267
+msgid "Return days"
+msgstr "Retourtermijn in dagen"
+
+#: core/models.py:267
+msgid "Days to return a product; 0 means no returns."
 msgstr ""
+"Aantal dagen waarin een product geretourneerd kan worden; 0 betekent geen "
+"retouren."
+
+#: core/models.py:269
+msgid "Return fees"
+msgstr "Retourkosten"
+
+#: core/models.py:271
+msgid "Return method"
+msgstr "Retourwijze"
+
+#: core/models.py:276
+#, fuzzy
+#| msgid "Shipping State"
+msgid "Shipping costs page"
+msgstr "Staat"
+
+#: core/models.py:280
+msgid ""
+"The note \"inc. VAT\" below prices links to this page; without a page it is "
+"plain text."
+msgstr ""
+
+#: core/models.py:283
+msgid "Return policy page"
+msgstr "Pagina met het herroepingsbeleid"
+
+#: core/models.py:286
+msgid ""
+"Path or URL of the page with the return policy, e.g. /page/"
+"widerrufsbelehrung/."
+msgstr ""
+"Pad of URL van de pagina met het herroepingsbeleid, bijv. /page/"
+"widerrufsbelehrung/."
+
+#: core/models.py:293
+msgid ""
+"Customers can leave their e-mail address on a product that is not "
+"deliverable and get one mail when it is deliverable again."
+msgstr ""
+
+#: core/models.py:298
+#, fuzzy
+#| msgid "Return policy page"
+msgid "Privacy policy page"
+msgstr "Pagina met het herroepingsbeleid"
+
+#: core/models.py:301
+#, fuzzy
+#| msgid ""
+#| "Path or URL of the page with the return policy, e.g. /page/"
+#| "widerrufsbelehrung/."
+msgid ""
+"Path or URL of the page with the privacy policy, e.g. /page/datenschutz/."
+msgstr ""
+"Pad of URL van de pagina met het herroepingsbeleid, bijv. /page/"
+"widerrufsbelehrung/."
+
+#: core/models.py:304
+#, fuzzy
+#| msgid "Rating mails sent"
+msgid "Rating mail delay (days)"
+msgstr "Rating mails verzonden"
+
+#: core/models.py:306
+msgid ""
+"Days after an order is closed until its customer is asked to rate the "
+"products."
+msgstr ""
+
+#: core/models.py:309
+msgid "Rating mail maximum age (days)"
+msgstr ""
+
+#: core/models.py:311
+msgid "Orders closed longer ago than this get no rating mail."
+msgstr ""
+
+#: core/models.py:314
+#, fuzzy
+#| msgid "Rating mails sent"
+msgid "Rating mail order states"
+msgstr "Rating mails verzonden"
+
+#: core/models.py:317
+msgid ""
+"Orders in these states get a rating mail; none chosen, no rating mails are "
+"sent."
+msgstr ""
+
+#: core/models.py:335
+msgid "The maximum age must be longer than the delay, or no order is mailed."
+msgstr ""
+
+#: core/settings.py:10
+msgid "Tabs"
+msgstr "Tabs"
+
+#: core/settings.py:11
+msgid "Footer"
+msgstr "Footer"
+
+#: core/templatetags/lfs_tags.py:287
+#, python-format
+msgid "%s tag needs group id as argument"
+msgstr "%s tag heeft group id als argument nodig"
+
+#: core/validators.py:19
+msgid "Enter a link without spaces or control characters."
+msgstr "Voer een link in zonder spaties of stuurtekens."
+
+#: core/validators.py:27
+msgid "Enter an e-mail address after mailto:."
+msgstr "Voer na mailto: een e-mailadres in."
+
+#: core/validators.py:33
+msgid ""
+"Enter a URL (https://…), a path within the shop (/page/…), or \"mailto:\" "
+"with an address."
+msgstr ""
+"Voer een URL (https://…), een pad in de winkel (/page/…) of \"mailto:\" met "
+"een adres in."
+
+#~ msgid "Rating mails have been sent successfully."
+#~ msgstr "Beoordelingsmails zijn verzonden."
+
+#~ msgid "Comma separated option names"
+#~ msgstr "Optienamen, gescheiden door komma's"
+
+#~ msgid "There are"
+#~ msgstr "Er zijn"
+
+#~ msgid "Send copy"
+#~ msgstr "Verzend kopie"
+
+#~ msgid ""
+#~ "The mails will also send to the shop notification email adresses (if not "
+#~ "in test mode)"
+#~ msgstr ""
+#~ "De mails worden ook verzonden naar het notificatie adres (als de testmode "
+#~ "uit status)"
+
+#~ msgid "No orders are currently eligible for rating mails."
+#~ msgstr ""
+#~ "Er zijn momenteel geen bestellingen die in aanmerking komen voor "
+#~ "beoordelingsmails."
+
+#~ msgid "Date Closed"
+#~ msgstr "Datum gesloten"
 
 #~ msgid "Delivery Time"
 #~ msgstr "Levertijd"
@@ -6556,9 +7022,6 @@ msgstr ""
 #~ msgid "Shipping City"
 #~ msgstr "Stad"
 
-#~ msgid "Shipping State"
-#~ msgstr "Staat"
-
 #~ msgid "Shipping Postal Code"
 #~ msgstr "Postcode"
 
@@ -6822,6 +7285,3 @@ msgstr ""
 
 #~ msgid "Core data"
 #~ msgstr "Core gegevens"
-
-#~ msgid "Last used date"
-#~ msgstr "Laatst gebruikte datum"

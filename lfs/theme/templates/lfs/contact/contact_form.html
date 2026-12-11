@@ -25,6 +25,7 @@
 {% block content %}
 
     <h1 class="first-heading">{% trans 'Contact form' %}</h1>
+    <div class="contact-page">
     <p class="message">
         {% trans 'Please leave us a message. We will answer as soon as possible.' %}
     </p>
@@ -36,10 +37,10 @@
         {% csrf_token %}
         {% lfs_form form %}
 
-        <div class="buttons">
-            <button class="button emphasized left"
-                   type="submit">{% trans 'Send' %}</button>
+        <div class="contact-actions">
+            <button class="btn btn-primary" type="submit">{% trans 'Send' %}</button>
         </div>
     </form>
+    </div><!-- /contact-page -->
 
 {% endblock %}

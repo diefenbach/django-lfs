@@ -12,4 +12,7 @@
 {{ review.score|stringformat:"d" }}
 
 {% trans "Comment" %}:
-{% if review.comment %}{{ review.comment }}{% else %}{% trans "No comment" %}{% endif %}{% endautoescape %}
+{% if review.comment %}{{ review.comment }}{% else %}{% trans "No comment" %}{% endif %}{% if not review.active %}
+
+{% trans "Approve review" %}:
+{{ manage_url }}{% endif %}{% endautoescape %}

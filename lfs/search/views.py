@@ -45,7 +45,7 @@ def product_search_query(q: str) -> Q:
         in_variant |= Q(**{f"variants__{field}__{lookup}": q})
     # Variants are found through their product, which is listed once; callers use distinct().
     return (
-        Q(active=True)
+        Product.active_q()
         & ~Q(sub_type=VARIANT)
         & (own | (Q(sub_type=PRODUCT_WITH_VARIANTS, variants__active=True) & in_variant))
     )

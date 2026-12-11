@@ -73,8 +73,8 @@ from lfs.settings import lfs_setting
 from lfs.core.fields.settings_choices import SettingsChoicesCharField, SettingsChoicesPositiveSmallIntegerField
 
 
-PRODUCT_TEMPLATES_CHOICES = [(ord, d["name"]) for (ord, d) in enumerate(PRODUCT_TEMPLATES)]
-CATEGORY_TEMPLATES_CHOICES = [(ord, d["name"]) for (ord, d) in enumerate(CATEGORY_TEMPLATES)]
+PRODUCT_TEMPLATES_CHOICES = [(index, d["name"]) for (index, d) in enumerate(PRODUCT_TEMPLATES)]
+CATEGORY_TEMPLATES_CHOICES = [(index, d["name"]) for (index, d) in enumerate(CATEGORY_TEMPLATES)]
 
 
 def get_unique_id_str():
@@ -361,7 +361,7 @@ class Category(models.Model):
         if products is not None:
             return products
 
-        products = self.products.filter(active=True).exclude(sub_type=VARIANT)
+        products = self.products.filter(Product.active_q()).exclude(sub_type=VARIANT)
         cache.set(cache_key, products)
 
         return products
@@ -401,7 +401,7 @@ class Category(models.Model):
 
         products = (
             lfs.catalog.models.Product.objects.distinct()
-            .filter(active=True, categories__in=categories)
+            .filter(Product.active_q(), categories__in=categories)
             .exclude(sub_type=VARIANT)
             .distinct()
         )
@@ -445,6 +445,13 @@ class Category(models.Model):
         if self.get_template_name().startswith(CAT_CATEGORY_PATH):
             return CONTENT_CATEGORIES
         return CONTENT_PRODUCTS
+
+
+class CheapestPrice(TypedDict):
+    """The cheapest price of a product's variants, and whether the variants have different prices ("from")."""
+
+    price: float
+    starting_from: bool
 
 
 class DisplayedProperty(TypedDict):
@@ -820,11 +827,11 @@ class Product(models.Model):
         """
         return "product"
 
-    def get_average_rating(self):
-        """
-        Returns the average rating of the product.
-        """
-        return reviews_utils.get_average_for_instance(self)
+    def get_average_rating(self) -> tuple[float | None, int]:
+        """Return the average score and the number of active reviews of the product.
+
+        Reviews of a product with variants belong to the parent, so a variant returns its parent's rating."""
+        return reviews_utils.get_average_for_instance(self.get_parent())
 
     def decrease_stock_amount(self, amount):
         """
@@ -897,20 +904,20 @@ class Product(models.Model):
         if categories is not None:
             return categories
 
-        object = self.get_parent()
-        if object is None:
+        product = self.get_parent()
+        if product is None:
             # A variant whose parent is gone (Product.parent is SET_NULL) has no categories.
             return []
 
         if with_parents:
             categories = []
-            for category in object.categories.all():
+            for category in product.categories.all():
                 while category:
                     categories.append(category)
                     category = category.parent
             categories = categories
         else:
-            categories = object.categories.all()
+            categories = product.categories.all()
 
         cache.set(cache_key, categories)
         return categories
@@ -919,10 +926,10 @@ class Product(models.Model):
         """
         Returns the first category of a product.
         """
-        object = self.get_parent()
+        product = self.get_parent()
 
         try:
-            return object.get_categories()[0]
+            return product.get_categories()[0]
         except IndexError:
             return None
 
@@ -1768,9 +1775,11 @@ class Product(models.Model):
         Returns the default variant, which is supposed to be displayed within
         the product view.
 
-        This is either the selected variant or the first active variant by its position (``variant_position``), then
-        its name, then its id. Variants often have no name of their own, so ordering by name alone (the model's
-        default) left the choice to the database. If the product has no active variants it is None.
+        This is either the selected variant or the first of ``_variants_to_show``: the first active variant that is
+        deliverable, or the first active one if none is. If the product has no active variants it is None.
+
+        The result is cached; saving a product clears the cache (``lfs.caching.listeners``), so the default follows
+        when an order or a manager changes a variant's stock.
         """
         cache_key = "%s-default-variant-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, self.id)
         default_variant = cache.get(cache_key)
@@ -1781,13 +1790,24 @@ class Product(models.Model):
         if self.default_variant is not None:
             default_variant = self.default_variant
         elif self.is_product_with_variants():
-            try:
-                default_variant = self.variants.filter(active=True).order_by("variant_position", "name", "id")[0]
-            except IndexError:
+            variants = self._variants_to_show()
+            if not variants:
                 return None
+            default_variant = variants[0]
 
         cache.set(cache_key, default_variant)
         return default_variant
+
+    def _variants_to_show(self) -> list["Product"]:
+        """The active variants the shop chooses from when it shows the product (default variant, cheapest variant,
+        cheapest prices): the deliverable ones (``is_deliverable``), or all active ones if none is deliverable, so
+        that a sold-out variant neither is shown nor sets the price while another one can be bought.
+
+        They are ordered by position (``variant_position``), then name, then id. Variants often have no name of their
+        own, so ordering by name alone (the model's default) left the choice to the database.
+        """
+        variants = list(self.variants.filter(active=True).order_by("variant_position", "name", "id"))
+        return [variant for variant in variants if variant.is_deliverable()] or variants
 
     def get_variant_for_category(self, request):
         """
@@ -1815,11 +1835,11 @@ class Product(models.Model):
 
     def get_cheapest_variant(self, request):
         """
-        Returns the cheapest variant by gross price.
+        Returns the cheapest variant by gross price among ``_variants_to_show`` (the deliverable ones, if any).
         """
         cheapest_variant = None
         min_price = None
-        for variant in Product.objects.filter(parent=self, active=True):
+        for variant in self._variants_to_show():
             price = variant.get_price_gross(request)
             if price == 0:
                 continue
@@ -1831,11 +1851,11 @@ class Product(models.Model):
 
     def get_cheapest_variant_by_base_price(self, request):
         """
-        Returns the cheapest variant by base gross price.
+        Returns the cheapest variant by base gross price among ``_variants_to_show`` (the deliverable ones, if any).
         """
         cheapest_variant = None
         min_price = None
-        for variant in Product.objects.filter(parent=self, active=True):
+        for variant in self._variants_to_show():
             price = variant.get_base_price_gross(request, amount=sys.maxsize)
             if price == 0:
                 continue
@@ -1867,64 +1887,30 @@ class Product(models.Model):
             "starting_from": len(prices) > 1,
         }
 
-    def get_cheapest_standard_price_gross(self, request):
-        """
-        Returns the min price and min base price as dict.
-        """
-        prices = []
-        for variant in Product.objects.filter(parent=self, active=True):
-            price = variant.get_standard_price_gross(request, amount=sys.maxsize)
-            if price not in prices:
-                prices.append(price)
+    def get_cheapest_price(self, request, price: str) -> "CheapestPrice":
+        """Return the cheapest ``price`` of the product's variants and whether they have different ones.
 
-        try:
-            price = min(prices)
-        except ValueError:
-            price = 0
-
-        return {
-            "price": price,
-            "starting_from": len(prices) > 1,
+        Only ``_variants_to_show`` count: the deliverable active variants, or all active ones if none is deliverable.
+        ``price`` names a price of the variants, such as ``price_gross`` for ``get_price_gross``. The prices are
+        compared to the cent; without active variants the price is 0.
+        """
+        prices = {
+            float("%.2f" % getattr(variant, f"get_{price}")(request, amount=sys.maxsize))
+            for variant in self._variants_to_show()
         }
+        return {"price": min(prices, default=0), "starting_from": len(prices) > 1}
+
+    def get_cheapest_standard_price_gross(self, request):
+        """Return the cheapest gross standard price of the variants, see ``get_cheapest_price``."""
+        return self.get_cheapest_price(request, "standard_price_gross")
 
     def get_cheapest_price_gross(self, request):
-        """
-        Returns the min price and min base price as dict.
-        """
-        prices = []
-        for variant in Product.objects.filter(parent=self, active=True):
-            price = variant.get_price_gross(request, amount=sys.maxsize)
-            if price not in prices:
-                prices.append(price)
-
-        try:
-            price = min(prices)
-        except ValueError:
-            price = 0
-
-        return {
-            "price": price,
-            "starting_from": len(prices) > 1,
-        }
+        """Return the cheapest gross price of the variants, see ``get_cheapest_price``."""
+        return self.get_cheapest_price(request, "price_gross")
 
     def get_cheapest_base_price_gross(self, request):
-        """
-        Returns the min price and min base price as dict.
-        """
-        prices = []
-        for variant in Product.objects.filter(parent=self, active=True):
-            price = float("%.2f" % variant.get_base_price_gross(request, amount=sys.maxsize))
-            if price not in prices:
-                prices.append(price)
-        try:
-            price = min(prices)
-        except ValueError:
-            price = 0
-
-        return {
-            "price": price,
-            "starting_from": len(prices) > 1,
-        }
+        """Return the cheapest gross base price of the variants, see ``get_cheapest_price``."""
+        return self.get_cheapest_price(request, "base_price_gross")
 
     def get_static_block(self):
         """
@@ -2106,13 +2092,34 @@ class Product(models.Model):
 
         A variant is active only while its parent is active and still a product with variants: when the manager
         changes the parent's type, its variants stay stored but are no longer part of the shop. A variant whose parent
-        no longer exists is not active.
+        no longer exists is not active. A product with variants is active only while one of its variants is.
         """
         if self.is_variant():
             parent = self.parent
             return self.active and parent is not None and parent.active and parent.is_product_with_variants()
-        else:
-            return self.active
+        if self.is_product_with_variants():
+            if not self.active:
+                return False
+            # Lists annotate it (see ``active_variant_exists``), so that their rows need no query each.
+            annotated = self.__dict__.get("has_an_active_variant")
+            if annotated is not None:
+                return annotated
+            return self.variants.filter(active=True).exists()
+        return self.active
+
+    @staticmethod
+    def active_variant_exists() -> models.Exists:
+        """The database expression whether a product has an active variant; annotated as ``has_an_active_variant``,
+        ``is_active`` uses it instead of a query."""
+        return models.Exists(Product.objects.filter(parent=models.OuterRef("pk"), active=True))
+
+    @staticmethod
+    def active_q() -> models.Q:
+        """The filter for products that are not variants and that ``is_active`` calls active, for filtering in the
+        database: active, and a product with variants only with an active variant (#98). Keep both rules in step."""
+        return models.Q(active=True) & (
+            ~models.Q(sub_type=PRODUCT_WITH_VARIANTS) | models.Q(Product.active_variant_exists())
+        )
 
     def is_deliverable(self):
         """
@@ -2858,8 +2865,8 @@ class DeliveryTimeBase(models.Model):
     def __str__(self):
         return self.round().as_string()
 
-    def _get_instance(self, min, max, unit):
-        return self.__class__(min=min, max=max, unit=unit)
+    def _get_instance(self, min_value, max_value, unit):
+        return self.__class__(min=min_value, max=max_value, unit=unit)
 
     def __gt__(self, other):
         if self.max > other.max:
@@ -2885,7 +2892,7 @@ class DeliveryTimeBase(models.Model):
         max_new = a.max + b.max
         unit_new = a.unit
 
-        return self._get_instance(min=min_new, max=max_new, unit=unit_new)
+        return self._get_instance(min_value=min_new, max_value=max_new, unit=unit_new)
 
     @property
     def name(self):
@@ -2917,83 +2924,83 @@ class DeliveryTimeBase(models.Model):
         if max_new < 0:
             max_new = 0
 
-        return self._get_instance(min=min_new, max=max_new, unit=self.unit)
+        return self._get_instance(min_value=min_new, max_value=max_new, unit=self.unit)
 
     def as_hours(self):
         """
         Returns the delivery time in hours.
         """
         if self.unit == DELIVERY_TIME_UNIT_HOURS:
-            max = self.max
-            min = self.min
+            max_value = self.max
+            min_value = self.min
         elif self.unit == DELIVERY_TIME_UNIT_DAYS:
-            max = self.max * 24
-            min = self.min * 24
+            max_value = self.max * 24
+            min_value = self.min * 24
         elif self.unit == DELIVERY_TIME_UNIT_WEEKS:
-            max = self.max * 24 * 7
-            min = self.min * 24 * 7
+            max_value = self.max * 24 * 7
+            min_value = self.min * 24 * 7
         elif self.unit == DELIVERY_TIME_UNIT_MONTHS:
-            max = self.max * 24 * 30
-            min = self.min * 24 * 30
+            max_value = self.max * 24 * 30
+            min_value = self.min * 24 * 30
 
-        return self._get_instance(min=min, max=max, unit=DELIVERY_TIME_UNIT_HOURS)
+        return self._get_instance(min_value=min_value, max_value=max_value, unit=DELIVERY_TIME_UNIT_HOURS)
 
     def as_days(self):
         """
         Returns the delivery time in days.
         """
         if self.unit == DELIVERY_TIME_UNIT_HOURS:
-            min = self.min / 24
-            max = self.max / 24
+            min_value = self.min / 24
+            max_value = self.max / 24
         elif self.unit == DELIVERY_TIME_UNIT_DAYS:
-            max = self.max
-            min = self.min
+            max_value = self.max
+            min_value = self.min
         elif self.unit == DELIVERY_TIME_UNIT_WEEKS:
-            max = self.max * 7
-            min = self.min * 7
+            max_value = self.max * 7
+            min_value = self.min * 7
         elif self.unit == DELIVERY_TIME_UNIT_MONTHS:
-            max = self.max * 30
-            min = self.min * 30
+            max_value = self.max * 30
+            min_value = self.min * 30
 
-        return self._get_instance(min=min, max=max, unit=DELIVERY_TIME_UNIT_DAYS)
+        return self._get_instance(min_value=min_value, max_value=max_value, unit=DELIVERY_TIME_UNIT_DAYS)
 
     def as_weeks(self):
         """
         Returns the delivery time in weeks.
         """
         if self.unit == DELIVERY_TIME_UNIT_HOURS:
-            min = self.min / (24 * 7)
-            max = self.max / (24 * 7)
+            min_value = self.min / (24 * 7)
+            max_value = self.max / (24 * 7)
         elif self.unit == DELIVERY_TIME_UNIT_DAYS:
-            max = self.max / 7
-            min = self.min / 7
+            max_value = self.max / 7
+            min_value = self.min / 7
         elif self.unit == DELIVERY_TIME_UNIT_WEEKS:
-            max = self.max
-            min = self.min
+            max_value = self.max
+            min_value = self.min
         elif self.unit == DELIVERY_TIME_UNIT_MONTHS:
-            max = self.max * 4
-            min = self.min * 4
+            max_value = self.max * 4
+            min_value = self.min * 4
 
-        return self._get_instance(min=min, max=max, unit=DELIVERY_TIME_UNIT_WEEKS)
+        return self._get_instance(min_value=min_value, max_value=max_value, unit=DELIVERY_TIME_UNIT_WEEKS)
 
     def as_months(self):
         """
         Returns the delivery time in months.
         """
         if self.unit == DELIVERY_TIME_UNIT_HOURS:
-            min = self.min / (24 * 30)
-            max = self.max / (24 * 30)
+            min_value = self.min / (24 * 30)
+            max_value = self.max / (24 * 30)
         elif self.unit == DELIVERY_TIME_UNIT_DAYS:
-            max = self.max / 30
-            min = self.min / 30
+            max_value = self.max / 30
+            min_value = self.min / 30
         elif self.unit == DELIVERY_TIME_UNIT_WEEKS:
-            max = self.max / 4
-            min = self.min / 4
+            max_value = self.max / 4
+            min_value = self.min / 4
         elif self.unit == DELIVERY_TIME_UNIT_MONTHS:
-            max = self.max
-            min = self.min
+            max_value = self.max
+            min_value = self.min
 
-        return self._get_instance(min=int(min), max=int(max), unit=DELIVERY_TIME_UNIT_MONTHS)
+        return self._get_instance(min_value=int(min_value), max_value=int(max_value), unit=DELIVERY_TIME_UNIT_MONTHS)
 
     def as_reasonable_unit(self):
         """
@@ -3034,10 +3041,10 @@ class DeliveryTimeBase(models.Model):
         Rounds the min/max of the delivery time to an integer and returns a new
         DeliveryTime object.
         """
-        min = int("%.0f" % (self.min + 0.001))
-        max = int("%.0f" % (self.max + 0.001))
+        min_value = int("%.0f" % (self.min + 0.001))
+        max_value = int("%.0f" % (self.max + 0.001))
 
-        return self._get_instance(min=min, max=max, unit=self.unit)
+        return self._get_instance(min_value=min_value, max_value=max_value, unit=self.unit)
 
 
 class DeliveryTime(DeliveryTimeBase):

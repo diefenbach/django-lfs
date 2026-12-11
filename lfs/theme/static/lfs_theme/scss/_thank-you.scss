@@ -1,0 +1,151 @@
+@use "colors" as *;
+@use "breakpoints" as *;
+
+// The order on the thank-you page: addresses, items and totals; copied from lfs-theme's _account.scss.
+
+.account-box {
+  margin-bottom: 1rem;
+  border: 1px solid $theme-border;
+  border-radius: 0.5rem;
+  background-color: white;
+  overflow: hidden;
+}
+
+.account-box-title {
+  margin: 0;
+  padding: 10px 16px;
+  border-bottom: 1px solid $theme-border;
+  background-color: $theme-surface;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.account-box-body {
+  padding: 16px;
+}
+
+.order-addresses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0 1rem;
+}
+
+.order-items-title {
+  margin: 1rem 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-top: 1px solid $theme-border;
+
+  &:first-child {
+    border-top: 0;
+  }
+}
+
+.order-item-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 60px;
+  height: 60px;
+  border: 1px solid $theme-border;
+  border-radius: 0.35rem;
+  color: $theme-border;
+  font-size: 1.5rem;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.order-item-name {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+
+  a {
+    color: $theme-dark;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      color: $theme-primary-on-sand;
+      text-decoration: underline;
+    }
+  }
+
+  small {
+    color: $theme-muted;
+  }
+}
+
+.order-item-amount {
+  color: $theme-muted;
+  white-space: nowrap;
+}
+
+.order-item-total {
+  min-width: 6rem;
+  text-align: right;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@include down(sm) {
+  .order-item {
+    flex-wrap: wrap;
+  }
+
+  .order-item-name {
+    flex-basis: calc(100% - 72px);
+  }
+
+  .order-item-amount {
+    margin-left: 72px;
+  }
+
+  .order-item-total {
+    margin-left: auto;
+    min-width: 0;
+  }
+}
+
+.order-totals {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 24px;
+  margin: 0;
+  padding: 12px 16px;
+  border-top: 1px solid $theme-border;
+  background-color: $theme-surface;
+
+  dt {
+    font-weight: 400;
+    text-align: right;
+  }
+
+  dd {
+    margin: 0;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .order-total {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .order-tax {
+    color: $theme-muted;
+    font-size: 0.875rem;
+  }
+}
+

@@ -1,0 +1,80 @@
+@use "colors" as *;
+
+.lfs-pagination {
+    a {
+        text-decoration: none;
+    }
+}
+
+// The end of a product list that loads page by page (load_more.html): count, a thin bar in the shop's dark green and
+// the button, centred below the products. The count above the list and the link back to its start in grey.
+.lfs-list-start {
+    color: $theme-muted;
+    margin-bottom: 4px;
+}
+
+// The number of products of the list, on the right above the cards, as a pill in the tone of the cards' header bands.
+// A list's heading with the number of its products as a pill on the same line, on the right; a long heading
+// pushes the pill onto the next line.
+.list-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: 1rem;
+    row-gap: 4px;
+    margin-bottom: 0.5rem;
+
+    > h1 {
+        margin-bottom: 0;
+    }
+}
+
+.lfs-list-total {
+    padding: 2px 12px;
+    border: 1px solid $theme-border;
+    border-radius: 999px;
+    background-color: $portlet-band;
+    color: $theme-dark;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+
+    &[hidden] {
+        display: none;
+    }
+}
+
+.lfs-load-more {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 16px 0 24px;
+}
+
+.lfs-load-more-count {
+    color: $theme-muted;
+    margin-bottom: 8px;
+}
+
+.lfs-load-more-progress {
+    --bs-progress-height: 3px;
+    --bs-progress-bg: #{$theme-border};
+    --bs-progress-bar-bg: #{$theme-primary};
+    width: 100%;
+    max-width: 280px;
+    margin-bottom: 16px;
+}
+
+.lfs-load-spinner {
+    display: none;
+    margin-left: 8px;
+}
+
+.lfs-load-more-button.is-loading {
+    pointer-events: none;
+
+    .lfs-load-spinner {
+        display: inline-block;
+    }
+}

@@ -415,30 +415,33 @@ class CategoryProductPricesGrossNode(Node):
         else:
             parent = product
 
+        # A price that excludes tax is shown net, as the product page and the "exc. VAT" below it say (#194).
+        kind = "gross" if product.price_includes_tax(request) else "net"
+
         if parent.category_variant == CATEGORY_VARIANT_CHEAPEST_PRICES:
             if product.get_for_sale():
-                info = parent.get_cheapest_standard_price_gross(request)
+                info = parent.get_cheapest_price(request, f"standard_price_{kind}")
                 context["standard_price"] = info["price"]
                 context["standard_price_starting_from"] = info["starting_from"]
 
-            info = parent.get_cheapest_price_gross(request)
+            info = parent.get_cheapest_price(request, f"price_{kind}")
             context["price"] = info["price"]
             context["price_starting_from"] = info["starting_from"]
 
-            info = parent.get_cheapest_base_price_gross(request)
+            info = parent.get_cheapest_price(request, f"base_price_{kind}")
             context["base_price"] = info["price"]
             context["base_price_starting_from"] = info["starting_from"]
         else:
             if product.get_for_sale():
-                context["standard_price"] = product.get_standard_price_gross(request)
-            context["price"] = product.get_price_gross(request)
+                context["standard_price"] = getattr(product, f"get_standard_price_{kind}")(request)
+            context["price"] = getattr(product, f"get_price_{kind}")(request)
             context["price_starting_from"] = False
 
-            context["base_price"] = product.get_base_price_gross(request)
+            context["base_price"] = getattr(product, f"get_base_price_{kind}")(request)
             context["base_price_starting_from"] = False
 
         if product.get_active_packing_unit():
-            context["base_packing_price"] = product.get_base_packing_price_gross(request)
+            context["base_packing_price"] = getattr(product, f"get_base_packing_price_{kind}")(request)
 
         return ""
 
@@ -507,7 +510,7 @@ def get_forced_pay_link(order, request=None, force_paid=False):
 @register.simple_tag(takes_context=True)
 def render_address(context, address, address_type):
     request = context.get("request")
-    return mark_safe(address.as_html(request, type=address_type))  # noqa: S308 - a rendered (escaped) template
+    return mark_safe(address.as_html(request, address_type=address_type))  # noqa: S308 - a rendered (escaped) template
 
 
 @register.filter

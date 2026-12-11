@@ -201,9 +201,9 @@ def text_of(response) -> str:
     return " ".join(re.sub(r"<[^>]+>", " ", response.content.decode()).split())
 
 
-def value(product: Product, property: Property, group: PropertyGroup) -> ProductPropertyValue:
+def value(product: Product, prop: Property, group: PropertyGroup) -> ProductPropertyValue:
     return ProductPropertyValue.objects.create(
-        product=product, property=property, property_group=group, value="1", type=PROPERTY_VALUE_TYPE_DEFAULT
+        product=product, property=prop, property_group=group, value="1", type=PROPERTY_VALUE_TYPE_DEFAULT
     )
 
 

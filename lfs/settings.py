@@ -65,6 +65,8 @@ LFS_APPS = [
 DEFAULTS: dict[str, Any] = {
     "LFS_AFTER_ADD_TO_CART": "lfs_added_to_cart",
     "LFS_DOCS": "https://docs.django-lfs.com/",
+    "LFS_SHOW_GITHUB_STAR": False,
+    "LFS_SHOW_BUG_REPORT_LINK": False,
     "LFS_RECENT_PRODUCTS_LIMIT": 5,
     "LFS_ORDER_NUMBER_GENERATOR": "lfs_order_numbers.models.OrderNumberGenerator",
     "LFS_PRICE_CALCULATORS": [

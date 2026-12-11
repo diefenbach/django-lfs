@@ -1,0 +1,17 @@
+// Contact form: a readable column instead of fields across the whole page.
+.contact-page {
+  max-width: 640px;
+
+  .message {
+    margin-bottom: 1.5rem;
+  }
+
+  textarea.form-control {
+    height: 10rem;
+  }
+
+  .contact-actions {
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+  }
+}

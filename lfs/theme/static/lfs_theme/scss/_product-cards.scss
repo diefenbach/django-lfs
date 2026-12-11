@@ -1,5 +1,6 @@
 @use "colors" as *;
-@use "breakpoints" as *;
+
+// Ported from lfs-theme (lfs/theme/static/lfs_theme/scss/_product-cards.scss).
 
 // Product cards in product lists: shop start page and categories (.cpd = category products default) and search results.
 .cpd,
@@ -11,6 +12,65 @@
     margin: 10px 0;
     cursor: pointer;
     transition: all 0.3s ease;
+    container-type: inline-size;
+  }
+
+  // The flags over the image: not deliverable from the left edge, sale from the right edge. When
+  // both sides do not fit on one line, the right ones move below.
+  .card-flag-row {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 4px 8px;
+    width: auto;
+    padding: 0;
+    pointer-events: none;
+  }
+
+  .card-flags {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    margin-left: auto;
+  }
+
+  // Not deliverable: the product page's red flag, notched to the right.
+  .card-flag.not-deliverable-flag {
+    padding: 2px 15px 2px 8px;
+    background-color: $theme-danger;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 50%, 100% 100%, 0 100%);
+  }
+
+  .card-flag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px 2px 15px;
+    background-color: $theme-success;
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 600;
+    white-space: nowrap;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 8px 50%);
+
+    &.sale-flag {
+      background-color: $theme-danger;
+    }
+  }
+
+  // On narrow cards (two columns on small screens) the flags drop their icons, so that "Nicht lieferbar" and
+  // "versandkostenfrei" still fit on one line.
+  @container (max-width: 300px) {
+    .card-flag i {
+      display: none;
+    }
   }
 
   // Hovering gives the card the accent colour as its border; nothing else changes.
@@ -23,41 +83,75 @@
     padding: 10px 10px 4px;
   }
 
+  // The top 62px stay free for up to two rows of flags (a shop may add its own below the sale flag), on every card, so the images of a
+  // row line up.
+  // The image fills the card's width up to the 300 px of its thumbnail (no blur from scaling it up further), in a
+  // square, so the images of a row line up whatever their aspect ratio.
   .product-image {
-    height: 200px;
+    padding-top: 62px;
     display: flex;
     align-items: center;
     justify-content: center;
     background-color: white;
 
     img {
-      max-width: 100%;
-      max-height: 100%;
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      aspect-ratio: 1;
       object-fit: contain;
+    }
+
+    // A card without an image keeps the same square, so its row stays as high as the others.
+    &:not(:has(img))::before {
+      content: "";
+      width: 100%;
+      max-width: 300px;
+      aspect-ratio: 1;
     }
   }
 
-  // The name sits on a band across the whole card, below the image, like a portlet's header; at most two lines. It
-  // keeps its colour while the pointer is over the card.
-  .product-title {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+  // The name sits on a band across the whole card, below the image, like a portlet's header, with the stars below
+  // it on the right. The band is as high as its content (one or two lines of name, stars only on reviewed products);
+  // main.js (alignCardHeaders) gives the bands of one visual row the height of the highest, so they line up. The name
+  // always starts at the top and keeps its colour while the pointer is over the card.
+  .product-header {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 6px;
     box-sizing: border-box;
-    height: calc(2 * 1.3em + 2 * 8px + 2px); // always two lines high, so the bands of a row line up
     margin: -10px -10px 10px; // out to the edges of .product-info's padding
     padding: 8px 10px;
     border-top: 1px solid $theme-border;
     border-bottom: 1px solid $theme-border;
     background-color: $portlet-band;
+    line-height: 1.3;
+  }
+
+  .product-title {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex: 0 1 auto;
+    min-width: 0;
+    margin: 0;
     font-size: 1em;
     font-weight: 600;
     line-height: 1.3;
 
-    a {
+    a,
+    a:hover {
       color: $theme-dark;
     }
+  }
+
+  // At the bottom of the band: the stars of a row sit on one line, whether the name above takes one line or two.
+  .product-header .card-rating {
+    flex: 0 0 auto;
+    align-self: flex-end;
+    margin: auto 0 0;
   }
 
   // At most three whole lines with an ellipsis, instead of a fixed height that cut a line in half.
@@ -86,9 +180,11 @@
     margin-top: 5px;
   }
 
+  // Close under the price it explains.
   .price-disclaimer {
     font-size: 10px;
-    margin-top: 5px;
+    line-height: 1.2;
+    margin-top: 1px;
 
     a {
       color: $theme-muted;
@@ -98,6 +194,13 @@
         text-decoration: underline;
       }
     }
+  }
+
+  // Links inside a card lie above its stretched-link, so they stay clickable (shipping costs, links in the text).
+  .product-description a,
+  .price-disclaimer a {
+    position: relative;
+    z-index: 2;
   }
 
   // The whole card is the link to the product: no underline on its name.
@@ -123,9 +226,65 @@
     margin-top: auto;
   }
 
-  @include down(md) {
-    .product-image {
-      height: 150px;
+  // Phones: two cards beside each other, compact. Name, stars and price; the short description, cut after two
+  // lines at this width, stays on the product page.
+  @media (max-width: 575.98px) {
+    &.row:has(> [data-product-id]),
+    .row:has(> [data-product-id]),
+    .row:has(> .col-6 > .product) {
+      --bs-gutter-x: 12px;
     }
+
+    .product {
+      margin: 6px 0;
+      height: calc(100% - 12px);
+    }
+
+    .product-image {
+      padding-top: 40px;
+    }
+
+    .card-flag {
+      font-size: 0.65rem;
+    }
+
+    .product-info {
+      padding: 8px 8px 4px;
+    }
+
+    .product-header {
+      margin: -8px -8px 8px;
+      padding: 6px 8px;
+    }
+
+    .product-title {
+      font-size: 0.875rem;
+      hyphens: auto;
+    }
+
+    .product-header .card-rating {
+      font-size: 0.75rem;
+    }
+
+    .product-description {
+      display: none;
+    }
+
+    .product-price {
+      font-size: 12px;
+    }
+  }
+}
+
+// Stars and review count under the name, on the right of a card's header band, only on cards of reviewed products.
+.card-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 4px;
+  font-size: 0.85rem;
+
+  .card-rating-amount {
+    color: $theme-muted;
   }
 }

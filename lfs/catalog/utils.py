@@ -567,7 +567,7 @@ def get_filtered_products_for_category(category, filters, price_filter, sorting,
         if category.show_all_products:
             categories.extend(category.get_all_children())
         products = lfs.catalog.models.Product.objects.filter(
-            active=True,
+            lfs.catalog.models.Product.active_q(),
             categories__in=categories,
             sub_type__in=[STANDARD_PRODUCT, PRODUCT_WITH_VARIANTS, CONFIGURABLE_PRODUCT],
         ).distinct()
@@ -601,8 +601,8 @@ def get_option_mapping():
 def get_property_mapping():
     """Returns a dictionary with property id to property name."""
     properties = {}
-    for property in lfs.catalog.models.Property.objects.all():
-        properties[property.id] = property
+    for prop in lfs.catalog.models.Property.objects.all():
+        properties[prop.id] = prop
 
     return properties
 

@@ -1,0 +1,45 @@
+@use "colors" as *;
+
+// The pages of a back-in-stock notification's links (lfs/catalog/back_in_stock/): confirm, confirmed, unsubscribe
+// and unsubscribed, a readable column like the contact page.
+.back-in-stock-page {
+  max-width: 640px;
+
+  .btn {
+    margin-top: 0.5rem;
+  }
+}
+
+// The icon before the heading: green check when confirmed, red mark on an error.
+.back-in-stock-icon {
+  margin-right: 0.5rem;
+
+  &.is-done {
+    color: $theme-success;
+  }
+
+  &.is-error {
+    color: $theme-danger;
+  }
+}
+
+// The pending spinner of the confirm page's heading, as large as the icon that replaces it, so the heading's text
+// does not move.
+.back-in-stock-spinner {
+  width: 1em;
+  height: 1em;
+  margin-right: 0.5rem;
+  border-width: 0.12em;
+  vertical-align: -0.125em;
+  color: $theme-muted;
+}
+
+.back-in-stock-cancel {
+  margin-top: 1.5rem;
+  color: $theme-muted;
+  font-size: 0.875rem;
+
+  a {
+    color: $theme-primary-on-sand;
+  }
+}

@@ -80,7 +80,8 @@ Data tab
    :alt: The Data tab of a product, with the product list on the left
 
 Active
-    Only active products are displayed to customers, can be found, and can be bought.
+    Only active products are displayed to customers, can be found, and can be bought. A product with variants also
+    needs at least one active variant; without one it is treated as inactive, and the product list marks it so.
 
 Type
     The :ref:`type of the product <product_types_label>`: ``Standard``, ``Product with variants`` or
@@ -294,8 +295,9 @@ saved together: changes take effect only when you click ``Save`` in the bar at t
 
 Local properties
     Properties that belong only to this product. Enter a name and click ``Add property``; the new property appears
-    marked ``New``, with its name to change. Add its options (comma separated) with ``Add option``. The properties of
-    the product's property groups (see ``Properties``) are offered as well.
+    marked ``New``, with its name to change. Add its options with ``Add option`` (or Enter), several at once separated
+    by semicolons (``S; M; L``); a name may contain a comma, such as ``1,2 m``. The properties of the product's
+    property groups (see ``Properties``) are offered as well.
 
     .. note::
 
@@ -321,13 +323,24 @@ Add Variants
 
 Variants list
     Shows all variants with ``Active``, ``Slug``, ``SKU``, ``Name``, their property values, ``Price`` and ``Default``
-    (the variant preselected on the product page). The checkbox in a column heading checks or unchecks the column
-    for all variants. Every other field of a variant is changed on its own page (the pencil); the arrow opens the
-    variant in the shop.
+    (the variant preselected on the product page). Without a default variant the shop shows the first active
+    variant in the list that is deliverable, and the first active one if none is; so a sold-out first variant does
+    not make the product look not deliverable. A default variant you check is shown even when it is sold out;
+    ``None (first deliverable variant)`` above the variants removes it again. The checkbox in a column heading
+    checks or unchecks the column for all variants. Every other field of a variant is changed on its own page (the
+    pencil); the arrow opens the variant in the shop.
 
 Category variant
     Which variant the category overviews display: ``Default`` (the default variant), ``Cheapest price``,
     ``Cheapest base price``, ``Cheapest prices`` (cheapest price and cheapest base price), or a selected variant.
+    With ``Default`` and ``Cheapest prices`` (which shows the default variant's name and image) a warning below the
+    field says when the chosen default variant is not deliverable: the shop then shows the product as not
+    deliverable. Choose ``None (first deliverable variant)`` or another variant in the column ``Default``. The
+    warning follows the saved settings.
+
+    All settings look only at the deliverable variants: a sold-out variant is neither shown nor counted for the
+    cheapest price or base price while another variant can be bought. If no variant is deliverable, all active
+    variants count.
 
 Display type
     How the product page offers the variants: ``List`` shows all variants in a list, ``Select`` shows a select box

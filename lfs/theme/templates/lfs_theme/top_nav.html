@@ -17,9 +17,6 @@
                     {% for child in category.children %}
                         <div class="col-4 pb-4">
                             <a class="desktop-nav-item-level-2{% if child.id in current_ids %} active{% endif %}" href="{{ child.url }}">
-                                {% if child.image %}
-                                    <img src="{{ child.image }}" alt="" class="icon" width="24" height="24">
-                                {% endif %}
                                 {{ child.name }}
                             </a>
                             {% for grandchild in child.children %}

@@ -2,6 +2,7 @@ import time
 from copy import deepcopy
 
 from django.contrib import messages
+from django.db import transaction
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect, JsonResponse
 from django.shortcuts import render
 from django.urls import reverse
@@ -248,6 +249,7 @@ def _recent_refused_vouchers(request: HttpRequest) -> list[float]:
     return [t for t in request.session.get("refused_vouchers", []) if t > since]
 
 
+@transaction.atomic
 def set_voucher(request: HttpRequest) -> JsonResponse:
     """Applies the voucher with the posted number to the cart, if it is effective, and returns the updated cart and
     voucher snippets with a message in the shop's language as JSON.
@@ -257,10 +259,11 @@ def set_voucher(request: HttpRequest) -> JsonResponse:
     reservations of other carts reach its limit (as used when the counted uses alone reach it, otherwise as reserved
     at the moment). Without a cart every number is refused. Each refused number (unknown, not effective or used up)
     is counted in the session; after ``MAX_REFUSED_VOUCHERS`` within an hour every number is refused without being
-    looked up until the oldest of them is an hour old.
+    looked up until the oldest of them is an hour old. Locks the cart (see ``lfs.cart.utils.lock_cart``).
     """
     voucher_number = request.POST.get("voucher")
     cart = lfs.cart.utils.get_cart(request)
+    cart = cart and lfs.cart.utils.lock_cart(cart)
     refused = _recent_refused_vouchers(request)
 
     if len(refused) >= MAX_REFUSED_VOUCHERS:
@@ -299,12 +302,16 @@ def set_voucher(request: HttpRequest) -> JsonResponse:
 
 
 @require_POST
+@transaction.atomic
 def delete_voucher(request: HttpRequest) -> JsonResponse:
     """Removes the voucher from the customer's session and returns the updated cart and voucher snippets as JSON.
 
     POST only (405 otherwise), so a link or image on a foreign page cannot remove it. Releases the voucher's
-    reservation, if the cart holds one.
+    reservation, if the cart holds one, with the cart locked (see ``lfs.cart.utils.lock_cart``).
     """
+    cart = lfs.cart.utils.get_cart(request)
+    if cart is not None:
+        lfs.cart.utils.lock_cart(cart)
     release_voucher_reservation(request)
     set_current_voucher_number(request, "")
 

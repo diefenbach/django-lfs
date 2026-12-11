@@ -131,6 +131,14 @@ class TestCreatingVouchers:
         assert (v.start_date, v.end_date) == (datetime.date(2026, 12, 4), datetime.date(2026, 12, 31))
         assert response.status_code == 302
 
+    def test_the_form_says_how_to_create_unlimited_vouchers(self, manager, xmas, settings):
+        """The limit starts at 1; without the hint a manager cannot tell that 0 makes a voucher unlimited."""
+        settings.LANGUAGE_CODE = "de"
+
+        response = manager.get(tab("lfs_manage_voucher_group_vouchers", xmas))
+
+        assert "Wie oft der Gutschein eingelöst werden kann; 0 für unbegrenzt." in response.content.decode()
+
     def test_numbers_follow_the_options(self, manager, xmas):
         VoucherOptions.objects.create(number_prefix="X-", number_length=6, number_letters="AB")
 

@@ -52,7 +52,7 @@ def test_lists_the_topsellers_in_their_order_with_prices(client, shop):
     assert "12.00 EUR*" in html
     assert "25.00 EUR*" in html
     assert "*inc. VAT" in html
-    assert '<h1 class="first-heading">Topseller</h1>' in html
+    assert re.search(r'<h1 class="first-heading[^"]*">Topseller</h1>', html)
     assert re.search(r"<li>\s*&gt;\s*<span>Topseller</span>", html)
 
 

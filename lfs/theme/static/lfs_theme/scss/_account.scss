@@ -1,5 +1,4 @@
 @use "colors" as *;
-@use "breakpoints" as *;
 
 // My account: navigation, framed boxes like the variant list and the added-to-cart page, order list and order.
 .account {
@@ -50,13 +49,13 @@
 
   &:hover {
     background-color: $theme-surface;
-    color: $theme-primary;
+    color: $theme-primary-on-sand;
   }
 
   &.active {
     border-left-color: $theme-primary;
     background-color: $theme-surface;
-    color: $theme-primary;
+    color: $theme-primary-on-sand;
     font-weight: 600;
 
     .bi {
@@ -66,7 +65,7 @@
 }
 
 // On phones and tablets the navigation is one row that scrolls sideways.
-@include down(lg) {
+@media (max-width: 991.98px) {
   .account-nav {
     display: flex;
     overflow-x: auto;
@@ -170,7 +169,7 @@
 
   &:hover {
     background-color: $theme-surface;
-    color: $theme-primary;
+    color: $theme-primary-on-sand;
   }
 }
 
@@ -210,7 +209,7 @@
 
 .order-number {
   font-weight: 600;
-  color: $theme-primary;
+  color: $theme-primary-on-sand;
 }
 
 .order-date {
@@ -222,7 +221,7 @@
   white-space: nowrap;
 }
 
-@include down(sm) {
+@media (max-width: 575.98px) {
   .order-row {
     grid-template-columns: 1fr auto;
   }
@@ -348,7 +347,7 @@
     text-decoration: none;
 
     &:hover {
-      color: $theme-primary;
+      color: $theme-primary-on-sand;
       text-decoration: underline;
     }
   }
@@ -370,7 +369,7 @@
   white-space: nowrap;
 }
 
-@include down(sm) {
+@media (max-width: 575.98px) {
   .order-item {
     flex-wrap: wrap;
   }

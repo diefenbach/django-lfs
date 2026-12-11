@@ -314,7 +314,8 @@ Title
     The title of the portlet.
 
 Text
-    The HTML code which is supposed to be displayed.
+    The text which is supposed to be displayed, written in the text editor like the descriptions of products and
+    the texts of pages; its button ``Source code`` shows and changes the HTML directly.
 
 
 .. index:: Top Seller Portlet

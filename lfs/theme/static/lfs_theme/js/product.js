@@ -62,9 +62,12 @@ const showVariant = (message) => {
 /** Post the product form to ``url`` and replace the product with the variant the server returns. */
 const loadVariant = async (url, formData) => {
     try {
+        // The new content replaces the focused radio; put the focus back, so arrow keys keep moving through the list.
+        const hadFocus = document.activeElement?.matches('#product-inline input.variant');
         const response = await fetch(url, {method: 'POST', body: formData});
         const data = await response.json();
         document.getElementById('product-inline').innerHTML = data.product;
+        if (hadFocus) document.querySelector('#product-inline input.variant:checked')?.focus({preventScroll: true});
         showVariant(data.message);
         document.body.dispatchEvent(new CustomEvent('product-updated'));
     } catch (error) {
@@ -96,23 +99,23 @@ const updateConfigurablePrice = async (container, form) => {
     }
 };
 
-/**
- * Send the back-in-stock form (product_inline.html) with fetch: only its own fields and the CSRF token, not the
- * product form around it. On success the server's answer replaces the whole form; on an error the answer shows
- * above the note and the form stays for a retry.
- */
 /** Show ``message`` in the back-in-stock answer, after a green check (success) or a red exclamation mark (error). */
 const showBackInStockAnswer = (answer, message, ok) => {
     const icon = document.createElement('i');
-    icon.className = `bi ${ok ? 'bi-check-circle-fill text-success' : 'bi-exclamation-circle-fill'} flex-shrink-0`;
+    icon.className = `bi ${ok ? 'bi-check-circle-fill' : 'bi-exclamation-circle-fill'}`;
     icon.setAttribute('aria-hidden', 'true');
     const text = document.createElement('span');
     text.textContent = message;
     answer.replaceChildren(icon, text);
-    answer.classList.add('d-flex', 'align-items-baseline', 'gap-2');
-    answer.classList.toggle('text-danger', !ok);
+    answer.classList.toggle('is-error', !ok);
+    answer.hidden = false;
 };
 
+/**
+ * Send the back-in-stock form (lfs/catalog/back_in_stock/form.html) with fetch: only its own fields and the CSRF
+ * token, not the product form around it. On success the server's answer replaces the whole form; on an error the
+ * answer shows below the field and the form stays for a retry.
+ */
 const subscribeBackInStock = async (form, box) => {
     const input = box.querySelector('input[name="back_in_stock_email"]');
     const answer = box.querySelector('.back-in-stock-answer');
@@ -126,13 +129,12 @@ const subscribeBackInStock = async (form, box) => {
         const response = await fetch(box.dataset.url, {method: 'POST', body, headers: {Accept: 'application/json'}});
         const data = await response.json();
         showBackInStockAnswer(answer, data.message, data.ok);
-        // Done: only the answer stays; the label, the field and the note about the confirmation link are past.
+        // Done: only the answer stays; label, field and privacy link are past.
         if (data.ok) box.replaceChildren(answer);
     } catch (error) {
         console.error('Subscribing to the back-in-stock notification failed:', error);
         showBackInStockAnswer(answer, box.dataset.errorMessage, false);
     } finally {
-        answer.hidden = false;
         button.disabled = false;
     }
 };
@@ -145,9 +147,70 @@ const fitVariantList = () => {
     if (list.scrollWidth > list.clientWidth) list.classList.remove('as-table');
 };
 
+/**
+ * The bar at the bottom of phones (#buy-bar): shown while the buy box's cart button is out of view, with the current
+ * price; its button clicks the real one, so quantity, accessories and required fields count as in the box. CSS
+ * hides the bar from 768 px up.
+ */
+const setUpBuyBar = (container) => {
+    const bar = document.getElementById('buy-bar');
+    if (!bar) return;
+    let observer = null;
+
+    const show = (visible) => {
+        bar.hidden = !visible;
+        document.body.classList.toggle('buy-bar-shown', visible);
+        if (!visible) return;
+        // Kept calm: the price, and below it the base price, which must stand next to every price.
+        const text = (selector) => container.querySelector(selector)?.textContent.replace(/\s+/g, ' ').trim();
+        const sale = text('.for-sale-price-value');
+        const target = bar.querySelector('.buy-bar-price');
+        const price = document.createElement('strong');
+        price.textContent = sale ? `${sale}*` : text('.standard-price-value') ?? '';
+        target.replaceChildren(price);
+        const base = text('.product-price .base-price');
+        if (base) {
+            const small = document.createElement('small');
+            small.textContent = base;
+            target.append(small);
+        }
+        bar.querySelector('.buy-bar-bulk').hidden = !container.querySelector('.bulk-prices');
+        document.body.style.setProperty('--buy-bar-height', `${bar.offsetHeight}px`);
+    };
+
+    const watch = () => {
+        observer?.disconnect();
+        const button = container.querySelector('.buy-row .button-cart');
+        if (!button) {
+            show(false);
+            return;
+        }
+        observer = new IntersectionObserver(([entry]) => show(!entry.isIntersecting));
+        observer.observe(button);
+    };
+
+    bar.querySelector('.buy-bar-button').addEventListener('click', () => {
+        container.querySelector('.buy-row .button-cart')?.click();
+        // A field the server or the browser rejects is up in the box: bring it into view.
+        setTimeout(() => container.querySelector('.is-invalid, input:invalid, select:invalid, textarea:invalid')
+            ?.scrollIntoView({behavior: 'smooth', block: 'center'}), 400);
+    });
+    // The tag icon opens the bulk prices in the buy box and scrolls there.
+    bar.querySelector('.buy-bar-bulk').addEventListener('click', () => {
+        const bulk = container.querySelector('.bulk-prices');
+        const steps = bulk?.querySelector('.collapse');
+        if (steps) bootstrap.Collapse.getOrCreateInstance(steps, {toggle: false}).show();
+        bulk?.scrollIntoView({behavior: 'smooth', block: 'center'});
+    });
+    document.body.addEventListener('product-updated', watch);
+    watch();
+};
+
 document.addEventListener('DOMContentLoaded', () => {
     const container = document.getElementById('product-inline');
     if (!container) return;
+
+    setUpBuyBar(container);
 
     fitVariantList();
     document.body.addEventListener('product-updated', fitVariantList);
@@ -200,9 +263,15 @@ document.addEventListener('DOMContentLoaded', () => {
     container.addEventListener('input', (event) => {
         if (event.target.matches('.is-invalid')) showError(event.target, null);
     });
+    // Enter in the back-in-stock address field subscribes. Without this the browser would press the form's first
+    // submit button, which may be the free sample's.
+    container.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' || !event.target.matches('.back-in-stock input[type="email"]')) return;
+        event.preventDefault();
+        subscribeBackInStock(event.target.form, event.target.closest('.back-in-stock'));
+    });
     container.addEventListener('submit', (event) => {
         const form = event.target;
-        // The back-in-stock button, or Enter in its address field (the form's only submit button then).
         const backInStock = event.submitter?.closest('.back-in-stock');
         if (backInStock) {
             event.preventDefault();

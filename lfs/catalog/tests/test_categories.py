@@ -5,7 +5,14 @@ import pytest
 from django.urls import reverse
 
 from lfs.catalog.models import Category, Image, Product
-from lfs.catalog.settings import VARIANT
+from lfs.catalog.settings import (
+    CATEGORY_VARIANT_CHEAPEST_PRICES,
+    CONFIGURABLE_PRODUCT,
+    PRODUCT_WITH_VARIANTS,
+    STANDARD_PRODUCT,
+    VARIANT,
+)
+from lfs.tax.models import Tax
 
 pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("shop")]
 
@@ -103,7 +110,60 @@ class TestMetaTags:
         assert tree[0].get_meta_title() == "Garden"
 
 
+NET_PRICE_CALCULATOR = "lfs.net_price.calculator.NetPriceCalculator"
+
+
 class TestCategoryPage:
+    @pytest.mark.parametrize("sub_type", [STANDARD_PRODUCT, CONFIGURABLE_PRODUCT])
+    def test_a_price_that_excludes_tax_is_shown_without_tax(self, client, sub_type):
+        """The list added the customer's tax to a net price and labelled it "exc. VAT" (#194)."""
+        spade = Product.objects.create(
+            name="Spade",
+            slug="spade",
+            price=10,
+            sub_type=sub_type,
+            tax=Tax.objects.create(rate=19),
+            price_calculator=NET_PRICE_CALCULATOR,
+            active=True,
+        )
+        Category.objects.create(name="Tools", slug="tools").products.add(spade)
+
+        for page in (reverse("lfs_category", args=["tools"]), reverse("lfs_product", args=["spade"])):
+            response = client.get(page)
+
+            assert b"10.00 EUR*" in response.content
+            assert b"11.90" not in response.content
+            assert b"*exc. VAT" in response.content
+
+    def test_the_cheapest_price_that_excludes_tax_is_shown_without_tax(self, client):
+        tax = Tax.objects.create(rate=19)
+        shirt = Product.objects.create(
+            name="Shirt",
+            slug="shirt",
+            price=10,
+            tax=tax,
+            sub_type=PRODUCT_WITH_VARIANTS,
+            category_variant=CATEGORY_VARIANT_CHEAPEST_PRICES,
+            price_calculator=NET_PRICE_CALCULATOR,
+            active=True,
+        )
+        for size, price in [("s", 7), ("l", 12)]:
+            Product.objects.create(
+                name=size,
+                slug=f"shirt-{size}",
+                parent=shirt,
+                sub_type=VARIANT,
+                active=True,
+                active_price=True,
+                price=price,
+            )
+        Category.objects.create(name="Shirts", slug="shirts").products.add(shirt)
+
+        response = client.get(reverse("lfs_category", args=["shirts"]))
+
+        assert b"7.00 EUR*" in response.content
+        assert b"8.33" not in response.content
+
     def test_shows_the_products_of_the_category(self, client, tree):
         response = client.get(reverse("lfs_category", args=["spades"]))
 

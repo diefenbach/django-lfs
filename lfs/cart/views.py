@@ -4,6 +4,7 @@ import json
 # django imports
 from django.contrib import messages as django_messages
 from django.core.exceptions import ObjectDoesNotExist
+from django.db import transaction
 from django.urls import reverse
 from django.http import Http404
 from django.http import HttpRequest
@@ -234,6 +235,7 @@ def _limit_to_stock(cart_item: CartItem) -> str:
 
 # Actions
 @require_POST
+@transaction.atomic
 def add_accessory_to_cart(request: HttpRequest, product_id: int) -> HttpResponse:
     """
     Adds the product with passed product_id as an accessory to the cart and
@@ -246,7 +248,7 @@ def add_accessory_to_cart(request: HttpRequest, product_id: int) -> HttpResponse
     returned items.
 
     Only POST (with CSRF token) is accepted, any other method gets 405: a GET could be sent by an <img> on a foreign
-    page and put any product into the visitor's cart.
+    page and put any product into the visitor's cart. Locks the cart (see ``lfs.cart.utils.lock_cart``).
     """
     product = lfs_get_object_or_404(Product, pk=product_id)
     # for product with variants add default variant
@@ -271,7 +273,7 @@ def add_accessory_to_cart(request: HttpRequest, product_id: int) -> HttpResponse
     quantity = product.get_clean_quantity_value(request.POST.get("quantity", 1))
 
     session_cart_items = request.session.get("cart_items", [])
-    cart = cart_utils.get_or_create_cart(request)
+    cart = cart_utils.lock_cart(cart_utils.get_or_create_cart(request)) or cart_utils.create_cart(request)
     cart_item = cart.add(product=product, amount=quantity)
     message = _limit_to_stock(cart_item)
 
@@ -330,6 +332,7 @@ def _select_property_error(prop: Property, value: str) -> str | None:
 
 
 @require_POST
+@transaction.atomic
 def add_to_cart(request: HttpRequest, product_id: int | str | None = None) -> HttpResponse:
     """
     Adds the passed product with passed product_id to the cart after
@@ -345,7 +348,8 @@ def add_to_cart(request: HttpRequest, product_id: int | str | None = None) -> Ht
     value that is no option of a select property) add nothing and return the errors: as JSON with status 422 if the
     client accepts JSON, else as a message on the product page. The amounts of the product and the chosen
     accessories are limited to their stock, with a message. After adding, a client that accepts JSON gets the URL of
-    the page to open (LFS_AFTER_ADD_TO_CART) as ``{"url": ...}``, any other a redirect to it.
+    the page to open (LFS_AFTER_ADD_TO_CART) as ``{"url": ...}``, any other a redirect to it. Locks the cart (see
+    ``lfs.cart.utils.lock_cart``).
     """
     data = request.POST
     if product_id is None and data.get("action") == "add-sample-to-cart":
@@ -413,7 +417,8 @@ def add_to_cart(request: HttpRequest, product_id: int | str | None = None) -> Ht
     if product.get_active_packing_unit():
         quantity = product.get_amount_by_packages(quantity)
 
-    cart = cart_utils.get_or_create_cart(request)
+    # Locked like every change of the cart, see lock_cart; a cart an order used up meanwhile is replaced.
+    cart = cart_utils.lock_cart(cart_utils.get_or_create_cart(request)) or cart_utils.create_cart(request)
 
     cart_item = cart.add(product, properties_dict, quantity)
     cart_items = [cart_item]
@@ -480,13 +485,16 @@ def add_to_cart(request: HttpRequest, product_id: int | str | None = None) -> Ht
 
 
 @require_POST
+@transaction.atomic
 def delete_cart_item(request: HttpRequest, cart_item_id: str) -> HttpResponse:
     """Delete the cart item with the given id from the current cart and return the cart's HTML.
 
     Only POST (with CSRF token) is accepted, any other method gets 405, so an <img> on a foreign page cannot empty
-    the cart. Raises Http404 if there is no cart or the item belongs to another cart.
+    the cart. Raises Http404 if there is no cart or the item belongs to another cart. Locks the cart (see
+    ``lfs.cart.utils.lock_cart``).
     """
     cart = cart_utils.get_cart(request)
+    cart = cart and cart_utils.lock_cart(cart)
     if not cart:
         raise Http404
 
@@ -501,6 +509,7 @@ def delete_cart_item(request: HttpRequest, cart_item_id: str) -> HttpResponse:
 
 
 @require_POST
+@transaction.atomic
 def refresh_cart(request: HttpRequest) -> HttpResponse:
     """
     Refreshes the cart after some changes has been taken place, e.g.: the
@@ -511,9 +520,10 @@ def refresh_cart(request: HttpRequest) -> HttpResponse:
 
     A posted shipping or payment method is taken only if it is valid for the customer; an inactive, invalid, unknown
     or malformed id is ignored. Saves the customer and the cart items. Raises Http404 if there is no cart or
-    ``country`` names no country; then nothing is changed.
+    ``country`` names no country; then nothing is changed. Locks the cart (see ``lfs.cart.utils.lock_cart``).
     """
     cart = cart_utils.get_cart(request)
+    cart = cart and cart_utils.lock_cart(cart)
     if not cart:
         raise Http404
     customer = customer_utils.get_or_create_customer(request)

@@ -1,0 +1,20 @@
+@use "colors" as *;
+
+/* cpd = categories-product-default */
+
+// The text below the products starts clearly apart from the product list and its pagination: a thin line with
+// space on both sides.
+.static-block-below {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid $theme-border;
+}
+
+.static-block img {
+  max-width: 100%;
+  height: auto;
+}
+// The last paragraph of a category's description adds no space of its own; the list below keeps its own distance.
+.category-description > :last-child {
+  margin-bottom: 0;
+}

@@ -1,24 +1,61 @@
 @use "colors" as *;
-@use "breakpoints" as *;
 
 #breadcrumbs {
-  ul {
-    list-style: none;
-    display: inline-block;
-    padding: 0;
-    margin: 0;
-  }
+    ul {    
+        list-style: none;
+        display: inline-block;
+        padding: 0;
+        margin: 0;
+    }
 
-  li {
-    display: inline-block;
-  }
+    li {
+        display: inline-block;
+    }
 
-  // Only above: the space below the breadcrumbs is the content's (#content in _base.scss), also when a phone hides them.
-  margin: 10px 0 0;
+    // Only above: the space below the breadcrumbs is the content's (#content in _base.scss).
+    margin: 10px 0 0;
 }
 
-@include down(md) {
-  #breadcrumbs {
-    display: none;
-  }
+// On phones one line without "You are here:"; a longer trail can be swiped sideways and fades out at the edge
+// where it goes on (main.js sets is-cut-start / is-cut-end).
+@media (max-width: 767.98px) {
+    #breadcrumbs {
+        font-size: 0.875rem;
+
+        nav {
+            display: block !important;
+        }
+
+        ul {
+            display: block;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+
+            &::-webkit-scrollbar {
+                display: none;
+            }
+
+            &.is-cut-end {
+                mask-image: linear-gradient(to right, black calc(100% - 32px), transparent);
+            }
+
+            &.is-cut-start {
+                mask-image: linear-gradient(to left, black calc(100% - 32px), transparent);
+            }
+
+            &.is-cut-start.is-cut-end {
+                mask-image: linear-gradient(to right, transparent, black 32px, black calc(100% - 32px), transparent);
+            }
+        }
+
+        li {
+            display: inline;
+        }
+
+        .breadcrumbs-label {
+            display: none;
+        }
+    }
 }

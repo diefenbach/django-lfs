@@ -21,12 +21,12 @@
                               hx-swap="innerHTML" hx-disabled-elt="#rating-mails-send" hx-indicator="#rating-mails-send">
                             {% csrf_token %}
                             <div class="form-check form-switch mb-2">
-                                <input type="checkbox" class="form-check-input" role="switch" name="test" id="test-checkbox" checked="checked">
+                                <input type="checkbox" class="form-check-input" role="switch" name="test" id="test-checkbox">
                                 <label class="form-check-label" for="test-checkbox">{% trans "Test" %}</label>
                                 <div class="form-text mt-0">{% trans "The mails go only to the shop's notification addresses." %}</div>
                             </div>
                             <div class="form-check form-switch mb-3">
-                                <input type="checkbox" class="form-check-input" role="switch" name="bcc" id="bcc-checkbox" checked="checked">
+                                <input type="checkbox" class="form-check-input" role="switch" name="bcc" id="bcc-checkbox">
                                 <label class="form-check-label" for="bcc-checkbox">{% trans "Copy to the shop" %}</label>
                                 <div class="form-text mt-0">{% trans "The shop's notification addresses get a copy of each mail (not in a test)." %}</div>
                             </div>

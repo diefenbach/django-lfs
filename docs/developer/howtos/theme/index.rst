@@ -48,6 +48,52 @@ The template renders the tiles itself::
             {{ category.name }}</a>
     {% endfor %}
 
+Start page
+==========
+
+``lfs/shop/shop.html`` shows up to four product cards under a heading, below the carousel (if ``lfs_carousel`` is
+installed) and above the shop's static block and description. ``{% home_products 4 as home %}`` (from
+``lfs_theme_tags``) gives them: ``home.products`` holds the active featured products in their order, at most the
+number given, and ``home.title`` is "Featured products"; without active featured products it holds the top sellers
+(``lfs.marketing.utils.get_topseller``) and the title "Top sellers". Without either the page shows no heading.
+
+Product cards and the product grid
+==================================
+
+The cards of categories, manufacturers, the search and the start page share their markup: image, name (an ``h3`` below the
+list's ``h1``), the rating stars of the product (``{% card_ratings as ratings %}`` once per list, then ``{% card_rating product
+ratings %}`` per card, with ``lfs.reviews`` installed), the short description only when it says more than the name
+(``description|differs_from:name``), the prices, and flags for "Not deliverable" (``{% shown_not_deliverable product
+%}``) and a sale with its discount in percent (``{% sale_discount product %}``); for a product with variants these
+take the default variant, as the card and the product page show it.
+
+How many cards stand in a row comes from ``{% product_grid_class as grid_class %}``, the Bootstrap column
+classes of a card. Two cards stand in a row on phones. With no portlet column beside the list there are up to three
+from ``lg`` and four from ``xl``; beside one portlet column (``SlotLeft`` or ``SlotRight``) up to three from ``xl``;
+between both portlet columns two. The format of the category, manufacturer or shop (``Product cols``) does not
+change it. The search, which shows no portlet columns, passes ``beside_portlets=False``.
+
+The heading of a list (``.list-heading``) shows the number of products as a pill beside the ``h1``
+(``.lfs-list-total``, from ``pagination.total_text``); ``lfs_theme/js/portlets.js`` updates it when a filter changes
+the list.
+
+Optional add-ons
+================
+
+Parts of the default theme that need an add-on, such as bulk prices, samples, the carousel, cookie consent, the
+support chat or Google Tag Manager, live in templates of their own under ``lfs_theme/addons/``. ``{% addon_include
+"lfs_bulk_prices" "lfs_theme/addons/bulk_prices.html" %}`` renders such a template with the current context only when
+the add-on's app is installed, so the theme works without it and loads the add-on's template tags only where they
+exist. ``{% addon_installed "lfs_contact" as has_contact %}`` tells a template whether an app is installed.
+
+Footer
+======
+
+The footer of ``lfs/base.html`` shows the first three static blocks in columns (``{% footer %}``), the links of the
+action group ``Footer``, and "Powered by LFS". The settings :ref:`LFS_SHOW_GITHUB_STAR and LFS_SHOW_BUG_REPORT_LINK
+<settings_miscellaneous>` add links to the repository and the issues of django-lfs, for a demo shop; both are off by
+default. The footer lists no categories; the menu in the header has them.
+
 Product lists that load page by page
 ====================================
 
@@ -83,6 +129,12 @@ sorting select, which removes the customer's sorting again.
 A theme that overrides ``lfs/catalog/categories/product/default.html`` or ``lfs/search/search_results.html`` keeps
 loading page by page as long as its list has ``data-product-list``, its products ``data-list-page`` and
 ``data-product-id``, and it includes ``load_more.html`` at the end of the list.
+
+Both lists and the start page show the VAT note below each card's price with
+``lfs/catalog/price_disclaimer.html``, which expects the card's product as ``product``: ``*inc. VAT`` or ``*exc.
+VAT`` by the product's ``price_includes_tax``, linked to the shop's ``shipping_costs_page`` (``SHOP`` in the context)
+when it is set, plain text otherwise. The product page (``lfs/catalog/products/product_inline.html``) links its note
+below the price the same way.
 
 Back-in-stock form
 ==================

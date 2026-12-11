@@ -24,7 +24,9 @@ Requirements
 
 * Python 3.12 or newer
 * Django 5.2 (installed with django-lfs)
-* A database supported by Django. PostgreSQL is recommended for a shop in production; SQLite is fine to try LFS.
+* A database supported by Django. PostgreSQL is recommended for a shop in production: it locks a cart while its
+  order is placed, so a change from another tab cannot slip in, and the search ignores accents (with
+  ``django.contrib.postgres`` in ``INSTALLED_APPS``). SQLite has no such lock; it is fine to try LFS.
 
 There are two ways to install LFS: start a new shop from the template lfs-starter (recommended), or add LFS to an
 existing Django project.

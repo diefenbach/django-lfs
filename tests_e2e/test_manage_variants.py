@@ -75,12 +75,12 @@ def save(page: Page) -> None:
 
 
 def add_local_property(page: Page, name: str, options: str) -> None:
-    """Add a property with the given comma separated options on the variants tab (not saved yet)."""
+    """Add a property with the given options, separated by semicolons, on the variants tab (not saved yet)."""
     tab(page).get_by_role("textbox", name="New property name").fill(name)
     tab(page).get_by_role("button", name="Add property").click()
     new = properties(page).last
     expect(new.get_by_role("textbox", name="Property name", exact=True)).to_have_value(name)
-    new.get_by_role("textbox", name="Comma separated option names").fill(options)
+    new.get_by_role("textbox", name="Option names, separated by semicolons").fill(options)
     new.get_by_role("button", name="Add option").click()
 
 
@@ -115,7 +115,7 @@ def stored_order(product: Product) -> tuple[list[str], list[str]]:
 
 def test_manager_creates_variants_from_a_local_property(manager_page: Page, visitor_page: Page, shirt: Product) -> None:
     manager_page.goto(f"/manage/product/{shirt.id}/variants/")
-    add_local_property(manager_page, "Size", "S, M, L")
+    add_local_property(manager_page, "Size", "S; M; L")
     expect(properties(manager_page).last.locator("tbody tr")).to_have_count(3)
     assert not Property.objects.filter(name="Size").exists()
     save(manager_page)
@@ -156,7 +156,7 @@ def test_manager_creates_variants_from_a_property_group_and_a_local_property(
     expect(manager_page.locator("[data-assigned-property-group]")).to_contain_text("Colours")
 
     manager_page.goto(f"/manage/product/{shirt.id}/variants/")
-    add_local_property(manager_page, "Size", "S, M")
+    add_local_property(manager_page, "Size", "S; M")
     save(manager_page)
     tab(manager_page).get_by_role("button", name="Add variants").click()
     expect(variant_rows(manager_page)).to_have_count(4)
@@ -215,7 +215,7 @@ def test_dragged_order_and_new_rows_are_stored_with_save(manager_page: Page, siz
     size = properties(manager_page).nth(1)
     size.locator("tbody tr").nth(2).locator("[data-sort-handle]").press("Alt+ArrowUp")
     expect(size.locator("tbody tr").nth(1)).to_contain_text("L")
-    size.get_by_role("textbox", name="Comma separated option names").fill("XL")
+    size.get_by_role("textbox", name="Option names, separated by semicolons").fill("XL")
     size.get_by_role("button", name="Add option").click()
     expect(size.locator("tbody tr").last).to_contain_text("XL")
 
@@ -223,6 +223,38 @@ def test_dragged_order_and_new_rows_are_stored_with_save(manager_page: Page, siz
     assert stored_order(sized_shirt) == (["Fit", "Size"], ["Shirt M", "Shirt S"])
     size_property = Property.objects.get(name="Size")
     assert [o.name for o in size_property.options.all()] == ["S", "L", "M", "XL"]
+
+
+def test_options_are_separated_by_semicolons_so_a_name_may_contain_a_comma(
+    manager_page: Page, sized_shirt: Product
+) -> None:
+    """A length such as "1,2 m" was split at its comma into the options "1" and "2 m" (#140)."""
+    manager_page.goto(f"/manage/product/{sized_shirt.id}/variants/")
+    size = properties(manager_page).nth(0)
+    size.get_by_role("textbox", name="Option names, separated by semicolons").fill("XL; ; 1,2 m ")
+    size.get_by_role("button", name="Add option").click()
+    expect(size.locator("tbody tr")).to_have_count(5)
+    expect(size.locator("tbody tr").nth(3)).to_contain_text("XL")
+    expect(size.locator("tbody tr").nth(4)).to_contain_text("1,2 m")
+
+    save(manager_page)
+    size_property = Property.objects.get(name="Size")
+    assert [o.name for o in size_property.options.all()] == ["S", "M", "L", "XL", "1,2 m"]
+
+    # The variants of the new options: their rows send the ids of the options, not the names, so the comma does no
+    # harm there either.
+    add_variants_of_sizes(manager_page)
+    expect(variant_rows(manager_page)).to_have_count(5)
+    save(manager_page)
+    length = size_property.options.get(name="1,2 m")
+    assert (
+        sized_shirt.variants.filter(
+            property_values__property=size_property,
+            property_values__value=str(length.id),
+            property_values__type=PROPERTY_VALUE_TYPE_VARIANT,
+        ).count()
+        == 1
+    )
 
 
 def test_cancel_brings_back_the_stored_state(manager_page: Page, sized_shirt: Product) -> None:

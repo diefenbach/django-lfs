@@ -15,20 +15,7 @@
             </span>
             <span class="atc-name">
                 <a href="{{ cart_item.product.get_absolute_url }}">{{ cart_item.product.get_name }}</a>
-                {% for property in cart_item.product.get_variant_properties %}
-                    <small>{{ property.title }}: {{ property.value }} {{ property.unit|safe }}</small>
-                {% endfor %}
-                {% for property in cart_item.product.get_displayed_properties %}
-                    <small>{{ property.title }}: {{ property.value }} {{ property.unit|safe }}</small>
-                {% endfor %}
-                {% if cart_item.product.is_configurable_product %}
-                    {% for property in cart_item.obj.get_properties %}
-                        <small>
-                            {{ property.title }}: {{ property.value|decimal_l10n }} {{ property.unit|safe }}
-                            {% if property.display_price %}({{ property.price|currency }}){% endif %}
-                        </small>
-                    {% endfor %}
-                {% endif %}
+                {% include "lfs_theme/cart_item_properties.html" %}
             </span>
             <span class="atc-quantity">
                 {{ cart_item.quantity }} {{ cart_item.product.unit|default:"" }}
