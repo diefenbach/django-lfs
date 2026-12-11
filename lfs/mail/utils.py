@@ -171,7 +171,11 @@ def send_customer_added(user):
 
 
 def send_review_added(review: "Review") -> None:
-    """Sends a mail to the shop's notification addresses that ``review`` has been added."""
+    """Sends a mail to the shop's notification addresses that ``review`` has been added.
+
+    If the review still needs approval (it is not active), the mail links its page in the management, where the owner
+    activates it; the link only opens the page, so a mail scanner that follows it changes nothing.
+    """
     import lfs.core.utils
 
     shop = lfs.core.utils.get_default_shop()
@@ -182,10 +186,12 @@ def send_review_added(review: "Review") -> None:
 
     ctype = ContentType.objects.get_for_id(review.content_type_id)
     product = ctype.get_object_for_this_type(pk=review.content_id)
+    site = f"https://{Site.objects.get_current().domain}"
     context = {
-        "site": f"https://{Site.objects.get_current().domain}",
+        "site": site,
         "review": review,
         "product": product,
+        "manage_url": site + reverse("lfs_manage_review", args=[review.id]),
     }
 
     text = render_to_string("lfs/mail/review_added_mail.txt", context=context)

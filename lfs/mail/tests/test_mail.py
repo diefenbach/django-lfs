@@ -131,6 +131,44 @@ def test_the_text_part_of_the_review_mail_links_the_product_with_the_site_domain
     assert "(https://example.com/product/spade/)" in shop_mail().body
 
 
+def test_the_review_mail_links_a_review_that_needs_approval_in_the_management(client, settings):
+    """A moderated review is inactive until the owner approves it on its page in the management."""
+    settings.REVIEWS_IS_MODERATED = True
+    spade = Product.objects.create(name="Spade", slug="spade", active=True)
+
+    write_review(client, spade)
+
+    url = "https://example.com" + reverse("lfs_manage_review", args=[Review.objects.get().id])
+    message = shop_mail()
+    assert f"Approve review:\n{url}" in message.body
+    assert f'<a href="{url}" style="color:' in html_of(message)
+    assert "Approve review</a>" in html_of(message)
+
+
+def test_the_review_mail_has_no_management_link_if_the_review_is_published_at_once(client, settings):
+    settings.REVIEWS_IS_MODERATED = False
+    spade = Product.objects.create(name="Spade", slug="spade", active=True)
+
+    write_review(client, spade)
+
+    path = reverse("lfs_manage_review", args=[Review.objects.get().id])
+    message = shop_mail()
+    for part in (message.body, html_of(message)):
+        assert path not in part
+        assert "Approve review" not in part
+
+
+def test_a_german_shop_asks_to_approve_a_moderated_review_in_german(client, settings):
+    settings.LANGUAGE_CODE = "de"
+    settings.REVIEWS_IS_MODERATED = True
+    spade = Product.objects.create(name="Spade", slug="spade", active=True)
+
+    write_review(client, spade)
+
+    assert "Bewertung freischalten" in shop_mail().body
+    assert "Bewertung freischalten" in html_of(shop_mail())
+
+
 def test_a_failing_mail_server_is_logged_and_does_not_stop_the_order(order, settings, caplog):
     settings.EMAIL_BACKEND = "lfs.mail.tests.test_mail.FailingBackend"
 

@@ -1266,6 +1266,11 @@ msgstr "Kommentar"
 msgid "No comment"
 msgstr "Kein Kommentar"
 
+#: theme/templates/lfs/mail/review_added_mail.html:47
+#: theme/templates/lfs/mail/review_added_mail.txt:17
+msgid "Approve review"
+msgstr "Bewertung freischalten"
+
 #: theme/templates/lfs/manufacturers/manufacturers.html:4
 #: theme/templates/lfs/manufacturers/manufacturers.html:11
 #: theme/templates/lfs/manufacturers/manufacturers.html:19
