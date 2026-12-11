@@ -7,7 +7,7 @@ Upgrade notes
 This page describes the changes you should know about when upgrading LFS to a newer version. The full list of
 changes is in the :doc:`release_notes`.
 
-Upgrading from 1.16.0 to 1.16.1
+Upgrading from 1.16.0 to 1.17.0
 ===============================
 
 #. The note ``*inc. VAT`` below the prices on category pages, in the search results and on the product page linked
