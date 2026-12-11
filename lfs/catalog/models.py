@@ -827,11 +827,11 @@ class Product(models.Model):
         """
         return "product"
 
-    def get_average_rating(self):
-        """
-        Returns the average rating of the product.
-        """
-        return reviews_utils.get_average_for_instance(self)
+    def get_average_rating(self) -> tuple[float | None, int]:
+        """Return the average score and the number of active reviews of the product.
+
+        Reviews of a product with variants belong to the parent, so a variant returns its parent's rating."""
+        return reviews_utils.get_average_for_instance(self.get_parent())
 
     def decrease_stock_amount(self, amount):
         """

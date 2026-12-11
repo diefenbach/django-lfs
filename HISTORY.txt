@@ -62,6 +62,11 @@ Fixed
 * Search on PostgreSQL: a migration creates the extension ``unaccent``, which the search uses with
   ``django.contrib.postgres``; on a new database the search failed with "function unaccent(character varying) does
   not exist".
+* Reviews of a product with variants belong to the product with variants, which rating mails link to: the page of
+  a variant shows its reviews and average rating and stores a new review for it, and so do the average rating
+  portlet and ``Product.get_average_rating``. A migration moves reviews stored on variants to their parent. Before,
+  reviews written from a rating mail never showed on the product page, and reviews written there were stored on
+  the variant shown.
 
 1.16.0 (2026-12-10)
 ===================

@@ -14,6 +14,13 @@ Upgrading from 1.16.0 to 1.16.1
    is installed (migration ``search.0001_unaccent_extension``); a database that has it already is left as it is, and
    other databases need nothing. If the database user may not create extensions, the migration fails: let a database
    administrator run ``CREATE EXTENSION unaccent;`` in the shop's database, then run ``migrate`` again.
+#. Reviews of a product with variants belong to the product with variants (the parent), which rating mails link to:
+   ``migrate`` moves the reviews stored on variants to their parent (migration
+   ``catalog.0023_move_variant_reviews_to_parent``); reviews of deleted products and of variants without a parent
+   stay where they are. The move is not undone when the migration is reversed. A theme that overrides
+   ``lfs/catalog/products/product_inline.html`` passes the parent to the review tags, as the default theme does:
+   ``{% average_for_instance product.get_parent %}`` and ``{% reviews_for_instance product.get_parent %}``;
+   otherwise the page of a variant shows no reviews and stores new reviews on the variant.
 #. Parameters named like Python builtins were renamed. Code of an add-on or a shop that passes them by keyword uses
    the new names: ``Address.as_html(address_type=...)`` (was ``type``), ``AddressManagement(address_type=...)``
    (was ``type``), ``lfs.core.utils.get_current_categories(request, current_object=...)`` (was ``object``),
