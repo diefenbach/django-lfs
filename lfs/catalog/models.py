@@ -447,6 +447,13 @@ class Category(models.Model):
         return CONTENT_PRODUCTS
 
 
+class CheapestPrice(TypedDict):
+    """The cheapest price of a product's variants, and whether the variants have different prices ("from")."""
+
+    price: float
+    starting_from: bool
+
+
 class DisplayedProperty(TypedDict):
     """A property shown on the product page with its value, as returned by ``Product.get_displayed_properties``."""
 
@@ -1867,64 +1874,29 @@ class Product(models.Model):
             "starting_from": len(prices) > 1,
         }
 
-    def get_cheapest_standard_price_gross(self, request):
-        """
-        Returns the min price and min base price as dict.
-        """
-        prices = []
-        for variant in Product.objects.filter(parent=self, active=True):
-            price = variant.get_standard_price_gross(request, amount=sys.maxsize)
-            if price not in prices:
-                prices.append(price)
+    def get_cheapest_price(self, request, price: str) -> "CheapestPrice":
+        """Return the cheapest ``price`` of the product's active variants and whether they have different ones.
 
-        try:
-            price = min(prices)
-        except ValueError:
-            price = 0
-
-        return {
-            "price": price,
-            "starting_from": len(prices) > 1,
+        ``price`` names a price of the variants, such as ``price_gross`` for ``get_price_gross``. The prices are
+        compared to the cent; without active variants the price is 0.
+        """
+        prices = {
+            float("%.2f" % getattr(variant, f"get_{price}")(request, amount=sys.maxsize))
+            for variant in Product.objects.filter(parent=self, active=True)
         }
+        return {"price": min(prices, default=0), "starting_from": len(prices) > 1}
+
+    def get_cheapest_standard_price_gross(self, request):
+        """Return the cheapest gross standard price of the active variants, see ``get_cheapest_price``."""
+        return self.get_cheapest_price(request, "standard_price_gross")
 
     def get_cheapest_price_gross(self, request):
-        """
-        Returns the min price and min base price as dict.
-        """
-        prices = []
-        for variant in Product.objects.filter(parent=self, active=True):
-            price = variant.get_price_gross(request, amount=sys.maxsize)
-            if price not in prices:
-                prices.append(price)
-
-        try:
-            price = min(prices)
-        except ValueError:
-            price = 0
-
-        return {
-            "price": price,
-            "starting_from": len(prices) > 1,
-        }
+        """Return the cheapest gross price of the active variants, see ``get_cheapest_price``."""
+        return self.get_cheapest_price(request, "price_gross")
 
     def get_cheapest_base_price_gross(self, request):
-        """
-        Returns the min price and min base price as dict.
-        """
-        prices = []
-        for variant in Product.objects.filter(parent=self, active=True):
-            price = float("%.2f" % variant.get_base_price_gross(request, amount=sys.maxsize))
-            if price not in prices:
-                prices.append(price)
-        try:
-            price = min(prices)
-        except ValueError:
-            price = 0
-
-        return {
-            "price": price,
-            "starting_from": len(prices) > 1,
-        }
+        """Return the cheapest gross base price of the active variants, see ``get_cheapest_price``."""
+        return self.get_cheapest_price(request, "base_price_gross")
 
     def get_static_block(self):
         """

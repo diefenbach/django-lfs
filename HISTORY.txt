@@ -36,6 +36,9 @@ Fixed
 * Orders: the total of an order always matches its items, also when the customer changes the cart in another tab
   while the order is placed; before, the order could keep the total of the old cart with the items of the changed
   one (#201).
+* Category pages show a price that excludes tax (price calculator ``Price excludes tax``) without tax, like the
+  product page and the portlets, also as the cheapest price of a product's variants; before, they added the
+  customer's tax and still said "exc. VAT" (#194).
 
 1.16.0 (2026-12-10)
 ===================
