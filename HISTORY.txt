@@ -33,6 +33,9 @@ Fixed
 * Products: an option of a local property on the variants tab may contain a comma, such as ``1,2 m``; before, it
   was split into the options ``1`` and ``2 m``. Several options entered at once are separated by semicolons
   (``S; M; L``) instead of commas (#140).
+* Orders: the total of an order always matches its items, also when the customer changes the cart in another tab
+  while the order is placed; before, the order could keep the total of the old cart with the items of the changed
+  one (#201).
 
 1.16.0 (2026-12-10)
 ===================

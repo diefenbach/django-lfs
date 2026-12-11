@@ -2,6 +2,7 @@
 from django.conf import settings
 from django.core.exceptions import ObjectDoesNotExist
 from django.core.cache import cache
+from django.db import transaction
 from django.urls import reverse
 
 # lfs imports
@@ -42,6 +43,18 @@ def cart_items_to_tracking_snapshot(request, cart_items) -> dict | None:
         "value": total,
         "line_items": line_items,
     }
+
+
+def lock_cart(cart: Cart) -> Cart | None:
+    """Lock the row of ``cart`` until the current transaction ends and return the cart read again, or None if it has
+    been deleted meanwhile (by an order placed from it).
+
+    ``lfs.order.utils.add_order`` and everything that changes the items of a cart or its voucher take this lock
+    first, inside a transaction (``transaction.atomic``): a change from another tab then waits until the order is
+    placed, so the order's total, items, discounts, voucher and shipping see the same cart (#201). Databases without
+    row locks (SQLite) ignore it.
+    """
+    return Cart.objects.select_for_update().filter(pk=cart.pk).first()
 
 
 def get_or_create_cart(request):
@@ -156,19 +169,28 @@ def update_cart_after_login(request):
         session_cart.user = request.user
         session_cart.save()
     else:
-        # 3.
-        for session_cart_item in session_cart.get_items():
-            properties_dict = {}
-            for pv in session_cart_item.properties.all():
-                key = "{0}_{1}".format(pv.property_group_id, pv.property_id)
-                properties_dict[key] = {
-                    "value": pv.value,
-                    "property_group_id": pv.property_group_id,
-                    "property_id": pv.property_id,
-                }
+        # 3. Like every change of the cart's items, with the cart locked (see lock_cart).
+        with transaction.atomic():
+            locked_cart = lock_cart(user_cart)
+            if locked_cart is None:
+                # An order used up the user's cart meanwhile: the visitor's cart takes its place.
+                session_cart.user = request.user
+                session_cart.save()
+            else:
+                for session_cart_item in session_cart.get_items():
+                    properties_dict = {}
+                    for pv in session_cart_item.properties.all():
+                        key = "{0}_{1}".format(pv.property_group_id, pv.property_id)
+                        properties_dict[key] = {
+                            "value": pv.value,
+                            "property_group_id": pv.property_group_id,
+                            "property_id": pv.property_id,
+                        }
 
-            user_cart.add(session_cart_item.product, properties_dict=properties_dict, amount=session_cart_item.amount)
-        session_cart.delete()
+                    locked_cart.add(
+                        session_cart_item.product, properties_dict=properties_dict, amount=session_cart_item.amount
+                    )
+                session_cart.delete()
 
     # Clean up the anonymous session key from session
     if "anonymous_session_key" in request.session:

@@ -60,7 +60,7 @@ def add_order(request: HttpRequest) -> Order | None:
     It assumes that the customer is prepared with all needed information. This
     is within the responsibility of the checkout form.
 
-    Runs in one transaction. Raises ``VoucherUsedUp`` and places no order (nothing is saved, the cart is kept) when
+    Runs in one transaction, with the cart locked (``lfs.cart.utils.lock_cart``). Raises ``VoucherUsedUp`` and places no order (nothing is saved, the cart is kept) when
     the voucher in the order data can no longer be redeemed because another order used it up meanwhile. A voucher
     the cart reserved before a payment at a provider is always counted, see ``lfs.voucher.utils.reserve_voucher``.
     """
@@ -72,6 +72,11 @@ def add_order(request: HttpRequest) -> Order | None:
     shipping_address = customer.selected_shipping_address
 
     cart = cart_utils.get_cart(request)
+    if cart is None:
+        return order
+    # Changes of the cart from other tabs wait until the order is placed, so that its total, items, discounts,
+    # voucher and shipping see the same cart (#201).
+    cart = cart_utils.lock_cart(cart)
     if cart is None:
         return order
 
