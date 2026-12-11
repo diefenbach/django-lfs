@@ -42,7 +42,7 @@
             <div class="row" data-product-list>
                 {% card_ratings as ratings %}
                 {# The search fills the whole width (block wrapper, without the portlet columns). #}
-                {% product_grid_class SHOP.product_cols beside_portlets=False as grid_class %}
+                {% product_grid_class beside_portlets=False as grid_class %}
                 {% for product in products %}
                     <div data-list-page="{{ pagination.current_page }}" data-product-id="{{ product.id }}" class="{{ grid_class }}">
                         <div class="product row position-relative">

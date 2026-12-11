@@ -179,7 +179,6 @@ CATEGORY = reverse("lfs_category", kwargs={"slug": "boards"})
 
 def test_grid_between_both_portlet_columns_has_at_most_two_cards_in_a_row(client, shop):
     """Between both side columns the products have only half of the page; three or four cards there were too narrow."""
-    Category.objects.filter(slug="boards").update(active_formats=True, product_cols=4)
     with_portlets("Left", "Right")
 
     assert card_columns(client, CATEGORY) == {"col-6"}
@@ -191,29 +190,23 @@ def test_grid_beside_one_portlet_column_has_three_cards_in_a_row_from_xl(client,
     assert card_columns(client, CATEGORY) == {"col-6 col-xl-4"}
 
 
-def test_search_results_fill_the_width_up_to_the_shops_product_cols(client, shop):
-    """The search shows no portlet columns, so their flags must not narrow its grid; the shop's cols (3) limit it."""
+def test_grid_without_portlets_has_up_to_four_cards_in_a_row(client, shop):
+
+    assert card_columns(client, CATEGORY) == {"col-6 col-lg-4 col-xl-3"}
+
+
+def test_search_results_fill_the_width_although_the_shop_has_portlet_columns(client, shop):
+    """The search shows no portlet columns, so their flags must not narrow its grid."""
     with_portlets("Left", "Right")
 
-    assert card_columns(client, reverse("lfs_search") + "?q=fence") == {"col-6 col-lg-4"}
+    assert card_columns(client, reverse("lfs_search") + "?q=fence") == {"col-6 col-lg-4 col-xl-3"}
 
 
-def test_grid_without_portlets_has_up_to_four_cards_in_a_row(client, shop):
-    Category.objects.filter(slug="boards").update(active_formats=True, product_cols=4)
-
-    assert card_columns(client, CATEGORY) == {"col-6 col-lg-4 col-xl-3"}
-
-
-def test_product_cols_of_the_category_is_the_upper_limit_of_cards_in_a_row(client, shop):
-    """The category's "Product cols" lowered nothing: a category set to two columns showed four on wide screens."""
-    Category.objects.filter(slug="boards").update(active_formats=True, product_cols=2)
-
-    assert card_columns(client, CATEGORY) == {"col-6"}
-
-
-def test_the_shops_default_of_one_product_col_sets_no_limit(client, shop):
-    """The management offers no field for the format any more, and a shop's product cols are 1 unless set long ago:
-    one card a row would be the grid of nearly every shop."""
-    Shop.objects.update(product_cols=1)
+@pytest.mark.parametrize("product_cols", [1, 2, 3])
+def test_the_format_s_product_cols_do_not_change_the_grid(client, shop, product_cols):
+    """The theme alone decides the cards in a row, by the width and the portlet columns; the format goes away."""
+    Category.objects.filter(slug="boards").update(active_formats=True, product_cols=product_cols)
+    Shop.objects.update(product_cols=product_cols)
 
     assert card_columns(client, CATEGORY) == {"col-6 col-lg-4 col-xl-3"}
+    assert card_columns(client, reverse("lfs_search") + "?q=fence") == {"col-6 col-lg-4 col-xl-3"}

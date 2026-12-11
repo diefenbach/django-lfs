@@ -22,12 +22,8 @@ first product of page N (data-scroll-to-page); when it does not reach back to th
         </div>
     {% endif %}
     {% card_ratings as ratings %}
-    {# "Product cols" of the category or manufacturer is the most cards a row; the portlet columns may lower it. #}
-    {% if category %}
-        {% product_grid_class category.get_format_info.product_cols as grid_class %}
-    {% else %}
-        {% product_grid_class manufacturer.get_format_info.product_cols as grid_class %}
-    {% endif %}
+    {# The cards in a row follow the width of the screen and the portlet columns beside the list. #}
+    {% product_grid_class as grid_class %}
     {% for col in products %}
         {% for product in col %}
             {% category_product_prices_gross product.obj.id %}

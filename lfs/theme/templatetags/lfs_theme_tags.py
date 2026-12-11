@@ -489,14 +489,12 @@ _GRID_COLUMNS_WITH_BOTH_SLOTS = {"": 2}
 
 
 @register.simple_tag(takes_context=True)
-def product_grid_class(context: Context, cols: int | None = None, beside_portlets: bool = True) -> str:
+def product_grid_class(context: Context, beside_portlets: bool = True) -> str:
     """Return the Bootstrap column classes of a card in a product grid.
 
     The number of cards per row depends on the portlet slots beside the grid (``SlotLeft``/``SlotRight`` from
-    ``lfs_slots_information``): at most two between both slots. ``cols``, the "Product cols" of the category, shop or
-    manufacturer, is the upper limit at every width from 2 up; 1, the shop's default, which the management offers no
-    field to change, sets no limit, like no value. A page that does not show the portlet columns (the search) passes
-    ``beside_portlets=False``.
+    ``lfs_slots_information``) and the width of the screen alone: at most two between both slots. A page that does not
+    show the portlet columns (the search) passes ``beside_portlets=False``.
     """
     left = beside_portlets and bool(context.get("SlotLeft"))
     right = beside_portlets and bool(context.get("SlotRight"))
@@ -509,8 +507,6 @@ def product_grid_class(context: Context, cols: int | None = None, beside_portlet
     classes = []
     previous = None
     for width, amount in columns.items():
-        if cols and cols > 1:
-            amount = min(amount, cols)
         if amount != previous:
             classes.append(f"col-{width}-{12 // amount}" if width else f"col-{12 // amount}")
             previous = amount

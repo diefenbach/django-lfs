@@ -67,12 +67,11 @@ ratings %}`` per card, with ``lfs.reviews`` installed), the short description on
 %}``) and a sale with its discount in percent (``{% sale_discount product %}``); for a product with variants these
 take the default variant, as the card and the product page show it.
 
-How many cards stand in a row comes from ``{% product_grid_class cols as grid_class %}``, the Bootstrap column
+How many cards stand in a row comes from ``{% product_grid_class as grid_class %}``, the Bootstrap column
 classes of a card. Two cards stand in a row on phones. With no portlet column beside the list there are up to three
 from ``lg`` and four from ``xl``; beside one portlet column (``SlotLeft`` or ``SlotRight``) up to three from ``xl``;
-between both portlet columns two. ``cols``, the ``Product cols`` of the category, manufacturer or shop, is the upper
-limit at every width from 2 up; ``1``, the shop's default, sets no limit. The search, which shows no portlet columns,
-passes ``beside_portlets=False``.
+between both portlet columns two. The format of the category, manufacturer or shop (``Product cols``) does not
+change it. The search, which shows no portlet columns, passes ``beside_portlets=False``.
 
 The heading of a list (``.list-heading``) shows the number of products as a pill beside the ``h1``
 (``.lfs-list-total``, from ``pagination.total_text``); ``lfs_theme/js/portlets.js`` updates it when a filter changes

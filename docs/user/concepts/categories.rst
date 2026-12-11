@@ -41,7 +41,7 @@ beside the category's name.
 
 How many products stand in a row depends on the width of the screen and on the portlet columns beside the list: two
 on phones, up to four on a wide screen without portlets, three beside one portlet column and two between a left and
-a right one. Product columns of 2 or more in the category's format are the most products in a row.
+a right one.
 
 While the visitor scrolls, the address of the page follows the page of products in view, e.g. ``?start=3`` for the
 third page. A reload, a shared link or the way back from a product therefore lands where the visitor was: the shop

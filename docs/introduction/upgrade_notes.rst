@@ -29,8 +29,7 @@ Upgrading from 1.16.0 to 1.16.1
    but check these points:
 
    * Product lists place two cards in a row on phones and at most two between a left and a right portlet column;
-     before, one card filled a row on phones. ``Product cols`` of 2 or more in the format of the shop, a manufacturer
-     or a category is now the most cards in a row; ``1``, the shop's default, sets no limit.
+     before, one card filled a row on phones.
    * The start page shows the first four featured products under "Featured products", or the top sellers under "Top
      sellers" when there are none; before, it showed up to five top sellers without a heading.
    * The header shows the shop's name as text instead of the shop's image, and the footer no longer lists the

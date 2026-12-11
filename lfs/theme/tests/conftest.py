@@ -63,12 +63,8 @@ def fences(db):
 
 @pytest.fixture
 def shop(db):
-    """A shop with a category, a subcategory, and a product that is also a topseller.
-
-    Three product cols, so the grid's upper limit shows; the model's default of 1 sets no limit.
-    """
+    """A shop with a category, a subcategory, and a product that is also a topseller."""
     call_command("loaddata", "lfs_shop.xml", verbosity=0)
-    Shop.objects.update(product_cols=3)
     fences = Category.objects.create(name="Fences", slug="fences", template=1)  # with subcategories
     Category.objects.create(name="Wooden fences", slug="wooden-fences", parent=fences)
     product = Product.objects.create(name="Fence board", slug="fence-board", active=True, price=10)

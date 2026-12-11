@@ -23,8 +23,7 @@ Changed
 
   * Product cards: two in a row on phones, the rating stars of the product, flags for "Not deliverable" and a sale
     with its discount, and the short description only when it says more than the name. How many cards stand in a
-    row follows the portlet columns beside the list (at most two between both); ``Product cols`` of 2 or more is the
-    upper limit.
+    row follows the width of the screen and the portlet columns beside the list (at most two between both).
   * Lists of categories, manufacturers and the search show their number of products as a pill beside the heading;
     the search no longer says "You searched for ...".
   * Product page: a buy box with the delivery state, the accessories in it, the variants as rows to click, options
