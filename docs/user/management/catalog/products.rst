@@ -332,8 +332,9 @@ Variants list
 Category variant
     Which variant the category overviews display: ``Default`` (the default variant), ``Cheapest price``,
     ``Cheapest base price``, ``Cheapest prices`` (cheapest price and cheapest base price), or a selected variant.
-    With ``Default`` choose a default variant as well (column ``Default`` of the variants list); until you do, a
-    warning below the field says that the shop shows the first deliverable variant.
+    With ``Default`` and ``Cheapest prices`` (which shows the default variant's name and image) choose a default
+    variant as well (column ``Default`` of the variants list); until you do, a warning below the field says that the
+    shop shows the first deliverable variant. The warning follows the saved settings.
 
 Display type
     How the product page offers the variants: ``List`` shows all variants in a list, ``Select`` shows a select box

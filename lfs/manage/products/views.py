@@ -27,7 +27,7 @@ from lfs.catalog.models import (
     ProductPropertyValue,
     ProductsPropertiesRelation,
 )
-from lfs.catalog.settings import CATEGORY_VARIANT_DEFAULT, PRODUCT_WITH_VARIANTS
+from lfs.catalog.settings import CATEGORY_VARIANT_CHEAPEST_PRICES, CATEGORY_VARIANT_DEFAULT, PRODUCT_WITH_VARIANTS
 from lfs.catalog.settings import VARIANT as PRODUCT_VARIANT
 from lfs.catalog.settings import PROPERTY_VALUE_TYPE_VARIANT, PROPERTY_VALUE_TYPE_FILTER, PROPERTY_SELECT_FIELD
 from lfs.catalog.settings import (
@@ -1136,9 +1136,12 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
             {
                 "variants": variants,
                 "default_variant_id": product.default_variant_id,
-                # Category pages show the default variant, but none is chosen (None shows as Default in the select).
-                "default_variant_missing": product.category_variant in (CATEGORY_VARIANT_DEFAULT, None)
-                and product.default_variant_id is None,
+                # Category pages show the default variant (None shows as Default in the select; Cheapest prices
+                # shows its name, image and deliverability), but none is chosen while there are active variants.
+                "default_variant_missing": product.category_variant
+                in (CATEGORY_VARIANT_DEFAULT, None, CATEGORY_VARIANT_CHEAPEST_PRICES)
+                and product.default_variant_id is None
+                and product.variants.filter(active=True).exists(),
                 "all_properties": props_dicts,
                 "local_properties": product.get_local_properties(),
                 "display_type_form": DisplayTypeForm(instance=product),
