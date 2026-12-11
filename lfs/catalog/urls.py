@@ -53,8 +53,8 @@ urlpatterns = [
         name="lfs_select_variant_from_properties",
     ),
     re_path(r"^file/(?P<file_id>[-\w]*)/$", views.file_download, name="lfs_file"),
-    re_path(r"^calculate-price/(?P<id>[-\w]*)/$", views.calculate_price, name="lfs_calculate_price"),
-    re_path(r"^calculate-packing/(?P<id>[-\w]*)/$", views.calculate_packing, name="lfs_calculate_packing"),
+    re_path(r"^calculate-price/(?P<product_id>[-\w]*)/$", views.calculate_price, name="lfs_calculate_price"),
+    re_path(r"^calculate-packing/(?P<product_id>[-\w]*)/$", views.calculate_packing, name="lfs_calculate_packing"),
     path("back-in-stock/subscribe/", back_in_stock_views.subscribe, name="lfs_back_in_stock_subscribe"),
     path("back-in-stock/confirm/<str:token>/", back_in_stock_views.confirm, name="lfs_back_in_stock_confirm"),
     path(
