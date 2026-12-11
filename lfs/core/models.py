@@ -196,6 +196,10 @@ class Shop(models.Model):
     rating_mail_max_age
        Orders closed longer ago than this many days get no rating mail.
 
+    shipping_costs_page
+       The page about shipping costs; the note "inc. VAT" below prices links
+       to it. Without a page the note is plain text.
+
     rating_mail_states
        The order states (numbers) whose orders get a rating mail, by default
        closed only. Delay and maximum age count from the order's last change
@@ -265,6 +269,15 @@ class Shop(models.Model):
     return_fees = models.CharField(_("Return fees"), choices=RETURN_FEES_CHOICES, default="FreeReturn", max_length=40)
     return_method = models.CharField(
         _("Return method"), choices=RETURN_METHOD_CHOICES, default="ReturnByMail", max_length=40
+    )
+    shipping_costs_page = models.ForeignKey(
+        "page.Page",
+        models.SET_NULL,
+        verbose_name=_("Shipping costs page"),
+        blank=True,
+        null=True,
+        related_name="+",
+        help_text=_('The note "inc. VAT" below prices links to this page; without a page it is plain text.'),
     )
     return_policy_url = models.CharField(
         _("Return policy page"),

@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFSTHEME SIMPLIFIED CHINESE\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 18:02+0100\n"
+"POT-Creation-Date: 2026-12-11 19:01+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FRANK FENG <fengxl@tiroxlab.com>\n"
 "Language-Team: GAVIN WU <gavin@tiroxlab.com>\n"
@@ -174,7 +174,7 @@ msgid "Your Cart"
 msgstr "您的购物车"
 
 #: theme/templates/lfs/cart/cart_inline.html:18
-#: theme/templates/lfs/catalog/products/product_inline.html:449
+#: theme/templates/lfs/catalog/products/product_inline.html:451
 #: theme/templates/lfs/checkout/checkout_cart_inline.html:7
 msgid "Description"
 msgstr "描述"
@@ -399,8 +399,8 @@ msgstr ""
 msgid "No products were found for this filter."
 msgstr "没有找到符合此筛选条件的商品。"
 
-#: theme/templates/lfs/catalog/categories/product/default.html:55
-#: theme/templates/lfs/catalog/categories/product/default.html:70
+#: theme/templates/lfs/catalog/categories/product/default.html:51
+#: theme/templates/lfs/catalog/categories/product/default.html:66
 #: theme/templates/lfs/portlets/product_rows.html:22
 #: theme/templates/lfs/portlets/product_rows.html:34
 #: theme/templates/lfs/search/search_results.html:70
@@ -409,7 +409,7 @@ msgstr "没有找到符合此筛选条件的商品。"
 msgid "from"
 msgstr "低至"
 
-#: theme/templates/lfs/catalog/categories/product/default.html:60
+#: theme/templates/lfs/catalog/categories/product/default.html:56
 #: theme/templates/lfs/search/search_results.html:75
 msgid "free of charge"
 msgstr ""
@@ -462,6 +462,24 @@ msgstr "包装概况："
 #: theme/templates/lfs/catalog/packing_result.html:4
 msgid "and costs"
 msgstr "费用"
+
+#: theme/templates/lfs/catalog/price_disclaimer.html:4
+#: theme/templates/lfs/catalog/products/product_inline.html:429
+#: theme/templates/lfs/portlets/featured.html:33
+#: theme/templates/lfs/portlets/forsale.html:33
+#: theme/templates/lfs/portlets/latest.html:33
+#: theme/templates/lfs/portlets/product_rows.html:44
+msgid "*inc. VAT"
+msgstr "含税"
+
+#: theme/templates/lfs/catalog/price_disclaimer.html:4
+#: theme/templates/lfs/catalog/products/product_inline.html:429
+#: theme/templates/lfs/portlets/featured.html:35
+#: theme/templates/lfs/portlets/forsale.html:35
+#: theme/templates/lfs/portlets/latest.html:35
+#: theme/templates/lfs/portlets/product_rows.html:45
+msgid "*exc. VAT"
+msgstr "不含税"
 
 #: theme/templates/lfs/catalog/product_base.html:59
 #: theme/templates/lfs_theme/addons/bulk_prices.html:10
@@ -530,45 +548,27 @@ msgstr "数量"
 msgid "Please choose another variant."
 msgstr ""
 
-#: theme/templates/lfs/catalog/products/product_inline.html:428
-#: theme/templates/lfs/portlets/featured.html:33
-#: theme/templates/lfs/portlets/forsale.html:33
-#: theme/templates/lfs/portlets/latest.html:33
-#: theme/templates/lfs/portlets/product_rows.html:44
-#: theme/templates/lfs_theme/price_disclaimer.html:4
-msgid "*inc. VAT"
-msgstr "含税"
-
-#: theme/templates/lfs/catalog/products/product_inline.html:428
-#: theme/templates/lfs/portlets/featured.html:35
-#: theme/templates/lfs/portlets/forsale.html:35
-#: theme/templates/lfs/portlets/latest.html:35
-#: theme/templates/lfs/portlets/product_rows.html:45
-#: theme/templates/lfs_theme/price_disclaimer.html:4
-msgid "*exc. VAT"
-msgstr "不含税"
-
-#: theme/templates/lfs/catalog/products/product_inline.html:430
+#: theme/templates/lfs/catalog/products/product_inline.html:432
 msgid "** price previously asked in the shop"
 msgstr "** 本店此前的售价"
 
-#: theme/templates/lfs/catalog/products/product_inline.html:437
+#: theme/templates/lfs/catalog/products/product_inline.html:439
 msgid "Shipping weight"
 msgstr "运输重量"
 
-#: theme/templates/lfs/catalog/products/product_inline.html:455
+#: theme/templates/lfs/catalog/products/product_inline.html:457
 #: theme/templates/lfs/portlets/average_rating.html:9
 #: theme/templates/reviews/average_for_instance.html:5
 #: theme/templates/reviews/reviews_for_instance.html:6
 msgid "Reviews"
 msgstr "评论"
 
-#: theme/templates/lfs/catalog/products/product_inline.html:471
-#: theme/templates/lfs/catalog/products/product_inline.html:514
+#: theme/templates/lfs/catalog/products/product_inline.html:473
+#: theme/templates/lfs/catalog/products/product_inline.html:516
 msgid "Attachments"
 msgstr "附件"
 
-#: theme/templates/lfs/catalog/products/product_inline.html:496
+#: theme/templates/lfs/catalog/products/product_inline.html:498
 msgid "Downloads"
 msgstr "下载"
 
@@ -1279,6 +1279,13 @@ msgstr "说明"
 msgid "No comment"
 msgstr "无说明"
 
+#: theme/templates/lfs/mail/review_added_mail.html:47
+#: theme/templates/lfs/mail/review_added_mail.txt:17
+#, fuzzy
+#| msgid "Write a review"
+msgid "Approve review"
+msgstr "撰写评论"
+
 #: theme/templates/lfs/mail/review_thanks_mail.html:4
 #, fuzzy
 #| msgid "Thank you for your review!"
@@ -1471,6 +1478,13 @@ msgstr "请您对你购买的商品评分。"
 #, python-format
 msgid "Bought on %(date)s"
 msgstr ""
+
+#: theme/templates/lfs/reviews/rating_mail.html:27
+#: theme/templates/lfs/reviews/rating_mail.txt:11
+#, fuzzy
+#| msgid "Thank you!"
+msgid "Thank you in advance!"
+msgstr "谢谢您！"
 
 #: theme/templates/lfs/search/livesearch_results.html:35
 msgid "All results"

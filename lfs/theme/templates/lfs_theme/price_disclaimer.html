@@ -1,5 +1,0 @@
-{% load i18n %}
-{# The VAT note below a card's price; it links to the shop's page about shipping costs (slug "versandkosten"). #}
-<div class="price-disclaimer">
-    <a target="_blank" rel="nofollow" href="/page/versandkosten">{% if product.price_includes_tax %}{% trans '*inc. VAT' %}{% else %}{% trans '*exc. VAT' %}{% endif %}</a>
-</div>

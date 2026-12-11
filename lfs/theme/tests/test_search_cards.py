@@ -9,6 +9,8 @@ from django.utils import translation
 
 from lfs.catalog.models import Category, Product
 from lfs.catalog.settings import CATEGORY_VARIANT_CHEAPEST_PRICES, PRODUCT_WITH_VARIANTS, VARIANT
+from lfs.core.utils import get_default_shop
+from lfs.page.models import Page
 
 
 @pytest.fixture
@@ -58,12 +60,16 @@ def test_search_card_of_a_product_with_variants_shows_the_lowest_variant_price(c
 def test_net_price_note_on_search_cards_links_to_the_shipping_page(client, gate):
     """With prices without VAT the note's link had no target ("rel" held the address)."""
     Product.objects.update(price_calculator="lfs.net_price.calculator.NetPriceCalculator")
+    shop = get_default_shop()
+    shop.shipping_costs_page = Page.objects.create(title="Versandkosten", slug="versandkosten", active=True)
+    shop.save()
 
     with translation.override("de"):
         html = client.get(reverse("lfs_search") + "?q=Gartentor").content.decode()
 
     note = re.search(r'<div class="price-disclaimer">(.*?)</div>', html, re.S).group(1)
-    assert 'href="/page/versandkosten"' in note
+    assert 'href="/page/versandkosten/"' in note
+    assert "*exkl. MwSt." in note
 
 
 @pytest.fixture

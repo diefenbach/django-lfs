@@ -10,7 +10,8 @@ import reviews.utils
 
 
 class AverageRatingPortlet(Portlet):
-    """Portlet to display the average rating for a product."""
+    """Portlet to display the average rating for a product; for a variant, the rating of its parent, which the
+    reviews belong to."""
 
     class Meta:
         app_label = "portlet"
@@ -27,7 +28,7 @@ class AverageRatingPortlet(Portlet):
             average = False
             amount = 0
         else:
-            average, amount = reviews.utils.get_average_for_instance(product)
+            average, amount = reviews.utils.get_average_for_instance(product.get_parent())
 
         return render_to_string(
             "lfs/portlets/average_rating.html",

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS SIMPLIFIED CHINESE\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 18:02+0100\n"
+"POT-Creation-Date: 2026-12-11 19:01+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FRANK FENG <fengxl@tiroxlab.com>\n"
 "Language-Team: GAVIN WU <gavin@tiroxlab.com>\n"
@@ -55,7 +55,7 @@ msgstr "第 2 行"
 msgid "Zip code"
 msgstr "邮编"
 
-#: addresses/models.py:51 core/models.py:211
+#: addresses/models.py:51 core/models.py:215
 msgid "City"
 msgstr "城市"
 
@@ -72,7 +72,7 @@ msgstr "状态"
 msgid "Country"
 msgstr "国家"
 
-#: addresses/models.py:54 catalog/models.py:3123
+#: addresses/models.py:54 catalog/models.py:3137
 #: manage/templates/manage/back_in_stock/back_in_stock_list.html:69
 #: manage/templates/manage/carts/delete_cart.html:40
 #: manage/templates/manage/dashboard/tiles/latest_orders.html:13
@@ -125,8 +125,8 @@ msgstr "修改日期"
 msgid "Cart"
 msgstr "购物车"
 
-#: cart/models.py:334 catalog/models.py:2248 catalog/models.py:2559
-#: catalog/models.py:2639 catalog/models.py:3068 catalog/models.py:3119
+#: cart/models.py:334 catalog/models.py:2262 catalog/models.py:2573
+#: catalog/models.py:2653 catalog/models.py:3082 catalog/models.py:3133
 #: manage/templates/manage/back_in_stock/back_in_stock_list.html:67
 #: manage/templates/manage/carts/cart.html:144
 #: manage/templates/manage/dashboard/tiles/latest_reviews.html:13
@@ -141,7 +141,7 @@ msgstr "购物车"
 msgid "Product"
 msgstr "商品"
 
-#: cart/models.py:335 catalog/models.py:2254
+#: cart/models.py:335 catalog/models.py:2268
 #: manage/templates/manage/carts/cart.html:145
 #: manage/templates/manage/dashboard/tiles/top_products.html:12
 #: manage/templates/manage/snippets/product_list_offered.html:23
@@ -154,13 +154,13 @@ msgstr "数量"
 msgid "Cart item"
 msgstr "购物商品"
 
-#: cart/models.py:511 catalog/models.py:2499 catalog/models.py:2530
-#: catalog/models.py:2560 catalog/models.py:2593 catalog/models.py:2641
+#: cart/models.py:511 catalog/models.py:2513 catalog/models.py:2544
+#: catalog/models.py:2574 catalog/models.py:2607 catalog/models.py:2655
 #: order/models.py:253
 msgid "Property"
 msgstr "属性"
 
-#: cart/models.py:513 catalog/models.py:2645
+#: cart/models.py:513 catalog/models.py:2659
 msgid "Property group"
 msgstr "属性组"
 
@@ -231,9 +231,9 @@ msgid ""
 "Please check your inbox. We have sent you an e-mail about the notification."
 msgstr ""
 
-#: catalog/models.py:159 catalog/models.py:626 catalog/models.py:2287
-#: catalog/models.py:2391 catalog/models.py:2595 catalog/models.py:2804
-#: catalog/models.py:3093 discounts/models.py:49 manage/customers/forms.py:9
+#: catalog/models.py:159 catalog/models.py:626 catalog/models.py:2301
+#: catalog/models.py:2405 catalog/models.py:2609 catalog/models.py:2818
+#: catalog/models.py:3107 discounts/models.py:49 manage/customers/forms.py:9
 #: manage/products/forms.py:52 manage/reviews/forms.py:9
 #: manage/templates/manage/categories/delete_category.html:19
 #: manage/templates/manage/customers/customer_list.html:102
@@ -264,7 +264,7 @@ msgstr ""
 #: manage/templates/manage/static_blocks/delete_static_block.html:19
 #: manage/templates/manage/voucher/delete_voucher_group.html:19
 #: manufacturer/models.py:14 payment/models.py:71 shipping/models.py:74
-#: core/models.py:34 core/models.py:55 core/models.py:208
+#: core/models.py:34 core/models.py:55 core/models.py:212
 msgid "Name"
 msgstr "名称"
 
@@ -276,7 +276,7 @@ msgstr "名称"
 msgid "Slug"
 msgstr "URL中唯一名称"
 
-#: catalog/models.py:161 catalog/models.py:733 catalog/models.py:2640
+#: catalog/models.py:161 catalog/models.py:733 catalog/models.py:2654
 #: manage/templates/manage/categories/delete_category.html:26 core/models.py:98
 msgid "Parent"
 msgstr "上级"
@@ -285,7 +285,7 @@ msgstr "上级"
 msgid "Show all products"
 msgstr "展示所有商品"
 
-#: catalog/models.py:167 catalog/models.py:2288 catalog/models.py:2401
+#: catalog/models.py:167 catalog/models.py:2302 catalog/models.py:2415
 #: catalog/settings.py:71 discounts/models.py:56
 #: manage/templates/manage/base.html:97
 #: manage/templates/manage/carts/cart_list.html:86
@@ -304,29 +304,29 @@ msgstr "商品"
 msgid "Short description"
 msgstr "简述"
 
-#: catalog/models.py:169 catalog/models.py:642 catalog/models.py:2845
-#: catalog/models.py:3065 customer_tax/models.py:23
+#: catalog/models.py:169 catalog/models.py:642 catalog/models.py:2859
+#: catalog/models.py:3079 customer_tax/models.py:23
 #: manage/templates/manage/customer_taxes/delete_customer_tax.html:22
 #: manage/templates/manage/product_taxes/delete_tax.html:22
 #: manage/templates/manage/products/tabs/_attachments.html:15
 #: manage/templates/manage/products/tabs/_attachments.html:37
 #: manufacturer/models.py:18 payment/models.py:72 shipping/models.py:75
-#: tax/models.py:19 core/models.py:219
+#: tax/models.py:19 core/models.py:223
 msgid "Description"
 msgstr "描述"
 
-#: catalog/models.py:170 catalog/models.py:2715
+#: catalog/models.py:170 catalog/models.py:2729
 #: manage/templates/manage/orders/order.html:263
 #: manage/templates/manage/products/product_list.html:52
 #: manufacturer/models.py:20 payment/models.py:74 shipping/models.py:77
-#: core/models.py:221
+#: core/models.py:225
 msgid "Image"
 msgstr "图片"
 
-#: catalog/models.py:171 catalog/models.py:2253 catalog/models.py:2289
-#: catalog/models.py:2403 catalog/models.py:2531 catalog/models.py:2561
-#: catalog/models.py:2597 catalog/models.py:2717 catalog/models.py:2810
-#: catalog/models.py:3070 catalog/models.py:3094 criteria/models.py:108
+#: catalog/models.py:171 catalog/models.py:2267 catalog/models.py:2303
+#: catalog/models.py:2417 catalog/models.py:2545 catalog/models.py:2575
+#: catalog/models.py:2611 catalog/models.py:2731 catalog/models.py:2824
+#: catalog/models.py:3084 catalog/models.py:3108 criteria/models.py:108
 #: manage/templates/manage/criteria/criteria_table.html:25
 #: manage/templates/manage/products/tabs/_attachments.html:12
 #: manage/templates/manage/shop/tabs/_units.html:23
@@ -356,30 +356,30 @@ msgstr "商品分类模板"
 msgid "Active formats"
 msgstr "启用格式"
 
-#: catalog/models.py:196 manufacturer/models.py:26 core/models.py:228
+#: catalog/models.py:196 manufacturer/models.py:26 core/models.py:232
 msgid "Product rows"
 msgstr "页面显示商品行数"
 
-#: catalog/models.py:197 manufacturer/models.py:27 core/models.py:227
+#: catalog/models.py:197 manufacturer/models.py:27 core/models.py:231
 msgid "Product cols"
 msgstr "页面显示商品列数"
 
-#: catalog/models.py:198 core/models.py:229
+#: catalog/models.py:198 core/models.py:233
 msgid "Category cols"
 msgstr "页面显示商品分类列数"
 
 #: catalog/models.py:200 catalog/models.py:647 manufacturer/models.py:29
-#: page/models.py:25 core/models.py:257
+#: page/models.py:25 core/models.py:261
 msgid "Meta title"
 msgstr "Meta 标题"
 
 #: catalog/models.py:201 catalog/models.py:648 manufacturer/models.py:30
-#: page/models.py:26 core/models.py:258
+#: page/models.py:26 core/models.py:262
 msgid "Meta keywords"
 msgstr "Meta 关键词"
 
 #: catalog/models.py:202 catalog/models.py:649 manufacturer/models.py:31
-#: page/models.py:27 core/models.py:259
+#: page/models.py:27 core/models.py:263
 msgid "Meta description"
 msgstr "Meta 描述"
 
@@ -418,8 +418,8 @@ msgstr "货号"
 msgid "Your unique article number of the product."
 msgstr "您的商品统一编号"
 
-#: catalog/models.py:633 catalog/models.py:637 catalog/models.py:2411
-#: catalog/models.py:2596 criteria/models.py:441
+#: catalog/models.py:633 catalog/models.py:637 catalog/models.py:2425
+#: catalog/models.py:2610 criteria/models.py:441
 #: manage/templates/manage/carts/cart.html:146
 #: manage/templates/manage/customers/tabs/_data.html:131
 #: manage/templates/manage/orders/order.html:267
@@ -438,7 +438,7 @@ msgstr "您的商品统一编号"
 msgid "Price"
 msgstr "价格"
 
-#: catalog/models.py:635 core/models.py:249
+#: catalog/models.py:635 core/models.py:253
 msgid "Price calculator"
 msgstr "价格计算"
 
@@ -504,7 +504,7 @@ msgid "Manual delivery time"
 msgstr "人工送货时间"
 
 #: catalog/models.py:681 manage/templates/manage/orders/order.html:194
-#: shipping/models.py:81 core/models.py:231
+#: shipping/models.py:81 core/models.py:235
 msgid "Delivery time"
 msgstr "送货时间"
 
@@ -538,7 +538,7 @@ msgstr "数量/包"
 msgid "Packing unit"
 msgstr "打包单位"
 
-#: catalog/models.py:703 core/models.py:224
+#: catalog/models.py:703 core/models.py:228
 msgid "Static block"
 msgstr "静态板块"
 
@@ -573,7 +573,7 @@ msgid "Default variant"
 msgstr "默认衍生商品"
 
 #: catalog/models.py:721
-#: manage/templates/manage/products/tabs/_variants.html:100
+#: manage/templates/manage/products/tabs/_variants.html:114
 msgid "Category variant"
 msgstr "分类中衍生商品优先显示"
 
@@ -617,11 +617,11 @@ msgstr "使用模板商品促销价"
 msgid "Active Images"
 msgstr "使用模板商品图片"
 
-#: catalog/models.py:744 manage/products/views.py:1264
+#: catalog/models.py:744 manage/products/views.py:1280
 msgid "Active related products"
 msgstr "使用模板商品的相关商品"
 
-#: catalog/models.py:745 manage/products/views.py:1236
+#: catalog/models.py:745 manage/products/views.py:1252
 msgid "Active accessories"
 msgstr "使用模板商品的商品配件"
 
@@ -679,11 +679,11 @@ msgstr "生产商"
 msgid "Type of quantity field"
 msgstr "商品数量类型"
 
-#: catalog/models.py:2251
+#: catalog/models.py:2265
 msgid "Accessory"
 msgstr "商品配件"
 
-#: catalog/models.py:2392 catalog/models.py:2712 catalog/models.py:3064
+#: catalog/models.py:2406 catalog/models.py:2726 catalog/models.py:3078
 #: manage/templates/manage/actions/delete_action.html:19
 #: manage/templates/manage/pages/delete_page.html:19
 #: manage/templates/manage/products/tabs/_attachments.html:14
@@ -695,39 +695,39 @@ msgstr "商品配件"
 msgid "Title"
 msgstr "标题"
 
-#: catalog/models.py:2395 catalog/models.py:2529 core/models.py:96
+#: catalog/models.py:2409 catalog/models.py:2543 core/models.py:96
 msgid "Group"
 msgstr "组"
 
-#: catalog/models.py:2404 catalog/models.py:2843
+#: catalog/models.py:2418 catalog/models.py:2857
 msgid "Unit"
 msgstr "单位"
 
-#: catalog/models.py:2405 manage/templates/manage/properties/property.html:45
+#: catalog/models.py:2419 manage/templates/manage/properties/property.html:45
 #: manage/templates/manage/properties/property.html:73
 msgid "Display on product"
 msgstr "显示在商品页面"
 
-#: catalog/models.py:2406 manage/products/forms.py:132
+#: catalog/models.py:2420 manage/products/forms.py:132
 msgid "Local"
 msgstr "个体属性"
 
-#: catalog/models.py:2407 manage/templates/manage/properties/property.html:42
+#: catalog/models.py:2421 manage/templates/manage/properties/property.html:42
 #: manage/templates/manage/properties/property.html:70
 msgid "For Variants"
 msgstr "用于衍生商品"
 
-#: catalog/models.py:2408 manage/templates/manage/properties/property.html:43
+#: catalog/models.py:2422 manage/templates/manage/properties/property.html:43
 #: manage/templates/manage/properties/property.html:71
 msgid "Filterable"
 msgstr "过滤导航"
 
-#: catalog/models.py:2409 manage/templates/manage/properties/property.html:44
+#: catalog/models.py:2423 manage/templates/manage/properties/property.html:44
 #: manage/templates/manage/properties/property.html:72
 msgid "Configurable"
 msgstr "可配置"
 
-#: catalog/models.py:2410 catalog/models.py:2652 customer/models.py:230
+#: catalog/models.py:2424 catalog/models.py:2666 customer/models.py:230
 #: discounts/models.py:52 manage/templates/manage/actions/delete_action.html:22
 #: manage/templates/manage/criteria/criteria_table.html:26
 #: manage/templates/manage/products/product_list.html:55
@@ -738,51 +738,51 @@ msgstr "可配置"
 msgid "Type"
 msgstr "类型"
 
-#: catalog/models.py:2412 manage/templates/manage/properties/property.html:191
+#: catalog/models.py:2426 manage/templates/manage/properties/property.html:191
 msgid "Display price"
 msgstr "显示价格"
 
-#: catalog/models.py:2413 manage/templates/manage/properties/property.html:198
+#: catalog/models.py:2427 manage/templates/manage/properties/property.html:198
 msgid "Add price"
 msgstr "添加价格"
 
-#: catalog/models.py:2415
+#: catalog/models.py:2429
 msgid "Google attribute"
 msgstr ""
 
-#: catalog/models.py:2421
+#: catalog/models.py:2435
 msgid ""
 "What the values of the property are for Google. Variants differ by it in the "
 "structured data of the product page; without it the property only names the "
 "variant."
 msgstr ""
 
-#: catalog/models.py:2427 catalog/models.py:2840
+#: catalog/models.py:2441 catalog/models.py:2854
 msgid "Min"
 msgstr "最小"
 
-#: catalog/models.py:2428 catalog/models.py:2841
+#: catalog/models.py:2442 catalog/models.py:2855
 msgid "Max"
 msgstr "最大"
 
-#: catalog/models.py:2429 catalog/models.py:2437
+#: catalog/models.py:2443 catalog/models.py:2451
 msgid "Step"
 msgstr "步长"
 
-#: catalog/models.py:2430
+#: catalog/models.py:2444
 msgid "Decimal places"
 msgstr "小数位"
 
-#: catalog/models.py:2432
+#: catalog/models.py:2446
 #: manage/templates/manage/properties/delete_property.html:25
 msgid "Required"
 msgstr "必须"
 
-#: catalog/models.py:2435
+#: catalog/models.py:2449
 msgid "Step type"
 msgstr "步长类型"
 
-#: catalog/models.py:2442 manage/products/views.py:180
+#: catalog/models.py:2456 manage/products/views.py:180
 #: manage/templates/manage/base.html:103 manage/templates/manage/base.html:106
 #: manage/templates/manage/properties/property.html:11
 #: manage/templates/manage/properties/property.html:91
@@ -792,7 +792,7 @@ msgstr "步长类型"
 msgid "Properties"
 msgstr "属性"
 
-#: catalog/models.py:2650 discounts/models.py:51
+#: catalog/models.py:2664 discounts/models.py:51
 #: manage/templates/manage/criteria/criteria_table.html:28
 #: manage/templates/manage/discounts/delete_discount.html:22
 #: manage/templates/manage/voucher/tabs/_vouchers.html:89
@@ -800,36 +800,36 @@ msgstr "属性"
 msgid "Value"
 msgstr "值"
 
-#: catalog/models.py:2651
+#: catalog/models.py:2665
 msgid "Value as float"
 msgstr "数值类型"
 
-#: catalog/models.py:2707 catalog/models.py:2762 criteria/models.py:102
+#: catalog/models.py:2721 catalog/models.py:2776 criteria/models.py:102
 msgid "Content type"
 msgstr "内容类型"
 
-#: catalog/models.py:2709 catalog/models.py:2764 criteria/models.py:104
+#: catalog/models.py:2723 catalog/models.py:2778 criteria/models.py:104
 msgid "Content id"
 msgstr "内容ID"
 
-#: catalog/models.py:2713
+#: catalog/models.py:2727
 msgid "Alt"
 msgstr "替代文本"
 
-#: catalog/models.py:2805
+#: catalog/models.py:2819
 msgid "Display files"
 msgstr "显示文件下载链接"
 
-#: catalog/models.py:2806 manage/templates/manage/base.html:112
+#: catalog/models.py:2820 manage/templates/manage/base.html:112
 msgid "HTML"
 msgstr "网页"
 
-#: catalog/models.py:2808
+#: catalog/models.py:2822
 #: manage/templates/manage/static_blocks/static_block.html:83
 msgid "Files"
 msgstr "文件"
 
-#: catalog/models.py:3121 customer/forms.py:100 customer/forms.py:118
+#: catalog/models.py:3135 customer/forms.py:100 customer/forms.py:118
 #: customer/forms.py:141
 #: manage/templates/manage/back_in_stock/back_in_stock_list.html:68
 #: manage/templates/manage/orders/order.html:167
@@ -838,14 +838,14 @@ msgstr "文件"
 msgid "E-mail"
 msgstr "电子邮件"
 
-#: catalog/models.py:3124
+#: catalog/models.py:3138
 #: manage/templates/manage/back_in_stock/back_in_stock_list.html:70
 #, fuzzy
 #| msgid "Confirm TOC"
 msgid "Confirmed"
 msgstr "确认阅读并认可我们的服务条款"
 
-#: catalog/models.py:3125
+#: catalog/models.py:3139
 #: manage/templates/manage/back_in_stock/back_in_stock_list.html:71
 #, fuzzy
 #| msgid "Modified"
@@ -1199,7 +1199,7 @@ msgstr "%(name)s：%(operator)s %(value)s"
 msgid "CLAG"
 msgstr "周长加长度"
 
-#: criteria/models.py:538 manage/shop/forms.py:122
+#: criteria/models.py:538 manage/shop/forms.py:123
 msgid "Countries"
 msgstr "国家"
 
@@ -1372,28 +1372,28 @@ msgstr "您的订单已经付款。"
 msgid "Your order has been received"
 msgstr "您的订单已经收到。"
 
-#: mail/utils.py:179
+#: mail/utils.py:183
 msgid "New review has been added"
 msgstr "有新评论"
 
-#: mail/utils.py:223
+#: mail/utils.py:221
 #, python-format
 msgid "Thank you for your review of %(product)s"
 msgstr ""
 
-#: mail/utils.py:263
+#: mail/utils.py:261
 #, fuzzy, python-format
 #| msgid "Please rate your products on "
 msgid "Please confirm: notification for %(product)s"
 msgstr "请评价您的所购商品 "
 
-#: mail/utils.py:271
+#: mail/utils.py:269
 #, fuzzy, python-format
 #| msgid "You are editing a variant of a product."
 msgid "You are already on the list for %(product)s"
 msgstr "您正在编辑商品的衍生商品。"
 
-#: mail/utils.py:278
+#: mail/utils.py:276
 #, python-format
 msgid "%(product)s is deliverable again"
 msgstr ""
@@ -2065,7 +2065,7 @@ msgstr "附件"
 msgid "Variants"
 msgstr "衍生商品"
 
-#: manage/products/views.py:181 manage/products/views.py:1237
+#: manage/products/views.py:181 manage/products/views.py:1253
 msgid "Accessories"
 msgstr "配件"
 
@@ -2082,7 +2082,7 @@ msgstr "网页组件"
 msgid "Product data has been saved."
 msgstr "商品数已据被保存。"
 
-#: manage/products/views.py:425 manage/products/views.py:1701
+#: manage/products/views.py:425 manage/products/views.py:1717
 msgid "Product has been deleted."
 msgstr "商品已删除。"
 
@@ -2121,70 +2121,70 @@ msgstr "附件已被添加。"
 msgid "Attachment has been updated."
 msgstr "附件已被更新。"
 
-#: manage/products/views.py:807
+#: manage/products/views.py:819
 msgid "Property groups have been updated."
 msgstr "属性组已更新。"
 
-#: manage/products/views.py:822
+#: manage/products/views.py:834
 msgid "Invalid option."
 msgstr "无效的选项。"
 
-#: manage/products/views.py:861
+#: manage/products/views.py:873
 msgid "No variants have been added."
 msgstr "未添加任何衍生商品。"
 
-#: manage/products/views.py:891
+#: manage/products/views.py:903
 #, fuzzy
 #| msgid "Removing a property group must be confirmed. Nothing has been saved."
 msgid "Removing must be confirmed. Nothing has been saved."
 msgstr "移除属性组需要确认。未保存任何内容。"
 
-#: manage/products/views.py:1090
+#: manage/products/views.py:1105
 msgid "Variants have been saved."
 msgstr "衍生商品被保存。"
 
-#: manage/products/views.py:1239
+#: manage/products/views.py:1255
 msgid ""
 "Accessories are products that can be purchased together with this product."
 msgstr "配件是可以与此商品一起购买的商品。"
 
-#: manage/products/views.py:1240
+#: manage/products/views.py:1256
 msgid "Accessories have been updated."
 msgstr "配件已被更新。"
 
-#: manage/products/views.py:1265 portlet/templatetags/lfs_portlets_tags.py:93
+#: manage/products/views.py:1281 portlet/templatetags/lfs_portlets_tags.py:93
 msgid "Related Products"
 msgstr "相关商品"
 
-#: manage/products/views.py:1267
+#: manage/products/views.py:1283
 msgid "Related products are shown to customers who view this product."
 msgstr "相关商品会显示给正在浏览此商品的客户。"
 
-#: manage/products/views.py:1268
+#: manage/products/views.py:1284
 msgid "Related products have been updated."
 msgstr "相关商品已被更新。"
 
-#: manage/products/views.py:1498
+#: manage/products/views.py:1514
 msgid "Default values"
 msgstr "默认值"
 
-#: manage/products/views.py:1499
+#: manage/products/views.py:1515
 msgid "Filter values"
 msgstr "过滤值"
 
-#: manage/products/views.py:1500
+#: manage/products/views.py:1516
 msgid "Displayed values"
 msgstr "显示值"
 
-#: manage/products/views.py:1568
+#: manage/products/views.py:1584
 msgid "Removing a property group must be confirmed. Nothing has been saved."
 msgstr "移除属性组需要确认。未保存任何内容。"
 
-#: manage/products/views.py:1581
+#: manage/products/views.py:1597
 msgid "Properties have been updated."
 msgstr "属性已被更新。"
 
-#: manage/products/views.py:1763
+#: manage/products/views.py:1779
 msgid "Invalid filter data."
 msgstr "筛选数据无效。"
 
@@ -2344,7 +2344,7 @@ msgstr "结算"
 #: manage/shop/forms.py:53
 #: manage/templates/manage/back_in_stock/back_in_stock_list.html:35
 #: manage/templates/manage/back_in_stock/back_in_stock_list.html:57
-#: manage/templates/manage/base.html:140 core/models.py:277
+#: manage/templates/manage/base.html:140 core/models.py:290
 #, fuzzy
 #| msgid "Bank identification code"
 msgid "Back-in-stock notifications"
@@ -2365,7 +2365,7 @@ msgstr "Google"
 msgid "Content"
 msgstr "内容"
 
-#: manage/shop/forms.py:129
+#: manage/shop/forms.py:130
 msgid "Returns"
 msgstr "退货"
 
@@ -2519,7 +2519,7 @@ msgstr "添加菜单"
 #: manage/templates/manage/products/change_type.html:18
 #: manage/templates/manage/products/delete_product.html:54
 #: manage/templates/manage/products/remove_property_group.html:28
-#: manage/templates/manage/products/tabs/_variants.html:131
+#: manage/templates/manage/products/tabs/_variants.html:151
 #: manage/templates/manage/properties/add_property.html:19
 #: manage/templates/manage/properties/delete_property.html:45
 #: manage/templates/manage/property_groups/add_property_group.html:12
@@ -3836,7 +3836,7 @@ msgstr "已安装的软件包"
 msgid "Package"
 msgstr "软件包"
 
-#: manage/templates/manage/information/environment.html:56 core/models.py:371
+#: manage/templates/manage/information/environment.html:56 core/models.py:384
 msgid "Version"
 msgstr "版本"
 
@@ -4193,7 +4193,7 @@ msgstr "修改"
 #: manage/templates/manage/products/tabs/_categories.html:15
 #: manage/templates/manage/products/tabs/_property_group_row.html:23
 #: manage/templates/manage/products/tabs/_variant_row.html:73
-#: manage/templates/manage/products/tabs/_variants.html:134
+#: manage/templates/manage/products/tabs/_variants.html:154
 #: manage/templates/manage/products/tabs/_variants_local_property.html:28
 #: manage/templates/manage/products/tabs/_variants_local_property_option.html:35
 #: manage/templates/manage/shop/tabs/_new_unit_row.html:18
@@ -4405,7 +4405,7 @@ msgid "no stored values"
 msgstr "没有已保存的值"
 
 #: manage/templates/manage/products/remove_property_group.html:26
-#: manage/templates/manage/products/tabs/_variants.html:129
+#: manage/templates/manage/products/tabs/_variants.html:149
 #: manage/templates/manage/property_groups/remove_confirm.html:70
 #: manage/templates/manage/snippets/sortable_items_confirm.html:23
 msgid "Save and remove"
@@ -4628,15 +4628,27 @@ msgstr "添加衍生商品"
 msgid "Add variants"
 msgstr "添加衍生商品"
 
-#: manage/templates/manage/products/tabs/_variants.html:92
+#: manage/templates/manage/products/tabs/_variants.html:95
+msgid "None (first deliverable variant)"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_variants.html:106
 msgid "No variants"
 msgstr "没有衍生商品"
 
-#: manage/templates/manage/products/tabs/_variants.html:104
+#: manage/templates/manage/products/tabs/_variants.html:119
+#, python-format
+msgid ""
+"The default variant “%(name)s” is not deliverable, so category pages and the "
+"product page show the product as not deliverable. Choose “None (first "
+"deliverable variant)” or another variant in the column “Default”."
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_variants.html:124
 msgid "Display type"
 msgstr "显示类型"
 
-#: manage/templates/manage/products/tabs/_variants.html:125
+#: manage/templates/manage/products/tabs/_variants.html:145
 #, fuzzy
 #| msgid "Save and delete"
 msgid "Saving deletes:"
@@ -6207,97 +6219,109 @@ msgstr "国家代码"
 msgid "Link"
 msgstr "链接"
 
-#: core/models.py:209
+#: core/models.py:213
 msgid "Shop owner"
 msgstr "店主"
 
-#: core/models.py:214
+#: core/models.py:218
 msgid "Where the shop is. The dashboard shows the weather there."
 msgstr "商店所在地。仪表板会显示当地天气。"
 
-#: core/models.py:216
+#: core/models.py:220
 msgid "From e-mail address"
 msgstr "外发邮件地址"
 
-#: core/models.py:217
+#: core/models.py:221
 msgid "Notification email addresses"
 msgstr "通知邮件地址"
 
-#: core/models.py:234
+#: core/models.py:238
 msgid "Google Analytics ID"
 msgstr "Google Analytics 标识（ID）"
 
-#: core/models.py:235
+#: core/models.py:239
 msgid "Google Analytics Site Tracking"
 msgstr "Google Aanlytics 网站跟踪记录"
 
-#: core/models.py:236
+#: core/models.py:240
 msgid "Google Analytics E-Commerce Tracking"
 msgstr "Google Analytics 电子商务跟踪记录"
 
-#: core/models.py:238
+#: core/models.py:242
 msgid "Invoice countries"
 msgstr "发票国家"
 
-#: core/models.py:239
+#: core/models.py:243
 msgid "Shipping countries"
 msgstr "送货国家"
 
-#: core/models.py:241
+#: core/models.py:245
 msgid "Default shipping country"
 msgstr "默认的送货国家"
 
-#: core/models.py:244
+#: core/models.py:248
 msgid "Use international currency codes"
 msgstr "使用国际货币代码"
 
-#: core/models.py:253
+#: core/models.py:257
 msgid "Checkout type"
 msgstr "结算方式"
 
-#: core/models.py:255
+#: core/models.py:259
 msgid "Confirm TOC"
 msgstr "确认阅读并认可我们的服务条款"
 
-#: core/models.py:263
+#: core/models.py:267
 msgid "Return days"
 msgstr "退货期限（天）"
 
-#: core/models.py:263
+#: core/models.py:267
 msgid "Days to return a product; 0 means no returns."
 msgstr "商品可退货的天数；0 表示不支持退货。"
 
-#: core/models.py:265
+#: core/models.py:269
 msgid "Return fees"
 msgstr "退货费用"
 
-#: core/models.py:267
+#: core/models.py:271
 msgid "Return method"
 msgstr "退货方式"
 
-#: core/models.py:270
+#: core/models.py:276
+#, fuzzy
+#| msgid "Shipping countries"
+msgid "Shipping costs page"
+msgstr "送货国家"
+
+#: core/models.py:280
+msgid ""
+"The note \"inc. VAT\" below prices links to this page; without a page it is "
+"plain text."
+msgstr ""
+
+#: core/models.py:283
 msgid "Return policy page"
 msgstr "退货政策页面"
 
-#: core/models.py:273
+#: core/models.py:286
 msgid ""
 "Path or URL of the page with the return policy, e.g. /page/"
 "widerrufsbelehrung/."
 msgstr "退货政策页面的路径或 URL，例如 /page/widerrufsbelehrung/。"
 
-#: core/models.py:280
+#: core/models.py:293
 msgid ""
 "Customers can leave their e-mail address on a product that is not "
 "deliverable and get one mail when it is deliverable again."
 msgstr ""
 
-#: core/models.py:285
+#: core/models.py:298
 #, fuzzy
 #| msgid "Return policy page"
 msgid "Privacy policy page"
 msgstr "退货政策页面"
 
-#: core/models.py:288
+#: core/models.py:301
 #, fuzzy
 #| msgid ""
 #| "Path or URL of the page with the return policy, e.g. /page/"
@@ -6306,39 +6330,39 @@ msgid ""
 "Path or URL of the page with the privacy policy, e.g. /page/datenschutz/."
 msgstr "退货政策页面的路径或 URL，例如 /page/widerrufsbelehrung/。"
 
-#: core/models.py:291
+#: core/models.py:304
 #, fuzzy
 #| msgid "Rating mails sent"
 msgid "Rating mail delay (days)"
 msgstr "发送评论邮件"
 
-#: core/models.py:293
+#: core/models.py:306
 msgid ""
 "Days after an order is closed until its customer is asked to rate the "
 "products."
 msgstr ""
 
-#: core/models.py:296
+#: core/models.py:309
 msgid "Rating mail maximum age (days)"
 msgstr ""
 
-#: core/models.py:298
+#: core/models.py:311
 msgid "Orders closed longer ago than this get no rating mail."
 msgstr ""
 
-#: core/models.py:301
+#: core/models.py:314
 #, fuzzy
 #| msgid "Rating mails sent"
 msgid "Rating mail order states"
 msgstr "发送评论邮件"
 
-#: core/models.py:304
+#: core/models.py:317
 msgid ""
 "Orders in these states get a rating mail; none chosen, no rating mails are "
 "sent."
 msgstr ""
 
-#: core/models.py:322
+#: core/models.py:335
 msgid "The maximum age must be longer than the delay, or no order is mailed."
 msgstr ""
 

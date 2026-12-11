@@ -10,10 +10,25 @@ changes is in the :doc:`release_notes`.
 Upgrading from 1.16.0 to 1.16.1
 ===============================
 
+#. The note ``*inc. VAT`` below the prices on category pages, in the search results and on the product page linked
+   to the fixed address ``/page/versandkosten``; it now links to the ``Shipping costs page`` of the shop preferences
+   (tab ``Default values``, :ref:`preferences_default_values`) and is plain text without one. ``migrate`` adds the
+   field and chooses the page with the slug ``versandkosten`` if the shop has one, so its link stays; otherwise
+   choose the page yourself. A theme that overrides ``lfs/catalog/categories/product/default.html``,
+   ``lfs/search/search_results.html`` or ``lfs/catalog/products/product_inline.html`` keeps its own link: include
+   ``lfs/catalog/price_disclaimer.html`` in the product lists, or link to
+   ``SHOP.shipping_costs_page.get_absolute_url`` when ``SHOP.shipping_costs_page`` is set.
 #. On PostgreSQL ``migrate`` creates the extension ``unaccent``, which the search uses when ``django.contrib.postgres``
    is installed (migration ``search.0001_unaccent_extension``); a database that has it already is left as it is, and
    other databases need nothing. If the database user may not create extensions, the migration fails: let a database
    administrator run ``CREATE EXTENSION unaccent;`` in the shop's database, then run ``migrate`` again.
+#. Reviews of a product with variants belong to the product with variants (the parent), which rating mails link to:
+   ``migrate`` moves the reviews stored on variants to their parent (migration
+   ``catalog.0023_move_variant_reviews_to_parent``); reviews of deleted products and of variants without a parent
+   stay where they are. The move is not undone when the migration is reversed. A theme that overrides
+   ``lfs/catalog/products/product_inline.html`` passes the parent to the review tags, as the default theme does:
+   ``{% average_for_instance product.get_parent %}`` and ``{% reviews_for_instance product.get_parent %}``;
+   otherwise the page of a variant shows no reviews and stores new reviews on the variant.
 #. Parameters named like Python builtins were renamed. Code of an add-on or a shop that passes them by keyword uses
    the new names: ``Address.as_html(address_type=...)`` (was ``type``), ``AddressManagement(address_type=...)``
    (was ``type``), ``lfs.core.utils.get_current_categories(request, current_object=...)`` (was ``object``),
@@ -44,6 +59,16 @@ Upgrading from 1.16.0 to 1.16.1
    still loads the tag raises ``TemplateSyntaxError``. ``lfs/catalog/products/_product_properties.html`` (checkout cart,
    order page of the account, order mail, live search) shows a product's properties without the name of their
    property group in brackets (``.property-group-label``), and the cart shows them as a list (``<dl>``, template ``lfs_theme/cart_item_properties.html``).
+#. If reviews are moderated, the mail about a new review links the review's page in the management (``manage_url``
+   in the template context). A theme with its own ``lfs/mail/review_added_mail.html`` or ``review_added_mail.txt``
+   shows the link only if it adds it, for example ``{% if not review.active %}<a href="{{ manage_url }}">{% trans
+   "Approve review" %}</a>{% endif %}``.
+#. A product with variants but no chosen default variant now shows its first deliverable active variant (by
+   position, then name, then id), and its first active variant only if none is deliverable. Where the first variant
+   is sold out, the product and category pages now show another variant and its price. Choose the default variant in
+   the management where a particular one should be shown anyway. Likewise the category variant settings ``Cheapest
+   price``, ``Cheapest base price`` and ``Cheapest prices`` skip sold-out variants, so the price shown on category
+   pages can rise where the cheapest variant is sold out.
 
 Upgrading from 1.14.0 to 1.15.0
 ===============================
