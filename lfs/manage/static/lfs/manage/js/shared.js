@@ -94,8 +94,19 @@ document.addEventListener('DOMContentLoaded', function() {
         allowInput: true
     });
 
-    tinymce.init({
-        selector: '#id_html,#id_description,#id_short_description,#id_body,#id_short_text',
+    tinymce.init({...textEditorOptions(), selector: TEXT_EDITOR_FIELDS});
+
+    // After the date pickers, which rewrite the values of their inputs.
+    trackSavePills(document);
+});
+
+// The rich-text fields of the management, by their ids: they are written in a text editor (TinyMCE). The portlet
+// forms have the prefix "portlet" (the text portlet's text).
+const TEXT_EDITOR_FIELDS = '#id_html,#id_description,#id_short_description,#id_body,#id_short_text,#id_portlet-text';
+
+// The options of every text editor of the management.
+function textEditorOptions() {
+    return {
         license_key: 'gpl',
         language: tinymceLanguage(),
         menubar: false,
@@ -119,10 +130,35 @@ document.addEventListener('DOMContentLoaded', function() {
             editor.on('init', () => { editor.lfsLoadedContent = editor.getContent(); });
             editor.on('input change undo redo', () => updateSavePill(editor.formElement));
         }
-    });
+    };
+}
 
-    // After the date pickers, which rewrite the values of their inputs.
-    trackSavePills(document);
+// The text editors of a form loaded into a modal (e.g. the text portlet's): set up when the form comes in, removed
+// when it is replaced (Apply with errors) or the modal closes, so the next form gets editors of its own.
+function isModalBody(element) {
+    return element !== null && element.matches('#modal-body-sm, #modal-body-lg, #modal-body-xl');
+}
+
+function removeTextEditors(root) {
+    tinymce.get().filter((editor) => root.contains(editor.getElement())).forEach((editor) => editor.remove());
+}
+
+document.addEventListener('htmx:beforeSwap', (event) => {
+    if (isModalBody(event.detail.target)) removeTextEditors(event.detail.target);
+});
+document.addEventListener('htmx:afterSwap', (event) => {
+    const body = event.detail.target;
+    if (!isModalBody(body)) return;
+    for (const field of body.querySelectorAll(TEXT_EDITOR_FIELDS)) {
+        tinymce.init({...textEditorOptions(), target: field});
+    }
+});
+document.addEventListener('hidden.bs.modal', (event) => removeTextEditors(event.target));
+
+// The dialogs of a text editor (link, source code) lie outside a modal; its focus trap would take the focus back from
+// their inputs. Registered before any modal opens, this listener comes first.
+document.addEventListener('focusin', (event) => {
+    if (event.target.closest('.tox-tinymce-aux, .tox-dialog')) event.stopImmediatePropagation();
 });
 
 // The save pill (manage/snippets/save_pill.html) shows only while its form differs from the values it was loaded
