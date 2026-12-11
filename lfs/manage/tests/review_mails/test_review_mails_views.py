@@ -121,6 +121,17 @@ def test_the_send_button_names_the_number_of_due_orders(manager):
     assert "disabled>" not in html.split('id="bcc-checkbox"')[1].split("</form>")[0]
 
 
+def test_the_send_form_starts_without_test_and_without_a_copy_to_the_shop(manager):
+    """Sending mails the customers and sends the shop no copies unless the manager switches them on."""
+    order("due@example.com")
+
+    html = manager.get(reverse("lfs_manage_rating_mails")).content.decode()
+
+    switch = re.compile(r'<input[^>]*id="(test|bcc)-checkbox"[^>]*>')
+    checked = {m.group(1): "checked" in m.group(0) for m in switch.finditer(html)}
+    assert checked == {"test": False, "bcc": False}
+
+
 def test_without_waiting_orders_it_says_so_and_the_send_button_is_disabled(manager):
     order("open@example.com", state=SUBMITTED)
 
