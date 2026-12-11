@@ -43,8 +43,8 @@ def sell_out(slug: str) -> None:
 
 def shown_in_category(client) -> str:
     """The slug of the product the category page shows for the fence."""
-    response = client.get(reverse("lfs_category", args=["fences"]))
-    return response.context["products"][0][0]["slug"]
+    html = client.get(reverse("lfs_category", args=["fences"])).content.decode()
+    return re.search(r'<h3 class="product-title"><a [^>]*href="/product/([^/"]+)/?"', html)[1]
 
 
 def shown_on_product_page(client) -> tuple[str, bool]:
