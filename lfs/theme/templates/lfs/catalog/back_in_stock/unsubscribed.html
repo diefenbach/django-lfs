@@ -1,10 +1,13 @@
 {% extends "lfs/base.html" %}
 {% load i18n lfs_theme_tags lfs_tags %}
 {% block title %}{% trans "Notification cancelled" %} | {% site_name %}{% endblock %}
+{% block section %}back-in-stock{% endblock %}
 {% block head %}<meta name="robots" content="noindex">{% endblock %}
 {% block breadcrumbs %}{% breadcrumbs _("Notification cancelled") %}{% endblock %}
 {% block content %}
-    <h1 class="first-heading">{% trans "Notification cancelled" %}</h1>
-    <p>{% trans "You will not get a notification. Your e-mail address has been deleted." %}</p>
-    {% if product %}<p><a href="{{ product.get_absolute_url }}">{% trans "Back to the product" %}</a></p>{% endif %}
+    <div class="back-in-stock-page">
+        <h1 class="first-heading">{% trans "Notification cancelled" %}</h1>
+        <p>{% trans "You will not get a notification. Your e-mail address has been deleted." %}</p>
+        {% if product %}<p><a class="btn btn-primary" href="{{ product.get_absolute_url }}">{% trans "Back to the product" %}</a></p>{% endif %}
+    </div>
 {% endblock %}

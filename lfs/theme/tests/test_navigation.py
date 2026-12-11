@@ -10,6 +10,7 @@ from django.db import connection
 from django.test.utils import CaptureQueriesContext
 
 from lfs.catalog.models import Category, Product
+from lfs.theme.tests.test_product_images import png
 
 LOCMEM = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
 
@@ -65,15 +66,32 @@ def test_cached_navigation_needs_no_category_queries(client, garden, locmem):
     assert category_queries("/", client) == 0
 
 
-def test_desktop_menu_and_footer_show_two_levels_below_the_top_without_hidden_categories(client, garden):
+def test_desktop_menu_shows_two_levels_below_the_top_without_hidden_categories(client, garden):
     html = client.get("/").content.decode()
 
     nav = html[html.index('<nav class="desktop-nav"') : html.index('<nav class="mobile-nav-sidebar"')]
     assert re.search(r'class="desktop-nav-item-level-2" href="/category-tools/"', nav)
     assert re.search(r'class="desktop-nav-item-level-3" href="/category-spades/"', nav)
-    footer = html[html.index('<nav class="categories-footer"') :]
-    assert 'href="/category-garden/"' in footer and 'href="/category-tools/"' in footer
-    assert "Hidden" not in nav and "Hidden" not in footer
+    assert "Hidden" not in nav
+
+
+def test_desktop_menu_shows_categories_without_their_images(client, garden, settings, tmp_path):
+    """The category images sat in the dropdown as small icons; the menu lists the names only."""
+    settings.MEDIA_ROOT = tmp_path
+    Category.objects.get(slug="tools").image.save("tools.png", png(100, 100))
+    html = client.get("/").content.decode()
+
+    nav = html[html.index('<nav class="desktop-nav"') : html.index('<nav class="mobile-nav-sidebar"')]
+    assert re.search(r'class="desktop-nav-item-level-2" href="/category-tools/"', nav)
+    assert "<img" not in nav
+
+
+def test_footer_lists_no_categories(client, garden):
+    """The footer's column of all categories repeated the menu; the footer keeps its static blocks and legal links."""
+    html = client.get("/").content.decode()
+
+    footer = html[html.index("</main>") :]
+    assert "/category-" not in footer
 
 
 def test_desktop_menu_marks_the_path_to_the_current_category(client, garden):

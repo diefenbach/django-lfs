@@ -1,5 +1,4 @@
 @use "colors" as *;
-@use "breakpoints" as *;
 
 // Added to cart: the products just added and their total in a list like the accessory list, the buttons to the
 // checkout or back, and the product's accessories to add.
@@ -53,7 +52,7 @@
       text-decoration: none;
 
       &:hover {
-        color: $theme-primary;
+        color: $theme-primary-on-sand;
         text-decoration: underline;
       }
     }
@@ -100,7 +99,7 @@
     margin-bottom: 1rem;
   }
 
-  @include down(sm) {
+  @media (max-width: 575.98px) {
     .atc-row {
       flex-wrap: wrap;
     }

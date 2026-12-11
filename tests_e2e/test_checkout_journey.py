@@ -26,7 +26,7 @@ def start_checkout(page: Page) -> None:
     page.get_by_role("button", name="Add to cart").click()
     page.get_by_role("link", name="Cart").click()
     page.get_by_role("link", name="Checkout").click()
-    expect(page.get_by_role("heading", name="Please select!")).to_be_visible()
+    expect(page.get_by_role("heading", name="Checkout", exact=True)).to_be_visible()
 
 
 def checkout_form(page: Page, button: str):
@@ -129,9 +129,9 @@ def test_visitor_registers_during_checkout_and_orders(
 ) -> None:
     start_checkout(visitor_page)
     register = checkout_form(visitor_page, "Register")
-    register.get_by_label("E-mail:").fill("jane@example.com")
-    register.get_by_label("Password:", exact=True).fill("Secret-pass-42")
-    register.get_by_label("Confirm password:").fill("Secret-pass-42")
+    register.get_by_label("E-mail").fill("jane@example.com")
+    register.get_by_label(re.compile(r"^\s*Password")).fill("Secret-pass-42")
+    register.get_by_label("Confirm password").fill("Secret-pass-42")
     # The registration refuses forms sent back within 3 seconds as bots; a human needs longer to fill it in.
     mocker.patch("lfs.customer.forms.time").time.return_value = time.time() + 10
     register.get_by_role("button", name="Register").click()
@@ -155,8 +155,8 @@ def test_customer_logs_in_during_checkout_and_finds_the_order_in_the_account(
 ) -> None:
     start_checkout(visitor_page)
     login = checkout_form(visitor_page, "Login")
-    login.get_by_label("E-mail:").fill("jane@example.com")
-    login.get_by_label("Password:").fill("Secret-pass-42")
+    login.get_by_label("E-mail").fill("jane@example.com")
+    login.get_by_label(re.compile(r"^\s*Password")).fill("Secret-pass-42")
     login.get_by_role("button", name="Login").click()
 
     expect(visitor_page.get_by_role("heading", name="Enter addresses")).to_be_visible()
@@ -181,11 +181,11 @@ def test_login_with_wrong_password_is_refused(
 ) -> None:
     start_checkout(visitor_page)
     login = checkout_form(visitor_page, "Login")
-    login.get_by_label("E-mail:").fill("jane@example.com")
-    login.get_by_label("Password:").fill("wrong")
+    login.get_by_label("E-mail").fill("jane@example.com")
+    login.get_by_label(re.compile(r"^\s*Password")).fill("wrong")
     login.get_by_role("button", name="Login").click()
 
-    expect(visitor_page.get_by_role("heading", name="Please select!")).to_be_visible()
+    expect(visitor_page.get_by_role("heading", name="Checkout", exact=True)).to_be_visible()
     expect(visitor_page.get_by_text("Please enter a correct username and password.")).to_be_visible()
     expect(visitor_page.get_by_role("banner").get_by_role("link", name="Login")).to_be_visible()
     visitor_page.goto("/my-orders/")

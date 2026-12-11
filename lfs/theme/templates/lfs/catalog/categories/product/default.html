@@ -1,4 +1,4 @@
-{% load i18n lfs_tags lfs_seo_tags lfs_theme_tags lfs_portlets_tags %}
+{% load i18n lfs_tags lfs_seo_tags lfs_portlets_tags lfs_theme_tags %}
 {% lfs_slots_information %}
 
 {% comment %}A category's heading and description stand in category_base.html; the manufacturer page fills this.{% endcomment %}
@@ -10,10 +10,7 @@ The products load page by page: load_more.html links to the next page, and produ
 page (?start=N) the list shows the pages before it too (at most lfs.core.utils.MAX_LIST_PAGES) and scrolls to the
 first product of page N (data-scroll-to-page); when it does not reach back to the first page, a link leads there.
 {% endcomment %}
-<div class="row cpd" data-product-list data-follow-address data-scroll-to-page="{{ pagination.current_page }}">
-    {% if pagination.total_pages > 1 %}
-        <div class="col-12 lfs-list-total">{{ pagination.total_text }}</div>
-    {% endif %}
+<div class="row cpd" data-total-text="{{ pagination.total_text }}" data-product-list data-follow-address data-scroll-to-page="{{ pagination.current_page }}">
     {% if pagination.range_start > 1 %}
         <div class="col-12 lfs-list-start">
             <a href="{{ pagination.url }}{% if pagination.getvars %}?{{ pagination.getvars|slice:'1:' }}{% endif %}">{% trans "To the start of the list" %}</a>
@@ -24,33 +21,40 @@ first product of page N (data-scroll-to-page); when it does not reach back to th
             <p>{% trans 'No products were found for this filter.' %}</p>
         </div>
     {% endif %}
+    {% card_ratings as ratings %}
+    {# The cards in a row follow the width of the screen and the portlet columns beside the list. #}
+    {% product_grid_class as grid_class %}
     {% for col in products %}
         {% for product in col %}
             {% category_product_prices_gross product.obj.id %}
-            <div data-list-page="{{ product.page }}" data-product-id="{{ product.obj.id }}" class="col-12 col-sm-6 {% if SlotRight and SlotLeft %}col-xxl-4{% elif SlotRight or SlotLeft %}col-xl-4{% else %}col-lg-4 col-xl-3{% endif %}">
+            <div data-list-page="{{ product.page }}" data-product-id="{{ product.obj.id }}" class="{{ grid_class }}">
                 <div class="product row position-relative">
+                    {% include "lfs_theme/card_flags.html" with product=product.obj %}
                     <div class="product-image col-12">
-                        {% if product.image.url_200x200 %}
-                            {% with size=product.image|thumbnail_size:"200x200" %}
+                        {% if product.image.url_300x300 %}
+                            {% with size=product.image|thumbnail_size:"300x300" %}
                             <img alt="{{ product.name }}"
-                                 src="{{ product.image.url_200x200 }}"
+                                 src="{{ product.image.url_300x300 }}"
                                  {% if not forloop.parentloop.first %}loading="lazy"{% endif %}
                                  {% if size %}width="{{ size.0 }}" height="{{ size.1 }}"{% endif %}/>
                             {% endwith %}
                         {% endif %}
                     </div>
                     <div class="product-info col-12">
-                        <h3 class="product-title"><a class="stretched-link" href="{% url 'lfs_product' product.slug %}">{{ product.name }}</a></h3>
-                        <div class="product-description">{{ product.obj.get_short_description|safe }}</div>
+                        <div class="product-header">
+                            <h3 class="product-title"><a class="stretched-link" href="{% url 'lfs_product' product.slug %}">{{ product.name }}</a></h3>
+                            {% card_rating product.obj ratings %}
+                        </div>
+                        {% with description=product.obj.get_short_description %}{% if description|differs_from:product.name %}<div class="product-description">{{ description|safe }}</div>{% endif %}{% endwith %}
                         <div class="product-price">
                             {% if price_starting_from %}{% trans 'from' %}{% endif %}
                             {% if product.obj.get_for_sale %}
                                 <span class="for-sale-standard-price">{{ standard_price|currency }}</span>
                                 <span class="for-sale-price">{{ price|currency }}*</span>
                             {% else %}
-                                <span class="standard-price">{{ price|currency }}*</span>
+                                {% if price %}<span class="standard-price">{{ price|currency }}*</span>{% else %}<span class="standard-price free-of-charge">{% trans 'free of charge' %}</span>{% endif %}
                             {% endif %}
-                            {% if product.obj.get_price_unit %} / {{ product.obj.get_price_unit }} {% endif %}
+                            {% if price and product.obj.get_price_unit %} / {{ product.obj.get_price_unit }} {% endif %}
                             {% if product.obj.get_active_packing_unit %}
                                 <div class="base-price">
                                     {{ base_packing_price|currency }}* / {{ product.obj.get_packing_info.1 }}
@@ -64,7 +68,7 @@ first product of page N (data-scroll-to-page); when it does not reach back to th
                                         {{ product.obj.get_base_price_unit }}{% endif %}
                                 </div>
                             {% endif %}
-                            {% include "lfs/catalog/price_disclaimer.html" %}
+                            {% include "lfs/catalog/price_disclaimer.html" with product=product.obj %}
                         </div>
                     </div>
                 </div>

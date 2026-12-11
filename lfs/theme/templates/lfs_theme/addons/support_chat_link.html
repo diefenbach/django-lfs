@@ -1,0 +1,8 @@
+{% load i18n lfs_theme_tags %}
+{# Phones open the chat of the optional lfs_support_chat add-on from the header instead of a floating button that covered the page (_support-chat.scss, main.js). #}
+{% support_chat_allowed as chat_allowed %}
+{% if chat_allowed %}
+    <button type="button" class="chat-link" aria-label="{% trans 'Product advice' %}" title="{% trans 'Product advice' %}">
+        <i class="bi bi-chat-dots" aria-hidden="true"></i>
+    </button>
+{% endif %}

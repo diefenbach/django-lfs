@@ -127,7 +127,7 @@ def test_a_variant_whose_own_name_is_the_parents_shows_no_name(client, shirt):
 def test_the_shown_variant_is_checked_and_all_variants_can_be_chosen(client, shirt):
     html = variant_list(client)
 
-    radios = re.findall(r'<input type="radio" class="variant" name="variant_id" value="(\d+)"( checked)?', html)
+    radios = re.findall(r'<input type="radio" class="variant[^"]*" name="variant_id" value="(\d+)"( checked)?', html)
     red, green = Product.objects.filter(parent=shirt).order_by("variant_position")
     assert radios == [(str(red.pk), " checked"), (str(green.pk), "")]
 

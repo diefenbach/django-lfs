@@ -10,13 +10,14 @@ changes is in the :doc:`release_notes`.
 Upgrading from 1.16.0 to 1.16.1
 ===============================
 
-#. The note ``*inc. VAT`` below the prices on category pages and in the search results linked to the fixed address
-   ``/page/versandkosten``; it now links to the ``Shipping costs page`` of the shop preferences (tab ``Default
-   values``, :ref:`preferences_default_values`) and is plain text without one. ``migrate`` adds the field and
-   chooses the page with the slug ``versandkosten`` if the shop has one, so its link stays; otherwise choose the page
-   yourself. A theme that overrides ``lfs/catalog/categories/product/default.html`` or
-   ``lfs/search/search_results.html`` keeps its own link: include ``lfs/catalog/price_disclaimer.html`` there, or
-   link to ``SHOP.shipping_costs_page.get_absolute_url`` when ``SHOP.shipping_costs_page`` is set.
+#. The note ``*inc. VAT`` below the prices on category pages, in the search results and on the product page linked
+   to the fixed address ``/page/versandkosten``; it now links to the ``Shipping costs page`` of the shop preferences
+   (tab ``Default values``, :ref:`preferences_default_values`) and is plain text without one. ``migrate`` adds the
+   field and chooses the page with the slug ``versandkosten`` if the shop has one, so its link stays; otherwise
+   choose the page yourself. A theme that overrides ``lfs/catalog/categories/product/default.html``,
+   ``lfs/search/search_results.html`` or ``lfs/catalog/products/product_inline.html`` keeps its own link: include
+   ``lfs/catalog/price_disclaimer.html`` in the product lists, or link to
+   ``SHOP.shipping_costs_page.get_absolute_url`` when ``SHOP.shipping_costs_page`` is set.
 #. On PostgreSQL ``migrate`` creates the extension ``unaccent``, which the search uses when ``django.contrib.postgres``
    is installed (migration ``search.0001_unaccent_extension``); a database that has it already is left as it is, and
    other databases need nothing. If the database user may not create extensions, the migration fails: let a database
@@ -39,6 +40,25 @@ Upgrading from 1.16.0 to 1.16.1
    such as ``{% url 'lfs_my_order' order.id %}`` in templates, keep working. ``lfs.catalog.views.set_filter`` lost
    its unused parameters ``min`` and ``max``. A subclass of ``DeliveryTimeBase`` that overrides ``_get_instance``
    names its parameters ``min_value``, ``max_value`` and ``unit``.
+#. The default theme was rebuilt (see the :doc:`release_notes`). A shop that uses it unchanged needs to do nothing
+   but check these points:
+
+   * Product lists place two cards in a row on phones and at most two between a left and a right portlet column;
+     before, one card filled a row on phones.
+   * The start page shows the first four featured products under "Featured products", or the top sellers under "Top
+     sellers" when there are none; before, it showed up to five top sellers without a heading.
+   * The header shows the shop's name as text instead of the shop's image, and the footer no longer lists the
+     categories.
+
+   A theme that overrides templates of the default theme keeps its own templates, but they meet new markup and CSS
+   around them. Compare every overridden template with the new version, above all ``lfs/base.html``,
+   ``lfs/shop/shop.html``, ``lfs/catalog/categories/product/default.html``,
+   ``lfs/catalog/products/product_inline.html``, ``lfs/cart/cart_inline.html``,
+   ``lfs/checkout/checkout_cart_inline.html``, the checkout steps and ``lfs/search/search_results.html``. The
+   template tag ``categories_footer`` and the template ``lfs_theme/categories_footer.html`` are gone; a template that
+   still loads the tag raises ``TemplateSyntaxError``. ``lfs/catalog/products/_product_properties.html`` (checkout cart,
+   order page of the account, order mail, live search) shows a product's properties without the name of their
+   property group in brackets (``.property-group-label``), and the cart shows them as a list (``<dl>``, template ``lfs_theme/cart_item_properties.html``).
 #. If reviews are moderated, the mail about a new review links the review's page in the management (``manage_url``
    in the template context). A theme with its own ``lfs/mail/review_added_mail.html`` or ``review_added_mail.txt``
    shows the link only if it adds it, for example ``{% if not review.active %}<a href="{{ manage_url }}">{% trans

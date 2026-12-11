@@ -180,3 +180,42 @@ class TestSearch:
 
         assert [name for _, name in listed(response)] == ["Fence 12"]
         assert "data-load-more" not in response.content.decode()
+
+
+def list_total(response) -> str | None:
+    """The number of products shown on the line of the list's heading, or None."""
+    match = re.search(
+        r'<div class="list-heading[^"]*">\s*<h1[^>]*>[^<]*</h1>\s*<span class="lfs-list-total">([^<]+)</span>',
+        response.content.decode(),
+    )
+    return match and match.group(1)
+
+
+class TestListTotal:
+    def test_a_list_shows_its_number_of_products_also_when_it_fits_on_one_page(self, client, fences):
+        """After filtering the list is often short; the visitor still wants to see how many products are left."""
+        Category.objects.filter(slug="fences").update(product_rows=10)
+
+        assert list_total(category_page(client)) == "13 products"
+
+    def test_a_list_without_products_shows_no_number(self, client, fences):
+        Category.objects.create(name="Empty", slug="empty")
+
+        assert list_total(client.get(reverse("lfs_category", kwargs={"slug": "empty"}))) is None
+
+    def test_the_manufacturer_shows_its_number_of_products(self, client, fences):
+        assert list_total(manufacturer_page(client)) == "13 products"
+
+    @pytest.mark.parametrize(("query", "found"), [("fence", "13 products"), ("Fence 03", "1 product")])
+    def test_the_search_shows_its_number_of_products_like_a_category(self, client, fences, query, found):
+        """The search said it in a sentence; it shows the pill of the category lists instead."""
+        response = client.get(reverse("lfs_search"), {"q": query})
+
+        assert list_total(response) == found
+        assert "You searched for" not in response.content.decode()
+
+    def test_a_search_without_results_says_so(self, client, fences):
+        response = client.get(reverse("lfs_search"), {"q": "xyz"})
+
+        assert list_total(response) is None
+        assert "No products were found." in response.content.decode()

@@ -19,13 +19,37 @@ Added
   chosen default variant is not deliverable, as the shop then shows the product as not deliverable.
 * Developer documentation lists all signals: when LFS sends them, their sender and arguments, and how to connect a
   receiver (#9).
+* Default theme: the start page shows the first four featured products under the heading "Featured products", or the
+  top sellers under "Top sellers" when there are none (template tag ``home_products``).
+* Default theme: the settings ``LFS_SHOW_GITHUB_STAR`` and ``LFS_SHOW_BUG_REPORT_LINK`` add links to the repository
+  and the issues of django-lfs to the footer, for a demo shop; both are off by default.
 * Shop preferences: the ``Shipping costs page`` (tab ``Default values``) is the page the note ``*inc. VAT`` below
-  the prices on category pages and in the search results links to; without one the note is plain text. Before, it
-  always linked to ``/page/versandkosten``, a dead link in shops without that page. The upgrade chooses the page
-  ``versandkosten`` where it exists.
+  the prices on category pages, in the search results and on the product page links to; without one the note is
+  plain text. Before, it always linked to ``/page/versandkosten``, a dead link in shops without that page. The upgrade
+  chooses the page ``versandkosten`` where it exists.
 
 Changed
 
+* The default theme was rebuilt on the theme of a shop in production; see the upgrade notes for a theme that
+  overrides its templates.
+
+  * Product cards: two in a row on phones, the rating stars of the product, flags for "Not deliverable" and a sale
+    with its discount, and the short description only when it says more than the name. How many cards stand in a
+    row follows the width of the screen and the portlet columns beside the list (at most two between both).
+  * Lists of categories, manufacturers and the search show their number of products as a pill beside the heading;
+    the search no longer says "You searched for ...".
+  * Product page: a buy box with the delivery state, the accessories in it, the variants as rows to click, options
+    that lead to a variant that is not deliverable marked as such, and a bar with the price and the cart button at
+    the bottom of the screen on phones.
+  * Checkout: the login page offers login, registration and, where the checkout type allows it, ordering as a guest
+    side by side; the cart of the last step marks shipping and payment with icons.
+  * Account pages, error pages and next steps where there is nothing to show (search without hits, empty cart, 404); the
+    breadcrumbs scroll sideways on phones.
+  * The header shows the shop's name as text instead of the shop's image; the footer no longer lists the
+    categories.
+  * Product properties are shown without the name of their property group.
+* Default theme: the images of the product and category cards fill the width of the card up to 300 pixels (the
+  300x300 thumbnail); before, wide cards showed the 200x200 thumbnail with empty space beside it.
 * Rating mails: the switches ``Test`` and ``Copy to the shop`` on the management page are off by default; before,
   both were on.
 * German mails greet the customer with "Sehr geehrte(r) <first name> <last name>," instead of "Sehr geehrte
@@ -36,8 +60,14 @@ Changed
   reverses ``lfs_calculate_price``, ``lfs_calculate_packing`` or ``lfs_my_order`` with ``id``, uses the new names
   (see the upgrade notes) (#66).
 
+Removed
+
+* Default theme: the template tag ``categories_footer`` and the template ``lfs_theme/categories_footer.html``.
+
 Fixed
 
+* Default theme: the VAT note below the price of a product card (``*inc. VAT``) opens its page; before, the card's
+  link to the product lay over it, so a click opened the product.
 * Search results: the note ``*exc. VAT`` below a net price links to the shipping costs page like ``*inc. VAT``;
   before, its link had no target.
 * Reviews: the text part of the mail about a new review links the product with the shop's domain; before, the link

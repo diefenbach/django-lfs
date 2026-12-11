@@ -66,7 +66,7 @@ def test_filter_portlet_brings_no_script_of_its_own(client, fences):
     html = client.get(reverse("lfs_category", kwargs={"slug": "fences"})).content.decode()
     start = html.index('id="portlet-filter"')
 
-    assert "<script" not in html[start : html.index("Reset all filters", start) + 200]
+    assert "<script" not in html[start : html.index("</aside>", start)]
 
 
 def test_fields_for_exact_amounts_are_labelled_and_show_the_currency(client, fences):

@@ -46,4 +46,4 @@ def test_heading_is_as_wide_as_the_products_from_xl(client, fences):
     header = html[html.index('id="content"') : columns(html)]
 
     assert '<div class="col">' in header
-    assert re.search(r'<div class="d-none d-xl-block col-xl-3"[^>]*>\s*</div>', header)
+    assert re.search(r'<div class="d-none d-xl-block col-xl-3[^"]*"[^>]*>\s*</div>', header)

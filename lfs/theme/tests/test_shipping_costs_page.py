@@ -1,6 +1,6 @@
-"""The VAT note below prices on the category page and in the search results links to the page the shop chose for
-its shipping costs; without such a page it is plain text. Existing shops get their page "versandkosten" preselected
-by a data migration."""
+"""The VAT note below prices on the category page, in the search results and on the product page links to the page
+the shop chose for its shipping costs; without such a page it is plain text. Existing shops get their page
+"versandkosten" preselected by a data migration."""
 
 import importlib
 import re
@@ -22,6 +22,7 @@ prefill_shipping_costs_page = importlib.import_module(
 PAGES = {
     "category page": lambda: reverse("lfs_category", args=["tools"]),
     "search results": lambda: reverse("lfs_search") + "?q=spade",
+    "product page": lambda: reverse("lfs_product", args=["spade"]),
 }
 
 
@@ -35,7 +36,7 @@ def spade(shop) -> Product:
 
 def disclaimer(html: str) -> str:
     """Return the VAT note below the first price in ``html``."""
-    return re.search(r'<div class="price-disclaimer">(.*?)</div>', html, re.S).group(1)
+    return re.search(r'<div class="price-disclaimer[^"]*">(.*?)</div>', html, re.S).group(1)
 
 
 def choose(page: Page | None) -> None:

@@ -42,7 +42,7 @@ def test_the_variant_page_shows_the_reviews_of_the_parent(client, shirt):
     content = response.content.decode()
     assert "Fits well" in content
     assert "<strong>4.0</strong> of 5 · 1 review" in content
-    assert 'class="average-rating d-block"' in content
+    assert '<span class="average-rating-amount">(1)</span>' in content
 
 
 def test_the_variant_page_lets_visitors_review_the_parent(client, shirt):

@@ -50,7 +50,9 @@ Featured Products
 
 Featured products are products the shop owner wants to show prominently. They are selected and sorted
 :doc:`manually </user/management/marketing/featured>` and displayed with the :ref:`featured products portlet
-<portlets_concepts_featured_products>`.
+<portlets_concepts_featured_products>`. The start page of the default theme shows the first four active featured
+products under the heading "Featured products"; without featured products it shows the top sellers under "Top
+sellers".
 
 .. _marketing_concepts_rating_mails:
 

@@ -154,8 +154,8 @@ Delivery time
 
 Shipping costs page
     The :doc:`page </user/management/html/page>` about the shipping costs. The note ``*inc. VAT`` (or ``*exc.
-    VAT``) below the prices on category pages and in the search results links to it; without a page the note is
-    plain text. Choose an active page, as customers cannot open an inactive one.
+    VAT``) below the prices on category pages, in the search results and on the product page links to it; without a
+    page the note is plain text. Choose an active page, as customers cannot open an inactive one.
 
 Countries
 ^^^^^^^^^

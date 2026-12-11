@@ -5,7 +5,8 @@ Featured
 ========
 
 This section describes the management interface for featured products (``Marketing / Featured``): products you
-want to show prominently, e.g. in the featured products portlet.
+want to show prominently: the start page of the default theme shows the first four active ones, and the featured
+products portlet shows them too.
 
 .. image:: /images/manage_featured.png
    :alt: Featured products: all products on the left, the featured products on the right

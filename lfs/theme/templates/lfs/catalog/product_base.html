@@ -27,12 +27,15 @@
     {% endif %}
 {% endblock %}
 
+{# No decorative banner on product pages; it pushed price and cart button below the first screen. #}
+{% block top_image %}{% endblock %}
+
 {% block breadcrumbs %}
     {% breadcrumbs product %}
 {% endblock %}
 
 {% block content %}
-    {# .pid (product inline default) scopes the rules of _product-page.scss. #}
+    {# .pid (product inline default) scopes the rules of _products.scss. #}
     <div class="pid">
         <div id="product-inline">
             {{ product_inline|safe }}
@@ -47,6 +50,20 @@
                 <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="{% trans 'Close' %}"></button>
             </div>
         </div>
+    </div>
+
+    {# Phones: price and cart button at the bottom while the buy box is out of view; product.js fills and shows it. #}
+    <div class="buy-bar" id="buy-bar" hidden>
+        <div class="buy-bar-info">
+            {# Only for products with bulk prices: opens them in the buy box. #}
+            <button type="button" class="buy-bar-bulk" aria-label="{% trans 'Bulk discounts' %}" hidden>
+                <i class="bi bi-tags" aria-hidden="true"></i>
+            </button>
+            <div class="buy-bar-price"></div>
+        </div>
+        <button type="button" class="btn btn-primary buy-bar-button">
+            <i class="bi bi-cart-check-fill pe-2" aria-hidden="true"></i>{% trans 'Add to cart' %}
+        </button>
     </div>
 
     {% addon_include "lfs_gtm" "lfs_theme/addons/gtm/view_item_script.html" %}

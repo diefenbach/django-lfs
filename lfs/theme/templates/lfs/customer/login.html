@@ -14,14 +14,15 @@
 
 {% block wrapper %}
     <div class="login">
+        {# A guest-only shop hides the registration below, so the heading names only the login then. #}
         <h1>
-            {% trans 'Please select!' %}
+            {% if ANON_ONLY %}{% trans 'Login' %}{% else %}{% trans 'Log in or register' %}{% endif %}
         </h1>
 
         <div class="row">
             <div class="col-12 col-md-6">
                 <div class="login">
-                    <h2 class="authenticate">{% trans 'Login' %}</h2>
+                    {% if not ANON_ONLY %}<h2 class="authenticate">{% trans 'Login' %}</h2>{% endif %}
 
                     <div class="description">
                         {% trans 'If you are already customer you can login. Your address data will be stored in your account.' %}
@@ -79,7 +80,7 @@
                                    value="{{ next_url }}"/>
 
                             <button type="submit"
-                                    class="button register-button emphasized left">{% trans "Register" %}</button>
+                                    class="btn btn-outline-primary register-button">{% trans "Register" %}</button>
                         </form>
                     </div>
                 {% endif %}

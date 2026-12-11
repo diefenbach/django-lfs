@@ -161,6 +161,14 @@ LFS_RECENT_PRODUCTS_LIMIT
     The number of recent products displayed in the recent products portlet,
     e.g. 3. The default value is ``5``.
 
+LFS_SHOW_BUG_REPORT_LINK
+    If True, the footer of the default theme says "Found a bug? Report it on GitHub" after "Powered by LFS", with a
+    link to the issues of django-lfs on GitHub. Meant for a demo shop; the default value is ``False``.
+
+LFS_SHOW_GITHUB_STAR
+    If True, the footer of the default theme links "Star on GitHub" to the repository of django-lfs after "Powered by
+    LFS". Meant for a demo shop; the default value is ``False``.
+
 LFS_THUMBNAIL_SIZES
     The sizes (width, height) of the thumbnails LFS creates for every uploaded image. The default value is
     ``((60, 60), (100, 100), (200, 200), (300, 300), (400, 400), (600, 600))``. After a change, create the missing
