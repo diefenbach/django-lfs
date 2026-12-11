@@ -27,11 +27,16 @@ def manager(client, admin_user, db):
     return client
 
 
-def closed_order(*products: Product) -> Order:
+def closed_order(*products: Product, firstname: str = "", lastname: str = "") -> Order:
     """Create an order of the products that was closed long enough ago to get a rating mail."""
     address = Address.objects.create()
     order = Order.objects.create(
-        invoice_address=address, shipping_address=address, customer_email="customer@example.com", state=CLOSED
+        invoice_address=address,
+        shipping_address=address,
+        customer_email="customer@example.com",
+        customer_firstname=firstname,
+        customer_lastname=lastname,
+        state=CLOSED,
     )
     Order.objects.filter(pk=order.pk).update(state_modified=timezone.now() - datetime.timedelta(days=20))
     for product in products:
@@ -131,3 +136,26 @@ def test_rating_mail_shows_the_day_of_the_order(manager):
     [message] = mail.outbox
     assert "Bought on Nov. 3, 2026" in message.body
     assert "Bought on Nov. 3, 2026" in message.alternatives[0][0]
+
+
+def test_rating_mail_greets_the_customer_by_name(manager):
+    """Every other shop mail starts with "Dear <first name> <last name>,"; the rating mail used to start without it."""
+    closed_order(Product.objects.create(name="Lamp", slug="lamp"), firstname="Jane", lastname="Doe")
+
+    manager.post(reverse("lfs_send_rating_mails"))
+
+    [message] = mail.outbox
+    assert message.body.lstrip().startswith("Dear Jane Doe,")
+    assert "Dear Jane Doe," in message.alternatives[0][0]
+
+
+def test_rating_mail_greets_the_customer_in_german(manager, settings):
+    """The salutation reuses the order mails' text, so German shops get it translated."""
+    settings.LANGUAGE_CODE = "de"
+    closed_order(Product.objects.create(name="Lamp", slug="lamp"), firstname="Jane", lastname="Doe")
+
+    manager.post(reverse("lfs_send_rating_mails"), HTTP_ACCEPT_LANGUAGE="de")
+
+    [message] = mail.outbox
+    assert "Sehr geehrte(r) Jane Doe," in message.body
+    assert "Sehr geehrte(r) Jane Doe," in message.alternatives[0][0]

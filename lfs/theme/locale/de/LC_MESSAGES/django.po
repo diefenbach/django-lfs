@@ -1205,7 +1205,7 @@ msgstr "Nachricht"
 #: theme/templates/lfs/mail/order_sent_mail.txt:2
 #, python-format
 msgid "Dear %(firstname)s %(lastname)s"
-msgstr "Sehr geehrte Frau/geehrter Herr %(firstname)s %(lastname)s"
+msgstr "Sehr geehrte(r) %(firstname)s %(lastname)s"
 
 #: theme/templates/lfs/mail/order_paid_mail.html:8
 #: theme/templates/lfs/mail/order_paid_mail.txt:3
