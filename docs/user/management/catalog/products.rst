@@ -323,8 +323,10 @@ Add Variants
 
 Variants list
     Shows all variants with ``Active``, ``Slug``, ``SKU``, ``Name``, their property values, ``Price`` and ``Default``
-    (the variant preselected on the product page). The checkbox in a column heading checks or unchecks the column
-    for all variants. Every other field of a variant is changed on its own page (the pencil); the arrow opens the
+    (the variant preselected on the product page). Without a default variant the shop shows the first active
+    variant in the list that is deliverable, and the first active one if none is; so a sold-out first variant does
+    not make the product look not deliverable. A default variant you check is shown even when it is sold out. The
+    checkbox in a column heading checks or unchecks the column for all variants. Every other field of a variant is changed on its own page (the pencil); the arrow opens the
     variant in the shop.
 
 Category variant
