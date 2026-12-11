@@ -21,18 +21,18 @@ from lfs.utils.images import scale_to_max_size
 logger = logging.getLogger(__name__)
 
 
-def generate_thumb(img, thumb_size, format):
+def generate_thumb(img, thumb_size, image_format):
     """
     Generates a thumbnail image and returns a ContentFile object with the thumbnail
 
     Parameters:
     ===========
-    img         File object
+    img           File object
 
-    thumb_size  desired thumbnail size, ie: (200,120)
+    thumb_size    desired thumbnail size, ie: (200,120)
 
-    format      format of the original image ('jpeg','gif','png',...)
-                (this format will be used for the generated thumbnail, too)
+    image_format  format of the original image ('jpeg','gif','png',...)
+                  (this format will be used for the generated thumbnail, too)
     """
     img.seek(0)
     image = Image.open(img)
@@ -46,10 +46,10 @@ def generate_thumb(img, thumb_size, format):
     data = io.BytesIO()
 
     # PNG and GIF are the same, JPG is JPEG
-    if format.upper() == "JPG":
-        format = "JPEG"
+    if image_format.upper() == "JPG":
+        image_format = "JPEG"
 
-    new_image.save(data, format)
+    new_image.save(data, image_format)
     return ContentFile(data.getvalue())
 
 

@@ -113,18 +113,18 @@ def render_to_ajax_response(html=None, message=None):
     return HttpResponse(result, content_type="application/json")
 
 
-def get_current_categories(request, object):
+def get_current_categories(request, current_object):
     """Returns all current categories based on given request. Current
     categories are the current selected category and all parent categories of
     it.
     """
-    if object and object.content_type == "category":
-        parents = object.get_parents()
-        current_categories = [object]
+    if current_object and current_object.content_type == "category":
+        parents = current_object.get_parents()
+        current_categories = [current_object]
         current_categories.extend(parents)
-    elif object and object.content_type == "product":
+    elif current_object and current_object.content_type == "product":
         current_categories = []
-        category = object.get_current_category(request)
+        category = current_object.get_current_category(request)
         while category:
             current_categories.append(category)
             category = category.parent
