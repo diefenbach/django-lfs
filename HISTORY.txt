@@ -9,6 +9,10 @@ Added
 * Rating mails: the management page shows the shop's rating mail settings (delay, maximum age and the order states
   that get a mail) in a card ``Settings`` below ``Sending``, with a link to the shop preferences where they are
   changed.
+* Products: the column ``Default`` of the variants tab offers ``None (first deliverable variant)``, which removes a
+  chosen default variant again; before, a default variant could only be replaced by another one.
+* Products: the variants tab warns below ``Category variant`` when it is ``Default`` or ``Cheapest prices`` and the
+  chosen default variant is not deliverable, as the shop then shows the product as not deliverable.
 * Developer documentation lists all signals: when LFS sends them, their sender and arguments, and how to connect a
   receiver (#9).
 
@@ -26,6 +30,13 @@ Changed
 
 Fixed
 
+* Products with variants but no chosen default variant show their first deliverable active variant on the category
+  and product pages; before, they showed the first active variant even when it was sold out, so the whole product
+  looked not deliverable, with that variant's price, although other variants could be bought. If no variant is
+  deliverable, the first active one is shown as before; a chosen default variant stays.
+* Category pages with the category variant ``Cheapest price``, ``Cheapest base price`` or ``Cheapest prices`` show
+  the cheapest deliverable variant and the cheapest prices of the deliverable variants; before, a sold-out variant
+  could be shown or set the price. If no variant is deliverable, all active variants count as before.
 * Rating mails: when the mail server refuses some of the mails (for example once the provider's limit of outgoing
   mails is reached), the management page now says, as a warning, how many mails were sent and how many could not be
   sent and stay due; before, it only named the mails sent. A test run says how many test mails could not be sent.
