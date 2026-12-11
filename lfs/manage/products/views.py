@@ -1003,10 +1003,13 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
 
                     variant.save()
 
-            # default variant
+            # default variant; the radio "None" posts "": the shop shows the first deliverable variant
             dv = request.POST.get("default_variant")
             if dv in rows:
                 product.default_variant = rows[dv]
+                product.save()
+            elif dv == "":
+                product.default_variant = None
                 product.save()
 
             # update property values for variants

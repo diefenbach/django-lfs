@@ -85,6 +85,19 @@ of "Add variants" belong to the empty form #add-variants-form, so they are not p
                         <th style="width:2rem;"></th>
                     </tr>
                 </thead>
+                {% if variants %}
+                    {% comment %}Not sortable: "None" in the column Default removes the chosen default variant. The label spans
+                    the columns before Default (variant_columns counts one column more than the rows have).{% endcomment %}
+                    <tbody>
+                        <tr>
+                            <td colspan="{{ variant_columns|add:-3 }}" class="text-end text-muted">
+                                <label for="default-variant-none">{% trans "None (first deliverable variant)" %}</label>
+                            </td>
+                            <td class="text-center"><input type="radio" class="form-check-input" id="default-variant-none" name="default_variant" value="" {% if not default_variant_id %}checked{% endif %}></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                {% endif %}
                 <tbody class="variants" id="variants-rows" data-sortable-list="variant">
                     {% for v in variants %}
                         {% include "manage/products/tabs/_variant_row.html" %}

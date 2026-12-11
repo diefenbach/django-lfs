@@ -6684,3 +6684,7 @@ msgstr ""
 "zeigen die erste lieferbare Variante oder die erste aktive, wenn keine "
 "lieferbar ist. Wählen Sie eine in der Spalte „Standard“, um eine bestimmte "
 "Variante zu zeigen."
+
+#: manage/templates/manage/products/tabs/_variants.html:94
+msgid "None (first deliverable variant)"
+msgstr "Keine (erste lieferbare Variante)"
