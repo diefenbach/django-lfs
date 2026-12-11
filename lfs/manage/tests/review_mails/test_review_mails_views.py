@@ -6,10 +6,13 @@ The mail texts come from the theme; the tests use minimal templates of their own
 import datetime
 import logging
 import re
+import smtplib
 
 import pytest
+from django.contrib import messages
 from django.contrib.messages import get_messages
 from django.core import mail
+from django.core.mail.backends.locmem import EmailBackend
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.formats import date_format
@@ -21,7 +24,7 @@ from lfs.catalog.models import Product
 from lfs.core.utils import get_default_shop
 from lfs.marketing.models import OrderRatingMail
 from lfs.order.models import Order, OrderItem
-from lfs.order.settings import CLOSED, SUBMITTED
+from lfs.order.settings import CLOSED, SENT, SUBMITTED
 
 pytestmark = pytest.mark.django_db
 
@@ -229,8 +232,66 @@ def test_a_mail_that_cannot_be_sent_is_logged_and_the_order_stays_due(manager, s
     assert [(r.getMessage(), r.exc_info is not None) for r in caplog.records] == [
         (f"Rating mail for order {due.pk} could not be sent", True)
     ]
-    assert messages_of(response) == ["Rating mails sent to 0 customers."]
+    assert messages_of(response) == ["Rating mails sent to 0 customers. 1 could not be sent and stay due."]
     assert list(manager.get(reverse("lfs_manage_rating_mails")).context["page"].object_list) == [due]
+
+
+class RejectingBackend(EmailBackend):
+    """Like the test outbox, but the mail server refuses every mail to an address starting with "rejected", as a
+    provider does once its limit of outgoing mails is reached."""
+
+    def send_messages(self, email_messages):
+        for message in email_messages:
+            if any(address.startswith("rejected") for address in message.recipients()):
+                raise smtplib.SMTPDataError(554, b"5.7.0 limit on the number of allowed outgoing messages exceeded")
+        return super().send_messages(email_messages)
+
+
+@pytest.fixture
+def rejecting_mail_server(settings):
+    settings.EMAIL_BACKEND = f"{__name__}.RejectingBackend"
+
+
+def test_rejected_mails_are_reported_as_a_warning_and_their_orders_stay_due(manager, rejecting_mail_server):
+    sent = order("sent@example.com")
+    rejected = [order("rejected-1@example.com"), order("rejected-2@example.com")]
+
+    response = manager.post(reverse("lfs_send_rating_mails"))
+
+    assert [(m.level, str(m)) for m in get_messages(response.wsgi_request)] == [
+        (messages.WARNING, "Rating mails sent to 1 customers. 2 could not be sent and stay due.")
+    ]
+    assert list(OrderRatingMail.objects.values_list("order", flat=True)) == [sent.pk]
+    assert set(manager.get(reverse("lfs_manage_rating_mails")).context["page"].object_list) == set(rejected)
+
+
+def test_rejected_mails_are_reported_as_a_warning_in_place_with_htmx(manager, rejecting_mail_server):
+    order("sent@example.com")
+    order("rejected@example.com")
+
+    response = manager.post(reverse("lfs_send_rating_mails"), HTTP_HX_REQUEST="true")
+
+    html = response.content.decode()
+    assert (
+        '<p class="alert alert-warning">Rating mails sent to 1 customers. 1 could not be sent and stay due.</p>' in html
+    )
+    assert list(rows_of(html)) == ["rejected@example.com"]
+    assert "Send rating mails (1)" in html
+
+
+def test_a_test_run_whose_mails_are_rejected_says_so(manager, rejecting_mail_server):
+    shop = get_default_shop()
+    shop.notification_emails = "rejected@example.com"
+    shop.save()
+    order("customer@example.com")
+    order("other@example.com")
+
+    response = manager.post(reverse("lfs_send_rating_mails"), {"test": "on"})
+
+    assert [(m.level, str(m)) for m in get_messages(response.wsgi_request)] == [
+        (messages.WARNING, "Test mails sent to shop notification emails. 2 could not be sent.")
+    ]
+    assert mail.outbox == []
 
 
 PAGE = reverse("lfs_manage_rating_mails")
@@ -326,3 +387,40 @@ def test_the_list_sent_in_place_loads_its_next_orders_from_the_page_not_from_the
     url = re.search(r'data-load-more="next" href="([^"]*)"', html).group(1).replace("&amp;", "&")
     assert url.startswith(PAGE + "?")
     assert len(manager.get(url, HTTP_HX_REQUEST="true").context["page"]) == 1
+
+
+def settings_card(html: str) -> str:
+    """Return the text of the settings card in the aside, tags removed and spaces collapsed."""
+    card = html.split('id="rating-mail-settings"')[1].split("</aside>")[0]
+    return " ".join(re.sub(r"<[^>]+>", " ", card).split())
+
+
+def test_the_page_shows_the_shops_rating_mail_settings_and_links_to_where_they_are_changed(manager):
+    shop = get_default_shop()
+    shop.rating_mail_delay, shop.rating_mail_max_age, shop.rating_mail_states = 21, 42, [CLOSED, SENT]
+    shop.save()
+
+    html = manager.get(reverse("lfs_manage_rating_mails")).content.decode()
+
+    card = settings_card(html)
+    assert "Delay 21 days after the change of state" in card
+    assert "Maximum age 42 days" in card
+    assert "Order states Sent, Closed" in card
+    link = re.search(
+        r'href="([^"]+)"[^>]*>\s*(?:<[^>]+>\s*)*Change settings', html.split('id="rating-mail-settings"')[1]
+    )
+    path, anchor = link.group(1).split("#")
+    assert path == reverse("lfs_manage_shop_data")
+    target = manager.get(path).content.decode().split(f'id="{anchor}"')[1]  # the section the link jumps to
+    assert 'name="rating_mail_delay"' in target.split("lfs-form-section")[1]  # up to the next section
+
+
+def test_the_settings_card_says_that_no_mails_are_sent_without_order_states(manager):
+    shop = get_default_shop()
+    shop.rating_mail_delay, shop.rating_mail_states = 1, []
+    shop.save()
+
+    card = settings_card(manager.get(reverse("lfs_manage_rating_mails")).content.decode())
+
+    assert "Delay 1 day after the change of state" in card
+    assert "Order states none, no mails are sent" in card

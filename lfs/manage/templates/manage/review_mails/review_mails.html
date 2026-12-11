@@ -34,6 +34,26 @@
                         </form>
                     </div>
                 </div>
+                <div class="card shadow mb-3" id="rating-mail-settings">
+                    <div class="card-header bg-primary-subtle p-2">
+                        <h6 class="card-title mb-0">
+                            <i class="bi bi-gear me-1"></i>{% trans "Settings" %}
+                        </h6>
+                    </div>
+                    <div class="card-body py-2">
+                        <dl class="mb-2">
+                            <dt>{% trans "Delay" %}</dt>
+                            <dd>{% blocktrans count days=shop.rating_mail_delay %}{{ days }} day after the change of state{% plural %}{{ days }} days after the change of state{% endblocktrans %}</dd>
+                            <dt>{% trans "Maximum age" %}</dt>
+                            <dd>{% blocktrans count days=shop.rating_mail_max_age %}{{ days }} day{% plural %}{{ days }} days{% endblocktrans %}</dd>
+                            <dt>{% trans "Order states" %}</dt>
+                            <dd>{% if rating_mail_state_names %}{{ rating_mail_state_names|join:", " }}{% else %}{% trans "none, no mails are sent" %}{% endif %}</dd>
+                        </dl>
+                        <a href="{% url 'lfs_manage_shop_data' %}#rating-mails">
+                            <i class="bi bi-pencil me-1"></i>{% trans "Change settings" %}
+                        </a>
+                    </div>
+                </div>
             </aside>
 
             <main id="rating-mails-main" class="col p-4">

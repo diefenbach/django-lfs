@@ -44,6 +44,15 @@ Sending
     While the mails go out, the button shows ``Sending…``. Afterwards the page shows the orders that got a mail, and
     the list of waiting orders without them, without loading the page again. Reloading the page sends nothing again.
 
+    When the mail server refuses some mails (for example because the provider limits the number of outgoing mails),
+    a warning says how many mails were sent and how many could not be sent. The orders whose mail could not be sent
+    stay due and get their mail with the next sending.
+
+Settings
+    In the sidebar, below ``Sending``. Shows the shop's ``Rating mail delay``, ``Rating mail maximum age`` and
+    ``Rating mail order states`` (``none, no mails are sent`` when no state is chosen). ``Change settings`` opens
+    the shop's preferences at these fields.
+
 To send the due mails every day without opening this page, run the command ``lfs_send_rating_mails`` by cron (see
 :ref:`management_commands`). It sends the mails as the button does without ``Test``, with a copy to the shop.
 

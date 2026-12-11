@@ -61,6 +61,7 @@ class ShopDataForm(forms.ModelForm):
                 "rating_mail_delay",
                 "rating_mail_max_age",
                 css_class="lfs-form-section",
+                css_id="rating-mails",  # the rating mails page links here
             ),
             Fieldset(
                 _("Google"),

@@ -4,6 +4,12 @@ HISTORY
 1.16.1 (unreleased)
 ===================
 
+Added
+
+* Rating mails: the management page shows the shop's rating mail settings (delay, maximum age and the order states
+  that get a mail) in a card ``Settings`` below ``Sending``, with a link to the shop preferences where they are
+  changed.
+
 Changed
 
 * German mails greet the customer with "Sehr geehrte(r) <first name> <last name>," instead of "Sehr geehrte
@@ -11,6 +17,9 @@ Changed
 
 Fixed
 
+* Rating mails: when the mail server refuses some of the mails (for example once the provider's limit of outgoing
+  mails is reached), the management page now says, as a warning, how many mails were sent and how many could not be
+  sent and stay due; before, it only named the mails sent. A test run says how many test mails could not be sent.
 * The rating mail greets the customer by name ("Dear <first name> <last name>,") like the shop's other mails.
 
 1.16.0 (2026-12-10)
