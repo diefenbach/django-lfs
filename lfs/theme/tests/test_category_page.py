@@ -46,7 +46,7 @@ def test_category_without_image_has_no_og_image_when_the_shop_has_none(client, c
 def test_product_tiles_have_the_real_thumbnail_size(client, categories):
     html = render(client, "terraces")
     tile = re.search(r'<div class="product-image[^"]*">\s*(<img[^>]*>)', html).group(1)
-    assert 'width="200"' in tile and 'height="150"' in tile
+    assert 'width="300"' in tile and 'height="225"' in tile
     assert 'alt="Decking board"' in tile
 
 

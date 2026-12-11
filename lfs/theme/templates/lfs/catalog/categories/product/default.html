@@ -35,10 +35,10 @@ first product of page N (data-scroll-to-page); when it does not reach back to th
                 <div class="product row position-relative">
                     {% include "lfs_theme/card_flags.html" with product=product.obj %}
                     <div class="product-image col-12">
-                        {% if product.image.url_200x200 %}
-                            {% with size=product.image|thumbnail_size:"200x200" %}
+                        {% if product.image.url_300x300 %}
+                            {% with size=product.image|thumbnail_size:"300x300" %}
                             <img alt="{{ product.name }}"
-                                 src="{{ product.image.url_200x200 }}"
+                                 src="{{ product.image.url_300x300 }}"
                                  {% if not forloop.parentloop.first %}loading="lazy"{% endif %}
                                  {% if size %}width="{{ size.0 }}" height="{{ size.1 }}"{% endif %}/>
                             {% endwith %}

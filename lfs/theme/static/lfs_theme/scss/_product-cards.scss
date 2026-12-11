@@ -85,8 +85,9 @@
 
   // The top 62px stay free for up to two rows of flags (a shop may add its own below the sale flag), on every card, so the images of a
   // row line up.
+  // The image fills the card's width up to the 300 px of its thumbnail (no blur from scaling it up further), in a
+  // square, so the images of a row line up whatever their aspect ratio.
   .product-image {
-    height: 262px;
     padding-top: 62px;
     display: flex;
     align-items: center;
@@ -94,12 +95,19 @@
     background-color: white;
 
     img {
-      // width and height attributes only give the aspect ratio, so the space is kept while loading.
-      width: auto;
+      width: 100%;
+      max-width: 300px;
       height: auto;
-      max-width: 100%;
-      max-height: 100%;
+      aspect-ratio: 1;
       object-fit: contain;
+    }
+
+    // A card without an image keeps the same square, so its row stays as high as the others.
+    &:not(:has(img))::before {
+      content: "";
+      width: 100%;
+      max-width: 300px;
+      aspect-ratio: 1;
     }
   }
 
@@ -218,12 +226,6 @@
     margin-top: auto;
   }
 
-  @media (max-width: 767.98px) {
-    .product-image {
-      height: 212px;
-    }
-  }
-
   // Phones: two cards beside each other, compact. Name, stars and price; the short description, cut after two
   // lines at this width, stays on the product page.
   @media (max-width: 575.98px) {
@@ -239,7 +241,6 @@
     }
 
     .product-image {
-      height: 160px;
       padding-top: 40px;
     }
 

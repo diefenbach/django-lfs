@@ -1,4 +1,4 @@
-{% load i18n %}
+{% load i18n lfs_seo_tags %}
 
 <div id="categories" class="row cpd">
     {% for category_list in categories %}
@@ -7,8 +7,11 @@
                 <div class="product row position-relative">
                     <div class="product-image col-12 m-0 p-0">
                         {% if category.get_image %}
+                            {% with size=category.get_image|thumbnail_size:"300x300" %}
                             <img alt="{{ category.name }}"
-                                src="{{ category.get_image.url_200x200 }}"/>
+                                src="{{ category.get_image.url_300x300 }}"
+                                {% if size %}width="{{ size.0 }}" height="{{ size.1 }}"{% endif %}/>
+                            {% endwith %}
                         {% endif %}
                     </div>
                     <div class="product-info col-12">

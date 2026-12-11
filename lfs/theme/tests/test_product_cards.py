@@ -123,17 +123,33 @@ def test_topseller_images_on_the_start_page_load_lazily(client, shop, settings, 
 
 @pytest.mark.parametrize(
     "url",
-    [reverse("lfs_category", kwargs={"slug": "boards"}), reverse("lfs_search") + "?q=fence"],
-    ids=["category", "search results"],
+    [
+        reverse("lfs_category", kwargs={"slug": "boards"}),
+        reverse("lfs_search") + "?q=fence",
+        reverse("lfs_shop_view"),
+    ],
+    ids=["category", "search results", "start page"],
 )
-def test_card_images_carry_their_size_so_the_list_does_not_jump(client, shop, settings, tmp_path, url):
-    """Without width and height the cards grow while the images load and push the list down (layout shift)."""
+def test_card_images_are_the_300px_thumbnail_with_its_size(client, shop, settings, tmp_path, url):
+    """A wide card showed the 200px thumbnail with empty space beside it; the 300px one fills it without blur.
+    Width and height keep the space while the image loads, so the list does not jump."""
     settings.MEDIA_ROOT = tmp_path
-    with_image(Product.objects.get(slug="fence-board"))
+    product = Product.objects.get(slug="fence-board")
+    Image(content=product, title=product.name, position=1).image.save("board.png", png(800, 600))
 
     [img] = card_images(client.get(url).content.decode())
 
-    assert 'width="200"' in img and 'height="150"' in img
+    assert re.search(r'src="[^"]*\.300x300\.png"', img)
+    assert 'width="300"' in img and 'height="225"' in img
+
+
+def test_subcategory_cards_show_the_300px_thumbnail(client, shop, settings, tmp_path):
+    settings.MEDIA_ROOT = tmp_path
+    Category.objects.get(slug="wooden-fences").image.save("wooden.png", png(800, 600))
+
+    html = client.get(reverse("lfs_category", kwargs={"slug": "fences"})).content.decode()
+
+    assert re.search(r'<img[^>]*src="[^"]*wooden[^"]*\.300x300\.png"', html)
 
 
 def with_portlets(*slot_names: str) -> None:

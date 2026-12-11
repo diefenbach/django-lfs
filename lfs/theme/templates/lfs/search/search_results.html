@@ -48,10 +48,10 @@
                         <div class="product row position-relative">
                             {% include "lfs_theme/card_flags.html" with product=product %}
                             <div class="col-12 product-image">
-                                {% if product.get_image.image.url_200x200 %}
-                                    {% with size=product.get_image.image|thumbnail_size:"200x200" %}
+                                {% if product.get_image.image.url_300x300 %}
+                                    {% with size=product.get_image.image|thumbnail_size:"300x300" %}
                                     <img alt="{{ product.get_name }}"
-                                         src="{{ product.get_image.image.url_200x200 }}"
+                                         src="{{ product.get_image.image.url_300x300 }}"
                                          {% if not forloop.first %}loading="lazy"{% endif %}
                                          {% if size %}width="{{ size.0 }}" height="{{ size.1 }}"{% endif %}/>
                                     {% endwith %}

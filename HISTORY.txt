@@ -37,6 +37,8 @@ Changed
   * The header shows the shop's name as text instead of the shop's image; the footer no longer lists the
     categories.
   * Product properties are shown without the name of their property group.
+* Default theme: the images of the product and category cards fill the width of the card up to 300 pixels (the
+  300x300 thumbnail); before, wide cards showed the 200x200 thumbnail with empty space beside it.
 * Rating mails: the switches ``Test`` and ``Copy to the shop`` on the management page are off by default; before,
   both were on.
 * German mails greet the customer with "Sehr geehrte(r) <first name> <last name>," instead of "Sehr geehrte
