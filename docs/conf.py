@@ -56,7 +56,7 @@ root_doc = "index"
 
 # General information about the project.
 project = "django-lfs"
-copyright = "2009-2026, Kai Diefenbach, et al."
+copyright = "2009-2026, Kai Diefenbach, et al."  # noqa: A001 - the name Sphinx reads
 
 # The version info for the project you're documenting, acts as replacement for
 # |version| and |release|, also used in various other places throughout the

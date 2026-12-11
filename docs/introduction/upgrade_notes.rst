@@ -14,6 +14,17 @@ Upgrading from 1.16.0 to 1.16.1
    is installed (migration ``search.0001_unaccent_extension``); a database that has it already is left as it is, and
    other databases need nothing. If the database user may not create extensions, the migration fails: let a database
    administrator run ``CREATE EXTENSION unaccent;`` in the shop's database, then run ``migrate`` again.
+#. Parameters named like Python builtins were renamed. Code of an add-on or a shop that passes them by keyword uses
+   the new names: ``Address.as_html(address_type=...)`` (was ``type``), ``AddressManagement(address_type=...)``
+   (was ``type``), ``lfs.core.utils.get_current_categories(request, current_object=...)`` (was ``object``),
+   ``lfs.core.fields.thumbs.generate_thumb(image_format=...)`` (was ``format``),
+   ``lfs.catalog.views.calculate_price(request, product_id=...)`` and ``calculate_packing(request, product_id=...)``
+   (was ``id``), and ``lfs.customer.views.order(request, order_id=...)`` (was ``id``). The URLs
+   ``lfs_calculate_price`` and ``lfs_calculate_packing`` take ``product_id``, ``lfs_my_order`` takes ``order_id``:
+   ``reverse(..., kwargs={"id": ...})`` raises ``NoReverseMatch`` and uses the new name instead; positional reverses,
+   such as ``{% url 'lfs_my_order' order.id %}`` in templates, keep working. ``lfs.catalog.views.set_filter`` lost
+   its unused parameters ``min`` and ``max``. A subclass of ``DeliveryTimeBase`` that overrides ``_get_instance``
+   names its parameters ``min_value``, ``max_value`` and ``unit``.
 
 Upgrading from 1.14.0 to 1.15.0
 ===============================

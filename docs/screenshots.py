@@ -699,7 +699,7 @@ def create_addon_data() -> None:
 class QuietHandler(WSGIRequestHandler):
     """Request handler that does not log every request."""
 
-    def log_message(self, format: str, *args: object) -> None:
+    def log_message(self, format: str, *args: object) -> None:  # noqa: A002 - BaseHTTPRequestHandler's signature
         """Drop the access log line."""
 
 

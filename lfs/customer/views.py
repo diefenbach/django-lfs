@@ -201,10 +201,10 @@ def orders(request, template_name="lfs/customer/orders.html"):
 
 
 @login_required
-def order(request, id, template_name="lfs/customer/order.html"):
+def order(request, order_id, template_name="lfs/customer/order.html"):
     """ """
     orders = Order.objects.filter(user=request.user)
-    order = get_object_or_404(Order, pk=id, user=request.user)
+    order = get_object_or_404(Order, pk=order_id, user=request.user)
 
     return render(request, template_name, {"current_order": order, "orders": orders, "current": "orders"})
 

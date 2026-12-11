@@ -50,10 +50,10 @@ class ManagePropertiesView(PermissionRequiredMixin, RedirectView):
 
     def get_redirect_url(self, *args: Any, **kwargs: Any) -> str:
         """Return the first global property's page, or the empty page that offers to add one."""
-        property = Property.objects.filter(local=False).first()
-        if property is None:
+        prop = Property.objects.filter(local=False).first()
+        if prop is None:
             return reverse("lfs_manage_no_properties")
-        return reverse("lfs_manage_property", kwargs={"id": property.id})
+        return reverse("lfs_manage_property", kwargs={"id": prop.id})
 
 
 class PropertyNavigationMixin(BackToProductMixin):
@@ -87,16 +87,16 @@ class PropertyNavigationMixin(BackToProductMixin):
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
         """Extends context with navigation and Property."""
         ctx = super().get_context_data(**kwargs)
-        property = getattr(self, "object", None) or self.get_property()
+        prop = getattr(self, "object", None) or self.get_property()
 
         ctx.update(
             {
-                "property": property,
+                "property": prop,
                 "active_tab": self.tab_name,
-                "tabs": self._get_tabs(property),
+                "tabs": self._get_tabs(prop),
                 "back_to_product": self.back_to_product,
                 "next_query": self.with_next(""),
-                **self._get_navigation_context(property),
+                **self._get_navigation_context(prop),
             }
         )
         return ctx
@@ -107,11 +107,11 @@ class PropertyNavigationMixin(BackToProductMixin):
         params = {key: value for key, value in params.items() if value}
         return "?" + urlencode(params) if params else ""
 
-    def _get_tabs(self, property: Property) -> List[Tuple[str, str]]:
+    def _get_tabs(self, prop: Property) -> List[Tuple[str, str]]:
         """Returns the key and URL of each tab, keeping the search and the filter of the sidebar and ``next``."""
         suffix = self._list_query()
         return [
-            (key, self.with_next(reverse(url_name, kwargs={"id": property.pk}) + suffix))
+            (key, self.with_next(reverse(url_name, kwargs={"id": prop.pk}) + suffix))
             for key, url_name in [
                 ("data", "lfs_manage_property"),
                 ("property_groups", "lfs_manage_property_property_groups"),
@@ -119,10 +119,10 @@ class PropertyNavigationMixin(BackToProductMixin):
             ]
         ]
 
-    def _get_navigation_context(self, property: Property) -> Dict[str, Any]:
+    def _get_navigation_context(self, prop: Property) -> Dict[str, Any]:
         """Return the sidebar's properties, its search, its filter and the query string its links keep."""
         return {
-            "property": property,
+            "property": prop,
             "properties": self.get_properties_queryset(),
             "search_query": self.request.GET.get("q", ""),
             "show": self.request.GET.get("show", ""),
@@ -189,9 +189,9 @@ class PropertyDataView(PermissionRequiredMixin, PropertyNavigationMixin, UpdateV
 
     def _update_property_positions(self):
         """Updates position of properties."""
-        for i, property in enumerate(Property.objects.exclude(local=True)):
-            property.position = (i + 1) * 10
-            property.save()
+        for i, prop in enumerate(Property.objects.exclude(local=True)):
+            prop.position = (i + 1) * 10
+            prop.save()
 
 
 class PropertyCreateView(HtmxRedirectMixin, SuccessMessageMixin, PermissionRequiredMixin, CreateView):
@@ -217,9 +217,9 @@ class PropertyCreateView(HtmxRedirectMixin, SuccessMessageMixin, PermissionRequi
 
     def _update_property_positions(self):
         """Updates position of properties."""
-        for i, property in enumerate(Property.objects.exclude(local=True)):
-            property.position = (i + 1) * 10
-            property.save()
+        for i, prop in enumerate(Property.objects.exclude(local=True)):
+            prop.position = (i + 1) * 10
+            prop.save()
 
 
 class PropertyDeleteConfirmView(PermissionRequiredMixin, TemplateView):
@@ -255,9 +255,9 @@ class PropertyDeleteView(DirectDeleteMixin, SuccessMessageMixin, PermissionRequi
 
     def _update_property_positions(self):
         """Updates position of properties."""
-        for i, property in enumerate(Property.objects.exclude(local=True)):
-            property.position = (i + 1) * 10
-            property.save()
+        for i, prop in enumerate(Property.objects.exclude(local=True)):
+            prop.position = (i + 1) * 10
+            prop.save()
 
 
 class NoPropertiesView(PermissionRequiredMixin, TemplateView):
@@ -276,12 +276,12 @@ class OptionRow(TypedDict):
     removed: bool
 
 
-def _option_rows(property: Property, data: Optional[QueryDict]) -> List[OptionRow]:
+def _option_rows(prop: Property, data: Optional[QueryDict]) -> List[OptionRow]:
     """The options the Data tab shows: the stored ones, or, after a rejected save (``data``), the options as they were
     sent, with their names and prices, the marks to remove them and the new ones."""
     rows: List[OptionRow] = []
     removed = data.getlist("remove_option") if data is not None else []
-    for option in property.options.all():
+    for option in prop.options.all():
         row: OptionRow = {
             "id": option.pk,
             "name": option.name,
@@ -310,14 +310,14 @@ def _price(value: str) -> float:
         raise OptionsError(_("The price of an option must be a number.")) from None
 
 
-def _save_options(property: Property, data: QueryDict) -> None:
+def _save_options(prop: Property, data: QueryDict) -> None:
     """Store the options of a select field as sent with the Data tab: the name and price of each stored option
     (``option-<id>-name``, ``option-<id>-price``), the options to remove (``remove_option``) and the new ones
     (``new_option_name`` and ``new_option_price``, in pairs), which come last. Removing an option deletes the products'
     values that have it (listener of its ``pre_delete``), so it needs ``confirmed``. Raises ``OptionsError`` for an
     empty name, a price that is no number, an option of another property, new names and prices that do not pair up, or
     an unconfirmed removal."""
-    options = {option.pk: option for option in property.options.all()}
+    options = {option.pk: option for option in prop.options.all()}
     removed_values = data.getlist("remove_option")
     if not all(value.isdigit() and int(value) in options for value in removed_values):
         raise OptionsError(_("Unknown option."))
@@ -343,8 +343,8 @@ def _save_options(property: Property, data: QueryDict) -> None:
         if not name.strip():
             raise OptionsError(_("An option needs a name."))
         position += 10
-        PropertyOption.objects.create(property=property, name=name.strip(), price=_price(price), position=position)
-    for i, option in enumerate(property.options.all()):
+        PropertyOption.objects.create(property=prop, name=name.strip(), price=_price(price), position=position)
+    for i, option in enumerate(prop.options.all()):
         option.position = (i + 1) * 10
         option.save()
     invalidate_cache_group_id("global-properties-version")
@@ -361,19 +361,19 @@ class PropertyOptionsRemoveConfirmView(PermissionRequiredMixin, TemplateView):
     def get_context_data(self, **kwargs: Any) -> Dict[str, Any]:
         """The removed options with the numbers of products that have them."""
         ctx = super().get_context_data(**kwargs)
-        property = get_object_or_404(Property, pk=self.kwargs["id"])
-        options = property.options.filter(pk__in=[i for i in self.request.GET.getlist("option") if i.isdigit()])
+        prop = get_object_or_404(Property, pk=self.kwargs["id"])
+        options = prop.options.filter(pk__in=[i for i in self.request.GET.getlist("option") if i.isdigit()])
         items = [
             (
                 option.name,
-                ProductPropertyValue.objects.filter(property=property, value=str(option.pk))
+                ProductPropertyValue.objects.filter(property=prop, value=str(option.pk))
                 .values("product")
                 .distinct()
                 .count(),
             )
             for option in options
         ]
-        ctx.update({"mode": "options", "name": property.name, "items": items, "form_id": "property-form"})
+        ctx.update({"mode": "options", "name": prop.name, "items": items, "form_id": "property-form"})
         return ctx
 
 
@@ -394,14 +394,14 @@ class PropertyGroupsView(PermissionRequiredMixin, PropertyNavigationMixin, Templ
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
         """Adds the groups of the property and the other groups, found by the search, by name."""
         ctx = super().get_context_data(**kwargs)
-        property = ctx["property"]
+        prop = ctx["property"]
         search = self.request.GET.get("filter", "").strip()
-        offered = PropertyGroup.objects.exclude(properties=property).order_by("name", "pk")
+        offered = PropertyGroup.objects.exclude(properties=prop).order_by("name", "pk")
         if search:
             offered = offered.filter(name__icontains=search)
         ctx.update(
             {
-                "listed": property.groups.order_by("name", "pk"),
+                "listed": prop.groups.order_by("name", "pk"),
                 "offered": offered,
                 "filter": search,
                 "form_action": self.with_next(self.request.path + self._list_query()),
@@ -411,19 +411,19 @@ class PropertyGroupsView(PermissionRequiredMixin, PropertyNavigationMixin, Templ
 
     def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
         """Store the groups sent, then redirect to the tab, keeping the sidebar's search and filter and ``next``."""
-        property = self.get_property()
+        prop = self.get_property()
         try:
             group_ids = product_lists.parse_ids(request.POST.getlist("groups"))
-            _save_groups(property, group_ids, bool(request.POST.get("confirmed")))
+            _save_groups(prop, group_ids, bool(request.POST.get("confirmed")))
         except product_lists.InvalidIds as error:
             return HttpResponseBadRequest(str(error))
         messages.success(request, _("The property groups of the property have been saved."))
-        url = reverse("lfs_manage_property_property_groups", kwargs={"id": property.pk})
+        url = reverse("lfs_manage_property_property_groups", kwargs={"id": prop.pk})
         return HttpResponseRedirect(self.with_next(url + self._list_query()))
 
 
 @transaction.atomic
-def _save_groups(property: Property, group_ids: List[int], confirmed: bool) -> None:
+def _save_groups(prop: Property, group_ids: List[int], confirmed: bool) -> None:
     """Make the property belong to exactly the given groups; in a group it is added to, it comes last. Raises
     ``InvalidIds`` without changing anything for an unknown group, or when the property is removed from a group
     without ``confirmed`` (removing deletes the products' values for it in that group)."""
@@ -431,7 +431,7 @@ def _save_groups(property: Property, group_ids: List[int], confirmed: bool) -> N
     unknown = [i for i in group_ids if i not in known]
     if unknown:
         raise product_lists.InvalidIds(f"Unknown property groups: {unknown}")
-    stored = {gp.group_id: gp for gp in GroupsPropertiesRelation.objects.filter(property=property)}
+    stored = {gp.group_id: gp for gp in GroupsPropertiesRelation.objects.filter(property=prop)}
     removed = [gp for group_id, gp in stored.items() if group_id not in group_ids]
     if removed and not confirmed:
         raise product_lists.InvalidIds("Removing property groups must be confirmed")
@@ -441,7 +441,7 @@ def _save_groups(property: Property, group_ids: List[int], confirmed: bool) -> N
         if group_id not in stored:
             last = GroupsPropertiesRelation.objects.filter(group_id=group_id).aggregate(Max("position"))
             position = (last["position__max"] or 0) + 10
-            GroupsPropertiesRelation.objects.create(group_id=group_id, property=property, position=position)
+            GroupsPropertiesRelation.objects.create(group_id=group_id, property=prop, position=position)
 
 
 class PropertyGroupsRemoveConfirmView(PermissionRequiredMixin, TemplateView):
@@ -455,20 +455,18 @@ class PropertyGroupsRemoveConfirmView(PermissionRequiredMixin, TemplateView):
     def get_context_data(self, **kwargs: Any) -> Dict[str, Any]:
         """The removed groups with the numbers of the property's values in them."""
         ctx = super().get_context_data(**kwargs)
-        property = get_object_or_404(Property, pk=self.kwargs["id"])
+        prop = get_object_or_404(Property, pk=self.kwargs["id"])
         groups = (
-            property.groups.filter(pk__in=[i for i in self.request.GET.getlist("group") if i.isdigit()])
+            prop.groups.filter(pk__in=[i for i in self.request.GET.getlist("group") if i.isdigit()])
             .annotate(
-                product_count=Count(
-                    "property_values__product", distinct=True, filter=Q(property_values__property=property)
-                )
+                product_count=Count("property_values__product", distinct=True, filter=Q(property_values__property=prop))
             )
             .order_by("name")
         )
         ctx.update(
             {
                 "mode": "groups",
-                "name": property.name,
+                "name": prop.name,
                 "items": [(group.name, group.product_count) for group in groups],
             }
         )
@@ -491,15 +489,15 @@ class PropertyProductsView(PermissionRequiredMixin, LoadOnScrollMixin, PropertyN
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
         """Adds the page of products asked for by the ``page`` parameter."""
         ctx = super().get_context_data(**kwargs)
-        property = ctx["property"]
+        prop = ctx["property"]
         products = (
-            Product.objects.filter(property_groups__properties=property)
+            Product.objects.filter(property_groups__properties=prop)
             .distinct()
             .order_by("name", "pk")
             .prefetch_related(
                 Prefetch(
                     "property_groups",
-                    queryset=PropertyGroup.objects.filter(properties=property).order_by("name"),
+                    queryset=PropertyGroup.objects.filter(properties=prop).order_by("name"),
                     to_attr="groups_with_property",
                 )
             )

@@ -40,22 +40,22 @@ def products(amount=20):
     image_3.save()
 
     # Properties
-    property = Property(name="Color")
-    property.save()
+    prop = Property(name="Color")
+    prop.save()
 
-    property_option = PropertyOption(name="Yellow", property=property, price=1.0)
+    property_option = PropertyOption(name="Yellow", property=prop, price=1.0)
     property_option.save()
 
-    property_option = PropertyOption(name="Red", property=property, price=2.0)
+    property_option = PropertyOption(name="Red", property=prop, price=2.0)
     property_option.save()
 
-    property = Property(name="Size")
-    property.save()
+    prop = Property(name="Size")
+    prop.save()
 
-    property_option = PropertyOption(name="L", property=property, price=11.0)
+    property_option = PropertyOption(name="L", property=prop, price=11.0)
     property_option.save()
 
-    property_option = PropertyOption(name="M", property=property, price=12.0)
+    property_option = PropertyOption(name="M", property=prop, price=12.0)
     property_option.save()
 
     shop = lfs.core.utils.get_default_shop()

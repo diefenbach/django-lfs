@@ -34,11 +34,11 @@ class AddressManagement(object):
 
     """
 
-    def __init__(self, customer, address, type, data=None, initial=None):
+    def __init__(self, customer, address, address_type, data=None, initial=None):
         self.customer = customer
         self.address = address
         self.data = data
-        self.type = type
+        self.type = address_type
         self.initial = initial or self.get_address_as_dict()
 
     def get_address_as_dict(self):

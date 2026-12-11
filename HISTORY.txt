@@ -17,6 +17,10 @@ Changed
 * German mails greet the customer with "Sehr geehrte(r) <first name> <last name>," instead of "Sehr geehrte
   Frau/geehrter Herr <first name> <last name>," (order received, paid and sent mails, and the rating mail).
 * Vouchers: the form that creates vouchers says that a limit of 0 makes them unlimited.
+* Code: no variable or parameter is named like a Python builtin (``id``, ``min``, ``max``, ``object``, ``type``,
+  ``format``, ``property``) any more; ruff checks this. Code that calls the renamed functions with keywords, or
+  reverses ``lfs_calculate_price``, ``lfs_calculate_packing`` or ``lfs_my_order`` with ``id``, uses the new names
+  (see the upgrade notes) (#66).
 
 Fixed
 
