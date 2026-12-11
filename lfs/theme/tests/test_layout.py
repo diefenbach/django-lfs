@@ -3,6 +3,7 @@
 import re
 
 import pytest
+from django.contrib.auth.models import Permission
 from django.core.management import call_command
 from django.urls import reverse
 
@@ -66,6 +67,19 @@ def test_account_menu_holds_my_account_manage_and_logout_for_a_superuser(admin_c
         assert f'href="{reverse(name)}"' in menu
     _assert_logout_form(menu)
     assert 'class="management"' not in html
+
+
+def test_account_menu_holds_the_manage_link_for_a_shop_manager_who_is_no_superuser(client, django_user_model, shop):
+    """A manager with only the permission to manage the shop (as in the public demo) may open the management, so the
+    menu links to it; before, only superusers got the link."""
+    manager = django_user_model.objects.create_user("manager", "manager@example.com", "secret")
+    manager.user_permissions.add(Permission.objects.get(codename="manage_shop", content_type__app_label="core"))
+    client.force_login(manager)
+
+    menu = _account_menu(client.get(reverse("lfs_shop_view")).content.decode())
+
+    assert f'href="{reverse("lfs_manage_dashboard")}"' in menu
+    assert client.get(reverse("lfs_manage_dashboard")).status_code == 200
 
 
 def test_account_menu_has_no_manage_link_for_a_customer(client, django_user_model, shop):
