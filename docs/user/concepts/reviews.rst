@@ -25,8 +25,9 @@ Shop administrators can influence the way reviews are handled, e.g. whether
 reviews are moderated or which fields are required. See :ref:`settings
 <settings_reviews>` for more.
 
-When a review has been written, the shop sends two e-mails: a note to the shop's notification addresses, and a
-thank-you to the reviewer with a link to the product. The thank-you goes out only if the reviewer entered an e-mail
+When a review has been written, the shop sends two e-mails: a note to the shop's notification addresses (if reviews
+are moderated, with a link ``Approve review`` to the review in the management, where it is activated; the link
+itself changes nothing), and a thank-you to the reviewer with a link to the product. The thank-you goes out only if the reviewer entered an e-mail
 address or is logged in (then to the address of the account); if reviews are moderated, it says that the review
 appears after a check. It is sent from the shop's sender address.
 
