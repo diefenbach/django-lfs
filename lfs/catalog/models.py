@@ -1775,9 +1775,13 @@ class Product(models.Model):
         Returns the default variant, which is supposed to be displayed within
         the product view.
 
-        This is either the selected variant or the first active variant by its position (``variant_position``), then
-        its name, then its id. Variants often have no name of their own, so ordering by name alone (the model's
-        default) left the choice to the database. If the product has no active variants it is None.
+        This is either the selected variant or the first active variant that is deliverable (``is_deliverable``), by
+        its position (``variant_position``), then its name, then its id; if no active variant is deliverable, the
+        first active one. Variants often have no name of their own, so ordering by name alone (the model's default)
+        left the choice to the database. If the product has no active variants it is None.
+
+        The result is cached; saving a product clears the cache (``lfs.caching.listeners``), so the default follows
+        when an order or a manager changes a variant's stock.
         """
         cache_key = "%s-default-variant-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, self.id)
         default_variant = cache.get(cache_key)
@@ -1788,10 +1792,10 @@ class Product(models.Model):
         if self.default_variant is not None:
             default_variant = self.default_variant
         elif self.is_product_with_variants():
-            try:
-                default_variant = self.variants.filter(active=True).order_by("variant_position", "name", "id")[0]
-            except IndexError:
+            variants = list(self.variants.filter(active=True).order_by("variant_position", "name", "id"))
+            if not variants:
                 return None
+            default_variant = next((variant for variant in variants if variant.is_deliverable()), variants[0])
 
         cache.set(cache_key, default_variant)
         return default_variant
