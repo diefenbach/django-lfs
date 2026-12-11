@@ -36,10 +36,10 @@ Sending
     and is disabled when there are none:
 
     Test
-        The mails go **only** to the notification e-mail addresses of the shop; the orders stay due. On by default.
+        The mails go **only** to the notification e-mail addresses of the shop; the orders stay due. Off by default.
 
     Copy to the shop
-        The mails go to the customers, and a copy of each to the notification e-mail addresses.
+        The mails go to the customers, and a copy of each to the notification e-mail addresses. Off by default.
 
     While the mails go out, the button shows ``Sending…``. Afterwards the page shows the orders that got a mail, and
     the list of waiting orders without them, without loading the page again. Reloading the page sends nothing again.

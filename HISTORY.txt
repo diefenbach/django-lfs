@@ -12,6 +12,8 @@ Added
 
 Changed
 
+* Rating mails: the switches ``Test`` and ``Copy to the shop`` on the management page are off by default; before,
+  both were on.
 * German mails greet the customer with "Sehr geehrte(r) <first name> <last name>," instead of "Sehr geehrte
   Frau/geehrter Herr <first name> <last name>," (order received, paid and sent mails, and the rating mail).
 
