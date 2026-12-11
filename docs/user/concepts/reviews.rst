@@ -18,6 +18,10 @@ rating for a product is calculated automatically and displayed within the
 product view and the :ref:`average rating portlet
 <portlets_concepts_average_rating>`.
 
+The reviews of a product with variants belong to the product itself, not to its variants: the page of every
+variant shows all reviews of the product and its average rating, and a review written there is stored for the
+product. Rating mails link to the product as well.
+
 Logged in customers can review a product only once, anonymous customers just
 once in a session.
 

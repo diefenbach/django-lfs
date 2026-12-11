@@ -27,7 +27,7 @@ from lfs.catalog.models import (
     ProductPropertyValue,
     ProductsPropertiesRelation,
 )
-from lfs.catalog.settings import PRODUCT_WITH_VARIANTS
+from lfs.catalog.settings import CATEGORY_VARIANT_CHEAPEST_PRICES, CATEGORY_VARIANT_DEFAULT, PRODUCT_WITH_VARIANTS
 from lfs.catalog.settings import VARIANT as PRODUCT_VARIANT
 from lfs.catalog.settings import PROPERTY_VALUE_TYPE_VARIANT, PROPERTY_VALUE_TYPE_FILTER, PROPERTY_SELECT_FIELD
 from lfs.catalog.settings import (
@@ -772,6 +772,18 @@ def _property_columns(
     return properties
 
 
+def _undeliverable_default_variant(product: Product) -> Product | None:
+    """The chosen default variant if it is not deliverable while category pages show the default variant (``Default``,
+    which an unset category variant shows as, or ``Cheapest prices``, which shows its name, image and
+    deliverability): the shop then shows the product as not deliverable. Otherwise None."""
+    variant = product.default_variant
+    if product.category_variant not in (CATEGORY_VARIANT_DEFAULT, None, CATEGORY_VARIANT_CHEAPEST_PRICES):
+        return None
+    if variant is None or variant.is_deliverable():
+        return None
+    return variant
+
+
 class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView):
     """The variants tab of a product: its variants, the properties they vary by, and its local properties."""
 
@@ -1003,10 +1015,13 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
 
                     variant.save()
 
-            # default variant
+            # default variant; the radio "None" posts "": the shop shows the first deliverable variant
             dv = request.POST.get("default_variant")
             if dv in rows:
                 product.default_variant = rows[dv]
+                product.save()
+            elif dv == "":
+                product.default_variant = None
                 product.save()
 
             # update property values for variants
@@ -1136,6 +1151,7 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
             {
                 "variants": variants,
                 "default_variant_id": product.default_variant_id,
+                "undeliverable_default_variant": _undeliverable_default_variant(product),
                 "all_properties": props_dicts,
                 "local_properties": product.get_local_properties(),
                 "display_type_form": DisplayTypeForm(instance=product),
