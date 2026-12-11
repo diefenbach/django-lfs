@@ -4,6 +4,11 @@ HISTORY
 1.16.1 (unreleased)
 ===================
 
+Changed
+
+* German mails greet the customer with "Sehr geehrte(r) <first name> <last name>," instead of "Sehr geehrte
+  Frau/geehrter Herr <first name> <last name>," (order received, paid and sent mails, and the rating mail).
+
 Fixed
 
 * The rating mail greets the customer by name ("Dear <first name> <last name>,") like the shop's other mails.
