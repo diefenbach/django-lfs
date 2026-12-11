@@ -116,6 +116,7 @@ class ShopDefaultValuesForm(forms.ModelForm):
                 _("General"),
                 "price_calculator",
                 "delivery_time",
+                "shipping_costs_page",
                 css_class="lfs-form-section",
             ),
             Fieldset(
@@ -143,6 +144,7 @@ class ShopDefaultValuesForm(forms.ModelForm):
             "invoice_countries",
             "shipping_countries",
             "delivery_time",
+            "shipping_costs_page",
             "return_days",
             "return_fees",
             "return_method",
