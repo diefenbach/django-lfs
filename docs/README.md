@@ -55,6 +55,18 @@ marked `#, fuzzy`; remove the `fuzzy` flag once the translation fits again):
 bin/docs-update-po
 ```
 
+Two branches that both change a `.po` file (nearly every pull request adds a HISTORY entry, and so changes
+`release_notes.po`) would conflict line by line although their entries do not. `bin/setup` registers the merge driver
+`bin/po-merge` for all `.po` files (see `.gitattributes`): it merges them entry by entry, keeps the entries and
+translations of both sides, and stops with the usual conflict markers only when both sides translated the same entry
+differently. Without `bin/setup`, register it once per clone:
+
+```bash
+git config merge.po.driver "python3 bin/po-merge %O %A %B"
+```
+
+It works for local merges and rebases; GitHub's "Update branch" button does not use it.
+
 Build the German documentation (Sphinx compiles the `.mo` files on the way; they are not committed):
 
 ```bash
