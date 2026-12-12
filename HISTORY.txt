@@ -6,6 +6,13 @@ HISTORY
 
 Fixed
 
+* Saving the Order Numbers tab of the preferences no longer sets the last order number back to the value the page
+  showed when it was opened. Orders placed meanwhile got the same numbers again. The number now changes only when
+  the manager edits it, and only if no order was placed since the page was loaded; a number whose next order number
+  already belongs to an order is refused.
+* The Order Numbers tab refuses a format that cannot produce an order number (e.g. ``Order {}`` or ``%d-%d``) with
+  an error message. Before, it was saved and every checkout failed with a server error. A format stored before this
+  fix no longer breaks the checkout: the order gets the plain number and the error is logged.
 * The contact form's mail to the shop comes from the shop's sender address (``Shop.from_email``, as the other mails
   of LFS) and has the visitor's address as ``Reply-To``. Before, the visitor's address was the ``From``, so the
   shop's mail server or the receiver's SPF/DMARC check could reject or drop the mail, and the enquiry was lost

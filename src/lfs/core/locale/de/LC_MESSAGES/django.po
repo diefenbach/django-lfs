@@ -2536,6 +2536,29 @@ msgstr "Bestellnummern wurden gespeichert."
 msgid "Please correct the indicated errors."
 msgstr "Bitte korrigieren Sie die angezeigten Fehler."
 
+#: manage/shop/views.py
+msgid ""
+"The last order number has changed in the meantime, so nothing was saved. "
+"Please check it and save again."
+msgstr ""
+"Die letzte Bestellnummer hat sich inzwischen geändert, deshalb wurde nichts "
+"gespeichert. Bitte prüfen Sie sie und speichern Sie erneut."
+
+#: order_numbers/forms.py
+#, python-format
+msgid ""
+"This format cannot produce an order number. Use %d for the number, e.g. "
+"ACME-%04d."
+msgstr ""
+"Mit diesem Format lässt sich keine Bestellnummer bilden. Verwenden Sie %d "
+"für die Nummer, z. B. ACME-%04d."
+
+#: order_numbers/forms.py
+#, python-format
+msgid "The next order number would be %(number)s, which an order already has."
+msgstr ""
+"Die nächste Bestellnummer wäre %(number)s, die bereits eine Bestellung hat."
+
 #: manage/shop/views.py:252
 msgid "Units have been saved."
 msgstr "Einheiten wurden gespeichert."

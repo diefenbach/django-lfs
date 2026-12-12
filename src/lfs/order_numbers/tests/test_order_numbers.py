@@ -1,6 +1,7 @@
 """The default order number generator: unique numbers under concurrent checkouts, and the startup check for the
 generator path of the former package lfs-order-numbers."""
 
+import logging
 import threading
 
 import pytest
@@ -63,3 +64,16 @@ def test_concurrent_checkouts_get_distinct_numbers():
     assert errors == []
     assert sorted(numbers) == ["LFS-00001", "LFS-00002", "LFS-00003", "LFS-00004"]
     assert OrderNumberGenerator.objects.get(id="order_number").last == checkouts
+
+
+@pytest.mark.django_db
+def test_an_unusable_stored_format_falls_back_to_the_plain_number_and_logs_it(caplog):
+    """A format stored before the form validated it must not make every checkout fail."""
+    generator = OrderNumberGenerator.objects.create(id="order_number", last=7, format="Order {}")
+
+    with caplog.at_level(logging.ERROR, logger="lfs.order_numbers.models"):
+        number = generator.get_next()
+
+    assert number == 8
+    assert OrderNumberGenerator.objects.get(id="order_number").last == 8
+    assert "Order {}" in caplog.text and caplog.records[0].exc_info

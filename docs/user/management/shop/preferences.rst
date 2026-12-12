@@ -208,11 +208,15 @@ Order Numbers tab
    :alt: The Order Numbers tab of the preferences
 
 Last Order Number
-    The number of the last order. The next order gets this number plus one.
+    The number of the last order. The next order gets this number plus one. Saving changes this number only when you
+    edited it, so orders placed while the tab is open keep their numbers. If an order was placed after you opened the
+    tab, a changed number is not saved and you are asked to check it again. A number is refused if the next order
+    number it gives already belongs to an order; to start again at 1, e.g. in a new year, change the format as well
+    (``2027-%05d``).
 
 Format
     The format of the order number. ``%d`` stands for the number, ``%04d`` for the number with at least four
-    digits, e.g. ``ACME-%04d`` gives ``ACME-0001``.
+    digits, e.g. ``ACME-%04d`` gives ``ACME-0001``. A format without exactly one such placeholder is refused.
 
 .. index:: SEO
 
