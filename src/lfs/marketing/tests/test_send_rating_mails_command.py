@@ -1,5 +1,6 @@
 """The command lfs_send_rating_mails, which a daily cron job runs: it sends the due rating mails as the button on the
-management's rating mails page does, and with --dry-run only says how many are due."""
+management's rating mails page does, without a copy to the shop unless --bcc is given, and with --dry-run only says
+how many are due."""
 
 import datetime
 
@@ -46,16 +47,24 @@ def run(*args: str) -> str:
     return out.getvalue()
 
 
-def test_sends_the_due_mails_with_a_copy_to_the_shop_and_marks_the_orders():
+def test_sends_the_due_mails_without_a_copy_to_the_shop_and_marks_the_orders():
     due = closed("due@example.com", days_ago=20)
     closed("soon@example.com", days_ago=3)
     closed("old@example.com", days_ago=61)
 
     out = run()
 
-    assert [(m.to, m.bcc) for m in mail.outbox] == [(["due@example.com"], ["owner@example.com"])]
+    assert [(m.to, m.bcc) for m in mail.outbox] == [(["due@example.com"], [])]
     assert list(OrderRatingMail.objects.values_list("order_id", flat=True)) == [due.pk]
     assert "Sent 1 rating mails" in out
+
+
+def test_with_bcc_sends_a_copy_to_the_shops_notification_addresses():
+    closed("due@example.com", days_ago=20)
+
+    run("--bcc")
+
+    assert [(m.to, m.bcc) for m in mail.outbox] == [(["due@example.com"], ["owner@example.com"])]
 
 
 def test_a_second_run_sends_nothing_again():
