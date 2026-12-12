@@ -292,7 +292,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelector('#lfs-support-chat .lsc-toggle')?.click();
     });
 
-    // "Cookie settings" link of the optional lfs_cookie_consent add-on.
+    // "Cookie settings" link, shown when the shop asks for consent (lfs.cookie_consent).
     document.querySelector('.cookie-settings-link')?.addEventListener('click', (event) => {
         event.preventDefault();
         window.showCookieSettings?.();
@@ -368,11 +368,4 @@ document.addEventListener('DOMContentLoaded', () => {
         trail.addEventListener('scroll', markCut, { passive: true });
         window.addEventListener('resize', markCut);
     }
-
-    // Escape closes the cookie settings dialog like its cancel button does; lfs_cookie_consent's script binds no keys.
-    document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && document.querySelector('#lcc-cookie-modal.lcc-show')) {
-            document.querySelector('#lcc-close-modal')?.click();
-        }
-    });
 });

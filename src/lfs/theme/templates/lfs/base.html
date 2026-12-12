@@ -1,4 +1,5 @@
-{% load i18n lfs_tags lfs_portlets_tags static lfs_theme_tags %}<!doctype html>
+{% load i18n lfs_tags lfs_portlets_tags static lfs_theme_tags lfs_cookie_consent_tags %}<!doctype html>
+{% cookie_consent_needed as consent_needed %}
 {% get_current_language as LANGUAGE_CODE %}
 <html lang="{{ LANGUAGE_CODE }}">
 <head>
@@ -20,7 +21,7 @@
     <link rel="preload" as="font" type="font/woff2" crossorigin
           href="{% static 'lfs_theme/vendor/bootstrap-icons/fonts/bootstrap-icons.woff2' %}?e34853135f9e39acf64315236852cd5a">
     {# Before the theme's CSS, which restyles the cookie banner and dialog. #}
-    {% addon_include "lfs_cookie_consent" "lfs_theme/addons/cookie_consent_head.html" %}
+    {% if consent_needed %}<link rel="stylesheet" href="{% static 'lfs_cookie_consent/lfs_cookie_consent.css' %}">{% endif %}
     <link rel="stylesheet" href="{% static 'lfs_theme/css/lfs_theme.css' %}">
     {% addon_include "lfs_gtm" "lfs_theme/addons/gtm/gtm_script.html" %}
 
@@ -30,7 +31,9 @@
 </head>
 <body class="{% block section %}lfs{% endblock %}">
 {% addon_include "lfs_gtm" "lfs_theme/addons/gtm/gtm_noscript.html" %}
-{% addon_include "lfs_cookie_consent" "lfs_theme/addons/cookie_consent_body.html" %}
+{# Only when something needs consent (an add-on's lfs_consent or LFS_COOKIE_CONSENT); see lfs.cookie_consent. #}
+{% cookie_banner %}
+{% cookie_modal %}
 {% lfs_slots_information %}
 
 <a class="visually-hidden-focusable" href="#content">{% trans 'Skip to content' %}</a>
@@ -183,7 +186,7 @@
             {% for action in actions %}
                 <a href="{{ action.link }}">{{ action.title }}</a>
             {% endfor %}
-            {% addon_include "lfs_cookie_consent" "lfs_theme/addons/cookie_consent_link.html" %}
+            {% if consent_needed %}<a href="#" class="cookie-settings-link">{% trans 'Cookie settings' %}</a>{% endif %}
         </nav>
         <p class="powered-by text-end">{% trans 'Powered by' %} <a href="https://django-lfs.com/">LFS</a>{% if LFS_SHOW_GITHUB_STAR %} · <a href="https://github.com/diefenbach/django-lfs"><i class="bi bi-star" aria-hidden="true"></i> {% trans 'Star on GitHub' %}</a>{% endif %}{% if LFS_SHOW_BUG_REPORT_LINK %} · {% trans 'Found a bug?' %} <a href="https://github.com/diefenbach/django-lfs/issues">{% trans 'Report it on GitHub' %}</a>{% endif %}</p>
     </div>
@@ -194,7 +197,7 @@
 <script defer src="{% static 'lfs_theme/js/main.js' %}"></script>
 <script defer src="{% static 'lfs_theme/js/product_list.js' %}"></script>
 <script defer src="{% static 'lfs_theme/js/portlets.js' %}"></script>
-{% addon_include "lfs_cookie_consent" "lfs_theme/addons/cookie_consent_scripts.html" %}
+{% if consent_needed %}<script defer src="{% static 'lfs_cookie_consent/lfs_cookie_consent.js' %}"></script>{% endif %}
 {% addon_include "lfs_gtm" "lfs_theme/addons/gtm/consent_script.html" %}
 {% addon_include "lfs_support_chat" "lfs_theme/addons/support_chat.html" %}
 {% block scripts %}{% endblock %}

@@ -6756,3 +6756,63 @@ msgstr ""
 
 #~ msgid "No tiles shown here."
 #~ msgstr "Hier werden keine Kacheln angezeigt."
+
+#: cookie_consent/apps.py:11
+msgid "Cookie consent"
+msgstr "Cookie-Zustimmung"
+
+#: cookie_consent/templates/lfs_cookie_consent/cookie_banner.html:17 theme/templates/lfs_cookie_consent/cookie_banner.html:9
+msgid "Accept all"
+msgstr "Alle akzeptieren"
+
+#: cookie_consent/templates/lfs_cookie_consent/cookie_banner.html:20 theme/templates/lfs_cookie_consent/cookie_banner.html:10
+msgid "Decline all"
+msgstr "Alle ablehnen"
+
+#: cookie_consent/templates/lfs_cookie_consent/cookie_banner_text.html:1
+msgid "This website uses cookies."
+msgstr "Diese Website verwendet Cookies."
+
+#: cookie_consent/templates/lfs_cookie_consent/cookie_banner_text.html:2
+msgid "Technically necessary cookies are always set."
+msgstr "Technisch notwendige Cookies werden immer gesetzt."
+
+#: cookie_consent/templates/lfs_cookie_consent/cookie_banner_text.html:4
+msgid "With your consent, we also use cookies to measure how our website is used or to evaluate our advertising. You can decline them, and you can change your choice at any time with \"Cookie settings\" at the bottom of the page."
+msgstr "Mit Ihrer Zustimmung verwenden wir außerdem Cookies, um die Nutzung unserer Website zu messen oder unsere Werbung auszuwerten. Sie können diese ablehnen und Ihre Auswahl jederzeit über „Cookie-Einstellungen“ unten auf der Seite ändern."
+
+#: cookie_consent/templates/lfs_cookie_consent/cookie_modal.html:3 theme/templates/lfs_cookie_consent/cookie_modal.html:4
+msgid "Cookie settings"
+msgstr "Cookie-Einstellungen"
+
+#: cookie_consent/templates/lfs_cookie_consent/cookie_modal.html:6 theme/templates/lfs_cookie_consent/cookie_modal.html:10
+msgid "Save selection"
+msgstr "Auswahl speichern"
+
+#: cookie_consent/templates/lfs_cookie_consent/cookie_categories.html:5
+msgid "Choose which cookies you allow:"
+msgstr "Wählen Sie, welche Cookies Sie zulassen:"
+
+#: cookie_consent/templates/lfs_cookie_consent/cookie_categories.html:9
+msgid "Technically necessary"
+msgstr "Technisch notwendig"
+
+#: cookie_consent/templates/lfs_cookie_consent/cookie_categories.html:10
+msgid "Required for the website to work"
+msgstr "Erforderlich, damit die Website funktioniert"
+
+#: cookie_consent/templates/lfs_cookie_consent/cookie_categories.html:20
+msgid "Analytics and statistics"
+msgstr "Analyse und Statistik"
+
+#: cookie_consent/templates/lfs_cookie_consent/cookie_categories.html:21
+msgid "Measure how the website is used, to improve it"
+msgstr "Messen, wie die Website genutzt wird, um sie zu verbessern"
+
+#: cookie_consent/templates/lfs_cookie_consent/cookie_categories.html:32
+msgid "Advertising and marketing"
+msgstr "Werbung und Marketing"
+
+#: cookie_consent/templates/lfs_cookie_consent/cookie_categories.html:33
+msgid "Measure the success of our advertising"
+msgstr "Den Erfolg unserer Werbung messen"

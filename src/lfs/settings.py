@@ -40,6 +40,7 @@ LFS_APPS = [
     "lfs.cart",
     "lfs.catalog",
     "lfs.checkout",
+    "lfs.cookie_consent",
     "lfs.core",
     "lfs.criteria",
     "lfs.customer",
@@ -147,6 +148,7 @@ DEFAULTS: dict[str, Any] = {
     "LFS_SEND_ORDER_MAIL_ON_CHECKOUT": True,
     "LFS_PAYMENT_METHOD_PROCESSORS": [],
     # Shop
+    "LFS_COOKIE_CONSENT": False,
     "LFS_CURRENCY": "EUR",
     "LFS_IS_LOCAL": False,
     "LFS_SITEMAPS": {},

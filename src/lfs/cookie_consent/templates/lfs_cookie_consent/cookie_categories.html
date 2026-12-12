@@ -1,0 +1,39 @@
+{% load i18n %}{% comment %}
+The categories of the settings dialog, for the add-on's and the theme's dialog. providers maps each offered category
+(analytics, advertising) to the names of its declared providers. The toggles' ids are what lfs_cookie_consent.js reads.
+{% endcomment %}
+<p>{% trans "Choose which cookies you allow:" %}</p>
+
+<div class="lcc-toggle-row">
+    <div>
+        <strong>{% trans "Technically necessary" %}</strong><br>
+        <small>{% trans "Required for the website to work" %}</small>
+    </div>
+    <div class="lcc-toggle lcc-active lcc-disabled">
+        <div class="lcc-toggle-slider"></div>
+    </div>
+</div>
+
+{% if "analytics" in providers %}
+<div class="lcc-toggle-row">
+    <div>
+        <strong>{% trans "Analytics and statistics" %}</strong><br>
+        <small>{% trans "Measure how the website is used, to improve it" %}{% if providers.analytics %}: {{ providers.analytics|join:", " }}{% endif %}</small>
+    </div>
+    <div id="lcc-analytics-toggle" class="lcc-toggle">
+        <div class="lcc-toggle-slider"></div>
+    </div>
+</div>
+{% endif %}
+
+{% if "advertising" in providers %}
+<div class="lcc-toggle-row">
+    <div>
+        <strong>{% trans "Advertising and marketing" %}</strong><br>
+        <small>{% trans "Measure the success of our advertising" %}{% if providers.advertising %}: {{ providers.advertising|join:", " }}{% endif %}</small>
+    </div>
+    <div id="lcc-advertising-toggle" class="lcc-toggle">
+        <div class="lcc-toggle-slider"></div>
+    </div>
+</div>
+{% endif %}

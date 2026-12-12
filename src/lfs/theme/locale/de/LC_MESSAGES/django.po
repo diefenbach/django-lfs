@@ -1939,3 +1939,23 @@ msgstr "Topseller"
 
 #~ msgid "Payment and shipping"
 #~ msgstr "Zahlung und Versand"
+
+#: theme/templates/lfs_cookie_consent/cookie_banner.html:9
+msgid "Accept all"
+msgstr "Alle akzeptieren"
+
+#: theme/templates/lfs_cookie_consent/cookie_banner.html:10
+msgid "Decline all"
+msgstr "Alle ablehnen"
+
+#: theme/templates/lfs_cookie_consent/cookie_banner.html:11
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: theme/templates/lfs_cookie_consent/cookie_modal.html:9
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: theme/templates/lfs_cookie_consent/cookie_modal.html:10
+msgid "Save selection"
+msgstr "Auswahl speichern"

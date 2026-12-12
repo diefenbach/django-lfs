@@ -1,43 +1,13 @@
-{# card look like the portlets, theme buttons; ids and lcc-* state classes stay, lfs_cookie_consent.js uses them #}
+{% load i18n %}{# card look like the portlets, theme buttons; ids and lcc-* state classes stay, lfs_cookie_consent.js uses them #}
 <div id="lcc-cookie-modal" class="lcc-cookie-modal" role="dialog" aria-modal="true" aria-labelledby="lcc-modal-title">
     <div class="lcc-modal-content">
-        <h2 class="lcc-modal-header" id="lcc-modal-title">Cookie-Einstellungen</h2>
+        <h2 class="lcc-modal-header" id="lcc-modal-title">{% trans "Cookie settings" %}</h2>
         <div class="lcc-modal-body">
-            <p>Wählen Sie, welche Cookies Sie zulassen möchten:</p>
-
-            <div class="lcc-toggle-row">
-                <div>
-                    <strong>Technisch notwendig</strong><br>
-                    <small>Erforderlich für Website-Funktionen</small>
-                </div>
-                <div class="lcc-toggle lcc-active lcc-disabled">
-                    <div class="lcc-toggle-slider"></div>
-                </div>
-            </div>
-
-            <div class="lcc-toggle-row">
-                <div>
-                    <strong>Analyse & Statistik</strong><br>
-                    <small>Google Analytics zur Website-Verbesserung</small>
-                </div>
-                <div id="lcc-analytics-toggle" class="lcc-toggle">
-                    <div class="lcc-toggle-slider"></div>
-                </div>
-            </div>
-
-            <div class="lcc-toggle-row">
-                <div>
-                    <strong>Werbung & Marketing</strong><br>
-                    <small>Google Ads für das Messen unserer Kampagnen</small>
-                </div>
-                <div id="lcc-advertising-toggle" class="lcc-toggle">
-                    <div class="lcc-toggle-slider"></div>
-                </div>
-            </div>
+            {% include "lfs_cookie_consent/cookie_categories.html" %}
         </div>
         <div class="lcc-modal-buttons">
-            <button type="button" id="lcc-close-modal" class="btn btn-outline-primary">Abbrechen</button>
-            <button type="button" id="lcc-save-settings" class="btn btn-primary">Auswahl speichern</button>
+            <button type="button" id="lcc-close-modal" class="btn btn-outline-primary">{% trans "Cancel" %}</button>
+            <button type="button" id="lcc-save-settings" class="btn btn-primary">{% trans "Save selection" %}</button>
         </div>
     </div>
 </div>
