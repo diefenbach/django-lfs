@@ -7,6 +7,16 @@ Upgrade notes
 This page describes the changes you should know about when upgrading LFS to a newer version. The full list of
 changes is in the :doc:`release_notes`.
 
+Upgrading from 1.17 to 1.18.0
+=============================
+
+#. ``lfs.settings`` provides the Django settings every LFS project needs as named constants:
+   ``LFS_AUTHENTICATION_BACKENDS``, ``LFS_CONTEXT_PROCESSORS``, ``LFS_STATICFILES_FINDERS``,
+   ``LFS_DEFAULT_AUTO_FIELD``, ``LFS_CRISPY_ALLOWED_TEMPLATE_PACKS``, ``LFS_CRISPY_TEMPLATE_PACK``,
+   ``LFS_REVIEWS_MODELS`` and ``LFS_REVIEWS_IS_REVIEWABLE``. A project may import them instead of keeping its own
+   copies, for example ``AUTHENTICATION_BACKENDS = LFS_AUTHENTICATION_BACKENDS``, as :doc:`installation` shows. This
+   is optional: settings with the values written out keep working.
+
 Upgrading from 1.16.0 to 1.17.0
 ===============================
 

@@ -71,12 +71,22 @@ Add LFS to an existing Django project
         # LFS add-ons and your own apps
     ]
 
-#. Add the settings LFS relies on::
+#. Add the settings LFS relies on. ``lfs.settings`` provides the values that are the same in every LFS project as
+   named constants, so you import them instead of copying them; paths, URLs and ``SITE_ID`` stay your own::
 
-    AUTHENTICATION_BACKENDS = [
-        "lfs.customer.auth.EmailBackend",
-        "django.contrib.auth.backends.ModelBackend",
-    ]
+    from lfs.settings import (
+        LFS_AUTHENTICATION_BACKENDS,
+        LFS_CONTEXT_PROCESSORS,
+        LFS_CRISPY_ALLOWED_TEMPLATE_PACKS,
+        LFS_CRISPY_TEMPLATE_PACK,
+        LFS_DEFAULT_AUTO_FIELD,
+        LFS_REVIEWS_IS_REVIEWABLE,
+        LFS_REVIEWS_MODELS,
+        LFS_STATICFILES_FINDERS,
+    )
+
+    # Customers log in with their e-mail address.
+    AUTHENTICATION_BACKENDS = LFS_AUTHENTICATION_BACKENDS
     LOGIN_URL = "/login/"
     LOGIN_REDIRECT_URL = "/manage/dashboard/"
 
@@ -84,29 +94,25 @@ Add LFS to an existing Django project
 
     # LFS's migrations use AutoField ids; with BigAutoField (the default of startproject) Django would want to
     # change every LFS table.
-    DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
+    DEFAULT_AUTO_FIELD = LFS_DEFAULT_AUTO_FIELD
 
-    STATICFILES_FINDERS = [
-        "django.contrib.staticfiles.finders.FileSystemFinder",
-        "django.contrib.staticfiles.finders.AppDirectoriesFinder",
-        "compressor.finders.CompressorFinder",
-    ]
+    STATICFILES_FINDERS = LFS_STATICFILES_FINDERS
     STATIC_ROOT = BASE_DIR / "static"
     MEDIA_URL = "media/"
     MEDIA_ROOT = BASE_DIR / "media"
 
-    CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
-    CRISPY_TEMPLATE_PACK = "bootstrap5"
+    CRISPY_ALLOWED_TEMPLATE_PACKS = LFS_CRISPY_ALLOWED_TEMPLATE_PACKS
+    CRISPY_TEMPLATE_PACK = LFS_CRISPY_TEMPLATE_PACK
 
     # Without it, django-reviews lets no one review products.
-    REVIEWS_MODELS = ["catalog.product"]
+    REVIEWS_MODELS = LFS_REVIEWS_MODELS
     # Only active products can be reviewed.
-    REVIEWS_IS_REVIEWABLE = "lfs.catalog.utils.is_reviewable"
+    REVIEWS_IS_REVIEWABLE = LFS_REVIEWS_IS_REVIEWABLE
 
-   Also add the context processor ``lfs.core.context_processors.main`` to ``TEMPLATES``. The shop and the
-   management interface show their notices ("You have been logged in.", ...) with Django's messages framework, so keep
-   ``django.contrib.messages.middleware.MessageMiddleware`` in ``MIDDLEWARE`` and its context processor, as
-   ``startproject`` sets them up::
+   ``LFS_CONTEXT_PROCESSORS`` contains the context processors of Django (request, auth, messages) and LFS's own
+   (``lfs.core.context_processors.main``). The shop and the management interface show their notices ("You have been
+   logged in.", ...) with Django's messages framework, so keep ``django.contrib.messages.middleware.MessageMiddleware``
+   in ``MIDDLEWARE``, as ``startproject`` sets it up::
 
     TEMPLATES = [
         {
@@ -114,16 +120,13 @@ Add LFS to an existing Django project
             "DIRS": [],
             "APP_DIRS": True,
             "OPTIONS": {
-                "context_processors": [
-                    "django.template.context_processors.debug",
-                    "django.template.context_processors.request",
-                    "django.contrib.auth.context_processors.auth",
-                    "django.contrib.messages.context_processors.messages",
-                    "lfs.core.context_processors.main",
-                ],
+                "context_processors": LFS_CONTEXT_PROCESSORS,
             },
         },
     ]
+
+   To add a value of your own, extend the constant instead of changing it, for example
+   ``"context_processors": [*LFS_CONTEXT_PROCESSORS, "myshop.context_processors.extra"]``.
 
    LFS has defaults for its own settings (price calculators, units, criteria, ...), so you only set those you want
    to change, for example ``LFS_CURRENCY = "EUR"``; see :doc:`/developer/settings`.
