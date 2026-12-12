@@ -1,7 +1,7 @@
 import json
 
 from django.apps import apps
-from django.conf import settings
+from lfs.settings import lfs_setting
 from django.core.paginator import EmptyPage
 from django.core.paginator import InvalidPage
 from django.core.paginator import Paginator
@@ -131,7 +131,7 @@ def search(request: HttpRequest, template_name: str = "lfs/search/search_results
     if sorting:
         products = products.order_by(sorting)
     else:
-        products = order_by_relevance(products, q, getattr(settings, "LFS_PRODUCTS_SORTING", "effective_price"))
+        products = order_by_relevance(products, q, lfs_setting("LFS_PRODUCTS_SORTING"))
 
     # A page holds as many products as a category of the shop's format.
     shop = get_default_shop(request)

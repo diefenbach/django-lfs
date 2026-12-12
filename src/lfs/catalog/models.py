@@ -2172,7 +2172,7 @@ class Product(models.Model):
             quantity = 1 if quantity <= 0 else quantity
 
         type_of_quantity_field = self.get_type_of_quantity_field()
-        if type_of_quantity_field == QUANTITY_FIELD_INTEGER or getattr(settings, "LFS_FORCE_INTEGER_QUANTITY", False):
+        if type_of_quantity_field == QUANTITY_FIELD_INTEGER or lfs_setting("LFS_FORCE_INTEGER_QUANTITY"):
             quantity = int(quantity)
 
         return quantity

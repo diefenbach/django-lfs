@@ -505,6 +505,19 @@ class TestDeletingFiles:
 
         assert not any(os.path.exists(f) for f in files)
 
+    def test_a_shop_that_keeps_images_keeps_the_files_of_a_deleted_image(self, settings):
+        settings.LFS_DELETE_IMAGES = False
+        data = io.BytesIO()
+        PILImage.new("RGB", (500, 500), "red").save(data, "JPEG")
+        image = Image(title="Photo")
+        image.image.save("photo.jpg", ContentFile(data.getvalue()))
+        base, ext = os.path.splitext(image.image.path)
+        files = [image.image.path] + [f"{base}.{w}x{h}{ext}" for w, h in THUMBNAIL_SIZES]
+
+        image.delete()
+
+        assert all(os.path.exists(f) for f in files)
+
     def test_deleting_the_image_file_skips_a_thumbnail_that_is_already_gone(self):
         data = io.BytesIO()
         PILImage.new("RGB", (500, 500), "red").save(data, "JPEG")

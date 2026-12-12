@@ -119,6 +119,31 @@ DEFAULTS: dict[str, Any] = {
     # Checkout and registration
     "LFS_ONE_PAGE_CHECKOUT_FORM": "lfs.checkout.forms.OnePageCheckoutForm",
     "LFS_REGISTER_FORM": "lfs.customer.forms.RegisterForm",
+    # Catalog
+    "CATEGORY_TEMPLATES": [
+        {
+            "file": "lfs/catalog/categories/product/default.html",
+            "image": "/media/lfs/icons/product_default.png",
+            "name": _("Category with products"),
+        },
+        {
+            "file": "lfs/catalog/categories/category/default.html",
+            "image": "/media/lfs/icons/category_square.png",
+            "name": _("Category with subcategories"),
+        },
+    ],
+    "PRODUCT_TEMPLATES": [
+        {
+            "file": "lfs/catalog/products/product_inline.html",
+            "image": "/media/lfs/icons/product_default.png",
+            "name": _("Default"),
+        },
+    ],
+    "LFS_THUMBNAIL_SIZES": ((60, 60), (100, 100), (200, 200), (300, 300), (400, 400), (600, 600)),
+    "LFS_DELETE_FILES": True,
+    "LFS_DELETE_IMAGES": True,
+    "LFS_FORCE_INTEGER_QUANTITY": False,
+    "LFS_PRODUCTS_SORTING": "effective_price",
     # Plug-ins and the rest
     "LFS_AFTER_ADD_TO_CART": "lfs_added_to_cart",
     "LFS_DOCS": "https://docs.django-lfs.com/",

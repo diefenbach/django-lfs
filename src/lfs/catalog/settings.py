@@ -2,6 +2,8 @@ from django.conf import settings
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import pgettext_lazy
 
+from lfs.settings import lfs_setting, settings_module_getattr
+
 QUANTITY_FIELD_INTEGER = 0
 QUANTITY_FIELD_DECIMAL_1 = 1
 QUANTITY_FIELD_DECIMAL_2 = 2
@@ -133,38 +135,18 @@ CAT_CATEGORY_PATH = "lfs/catalog/categories/category"  # category with subcatego
 PRODUCT_PATH = "lfs/catalog/products"  # product templates
 IMAGES_PATH = "/media/lfs/icons"  # Path to template preview images
 
-# Template configuration for category display
-CATEGORY_TEMPLATES = [
-    {
-        "file": "%s/%s" % (CAT_PRODUCT_PATH, "default.html"),
-        "image": IMAGES_PATH + "/product_default.png",
-        "name": _("Category with products"),
-    },
-    {
-        "file": "%s/%s" % (CAT_CATEGORY_PATH, "default.html"),
-        "image": IMAGES_PATH + "/category_square.png",
-        "name": _("Category with subcategories"),
-    },
-]
+# The templates offered for categories and products, and the thumbnail sizes of images. They are read once, when
+# this module is imported, from the settings CATEGORY_TEMPLATES, PRODUCT_TEMPLATES and LFS_THUMBNAIL_SIZES: the
+# models build their field choices and image fields from them when they are defined.
+CATEGORY_TEMPLATES = lfs_setting("CATEGORY_TEMPLATES")
+PRODUCT_TEMPLATES = lfs_setting("PRODUCT_TEMPLATES")
+THUMBNAIL_SIZES = lfs_setting("LFS_THUMBNAIL_SIZES")
 
-CATEGORY_TEMPLATES = getattr(settings, "CATEGORY_TEMPLATES", CATEGORY_TEMPLATES)
-
-# Template configuration for product display
-PRODUCT_TEMPLATES = [
-    {
-        "file": "%s/%s" % (PRODUCT_PATH, "product_inline.html"),
-        "image": IMAGES_PATH + "/product_default.png",
-        "name": _("Default"),
-    },
-]
-
-PRODUCT_TEMPLATES = getattr(settings, "PRODUCT_TEMPLATES", PRODUCT_TEMPLATES)
-
-THUMBNAIL_SIZES = getattr(
-    settings, "LFS_THUMBNAIL_SIZES", ((60, 60), (100, 100), (200, 200), (300, 300), (400, 400), (600, 600))
+# The former names of the settings LFS_DELETE_FILES and LFS_DELETE_IMAGES; each access reads the setting anew.
+__getattr__ = settings_module_getattr(
+    __name__, {"DELETE_FILES": "LFS_DELETE_FILES", "DELETE_IMAGES": "LFS_DELETE_IMAGES"}
 )
-DELETE_FILES = getattr(settings, "LFS_DELETE_FILES", True)
-DELETE_IMAGES = getattr(settings, "LFS_DELETE_IMAGES", True)
+
 if getattr(settings, "SOLR_ENABLED", False):
     SORTING_MAP = (
         {"default": "effective_price", "ftx": "price asc", "title": _("Price ascending")},
