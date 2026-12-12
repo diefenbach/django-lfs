@@ -1,6 +1,15 @@
 HISTORY
 =======
 
+1.18.0 (unreleased)
+===================
+
+Added
+
+* Management command ``lfs_seed``: fills a shop that ``lfs_init`` has just set up with demo data, a small clothing
+  shop with products, variants, drawn pictures, a voucher, reviews and orders of the last months. It creates no user
+  and refuses to run without a shop or when the catalog already has products.
+
 1.17.1 (2026-12-11)
 ===================
 
