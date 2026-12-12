@@ -26,8 +26,8 @@ Added
   (``lfs_cookie_consent_tags``), templates and static files. Its texts are translated, and its settings dialog lists
   the providers that need consent under their category.
 * Add-ons declare what they need consent for on their app configuration (``lfs_consent``); the setting
-  ``LFS_COOKIE_CONSENT`` asks for consent for a shop's own scripts. A system check warns when the former add-on
-  ``lfs_cookie_consent`` is still installed.
+  ``LFS_COOKIE_CONSENT`` asks for consent for a shop's own scripts. While the former add-on ``lfs_cookie_consent``
+  is still installed, Django refuses to start with the error ``lfs.cookie_consent.E002``.
 
 Changed
 
