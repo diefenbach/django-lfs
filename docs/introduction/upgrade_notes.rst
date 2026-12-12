@@ -35,6 +35,16 @@ Upgrading from 1.17 to 1.18.0
    ``INSTALLED_APPS`` or ``"compressor.finders.CompressorFinder"`` in ``STATICFILES_FINDERS``, remove both, and any
    ``COMPRESS_*`` settings; otherwise Django fails at start with ``ModuleNotFoundError: No module named
    'compressor'``. A shop whose own templates use ``{% compress %}`` keeps both and installs django-compressor itself.
+#. The cookie consent banner is part of LFS now (``lfs.cookie_consent``, in ``LFS_APPS``); see
+   :doc:`/developer/cookie_consent`. Remove ``"lfs_cookie_consent"`` from ``INSTALLED_APPS`` and lfs-cookie-consent
+   from your requirements; while it is installed, the system check ``lfs.cookie_consent.W001`` warns. With the
+   default theme, remove the lines for the banner from your templates if you added any: the theme includes the
+   banner, its stylesheet and script itself. A theme with its own ``lfs/base.html`` keeps them; the tag library,
+   tag names, templates and static paths are the same as in the add-on.
+#. The banner now appears only when something needs consent: an installed app that declares it, or the new setting
+   ``LFS_COOKIE_CONSENT = True``. lfs-gtm declares its need from its next release on; update it together with LFS.
+   Until then, or for tracking scripts of your own, set ``LFS_COOKIE_CONSENT = True``, or the banner disappears and
+   your tracking gets no consent.
 
 Upgrading from 1.16.0 to 1.17.0
 ===============================

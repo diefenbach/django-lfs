@@ -1,0 +1,107 @@
+.. index:: Cookie consent
+
+.. _cookie_consent:
+
+==============
+Cookie consent
+==============
+
+LFS asks visitors for their consent to analytics and advertising cookies with a banner and a settings dialog
+(``lfs.cookie_consent``, part of ``LFS_APPS``). The choice is stored in the cookie ``cookie-consent``, and scripts
+learn it from the browser event ``lfs:consent-changed``. The banner loads no tracking itself.
+
+When the banner is shown
+========================
+
+A shop that only sets the cookies it needs (session, CSRF) needs no consent, so LFS shows no banner, no
+dialog and no "Cookie settings" link by default. They appear when
+
+* an installed app declares a provider that needs consent (see below), or
+* the setting ``LFS_COOKIE_CONSENT`` is ``True``, for scripts of the shop's own (see :ref:`settings`).
+
+The dialog offers the technically necessary cookies (always on), and the categories analytics and advertising. A
+category appears only when an installed app declares a provider for it; the dialog lists the providers' names under
+it. With ``LFS_COOKIE_CONSENT`` both categories appear. "Accept all" accepts only the categories the dialog offers;
+a category it leaves out stays declined.
+
+The default theme includes the banner, the dialog, their stylesheet and script, and the link "Cookie settings" in the
+footer by itself.
+
+Declaring a consent need in an add-on
+=====================================
+
+An add-on that loads a provider that needs consent declares it on its ``AppConfig``, one entry per provider and
+category. ``category`` is ``"analytics"`` or ``"advertising"``; ``name`` is shown to the visitor:
+
+.. code-block:: python
+
+    from django.apps import AppConfig
+
+
+    class LfsGtmConfig(AppConfig):
+        name = "lfs_gtm"
+        lfs_consent = [
+            {"category": "analytics", "name": "Google Tag Manager"},
+            {"category": "advertising", "name": "Google Ads"},
+        ]
+
+An entry without a name or with another category fails the system check ``lfs.cookie_consent.E001``.
+
+Wiring a provider to the consent
+================================
+
+The banner's script fires ``lfs:consent-changed`` on ``document`` when the visitor saves a choice, and on every page
+load when a choice is stored. ``event.detail`` holds the stored choice:
+
+=============== ======== ==========================================================
+Field           Type     Meaning
+=============== ======== ==========================================================
+``necessary``   boolean  Always ``true``
+``analytics``   boolean  Consent to analytics
+``advertising`` boolean  Consent to advertising
+``timestamp``   number   When the choice was made, in milliseconds (``Date.now()``)
+=============== ======== ==========================================================
+
+Load your script after ``lfs_cookie_consent/lfs_cookie_consent.js`` (``defer`` on both keeps the order), so it
+listens before the first event. Matomo, for example, starts tracking only with consent:
+
+.. code-block:: html
+
+    <script>
+      var _paq = window._paq = window._paq || [];
+      _paq.push(["requireConsent"]);
+      _paq.push(["trackPageView"]);
+      document.addEventListener("lfs:consent-changed", function (event) {
+        _paq.push([event.detail.analytics ? "setConsentGiven" : "forgetConsentGiven"]);
+      });
+    </script>
+    <script defer src="https://matomo.example.com/matomo.js"></script>
+
+Set ``LFS_COOKIE_CONSENT = True`` for such a script, or declare it in an app of your project.
+
+Your own theme
+==============
+
+A theme with its own ``lfs/base.html`` includes the parts itself; the tags render nothing when nothing needs consent,
+and the banner and dialog only once per page:
+
+.. code-block:: html+django
+
+    {% load static lfs_cookie_consent_tags %}
+    {% cookie_consent_needed as consent_needed %}
+    <head>
+        {% if consent_needed %}<link rel="stylesheet" href="{% static 'lfs_cookie_consent/lfs_cookie_consent.css' %}">{% endif %}
+    </head>
+    <body>
+        {% cookie_banner %}
+        {% cookie_modal %}
+        ...
+        {% if consent_needed %}
+            <a href="#" onclick="window.showCookieSettings(); return false;">Cookie settings</a>
+            <script defer src="{% static 'lfs_cookie_consent/lfs_cookie_consent.js' %}"></script>
+        {% endif %}
+    </body>
+
+The templates ``lfs_cookie_consent/cookie_banner.html`` and ``lfs_cookie_consent/cookie_modal.html`` can be
+overridden like any other; ``lfs_cookie_consent/cookie_categories.html`` holds the dialog's categories. Keep the ids
+of the buttons and toggles (``lcc-*``), which the script uses.
