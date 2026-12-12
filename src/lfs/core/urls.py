@@ -28,7 +28,7 @@ urlpatterns = [
     re_path(r"", include("lfs.page.urls")),
     re_path(r"", include("lfs.search.urls")),
     # Contact
-    re_path(r"", include("lfs_contact.urls")),
+    re_path(r"", include("lfs.contact.urls")),
     # Theme
     re_path(r"", include("lfs.theme.urls")),
     # Shop

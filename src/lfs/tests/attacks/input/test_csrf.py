@@ -7,6 +7,7 @@ same POST with a token does change it.
 """
 
 import itertools
+import time
 from collections.abc import Callable, Iterator
 
 import pytest
@@ -21,6 +22,7 @@ from reviews.models import Review
 
 from lfs.cart.models import Cart, CartItem
 from lfs.catalog.models import Product
+from lfs.contact.forms import sign_form_start
 from lfs.customer.models import Customer
 from lfs.order.models import Order
 from lfs.order.settings import SENT, SUBMITTED
@@ -237,7 +239,13 @@ def test_forged_password_change_keeps_the_password(customer_client, customer, ho
 @pytest.mark.django_db
 @pytest.mark.parametrize("how", HOW)
 def test_forged_contact_form_sends_no_mail(customer_client, how):
-    _send(customer_client, "/contact", {"name": "Mallory", "email": "mallory@evil.example", "message": "Spam"}, how)
+    data = {
+        "name": "Mallory",
+        "email": "mallory@evil.example",
+        "message": "Spam",
+        "started": sign_form_start(time.time() - 10),
+    }
+    _send(customer_client, "/contact/", data, how)
 
     assert len(mail.outbox) == (1 if how == "control" else 0)
 

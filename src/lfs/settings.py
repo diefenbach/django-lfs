@@ -61,7 +61,7 @@ LFS_APPS = [
     "lfs.tax",
     "lfs.utils",
     "lfs.voucher",
-    "lfs_contact",
+    "lfs.contact",
     "lfs_order_numbers",
 ]
 
@@ -113,9 +113,10 @@ DEFAULTS: dict[str, Any] = {
     "LFS_SHIPPING_PHONE_REQUIRED": False,
     "LFS_AUTO_UPDATE_DEFAULT_ADDRESSES": True,
     "LFS_CHECKOUT_NOT_REQUIRED_ADDRESS": "shipping",
-    # Checkout and registration
+    # Checkout, registration and contact
     "LFS_ONE_PAGE_CHECKOUT_FORM": "lfs.checkout.forms.OnePageCheckoutForm",
     "LFS_REGISTER_FORM": "lfs.customer.forms.RegisterForm",
+    "LFS_CONTACT_FORM": "lfs.contact.forms.ContactForm",
     # Catalog
     "CATEGORY_TEMPLATES": [
         {
