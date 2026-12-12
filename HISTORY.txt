@@ -1,6 +1,15 @@
 HISTORY
 =======
 
+1.18.1 (unreleased)
+===================
+
+Fixed
+
+* The package on PyPI contains the templates and static files of the cookie consent banner (``lfs.cookie_consent``)
+  again. In 1.18.0 they were missing, so every page that shows the banner (an installed app declares
+  ``lfs_consent``, or the setting ``LFS_COOKIE_CONSENT`` is set) failed with a server error.
+
 1.18.0 (2026-12-12)
 ===================
 
