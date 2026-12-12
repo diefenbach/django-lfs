@@ -14,7 +14,9 @@ from lfs.contact.forms import PROTECTION_FIELDS, ContactForm
 def send_contact_mail(request: HttpRequest, form: ContactForm, template: str = "lfs/mail/contact_mail.html") -> None:
     """Sends an internal mail to the shop's notification addresses after a visitor has sent the contact form.
 
-    The visitor's e-mail address is the mail's sender; the shop's ``from_email`` is its ``Sender`` header.
+    The mail comes from the shop's ``from_email``, so that the shop's mail server and the receivers' SPF/DMARC checks
+    accept it; the visitor's e-mail address is its ``Reply-To``, so that answering goes to the visitor. Line breaks in
+    the subject, which the visitor controls, become spaces, as a mail header cannot contain them.
 
     The mail lists every field of the form except the subject, a captcha and the fields that keep bots out.
     """
@@ -23,9 +25,8 @@ def send_contact_mail(request: HttpRequest, form: ContactForm, template: str = "
     if not subject:
         subject = _("New message")
     subject = _("[%(shop)s contact form] %(subject)s") % {"shop": shop.name, "subject": subject}
-    from_email = request.POST.get("email")
+    subject = " ".join(subject.split())
     to = shop.get_notification_emails()
-    bcc = []
 
     fields = []
     for field_name, field in form.fields.items():
@@ -42,18 +43,9 @@ def send_contact_mail(request: HttpRequest, form: ContactForm, template: str = "
         },
     )
 
-    # Add Sender header, because eg. Gmail don't like From header set to @gmail
-    # but email not really sent by gmail servers.
-    # If email is sent From: @gmail.com it generates the following message in our postfix
-    # host gmail-smtp-in.l.google.com[74.125.136.26] said: 421-4.7.0 [xx.xx.xx.xx 15]
-    # Our system has detected an unusual rate of 421-4.7.0 unsolicited mail
-    # originating from your IP address. To protect our 421-4.7.0 users from
-    # spam, mail sent from your IP address has been temporarily 421-4.7.0 rate
-    # limited. Please visit 421-4.7.0 http://www.google.com/mail/help/bulk_mail.html
-    # to review our Bulk 421 4.7.0 Email Senders Guidelines.
-    headers = {"Sender": shop.from_email}
-
-    mail = EmailMultiAlternatives(subject=subject, body="", from_email=from_email, to=to, bcc=bcc, headers=headers)
+    mail = EmailMultiAlternatives(
+        subject=subject, body="", from_email=shop.from_email, to=to, reply_to=[form.cleaned_data["email"]]
+    )
     mail.attach_alternative(text, "text/html")
 
     mail.send()
