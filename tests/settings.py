@@ -65,7 +65,6 @@ STATIC_ROOT = BASE_DIR / "static"
 STATICFILES_FINDERS = LFS_STATICFILES_FINDERS
 MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
-COMPRESS_ENABLED = False
 
 CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
 EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"

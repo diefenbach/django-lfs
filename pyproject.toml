@@ -35,7 +35,6 @@ dependencies = [
     "Django>=5.2,<6",
     "Pillow>=13,<14",
     "babel>=2.18,<3",
-    "django-compressor>=4.6,<5",
     "django-crispy-forms>=2.7,<3",
     "crispy-bootstrap5>=2026.9,<2028",
     "django-simple-captcha>=0.7,<1",

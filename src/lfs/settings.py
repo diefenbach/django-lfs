@@ -19,7 +19,6 @@ LFS_APPS = [
     "lfs.theme",
     "crispy_forms",
     "crispy_bootstrap5",
-    "compressor",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -81,11 +80,9 @@ LFS_CONTEXT_PROCESSORS = [
     "lfs.core.context_processors.main",
 ]
 
-# django-compressor's finder serves the compressed CSS and JavaScript of the theme.
 LFS_STATICFILES_FINDERS = [
     "django.contrib.staticfiles.finders.FileSystemFinder",
     "django.contrib.staticfiles.finders.AppDirectoriesFinder",
-    "compressor.finders.CompressorFinder",
 ]
 
 # LFS's migrations use AutoField ids; with BigAutoField (the default of startproject) Django would want to change

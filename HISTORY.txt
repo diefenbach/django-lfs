@@ -37,6 +37,9 @@ Changed
 Removed
 
 * The setting ``SOLR_ENABLED``: LFS no longer supports Solr, and the setting only changed the sorting keys for it.
+* django-compressor: LFS no longer uses it. It is no longer a dependency, no longer in ``LFS_APPS`` and
+  ``LFS_STATICFILES_FINDERS``, and the management templates no longer load its tags. Remove ``compressor`` and its
+  finder from your settings (see the upgrade notes).
 
 1.17.1 (2026-12-11)
 ===================
