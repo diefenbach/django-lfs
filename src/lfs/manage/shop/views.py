@@ -18,6 +18,7 @@ from lfs.manage.portlets.views import PortletsInlineView
 from lfs.manage.shop.forms import ShopDataForm, ShopDefaultValuesForm
 from lfs.manage.shop.tabs import get_shop_tab, shop_tabs
 from lfs.manage.templatetags.lfs_manage_tags import tab_label
+from lfs.order_numbers.forms import CounterChanged
 from lfs.settings import lfs_setting
 
 
@@ -149,25 +150,38 @@ class ShopOrderNumbersView(PermissionRequiredMixin, ShopTabMixin, TemplateView):
         except ong.DoesNotExist:
             order_number = ong.objects.create(id="order_number")
 
-        form = order_number.get_form(instance=order_number)
-        ctx["order_numbers_form"] = form
+        ctx["order_numbers_form"] = kwargs.get("order_numbers_form") or order_number.get_form(instance=order_number)
         return ctx
 
     def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
-        """Handles order numbers form submission."""
+        """Saves the order numbers form, or shows it again with its errors.
+
+        If an order took a number after the page was loaded, the default generator's form saves nothing and the
+        manager is asked to check the number again.
+        """
         shop = self.get_shop()
 
         ong = import_symbol(lfs_setting("LFS_ORDER_NUMBER_GENERATOR"))
         order_number = ong.objects.get(id="order_number")
         form = order_number.get_form(instance=order_number, data=request.POST)
 
-        if form.is_valid():
+        if not form.is_valid():
+            messages.error(request, _("Please correct the indicated errors."))
+            return self.render_to_response(self.get_context_data(order_numbers_form=form))
+
+        try:
             form.save()
+        except CounterChanged:
+            messages.error(
+                request,
+                _(
+                    "The last order number has changed in the meantime, so nothing was saved. "
+                    "Please check it and save again."
+                ),
+            )
+        else:
             shop_changed.send(shop)
             messages.success(request, _("Order numbers have been saved."))
-        else:
-            messages.error(request, _("Please correct the indicated errors."))
-
         return HttpResponseRedirect(reverse("lfs_manage_shop_order_numbers"))
 
 

@@ -11,9 +11,11 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.urls import reverse
 from PIL import Image
 
+from lfs.addresses.models import Address
 from lfs.catalog.models import Category, Product, StaticBlock
 from lfs.core.models import Country, Shop
 from lfs.core.utils import get_default_shop
+from lfs.order.models import Order
 from lfs.order.settings import CLOSED, ORDER_STATES, SENT
 from lfs.order_numbers.models import OrderNumberGenerator
 from lfs.page.models import Page
@@ -43,6 +45,23 @@ def form_data(response, form: str = "form") -> dict:
             continue
         data[name] = value
     return data
+
+
+def page_form_data(html: str) -> dict[str, str]:
+    """Return the text and hidden inputs of the page's form with the values the page shows."""
+    data = {}
+    for tag in re.findall(r"<input[^>]*>", html):
+        name = re.search(r'name="([^"]*)"', tag)
+        value = re.search(r'value="([^"]*)"', tag)
+        if name and 'type="checkbox"' not in tag:
+            data[name.group(1)] = value.group(1) if value else ""
+    return data
+
+
+def order_with_number(number: str) -> Order:
+    """Return a new order with the order number ``number``."""
+    address = Address.objects.create(firstname="Jane", lastname="Doe", line1="Garden Way 1")
+    return Order.objects.create(number=number, invoice_address=address, shipping_address=address)
 
 
 def checkboxes(html: str, name: str) -> list[str]:
@@ -269,7 +288,7 @@ class TestOrderNumbers:
     def test_saves_the_last_number_and_the_format(self, manager):
         manager.get(self.URL)
 
-        response = manager.post(self.URL, {"last": 41, "format": "LFS-%05d"})
+        response = manager.post(self.URL, {"last": 41, "shown_last": 0, "format": "LFS-%05d"})
 
         assert OrderNumberGenerator.objects.get(id="order_number").get_next() == "LFS-00042"
         assert response["Location"] == self.URL
@@ -282,6 +301,92 @@ class TestOrderNumbers:
 
         assert OrderNumberGenerator.objects.get(id="order_number").last == 0
         assert messages_of(response) == ["Please correct the indicated errors."]
+
+    def test_saving_a_stale_page_keeps_the_numbers_issued_meanwhile(self, manager):
+        OrderNumberGenerator.objects.create(id="order_number", last=100, format="%d")
+        page = manager.get(self.URL)
+        for _ in range(5):
+            order_with_number(OrderNumberGenerator.objects.get(id="order_number").get_next())
+
+        data = page_form_data(page.content.decode())
+        data["format"] = "LFS-%d"
+        response = manager.post(self.URL, data)
+
+        generator = OrderNumberGenerator.objects.get(id="order_number")
+        assert (generator.last, generator.format) == (105, "LFS-%d")
+        assert messages_of(response) == ["Order numbers have been saved."]
+        assert not Order.objects.filter(number=generator.get_next(formatted=False)).exists()
+
+    def test_saves_nothing_when_an_order_took_a_number_after_the_page_was_loaded(self, manager):
+        OrderNumberGenerator.objects.create(id="order_number", last=100, format="%d")
+        data = page_form_data(manager.get(self.URL).content.decode())
+        OrderNumberGenerator.objects.get(id="order_number").get_next()
+        data["last"] = 500
+        data["format"] = "LFS-%d"
+
+        response = manager.post(self.URL, data)
+
+        generator = OrderNumberGenerator.objects.get(id="order_number")
+        assert (generator.last, generator.format) == (101, "%d")
+        assert response["Location"] == self.URL
+        assert messages_of(response) == [
+            "The last order number has changed in the meantime, so nothing was saved. Please check it and save again."
+        ]
+
+    def test_refuses_a_last_number_whose_next_order_number_exists(self, manager):
+        OrderNumberGenerator.objects.create(id="order_number", last=105, format="LFS-%d")
+        order_with_number("LFS-101")
+        data = page_form_data(manager.get(self.URL).content.decode())
+        data["last"] = 100
+
+        response = manager.post(self.URL, data)
+
+        assert OrderNumberGenerator.objects.get(id="order_number").last == 105
+        assert response.context["order_numbers_form"].errors["last"] == [
+            "The next order number would be LFS-101, which an order already has."
+        ]
+
+    def test_restarts_the_numbers_with_a_new_format(self, manager):
+        """A new year starts again at 1 with a new prefix; the numbers of the old format do not collide."""
+        OrderNumberGenerator.objects.create(id="order_number", last=105, format="2026-%05d")
+        order_with_number("2026-00001")
+        data = page_form_data(manager.get(self.URL).content.decode())
+        data["last"] = 0
+        data["format"] = "2027-%05d"
+
+        manager.post(self.URL, data)
+
+        assert OrderNumberGenerator.objects.get(id="order_number").get_next() == "2027-00001"
+
+    def test_raises_the_last_number_on_purpose(self, manager):
+        OrderNumberGenerator.objects.create(id="order_number", last=105, format="%d")
+        data = page_form_data(manager.get(self.URL).content.decode())
+        data["last"] = 1000
+
+        manager.post(self.URL, data)
+
+        assert OrderNumberGenerator.objects.get(id="order_number").get_next() == "1001"
+
+    @pytest.mark.parametrize("number_format", ["Order {}", "%d-%d", "100%", "%(number)d", "LFS", "%s %"])
+    def test_refuses_a_format_that_cannot_produce_a_number(self, manager, number_format):
+        OrderNumberGenerator.objects.create(id="order_number", last=7, format="%d")
+        data = page_form_data(manager.get(self.URL).content.decode())
+        data["format"] = number_format
+
+        response = manager.post(self.URL, data)
+
+        assert OrderNumberGenerator.objects.get(id="order_number").format == "%d"
+        assert messages_of(response) == ["Please correct the indicated errors."]
+
+    def test_shows_why_a_format_was_refused(self, manager):
+        OrderNumberGenerator.objects.create(id="order_number", last=7, format="%d")
+        data = page_form_data(manager.get(self.URL).content.decode())
+        data["format"] = "Order {}"
+
+        response = manager.post(self.URL, data, follow=True)
+
+        assert "Order {}" in response.content.decode()
+        assert "cannot produce an order number" in response.content.decode()
 
 
 def test_saves_the_seo_data(manager):
