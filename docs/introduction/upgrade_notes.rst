@@ -16,6 +16,11 @@ Upgrading from 1.17 to 1.18.0
    ``LFS_REVIEWS_MODELS`` and ``LFS_REVIEWS_IS_REVIEWABLE``. A project may import them instead of keeping its own
    copies, for example ``AUTHENTICATION_BACKENDS = LFS_AUTHENTICATION_BACKENDS``, as :doc:`installation` shows. This
    is optional: settings with the values written out keep working.
+#. The setting ``SOLR_ENABLED`` is gone; remove it from your settings if it is there. LFS no longer supports Solr.
+#. LFS reads its own settings when it uses them, with the defaults in ``lfs.settings.DEFAULTS``. Shops need not
+   change anything: the setting names stay, and so do the names in the apps' settings modules that add-ons and
+   themes import (``lfs.addresses.settings.INVOICE_ADDRESS_FORM``, ``lfs.checkout.settings.ONE_PAGE_CHECKOUT_FORM``,
+   ``lfs.catalog.settings.THUMBNAIL_SIZES``, ...). New code reads a setting with ``lfs.settings.lfs_setting()``.
 
 Upgrading from 1.16.0 to 1.17.0
 ===============================

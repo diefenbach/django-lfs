@@ -22,6 +22,19 @@ Added
   that provides it and its real version (before, most apps showed ``N/A``); and a button ``Copy for support`` that
   copies it all as plain text.
 
+Changed
+
+* LFS's own settings (``LFS_INVOICE_PHONE_REQUIRED``, ``LFS_REGISTER_FORM``, ``LFS_DELETE_IMAGES``,
+  ``LFS_SITEMAPS``, ...) have their defaults in one place, ``lfs.settings.DEFAULTS``, and are read when they are
+  used instead of when a module is imported, so ``override_settings`` takes effect in tests. The settings reference
+  lists every setting with its default. Settings that Django needs for model fields or the URL configuration are
+  still read once at start. The names in the apps' settings modules (``lfs.addresses.settings.INVOICE_ADDRESS_FORM``,
+  ``lfs.checkout.settings.ONE_PAGE_CHECKOUT_FORM``, ...) keep working.
+
+Removed
+
+* The setting ``SOLR_ENABLED``: LFS no longer supports Solr, and the setting only changed the sorting keys for it.
+
 1.17.1 (2026-12-11)
 ===================
 
