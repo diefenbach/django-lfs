@@ -180,3 +180,18 @@ def test_the_shops_own_form_is_used_and_protected_too(client: Client, mocker, se
     assert len(mail.outbox) == 1
     assert "0123 456" in mail.outbox[0].alternatives[0][0]
 
+
+def test_line_breaks_in_the_subject_do_not_reach_the_mail_header(client: Client, mocker) -> None:
+    """The hidden subject comes from the visitor; a line break in it made Django refuse the mail with a server error."""
+    started = shown_start(client)
+    later(mocker, 5)
+
+    response = client.post(
+        reverse("lfs_contact_form"), message(started=started, subject="Hello\r\nBcc: other@example.invalid\nthere")
+    )
+
+    assert response["Location"] == reverse("lfs_contact_form_sent")
+    sent = mail.outbox[0]
+    assert sent.subject == "[LFS contact form] Hello Bcc: other@example.invalid there"
+    assert sent.bcc == []
+    assert "other@example.invalid" not in sent.recipients()

@@ -15,7 +15,8 @@ def send_contact_mail(request: HttpRequest, form: ContactForm, template: str = "
     """Sends an internal mail to the shop's notification addresses after a visitor has sent the contact form.
 
     The mail comes from the shop's ``from_email``, so that the shop's mail server and the receivers' SPF/DMARC checks
-    accept it; the visitor's e-mail address is its ``Reply-To``, so that answering goes to the visitor.
+    accept it; the visitor's e-mail address is its ``Reply-To``, so that answering goes to the visitor. Line breaks in
+    the subject, which the visitor controls, become spaces, as a mail header cannot contain them.
 
     The mail lists every field of the form except the subject, a captcha and the fields that keep bots out.
     """
@@ -24,6 +25,7 @@ def send_contact_mail(request: HttpRequest, form: ContactForm, template: str = "
     if not subject:
         subject = _("New message")
     subject = _("[%(shop)s contact form] %(subject)s") % {"shop": shop.name, "subject": subject}
+    subject = " ".join(subject.split())
     to = shop.get_notification_emails()
 
     fields = []
