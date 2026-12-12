@@ -1,8 +1,13 @@
 """Settings for django-lfs's tests: LFS with the default theme and no optional add-ons, SQLite in memory.
 
+With PGHOST set (and PGPORT, PGUSER, PGPASSWORD as needed) they use PostgreSQL instead, which tests that need row
+locks require (they skip themselves on SQLite). psycopg is not a dependency of django-lfs; add it for the run, e.g.
+``PGHOST=127.0.0.1 PGPASSWORD=postgres uv run --with "psycopg[binary]>=3.2,<4" pytest src/lfs/order_numbers``.
+
 Tests that need an optional add-on (lfs_paypal, lfs_bulk_prices, ...) skip themselves when it is not installed.
 """
 
+import os
 from pathlib import Path
 
 from lfs.settings import (
@@ -23,7 +28,19 @@ DEBUG = False
 SECRET_KEY = "django-lfs-tests-only"
 ALLOWED_HOSTS = ["testserver", "localhost", "127.0.0.1"]
 
-DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}}
+if os.environ.get("PGHOST"):
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": os.environ.get("PGDATABASE", "django_lfs"),
+            "HOST": os.environ["PGHOST"],
+            "PORT": os.environ.get("PGPORT", "5432"),
+            "USER": os.environ.get("PGUSER", "postgres"),
+            "PASSWORD": os.environ.get("PGPASSWORD", ""),
+        }
+    }
+else:
+    DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}}
 DEFAULT_AUTO_FIELD = LFS_DEFAULT_AUTO_FIELD
 
 INSTALLED_APPS = [*LFS_APPS]

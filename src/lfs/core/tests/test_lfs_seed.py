@@ -8,13 +8,13 @@ from django.contrib.auth.models import User
 from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.utils import timezone
-from lfs_order_numbers.models import OrderNumberGenerator
 from reviews.models import Review
 
 from lfs.catalog.models import Category, Image, Product
 from lfs.catalog.settings import PRODUCT_WITH_VARIANTS, VARIANT
 from lfs.core.models import Shop
 from lfs.order.models import Order
+from lfs.order_numbers.models import OrderNumberGenerator
 from lfs.voucher.models import Voucher
 
 pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("media_root")]
