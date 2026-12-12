@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Git merge driver for gettext .po files: merge the two sides entry by entry instead of line by line.
+
+Two branches that both add entries to the same .po file (every pull request that adds a HISTORY entry changes
+docs/locale/de/LC_MESSAGES/introduction/release_notes.po) conflict as text, although their entries do not. This
+driver merges the files entry by entry: an entry added on either side is kept, an entry removed on either side is
+removed, and an entry changed on one side only (its translation, its fuzzy flag) takes that change. Entries are
+copied as they are, so the merged file keeps the layout of the tool that wrote it. Changed source references
+(``#:`` lines) alone do not count as a change; the next bin/docs-update-po or makemessages refreshes them.
+
+When both sides changed the same entry differently, the driver leaves git's usual conflict markers in the file and
+exits 1, so the merge stops there as with any other conflict.
+
+Git calls it as ``po-merge %O %A %B``: the common ancestor, our version (the result is written here) and their
+version. bin/setup registers it for the files .gitattributes names; it needs only Python's standard library.
+"""
+
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+_STRING = re.compile(r'"(.*)"')
+
+
+def parse(text: str) -> tuple[str, dict[str, str]]:
+    """Split a .po file into its header and its entries.
+
+    Returns the header block (the entry with the empty msgid, with the comments above it) and the entries by key in
+    file order. The key is the entry's msgctxt and msgid, prefixed with ``~`` for an obsolete entry.
+    """
+    header = ""
+    entries: dict[str, str] = {}
+    for block in text.strip("\n").split("\n\n"):
+        key = _key(block)
+        if key is None or key == "\x04":
+            header = block if not header else header + "\n\n" + block
+        else:
+            entries[key] = block
+    return header, entries
+
+
+def _key(block: str) -> str | None:
+    """Return the key of an entry block (see :func:`parse`), or None for a block without a msgid."""
+    parts = {"msgctxt": "", "msgid": ""}
+    obsolete = False
+    field = None
+    for line in block.split("\n"):
+        if line.startswith("#~ "):
+            obsolete, line = True, line[3:]
+        keyword = line.split(" ", 1)[0]
+        if keyword in parts:
+            field = keyword
+        elif keyword in ("msgid_plural", "msgstr") or keyword.startswith("msgstr["):
+            break
+        elif not line.startswith('"'):
+            continue  # a comment
+        string = _STRING.search(line)
+        if field and string:
+            parts[field] += string.group(1)
+    if field is None:
+        return None
+    return ("~" if obsolete else "") + parts["msgctxt"] + "\x04" + parts["msgid"]
+
+
+def _state(block: str | None) -> str | None:
+    """Return what counts as a change of an entry: the block without its source references."""
+    if block is None:
+        return None
+    return "\n".join(line for line in block.split("\n") if not line.startswith("#:"))
+
+
+def merge(base: str, ours: str, theirs: str) -> tuple[str, list[str]]:
+    """Merge the text of ``ours`` and ``theirs``, whose common ancestor is ``base``.
+
+    Returns the merged text (header and order of ``ours``; an entry only ``theirs`` added follows the entry it
+    follows there) and the msgids both sides changed differently. The text is only valid when that list is empty.
+    """
+    _, base_entries = parse(base)
+    our_header, our_entries = parse(ours)
+    _, their_entries = parse(theirs)
+    chosen: dict[str, str] = {}
+    conflicts: list[str] = []
+    for key in our_entries.keys() | their_entries.keys():
+        o, t, b = our_entries.get(key), their_entries.get(key), base_entries.get(key)
+        if o is None or t is None:
+            # On one side only: added there (keep it), or removed on the other side (drop it, unless the side
+            # that kept it also changed it).
+            present = o or t or ""  # never empty: the key comes from one of the two sides
+            if b is None:
+                chosen[key] = present
+            elif _state(present) != _state(b):
+                conflicts.append(key)
+        elif _state(o) == _state(t) or _state(t) == _state(b):
+            chosen[key] = o
+        elif _state(o) == _state(b):
+            chosen[key] = t
+        else:
+            conflicts.append(key)
+    blocks = [our_header] + [chosen[k] for k in _ordered(list(our_entries), list(their_entries)) if k in chosen]
+    msgids = [key.split("\x04", 1)[1] for key in conflicts]
+    end = ours[len(ours.rstrip("\n")) :]  # keep the file's own ending (some tools end it with a blank line)
+    return "\n\n".join(blocks) + end, msgids
+
+
+def _ordered(ours: list[str], theirs: list[str]) -> list[str]:
+    """Return the keys of both sides: ours in their order, each key only theirs have right after its predecessor."""
+    order = list(ours)
+    seen = set(order)
+    previous: str | None = None
+    for key in theirs:
+        if key not in seen:
+            order.insert(order.index(previous) + 1 if previous in seen else len(order), key)
+            seen.add(key)
+        previous = key
+    return order
+
+
+def main(base_path: str, ours_path: str, theirs_path: str) -> int:
+    """Merge the three files as git's merge driver: write the result to ``ours_path``; exit 1 on a conflict."""
+    base, ours, theirs = (Path(p).read_text(encoding="utf-8") for p in (base_path, ours_path, theirs_path))
+    merged, conflicts = merge(base, ours, theirs)
+    if conflicts:
+        print(f"po-merge: both sides changed {len(conflicts)} entries differently:", file=sys.stderr)
+        for msgid in conflicts:
+            print(f"  {msgid[:70]!r}", file=sys.stderr)
+        # Leave the line-based conflict markers, as git would without this driver.
+        command = ["git", "merge-file", "-L", "ours", "-L", "base", "-L", "theirs", ours_path, base_path, theirs_path]
+        subprocess.run(command, check=False)  # noqa: S603, S607 - git with the paths git gave the driver
+        return 1
+    Path(ours_path).write_text(merged, encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(*sys.argv[1:4]))

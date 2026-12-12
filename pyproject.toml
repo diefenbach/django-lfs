@@ -98,7 +98,7 @@ select = ["E4", "E7", "E9", "F", "S", "A001", "A002"]
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "tests.settings"
 pythonpath = ["."]
-testpaths = ["src/lfs"]
+testpaths = ["src/lfs", "tests"]
 python_files = ["tests.py", "test_*.py"]
 python_classes = ["Test*", "*Test", "*TestCase", "*Tests"]
 
