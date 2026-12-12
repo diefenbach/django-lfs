@@ -71,8 +71,10 @@ def horizontal_overflow(page: Page) -> list[str]:
 
 @pytest.mark.parametrize("name", PAGES_WITH_LIST)
 def test_page_with_a_list_fits_into_a_phone_with_the_list_above_the_content(
-    manager_page: Page, shop: Shop, name: str
+    manager_page: Page, shop: Shop, name: str, django_db_reset_sequences: None
 ) -> None:
+    """The pages management needs the root page, which has the id 1 in every shop (``lfs_init``); the sequences start
+    anew, so that the page created here is it also after other tests created pages."""
     url = PAGES_WITH_LIST[name]()
     manager_page.set_viewport_size(PHONE)
     manager_page.goto(url)
