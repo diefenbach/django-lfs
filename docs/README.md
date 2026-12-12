@@ -58,8 +58,8 @@ bin/docs-update-po
 Two branches that both change a `.po` file (nearly every pull request adds a HISTORY entry, and so changes
 `release_notes.po`) would conflict line by line although their entries do not. `bin/setup` registers the merge driver
 `bin/po-merge` for all `.po` files (see `.gitattributes`): it merges them entry by entry, keeps the entries and
-translations of both sides, and stops with the usual conflict markers only when both sides translated the same entry
-differently. Without `bin/setup`, register it once per clone:
+translations of both sides, merges the header field by field (a re-dated header alone is no change), and stops with
+the usual conflict markers only when both sides changed the same entry or header field differently. Without `bin/setup`, register it once per clone:
 
 ```bash
 python3 bin/po-merge --register

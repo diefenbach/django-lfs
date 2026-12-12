@@ -20,6 +20,7 @@ import re
 import shlex
 import subprocess
 import sys
+from collections.abc import Callable
 from pathlib import Path
 
 _STRING = re.compile(r'"(.*)"')
@@ -75,34 +76,87 @@ def _state(block: str | None) -> str | None:
 def merge(base: str, ours: str, theirs: str) -> tuple[str, list[str]]:
     """Merge the text of ``ours`` and ``theirs``, whose common ancestor is ``base``.
 
-    Returns the merged text (header and order of ``ours``; an entry only ``theirs`` added follows the entry it
-    follows there) and the msgids both sides changed differently. The text is only valid when that list is empty.
+    Returns the merged text (order of ``ours``; an entry only ``theirs`` added follows the entry it follows there) and
+    the msgids (``header: <field>`` for a header field) both sides changed differently. The text is only valid when
+    that list is empty. The header is merged field by field like the entries; its dates alone are no change.
     """
-    _, base_entries = parse(base)
+    base_header, base_entries = parse(base)
     our_header, our_entries = parse(ours)
-    _, their_entries = parse(theirs)
+    their_header, their_entries = parse(theirs)
+    header, header_conflicts = _merge_header(base_header, our_header, their_header)
+    chosen, conflicts = _merge_blocks(base_entries, our_entries, their_entries, _state)
+    blocks = [header] + [chosen[k] for k in _ordered(list(our_entries), list(their_entries)) if k in chosen]
+    msgids = [f"header: {field}" for field in header_conflicts] + [key.split("\x04", 1)[1] for key in conflicts]
+    end = ours[len(ours.rstrip("\n")) :]  # keep the file's own ending (some tools end it with a blank line)
+    return "\n\n".join(blocks) + end, msgids
+
+
+def _merge_blocks(
+    base: dict[str, str], ours: dict[str, str], theirs: dict[str, str], state: Callable[[str | None], str | None]
+) -> tuple[dict[str, str], list[str]]:
+    """Merge the blocks of both sides by key; ``state`` returns what counts as a change of a block.
+
+    Returns the chosen blocks by key (a block removed on either side is left out) and the keys both sides changed
+    differently.
+    """
     chosen: dict[str, str] = {}
     conflicts: list[str] = []
-    for key in our_entries.keys() | their_entries.keys():
-        o, t, b = our_entries.get(key), their_entries.get(key), base_entries.get(key)
+    for key in ours.keys() | theirs.keys():
+        o, t, b = ours.get(key), theirs.get(key), base.get(key)
         if o is None or t is None:
             # On one side only: added there (keep it), or removed on the other side (drop it, unless the side
             # that kept it also changed it).
             present = o or t or ""  # never empty: the key comes from one of the two sides
             if b is None:
                 chosen[key] = present
-            elif _state(present) != _state(b):
+            elif state(present) != state(b):
                 conflicts.append(key)
-        elif _state(o) == _state(t) or _state(t) == _state(b):
+        elif state(o) == state(t) or state(t) == state(b):
             chosen[key] = o
-        elif _state(o) == _state(b):
+        elif state(o) == state(b):
             chosen[key] = t
         else:
             conflicts.append(key)
-    blocks = [our_header] + [chosen[k] for k in _ordered(list(our_entries), list(their_entries)) if k in chosen]
-    msgids = [key.split("\x04", 1)[1] for key in conflicts]
-    end = ours[len(ours.rstrip("\n")) :]  # keep the file's own ending (some tools end it with a blank line)
-    return "\n\n".join(blocks) + end, msgids
+    return chosen, conflicts
+
+
+# Header fields every refresh of the catalog rewrites; like source references, a change of them alone is no change.
+_DATE_FIELDS = ("POT-Creation-Date", "PO-Revision-Date")
+_FIELD = re.compile(r'"([^":]+): ')
+
+
+def _merge_header(base: str, ours: str, theirs: str) -> tuple[str, list[str]]:
+    """Merge the header blocks field by field; return the merged header and the fields both sides changed differently.
+
+    The comments and the ``msgid ""``/``msgstr ""`` lines count as one more part. Fields keep the order of ``ours``.
+    """
+    parts = [_header_parts(text) for text in (base, ours, theirs)]
+    chosen, conflicts = _merge_blocks(*parts, _header_state)
+    order = [k for k in _ordered(list(parts[1]), list(parts[2])) if k in chosen]
+    return "\n".join(chosen[k] for k in order), [key or "comments" for key in conflicts]
+
+
+def _header_parts(header: str) -> dict[str, str]:
+    """Split a header block into its parts: key ``""`` for the lines that are no field, else the field's name."""
+    parts: dict[str, list[str]] = {"": []}
+    field = ""
+    in_msgstr = False
+    for line in header.split("\n"):
+        match = _FIELD.match(line) if in_msgstr and not field else None
+        if match:
+            field = match.group(1)
+            parts[field] = []
+        parts[field].append(line)
+        if field and line.endswith('\\n"'):
+            field = ""  # the field's value ends here; a value can continue over several lines
+        in_msgstr = in_msgstr or line == 'msgstr ""'
+    return {key: "\n".join(lines) for key, lines in parts.items()}
+
+
+def _header_state(part: str | None) -> str | None:
+    """Return what counts as a change of a header part: a date field never changes."""
+    match = _FIELD.match(part) if part is not None else None
+    return "" if match and match.group(1) in _DATE_FIELDS else part
 
 
 def _ordered(ours: list[str], theirs: list[str]) -> list[str]:
