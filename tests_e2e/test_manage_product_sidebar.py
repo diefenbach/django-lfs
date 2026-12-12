@@ -130,3 +130,35 @@ def test_the_count_beside_the_search_follows_the_search(manager_page: Page, prod
 
     manager_page.get_by_role("searchbox", name="Search products").fill("nothing like this")
     expect(count).to_have_text(re.compile(r"\b0\s*$"))
+
+
+# Counts the listeners for "change" that scripts add to the document.
+COUNT_CHANGE_LISTENERS = """
+window.changeListeners = 0;
+const addEventListener = EventTarget.prototype.addEventListener;
+EventTarget.prototype.addEventListener = function (type, ...args) {
+    if (this === document && type === 'change') window.changeListeners += 1;
+    return addEventListener.call(this, type, ...args);
+};
+"""
+
+
+def test_loading_products_into_the_sidebar_adds_no_listeners_to_the_variants_tab(
+    manager_page: Page, products: list[Product]
+) -> None:
+    """The "select all" checkboxes of the variants tab listen once, not again for each product the sidebar loads."""
+    apron = Product.objects.create(name="Apron", slug="apron", sub_type=PRODUCT_WITH_VARIANTS, active=True)
+    for size in ("S", "M"):
+        Product.objects.create(name=f"Apron {size}", slug=f"apron-{size}", sub_type=VARIANT, parent=apron)
+    manager_page.add_init_script(COUNT_CHANGE_LISTENERS)
+    manager_page.goto(f"/manage/product/{apron.id}/variants/")
+    expect(sidebar_links(manager_page)).to_have_count(50)
+    listeners = manager_page.evaluate("window.changeListeners")
+
+    scroll_sidebar_to_end(manager_page)
+    expect(sidebar_links(manager_page)).to_have_count(100)
+
+    assert manager_page.evaluate("window.changeListeners") == listeners
+    # The checkboxes still work: "select all" of the column Active activates both variants.
+    manager_page.locator(".select-all-active").check()
+    expect(manager_page.locator(".select-active:checked")).to_have_count(2)

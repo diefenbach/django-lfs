@@ -82,3 +82,15 @@ def test_without_selection_the_modal_asks_to_select_vouchers(manager_page: Page,
     expect(modal.get_by_text("Please select the vouchers you want to delete first.")).to_be_visible()
     expect(modal.get_by_role("button", name="Delete")).to_have_count(0)
     assert dialogs == []
+
+
+def test_select_all_selects_the_vouchers_a_search_found(manager_page: Page, newsletter: VoucherGroup) -> None:
+    """The search swaps the table; the "select all" checkbox of the new table selects its vouchers."""
+    manager_page.goto(f"/manage/voucher-group/{newsletter.id}/vouchers")
+    manager_page.get_by_role("searchbox", name="Search vouchers").fill("NEW")
+    expect(manager_page.get_by_role("row").filter(has_text="USED1")).to_have_count(0)
+
+    manager_page.get_by_role("row").first.get_by_role("checkbox").check()
+    manager_page.get_by_role("button", name="Delete selected vouchers").click()
+
+    expect(manager_page.locator("#lfs-modal-lg").get_by_text("2 vouchers will be deleted.")).to_be_visible()
