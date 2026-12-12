@@ -28,8 +28,8 @@ msgstr ""
 "Alle Änderungen jeder LFS-Version, die neueste zuerst. Was beim "
 "Aktualisieren zu tun ist, steht in den :doc:`upgrade_notes`."
 
-msgid "1.18.0 (unreleased)"
-msgstr "1.18.0 (unveröffentlicht)"
+msgid "1.18.0 (2026-12-12)"
+msgstr "1.18.0 (2026-12-12)"
 
 msgid "Added"
 msgstr "Hinzugefügt"
@@ -239,6 +239,17 @@ msgstr ""
 "``postal`` sind dieselben. Shops, die ``lfs-postal`` in ihren "
 "Requirements aufführen, wechseln zu ``django-address-formats`` (siehe die"
 " Upgrade-Hinweise)."
+
+msgid ""
+"The package lives in ``src/lfs`` in the repository. A checkout installed "
+"in editable mode (such as a development project) needs ``uv sync "
+"--reinstall-package django-lfs`` once after pulling; installed shops are "
+"not affected."
+msgstr ""
+"Das Paket liegt im Repository unter ``src/lfs``. Ein im Editable-Modus "
+"installierter Checkout (etwa ein Entwicklungsprojekt) braucht nach dem "
+"Pull einmal ``uv sync --reinstall-package django-lfs``; installierte "
+"Shops sind nicht betroffen."
 
 msgid "Fixed"
 msgstr "Behoben"
@@ -5807,4 +5818,7 @@ msgstr "Erste öffentliche Beta-Version"
 
 #~ msgid "1.15.0 (unreleased)"
 #~ msgstr "1.15.0 (unveröffentlicht)"
+
+#~ msgid "1.18.0 (unreleased)"
+#~ msgstr "1.18.0 (unveröffentlicht)"
 

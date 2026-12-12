@@ -1,7 +1,7 @@
 HISTORY
 =======
 
-1.18.0 (unreleased)
+1.18.0 (2026-12-12)
 ===================
 
 Added
@@ -59,6 +59,8 @@ Changed
 * The localized address forms come from django-address-formats 2 instead of lfs-postal 1: the package was renamed,
   its code and the app ``postal`` are the same. Shops that list ``lfs-postal`` in their requirements switch to
   ``django-address-formats`` (see the upgrade notes).
+* The package lives in ``src/lfs`` in the repository. A checkout installed in editable mode (such as a development
+  project) needs ``uv sync --reinstall-package django-lfs`` once after pulling; installed shops are not affected.
 
 Fixed
 
