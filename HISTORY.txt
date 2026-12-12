@@ -9,6 +9,10 @@ Added
 * Management command ``lfs_seed``: fills a shop that ``lfs_init`` has just set up with demo data, a small clothing
   shop with products, variants, drawn pictures, a voucher, reviews and orders of the last months. It creates no user
   and refuses to run without a shop or when the catalog already has products.
+* Environment page (``Utils / Environment``): tiles with the versions of LFS, Django, Python and the database; the
+  installed apps in the groups ``LFS extensions``, ``Apps in project`` and ``Other packages``, each with the package
+  that provides it and its real version (before, most apps showed ``N/A``); and a button ``Copy for support`` that
+  copies it all as plain text.
 
 1.17.1 (2026-12-11)
 ===================
