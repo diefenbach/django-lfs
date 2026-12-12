@@ -16,6 +16,15 @@ Upgrading from 1.17 to 1.18.0
    ``LFS_REVIEWS_MODELS`` and ``LFS_REVIEWS_IS_REVIEWABLE``. A project may import them instead of keeping its own
    copies, for example ``AUTHENTICATION_BACKENDS = LFS_AUTHENTICATION_BACKENDS``, as :doc:`installation` shows. This
    is optional: settings with the values written out keep working.
+#. lfs-starter, the template project for a new shop, is no longer maintained; :doc:`installation` now describes the
+   Django project a shop needs, built from these constants. A shop that started from lfs-starter is not affected: its
+   project is its own, nothing in LFS depends on lfs-starter, and you update django-lfs in it as before. If you like,
+   switch its settings to the constants: in ``project/settings.py``, set ``AUTHENTICATION_BACKENDS``,
+   ``STATICFILES_FINDERS``, ``DEFAULT_AUTO_FIELD``, ``CRISPY_ALLOWED_TEMPLATE_PACKS``, ``CRISPY_TEMPLATE_PACK``,
+   ``REVIEWS_MODELS`` and ``REVIEWS_IS_REVIEWABLE`` to the constant with ``LFS_`` in front of its name (e.g.
+   ``AUTHENTICATION_BACKENDS = LFS_AUTHENTICATION_BACKENDS``), and the context processors in ``TEMPLATES`` to
+   ``[*LFS_CONTEXT_PROCESSORS, "django.template.context_processors.debug"]`` (lfs-starter also lists the debug
+   processor). The values are the same, so nothing changes in the shop.
 #. The setting ``SOLR_ENABLED`` is gone; remove it from your settings if it is there. LFS no longer supports Solr.
 #. LFS reads its own settings when it uses them, with the defaults in ``lfs.settings.DEFAULTS``. Shops need not
    change anything: the setting names stay, and so do the names in the apps' settings modules that add-ons and

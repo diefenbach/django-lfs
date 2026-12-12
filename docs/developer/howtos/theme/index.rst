@@ -175,9 +175,9 @@ end: green with a clock for a deliverable product (``.deliverable``), red with a
 Small changes: templates in the project
 =======================================
 
-For a few changes, put the templates into the project's template folder. lfs-starter has one, ``templates/``; in
-another project, add it to ``DIRS`` in ``TEMPLATES``. Copy the template you want to change there, keeping its path
-below ``templates/``, and adapt it::
+For a few changes, put the templates into the project's template folder, ``templates/`` next to ``manage.py``; the
+settings of :doc:`/introduction/installation` list it in ``DIRS`` of ``TEMPLATES``. Copy the template you want to
+change there, keeping its path below ``templates/``, and adapt it::
 
     templates
         lfs

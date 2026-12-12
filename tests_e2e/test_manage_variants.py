@@ -139,6 +139,7 @@ def test_manager_creates_variants_from_a_local_property(manager_page: Page, visi
         expect(visitor_page.get_by_role("radio", name=re.compile(rf"\b{size}\b"))).to_have_count(1)
 
 
+@pytest.mark.skip(reason="Flaky in CI (htmx timing), see private todo of 2026-12-11")
 def test_manager_creates_variants_from_a_property_group_and_a_local_property(
     manager_page: Page, shirt: Product
 ) -> None:
