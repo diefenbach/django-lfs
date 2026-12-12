@@ -1,4 +1,5 @@
-from django.conf import settings
+from typing import Any
+
 from django.contrib.sitemaps import Sitemap
 from django.urls import reverse
 from django.utils import timezone
@@ -9,14 +10,42 @@ from lfs.catalog.settings import VARIANT
 from lfs.core.models import Shop
 from lfs.manufacturer.models import Manufacturer
 from lfs.page.models import Page
+from lfs.settings import lfs_setting
 
 
-class ProductSitemap(Sitemap):
+class _SectionSitemap(Sitemap):
+    """A sitemap whose change frequency, priority and protocol come from its ``section`` of LFS_SITEMAPS.
+
+    They are read when the sitemap is rendered, not when this module is imported, so ``override_settings`` applies.
+    A subclass may still set them as plain class attributes.
+    """
+
+    section = ""
+    default_changefreq = "weekly"
+
+    def _option(self, name: str, default: Any) -> Any:
+        return lfs_setting("LFS_SITEMAPS").get(self.section, {}).get(name, default)
+
+    @property
+    def changefreq(self) -> str:
+        """How often the pages change, for search engines."""
+        return self._option("changefreq", self.default_changefreq)
+
+    @property
+    def priority(self) -> float:
+        """The pages' priority relative to the shop's other pages, for search engines."""
+        return self._option("priority", 0.5)
+
+    @property
+    def protocol(self) -> str | None:
+        """The protocol of the pages' URLs; None uses the protocol of the request."""
+        return self._option("protocol", None)
+
+
+class ProductSitemap(_SectionSitemap):
     """Google's XML sitemap for products."""
 
-    changefreq = getattr(settings, "LFS_SITEMAPS", {}).get("product", {}).get("changefreq", "weekly")
-    priority = getattr(settings, "LFS_SITEMAPS", {}).get("product", {}).get("priority", 0.5)
-    protocol = getattr(settings, "LFS_SITEMAPS", {}).get("product", {}).get("protocol", None)
+    section = "product"
 
     def items(self):
         return Product.objects.filter(Product.active_q()).exclude(sub_type=2)
@@ -26,12 +55,10 @@ class ProductSitemap(Sitemap):
         return obj.modification_date
 
 
-class CategorySitemap(Sitemap):
+class CategorySitemap(_SectionSitemap):
     """Google's XML sitemap for products."""
 
-    changefreq = getattr(settings, "LFS_SITEMAPS", {}).get("category", {}).get("changefreq", "weekly")
-    priority = getattr(settings, "LFS_SITEMAPS", {}).get("category", {}).get("priority", 0.5)
-    protocol = getattr(settings, "LFS_SITEMAPS", {}).get("category", {}).get("protocol", None)
+    section = "category"
 
     def items(self):
         return Category.objects.all()
@@ -40,12 +67,10 @@ class CategorySitemap(Sitemap):
         return timezone.now()
 
 
-class PageSitemap(Sitemap):
+class PageSitemap(_SectionSitemap):
     """Google's XML sitemap for pages."""
 
-    changefreq = getattr(settings, "LFS_SITEMAPS", {}).get("page", {}).get("changefreq", "weekly")
-    priority = getattr(settings, "LFS_SITEMAPS", {}).get("page", {}).get("priority", 0.5)
-    protocol = getattr(settings, "LFS_SITEMAPS", {}).get("page", {}).get("protocol", None)
+    section = "page"
 
     def items(self):
         return Page.objects.filter(active=True).exclude(slug="")
@@ -54,12 +79,10 @@ class PageSitemap(Sitemap):
         return timezone.now()
 
 
-class ShopSitemap(Sitemap):
+class ShopSitemap(_SectionSitemap):
     """Google's XML sitemap for the shop."""
 
-    changefreq = getattr(settings, "LFS_SITEMAPS", {}).get("shop", {}).get("changefreq", "weekly")
-    priority = getattr(settings, "LFS_SITEMAPS", {}).get("shop", {}).get("priority", 0.5)
-    protocol = getattr(settings, "LFS_SITEMAPS", {}).get("shop", {}).get("protocol", None)
+    section = "shop"
 
     def items(self):
         return Shop.objects.all()
@@ -71,16 +94,14 @@ class ShopSitemap(Sitemap):
         return "/"
 
 
-class ManufacturerSitemap(Sitemap):
+class ManufacturerSitemap(_SectionSitemap):
     """Google's XML sitemap for manufacturers that have active products.
 
     A manufacturer without them has an empty page, which should not be offered for search results.
     No lastmod: manufacturers have no modification date, and Google uses lastmod only if it is accurate.
     """
 
-    changefreq = getattr(settings, "LFS_SITEMAPS", {}).get("manufacturer", {}).get("changefreq", "weekly")
-    priority = getattr(settings, "LFS_SITEMAPS", {}).get("manufacturer", {}).get("priority", 0.5)
-    protocol = getattr(settings, "LFS_SITEMAPS", {}).get("manufacturer", {}).get("protocol", None)
+    section = "manufacturer"
 
     def items(self):
         # The products a manufacturer page shows (Manufacturer.get_all_products).
@@ -88,12 +109,11 @@ class ManufacturerSitemap(Sitemap):
         return Manufacturer.objects.filter(products__in=shown).distinct()
 
 
-class ViewSitemap(Sitemap):
+class ViewSitemap(_SectionSitemap):
     """Google's XML sitemap for shop views without a model: the manufacturer list and the contact form."""
 
-    changefreq = getattr(settings, "LFS_SITEMAPS", {}).get("view", {}).get("changefreq", "monthly")
-    priority = getattr(settings, "LFS_SITEMAPS", {}).get("view", {}).get("priority", 0.5)
-    protocol = getattr(settings, "LFS_SITEMAPS", {}).get("view", {}).get("protocol", None)
+    section = "view"
+    default_changefreq = "monthly"
 
     def items(self):
         return ["lfs_manufacturers", "lfs_contact_form"]

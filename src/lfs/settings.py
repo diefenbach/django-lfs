@@ -144,6 +144,15 @@ DEFAULTS: dict[str, Any] = {
     "LFS_DELETE_IMAGES": True,
     "LFS_FORCE_INTEGER_QUANTITY": False,
     "LFS_PRODUCTS_SORTING": "effective_price",
+    # Orders and payment
+    "LFS_HIDDEN_ORDER_STATES": [],
+    "LFS_EXTRA_ORDER_STATES": [],
+    "LFS_SEND_ORDER_MAIL_ON_CHECKOUT": True,
+    "LFS_PAYMENT_METHOD_PROCESSORS": [],
+    # Shop
+    "LFS_CURRENCY": "EUR",
+    "LFS_IS_LOCAL": False,
+    "LFS_SITEMAPS": {},
     # Plug-ins and the rest
     "LFS_AFTER_ADD_TO_CART": "lfs_added_to_cart",
     "LFS_DOCS": "https://docs.django-lfs.com/",

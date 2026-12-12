@@ -1,5 +1,5 @@
 # django imports
-from django.conf import settings
+from lfs.settings import lfs_setting
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
@@ -75,8 +75,9 @@ class PaymentMethod(models.Model, Criteria):
     tax = models.ForeignKey(Tax, models.SET_NULL, verbose_name=_("Tax"), blank=True, null=True)
     price = models.FloatField(_("Price"), default=0.0)
     deletable = models.BooleanField(default=True)
+    # The choices are read when the model is defined; Django builds a field's choices once.
     module = SettingsChoicesCharField(
-        _("Module"), blank=True, max_length=100, choices=getattr(settings, "LFS_PAYMENT_METHOD_PROCESSORS", [])
+        _("Module"), blank=True, max_length=100, choices=lfs_setting("LFS_PAYMENT_METHOD_PROCESSORS")
     )
     type = models.PositiveSmallIntegerField(
         _("Type"), choices=lfs.payment.settings.PAYMENT_METHOD_TYPES_CHOICES, default=lfs.payment.settings.PM_PLAIN
