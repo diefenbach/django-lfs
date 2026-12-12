@@ -7,6 +7,15 @@ Upgrade notes
 This page describes the changes you should know about when upgrading LFS to a newer version. The full list of
 changes is in the :doc:`release_notes`.
 
+Upgrading from 1.18.2 to 1.18.3
+===============================
+
+#. "Accept all" of the cookie banner accepts every category the shop offers, read from the list the tag
+   ``{% cookie_banner %}`` renders after the banner (``<script id="lcc-categories">``), no longer from the switches
+   of the settings dialog. A shop that renders the banner with ``{% cookie_banner %}`` needs no change, also when it
+   overrides ``cookie_banner.html`` or ``cookie_modal.html``. A shop that includes the banner template directly
+   instead should use the tag; without the list, "Accept all" still reads the dialog's switches as before.
+
 Upgrading from 1.18.1 to 1.18.2
 ===============================
 
