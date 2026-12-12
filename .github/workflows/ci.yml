@@ -71,7 +71,8 @@ jobs:
 
   sandbox:
     # The sandbox as a developer gets it from a fresh clone: bin/setup, then bin/run. The home page must show a product
-    # of the demo data (lfs_seed), and the management must ask for a login.
+    # of the demo data (lfs_seed), and the management must ask for a login. bin/setup --empty first must create the
+    # shop without products; the plain bin/setup afterwards adds the demo data.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -80,6 +81,12 @@ jobs:
           python-version: "3.12"
           enable-cache: true
           cache-dependency-glob: pyproject.toml
+      - name: Set up an empty shop
+        run: |
+          bin/setup --empty
+          counts=$(uv run --no-sync python sandbox/manage.py shell --no-imports -c "from lfs.catalog.models import Product; from lfs.core.models import Shop; print(Shop.objects.count(), Product.objects.count())")
+          echo "shops, products: $counts"
+          test "$counts" = "1 0"
       - run: bin/setup
       - name: Start the sandbox and check its pages
         run: |
