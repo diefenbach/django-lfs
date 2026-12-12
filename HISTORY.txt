@@ -47,10 +47,20 @@ Changed
   default ``lfs.contact.forms.ContactForm`` in ``lfs.settings.DEFAULTS``. Projects remove ``lfs_contact`` from their
   ``INSTALLED_APPS`` and their requirements; a shop's own form imports ``ContactForm`` from ``lfs.contact.forms``
   (see the upgrade notes).
+* The order number generator is part of LFS: the app ``lfs.order_numbers`` replaces the package lfs-order-numbers,
+  which is no longer a dependency. It keeps the app label ``lfs_order_numbers``, its table and its migration, so
+  shops keep their last order number. The default of ``LFS_ORDER_NUMBER_GENERATOR`` is
+  ``lfs.order_numbers.models.OrderNumberGenerator``; a shop that still sets the old path stops at start with the
+  error ``lfs_order_numbers.E001`` (see the upgrade notes).
 * The cookie banner, its settings dialog and the footer link "Cookie settings" appear only when something needs
   consent: an installed app that declares it, or ``LFS_COOKIE_CONSENT = True``. A shop without tracking shows no
   banner. The settings dialog offers only the categories something needs, and "Accept all" leaves the others
   declined. The default theme includes the banner itself; a shop's own templates that still load it show it once.
+
+Fixed
+
+* Two orders placed at the same moment could get the same order number. The order number generator now reads and
+  increments the last number under a row lock (on databases with row locks, such as PostgreSQL).
 
 Removed
 

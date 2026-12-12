@@ -54,6 +54,14 @@ Upgrading from 1.17 to 1.18.0
    ``LFS_COOKIE_CONSENT = True``. lfs-gtm declares its need from its next release on; update it together with LFS.
    Until then, or for tracking scripts of your own, set ``LFS_COOKIE_CONSENT = True``, or the banner disappears and
    your tracking gets no consent.
+#. The order number generator moved from the package lfs-order-numbers into LFS, as the app ``lfs.order_numbers``.
+   It keeps the app label ``lfs_order_numbers``, its table and its migration: ``migrate`` applies nothing, and the
+   last order number stays. Remove ``lfs-order-numbers`` from your requirements and uninstall it. If your
+   ``INSTALLED_APPS`` lists ``"lfs_order_numbers"`` instead of using ``*LFS_APPS``, replace it with
+   ``"lfs.order_numbers"``. If your settings set ``LFS_ORDER_NUMBER_GENERATOR`` to
+   ``"lfs_order_numbers.models.OrderNumberGenerator"``, delete the setting: the default is now
+   ``lfs.order_numbers.models.OrderNumberGenerator``. Until you do, Django refuses to start with the error
+   ``lfs_order_numbers.E001``. Your own order number generators are not affected.
 
 Upgrading from 1.16.0 to 1.17.0
 ===============================

@@ -29,6 +29,20 @@ def support_text(content: str) -> str:
     return html.unescape(content[start : content.index("</textarea>", start)])
 
 
+@pytest.fixture
+def lfs_extension(tmp_path, monkeypatch, settings) -> str:
+    """Installs the add-on ``lfs_example`` (distribution ``lfs-example`` 1.2.3) and adds it to INSTALLED_APPS."""
+    (tmp_path / "lfs_example").mkdir()
+    (tmp_path / "lfs_example" / "__init__.py").write_text("")
+    dist_info = tmp_path / "lfs_example-1.2.3.dist-info"
+    dist_info.mkdir()
+    (dist_info / "METADATA").write_text("Metadata-Version: 2.1\nName: lfs-example\nVersion: 1.2.3\n")
+    (dist_info / "top_level.txt").write_text("lfs_example\n")
+    monkeypatch.syspath_prepend(str(tmp_path))
+    settings.INSTALLED_APPS = [*settings.INSTALLED_APPS, "lfs_example"]
+    return "lfs_example"
+
+
 def test_shows_the_versions_of_lfs_django_python_and_the_database(manager):
     content = manager.get(URL).content.decode()
 
@@ -36,17 +50,17 @@ def test_shows_the_versions_of_lfs_django_python_and_the_database(manager):
         assert f'<p class="h4 fw-bold mb-0">{version}</p>' in content
 
 
-def test_shows_each_app_with_the_distribution_and_version_that_provide_it(manager):
+def test_shows_each_app_with_the_distribution_and_version_that_provide_it(manager, lfs_extension):
     content = manager.get(URL).content.decode()
 
     extensions = group(content, "LFS extensions")
-    assert "lfs_order_numbers" in extensions
-    assert "lfs-order-numbers" in extensions
-    assert metadata.version("lfs-order-numbers") in extensions
+    assert "lfs_example" in extensions
+    assert "lfs-example" in extensions
+    assert "1.2.3" in extensions
     others = group(content, "Other packages")
     assert "django_countries" in others
     assert metadata.version("django-countries") in others
-    assert "lfs_order_numbers" not in others
+    assert "lfs_example" not in others
     assert "N/A" not in content
 
 
@@ -79,7 +93,7 @@ def test_lists_an_app_installed_by_its_app_config_path(manager, settings):
     assert f"portlets: django-portlets {metadata.version('django-portlets')}" in support_text(content)
 
 
-def test_support_text_lists_the_versions_and_every_app_alphabetically(manager, settings):
+def test_support_text_lists_the_versions_and_every_app_alphabetically(manager, settings, lfs_extension):
     settings.INSTALLED_APPS = [*settings.INSTALLED_APPS, "tests"]
 
     lines = support_text(manager.get(URL).content.decode()).splitlines()
@@ -92,7 +106,7 @@ def test_support_text_lists_the_versions_and_every_app_alphabetically(manager, s
         "",
     ]
     apps = lines[5:]
-    assert f"lfs_order_numbers: lfs-order-numbers {metadata.version('lfs-order-numbers')}" in apps
+    assert "lfs_example: lfs-example 1.2.3" in apps
     assert "tests: in project" in apps
     assert apps == sorted(apps)
 

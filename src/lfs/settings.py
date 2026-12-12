@@ -53,6 +53,7 @@ LFS_APPS = [
     "lfs.manufacturer",
     "lfs.net_price",
     "lfs.order",
+    "lfs.order_numbers",
     "lfs.page",
     "lfs.payment",
     "lfs.portlet",
@@ -63,7 +64,6 @@ LFS_APPS = [
     "lfs.utils",
     "lfs.voucher",
     "lfs.contact",
-    "lfs_order_numbers",
 ]
 
 # Customers log in with their e-mail address; the model backend keeps the username login of the management.
@@ -159,7 +159,7 @@ DEFAULTS: dict[str, Any] = {
     "LFS_SHOW_GITHUB_STAR": False,
     "LFS_SHOW_BUG_REPORT_LINK": False,
     "LFS_RECENT_PRODUCTS_LIMIT": 5,
-    "LFS_ORDER_NUMBER_GENERATOR": "lfs_order_numbers.models.OrderNumberGenerator",
+    "LFS_ORDER_NUMBER_GENERATOR": "lfs.order_numbers.models.OrderNumberGenerator",
     "LFS_PRICE_CALCULATORS": [
         ["lfs.gross_price.calculator.GrossPriceCalculator", _("Price includes tax")],
         ["lfs.net_price.calculator.NetPriceCalculator", _("Price excludes tax")],

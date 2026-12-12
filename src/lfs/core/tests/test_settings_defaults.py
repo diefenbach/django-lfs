@@ -29,7 +29,7 @@ def test_lfs_setting_prefers_the_project_setting(settings):
 
 def test_lfs_setting_falls_back_to_the_default(without_lfs_settings):
     assert lfs_setting("LFS_RECENT_PRODUCTS_LIMIT") == 5
-    assert lfs_setting("LFS_ORDER_NUMBER_GENERATOR") == "lfs_order_numbers.models.OrderNumberGenerator"
+    assert lfs_setting("LFS_ORDER_NUMBER_GENERATOR") == "lfs.order_numbers.models.OrderNumberGenerator"
 
 
 def test_shop_works_without_lfs_settings(client, shop, without_lfs_settings):
