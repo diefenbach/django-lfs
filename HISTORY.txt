@@ -10,6 +10,12 @@ Changed
   not decided on, for example after an add-on with an advertising provider was installed. The settings dialog shows
   the visitor's earlier decisions, which stay in force until they choose again. Visitors whose categories are
   unchanged are not asked again; the choices stored by earlier versions count as before.
+* A shop whose ``LFS_CONTACT_FORM`` is not LFS's contact form or a subclass of it, for example the form of the former
+  package lfs-contact, or which still lists ``lfs_contact`` in ``INSTALLED_APPS``, no longer starts (system checks
+  ``lfs.contact.E002`` and ``lfs.contact.E001``). Before, it ran the contact form without its protection against
+  bots.
+* A sitemap class in ``LFS_SITEMAPS`` that cannot be imported stops the shop at start with an error that names the
+  setting. Before, the default sitemap was used silently.
 * Scripts read the visitor's cookie choice from ``window.lfsConsent`` at any time, also when they start after the
   page has loaded and so missed the event ``lfs:consent-changed``.
 * ``<body>`` of ``lfs/base.html`` carries the text for failed requests (``data-request-error``), and ``postJson`` of
@@ -30,6 +36,10 @@ Fixed
   checkout did nothing visible. A variant field that could not be loaded shows the variant on the page again.
 * Changing an amount or deleting a line in the cart no longer puts the cart inside itself (a second element with the
   id ``cart-inline``).
+* The contact page opened with a product id that is not a number (``/contact/?product_id=abc``) shows the form.
+  Before, it failed with a server error.
+* The first two orders of a new shop placed at the same moment both get a number. Before, one of them could fail
+  while both created the order number generator.
 * Pressing Enter twice in the field of the back-in-stock form subscribes once. Before, it sent the form twice, which
   could send two confirmation mails or fail.
 
