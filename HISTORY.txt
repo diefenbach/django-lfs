@@ -1,6 +1,19 @@
 HISTORY
 =======
 
+1.18.2 (unreleased)
+===================
+
+Fixed
+
+* Saving the Order Numbers tab of the preferences no longer sets the last order number back to the value the page
+  showed when it was opened. Orders placed meanwhile got the same numbers again. The number now changes only when
+  the manager edits it, and only if no order was placed since the page was loaded; a number whose next order number
+  already belongs to an order is refused.
+* The Order Numbers tab refuses a format that cannot produce an order number (e.g. ``Order {}`` or ``%d-%d``) with
+  an error message. Before, it was saved and every checkout failed with a server error. A format stored before this
+  fix no longer breaks the checkout: the order gets the plain number and the error is logged.
+
 1.18.1 (2026-12-12)
 ===================
 
