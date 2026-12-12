@@ -15,13 +15,18 @@ const initPriceSliders = (root) => {
         const exactUpper = parseFloat(slider.dataset.upper);
         const lower = Math.floor(exactLower);
         const upper = Math.ceil(exactUpper);
-        const parse = (text) => parseFloat(String(text).replace(/\./g, '').replace(',', '.'));
         // Like the server writes the fields: two decimals in the page's language, no thousands separator.
         const amount = new Intl.NumberFormat(document.documentElement.lang || undefined, {
             minimumFractionDigits: 2,
             maximumFractionDigits: 2,
             useGrouping: false,
         });
+        // Read an amount in the page's language: "12.50" in English, "12,50" in German. Only the language's decimal
+        // separator counts as one; the other one is taken for a thousands separator and dropped.
+        const decimal = amount.formatToParts(1.1).find((part) => part.type === 'decimal').value;
+        const parse = (text) => parseFloat(String(text).split(decimal)
+            .map((part) => part.replace(/[^\d-]/g, ''))
+            .join('.'));
 
         [low, high].forEach((input) => {
             input.min = lower;
