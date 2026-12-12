@@ -1,6 +1,16 @@
 HISTORY
 =======
 
+1.18.0 (unreleased)
+===================
+
+Added
+
+* Environment page (``Utils / Environment``): tiles with the versions of LFS, Django, Python and the database; the
+  installed apps in the groups ``LFS extensions``, ``Apps in project`` and ``Other packages``, each with the package
+  that provides it and its real version (before, most apps showed ``N/A``); and a button ``Copy for support`` that
+  copies it all as plain text.
+
 1.17.1 (2026-12-11)
 ===================
 
