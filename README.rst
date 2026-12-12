@@ -134,6 +134,21 @@ explains the concepts, the management interface and how to extend LFS.
 Parts of it still describe older releases and are being revised. If something
 does not match the code, the code is right; please open an issue.
 
+Development
+===========
+
+A clone of this repository runs a shop with demo data, the sandbox in
+``sandbox/``; it needs `uv <https://docs.astral.sh/uv/>`_::
+
+    bin/setup
+    bin/run
+
+Then open http://127.0.0.1:8042/ for the shop and
+http://127.0.0.1:8042/manage/ for the management interface (user ``admin``,
+password ``admin``, for this local sandbox only). See
+`docs/developer/developing.rst <docs/developer/developing.rst>`_, also for
+add-ons in the sandbox.
+
 Tests
 =====
 
