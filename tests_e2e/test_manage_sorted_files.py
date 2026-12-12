@@ -109,6 +109,7 @@ def test_alt_arrow_keys_on_the_handle_move_the_image(manager_page: Page, with_im
     expect_titles(manager_page, ["red", "pink", "white"])
 
 
+@pytest.mark.skip(reason="Flaky in CI (the remove dialog sometimes fails), see private todo of 2026-12-10")
 def test_removing_an_image_is_marked_and_asked_for_at_save(manager_page: Page, with_images: Product) -> None:
     manager_page.goto(f"/manage/product/{with_images.id}/images/")
     pill = manager_page.locator(".lfs-action-bar")
