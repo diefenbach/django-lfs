@@ -22,7 +22,7 @@ Changed
 * ``<body>`` of ``lfs/base.html`` carries the text for failed requests (``data-request-error``), and ``postJson`` of
   the default theme's ``main.js`` throws on an error answer of the server instead of reading it as JSON.
 
-1.18.3 (unreleased)
+1.18.3 (2026-12-12)
 ===================
 
 Fixed
