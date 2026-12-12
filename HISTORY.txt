@@ -1,6 +1,18 @@
 HISTORY
 =======
 
+1.18.2 (unreleased)
+===================
+
+Fixed
+
+* The contact form's mail to the shop comes from the shop's sender address (``Shop.from_email``, as the other mails
+  of LFS) and has the visitor's address as ``Reply-To``. Before, the visitor's address was the ``From``, so the
+  shop's mail server or the receiver's SPF/DMARC check could reject or drop the mail, and the enquiry was lost
+  without notice.
+* A line break in the contact form's hidden subject no longer makes the form fail with a server error; line breaks
+  in the subject of the contact mail become spaces.
+
 1.18.1 (2026-12-12)
 ===================
 
