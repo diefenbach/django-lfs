@@ -8,6 +8,7 @@ from django import template
 from django.http import HttpRequest
 from django.template.context import Context
 from django.template.loader import render_to_string
+from django.utils.html import json_script
 from django.utils.safestring import SafeString, mark_safe
 
 from lfs.cookie_consent.consent import consent_needed, providers_by_category
@@ -36,8 +37,15 @@ def _render_once(context: Context, template_name: str) -> SafeString:
 
 @register.simple_tag(takes_context=True)
 def cookie_banner(context: Context) -> SafeString:
-    """Render the cookie banner, when something needs consent."""
-    return _render_once(context, "lfs_cookie_consent/cookie_banner.html")
+    """Render the cookie banner, when something needs consent.
+
+    After the banner comes the list of offered categories (``<script id="lcc-categories">``), which "Accept all"
+    accepts. The tag renders it, not the template, so it is there also when a shop overrides the banner or the dialog.
+    """
+    banner = _render_once(context, "lfs_cookie_consent/cookie_banner.html")
+    if not banner:
+        return banner
+    return banner + json_script(list(providers_by_category()), "lcc-categories")
 
 
 @register.simple_tag(takes_context=True)

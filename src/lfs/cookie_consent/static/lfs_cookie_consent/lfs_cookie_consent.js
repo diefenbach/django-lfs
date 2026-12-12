@@ -160,14 +160,19 @@ if (!window.showCookieSettings) {
         }
 
         /**
-         * Accept all cookies the settings dialog offers, save and notify listeners, hide banner. A category the dialog
-         * leaves out, because nothing in the shop needs it, stays false.
+         * Accept every category the shop offers, save and notify listeners, hide banner. The offered categories come
+         * from the list the banner's template tag renders (#lcc-categories), whatever the shop's banner and dialog
+         * show; without it, from the switches of the dialog. A category nothing in the shop needs stays false.
          */
         #acceptAll() {
+            const list = document.querySelector('#lcc-categories');
+            const offered = list
+                ? JSON.parse(list.textContent)
+                : ['analytics', 'advertising'].filter((category) => document.querySelector(`#lcc-${category}-toggle`));
             this.#consent = {
                 necessary: true,
-                analytics: Boolean(document.querySelector('#lcc-analytics-toggle')),
-                advertising: Boolean(document.querySelector('#lcc-advertising-toggle')),
+                analytics: offered.includes('analytics'),
+                advertising: offered.includes('advertising'),
                 timestamp: Date.now()
             };
             this.#saveConsent();

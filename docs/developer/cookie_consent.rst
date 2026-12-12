@@ -21,8 +21,10 @@ dialog and no "Cookie settings" link by default. They appear when
 
 The dialog offers the technically necessary cookies (always on), and the categories analytics and advertising. A
 category appears only when an installed app declares a provider for it; the dialog lists the providers' names under
-it. With ``LFS_COOKIE_CONSENT`` both categories appear. "Accept all" accepts only the categories the dialog offers;
-a category it leaves out stays declined.
+it. With ``LFS_COOKIE_CONSENT`` both categories appear. "Accept all" accepts exactly these offered categories; a
+category nothing declares stays declined. The tag ``{% cookie_banner %}`` renders them after the banner as
+``<script type="application/json" id="lcc-categories">``, which the script reads, so "Accept all" does not depend on
+which switches the shop's banner or dialog template shows.
 
 The default theme includes the banner, the dialog, their stylesheet and script, and the link "Cookie settings" in the
 footer by itself.
