@@ -15,8 +15,8 @@ SQLite in memory, and no optional add-ons. Tests of features that need an add-on
 lfs-gtm) skip themselves when the add-on is not installed; they are marked with
 ``lfs.tests.utils.requires_addon``.
 
-The tests of an app live in its folder ``tests/``, e.g. ``lfs/catalog/tests/test_products.py``; those of the
-management interface in ``lfs/manage/tests/<area>/``. End-to-end tests in a browser are in ``tests_e2e/`` and run with
+The tests of an app live in its folder ``tests/``, e.g. ``src/lfs/catalog/tests/test_products.py``; those of the
+management interface in ``src/lfs/manage/tests/<area>/``. End-to-end tests in a browser are in ``tests_e2e/`` and run with
 ``bin/test-e2e``, in parallel on all CPU cores. To watch the browser, run them in one process:
 ``bin/test-e2e -n 0 --headed --slowmo 500``.
 
@@ -29,11 +29,11 @@ Test everything, on all CPU cores::
 
 Test only the catalog::
 
-    $ uv run pytest lfs/catalog
+    $ uv run pytest src/lfs/catalog
 
 Run a single test without capturing the output (helpful for debugging it with ``breakpoint()``)::
 
-    $ uv run pytest lfs/catalog/tests/test_catalog_views.py::TestProductPage::test_shows_an_active_product -s
+    $ uv run pytest src/lfs/catalog/tests/test_catalog_views.py::TestProductPage::test_shows_an_active_product -s
 
 Show the slowest tests::
 
