@@ -28,7 +28,7 @@ def test_the_sitemap_lists_what_a_visitor_can_open(client):
 
     found = locations(client)
 
-    assert {"/", "/category-shirts/", "/product/shirt/", "/page/imprint/", "/manufacturers/", "/contact"} <= found
+    assert {"/", "/category-shirts/", "/product/shirt/", "/page/imprint/", "/manufacturers/", "/contact/"} <= found
     assert not {"/product/shirt-s/", "/product/old/", "/page/draft/"} & found
 
 

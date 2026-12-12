@@ -7,6 +7,8 @@ Each check also asserts that the escaped input is on the page, so a page that si
 by accident.
 """
 
+import time
+
 import pytest
 from django.contrib.contenttypes.models import ContentType
 from django.core import mail
@@ -17,6 +19,7 @@ from reviews.models import Review
 from lfs.cart.models import CartItem
 from lfs.catalog.models import GroupsPropertiesRelation, Product, Property, PropertyGroup
 from lfs.catalog.settings import CONFIGURABLE_PRODUCT, PROPERTY_TEXT_FIELD
+from lfs.contact.forms import sign_form_start
 from lfs.customer.models import Customer
 from lfs.order.models import Order
 
@@ -221,16 +224,21 @@ def test_voucher_code_is_not_reflected_into_the_checkout(customer_client, payloa
 
 
 def test_contact_form_input_is_escaped_in_the_mail_to_the_shop(client, shop, payload):
-    data = {"name": payload, "email": "mallory@example.com", "message": payload}
+    data = {
+        "name": payload,
+        "email": "mallory@example.com",
+        "message": payload,
+        "started": sign_form_start(time.time() - 10),
+    }
 
-    client.post("/contact", data)
+    client.post("/contact/", data)
 
     (contact,) = mail.outbox
     assert_escaped(contact.alternatives[0][0], payload)
 
 
 def test_contact_form_input_is_escaped_when_the_form_is_shown_again(client, shop, payload):
-    response = client.post("/contact", {"name": payload, "email": "not an e-mail", "message": payload})
+    response = client.post("/contact/", {"name": payload, "email": "not an e-mail", "message": payload})
 
     assert response.status_code == 200
     assert_escaped(response.content, payload)

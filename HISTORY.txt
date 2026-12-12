@@ -33,6 +33,13 @@ Changed
   lists every setting with its default. Settings that Django needs for model fields or the URL configuration are
   still read once at start. The names in the apps' settings modules (``lfs.addresses.settings.INVOICE_ADDRESS_FORM``,
   ``lfs.checkout.settings.ONE_PAGE_CHECKOUT_FORM``, ...) keep working.
+* The contact form is part of LFS: the app ``lfs.contact`` (in ``LFS_APPS``) replaces the package lfs-contact, which
+  is no longer a dependency. URLs, URL names and templates stay the same, and so does the behaviour of lfs-contact
+  2.1: the protection against bots (a hidden honeypot field and a signed start time) and the URLs ending with a slash
+  (``/contact/``, ``/contact-form-sent/``; the old ones without the slash redirect). ``LFS_CONTACT_FORM`` has its
+  default ``lfs.contact.forms.ContactForm`` in ``lfs.settings.DEFAULTS``. Projects remove ``lfs_contact`` from their
+  ``INSTALLED_APPS`` and their requirements; a shop's own form imports ``ContactForm`` from ``lfs.contact.forms``
+  (see the upgrade notes).
 
 Removed
 
