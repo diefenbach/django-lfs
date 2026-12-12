@@ -11,18 +11,18 @@ from lfs.cookie_consent.consent import CATEGORIES
 
 @checks.register()
 def check_former_add_on(app_configs: Sequence[AppConfig] | None = None, **kwargs: Any) -> list[checks.CheckMessage]:
-    """Warn when ``lfs_cookie_consent`` is still in INSTALLED_APPS.
+    """Stop startup when ``lfs_cookie_consent`` is still in INSTALLED_APPS.
 
-    LFS has the banner itself since 1.18. The add-on registers the same template tag library, templates and static
-    files, and which of the two wins depends on the order of the apps.
+    LFS has the banner itself since 1.18. The add-on registers a template tag library of the same name, which shadows
+    LFS's and lacks the tag ``cookie_consent_needed``, so every shop page would fail with a TemplateSyntaxError.
     """
     if not apps.is_installed("lfs_cookie_consent"):
         return []
     return [
-        checks.Warning(
+        checks.Error(
             "The add-on lfs_cookie_consent is still in INSTALLED_APPS, but LFS has the cookie banner itself now.",
             hint="Remove 'lfs_cookie_consent' from INSTALLED_APPS and lfs-cookie-consent from your requirements.",
-            id="lfs.cookie_consent.W001",
+            id="lfs.cookie_consent.E002",
         )
     ]
 
