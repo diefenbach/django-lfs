@@ -56,6 +56,9 @@ Changed
   consent: an installed app that declares it, or ``LFS_COOKIE_CONSENT = True``. A shop without tracking shows no
   banner. The settings dialog offers only the categories something needs, and "Accept all" leaves the others
   declined. The default theme includes the banner itself; a shop's own templates that still load it show it once.
+* The localized address forms come from django-address-formats 2 instead of lfs-postal 1: the package was renamed,
+  its code and the app ``postal`` are the same. Shops that list ``lfs-postal`` in their requirements switch to
+  ``django-address-formats`` (see the upgrade notes).
 
 Fixed
 

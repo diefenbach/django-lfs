@@ -203,7 +203,7 @@ The default theme is part of django-lfs (``src/lfs/theme``). Add-ons live in the
 * `lfs-gtm <https://github.com/diefenbach/lfs-gtm>`_: Google Tag Manager with Consent Mode
 * `lfs-carousel <https://github.com/diefenbach/lfs-carousel>`_: image carousel
 
-LFS itself depends on `lfs-postal <https://github.com/diefenbach/django-postal>`_,
+LFS itself depends on `django-address-formats <https://github.com/diefenbach/django-address-formats>`_,
 `django-portlets <https://github.com/diefenbach/django-portlets>`_ and
 `django-reviews <https://github.com/diefenbach/django-reviews>`_.
 

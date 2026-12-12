@@ -168,6 +168,20 @@ wheels = [
 ]
 
 [[package]]
+name = "django-address-formats"
+version = "2.0.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "django" },
+    { name = "django-countries" },
+    { name = "django-localflavor" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/6f/92/c0e225a07a883e2e57bf5424f07146fc31805e0c7f75f6c8300e65386cbd/django_address_formats-2.0.0.tar.gz", hash = "sha256:025a7e89609692b182f299d4e74683c0ec589ae7498cd0ab2d865cda57a90f41", size = 23688, upload-time = "2026-12-12T08:03:36.021Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/93/40/13719c8ed7b7a64e435b376caaa1c95ba3505da7da52567af0737583cce4/django_address_formats-2.0.0-py3-none-any.whl", hash = "sha256:67872ec65da27b9c37ffcabcc3d5a566edc43adb56df89a157adce9f21caade4", size = 34520, upload-time = "2026-12-12T08:03:34.967Z" },
+]
+
+[[package]]
 name = "django-countries"
 version = "9.1.0"
 source = { registry = "https://pypi.org/simple" }
@@ -199,13 +213,13 @@ dependencies = [
     { name = "babel" },
     { name = "crispy-bootstrap5" },
     { name = "django" },
+    { name = "django-address-formats" },
     { name = "django-countries" },
     { name = "django-crispy-forms" },
     { name = "django-localflavor" },
     { name = "django-portlets" },
     { name = "django-reviews" },
     { name = "django-simple-captcha" },
-    { name = "lfs-postal" },
     { name = "pillow" },
 ]
 
@@ -227,13 +241,13 @@ requires-dist = [
     { name = "babel", specifier = ">=2.18,<3" },
     { name = "crispy-bootstrap5", specifier = ">=2026.9,<2028" },
     { name = "django", specifier = ">=5.2,<6" },
+    { name = "django-address-formats", specifier = ">=2.0,<3" },
     { name = "django-countries", specifier = ">=9.1,<10" },
     { name = "django-crispy-forms", specifier = ">=2.7,<3" },
     { name = "django-localflavor", specifier = ">=5.1,<6" },
     { name = "django-portlets", specifier = ">=2.0,<3" },
     { name = "django-reviews", specifier = ">=3.1,<4" },
     { name = "django-simple-captcha", specifier = ">=0.7,<1" },
-    { name = "lfs-postal", specifier = ">=1.0,<2" },
     { name = "pillow", specifier = ">=13,<14" },
 ]
 
@@ -391,20 +405,6 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/01/e1/2069291243c926a2ff1cd706c7f3eeb9b62144bf60f77c9fb9ff2fb26bd3/iniconfig-2.3.1.tar.gz", hash = "sha256:67f4b9c50da0dedf52af349e7749a80a9057a5031199791b906c3bb3ae878960", size = 21209, upload-time = "2026-10-06T22:48:38.076Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/56/43/4ca9e49d27a1fcf6bece6f6aec0ea46bb9112489b93d4b688fb415457bdb/iniconfig-2.3.1-py3-none-any.whl", hash = "sha256:9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7", size = 7552, upload-time = "2026-10-06T22:48:36.959Z" },
-]
-
-[[package]]
-name = "lfs-postal"
-version = "1.0.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "django" },
-    { name = "django-countries" },
-    { name = "django-localflavor" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/78/ac/4a5df97f33fcf886b00c27c7769123a5159d5cc24ee8725e15022c601afd/lfs_postal-1.0.0.tar.gz", hash = "sha256:322c98ece941f4be760b5de2aeb8f1c4e2e065584933bd74bbb4e950c1dc9662", size = 22668, upload-time = "2026-11-26T10:55:11.877Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/d8/6a/d20820cc9ef5a31b96f871442ed30d6127019b68fff7ca6ffefb7072140b/lfs_postal-1.0.0-py3-none-any.whl", hash = "sha256:3951aa6dacc5008f6534c716818b65d7817bc8fa4af19e80fca77afe87ef7ba1", size = 33878, upload-time = "2026-11-26T10:55:11.021Z" },
 ]
 
 [[package]]

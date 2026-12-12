@@ -63,6 +63,13 @@ Upgrading from 1.17 to 1.18.0
    ``"lfs_order_numbers.models.OrderNumberGenerator"``, delete the setting: the default is now
    ``lfs.order_numbers.models.OrderNumberGenerator``. Until you do, Django refuses to start with the error
    ``lfs_order_numbers.E001``. Your own order number generators are not affected.
+#. lfs-postal, which provides the localized address forms, was renamed to django-address-formats; django-lfs now
+   depends on ``django-address-formats>=2.0,<3``. The code is the same and the app is still called ``postal``, so
+   nothing in your settings changes. If your requirements list ``lfs-postal``, replace it with
+   ``django-address-formats``. Both packages contain the same ``postal`` files: with pip, run ``pip uninstall
+   lfs-postal`` before you install the new django-lfs, otherwise removing lfs-postal later deletes the app (if that
+   happened, ``pip install --force-reinstall --no-deps django-address-formats`` restores it). uv removes lfs-postal
+   and installs django-address-formats without this step.
 
 Upgrading from 1.16.0 to 1.17.0
 ===============================
