@@ -6,6 +6,8 @@ if (!window.showCookieSettings) {
         #cookieName = 'cookie-consent';
         #consent = null;
         #toggleListenersAdded = false;
+        // The element that had the focus when the dialog opened (banner button, footer link), to return it there.
+        #opener = null;
 
         /**
          * Initialize the cookie manager: load consent, show banner or publish consent, and setup events.
@@ -21,7 +23,8 @@ if (!window.showCookieSettings) {
         }
 
         /**
-         * Set up all event listeners for banner and modal buttons and toggles; Escape closes an open modal like "Abbrechen".
+         * Set up all event listeners for banner and modal buttons and toggles. While the modal is open, Escape closes
+         * it like "Cancel" and Tab cycles through the modal's controls instead of leaving it.
          */
         #setupEvents() {
             document.querySelector('#lcc-accept-all')?.addEventListener('click', () => this.#acceptAll());
@@ -30,12 +33,48 @@ if (!window.showCookieSettings) {
             document.querySelector('#lcc-save-settings')?.addEventListener('click', () => this.#saveSettings());
             document.querySelector('#lcc-close-modal')?.addEventListener('click', () => this.#hideModal());
             document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && document.querySelector('#lcc-cookie-modal')?.classList.contains('lcc-show')) {
+                const modal = document.querySelector('#lcc-cookie-modal');
+                if (!modal?.classList.contains('lcc-show')) return;
+                if (e.key === 'Escape') {
                     this.#hideModal();
+                } else if (e.key === 'Tab') {
+                    this.#keepFocusIn(modal, e);
                 }
             });
 
             // Toggle switches will be set up when modal is shown
+        }
+
+        /**
+         * The controls of the modal the keyboard can reach, in tab order.
+         * @param {HTMLElement} modal - The settings modal.
+         * @returns {HTMLElement[]}
+         */
+        #focusables(modal) {
+            const selector = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), ' +
+                'textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+            return [...modal.querySelectorAll(selector)];
+        }
+
+        /**
+         * Move the focus from the modal's last control to its first on Tab, and from the first to the last on
+         * Shift+Tab, so the focus never reaches the page behind the modal.
+         * @param {HTMLElement} modal - The settings modal.
+         * @param {KeyboardEvent} e - The Tab keydown.
+         */
+        #keepFocusIn(modal, e) {
+            const focusables = this.#focusables(modal);
+            if (!focusables.length) return;
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            const inside = modal.contains(document.activeElement);
+            if (e.shiftKey && (!inside || document.activeElement === first)) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && (!inside || document.activeElement === last)) {
+                e.preventDefault();
+                first.focus();
+            }
         }
 
         /**
@@ -81,14 +120,22 @@ if (!window.showCookieSettings) {
                 this.#toggleListenersAdded = true;
             }
 
-            document.querySelector('#lcc-cookie-modal')?.classList.add('lcc-show');
+            const modal = document.querySelector('#lcc-cookie-modal');
+            if (!modal) return;
+            this.#opener = document.activeElement;
+            modal.classList.add('lcc-show');
+            this.#focusables(modal)[0]?.focus();
         }
 
         /**
-         * Hide the cookie settings modal.
+         * Hide the cookie settings modal and return the focus to the element that opened it, if it can still take it.
          */
         #hideModal() {
-            document.querySelector('#lcc-cookie-modal')?.classList.remove('lcc-show');
+            const modal = document.querySelector('#lcc-cookie-modal');
+            if (!modal?.classList.contains('lcc-show')) return;
+            modal.classList.remove('lcc-show');
+            this.#opener?.focus?.();
+            this.#opener = null;
         }
 
         /**
@@ -96,23 +143,20 @@ if (!window.showCookieSettings) {
          * @param {HTMLElement} toggle - The toggle element to switch.
          */
         #toggleSwitch(toggle) {
-            if (toggle?.classList.contains('lcc-disabled')) return;
-            toggle?.classList.toggle('lcc-active');
+            if (!toggle || toggle.classList.contains('lcc-disabled')) return;
+            this.#setToggle(toggle, !toggle.classList.contains('lcc-active'));
         }
 
         /**
-         * Set the toggle to active or inactive.
+         * Set the toggle to active or inactive: the class lcc-active for the look, aria-checked for screen readers.
          * @param {HTMLElement} toggle - The toggle element.
          * @param {boolean} active - Whether the toggle should be active.
          */
         #setToggle(toggle, active) {
             if (!toggle) return;
 
-            if (active) {
-                toggle.classList.add('lcc-active');
-            } else {
-                toggle.classList.remove('lcc-active');
-            }
+            toggle.classList.toggle('lcc-active', Boolean(active));
+            toggle.setAttribute('aria-checked', String(Boolean(active)));
         }
 
         /**

@@ -139,3 +139,71 @@ def test_script_loaded_twice_announces_the_choice_once(consent_page: Page, setti
     assert len(page.evaluate("window.consentEvents")) == 1
     # Declaring the script's class a second time would fail and land in the shop's error reports.
     assert errors == []
+
+
+def focus_in_dialog(page: Page) -> bool:
+    """Whether the keyboard focus is inside the settings dialog."""
+    return page.evaluate("document.querySelector('#lcc-cookie-modal').contains(document.activeElement)")
+
+
+def test_keyboard_only_visitor_allows_analytics_in_the_settings(consent_page: Page) -> None:
+    page = consent_page
+    page.goto("/")
+    page.get_by_role("button", name="Settings").focus()
+
+    page.keyboard.press("Enter")
+
+    expect(page.locator(MODAL)).to_have_class(SHOWN)
+    analytics = page.get_by_role("switch", name="Analytics and statistics")
+    expect(analytics).to_be_focused()
+    expect(analytics).not_to_be_checked()
+    expect(page.get_by_role("switch", name="Technically necessary")).to_be_checked()
+    expect(page.get_by_role("switch", name="Technically necessary")).to_be_disabled()
+
+    page.keyboard.press("Space")
+    expect(analytics).to_be_checked()
+    page.keyboard.press("Tab")
+    advertising = page.get_by_role("switch", name="Advertising and marketing")
+    expect(advertising).to_be_focused()
+    page.keyboard.press("Enter")
+    expect(advertising).to_be_checked()
+    page.keyboard.press("Enter")
+    expect(advertising).not_to_be_checked()
+    page.keyboard.press("Tab")
+    page.keyboard.press("Tab")
+    expect(page.get_by_role("button", name="Save selection")).to_be_focused()
+    page.keyboard.press("Enter")
+
+    expect(page.locator(MODAL)).not_to_have_class(SHOWN)
+    stored = consent_cookie(page)
+    assert stored is not None
+    assert (stored["analytics"], stored["advertising"]) == (True, False)
+
+
+def test_tab_stays_in_the_settings_and_escape_returns_to_the_footer_link(consent_page: Page) -> None:
+    page = consent_page
+    page.goto("/")
+    page.get_by_role("button", name="Accept all").click()
+    link = page.get_by_role("link", name="Cookie settings")
+    link.focus()
+
+    page.keyboard.press("Enter")
+
+    expect(page.locator(MODAL)).to_have_class(SHOWN)
+    expect(page.get_by_role("switch", name="Analytics and statistics")).to_be_focused()
+    # Two switches and two buttons: every Tab and Shift+Tab, also past the ends, stays in the dialog.
+    for _ in range(7):
+        page.keyboard.press("Tab")
+        assert focus_in_dialog(page)
+    page.keyboard.press("Tab")  # once around: back on the first switch
+    expect(page.get_by_role("switch", name="Analytics and statistics")).to_be_focused()
+    page.keyboard.press("Shift+Tab")
+    expect(page.get_by_role("button", name="Save selection")).to_be_focused()
+
+    page.keyboard.press("Escape")
+
+    expect(page.locator(MODAL)).not_to_have_class(SHOWN)
+    expect(link).to_be_focused()
+    stored = consent_cookie(page)
+    assert stored is not None
+    assert (stored["analytics"], stored["advertising"]) == (True, True)

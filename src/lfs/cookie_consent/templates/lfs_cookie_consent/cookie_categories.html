@@ -1,39 +1,44 @@
 {% load i18n %}{% comment %}
 The categories of the settings dialog, for the add-on's and the theme's dialog. providers maps each offered category
 (analytics, advertising) to the names of its declared providers. The toggles' ids are what lfs_cookie_consent.js reads.
+Each toggle is a button with the role "switch", so it is reached with Tab and switched with Space or Enter;
+lfs_cookie_consent.js keeps aria-checked and the class lcc-active in step.
 {% endcomment %}
 <p>{% trans "Choose which cookies you allow:" %}</p>
 
 <div class="lcc-toggle-row">
     <div>
-        <strong>{% trans "Technically necessary" %}</strong><br>
-        <small>{% trans "Required for the website to work" %}</small>
+        <strong id="lcc-necessary-label">{% trans "Technically necessary" %}</strong><br>
+        <small id="lcc-necessary-description">{% trans "Required for the website to work" %}</small>
     </div>
-    <div class="lcc-toggle lcc-active lcc-disabled">
-        <div class="lcc-toggle-slider"></div>
-    </div>
+    <button type="button" role="switch" aria-checked="true" disabled class="lcc-toggle lcc-active lcc-disabled"
+            aria-labelledby="lcc-necessary-label" aria-describedby="lcc-necessary-description">
+        <span class="lcc-toggle-slider"></span>
+    </button>
 </div>
 
 {% if "analytics" in providers %}
 <div class="lcc-toggle-row">
     <div>
-        <strong>{% trans "Analytics and statistics" %}</strong><br>
-        <small>{% trans "Measure how the website is used, to improve it" %}{% if providers.analytics %}: {{ providers.analytics|join:", " }}{% endif %}</small>
+        <strong id="lcc-analytics-label">{% trans "Analytics and statistics" %}</strong><br>
+        <small id="lcc-analytics-description">{% trans "Measure how the website is used, to improve it" %}{% if providers.analytics %}: {{ providers.analytics|join:", " }}{% endif %}</small>
     </div>
-    <div id="lcc-analytics-toggle" class="lcc-toggle">
-        <div class="lcc-toggle-slider"></div>
-    </div>
+    <button type="button" role="switch" aria-checked="false" id="lcc-analytics-toggle" class="lcc-toggle"
+            aria-labelledby="lcc-analytics-label" aria-describedby="lcc-analytics-description">
+        <span class="lcc-toggle-slider"></span>
+    </button>
 </div>
 {% endif %}
 
 {% if "advertising" in providers %}
 <div class="lcc-toggle-row">
     <div>
-        <strong>{% trans "Advertising and marketing" %}</strong><br>
-        <small>{% trans "Measure the success of our advertising" %}{% if providers.advertising %}: {{ providers.advertising|join:", " }}{% endif %}</small>
+        <strong id="lcc-advertising-label">{% trans "Advertising and marketing" %}</strong><br>
+        <small id="lcc-advertising-description">{% trans "Measure the success of our advertising" %}{% if providers.advertising %}: {{ providers.advertising|join:", " }}{% endif %}</small>
     </div>
-    <div id="lcc-advertising-toggle" class="lcc-toggle">
-        <div class="lcc-toggle-slider"></div>
-    </div>
+    <button type="button" role="switch" aria-checked="false" id="lcc-advertising-toggle" class="lcc-toggle"
+            aria-labelledby="lcc-advertising-label" aria-describedby="lcc-advertising-description">
+        <span class="lcc-toggle-slider"></span>
+    </button>
 </div>
 {% endif %}
