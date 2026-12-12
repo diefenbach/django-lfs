@@ -3,7 +3,7 @@ values and unicode to the shop's views. The shop must answer with a page or a cl
 server error (500), and must not change the customer's cart or addresses.
 
 A 500 leaks nothing here (DEBUG is off), but every one writes an error with a traceback to the log and to the error
-mails, so a scanner can flood them and hide real errors; the views below that fail are marked xfail.
+mails, so a scanner can flood them and hide real errors.
 """
 
 import time
@@ -24,17 +24,12 @@ from .conftest import with_token
 
 pytestmark = pytest.mark.django_db
 
-TODO = "see todo 2026-12-05 attack tests"
 NULL = "a\x00b"
 UNICODE = "日本‮ä\U0001f600"
 LONG = "x" * 10_000
 
 
-def _xfail(reason: str):
-    return pytest.mark.xfail(strict=True, reason=f"{reason}, {TODO}")
-
-
-# (method, path, data, xfail mark or None). The path's ids exist only where the request needs a real object.
+# (method, path, data). The path's ids exist only where the request needs a real object.
 JUNK_REQUESTS = [
     pytest.param(
         "post",
@@ -88,7 +83,6 @@ JUNK_REQUESTS = [
         "get",
         "/contact/",
         {"product_id": "abc"},
-        marks=_xfail("the contact form raises ValueError for a non-numeric product_id"),
         id="contact-product-id-not-a-number",
     ),
     pytest.param(

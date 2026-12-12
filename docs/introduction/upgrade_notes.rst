@@ -20,6 +20,14 @@ Upgrading from 1.18.3 to 1.18.4
    this text when a request fails. Without it they show nothing, as before.
 #. Own scripts that call ``postJson`` of the default theme's ``main.js`` get an exception for an error answer of the
    server (status 4xx or 5xx) instead of the answer read as JSON, which failed for an HTML error page anyway.
+#. Two new system checks stop a shop at start that still uses the former package lfs-contact: ``lfs.contact.E001``
+   when ``"lfs_contact"`` is in ``INSTALLED_APPS``, and ``lfs.contact.E002`` when ``LFS_CONTACT_FORM`` cannot be
+   imported or is no subclass of ``lfs.contact.forms.ContactForm`` (such a form has no protection against bots).
+   Remove ``"lfs_contact"`` from ``INSTALLED_APPS`` and lfs-contact from your requirements, and let your own form
+   subclass ``lfs.contact.forms.ContactForm``.
+#. A ``sitemap`` class in ``LFS_SITEMAPS`` that cannot be imported stops the shop at start with
+   ``ImproperlyConfigured``, which names the setting; before, LFS used its default sitemap instead. Correct the path
+   or remove the entry.
 
 Upgrading from 1.18.2 to 1.18.3
 ===============================

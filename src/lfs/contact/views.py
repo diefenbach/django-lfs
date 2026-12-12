@@ -41,7 +41,7 @@ def contact_form(request: HttpRequest, template_name: str = "lfs/contact/contact
         if product_id:
             try:
                 product = Product.objects.get(pk=product_id, active=True)
-            except Product.DoesNotExist:
+            except (Product.DoesNotExist, ValueError):
                 pass
             else:
                 sku = product.get_sku()
