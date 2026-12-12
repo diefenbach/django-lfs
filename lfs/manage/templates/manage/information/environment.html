@@ -7,86 +7,99 @@
     <div class="lfs-environment">
         <main class="col-12 p-4 pt-3 scrollable-content">
             <div class="padding-bottom-100">
-                <div class="d-flex justify-content-end fw-semibold mb-3 text-end">
-                    <div class="site-actions mb-2" id="site-actions">
-                        <a class="btn btn-sm btn-outline-secondary"
-                            href="{% url 'lfs_shop_view' %}">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h1 class="h4 mb-0">{% trans "Environment" %}</h1>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-sm btn-primary" id="lfs-copy-environment" data-copied="{% trans 'Copied' %}" data-failed="{% trans 'Copy failed' %}">
+                            <i class="bi bi-clipboard me-1" aria-hidden="true"></i>
+                            <span data-label>{% trans "Copy for support" %}</span>
+                        </button>
+                        <a class="btn btn-sm btn-outline-secondary" href="{% url 'lfs_shop_view' %}">
                             <i class="bi bi-box-arrow-up-right"></i>
                             {% trans 'View Shop' %}
                         </a>
                     </div>
                 </div>
 
-                <div class="row">
-                    <div class="col-12">
-                        <div class="card border-0 shadow-sm">
-                            <div class="card-header bg-primary-subtle">
-                                <h5 class="card-title mb-0">
-                                    <i class="bi bi-info-circle me-2"></i>
-                                    {% trans "Environment Information" %}
-                                </h5>
-                            </div>
-                            <div class="card-body">
-                                <div class="row mb-4">
-                                    <div class="col-md-6">
-                                        <div class="d-flex align-items-center">
-                                            <i class="bi bi-gear-fill text-primary fs-4 me-3"></i>
-                                            <div>
-                                                <h6 class="mb-1">{% trans "LFS Version" %}</h6>
-                                                <span class="badge bg-primary fs-6">{{ lfs_version }}</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="d-flex align-items-center">
-                                            <i class="bi bi-box text-success fs-4 me-3"></i>
-                                            <div>
-                                                <h6 class="mb-1">{% trans "Installed Packages" %}</h6>
-                                                <span class="badge bg-success fs-6">{{ apps|length }}</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="table-responsive">
-                                    <table class="table table-hover">
-                                        <thead class="table-light">
-                                            <tr>
-                                                <th class="fw-semibold">{% trans "Package" %}</th>
-                                                <th class="fw-semibold">{% trans "Version" %}</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr class="table-primary">
-                                                <td class="fw-semibold">
-                                                    <i class="bi bi-lightning-fill me-2"></i>
-                                                    LFS
-                                                </td>
-                                                <td>
-                                                    <span class="badge bg-primary">{{ lfs_version }}</span>
-                                                </td>
-                                            </tr>
-                                            {% for app in apps %}
-                                                <tr>
-                                                    <td class="text-muted">{{ app.name }}</td>
-                                                    <td>
-                                                        {% if app.version == "N/A" %}
-                                                            <span class="badge bg-secondary">{{ app.version }}</span>
-                                                        {% else %}
-                                                            <span class="badge bg-info">{{ app.version }}</span>
-                                                        {% endif %}
-                                                    </td>
-                                                </tr>
-                                            {% endfor %}
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
+                <div class="row g-3 mb-4">
+                    <div class="col-6 col-lg-3">
+                        <section class="card border-0 shadow-sm h-100">
+                            <div class="card-header bg-primary-subtle"><h2 class="h6 card-title mb-0"><i class="bi bi-lightning-fill me-1"></i>LFS</h2></div>
+                            <div class="card-body"><p class="h4 fw-bold mb-0">{{ lfs_version }}</p></div>
+                        </section>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <section class="card border-0 shadow-sm h-100">
+                            <div class="card-header bg-primary-subtle"><h2 class="h6 card-title mb-0"><i class="bi bi-diagram-3 me-1"></i>Django</h2></div>
+                            <div class="card-body"><p class="h4 fw-bold mb-0">{{ django_version }}</p></div>
+                        </section>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <section class="card border-0 shadow-sm h-100">
+                            <div class="card-header bg-primary-subtle"><h2 class="h6 card-title mb-0"><i class="bi bi-code-slash me-1"></i>Python</h2></div>
+                            <div class="card-body"><p class="h4 fw-bold mb-0">{{ python_version }}</p></div>
+                        </section>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <section class="card border-0 shadow-sm h-100">
+                            <div class="card-header bg-primary-subtle"><h2 class="h6 card-title mb-0"><i class="bi bi-database me-1"></i>{% trans "Database" %}</h2></div>
+                            <div class="card-body"><p class="h4 fw-bold mb-0">{{ database }}</p></div>
+                        </section>
                     </div>
                 </div>
+
+                <div class="row g-3">
+                    {% for group in groups %}
+                        {% if group.apps %}
+                            <div class="col-12 col-xl-4">
+                                <section class="card border-0 shadow-sm h-100">
+                                    <div class="card-header bg-primary-subtle d-flex justify-content-between align-items-center">
+                                        <h2 class="h6 card-title mb-0">{{ group.title }}</h2>
+                                        <span class="badge rounded-pill bg-primary">{{ group.apps|length }}</span>
+                                    </div>
+                                    <ul class="list-group list-group-flush">
+                                        {% for app in group.apps %}
+                                            <li class="list-group-item d-flex justify-content-between align-items-start gap-3">
+                                                <div class="text-break">
+                                                    <div class="fw-semibold">{{ app.name }}</div>
+                                                    {% if app.distribution and app.distribution != app.name %}
+                                                        <div class="small text-muted">{{ app.distribution }}</div>
+                                                    {% endif %}
+                                                </div>
+                                                {% if app.distribution %}
+                                                    <span class="badge bg-primary-subtle text-primary-emphasis">{{ app.version }}</span>
+                                                {% else %}
+                                                    <span class="badge bg-secondary-subtle text-secondary-emphasis">{% trans "in project" %}{% if app.version %} {{ app.version }}{% endif %}</span>
+                                                {% endif %}
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                                </section>
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+
+                <textarea id="lfs-environment-text" class="d-none" readonly aria-hidden="true">{{ support_text }}</textarea>
             </div>
         </main>
     </div>
+    <script>
+        (function () {
+            const button = document.getElementById("lfs-copy-environment");
+            const label = button.querySelector("[data-label]");
+            const original = label.textContent;
+            button.addEventListener("click", async function () {
+                const text = document.getElementById("lfs-environment-text").value;
+                try {
+                    await navigator.clipboard.writeText(text);
+                    label.textContent = button.dataset.copied;
+                } catch (error) {
+                    console.error(error);
+                    label.textContent = button.dataset.failed;
+                }
+                setTimeout(function () { label.textContent = original; }, 2000);
+            });
+        })();
+    </script>
 {% endblock %}
-

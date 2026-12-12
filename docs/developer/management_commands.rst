@@ -15,6 +15,20 @@ lfs_init
     Fills an empty database with a working shop: the shop with its preferences, a delivery time, a shipping method,
     payment methods, the pages for terms and imprint, and the country USA. Run it once after the first ``migrate``.
 
+lfs_seed
+    Fills a shop that ``lfs_init`` has just set up with demo data, a small clothing shop for trying out LFS: five
+    categories with filters for size, colour, material, price and manufacturer, 35 products from five invented
+    manufacturers (62 variants among them, with a drawn picture for each product and variant), a configurable
+    product, a base price, accessories and related products, featured products and topsellers, the voucher
+    ``WELCOME10``, reviews, pages for imprint, terms, privacy and shipping, and 40 orders of invented customers
+    (at example.com) over the last five months, dated relative to the run, for the dashboard. It creates no user;
+    create the login with ``createsuperuser``. It refuses to run when ``lfs_init`` has not run yet or the catalog
+    already has products, so demo data never mixes with a real shop::
+
+        $ python manage.py migrate
+        $ python manage.py lfs_init
+        $ python manage.py lfs_seed
+
 lfs_regenerate_thumbs
     Creates the missing thumbnails of the images of the shop, the categories and the products, for instance after
     :ref:`LFS_THUMBNAIL_SIZES <settings_miscellaneous>` has been changed.
