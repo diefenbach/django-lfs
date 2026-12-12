@@ -28,6 +28,9 @@ msgstr ""
 "Alle Änderungen jeder LFS-Version, die neueste zuerst. Was beim "
 "Aktualisieren zu tun ist, steht in den :doc:`upgrade_notes`."
 
+msgid "1.18.3 (2026-12-12)"
+msgstr "1.18.3 (2026-12-12)"
+
 msgid "1.18.4 (unreleased)"
 msgstr "1.18.4 (unveröffentlicht)"
 
@@ -82,9 +85,6 @@ msgstr ""
 "gemeldet, und der Banner fragt erneut. Bisher blendete ein solches Cookie"
 " den Banner dauerhaft aus, ohne dass eine Einwilligung vorlag; Fehler des"
 " Skripts wurden stillschweigend verschluckt."
-
-msgid "1.18.3 (unreleased)"
-msgstr "1.18.3 (unveröffentlicht)"
 
 msgid ""
 "A field of a shop's own contact form (``LFS_CONTACT_FORM``) without a "
@@ -6084,4 +6084,7 @@ msgstr "Erste öffentliche Beta-Version"
 
 #~ msgid "1.18.2 (unreleased)"
 #~ msgstr "1.18.2 (unveröffentlicht)"
+
+#~ msgid "1.18.3 (unreleased)"
+#~ msgstr "1.18.3 (unveröffentlicht)"
 

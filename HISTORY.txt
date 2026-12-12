@@ -21,7 +21,7 @@ Fixed
   console and the banner asks again. Before, such a cookie hid the banner for good without any consent; errors of the
   script were swallowed silently.
 
-1.18.3 (unreleased)
+1.18.3 (2026-12-12)
 ===================
 
 Fixed
