@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 05:40+0100\n"
+"POT-Creation-Date: 2026-12-12 08:18+0100\n"
 "PO-Revision-Date: 2009-02-22 07:20+0100\n"
 "Last-Translator: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -68,7 +68,7 @@ msgstr "Stadt"
 msgid "State"
 msgstr "Status"
 
-#: addresses/models.py:53 settings.py:83
+#: addresses/models.py:53 settings.py:174
 msgid "Country"
 msgstr "Land"
 
@@ -94,8 +94,9 @@ msgstr "Firmenname"
 msgid "Phone"
 msgstr "Telefon"
 
-#: addresses/models.py:125 checkout/views.py:56 customer/views.py:61
-#: customer/views.py:68 manage/templates/manage/review_mails/_main.html:19
+#: addresses/models.py:125 checkout/views.py:55 contact/forms.py:41
+#: customer/views.py:61 customer/views.py:68
+#: manage/templates/manage/review_mails/_main.html:19
 msgid "E-Mail"
 msgstr "E-Mail"
 
@@ -233,8 +234,9 @@ msgstr ""
 
 #: catalog/models.py:159 catalog/models.py:626 catalog/models.py:2301
 #: catalog/models.py:2405 catalog/models.py:2609 catalog/models.py:2818
-#: catalog/models.py:3107 discounts/models.py:49 manage/customers/forms.py:9
-#: manage/products/forms.py:52 manage/reviews/forms.py:9
+#: catalog/models.py:3107 contact/forms.py:40 discounts/models.py:49
+#: manage/customers/forms.py:9 manage/products/forms.py:52
+#: manage/reviews/forms.py:9
 #: manage/templates/manage/categories/delete_category.html:19
 #: manage/templates/manage/customers/customer_list.html:102
 #: manage/templates/manage/delivery_times/delete_delivery_time.html:19
@@ -286,7 +288,7 @@ msgid "Show all products"
 msgstr "Alle Produkte anzeigen"
 
 #: catalog/models.py:167 catalog/models.py:2302 catalog/models.py:2415
-#: catalog/settings.py:71 discounts/models.py:56
+#: catalog/settings.py:72 discounts/models.py:56
 #: manage/templates/manage/base.html:97
 #: manage/templates/manage/carts/cart_list.html:86
 #: manage/templates/manage/dashboard/tiles/quick_links.html:10
@@ -387,7 +389,7 @@ msgstr "Meta Description"
 msgid "Category"
 msgstr "Kategorie"
 
-#: catalog/models.py:210 catalog/settings.py:72 manage/products/views.py:176
+#: catalog/models.py:210 catalog/settings.py:73 manage/products/views.py:176
 #: manage/templates/manage/base.html:96
 #: manage/templates/manage/categories/category.html:21
 #: manage/templates/manage/categories/category.html:61
@@ -433,7 +435,7 @@ msgstr "Ihre eindeutige Artikelnummer des Produkts."
 #: manage/templates/manage/properties/_options.html:60
 #: manage/templates/manage/review_mails/_main.html:22
 #: manage/templates/manage/shipping_methods/tabs/_prices.html:28
-#: order/models.py:72 payment/models.py:76 payment/models.py:125
+#: order/models.py:72 payment/models.py:76 payment/models.py:126
 #: shipping/models.py:79 shipping/models.py:164
 msgid "Price"
 msgstr "Preis"
@@ -490,7 +492,7 @@ msgstr "Angebotspreis"
 #: manage/templates/manage/snippets/product_list_picked.html:32
 #: manage/templates/manage/static_blocks/delete_static_block.html:22
 #: marketing/models.py:39 page/models.py:16 payment/models.py:69
-#: payment/models.py:127 shipping/models.py:72 shipping/models.py:166
+#: payment/models.py:128 shipping/models.py:72 shipping/models.py:166
 #: core/models.py:93
 msgid "Active"
 msgstr "Aktiv"
@@ -542,19 +544,19 @@ msgstr "Einheit der Verpackungseinheit"
 msgid "Static block"
 msgstr "Statischer Block"
 
-#: catalog/models.py:707 criteria/models.py:814 settings.py:87
+#: catalog/models.py:707 criteria/models.py:814 settings.py:178
 msgid "Weight"
 msgstr "Gewicht"
 
-#: catalog/models.py:708 criteria/models.py:591 settings.py:84
+#: catalog/models.py:708 criteria/models.py:591 settings.py:175
 msgid "Height"
 msgstr "Höhe"
 
-#: catalog/models.py:709 criteria/models.py:633 settings.py:85
+#: catalog/models.py:709 criteria/models.py:633 settings.py:176
 msgid "Length"
 msgstr "Länge"
 
-#: catalog/models.py:710 criteria/models.py:856 settings.py:86
+#: catalog/models.py:710 criteria/models.py:856 settings.py:177
 msgid "Width"
 msgstr "Breite"
 
@@ -734,7 +736,7 @@ msgstr "Konfigurierbar"
 #: manage/templates/manage/properties/delete_property.html:22
 #: manage/templates/manage/property_groups/tabs/_properties.html:69
 #: manage/templates/manage/property_groups/tabs/_properties.html:108
-#: payment/models.py:82
+#: payment/models.py:83
 msgid "Type"
 msgstr "Typ"
 
@@ -851,24 +853,24 @@ msgstr "Bestätigt am"
 msgid "Notified"
 msgstr "Benachrichtigt am"
 
-#: catalog/settings.py:10
+#: catalog/settings.py:11
 msgid "Integer"
 msgstr "Ganzzahl"
 
-#: catalog/settings.py:11
+#: catalog/settings.py:12
 msgid "Decimal 0.1"
 msgstr "Dezimalzahl 0,1"
 
-#: catalog/settings.py:12
+#: catalog/settings.py:13
 msgid "Decimal 0.01"
 msgstr "Dezimalzahl 0,01"
 
-#: catalog/settings.py:19 catalog/settings.py:30 catalog/settings.py:37
-#: catalog/settings.py:44
+#: catalog/settings.py:20 catalog/settings.py:31 catalog/settings.py:38
+#: catalog/settings.py:45
 msgid "Standard"
 msgstr "Standard"
 
-#: catalog/settings.py:20 manage/reviews/forms.py:33
+#: catalog/settings.py:21 manage/reviews/forms.py:33
 #: manage/templates/manage/actions/delete_action.html:28
 #: manage/templates/manage/discounts/delete_discount.html:35
 #: manage/templates/manage/pages/delete_page.html:28
@@ -884,7 +886,7 @@ msgstr "Standard"
 msgid "Yes"
 msgstr "Ja"
 
-#: catalog/settings.py:21 manage/reviews/forms.py:34
+#: catalog/settings.py:22 manage/reviews/forms.py:34
 #: manage/templates/manage/actions/delete_action.html:30
 #: manage/templates/manage/discounts/delete_discount.html:37
 #: manage/templates/manage/pages/delete_page.html:30
@@ -899,148 +901,140 @@ msgstr "Ja"
 msgid "No"
 msgstr "Nein"
 
-#: catalog/settings.py:31 catalog/settings.py:38 catalog/settings.py:45
+#: catalog/settings.py:32 catalog/settings.py:39 catalog/settings.py:46
 msgid "Product with variants"
 msgstr "Produkt mit Varianten"
 
-#: catalog/settings.py:32 catalog/settings.py:39
+#: catalog/settings.py:33 catalog/settings.py:40
 msgid "Variant"
 msgstr "Variante"
 
-#: catalog/settings.py:33 catalog/settings.py:40 catalog/settings.py:46
+#: catalog/settings.py:34 catalog/settings.py:41 catalog/settings.py:47
 msgid "Configurable product"
 msgstr "Konfigurierbares Produkt"
 
-#: catalog/settings.py:54 catalog/settings.py:157
-#: manage/templates/manage/products/tabs/_variants.html:84
+#: catalog/settings.py:55
+#: manage/templates/manage/products/tabs/_variants.html:84 settings.py:138
 msgid "Default"
 msgstr "Standard"
 
-#: catalog/settings.py:55
+#: catalog/settings.py:56
 msgid "Cheapest price"
 msgstr "Günstigster Preis"
 
-#: catalog/settings.py:56
+#: catalog/settings.py:57
 msgid "Cheapest base price"
 msgstr "Günstigster Grundpreis"
 
-#: catalog/settings.py:57
+#: catalog/settings.py:58
 msgid "Cheapest prices"
 msgstr "Günstigste Preise"
 
-#: catalog/settings.py:63
+#: catalog/settings.py:64
 msgid "List"
 msgstr "Liste"
 
-#: catalog/settings.py:64
+#: catalog/settings.py:65
 msgid "Select"
 msgstr "Auswahlbox"
 
-#: catalog/settings.py:81
+#: catalog/settings.py:82
 msgctxt "Delivery time"
 msgid "hours"
 msgstr "Stunden"
 
-#: catalog/settings.py:82
+#: catalog/settings.py:83
 msgctxt "Delivery time"
 msgid "days"
 msgstr "Werktage"
 
-#: catalog/settings.py:83
+#: catalog/settings.py:84
 msgctxt "Delivery time"
 msgid "weeks"
 msgstr "Wochen"
 
-#: catalog/settings.py:84
+#: catalog/settings.py:85
 msgctxt "Delivery time"
 msgid "months"
 msgstr "Monate"
 
-#: catalog/settings.py:88
+#: catalog/settings.py:89
 msgctxt "Delivery time"
 msgid "hour"
 msgstr "Stunde"
 
-#: catalog/settings.py:89
+#: catalog/settings.py:90
 msgctxt "Delivery time"
 msgid "day"
 msgstr "Werktag"
 
-#: catalog/settings.py:90
+#: catalog/settings.py:91
 msgctxt "Delivery time"
 msgid "week"
 msgstr "Woche"
 
-#: catalog/settings.py:91
+#: catalog/settings.py:92
 msgctxt "Delivery time"
 msgid "month"
 msgstr "Monat"
 
-#: catalog/settings.py:104
+#: catalog/settings.py:105
 msgid "Float field"
 msgstr "Dezimalfeld"
 
-#: catalog/settings.py:105
+#: catalog/settings.py:106
 msgid "Text field"
 msgstr "Textfeld"
 
-#: catalog/settings.py:106
+#: catalog/settings.py:107
 msgid "Select field"
 msgstr "Auswahlfeld"
 
-#: catalog/settings.py:113
+#: catalog/settings.py:114
 msgid "None"
 msgstr "Keins"
 
-#: catalog/settings.py:114
+#: catalog/settings.py:115
 msgid "Size"
 msgstr "Größe"
 
-#: catalog/settings.py:115
+#: catalog/settings.py:116
 msgid "Color"
 msgstr "Farbe"
 
-#: catalog/settings.py:116
+#: catalog/settings.py:117
 msgid "Material"
 msgstr "Material"
 
-#: catalog/settings.py:117
+#: catalog/settings.py:118
 msgid "Pattern"
 msgstr "Muster"
 
-#: catalog/settings.py:125
+#: catalog/settings.py:126
 msgid "Automatic"
 msgstr "Automatisch"
 
-#: catalog/settings.py:126
+#: catalog/settings.py:127
 msgid "Fixed step"
 msgstr "Feste Schritte"
 
-#: catalog/settings.py:127
+#: catalog/settings.py:128
 msgid "Manual steps"
 msgstr "Manuelle Schritte"
 
-#: catalog/settings.py:141
-msgid "Category with products"
-msgstr "Kategorie mit Produkten"
-
-#: catalog/settings.py:146
-msgid "Category with subcategories"
-msgstr "Kategorie mit Unterkategorien"
-
-#: catalog/settings.py:170 catalog/settings.py:177
+#: catalog/settings.py:150
 msgid "Price ascending"
 msgstr "Preis aufsteigend"
 
-#: catalog/settings.py:171 catalog/settings.py:178
+#: catalog/settings.py:151
 msgid "Price descending"
 msgstr "Preis absteigend"
 
-#: catalog/settings.py:172 catalog/settings.py:179
+#: catalog/settings.py:152
 msgid "Name ascending"
 msgstr "Name aufsteigend"
 
-#: catalog/settings.py:173 catalog/settings.py:180
+#: catalog/settings.py:153
 msgid "Name descending"
 msgstr "Name absteigend"
 
@@ -1082,7 +1076,7 @@ msgstr "Das Produkt wurde gemäß Ihrer Auswahl geändert."
 msgid "Price has been changed according to your selection."
 msgstr "Der Preis wurde gemäß Ihrer Auswahl geändert."
 
-#: catalog/views.py:198 catalog/views.py:915
+#: catalog/views.py:198 catalog/views.py:911
 msgid "The chosen combination of properties is not deliverable."
 msgstr "Die gewählte Kombination von Eigenschaften ist nicht lieferbar"
 
@@ -1102,47 +1096,199 @@ msgstr "Gleich der Lieferadresse"
 msgid "Your message to us"
 msgstr "Ihre Nachricht an uns"
 
-#: checkout/settings.py:8
+#: checkout/settings.py:9
 msgid "Anonymous and Authenticated"
 msgstr "Anonym und authentifiziert"
 
-#: checkout/settings.py:9
+#: checkout/settings.py:10
 msgid "Anonymous only"
 msgstr "Nur anonym"
 
-#: checkout/settings.py:10
+#: checkout/settings.py:11
 msgid "Authenticated only"
 msgstr "Nur authentifiziert"
 
-#: checkout/views.py:69 customer/views.py:83
+#: checkout/views.py:68 customer/views.py:83
 msgid "You have been logged in."
 msgstr "Sie sind nun angemeldet."
 
-#: checkout/views.py:98 customer/views.py:117
+#: checkout/views.py:97 customer/views.py:117
 msgid "You have been registered and logged in."
 msgstr "Sie sind nun registriert und angemeldet."
 
-#: checkout/views.py:241
+#: checkout/views.py:240
 msgid "Please confirm our terms and conditions"
 msgstr "Bitte bestätigen Sie unsere AGB."
 
-#: checkout/views_new.py:192
+#: checkout/views_new.py:193
 msgid "Your cart is empty, no order has been placed."
 msgstr "Ihr Warenkorb ist leer, es wurde keine Bestellung aufgegeben."
 
-#: checkout/views_new.py:208
+#: checkout/views_new.py:209
 msgid ""
 "Your shipping or payment method has been changed, please check your order."
 msgstr ""
 "Ihre Liefermethode oder Zahlungsweise wurde geändert, bitte prüfen Sie Ihre "
 "Bestellung."
 
-#: checkout/views_new.py:271
+#: checkout/views_new.py:272
 msgid ""
 "Too many invalid voucher numbers have been entered. Please try again later."
 msgstr ""
 "Es wurden zu viele ungültige Gutscheinnummern eingegeben. Bitte versuchen "
 "Sie es später noch einmal."
+
+#: contact/forms.py:42
+msgid "Subject"
+msgstr "Betreff"
+
+#: contact/forms.py:43 order/models.py:108
+msgid "Message"
+msgstr "Nachricht"
+
+#: contact/forms.py:87
+msgid "Your message could not be sent. Please try again."
+msgstr ""
+"Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut."
+
+#: contact/utils.py:24
+msgid "New message"
+msgstr "Neue Nachricht"
+
+#: contact/utils.py:25
+#, python-format
+msgid "[%(shop)s contact form] %(subject)s"
+msgstr "[%(shop)s Kontaktform] %(subject)s"
+
+#: contact/views.py:48
+#, python-format
+msgid "Availability of '%(product_name)s'%(sku)s"
+msgstr "Lieferbarkeit von '%(product_name)s'%(sku)s"
+
+#: cookie_consent/apps.py:11
+msgid "Cookie consent"
+msgstr "Cookie-Zustimmung"
+
+#: cookie_consent/templates/lfs_cookie_consent/cookie_banner.html:16
+msgid "Accept all"
+msgstr "Alle akzeptieren"
+
+#: cookie_consent/templates/lfs_cookie_consent/cookie_banner.html:19
+msgid "Decline all"
+msgstr "Alle ablehnen"
+
+#: cookie_consent/templates/lfs_cookie_consent/cookie_banner.html:22
+#: manage/templates/manage/review_mails/review_mails.html:40
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: cookie_consent/templates/lfs_cookie_consent/cookie_banner_text.html:1
+msgid "This website uses cookies."
+msgstr "Diese Website verwendet Cookies."
+
+#: cookie_consent/templates/lfs_cookie_consent/cookie_banner_text.html:2
+msgid "Technically necessary cookies are always set."
+msgstr "Technisch notwendige Cookies werden immer gesetzt."
+
+#: cookie_consent/templates/lfs_cookie_consent/cookie_banner_text.html:4
+msgid ""
+"With your consent, we also use cookies to measure how our website is used or "
+"to evaluate our advertising. You can decline them, and you can change your "
+"choice at any time with \"Cookie settings\" at the bottom of the page."
+msgstr ""
+"Mit Ihrer Zustimmung verwenden wir außerdem Cookies, um die Nutzung unserer "
+"Website zu messen oder unsere Werbung auszuwerten. Sie können diese ablehnen "
+"und Ihre Auswahl jederzeit über „Cookie-Einstellungen“ unten auf der Seite "
+"ändern."
+
+#: cookie_consent/templates/lfs_cookie_consent/cookie_categories.html:5
+msgid "Choose which cookies you allow:"
+msgstr "Wählen Sie, welche Cookies Sie zulassen:"
+
+#: cookie_consent/templates/lfs_cookie_consent/cookie_categories.html:9
+msgid "Technically necessary"
+msgstr "Technisch notwendig"
+
+#: cookie_consent/templates/lfs_cookie_consent/cookie_categories.html:10
+msgid "Required for the website to work"
+msgstr "Erforderlich, damit die Website funktioniert"
+
+#: cookie_consent/templates/lfs_cookie_consent/cookie_categories.html:20
+msgid "Analytics and statistics"
+msgstr "Analyse und Statistik"
+
+#: cookie_consent/templates/lfs_cookie_consent/cookie_categories.html:21
+msgid "Measure how the website is used, to improve it"
+msgstr "Messen, wie die Website genutzt wird, um sie zu verbessern"
+
+#: cookie_consent/templates/lfs_cookie_consent/cookie_categories.html:32
+msgid "Advertising and marketing"
+msgstr "Werbung und Marketing"
+
+#: cookie_consent/templates/lfs_cookie_consent/cookie_categories.html:33
+msgid "Measure the success of our advertising"
+msgstr "Den Erfolg unserer Werbung messen"
+
+#: cookie_consent/templates/lfs_cookie_consent/cookie_modal.html:3
+msgid "Cookie settings"
+msgstr "Cookie-Einstellungen"
+
+#: cookie_consent/templates/lfs_cookie_consent/cookie_modal.html:6
+msgid "Save selection"
+msgstr "Auswahl speichern"
+
+#: cookie_consent/templates/lfs_cookie_consent/cookie_modal.html:7
+#: manage/templates/manage/actions/add_action.html:19
+#: manage/templates/manage/actions/delete_action.html:45
+#: manage/templates/manage/back_in_stock/delete_back_in_stock.html:20
+#: manage/templates/manage/carts/delete_cart.html:59
+#: manage/templates/manage/categories/add_category.html:29
+#: manage/templates/manage/categories/delete_category.html:57
+#: manage/templates/manage/criteria/criteria_modal.html:17
+#: manage/templates/manage/customer_taxes/add_customer_tax.html:19
+#: manage/templates/manage/customer_taxes/delete_customer_tax.html:36
+#: manage/templates/manage/dashboard/dashboard.html:31
+#: manage/templates/manage/delivery_times/add_delivery_time.html:19
+#: manage/templates/manage/delivery_times/delete_delivery_time.html:39
+#: manage/templates/manage/discounts/add_discount.html:19
+#: manage/templates/manage/discounts/delete_discount.html:52
+#: manage/templates/manage/images/delete_images_confirm.html:45
+#: manage/templates/manage/manufacturers/add_manufacturer.html:19
+#: manage/templates/manage/manufacturers/delete_manufacturer.html:46
+#: manage/templates/manage/manufacturers/move_products.html:24
+#: manage/templates/manage/orders/delete_order.html:45
+#: manage/templates/manage/orders/send_order.html:22
+#: manage/templates/manage/pages/add_page.html:19
+#: manage/templates/manage/pages/delete_page.html:45
+#: manage/templates/manage/payment_methods/add_payment_method.html:19
+#: manage/templates/manage/payment_methods/delete_payment_method.html:42
+#: manage/templates/manage/portlets/portlet_add.html:38
+#: manage/templates/manage/portlets/portlet_edit.html:25
+#: manage/templates/manage/portlets/remove_portlets.html:21
+#: manage/templates/manage/product_taxes/add_tax.html:19
+#: manage/templates/manage/product_taxes/delete_tax.html:41
+#: manage/templates/manage/products/add_product.html:22
+#: manage/templates/manage/products/change_type.html:18
+#: manage/templates/manage/products/delete_product.html:54
+#: manage/templates/manage/products/remove_property_group.html:28
+#: manage/templates/manage/products/tabs/_variants.html:151
+#: manage/templates/manage/properties/add_property.html:19
+#: manage/templates/manage/properties/delete_property.html:45
+#: manage/templates/manage/property_groups/add_property_group.html:12
+#: manage/templates/manage/property_groups/delete_property_group.html:36
+#: manage/templates/manage/property_groups/remove_confirm.html:72
+#: manage/templates/manage/reviews/delete_review.html:47
+#: manage/templates/manage/shipping_methods/add_shipping_method.html:19
+#: manage/templates/manage/shipping_methods/delete_shipping_method.html:46
+#: manage/templates/manage/snippets/save_pill.html:13
+#: manage/templates/manage/snippets/sortable_items_confirm.html:20
+#: manage/templates/manage/static_blocks/add_static_block.html:19
+#: manage/templates/manage/static_blocks/delete_static_block.html:42
+#: manage/templates/manage/voucher/add_voucher_group.html:12
+#: manage/templates/manage/voucher/delete_voucher_group.html:41
+#: manage/templates/manage/voucher/delete_vouchers.html:27
+msgid "Cancel"
+msgstr "Abbrechen"
 
 #: criteria/models.py:106
 msgid "Sub type"
@@ -1895,7 +2041,7 @@ msgid "Order State"
 msgstr "Bestellstatus"
 
 #: manage/orders/forms.py:34 manage/templates/manage/orders/order.html:233
-#: order/models.py:94 settings.py:89
+#: order/models.py:94 settings.py:180
 msgid "Payment Method"
 msgstr "Zahlungsweise"
 
@@ -2489,58 +2635,6 @@ msgstr "Shop ansehen"
 msgid "Add Action"
 msgstr "Aktion hinzufügen"
 
-#: manage/templates/manage/actions/add_action.html:19
-#: manage/templates/manage/actions/delete_action.html:45
-#: manage/templates/manage/back_in_stock/delete_back_in_stock.html:20
-#: manage/templates/manage/carts/delete_cart.html:59
-#: manage/templates/manage/categories/add_category.html:29
-#: manage/templates/manage/categories/delete_category.html:57
-#: manage/templates/manage/criteria/criteria_modal.html:17
-#: manage/templates/manage/customer_taxes/add_customer_tax.html:19
-#: manage/templates/manage/customer_taxes/delete_customer_tax.html:36
-#: manage/templates/manage/dashboard/dashboard.html:31
-#: manage/templates/manage/delivery_times/add_delivery_time.html:19
-#: manage/templates/manage/delivery_times/delete_delivery_time.html:39
-#: manage/templates/manage/discounts/add_discount.html:19
-#: manage/templates/manage/discounts/delete_discount.html:52
-#: manage/templates/manage/images/delete_images_confirm.html:45
-#: manage/templates/manage/manufacturers/add_manufacturer.html:19
-#: manage/templates/manage/manufacturers/delete_manufacturer.html:46
-#: manage/templates/manage/manufacturers/move_products.html:24
-#: manage/templates/manage/orders/delete_order.html:45
-#: manage/templates/manage/orders/send_order.html:22
-#: manage/templates/manage/pages/add_page.html:19
-#: manage/templates/manage/pages/delete_page.html:45
-#: manage/templates/manage/payment_methods/add_payment_method.html:19
-#: manage/templates/manage/payment_methods/delete_payment_method.html:42
-#: manage/templates/manage/portlets/portlet_add.html:38
-#: manage/templates/manage/portlets/portlet_edit.html:25
-#: manage/templates/manage/portlets/remove_portlets.html:21
-#: manage/templates/manage/product_taxes/add_tax.html:19
-#: manage/templates/manage/product_taxes/delete_tax.html:41
-#: manage/templates/manage/products/add_product.html:22
-#: manage/templates/manage/products/change_type.html:18
-#: manage/templates/manage/products/delete_product.html:54
-#: manage/templates/manage/products/remove_property_group.html:28
-#: manage/templates/manage/products/tabs/_variants.html:151
-#: manage/templates/manage/properties/add_property.html:19
-#: manage/templates/manage/properties/delete_property.html:45
-#: manage/templates/manage/property_groups/add_property_group.html:12
-#: manage/templates/manage/property_groups/delete_property_group.html:36
-#: manage/templates/manage/property_groups/remove_confirm.html:72
-#: manage/templates/manage/reviews/delete_review.html:47
-#: manage/templates/manage/shipping_methods/add_shipping_method.html:19
-#: manage/templates/manage/shipping_methods/delete_shipping_method.html:46
-#: manage/templates/manage/snippets/save_pill.html:13
-#: manage/templates/manage/snippets/sortable_items_confirm.html:20
-#: manage/templates/manage/static_blocks/add_static_block.html:19
-#: manage/templates/manage/static_blocks/delete_static_block.html:42
-#: manage/templates/manage/voucher/add_voucher_group.html:12
-#: manage/templates/manage/voucher/delete_voucher_group.html:41
-#: manage/templates/manage/voucher/delete_vouchers.html:27
-msgid "Cancel"
-msgstr "Abbrechen"
-
 #: manage/templates/manage/actions/delete_action.html:4
 #: manage/templates/manage/actions/delete_action.html:41
 msgid "Delete Action"
@@ -2730,7 +2824,7 @@ msgstr "Lieferzeiten"
 #: manage/templates/manage/manufacturers/manufacturer.html:11
 #: manage/templates/manage/manufacturers/manufacturer.html:43
 #: manage/templates/manage/manufacturers/no_manufacturers.html:14
-#: core/templatetags/lfs_tags.py:224 core/templatetags/lfs_tags.py:251
+#: core/templatetags/lfs_tags.py:225 core/templatetags/lfs_tags.py:252
 msgid "Manufacturers"
 msgstr "Hersteller"
 
@@ -3981,7 +4075,7 @@ msgid "Addresses & Methods"
 msgstr "Adressen & Methoden"
 
 #: manage/templates/manage/orders/order.html:227 order/models.py:88
-#: settings.py:88
+#: settings.py:179
 msgid "Shipping Method"
 msgstr "Lieferarten"
 
@@ -4151,7 +4245,7 @@ msgstr "Preis hinzufügen"
 
 #: manage/templates/manage/payment_methods/tabs/_prices.html:27
 #: manage/templates/manage/shipping_methods/tabs/_prices.html:27
-#: payment/models.py:70 payment/models.py:126 shipping/models.py:73
+#: payment/models.py:70 payment/models.py:127 shipping/models.py:73
 #: shipping/models.py:165
 msgid "Priority"
 msgstr "Priorität"
@@ -5060,7 +5154,7 @@ msgstr "Bestellung ansehen"
 msgid "No e-mails have been sent"
 msgstr "Es wurden keine Bewertungsmails versendet."
 
-#: manage/templates/manage/review_mails/_main.html:75 order/settings.py:17
+#: manage/templates/manage/review_mails/_main.html:75 order/settings.py:18
 msgid "Sent"
 msgstr "Versendet"
 
@@ -5144,10 +5238,6 @@ msgid ""
 msgstr ""
 "Die Benachrichtigungsadressen des Shops erhalten eine Kopie jeder Mail "
 "(nicht im Test)."
-
-#: manage/templates/manage/review_mails/review_mails.html:40
-msgid "Settings"
-msgstr "Einstellungen"
 
 #: manage/templates/manage/review_mails/review_mails.html:45
 msgid "Delay"
@@ -5922,10 +6012,6 @@ msgstr "Gutscheinwert"
 msgid "Voucher tax"
 msgstr "Gutschein MwSt."
 
-#: order/models.py:108
-msgid "Message"
-msgstr "Nachricht"
-
 #: order/models.py:109
 msgid "pay_link"
 msgstr "Bezahllink"
@@ -5974,39 +6060,39 @@ msgstr "Lieferzeit Bestellung"
 msgid "Order delivery times"
 msgstr "Lieferzeiten Bestellung"
 
-#: order/settings.py:14
+#: order/settings.py:15
 msgid "Submitted"
 msgstr "Eingereicht"
 
-#: order/settings.py:15
+#: order/settings.py:16
 msgid "Paid"
 msgstr "Bezahlt"
 
-#: order/settings.py:16
+#: order/settings.py:17
 msgid "Prepared"
 msgstr "Vorbereitet"
 
-#: order/settings.py:18
+#: order/settings.py:19
 msgid "Closed"
 msgstr "Geschlossen"
 
-#: order/settings.py:19
+#: order/settings.py:20
 msgid "Canceled"
 msgstr "Storniert"
 
-#: order/settings.py:20
+#: order/settings.py:21
 msgid "Payment Failed"
 msgstr "Bezahlung war nicht erfolgreich"
 
-#: order/settings.py:21
+#: order/settings.py:22
 msgid "Payment Flagged"
 msgstr "Bezahlung ist markiert"
 
-#: other_translations.py:5 settings.py:74 settings.py:78
+#: other_translations.py:5 settings.py:165 settings.py:169
 msgid "Price excludes tax"
 msgstr "Preis netto"
 
-#: other_translations.py:6 settings.py:73 settings.py:77
+#: other_translations.py:6 settings.py:164 settings.py:168
 msgid "Price includes tax"
 msgstr "Preis brutto"
 
@@ -6042,11 +6128,11 @@ msgstr "Letzte Bestellnummer"
 msgid "Format"
 msgstr "Format"
 
-#: other_translations.py:17 settings.py:81
+#: other_translations.py:17 settings.py:172
 msgid "Cart Price"
 msgstr "Preis Warenkorb"
 
-#: other_translations.py:18 settings.py:82
+#: other_translations.py:18 settings.py:173
 msgid "Combined Length and Girth"
 msgstr "Gurtmaß"
 
@@ -6074,11 +6160,11 @@ msgstr "Text"
 msgid "note"
 msgstr "Notiz"
 
-#: payment/models.py:79
+#: payment/models.py:80
 msgid "Module"
 msgstr "Modul"
 
-#: payment/models.py:123
+#: payment/models.py:124
 msgid "Payment method"
 msgstr "Zahlungsweise"
 
@@ -6138,13 +6224,21 @@ msgid "Latest products"
 msgstr "Neueste Produkte"
 
 #: portlet/templatetags/lfs_portlets_tags.py:69
-#: core/templatetags/lfs_tags.py:243
+#: core/templatetags/lfs_tags.py:244
 msgid "Information"
 msgstr "Information"
 
 #: portlet/templatetags/lfs_portlets_tags.py:81
 msgid "Recent Products"
 msgstr "Kürzlich angesehene Produkte"
+
+#: settings.py:126
+msgid "Category with products"
+msgstr "Kategorie mit Produkten"
+
+#: settings.py:131
+msgid "Category with subcategories"
+msgstr "Kategorie mit Unterkategorien"
 
 #: shipping/models.py:76
 msgid "Note"
@@ -6390,7 +6484,7 @@ msgstr "Tabs"
 msgid "Footer"
 msgstr "Fußzeile"
 
-#: core/templatetags/lfs_tags.py:287
+#: core/templatetags/lfs_tags.py:288
 #, python-format
 msgid "%s tag needs group id as argument"
 msgstr "Das Tag %s braucht die ID einer Gruppe als Argument"

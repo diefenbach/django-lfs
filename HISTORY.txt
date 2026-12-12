@@ -21,6 +21,13 @@ Added
   installed apps in the groups ``LFS extensions``, ``Apps in project`` and ``Other packages``, each with the package
   that provides it and its real version (before, most apps showed ``N/A``); and a button ``Copy for support`` that
   copies it all as plain text.
+* Cookie consent banner in LFS itself (``lfs.cookie_consent``, in ``LFS_APPS``), moved from the add-on
+  lfs-cookie-consent: the same cookie ``cookie-consent``, browser event ``lfs:consent-changed``, template tags
+  (``lfs_cookie_consent_tags``), templates and static files. Its texts are translated, and its settings dialog lists
+  the providers that need consent under their category.
+* Add-ons declare what they need consent for on their app configuration (``lfs_consent``); the setting
+  ``LFS_COOKIE_CONSENT`` asks for consent for a shop's own scripts. While the former add-on ``lfs_cookie_consent``
+  is still installed, Django refuses to start with the error ``lfs.cookie_consent.E002``.
 
 Changed
 
@@ -33,9 +40,30 @@ Changed
   lists every setting with its default. Settings that Django needs for model fields or the URL configuration are
   still read once at start. The names in the apps' settings modules (``lfs.addresses.settings.INVOICE_ADDRESS_FORM``,
   ``lfs.checkout.settings.ONE_PAGE_CHECKOUT_FORM``, ...) keep working.
+* The contact form is part of LFS: the app ``lfs.contact`` (in ``LFS_APPS``) replaces the package lfs-contact, which
+  is no longer a dependency. URLs, URL names and templates stay the same, and so does the behaviour of lfs-contact
+  2.1: the protection against bots (a hidden honeypot field and a signed start time) and the URLs ending with a slash
+  (``/contact/``, ``/contact-form-sent/``; the old ones without the slash redirect). ``LFS_CONTACT_FORM`` has its
+  default ``lfs.contact.forms.ContactForm`` in ``lfs.settings.DEFAULTS``. Projects remove ``lfs_contact`` from their
+  ``INSTALLED_APPS`` and their requirements; a shop's own form imports ``ContactForm`` from ``lfs.contact.forms``
+  (see the upgrade notes).
+* The order number generator is part of LFS: the app ``lfs.order_numbers`` replaces the package lfs-order-numbers,
+  which is no longer a dependency. It keeps the app label ``lfs_order_numbers``, its table and its migration, so
+  shops keep their last order number. The default of ``LFS_ORDER_NUMBER_GENERATOR`` is
+  ``lfs.order_numbers.models.OrderNumberGenerator``; a shop that still sets the old path stops at start with the
+  error ``lfs_order_numbers.E001`` (see the upgrade notes).
+* The cookie banner, its settings dialog and the footer link "Cookie settings" appear only when something needs
+  consent: an installed app that declares it, or ``LFS_COOKIE_CONSENT = True``. A shop without tracking shows no
+  banner. The settings dialog offers only the categories something needs, and "Accept all" leaves the others
+  declined. The default theme includes the banner itself; a shop's own templates that still load it show it once.
 * The localized address forms come from django-address-formats 2 instead of lfs-postal 1: the package was renamed,
   its code and the app ``postal`` are the same. Shops that list ``lfs-postal`` in their requirements switch to
   ``django-address-formats`` (see the upgrade notes).
+
+Fixed
+
+* Two orders placed at the same moment could get the same order number. The order number generator now reads and
+  increments the last number under a row lock (on databases with row locks, such as PostgreSQL).
 
 Removed
 

@@ -1,0 +1,198 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2009-2026, Kai Diefenbach, et al.
+# This file is distributed under the same license as the django-lfs package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: django-lfs 1.17\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-12 08:09+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: de\n"
+"Language-Team: de <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Cookie consent"
+msgstr "Cookie-Einwilligung"
+
+msgid ""
+"LFS asks visitors for their consent to analytics and advertising cookies "
+"with a banner and a settings dialog (``lfs.cookie_consent``, part of "
+"``LFS_APPS``). The choice is stored in the cookie ``cookie-consent``, and"
+" scripts learn it from the browser event ``lfs:consent-changed``. The "
+"banner loads no tracking itself."
+msgstr ""
+"LFS fragt Besucher mit einem Banner und einem Einstellungsdialog nach "
+"ihrer Einwilligung in Analyse- und Werbe-Cookies (``lfs.cookie_consent``,"
+" Teil von ``LFS_APPS``). Die Auswahl wird im Cookie ``cookie-consent`` "
+"gespeichert, und Skripte erfahren sie über das Browser-Ereignis ``lfs"
+":consent-changed``. Das Banner lädt selbst kein Tracking."
+
+msgid "When the banner is shown"
+msgstr "Wann das Banner erscheint"
+
+msgid ""
+"A shop that only sets the cookies it needs (session, CSRF) needs no "
+"consent, so LFS shows no banner, no dialog and no \"Cookie settings\" "
+"link by default. They appear when"
+msgstr ""
+"Ein Shop, der nur die Cookies setzt, die er braucht (Session, CSRF), "
+"braucht keine Einwilligung; deshalb zeigt LFS standardmäßig kein Banner, "
+"keinen Dialog und keinen Link „Cookie-Einstellungen“. Sie erscheinen, "
+"wenn"
+
+msgid "an installed app declares a provider that needs consent (see below), or"
+msgstr ""
+"eine installierte App einen Anbieter anmeldet, der eine Einwilligung "
+"braucht (siehe unten), oder"
+
+msgid ""
+"the setting ``LFS_COOKIE_CONSENT`` is ``True``, for scripts of the shop's"
+" own (see :ref:`settings`)."
+msgstr ""
+"die Einstellung ``LFS_COOKIE_CONSENT`` ``True`` ist, für eigene Skripte "
+"des Shops (siehe :ref:`settings`)."
+
+msgid ""
+"The dialog offers the technically necessary cookies (always on), and the "
+"categories analytics and advertising. A category appears only when an "
+"installed app declares a provider for it; the dialog lists the providers'"
+" names under it. With ``LFS_COOKIE_CONSENT`` both categories appear. "
+"\"Accept all\" accepts only the categories the dialog offers; a category "
+"it leaves out stays declined."
+msgstr ""
+"Der Dialog bietet die technisch notwendigen Cookies (immer aktiv) sowie "
+"die Kategorien Analyse und Werbung an. Eine Kategorie erscheint nur, wenn"
+" eine installierte App einen Anbieter für sie anmeldet; der Dialog nennt "
+"die Namen der Anbieter darunter. Mit ``LFS_COOKIE_CONSENT`` erscheinen "
+"beide Kategorien. „Alle akzeptieren“ akzeptiert nur die Kategorien, die "
+"der Dialog anbietet; eine Kategorie, die er weglässt, bleibt abgelehnt."
+
+msgid ""
+"The default theme includes the banner, the dialog, their stylesheet and "
+"script, and the link \"Cookie settings\" in the footer by itself."
+msgstr ""
+"Das Standard-Theme bindet das Banner, den Dialog, ihr Stylesheet und "
+"Skript sowie den Link „Cookie-Einstellungen“ in der Fußzeile selbst ein."
+
+msgid "Declaring a consent need in an add-on"
+msgstr "Einwilligungsbedarf in einem Add-on anmelden"
+
+msgid ""
+"An add-on that loads a provider that needs consent declares it on its "
+"``AppConfig``, one entry per provider and category. ``category`` is "
+"``\"analytics\"`` or ``\"advertising\"``; ``name`` is shown to the "
+"visitor:"
+msgstr ""
+"Ein Add-on, das einen Anbieter lädt, der eine Einwilligung braucht, "
+"meldet ihn in seiner ``AppConfig`` an, mit einem Eintrag je Anbieter und "
+"Kategorie. ``category`` ist ``\"analytics\"`` oder ``\"advertising\"``; "
+"``name`` wird dem Besucher angezeigt:"
+
+msgid ""
+"An entry without a name or with another category fails the system check "
+"``lfs.cookie_consent.E001``."
+msgstr ""
+"Ein Eintrag ohne Namen oder mit einer anderen Kategorie lässt den System-"
+"Check ``lfs.cookie_consent.E001`` fehlschlagen."
+
+msgid "Wiring a provider to the consent"
+msgstr "Einen Anbieter an die Einwilligung anbinden"
+
+msgid ""
+"The banner's script fires ``lfs:consent-changed`` on ``document`` when "
+"the visitor saves a choice, and on every page load when a choice is "
+"stored. ``event.detail`` holds the stored choice:"
+msgstr ""
+"Das Skript des Banners löst ``lfs:consent-changed`` auf ``document`` aus,"
+" wenn der Besucher eine Auswahl speichert, und bei jedem Seitenaufruf, "
+"wenn eine Auswahl gespeichert ist. ``event.detail`` enthält die "
+"gespeicherte Auswahl:"
+
+msgid "Field"
+msgstr "Feld"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Meaning"
+msgstr "Bedeutung"
+
+msgid "``necessary``"
+msgstr "``necessary``"
+
+msgid "boolean"
+msgstr "boolean"
+
+msgid "Always ``true``"
+msgstr "Immer ``true``"
+
+msgid "``analytics``"
+msgstr "``analytics``"
+
+msgid "Consent to analytics"
+msgstr "Einwilligung in Analyse"
+
+msgid "``advertising``"
+msgstr "``advertising``"
+
+msgid "Consent to advertising"
+msgstr "Einwilligung in Werbung"
+
+msgid "``timestamp``"
+msgstr "``timestamp``"
+
+msgid "number"
+msgstr "number"
+
+msgid "When the choice was made, in milliseconds (``Date.now()``)"
+msgstr "Zeitpunkt der Auswahl in Millisekunden (``Date.now()``)"
+
+msgid ""
+"Load your script after ``lfs_cookie_consent/lfs_cookie_consent.js`` "
+"(``defer`` on both keeps the order), so it listens before the first "
+"event. Matomo, for example, starts tracking only with consent:"
+msgstr ""
+"Laden Sie Ihr Skript nach ``lfs_cookie_consent/lfs_cookie_consent.js`` "
+"(``defer`` bei beiden erhält die Reihenfolge), damit es vor dem ersten "
+"Ereignis zuhört. Matomo zum Beispiel erfasst erst mit Einwilligung:"
+
+msgid ""
+"Set ``LFS_COOKIE_CONSENT = True`` for such a script, or declare it in an "
+"app of your project."
+msgstr ""
+"Setzen Sie für ein solches Skript ``LFS_COOKIE_CONSENT = True``, oder "
+"melden Sie es in einer App Ihres Projekts an."
+
+msgid "Your own theme"
+msgstr "Ihr eigenes Theme"
+
+msgid ""
+"A theme with its own ``lfs/base.html`` includes the parts itself; the "
+"tags render nothing when nothing needs consent, and the banner and dialog"
+" only once per page:"
+msgstr ""
+"Ein Theme mit eigenem ``lfs/base.html`` bindet die Teile selbst ein; die "
+"Tags geben nichts aus, wenn nichts eine Einwilligung braucht, und Banner "
+"und Dialog nur einmal je Seite:"
+
+msgid ""
+"The templates ``lfs_cookie_consent/cookie_banner.html`` and "
+"``lfs_cookie_consent/cookie_modal.html`` can be overridden like any "
+"other; ``lfs_cookie_consent/cookie_categories.html`` holds the dialog's "
+"categories. Keep the ids of the buttons and toggles (``lcc-*``), which "
+"the script uses."
+msgstr ""
+"Die Templates ``lfs_cookie_consent/cookie_banner.html`` und "
+"``lfs_cookie_consent/cookie_modal.html`` lassen sich wie alle anderen "
+"überschreiben; ``lfs_cookie_consent/cookie_categories.html`` enthält die "
+"Kategorien des Dialogs. Behalten Sie die IDs der Schaltflächen und "
+"Schalter (``lcc-*``) bei, die das Skript verwendet."
+

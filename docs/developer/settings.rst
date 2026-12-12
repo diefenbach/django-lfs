@@ -29,7 +29,7 @@ Plug-ins
 
 LFS_ORDER_NUMBER_GENERATOR
     The class that creates order numbers. LFS ships with
-    ``lfs_order_numbers.models.OrderNumberGenerator``.
+    ``lfs.order_numbers.models.OrderNumberGenerator``.
 
     .. seealso::
 
@@ -102,6 +102,11 @@ LFS_AFTER_ADD_TO_CART
     ``lfs_checkout_dispatcher``, which redirects directly to the checkout view.
 
 .. _settings_lfs_criteria:
+
+LFS_COOKIE_CONSENT
+    If True, the shop shows the cookie banner although no installed app declares a consent need, for scripts of its
+    own that need consent; the settings dialog then offers analytics and advertising. See :doc:`cookie_consent`.
+    The default value is ``False``.
 
 LFS_CURRENCY
     The currency used in the shop. The default value is ``EUR``.
@@ -221,6 +226,17 @@ Registration
 LFS_REGISTER_FORM
     The form used for user registration. This setting is optional.
     The default value is ``lfs.customer.forms.RegisterForm``.
+
+
+.. _settings_contact:
+
+Contact form
+============
+
+LFS_CONTACT_FORM
+    The form of the contact page. This setting is optional; the default value is ``lfs.contact.forms.ContactForm``.
+    A shop's own form subclasses it, so it keeps the protection against bots (a hidden honeypot field and a signed
+    start time); its ``clean`` must call ``super().clean()``. The mail to the shop lists every field of the form.
 
 
 .. _settings_addresses:

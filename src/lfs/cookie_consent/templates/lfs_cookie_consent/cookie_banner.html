@@ -1,0 +1,32 @@
+{% load i18n %}<div id="lcc-cookie-banner" class="lcc-cookie-banner" role="region" aria-labelledby="lcc-banner-title">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="lcc-cookie-content">
+                    <div class="row">
+                        <div class="col-12 col-md-8">
+                            <div class="lcc-cookie-text">
+                                {% include "lfs_cookie_consent/cookie_banner_text.html" %}
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <div class="lcc-cookie-buttons">
+                                <div class="row">
+                                    <div class="col-12 mb-2">
+                                        <button type="button" id="lcc-accept-all" class="lcc-cookie-btn lcc-btn-accept w-100">{% trans "Accept all" %}</button>
+                                    </div>
+                                    <div class="col-12 mb-2">
+                                        <button type="button" id="lcc-decline-all" class="lcc-cookie-btn lcc-btn-decline w-100">{% trans "Decline all" %}</button>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="button" id="lcc-show-settings" class="lcc-cookie-btn lcc-btn-settings w-100">{% trans "Settings" %}</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

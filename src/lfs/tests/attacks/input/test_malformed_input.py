@@ -16,6 +16,7 @@ from django.test import Client
 from lfs.cart.models import CartItem
 from lfs.catalog.models import Product
 from lfs.catalog.settings import QUANTITY_FIELD_DECIMAL_2, QUANTITY_FIELD_INTEGER
+from lfs.contact.forms import sign_form_start as sign_contact_form_start
 from lfs.customer.forms import sign_form_start
 from lfs.customer.models import Customer
 
@@ -85,9 +86,9 @@ JUNK_REQUESTS = [
     ),
     pytest.param(
         "get",
-        "/contact",
+        "/contact/",
         {"product_id": "abc"},
-        marks=_xfail("lfs_contact's contact_form raises ValueError for a non-numeric product_id"),
+        marks=_xfail("the contact form raises ValueError for a non-numeric product_id"),
         id="contact-product-id-not-a-number",
     ),
     pytest.param(
@@ -265,7 +266,14 @@ def test_registration_with_null_bytes_or_long_values_creates_no_account(shop, va
 
 
 def test_contact_form_with_null_bytes_sends_no_mail(client, shop):
-    response = client.post("/contact", {"name": NULL, "email": "a@example.com", "message": NULL})
+    data = {
+        "name": NULL,
+        "email": "a@example.com",
+        "message": NULL,
+        "started": sign_contact_form_start(time.time() - 10),
+    }
+
+    response = client.post("/contact/", data)
 
     assert response.status_code == 200
     assert mail.outbox == []
@@ -273,9 +281,14 @@ def test_contact_form_with_null_bytes_sends_no_mail(client, shop):
 
 def test_contact_form_with_a_header_injection_in_the_e_mail_sends_no_mail(client, shop):
     """The e-mail becomes the From header; a line break would add headers (e.g. Bcc) to the mail."""
-    data = {"name": "Mallory", "email": "a@example.com\r\nBcc: victim@example.com", "message": "Hi"}
+    data = {
+        "name": "Mallory",
+        "email": "a@example.com\r\nBcc: victim@example.com",
+        "message": "Hi",
+        "started": sign_contact_form_start(time.time() - 10),
+    }
 
-    response = client.post("/contact", data)
+    response = client.post("/contact/", data)
 
     assert response.status_code == 200
     assert mail.outbox == []

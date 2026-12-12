@@ -12,9 +12,10 @@ case "${1-}" in
     --empty) seed=False ;;
     *) echo "Usage: bin/setup [--empty]" >&2; exit 2 ;;
 esac
-# Merge .po files entry by entry (bin/po-merge, see .gitattributes and docs/README.md), in a git checkout only.
+# Merge .po files entry by entry (bin/po-merge, see .gitattributes and docs/README.md), in a git checkout only. The
+# driver is registered by the absolute path of the main checkout, so it also runs in worktrees of older branches.
 if git rev-parse --git-dir >/dev/null 2>&1; then
-    git config merge.po.driver "python3 bin/po-merge %O %A %B"
+    python3 bin/po-merge --register
 fi
 uv sync
 manage() { uv run --no-sync --active python sandbox/manage.py "$@"; }

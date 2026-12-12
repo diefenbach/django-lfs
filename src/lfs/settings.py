@@ -40,6 +40,7 @@ LFS_APPS = [
     "lfs.cart",
     "lfs.catalog",
     "lfs.checkout",
+    "lfs.cookie_consent",
     "lfs.core",
     "lfs.criteria",
     "lfs.customer",
@@ -52,6 +53,7 @@ LFS_APPS = [
     "lfs.manufacturer",
     "lfs.net_price",
     "lfs.order",
+    "lfs.order_numbers",
     "lfs.page",
     "lfs.payment",
     "lfs.portlet",
@@ -61,8 +63,7 @@ LFS_APPS = [
     "lfs.tax",
     "lfs.utils",
     "lfs.voucher",
-    "lfs_contact",
-    "lfs_order_numbers",
+    "lfs.contact",
 ]
 
 # Customers log in with their e-mail address; the model backend keeps the username login of the management.
@@ -113,9 +114,10 @@ DEFAULTS: dict[str, Any] = {
     "LFS_SHIPPING_PHONE_REQUIRED": False,
     "LFS_AUTO_UPDATE_DEFAULT_ADDRESSES": True,
     "LFS_CHECKOUT_NOT_REQUIRED_ADDRESS": "shipping",
-    # Checkout and registration
+    # Checkout, registration and contact
     "LFS_ONE_PAGE_CHECKOUT_FORM": "lfs.checkout.forms.OnePageCheckoutForm",
     "LFS_REGISTER_FORM": "lfs.customer.forms.RegisterForm",
+    "LFS_CONTACT_FORM": "lfs.contact.forms.ContactForm",
     # Catalog
     "CATEGORY_TEMPLATES": [
         {
@@ -147,6 +149,7 @@ DEFAULTS: dict[str, Any] = {
     "LFS_SEND_ORDER_MAIL_ON_CHECKOUT": True,
     "LFS_PAYMENT_METHOD_PROCESSORS": [],
     # Shop
+    "LFS_COOKIE_CONSENT": False,
     "LFS_CURRENCY": "EUR",
     "LFS_IS_LOCAL": False,
     "LFS_SITEMAPS": {},
@@ -156,7 +159,7 @@ DEFAULTS: dict[str, Any] = {
     "LFS_SHOW_GITHUB_STAR": False,
     "LFS_SHOW_BUG_REPORT_LINK": False,
     "LFS_RECENT_PRODUCTS_LIMIT": 5,
-    "LFS_ORDER_NUMBER_GENERATOR": "lfs_order_numbers.models.OrderNumberGenerator",
+    "LFS_ORDER_NUMBER_GENERATOR": "lfs.order_numbers.models.OrderNumberGenerator",
     "LFS_PRICE_CALCULATORS": [
         ["lfs.gross_price.calculator.GrossPriceCalculator", _("Price includes tax")],
         ["lfs.net_price.calculator.NetPriceCalculator", _("Price excludes tax")],

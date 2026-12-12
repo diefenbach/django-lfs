@@ -15,8 +15,8 @@ from lfs.catalog.models import Category, Product, StaticBlock
 from lfs.core.models import Country, Shop
 from lfs.core.utils import get_default_shop
 from lfs.order.settings import CLOSED, ORDER_STATES, SENT
+from lfs.order_numbers.models import OrderNumberGenerator
 from lfs.page.models import Page
-from lfs_order_numbers.models import OrderNumberGenerator
 
 pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("media_root")]
 

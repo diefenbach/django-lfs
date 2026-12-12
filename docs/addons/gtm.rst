@@ -10,11 +10,13 @@ the ``dataLayer``: ``view_item_list``, ``view_item``, ``add_to_cart``, ``begin_c
 Installation
 ============
 
-lfs-gtm needs :doc:`cookie_consent` (pip installs it): without consent, GTM tracks nothing.
+lfs-gtm uses the :doc:`cookie consent banner of LFS </developer/cookie_consent>`: without consent, GTM tracks
+nothing. The releases of lfs-gtm for LFS 1.18 declare the consent they need, so the banner appears once lfs-gtm is
+installed; with an older release, set ``LFS_COOKIE_CONSENT = True``.
 
 .. code-block:: python
 
-    INSTALLED_APPS = [..., "lfs_cookie_consent", "lfs_gtm"]
+    INSTALLED_APPS = [..., "lfs_gtm"]
 
     GTM_ID = "GTM-XXXXXXX"
 

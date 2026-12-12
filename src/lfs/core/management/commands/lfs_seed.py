@@ -663,7 +663,7 @@ class _Seeder:
 
     def _orders(self) -> None:
         """ORDERS orders over the last five months, for the dashboard: the newest three submitted, three paid."""
-        from lfs_order_numbers.models import OrderNumberGenerator
+        from lfs.order_numbers.models import OrderNumberGenerator
 
         usa = Country.objects.get(code="us")
         sellable = [p for p in self.products.values() if p.slug != CONFIGURABLE]
