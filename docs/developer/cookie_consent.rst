@@ -105,3 +105,10 @@ and the banner and dialog only once per page:
 The templates ``lfs_cookie_consent/cookie_banner.html`` and ``lfs_cookie_consent/cookie_modal.html`` can be
 overridden like any other; ``lfs_cookie_consent/cookie_categories.html`` holds the dialog's categories. Keep the ids
 of the buttons and toggles (``lcc-*``), which the script uses.
+
+The dialog works with the keyboard: when it opens, the focus moves to its first switch; Tab and Shift+Tab cycle
+through its controls; Escape closes it like "Cancel"; and the focus returns to the element that opened it (the
+banner's "Settings" button or the "Cookie settings" link). Each switch is a
+``<button type="button" role="switch" aria-checked="…">`` labelled by its category; the script keeps ``aria-checked``
+and the class ``lcc-active`` in step. An overridden ``cookie_modal.html`` should include ``cookie_categories.html``
+rather than write the switches itself; if it does write them, they must be such buttons.

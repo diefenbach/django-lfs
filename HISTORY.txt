@@ -12,6 +12,14 @@ Fixed
   without notice.
 * A line break in the contact form's hidden subject no longer makes the form fail with a server error; line breaks
   in the subject of the contact mail become spaces.
+* The cookie settings dialog can be used with the keyboard and a screen reader. Its switches are buttons with the
+  role ``switch`` and ``aria-checked``, named by their category, reached with Tab and switched with Space or Enter.
+  The focus moves into the dialog when it opens, Tab and Shift+Tab stay inside it, Escape closes it, and the focus
+  returns to the button or link that opened it. Before, the switches could only be clicked with the mouse, and the
+  focus stayed on the page behind the dialog.
+* The price slider of the filter portlet reads the amounts in the price fields in the shop's language. In an English
+  shop "12.50" was read as 1250, so a typed price moved the handle to the end of the slider, and moving both handles
+  to the ends stored a price filter instead of removing it.
 
 1.18.1 (2026-12-12)
 ===================
