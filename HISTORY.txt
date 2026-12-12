@@ -10,6 +10,9 @@ Fixed
   with a server error; the mail lists it under its name made readable. Labels are no longer title-cased in the mail.
 * The contact form refuses a form sent back more than a day after it was shown, so that a bot cannot reuse the signed
   start time it fetched once. A person who left the page open that long is asked to try again.
+* The registration form refuses a form sent back more than a day after it was shown, as the contact form does, so
+  that a bot cannot reuse the signed start time it fetched once. A person who left the page open that long is asked
+  to try again.
 * Without a notification e-mail address the contact form no longer drops the message silently while showing "sent":
   it logs an error and asks the visitor, with their message still in the form, to contact the shop another way.
 * Rating mails: runs of ``lfs_send_rating_mails`` that overlap each other or a click on ``Send rating mails`` no
