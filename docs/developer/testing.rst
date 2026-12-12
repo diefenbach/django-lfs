@@ -20,6 +20,10 @@ management interface in ``src/lfs/manage/tests/<area>/``. End-to-end tests in a 
 ``bin/test-e2e``, with four workers in parallel. To watch the browser, run them in one process:
 ``bin/test-e2e -n 0 --headed --slowmo 500``.
 
+``bin/check-package-data`` builds the package and fails when a template, static or other data file that git tracks
+under ``src/lfs`` is missing from the wheel; a new app's files are added to ``MANIFEST.in``. CI runs it on every pull
+request.
+
 Examples
 ========
 

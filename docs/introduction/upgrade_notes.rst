@@ -7,6 +7,12 @@ Upgrade notes
 This page describes the changes you should know about when upgrading LFS to a newer version. The full list of
 changes is in the :doc:`release_notes`.
 
+Upgrading from 1.18.0 to 1.18.1
+===============================
+
+Nothing to do but upgrade. 1.18.1 adds the templates and static files of the cookie consent banner, which the
+package of 1.18.0 was missing.
+
 Upgrading from 1.17 to 1.18.0
 =============================
 
