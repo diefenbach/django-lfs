@@ -62,6 +62,8 @@ Changed
 
 Fixed
 
+* The command ``lfs_send_rating_mails`` no longer sends a copy of every rating mail to the shop's notification
+  addresses, as the box ``Copy to the shop`` on the rating mails page is off by default too. ``--bcc`` sends the copy.
 * Two orders placed at the same moment could get the same order number. The order number generator now reads and
   increments the last number under a row lock (on databases with row locks, such as PostgreSQL).
 

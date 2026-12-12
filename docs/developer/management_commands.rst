@@ -43,10 +43,10 @@ Rating mails
 
 lfs_send_rating_mails
     Sends the due :ref:`rating mails <rating_mails_management>`, as the button ``Send rating mails`` does without
-    ``Test``: to the customers, with a copy to the shop's notification addresses, and marks the orders, so each
-    gets one mail. A mail that cannot be sent is logged with its traceback, and its order stays due for the next
-    run. It prints how many mails it sent (and how many failed); ``--dry-run`` only prints how many are due. A
-    crontab entry that sends them every morning at 9 o'clock::
+    ``Test``: to the customers, and marks the orders, so each gets one mail. It sends no copy to the shop unless
+    ``--bcc`` is given, which sends a copy of each mail to the shop's notification addresses. A mail that cannot be
+    sent is logged with its traceback, and its order stays due for the next run. It prints how many mails it sent
+    (and how many failed); ``--dry-run`` only prints how many are due. A crontab entry that sends them every morning at 9 o'clock::
 
         0 9 * * * cd /path/to/shop && python manage.py lfs_send_rating_mails
 

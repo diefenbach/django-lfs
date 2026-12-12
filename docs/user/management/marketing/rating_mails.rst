@@ -54,7 +54,8 @@ Settings
     the shop's preferences at these fields.
 
 To send the due mails every day without opening this page, run the command ``lfs_send_rating_mails`` by cron (see
-:ref:`management_commands`). It sends the mails as the button does without ``Test``, with a copy to the shop.
+:ref:`management_commands`). It sends the mails as the button does without ``Test``, but without a copy to the shop, unless the command is given
+``--bcc``.
 
 The dashboard's tile ``Due rating mails`` shows how many orders are due, how many mails went out today and when the
 last one went out (see :ref:`dashboard_management`).
