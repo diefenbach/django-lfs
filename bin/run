@@ -1,7 +1,8 @@
 #!/bin/bash
 # Start the sandbox (sandbox/) with Django's development server on http://127.0.0.1:8042/, or on the port in $PORT.
 # Set it up first with bin/setup. Add-ons: SANDBOX_APPS=lfs_carousel uv run --with-editable . --with-editable
-# ../lfs-carousel bin/run; --active keeps the environment of that outer uv run, which holds the add-on.
+# ../lfs-carousel bin/run. With SANDBOX_APPS, --active keeps the environment of that outer uv run, which holds the
+# add-on; without, it runs in the project's .venv, even when the shell has another environment active.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-exec uv run --no-sync --active python sandbox/manage.py runserver "127.0.0.1:${PORT:-8042}"
+exec uv run --no-sync ${SANDBOX_APPS:+--active} python sandbox/manage.py runserver "127.0.0.1:${PORT:-8042}"
