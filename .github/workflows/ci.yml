@@ -137,6 +137,17 @@ jobs:
       - name: Built CSS matches the SCSS
         run: git diff --exit-code -- static/lfs_theme/css static/lfs_theme/vendor/bootstrap/bootstrap.min.css
 
+  package-data:
+    # The built wheel must contain every tracked template, static and data file of src/lfs; 1.18.0 went to PyPI without
+    # the templates of lfs.cookie_consent.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+      - run: bin/check-package-data
+
   semgrep:
     # Semgrep's Django and Python rules. Only findings the change adds fail the job: the baseline is the PR's base, or
     # the previous head of main after a push. The rule django-no-csrf-token is left out: it flags every form whose

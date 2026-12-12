@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""Check that the built wheel ships every git-tracked data file of src/lfs.
+
+Builds the package with ``uv build`` (sdist, then the wheel from the sdist, as a release does) into a temporary
+directory and fails when a tracked non-Python file under src/lfs is missing from the wheel, apart from the files in
+EXCLUDE. A missing template or static file only shows up after an upload, as a server error in the shop: 1.18.0
+shipped without the templates of lfs.cookie_consent because MANIFEST.in did not name them.
+"""
+
+import subprocess
+import sys
+import tempfile
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+# Tracked files that are not needed at runtime and are left out of the package on purpose.
+EXCLUDE = {
+    # npm build tooling for the CSS; the built CSS is shipped.
+    "src/lfs/manage/package.json",
+    "src/lfs/manage/package-lock.json",
+    "src/lfs/theme/package.json",
+    "src/lfs/theme/package-lock.json",
+    # Developer notes.
+    "src/lfs/manage/ACHIEVEMENTS.md",
+    "src/lfs/manage/DECISIONS.md",
+    "src/lfs/manage/README.md",
+    "src/lfs/manage/TODOS.md",
+    "src/lfs/manage/requirements_test.txt",
+    "src/lfs/manage/tests/README.md",
+    "src/lfs/portlet/README.txt",
+}
+
+
+def tracked_data_files() -> set[str]:
+    """Return the git-tracked files under src/lfs that are not Python modules."""
+    command = ["git", "ls-files", "src/lfs"]
+    output = subprocess.run(command, cwd=ROOT, check=True, capture_output=True, text=True).stdout  # noqa: S603, S607 - fixed command
+    return {path for path in output.splitlines() if not path.endswith(".py")}
+
+
+def wheel_files(out_dir: Path) -> set[str]:
+    """Build the package into out_dir and return the wheel's files as paths below src/."""
+    command = ["uv", "build", "--quiet", "--out-dir", str(out_dir)]
+    subprocess.run(command, cwd=ROOT, check=True)  # noqa: S603, S607 - fixed command
+    (wheel,) = out_dir.glob("*.whl")
+    with zipfile.ZipFile(wheel) as archive:
+        return {f"src/{name}" for name in archive.namelist() if name.startswith("lfs/")}
+
+
+def main() -> int:
+    """Print the missing files and return 1 if there are any, else 0."""
+    with tempfile.TemporaryDirectory() as tmp:
+        missing = sorted(tracked_data_files() - EXCLUDE - wheel_files(Path(tmp)))
+    if missing:
+        print("Tracked files missing from the wheel (add them to MANIFEST.in, or to EXCLUDE in this script):")
+        print("\n".join(f"  {path}" for path in missing))
+        return 1
+    print("The wheel contains every tracked data file of src/lfs.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
