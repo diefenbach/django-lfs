@@ -12,6 +12,7 @@ DRIVER = Path(__file__).resolve().parents[1] / "bin" / "po-merge"
 HEADER = """# German translations.
 msgid ""
 msgstr ""
+"POT-Creation-Date: 2026-12-12 12:26+0100\\n"
 "Language: de\\n"
 "Content-Type: text/plain; charset=utf-8\\n"
 """
@@ -23,9 +24,9 @@ def entry(msgid: str, msgstr: str, source: str = "history.txt:1", fuzzy: bool = 
     return f'#: {source}\n{flag}msgid "{msgid}"\nmsgstr "{msgstr}"\n'
 
 
-def po(*entries: str) -> str:
-    """Return a .po file with the header and ``entries``."""
-    return "\n".join((HEADER,) + entries)
+def po(*entries: str, header: str = HEADER) -> str:
+    """Return a .po file with ``header`` and ``entries``."""
+    return "\n".join((header, *entries))
 
 
 def git(repo: Path, *args: str) -> subprocess.CompletedProcess[str]:
@@ -117,6 +118,37 @@ def test_stops_with_conflict_markers_when_both_sides_translated_an_entry_differe
     assert "CONFLICT" in result.stdout
     text = (repo / "messages.po").read_text()
     assert "<<<<<<<" in text and "Einen Fehler behoben." in text and "Einen Bug behoben." in text
+
+
+def test_takes_a_header_field_changed_on_one_side_although_both_sides_re_dated_the_header(repo: Path) -> None:
+    old = entry("Fixed a bug.", "Einen Fehler behoben.")
+    added = entry("Added a sandbox.", "Eine Sandbox hinzugefügt.")
+    ours_header = HEADER.replace("12:26", "13:16")
+    their_header = (
+        HEADER.replace("12:26", "13:36")
+        .replace('"Language: de\\n"', '"Language: de_DE\\n"')
+        .replace('charset=utf-8\\n"', 'charset=utf-8\\n"\n"Plural-Forms: nplurals=2; plural=(n != 1);\\n"')
+    )
+
+    result = merge(repo, po(old), po(old, added, header=ours_header), po(old, header=their_header))
+
+    assert result.returncode == 0, result.stdout + result.stderr
+    # Their changed and added fields, our date: a re-dated header alone is no change worth a conflict.
+    merged_header = their_header.replace("13:36", "13:16")
+    assert (repo / "messages.po").read_text() == po(old, added, header=merged_header)
+
+
+def test_stops_with_conflict_markers_when_both_sides_changed_a_header_field_differently(repo: Path) -> None:
+    old = entry("Fixed a bug.", "Einen Fehler behoben.")
+    ours_header = HEADER.replace('"Language: de\\n"', '"Language: de_DE\\n"')
+    their_header = HEADER.replace('"Language: de\\n"', '"Language: de_AT\\n"')
+
+    result = merge(repo, po(old), po(old, header=ours_header), po(old, header=their_header))
+
+    assert result.returncode != 0
+    assert "CONFLICT" in result.stdout
+    text = (repo / "messages.po").read_text()
+    assert "<<<<<<<" in text and "de_DE" in text and "de_AT" in text
 
 
 def register(checkout: Path) -> None:
