@@ -1,6 +1,16 @@
 HISTORY
 =======
 
+1.18.0 (unreleased)
+===================
+
+Added
+
+* ``lfs.settings`` provides the Django settings every LFS project needs as named constants
+  (``LFS_AUTHENTICATION_BACKENDS``, ``LFS_CONTEXT_PROCESSORS``, ``LFS_STATICFILES_FINDERS``,
+  ``LFS_DEFAULT_AUTO_FIELD``, ``LFS_CRISPY_ALLOWED_TEMPLATE_PACKS``, ``LFS_CRISPY_TEMPLATE_PACK``,
+  ``LFS_REVIEWS_MODELS``, ``LFS_REVIEWS_IS_REVIEWABLE``), so a project imports them instead of copying their values.
+
 1.17.1 (2026-12-11)
 ===================
 
