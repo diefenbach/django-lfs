@@ -24,6 +24,9 @@ Added
 
 Changed
 
+* Installation docs without lfs-starter: the Docker image is the way to try LFS, and a shop is a Django project with
+  LFS in it, with a complete ``settings.py`` and ``urls.py`` built from the constants of ``lfs.settings``. lfs-starter
+  is no longer maintained; shops that started from it keep working (see the upgrade notes).
 * LFS's own settings (``LFS_INVOICE_PHONE_REQUIRED``, ``LFS_REGISTER_FORM``, ``LFS_DELETE_IMAGES``,
   ``LFS_SITEMAPS``, ...) have their defaults in one place, ``lfs.settings.DEFAULTS``, and are read when they are
   used instead of when a module is imported, so ``override_settings`` takes effect in tests. The settings reference
