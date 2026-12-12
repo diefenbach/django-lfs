@@ -9,3 +9,6 @@ class LfsOrderNumbersAppConfig(AppConfig):
     name = "lfs.order_numbers"
     label = "lfs_order_numbers"
 
+    def ready(self) -> None:
+        """Register the check for the generator path of the former package."""
+        from . import checks  # noqa: F401

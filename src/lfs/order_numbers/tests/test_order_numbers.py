@@ -1,11 +1,31 @@
-"""The default order number generator: unique numbers under concurrent checkouts."""
+"""The default order number generator: unique numbers under concurrent checkouts, and the startup check for the
+generator path of the former package lfs-order-numbers."""
 
 import threading
 
 import pytest
+from django.core.management import call_command
+from django.core.management.base import SystemCheckError
 from django.db import connection
 
 from lfs.order_numbers.models import OrderNumberGenerator
+
+
+def test_check_reports_the_generator_path_of_the_former_package(settings):
+    settings.LFS_ORDER_NUMBER_GENERATOR = "lfs_order_numbers.models.OrderNumberGenerator"
+
+    with pytest.raises(SystemCheckError) as error:
+        call_command("check")
+
+    assert "lfs_order_numbers.E001" in str(error.value)
+    assert "lfs.order_numbers.models.OrderNumberGenerator" in str(error.value)
+
+
+def test_check_accepts_the_default_generator(settings):
+    if hasattr(settings, "LFS_ORDER_NUMBER_GENERATOR"):
+        del settings.LFS_ORDER_NUMBER_GENERATOR
+
+    call_command("check")
 
 
 @pytest.mark.skipif(
