@@ -206,8 +206,16 @@ function collectCategoryData() {
     return data.join('&');
 }
 
-// Funktion zum Senden der Daten an den Server
+// Each sort sends the whole tree. One waits for the answer to the one before, so that a slow earlier request cannot
+// be stored after a later one and bring back the older order.
+let categorySorting = Promise.resolve();
+
 function saveCategoryStructure() {
+    categorySorting = categorySorting.then(sendCategoryStructure);
+}
+
+// Sends the tree as it is now; never rejects, so that the next sort is still sent.
+function sendCategoryStructure() {
     const categoriesList = document.getElementById('categories-list');
     if (!categoriesList) {
         return;
@@ -226,7 +234,7 @@ function saveCategoryStructure() {
     const formData = new FormData();
     formData.append('categories', categoryData);
 
-    fetch(sortUrl, {
+    return fetch(sortUrl, {
         method: 'POST',
         body: formData,
         headers: {

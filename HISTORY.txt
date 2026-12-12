@@ -42,6 +42,18 @@ Fixed
   while both created the order number generator.
 * Pressing Enter twice in the field of the back-in-stock form subscribes once. Before, it sent the form twice, which
   could send two confirmation mails or fail.
+* In the management, the "select all" checkbox of a voucher group's vouchers also works after searching or filtering
+  the vouchers. Before, it did nothing once the list had changed.
+* The "select all" checkboxes of a product's variants table no longer add listeners for each product the sidebar
+  loads while the manager scrolls.
+* Sorting categories by drag and drop sends a new order only when the previous one has been stored. Before, a slow
+  earlier request could be stored after a later one and bring back the older order.
+* A click on a product's rating stars shows the reviews tab and scrolls to it once. Before, it did both twice.
+* The dialog "Add Page" in the management no longer causes a script error.
+
+Removed
+
+* The unused management template ``manage/manufacturers/view.html``.
 
 1.18.3 (2026-12-12)
 ===================

@@ -233,72 +233,44 @@ class PopupManager {
 
 
 /**
- * CheckboxSelectAllManager class for managing select all checkbox functionality
+ * Keeps a "select all" checkbox and its item checkboxes in step: checking it checks all items, and it shows checked,
+ * unchecked or indeterminate as the items are. It listens on the document, so it also serves checkboxes that htmx
+ * swaps in or that rows loaded on scroll (lfs.manage.load_on_scroll) bring: create one per pair of selectors, once
+ * per page.
  */
 class CheckboxSelectAllManager {
     /**
-     * Create a SelectAll instance
      * @param {string} selectAllSelector - CSS selector for the "select all" checkbox
      * @param {string} itemCheckboxSelector - CSS selector for the individual checkboxes
-     * @param {HTMLElement} [container=document] - Container element to search within
      */
-    constructor(selectAllSelector, itemCheckboxSelector, container = document) {
-        this.container = container;
+    constructor(selectAllSelector, itemCheckboxSelector) {
         this.selectAllSelector = selectAllSelector;
         this.itemCheckboxSelector = itemCheckboxSelector;
-        
-        this.selectAllCheckbox = this.container.querySelector(selectAllSelector);
-        
-        if (!this.selectAllCheckbox || this.itemCheckboxes.length === 0) {
-            return;
-        }
-        
-        this.bindEvents();
-        this.updateSelectAllState();
-    }
-    
-    // Looked up each time, as rows load on scroll (lfs.manage.load_on_scroll).
-    get itemCheckboxes() {
-        return this.container.querySelectorAll(this.itemCheckboxSelector);
-    }
 
-    bindEvents() {
-        // Handle select all checkbox change
-        this.selectAllCheckbox.addEventListener('change', () => {
-            this.handleSelectAllChange();
-        });
-        
-        // Handle individual checkbox changes, also of rows loaded later
-        this.container.addEventListener('change', (event) => {
-            if (event.target.matches(this.itemCheckboxSelector)) {
+        document.addEventListener('change', (event) => {
+            if (event.target.matches(selectAllSelector)) {
+                document.querySelectorAll(itemCheckboxSelector).forEach((checkbox) => {
+                    checkbox.checked = event.target.checked;
+                });
+            } else if (event.target.matches(itemCheckboxSelector)) {
                 this.updateSelectAllState();
             }
         });
+        document.addEventListener('htmx:afterSwap', () => this.updateSelectAllState());
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => this.updateSelectAllState());
+        } else {
+            this.updateSelectAllState();
+        }
     }
-    
-    handleSelectAllChange() {
-        const isChecked = this.selectAllCheckbox.checked;
-        this.itemCheckboxes.forEach(checkbox => {
-            checkbox.checked = isChecked;
-        });
-    }
-    
+
     updateSelectAllState() {
-        const checkedCount = this.container.querySelectorAll(this.itemCheckboxSelector + ':checked').length;
-        const totalCount = this.itemCheckboxes.length;
-        
-        this.selectAllCheckbox.checked = checkedCount === totalCount;
-        this.selectAllCheckbox.indeterminate = checkedCount > 0 && checkedCount < totalCount;
-    }
-    
-    checkAll() {
-        this.selectAllCheckbox.checked = true;
-        this.handleSelectAllChange();
-    }
-    
-    uncheckAll() {
-        this.selectAllCheckbox.checked = false;
-        this.handleSelectAllChange();
+        const selectAll = document.querySelector(this.selectAllSelector);
+        const totalCount = document.querySelectorAll(this.itemCheckboxSelector).length;
+        if (!selectAll || totalCount === 0) return;
+        const checkedCount = document.querySelectorAll(this.itemCheckboxSelector + ':checked').length;
+        selectAll.checked = checkedCount === totalCount;
+        selectAll.indeterminate = checkedCount > 0 && checkedCount < totalCount;
     }
 }
 // A detail page's sidebar starts at the page of the open item (lfs.manage.load_on_scroll), which it shows.

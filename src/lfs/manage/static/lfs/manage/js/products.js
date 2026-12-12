@@ -1,9 +1,8 @@
-function initializeCheckboxSelectAllManagers() {
-    new CheckboxSelectAllManager('.select-all-active', '.select-active');
-    new CheckboxSelectAllManager('.select-all-sku', '.select-sku');
-    new CheckboxSelectAllManager('.select-all-name', '.select-name');
-    new CheckboxSelectAllManager('.select-all-price', '.select-price');
-}
+// The "select all" checkboxes of the variants table; they listen on the document, so once per page is enough.
+new CheckboxSelectAllManager('.select-all-active', '.select-active');
+new CheckboxSelectAllManager('.select-all-sku', '.select-sku');
+new CheckboxSelectAllManager('.select-all-name', '.select-name');
+new CheckboxSelectAllManager('.select-all-price', '.select-price');
 
 function scrollActiveProductIntoView() {
     const active = document.getElementById('active-product');
@@ -23,15 +22,11 @@ function scrollActiveProductIntoView() {
         - (container.clientHeight / 2) + (activeRect.height / 2);
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    initializeCheckboxSelectAllManagers();
-    scrollActiveProductIntoView();
-});
+document.addEventListener('DOMContentLoaded', scrollActiveProductIntoView);
 
 // Products and variants the sidebar loads into its list while one scrolls or opens a product leave the list where
 // it is; htmx fires this event on each product a page of the list brings.
 document.addEventListener('htmx:afterSwap', (event) => {
-    initializeCheckboxSelectAllManagers();
     if (!event.target.parentElement?.closest('#products-list')) {
         scrollActiveProductIntoView();
     }
