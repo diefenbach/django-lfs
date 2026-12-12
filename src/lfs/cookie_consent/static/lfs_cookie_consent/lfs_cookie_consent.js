@@ -4,22 +4,51 @@
 if (!window.showCookieSettings) {
     class DjangoCookieManager {
         #cookieName = 'cookie-consent';
+        #categories = ['analytics', 'advertising'];
+        // The stored choice: necessary, a boolean for each category the visitor has decided on, and timestamp. A
+        // category without a key was not offered when the visitor decided (cookies of LFS 1.18.3 and older name both).
         #consent = null;
         #toggleListenersAdded = false;
         // The element that had the focus when the dialog opened (banner button, footer link), to return it there.
         #opener = null;
 
         /**
-         * Initialize the cookie manager: load consent, show banner or publish consent, and setup events.
+         * Initialize the cookie manager: load consent, publish it, show the banner when the shop offers a category
+         * the visitor has not decided on, and setup events.
          */
         init() {
             this.#loadConsent();
-            if (!this.#consent) {
+            this.#publishConsent();
+            if (!this.#consent || this.#offeredCategories().some((category) => !(category in this.#consent))) {
                 this.#showBanner();
-            } else {
-                this.#publishConsent();
             }
             this.#setupEvents();
+        }
+
+        /**
+         * The categories the shop offers: from the list the banner's template tag renders (#lcc-categories), whatever
+         * the shop's banner and dialog show; without it, from the switches of the dialog.
+         * @returns {string[]}
+         */
+        #offeredCategories() {
+            const list = document.querySelector('#lcc-categories');
+            if (list) return JSON.parse(list.textContent);
+            return this.#categories.filter((category) => document.querySelector(`#lcc-${category}-toggle`));
+        }
+
+        /**
+         * Store a decision for each offered category, save it, notify listeners and hide the banner.
+         * @param {function(string): boolean} allowed - Whether the visitor allows the given category.
+         */
+        #decide(allowed) {
+            this.#consent = {necessary: true};
+            for (const category of this.#offeredCategories()) {
+                this.#consent[category] = allowed(category);
+            }
+            this.#consent.timestamp = Date.now();
+            this.#saveConsent();
+            this.#publishConsent();
+            this.#hideBanner();
         }
 
         /**
@@ -98,10 +127,9 @@ if (!window.showCookieSettings) {
             const analyticsToggle = document.querySelector('#lcc-analytics-toggle');
             const advertisingToggle = document.querySelector('#lcc-advertising-toggle');
 
-            if (this.#consent) {
-                this.#setToggle(analyticsToggle, this.#consent.analytics);
-                this.#setToggle(advertisingToggle, this.#consent.advertising);
-            }
+            // From the stored choice, so switches clicked before a "Cancel" are discarded; undecided ones are off.
+            this.#setToggle(analyticsToggle, this.#consent?.analytics === true);
+            this.#setToggle(advertisingToggle, this.#consent?.advertising === true);
 
             // Set up toggle event listeners only once
             if (!this.#toggleListenersAdded) {
@@ -160,78 +188,46 @@ if (!window.showCookieSettings) {
         }
 
         /**
-         * Accept every category the shop offers, save and notify listeners, hide banner. The offered categories come
-         * from the list the banner's template tag renders (#lcc-categories), whatever the shop's banner and dialog
-         * show; without it, from the switches of the dialog. A category nothing in the shop needs stays false.
+         * Accept every category the shop offers. A category nothing in the shop needs gets no decision.
          */
         #acceptAll() {
-            const list = document.querySelector('#lcc-categories');
-            const offered = list
-                ? JSON.parse(list.textContent)
-                : ['analytics', 'advertising'].filter((category) => document.querySelector(`#lcc-${category}-toggle`));
-            this.#consent = {
-                necessary: true,
-                analytics: offered.includes('analytics'),
-                advertising: offered.includes('advertising'),
-                timestamp: Date.now()
-            };
-            this.#saveConsent();
-            this.#publishConsent();
-            this.#hideBanner();
+            this.#decide(() => true);
         }
 
         /**
-         * Decline all non-necessary cookies (analytics, advertising), save and notify listeners, hide banner.
+         * Decline every category the shop offers.
          */
         #declineAll() {
-            this.#consent = {
-                necessary: true,
-                analytics: false,
-                advertising: false,
-                timestamp: Date.now()
-            };
-            this.#saveConsent();
-            this.#publishConsent();
-            this.#hideBanner();
+            this.#decide(() => false);
         }
 
         /**
-         * Save the current settings from the modal, notify listeners, hide banner and modal.
+         * Save the switches of the modal for the offered categories, and hide the modal.
          */
         #saveSettings() {
-            const analyticsToggle = document.querySelector('#lcc-analytics-toggle');
-            const advertisingToggle = document.querySelector('#lcc-advertising-toggle');
-            const analyticsActive = analyticsToggle?.classList.contains('lcc-active') ?? false;
-            const advertisingActive = advertisingToggle?.classList.contains('lcc-active') ?? false;
-
-            this.#consent = {
-                necessary: true,
-                analytics: analyticsActive,
-                advertising: advertisingActive,
-                timestamp: Date.now()
-            };
-
-            this.#saveConsent();
-            this.#publishConsent();
-
-            this.#hideBanner();
+            this.#decide((category) =>
+                document.querySelector(`#lcc-${category}-toggle`)?.classList.contains('lcc-active') ?? false);
             this.#hideModal();
         }
 
         /**
-         * Notify integrations (e.g. lfs_gtm) via a DOM event. detail mirrors the stored consent object.
+         * Publish the stored choice to integrations (e.g. lfs_gtm): as window.lfsConsent, for scripts that start
+         * after the event, then as the DOM event lfs:consent-changed. A category without a decision reads as false.
+         * window.lfsConsent stays null while the visitor has not decided.
          */
         #publishConsent() {
-            if (!this.#consent) return;
-            document.dispatchEvent(new CustomEvent('lfs:consent-changed', {
-                bubbles: true,
-                detail: {
-                    necessary: this.#consent.necessary,
-                    analytics: this.#consent.analytics,
-                    advertising: this.#consent.advertising,
-                    timestamp: this.#consent.timestamp
-                }
-            }));
+            if (!this.#consent) {
+                window.lfsConsent = null;
+                return;
+            }
+            const detail = {
+                necessary: true,
+                analytics: this.#consent.analytics === true,
+                advertising: this.#consent.advertising === true,
+                timestamp: this.#consent.timestamp
+            };
+            window.lfsConsent = Object.freeze({...detail});
+            document.dispatchEvent(new CustomEvent('lfs:consent-changed', {bubbles: true, detail}));
         }
 
         /**
@@ -243,23 +239,29 @@ if (!window.showCookieSettings) {
                 expires.setTime(expires.getTime() + (365 * 24 * 60 * 60 * 1000));
                 const cookieString = `${this.#cookieName}=${JSON.stringify(this.#consent)}; expires=${expires.toUTCString()}; path=/; SameSite=Lax`;
                 document.cookie = cookieString;
-            } catch (error) {}
+            } catch (error) {
+                console.error(`lfs_cookie_consent: could not save the cookie ${this.#cookieName}`, error);
+            }
         }
 
         /**
-         * Load the consent object from the cookie, if present.
+         * Load the consent object from the cookie, if present. A cookie that is no such object (not JSON, or a
+         * category that is not a boolean) is reported on the console and counts as no choice, so the banner asks.
          */
         #loadConsent() {
+            const cookie = document.cookie.split(';').map((c) => c.trim())
+                .find((c) => c.startsWith(`${this.#cookieName}=`));
+            const value = cookie?.slice(this.#cookieName.length + 1);
+            if (!value) return;
             try {
-                const cookies = document.cookie.split(';');
-                for (const cookie of cookies) {
-                    const [name, value] = cookie.trim().split('=');
-                    if (name === this.#cookieName && value) {
-                        this.#consent = JSON.parse(value);
-                        return;
-                    }
-                }
-            } catch (error) {}
+                const consent = JSON.parse(value);
+                const valid = consent !== null && typeof consent === 'object' && !Array.isArray(consent) &&
+                    this.#categories.every((category) => !(category in consent) || typeof consent[category] === 'boolean');
+                if (!valid) throw new TypeError(`not a stored choice: ${value}`);
+                this.#consent = consent;
+            } catch (error) {
+                console.error(`lfs_cookie_consent: ignoring the unreadable cookie ${this.#cookieName}`, error);
+            }
         }
     }
 
