@@ -84,7 +84,7 @@ Parts of the default theme that need an add-on, such as bulk prices, samples, th
 support chat or Google Tag Manager, live in templates of their own under ``lfs_theme/addons/``. ``{% addon_include
 "lfs_bulk_prices" "lfs_theme/addons/bulk_prices.html" %}`` renders such a template with the current context only when
 the add-on's app is installed, so the theme works without it and loads the add-on's template tags only where they
-exist. ``{% addon_installed "lfs_contact" as has_contact %}`` tells a template whether an app is installed.
+exist. ``{% addon_installed "lfs_bulk_prices" as has_bulk_prices %}`` tells a template whether an app is installed.
 
 Footer
 ======
