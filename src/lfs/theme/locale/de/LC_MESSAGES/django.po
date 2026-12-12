@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 19:01+0100\n"
+"POT-Creation-Date: 2026-12-12 08:18+0100\n"
 "PO-Revision-Date: 2011-03-30 09:35+0100\n"
 "Last-Translator: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -29,40 +29,40 @@ msgstr "Die Seite die Sie angefordert haben existiert leider nicht."
 msgid "An error has occured. Please try again in a minute."
 msgstr "Ein Fehler ist aufgetreten. Bitte versuchen Sie es später noch einmal."
 
-#: theme/templates/lfs/base.html:37
+#: theme/templates/lfs/base.html:40
 msgid "Skip to content"
 msgstr "Zum Inhalt springen"
 
-#: theme/templates/lfs/base.html:48
+#: theme/templates/lfs/base.html:51
 #: theme/templates/lfs_theme/mobile_menu.html:5
 #: theme/templates/lfs_theme/next_steps.html:18
 #: theme/templates/lfs_theme/top_nav.html:36
 msgid "Categories"
 msgstr "Kategorien"
 
-#: theme/templates/lfs/base.html:54 theme/templates/lfs/base.html:55
+#: theme/templates/lfs/base.html:57 theme/templates/lfs/base.html:58
 #: theme/templates/lfs/search/search_results.html:18
 #: theme/templates/lfs/search/search_results.html:29
 #: theme/templates/lfs/search/search_results.html:30
 msgid "Search"
 msgstr "Suche"
 
-#: theme/templates/lfs/base.html:69 theme/templates/lfs/base.html:73
+#: theme/templates/lfs/base.html:72 theme/templates/lfs/base.html:76
 #: theme/templates/lfs/customer/base.html:8
 #: theme/templates/lfs/customer/base.html:9
 msgid "My account"
 msgstr "Mein Konto"
 
-#: theme/templates/lfs/base.html:77 theme/templates/lfs/base.html:79
-#: theme/templates/lfs/base.html:81 theme/templates/lfs/base.html:83
+#: theme/templates/lfs/base.html:80 theme/templates/lfs/base.html:82
+#: theme/templates/lfs/base.html:84 theme/templates/lfs/base.html:86
 msgid "Manage"
 msgstr "Verwalten"
 
-#: theme/templates/lfs/base.html:91
+#: theme/templates/lfs/base.html:94
 msgid "Logout"
 msgstr "Abmelden"
 
-#: theme/templates/lfs/base.html:97 theme/templates/lfs/checkout/login.html:6
+#: theme/templates/lfs/base.html:100 theme/templates/lfs/checkout/login.html:6
 #: theme/templates/lfs/checkout/login.html:12
 #: theme/templates/lfs/checkout/login.html:24
 #: theme/templates/lfs/checkout/login.html:46
@@ -74,38 +74,43 @@ msgstr "Abmelden"
 msgid "Login"
 msgstr "Anmelden"
 
-#: theme/templates/lfs/base.html:102 theme/templates/lfs/cart/cart.html:5
+#: theme/templates/lfs/base.html:105 theme/templates/lfs/cart/cart.html:5
 #: theme/templates/lfs/cart/cart.html:11
 #: theme/templates/lfs/portlets/cart.html:7
 msgid "Cart"
 msgstr "Warenkorb"
 
-#: theme/templates/lfs/base.html:115
+#: theme/templates/lfs/base.html:118
 msgid "Breadcrumb"
 msgstr "Brotkrumen-Navigation"
 
-#: theme/templates/lfs/base.html:135
+#: theme/templates/lfs/base.html:138
 #: theme/templates/lfs/catalog/product_base.html:50
 msgid "Close"
 msgstr "Schließen"
 
-#: theme/templates/lfs/base.html:185
+#: theme/templates/lfs/base.html:188
 msgid "Legal"
 msgstr "Rechtliches"
 
-#: theme/templates/lfs/base.html:191
+#: theme/templates/lfs/base.html:192
+#: theme/templates/lfs_cookie_consent/cookie_modal.html:4
+msgid "Cookie settings"
+msgstr "Cookie-Einstellungen"
+
+#: theme/templates/lfs/base.html:194
 msgid "Powered by"
 msgstr "Betrieben mit"
 
-#: theme/templates/lfs/base.html:191
+#: theme/templates/lfs/base.html:194
 msgid "Star on GitHub"
 msgstr "Auf GitHub einen Stern geben"
 
-#: theme/templates/lfs/base.html:191
+#: theme/templates/lfs/base.html:194
 msgid "Found a bug?"
 msgstr "Einen Fehler gefunden?"
 
-#: theme/templates/lfs/base.html:191
+#: theme/templates/lfs/base.html:194
 msgid "Report it on GitHub"
 msgstr "Melden Sie ihn auf GitHub"
 
@@ -1521,6 +1526,26 @@ msgstr "Zu Bild {{index}}"
 msgid "{{index}} of {{slidesLength}}"
 msgstr "{{index}} von {{slidesLength}}"
 
+#: theme/templates/lfs_cookie_consent/cookie_banner.html:9
+msgid "Accept all"
+msgstr "Alle akzeptieren"
+
+#: theme/templates/lfs_cookie_consent/cookie_banner.html:10
+msgid "Decline all"
+msgstr "Alle ablehnen"
+
+#: theme/templates/lfs_cookie_consent/cookie_banner.html:11
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: theme/templates/lfs_cookie_consent/cookie_modal.html:9
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: theme/templates/lfs_cookie_consent/cookie_modal.html:10
+msgid "Save selection"
+msgstr "Auswahl speichern"
+
 #: theme/templates/lfs_paypal/back_to_checkout.html:4
 msgid "Back to “Review & order”"
 msgstr "Zurück zu „Prüfen & bestellen“"
@@ -1578,10 +1603,6 @@ msgstr "ab %(unit)s"
 #: theme/templates/lfs_theme/addons/bulk_prices.html:22
 msgid "Discount"
 msgstr "Rabatt"
-
-#: theme/templates/lfs_theme/addons/cookie_consent_link.html:2
-msgid "Cookie settings"
-msgstr "Cookie-Einstellungen"
 
 #: theme/templates/lfs_theme/addons/samples.html:12
 #: theme/templates/lfs_theme/addons/samples.html:22
@@ -1647,7 +1668,7 @@ msgstr ""
 msgid "To the start page"
 msgstr "Zur Startseite"
 
-#: theme/templates/lfs_theme/next_steps.html:30
+#: theme/templates/lfs_theme/next_steps.html:29
 msgid "Ask us"
 msgstr "Fragen Sie uns"
 
@@ -1846,11 +1867,11 @@ msgstr "Vielen Dank für Ihre Bewertung!"
 msgid "Your review helps other customers to choose."
 msgstr "Ihre Bewertung hilft anderen Kunden bei der Auswahl."
 
-#: theme/templatetags/lfs_theme_tags.py:130
+#: theme/templatetags/lfs_theme_tags.py:131
 msgid "Featured products"
 msgstr "Empfohlene Produkte"
 
-#: theme/templatetags/lfs_theme_tags.py:131
+#: theme/templatetags/lfs_theme_tags.py:132
 msgid "Top sellers"
 msgstr "Topseller"
 
@@ -1939,23 +1960,3 @@ msgstr "Topseller"
 
 #~ msgid "Payment and shipping"
 #~ msgstr "Zahlung und Versand"
-
-#: theme/templates/lfs_cookie_consent/cookie_banner.html:9
-msgid "Accept all"
-msgstr "Alle akzeptieren"
-
-#: theme/templates/lfs_cookie_consent/cookie_banner.html:10
-msgid "Decline all"
-msgstr "Alle ablehnen"
-
-#: theme/templates/lfs_cookie_consent/cookie_banner.html:11
-msgid "Settings"
-msgstr "Einstellungen"
-
-#: theme/templates/lfs_cookie_consent/cookie_modal.html:9
-msgid "Cancel"
-msgstr "Abbrechen"
-
-#: theme/templates/lfs_cookie_consent/cookie_modal.html:10
-msgid "Save selection"
-msgstr "Auswahl speichern"

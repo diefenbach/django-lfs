@@ -204,7 +204,6 @@ The default theme is part of django-lfs (``src/lfs/theme``). Add-ons live in the
 * `lfs-carousel <https://github.com/diefenbach/lfs-carousel>`_: image carousel
 
 LFS itself depends on `lfs-order-numbers <https://github.com/diefenbach/lfs-order-numbers>`_,
-`lfs-contact <https://github.com/diefenbach/lfs-contact>`_,
 `lfs-postal <https://github.com/diefenbach/django-postal>`_,
 `django-portlets <https://github.com/diefenbach/django-portlets>`_ and
 `django-reviews <https://github.com/diefenbach/django-reviews>`_.

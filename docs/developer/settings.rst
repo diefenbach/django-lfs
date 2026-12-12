@@ -228,6 +228,17 @@ LFS_REGISTER_FORM
     The default value is ``lfs.customer.forms.RegisterForm``.
 
 
+.. _settings_contact:
+
+Contact form
+============
+
+LFS_CONTACT_FORM
+    The form of the contact page. This setting is optional; the default value is ``lfs.contact.forms.ContactForm``.
+    A shop's own form subclasses it, so it keeps the protection against bots (a hidden honeypot field and a signed
+    start time); its ``clean`` must call ``super().clean()``. The mail to the shop lists every field of the form.
+
+
 .. _settings_addresses:
 
 Addresses

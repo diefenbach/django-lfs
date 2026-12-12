@@ -40,13 +40,13 @@ def test_shows_each_app_with_the_distribution_and_version_that_provide_it(manage
     content = manager.get(URL).content.decode()
 
     extensions = group(content, "LFS extensions")
-    assert "lfs_contact" in extensions
-    assert "lfs-contact" in extensions
-    assert metadata.version("lfs-contact") in extensions
+    assert "lfs_order_numbers" in extensions
+    assert "lfs-order-numbers" in extensions
+    assert metadata.version("lfs-order-numbers") in extensions
     others = group(content, "Other packages")
     assert "django_countries" in others
     assert metadata.version("django-countries") in others
-    assert "lfs_contact" not in others
+    assert "lfs_order_numbers" not in others
     assert "N/A" not in content
 
 
@@ -92,7 +92,7 @@ def test_support_text_lists_the_versions_and_every_app_alphabetically(manager, s
         "",
     ]
     apps = lines[5:]
-    assert f"lfs_contact: lfs-contact {metadata.version('lfs-contact')}" in apps
+    assert f"lfs_order_numbers: lfs-order-numbers {metadata.version('lfs-order-numbers')}" in apps
     assert "tests: in project" in apps
     assert apps == sorted(apps)
 
