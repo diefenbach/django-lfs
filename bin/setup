@@ -12,6 +12,10 @@ case "${1-}" in
     --empty) seed=False ;;
     *) echo "Usage: bin/setup [--empty]" >&2; exit 2 ;;
 esac
+# Merge .po files entry by entry (bin/po-merge, see .gitattributes and docs/README.md), in a git checkout only.
+if git rev-parse --git-dir >/dev/null 2>&1; then
+    git config merge.po.driver "python3 bin/po-merge %O %A %B"
+fi
 uv sync
 manage() { uv run --no-sync --active python sandbox/manage.py "$@"; }
 manage migrate --noinput
