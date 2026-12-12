@@ -14,7 +14,7 @@ import lfs.cart.utils
 import lfs.payment.utils
 import lfs.shipping.utils
 from lfs.addresses.utils import AddressManagement
-from lfs.checkout.settings import CHECKOUT_TYPE_AUTH, ONE_PAGE_CHECKOUT_FORM
+from lfs.checkout.settings import CHECKOUT_TYPE_AUTH
 from lfs.customer.models import Customer
 from lfs.checkout.views import (
     cart_inline,
@@ -27,6 +27,7 @@ from lfs.checkout.views import (
 from lfs.voucher.models import Voucher
 from lfs.voucher.settings import MESSAGES
 from lfs.voucher.utils import release_voucher_reservation, reserve_voucher_for_cart, set_current_voucher_number
+from lfs.settings import lfs_setting
 
 
 def copy_address(address):
@@ -210,7 +211,7 @@ def check_and_pay(request: HttpRequest, template_name: str = "lfs/checkout/new_c
 
     invoice_address = customer.selected_invoice_address
     shipping_address = customer.selected_shipping_address
-    CheckoutFormClass = lfs.core.utils.import_symbol(ONE_PAGE_CHECKOUT_FORM)
+    CheckoutFormClass = lfs.core.utils.import_symbol(lfs_setting("LFS_ONE_PAGE_CHECKOUT_FORM"))
 
     if request.method == "POST":
         checkout_form = CheckoutFormClass(request.POST)

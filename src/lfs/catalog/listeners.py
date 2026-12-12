@@ -13,9 +13,9 @@ from lfs.catalog.models import PropertyGroup
 from lfs.catalog.models import ProductPropertyValue
 from lfs.catalog.models import PropertyOption
 from lfs.catalog.models import GroupsPropertiesRelation
-from lfs.catalog.settings import DELETE_FILES, PROPERTY_VALUE_TYPE_FILTER
-from lfs.catalog.settings import DELETE_IMAGES
+from lfs.catalog.settings import PROPERTY_VALUE_TYPE_FILTER
 from lfs.catalog.settings import THUMBNAIL_SIZES
+from lfs.settings import lfs_setting
 from lfs.core.signals import property_type_changed
 from lfs.core.signals import product_removed_property_group
 from lfs.core.utils import get_default_shop
@@ -97,7 +97,7 @@ def delete_image_files(sender, **kwargs):
     """
     Deletes Image files on file system after an Image object has been deleted.
     """
-    if DELETE_IMAGES:
+    if lfs_setting("LFS_DELETE_IMAGES"):
         image = kwargs.get("instance")
         try:
             path = image.image.path
@@ -122,7 +122,7 @@ def delete_file_files(sender, **kwargs):
     """
     Deletes File files on file system after an File object has been deleted.
     """
-    if DELETE_FILES:
+    if lfs_setting("LFS_DELETE_FILES"):
         file = kwargs.get("instance")
         try:
             path = file.file.path

@@ -25,6 +25,11 @@ Upgrading from 1.17 to 1.18.0
    ``AUTHENTICATION_BACKENDS = LFS_AUTHENTICATION_BACKENDS``), and the context processors in ``TEMPLATES`` to
    ``[*LFS_CONTEXT_PROCESSORS, "django.template.context_processors.debug"]`` (lfs-starter also lists the debug
    processor). The values are the same, so nothing changes in the shop.
+#. The setting ``SOLR_ENABLED`` is gone; remove it from your settings if it is there. LFS no longer supports Solr.
+#. LFS reads its own settings when it uses them, with the defaults in ``lfs.settings.DEFAULTS``. Shops need not
+   change anything: the setting names stay, and so do the names in the apps' settings modules that add-ons and
+   themes import (``lfs.addresses.settings.INVOICE_ADDRESS_FORM``, ``lfs.checkout.settings.ONE_PAGE_CHECKOUT_FORM``,
+   ``lfs.catalog.settings.THUMBNAIL_SIZES``, ...). New code reads a setting with ``lfs.settings.lfs_setting()``.
 
 Upgrading from 1.16.0 to 1.17.0
 ===============================

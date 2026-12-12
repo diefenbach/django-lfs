@@ -27,6 +27,7 @@ from lfs.manufacturer.models import Manufacturer
 from lfs.order.models import Order
 from lfs.page.models import Page
 from lfs.shipping import utils as shipping_utils
+from lfs.settings import lfs_setting
 
 logger = logging.getLogger(__name__)
 register = template.Library()
@@ -43,7 +44,7 @@ class IfLocalNode(template.Node):
         self.nodelist = nodelist
 
     def render(self, context):
-        if getattr(settings, "LFS_IS_LOCAL", False):
+        if lfs_setting("LFS_IS_LOCAL"):
             return self.nodelist.render(context)
         return ""
 
@@ -343,7 +344,7 @@ def currency(value: object, request: HttpRequest | None = None, grouping: bool =
         # No price (None) or no number: shown as zero, formatted like any other price.
         rounded_num = Decimal("0.00")
 
-    currency = getattr(settings, "LFS_CURRENCY", "EUR")
+    currency = lfs_setting("LFS_CURRENCY")
     price = formats.number_format(rounded_num, decimal_pos=2, use_l10n=True, force_grouping=grouping)
 
     return f"{price} {currency}"

@@ -1,4 +1,4 @@
-from django.conf import settings
+from lfs.settings import lfs_setting
 from django.dispatch import receiver
 
 from lfs.core.signals import customer_added
@@ -29,7 +29,7 @@ def order_submitted_listener(sender, **kwargs):
     """Listen to order submitted signal."""
     request = kwargs.get("request")
 
-    if getattr(settings, "LFS_SEND_ORDER_MAIL_ON_CHECKOUT", True):
+    if lfs_setting("LFS_SEND_ORDER_MAIL_ON_CHECKOUT"):
         mail_utils.send_order_received_mail(request, sender)
 
 

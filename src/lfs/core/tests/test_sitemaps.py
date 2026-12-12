@@ -1,14 +1,12 @@
 """The XML sitemap at /sitemap.xml lists what a visitor can open: the shop, active products without their variants,
 categories, active pages, manufacturers with active products and the views without a model."""
 
-import importlib
 import re
 
 import pytest
 
 from lfs.catalog.models import Category, Product
 from lfs.catalog.settings import PRODUCT_WITH_VARIANTS, VARIANT
-from lfs.core import sitemaps
 from lfs.manufacturer.models import Manufacturer
 from lfs.page.models import Page
 
@@ -60,14 +58,16 @@ def test_a_products_lastmod_is_its_last_change(client):
     assert entry.group(1) == "2020-07-01"
 
 
-def test_lfs_sitemaps_sets_priority_frequency_and_protocol(settings):
+def test_lfs_sitemaps_sets_priority_frequency_and_protocol(client, settings):
+    Product.objects.create(name="Shirt", slug="shirt", active=True)
+    Category.objects.create(name="Shirts", slug="shirts")
     settings.LFS_SITEMAPS = {"product": {"priority": 0.3, "changefreq": "daily", "protocol": "https"}}
-    try:
-        importlib.reload(sitemaps)
 
-        assert (sitemaps.ProductSitemap.priority, sitemaps.ProductSitemap.changefreq) == (0.3, "daily")
-        assert sitemaps.ProductSitemap.protocol == "https"
-        assert (sitemaps.CategorySitemap.priority, sitemaps.CategorySitemap.changefreq) == (0.5, "weekly")
-    finally:
-        del settings.LFS_SITEMAPS
-        importlib.reload(sitemaps)
+    content = client.get("/sitemap.xml").content.decode()
+
+    product = re.search(r"<url><loc>(https?)://example.com/product/shirt/</loc>.*?</url>", content).group(0)
+    category = re.search(r"<url><loc>(https?)://example.com/category-shirts/</loc>.*?</url>", content).group(0)
+    assert product.startswith("<url><loc>https://")
+    assert "<changefreq>daily</changefreq><priority>0.3</priority>" in product
+    assert category.startswith("<url><loc>http://")
+    assert "<changefreq>weekly</changefreq><priority>0.5</priority>" in category

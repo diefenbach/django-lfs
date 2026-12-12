@@ -24,7 +24,7 @@ Categories
 ==========
 
 To add a template for categories, set ``CATEGORY_TEMPLATES`` in your project's settings. The setting replaces
-LFS's list, so copy LFS's entries from ``lfs.catalog.settings`` and add yours.
+LFS's list, so copy LFS's entries from ``lfs.settings.DEFAULTS`` and add yours.
 
 Example 1
 ---------
@@ -82,7 +82,7 @@ Products
 ========
 
 To add a template for products, set ``PRODUCT_TEMPLATES`` in your project's settings, again with LFS's entries
-from ``lfs.catalog.settings`` and yours.
+from ``lfs.settings.DEFAULTS`` and yours.
 
 Example
 -------
