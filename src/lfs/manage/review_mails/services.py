@@ -1,5 +1,6 @@
 import logging
 from typing import TypedDict
+from urllib.parse import urljoin
 
 # django imports
 from django.contrib.contenttypes.models import ContentType
@@ -66,8 +67,9 @@ class RatingMailService:
                 {
                     "product_id": product.id,
                     "product_name": product.name,
-                    # Absolute, as mail clients have no base URL; "" when the product has no image.
-                    "image_url": self.site + image.image.url_100x100 if image and image.image else "",
+                    # Absolute, as mail clients have no base URL; an absolute MEDIA_URL (a CDN) is kept as it is. ""
+                    # when the product has no image.
+                    "image_url": urljoin(self.site, image.image.url_100x100) if image and image.image else "",
                 }
             )
 

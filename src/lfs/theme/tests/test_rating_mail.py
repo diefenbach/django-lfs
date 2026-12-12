@@ -178,3 +178,20 @@ def test_rating_mail_thanks_the_customer_in_advance_below_the_products(manager, 
     for part in (message.body, html):
         assert thanks in part
         assert part.index(link) < part.index(thanks)
+
+
+def test_rating_mail_keeps_an_image_url_on_another_host_as_it_is(manager, settings, tmp_path):
+    """With the media on a CDN (an absolute MEDIA_URL) the shop's domain was put in front of the CDN's URL."""
+    settings.MEDIA_ROOT = tmp_path
+    settings.MEDIA_URL = "https://cdn.example/media/"
+    Site.objects.filter(id=settings.SITE_ID).update(domain="shop.example")
+    lamp = Product.objects.create(name="Lamp", slug="lamp")
+    Image(content=lamp, title="Lamp", position=0).image.save("lamp.png", png(200, 150))
+    closed_order(lamp)
+
+    manager.post(reverse("lfs_send_rating_mails"))
+
+    [message] = mail.outbox
+    url = lamp.get_image().image.url_100x100
+    assert url.startswith("https://cdn.example/media/")
+    assert f'<img src="{url}" alt="Lamp"' in message.alternatives[0][0]
