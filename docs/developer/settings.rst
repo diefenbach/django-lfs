@@ -29,7 +29,7 @@ Plug-ins
 
 LFS_ORDER_NUMBER_GENERATOR
     The class that creates order numbers. LFS ships with
-    ``lfs_order_numbers.models.OrderNumberGenerator``.
+    ``lfs.order_numbers.models.OrderNumberGenerator``.
 
     .. seealso::
 

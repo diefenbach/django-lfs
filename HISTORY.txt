@@ -33,6 +33,16 @@ Changed
   lists every setting with its default. Settings that Django needs for model fields or the URL configuration are
   still read once at start. The names in the apps' settings modules (``lfs.addresses.settings.INVOICE_ADDRESS_FORM``,
   ``lfs.checkout.settings.ONE_PAGE_CHECKOUT_FORM``, ...) keep working.
+* The order number generator is part of LFS: the app ``lfs.order_numbers`` replaces the package lfs-order-numbers,
+  which is no longer a dependency. It keeps the app label ``lfs_order_numbers``, its table and its migration, so
+  shops keep their last order number. The default of ``LFS_ORDER_NUMBER_GENERATOR`` is
+  ``lfs.order_numbers.models.OrderNumberGenerator``; a shop that still sets the old path stops at start with the
+  error ``lfs_order_numbers.E001`` (see the upgrade notes).
+
+Fixed
+
+* Two orders placed at the same moment could get the same order number. The order number generator now reads and
+  increments the last number under a row lock (on databases with row locks, such as PostgreSQL).
 
 Removed
 

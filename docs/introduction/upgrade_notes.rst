@@ -35,6 +35,14 @@ Upgrading from 1.17 to 1.18.0
    ``INSTALLED_APPS`` or ``"compressor.finders.CompressorFinder"`` in ``STATICFILES_FINDERS``, remove both, and any
    ``COMPRESS_*`` settings; otherwise Django fails at start with ``ModuleNotFoundError: No module named
    'compressor'``. A shop whose own templates use ``{% compress %}`` keeps both and installs django-compressor itself.
+#. The order number generator moved from the package lfs-order-numbers into LFS, as the app ``lfs.order_numbers``.
+   It keeps the app label ``lfs_order_numbers``, its table and its migration: ``migrate`` applies nothing, and the
+   last order number stays. Remove ``lfs-order-numbers`` from your requirements and uninstall it. If your
+   ``INSTALLED_APPS`` lists ``"lfs_order_numbers"`` instead of using ``*LFS_APPS``, replace it with
+   ``"lfs.order_numbers"``. If your settings set ``LFS_ORDER_NUMBER_GENERATOR`` to
+   ``"lfs_order_numbers.models.OrderNumberGenerator"``, delete the setting: the default is now
+   ``lfs.order_numbers.models.OrderNumberGenerator``. Until you do, Django refuses to start with the error
+   ``lfs_order_numbers.E001``. Your own order number generators are not affected.
 
 Upgrading from 1.16.0 to 1.17.0
 ===============================

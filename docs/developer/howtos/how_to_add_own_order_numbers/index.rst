@@ -10,7 +10,7 @@ how to add your own.
 
 Please see also the :download:`complete example application
 <country_specific_order_numbers.tar.gz>` or refer to the default implementation
-of LFS within ``lfs_order_numbers``.
+of LFS within ``lfs.order_numbers``.
 
 Create an application
 =====================
