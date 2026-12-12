@@ -17,16 +17,15 @@ import lfs.payment.settings
 import lfs.payment.utils
 import lfs.shipping.utils
 import lfs.voucher.utils
-from lfs.addresses.settings import CHECKOUT_NOT_REQUIRED_ADDRESS
 from lfs.addresses.utils import AddressManagement
 from lfs.order.models import Order
 from lfs.cart import utils as cart_utils
-from lfs.checkout.settings import CHECKOUT_TYPE_ANON, CHECKOUT_TYPE_AUTH, ONE_PAGE_CHECKOUT_FORM
+from lfs.checkout.settings import CHECKOUT_TYPE_ANON, CHECKOUT_TYPE_AUTH
 from lfs.core.models import Country
 from lfs.customer import utils as customer_utils
 from lfs.customer.models import Customer
 from lfs.customer.forms import CustomerAuthenticationForm
-from lfs.customer.settings import REGISTER_FORM
+from lfs.settings import lfs_setting
 
 
 def login(request: HttpRequest, template_name: str = "lfs/checkout/login.html") -> HttpResponse:
@@ -48,7 +47,7 @@ def login(request: HttpRequest, template_name: str = "lfs/checkout/login.html") 
 
     # Using Djangos default AuthenticationForm
     login_form = CustomerAuthenticationForm()
-    RegisterForm = lfs.core.utils.import_symbol(REGISTER_FORM)
+    RegisterForm = lfs.core.utils.import_symbol(lfs_setting("LFS_REGISTER_FORM"))
     register_form = RegisterForm()
 
     if request.POST.get("action") == "login":
@@ -324,7 +323,7 @@ def changed_checkout(request: HttpRequest) -> HttpResponse:
     valid methods; unknown or malformed ids are ignored) and returns the refreshed shipping, payment and cart snippets
     as JSON. Raises Http404 if the posted country does not exist; then nothing is stored.
     """
-    OnePageCheckoutForm = lfs.core.utils.import_symbol(ONE_PAGE_CHECKOUT_FORM)
+    OnePageCheckoutForm = lfs.core.utils.import_symbol(lfs_setting("LFS_ONE_PAGE_CHECKOUT_FORM"))
     form = OnePageCheckoutForm()
     customer = customer_utils.get_or_create_customer(request)
     # The country first: it may refuse the request, and the posted methods must be valid for it.
@@ -407,7 +406,7 @@ def _save_country(request: HttpRequest, customer: Customer) -> None:
     """Sets the posted country on the address that is marked as the same as the other one. Raises Http404 for an
     unknown country."""
     # Update country for address that is marked as 'same as invoice' or 'same as shipping'
-    if CHECKOUT_NOT_REQUIRED_ADDRESS == "shipping":
+    if lfs_setting("LFS_CHECKOUT_NOT_REQUIRED_ADDRESS") == "shipping":
         # Without a different shipping address (no_shipping), the order is shipped to the invoice address.
         country_iso = request.POST.get("shipping-country", None)
 

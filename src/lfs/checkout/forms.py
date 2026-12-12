@@ -2,7 +2,7 @@
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
-from lfs.addresses.settings import CHECKOUT_NOT_REQUIRED_ADDRESS
+from lfs.settings import lfs_setting
 
 
 class OnePageCheckoutForm(forms.Form):
@@ -16,11 +16,11 @@ class OnePageCheckoutForm(forms.Form):
 
     def __init__(self, *args, **kwargs):
         super(OnePageCheckoutForm, self).__init__(*args, **kwargs)
-        if CHECKOUT_NOT_REQUIRED_ADDRESS == "shipping":
+        if lfs_setting("LFS_CHECKOUT_NOT_REQUIRED_ADDRESS") == "shipping":
             del self.fields["no_invoice"]
         else:
             del self.fields["no_shipping"]
 
     def no_address_field(self):
-        field_name = "no_%s" % CHECKOUT_NOT_REQUIRED_ADDRESS
+        field_name = "no_%s" % lfs_setting("LFS_CHECKOUT_NOT_REQUIRED_ADDRESS")
         return self[field_name]

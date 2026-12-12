@@ -3,7 +3,7 @@ from django import forms
 
 # lfs imports
 from lfs.addresses.models import Address
-from lfs.addresses import settings
+from lfs.settings import lfs_setting
 
 
 class AddressBaseForm(forms.ModelForm):
@@ -70,9 +70,9 @@ class InvoiceAddressForm(AddressBaseForm):
 
     def __init__(self, *args, **kwargs):
         super(InvoiceAddressForm, self).__init__(*args, **kwargs)
-        self.fields["company_name"].required = settings.INVOICE_COMPANY_NAME_REQUIRED
-        self.fields["phone"].required = settings.INVOICE_PHONE_REQUIRED
-        self.fields["email"].required = settings.INVOICE_EMAIL_REQUIRED
+        self.fields["company_name"].required = lfs_setting("LFS_INVOICE_COMPANY_NAME_REQUIRED")
+        self.fields["phone"].required = lfs_setting("LFS_INVOICE_PHONE_REQUIRED")
+        self.fields["email"].required = lfs_setting("LFS_INVOICE_EMAIL_REQUIRED")
 
 
 class ShippingAddressForm(InvoiceAddressForm):
@@ -82,6 +82,6 @@ class ShippingAddressForm(InvoiceAddressForm):
 
     def __init__(self, *args, **kwargs):
         super(ShippingAddressForm, self).__init__(*args, **kwargs)
-        self.fields["company_name"].required = settings.SHIPPING_COMPANY_NAME_REQUIRED
-        self.fields["phone"].required = settings.SHIPPING_PHONE_REQUIRED
-        self.fields["email"].required = settings.SHIPPING_EMAIL_REQUIRED
+        self.fields["company_name"].required = lfs_setting("LFS_SHIPPING_COMPANY_NAME_REQUIRED")
+        self.fields["phone"].required = lfs_setting("LFS_SHIPPING_PHONE_REQUIRED")
+        self.fields["email"].required = lfs_setting("LFS_SHIPPING_EMAIL_REQUIRED")
