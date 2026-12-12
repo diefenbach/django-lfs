@@ -75,3 +75,35 @@ def test_the_login_page_carries_the_signed_start_time(client, shop, monkeypatch)
     client.post(reverse("lfs_login"), {**registration(), "started": started})
 
     assert User.objects.filter(email="new@example.com").exists()
+
+
+def _registration_signed_at(mocker, now: float, seconds_later: float) -> dict[str, str]:
+    """Return the POST data of a registration whose form was signed at ``now`` and is sent ``seconds_later``."""
+    clock = mocker.patch("time.time", return_value=now)
+    data = registration(seconds_ago=0)
+    clock.return_value = now + seconds_later
+    return data
+
+
+@pytest.mark.django_db
+def test_a_start_time_older_than_a_day_is_refused_and_logged(client, shop, caplog, mocker):
+    """A bot that loaded the form once could reuse its signed start time forever."""
+    data = _registration_signed_at(mocker, 1_800_000_000, 24 * 60 * 60 + 1)
+
+    response = client.post(reverse("lfs_login"), data)
+
+    assert not User.objects.filter(email="new@example.com").exists()
+    assert response.context["register_form"].non_field_errors()
+    assert any(
+        "Registration refused as a bot (start time expired)" in r.getMessage() and "new@example.com" in r.getMessage()
+        for r in caplog.records
+    )
+
+
+@pytest.mark.django_db
+def test_a_person_who_took_almost_a_day_can_still_register(client, shop, mocker):
+    data = _registration_signed_at(mocker, 1_800_000_000, 24 * 60 * 60 - 60)
+
+    client.post(reverse("lfs_login"), data)
+
+    assert User.objects.filter(email="new@example.com").exists()

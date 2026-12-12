@@ -13,6 +13,7 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 import lfs.payment.settings
+from lfs.contact.forms import MAX_SECONDS
 from lfs.customer.models import BankAccount
 from lfs.customer.models import CreditCard
 from lfs.payment.models import PaymentMethod
@@ -135,7 +136,7 @@ class RegisterForm(forms.Form):
 
     Instead of a captcha it keeps bots out with a honeypot field ``website``, which is hidden from people and stays
     empty, and a signed start time ``started``: a form sent back sooner than ``REGISTER_MIN_SECONDS`` after it was
-    shown, or without a valid start time, is refused.
+    shown, later than ``MAX_SECONDS`` (a day, as the contact form), or without a valid start time, is refused.
     """
 
     email = forms.EmailField(label=_("E-mail"), max_length=75)
@@ -163,7 +164,7 @@ class RegisterForm(forms.Form):
             self.initial["started"] = sign_form_start(time.time())
 
     def clean(self) -> dict:
-        """Refuses the registration of bots: honeypot filled, start time missing, forged or too recent.
+        """Refuses the registration of bots: honeypot filled, start time missing, forged, too recent or expired.
 
         Every refusal is logged with its reason and the e-mail address, so that people refused by mistake show up
         in the logs.
@@ -172,7 +173,9 @@ class RegisterForm(forms.Form):
         if cleaned_data.get(HONEYPOT_FIELD):
             self._refuse("honeypot filled")
         try:
-            started = signing.loads(cleaned_data.get("started") or "", salt=_FORM_START_SALT)
+            started = signing.loads(cleaned_data.get("started") or "", salt=_FORM_START_SALT, max_age=MAX_SECONDS)
+        except signing.SignatureExpired:
+            self._refuse("start time expired")
         except signing.BadSignature:
             self._refuse("start time missing or forged")
         seconds = time.time() - float(started)
