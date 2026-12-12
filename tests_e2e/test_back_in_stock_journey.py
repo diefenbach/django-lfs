@@ -90,3 +90,23 @@ def test_the_confirm_page_says_when_confirming_failed_and_tries_again(visitor_pa
     expect(visitor_page.get_by_role("heading", name="Thank you")).to_be_visible()
     expect(visitor_page.get_by_role("button", name="Try again")).to_be_hidden()
     assert BackInStockSubscription.objects.get().confirmed is not None
+
+
+def test_pressing_enter_twice_subscribes_once(visitor_page: Page, rose_bush: Product) -> None:
+    Product.objects.filter(pk=rose_bush.pk).update(deliverable=False)
+    visitor_page.goto("/product/rose-bush/")
+    held: list[Route] = []
+    visitor_page.route("**/back-in-stock/subscribe/", lambda route: held.append(route))
+    field = visitor_page.get_by_label("Get an e-mail when this product is deliverable again")
+    field.fill("jane@example.com")
+
+    with visitor_page.expect_request("**/back-in-stock/subscribe/"):
+        field.press("Enter")
+    field.press("Enter")
+    visitor_page.wait_for_timeout(300)  # time for a second request, if one is sent
+    for route in held:
+        route.continue_()
+
+    expect(visitor_page.get_by_role("status")).to_have_text(re.compile("Please check your inbox"))
+    assert len(held) == 1
+    assert len(mail.outbox) == 1

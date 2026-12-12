@@ -12,6 +12,8 @@ Changed
   unchanged are not asked again; the choices stored by earlier versions count as before.
 * Scripts read the visitor's cookie choice from ``window.lfsConsent`` at any time, also when they start after the
   page has loaded and so missed the event ``lfs:consent-changed``.
+* ``<body>`` of ``lfs/base.html`` carries the text for failed requests (``data-request-error``), and ``postJson`` of
+  the default theme's ``main.js`` throws on an error answer of the server instead of reading it as JSON.
 
 Fixed
 
@@ -20,6 +22,16 @@ Fixed
 * A cookie ``cookie-consent`` the banner's script cannot read (not a stored choice) is reported on the browser
   console and the banner asks again. Before, such a cookie hid the banner for good without any consent; errors of the
   script were swallowed silently.
+* The shop shows only the answer to the visitor's last change: in the live search, when choosing a variant, in the
+  cart's amounts and in the shipping and payment of the checkout. Before, a late answer to an earlier change could
+  replace it, for example show a variant the visitor had already left.
+* A request of the shop that fails (an error of the server or a lost connection) shows the message "The request
+  failed. Please try again." Before, the live search, the variants, the price of chosen options, the cart and the
+  checkout did nothing visible. A variant field that could not be loaded shows the variant on the page again.
+* Changing an amount or deleting a line in the cart no longer puts the cart inside itself (a second element with the
+  id ``cart-inline``).
+* Pressing Enter twice in the field of the back-in-stock form subscribes once. Before, it sent the form twice, which
+  could send two confirmation mails or fail.
 
 1.18.3 (2026-12-12)
 ===================

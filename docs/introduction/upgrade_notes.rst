@@ -15,6 +15,11 @@ Upgrading from 1.18.3 to 1.18.4
    should treat a missing category as declined, or read ``window.lfsConsent`` or the event ``lfs:consent-changed``,
    which still carry both categories. Templates, ids, the classes ``lcc-*`` and the tag ``{% cookie_banner %}`` are
    unchanged.
+#. A theme that overrides ``lfs/base.html`` but keeps the default theme's scripts should add
+   ``data-request-error="{% trans 'The request failed. Please try again.' %}"`` to its ``<body>``: the scripts show
+   this text when a request fails. Without it they show nothing, as before.
+#. Own scripts that call ``postJson`` of the default theme's ``main.js`` get an exception for an error answer of the
+   server (status 4xx or 5xx) instead of the answer read as JSON, which failed for an HTML error page anyway.
 
 Upgrading from 1.18.2 to 1.18.3
 ===============================

@@ -6,14 +6,33 @@ const getCsrfToken = () => {
     return match ? decodeURIComponent(match[1]) : null;
 };
 
-/** POST ``body`` (FormData or URLSearchParams) to ``url`` with the CSRF token and return the parsed JSON. */
-const postJson = async (url, body) => {
+/**
+ * POST ``body`` (FormData or URLSearchParams) to ``url`` with the CSRF token and return the parsed JSON. Throws on an
+ * error answer of the server; ``signal`` (optional, see abortPrevious) aborts the request.
+ */
+const postJson = async (url, body, signal) => {
     const response = await fetch(url, {
         method: 'POST',
         headers: {'X-CSRFToken': getCsrfToken(), 'X-Requested-With': 'XMLHttpRequest'},
         body,
+        signal,
     });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
     return response.json();
+};
+
+/**
+ * Return a function that aborts the request started with its previous signal and gives the signal for the next one,
+ * so that a late answer to an earlier change cannot replace the answer to the last one. An aborted fetch throws an
+ * AbortError, which is no failure.
+ */
+const abortPrevious = () => {
+    let controller = null;
+    return () => {
+        controller?.abort();
+        controller = new AbortController();
+        return controller.signal;
+    };
 };
 
 /** Show ``count`` in the cart badges of the header, or hide them when the cart is empty. */
@@ -27,24 +46,42 @@ const updateCartBadge = (count) => {
 /** How long a message stays, in milliseconds, before it fades out. */
 const MESSAGE_DELAY = 5000;
 
-/** The Django messages (see base.html): close each after MESSAGE_DELAY; the time starts again when the mouse or the
- * keyboard focus leaves it. */
-const initMessages = () => {
-    document.querySelectorAll('.shop-message').forEach((message) => {
-        let timeout = null;
-        const stop = () => clearTimeout(timeout);
-        const start = () => {
-            stop();
-            if (message.matches(':hover, :focus-within')) return;
-            timeout = setTimeout(() => bootstrap.Alert.getOrCreateInstance(message).close(), MESSAGE_DELAY);
-        };
-        message.addEventListener('mouseenter', stop);
-        message.addEventListener('focusin', stop);
-        message.addEventListener('mouseleave', start);
-        // focusout fires before the focus moves on; wait until it has, so :focus-within is up to date.
-        message.addEventListener('focusout', () => setTimeout(start));
-        start();
-    });
+/** Close ``message`` after MESSAGE_DELAY; the time starts again when the mouse or the keyboard focus leaves it. */
+const closeMessageLater = (message) => {
+    let timeout = null;
+    const stop = () => clearTimeout(timeout);
+    const start = () => {
+        stop();
+        if (message.matches(':hover, :focus-within')) return;
+        timeout = setTimeout(() => bootstrap.Alert.getOrCreateInstance(message).close(), MESSAGE_DELAY);
+    };
+    message.addEventListener('mouseenter', stop);
+    message.addEventListener('focusin', stop);
+    message.addEventListener('mouseleave', start);
+    // focusout fires before the focus moves on; wait until it has, so :focus-within is up to date.
+    message.addEventListener('focusout', () => setTimeout(start));
+    start();
+};
+
+/** The Django messages (see base.html) close by themselves. */
+const initMessages = () => document.querySelectorAll('.shop-message').forEach(closeMessageLater);
+
+/**
+ * Tell the visitor that a request failed (an error answer of the server, or none at all), with the translated text of
+ * data-request-error on <body> (see base.html), in the top right corner, where it is seen wherever the page is
+ * scrolled to. Logs ``error``. A shop's own base.html without the attribute shows nothing, as before.
+ */
+const showRequestFailed = (error) => {
+    console.error('Request failed:', error);
+    const text = document.body.dataset.requestError;
+    if (!text) return;
+    const message = document.createElement('div');
+    message.className = 'shop-message alert alert-danger fade show position-fixed top-0 end-0 m-3';
+    message.style.zIndex = '1090';
+    message.setAttribute('role', 'alert');
+    message.textContent = text;
+    document.body.append(message);
+    closeMessageLater(message);
 };
 
 /** Live search: show matching products below the search field while typing. */
@@ -55,6 +92,7 @@ const initLiveSearch = () => {
 
     const hide = () => { result.hidden = true; };
     let timeout = null;
+    const nextSignal = abortPrevious();
 
     input.addEventListener('blur', () => window.setTimeout(hide, 200));
     input.addEventListener('keyup', (event) => {
@@ -65,7 +103,8 @@ const initLiveSearch = () => {
         }
         timeout = setTimeout(async () => {
             try {
-                const response = await fetch(`${input.dataset.url}?q=${encodeURIComponent(input.value)}`);
+                const response = await fetch(`${input.dataset.url}?q=${encodeURIComponent(input.value)}`, {signal: nextSignal()});
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
                 const data = await response.json();
                 if (data.state === 'success') {
                     result.innerHTML = data.products;
@@ -75,7 +114,9 @@ const initLiveSearch = () => {
                     hide();
                 }
             } catch (error) {
-                console.error('Live search failed:', error);
+                if (error.name === 'AbortError') return;
+                hide();
+                showRequestFailed(error);
             }
         }, 400);
     });

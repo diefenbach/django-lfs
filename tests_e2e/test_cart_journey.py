@@ -53,3 +53,16 @@ def test_the_line_returns_to_normal_when_deleting_fails(visitor_page: Page, rose
     expect(line.locator(".bi-trash3-fill")).to_be_visible()
     expect(line).to_have_css("opacity", "1")
     expect(line).to_have_css("pointer-events", "auto")
+
+
+def test_changing_the_amount_replaces_the_cart_instead_of_nesting_it(visitor_page: Page, rose_bush: Product) -> None:
+    open_cart_with_the_rose_bush(visitor_page)
+    field = visitor_page.get_by_role("textbox", name="Amount")
+
+    field.fill("2")
+    field.press("Tab")
+
+    # 2 x 12.50
+    expect(visitor_page.get_by_role("main").get_by_text("Total: 25.00 EUR")).to_be_visible()
+    expect(visitor_page.locator("#cart-inline")).to_have_count(1)
+    expect(visitor_page.locator(".ci .ci")).to_have_count(0)

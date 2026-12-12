@@ -3229,7 +3229,7 @@ msgstr "Erste Kategorie anlegen"
 msgid "The categories could not be sorted."
 msgstr "Die Kategorien konnten nicht sortiert werden."
 
-#: manage/templates/manage/base.html:57
+#: manage/templates/manage/base.html:57 theme/templates/lfs/base.html:32
 msgid "The request failed. Please try again."
 msgstr "Die Anfrage ist fehlgeschlagen. Bitte versuchen Sie es erneut."
 

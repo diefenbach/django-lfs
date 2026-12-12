@@ -29,7 +29,7 @@
     {% block head %}{% endblock %}
     <title>{% block title %}{{ SHOP.get_meta_title }}{% endblock %}</title>
 </head>
-<body class="{% block section %}lfs{% endblock %}">
+<body class="{% block section %}lfs{% endblock %}" data-request-error="{% trans 'The request failed. Please try again.' %}">
 {% addon_include "lfs_gtm" "lfs_theme/addons/gtm/gtm_noscript.html" %}
 {# Only when something needs consent (an add-on's lfs_consent or LFS_COOKIE_CONSENT); see lfs.cookie_consent. #}
 {% cookie_banner %}

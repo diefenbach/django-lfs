@@ -163,6 +163,21 @@ in a ``<noscript>`` instead.
 again, with ``unsubscribe_url``) and ``lfs/mail/back_in_stock_mail.html`` and ``.txt`` (with ``product_url``),
 all with ``product_name``, the product's name as the shop shows it (a variant with its properties).
 
+Requests of the scripts
+=======================
+
+The default theme's scripts change parts of a page without loading it: the live search, the variants and the price of
+chosen options on the product page, the cart, and shipping, payment and voucher in the checkout. Only the answer to the
+visitor's last change is shown: a new request aborts the one before (``abortPrevious()`` in ``lfs_theme/js/main.js``,
+whose signal goes to ``fetch`` or ``postJson``). A request that fails, with an error answer of the server or none at
+all, shows the text of ``data-request-error`` on ``<body>`` of ``lfs/base.html`` ("The request failed. Please try
+again.") in the top right corner (``showRequestFailed()``); the page stays as it was, and a variant field shows the
+variant on the page again. A theme that overrides ``lfs/base.html`` but uses these scripts adds the attribute to its
+``<body>``; without it nothing is shown.
+
+The cart's views answer with the whole ``lfs/cart/cart_inline.html``; ``cart.js`` puts the content of its
+``#cart-inline`` into the page's ``#cart-inline``, or the whole answer if it has none.
+
 Page spacing and delivery flags
 ===============================
 
