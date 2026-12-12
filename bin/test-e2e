@@ -6,4 +6,5 @@
 set -e
 cd "$(dirname "$0")/.."
 uv run --group e2e playwright install chromium
-exec uv run --group e2e pytest tests_e2e -n auto -p no:cacheprovider "$@"
+# Four workers, not one per core: each runs a browser and a live server, and on a full machine their steps time out.
+exec uv run --group e2e pytest tests_e2e -n 4 -p no:cacheprovider "$@"
