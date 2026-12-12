@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 19:01+0100\n"
+"POT-Creation-Date: 2026-12-12 05:40+0100\n"
 "PO-Revision-Date: 2009-02-22 07:20+0100\n"
 "Last-Translator: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -1833,6 +1833,23 @@ msgstr "Es wurden keine Bilder zum Löschen ausgewählt."
 msgid "The image could not be saved."
 msgstr "Das Bild konnte nicht gespeichert werden."
 
+#: manage/information/views.py:99
+#: manage/templates/manage/information/environment.html:72
+msgid "in project"
+msgstr "im Projekt"
+
+#: manage/information/views.py:108
+msgid "LFS extensions"
+msgstr "LFS-Erweiterungen"
+
+#: manage/information/views.py:109
+msgid "Apps in project"
+msgstr "Apps im Projekt"
+
+#: manage/information/views.py:110
+msgid "Other packages"
+msgstr "Weitere Pakete"
+
 #: manage/manufacturers/views.py:144
 msgid "Manufacturer data has been saved."
 msgstr "Herstellerdaten wurden gespeichert."
@@ -2461,7 +2478,7 @@ msgstr "Aktion löschen"
 
 #: manage/templates/manage/actions/action.html:75
 #: manage/templates/manage/delivery_times/delivery_time.html:69
-#: manage/templates/manage/information/environment.html:15
+#: manage/templates/manage/information/environment.html:19
 #: manage/templates/manage/product_taxes/tax.html:57
 #: manage/templates/manage/tools/tools.html:20
 msgid "View Shop"
@@ -2841,6 +2858,7 @@ msgid "Miscellaneous"
 msgstr "Verschiedenes"
 
 #: manage/templates/manage/base.html:149
+#: manage/templates/manage/information/environment.html:11
 msgid "Environment"
 msgstr "Umgebung"
 
@@ -3818,25 +3836,21 @@ msgid "An error occurred during upload. Please try again."
 msgstr ""
 "Beim Hochladen ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut."
 
-#: manage/templates/manage/information/environment.html:26
-msgid "Environment Information"
-msgstr "Umgebung"
+#: manage/templates/manage/information/environment.html:13
+msgid "Copied"
+msgstr "Kopiert"
 
-#: manage/templates/manage/information/environment.html:35
-msgid "LFS Version"
-msgstr "LFS-Version"
+#: manage/templates/manage/information/environment.html:13
+msgid "Copy failed"
+msgstr "Kopieren fehlgeschlagen"
 
-#: manage/templates/manage/information/environment.html:44
-msgid "Installed Packages"
-msgstr "Installierte Pakete"
+#: manage/templates/manage/information/environment.html:15
+msgid "Copy for support"
+msgstr "Für den Support kopieren"
 
-#: manage/templates/manage/information/environment.html:55
-msgid "Package"
-msgstr "Paket"
-
-#: manage/templates/manage/information/environment.html:56 core/models.py:384
-msgid "Version"
-msgstr "Version"
+#: manage/templates/manage/information/environment.html:45
+msgid "Database"
+msgstr "Datenbank"
 
 #: manage/templates/manage/manufacturers/add_manufacturer.html:4
 #: manage/templates/manage/manufacturers/add_manufacturer.html:15
@@ -6364,6 +6378,10 @@ msgstr ""
 "Das Höchstalter muss länger als die Wartezeit sein, sonst erhält keine "
 "Bestellung eine Mail."
 
+#: core/models.py:384
+msgid "Version"
+msgstr "Version"
+
 #: core/settings.py:10
 msgid "Tabs"
 msgstr "Tabs"
@@ -6393,47 +6411,23 @@ msgstr ""
 "Geben Sie eine URL (https://…), einen Pfad im Shop (/page/…) oder \"mailto:"
 "\" mit einer Adresse ein."
 
-#: manage/information/views.py:99
-#: manage/templates/manage/information/environment.html:72
-msgid "in project"
-msgstr "im Projekt"
+#~ msgid "Environment Information"
+#~ msgstr "Umgebung"
 
-#: manage/information/views.py:108
-msgid "LFS extensions"
-msgstr "LFS-Erweiterungen"
+#~ msgid "LFS Version"
+#~ msgstr "LFS-Version"
 
-#: manage/information/views.py:109
-msgid "Apps in project"
-msgstr "Apps im Projekt"
+#~ msgid "Installed Packages"
+#~ msgstr "Installierte Pakete"
 
-#: manage/information/views.py:110
-msgid "Other packages"
-msgstr "Weitere Pakete"
+#~ msgid "Package"
+#~ msgstr "Paket"
 
-#: manage/templates/manage/information/environment.html:13
-msgid "Copied"
-msgstr "Kopiert"
+#~ msgid "Comma separated option names"
+#~ msgstr "Optionsnamen, durch Komma getrennt"
 
-#: manage/templates/manage/information/environment.html:13
-msgid "Copy failed"
-msgstr "Kopieren fehlgeschlagen"
-
-#: manage/templates/manage/information/environment.html:15
-msgid "Copy for support"
-msgstr "Für den Support kopieren"
-
-#: manage/templates/manage/information/environment.html:45
-msgid "Database"
-msgstr "Datenbank"
-
-#: manage/templates/manage/products/tabs/_variants_local_property.html:44
-#: manage/templates/manage/products/tabs/_variants_local_property.html:45
-msgid "Comma separated option names"
-msgstr "Optionsnamen, durch Komma getrennt"
-
-#: manage/vouchers/forms.py:48
-msgid "How many times voucher can be used"
-msgstr "Wie oft ein Gutschein eingelöst werden kann"
+#~ msgid "How many times voucher can be used"
+#~ msgstr "Wie oft ein Gutschein eingelöst werden kann"
 
 #~ msgid "Date Closed"
 #~ msgstr "Geschlossen am"
