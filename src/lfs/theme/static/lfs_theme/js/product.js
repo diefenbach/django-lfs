@@ -59,19 +59,28 @@ const showVariant = (message) => {
     }
 };
 
-/** Post the product form to ``url`` and replace the product with the variant the server returns. */
+const nextVariantSignal = abortPrevious();
+
+/**
+ * Post the product form to ``url`` and replace the product with the variant the server returns; only the answer to the
+ * last choice counts. If it fails, the variant fields show the variant on the page again.
+ */
 const loadVariant = async (url, formData) => {
     try {
         // The new content replaces the focused radio; put the focus back, so arrow keys keep moving through the list.
         const hadFocus = document.activeElement?.matches('#product-inline input.variant');
-        const response = await fetch(url, {method: 'POST', body: formData});
+        const response = await fetch(url, {method: 'POST', body: formData, signal: nextVariantSignal()});
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data = await response.json();
         document.getElementById('product-inline').innerHTML = data.product;
         if (hadFocus) document.querySelector('#product-inline input.variant:checked')?.focus({preventScroll: true});
         showVariant(data.message);
         document.body.dispatchEvent(new CustomEvent('product-updated'));
     } catch (error) {
-        console.error('Loading the variant failed:', error);
+        if (error.name === 'AbortError') return;
+        document.querySelectorAll('#product-inline input.variant').forEach((input) => { input.checked = input.defaultChecked; });
+        document.querySelectorAll('#product-inline select.property option').forEach((option) => { option.selected = option.defaultSelected; });
+        showRequestFailed(error);
     }
 };
 
@@ -95,7 +104,7 @@ const updateConfigurablePrice = async (container, form) => {
         // The packing result is HTML rendered by the server.
         container.querySelectorAll('.packing-result').forEach((element) => { element.innerHTML = data['packing-result']; });
     } catch (error) {
-        console.error('Calculating the price failed:', error);
+        showRequestFailed(error);
     }
 };
 

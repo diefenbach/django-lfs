@@ -17,14 +17,15 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.dispatchEvent(new CustomEvent('cart-updated'));
     };
 
+    const nextSignal = abortPrevious();
     const refresh = async () => {
         const form = document.getElementById('cart-form');
         if (!form) return;
         try {
-            const data = await postJson(form.action, new FormData(form));
+            const data = await postJson(form.action, new FormData(form), nextSignal());
             showCart(data.html);
         } catch (error) {
-            console.error('Updating the cart failed:', error);
+            if (error.name !== 'AbortError') showRequestFailed(error);
         }
     };
 
@@ -60,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
             showCart(await response.text());
         } catch (error) {
             showDeleting(deleteButton, false);
-            console.error('Deleting the cart item failed:', error);
+            showRequestFailed(error);
         }
     });
 });

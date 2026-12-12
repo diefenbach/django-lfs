@@ -9,14 +9,16 @@ const showCheckoutSections = (data) => {
     });
 };
 
-/** Post the checkout form to its data-url and show the updated sections. */
+const nextCheckoutSignal = abortPrevious();
+
+/** Post the checkout form to its data-url and show the updated sections; only the answer to the last change counts. */
 const refreshCheckout = async () => {
     const form = document.querySelector('.checkout-form');
     if (!form?.dataset.url) return;
     try {
-        showCheckoutSections(await postJson(form.dataset.url, new FormData(form)));
+        showCheckoutSections(await postJson(form.dataset.url, new FormData(form), nextCheckoutSignal()));
     } catch (error) {
-        console.error('Updating the checkout failed:', error);
+        if (error.name !== 'AbortError') showRequestFailed(error);
     }
 };
 
@@ -33,7 +35,7 @@ const changeVoucher = async (url, body) => {
             message.classList.toggle('invalid', !data.is_valid_voucher);
         }
     } catch (error) {
-        console.error('Changing the voucher failed:', error);
+        showRequestFailed(error);
     }
 };
 
