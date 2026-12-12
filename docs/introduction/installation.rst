@@ -230,14 +230,13 @@ lfs-paypal          ``lfs_paypal``           Payment with PayPal
 lfs-stripe          ``lfs_stripe``           Card payment with Stripe
 lfs-bulk-prices     ``lfs_bulk_prices``      Price tiers by quantity
 lfs-canonical       ``lfs_canonical``        Canonical URLs
-lfs-cookie-consent  ``lfs_cookie_consent``   Cookie consent banner
-lfs-gtm             ``lfs_gtm``              Google Tag Manager with Consent Mode (needs lfs-cookie-consent)
+lfs-gtm             ``lfs_gtm``              Google Tag Manager with Consent Mode
 lfs-carousel        ``lfs_carousel``         Image carousel
 lfs-samples         ``lfs_samples``          Product samples
 =================== ======================== =========================================================
 
 The URLs of the add-ons, for ``urlpatterns`` in ``urls.py``; lfs-carousel's are on :doc:`its page
-</addons/carousel>`, lfs-cookie-consent and lfs-gtm have none::
+</addons/carousel>`, lfs-gtm has none::
 
     path("paypal/", include("lfs_paypal.urls")),
     path("stripe/", include("lfs_stripe.urls")),

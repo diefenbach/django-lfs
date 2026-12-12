@@ -200,8 +200,7 @@ The default theme is part of django-lfs (``src/lfs/theme``). Add-ons live in the
 * `lfs-bulk-prices <https://github.com/diefenbach/lfs-bulk-prices>`_: graduated prices
 * `lfs-samples <https://github.com/diefenbach/lfs-samples>`_: free samples of products
 * `lfs-canonical <https://github.com/diefenbach/lfs_canonical>`_: canonical URLs
-* `lfs-cookie-consent <https://github.com/diefenbach/lfs_cookie_consent>`_ and
-  `lfs-gtm <https://github.com/diefenbach/lfs-gtm>`_: consent and tracking
+* `lfs-gtm <https://github.com/diefenbach/lfs-gtm>`_: Google Tag Manager with Consent Mode
 * `lfs-carousel <https://github.com/diefenbach/lfs-carousel>`_: image carousel
 
 LFS itself depends on `lfs-order-numbers <https://github.com/diefenbach/lfs-order-numbers>`_,

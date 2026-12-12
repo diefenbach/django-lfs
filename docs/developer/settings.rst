@@ -103,6 +103,11 @@ LFS_AFTER_ADD_TO_CART
 
 .. _settings_lfs_criteria:
 
+LFS_COOKIE_CONSENT
+    If True, the shop shows the cookie banner although no installed app declares a consent need, for scripts of its
+    own that need consent; the settings dialog then offers analytics and advertising. See :doc:`cookie_consent`.
+    The default value is ``False``.
+
 LFS_CURRENCY
     The currency used in the shop. The default value is ``EUR``.
     Prices show it after the amount, in the format of the active language with grouped thousands:
