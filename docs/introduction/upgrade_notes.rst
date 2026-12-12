@@ -35,6 +35,13 @@ Upgrading from 1.17 to 1.18.0
    ``INSTALLED_APPS`` or ``"compressor.finders.CompressorFinder"`` in ``STATICFILES_FINDERS``, remove both, and any
    ``COMPRESS_*`` settings; otherwise Django fails at start with ``ModuleNotFoundError: No module named
    'compressor'``. A shop whose own templates use ``{% compress %}`` keeps both and installs django-compressor itself.
+#. lfs-postal, which provides the localized address forms, was renamed to django-address-formats; django-lfs now
+   depends on ``django-address-formats>=2.0,<3``. The code is the same and the app is still called ``postal``, so
+   nothing in your settings changes. If your requirements list ``lfs-postal``, replace it with
+   ``django-address-formats``. Both packages contain the same ``postal`` files: with pip, run ``pip uninstall
+   lfs-postal`` before you install the new django-lfs, otherwise removing lfs-postal later deletes the app (if that
+   happened, ``pip install --force-reinstall --no-deps django-address-formats`` restores it). uv removes lfs-postal
+   and installs django-address-formats without this step.
 
 Upgrading from 1.16.0 to 1.17.0
 ===============================

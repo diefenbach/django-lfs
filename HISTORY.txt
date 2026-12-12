@@ -33,6 +33,9 @@ Changed
   lists every setting with its default. Settings that Django needs for model fields or the URL configuration are
   still read once at start. The names in the apps' settings modules (``lfs.addresses.settings.INVOICE_ADDRESS_FORM``,
   ``lfs.checkout.settings.ONE_PAGE_CHECKOUT_FORM``, ...) keep working.
+* The localized address forms come from django-address-formats 2 instead of lfs-postal 1: the package was renamed,
+  its code and the app ``postal`` are the same. Shops that list ``lfs-postal`` in their requirements switch to
+  ``django-address-formats`` (see the upgrade notes).
 
 Removed
 
