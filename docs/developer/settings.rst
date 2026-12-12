@@ -8,8 +8,11 @@ Settings
 
 These are the settings specific to LFS. Set them in your project's settings module. Every setting is optional;
 LFS uses its default when the project does not set it (``lfs.settings.DEFAULTS`` holds the defaults of the
-plug-in lists). The Django settings LFS needs are described in :doc:`/introduction/installation`; for Django's
-settings in general, see `Django settings <https://docs.djangoproject.com/en/5.2/ref/settings/>`_.
+plug-in lists). The Django settings LFS needs are described in :doc:`/introduction/installation`; ``lfs.settings``
+provides their values as named constants (``LFS_APPS``, ``LFS_AUTHENTICATION_BACKENDS``, ``LFS_CONTEXT_PROCESSORS``,
+...) for a project to import. These constants are not settings of their own: LFS never reads them from your settings
+module. For Django's settings in general, see
+`Django settings <https://docs.djangoproject.com/en/5.2/ref/settings/>`_.
 
 
 .. _settings_plugins:
