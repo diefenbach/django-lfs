@@ -205,7 +205,6 @@ dependencies = [
     { name = "django-portlets" },
     { name = "django-reviews" },
     { name = "django-simple-captcha" },
-    { name = "lfs-contact" },
     { name = "lfs-postal" },
     { name = "pillow" },
 ]
@@ -234,7 +233,6 @@ requires-dist = [
     { name = "django-portlets", specifier = ">=2.0,<3" },
     { name = "django-reviews", specifier = ">=3.1,<4" },
     { name = "django-simple-captcha", specifier = ">=0.7,<1" },
-    { name = "lfs-contact", specifier = ">=2.0,<3" },
     { name = "lfs-postal", specifier = ">=1.0,<2" },
     { name = "pillow", specifier = ">=13,<14" },
 ]
@@ -393,18 +391,6 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/01/e1/2069291243c926a2ff1cd706c7f3eeb9b62144bf60f77c9fb9ff2fb26bd3/iniconfig-2.3.1.tar.gz", hash = "sha256:67f4b9c50da0dedf52af349e7749a80a9057a5031199791b906c3bb3ae878960", size = 21209, upload-time = "2026-10-06T22:48:38.076Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/56/43/4ca9e49d27a1fcf6bece6f6aec0ea46bb9112489b93d4b688fb415457bdb/iniconfig-2.3.1-py3-none-any.whl", hash = "sha256:9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7", size = 7552, upload-time = "2026-10-06T22:48:36.959Z" },
-]
-
-[[package]]
-name = "lfs-contact"
-version = "2.0.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "django" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/5b/d3/c2efa428751bb03b95aafb0ae3c08a9e5d43efa36abf2bd2f9149b70720a/lfs_contact-2.0.0.tar.gz", hash = "sha256:27a070b84ae4165eb5cfe4fe832475639f8ae3274fe6f400773eedd93ef50a27", size = 6932, upload-time = "2026-11-26T10:55:05.707Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/4a/ac/b1f44f5f2c9209a38f29aa45d08141a6d31f61f009008241b74ed67fec53/lfs_contact-2.0.0-py3-none-any.whl", hash = "sha256:2a0f3227ded2f77409d0f074bae77f229b68171b2d27fe69ba6930ad28e8bbc9", size = 10322, upload-time = "2026-11-26T10:55:04.752Z" },
 ]
 
 [[package]]

@@ -117,3 +117,66 @@ def test_stops_with_conflict_markers_when_both_sides_translated_an_entry_differe
     assert "CONFLICT" in result.stdout
     text = (repo / "messages.po").read_text()
     assert "<<<<<<<" in text and "Einen Fehler behoben." in text and "Einen Bug behoben." in text
+
+
+def register(checkout: Path) -> None:
+    """Register the driver in ``checkout`` as bin/setup does."""
+    subprocess.run([sys.executable, "bin/po-merge", "--register"], cwd=checkout, check=True, capture_output=True)  # noqa: S603
+
+
+@pytest.fixture
+def old_branch(tmp_path: Path) -> tuple[Path, Path]:
+    """Return a main checkout whose main has bin/po-merge and a worktree on a branch made before it.
+
+    Both changed messages.po since: main added one entry, the old branch another. The driver is registered from the
+    main checkout, as bin/setup does there.
+    """
+    main = tmp_path / "main"
+    main.mkdir()
+    git(main, "init", "-q", "-b", "main")
+    git(main, "config", "user.email", "test@example.com")
+    git(main, "config", "user.name", "Test")
+    (main / ".gitattributes").write_text("*.po merge=po\n")
+    (main / "messages.po").write_text(po(OLD))
+    git(main, "add", "-A")
+    git(main, "commit", "-q", "-m", "base")
+    git(main, "branch", "old")
+    (main / "bin").mkdir()
+    (main / "bin" / "po-merge").write_text(DRIVER.read_text())
+    (main / "messages.po").write_text(po(OLD, MAIN_NEW))
+    git(main, "add", "-A")
+    git(main, "commit", "-q", "-m", "add the driver and an entry")
+    register(main)
+    worktree = tmp_path / "old"
+    git(main, "worktree", "add", "-q", str(worktree), "old")
+    (worktree / "messages.po").write_text(po(OLD, OLD_NEW))
+    git(worktree, "commit", "-q", "-am", "an entry on the old branch")
+    return main, worktree
+
+
+OLD = entry("Fixed a bug.", "Einen Fehler behoben.")
+MAIN_NEW = entry("Added a sandbox.", "Eine Sandbox hinzugefügt.")
+OLD_NEW = entry("Removed SOLR_ENABLED.", "SOLR_ENABLED entfernt.")
+
+
+def test_a_branch_older_than_the_driver_merges_main_entry_by_entry(old_branch: tuple[Path, Path]) -> None:
+    _, worktree = old_branch
+
+    result = git(worktree, "merge", "--no-edit", "main")
+
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert (worktree / "messages.po").read_text() == po(OLD, MAIN_NEW, OLD_NEW)
+
+
+def test_without_the_driver_on_disk_the_merge_stops_with_both_sides_in_the_file(
+    old_branch: tuple[Path, Path],
+) -> None:
+    """Git keeps only our side, without markers, when the driver cannot start: the fallback must not."""
+    main, worktree = old_branch
+    (main / "bin" / "po-merge").unlink()
+
+    result = git(worktree, "merge", "--no-edit", "main")
+
+    assert result.returncode != 0
+    text = (worktree / "messages.po").read_text()
+    assert "<<<<<<<" in text and "Eine Sandbox hinzugefügt." in text and "SOLR_ENABLED entfernt." in text

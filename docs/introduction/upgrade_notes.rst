@@ -35,6 +35,15 @@ Upgrading from 1.17 to 1.18.0
    ``INSTALLED_APPS`` or ``"compressor.finders.CompressorFinder"`` in ``STATICFILES_FINDERS``, remove both, and any
    ``COMPRESS_*`` settings; otherwise Django fails at start with ``ModuleNotFoundError: No module named
    'compressor'``. A shop whose own templates use ``{% compress %}`` keeps both and installs django-compressor itself.
+#. The contact form is part of LFS now: the app ``lfs.contact``, which ``LFS_APPS`` lists, replaces the package
+   lfs-contact, and django-lfs no longer installs it. If your settings list ``"lfs_contact"`` in ``INSTALLED_APPS``,
+   remove it; otherwise Django fails at start with ``ModuleNotFoundError: No module named 'lfs_contact'``. Remove
+   ``lfs-contact`` from your requirements too. If you set ``LFS_CONTACT_FORM`` to a form of your own that subclasses
+   ``lfs_contact.forms.ContactForm``, import ``ContactForm`` from ``lfs.contact.forms`` instead. URLs, URL names and
+   templates stay the same. A shop that used lfs-contact 2.0 also gets the changes of 2.1: the protection against
+   bots (a hidden honeypot field ``lfs-check`` and a signed start time ``started``, which a theme that renders the
+   form's fields one by one must render too) and the URLs ``/contact/`` and ``/contact-form-sent/`` with a slash
+   (the old ones redirect, but a form posted to ``/contact`` is not sent, so use ``{% url 'lfs_contact_form' %}``).
 #. The order number generator moved from the package lfs-order-numbers into LFS, as the app ``lfs.order_numbers``.
    It keeps the app label ``lfs_order_numbers``, its table and its migration: ``migrate`` applies nothing, and the
    last order number stays. Remove ``lfs-order-numbers`` from your requirements and uninstall it. If your
