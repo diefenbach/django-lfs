@@ -236,8 +236,12 @@ Contact form
 LFS_CONTACT_FORM
     The form of the contact page. This setting is optional; the default value is ``lfs.contact.forms.ContactForm``.
     A shop's own form subclasses it, so it keeps the protection against bots (a hidden honeypot field and a signed
-    start time); its ``clean`` must call ``super().clean()``. The mail to the shop lists every field of the form. It
-    comes from the shop's ``from_email``, with the visitor's e-mail address as ``Reply-To``.
+    start time); its ``clean`` must call ``super().clean()``. A form sent back more than a day after it was shown is
+    refused with "Please try again", so that a bot cannot reuse a start time it fetched once. The mail to the shop
+    lists every field of the form under its label, or under its name made readable (``phone_number`` as "Phone
+    number") when it has none. It comes from the shop's ``from_email``, with the visitor's e-mail address as
+    ``Reply-To``, and goes to the shop's notification e-mail addresses; without one the message is not sent, an
+    error is logged, and the visitor is asked to contact the shop another way.
 
 
 .. _settings_addresses:

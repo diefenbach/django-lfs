@@ -13,6 +13,9 @@ logger = logging.getLogger(__name__)
 
 # A person needs at least this long to fill in the contact form; bots are faster.
 MIN_SECONDS = 3
+# A form sent back later than this is refused, so that a bot cannot replay a start time it fetched once; a person who
+# left the page open that long is asked to try again.
+MAX_SECONDS = 24 * 60 * 60
 # The honeypot field, hidden from people; whoever fills it in is a bot.
 HONEYPOT_FIELD = "lfs-check"
 # The hidden field with the signed time the form was shown.
@@ -33,7 +36,7 @@ class ContactForm(forms.Form):
 
     Instead of a captcha it keeps bots out with a honeypot field ``lfs-check``, which is hidden from people and stays
     empty, and a signed start time ``started``: a form sent back sooner than ``MIN_SECONDS`` after it was shown, or
-    without a valid start time, is refused. Both fields are added in ``__init__`` and checked in ``clean``, so a
+    later than ``MAX_SECONDS``, or without a valid start time, is refused. Both fields are added in ``__init__`` and checked in ``clean``, so a
     subclass that adds its own fields is protected too, as long as its ``clean`` calls ``super().clean()``.
     """
 
@@ -64,7 +67,7 @@ class ContactForm(forms.Form):
             self.initial[START_FIELD] = sign_form_start(time.time())
 
     def clean(self) -> dict[str, Any]:
-        """Refuses messages of bots: honeypot filled, start time missing, forged or too recent.
+        """Refuses messages of bots: honeypot filled, start time missing, forged, too recent or expired.
 
         Every refusal is logged with its reason (without the visitor's data), so that people refused by mistake
         show up in the logs.
@@ -73,7 +76,9 @@ class ContactForm(forms.Form):
         if cleaned_data.get(HONEYPOT_FIELD):
             self._refuse("honeypot filled")
         try:
-            started = signing.loads(cleaned_data.get(START_FIELD) or "", salt=_FORM_START_SALT)
+            started = signing.loads(cleaned_data.get(START_FIELD) or "", salt=_FORM_START_SALT, max_age=MAX_SECONDS)
+        except signing.SignatureExpired:
+            self._refuse("start time expired")
         except signing.BadSignature:
             self._refuse("start time missing or forged")
         seconds = time.time() - float(started)

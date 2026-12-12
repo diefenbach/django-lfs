@@ -1151,6 +1151,12 @@ msgid "Your message could not be sent. Please try again."
 msgstr ""
 "Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut."
 
+#: contact/views.py:29
+msgid "Your message could not be sent. Please contact us another way."
+msgstr ""
+"Ihre Nachricht konnte nicht gesendet werden. Bitte kontaktieren Sie uns auf "
+"anderem Weg."
+
 #: contact/utils.py:24
 msgid "New message"
 msgstr "Neue Nachricht"
