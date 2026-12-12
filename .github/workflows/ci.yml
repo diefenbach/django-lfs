@@ -69,6 +69,30 @@ jobs:
       - run: uv sync --locked --group dev
       - run: bin/test
 
+  sandbox:
+    # The sandbox as a developer gets it from a fresh clone: bin/setup, then bin/run. The home page must show a product
+    # of the demo data (lfs_seed), and the management must ask for a login.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: pyproject.toml
+      - run: bin/setup
+      - name: Start the sandbox and check its pages
+        run: |
+          bin/run > runserver.log 2>&1 &
+          for _ in $(seq 60); do curl -s -o /dev/null http://127.0.0.1:8042/ && break; sleep 1; done
+          curl -sS --fail -o home.html http://127.0.0.1:8042/
+          grep -q "Canvas Sneaker" home.html || { echo "The home page shows no demo product."; exit 1; }
+          dashboard=$(curl -sS -o /dev/null -w "%{http_code} %{redirect_url}" http://127.0.0.1:8042/manage/dashboard/)
+          echo "/manage/dashboard/: $dashboard"
+          test "$dashboard" = "302 http://127.0.0.1:8042/login/?next=/manage/dashboard/"
+      - if: failure()
+        run: cat runserver.log
+
   theme-with-addons:
     # The theme's tests of the add-ons' markup skip themselves without the add-on; here they run. The add-ons are not
     # in the dev group because they depend on django-lfs themselves. --with-editable . makes uv resolve them against

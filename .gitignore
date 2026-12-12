@@ -29,3 +29,8 @@ coverage.json
 
 # Compiled translations of the docs; Sphinx builds them from the .po files during the German build.
 docs/locale/**/*.mo
+
+# The sandbox's database and files (bin/setup, bin/run).
+/sandbox/db.sqlite3
+/sandbox/media/
+/sandbox/static/
