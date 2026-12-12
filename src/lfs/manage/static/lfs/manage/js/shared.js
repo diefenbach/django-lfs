@@ -327,6 +327,8 @@ function showMessages(html) {
 function showErrorMessage(text) {
     const alert = document.createElement('div');
     alert.className = 'alert alert-danger position-fixed top-0 end-0 m-3 fade show';
+    // Announced by screen readers, as it appears without a page load.
+    alert.setAttribute('role', 'alert');
     alert.style.zIndex = '1050';
     alert.dataset.autoDismiss = '';
     alert.textContent = text;
@@ -335,6 +337,16 @@ function showErrorMessage(text) {
 }
 
 document.addEventListener('DOMContentLoaded', () => dismissMessagesLater(document));
+
+// An htmx request that fails, with an error answer (htmx swaps none) or with none at all, would otherwise do nothing
+// visible: say so with the translated text of base.html. A script whose page now shows something that is not stored
+// (action.js) also listens and loads the stored state again.
+function showRequestFailed(event) {
+    console.error('Request failed', event.detail);
+    showErrorMessage(document.body.dataset.requestError);
+}
+document.addEventListener('htmx:responseError', showRequestFailed);
+document.addEventListener('htmx:sendError', showRequestFailed);
 // Messages that come with an htmx answer (see lfs.manage.utils.render_with_messages) fade out the same way.
 document.addEventListener('htmx:afterSwap', () => dismissMessagesLater(document));
 

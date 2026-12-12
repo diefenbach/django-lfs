@@ -25,7 +25,8 @@ View Shop
     Opens the shop.
 
 Sort actions
-    Drag an action in the list on the left to its new position, also into the other group.
+    Drag an action in the list on the left to its new position, also into the other group. The new order is stored
+    at once. If that fails, an error message appears and the list shows the stored order again.
 
 Search
     Filters the list by title.

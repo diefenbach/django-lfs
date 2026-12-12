@@ -12,7 +12,7 @@ dragging their handle (criteria.js). Nothing is stored before the form is saved.
             hx-get="{% url 'lfs_manage_add_criterion' %}"
             hx-target="next tbody.criteria"
             hx-swap="beforeend"
-            hx-on::after-request="this.parentElement.nextElementSibling.querySelector('.no-criteria-row')?.remove()">
+            hx-on::after-request="event.detail.successful && this.parentElement.nextElementSibling.querySelector('.no-criteria-row')?.remove()">
         <i class="bi bi-plus-lg" aria-hidden="true"></i>
         {% trans 'Add criterion' %}
     </button>

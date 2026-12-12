@@ -3223,6 +3223,10 @@ msgstr "Erste Kategorie anlegen"
 msgid "The categories could not be sorted."
 msgstr "Die Kategorien konnten nicht sortiert werden."
 
+#: manage/templates/manage/base.html:57
+msgid "The request failed. Please try again."
+msgstr "Die Anfrage ist fehlgeschlagen. Bitte versuchen Sie es erneut."
+
 #: manage/templates/manage/categories/tabs/_data.html:12
 #: manage/templates/manage/manufacturers/tabs/_data.html:12
 msgid "Current Image"
