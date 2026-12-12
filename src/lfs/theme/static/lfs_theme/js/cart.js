@@ -4,9 +4,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const container = document.getElementById('cart-inline');
     if (!container) return;
 
-    /** Replace the cart with the server's HTML and update the header badge. */
+    /**
+     * Replace the cart with the server's HTML and update the header badge. The HTML is the whole cart_inline.html,
+     * #cart-inline included: only its content goes in, so the container and its listeners stay.
+     */
     const showCart = (html) => {
-        container.innerHTML = html;
+        const answer = document.createElement('template');
+        answer.innerHTML = html;
+        container.replaceChildren(...(answer.content.querySelector('#cart-inline') ?? answer.content).childNodes);
         const count = container.querySelector('#cart-items-count-value')?.dataset.cartItemsCountValue ?? 0;
         updateCartBadge(count);
         document.body.dispatchEvent(new CustomEvent('cart-updated'));
