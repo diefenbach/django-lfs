@@ -7,6 +7,14 @@ Upgrade notes
 This page describes the changes you should know about when upgrading LFS to a newer version. The full list of
 changes is in the :doc:`release_notes`.
 
+Upgrading from 1.18.1 to 1.18.2
+===============================
+
+#. The contact mail to the shop now comes from the shop's sender address (``From e-mail address`` in the shop's
+   settings, as the other mails of LFS); the visitor's address is its ``Reply-To``, so answering still goes to the
+   visitor. A mailbox rule or filter that sorts contact mails by the visitor's ``From`` address must use the
+   ``Reply-To`` header or the subject (``[<shop> contact form] …``) instead.
+
 Upgrading from 1.18.0 to 1.18.1
 ===============================
 
