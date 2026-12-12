@@ -225,7 +225,10 @@ Registration
 
 LFS_REGISTER_FORM
     The form used for user registration. This setting is optional.
-    The default value is ``lfs.customer.forms.RegisterForm``.
+    The default value is ``lfs.customer.forms.RegisterForm``. It keeps bots out without a captcha, with a hidden
+    honeypot field and a signed start time: a form sent back within three seconds of being shown, or more than a day
+    later, is refused with "Please try again", so that a bot cannot reuse a start time it fetched once. Every refusal
+    is logged with its reason and the e-mail address.
 
 
 .. _settings_contact:
