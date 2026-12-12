@@ -22,6 +22,12 @@ Added
   that provides it and its real version (before, most apps showed ``N/A``); and a button ``Copy for support`` that
   copies it all as plain text.
 
+Changed
+
+* Installation docs without lfs-starter: the Docker image is the way to try LFS, and a shop is a Django project with
+  LFS in it, with a complete ``settings.py`` and ``urls.py`` built from the constants of ``lfs.settings``. lfs-starter
+  is no longer maintained; shops that started from it keep working (see the upgrade notes).
+
 1.17.1 (2026-12-11)
 ===================
 
