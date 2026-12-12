@@ -21,6 +21,7 @@ pytestmark = pytest.mark.django_db
 
 EMAIL = "visitor@example.invalid"
 REFUSED = "Your message could not be sent. Please try again."
+NOT_DELIVERED = "Your message could not be sent. Please contact us another way."
 
 
 class PhoneContactForm(ContactForm):
@@ -195,3 +196,88 @@ def test_line_breaks_in_the_subject_do_not_reach_the_mail_header(client: Client,
     assert sent.subject == "[LFS contact form] Hello Bcc: other@example.invalid there"
     assert sent.bcc == []
     assert "other@example.invalid" not in sent.recipients()
+
+
+class UnlabeledContactForm(ContactForm):
+    """A shop's own contact form whose extra field has no label, which Django allows."""
+
+    phone_number = forms.CharField()
+
+
+class OrderNumberContactForm(ContactForm):
+    """A shop's own contact form with a label in sentence case."""
+
+    order_number = forms.CharField(label="Order number (if any)", required=False)
+
+
+def test_a_field_of_the_shops_own_form_without_a_label_is_mailed_under_its_name(
+    client: Client, mocker, settings
+) -> None:
+    settings.LFS_CONTACT_FORM = f"{__name__}.UnlabeledContactForm"
+    started = shown_start(client)
+    later(mocker, 5)
+
+    response = client.post(reverse("lfs_contact_form"), message(started=started, phone_number="0123 456"))
+
+    assert response["Location"] == reverse("lfs_contact_form_sent")
+    html = mail.outbox[0].alternatives[0][0]
+    assert "Phone number" in html
+    assert "0123 456" in html
+
+
+def test_labels_are_mailed_as_the_form_writes_them(client: Client, mocker, settings) -> None:
+    """The labels used to be title-cased: "Order number (if any)" arrived as "Order Number (If Any)"."""
+    settings.LFS_CONTACT_FORM = f"{__name__}.OrderNumberContactForm"
+    started = shown_start(client)
+    later(mocker, 5)
+
+    client.post(reverse("lfs_contact_form"), message(started=started, order_number="1"))
+
+    assert "Order number (if any)" in mail.outbox[0].alternatives[0][0]
+
+
+def test_a_start_time_older_than_a_day_is_refused(client: Client, mocker, caplog: pytest.LogCaptureFixture) -> None:
+    """A bot that loaded the form once could replay its signed start time forever."""
+    started = shown_start(client)
+    later(mocker, 24 * 60 * 60 + 1)
+
+    with caplog.at_level(logging.WARNING):
+        response = client.post(reverse("lfs_contact_form"), message(started=started))
+
+    assert REFUSED in response.content.decode()
+    assert mail.outbox == []
+    assert "start time expired" in caplog.text
+    assert EMAIL not in caplog.text
+
+
+def test_a_person_who_took_almost_a_day_can_still_send(client: Client, mocker) -> None:
+    started = shown_start(client)
+    later(mocker, 23 * 60 * 60)
+
+    response = client.post(reverse("lfs_contact_form"), message(started=started))
+
+    assert response["Location"] == reverse("lfs_contact_form_sent")
+    assert len(mail.outbox) == 1
+
+
+def test_without_a_notification_address_the_visitor_is_told_and_the_error_is_logged(
+    client: Client, mocker, contact_shop: Shop, caplog: pytest.LogCaptureFixture
+) -> None:
+    """The message used to be dropped silently while the visitor saw "sent"."""
+    contact_shop.notification_emails = ""
+    contact_shop.save()
+    started = shown_start(client)
+    later(mocker, 5)
+
+    with caplog.at_level(logging.ERROR, logger="lfs.contact.utils"):
+        response = client.post(reverse("lfs_contact_form"), message(started=started))
+
+    assert response.status_code == 200
+    assert NOT_DELIVERED in response.content.decode()
+    # The visitor keeps what they wrote.
+    assert "Do you ship to Austria?" in response.content.decode()
+    assert mail.outbox == []
+    assert [r.getMessage() for r in caplog.records] == [
+        "Contact form message not sent: the shop has no notification e-mail address"
+    ]
+    assert EMAIL not in caplog.text

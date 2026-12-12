@@ -56,8 +56,9 @@ From e-mail address
     The sender of all e-mails the shop sends.
 
 Notification email addresses
-    The addresses that get the notifications of the shop, e.g. about new orders. Separate several addresses by
-    commas or line breaks.
+    The addresses that get the notifications of the shop, e.g. about new orders, and the messages of the contact
+    form. Separate several addresses by commas or line breaks. Without one, the contact form sends no message and
+    asks the visitor to contact the shop another way.
 
 Checkout
 ^^^^^^^^

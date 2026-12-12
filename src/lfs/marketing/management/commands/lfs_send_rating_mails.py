@@ -11,7 +11,8 @@ from lfs.manage.review_mails.services import RatingMailService
 class Command(BaseCommand):
     """Sends a rating mail to each order that is due (``lfs.marketing.utils.get_orders_due_for_rating_mail``) and marks
     the orders as mailed. Only with ``--bcc`` does each mail go as a copy to the shop's notification addresses too. A
-    mail that fails is logged with its traceback and its order stays due for the next run."""
+    mail that fails is logged with its traceback and its order stays due for the next run. Runs that overlap (a second
+    cron job, or the button in the management) never mail the same order twice."""
 
     help = "Send the due rating mails to the customers, without a copy to the shop unless --bcc is given"
 
@@ -29,6 +30,5 @@ class Command(BaseCommand):
         if options["dry_run"]:
             self.stdout.write(f"{len(orders)} rating mails are due")
             return
-        sent = service.send_rating_mails_batch(orders, include_bcc=options["bcc"])
-        failed = len(orders) - len(sent)
+        sent, failed = service.send_rating_mails_batch(orders, include_bcc=options["bcc"])
         self.stdout.write(f"Sent {len(sent)} rating mails" + (f", {failed} failed" if failed else ""))

@@ -94,8 +94,7 @@ class RatingMailSendView(PermissionRequiredMixin, View):
         include_bcc = request.POST.get("bcc") is not None
 
         due_orders = list(service.get_orders_for_rating_mails())
-        sent_orders = service.send_rating_mails_batch(due_orders, is_test=is_test, include_bcc=include_bcc)
-        failed = len(due_orders) - len(sent_orders)
+        sent_orders, failed = service.send_rating_mails_batch(due_orders, is_test=is_test, include_bcc=include_bcc)
 
         if is_test and failed:
             message = _("Test mails sent to shop notification emails. {failed} could not be sent.").format(

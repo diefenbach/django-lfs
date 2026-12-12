@@ -1,10 +1,12 @@
 import logging
-from typing import TypedDict
+from typing import NamedTuple, TypedDict
+from urllib.parse import urljoin
 
 # django imports
 from django.contrib.contenttypes.models import ContentType
 from django.contrib.sites.models import Site
 from django.core.mail import EmailMultiAlternatives
+from django.db import transaction
 from django.db.models import QuerySet
 from django.template.loader import render_to_string
 from django.utils.translation import gettext_lazy as _
@@ -33,6 +35,14 @@ class RatingMailContent(TypedDict):
     text: str
     html: str
     order_items: list[RatingMailItem]
+
+
+class RatingMailBatchResult(NamedTuple):
+    """What a batch of rating mails came to: the orders mailed, and how many mails failed (their orders stay due).
+    An order another run mails or has mailed counts as neither."""
+
+    sent: list[Order]
+    failed: int
 
 
 class RatingMailService:
@@ -66,8 +76,9 @@ class RatingMailService:
                 {
                     "product_id": product.id,
                     "product_name": product.name,
-                    # Absolute, as mail clients have no base URL; "" when the product has no image.
-                    "image_url": self.site + image.image.url_100x100 if image and image.image else "",
+                    # Absolute, as mail clients have no base URL; an absolute MEDIA_URL (a CDN) is kept as it is. ""
+                    # when the product has no image.
+                    "image_url": urljoin(self.site, image.image.url_100x100) if image and image.image else "",
                 }
             )
 
@@ -101,46 +112,57 @@ class RatingMailService:
             "order_items": order_items,
         }
 
-    def send_rating_mail(self, order, is_test=False, include_bcc=False):
-        """Send rating mail for a given order."""
-        # Generate email content
-        content = self.generate_email_content(order)
+    def send_rating_mail(self, order: Order, is_test: bool = False, include_bcc: bool = False) -> bool:
+        """Send the rating mail of ``order`` and mark the order as mailed; returns whether a mail was sent.
 
-        # Prepare email details
-        subject = _("Please rate your products on ") + self.shop.name
-        from_email = self.shop.from_email
-
+        A test mail goes to the shop's notification addresses and marks nothing. Otherwise the order is claimed
+        first, in a transaction that holds its row lock while the mail is sent: an order that another run is mailing
+        (its row is locked) or has mailed already is skipped and ``False`` returned, so that overlapping runs (the
+        cron job and the button in the management) never mail an order twice. If sending fails, the error is raised
+        and the transaction rolled back, so the order stays due for the next run.
+        """
         if is_test:
-            to = self.shop.get_notification_emails()
-            bcc = []
-        else:
-            to = [order.customer_email]
-            if include_bcc:
-                bcc = self.shop.get_notification_emails()
-            else:
-                bcc = []
+            self._send(order, to=self.shop.get_notification_emails(), bcc=[])
+            return True
 
-        # Create and send email
-        mail = EmailMultiAlternatives(subject=subject, body=content["text"], from_email=from_email, to=to, bcc=bcc)
+        with transaction.atomic():
+            # skip_locked: an order another run holds is left to that run instead of waiting for it.
+            if not Order.objects.select_for_update(skip_locked=True).filter(pk=order.pk).exists():
+                return False
+            # Read after the lock, so that a run that mailed the order and committed since the due orders were
+            # read is seen.
+            if OrderRatingMail.objects.filter(order=order).exists():
+                return False
+            OrderRatingMail.objects.create(order=order)
+            bcc = self.shop.get_notification_emails() if include_bcc else []
+            self._send(order, to=[order.customer_email], bcc=bcc)
+        return True
+
+    def _send(self, order: Order, to: list[str], bcc: list[str]) -> None:
+        """Render and send the rating mail of ``order``; errors of the mail server are raised."""
+        content = self.generate_email_content(order)
+        subject = _("Please rate your products on ") + self.shop.name
+        mail = EmailMultiAlternatives(
+            subject=subject, body=content["text"], from_email=self.shop.from_email, to=to, bcc=bcc
+        )
         mail.attach_alternative(content["html"], "text/html")
         mail.send()
 
-        if not is_test:
-            # Only now: an order whose mail failed stays due and is sent with the next run.
-            OrderRatingMail.objects.create(order=order)
-
-        return True
-
-    def send_rating_mails_batch(self, orders, is_test=False, include_bcc=False):
-        """Send rating mails for multiple orders."""
+    def send_rating_mails_batch(
+        self, orders: list[Order], is_test: bool = False, include_bcc: bool = False
+    ) -> RatingMailBatchResult:
+        """Send the rating mails of ``orders`` (see ``send_rating_mail``); a failing mail is logged with its traceback
+        and does not stop the others."""
         sent_orders = []
+        failed = 0
 
         for order in orders:
             try:
-                self.send_rating_mail(order, is_test=is_test, include_bcc=include_bcc)
-                sent_orders.append(order)
+                if self.send_rating_mail(order, is_test=is_test, include_bcc=include_bcc):
+                    sent_orders.append(order)
             except Exception:
                 # One failing mail must not stop the others; the order stays due.
                 logger.exception("Rating mail for order %s could not be sent", order.pk)
+                failed += 1
 
-        return sent_orders
+        return RatingMailBatchResult(sent=sent_orders, failed=failed)

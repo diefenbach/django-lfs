@@ -16,15 +16,17 @@ def contact_form(request: HttpRequest, template_name: str = "lfs/contact/contact
     """Displays the contact form of LFS and mails a valid message to the shop.
 
     The form class is the setting ``LFS_CONTACT_FORM``. A logged-in customer's name and e-mail are prefilled; with
-    ``product_id`` the hidden subject asks for the availability of that active product.
+    ``product_id`` the hidden subject asks for the availability of that active product. When the shop has no address to
+    send the message to, the form is shown again with an error and the visitor's text.
     """
     contact_form = import_symbol(lfs_setting("LFS_CONTACT_FORM"))
 
     if request.method == "POST":
         form = contact_form(data=request.POST)
         if form.is_valid():
-            send_contact_mail(request, form)
-            return HttpResponseRedirect(reverse("lfs_contact_form_sent"))
+            if send_contact_mail(request, form):
+                return HttpResponseRedirect(reverse("lfs_contact_form_sent"))
+            form.add_error(None, _("Your message could not be sent. Please contact us another way."))
     else:
         customer = lfs.customer.utils.get_customer(request)
         product_id = request.GET.get("product_id", None)
