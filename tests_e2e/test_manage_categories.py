@@ -1,8 +1,10 @@
 """A shop manager works with categories in the management: sorts the tree (drag & drop starts locked, is unlocked
 with the lock button, and the browser remembers the choice across page loads) and edits a category's data."""
 
+from collections.abc import Callable
+
 import pytest
-from playwright.sync_api import Locator, Page, expect
+from playwright.sync_api import Locator, Page, Response, Route, expect
 
 from lfs.catalog.models import Category
 
@@ -11,6 +13,7 @@ def category(name: str, position: int) -> Category:
     return Category.objects.create(name=name, slug=name.lower(), position=position, level=1)
 
 
+SORT_URL = "**/manage/sort-categories*"
 YELLOW = "rgb(255, 193, 7)"  # Bootstrap's warning colour of the unlocked lock
 
 
@@ -288,3 +291,49 @@ def test_view_and_seo_tabs_have_the_save_pill_with_cancel(manager_page: Page, sh
     expect(manager_page.get_by_text("SEO data has been saved.")).to_be_visible()
     decking.refresh_from_db()
     assert decking.meta_title == "New title"
+
+
+def wait_until(page: Page, condition: Callable[[], bool]) -> None:
+    """Lets the page work until ``condition`` holds, for five seconds at most."""
+    for _ in range(50):
+        if condition():
+            return
+        page.wait_for_timeout(100)
+    assert condition()
+
+
+def test_a_second_sort_waits_for_the_first_to_be_stored(manager_page: Page, shop) -> None:
+    """Each sort sends the whole tree; sent at once, a slow first request could be stored after the second and bring
+    back the older order. The second is sent only when the first has its answer."""
+    lights = category("Lights", position=10)
+    furniture = category("Furniture", position=20)
+    beds = category("Beds", position=30)
+    manager_page.goto(f"/manage/category/{lights.id}/data")
+    manager_page.locator("#toggle-dnd").click()
+    held: list[Route] = []
+    answers: list[Response] = []
+    manager_page.route(SORT_URL, lambda route: held.append(route))
+    manager_page.on(
+        "response", lambda response: answers.append(response) if "sort-categories" in response.url else None
+    )
+
+    with manager_page.expect_request(SORT_URL):
+        drag_to_upper_edge(
+            manager_page,
+            manager_page.locator(f"#category_{furniture.id} .drag-handle"),
+            manager_page.locator(f"#category_{lights.id}"),
+        )
+    drag_to_upper_edge(
+        manager_page,
+        manager_page.locator(f"#category_{beds.id} .drag-handle"),
+        manager_page.locator(f"#category_{furniture.id}"),
+    )
+    manager_page.wait_for_timeout(1500)  # sorting sends half a second after the drop
+
+    assert len(held) == 1
+    held[0].continue_()
+    wait_until(manager_page, lambda: len(held) == 2)
+    held[1].continue_()
+    wait_until(manager_page, lambda: len(answers) == 2)
+    assert [answer.ok for answer in answers] == [True, True]
+    assert list(Category.objects.order_by("position").values_list("name", flat=True)) == ["Beds", "Furniture", "Lights"]
