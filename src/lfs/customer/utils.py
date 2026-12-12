@@ -2,7 +2,7 @@
 from django.core.exceptions import ObjectDoesNotExist, MultipleObjectsReturned
 
 # lfs imports
-from lfs.addresses.settings import ADDRESS_MODEL
+from lfs.settings import lfs_setting
 from lfs.customer.models import Customer
 import lfs.core.utils
 
@@ -31,7 +31,7 @@ def create_customer(request):
         customer.user = request.user
     shop = lfs.core.utils.get_default_shop(request)
 
-    address_model = lfs.core.utils.import_symbol(ADDRESS_MODEL)
+    address_model = lfs.core.utils.import_symbol(lfs_setting("LFS_ADDRESS_MODEL"))
     customer.default_invoice_address = address_model.objects.create(customer=customer, country=shop.default_country)
     customer.default_shipping_address = address_model.objects.create(customer=customer, country=shop.default_country)
     customer.selected_invoice_address = address_model.objects.create(customer=customer, country=shop.default_country)

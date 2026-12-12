@@ -241,6 +241,28 @@ class TestAddresses:
         invoice = Order.objects.get().invoice_address
         assert (invoice.country.code, invoice.phone, invoice.email) == (country.lower(), "111", "a@example.com")
 
+    def test_a_shop_that_does_not_require_the_phone_number_accepts_an_address_without_one(
+        self, customer_client, customer, settings
+    ):
+        settings.LFS_INVOICE_PHONE_REQUIRED = False
+
+        response = customer_client.post(self.url, address_data("invoice", firstname="Alice", phone=""))
+
+        assert response["Location"] == reverse("lfs_checkout_payment_and_shipping")
+        invoice = Customer.objects.get(pk=customer.pk).selected_invoice_address
+        assert (invoice.firstname, invoice.phone) == ("Alice", None)
+
+    def test_a_shop_that_requires_the_shipping_phone_number_refuses_a_shipping_address_without_one(
+        self, customer_client, customer, settings
+    ):
+        settings.LFS_SHIPPING_PHONE_REQUIRED = True
+        data = address_data("invoice") | address_data("shipping", firstname="Alice", phone="")
+
+        response = customer_client.post(self.url, data | {"no_shipping": "on"})
+
+        assert response.status_code == 200
+        assert Customer.objects.get(pk=customer.pk).selected_shipping_address.firstname != "Alice"
+
     def test_an_incomplete_address_stays_on_the_page_and_saves_nothing(self, customer_client, customer):
         response = customer_client.post(self.url, address_data("invoice", lastname=""))
 

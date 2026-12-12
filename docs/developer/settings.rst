@@ -7,8 +7,13 @@ Settings
 ========
 
 These are the settings specific to LFS. Set them in your project's settings module. Every setting is optional;
-LFS uses its default when the project does not set it (``lfs.settings.DEFAULTS`` holds the defaults of the
-plug-in lists). The Django settings LFS needs are described in :doc:`/introduction/installation`; ``lfs.settings``
+LFS uses its default when the project does not set it. ``lfs.settings.DEFAULTS`` holds all defaults, and LFS reads
+each setting with ``lfs.settings.lfs_setting()`` when it uses it, so ``override_settings`` and pytest-django's
+``settings`` fixture take effect in tests. A few settings are read once at start, because Django builds model fields
+and the URL configuration from them: ``CATEGORY_TEMPLATES``, ``PRODUCT_TEMPLATES``, ``LFS_THUMBNAIL_SIZES``,
+``LFS_PRICE_CALCULATORS``, ``LFS_SHIPPING_METHOD_PRICE_CALCULATORS``, ``LFS_PAYMENT_METHOD_PROCESSORS``,
+``LFS_EXTRA_ORDER_STATES``, ``LFS_HIDDEN_ORDER_STATES`` and the ``sitemap`` classes of ``LFS_SITEMAPS``. The Django
+settings LFS needs are described in :doc:`/introduction/installation`; ``lfs.settings``
 provides their values as named constants (``LFS_APPS``, ``LFS_AUTHENTICATION_BACKENDS``, ``LFS_CONTEXT_PROCESSORS``,
 ...) for a project to import. These constants are not settings of their own: LFS never reads them from your settings
 module. For Django's settings in general, see
@@ -36,7 +41,7 @@ LFS_PAYMENT_METHOD_PROCESSORS
     A list of the available third-party payment method processors. Each entry
     is a list whose first item is the dotted name of a PaymentMethod and whose
     second item is the displayed name. They can be selected in the payment
-    method management interface, e.g.::
+    method management interface. The default value is ``[]``. An example::
 
         LFS_PAYMENT_METHOD_PROCESSORS = [
             ["acme.ACMEPaymentMethod", _("ACME payment")],
@@ -87,7 +92,7 @@ Miscellaneous
 
 CATEGORY_TEMPLATES / PRODUCT_TEMPLATES
     The templates offered for categories (``View`` tab) and products (``Product template`` on the ``Data`` tab).
-    Each setting replaces LFS's list in ``lfs.catalog.settings``, so start from a copy of it. See
+    Each setting replaces LFS's list in ``lfs.settings.DEFAULTS``, so start from a copy of it. See
     :doc:`/developer/howtos/how_to_add_own_templates`.
 
 LFS_AFTER_ADD_TO_CART
@@ -186,7 +191,7 @@ Orders
 LFS_EXTRA_ORDER_STATES
     Extra states for orders, e.g. if you need to mark an order as Delivered. A list of tuples, each containing an id
     and a label. The ids should start at a high number (20 or higher) to avoid conflicts when new ORDER_STATES are
-    added to the LFS core. An example value: [(20, _('Delivered'))]
+    added to the LFS core. The default value is ``[]``. An example value: ``[(20, _("Delivered"))]``
 
     The signal ``order_state_changed`` is sent when the state of an order has changed and can be used for special
     processing; see :ref:`signals` for its arguments and how to connect a receiver.
@@ -292,7 +297,7 @@ E-Mails
 
 LFS_SEND_ORDER_MAIL_ON_CHECKOUT
     If True, an e-mail with the order details is sent to the customer after
-    the customer has completed the checkout.
+    the customer has completed the checkout. The default value is ``True``.
 
 LFS_SEND_ORDER_MAIL_ON_PAYMENT
     If True, an e-mail is sent to the customer after the customer has
@@ -305,36 +310,32 @@ Sitemaps
 ========
 
 LFS_SITEMAPS
-    A dictionary that defines several settings for sitemaps. There are four
-    sitemaps: ``category``, ``page``, ``product`` and ``shop``. Each of them can
-    have four different settings: ``sitemap``, ``changefreq``, ``priority`` and
-    ``protocol``. All sitemaps and settings are optional. If they are not
-    given, the following defaults are used::
+    A dictionary that defines several settings for sitemaps. The default value is ``{}``. There are six sitemaps:
+    ``category``, ``page``, ``product``, ``shop``, ``manufacturer`` and ``view``. Each of them can have four
+    different settings: ``sitemap``, ``changefreq``, ``priority`` and ``protocol``. All sitemaps and settings are
+    optional. If they are not given, the following defaults are used (``manufacturer`` and ``view`` likewise, with
+    ``changefreq`` ``monthly`` for ``view``; without ``protocol`` the URLs use the protocol of the request)::
 
      LFS_SITEMAPS = {
          "product": {
              "sitemap": "lfs.core.sitemaps.ProductSitemap",
              "changefreq": "weekly",
              "priority": 0.5,
-             "protocol": "http",
          },
          "category": {
              "sitemap": "lfs.core.sitemaps.CategorySitemap",
              "changefreq": "weekly",
              "priority": 0.5,
-             "protocol": "http",
          },
          "page": {
              "sitemap": "lfs.core.sitemaps.PageSitemap",
              "changefreq": "weekly",
              "priority": 0.5,
-             "protocol": "http",
          },
          "shop": {
              "sitemap": "lfs.core.sitemaps.ShopSitemap",
              "changefreq": "weekly",
              "priority": 0.5,
-             "protocol": "http",
          },
      }
 

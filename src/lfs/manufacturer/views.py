@@ -1,6 +1,6 @@
 from typing import TypedDict
 
-from django.conf import settings
+from lfs.settings import lfs_setting
 from django.http import HttpRequest, HttpResponse
 from django.utils.cache import patch_vary_headers
 from django.urls import reverse
@@ -113,7 +113,7 @@ def _manufacturer_products(
 
     The filters of category pages do not apply here: the page offers no way to see or reset them.
     """
-    sorting = request.session.get("sorting") or getattr(settings, "LFS_PRODUCTS_SORTING", "effective_price")
+    sorting = request.session.get("sorting") or lfs_setting("LFS_PRODUCTS_SORTING")
     manufacturer = lfs_get_object_or_404(Manufacturer, slug=slug)
 
     # Calculates parameters for display.

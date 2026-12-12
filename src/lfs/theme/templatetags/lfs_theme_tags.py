@@ -29,6 +29,7 @@ import lfs.shipping.utils
 from lfs.catalog.models import Product, ProductPropertyValue, StaticBlock
 from lfs.catalog.settings import PROPERTY_VALUE_TYPE_VARIANT
 from lfs.theme.navigation import get_category_tree, get_path
+from lfs.settings import lfs_setting
 
 register = Library()
 
@@ -69,7 +70,7 @@ def support_chat_allowed(context: Context) -> bool:
 @register.simple_tag
 def currency_code() -> str:
     """Return the shop's currency as ISO 4217 code (setting ``LFS_CURRENCY``), for structured data."""
-    return getattr(settings, "LFS_CURRENCY", "EUR")
+    return lfs_setting("LFS_CURRENCY")
 
 
 @register.simple_tag(takes_context=True)

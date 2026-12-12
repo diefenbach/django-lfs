@@ -571,11 +571,7 @@ def category_products(
         if "manufacturer-filter" in request.session:
             del request.session["manufacturer-filter"]
 
-    try:
-        default_sorting = settings.LFS_PRODUCTS_SORTING
-    except AttributeError:
-        default_sorting = "effective_price"
-    sorting = request.session.get("sorting", default_sorting)
+    sorting = request.session.get("sorting", lfs_setting("LFS_PRODUCTS_SORTING"))
 
     product_filter = request.session.get("product-filter", {})
 

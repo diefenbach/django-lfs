@@ -23,8 +23,8 @@ from lfs.addresses.utils import AddressManagement
 from lfs.cart import utils as cart_utils
 from lfs.customer import utils as customer_utils
 from lfs.customer.forms import EmailForm, CustomerAuthenticationForm
-from lfs.customer.settings import REGISTER_FORM
 from lfs.order.models import Order
+from lfs.settings import lfs_setting
 
 
 def _safe_next(request: HttpRequest) -> str:
@@ -60,7 +60,7 @@ def login(request: HttpRequest, template_name: str = "lfs/customer/login.html") 
     login_form = CustomerAuthenticationForm()
     login_form.fields["username"].label = _("E-Mail")
 
-    RegisterForm = lfs.core.utils.import_symbol(REGISTER_FORM)
+    RegisterForm = lfs.core.utils.import_symbol(lfs_setting("LFS_REGISTER_FORM"))
     register_form = RegisterForm()
 
     if request.POST.get("action") == "login":

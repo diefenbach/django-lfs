@@ -7,6 +7,7 @@ Values that differ between projects (paths, URLs, ``SITE_ID``) stay in the proje
 ``lfs_setting()`` with the default in ``DEFAULTS``.
 """
 
+from collections.abc import Callable
 from typing import Any
 
 from django.conf import settings
@@ -100,7 +101,59 @@ LFS_REVIEWS_MODELS = ["catalog.product"]
 # django-reviews asks this function whether an object may be reviewed: only active products.
 LFS_REVIEWS_IS_REVIEWABLE = "lfs.catalog.utils.is_reviewable"
 
+# The defaults of LFS's own settings; lfs_setting() reads them. The values are plain literals: this module is
+# imported by projects' settings modules, so it must not import other LFS modules.
 DEFAULTS: dict[str, Any] = {
+    # Addresses
+    "LFS_ADDRESS_MODEL": "lfs.addresses.models.Address",
+    "LFS_INVOICE_ADDRESS_FORM": "lfs.addresses.forms.InvoiceAddressForm",
+    "LFS_SHIPPING_ADDRESS_FORM": "lfs.addresses.forms.ShippingAddressForm",
+    "LFS_INVOICE_COMPANY_NAME_REQUIRED": False,
+    "LFS_INVOICE_EMAIL_REQUIRED": True,
+    "LFS_INVOICE_PHONE_REQUIRED": True,
+    "LFS_SHIPPING_COMPANY_NAME_REQUIRED": False,
+    "LFS_SHIPPING_EMAIL_REQUIRED": False,
+    "LFS_SHIPPING_PHONE_REQUIRED": False,
+    "LFS_AUTO_UPDATE_DEFAULT_ADDRESSES": True,
+    "LFS_CHECKOUT_NOT_REQUIRED_ADDRESS": "shipping",
+    # Checkout and registration
+    "LFS_ONE_PAGE_CHECKOUT_FORM": "lfs.checkout.forms.OnePageCheckoutForm",
+    "LFS_REGISTER_FORM": "lfs.customer.forms.RegisterForm",
+    # Catalog
+    "CATEGORY_TEMPLATES": [
+        {
+            "file": "lfs/catalog/categories/product/default.html",
+            "image": "/media/lfs/icons/product_default.png",
+            "name": _("Category with products"),
+        },
+        {
+            "file": "lfs/catalog/categories/category/default.html",
+            "image": "/media/lfs/icons/category_square.png",
+            "name": _("Category with subcategories"),
+        },
+    ],
+    "PRODUCT_TEMPLATES": [
+        {
+            "file": "lfs/catalog/products/product_inline.html",
+            "image": "/media/lfs/icons/product_default.png",
+            "name": _("Default"),
+        },
+    ],
+    "LFS_THUMBNAIL_SIZES": ((60, 60), (100, 100), (200, 200), (300, 300), (400, 400), (600, 600)),
+    "LFS_DELETE_FILES": True,
+    "LFS_DELETE_IMAGES": True,
+    "LFS_FORCE_INTEGER_QUANTITY": False,
+    "LFS_PRODUCTS_SORTING": "effective_price",
+    # Orders and payment
+    "LFS_HIDDEN_ORDER_STATES": [],
+    "LFS_EXTRA_ORDER_STATES": [],
+    "LFS_SEND_ORDER_MAIL_ON_CHECKOUT": True,
+    "LFS_PAYMENT_METHOD_PROCESSORS": [],
+    # Shop
+    "LFS_CURRENCY": "EUR",
+    "LFS_IS_LOCAL": False,
+    "LFS_SITEMAPS": {},
+    # Plug-ins and the rest
     "LFS_AFTER_ADD_TO_CART": "lfs_added_to_cart",
     "LFS_DOCS": "https://docs.django-lfs.com/",
     "LFS_SHOW_GITHUB_STAR": False,
@@ -135,3 +188,19 @@ def lfs_setting(name: str) -> Any:
     Raises KeyError for a name that has no default here.
     """
     return getattr(settings, name, DEFAULTS[name])
+
+
+def settings_module_getattr(module: str, names: dict[str, str]) -> Callable[[str], Any]:
+    """Return a module ``__getattr__`` that keeps an app's former module-level names of settings working.
+
+    ``names`` maps each former name (``INVOICE_ADDRESS_FORM``) to its setting (``LFS_INVOICE_ADDRESS_FORM``). The
+    value is read through ``lfs_setting()`` when the name is accessed, so add-ons and themes that import it keep
+    working. Any other name raises AttributeError, as for a normal module.
+    """
+
+    def __getattr__(name: str) -> Any:
+        if name in names:
+            return lfs_setting(names[name])
+        raise AttributeError(f"module {module!r} has no attribute {name!r}")
+
+    return __getattr__

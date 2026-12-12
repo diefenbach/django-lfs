@@ -4,7 +4,7 @@ from django.template.loader import select_template
 
 # lfs imports
 import lfs.core.utils
-from lfs.addresses.settings import INVOICE_ADDRESS_FORM, SHIPPING_ADDRESS_FORM
+from lfs.settings import lfs_setting
 from lfs.core.models import Country
 
 # django-postal imports
@@ -62,9 +62,9 @@ class AddressManagement(object):
         Returns the form for the address based on the type of the address.
         """
         if self.type == "invoice":
-            return lfs.core.utils.import_symbol(INVOICE_ADDRESS_FORM)
+            return lfs.core.utils.import_symbol(lfs_setting("LFS_INVOICE_ADDRESS_FORM"))
         else:
-            return lfs.core.utils.import_symbol(SHIPPING_ADDRESS_FORM)
+            return lfs.core.utils.import_symbol(lfs_setting("LFS_SHIPPING_ADDRESS_FORM"))
 
     def get_countries(self, request):
         """
