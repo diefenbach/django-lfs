@@ -21,6 +21,11 @@ Upgrading from 1.17 to 1.18.0
    change anything: the setting names stay, and so do the names in the apps' settings modules that add-ons and
    themes import (``lfs.addresses.settings.INVOICE_ADDRESS_FORM``, ``lfs.checkout.settings.ONE_PAGE_CHECKOUT_FORM``,
    ``lfs.catalog.settings.THUMBNAIL_SIZES``, ...). New code reads a setting with ``lfs.settings.lfs_setting()``.
+#. LFS no longer installs django-compressor and no longer lists it in ``LFS_APPS`` and ``LFS_STATICFILES_FINDERS``;
+   the management templates no longer load its template tags. If your settings list ``"compressor"`` in
+   ``INSTALLED_APPS`` or ``"compressor.finders.CompressorFinder"`` in ``STATICFILES_FINDERS``, remove both, and any
+   ``COMPRESS_*`` settings; otherwise Django fails at start with ``ModuleNotFoundError: No module named
+   'compressor'``. A shop whose own templates use ``{% compress %}`` keeps both and installs django-compressor itself.
 
 Upgrading from 1.16.0 to 1.17.0
 ===============================

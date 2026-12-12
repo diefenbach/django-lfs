@@ -9,9 +9,6 @@ Problems that come up when setting up a shop with LFS 1.0, and how to solve them
 Installation
 ============
 
-``ImproperlyConfigured: COMPRESS_ROOT defaults to STATIC_ROOT``
-    django-compressor needs ``STATIC_ROOT``. Set it, e.g. ``STATIC_ROOT = BASE_DIR / "static"``.
-
 The login page fails with an error 500 (``CRISPY_TEMPLATE_PACK``)
     Set ``CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"`` and ``CRISPY_TEMPLATE_PACK = "bootstrap5"``.
 
