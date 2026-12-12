@@ -14,6 +14,15 @@ Upgrading from 1.18.1 to 1.18.2
    settings, as the other mails of LFS); the visitor's address is its ``Reply-To``, so answering still goes to the
    visitor. A mailbox rule or filter that sorts contact mails by the visitor's ``From`` address must use the
    ``Reply-To`` header or the subject (``[<shop> contact form] …``) instead.
+#. The switches of the cookie settings dialog (``lfs_cookie_consent/cookie_categories.html``) are now
+   ``<button type="button" role="switch" aria-checked="…">`` elements instead of ``<div>``, so they can be used with
+   the keyboard. A theme that overrides ``lfs_cookie_consent/cookie_modal.html`` and includes
+   ``cookie_categories.html`` gets them without changes. A theme that writes the switches into its own
+   ``cookie_modal.html`` should include ``lfs_cookie_consent/cookie_categories.html`` instead, or change each switch
+   to such a button, labelled by its category (``aria-labelledby``), with the necessary switch ``disabled``. The ids
+   (``lcc-analytics-toggle``, ``lcc-advertising-toggle``), the classes ``lcc-*``, the cookie and the event
+   ``lfs:consent-changed`` are unchanged; CSS that styles ``.lcc-toggle`` should reset the button's ``border`` and
+   ``padding``.
 
 Upgrading from 1.18.0 to 1.18.1
 ===============================
