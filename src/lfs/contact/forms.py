@@ -14,7 +14,7 @@ logger = logging.getLogger(__name__)
 # A person needs at least this long to fill in the contact form; bots are faster.
 MIN_SECONDS = 3
 # A form sent back later than this is refused, so that a bot cannot replay a start time it fetched once; a person who
-# left the page open that long is asked to try again.
+# left the page open that long is asked to try again. The registration form (lfs.customer.forms) uses it too.
 MAX_SECONDS = 24 * 60 * 60
 # The honeypot field, hidden from people; whoever fills it in is a bot.
 HONEYPOT_FIELD = "lfs-check"
