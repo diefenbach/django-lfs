@@ -16,8 +16,8 @@ where the two disagree.
   files and translate every new or changed entry (see `docs/README.md`); no untranslated or fuzzy entries may remain.
   This includes the entries of `HISTORY.txt`, which the release notes include: their German text is in
   `docs/locale/de/LC_MESSAGES/introduction/release_notes.po`. Use the terms of the German management interface
-  (`lfs/core/locale/de/LC_MESSAGES/django.po`).
-- New strings in code and templates get their German translation in `lfs/core/locale/de/LC_MESSAGES/django.po`
+  (`src/lfs/core/locale/de/LC_MESSAGES/django.po`).
+- New strings in code and templates get their German translation in `src/lfs/core/locale/de/LC_MESSAGES/django.po`
   (and a compiled `.mo`) in the same change.
 
 ## Tests

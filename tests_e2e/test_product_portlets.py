@@ -1,7 +1,7 @@
 """The product rows of the theme's product portlets in a real browser: the price line stands left-aligned under the
 name, sale price before the struck-through old price and the discount badge, and the base price on a line of its own.
 
-The rows are laid out by the theme's CSS only, so the server-side tests in lfs/theme/tests cannot see where they
+The rows are laid out by the theme's CSS only, so the server-side tests in src/lfs/theme/tests cannot see where they
 stand.
 """
 

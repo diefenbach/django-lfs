@@ -8,12 +8,12 @@ dynamic = ["version"]
 description = "LFS - Lightning Fast Shop"
 readme = "README.rst"
 # LFS itself is BSD; the management interface bundles TinyMCE (GPL-2.0-or-later), Bootstrap, Bootstrap Icons,
-# flatpickr, SortableJS (MIT), htmx (0BSD), and Tom Select (Apache-2.0) under lfs/manage/static/lfs/manage/vendor/.
+# flatpickr, SortableJS (MIT), htmx (0BSD), and Tom Select (Apache-2.0) under src/lfs/manage/static/lfs/manage/vendor/.
 license = "BSD-3-Clause AND GPL-2.0-or-later AND MIT AND 0BSD AND Apache-2.0"
 license-files = [
     "LICENSE.txt",
-    "lfs/manage/static/lfs/manage/vendor/tinymce/license.md",
-    "lfs/manage/static/lfs/manage/vendor/tom-select/LICENSE",
+    "src/lfs/manage/static/lfs/manage/vendor/tinymce/license.md",
+    "src/lfs/manage/static/lfs/manage/vendor/tom-select/LICENSE",
 ]
 authors = [{ name = "Kai Diefenbach" }]
 keywords = ["django", "e-commerce", "online-shop"]
@@ -57,12 +57,13 @@ Source = "https://github.com/diefenbach/django-lfs"
 [tool.setuptools.dynamic]
 version = { attr = "lfs.__version__" }
 
-# The version is read from lfs/__init__.py; without this uv keeps the version it built first and resolves against it
+# The version is read from src/lfs/__init__.py; without this uv keeps the version it built first and resolves against it
 # (django-lfs 1.5.0 was still seen as 1.4.0, which kept lfs-theme at 1.1.0).
 [tool.uv]
-cache-keys = [{ file = "pyproject.toml" }, { file = "lfs/__init__.py" }]
+cache-keys = [{ file = "pyproject.toml" }, { file = "src/lfs/__init__.py" }]
 
 [tool.setuptools.packages.find]
+where = ["src"]
 include = ["lfs*"]
 
 [dependency-groups]
@@ -97,7 +98,7 @@ select = ["E4", "E7", "E9", "F", "S", "A001", "A002"]
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "tests.settings"
 pythonpath = ["."]
-testpaths = ["lfs"]
+testpaths = ["src/lfs"]
 python_files = ["tests.py", "test_*.py"]
 python_classes = ["Test*", "*Test", "*TestCase", "*Tests"]
 

@@ -85,7 +85,7 @@ jobs:
       - run: uv sync --locked --group dev
       - run: >-
           uv run --with-editable . --with lfs-bulk-prices --with lfs-cookie-consent --with lfs-gtm --with lfs-paypal
-          pytest -n auto -p no:cacheprovider -rs lfs/theme
+          pytest -n auto -p no:cacheprovider -rs src/lfs/theme
 
   theme-css:
     # The theme's built CSS is committed; rebuilding it from the SCSS must give the same files, or a build was
@@ -93,14 +93,14 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: lfs/theme
+        working-directory: src/lfs/theme
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
         with:
           node-version: "24"
           cache: npm
-          cache-dependency-path: lfs/theme/package-lock.json
+          cache-dependency-path: src/lfs/theme/package-lock.json
       - run: npm ci
       - run: npm run build:css
       - name: Built CSS matches the SCSS

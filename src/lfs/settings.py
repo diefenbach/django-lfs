@@ -1,7 +1,10 @@
-"""The apps LFS needs (``LFS_APPS``) and the defaults of its settings.
+"""The apps and Django settings every LFS project needs, and the defaults of LFS's own settings.
 
-A project lists the apps with ``INSTALLED_APPS = ["my_theme", *LFS_APPS, ...]`` and sets only the LFS settings it
-wants to change; LFS reads every other one through ``lfs_setting()`` with the default below.
+A project imports the named constants below instead of copying their values, for example
+``INSTALLED_APPS = ["my_theme", *LFS_APPS, ...]`` or ``AUTHENTICATION_BACKENDS = LFS_AUTHENTICATION_BACKENDS``.
+Values that differ between projects (paths, URLs, ``SITE_ID``) stay in the project. Of LFS's own settings
+(``LFS_CURRENCY``, ...) a project sets only those it wants to change; LFS reads every other one through
+``lfs_setting()`` with the default in ``DEFAULTS``.
 """
 
 from typing import Any
@@ -61,6 +64,41 @@ LFS_APPS = [
     "lfs_contact",
     "lfs_order_numbers",
 ]
+
+# Customers log in with their e-mail address; the model backend keeps the username login of the management.
+LFS_AUTHENTICATION_BACKENDS = [
+    "lfs.customer.auth.EmailBackend",
+    "django.contrib.auth.backends.ModelBackend",
+]
+
+# For TEMPLATES[0]["OPTIONS"]["context_processors"]. LFS's templates use the request, the user, the messages
+# ("You have been logged in.", ...) and LFS's own context (shop, cart, ...).
+LFS_CONTEXT_PROCESSORS = [
+    "django.template.context_processors.request",
+    "django.contrib.auth.context_processors.auth",
+    "django.contrib.messages.context_processors.messages",
+    "lfs.core.context_processors.main",
+]
+
+# django-compressor's finder serves the compressed CSS and JavaScript of the theme.
+LFS_STATICFILES_FINDERS = [
+    "django.contrib.staticfiles.finders.FileSystemFinder",
+    "django.contrib.staticfiles.finders.AppDirectoriesFinder",
+    "compressor.finders.CompressorFinder",
+]
+
+# LFS's migrations use AutoField ids; with BigAutoField (the default of startproject) Django would want to change
+# every LFS table.
+LFS_DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
+
+# The forms of the theme and the management are rendered with Bootstrap 5.
+LFS_CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
+LFS_CRISPY_TEMPLATE_PACK = "bootstrap5"
+
+# django-reviews lets visitors review only the models listed here; without it nobody can review a product.
+LFS_REVIEWS_MODELS = ["catalog.product"]
+# django-reviews asks this function whether an object may be reviewed: only active products.
+LFS_REVIEWS_IS_REVIEWABLE = "lfs.catalog.utils.is_reviewable"
 
 DEFAULTS: dict[str, Any] = {
     "LFS_AFTER_ADD_TO_CART": "lfs_added_to_cart",

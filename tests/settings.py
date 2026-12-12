@@ -5,7 +5,17 @@ Tests that need an optional add-on (lfs_paypal, lfs_bulk_prices, ...) skip thems
 
 from pathlib import Path
 
-from lfs.settings import LFS_APPS
+from lfs.settings import (
+    LFS_APPS,
+    LFS_AUTHENTICATION_BACKENDS,
+    LFS_CONTEXT_PROCESSORS,
+    LFS_CRISPY_ALLOWED_TEMPLATE_PACKS,
+    LFS_CRISPY_TEMPLATE_PACK,
+    LFS_DEFAULT_AUTO_FIELD,
+    LFS_REVIEWS_IS_REVIEWABLE,
+    LFS_REVIEWS_MODELS,
+    LFS_STATICFILES_FINDERS,
+)
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -14,7 +24,7 @@ SECRET_KEY = "django-lfs-tests-only"
 ALLOWED_HOSTS = ["testserver", "localhost", "127.0.0.1"]
 
 DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}}
-DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
+DEFAULT_AUTO_FIELD = LFS_DEFAULT_AUTO_FIELD
 
 INSTALLED_APPS = [*LFS_APPS]
 
@@ -35,18 +45,12 @@ TEMPLATES = [
         "DIRS": [],
         "APP_DIRS": True,
         "OPTIONS": {
-            "context_processors": [
-                "django.template.context_processors.debug",
-                "django.template.context_processors.request",
-                "django.contrib.auth.context_processors.auth",
-                "django.contrib.messages.context_processors.messages",
-                "lfs.core.context_processors.main",
-            ],
+            "context_processors": LFS_CONTEXT_PROCESSORS,
         },
     },
 ]
 
-AUTHENTICATION_BACKENDS = ["lfs.customer.auth.EmailBackend", "django.contrib.auth.backends.ModelBackend"]
+AUTHENTICATION_BACKENDS = LFS_AUTHENTICATION_BACKENDS
 LOGIN_URL = "/login/"
 LOGIN_REDIRECT_URL = "/manage/"
 
@@ -58,10 +62,7 @@ SITE_ID = 1
 
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "static"
-STATICFILES_FINDERS = [
-    "django.contrib.staticfiles.finders.AppDirectoriesFinder",
-    "compressor.finders.CompressorFinder",
-]
+STATICFILES_FINDERS = LFS_STATICFILES_FINDERS
 MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
 COMPRESS_ENABLED = False
@@ -69,15 +70,13 @@ COMPRESS_ENABLED = False
 CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
 EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
 
-CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
-CRISPY_TEMPLATE_PACK = "bootstrap5"
+CRISPY_ALLOWED_TEMPLATE_PACKS = LFS_CRISPY_ALLOWED_TEMPLATE_PACKS
+CRISPY_TEMPLATE_PACK = LFS_CRISPY_TEMPLATE_PACK
 
 # django-reviews reads these without defaults; the theme's review pages need them.
 REVIEWS_SHOW_PREVIEW = False
 REVIEWS_IS_NAME_REQUIRED = False
 REVIEWS_IS_EMAIL_REQUIRED = False
 REVIEWS_IS_MODERATED = False
-# django-reviews 3 lets visitors review only these models.
-REVIEWS_MODELS = ["catalog.product"]
-# django-reviews 3.1 asks LFS whether a product may be reviewed: only active ones.
-REVIEWS_IS_REVIEWABLE = "lfs.catalog.utils.is_reviewable"
+REVIEWS_MODELS = LFS_REVIEWS_MODELS
+REVIEWS_IS_REVIEWABLE = LFS_REVIEWS_IS_REVIEWABLE

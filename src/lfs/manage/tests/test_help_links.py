@@ -19,7 +19,7 @@ from lfs.catalog.models import Product
 
 LFS = Path(lfs.__file__).resolve().parent
 TEMPLATES = LFS / "manage" / "templates"
-DOCS = LFS.parent / "docs"
+DOCS = LFS.parents[1] / "docs"  # the repository root, above src/
 HELP_LINK = re.compile(r"{%\s*block help_link\s*%}(.*?){%\s*endblock")
 EXTENDS_BASE = re.compile(r"""{%\s*extends\s+["']manage/base\.html["']\s*%}""")
 LABEL = re.compile(r"^\.\. _([^:]+):\s*$", re.MULTILINE)
