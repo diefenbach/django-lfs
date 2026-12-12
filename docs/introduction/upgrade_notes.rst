@@ -7,6 +7,15 @@ Upgrade notes
 This page describes the changes you should know about when upgrading LFS to a newer version. The full list of
 changes is in the :doc:`release_notes`.
 
+Upgrading from 1.18.3 to 1.18.4
+===============================
+
+#. A theme that overrides ``lfs/base.html`` but keeps the default theme's scripts should add
+   ``data-request-error="{% trans 'The request failed. Please try again.' %}"`` to its ``<body>``: the scripts show
+   this text when a request fails. Without it they show nothing, as before.
+#. Own scripts that call ``postJson`` of the default theme's ``main.js`` get an exception for an error answer of the
+   server (status 4xx or 5xx) instead of the answer read as JSON, which failed for an HTML error page anyway.
+
 Upgrading from 1.18.2 to 1.18.3
 ===============================
 
