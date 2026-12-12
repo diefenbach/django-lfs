@@ -46,9 +46,10 @@ Upgrading from 1.17 to 1.18.0
    (the old ones redirect, but a form posted to ``/contact`` is not sent, so use ``{% url 'lfs_contact_form' %}``).
 #. The cookie consent banner is part of LFS now (``lfs.cookie_consent``, in ``LFS_APPS``); see
    :doc:`/developer/cookie_consent`. Remove ``"lfs_cookie_consent"`` from ``INSTALLED_APPS`` and lfs-cookie-consent
-   from your requirements; while it is installed, the system check ``lfs.cookie_consent.W001`` warns. With the
-   default theme, remove the lines for the banner from your templates if you added any: the theme includes the
-   banner, its stylesheet and script itself. A theme with its own ``lfs/base.html`` keeps them; the tag library,
+   from your requirements. Until you do, Django refuses to start with the error ``lfs.cookie_consent.E002``: the
+   add-on's tag library would replace LFS's, and every shop page would fail. With the default theme, remove the
+   lines for the banner from your templates if you added any: the theme includes the banner, its stylesheet and
+   script itself. A theme with its own ``lfs/base.html`` keeps them; the tag library,
    tag names, templates and static paths are the same as in the add-on.
 #. The banner now appears only when something needs consent: an installed app that declares it, or the new setting
    ``LFS_COOKIE_CONSENT = True``. lfs-gtm declares its need from its next release on; update it together with LFS.
