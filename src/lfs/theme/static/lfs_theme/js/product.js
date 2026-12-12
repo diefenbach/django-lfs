@@ -120,7 +120,8 @@ const subscribeBackInStock = async (form, box) => {
     const input = box.querySelector('input[name="back_in_stock_email"]');
     const answer = box.querySelector('.back-in-stock-answer');
     const button = box.querySelector('.back-in-stock-submit');
-    if (!input.reportValidity()) return;
+    // Still sending: a second Enter (or click) sends nothing.
+    if (button.disabled || !input.reportValidity()) return;
     const body = new FormData();
     body.append('csrfmiddlewaretoken', form.querySelector('[name="csrfmiddlewaretoken"]').value);
     box.querySelectorAll('input[name]').forEach((field) => body.append(field.name, field.value));
