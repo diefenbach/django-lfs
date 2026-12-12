@@ -10,7 +10,7 @@ and comes back to the shop, which then creates the order.
 Install lfs-paypal
 ==================
 
-#. Install the package: ``pip install lfs-paypal`` (with lfs-starter: ``uv sync --extra paypal``).
+#. Install the package: ``pip install lfs-paypal``.
 
 #. Add ``"lfs_paypal"`` to ``INSTALLED_APPS`` (after ``*LFS_APPS``) and its URLs to ``urls.py``::
 

@@ -4,8 +4,9 @@
 Production
 ==========
 
-This page describes how to run a shop with LFS on a server and how to update it. lfs-starter reads all of the
-following settings from environment variables (see its ``.env.example``).
+This page describes how to run a shop with LFS on a server and how to update it. It starts from the project of
+:doc:`installation`. Read everything that differs between your computer and the server, and every secret, from
+environment variables (``os.environ``), so the same code runs in both places and no key ends up in the repository.
 
 Settings
 ========
@@ -14,11 +15,12 @@ Settings
   ``CSRF_TRUSTED_ORIGINS`` (with ``https://``).
 * Behind a web server that terminates HTTPS: ``SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")``,
   ``SESSION_COOKIE_SECURE = True`` and ``CSRF_COOKIE_SECURE = True``.
-* **Database:** PostgreSQL, with ``django.contrib.postgres`` in ``INSTALLED_APPS`` (the search then ignores
-  accents).
-* **E-mail:** an SMTP server (``EMAIL_HOST``, ``EMAIL_PORT``, ``EMAIL_HOST_USER``, ``EMAIL_HOST_PASSWORD``,
-  ``EMAIL_USE_TLS``) and ``DEFAULT_FROM_EMAIL``. The shop sends order confirmations and notifications; the
-  sender of these e-mails is the ``From e-mail address`` in ``Shop / Preferences``, which the SMTP server must accept.
+* **Database:** PostgreSQL (``pip install "psycopg[binary]"``), with ``django.contrib.postgres`` in
+  ``INSTALLED_APPS`` (the search then ignores accents).
+* **E-mail:** an SMTP server instead of the console (``EMAIL_HOST``, ``EMAIL_PORT``, ``EMAIL_HOST_USER``,
+  ``EMAIL_HOST_PASSWORD``, ``EMAIL_USE_TLS``, without ``EMAIL_BACKEND``) and ``DEFAULT_FROM_EMAIL``. The shop sends
+  order confirmations and notifications; the sender of these e-mails is the ``From e-mail address`` in
+  ``Shop / Preferences``, which the SMTP server must accept.
 * **Static files:** ``STATIC_ROOT`` and, for long browser caching, ``ManifestStaticFilesStorage``:
 
   .. code-block:: python
@@ -42,7 +44,8 @@ Application and web server
 
 Run the project with an application server, e.g. gunicorn::
 
-    $ gunicorn project.wsgi --bind 127.0.0.1:8000 --workers 4
+    $ pip install gunicorn
+    $ gunicorn myshop.wsgi --bind 127.0.0.1:8000 --workers 4
 
 Put a web server in front of it that terminates HTTPS, redirects HTTP to HTTPS, serves the static and uploaded
 files itself, and passes the rest on. A minimal nginx configuration:
