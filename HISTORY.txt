@@ -1,6 +1,26 @@
 HISTORY
 =======
 
+1.18.4 (unreleased)
+===================
+
+Changed
+
+* The cookie banner asks again when the shop offers a category of cookies (analytics, advertising) the visitor has
+  not decided on, for example after an add-on with an advertising provider was installed. The settings dialog shows
+  the visitor's earlier decisions, which stay in force until they choose again. Visitors whose categories are
+  unchanged are not asked again; the choices stored by earlier versions count as before.
+* Scripts read the visitor's cookie choice from ``window.lfsConsent`` at any time, also when they start after the
+  page has loaded and so missed the event ``lfs:consent-changed``.
+
+Fixed
+
+* "Cancel" in the cookie settings dialog discards the switches clicked since it was opened also for a visitor who has
+  not chosen yet. Before, the dialog showed them again when it was reopened.
+* A cookie ``cookie-consent`` the banner's script cannot read (not a stored choice) is reported on the browser
+  console and the banner asks again. Before, such a cookie hid the banner for good without any consent; errors of the
+  script were swallowed silently.
+
 1.18.3 (unreleased)
 ===================
 
