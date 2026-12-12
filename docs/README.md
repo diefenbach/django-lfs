@@ -62,8 +62,13 @@ translations of both sides, and stops with the usual conflict markers only when 
 differently. Without `bin/setup`, register it once per clone:
 
 ```bash
-git config merge.po.driver "python3 bin/po-merge %O %A %B"
+python3 bin/po-merge --register
 ```
+
+The registration names the driver by the absolute path of the clone's main checkout, not `bin/po-merge` relative to
+the worktree: git's config is shared by all worktrees, and a worktree on a branch made before the driver has no
+`bin/po-merge` of its own. If the driver is not there, the registered command falls back to `git merge-file`, which
+leaves the usual conflict markers; without that fallback git would keep only one side of the file, without markers.
 
 It works for local merges and rebases; GitHub's "Update branch" button does not use it.
 
