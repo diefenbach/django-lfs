@@ -165,6 +165,11 @@ To start over with a fresh shop::
     rm -rf sandbox/db.sqlite3 sandbox/media/
     bin/setup
 
+To start with an empty shop, without the demo data::
+
+    rm -rf sandbox/db.sqlite3 sandbox/media/
+    bin/setup --empty
+
 To work on an add-on, clone it next to ``django-lfs`` and add it to the
 sandbox, for example lfs-carousel::
 
