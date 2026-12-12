@@ -140,14 +140,48 @@ Development
 A clone of this repository runs a shop with demo data, the sandbox in
 ``sandbox/``; it needs `uv <https://docs.astral.sh/uv/>`_::
 
+    git clone https://github.com/diefenbach/django-lfs.git
+    cd django-lfs
     bin/setup
     bin/run
 
 Then open http://127.0.0.1:8042/ for the shop and
 http://127.0.0.1:8042/manage/ for the management interface (user ``admin``,
-password ``admin``, for this local sandbox only). See
-`docs/developer/developing.rst <docs/developer/developing.rst>`_, also for
-add-ons in the sandbox.
+password ``admin``, for this local sandbox only).
+
+Run the tests::
+
+    bin/test
+    bin/test-e2e
+
+After pulling new changes, run ``bin/setup`` again; it migrates the database
+and adds only what is missing::
+
+    git pull
+    bin/setup
+
+To start over with a fresh shop::
+
+    rm -rf sandbox/db.sqlite3 sandbox/media/
+    bin/setup
+
+To start with an empty shop, without the demo data::
+
+    rm -rf sandbox/db.sqlite3 sandbox/media/
+    bin/setup --empty
+
+To work on an add-on, clone it next to ``django-lfs`` and add it to the
+sandbox, for example lfs-carousel::
+
+    cd ..
+    git clone https://github.com/diefenbach/lfs-carousel.git
+    cd django-lfs
+    SANDBOX_APPS=lfs_carousel uv run --with-editable . --with-editable ../lfs-carousel bin/setup
+    SANDBOX_APPS=lfs_carousel uv run --with-editable . --with-editable ../lfs-carousel bin/run
+
+An add-on with URLs of its own still needs its include in ``sandbox/urls.py``.
+See `docs/developer/developing.rst <docs/developer/developing.rst>`_ for
+details.
 
 Tests
 =====

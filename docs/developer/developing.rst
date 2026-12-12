@@ -41,7 +41,8 @@ in the repository, not in the package on PyPI.
    ``lfs_init``, fills it with ``lfs_seed``, and creates the user ``admin`` with the password ``admin``. You can run
    it again at any time, for example after pulling new migrations: it migrates the database and creates the shop,
    the demo data and the user only when they are missing. To start over, delete ``sandbox/db.sqlite3`` and
-   ``sandbox/media/`` and run ``bin/setup`` again.
+   ``sandbox/media/`` and run ``bin/setup`` again. ``bin/setup --empty`` leaves out the demo data: the shop starts
+   without products.
 
 #. Start the sandbox::
 
