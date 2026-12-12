@@ -31,8 +31,9 @@ class PhoneContactForm(ContactForm):
 
 @pytest.fixture(autouse=True)
 def contact_shop(shop: Shop) -> Shop:
-    """The default shop, with an address that gets the contact mails."""
+    """The default shop, with an address that gets the contact mails and the address it sends its mails from."""
     shop.notification_emails = "shop@example.invalid"
+    shop.from_email = "noreply@shop.example.invalid"
     shop.save()
     return shop
 
@@ -65,7 +66,10 @@ def test_a_person_s_message_is_mailed_to_the_shop_without_the_protection_fields(
     assert len(mail.outbox) == 1
     sent = mail.outbox[0]
     assert sent.to == ["shop@example.invalid"]
-    assert sent.from_email == EMAIL
+    # From the shop, so that the shop's mail server and the receiver's SPF/DMARC accept it; answering goes to the
+    # visitor.
+    assert sent.from_email == "noreply@shop.example.invalid"
+    assert sent.reply_to == [EMAIL]
     assert sent.subject == "[LFS contact form] New message"
     html = sent.alternatives[0][0]
     assert "Do you ship to Austria?" in html
@@ -175,3 +179,4 @@ def test_the_shops_own_form_is_used_and_protected_too(client: Client, mocker, se
     client.post(reverse("lfs_contact_form"), message(started=started, phone="0123 456"))
     assert len(mail.outbox) == 1
     assert "0123 456" in mail.outbox[0].alternatives[0][0]
+
