@@ -7,6 +7,15 @@ Upgrade notes
 This page describes the changes you should know about when upgrading LFS to a newer version. The full list of
 changes is in the :doc:`release_notes`.
 
+Upgrading from 1.18.3 to 1.18.4
+===============================
+
+#. The cookie ``cookie-consent`` stores a decision only for the categories the shop offered when the visitor chose:
+   in a shop that offers only analytics, a new choice has no key ``advertising``. Code that reads the cookie itself
+   should treat a missing category as declined, or read ``window.lfsConsent`` or the event ``lfs:consent-changed``,
+   which still carry both categories. Templates, ids, the classes ``lcc-*`` and the tag ``{% cookie_banner %}`` are
+   unchanged.
+
 Upgrading from 1.18.2 to 1.18.3
 ===============================
 

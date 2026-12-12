@@ -116,7 +116,9 @@ def test_accept_all_leaves_a_category_nothing_needs_declined(analytics_only_page
     expect(page.locator(BANNER)).not_to_have_class(SHOWN)
     stored = consent_cookie(page)
     assert stored is not None
-    assert (stored["analytics"], stored["advertising"]) == (True, False)
+    # No decision is stored for advertising, which was not offered: the banner asks for it once the shop offers it.
+    assert stored["analytics"] is True
+    assert "advertising" not in stored
 
 
 def test_accept_all_accepts_every_offered_category_without_the_settings_dialog(
@@ -228,3 +230,109 @@ def test_tab_stays_in_the_settings_and_escape_returns_to_the_footer_link(consent
     stored = consent_cookie(page)
     assert stored is not None
     assert (stored["analytics"], stored["advertising"]) == (True, True)
+
+
+def store_choice(page: Page, value: str) -> None:
+    """Give the visitor a stored cookie ``cookie-consent`` with ``value``, as an earlier visit (or version) left it."""
+    page.context.add_cookies([{"name": "cookie-consent", "value": value, "url": page.url}])
+
+
+def test_visitor_is_asked_again_for_a_category_the_shop_offers_later(analytics_only_page: Page, settings) -> None:
+    """The stored choice counts only for the categories offered when the visitor decided: a category added later
+    brings the banner back, with the earlier decision kept in the dialog and announced meanwhile."""
+    page = analytics_only_page
+    page.add_init_script(LISTEN)
+    page.goto("/")
+    page.get_by_role("button", name="Accept all").click()
+    expect(page.locator(BANNER)).not_to_have_class(SHOWN)
+
+    settings.LFS_COOKIE_CONSENT = True  # the shop now also offers advertising
+    page.reload()
+
+    expect(page.locator(BANNER)).to_have_class(SHOWN)
+    assert page.evaluate("window.consentEvents") == [
+        {"necessary": True, "analytics": True, "advertising": False, "timestamp": consent_cookie(page)["timestamp"]}
+    ]
+    page.get_by_role("button", name="Settings").click()
+    expect(page.get_by_role("switch", name="Analytics and statistics")).to_be_checked()
+    expect(page.get_by_role("switch", name="Advertising and marketing")).not_to_be_checked()
+
+    page.get_by_role("switch", name="Advertising and marketing").click()
+    page.get_by_role("button", name="Save selection").click()
+    page.reload()
+
+    expect(page.locator(BANNER)).not_to_have_class(SHOWN)
+    stored = consent_cookie(page)
+    assert stored is not None
+    assert (stored["analytics"], stored["advertising"]) == (True, True)
+
+
+def test_choice_stored_by_an_earlier_version_still_counts(consent_page: Page) -> None:
+    """Guard for the update: the cookie of earlier versions names a decision for both categories, so a visitor of a
+    shop whose offer has not changed is not asked again."""
+    page = consent_page
+    page.goto("/")
+    store_choice(page, '{"necessary":true,"analytics":true,"advertising":false,"timestamp":1765000000000}')
+
+    page.reload()
+
+    expect(page.locator(BANNER)).not_to_have_class(SHOWN)
+    assert page.evaluate("window.consentEvents") == [
+        {"necessary": True, "analytics": True, "advertising": False, "timestamp": 1765000000000}
+    ]
+
+
+def test_script_loaded_late_reads_the_stored_choice(consent_page: Page) -> None:
+    """A script that starts listening after the page has loaded (async, injected by a tag manager) missed the event,
+    and reads the choice from window.lfsConsent instead."""
+    page = consent_page
+    page.goto("/")
+    page.get_by_role("button", name="Settings").click()
+    page.get_by_role("switch", name="Analytics and statistics").click()
+    page.get_by_role("button", name="Save selection").click()
+    stored = consent_cookie(page)
+    assert page.evaluate("window.lfsConsent") == stored
+
+    page.reload()
+    page.wait_for_load_state("load")
+
+    assert page.evaluate("window.lfsConsent") == stored
+    assert page.evaluate("window.consentEvents") == [stored]
+
+
+def test_no_choice_reads_as_null(consent_page: Page) -> None:
+    page = consent_page
+    page.goto("/")
+    expect(page.locator(BANNER)).to_have_class(SHOWN)
+
+    assert page.evaluate("window.lfsConsent === null")
+
+
+@pytest.mark.parametrize("value", ["1", "{broken", '{"analytics":"yes","advertising":false}'])
+def test_unreadable_choice_is_reported_and_asked_again(consent_page: Page, value: str) -> None:
+    page = consent_page
+    page.goto("/")
+    store_choice(page, value)
+    errors: list[str] = []
+    page.on("console", lambda message: message.type == "error" and errors.append(message.text))
+
+    page.reload()
+
+    expect(page.locator(BANNER)).to_have_class(SHOWN)
+    assert page.evaluate("window.consentEvents") == []
+    assert any("cookie-consent" in error for error in errors)
+
+
+def test_cancel_discards_switches_a_first_time_visitor_clicked(consent_page: Page) -> None:
+    page = consent_page
+    page.goto("/")
+    page.get_by_role("button", name="Settings").click()
+    analytics = page.get_by_role("switch", name="Analytics and statistics")
+    analytics.click()
+    expect(analytics).to_be_checked()
+
+    page.get_by_role("button", name="Cancel").click()
+    page.get_by_role("button", name="Settings").click()
+
+    expect(analytics).not_to_be_checked()
+    assert consent_cookie(page) is None
