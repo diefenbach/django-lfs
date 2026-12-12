@@ -157,6 +157,8 @@ Upgrading from 1.14.0 to 1.15.0
    days. ``migrate`` adds both fields to the shop. To send the due mails every day, add ``lfs_send_rating_mails`` to
    your cron jobs (:ref:`management_commands`). Code that calls ``lfs.marketing.utils.get_orders(days=...)`` passes
    the shop instead (or nothing for the default shop): the days come from the shop now.
+#. ``lfs_send_rating_mails`` no longer sends a copy of each rating mail to the shop's notification addresses. If your
+   cron job relied on the copy, add ``--bcc`` to it.
 #. A theme that overrides templates of the default theme: ``#content`` now has a top padding of 24 pixels, and the
    default templates of the category, login, thank-you, review and PayPal pages lost their own top margin; a theme
    whose templates still add one gets a larger gap. ``lfs/shipping/shipping_tag.html`` shows the delivery flags with
