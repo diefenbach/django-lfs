@@ -10,6 +10,11 @@ changes is in the :doc:`release_notes`.
 Upgrading from 1.18.3 to 1.18.4
 ===============================
 
+#. The cookie ``cookie-consent`` stores a decision only for the categories the shop offered when the visitor chose:
+   in a shop that offers only analytics, a new choice has no key ``advertising``. Code that reads the cookie itself
+   should treat a missing category as declined, or read ``window.lfsConsent`` or the event ``lfs:consent-changed``,
+   which still carry both categories. Templates, ids, the classes ``lcc-*`` and the tag ``{% cookie_banner %}`` are
+   unchanged.
 #. A theme that overrides ``lfs/base.html`` but keeps the default theme's scripts should add
    ``data-request-error="{% trans 'The request failed. Please try again.' %}"`` to its ``<body>``: the scripts show
    this text when a request fails. Without it they show nothing, as before.

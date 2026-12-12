@@ -26,6 +26,13 @@ category nothing declares stays declined. The tag ``{% cookie_banner %}`` render
 ``<script type="application/json" id="lcc-categories">``, which the script reads, so "Accept all" does not depend on
 which switches the shop's banner or dialog template shows.
 
+The cookie stores a decision for each category that was offered when the visitor chose. When the shop offers a
+category later (an add-on that declares an advertising provider is installed, say), the banner appears again for
+visitors who have no decision on it; the dialog shows their earlier decisions, which stay in force until they choose
+again. A visitor whose categories are unchanged is not asked again. A cookie stored by LFS 1.18.3 or older names a
+decision for both categories, so it counts as complete. A cookie the script cannot read is reported on the browser
+console, and the banner asks again.
+
 The default theme includes the banner, the dialog, their stylesheet and script, and the link "Cookie settings" in the
 footer by itself.
 
@@ -53,19 +60,37 @@ Wiring a provider to the consent
 ================================
 
 The banner's script fires ``lfs:consent-changed`` on ``document`` when the visitor saves a choice, and on every page
-load when a choice is stored. ``event.detail`` holds the stored choice:
+load when a choice is stored (on ``DOMContentLoaded``). Before it fires, the script sets ``window.lfsConsent`` to the
+same values (read-only); it is ``null`` while the visitor has not chosen, and ``undefined`` before the script has run.
+``event.detail`` and ``window.lfsConsent`` hold the stored choice:
 
 =============== ======== ==========================================================
 Field           Type     Meaning
 =============== ======== ==========================================================
 ``necessary``   boolean  Always ``true``
-``analytics``   boolean  Consent to analytics
-``advertising`` boolean  Consent to advertising
+``analytics``   boolean  Consent to analytics (``false`` without a decision)
+``advertising`` boolean  Consent to advertising (``false`` without a decision)
 ``timestamp``   number   When the choice was made, in milliseconds (``Date.now()``)
 =============== ======== ==========================================================
 
-Load your script after ``lfs_cookie_consent/lfs_cookie_consent.js`` (``defer`` on both keeps the order), so it
-listens before the first event. Matomo, for example, starts tracking only with consent:
+A script that may start after the page has loaded (``async``, injected by a tag manager, loaded with htmx) misses the
+event of the page load. It reads ``window.lfsConsent`` first and then listens for changes; as both happen in the same
+step, no change is lost:
+
+.. code-block:: javascript
+
+    function applyConsent(consent) {
+      // switch the provider on or off
+    }
+    if (window.lfsConsent) {
+      applyConsent(window.lfsConsent);
+    }
+    document.addEventListener("lfs:consent-changed", function (event) {
+      applyConsent(event.detail);
+    });
+
+A script loaded after ``lfs_cookie_consent/lfs_cookie_consent.js`` with ``defer`` on both listens before the first
+event and needs only the listener. Matomo, for example, starts tracking only with consent:
 
 .. code-block:: html
 
