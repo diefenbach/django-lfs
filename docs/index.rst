@@ -111,6 +111,7 @@ information for developers.
 
    developer/api.rst
    developer/settings.rst
+   developer/cookie_consent.rst
    developer/management_commands.rst
    developer/signals.rst
 

@@ -22,5 +22,4 @@ uses the template tags named on each page.
    bulk_prices.rst
    samples.rst
    carousel.rst
-   cookie_consent.rst
    gtm.rst

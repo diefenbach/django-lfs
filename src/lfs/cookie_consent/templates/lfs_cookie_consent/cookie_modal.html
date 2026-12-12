@@ -1,0 +1,10 @@
+{% load i18n %}<div id="lcc-cookie-modal" class="lcc-cookie-modal" role="dialog" aria-modal="true" aria-labelledby="lcc-modal-title">
+    <div class="lcc-modal-content">
+        <h2 id="lcc-modal-title">{% trans "Cookie settings" %}</h2>
+        {% include "lfs_cookie_consent/cookie_categories.html" %}
+        <div class="lcc-modal-buttons">
+            <button type="button" id="lcc-save-settings" class="lcc-cookie-btn lcc-btn-accept">{% trans "Save selection" %}</button>
+            <button type="button" id="lcc-close-modal" class="lcc-cookie-btn lcc-btn-decline">{% trans "Cancel" %}</button>
+        </div>
+    </div>
+</div>
