@@ -8,8 +8,8 @@ Added
 
 * Sandbox for developers: a clone of django-lfs runs a shop with demo data. ``bin/setup`` creates the SQLite database
   in ``sandbox/``, the shop (``lfs_init``), the demo data (``lfs_seed``) and the user ``admin`` (password ``admin``);
-  ``bin/run`` starts it on http://127.0.0.1:8042/. Add-ons join through ``SANDBOX_APPS``. The sandbox is only in the
-  repository, not in the package.
+  ``bin/run`` starts it on http://127.0.0.1:8042/. ``bin/setup --empty`` leaves out the demo data. Add-ons join
+  through ``SANDBOX_APPS``. The sandbox is only in the repository, not in the package.
 * ``lfs.settings`` provides the Django settings every LFS project needs as named constants
   (``LFS_AUTHENTICATION_BACKENDS``, ``LFS_CONTEXT_PROCESSORS``, ``LFS_STATICFILES_FINDERS``,
   ``LFS_DEFAULT_AUTO_FIELD``, ``LFS_CRISPY_ALLOWED_TEMPLATE_PACKS``, ``LFS_CRISPY_TEMPLATE_PACK``,
