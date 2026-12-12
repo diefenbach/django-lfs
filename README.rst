@@ -146,7 +146,7 @@ with ``bin/test-e2e``; ``bin/test`` runs all other tests.
 Related packages
 ================
 
-The default theme is part of django-lfs (``lfs/theme``). Add-ons live in their own repositories:
+The default theme is part of django-lfs (``src/lfs/theme``). Add-ons live in their own repositories:
 
 * `lfs-starter <https://github.com/diefenbach/lfs-starter>`_: a new shop, ready to run
 * `lfs-paypal <https://github.com/diefenbach/lfs-paypal>`_ and
@@ -183,7 +183,7 @@ listed in `CREDITS.txt <CREDITS.txt>`_, the changes of each release in
 `HISTORY.txt <HISTORY.txt>`_.
 
 The management interface bundles third-party libraries in
-``lfs/manage/static/lfs/manage/vendor/``:
+``src/lfs/manage/static/lfs/manage/vendor/``:
 
 * TinyMCE: GPL-2.0-or-later (``tinymce/license.md``); LFS configures it with
   ``license_key: 'gpl'``. A shop that distributes LFS with TinyMCE must follow
