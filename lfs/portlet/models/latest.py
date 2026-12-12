@@ -34,7 +34,7 @@ class LatestPortlet(Portlet):
         request = context.get("request")
 
         latest_products = []
-        products = Product.objects.filter(active=True).exclude(sub_type=VARIANT).prefetch_related("images")
+        products = Product.objects.filter(Product.active_q()).exclude(sub_type=VARIANT).prefetch_related("images")
         if self.current_category:
             products = products.filter(categories__in=current_category_with_children(context)).distinct()
         products = products.order_by("-creation_date")[: self.limit]

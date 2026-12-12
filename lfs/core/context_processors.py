@@ -19,7 +19,8 @@ def _docs_url() -> str:
 
 
 def main(request: HttpRequest) -> dict[str, object]:
-    """Add the shop, the cart, and LFS_DOCS to every template context, and the canonical URL on some shop pages."""
+    """Add the shop, the cart, LFS_DOCS and the switches of the footer's GitHub links to every template context, and the
+    canonical URL on some shop pages."""
     shop = get_default_shop(request)
     cart = get_cart(request)
     context = {
@@ -27,6 +28,8 @@ def main(request: HttpRequest) -> dict[str, object]:
         "CART": cart,
         "ANON_ONLY": shop.checkout_type == CHECKOUT_TYPE_ANON,
         "LFS_DOCS": _docs_url(),
+        "LFS_SHOW_GITHUB_STAR": lfs_setting("LFS_SHOW_GITHUB_STAR"),
+        "LFS_SHOW_BUG_REPORT_LINK": lfs_setting("LFS_SHOW_BUG_REPORT_LINK"),
     }
     match = request.resolver_match
     if match and match.url_name in {"lfs_shop_view", "lfs_page_view", "lfs_pages", "lfs_contact_form"}:

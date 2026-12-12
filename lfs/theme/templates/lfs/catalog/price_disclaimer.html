@@ -1,0 +1,6 @@
+{% load i18n %}{# The VAT note below a price in product lists; links to the shop's page with the shipping costs, if it has one. The link lies above a card's stretched-link, which covers the whole card. #}
+<div class="price-disclaimer">
+    {% with page=SHOP.shipping_costs_page %}
+        {% if page %}<a class="position-relative z-2" target="_blank" rel="nofollow" href="{{ page.get_absolute_url }}">{% endif %}{% if product.price_includes_tax %}{% trans '*inc. VAT' %}{% else %}{% trans '*exc. VAT' %}{% endif %}{% if page %}</a>{% endif %}
+    {% endwith %}
+</div>

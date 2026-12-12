@@ -1,0 +1,11 @@
+@use "colors" as *;
+
+.shop {
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .first-heading {
+            font-size: 1.5rem;
+        }
+        
+    }
+}

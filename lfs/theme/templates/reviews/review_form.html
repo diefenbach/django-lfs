@@ -35,9 +35,9 @@
                             </button>
                         {% endfor %}
                     </div>
-                    {% for error in form.score.errors %}
-                        <div class="text-danger small">{{ error }}</div>
-                    {% endfor %}
+                    {% if form.score.errors %}
+                        <div class="text-danger small">{% trans "Please choose a score." %}</div>
+                    {% endif %}
                 </div>
 
                 {# The name is shown with the review; logged-in customers often have no name on their account. #}

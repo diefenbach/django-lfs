@@ -28,7 +28,8 @@ Entry = Topseller | FeaturedProduct | ProductAccessories
 
 def by_shown_name(products: QuerySet[Product]) -> QuerySet[Product]:
     """Order products by the name the shop shows (``Product.get_name``): a variant that takes its parent's name is
-    sorted by it, so it stands right after its parent, followed by the other variants in their position."""
+    sorted by it, so it stands right after its parent, followed by the other variants in their position. Whether a
+    product with variants has an active variant is annotated, so that ``Product.is_active`` needs no query per row."""
     parent_name = Coalesce(F("parent__name"), Value(""))
     shown_name = Case(
         When(sub_type=VARIANT, active_name=False, parent__isnull=False, then=F("parent__name")),
@@ -38,7 +39,7 @@ def by_shown_name(products: QuerySet[Product]) -> QuerySet[Product]:
     variant = Case(When(sub_type=VARIANT, then=Value(1)), default=Value(0))
     return (
         products.select_related("parent")
-        .annotate(shown_name=shown_name, is_variant_row=variant)
+        .annotate(shown_name=shown_name, is_variant_row=variant, has_an_active_variant=Product.active_variant_exists())
         .order_by("shown_name", "is_variant_row", "variant_position", "pk")
     )
 

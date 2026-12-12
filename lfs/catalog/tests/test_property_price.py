@@ -17,7 +17,7 @@ class PropertyPriceTestCase(TestCase):
         self.group = PropertyGroup.objects.create(name="Options")
         self.prop = Property.objects.create(name="Wood", type=PROPERTY_SELECT_FIELD, add_price=True)
         self.oak = PropertyOption.objects.create(property=self.prop, name="Oak", price=25)
-        self.url = reverse("lfs_calculate_price", kwargs={"id": self.product.id})
+        self.url = reverse("lfs_calculate_price", kwargs={"product_id": self.product.id})
 
     def price(self, data: dict[str, str]) -> str:
         """Post ``data`` to the price calculation and return the shown price."""

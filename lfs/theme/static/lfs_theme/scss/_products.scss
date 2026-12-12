@@ -1,0 +1,1087 @@
+@use "breakpoints" as *;
+@use "colors" as *;
+
+// The product page: images, buy box, variants, accessories, configurable products; the tabs are in _tabs.scss.
+
+// Product page (.pid = product inline default): images, prices, properties, variants, accessories, and the
+// bulk prices and samples of their add-ons; then the tabs below the product.
+.pid {
+  // No top padding of its own: #content (_base.scss) spaces every page alike.
+
+  // The size of every page's h1 (Bootstrap: 28 px on phones up to 40 px), no longer a fixed 32 px of its own.
+  .product-title {
+    padding-bottom: 8px;
+  }
+
+  // Image and price box framed like the product cards and the filter portlet.
+  .main-image {
+    border: 1px solid $theme-border;
+    border-radius: 0.5rem;
+    background-color: white;
+    padding: 10px;
+    height: 400px;
+  }
+
+  // width/height attributes only give the aspect ratio; auto keeps the image within the box, also when
+  // product.js swaps in another image with a different ratio.
+  .main-image img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  .sub-images {
+    padding-bottom: 5px;
+  }
+
+  .sub-images img {
+    border: 1px solid $theme-border;
+    border-radius: 0.35rem;
+    padding: 10px;
+    height: 60px;
+    margin-top: 5px;
+  }
+
+  .sub-images a {
+    text-decoration: none;
+  }
+
+  // Phones: the thumbnails are one smaller row that scrolls sideways instead of wrapping into several.
+  @include down(md) {
+    .sub-images {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-top: 6px;
+      scrollbar-width: none;
+    }
+
+    .sub-images a {
+      flex: 0 0 auto;
+    }
+
+    .sub-images img {
+      height: 48px;
+      width: auto;
+      padding: 6px;
+      margin-top: 0;
+    }
+  }
+
+  .product-box {
+    border: 1px solid $theme-border;
+    border-radius: 0.5rem;
+    background-color: $theme-surface;
+    padding: 24px;
+  }
+
+  // After a variant change the box glows briefly in the accent colour, so the eye finds the new price.
+  .product-box.variant-changed {
+    animation: variant-changed 1.2s ease-out;
+  }
+
+  // Delivery time: a small flag in the success colour, with a notched end.
+  .deliverable {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 20px 3px 10px;
+    border-radius: 3px 0 0 3px;
+    background-color: $theme-success;
+    color: white;
+    font-weight: 600;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 50%, 100% 100%, 0 100%);
+  }
+
+  // Top line of the box: delivery status left, flags (sale) right, at the box's right edge and one
+  // below the other.
+  // On a phone the flags move below the delivery status when both do not fit on one line.
+  .product-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px 12px;
+    margin-bottom: 8px;
+
+    // The delivery flag hangs from the box's left edge, as the other flags from its right edge.
+    .shipping-information {
+      margin-left: -24px;
+      padding-bottom: 0;
+    }
+
+    .deliverable,
+    .not-deliverable-badge {
+      border-radius: 0;
+    }
+  }
+
+  .product-status-end {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    margin-left: auto;
+  }
+
+  .product-flags {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    margin-right: -24px;
+  }
+
+  .product-flags + * {
+    margin-top: 6px;
+  }
+
+  // A step below the body text, so that the flags do not compete with name and price.
+  .product-flag,
+  .deliverable,
+  .not-deliverable-badge {
+    white-space: nowrap;
+    font-size: 0.875rem;
+  }
+
+  .product-flag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px 3px 20px;
+    background-color: $theme-success;
+    color: white;
+    font-weight: 600;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 10px 50%);
+
+    &.sale-flag {
+      background-color: $theme-danger;
+    }
+  }
+
+  // Not deliverable: the delivery-time flag in the danger colour, as the box then has no quantity field and no
+  // cart button.
+  .not-deliverable-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 20px 3px 10px;
+    border-radius: 3px 0 0 3px;
+    background-color: $theme-danger;
+    color: white;
+    font-weight: 600;
+    white-space: nowrap;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 50%, 100% 100%, 0 100%);
+  }
+
+  // In place of quantity field and cart button.
+  .not-deliverable-hint {
+    margin: 24px 0 0;
+    text-align: right;
+    font-weight: 600;
+  }
+
+  // Back-in-stock form (lfs/catalog/back_in_stock/form.html), in place of quantity field and cart button: across the
+  // product box, field and button in one row, a small label with a bell and only a small privacy link.
+  .back-in-stock {
+    margin: 24px 0 0;
+    padding: 16px;
+    border: 1px solid $theme-border;
+    border-radius: 6px;
+    background-color: white;
+
+    .not-deliverable-hint + & {
+      margin-top: 12px;
+    }
+  }
+
+  .back-in-stock-label {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+
+    .bi {
+      color: $theme-primary-on-sand;
+    }
+  }
+
+  .back-in-stock-row {
+    display: flex;
+    gap: 8px;
+
+    .form-control {
+      min-width: 0;
+      padding: 10px 14px;
+    }
+
+    .btn {
+      padding: 10px 14px;
+      white-space: nowrap;
+    }
+  }
+
+  .back-in-stock-answer {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 8px 0 0;
+    font-weight: 600;
+
+    &[hidden] {
+      display: none;
+    }
+
+    // Alone in the box after a successful subscribe.
+    &:first-child {
+      margin-top: 0;
+    }
+
+    .bi-check-circle-fill {
+      color: $theme-success;
+    }
+
+    &.is-error {
+      color: $theme-danger;
+    }
+  }
+
+  .back-in-stock-privacy {
+    margin: 6px 0 0;
+    font-size: 0.8rem;
+    text-align: right;
+
+    a {
+      color: $theme-muted;
+    }
+  }
+
+  .not-deliverable {
+    color: $theme-danger;
+    font-size: 0.8em;
+  }
+
+  .standard-price {
+    font-weight: bold;
+    font-size: 2em;
+    line-height: 1.1; // keeps the unit below close to the amount
+  }
+
+  .for-sale-standard-price {
+    text-decoration: line-through;
+    padding-bottom: 0;
+    margin-bottom: 0;
+  }
+
+  .for-sale-price {
+    margin-bottom: 0;
+  }
+
+  .for-sale-price-value {
+    font-weight: bold;
+    font-size: 2em;
+    line-height: 1.1;
+  }
+
+  // The unit (and the base price) small on a line of its own below the amount ("pro Stück"), on every product the same; within the large
+  // line it read like part of the price.
+  .price-unit,
+  .prices .base-price {
+    display: block;
+    color: $theme-muted;
+    font-size: 0.9rem;
+    font-weight: 400;
+    line-height: 1.3;
+  }
+
+  .price-disclaimer {
+    font-size: 10px;
+    margin-top: 5px;
+  }
+
+  .price-disclaimer div,
+  .price-disclaimer a {
+    color: $theme-muted;
+    text-decoration: none;
+  }
+
+  .price-disclaimer a:hover {
+    text-decoration: underline;
+  }
+
+  .product-weight {
+    font-size: 0.8em;
+  }
+
+  .product-properties {
+    padding-top: 10px;
+  }
+
+  .properties-list {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.2rem 1rem;
+    align-items: center;
+  }
+
+  // Configurable properties: a framed list like the variant list, label on the left, the fields as wide as the box.
+  .cp-properties {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: 1rem;
+    row-gap: 0.6rem;
+    align-items: start;
+    padding: 14px 16px;
+    border: 1px solid $theme-border;
+    border-radius: 0.5rem;
+    background-color: white;
+  }
+
+  .cp-properties .property-row {
+    display: contents;
+  }
+
+  .property-label {
+    white-space: nowrap;
+  }
+
+  // Level with the text inside the field next to it.
+  .cp-properties .property-label {
+    padding-top: 0.45rem;
+    font-weight: 500;
+  }
+
+  .property-range-hint {
+    margin-top: 0.2rem;
+    font-size: 0.8125rem;
+    color: $theme-muted;
+  }
+
+  .property-error {
+    margin-top: 0.2rem;
+    font-size: 0.875em;
+    line-height: 1.3;
+    color: $theme-danger;
+  }
+
+  .property-error[hidden] {
+    display: none;
+  }
+
+  .shipping-information {
+    padding-bottom: 10px;
+  }
+
+  .variants-title {
+    padding-top: 20px;
+    font-size: 1.2em;
+  }
+
+  // Properties all variants share, once above the list.
+  .variant-shared {
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+  }
+
+  // Variant list: one row per variant, its values with their titles wrapping as needed, the price on the right.
+  .variant-list {
+    border: 1px solid $theme-border;
+    border-radius: 0.5rem;
+    background-color: white;
+    overflow: hidden;
+    container-type: inline-size;
+  }
+
+  .variant-head {
+    display: none;
+  }
+
+  // The radio stays in the DOM (keyboard, screen readers, product.js) but is hidden; the row shows the choice.
+  .variant-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 9px 12px 9px 16px;
+    border-top: 1px solid $theme-border;
+    cursor: pointer;
+
+    &:first-of-type {
+      border-top: 0;
+    }
+
+    &:hover {
+      background-color: $theme-surface;
+    }
+
+    // Selected: a bar in the accent colour on the left and a tint.
+    &:has(input:checked) {
+      background-color: mix($theme-primary, white, 22%);
+      box-shadow: inset 5px 0 0 $theme-primary;
+      font-weight: 600;
+    }
+
+    &:has(input:focus-visible) {
+      outline: 2px solid $theme-primary-on-sand;
+      outline-offset: -2px;
+    }
+  }
+
+  .variant-values {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+  }
+
+  // Title above value, so a wrapping row never parts the two.
+  .variant-value {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+
+  // A variant's own name, where it differs from the product's: a line of its own below the values.
+  .variant-name {
+    flex-basis: 100%;
+  }
+
+  .variant-row small,
+  .variant-head {
+    color: $theme-muted;
+    font-size: 0.75rem;
+    font-weight: 400;
+  }
+
+  // Select fields: an option that leads to a variant which is not deliverable (lfs_theme_tags.undeliverable_options).
+  select.property option.is-not-deliverable {
+    color: $theme-muted;
+  }
+
+  // A variant that is not deliverable: muted, with a note at its price, so customers see it before they choose it.
+  .variant-row.is-not-deliverable {
+    color: $theme-muted;
+
+    .for-sale-standard-price {
+      color: inherit;
+    }
+  }
+
+  .variant-row .variant-not-deliverable {
+    display: block;
+    color: $theme-danger;
+    font-weight: 600;
+  }
+
+  // Amount and unit each stay whole; in the table the unit may go below the amount when the box is narrow.
+  .variant-price {
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  // In a narrow box (phones) the price goes below the values, which then keep the row's width.
+  @container (max-width: 420px) {
+    .variant-list:not(.as-table) .variant-row {
+      flex-wrap: wrap;
+    }
+
+    .variant-list:not(.as-table) .variant-price {
+      flex-basis: 100%;
+      text-align: left;
+    }
+  }
+
+  // When the columns fit (product.js measures it), the rows line up as a table under one row of titles.
+  .variant-list.as-table {
+    display: grid;
+    grid-template-columns: repeat(var(--variant-columns), auto) 1fr;
+
+    .variant-head,
+    .variant-row {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+      column-gap: 12px;
+      align-items: center;
+    }
+
+    .variant-price {
+      white-space: normal;
+
+      .variant-amount,
+      small {
+        white-space: nowrap;
+      }
+    }
+
+    .variant-head {
+      padding: 8px 12px;
+      border-bottom: 1px solid $theme-border;
+
+      span:last-child {
+        text-align: right;
+      }
+    }
+
+    .variant-row:first-of-type {
+      border-top: 0;
+    }
+
+    .variant-values {
+      display: contents;
+    }
+
+    .variant-value {
+      white-space: nowrap;
+
+      small {
+        display: none;
+      }
+    }
+
+    // Below the values, across their columns; the price stays in the first line.
+    .variant-row:has(.variant-name) {
+      row-gap: 2px;
+    }
+
+    .variant-name {
+      grid-row: 2;
+      grid-column: 1 / -2;
+    }
+  }
+
+  button.product-sample {
+    width: 194px;
+    padding: 10px;
+  }
+
+  .product-samples {
+    margin-top: 24px;
+  }
+
+  // Several samples: the list to choose from, above the button.
+  .sample-list {
+    min-width: 0;
+    margin: 0 0 10px;
+    padding: 0;
+  }
+
+  // Bulk prices: one line with the lowest price that opens the price steps below it, in the box like the variant list.
+  .bulk-prices {
+    margin: 12px 0;
+
+    // On a phone the steps scroll sideways instead of widening the box.
+    .collapse {
+      overflow-x: auto;
+    }
+  }
+
+  .bulk-prices-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid $theme-border;
+    border-radius: 0.5rem;
+    background-color: white;
+    color: $theme-dark;
+    text-align: left;
+
+    &:hover {
+      background-color: $theme-surface;
+    }
+
+    > .bi-tags {
+      color: $theme-primary;
+    }
+
+    > .bi-chevron-down {
+      margin-left: auto;
+      transition: transform 0.2s;
+    }
+
+    &[aria-expanded="true"] {
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+
+      > .bi-chevron-down {
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  .bulk-prices-steps {
+    width: 100%;
+    margin: 0;
+    border: 1px solid $theme-border;
+    border-top: 0;
+    border-radius: 0 0 0.5rem 0.5rem;
+    border-collapse: separate;
+    border-spacing: 0;
+    background-color: white;
+    font-size: 0.9rem;
+
+    th,
+    td {
+      padding: 6px 12px;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    th:first-child,
+    td:first-child {
+      text-align: left;
+    }
+
+    // The row under the pointer, as in the variant list.
+    tbody tr:hover {
+      background-color: $theme-surface;
+    }
+
+    th {
+      color: $theme-muted;
+      font-size: 0.75rem;
+      font-weight: 400;
+      border-bottom: 1px solid $theme-border;
+    }
+
+    td {
+      border-top: 1px solid $theme-border;
+    }
+
+    tr:first-child td {
+      border-top: 0;
+    }
+
+    .bulk-prices-discount {
+      color: $theme-success;
+    }
+  }
+
+  // As wide as the box, so the selects end flush with the price and the cart button.
+  .variants select {
+    width: 100%;
+  }
+
+  .product-tabs {
+    padding-top: 20px;
+  }
+
+  .tab-content {
+    padding-top: 20px;
+  }
+
+  .tab-content-title {
+    padding-bottom: 10px;
+  }
+
+  // Accessories: one row per accessory like the variant list; a click on the row checks it, one on the name opens
+  // the accessory.
+  .accessories-hint {
+    color: $theme-muted;
+    font-size: 0.9rem;
+  }
+
+  .accessory-list {
+    border: 1px solid $theme-border;
+    border-radius: 0.5rem;
+    background-color: white;
+    overflow: hidden;
+  }
+
+  .accessory-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 8px 12px;
+    border-top: 1px solid $theme-border;
+    cursor: pointer;
+
+    &:first-child {
+      border-top: 0;
+    }
+
+    &:hover {
+      background-color: $theme-surface;
+    }
+
+    &:has(input:checked) {
+      background-color: color-mix(in srgb, $theme-border 45%, white);
+      font-weight: 600;
+    }
+
+    input[type="checkbox"] {
+      flex: 0 0 auto;
+      margin: 0;
+    }
+  }
+
+  .accessory-image {
+    flex: 0 0 44px;
+    height: 44px;
+    border: 1px solid $theme-border;
+    border-radius: 0.35rem;
+    padding: 2px;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  .accessory-name {
+    flex: 1;
+    min-width: 0;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+
+      &:hover {
+        color: $theme-primary-on-sand;
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .accessory-price {
+    white-space: nowrap;
+    text-align: right;
+
+    small {
+      color: $theme-muted;
+      font-weight: 400;
+    }
+  }
+
+  // Attachments: one row per file like the accessory list; the whole row opens the file.
+  .attachment-list {
+    border: 1px solid $theme-border;
+    border-radius: 0.5rem;
+    background-color: white;
+    overflow: hidden;
+  }
+
+  .attachment-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-top: 1px solid $theme-border;
+    color: $theme-dark;
+    text-decoration: none;
+
+    &:first-child {
+      border-top: 0;
+    }
+
+    &:hover {
+      background-color: $theme-surface;
+
+      .attachment-title {
+        color: $theme-primary-on-sand;
+        text-decoration: underline;
+      }
+    }
+
+    > .bi {
+      flex: 0 0 auto;
+      font-size: 1.5rem;
+      color: $theme-primary;
+    }
+  }
+
+  .attachment-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow-wrap: anywhere;
+
+    small {
+      color: $theme-muted;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    .product-samples-popup {
+      display: block;
+      transition: 0.5s;
+      position: fixed;
+      top: 0;
+      left: -550px;
+      height: 100vh;
+      width: 90%;
+      background-color: $theme-surface;
+      border: 1px solid $theme-border;
+      box-shadow: $theme-popup-shadow;
+      z-index: 1000;
+    }
+
+    .product-samples-popup.active {
+      left: 0;
+    }
+
+    .popup-close {
+      display: flex;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    .product-info {
+      padding-top: 20px;
+    }
+  }
+}
+
+.main-image img,
+.product-image img,
+.static-block img {
+  max-width: 100%;
+  height: auto;
+}
+
+@keyframes variant-changed {
+  from {
+    box-shadow: 0 0 0 4px color-mix(in srgb, #{$theme-primary} 45%, transparent);
+  }
+
+  to {
+    box-shadow: 0 0 0 4px transparent;
+  }
+}
+
+// The unit beside the quantity is a label, not a button: in the tone of the card bands, not in the button green.
+.product-unit {
+  background-color: $portlet-band;
+  border-color: $theme-border;
+  color: $theme-dark;
+}
+
+// Quantity, unit and cart button on one line, also on a phone.
+.buy-row .product-quantity {
+  flex: 0 0 auto;
+
+  .input-group {
+    flex-wrap: nowrap;
+  }
+
+  .form-control {
+    flex: 0 0 4rem;
+  }
+}
+
+// Phones: the row was wider than the box from about 400 px down and stuck out on the left. Quantity and unit get
+// narrower, the button takes the rest; the icon goes below 400 px, and on the narrowest phones the button drops
+// below the quantity instead of overflowing.
+@include down(sm) {
+  .buy-row {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    .product-quantity .form-control {
+      flex-basis: 3.25rem;
+    }
+
+    .product-quantity .form-control,
+    .product-unit {
+      padding-inline: 0.5rem;
+    }
+
+    .button-cart {
+      flex: 1 1 auto;
+      margin-left: 0 !important; // the template's ms-2; the gap spaces the two now
+    }
+  }
+}
+
+@media (max-width: 399.98px) {
+  .buy-row .button-cart .bi,
+  .buy-bar-button .bi {
+    display: none;
+  }
+}
+
+// Accessories in the buy box, folded behind "Passendes Zubehör (n)" so a long list does not push the cart button
+// down; open, the rows sit above the quantity and the button they go into the cart with.
+.pid .buy-accessories {
+  margin-top: 1.25rem;
+  border: 1px solid $theme-border;
+  border-radius: 0.5rem;
+  background-color: transparent; // quiet while closed; the list gets white once opened
+
+  &[open] {
+    background-color: white;
+  }
+
+  > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    color: $theme-dark;
+    font-size: 0.95rem;
+    font-weight: 400;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: "";
+      width: 0.5rem;
+      height: 0.5rem;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      transform: rotate(45deg);
+      transition: transform 0.15s ease;
+    }
+  }
+
+  &[open] > summary {
+    border-bottom: 1px solid $theme-border;
+
+    &::after {
+      transform: rotate(-135deg);
+    }
+  }
+
+  .accessories-hint {
+    margin: 8px 12px;
+  }
+
+  .accessory-list {
+    border: 0;
+    border-top: 1px solid $theme-border;
+    border-radius: 0 0 0.5rem 0.5rem;
+  }
+}
+
+// Phones: the price goes below the name, indented like it; beside it the names broke inside their words.
+@media (max-width: 575.98px) {
+  .pid .accessory-row {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+
+  .pid .accessory-price {
+    flex: 1 0 100%;
+    padding-left: calc(1em + 44px + 24px); // checkbox, image and the two gaps before the name
+    text-align: left;
+  }
+}
+// Short description and price side by side in the buy box: the facts on the left, the price on the right. Below sm
+// the description stands above the price.
+.pid .buy-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 8px 24px;
+
+  .product-price {
+    flex: 0 0 auto;
+    margin-left: auto;
+  }
+}
+
+.pid .buy-short-description {
+  flex: 1 1 260px;
+  max-width: 60ch;
+  padding-top: 6px;
+  color: $theme-muted; // supporting information, quiet like the unit below the price
+  font-size: 0.875rem;
+  line-height: 1.45;
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Phones: the bar with price and cart button at the bottom while the buy box is out of view (product.js). The page
+// gets room below, so the bar covers no content.
+.buy-bar {
+  display: none;
+}
+
+@include down(md) {
+  .buy-bar:not([hidden]) {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 1040;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background-color: white;
+    border-top: 1px solid $theme-border;
+    box-shadow: 0 -4px 16px -8px rgba($theme-dark, 0.25);
+  }
+
+  .buy-bar-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .buy-bar-bulk {
+    flex: 0 0 auto;
+    padding: 4px;
+    border: 0;
+    background: none;
+    color: $theme-primary-on-sand;
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+
+  .buy-bar-price {
+    font-size: 1.1rem;
+    line-height: 1.25;
+    min-width: 0;
+    white-space: nowrap;
+
+    small {
+      display: block;
+      font-size: 0.8rem;
+      color: $theme-muted;
+    }
+  }
+
+  .buy-bar-button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  // --buy-bar-height: set by product.js, as a sale or a base price makes the bar higher.
+  body.buy-bar-shown {
+    padding-bottom: var(--buy-bar-height, 64px);
+
+    .toast-container {
+      bottom: var(--buy-bar-height, 64px) !important;
+    }
+  }
+}
+
+// The narrowest phones (320 px): with a four-digit price and the bulk icon the button's label goes onto two lines
+// instead of covering the price.
+@media (max-width: 359.98px) {
+  .buy-bar-info {
+    flex-shrink: 0;
+  }
+
+  .buy-bar-button {
+    flex-shrink: 1;
+    white-space: normal;
+    line-height: 1.2;
+  }
+}

@@ -112,6 +112,7 @@ information for developers.
    developer/api.rst
    developer/settings.rst
    developer/management_commands.rst
+   developer/signals.rst
 
 .. _index_developers_howtos:
 

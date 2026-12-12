@@ -1,5 +1,6 @@
 """Template tags of the LFS default theme: navigation, footer, slots, optional add-ons, and mail footers."""
 
+import html
 import re
 from collections.abc import Iterable
 from typing import Any, TypedDict
@@ -11,16 +12,22 @@ from django.template import Context, Library, Node, TemplateSyntaxError
 from django.template.base import Parser, Token
 from django.template.loader import get_template, render_to_string
 from django.urls import reverse
+from django.utils.html import strip_tags
 from django.utils.safestring import SafeString, mark_safe
 from django.utils.translation import get_language
+from django.utils.translation import gettext as _
 
 from crispy_forms.exceptions import CrispyError
 from crispy_forms.utils import TEMPLATE_PACK
 
+import lfs.cart.utils
 import lfs.catalog.utils
 import lfs.core.utils
 import lfs.marketing.utils
-from lfs.catalog.models import Product, StaticBlock
+import lfs.payment.utils
+import lfs.shipping.utils
+from lfs.catalog.models import Product, ProductPropertyValue, StaticBlock
+from lfs.catalog.settings import PROPERTY_VALUE_TYPE_VARIANT
 from lfs.theme.navigation import get_category_tree, get_path
 
 register = Library()
@@ -45,6 +52,20 @@ def addon_installed(app_label: str) -> bool:
     return apps.is_installed(app_label)
 
 
+@register.simple_tag(takes_context=True)
+def support_chat_allowed(context: Context) -> bool:
+    """Return whether the optional lfs_support_chat add-on is installed and the current user may use the chat.
+
+    The add-on decides who may use it (``LFS_SUPPORT_CHAT_ALLOWED_USERS``), so widget and endpoint agree.
+    """
+    request = context.get("request")
+    if request is None or not apps.is_installed("lfs_support_chat"):
+        return False
+    from lfs_support_chat.access import chat_allowed  # noqa: PLC0415 - optional add-on
+
+    return chat_allowed(getattr(request, "user", None))
+
+
 @register.simple_tag
 def currency_code() -> str:
     """Return the shop's currency as ISO 4217 code (setting ``LFS_CURRENCY``), for structured data."""
@@ -55,12 +76,6 @@ def currency_code() -> str:
 def site_name(context: Context) -> str:
     """Return the shop's name, appended to page titles and given as og:site_name."""
     return lfs.core.utils.get_default_shop(context.get("request")).name
-
-
-@register.inclusion_tag("lfs_theme/categories_footer.html")
-def categories_footer() -> dict[str, Any]:
-    """Display the top-level categories and their children in the footer."""
-    return {"categories": get_category_tree()["categories"]}
 
 
 class FooterNode(Node):
@@ -99,6 +114,21 @@ class TopsellerNode(Node):
             topseller = lfs.marketing.utils.get_topseller_for_category(obj, 5)
         context["topseller"] = lfs.core.utils.getLOL(topseller, 5)
         return ""
+
+
+@register.simple_tag
+def home_products(limit: int = 4) -> dict[str, object]:
+    """The products of the start page: the featured products, or the top sellers when there are none.
+
+    Returns ``{"title": ..., "products": [...]}`` with at most ``limit`` active products.
+    """
+    from lfs.marketing.models import FeaturedProduct
+
+    featured = FeaturedProduct.objects.select_related("product").order_by("position")
+    products = [entry.product for entry in featured if entry.product.is_active()][:limit]
+    if products:
+        return {"title": _("Featured products"), "products": products}
+    return {"title": _("Top sellers"), "products": list(lfs.marketing.utils.get_topseller(limit))}
 
 
 @register.tag("topseller")
@@ -348,3 +378,136 @@ def discount_percent(price: float, standard_price: float) -> int:
     if not standard_price or not price or price >= standard_price:
         return 0
     return round((1 - price / standard_price) * 100)
+
+
+class CardRating(TypedDict):
+    """Average score and number of active reviews of a product, for its card in product lists."""
+
+    average: float | None
+    amount: int
+
+
+@register.simple_tag
+def card_ratings() -> dict[int, CardRating]:
+    """Return average score and number of active reviews of every reviewed product, by product id, for the cards of
+    a product list: one query for the whole list instead of one per card."""
+    from django.contrib.contenttypes.models import ContentType  # noqa: PLC0415
+    from django.db.models import Avg, Count  # noqa: PLC0415
+    from reviews.models import Review  # noqa: PLC0415
+
+    rows = (
+        Review.objects.filter(content_type=ContentType.objects.get_for_model(Product), active=True)
+        .values("content_id")
+        .annotate(average=Avg("score"), amount=Count("id"))
+    )
+    return {int(row["content_id"]): {"average": row["average"], "amount": row["amount"]} for row in rows}
+
+
+@register.inclusion_tag("lfs_theme/card_rating.html")
+def card_rating(product: Product, ratings: dict[int, CardRating]) -> CardRating:
+    """Stars and review count of ``product`` on its card, from ``ratings`` (the ``card_ratings`` of the list);
+    renders nothing when it has no active reviews."""
+    return ratings.get(product.id, {"average": None, "amount": 0})
+
+
+@register.filter
+def differs_from(description: str | None, name: str | None) -> bool:
+    """Return whether ``description`` (HTML) says more than ``name``: False when it is empty or, without tags,
+    entities and extra whitespace, the same text as the name (ignoring case). Product cards then leave it out instead
+    of repeating the name below it."""
+
+    def plain(text: str | None) -> str:
+        return " ".join(html.unescape(strip_tags(text or "")).split()).casefold()
+
+    text = plain(description)
+    return bool(text) and text != plain(name)
+
+
+@register.simple_tag
+def undeliverable_options(variant: Product) -> set[str]:
+    """Return the variant select options that lead to a variant which is not deliverable, as
+    "<group>|<property>|<option>".
+
+    An option counts when the variant that has it, and the same values as ``variant`` in every other select, exists
+    and is not deliverable. Options without such a variant are left alone: LFS picks the closest variant for them.
+    """
+    if not variant.is_variant():
+        return set()
+    values: dict[int, dict[tuple[int, int], str]] = {}
+    for ppv in ProductPropertyValue.objects.filter(
+        parent_id=variant.parent_id, product__active=True, type=PROPERTY_VALUE_TYPE_VARIANT
+    ):
+        values.setdefault(ppv.product_id, {})[(ppv.property_group_id or 0, ppv.property_id)] = ppv.value
+    current = values.get(variant.id, {})
+    variants = {v.id: v for v in Product.objects.filter(id__in=values)}
+    result = set()
+    for variant_id, own in values.items():
+        differing = [key for key in own.keys() | current.keys() if own.get(key) != current.get(key)]
+        if len(differing) == 1 and not variants[variant_id].is_deliverable():
+            group_id, property_id = differing[0]
+            result.add(f"{group_id}|{property_id}|{own.get(differing[0], '')}")
+    return result
+
+
+@register.simple_tag
+def option_in(options: set[str], prop: dict[str, Any], option: dict[str, Any]) -> bool:
+    """Return whether ``option`` of the select ``prop`` (dicts from ``Product.get_all_properties``) is in
+    ``options``, the result of ``undeliverable_options``."""
+    return f"{prop['property_group_id']}|{prop['id']}|{option['id']}" in options
+
+
+@register.simple_tag(takes_context=True)
+def sale_discount(context: Context, product: Product) -> int | None:
+    """Return the sale discount of ``product`` in whole percent for its sale flag, or None when it is not on sale.
+
+    A product with variants takes its default variant, as its card and page show that variant's prices.
+    """
+    shown = product.get_default_variant() if product.is_product_with_variants() else product
+    if shown is None or not shown.get_for_sale():
+        return None
+    request = context.get("request")
+    standard = shown.get_standard_price_gross(request)
+    sale = shown.get_for_sale_price_gross(request)
+    if not standard or sale >= standard:
+        return None
+    return round((standard - sale) / standard * 100)
+
+
+@register.simple_tag
+def shown_not_deliverable(product: Product) -> bool:
+    """Return whether the product a card shows is not deliverable: for a product with variants its default variant,
+    as the product page opens with that one."""
+    shown = product.get_default_variant() if product.is_product_with_variants() else product
+    return shown is not None and not shown.is_deliverable()
+
+
+# Most product cards per row beside the portlet slots, per Bootstrap breakpoint (phones first): without portlets the
+# content is the full width, with one slot 9/12 from xl, with both slots only 6/12 from xl.
+_GRID_COLUMNS_WITHOUT_SLOTS = {"": 2, "lg": 3, "xl": 4}
+_GRID_COLUMNS_WITH_ONE_SLOT = {"": 2, "xl": 3}
+_GRID_COLUMNS_WITH_BOTH_SLOTS = {"": 2}
+
+
+@register.simple_tag(takes_context=True)
+def product_grid_class(context: Context, beside_portlets: bool = True) -> str:
+    """Return the Bootstrap column classes of a card in a product grid.
+
+    The number of cards per row depends on the portlet slots beside the grid (``SlotLeft``/``SlotRight`` from
+    ``lfs_slots_information``) and the width of the screen alone: at most two between both slots. A page that does not
+    show the portlet columns (the search) passes ``beside_portlets=False``.
+    """
+    left = beside_portlets and bool(context.get("SlotLeft"))
+    right = beside_portlets and bool(context.get("SlotRight"))
+    if left and right:
+        columns = _GRID_COLUMNS_WITH_BOTH_SLOTS
+    elif left or right:
+        columns = _GRID_COLUMNS_WITH_ONE_SLOT
+    else:
+        columns = _GRID_COLUMNS_WITHOUT_SLOTS
+    classes = []
+    previous = None
+    for width, amount in columns.items():
+        if amount != previous:
+            classes.append(f"col-{width}-{12 // amount}" if width else f"col-{12 // amount}")
+            previous = amount
+    return " ".join(classes)

@@ -19,7 +19,7 @@ class ProductSitemap(Sitemap):
     protocol = getattr(settings, "LFS_SITEMAPS", {}).get("product", {}).get("protocol", None)
 
     def items(self):
-        return Product.objects.filter(active=True).exclude(sub_type=2)
+        return Product.objects.filter(Product.active_q()).exclude(sub_type=2)
 
     def lastmod(self, obj):
         """The product's last change, so that search engines fetch it again after an edit."""
@@ -84,7 +84,7 @@ class ManufacturerSitemap(Sitemap):
 
     def items(self):
         # The products a manufacturer page shows (Manufacturer.get_all_products).
-        shown = Product.objects.filter(active=True).exclude(sub_type=VARIANT)
+        shown = Product.objects.filter(Product.active_q()).exclude(sub_type=VARIANT)
         return Manufacturer.objects.filter(products__in=shown).distinct()
 
 

@@ -168,12 +168,12 @@ class Voucher(models.Model):
         reached in the database.
 
         The check and the count are one conditional UPDATE, so of two orders redeeming the last use at the same time
-        only one gets it, even if both checked the voucher before. A limit of 0 means unlimited. Updates
+        only one gets it, even if both checked the voucher before. A limit of 0 or none means unlimited. Updates
         ``used_amount`` and ``last_used_date`` of this instance from the database.
         """
         redeemed = (
             Voucher.objects.filter(pk=self.pk)
-            .filter(Q(limit=0) | Q(used_amount__lt=F("limit")))
+            .filter(Q(limit=0) | Q(limit__isnull=True) | Q(used_amount__lt=F("limit")))
             .update(used_amount=F("used_amount") + 1, last_used_date=timezone.now())
         )
         self.refresh_from_db(fields=["used_amount", "last_used_date"])
@@ -215,7 +215,7 @@ class Voucher(models.Model):
 
     def is_used_up(self, reserved: int = 0) -> bool:
         """Return whether the voucher's counted uses and ``reserved`` uses held by reservations reach its limit.
-        A voucher without limit (0) is never used up."""
+        A voucher without limit (0 or none) is never used up."""
         return bool(self.limit) and self.used_amount + reserved >= self.limit
 
     def reserved_by_other_carts(self, cart: "Cart | None") -> int:

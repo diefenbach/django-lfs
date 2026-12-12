@@ -152,6 +152,11 @@ Price calculator
 Delivery time
     The delivery time used when none can be calculated for a product.
 
+Shipping costs page
+    The :doc:`page </user/management/html/page>` about the shipping costs. The note ``*inc. VAT`` (or ``*exc.
+    VAT``) below the prices on category pages, in the search results and on the product page links to it; without a
+    page the note is plain text. Choose an active page, as customers cannot open an inactive one.
+
 Countries
 ^^^^^^^^^
 

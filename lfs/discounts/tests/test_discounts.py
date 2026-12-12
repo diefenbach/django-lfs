@@ -35,9 +35,9 @@ def add_to_cart(request, price: float, amount: int = 1) -> Product:
     return product
 
 
-def discount(name: str = "Summer", value: float = 10.0, type: int = ABSOLUTE, **fields) -> Discount:
+def discount(name: str = "Summer", value: float = 10.0, discount_type: int = ABSOLUTE, **fields) -> Discount:
     """Create an active discount."""
-    return Discount.objects.create(name=name, value=value, type=type, active=True, **fields)
+    return Discount.objects.create(name=name, value=value, type=discount_type, active=True, **fields)
 
 
 def valid(request) -> dict[str, dict]:
@@ -93,14 +93,14 @@ class TestValue:
     def test_a_percentage_discount_is_a_share_of_the_cart(self, request_):
         add_to_cart(request_, 150.0)
         add_to_cart(request_, 25.0, amount=2)
-        discount(value=10.0, type=PERCENTAGE)
+        discount(value=10.0, discount_type=PERCENTAGE)
 
         assert valid(request_)["Summer"]["price_gross"] == pytest.approx(20.0)
 
     def test_a_percentage_product_discount_is_a_share_of_its_products_lines_only(self, request_):
         add_to_cart(request_, 100.0)
         lamp = add_to_cart(request_, 40.0, amount=2)
-        lamps = discount("Lamps", value=10.0, type=PERCENTAGE)
+        lamps = discount("Lamps", value=10.0, discount_type=PERCENTAGE)
         lamps.products.add(lamp)
 
         assert valid(request_)["Lamps"]["price_gross"] == pytest.approx(8.0)
@@ -201,7 +201,7 @@ class TestDiscountsInTheOrder:
             name="Taxed", slug="taxed", price=119.0, tax=Tax.objects.create(rate=19), active=True
         )
         CartItem.objects.create(cart=cart, product=taxed, amount=1)
-        discount(value=10.0, type=PERCENTAGE)
+        discount(value=10.0, discount_type=PERCENTAGE)
 
         summer = valid(request_)["Summer"]
 

@@ -46,11 +46,11 @@ def form_data(response) -> dict:
     }
 
 
-def stored_value(property: Property) -> ProductPropertyValue:
+def stored_value(prop: Property) -> ProductPropertyValue:
     """Store a value of the property for a product."""
     product = Product.objects.get_or_create(slug="lamp", defaults={"name": "Lamp"})[0]
     return ProductPropertyValue.objects.create(
-        product=product, property=property, value="red", type=PROPERTY_VALUE_TYPE_DEFAULT
+        product=product, property=prop, value="red", type=PROPERTY_VALUE_TYPE_DEFAULT
     )
 
 
@@ -82,10 +82,10 @@ class TestStartAndList:
         assert list(response.context["properties"]) == [colour]
 
 
-def sidebar_entry(response, property: Property) -> str:
+def sidebar_entry(response, prop: Property) -> str:
     """Return the HTML of the property's entry in the sidebar list."""
-    match = re.search(rf'<a [^>]*id="sidebar-property-{property.id}".*?</a>', response.content.decode(), re.S)
-    assert match, f"{property.name} is not in the sidebar"
+    match = re.search(rf'<a [^>]*id="sidebar-property-{prop.id}".*?</a>', response.content.decode(), re.S)
+    assert match, f"{prop.name} is not in the sidebar"
     return match.group(0)
 
 
@@ -208,8 +208,8 @@ class TestSidebar:
             group = PropertyGroup.objects.create(name=f"Group {count}")
             group.products.add(product(f"Lamp {count}"), product(f"Table {count}"))
             properties = [Property.objects.create(name=f"P{i}", title=f"T{i}", filterable=True) for i in range(count)]
-            for property in properties:
-                GroupsPropertiesRelation.objects.create(group=group, property=property)
+            for prop in properties:
+                GroupsPropertiesRelation.objects.create(group=group, property=prop)
             url = reverse("lfs_manage_property", kwargs={"id": properties[0].id})
             with CaptureQueriesContext(connection) as queries:
                 manager.get(url)
@@ -305,9 +305,9 @@ class TestSave:
         assert ProductPropertyValue.objects.count() == 1
 
 
-def shown_blocks(property: Property, manager) -> set[str]:
+def shown_blocks(prop: Property, manager) -> set[str]:
     """Return the ids of the type-specific blocks the property's page shows (rendered and not hidden)."""
-    html = manager.get(reverse("lfs_manage_property", kwargs={"id": property.id})).content.decode()
+    html = manager.get(reverse("lfs_manage_property", kwargs={"id": prop.id})).content.decode()
     blocks = ["select-field-options", "number-field-options", "step-options", "options-management"]
     return {
         block for block in blocks if (tag := re.search(rf'<div id="{block}"[^>]*>', html)) and " hidden" not in tag[0]
@@ -540,10 +540,10 @@ class TestOptionsRemoveConfirmation:
         assert 'form="property-form" name="confirmed"' in response.content.decode()
 
 
-def group_with(name: str, property: Property, *products: Product) -> PropertyGroup:
+def group_with(name: str, prop: Property, *products: Product) -> PropertyGroup:
     """Create a property group that holds the property and the products."""
     group = PropertyGroup.objects.create(name=name)
-    GroupsPropertiesRelation.objects.create(group=group, property=property)
+    GroupsPropertiesRelation.objects.create(group=group, property=prop)
     group.products.add(*products)
     return group
 
@@ -599,9 +599,9 @@ class TestPropertyGroupsTab:
         shirts = group_with("Shirts", colour, lamp)
         GroupsPropertiesRelation.objects.create(group=shirts, property=size)
         caps = group_with("Caps", colour, lamp)
-        for group, property in ((shirts, colour), (shirts, size), (caps, colour)):
+        for group, prop in ((shirts, colour), (shirts, size), (caps, colour)):
             ProductPropertyValue.objects.create(
-                product=lamp, property=property, property_group=group, value="1", type=PROPERTY_VALUE_TYPE_DEFAULT
+                product=lamp, property=prop, property_group=group, value="1", type=PROPERTY_VALUE_TYPE_DEFAULT
             )
 
         manager.post(self.url(colour), {"groups": [caps.id], "confirmed": "1"})

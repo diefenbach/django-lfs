@@ -17,6 +17,7 @@ from lfs.core.signals import product_changed
 from lfs.core.signals import category_changed
 from lfs.core.signals import shop_changed
 from lfs.core.signals import topseller_changed
+from lfs.core.models import Shop
 from lfs.core.signals import manufacturer_changed
 from lfs.criteria.models import (
     CountryCriterion,
@@ -137,6 +138,13 @@ def order_item_listener(sender, instance, **kwargs):
 @receiver(post_save, sender=Page)
 def page_saved_listener(sender, instance, **kwargs):
     delete_cache("%s-pages" % settings.CACHE_MIDDLEWARE_KEY_PREFIX)
+
+
+@receiver(pre_delete, sender=Page)
+def shipping_costs_page_deleted_listener(sender: type[Page], instance: Page, **kwargs: object) -> None:
+    """Clears the cache when the shop's page with the shipping costs is deleted: the cached product lists link to it."""
+    if Shop.objects.filter(shipping_costs_page=instance).exists():
+        clear_cache()
 
 
 # Product

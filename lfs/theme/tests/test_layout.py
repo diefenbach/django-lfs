@@ -3,10 +3,12 @@
 import re
 
 import pytest
+from django.contrib.auth.models import Permission
 from django.core.management import call_command
 from django.urls import reverse
 
-from lfs.core.models import Action, ActionGroup
+from lfs.core.models import Action, ActionGroup, Shop
+from lfs.theme.tests.test_product_images import png
 
 
 @pytest.fixture
@@ -14,9 +16,19 @@ def shop(db):
     call_command("loaddata", "lfs_shop.xml", verbosity=0)
 
 
-def test_header_shows_the_shop_name_without_a_logo(client, shop):
+def test_header_shows_the_shop_name_as_a_link_to_the_home_page(client, shop):
     html = client.get(reverse("lfs_shop_view")).content.decode()
-    assert '<span class="shop-name">LFS</span>' in html
+    assert '<a href="/" class="shop-brand"><span class="shop-name">LFS</span></a>' in html
+
+
+def test_header_shows_the_shop_name_also_when_the_shop_has_a_logo(client, shop):
+    """The header showed the logo image instead of the name; the name is the brand now."""
+    shop_ = Shop.objects.get()
+    shop_.image.save("logo.png", png(400, 100))
+    html = client.get(reverse("lfs_shop_view")).content.decode()
+    [header] = re.findall(r"<header.*?</header>", html, re.S)
+    assert '<span class="shop-name">LFS</span>' in header
+    assert "logo" not in header
 
 
 def test_cart_badge_is_hidden_while_the_cart_is_empty(client, shop):
@@ -57,6 +69,19 @@ def test_account_menu_holds_my_account_manage_and_logout_for_a_superuser(admin_c
     assert 'class="management"' not in html
 
 
+def test_account_menu_holds_the_manage_link_for_a_shop_manager_who_is_no_superuser(client, django_user_model, shop):
+    """A manager with only the permission to manage the shop (as in the public demo) may open the management, so the
+    menu links to it; before, only superusers got the link."""
+    manager = django_user_model.objects.create_user("manager", "manager@example.com", "secret")
+    manager.user_permissions.add(Permission.objects.get(codename="manage_shop", content_type__app_label="core"))
+    client.force_login(manager)
+
+    menu = _account_menu(client.get(reverse("lfs_shop_view")).content.decode())
+
+    assert f'href="{reverse("lfs_manage_dashboard")}"' in menu
+    assert client.get(reverse("lfs_manage_dashboard")).status_code == 200
+
+
 def test_account_menu_has_no_manage_link_for_a_customer(client, django_user_model, shop):
     client.force_login(django_user_model.objects.create_user("joe", "joe@example.com", "secret"))
 
@@ -89,3 +114,39 @@ def test_search_field_is_shown_on_small_screens_instead_of_a_search_icon(client,
     assert "d-none" not in form.split()
     actions = html[html.index('<div class="header-actions">') :]
     assert "bi-search" not in actions[: actions.index('class="cart-link"')]
+
+
+STAR = "https://github.com/diefenbach/django-lfs"
+ISSUES = "https://github.com/diefenbach/django-lfs/issues"
+
+
+def powered_by(client) -> str:
+    """Return the line "Powered by LFS" of the footer."""
+    html = client.get(reverse("lfs_shop_view")).content.decode()
+    return re.search(r'<p class="powered-by[^"]*">(.*?)</p>', html, re.S).group(1)
+
+
+def test_footer_has_no_github_links_by_default(client, shop):
+    """A shop that runs LFS should not advertise its repository or send its customers there with bugs."""
+    line = powered_by(client)
+
+    assert 'href="https://django-lfs.com/"' in line
+    assert "github.com" not in line
+
+
+def test_footer_links_to_the_repository_with_lfs_show_github_star(client, shop, settings):
+    settings.LFS_SHOW_GITHUB_STAR = True
+
+    line = powered_by(client)
+
+    assert re.search(rf'<a href="{STAR}">\s*<i class="bi bi-star" aria-hidden="true"></i>\s*Star on GitHub</a>', line)
+    assert ISSUES not in line
+
+
+def test_footer_links_to_the_issues_with_lfs_show_bug_report_link(client, shop, settings):
+    settings.LFS_SHOW_BUG_REPORT_LINK = True
+
+    line = powered_by(client)
+
+    assert re.search(rf'Found a bug\?\s*<a href="{ISSUES}">Report it on GitHub</a>', line)
+    assert f'href="{STAR}"' not in line

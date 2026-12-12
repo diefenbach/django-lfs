@@ -1,7 +1,25 @@
 HISTORY
 =======
 
-1.16.1 (unreleased)
+1.18.0 (unreleased)
+===================
+
+Added
+
+* Environment page (``Utils / Environment``): tiles with the versions of LFS, Django, Python and the database; the
+  installed apps in the groups ``LFS extensions``, ``Apps in project`` and ``Other packages``, each with the package
+  that provides it and its real version (before, most apps showed ``N/A``); and a button ``Copy for support`` that
+  copies it all as plain text.
+
+1.17.1 (2026-12-11)
+===================
+
+Fixed
+
+* Default theme: the account menu links to the management for every user who may manage the shop (permission
+  ``core.manage_shop``), such as a shop manager who is no superuser; before, only superusers got the link.
+
+1.17.0 (2026-12-11)
 ===================
 
 Added
@@ -9,24 +27,106 @@ Added
 * Rating mails: the management page shows the shop's rating mail settings (delay, maximum age and the order states
   that get a mail) in a card ``Settings`` below ``Sending``, with a link to the shop preferences where they are
   changed.
-* Environment page (``Utils / Environment``): tiles with the versions of LFS, Django, Python and the database; the
-  installed apps in the groups ``LFS extensions``, ``Apps in project`` and ``Other packages``, each with the package
-  that provides it and its real version (before, most apps showed ``N/A``); and a button ``Copy for support`` that
-  copies it all as plain text.
+* Reviews: if reviews are moderated, the mail about a new review links the review's page in the management
+  (``Approve review``), where it is activated with ``Update``; the link only opens the page. Reviews that are
+  published at once get no link.
+* Rating mails: the mail thanks the customer in advance ("Thank you in advance!") below the list of products.
+* Products: the column ``Default`` of the variants tab offers ``None (first deliverable variant)``, which removes a
+  chosen default variant again; before, a default variant could only be replaced by another one.
+* Products: the variants tab warns below ``Category variant`` when it is ``Default`` or ``Cheapest prices`` and the
+  chosen default variant is not deliverable, as the shop then shows the product as not deliverable.
+* Developer documentation lists all signals: when LFS sends them, their sender and arguments, and how to connect a
+  receiver (#9).
+* Default theme: the start page shows the first four featured products under the heading "Featured products", or the
+  top sellers under "Top sellers" when there are none (template tag ``home_products``).
+* Default theme: the settings ``LFS_SHOW_GITHUB_STAR`` and ``LFS_SHOW_BUG_REPORT_LINK`` add links to the repository
+  and the issues of django-lfs to the footer, for a demo shop; both are off by default.
+* Shop preferences: the ``Shipping costs page`` (tab ``Default values``) is the page the note ``*inc. VAT`` below
+  the prices on category pages, in the search results and on the product page links to; without one the note is
+  plain text. Before, it always linked to ``/page/versandkosten``, a dead link in shops without that page. The upgrade
+  chooses the page ``versandkosten`` where it exists.
 
 Changed
 
+* The default theme was rebuilt on the theme of a shop in production; see the upgrade notes for a theme that
+  overrides its templates.
+
+  * Product cards: two in a row on phones, the rating stars of the product, flags for "Not deliverable" and a sale
+    with its discount, and the short description only when it says more than the name. How many cards stand in a
+    row follows the width of the screen and the portlet columns beside the list (at most two between both).
+  * Lists of categories, manufacturers and the search show their number of products as a pill beside the heading;
+    the search no longer says "You searched for ...".
+  * Product page: a buy box with the delivery state, the accessories in it, the variants as rows to click, options
+    that lead to a variant that is not deliverable marked as such, and a bar with the price and the cart button at
+    the bottom of the screen on phones.
+  * Checkout: the login page offers login, registration and, where the checkout type allows it, ordering as a guest
+    side by side; the cart of the last step marks shipping and payment with icons.
+  * Account pages, error pages and next steps where there is nothing to show (search without hits, empty cart, 404); the
+    breadcrumbs scroll sideways on phones.
+  * The header shows the shop's name as text instead of the shop's image; the footer no longer lists the
+    categories.
+  * Product properties are shown without the name of their property group.
+* Default theme: the images of the product and category cards fill the width of the card up to 300 pixels (the
+  300x300 thumbnail); before, wide cards showed the 200x200 thumbnail with empty space beside it.
 * Rating mails: the switches ``Test`` and ``Copy to the shop`` on the management page are off by default; before,
   both were on.
 * German mails greet the customer with "Sehr geehrte(r) <first name> <last name>," instead of "Sehr geehrte
   Frau/geehrter Herr <first name> <last name>," (order received, paid and sent mails, and the rating mail).
+* Vouchers: the form that creates vouchers says that a limit of 0 makes them unlimited.
+* Code: no variable or parameter is named like a Python builtin (``id``, ``min``, ``max``, ``object``, ``type``,
+  ``format``, ``property``) any more; ruff checks this. Code that calls the renamed functions with keywords, or
+  reverses ``lfs_calculate_price``, ``lfs_calculate_packing`` or ``lfs_my_order`` with ``id``, uses the new names
+  (see the upgrade notes) (#66).
+
+Removed
+
+* Default theme: the template tag ``categories_footer`` and the template ``lfs_theme/categories_footer.html``.
 
 Fixed
 
+* Default theme: the VAT note below the price of a product card (``*inc. VAT``) opens its page; before, the card's
+  link to the product lay over it, so a click opened the product.
+* Search results: the note ``*exc. VAT`` below a net price links to the shipping costs page like ``*inc. VAT``;
+  before, its link had no target.
+* Reviews: the text part of the mail about a new review links the product with the shop's domain; before, the link
+  had no domain.
+* Products with variants but no chosen default variant show their first deliverable active variant on the category
+  and product pages; before, they showed the first active variant even when it was sold out, so the whole product
+  looked not deliverable, with that variant's price, although other variants could be bought. If no variant is
+  deliverable, the first active one is shown as before; a chosen default variant stays.
+* Category pages with the category variant ``Cheapest price``, ``Cheapest base price`` or ``Cheapest prices`` show
+  the cheapest deliverable variant and the cheapest prices of the deliverable variants; before, a sold-out variant
+  could be shown or set the price. If no variant is deliverable, all active variants count as before.
 * Rating mails: when the mail server refuses some of the mails (for example once the provider's limit of outgoing
   mails is reached), the management page now says, as a warning, how many mails were sent and how many could not be
   sent and stay due; before, it only named the mails sent. A test run says how many test mails could not be sent.
 * The rating mail greets the customer by name ("Dear <first name> <last name>,") like the shop's other mails.
+* Vouchers with an empty limit, which count as unlimited, can be redeemed again; before, the order was refused
+  with "The voucher has been used up meanwhile".
+* Portlets: the text of a text portlet is written in the text editor (TinyMCE), like the other texts of the
+  management, when the portlet is added or edited; before, its dialog showed the raw HTML in a plain text field. The
+  editor comes back each time the dialog is opened again, and its dialogs (link, source code) take input inside the
+  portlet dialog.
+* Products: an option of a local property on the variants tab may contain a comma, such as ``1,2 m``; before, it
+  was split into the options ``1`` and ``2 m``. Several options entered at once are separated by semicolons
+  (``S; M; L``) instead of commas (#140).
+* Orders: the total of an order always matches its items, also when the customer changes the cart in another tab
+  while the order is placed; before, the order could keep the total of the old cart with the items of the changed
+  one (#201).
+* Category pages show a price that excludes tax (price calculator ``Price excludes tax``) without tax, like the
+  product page and the portlets, also as the cheapest price of a product's variants; before, they added the
+  customer's tax and still said "exc. VAT" (#194).
+* A product with variants whose variants are all inactive is treated as inactive: it is no longer listed in
+  categories, the search, on manufacturer pages and in product portlets, and its page is not found (except for
+  superusers); before, it was shown with empty selections and an "Add to cart" button that failed (#98).
+* Search on PostgreSQL: a migration creates the extension ``unaccent``, which the search uses with
+  ``django.contrib.postgres``; on a new database the search failed with "function unaccent(character varying) does
+  not exist".
+* Reviews of a product with variants belong to the product with variants, which rating mails link to: the page of
+  a variant shows its reviews and average rating and stores a new review for it, and so do the average rating
+  portlet and ``Product.get_average_rating``. A migration moves reviews stored on variants to their parent. Before,
+  reviews written from a rating mail never showed on the product page, and reviews written there were stored on
+  the variant shown.
 
 1.16.0 (2026-12-10)
 ===================

@@ -185,7 +185,8 @@ document.addEventListener('htmx:afterSwap', initializeProductCategories);
     function addOptions(property) {
         const input = property.querySelector('[data-new-option-names]');
         const list = property.querySelector('[data-sortable-list^="option-"]');
-        input.value.split(',').map((name) => name.trim()).filter(Boolean).forEach(function (name) {
+        // Several options are separated by semicolons, so a name may contain a comma, such as "1,2 m" (#140).
+        input.value.split(';').map((name) => name.trim()).filter(Boolean).forEach(function (name) {
             const key = 'new-' + (++newCount);
             const row = newRow('variants-new-option', {'__key__': key, '__property__': property.dataset.propertyKey});
             row.querySelector('[name="new_option_name-' + key + '"]').value = name;

@@ -129,3 +129,22 @@ def test_an_accessory_with_variants_is_offered_only_if_its_default_variant_is_de
         ProductAccessories.objects.create(product=decking, accessory=parent, position=3)
 
     assert [row["text"].split()[0] for row in rows(client)] == [LONG_NAME.split()[0], "Clip", "Lamp"]
+
+
+def test_accessories_stand_in_the_buy_box_above_the_cart_button(client, decking):
+    """In a tab below the product, the checkboxes were out of sight of the cart button they belong to."""
+    html = client.get(reverse("lfs_product", kwargs={"slug": "decking"})).content.decode()
+
+    assert 'id="accessories-tab"' not in html
+    assert html.index('class="accessory-list"') < html.index('value="add-to-cart"')
+    assert html.index('value="add-to-cart"') < html.index('id="product-tabs"')
+
+
+def test_no_accessories_without_a_cart_button(client, decking):
+    """Checked accessories go into the cart with the product; without its cart button they cannot be bought."""
+    Product.objects.filter(slug="decking").update(deliverable=False)
+
+    html = client.get(reverse("lfs_product", kwargs={"slug": "decking"})).content.decode()
+
+    assert 'value="add-to-cart"' not in html
+    assert "accessory-row" not in html
