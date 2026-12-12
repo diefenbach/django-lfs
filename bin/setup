@@ -1,10 +1,17 @@
 #!/bin/bash
 # Set up the sandbox (sandbox/): install the dependencies, create or migrate its SQLite database, and fill a new one
 # with a shop and demo data. Safe to run again: the shop, the demo data and the user are created only when missing.
-# Needs uv. Start the shop afterwards with bin/run. With add-ons, run it like bin/run (see there), so their tables are
-# created; --active keeps the environment of that outer uv run.
+# With --empty it leaves out the demo data: the shop starts without products. Needs uv. Start the shop afterwards with
+# bin/run. With add-ons, run it like bin/run (see there), so their tables are created; --active keeps the environment
+# of that outer uv run.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+seed=True
+case "${1-}" in
+    "") ;;
+    --empty) seed=False ;;
+    *) echo "Usage: bin/setup [--empty]" >&2; exit 2 ;;
+esac
 uv sync
 manage() { uv run --no-sync --active python sandbox/manage.py "$@"; }
 manage migrate --noinput
@@ -16,7 +23,7 @@ from lfs.core.models import Shop
 
 if not Shop.objects.exists():
     call_command('lfs_init')
-if not Product.objects.exists():
+if $seed and not Product.objects.exists():
     call_command('lfs_seed')
 # The sandbox's login for /manage/: admin / admin. Only for this local development shop (DEBUG, 127.0.0.1); never
 # create a user like this in a real shop.
