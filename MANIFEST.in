@@ -1,12 +1,12 @@
 include README.rst LICENSE.txt CREDITS.txt HISTORY.txt
-recursive-include lfs/core/fixtures *
-recursive-include lfs/core/locale *
-recursive-include lfs/manage/static *
-recursive-include lfs/manage/templates *
-recursive-include lfs/theme/locale *
-recursive-include lfs/theme/static *
-recursive-include lfs/theme/templates *
-recursive-include lfs/utils/data *
+recursive-include src/lfs/core/fixtures *
+recursive-include src/lfs/core/locale *
+recursive-include src/lfs/manage/static *
+recursive-include src/lfs/manage/templates *
+recursive-include src/lfs/theme/locale *
+recursive-include src/lfs/theme/static *
+recursive-include src/lfs/theme/templates *
+recursive-include src/lfs/utils/data *
 global-exclude __pycache__ *.py[co] .DS_Store
-prune lfs/manage/node_modules
-prune lfs/theme/node_modules
+prune src/lfs/manage/node_modules
+prune src/lfs/theme/node_modules

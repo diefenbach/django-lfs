@@ -67,7 +67,7 @@ other language. Building it into `docs/_build/html/de` as above makes the switch
 
 ### Glossary
 
-The German texts use the terms of the German management interface (`lfs/core/locale/de/LC_MESSAGES/django.po`), so
+The German texts use the terms of the German management interface (`src/lfs/core/locale/de/LC_MESSAGES/django.po`), so
 readers find the menu entries and buttons; they address the reader with "Sie".
 
 | English | German |

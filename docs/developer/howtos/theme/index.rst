@@ -244,16 +244,16 @@ Use your own CSS
 Change the colours
 ==================
 
-The colours of the default theme live in one file, ``lfs/theme/static/lfs_theme/scss/_colors.scss``. Two builds
+The colours of the default theme live in one file, ``src/lfs/theme/static/lfs_theme/scss/_colors.scss``. Two builds
 read it:
 
-* the shop's Bootstrap and theme CSS (``lfs/theme/static/lfs_theme/vendor/bootstrap/bootstrap.min.css`` and
+* the shop's Bootstrap and theme CSS (``src/lfs/theme/static/lfs_theme/vendor/bootstrap/bootstrap.min.css`` and
   ``css/lfs_theme.css``);
-* the colours of the HTML e-mails (``lfs/theme/templates/lfs/mail/mail_colors.css``).
+* the colours of the HTML e-mails (``src/lfs/theme/templates/lfs/mail/mail_colors.css``).
 
 After changing ``_colors.scss`` in a checkout of django-lfs, rebuild them (Node.js must be installed)::
 
-    $ cd lfs/theme && npm install && npm run build:css
+    $ cd src/lfs/theme && npm install && npm run build:css
 
 Keep the accent colours dark enough for white text: Bootstrap uses white text on a button only when the contrast is at
 least 4.5:1, and black text otherwise.
@@ -261,7 +261,7 @@ least 4.5:1, and black text otherwise.
 .. note::
 
     The colours are applied when the CSS is built, not while the shop is running. They only change the shop: the
-    management interface has its own colours (``lfs/manage/static/lfs/manage/scss/_palette.scss``), the same in every
+    management interface has its own colours (``src/lfs/manage/static/lfs/manage/scss/_palette.scss``), the same in every
     shop.
 
 .. note::
