@@ -7,6 +7,17 @@ Upgrade notes
 This page describes the changes you should know about when upgrading LFS to a newer version. The full list of
 changes is in the :doc:`release_notes`.
 
+Upgrading from 1.18.2 to 1.18.3
+===============================
+
+#. Check that the shop has ``Notification email addresses`` (shop preferences): without one the contact form now
+   sends no message, logs an error and asks the visitor to contact the shop another way, instead of showing "sent"
+   and dropping the message. A theme that overrides ``lfs/contact/contact_form.html`` shows this as an error of the
+   form, as the refusal of bots.
+#. Own code that calls ``RatingMailService.send_rating_mails_batch`` gets a ``RatingMailBatchResult`` with ``sent``
+   (the orders mailed) and ``failed`` (the number of mails that failed) instead of the list of mailed orders;
+   ``send_rating_mail`` returns ``False`` for an order another run is mailing or has mailed.
+
 Upgrading from 1.18.1 to 1.18.2
 ===============================
 

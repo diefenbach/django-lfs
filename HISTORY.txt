@@ -1,6 +1,22 @@
 HISTORY
 =======
 
+1.18.3 (unreleased)
+===================
+
+Fixed
+
+* A field of a shop's own contact form (``LFS_CONTACT_FORM``) without a label no longer makes sending the form fail
+  with a server error; the mail lists it under its name made readable. Labels are no longer title-cased in the mail.
+* The contact form refuses a form sent back more than a day after it was shown, so that a bot cannot reuse the signed
+  start time it fetched once. A person who left the page open that long is asked to try again.
+* Without a notification e-mail address the contact form no longer drops the message silently while showing "sent":
+  it logs an error and asks the visitor, with their message still in the form, to contact the shop another way.
+* Rating mails: runs of ``lfs_send_rating_mails`` that overlap each other or a click on ``Send rating mails`` no
+  longer mail the same order twice. Each order is claimed before its mail is sent.
+* The product images of the rating mail keep their address when the media are served from another host (an absolute
+  ``MEDIA_URL``, e.g. a CDN). Before, the shop's address was put in front of it.
+
 1.18.2 (2026-12-12)
 ===================
 
