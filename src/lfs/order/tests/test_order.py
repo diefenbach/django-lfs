@@ -8,6 +8,7 @@ import pytest
 from django.contrib.auth.models import AnonymousUser, User
 from django.contrib.sessions.backends.db import SessionStore
 from django.core.cache import cache
+from django.db.models import QuerySet
 from django.test import RequestFactory
 
 from lfs.addresses.models import Address
@@ -29,6 +30,7 @@ from lfs.discounts.settings import DISCOUNT_TYPE_ABSOLUTE
 from lfs.order.models import Order, OrderItem
 from lfs.order.settings import SUBMITTED
 from lfs.order.utils import add_order, order_to_tracking_snapshot
+from lfs.order_numbers.models import OrderNumberGenerator
 from lfs.payment.models import PaymentMethod
 from lfs.shipping.models import ShippingMethod
 from lfs.tax.models import Tax
@@ -217,6 +219,30 @@ class TestWhatAnOrderChanges:
         second = add_order(new_request())
 
         assert int(second.number) == int(first.number) + 1
+
+    def test_the_first_order_survives_a_checkout_that_creates_the_number_generator_at_the_same_time(
+        self, new_request, cart, mocker
+    ):
+        """Before a shop's first order there is no generator row; two checkouts at once both try to create it.
+
+        The other checkout's insert is placed between this checkout's lookup and its own insert, where it lands
+        when two customers order at the same moment.
+        """
+        OrderNumberGenerator.objects.all().delete()
+        get = QuerySet.get
+
+        def other_checkout_creates_the_row_meanwhile(queryset, *args, **kwargs):
+            if queryset.model is OrderNumberGenerator and not OrderNumberGenerator.objects.exists():
+                OrderNumberGenerator.objects.bulk_create([OrderNumberGenerator(id="order_number")])
+                raise OrderNumberGenerator.DoesNotExist
+            return get(queryset, *args, **kwargs)
+
+        mocker.patch.object(QuerySet, "get", autospec=True, side_effect=other_checkout_creates_the_row_meanwhile)
+
+        order = add_order(new_request())
+
+        assert int(order.number) == 1
+        assert OrderNumberGenerator.objects.get(id="order_number").last == 1
 
     def test_without_a_cart_there_is_no_order(self, new_request, customer):
         assert add_order(new_request()) is None

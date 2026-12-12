@@ -220,10 +220,8 @@ def add_order(request: HttpRequest) -> Order | None:
     request.session["order"] = order.pk
 
     ong = import_symbol(lfs_setting("LFS_ORDER_NUMBER_GENERATOR"))
-    try:
-        order_numbers = ong.objects.get(id="order_number")
-    except ong.DoesNotExist:
-        order_numbers = ong.objects.create(id="order_number")
+    # get_or_create, because two checkouts of a new shop may create the generator at the same time.
+    order_numbers, _ = ong.objects.get_or_create(id="order_number")
 
     try:
         order_numbers.init(request, order)
