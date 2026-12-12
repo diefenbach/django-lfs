@@ -15,14 +15,40 @@ lfs_init
     Fills an empty database with a working shop: the shop with its preferences, a delivery time, a shipping method,
     payment methods, the pages for terms and imprint, and the country USA. Run it once after the first ``migrate``.
 
+lfs_seed
+    Fills a shop that ``lfs_init`` has just set up with demo data, a small clothing shop for trying out LFS: five
+    categories with filters for size, colour, material, price and manufacturer, 35 products from five invented
+    manufacturers (62 variants among them, with a drawn picture for each product and variant), a configurable
+    product, a base price, accessories and related products, featured products and topsellers, the voucher
+    ``WELCOME10``, reviews, pages for imprint, terms, privacy and shipping, and 40 orders of invented customers
+    (at example.com) over the last five months, dated relative to the run, for the dashboard. It creates no user;
+    create the login with ``createsuperuser``. It refuses to run when ``lfs_init`` has not run yet or the catalog
+    already has products, so demo data never mixes with a real shop::
+
+        $ python manage.py migrate
+        $ python manage.py lfs_init
+        $ python manage.py lfs_seed
+
 lfs_regenerate_thumbs
     Creates the missing thumbnails of the images of the shop, the categories and the products, for instance after
     :ref:`LFS_THUMBNAIL_SIZES <settings_miscellaneous>` has been changed.
 
 lfs_generate_products
     Deletes all products, categories, images and properties and creates sample data for development and tests:
-    seven clothing categories and 19 products with images in each of four of them. Do not run it in a shop in
+    seven clothing categories, four of which contain 19 products with images each. Do not run it in a shop in
     production.
+
+Rating mails
+============
+
+lfs_send_rating_mails
+    Sends the due :ref:`rating mails <rating_mails_management>`, as the button ``Send rating mails`` does without
+    ``Test``: to the customers, with a copy to the shop's notification addresses, and marks the orders, so each
+    gets one mail. A mail that cannot be sent is logged with its traceback, and its order stays due for the next
+    run. It prints how many mails it sent (and how many failed); ``--dry-run`` only prints how many are due. A
+    crontab entry that sends them every morning at 9 o'clock::
+
+        0 9 * * * cd /path/to/shop && python manage.py lfs_send_rating_mails
 
 Cleanup
 =======
@@ -41,6 +67,14 @@ cleanup_addresses
     ``cleanup_customers``.
 
 cleanup_carts
-    Removes carts that have not been changed for 7 days; ``--days`` sets another number of days::
+    Removes carts that have not been changed for 7 days; ``--days`` sets a different number of days::
 
         $ python manage.py cleanup_carts --days 30
+
+cleanup_back_in_stock
+    Removes :ref:`back-in-stock notifications <back_in_stock_management>` that the customer did not confirm within 7
+    days, and notified ones 30 days after their back-in-stock mail. Confirmed notifications stay until their product
+    is deliverable again or they are deleted. A crontab entry
+    that runs all cleanup commands every night at 3 o'clock::
+
+        0 3 * * * cd /path/to/shop && python manage.py lfs_cleanup

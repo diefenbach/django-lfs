@@ -1,0 +1,24 @@
+{% load i18n %}
+{% comment %}
+The criteria of a payment or shipping price in the large modal (#modal-body-lg): the criteria (criteria_table.html) in
+a form that Save stores at once; Cancel closes the modal and keeps nothing. Pages extend it and fill the blocks title
+(set into the modal's title) and save_url, the URL the criteria are saved to; its answer leads back with HX-Redirect.
+{% endcomment %}
+<h5 id="modal-title-lg" class="modal-title" hx-swap-oob="true">
+    <i class="bi bi-funnel" aria-hidden="true"></i>
+    {% block title %}{% endblock %}
+</h5>
+
+<form method="post" hx-post="{% block save_url %}{% endblock %}" hx-swap="none">
+    {% csrf_token %}
+    {% include "manage/criteria/criteria_table.html" %}
+    <div class="d-flex justify-content-end gap-2 mt-3">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+            {% trans 'Cancel' %}
+        </button>
+        <button type="submit" class="btn btn-primary">
+            <i class="bi bi-save" aria-hidden="true"></i>
+            {% translate "Save" context "button" %}
+        </button>
+    </div>
+</form>

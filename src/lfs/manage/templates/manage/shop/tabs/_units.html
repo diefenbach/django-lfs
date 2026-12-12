@@ -1,0 +1,111 @@
+{% load i18n %}
+{% comment %}
+The Units tab of the shop (ShopUnitsView): the units the product forms offer, in their order, all saved with the save
+pill. A row is dragged by its handle, or moved with Alt+Arrow on the focused handle (sortable-items.js), and sends its
+id in "item" in the order shown; a stored unit sends its name as name-<id>. Its trash button marks it "Will be removed"
+(its name is disabled and delete-<id> is sent instead), and again takes the mark back. "Add" stages a new unit as a row
+that sends "new" in "item" and its name in new_name; its trash button takes it out at once. After a refused save the
+rows are shown as they were sent (unit_rows), with the reason (units_error).
+{% endcomment %}
+<div class="tab-pane fade show active" id="units-content" role="tabpanel" aria-labelledby="units-tab">
+    <p class="text-body-secondary lfs-form-width-narrow">
+        {% blocktrans %}The units the product forms offer for the price unit, the quantity field unit, the packing unit and the base price unit. Renaming a unit renames it in the products that use it; a unit products still use cannot be deleted.{% endblocktrans %}
+    </p>
+    <form method="post" action="{% url 'lfs_manage_shop_units' %}" id="units-form">
+        {% csrf_token %}
+        {% if units_error %}
+            <div class="alert alert-danger py-2" role="alert">{{ units_error }}</div>
+        {% endif %}
+        <div class="lfs-form-width-narrow">
+            <table class="table table-sm table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th scope="col" width="40"><span class="visually-hidden">{% trans 'Position' %}</span></th>
+                        <th scope="col">{% trans 'Name' %}</th>
+                        <th scope="col" class="text-end" style="width: 1%;"><span class="visually-hidden">{% trans 'Actions' %}</span></th>
+                    </tr>
+                </thead>
+                <tbody data-sortable-items id="units">
+                    {% for row in unit_rows %}
+                        {% if row.id %}
+                            <tr data-item{% if row.removed %} class="is-removed"{% endif %}>
+                                <td>
+                                    <input type="hidden" name="item" value="{{ row.id }}">
+                                    <input type="hidden" name="delete-{{ row.id }}" value="1" data-item-delete{% if not row.removed %} disabled{% endif %}>
+                                    {% include "manage/shop/tabs/_unit_handle.html" %}
+                                </td>
+                                <td>
+                                    <input class="form-control form-control-sm" type="text" name="name-{{ row.id }}" value="{{ row.name }}"
+                                           required maxlength="30" aria-label="{% trans 'Name' %}"{% if row.removed %} disabled{% endif %}>
+                                </td>
+                                <td class="text-end text-nowrap">
+                                    <span class="badge text-bg-danger" data-removed-badge{% if not row.removed %} hidden{% endif %}>{% trans "Will be removed" %}</span>
+                                    <button type="button" class="btn btn-sm btn-outline-danger" data-item-remove
+                                            data-label-remove="{% trans 'Remove' %}" data-label-undo="{% trans 'Undo' %}"
+                                            {% if row.removed %}title="{% trans 'Undo' %}" aria-label="{% trans 'Undo' %}"{% else %}title="{% trans 'Remove' %}" aria-label="{% trans 'Remove' %}"{% endif %}>
+                                        <i class="bi {% if row.removed %}bi-arrow-counterclockwise{% else %}bi-trash{% endif %}" aria-hidden="true"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        {% else %}
+                            {% include "manage/shop/tabs/_new_unit_row.html" %}
+                        {% endif %}
+                    {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td></td>
+                        <td>
+                            <input class="form-control form-control-sm" type="text" id="new-unit-name" maxlength="20"
+                                   placeholder="{% trans 'New unit' %}" aria-label="{% trans 'New unit' %}">
+                        </td>
+                        <td class="text-end text-nowrap">
+                            <button type="button" class="btn btn-sm btn-success" data-add-unit>
+                                <i class="bi bi-plus" aria-hidden="true"></i> {% trans 'Add' %}
+                            </button>
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+        {% include "manage/snippets/save_pill.html" %}
+    </form>
+    <template id="new-unit-row">
+        {% include "manage/shop/tabs/_new_unit_row.html" with row=None %}
+    </template>
+</div>
+<script>
+    (function () {
+        const rows = document.getElementById("units");
+        const name = document.getElementById("new-unit-name");
+
+        function add() {
+            if (!name.value.trim()) {
+                name.focus();
+                return;
+            }
+            const row = document.getElementById("new-unit-row").content.firstElementChild.cloneNode(true);
+            row.querySelector('[name="new_name"]').value = name.value.trim();
+            rows.append(row);
+            name.value = "";
+            name.focus();
+            rows.dispatchEvent(new Event("change", {bubbles: true}));
+        }
+
+        document.querySelector("[data-add-unit]").addEventListener("click", add);
+        // Enter in the name of a new unit adds it instead of submitting the form.
+        name.addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                add();
+            }
+        });
+
+        rows.addEventListener("click", function (event) {
+            const button = event.target.closest("[data-remove-new]");
+            if (!button) return;
+            button.closest("tr").remove();
+            rows.dispatchEvent(new Event("change", {bubbles: true}));
+        });
+    })();
+</script>

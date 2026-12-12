@@ -33,7 +33,7 @@ management interface for the daily work in a shop. Prices, taxes, shipping and
 payment follow configurable rules instead of code changes in the core.
 
 * Open source since 2009, more than 3,000 commits, BSD licensed
-* In production in several B2B and B2C shops
+* In production in several online shops
 * Actively developed: runs on Django 5.2 LTS and Python 3.12+, with more than
   500 commits since 2025
 
@@ -110,18 +110,16 @@ Installation
 
 To try LFS, start the demo shop with `Docker <https://www.docker.com/>`_::
 
-    docker run --rm -p 8000:8000 ghcr.io/diefenbach/lfs
+    docker run --rm --pull=always -p 8000:8000 ghcr.io/diefenbach/lfs
 
 Then open http://localhost:8000/ for the shop and
 http://localhost:8000/manage/dashboard/ for the management interface (user
 ``admin``, password ``admin``). The image is for trying LFS only; see
 `lfs-docker <https://github.com/diefenbach/lfs-docker>`_.
 
-For a real shop start from
-`lfs-starter <https://github.com/diefenbach/lfs-starter>`_: a ready Django
-project with LFS, the default theme and the standard add-ons, configured
-through environment variables. To add LFS to an existing Django project
-instead, follow
+For a real shop install LFS in a Django project: ``pip install django-lfs``,
+the settings from the constants in ``lfs.settings``, the URLs, then
+``migrate`` and ``lfs_init`` (and ``lfs_seed`` for demo data); see
 `docs/introduction/installation.rst <docs/introduction/installation.rst>`_.
 
 Documentation
@@ -133,6 +131,55 @@ explains the concepts, the management interface and how to extend LFS.
 
 Parts of it still describe older releases and are being revised. If something
 does not match the code, the code is right; please open an issue.
+
+Development
+===========
+
+A clone of this repository runs a shop with demo data, the sandbox in
+``sandbox/``; it needs `uv <https://docs.astral.sh/uv/>`_::
+
+    git clone https://github.com/diefenbach/django-lfs.git
+    cd django-lfs
+    bin/setup
+    bin/run
+
+Then open http://127.0.0.1:8042/ for the shop and
+http://127.0.0.1:8042/manage/ for the management interface (user ``admin``,
+password ``admin``, for this local sandbox only).
+
+Run the tests::
+
+    bin/test
+    bin/test-e2e
+
+After pulling new changes, run ``bin/setup`` again; it migrates the database
+and adds only what is missing::
+
+    git pull
+    bin/setup
+
+To start over with a fresh shop::
+
+    rm -rf sandbox/db.sqlite3 sandbox/media/
+    bin/setup
+
+To start with an empty shop, without the demo data::
+
+    rm -rf sandbox/db.sqlite3 sandbox/media/
+    bin/setup --empty
+
+To work on an add-on, clone it next to ``django-lfs`` and add it to the
+sandbox, for example lfs-carousel::
+
+    cd ..
+    git clone https://github.com/diefenbach/lfs-carousel.git
+    cd django-lfs
+    SANDBOX_APPS=lfs_carousel uv run --with-editable . --with-editable ../lfs-carousel bin/setup
+    SANDBOX_APPS=lfs_carousel uv run --with-editable . --with-editable ../lfs-carousel bin/run
+
+An add-on with URLs of its own still needs its include in ``sandbox/urls.py``.
+See `docs/developer/developing.rst <docs/developer/developing.rst>`_ for
+details.
 
 Tests
 =====
@@ -146,21 +193,17 @@ with ``bin/test-e2e``; ``bin/test`` runs all other tests.
 Related packages
 ================
 
-The default theme is part of django-lfs (``lfs/theme``). Add-ons live in their own repositories:
+The default theme is part of django-lfs (``src/lfs/theme``). Add-ons live in their own repositories:
 
-* `lfs-starter <https://github.com/diefenbach/lfs-starter>`_: a new shop, ready to run
 * `lfs-paypal <https://github.com/diefenbach/lfs-paypal>`_ and
   `lfs-stripe <https://github.com/diefenbach/lfs-stripe>`_: payment providers
 * `lfs-bulk-prices <https://github.com/diefenbach/lfs-bulk-prices>`_: graduated prices
 * `lfs-samples <https://github.com/diefenbach/lfs-samples>`_: free samples of products
 * `lfs-canonical <https://github.com/diefenbach/lfs_canonical>`_: canonical URLs
-* `lfs-cookie-consent <https://github.com/diefenbach/lfs_cookie_consent>`_ and
-  `lfs-gtm <https://github.com/diefenbach/lfs-gtm>`_: consent and tracking
+* `lfs-gtm <https://github.com/diefenbach/lfs-gtm>`_: Google Tag Manager with Consent Mode
 * `lfs-carousel <https://github.com/diefenbach/lfs-carousel>`_: image carousel
 
-LFS itself depends on `lfs-order-numbers <https://github.com/diefenbach/lfs-order-numbers>`_,
-`lfs-contact <https://github.com/diefenbach/lfs-contact>`_,
-`lfs-postal <https://github.com/diefenbach/django-postal>`_,
+LFS itself depends on `lfs-postal <https://github.com/diefenbach/django-postal>`_,
 `django-portlets <https://github.com/diefenbach/django-portlets>`_ and
 `django-reviews <https://github.com/diefenbach/django-reviews>`_.
 
@@ -183,7 +226,7 @@ listed in `CREDITS.txt <CREDITS.txt>`_, the changes of each release in
 `HISTORY.txt <HISTORY.txt>`_.
 
 The management interface bundles third-party libraries in
-``lfs/manage/static/lfs/manage/vendor/``:
+``src/lfs/manage/static/lfs/manage/vendor/``:
 
 * TinyMCE: GPL-2.0-or-later (``tinymce/license.md``); LFS configures it with
   ``license_key: 'gpl'``. A shop that distributes LFS with TinyMCE must follow

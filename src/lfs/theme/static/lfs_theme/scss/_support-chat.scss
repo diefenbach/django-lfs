@@ -1,0 +1,31 @@
+@use "breakpoints" as *;
+
+// Size and place of lfs-support-chat's button (templates/lfs_support_chat/widget.html); the widget's own
+// widget.css keeps the colours. The pill covered card prices and the cart's sums on phones.
+
+.lsc .lsc-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  .bi {
+    font-size: 1.15rem;
+    line-height: 1;
+  }
+}
+
+// Phones: the chat opens from the icon in the header (.chat-link, base.html), so the floating button, which covered
+// prices, sums and the buy bar, is hidden. The panel opens as before (full screen up to 480 px, widget.css).
+@include down(md) {
+  .lsc .lsc-toggle {
+    display: none;
+  }
+}
+
+// Room beside the legal links for the fixed button in the bottom right corner (about 265 px wide), so it never covers
+// them; phones have no floating button. (Room below them left about 100 px of empty bar under the page.)
+@include up(md) {
+  body:has(#lfs-support-chat) #footer-bottom .footer-links {
+    padding-right: 280px;
+  }
+}

@@ -1,0 +1,37 @@
+{% extends "manage/base.html" %}
+{% load i18n static %}
+
+{% block title %}{% trans 'Dashboard' %}{% endblock %}
+{% block help_link %}user/management/dashboard.html{% endblock %}
+
+{% block javascript %}
+<link rel="stylesheet" href="{% static 'lfs/manage/css/dashboard.css' %}">
+<script src="{% static 'lfs/manage/js/dashboard.js' %}"></script>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    {% include "manage/dashboard/tiles.html" %}
+</div>
+
+{# Confirms going back to the default layout (Default in the customize mode). Outside #dashboard, which the reset #}
+{# replaces, so the modal closes normally. #}
+<div class="modal fade" id="dashboard-default-modal" tabindex="-1" aria-labelledby="dashboard-default-title" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="dashboard-default-title">{% trans 'Restore the default layout?' %}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+            </div>
+            <div class="modal-body">
+                {% trans 'Your layout is replaced by the default one: all tiles, in their default places and sizes.' %}
+            </div>
+            <form class="modal-footer" hx-post="{% url 'lfs_manage_dashboard_reset' %}" hx-target="#dashboard" hx-swap="outerHTML">
+                {% csrf_token %}
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans 'Cancel' %}</button>
+                <button type="submit" class="btn btn-primary" data-bs-dismiss="modal">{% trans 'Restore default' %}</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

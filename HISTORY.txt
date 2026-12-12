@@ -1,11 +1,715 @@
 HISTORY
 =======
 
-1.9.1 (unreleased)
-==================
+1.18.0 (unreleased)
+===================
+
+Added
+
+* Sandbox for developers: a clone of django-lfs runs a shop with demo data. ``bin/setup`` creates the SQLite database
+  in ``sandbox/``, the shop (``lfs_init``), the demo data (``lfs_seed``) and the user ``admin`` (password ``admin``);
+  ``bin/run`` starts it on http://127.0.0.1:8042/. ``bin/setup --empty`` leaves out the demo data. Add-ons join
+  through ``SANDBOX_APPS``. The sandbox is only in the repository, not in the package.
+* ``lfs.settings`` provides the Django settings every LFS project needs as named constants
+  (``LFS_AUTHENTICATION_BACKENDS``, ``LFS_CONTEXT_PROCESSORS``, ``LFS_STATICFILES_FINDERS``,
+  ``LFS_DEFAULT_AUTO_FIELD``, ``LFS_CRISPY_ALLOWED_TEMPLATE_PACKS``, ``LFS_CRISPY_TEMPLATE_PACK``,
+  ``LFS_REVIEWS_MODELS``, ``LFS_REVIEWS_IS_REVIEWABLE``), so a project imports them instead of copying their values.
+* Management command ``lfs_seed``: fills a shop that ``lfs_init`` has just set up with demo data, a small clothing
+  shop with products, variants, drawn pictures, a voucher, reviews and orders of the last months. It creates no user
+  and refuses to run without a shop or when the catalog already has products.
+* Environment page (``Utils / Environment``): tiles with the versions of LFS, Django, Python and the database; the
+  installed apps in the groups ``LFS extensions``, ``Apps in project`` and ``Other packages``, each with the package
+  that provides it and its real version (before, most apps showed ``N/A``); and a button ``Copy for support`` that
+  copies it all as plain text.
+* Cookie consent banner in LFS itself (``lfs.cookie_consent``, in ``LFS_APPS``), moved from the add-on
+  lfs-cookie-consent: the same cookie ``cookie-consent``, browser event ``lfs:consent-changed``, template tags
+  (``lfs_cookie_consent_tags``), templates and static files. Its texts are translated, and its settings dialog lists
+  the providers that need consent under their category.
+* Add-ons declare what they need consent for on their app configuration (``lfs_consent``); the setting
+  ``LFS_COOKIE_CONSENT`` asks for consent for a shop's own scripts. While the former add-on ``lfs_cookie_consent``
+  is still installed, Django refuses to start with the error ``lfs.cookie_consent.E002``.
 
 Changed
 
+* Installation docs without lfs-starter: the Docker image is the way to try LFS, and a shop is a Django project with
+  LFS in it, with a complete ``settings.py`` and ``urls.py`` built from the constants of ``lfs.settings``. lfs-starter
+  is no longer maintained; shops that started from it keep working (see the upgrade notes).
+* LFS's own settings (``LFS_INVOICE_PHONE_REQUIRED``, ``LFS_REGISTER_FORM``, ``LFS_DELETE_IMAGES``,
+  ``LFS_SITEMAPS``, ...) have their defaults in one place, ``lfs.settings.DEFAULTS``, and are read when they are
+  used instead of when a module is imported, so ``override_settings`` takes effect in tests. The settings reference
+  lists every setting with its default. Settings that Django needs for model fields or the URL configuration are
+  still read once at start. The names in the apps' settings modules (``lfs.addresses.settings.INVOICE_ADDRESS_FORM``,
+  ``lfs.checkout.settings.ONE_PAGE_CHECKOUT_FORM``, ...) keep working.
+* The contact form is part of LFS: the app ``lfs.contact`` (in ``LFS_APPS``) replaces the package lfs-contact, which
+  is no longer a dependency. URLs, URL names and templates stay the same, and so does the behaviour of lfs-contact
+  2.1: the protection against bots (a hidden honeypot field and a signed start time) and the URLs ending with a slash
+  (``/contact/``, ``/contact-form-sent/``; the old ones without the slash redirect). ``LFS_CONTACT_FORM`` has its
+  default ``lfs.contact.forms.ContactForm`` in ``lfs.settings.DEFAULTS``. Projects remove ``lfs_contact`` from their
+  ``INSTALLED_APPS`` and their requirements; a shop's own form imports ``ContactForm`` from ``lfs.contact.forms``
+  (see the upgrade notes).
+* The order number generator is part of LFS: the app ``lfs.order_numbers`` replaces the package lfs-order-numbers,
+  which is no longer a dependency. It keeps the app label ``lfs_order_numbers``, its table and its migration, so
+  shops keep their last order number. The default of ``LFS_ORDER_NUMBER_GENERATOR`` is
+  ``lfs.order_numbers.models.OrderNumberGenerator``; a shop that still sets the old path stops at start with the
+  error ``lfs_order_numbers.E001`` (see the upgrade notes).
+* The cookie banner, its settings dialog and the footer link "Cookie settings" appear only when something needs
+  consent: an installed app that declares it, or ``LFS_COOKIE_CONSENT = True``. A shop without tracking shows no
+  banner. The settings dialog offers only the categories something needs, and "Accept all" leaves the others
+  declined. The default theme includes the banner itself; a shop's own templates that still load it show it once.
+
+Fixed
+
+* Two orders placed at the same moment could get the same order number. The order number generator now reads and
+  increments the last number under a row lock (on databases with row locks, such as PostgreSQL).
+
+Removed
+
+* The setting ``SOLR_ENABLED``: LFS no longer supports Solr, and the setting only changed the sorting keys for it.
+* django-compressor: LFS no longer uses it. It is no longer a dependency, no longer in ``LFS_APPS`` and
+  ``LFS_STATICFILES_FINDERS``, and the management templates no longer load its tags. Remove ``compressor`` and its
+  finder from your settings (see the upgrade notes).
+
+1.17.1 (2026-12-11)
+===================
+
+Fixed
+
+* Default theme: the account menu links to the management for every user who may manage the shop (permission
+  ``core.manage_shop``), such as a shop manager who is no superuser; before, only superusers got the link.
+
+1.17.0 (2026-12-11)
+===================
+
+Added
+
+* Rating mails: the management page shows the shop's rating mail settings (delay, maximum age and the order states
+  that get a mail) in a card ``Settings`` below ``Sending``, with a link to the shop preferences where they are
+  changed.
+* Reviews: if reviews are moderated, the mail about a new review links the review's page in the management
+  (``Approve review``), where it is activated with ``Update``; the link only opens the page. Reviews that are
+  published at once get no link.
+* Rating mails: the mail thanks the customer in advance ("Thank you in advance!") below the list of products.
+* Products: the column ``Default`` of the variants tab offers ``None (first deliverable variant)``, which removes a
+  chosen default variant again; before, a default variant could only be replaced by another one.
+* Products: the variants tab warns below ``Category variant`` when it is ``Default`` or ``Cheapest prices`` and the
+  chosen default variant is not deliverable, as the shop then shows the product as not deliverable.
+* Developer documentation lists all signals: when LFS sends them, their sender and arguments, and how to connect a
+  receiver (#9).
+* Default theme: the start page shows the first four featured products under the heading "Featured products", or the
+  top sellers under "Top sellers" when there are none (template tag ``home_products``).
+* Default theme: the settings ``LFS_SHOW_GITHUB_STAR`` and ``LFS_SHOW_BUG_REPORT_LINK`` add links to the repository
+  and the issues of django-lfs to the footer, for a demo shop; both are off by default.
+* Shop preferences: the ``Shipping costs page`` (tab ``Default values``) is the page the note ``*inc. VAT`` below
+  the prices on category pages, in the search results and on the product page links to; without one the note is
+  plain text. Before, it always linked to ``/page/versandkosten``, a dead link in shops without that page. The upgrade
+  chooses the page ``versandkosten`` where it exists.
+
+Changed
+
+* The default theme was rebuilt on the theme of a shop in production; see the upgrade notes for a theme that
+  overrides its templates.
+
+  * Product cards: two in a row on phones, the rating stars of the product, flags for "Not deliverable" and a sale
+    with its discount, and the short description only when it says more than the name. How many cards stand in a
+    row follows the width of the screen and the portlet columns beside the list (at most two between both).
+  * Lists of categories, manufacturers and the search show their number of products as a pill beside the heading;
+    the search no longer says "You searched for ...".
+  * Product page: a buy box with the delivery state, the accessories in it, the variants as rows to click, options
+    that lead to a variant that is not deliverable marked as such, and a bar with the price and the cart button at
+    the bottom of the screen on phones.
+  * Checkout: the login page offers login, registration and, where the checkout type allows it, ordering as a guest
+    side by side; the cart of the last step marks shipping and payment with icons.
+  * Account pages, error pages and next steps where there is nothing to show (search without hits, empty cart, 404); the
+    breadcrumbs scroll sideways on phones.
+  * The header shows the shop's name as text instead of the shop's image; the footer no longer lists the
+    categories.
+  * Product properties are shown without the name of their property group.
+* Default theme: the images of the product and category cards fill the width of the card up to 300 pixels (the
+  300x300 thumbnail); before, wide cards showed the 200x200 thumbnail with empty space beside it.
+* Rating mails: the switches ``Test`` and ``Copy to the shop`` on the management page are off by default; before,
+  both were on.
+* German mails greet the customer with "Sehr geehrte(r) <first name> <last name>," instead of "Sehr geehrte
+  Frau/geehrter Herr <first name> <last name>," (order received, paid and sent mails, and the rating mail).
+* Vouchers: the form that creates vouchers says that a limit of 0 makes them unlimited.
+* Code: no variable or parameter is named like a Python builtin (``id``, ``min``, ``max``, ``object``, ``type``,
+  ``format``, ``property``) any more; ruff checks this. Code that calls the renamed functions with keywords, or
+  reverses ``lfs_calculate_price``, ``lfs_calculate_packing`` or ``lfs_my_order`` with ``id``, uses the new names
+  (see the upgrade notes) (#66).
+
+Removed
+
+* Default theme: the template tag ``categories_footer`` and the template ``lfs_theme/categories_footer.html``.
+
+Fixed
+
+* Default theme: the VAT note below the price of a product card (``*inc. VAT``) opens its page; before, the card's
+  link to the product lay over it, so a click opened the product.
+* Search results: the note ``*exc. VAT`` below a net price links to the shipping costs page like ``*inc. VAT``;
+  before, its link had no target.
+* Reviews: the text part of the mail about a new review links the product with the shop's domain; before, the link
+  had no domain.
+* Products with variants but no chosen default variant show their first deliverable active variant on the category
+  and product pages; before, they showed the first active variant even when it was sold out, so the whole product
+  looked not deliverable, with that variant's price, although other variants could be bought. If no variant is
+  deliverable, the first active one is shown as before; a chosen default variant stays.
+* Category pages with the category variant ``Cheapest price``, ``Cheapest base price`` or ``Cheapest prices`` show
+  the cheapest deliverable variant and the cheapest prices of the deliverable variants; before, a sold-out variant
+  could be shown or set the price. If no variant is deliverable, all active variants count as before.
+* Rating mails: when the mail server refuses some of the mails (for example once the provider's limit of outgoing
+  mails is reached), the management page now says, as a warning, how many mails were sent and how many could not be
+  sent and stay due; before, it only named the mails sent. A test run says how many test mails could not be sent.
+* The rating mail greets the customer by name ("Dear <first name> <last name>,") like the shop's other mails.
+* Vouchers with an empty limit, which count as unlimited, can be redeemed again; before, the order was refused
+  with "The voucher has been used up meanwhile".
+* Portlets: the text of a text portlet is written in the text editor (TinyMCE), like the other texts of the
+  management, when the portlet is added or edited; before, its dialog showed the raw HTML in a plain text field. The
+  editor comes back each time the dialog is opened again, and its dialogs (link, source code) take input inside the
+  portlet dialog.
+* Products: an option of a local property on the variants tab may contain a comma, such as ``1,2 m``; before, it
+  was split into the options ``1`` and ``2 m``. Several options entered at once are separated by semicolons
+  (``S; M; L``) instead of commas (#140).
+* Orders: the total of an order always matches its items, also when the customer changes the cart in another tab
+  while the order is placed; before, the order could keep the total of the old cart with the items of the changed
+  one (#201).
+* Category pages show a price that excludes tax (price calculator ``Price excludes tax``) without tax, like the
+  product page and the portlets, also as the cheapest price of a product's variants; before, they added the
+  customer's tax and still said "exc. VAT" (#194).
+* A product with variants whose variants are all inactive is treated as inactive: it is no longer listed in
+  categories, the search, on manufacturer pages and in product portlets, and its page is not found (except for
+  superusers); before, it was shown with empty selections and an "Add to cart" button that failed (#98).
+* Search on PostgreSQL: a migration creates the extension ``unaccent``, which the search uses with
+  ``django.contrib.postgres``; on a new database the search failed with "function unaccent(character varying) does
+  not exist".
+* Reviews of a product with variants belong to the product with variants, which rating mails link to: the page of
+  a variant shows its reviews and average rating and stores a new review for it, and so do the average rating
+  portlet and ``Product.get_average_rating``. A migration moves reviews stored on variants to their parent. Before,
+  reviews written from a rating mail never showed on the product page, and reviews written there were stored on
+  the variant shown.
+
+1.16.0 (2026-12-10)
+===================
+
+Added
+
+* Rating mails: the shop's preferences choose the order states whose orders get a rating mail (``Rating mail order
+  states``, ``Shop.rating_mail_states``); ``Closed`` by default, as before. Delay and maximum age count from the
+  order's last change of state. With no state chosen, no rating mails are sent.
+
+1.15.1 (2026-12-10)
+===================
+
+Changed
+
+* Rating mails: each product shows its image, and the mail says on which day the order was placed ("Bought on ...").
+  The items of ``lfs/reviews/rating_mail.html`` and ``.txt`` have ``image_url``, the absolute URL of the product's
+  image (empty without one); themes that override the templates can show it. In German "Sie" is capitalised in the
+  heading.
+
+Fixed
+
+* The rating mail, the thank-you mail for a review and the shop's mail about a new review link to the shop with https
+  instead of http.
+
+1.15.0 (2026-12-10)
+===================
+
+Added
+
+* Back-in-stock notifications: on a product that is not deliverable (also a variant or a product out of stock) the
+  default theme shows a form instead of the cart button. The customer confirms the address with the button of the
+  page the mail links to (double opt-in) and gets one mail when the product is active and deliverable again; the
+  notification is then marked as notified and gets no further mail (sending the form again starts over with a new
+  confirmation). The confirmation mail and page link to a page whose button cancels it; opening a
+  link alone changes nothing. A confirmed address that subscribes again gets a mail that it is on the list; the
+  shop's answer is the same for every address. The shop preferences switch the notifications on and
+  off (on by default) and take the page of the privacy policy, which the form links to. The management lists and
+  deletes the notifications (Marketing / Back-in-stock notifications), the dashboard has a tile with the products
+  customers wait for (on by default, in a new last row), and the command ``cleanup_back_in_stock`` (also run by ``lfs_cleanup``) deletes notifications
+  not confirmed within 7 days and notified ones 30 days after their mail. The management list filters by product,
+  address and state and shows whether the notifications are on. See the upgrade notes.
+
+* Rating mails: the shop preferences set the delay after which a closed order is due (14 days, as before) and a
+  maximum age (60 days): older orders get no rating mail. The command ``lfs_send_rating_mails`` sends the due mails
+  as the button does (with ``--dry-run`` it only counts them), for a daily cron job. The rating mails page lists the
+  waiting orders with the day their mail is due ("now" for the due ones) and their total, and has a tab of the sent
+  mails that marks the customers who wrote a review since. It sends in place with a busy button and no page load, and
+  reloading the page after sending sends nothing again. The dashboard tile shows the mails sent today and the last
+  sending.
+
+* Management: a dark mode. The management follows the system's light or dark mode; the user menu (top right) has
+  Light, Dark and System to choose one for the browser, which it keeps across pages and visits. Buttons, links and
+  active states take a lighter pine in dark mode, and the text editors, date pickers and searchable selects follow
+  the mode. Templates of add-ons use Bootstrap's ``bg-body``, ``bg-body-tertiary`` and colour variables instead of
+  ``bg-white``, ``bg-light`` and fixed colours (see the upgrade notes); text editors of add-ons get the dark skin
+  without a change.
+* Documentation: the release notes are available in German too
+  (https://docs.django-lfs.com/de/introduction/release_notes.html). ``HISTORY.txt`` stays the English source; its
+  entries are translated in ``docs/locale/de/LC_MESSAGES/introduction/release_notes.po``.
+* The package on PyPI links to the documentation and to the release notes as changelog.
+* Management: the product pages show at the end of the search field how many products the list holds for the search
+  and the filter (variants not counted); the number follows the search as you type.
+* Management: the stock filter of the product list and of the product pages has ``Low stock``: the products of the
+  dashboard tile "Low stock", up to the threshold the manager set there (a product with variants once for its
+  variants). The tile and the filter share the rule ``lfs.catalog.stock.low_stock(threshold)``.
+* Shop: who writes a review gets a thank-you mail with a link to the product, sent from the shop's sender address in
+  the shop's mail layout; if reviews are moderated, it says that the review appears after a check. It goes only to
+  reviewers with an e-mail address (entered in the form, or of their account).
+
+Changed
+
+* Properties have a "Google attribute" (size, colour, material, pattern or none) that decides how their values of a
+  variant appear in the structured data of the product page (schema.org ``variesBy``), instead of keywords in the
+  property's title. A migration sets it from the title as before, and "Abmessung" now counts as a size; see the
+  upgrade notes.
+* Dashboard: every tile whose figures come from a list of the management has a footer that leads to it (orders,
+  open orders, reviews, ...), and the card footers of the management are tinted. Every tile fits a single row at any
+  width: lists show as many entries as fit (also the open orders, the greeting's tasks and the products waited for),
+  long names take one line, and charts may be lower.
+* Default theme: every page starts its content at the same distance below the header (``#content`` has a top
+  padding; the templates lost their own top margins), the back-in-stock pages have breadcrumbs, and the delivery time
+  of a product is a green or red flag with an icon. The back-in-stock form is one row of field and button with a
+  small bell label and a privacy link, its answer shows a check or an exclamation mark, and the confirm page
+  confirms by itself with JavaScript (with a retry on an error; without JavaScript it keeps its button).
+* Management: the rating mails and the back-in-stock list have the sidebar layout of the other lists.
+* ``lfs.marketing.utils.get_orders`` takes the shop instead of a number of days and returns the orders due by the
+  shop's delay and maximum age.
+* Management: the forms fit the screen. On a phone the pages with a list on the left (delivery times, products,
+  orders, ...) show the list above the content, and no page scrolls sideways any more. On a wide screen forms of
+  labels and fields (shop settings, payment and shipping methods, taxes, SEO, a product's data, ...) are at most 48rem
+  wide and the units at most 32rem, instead of running over the whole window, and the fields of a product form are
+  equally wide; a variant's data keep the parent's values beside the fields, and tables and the editors for the main
+  texts stay wide. Templates can use the CSS classes ``lfs-form-width`` and ``lfs-form-width-narrow`` for this.
+* Management: the sections of a form are light cards with their heading inside (class ``lfs-form-section``) instead
+  of dark boxes with the heading on the border. Sections that held a single field under a heading repeating its label
+  are merged: a product's general data, name and URL; its three SEO fields; the shop's price calculator and delivery
+  time (now under "General").
+* Management: the shop's invoice and shipping countries are lists of checkboxes (class ``lfs-checkbox-list``, which
+  scrolls when long) instead of multiple selects, where a click without Ctrl lost the other countries.
+* Management: the units table on the Shop settings page highlights the row under the pointer and keeps its Add button
+  on one line.
+* Management: the portlet palette scrolls with the slots until it reaches the top of the page, then stays in view; its
+  tiles are a little wider, and long portlet names wrap between words instead of being hyphenated.
+* Default theme: the product portlets (for sale, latest, featured, topseller, recent and related products) show the
+  price in one left-aligned line under the name: a sale price first in bold, the former price small and struck
+  through, and a badge with the discount in whole percent. A price unit that only counts pieces ("Stück", "pcs.") is
+  left out; the base price stays on a line of its own, and the names are a little smaller.
+
+1.14.0 (2026-12-09)
+===================
+
+Added
+
+* Management: add-ons can add tabs to the Shop settings page: they register a ``ShopTab`` (key, label, view,
+  template) with ``lfs.manage.shop.tabs.register_shop_tab``, LFS lists it after its own tabs and serves its view under
+  ``/manage/shop/tabs/<key>/`` (URL name ``lfs_manage_shop_tab``) after checking the ``manage_shop`` permission. See
+  the developer how-to "How to add a tab to the shop settings".
+* Management: a Units tab on the Shop settings page holds the units of the products (pcs., Paket, qm, ...), so a shop
+  owner adds, renames, sorts (drag and drop or Alt+Arrow) and deletes them without a code change; everything is saved
+  at once with the save pill. Renaming a unit renames it in the products that use it; a unit that products still use
+  cannot be deleted, and the tab says how many products use it. The product forms offer this one list for the price
+  unit, the quantity field unit, the base price unit and the packing unit, and a product keeps a unit that is no longer
+  in the list.
+* Template tag ``{% top_categories as categories %}`` (``lfs_tags``): the top-level categories of the shop's menu with
+  name, URL and image, from the cached navigation tree, for a theme's category tiles on pages that show nothing else.
+
+Changed
+
+* The settings ``LFS_UNITS``, ``LFS_PRICE_UNITS``, ``LFS_BASE_PRICE_UNITS`` and ``LFS_PACKING_UNITS`` are removed; a
+  migration takes over their values once as the shop's units, followed by every other unit the products use (see the
+  upgrade notes).
+* The search orders its results by relevance until the customer chooses a sorting: products whose name contains the
+  search term first, then those that match only in other texts; within both, deliverable products before not
+  deliverable ones, then the shop's default sorting. The sorting of the search page offers "Relevance" to go back to
+  this order.
+* The figures of the dashboard and the filter of the order list moved out of the management, so that add-ons compute
+  the same numbers: revenue, average order value and top products to ``lfs.order.figures`` (for any period of days,
+  compared with the same days a year earlier), the stock figures to ``lfs.catalog.stock`` (with the number of low
+  stock products and the shelf warmer days as arguments), and the order filter to ``lfs.order.filters.filter_orders``.
+  ``day_range`` moved from ``lfs.manage.utils`` to ``lfs.core.utils``. The management pages work as before.
+* Theme: the carousel shows its arrows left and right of the bullets in one row below the slides, on phones too, so
+  they no longer cover the image or the text. On phones each slide is as high as its own content. Autoplay pauses
+  while the pointer or the keyboard focus is in the carousel and is off for visitors who prefer reduced motion. A link
+  in a heading of the slide text is shown as a button in the dark accent colour, readable in every theme colour.
+  The arrows, bullets and slides are labelled for screen readers in the shop's language.
+
+Fixed
+
+* Management: the Data tab of a product shows the price unit again. It was missing since the tab was rewritten, and
+  saving the tab emptied the product's price unit.
+* Theme: empty paragraphs, paragraphs with only ``&nbsp;`` or line breaks, and line breaks at the start or end of a
+  carousel text no longer leave large gaps in the slide; the new template filter ``tidy_editor_html`` of
+  ``lfs_theme_tags`` removes them.
+
+1.13.0 (2026-12-08)
+===================
+
+Added
+
+* Setting ``LFS_HIDDEN_ORDER_STATES``: built-in order states a shop does not use, e.g. ``[7]`` for Prepared when the
+  shop has a custom state of its own for it, are no longer offered in the management and not counted as open orders.
+
+1.12.0 (2026-12-08)
+===================
+
+Added
+
+* Management: on the Topseller and Featured pages, products are picked by drag and drop. Rows are selected like in a
+  file manager (click, Ctrl/Cmd+click, Shift+click; a double click opens the product) and dragged together from the
+  products into the list at the position where they belong (below the last row for the end), back to the products to
+  remove them (they go to the top there), or within the list to sort them. As on the other management pages, nothing
+  changes before "Save" in the save pill, and "Cancel" brings back the stored list; products that saving adds or
+  removes are marked "New" or "Will be removed", also while the products are searched or scrolled. The products on the
+  left load more while scrolling down instead of being split into pages.
+* Management: on the Topseller and Featured pages, the products on the left can be limited to active ones with
+  "Only active products", which is on at first. Search, category and this switch now work together instead of each
+  resetting the others, and the address holds all three, so reloading the page keeps them.
+* Management: the Accessories and Related products tabs of a product work like the Topseller page: products are
+  dragged from the products on the left (searchable, filtered by a category and by "Only active products", loading
+  more while scrolling) into the list on the right and back, and everything is saved at once with the save pill.
+  Accessories are sorted by drag and drop and keep a quantity input per row; related products are a set, so products
+  dropped there go to its top. A variant's "Active accessories" and "Active related products" switch is saved with
+  the save pill too.
+* Management: a property or property group opened from the Properties tab of a product shows "Back to <product>"
+  above its tabs, which returns to that tab. The link stays while moving between the tabs of the property or group
+  and after saving there.
+* Documentation: the developer how-to "How to add own portlets": the model, the name and icon of a portlet type in
+  the management, the defaults its form needs to be added without a dialog, and the registration.
+* Shop: a page with the top sellers at ``/topseller/`` (URL name ``lfs_topseller``) shows the top sellers chosen in
+  the management, in their order, as product cards with prices like a category. The link "All topseller" below the
+  top seller portlet leads there.
+* Management: the Variants tab of a product is saved as a whole with the save pill, like the other product tabs:
+  nothing changes before "Save", and "Cancel" brings back the stored state. Local properties, their options and the
+  variants are sorted by dragging their handle (or with Alt+Arrow up/down on it). "Add property" and "Add option" put
+  the new property or option on the page, marked "New"; "Add variants" puts a row, marked "New", into the list of
+  variants for every combination that no variant or new row has yet. "Save" creates them, in the order shown. The
+  trash button marks a property, option or variant "Will be removed" (Undo takes it back), and "Save" lists what it
+  deletes and asks before deleting it.
+* Management: the images and attachments of a product and the files of a static block are sorted by drag and drop
+  (images as cards, attachments and files as rows) or with Alt+Arrow keys on their handle, instead of with position
+  numbers. A trash button marks an entry "Will be removed" (click again to undo); everything is saved at once with the
+  save pill, "Cancel" brings back the stored list, and deleting asks for a confirmation ("Save and remove"), which
+  the server checks too. Add-ons can sort their own lists the same way (``sortable-items.js``, the snippets
+  ``manage/snippets/sortable_item_*.html`` and ``lfs.manage.utils.save_sorted_items``).
+
+Changed
+
+* Shop: the product lists of categories, manufacturers and the search load page by page instead of showing page
+  numbers. Near the end of the list the next page loads by itself, twice, then with the button "Load more products";
+  above it the shop tells how many of the products the visitor has seen ("You have seen 24 of 80 products") and shows
+  a bar. The button is a real link to the next page (``rel="next"``). On categories and manufacturers the address
+  follows the page in view (``?start=N``); opened at such an address the list shows the pages up to N (at most five,
+  with a link "To the start of the list" when it does not reach back to the first) and scrolls there, and the way back
+  from a product lands at that product. The search keeps its address. Changing the sorting starts the list at its
+  first page. New: the template ``lfs/catalog/categories/product/load_more.html`` and the script
+  ``lfs_theme/js/product_list.js``.
+* Shop: the search shows as many products on a page as the shop's format sets for categories (product rows × product
+  columns) instead of always ten.
+* Shop: on the search page the search field and the sorting stand side by side (below each other on narrow screens).
+* Shop: product cards show the product name on a band across the whole card, always two lines high, so the prices of
+  a row line up; links in the cards are not underlined, and hovering only colours the border.
+* Management: criteria (of discounts, customer taxes, payment and shipping methods, and of their prices) are ordered by
+  dragging their rows by a handle, or with Alt+Arrow up/down on the focused handle, instead of typing a position. The
+  trash button marks a stored criterion "Will be removed" until "Save" (click again to keep it), new rows are marked
+  "New", and "Cancel" brings back the stored criteria; the plus button of each row is gone, "Add criterion" adds a
+  row at the end. The criteria dialogs of payment and shipping prices work the same way as the tabs. A criteria form
+  whose order does not name each of its rows exactly once is refused, and nothing is saved.
+* Management: criterion values with several choices (countries, payment and shipping methods) are ticked as
+  checkboxes in a scrolling box instead of picked in a multiple select; above a list of more than eight values, a
+  search field filters it. Criteria rows have more room, and the row under the pointer is marked and shows its drag
+  handle.
+* Management: the portlets on the Portlets tab show the icon of their type instead of its name; the name is the
+  icon's tooltip.
+* Management: the portlet types in the palette of the Portlets tab have more room, so long names wrap inside their
+  border.
+* Management: on the Portlets tab, portlets are added by drag and drop. The ``Add new portlet`` card beside the slots
+  lists the portlet types with an icon each and their translated names; a portlet type dragged into a slot is added
+  at once at the place where it was dropped, with its type's name as title and the defaults of its other fields,
+  without a dialog (it is edited with the pencil). A click on a portlet type (or Enter or the space bar) adds it at
+  the end of the first slot. The edit dialogs no longer ask for the slot (a portlet is moved by dragging it) and
+  name the portlet type in their heading. The select and the ``Add portlet`` button are gone. Moving and sorting portlets by drag and drop now
+  works on the Portlets tab of categories, products and manufacturers too, not only on the shop and pages.
+* Management: the Portlets tab is saved as a whole with the save pill, like the other tabs: moving and sorting
+  portlets, adding and editing them (``Apply`` in the dialog checks the fields and marks the portlet ``New`` or
+  ``Changed``), removing them (marked ``Will be removed``, click again to keep) and the blocked parent slots are
+  stored together by ``Save``, which asks first when it deletes portlets; ``Cancel`` shows the stored portlets again.
+  Nothing is stored before ``Save``.
+* Management: each slot of the Portlets tab lists the portlets the object inherits (from its parent category, the
+  shop, the root page, ...) above its own, read-only, with a link to the object they come from; they are struck
+  through and marked ``Blocked`` while the slot is blocked, also before saving.
+* Management: the lists of reviews, orders, customers, carts and products, the image library and the image browser of
+  the text editors, the available products and properties of a property group, the products of a property, and the
+  lists beside a review, order, customer or cart load more entries while scrolling down instead of being split into
+  pages; the number of all entries is shown in the heading. Filters, search and sorting stay, and a link "Load more"
+  works with the keyboard and without JavaScript. The list beside a review, order, customer or cart starts with the
+  entries around the open one, which stays marked however far down the list it is, and "Load previous" shows those
+  before them. The choices "Products per Page" and "Properties per Page" of a property group are gone.
+* Theme: portlets have their title as a header band and their link as a footer band; the pages portlet lists its
+  pages as rows divided by lines and marks the page being read.
+* Theme: the left portlet slot is as wide as the right one on wide screens too (3 of 12 columns); before it narrowed
+  to 2 columns from 1400 px.
+* Theme: every portlet is a card like the filter portlet, with a border, rounded corners and its title in bold.
+* Theme: the product portlets (featured, for sale, latest, recent and related products, topseller) show one row per
+  product with a small image (or a placeholder), the name in at most two lines and the price of the category page,
+  with "from" prices and, for sale, the former price struck through beside the sale price in the accent colour. The
+  whole row is the link; the VAT note stands once below the rows instead of under every product. The topseller portlet
+  shows prices too. The slideshow of the featured, for sale and latest portlets is unchanged. The portlets load the
+  images of their products with them, so their queries no longer grow with the number of products.
+* Management: hints such as "There are no attachments" are shown in the management's green instead of Bootstrap's
+  light blue.
+* Docs: new screenshots of the management in its current design, in English and German (the German documentation
+  shows the German management), one for every page and tab the user documentation describes, and a short video of
+  customizing the dashboard. ``bin/screenshots`` takes them all.
+* Management: the Products tab of a category works like the Related products tab of a product: products are dragged
+  from the products on the left (searchable, filtered by a category and by "Only active products", loading more while
+  scrolling) into the products of the category on the right and back, and saved at once with the save pill; "Cancel"
+  brings back the stored products. The products of the category load more while scrolling too and have a search of
+  their own; saving changes only the products moved, also when not all of them are loaded. The filter by manufacturer
+  is gone, as on the other pages that pick products.
+* Management: the Products tab of a manufacturer works like that of a category: products are dragged between the
+  products on the left and the products of the manufacturer on the right and saved at once with the save pill. A
+  product of another manufacturer shows it on the left and moves here on saving, after the move is confirmed in a
+  dialog that lists these products with their manufacturer; a product dragged out is left without manufacturer.
+  Variants are not offered, as before. The search finds products by SKU too, and inactive
+  products are hidden until "Only active products" is switched off.
+* Management: the Products tab of a discount works like that of a category: products are dragged between the
+  products on the left and the products of the discount on the right and saved at once with the save pill. While the
+  discount has no products, or will have none after saving, a hint above the list says that it then applies to the
+  whole cart. The filter by manufacturer is gone, as on the other pages that pick products.
+* Management: the Help link leads to the section of the documentation that describes the open tab (for instance
+  the Stock tab of a product), not only to the top of the page. The Carousel tab of the preferences, which the docs
+  do not describe yet, still opens the page.
+
+* Management: the Properties tab of a product is saved at once with the save bar, like the other tabs with fields:
+  property groups and the values of their properties together, and ``Cancel`` discards all changes. Property groups
+  are added by searching for them (``Add property group``) instead of a list that needed Ctrl/Cmd, and listed with
+  their number of properties; a group to remove is marked until saving (``Undo`` takes it back), and saving asks
+  first and names how many stored values of the product each removed group deletes. The values are shown per group,
+  with a card each for default, filter and displayed values side by side and every property at the same height in
+  all cards; options of select fields are checkboxes in columns, and long lists can be shown in full. Saving keeps
+  the values of local properties, which saving one kind of values deleted before.
+* Management: the hint on the Properties tab of a product with variants links to its Variants tab.
+* Management: the lists beside the properties and the property groups are useful with many entries. A property shows
+  its title (when it differs from the name), its field type, icons for its uses (For variants, Filterable,
+  Configurable, Display on product), the number of groups it is in and the number of products that have it through
+  them; the search finds it by name and title, and a filter shows the properties of one use or field type, or those
+  without products. A property group shows its numbers of properties and products, and a filter shows the groups
+  without products or without properties. Search and filter stay while moving between entries and tabs.
+* Theme: in the variant list of the product page a variant whose name differs from the product's name shows it in a
+  small line below its property values. The list no longer has a ``Name`` column when the names of the variants
+  differ.
+* Management: the empty Topseller and Featured lists no longer show a hint; they are the space to drop products on.
+* Management: on the Topseller and Featured pages, the categories to filter the products by can be searched by name
+  (Tom Select); each category shows the path of its parent categories. The page reads them with one query instead of
+  one per category.
+* Management: on the Topseller and Featured pages, the products are sorted by the name the shop shows, so variants
+  that take their parent's name follow their parent instead of standing at the top; an icon tells the kind of product,
+  and variants show their options. Variants right under their parent are indented, in the list too.
+* Shop: several displayed values of one property are shown in one line, separated by commas in the order of the
+  options (e.g. "DIN Richtung: links, rechts"), on the product page, in the cart and in the order mail, instead of one
+  line per value. ``Product.get_displayed_properties()`` returns one entry per property and group with the joined
+  value and reads the options with one query.
+* Management: every file upload has a drop zone instead of the browser's bare file button: files are dropped on it
+  or chosen by clicking it (or with Enter or Space). On the Images and Attachments tabs of a product, the static
+  block's Files tab and the image library, dropped files fill the selection that the Upload button stores; on a form's
+  file field (category, manufacturer, shop, page, payment and shipping method) the dropped file is shown with its
+  name and, for an image, a preview, and stored with "Save"; "Cancel" forgets it. Files the field does not accept
+  and more than one file on a field for one file are refused with a message, and a file dropped beside a zone no
+  longer makes the browser leave the page to open it.
+* Management: deleting selected vouchers and sending an order again are confirmed in a modal of the management
+  instead of the browser's own dialog. For vouchers it says how many will be deleted and how many of them have already
+  been used; for an order, the address the mail goes to. Vouchers are deleted only from the modal; a POST to the
+  vouchers tab deletes none any more.
+* Management: the hint on the Properties tab of a product with variants says that the values of its properties are
+  entered on the Properties tab of each variant, and links "To the variants".
+
+* Management: the Products and Properties tabs of a property group and the Property Groups tab of a property work by
+  drag and drop like the Products tab of a category: products, properties or groups are dragged from the left into
+  the list on the right and back, marked "New" or "Will be removed", and saved with the save pill; "Cancel" brings
+  back the stored list. The properties of a group are an ordered list, sorted by dragging, and dropped where they
+  belong; a property added to a group from the property's side comes last. The products of a group are found by name
+  or SKU, a category and "Only active products", and both lists load while scrolling.
+* Management: removing products or properties from a property group, or a property from groups, asks at "Save" in a
+  dialog that says what is lost in products ("Shirts – 312 products lose their value for “Colour”") and that it
+  cannot be undone; without that confirmation the server refuses the save and changes nothing.
+* Management: the options of a select field are edited on the property's Data tab and saved with its save pill
+  instead of one by one. "Add" puts a new option at the end, marked "New"; the trash button marks an option "Will be
+  removed" (click again to keep it), and "Save" asks first in a dialog how many products lose each option as their
+  value. A save refused for an invalid field or option shows the options as they were entered.
+
+Fixed
+
+* Management: saving a stored criterion of countries, payment or shipping methods with none of its values chosen
+  stores it without values; before, it caused a server error.
+* Theme: the link "All topseller" below the top seller portlet led to the list of information pages; it leads to the
+  new top seller page now.
+* Management: in the product list beside the product pages, the open variant is written in white on its highlight;
+  before, its name stayed grey and could hardly be read on the dark green.
+* Management: saving the topsellers or featured products with unknown or repeated product ids is refused as a whole
+  instead of skipping them or causing a server error.
+* A variant whose parent product no longer exists counts as inactive; before, the topseller and featured pages
+  failed with a server error when one was in the list.
+* Management: saving accessories or related products with unknown or repeated products, the product itself or a
+  quantity that is not above 0 is refused as a whole instead of skipping them.
+* Management: in the customize mode of the dashboard, the sidebar no longer jumps when a tile is switched on in a
+  window lower than the sidebar; its list of switches scrolls on its own instead. Before, another switch could end
+  up under the pointer, and the next click switched the wrong tile.
+* Management: the image of a payment or shipping method is stored when its Data tab is saved; before, the form did
+  not send files, and the chosen image was lost.
+* Management: the pages of payment and shipping methods no longer load the scripts ``payment_methods.js`` and
+  ``shipping_methods.js``, which did not exist (the browser got a 404, and a shop with hashed static file names a
+  server error).
+* Management: opening or saving the criteria of a payment or shipping price without htmx leads to the method's Prices
+  tab; before, the shipping price failed with a server error (missing template).
+* Management: changing a criterion row to the type Country, Payment Method or Shipping Method no longer preselects
+  the values of the criterion with the id 1.
+* Management: "Add Price" on the Prices tab of payment and shipping methods uses the management's colours instead of
+  Bootstrap's green.
+* Management: the Save buttons say "Speichern" in German, as the documentation does; before, Django's admin
+  translation "Sichern" won.
+* Management: the checkboxes on the Data tab of a property are shown in the management's colours and lined up with
+  their labels, like on the product tabs, instead of as the browser's own blue checkboxes.
+* Management: choosing a type in the filter of the properties on the Properties tab of a property group shows the
+  properties of that type; before, every type caused a server error, and the filter offered a type "Checkbox" that
+  does not exist.
+* Management: deleting vouchers with an id that is not a number deletes nothing instead of causing a server error.
+
+Removed
+
+* Management: the checkboxes and the buttons "Add to Topseller", "Remove from Topseller", "Add to Featured
+  Products" and "Remove from Featured" of the Topseller and Featured pages, with their URLs
+  (``lfs_manage_add_topseller``, ``lfs_manage_delete_topseller``, ``lfs_manage_sort_topseller`` and the same for
+  ``featured``) and the scripts ``topseller.js`` and ``featured.js``. Both pages save their list with
+  ``lfs_manage_save_topseller`` and ``lfs_manage_save_featured``.
+* Management: the checkboxes, the buttons "Add as Accessories", "Add as Related", "Save Changes" and "Remove
+  Selected", the position inputs and the page size of the Accessories and Related products tabs, with the templates
+  ``manage/products/tabs/_accessories.html``, ``_available_accessories.html``, ``_assigned_accessories.html``,
+  ``_related.html``, ``_available_related.html`` and ``_assigned_related.html``. Both tabs use
+  ``manage/products/tabs/_product_list.html``. The templates ``manage/topsellers/_products_list.html``,
+  ``_topseller_list.html``, ``manage/featured/_products_list.html`` and ``_featured_list.html`` are replaced by the
+  snippets ``manage/snippets/product_list_filters.html``, ``product_list_offered.html`` and
+  ``product_list_picked.html``, which all four pages share.
+* Management: the buttons "Save blocked parent slots", "Save portlet" and "Delete Portlet" of the Portlets tab, with
+  the URLs ``lfs_update_portlets``, ``lfs_sort_portlets`` and ``lfs_delete_portlet`` and the template
+  ``manage/portlets/delete_portlet.html``. The tab is saved with ``lfs_save_portlets``.
+* Management: the checkboxes, the buttons "Add to Category" and "Remove from Category" and the manufacturer filter of
+  the Products tab of a category, with the templates ``manage/categories/tabs/_available_products.html`` and
+  ``_assigned_products.html``. The tab uses the snippets ``manage/snippets/product_list_*.html``.
+* Management: the checkboxes and the buttons "Add to Manufacturer" and "Remove from Manufacturer" of the Products tab
+  of a manufacturer, with the templates ``manage/manufacturers/tabs/_available_products.html`` and
+  ``_assigned_products.html`` and the script ``manufacturers.js``.
+* Management: the checkboxes and the buttons "Add to Discount" and "Remove from Discount" and the manufacturer filter
+  of the Products tab of a discount, with the templates ``manage/discounts/tabs/_available_products.html`` and
+  ``_assigned_products.html`` and the script ``discounts.js``.
+* Management: the page ``manage/payment_methods/payment_price_criteria.html``; the criteria of a price are edited in
+  the dialog of the Prices tab only.
+* Management: the checkboxes and the buttons "Add to Property Group" and "Remove from Property Group" of the Products
+  and Properties tabs of a property group, the sort URL ``lfs_manage_sort_property_group_properties`` (which saved
+  the order at once), the script ``property_groups.js`` and the templates
+  ``manage/property_groups/tabs/_available_products.html``, ``_assigned_products.html``,
+  ``_available_product_rows.html``, ``_available_properties.html``, ``_assigned_properties.html`` and
+  ``_available_property_rows.html``.
+* Management: the URLs ``lfs_add_property_option``, ``lfs_update_property_option`` and ``lfs_delete_property_option``,
+  which stored a select field's options one by one; the options are saved with the property's Data tab.
+* Management: the buttons of the Variants tab that changed the product at once: ▲/▼ of the local properties, the
+  delete buttons of properties and options (with their browser confirmations), "Delete selected" with the checkboxes
+  of the variants, "Save" below the variants, "Change category variant" and "Change variant display type", and the
+  "Position" column of the variants. The tab's view drops the actions ``add_local_property``,
+  ``add_local_property_option``, ``delete_local_property``, ``delete_local_property_option``,
+  ``move_local_property``, ``add_variants``, ``update``, ``delete``, ``edit_sub_type`` and
+  ``update_category_variant`` for ``save`` and ``preview_variants``, and the form ``DefaultVariantForm`` is gone.
+* Management: the checkboxes, the position inputs and the buttons "Save Changes", "Delete Selected Images", "Delete
+  Selected Attachments" and "Delete Selected Files" of the Images and Attachments tabs of a product and the Files tab
+  of a static block, and the script ``static-blocks.js``. The tabs no longer read ``position-<id>``, and their
+  separate delete actions are gone.
+
+1.11.0 (2026-12-07)
+===================
+
+Added
+
+* Management: the type of a product (Standard, Product with variants, Configurable product) can be changed on its
+  Data tab. Nothing is deleted: the variants of a product with variants stay stored, and switching back shows them
+  again. Before the type of a product with variants changes, the manager confirms it in a dialog that names the
+  number of variants.
+* Management: a dashboard tile ``Quick links`` with links to ``Orders``, ``Products`` and ``Categories``; it is
+  shown by default. Users who customized their dashboard before see it switched off and can switch it on in the
+  customize mode.
+* Management: dashboard tiles have a height of one to three rows, which each user changes in the customize mode by
+  dragging the top or bottom edge of a tile, as the width by its side edges. All rows of the grid are equally high; a chart
+  fills the height of its tile and a list shows as many entries as fit.
+* Management: in the customize mode of the dashboard, pointing at a switch in the sidebar (or focusing it with the
+  keyboard) marks its tile in the grid with a dashed frame.
+
+Changed
+
+* Management: a calmer header. The shop name at the left edge leads to the shop in a new tab, with an arrow icon
+  after it; ``Go to shop`` and the quick links are gone from the header (the quick links are now a dashboard tile).
+  The help and the user menu show their names on windows from 1400 pixels wide.
+* Management: a new default layout of the dashboard, the daily work first and the revenue below it: the greeting,
+  the latest orders and the open orders (two rows high) at the top, then a row with the reviews to moderate, out of
+  stock, the due rating mails and the quick links, a row with the revenue figures and the average order value, and the
+  two charts (two rows high) at the bottom; no tile is stretched and no cell stays free. The sidebar of the customize
+  mode lists the tiles in this order, each switch on a row of its own with a line between the rows. A layout
+  customized before gets the default heights: each of its rows becomes as high as its highest tile, and the tiles keep
+  their order and columns.
+* Management: the dashboard tile ``Out of stock`` is shown also when no product manages its stock amount, and then
+  says so; before, it stayed hidden although it was switched on.
+* Management: the management has colours of its own, the same in every shop: a pine header with a yellow line and a
+  pine footer, and pine as the accent of buttons and active states. It no longer takes the accent of the default
+  shop theme.
+* Shop: the variants of a product that is no longer a product with variants are not shown, found or sold: their
+  pages are not found, they cannot be added to the cart, the topseller portlet leaves them out, and the search no
+  longer finds the product through their texts. One already in a cart is left out of the cart and the order, as
+  the item of an inactive product is.
+* The featured products portlet leaves out inactive products (and variants of a product that is no longer a product
+  with variants).
+* Management: the product list beside the product pages shows 50 products at a time and loads the next ones when
+  the list is scrolled to its end, and loads the variants of a product when its arrow is clicked. Pages of shops
+  with many products open faster.
+
+Fixed
+
+* Shop: a variant in the cart whose product was deactivated is left out of the cart and the order; before, it could
+  still be ordered.
+* Management: on the Topseller and Featured Products pages, adding or removing products updates both lists at once:
+  an added product leaves the products list and a removed one comes back, and the products list keeps its search
+  and category filter. Before, only the right list changed until the page was reloaded.
+* Removing a topseller failed with a server error when the product was a variant whose parent product no longer
+  exists; such a variant now counts as having no categories.
+
+1.10.0 (2026-12-06)
+===================
+
+Added
+
+* Management: each user lays out their dashboard on a grid of four columns: which tiles they see, in which cell
+  and one to four columns wide; cells may stay free. ``Customize`` on the dashboard opens a sidebar with a switch
+  for every tile; the tiles can be dragged onto free cells or onto each other (they swap), and made wider or
+  narrower by dragging their left or right edge. ``Default`` restores the default layout. The layout is stored per
+  user in the new model ``lfs.manage.models.DashboardSettings`` (run ``migrate``). Tiles are entries of
+  ``lfs.manage.dashboard.tiles.TILES``; see the how-to "How to add a dashboard tile". The dashboard computes only the
+  tiles a user sees. By default all tiles but the top products and the new customers are shown, the two revenue
+  charts side by side.
+* Management: a dashboard tile "New customers of the last 30 days".
+* Management: a dashboard tile "Latest reviews": the 5 newest reviews with date, product, score and state.
+* Management: a dashboard tile "Shelf warmers": the 5 products with the most stock that did not sell for 90 days.
+* Management: a dashboard tile "Orders per day against the previous year", a chart of the last 30 days.
+* Management: a dashboard tile "Low stock": the 10 products with the least stock up to a threshold each user sets at
+  the tile (new field ``DashboardSettings.low_stock_threshold``, run ``migrate``).
+* Management: a dashboard tile "Greeting" at the top left: a greeting by the time of day, the weather at the shop's
+  new field ``City`` (from Open-Meteo, cached for half an hour) and what is to do today.
+* Management: the page scrolls while a dashboard tile is dragged near the top or bottom of the window.
+* Management: the Escape key leaves the customize mode of the dashboard.
+* Management: the order list can be filtered by the state "Open orders" (submitted, paid, prepared, payment failed
+  or flagged), the product list by "Out of stock". Each task of the greeting tile leads to its filtered list, and
+  the tile "Out of stock" to the products out of stock.
+
+Changed
+
+* Management: Bootstrap is built from the colours of the default theme (``_colors.scss``), so buttons, links,
+  active menu items, focus, selection and drag and drop use the theme's accent instead of Bootstrap's blue;
+  danger and success use the theme's red and green. The surfaces stay neutral. ``npm run build:css`` in
+  ``lfs/manage`` builds the management's CSS.
 * The translations of the shop and the management are complete in all languages: Chinese (simplified and
   traditional), Czech, Dutch, French, Italian, Polish, Romanian, Russian and Spanish (Spain and Mexico) were brought
   up to date with the current texts. Apart from German they were largely machine-assisted and are not reviewed by
@@ -17,9 +721,19 @@ Changed
 * Management: the help link (with a question mark icon) and a new user menu with the logout stand at the right
   edge of the header; the quick links are labelled "Quick links". The Shop menu no longer lists the Dashboard, which
   has its own link in the menu bar.
+* Management: the header shows the shop's name at the left edge.
+* Management: the header fits into the window at every width: while the menus stand in one row (from 992 pixels),
+  ``Go to shop``, the quick links, the help and the user menu show only their icons, with their names as tooltips,
+  and the menus stand closer below 1200 pixels. Before, the header reached out of the window at some widths.
+* Management: the dashboard chart of the revenue per day ("Revenue per day against the previous year") shows the
+  same dates a year earlier as a grey column next to each of the last 30 days, in its tooltips and in its table of
+  values.
 
 Fixed
 
+* Management: the product list beside each product offers all filters of the product overview (name, SKU, status
+  and stock too, not only product type and price calculator), and keeps its own filters: those of the overview, and
+  the out of stock filter the dashboard links set there, no longer narrow it without showing.
 * Management: the help link of the pages Actions, Delivery Times, Product Taxes, Featured, Topseller, Rating Mails
   and of the empty Pages, Properties, Products and Customers pages opens the page of the docs that describes them
   instead of the start page; on Environment it opens the Environment page instead of Miscellaneous.

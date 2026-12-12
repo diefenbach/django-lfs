@@ -1,0 +1,64 @@
+{% extends "manage/base.html" %}
+{% load i18n lfs_manage_tags lfs_tags static %}
+
+{% block section %}send-rating-mails{% endblock %}
+{% block left-slot-wrapper %}{% endblock %}
+
+{% block help_link %}user/management/marketing/rating_mails.html{% endblock %}
+{% block content %}
+    <div class="lfs-rating-mails">
+        <div class="row">
+            <aside class="col-12 col-md-3 bg-body border-end p-4">
+                <div class="card shadow mb-3">
+                    <div class="card-header bg-primary-subtle p-2">
+                        <h6 class="card-title mb-0">
+                            <i class="bi bi-send me-1"></i>{% trans "Sending" %}
+                        </h6>
+                    </div>
+                    <div class="card-body py-2">
+                        <form action="{% url 'lfs_send_rating_mails' %}" method="post" id="rating-mails-form"
+                              hx-post="{% url 'lfs_send_rating_mails' %}" hx-target="#rating-mails-main"
+                              hx-swap="innerHTML" hx-disabled-elt="#rating-mails-send" hx-indicator="#rating-mails-send">
+                            {% csrf_token %}
+                            <div class="form-check form-switch mb-2">
+                                <input type="checkbox" class="form-check-input" role="switch" name="test" id="test-checkbox">
+                                <label class="form-check-label" for="test-checkbox">{% trans "Test" %}</label>
+                                <div class="form-text mt-0">{% trans "The mails go only to the shop's notification addresses." %}</div>
+                            </div>
+                            <div class="form-check form-switch mb-3">
+                                <input type="checkbox" class="form-check-input" role="switch" name="bcc" id="bcc-checkbox">
+                                <label class="form-check-label" for="bcc-checkbox">{% trans "Copy to the shop" %}</label>
+                                <div class="form-text mt-0">{% trans "The shop's notification addresses get a copy of each mail (not in a test)." %}</div>
+                            </div>
+                            {% include "manage/review_mails/_send_button.html" %}
+                        </form>
+                    </div>
+                </div>
+                <div class="card shadow mb-3" id="rating-mail-settings">
+                    <div class="card-header bg-primary-subtle p-2">
+                        <h6 class="card-title mb-0">
+                            <i class="bi bi-gear me-1"></i>{% trans "Settings" %}
+                        </h6>
+                    </div>
+                    <div class="card-body py-2">
+                        <dl class="mb-2">
+                            <dt>{% trans "Delay" %}</dt>
+                            <dd>{% blocktrans count days=shop.rating_mail_delay %}{{ days }} day after the change of state{% plural %}{{ days }} days after the change of state{% endblocktrans %}</dd>
+                            <dt>{% trans "Maximum age" %}</dt>
+                            <dd>{% blocktrans count days=shop.rating_mail_max_age %}{{ days }} day{% plural %}{{ days }} days{% endblocktrans %}</dd>
+                            <dt>{% trans "Order states" %}</dt>
+                            <dd>{% if rating_mail_state_names %}{{ rating_mail_state_names|join:", " }}{% else %}{% trans "none, no mails are sent" %}{% endif %}</dd>
+                        </dl>
+                        <a href="{% url 'lfs_manage_shop_data' %}#rating-mails">
+                            <i class="bi bi-pencil me-1"></i>{% trans "Change settings" %}
+                        </a>
+                    </div>
+                </div>
+            </aside>
+
+            <main id="rating-mails-main" class="col p-4">
+                {% include "manage/review_mails/_main.html" %}
+            </main>
+        </div>
+    </div>
+{% endblock %}

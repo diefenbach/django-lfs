@@ -1,0 +1,77 @@
+"""The management interface speaks the shop's language: tab labels, breadcrumbs and form labels are translated."""
+
+import re
+
+from django.urls import reverse
+
+from lfs.catalog.models import Product
+
+
+def nav_texts(html: str) -> list[str]:
+    """Return the texts of the tab links and breadcrumb items of a page, whitespace collapsed."""
+    found = re.findall(r'class="(?:nav-link|breadcrumb-item)[^"]*"[^>]*>(.*?)</(?:a|li)>', html, re.S)
+    return [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text)).strip() for text in found]
+
+
+def test_category_tabs_and_breadcrumb_are_german(authenticated_client, category, settings):
+    settings.LANGUAGE_CODE = "de"
+
+    response = authenticated_client.get(reverse("lfs_manage_category", args=[category.pk]))
+
+    texts = nav_texts(response.content.decode())
+    for german in ("Daten", "Ansicht", "Produkte", "SEO", "Kategorien"):
+        assert german in texts
+    for english in ("Data", "View", "Seo", "Categories"):
+        assert english not in texts
+    assert "Verwaltung" not in texts
+
+
+def test_category_tabs_stay_english_in_an_english_shop(authenticated_client, category, settings):
+    settings.LANGUAGE_CODE = "en"
+
+    response = authenticated_client.get(reverse("lfs_manage_category", args=[category.pk]))
+
+    texts = nav_texts(response.content.decode())
+    for english in ("Data", "View", "Products", "SEO", "Categories"):
+        assert english in texts
+    assert "Manage" not in texts
+
+
+def test_product_form_labels_are_german(authenticated_client, settings):
+    settings.LANGUAGE_CODE = "de"
+    product = Product.objects.create(name="Apron", slug="apron", price=10)
+
+    response = authenticated_client.get(reverse("lfs_manage_product_data", args=[product.pk]))
+
+    content = response.content.decode()
+    assert "Active base price" not in content
+    assert "Grundpreis aktivieren" in content
+
+
+def test_the_type_select_is_called_produktart_as_in_the_add_dialog(authenticated_client, settings):
+    settings.LANGUAGE_CODE = "de"
+    product = Product.objects.create(name="Apron", slug="apron", price=10)
+
+    content = authenticated_client.get(reverse("lfs_manage_product_data", args=[product.pk])).content.decode()
+
+    label = re.search(r'<label for="id_sub_type"[^>]*>(.*?)</label>', content, re.S).group(1)
+    assert label.strip() == "Produktart"
+
+
+def test_catalog_menu_links_the_product_overview_in_german(authenticated_client, category, settings):
+    settings.LANGUAGE_CODE = "de"
+
+    content = authenticated_client.get(reverse("lfs_manage_category", args=[category.pk])).content.decode()
+
+    assert f'href="{reverse("lfs_manage_products_list")}">Produktübersicht</a>' in content
+
+
+def test_the_save_button_says_speichern_not_the_admins_sichern(authenticated_client, category, settings):
+    """Django's admin, installed before LFS, translates "Save" as "Sichern"; the management and its docs say
+    "Speichern"."""
+    settings.LANGUAGE_CODE = "de"
+
+    content = authenticated_client.get(reverse("lfs_manage_category", args=[category.pk])).content.decode()
+
+    assert "Speichern" in content
+    assert "Sichern" not in content

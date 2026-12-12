@@ -1,0 +1,8 @@
+{% load i18n crispy_forms_tags %}
+
+{# Data tab for Shipping Method #}
+<form class="lfs-form-width" method="post" enctype="multipart/form-data" action="{% url 'lfs_manage_shipping_method' shipping_method.id %}">
+    {% csrf_token %}
+    {{ form|crispy }}
+    {% include "manage/snippets/save_pill.html" %}
+</form>

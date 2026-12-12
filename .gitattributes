@@ -1,0 +1,2 @@
+# Merge gettext catalogs entry by entry instead of line by line (bin/po-merge; bin/setup registers the driver).
+*.po merge=po

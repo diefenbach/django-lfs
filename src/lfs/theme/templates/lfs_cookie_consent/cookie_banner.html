@@ -1,0 +1,15 @@
+{% load i18n %}{# theme buttons instead of the coloured ones of lfs.cookie_consent; ids stay, lfs_cookie_consent.js binds to them #}
+<div id="lcc-cookie-banner" class="lcc-cookie-banner" role="region" aria-labelledby="lcc-banner-title">
+    <div class="container">
+        <div class="lcc-cookie-content">
+            <div class="lcc-cookie-text">
+                {% include "lfs_cookie_consent/cookie_banner_text.html" %}
+            </div>
+            <div class="lcc-cookie-buttons">
+                <button type="button" id="lcc-accept-all" class="btn btn-primary">{% trans "Accept all" %}</button>
+                <button type="button" id="lcc-decline-all" class="btn btn-outline-primary">{% trans "Decline all" %}</button>
+                <button type="button" id="lcc-show-settings" class="btn btn-link">{% trans "Settings" %}</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,207 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2009-2026, Kai Diefenbach, et al.
+# This file is distributed under the same license as the django-lfs package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-lfs 1.11\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-12 08:15+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: django-lfs\n"
+"Language: de\n"
+"Language-Team: German\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "How to add your own order number generator"
+msgstr "Einen eigenen Bestellnummern-Generator hinzufügen"
+
+msgid "Overview"
+msgstr "Überblick"
+
+msgid ""
+"The order number generator of LFS is pluggable. In this tutorial you will"
+" learn how to add your own."
+msgstr ""
+"Der Bestellnummern-Generator von LFS ist austauschbar. In dieser "
+"Anleitung lernen Sie, wie Sie Ihren eigenen hinzufügen."
+
+msgid ""
+"Please see also the :download:`complete example application "
+"<country_specific_order_numbers.tar.gz>` or refer to the default "
+"implementation of LFS within ``lfs.order_numbers``."
+msgstr ""
+"Siehe auch die :download:`vollständige Beispielanwendung "
+"<country_specific_order_numbers.tar.gz>` oder die Standardimplementierung"
+" von LFS in ``lfs.order_numbers``."
+
+msgid "Create an application"
+msgstr "Eine Anwendung anlegen"
+
+msgid ""
+"First you need to create a default Django application (or use an existing"
+" one). If you do not know how to do this, please refer to the excellent "
+"`Django tutorial "
+"<http://docs.djangoproject.com/en/dev/intro/tutorial01/>`_."
+msgstr ""
+"Zuerst müssen Sie eine gewöhnliche Django-Anwendung anlegen (oder eine "
+"bestehende verwenden). Wenn Sie nicht wissen, wie das geht, lesen Sie "
+"bitte das ausgezeichnete `Django-Tutorial "
+"<http://docs.djangoproject.com/en/dev/intro/tutorial01/>`_."
+
+msgid "The application should have at least this structure::"
+msgstr "Die Anwendung sollte mindestens diese Struktur haben::"
+
+msgid "Implement the application"
+msgstr "Die Anwendung implementieren"
+
+msgid "Add the model"
+msgstr "Das Modell hinzufügen"
+
+msgid ""
+"In the ``models.py`` file of your application, create a class called "
+"``OrderNumberGenerator`` that inherits from the OrderNumberGenerator base"
+" class of LFS, and add a method called ``get_next`` to it:"
+msgstr ""
+"Legen Sie in der Datei ``models.py`` Ihrer Anwendung eine Klasse "
+"``OrderNumberGenerator`` an, die von der Basisklasse OrderNumberGenerator"
+" von LFS erbt, und geben Sie ihr eine Methode ``get_next``:"
+
+msgid ""
+"The ``get_next`` method is called when the customer submits a new order. "
+"It **must** return a string, which becomes the order number of the new "
+"order."
+msgstr ""
+"Die Methode ``get_next`` wird aufgerufen, wenn der Kunde eine neue "
+"Bestellung abschickt. Sie **muss** einen String zurückgeben, der die "
+"Bestellnummer der neuen Bestellung wird."
+
+msgid "Plug in your order number generator"
+msgstr "Den Bestellnummern-Generator einbinden"
+
+msgid "Now that the code is ready, you can plug in your order number generator:"
+msgstr ""
+"Jetzt, da der Code fertig ist, können Sie Ihren Bestellnummern-Generator "
+"einbinden:"
+
+msgid "Add your class to ``settings.py``::"
+msgstr "Tragen Sie Ihre Klasse in ``settings.py`` ein::"
+
+msgid ""
+"Add your application to ``INSTALLED_APPS``, create its migration "
+"(``python manage.py makemigrations <app>``) and run ``python manage.py "
+"migrate``."
+msgstr ""
+"Fügen Sie Ihre Anwendung zu ``INSTALLED_APPS`` hinzu, erzeugen Sie ihre "
+"Migration (``python manage.py makemigrations <app>``) und führen Sie "
+"``python manage.py migrate`` aus."
+
+msgid "And that's it"
+msgstr "Das war's"
+
+msgid ""
+"You should now see your form in the ``Order Numbers`` tab of "
+"``Shop/Preference``, and the ``get_next`` method of your model should be "
+"called to generate a new order number."
+msgstr ""
+"Sie sollten Ihr Formular jetzt im Tab ``Order Numbers`` unter "
+"``Shop/Einstellungen`` sehen, und die Methode ``get_next`` Ihres Modells "
+"sollte aufgerufen werden, um eine neue Bestellnummer zu erzeugen."
+
+msgid "Optionally add your own template"
+msgstr "Optional: ein eigenes Template hinzufügen"
+
+msgid ""
+"The ``Order Numbers`` tab renders the form that your model's ``get_form``"
+" returns, with LFS's template ``manage/shop/tabs/_order_numbers.html``. "
+"To change the HTML, put a template with that path into your app and list "
+"the app **before** the LFS apps in ``INSTALLED_APPS``, so that its "
+"template takes precedence."
+msgstr ""
+"Der Tab ``Order Numbers`` gibt das Formular, das ``get_form`` Ihres "
+"Modells zurückgibt, mit dem Template "
+"``manage/shop/tabs/_order_numbers.html`` von LFS aus. Um das HTML zu "
+"ändern, legen Sie ein Template mit diesem Pfad in Ihre App und führen die"
+" App in ``INSTALLED_APPS`` **vor** den LFS-Apps auf, damit ihr Template "
+"Vorrang hat."
+
+msgid "Further hints"
+msgstr "Weitere Hinweise"
+
+msgid ""
+"The form is automatically created from the model you provide. However, "
+"you can provide your own by overriding the ``get_form`` method. :ref:`See"
+" the API for more <order_number_generator>`."
+msgstr ""
+"Das Formular wird automatisch aus dem Modell erzeugt, das Sie "
+"bereitstellen. Sie können aber ein eigenes bereitstellen, indem Sie die "
+"Methode ``get_form`` überschreiben. :ref:`Mehr dazu in der API "
+"<order_number_generator>`."
+
+msgid ""
+"If you just want to exclude certain fields from the automatically "
+"generated form, you can override ``exclude_form_fields``. The return "
+"value is passed to the exclude attribute of the form's Meta class. "
+":ref:`See the API for more <order_number_generator>`."
+msgstr ""
+"Wenn Sie nur bestimmte Felder aus dem automatisch erzeugten Formular "
+"ausschließen möchten, können Sie ``exclude_form_fields`` überschreiben. "
+"Der Rückgabewert wird an das Attribut exclude der Meta-Klasse des "
+"Formulars übergeben. :ref:`Mehr dazu in der API "
+"<order_number_generator>`."
+
+msgid "Available information"
+msgstr "Verfügbare Informationen"
+
+msgid ""
+"Within the ``get_next`` method of your new class you have access to the "
+"following information:"
+msgstr ""
+"In der Methode ``get_next`` Ihrer neuen Klasse haben Sie Zugriff auf "
+"folgende Informationen:"
+
+msgid "self.request"
+msgstr "self.request"
+
+msgid "The current request."
+msgstr "Der aktuelle Request."
+
+msgid "self.user"
+msgstr "self.user"
+
+msgid "The current user."
+msgstr "Der aktuelle Benutzer."
+
+msgid "self.customer"
+msgstr "self.customer"
+
+msgid "The current customer."
+msgstr "Der aktuelle Kunde."
+
+msgid "self.cart"
+msgstr "self.cart"
+
+msgid "The current cart."
+msgstr "Der aktuelle Warenkorb."
+
+msgid "self.order"
+msgstr "self.order"
+
+msgid "The order that is about to be created."
+msgstr "Die Bestellung, die gerade angelegt wird."
+
+msgid ""
+"Please note that you also have access to the products of the order "
+"through the ``items`` attribute. For instance:"
+msgstr ""
+"Beachten Sie, dass Sie über das Attribut ``items`` auch Zugriff auf die "
+"Produkte der Bestellung haben. Zum Beispiel:"
+
+msgid "See also the ``Order`` and ``OrderItem`` classes for more information."
+msgstr "Mehr Informationen finden Sie in den Klassen ``Order`` und ``OrderItem``."
+

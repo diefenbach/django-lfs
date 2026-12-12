@@ -1,0 +1,8 @@
+{% load i18n crispy_forms_tags %}
+
+{# Stammdaten-Tab für VoucherGroup #}
+<form class="lfs-form-width" method="post">
+    {% csrf_token %}
+    {{ form|crispy }}
+    {% include "manage/snippets/save_pill.html" %}
+</form>

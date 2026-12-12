@@ -1,0 +1,31 @@
+{% load i18n lfs_tags lfs_theme_tags %}
+{% comment %}
+Ways on from a page that shows nothing: search without hits (with search_tips), empty cart, unknown address. The
+header above keeps the menu and the search field; this block names them and offers the start page and the contact form.
+{% endcomment %}
+<div class="next-steps">
+    {% if search_tips %}
+        <ul class="next-steps-tips">
+            <li>{% trans 'Check the spelling.' %}</li>
+            <li>{% trans 'Try a more general word.' %}</li>
+            <li>{% trans 'Or browse our categories:' %}</li>
+        </ul>
+    {% else %}
+        <p class="next-steps-text">{% trans 'Browse our categories or search for a product above.' %}</p>
+    {% endif %}
+    {% top_categories as categories %}
+    {% if categories %}
+        <nav class="category-tiles" aria-label="{% trans 'Categories' %}">
+            {% for category in categories %}
+                <a class="category-tile" href="{{ category.url }}">
+                    {% if category.image %}<img src="{{ category.image }}" alt="" width="60" height="60" loading="lazy">{% endif %}
+                    <span>{{ category.name }}</span>
+                </a>
+            {% endfor %}
+        </nav>
+    {% endif %}
+    <div class="next-steps-actions">
+        <a class="btn btn-primary" href="{% url 'lfs_shop_view' %}">{% trans 'To the start page' %}</a>
+        <a class="btn btn-outline-primary" href="{% url 'lfs_contact_form' %}">{% trans 'Ask us' %}</a>
+    </div>
+</div><!-- /next-steps -->

@@ -1,0 +1,2042 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+#
+# Translators:
+#   <bas@30loops.net>, 2011.
+msgid ""
+msgstr ""
+"Project-Id-Version: LFS\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 19:01+0100\n"
+"PO-Revision-Date: 2011-12-13 10:01+0000\n"
+"Last-Translator: bastichelaar <bas@30loops.net>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1)\n"
+
+#: theme/templates/404.html:9 theme/templates/500.html:4
+msgid "We are sorry!"
+msgstr "Onze excuses!"
+
+#: theme/templates/404.html:12
+msgid "The page you have requested could not be found."
+msgstr "De pagina die u heeft opgevraagd is niet gevonden."
+
+#: theme/templates/500.html:7
+msgid "An error has occured. Please try again in a minute."
+msgstr "Er is een fout opgetreden. Probeer het na 1 minuut opnieuw"
+
+#: theme/templates/lfs/base.html:37
+msgid "Skip to content"
+msgstr "Naar de inhoud"
+
+#: theme/templates/lfs/base.html:48
+#: theme/templates/lfs_theme/mobile_menu.html:5
+#: theme/templates/lfs_theme/next_steps.html:18
+#: theme/templates/lfs_theme/top_nav.html:36
+msgid "Categories"
+msgstr "Categorieën"
+
+#: theme/templates/lfs/base.html:54 theme/templates/lfs/base.html:55
+#: theme/templates/lfs/search/search_results.html:18
+#: theme/templates/lfs/search/search_results.html:29
+#: theme/templates/lfs/search/search_results.html:30
+msgid "Search"
+msgstr "Zoeken"
+
+#: theme/templates/lfs/base.html:69 theme/templates/lfs/base.html:73
+#: theme/templates/lfs/customer/base.html:8
+#: theme/templates/lfs/customer/base.html:9
+msgid "My account"
+msgstr "Mijn account"
+
+#: theme/templates/lfs/base.html:77 theme/templates/lfs/base.html:79
+#: theme/templates/lfs/base.html:81 theme/templates/lfs/base.html:83
+msgid "Manage"
+msgstr "Beheren"
+
+#: theme/templates/lfs/base.html:91
+msgid "Logout"
+msgstr "Uitloggen"
+
+#: theme/templates/lfs/base.html:97 theme/templates/lfs/checkout/login.html:6
+#: theme/templates/lfs/checkout/login.html:12
+#: theme/templates/lfs/checkout/login.html:24
+#: theme/templates/lfs/checkout/login.html:46
+#: theme/templates/lfs/customer/login.html:6
+#: theme/templates/lfs/customer/login.html:12
+#: theme/templates/lfs/customer/login.html:19
+#: theme/templates/lfs/customer/login.html:25
+#: theme/templates/lfs/customer/login.html:51
+msgid "Login"
+msgstr "Inloggen"
+
+#: theme/templates/lfs/base.html:102 theme/templates/lfs/cart/cart.html:5
+#: theme/templates/lfs/cart/cart.html:11
+#: theme/templates/lfs/portlets/cart.html:7
+msgid "Cart"
+msgstr "Winkelmandje"
+
+#: theme/templates/lfs/base.html:115
+msgid "Breadcrumb"
+msgstr "Kruimelpad"
+
+#: theme/templates/lfs/base.html:135
+#: theme/templates/lfs/catalog/product_base.html:50
+msgid "Close"
+msgstr "Sluiten"
+
+#: theme/templates/lfs/base.html:185
+msgid "Legal"
+msgstr "Juridisch"
+
+#: theme/templates/lfs/base.html:191
+msgid "Powered by"
+msgstr "Mogelijk gemaakt door"
+
+#: theme/templates/lfs/base.html:191
+msgid "Star on GitHub"
+msgstr ""
+
+#: theme/templates/lfs/base.html:191
+msgid "Found a bug?"
+msgstr ""
+
+#: theme/templates/lfs/base.html:191
+msgid "Report it on GitHub"
+msgstr ""
+
+#: theme/templates/lfs/cart/added_to_cart.html:8
+msgid "Added to cart"
+msgstr "Toegevoegd aan winkelmandje"
+
+#: theme/templates/lfs/cart/added_to_cart.html:15
+msgid "This product has been added to cart"
+msgid_plural "These products have been added to cart"
+msgstr[0] "Dit product is aan je winkelmandje toegevoegd"
+msgstr[1] "Deze producten zijn aan je winkelmandje toegevoegd"
+
+#: theme/templates/lfs/cart/added_to_cart.html:23
+#: theme/templates/lfs/cart/cart_inline.html:161
+#: theme/templates/reviews/already_rated.html:14
+#: theme/templates/reviews/thank_you.html:29
+msgid "Continue shopping"
+msgstr "Verder winkelen"
+
+#: theme/templates/lfs/cart/added_to_cart.html:24
+#: theme/templates/lfs/cart/cart_inline.html:165
+#: theme/templates/lfs/checkout/login.html:18
+#: theme/templates/lfs/checkout/login.html:86
+#: theme/templates/lfs/checkout/new_addresses.html:4
+#: theme/templates/lfs/checkout/new_addresses.html:9
+#: theme/templates/lfs/checkout/new_check_and_pay.html:4
+#: theme/templates/lfs/checkout/new_check_and_pay.html:9
+#: theme/templates/lfs/checkout/new_payment_and_shipping.html:4
+#: theme/templates/lfs/checkout/new_payment_and_shipping.html:9
+msgid "Checkout"
+msgstr "Afrekenen"
+
+#: theme/templates/lfs/cart/added_to_cart.html:28
+msgid "Accessories"
+msgstr "Accessoires"
+
+#: theme/templates/lfs/cart/added_to_cart.html:46
+msgid "Configure"
+msgstr "Configureren"
+
+#: theme/templates/lfs/cart/added_to_cart.html:58
+msgid "Add"
+msgstr "Toevoegen"
+
+#: theme/templates/lfs/cart/added_to_cart_items.html:30
+#: theme/templates/lfs/cart/cart_inline.html:30
+#: theme/templates/lfs/cart/cart_inline.html:143
+#: theme/templates/lfs/checkout/checkout_cart_inline.html:19
+#: theme/templates/lfs/checkout/checkout_cart_inline.html:159
+#: theme/templates/lfs/checkout/thank_you_page.html:38
+#: theme/templates/lfs/checkout/thank_you_page.html:73
+#: theme/templates/lfs/customer/order.html:81
+#: theme/templates/lfs/mail/order_details.html:65
+#: theme/templates/lfs/mail/order_details.html:185
+#: theme/templates/lfs/mail/order_details.txt:11
+#: theme/templates/lfs/mail/order_details.txt:37
+#: theme/templates/lfs/order/lfs_order_tmpl.html:49
+#: theme/templates/lfs/order/lfs_order_tmpl.html:130
+msgid "Total"
+msgstr "Totaal"
+
+#: theme/templates/lfs/cart/cart_inline.html:10
+msgid "Your Cart"
+msgstr "Jouw winkelmandje"
+
+#: theme/templates/lfs/cart/cart_inline.html:18
+#: theme/templates/lfs/catalog/products/product_inline.html:451
+#: theme/templates/lfs/checkout/checkout_cart_inline.html:7
+msgid "Description"
+msgstr "Beschrijving"
+
+#: theme/templates/lfs/cart/cart_inline.html:21
+#: theme/templates/lfs/cart/cart_inline.html:55
+#: theme/templates/lfs/checkout/checkout_cart_inline.html:10
+#: theme/templates/lfs/mail/order_details.html:200
+#: theme/templates/lfs/mail/order_details.txt:35
+#: theme/templates/lfs/order/lfs_order_tmpl.html:124
+msgid "Amount"
+msgstr "Hoeveelheid"
+
+#: theme/templates/lfs/cart/cart_inline.html:24
+#: theme/templates/lfs/checkout/checkout_cart_inline.html:13
+msgid "Net Price"
+msgstr "Netto prijs"
+
+#: theme/templates/lfs/cart/cart_inline.html:27
+#: theme/templates/lfs/checkout/checkout_cart_inline.html:16
+msgid "VAT"
+msgstr "BTW"
+
+#: theme/templates/lfs/cart/cart_inline.html:63
+msgid "pcs."
+msgstr "st."
+
+#: theme/templates/lfs/cart/cart_inline.html:81
+msgid "Remove"
+msgstr "Verwijderen"
+
+#: theme/templates/lfs/cart/cart_inline.html:84
+#: theme/templates/lfs/catalog/sorting.html:18
+#: theme/templates/lfs/checkout/new_check_and_pay.html:103
+msgid "Loading..."
+msgstr "Laden …"
+
+#: theme/templates/lfs/cart/cart_inline.html:121
+#: theme/templates/lfs/checkout/checkout_cart_inline.html:89
+#: theme/templates/lfs/checkout/thank_you_page.html:70
+#: theme/templates/lfs/mail/order_details.html:219
+#: theme/templates/lfs/mail/order_details.txt:38
+msgid "Voucher"
+msgstr "Kortingscode"
+
+#: theme/templates/lfs/cart/cart_inline.html:149
+#: theme/templates/lfs/checkout/checkout_cart_inline.html:165
+#: theme/templates/lfs/checkout/thank_you_page.html:75
+#: theme/templates/lfs/customer/order.html:83
+#: theme/templates/lfs/mail/order_details.html:254
+#: theme/templates/lfs/mail/order_details.txt:43
+#: theme/templates/lfs/order/lfs_order_tmpl.html:210
+msgid "Inclusive VAT"
+msgstr "Inclusief BTW"
+
+#: theme/templates/lfs/cart/cart_inline.html:155
+msgid "plus shipping costs"
+msgstr "excl. verzendkosten"
+
+#: theme/templates/lfs/cart/cart_inline.html:172
+msgid "Your Cart is empty"
+msgstr "Jouw winkelmandje is leeg"
+
+#: theme/templates/lfs/catalog/back_in_stock/confirm.html:3
+#: theme/templates/lfs/catalog/back_in_stock/confirm.html:39
+#: theme/templates/lfs/mail/back_in_stock_confirm_mail.html:8
+msgid "Confirm the notification"
+msgstr ""
+
+#: theme/templates/lfs/catalog/back_in_stock/confirm.html:8
+#: theme/templates/lfs/catalog/back_in_stock/confirmed.html:6
+msgid "Back-in-stock notification"
+msgstr ""
+
+#: theme/templates/lfs/catalog/back_in_stock/confirm.html:19
+#: theme/templates/lfs/catalog/back_in_stock/confirmed.html:9
+msgid "Thank you"
+msgstr "Hartelijk dank"
+
+#: theme/templates/lfs/catalog/back_in_stock/confirm.html:20
+#: theme/templates/lfs/catalog/back_in_stock/confirmed.html:11
+#, python-format
+msgid "We will notify you as soon as %(name)s is deliverable again."
+msgstr ""
+
+#: theme/templates/lfs/catalog/back_in_stock/confirm.html:21
+#, fuzzy
+#| msgid "The payment did not work"
+msgid "That did not work"
+msgstr "De betaling is niet gelukt"
+
+#: theme/templates/lfs/catalog/back_in_stock/confirm.html:22
+msgid "The notification could not be confirmed. Please try again."
+msgstr ""
+
+#: theme/templates/lfs/catalog/back_in_stock/confirm.html:25
+msgid "One moment…"
+msgstr ""
+
+#: theme/templates/lfs/catalog/back_in_stock/confirm.html:27
+#, python-format
+msgid "Confirming the notification for %(name)s."
+msgstr ""
+
+#: theme/templates/lfs/catalog/back_in_stock/confirm.html:28
+msgid "Try again"
+msgstr ""
+
+#: theme/templates/lfs/catalog/back_in_stock/confirm.html:30
+#: theme/templates/lfs/catalog/back_in_stock/confirmed.html:13
+#: theme/templates/lfs/catalog/back_in_stock/unsubscribed.html:11
+#: theme/templates/reviews/already_rated.html:13
+#: theme/templates/reviews/review_form.html:60
+#: theme/templates/reviews/thank_you.html:27
+msgid "Back to the product"
+msgstr "Terug naar het product"
+
+#: theme/templates/lfs/catalog/back_in_stock/confirm.html:32
+#: theme/templates/lfs/catalog/back_in_stock/confirmed.html:15
+#: theme/templates/lfs/mail/back_in_stock_already_subscribed_mail.html:11
+#: theme/templates/lfs/mail/back_in_stock_confirm_mail.html:14
+#, fuzzy
+#| msgid "Change your e-mail address"
+msgid "Changed your mind?"
+msgstr "Verander jouw E-mail adres"
+
+#: theme/templates/lfs/catalog/back_in_stock/confirm.html:33
+#: theme/templates/lfs/catalog/back_in_stock/confirmed.html:16
+#: theme/templates/lfs/catalog/back_in_stock/unsubscribe.html:3
+#: theme/templates/lfs/catalog/back_in_stock/unsubscribe.html:6
+#: theme/templates/lfs/catalog/back_in_stock/unsubscribe.html:10
+#: theme/templates/lfs/mail/back_in_stock_already_subscribed_mail.html:11
+#: theme/templates/lfs/mail/back_in_stock_confirm_mail.html:14
+msgid "Cancel the notification"
+msgstr ""
+
+#: theme/templates/lfs/catalog/back_in_stock/confirm.html:40
+#, python-format
+msgid "Get one e-mail as soon as %(name)s is deliverable again."
+msgstr ""
+
+#: theme/templates/lfs/catalog/back_in_stock/confirm.html:43
+#, fuzzy
+#| msgid "Configure"
+msgid "Confirm"
+msgstr "Configureren"
+
+#: theme/templates/lfs/catalog/back_in_stock/confirmed.html:3
+msgid "Notification confirmed"
+msgstr ""
+
+#: theme/templates/lfs/catalog/back_in_stock/form.html:9
+#, fuzzy
+#| msgid "An error has occured. Please try again in a minute."
+msgid "Sorry, that did not work. Please try again later."
+msgstr "Er is een fout opgetreden. Probeer het na 1 minuut opnieuw"
+
+#: theme/templates/lfs/catalog/back_in_stock/form.html:11
+msgid "Get an e-mail when this product is deliverable again"
+msgstr ""
+
+#: theme/templates/lfs/catalog/back_in_stock/form.html:14
+#, fuzzy
+#| msgid "Change your e-mail address"
+msgid "Your e-mail address"
+msgstr "Verander jouw E-mail adres"
+
+#: theme/templates/lfs/catalog/back_in_stock/form.html:16
+msgid "Notify me"
+msgstr ""
+
+#: theme/templates/lfs/catalog/back_in_stock/form.html:21
+msgid "Privacy"
+msgstr ""
+
+#: theme/templates/lfs/catalog/back_in_stock/unsubscribe.html:11
+msgid ""
+"You will not get a notification, and your e-mail address will be deleted."
+msgstr ""
+
+#: theme/templates/lfs/catalog/back_in_stock/unsubscribe.html:14
+msgid "Unsubscribe"
+msgstr ""
+
+#: theme/templates/lfs/catalog/back_in_stock/unsubscribed.html:3
+#: theme/templates/lfs/catalog/back_in_stock/unsubscribed.html:6
+#: theme/templates/lfs/catalog/back_in_stock/unsubscribed.html:9
+#, fuzzy
+#| msgid "Payment cancelled"
+msgid "Notification cancelled"
+msgstr "Betaling geannuleerd"
+
+#: theme/templates/lfs/catalog/back_in_stock/unsubscribed.html:10
+msgid "You will not get a notification. Your e-mail address has been deleted."
+msgstr ""
+
+#: theme/templates/lfs/catalog/breadcrumbs.html:3
+#: theme/templates/lfs/catalog/breadcrumbs.html:30
+#: theme/templates/lfs/shop/menu.html:3 theme/templates/lfs/shop/shop.html:45
+#: theme/templates/lfs/shop/tabs.html:7
+#: theme/templates/registration/password_reset_complete.html:13
+#: theme/templates/registration/password_reset_confirm.html:13
+#: theme/templates/registration/password_reset_done.html:13
+#: theme/templates/registration/password_reset_form.html:15
+msgid "Home"
+msgstr "Home"
+
+#: theme/templates/lfs/catalog/breadcrumbs.html:29
+#: theme/templates/lfs/shop/shop.html:44
+#: theme/templates/registration/password_reset_complete.html:10
+#: theme/templates/registration/password_reset_confirm.html:10
+#: theme/templates/registration/password_reset_done.html:10
+#: theme/templates/registration/password_reset_form.html:12
+msgid "You are here:"
+msgstr "Je bent hier"
+
+#: theme/templates/lfs/catalog/categories/product/default.html:17
+msgid "To the start of the list"
+msgstr ""
+
+#: theme/templates/lfs/catalog/categories/product/default.html:22
+msgid "No products were found for this filter."
+msgstr "Er zijn geen producten gevonden voor dit filter."
+
+#: theme/templates/lfs/catalog/categories/product/default.html:51
+#: theme/templates/lfs/catalog/categories/product/default.html:66
+#: theme/templates/lfs/portlets/product_rows.html:22
+#: theme/templates/lfs/portlets/product_rows.html:34
+#: theme/templates/lfs/search/search_results.html:70
+#: theme/templates/lfs/search/search_results.html:85
+#: theme/templates/lfs/shop/shop.html:79 theme/templates/lfs/shop/shop.html:94
+msgid "from"
+msgstr "vanaf"
+
+#: theme/templates/lfs/catalog/categories/product/default.html:56
+#: theme/templates/lfs/search/search_results.html:75
+msgid "free of charge"
+msgstr ""
+
+#: theme/templates/lfs/catalog/categories/product/load_more.html:13
+#, python-format
+msgid "You have seen %(shown)s of %(total)s products"
+msgstr ""
+
+#: theme/templates/lfs/catalog/categories/product/load_more.html:22
+#, fuzzy
+#| msgid "Back to the product"
+msgid "Load more products"
+msgstr "Terug naar het product"
+
+#: theme/templates/lfs/catalog/categories/product/products_navigation.html:6
+msgid "Pagination"
+msgstr "Paginering"
+
+#: theme/templates/lfs/catalog/categories/product/products_navigation.html:10
+msgid "First page"
+msgstr "Eerste pagina"
+
+#: theme/templates/lfs/catalog/categories/product/products_navigation.html:15
+#: theme/templates/pagination/pagination.html:5
+#: theme/templates/pagination/pagination.html:7
+msgid "Previous page"
+msgstr "Vorige pagina"
+
+#: theme/templates/lfs/catalog/categories/product/products_navigation.html:46
+#: theme/templates/pagination/pagination.html:21
+#: theme/templates/pagination/pagination.html:23
+msgid "Next page"
+msgstr "Volgende pagina"
+
+#: theme/templates/lfs/catalog/categories/product/products_navigation.html:51
+msgid "Last page"
+msgstr "Laatste pagina"
+
+#: theme/templates/lfs/catalog/category_base.html:5
+#: theme/templates/lfs/catalog/category_base.html:19
+#, python-format
+msgid "page %(page_no)s"
+msgstr "pagina %(page_no)s"
+
+#: theme/templates/lfs/catalog/packing_result.html:3
+msgid "This complies to"
+msgstr "Dit voldoet aan de"
+
+#: theme/templates/lfs/catalog/packing_result.html:4
+msgid "and costs"
+msgstr "en kosten"
+
+#: theme/templates/lfs/catalog/price_disclaimer.html:4
+#: theme/templates/lfs/catalog/products/product_inline.html:429
+#: theme/templates/lfs/portlets/featured.html:33
+#: theme/templates/lfs/portlets/forsale.html:33
+#: theme/templates/lfs/portlets/latest.html:33
+#: theme/templates/lfs/portlets/product_rows.html:44
+msgid "*inc. VAT"
+msgstr "*incl. BTW"
+
+#: theme/templates/lfs/catalog/price_disclaimer.html:4
+#: theme/templates/lfs/catalog/products/product_inline.html:429
+#: theme/templates/lfs/portlets/featured.html:35
+#: theme/templates/lfs/portlets/forsale.html:35
+#: theme/templates/lfs/portlets/latest.html:35
+#: theme/templates/lfs/portlets/product_rows.html:45
+msgid "*exc. VAT"
+msgstr "*exclusief BTW"
+
+#: theme/templates/lfs/catalog/product_base.html:59
+#: theme/templates/lfs_theme/addons/bulk_prices.html:10
+msgid "Bulk discounts"
+msgstr "Staffelkortingen"
+
+#: theme/templates/lfs/catalog/product_base.html:65
+#: theme/templates/lfs/catalog/products/product_inline.html:405
+msgid "Add to cart"
+msgstr "Toevoegen aan winkelmandje"
+
+#: theme/templates/lfs/catalog/products/product_inline.html:148
+#, python-format
+msgid "Image %(number)s"
+msgstr "Afbeelding %(number)s"
+
+#: theme/templates/lfs/catalog/products/product_inline.html:168
+#: theme/templates/lfs_theme/card_flags.html:3
+#, python-format
+msgid "Sale −%(discount)s %%"
+msgstr ""
+
+#: theme/templates/lfs/catalog/products/product_inline.html:203
+#: theme/templates/lfs/catalog/products/product_inline.html:211
+msgid "per"
+msgstr ""
+
+#: theme/templates/lfs/catalog/products/product_inline.html:300
+msgid "Variants"
+msgstr "Varianten"
+
+#: theme/templates/lfs/catalog/products/product_inline.html:308
+#: theme/templates/lfs/mail/order_details.html:206
+#: theme/templates/lfs/mail/order_details.txt:36
+#: theme/templates/lfs/order/lfs_order_tmpl.html:127
+#: theme/templates/lfs/portlets/filter.html:31
+#: theme/templates/lfs_theme/addons/bulk_prices.html:20
+#: theme/templates/lfs_theme/addons/bulk_prices.html:21
+msgid "Price"
+msgstr "Prijs"
+
+#: theme/templates/lfs/catalog/products/product_inline.html:316
+#: theme/templates/lfs/catalog/products/product_inline.html:337
+#: theme/templates/lfs/portlets/delivery_time.html:13
+#: theme/templates/lfs/shipping/shipping_portlet.html:15
+#: theme/templates/lfs_theme/card_flags.html:3
+msgid "Not deliverable"
+msgstr "Niet leverbaar"
+
+#: theme/templates/lfs/catalog/products/product_inline.html:353
+#, fuzzy
+#| msgid "Accessories"
+msgid "Matching accessories"
+msgstr "Accessoires"
+
+#: theme/templates/lfs/catalog/products/product_inline.html:354
+msgid "Checked accessories go into the cart together with the product."
+msgstr "Aangevinkte accessoires gaan samen met het product in je winkelmandje."
+
+#: theme/templates/lfs/catalog/products/product_inline.html:379
+#: theme/templates/lfs/catalog/products/product_inline.html:391
+msgid "Quantity"
+msgstr "Hoeveelheid"
+
+#: theme/templates/lfs/catalog/products/product_inline.html:417
+msgid "Please choose another variant."
+msgstr ""
+
+#: theme/templates/lfs/catalog/products/product_inline.html:432
+msgid "** price previously asked in the shop"
+msgstr "** eerder in de winkel gevraagde prijs"
+
+#: theme/templates/lfs/catalog/products/product_inline.html:439
+msgid "Shipping weight"
+msgstr "Verzendgewicht"
+
+#: theme/templates/lfs/catalog/products/product_inline.html:457
+#: theme/templates/lfs/portlets/average_rating.html:9
+#: theme/templates/reviews/average_for_instance.html:5
+#: theme/templates/reviews/reviews_for_instance.html:6
+msgid "Reviews"
+msgstr "Recensies"
+
+#: theme/templates/lfs/catalog/products/product_inline.html:473
+#: theme/templates/lfs/catalog/products/product_inline.html:516
+msgid "Attachments"
+msgstr "Bijlagen"
+
+#: theme/templates/lfs/catalog/products/product_inline.html:498
+msgid "Downloads"
+msgstr "Downloads"
+
+#: theme/templates/lfs/catalog/sorting.html:8
+msgid "Sorting"
+msgstr ""
+
+#: theme/templates/lfs/catalog/sorting.html:10
+msgid "Relevance"
+msgstr ""
+
+#: theme/templates/lfs/catalog/sorting.html:22
+#: theme/templates/lfs/portlets/filter.html:118
+msgid "Go!"
+msgstr "Zoek!"
+
+#: theme/templates/lfs/checkout/checkout_cart_inline.html:3
+msgid "Your cart"
+msgstr "Jouw winkelmandje"
+
+#: theme/templates/lfs/checkout/checkout_cart_inline.html:114
+#: theme/templates/lfs/checkout/shipping_inline.html:3
+#: theme/templates/lfs/checkout/thank_you_page.html:62
+#: theme/templates/lfs/customer/order.html:74
+#: theme/templates/lfs/mail/order_details.html:229
+#: theme/templates/lfs/order/lfs_order_tmpl.html:171
+#: theme/templates/lfs/shipping/shipping_portlet.html:5
+msgid "Shipping"
+msgstr "Verzenden"
+
+#: theme/templates/lfs/checkout/checkout_cart_inline.html:138
+#: theme/templates/lfs/checkout/payment_inline.html:3
+#: theme/templates/lfs/checkout/thank_you_page.html:66
+#: theme/templates/lfs/customer/order.html:78
+#: theme/templates/lfs/mail/order_details.html:237
+#: theme/templates/lfs/order/lfs_order_tmpl.html:187
+msgid "Payment"
+msgstr "Betaling"
+
+#: theme/templates/lfs/checkout/login.html:27
+#: theme/templates/lfs/customer/login.html:28
+msgid ""
+"If you are already customer you can login. Your address data will be stored "
+"in your account."
+msgstr ""
+"Als je al eerder op deze webshop heeft besteld kun je inloggen. Jouw adres "
+"gegevens staan dan in je account."
+
+#: theme/templates/lfs/checkout/login.html:48
+#: theme/templates/lfs/customer/login.html:53
+msgid "Forgot password?"
+msgstr "Wachtwoord vergeten"
+
+#: theme/templates/lfs/checkout/login.html:54
+#: theme/templates/lfs/checkout/login.html:73
+#: theme/templates/lfs/customer/login.html:60
+#: theme/templates/lfs/customer/login.html:83
+msgid "Register"
+msgstr "Registeren"
+
+#: theme/templates/lfs/checkout/login.html:57
+#: theme/templates/lfs/customer/login.html:63
+msgid ""
+"If you are not already a customer you can register in order to store your "
+"address data and to follow the state of your orders."
+msgstr ""
+"Als je niet al een klant bent kunt u zich inschrijven om je adresgegevens op "
+"te slaan en om de status van je bestellingen te volgen."
+
+#: theme/templates/lfs/checkout/login.html:80
+#, fuzzy
+#| msgid "Order Items"
+msgid "Order as guest"
+msgstr "Bestelde artikelen"
+
+#: theme/templates/lfs/checkout/login.html:83
+msgid "You can also checkout without login or registration."
+msgstr "Je kunt ook afrekenen zonder login of registratie."
+
+#: theme/templates/lfs/checkout/new_addresses.html:16
+msgid "Enter addresses"
+msgstr "Adressen invoeren"
+
+#: theme/templates/lfs/checkout/new_addresses.html:17
+msgid "Please enter your invoice and shipping address."
+msgstr "Vul je factuur- en verzendadres in."
+
+#: theme/templates/lfs/checkout/new_addresses.html:20
+#: theme/templates/lfs/customer/addresses.html:20
+msgid ""
+"The operation could not be performed because one or more errors occurred. "
+"Please see below."
+msgstr ""
+"De bewerking kon niet worden uitgevoerd omdat er een of meer fouten zijn "
+"opgetreden. Zie hieronder."
+
+#: theme/templates/lfs/checkout/new_addresses.html:30
+#: theme/templates/lfs/checkout/new_check_and_pay.html:26
+#: theme/templates/lfs/checkout/thank_you_page.html:46
+#: theme/templates/lfs/customer/order.html:38
+#: theme/templates/lfs/mail/order_details.html:98
+#: theme/templates/lfs/mail/order_details.txt:16
+#: theme/templates/lfs/order/lfs_order_tmpl.html:62
+msgid "Invoice address"
+msgstr "Factuur adres"
+
+#: theme/templates/lfs/checkout/new_addresses.html:36
+msgid "Different shipping address"
+msgstr "Afwijkend verzendadres"
+
+#: theme/templates/lfs/checkout/new_addresses.html:45
+#: theme/templates/lfs/checkout/new_payment_and_shipping.html:33
+msgid "Next"
+msgstr "Volgende"
+
+#: theme/templates/lfs/checkout/new_check_and_pay.html:16
+msgid "Review and order"
+msgstr "Controleren en bestellen"
+
+#: theme/templates/lfs/checkout/new_check_and_pay.html:17
+msgid "Please review your details and complete your order."
+msgstr "Controleer je gegevens en rond je bestelling af."
+
+#: theme/templates/lfs/checkout/new_check_and_pay.html:20
+msgid "An error occurred. Please check your input."
+msgstr "Er is een fout opgetreden. Controleer je invoer."
+
+#: theme/templates/lfs/checkout/new_check_and_pay.html:27
+msgid "Change invoice address"
+msgstr "Factuuradres wijzigen"
+
+#: theme/templates/lfs/checkout/new_check_and_pay.html:35
+#: theme/templates/lfs/checkout/thank_you_page.html:50
+#: theme/templates/lfs/customer/order.html:42
+#: theme/templates/lfs/mail/order_details.html:83
+#: theme/templates/lfs/mail/order_details.txt:13
+#: theme/templates/lfs/order/lfs_order_tmpl.html:65
+msgid "Shipping address"
+msgstr "Verzend adres"
+
+#: theme/templates/lfs/checkout/new_check_and_pay.html:36
+msgid "Change shipping address"
+msgstr "Verzendadres wijzigen"
+
+#: theme/templates/lfs/checkout/new_check_and_pay.html:44
+#: theme/templates/lfs/checkout/thank_you_page.html:34
+#: theme/templates/lfs/customer/order.html:53
+#: theme/templates/lfs/mail/order_details.html:133
+#: theme/templates/lfs/mail/order_details.txt:23
+#: theme/templates/lfs/mail/order_details.txt:40
+#: theme/templates/lfs/order/lfs_order_tmpl.html:71
+msgid "Payment method"
+msgstr "Betaalwijze"
+
+#: theme/templates/lfs/checkout/new_check_and_pay.html:45
+msgid "Change payment method"
+msgstr "Betaalwijze wijzigen"
+
+#: theme/templates/lfs/checkout/new_check_and_pay.html:56
+#: theme/templates/lfs/checkout/thank_you_page.html:36
+#: theme/templates/lfs/customer/order.html:47
+#: theme/templates/lfs/mail/order_details.html:114
+#: theme/templates/lfs/mail/order_details.txt:19
+#: theme/templates/lfs/mail/order_details.txt:39
+#: theme/templates/lfs/order/lfs_order_tmpl.html:68
+msgid "Shipping method"
+msgstr "Verzendwijze"
+
+#: theme/templates/lfs/checkout/new_check_and_pay.html:57
+msgid "Change shipping method"
+msgstr "Verzendwijze wijzigen"
+
+#: theme/templates/lfs/checkout/new_check_and_pay.html:64
+#: theme/templates/lfs/portlets/delivery_time.html:17
+#: theme/templates/lfs/shipping/shipping_tag.html:8
+msgid "Delivery time"
+msgstr "Levertijd"
+
+#: theme/templates/lfs/checkout/new_check_and_pay.html:86
+#: theme/templates/lfs/mail/order_details.html:263
+msgid "Your message to us"
+msgstr "Jouw bericht voor ons"
+
+#: theme/templates/lfs/checkout/new_check_and_pay.html:92
+msgid "Please confirm our terms and conditions"
+msgstr "Gelieve onze algemene voorwaarden bevestigen"
+
+#: theme/templates/lfs/checkout/new_check_and_pay.html:105
+msgid "Buy now"
+msgstr "Nu kopen"
+
+#: theme/templates/lfs/checkout/new_payment_and_shipping.html:16
+msgid "Shipping and payment"
+msgstr "Verzending en betaling"
+
+#: theme/templates/lfs/checkout/new_payment_and_shipping.html:17
+msgid "Please choose your shipping method and payment method."
+msgstr "Kies je verzendwijze en betaalwijze."
+
+#: theme/templates/lfs/checkout/stepper.html:7
+#: theme/templates/lfs/customer/data.html:24
+msgid "Addresses"
+msgstr "Adressen"
+
+#: theme/templates/lfs/checkout/stepper.html:13
+msgid "Shipping & payment"
+msgstr "Verzending & betaling"
+
+#: theme/templates/lfs/checkout/stepper.html:18
+msgid "Review & order"
+msgstr "Controleren & bestellen"
+
+#: theme/templates/lfs/checkout/thank_you_page.html:6
+#: theme/templates/lfs/checkout/thank_you_page.html:12
+msgid "Thank you!"
+msgstr "Hartelijk dank!"
+
+#: theme/templates/lfs/checkout/thank_you_page.html:20
+msgid "Thank you for your order!"
+msgstr "Bedankt voor je bestelling!"
+
+#: theme/templates/lfs/checkout/thank_you_page.html:21
+msgid "Soon you will get an order confirmation via E-Mail."
+msgstr "Binnenkort krijgt u een orderbevestiging per e-mail."
+
+#: theme/templates/lfs/checkout/thank_you_page.html:28
+msgid "Your order"
+msgstr "Je bestelling"
+
+#: theme/templates/lfs/checkout/thank_you_page.html:30
+msgid "Order number"
+msgstr "Bestelnummer"
+
+#: theme/templates/lfs/checkout/thank_you_page.html:32
+#: theme/templates/lfs/customer/order.html:23
+#: theme/templates/lfs/mail/order_details.html:39
+#: theme/templates/lfs/mail/order_details.txt:9
+#: theme/templates/lfs/order/lfs_order_tmpl.html:19
+msgid "Date"
+msgstr "Datum"
+
+#: theme/templates/lfs/checkout/thank_you_page.html:55
+#: theme/templates/lfs/customer/order.html:69
+msgid "Order Items"
+msgstr "Bestelde artikelen"
+
+#: theme/templates/lfs/checkout/thank_you_page.html:59
+msgid "Subtotal"
+msgstr "Subtotaal"
+
+#: theme/templates/lfs/checkout/thank_you_page.html:82
+#: theme/templates/lfs/contact/contact_form_sent.html:20
+msgid "Go on shopping"
+msgstr "Ga verder met winkelen"
+
+#: theme/templates/lfs/checkout/thank_you_page.html:84
+msgid "My orders"
+msgstr "Mijn bestellingen"
+
+#: theme/templates/lfs/checkout/voucher_inline.html:4
+#: theme/templates/lfs/checkout/voucher_inline.html:14
+msgid "Voucher code"
+msgstr "Kortingscode"
+
+#: theme/templates/lfs/checkout/voucher_inline.html:17
+msgid "Apply"
+msgstr "Toepassen"
+
+#: theme/templates/lfs/checkout/voucher_inline.html:26
+msgid "Your voucher code"
+msgstr "Je kortingscode"
+
+#: theme/templates/lfs/checkout/voucher_inline.html:27
+msgid "Remove voucher"
+msgstr "Kortingscode verwijderen"
+
+#: theme/templates/lfs/contact/contact_form.html:6
+#: theme/templates/lfs/contact/contact_form.html:16
+#: theme/templates/lfs/contact/contact_form.html:27
+#: theme/templates/lfs/contact/contact_form_sent.html:5
+#: theme/templates/lfs/contact/contact_form_sent.html:13
+msgid "Contact form"
+msgstr "Contact formulier"
+
+#: theme/templates/lfs/contact/contact_form.html:13
+msgid ""
+"Questions? Write to us via the contact form, we will answer as soon as "
+"possible."
+msgstr ""
+"Vragen? Schrijf ons via het contactformulier, we antwoorden zo snel mogelijk."
+
+#: theme/templates/lfs/contact/contact_form.html:22
+msgid "Contact"
+msgstr "Contact"
+
+#: theme/templates/lfs/contact/contact_form.html:30
+msgid "Please leave us a message. We will answer as soon as possible."
+msgstr ""
+"Laat een bericht achter. wij zullen zo spoedig mogelijk contact met u opnemen"
+
+#: theme/templates/lfs/contact/contact_form.html:41
+#: theme/templates/reviews/review_form.html:62
+msgid "Send"
+msgstr "Verzenden"
+
+#: theme/templates/lfs/contact/contact_form_sent.html:9
+msgid "Contact thank you"
+msgstr "Bedankt voor uw bericht"
+
+#: theme/templates/lfs/contact/contact_form_sent.html:15
+msgid "Thank you for your message. We will get back to you soon."
+msgstr ""
+"Bedankt voor je bericht wij zullen zo spoedig mogelijk contact met je opnemen"
+
+#: theme/templates/lfs/customer/account.html:7
+msgid "Your Account"
+msgstr "Jouw account"
+
+#: theme/templates/lfs/customer/account.html:11
+msgid "Welcome!"
+msgstr "Welkom!"
+
+#: theme/templates/lfs/customer/account.html:13
+msgid ""
+"Welcome to your account. Here you can find your orders, you can change your "
+"addresses, email address and your password."
+msgstr ""
+"Welkom bij je account. Hier kun je je bestellingen zien, je gegevens "
+"aanpassen en je password wijzigen."
+
+#: theme/templates/lfs/customer/account.html:17
+#: theme/templates/lfs/customer/base.html:14
+#: theme/templates/lfs/customer/orders.html:6
+#: theme/templates/lfs/customer/orders.html:12
+#: theme/templates/lfs/customer/orders.html:17
+msgid "Your orders"
+msgstr "Jouw bestelling"
+
+#: theme/templates/lfs/customer/account.html:18
+#: theme/templates/lfs/customer/base.html:17
+msgid "Change addresses"
+msgstr "Verander adressen"
+
+#: theme/templates/lfs/customer/account.html:19
+#: theme/templates/lfs/customer/base.html:20
+msgid "Change e-mail"
+msgstr "Verander E-mail"
+
+#: theme/templates/lfs/customer/account.html:20
+#: theme/templates/lfs/customer/base.html:23
+#: theme/templates/lfs/customer/password.html:20
+msgid "Change password"
+msgstr "Verander wachtwoord"
+
+#: theme/templates/lfs/customer/account.html:27
+msgid "Latest orders"
+msgstr "Laatste bestellingen"
+
+#: theme/templates/lfs/customer/account.html:28
+msgid "All orders"
+msgstr "Alle bestellingen"
+
+#: theme/templates/lfs/customer/addresses.html:6
+msgid "My Addresses"
+msgstr "Mijn adres"
+
+#: theme/templates/lfs/customer/addresses.html:12
+msgid "Change your addresses"
+msgstr "Verander jouw adres"
+
+#: theme/templates/lfs/customer/addresses.html:16
+msgid "Your addresses"
+msgstr "Jouw adressen"
+
+#: theme/templates/lfs/customer/addresses.html:32
+#: theme/templates/lfs/customer/data.html:35
+msgid "Invoice Address"
+msgstr "Factuuradressen "
+
+#: theme/templates/lfs/customer/addresses.html:36
+#: theme/templates/lfs/customer/data.html:38
+msgid "Shipping Address"
+msgstr "verzendadressen"
+
+#: theme/templates/lfs/customer/addresses.html:41
+#: theme/templates/lfs/customer/data.html:64
+msgid "Save addresses"
+msgstr "Adressen opslaan"
+
+#: theme/templates/lfs/customer/base.html:11
+msgid "Overview"
+msgstr "Overzicht"
+
+#: theme/templates/lfs/customer/data.html:5
+msgid "Your Data"
+msgstr "Jouw gegevens"
+
+#: theme/templates/lfs/customer/data.html:7
+#: theme/templates/lfs/mail/review_added_mail.html:21
+#: theme/templates/lfs/mail/review_added_mail.txt:8
+msgid "E-Mail"
+msgstr "E-Mail"
+
+#: theme/templates/lfs/customer/data.html:20
+#: theme/templates/lfs/customer/email.html:15
+msgid "Save e-mail address"
+msgstr "Sla E-mail adressen op"
+
+#: theme/templates/lfs/customer/data.html:26
+msgid "Address"
+msgstr "Adres"
+
+#: theme/templates/lfs/customer/data.html:68
+msgid "Save address"
+msgstr "Adres opslaan"
+
+#: theme/templates/lfs/customer/data.html:74
+msgid "Bank account"
+msgstr "Bankrekening"
+
+#: theme/templates/lfs/customer/data.html:86
+msgid "Save bank account"
+msgstr "Sla bankrekening op"
+
+#: theme/templates/lfs/customer/email.html:5
+#: theme/templates/lfs/customer/email.html:9
+msgid "Change your e-mail address"
+msgstr "Verander jouw E-mail adres"
+
+#: theme/templates/lfs/customer/login.html:19
+#, fuzzy
+#| msgid "Thank you for registering"
+msgid "Log in or register"
+msgstr "Bedankt voor je registratie"
+
+#: theme/templates/lfs/customer/order.html:6
+#: theme/templates/lfs/customer/order.html:12
+#: theme/templates/lfs/mail/order_details.txt:31
+msgid "Order"
+msgstr "Bestelling"
+
+#: theme/templates/lfs/customer/order.html:17
+msgid "Order number:"
+msgstr "Bestelnummer:"
+
+#: theme/templates/lfs/customer/order.html:24
+#: theme/templates/lfs/mail/order_details.html:42
+#: theme/templates/lfs/mail/order_details.txt:9
+#: theme/templates/lfs/order/lfs_order_tmpl.html:22
+msgid "DATETIME_FORMAT"
+msgstr "DATETIME_FORMAT"
+
+#: theme/templates/lfs/customer/order.html:25
+#: theme/templates/lfs/mail/order_details.html:15
+#: theme/templates/lfs/mail/order_details.txt:4
+#: theme/templates/lfs/order/lfs_order_tmpl.html:13
+msgid "Customer name"
+msgstr "klant naam"
+
+#: theme/templates/lfs/customer/order.html:27
+#: theme/templates/lfs/mail/order_details.html:31
+#: theme/templates/lfs/mail/order_details.txt:5
+#: theme/templates/lfs/order/lfs_order_tmpl.html:27
+msgid "E-mail"
+msgstr "E-mail"
+
+#: theme/templates/lfs/customer/order.html:30
+#: theme/templates/lfs/mail/order_details.html:48
+#: theme/templates/lfs/mail/order_details.txt:6
+#: theme/templates/lfs/order/lfs_order_tmpl.html:43
+msgid "Phone"
+msgstr "Telefoon"
+
+#: theme/templates/lfs/customer/order.html:90
+#: theme/templates/lfs/order/lfs_order_tmpl.html:220
+msgid "Message from the customer"
+msgstr "Bericht van de klant"
+
+#: theme/templates/lfs/customer/orders.html:21
+msgid "Period"
+msgstr "Periode"
+
+#: theme/templates/lfs/customer/orders.html:23
+#: theme/templates/lfs/portlets/filter.html:193
+msgid "All"
+msgstr "Alle"
+
+#: theme/templates/lfs/customer/orders.html:25
+#, python-format
+msgid "%(counter)s month"
+msgid_plural "%(counter)s months"
+msgstr[0] "%(counter)s maand"
+msgstr[1] "%(counter)s maanden"
+
+#: theme/templates/lfs/customer/orders.html:28
+#: theme/templates/lfs/portlets/filter.html:11
+#: theme/templates/lfs/portlets/filter.html:18
+msgid "Filter"
+msgstr "Filter"
+
+#: theme/templates/lfs/customer/orders.html:36
+msgid "There are no orders for this time range."
+msgstr "Er zijn geen bestellingen in deze tijdsperiode"
+
+#: theme/templates/lfs/customer/orders.html:38
+msgid "You haven't any orders yet."
+msgstr "Je heeft nog geen bestellingen"
+
+#: theme/templates/lfs/customer/password.html:5
+#: theme/templates/lfs/customer/password.html:8
+#: theme/templates/lfs/customer/password.html:12
+msgid "Password change"
+msgstr "Wijzig paswoord"
+
+#: theme/templates/lfs/customer/password.html:17
+msgid ""
+"Please enter your old password, for security's sake, and then enter your new "
+"password twice so we can verify you typed it in correctly."
+msgstr ""
+"Vul je oude wachtwoord in, ter wille van de veiligheid, en voer vervolgens "
+"je nieuwe wachtwoord twee keer in, zodat we kunnen controleren of wat je "
+"hebt getypt correct is."
+
+#: theme/templates/lfs/mail/back_in_stock_already_subscribed_mail.html:5
+#: theme/templates/lfs/mail/back_in_stock_already_subscribed_mail.txt:1
+#, python-format
+msgid ""
+"You are already on the list for %(name)s: we will send you one e-mail as "
+"soon as it is deliverable again."
+msgstr ""
+
+#: theme/templates/lfs/mail/back_in_stock_already_subscribed_mail.html:8
+#: theme/templates/lfs/mail/back_in_stock_already_subscribed_mail.txt:3
+msgid "If you did not ask for this, ignore this e-mail."
+msgstr ""
+
+#: theme/templates/lfs/mail/back_in_stock_already_subscribed_mail.txt:5
+#: theme/templates/lfs/mail/back_in_stock_confirm_mail.txt:8
+msgid "Changed your mind? Open this link to cancel the notification:"
+msgstr ""
+
+#: theme/templates/lfs/mail/back_in_stock_confirm_mail.html:5
+#: theme/templates/lfs/mail/back_in_stock_confirm_mail.txt:1
+#, python-format
+msgid "You asked to be notified when %(name)s is deliverable again."
+msgstr ""
+
+#: theme/templates/lfs/mail/back_in_stock_confirm_mail.html:11
+#: theme/templates/lfs/mail/back_in_stock_confirm_mail.txt:6
+msgid ""
+"If you did not ask for this, ignore this e-mail; we will not write to you "
+"again."
+msgstr ""
+
+#: theme/templates/lfs/mail/back_in_stock_confirm_mail.txt:3
+msgid "Open this link and confirm the notification there:"
+msgstr ""
+
+#: theme/templates/lfs/mail/back_in_stock_mail.html:5
+#: theme/templates/lfs/mail/back_in_stock_mail.txt:1
+#, python-format
+msgid "Good news: %(name)s is deliverable again."
+msgstr ""
+
+#: theme/templates/lfs/mail/back_in_stock_mail.html:8
+#, fuzzy
+#| msgid "Back to the product"
+msgid "To the product"
+msgstr "Terug naar het product"
+
+#: theme/templates/lfs/mail/back_in_stock_mail.html:11
+#: theme/templates/lfs/mail/back_in_stock_mail.txt:5
+msgid ""
+"This is the only notification. Your e-mail address will be deleted in 30 "
+"days."
+msgstr ""
+
+#: theme/templates/lfs/mail/contact_mail.html:7
+msgid "A new mail has been received:"
+msgstr "Er is een nieuwe mail:"
+
+#: theme/templates/lfs/mail/contact_mail.html:10
+msgid "Shop"
+msgstr "Webshop"
+
+#: theme/templates/lfs/mail/mail_html_footer.html:5
+#: theme/templates/lfs/mail/mail_text_footer.html:2
+#, python-format
+msgid "This e-mail was sent automatically from %(name)s"
+msgstr "Deze e-mail is automatisch verzonden door %(name)s"
+
+#: theme/templates/lfs/mail/new_user_mail.html:4
+#: theme/templates/lfs/mail/new_user_mail.txt:2
+#: theme/templates/lfs/mail/new_user_mail_subject.txt:1
+msgid "Welcome to"
+msgstr "Welkom"
+
+#: theme/templates/lfs/mail/new_user_mail.html:6
+#: theme/templates/lfs/mail/new_user_mail.txt:4
+msgid "Thank you for registering"
+msgstr "Bedankt voor je registratie"
+
+#: theme/templates/lfs/mail/new_user_mail.html:9
+#: theme/templates/lfs/mail/new_user_mail.txt:5
+msgid "Your username"
+msgstr "Je gebruikersnaam"
+
+#: theme/templates/lfs/mail/order_details.html:10
+#: theme/templates/lfs/mail/order_details.txt:2
+#: theme/templates/lfs/order/lfs_order_tmpl.html:6
+msgid "General"
+msgstr "Algemeen"
+
+#: theme/templates/lfs/mail/order_details.html:23
+#: theme/templates/lfs/mail/order_details.txt:8
+msgid "Number"
+msgstr "Nummer"
+
+#: theme/templates/lfs/mail/order_details.html:57
+#: theme/templates/lfs/mail/order_details.txt:10
+#: theme/templates/lfs/order/lfs_order_tmpl.html:35
+msgid "State"
+msgstr "Status"
+
+#: theme/templates/lfs/mail/order_details.html:169
+#: theme/templates/lfs/mail/order_details.txt:29
+msgid "Pay now"
+msgstr "Afrekenen"
+
+#: theme/templates/lfs/mail/order_details.html:182
+#: theme/templates/lfs/mail/order_details.txt:34
+#: theme/templates/lfs/mail/review_added_mail.html:12
+#: theme/templates/lfs/mail/review_added_mail.txt:5
+#: theme/templates/lfs/order/lfs_order_tmpl.html:121
+msgid "Name"
+msgstr "Naam"
+
+#: theme/templates/lfs/mail/order_details.html:195
+#: theme/templates/lfs/mail/order_details.txt:33
+#: theme/templates/lfs/order/_order_items.html:14
+#: theme/templates/lfs/order/lfs_order_tmpl.html:118
+msgid "SKU"
+msgstr "SKU"
+
+#: theme/templates/lfs/mail/order_details.txt:42
+msgid " Total"
+msgstr " Totaal"
+
+#: theme/templates/lfs/mail/order_details.txt:45
+msgid "Message"
+msgstr "Bericht"
+
+#: theme/templates/lfs/mail/order_paid_mail.html:5
+#: theme/templates/lfs/mail/order_paid_mail.txt:1
+#: theme/templates/lfs/mail/order_received_mail.html:5
+#: theme/templates/lfs/mail/order_received_mail.txt:2
+#: theme/templates/lfs/mail/order_sent_mail.html:5
+#: theme/templates/lfs/mail/order_sent_mail.txt:2
+#: theme/templates/lfs/reviews/rating_mail.html:5
+#: theme/templates/lfs/reviews/rating_mail.txt:2
+#, python-format
+msgid "Dear %(firstname)s %(lastname)s"
+msgstr "Beste %(firstname)s %(lastname)s"
+
+#: theme/templates/lfs/mail/order_paid_mail.html:8
+#: theme/templates/lfs/mail/order_paid_mail.txt:3
+msgid "your order has been paid."
+msgstr "je bestelling is betaald."
+
+#: theme/templates/lfs/mail/order_paid_subject.txt:1
+msgid "Your order has been paid."
+msgstr "Je bestelling is betaald."
+
+#: theme/templates/lfs/mail/order_received_mail.html:8
+#: theme/templates/lfs/mail/order_received_mail.txt:4
+msgid "your order has been received."
+msgstr "je bestelling is ontvangen."
+
+#: theme/templates/lfs/mail/order_received_subject.txt:1
+msgid "Your order has been received"
+msgstr "Je bestelling is ontvangen"
+
+#: theme/templates/lfs/mail/order_sent_mail.html:8
+#: theme/templates/lfs/mail/order_sent_mail.txt:4
+msgid "your order has been sent."
+msgstr "je bestelling is verzonden."
+
+#: theme/templates/lfs/mail/order_sent_subject.txt:1
+msgid "Your order has been sent"
+msgstr "Je bestelling is verstuurd"
+
+#: theme/templates/lfs/mail/review_added_mail.html:7
+#: theme/templates/lfs/mail/review_added_mail.txt:2
+msgid "Product"
+msgstr "Produkt"
+
+#: theme/templates/lfs/mail/review_added_mail.html:17
+#: theme/templates/lfs/mail/review_added_mail.txt:6
+#: theme/templates/reviews/reviews_for_instance.html:29
+msgid "Anonymous"
+msgstr "Anoniem"
+
+#: theme/templates/lfs/mail/review_added_mail.html:26
+#: theme/templates/lfs/mail/review_added_mail.txt:9
+msgid "No E-Mail"
+msgstr "Geen E-mail"
+
+#: theme/templates/lfs/mail/review_added_mail.html:30
+#: theme/templates/lfs/mail/review_added_mail.txt:11
+#: theme/templates/lfs/portlets/average_rating.html:13
+msgid "Score"
+msgstr "Score"
+
+#: theme/templates/lfs/mail/review_added_mail.html:35
+#: theme/templates/lfs/mail/review_added_mail.txt:14
+msgid "Comment"
+msgstr "Toelichting"
+
+#: theme/templates/lfs/mail/review_added_mail.html:40
+#: theme/templates/lfs/mail/review_added_mail.txt:15
+msgid "No comment"
+msgstr "Geen toelichting"
+
+#: theme/templates/lfs/mail/review_added_mail.html:47
+#: theme/templates/lfs/mail/review_added_mail.txt:17
+#, fuzzy
+#| msgid "Write a review"
+msgid "Approve review"
+msgstr "Beoordeling schrijven"
+
+#: theme/templates/lfs/mail/review_thanks_mail.html:4
+#, fuzzy
+#| msgid "Thank you for your review!"
+msgid "Thank you for your review"
+msgstr "Bedankt voor je beoordeling!"
+
+#: theme/templates/lfs/mail/review_thanks_mail.html:6
+#: theme/templates/lfs/mail/review_thanks_mail.txt:1
+#, fuzzy, python-format
+#| msgid "All in %(name)s"
+msgid "Hello %(name)s,"
+msgstr "Alles in %(name)s"
+
+#: theme/templates/lfs/mail/review_thanks_mail.html:6
+#: theme/templates/lfs/mail/review_thanks_mail.txt:1
+msgid "Hello,"
+msgstr ""
+
+#: theme/templates/lfs/mail/review_thanks_mail.html:9
+#: theme/templates/lfs/mail/review_thanks_mail.txt:3
+#, python-format
+msgid ""
+"thank you for taking the time to review %(product)s. Your experience helps "
+"other customers to choose."
+msgstr ""
+
+#: theme/templates/lfs/mail/review_thanks_mail.html:13
+#: theme/templates/lfs/mail/review_thanks_mail.txt:5
+msgid "Your review will appear on the product page after we have checked it."
+msgstr ""
+
+#: theme/templates/lfs/mail/review_thanks_mail.html:17
+#: theme/templates/lfs/mail/review_thanks_mail.txt:7
+#, fuzzy
+#| msgid "Next product"
+msgid "View the product"
+msgstr "volgend product"
+
+#: theme/templates/lfs/mail/review_thanks_mail.html:20
+#: theme/templates/lfs/mail/review_thanks_mail.txt:9
+msgid "Kind regards"
+msgstr ""
+
+#: theme/templates/lfs/manufacturers/manufacturers.html:4
+#: theme/templates/lfs/manufacturers/manufacturers.html:11
+#: theme/templates/lfs/manufacturers/manufacturers.html:19
+#: theme/templates/lfs/manufacturers/manufacturers.html:25
+msgid "Manufacturers"
+msgstr "Producenten"
+
+#: theme/templates/lfs/manufacturers/manufacturers.html:8
+#, python-format
+msgid ""
+"All manufacturers and brands at %(shop)s, with the number of products of "
+"each."
+msgstr ""
+"Alle producenten en merken bij %(shop)s, met het aantal producten van elk."
+
+#: theme/templates/lfs/manufacturers/manufacturers.html:42
+#, python-format
+msgid "%(counter)s product"
+msgid_plural "%(counter)s products"
+msgstr[0] "%(counter)s product"
+msgstr[1] "%(counter)s producten"
+
+#: theme/templates/lfs/marketing/topseller.html:7
+#: theme/templates/lfs/marketing/topseller.html:13
+#: theme/templates/lfs/marketing/topseller.html:17
+#: theme/templates/lfs/portlets/topseller.html:7
+msgid "Topseller"
+msgstr "Topproduct"
+
+#: theme/templates/lfs/marketing/topseller.html:21
+msgid "There are no topsellers yet."
+msgstr ""
+
+#: theme/templates/lfs/order/lfs_order_tmpl.html:115
+msgid "Image"
+msgstr "Afbeelding"
+
+#: theme/templates/lfs/page/page.html:39
+msgid "Download"
+msgstr "Downloaden"
+
+#: theme/templates/lfs/page/pages.html:7 theme/templates/lfs/page/pages.html:12
+msgid "Information"
+msgstr "Informatie"
+
+#: theme/templates/lfs/page/pages.html:25
+msgid "More"
+msgstr "Meer"
+
+#: theme/templates/lfs/portlets/average_rating.html:13
+msgid "based on"
+msgstr "Gebaseerd op"
+
+#: theme/templates/lfs/portlets/average_rating.html:14
+#, python-format
+msgid "%(amount)s review"
+msgid_plural "%(amount)s reviews"
+msgstr[0] "%(amount)s recensie"
+msgstr[1] "%(amount)s recensies"
+
+#: theme/templates/lfs/portlets/cart.html:5
+#: theme/templates/lfs/portlets/cart.html:24
+msgid "Go to cart"
+msgstr "Ga naar het winkelmandje"
+
+#: theme/templates/lfs/portlets/cart.html:13
+#, python-format
+msgid "%(amount)s Article"
+msgid_plural "%(amount)s Articles"
+msgstr[0] "%(amount)s artikel"
+msgstr[1] "%(amount)s artikelen"
+
+#: theme/templates/lfs/portlets/cart.html:19
+msgid "Cart is empty"
+msgstr "Winkelmandje is leeg"
+
+#: theme/templates/lfs/portlets/delivery_time.html:11
+msgid "Deliverable"
+msgstr "Leverbaar"
+
+#: theme/templates/lfs/portlets/filter.html:14
+msgid "active"
+msgstr "actief"
+
+#: theme/templates/lfs/portlets/filter.html:25
+#, python-brace-format
+msgid "+ {n} more"
+msgstr ""
+
+#: theme/templates/lfs/portlets/filter.html:25
+msgid "Show less"
+msgstr ""
+
+#: theme/templates/lfs/portlets/filter.html:60
+#: theme/templates/lfs/portlets/filter.html:70
+msgid "Minimum price"
+msgstr "Minimumprijs"
+
+#: theme/templates/lfs/portlets/filter.html:62
+#: theme/templates/lfs/portlets/filter.html:76
+msgid "Maximum price"
+msgstr "Maximumprijs"
+
+#: theme/templates/lfs/portlets/filter.html:104
+msgid "From"
+msgstr "Van"
+
+#: theme/templates/lfs/portlets/filter.html:110
+msgid "To"
+msgstr "Tot"
+
+#: theme/templates/lfs/portlets/filter.html:189
+msgid "Manufacturer"
+msgstr "Producent"
+
+#: theme/templates/lfs/portlets/filter.html:217
+msgid "Reset all filters"
+msgstr "Reset all filters"
+
+#: theme/templates/lfs/portlets/filter.html:225
+#, fuzzy, python-brace-format
+#| msgid "Subtotal"
+msgid "Show {total}"
+msgstr "Subtotaal"
+
+#: theme/templates/lfs/portlets/filter.html:226
+#, fuzzy
+#| msgid "No products found"
+msgid "Show products"
+msgstr "Geen producten gevonden"
+
+#: theme/templates/lfs/portlets/pages.html:18
+msgid "More information"
+msgstr "Meer informatie"
+
+#: theme/templates/lfs/portlets/related_products.html:7
+msgid "Related Products"
+msgstr "Gerelateerde producten"
+
+#: theme/templates/lfs/portlets/topseller.html:16
+msgid "All topseller"
+msgstr "Alle topproducten"
+
+#: theme/templates/lfs/reviews/rating_mail.html:7
+#: theme/templates/lfs/reviews/rating_mail.txt:4
+msgid "Please, review the articles you've bought in our shop."
+msgstr "Beoordeel de artikelen die je in onze winkel hebt gekocht."
+
+#: theme/templates/lfs/reviews/rating_mail.html:21
+#: theme/templates/lfs/reviews/rating_mail.txt:5
+#, python-format
+msgid "Bought on %(date)s"
+msgstr ""
+
+#: theme/templates/lfs/reviews/rating_mail.html:27
+#: theme/templates/lfs/reviews/rating_mail.txt:11
+#, fuzzy
+#| msgid "Thank you!"
+msgid "Thank you in advance!"
+msgstr "Hartelijk dank!"
+
+#: theme/templates/lfs/search/livesearch_results.html:35
+msgid "All results"
+msgstr "Alle resultaten"
+
+#: theme/templates/lfs/search/livesearch_results.html:44
+msgid "No products found"
+msgstr "Geen producten gevonden"
+
+#: theme/templates/lfs/search/search_results.html:6
+#: theme/templates/lfs/search/search_results.html:12
+msgid "Search results"
+msgstr "Zoek resultaten"
+
+#: theme/templates/lfs/search/search_results.html:37
+#, fuzzy
+#| msgid "No products found"
+msgid "No products were found."
+msgstr "Geen producten gevonden"
+
+#: theme/templates/lfs/shipping/shipping_tag.html:14
+#, fuzzy
+#| msgid "Not deliverable"
+msgid "Currently not deliverable"
+msgstr "Niet leverbaar"
+
+#: theme/templates/lfs_carousel/carousel.html:6
+#, fuzzy
+#| msgid "Previous page"
+msgid "Previous slide"
+msgstr "Vorige pagina"
+
+#: theme/templates/lfs_carousel/carousel.html:6
+#, fuzzy
+#| msgid "Next page"
+msgid "Next slide"
+msgstr "Volgende pagina"
+
+#: theme/templates/lfs_carousel/carousel.html:6
+msgid "Go to slide {{index}}"
+msgstr ""
+
+#: theme/templates/lfs_carousel/carousel.html:6
+msgid "{{index}} of {{slidesLength}}"
+msgstr ""
+
+#: theme/templates/lfs_paypal/back_to_checkout.html:4
+msgid "Back to “Review & order”"
+msgstr "Terug naar ‘Controleren & bestellen’"
+
+#: theme/templates/lfs_paypal/back_to_checkout.html:5
+#: theme/templates/lfs_theme/addons/stripe_card_fields.html:27
+msgid "Choose another payment method"
+msgstr "Andere betaalwijze kiezen"
+
+#: theme/templates/lfs_paypal/payment_cancelled.html:5
+#: theme/templates/lfs_paypal/payment_cancelled.html:11
+msgid "Payment cancelled"
+msgstr "Betaling geannuleerd"
+
+#: theme/templates/lfs_paypal/payment_cancelled.html:15
+msgid "You cancelled the payment at PayPal."
+msgstr "Je hebt de betaling bij PayPal geannuleerd."
+
+#: theme/templates/lfs_paypal/payment_cancelled.html:16
+#: theme/templates/lfs_paypal/payment_error.html:16
+msgid ""
+"Your order has not been sent yet and your cart is kept. You can try again or "
+"choose another payment method."
+msgstr ""
+"Je bestelling is nog niet verzonden en je winkelmandje blijft bewaard. Je "
+"kunt het opnieuw proberen of een andere betaalwijze kiezen."
+
+#: theme/templates/lfs_paypal/payment_cancelled.html:20
+msgid "If you have any questions, please contact us."
+msgstr "Neem bij vragen contact met ons op."
+
+#: theme/templates/lfs_paypal/payment_error.html:5
+#: theme/templates/lfs_paypal/payment_error.html:11
+msgid "The payment did not work"
+msgstr "De betaling is niet gelukt"
+
+#: theme/templates/lfs_paypal/payment_error.html:15
+msgid "Your payment with PayPal could not be completed."
+msgstr "Je betaling met PayPal kon niet worden afgerond."
+
+#: theme/templates/lfs_paypal/payment_error.html:20
+msgid "If the problem persists, please contact us."
+msgstr "Neem contact met ons op als het probleem blijft bestaan."
+
+#: theme/templates/lfs_theme/addons/bulk_prices.html:11
+#, python-format
+msgid "from %(price)s"
+msgstr "vanaf %(price)s"
+
+#: theme/templates/lfs_theme/addons/bulk_prices.html:19
+#, python-format
+msgid "from %(unit)s"
+msgstr "vanaf %(unit)s"
+
+#: theme/templates/lfs_theme/addons/bulk_prices.html:22
+msgid "Discount"
+msgstr "Korting"
+
+#: theme/templates/lfs_theme/addons/cookie_consent_link.html:2
+msgid "Cookie settings"
+msgstr "Cookie-instellingen"
+
+#: theme/templates/lfs_theme/addons/samples.html:12
+#: theme/templates/lfs_theme/addons/samples.html:22
+msgid "Order a free sample"
+msgstr "Gratis staal bestellen"
+
+#: theme/templates/lfs_theme/addons/stripe_card_fields.html:6
+msgid "Card number"
+msgstr "Kaartnummer"
+
+#: theme/templates/lfs_theme/addons/stripe_card_fields.html:10
+msgid "Cardholder"
+msgstr "Kaarthouder"
+
+#: theme/templates/lfs_theme/addons/stripe_card_fields.html:11
+msgid "Name on the card"
+msgstr "Naam op de kaart"
+
+#: theme/templates/lfs_theme/addons/stripe_card_fields.html:16
+msgid "Expiry date"
+msgstr "Vervaldatum"
+
+#: theme/templates/lfs_theme/addons/stripe_card_fields.html:20
+msgid "CVC"
+msgstr "CVC"
+
+#: theme/templates/lfs_theme/addons/support_chat_link.html:5
+#, fuzzy
+#| msgid "Product"
+msgid "Product advice"
+msgstr "Produkt"
+
+#: theme/templates/lfs_theme/mobile_menu.html:6
+#: theme/templates/lfs_theme/mobile_menu_item.html:12
+msgid "Close menu"
+msgstr "Menu sluiten"
+
+#: theme/templates/lfs_theme/mobile_menu_item.html:10
+msgid "Back"
+msgstr "Terug"
+
+#: theme/templates/lfs_theme/mobile_menu_item.html:16
+#, python-format
+msgid "All in %(name)s"
+msgstr "Alles in %(name)s"
+
+#: theme/templates/lfs_theme/next_steps.html:9
+msgid "Check the spelling."
+msgstr ""
+
+#: theme/templates/lfs_theme/next_steps.html:10
+msgid "Try a more general word."
+msgstr ""
+
+#: theme/templates/lfs_theme/next_steps.html:11
+msgid "Or browse our categories:"
+msgstr ""
+
+#: theme/templates/lfs_theme/next_steps.html:14
+msgid "Browse our categories or search for a product above."
+msgstr ""
+
+#: theme/templates/lfs_theme/next_steps.html:28
+msgid "To the start page"
+msgstr ""
+
+#: theme/templates/lfs_theme/next_steps.html:30
+msgid "Ask us"
+msgstr ""
+
+#: theme/templates/lfs_theme/order_list.html:7
+msgid "DATE_FORMAT"
+msgstr "DATE_FORMAT"
+
+#: theme/templates/lfs_theme/star_rating.html:2
+#: theme/templates/reviews/review_form.html:33
+#, python-format
+msgid "%(score)s of 5 stars"
+msgstr "%(score)s van 5 sterren"
+
+#: theme/templates/lfs_theme/top_nav.html:3
+msgid "Main navigation"
+msgstr "Hoofdnavigatie"
+
+#: theme/templates/registration/password_reset_complete.html:5
+#: theme/templates/registration/password_reset_complete.html:23
+msgid "Password reset complete"
+msgstr "Paswoord succesvol gewijzigd"
+
+#: theme/templates/registration/password_reset_complete.html:16
+#: theme/templates/registration/password_reset_confirm.html:5
+#: theme/templates/registration/password_reset_confirm.html:16
+#: theme/templates/registration/password_reset_done.html:16
+#: theme/templates/registration/password_reset_form.html:5
+#: theme/templates/registration/password_reset_form.html:18
+#: theme/templates/registration/password_reset_form.html:25
+msgid "Password reset"
+msgstr "Paswoord wijzigen"
+
+#: theme/templates/registration/password_reset_complete.html:26
+msgid "Your password has been set. You may go ahead and log in now."
+msgstr "Jouw paswoord is gewijzigd. Je kunt nu opnieuw inloggen"
+
+#: theme/templates/registration/password_reset_complete.html:29
+msgid "Log in"
+msgstr "Inloggen"
+
+#: theme/templates/registration/password_reset_confirm.html:24
+msgid "Enter new password"
+msgstr "Voer nieuw paswoord in"
+
+#: theme/templates/registration/password_reset_confirm.html:27
+msgid ""
+"Please enter your new password twice so we can verify you typed it in "
+"correctly."
+msgstr "Voer jouw nieuwe wachtwoord twee keer in ter controle"
+
+#: theme/templates/registration/password_reset_confirm.html:34
+msgid "New password:"
+msgstr "Nieuw paswoord"
+
+#: theme/templates/registration/password_reset_confirm.html:43
+msgid "Confirm password:"
+msgstr "Bevestig paswoord"
+
+#: theme/templates/registration/password_reset_confirm.html:51
+msgid "Change my password"
+msgstr "Verander mijn wachtwoord"
+
+#: theme/templates/registration/password_reset_confirm.html:56
+msgid "Password reset unsuccessful"
+msgstr "Paswoord niet gewijzigd"
+
+#: theme/templates/registration/password_reset_confirm.html:59
+msgid ""
+"The password reset link was invalid, possibly because it has already been "
+"used. Please request a new password reset."
+msgstr ""
+"De link om je wachtwoord opnieuw in te stellen is ongeldig, mogelijk omdat "
+"hij al gebruikt is. Vraag een nieuwe link aan."
+
+#: theme/templates/registration/password_reset_done.html:5
+#: theme/templates/registration/password_reset_done.html:23
+msgid "Password reset successful"
+msgstr "Paswoord is succesvol gewijzigd"
+
+#: theme/templates/registration/password_reset_done.html:26
+msgid ""
+"We've e-mailed you instructions for setting your password to the e-mail "
+"address you submitted. You should be receiving it shortly."
+msgstr ""
+"We hebben je instructies voor het instellen van uw wachtwoord per e-mail "
+"toegestuurd naar het e-mailadres dat je hebt opgegeven. Je moet het "
+"binnenkort ontvangen."
+
+#: theme/templates/registration/password_reset_email.html:2
+msgid "You're receiving this e-mail because you requested a password reset"
+msgstr ""
+"Je ontvangt deze e-mail omdat je gevraagd hebt om een ​​wachtwoord te wijzigen"
+
+#: theme/templates/registration/password_reset_email.html:3
+#, python-format
+msgid "for your user account at %(site_name)s"
+msgstr "Voor je gebruikersaccount at %(site_name)s"
+
+#: theme/templates/registration/password_reset_email.html:5
+msgid "Please go to the following page and choose a new password:"
+msgstr "Ga naar de volgende pagina en kies een nieuw wachtwoord"
+
+#: theme/templates/registration/password_reset_email.html:9
+msgid "Your username, in case you've forgotten:"
+msgstr "Je gebruikersnaam, voor het geval je die vergeten bent"
+
+#: theme/templates/registration/password_reset_email.html:11
+msgid "Thanks for using our site!"
+msgstr "Bedankt voor je bezoek"
+
+#: theme/templates/registration/password_reset_email.html:13
+#, python-format
+msgid "The %(site_name)s team"
+msgstr "The %(site_name)s team"
+
+#: theme/templates/registration/password_reset_form.html:28
+msgid ""
+"Enter your e-mail address below, and we'll e-mail instructions for setting a "
+"new one."
+msgstr ""
+"Vul jouw e-mail adres hieronder in, en wij mailen je instructies voor het "
+"instellen van een nieuwe. "
+
+#: theme/templates/registration/password_reset_form.html:36
+msgid "Reset my password"
+msgstr "Wijzig mijn paswoord"
+
+#: theme/templates/reviews/already_rated.html:7
+msgid "Review"
+msgstr "Recensie"
+
+#: theme/templates/reviews/already_rated.html:11
+#: theme/templates/reviews/reviews_for_instance.html:45
+msgid "You have already rated this product."
+msgstr "Je hebt dit product al beoordeeld."
+
+#: theme/templates/reviews/review_form.html:8
+msgid "Add Review"
+msgstr "Voeg recensie toe"
+
+#: theme/templates/reviews/review_form.html:12
+#, python-format
+msgid "Add review for %(name)s"
+msgstr "Beoordeling schrijven voor %(name)s"
+
+#: theme/templates/reviews/review_form.html:39
+msgid "Please choose a score."
+msgstr ""
+
+#: theme/templates/reviews/review_form.html:62
+#: theme/templates/reviews/review_preview.html:9
+msgid "Preview"
+msgstr "Voorbeeld"
+
+#: theme/templates/reviews/review_preview.html:15
+msgid "Your name"
+msgstr "Jouw naam"
+
+#: theme/templates/reviews/review_preview.html:21
+msgid "Your email"
+msgstr "Jouw E-mail"
+
+#: theme/templates/reviews/review_preview.html:27
+msgid "Your score"
+msgstr "Jouw score"
+
+#: theme/templates/reviews/review_preview.html:33
+msgid "Your comment"
+msgstr "Jouw commentaar"
+
+#: theme/templates/reviews/review_preview.html:63
+msgid "Edit"
+msgstr "Wijzigen"
+
+#: theme/templates/reviews/review_preview.html:64
+msgid "Submit"
+msgstr "Verzenden"
+
+#: theme/templates/reviews/reviews_for_instance.html:10
+#, python-format
+msgid "<strong>%(average)s</strong> of 5 · %(count)s review"
+msgid_plural "<strong>%(average)s</strong> of 5 · %(count)s reviews"
+msgstr[0] "<strong>%(average)s</strong> van 5 · %(count)s beoordeling"
+msgstr[1] "<strong>%(average)s</strong> van 5 · %(count)s beoordelingen"
+
+#: theme/templates/reviews/reviews_for_instance.html:18
+#: theme/templates/reviews/reviews_for_instance.html:40
+msgid "Write a review"
+msgstr "Beoordeling schrijven"
+
+#: theme/templates/reviews/reviews_for_instance.html:38
+msgid "There are no ratings for this product. Be the first one!"
+msgstr "Er zijn nog geen recensies voor dit product, u kunt de eerste zijn!"
+
+#: theme/templates/reviews/thank_you.html:7
+msgid "Thank you for your review!"
+msgstr "Bedankt voor je beoordeling!"
+
+#: theme/templates/reviews/thank_you.html:24
+msgid "Your review helps other customers to choose."
+msgstr "Je beoordeling helpt andere klanten bij het kiezen."
+
+#: theme/templatetags/lfs_theme_tags.py:130
+#, fuzzy
+#| msgid "Related Products"
+msgid "Featured products"
+msgstr "Gerelateerde producten"
+
+#: theme/templatetags/lfs_theme_tags.py:131
+#, fuzzy
+#| msgid "Topseller"
+msgid "Top sellers"
+msgstr "Topproduct"
+
+#, fuzzy
+#~| msgid "Payment method"
+#~ msgid "Payment method and shipping"
+#~ msgstr "Betaalwijze"
+
+#~ msgid "Country"
+#~ msgstr "Land"
+
+#~ msgid "Price net"
+#~ msgstr "Nettoprijs"
+
+#~ msgid "Gross price"
+#~ msgstr "Brutoprijs"
+
+#~ msgid "Please select!"
+#~ msgstr "Selecteren"
+
+#~ msgid ""
+#~ "If you are already customer you can login. Your adress data will then "
+#~ "already known."
+#~ msgstr ""
+#~ "Als je al eerder in deze webshop heeft besteld kunt je inloggen. Jouw "
+#~ "adres gegevens zijn dan al bekend."
+
+#~ msgid "You searched for"
+#~ msgstr "Je zocht naar"
+
+#, python-format
+#~ msgid "1 product was found."
+#~ msgid_plural "%(counter)s products were found."
+#~ msgstr[0] "Er is 1 product gevonden"
+#~ msgstr[1] "Er zijn %(counter)s producten gevonden"
+
+#~ msgid "is a product of"
+#~ msgstr "Is een product van"
+
+#~ msgid "by"
+#~ msgstr "Door"
+
+#~ msgid "All rights reserved"
+#~ msgstr "Alle rechten voorbehouden"
+
+#~ msgid "Distributed under the"
+#~ msgstr "Gedistribueerd onder de"
+
+#~ msgid "BSD-License"
+#~ msgstr "BSD-licentie"
+
+#~ msgid "This products have been added to cart"
+#~ msgstr "Deze producten zijn toegevoegd aan winkelmandje"
+
+#~ msgid "Delete item"
+#~ msgstr "verwijder item"
+
+#~ msgid "Total delivery time"
+#~ msgstr "Totale levertijd"
+
+#~ msgid "Pieces"
+#~ msgstr "Stukken"
+
+#~ msgid "Back to overview"
+#~ msgstr "Terug naar overzicht"
+
+#~ msgid "Tags"
+#~ msgstr "Tags"
+
+#~ msgid "Tag cloud"
+#~ msgstr "Tag cloud"
+
+#~ msgid "of"
+#~ msgstr "van"
+
+#~ msgid "Price ascending"
+#~ msgstr "Prijs oplopend"
+
+#~ msgid "Price descending"
+#~ msgstr "Prijs aflopend"
+
+#~ msgid "Name ascending"
+#~ msgstr "Naam oplopend"
+
+#~ msgid "Name descending"
+#~ msgstr "Naam Aflopend"
+
+#~ msgid "Details"
+#~ msgstr "Details"
+
+#~ msgid "Products"
+#~ msgstr "Producten"
+
+#~ msgid "Send request"
+#~ msgstr "Verzoek verzenden"
+
+#~ msgid "There is nothing to checkout"
+#~ msgstr "Jouw winkelmandje is leeg"
+
+#~ msgid "Only necessary when the payment method is direct debit"
+#~ msgstr "Alleen nodig wanneer de betalingswijze automatische incasso is"
+
+#~ msgid "Please enter your bank information"
+#~ msgstr "Vul je bankgegevens in"
+
+#~ msgid "Submit order"
+#~ msgstr "Bestelling plaatsen"
+
+#~ msgid "Please use the following link if you want to pay now"
+#~ msgstr "Gebruik de volgende link als je wilt betalen"
+
+#~ msgid "Pay"
+#~ msgstr "Betalen"
+
+#~ msgid "You will find the same link on your order confirmation"
+#~ msgstr "Je vindt dezelfde link op je orderbevestiging"
+
+#~ msgid "months"
+#~ msgstr "maanden"
+
+#~ msgid "Old password:"
+#~ msgstr "Oud paswoord"
+
+#~ msgid "Article"
+#~ msgstr "Artikel"
+
+#~ msgid "Up to"
+#~ msgstr "Tot en met"
+
+#~ msgid "E-mail address:"
+#~ msgstr "E-mail adres"
+
+#~ msgid "for"
+#~ msgstr "voor"
+
+#~ msgid "You have already rated"
+#~ msgstr "U heeft al een beoordeling gegeven"
+
+#~ msgid "Go to Shop"
+#~ msgstr "Ga naar de webshop"
+
+#~ msgid "Products for tag"
+#~ msgstr "Producten om te taggen"
+
+#~ msgid "Related products by tag"
+#~ msgstr "Gerelateerde producten per tag"
+
+#~ msgid "Products with same Tags"
+#~ msgstr "Producten met dezelfde tag"
+
+#, python-format
+#~ msgid "%s tag needs no argument"
+#~ msgstr "%s tag hebben geen argument nodig"

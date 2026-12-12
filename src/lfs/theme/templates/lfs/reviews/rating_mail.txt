@@ -1,0 +1,13 @@
+{% autoescape off %}{% load i18n lfs_theme_tags %}
+{% blocktrans with firstname=order.customer_firstname lastname=order.customer_lastname %}Dear {{ firstname }} {{ lastname }}{% endblocktrans %},
+
+{% trans "Please, review the articles you've bought in our shop." %}
+{% blocktrans with date=order.created|date %}Bought on {{ date }}{% endblocktrans %}
+
+{% for item in order_items %}
+    {{ item.product_name }}: {{ site }}{% url 'reviews_add' content_type_id item.product_id %}
+{% endfor %}
+
+{% trans "Thank you in advance!" %}
+
+{% email_text_footer %}{% endautoescape %}

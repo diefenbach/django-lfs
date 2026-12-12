@@ -1,0 +1,85 @@
+// A form section is a light card with its heading inside, as the sections of the product's variants tab
+// (border rounded p-3 mb-4 with an h6). Used on the hand-written fieldsets (product tabs) and in crispy layouts
+// (Fieldset(..., css_class="lfs-form-section")).
+.lfs-form-section {
+    min-width: 0;
+    margin: 0 0 1.5rem;
+    padding: 1rem;
+    border: var(--bs-border-width) solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius);
+
+    > legend {
+        float: left;
+        width: 100%;
+        margin-bottom: 1rem;
+        padding: 0;
+        font-size: 1rem;
+        font-weight: 500;
+        line-height: 1.2;
+
+        // The legend floats (as in Bootstrap's reboot), so it stays inside the card instead of sitting in its border.
+        + * {
+            clear: left;
+        }
+    }
+
+    // The last field's margin (Bootstrap's mb-3, which is !important) would add to the card's padding.
+    > :last-child,
+    > :last-child > :last-child {
+        margin-bottom: 0 !important;
+    }
+}
+
+// Checkbox lists (the countries of the shop's default values) scroll when they hold many entries.
+.lfs-checkbox-list fieldset > div {
+    max-height: 15rem;
+    overflow-y: auto;
+}
+
+// The pencil beside a static block select is hidden while no block is chosen; its d-flex would show it anyway. The
+// select then ends the input group and keeps its round right corners; Tom Select puts its control into a .ts-wrapper
+// beside the hidden select.
+.input-group > .btn[hidden] {
+    display: none !important;
+}
+
+.input-group > .form-select:has(+ .btn[hidden]),
+.input-group > .ts-wrapper:has(+ .btn[hidden]) > .ts-control {
+    border-top-right-radius: var(--bs-border-radius);
+    border-bottom-right-radius: var(--bs-border-radius);
+}
+
+// Tom Select's list of blocks opens downwards; above the fixed footer (z-index 1030) and the floating save pill.
+.ts-dropdown {
+    z-index: 1035;
+}
+
+// Criteria rows have room between them; the last one has no line below it.
+.criteria > tr > td {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+}
+
+.criteria > tr:last-child > td {
+    border-bottom-width: 0;
+}
+
+// The criterion under the pointer gets a quiet background and a grey mark on its left, and its drag handle shows
+// itself.
+.criteria [data-criterion-handle] {
+    opacity: 0.35;
+    transition: opacity 0.15s;
+}
+
+.criteria > tr:hover [data-criterion-handle],
+.criteria [data-criterion-handle]:focus-visible {
+    opacity: 1;
+}
+
+.criteria > tr:hover > td {
+    background-color: var(--bs-tertiary-bg);
+}
+
+.criteria > tr:hover > td:first-child {
+    box-shadow: inset 3px 0 0 var(--bs-border-color);
+}

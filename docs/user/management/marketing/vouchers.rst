@@ -36,6 +36,9 @@ A voucher group has these tabs, from left to right:
 Data tab
 --------
 
+.. image:: /images/manage_voucher_group_data.png
+   :alt: The Data tab of a voucher group
+
 Name
     The name of the voucher group, for internal use only.
 
@@ -48,6 +51,9 @@ changes, ``Cancel`` discards them.
 
 Vouchers tab
 ------------
+
+.. image:: /images/manage_voucher_group_vouchers.png
+   :alt: The Vouchers tab of a voucher group
 
 Add New Vouchers
     Fill in the form and click ``Add vouchers``:
@@ -80,7 +86,9 @@ Add New Vouchers
 
 Existing Vouchers
     Lists the vouchers of the group. Search them by number and filter them by usage (``All vouchers``, ``Used
-    vouchers``, ``Unused vouchers``); select vouchers and click ``Delete selected vouchers`` to delete them.
+    vouchers``, ``Unused vouchers``); select vouchers and click ``Delete selected vouchers`` to delete them. A
+    dialog says how many vouchers will be deleted and how many of them have already been used; they are deleted
+    only when you click ``Delete`` there, ``Cancel`` keeps them.
 
     The list has these columns:
 
@@ -114,6 +122,9 @@ Existing Vouchers
 
 Options tab
 -----------
+
+.. image:: /images/manage_voucher_group_options.png
+   :alt: The Options tab of a voucher group
 
 The format of the voucher numbers. It applies to all voucher groups, and only to vouchers created afterwards.
 As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the

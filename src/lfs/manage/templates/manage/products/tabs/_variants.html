@@ -1,0 +1,154 @@
+{% load i18n %}
+{% comment %}
+The Variants tab (ProductVariantsView). Everything that is edited here is one form (#variants-form) saved by the save
+pill: the order of the local properties and of their options, the variants (fields, order, default) and the display
+settings. Rows are sorted by dragging their handle or with Alt+Arrow up/down; the trash button marks a property, an
+option or a variant "Will be removed" (Undo takes it back), and saving asks in the large modal before it deletes them
+(products.js). "Add property" and "Add option" put new rows into the form (from the templates at the end), "Add
+variants" asks the view for the rows of the new variants (action preview_variants); saving creates them. The fields
+of "Add variants" belong to the empty form #add-variants-form, so they are not part of the saved form.
+{% endcomment %}
+<div class="tab-pane fade show active" id="variants-content" role="tabpanel" aria-labelledby="variants-tab">
+    <form id="variants-form" method="post" class="mb-4">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="save">
+
+        <section class="border rounded p-3 mb-4" aria-labelledby="local-properties-heading">
+            <h6 class="mb-3" id="local-properties-heading">{% trans "Local properties" %}</h6>
+            <div class="input-group mb-3" style="max-width: 32rem;">
+                <input type="text" class="form-control" data-new-property-name
+                       placeholder="{% trans 'New property name' %}" aria-label="{% trans 'New property name' %}">
+                <button class="btn btn-outline-primary" type="button" data-add-property>{% trans "Add property" %}</button>
+            </div>
+
+            <div data-sortable-list="local-property">
+                {% for lp in local_properties %}
+                    {% include "manage/products/tabs/_variants_local_property.html" with prop=lp.property key=lp.property.id %}
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="border rounded p-3 mb-4" aria-labelledby="add-variants-heading">
+            <h6 class="mb-3" id="add-variants-heading">{% trans "Add Variants" %}</h6>
+            <div class="row g-2">
+                {% for pd in all_properties %}
+                    {% with prop=pd.property pg=pd.property_group %}
+                        <div class="col-12 col-md-6">
+                            <label class="form-label small">{% if pg %}[{{ pg.name }}]{% endif %} {{ prop.name }}</label>
+                            <select class="form-select form-select-sm" form="add-variants-form"
+                                    name="property_{% if pg %}{{ pg.id }}{% else %}0{% endif %}_{{ prop.id }}">
+                                <option value="all">{% trans "All" %}</option>
+                                <option value="">---</option>
+                                {% for opt in prop.options.all %}
+                                    <option value="{{ opt.id }}">{{ opt.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    {% endwith %}
+                {% endfor %}
+            </div>
+            <div class="mt-2">
+                <button type="button" class="btn btn-outline-primary"
+                        hx-post="{{ request.path }}" hx-vals='{"action": "preview_variants"}'
+                        hx-include="#add-variants-form, #variants-rows [name^='new_variant_options-']"
+                        hx-target="#variants-rows" hx-swap="beforeend">{% trans "Add variants" %}</button>
+            </div>
+        </section>
+
+        <div class="table-responsive border rounded p-3 mb-4">
+            <table class="table table-sm align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th style="width:2rem;"></th>
+                        <th style="width:3rem;"></th>
+                        <th style="width:5rem;">
+                            <input type="checkbox" class="form-check-input select-all-active" />
+                            {% trans "Active" %}
+                        </th>
+                        <th style="width:10rem;">Slug</th>
+                        <th style="width:14rem;">
+                            <input type="checkbox" class="form-check-input select-all-sku" />
+                            SKU
+                        </th>
+                        <th>
+                            <input type="checkbox" class="form-check-input select-all-name" />
+                            {% trans "Name" %}
+                        </th>
+                        {% for prop_dict in all_properties %}
+                            <th>{% if prop_dict.property_group %}[{{ prop_dict.property_group.name }}]{% endif %} {{ prop_dict.property.name }}</th>
+                        {% endfor %}
+                        <th style="width:8rem;">
+                            <input type="checkbox" class="form-check-input select-all-price" />
+                            {% trans "Price" %}
+                        </th>
+                        <th style="width:6rem;">{% trans "Default" %}</th>
+                        <th style="width:2rem;"></th>
+                    </tr>
+                </thead>
+                {% if variants %}
+                    {% comment %}Not sortable: "None" in the column Default removes the chosen default variant. The label spans
+                    the columns before Default (variant_columns counts one column more than the rows have).{% endcomment %}
+                    <tbody>
+                        <tr>
+                            <td colspan="{{ variant_columns|add:-3 }}" class="text-end text-muted">
+                                <label for="default-variant-none">{% trans "None (first deliverable variant)" %}</label>
+                            </td>
+                            <td class="text-center"><input type="radio" class="form-check-input" id="default-variant-none" name="default_variant" value="" {% if not default_variant_id %}checked{% endif %}></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                {% endif %}
+                <tbody class="variants" id="variants-rows" data-sortable-list="variant">
+                    {% for v in variants %}
+                        {% include "manage/products/tabs/_variant_row.html" %}
+                    {% empty %}
+                        <tr data-empty-row><td colspan="{{ variant_columns }}" class="text-muted">{% trans "No variants" %}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <label class="form-label" for="{{ category_variant_form.category_variant.id_for_label }}">{% trans "Category variant" %}</label>
+                {{ category_variant_form.category_variant }}
+                {% if undeliverable_default_variant %}
+                    <div class="alert alert-warning mt-2 mb-0">
+                        <i class="bi bi-exclamation-triangle me-2" aria-hidden="true"></i>
+                        {% blocktrans with name=undeliverable_default_variant.get_name|default:undeliverable_default_variant.slug %}The default variant “{{ name }}” is not deliverable, so category pages and the product page show the product as not deliverable. Choose “None (first deliverable variant)” or another variant in the column “Default”.{% endblocktrans %}
+                    </div>
+                {% endif %}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="{{ display_type_form.variants_display_type.id_for_label }}">{% trans "Display type" %}</label>
+                {{ display_type_form.variants_display_type }}
+            </div>
+        </div>
+
+        {% include "manage/snippets/save_pill.html" %}
+    </form>
+
+    {# The fields of Add variants point here with the form attribute, so they are not part of the saved form. #}
+    <form id="add-variants-form"></form>
+
+    {# New rows, filled in by products.js: "__key__" becomes the row's key ("new-<n>"). #}
+    <template id="variants-new-property">
+        {% include "manage/products/tabs/_variants_local_property.html" with new=True key="__key__" %}
+    </template>
+    <template id="variants-new-option">
+        {% include "manage/products/tabs/_variants_local_property_option.html" with new=True %}
+    </template>
+
+    {# The body of the large modal that confirms saving while things are marked for removal (products.js). #}
+    <template id="variants-remove-confirm">
+        <p>{% trans "Saving deletes:" %}</p>
+        <ul data-remove-list></ul>
+        <div class="d-flex justify-content-start gap-2">
+            <button type="submit" form="variants-form" name="confirmed" value="1" class="btn btn-danger" data-bs-dismiss="modal">
+                <i class="bi bi-save me-1" aria-hidden="true"></i>{% trans "Save and remove" %}
+            </button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+        </div>
+    </template>
+    <span id="variants-remove-confirm-title" hidden>{% trans "Remove" %}</span>
+</div>

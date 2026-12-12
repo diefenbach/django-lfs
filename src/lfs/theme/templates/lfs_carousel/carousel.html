@@ -1,0 +1,29 @@
+{% load i18n static lfs_seo_tags lfs_theme_tags %}
+{# Image slider of the optional lfs_carousel add-on; Swiper is only loaded where a carousel is shown. #}
+{% if items %}
+    <link rel="stylesheet" href="{% static 'lfs_theme/vendor/swiper/swiper-bundle.min.css' %}">
+    {# Swiper's screen reader labels; it puts the slide's number for {{index}} and their count for {{slidesLength}}. #}
+    <div class="swiper carousel" data-prev-slide-message="{% translate 'Previous slide' %}" data-next-slide-message="{% translate 'Next slide' %}" data-pagination-bullet-message="{% translate 'Go to slide {{index}}' %}" data-slide-label-message="{% translate '{{index}} of {{slidesLength}}' %}">
+        <div class="swiper-wrapper">
+            {% for item in items %}
+                <div class="swiper-slide">
+                    {% with size=item.image|image_size %}
+                        {% if item.link %}<a href="{{ item.link }}">{% endif %}<img class="slide-image" src="{{ item.image.url }}" {% if size %}width="{{ size.0 }}" height="{{ size.1 }}" {% endif %}alt="{{ item.title|striptags }}">{% if item.link %}</a>{% endif %}
+                    {% endwith %}
+                    <div class="slide-text">
+                        <h2><strong>{{ item.title|safe }}</strong></h2>
+                        <div class="slide-body">{{ item.text|safe|tidy_editor_html }}</div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        {# Arrows and bullets sit below the card, so they never cover the image or the text. #}
+        <div class="carousel-controls">
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-next"></div>
+        </div>
+    </div>
+    <script defer src="{% static 'lfs_theme/vendor/swiper/swiper-bundle.min.js' %}"></script>
+    <script defer src="{% static 'lfs_theme/js/addons/carousel.js' %}"></script>
+{% endif %}

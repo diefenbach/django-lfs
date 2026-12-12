@@ -1,0 +1,204 @@
+@use "colors" as *;
+@use "breakpoints" as *;
+
+// Header bar: shop name, search field, and the icons for search, account, cart, and menu.
+#header {
+  background-color: white;
+  color: $theme-dark;
+  padding-top: 12px;
+
+  a {
+    color: $theme-dark;
+    text-decoration: none;
+  }
+
+  .search-form .form-control {
+    border-color: $theme-border;
+  }
+}
+
+.header-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 56px;
+}
+
+// The shop's name as a text brand: one line, cut with an ellipsis when it is longer than the room beside the icons.
+.shop-brand {
+  flex: 0 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+
+  &:hover .shop-name {
+    color: $theme-primary-on-sand;
+  }
+}
+
+.shop-name {
+  overflow: hidden;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  @include down(md) {
+    font-size: 1.375rem;
+  }
+}
+
+// Shop name on the left; search and icons on the right: on wide screens the search takes the free space before it,
+// below the desktop menu (where the search has a row of its own) the icons do.
+.search-form {
+  position: relative;
+  flex: 0 1 320px;
+
+  @include up(lg) {
+    margin-left: auto;
+  }
+}
+
+// Menu button and search field. On wide screens they sit in the header bar as if the band were not there;
+// below the desktop menu the band becomes a sand-coloured row of its own, where the desktop menu would be.
+.header-band {
+  display: contents;
+}
+
+@include down(lg) {
+  .header-bar {
+    flex-wrap: wrap;
+    row-gap: 0; // the band's margin alone separates it from the logo row
+  }
+
+  .header-band {
+    display: flex;
+    order: 3;
+    flex: 0 0 100%;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 12px;
+    padding: 10px 0;
+    background-color: $theme-sand;
+    box-shadow: 0 0 0 100vmax $theme-sand;
+    clip-path: inset(0 -100vmax);
+
+    .search-form {
+      flex: 1 1 auto;
+    }
+  }
+
+  #header .mobile-nav-toggle-btn {
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .header-band .search-form .form-control,
+  .header-band .search-form .btn {
+    min-height: 44px;
+  }
+}
+
+// The icons close together: their 30 x 44 px boxes touch, which leaves 10 px between the icons; on wide screens a
+// clear space separates them from the search button before them.
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  font-size: 1.3rem;
+
+  @include up(lg) {
+    margin-left: 0.5rem; // with the header bar's gap
+  }
+
+  @include down(lg) {
+    margin-left: auto;
+  }
+}
+
+// Every icon (search, account, cart, menu) as its own centred box, so they line up whatever their size.
+.header-actions > a,
+.header-actions > .dropdown,
+.header-actions > .dropdown > a,
+.header-actions > .mobile-nav-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.header-actions .bi::before {
+  vertical-align: 0;
+}
+
+// The links themselves are 44 px high boxes, so a finger hits them.
+.header-actions > a,
+.header-actions > .dropdown > a,
+.header-actions > .chat-link {
+  justify-content: center;
+  min-width: 30px;
+  min-height: 44px;
+  color: $theme-dark;
+}
+
+// The chat icon only on phones, and only where lfs-support-chat is on the page; the desktop keeps the chat's button.
+.header-actions > .chat-link {
+  display: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+  line-height: 1;
+}
+
+@include down(md) {
+  body:has(#lfs-support-chat) .header-actions > .chat-link {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+.cart-link {
+  position: relative;
+}
+
+// The link is a 44 px high box around the icon: the badge sits on the cart's top right corner, not the box's.
+.cart-link .badge {
+  position: absolute;
+  font-size: 0.5em;
+  top: 4px;
+  right: -8px;
+}
+
+// The person icon opens the account menu (my account, manage, logout); no caret next to the icon.
+.account-menu .dropdown-toggle::after {
+  display: none;
+}
+
+// Below the desktop menu the header sticks to the top: it moves away while scrolling down and comes back on the
+// first scroll up, with the menu button and the search field (main.js sets header-hidden). "top", not a
+// transform: a transform would make the header the box of the fixed mobile menu inside it.
+@include down(lg) {
+  #header {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    transition: top 0.25s ease;
+  }
+
+  #header.header-hidden {
+    top: calc(-1 * var(--header-height, 200px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #header {
+    transition: none;
+  }
+}

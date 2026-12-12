@@ -28,17 +28,32 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: bin/test --cov --cov-report=term:skip-covered --cov-report=json
+        env:
+          # Measure through sys.monitoring (Python 3.12+) instead of the line tracer, which slows every test.
+          COVERAGE_CORE: sysmon
       - name: Coverage
         id: coverage
         run: |
           percent=$(python3 -c "import json; print(round(json.load(open('coverage.json'))['totals']['percent_covered']))")
           echo "percent=$percent" >> "$GITHUB_OUTPUT"
           echo "Coverage: ${percent}%" >> "$GITHUB_STEP_SUMMARY"
+
+  e2e:
+    # The end-to-end tests in their own job, so they run next to the unit tests and a failure can be re-run alone.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: pyproject.toml
+      - run: uv sync --locked --group e2e
       - run: uv run --group e2e playwright install --with-deps chromium
       - run: bin/test-e2e
 
   unit:
-    # The unit tests on the newer Python versions LFS supports; the job "test" runs everything on 3.12.
+    # The unit tests on the newer Python versions LFS supports; the jobs "test" and "e2e" run everything on 3.12.
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -53,6 +68,37 @@ jobs:
           cache-dependency-glob: pyproject.toml
       - run: uv sync --locked --group dev
       - run: bin/test
+
+  sandbox:
+    # The sandbox as a developer gets it from a fresh clone: bin/setup, then bin/run. The home page must show a product
+    # of the demo data (lfs_seed), and the management must ask for a login. bin/setup --empty first must create the
+    # shop without products; the plain bin/setup afterwards adds the demo data.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: pyproject.toml
+      - name: Set up an empty shop
+        run: |
+          bin/setup --empty
+          counts=$(uv run --no-sync python sandbox/manage.py shell --no-imports -c "from lfs.catalog.models import Product; from lfs.core.models import Shop; print(Shop.objects.count(), Product.objects.count())")
+          echo "shops, products: $counts"
+          test "$counts" = "1 0"
+      - run: bin/setup
+      - name: Start the sandbox and check its pages
+        run: |
+          bin/run > runserver.log 2>&1 &
+          for _ in $(seq 60); do curl -s -o /dev/null http://127.0.0.1:8042/ && break; sleep 1; done
+          curl -sS --fail -o home.html http://127.0.0.1:8042/
+          grep -q "Canvas Sneaker" home.html || { echo "The home page shows no demo product."; exit 1; }
+          dashboard=$(curl -sS -o /dev/null -w "%{http_code} %{redirect_url}" http://127.0.0.1:8042/manage/dashboard/)
+          echo "/manage/dashboard/: $dashboard"
+          test "$dashboard" = "302 http://127.0.0.1:8042/login/?next=/manage/dashboard/"
+      - if: failure()
+        run: cat runserver.log
 
   theme-with-addons:
     # The theme's tests of the add-ons' markup skip themselves without the add-on; here they run. The add-ons are not
@@ -70,7 +116,7 @@ jobs:
       - run: uv sync --locked --group dev
       - run: >-
           uv run --with-editable . --with lfs-bulk-prices --with lfs-cookie-consent --with lfs-gtm --with lfs-paypal
-          pytest -n auto -p no:cacheprovider -rs lfs/theme
+          pytest -n auto -p no:cacheprovider -rs src/lfs/theme
 
   theme-css:
     # The theme's built CSS is committed; rebuilding it from the SCSS must give the same files, or a build was
@@ -78,14 +124,14 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: lfs/theme
+        working-directory: src/lfs/theme
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
         with:
           node-version: "24"
           cache: npm
-          cache-dependency-path: lfs/theme/package-lock.json
+          cache-dependency-path: src/lfs/theme/package-lock.json
       - run: npm ci
       - run: npm run build:css
       - name: Built CSS matches the SCSS

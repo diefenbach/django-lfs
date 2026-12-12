@@ -1,0 +1,23 @@
+{% load i18n %}
+{% comment %}
+    The back-in-stock form of a product that is not deliverable, in place of quantity field and cart button: a small
+    label with a bell, the address field and the button in one row, and only a small privacy link. It has no <form> of
+    its own, as it sits inside the product form: without JavaScript its button posts the whole product form to the
+    subscribe view, which answers with a message on the product page; product.js sends only these fields with fetch
+    and shows the answer in place.
+{% endcomment %}
+<div class="back-in-stock" data-url="{% url 'lfs_back_in_stock_subscribe' %}" data-error-message="{% trans 'Sorry, that did not work. Please try again later.' %}">
+    <input type="hidden" name="back_in_stock_product_id" value="{{ product.id }}">
+    <label class="back-in-stock-label" for="back-in-stock-email"><i class="bi bi-bell" aria-hidden="true"></i>{% trans "Get an e-mail when this product is deliverable again" %}</label>
+    <div class="back-in-stock-row">
+        <input class="form-control" type="email" id="back-in-stock-email" name="back_in_stock_email" autocomplete="email"
+               placeholder="{% trans 'Your e-mail address' %}">
+        <button class="btn btn-primary back-in-stock-submit" type="submit" formaction="{% url 'lfs_back_in_stock_subscribe' %}" formnovalidate>
+            {% trans "Notify me" %}
+        </button>
+    </div>
+    <p class="back-in-stock-answer" role="status" aria-live="polite" hidden></p>
+    {% if SHOP.privacy_policy_url %}
+        <p class="back-in-stock-privacy"><a href="{{ SHOP.privacy_policy_url }}" target="_blank" rel="noopener">{% trans "Privacy" %}</a></p>
+    {% endif %}
+</div>

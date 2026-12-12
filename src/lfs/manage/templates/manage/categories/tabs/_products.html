@@ -1,0 +1,4 @@
+{% load i18n %}
+{% comment %}The Products tab of a category (CategoryProductsView).{% endcomment %}
+{% trans "Search the products of this category" as picked_search_label %}
+{% include "manage/snippets/product_list_changes.html" with picked_search_label=picked_search_label %}

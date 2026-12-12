@@ -2,6 +2,9 @@
 Miscellaneous
 =============
 
+.. image:: /images/manage_miscellaneous.png
+   :alt: The miscellaneous page
+
 Utilities for repairs (``Utils / Miscellaneous``); normally you never need them. Click ``Execute`` beside a
 utility to run it.
 

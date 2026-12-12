@@ -1,0 +1,334 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2009-2026, Kai Diefenbach, et al.
+# This file is distributed under the same license as the django-lfs package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-lfs 1.11\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 19:01+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: django-lfs\n"
+"Language: de\n"
+"Language-Team: German\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Getting Started"
+msgstr "Erste Schritte"
+
+msgid ""
+"This document explains the first steps after the shop has been installed "
+"(see :doc:`/introduction/installation`). It takes you from an empty shop "
+"to a first product that customers can buy."
+msgstr ""
+"Dieses Dokument erklärt die ersten Schritte nach der Installation des "
+"Shops (siehe :doc:`/introduction/installation`). Es führt Sie von einem "
+"leeren Shop zu einem ersten Produkt, das Kunden kaufen können."
+
+msgid ""
+"``lfs_init`` has already created the shop with a delivery time, a "
+"shipping method ``Standard``, the payment methods ``Direct debit``, "
+"``Cash on delivery`` and ``Prepayment``, the pages ``Terms and "
+"Conditions`` and ``Imprint``, and the country ``USA``."
+msgstr ""
+"``lfs_init`` hat den Shop bereits angelegt, mit einer Lieferzeit, einer "
+"Lieferart ``Standard``, den Zahlungsweisen ``Direct debit``, ``Cash on "
+"delivery`` und ``Prepayment``, den Seiten ``Terms and Conditions`` und "
+"``Imprint`` sowie dem Land ``USA``."
+
+msgid "Log In"
+msgstr "Anmelden"
+
+msgid "Browse to http://127.0.0.1:8000/manage/dashboard/."
+msgstr "Rufen Sie http://127.0.0.1:8000/manage/dashboard/ auf."
+
+msgid "Log in with the user you created with ``createsuperuser``."
+msgstr ""
+"Melden Sie sich mit dem Benutzer an, den Sie mit ``createsuperuser`` "
+"angelegt haben."
+
+msgid ""
+"The menu at the top leads to all areas of the management interface: "
+"``Shop``, ``Catalog``, ``Properties``, ``HTML``, ``Customers``, "
+"``Marketing`` and ``Utils``."
+msgstr ""
+"Das Menü oben führt zu allen Bereichen der Verwaltung: ``Shop``, "
+"``Katalog``, ``Eigenschaften``, ``HTML``, ``Kunden``, ``Marketing`` und "
+"``Werkzeuge``."
+
+msgid "Add Countries"
+msgstr "Länder hinzufügen"
+
+msgid ""
+"The shop offers only the countries that exist in the database; "
+"``lfs_init`` creates ``USA``. Add the countries you sell to in Django's "
+"admin:"
+msgstr ""
+"Der Shop bietet nur die Länder an, die in der Datenbank stehen; "
+"``lfs_init`` legt ``USA`` an. Fügen Sie die Länder, in die Sie verkaufen,"
+" im Django-Admin hinzu:"
+
+msgid "Browse to http://127.0.0.1:8000/admin/ and go to ``Core / Countries``."
+msgstr ""
+"Rufen Sie http://127.0.0.1:8000/admin/ auf und gehen Sie zu ``Core / "
+"Countries``."
+
+msgid ""
+"Click ``Add country``, enter the ``Country code`` (ISO 3166, for instance"
+" ``DE``) and the ``Name``, and save."
+msgstr ""
+"Klicken Sie auf ``Add country``, geben Sie den ``Ländercode`` (ISO 3166, "
+"zum Beispiel ``DE``) und den ``Name`` ein und speichern Sie."
+
+msgid "Enter Shop Preferences"
+msgstr "Shop-Einstellungen eingeben"
+
+msgid "Go to ``Shop / Preferences``. The ``Data`` tab opens."
+msgstr "Gehen Sie zu ``Shop / Einstellungen``. Der Tab ``Daten`` öffnet sich."
+
+msgid ""
+"Enter the ``Name``. This is the name of the shop, for instance ``ACME "
+"Inc``. It is used in several places, e.g. as part of the meta title of "
+"all HTML pages."
+msgstr ""
+"Geben Sie den ``Name`` ein. Das ist der Name des Shops, zum Beispiel "
+"``ACME Inc``. Er wird an mehreren Stellen verwendet, z. B. als Teil des "
+"Meta-Titels aller HTML-Seiten."
+
+msgid "Enter the ``Shop owner``. This is the full name of the shop owner."
+msgstr ""
+"Geben Sie den ``Shopbetreiber`` ein. Das ist der vollständige Name des "
+"Shopbetreibers."
+
+msgid ""
+"Enter the ``From e-mail address``. This address is the sender of all "
+"e-mails the shop sends, e.g. the order confirmation for the customer."
+msgstr ""
+"Geben Sie die ``E-Mail-Adresse Absender`` ein. Diese Adresse ist der "
+"Absender aller E-Mails, die der Shop verschickt, z. B. der "
+"Bestellbestätigung an den Kunden."
+
+msgid ""
+"Enter the ``Notification email addresses``. All notifications go to these"
+" addresses, for example when an order has been submitted."
+msgstr ""
+"Geben Sie die ``E-Mail-Adressen Benachrichtigungen`` ein. Alle "
+"Benachrichtigungen gehen an diese Adressen, zum Beispiel wenn eine "
+"Bestellung abgeschickt wurde."
+
+msgid "Click ``Save Shop Data``."
+msgstr "Klicken Sie auf ``Save Shop Data``."
+
+msgid "Go to the ``Default Values`` tab."
+msgstr "Gehen Sie zum Tab ``Standardwerte``."
+
+msgid ""
+"Select the ``Price calculator``. This is the default for all products "
+"that do not have their own."
+msgstr ""
+"Wählen Sie den ``Preiskalkulator``. Er gilt für alle Produkte, die keinen"
+" eigenen haben."
+
+msgid ""
+"Select the ``Invoice countries`` and ``Shipping countries``. Customers "
+"can choose from these during checkout."
+msgstr ""
+"Wählen Sie die ``Länder Rechnungsadresse`` und ``Länder Lieferadresse``. "
+"Aus diesen können Kunden an der Kasse wählen."
+
+msgid ""
+"Select the ``Default shipping country``. It is preselected during "
+"checkout."
+msgstr "Wählen Sie das ``Standard Lieferland``. Es ist an der Kasse vorausgewählt."
+
+msgid "Click ``Save Default Values``."
+msgstr "Klicken Sie auf ``Save Default Values``."
+
+msgid "Add Product Taxes"
+msgstr "Mehrwertsteuersätze für Produkte hinzufügen"
+
+msgid "Go to ``Shop / Product Taxes`` and click ``Create Your First Tax``."
+msgstr ""
+"Gehen Sie zu ``Shop / MwSt. Produkt`` und klicken Sie auf ``Erste "
+"Mehrwertsteuer anlegen``."
+
+msgid "Enter the ``Rate`` in percent, for instance 19.0."
+msgstr "Geben Sie den ``Satz`` in Prozent ein, zum Beispiel 19.0."
+
+msgid "Click ``Add Tax``."
+msgstr "Klicken Sie auf ``Mehrwertsteuer hinzufügen``."
+
+msgid "Check the Delivery Time"
+msgstr "Die Lieferzeit prüfen"
+
+msgid ""
+"Go to ``Shop / Delivery Times``. ``lfs_init`` has created a delivery time"
+" of 1 to 2 days."
+msgstr ""
+"Gehen Sie zu ``Shop / Lieferzeiten``. ``lfs_init`` hat eine Lieferzeit "
+"von 1 bis 2 Tagen angelegt."
+
+msgid ""
+"Change ``Min``, ``Max`` and ``Unit`` if your delivery takes longer, and "
+"click ``Save``."
+msgstr ""
+"Ändern Sie ``Min``, ``Max`` und ``Einheit``, wenn Ihre Lieferung länger "
+"dauert, und klicken Sie auf ``Speichern``."
+
+msgid "Add Categories"
+msgstr "Kategorien hinzufügen"
+
+msgid "Go to ``Catalog / Categories`` and click ``Create Your First Category``."
+msgstr ""
+"Gehen Sie zu ``Katalog / Kategorien`` und klicken Sie auf ``Erste "
+"Kategorie anlegen``."
+
+msgid ""
+"Enter a ``Name`` and a ``Slug``. The slug is the category's part of the "
+"URL, for instance ``chairs``."
+msgstr ""
+"Geben Sie einen ``Name`` und einen ``Slug`` ein. Der Slug ist der Teil "
+"der URL, der die Kategorie bezeichnet, zum Beispiel ``chairs``."
+
+msgid "Click ``Add Category``. The ``Data`` tab of the new category opens."
+msgstr ""
+"Klicken Sie auf ``Kategorie hinzufügen``. Der Tab ``Daten`` der neuen "
+"Kategorie öffnet sich."
+
+msgid "Enter a ``Description``. It is displayed on the page of the category."
+msgstr ""
+"Geben Sie eine ``Beschreibung`` ein. Sie wird auf der Seite der Kategorie"
+" angezeigt."
+
+msgid "Click ``Save Category Data``."
+msgstr "Klicken Sie auf ``Save Category Data``."
+
+msgid "Go to the ``View`` tab."
+msgstr "Gehen Sie zum Tab ``Ansicht``."
+
+msgid ""
+"Select the ``Category template``, in this case ``Category with "
+"products``, which displays the products assigned to the category."
+msgstr ""
+"Wählen Sie die ``Kategorie-Schablone``, in diesem Fall ``Kategorie mit "
+"Produkten``, die die der Kategorie zugeordneten Produkte anzeigt."
+
+msgid "Click ``Save View Settings``."
+msgstr "Klicken Sie auf ``Save View Settings``."
+
+msgid "Add Products"
+msgstr "Produkte hinzufügen"
+
+msgid "Go to ``Catalog / Products`` and click ``Create Your First Product``."
+msgstr ""
+"Gehen Sie zu ``Katalog / Produkte`` und klicken Sie auf ``Erstes Produkt "
+"anlegen``."
+
+msgid ""
+"Enter a ``Name`` and a ``Slug`` and click ``Add Product``. The ``Data`` "
+"tab of the new product opens."
+msgstr ""
+"Geben Sie einen ``Name`` und einen ``Slug`` ein und klicken Sie auf "
+"``Produkt hinzufügen``. Der Tab ``Daten`` des neuen Produkts öffnet sich."
+
+msgid ""
+"Enter the ``SKU`` of the product. This is the unique ID of the product, "
+"for instance taken from your ERP system."
+msgstr ""
+"Geben Sie die ``Artikelnummer`` des Produkts ein. Das ist die eindeutige "
+"Kennung des Produkts, zum Beispiel aus Ihrem ERP-System."
+
+msgid "Enter the ``Price`` and select the ``Tax``."
+msgstr "Geben Sie den ``Preis`` ein und wählen Sie die ``Mehrwertsteuer``."
+
+msgid ""
+"Enter a ``Short description``. It is displayed in overviews, e.g. when a "
+"category lists its products."
+msgstr ""
+"Geben Sie eine ``Kurzbeschreibung`` ein. Sie wird in Übersichten "
+"angezeigt, z. B. wenn eine Kategorie ihre Produkte auflistet."
+
+msgid "Enter a ``Description``. It is displayed on the page of the product."
+msgstr ""
+"Geben Sie eine ``Beschreibung`` ein. Sie wird auf der Seite des Produkts "
+"angezeigt."
+
+msgid "Check ``Active``. Only active products are displayed to customers."
+msgstr "Aktivieren Sie ``Aktiv``. Nur aktive Produkte werden Kunden angezeigt."
+
+msgid "Click ``Save Product Data``."
+msgstr "Klicken Sie auf ``Save Product Data``."
+
+msgid ""
+"Go to the ``Categories`` tab, select the category from above, and click "
+"``Save Categories``."
+msgstr ""
+"Gehen Sie zum Tab ``Kategorien``, wählen Sie die Kategorie von oben aus "
+"und klicken Sie auf ``Save Categories``."
+
+msgid ""
+"Go to the ``Images`` tab, choose the images of the product, and click "
+"``Upload images``."
+msgstr ""
+"Gehen Sie zum Tab ``Bilder``, wählen Sie die Bilder des Produkts aus und "
+"klicken Sie auf ``Bilder hochladen``."
+
+msgid "Click ``View Product`` to see the product in the shop."
+msgstr "Klicken Sie auf ``Produkt ansehen``, um das Produkt im Shop zu sehen."
+
+msgid "Set the Currency"
+msgstr "Die Währung festlegen"
+
+msgid "The currency is a project setting; the default is ``EUR``::"
+msgstr ""
+"Die Währung ist eine Einstellung des Projekts; der Standardwert ist "
+"``EUR``::"
+
+msgid "What's Next?"
+msgstr "Wie geht es weiter?"
+
+msgid "Add more categories and products."
+msgstr "Fügen Sie weitere Kategorien und Produkte hinzu."
+
+msgid ":ref:`Add accessories to your products <products_management_accessories>`."
+msgstr ""
+":ref:`Fügen Sie Ihren Produkten Zubehör hinzu "
+"<products_management_accessories>`."
+
+msgid ""
+":ref:`Add related products to your products "
+"<products_management_related_products>`."
+msgstr ""
+":ref:`Fügen Sie Ihren Produkten zugehörige Produkte hinzu "
+"<products_management_related_products>`."
+
+msgid ":doc:`Add variants </user/howtos/how_to_variants>`."
+msgstr ":doc:`Varianten hinzufügen </user/howtos/how_to_variants>`."
+
+msgid ":doc:`Manage taxes </user/management/shop/product_taxes>`."
+msgstr ":doc:`Mehrwertsteuer verwalten </user/management/shop/product_taxes>`."
+
+msgid ":doc:`Manage shipping methods </user/howtos/how_to_shipping_method>`."
+msgstr ":doc:`Lieferarten verwalten </user/howtos/how_to_shipping_method>`."
+
+msgid ":doc:`Manage payment methods </user/howtos/how_to_payment_method>`."
+msgstr ":doc:`Zahlungsweisen verwalten </user/howtos/how_to_payment_method>`."
+
+msgid ":doc:`Manage delivery times </user/management/shop/delivery_times>`."
+msgstr ":doc:`Lieferzeiten verwalten </user/management/shop/delivery_times>`."
+
+msgid ":ref:`Manage stock information <products_management_stock>`."
+msgstr ":ref:`Lagerdaten verwalten <products_management_stock>`."
+
+msgid ""
+"Edit the pages ``Terms and Conditions`` and ``Imprint`` under ``HTML / "
+"Pages`` before the shop goes live."
+msgstr ""
+"Bearbeiten Sie die Seiten ``Terms and Conditions`` und ``Imprint`` unter "
+"``HTML / Seiten``, bevor der Shop online geht."
+

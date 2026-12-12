@@ -1,0 +1,103 @@
+{% load i18n %}
+
+<div class="tab-pane fade show active" id="seo-content" role="tabpanel" aria-labelledby="seo-tab">
+    <form class="lfs-form-width" method="post" action="{% url 'lfs_manage_product_seo' product.id %}">
+        {% csrf_token %}
+
+        <fieldset class="lfs-form-section">
+
+            <div class="field mb-3">
+                {% if product.is_variant %}
+                    {{ form.active_meta_title }}
+                {% endif %}
+                <label for="{{ form.meta_title.id_for_label }}" class="form-label">
+                    {{ form.meta_title.label }}
+                </label>
+                <div class="row">
+                    <div class="col-12 col-md">
+                        {{ form.meta_title }}
+                        {% if form.meta_title.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ form.meta_title.errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+                    {% if product.is_variant %}
+                    <div class="col-12 col-md-2">
+                        {% if product.is_variant %}
+                            <span class="form-control-plaintext">
+                                {{ product.parent.meta_title|default:"-" }}
+                            </span>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="field mb-3">
+                {% if product.is_variant %}
+                    {{ form.active_meta_keywords }}
+                {% endif %}
+                <label for="{{ form.meta_keywords.id_for_label }}" class="form-label">
+                    {{ form.meta_keywords.label }}
+                </label>
+                <div class="row">
+                    <div class="col-12 col-md">
+                        {{ form.meta_keywords }}
+                        {% if form.meta_keywords.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ form.meta_keywords.errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+                    {% if product.is_variant %}
+                    <div class="col-12 col-md-2">
+                        {% if product.is_variant %}
+                            <span class="form-control-plaintext">
+                                {{ product.parent.meta_keywords|default:"-" }}
+                            </span>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="field mb-3">
+                {% if product.is_variant %}
+                    {{ form.active_meta_description }}
+                {% endif %}
+                <label for="{{ form.meta_description.id_for_label }}" class="form-label">
+                    {{ form.meta_description.label }}
+                </label>
+                <div class="row">
+                    <div class="col-12 col-md">
+                        {{ form.meta_description }}
+                        {% if form.meta_description.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ form.meta_description.errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+                    {% if product.is_variant %}
+                    <div class="col-12 col-md-2">
+                        {% if product.is_variant %}
+                            <span class="form-control-plaintext">
+                                {{ product.parent.meta_description|default:"-" }}
+                            </span>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </fieldset>
+
+        {% include "manage/snippets/save_pill.html" %}
+    </form>
+
+    {% if product.is_variant %}
+        <div class="alert alert-info mt-3">
+            {% trans "You are editing a variant of a product." %}
+        </div>
+    {% endif %}
+</div>
+

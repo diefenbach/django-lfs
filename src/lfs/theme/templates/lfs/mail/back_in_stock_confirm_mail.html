@@ -1,0 +1,16 @@
+{% extends "lfs/mail/base.html" %}
+{% load i18n %}
+{% block content %}
+    <p style="margin:0 0 12px 0;">
+        {% blocktrans with name=product_name %}You asked to be notified when {{ name }} is deliverable again.{% endblocktrans %}
+    </p>
+    <p style="margin:0 0 24px 0;">
+        <a href="{{ confirm_url }}" style="color:{{ colors.primary }};font-weight:bold;">{% trans "Confirm the notification" %}</a>
+    </p>
+    <p style="margin:0 0 12px 0;">
+        {% trans "If you did not ask for this, ignore this e-mail; we will not write to you again." %}
+    </p>
+    <p style="margin:0;font-size:13px;color:{{ colors.muted }};">
+        {% trans "Changed your mind?" %} <a href="{{ unsubscribe_url }}" style="color:{{ colors.muted }};">{% trans "Cancel the notification" %}</a>
+    </p>
+{% endblock %}

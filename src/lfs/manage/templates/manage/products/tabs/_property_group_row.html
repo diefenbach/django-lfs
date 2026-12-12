@@ -1,0 +1,25 @@
+{% load i18n %}
+{% comment %}
+One property group in the list of the Properties tab. Its hidden checkbox "groups" keeps the group when the tab is
+saved; "Remove" unchecks it (marked until saved, with Undo), for a group added on the page (new) it takes the row out.
+{% endcomment %}
+<li class="list-group-item d-flex align-items-center gap-3"
+    data-assigned-property-group="{{ group.id }}"
+    {% if new %}data-new{% endif %}>
+    <input type="checkbox" name="groups" value="{{ group.id }}" checked hidden>
+    <a href="{% url 'lfs_manage_property_group' group.id %}?next={{ tab_url|urlencode }}" class="link-underline link-underline-opacity-0 link-underline-opacity-100-hover" title="{% trans 'Edit property group' %}">{{ group.name }} <i class="bi bi-pencil-square small" aria-hidden="true"></i></a>
+    <span class="small text-body-secondary">
+        {% blocktrans count counter=group.property_count %}{{ counter }} property{% plural %}{{ counter }} properties{% endblocktrans %}
+    </span>
+    {% if new %}
+        <span class="badge text-bg-success">{% trans "New" %}</span>
+    {% endif %}
+    <span class="badge text-bg-danger" data-removed-badge hidden>{% trans "Will be removed" %}</span>
+    <button type="button"
+            class="btn btn-sm btn-outline-danger ms-auto"
+            data-remove-property-group
+            data-label-undo="{% trans 'Undo' %}">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+        <span>{% trans "Remove" %}</span>
+    </button>
+</li>

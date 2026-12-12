@@ -1,0 +1,13 @@
+{% load i18n crispy_forms_tags %}
+
+{# Options-Tab für globale Voucher-Einstellungen #}
+<div class="alert alert-info">
+    <i class="bi bi-info-circle me-2"></i>
+    {% trans "These options apply globally to all voucher groups." %}
+</div>
+
+<form class="lfs-form-width" method="post">
+    {% csrf_token %}
+    {{ form|crispy }}
+    {% include "manage/snippets/save_pill.html" %}
+</form>

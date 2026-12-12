@@ -1,0 +1,20 @@
+{% load i18n %}
+
+<div class="image-grid">
+    {% if images %}
+        <div class="image-grid-container">
+            {% include "manage/image_browser/_image_cards.html" %}
+        </div>
+    {% else %}
+        <div class="text-center py-5">
+            <i class="bi bi-images fs-1 text-muted"></i>
+            <p class="text-muted mt-2">
+                {% if query %}
+                    {% trans "No images found matching your search." %}
+                {% else %}
+                    {% trans "No images available." %}
+                {% endif %}
+            </p>
+        </div>
+    {% endif %}
+</div>

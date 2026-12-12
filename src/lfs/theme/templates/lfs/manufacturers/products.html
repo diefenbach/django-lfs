@@ -1,0 +1,19 @@
+{% extends "lfs/catalog/categories/product/default.html" %}
+{% load i18n %}
+
+{% block products-header %}
+<div class="list-heading">
+    <h1 class="first-heading">
+        {{ manufacturer.name }}
+    </h1>
+    {% if amount_of_products %}<span class="lfs-list-total">{{ pagination.total_text }}</span>{% endif %}
+</div>
+<div class="manufacturer-image">
+    {% if manufacturer.get_image %}
+        <img src="{{ manufacturer.get_image.url_100x100 }}" alt="{{ manufacturer.name }}" />
+    {% endif %}
+</div>
+<div class="description">
+    {{ manufacturer.description|safe }}
+</div>
+{% endblock %}

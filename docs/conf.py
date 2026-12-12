@@ -15,7 +15,7 @@ import importlib.util
 import os
 import sys
 
-sys.path.insert(0, os.path.abspath(".."))
+sys.path.insert(0, os.path.abspath("../src"))
 
 from lfs import __version__  # noqa: E402
 
@@ -56,7 +56,7 @@ root_doc = "index"
 
 # General information about the project.
 project = "django-lfs"
-copyright = "2009-2026, Kai Diefenbach, et al."
+copyright = "2009-2026, Kai Diefenbach, et al."  # noqa: A001 - the name Sphinx reads
 
 # The version info for the project you're documenting, acts as replacement for
 # |version| and |release|, also used in various other places throughout the
@@ -77,6 +77,9 @@ gettext_compact = False
 gettext_uuid = False
 # No source locations in the .po files: they hold absolute paths and change whenever a line moves.
 gettext_location = False
+# The German build shows images/x.de.png instead of images/x.png where it exists: the screenshots of the management
+# in German (bin/screenshots takes them).
+figure_language_filename = "{root}.{language}{ext}"
 
 # There are two options for replacing |today|: either, you set today to some
 # non-false value, then it is used:
@@ -240,3 +243,13 @@ latex_documents = [
 # latex_use_modindex = True
 
 spelling_show_suggestions = True
+
+
+def _add_language_tag(app, config):
+    """Add the tag ``language_<language>`` (e.g. ``language_de``), so ``.. only::`` can pick the content of a
+    language that an image directive cannot, such as the dashboard video in user/management/dashboard.rst."""
+    app.tags.add(f"language_{config.language}")
+
+
+def setup(app):
+    app.connect("config-inited", _add_language_tag)

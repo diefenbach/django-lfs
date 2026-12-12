@@ -1,0 +1,87 @@
+{% load i18n lfs_tags %}
+{% comment %}A page of the rows of the product list, followed by the loader of the next page
+(manage/snippets/load_more.html).{% endcomment %}
+{% for product_data in products_with_data %}
+<tr class="product-row" style="cursor: pointer;" onclick="window.location.href='{% url 'lfs_manage_product_data' product_data.product.id %}'">
+    <td>
+        {% if product_data.product.get_image %}
+            <img src="{{ product_data.product.get_image.image.url }}" 
+                 alt="{{ product_data.product.name }}"
+                 class="img-thumbnail"
+                 style="width: 40px; height: 40px; object-fit: cover;">
+        {% else %}
+            <div class="bg-body-tertiary d-flex align-items-center justify-content-center img-thumbnail" 
+                 style="width: 40px; height: 40px;">
+                <i class="bi bi-image text-muted"></i>
+            </div>
+        {% endif %}
+    </td>
+    <td>
+        {{ product_data.product.name }}
+    </td>
+    <td>
+        {% if product_data.product.sku %}
+            <code>{{ product_data.product.sku }}</code>
+        {% else %}
+            <span class="text-muted">—</span>
+        {% endif %}
+    </td>
+    <td>
+        <span class="badge bg-info">{{ product_data.sub_type_display }}</span>
+    </td>
+    <td>
+        {% if product_data.categories %}
+            {{ product_data.categories }}
+        {% else %}
+            <span class="text-muted">{% trans "No categories" %}</span>
+        {% endif %}
+    </td>
+    <td>
+        {% if product_data.price %}
+            {{ product_data.price|currency:request }}
+        {% else %}
+            <span class="text-muted">—</span>
+        {% endif %}
+    </td>
+    <td>
+        {% if product_data.stock is not None %}
+            {{ product_data.stock }}
+        {% else %}
+            <span class="text-muted">∞</span>
+        {% endif %}
+    </td>
+    <td>
+        {% if product_data.active %}
+            <span class="badge bg-success">{% trans "Active" %}</span>
+        {% else %}
+            <span class="badge bg-secondary">{% trans "Inactive" %}</span>
+        {% endif %}
+    </td>
+    <td class="text-center">
+        <div class="btn-group btn-group-sm">
+            <a href="{% url 'lfs_manage_product_data' product_data.product.id %}" 
+                class="btn btn-outline-primary btn-sm" 
+                onclick="event.stopPropagation();"
+                title="{% trans 'Edit Product' %}">
+                <i class="bi bi-pencil"></i>
+            </a>
+            <a href="{% url 'lfs_product' product_data.product.slug %}" 
+                class="btn btn-outline-info btn-sm"
+                onclick="event.stopPropagation();"
+                target="_blank"
+                title="{% trans 'View Product' %}">
+                <i class="bi bi-eye"></i>
+            </a>
+            <button class="btn btn-outline-danger btn-sm" 
+                    onclick="event.stopPropagation();"
+                    hx-get="{% url 'lfs_manage_delete_product_confirm' product_data.product.id %}" 
+                    hx-target="#modal-body-lg"
+                    hx-swap="innerHTML"
+                    title="{% trans 'Delete Product' %}">
+                <i class="bi bi-trash"></i>
+            </button>
+        </div>
+    </td>
+</tr>
+{% endfor %}
+{% include "manage/snippets/load_more.html" with page=products_page colspan=9 %}

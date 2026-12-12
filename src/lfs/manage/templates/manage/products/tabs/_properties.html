@@ -1,0 +1,175 @@
+{% load i18n %}
+{% comment %}
+The Properties tab: the product's property groups and the values of their properties, in one form saved at once
+(ProductPropertiesView). Groups picked in the search come onto the page with their values; removed ones are marked
+until saved, and saving asks first (ProductPropertyGroupRemoveConfirmView), as it deletes their values.
+{% endcomment %}
+<div class="tab-pane fade show active" id="properties-content" role="tabpanel">
+    {% if has_property_groups %}
+        <div class="mb-4" style="max-width: 32rem;">
+            <label for="property-group-search" class="form-label">{% trans "Add property group" %}</label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
+                <input type="search"
+                       id="property-group-search"
+                       name="q"
+                       class="form-control"
+                       placeholder="{% trans 'Search property groups' %}"
+                       autocomplete="off"
+                       hx-get="{% url 'lfs_manage_product_property_group_search' product.id %}"
+                       hx-trigger="focus once, input changed delay:300ms, search"
+                       hx-include="#properties-form [name='groups']"
+                       hx-target="#property-group-results">
+            </div>
+            <div id="property-group-results" class="mt-2" aria-live="polite"></div>
+        </div>
+    {% endif %}
+
+    <form id="properties-form" action="{% url 'lfs_update_product_properties' product.id %}" method="post" class="mb-4">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="update_properties" />
+
+        <section class="mb-4" aria-labelledby="property-groups-heading">
+            <h2 class="h5 mb-3" id="property-groups-heading">{% trans "Property groups" %}</h2>
+
+            {% if not has_property_groups %}
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle me-2"></i>
+                    {% trans "There are no property groups yet." %}
+                </div>
+            {% else %}
+                <ul class="list-group mb-3" id="property-group-list" aria-labelledby="property-groups-heading">
+                    {% for group in assigned_groups %}
+                        {% include "manage/products/tabs/_property_group_row.html" %}
+                    {% endfor %}
+                </ul>
+                <p class="text-body-secondary lfs-empty-hint">{% trans "No property groups assigned yet." %}</p>
+            {% endif %}
+        </section>
+
+        <div id="property-value-sections">
+            {% for property_group in property_groups %}
+                {% include "manage/products/tabs/_property_value_section.html" %}
+            {% endfor %}
+        </div>
+
+        {% include "manage/snippets/save_pill.html" %}
+    </form>
+
+    {% if product_variant_properties %}
+        <h5 class="border-bottom pb-2 mb-3">{% trans "Variant properties" %}</h5>
+        {% for property_group in product_variant_properties %}
+            <div class="card mb-3">
+                {% if property_group.property_group_name %}
+                    <div class="card-header">
+                        <h6 class="mb-0">{{ property_group.property_group_name }}</h6>
+                    </div>
+                {% endif %}
+                <div class="card-body">
+                    {% for property_option in property_group.properties %}
+                        <div class="mb-2">
+                            <strong>{{ property_option.property.title }}</strong>: {{ property_option.name }}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% if has_property_groups and product.is_product_with_variants %}
+        <div class="alert alert-info">
+            <h5 class="alert-heading">{% trans "Property values" %}</h5>
+            <p class="mb-2">{% trans "This product has variants. Enter the values of its properties for each variant, on its tab “Properties”." %}</p>
+            <a href="{% url 'lfs_manage_product_variants' product.id %}" class="alert-link">
+                {% trans "To the variants" %} <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+        </div>
+    {% endif %}
+
+    {% comment %}
+    The script of the tab (styles in scss/_product_properties.scss). Groups: Remove marks an assigned group (its values disabled, so not saved) or takes out
+    one added on the page; saving while groups are marked asks first in the large modal. Option lists of select fields
+    taller than their box (_property_value_input.html) fade out at the bottom until scrolled to the end and get a
+    button that expands them.
+    {% endcomment %}
+    <script>
+        (function () {
+            const tab = document.getElementById("properties-content");
+            const form = document.getElementById("properties-form");
+            const confirmUrl = "{% url 'lfs_manage_product_property_group_remove_confirm' product.id %}";
+
+            tab.addEventListener("click", function (event) {
+                const button = event.target.closest("[data-remove-property-group]");
+                if (!button) return;
+                const row = button.closest("[data-assigned-property-group]");
+                const id = row.dataset.assignedPropertyGroup;
+                const section = tab.querySelector('[data-property-group-section="' + id + '"]');
+                if (row.hasAttribute("data-new")) {
+                    // The save pill sees rows taken out of the form by itself.
+                    row.remove();
+                    if (section) section.remove();
+                    return;
+                }
+                const removing = !row.classList.contains("is-removed");
+                row.classList.toggle("is-removed", removing);
+                const checkbox = row.querySelector('[name="groups"]');
+                checkbox.checked = !removing;
+                row.querySelector("[data-removed-badge]").hidden = !removing;
+                if (!button.dataset.labelRemove) button.dataset.labelRemove = button.querySelector("span").textContent;
+                button.querySelector("span").textContent = removing ? button.dataset.labelUndo : button.dataset.labelRemove;
+                button.querySelector("i").className = removing ? "bi bi-arrow-counterclockwise" : "bi bi-x-lg";
+                if (section) section.disabled = removing;
+                checkbox.dispatchEvent(new Event("change", {bubbles: true}));
+            });
+
+            // A picked group is on the page now: clear the search.
+            tab.addEventListener("htmx:afterSwap", function (event) {
+                if (event.detail.target.id !== "property-group-list") return;
+                const search = document.getElementById("property-group-search");
+                search.value = "";
+                document.getElementById("property-group-results").replaceChildren();
+                initOptionLists();
+            });
+
+            form.addEventListener("submit", function (event) {
+                const removed = [...form.querySelectorAll("[data-assigned-property-group].is-removed")];
+                if (!removed.length || (event.submitter && event.submitter.name === "confirmed")) return;
+                event.preventDefault();
+                const query = removed.map((row) => "group=" + row.dataset.assignedPropertyGroup).join("&");
+                htmx.ajax("GET", confirmUrl + "?" + query, {target: "#modal-body-lg", swap: "innerHTML"});
+            });
+
+            function updateOptionList(list) {
+                const toggle = list.nextElementSibling;
+                const button = toggle.querySelector("button");
+                const expanded = button.getAttribute("aria-expanded") === "true";
+                const overflowing = list.scrollHeight > list.clientHeight + 1;
+                const atEnd = list.scrollTop + list.clientHeight >= list.scrollHeight - 1;
+                list.classList.toggle("is-clipped", overflowing && !atEnd);
+                toggle.hidden = !overflowing && !expanded;
+            }
+
+            function initOptionLists() {
+                tab.querySelectorAll("[data-option-list]:not([data-ready])").forEach(function (list) {
+                    list.dataset.ready = "";
+                    const button = list.nextElementSibling.querySelector("button");
+                    const showAll = button.textContent.trim();
+                    list.addEventListener("scroll", function () { updateOptionList(list); });
+                    button.addEventListener("click", function () {
+                        const expand = button.getAttribute("aria-expanded") !== "true";
+                        button.setAttribute("aria-expanded", expand ? "true" : "false");
+                        list.style.maxHeight = expand ? "none" : "";
+                        button.textContent = expand ? button.dataset.labelFewer : showAll;
+                        updateOptionList(list);
+                    });
+                    updateOptionList(list);
+                });
+            }
+
+            initOptionLists();
+            new ResizeObserver(function () {
+                tab.querySelectorAll("[data-option-list]").forEach(updateOptionList);
+            }).observe(tab);
+        })();
+    </script>
+</div>

@@ -1,0 +1,48 @@
+{% extends "lfs/base.html" %}
+{% load i18n lfs_theme_tags static lfs_seo_tags lfs_tags %}
+{% block title %}{% trans "Confirm the notification" %} | {% site_name %}{% endblock %}
+{% block section %}back-in-stock{% endblock %}
+{% block head %}<meta name="robots" content="noindex">
+    {# Without JavaScript only the form below confirms; the pending state is for back_in_stock.js. #}
+    <noscript><style>.back-in-stock-auto { display: none; }</style></noscript>{% endblock %}
+{% block breadcrumbs %}{% breadcrumbs _("Back-in-stock notification") %}{% endblock %}
+{% block content %}
+    {% comment %}
+    Only the POST confirms: a mail scanner that opens the link (a GET) does not. With JavaScript, back_in_stock.js
+    sends it on load; the page already has the layout of the confirmed page, so only the heading and the text change.
+    Without JavaScript the form in <noscript> asks for a click.
+    {% endcomment %}
+    {% with name=subscription.product|variant_name %}
+    <div id="back-in-stock-page" class="back-in-stock-page back-in-stock-auto"
+         data-url="{% url 'lfs_back_in_stock_confirm' subscription.token %}"
+         data-done-heading="{% trans 'Thank you' %}"
+         data-done-text="{% blocktrans %}We will notify you as soon as {{ name }} is deliverable again.{% endblocktrans %}"
+         data-error-heading="{% trans 'That did not work' %}"
+         data-error-text="{% trans 'The notification could not be confirmed. Please try again.' %}">
+        {% csrf_token %}
+        <h1 class="first-heading" data-heading>
+            <span class="spinner-border back-in-stock-spinner" aria-hidden="true"></span><span data-heading-text>{% trans "One moment…" %}</span>
+        </h1>
+        <p data-text role="status" aria-live="polite">{% blocktrans %}Confirming the notification for {{ name }}.{% endblocktrans %}</p>
+        <p data-retry hidden><button type="button" class="btn btn-primary">{% trans "Try again" %}</button></p>
+        <div data-done style="visibility: hidden">
+            <p><a class="btn btn-primary" href="{{ subscription.product.get_absolute_url }}">{% trans "Back to the product" %}</a></p>
+            <p class="back-in-stock-cancel">
+                {% trans "Changed your mind?" %}
+                <a href="{% url 'lfs_back_in_stock_unsubscribe' subscription.token %}">{% trans "Cancel the notification" %}</a>
+            </p>
+        </div>
+    </div>
+    <noscript>
+        <div class="back-in-stock-page">
+            <h1 class="first-heading">{% trans "Confirm the notification" %}</h1>
+            <p>{% blocktrans %}Get one e-mail as soon as {{ name }} is deliverable again.{% endblocktrans %}</p>
+            <form method="post" action="{% url 'lfs_back_in_stock_confirm' subscription.token %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-primary">{% trans "Confirm" %}</button>
+            </form>
+        </div>
+    </noscript>
+    {% endwith %}
+{% endblock %}
+{% block scripts %}<script defer src="{% static 'lfs_theme/js/back_in_stock.js' %}"></script>{% endblock %}

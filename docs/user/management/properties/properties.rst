@@ -8,10 +8,20 @@ Properties
 
 This section describes the management interface for properties (``Properties / Properties``).
 
-On the left are all properties (searchable by name), on the right the selected property with its tabs.
+On the left are all properties in alphabetical order, on the right the selected property with its tabs. Each
+property in the list shows:
 
-.. image:: /images/manage_property_data.png
-   :alt: The Data tab of a property
+* its name and, when it differs, its title, which customers read. Properties with the same title, such as several
+  sizes, are told apart by their name;
+* its field type: ``Text``, ``Number`` or ``Select``;
+* an icon for each use that is switched on: ``For Variants``, ``Filterable``, ``Configurable`` and ``Display on
+  product`` (point at an icon to see its name);
+* the number of property groups it is in and the number of products that have it through these groups, e.g.
+  ``2 groups · 37 products``. A product in several of these groups counts once.
+
+The search finds properties by name and title. The filter below it shows only the properties with one use, those of
+one field type, or those without products: in no property group, or only in groups without products. Search and
+filter stay while you move between properties and tabs.
 
 Site Actions
 ============
@@ -45,6 +55,9 @@ A property has these tabs, from left to right:
 Data tab
 --------
 
+.. image:: /images/manage_property_data.png
+   :alt: The Data tab of a property
+
 Name
     The unique name of the property, used in the management interface to select it.
 
@@ -57,6 +70,12 @@ Unit
 
 For Variants
     If checked, the property can be used to create variants. Only select fields can be used for variants.
+
+Google attribute
+    What the values of the property are for Google: ``Size``, ``Color``, ``Material``, ``Pattern`` or ``None``. LFS
+    writes the structured data (schema.org) of a product with variants with it: Google learns that the variants differ
+    by size, colour, material or pattern, and the value of each variant. A property with ``None`` only names the
+    variant there. The title does not matter, so a property titled ``Abmessung (B x H)`` can be a size.
 
 Filterable
     If checked, the property is offered in the filter of the shop.
@@ -86,8 +105,16 @@ Type
 
 Select field
     Options
-        Shown once the property is saved as a select field. Add an option with its ``Name`` and ``Price`` and click
-        ``Add``; change an option and click the save button of its row, or delete it with the trash button.
+        Shown once the property is saved as a select field. Type the ``Name`` and ``Price`` of a new option and click
+        ``Add`` (or press Enter); it is added at the end, marked ``New``. Change the name or price of an option in its
+        row. The trash button marks an option ``Will be removed``; click it again (``Undo``) to keep the option.
+        Options are saved with the property's ``Save``, and ``Cancel`` brings back the stored ones. When options are
+        deleted, ``Save`` first asks in a dialog that names each option with the number of products that have it as
+        their value; ``Save and remove`` saves.
+
+        .. warning::
+
+            Products lose the deleted options as their value. This cannot be undone.
 
     Display price
         If checked, the price of an option is displayed next to it on a configurable product.
@@ -113,7 +140,28 @@ The settings of the type chosen in ``Type`` are shown right away; they are store
 Property Groups tab
 -------------------
 
-The property groups the property belongs to. Click a group to manage it.
+.. image:: /images/manage_property_property_groups.png
+   :alt: The Property Groups tab of a property
+
+This tab puts the property into property groups and takes it out of them: the other property groups on the left
+(searchable by name), the groups of the property on the right. Rows are selected as on the :ref:`Products tab of a
+property group <property_groups_management_products>`; a double click opens the group.
+
+Add to groups
+    Drag groups from the left into the groups of the property. They are marked ``New``; in each of them the property
+    comes last.
+
+Remove from groups
+    Drag groups of the property to the left. They are marked ``Will be removed``.
+
+Save
+    Changes take effect only with ``Save``; ``Cancel`` brings back the stored groups. When the property is removed
+    from groups, ``Save`` first asks in a dialog that names each group with the number of products that lose their
+    value for the property there; ``Save and remove`` saves.
+
+    .. warning::
+
+        The values of the property on the products of these groups get lost. This cannot be undone.
 
 .. _properties_management_products:
 
@@ -122,8 +170,11 @@ The property groups the property belongs to. Click a group to manage it.
 Products tab
 ------------
 
-The products that have the property through their property groups, each with these groups. Click a product to manage
-it.
+.. image:: /images/manage_property_products.png
+   :alt: The Products tab of a property
+
+The products that have the property through their property groups, each with these groups, and their number. More
+products load while you scroll down. Click a product to manage it.
 
 See also
 =========

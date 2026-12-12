@@ -1,0 +1,120 @@
+{% load i18n %}
+
+<div class="images-list-tab">
+    <!-- Filters Form -->
+    <div class="row">
+        <div class="col-6">
+            <div class="input-group">
+                <span class="input-group-text bg-body"><i class="bi bi-search"></i></span>
+                <input type="search"
+                        id="search-input"
+                        class="form-control"
+                        placeholder="{% trans 'Search images...' %}"
+                        name="q"
+                        value="{{ query }}"
+                        hx-get="{% url 'lfs_manage_images_list' %}"
+                        hx-target="#files-list"
+                        hx-select="#files-list"
+                        hx-trigger="input changed delay:300ms, keyup[key=='Escape'] delay:100ms"
+                        hx-select-oob="#images-count"
+                        hx-swap="outerHTML"
+                        hx-push-url="true"
+                        aria-label="{% trans 'Search images' %}">
+            </div>
+        </div>
+        <div class="col-4">
+            {% if query %}
+                <a href="{% url 'lfs_manage_images_list' %}" class="btn btn-outline-secondary">
+                    <i class="bi bi-x-circle"></i>
+                    {% trans "Clear" %}
+                </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Images Card -->
+    <div class="card mt-3 shadow" style="height: calc(100vh - 340px);">
+        <div class="card-header bg-primary-subtle">
+            <div class="d-flex justify-content-between align-items-center">
+                <h2 class="h4 mb-0">
+                    <i class="bi bi-images me-2"></i>
+                    {% trans 'Global Images' %}
+                </h2>
+                <div class="d-flex align-items-center">
+                    <span id="images-count">{% include "manage/snippets/list_count.html" with count=images_page.paginator.count %}</span>
+                    <i class="bi bi-question-circle text-muted ms-2" 
+                       data-bs-toggle="popover" 
+                       data-bs-placement="top" 
+                       data-bs-content="{% trans 'These are global images that can be used throughout your shop within the WYSIWYG editors.' %}"
+                       data-bs-trigger="hover"
+                       style="cursor: help; font-size: 1.25rem;"></i>
+                </div>
+            </div>
+        </div>
+        <div class="card-body overflow-y-auto">
+            <div id="files-list">
+                {% load i18n %}
+
+                <div class="images-list-container">
+                    {% if images %}
+                        <div class="row g-3 mb-4">
+                            {% include "manage/images/tabs/_image_cards.html" %}
+                        </div>
+                    {% else %}
+                        <div class="text-center py-5">
+                            <div class="mb-3">
+                                <i class="bi bi-images display-1 text-muted"></i>
+                            </div>
+                            <h4>{% trans "No images found" %}</h4>
+                            <p class="text-muted">
+                                {% if query %}
+                                    {% trans "No images match your search criteria." %}
+                                    <a href="{% url 'lfs_manage_images_list' %}" class="btn btn-outline-primary btn-sm ms-2">
+                                        {% trans "Show all images" %}
+                                    </a>
+                                {% else %}
+                                    {% trans "There are no images yet. Upload some images to get started." %}
+                                    <a href="{% url 'lfs_manage_images_upload' %}" class="btn btn-primary btn-sm ms-2">
+                                        <i class="bi bi-upload"></i>
+                                        {% trans "Upload Images" %}
+                                    </a>
+                                {% endif %}
+                            </p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% if images %}
+        <div class="card-footer">
+            <form id="delete-images-form" action="{% url 'lfs_manage_images_delete' %}" method="POST" class="images-form">
+                {% csrf_token %}
+                <div class="d-flex align-items-center gap-3">
+                    <button 
+                        type="button"
+                        class="btn btn-outline-secondary btn-sm toggle-all"
+                        data-target="images">
+                        <i class="bi bi-check-square"></i>
+                        {% trans "Toggle all" %}
+                    </button>
+                    <button 
+                        type="button" 
+                        class="btn btn-danger btn-sm delete-button"
+                        hx-get="{% url 'lfs_manage_images_delete_confirm' %}"
+                        hx-target="#modal-body-sm"
+                        hx-trigger="click"
+                        hx-swap="innerHTML"
+                        hx-include="[name='images']:checked"
+                        disabled>
+                        <i class="bi bi-trash"></i>
+                        {% trans 'Delete selected' %}
+                    </button>
+                    <span class="text-muted small">
+                        <span id="selected-count">0</span> {% trans "selected" %}
+                    </span>
+                </div>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+</div>

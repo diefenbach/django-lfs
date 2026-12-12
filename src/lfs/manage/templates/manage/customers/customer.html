@@ -1,0 +1,102 @@
+{% extends "manage/base.html" %}
+{% load i18n static crispy_forms_tags lfs_tags %}
+
+{% block help_link %}user/management/customer/customers.html{% endblock %}
+
+{% block content %}
+    <div class="lfs-customers">
+        <div class="row">
+            <aside class="scrollable-content col-12 col-md-3 bg-body border-end p-4 pt-3">
+                <div class="mb-3 fw-semibold">{% trans "Customers" %} {% include "manage/snippets/list_count.html" with count=customers_page.paginator.count %}</div>
+                
+                <!-- Filter Form in Sidebar -->
+                <div class="card shadow mb-3">
+                    <div class="card-header bg-primary-subtle p-2">
+                        <h6 class="card-title mb-0">
+                            <i class="bi bi-funnel me-1"></i>{% trans "Filter" %}
+                        </h6>
+                    </div>
+                    <div class="card-body py-2">
+                        <div class="mb-3">
+                            <div class="btn-group w-100">
+                                <a href="{% url 'lfs_apply_predefined_customer_filter' customer.id 'today' %}" 
+                                   class="btn btn-outline-primary btn-sm">
+                                    <i class="bi bi-calendar-day me-1"></i>{% trans "Today" %}
+                                </a>
+                                <a href="{% url 'lfs_apply_predefined_customer_filter' customer.id 'week' %}" 
+                                   class="btn btn-outline-primary btn-sm">
+                                    <i class="bi bi-calendar-week me-1"></i>{% trans "Week" %}
+                                </a>
+                                <a href="{% url 'lfs_apply_predefined_customer_filter' customer.id 'month' %}" 
+                                   class="btn btn-outline-primary btn-sm">
+                                    <i class="bi bi-calendar-month me-1"></i>{% trans "Month" %}
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <form method="post" action="{% url 'lfs_apply_customer_filters' %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="customer_id" value="{{ customer.id }}">
+                            <div class="mb-2">
+                                {{ filter_form.name }}
+                                {% if filter_form.name.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ filter_form.name.errors.0 }}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="mb-2">
+                                {{ filter_form.start }}
+                                {% if filter_form.start.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ filter_form.start.errors.0 }}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="mb-2">
+                                {{ filter_form.end }}
+                                {% if filter_form.end.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ filter_form.end.errors.0 }}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="btn-group d-flex mt-2">
+                                <button type="submit" class="btn btn-primary btn-sm">
+                                    <i class="bi bi-check-circle me-1"></i>{% trans "Apply" %}
+                                </button>
+                                <a href="{% url 'lfs_reset_customer_filters' %}?customer_id={{ customer.id }}" class="btn btn-outline-secondary btn-sm">
+                                    <i class="bi bi-arrow-clockwise me-1"></i>{% trans "Reset" %}
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Customer Navigation, loaded on scroll -->
+                <div id="navigation" class="padding-bottom-100">
+                    {% include "manage/customers/_sidebar_rows.html" %}
+                </div>
+            </aside>
+
+            <main class="col-12 col-md-9 p-4 pt-3 scrollable-content">
+                <div class="d-flex justify-content-between fw-semibold">
+                    <nav aria-label="Breadcrumb" class="me-2">
+                        <ol class="breadcrumb mb-0 small">
+                            <li class="breadcrumb-item">{% translate "Customers" %}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ customer.id }}</li>
+                        </ol>
+                    </nav>                                                
+                    <div class="d-flex gap-2 mb-2">
+                        <a href="{% url 'lfs_manage_customers' %}" class="btn btn-outline-primary btn-sm">
+                            <i class="bi bi-list"></i> {% trans "All Customers" %}
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Only Data Tab Content -->
+                {% include "manage/customers/tabs/_data.html" %}
+            </main>
+        </div>
+    </div>
+{% endblock %}

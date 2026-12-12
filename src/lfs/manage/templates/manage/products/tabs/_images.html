@@ -1,0 +1,73 @@
+{% load i18n %}
+
+{# Active images toggle for variants - moved above image list #}
+{% if product.is_variant %}
+    <div class="mb-4">
+        <form method="post" class="d-inline">
+            {% csrf_token %}
+            <div class="form-check d-inline-block me-3">
+                <input class="form-check-input" type="checkbox" id="activeImages" name="active_images" {% if product.active_images %}checked{% endif %}>
+                <label class="form-check-label" for="activeImages">{% trans "Activate Images" %}</label>
+            </div>
+            <button type="submit" name="toggle_active_images" value="1" class="btn btn-sm btn-outline-primary">
+                <i class="bi bi-check-lg me-1"></i> {% translate "Save" context "button" %}
+            </button>
+        </form>
+    </div>
+{% endif %}
+
+<div id="images-list">
+    {% if product.images.all %}
+        <form method="post" class="mb-4">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="update">
+            <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3" data-sortable-items>
+                {% for image in product.images.all %}
+                    <div class="col" data-item>
+                        <div class="card h-100 lfs-sortable-card">
+                            <div class="d-flex align-items-center justify-content-between px-2 py-1 border-bottom">
+                                {% include "manage/snippets/sortable_item_handle.html" with id=image.id %}
+                                <div class="d-flex align-items-center gap-2">
+                                    {% include "manage/snippets/sortable_item_remove.html" %}
+                                </div>
+                            </div>
+                            <img src="{{ image.image.url_200x200 }}" alt="" class="card-img-top" style="height: 10rem; object-fit: contain;" draggable="false">
+                            <div class="card-body p-2">
+                                <label class="form-label small mb-1" for="title-{{ image.id }}">{% trans 'Title' %}</label>
+                                <input type="text" id="title-{{ image.id }}" name="title-{{ image.id }}" value="{{ image.title }}" class="form-control form-control-sm mb-2" />
+                                <label class="form-label small mb-1" for="alt-{{ image.id }}">{% trans 'Alt Text' %}</label>
+                                <input type="text" id="alt-{{ image.id }}" name="alt-{{ image.id }}" value="{{ image.alt }}" class="form-control form-control-sm" />
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            {% include "manage/snippets/save_pill.html" %}
+            {# After the save pill: Enter in a field submits with the first submit button of the form. #}
+            {% include "manage/snippets/sortable_items_confirm.html" %}
+        </form>
+    {% else %}
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle me-2"></i> {% trans 'There are no images' %}
+        </div>
+    {% endif %}
+</div>
+
+<hr class="my-4">
+
+<h3 class="h5 mb-3">{% trans 'Add images' %}</h3>
+
+<div id="image-upload-section">
+    <form id="image_upload" method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="mb-3">
+            <input class="form-control" type="file" name="files[]" multiple accept="image/*">
+        </div>
+        <button class="btn btn-primary" type="submit" name="action" value="upload">
+            <i class="bi bi-upload me-1"></i>
+            {% trans 'Upload images' %}
+        </button>
+    </form>
+</div>
+

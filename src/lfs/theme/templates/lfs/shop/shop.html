@@ -1,0 +1,114 @@
+{% extends "lfs/base.html" %}
+{% load i18n lfs_tags lfs_seo_tags lfs_theme_tags static %}
+
+{% block head %}
+    <meta property="og:title" content="{{ SHOP.get_meta_title }}">
+    <meta property="og:type" content="website">
+    {% include "lfs_theme/og_share_card.html" %}
+    {# The business behind the shop, for the home page (Google: "Adding organization structured data to your home page"). #}
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "OnlineStore",
+                "@id": "https://{{ request.get_host|escapejs }}/#organization",
+                "name": "{{ SHOP.shop_owner|default:SHOP.name|escapejs }}",
+                "alternateName": "{{ SHOP.name|escapejs }}",
+                "url": "https://{{ request.get_host|escapejs }}/"{% if SHOP.image %},
+                "logo": "{% absolute_uri request SHOP.image.url %}"{% endif %}{% if SHOP.from_email %},
+                "email": "{{ SHOP.from_email|escapejs }}"{% endif %}
+            },
+            {
+                "@type": "WebSite",
+                "@id": "https://{{ request.get_host|escapejs }}/#website",
+                "url": "https://{{ request.get_host|escapejs }}/",
+                "name": "{{ SHOP.name|escapejs }}",
+                "publisher": {"@id": "https://{{ request.get_host|escapejs }}/#organization"}
+            }
+        ]
+    }
+    </script>
+
+    {% if SHOP.get_meta_keywords %}
+        <meta name="keywords" content="{{ SHOP.get_meta_keywords }}" />
+    {% endif %}
+    {% if SHOP.get_meta_description %}
+        <meta name="description" content="{{ SHOP.get_meta_description }}" />
+        <meta property="og:description" content="{{ SHOP.get_meta_description }}">
+    {% endif %}
+{% endblock %}
+
+{% block breadcrumbs %}
+    <ul class="breadcrumbs">
+        <li>{% trans 'You are here:' %}</li>
+        <li>{% trans 'Home' %}</li>
+    </ul>
+{% endblock %}
+
+{% block content %}
+    {% addon_include "lfs_carousel" "lfs_theme/addons/carousel.html" %}
+    <div class="shop">
+        {% home_products 4 as home %}
+        {% if home.products %}
+            <h2 class="home-products-title mt-5">{{ home.title }}</h2>
+            <div class="row cpd">
+                {% card_ratings as ratings %}
+                    {% for product in home.products %}
+                        {% category_product_prices_gross product.id %}
+                        <div class="col-6 col-lg-4 col-xl-3">
+                            <div class="product row position-relative">
+                                {% include "lfs_theme/card_flags.html" with product=product %}
+                                <div class="product-image col-12">
+                                    {% if product.get_image.image.url_300x300 %}
+                                        {% with size=product.get_image.image|thumbnail_size:"300x300" %}
+                                        <img alt="{{ product.get_name }}"
+                                             src="{{ product.get_image.image.url_300x300 }}"
+                                             loading="lazy"
+                                             {% if size %}width="{{ size.0 }}" height="{{ size.1 }}"{% endif %}/>
+                                        {% endwith %}
+                                    {% endif %}
+                                </div>
+                                <div class="product-info col-12">
+                                    <div class="product-header">
+                                        <h2 class="product-title"><a class="stretched-link" href="{{ product.get_absolute_url }}">{{ product.get_name }}</a></h2>
+                                        {% card_rating product ratings %}
+                                    </div>
+                                    {% with description=product.get_short_description %}{% if description|differs_from:product.get_name %}<div class="product-description">{{ description|safe }}</div>{% endif %}{% endwith %}
+                                    <div class="product-price">
+                                        {% if price_starting_from %}{% trans 'from' %}{% endif %}
+                                        {% if product.get_for_sale %}
+                                            <span class="for-sale-standard-price">{{ standard_price|currency }}</span>
+                                            <span class="for-sale-price">{{ price|currency }}*</span>
+                                        {% else %}
+                                            <span class="standard-price">{{ price|currency }}*</span>
+                                        {% endif %}
+                                        {% if product.get_price_unit %} / {{ product.get_price_unit }} {% endif %}
+                                        {% if product.get_active_packing_unit %}
+                                            <div class="base-price">
+                                                {{ base_packing_price|currency }}* / {{ product.get_packing_info.1 }}
+                                            </div>
+                                        {% endif %}
+                                        {% if product.get_active_base_price %}
+                                            <div class="base-price">
+                                                {% if base_price_starting_from %}{% trans 'from' %}{% endif %}
+                                                {{ base_price|currency }}*
+                                                {% if product.get_base_price_unit %} /
+                                                    {{ product.get_base_price_unit }}{% endif %}
+                                            </div>
+                                        {% endif %}
+                                        {% include "lfs/catalog/price_disclaimer.html" with product=product %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+            </div>
+        {% endif %}
+    </div>  
+
+    <div class="shop-text mt-5">
+        {{ SHOP.static_block.html|safe }}
+        {{ SHOP.description|safe }}
+    </div>
+{% endblock %}

@@ -1,0 +1,129 @@
+/* Image Browser Modal */
+#imageBrowserModal .modal-dialog {
+    max-width: 90vw;
+}
+
+#imageBrowserModal .modal-body {
+    min-height: 60vh;
+}
+
+/* Image Grid Container - CSS Grid */
+#imageContainer .image-grid-container,
+.image-grid .image-grid-container,
+.image-grid-container {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)) !important;
+    gap: 12px !important;
+    margin-bottom: 20px !important;
+    width: 100% !important;
+    padding: 4px !important;
+}
+
+/* The loader of the next images (manage/snippets/load_more.html) spans the whole row. */
+.image-grid-container > .lfs-load-more {
+    grid-column: 1 / -1;
+}
+
+#imageContainer,
+#imageContainer .image-grid {
+    display: block !important;
+    width: 100% !important;
+}
+
+/* Image Card */
+.image-grid .image-card {
+    background: var(--bs-body-bg);
+    border: 2px solid var(--bs-border-color);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    overflow: hidden;
+}
+
+.image-grid .image-card:hover {
+    border-color: var(--bs-secondary-color);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transform: translateY(-2px);
+}
+
+.image-grid .image-card.selected {
+    border-color: var(--bs-primary);
+    box-shadow: 0 0 0 3px rgba(var(--bs-primary-rgb), 0.25);
+}
+
+/* Thumbnail Wrapper */
+.image-grid .image-thumb-wrapper {
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background-color: var(--bs-tertiary-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.image-grid .image-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.2s ease;
+}
+
+.image-grid .image-card:hover .image-thumb {
+    opacity: 0.9;
+}
+
+/* Image Title */
+.image-grid .image-title {
+    padding: 6px 8px;
+    font-size: 11px;
+    color: var(--bs-secondary-color);
+    background: var(--bs-tertiary-bg);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-top: 1px solid var(--bs-border-color);
+}
+
+/* HTMX Loading Indicator */
+.htmx-indicator {
+    opacity: 0;
+    transition: opacity 200ms ease-in;
+}
+
+.htmx-request .htmx-indicator,
+.htmx-request.htmx-indicator {
+    opacity: 1;
+}
+
+/* Pagination */
+.image-grid .pagination {
+    margin-bottom: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.image-grid .pagination .page-link {
+    border-radius: 4px;
+    margin: 2px;
+    padding: 6px 10px;
+    min-width: 32px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1;
+}
+
+.image-grid .pagination .page-item.disabled .page-link {
+    color: var(--bs-secondary-color);
+    background-color: transparent;
+}
+
+/* Search form */
+.search-container .input-group {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Insert button */
+#insertBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

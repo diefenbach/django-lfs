@@ -1,0 +1,22 @@
+{% extends "lfs/base.html" %}
+{% load i18n lfs_tags lfs_theme_tags %}
+{% comment %}The shop's top sellers (LFS's topseller_view) as product cards like a category.{% endcomment %}
+
+{% block title %}
+    {% trans 'Topseller' %} | {% site_name %}
+{% endblock %}
+
+{% block section %}topseller{% endblock %}
+
+{% block breadcrumbs %}
+    {% breadcrumbs _("Topseller") %}
+{% endblock %}
+
+{% block content %}
+    <h1 class="first-heading">{% trans 'Topseller' %}</h1>
+    {% if products %}
+        {% include "lfs/catalog/categories/product/default.html" %}
+    {% else %}
+        <p>{% trans 'There are no topsellers yet.' %}</p>
+    {% endif %}
+{% endblock %}

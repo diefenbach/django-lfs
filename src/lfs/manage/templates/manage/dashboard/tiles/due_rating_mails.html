@@ -1,0 +1,18 @@
+{% load i18n lfs_tags %}
+<section id="{{ tile.key }}" class="card border-0 shadow-sm h-100">
+    <div class="card-header bg-primary-subtle d-flex align-items-center gap-2">
+        <h3 class="h6 card-title mb-0"><i class="bi bi-envelope me-1"></i>{{ tile.title }}</h3>
+    </div>
+    <div class="card-body">
+        <p class="h3 fw-bold mb-1">{{ data.count|floatformat:"0g" }}</p>
+        {% if data.sent.last %}
+            <p class="small text-muted mb-0">
+                <a class="text-reset" href="{% url 'lfs_manage_rating_mails' %}?tab=sent">{% trans "sent today" %}: {{ data.sent.today|floatformat:"0g" }}</a><br>
+                {% trans "last sent" %}: {{ data.sent.last|date:"SHORT_DATETIME_FORMAT" }}
+            </p>
+        {% endif %}
+    </div>
+    <div class="card-footer text-end">
+        <a class="btn btn-outline-primary btn-sm" href="{% url 'lfs_manage_rating_mails' %}">{% trans 'Show rating mails' %}</a>
+    </div>
+</section>

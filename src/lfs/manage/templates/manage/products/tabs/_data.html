@@ -1,0 +1,531 @@
+{% load i18n %}
+
+<div class="tab-pane show active" id="data-content" role="tabpanel" aria-labelledby="data-tab">
+    <form id="product-data-form"{% if not product.is_variant %} class="lfs-form-width"{% endif %} method="post" action="{% url 'lfs_manage_product_data' product.id %}{% if search_query %}?q={{ search_query|urlencode }}{% endif %}"
+          {% if form.sub_type and product.is_product_with_variants and product.variants.exists %}data-saved-sub-type="{{ product.sub_type }}" data-type-change-confirm-url="{% url 'lfs_manage_product_type_change' product.id %}"{% endif %}>
+        {% csrf_token %}
+        
+        <fieldset class="lfs-form-section">
+            <legend>{% trans "General" %}</legend>
+            <div class="field mb-3">
+                {{ form.active }}
+                <label for="{{ form.active.id_for_label }}" class="form-label">
+                    {{ form.active.label }}
+                </label>
+                {% if form.active.errors %}
+                    <div class="invalid-feedback d-block">
+                        {{ form.active.errors }}
+                    </div>
+                {% endif %}
+            </div>
+            {% if form.sub_type %}
+                <div class="field mb-3">
+                    <label for="{{ form.sub_type.id_for_label }}" class="form-label">
+                        {{ form.sub_type.label }}
+                    </label>
+                    {{ form.sub_type }}
+                    {% if form.sub_type.errors %}
+                        <div class="invalid-feedback d-block">
+                            {{ form.sub_type.errors }}
+                        </div>
+                    {% elif type_change_unconfirmed %}
+                        {# Like a rejected save, so the save pill shows the values are not stored yet. #}
+                        <div class="invalid-feedback d-block">
+                            {% trans "Not saved yet: the change of the type needs your confirmation." %}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endif %}
+            <div class="field mb-3">
+                <label for="{{ form.name.id_for_label }}" class="form-label">
+                    {% if product.is_variant %}
+                        {{ form.active_name }}
+                    {% endif %}
+                    {{ form.name.label }}
+                </label>
+                <div class="row">
+                    <div class="col-12 col-md">
+                        {{ form.name }}
+                        {% if form.name.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ form.name.errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+                    {% if product.is_variant %}
+                    <div class="col-12 col-md-4">
+                        <span class="form-control-plaintext">
+                            {% if product.is_variant %}
+                                {{ product.parent.name }}
+                            {% endif %}
+                        </span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="field mb-3">
+                <label for="{{ form.slug.id_for_label }}" class="form-label">
+                    {{ form.slug.label }}
+                </label>
+                <div class="row">
+                    <div class="col-12 col-md">
+                        {{ form.slug }}
+                        {% if form.slug.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ form.slug.errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+                    {% if product.is_variant %}
+                    <div class="col-12 col-md-4">
+                        <span class="form-control-plaintext">
+                            {% if product.is_variant %}
+                                {{ product.parent.slug }}
+                            {% endif %}
+                        </span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset class="lfs-form-section">
+            <legend>{% trans "Article numbers" %}</legend>
+            <div class="field mb-3">
+                <label for="{{ form.sku.id_for_label }}" class="form-label">
+                    {% if product.is_variant %}
+                        {{ form.active_sku }}
+                    {% endif %}
+                    {{ form.sku.label }}
+                </label>
+                <div class="row">
+                    <div class="col-12 col-md">
+                        {{ form.sku }}
+                        {% if form.sku.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ form.sku.errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+                    {% if product.is_variant %}
+                    <div class="col-12 col-md-4">
+                        <span class="form-control-plaintext">
+                            {% if product.is_variant %}
+                                {{ product.parent.sku }}
+                            {% endif %}
+                        </span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="field mb-3">
+                <label for="{{ form.manufacturer.id_for_label }}" class="form-label">
+                    {{ form.manufacturer.label }}
+                </label>
+                {% if product.is_variant %}
+                    <span class="form-control-plaintext">
+                        {{ product.get_manufacturer|default_if_none:"-" }}
+                    </span>
+                {% else %}
+                    {{ form.manufacturer }}
+                    {% if form.manufacturer.errors %}
+                        <div class="invalid-feedback d-block">
+                            {{ form.manufacturer.errors }}
+                        </div>
+                    {% endif %}
+                {% endif %}
+            </div>
+            
+            <div class="field mb-3">
+                <label for="{{ form.sku_manufacturer.id_for_label }}" class="form-label">
+                    {{ form.sku_manufacturer.label }}
+                </label>
+                {{ form.sku_manufacturer }}
+                {% if form.sku_manufacturer.errors %}
+                    <div class="invalid-feedback d-block">
+                        {{ form.sku_manufacturer.errors }}
+                    </div>
+                {% endif %}
+            </div>
+        </fieldset>
+
+        <fieldset class="lfs-form-section">
+            <legend>{% trans "Prices" %}</legend>
+            <div class="field mb-3">
+                <label for="{{ form.price.id_for_label }}" class="form-label">
+                    {% if product.is_variant %}
+                        {{ form.active_price }}
+                    {% endif %}
+                    {{ form.price.label }}
+                </label>
+                <div class="row">
+                    <div class="col-12 col-md">
+                        {{ form.price }}
+                        {% if form.price.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ form.price.errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+                    {% if product.is_variant %}
+                    <div class="col-12 col-md-4">
+                        <span class="form-control-plaintext">
+                            {% if product.is_variant %}
+                                {{ product.parent.price|floatformat:"2g" }} €
+                            {% endif %}
+                        </span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% if not product.is_variant %}
+                <div class="field mb-3">
+                    <label for="{{ form.price_unit.id_for_label }}" class="form-label">
+                        {{ form.price_unit.label }}
+                    </label>
+                    <div class="row">
+                        <div class="col-12 col-md">
+                            {{ form.price_unit }}
+                            {% if form.price_unit.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.price_unit.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+                        {% if product.is_variant %}<div class="col-12 col-md-4"></div>{% endif %}
+                    </div>
+                </div>
+            {% endif %}
+            {% if not product.is_variant %}
+                <div class="field mb-3">
+                    <label for="{{ form.tax.id_for_label }}" class="form-label">
+                        {{ form.tax.label }}
+                    </label>
+                    <div class="row">
+                        <div class="col-12 col-md">
+                            {{ form.tax }}
+                            {% if form.tax.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.tax.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+                        {% if product.is_variant %}<div class="col-12 col-md-4"></div>{% endif %}
+                    </div>
+                </div>
+            {% endif %}
+            <div class="field mb-3">
+                <label for="{{ form.price_calculator.id_for_label }}" class="form-label">
+                    {{ form.price_calculator.label }}
+                </label>
+                <div class="row">
+                    <div class="col-12 col-md">
+                        {{ form.price_calculator }}
+                        {% if form.price_calculator.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ form.price_calculator.errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+                    {% if product.is_variant %}<div class="col-12 col-md-4"></div>{% endif %}
+                    {% if product.is_variant %}
+                        {% if product.is_variant %}
+                        <div class="col-12 col-md-4">
+                            <span class="form-control-plaintext">
+                                {{ product.parent.get_price_calculator_display }}
+                            </span>
+                        </div>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+            
+            {% if product.is_variant %}
+                <div class="field mb-3">
+                    <label for="{{ form.active_for_sale.id_for_label }}" class="form-label">
+                        {{ form.active_for_sale.label }}
+                    </label>
+                    <div class="row">
+                        <div class="col-12 col-md">
+                            {{ form.active_for_sale }}
+                        </div>
+                        {% if product.is_variant %}
+                        <div class="col-12 col-md-4">
+                            <span class="form-control-plaintext">
+                                {% if product.parent.for_sale %}
+                                    {% trans 'Yes' %}
+                                {% else %}
+                                    {% trans 'No' %}
+                                {% endif %}
+                            </span>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="field mb-3">
+                    <label for="{{ form.for_sale_price.id_for_label }}" class="form-label">
+                        {{ form.active_for_sale_price }}
+                        {{ form.for_sale_price.label }}
+                    </label>
+                    <div class="row">
+                        <div class="col-12 col-md">
+                            {{ form.for_sale_price }}
+                            {% if form.for_sale_price.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.for_sale_price.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+                        {% if product.is_variant %}
+                        <div class="col-12 col-md-4">
+                            <span class="form-control-plaintext">
+                                {{ product.parent.for_sale_price|floatformat:"2g" }} €
+                            </span>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            {% else %}
+                <div class="field mb-3">
+                    <div class="form-check">
+                        {{ form.for_sale }}
+                        <label for="{{ form.for_sale.id_for_label }}" class="form-check-label">
+                            {{ form.for_sale.label }}
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="field mb-3">
+                    <label for="{{ form.for_sale_price.id_for_label }}" class="form-label">
+                        {{ form.for_sale_price.label }}
+                    </label>
+                    {{ form.for_sale_price }}
+                    {% if form.for_sale_price.errors %}
+                        <div class="invalid-feedback d-block">
+                            {{ form.for_sale_price.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </fieldset>
+
+        {% if product.is_configurable_product %}
+            <fieldset class="lfs-form-section">
+                <legend>{% trans "Price calculation" %}</legend>
+                <div class="field mb-3">
+                    <div class="form-check">
+                        {{ form.active_price_calculation }}
+                        <label for="{{ form.active_price_calculation.id_for_label }}" class="form-check-label">
+                            {{ form.active_price_calculation.label }}
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="field mb-3">
+                    <label for="{{ form.price_calculation.id_for_label }}" class="form-label">
+                        {{ form.price_calculation.label }}
+                    </label>
+                    {{ form.price_calculation }}
+                    {% if form.price_calculation.errors %}
+                        <div class="invalid-feedback d-block">
+                            {{ form.price_calculation.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+            </fieldset>
+        {% endif %}
+
+        {% if not product.is_variant %}
+            <fieldset class="lfs-form-section">
+                <legend>{% trans "Quantity field" %}</legend>
+                <div class="field mb-3">
+                    <label for="{{ form.unit.id_for_label }}" class="form-label">
+                        {{ form.unit.label }}
+                    </label>
+                    {{ form.unit }}
+                    {% if form.unit.errors %}
+                        <div class="invalid-feedback d-block">
+                            {{ form.unit.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="field mb-3">
+                    <label for="{{ form.type_of_quantity_field.id_for_label }}" class="form-label">
+                        {{ form.type_of_quantity_field.label }}
+                    </label>
+                    {{ form.type_of_quantity_field }}
+                    {% if form.type_of_quantity_field.errors %}
+                        <div class="invalid-feedback d-block">
+                            {{ form.type_of_quantity_field.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+            </fieldset>
+        {% endif %}
+        
+        <fieldset class="lfs-form-section">
+            <legend>{% trans "Base price" %}</legend>
+            <div class="field mb-3">
+                <label for="{{ form.active_base_price.id_for_label }}" class="form-label">
+                    {{ form.active_base_price.label }}
+                </label>
+                <div class="row">
+                    <div class="col-12 col-md">
+                        {{ form.active_base_price }}
+                    </div>
+                    {% if product.is_variant %}
+                    <div class="col-12 col-md-4">
+                        {% if product.is_variant %}
+                            <span class="form-control-plaintext">
+                                {% if product.parent.active_base_price %}
+                                    {% trans 'Yes' %}
+                                {% else %}
+                                    {% trans 'No' %}
+                                {% endif %}
+                            </span>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="field mb-3">
+                <label for="{{ form.base_price_unit.id_for_label }}" class="form-label">
+                    {{ form.base_price_unit.label }}
+                </label>
+                <div class="row">
+                    <div class="col-12 col-md">
+                        {{ form.base_price_unit }}
+                        {% if form.base_price_unit.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ form.base_price_unit.errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+                    {% if product.is_variant %}
+                    <div class="col-12 col-md-4">
+                        {% if product.is_variant and product.parent.base_price_unit %}
+                            <span class="form-control-plaintext">
+                                {{ product.parent.base_price_unit }}
+                            </span>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="field mb-3">
+                <label for="{{ form.base_price_amount.id_for_label }}" class="form-label">
+                    {{ form.base_price_amount.label }}
+                </label>
+                <div class="row">
+                    <div class="col-12 col-md">
+                        {{ form.base_price_amount }}
+                        {% if form.base_price_amount.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ form.base_price_amount.errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+                    {% if product.is_variant %}
+                    <div class="col-12 col-md-4">
+                        <span class="form-control-plaintext">
+                            {{ product.parent.base_price_amount }}
+                        </span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset class="lfs-form-section">
+            <legend>{% trans "Content" %}</legend>
+            <div class="field mb-3">
+                <label for="{{ form.short_description.id_for_label }}" class="form-label">
+                    {% if product.is_variant %}
+                        {{ form.active_short_description }}
+                    {% endif %}
+                    {{ form.short_description.label }}
+                </label>
+                {{ form.short_description }}
+                {% if form.short_description.errors %}
+                    <div class="invalid-feedback d-block">
+                        {{ form.short_description.errors }}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="field mb-3">
+                <label for="{{ form.description.id_for_label }}" class="form-label">
+                    {% if product.is_variant %}
+                        {{ form.active_description }}
+                    {% endif %}
+                    {{ form.description.label }}
+                </label>
+                {{ form.description }}
+                {% if form.description.errors %}
+                    <div class="invalid-feedback d-block">
+                        {{ form.description.errors }}
+                    </div>
+                {% endif %}
+            </div>
+        </fieldset>
+
+        <fieldset class="lfs-form-section">
+            <legend>{% trans "Appearance" %}</legend>
+            <div class="field mb-3">
+                <label for="{{ form.static_block.id_for_label }}" class="form-label">
+                    {% if product.is_variant %}
+                        {{ form.active_static_block }}
+                    {% endif %}
+                    {{ form.static_block.label }}
+                </label>
+                {{ form.static_block }}
+                {% if form.static_block.help_text %}
+                    <div id="id_static_block_helptext" class="form-text">{{ form.static_block.help_text }}</div>
+                {% endif %}
+                {% if form.static_block.errors %}
+                    <div class="invalid-feedback d-block">
+                        {{ form.static_block.errors }}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="field mb-3">
+                <label for="{{ form.template.id_for_label }}" class="form-label">
+                    {{ form.template.label }}
+                </label>
+                {{ form.template }}
+                {% if form.template.errors %}
+                    <div class="invalid-feedback d-block">
+                        {{ form.template.errors }}
+                    </div>
+                {% endif %}
+            </div>
+        </fieldset>
+
+        {% include "manage/snippets/save_pill.html" %}
+    </form>
+    
+    {% if form.sub_type and product.is_product_with_variants and product.variants.exists %}
+        <script>
+            // Changing the type of a product with variants asks first in the shared modal (shared.js opens it once
+            // the confirmation is loaded); its button submits this form again with confirm_type_change.
+            document.getElementById("product-data-form").addEventListener("submit", (event) => {
+                const form = event.target;
+                if (form.elements.sub_type.value === form.dataset.savedSubType) return;
+                if (event.submitter && event.submitter.name === "confirm_type_change") return;
+                event.preventDefault();
+                htmx.ajax("GET", form.dataset.typeChangeConfirmUrl, {target: "#modal-body-lg", swap: "innerHTML"});
+            });
+        </script>
+    {% endif %}
+
+    {% if product.is_variant %}
+        <div class="alert alert-info mt-3">
+            {% trans "You are editing a variant of a product." %}
+        </div>
+    {% endif %}
+</div>

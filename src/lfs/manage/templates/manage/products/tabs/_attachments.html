@@ -1,0 +1,73 @@
+{% load i18n %}
+
+<div id="attachments-list">
+    {% if product.attachments.all %}
+        <form method="post" class="mb-4">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="update">
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th scope="col" width="40"><span class="visually-hidden">{% trans 'Position' %}</span></th>
+                            <th scope="col" width="60">{% trans 'File' %}</th>
+                            <th scope="col">{% trans 'Title' %}</th>
+                            <th scope="col">{% trans 'Description' %}</th>
+                            <th scope="col" class="text-end"><span class="visually-hidden">{% trans 'Actions' %}</span></th>
+                        </tr>
+                    </thead>
+                    <tbody data-sortable-items>
+                        {% for attachment in product.attachments.all %}
+                            <tr data-item>
+                                <td>{% include "manage/snippets/sortable_item_handle.html" with id=attachment.id %}</td>
+                                <td>
+                                    {% if attachment.file %}
+                                        <a href="{{ attachment.file.url }}" target="_blank" rel="noopener" title="{{ attachment.file.name }}">
+                                            <i class="bi bi-file-earmark text-secondary" style="font-size: 2rem;" aria-hidden="true"></i>
+                                            <span class="visually-hidden">{{ attachment.file.name }}</span>
+                                        </a>
+                                    {% else %}
+                                        <i class="bi bi-file-earmark text-secondary" style="font-size: 2rem;" aria-hidden="true"></i>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <input type="text" name="title-{{ attachment.id }}" value="{{ attachment.title }}" class="form-control" aria-label="{% trans 'Title' %}" />
+                                </td>
+                                <td>
+                                    <textarea name="description-{{ attachment.id }}" class="form-control" rows="2" aria-label="{% trans 'Description' %}">{{ attachment.description }}</textarea>
+                                </td>
+                                <td class="text-end text-nowrap">{% include "manage/snippets/sortable_item_remove.html" %}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% include "manage/snippets/save_pill.html" %}
+            {# After the save pill: Enter in a field submits with the first submit button of the form. #}
+            {% include "manage/snippets/sortable_items_confirm.html" %}
+        </form>
+    {% else %}
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle me-2"></i> {% trans 'There are no attachments' %}
+        </div>
+    {% endif %}
+</div>
+
+<hr class="my-4">
+
+<h3 class="h5 mb-3">{% trans 'Add attachments' %}</h3>
+
+<div id="attachment-upload-section">
+    <form id="attachment_upload" method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="mb-3">
+            <input class="form-control" type="file" name="files[]" multiple>
+        </div>
+        <button class="btn btn-primary" type="submit" name="action" value="upload">
+            <i class="bi bi-upload me-1"></i>
+            {% trans 'Upload attachments' %}
+        </button>
+    </form>
+</div>
+

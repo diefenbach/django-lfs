@@ -1,0 +1,155 @@
+@use "palette";
+
+.pagination {
+    .page-link {
+        min-height: 31px;
+        min-width: 31px;
+    }
+
+    .page-item {
+        cursor: pointer;
+    }
+}
+
+.scrollable-content {
+    height: calc(100vh - 57px);
+    overflow-y: auto;
+}
+
+// On a phone (below md) the pages with a list on the left show the list above the content (col-12 col-md-3 and
+// col-12 col-md-9 in the templates). The window scrolls instead of each column; the list keeps its own scrolling
+// within half a screen, so the content is near, and a line below it instead of beside it.
+@media (max-width: 767.98px) {
+    .scrollable-content {
+        height: auto;
+        overflow-y: visible;
+    }
+
+    .row > aside.border-end {
+        border-right: 0 !important;
+        border-bottom: var(--bs-border-width) solid var(--bs-border-color);
+    }
+
+    .row > aside.scrollable-content {
+        max-height: 50vh;
+        overflow-y: auto;
+
+        .padding-bottom-100 {
+            padding-bottom: 0;
+        }
+    }
+}
+
+// Forms of labels and fields read badly when a field runs over a wide screen: they take the full width on a phone
+// and at most this much on a wide one. Simple lists (like the units) are narrower still. Tables with many columns
+// and the editors for the main texts (products, categories, pages, static blocks) stay wide.
+.lfs-form-width {
+    max-width: 48rem;
+}
+
+.lfs-form-width-narrow {
+    max-width: 32rem;
+}
+
+.padding-bottom-100 {
+    padding-bottom: 100px;
+}
+
+// Card footers (the links of the dashboard tiles, the sidebar cards) are tinted a little, apart from the body and the
+// header; the tertiary background follows the colour mode.
+.card-footer {
+    background-color: var(--bs-tertiary-bg);
+}
+
+// A button that shows a spinner and a busy label instead of its own while its htmx request runs (hx-indicator on the
+// button; htmx gives it the class htmx-request).
+.lfs-busy-button {
+    .lfs-busy {
+        display: none;
+    }
+
+    &.htmx-request {
+        .lfs-idle {
+            display: none;
+        }
+
+        .lfs-busy {
+            display: inline;
+        }
+    }
+}
+// The page actions of a long form float as a pill at the bottom of the screen, above the fixed footer, so saving
+// stays reachable while editing. Sticky within the form: at its end the pill comes to rest below the last field.
+.lfs-action-bar {
+    position: sticky;
+    bottom: 3.5rem;
+    z-index: 1020;
+    display: flex;
+    gap: 0.5rem;
+    width: fit-content;
+    margin: 1rem auto 0;
+    padding: 0.4rem;
+    background: var(--bs-body-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 999px;
+    box-shadow: 0 0.6rem 1.6rem rgba(0, 0, 0, 0.14);
+
+    // Shown by shared.js only while its form has unsaved changes; display: flex would override the attribute.
+    &[hidden] {
+        display: none;
+    }
+}
+
+// The header from lg (992px), where the menus stand in one row, to xl: narrower links, so the menus, help and user
+// menu fit into the window also in languages with long menu names.
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .navbar {
+        --bs-navbar-nav-link-padding-x: 0.15rem;
+    }
+}
+
+// While the menus stand in one row but the window is narrower than 1400 pixels, the help and the user menu show only
+// their icons (their names are tooltips): with the names and a long shop name the German header needs about 1270
+// pixels, and about 1320 with the wider fonts of Linux.
+@media (min-width: 992px) and (max-width: 1399.98px) {
+    .lfs-header-label {
+        display: none;
+    }
+}
+
+// The header in the management's own colours (_palette.scss): pine with light links and a yellow
+// line. Only the navbar's own variables change, so its dropdown menus stay light.
+.lfs-manage-header {
+    --bs-navbar-color: #{palette.$manage-on-pine};
+    --bs-navbar-hover-color: white;
+    --bs-navbar-active-color: white;
+    --bs-navbar-disabled-color: rgba(255, 255, 255, 0.4);
+    --bs-navbar-brand-color: white;
+    --bs-navbar-brand-hover-color: white;
+    --bs-navbar-toggler-border-color: rgba(255, 255, 255, 0.25);
+    --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    background-color: palette.$manage-pine;
+    border-bottom: 3px solid palette.$manage-yellow;
+
+    // Icons in the middle of the line, level with the menus' names: on their own an icon sits on the text's
+    // baseline, higher in one link than in another.
+    // A name never breaks into two lines; the shop's name gives way instead.
+    .nav-link {
+        white-space: nowrap;
+    }
+
+    .nav-link:has(> .bi) {
+        display: flex;
+        align-items: center;
+    }
+}
+
+// The footer matches the header.
+.lfs-manage-footer {
+    background-color: palette.$manage-pine;
+}
+
+// The colour mode switch in the user menu (base.html, shared.js) marks the chosen mode with a check.
+.dropdown-item:not(.active) .lfs-theme-check {
+    visibility: hidden;
+}

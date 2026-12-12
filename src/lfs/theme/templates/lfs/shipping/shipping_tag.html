@@ -1,0 +1,17 @@
+{% load i18n %}
+
+<div class="shipping-information">
+    {% if deliverable %}
+        {# The counterpart of the not-deliverable pill below, in the success colour. #}
+        <div class="deliverable">
+            <i class="bi bi-clock" aria-hidden="true"></i>
+            {% trans 'Delivery time' %}: {{ delivery_time }}
+        </div>
+    {% else %}
+        {# A status the customer cannot miss: the box below has no quantity field and no cart button. #}
+        <div class="not-deliverable-badge">
+            <i class="bi bi-x-circle" aria-hidden="true"></i>
+            {% trans 'Currently not deliverable' %}
+        </div>
+    {% endif %}
+</div>

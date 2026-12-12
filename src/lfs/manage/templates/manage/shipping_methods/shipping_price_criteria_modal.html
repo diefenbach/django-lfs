@@ -1,0 +1,5 @@
+{% extends "manage/criteria/criteria_modal.html" %}
+{% load i18n %}
+{% comment %}The criteria of a shipping price in the large modal, opened from the Prices tab.{% endcomment %}
+{% block title %}{% trans 'Edit Price Criteria' %}: {{ shipping_price.shipping_method.name }}, {{ shipping_price.price|floatformat:"2g" }}{% endblock %}
+{% block save_url %}{% url "lfs_manage_save_shipping_price_criteria" shipping_price.id %}{% endblock %}

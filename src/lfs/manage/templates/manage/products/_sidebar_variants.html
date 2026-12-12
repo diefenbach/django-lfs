@@ -1,0 +1,8 @@
+{% comment %}The variants of a product in the product list beside the product pages.{% endcomment %}
+{% for variant in variants %}
+    <a class="list-group-item list-group-item-action d-flex align-items-center ps-4 small border-0 {% if variant.id == product.id %}bg-primary text-white{% else %}text-muted{% endif %}"{% if variant.id == product.id %} id="active-product"{% endif %}
+       href="{% url 'lfs_manage_product_data' variant.id %}?q={{ search_query }}">
+        <i class="bi bi-box-seam me-2"></i>
+        {{ variant.get_name }}
+    </a>
+{% endfor %}

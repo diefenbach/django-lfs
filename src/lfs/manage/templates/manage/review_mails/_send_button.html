@@ -1,0 +1,7 @@
+{% load i18n %}
+{% comment %}The send button with the number of due orders; with oob=True for the htmx answer of the send form, which
+replaces it out of band. While the form sends, it is disabled and shows a spinner (hx-disabled-elt, hx-indicator).{% endcomment %}
+<button type="submit" id="rating-mails-send" class="btn btn-primary btn-sm w-100 lfs-busy-button"{% if not due_count %} disabled{% endif %}{% if oob %} hx-swap-oob="true"{% endif %}>
+    <span class="lfs-idle"><i class="bi bi-send me-1"></i>{% blocktrans with count=due_count %}Send rating mails ({{ count }}){% endblocktrans %}</span>
+    <span class="lfs-busy"><span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>{% trans "Sending…" %}</span>
+</button>

@@ -1,0 +1,166 @@
+@use "colors" as *;
+@use "breakpoints" as *;
+
+// Carousel of the optional lfs_carousel add-on: each slide is one card, image on white and text on the card's
+// surface. Swiper's own stylesheet is loaded after this one (only on pages with a carousel), so every rule here
+// starts with `.carousel` to win over Swiper's rules of the same name, e.g. `.swiper-slide { display: block }`.
+.swiper.carousel {
+  max-width: 1320px;
+  margin: 1rem auto 0;
+
+  --swiper-navigation-size: 40px; // also the touch target on phones
+  --swiper-navigation-color: #{$theme-dark};
+  --swiper-pagination-color: #{$theme-primary};
+  --swiper-pagination-bullet-inactive-color: #{$theme-border};
+  --swiper-pagination-bullet-inactive-opacity: 1;
+  --swiper-pagination-bullet-size: 10px;
+}
+
+.carousel {
+  // From 768px all slides are as high as the highest, so the page below does not move when the slide changes; below,
+  // each slide is as high as its own content (Swiper's autoHeight sets the wrapper's height).
+  .swiper-slide {
+    display: flex;
+    height: auto;
+    overflow: hidden;
+    border: 1px solid $theme-border;
+    border-radius: 0.5rem;
+    background-color: $theme-surface;
+  }
+
+  // The image, or its link, takes the left half on white; images often carry text, so they are never cropped.
+  .swiper-slide > a,
+  .swiper-slide > img {
+    flex: 0 0 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+  }
+
+  .slide-image {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+  }
+
+  a {
+    color: $theme-dark;
+  }
+
+  .slide-text {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem 2.5rem;
+
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.6rem;
+    }
+
+    p,
+    ul {
+      margin-bottom: 0.5rem;
+    }
+
+    ul {
+      padding-left: 1.2rem;
+    }
+
+    // The template strips the editor's empty paragraphs; the browser still makes empty ones around a heading that
+    // the editor put inside a paragraph.
+    p:empty {
+      display: none;
+    }
+
+    // A link in a heading is the slide's call to action: shown as a button in the dark accent, which carries white
+    // text in every theme (the plain accent may be too light for it).
+    h3 {
+      margin: 0.75rem 0 0;
+      font-size: 1rem;
+      text-align: left !important; // overrides the editor's inline alignment
+    }
+
+    h3 a,
+    a.btn-primary {
+      display: inline-block;
+      padding: 0.55rem 1.1rem;
+      border: 0;
+      border-radius: 0.375rem;
+      background-color: $theme-primary-on-sand;
+      color: white;
+      font-weight: 600;
+      text-decoration: none;
+
+      &:hover,
+      &:focus-visible {
+        background-color: color-mix(in srgb, #{$theme-primary-on-sand} 85%, black);
+        color: white;
+      }
+    }
+  }
+
+  // Arrows and bullets in one row below the card, so they cover neither the image nor the text. Nested in
+  // `.carousel-controls` to win over Swiper's positioning, e.g. `.swiper-horizontal .swiper-button-next`.
+  .carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+
+    .swiper-button-next,
+    .swiper-button-prev {
+      position: static;
+      box-sizing: border-box; // 40px with the border, the size of a touch target
+      margin: 0;
+      border: 1px solid $theme-border;
+      border-radius: 50%;
+      background-color: white;
+      box-shadow: 0 1px 4px rgba($theme-dark, 0.15);
+
+      svg {
+        height: 14px;
+      }
+
+      &:hover {
+        border-color: $theme-primary;
+      }
+    }
+
+    .swiper-pagination {
+      position: static;
+      display: flex;
+      width: auto;
+      transform: none;
+    }
+  }
+
+  // Image above text.
+  @include down(md) {
+    .swiper-wrapper {
+      align-items: flex-start;
+    }
+
+    .swiper-slide {
+      flex-direction: column;
+    }
+
+    .swiper-slide > a,
+    .swiper-slide > img {
+      flex: 0 0 auto;
+    }
+
+    .slide-text {
+      justify-content: flex-start;
+      padding: 1.25rem;
+
+      h2 {
+        font-size: 1.3rem;
+      }
+    }
+  }
+}

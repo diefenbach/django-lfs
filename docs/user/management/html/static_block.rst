@@ -43,6 +43,9 @@ A static block has these tabs, from left to right:
 Data tab
 --------
 
+.. image:: /images/manage_static_block_data.png
+   :alt: The Data tab of a static block
+
 Name
     The name of the static block, used to select it, e.g. on the ``Data`` tab of a category.
 
@@ -59,17 +62,27 @@ changes, ``Cancel`` discards them.
 Files tab
 ---------
 
+.. image:: /images/manage_static_block_files.png
+   :alt: The Files tab of a static block
+
 Files attached to the static block are offered as ``Downloads`` where the static block appears on a product (in
 the default theme a tab of its own on the product page); on the start page and on categories only the HTML is shown.
 
 Add files
-    Under ``Add files`` choose one or more files and click ``Upload files``.
+    Under ``Add files`` drop one or more files on the upload area, or click it to choose them, and click
+    ``Upload files``.
+
+Sort files
+    Drag a row to its new place, or move the focus to its handle and press Alt+Arrow up or down.
 
 Change files
-    Change the ``Title`` or the ``Position`` and click ``Save Changes``.
+    Change the ``Title``.
 
 Delete files
-    Select the files and click ``Delete Selected Files``.
+    Click the trash button of a file: it is marked ``Will be removed``. Click again (``Undo``) to keep it.
+
+Nothing is stored until you click ``Save`` at the bottom of the screen; ``Cancel`` brings back the stored files. If
+files are marked for removal, LFS asks before deleting them: ``Save and remove`` saves and deletes them for good.
 
 See also
 ========

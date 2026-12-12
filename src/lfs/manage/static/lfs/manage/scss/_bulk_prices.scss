@@ -1,0 +1,99 @@
+// Bulk Prices Management Styles
+
+#bulk-prices-content {
+  .bulk-price-card {
+    transition: all 0.2s ease-in-out;
+
+    &:hover {
+      box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    }
+
+    .card-header {
+      background-color: var(--bs-tertiary-bg);
+      border-bottom: 1px solid var(--bs-border-color-translucent);
+
+      &.bg-light {
+        background-color: var(--bs-primary-bg-subtle) !important;
+        border-color: var(--bs-primary);
+      }
+
+      h6 {
+        font-size: 0.95rem;
+        font-weight: 600;
+        margin: 0;
+      }
+    }
+
+    .card-body {
+      .form-label {
+        font-size: 0.85rem;
+        margin-bottom: 0.5rem;
+        color: var(--bs-secondary-color);
+      }
+
+      .input-group-text {
+        min-width: 50px;
+        justify-content: center;
+        font-weight: 500;
+      }
+    }
+
+    &.border-primary {
+      border-color: var(--bs-primary);
+
+      .card-header {
+        background-color: var(--bs-primary-bg-subtle);
+        border-color: var(--bs-primary);
+      }
+    }
+  }
+
+  .alert-info {
+    background-color: var(--bs-primary-bg-subtle);
+    border-color: var(--bs-primary);
+    color: var(--bs-primary-text-emphasis);
+
+    .bi-info-circle {
+      color: var(--bs-primary);
+    }
+  }
+
+  .btn {
+    border-radius: 0.375rem;
+  }
+
+  #empty-state {
+    .display-1 {
+      font-size: 4rem;
+      opacity: 0.5;
+    }
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  #bulk-prices-content {
+    .bulk-price-card {
+      .card-body {
+        .row {
+          .col-md-4 {
+            margin-bottom: 1rem;
+
+            &:last-child {
+              margin-bottom: 0;
+            }
+          }
+        }
+      }
+    }
+
+    .d-flex.justify-content-between {
+      flex-direction: column;
+      gap: 1rem;
+
+      .d-flex {
+        justify-content: center;
+      }
+    }
+  }
+}

@@ -14,7 +14,7 @@ from django.contrib.auth.models import User
 from django.core.cache import cache
 from django.core.management import call_command
 from django.test import Client
-from playwright.sync_api import Browser, Page
+from playwright.sync_api import Browser, Page, expect
 
 from lfs.addresses.models import Address
 from lfs.catalog.models import Product
@@ -24,8 +24,12 @@ from lfs.core.utils import get_default_shop
 from lfs.shipping.models import ShippingMethod
 from lfs.tax.models import Tax
 
-# The live server answers in milliseconds; a step that waits longer than this has failed.
-TIMEOUT_MS = 5000
+# The live server answers in milliseconds, but under load (parallel workers, a busy laptop, a slow CI runner) a step
+# that submits a form can take seconds. Playwright waits this long only when a step fails, so a generous limit costs
+# nothing on green runs and keeps load from failing them.
+TIMEOUT_MS = 15000
+# expect() has its own default of 5 s; the same limit for it.
+expect.set_options(timeout=TIMEOUT_MS)
 
 # Playwright's sync API runs an event loop in the test thread; without this Django refuses ORM calls from it.
 os.environ.setdefault("DJANGO_ALLOW_ASYNC_UNSAFE", "true")

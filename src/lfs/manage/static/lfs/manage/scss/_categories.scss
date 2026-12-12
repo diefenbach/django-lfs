@@ -1,0 +1,244 @@
+/* Categories DnD Styling - Exact copy from dnd.html */
+
+/* Make links behave like text */
+.item-content a {
+    text-decoration: none;
+    color: inherit;
+    flex: 1;
+}
+
+.item-content a:hover {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* The category that is open in the main area */
+.item-content a.selected {
+    font-weight: 600;
+}
+
+/* Ebene 1 - Hauptpunkte */
+.level-1 {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.level-1 > li {
+    background-color: var(--bs-tertiary-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 6px;
+    margin-bottom: 6px;
+    padding: 6px 10px;
+}
+
+.level-1 > li:hover {
+    background-color: var(--bs-secondary-bg);
+}
+
+/* Ebene 2 - Unterpunkte */
+.level-2 {
+    list-style: none;
+    padding: 0;
+    margin: 6px 0 2px 18px;
+}
+
+.level-2 > li {
+    background-color: var(--bs-body-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 4px;
+    margin-bottom: 3px;
+    padding: 4px 10px;
+}
+
+.level-2 > li:hover {
+    background-color: var(--bs-tertiary-bg);
+}
+
+/* Ebene 3 - Unter-Unterpunkte */
+.level-3 {
+    list-style: none;
+    padding: 0;
+    margin: 4px 0 2px 18px;
+}
+
+.level-3 > li {
+    background-color: var(--bs-tertiary-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 4px;
+    margin-bottom: 3px;
+    padding: 4px 10px;
+}
+
+.level-3 > li:hover {
+    background-color: var(--bs-secondary-bg);
+}
+
+/* Ebene 4 - Unter-Unter-Unterpunkte */
+.level-4 {
+    list-style: none;
+    padding: 0;
+    margin: 4px 0 2px 18px;
+}
+
+.level-4 > li {
+    background-color: var(--bs-body-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 3px;
+    margin-bottom: 3px;
+    padding: 4px 10px;
+}
+
+.level-4 > li:hover {
+    background-color: var(--bs-tertiary-bg);
+}
+
+.drag-handle {
+    margin-right: 2px;
+    color: var(--bs-tertiary-color);
+    font-size: 13px;
+    cursor: grab;
+    user-select: none;
+}
+
+/* Drag & drop is locked by default (class dnd-locked, see categories.js): grey lock, no drag handles.
+   Unlocked: yellow open lock and the handles. Pure CSS, so restoring the state on load does not flip the button.
+   Search results (data-search) cannot be sorted: neither lock nor handles. */
+.dnd-locked .drag-handle,
+#level-1[data-search] .drag-handle,
+.lfs-categories:has(#level-1[data-search]) #toggle-dnd,
+#toggle-dnd .bi-unlock,
+.lfs-categories:not(.dnd-locked) #toggle-dnd .bi-lock {
+    display: none;
+}
+
+.lfs-categories:not(.dnd-locked) #toggle-dnd .bi-unlock {
+    display: inline-block;
+}
+
+.lfs-categories:not(.dnd-locked) #toggle-dnd {
+    --bs-btn-color: #000;
+    --bs-btn-bg: var(--bs-warning);
+    --bs-btn-border-color: var(--bs-warning);
+    --bs-btn-hover-color: #000;
+    --bs-btn-hover-bg: #ffca2c;
+    --bs-btn-hover-border-color: #ffc720;
+    --bs-btn-active-color: #000;
+    --bs-btn-active-bg: #ffcd39;
+    --bs-btn-active-border-color: #ffc720;
+}
+
+.drag-handle:hover {
+    color: var(--bs-emphasis-color);
+    cursor: grabbing;
+}
+
+.item-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.9375rem;
+}
+
+
+.ghost {
+    opacity: 0.5 !important;
+    background-color: var(--bs-primary) !important;
+    border: 2px dashed var(--bs-primary-text-emphasis) !important;
+}
+
+.chosen {
+    background-color: var(--bs-primary-bg-subtle) !important;
+    border-color: var(--bs-primary) !important;
+}
+
+/* Empty lists get minimum height for better drop targeting */
+.level-2:empty,
+.level-3:empty,
+.level-4:empty {
+    min-height: 20px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+/* Visual feedback when dragging over empty lists */
+.level-2:empty.sortable-ghost,
+.level-3:empty.sortable-ghost,
+.level-4:empty.sortable-ghost {
+    background-color: var(--bs-success-bg-subtle);
+    border: 2px dashed var(--bs-success);
+    min-height: 30px;
+}
+
+/* Toggle Button Styling */
+.toggle-btn {
+    background: none;
+    border: none;
+    color: var(--bs-secondary-color);
+    cursor: pointer;
+    font-size: 12px;
+    margin-right: 0;
+    padding: 0;
+    border-radius: 3px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    line-height: 1;
+}
+
+.toggle-btn:hover {
+    background-color: var(--bs-secondary-bg);
+    color: var(--bs-emphasis-color);
+    transform: scale(1.1);
+}
+
+.toggle-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(var(--bs-primary-rgb), 0.25);
+}
+
+.toggle-btn i {
+    font-size: 1.2em;
+    line-height: 1;
+}
+
+/* Toggle Button States */
+.toggle-btn.collapsed i {
+    transition: transform 0.2s ease;
+}
+
+.toggle-btn.expanded i {
+    transform: rotate(0deg);
+}
+
+/* Collapsed/Expanded States für UL-Elemente */
+.level-2.collapsed,
+.level-3.collapsed,
+.level-4.collapsed {
+    display: none;
+}
+
+.level-2.expanded,
+.level-3.expanded,
+.level-4.expanded {
+    display: block;
+}
+
+/* While drag & drop is unlocked, an empty list of children is a small drop area under its category: a category
+   dropped there becomes its first child. Without a height the pointer can hardly hit it. */
+.lfs-categories:not(.dnd-locked) :is(.level-2, .level-3, .level-4):not(:has(> li)) {
+    min-height: 1rem;
+}
+
+/* Drag & Drop Cursor States */
+.hierarchical-categories-sidebar .drag-handle {
+    cursor: grab;
+}
+
+.hierarchical-categories-sidebar .drag-handle:hover {
+    cursor: grabbing;
+}

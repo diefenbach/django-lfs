@@ -1,0 +1,7 @@
+{% load i18n crispy_forms_tags %}
+
+<form class="lfs-form-width" method="post" action="{{ request.path }}">
+    {% csrf_token %}
+    {{ form|crispy }}
+    {% include "manage/snippets/save_pill.html" %}
+</form>

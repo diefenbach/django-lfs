@@ -1,0 +1,126 @@
+{% extends "manage/base.html" %}
+{% load i18n static crispy_forms_tags lfs_manage_tags %}
+
+{% block help_link %}user/management/properties/property_groups.html{% endblock %}
+{% block section %}manage-property-groups{% endblock %}
+{% block content %}
+    <div class="lfs-property-groups">
+        <div class="row">
+            <aside class="col-12 col-md-3 bg-body border-end p-4 pt-3 scrollable-content">
+                <div class="padding-bottom-100">
+                    <div class="mb-3 fw-semibold">{% trans "Property Groups" %}</div>
+                    {# Search and filter go into the query string, so the links of the list and the tabs keep them. #}
+                    <form method="get" action="{{ request.path }}">
+                        <div class="input-group mb-2">
+                            <span class="input-group-text bg-body"><i class="bi bi-search"></i></span>
+                            <input type="search"
+                                class="form-control"
+                                placeholder="{% trans 'Search' %}"
+                                name="q"
+                                value="{{ search_query }}"
+                                hx-get="{{ request.path }}"
+                                hx-target="#property-groups-list"
+                                hx-select="#property-groups-list"
+                                hx-swap="outerHTML"
+                                hx-trigger="input changed delay:300ms, keyup[key=='Escape'] delay:100ms"
+                                hx-include="closest form"
+                                hx-push-url="true"
+                                aria-label="{% trans 'Search property groups' %}">
+                        </div>
+                        <select name="show"
+                                class="form-select form-select-sm mb-3"
+                                hx-get="{{ request.path }}"
+                                hx-target="#property-groups-list"
+                                hx-select="#property-groups-list"
+                                hx-swap="outerHTML"
+                                hx-trigger="change"
+                                hx-include="closest form"
+                                hx-push-url="true"
+                                aria-label="{% trans 'Filter property groups' %}">
+                            <option value="">{% trans "All" %}</option>
+                            <option value="without_products"{% if show == "without_products" %} selected{% endif %}>{% trans "Without products" %}</option>
+                            <option value="without_properties"{% if show == "without_properties" %} selected{% endif %}>{% trans "Without properties" %}</option>
+                        </select>
+                    </form>
+                    <div class="list-group" id="property-groups-list">
+                        {% for pg in property_groups %}
+                            <a id="sidebar-property-group-{{ pg.id }}"
+                               class="list-group-item list-group-item-action {% if pg.id == property_group.id %}active{% endif %}"
+                               {% if pg.id == property_group.id %}aria-current="page"{% endif %}
+                               href="{% url 'lfs_manage_property_group' pg.id %}{{ list_query }}">
+                                <div class="text-break">{{ pg.name }}</div>
+                                <div class="d-flex gap-3 small opacity-75 mt-1">
+                                    <span title="{% trans 'Properties' %}"><i class="bi bi-tags" aria-hidden="true"></i> {{ pg.property_count }}</span>
+                                    <span title="{% trans 'Products' %}"><i class="bi bi-box" aria-hidden="true"></i> {{ pg.product_count }}</span>
+                                </div>
+                            </a>
+                        {% empty %}
+                            <div class="text-body-secondary small">{% trans "No property groups found." %}</div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </aside>
+
+            <main class="col-12 col-md-9 p-4 pt-3 scrollable-content">
+                <div class="padding-bottom-100">
+                    {% include "manage/_back_to_product.html" %}
+                    <div class="d-flex justify-content-between fw-semibold">
+                        <nav aria-label="Breadcrumb" class="me-2">
+                            <ol class="breadcrumb mb-0 small">
+                                <li class="breadcrumb-item">{% translate "Property Groups" %}</li>
+                                <li class="breadcrumb-item active" aria-current="page">{{ property_group.name }}</li>
+                            </ol>
+                        </nav>                                
+                        <div class="site-actions mb-2" id="site-actions">
+                            <button class="btn btn-sm btn-outline-primary me-2" 
+                                hx-get="{% url 'lfs_manage_add_property_group' %}?came_from={% url 'lfs_manage_property_group' property_group.id %}"
+                                hx-target="#modal-body-lg"
+                                hx-trigger="click" 
+                                hx-swap="innerHTML">
+                                <i class="bi bi-plus-circle-fill"></i>
+                                {% trans 'Add Property Group' %}
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-danger me-2"
+                                hx-get="{% url 'lfs_delete_property_group_confirm' property_group.id %}"
+                                hx-target="#modal-body-lg"
+                                hx-trigger="click"
+                                hx-swap="innerHTML">
+                                <i class="bi bi-trash"></i>
+                                {% trans 'Delete Property Group' %}
+                            </button>
+                        </div>
+                    </div>
+
+                        <ul class="nav nav-tabs" id="propertyGroupTabs" role="tablist">
+                            {% for key, url in tabs %}
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link {% if active_tab == key %}active{% endif %}" 
+                                    href="{{ url }}" 
+                                    role="tab"
+                                    aria-controls="{{ key }}-content"
+                                    aria-selected="{% if active_tab == key %}true{% else %}false{% endif %}">
+                                        {{ key|tab_label }}
+                                    </a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                        
+                        <div class="tab-content border border-top-0 bg-body p-4" id="propertyGroupTabsContent">
+                            {% if active_tab == "data" %}
+                                {% include "manage/property_groups/tabs/_data.html" %}
+                            {% elif active_tab == "products" %}
+                                {% include "manage/property_groups/tabs/_products.html" %}
+                            {% elif active_tab == "properties" %}
+                                {% include "manage/property_groups/tabs/_properties.html" %}
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    {% include 'manage/snippets/modals/modal-lg.html' %}
+    {% include 'manage/snippets/modals/modal-xl.html' %}
+    {% include 'manage/snippets/modals/modal-sm.html' %}
+{% endblock %}

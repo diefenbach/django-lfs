@@ -6,7 +6,7 @@ In this how-to you will learn how to change the look of a shop: its templates an
 
 The storefront of LFS comes from its default theme, the app ``lfs.theme``, which is part of ``LFS_APPS``: templates
 under ``templates/lfs/`` and static files under ``static/lfs_theme/``. Django uses the first template it finds with
-a given path, so a template with the same path in your project or in your own theme replaces the one of the default
+a given path, so a template with the same path in your project or in your own theme replaces the one in the default
 theme. Everything you do not replace stays as it is.
 
 Find the templates
@@ -19,12 +19,165 @@ Look up where the default theme is installed::
 Its ``templates/lfs/`` folder holds all storefront templates, for instance ``base.html`` (the frame of every page)
 and ``portlets/cart.html`` (the cart portlet).
 
+The top seller page
+===================
+
+The page with the top sellers (URL ``/topseller/``, URL name ``lfs_topseller``, so ``{% url 'lfs_topseller' %}`` in a
+template) is rendered with ``lfs/marketing/topseller.html``. It lists the top sellers chosen in the management, in
+their order, at most 24, through ``lfs.marketing.utils.get_topseller``. Its context variable ``products`` holds one
+row of product cards in the form of the product grid of a category, which the template includes
+(``lfs/catalog/categories/product/default.html``): each card has the product (``obj``, the default variant for a
+product with variants), ``slug``, ``name``, ``image`` and ``price_includes_tax``. Without top sellers ``products`` is
+empty and the template shows a hint instead of the grid. The top seller portlet (``lfs/portlets/topseller.html``)
+links to the page.
+
+Category tiles
+==============
+
+``{% top_categories as categories %}`` (from ``lfs_tags``) gives a template the top-level categories of the shop's
+menu, in their order, for instance to show category tiles on a page that has nothing else to show (a search without
+hits, an empty cart, the 404 page). It leaves out what the menu leaves out (categories excluded from the navigation)
+and takes them from the cached category tree of the navigation, so it adds no queries. Each entry has ``id``,
+``name``, ``url``, ``image`` (the URL of the 60x60 thumbnail of the category's image, or ``None``) and ``children``.
+The template renders the tiles itself::
+
+    {% load lfs_tags %}
+    {% top_categories as categories %}
+    {% for category in categories %}
+        <a href="{{ category.url }}">{% if category.image %}<img src="{{ category.image }}" alt="">{% endif %}
+            {{ category.name }}</a>
+    {% endfor %}
+
+Start page
+==========
+
+``lfs/shop/shop.html`` shows up to four product cards under a heading, below the carousel (if ``lfs_carousel`` is
+installed) and above the shop's static block and description. ``{% home_products 4 as home %}`` (from
+``lfs_theme_tags``) gives them: ``home.products`` holds the active featured products in their order, at most the
+number given, and ``home.title`` is "Featured products"; without active featured products it holds the top sellers
+(``lfs.marketing.utils.get_topseller``) and the title "Top sellers". Without either the page shows no heading.
+
+Product cards and the product grid
+==================================
+
+The cards of categories, manufacturers, the search and the start page share their markup: image, name (an ``h3`` below the
+list's ``h1``), the rating stars of the product (``{% card_ratings as ratings %}`` once per list, then ``{% card_rating product
+ratings %}`` per card, with ``lfs.reviews`` installed), the short description only when it says more than the name
+(``description|differs_from:name``), the prices, and flags for "Not deliverable" (``{% shown_not_deliverable product
+%}``) and a sale with its discount in percent (``{% sale_discount product %}``); for a product with variants these
+take the default variant, as the card and the product page show it.
+
+How many cards stand in a row comes from ``{% product_grid_class as grid_class %}``, the Bootstrap column
+classes of a card. Two cards stand in a row on phones. With no portlet column beside the list there are up to three
+from ``lg`` and four from ``xl``; beside one portlet column (``SlotLeft`` or ``SlotRight``) up to three from ``xl``;
+between both portlet columns two. The format of the category, manufacturer or shop (``Product cols``) does not
+change it. The search, which shows no portlet columns, passes ``beside_portlets=False``.
+
+The heading of a list (``.list-heading``) shows the number of products as a pill beside the ``h1``
+(``.lfs-list-total``, from ``pagination.total_text``); ``lfs_theme/js/portlets.js`` updates it when a filter changes
+the list.
+
+Optional add-ons
+================
+
+Parts of the default theme that need an add-on, such as bulk prices, samples, the carousel, cookie consent, the
+support chat or Google Tag Manager, live in templates of their own under ``lfs_theme/addons/``. ``{% addon_include
+"lfs_bulk_prices" "lfs_theme/addons/bulk_prices.html" %}`` renders such a template with the current context only when
+the add-on's app is installed, so the theme works without it and loads the add-on's template tags only where they
+exist. ``{% addon_installed "lfs_bulk_prices" as has_bulk_prices %}`` tells a template whether an app is installed.
+
+Footer
+======
+
+The footer of ``lfs/base.html`` shows the first three static blocks in columns (``{% footer %}``), the links of the
+action group ``Footer``, and "Powered by LFS". The settings :ref:`LFS_SHOW_GITHUB_STAR and LFS_SHOW_BUG_REPORT_LINK
+<settings_miscellaneous>` add links to the repository and the issues of django-lfs, for a demo shop; both are off by
+default. The footer lists no categories; the menu in the header has them.
+
+Product lists that load page by page
+====================================
+
+The product lists of categories, manufacturers and the search load their pages one after another instead of showing
+page numbers. Three parts work together:
+
+* ``lfs/catalog/categories/product/load_more.html`` ends a list while there is a next page: the text "You have seen
+  X of Y products", a bar, and the link "Load more products" to the next page's address (``rel="next"``). It is a
+  real link, so crawlers and visitors without JavaScript page through it. Its context is ``pagination``
+  (``lfs.core.utils.lfs_pagination``, typed as ``lfs.core.utils.Pagination``). On the last page it renders nothing.
+* ``lfs_theme/js/product_list.js``, loaded by ``lfs/base.html``, works on the element marked ``data-product-list``.
+  Each product in it carries ``data-list-page`` (the number of its page) and ``data-product-id``. A click on the
+  link, or the end of the list coming near (twice by itself, then only on a click), fetches the link's address with
+  the request header ``X-LFS-Product-List: 1`` and appends the ``[data-list-page]`` elements of the answer, then
+  replaces the ``[data-load-more]`` block with the answer's one. With ``data-follow-address`` (categories and
+  manufacturers) it keeps the address at the page in view (``history.replaceState``), scrolls to the page in
+  ``data-scroll-to-page`` when the list is opened at a later page, and scrolls back to the product the visitor
+  comes back from. The search has no ``data-follow-address``; its address stays the search.
+* The views read the page from the parameter ``start`` (GET or POST). Opened by its address, a category or
+  manufacturer page with ``?start=N`` shows the products of the pages before N too, at most
+  ``lfs.core.utils.MAX_LIST_PAGES`` (5) pages; ``pagination.range_start`` is the first of them, and above 1 the
+  list shows a link "To the start of the list". A request with the header ``X-LFS-Product-List`` gets the products
+  of page N only; the category view then answers with the product list alone, without the rest of the page. Both
+  answers send ``Vary: X-LFS-Product-List``. A ``start`` that is no number shows the first page, any other page that does
+  not exist the last.
+  Changing the sorting (``lfs_catalog_set_sorting``) goes back to the referring address without ``start``.
+
+The search shows as many products on a page as the shop's format sets for categories (``Shop.product_rows`` ×
+``Shop.product_cols``), and only the products of page ``start``. Until the customer chooses a sorting it orders them
+by relevance (``lfs.search.views.order_by_relevance``); ``{% sorting relevance=True %}`` offers "Relevance" in the
+sorting select, which removes the customer's sorting again.
+
+A theme that overrides ``lfs/catalog/categories/product/default.html`` or ``lfs/search/search_results.html`` keeps
+loading page by page as long as its list has ``data-product-list``, its products ``data-list-page`` and
+``data-product-id``, and it includes ``load_more.html`` at the end of the list.
+
+Both lists and the start page show the VAT note below each card's price with
+``lfs/catalog/price_disclaimer.html``, which expects the card's product as ``product``: ``*inc. VAT`` or ``*exc.
+VAT`` by the product's ``price_includes_tax``, linked to the shop's ``shipping_costs_page`` (``SHOP`` in the context)
+when it is set, plain text otherwise. The product page (``lfs/catalog/products/product_inline.html``) links its note
+below the price the same way.
+
+Back-in-stock form
+==================
+
+Where a product that is not deliverable shows no cart button, ``lfs/catalog/products/product_inline.html`` includes
+``lfs/catalog/back_in_stock/form.html`` if the shop's ``back_in_stock_notifications`` is on (``SHOP`` in the
+context). The form has no ``<form>`` element of its own, as it sits inside the product form: its fields are
+``back_in_stock_product_id`` and ``back_in_stock_email``, and its button posts the product form to
+``{% url 'lfs_back_in_stock_subscribe' %}``, which answers with a redirect to the product and a message. With the
+header ``Accept: application/json`` the view answers ``{"ok": ..., "message": ...}`` instead (status 400 when
+``ok`` is false); the default theme's ``product.js`` sends the form this way and shows the message in the form's
+``.back-in-stock-answer``, with a green check or a red exclamation mark. The form links to the shop's
+``privacy_policy_url`` when it is set.
+
+The links of the mails open ``lfs/catalog/back_in_stock/confirm.html`` and ``unsubscribe.html``, each with a form
+whose button posts to the same URL; only that POST confirms or deletes the subscription, so a link checker that
+opens the links changes nothing. The pages after the button are ``confirmed.html`` and ``unsubscribed.html``. In the
+default theme the confirm page confirms by itself: its ``back_in_stock.js`` sends the POST with ``fetch`` when the
+page has loaded, then shows the texts of the page's ``data-done-heading`` and ``data-done-text`` attributes and the
+links below, or on an error ``data-error-heading``, ``data-error-text`` and a button to try again. The page has the
+layout of the confirmed page from the start, so nothing moves; without JavaScript it shows the form with its button
+in a ``<noscript>`` instead.
+``unsubscribe.html`` gets only the ``token`` and looks the same for an unknown token. The mails are
+``lfs/mail/back_in_stock_confirm_mail.html`` and ``.txt`` (with ``confirm_url`` and ``unsubscribe_url``),
+``lfs/mail/back_in_stock_already_subscribed_mail.html`` and ``.txt`` (to a confirmed address that subscribes
+again, with ``unsubscribe_url``) and ``lfs/mail/back_in_stock_mail.html`` and ``.txt`` (with ``product_url``),
+all with ``product_name``, the product's name as the shop shows it (a variant with its properties).
+
+Page spacing and delivery flags
+===============================
+
+In the default theme every page starts its content at the same distance below the header: ``#content`` has a top
+padding of 24 pixels, and the breadcrumbs stand 10 pixels below the header. A template does not add a top margin of
+its own to its first heading. ``lfs/shipping/shipping_tag.html`` shows the delivery time as a flag with a notched
+end: green with a clock for a deliverable product (``.deliverable``), red with a cross for one that is not
+(``.not-deliverable``); the colours are ``$theme-success`` and ``$theme-danger`` of ``_colors.scss``.
+
 Small changes: templates in the project
 =======================================
 
-For a few changes, put the templates into the project's template folder. lfs-starter has one, ``templates/``; in
-another project add it to ``DIRS`` in ``TEMPLATES``. Copy the template you want to change there, keeping its path
-below ``templates/``, and adapt it::
+For a few changes, put the templates into the project's template folder, ``templates/`` next to ``manage.py``; the
+settings of :doc:`/introduction/installation` list it in ``DIRS`` of ``TEMPLATES``. Copy the template you want to
+change there, keeping its path below ``templates/``, and adapt it::
 
     templates
         lfs
@@ -34,7 +187,7 @@ below ``templates/``, and adapt it::
 Your own theme
 ==============
 
-For a larger redesign, or to use it in several shops, create a theme of its own: a Django app with templates and
+For a larger redesign, or to use the same design in several shops, create your own theme: a Django app with templates and
 static files.
 
 #. Create the app with this structure::
@@ -46,7 +199,7 @@ static files.
         static
             mytheme
 
-#. Register it in ``INSTALLED_APPS`` **before** ``*LFS_APPS``, so its templates win. The default theme in
+#. Register it in ``INSTALLED_APPS`` **before** ``*LFS_APPS``, so that its templates take precedence. The default theme in
    ``LFS_APPS`` provides every template your theme does not replace::
 
     INSTALLED_APPS = [
@@ -75,8 +228,8 @@ Use your own CSS
          color: red;
      }
 
-#. Copy ``lfs/base.html`` into your theme (if you haven't done so already) and include your CSS after the one of
-   the default theme, so your rules win:
+#. Copy ``lfs/base.html`` into your theme (if you haven't done so already) and include your CSS after the CSS of
+   the default theme, so that your rules take precedence:
 
    .. code-block:: html+django
 
@@ -86,7 +239,30 @@ Use your own CSS
    The default theme is built with `Bootstrap 5 <https://getbootstrap.com/>`_, so its classes and CSS variables are
    available in your templates and CSS.
 
-#. In production, run ``python manage.py collectstatic`` after every change of a static file.
+#. In production, run ``python manage.py collectstatic`` after every change to a static file.
+
+Change the colours
+==================
+
+The colours of the default theme live in one file, ``src/lfs/theme/static/lfs_theme/scss/_colors.scss``. Two builds
+read it:
+
+* the shop's Bootstrap and theme CSS (``src/lfs/theme/static/lfs_theme/vendor/bootstrap/bootstrap.min.css`` and
+  ``css/lfs_theme.css``);
+* the colours of the HTML e-mails (``src/lfs/theme/templates/lfs/mail/mail_colors.css``).
+
+After changing ``_colors.scss`` in a checkout of django-lfs, rebuild them (Node.js must be installed)::
+
+    $ cd src/lfs/theme && npm install && npm run build:css
+
+Keep the accent colours dark enough for white text: Bootstrap uses white text on a button only when the contrast is at
+least 4.5:1, and black text otherwise.
+
+.. note::
+
+    The colours are applied when the CSS is built, not while the shop is running. They only change the shop: the
+    management interface has its own colours (``src/lfs/manage/static/lfs/manage/scss/_palette.scss``), the same in every
+    shop.
 
 .. note::
 

@@ -1,0 +1,25 @@
+{% load i18n lfs_samples_tags %}
+{# Free samples of the product, from the optional lfs_samples add-on: one button, or with several samples a list to choose from above it. #}
+{% product_samples %}
+{% if product_samples %}
+    <div class="product-samples text-end">
+        <input type="hidden" name="add-sample-to-cart" value="1"/>
+        {% if product_samples|length == 1 %}
+            <input type="hidden" name="sample_id" value="{{ product_samples.0.id }}"/>
+        {% else %}
+            {# Rows like the variant list; the radio stays in the DOM for keyboard and screen readers. #}
+            <fieldset class="sample-list variant-list text-start">
+                <legend class="visually-hidden">{% trans 'Order a free sample' %}</legend>
+                {% for sample in product_samples %}
+                    <label class="variant-row">
+                        <input class="visually-hidden" type="radio" name="sample_id" value="{{ sample.id }}"{% if forloop.first %} checked{% endif %}>
+                        <span class="variant-values">{{ sample.get_name }}</span>
+                    </label>
+                {% endfor %}
+            </fieldset>
+        {% endif %}
+        <button class="product-sample btn btn-outline-primary" type="submit" name="action" value="add-sample-to-cart">
+            {% trans 'Order a free sample' %}
+        </button>
+    </div>
+{% endif %}

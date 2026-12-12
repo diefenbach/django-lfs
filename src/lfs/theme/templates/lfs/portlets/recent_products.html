@@ -1,0 +1,12 @@
+{% load i18n %}
+
+{% if products %}
+    <div class="recent-products-portlet portlet">
+        <div class="portlet-header">
+            {{ title }}
+        </div>
+        <div class="portlet-body">
+            {% include "lfs/portlets/product_rows.html" %}
+        </div>
+    </div>
+{% endif %}

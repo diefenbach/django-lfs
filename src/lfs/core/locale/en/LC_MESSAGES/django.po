@@ -1,0 +1,6242 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 19:01+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: addresses/models.py:40 customer/models.py:190 customer/models.py:227
+#: manage/templates/manage/carts/cart.html:112
+#: manage/templates/manage/carts/cart_list.html:85
+#: manage/templates/manage/orders/delete_order.html:19
+#: manage/templates/manage/orders/order_list.html:111
+#: manage/templates/manage/review_mails/_main.html:97
+#: manage/templates/manage/review_mails/_main.html:135
+msgid "Customer"
+msgstr ""
+
+#: addresses/models.py:43
+#: manage/templates/manage/dashboard/tiles/latest_orders.html:12
+#: manage/templates/manage/review_mails/_main.html:95
+#: manage/templates/manage/review_mails/_main.html:132 marketing/models.py:52
+#: order/models.py:261
+msgid "Order"
+msgstr ""
+
+#: addresses/models.py:46
+msgid "Firstname"
+msgstr ""
+
+#: addresses/models.py:47
+msgid "Lastname"
+msgstr ""
+
+#: addresses/models.py:48
+msgid "Line 1"
+msgstr ""
+
+#: addresses/models.py:49
+msgid "Line 2"
+msgstr ""
+
+#: addresses/models.py:50
+msgid "Zip code"
+msgstr ""
+
+#: addresses/models.py:51 core/models.py:215
+msgid "City"
+msgstr ""
+
+#: addresses/models.py:52 manage/templates/manage/customers/tabs/_data.html:130
+#: manage/templates/manage/dashboard/tiles/latest_orders.html:15
+#: manage/templates/manage/dashboard/tiles/latest_reviews.html:15
+#: manage/templates/manage/orders/order.html:135
+#: manage/templates/manage/orders/order.html:179
+#: manage/templates/manage/orders/order_list.html:113 order/models.py:69
+msgid "State"
+msgstr ""
+
+#: addresses/models.py:53 settings.py:83
+msgid "Country"
+msgstr ""
+
+#: addresses/models.py:54 catalog/models.py:3137
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:69
+#: manage/templates/manage/carts/delete_cart.html:40
+#: manage/templates/manage/dashboard/tiles/latest_orders.html:13
+#: manage/templates/manage/orders/order_list.html:112
+#: manage/templates/manage/reviews/review_list.html:101 order/models.py:67
+msgid "Created"
+msgstr ""
+
+#: addresses/models.py:55 manage/templates/manage/carts/cart.html:104
+#: manage/templates/manage/carts/cart_list.html:89
+msgid "Modified"
+msgstr ""
+
+#: addresses/models.py:123
+msgid "Company name"
+msgstr ""
+
+#: addresses/models.py:124 manage/templates/manage/orders/order.html:171
+msgid "Phone"
+msgstr ""
+
+#: addresses/models.py:125 checkout/views.py:56 customer/views.py:61
+#: customer/views.py:68 manage/templates/manage/review_mails/_main.html:19
+msgid "E-Mail"
+msgstr ""
+
+#: cart/models.py:73 manage/models.py:17
+#: manage/templates/manage/carts/cart.html:115
+#: manage/templates/manage/carts/delete_cart.html:19
+#: manage/templates/manage/customers/tabs/_data.html:16
+#: manage/templates/manage/reviews/delete_review.html:19
+#: manage/templates/manage/reviews/review_list.html:76 order/models.py:64
+msgid "User"
+msgstr ""
+
+#: cart/models.py:74 manage/templates/manage/carts/cart.html:123
+#: manage/templates/manage/customers/tabs/_data.html:26 order/models.py:65
+msgid "Session"
+msgstr ""
+
+#: cart/models.py:75 cart/models.py:336 catalog/models.py:671
+msgid "Creation date"
+msgstr ""
+
+#: cart/models.py:76 cart/models.py:337 catalog/models.py:672
+msgid "Modification date"
+msgstr ""
+
+#: cart/models.py:333 portlet/templatetags/lfs_portlets_tags.py:43
+msgid "Cart"
+msgstr ""
+
+#: cart/models.py:334 catalog/models.py:2262 catalog/models.py:2573
+#: catalog/models.py:2653 catalog/models.py:3082 catalog/models.py:3133
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:67
+#: manage/templates/manage/carts/cart.html:144
+#: manage/templates/manage/dashboard/tiles/latest_reviews.html:13
+#: manage/templates/manage/dashboard/tiles/low_stock.html:11
+#: manage/templates/manage/dashboard/tiles/shelf_warmers.html:11
+#: manage/templates/manage/dashboard/tiles/top_products.html:11
+#: manage/templates/manage/properties/tabs/_products.html:9
+#: manage/templates/manage/reviews/delete_review.html:22
+#: manage/templates/manage/reviews/review_list.html:84
+#: manage/templates/manage/reviews/tabs/_data.html:22 marketing/models.py:13
+#: marketing/models.py:27 marketing/models.py:37
+msgid "Product"
+msgstr ""
+
+#: cart/models.py:335 catalog/models.py:2268
+#: manage/templates/manage/carts/cart.html:145
+#: manage/templates/manage/dashboard/tiles/top_products.html:12
+#: manage/templates/manage/snippets/product_list_offered.html:23
+#: manage/templates/manage/snippets/product_list_picked.html:33
+#: manage/templates/manage/snippets/product_list_row.html:43
+msgid "Quantity"
+msgstr ""
+
+#: cart/models.py:510
+msgid "Cart item"
+msgstr ""
+
+#: cart/models.py:511 catalog/models.py:2513 catalog/models.py:2544
+#: catalog/models.py:2574 catalog/models.py:2607 catalog/models.py:2655
+#: order/models.py:253
+msgid "Property"
+msgstr ""
+
+#: cart/models.py:513 catalog/models.py:2659
+msgid "Property group"
+msgstr ""
+
+#: cart/views.py:223 cart/views.py:561
+#, python-format
+msgid "Sorry, but '%(product)s' is not available anymore."
+msgstr ""
+
+#: cart/views.py:225 cart/views.py:563
+#, python-format
+msgid "Sorry, but '%(product)s' is only one time available."
+msgstr ""
+
+#: cart/views.py:227 cart/views.py:565
+#, python-format
+msgid "Sorry, but '%(product)s' is only %(amount)s times available."
+msgstr ""
+
+#: cart/views.py:290
+#, python-format
+msgid "%(name)s must be given."
+msgstr ""
+
+#: cart/views.py:294
+#, python-format
+msgid "%(name)s must be a number."
+msgstr ""
+
+#: cart/views.py:297
+#, python-format
+msgid "%(name)s must be between %(min)s and %(max)s %(unit)s."
+msgstr ""
+
+#: cart/views.py:313
+#, python-format
+msgid ""
+"Your entered value for %(name)s (%(value)s) is not in valid step width, "
+"which is %(step)s."
+msgstr ""
+
+#: cart/views.py:331
+#, python-format
+msgid "Please choose a valid %(name)s."
+msgstr ""
+
+#: catalog/back_in_stock_views.py:51
+msgid "Back-in-stock notifications are not available."
+msgstr ""
+
+#: catalog/back_in_stock_views.py:54
+msgid "The product does not exist."
+msgstr ""
+
+#: catalog/back_in_stock_views.py:59
+msgid "Please enter a valid e-mail address."
+msgstr ""
+
+#: catalog/back_in_stock_views.py:61
+msgid "This product is deliverable."
+msgstr ""
+
+#: catalog/back_in_stock_views.py:74
+msgid ""
+"Please check your inbox. We have sent you an e-mail about the notification."
+msgstr ""
+
+#: catalog/models.py:159 catalog/models.py:626 catalog/models.py:2301
+#: catalog/models.py:2405 catalog/models.py:2609 catalog/models.py:2818
+#: catalog/models.py:3107 discounts/models.py:49 manage/customers/forms.py:9
+#: manage/products/forms.py:52 manage/reviews/forms.py:9
+#: manage/templates/manage/categories/delete_category.html:19
+#: manage/templates/manage/customers/customer_list.html:102
+#: manage/templates/manage/delivery_times/delete_delivery_time.html:19
+#: manage/templates/manage/discounts/delete_discount.html:19
+#: manage/templates/manage/manufacturers/delete_manufacturer.html:19
+#: manage/templates/manage/orders/order.html:265
+#: manage/templates/manage/payment_methods/delete_payment_method.html:19
+#: manage/templates/manage/products/delete_product.html:19
+#: manage/templates/manage/products/product_list.html:53
+#: manage/templates/manage/products/tabs/_variants.html:75
+#: manage/templates/manage/properties/_new_option_row.html:8
+#: manage/templates/manage/properties/_options.html:19
+#: manage/templates/manage/properties/_options.html:30
+#: manage/templates/manage/properties/delete_property.html:19
+#: manage/templates/manage/properties/tabs/_property_groups.html:41
+#: manage/templates/manage/properties/tabs/_property_groups.html:69
+#: manage/templates/manage/property_groups/delete_property_group.html:19
+#: manage/templates/manage/property_groups/tabs/_properties.html:68
+#: manage/templates/manage/property_groups/tabs/_properties.html:107
+#: manage/templates/manage/review_mails/_main.html:18
+#: manage/templates/manage/shipping_methods/delete_shipping_method.html:19
+#: manage/templates/manage/shop/tabs/_new_unit_row.html:13
+#: manage/templates/manage/shop/tabs/_units.html:24
+#: manage/templates/manage/shop/tabs/_units.html:39
+#: manage/templates/manage/snippets/product_list_offered.html:20
+#: manage/templates/manage/snippets/product_list_picked.html:30
+#: manage/templates/manage/static_blocks/delete_static_block.html:19
+#: manage/templates/manage/voucher/delete_voucher_group.html:19
+#: manufacturer/models.py:14 payment/models.py:71 shipping/models.py:74
+#: core/models.py:34 core/models.py:55 core/models.py:212
+msgid "Name"
+msgstr ""
+
+#: catalog/models.py:160 catalog/models.py:628
+#: manage/templates/manage/categories/delete_category.html:22
+#: manage/templates/manage/manufacturers/delete_manufacturer.html:22
+#: manage/templates/manage/pages/delete_page.html:22 manufacturer/models.py:15
+#: page/models.py:18 supplier/models.py:15
+msgid "Slug"
+msgstr ""
+
+#: catalog/models.py:161 catalog/models.py:733 catalog/models.py:2654
+#: manage/templates/manage/categories/delete_category.html:26 core/models.py:98
+msgid "Parent"
+msgstr ""
+
+#: catalog/models.py:165
+msgid "Show all products"
+msgstr ""
+
+#: catalog/models.py:167 catalog/models.py:2302 catalog/models.py:2415
+#: catalog/settings.py:71 discounts/models.py:56
+#: manage/templates/manage/base.html:97
+#: manage/templates/manage/carts/cart_list.html:86
+#: manage/templates/manage/dashboard/tiles/quick_links.html:10
+#: manage/templates/manage/discounts/discount.html:74
+#: manage/templates/manage/manufacturers/delete_manufacturer.html:25
+#: manage/templates/manage/products/product.html:12
+#: manage/templates/manage/products/product.html:67
+#: manage/templates/manage/products/product_list.html:42
+#: manage/templates/manage/property_groups/property_group.html:54
+#: manage/templates/manage/snippets/product_list_offered.html:11
+msgid "Products"
+msgstr ""
+
+#: catalog/models.py:168 catalog/models.py:641 manufacturer/models.py:17
+msgid "Short description"
+msgstr ""
+
+#: catalog/models.py:169 catalog/models.py:642 catalog/models.py:2859
+#: catalog/models.py:3079 customer_tax/models.py:23
+#: manage/templates/manage/customer_taxes/delete_customer_tax.html:22
+#: manage/templates/manage/product_taxes/delete_tax.html:22
+#: manage/templates/manage/products/tabs/_attachments.html:15
+#: manage/templates/manage/products/tabs/_attachments.html:37
+#: manufacturer/models.py:18 payment/models.py:72 shipping/models.py:75
+#: tax/models.py:19 core/models.py:223
+msgid "Description"
+msgstr ""
+
+#: catalog/models.py:170 catalog/models.py:2729
+#: manage/templates/manage/orders/order.html:263
+#: manage/templates/manage/products/product_list.html:52
+#: manufacturer/models.py:20 payment/models.py:74 shipping/models.py:77
+#: core/models.py:225
+msgid "Image"
+msgstr ""
+
+#: catalog/models.py:171 catalog/models.py:2267 catalog/models.py:2303
+#: catalog/models.py:2417 catalog/models.py:2545 catalog/models.py:2575
+#: catalog/models.py:2611 catalog/models.py:2731 catalog/models.py:2824
+#: catalog/models.py:3084 catalog/models.py:3108 criteria/models.py:108
+#: manage/templates/manage/criteria/criteria_table.html:25
+#: manage/templates/manage/products/tabs/_attachments.html:12
+#: manage/templates/manage/shop/tabs/_units.html:23
+#: manage/templates/manage/static_blocks/tabs/_files.html:14
+#: manufacturer/models.py:22 marketing/models.py:14 marketing/models.py:38
+#: page/models.py:19 core/models.py:97
+msgid "Position"
+msgstr ""
+
+#: catalog/models.py:172 page/models.py:20
+msgid "Exclude from navigation"
+msgstr ""
+
+#: catalog/models.py:175
+msgid "Static block Above"
+msgstr ""
+
+#: catalog/models.py:184
+msgid "Static block Below"
+msgstr ""
+
+#: catalog/models.py:192
+msgid "Category template"
+msgstr ""
+
+#: catalog/models.py:194 manufacturer/models.py:24
+msgid "Active formats"
+msgstr ""
+
+#: catalog/models.py:196 manufacturer/models.py:26 core/models.py:232
+msgid "Product rows"
+msgstr ""
+
+#: catalog/models.py:197 manufacturer/models.py:27 core/models.py:231
+msgid "Product cols"
+msgstr ""
+
+#: catalog/models.py:198 core/models.py:233
+msgid "Category cols"
+msgstr ""
+
+#: catalog/models.py:200 catalog/models.py:647 manufacturer/models.py:29
+#: page/models.py:25 core/models.py:261
+msgid "Meta title"
+msgstr ""
+
+#: catalog/models.py:201 catalog/models.py:648 manufacturer/models.py:30
+#: page/models.py:26 core/models.py:262
+msgid "Meta keywords"
+msgstr ""
+
+#: catalog/models.py:202 catalog/models.py:649 manufacturer/models.py:31
+#: page/models.py:27 core/models.py:263
+msgid "Meta description"
+msgstr ""
+
+#: catalog/models.py:209
+msgid "Category"
+msgstr ""
+
+#: catalog/models.py:210 catalog/settings.py:72 manage/products/views.py:176
+#: manage/templates/manage/base.html:96
+#: manage/templates/manage/categories/category.html:21
+#: manage/templates/manage/categories/category.html:61
+#: manage/templates/manage/dashboard/tiles/quick_links.html:11
+#: manage/templates/manage/products/product_list.html:56
+#: portlet/templatetags/lfs_portlets_tags.py:55
+msgid "Categories"
+msgstr ""
+
+#: catalog/models.py:626
+msgid "The name of the product."
+msgstr ""
+
+#: catalog/models.py:628
+msgid "The unique last part of the Product's URL."
+msgstr ""
+
+#: catalog/models.py:631 discounts/models.py:54 manage/products/forms.py:56
+#: manage/products/forms.py:57 manage/templates/manage/orders/order.html:264
+#: manage/templates/manage/products/delete_product.html:22
+#: manage/templates/manage/products/product_list.html:54
+#: manage/templates/manage/snippets/product_list_offered.html:21
+#: manage/templates/manage/snippets/product_list_picked.html:31
+msgid "SKU"
+msgstr ""
+
+#: catalog/models.py:631
+msgid "Your unique article number of the product."
+msgstr ""
+
+#: catalog/models.py:633 catalog/models.py:637 catalog/models.py:2425
+#: catalog/models.py:2610 criteria/models.py:441
+#: manage/templates/manage/carts/cart.html:146
+#: manage/templates/manage/customers/tabs/_data.html:131
+#: manage/templates/manage/orders/order.html:267
+#: manage/templates/manage/payment_methods/tabs/_prices.html:28
+#: manage/templates/manage/products/delete_product.html:25
+#: manage/templates/manage/products/product_list.html:57
+#: manage/templates/manage/products/tabs/_variants.html:82
+#: manage/templates/manage/properties/_new_option_row.html:9
+#: manage/templates/manage/properties/_options.html:20
+#: manage/templates/manage/properties/_options.html:35
+#: manage/templates/manage/properties/_options.html:60
+#: manage/templates/manage/review_mails/_main.html:22
+#: manage/templates/manage/shipping_methods/tabs/_prices.html:28
+#: order/models.py:72 payment/models.py:76 payment/models.py:125
+#: shipping/models.py:79 shipping/models.py:164
+msgid "Price"
+msgstr ""
+
+#: catalog/models.py:635 core/models.py:253
+msgid "Price calculator"
+msgstr ""
+
+#: catalog/models.py:639
+msgid "Price unit"
+msgstr ""
+
+#: catalog/models.py:640
+msgid "Quantity field unit"
+msgstr ""
+
+#: catalog/models.py:644 manage/products/views.py:177
+#: manage/templates/manage/base.html:88
+#: manage/templates/manage/images/images.html:20
+msgid "Images"
+msgstr ""
+
+#: catalog/models.py:653 manage/products/views.py:182
+msgid "Related products"
+msgstr ""
+
+#: catalog/models.py:661
+msgid "Acessories"
+msgstr ""
+
+#: catalog/models.py:668
+msgid "For sale"
+msgstr ""
+
+#: catalog/models.py:669
+msgid "For sale price"
+msgstr ""
+
+#: catalog/models.py:670 discounts/models.py:50 manage/products/forms.py:75
+#: manage/reviews/forms.py:16 manage/reviews/forms.py:19
+#: manage/reviews/forms.py:31
+#: manage/templates/manage/actions/delete_action.html:25
+#: manage/templates/manage/dashboard/tiles/latest_reviews.html:25
+#: manage/templates/manage/discounts/delete_discount.html:32
+#: manage/templates/manage/pages/delete_page.html:25
+#: manage/templates/manage/payment_methods/delete_payment_method.html:22
+#: manage/templates/manage/products/_product_rows.html:56
+#: manage/templates/manage/products/delete_product.html:34
+#: manage/templates/manage/products/tabs/_variants.html:66
+#: manage/templates/manage/reviews/review_list.html:93
+#: manage/templates/manage/reviews/tabs/_data.html:47
+#: manage/templates/manage/shipping_methods/delete_shipping_method.html:22
+#: manage/templates/manage/snippets/product_list_offered.html:22
+#: manage/templates/manage/snippets/product_list_picked.html:32
+#: manage/templates/manage/static_blocks/delete_static_block.html:22
+#: marketing/models.py:39 page/models.py:16 payment/models.py:69
+#: payment/models.py:127 shipping/models.py:72 shipping/models.py:166
+#: core/models.py:93
+msgid "Active"
+msgstr ""
+
+#: catalog/models.py:676
+msgid "Deliverable"
+msgstr ""
+
+#: catalog/models.py:677
+msgid "Manual delivery time"
+msgstr ""
+
+#: catalog/models.py:681 manage/templates/manage/orders/order.html:194
+#: shipping/models.py:81 core/models.py:235
+msgid "Delivery time"
+msgstr ""
+
+#: catalog/models.py:689
+msgid "Order time"
+msgstr ""
+
+#: catalog/models.py:694
+msgid "Ordered at"
+msgstr ""
+
+#: catalog/models.py:695
+msgid "Manage stock amount"
+msgstr ""
+
+#: catalog/models.py:696
+#: manage/templates/manage/dashboard/tiles/low_stock.html:12
+#: manage/templates/manage/dashboard/tiles/shelf_warmers.html:12
+msgid "Stock amount"
+msgstr ""
+
+#: catalog/models.py:698
+msgid "Active packing"
+msgstr ""
+
+#: catalog/models.py:699
+msgid "Amount per packing"
+msgstr ""
+
+#: catalog/models.py:700
+msgid "Packing unit"
+msgstr ""
+
+#: catalog/models.py:703 core/models.py:228
+msgid "Static block"
+msgstr ""
+
+#: catalog/models.py:707 criteria/models.py:814 settings.py:87
+msgid "Weight"
+msgstr ""
+
+#: catalog/models.py:708 criteria/models.py:591 settings.py:84
+msgid "Height"
+msgstr ""
+
+#: catalog/models.py:709 criteria/models.py:633 settings.py:85
+msgid "Length"
+msgstr ""
+
+#: catalog/models.py:710 criteria/models.py:856 settings.py:86
+msgid "Width"
+msgstr ""
+
+#: catalog/models.py:713 discounts/models.py:53 manage/vouchers/forms.py:46
+#: order/models.py:73 order/models.py:165 payment/models.py:75
+#: shipping/models.py:78 voucher/models.py:129
+msgid "Tax"
+msgstr ""
+
+#: catalog/models.py:714
+msgid "Subtype"
+msgstr ""
+
+#: catalog/models.py:718
+msgid "Default variant"
+msgstr ""
+
+#: catalog/models.py:721
+#: manage/templates/manage/products/tabs/_variants.html:114
+msgid "Category variant"
+msgstr ""
+
+#: catalog/models.py:727
+msgid "Variants display type"
+msgstr ""
+
+#: catalog/models.py:735
+msgid "Active name"
+msgstr ""
+
+#: catalog/models.py:736
+msgid "Active SKU"
+msgstr ""
+
+#: catalog/models.py:737
+msgid "Active short description"
+msgstr ""
+
+#: catalog/models.py:738
+msgid "Active static bock"
+msgstr ""
+
+#: catalog/models.py:739
+msgid "Active description"
+msgstr ""
+
+#: catalog/models.py:740
+msgid "Active price"
+msgstr ""
+
+#: catalog/models.py:741
+msgid "Active for sale"
+msgstr ""
+
+#: catalog/models.py:742
+msgid "Active for sale price"
+msgstr ""
+
+#: catalog/models.py:743
+msgid "Active Images"
+msgstr ""
+
+#: catalog/models.py:744 manage/products/views.py:1280
+msgid "Active related products"
+msgstr ""
+
+#: catalog/models.py:745 manage/products/views.py:1252
+msgid "Active accessories"
+msgstr ""
+
+#: catalog/models.py:746
+msgid "Active meta title"
+msgstr ""
+
+#: catalog/models.py:747
+msgid "Active meta description"
+msgstr ""
+
+#: catalog/models.py:748
+msgid "Active meta keywords"
+msgstr ""
+
+#: catalog/models.py:749
+msgid "Active dimensions"
+msgstr ""
+
+#: catalog/models.py:751
+msgid "Product template"
+msgstr ""
+
+#: catalog/models.py:755
+msgid "Active price calculation"
+msgstr ""
+
+#: catalog/models.py:756
+msgid "Price Calculation"
+msgstr ""
+
+#: catalog/models.py:759 manage/products/forms.py:282
+#: manage/products/forms.py:365
+msgid "Active base price"
+msgstr ""
+
+#: catalog/models.py:760
+msgid "Base price unit"
+msgstr ""
+
+#: catalog/models.py:761
+msgid "Base price amount"
+msgstr ""
+
+#: catalog/models.py:764
+msgid "SKU Manufacturer"
+msgstr ""
+
+#: catalog/models.py:767
+#: manage/templates/manage/snippets/product_list_row.html:27
+msgid "Manufacturer"
+msgstr ""
+
+#: catalog/models.py:774
+msgid "Type of quantity field"
+msgstr ""
+
+#: catalog/models.py:2265
+msgid "Accessory"
+msgstr ""
+
+#: catalog/models.py:2406 catalog/models.py:2726 catalog/models.py:3078
+#: manage/templates/manage/actions/delete_action.html:19
+#: manage/templates/manage/pages/delete_page.html:19
+#: manage/templates/manage/products/tabs/_attachments.html:14
+#: manage/templates/manage/products/tabs/_attachments.html:34
+#: manage/templates/manage/products/tabs/_images.html:36
+#: manage/templates/manage/static_blocks/tabs/_files.html:15
+#: manage/templates/manage/static_blocks/tabs/_files.html:24 page/models.py:17
+#: core/models.py:94
+msgid "Title"
+msgstr ""
+
+#: catalog/models.py:2409 catalog/models.py:2543 core/models.py:96
+msgid "Group"
+msgstr ""
+
+#: catalog/models.py:2418 catalog/models.py:2857
+msgid "Unit"
+msgstr ""
+
+#: catalog/models.py:2419 manage/templates/manage/properties/property.html:45
+#: manage/templates/manage/properties/property.html:73
+msgid "Display on product"
+msgstr ""
+
+#: catalog/models.py:2420 manage/products/forms.py:132
+msgid "Local"
+msgstr ""
+
+#: catalog/models.py:2421 manage/templates/manage/properties/property.html:42
+#: manage/templates/manage/properties/property.html:70
+msgid "For Variants"
+msgstr ""
+
+#: catalog/models.py:2422 manage/templates/manage/properties/property.html:43
+#: manage/templates/manage/properties/property.html:71
+msgid "Filterable"
+msgstr ""
+
+#: catalog/models.py:2423 manage/templates/manage/properties/property.html:44
+#: manage/templates/manage/properties/property.html:72
+msgid "Configurable"
+msgstr ""
+
+#: catalog/models.py:2424 catalog/models.py:2666 customer/models.py:230
+#: discounts/models.py:52 manage/templates/manage/actions/delete_action.html:22
+#: manage/templates/manage/criteria/criteria_table.html:26
+#: manage/templates/manage/products/product_list.html:55
+#: manage/templates/manage/properties/delete_property.html:22
+#: manage/templates/manage/property_groups/tabs/_properties.html:69
+#: manage/templates/manage/property_groups/tabs/_properties.html:108
+#: payment/models.py:82
+msgid "Type"
+msgstr ""
+
+#: catalog/models.py:2426 manage/templates/manage/properties/property.html:191
+msgid "Display price"
+msgstr ""
+
+#: catalog/models.py:2427 manage/templates/manage/properties/property.html:198
+msgid "Add price"
+msgstr ""
+
+#: catalog/models.py:2429
+msgid "Google attribute"
+msgstr ""
+
+#: catalog/models.py:2435
+msgid ""
+"What the values of the property are for Google. Variants differ by it in the "
+"structured data of the product page; without it the property only names the "
+"variant."
+msgstr ""
+
+#: catalog/models.py:2441 catalog/models.py:2854
+msgid "Min"
+msgstr ""
+
+#: catalog/models.py:2442 catalog/models.py:2855
+msgid "Max"
+msgstr ""
+
+#: catalog/models.py:2443 catalog/models.py:2451
+msgid "Step"
+msgstr ""
+
+#: catalog/models.py:2444
+msgid "Decimal places"
+msgstr ""
+
+#: catalog/models.py:2446
+#: manage/templates/manage/properties/delete_property.html:25
+msgid "Required"
+msgstr ""
+
+#: catalog/models.py:2449
+msgid "Step type"
+msgstr ""
+
+#: catalog/models.py:2456 manage/products/views.py:180
+#: manage/templates/manage/base.html:103 manage/templates/manage/base.html:106
+#: manage/templates/manage/properties/property.html:11
+#: manage/templates/manage/properties/property.html:91
+#: manage/templates/manage/property_groups/delete_property_group.html:22
+#: manage/templates/manage/property_groups/property_group.html:53
+#: manage/templates/manage/property_groups/tabs/_properties.html:60
+msgid "Properties"
+msgstr ""
+
+#: catalog/models.py:2664 discounts/models.py:51
+#: manage/templates/manage/criteria/criteria_table.html:28
+#: manage/templates/manage/discounts/delete_discount.html:22
+#: manage/templates/manage/voucher/tabs/_vouchers.html:89
+#: manage/vouchers/forms.py:39
+msgid "Value"
+msgstr ""
+
+#: catalog/models.py:2665
+msgid "Value as float"
+msgstr ""
+
+#: catalog/models.py:2721 catalog/models.py:2776 criteria/models.py:102
+msgid "Content type"
+msgstr ""
+
+#: catalog/models.py:2723 catalog/models.py:2778 criteria/models.py:104
+msgid "Content id"
+msgstr ""
+
+#: catalog/models.py:2727
+msgid "Alt"
+msgstr ""
+
+#: catalog/models.py:2819
+msgid "Display files"
+msgstr ""
+
+#: catalog/models.py:2820 manage/templates/manage/base.html:112
+msgid "HTML"
+msgstr ""
+
+#: catalog/models.py:2822
+#: manage/templates/manage/static_blocks/static_block.html:83
+msgid "Files"
+msgstr ""
+
+#: catalog/models.py:3135 customer/forms.py:100 customer/forms.py:118
+#: customer/forms.py:141
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:68
+#: manage/templates/manage/orders/order.html:167
+#: manage/templates/manage/review_mails/_main.html:98
+#: manage/templates/manage/review_mails/_main.html:136
+msgid "E-mail"
+msgstr ""
+
+#: catalog/models.py:3138
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:70
+msgid "Confirmed"
+msgstr ""
+
+#: catalog/models.py:3139
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:71
+msgid "Notified"
+msgstr ""
+
+#: catalog/settings.py:10
+msgid "Integer"
+msgstr ""
+
+#: catalog/settings.py:11
+msgid "Decimal 0.1"
+msgstr ""
+
+#: catalog/settings.py:12
+msgid "Decimal 0.01"
+msgstr ""
+
+#: catalog/settings.py:19 catalog/settings.py:30 catalog/settings.py:37
+#: catalog/settings.py:44
+msgid "Standard"
+msgstr ""
+
+#: catalog/settings.py:20 manage/reviews/forms.py:33
+#: manage/templates/manage/actions/delete_action.html:28
+#: manage/templates/manage/discounts/delete_discount.html:35
+#: manage/templates/manage/pages/delete_page.html:28
+#: manage/templates/manage/payment_methods/delete_payment_method.html:25
+#: manage/templates/manage/products/delete_product.html:37
+#: manage/templates/manage/products/tabs/_data.html:257
+#: manage/templates/manage/products/tabs/_data.html:383
+#: manage/templates/manage/products/tabs/_stock.html:280
+#: manage/templates/manage/properties/delete_property.html:28
+#: manage/templates/manage/review_mails/_sent_mails_rows.html:15
+#: manage/templates/manage/shipping_methods/delete_shipping_method.html:25
+#: manage/templates/manage/static_blocks/delete_static_block.html:25
+msgid "Yes"
+msgstr ""
+
+#: catalog/settings.py:21 manage/reviews/forms.py:34
+#: manage/templates/manage/actions/delete_action.html:30
+#: manage/templates/manage/discounts/delete_discount.html:37
+#: manage/templates/manage/pages/delete_page.html:30
+#: manage/templates/manage/payment_methods/delete_payment_method.html:27
+#: manage/templates/manage/products/delete_product.html:39
+#: manage/templates/manage/products/tabs/_data.html:259
+#: manage/templates/manage/products/tabs/_data.html:385
+#: manage/templates/manage/products/tabs/_stock.html:282
+#: manage/templates/manage/properties/delete_property.html:30
+#: manage/templates/manage/shipping_methods/delete_shipping_method.html:27
+#: manage/templates/manage/static_blocks/delete_static_block.html:27
+msgid "No"
+msgstr ""
+
+#: catalog/settings.py:31 catalog/settings.py:38 catalog/settings.py:45
+msgid "Product with variants"
+msgstr ""
+
+#: catalog/settings.py:32 catalog/settings.py:39
+msgid "Variant"
+msgstr ""
+
+#: catalog/settings.py:33 catalog/settings.py:40 catalog/settings.py:46
+msgid "Configurable product"
+msgstr ""
+
+#: catalog/settings.py:54 catalog/settings.py:157
+#: manage/templates/manage/products/tabs/_variants.html:84
+msgid "Default"
+msgstr ""
+
+#: catalog/settings.py:55
+msgid "Cheapest price"
+msgstr ""
+
+#: catalog/settings.py:56
+msgid "Cheapest base price"
+msgstr ""
+
+#: catalog/settings.py:57
+msgid "Cheapest prices"
+msgstr ""
+
+#: catalog/settings.py:63
+msgid "List"
+msgstr ""
+
+#: catalog/settings.py:64
+msgid "Select"
+msgstr ""
+
+#: catalog/settings.py:81
+msgctxt "Delivery time"
+msgid "hours"
+msgstr ""
+
+#: catalog/settings.py:82
+msgctxt "Delivery time"
+msgid "days"
+msgstr ""
+
+#: catalog/settings.py:83
+msgctxt "Delivery time"
+msgid "weeks"
+msgstr ""
+
+#: catalog/settings.py:84
+msgctxt "Delivery time"
+msgid "months"
+msgstr ""
+
+#: catalog/settings.py:88
+msgctxt "Delivery time"
+msgid "hour"
+msgstr ""
+
+#: catalog/settings.py:89
+msgctxt "Delivery time"
+msgid "day"
+msgstr ""
+
+#: catalog/settings.py:90
+msgctxt "Delivery time"
+msgid "week"
+msgstr ""
+
+#: catalog/settings.py:91
+msgctxt "Delivery time"
+msgid "month"
+msgstr ""
+
+#: catalog/settings.py:104
+msgid "Float field"
+msgstr ""
+
+#: catalog/settings.py:105
+msgid "Text field"
+msgstr ""
+
+#: catalog/settings.py:106
+msgid "Select field"
+msgstr ""
+
+#: catalog/settings.py:113
+msgid "None"
+msgstr ""
+
+#: catalog/settings.py:114
+msgid "Size"
+msgstr ""
+
+#: catalog/settings.py:115
+msgid "Color"
+msgstr ""
+
+#: catalog/settings.py:116
+msgid "Material"
+msgstr ""
+
+#: catalog/settings.py:117
+msgid "Pattern"
+msgstr ""
+
+#: catalog/settings.py:125
+msgid "Automatic"
+msgstr ""
+
+#: catalog/settings.py:126
+msgid "Fixed step"
+msgstr ""
+
+#: catalog/settings.py:127
+msgid "Manual steps"
+msgstr ""
+
+#: catalog/settings.py:141
+msgid "Category with products"
+msgstr ""
+
+#: catalog/settings.py:146
+msgid "Category with subcategories"
+msgstr ""
+
+#: catalog/settings.py:170 catalog/settings.py:177
+msgid "Price ascending"
+msgstr ""
+
+#: catalog/settings.py:171 catalog/settings.py:178
+msgid "Price descending"
+msgstr ""
+
+#: catalog/settings.py:172 catalog/settings.py:179
+msgid "Name ascending"
+msgstr ""
+
+#: catalog/settings.py:173 catalog/settings.py:180
+msgid "Name descending"
+msgstr ""
+
+#: catalog/units.py:66 manage/shop/views.py:266 manage/shop/views.py:271
+msgid "Unknown unit."
+msgstr ""
+
+#: catalog/units.py:77
+#, python-format
+msgid "The unit “%(name)s” is listed twice."
+msgstr ""
+
+#: catalog/units.py:84
+#, python-format
+msgid "The unit “%(name)s” is used by %(count)d product and cannot be deleted."
+msgid_plural ""
+"The unit “%(name)s” is used by %(count)d products and cannot be deleted."
+msgstr[0] ""
+msgstr[1] ""
+
+#: catalog/units.py:114
+msgid "A unit needs a name."
+msgstr ""
+
+#: catalog/units.py:116
+#, python-format
+msgid "A unit’s name can have at most %(max)d characters."
+msgstr ""
+
+#: catalog/views.py:65 catalog/views.py:201
+msgid "The product has been changed according to your selection."
+msgstr ""
+
+#: catalog/views.py:170
+msgid "Price has been changed according to your selection."
+msgstr ""
+
+#: catalog/views.py:198 catalog/views.py:915
+msgid "The chosen combination of properties is not deliverable."
+msgstr ""
+
+#: checkout/forms.py:9
+msgid "Requested Delivery Date"
+msgstr ""
+
+#: checkout/forms.py:11
+msgid "Same as invoice"
+msgstr ""
+
+#: checkout/forms.py:12
+msgid "Same as shipping address"
+msgstr ""
+
+#: checkout/forms.py:14
+msgid "Your message to us"
+msgstr ""
+
+#: checkout/settings.py:8
+msgid "Anonymous and Authenticated"
+msgstr ""
+
+#: checkout/settings.py:9
+msgid "Anonymous only"
+msgstr ""
+
+#: checkout/settings.py:10
+msgid "Authenticated only"
+msgstr ""
+
+#: checkout/views.py:69 customer/views.py:83
+msgid "You have been logged in."
+msgstr ""
+
+#: checkout/views.py:98 customer/views.py:117
+msgid "You have been registered and logged in."
+msgstr ""
+
+#: checkout/views.py:241
+msgid "Please confirm our terms and conditions"
+msgstr ""
+
+#: checkout/views_new.py:192
+msgid "Your cart is empty, no order has been placed."
+msgstr ""
+
+#: checkout/views_new.py:208
+msgid ""
+"Your shipping or payment method has been changed, please check your order."
+msgstr ""
+
+#: checkout/views_new.py:271
+msgid ""
+"Too many invalid voucher numbers have been entered. Please try again later."
+msgstr ""
+
+#: criteria/models.py:106
+msgid "Sub type"
+msgstr ""
+
+#: criteria/models.py:109
+#: manage/templates/manage/criteria/criteria_table.html:27
+msgid "Operator"
+msgstr ""
+
+#: criteria/models.py:131 criteria/models.py:149 criteria/settings.py:16
+#: criteria/settings.py:24
+msgid "Equal to"
+msgstr ""
+
+#: criteria/models.py:132 criteria/settings.py:17
+msgid "Less than"
+msgstr ""
+
+#: criteria/models.py:133
+msgid "Less than equal to"
+msgstr ""
+
+#: criteria/models.py:134 criteria/settings.py:19
+msgid "Greater than"
+msgstr ""
+
+#: criteria/models.py:135
+msgid "Greater than equal to"
+msgstr ""
+
+#: criteria/models.py:139
+msgid "Is selected"
+msgstr ""
+
+#: criteria/models.py:140
+msgid "Is not selected"
+msgstr ""
+
+#: criteria/models.py:144 criteria/settings.py:31
+msgid "Is valid"
+msgstr ""
+
+#: criteria/models.py:145 criteria/settings.py:32
+msgid "Is not valid"
+msgstr ""
+
+#: criteria/models.py:150
+msgid "Contains"
+msgstr ""
+
+#: criteria/models.py:161
+#, python-format
+msgid "%(name)s: %(operator)s %(value)s"
+msgstr ""
+
+#: criteria/models.py:483
+msgid "CLAG"
+msgstr ""
+
+#: criteria/models.py:538 manage/shop/forms.py:123
+msgid "Countries"
+msgstr ""
+
+#: criteria/models.py:675
+msgid "Payment methods"
+msgstr ""
+
+#: criteria/models.py:742
+msgid "Shipping methods"
+msgstr ""
+
+#: criteria/settings.py:18
+msgid "Less than or equal to"
+msgstr ""
+
+#: criteria/settings.py:20
+msgid "Greater than or equal to"
+msgstr ""
+
+#: criteria/settings.py:25
+msgid "Contain"
+msgstr ""
+
+#: criteria/settings.py:29
+msgid "Is"
+msgstr ""
+
+#: criteria/settings.py:30
+msgid "Is not"
+msgstr ""
+
+#: customer/forms.py:34 customer/forms.py:78 manage/products/forms.py:325
+#: manage/products/forms.py:401
+msgid "This field is required."
+msgstr ""
+
+#: customer/forms.py:62
+msgid "Verification Number"
+msgstr ""
+
+#: customer/forms.py:113 customer/forms.py:207
+msgid "That email address is already in use."
+msgstr ""
+
+#: customer/forms.py:142
+msgid "Password"
+msgstr ""
+
+#: customer/forms.py:143
+msgid "Confirm password"
+msgstr ""
+
+#: customer/forms.py:186
+msgid "Your registration could not be processed. Please try again."
+msgstr ""
+
+#: customer/forms.py:197
+msgid "The two passwords do not match."
+msgstr ""
+
+#: customer/models.py:36
+msgid "Selected shipping method"
+msgstr ""
+
+#: customer/models.py:44
+msgid "Selected payment method"
+msgstr ""
+
+#: customer/models.py:52
+msgid "Bank account"
+msgstr ""
+
+#: customer/models.py:60
+msgid "Credit card"
+msgstr ""
+
+#: customer/models.py:81
+msgid "Selected country"
+msgstr ""
+
+#: customer/models.py:192 order/models.py:99
+msgid "Account number"
+msgstr ""
+
+#: customer/models.py:193
+msgid "Bank identification code"
+msgstr ""
+
+#: customer/models.py:194 order/models.py:101
+msgid "Bank name"
+msgstr ""
+
+#: customer/models.py:195 manage/templates/manage/orders/order.html:243
+#: order/models.py:102
+msgid "Depositor"
+msgstr ""
+
+#: customer/models.py:231
+msgid "Owner"
+msgstr ""
+
+#: customer/models.py:232
+#: manage/templates/manage/voucher/tabs/_vouchers.html:87
+msgid "Number"
+msgstr ""
+
+#: customer/models.py:233
+msgid "Expiration date month"
+msgstr ""
+
+#: customer/models.py:234
+msgid "Expiration date year"
+msgstr ""
+
+#: customer/views.py:159
+msgid "You have been logged out."
+msgstr ""
+
+#: customer/views.py:237
+msgid "Your addresses have been saved."
+msgstr ""
+
+#: customer/views.py:239
+msgid "An error has occured."
+msgstr ""
+
+#: customer/views.py:265
+msgid "Your e-mail has been changed."
+msgstr ""
+
+#: customer/views.py:282
+msgid "Your password has been changed."
+msgstr ""
+
+#: customer_tax/models.py:22
+#: manage/templates/manage/customer_taxes/delete_customer_tax.html:19
+#: manage/templates/manage/product_taxes/delete_tax.html:19 tax/models.py:18
+msgid "Rate"
+msgstr ""
+
+#: discounts/models.py:55 manage/vouchers/forms.py:54 voucher/models.py:134
+msgid "Sums up"
+msgstr ""
+
+#: discounts/models.py:55 voucher/models.py:134
+msgid "Sums up with other discounts/vouchers"
+msgstr ""
+
+#: discounts/settings.py:7
+#: manage/templates/manage/voucher/tabs/_vouchers.html:106
+#: voucher/settings.py:7
+msgid "Absolute"
+msgstr ""
+
+#: discounts/settings.py:8
+#: manage/templates/manage/voucher/tabs/_vouchers.html:108
+#: voucher/settings.py:8
+msgid "Percentage"
+msgstr ""
+
+#: mail/utils.py:45
+msgid "Your order has been sent"
+msgstr ""
+
+#: mail/utils.py:77
+msgid "Your order has been paid"
+msgstr ""
+
+#: mail/utils.py:115
+msgid "Your order has been received"
+msgstr ""
+
+#: mail/utils.py:183
+msgid "New review has been added"
+msgstr ""
+
+#: mail/utils.py:221
+#, python-format
+msgid "Thank you for your review of %(product)s"
+msgstr ""
+
+#: mail/utils.py:261
+#, python-format
+msgid "Please confirm: notification for %(product)s"
+msgstr ""
+
+#: mail/utils.py:269
+#, python-format
+msgid "You are already on the list for %(product)s"
+msgstr ""
+
+#: mail/utils.py:276
+#, python-format
+msgid "%(product)s is deliverable again"
+msgstr ""
+
+#: manage/actions/views.py:82
+msgid "Action has been saved."
+msgstr ""
+
+#: manage/actions/views.py:125
+msgid "Action has been added."
+msgstr ""
+
+#: manage/actions/views.py:147
+msgid "Action has been deleted."
+msgstr ""
+
+#: manage/back_in_stock/forms.py:9 manage/products/forms.py:134
+#: manage/reviews/forms.py:18
+#: manage/templates/manage/products/tabs/_variants.html:40
+#: manage/templates/manage/properties/property.html:40
+#: manage/templates/manage/property_groups/property_group.html:40
+msgid "All"
+msgstr ""
+
+#: manage/back_in_stock/forms.py:10
+#: manage/templates/manage/review_mails/_main.html:72
+msgid "Waiting"
+msgstr ""
+
+#: manage/back_in_stock/forms.py:11
+msgid "Unconfirmed"
+msgstr ""
+
+#: manage/back_in_stock/forms.py:12
+msgctxt "back-in-stock state"
+msgid "Notified"
+msgstr ""
+
+#: manage/back_in_stock/forms.py:20
+#: manage/templates/manage/actions/action.html:14
+#: manage/templates/manage/categories/category.html:40
+#: manage/templates/manage/criteria/base.html:67
+#: manage/templates/manage/criteria/base.html:68
+#: manage/templates/manage/delivery_times/delivery_time.html:15
+#: manage/templates/manage/discounts/discount.html:16
+#: manage/templates/manage/manufacturers/manufacturer.html:16
+#: manage/templates/manage/pages/page.html:16
+#: manage/templates/manage/products/product.html:43
+#: manage/templates/manage/products/product_list.html:23
+#: manage/templates/manage/properties/property.html:18
+#: manage/templates/manage/property_groups/property_group.html:18
+#: manage/templates/manage/static_blocks/static_block.html:16
+#: manage/templates/manage/voucher/voucher_group.html:16
+msgid "Search"
+msgstr ""
+
+#: manage/back_in_stock/forms.py:24
+msgid "Product or e-mail..."
+msgstr ""
+
+#: manage/back_in_stock/forms.py:28 manage/products/forms.py:79
+#: manage/templates/manage/orders/delete_order.html:31
+#: manage/templates/manage/products/product_list.html:59
+#: manage/templates/manage/voucher/tabs/_vouchers.html:92
+msgid "Status"
+msgstr ""
+
+#: manage/back_in_stock/views.py:80
+msgid "The notification has been deleted."
+msgstr ""
+
+#: manage/carts/forms.py:9 manage/customers/forms.py:21
+#: manage/orders/forms.py:41
+#: manage/templates/manage/voucher/tabs/_vouchers.html:90
+msgid "Start Date"
+msgstr ""
+
+#: manage/carts/forms.py:12 manage/customers/forms.py:26
+#: manage/orders/forms.py:44
+msgid "Select start date"
+msgstr ""
+
+#: manage/carts/forms.py:16 manage/customers/forms.py:32
+#: manage/orders/forms.py:49
+#: manage/templates/manage/voucher/tabs/_vouchers.html:91
+msgid "End Date"
+msgstr ""
+
+#: manage/carts/forms.py:19 manage/customers/forms.py:37
+#: manage/orders/forms.py:52
+msgid "Select end date"
+msgstr ""
+
+#: manage/carts/views.py:183
+msgid "Cart filters have been updated."
+msgstr ""
+
+#: manage/carts/views.py:205
+msgid "Cart has been deleted."
+msgstr ""
+
+#: manage/carts/views.py:221
+msgid "Cart filters have been reset."
+msgstr ""
+
+#: manage/carts/views.py:246 manage/customers/views.py:298
+#: manage/orders/views.py:265 manage/templates/manage/carts/cart.html:24
+#: manage/templates/manage/carts/cart_list.html:22
+#: manage/templates/manage/customers/customer.html:24
+#: manage/templates/manage/customers/customer_list.html:22
+#: manage/templates/manage/orders/order.html:25
+#: manage/templates/manage/orders/order_list.html:24
+msgid "Today"
+msgstr ""
+
+#: manage/carts/views.py:250 manage/customers/views.py:302
+#: manage/orders/views.py:269
+msgid "Last 7 Days"
+msgstr ""
+
+#: manage/carts/views.py:254 manage/customers/views.py:306
+#: manage/orders/views.py:273
+msgid "This Month"
+msgstr ""
+
+#: manage/carts/views.py:256 manage/customers/views.py:308
+#: manage/orders/views.py:275
+msgid "Invalid filter type."
+msgstr ""
+
+#: manage/carts/views.py:268 manage/customers/views.py:324
+#: manage/orders/views.py:289
+#, python-format
+msgid "Filter applied: %(filter_name)s"
+msgstr ""
+
+#: manage/categories/views.py:204
+msgid "Category data has been saved."
+msgstr ""
+
+#: manage/categories/views.py:225
+msgid "View data has been saved."
+msgstr ""
+
+#: manage/categories/views.py:252
+msgid "The products of the category have been saved."
+msgstr ""
+
+#: manage/categories/views.py:271
+msgid "Products of this category"
+msgstr ""
+
+#: manage/categories/views.py:273
+msgid ""
+"The products shown in this category. The shop sorts them, so they are not "
+"sorted here."
+msgstr ""
+
+#: manage/categories/views.py:298 manage/manufacturers/views.py:248
+#: manage/pages/views.py:172 manage/products/views.py:489
+#: manage/shop/views.py:195
+msgid "SEO data has been saved."
+msgstr ""
+
+#: manage/categories/views.py:324
+msgid "Category has been created."
+msgstr ""
+
+#: manage/categories/views.py:384
+msgid "Category has been deleted."
+msgstr ""
+
+#: manage/categories/views.py:476
+msgid "The categories have been sorted."
+msgstr ""
+
+#: manage/customer_taxes/views.py:121
+msgid "Customer tax has been saved."
+msgstr ""
+
+#: manage/customer_taxes/views.py:142 manage/discounts/views.py:147
+#: manage/payment_methods/views.py:147 manage/payment_methods/views.py:384
+#: manage/shipping_methods/views.py:145 manage/shipping_methods/views.py:378
+msgid "Criteria have been saved."
+msgstr ""
+
+#: manage/customer_taxes/views.py:178
+msgid "Customer tax has been created."
+msgstr ""
+
+#: manage/customer_taxes/views.py:204
+msgid "Customer tax has been deleted."
+msgstr ""
+
+#: manage/customers/forms.py:15 manage/reviews/forms.py:12
+msgid "Filter by name..."
+msgstr ""
+
+#: manage/customers/views.py:224
+msgid "Customer filters have been updated."
+msgstr ""
+
+#: manage/customers/views.py:229
+msgid "Invalid filter data provided. Please check your input."
+msgstr ""
+
+#: manage/customers/views.py:243
+msgid "Customer filters have been reset."
+msgstr ""
+
+#: manage/dashboard/services.py:413
+msgid "Good morning"
+msgstr ""
+
+#: manage/dashboard/services.py:415
+msgid "Good afternoon"
+msgstr ""
+
+#: manage/dashboard/services.py:416
+msgid "Good evening"
+msgstr ""
+
+#: manage/dashboard/services.py:428
+#, python-format
+msgid "%(count)s order to process"
+msgid_plural "%(count)s orders to process"
+msgstr[0] ""
+msgstr[1] ""
+
+#: manage/dashboard/services.py:429
+#, python-format
+msgid "%(count)s review to moderate"
+msgid_plural "%(count)s reviews to moderate"
+msgstr[0] ""
+msgstr[1] ""
+
+#: manage/dashboard/services.py:430
+#, python-format
+msgid "%(count)s rating mail is due"
+msgid_plural "%(count)s rating mails are due"
+msgstr[0] ""
+msgstr[1] ""
+
+#: manage/dashboard/services.py:434
+#, python-format
+msgid "%(count)s product is out of stock"
+msgid_plural "%(count)s products are out of stock"
+msgstr[0] ""
+msgstr[1] ""
+
+#: manage/dashboard/tiles.py:166
+msgid "Greeting"
+msgstr ""
+
+#: manage/dashboard/tiles.py:169
+msgid "Latest orders"
+msgstr ""
+
+#: manage/dashboard/tiles.py:176 manage/orders/forms.py:58
+msgid "Open orders"
+msgstr ""
+
+#: manage/dashboard/tiles.py:179
+msgid "Reviews to moderate"
+msgstr ""
+
+#: manage/dashboard/tiles.py:184 manage/products/forms.py:83
+msgid "Out of stock"
+msgstr ""
+
+#: manage/dashboard/tiles.py:187
+msgid "Due rating mails"
+msgstr ""
+
+#: manage/dashboard/tiles.py:192
+msgid "Quick links"
+msgstr ""
+
+#: manage/dashboard/tiles.py:193
+msgid "Revenue today"
+msgstr ""
+
+#: manage/dashboard/tiles.py:194
+msgid "Revenue this month"
+msgstr ""
+
+#: manage/dashboard/tiles.py:195
+msgid "Revenue this year"
+msgstr ""
+
+#: manage/dashboard/tiles.py:198
+msgid "Average order value this year"
+msgstr ""
+
+#: manage/dashboard/tiles.py:205
+msgid "Revenue per day against the previous year"
+msgstr ""
+
+#: manage/dashboard/tiles.py:214
+msgid "Revenue per month against the previous year"
+msgstr ""
+
+#: manage/dashboard/tiles.py:223
+msgid "New customers of the last 30 days"
+msgstr ""
+
+#: manage/dashboard/tiles.py:229
+msgid "Top products of the last 30 days"
+msgstr ""
+
+#: manage/dashboard/tiles.py:237
+msgid "Latest reviews"
+msgstr ""
+
+#: manage/dashboard/tiles.py:245
+msgid "Shelf warmers: not sold for 90 days"
+msgstr ""
+
+#: manage/dashboard/tiles.py:253
+msgid "Orders per day against the previous year"
+msgstr ""
+
+#: manage/dashboard/tiles.py:259 manage/products/forms.py:83
+msgid "Low stock"
+msgstr ""
+
+#: manage/dashboard/tiles.py:262
+msgid "Waiting for products"
+msgstr ""
+
+#: manage/dashboard/weather.py:40
+msgid "Clear sky"
+msgstr ""
+
+#: manage/dashboard/weather.py:41
+msgid "Partly cloudy"
+msgstr ""
+
+#: manage/dashboard/weather.py:42
+msgid "Overcast"
+msgstr ""
+
+#: manage/dashboard/weather.py:43
+msgid "Fog"
+msgstr ""
+
+#: manage/dashboard/weather.py:44
+msgid "Drizzle"
+msgstr ""
+
+#: manage/dashboard/weather.py:45
+msgid "Rain"
+msgstr ""
+
+#: manage/dashboard/weather.py:46
+msgid "Snow"
+msgstr ""
+
+#: manage/dashboard/weather.py:47
+msgid "Rain showers"
+msgstr ""
+
+#: manage/dashboard/weather.py:48
+msgid "Snow showers"
+msgstr ""
+
+#: manage/dashboard/weather.py:49
+msgid "Thunderstorm"
+msgstr ""
+
+#: manage/delivery_times/views.py:106
+msgid "Delivery time has been saved."
+msgstr ""
+
+#: manage/delivery_times/views.py:145
+msgid "Delivery time has been added."
+msgstr ""
+
+#: manage/delivery_times/views.py:167
+msgid "Delivery time has been deleted."
+msgstr ""
+
+#: manage/discounts/views.py:126
+msgid "Discount has been saved."
+msgstr ""
+
+#: manage/discounts/views.py:193
+msgid "The products of the discount have been saved."
+msgstr ""
+
+#: manage/discounts/views.py:212
+msgid "Products of this discount"
+msgstr ""
+
+#: manage/discounts/views.py:217
+msgid "Without products the discount applies to the whole cart."
+msgstr ""
+
+#: manage/discounts/views.py:235
+msgid "Discount has been created."
+msgstr ""
+
+#: manage/discounts/views.py:261
+msgid "Discount has been deleted."
+msgstr ""
+
+#: manage/images/views.py:108
+msgid "Image not found"
+msgstr ""
+
+#: manage/images/views.py:116
+msgid "Image Preview"
+msgstr ""
+
+#: manage/images/views.py:116
+msgid "Error"
+msgstr ""
+
+#: manage/images/views.py:162
+#, python-format
+msgid "%(count)d image has been successfully deleted."
+msgid_plural "%(count)d images have been successfully deleted."
+msgstr[0] ""
+msgstr[1] ""
+
+#: manage/images/views.py:169
+msgid "No images were selected for deletion."
+msgstr ""
+
+#: manage/images/views.py:196
+msgid "The image could not be saved."
+msgstr ""
+
+#: manage/manufacturers/views.py:144
+msgid "Manufacturer data has been saved."
+msgstr ""
+
+#: manage/manufacturers/views.py:173
+msgid "The products of the manufacturer have been saved."
+msgstr ""
+
+#: manage/manufacturers/views.py:198
+msgid "Products of this manufacturer"
+msgstr ""
+
+#: manage/manufacturers/views.py:274
+msgid "Manufacturer has been created."
+msgstr ""
+
+#: manage/manufacturers/views.py:298
+msgid "Manufacturer has been deleted."
+msgstr ""
+
+#: manage/models.py:19 manage/templates/manage/dashboard/tiles.html:26
+msgid "Tiles"
+msgstr ""
+
+#: manage/models.py:20
+msgid "Low stock threshold"
+msgstr ""
+
+#: manage/models.py:23 manage/models.py:24
+msgid "Dashboard settings"
+msgstr ""
+
+#: manage/orders/forms.py:20
+msgid "Customer Name"
+msgstr ""
+
+#: manage/orders/forms.py:23
+msgid "Customer name"
+msgstr ""
+
+#: manage/orders/forms.py:27
+msgid "Order State"
+msgstr ""
+
+#: manage/orders/forms.py:34 manage/templates/manage/orders/order.html:233
+#: order/models.py:94 settings.py:89
+msgid "Payment Method"
+msgstr ""
+
+#: manage/orders/forms.py:58
+msgid "All States"
+msgstr ""
+
+#: manage/orders/forms.py:61
+msgid "All Payment Methods"
+msgstr ""
+
+#: manage/orders/views.py:221
+msgid "Order filters have been updated."
+msgstr ""
+
+#: manage/orders/views.py:226
+msgid "Invalid filter input. Please check the date fields."
+msgstr ""
+
+#: manage/orders/views.py:240
+msgid "Order filters have been reset."
+msgstr ""
+
+#: manage/orders/views.py:315
+msgid "Order has been deleted."
+msgstr ""
+
+#: manage/orders/views.py:344
+msgid "Order has been sent."
+msgstr ""
+
+#: manage/orders/views.py:365
+msgid "Invalid state selected."
+msgstr ""
+
+#: manage/orders/views.py:377
+msgid "Order state has been changed"
+msgstr ""
+
+#: manage/pages/views.py:151
+msgid "Page has been saved."
+msgstr ""
+
+#: manage/pages/views.py:210
+msgid "Page has been created."
+msgstr ""
+
+#: manage/pages/views.py:239
+msgid "Page has been deleted."
+msgstr ""
+
+#: manage/payment_methods/views.py:121
+msgid "Payment method has been saved."
+msgstr ""
+
+#: manage/payment_methods/views.py:199 manage/shipping_methods/views.py:195
+msgid "Invalid price value"
+msgstr ""
+
+#: manage/payment_methods/views.py:203 manage/shipping_methods/views.py:199
+msgid "Price cannot be negative"
+msgstr ""
+
+#: manage/payment_methods/views.py:212 manage/shipping_methods/views.py:208
+msgid "Price has been added"
+msgstr ""
+
+#: manage/payment_methods/views.py:222 manage/shipping_methods/views.py:218
+msgid "Prices have been deleted"
+msgstr ""
+
+#: manage/payment_methods/views.py:237 manage/shipping_methods/views.py:233
+msgid "Prices have been updated"
+msgstr ""
+
+#: manage/payment_methods/views.py:265 manage/shipping_methods/views.py:261
+msgid "No action specified"
+msgstr ""
+
+#: manage/payment_methods/views.py:306
+msgid "Payment method has been created."
+msgstr ""
+
+#: manage/payment_methods/views.py:332
+msgid "Payment method has been deleted."
+msgstr ""
+
+#: manage/portlets/views.py:345
+msgid "Portlets have been saved."
+msgstr ""
+
+#: manage/product_taxes/views.py:70
+msgid "Tax has been saved."
+msgstr ""
+
+#: manage/product_taxes/views.py:109
+msgid "Tax has been added."
+msgstr ""
+
+#: manage/product_taxes/views.py:131
+msgid "Tax has been deleted."
+msgstr ""
+
+#: manage/products/forms.py:51 order/models.py:174
+msgid "Product name"
+msgstr ""
+
+#: manage/products/forms.py:61 other_translations.py:9
+msgid "All Producttypes"
+msgstr ""
+
+#: manage/products/forms.py:63
+msgid "Product Type"
+msgstr ""
+
+#: manage/products/forms.py:69 shipping/models.py:84
+msgid "Price Calculator"
+msgstr ""
+
+#: manage/products/forms.py:74
+msgid "All Status"
+msgstr ""
+
+#: manage/products/forms.py:76 manage/reviews/forms.py:20
+#: manage/templates/manage/products/_product_rows.html:58 voucher/models.py:32
+msgid "Inactive"
+msgstr ""
+
+#: manage/products/forms.py:83
+msgid "All stock"
+msgstr ""
+
+#: manage/products/forms.py:85 manage/products/views.py:183
+#: manage/templates/manage/products/product_list.html:58
+msgid "Stock"
+msgstr ""
+
+#: manage/products/forms.py:95 other_translations.py:8
+msgid "All Calculators"
+msgstr ""
+
+#: manage/products/forms.py:289
+msgctxt "Product"
+msgid "Type"
+msgstr ""
+
+#: manage/products/forms.py:407
+msgid "Page"
+msgstr ""
+
+#: manage/products/forms.py:490
+msgid "Meta Title"
+msgstr ""
+
+#: manage/products/forms.py:499
+msgid "Meta Keywords"
+msgstr ""
+
+#: manage/products/forms.py:508
+msgid "Meta Description"
+msgstr ""
+
+#: manage/products/views.py:168
+msgid "Product has been added."
+msgstr ""
+
+#: manage/products/views.py:175 manage/templates/manage/actions/action.html:82
+#: manage/templates/manage/customer_taxes/customer_tax.html:60
+#: manage/templates/manage/delivery_times/delivery_time.html:76
+#: manage/templates/manage/discounts/discount.html:74
+#: manage/templates/manage/payment_methods/payment_method.html:60
+#: manage/templates/manage/product_taxes/tax.html:64
+#: manage/templates/manage/shipping_methods/shipping_method.html:60
+#: manage/templates/manage/static_blocks/static_block.html:83
+#: manage/templates/manage/voucher/voucher_group.html:75
+msgid "Data"
+msgstr ""
+
+#: manage/products/views.py:178
+msgid "Attachments"
+msgstr ""
+
+#: manage/products/views.py:179
+#: manage/templates/manage/products/_sidebar_product.html:21
+msgid "Variants"
+msgstr ""
+
+#: manage/products/views.py:181 manage/products/views.py:1253
+msgid "Accessories"
+msgstr ""
+
+#: manage/products/views.py:184 manage/templates/manage/seo/seo.html:3
+#: page/admin.py:19
+msgid "SEO"
+msgstr ""
+
+#: manage/products/views.py:185
+msgid "Portlets"
+msgstr ""
+
+#: manage/products/views.py:395
+msgid "Product data has been saved."
+msgstr ""
+
+#: manage/products/views.py:425 manage/products/views.py:1717
+msgid "Product has been deleted."
+msgstr ""
+
+#: manage/products/views.py:470
+msgid "Product stock data has been saved."
+msgstr ""
+
+#: manage/products/views.py:568
+msgid "Categories have been saved."
+msgstr ""
+
+#: manage/products/views.py:593
+msgid "Active images has been updated."
+msgstr ""
+
+#: manage/products/views.py:607
+msgid "Images have been added."
+msgstr ""
+
+#: manage/products/views.py:613
+msgid "Images have been updated."
+msgstr ""
+
+#: manage/products/views.py:615 manage/products/views.py:648
+#: manage/static_blocks/views.py:172
+msgid "Deleting files must be confirmed. Nothing has been saved."
+msgstr ""
+
+#: manage/products/views.py:639
+msgid "Attachments have been added."
+msgstr ""
+
+#: manage/products/views.py:646
+msgid "Attachment has been updated."
+msgstr ""
+
+#: manage/products/views.py:819
+msgid "Property groups have been updated."
+msgstr ""
+
+#: manage/products/views.py:834
+msgid "Invalid option."
+msgstr ""
+
+#: manage/products/views.py:873
+msgid "No variants have been added."
+msgstr ""
+
+#: manage/products/views.py:903
+msgid "Removing must be confirmed. Nothing has been saved."
+msgstr ""
+
+#: manage/products/views.py:1105
+msgid "Variants have been saved."
+msgstr ""
+
+#: manage/products/views.py:1255
+msgid ""
+"Accessories are products that can be purchased together with this product."
+msgstr ""
+
+#: manage/products/views.py:1256
+msgid "Accessories have been updated."
+msgstr ""
+
+#: manage/products/views.py:1281 portlet/templatetags/lfs_portlets_tags.py:93
+msgid "Related Products"
+msgstr ""
+
+#: manage/products/views.py:1283
+msgid "Related products are shown to customers who view this product."
+msgstr ""
+
+#: manage/products/views.py:1284
+msgid "Related products have been updated."
+msgstr ""
+
+#: manage/products/views.py:1514
+msgid "Default values"
+msgstr ""
+
+#: manage/products/views.py:1515
+msgid "Filter values"
+msgstr ""
+
+#: manage/products/views.py:1516
+msgid "Displayed values"
+msgstr ""
+
+#: manage/products/views.py:1584
+msgid "Removing a property group must be confirmed. Nothing has been saved."
+msgstr ""
+
+#: manage/products/views.py:1597
+msgid "Properties have been updated."
+msgstr ""
+
+#: manage/products/views.py:1779
+msgid "Invalid filter data."
+msgstr ""
+
+#: manage/properties/views.py:187
+msgid "Property has been saved."
+msgstr ""
+
+#: manage/properties/views.py:204
+msgid "Property has been created."
+msgstr ""
+
+#: manage/properties/views.py:243
+msgid "Property has been deleted."
+msgstr ""
+
+#: manage/properties/views.py:310
+msgid "The price of an option must be a number."
+msgstr ""
+
+#: manage/properties/views.py:323 manage/properties/views.py:327
+msgid "Unknown option."
+msgstr ""
+
+#: manage/properties/views.py:329
+msgid "Removing options must be confirmed. Nothing has been saved."
+msgstr ""
+
+#: manage/properties/views.py:339 manage/properties/views.py:344
+msgid "An option needs a name."
+msgstr ""
+
+#: manage/properties/views.py:420
+msgid "The property groups of the property have been saved."
+msgstr ""
+
+#: manage/property_groups/views.py:172
+msgid "Property group has been saved."
+msgstr ""
+
+#: manage/property_groups/views.py:204
+msgid "The products of the property group have been saved."
+msgstr ""
+
+#: manage/property_groups/views.py:221
+msgid "Products of this property group"
+msgstr ""
+
+#: manage/property_groups/views.py:252
+msgid "The properties of the property group have been saved."
+msgstr ""
+
+#: manage/property_groups/views.py:373
+msgid "Property group has been created."
+msgstr ""
+
+#: manage/property_groups/views.py:407
+msgid "Property group has been deleted."
+msgstr ""
+
+#: manage/property_groups/views.py:428
+msgid "The Property groups have been sorted."
+msgstr ""
+
+#: manage/review_mails/services.py:110
+msgid "Please rate your products on "
+msgstr ""
+
+#: manage/review_mails/views.py:101
+#, python-brace-format
+msgid ""
+"Test mails sent to shop notification emails. {failed} could not be sent."
+msgstr ""
+
+#: manage/review_mails/views.py:105
+msgid "Test mails sent to shop notification emails."
+msgstr ""
+
+#: manage/review_mails/views.py:107
+#, python-brace-format
+msgid ""
+"Rating mails sent to {sent} customers. {failed} could not be sent and stay "
+"due."
+msgstr ""
+
+#: manage/review_mails/views.py:111
+#, python-brace-format
+msgid "Rating mails sent to {} customers."
+msgstr ""
+
+#: manage/reviews/views.py:187
+msgid "Review filters have been applied"
+msgstr ""
+
+#: manage/reviews/views.py:193
+msgid "Invalid filter data"
+msgstr ""
+
+#: manage/reviews/views.py:216
+msgid "Review filters have been reset"
+msgstr ""
+
+#: manage/reviews/views.py:277
+msgid "Review has been deleted"
+msgstr ""
+
+#: manage/reviews/views.py:321
+msgid "Review state has been updated"
+msgstr ""
+
+#: manage/reviews/views.py:323
+msgid "Review not found"
+msgstr ""
+
+#: manage/reviews/views.py:330
+msgid "Invalid state data"
+msgstr ""
+
+#: manage/shipping_methods/views.py:124
+msgid "Shipping method has been saved."
+msgstr ""
+
+#: manage/shipping_methods/views.py:300
+msgid "Shipping method has been created."
+msgstr ""
+
+#: manage/shipping_methods/views.py:326
+msgid "Shipping method has been deleted."
+msgstr ""
+
+#: manage/shop/forms.py:34 manage/shop/forms.py:116
+#: manage/templates/manage/products/tabs/_data.html:9
+msgid "General"
+msgstr ""
+
+#: manage/shop/forms.py:41
+msgid "E-Mails"
+msgstr ""
+
+#: manage/shop/forms.py:47
+msgid "Checkout"
+msgstr ""
+
+#: manage/shop/forms.py:53
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:35
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:57
+#: manage/templates/manage/base.html:140 core/models.py:290
+msgid "Back-in-stock notifications"
+msgstr ""
+
+#: manage/shop/forms.py:59
+msgid "Rating mails"
+msgstr ""
+
+#: manage/shop/forms.py:67
+msgid "Google"
+msgstr ""
+
+#: manage/shop/forms.py:74 manage/templates/manage/products/tabs/_data.html:444
+#: page/admin.py:18
+msgid "Content"
+msgstr ""
+
+#: manage/shop/forms.py:130
+msgid "Returns"
+msgstr ""
+
+#: manage/shop/views.py:107
+msgid "Shop data has been saved."
+msgstr ""
+
+#: manage/shop/views.py:132
+msgid "Shop default values have been saved."
+msgstr ""
+
+#: manage/shop/views.py:167
+msgid "Order numbers have been saved."
+msgstr ""
+
+#: manage/shop/views.py:169
+msgid "Please correct the indicated errors."
+msgstr ""
+
+#: manage/shop/views.py:252
+msgid "Units have been saved."
+msgstr ""
+
+#: manage/static_blocks/forms.py:48
+#: manage/templates/manage/static_blocks/preview.html:3
+#: manage/templates/manage/static_blocks/static_block.html:73
+msgid "Preview Static Block"
+msgstr ""
+
+#: manage/static_blocks/forms.py:49
+msgid "Edit static block"
+msgstr ""
+
+#: manage/static_blocks/forms.py:66
+msgid "Save first to edit this block"
+msgstr ""
+
+#: manage/static_blocks/forms.py:93
+msgid "No static block"
+msgstr ""
+
+#: manage/static_blocks/forms.py:118
+msgid "Start page"
+msgstr ""
+
+#: manage/static_blocks/forms.py:128
+msgid "Also used in:"
+msgstr ""
+
+#: manage/static_blocks/forms.py:131
+#, python-format
+msgid "and %(count)s more"
+msgstr ""
+
+#: manage/static_blocks/views.py:119
+msgid "Static block has been saved."
+msgstr ""
+
+#: manage/static_blocks/views.py:164
+msgid "Files have been uploaded successfully."
+msgstr ""
+
+#: manage/static_blocks/views.py:170
+msgid "Files have been updated successfully."
+msgstr ""
+
+#: manage/static_blocks/views.py:201
+msgid "Static block has been created."
+msgstr ""
+
+#: manage/static_blocks/views.py:225
+msgid "Static block has been deleted."
+msgstr ""
+
+#: manage/templates/manage/_back_to_product.html:6
+#, python-format
+msgid "Back to %(name)s"
+msgstr ""
+
+#: manage/templates/manage/actions/action.html:9
+#: manage/templates/manage/actions/action.html:47
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:72
+#: manage/templates/manage/base.html:80
+#: manage/templates/manage/carts/cart_list.html:90
+#: manage/templates/manage/categories/category.html:76
+#: manage/templates/manage/criteria/criteria_table.html:29
+#: manage/templates/manage/customers/customer_list.html:126
+#: manage/templates/manage/customers/tabs/_data.html:132
+#: manage/templates/manage/orders/order_list.html:114
+#: manage/templates/manage/products/product_list.html:60
+#: manage/templates/manage/products/tabs/_attachments.html:16
+#: manage/templates/manage/reviews/review_list.html:107
+#: manage/templates/manage/shop/tabs/_units.html:25
+#: manage/templates/manage/static_blocks/tabs/_files.html:16
+msgid "Actions"
+msgstr ""
+
+#: manage/templates/manage/actions/action.html:59
+msgid "Add action"
+msgstr ""
+
+#: manage/templates/manage/actions/action.html:69
+msgid "Delete action"
+msgstr ""
+
+#: manage/templates/manage/actions/action.html:75
+#: manage/templates/manage/delivery_times/delivery_time.html:69
+#: manage/templates/manage/information/environment.html:15
+#: manage/templates/manage/product_taxes/tax.html:57
+#: manage/templates/manage/tools/tools.html:20
+msgid "View Shop"
+msgstr ""
+
+#: manage/templates/manage/actions/add_action.html:4
+#: manage/templates/manage/actions/add_action.html:15
+msgid "Add Action"
+msgstr ""
+
+#: manage/templates/manage/actions/add_action.html:19
+#: manage/templates/manage/actions/delete_action.html:45
+#: manage/templates/manage/back_in_stock/delete_back_in_stock.html:20
+#: manage/templates/manage/carts/delete_cart.html:59
+#: manage/templates/manage/categories/add_category.html:29
+#: manage/templates/manage/categories/delete_category.html:57
+#: manage/templates/manage/criteria/criteria_modal.html:17
+#: manage/templates/manage/customer_taxes/add_customer_tax.html:19
+#: manage/templates/manage/customer_taxes/delete_customer_tax.html:36
+#: manage/templates/manage/dashboard/dashboard.html:31
+#: manage/templates/manage/delivery_times/add_delivery_time.html:19
+#: manage/templates/manage/delivery_times/delete_delivery_time.html:39
+#: manage/templates/manage/discounts/add_discount.html:19
+#: manage/templates/manage/discounts/delete_discount.html:52
+#: manage/templates/manage/images/delete_images_confirm.html:45
+#: manage/templates/manage/manufacturers/add_manufacturer.html:19
+#: manage/templates/manage/manufacturers/delete_manufacturer.html:46
+#: manage/templates/manage/manufacturers/move_products.html:24
+#: manage/templates/manage/orders/delete_order.html:45
+#: manage/templates/manage/orders/send_order.html:22
+#: manage/templates/manage/pages/add_page.html:19
+#: manage/templates/manage/pages/delete_page.html:45
+#: manage/templates/manage/payment_methods/add_payment_method.html:19
+#: manage/templates/manage/payment_methods/delete_payment_method.html:42
+#: manage/templates/manage/portlets/portlet_add.html:38
+#: manage/templates/manage/portlets/portlet_edit.html:25
+#: manage/templates/manage/portlets/remove_portlets.html:21
+#: manage/templates/manage/product_taxes/add_tax.html:19
+#: manage/templates/manage/product_taxes/delete_tax.html:41
+#: manage/templates/manage/products/add_product.html:22
+#: manage/templates/manage/products/change_type.html:18
+#: manage/templates/manage/products/delete_product.html:54
+#: manage/templates/manage/products/remove_property_group.html:28
+#: manage/templates/manage/products/tabs/_variants.html:151
+#: manage/templates/manage/properties/add_property.html:19
+#: manage/templates/manage/properties/delete_property.html:45
+#: manage/templates/manage/property_groups/add_property_group.html:12
+#: manage/templates/manage/property_groups/delete_property_group.html:36
+#: manage/templates/manage/property_groups/remove_confirm.html:72
+#: manage/templates/manage/reviews/delete_review.html:47
+#: manage/templates/manage/shipping_methods/add_shipping_method.html:19
+#: manage/templates/manage/shipping_methods/delete_shipping_method.html:46
+#: manage/templates/manage/snippets/save_pill.html:13
+#: manage/templates/manage/snippets/sortable_items_confirm.html:20
+#: manage/templates/manage/static_blocks/add_static_block.html:19
+#: manage/templates/manage/static_blocks/delete_static_block.html:42
+#: manage/templates/manage/voucher/add_voucher_group.html:12
+#: manage/templates/manage/voucher/delete_voucher_group.html:41
+#: manage/templates/manage/voucher/delete_vouchers.html:27
+msgid "Cancel"
+msgstr ""
+
+#: manage/templates/manage/actions/delete_action.html:4
+#: manage/templates/manage/actions/delete_action.html:41
+msgid "Delete Action"
+msgstr ""
+
+#: manage/templates/manage/actions/delete_action.html:9
+msgid "Are you sure you want to delete this action?"
+msgstr ""
+
+#: manage/templates/manage/actions/delete_action.html:14
+msgid "Action Details"
+msgstr ""
+
+#: manage/templates/manage/actions/delete_action.html:16
+#: manage/templates/manage/carts/cart.html:101
+#: manage/templates/manage/carts/delete_cart.html:16
+#: manage/templates/manage/categories/delete_category.html:16
+#: manage/templates/manage/customer_taxes/delete_customer_tax.html:16
+#: manage/templates/manage/customers/customer_list.html:94
+#: manage/templates/manage/delivery_times/delete_delivery_time.html:16
+#: manage/templates/manage/discounts/delete_discount.html:16
+#: manage/templates/manage/manufacturers/delete_manufacturer.html:16
+#: manage/templates/manage/pages/delete_page.html:16
+#: manage/templates/manage/payment_methods/delete_payment_method.html:16
+#: manage/templates/manage/product_taxes/delete_tax.html:16
+#: manage/templates/manage/products/delete_product.html:16
+#: manage/templates/manage/properties/delete_property.html:16
+#: manage/templates/manage/property_groups/delete_property_group.html:16
+#: manage/templates/manage/review_mails/_main.html:17
+#: manage/templates/manage/reviews/delete_review.html:16
+#: manage/templates/manage/reviews/review_list.html:68
+#: manage/templates/manage/shipping_methods/delete_shipping_method.html:16
+#: manage/templates/manage/static_blocks/delete_static_block.html:16
+#: manage/templates/manage/voucher/delete_voucher_group.html:16
+msgid "ID"
+msgstr ""
+
+#: manage/templates/manage/actions/no_actions.html:13
+msgid "No Actions"
+msgstr ""
+
+#: manage/templates/manage/actions/no_actions.html:15
+msgid ""
+"You haven't created any actions yet. Actions allow you to define custom "
+"behaviors and workflows for your store."
+msgstr ""
+
+#: manage/templates/manage/actions/no_actions.html:23
+msgid "Create Your First Action"
+msgstr ""
+
+#: manage/templates/manage/back_in_stock/_back_in_stock_rows.html:14
+msgid "Not confirmed"
+msgstr ""
+
+#: manage/templates/manage/back_in_stock/_back_in_stock_rows.html:23
+#: manage/templates/manage/back_in_stock/_back_in_stock_rows.html:24
+#: manage/templates/manage/back_in_stock/delete_back_in_stock.html:16
+#: manage/templates/manage/voucher/delete_vouchers.html:23
+msgid "Delete"
+msgstr ""
+
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:13
+#: manage/templates/manage/carts/cart.html:16
+#: manage/templates/manage/carts/cart_list.html:14
+#: manage/templates/manage/customers/customer.html:16
+#: manage/templates/manage/customers/customer_list.html:14
+#: manage/templates/manage/orders/order.html:17
+#: manage/templates/manage/orders/order_list.html:16
+#: manage/templates/manage/products/product.html:16
+#: manage/templates/manage/products/product_list.html:14
+#: manage/templates/manage/reviews/review.html:16
+#: manage/templates/manage/reviews/review_list.html:13
+msgid "Filter"
+msgstr ""
+
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:23
+#: manage/templates/manage/carts/cart.html:57
+#: manage/templates/manage/carts/cart_list.html:55
+#: manage/templates/manage/customers/customer.html:66
+#: manage/templates/manage/customers/customer_list.html:63
+#: manage/templates/manage/orders/order.html:84
+#: manage/templates/manage/orders/order_list.html:81
+#: manage/templates/manage/portlets/portlet_add.html:41
+#: manage/templates/manage/portlets/portlet_edit.html:28
+#: manage/templates/manage/products/product.html:27
+#: manage/templates/manage/reviews/review.html:40
+#: manage/templates/manage/reviews/review_list.html:37
+msgid "Apply"
+msgstr ""
+
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:26
+#: manage/templates/manage/carts/cart.html:60
+#: manage/templates/manage/carts/cart_list.html:58
+#: manage/templates/manage/customers/customer.html:69
+#: manage/templates/manage/customers/customer_list.html:66
+#: manage/templates/manage/orders/order.html:87
+#: manage/templates/manage/orders/order_list.html:84
+#: manage/templates/manage/products/product.html:32
+#: manage/templates/manage/products/product_list.html:26
+#: manage/templates/manage/reviews/review.html:43
+#: manage/templates/manage/reviews/review_list.html:40
+msgid "Reset"
+msgstr ""
+
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:40
+msgid "On"
+msgstr ""
+
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:40
+msgid "Products that are not deliverable show the form."
+msgstr ""
+
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:42
+msgid "Off"
+msgstr ""
+
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:42
+msgid "Products show no form and no mail goes out."
+msgstr ""
+
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:46
+msgid "Shop settings"
+msgstr ""
+
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:87
+msgid "No notification matches the filter."
+msgstr ""
+
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:89
+#: manage/templates/manage/dashboard/tiles/back_in_stock.html:19
+msgid "No customer waits for a product."
+msgstr ""
+
+#: manage/templates/manage/back_in_stock/back_in_stock_list.html:90
+msgid ""
+"Customers who ask to be notified when a product is deliverable again appear "
+"here."
+msgstr ""
+
+#: manage/templates/manage/back_in_stock/delete_back_in_stock.html:4
+msgid "Delete notification"
+msgstr ""
+
+#: manage/templates/manage/back_in_stock/delete_back_in_stock.html:9
+#, python-format
+msgid ""
+"Delete the notification of %(email)s for %(name)s? The customer will not be "
+"told when the product is deliverable again."
+msgstr ""
+
+#: manage/templates/manage/base.html:64
+msgid "Go to shop"
+msgstr ""
+
+#: manage/templates/manage/base.html:64 manage/templates/manage/base.html:158
+msgid "opens in a new tab"
+msgstr ""
+
+#: manage/templates/manage/base.html:67
+msgid "Toggle navigation"
+msgstr ""
+
+#: manage/templates/manage/base.html:73
+#: manage/templates/manage/dashboard/dashboard.html:4
+#: manage/templates/manage/dashboard/tiles.html:7
+msgid "Dashboard"
+msgstr ""
+
+#: manage/templates/manage/base.html:77
+msgid "Shop"
+msgstr ""
+
+#: manage/templates/manage/base.html:81
+#: manage/templates/manage/delivery_times/delivery_time.html:10
+#: manage/templates/manage/delivery_times/delivery_time.html:44
+msgid "Delivery Times"
+msgstr ""
+
+#: manage/templates/manage/base.html:82
+#: manage/templates/manage/manufacturers/manufacturer.html:11
+#: manage/templates/manage/manufacturers/manufacturer.html:43
+#: manage/templates/manage/manufacturers/no_manufacturers.html:14
+#: core/templatetags/lfs_tags.py:224 core/templatetags/lfs_tags.py:251
+msgid "Manufacturers"
+msgstr ""
+
+#: manage/templates/manage/base.html:83
+#: manage/templates/manage/payment_methods/payment_method.html:11
+msgid "Payment Methods"
+msgstr ""
+
+#: manage/templates/manage/base.html:84
+msgid "Preferences"
+msgstr ""
+
+#: manage/templates/manage/base.html:85
+#: manage/templates/manage/shipping_methods/no_shipping_methods.html:15
+#: manage/templates/manage/shipping_methods/shipping_method.html:11
+msgid "Shipping Methods"
+msgstr ""
+
+#: manage/templates/manage/base.html:86
+#: manage/templates/manage/product_taxes/tax.html:10
+#: manage/templates/manage/product_taxes/tax.html:32
+msgid "Product Taxes"
+msgstr ""
+
+#: manage/templates/manage/base.html:87
+#: manage/templates/manage/customer_taxes/customer_tax.html:11
+#: manage/templates/manage/customer_taxes/customer_tax.html:30
+msgid "Customer Taxes"
+msgstr ""
+
+#: manage/templates/manage/base.html:93
+msgid "Catalog"
+msgstr ""
+
+#: manage/templates/manage/base.html:98
+msgid "Products Overview"
+msgstr ""
+
+#: manage/templates/manage/base.html:107
+#: manage/templates/manage/properties/tabs/_property_groups.html:33
+#: manage/templates/manage/property_groups/property_group.html:11
+#: manage/templates/manage/property_groups/property_group.html:70
+msgid "Property Groups"
+msgstr ""
+
+#: manage/templates/manage/base.html:115
+#: manage/templates/manage/pages/page.html:11
+#: manage/templates/manage/pages/page.html:47
+msgid "Pages"
+msgstr ""
+
+#: manage/templates/manage/base.html:116
+#: manage/templates/manage/static_blocks/static_block.html:11
+msgid "Static blocks"
+msgstr ""
+
+#: manage/templates/manage/base.html:121 manage/templates/manage/base.html:125
+#: manage/templates/manage/customers/customer.html:10
+#: manage/templates/manage/customers/customer.html:86
+#: manage/templates/manage/customers/customer_list.html:82
+msgid "Customers"
+msgstr ""
+
+#: manage/templates/manage/base.html:124
+#: manage/templates/manage/carts/cart.html:10
+#: manage/templates/manage/carts/cart.html:77
+#: manage/templates/manage/carts/cart_list.html:74
+msgid "Carts"
+msgstr ""
+
+#: manage/templates/manage/base.html:126
+#: manage/templates/manage/customers/customer_list.html:116
+#: manage/templates/manage/customers/tabs/_data.html:120
+#: manage/templates/manage/dashboard/tiles/orders_per_day.html:51
+#: manage/templates/manage/dashboard/tiles/quick_links.html:9
+#: manage/templates/manage/orders/order.html:11
+#: manage/templates/manage/orders/order.html:104
+#: manage/templates/manage/orders/order_list.html:100
+msgid "Orders"
+msgstr ""
+
+#: manage/templates/manage/base.html:127
+#: manage/templates/manage/reviews/review.html:10
+#: manage/templates/manage/reviews/review.html:60
+#: manage/templates/manage/reviews/review_list.html:56
+msgid "Reviews"
+msgstr ""
+
+#: manage/templates/manage/base.html:132
+msgid "Marketing"
+msgstr ""
+
+#: manage/templates/manage/base.html:135
+#: manage/templates/manage/featured/featured.html:10
+msgid "Featured"
+msgstr ""
+
+#: manage/templates/manage/base.html:136
+#: portlet/templatetags/lfs_portlets_tags.py:105
+msgid "Topseller"
+msgstr ""
+
+#: manage/templates/manage/base.html:137
+#: manage/templates/manage/voucher/delete_voucher_group.html:22
+#: manage/templates/manage/voucher/voucher_group.html:75
+msgid "Vouchers"
+msgstr ""
+
+#: manage/templates/manage/base.html:138
+#: manage/templates/manage/discounts/discount.html:11
+#: manage/templates/manage/discounts/discount.html:44
+msgid "Discounts"
+msgstr ""
+
+#: manage/templates/manage/base.html:139
+msgid "Rating Mails"
+msgstr ""
+
+#: manage/templates/manage/base.html:145
+msgid "Utils"
+msgstr ""
+
+#: manage/templates/manage/base.html:148
+msgid "Miscellaneous"
+msgstr ""
+
+#: manage/templates/manage/base.html:149
+msgid "Environment"
+msgstr ""
+
+#: manage/templates/manage/base.html:158
+msgid "Help"
+msgstr ""
+
+#: manage/templates/manage/base.html:164
+#: manage/templates/manage/products/tabs/_data.html:477
+msgid "Appearance"
+msgstr ""
+
+#: manage/templates/manage/base.html:165
+msgctxt "colour mode"
+msgid "Light"
+msgstr ""
+
+#: manage/templates/manage/base.html:166
+msgctxt "colour mode"
+msgid "Dark"
+msgstr ""
+
+#: manage/templates/manage/base.html:167
+msgctxt "colour mode"
+msgid "System"
+msgstr ""
+
+#: manage/templates/manage/base.html:172
+msgid "Logout"
+msgstr ""
+
+#: manage/templates/manage/base.html:193
+msgid "by"
+msgstr ""
+
+#: manage/templates/manage/base.html:193
+msgid "and contributors"
+msgstr ""
+
+#: manage/templates/manage/base.html:193
+msgid "All rights reserved"
+msgstr ""
+
+#: manage/templates/manage/base.html:194
+msgid "Distributed under the"
+msgstr ""
+
+#: manage/templates/manage/base.html:194
+msgid "BSD-License"
+msgstr ""
+
+#: manage/templates/manage/carts/_cart_rows.html:14
+#: manage/templates/manage/carts/cart.html:119
+#: manage/templates/manage/carts/delete_cart.html:24
+msgid "Anonymous"
+msgstr ""
+
+#: manage/templates/manage/carts/_cart_rows.html:34
+msgid "View Cart"
+msgstr ""
+
+#: manage/templates/manage/carts/_cart_rows.html:42
+#: manage/templates/manage/carts/cart.html:89
+#: manage/templates/manage/carts/delete_cart.html:4
+#: manage/templates/manage/carts/delete_cart.html:55
+msgid "Delete Cart"
+msgstr ""
+
+#: manage/templates/manage/carts/_sidebar_rows.html:28
+#: manage/templates/manage/carts/cart_list.html:106
+msgid "No carts found"
+msgstr ""
+
+#: manage/templates/manage/carts/cart.html:28
+#: manage/templates/manage/carts/cart_list.html:26
+#: manage/templates/manage/customers/customer.html:28
+#: manage/templates/manage/customers/customer_list.html:26
+#: manage/templates/manage/orders/order.html:29
+#: manage/templates/manage/orders/order_list.html:28
+msgid "Week"
+msgstr ""
+
+#: manage/templates/manage/carts/cart.html:32
+#: manage/templates/manage/carts/cart_list.html:30
+#: manage/templates/manage/customers/customer.html:32
+#: manage/templates/manage/customers/customer_list.html:30
+#: manage/templates/manage/dashboard/tiles/revenue_per_month.html:51
+#: manage/templates/manage/orders/order.html:33
+#: manage/templates/manage/orders/order_list.html:32
+msgid "Month"
+msgstr ""
+
+#: manage/templates/manage/carts/cart.html:83
+msgid "All Carts"
+msgstr ""
+
+#: manage/templates/manage/carts/cart.html:99
+#: manage/templates/manage/carts/delete_cart.html:14
+msgid "Cart Details"
+msgstr ""
+
+#: manage/templates/manage/carts/cart.html:102
+#: manage/templates/manage/carts/cart_list.html:87
+#: manage/templates/manage/carts/delete_cart.html:28
+#: manage/templates/manage/customers/tabs/_data.html:95
+msgid "Items"
+msgstr ""
+
+#: manage/templates/manage/carts/cart.html:103
+#: manage/templates/manage/carts/cart.html:147
+#: manage/templates/manage/carts/cart_list.html:88
+#: manage/templates/manage/carts/delete_cart.html:31
+#: manage/templates/manage/dashboard/tiles/latest_orders.html:14
+#: manage/templates/manage/orders/delete_order.html:28
+#: manage/templates/manage/orders/order.html:189
+#: manage/templates/manage/orders/order.html:269
+#: manage/templates/manage/orders/order.html:374
+#: manage/templates/manage/review_mails/_main.html:99
+#: manage/templates/manage/review_mails/_main.html:137
+#: manage/templates/manage/snippets/list_count.html:5
+msgid "Total"
+msgstr ""
+
+#: manage/templates/manage/carts/cart.html:136
+msgid "Cart Items"
+msgstr ""
+
+#: manage/templates/manage/carts/cart_list.html:84
+#: manage/templates/manage/customers/tabs/_data.html:92
+msgid "Cart ID"
+msgstr ""
+
+#: manage/templates/manage/carts/cart_list.html:107
+msgid "No carts match your current filter criteria."
+msgstr ""
+
+#: manage/templates/manage/carts/cart_list.html:109
+#: manage/templates/manage/customers/customer_list.html:145
+#: manage/templates/manage/orders/order_list.html:133
+#: manage/templates/manage/products/product_list.html:80
+#: manage/templates/manage/reviews/review_list.html:126
+msgid "Reset Filters"
+msgstr ""
+
+#: manage/templates/manage/carts/delete_cart.html:9
+msgid "Are you sure you want to delete this cart?"
+msgstr ""
+
+#: manage/templates/manage/carts/delete_cart.html:48
+msgid ""
+"This action cannot be undone. All cart items will be permanently deleted."
+msgstr ""
+
+#: manage/templates/manage/carts/no_carts.html:14
+msgid "No Carts Found"
+msgstr ""
+
+#: manage/templates/manage/carts/no_carts.html:16
+msgid ""
+"There are currently no carts in the system. Carts will appear here when "
+"customers add items to their shopping carts."
+msgstr ""
+
+#: manage/templates/manage/carts/no_carts.html:19
+msgid "Back to Management"
+msgstr ""
+
+#: manage/templates/manage/categories/add_category.html:5
+msgid "Add Sub Category"
+msgstr ""
+
+#: manage/templates/manage/categories/add_category.html:7
+#: manage/templates/manage/categories/category.html:85
+msgid "Add Top Category"
+msgstr ""
+
+#: manage/templates/manage/categories/add_category.html:25
+#: manage/templates/manage/categories/category.html:94
+msgid "Add Category"
+msgstr ""
+
+#: manage/templates/manage/categories/category.html:24
+msgid "Toggle drag & drop"
+msgstr ""
+
+#: manage/templates/manage/categories/category.html:28
+msgid "Expand all categories"
+msgstr ""
+
+#: manage/templates/manage/categories/category.html:31
+msgid "Collapse all categories"
+msgstr ""
+
+#: manage/templates/manage/categories/category.html:49
+msgid "Search categories"
+msgstr ""
+
+#: manage/templates/manage/categories/category.html:69
+msgid "View Category"
+msgstr ""
+
+#: manage/templates/manage/categories/category.html:104
+#: manage/templates/manage/categories/delete_category.html:4
+#: manage/templates/manage/categories/delete_category.html:53
+msgid "Delete Category"
+msgstr ""
+
+#: manage/templates/manage/categories/delete_category.html:9
+msgid "Are you sure you want to delete this category?"
+msgstr ""
+
+#: manage/templates/manage/categories/delete_category.html:14
+msgid "Category Details"
+msgstr ""
+
+#: manage/templates/manage/categories/delete_category.html:31
+msgid "Sub Categories"
+msgstr ""
+
+#: manage/templates/manage/categories/delete_category.html:45
+msgid "This category has sub categories that will also be deleted."
+msgstr ""
+
+#: manage/templates/manage/categories/no_categories.html:12
+msgid "No Categories"
+msgstr ""
+
+#: manage/templates/manage/categories/no_categories.html:14
+msgid ""
+"You haven't created any categories yet. Categories help organize your "
+"products and make them easier to find."
+msgstr ""
+
+#: manage/templates/manage/categories/no_categories.html:22
+msgid "Create Your First Category"
+msgstr ""
+
+#: manage/templates/manage/categories/sidebar/hierarchical_categories.html:8
+msgid "The categories could not be sorted."
+msgstr ""
+
+#: manage/templates/manage/categories/tabs/_data.html:12
+#: manage/templates/manage/manufacturers/tabs/_data.html:12
+msgid "Current Image"
+msgstr ""
+
+#: manage/templates/manage/categories/tabs/_data.html:18
+#: manage/templates/manage/manufacturers/tabs/_data.html:18
+#: core/widgets/image.py:21
+msgid "Delete image"
+msgstr ""
+
+#: manage/templates/manage/categories/tabs/_products.html:4
+msgid "Search the products of this category"
+msgstr ""
+
+#: manage/templates/manage/criteria/base.html:15
+#: manage/templates/manage/products/tabs/_variant_row.html:20
+#: manage/templates/manage/products/tabs/_variants_local_property.html:15
+#: manage/templates/manage/products/tabs/_variants_local_property_option.html:20
+msgid "Drag to move, or press Alt+Arrow up/down"
+msgstr ""
+
+#: manage/templates/manage/criteria/base.html:16
+msgid "Move criterion (Alt+Arrow up/down)"
+msgstr ""
+
+#: manage/templates/manage/criteria/base.html:90
+#: manage/templates/manage/portlets/portlet_row.html:24
+#: manage/templates/manage/products/tabs/_property_group_row.html:15
+#: manage/templates/manage/products/tabs/_variant_row.html:27
+#: manage/templates/manage/products/tabs/_variants_local_property.html:22
+#: manage/templates/manage/products/tabs/_variants_local_property_option.html:28
+#: manage/templates/manage/properties/_new_option_row.html:11
+#: manage/templates/manage/properties/tabs/_property_group_row.html:14
+#: manage/templates/manage/property_groups/tabs/_property_row.html:14
+#: manage/templates/manage/shop/tabs/_new_unit_row.html:16
+#: manage/templates/manage/snippets/product_list_row.html:21
+msgid "New"
+msgstr ""
+
+#: manage/templates/manage/criteria/base.html:92
+#: manage/templates/manage/portlets/portlet_row.html:28
+#: manage/templates/manage/products/tabs/_property_group_row.html:17
+#: manage/templates/manage/products/tabs/_variant_row.html:52
+#: manage/templates/manage/products/tabs/_variants_local_property.html:25
+#: manage/templates/manage/products/tabs/_variants_local_property_option.html:30
+#: manage/templates/manage/properties/_options.html:38
+#: manage/templates/manage/properties/tabs/_property_group_row.html:15
+#: manage/templates/manage/property_groups/tabs/_property_row.html:15
+#: manage/templates/manage/shop/tabs/_units.html:42
+#: manage/templates/manage/snippets/product_list_row.html:22
+#: manage/templates/manage/snippets/sortable_item_remove.html:6
+msgid "Will be removed"
+msgstr ""
+
+#: manage/templates/manage/criteria/base.html:96
+#: manage/templates/manage/criteria/base.html:97
+msgid "Remove criterion"
+msgstr ""
+
+#: manage/templates/manage/criteria/base.html:98
+#: manage/templates/manage/portlets/portlet_row.html:38
+#: manage/templates/manage/products/tabs/_property_group_row.html:21
+#: manage/templates/manage/products/tabs/_variant_row.html:74
+#: manage/templates/manage/products/tabs/_variants_local_property.html:29
+#: manage/templates/manage/products/tabs/_variants_local_property_option.html:36
+#: manage/templates/manage/properties/_options.html:41
+#: manage/templates/manage/properties/_options.html:42
+#: manage/templates/manage/shop/tabs/_units.html:44
+#: manage/templates/manage/shop/tabs/_units.html:45
+#: manage/templates/manage/snippets/sortable_item_remove.html:12
+msgid "Undo"
+msgstr ""
+
+#: manage/templates/manage/criteria/criteria_modal.html:21
+#: manage/templates/manage/manufacturers/move_products.html:22
+#: manage/templates/manage/products/tabs/_images.html:13
+#: manage/templates/manage/snippets/save_pill.html:17
+#: manage/templates/manage/voucher/add_voucher_group.html:10
+msgctxt "button"
+msgid "Save"
+msgstr ""
+
+#: manage/templates/manage/criteria/criteria_table.html:17
+msgid "Add criterion"
+msgstr ""
+
+#: manage/templates/manage/criteria/criteria_table.html:40
+msgid "No criteria defined yet"
+msgstr ""
+
+#: manage/templates/manage/criteria/criteria_table.html:41
+msgid "Click 'Add criterion' to create your first condition"
+msgstr ""
+
+#: manage/templates/manage/customer_taxes/add_customer_tax.html:4
+#: manage/templates/manage/customer_taxes/add_customer_tax.html:15
+#: manage/templates/manage/customer_taxes/customer_tax.html:41
+msgid "Add Customer Tax"
+msgstr ""
+
+#: manage/templates/manage/customer_taxes/customer_tax.html:19
+msgid "No customer taxes found."
+msgstr ""
+
+#: manage/templates/manage/customer_taxes/customer_tax.html:50
+#: manage/templates/manage/customer_taxes/delete_customer_tax.html:4
+#: manage/templates/manage/customer_taxes/delete_customer_tax.html:32
+msgid "Delete Customer Tax"
+msgstr ""
+
+#: manage/templates/manage/customer_taxes/customer_tax.html:60
+#: manage/templates/manage/discounts/discount.html:74
+#: manage/templates/manage/payment_methods/payment_method.html:60
+#: manage/templates/manage/payment_methods/tabs/_prices.html:29
+#: manage/templates/manage/shipping_methods/shipping_method.html:60
+#: manage/templates/manage/shipping_methods/tabs/_prices.html:29
+msgid "Criteria"
+msgstr ""
+
+#: manage/templates/manage/customer_taxes/delete_customer_tax.html:9
+msgid "Are you sure you want to delete this customer tax?"
+msgstr ""
+
+#: manage/templates/manage/customer_taxes/delete_customer_tax.html:14
+msgid "Customer Tax Details"
+msgstr ""
+
+#: manage/templates/manage/customer_taxes/no_customer_taxes.html:13
+msgid "No Customer Taxes"
+msgstr ""
+
+#: manage/templates/manage/customer_taxes/no_customer_taxes.html:15
+msgid ""
+"You haven't created any customer taxes yet. Customer taxes allow you to "
+"apply different tax rates based on customer criteria."
+msgstr ""
+
+#: manage/templates/manage/customer_taxes/no_customer_taxes.html:23
+msgid "Create Your First Customer Tax"
+msgstr ""
+
+#: manage/templates/manage/customers/_customer_rows.html:47
+msgid "View Customer"
+msgstr ""
+
+#: manage/templates/manage/customers/_sidebar_rows.html:40
+#: manage/templates/manage/customers/customer_list.html:142
+#: manage/templates/manage/customers/no_customers.html:12
+msgid "No customers found"
+msgstr ""
+
+#: manage/templates/manage/customers/customer.html:92
+msgid "All Customers"
+msgstr ""
+
+#: manage/templates/manage/customers/customer_list.html:110
+msgid "Email"
+msgstr ""
+
+#: manage/templates/manage/customers/customer_list.html:117
+#: manage/templates/manage/customers/tabs/_data.html:98
+msgid "Cart Value"
+msgstr ""
+
+#: manage/templates/manage/customers/customer_list.html:120
+msgid "Date Joined"
+msgstr ""
+
+#: manage/templates/manage/customers/customer_list.html:143
+msgid "No customers match your current filter criteria."
+msgstr ""
+
+#: manage/templates/manage/customers/no_customers.html:13
+msgid "There are no customers in the system yet."
+msgstr ""
+
+#: manage/templates/manage/customers/no_customers.html:15
+msgid "Back to Customers"
+msgstr ""
+
+#: manage/templates/manage/customers/tabs/_data.html:8
+msgid "Customer Information"
+msgstr ""
+
+#: manage/templates/manage/customers/tabs/_data.html:13
+msgid "Customer ID"
+msgstr ""
+
+#: manage/templates/manage/customers/tabs/_data.html:29
+#: manage/templates/manage/reviews/tabs/_data.html:60
+msgid "Creation Date"
+msgstr ""
+
+#: manage/templates/manage/customers/tabs/_data.html:49
+#: manage/templates/manage/orders/order.html:213
+msgid "Shipping Address"
+msgstr ""
+
+#: manage/templates/manage/customers/tabs/_data.html:56
+msgid "No shipping address set"
+msgstr ""
+
+#: manage/templates/manage/customers/tabs/_data.html:66
+#: manage/templates/manage/orders/order.html:219
+msgid "Invoice Address"
+msgstr ""
+
+#: manage/templates/manage/customers/tabs/_data.html:73
+msgid "No invoice address set"
+msgstr ""
+
+#: manage/templates/manage/customers/tabs/_data.html:87
+msgid "Current Cart"
+msgstr ""
+
+#: manage/templates/manage/customers/tabs/_data.html:128
+msgid "Order Number"
+msgstr ""
+
+#: manage/templates/manage/customers/tabs/_data.html:129
+#: manage/templates/manage/dashboard/tiles/latest_reviews.html:12
+#: manage/templates/manage/orders/order.html:163
+#: manage/templates/manage/review_mails/_main.html:20
+msgid "Date"
+msgstr ""
+
+#: manage/templates/manage/dashboard/dashboard.html:23
+msgid "Restore the default layout?"
+msgstr ""
+
+#: manage/templates/manage/dashboard/dashboard.html:24
+#: manage/templates/manage/image_browser/image_browser_modal.html:10
+#: manage/templates/manage/images/delete_images_confirm.html:51
+#: manage/templates/manage/snippets/modals/modal-lg.html:7
+#: manage/templates/manage/snippets/modals/modal-sm.html:7
+#: manage/templates/manage/snippets/modals/modal-xl.html:7
+#: manage/templates/manage/snippets/sortable_items_confirm.html:12
+#: manage/templates/manage/static_blocks/preview.html:10
+#: manage/templates/manage/voucher/delete_vouchers.html:33
+msgid "Close"
+msgstr ""
+
+#: manage/templates/manage/dashboard/dashboard.html:27
+msgid ""
+"Your layout is replaced by the default one: all tiles, in their default "
+"places and sizes."
+msgstr ""
+
+#: manage/templates/manage/dashboard/dashboard.html:32
+msgid "Restore default"
+msgstr ""
+
+#: manage/templates/manage/dashboard/grid.html:11
+#: manage/templates/manage/dashboard/grid.html:12
+#: manage/templates/manage/dashboard/grid.html:13
+#: manage/templates/manage/dashboard/grid.html:14
+msgid "Drag to resize"
+msgstr ""
+
+#: manage/templates/manage/dashboard/grid.html:17
+msgid "No tiles are shown. Switch them on under Customize."
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles.html:11
+msgid "Customize"
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles.html:28
+msgid ""
+"Switch on the tiles you want to see. Drag a tile onto a free cell or onto "
+"another tile to move it."
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles.html:42
+msgid "Done"
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles.html:44
+msgctxt "dashboard layout"
+msgid "Default"
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/average_order_value.html:10
+#: manage/templates/manage/dashboard/tiles/orders_per_day.html:23
+#: manage/templates/manage/dashboard/tiles/orders_per_day.html:45
+#: manage/templates/manage/dashboard/tiles/orders_per_day.html:51
+#: manage/templates/manage/dashboard/tiles/revenue.html:9
+#: manage/templates/manage/dashboard/tiles/revenue_per_day.html:23
+#: manage/templates/manage/dashboard/tiles/revenue_per_day.html:45
+#: manage/templates/manage/dashboard/tiles/revenue_per_day.html:51
+#: manage/templates/manage/dashboard/tiles/revenue_per_month.html:23
+#: manage/templates/manage/dashboard/tiles/revenue_per_month.html:45
+#: manage/templates/manage/dashboard/tiles/revenue_per_month.html:51
+msgid "Previous year"
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/average_order_value.html:18
+#: manage/templates/manage/dashboard/tiles/latest_orders.html:37
+#: manage/templates/manage/dashboard/tiles/orders_per_day.html:61
+#: manage/templates/manage/dashboard/tiles/revenue.html:16
+#: manage/templates/manage/dashboard/tiles/revenue_per_day.html:61
+#: manage/templates/manage/dashboard/tiles/revenue_per_month.html:62
+msgid "Show orders"
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/back_in_stock.html:9
+msgid "Confirmed back-in-stock notifications."
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/back_in_stock.html:23
+msgid "Show notifications"
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/due_rating_mails.html:10
+msgid "sent today"
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/due_rating_mails.html:11
+msgid "last sent"
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/due_rating_mails.html:16
+msgid "Show rating mails"
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/greeting.html:12
+#, python-format
+msgid "The weather in %(city)s: %(temperature)s °C"
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/greeting.html:15
+msgid "To check today"
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/greeting.html:48
+msgid "Nothing to do today."
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/latest_orders.html:33
+msgid "No orders yet."
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/latest_reviews.html:14
+msgid "Score"
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/latest_reviews.html:25
+msgid "To moderate"
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/latest_reviews.html:31
+msgid "No reviews yet."
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/latest_reviews.html:35
+msgid "Show reviews"
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/low_stock.html:26
+#, python-format
+msgid "No products with a stock amount from 1 to %(threshold)s."
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/low_stock.html:34
+msgid "Stock amount up to"
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/new_customers.html:8
+msgid "Customers who registered in the shop."
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/new_customers.html:11
+msgid "Show customers"
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/open_orders.html:24
+msgid "Show open orders"
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/orders_per_day.html:44
+#: manage/templates/manage/dashboard/tiles/revenue_per_day.html:44
+msgid "Last 30 days"
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/orders_per_day.html:49
+#: manage/templates/manage/dashboard/tiles/revenue_per_day.html:49
+#: manage/templates/manage/dashboard/tiles/revenue_per_month.html:49
+msgid "Show values"
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/orders_per_day.html:51
+#: manage/templates/manage/dashboard/tiles/revenue_per_day.html:51
+msgid "Day"
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/orders_per_day.html:51
+#: manage/templates/manage/dashboard/tiles/revenue_per_day.html:51
+#: manage/templates/manage/dashboard/tiles/revenue_per_month.html:51
+msgctxt "difference in percent"
+msgid "Change"
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/out_of_stock.html:8
+msgid "No product manages its stock amount."
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/out_of_stock.html:11
+msgid "Products that manage their stock and have none left."
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/out_of_stock.html:25
+msgid "Show products"
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/revenue_per_day.html:51
+#: manage/templates/manage/dashboard/tiles/revenue_per_month.html:51
+msgid "Revenue"
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/revenue_per_month.html:44
+msgid "Last 12 months"
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/reviews_to_moderate.html:13
+msgid "Show inactive reviews"
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/shelf_warmers.html:13
+msgid "Last sold"
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/shelf_warmers.html:22
+msgid "Never"
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/shelf_warmers.html:28
+msgid "No products in stock that have not sold for 90 days."
+msgstr ""
+
+#: manage/templates/manage/dashboard/tiles/top_products.html:26
+msgid "No products sold in the last 30 days."
+msgstr ""
+
+#: manage/templates/manage/delivery_times/add_delivery_time.html:4
+#: manage/templates/manage/delivery_times/add_delivery_time.html:15
+#: manage/templates/manage/delivery_times/delivery_time.html:55
+msgid "Add Delivery Time"
+msgstr ""
+
+#: manage/templates/manage/delivery_times/delete_delivery_time.html:4
+#: manage/templates/manage/delivery_times/delete_delivery_time.html:35
+#: manage/templates/manage/delivery_times/delivery_time.html:64
+msgid "Delete Delivery Time"
+msgstr ""
+
+#: manage/templates/manage/delivery_times/delete_delivery_time.html:9
+msgid "Are you sure you want to delete this delivery time?"
+msgstr ""
+
+#: manage/templates/manage/delivery_times/delete_delivery_time.html:14
+msgid "Delivery Time Details"
+msgstr ""
+
+#: manage/templates/manage/delivery_times/delete_delivery_time.html:22
+msgid "Min Days"
+msgstr ""
+
+#: manage/templates/manage/delivery_times/delete_delivery_time.html:25
+msgid "Max Days"
+msgstr ""
+
+#: manage/templates/manage/delivery_times/delivery_time.html:24
+msgid "Search delivery times"
+msgstr ""
+
+#: manage/templates/manage/delivery_times/delivery_time.html:33
+msgid "No delivery times found."
+msgstr ""
+
+#: manage/templates/manage/delivery_times/no_delivery_times.html:13
+msgid "No Delivery Times"
+msgstr ""
+
+#: manage/templates/manage/delivery_times/no_delivery_times.html:15
+msgid ""
+"You haven't created any delivery times yet. Delivery times help customers "
+"understand when they can expect their orders to arrive."
+msgstr ""
+
+#: manage/templates/manage/delivery_times/no_delivery_times.html:23
+msgid "Create Your First Delivery Time"
+msgstr ""
+
+#: manage/templates/manage/discounts/add_discount.html:4
+#: manage/templates/manage/discounts/add_discount.html:15
+#: manage/templates/manage/discounts/discount.html:55
+msgid "Add Discount"
+msgstr ""
+
+#: manage/templates/manage/discounts/delete_discount.html:4
+#: manage/templates/manage/discounts/delete_discount.html:48
+#: manage/templates/manage/discounts/discount.html:64
+msgid "Delete Discount"
+msgstr ""
+
+#: manage/templates/manage/discounts/delete_discount.html:9
+msgid "Are you sure you want to delete this discount?"
+msgstr ""
+
+#: manage/templates/manage/discounts/delete_discount.html:14
+msgid "Discount Details"
+msgstr ""
+
+#: manage/templates/manage/discounts/discount.html:25
+msgid "Search discounts"
+msgstr ""
+
+#: manage/templates/manage/discounts/discount.html:34
+msgid "No discounts found."
+msgstr ""
+
+#: manage/templates/manage/discounts/no_discounts.html:15
+msgid "No Discounts"
+msgstr ""
+
+#: manage/templates/manage/discounts/no_discounts.html:17
+msgid ""
+"You haven't created any discounts yet. Discounts help you offer special "
+"pricing and promotional deals to your customers."
+msgstr ""
+
+#: manage/templates/manage/discounts/no_discounts.html:25
+msgid "Create Your First Discount"
+msgstr ""
+
+#: manage/templates/manage/discounts/tabs/_products.html:4
+msgid "Search the products of this discount"
+msgstr ""
+
+#: manage/templates/manage/featured/featured.html:30
+msgid "Featured Products"
+msgstr ""
+
+#: manage/templates/manage/image_browser/image_browser_modal.html:9
+msgid "Select Image"
+msgstr ""
+
+#: manage/templates/manage/image_browser/image_browser_modal.html:24
+#: manage/templates/manage/images/tabs/_list.html:12
+msgid "Search images..."
+msgstr ""
+
+#: manage/templates/manage/image_browser/image_browser_modal.html:33
+msgid "Insert"
+msgstr ""
+
+#: manage/templates/manage/image_browser/image_browser_modal.html:44
+#: manage/templates/manage/products/_sidebar_products.html:14
+#: manage/templates/manage/property_groups/tabs/_properties.html:87
+#: manage/templates/manage/snippets/product_list_offered.html:43
+#: manage/templates/manage/snippets/product_list_picked.html:47
+msgid "Loading..."
+msgstr ""
+
+#: manage/templates/manage/image_browser/image_grid.html:13
+msgid "No images found matching your search."
+msgstr ""
+
+#: manage/templates/manage/image_browser/image_grid.html:15
+msgid "No images available."
+msgstr ""
+
+#: manage/templates/manage/images/delete_images_confirm.html:4
+#: manage/templates/manage/images/delete_images_confirm.html:41
+msgid "Delete Images"
+msgstr ""
+
+#: manage/templates/manage/images/delete_images_confirm.html:9
+msgid "Are you sure you want to delete the selected images?"
+msgstr ""
+
+#: manage/templates/manage/images/delete_images_confirm.html:14
+msgid "Image Details"
+msgstr ""
+
+#: manage/templates/manage/images/delete_images_confirm.html:16
+msgid "Selected Images"
+msgstr ""
+
+#: manage/templates/manage/images/delete_images_confirm.html:19
+msgid "image"
+msgstr ""
+
+#: manage/templates/manage/images/delete_images_confirm.html:21
+msgid "No images selected"
+msgstr ""
+
+#: manage/templates/manage/images/delete_images_confirm.html:31
+msgid ""
+"This action cannot be undone. All selected images will be permanently "
+"deleted."
+msgstr ""
+
+#: manage/templates/manage/images/image_preview_modal.html:19
+msgid "Dimensions:"
+msgstr ""
+
+#: manage/templates/manage/images/image_preview_modal.html:23
+msgid "File size:"
+msgstr ""
+
+#: manage/templates/manage/images/images.html:6
+msgid "Manage images"
+msgstr ""
+
+#: manage/templates/manage/images/tabs/_image_cards.html:21
+msgid "Preview image"
+msgstr ""
+
+#: manage/templates/manage/images/tabs/_image_cards.html:31
+msgid "Select image"
+msgstr ""
+
+#: manage/templates/manage/images/tabs/_list.html:22
+msgid "Search images"
+msgstr ""
+
+#: manage/templates/manage/images/tabs/_list.html:29
+msgid "Clear"
+msgstr ""
+
+#: manage/templates/manage/images/tabs/_list.html:41
+msgid "Global Images"
+msgstr ""
+
+#: manage/templates/manage/images/tabs/_list.html:48
+msgid ""
+"These are global images that can be used throughout your shop within the "
+"WYSIWYG editors."
+msgstr ""
+
+#: manage/templates/manage/images/tabs/_list.html:68
+msgid "No images found"
+msgstr ""
+
+#: manage/templates/manage/images/tabs/_list.html:71
+msgid "No images match your search criteria."
+msgstr ""
+
+#: manage/templates/manage/images/tabs/_list.html:73
+msgid "Show all images"
+msgstr ""
+
+#: manage/templates/manage/images/tabs/_list.html:76
+msgid "There are no images yet. Upload some images to get started."
+msgstr ""
+
+#: manage/templates/manage/images/tabs/_list.html:79
+#: manage/templates/manage/images/tabs/_upload.html:30
+msgid "Upload Images"
+msgstr ""
+
+#: manage/templates/manage/images/tabs/_list.html:98
+msgid "Toggle all"
+msgstr ""
+
+#: manage/templates/manage/images/tabs/_list.html:110
+msgid "Delete selected"
+msgstr ""
+
+#: manage/templates/manage/images/tabs/_list.html:113
+msgid "selected"
+msgstr ""
+
+#: manage/templates/manage/images/tabs/_upload.html:13
+msgid "Select Images"
+msgstr ""
+
+#: manage/templates/manage/images/tabs/_upload.html:23
+msgid ""
+"Maximum file size: 10MB per image. You can select multiple files at once."
+msgstr ""
+
+#: manage/templates/manage/images/tabs/_upload.html:38
+msgid "Uploading..."
+msgstr ""
+
+#: manage/templates/manage/images/tabs/_upload.html:48
+msgid "Please wait while your images are being uploaded..."
+msgstr ""
+
+#: manage/templates/manage/images/tabs/_upload.html:56
+msgid "Upload Results"
+msgstr ""
+
+#: manage/templates/manage/images/tabs/_upload.html:86
+msgid "Please select at least one image file."
+msgstr ""
+
+#: manage/templates/manage/images/tabs/_upload.html:117
+msgid "Uploaded successfully"
+msgstr ""
+
+#: manage/templates/manage/images/tabs/_upload.html:131
+msgid "View Uploaded Images"
+msgstr ""
+
+#: manage/templates/manage/images/tabs/_upload.html:145
+msgid "An error occurred during upload. Please try again."
+msgstr ""
+
+#: manage/templates/manage/information/environment.html:26
+msgid "Environment Information"
+msgstr ""
+
+#: manage/templates/manage/information/environment.html:35
+msgid "LFS Version"
+msgstr ""
+
+#: manage/templates/manage/information/environment.html:44
+msgid "Installed Packages"
+msgstr ""
+
+#: manage/templates/manage/information/environment.html:55
+msgid "Package"
+msgstr ""
+
+#: manage/templates/manage/information/environment.html:56 core/models.py:384
+msgid "Version"
+msgstr ""
+
+#: manage/templates/manage/manufacturers/add_manufacturer.html:4
+#: manage/templates/manage/manufacturers/add_manufacturer.html:15
+#: manage/templates/manage/manufacturers/manufacturer.html:54
+#: manage/templates/manage/manufacturers/no_manufacturers.html:22
+msgid "Add Manufacturer"
+msgstr ""
+
+#: manage/templates/manage/manufacturers/delete_manufacturer.html:4
+#: manage/templates/manage/manufacturers/delete_manufacturer.html:42
+#: manage/templates/manage/manufacturers/manufacturer.html:63
+msgid "Delete Manufacturer"
+msgstr ""
+
+#: manage/templates/manage/manufacturers/delete_manufacturer.html:9
+msgid "Are you sure you want to delete this manufacturer?"
+msgstr ""
+
+#: manage/templates/manage/manufacturers/delete_manufacturer.html:14
+msgid "Manufacturer Details"
+msgstr ""
+
+#: manage/templates/manage/manufacturers/delete_manufacturer.html:34
+msgid ""
+"This manufacturer has products associated with it. The products will not be "
+"affected by this deletion."
+msgstr ""
+
+#: manage/templates/manage/manufacturers/manufacturer.html:25
+msgid "Search manufacturers"
+msgstr ""
+
+#: manage/templates/manage/manufacturers/manufacturer.html:69
+msgid "View Manufacturer"
+msgstr ""
+
+#: manage/templates/manage/manufacturers/move_products.html:8
+msgid "Products change their manufacturer"
+msgstr ""
+
+#: manage/templates/manage/manufacturers/move_products.html:11
+#, python-format
+msgid "Saving moves these products from their manufacturer to %(name)s:"
+msgstr ""
+
+#: manage/templates/manage/manufacturers/no_manufacturers.html:15
+msgid "There are no manufacturers yet."
+msgstr ""
+
+#: manage/templates/manage/manufacturers/tabs/_products.html:7
+msgid "Search the products of this manufacturer"
+msgstr ""
+
+#: manage/templates/manage/manufacturers/view.html:3
+#: manage/templates/manage/review_mails/_main.html:23 page/admin.py:33
+msgid "View"
+msgstr ""
+
+#: manage/templates/manage/manufacturers/view.html:11
+msgid "Save View"
+msgstr ""
+
+#: manage/templates/manage/orders/_order_rows.html:24
+msgid "View Order"
+msgstr ""
+
+#: manage/templates/manage/orders/_sidebar_rows.html:28
+#: manage/templates/manage/orders/order_list.html:130
+msgid "No orders found"
+msgstr ""
+
+#: manage/templates/manage/orders/delete_order.html:4
+#: manage/templates/manage/orders/delete_order.html:41
+#: manage/templates/manage/orders/order.html:124
+msgid "Delete Order"
+msgstr ""
+
+#: manage/templates/manage/orders/delete_order.html:9
+msgid "Are you sure you want to delete this order?"
+msgstr ""
+
+#: manage/templates/manage/orders/delete_order.html:14
+msgid "Order Details"
+msgstr ""
+
+#: manage/templates/manage/orders/delete_order.html:16
+#: manage/templates/manage/orders/order_list.html:110
+msgid "Order ID"
+msgstr ""
+
+#: manage/templates/manage/orders/order.html:110
+msgid "All Orders"
+msgstr ""
+
+#: manage/templates/manage/orders/order.html:117
+#: manage/templates/manage/orders/send_order.html:4
+msgid "Resend Order"
+msgstr ""
+
+#: manage/templates/manage/orders/order.html:143
+msgid "Change"
+msgstr ""
+
+#: manage/templates/manage/orders/order.html:152
+msgid "General Information"
+msgstr ""
+
+#: manage/templates/manage/orders/order.html:159
+msgid "Order number"
+msgstr ""
+
+#: manage/templates/manage/orders/order.html:164
+#: manage/templates/manage/orders/order.html:185
+#: manage/templates/manage/review_mails/_main.html:41
+#: manage/templates/manage/review_mails/_main.html:44
+msgid "DATETIME_FORMAT"
+msgstr "Y-m-d H:i"
+
+#: manage/templates/manage/orders/order.html:184 order/models.py:70
+msgid "State modified"
+msgstr ""
+
+#: manage/templates/manage/orders/order.html:208
+msgid "Addresses & Methods"
+msgstr ""
+
+#: manage/templates/manage/orders/order.html:227 order/models.py:88
+#: settings.py:88
+msgid "Shipping Method"
+msgstr ""
+
+#: manage/templates/manage/orders/order.html:240
+msgid "Account"
+msgstr ""
+
+#: manage/templates/manage/orders/order.html:241
+msgid "BIC"
+msgstr ""
+
+#: manage/templates/manage/orders/order.html:242 payment/settings.py:26
+msgid "Bank"
+msgstr ""
+
+#: manage/templates/manage/orders/order.html:255
+msgid "Order Items"
+msgstr ""
+
+#: manage/templates/manage/orders/order.html:266 manage/vouchers/forms.py:38
+msgid "Amount"
+msgstr ""
+
+#: manage/templates/manage/orders/order.html:268
+msgid "VAT"
+msgstr ""
+
+#: manage/templates/manage/orders/order.html:346
+msgid "Voucher"
+msgstr ""
+
+#: manage/templates/manage/orders/order.html:354
+#: manage/templates/manage/shipping_methods/shipping_method.html:30
+msgid "Shipping"
+msgstr ""
+
+#: manage/templates/manage/orders/order.html:364
+#: manage/templates/manage/payment_methods/payment_method.html:30
+msgid "Payment"
+msgstr ""
+
+#: manage/templates/manage/orders/order.html:375
+msgid "Inclusive VAT"
+msgstr ""
+
+#: manage/templates/manage/orders/order.html:388
+msgid "Message from the customer"
+msgstr ""
+
+#: manage/templates/manage/orders/order.html:400
+msgid "PayPal Transaction ID"
+msgstr ""
+
+#: manage/templates/manage/orders/order_list.html:131
+msgid "No orders match your current filter criteria."
+msgstr ""
+
+#: manage/templates/manage/orders/send_order.html:8
+#, python-format
+msgid "The order mail for order #%(order_id)s is sent again to:"
+msgstr ""
+
+#: manage/templates/manage/orders/send_order.html:18
+msgid "Send again"
+msgstr ""
+
+#: manage/templates/manage/pages/add_page.html:4
+#: manage/templates/manage/pages/add_page.html:15
+#: manage/templates/manage/pages/page.html:58
+msgid "Add Page"
+msgstr ""
+
+#: manage/templates/manage/pages/delete_page.html:4
+#: manage/templates/manage/pages/delete_page.html:41
+#: manage/templates/manage/pages/page.html:68
+msgid "Delete Page"
+msgstr ""
+
+#: manage/templates/manage/pages/delete_page.html:9
+msgid "Are you sure you want to delete this page?"
+msgstr ""
+
+#: manage/templates/manage/pages/delete_page.html:14
+msgid "Page Details"
+msgstr ""
+
+#: manage/templates/manage/pages/no_pages.html:12
+msgid "No Pages Found"
+msgstr ""
+
+#: manage/templates/manage/pages/no_pages.html:14
+msgid ""
+"You haven't created any pages yet. Pages hold content such as your terms and "
+"conditions or imprint."
+msgstr ""
+
+#: manage/templates/manage/pages/no_pages.html:22
+msgid "Add Your First Page"
+msgstr ""
+
+#: manage/templates/manage/pages/page.html:25
+msgid "Search pages"
+msgstr ""
+
+#: manage/templates/manage/pages/page.html:74
+msgid "View Page"
+msgstr ""
+
+#: manage/templates/manage/payment_methods/add_payment_method.html:4
+#: manage/templates/manage/payment_methods/add_payment_method.html:15
+#: manage/templates/manage/payment_methods/payment_method.html:41
+msgid "Add Payment Method"
+msgstr ""
+
+#: manage/templates/manage/payment_methods/delete_payment_method.html:4
+#: manage/templates/manage/payment_methods/delete_payment_method.html:38
+#: manage/templates/manage/payment_methods/payment_method.html:50
+msgid "Delete Payment Method"
+msgstr ""
+
+#: manage/templates/manage/payment_methods/delete_payment_method.html:9
+msgid "Are you sure you want to delete this payment method?"
+msgstr ""
+
+#: manage/templates/manage/payment_methods/delete_payment_method.html:14
+msgid "Payment Method Details"
+msgstr ""
+
+#: manage/templates/manage/payment_methods/no_payment_methods.html:15
+msgid "No Payment Methods"
+msgstr ""
+
+#: manage/templates/manage/payment_methods/no_payment_methods.html:17
+msgid ""
+"You haven't created any payment methods yet. Payment methods define how "
+"customers can pay for their orders."
+msgstr ""
+
+#: manage/templates/manage/payment_methods/no_payment_methods.html:25
+msgid "Create Your First Payment Method"
+msgstr ""
+
+#: manage/templates/manage/payment_methods/payment_method.html:19
+msgid "No payment methods found."
+msgstr ""
+
+#: manage/templates/manage/payment_methods/payment_method.html:60
+#: manage/templates/manage/products/tabs/_data.html:154
+#: manage/templates/manage/shipping_methods/shipping_method.html:60
+msgid "Prices"
+msgstr ""
+
+#: manage/templates/manage/payment_methods/payment_price_criteria_modal.html:5
+#: manage/templates/manage/shipping_methods/shipping_price_criteria_modal.html:5
+msgid "Edit Price Criteria"
+msgstr ""
+
+#: manage/templates/manage/payment_methods/tabs/_prices.html:18
+#: manage/templates/manage/shipping_methods/tabs/_prices.html:18
+msgid "Add Price"
+msgstr ""
+
+#: manage/templates/manage/payment_methods/tabs/_prices.html:27
+#: manage/templates/manage/shipping_methods/tabs/_prices.html:27
+#: payment/models.py:70 payment/models.py:126 shipping/models.py:73
+#: shipping/models.py:165
+msgid "Priority"
+msgstr ""
+
+#: manage/templates/manage/payment_methods/tabs/_prices.html:64
+#: manage/templates/manage/shipping_methods/tabs/_prices.html:64
+msgid "Edit Criteria"
+msgstr ""
+
+#: manage/templates/manage/payment_methods/tabs/_prices.html:74
+#: manage/templates/manage/shipping_methods/tabs/_prices.html:74
+msgid "No criteria"
+msgstr ""
+
+#: manage/templates/manage/payment_methods/tabs/_prices.html:85
+#: manage/templates/manage/shipping_methods/tabs/_prices.html:85
+msgid "No prices defined yet"
+msgstr ""
+
+#: manage/templates/manage/payment_methods/tabs/_prices.html:86
+#: manage/templates/manage/shipping_methods/tabs/_prices.html:86
+msgid "Click 'Add Price' to create your first price"
+msgstr ""
+
+#: manage/templates/manage/payment_methods/tabs/_prices.html:99
+#: manage/templates/manage/shipping_methods/tabs/_prices.html:99
+msgid "Update Prices"
+msgstr ""
+
+#: manage/templates/manage/payment_methods/tabs/_prices.html:103
+#: manage/templates/manage/shipping_methods/tabs/_prices.html:103
+msgid "Delete Selected"
+msgstr ""
+
+#: manage/templates/manage/portlets/portlet_add.html:9
+#, python-format
+msgid "Add portlet “%(portlet)s”"
+msgstr ""
+
+#: manage/templates/manage/portlets/portlet_add.html:11
+#: manage/templates/manage/portlets/portlet_edit.html:8
+#, python-format
+msgid "Edit portlet “%(portlet)s”"
+msgstr ""
+
+#: manage/templates/manage/portlets/portlet_row.html:26
+msgid "Changed"
+msgstr ""
+
+#: manage/templates/manage/portlets/portlet_row.html:32
+#: manage/templates/manage/portlets/portlet_row.html:33
+msgid "Edit"
+msgstr ""
+
+#: manage/templates/manage/portlets/portlet_row.html:37
+#: manage/templates/manage/portlets/portlet_row.html:38
+#: manage/templates/manage/products/tabs/_categories.html:15
+#: manage/templates/manage/products/tabs/_property_group_row.html:23
+#: manage/templates/manage/products/tabs/_variant_row.html:73
+#: manage/templates/manage/products/tabs/_variants.html:154
+#: manage/templates/manage/products/tabs/_variants_local_property.html:28
+#: manage/templates/manage/products/tabs/_variants_local_property_option.html:35
+#: manage/templates/manage/shop/tabs/_new_unit_row.html:18
+#: manage/templates/manage/shop/tabs/_units.html:44
+#: manage/templates/manage/shop/tabs/_units.html:45
+#: manage/templates/manage/snippets/sortable_item_remove.html:10
+#: manage/templates/manage/snippets/sortable_item_remove.html:11
+#: manage/templates/manage/snippets/sortable_items_confirm.html:11
+msgid "Remove"
+msgstr ""
+
+#: manage/templates/manage/portlets/portlets_inline.html:12
+msgid "Blocked parent slots"
+msgstr ""
+
+#: manage/templates/manage/portlets/portlets_inline.html:34
+msgid "Slots"
+msgstr ""
+
+#: manage/templates/manage/portlets/portlets_inline.html:45
+msgid "Slot"
+msgstr ""
+
+#: manage/templates/manage/portlets/portlets_inline.html:57
+#, python-format
+msgid "inherited from <a href=\"%(url)s\">%(owner)s</a>"
+msgstr ""
+
+#: manage/templates/manage/portlets/portlets_inline.html:59
+msgid "Blocked"
+msgstr ""
+
+#: manage/templates/manage/portlets/portlets_inline.html:67
+msgid "Portlets can be added here"
+msgstr ""
+
+#: manage/templates/manage/portlets/portlets_inline.html:85
+msgid "Add new portlet"
+msgstr ""
+
+#: manage/templates/manage/portlets/portlets_inline.html:88
+msgid "Drag a portlet into a slot, or click it to add it at the end."
+msgstr ""
+
+#: manage/templates/manage/portlets/remove_portlets.html:7
+msgid "Delete portlets"
+msgstr ""
+
+#: manage/templates/manage/portlets/remove_portlets.html:10
+msgid "Saving deletes these portlets:"
+msgstr ""
+
+#: manage/templates/manage/portlets/remove_portlets.html:19
+msgid "Save and delete"
+msgstr ""
+
+#: manage/templates/manage/product_taxes/add_tax.html:4
+#: manage/templates/manage/product_taxes/add_tax.html:15
+#: manage/templates/manage/product_taxes/tax.html:43
+msgid "Add Tax"
+msgstr ""
+
+#: manage/templates/manage/product_taxes/delete_tax.html:4
+#: manage/templates/manage/product_taxes/delete_tax.html:37
+#: manage/templates/manage/product_taxes/tax.html:52
+msgid "Delete Tax"
+msgstr ""
+
+#: manage/templates/manage/product_taxes/delete_tax.html:9
+msgid "Are you sure you want to delete this tax?"
+msgstr ""
+
+#: manage/templates/manage/product_taxes/delete_tax.html:14
+msgid "Tax Details"
+msgstr ""
+
+#: manage/templates/manage/product_taxes/delete_tax.html:30
+msgid ""
+"This action cannot be undone. The tax will be removed from all products that "
+"currently use it."
+msgstr ""
+
+#: manage/templates/manage/product_taxes/no_taxes.html:13
+msgid "No Product Taxes"
+msgstr ""
+
+#: manage/templates/manage/product_taxes/no_taxes.html:15
+msgid ""
+"You haven't created any product taxes yet. Product taxes define the tax "
+"rates applied to your products."
+msgstr ""
+
+#: manage/templates/manage/product_taxes/no_taxes.html:23
+msgid "Create Your First Tax"
+msgstr ""
+
+#: manage/templates/manage/product_taxes/tax.html:21
+msgid "No taxes found."
+msgstr ""
+
+#: manage/templates/manage/products/_product_rows.html:37
+msgid "No categories"
+msgstr ""
+
+#: manage/templates/manage/products/_product_rows.html:66
+msgid "Edit Product"
+msgstr ""
+
+#: manage/templates/manage/products/_product_rows.html:73
+#: manage/templates/manage/products/product.html:98
+msgid "View Product"
+msgstr ""
+
+#: manage/templates/manage/products/_product_rows.html:81
+#: manage/templates/manage/products/delete_product.html:4
+#: manage/templates/manage/products/delete_product.html:50
+#: manage/templates/manage/products/product.html:93
+msgid "Delete Product"
+msgstr ""
+
+#: manage/templates/manage/products/_sidebar_products.html:8
+#: manage/templates/manage/snippets/product_list_offered.html:32
+msgid "No products found."
+msgstr ""
+
+#: manage/templates/manage/products/add_product.html:4
+#: manage/templates/manage/products/add_product.html:18
+#: manage/templates/manage/products/product.html:85
+#: manage/templates/manage/products/product_list.html:83
+msgid "Add Product"
+msgstr ""
+
+#: manage/templates/manage/products/change_type.html:4
+msgid "Change product type"
+msgstr ""
+
+#: manage/templates/manage/products/change_type.html:9
+#, python-format
+msgid ""
+"This product has %(counter)s variant. It stays stored but is no longer shown "
+"in the shop; switching back to \"Product with variants\" shows it again."
+msgid_plural ""
+"This product has %(counter)s variants. They stay stored but are no longer "
+"shown in the shop; switching back to \"Product with variants\" shows them "
+"again."
+msgstr[0] ""
+msgstr[1] ""
+
+#: manage/templates/manage/products/change_type.html:15
+msgid "Change type"
+msgstr ""
+
+#: manage/templates/manage/products/delete_product.html:9
+msgid "Are you sure you want to delete this product?"
+msgstr ""
+
+#: manage/templates/manage/products/delete_product.html:14
+msgid "Product Details"
+msgstr ""
+
+#: manage/templates/manage/products/no_products.html:13
+msgid "No Products"
+msgstr ""
+
+#: manage/templates/manage/products/no_products.html:15
+msgid ""
+"You haven't created any products yet. Products are the items you sell in "
+"your store."
+msgstr ""
+
+#: manage/templates/manage/products/no_products.html:23
+msgid "Create Your First Product"
+msgstr ""
+
+#: manage/templates/manage/products/product.html:53
+#: manage/templates/manage/snippets/product_list_filters.html:26
+msgid "Search products"
+msgstr ""
+
+#: manage/templates/manage/products/product.html:76
+msgid "Base Product"
+msgstr ""
+
+#: manage/templates/manage/products/product_list.html:76
+msgid "No products found"
+msgstr ""
+
+#: manage/templates/manage/products/product_list.html:77
+msgid "No products match your current filter criteria."
+msgstr ""
+
+#: manage/templates/manage/products/remove_property_group.html:7
+msgid "Remove property groups"
+msgstr ""
+
+#: manage/templates/manage/products/remove_property_group.html:10
+msgid "Saving removes these property groups from the product:"
+msgstr ""
+
+#: manage/templates/manage/products/remove_property_group.html:16
+#, python-format
+msgid "deletes %(counter)s stored value"
+msgid_plural "deletes %(counter)s stored values"
+msgstr[0] ""
+msgstr[1] ""
+
+#: manage/templates/manage/products/remove_property_group.html:18
+msgid "no stored values"
+msgstr ""
+
+#: manage/templates/manage/products/remove_property_group.html:26
+#: manage/templates/manage/products/tabs/_variants.html:149
+#: manage/templates/manage/property_groups/remove_confirm.html:70
+#: manage/templates/manage/snippets/sortable_items_confirm.html:23
+msgid "Save and remove"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_attachments.html:13 page/models.py:23
+msgid "File"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_attachments.html:51
+msgid "There are no attachments"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_attachments.html:58
+msgid "Add attachments"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_attachments.html:69
+msgid "Upload attachments"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_categories.html:9
+msgid "Assigned categories"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_categories.html:11
+msgid "The product is not in any category."
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_categories.html:21
+msgid "All categories"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_categories.html:22
+#: manage/templates/manage/products/tabs/_categories.html:23
+msgid "Filter categories"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_categories_children.html:7
+msgid "Show subcategories"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_data.html:34
+msgid "Not saved yet: the change of the type needs your confirmation."
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_data.html:93
+msgid "Article numbers"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_data.html:316
+msgid "Price calculation"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_data.html:342
+msgid "Quantity field"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_data.html:369
+msgid "Base price"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_data.html:528
+#: manage/templates/manage/products/tabs/_seo.html:99
+#: manage/templates/manage/products/tabs/_stock.html:345
+msgid "You are editing a variant of a product."
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_images.html:10
+msgid "Activate Images"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_images.html:38
+msgid "Alt Text"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_images.html:51
+msgid "There are no images"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_images.html:58
+msgid "Add images"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_images.html:69
+msgid "Upload images"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_properties.html:10
+msgid "Add property group"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_properties.html:17
+#: manage/templates/manage/properties/tabs/_property_groups.html:14
+#: manage/templates/manage/properties/tabs/_property_groups.html:22
+#: manage/templates/manage/property_groups/property_group.html:28
+msgid "Search property groups"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_properties.html:33
+#: manage/templates/manage/properties/tabs/_products.html:10
+msgid "Property groups"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_properties.html:38
+msgid "There are no property groups yet."
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_properties.html:46
+msgid "No property groups assigned yet."
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_properties.html:60
+msgid "Variant properties"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_properties.html:81
+msgid "Property values"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_properties.html:82
+msgid ""
+"This product has variants. Enter the values of its properties for each "
+"variant, on its tab “Properties”."
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_properties.html:84
+msgid "To the variants"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_property_group_results.html:21
+#, python-format
+msgid "%(shown)s of %(total)s shown – type to narrow the list."
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_property_group_results.html:25
+msgid "No matching property groups."
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_property_group_row.html:10
+#: manage/templates/manage/products/tabs/_property_value_section.html:10
+msgid "Edit property group"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_property_group_row.html:12
+#, python-format
+msgid "%(counter)s property"
+msgid_plural "%(counter)s properties"
+msgstr[0] ""
+msgstr[1] ""
+
+#: manage/templates/manage/products/tabs/_property_value_input.html:11
+#: manage/templates/manage/products/tabs/_property_value_input.html:43
+msgid "Edit property"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_property_value_input.html:35
+msgid "Show fewer"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_property_value_input.html:38
+#, python-format
+msgid "Show all %(counter)s option"
+msgid_plural "Show all %(counter)s options"
+msgstr[0] ""
+msgstr[1] ""
+
+#: manage/templates/manage/products/tabs/_stock.html:8
+msgid "Dimensions & Weight"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_stock.html:115
+msgid "Stock Management"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_stock.html:158
+msgid "Delivery"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_stock.html:265
+msgid "Packing"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_variant_row.html:9
+#, python-format
+msgid "Variant „%(name)s“"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_variant_row.html:21
+msgid "Move variant (Alt+Arrow up/down)"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_variant_row.html:30
+msgid "Manage"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_variant_row.html:33
+msgid "View product"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_variants.html:17
+msgid "Local properties"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_variants.html:20
+msgid "New property name"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_variants.html:21
+msgid "Add property"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_variants.html:32
+msgid "Add Variants"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_variants.html:54
+msgid "Add variants"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_variants.html:95
+msgid "None (first deliverable variant)"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_variants.html:106
+msgid "No variants"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_variants.html:119
+#, python-format
+msgid ""
+"The default variant “%(name)s” is not deliverable, so category pages and the "
+"product page show the product as not deliverable. Choose “None (first "
+"deliverable variant)” or another variant in the column “Default”."
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_variants.html:124
+msgid "Display type"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_variants.html:145
+msgid "Saving deletes:"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_variants_local_property.html:9
+#, python-format
+msgid "Property „%(name)s“ and its options"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_variants_local_property.html:16
+msgid "Move property (Alt+Arrow up/down)"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_variants_local_property.html:21
+msgid "Property name"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_variants_local_property.html:44
+#: manage/templates/manage/products/tabs/_variants_local_property.html:45
+msgid "Option names, separated by semicolons"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_variants_local_property.html:46
+msgid "Add option"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_variants_local_property_option.html:9
+#, python-format
+msgid "Option „%(name)s“ of „%(property)s“"
+msgstr ""
+
+#: manage/templates/manage/products/tabs/_variants_local_property_option.html:21
+msgid "Move option (Alt+Arrow up/down)"
+msgstr ""
+
+#: manage/templates/manage/properties/_new_option_row.html:13
+#: manage/templates/manage/properties/_options.html:41
+#: manage/templates/manage/properties/_options.html:42
+msgid "Delete option"
+msgstr ""
+
+#: manage/templates/manage/properties/_options.html:11
+msgid "Select field options"
+msgstr ""
+
+#: manage/templates/manage/properties/_options.html:56
+msgid "Option name"
+msgstr ""
+
+#: manage/templates/manage/properties/_options.html:64
+#: manage/templates/manage/shop/tabs/_units.html:64
+msgid "Add"
+msgstr ""
+
+#: manage/templates/manage/properties/add_property.html:4
+#: manage/templates/manage/properties/add_property.html:15
+#: manage/templates/manage/properties/property.html:102
+msgid "Add Property"
+msgstr ""
+
+#: manage/templates/manage/properties/delete_property.html:4
+#: manage/templates/manage/properties/delete_property.html:41
+#: manage/templates/manage/properties/property.html:111
+msgid "Delete Property"
+msgstr ""
+
+#: manage/templates/manage/properties/delete_property.html:9
+msgid "Are you sure you want to delete this property?"
+msgstr ""
+
+#: manage/templates/manage/properties/delete_property.html:14
+msgid "Property Details"
+msgstr ""
+
+#: manage/templates/manage/properties/no_properties.html:12
+msgid "No Properties Found"
+msgstr ""
+
+#: manage/templates/manage/properties/no_properties.html:14
+msgid ""
+"You haven't created any properties yet. Properties define the "
+"characteristics of your products."
+msgstr ""
+
+#: manage/templates/manage/properties/no_properties.html:22
+msgid "Add Your First Property"
+msgstr ""
+
+#: manage/templates/manage/properties/property.html:28
+#: manage/templates/manage/property_groups/tabs/_properties.html:27
+msgid "Search properties"
+msgstr ""
+
+#: manage/templates/manage/properties/property.html:39
+msgid "Filter properties"
+msgstr ""
+
+#: manage/templates/manage/properties/property.html:41
+msgctxt "property"
+msgid "Use"
+msgstr ""
+
+#: manage/templates/manage/properties/property.html:47
+msgctxt "property"
+msgid "Type"
+msgstr ""
+
+#: manage/templates/manage/properties/property.html:48
+#: manage/templates/manage/properties/property.html:63
+msgctxt "property type"
+msgid "Text"
+msgstr ""
+
+#: manage/templates/manage/properties/property.html:49
+#: manage/templates/manage/properties/property.html:63
+msgctxt "property type"
+msgid "Number"
+msgstr ""
+
+#: manage/templates/manage/properties/property.html:50
+#: manage/templates/manage/properties/property.html:63
+msgctxt "property type"
+msgid "Select"
+msgstr ""
+
+#: manage/templates/manage/properties/property.html:52
+#: manage/templates/manage/property_groups/property_group.html:41
+msgid "Without products"
+msgstr ""
+
+#: manage/templates/manage/properties/property.html:75
+msgid ""
+"Property groups with this property · products that have it through these "
+"groups"
+msgstr ""
+
+#: manage/templates/manage/properties/property.html:75
+#, python-format
+msgid "%(counter)s group"
+msgid_plural "%(counter)s groups"
+msgstr[0] ""
+msgstr[1] ""
+
+#: manage/templates/manage/properties/property.html:75
+#: manage/templates/manage/property_groups/remove_confirm.html:28
+#, python-format
+msgid "%(counter)s product"
+msgid_plural "%(counter)s products"
+msgstr[0] ""
+msgstr[1] ""
+
+#: manage/templates/manage/properties/property.html:79
+#: manage/templates/manage/property_groups/tabs/_properties.html:77
+msgid "No properties found."
+msgstr ""
+
+#: manage/templates/manage/properties/property.html:183
+msgid "Field Type"
+msgstr ""
+
+#: manage/templates/manage/properties/property.html:187
+msgid "Select Field Properties"
+msgstr ""
+
+#: manage/templates/manage/properties/property.html:204
+msgid "Number Field Properties"
+msgstr ""
+
+#: manage/templates/manage/properties/property.html:213
+msgid "Step Properties"
+msgstr ""
+
+#: manage/templates/manage/properties/tabs/_products.html:4
+msgid "The products that have this property through their property groups."
+msgstr ""
+
+#: manage/templates/manage/properties/tabs/_products.html:19
+msgid "No product has this property."
+msgstr ""
+
+#: manage/templates/manage/properties/tabs/_property_groups.html:40
+#: manage/templates/manage/properties/tabs/_property_groups.html:68
+#: manage/templates/manage/property_groups/tabs/_properties.html:67
+#: manage/templates/manage/property_groups/tabs/_properties.html:106
+#: manage/templates/manage/snippets/product_list_offered.html:19
+#: manage/templates/manage/snippets/product_list_picked.html:29
+msgid "Sort"
+msgstr ""
+
+#: manage/templates/manage/properties/tabs/_property_groups.html:49
+#: manage/templates/manage/property_groups/property_group.html:58
+msgid "No property groups found."
+msgstr ""
+
+#: manage/templates/manage/properties/tabs/_property_groups.html:61
+msgid "Property groups of this property"
+msgstr ""
+
+#: manage/templates/manage/property_groups/add_property_group.html:4
+#: manage/templates/manage/property_groups/add_property_group.html:10
+#: manage/templates/manage/property_groups/property_group.html:81
+msgid "Add Property Group"
+msgstr ""
+
+#: manage/templates/manage/property_groups/delete_property_group.html:4
+#: manage/templates/manage/property_groups/delete_property_group.html:32
+#: manage/templates/manage/property_groups/property_group.html:90
+msgid "Delete Property Group"
+msgstr ""
+
+#: manage/templates/manage/property_groups/delete_property_group.html:9
+msgid "Are you sure you want to delete this property group?"
+msgstr ""
+
+#: manage/templates/manage/property_groups/delete_property_group.html:14
+msgid "Property Group Details"
+msgstr ""
+
+#: manage/templates/manage/property_groups/no_property_groups.html:12
+msgid "No Property Groups"
+msgstr ""
+
+#: manage/templates/manage/property_groups/no_property_groups.html:14
+msgid ""
+"You haven't created any property groups yet. Property groups help organize "
+"product properties and make them easier to manage."
+msgstr ""
+
+#: manage/templates/manage/property_groups/no_property_groups.html:22
+msgid "Create Your First Property Group"
+msgstr ""
+
+#: manage/templates/manage/property_groups/property_group.html:39
+msgid "Filter property groups"
+msgstr ""
+
+#: manage/templates/manage/property_groups/property_group.html:42
+msgid "Without properties"
+msgstr ""
+
+#: manage/templates/manage/property_groups/remove_confirm.html:11
+msgid "Remove options"
+msgstr ""
+
+#: manage/templates/manage/property_groups/remove_confirm.html:11
+msgid "Remove property from groups"
+msgstr ""
+
+#: manage/templates/manage/property_groups/remove_confirm.html:11
+msgid "Remove properties"
+msgstr ""
+
+#: manage/templates/manage/property_groups/remove_confirm.html:11
+msgid "Remove products"
+msgstr ""
+
+#: manage/templates/manage/property_groups/remove_confirm.html:16
+#, python-format
+msgid "These options of “%(name)s” will be deleted when saving:"
+msgstr ""
+
+#: manage/templates/manage/property_groups/remove_confirm.html:18
+#, python-format
+msgid "“%(name)s” will be removed from these groups when saving:"
+msgstr ""
+
+#: manage/templates/manage/property_groups/remove_confirm.html:20
+#, python-format
+msgid "These properties will be removed from “%(name)s” when saving:"
+msgstr ""
+
+#: manage/templates/manage/property_groups/remove_confirm.html:22
+#, python-format
+msgid "These products will be removed from “%(name)s” when saving:"
+msgstr ""
+
+#: manage/templates/manage/property_groups/remove_confirm.html:30
+#, python-format
+msgid "%(counter)s of them loses its values for the properties of this group"
+msgid_plural ""
+"%(counter)s of them lose their values for the properties of this group"
+msgstr[0] ""
+msgstr[1] ""
+
+#: manage/templates/manage/property_groups/remove_confirm.html:32
+msgid "none of them has values for the properties of this group"
+msgstr ""
+
+#: manage/templates/manage/property_groups/remove_confirm.html:41
+#, python-format
+msgid "%(counter)s product loses this option as its value"
+msgid_plural "%(counter)s products lose this option as their value"
+msgstr[0] ""
+msgstr[1] ""
+
+#: manage/templates/manage/property_groups/remove_confirm.html:43
+msgid "no products have it as their value"
+msgstr ""
+
+#: manage/templates/manage/property_groups/remove_confirm.html:47
+msgid "loses its values for the properties of this group"
+msgstr ""
+
+#: manage/templates/manage/property_groups/remove_confirm.html:49
+msgid "has no values for the properties of this group"
+msgstr ""
+
+#: manage/templates/manage/property_groups/remove_confirm.html:54
+#, python-format
+msgid "%(counter)s product loses its value for “%(name)s”"
+msgid_plural "%(counter)s products lose their value for “%(name)s”"
+msgstr[0] ""
+msgstr[1] ""
+
+#: manage/templates/manage/property_groups/remove_confirm.html:56
+#, python-format
+msgid "%(counter)s product loses its value for it"
+msgid_plural "%(counter)s products lose their value for it"
+msgstr[0] ""
+msgstr[1] ""
+
+#: manage/templates/manage/property_groups/remove_confirm.html:60
+msgid "no products have a value for it"
+msgstr ""
+
+#: manage/templates/manage/property_groups/remove_confirm.html:66
+msgid "This cannot be undone."
+msgstr ""
+
+#: manage/templates/manage/property_groups/tabs/_products.html:6
+msgid "Search the products of this property group"
+msgstr ""
+
+#: manage/templates/manage/property_groups/tabs/_properties.html:17
+msgid "Search properties..."
+msgstr ""
+
+#: manage/templates/manage/property_groups/tabs/_properties.html:40
+msgid "Property Type"
+msgstr ""
+
+#: manage/templates/manage/property_groups/tabs/_properties.html:41
+msgid "All Types"
+msgstr ""
+
+#: manage/templates/manage/property_groups/tabs/_properties.html:99
+msgid "Properties of this property group"
+msgstr ""
+
+#: manage/templates/manage/review_mails/_main.html:8
+msgid "Rating mails sent"
+msgstr ""
+
+#: manage/templates/manage/review_mails/_main.html:21
+msgid "Last change of state"
+msgstr ""
+
+#: manage/templates/manage/review_mails/_main.html:52
+msgid "View order"
+msgstr ""
+
+#: manage/templates/manage/review_mails/_main.html:64
+msgid "No e-mails have been sent"
+msgstr ""
+
+#: manage/templates/manage/review_mails/_main.html:75 order/settings.py:17
+msgid "Sent"
+msgstr ""
+
+#: manage/templates/manage/review_mails/_main.html:83
+msgid "Sent rating mails"
+msgstr ""
+
+#: manage/templates/manage/review_mails/_main.html:94
+msgid "Sent at"
+msgstr ""
+
+#: manage/templates/manage/review_mails/_main.html:96
+#: manage/templates/manage/review_mails/_main.html:133
+msgid "Order date"
+msgstr ""
+
+#: manage/templates/manage/review_mails/_main.html:100
+msgid "Review"
+msgstr ""
+
+#: manage/templates/manage/review_mails/_main.html:112
+msgid "No rating mails have been sent yet"
+msgstr ""
+
+#: manage/templates/manage/review_mails/_main.html:121
+msgid "Waiting orders"
+msgstr ""
+
+#: manage/templates/manage/review_mails/_main.html:134
+msgid "Due on"
+msgstr ""
+
+#: manage/templates/manage/review_mails/_main.html:149
+msgid "No orders for rating mails"
+msgstr ""
+
+#: manage/templates/manage/review_mails/_main.html:150
+msgid ""
+"Orders in the states chosen for rating mails appear here until their rating "
+"mail is sent."
+msgstr ""
+
+#: manage/templates/manage/review_mails/_send_button.html:6
+#, python-format
+msgid "Send rating mails (%(count)s)"
+msgstr ""
+
+#: manage/templates/manage/review_mails/_send_button.html:7
+msgid "Sending…"
+msgstr ""
+
+#: manage/templates/manage/review_mails/_sent_mails_rows.html:15
+msgid "Show review"
+msgstr ""
+
+#: manage/templates/manage/review_mails/_waiting_orders_rows.html:9
+msgid "now"
+msgstr ""
+
+#: manage/templates/manage/review_mails/review_mails.html:15
+msgid "Sending"
+msgstr ""
+
+#: manage/templates/manage/review_mails/review_mails.html:25
+msgid "Test"
+msgstr ""
+
+#: manage/templates/manage/review_mails/review_mails.html:26
+msgid "The mails go only to the shop's notification addresses."
+msgstr ""
+
+#: manage/templates/manage/review_mails/review_mails.html:30
+msgid "Copy to the shop"
+msgstr ""
+
+#: manage/templates/manage/review_mails/review_mails.html:31
+msgid ""
+"The shop's notification addresses get a copy of each mail (not in a test)."
+msgstr ""
+
+#: manage/templates/manage/review_mails/review_mails.html:40
+msgid "Settings"
+msgstr ""
+
+#: manage/templates/manage/review_mails/review_mails.html:45
+msgid "Delay"
+msgstr ""
+
+#: manage/templates/manage/review_mails/review_mails.html:46
+#, python-format
+msgid "%(days)s day after the change of state"
+msgid_plural "%(days)s days after the change of state"
+msgstr[0] ""
+msgstr[1] ""
+
+#: manage/templates/manage/review_mails/review_mails.html:47
+msgid "Maximum age"
+msgstr ""
+
+#: manage/templates/manage/review_mails/review_mails.html:48
+#, python-format
+msgid "%(days)s day"
+msgid_plural "%(days)s days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: manage/templates/manage/review_mails/review_mails.html:49
+msgid "Order states"
+msgstr ""
+
+#: manage/templates/manage/review_mails/review_mails.html:50
+msgid "none, no mails are sent"
+msgstr ""
+
+#: manage/templates/manage/review_mails/review_mails.html:53
+msgid "Change settings"
+msgstr ""
+
+#: manage/templates/manage/reviews/_review_rows.html:33
+msgid "View Review"
+msgstr ""
+
+#: manage/templates/manage/reviews/_review_rows.html:41
+#: manage/templates/manage/reviews/delete_review.html:4
+#: manage/templates/manage/reviews/delete_review.html:43
+#: manage/templates/manage/reviews/review.html:72
+msgid "Delete Review"
+msgstr ""
+
+#: manage/templates/manage/reviews/_sidebar_rows.html:32
+#: manage/templates/manage/reviews/review_list.html:123
+msgid "No reviews found"
+msgstr ""
+
+#: manage/templates/manage/reviews/delete_review.html:9
+msgid "Are you sure you want to delete this review?"
+msgstr ""
+
+#: manage/templates/manage/reviews/delete_review.html:14
+msgid "Review Details"
+msgstr ""
+
+#: manage/templates/manage/reviews/delete_review.html:32
+msgid "Comment"
+msgstr ""
+
+#: manage/templates/manage/reviews/no_reviews.html:13
+msgid "No Reviews Available"
+msgstr ""
+
+#: manage/templates/manage/reviews/no_reviews.html:15
+msgid ""
+"There are currently no reviews in the system. Reviews will appear here once "
+"customers start leaving feedback on products."
+msgstr ""
+
+#: manage/templates/manage/reviews/no_reviews.html:18
+msgid "Manage Products"
+msgstr ""
+
+#: manage/templates/manage/reviews/review.html:66
+msgid "All Reviews"
+msgstr ""
+
+#: manage/templates/manage/reviews/review_list.html:90
+#: manage/templates/manage/reviews/tabs/_data.html:31
+msgid "Rating"
+msgstr ""
+
+#: manage/templates/manage/reviews/review_list.html:124
+msgid "No reviews match your current filter criteria."
+msgstr ""
+
+#: manage/templates/manage/reviews/tabs/_data.html:8
+msgid "Review Information"
+msgstr ""
+
+#: manage/templates/manage/reviews/tabs/_data.html:13
+msgid "Review ID"
+msgstr ""
+
+#: manage/templates/manage/reviews/tabs/_data.html:16
+msgid "User Name"
+msgstr ""
+
+#: manage/templates/manage/reviews/tabs/_data.html:19
+msgid "User Email"
+msgstr ""
+
+#: manage/templates/manage/reviews/tabs/_data.html:54
+msgid "Update"
+msgstr ""
+
+#: manage/templates/manage/reviews/tabs/_data.html:74
+msgid "Review Comment"
+msgstr ""
+
+#: manage/templates/manage/seo/seo.html:12
+msgid "Save SEO"
+msgstr ""
+
+#: manage/templates/manage/shipping_methods/add_shipping_method.html:4
+#: manage/templates/manage/shipping_methods/add_shipping_method.html:15
+#: manage/templates/manage/shipping_methods/no_shipping_methods.html:23
+#: manage/templates/manage/shipping_methods/shipping_method.html:41
+msgid "Add Shipping Method"
+msgstr ""
+
+#: manage/templates/manage/shipping_methods/delete_shipping_method.html:4
+#: manage/templates/manage/shipping_methods/delete_shipping_method.html:42
+#: manage/templates/manage/shipping_methods/shipping_method.html:50
+msgid "Delete Shipping Method"
+msgstr ""
+
+#: manage/templates/manage/shipping_methods/delete_shipping_method.html:9
+msgid "Are you sure you want to delete this shipping method?"
+msgstr ""
+
+#: manage/templates/manage/shipping_methods/delete_shipping_method.html:14
+msgid "Shipping Method Details"
+msgstr ""
+
+#: manage/templates/manage/shipping_methods/delete_shipping_method.html:35
+msgid ""
+"This action cannot be undone. All customers using this shipping method will "
+"be switched to the default shipping method."
+msgstr ""
+
+#: manage/templates/manage/shipping_methods/no_shipping_methods.html:4
+msgid "No Shipping Methods"
+msgstr ""
+
+#: manage/templates/manage/shipping_methods/no_shipping_methods.html:16
+msgid "There are no shipping methods yet."
+msgstr ""
+
+#: manage/templates/manage/shipping_methods/shipping_method.html:19
+msgid "No shipping methods found."
+msgstr ""
+
+#: manage/templates/manage/shop/shop.html:14
+msgid "Shop Settings"
+msgstr ""
+
+#: manage/templates/manage/shop/tabs/_unit_handle.html:6
+#: manage/templates/manage/snippets/sortable_item_handle.html:12
+msgid "Drag to move, or press Alt+Arrow"
+msgstr ""
+
+#: manage/templates/manage/shop/tabs/_unit_handle.html:6
+#: manage/templates/manage/snippets/sortable_item_handle.html:13
+msgid "Move (Alt+Arrow)"
+msgstr ""
+
+#: manage/templates/manage/shop/tabs/_units.html:12
+msgid ""
+"The units the product forms offer for the price unit, the quantity field "
+"unit, the packing unit and the base price unit. Renaming a unit renames it "
+"in the products that use it; a unit products still use cannot be deleted."
+msgstr ""
+
+#: manage/templates/manage/shop/tabs/_units.html:60
+msgid "New unit"
+msgstr ""
+
+#: manage/templates/manage/snippets/dropzone.html:9
+msgid "Drop files here or click to choose"
+msgstr ""
+
+#: manage/templates/manage/snippets/dropzone.html:10
+msgid "Drop a file here or click to choose"
+msgstr ""
+
+#: manage/templates/manage/snippets/dropzone.html:11
+msgid "Not accepted here (wrong type of file):"
+msgstr ""
+
+#: manage/templates/manage/snippets/dropzone.html:12
+msgid "Please drop only one file here."
+msgstr ""
+
+#: manage/templates/manage/snippets/load_more.html:21
+msgid "Load previous"
+msgstr ""
+
+#: manage/templates/manage/snippets/load_more.html:26
+msgid "Load more"
+msgstr ""
+
+#: manage/templates/manage/snippets/pagination.html:22
+msgid "Pagination"
+msgstr ""
+
+#: manage/templates/manage/snippets/pagination.html:26
+#: manage/templates/manage/snippets/pagination.html:154
+#, python-format
+msgid ""
+"\n"
+"            Page %(current)s of %(total)s\n"
+"            "
+msgstr ""
+
+#: manage/templates/manage/snippets/pagination.html:38
+msgid "First page"
+msgstr ""
+
+#: manage/templates/manage/snippets/pagination.html:45
+msgid "Previous page"
+msgstr ""
+
+#: manage/templates/manage/snippets/pagination.html:125
+msgid "Next page"
+msgstr ""
+
+#: manage/templates/manage/snippets/pagination.html:132
+msgid "Last page"
+msgstr ""
+
+#: manage/templates/manage/snippets/pagination.html:142
+#, python-format
+msgid ""
+"\n"
+"                    Page %(current)s of %(total)s\n"
+"                    "
+msgstr ""
+
+#: manage/templates/manage/snippets/product_list_filters.html:16
+msgid "Search Products"
+msgstr ""
+
+#: manage/templates/manage/snippets/product_list_filters.html:40
+msgid "All Categories"
+msgstr ""
+
+#: manage/templates/manage/snippets/product_list_filters.html:41
+msgid "No Category"
+msgstr ""
+
+#: manage/templates/manage/snippets/product_list_filters.html:64
+msgid "Only active products"
+msgstr ""
+
+#: manage/templates/manage/snippets/sortable_items_confirm.html:16
+msgid ""
+"Saving deletes the <strong data-remove-count></strong> files marked “Will be "
+"removed”. This cannot be undone."
+msgstr ""
+
+#: manage/templates/manage/static_blocks/add_static_block.html:4
+#: manage/templates/manage/static_blocks/add_static_block.html:15
+#: manage/templates/manage/static_blocks/static_block.html:56
+msgid "Add Static Block"
+msgstr ""
+
+#: manage/templates/manage/static_blocks/delete_static_block.html:4
+#: manage/templates/manage/static_blocks/delete_static_block.html:38
+#: manage/templates/manage/static_blocks/static_block.html:65
+msgid "Delete Static Block"
+msgstr ""
+
+#: manage/templates/manage/static_blocks/delete_static_block.html:9
+msgid "Are you sure you want to delete this static block?"
+msgstr ""
+
+#: manage/templates/manage/static_blocks/delete_static_block.html:14
+msgid "Static Block Details"
+msgstr ""
+
+#: manage/templates/manage/static_blocks/no_static_blocks.html:12
+msgid "No Static Blocks"
+msgstr ""
+
+#: manage/templates/manage/static_blocks/no_static_blocks.html:14
+msgid ""
+"You haven't created any static blocks yet. Static blocks allow you to add "
+"custom HTML content to your store pages."
+msgstr ""
+
+#: manage/templates/manage/static_blocks/no_static_blocks.html:22
+msgid "Create Your First Static Block"
+msgstr ""
+
+#: manage/templates/manage/static_blocks/static_block.html:25
+msgid "Search static blocks"
+msgstr ""
+
+#: manage/templates/manage/static_blocks/static_block.html:34
+msgid "No static blocks found."
+msgstr ""
+
+#: manage/templates/manage/static_blocks/tabs/_files.html:38
+msgid "There are no files"
+msgstr ""
+
+#: manage/templates/manage/static_blocks/tabs/_files.html:45
+msgid "Add files"
+msgstr ""
+
+#: manage/templates/manage/static_blocks/tabs/_files.html:55
+msgid "Upload files"
+msgstr ""
+
+#: manage/templates/manage/tools/tools.html:13
+msgid "Tools"
+msgstr ""
+
+#: manage/templates/manage/tools/tools.html:46
+msgid "Execute"
+msgstr ""
+
+#: manage/templates/manage/topsellers/topseller.html:10
+msgid "Topsellers"
+msgstr ""
+
+#: manage/templates/manage/topsellers/topseller.html:30
+msgid "Topseller Products"
+msgstr ""
+
+#: manage/templates/manage/voucher/add_voucher_group.html:4
+#: manage/templates/manage/voucher/voucher_group.html:56
+msgid "Add Voucher Group"
+msgstr ""
+
+#: manage/templates/manage/voucher/delete_voucher_group.html:4
+#: manage/templates/manage/voucher/delete_voucher_group.html:37
+#: manage/templates/manage/voucher/voucher_group.html:65
+msgid "Delete Voucher Group"
+msgstr ""
+
+#: manage/templates/manage/voucher/delete_voucher_group.html:9
+msgid "Are you sure you want to delete this voucher group?"
+msgstr ""
+
+#: manage/templates/manage/voucher/delete_voucher_group.html:14
+msgid "Voucher Group Details"
+msgstr ""
+
+#: manage/templates/manage/voucher/delete_voucher_group.html:30
+msgid ""
+"This will also delete all vouchers in this group. This action cannot be "
+"undone."
+msgstr ""
+
+#: manage/templates/manage/voucher/delete_vouchers.html:4
+#: manage/templates/manage/voucher/tabs/_vouchers.html:140
+msgid "Delete selected vouchers"
+msgstr ""
+
+#: manage/templates/manage/voucher/delete_vouchers.html:10
+#, python-format
+msgid "%(counter)s voucher will be deleted."
+msgid_plural "%(counter)s vouchers will be deleted."
+msgstr[0] ""
+msgstr[1] ""
+
+#: manage/templates/manage/voucher/delete_vouchers.html:12
+#, python-format
+msgid "%(counter)s of them has already been used."
+msgid_plural "%(counter)s of them have already been used."
+msgstr[0] ""
+msgstr[1] ""
+
+#: manage/templates/manage/voucher/delete_vouchers.html:31
+msgid "Please select the vouchers you want to delete first."
+msgstr ""
+
+#: manage/templates/manage/voucher/no_voucher_groups.html:12
+msgid "No Voucher Groups"
+msgstr ""
+
+#: manage/templates/manage/voucher/no_voucher_groups.html:14
+msgid ""
+"You haven't created any voucher groups yet. Voucher groups help organize "
+"your discount vouchers and promotional codes."
+msgstr ""
+
+#: manage/templates/manage/voucher/no_voucher_groups.html:22
+msgid "Create Your First Voucher Group"
+msgstr ""
+
+#: manage/templates/manage/voucher/tabs/_options.html:6
+msgid "These options apply globally to all voucher groups."
+msgstr ""
+
+#: manage/templates/manage/voucher/tabs/_vouchers.html:7
+msgid "Existing Vouchers"
+msgstr ""
+
+#: manage/templates/manage/voucher/tabs/_vouchers.html:16
+msgid "Search vouchers..."
+msgstr ""
+
+#: manage/templates/manage/voucher/tabs/_vouchers.html:26
+msgid "Search vouchers"
+msgstr ""
+
+#: manage/templates/manage/voucher/tabs/_vouchers.html:39
+msgid "All vouchers"
+msgstr ""
+
+#: manage/templates/manage/voucher/tabs/_vouchers.html:41
+msgid "Used vouchers"
+msgstr ""
+
+#: manage/templates/manage/voucher/tabs/_vouchers.html:44
+msgid "Unused vouchers"
+msgstr ""
+
+#: manage/templates/manage/voucher/tabs/_vouchers.html:56
+#, python-format
+msgid ""
+"\n"
+"                        %(counter)s voucher found\n"
+"                    "
+msgid_plural ""
+"\n"
+"                        %(counter)s vouchers found\n"
+"                    "
+msgstr[0] ""
+msgstr[1] ""
+
+#: manage/templates/manage/voucher/tabs/_vouchers.html:62
+msgid "for"
+msgstr ""
+
+#: manage/templates/manage/voucher/tabs/_vouchers.html:66
+msgid "used only"
+msgstr ""
+
+#: manage/templates/manage/voucher/tabs/_vouchers.html:68
+msgid "unused only"
+msgstr ""
+
+#: manage/templates/manage/voucher/tabs/_vouchers.html:74
+msgid "Clear filters"
+msgstr ""
+
+#: manage/templates/manage/voucher/tabs/_vouchers.html:88
+msgid "Kind"
+msgstr ""
+
+#: manage/templates/manage/voucher/tabs/_vouchers.html:93
+msgid "Uses"
+msgstr ""
+
+#: manage/templates/manage/voucher/tabs/_vouchers.html:94 voucher/models.py:36
+msgid "Reserved"
+msgstr ""
+
+#: manage/templates/manage/voucher/tabs/_vouchers.html:146
+msgid "No vouchers found."
+msgstr ""
+
+#: manage/templates/manage/voucher/tabs/_vouchers.html:153
+msgid "Add New Vouchers"
+msgstr ""
+
+#: manage/templates/manage/voucher/tabs/_vouchers.html:160
+msgid "Add vouchers"
+msgstr ""
+
+#: manage/templates/manage/voucher/voucher_group.html:11
+msgid "Voucher groups"
+msgstr ""
+
+#: manage/templates/manage/voucher/voucher_group.html:25
+msgid "Search voucher groups"
+msgstr ""
+
+#: manage/templates/manage/voucher/voucher_group.html:34
+msgid "No voucher groups found."
+msgstr ""
+
+#: manage/templates/manage/voucher/voucher_group.html:45
+msgid "Voucher Groups"
+msgstr ""
+
+#: manage/templates/manage/voucher/voucher_group.html:75
+msgid "Options"
+msgstr ""
+
+#: manage/templatetags/lfs_manage_tags.py:19
+msgctxt "tab"
+msgid "Carousel"
+msgstr ""
+
+#: manage/templatetags/lfs_manage_tags.py:20
+msgctxt "tab"
+msgid "Data"
+msgstr ""
+
+#: manage/templatetags/lfs_manage_tags.py:21
+msgctxt "tab"
+msgid "Default Values"
+msgstr ""
+
+#: manage/templatetags/lfs_manage_tags.py:22
+msgctxt "tab"
+msgid "List"
+msgstr ""
+
+#: manage/templatetags/lfs_manage_tags.py:23
+msgctxt "tab"
+msgid "Order Numbers"
+msgstr ""
+
+#: manage/templatetags/lfs_manage_tags.py:24
+msgctxt "tab"
+msgid "Portlets"
+msgstr ""
+
+#: manage/templatetags/lfs_manage_tags.py:25
+msgctxt "tab"
+msgid "Products"
+msgstr ""
+
+#: manage/templatetags/lfs_manage_tags.py:26
+msgctxt "tab"
+msgid "Properties"
+msgstr ""
+
+#: manage/templatetags/lfs_manage_tags.py:27
+msgctxt "tab"
+msgid "Property Groups"
+msgstr ""
+
+#: manage/templatetags/lfs_manage_tags.py:28
+msgctxt "tab"
+msgid "SEO"
+msgstr ""
+
+#: manage/templatetags/lfs_manage_tags.py:29
+msgctxt "tab"
+msgid "Units"
+msgstr ""
+
+#: manage/templatetags/lfs_manage_tags.py:30
+msgctxt "tab"
+msgid "Upload"
+msgstr ""
+
+#: manage/templatetags/lfs_manage_tags.py:31
+msgctxt "tab"
+msgid "View"
+msgstr ""
+
+#: manage/tools/views.py:25
+msgid "Clear Cache"
+msgstr ""
+
+#: manage/tools/views.py:26
+msgid "Clears the whole cache"
+msgstr ""
+
+#: manage/tools/views.py:31
+msgid "Set Category Levels"
+msgstr ""
+
+#: manage/tools/views.py:32
+msgid "Sets the category levels based on the position in category hierarchy"
+msgstr ""
+
+#: manage/tools/views.py:37
+msgid "Reindex Topseller"
+msgstr ""
+
+#: manage/tools/views.py:38
+msgid "Clears and reindexes the topsellers"
+msgstr ""
+
+#: manage/tools/views.py:43
+msgid "Update Effective Prices"
+msgstr ""
+
+#: manage/tools/views.py:44
+msgid "Saves the price or sale price to effective price"
+msgstr ""
+
+#: manage/tools/views.py:56
+msgid "Topseller have been reindexed."
+msgstr ""
+
+#: manage/tools/views.py:64
+msgid "Cache has been cleared."
+msgstr ""
+
+#: manage/tools/views.py:72
+msgid "Category levels have been created."
+msgstr ""
+
+#: manage/tools/views.py:82
+msgid "Effective prices have been set."
+msgstr ""
+
+#: manage/vouchers/forms.py:38
+msgid "Number of vouchers to create"
+msgstr ""
+
+#: manage/vouchers/forms.py:40
+msgid "Start date"
+msgstr ""
+
+#: manage/vouchers/forms.py:41
+msgid "End date"
+msgstr ""
+
+#: manage/vouchers/forms.py:42
+msgid "Kind of"
+msgstr ""
+
+#: manage/vouchers/forms.py:44
+msgid "Effective from"
+msgstr ""
+
+#: manage/vouchers/forms.py:44
+msgid "Minimum cart price from which the vouchers are valid"
+msgstr ""
+
+#: manage/vouchers/forms.py:48 portlet/models/featured.py:23
+#: portlet/models/forsale.py:20 portlet/models/latest.py:24
+msgid "Limit"
+msgstr ""
+
+#: manage/vouchers/forms.py:51
+msgid "How many times the voucher can be used; 0 for unlimited."
+msgstr ""
+
+#: manage/vouchers/forms.py:57
+msgid "Determines if voucher can be summed up with other discounts"
+msgstr ""
+
+#: manage/vouchers/views.py:123
+msgid "Voucher group has been saved."
+msgstr ""
+
+#: manage/vouchers/views.py:168
+msgid "Unable to create unique Vouchers for the options specified."
+msgstr ""
+
+#: manage/vouchers/views.py:187
+msgid "Vouchers have been created."
+msgstr ""
+
+#: manage/vouchers/views.py:256
+msgid "Voucher options have been saved."
+msgstr ""
+
+#: manage/vouchers/views.py:290
+msgid "Voucher group has been created."
+msgstr ""
+
+#: manage/vouchers/views.py:344
+#, python-format
+msgid "%(count)d vouchers have been deleted."
+msgstr ""
+
+#: manage/vouchers/views.py:366
+msgid "Voucher group and assigned vouchers have been deleted."
+msgstr ""
+
+#: manufacturer/views.py:45
+#, python-format
+msgid "%(count)d manufacturer"
+msgid_plural "%(count)d manufacturers"
+msgstr[0] ""
+msgstr[1] ""
+
+#: manufacturer/views.py:177 search/views.py:147
+#, python-format
+msgid "%(count)d product"
+msgid_plural "%(count)d products"
+msgstr[0] ""
+msgstr[1] ""
+
+#: marketing/models.py:28
+msgid "sales"
+msgstr ""
+
+#: marketing/models.py:56
+msgid "DATE_FORMAT"
+msgstr ""
+
+#: order/models.py:75
+msgid "firstname"
+msgstr ""
+
+#: order/models.py:76
+msgid "lastname"
+msgstr ""
+
+#: order/models.py:77
+msgid "email"
+msgstr ""
+
+#: order/models.py:90
+msgid "Shipping Price"
+msgstr ""
+
+#: order/models.py:91
+msgid "Shipping Tax"
+msgstr ""
+
+#: order/models.py:96
+msgid "Payment Price"
+msgstr ""
+
+#: order/models.py:97
+msgid "Payment Tax"
+msgstr ""
+
+#: order/models.py:100
+msgid "Bank identication code"
+msgstr ""
+
+#: order/models.py:104
+msgid "Voucher number"
+msgstr ""
+
+#: order/models.py:105
+msgid "Voucher value"
+msgstr ""
+
+#: order/models.py:106
+msgid "Voucher tax"
+msgstr ""
+
+#: order/models.py:108
+msgid "Message"
+msgstr ""
+
+#: order/models.py:109
+msgid "pay_link"
+msgstr ""
+
+#: order/models.py:112
+msgid "Delivery Date"
+msgstr ""
+
+#: order/models.py:163
+msgid "Price net"
+msgstr ""
+
+#: order/models.py:164
+msgid "Price gross"
+msgstr ""
+
+#: order/models.py:172
+msgid "Product quantity"
+msgstr ""
+
+#: order/models.py:173
+msgid "Product SKU"
+msgstr ""
+
+#: order/models.py:175
+msgid "Product price net"
+msgstr ""
+
+#: order/models.py:176
+msgid "Product price gross"
+msgstr ""
+
+#: order/models.py:177
+msgid "Product tax"
+msgstr ""
+
+#: order/models.py:252
+msgid "Order item"
+msgstr ""
+
+#: order/models.py:270
+msgid "Order delivery time"
+msgstr ""
+
+#: order/models.py:271
+msgid "Order delivery times"
+msgstr ""
+
+#: order/settings.py:14
+msgid "Submitted"
+msgstr ""
+
+#: order/settings.py:15
+msgid "Paid"
+msgstr ""
+
+#: order/settings.py:16
+msgid "Prepared"
+msgstr ""
+
+#: order/settings.py:18
+msgid "Closed"
+msgstr ""
+
+#: order/settings.py:19
+msgid "Canceled"
+msgstr ""
+
+#: order/settings.py:20
+msgid "Payment Failed"
+msgstr ""
+
+#: order/settings.py:21
+msgid "Payment Flagged"
+msgstr ""
+
+#: other_translations.py:5 settings.py:74 settings.py:78
+msgid "Price excludes tax"
+msgstr ""
+
+#: other_translations.py:6 settings.py:73 settings.py:77
+msgid "Price includes tax"
+msgstr ""
+
+#: other_translations.py:7
+msgid "Bulk prices calculator"
+msgstr ""
+
+#: other_translations.py:10
+msgid "Street / No"
+msgstr ""
+
+# Additional msgids DO NOT DELETE THIS
+#: other_translations.py:11
+msgid "Left"
+msgstr ""
+
+#: other_translations.py:12
+msgid "Right"
+msgstr ""
+
+#: other_translations.py:13
+msgid "Average Rating"
+msgstr ""
+
+#: other_translations.py:14
+msgid "Zip Code"
+msgstr ""
+
+#: other_translations.py:15
+msgid "Last Order Number"
+msgstr ""
+
+#: other_translations.py:16
+msgid "Format"
+msgstr ""
+
+#: other_translations.py:17 settings.py:81
+msgid "Cart Price"
+msgstr ""
+
+#: other_translations.py:18 settings.py:82
+msgid "Combined Length and Girth"
+msgstr ""
+
+#: page/admin.py:17
+msgid "Basic Information"
+msgstr ""
+
+#: page/admin.py:27
+msgid "Has File"
+msgstr ""
+
+#: page/admin.py:36
+msgid "View on Site"
+msgstr ""
+
+#: page/models.py:21
+msgid "Short text"
+msgstr ""
+
+#: page/models.py:22 portlet/models/text.py:14
+msgid "Text"
+msgstr ""
+
+#: payment/models.py:73
+msgid "note"
+msgstr ""
+
+#: payment/models.py:79
+msgid "Module"
+msgstr ""
+
+#: payment/models.py:123
+msgid "Payment method"
+msgstr ""
+
+#: payment/settings.py:16
+msgid "Mastercard"
+msgstr ""
+
+#: payment/settings.py:17
+msgid "Visacard"
+msgstr ""
+
+#: payment/settings.py:25
+msgid "Plain"
+msgstr ""
+
+#: payment/settings.py:27
+msgid "Credit Card"
+msgstr ""
+
+#: payment/utils.py:144
+msgid "The voucher has been used up meanwhile, please check your order."
+msgstr ""
+
+#: portlet/models/featured.py:21
+msgid "Featured products"
+msgstr ""
+
+#: portlet/models/featured.py:24 portlet/models/forsale.py:21
+#: portlet/models/latest.py:25
+msgid "Use current category"
+msgstr ""
+
+#: portlet/models/featured.py:25 portlet/models/forsale.py:22
+#: portlet/models/latest.py:26
+msgid "Slideshow"
+msgstr ""
+
+#: portlet/models/filter.py:17
+msgid "Show product filters"
+msgstr ""
+
+#: portlet/models/filter.py:18
+msgid "Show price filters"
+msgstr ""
+
+#: portlet/models/filter.py:19
+msgid "Show manufacturer filters"
+msgstr ""
+
+#: portlet/models/forsale.py:18
+msgid "Product Forsale"
+msgstr ""
+
+#: portlet/models/latest.py:22
+msgid "Latest products"
+msgstr ""
+
+#: portlet/templatetags/lfs_portlets_tags.py:69
+#: core/templatetags/lfs_tags.py:243
+msgid "Information"
+msgstr ""
+
+#: portlet/templatetags/lfs_portlets_tags.py:81
+msgid "Recent Products"
+msgstr ""
+
+#: shipping/models.py:76
+msgid "Note"
+msgstr ""
+
+#: shipping/models.py:162
+msgid "shipping_method"
+msgstr ""
+
+#: voucher/models.py:33
+msgid "Not valid yet"
+msgstr ""
+
+#: voucher/models.py:34
+msgid "Expired"
+msgstr ""
+
+#: voucher/models.py:35
+msgid "Used up"
+msgstr ""
+
+#: voucher/models.py:37
+msgid "Valid"
+msgstr ""
+
+#: voucher/settings.py:12
+msgid "The voucher is valid."
+msgstr ""
+
+#: voucher/settings.py:13
+msgid "The voucher is not active."
+msgstr ""
+
+#: voucher/settings.py:14
+msgid "The voucher has been already used."
+msgstr ""
+
+#: voucher/settings.py:15
+msgid "The voucher is not active yet."
+msgstr ""
+
+#: voucher/settings.py:16
+msgid "The voucher is not active any more."
+msgstr ""
+
+#: voucher/settings.py:17
+msgid "The voucher is not valid for this cart price."
+msgstr ""
+
+#: voucher/settings.py:18
+msgid "The voucher doesn't exist."
+msgstr ""
+
+#: voucher/settings.py:19
+msgid "The voucher is reserved at the moment."
+msgstr ""
+
+#: core/models.py:21
+msgid "Free return"
+msgstr ""
+
+#: core/models.py:22
+msgid "Customer pays the return"
+msgstr ""
+
+#: core/models.py:25
+msgid "By mail"
+msgstr ""
+
+#: core/models.py:26
+msgid "In store"
+msgstr ""
+
+#: core/models.py:33
+msgid "Country code"
+msgstr ""
+
+#: core/models.py:95
+msgid "Link"
+msgstr ""
+
+#: core/models.py:213
+msgid "Shop owner"
+msgstr ""
+
+#: core/models.py:218
+msgid "Where the shop is. The dashboard shows the weather there."
+msgstr ""
+
+#: core/models.py:220
+msgid "From e-mail address"
+msgstr ""
+
+#: core/models.py:221
+msgid "Notification email addresses"
+msgstr ""
+
+#: core/models.py:238
+msgid "Google Analytics ID"
+msgstr ""
+
+#: core/models.py:239
+msgid "Google Analytics Site Tracking"
+msgstr ""
+
+#: core/models.py:240
+msgid "Google Analytics E-Commerce Tracking"
+msgstr ""
+
+#: core/models.py:242
+msgid "Invoice countries"
+msgstr ""
+
+#: core/models.py:243
+msgid "Shipping countries"
+msgstr ""
+
+#: core/models.py:245
+msgid "Default shipping country"
+msgstr ""
+
+#: core/models.py:248
+msgid "Use international currency codes"
+msgstr ""
+
+#: core/models.py:257
+msgid "Checkout type"
+msgstr ""
+
+#: core/models.py:259
+msgid "Confirm TOC"
+msgstr ""
+
+#: core/models.py:267
+msgid "Return days"
+msgstr ""
+
+#: core/models.py:267
+msgid "Days to return a product; 0 means no returns."
+msgstr ""
+
+#: core/models.py:269
+msgid "Return fees"
+msgstr ""
+
+#: core/models.py:271
+msgid "Return method"
+msgstr ""
+
+#: core/models.py:276
+msgid "Shipping costs page"
+msgstr ""
+
+#: core/models.py:280
+msgid ""
+"The note \"inc. VAT\" below prices links to this page; without a page it is "
+"plain text."
+msgstr ""
+
+#: core/models.py:283
+msgid "Return policy page"
+msgstr ""
+
+#: core/models.py:286
+msgid ""
+"Path or URL of the page with the return policy, e.g. /page/"
+"widerrufsbelehrung/."
+msgstr ""
+
+#: core/models.py:293
+msgid ""
+"Customers can leave their e-mail address on a product that is not "
+"deliverable and get one mail when it is deliverable again."
+msgstr ""
+
+#: core/models.py:298
+msgid "Privacy policy page"
+msgstr ""
+
+#: core/models.py:301
+msgid ""
+"Path or URL of the page with the privacy policy, e.g. /page/datenschutz/."
+msgstr ""
+
+#: core/models.py:304
+msgid "Rating mail delay (days)"
+msgstr ""
+
+#: core/models.py:306
+msgid ""
+"Days after an order is closed until its customer is asked to rate the "
+"products."
+msgstr ""
+
+#: core/models.py:309
+msgid "Rating mail maximum age (days)"
+msgstr ""
+
+#: core/models.py:311
+msgid "Orders closed longer ago than this get no rating mail."
+msgstr ""
+
+#: core/models.py:314
+msgid "Rating mail order states"
+msgstr ""
+
+#: core/models.py:317
+msgid ""
+"Orders in these states get a rating mail; none chosen, no rating mails are "
+"sent."
+msgstr ""
+
+#: core/models.py:335
+msgid "The maximum age must be longer than the delay, or no order is mailed."
+msgstr ""
+
+#: core/settings.py:10
+msgid "Tabs"
+msgstr ""
+
+#: core/settings.py:11
+msgid "Footer"
+msgstr ""
+
+#: core/templatetags/lfs_tags.py:287
+#, python-format
+msgid "%s tag needs group id as argument"
+msgstr ""
+
+#: core/validators.py:19
+msgid "Enter a link without spaces or control characters."
+msgstr ""
+
+#: core/validators.py:27
+msgid "Enter an e-mail address after mailto:."
+msgstr ""
+
+#: core/validators.py:33
+msgid ""
+"Enter a URL (https://…), a path within the shop (/page/…), or \"mailto:\" "
+"with an address."
+msgstr ""

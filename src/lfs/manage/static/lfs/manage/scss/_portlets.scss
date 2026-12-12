@@ -1,0 +1,117 @@
+
+// Portlet drag and drop styles
+.lfs-portlets {
+
+    .portlet-slot-empty {
+        min-height: 50px;
+        border: 1px dashed var(--bs-border-color);
+        border-radius: 4px;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+    }
+
+    // A stored portlet marked for removal: deleted when the tab is saved.
+    .portlet-item.is-removed [data-portlet-title] {
+        text-decoration: line-through;
+        opacity: 0.6;
+    }
+
+    // The portlets the object inherits in a slot, above its own: read-only, muted; struck through with a badge while
+    // the object blocks the slot.
+    .portlet-inherited-item {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding: 0.5rem 0.75rem;
+        margin-bottom: 0.25rem;
+        font-size: 0.875rem;
+        color: var(--bs-secondary-color);
+        border: 1px dashed var(--bs-border-color);
+        border-radius: var(--bs-border-radius);
+    }
+
+    .portlet-inherited:not(.is-blocked) .portlet-blocked-badge {
+        display: none;
+    }
+
+    .portlet-inherited.is-blocked .portlet-inherited-title {
+        text-decoration: line-through;
+    }
+
+    .portlet-empty-info {
+        color: var(--bs-secondary-color);
+        font-size: 0.875rem;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    // Next to the slots on wide screens, it scrolls with them until it reaches the top, then stays in view;
+    // portlets.js (fitPalette) sets its offset and max-height, so that it ends above the fixed footer.
+    @media (min-width: 992px) {
+        .portlet-palette-card {
+            position: sticky;
+            top: 1rem;
+
+            .card-body {
+                overflow-y: auto;
+            }
+        }
+    }
+
+    // The portlet types, dragged into a slot or clicked to add one.
+    .portlet-palette {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+        gap: 0.5rem;
+    }
+
+    .portlet-tile {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-height: 2.75rem;
+        padding: 0.5rem 0.75rem;
+        font-size: 0.875rem;
+        line-height: 1.2;
+        border: 1px solid var(--bs-border-color);
+        border-radius: var(--bs-border-radius);
+        background: var(--bs-body-bg);
+        color: var(--bs-primary-text-emphasis);
+        cursor: grab;
+        user-select: none;
+
+        .bi {
+            flex-shrink: 0;
+        }
+
+        // Long names ("Durchschnittliche Bewertung") wrap between words; a single word longer than the tile still
+        // breaks instead of running over its border.
+        span {
+            min-width: 0;
+            overflow-wrap: break-word;
+        }
+
+        &:hover {
+            border-color: var(--bs-primary);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--bs-primary);
+            outline-offset: 2px;
+        }
+    }
+
+    // A tile while it is dragged over a slot shows where the portlet will go.
+    .portlet-slot .portlet-tile {
+        border-style: dashed;
+        border-color: var(--bs-primary);
+        margin-bottom: 0.25rem;
+    }
+}

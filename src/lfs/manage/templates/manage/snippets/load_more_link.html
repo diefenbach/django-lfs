@@ -1,0 +1,15 @@
+{% comment %}
+The link of manage/snippets/load_more.html, which sets its context: page, colspan, query (the parameters of the page
+to load), label, direction ("next" or "previous") and trigger (the htmx trigger). list_path, if given, is the list's
+URL when the rows are rendered for another request (such as a form's htmx answer); otherwise the request's path. While the page loads, a spinner
+turns. A second click while it loads is dropped, so no rows come twice.
+{% endcomment %}
+{% if colspan %}<tr class="lfs-load-more"><td colspan="{{ colspan }}" class="text-center py-2">{% else %}<div class="lfs-load-more text-center py-2">{% endif %}
+    <a data-load-more="{{ direction }}" href="{% firstof list_path request.path %}{{ query }}"
+       class="small"
+       hx-get="{% firstof list_path request.path %}{{ query }}"
+       hx-trigger="{{ trigger }}"
+       hx-target="closest .lfs-load-more"
+       hx-swap="outerHTML"
+       hx-sync="this:drop">{{ label }}<span class="spinner-border spinner-border-sm htmx-indicator ms-2" aria-hidden="true"></span></a>
+{% if colspan %}</td></tr>{% else %}</div>{% endif %}

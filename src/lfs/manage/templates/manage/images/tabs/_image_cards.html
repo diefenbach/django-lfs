@@ -1,0 +1,44 @@
+{% load i18n %}
+{% comment %}A page of the images of the library, followed by the loader of the next page
+(manage/snippets/load_more.html).{% endcomment %}
+{% for image in images %}
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6">
+        <div class="card h-100 image-card" data-image-id="{{ image.pk }}">
+            <div class="position-relative">
+                <img 
+                    src="{{ image.image.url_100x100 }}" 
+                    alt="{{ image.title }}"
+                    loading="lazy"
+                    class="card-img-top"
+                    style="width: 100px; height: 100px; object-fit: cover; margin: 0 auto; display: block; cursor: pointer;"
+                    hx-get="{% url 'lfs_manage_images_preview' image.id %}"
+                    hx-target="#modal-body-lg"
+                    hx-trigger="click"
+                    hx-swap="innerHTML"
+                    data-bs-toggle="modal"
+                    data-bs-target="#lfs-modal-lg"
+                    title="{% trans 'Preview image' %}"
+                />
+                <div class="position-absolute top-0 start-0 p-2">
+                    <div class="form-check">
+                        <input 
+                            id="image-toggle-{{ image.pk }}" 
+                            class="form-check-input toggle-images" 
+                            type="checkbox" 
+                            name="images" 
+                            value="{{ image.id }}"
+                            aria-label="{% trans 'Select image' %} {{ image.title }}"
+                            form="delete-images-form"
+                        />
+                    </div>
+                </div>
+            </div>
+            <div class="card-body p-2">
+                <h6 class="card-title mb-1 small" title="{{ image.title }}">
+                    {{ image.title|truncatechars:25 }}
+                </h6>
+            </div>
+        </div>
+    </div>
+{% endfor %}
+{% include "manage/snippets/load_more.html" with page=images_page %}

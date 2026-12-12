@@ -1,16 +1,13 @@
 #!/bin/bash
-# Refresh the German translation files (docs/locale/de/LC_MESSAGES/user/**/*.po and index.po) after the English user docs changed:
-# extracts the messages with Sphinx's gettext builder and merges them into the .po files with sphinx-intl. Only the
-# user docs (docs/user) are translated; the rest of the documentation stays English. Needs uv.
+# Refresh the German translation files (docs/locale/de/LC_MESSAGES/**/*.po) after the English docs changed:
+# extracts the messages with Sphinx's gettext builder and merges them into the .po files with sphinx-intl. Needs uv.
+# The release notes include HISTORY.txt; Sphinx extracts its entries into introduction/release_notes.po, where they
+# are translated like any other page.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 build=$(mktemp -d)
 trap 'rm -rf "$build"' EXIT
 run() { uv run --no-project --with-requirements docs/requirements.txt "$@"; }
 # READTHEDOCS=True skips sphinxcontrib.spelling, which needs the enchant C library and is not needed here.
-READTHEDOCS=True run python -m sphinx -b gettext -q docs "$build/gettext"
-mkdir "$build/pot"
-mv "$build/gettext/user" "$build/pot/user"
-# The start page with the sidebar captions, so the German sidebar is German too.
-mv "$build/gettext/index.pot" "$build/pot/index.pot"
+READTHEDOCS=True run python -m sphinx -b gettext -q docs "$build/pot"
 run sphinx-intl update -p "$build/pot" -d docs/locale -l de

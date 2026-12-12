@@ -1,0 +1,68 @@
+// The upload zone around the file inputs (manage/snippets/dropzone.html, js/dropzone.js): a dashed box in the
+// management's colours (_palette.scss) that lights up while files are dragged over it.
+
+.lfs-dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    width: 100%;
+    padding: 1.25rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    color: var(--bs-secondary-color);
+    background-color: var(--bs-tertiary-bg);
+    border: 2px dashed var(--bs-border-color);
+    border-radius: var(--bs-border-radius-lg);
+    transition: background-color 0.15s, border-color 0.15s;
+
+    &:hover,
+    &.is-dragover {
+        border-color: var(--bs-link-color);
+        background-color: rgba(var(--bs-link-color-rgb), 0.08);
+    }
+
+    &.is-dragover {
+        border-style: solid;
+    }
+
+    // The input inside is hidden; the zone shows its keyboard focus.
+    &:has(input:focus-visible) {
+        border-color: var(--bs-link-color);
+        box-shadow: 0 0 0 0.25rem rgba(var(--bs-link-color-rgb), 0.25);
+    }
+
+    &.is-invalid {
+        border-color: var(--bs-form-invalid-border-color);
+    }
+}
+
+.lfs-dropzone-icon {
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--bs-link-color);
+}
+
+.lfs-dropzone-files {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.lfs-dropzone-preview {
+    max-width: 8rem;
+    max-height: 8rem;
+    border-radius: var(--bs-border-radius);
+}
+
+.lfs-dropzone-message {
+    color: var(--bs-danger);
+
+    &:empty {
+        display: none;
+    }
+}
+
+.lfs-dropzone-files:empty {
+    display: none;
+}

@@ -40,16 +40,37 @@ built from this folder.
 
 ## German Translation
 
-The user documentation (`user/`) is also available in German. English stays the source; the German texts live in
-one `.po` file per page in `locale/de/LC_MESSAGES/user/`. A paragraph without a translation shows in English, and so
-does everything outside `user/` (introduction, add-ons, developer docs).
+The whole documentation is also available in German. English stays the source; the German texts live in one `.po`
+file per page in `locale/de/LC_MESSAGES/`, in the same folders as the pages (`user/`, `introduction/`,
+`developer/`, `addons/`, `misc/`). A paragraph without a translation shows in English. The release notes include
+`HISTORY.txt`; Sphinx extracts its entries (versions, headings and every change) into
+`locale/de/LC_MESSAGES/introduction/release_notes.po`, so they are translated there like any other page.
+`HISTORY.txt` stays the single English source: with each release, and whenever a branch adds entries to it, run
+`bin/docs-update-po` and translate the new entries.
 
-After changing an English page in `user/`, refresh the `.po` files and translate the new or changed entries (empty
-`msgstr`, or marked `#, fuzzy`; remove the `fuzzy` flag once the translation fits again):
+After changing an English page, refresh the `.po` files and translate the new or changed entries (empty `msgstr`, or
+marked `#, fuzzy`; remove the `fuzzy` flag once the translation fits again):
 
 ```bash
 bin/docs-update-po
 ```
+
+Two branches that both change a `.po` file (nearly every pull request adds a HISTORY entry, and so changes
+`release_notes.po`) would conflict line by line although their entries do not. `bin/setup` registers the merge driver
+`bin/po-merge` for all `.po` files (see `.gitattributes`): it merges them entry by entry, keeps the entries and
+translations of both sides, and stops with the usual conflict markers only when both sides translated the same entry
+differently. Without `bin/setup`, register it once per clone:
+
+```bash
+python3 bin/po-merge --register
+```
+
+The registration names the driver by the absolute path of the clone's main checkout, not `bin/po-merge` relative to
+the worktree: git's config is shared by all worktrees, and a worktree on a branch made before the driver has no
+`bin/po-merge` of its own. If the driver is not there, the registered command falls back to `git merge-file`, which
+leaves the usual conflict markers; without that fallback git would keep only one side of the file, without markers.
+
+It works for local merges and rebases; GitHub's "Update branch" button does not use it.
 
 Build the German documentation (Sphinx compiles the `.mo` files on the way; they are not committed):
 
@@ -63,7 +84,7 @@ other language. Building it into `docs/_build/html/de` as above makes the switch
 
 ### Glossary
 
-The German texts use the terms of the German management interface (`lfs/core/locale/de/LC_MESSAGES/django.po`), so
+The German texts use the terms of the German management interface (`src/lfs/core/locale/de/LC_MESSAGES/django.po`), so
 readers find the menu entries and buttons; they address the reader with "Sie".
 
 | English | German |
@@ -102,6 +123,10 @@ readers find the menu entries and buttons; they address the reader with "Sie".
 | Save / Cancel (the save pill at the bottom of the screen) | Speichern / Abbrechen |
 | Data tab (heading of a tab's section) | Tab Daten |
 
+The terms in `glossary.rst` stay English in the German glossary (only their definitions are translated), because
+`:term:` links resolve the term's text; a German paragraph links with its own label, e.g.
+``:term:`Shop-Manager <shop manager>` ``.
+
 Button and field names in ``…`` are given as the German interface shows them. Names that have no German
 translation in the interface and example data (``Linen napkin``, ``Colour``) stay English.
 
@@ -114,7 +139,7 @@ The documentation uses `sphinx-rtd-theme`. `_templates/layout.html` (sidebar hea
 - `conf.py` - Sphinx configuration
 - `index.rst` - Main documentation index
 - `requirements.txt` - Python dependencies
-- `locale/` - German translation of the user documentation
+- `locale/` - German translation of the documentation
 - `Makefile` - Build commands
 - `build_docs.py` - Python build script
 - `_static/` - Static files (CSS, images)

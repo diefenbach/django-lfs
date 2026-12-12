@@ -1,0 +1,26 @@
+{% load i18n %}
+{% comment %}
+The end of a product list that loads its pages one after another instead of showing page numbers, while there is a next page: how many of the products the visitor has seen, as text
+and as a bar, and the link to the next page. The link is a real link to the page's URL (crawlable, works without
+JavaScript); with JavaScript (product_list.js) a click appends that page's products to the list and replaces this block
+with the one of that page.
+
+Context: pagination (lfs.core.utils.lfs_pagination)
+{% endcomment %}
+{% if pagination.has_next %}
+<div class="col-12 lfs-load-more" data-load-more>
+    <p class="lfs-load-more-count">
+        {% blocktrans trimmed with shown=pagination.end_index total=pagination.count %}
+            You have seen {{ shown }} of {{ total }} products
+        {% endblocktrans %}
+    </p>
+    <div class="progress lfs-load-more-progress" role="progressbar" aria-hidden="true">
+        <div class="progress-bar" style="width: {% widthratio pagination.end_index pagination.count 100 %}%"></div>
+    </div>
+    <a class="btn btn-primary lfs-load-more-button" data-load="next" rel="next"
+       href="{{ pagination.url }}?{{ pagination.getparam }}={{ pagination.next }}{{ pagination.getvars }}">
+        {% trans "Load more products" %}
+        <span class="spinner-border spinner-border-sm lfs-load-spinner" aria-hidden="true"></span>
+    </a>
+</div>
+{% endif %}

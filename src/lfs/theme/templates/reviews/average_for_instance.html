@@ -1,0 +1,8 @@
+{% load lfs_tags i18n l10n lfs_theme_tags %}
+
+{% if average %}
+    {# The number of reviews beside the stars; main.js opens the reviews tab on a click. #}
+    <a class="average-rating" href="#reviews" title="{% trans 'Reviews' %}">
+        {% star_rating average %}<span class="average-rating-amount">({{ amount }})</span>
+    </a>
+{% endif %}

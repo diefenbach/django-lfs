@@ -1,0 +1,55 @@
+from django.urls import path
+import lfs.manage.properties.views
+
+urlpatterns = [
+    path(
+        "property/add",
+        lfs.manage.properties.views.PropertyCreateView.as_view(),
+        name="lfs_add_property",
+    ),
+    path(
+        "property/<int:id>/delete",
+        lfs.manage.properties.views.PropertyDeleteView.as_view(),
+        name="lfs_delete_property",
+    ),
+    path(
+        "property/<int:id>/delete-confirm",
+        lfs.manage.properties.views.PropertyDeleteConfirmView.as_view(),
+        name="lfs_delete_property_confirm",
+    ),
+    path(
+        "properties",
+        lfs.manage.properties.views.ManagePropertiesView.as_view(),
+        name="lfs_manage_properties",
+    ),
+    path(
+        "property/<int:id>/data",
+        lfs.manage.properties.views.PropertyDataView.as_view(),
+        name="lfs_manage_property",
+    ),
+    path(
+        "property/<int:id>/property-groups",
+        lfs.manage.properties.views.PropertyGroupsView.as_view(),
+        name="lfs_manage_property_property_groups",
+    ),
+    path(
+        "property/<int:id>/property-groups/remove-confirm",
+        lfs.manage.properties.views.PropertyGroupsRemoveConfirmView.as_view(),
+        name="lfs_manage_property_groups_remove_confirm",
+    ),
+    path(
+        "property/<int:id>/products",
+        lfs.manage.properties.views.PropertyProductsView.as_view(),
+        name="lfs_manage_property_products",
+    ),
+    path(
+        "no-properties",
+        lfs.manage.properties.views.NoPropertiesView.as_view(),
+        name="lfs_manage_no_properties",
+    ),
+    path(
+        "property/<int:id>/options/remove-confirm",
+        lfs.manage.properties.views.PropertyOptionsRemoveConfirmView.as_view(),
+        name="lfs_manage_property_options_remove_confirm",
+    ),
+]

@@ -1,0 +1,60 @@
+{% load i18n %}
+{% comment %}
+One property in a card of the Properties tab, for the values of one type (card.type: 1 default, 0 filter, 2 displayed).
+Posted as "property-<type>-<group>-<property>" (ProductPropertiesView). Text and number fields get an input; a select
+field gets a select for its default value and checkboxes for its filter and displayed values, in as many columns as fit.
+When they do not all fit, the list fades out at the bottom and a button shows all of them (script in _properties.html).
+{% endcomment %}
+<div>
+    {% if property.display_select_field and card.type != 1 %}
+        <div class="form-label" id="property-{{ card.type }}-{{ property_group.id }}-{{ property.id }}-label">
+            <a href="{% url 'lfs_manage_property' property.id %}?next={{ tab_url|urlencode }}" class="link-underline link-underline-opacity-0 link-underline-opacity-100-hover" title="{% trans 'Edit property' %}">{{ property.title }} <i class="bi bi-pencil-square small" aria-hidden="true"></i></a>
+        </div>
+        <div id="property-{{ card.type }}-{{ property_group.id }}-{{ property.id }}"
+             class="lfs-option-list"
+             data-option-list
+             role="group"
+             aria-labelledby="property-{{ card.type }}-{{ property_group.id }}-{{ property.id }}-label">
+            {% for option in property.options %}
+                <div class="form-check mb-0">
+                    <input type="checkbox"
+                           class="form-check-input"
+                           id="property-{{ card.type }}-{{ property_group.id }}-{{ property.id }}-{{ option.id }}"
+                           name="property-{{ card.type }}-{{ property_group.id }}-{{ property.id }}"
+                           value="{{ option.id }}"
+                           {% if option.selected %}checked{% endif %}>
+                    <label class="form-check-label" for="property-{{ card.type }}-{{ property_group.id }}-{{ property.id }}-{{ option.id }}">{{ option.name }}</label>
+                </div>
+            {% empty %}
+                <span class="small text-body-secondary">–</span>
+            {% endfor %}
+        </div>
+        <div class="text-end" data-option-list-toggle hidden>
+            <button type="button"
+                    class="btn btn-link btn-sm px-0 text-decoration-none"
+                    data-label-fewer="{% trans 'Show fewer' %}"
+                    aria-controls="property-{{ card.type }}-{{ property_group.id }}-{{ property.id }}"
+                    aria-expanded="false">
+                {% blocktrans count counter=property.options|length %}Show all {{ counter }} option{% plural %}Show all {{ counter }} options{% endblocktrans %}
+            </button>
+        </div>
+    {% else %}
+        <label for="property-{{ card.type }}-{{ property_group.id }}-{{ property.id }}" class="form-label">
+            <a href="{% url 'lfs_manage_property' property.id %}?next={{ tab_url|urlencode }}" class="link-underline link-underline-opacity-0 link-underline-opacity-100-hover" title="{% trans 'Edit property' %}">{{ property.title }} <i class="bi bi-pencil-square small" aria-hidden="true"></i></a>
+        </label>
+        {% if property.display_select_field %}
+            <select id="property-{{ card.type }}-{{ property_group.id }}-{{ property.id }}" name="property-{{ card.type }}-{{ property_group.id }}-{{ property.id }}" class="form-select">
+                <option value="">-----</option>
+                {% for option in property.options %}
+                    <option value="{{ option.id }}" {% if option.selected %}selected{% endif %}>{{ option.name }}</option>
+                {% endfor %}
+            </select>
+        {% else %}
+            <input type="text"
+                   id="property-{{ card.type }}-{{ property_group.id }}-{{ property.id }}"
+                   name="property-{{ card.type }}-{{ property_group.id }}-{{ property.id }}"
+                   value="{{ property.value }}"
+                   class="form-control" />
+        {% endif %}
+    {% endif %}
+</div>

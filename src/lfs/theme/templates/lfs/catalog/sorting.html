@@ -1,0 +1,25 @@
+{% load i18n %}
+<div class="sorting">
+    <form action="{% url 'lfs_catalog_set_sorting' %}"
+          method="post">
+        {% csrf_token %}
+        {# main.js sends the form on change and shows the spinner while the sorted page loads. #}
+        <div class="sorting-field">
+        <select class="form-select" name="sorting" aria-label="{% trans 'Sorting' %}">
+            {% if relevance %}
+            <option value=""{% if not current %} selected="selected"{% endif %}>{% trans 'Relevance' %}</option>
+            {% endif %}
+            {% for item in sort_options %}
+            <option value="{{ item.default }}"
+                {% if item.default == current %}selected="selected"{% endif %}>{{ item.title }}</option>
+            {% endfor %}
+        </select>
+        <span class="spinner-border spinner-border-sm sorting-spinner" role="status" hidden>
+            <span class="visually-hidden">{% trans 'Loading...' %}</span>
+        </span>
+        </div>
+        <noscript>
+            <input type="submit" value="{% trans 'Go!' %}" />
+        </noscript>
+    </form>
+</div>

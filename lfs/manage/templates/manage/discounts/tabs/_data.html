@@ -1,8 +1,0 @@
-{% load i18n crispy_forms_tags %}
-
-{# Stammdaten-Tab für Discount #}
-<form method="post">
-    {% csrf_token %}
-    {{ form|crispy }}
-    {% include "manage/snippets/save_pill.html" %}
-</form>

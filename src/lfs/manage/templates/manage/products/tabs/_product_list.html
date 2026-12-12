@@ -1,0 +1,44 @@
+{% load i18n static %}
+{% comment %}
+The accessories and related products tabs (ProductListTabView): the products offered on the left, the picked ones on
+the right, moved by drag and drop (product-lists.js) and saved at once with the save pill. A variant's switch, whether
+it has its own list instead of its parent's, is part of the save pill's form.
+{% endcomment %}
+<div class="tab-pane fade show active" id="{{ active_tab }}-content" role="tabpanel" aria-labelledby="{{ active_tab }}-tab">
+    <div class="row mb-2 align-items-center">
+        <div class="col-6">
+            {% include "manage/snippets/product_list_filters.html" %}
+        </div>
+        {% if switch %}
+            <div class="col-6">
+                <div class="form-check form-switch mb-0">
+                    <input type="checkbox"
+                           id="list-switch"
+                           class="form-check-input"
+                           role="switch"
+                           name="{{ switch }}"
+                           form="product-list-form"
+                           {% if switch_on %}checked{% endif %}>
+                    <label class="form-check-label" for="list-switch">{{ switch_label }}</label>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+    <form id="product-list-form"
+          method="post"
+          action="{{ request.path }}{% if search_query %}?q={{ search_query|urlencode }}{% endif %}"
+          data-product-lists>
+        {% csrf_token %}
+        <div class="row">
+            <div class="col-6">
+                {% include "manage/snippets/product_list_offered.html" %}
+            </div>
+            <div class="col-6">
+                {% include "manage/snippets/product_list_picked.html" %}
+            </div>
+        </div>
+        {% include "manage/snippets/save_pill.html" %}
+    </form>
+</div>
+<script src="{% static 'lfs/manage/js/product-lists.js' %}"></script>

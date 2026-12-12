@@ -1,0 +1,14 @@
+{% load i18n %}
+
+{% if products %}
+    <div class="related-products-portlet portlet">
+
+        <div class="portlet-header">
+            {% trans 'Related Products' %}
+        </div>
+
+        <div class="portlet-body">
+            {% include "lfs/portlets/product_rows.html" %}
+        </div>
+    </div>
+{% endif %}

@@ -1,0 +1,3 @@
+{% load i18n lfs_theme_tags %}
+{# The flags of a product card, as on the product page: not deliverable and sale. A shop adds its own by overriding this template. #}
+<div class="card-flag-row">{% shown_not_deliverable product as not_deliverable %}{% if not_deliverable %}<div class="card-flag not-deliverable-flag"><i class="bi bi-x-circle" aria-hidden="true"></i> {% trans 'Not deliverable' %}</div>{% endif %}{% sale_discount product as discount %}{% if discount %}<div class="card-flags"><div class="card-flag sale-flag"><i class="bi bi-percent" aria-hidden="true"></i> {% blocktrans %}Sale −{{ discount }} %{% endblocktrans %}</div></div>{% endif %}</div>

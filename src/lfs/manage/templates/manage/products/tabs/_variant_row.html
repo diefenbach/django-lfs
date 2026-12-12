@@ -1,0 +1,78 @@
+{% load i18n %}
+{% comment %}
+One row of the variants table of the Variants tab (_variants.html, products.js): a stored variant, or a new one (new,
+rendered by _variant_rows.html for "Add variants") with the key "new-<...>" and its options in
+"new_variant_options-<key>", created when the tab is saved. The checkbox "variant" sends the key in the order of the
+rows.
+{% endcomment %}
+<tr data-sort-item="variant" data-removable
+    {% if v.new %}data-new{% else %}data-remove-label="{% blocktrans with name=v.name|default:v.slug %}Variant „{{ name }}“{% endblocktrans %}"{% endif %}>
+    <td class="ps-2">
+        <input type="hidden" name="variant-{{ v.id }}" value="1">
+        <input type="checkbox" name="variant" value="{{ v.id }}" checked hidden>
+        {% if v.new %}
+            <input type="hidden" name="new_variant_options-{{ v.id }}" value="{{ v.options_key }}">
+        {% else %}
+            <input type="checkbox" name="remove_variant" value="{{ v.id }}" hidden data-remove-mark>
+        {% endif %}
+        <button type="button" class="btn btn-sm btn-link text-body-secondary p-0" style="cursor: move;"
+                data-sort-handle="variant"
+                title="{% trans 'Drag to move, or press Alt+Arrow up/down' %}"
+                aria-label="{% trans 'Move variant (Alt+Arrow up/down)' %}">
+            <i class="bi bi-grip-vertical" aria-hidden="true"></i>
+        </button>
+    </td>
+    <td>
+        {% if v.new %}
+            <span class="badge text-bg-success">{% trans "New" %}</span>
+        {% else %}
+            <div class="d-flex align-items-center gap-2">
+                <a href="{% url 'lfs_manage_product_data' id=v.id %}" class="small" title="{% trans 'Manage' %}" aria-label="{% trans 'Manage' %}">
+                    <i class="bi bi-pencil"></i>
+                </a>
+                <a href="{% url 'lfs_manage_product_data' id=v.id %}?view=1" class="small" title="{% trans 'View product' %}" aria-label="{% trans 'View product' %}">
+                    <i class="bi bi-box-arrow-up-right"></i>
+                </a>
+            </div>
+        {% endif %}
+    </td>
+    <td><input type="checkbox" class="form-check-input select-active" name="active-{{ v.id }}" {% if v.active %}checked{% endif %}></td>
+    <td><input type="text" class="form-control form-control-sm" name="slug-{{ v.id }}" value="{{ v.slug }}"></td>
+    <td>
+        <div class="input-group input-group-sm">
+            <div class="input-group-text"><input class="form-check-input mt-0 select-sku" type="checkbox" name="active_sku-{{ v.id }}" {% if v.active_sku %}checked{% endif %}></div>
+            <input type="text" class="form-control" name="sku-{{ v.id }}" value="{{ v.sku }}">
+        </div>
+    </td>
+    <td>
+        <div class="input-group input-group-sm">
+            <div class="input-group-text"><input class="form-check-input mt-0 select-name" type="checkbox" name="active_name-{{ v.id }}" {% if v.active_name %}checked{% endif %}></div>
+            <input type="text" class="form-control" name="name-{{ v.id }}" value="{{ v.name }}">
+        </div>
+        <span class="badge text-bg-danger mt-1" data-removed-badge hidden>{% trans "Will be removed" %}</span>
+    </td>
+    {% for prop in v.properties %}
+        <td>
+            <select class="form-select form-select-sm" name="property-{{ v.id }}|{{ prop.property_group_id }}|{{ prop.id }}">
+                <option value=""></option>
+                {% for opt in prop.options %}
+                    <option value="{{ opt.id }}" {% if opt.selected %}selected{% endif %}>{{ opt.name }}</option>
+                {% endfor %}
+            </select>
+        </td>
+    {% endfor %}
+    <td>
+        <div class="input-group input-group-sm">
+            <div class="input-group-text"><input class="form-check-input mt-0 select-price" type="checkbox" name="active_price-{{ v.id }}" {% if v.active_price %}checked{% endif %}></div>
+            <input type="text" class="form-control" name="price-{{ v.id }}" value="{{ v.price }}">
+        </div>
+    </td>
+    <td class="text-center"><input type="radio" class="form-check-input" name="default_variant" value="{{ v.id }}" {% if not v.new and default_variant_id == v.id %}checked{% endif %}></td>
+    <td class="text-end pe-2">
+        <button type="button" class="btn btn-sm btn-link text-danger p-0" data-remove-toggle
+                title="{% trans 'Remove' %}" aria-label="{% trans 'Remove' %}"
+                data-label-undo="{% trans 'Undo' %}">
+            <i class="bi bi-trash" aria-hidden="true"></i>
+        </button>
+    </td>
+</tr>

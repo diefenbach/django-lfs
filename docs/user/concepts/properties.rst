@@ -81,6 +81,7 @@ A property can serve several purposes at once. Each purpose is switched on with 
 
 Display on product
     The property is shown with its value on the product page. The value is entered as a ``Displayed value``.
+    Several values of a select field are shown in one line, separated by commas.
 
 Filterable
     The property is offered in the :ref:`filter portlet <portlets_concepts_filter>` of a category. The value is

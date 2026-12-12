@@ -1,0 +1,103 @@
+{% extends "lfs/base.html" %}
+{% load lfs_theme_tags %}
+{% load i18n lfs_tags lfs_seo_tags %}
+
+{% block title %}
+    {% trans 'Search results' %} | {% site_name %}
+{% endblock %}
+
+{% block section %}search-results{% endblock %}
+
+{% block breadcrumbs %}
+    {% breadcrumbs _("Search results") %}
+{% endblock %}
+
+{% block wrapper %}
+    <div class="search">
+        <div class="list-heading mt-5">
+            <h1 class="first-heading">{% trans 'Search' %}</h1>
+            {% if products %}<span class="lfs-list-total">{{ pagination.total_text }}</span>{% endif %}
+        </div>
+
+        {# The sorting on the line of the search field, at its right end. #}
+        <div class="search-bar mt-2">
+        {# Below lg the header shows its search field as a row of its own; a second one here was too much. #}
+        <form class="search-page-form d-none d-lg-block"
+              action="{% url 'lfs_search' %}">
+            <div class="input-group">
+                <input class="form-control" id="search-page-input" type="search" name="q" value="{{ q|default:'' }}"
+                       placeholder="{% trans 'Search' %}" aria-label="{% trans 'Search' %}"/>
+                <button class="btn btn-primary" type="submit">{% trans 'Search' %}</button>
+            </div>
+        </form>
+        {% if products %}{% sorting relevance=True %}{% endif %}
+        </div>
+
+        {% if q and not products %}
+            <p class="search-no-results mt-4">{% trans 'No products were found.' %}</p>
+            {% include "lfs_theme/next_steps.html" with search_tips=True %}
+        {% endif %}
+        {% if products %}
+            {% comment %}Loads page by page like a category's products (lfs/catalog/categories/product/default.html), but the address stays the search: a reload starts at the top.{% endcomment %}
+            <div class="row" data-product-list>
+                {% card_ratings as ratings %}
+                {# The search fills the whole width (block wrapper, without the portlet columns). #}
+                {% product_grid_class beside_portlets=False as grid_class %}
+                {% for product in products %}
+                    <div data-list-page="{{ pagination.current_page }}" data-product-id="{{ product.id }}" class="{{ grid_class }}">
+                        <div class="product row position-relative">
+                            {% include "lfs_theme/card_flags.html" with product=product %}
+                            <div class="col-12 product-image">
+                                {% if product.get_image.image.url_300x300 %}
+                                    {% with size=product.get_image.image|thumbnail_size:"300x300" %}
+                                    <img alt="{{ product.get_name }}"
+                                         src="{{ product.get_image.image.url_300x300 }}"
+                                         {% if not forloop.first %}loading="lazy"{% endif %}
+                                         {% if size %}width="{{ size.0 }}" height="{{ size.1 }}"{% endif %}/>
+                                    {% endwith %}
+                                {% endif %}
+                            </div>
+                            <div class="product-info col-12">
+                                <div class="product-header">
+                                    <h3 class="product-title"><a class="stretched-link" href="{{ product.get_absolute_url }}">{{ product.get_name }}</a></h3>
+                                    {% card_rating product ratings %}
+                                </div>
+                                {% if product.short_description|differs_from:product.get_name %}<div class="product-description">{{ product.short_description|safe }}</div>{% endif %}
+                                {# The price as on a category's card: "from" the lowest variant price, packing and base price. #}
+                                {% category_product_prices_gross product.id %}
+                                <div class="product-price">
+                                    {% if price_starting_from %}{% trans 'from' %}{% endif %}
+                                    {% if product.get_for_sale %}
+                                        <span class="for-sale-standard-price">{{ standard_price|currency }}</span>
+                                        <span class="for-sale-price">{{ price|currency }}*</span>
+                                    {% else %}
+                                        {% if price %}<span class="standard-price">{{ price|currency }}*</span>{% else %}<span class="standard-price free-of-charge">{% trans 'free of charge' %}</span>{% endif %}
+                                    {% endif %}
+                                    {% if price and product.get_price_unit %} / {{ product.get_price_unit }} {% endif %}
+                                    {% if product.get_active_packing_unit %}
+                                        <div class="base-price">
+                                            {{ base_packing_price|currency }}* / {{ product.get_packing_info.1 }}
+                                        </div>
+                                    {% endif %}
+                                    {% if product.get_active_base_price %}
+                                        <div class="base-price">
+                                            {% if base_price_starting_from %}{% trans 'from' %}{% endif %}
+                                            {{ base_price|currency }}*
+                                            {% if product.get_base_price_unit %} /
+                                                {{ product.get_base_price_unit }}{% endif %}
+                                        </div>
+                                    {% endif %}
+                                    {% include "lfs/catalog/price_disclaimer.html" with product=product %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+                {% include "lfs/catalog/categories/product/load_more.html" %}
+            </div>
+
+        {% endif %}
+
+        {% addon_include "lfs_gtm" "lfs_theme/addons/gtm/view_item_list_script.html" %}
+    </div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% load i18n %}
+
+<div id="files-list">
+    {% if static_block.files.all %}
+        <form action="{% url 'lfs_manage_update_files_sb' static_block.id %}"
+              method="post"
+              class="mb-4">
+            {% csrf_token %}
+            <input type="hidden" name="update" value="1">
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th scope="col" width="40"><span class="visually-hidden">{% trans 'Position' %}</span></th>
+                            <th scope="col">{% trans 'Title' %}</th>
+                            <th scope="col" class="text-end"><span class="visually-hidden">{% trans 'Actions' %}</span></th>
+                        </tr>
+                    </thead>
+                    <tbody data-sortable-items>
+                        {% for file in static_block.files.all %}
+                            <tr data-item>
+                                <td>{% include "manage/snippets/sortable_item_handle.html" with id=file.id %}</td>
+                                <td>
+                                    <input type="text" name="title-{{ file.id }}" value="{{ file.title }}" class="form-control" aria-label="{% trans 'Title' %}" />
+                                </td>
+                                <td class="text-end text-nowrap">{% include "manage/snippets/sortable_item_remove.html" %}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% include "manage/snippets/save_pill.html" %}
+            {# After the save pill: Enter in a field submits with the first submit button of the form. #}
+            {% include "manage/snippets/sortable_items_confirm.html" %}
+        </form>
+    {% else %}
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle me-2"></i> {% trans 'There are no files' %}
+        </div>
+    {% endif %}
+</div>
+
+<hr class="my-4">
+
+<h3 class="h5 mb-3">{% trans 'Add files' %}</h3>
+
+<div id="file-upload-section">
+    <form id="file_upload" method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="mb-3">
+            <input class="form-control" type="file" name="files[]" multiple accept="image/*">
+        </div>
+        <button class="btn btn-primary" type="submit">
+            <i class="bi bi-upload me-1"></i>
+            {% trans 'Upload files' %}
+        </button>
+    </form>
+</div>

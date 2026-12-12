@@ -1,0 +1,38 @@
+{% extends "manage/base.html" %}
+{% load i18n static crispy_forms_tags lfs_tags %}
+
+{% block help_link %}user/management/marketing/topseller.html{% endblock %}
+{% block content %}
+    <div class="lfs-topseller">
+
+        <nav aria-label="Breadcrumb" class="mt-3 mb-3">
+            <ol class="breadcrumb mb-0 small fw-semibold">
+                <li class="breadcrumb-item active">{% translate "Topsellers" %}</li>
+            </ol>
+        </nav>                                
+
+        <!-- Filters of the products, above their card -->
+        <div class="row mb-2">
+            <div class="col-6">
+                {% include "manage/snippets/product_list_filters.html" %}
+            </div>
+        </div>
+
+        <!-- Products Lists: the save pill sends the products of the list in their order -->
+        <form method="post" action="{% url 'lfs_manage_save_topseller' %}" data-product-lists>
+            {% csrf_token %}
+            <div class="row" id="product-lists">
+                <div class="col-6">
+                    {% include "manage/snippets/product_list_offered.html" %}
+                </div>
+
+                <div class="col-6">
+                    {% trans "Topseller Products" as title %}
+                    {% include "manage/snippets/product_list_picked.html" with title=title icon="bi-trophy" %}
+                </div>
+            </div>
+            {% include "manage/snippets/save_pill.html" %}
+        </form>
+    </div>
+    <script src="{% static 'lfs/manage/js/product-lists.js' %}"></script>
+{% endblock %}

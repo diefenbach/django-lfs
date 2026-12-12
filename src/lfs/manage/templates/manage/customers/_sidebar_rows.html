@@ -1,0 +1,42 @@
+{% load i18n %}
+{% comment %}The customers beside a customer's page, one page of them, with the loaders before and after them
+(manage/snippets/load_more.html). The open customer is marked.{% endcomment %}
+{% include "manage/snippets/load_more.html" with page=customers_page before=True %}
+{% for c in customers_page %}
+    <a class="d-block p-2 mb-1 border rounded text-decoration-none action-item {% if customer.id == c.id %}bg-primary text-white{% else %}bg-body-tertiary text-body{% endif %}" 
+       data-id="{{ c.id }}" 
+       {% if customer.id == c.id %}aria-current="page"{% endif %}
+       href="{% url 'lfs_manage_customer' c.id %}">
+       <div class="d-flex justify-content-between align-items-center">
+           <div>
+               <strong>Customer #{{ c.id }}</strong><br>
+               <small class="{% if customer.id == c.id %}text-white-50{% else %}text-muted{% endif %}">
+                   {% if c.addresses.all %}
+                       {{ c.addresses.first.lastname }}, {{ c.addresses.first.firstname }}
+                   {% else %}
+                       {% if c.user %}
+                           {{ c.user.email }}
+                       {% else %}
+                           Anonymous
+                       {% endif %}
+                   {% endif %}
+               </small>
+           </div>
+           <div class="text-end">
+               <small class="{% if customer.id == c.id %}text-white-50{% else %}text-muted{% endif %}">
+                   {% if c.user %}
+                       <i class="bi bi-person-check text-success"></i>
+                   {% else %}
+                       <i class="bi bi-person text-muted"></i>
+                   {% endif %}
+               </small>
+           </div>
+       </div>
+    </a>
+{% empty %}
+    <div class="text-center text-muted py-3">
+        <i class="bi bi-people"></i><br>
+        <small>{% trans "No customers found" %}</small>
+    </div>
+{% endfor %}
+{% include "manage/snippets/load_more.html" with page=customers_page %}

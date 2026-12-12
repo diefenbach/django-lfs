@@ -1,0 +1,21 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'lfs_support_chat/widget.css' %}">
+<div id="lfs-support-chat" class="lsc" data-endpoint="{% url 'lfs_support_chat:chat' %}" data-csrf-token="{{ csrf_token }}">
+  {# The chat icon before the label; phones hide this button and open the chat from the header (.chat-link, _support-chat.scss). #}
+  <button type="button" class="lsc-toggle" aria-expanded="false" aria-controls="lsc-panel"><i class="bi bi-chat-dots" aria-hidden="true"></i>Fragen? Zur Produktberatung</button>
+  <section id="lsc-panel" class="lsc-panel" aria-label="Produktberatung" hidden>
+    <header class="lsc-header">
+      <span class="lsc-title">Produktberatung</span>
+      <button type="button" class="lsc-reset">Neues Gespräch</button>
+      <button type="button" class="lsc-close" aria-label="Chat schließen">&times;</button>
+    </header>
+    <div class="lsc-messages" aria-live="polite"></div>
+    <form class="lsc-form">
+      <label class="lsc-hidden" for="lsc-input">Ihre Frage</label>
+      <textarea id="lsc-input" rows="2" maxlength="2000" placeholder="Ihre Frage zu unseren Produkten" required></textarea>
+      <button type="submit" class="lsc-send">Senden</button>
+    </form>
+    <p class="lsc-note">KI-gestützte Beratung – Antworten können Fehler enthalten. Bitte prüfen Sie Preise und Angaben auf der Produktseite und geben Sie keine persönlichen Daten ein.</p>
+  </section>
+</div>
+<script defer src="{% static 'lfs_support_chat/widget.js' %}"></script>

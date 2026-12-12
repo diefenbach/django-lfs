@@ -1,8 +1,8 @@
 .. index:: Price Calculator
 
-========================================
-How to add custom product pricing module
-========================================
+==========================================
+How to add a custom product pricing module
+==========================================
 
 In this how-to you write your own price calculator: logged-in customers pay 10 % less.
 
@@ -33,7 +33,7 @@ price calculator and changes ``get_price``, the price before taxes are calculate
                 price = price * 0.9
             return price
 
-Within the calculator ``self.product`` is the product and ``self.request`` the current request (or ``None``). A
+Within the calculator, ``self.product`` is the product and ``self.request`` the current request (or ``None``). A
 calculator that inherits from ``lfs.plugins.PriceCalculator`` directly must implement ``get_price_net``,
 ``get_price_gross``, the standard and for-sale variants of both, and ``price_includes_tax``; see the two calculators
 of LFS.
@@ -43,7 +43,7 @@ Plug it in
 
 #. Add the app to ``INSTALLED_APPS`` (only needed if it has models or templates).
 
-#. Offer the calculator in your settings, together with those of LFS you keep:
+#. Offer the calculator in your settings, together with the LFS calculators you want to keep:
 
    .. code-block:: python
 

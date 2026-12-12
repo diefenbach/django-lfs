@@ -1,0 +1,11 @@
+{% comment %}The fields of the product filter, shared by the product list and the sidebar of the product pages.{% endcomment %}
+{% for field in filter_form %}
+    <div class="mb-2">
+        {{ field }}
+        {% if field.errors %}
+            <div class="invalid-feedback d-block">
+                {{ field.errors.0 }}
+            </div>
+        {% endif %}
+    </div>
+{% endfor %}

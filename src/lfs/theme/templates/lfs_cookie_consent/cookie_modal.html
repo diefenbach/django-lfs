@@ -1,0 +1,13 @@
+{% load i18n %}{# card look like the portlets, theme buttons; ids and lcc-* state classes stay, lfs_cookie_consent.js uses them #}
+<div id="lcc-cookie-modal" class="lcc-cookie-modal" role="dialog" aria-modal="true" aria-labelledby="lcc-modal-title">
+    <div class="lcc-modal-content">
+        <h2 class="lcc-modal-header" id="lcc-modal-title">{% trans "Cookie settings" %}</h2>
+        <div class="lcc-modal-body">
+            {% include "lfs_cookie_consent/cookie_categories.html" %}
+        </div>
+        <div class="lcc-modal-buttons">
+            <button type="button" id="lcc-close-modal" class="btn btn-outline-primary">{% trans "Cancel" %}</button>
+            <button type="button" id="lcc-save-settings" class="btn btn-primary">{% trans "Save selection" %}</button>
+        </div>
+    </div>
+</div>

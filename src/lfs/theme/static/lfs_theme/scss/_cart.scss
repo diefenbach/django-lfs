@@ -1,0 +1,248 @@
+@use "colors" as *;
+
+.ci {
+  .cart-options select,
+  .cart-options input {
+    width: 100%;
+  }
+
+  .cart-options .row {
+    padding: 2px 0;
+  }
+
+  .cart-title {
+    padding: 10px 0;
+  }
+
+  .cart-labels {
+    display: none;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  .cart-label {
+    display: none;
+  }
+
+  .hr {
+    display: block;
+    border-bottom: 2px solid $theme-primary;
+    margin: 30px 0;
+    opacity: 1;
+  }
+
+  .hr-small {
+    display: block;
+    border-bottom: 1px solid $theme-primary;
+    margin: 30px 0;
+    opacity: 1;
+  }
+
+  .cart-label-section,
+  .cart-label {
+    display: block;
+    font-weight: bold;
+    padding: 20px 0 2px 0;
+    margin-bottom: 10px;
+    border-bottom: 1px solid $theme-primary;
+  }
+
+  // A position: amount field like every other field, 44 px high, the unit beside it.
+  .cart-amount-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .cart-amount {
+    width: 5rem;
+    min-height: 44px;
+    text-align: right;
+  }
+
+  .cart-item-total {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+  }
+
+  .cart-item-price {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  // 44 × 44 tap target for the trash icon; the icon sits at its right edge, flush with the column.
+  .delete-cart-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+
+    // Red only when the pointer or keyboard is on it, so it does not compete with "Zur Kasse".
+    &:hover .bi,
+    &:focus-visible .bi {
+      color: var(--bs-danger) !important;
+    }
+  }
+
+  @media (max-width: 991.98px) {
+    .cart-item-amount,
+    .cart-item-total {
+      margin-top: 12px;
+    }
+
+    .hr-small {
+      margin: 16px 0;
+    }
+  }
+
+  // A line while it is being deleted: dimmed and not clickable.
+  .cart-item-deleting {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .total {
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 1.5em;
+  }
+
+  .fw-responsive {
+    font-weight: normal;
+  }
+
+  @media (max-width: 991.98px) {
+    .fw-responsive {
+      font-weight: bold;
+    }
+  }
+
+  @media (min-width: 992px) {
+    .cart-label-section {
+      font-weight: normal;
+      padding: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .cart-label {
+      display: none;
+    }
+
+    .cart-labels {
+      display: flex;
+    }
+  }
+}
+
+// The chosen properties of a cart item (lfs_theme/cart_item_properties.html): small and grey below the name, in
+// three columns, so all values start at one edge: name, value in bold, a surcharge at the right edge.
+.item-properties {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 0.75rem;
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: $theme-muted;
+
+  > div {
+    display: contents;
+  }
+
+  dt {
+    grid-column: 1;
+    font-weight: 400;
+  }
+
+  dd {
+    grid-column: 2;
+    margin: 0;
+    font-weight: 600;
+    color: $theme-dark;
+  }
+
+  // A surcharge follows its value in the same line, quieter than the value.
+  .item-property-price {
+    margin-left: 0.35rem;
+    font-weight: 400;
+    color: $theme-muted;
+    white-space: nowrap;
+  }
+}
+
+// The item's image in cart and checkout: up to 88 px instead of a 60 px thumbnail, framed like the product cards, at
+// the top of the row beside the name and its properties.
+.cart-item .image,
+.checkout-cart-item .image {
+  align-self: flex-start;
+}
+
+// In the cart the image has a fixed column (72 px on phones, 120 px from lg on); the name takes the rest of the line,
+// so amount and total still wrap below it on phones. The description label starts where the name does.
+$cart-image-phone: 72px;
+$cart-image-desktop: 120px;
+
+.ci {
+  .cart-item .image {
+    width: calc(#{$cart-image-phone} + var(--bs-gutter-x));
+  }
+
+  .cart-item-name {
+    flex: 1 0 calc(100% - #{$cart-image-phone} - var(--bs-gutter-x));
+  }
+
+  .cart-label-description {
+    margin-left: calc(#{$cart-image-desktop} + var(--bs-gutter-x));
+  }
+
+  @media (min-width: 992px) {
+    .cart-item .image {
+      width: calc(#{$cart-image-desktop} + var(--bs-gutter-x));
+    }
+
+    .cart-item-name {
+      flex: 1 0 0;
+    }
+
+    // Discount and voucher names start where the product names do.
+    .cart-option-label {
+      margin-left: calc(#{$cart-image-desktop} + var(--bs-gutter-x));
+    }
+  }
+}
+
+.cart-item .image img {
+  width: 100%;
+}
+
+.checkout-cart-item .image img {
+  width: 100%;
+  max-width: 88px;
+}
+
+.cart-item .image img,
+.checkout-cart-item .image img {
+  height: auto;
+  border: 1px solid $theme-border;
+  border-radius: 0.35rem;
+  background-color: white;
+}
+
+// Shipping and payment rows of the checkout cart: an icon where the product rows have their image.
+.checkout-cart-icon {
+    font-size: 2rem;
+    color: var(--bs-secondary-color);
+}
+
+// The properties below a product's name (cart, checkout, order, live search): lighter than the name.
+.variant-property,
+.displayed-property,
+.configurable-property {
+    font-size: 0.875em;
+    color: var(--bs-secondary-color);
+}

@@ -1,0 +1,5 @@
+{% comment %}
+The rows of new variants that "Add variants" would add (ProductVariantsView._preview_variants), inserted into the
+variants table.
+{% endcomment %}
+{% for v in variants %}{% include "manage/products/tabs/_variant_row.html" %}{% endfor %}

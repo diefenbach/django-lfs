@@ -50,7 +50,9 @@ Featured Products
 
 Featured products are products the shop owner wants to show prominently. They are selected and sorted
 :doc:`manually </user/management/marketing/featured>` and displayed with the :ref:`featured products portlet
-<portlets_concepts_featured_products>`.
+<portlets_concepts_featured_products>`. The start page of the default theme shows the first four active featured
+products under the heading "Featured products"; without featured products it shows the top sellers under "Top
+sellers".
 
 .. _marketing_concepts_rating_mails:
 
@@ -58,7 +60,8 @@ Rating Mails
 ============
 
 Shop owners can send :ref:`rating mails <rating_mails_management>` to ask customers to review the products they
-bought. The mails go to the customers of orders that have been closed for at least 14 days, at most one per order.
+bought. The mails go to the customers of orders that have been closed for a number of days you set (14 by default),
+at most one per order; orders closed too long ago (60 days by default) get none.
 See also
 :ref:`reviews <reviews_concept>`.
 
@@ -92,6 +95,10 @@ for their product.
 In the :doc:`Topseller management interface </user/management/marketing/topseller>` you add products of your own
 choice to the top sellers, e.g. for a new shop without orders. A product chosen manually is placed at its position
 in the list; the counted products fill the remaining places.
+
+The shop lists the top sellers chosen manually on its own page, ``/topseller/``, in their order and with their prices,
+like the products of a category; inactive products are left out. The link ``All topseller`` below the top seller
+portlet leads there.
 
 .. _marketing_concepts_vouchers:
 

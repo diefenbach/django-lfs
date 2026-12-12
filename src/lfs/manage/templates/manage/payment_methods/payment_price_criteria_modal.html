@@ -1,0 +1,5 @@
+{% extends "manage/criteria/criteria_modal.html" %}
+{% load i18n %}
+{% comment %}The criteria of a payment price in the large modal, opened from the Prices tab.{% endcomment %}
+{% block title %}{% trans 'Edit Price Criteria' %}: {{ payment_price.payment_method.name }}, {{ payment_price.price|floatformat:"2g" }}{% endblock %}
+{% block save_url %}{% url "lfs_manage_save_payment_price_criteria" payment_price.id %}{% endblock %}

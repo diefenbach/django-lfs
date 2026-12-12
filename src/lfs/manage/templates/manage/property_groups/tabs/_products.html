@@ -1,0 +1,9 @@
+{% load i18n %}
+{% comment %}
+The Products tab of a property group (PropertyGroupProductsView). Saving while products are removed asks first in the
+large modal (PropertyGroupRemoveConfirmView), as removing deletes their values for the group's properties.
+{% endcomment %}
+{% trans "Search the products of this property group" as picked_search_label %}
+{% include "manage/snippets/product_list_changes.html" with picked_search_label=picked_search_label %}
+{% url "lfs_manage_property_group_remove_confirm" property_group.id as confirm_url %}
+{% include "manage/property_groups/tabs/_remove_confirm_script.html" with key="product" confirm_url=confirm_url %}
