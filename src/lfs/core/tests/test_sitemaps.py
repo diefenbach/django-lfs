@@ -1,9 +1,17 @@
 """The XML sitemap at /sitemap.xml lists what a visitor can open: the shop, active products without their variants,
-categories, active pages, manufacturers with active products and the views without a model."""
+categories, active pages, manufacturers with active products and the views without a model. A shop may replace each
+sitemap class with LFS_SITEMAPS; a class there that cannot be imported stops the shop instead of being ignored."""
 
+import importlib
 import re
 
 import pytest
+from django.conf import settings as django_settings
+from django.core.exceptions import ImproperlyConfigured
+from django.urls import clear_url_caches
+
+import lfs.core.urls
+from lfs.core.sitemaps import PageSitemap
 
 from lfs.catalog.models import Category, Product
 from lfs.catalog.settings import PRODUCT_WITH_VARIANTS, VARIANT
@@ -11,6 +19,27 @@ from lfs.manufacturer.models import Manufacturer
 from lfs.page.models import Page
 
 pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("shop")]
+
+
+class NoPagesSitemap(PageSitemap):
+    def items(self):
+        return []
+
+
+@pytest.fixture
+def load_urls(settings):
+    """Return a function that loads the URL configuration again, as a start of the shop with the current settings
+    does; the URL configuration of the other tests is loaded again afterwards."""
+
+    def load() -> None:
+        importlib.reload(lfs.core.urls)
+        importlib.reload(importlib.import_module(django_settings.ROOT_URLCONF))
+        clear_url_caches()
+
+    yield load
+    if hasattr(settings, "LFS_SITEMAPS"):
+        del settings.LFS_SITEMAPS
+    load()
 
 
 def locations(client):
@@ -71,3 +100,29 @@ def test_lfs_sitemaps_sets_priority_frequency_and_protocol(client, settings):
     assert "<changefreq>daily</changefreq><priority>0.3</priority>" in product
     assert category.startswith("<url><loc>http://")
     assert "<changefreq>weekly</changefreq><priority>0.5</priority>" in category
+
+
+def test_a_sitemap_class_from_lfs_sitemaps_replaces_the_default(client, settings, load_urls):
+    Page.objects.create(title="Imprint", slug="imprint", active=True)
+    settings.LFS_SITEMAPS = {"page": {"sitemap": f"{__name__}.NoPagesSitemap"}}
+
+    load_urls()
+
+    found = locations(client)
+    assert "/page/imprint/" not in found
+    assert "/" in found
+
+
+@pytest.mark.parametrize(
+    "path",
+    ["myshop.sitemaps.PageSitemap", "lfs.core.sitemaps.PageSitemapp"],
+    ids=["module-missing", "class-misspelled"],
+)
+def test_a_sitemap_class_that_cannot_be_imported_stops_the_shop(settings, load_urls, path):
+    """Falling back to the default sitemap would hide the mistake: the shop would list what it meant to leave out."""
+    settings.LFS_SITEMAPS = {"page": {"sitemap": path}}
+
+    with pytest.raises(ImproperlyConfigured) as error:
+        load_urls()
+
+    assert "LFS_SITEMAPS" in str(error.value) and "page" in str(error.value) and path in str(error.value)

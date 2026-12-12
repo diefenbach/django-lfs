@@ -3,8 +3,7 @@ from django.contrib.auth import views as auth_views
 from django.contrib.sitemaps import views as sitemap_views
 
 from . import views
-from .utils import import_symbol
-from lfs.settings import lfs_setting
+from .sitemaps import configured_sitemaps
 
 urlpatterns = [
     # Auth
@@ -38,61 +37,10 @@ urlpatterns = [
 ]
 
 # Sitemap urls. The URL configuration is built once, so the sitemap classes of LFS_SITEMAPS are read at import time.
-try:
-    product_sitemap = import_symbol(lfs_setting("LFS_SITEMAPS")["product"]["sitemap"])
-except (AttributeError, KeyError, ImportError):
-    from .sitemaps import ProductSitemap
-
-    product_sitemap = ProductSitemap
-
-try:
-    category_sitemap = import_symbol(lfs_setting("LFS_SITEMAPS")["category"]["sitemap"])
-except (AttributeError, KeyError, ImportError):
-    from .sitemaps import CategorySitemap
-
-    category_sitemap = CategorySitemap
-
-try:
-    page_sitemap = import_symbol(lfs_setting("LFS_SITEMAPS")["page"]["sitemap"])
-except (AttributeError, KeyError, ImportError):
-    from .sitemaps import PageSitemap
-
-    page_sitemap = PageSitemap
-
-try:
-    shop_sitemap = import_symbol(lfs_setting("LFS_SITEMAPS")["shop"]["sitemap"])
-except (AttributeError, KeyError, ImportError):
-    from .sitemaps import ShopSitemap
-
-    shop_sitemap = ShopSitemap
-
-try:
-    manufacturer_sitemap = import_symbol(lfs_setting("LFS_SITEMAPS")["manufacturer"]["sitemap"])
-except (AttributeError, KeyError, ImportError):
-    from .sitemaps import ManufacturerSitemap
-
-    manufacturer_sitemap = ManufacturerSitemap
-
-try:
-    view_sitemap = import_symbol(lfs_setting("LFS_SITEMAPS")["view"]["sitemap"])
-except (AttributeError, KeyError, ImportError):
-    from .sitemaps import ViewSitemap
-
-    view_sitemap = ViewSitemap
-
 urlpatterns += [
     re_path(
         r"^sitemap.xml$",
         sitemap_views.sitemap,
-        {
-            "sitemaps": {
-                "products": product_sitemap,
-                "categories": category_sitemap,
-                "pages": page_sitemap,
-                "shop": shop_sitemap,
-                "manufacturers": manufacturer_sitemap,
-                "views": view_sitemap,
-            }
-        },
+        {"sitemaps": configured_sitemaps()},
     ),
 ]
