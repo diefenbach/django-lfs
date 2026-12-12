@@ -1,4 +1,3 @@
-from django.conf import settings
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import pgettext_lazy
 
@@ -147,17 +146,9 @@ __getattr__ = settings_module_getattr(
     __name__, {"DELETE_FILES": "LFS_DELETE_FILES", "DELETE_IMAGES": "LFS_DELETE_IMAGES"}
 )
 
-if getattr(settings, "SOLR_ENABLED", False):
-    SORTING_MAP = (
-        {"default": "effective_price", "ftx": "price asc", "title": _("Price ascending")},
-        {"default": "-effective_price", "ftx": "price desc", "title": _("Price descending")},
-        {"default": "name", "ftx": "name asc", "title": _("Name ascending")},
-        {"default": "-name", "ftx": "name desc", "title": _("Name descending")},
-    )
-else:
-    SORTING_MAP = (
-        {"default": "effective_price", "ftx": "price", "title": _("Price ascending")},
-        {"default": "-effective_price", "ftx": "-price", "title": _("Price descending")},
-        {"default": "name", "ftx": "name", "title": _("Name ascending")},
-        {"default": "-name", "ftx": "-name", "title": _("Name descending")},
-    )
+SORTING_MAP = (
+    {"default": "effective_price", "ftx": "price", "title": _("Price ascending")},
+    {"default": "-effective_price", "ftx": "-price", "title": _("Price descending")},
+    {"default": "name", "ftx": "name", "title": _("Name ascending")},
+    {"default": "-name", "ftx": "-name", "title": _("Name descending")},
+)
