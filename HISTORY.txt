@@ -19,6 +19,15 @@ Fixed
   longer mail the same order twice. Each order is claimed before its mail is sent.
 * The product images of the rating mail keep their address when the media are served from another host (an absolute
   ``MEDIA_URL``, e.g. a CDN). Before, the shop's address was put in front of it.
+* A request of the management interface that fails (an error of the server or a lost connection) shows the message
+  "The request failed. Please try again." Before, nothing happened: a dialog did not open, and a dragged action
+  stayed in its new place although the order was not stored. After a failed sort the list of actions shows the
+  stored order again.
+* "Add criterion" keeps the note "No criteria defined yet" when adding fails; before, the note disappeared without
+  a new row.
+* "Accept all" of the cookie banner accepts every category the shop offers, also when the shop's own settings dialog
+  does not show the switches of the categories, or no dialog is rendered. Before, such a shop stored analytics and
+  advertising as declined although the visitor had accepted all.
 
 1.18.2 (2026-12-12)
 ===================

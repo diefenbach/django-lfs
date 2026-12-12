@@ -44,6 +44,15 @@ document.addEventListener('DOMContentLoaded', () => {
     initActionsUI();
 });
 
+// A failed sort leaves the list in the dragged order, which is not stored: show the stored one again (shared.js says
+// that the request failed).
+function reloadActionsAfterFailedSort(event) {
+    if (event.detail.requestConfig?.path !== window.LFS_SORT_ACTIONS_URL) return;
+    htmx.ajax('GET', window.location.href, {target: '#action-groups', select: '#action-groups', swap: 'outerHTML'});
+}
+document.addEventListener('htmx:responseError', reloadActionsAfterFailedSort);
+document.addEventListener('htmx:sendError', reloadActionsAfterFailedSort);
+
 document.addEventListener('htmx:afterSwap', () => {
     // Re-initialize drag & drop after HTMX swaps
     initActionGroupDnD();

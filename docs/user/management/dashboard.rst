@@ -34,6 +34,16 @@ On a window from 1400 pixels wide the icons of the help and the user menu show t
 show only their icons, so the header fits; point at an icon to see its name. On a narrow window the header folds
 into a button that opens the menus and links, with their names; the shop name stays beside it.
 
+.. _dashboard_request_failed:
+
+When a request fails
+====================
+
+Many clicks in the management interface load or store something without loading the whole page: opening a dialog,
+adding a criterion, dragging an action. When such a request fails, because of an error on the server or a lost
+connection, the message "The request failed. Please try again." appears at the top right. Nothing on the page
+changes; after dragging an action, the list shows the stored order again.
+
 .. _dashboard_colour_mode:
 
 Light and dark mode

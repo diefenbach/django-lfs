@@ -119,6 +119,27 @@ def test_accept_all_leaves_a_category_nothing_needs_declined(analytics_only_page
     assert (stored["analytics"], stored["advertising"]) == (True, False)
 
 
+def test_accept_all_accepts_every_offered_category_without_the_settings_dialog(
+    consent_page: Page, settings, tmp_path: Path
+) -> None:
+    """A shop's own settings dialog (or none) without the switches of the categories: "Accept all" still accepts
+    every category the shop offers."""
+    (tmp_path / "lfs_cookie_consent").mkdir()
+    (tmp_path / "lfs_cookie_consent" / "cookie_modal.html").write_text('<div id="lcc-cookie-modal"></div>')
+    settings.TEMPLATES = [{**settings.TEMPLATES[0], "DIRS": [tmp_path]}]
+    page = consent_page
+    page.goto("/")
+    expect(page.locator("#lcc-analytics-toggle")).to_have_count(0)
+
+    page.get_by_role("button", name="Accept all").click()
+
+    expect(page.locator(BANNER)).not_to_have_class(SHOWN)
+    stored = consent_cookie(page)
+    assert stored is not None
+    assert (stored["analytics"], stored["advertising"]) == (True, True)
+    assert page.evaluate("window.consentEvents") == [stored]
+
+
 def test_script_loaded_twice_announces_the_choice_once(consent_page: Page, settings, tmp_path: Path) -> None:
     """A shop's template that still loads the script, as lfs-cookie-consent asked for, next to the theme's."""
     (tmp_path / "lfs" / "shop").mkdir(parents=True)

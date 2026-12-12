@@ -17,6 +17,11 @@ Upgrading from 1.18.2 to 1.18.3
 #. Own code that calls ``RatingMailService.send_rating_mails_batch`` gets a ``RatingMailBatchResult`` with ``sent``
    (the orders mailed) and ``failed`` (the number of mails that failed) instead of the list of mailed orders;
    ``send_rating_mail`` returns ``False`` for an order another run is mailing or has mailed.
+#. "Accept all" of the cookie banner accepts every category the shop offers, read from the list the tag
+   ``{% cookie_banner %}`` renders after the banner (``<script id="lcc-categories">``), no longer from the switches
+   of the settings dialog. A shop that renders the banner with ``{% cookie_banner %}`` needs no change, also when it
+   overrides ``cookie_banner.html`` or ``cookie_modal.html``. A shop that includes the banner template directly
+   instead should use the tag; without the list, "Accept all" still reads the dialog's switches as before.
 
 Upgrading from 1.18.1 to 1.18.2
 ===============================
