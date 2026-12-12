@@ -2,7 +2,9 @@
 
 import re
 
+from django.contrib.contenttypes.models import ContentType
 from playwright.sync_api import Page, expect
+from reviews.models import Review
 
 from lfs.catalog.models import Category, Product
 from lfs.tax.models import Tax
@@ -58,3 +60,30 @@ def test_inactive_product_is_not_shown_to_visitors(manager_page: Page, visitor_p
     expect(visitor_page.get_by_role("link", name="Rose Bush")).to_have_count(0)
     response = visitor_page.goto("/product/rose-bush/")
     assert response is not None and response.status == 404
+
+
+# Counts the calls of scrollIntoView, which the click on the stars makes to bring the reviews tab into view.
+COUNT_SCROLLS = """
+window.scrolls = 0;
+const scrollIntoView = Element.prototype.scrollIntoView;
+Element.prototype.scrollIntoView = function (...args) {
+    window.scrolls += 1;
+    return scrollIntoView.apply(this, args);
+};
+"""
+
+
+def test_the_stars_show_the_reviews_tab_once(visitor_page: Page, rose_bush: Product) -> None:
+    """One click on the stars shows the reviews tab and scrolls to it once, not once for each of two handlers."""
+    Review.objects.create(
+        content_type=ContentType.objects.get_for_model(Product), content_id=rose_bush.id, score=4, active=True
+    )
+    visitor_page.add_init_script(COUNT_SCROLLS)
+    visitor_page.goto("/product/rose-bush/")
+    scrolls = visitor_page.evaluate("window.scrolls")
+
+    visitor_page.locator(".product-box a.average-rating").click()
+
+    expect(visitor_page.get_by_role("tab", name="Reviews")).to_have_attribute("aria-selected", "true")
+    expect(visitor_page.locator("#reviews")).to_be_visible()
+    assert visitor_page.evaluate("window.scrolls") == scrolls + 1
