@@ -52,6 +52,12 @@ Fixed
   earlier request could be stored after a later one and bring back the older order.
 * A click on a product's rating stars shows the reviews tab and scrolls to it once. Before, it did both twice.
 * The dialog "Add Page" in the management no longer causes a script error.
+* The pages of the shop and their management work without a page with the id 1: the root page is the page with the
+  empty slug, whatever its id. Before, a shop whose root page had another id (for example after an import) or had
+  been deleted failed with a server error, and showed no page with the id 1. A shop without root page lists no
+  ``Root`` in the management, and its pages inherit the portlets of the shop.
+* The root page of the pages can no longer be deleted with a request sent to the management directly (it has no
+  delete button): the management refuses it.
 
 Removed
 

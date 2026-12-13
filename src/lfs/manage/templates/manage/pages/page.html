@@ -25,10 +25,12 @@
                             aria-label="{% trans 'Search pages' %}">
                     </div>
                     <div class="list-group" id="pages-list">
-                        <a class="list-group-item list-group-item-action {% if page.id == 1 %}active{% endif %}"
-                           href="{% url 'lfs_manage_page_portlets' 1 %}{% if search_query %}?q={{ search_query }}{% endif %}">
-                            {{ root.title }}
-                        </a>
+                        {% if root %}
+                            <a class="list-group-item list-group-item-action {% if page.is_root %}active{% endif %}"
+                               href="{% url 'lfs_manage_page_portlets' root.id %}{% if search_query %}?q={{ search_query }}{% endif %}">
+                                {{ root.title }}
+                            </a>
+                        {% endif %}
                         {% for p in pages %}
                             <a class="list-group-item list-group-item-action {% if p.id == page.id %}active{% endif %}"
                                href="{% url 'lfs_manage_page' p.id %}{% if search_query %}?q={{ search_query }}{% endif %}">
@@ -58,7 +60,7 @@
                                 {% trans 'Add Page' %}
                             </button>
 
-                            {% if page.id != 1 %}
+                            {% if not page.is_root %}
                                 <button class="btn btn-sm btn-outline-danger me-2"
                                     hx-get="{% url 'lfs_delete_page_confirm' page.id %}"
                                     hx-target="#modal-body-lg"

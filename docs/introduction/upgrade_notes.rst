@@ -28,6 +28,12 @@ Upgrading from 1.18.3 to 1.18.4
 #. A ``sitemap`` class in ``LFS_SITEMAPS`` that cannot be imported stops the shop at start with
    ``ImproperlyConfigured``, which names the setting; before, LFS used its default sitemap instead. Correct the path
    or remove the entry.
+#. The root page of the pages, whose portlets all pages inherit, is the page with the empty slug, no longer the page
+   with the id 1. ``lfs_init`` creates it so, and the management cannot change its slug. If the root page of your
+   shop has another slug, give it the empty one, e.g. in ``python manage.py shell``:
+   ``Page.objects.filter(pk=1).update(slug="")`` (``from lfs.page.models import Page``); otherwise it shows as an
+   ordinary page. Tests that create a page with the id 1 only to avoid a server error of the pages no longer need
+   it.
 
 Upgrading from 1.18.2 to 1.18.3
 ===============================
