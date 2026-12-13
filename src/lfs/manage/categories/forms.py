@@ -13,6 +13,7 @@ class CategoryAddForm(forms.ModelForm):
     class Meta:
         model = Category
         fields = ("name", "slug")
+        widgets = {"slug": forms.TextInput(attrs={"data-slug-from": "name"})}
 
 
 class CategoryForm(forms.ModelForm):

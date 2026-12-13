@@ -23,6 +23,8 @@ Changed
 
 Fixed
 
+* The add dialogs of products, categories, manufacturers and pages in the management fill the slug from the name
+  (title) again while it is typed, as before the rework of the management in 2025; a slug changed by hand is kept.
 * "Cancel" in the cookie settings dialog discards the switches clicked since it was opened also for a visitor who has
   not chosen yet. Before, the dialog showed them again when it was reopened.
 * A cookie ``cookie-consent`` the banner's script cannot read (not a stored choice) is reported on the browser
