@@ -50,6 +50,8 @@ Fixed
   earlier request could be stored after a later one and bring back the older order.
 * A click on a product's rating stars shows the reviews tab and scrolls to it once. Before, it did both twice.
 * The dialog "Add Page" in the management no longer causes a script error.
+* A dialog of the management closed (Cancel, or a button that confirms) while it still opens closes once it is open.
+  Before, it stayed open, for example the dialog "Restore the default layout?" of the dashboard.
 
 Removed
 

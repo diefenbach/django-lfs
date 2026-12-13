@@ -200,6 +200,22 @@ def test_manager_lays_out_the_dashboard_on_its_grid(manager_page: Page, manager)
     assert not DashboardSettings.objects.filter(user=manager).exists()
 
 
+def test_a_dialog_cancelled_while_it_still_opens_closes(manager_page: Page, manager) -> None:
+    """Bootstrap ignores closing a modal while it still fades in: Cancel pressed right away left the dialog open."""
+    page = manager_page
+    page.goto("/manage/dashboard/")
+    page.get_by_role("button", name="Customize").click()
+    page.locator("#dashboard-sidebar").get_by_role("button", name="Default").click()
+    modal = page.get_by_role("dialog", name="Restore the default layout?")
+    # Every animation frame, so the key below comes while the dialog fades in.
+    page.wait_for_function("document.querySelector('#dashboard-default-modal.show') !== null", polling="raf")
+    modal.get_by_role("button", name="Cancel").focus()
+    page.keyboard.press("Enter")
+
+    expect(modal).to_be_hidden()
+    expect(page.locator(".modal-backdrop")).to_have_count(0)
+
+
 def test_manager_makes_tiles_taller_and_lower_by_their_bottom_edge(manager_page: Page, manager) -> None:
     page = manager_page
     page.set_viewport_size({"width": 1600, "height": 2200})  # the whole dashboard fits, so no scrolling while dragging

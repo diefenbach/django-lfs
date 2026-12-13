@@ -220,6 +220,16 @@ msgstr ""
 "Der Dialog „Seite hinzufügen“ in der Verwaltung verursacht keinen "
 "Skriptfehler mehr."
 
+msgid ""
+"A dialog of the management closed (Cancel, or a button that confirms) "
+"while it still opens closes once it is open. Before, it stayed open, for "
+"example the dialog \"Restore the default layout?\" of the dashboard."
+msgstr ""
+"Ein Dialog der Verwaltung, der noch beim Öffnen geschlossen wird (mit "
+"„Abbrechen“ oder einem bestätigenden Button), schließt sich, sobald er "
+"offen ist. Bisher blieb er offen, zum Beispiel der Dialog „Standard-Layout "
+"wiederherstellen?“ des Dashboards."
+
 msgid "Removed"
 msgstr "Entfernt"
 
