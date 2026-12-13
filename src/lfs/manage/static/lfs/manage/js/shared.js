@@ -155,6 +155,17 @@ document.addEventListener('htmx:afterSwap', (event) => {
 });
 document.addEventListener('hidden.bs.modal', (event) => removeTextEditors(event.target));
 
+// Bootstrap ignores hide() while a modal still fades in, so Cancel (or a submit that closes it) pressed right after
+// it opened left the modal open for good. Such a close is done once the modal has opened.
+const openingModals = new WeakSet();
+document.addEventListener('show.bs.modal', (event) => openingModals.add(event.target));
+document.addEventListener('shown.bs.modal', (event) => openingModals.delete(event.target));
+document.addEventListener('click', (event) => {
+    const modal = event.target.closest('[data-bs-dismiss="modal"]')?.closest('.modal');
+    if (!modal || !openingModals.has(modal)) return;
+    modal.addEventListener('shown.bs.modal', () => bootstrap.Modal.getInstance(modal)?.hide(), {once: true});
+});
+
 // The dialogs of a text editor (link, source code) lie outside a modal; its focus trap would take the focus back from
 // their inputs. Registered before any modal opens, this listener comes first.
 document.addEventListener('focusin', (event) => {

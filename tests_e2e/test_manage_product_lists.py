@@ -96,13 +96,20 @@ def click_row(page: Page, table: Locator, name: str, modifiers: list | None = No
 def move_to(page: Page, source: Locator, x: float, y: float) -> None:
     """Press the mouse on a row and move it to a point, without dropping.
 
-    The mouse moves in steps: SortableJS only moves rows when it sees the pointer pass over them. At the point it
-    waits for the rows' animation and moves once more, as SortableJS ignores rows that are still moving.
+    The mouse moves in steps: SortableJS only moves rows when it sees the pointer pass over them. It starts the drag
+    a tick after the browser's dragstart and ignores the pointer until then; on a slow runner all steps could pass
+    before that and the row stayed where it was, so the steps start once the row shows that it is dragged. At the
+    point it waits for the rows' animation and moves once more, as SortableJS ignores rows that are still moving.
     """
     start = source.bounding_box()
     assert start is not None
-    page.mouse.move(start["x"] + start["width"] / 2, start["y"] + start["height"] / 2)
+    product_id = source.get_attribute("data-id")
+    x0, y0 = start["x"] + start["width"] / 2, start["y"] + start["height"] / 2
+    page.mouse.move(x0, y0)
     page.mouse.down()
+    page.mouse.move(x0 + 10, y0)
+    # The row itself; dragged without the browser's drag and drop, SortableJS shows a copy of it under the pointer.
+    expect(page.locator(f'tr[data-id="{product_id}"].sortable-ghost')).to_have_count(1)
     page.mouse.move(x, y, steps=20)
     page.wait_for_timeout(200)
     page.mouse.move(x + 1, y, steps=2)
@@ -399,7 +406,9 @@ def test_filtering_the_products_keeps_the_unsaved_changes(manager_page: Page, li
     manager_page.goto(list_page.url)
 
     drag(manager_page, row(products(manager_page), "Apple"), row(picks(manager_page), "Lamp"))
+    expect(row(picks(manager_page), "Apple")).to_have_count(1)
     drag(manager_page, row(picks(manager_page), "Table"), row(products(manager_page), "Apricot"))
+    expect(row(products(manager_page), "Table")).to_have_count(1)
     with manager_page.expect_response(re.compile(r"filter=Ap")):
         search(manager_page).fill("Ap")
     manager_page.wait_for_load_state("networkidle")
