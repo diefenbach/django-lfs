@@ -15,7 +15,8 @@ Site Actions
 ============
 
 Add Page
-    Adds a page.
+    Adds a page with its ``Title`` and ``Slug``. The slug is filled from the title while you type it; once you
+    change the slug yourself, it stays as you wrote it.
 
 Delete Page
     Deletes the selected page, after a confirmation.
@@ -32,7 +33,8 @@ Root
 ====
 
 The first entry of the list, ``Root``, is the root of all pages. It has only the ``Portlets`` tab: its portlets
-are inherited by all pages.
+are inherited by all pages; it cannot be deleted. The root is the page with an empty slug, which LFS creates when the shop is set up. A shop
+without it (for example after an import) has no ``Root`` entry; its pages inherit the portlets of the shop.
 
 .. _pages_management_tabs:
 

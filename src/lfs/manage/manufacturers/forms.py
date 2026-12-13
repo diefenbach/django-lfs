@@ -10,6 +10,7 @@ class ManufacturerAddForm(forms.ModelForm):
     class Meta:
         model = Manufacturer
         fields = ("name", "slug")
+        widgets = {"slug": forms.TextInput(attrs={"data-slug-from": "name"})}
 
 
 class ManufacturerForm(forms.ModelForm):

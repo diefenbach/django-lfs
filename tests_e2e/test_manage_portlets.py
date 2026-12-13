@@ -20,7 +20,6 @@ def imprint(shop: Shop) -> ShopPage:
     register_portlet(TextPortlet, "Text")
     left, _ = Slot.objects.get_or_create(name="Left")
     Slot.objects.get_or_create(name="Right")
-    ShopPage.objects.get_or_create(pk=1, defaults={"title": "Root", "slug": "root"})
     page = ShopPage.objects.create(title="Imprint", slug="imprint", active=True)
     for position, title in enumerate(["Opening hours", "Contact"], start=1):
         PortletAssignment.objects.create(

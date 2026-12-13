@@ -23,6 +23,8 @@ Changed
 
 Fixed
 
+* The add dialogs of products, categories, manufacturers and pages in the management fill the slug from the name
+  (title) again while it is typed, as before the rework of the management in 2025; a slug changed by hand is kept.
 * "Cancel" in the cookie settings dialog discards the switches clicked since it was opened also for a visitor who has
   not chosen yet. Before, the dialog showed them again when it was reopened.
 * A cookie ``cookie-consent`` the banner's script cannot read (not a stored choice) is reported on the browser
@@ -54,6 +56,12 @@ Fixed
 * The dialog "Add Page" in the management no longer causes a script error.
 * A dialog of the management closed (Cancel, or a button that confirms) while it still opens closes once it is open.
   Before, it stayed open, for example the dialog "Restore the default layout?" of the dashboard.
+* The pages of the shop and their management work without a page with the id 1: the root page is the page with the
+  empty slug, whatever its id. Before, a shop whose root page had another id (for example after an import) or had
+  been deleted failed with a server error, and showed no page with the id 1. A shop without root page lists no
+  ``Root`` in the management, and its pages inherit the portlets of the shop.
+* The root page of the pages can no longer be deleted with a request sent to the management directly (it has no
+  delete button): the management refuses it.
 
 Removed
 

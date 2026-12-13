@@ -24,9 +24,9 @@ class ManagePagesView(PermissionRequiredMixin, RedirectView):
     def get_redirect_url(self, *args: Any, **kwargs: Any) -> str:
         """Return the first page by title, or the empty page that offers to add one.
 
-        The root page (pk 1) does not count: it only holds the portlets of all pages.
+        The root page does not count: it only holds the portlets of all pages.
         """
-        page = Page.objects.exclude(pk=1).order_by("title").first()
+        page = Page.objects.exclude(slug="").order_by("title").first()
         if page is None:
             return reverse("lfs_manage_no_pages")
         return reverse("lfs_manage_page", kwargs={"id": page.id})
@@ -50,8 +50,8 @@ class PageTabMixin:
         return get_object_or_404(Page, pk=self.kwargs["id"])
 
     def get_pages_queryset(self):
-        """Returns filtered Pages based on search parameter."""
-        queryset = Page.objects.exclude(pk=1).order_by("title")
+        """Returns the pages of the list, filtered by the search parameter; the root page is listed apart."""
+        queryset = Page.objects.exclude(slug="").order_by("title")
         search_query = self.request.GET.get("q", "").strip()
 
         if search_query:
@@ -89,8 +89,8 @@ class PageTabMixin:
 
         tabs = []
 
-        # For root page (id=1), only show portlets tab
-        if page.id == 1:
+        # The root page has only the portlets tab
+        if page.is_root:
             tabs.append(("portlets", portlets_url))
         else:
             # For other pages, show data, seo, and portlets tabs
@@ -115,9 +115,9 @@ class PageTabMixin:
         return tabs
 
     def _get_navigation_context(self, page: Page) -> Dict[str, Any]:
-        """Returns navigation context data."""
+        """Returns navigation context data; ``root`` is None in a shop without root page."""
         return {
-            "root": Page.objects.get(pk=1),
+            "root": Page.get_root(),
             "page": page,
             "pages": self.get_pages_queryset(),
             "search_query": self.request.GET.get("q", ""),
@@ -136,8 +136,8 @@ class PageDataView(PermissionRequiredMixin, PageTabMixin, UpdateView):
 
     def get(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
         """Redirects root page to portlets tab."""
-        if self.kwargs["id"] == 1:
-            return HttpResponseRedirect(reverse("lfs_manage_page_portlets", kwargs={"id": 1}))
+        if self.get_page().is_root:
+            return HttpResponseRedirect(reverse("lfs_manage_page_portlets", kwargs={"id": self.kwargs["id"]}))
         return super().get(request, *args, **kwargs)
 
     def get_success_url(self) -> str:
@@ -174,13 +174,13 @@ class PageSEOView(PermissionRequiredMixin, PageTabMixin, UpdateView):
 
     def get(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
         """Prevents access to root page SEO."""
-        if self.kwargs["id"] == 1:
+        if self.get_page().is_root:
             return HttpResponseForbidden()
         return super().get(request, *args, **kwargs)
 
     def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
         """Prevents access to root page SEO."""
-        if self.kwargs["id"] == 1:
+        if self.get_page().is_root:
             return HttpResponseForbidden()
         return super().post(request, *args, **kwargs)
 
@@ -224,6 +224,12 @@ class PageDeleteConfirmView(PermissionRequiredMixin, TemplateView):
     template_name = "manage/pages/delete_page.html"
     permission_required = "core.manage_shop"
 
+    def get(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        """Refuses the root page, which cannot be deleted."""
+        if get_object_or_404(Page, pk=self.kwargs["id"]).is_root:
+            return HttpResponseForbidden()
+        return super().get(request, *args, **kwargs)
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context["page"] = get_object_or_404(Page, pk=self.kwargs["id"])
@@ -238,6 +244,12 @@ class PageDeleteView(DirectDeleteMixin, SuccessMessageMixin, PermissionRequiredM
     permission_required = "core.manage_shop"
     success_message = _("Page has been deleted.")
 
+    def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        """Refuses the root page, which holds the portlets of all pages and cannot be deleted."""
+        if self.get_object().is_root:
+            return HttpResponseForbidden()
+        return super().post(request, *args, **kwargs)
+
     def get_success_url(self):
         return reverse("lfs_manage_pages")
 
@@ -248,9 +260,7 @@ class PageViewByIDView(PermissionRequiredMixin, RedirectView):
     permission_required = "core.manage_shop"
 
     def get_redirect_url(self, *args, **kwargs):
-        page_id = self.kwargs["id"]
-        if page_id == 1:
+        page = lfs_get_object_or_404(Page, pk=self.kwargs["id"])
+        if page.is_root:
             raise Http404()
-
-        page = lfs_get_object_or_404(Page, pk=page_id)
         return reverse("lfs_page_view", kwargs={"slug": page.slug})
