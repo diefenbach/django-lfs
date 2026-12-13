@@ -182,3 +182,16 @@ class TestWithoutRootPage:
         assert response.status_code == 200
         assert list(response.context["pages"]) == [imprint]
         assert response.content.decode().count('class="list-group-item') == 1
+
+
+class TestDeleteRootPage:
+    """The management hides the delete button of the root page; a request sent anyway must not delete it."""
+
+    def test_a_post_does_not_delete_the_root_page(self, manager, root):
+        response = manager.post(reverse("lfs_delete_page", kwargs={"id": root.id}))
+
+        assert response.status_code == 403
+        assert Page.objects.filter(pk=root.pk).exists()
+
+    def test_has_no_confirmation(self, manager, root):
+        assert manager.get(reverse("lfs_delete_page_confirm", kwargs={"id": root.id})).status_code == 403

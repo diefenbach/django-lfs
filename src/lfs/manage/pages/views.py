@@ -224,6 +224,12 @@ class PageDeleteConfirmView(PermissionRequiredMixin, TemplateView):
     template_name = "manage/pages/delete_page.html"
     permission_required = "core.manage_shop"
 
+    def get(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        """Refuses the root page, which cannot be deleted."""
+        if get_object_or_404(Page, pk=self.kwargs["id"]).is_root:
+            return HttpResponseForbidden()
+        return super().get(request, *args, **kwargs)
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context["page"] = get_object_or_404(Page, pk=self.kwargs["id"])
@@ -237,6 +243,12 @@ class PageDeleteView(DirectDeleteMixin, SuccessMessageMixin, PermissionRequiredM
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
     success_message = _("Page has been deleted.")
+
+    def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        """Refuses the root page, which holds the portlets of all pages and cannot be deleted."""
+        if self.get_object().is_root:
+            return HttpResponseForbidden()
+        return super().post(request, *args, **kwargs)
 
     def get_success_url(self):
         return reverse("lfs_manage_pages")
