@@ -1,11 +1,15 @@
 (function(window, document) {
     window.LFS = window.LFS || {};
 
-    // Makes a slug as Django's django.utils.text.slugify does, so that the server accepts it and would make the same:
-    // "Größe Äpfel" becomes "groe-apfel" (marks are removed, other non-ASCII characters dropped).
+    const GERMAN = {"ä": "ae", "ö": "oe", "ü": "ue", "Ä": "Ae", "Ö": "Oe", "Ü": "Ue", "ß": "ss"};
+
+    // Makes a slug the server accepts (Django's SlugField): German characters are spelled out as LFS's former
+    // urlify.js did, then the rest as in Django's slugify. "Größe Äpfel" becomes "groesse-aepfel".
     window.LFS.slugify = function(str) {
         return str
           .toString()
+          .normalize("NFC")
+          .replace(/[äöüÄÖÜß]/g, function(c) { return GERMAN[c]; })
           .normalize("NFKD")
           .replace(/[^\x00-\x7f]/g, "")
           .toLowerCase()

@@ -1,5 +1,5 @@
 """The add dialogs of products, categories, manufacturers and pages fill the slug from the name while the manager
-types, as Django's ``slugify`` would make it; a slug the manager edits by hand is kept."""
+types; a slug the manager edits by hand is kept."""
 
 from collections.abc import Callable
 
@@ -31,19 +31,19 @@ def open_dialog(manager_page: Page, kind: str) -> Callable[[], None]:
 
 @pytest.mark.parametrize("kind", DIALOGS)
 def test_typing_the_name_fills_the_slug(manager_page: Page, shop, django_db_reset_sequences: None, kind: str) -> None:
-    """Umlauts lose their marks and "ß" is dropped, as in Django's ``slugify``, so the slug is the same as the one
-    the server would make. The pages management needs the root page with the id 1 (see test_manage_pages.py)."""
+    """German characters are spelled out (ä as ae, ß as ss), as the shop's old urlify.js did; the slug is one
+    the server accepts. The pages management needs the root page with the id 1 (see test_manage_pages.py)."""
     submit = open_dialog(manager_page, kind)
     modal = manager_page.locator("#lfs-modal-lg")
     _url, _button, name, _submit, model = DIALOGS[kind]
 
     modal.get_by_role("textbox", name=name).press_sequentially("Größe Äpfel")
-    expect(modal.get_by_role("textbox", name="Slug")).to_have_value("groe-apfel")
+    expect(modal.get_by_role("textbox", name="Slug")).to_have_value("groesse-aepfel")
     submit()
 
     expect(modal.get_by_role("textbox", name="Slug")).to_be_hidden()
     stored: Model = model.objects.get()
-    assert stored.slug == "groe-apfel"
+    assert stored.slug == "groesse-aepfel"
 
 
 def test_a_slug_edited_by_hand_is_kept(manager_page: Page, shop) -> None:
