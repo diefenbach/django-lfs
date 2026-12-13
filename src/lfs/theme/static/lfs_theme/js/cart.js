@@ -35,10 +35,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Enter in an amount field updates the cart instead of submitting the form.
+    // Enter in an amount field updates the cart instead of submitting the form. Browsers fire change on Enter before
+    // submit, which already sends the update; leaving the field fires it where a browser does not, and only when the
+    // amount changed. Refreshing here as well would send the update twice.
     container.addEventListener('submit', (event) => {
         event.preventDefault();
-        refresh();
+        event.target.querySelector('.cart-amount:focus')?.blur();
     });
 
     /** Dim the line and show the spinner instead of its delete icon while it is deleted, or undo that. */
