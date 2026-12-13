@@ -38,6 +38,8 @@ Fixed
   checkout did nothing visible. A variant field that could not be loaded shows the variant on the page again.
 * Changing an amount or deleting a line in the cart no longer puts the cart inside itself (a second element with the
   id ``cart-inline``).
+* Enter in an amount field of the cart sends the new amount once. Before, it was sent twice, and the shop stored it
+  twice.
 * The contact page opened with a product id that is not a number (``/contact/?product_id=abc``) shows the form.
   Before, it failed with a server error.
 * The first two orders of a new shop placed at the same moment both get a number. Before, one of them could fail

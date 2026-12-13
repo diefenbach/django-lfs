@@ -165,6 +165,13 @@ msgstr ""
 "``cart-inline``)."
 
 msgid ""
+"Enter in an amount field of the cart sends the new amount once. Before, "
+"it was sent twice, and the shop stored it twice."
+msgstr ""
+"Enter in einem Mengenfeld des Warenkorbs sendet die neue Menge einmal. "
+"Vorher wurde sie zweimal gesendet, und der Shop speicherte sie zweimal."
+
+msgid ""
 "The contact page opened with a product id that is not a number "
 "(``/contact/?product_id=abc``) shows the form. Before, it failed with a "
 "server error."

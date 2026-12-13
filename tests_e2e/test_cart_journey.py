@@ -66,3 +66,44 @@ def test_changing_the_amount_replaces_the_cart_instead_of_nesting_it(visitor_pag
     expect(visitor_page.get_by_role("main").get_by_text("Total: 25.00 EUR")).to_be_visible()
     expect(visitor_page.locator("#cart-inline")).to_have_count(1)
     expect(visitor_page.locator(".ci .ci")).to_have_count(0)
+
+
+def count_cart_refreshes(page: Page) -> list[str]:
+    """Collects the refresh-cart requests the page sends, so a test can count them."""
+    sent: list[str] = []
+    page.on("request", lambda request: sent.append(request.url) if "/refresh-cart/" in request.url else None)
+    return sent
+
+
+def test_enter_in_the_amount_field_updates_the_cart_with_one_request(visitor_page: Page, rose_bush: Product) -> None:
+    """Enter fires both change and the form's submit; each used to send its own request, and the server stored both."""
+    open_cart_with_the_rose_bush(visitor_page)
+    sent = count_cart_refreshes(visitor_page)
+    field = visitor_page.get_by_role("textbox", name="Amount")
+    field.fill("2")
+
+    with visitor_page.expect_response("**/refresh-cart/"):
+        field.press("Enter")
+    # Time for a second request, if the page still sends one.
+    visitor_page.wait_for_timeout(500)
+
+    assert len(sent) == 1
+    # 2 x 12.50
+    expect(visitor_page.get_by_role("main").get_by_text("Total: 25.00 EUR")).to_be_visible()
+    assert CartItem.objects.get().amount == 2
+
+
+def test_leaving_the_amount_field_updates_the_cart_with_one_request(visitor_page: Page, rose_bush: Product) -> None:
+    open_cart_with_the_rose_bush(visitor_page)
+    sent = count_cart_refreshes(visitor_page)
+    field = visitor_page.get_by_role("textbox", name="Amount")
+    field.fill("3")
+
+    with visitor_page.expect_response("**/refresh-cart/"):
+        field.press("Tab")
+    visitor_page.wait_for_timeout(500)
+
+    assert len(sent) == 1
+    # 3 x 12.50
+    expect(visitor_page.get_by_role("main").get_by_text("Total: 37.50 EUR")).to_be_visible()
+    assert CartItem.objects.get().amount == 3
