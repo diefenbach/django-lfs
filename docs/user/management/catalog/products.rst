@@ -37,7 +37,8 @@ Site Actions
 Add Product
     Opens a dialog to add a product. Select its ``Subtype`` (the :ref:`type of the product <product_types_label>`:
     ``Standard``, ``Product with variants`` or ``Configurable product``), enter its ``Name`` and ``Slug``, and click
-    ``Add Product``. The type can be changed later on the :ref:`Data tab <products_management_data>`.
+    ``Add Product``. The slug is filled from the name while you type it; once you change the slug yourself, it stays
+    as you wrote it. The type can be changed later on the :ref:`Data tab <products_management_data>`.
 
 Delete Product
     Deletes the selected product, after a confirmation.
