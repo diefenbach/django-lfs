@@ -15,7 +15,8 @@ Site Actions
 ============
 
 Add Page
-    Adds a page.
+    Adds a page with its ``Title`` and ``Slug``. The slug is filled from the title while you type it; once you
+    change the slug yourself, it stays as you wrote it.
 
 Delete Page
     Deletes the selected page, after a confirmation.

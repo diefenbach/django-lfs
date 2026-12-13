@@ -14,7 +14,8 @@ Site Actions
 ============
 
 Add Manufacturer
-    Opens a dialog to add a manufacturer with its ``Name`` and ``Slug``.
+    Opens a dialog to add a manufacturer with its ``Name`` and ``Slug``. The slug is filled from the name while you
+    type it; once you change the slug yourself, it stays as you wrote it.
 
 Delete Manufacturer
     Deletes the selected manufacturer, after a confirmation. Its products stay; they just have no manufacturer

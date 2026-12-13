@@ -242,6 +242,7 @@ class ProductAddForm(forms.ModelForm):
     class Meta:
         model = Product
         fields = ("sub_type", "name", "slug")
+        widgets = {"slug": forms.TextInput(attrs={"data-slug-from": "name"})}
 
 
 class ProductDataForm(CheckboxClassMixin, forms.ModelForm):

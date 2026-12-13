@@ -1,6 +1,6 @@
 # django imports
 from django.forms import ModelForm
-from django.forms.widgets import ClearableFileInput
+from django.forms.widgets import ClearableFileInput, TextInput
 
 # lfs imports
 from lfs.page.models import Page
@@ -23,3 +23,4 @@ class PageAddForm(ModelForm):
     class Meta:
         model = Page
         fields = ("title", "slug")
+        widgets = {"slug": TextInput(attrs={"data-slug-from": "title"})}
