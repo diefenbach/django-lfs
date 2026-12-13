@@ -32,7 +32,8 @@ Root
 ====
 
 The first entry of the list, ``Root``, is the root of all pages. It has only the ``Portlets`` tab: its portlets
-are inherited by all pages.
+are inherited by all pages. The root is the page with an empty slug, which LFS creates when the shop is set up. A shop
+without it (for example after it was deleted) has no ``Root`` entry; its pages inherit the portlets of the shop.
 
 .. _pages_management_tabs:
 
