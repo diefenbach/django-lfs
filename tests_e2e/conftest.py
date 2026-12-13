@@ -6,13 +6,17 @@ data and sent mail (``mail.outbox``) after the browser has acted.
 """
 
 import os
+import threading
+import time
 from collections.abc import Iterator
 
 import pytest
 from django.conf import settings
 from django.contrib.auth.models import User
 from django.core.cache import cache
+from django.core.handlers.wsgi import WSGIHandler
 from django.core.management import call_command
+from django.core.signals import request_finished, request_started
 from django.test import Client
 from playwright.sync_api import Browser, Page, expect
 
@@ -40,6 +44,56 @@ def empty_cache() -> None:
     """Start every test with an empty cache: LFS caches shops, carts and products by id, and ids repeat after the
     database is flushed between tests."""
     cache.clear()
+
+
+class _LiveServerRequests:
+    """Counts the requests the live server is answering, through Django's request signals.
+
+    The live server's handlers are WSGI handlers; the test client's (``ClientHandler``) is not, and its requests end
+    within the test anyway.
+    """
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self.running = 0
+        request_started.connect(self._started)
+        request_finished.connect(self._finished)
+
+    def _started(self, sender: type, **kwargs: object) -> None:
+        if issubclass(sender, WSGIHandler):
+            with self._lock:
+                self.running += 1
+
+    def _finished(self, sender: type | None, **kwargs: object) -> None:
+        if sender is not None and issubclass(sender, WSGIHandler):
+            with self._lock:
+                self.running -= 1
+
+
+_live_server_requests = _LiveServerRequests()
+
+
+@pytest.fixture(autouse=True)
+def live_server_done_before_flush(request: pytest.FixtureRequest) -> Iterator[None]:
+    """After a test with the live server, waits until the server has answered every request before the database is
+    flushed.
+
+    A request the browser sent last (a held route let go at the end, a debounced filter) is still answered by the
+    server's thread while the test ends; closing the browser does not stop it. With the in-memory SQLite database
+    the server shares the test's connection, and a flush running at the same time fails (``bulk_create`` in
+    ``create_contenttypes`` gets no ids back) or leaves rows behind.
+    """
+    if "live_server" not in request.fixturenames:
+        yield
+        return
+    # Requested here, so this fixture's teardown runs before the flush of the database.
+    request.getfixturevalue("transactional_db")
+    yield
+    deadline = time.monotonic() + TIMEOUT_MS / 1000
+    while _live_server_requests.running:
+        if time.monotonic() > deadline:
+            raise RuntimeError(f"The live server still answers {_live_server_requests.running} request(s).")
+        time.sleep(0.01)
 
 
 @pytest.fixture
