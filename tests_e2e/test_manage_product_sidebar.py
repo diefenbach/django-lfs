@@ -78,6 +78,9 @@ def test_searching_pages_through_the_matching_products(manager_page: Page, produ
     manager_page.goto(f"/manage/product/{products[0].id}/data/")
 
     manager_page.get_by_role("searchbox", name="Search products").fill("Product 0")
+    # The unfiltered list has 50 links too; the count tells that the matching products are in. Scrolling before they
+    # are scrolls the old list, and the new one comes back at the open product.
+    expect(manager_page.locator("#product-count")).to_have_text(re.compile(r"\b100\s*$"))
     expect(sidebar_links(manager_page)).to_have_count(50)
     scroll_sidebar_to_end(manager_page)
 
