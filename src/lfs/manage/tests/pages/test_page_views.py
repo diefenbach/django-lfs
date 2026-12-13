@@ -1,6 +1,6 @@
 """The page management, tested through real requests as a shop manager: the list and its search, adding, saving
 (including the attached file), SEO, portlets, viewing and deleting a page, and the root page, which only has
-portlets."""
+portlets. The root page is the page with the empty slug, whatever its id; without one the management still works."""
 
 import pytest
 from django.contrib.messages import get_messages
@@ -14,8 +14,8 @@ pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("media_root")]
 
 @pytest.fixture(autouse=True)
 def root():
-    """The root page, which holds the portlets of all pages."""
-    return Page.objects.get_or_create(pk=1, defaults={"title": "Root", "slug": "root"})[0]
+    """The root page, which holds the portlets of all pages; not with the id 1, as after an import."""
+    return Page.objects.create(pk=7, title="Root", slug="")
 
 
 @pytest.fixture
@@ -152,3 +152,33 @@ class TestRootPage:
 
     def test_cannot_be_viewed_in_the_shop(self, manager, root):
         assert manager.get(reverse("lfs_page_view_by_id", kwargs={"id": root.id})).status_code == 404
+
+    def test_is_first_in_the_list(self, manager, root, imprint):
+        response = manager.get(reverse("lfs_manage_page", kwargs={"id": imprint.id}))
+
+        assert f'href="{reverse("lfs_manage_page_portlets", kwargs={"id": root.id})}"' in response.content.decode()
+
+    def test_a_page_with_the_id_1_is_an_ordinary_page(self, manager):
+        imprint = Page.objects.create(pk=1, title="Imprint", slug="imprint", active=True)
+
+        response = manager.get(reverse("lfs_manage_page", kwargs={"id": imprint.id}))
+
+        assert [name for name, _ in response.context["tabs"]] == ["data", "seo", "portlets"]
+        assert list(response.context["pages"]) == [imprint]
+        assert manager.get(reverse("lfs_page_view_by_id", kwargs={"id": 1}))["Location"] == imprint.get_absolute_url()
+
+
+class TestWithoutRootPage:
+    """A shop whose root page was deleted, or that never had one: the pages are managed as usual."""
+
+    @pytest.fixture(autouse=True)
+    def no_root(self, root):
+        root.delete()
+
+    @pytest.mark.parametrize("tab", ["lfs_manage_page", "lfs_manage_page_seo", "lfs_manage_page_portlets"])
+    def test_the_tabs_of_a_page_show_the_list_without_root_entry(self, manager, imprint, tab: str):
+        response = manager.get(reverse(tab, kwargs={"id": imprint.id}))
+
+        assert response.status_code == 200
+        assert list(response.context["pages"]) == [imprint]
+        assert response.content.decode().count('class="list-group-item') == 1

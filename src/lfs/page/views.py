@@ -10,7 +10,7 @@ from lfs.page.models import Page
 def page_view(request, slug, template_name="lfs/page/page.html"):
     """Displays page with passed slug"""
     page = lfs_get_object_or_404(Page, slug=slug)
-    if page.id == 1:
+    if page.is_root:
         raise Http404()
 
     if request.user.is_superuser or page.active:
@@ -20,7 +20,7 @@ def page_view(request, slug, template_name="lfs/page/page.html"):
 
 
 def pages_view(request, template_name="lfs/page/pages.html"):
-    """Displays an overview of all pages."""
+    """Displays an overview of all pages, with the portlets of the root page (or the shop's, without one)."""
     pages = Page.objects.filter(active=True, exclude_from_navigation=False)
 
     return render(
@@ -28,6 +28,6 @@ def pages_view(request, template_name="lfs/page/pages.html"):
         template_name,
         {
             "pages": pages,
-            "page": Page.objects.get(pk=1),
+            "page": Page.get_root(),
         },
     )
