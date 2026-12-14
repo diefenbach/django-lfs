@@ -24,7 +24,29 @@ Upgrading from 1.18 to 2.0
    shipping, payment, discount or voucher is always its gross price minus its tax. Code of your own that adds or
    multiplies these amounts with floats fails with ``TypeError``, and a comparison with a float such as ``price ==
    0.3`` is false: calculate with ``Decimal`` (``lfs.core.money.to_decimal``, ``round_money``). Tests that expect
-   floats or unrounded amounts need the rounded ``Decimal`` ones. The database fields are still floats.
+   floats or unrounded amounts need the rounded ``Decimal`` ones.
+#. Prices, tax rates and quantities are stored as ``Decimal`` (``DecimalField``, see :doc:`/developer/money`):
+   amounts with two decimal places, tax rates with two, quantities with six. ``python manage.py migrate`` converts
+   them; back up the database first, as before every upgrade.
+
+   * **Orders** keep the cents they were shown and charged with: every amount of an order and its items is converted
+     from the stored float as the shop showed it (``881.2849999999999`` was shown and paid as 881.28 and stays
+     881.28). Old orders are not calculated again.
+   * **Products, shipping, payment, vouchers, discounts, price criteria and tax rates** are converted by the database.
+     Before, the migration checks that every value fits its new field without rounding. If one does not, for example
+     a price with three decimal places, it stops and names the field and the IDs, such as ``catalog.Product.price:
+     1 value has more decimal places than 2 ... (ids 7)``. Correct these values (with LFS 1.18 in the management
+     interface, or in the database) and run ``migrate`` again; nothing has been changed until then.
+   * Base price amounts with more than six decimal places (``0.4681647`` packages per m²) are rounded to six; the base
+     price changes by less than a millionth.
+   * Cart items with a quantity no field can hold (more than 999,999,999, as left by bots) are deleted.
+
+   The conversion takes seconds: a copy of a shop with 20,289 orders, 59,747 order items, 179,327 cart items and 6,899
+   products took about 10 seconds for these migrations (6 of them for the orders) on PostgreSQL 17.
+
+   Code that assigns a float to one of these fields and calculates with the unsaved object fails with ``TypeError``;
+   assign ``Decimal`` amounts. Aggregates such as ``Sum("price")`` return ``Decimal``. Weight, height, length and
+   width stay floats.
 #. The order items store the net price and the tax of one unit from the cart item (``CartItem.get_product_price_net``
    and ``get_product_tax``), rounded and including the prices of the chosen options of a configurable product.
    Before, they were the unrounded amounts of the product without its options.

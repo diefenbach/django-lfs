@@ -20,7 +20,16 @@ Changed
   cents, and tax rates are ``Decimal``. Product pages, lists and the structured data for search engines show the
   rounded prices of the calculators, so they show the same unit price as the cart; before, a price with a half cent
   (15.325) showed as 15.32 on the product page and 15.33 in the cart. A price calculator that returns floats works
-  with a ``DeprecationWarning``. The database fields stay floats for now.
+  with a ``DeprecationWarning``.
+* Prices, tax rates and quantities are stored as ``Decimal``: amounts of products, options, shipping, payment,
+  vouchers, discounts, price criteria, orders and order items with two decimal places, tax rates with two,
+  quantities of carts, orders, packing units, base prices, stock and accessories with six. The migration keeps the
+  cents each existing order was shown and charged with, stops with the IDs of other values that do not fit their
+  field, rounds base price amounts to six decimal places and deletes cart items with impossible quantities. See the
+  upgrade notes.
+* The filters ``currency`` and ``decimal_l10n`` round a float without its noise (0.05 × 10 × 1.19 shows as 0.60,
+  not 0.59); the filter ``quantity`` shows a ``Decimal`` without trailing zeros. The message about the stock shows a
+  quantity as 2, not 2.0.
 * The numbers of a configurable product's price formula count as written (``1.15 * 0.1`` is 0.115).
 * The cart calculates the prices of each item once per request instead of for every amount it shows.
 
