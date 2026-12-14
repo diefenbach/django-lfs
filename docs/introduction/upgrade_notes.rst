@@ -24,7 +24,7 @@ Upgrading from 1.18 to 2.0
    shipping, payment, discount or voucher is always its gross price minus its tax. Code of your own that adds or
    multiplies these amounts with floats fails with ``TypeError``, and a comparison with a float such as ``price ==
    0.3`` is false: calculate with ``Decimal`` (``lfs.core.money.to_decimal``, ``round_money``). Tests that expect
-   floats or unrounded amounts need the rounded ``Decimal`` ones. The database fields stay floats until 2.1.
+   floats or unrounded amounts need the rounded ``Decimal`` ones. The database fields are still floats.
 #. The order items store the net price and the tax of one unit from the cart item (``CartItem.get_product_price_net``
    and ``get_product_tax``), rounded and including the prices of the chosen options of a configurable product.
    Before, they were the unrounded amounts of the product without its options.

@@ -42,7 +42,7 @@ percentages. Calculate with them as ``Decimal``: ``Decimal`` and ``float`` canno
 (``TypeError``), and a ``Decimal`` is only equal to a float that has exactly its value (``Decimal("0.30") != 0.3``).
 Turn a number of your own into a ``Decimal`` with ``to_decimal`` (a rate, a factor) or ``round_money`` (an amount).
 
-The database fields are still floats, until LFS 2.1 makes them decimal fields: an order or a product read from the
+The database fields are still floats: an order or a product read from the
 database has float amounts, which ``round_money`` turns into the shown amount.
 
 Where a number is needed, convert on purpose: analytics snapshots (``lfs.cart.utils.cart_items_to_tracking_snapshot``,
