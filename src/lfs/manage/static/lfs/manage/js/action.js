@@ -1,8 +1,3 @@
-function getCSRFToken() {
-    const tokenInput = document.querySelector('input[name="csrfmiddlewaretoken"]');
-    return tokenInput ? tokenInput.value : '';
-}
-
 function initActionGroupDnD() {
     document.querySelectorAll('.action-group').forEach(function(el) {
         if (el.getAttribute('data-sortable-initialized')) return;
@@ -14,14 +9,8 @@ function initActionGroupDnD() {
                 const fromList = evt.from.dataset.list;
                 const toList   = evt.to.dataset.list;
                 const newIndex = evt.newIndex;
-                const csrfToken = getCSRFToken();
-                if (!csrfToken) {
-                    console.error('CSRF token not found!');
-                    return;
-                }
                 htmx.ajax('POST', window.LFS_SORT_ACTIONS_URL || '', {
                     values: {
-                        csrfmiddlewaretoken: csrfToken,
                         item_id: itemId,
                         from_list: fromList,
                         to_list: toList,
