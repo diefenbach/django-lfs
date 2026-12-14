@@ -1,4 +1,4 @@
-// Funktion zum Ein-/Ausklappen von Kategorien
+// Expands or collapses a category
 function toggleCategory(categoryId) {
     const toggleBtn = document.querySelector(`.toggle-btn[data-category-id="${categoryId}"]`);
     const categoryLi = document.getElementById(`category_${categoryId}`);
@@ -7,7 +7,7 @@ function toggleCategory(categoryId) {
         return;
     }
 
-    // Finde die nächste UL-Ebene
+    // Find the next UL level
     const childUl = categoryLi.querySelector('ul');
 
     if (childUl) {
@@ -16,7 +16,7 @@ function toggleCategory(categoryId) {
         const icon = toggleBtn.querySelector('i');
 
         if (isExpanded) {
-            // Einklappen
+            // Collapse
             toggleBtn.classList.remove('expanded');
             toggleBtn.classList.add('collapsed');
             if (icon) {
@@ -25,7 +25,7 @@ function toggleCategory(categoryId) {
             childUl.classList.add('collapsed');
             childUl.classList.remove('expanded');
         } else {
-            // Ausklappen
+            // Expand
             toggleBtn.classList.remove('collapsed');
             toggleBtn.classList.add('expanded');
             if (icon) {
@@ -93,9 +93,9 @@ function toggleDnD() {
     rememberDnD(enabled);
 }
 
-// Alle Kategorien ausklappen
+// Expands all categories
 function expandAllCategories() {
-    // Setze alle Toggle-Buttons auf expanded
+    // Set all toggle buttons to expanded
     document.querySelectorAll('.toggle-btn').forEach(btn => {
         btn.classList.remove('collapsed');
         btn.classList.add('expanded');
@@ -105,16 +105,16 @@ function expandAllCategories() {
         }
     });
 
-    // Zeige alle UL-Elemente
+    // Show all UL elements
     document.querySelectorAll('.level-2, .level-3, .level-4').forEach(ul => {
         ul.classList.remove('collapsed');
         ul.classList.add('expanded');
     });
 }
 
-// Alle Kategorien einklappen
+// Collapses all categories
 function collapseAllCategories() {
-    // Setze alle Toggle-Buttons auf collapsed
+    // Set all toggle buttons to collapsed
     document.querySelectorAll('.toggle-btn').forEach(btn => {
         btn.classList.remove('expanded');
         btn.classList.add('collapsed');
@@ -124,7 +124,7 @@ function collapseAllCategories() {
         }
     });
 
-    // Verstecke alle UL-Elemente; leere bleiben offen, damit man eine Kategorie hineinziehen kann
+    // Hide all UL elements; empty ones stay open so that a category can be dragged into them
     document.querySelectorAll('.level-2, .level-3, .level-4').forEach(ul => {
         if (!ul.querySelector(':scope > li')) return;
         ul.classList.remove('expanded');
@@ -132,7 +132,7 @@ function collapseAllCategories() {
     });
 }
 
-// Event-Handler für Toggle-Buttons
+// Event handlers for the toggle buttons
 function initToggleButtons() {
     document.addEventListener('click', function(e) {
         if (e.target.classList.contains('toggle-btn') || e.target.closest('.toggle-btn')) {
@@ -148,7 +148,7 @@ function initToggleButtons() {
         }
     });
 
-    // Verhindere Drag beim Klick auf Toggle-Button
+    // Prevent dragging when the toggle button is clicked
     document.addEventListener('mousedown', function(e) {
         if (e.target.classList.contains('toggle-btn') || e.target.closest('.toggle-btn')) {
             e.stopPropagation();
@@ -156,7 +156,7 @@ function initToggleButtons() {
     });
 }
 
-// Event-Handler für Sidebar-Buttons
+// Event handlers for the sidebar buttons
 function initSidebarButtons() {
     // Toggle DnD Button
     const toggleDndBtn = document.getElementById('toggle-dnd');
@@ -177,20 +177,20 @@ function initSidebarButtons() {
     }
 }
 
-// Funktion zum Sammeln der Kategorie-Hierarchie
+// Collects the category hierarchy
 function collectCategoryData() {
     const data = [];
 
-    // Sammle alle LI-Elemente mit data-category-id
+    // Collect all LI elements with data-category-id
     document.querySelectorAll('li[data-category-id]').forEach(li => {
         const categoryId = li.getAttribute('data-category-id');
         const level = parseInt(li.getAttribute('data-level')) || 0;
 
-        // Finde den Parent basierend auf der UL-Hierarchie
+        // Find the parent from the UL hierarchy
         let parentId = 'root';
         let parentUl = li.closest('ul');
 
-        // Gehe nach oben in der Hierarchie
+        // Walk up the hierarchy
         while (parentUl) {
             const parentLi = parentUl.closest('li[data-category-id]');
             if (parentLi) {
@@ -230,7 +230,7 @@ function sendCategoryStructure() {
 
     const categoryData = collectCategoryData();
 
-    // Erstelle FormData für den POST-Request
+    // Build the FormData for the POST request
     const formData = new FormData();
     formData.append('categories', categoryData);
 
@@ -254,7 +254,7 @@ function sendCategoryStructure() {
     });
 }
 
-// Funktion zum Initialisieren von Sortable für eine Ebene
+// Initializes Sortable for one level
 function initSortable(levelId, groupName, handleSelector = '.drag-handle') {
     const element = document.getElementById(levelId);
     if (!element) {
@@ -273,14 +273,10 @@ function initSortable(levelId, groupName, handleSelector = '.drag-handle') {
         handle: handleSelector,
         group: groupName,
 
-        // Event-Handler für Sortier-Änderungen
+        // Event handler for sort changes
         onEnd: function(evt) {
-            // Nach dem Sortieren automatisch die Struktur speichern
-            setTimeout(saveCategoryStructure, 500); // Kleine Verzögerung für bessere UX
-        },
-
-        onStart: function(evt) {
-            // Drag gestartet
+            // Save the structure automatically after sorting
+            setTimeout(saveCategoryStructure, 500); // Short delay for a smoother UX
         }
     });
 
@@ -290,10 +286,10 @@ function initSortable(levelId, groupName, handleSelector = '.drag-handle') {
 
 // Wait for DOM to be ready
 function initializeWhenReady() {
-    // Initialisiere Toggle-Buttons
+    // Initialize the toggle buttons
     initToggleButtons();
 
-    // Initialisiere Sidebar-Buttons
+    // Initialize the sidebar buttons
     initSidebarButtons();
 
     const toggleBtn = document.getElementById('toggle-dnd');
