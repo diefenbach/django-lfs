@@ -48,12 +48,14 @@ class FloatShippingCalculator(GrossShippingMethodPriceCalculator):
 
 @pytest.fixture
 def spade(product):
-    """The customer's product, at a price with a half cent: 15.325, a float 15.32499..."""
-    product.price = 15.325
+    """The customer's product, at a price with a half cent: 15.325, a float 15.32499..., from a calculator (a stored
+    price holds whole cents)."""
+    product.price_calculator = "lfs.checkout.tests.test_money_decimal.FloatPriceCalculator"
     product.save()
     return product
 
 
+@pytest.mark.filterwarnings("ignore::DeprecationWarning")
 def test_the_cart_shows_decimal_amounts_rounded_to_cents(customer_client, spade):
     Voucher.objects.create(number="V1", kind_of=PERCENTAGE, value=10, start_date=TODAY, end_date=TODAY, active=True)
     customer_client.post(reverse("lfs_set_voucher"), {"voucher": "V1"})
@@ -72,6 +74,7 @@ def test_the_cart_shows_decimal_amounts_rounded_to_cents(customer_client, spade)
     assert all(type(value) is Decimal for value in amounts.values())
 
 
+@pytest.mark.filterwarnings("ignore::DeprecationWarning")
 def test_the_order_data_are_decimals(customer, spade):
     request = RequestFactory().get("/")
     request.user = customer.user
@@ -96,7 +99,7 @@ def test_an_order_is_placed_with_a_price_calculator_that_returns_floats(customer
         customer_client.post(reverse("lfs_checkout_check_and_pay"))
 
     order = Order.objects.get()
-    assert (order.items.get().price_gross, order.price) == (15.33, 16.33)
+    assert (order.items.get().price_gross, order.price) == (Decimal("15.33"), Decimal("16.33"))
 
 
 def test_an_order_is_placed_with_a_shipping_calculator_that_returns_floats(customer_client, standard_shipping):
@@ -107,7 +110,11 @@ def test_an_order_is_placed_with_a_shipping_calculator_that_returns_floats(custo
         customer_client.post(reverse("lfs_checkout_check_and_pay"))
 
     order = Order.objects.get()
-    assert (order.shipping_price, order.shipping_tax, order.price) == (170.0, 27.14, 270.0)
+    assert (order.shipping_price, order.shipping_tax, order.price) == (
+        Decimal("170.00"),
+        Decimal("27.14"),
+        Decimal("270.00"),
+    )
 
 
 def test_a_cart_price_criterion_compares_the_rounded_total_to_the_cent(customer, product, tax):

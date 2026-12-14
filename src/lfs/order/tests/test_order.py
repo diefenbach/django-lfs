@@ -133,10 +133,13 @@ class TestTheOrder:
         order = add_order(new_request())
 
         assert [
-            (i.product_name, i.product_sku, i.product_amount, round(i.product_price_gross, 2), round(i.product_tax, 2))
+            (i.product_name, i.product_sku, i.product_amount, i.product_price_gross, i.product_tax)
             for i in order.items.all()
-        ] == [("Product 1", "sku-1", 2, 1.10, 0.18), ("Product 2", "sku-2", 3, 2.20, 0.35)]
-        assert [round(i.price_gross, 2) for i in order.items.all()] == [2.20, 6.60]
+        ] == [
+            ("Product 1", "sku-1", Decimal("2"), Decimal("1.10"), Decimal("0.18")),
+            ("Product 2", "sku-2", Decimal("3"), Decimal("2.20"), Decimal("0.35")),
+        ]
+        assert [i.price_gross for i in order.items.all()] == [Decimal("2.20"), Decimal("6.60")]
 
     def test_copies_the_addresses_so_later_changes_do_not_touch_the_order(self, new_request, cart, customer):
         order = add_order(new_request())
@@ -272,13 +275,13 @@ class TestDiscountsAndVouchers:
         )
 
     def discount_items(self, order: Order) -> list[tuple[str, float]]:
-        return [(i.product_name, round(i.price_gross, 2)) for i in order.items.filter(product=None)]
+        return [(i.product_name, i.price_gross) for i in order.items.filter(product=None)]
 
     def test_the_best_discount_is_kept_as_a_negative_item(self, new_request, cart, discounts):
         order = add_order(new_request())
 
-        assert self.discount_items(order) == [("Special offer", -11.0)]
-        assert round(OrderItem.objects.get(product_name="Special offer").price_net, 2) == round(-11 / 1.19, 2)
+        assert self.discount_items(order) == [("Special offer", Decimal("-11.00"))]
+        assert OrderItem.objects.get(product_name="Special offer").price_net == Decimal("-9.24")  # -11 / 1.19
         assert order.price == 0  # 9.80 minus 11, but never below zero
 
     def test_summing_discount_and_voucher_win_when_they_are_worth_more(self, new_request, cart, discounts, tax):
@@ -288,7 +291,7 @@ class TestDiscountsAndVouchers:
 
         order = add_order(request)
 
-        assert self.discount_items(order) == [("Summer", -10.0)]
+        assert self.discount_items(order) == [("Summer", Decimal("-10.00"))]
         assert (order.voucher_number, order.voucher_price) == ("AAAA", 12.0)
         voucher.refresh_from_db()
         assert voucher.used_amount == 1
@@ -306,7 +309,7 @@ class TestDiscountsAndVouchers:
 
         order = add_order(request)
 
-        assert self.discount_items(order) == [("Special offer", -25.0)]
+        assert self.discount_items(order) == [("Special offer", Decimal("-25.00"))]
         assert (order.voucher_number, order.voucher_price) == ("", 0)
         voucher.refresh_from_db()
         assert voucher.used_amount == 0

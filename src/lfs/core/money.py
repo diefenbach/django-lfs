@@ -2,11 +2,13 @@
 
 LFS rounds every amount the customer sees as a value of its own (unit price, cart line, shipping, payment, discount,
 voucher) to whole cents, half up, and adds the rounded parts to get totals; see "Money and rounding" in the developer
-documentation. Prices and quantities are still floats in the database, so both functions accept floats and first
-drop the noise a float carries below a half cent (``0.05 * 10 * 1.19`` is ``0.5949999999999999``, not ``0.595``).
+documentation. Both functions accept floats too and first drop the noise a float carries below a half cent
+(``0.05 * 10 * 1.19`` is ``0.5949999999999999``, not ``0.595``).
 
-Since LFS 2.0 every amount LFS calculates is a ``Decimal``; floats only come from the database fields and from price
-calculators written for LFS 1.x (see ``calculated_money``).
+Since LFS 2.0 every amount LFS calculates and stores is a ``Decimal``. Floats still come from price calculators
+written for LFS 1.x (see ``calculated_money``) and from model fields a float was assigned to before the object was
+read again from the database (Django converts a value only when it reads it), so LFS rounds field values with these
+functions instead of trusting their type.
 """
 
 import warnings
@@ -17,7 +19,7 @@ from typing import NamedTuple
 CENT = Decimal("0.01")
 """The smallest amount of money LFS stores and shows."""
 
-QUANTITY_STEP = Decimal("0.001")
+QUANTITY_STEP = Decimal("0.000001")
 """The smallest quantity of a product in a cart or an order."""
 
 _FLOAT_NOISE_STEP = Decimal("1e-9")
@@ -46,9 +48,9 @@ def round_money(value: Decimal | float | int) -> Decimal:
 
 
 def to_quantity(value: Decimal | float | int) -> Decimal:
-    """Return the quantity rounded half up to three decimal places, the precision of quantities in LFS.
+    """Return the quantity rounded half up to six decimal places, the precision of quantities in LFS.
 
-    A packing unit makes quantities like ``3 * 1.3`` (``3.9000000000000004``); this gives ``Decimal("3.900")``.
+    A packing unit makes quantities like ``3 * 1.3`` (``3.9000000000000004``); this gives ``Decimal("3.900000")``.
     """
     return to_decimal(value).quantize(QUANTITY_STEP, rounding=ROUND_HALF_UP)
 

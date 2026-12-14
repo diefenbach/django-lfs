@@ -97,6 +97,7 @@ class Cart(models.Model):
 
         Returns the newly created cart item.
         """
+        amount = to_quantity(amount)
         if product.is_configurable_product():
             cart_item = self.get_item(product, properties_dict)
             if cart_item:
@@ -126,7 +127,7 @@ class Cart(models.Model):
             except CartItem.DoesNotExist:
                 cart_item = CartItem.objects.create(cart=self, product=product, amount=amount)
             else:
-                cart_item.amount += float(amount)
+                cart_item.amount += amount
                 cart_item.save()
 
         cache_key = "%s-cart-items-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, self.id)
@@ -323,7 +324,7 @@ class CartItem(models.Model):
 
     cart = models.ForeignKey(Cart, models.CASCADE, verbose_name=_("Cart"))
     product = models.ForeignKey(Product, models.CASCADE, verbose_name=_("Product"))
-    amount = models.FloatField(_("Quantity"), blank=True, null=True)
+    amount = models.DecimalField(_("Quantity"), max_digits=15, decimal_places=6, blank=True, null=True)
     creation_date = models.DateTimeField(_("Creation date"), auto_now_add=True)
     modification_date = models.DateTimeField(_("Modification date"), auto_now=True)
 
@@ -518,7 +519,7 @@ class CartItem(models.Model):
                     option = PropertyOption.objects.get(pk=int(float(cipv.value)))
                 except (PropertyOption.DoesNotExist, ValueError):
                     value = cipv.value
-                    price = 0.0
+                    price = Decimal("0.00")
                 else:
                     value = option.name
                     price = option.price

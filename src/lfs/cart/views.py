@@ -31,6 +31,7 @@ from lfs.catalog.models import Property
 from lfs.cart import utils as cart_utils
 from lfs.cart.models import CartItem
 from lfs.core.models import Country
+from lfs.core.templatetags.lfs_tags import quantity
 from lfs.core.utils import LazyEncoder
 from lfs.shipping import utils as shipping_utils
 from lfs.payment import utils as payment_utils
@@ -229,7 +230,7 @@ def _limit_to_stock(cart_item: CartItem) -> str:
     else:
         message = _("Sorry, but '%(product)s' is only %(amount)s times available.") % {
             "product": product.name,
-            "amount": product.stock_amount,
+            "amount": quantity(product.stock_amount),
         }
     cart_item.amount = product.stock_amount
     cart_item.save()
@@ -567,11 +568,11 @@ def refresh_cart(request: HttpRequest) -> HttpResponse:
             else:
                 message = _("Sorry, but '%(product)s' is only %(amount)s times available.") % {
                     "product": item.product.name,
-                    "amount": amount,
+                    "amount": quantity(amount),
                 }
 
         if item.product.get_active_packing_unit():
-            item.amount = item.product.get_amount_by_packages(float(amount))
+            item.amount = item.product.get_amount_by_packages(amount)
         else:
             item.amount = amount
 

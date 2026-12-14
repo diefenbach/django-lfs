@@ -3,6 +3,8 @@ carts, products, customers and countries: each number criterion with each operat
 or maximum against the product's own value, the country of the customer, the selected or valid shipping and payment
 method, and an object with several criteria that applies only when all of them hold."""
 
+from decimal import Decimal
+
 import pytest
 from django.core.cache import cache
 from django.test import RequestFactory
@@ -360,7 +362,9 @@ class TestSavingCriteria:
         [criterion] = method.get_criteria()
         assert (criterion.operator, criterion.value) == (LT, 100.0)
 
-    @pytest.mark.parametrize("entered, stored", [("12,5", 12.5), ("1.234,56", 1234.56), ("abc", 0.0)])
+    @pytest.mark.parametrize(
+        "entered, stored", [("12,5", Decimal("12.50")), ("1.234,56", Decimal("1234.56")), ("abc", Decimal("0.00"))]
+    )
     def test_reads_numbers_as_a_german_manager_types_them(self, method, entered, stored):
         with translation.override("de"):
             method.save_criteria(

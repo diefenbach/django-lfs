@@ -148,7 +148,7 @@ class TestAdding:
         "stock, message",
         [
             (1, "Sorry, but 'Spade' is only one time available."),
-            (2, "Sorry, but 'Spade' is only 2.0 times available."),
+            (2, "Sorry, but 'Spade' is only 2 times available."),
         ],
     )
     def test_more_than_in_stock_adds_what_is_there_and_says_so(self, client, product, stock, message):
@@ -555,7 +555,7 @@ class TestRefreshing:
         "stock, message",
         [
             (1, "Es tut uns leid, 'Spade' ist nur noch einmal im Lager."),
-            (2, "Es tut uns leid, 'Spade' ist nur noch 2.0 Mal im Lager."),
+            (2, "Es tut uns leid, 'Spade' ist nur noch 2 Mal im Lager."),
         ],
     )
     def test_more_than_in_stock_keeps_what_is_there_and_says_so_in_the_shops_language(

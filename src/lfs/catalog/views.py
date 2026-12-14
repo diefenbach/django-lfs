@@ -101,12 +101,12 @@ def calculate_packing(
     packing_amount, packing_unit = product.get_packing_info()
 
     try:
-        packs = math.ceil(round(quantity / packing_amount, 1))
-        real_quantity = packs * packing_amount
+        packs = math.ceil(round(to_quantity(quantity) / to_quantity(packing_amount), 1))
+        real_quantity = packs * to_quantity(packing_amount)
         price = product.get_price_gross(request, with_properties=with_properties, amount=quantity)
         price += _calculate_property_price(request)
-        price = round_money(price * to_quantity(real_quantity))
-    except TypeError:
+        price = round_money(price * real_quantity)
+    except TypeError:  # no packing unit
         packs = 0.0
         real_quantity = 0.0
         price = Decimal("0.00")

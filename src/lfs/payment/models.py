@@ -1,5 +1,7 @@
 # django imports
 from lfs.settings import lfs_setting
+from decimal import Decimal
+
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
@@ -73,7 +75,7 @@ class PaymentMethod(models.Model, Criteria):
     note = models.TextField(_("note"), blank=True)
     image = models.ImageField(_("Image"), upload_to="images", blank=True, null=True)
     tax = models.ForeignKey(Tax, models.SET_NULL, verbose_name=_("Tax"), blank=True, null=True)
-    price = models.FloatField(_("Price"), default=0.0)
+    price = models.DecimalField(_("Price"), max_digits=12, decimal_places=2, default=Decimal("0.00"))
     deletable = models.BooleanField(default=True)
     # The choices are read when the model is defined; Django builds a field's choices once.
     module = SettingsChoicesCharField(
@@ -123,6 +125,6 @@ class PaymentMethodPrice(models.Model, Criteria):
     payment_method = models.ForeignKey(
         PaymentMethod, models.CASCADE, verbose_name=_("Payment method"), related_name="prices"
     )
-    price = models.FloatField(_("Price"), default=0.0)
+    price = models.DecimalField(_("Price"), max_digits=12, decimal_places=2, default=Decimal("0.00"))
     priority = models.IntegerField(_("Priority"), default=0)
     active = models.BooleanField(_("Active"), default=False)

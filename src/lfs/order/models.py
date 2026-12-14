@@ -1,5 +1,6 @@
 # python imports
 import uuid
+from decimal import Decimal
 
 # django imports
 from django.db import models
@@ -69,8 +70,8 @@ class Order(models.Model):
     state = SettingsChoicesPositiveSmallIntegerField(_("State"), choices=ORDER_STATES, default=SUBMITTED)
     state_modified = models.DateTimeField(_("State modified"), auto_now_add=True)
 
-    price = models.FloatField(_("Price"), default=0.0)
-    tax = models.FloatField(_("Tax"), default=0.0)
+    price = models.DecimalField(_("Price"), max_digits=12, decimal_places=2, default=Decimal("0.00"))
+    tax = models.DecimalField(_("Tax"), max_digits=12, decimal_places=2, default=Decimal("0.00"))
 
     customer_firstname = models.CharField(_("firstname"), max_length=50)
     customer_lastname = models.CharField(_("lastname"), max_length=50)
@@ -87,14 +88,14 @@ class Order(models.Model):
     shipping_method = models.ForeignKey(
         ShippingMethod, models.SET_NULL, verbose_name=_("Shipping Method"), blank=True, null=True
     )
-    shipping_price = models.FloatField(_("Shipping Price"), default=0.0)
-    shipping_tax = models.FloatField(_("Shipping Tax"), default=0.0)
+    shipping_price = models.DecimalField(_("Shipping Price"), max_digits=12, decimal_places=2, default=Decimal("0.00"))
+    shipping_tax = models.DecimalField(_("Shipping Tax"), max_digits=12, decimal_places=2, default=Decimal("0.00"))
 
     payment_method = models.ForeignKey(
         PaymentMethod, models.SET_NULL, verbose_name=_("Payment Method"), blank=True, null=True
     )
-    payment_price = models.FloatField(_("Payment Price"), default=0.0)
-    payment_tax = models.FloatField(_("Payment Tax"), default=0.0)
+    payment_price = models.DecimalField(_("Payment Price"), max_digits=12, decimal_places=2, default=Decimal("0.00"))
+    payment_tax = models.DecimalField(_("Payment Tax"), max_digits=12, decimal_places=2, default=Decimal("0.00"))
 
     account_number = models.CharField(_("Account number"), blank=True, max_length=30)
     bank_identification_code = models.CharField(_("Bank identication code"), blank=True, max_length=30)
@@ -102,8 +103,8 @@ class Order(models.Model):
     depositor = models.CharField(_("Depositor"), blank=True, max_length=100)
 
     voucher_number = models.CharField(_("Voucher number"), blank=True, max_length=100)
-    voucher_price = models.FloatField(_("Voucher value"), default=0.0)
-    voucher_tax = models.FloatField(_("Voucher tax"), default=0.0)
+    voucher_price = models.DecimalField(_("Voucher value"), max_digits=12, decimal_places=2, default=Decimal("0.00"))
+    voucher_tax = models.DecimalField(_("Voucher tax"), max_digits=12, decimal_places=2, default=Decimal("0.00"))
 
     message = models.TextField(_("Message"), blank=True)
     pay_link = models.TextField(_("pay_link"), blank=True)
@@ -160,21 +161,25 @@ class OrderItem(models.Model):
 
     order = models.ForeignKey(Order, models.CASCADE, related_name="items")
 
-    price_net = models.FloatField(_("Price net"), default=0.0)
-    price_gross = models.FloatField(_("Price gross"), default=0.0)
-    tax = models.FloatField(_("Tax"), default=0.0)
+    price_net = models.DecimalField(_("Price net"), max_digits=12, decimal_places=2, default=Decimal("0.00"))
+    price_gross = models.DecimalField(_("Price gross"), max_digits=12, decimal_places=2, default=Decimal("0.00"))
+    tax = models.DecimalField(_("Tax"), max_digits=12, decimal_places=2, default=Decimal("0.00"))
 
     # A optional reference to the origin product. This is optional in case the
     # product has been deleted. TODO: Decide: Are products able to be delete?
     product = models.ForeignKey(Product, models.SET_NULL, blank=True, null=True)
 
     # Values of the product at the time the orders has been created
-    product_amount = models.FloatField(_("Product quantity"), blank=True, null=True)
+    product_amount = models.DecimalField(_("Product quantity"), max_digits=15, decimal_places=6, blank=True, null=True)
     product_sku = models.CharField(_("Product SKU"), blank=True, max_length=100)
     product_name = models.CharField(_("Product name"), blank=True, max_length=100)
-    product_price_net = models.FloatField(_("Product price net"), default=0.0)
-    product_price_gross = models.FloatField(_("Product price gross"), default=0.0)
-    product_tax = models.FloatField(_("Product tax"), default=0.0)
+    product_price_net = models.DecimalField(
+        _("Product price net"), max_digits=12, decimal_places=2, default=Decimal("0.00")
+    )
+    product_price_gross = models.DecimalField(
+        _("Product price gross"), max_digits=12, decimal_places=2, default=Decimal("0.00")
+    )
+    product_tax = models.DecimalField(_("Product tax"), max_digits=12, decimal_places=2, default=Decimal("0.00"))
 
     class Meta:
         app_label = "order"
@@ -205,7 +210,7 @@ class OrderItem(models.Model):
                     option = PropertyOption.objects.get(pk=int(float(property_value.value)))
                 except (PropertyOption.DoesNotExist, ValueError):
                     value = property_value.value
-                    price = 0.0
+                    price = Decimal("0.00")
                 else:
                     value = option.name
                     price = option.price

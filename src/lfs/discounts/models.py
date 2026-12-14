@@ -51,7 +51,7 @@ class Discount(models.Model, Criteria):
 
     name = models.CharField(_("Name"), max_length=100)
     active = models.BooleanField(_("Active"), default=False)
-    value = models.FloatField(_("Value"))
+    value = models.DecimalField(_("Value"), max_digits=12, decimal_places=2)
     type = models.PositiveSmallIntegerField(_("Type"), choices=DISCOUNT_TYPE_CHOICES, default=DISCOUNT_TYPE_ABSOLUTE)
     tax = models.ForeignKey(Tax, models.SET_NULL, verbose_name=_("Tax"), blank=True, null=True)
     sku = models.CharField(_("SKU"), blank=True, max_length=50)

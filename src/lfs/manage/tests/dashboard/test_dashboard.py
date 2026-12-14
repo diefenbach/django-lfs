@@ -7,6 +7,8 @@ midnight is tested in lfs/manage/tests/test_local_day.py."""
 import datetime
 import re
 
+from decimal import Decimal
+
 import pytest
 from django.contrib.auth.models import User
 from django.urls import reverse
@@ -255,7 +257,7 @@ def test_revenue_counts_neither_canceled_nor_failed_nor_flagged_orders(manager):
         170,
         170,
     ]
-    assert tile(response, "average-order-value")["average"]["value"] == pytest.approx(170 / 3)
+    assert tile(response, "average-order-value")["average"]["value"] == Decimal("56.67")  # 170 / 3
 
 
 def test_average_order_value_of_this_year_against_the_same_period_of_the_previous_year(manager):

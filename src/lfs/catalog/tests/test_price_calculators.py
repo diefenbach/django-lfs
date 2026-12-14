@@ -137,9 +137,11 @@ def test_the_cheapest_variant_price_is_a_rounded_decimal(shop, request_):
     assert parent.get_cheapest_price_gross(request_) == {"price": Decimal("2.98"), "starting_from": True}
 
 
+@pytest.mark.filterwarnings("ignore::DeprecationWarning")
 def test_the_product_page_shows_the_unit_price_of_the_cart(shop, client):
-    """15.325 is a float 15.32499..., which the product page showed as 15.32 and the cart as 15.33."""
-    product = create_product(15.325, GROSS)
+    """A calculator's 15.325 is a float 15.32499..., which the product page showed as 15.32 and the cart as 15.33.
+    (A stored price holds whole cents; half cents come from calculators such as bulk prices.)"""
+    product = create_product(15.32, FLOAT_CALCULATOR)
     cart = Cart.objects.create(session=client.session.session_key)
     CartItem.objects.create(cart=cart, product=product, amount=1)
 
@@ -152,9 +154,11 @@ def test_the_product_page_shows_the_unit_price_of_the_cart(shop, client):
     assert "15.33 EUR" in cart_page
 
 
+@pytest.mark.filterwarnings("ignore::DeprecationWarning")
 def test_the_category_page_shows_the_rounded_price(shop, client):
-    """15.325 is a float 15.32499..., which the category page showed as 15.32 and the cart as 15.33."""
-    product = create_product(15.325, GROSS)
+    """A calculator's 15.325 is a float 15.32499..., which the category page showed as 15.32 and the cart as
+    15.33."""
+    product = create_product(15.32, FLOAT_CALCULATOR)
     Category.objects.create(name="Boards", slug="boards").products.add(product)
 
     page = client.get(reverse("lfs_category", kwargs={"slug": "boards"})).content.decode()
