@@ -6,7 +6,9 @@ documentation. Prices and quantities are still floats in the database, so both f
 drop the noise a float carries below a half cent (``0.05 * 10 * 1.19`` is ``0.5949999999999999``, not ``0.595``).
 """
 
+from collections.abc import Iterable
 from decimal import ROUND_HALF_UP, Decimal
+from typing import NamedTuple
 
 CENT = Decimal("0.01")
 """The smallest amount of money LFS stores and shows."""
@@ -17,8 +19,12 @@ QUANTITY_STEP = Decimal("0.001")
 _FLOAT_NOISE_STEP = Decimal("1e-9")
 
 
-def _to_decimal(value: Decimal | float | int) -> Decimal:
-    """Return the value as a finite Decimal; a float without the noise below a billionth."""
+def to_decimal(value: Decimal | float | int) -> Decimal:
+    """Return the value as a finite Decimal, unrounded; a float without its noise below a billionth.
+
+    For tax rates and other numbers that are multiplied with money. Raises ``ValueError``, ``TypeError`` or
+    ``decimal.InvalidOperation`` for a value that is no finite number.
+    """
     decimal = Decimal(repr(value)) if isinstance(value, float) else Decimal(value)
     if not decimal.is_finite():
         raise ValueError(f"{value!r} is no amount")
@@ -32,7 +38,7 @@ def round_money(value: Decimal | float | int) -> Decimal:
 
     Raises ``ValueError``, ``TypeError`` or ``decimal.InvalidOperation`` for a value that is no finite number.
     """
-    return _to_decimal(value).quantize(CENT, rounding=ROUND_HALF_UP)
+    return to_decimal(value).quantize(CENT, rounding=ROUND_HALF_UP)
 
 
 def to_quantity(value: Decimal | float | int) -> Decimal:
@@ -40,4 +46,39 @@ def to_quantity(value: Decimal | float | int) -> Decimal:
 
     A packing unit makes quantities like ``3 * 1.3`` (``3.9000000000000004``); this gives ``Decimal("3.900")``.
     """
-    return _to_decimal(value).quantize(QUANTITY_STEP, rounding=ROUND_HALF_UP)
+    return to_decimal(value).quantize(QUANTITY_STEP, rounding=ROUND_HALF_UP)
+
+
+def sum_money(amounts: Iterable[Decimal | float | int]) -> Decimal:
+    """Return the sum of the amounts, each rounded to cents: a total is the sum of the rounded parts."""
+    return sum((round_money(amount) for amount in amounts), Decimal("0.00"))
+
+
+class MoneyAmounts(NamedTuple):
+    """The rounded gross, net and tax of a price; gross is always net plus tax."""
+
+    gross: Decimal
+    net: Decimal
+    tax: Decimal
+
+    @classmethod
+    def from_gross(cls, gross: Decimal | float, rate: Decimal) -> "MoneyAmounts":
+        """Round a price that includes tax at ``rate`` percent; the tax is the rounded share of the rounded gross."""
+        gross = round_money(gross)
+        tax = round_money(gross * rate / (100 + rate))
+        return cls(gross, gross - tax, tax)
+
+    @classmethod
+    def from_net(cls, net: Decimal | float, rate: Decimal) -> "MoneyAmounts":
+        """Round a price that excludes tax at ``rate`` percent; the tax is the rounded share of the rounded net."""
+        net = round_money(net)
+        tax = round_money(net * rate / 100)
+        return cls(net + tax, net, tax)
+
+    @classmethod
+    def from_gross_and_tax(cls, gross: Decimal | float, tax: Decimal | float) -> "MoneyAmounts":
+        """Round a gross price and its tax each; the net is the difference. For amounts whose tax is no share of
+        one rate, such as a percentage voucher on a cart with 7 and 19 % (or shipping from a price calculator)."""
+        gross = round_money(gross)
+        tax = round_money(tax)
+        return cls(gross, gross - tax, tax)

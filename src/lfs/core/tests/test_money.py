@@ -5,7 +5,7 @@ from decimal import Decimal
 
 import pytest
 
-from lfs.core.money import round_money, to_quantity
+from lfs.core.money import MoneyAmounts, round_money, sum_money, to_quantity
 
 
 @pytest.mark.parametrize(
@@ -49,3 +49,44 @@ def test_to_quantity_rounds_half_up_to_three_decimal_places(value, quantity):
 def test_round_money_refuses_what_is_no_amount(value):
     with pytest.raises((TypeError, ValueError, ArithmeticError)):
         round_money(value)
+
+
+def test_sum_money_adds_the_rounded_amounts_without_float_noise():
+    """0.1 + 0.2 - 0.3 is 5.55e-17 with floats, and 0.005 + 0.005 rounds to 0.01 only when added first."""
+    assert sum_money([0.1, 0.2, -0.3]) == Decimal("0.00")
+    assert sum_money([Decimal("0.005"), Decimal("0.005")]) == Decimal("0.02")
+    assert sum_money([]) == Decimal("0.00")
+
+
+@pytest.mark.parametrize(
+    "net, rate, gross, tax",
+    [
+        (0.5, "19", "0.60", "0.10"),  # 0.595
+        (30.12, "7", "32.23", "2.11"),  # 32.2284
+        (Decimal("13.31667"), "19", "15.85", "2.53"),  # the net is rounded first: 13.32
+        (1, "0", "1.00", "0.00"),
+    ],
+)
+def test_amounts_from_a_net_price(net, rate, gross, tax):
+    amounts = MoneyAmounts.from_net(net, Decimal(rate))
+
+    assert (amounts.gross, amounts.tax) == (Decimal(gross), Decimal(tax))
+    assert amounts.gross == amounts.net + amounts.tax
+
+
+@pytest.mark.parametrize(
+    "gross, rate, tax",
+    [(45.99, "19", "7.34"), (38.325, "19", "6.12"), (1.07, "7", "0.07"), (Decimal("-0.32"), "19", "-0.05")],
+)
+def test_amounts_from_a_gross_price(gross, rate, tax):
+    amounts = MoneyAmounts.from_gross(gross, Decimal(rate))
+
+    assert amounts.tax == Decimal(tax)
+    assert amounts.gross == round_money(gross)
+    assert amounts.gross == amounts.net + amounts.tax
+
+
+def test_amounts_from_gross_and_tax_round_each_and_take_the_difference_as_net():
+    amounts = MoneyAmounts.from_gross_and_tax(4.20 * 1.19, 4.20 * 0.19)  # 4.998 and 0.798
+
+    assert amounts == (Decimal("5.00"), Decimal("4.20"), Decimal("0.80"))
