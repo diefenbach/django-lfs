@@ -1,3 +1,4 @@
+from decimal import Decimal
 from django.contrib.auth.models import AnonymousUser
 from django.contrib.sessions.backends.file import SessionStore
 from django.test import TestCase
@@ -153,17 +154,17 @@ class NetPriceTestCase(TestCase):
         of the variant into account.
         """
         # Test product
-        self.assertEqual(self.p1.get_price_gross(self.request), 1.19)
+        self.assertEqual(self.p1.get_price_gross(self.request), Decimal("1.19"))
 
         # Test variant. By default the price_gross of a variant is inherited
-        self.assertEqual(self.v1.get_price_gross(self.request), 1.19)
+        self.assertEqual(self.v1.get_price_gross(self.request), Decimal("1.19"))
 
         # Now we switch to active price.
         self.v1.active_price = True
         self.v1.save()
 
         # Now we get the price gross of the parent product
-        self.assertEqual(self.v1.get_price_gross(self.request), 2.38)
+        self.assertEqual(self.v1.get_price_gross(self.request), Decimal("2.38"))
 
     def test_get_price_net(self):
         """Tests the net price of a product and a variant. Takes active_price of

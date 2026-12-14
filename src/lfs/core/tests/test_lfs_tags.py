@@ -179,7 +179,7 @@ class TestCategoryProductPrices:
             request=request_,
         )
 
-        assert output == "8.0|False|10.0|-"
+        assert output == "8.00|False|10.00|-"
 
     def test_a_product_not_for_sale_has_no_standard_price(self, request_):
         product = Product.objects.create(name="Shirt", slug="shirt", price=10)
@@ -190,7 +190,7 @@ class TestCategoryProductPrices:
             request=request_,
         )
 
-        assert output == "10.0|-"
+        assert output == "10.00|-"
 
     def test_with_cheapest_prices_a_variant_shows_the_cheapest_variant_starting_from(self, request_):
         parent = Product.objects.create(
@@ -213,7 +213,7 @@ class TestCategoryProductPrices:
             request=request_,
         )
 
-        assert output == "7.0|True"
+        assert output == "7.00|True"
 
     def test_an_active_packing_unit_adds_the_packing_price(self, request_):
         product = Product.objects.create(
@@ -224,7 +224,7 @@ class TestCategoryProductPrices:
             "{% category_product_prices_gross product.id %}{{ base_packing_price }}", product=product, request=request_
         )
 
-        assert output == "20.0"
+        assert output == "20.00"
 
     def test_the_tag_needs_the_product_id(self):
         with pytest.raises(TemplateSyntaxError):
