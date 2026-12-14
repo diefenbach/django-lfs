@@ -1,6 +1,9 @@
 """The product tax management, tested through real requests as a shop manager: the start page, the list and its
 search, adding, saving and deleting a tax."""
 
+import re
+from decimal import Decimal
+
 import pytest
 from django.contrib.messages import get_messages
 from django.urls import reverse
@@ -97,3 +100,14 @@ def test_deleting_the_last_tax_shows_the_empty_page(manager):
     tax = Tax.objects.create(rate=19)
 
     assert manager.post(reverse("lfs_delete_tax", kwargs={"pk": tax.id}))["Location"] == reverse("lfs_no_taxes")
+
+
+def test_the_product_data_tab_offers_each_tax_by_its_rate_without_trailing_zeros(manager, shop):
+    """A rate is stored with two decimal places; the select shows 19 % as "19%", not "19.00%"."""
+    Tax.objects.create(rate=19)
+    Tax.objects.create(rate=Decimal("5.5"))
+    product = Product.objects.create(name="Spade", slug="spade")
+
+    html = manager.get(reverse("lfs_manage_product_data", kwargs={"id": product.id})).content.decode()
+
+    assert re.findall(r'<option value="\d+"[^>]*>([^<]*%)</option>', html) == ["19%", "5.5%"]

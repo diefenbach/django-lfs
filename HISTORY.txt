@@ -29,7 +29,7 @@ Changed
   upgrade notes.
 * The filters ``currency`` and ``decimal_l10n`` round a float without its noise (0.05 × 10 × 1.19 shows as 0.60,
   not 0.59); the filter ``quantity`` shows a ``Decimal`` without trailing zeros. The message about the stock shows a
-  quantity as 2, not 2.0.
+  quantity as 2, not 2.0, and the management lists tax rates as 19%, not 19.0%.
 * The numbers of a configurable product's price formula count as written (``1.15 * 0.1`` is 0.115).
 * The cart calculates the prices of each item once per request instead of for every amount it shows.
 
