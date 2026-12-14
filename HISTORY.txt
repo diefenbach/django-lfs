@@ -1,6 +1,15 @@
 HISTORY
 =======
 
+1.18.5 (unreleased)
+===================
+
+Fixed
+
+* Search engines no longer index the review form (``/reviews/add/...``), which every product page links to. The form
+  and its preview say ``noindex``, and ``robots.txt`` of the default theme allows search engines to fetch the form,
+  so they can see it; before, it blocked them, and they indexed the bare URLs.
+
 1.18.4 (2026-12-14)
 ===================
 

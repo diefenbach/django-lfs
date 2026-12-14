@@ -95,3 +95,24 @@ def test_a_review_is_saved_after_its_preview(spade, settings):
 
     assert response["Location"] == reverse("reviews_thank_you")
     assert [(r.score, r.comment) for r in Review.objects.all()] == [(5.0, "Good")]
+
+
+NOINDEX = '<meta name="robots" content="noindex">'
+
+
+def test_the_review_form_is_not_indexed(client, spade):
+    """Search engines indexed the bare form URLs linked from every product page, because nothing on them said noindex."""
+    html = client.get(add_url(spade)).content.decode()
+
+    assert NOINDEX in html[: html.index("</head>")]
+
+
+def test_the_review_preview_is_not_indexed(client, spade, settings):
+    settings.REVIEWS_SHOW_PREVIEW = True
+    content_type = ContentType.objects.get_for_model(Product)
+    review = {"score": "4.0", "comment": "Good", "content_type_id": content_type.id, "content_id": spade.id}
+
+    html = client.post(add_url(spade), review).content.decode()
+
+    assert reverse("reviews_reedit") in html
+    assert NOINDEX in html[: html.index("</head>")]

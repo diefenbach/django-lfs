@@ -7,6 +7,15 @@ Upgrade notes
 This page describes the changes you should know about when upgrading LFS to a newer version. The full list of
 changes is in the :doc:`release_notes`.
 
+Upgrading from 1.18.4 to 1.18.5
+===============================
+
+#. A shop with its own ``lfs/shop/robots.txt`` that disallows everything but a few paths, as the default theme's
+   does, should add ``Allow: /reviews/add/``: search engines then fetch the review form, see its ``noindex`` and drop
+   the review form's URLs from their index. A theme with its own ``reviews/review_form.html`` or
+   ``reviews/review_preview.html`` should add ``{% block head %}<meta name="robots" content="noindex">{% endblock %}``
+   to them.
+
 Upgrading from 1.18.3 to 1.18.4
 ===============================
 
