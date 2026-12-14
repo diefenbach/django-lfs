@@ -277,10 +277,6 @@ function initSortable(levelId, groupName, handleSelector = '.drag-handle') {
         onEnd: function(evt) {
             // Save the structure automatically after sorting
             setTimeout(saveCategoryStructure, 500); // Short delay for a smoother UX
-        },
-
-        onStart: function(evt) {
-            // Drag started
         }
     });
 
