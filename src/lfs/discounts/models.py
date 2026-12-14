@@ -5,6 +5,7 @@ from django.utils.translation import gettext_lazy as _
 
 # lfs imports
 from lfs.catalog.models import Product
+from lfs.core.money import round_money, to_decimal
 import lfs.criteria.utils
 from lfs.criteria.base import Criteria
 from lfs.discounts.settings import DISCOUNT_TYPE_CHOICES
@@ -58,29 +59,34 @@ class Discount(models.Model, Criteria):
     def __str__(self):
         return self.name
 
-    def get_tax(self, request, product=None):
-        """Returns the absolute tax of the voucher."""
-        price_gross = self.get_price_gross(request, product)
+    def get_tax(self, request: HttpRequest, product: Product | None = None) -> float:
+        """Returns the absolute tax of the discount, rounded to cents: the share of its tax rate of the rounded gross
+        price, or without a tax, a percentage discount's share of the cart's tax."""
+        price_gross = round_money(self.get_price_gross(request, product))
         if self.tax:
-            return price_gross * (self.tax.rate / (100 + self.tax.rate))
+            rate = to_decimal(self.tax.rate)
+            return float(round_money(price_gross * rate / (100 + rate)))
         else:
             if self.type == DISCOUNT_TYPE_ABSOLUTE:
                 return 0.0
             else:
                 cart = lfs.cart.utils.get_cart(request)
-                return cart.get_tax(request) * (self.value / 100)
+                return float(round_money(to_decimal(cart.get_tax(request)) * to_decimal(self.value) / 100))
 
-    def get_price_net(self, request, product=None):
-        """Returns the net price of the discount."""
-        return self.get_price_gross(request, product) - self.get_tax(request, product)
+    def get_price_net(self, request: HttpRequest, product: Product | None = None) -> float:
+        """Returns the net price of the discount: the rounded gross price minus the rounded tax."""
+        return float(round_money(self.get_price_gross(request, product)) - round_money(self.get_tax(request, product)))
 
     def get_price_gross(self, request: HttpRequest, product: Product | None = None) -> float:
-        """Return the gross price of the discount.
+        """Return the gross price of the discount, rounded to cents.
 
         A discount limited to products applies to the cart lines of those products: an absolute one takes its value
         off each piece, but never more than the line costs; a percentage one takes its share of the line. Without
         products, an absolute discount is its value once, a percentage one a share of the cart (or ``product``).
         """
+        return float(round_money(self._get_unrounded_price_gross(request, product)))
+
+    def _get_unrounded_price_gross(self, request: HttpRequest, product: Product | None) -> float:
         # if products exists then discount is applied per product
         if self.products.exists():
             cart = lfs.cart.utils.get_cart(request)
