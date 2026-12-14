@@ -231,18 +231,6 @@ window.addEventListener('beforeunload', (event) => {
     if (unsaved) event.preventDefault();
 });
 
-class PopupManager {
-    constructor() {
-        this.initializePopovers();
-    }
-
-    initializePopovers() {
-        document.querySelectorAll('[data-bs-toggle="popover"]')
-            .forEach(el => new bootstrap.Popover(el));
-    }
-}
-
-
 /**
  * Keeps a "select all" checkbox and its item checkboxes in step: checking it checks all items, and it shows checked,
  * unchecked or indeterminate as the items are. It listens on the document, so it also serves checkboxes that htmx
