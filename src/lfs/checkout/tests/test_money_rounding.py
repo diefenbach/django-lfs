@@ -2,8 +2,8 @@
 shipping, payment, discount, voucher) is rounded to cents, totals are the sums of the rounded parts, and the order
 stores exactly what the cart and the check-and-pay page showed and what the order mail shows.
 
-The explicit cases come from the analysis of real orders (net prices, percentage vouchers and discounts, prices with
-a half cent, fractional quantities, packing units); the table at the end checks the same rules for random carts."""
+The explicit cases come from the analysis of real orders (net prices, percentage vouchers and discounts,
+fractional quantities, packing units); the table at the end checks the same rules for random carts."""
 
 import datetime
 import random
@@ -39,9 +39,9 @@ def shown(value: float) -> Decimal:
     return Decimal(value).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
 
 
-def is_cents(value: float) -> bool:
-    """Whether the stored float is a whole number of cents (no digits beyond the cent, apart from float storage)."""
-    return Decimal(repr(value)) == Decimal(repr(value)).quantize(Decimal("0.01"))
+def is_cents(value: Decimal) -> bool:
+    """Whether the stored amount is a whole number of cents."""
+    return value == value.quantize(Decimal("0.01"))
 
 
 def mail_amounts(body: str) -> dict:
@@ -160,7 +160,7 @@ def assert_adds_up(order: Order, cart_page: dict, check_and_pay: dict) -> None:
     for item in items:
         amounts += [item.price_gross, item.price_net, item.tax, item.product_price_gross]
         amounts += [item.product_price_net, item.product_tax]
-        assert Decimal(repr(item.price_gross)) == Decimal(repr(item.price_net)) + Decimal(repr(item.tax))
+        assert item.price_gross == item.price_net + item.tax
     assert all(is_cents(a) for a in amounts), amounts
 
     lines_gross = sum(shown(i.price_gross) for i in items)  # discounts are lines with negative amounts
@@ -198,8 +198,8 @@ class TestCases:
         order, *pages = buy(Case([Line(0.05, amount=10, calculator=NET)]))
 
         item = order.items.get()
-        assert (item.price_net, item.tax, item.price_gross) == (0.5, 0.1, 0.6)
-        assert order.price == 0.6
+        assert (item.price_net, item.tax, item.price_gross) == (Decimal("0.5"), Decimal("0.1"), Decimal("0.6"))
+        assert order.price == Decimal("0.6")
         assert_adds_up(order, *pages)
 
     def test_net_prices_with_7_and_19_percent(self, buy):
@@ -209,16 +209,11 @@ class TestCases:
 
         items = list(order.items.order_by("id"))
         # 30.12 net + 7 % = 32.2284; 1.75 net + 19 % = 2.0825
-        assert [(i.price_net, i.tax, i.price_gross) for i in items] == [(30.12, 2.11, 32.23), (1.75, 0.33, 2.08)]
-        assert order.price == 39.21
-        assert_adds_up(order, *pages)
-
-    def test_a_unit_price_with_a_half_cent_is_rounded_before_it_is_multiplied(self, buy):
-        """15.325 x 3 was stored as 45.974999..., shown as 45.97, while the unit price showed 15.33."""
-        order, *pages = buy(Case([Line(15.325, amount=3)]))
-
-        item = order.items.get()
-        assert (item.product_price_gross, item.price_gross) == (15.33, 45.99)
+        assert [(i.price_net, i.tax, i.price_gross) for i in items] == [
+            (Decimal("30.12"), Decimal("2.11"), Decimal("32.23")),
+            (Decimal("1.75"), Decimal("0.33"), Decimal("2.08")),
+        ]
+        assert order.price == Decimal("39.21")
         assert_adds_up(order, *pages)
 
     def test_fractional_quantities(self, buy):
@@ -226,22 +221,22 @@ class TestCases:
 
         items = list(order.items.order_by("id"))
         # 38.325 gross; 13.31667 net -> 13.32 net + 2.5308 tax
-        assert [i.price_gross for i in items] == [38.33, 15.85]
+        assert [i.price_gross for i in items] == [Decimal("38.33"), Decimal("15.85")]
         assert_adds_up(order, *pages)
 
     def test_percentage_voucher(self, buy):
         """10 % of 1.15 is 0.11499999... as a float."""
         order, *pages = buy(Case([Line(1.15)], voucher=(PERCENTAGE, 10)))
 
-        assert (order.voucher_price, order.price) == (0.12, 1.03)
+        assert (order.voucher_price, order.price) == (Decimal("0.12"), Decimal("1.03"))
         assert_adds_up(order, *pages)
 
     def test_percentage_discount(self, buy):
         order, *pages = buy(Case([Line(1.15), Line(2.0, rate=7)], discounts=[(DISCOUNT_TYPE_PERCENTAGE, 10)]))
 
         discount = order.items.get(product=None)
-        assert discount.price_gross == -0.32  # 10 % of 3.15 = 0.315
-        assert order.price == 2.83
+        assert discount.price_gross == Decimal("-0.32")  # 10 % of 3.15 = 0.315
+        assert order.price == Decimal("2.83")
         assert_adds_up(order, *pages)
 
     def test_discount_and_voucher_that_sum_up(self, buy):
@@ -264,13 +259,13 @@ class TestCases:
         order, *pages = buy(Case([Line(12.95, amount=3, packing_unit=1.3)]))
 
         item = order.items.get()
-        assert item.price_gross == 50.51  # 12.95 x 3.9 = 50.505
+        assert item.price_gross == Decimal("50.51")  # 12.95 x 3.9 = 50.505
         assert_adds_up(order, *pages)
 
     def test_a_voucher_larger_than_the_order_makes_it_free(self, buy):
         order, *pages = buy(Case([Line(3.33, calculator=NET)], shipping=1, voucher=(ABSOLUTE, 50)))
 
-        assert (order.price, order.tax) == (0, 0)
+        assert (order.price, order.tax) == (Decimal("0"), Decimal("0"))
         assert_adds_up(order, *pages)
 
 

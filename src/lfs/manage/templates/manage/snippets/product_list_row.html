@@ -1,4 +1,4 @@
-{% load i18n l10n %}
+{% load i18n l10n lfs_tags %}
 {% comment %}
 A product row of the pages that pick products into a list (topsellers, featured products, accessories, related
 products, the products of a category or a manufacturer), for product-lists.js. Context: product, stored when the product is in the stored list, and quantities when
@@ -37,7 +37,7 @@ data-other-manufacturer marks it, as saving it asks first (manufacturers/tabs/_p
     </td>
     {% if quantities %}
         <td class="product-quantity align-middle">
-            <input type="number" name="quantity-{{ product.id }}" value="{{ product.list_quantity|default:1|unlocalize }}"
+            <input type="number" name="quantity-{{ product.id }}" value="{{ product.list_quantity|default:1|quantity|unlocalize }}"
                    step="any" min="0" required{% if not stored %} disabled{% endif %} class="form-control form-control-sm"
                    style="width: 5rem;"
                    aria-label="{% trans 'Quantity' %}">

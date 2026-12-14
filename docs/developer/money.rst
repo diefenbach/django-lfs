@@ -24,7 +24,7 @@ order stores exactly what the cart and the checkout showed.
 * **Total and tax of the cart and the order:** the sums of the rounded lines, shipping, payment, discounts and
   voucher, never below zero.
 
-Tax is calculated per line, not per tax rate on the total. Quantities count with three decimal places.
+Tax is calculated per line, not per tax rate on the total. Quantities count with six decimal places.
 
 The cart (``CartItem.get_unit_amounts``, ``CartItem.get_line_amounts``, the totals of ``Cart``), the costs of shipping
 and payment (``lfs.shipping.utils.get_shipping_costs``, ``lfs.payment.utils.get_payment_costs``), ``Discount`` and
@@ -42,8 +42,21 @@ percentages. Calculate with them as ``Decimal``: ``Decimal`` and ``float`` canno
 (``TypeError``), and a ``Decimal`` is only equal to a float that has exactly its value (``Decimal("0.30") != 0.3``).
 Turn a number of your own into a ``Decimal`` with ``to_decimal`` (a rate, a factor) or ``round_money`` (an amount).
 
-The database fields are still floats: an order or a product read from the
-database has float amounts, which ``round_money`` turns into the shown amount.
+The database fields are ``Decimal`` too (``DecimalField``):
+
+* **Amounts** have two decimal places (``max_digits=12``): the prices of products (``price``, ``for_sale_price``,
+  ``effective_price``), of properties and their options, of shipping and payment methods and their prices, the value
+  of a price criterion, ``effective_from`` and ``value`` of vouchers, the value of discounts, and every amount of
+  orders and order items.
+* **Tax rates** have two decimal places (``max_digits=5``): ``Tax.rate`` and ``CustomerTax.rate``.
+* **Quantities** have six decimal places (``max_digits=15``): the amount of cart items and order items, the packing
+  unit, base price amount and stock amount of products, and the quantity of accessories.
+
+Measures that are no money and are not multiplied with money stay floats: weight, height, length and width of
+products and their criteria, the limits and steps of properties, the steps of filters and delivery times.
+
+A field holds what you assign until the object is read again: assign ``Decimal`` amounts, not floats, or the next
+calculation with the unsaved object fails. Aggregates such as ``Sum("price")`` return ``Decimal``.
 
 Where a number is needed, convert on purpose: analytics snapshots (``lfs.cart.utils.cart_items_to_tracking_snapshot``,
 ``lfs.order.utils.order_to_tracking_snapshot``) give ``float(round_money(amount))``, because analytics expect
@@ -59,7 +72,7 @@ The helpers
     from lfs.core.money import MoneyAmounts, round_money, sum_money, to_quantity
 
     round_money(0.05 * 10 * 1.19)                  # Decimal("0.60"), although the float is 0.5949999999999999
-    to_quantity(3 * 1.3)                           # Decimal("3.900")
+    to_quantity(3 * 1.3)                           # Decimal("3.900000")
     sum_money([0.1, 0.2, -0.3])                    # Decimal("0.00")
     MoneyAmounts.from_net(0.5, Decimal("19"))      # gross 0.60, net 0.50, tax 0.10
     MoneyAmounts.from_gross(45.99, Decimal("19"))  # gross 45.99, net 38.65, tax 7.34
@@ -73,7 +86,7 @@ The helpers
     The sum of the amounts, each rounded to cents.
 
 ``to_quantity(value)``
-    Rounds a quantity half up to three decimal places.
+    Rounds a quantity half up to six decimal places.
 
 ``to_decimal(value)``
     A float as ``Decimal`` without its noise, unrounded; for tax rates and other numbers that are multiplied with
@@ -88,6 +101,10 @@ The helpers
     The result of a price calculator's ``method`` as a ``Decimal``. LFS calls it wherever it calls a calculator: a
     ``Decimal`` is returned as it is, a float or int (from a calculator written for LFS 1.x) is rounded to cents with
     a ``DeprecationWarning`` that names the calculator.
+
+The template filters ``currency`` and ``decimal_l10n`` round a ``Decimal`` half up; a float, for example from a
+calculation of your own, first loses its noise like in ``round_money`` (``0.05 * 10 * 1.19`` is shown as 0.60). The
+filter ``quantity`` shows a ``Decimal`` quantity without trailing zeros (``2.500000`` as 2.5).
 
 Code that sends an amount to a payment provider should send the amount of the order or the cart as it is (for
 example ``round_money(order.price)``), not recalculate it from the lines.

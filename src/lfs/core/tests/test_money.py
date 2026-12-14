@@ -1,4 +1,4 @@
-"""lfs.core.money: rounding amounts to cents (half up) and quantities to three decimal places, also for floats that
+"""lfs.core.money: rounding amounts to cents (half up) and quantities to six decimal places, also for floats that
 carry noise just below a half cent."""
 
 from decimal import Decimal
@@ -39,9 +39,16 @@ def test_round_money_takes_a_decimal_as_it_is():
 
 @pytest.mark.parametrize(
     "value, quantity",
-    [(3 * 1.3, "3.900"), (2.5, "2.500"), (1.3333, "1.333"), (0.0005, "0.001"), (Decimal("4"), "4.000"), (3, "3.000")],
+    [
+        (3 * 1.3, "3.9"),
+        (3 * 0.715208, "2.145624"),  # three packages of tiles of 0.715208 m2 each
+        (0.39215, "0.39215"),
+        (1.0000005, "1.000001"),
+        (Decimal("4"), "4"),
+        (3, "3"),
+    ],
 )
-def test_to_quantity_rounds_half_up_to_three_decimal_places(value, quantity):
+def test_to_quantity_rounds_half_up_to_six_decimal_places(value, quantity):
     assert to_quantity(value) == Decimal(quantity)
 
 

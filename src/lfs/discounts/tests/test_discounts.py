@@ -226,7 +226,7 @@ class TestDiscountsInTheOrder:
         order = add_order(request_)
 
         item = order.items.get(product_name="Summer")
-        assert (item.price_gross, item.price_net, item.tax) == pytest.approx((-11.9, -10.0, -1.9))
+        assert (item.price_gross, item.price_net, item.tax) == (Decimal("-11.90"), Decimal("-10.00"), Decimal("-1.90"))
         assert order.price == Decimal("88.10")
 
     def test_an_absolute_product_discount_lowers_the_order_by_its_value_per_piece(self, request_):
@@ -240,5 +240,5 @@ class TestDiscountsInTheOrder:
         order = add_order(request_)
 
         item = order.items.get(product_name="Lamps")
-        assert (item.price_gross, item.price_net, item.tax) == pytest.approx((-30.0, -24.0, -6.0))
+        assert (item.price_gross, item.price_net, item.tax) == (Decimal("-30.00"), Decimal("-24.00"), Decimal("-6.00"))
         assert order.price == Decimal("90.00")

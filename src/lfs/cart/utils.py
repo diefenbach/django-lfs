@@ -33,7 +33,7 @@ def cart_items_to_tracking_snapshot(request, cart_items) -> dict | None:
                 "name": cart_item.product.get_name(),
                 "category": tracking_category(cart_item.product),
                 "price": float(cart_item.get_product_price_gross(request)),
-                "quantity": cart_item.amount,
+                "quantity": float(cart_item.amount),
             }
         )
     # Analytics expect numbers; the value is the sum of the rounded lines, as the cart shows it.

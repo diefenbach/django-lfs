@@ -1,5 +1,7 @@
 """A shop manager adds a shipping method through the modal on the page of an existing one."""
 
+from decimal import Decimal
+
 import re
 
 import pytest
@@ -38,7 +40,7 @@ def test_adding_from_data_tab_creates_a_method_and_leaves_the_open_one_alone(
     standard_shipping.refresh_from_db()
     assert standard_shipping.name == "Standard"
     assert standard_shipping.active is True
-    assert standard_shipping.price == 4.9
+    assert standard_shipping.price == Decimal("4.90")
 
 
 def test_adding_from_criteria_tab_keeps_the_criteria_of_the_open_method(

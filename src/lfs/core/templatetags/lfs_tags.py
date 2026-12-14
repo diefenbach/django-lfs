@@ -23,6 +23,7 @@ from lfs.catalog.settings import SORTING_MAP
 from lfs.theme.navigation import NavCategory, get_category_tree
 from lfs.catalog.models import Product
 from lfs.core.models import Action
+from lfs.core.money import round_money, to_decimal, to_quantity
 from lfs.manufacturer.models import Manufacturer
 from lfs.order.models import Order
 from lfs.page.models import Page
@@ -330,7 +331,8 @@ def currency(value: object, request: HttpRequest | None = None, grouping: bool =
     Returns the formatted currency string based on LFS settings.
 
     Args:
-        value (float): The numeric value to be formatted as currency.
+        value (Decimal | float): The amount; rounded half up to cents, a float first without its noise (as
+            ``lfs.core.money.round_money`` does), anything that is no number shown as zero.
         request (HttpRequest, optional): The HTTP request object. Defaults to None.
         grouping (bool, optional): Whether to group thousands in the format of the active language (``1.021,96`` in
             German, ``1,021.96`` in English), whatever ``USE_THOUSAND_SEPARATOR`` says. Defaults to True.
@@ -339,7 +341,7 @@ def currency(value: object, request: HttpRequest | None = None, grouping: bool =
         str: The formatted currency string with the currency symbol and value.
     """
     try:
-        rounded_num = Decimal(value).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+        rounded_num = round_money(value)
     except (InvalidOperation, TypeError, ValueError):
         # No price (None) or no number: shown as zero, formatted like any other price.
         rounded_num = Decimal("0.00")
@@ -352,12 +354,13 @@ def currency(value: object, request: HttpRequest | None = None, grouping: bool =
 
 @register.filter
 def decimal_l10n(value, digits=2):
-    """Returns value rounded half up to the given number of digits and formatted for the current locale.
+    """Returns value rounded half up to the given number of digits and formatted for the current locale; a float
+    loses its noise first (see ``lfs.core.money.to_decimal``).
 
     A value that is no number is returned as it is.
     """
     try:
-        rounded_num = Decimal(value).quantize(Decimal(1).scaleb(-int(digits)), rounding=ROUND_HALF_UP)
+        rounded_num = to_decimal(value).quantize(Decimal(1).scaleb(-int(digits)), rounding=ROUND_HALF_UP)
     except (InvalidOperation, TypeError, ValueError):
         rounded_num = value
 
@@ -368,8 +371,11 @@ def decimal_l10n(value, digits=2):
 def quantity(quantity):
     """Removes the decimal places when they are zero.
 
-    Means "1.0" is transformed to "1", whereas "1.1" and "1.05" are not transformed at all.
+    Means "1.0" is transformed to "1", whereas "1.1" and "1.05" are not transformed at all. A Decimal loses its
+    trailing zeros (quantities are stored with six decimal places: ``2.500000`` is shown as "2.5").
     """
+    if isinstance(quantity, Decimal) and quantity.is_finite():
+        return format(quantity.normalize(), "f")
     try:
         number = float(quantity)
     except (TypeError, ValueError):
@@ -390,13 +396,13 @@ def packages(cart_item):
     amount.
     """
     if isinstance(cart_item.amount, str):
-        cart_item_amount = float(cart_item.amount.replace(",", "."))
+        cart_item_amount = to_quantity(cart_item.amount.replace(",", "."))
     else:
-        cart_item_amount = cart_item.amount
+        cart_item_amount = to_quantity(cart_item.amount)
 
     packing_unit, _ = cart_item.product.get_packing_info()
     if packing_unit:
-        return int(math.ceil(round(cart_item_amount / packing_unit, 1)))
+        return int(math.ceil(round(cart_item_amount / to_quantity(packing_unit), 1)))
     return 0
 
 

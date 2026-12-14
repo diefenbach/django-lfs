@@ -80,7 +80,7 @@ class ShippingMethod(models.Model, Criteria):
     note = models.TextField(_("Note"), blank=True)
     image = models.ImageField(_("Image"), upload_to="images", blank=True, null=True)
     tax = models.ForeignKey(Tax, models.SET_NULL, verbose_name=_("Tax"), blank=True, null=True)
-    price = models.FloatField(_("Price"), default=0.0)
+    price = models.DecimalField(_("Price"), max_digits=12, decimal_places=2, default=Decimal("0.00"))
     delivery_time = models.ForeignKey(
         DeliveryTime, models.SET_NULL, verbose_name=_("Delivery time"), blank=True, null=True
     )
@@ -163,7 +163,7 @@ class ShippingMethodPrice(models.Model, Criteria):
     shipping_method = models.ForeignKey(
         ShippingMethod, models.CASCADE, verbose_name=_("shipping_method"), related_name="prices"
     )
-    price = models.FloatField(_("Price"), default=0.0)
+    price = models.DecimalField(_("Price"), max_digits=12, decimal_places=2, default=Decimal("0.00"))
     priority = models.IntegerField(_("Priority"), default=0)
     active = models.BooleanField(_("Active"), default=True)
 

@@ -632,11 +632,11 @@ class Product(models.Model):
     sku = models.CharField(
         _("SKU"), help_text=_("Your unique article number of the product."), blank=True, max_length=40
     )
-    price = models.FloatField(_("Price"), default=0.0)
+    price = models.DecimalField(_("Price"), max_digits=12, decimal_places=2, default=Decimal("0.00"))
     price_calculator = SettingsChoicesCharField(
         _("Price calculator"), null=True, blank=True, choices=lfs_setting("LFS_PRICE_CALCULATORS"), max_length=255
     )
-    effective_price = models.FloatField(_("Price"), blank=True)
+    effective_price = models.DecimalField(_("Price"), max_digits=12, decimal_places=2, blank=True)
     # The four unit fields hold the name of one of the shop's units (Unit, lfs.catalog.units) as text.
     price_unit = models.CharField(_("Price unit"), blank=True, max_length=20)
     unit = models.CharField(_("Quantity field unit"), blank=True, max_length=20)
@@ -668,7 +668,7 @@ class Product(models.Model):
     )
 
     for_sale = models.BooleanField(_("For sale"), default=False)
-    for_sale_price = models.FloatField(_("For sale price"), default=0.0)
+    for_sale_price = models.DecimalField(_("For sale price"), max_digits=12, decimal_places=2, default=Decimal("0.00"))
     active = models.BooleanField(_("Active"), default=False)
     creation_date = models.DateTimeField(_("Creation date"), auto_now_add=True)
     modification_date = models.DateTimeField(_("Modification date"), auto_now=True)
@@ -695,10 +695,10 @@ class Product(models.Model):
     )
     ordered_at = models.DateField(_("Ordered at"), blank=True, null=True)
     manage_stock_amount = models.BooleanField(_("Manage stock amount"), default=False)
-    stock_amount = models.FloatField(_("Stock amount"), default=0)
+    stock_amount = models.DecimalField(_("Stock amount"), max_digits=15, decimal_places=6, default=Decimal("0"))
 
     active_packing_unit = models.PositiveSmallIntegerField(_("Active packing"), default=0, blank=True)
-    packing_unit = models.FloatField(_("Amount per packing"), blank=True, null=True)
+    packing_unit = models.DecimalField(_("Amount per packing"), max_digits=15, decimal_places=6, blank=True, null=True)
     packing_unit_unit = models.CharField(_("Packing unit"), blank=True, default="", max_length=30)
 
     static_block = models.ForeignKey(
@@ -760,7 +760,9 @@ class Product(models.Model):
     # Base price
     active_base_price = models.PositiveSmallIntegerField(_("Active base price"), default=0)
     base_price_unit = models.CharField(_("Base price unit"), blank=True, default="", max_length=30)
-    base_price_amount = models.FloatField(_("Base price amount"), default=0.0, blank=True, null=True)
+    base_price_amount = models.DecimalField(
+        _("Base price amount"), max_digits=15, decimal_places=6, default=Decimal("0"), blank=True, null=True
+    )
 
     # Manufacturer
     sku_manufacturer = models.CharField(_("SKU Manufacturer"), blank=True, max_length=100)
@@ -802,7 +804,7 @@ class Product(models.Model):
         try:
             self.effective_price = calculated_money(pc.get_effective_price(), pc, "get_effective_price")
         except ValueError:
-            self.effective_price = 0.0
+            self.effective_price = Decimal("0.00")
 
         if self.is_variant():
             dv = self.parent.get_default_variant()
@@ -890,10 +892,11 @@ class Product(models.Model):
         """
         return len(self.get_attachments()) > 0
 
-    def get_amount_by_packages(self, quantity):
-        """ """
-        packing_unit, packing_unit_unit = self.get_packing_info()
-        packages = math.ceil(round(quantity / packing_unit, 1))
+    def get_amount_by_packages(self, quantity: Decimal | float | int) -> Decimal:
+        """Returns the quantity of the whole packages that hold ``quantity``; a package less when only a tenth of
+        one more would be needed (2.04 packages make 2)."""
+        packing_unit = to_quantity(self.get_packing_info()[0])
+        packages = math.ceil(round(to_quantity(quantity) / packing_unit, 1))
         return packages * packing_unit
 
     def get_categories(self, with_parents=False):
@@ -2259,7 +2262,7 @@ class ProductAccessories(models.Model):
         "Product", models.CASCADE, verbose_name=_("Accessory"), related_name="productaccessories_accessory"
     )
     position = models.IntegerField(_("Position"), default=999)
-    quantity = models.FloatField(_("Quantity"), default=1)
+    quantity = models.DecimalField(_("Quantity"), max_digits=15, decimal_places=6, default=Decimal("1"))
 
     class Meta:
         ordering = ("position",)
@@ -2416,7 +2419,7 @@ class Property(models.Model):
     filterable = models.BooleanField(_("Filterable"), default=False)
     configurable = models.BooleanField(_("Configurable"), default=False)
     type = models.PositiveSmallIntegerField(_("Type"), choices=PROPERTY_FIELD_CHOICES, default=PROPERTY_TEXT_FIELD)
-    price = models.FloatField(_("Price"), blank=True, null=True)
+    price = models.DecimalField(_("Price"), max_digits=12, decimal_places=2, blank=True, null=True)
     display_price = models.BooleanField(_("Display price"), default=True)
     add_price = models.BooleanField(_("Add price"), default=True)
     google_aspect = models.CharField(
@@ -2601,7 +2604,9 @@ class PropertyOption(models.Model):
     property = models.ForeignKey(Property, models.CASCADE, verbose_name=_("Property"), related_name="options")
 
     name = models.CharField(_("Name"), max_length=100)
-    price = models.FloatField(_("Price"), blank=True, null=True, default=0.0)
+    price = models.DecimalField(
+        _("Price"), max_digits=12, decimal_places=2, blank=True, null=True, default=Decimal("0.00")
+    )
     position = models.IntegerField(_("Position"), default=99)
 
     uid = models.CharField(max_length=50, editable=False, unique=True, default=get_unique_id_str)

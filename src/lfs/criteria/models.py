@@ -1,5 +1,5 @@
 import uuid
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 
 from django.contrib.contenttypes.fields import GenericForeignKey
 from django.contrib.contenttypes.models import ContentType
@@ -363,6 +363,12 @@ class Criterion(models.Model):
             },
         )
 
+    def _number(self, value: Decimal) -> Decimal | float:
+        """The entered number in the type of the criterion's value: a price rounded to cents, a measure a float."""
+        if isinstance(self.value, Decimal):
+            return round_money(value)
+        return float(value)
+
     def update(self, value):
         """
         Updates the value of the criterion.
@@ -372,11 +378,10 @@ class Criterion(models.Model):
         value
             The value the shop user has entered for the criterion.
         """
-        if isinstance(self.value, float):
+        if isinstance(self.value, (float, Decimal)):
             try:
                 # Use Django's locale-aware number parsing
                 from django.utils.formats import sanitize_separators
-                from decimal import Decimal, InvalidOperation
 
                 if isinstance(value, str):
                     if value.strip():  # Only process non-empty strings
@@ -390,13 +395,10 @@ class Criterion(models.Model):
                             # Use Django's built-in sanitizer for simpler cases
                             value = sanitize_separators(value)
 
-                        # Convert via Decimal for better precision, then to float
-                        value = float(Decimal(value))
-                        self.value = value
+                        self.value = self._number(Decimal(value))
                     # If empty string, don't update the value (preserve existing)
                 elif value is not None:
-                    value = float(value)
-                    self.value = value
+                    self.value = self._number(Decimal(str(value)))
             except (ValueError, TypeError, InvalidOperation):
                 # Don't update value on error, keep existing value
                 pass
@@ -404,7 +406,6 @@ class Criterion(models.Model):
             try:
                 # Use Django's locale-aware number parsing
                 from django.utils.formats import sanitize_separators
-                from decimal import Decimal, InvalidOperation
 
                 if isinstance(value, str):
                     if value.strip():  # Only process non-empty strings
@@ -440,7 +441,7 @@ class CartPriceCriterion(Criterion):
     Criterion to check against cart/product price.
     """
 
-    value = models.FloatField(_("Price"), default=0.0)
+    value = models.DecimalField(_("Price"), max_digits=12, decimal_places=2, default=Decimal("0.00"))
 
     def get_operators(self):
         """
@@ -608,7 +609,7 @@ class HeightCriterion(Criterion):
         if self.product:
             height = self.product.get_height()
         elif self.cart:
-            height = sum([item.product.get_height() * item.amount for item in self.cart.get_items()])
+            height = sum([item.product.get_height() * float(item.amount) for item in self.cart.get_items()])
         else:
             height = 0
 
@@ -831,7 +832,7 @@ class WeightCriterion(Criterion):
         if self.product:
             weight = self.product.get_weight()
         elif self.cart:
-            weight = sum([item.product.get_weight() * item.amount for item in self.cart.get_items()])
+            weight = sum([item.product.get_weight() * float(item.amount) for item in self.cart.get_items()])
         else:
             weight = 0
 

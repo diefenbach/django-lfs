@@ -36,6 +36,6 @@ def test_htmx_save_shows_the_message_and_does_not_leave_it_for_the_shop(manager,
     )
 
     content = response.content.decode()
-    assert 'value="100.0"' in content
+    assert 'value="100.00"' in content
     assert "Criteria have been saved." in content
     assert "Criteria have been saved." not in manager.get("/").content.decode()
