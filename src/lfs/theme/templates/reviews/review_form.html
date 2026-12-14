@@ -3,6 +3,7 @@
 {% load i18n lfs_tags l10n crispy_forms_tags %}
 
 {% block section %}add-review {% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
 
 {% block breadcrumbs %}
     {% breadcrumbs object _('Add Review') %}
