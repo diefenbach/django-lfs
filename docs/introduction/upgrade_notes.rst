@@ -15,16 +15,31 @@ Upgrading from 1.18 to 2.0
    the sums of these rounded amounts. Amounts of new orders can therefore differ by a cent from what 1.18 calculated
    for the same cart, for example with net prices, percentage vouchers and discounts, fractional quantities or packing
    units. Orders placed before the upgrade keep their stored amounts and are shown as before.
-#. ``CartItem.get_price_gross``, ``get_price_net``, ``get_tax`` and ``get_product_price_gross``, the totals of
-   ``Cart``, the results of ``lfs.shipping.utils.get_shipping_costs`` and ``lfs.payment.utils.get_payment_costs``
-   and the prices and taxes of ``Discount`` and ``Voucher`` are rounded to cents. They are still floats. The net
-   price of a line, shipping, payment, discount or voucher is always its gross price minus its tax. Tests of your own
-   code that expect unrounded amounts need the rounded ones.
+#. Amounts are ``Decimal``, rounded to cents (see :doc:`/developer/money`): the prices of ``Product`` and of the
+   price calculators, ``CartItem.get_price_gross``, ``get_price_net``, ``get_tax`` and ``get_product_price_gross``,
+   the totals of ``Cart`` and ``Cart.get_order_data`` (with its dictionaries of shipping and payment costs, voucher
+   and discounts), the results of ``lfs.shipping.utils.get_shipping_costs`` and
+   ``lfs.payment.utils.get_payment_costs`` and the prices and taxes of ``Discount``, ``Voucher`` and
+   ``ShippingMethod``. Tax rates (``Product.get_tax_rate``) are ``Decimal`` percentages. The net price of a line,
+   shipping, payment, discount or voucher is always its gross price minus its tax. Code of your own that adds or
+   multiplies these amounts with floats fails with ``TypeError``, and a comparison with a float such as ``price ==
+   0.3`` is false: calculate with ``Decimal`` (``lfs.core.money.to_decimal``, ``round_money``). Tests that expect
+   floats or unrounded amounts need the rounded ``Decimal`` ones. The database fields stay floats until 2.1.
 #. The order items store the net price and the tax of one unit from the cart item (``CartItem.get_product_price_net``
    and ``get_product_tax``), rounded and including the prices of the chosen options of a configurable product.
    Before, they were the unrounded amounts of the product without its options.
-#. Price calculators and shipping price calculators still return unrounded floats; LFS rounds where it uses them. A
-   calculator of your own needs no change.
+#. Price calculators and shipping price calculators return ``Decimal`` amounts rounded to cents; the base class
+   ``lfs.plugins.PriceCalculator`` calculates the net, gross, sale and base prices from ``get_price`` by the rounding
+   rule, so ``GrossPriceCalculator`` and ``NetPriceCalculator`` only say whether the price includes tax. Product
+   pages and lists show the rounded prices, the same unit price as the cart. A calculator of your own that returns
+   floats keeps working in 2.0: LFS converts the value where it calls the calculator and emits a
+   ``DeprecationWarning`` that names it. Change it to return ``Decimal`` before 2.1, which will refuse floats. This
+   concerns lfs-bulk-prices and shipping calculators written for a shop.
+#. The amounts of a cart item are calculated once per request and stored state of the item (its amount and
+   modification date). Code that changes a product's price or tax within a request and then asks the same cart item
+   again gets the amounts calculated first.
+#. The analytics snapshots (``cart_items_to_tracking_snapshot``, ``order_to_tracking_snapshot``) still contain
+   numbers, now the floats of the rounded amounts; the value of a cart is the sum of its rounded lines.
 
 Upgrading from 1.18.3 to 1.18.4
 ===============================
