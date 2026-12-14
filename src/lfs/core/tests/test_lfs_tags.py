@@ -1,6 +1,8 @@
 """The template tags and filters of lfs_tags that the themes use, rendered from templates where they put values into
 the context, otherwise called with real products, carts and orders."""
 
+from decimal import Decimal
+
 import pytest
 from django import forms
 from django.template import Context, Template, TemplateSyntaxError
@@ -68,6 +70,22 @@ class TestFilters:
         with translation.override("en"):
             assert lfs_tags.currency(value) == expected
 
+    @pytest.mark.parametrize(
+        "value, expected",
+        [
+            (Decimal("881.29"), "881.29 EUR"),
+            (Decimal("881.285"), "881.29 EUR"),
+            (Decimal("-3.5"), "-3.50 EUR"),
+            # Floats lose their noise first: 0.05 x 10 x 1.19 is 0.595, not the 0.59499... a float holds.
+            (0.05 * 10 * 1.19, "0.60 EUR"),
+            (881.2849999999999, "881.29 EUR"),
+        ],
+    )
+    def test_currency_shows_decimals_and_floats_rounded_half_up_to_cents(self, settings, value, expected):
+        settings.LFS_CURRENCY = "EUR"
+        with translation.override("en"):
+            assert lfs_tags.currency(value) == expected
+
     def test_currency_uses_the_decimal_separator_of_the_language(self, settings):
         settings.LFS_CURRENCY = "EUR"
         with translation.override("de"):
@@ -93,11 +111,29 @@ class TestFilters:
             assert render("{{ value|decimal_l10n:1 }}", value=2.5) == "2,5"
             assert render("{{ value|decimal_l10n:0 }}", value=2.5) == "3"
 
+    def test_decimal_l10n_rounds_decimals_and_floats_without_their_noise(self):
+        with translation.override("de"):
+            assert render("{{ value|decimal_l10n }}", value=Decimal("0.595")) == "0,60"
+            assert render("{{ value|decimal_l10n }}", value=0.05 * 10 * 1.19) == "0,60"
+            assert render("{{ value|decimal_l10n:3 }}", value=Decimal("2.145624")) == "2,146"
+
     def test_decimal_l10n_leaves_a_value_that_is_no_number(self):
         assert lfs_tags.decimal_l10n("n/a") == "n/a"
 
     @pytest.mark.parametrize(
-        "value, expected", [(1.0, "1"), ("2.0", "2"), (10.0, "10"), (2.5, "2.5"), (1.05, "1.05"), (3, "3")]
+        "value, expected",
+        [
+            (1.0, "1"),
+            ("2.0", "2"),
+            (10.0, "10"),
+            (2.5, "2.5"),
+            (1.05, "1.05"),
+            (3, "3"),
+            # Quantities from the database have six decimal places.
+            (Decimal("2.500000"), "2.5"),
+            (Decimal("100.000000"), "100"),
+            (Decimal("2.145624"), "2.145624"),
+        ],
     )
     def test_quantity_drops_only_zero_decimal_places(self, value, expected):
         assert render("{{ value|quantity }}", value=value) == expected
