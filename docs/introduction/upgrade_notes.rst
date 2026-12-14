@@ -7,6 +7,25 @@ Upgrade notes
 This page describes the changes you should know about when upgrading LFS to a newer version. The full list of
 changes is in the :doc:`release_notes`.
 
+Upgrading from 1.18 to 2.0
+==========================
+
+#. LFS rounds amounts to cents when it calculates them, not only when it shows them (see :doc:`/developer/money`): the
+   unit price, each line, shipping, payment, each discount and the voucher, half up; totals and the tax of an order are
+   the sums of these rounded amounts. Amounts of new orders can therefore differ by a cent from what 1.18 calculated
+   for the same cart, for example with net prices, percentage vouchers and discounts, fractional quantities or packing
+   units. Orders placed before the upgrade keep their stored amounts and are shown as before.
+#. ``CartItem.get_price_gross``, ``get_price_net``, ``get_tax`` and ``get_product_price_gross``, the totals of
+   ``Cart``, the results of ``lfs.shipping.utils.get_shipping_costs`` and ``lfs.payment.utils.get_payment_costs``
+   and the prices and taxes of ``Discount`` and ``Voucher`` are rounded to cents. They are still floats. The net
+   price of a line, shipping, payment, discount or voucher is always its gross price minus its tax. Tests of your own
+   code that expect unrounded amounts need the rounded ones.
+#. The order items store the net price and the tax of one unit from the cart item (``CartItem.get_product_price_net``
+   and ``get_product_tax``), rounded and including the prices of the chosen options of a configurable product.
+   Before, they were the unrounded amounts of the product without its options.
+#. Price calculators and shipping price calculators still return unrounded floats; LFS rounds where it uses them. A
+   calculator of your own needs no change.
+
 Upgrading from 1.18.3 to 1.18.4
 ===============================
 

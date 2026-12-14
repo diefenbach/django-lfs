@@ -179,9 +179,9 @@ def add_order(request: HttpRequest) -> Order | None:
             product_sku=cart_item.product.sku,
             product_name=cart_item.product.get_name(),
             product_amount=cart_item.amount,
-            product_price_net=cart_item.product.get_price_net(request),
+            product_price_net=cart_item.get_product_price_net(request),
             product_price_gross=cart_item.get_product_price_gross(request),
-            product_tax=cart_item.product.get_tax(request),
+            product_tax=cart_item.get_product_tax(request),
         )
 
         cart_item.product.decrease_stock_amount(cart_item.amount)

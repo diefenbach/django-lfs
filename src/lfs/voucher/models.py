@@ -8,6 +8,7 @@ from django.http import HttpRequest
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
+from lfs.core.money import round_money, to_decimal
 from lfs.tax.models import Tax
 from lfs.voucher.settings import KIND_OF_CHOICES
 from lfs.voucher.settings import ABSOLUTE
@@ -139,29 +140,29 @@ class Voucher(models.Model):
     def __str__(self):
         return self.number
 
-    def get_price_net(self, request, cart=None):
-        """Returns the net price of the voucher."""
-        if self.kind_of == ABSOLUTE:
-            return self.value - self.get_tax(request)
-        else:
-            return cart.get_price_net(request) * (self.value / 100)
+    def get_price_net(self, request: HttpRequest, cart: "Cart | None" = None) -> float:
+        """Returns the net price of the voucher: the rounded gross price minus the rounded tax."""
+        return float(round_money(self.get_price_gross(request, cart)) - round_money(self.get_tax(request, cart)))
 
-    def get_price_gross(self, request, cart=None):
-        """Returns the gross price of the voucher."""
+    def get_price_gross(self, request: HttpRequest, cart: "Cart | None" = None) -> float:
+        """Returns the gross price of the voucher, rounded to cents: its value, or its percentage of the cart's gross
+        price."""
         if self.kind_of == ABSOLUTE:
-            return self.value
+            return float(round_money(self.value))
         else:
-            return cart.get_price_gross(request) * (self.value / 100)
+            return float(round_money(to_decimal(cart.get_price_gross(request)) * to_decimal(self.value) / 100))
 
-    def get_tax(self, request, cart=None):
-        """Returns the absolute tax of the voucher"""
+    def get_tax(self, request: HttpRequest, cart: "Cart | None" = None) -> float:
+        """Returns the absolute tax of the voucher, rounded to cents: the share of its tax rate of its value, or its
+        percentage of the cart's tax."""
         if self.kind_of == ABSOLUTE:
             if self.tax:
-                return (self.tax.rate / (100 + self.tax.rate)) * self.value
+                rate = to_decimal(self.tax.rate)
+                return float(round_money(round_money(self.value) * rate / (100 + rate)))
             else:
                 return 0.0
         else:
-            return cart.get_tax(request) * (self.value / 100)
+            return float(round_money(to_decimal(cart.get_tax(request)) * to_decimal(self.value) / 100))
 
     def redeem(self) -> bool:
         """Counts one use of the voucher and returns True, or returns False and counts nothing when its limit is

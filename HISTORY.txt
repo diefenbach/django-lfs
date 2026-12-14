@@ -1,6 +1,21 @@
 HISTORY
 =======
 
+2.0 (unreleased)
+================
+
+Changed
+
+* Amounts are rounded to cents when LFS calculates them: the unit price, each line of the cart, shipping, payment,
+  each discount and the voucher, half up. The total and the tax of the cart, the checkout and an order are the sums
+  of these rounded amounts, so they always add up to the amounts shown, and the order stores what the customer saw.
+  The tax of a line is calculated per line. Before, LFS stored unrounded amounts and rounded each only for display,
+  so in a few percent of the orders the shown total differed by one to four cents from the sum of the shown parts,
+  and an amount just below a half cent (0.05 net times 10 plus 19 % tax, 10 % of 1.15) was shown a cent too low.
+  New orders can differ by a cent from what 1.18 calculated; existing orders are unchanged.
+* The order items store the net price and the tax of one unit including the prices of the chosen options of a
+  configurable product.
+
 1.18.4 (2026-12-14)
 ===================
 

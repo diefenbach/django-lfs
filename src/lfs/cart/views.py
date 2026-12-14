@@ -23,6 +23,7 @@ import lfs.cart.utils
 import lfs.voucher.utils
 import lfs.discounts.utils
 from lfs.caching.utils import lfs_get_object_or_404
+from lfs.core.money import sum_money
 from lfs.core.signals import cart_changed
 from lfs.catalog.models import Product
 from lfs.catalog.models import Property
@@ -73,8 +74,8 @@ def cart_inline(request: HttpRequest, template_name: str = "lfs/cart/cart_inline
         )
 
     # The goods only: the customer chooses shipping and payment in the checkout, which adds their costs.
-    cart_price = cart.get_price_gross(request)
-    cart_tax = cart.get_tax(request)
+    prices = [cart.get_price_gross(request)]
+    taxes = [cart.get_tax(request)]
 
     # get voucher data (if voucher exists)
     voucher_data = lfs.voucher.utils.get_voucher_data(request, cart)
@@ -85,15 +86,16 @@ def cart_inline(request: HttpRequest, template_name: str = "lfs/cart/cart_inline
     discounts, use_voucher = lfs.discounts.utils.choose_discounts(voucher_data, discounts_data)
 
     for discount in discounts:
-        cart_price -= discount["price_gross"]
-        cart_tax -= discount["tax"]
+        prices.append(-discount["price_gross"])
+        taxes.append(-discount["tax"])
 
     if use_voucher:
-        cart_price -= voucher_data["voucher_value"]
-        cart_tax -= voucher_data["voucher_tax"]
+        prices.append(-voucher_data["voucher_value"])
+        taxes.append(-voucher_data["voucher_tax"])
 
-    cart_price = max(0, cart_price)
-    cart_tax = max(0, cart_tax)
+    # The sums of the rounded parts, as the order will store them (see Cart.get_order_data).
+    cart_price = float(max(sum_money(prices), 0))
+    cart_tax = float(max(sum_money(taxes), 0))
 
     # Calc delivery time for cart (which is the maximum of all cart items)
     max_delivery_time = cart.get_delivery_time(request)

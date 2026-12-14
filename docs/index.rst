@@ -110,6 +110,7 @@ information for developers.
    :titlesonly:
 
    developer/api.rst
+   developer/money.rst
    developer/settings.rst
    developer/cookie_consent.rst
    developer/management_commands.rst

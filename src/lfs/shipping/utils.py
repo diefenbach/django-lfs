@@ -8,6 +8,7 @@ import lfs.core.utils
 from lfs.catalog.models import DeliveryTime
 from lfs.catalog.settings import DELIVERY_TIME_UNIT_DAYS
 from lfs.catalog.settings import PRODUCT_WITH_VARIANTS
+from lfs.core.money import MoneyAmounts
 from lfs.criteria import utils as criteria_utils
 from lfs.customer import utils as customer_utils
 from lfs.shipping.models import ShippingMethod
@@ -174,19 +175,19 @@ def get_selected_shipping_country(request):
     return lfs.core.utils.get_default_shop(request).get_default_country()
 
 
-def get_shipping_costs(request, shipping_method):
+def get_shipping_costs(request: HttpRequest, shipping_method: ShippingMethod | None) -> dict[str, float]:
     """Returns a dictionary with the shipping price and tax for the passed
-    request and shipping method.
+    request and shipping method, each rounded to cents; the net price is gross minus tax.
 
-    The format of the dictionary is: {"price" : 0.0, "tax" : 0.0}
+    The format of the dictionary is: {"price_net": 0.0, "price_gross": 0.0, "tax": 0.0}
     """
     if shipping_method is None:
         return {"price_net": 0.0, "price_gross": 0.0, "tax": 0.0}
-    price_gross = shipping_method.get_price_gross(request)
-    price_net = shipping_method.get_price_net(request)
-    tax = shipping_method.get_tax(request)
+    amounts = MoneyAmounts.from_gross_and_tax(
+        shipping_method.get_price_gross(request), shipping_method.get_tax(request)
+    )
 
-    return {"price_net": price_net, "price_gross": price_gross, "tax": tax}
+    return {"price_net": float(amounts.net), "price_gross": float(amounts.gross), "tax": float(amounts.tax)}
 
 
 def get_delivery_time(request, product):

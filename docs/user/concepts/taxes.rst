@@ -60,6 +60,21 @@ country of the customer's shipping address. If there is no customer tax for the
 customer LFS falls back to the product tax in order to calculate the gross
 price.
 
+Rounding to cents
+=================
+
+LFS rounds every amount your customers see on its own to whole cents, half up: the price of one unit, each line of
+the cart, shipping, payment, each discount and the voucher. The total and the included tax are the sums of these
+rounded amounts, so they always add up on the cart, in the checkout, on the order and in the order mails, and the
+order stores exactly the amounts the customer saw.
+
+* With ``Price includes tax`` LFS rounds the gross price of the unit, multiplies it by the quantity and rounds the
+  line again. The tax of a line is its share of the rounded line price, and the net price is the rest.
+* With ``Price excludes tax`` LFS rounds the net price of the unit, multiplies it by the quantity and rounds the line
+  again. The tax of the line is calculated from the rounded net price and rounded; the gross price is net plus tax.
+
+For example, 10 units of a product with the net price 0.05 and 19 % tax cost 0.50 net plus 0.10 tax, 0.60 in total.
+
 Conclusion
 ==========
 
