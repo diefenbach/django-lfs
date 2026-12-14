@@ -1,10 +1,14 @@
 # django imports
+from decimal import Decimal
+
 from django.db import models
+from django.http import HttpRequest
 from django.utils.translation import gettext_lazy as _
 
 # lfs imports
 from lfs.criteria.base import Criteria
 from lfs.catalog.models import DeliveryTime
+from lfs.core.money import calculated_money, round_money
 from lfs.core.utils import import_symbol
 from lfs.tax.models import Tax
 
@@ -96,46 +100,44 @@ class ShippingMethod(models.Model, Criteria):
     def __str__(self):
         return self.name
 
-    def get_price(self, request):
-        """
-        Returns the gross price of the shipping method.
-        """
-        if self.price_calculator:
-            price_class = import_symbol(self.price_calculator)
-            return price_class(request, self).get_price()
-        else:
-            return self.price
+    def _calculated(self, request: HttpRequest, method: str) -> Decimal:
+        """Returns the amount of the price calculator's ``method`` as a Decimal; a float from a calculator written
+        for LFS 1.x is converted with a warning (``lfs.core.money.calculated_money``)."""
+        calculator = import_symbol(self.price_calculator)(request, self)
+        return calculated_money(getattr(calculator, method)(), calculator, method)
 
-    def get_price_gross(self, request):
+    def get_price(self, request: HttpRequest) -> Decimal:
         """
-        Returns the default price of the shipping method.
+        Returns the stored price of the shipping method, rounded to cents.
         """
         if self.price_calculator:
-            price_class = import_symbol(self.price_calculator)
-            return price_class(request, self).get_price_gross()
-        else:
-            return self.price
+            return self._calculated(request, "get_price")
+        return round_money(self.price)
 
-    def get_price_net(self, request):
+    def get_price_gross(self, request: HttpRequest) -> Decimal:
         """
-        Returns the default price of the shipping method.
+        Returns the gross price of the shipping method, rounded to cents.
         """
         if self.price_calculator:
-            price_class = import_symbol(self.price_calculator)
-            return price_class(request, self).get_price_net()
-        else:
-            return self.price
+            return self._calculated(request, "get_price_gross")
+        return round_money(self.price)
 
-    def get_tax(self, request):
+    def get_price_net(self, request: HttpRequest) -> Decimal:
         """
-        Returns the absolute tax of the shipping method.
+        Returns the net price of the shipping method, rounded to cents.
         """
         if self.price_calculator:
-            price_class = import_symbol(self.price_calculator)
-            return price_class(request, self).get_tax()
-        else:
-            # TODO: this should be tax not tax rate
-            return 0.0
+            return self._calculated(request, "get_price_net")
+        return round_money(self.price)
+
+    def get_tax(self, request: HttpRequest) -> Decimal:
+        """
+        Returns the absolute tax of the shipping method, rounded to cents.
+        """
+        if self.price_calculator:
+            return self._calculated(request, "get_tax")
+        # TODO: this should be tax not tax rate
+        return Decimal("0.00")
 
 
 class ShippingMethodPrice(models.Model, Criteria):

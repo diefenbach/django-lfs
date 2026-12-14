@@ -2,6 +2,8 @@
 added-to-cart page, changing amounts, countries and methods, deleting items, prices with discounts and a voucher,
 merging the cart of a visitor who logs in, and the snapshot kept for tracking."""
 
+from decimal import Decimal
+
 import datetime
 import json
 import pickle
@@ -430,9 +432,9 @@ class TestTheCart:
         assert [i["product"].name for i in response.context["cart_items"]] == ["Fork", "Spade"]
         # The tax is rounded per line: 15.97 + 1.60, not 19 % of 110 (17.56).
         assert (cart.get_price_gross(request), cart.get_price_net(request), cart.get_tax(request)) == (
-            110.0,
-            92.43,
-            17.57,
+            Decimal("110.00"),
+            Decimal("92.43"),
+            Decimal("17.57"),
         )
         assert response.context["cart_items_count"] == 2
 

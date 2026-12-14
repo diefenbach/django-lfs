@@ -1,3 +1,6 @@
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
 from django.contrib import messages
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import redirect
@@ -10,6 +13,9 @@ from lfs.criteria import utils as criteria_utils
 from lfs.customer import utils as customer_utils
 from lfs.payment.models import PaymentMethod
 from lfs.payment.settings import PM_ORDER_IMMEDIATELY
+
+if TYPE_CHECKING:
+    from lfs.shipping.utils import Costs
 
 
 def update_to_valid_payment_method(request, customer, save=False):
@@ -67,25 +73,25 @@ def get_selected_payment_method(request):
         return get_default_payment_method(request)
 
 
-def get_payment_costs(request: HttpRequest, payment_method: PaymentMethod | None) -> dict[str, float]:
+def get_payment_costs(request: HttpRequest, payment_method: PaymentMethod | None) -> "Costs":
     """
-    Returns the payment price and tax for the given request, rounded to cents: the price is gross, the tax its
-    rounded share, and the net price gross minus tax.
+    Returns the payment price and tax for the given request as Decimals rounded to cents: the price is gross, the tax
+    its rounded share, and the net price gross minus tax.
     """
     if payment_method is None:
-        return {"price_net": 0.0, "tax": 0.0, "price_gross": 0.0}
+        return {"price_net": Decimal("0.00"), "tax": Decimal("0.00"), "price_gross": Decimal("0.00")}
 
     try:
         tax_rate = payment_method.tax.rate
     except AttributeError:
-        tax_rate = 0.0
+        tax_rate = 0
 
     price = criteria_utils.get_first_valid(request, payment_method.prices.all())
     # TODO: this assumes that payment price is given as gross price, we have to add payment processor here
     gross = payment_method.price if price is None else price.price
     amounts = MoneyAmounts.from_gross(gross, to_decimal(tax_rate))
 
-    return {"price_net": float(amounts.net), "tax": float(amounts.tax), "price_gross": float(amounts.gross)}
+    return {"price_net": amounts.net, "tax": amounts.tax, "price_gross": amounts.gross}
 
 
 def process_payment(request: HttpRequest) -> HttpResponse:

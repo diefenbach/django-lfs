@@ -28,8 +28,27 @@ Tax is calculated per line, not per tax rate on the total. Quantities count with
 
 The cart (``CartItem.get_unit_amounts``, ``CartItem.get_line_amounts``, the totals of ``Cart``), the costs of shipping
 and payment (``lfs.shipping.utils.get_shipping_costs``, ``lfs.payment.utils.get_payment_costs``), ``Discount`` and
-``Voucher`` apply this rule. Prices are still stored as floats; the methods return floats of the rounded amounts.
-Price calculators return unrounded prices as before.
+``Voucher`` apply this rule, and so do the price calculators (``lfs.plugins.PriceCalculator``,
+``lfs.plugins.ShippingMethodPriceCalculator``) and the price methods of ``Product``, so the product page shows the
+unit price the cart charges.
+
+Money is ``Decimal``
+====================
+
+Every amount LFS calculates is a ``Decimal`` rounded to cents: the prices of products and price calculators, the
+lines and totals of the cart, the costs of shipping and payment, discounts, the voucher, and the dictionaries of
+``Cart.get_order_data`` (also ``get_voucher_data`` and ``get_discounts_data``). Tax rates are ``Decimal``
+percentages. Calculate with them as ``Decimal``: ``Decimal`` and ``float`` cannot be added or multiplied
+(``TypeError``), and a ``Decimal`` is only equal to a float that has exactly its value (``Decimal("0.30") != 0.3``).
+Turn a number of your own into a ``Decimal`` with ``to_decimal`` (a rate, a factor) or ``round_money`` (an amount).
+
+The database fields are still floats: an order or a product read from the
+database has float amounts, which ``round_money`` turns into the shown amount.
+
+Where a number is needed, convert on purpose: analytics snapshots (``lfs.cart.utils.cart_items_to_tracking_snapshot``,
+``lfs.order.utils.order_to_tracking_snapshot``) give ``float(round_money(amount))``, because analytics expect
+numbers. ``DjangoJSONEncoder`` writes a ``Decimal`` as a string; LFS's own JSON answers contain rendered HTML and
+formatted prices only.
 
 The helpers
 ===========
@@ -64,6 +83,11 @@ The helpers
     The rounded ``gross``, ``net`` and ``tax`` of a price, where gross is always net plus tax. ``from_gross(gross,
     rate)`` and ``from_net(net, rate)`` apply the rule for lines; ``from_gross_and_tax(gross, tax)`` rounds both and
     takes the difference as the net price, for amounts whose tax is no share of one rate.
+
+``calculated_money(value, calculator, method)``
+    The result of a price calculator's ``method`` as a ``Decimal``. LFS calls it wherever it calls a calculator: a
+    ``Decimal`` is returned as it is, a float or int (from a calculator written for LFS 1.x) is rounded to cents with
+    a ``DeprecationWarning`` that names the calculator.
 
 Code that sends an amount to a payment provider should send the amount of the order or the cart as it is (for
 example ``round_money(order.price)``), not recalculate it from the lines.

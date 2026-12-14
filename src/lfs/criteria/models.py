@@ -1,4 +1,5 @@
 import uuid
+from decimal import Decimal
 
 from django.contrib.contenttypes.fields import GenericForeignKey
 from django.contrib.contenttypes.models import ContentType
@@ -13,6 +14,7 @@ import lfs.cart.utils
 import lfs.core.utils
 from lfs import shipping
 from lfs.core.models import Country
+from lfs.core.money import round_money
 from lfs.payment.models import PaymentMethod
 from lfs.shipping.models import ShippingMethod
 from lfs.settings import lfs_setting
@@ -449,24 +451,26 @@ class CartPriceCriterion(Criterion):
     def is_valid(self):
         """
         If product is given, the price is taken from the product, otherwise it
-        is the total price of all products within the cart.
+        is the total price of all products within the cart. Both are Decimals rounded to cents and compared with the
+        criterion's value to the cent.
         """
         if self.product:
             price = self.product.get_price(self.request)
         elif self.cart:
             price = self.cart.get_price_gross(self.request)
         else:
-            price = 0
+            price = Decimal("0.00")
+        value = round_money(self.value)
 
-        if (self.operator == self.EQUAL) and (price == self.value):
+        if (self.operator == self.EQUAL) and (price == value):
             return True
-        elif (self.operator == self.LESS_THAN) and (price < self.value):
+        elif (self.operator == self.LESS_THAN) and (price < value):
             return True
-        elif (self.operator == self.LESS_THAN_EQUAL) and (price <= self.value):
+        elif (self.operator == self.LESS_THAN_EQUAL) and (price <= value):
             return True
-        elif (self.operator == self.GREATER_THAN) and (price > self.value):
+        elif (self.operator == self.GREATER_THAN) and (price > value):
             return True
-        elif (self.operator == self.GREATER_THAN_EQUAL) and (price >= self.value):
+        elif (self.operator == self.GREATER_THAN_EQUAL) and (price >= value):
             return True
         else:
             return False

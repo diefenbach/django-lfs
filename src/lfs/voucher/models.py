@@ -1,4 +1,5 @@
 import datetime
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from django.contrib.auth.models import User
@@ -140,29 +141,29 @@ class Voucher(models.Model):
     def __str__(self):
         return self.number
 
-    def get_price_net(self, request: HttpRequest, cart: "Cart | None" = None) -> float:
+    def get_price_net(self, request: HttpRequest, cart: "Cart | None" = None) -> Decimal:
         """Returns the net price of the voucher: the rounded gross price minus the rounded tax."""
-        return float(round_money(self.get_price_gross(request, cart)) - round_money(self.get_tax(request, cart)))
+        return self.get_price_gross(request, cart) - self.get_tax(request, cart)
 
-    def get_price_gross(self, request: HttpRequest, cart: "Cart | None" = None) -> float:
+    def get_price_gross(self, request: HttpRequest, cart: "Cart | None" = None) -> Decimal:
         """Returns the gross price of the voucher, rounded to cents: its value, or its percentage of the cart's gross
         price."""
         if self.kind_of == ABSOLUTE:
-            return float(round_money(self.value))
+            return round_money(self.value)
         else:
-            return float(round_money(to_decimal(cart.get_price_gross(request)) * to_decimal(self.value) / 100))
+            return round_money(cart.get_price_gross(request) * to_decimal(self.value) / 100)
 
-    def get_tax(self, request: HttpRequest, cart: "Cart | None" = None) -> float:
+    def get_tax(self, request: HttpRequest, cart: "Cart | None" = None) -> Decimal:
         """Returns the absolute tax of the voucher, rounded to cents: the share of its tax rate of its value, or its
         percentage of the cart's tax."""
         if self.kind_of == ABSOLUTE:
             if self.tax:
                 rate = to_decimal(self.tax.rate)
-                return float(round_money(round_money(self.value) * rate / (100 + rate)))
+                return round_money(round_money(self.value) * rate / (100 + rate))
             else:
-                return 0.0
+                return Decimal("0.00")
         else:
-            return float(round_money(to_decimal(cart.get_tax(request)) * to_decimal(self.value) / 100))
+            return round_money(cart.get_tax(request) * to_decimal(self.value) / 100)
 
     def redeem(self) -> bool:
         """Counts one use of the voucher and returns True, or returns False and counts nothing when its limit is
@@ -201,7 +202,7 @@ class Voucher(models.Model):
             return (False, MESSAGES[3])
         if self.is_expired(today):
             return (False, MESSAGES[4])
-        if self.effective_from > cart.get_price_gross(request):
+        if to_decimal(self.effective_from) > cart.get_price_gross(request):
             return (False, MESSAGES[5])
 
         return (True, MESSAGES[0])

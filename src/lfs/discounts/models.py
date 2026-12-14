@@ -1,11 +1,13 @@
 # django imports
+from decimal import Decimal
+
 from django.db import models
 from django.http import HttpRequest
 from django.utils.translation import gettext_lazy as _
 
 # lfs imports
 from lfs.catalog.models import Product
-from lfs.core.money import round_money, to_decimal
+from lfs.core.money import round_money, to_decimal, to_quantity
 import lfs.criteria.utils
 from lfs.criteria.base import Criteria
 from lfs.discounts.settings import DISCOUNT_TYPE_CHOICES
@@ -59,65 +61,66 @@ class Discount(models.Model, Criteria):
     def __str__(self):
         return self.name
 
-    def get_tax(self, request: HttpRequest, product: Product | None = None) -> float:
+    def get_tax(self, request: HttpRequest, product: Product | None = None) -> Decimal:
         """Returns the absolute tax of the discount, rounded to cents: the share of its tax rate of the rounded gross
         price, or without a tax, a percentage discount's share of the cart's tax."""
-        price_gross = round_money(self.get_price_gross(request, product))
+        price_gross = self.get_price_gross(request, product)
         if self.tax:
             rate = to_decimal(self.tax.rate)
-            return float(round_money(price_gross * rate / (100 + rate)))
+            return round_money(price_gross * rate / (100 + rate))
         else:
             if self.type == DISCOUNT_TYPE_ABSOLUTE:
-                return 0.0
+                return Decimal("0.00")
             else:
                 cart = lfs.cart.utils.get_cart(request)
-                return float(round_money(to_decimal(cart.get_tax(request)) * to_decimal(self.value) / 100))
+                return round_money(cart.get_tax(request) * to_decimal(self.value) / 100)
 
-    def get_price_net(self, request: HttpRequest, product: Product | None = None) -> float:
+    def get_price_net(self, request: HttpRequest, product: Product | None = None) -> Decimal:
         """Returns the net price of the discount: the rounded gross price minus the rounded tax."""
-        return float(round_money(self.get_price_gross(request, product)) - round_money(self.get_tax(request, product)))
+        return self.get_price_gross(request, product) - self.get_tax(request, product)
 
-    def get_price_gross(self, request: HttpRequest, product: Product | None = None) -> float:
+    def get_price_gross(self, request: HttpRequest, product: Product | None = None) -> Decimal:
         """Return the gross price of the discount, rounded to cents.
 
         A discount limited to products applies to the cart lines of those products: an absolute one takes its value
         off each piece, but never more than the line costs; a percentage one takes its share of the line. Without
         products, an absolute discount is its value once, a percentage one a share of the cart (or ``product``).
         """
-        return float(round_money(self._get_unrounded_price_gross(request, product)))
+        return round_money(self._get_unrounded_price_gross(request, product))
 
-    def _get_unrounded_price_gross(self, request: HttpRequest, product: Product | None) -> float:
+    def _get_unrounded_price_gross(self, request: HttpRequest, product: Product | None) -> Decimal:
+        value = to_decimal(self.value)
         # if products exists then discount is applied per product
         if self.products.exists():
             cart = lfs.cart.utils.get_cart(request)
 
             if cart is not None:
                 items = cart.get_items()
-                total = 0.0
+                total = Decimal(0)
                 if items.exists():
                     for item in items.filter(product__in=self.products.all()):
                         if self.type == DISCOUNT_TYPE_ABSOLUTE:
-                            total += min(self.value * item.amount, item.get_price_gross(request))
+                            total += min(value * to_quantity(item.amount), item.get_price_gross(request))
                         else:
-                            total += item.get_price_gross(request) * (self.value / 100)
+                            total += item.get_price_gross(request) * value / 100
                 return total
 
             elif product is not None:
                 if self.products.filter(pk=product.pk).exists():
-                    return product.get_price_gross(request) * (self.value / 100)
+                    return product.get_price_gross(request) * value / 100
 
         else:
             if self.type == DISCOUNT_TYPE_ABSOLUTE:
-                return self.value
+                return value
 
             cart = lfs.cart.utils.get_cart(request)
 
             if cart is not None:
-                return cart.get_price_gross(request) * (self.value / 100)
+                return cart.get_price_gross(request) * value / 100
             elif product is not None:
-                return product.get_price_gross(request) * (self.value / 100)
+                return product.get_price_gross(request) * value / 100
 
-        return 0.0
+        return Decimal(0)
 
     def is_valid(self, request, product=None):
         if self.products.exists():

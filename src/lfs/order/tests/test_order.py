@@ -2,6 +2,8 @@
 bank account, items with their properties, discounts and voucher), what it changes (stock, cart, session, order
 number), and the order's own helpers (pay link, items of deleted products, tracking snapshot)."""
 
+from decimal import Decimal
+
 import datetime
 
 import pytest
@@ -118,8 +120,12 @@ class TestTheOrder:
         order = add_order(new_request())
 
         assert order.state == SUBMITTED
-        assert (round(order.price, 2), round(order.tax, 2)) == (9.80, 1.56)  # 8.80 for the products, 1 shipping
-        assert (order.shipping_method.name, order.shipping_price, round(order.shipping_tax, 2)) == ("Standard", 1, 0.16)
+        assert (order.price, order.tax) == (Decimal("9.80"), Decimal("1.56"))  # 8.80 for the products, 1 shipping
+        assert (order.shipping_method.name, order.shipping_price, order.shipping_tax) == (
+            "Standard",
+            1,
+            Decimal("0.16"),
+        )
         assert (order.payment_method.name, order.payment_price, order.payment_tax) == ("Direct Debit", 0, 0)
         assert order.delivery_time.as_string() == "3-10 days"
 
@@ -324,7 +330,7 @@ class TestOrderHelpers:
         snapshot = order_to_tracking_snapshot(order)
 
         assert snapshot["order_id"] == str(order.number)
-        assert (snapshot["value"], snapshot["tax"], snapshot["shipping"]) == (order.price, order.tax, 1.0)
+        assert (snapshot["value"], snapshot["tax"], snapshot["shipping"]) == (9.8, 1.56, 1.0)
         assert [(i["sku"], i["price"], i["quantity"]) for i in snapshot["line_items"]] == [
             ("sku-1", 1.1, 2),
             ("sku-2", 2.2, 3),

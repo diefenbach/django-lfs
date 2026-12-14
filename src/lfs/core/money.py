@@ -4,8 +4,12 @@ LFS rounds every amount the customer sees as a value of its own (unit price, car
 voucher) to whole cents, half up, and adds the rounded parts to get totals; see "Money and rounding" in the developer
 documentation. Prices and quantities are still floats in the database, so both functions accept floats and first
 drop the noise a float carries below a half cent (``0.05 * 10 * 1.19`` is ``0.5949999999999999``, not ``0.595``).
+
+Since LFS 2.0 every amount LFS calculates is a ``Decimal``; floats only come from the database fields and from price
+calculators written for LFS 1.x (see ``calculated_money``).
 """
 
+import warnings
 from collections.abc import Iterable
 from decimal import ROUND_HALF_UP, Decimal
 from typing import NamedTuple
@@ -47,6 +51,25 @@ def to_quantity(value: Decimal | float | int) -> Decimal:
     A packing unit makes quantities like ``3 * 1.3`` (``3.9000000000000004``); this gives ``Decimal("3.900")``.
     """
     return to_decimal(value).quantize(QUANTITY_STEP, rounding=ROUND_HALF_UP)
+
+
+def calculated_money(value: Decimal | float | int, calculator: object, method: str) -> Decimal:
+    """Return the amount a price calculator's ``method`` returned as a Decimal.
+
+    A Decimal is returned as it is. A float or int, as calculators written for LFS 1.x return, is rounded to cents
+    and a ``DeprecationWarning`` names the calculator; LFS calls this wherever it calls a calculator, so such a
+    calculator keeps working for one release instead of failing with a ``TypeError`` in the checkout.
+    """
+    if isinstance(value, Decimal):
+        return value
+    calculator_class = type(calculator)
+    warnings.warn(
+        f"{calculator_class.__module__}.{calculator_class.__qualname__}.{method} returned {type(value).__name__}; "
+        "price calculators return Decimal since LFS 2.0, other types will fail in LFS 2.1.",
+        DeprecationWarning,
+        stacklevel=3,
+    )
+    return round_money(value)
 
 
 def sum_money(amounts: Iterable[Decimal | float | int]) -> Decimal:
