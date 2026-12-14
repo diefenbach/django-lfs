@@ -1,4 +1,6 @@
 from datetime import datetime
+from decimal import Decimal
+from typing import TypedDict
 
 from django.conf import settings
 from django.core.cache import cache
@@ -175,19 +177,27 @@ def get_selected_shipping_country(request):
     return lfs.core.utils.get_default_shop(request).get_default_country()
 
 
-def get_shipping_costs(request: HttpRequest, shipping_method: ShippingMethod | None) -> dict[str, float]:
-    """Returns a dictionary with the shipping price and tax for the passed
-    request and shipping method, each rounded to cents; the net price is gross minus tax.
+class Costs(TypedDict):
+    """The rounded net price, gross price and tax of shipping or payment, as Decimals."""
 
-    The format of the dictionary is: {"price_net": 0.0, "price_gross": 0.0, "tax": 0.0}
+    price_net: Decimal
+    price_gross: Decimal
+    tax: Decimal
+
+
+def get_shipping_costs(request: HttpRequest, shipping_method: ShippingMethod | None) -> Costs:
+    """Returns a dictionary with the shipping price and tax for the passed
+    request and shipping method, each a Decimal rounded to cents; the net price is gross minus tax.
+
+    The format of the dictionary is: {"price_net": Decimal("0.00"), "price_gross": Decimal("0.00"), "tax": ...}
     """
     if shipping_method is None:
-        return {"price_net": 0.0, "price_gross": 0.0, "tax": 0.0}
+        return {"price_net": Decimal("0.00"), "price_gross": Decimal("0.00"), "tax": Decimal("0.00")}
     amounts = MoneyAmounts.from_gross_and_tax(
         shipping_method.get_price_gross(request), shipping_method.get_tax(request)
     )
 
-    return {"price_net": float(amounts.net), "price_gross": float(amounts.gross), "tax": float(amounts.tax)}
+    return {"price_net": amounts.net, "price_gross": amounts.gross, "tax": amounts.tax}
 
 
 def get_delivery_time(request, product):

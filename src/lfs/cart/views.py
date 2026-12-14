@@ -1,5 +1,6 @@
 # python imports
 import json
+from decimal import Decimal
 
 # django imports
 from django.contrib import messages as django_messages
@@ -94,8 +95,8 @@ def cart_inline(request: HttpRequest, template_name: str = "lfs/cart/cart_inline
         taxes.append(-voucher_data["voucher_tax"])
 
     # The sums of the rounded parts, as the order will store them (see Cart.get_order_data).
-    cart_price = float(max(sum_money(prices), 0))
-    cart_tax = float(max(sum_money(taxes), 0))
+    cart_price = max(sum_money(prices), Decimal("0.00"))
+    cart_tax = max(sum_money(taxes), Decimal("0.00"))
 
     # Calc delivery time for cart (which is the maximum of all cart items)
     max_delivery_time = cart.get_delivery_time(request)
@@ -182,7 +183,7 @@ def added_to_cart_items(
     Displays the added items for the added-to-cart view, with ``message`` (e.g. that an accessory was cut to its
     stock) above them.
     """
-    total = 0
+    total = Decimal("0.00")
     cart_items = []
     for cart_item in _added_cart_items(request):
         total += cart_item.get_price_gross(request)

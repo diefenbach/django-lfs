@@ -1,6 +1,7 @@
 """Shipping: which shipping methods a customer may choose, the one selected, what it costs (gross, net, with a
 customer tax) and the delivery time a product or cart item shows."""
 
+from decimal import Decimal
 import datetime
 
 import pytest
@@ -153,9 +154,9 @@ class TestShippingCosts:
 
         costs = utils.get_shipping_costs(request_, method)
 
-        assert costs["price_gross"] == 11.9
-        assert costs["price_net"] == pytest.approx(10)
-        assert costs["tax"] == pytest.approx(1.9)
+        assert costs["price_gross"] == Decimal("11.90")
+        assert costs["price_net"] == Decimal("10.00")
+        assert costs["tax"] == Decimal("1.90")
 
     def test_a_net_price_gets_the_tax_added(self, request_):
         method = ShippingMethod.objects.create(
@@ -165,8 +166,8 @@ class TestShippingCosts:
         costs = utils.get_shipping_costs(request_, method)
 
         assert costs["price_net"] == 10
-        assert costs["price_gross"] == pytest.approx(11.9)
-        assert costs["tax"] == pytest.approx(1.9)
+        assert costs["price_gross"] == Decimal("11.90")
+        assert costs["tax"] == Decimal("1.90")
 
     def test_a_customer_tax_of_the_shipping_country_replaces_the_methods_tax(self, request_):
         method = ShippingMethod.objects.create(
@@ -180,7 +181,7 @@ class TestShippingCosts:
         customer.selected_shipping_address.country = Country.objects.get(code="us")
         customer.selected_shipping_address.save()
 
-        assert utils.get_shipping_costs(request_, method)["price_gross"] == pytest.approx(11)
+        assert utils.get_shipping_costs(request_, method)["price_gross"] == Decimal("11.00")
 
 
 class TestDeliveryTime:

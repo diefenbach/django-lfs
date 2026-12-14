@@ -8,6 +8,7 @@ from django.http import HttpRequest
 # lfs imports
 from lfs.cart import utils as cart_utils
 from lfs.catalog.utils import tracking_category
+from lfs.core.money import round_money
 from lfs.core.signals import order_created
 from lfs.core.utils import import_symbol
 from lfs.customer import utils as customer_utils
@@ -33,17 +34,18 @@ def order_to_tracking_snapshot(order):
                 "sku": item.product_sku,
                 "name": item.product_name,
                 "category": tracking_category(item.product),
-                "price": item.product_price_gross,
+                "price": float(round_money(item.product_price_gross)),
                 "quantity": item.amount,
             }
         )
 
+    # Analytics expect numbers, rounded as the order shows them.
     return {
         "order_id": order_id,
         "currency": "EUR",
-        "value": order.price,
-        "tax": order.tax,
-        "shipping": order.shipping_price,
+        "value": float(round_money(order.price)),
+        "tax": float(round_money(order.tax)),
+        "shipping": float(round_money(order.shipping_price)),
         "line_items": line_items,
     }
 
