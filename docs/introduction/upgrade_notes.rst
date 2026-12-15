@@ -7,6 +7,18 @@ Upgrade notes
 This page describes the changes you should know about when upgrading LFS to a newer version. The full list of
 changes is in the :doc:`release_notes`.
 
+Upgrading from 1.18.5 to 1.18.6
+===============================
+
+#. The Prices tab of shipping and payment methods stores nothing before ``Save``: ``Add Price`` adds a row on the
+   page, the trash button marks a price for removal, and the buttons ``Update Prices`` and ``Delete Selected`` are
+   gone. Tell your shop managers. A theme or add-on that overrides ``manage/shipping_methods/tabs/_prices.html`` or
+   ``manage/payment_methods/tabs/_prices.html`` must follow the new form, which both include from
+   ``manage/method_prices/prices_tab.html``: the views no longer accept ``add_price`` and ``action``, but read
+   ``price-<id>`` and ``priority-<id>`` of each stored price, ``remove_price`` (the ids of the prices to delete) and
+   ``new_price`` and ``new_priority`` (in pairs) of the new ones. Their context has ``price_rows`` instead of
+   ``prices``.
+
 Upgrading from 1.18.4 to 1.18.5
 ===============================
 
