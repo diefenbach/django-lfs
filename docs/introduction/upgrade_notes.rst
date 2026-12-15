@@ -13,6 +13,11 @@ Upgrading from 1.18.5 to 1.18.6
 #. Deleting a category with sub categories in the management interface moves them up one level by default, under
    the parent of the deleted category; before, they always moved to the top level. The delete dialog now asks
    whether to move them or to delete them as well. Nothing changes for categories without sub categories.
+#. Deleting a product now deletes its variants as well (migration ``catalog.0024`` changes only what Django does on
+   delete, not the database). Variants that deleting a product left behind before stay until you remove them: run
+   ``python manage.py cleanup_orphaned_variants --dry-run`` to list them and ``python manage.py
+   cleanup_orphaned_variants`` to delete them, with their images and attachments. Code that deletes a product to
+   detach its variants should set ``parent`` of the variants to another product first.
 
 Upgrading from 1.18.4 to 1.18.5
 ===============================

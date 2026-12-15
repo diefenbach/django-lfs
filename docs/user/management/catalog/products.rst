@@ -41,7 +41,8 @@ Add Product
     as you wrote it. The type can be changed later on the :ref:`Data tab <products_management_data>`.
 
 Delete Product
-    Deletes the selected product, after a confirmation.
+    Deletes the selected product, after a confirmation. A product with variants is deleted with all its variants;
+    the confirmation says how many.
 
 View Product
     Opens the product in the shop.

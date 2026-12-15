@@ -80,3 +80,12 @@ cleanup_back_in_stock
     that runs all cleanup commands every night at 3 o'clock::
 
         0 3 * * * cd /path/to/shop && python manage.py lfs_cleanup
+
+cleanup_orphaned_variants
+    Not run by ``lfs_cleanup``. Deletes the variants whose product has been deleted: before LFS 1.18.6, deleting a
+    product left its variants behind without a parent; now they are deleted with it. The variants are deleted like
+    any product, with their images, attachments and cart items; orders keep their items. The command lists each
+    variant (id, SKU, name); ``--dry-run`` only lists them::
+
+        $ python manage.py cleanup_orphaned_variants --dry-run
+        $ python manage.py cleanup_orphaned_variants

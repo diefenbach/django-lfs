@@ -2101,7 +2101,7 @@ msgstr "Seite wurde gelöscht."
 
 #: manage/payment_methods/views.py:121
 msgid "Payment method has been saved."
-msgstr "Bezahlmethode wurde hinzugefügt."
+msgstr "Zahlungsweise wurde gespeichert."
 
 #: manage/payment_methods/views.py:199 manage/shipping_methods/views.py:195
 msgid "Invalid price value"
@@ -4557,6 +4557,13 @@ msgstr "Produktart ändern"
 #: manage/templates/manage/products/delete_product.html:9
 msgid "Are you sure you want to delete this product?"
 msgstr "Wollen Sie dieses Produkt wirklich löschen?"
+
+#: manage/templates/manage/products/delete_product.html:11
+#, python-format
+msgid "Its variant will be deleted as well."
+msgid_plural "Its %(counter)s variants will be deleted as well."
+msgstr[0] "Die Variante wird ebenfalls gelöscht."
+msgstr[1] "Die %(counter)s Varianten werden ebenfalls gelöscht."
 
 #: manage/templates/manage/products/delete_product.html:14
 msgid "Product Details"

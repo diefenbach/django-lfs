@@ -17,7 +17,7 @@
             <dd class="col-sm-8">#{{ review.id }}</dd>
             
             <dt class="col-sm-4">{% trans "User" %}:</dt>
-            <dd class="col-sm-8">{{ review.user_name|default:"Anonymous" }}</dd>
+            <dd class="col-sm-8">{{ review.user_name|default:_("Anonymous") }}</dd>
             
             <dt class="col-sm-4">{% trans "Product" %}:</dt>
             <dd class="col-sm-8">
