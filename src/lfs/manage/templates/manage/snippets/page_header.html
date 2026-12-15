@@ -1,0 +1,65 @@
+{% load i18n %}
+{% comment %}
+The header of every management page, rendered by the tag {% page_header %} (lfs_manage_tags): the breadcrumb as the
+page's only <h1>, then the header actions.
+
+Arguments (all optional but section):
+- section: the root of the breadcrumb, named like the page's menu item; section_url makes it a link (to the list).
+- title: the object the page shows; lists and pages of their own leave it out.
+- count: the number of entries of a list, shown beside the heading.
+- add_url/add_label, delete_url/delete_label: the dialogs to add an object and to delete this one.
+- view_url: the object in the shop (a new tab); preview_url: a preview in a dialog where there is no shop page.
+- The content between {% page_header %} and {% endpage_header %}: further actions, after adding, before deleting.
+
+The order is always add, further actions, delete, view in shop. From lg the actions stand in a row; on a narrower
+window they fold into one "Actions" menu (.lfs-page-actions in _layout.scss), so they take one line on a phone.
+The page's <title> is its own block ("Object – Area – " in each template; base.html adds "LFS").
+{% endcomment %}
+<div class="lfs-page-header d-flex flex-wrap align-items-center justify-content-between column-gap-3 row-gap-2 mb-2">
+    <div class="d-flex align-items-center gap-2" style="min-width: 0;">
+        <h1 class="lfs-page-title breadcrumb mb-0">
+            {% if section_url %}<a class="breadcrumb-item" href="{{ section_url }}">{{ section }}</a>{% else %}<span class="breadcrumb-item{% if not title %} active{% endif %}"{% if not title %} aria-current="page"{% endif %}>{{ section }}</span>{% endif %}
+            {% if title %}<span class="breadcrumb-item active text-break" aria-current="page">{{ title }}</span>{% endif %}
+        </h1>
+        {% if count is not None %}{% include "manage/snippets/list_count.html" %}{% endif %}
+    </div>
+    {% if add_url or delete_url or view_url or preview_url or more_actions %}
+        <div class="dropdown lfs-page-actions ms-auto" id="site-actions">
+            <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle d-lg-none"
+                    data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
+                {% translate "Actions" context "manage" %}
+            </button>
+            <div class="dropdown-menu dropdown-menu-end">
+                {% if add_url %}
+                    <button type="button" class="btn btn-sm btn-outline-primary"
+                            hx-get="{{ add_url }}" hx-target="#modal-body-lg" hx-swap="innerHTML">
+                        <i class="bi bi-plus-circle" aria-hidden="true"></i>
+                        {{ add_label }}
+                    </button>
+                {% endif %}
+                {{ more_actions }}
+                {% if delete_url %}
+                    <button type="button" class="btn btn-sm btn-outline-danger"
+                            hx-get="{{ delete_url }}" hx-target="#modal-body-lg" hx-swap="innerHTML">
+                        <i class="bi bi-trash" aria-hidden="true"></i>
+                        {{ delete_label }}
+                    </button>
+                {% endif %}
+                {% if view_url %}
+                    <a class="btn btn-sm btn-outline-secondary" href="{{ view_url }}" target="_blank" rel="noopener">
+                        <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                        {% translate "View in shop" context "manage" %}
+                        <span class="visually-hidden">({% translate 'opens in a new tab' context "manage" %})</span>
+                    </a>
+                {% endif %}
+                {% if preview_url %}
+                    <button type="button" class="btn btn-sm btn-outline-secondary"
+                            hx-get="{{ preview_url }}" hx-target="#modal-body-xl" hx-swap="innerHTML">
+                        <i class="bi bi-window" aria-hidden="true"></i>
+                        {% translate "Preview" context "manage" %}
+                    </button>
+                {% endif %}
+            </div>
+        </div>
+    {% endif %}
+</div>

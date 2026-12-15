@@ -1,6 +1,8 @@
 {% extends "manage/base.html" %}
 {% load i18n static crispy_forms_tags lfs_manage_tags %}
 
+{% block title %}{{ category.name }} – {% translate "Categories" context "manage" %} – {% endblock %}
+
 {% block help_link %}user/management/catalog/categories.html{% endblock %}
 {% block section %}manage-category{% endblock %}
 {% block content %}
@@ -55,60 +57,21 @@
             </aside>
 
             <main class="col-12 col-md-9 p-4 pt-3">
-                <div class="d-flex justify-content-between fw-semibold">
-                    <nav aria-label="Breadcrumb" class="me-2">
-                        <ol class="breadcrumb mb-0 small">
-                            <li class="breadcrumb-item">{% translate "Categories" context "manage" %}</li>
-                            <li class="breadcrumb-item active" aria-current="page">{{ category.name }}</li>
-                        </ol>
-                    </nav>                                
-                    <div class="site-actions mb-2 d-flex gap-2" id="site-actions">
-                        <a class="btn btn-sm btn-outline-secondary"
-                            href="{% url 'lfs_manage_category_by_id' category.id %}" target="_blank" rel="noopener">
-                            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
-                            {% translate "View in shop" context "manage" %}
-                            <span class="visually-hidden">({% translate 'opens in a new tab' context "manage" %})</span>
-                        </a>
-
-                        {# Adding and deleting in one menu keeps the header calm; deleting is last and set apart. #}
-                        <div class="dropdown">
-                            <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button"
-                                data-bs-toggle="dropdown" aria-expanded="false">
-                                {% translate 'Actions' context "manage" %}
-                            </button>
-                            <ul class="dropdown-menu dropdown-menu-end">
-                                <li>
-                                    <button class="dropdown-item" type="button"
-                                        hx-get="{% url 'lfs_manage_add_top_category' %}?came_from={% url 'lfs_manage_category' category.id %}"
-                                        hx-target="#modal-body-lg"
-                                        hx-swap="innerHTML">
-                                        <i class="bi bi-plus-circle"></i>
-                                        {% translate 'Add Top Category' context "manage" %}
-                                    </button>
-                                </li>
-                                <li>
-                                    <button class="dropdown-item" type="button"
-                                        hx-get="{% url 'lfs_manage_add_category' category.id %}?came_from={% url 'lfs_manage_category' category.id %}"
-                                        hx-target="#modal-body-lg"
-                                        hx-swap="innerHTML">
-                                        <i class="bi bi-plus-circle"></i>
-                                        {% translate 'Add Category' context "manage" %}
-                                    </button>
-                                </li>
-                                <li><hr class="dropdown-divider"></li>
-                                <li>
-                                    <button class="dropdown-item text-danger" type="button"
-                                        hx-get="{% url 'lfs_manage_delete_category_confirm' category.id %}"
-                                        hx-target="#modal-body-lg"
-                                        hx-swap="innerHTML">
-                                        <i class="bi bi-trash"></i>
-                                        {% translate 'Delete Category' context "manage" %}
-                                    </button>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+                {% url 'lfs_manage_category' category.id as header_category_url %}
+                {% url 'lfs_manage_add_category' category.id as header_add_sub_url %}
+                {% translate "Categories" context "manage" as header_section %}
+                {% url 'lfs_manage_add_top_category' as header_add_url %}
+                {% translate "Add Top Category" context "manage" as header_add_label %}
+                {% url 'lfs_manage_delete_category_confirm' category.id as header_delete_url %}
+                {% translate "Delete Category" context "manage" as header_delete_label %}
+                {% url 'lfs_manage_category_by_id' category.id as header_view_url %}
+                {% page_header section=header_section title=category.name add_url=header_add_url|add:"?came_from="|add:header_category_url add_label=header_add_label delete_url=header_delete_url delete_label=header_delete_label view_url=header_view_url %}
+                    <button type="button" class="btn btn-sm btn-outline-primary"
+                            hx-get="{{ header_add_sub_url }}?came_from={{ header_category_url }}" hx-target="#modal-body-lg" hx-swap="innerHTML">
+                        <i class="bi bi-plus-circle" aria-hidden="true"></i>
+                        {% translate 'Add Category' context "manage" %}
+                    </button>
+                {% endpage_header %}
 
                 <ul class="nav nav-tabs" id="categoryTabs" role="tablist" hx-swap-oob="true">
                     {% for key, url in tabs %}

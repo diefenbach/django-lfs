@@ -1,6 +1,8 @@
-{% load i18n lfs_tags %}
+{% load i18n lfs_tags lfs_manage_tags %}
 {% comment %}The main column of the rating mails page: the result of the last sending (once) and the orders waiting
-for a rating mail. Also the answer to the send form's htmx request (_sent.html).{% endcomment %}
+for a rating mail, below the page header. Also the answer to the send form's htmx request (_sent.html).{% endcomment %}
+{% translate "Rating mails" context "manage" as header_section %}
+{% page_header section=header_section %}{% endpage_header %}
 {% if display_orders_sent %}
     <div class="card shadow mb-4">
         <div class="card-header bg-primary-subtle">

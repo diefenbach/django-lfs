@@ -1,6 +1,7 @@
 {% extends "manage/base.html" %}
 {% load i18n lfs_manage_tags lfs_tags static %}
 
+{% block title %}{% translate "Rating mails" context "manage" %} – {% endblock %}
 {% block section %}send-rating-mails{% endblock %}
 {% block left-slot-wrapper %}{% endblock %}
 
@@ -56,7 +57,7 @@
                 </div>
             </aside>
 
-            <main id="rating-mails-main" class="col p-4">
+            <main id="rating-mails-main" class="col p-4 pt-3">
                 {% include "manage/review_mails/_main.html" %}
             </main>
         </div>

@@ -1,5 +1,7 @@
 {% extends "manage/base.html" %}
-{% load i18n static %}
+{% load i18n static lfs_manage_tags %}
+
+{% block title %}{% translate "Environment" context "manage" %} – {% endblock %}
 
 {% block help_link %}user/management/utils/environment.html{% endblock %}
 
@@ -7,20 +9,14 @@
     <div class="lfs-environment">
         <main class="col-12 p-4 pt-3 scrollable-content">
             <div class="padding-bottom-100">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h1 class="h4 mb-0">{% translate "Environment" context "manage" %}</h1>
-                    <div class="d-flex gap-2">
-                        <button type="button" class="btn btn-sm btn-primary" id="lfs-copy-environment" data-copied="{% translate 'Copied' context "manage" %}" data-failed="{% translate 'Copy failed' context "manage" %}">
-                            <i class="bi bi-clipboard me-1" aria-hidden="true"></i>
-                            <span data-label>{% translate "Copy for support" context "manage" %}</span>
-                        </button>
-                        <a class="btn btn-sm btn-outline-secondary" href="{% url 'lfs_shop_view' %}" target="_blank" rel="noopener">
-                            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
-                            {% translate "View in shop" context "manage" %}
-                            <span class="visually-hidden">({% translate 'opens in a new tab' context "manage" %})</span>
-                        </a>
-                    </div>
-                </div>
+                {% translate "Environment" context "manage" as header_section %}
+                {% url 'lfs_shop_view' as header_view_url %}
+                {% page_header section=header_section view_url=header_view_url %}
+                    <button type="button" class="btn btn-sm btn-primary" id="lfs-copy-environment" data-copied="{% translate 'Copied' context "manage" %}" data-failed="{% translate 'Copy failed' context "manage" %}">
+                        <i class="bi bi-clipboard me-1" aria-hidden="true"></i>
+                        <span data-label>{% translate "Copy for support" context "manage" %}</span>
+                    </button>
+                {% endpage_header %}
 
                 <div class="row g-3 mb-4">
                     <div class="col-6 col-lg-3">

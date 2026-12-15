@@ -1,5 +1,7 @@
 {% extends "manage/base.html" %}
-{% load i18n static crispy_forms_tags lfs_tags %}
+{% load i18n static crispy_forms_tags lfs_tags lfs_manage_tags %}
+
+{% block title %}{% translate "Product overview" context "manage" %} – {% endblock %}
 
 {% block help_link %}user/management/catalog/products_overview.html{% endblock %}
 
@@ -31,19 +33,12 @@
                 </div>
             </aside>
 
-            <main class="col p-4 scrollable-content">
+            <main class="col p-4 pt-3 scrollable-content">
+                {% translate "Product overview" context "manage" as header_section %}
+                {% page_header section=header_section count=products_page.paginator.count %}{% endpage_header %}
                 <!-- Products Table -->
                 {% if products_with_data %}
                     <div class="card shadow" style="height: calc(100vh - 160px);">
-                        <div class="card-header bg-primary-subtle">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <h2 class="h4 mb-0">
-                                    <i class="bi bi-box me-2"></i>
-                                    {% translate 'Products' context "manage" %}
-                                </h2>
-                                {% include "manage/snippets/list_count.html" with count=products_page.paginator.count %}
-                            </div>
-                        </div>
                         <div class="card-body overflow-y-auto">
                             <div class="table-responsive">
                                 <table class="table table-striped table-hover mb-0">

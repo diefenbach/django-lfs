@@ -590,6 +590,38 @@
     bottom: 1rem;
   }
 }
+.lfs-page-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.lfs-page-actions > .dropdown-menu {
+  padding: 0.5rem;
+  min-width: 14rem;
+}
+.lfs-page-actions > .dropdown-menu.show {
+  display: grid;
+  gap: 0.5rem;
+}
+.lfs-page-actions > .dropdown-menu > .btn {
+  text-align: start;
+}
+@media (min-width: 992px) {
+  .lfs-page-actions > .dropdown-menu {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+}
+
 .lfs-portlets .portlet-slot-empty {
   min-height: 50px;
   border: 1px dashed var(--bs-border-color);

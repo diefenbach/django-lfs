@@ -12,7 +12,7 @@ from lfs.catalog.models import Product
 
 def nav_texts(html: str) -> list[str]:
     """Return the texts of the tab links and breadcrumb items of a page, whitespace collapsed."""
-    found = re.findall(r'class="(?:nav-link|breadcrumb-item)[^"]*"[^>]*>(.*?)</(?:a|li)>', html, re.S)
+    found = re.findall(r'class="(?:nav-link|breadcrumb-item)[^"]*"[^>]*>(.*?)</(?:a|li|span)>', html, re.S)
     return [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text)).strip() for text in found]
 
 

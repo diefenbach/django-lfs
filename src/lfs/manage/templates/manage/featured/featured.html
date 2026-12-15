@@ -1,15 +1,14 @@
 {% extends "manage/base.html" %}
-{% load i18n static crispy_forms_tags lfs_tags %}
+{% load i18n static crispy_forms_tags lfs_tags lfs_manage_tags %}
+
+{% block title %}{% translate "Featured products" context "manage" %} – {% endblock %}
 
 {% block help_link %}user/management/marketing/featured.html{% endblock %}
 {% block content %}
-    <div class="lfs-featured">
+    <div class="lfs-featured pt-3">
 
-        <nav aria-label="Breadcrumb" class="mt-3 mb-3">
-            <ol class="breadcrumb mb-0 small fw-semibold">
-                <li class="breadcrumb-item active">{% translate "Featured products" context "manage" %}</li>
-            </ol>
-        </nav>                                
+        {% translate "Featured products" context "manage" as header_section %}
+        {% page_header section=header_section %}{% endpage_header %}
 
         <!-- Filters of the products, above their card -->
         <div class="row mb-2">
