@@ -388,6 +388,7 @@ class VariantDataForm(CheckboxClassMixin, forms.ModelForm):
                     field.widget.attrs["class"] = field.widget.attrs.get("class", "") + " form-select"
 
     def clean(self):
+        super().clean()  # also has the slug checked for uniqueness
         if self.instance:
             redirect_to = self.data.get("redirect_to", "")
             if redirect_to != "":
