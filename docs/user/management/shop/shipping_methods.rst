@@ -109,8 +109,10 @@ criteria are all met applies; if none applies, the default price of the ``Data``
   changed prices and deletes the marked ones in one go. ``Cancel`` discards all changes. A price must be a number of
   at least 0 and a priority a whole number; if a row is not, nothing is stored and the row shows the error.
 * ``Edit Criteria`` opens the criteria of a price in a dialog, where they are edited and ordered as on the
-  ``Criteria`` tab; save them with ``Save``, ``Cancel`` discards the changes. A new price gets criteria once it has
-  been saved. Saving the criteria loads the tab again, so save changed prices first.
+  ``Criteria`` tab. ``Save`` in the dialog stores the criteria at once and shows them beside the price; changes to
+  the prices that are not saved yet stay on the page until you save them. ``Cancel`` discards the changes in the
+  dialog. A new price gets criteria once it has been saved; a price marked ``Will be removed`` cannot open its
+  criteria. Deleting a price deletes its criteria as well.
 
 Please see :ref:`How to manage shipping methods <how_to_shipping_method_prices>` for examples.
 

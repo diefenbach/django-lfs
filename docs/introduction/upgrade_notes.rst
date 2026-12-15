@@ -26,6 +26,15 @@ Upgrading from 1.18.5 to 1.18.6
    ``price-<id>`` and ``priority-<id>`` of each stored price, ``remove_price`` (the ids of the prices to delete) and
    ``new_price`` and ``new_priority`` (in pairs) of the new ones. Their context has ``price_rows`` instead of
    ``prices``.
+#. Deleting a shipping or payment method price now deletes its criteria as well. Criteria that deleting a price left
+   behind before stay until you remove them: run ``python manage.py cleanup_orphaned_price_criteria --dry-run`` to
+   list them and ``python manage.py cleanup_orphaned_price_criteria`` to delete them. They have no effect in the shop.
+#. Saving the criteria of a price in its dialog on the Prices tab no longer loads the tab again: the answer replaces
+   only the criteria beside the price, so price changes not saved yet stay. A theme or add-on that overrides
+   ``manage/method_prices/price_row.html`` or ``manage/criteria/criteria_modal.html`` must follow: the row includes
+   the criteria from ``manage/method_prices/price_criteria.html`` (its ``id`` ``price-criteria-<id>`` is the target),
+   and the views ``lfs_manage_save_shipping_price_criteria`` and ``lfs_manage_save_payment_price_criteria`` answer an
+   htmx request with ``manage/method_prices/price_criteria_saved.html`` instead of ``HX-Redirect``.
 #. The meta title of categories and manufacturers is no longer required, and a product's meta title holds up to 100
    characters instead of 80 (migrations ``catalog.0026`` and ``manufacturer.0005`` change no stored values). When a
    meta title is empty, ``get_meta_title()`` of a product, category or manufacturer returns the name. The SEO tabs of

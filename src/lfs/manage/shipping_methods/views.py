@@ -13,7 +13,7 @@ from django.views.generic import UpdateView, CreateView, DeleteView, RedirectVie
 # lfs imports
 from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
 from lfs.manage.utils import render_with_messages
-from lfs.manage.method_prices import price_rows, save_prices
+from lfs.manage.method_prices import criteria_saved, price_rows, save_prices
 from lfs.manage.shipping_methods.forms import ShippingMethodAddForm, ShippingMethodForm, ShippingMethodPriceForm
 from lfs.shipping.models import ShippingMethod, ShippingMethodPrice
 
@@ -276,28 +276,21 @@ class ShippingMethodPriceCriteriaView(PermissionRequiredMixin, TemplateView):
 
 
 class ShippingMethodPriceCriteriaSaveView(PermissionRequiredMixin, TemplateView):
-    """View for saving criteria of a specific shipping method price."""
+    """Saves the criteria of a shipping method price from its modal. With htmx, the answer changes only the criteria
+    shown at the price on the Prices tab (``lfs.manage.method_prices.criteria_saved``), so the price changes the
+    manager has not saved yet stay; without htmx, it leads to the Prices tab."""
 
     permission_required = "core.manage_shop"
 
     def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
-        """Handles criteria saving."""
+        """Saves the criteria as sent and answers as described above."""
         shipping_price = get_object_or_404(ShippingMethodPrice, pk=self.kwargs["price_id"])
         shipping_price.save_criteria(request)
 
         messages.success(self.request, _("Criteria have been saved."))
 
-        # Check if this is an HTMX request
         if request.headers.get("HX-Request"):
-            # Redirect to the shipping method prices tab
-            from django.http import HttpResponse
-
-            response = HttpResponse()
-            response["HX-Redirect"] = reverse(
-                "lfs_manage_shipping_method_prices", kwargs={"id": shipping_price.shipping_method.id}
-            )
-
-            return response
+            return criteria_saved(request, shipping_price, "lfs_manage_shipping_price_criteria")
 
         return HttpResponseRedirect(
             reverse("lfs_manage_shipping_method_prices", kwargs={"id": shipping_price.shipping_method.id})

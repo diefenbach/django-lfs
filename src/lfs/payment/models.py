@@ -1,4 +1,5 @@
 # django imports
+from django.contrib.contenttypes.fields import GenericRelation
 from lfs.settings import lfs_setting
 from django.db import models
 from django.utils.translation import gettext_lazy as _
@@ -126,3 +127,8 @@ class PaymentMethodPrice(models.Model, Criteria):
     price = models.FloatField(_("Price"), default=0.0)
     priority = models.IntegerField(_("Priority"), default=0)
     active = models.BooleanField(_("Active"), default=False)
+
+    # Deleting a price deletes its criteria (also when its method is deleted); they are edited through Criteria.
+    criteria_objects = GenericRelation(
+        "criteria.Criterion", content_type_field="content_type", object_id_field="content_id"
+    )

@@ -1,0 +1,8 @@
+{% comment %}
+The answer to saving the criteria of a price in the modal (lfs.manage.method_prices.criteria_saved): the criteria of the
+price for its row on the Prices tab and the message, both out of band; the modal's form closes the modal.
+{% endcomment %}
+{% include "manage/method_prices/price_criteria.html" with oob=True %}
+<div hx-swap-oob="beforeend:body">
+    {% include "manage/snippets/messages.html" %}
+</div>

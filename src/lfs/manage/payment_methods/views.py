@@ -14,7 +14,7 @@ from django.contrib import messages
 # lfs imports
 from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
 from lfs.manage.utils import render_with_messages
-from lfs.manage.method_prices import price_rows, save_prices
+from lfs.manage.method_prices import criteria_saved, price_rows, save_prices
 from lfs.manage.payment_methods.forms import PaymentMethodAddForm, PaymentMethodForm, PaymentMethodPriceForm
 from lfs.payment.models import PaymentMethod, PaymentMethodPrice
 
@@ -281,28 +281,21 @@ class PaymentMethodPriceCriteriaView(PermissionRequiredMixin, TemplateView):
 
 
 class PaymentMethodPriceCriteriaSaveView(PermissionRequiredMixin, TemplateView):
-    """View for saving criteria of a specific payment method price."""
+    """Saves the criteria of a payment method price from its modal. With htmx, the answer changes only the criteria
+    shown at the price on the Prices tab (``lfs.manage.method_prices.criteria_saved``), so the price changes the
+    manager has not saved yet stay; without htmx, it leads to the Prices tab."""
 
     permission_required = "core.manage_shop"
 
     def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
-        """Handles criteria saving."""
+        """Saves the criteria as sent and answers as described above."""
         payment_price = get_object_or_404(PaymentMethodPrice, pk=self.kwargs["price_id"])
         payment_price.save_criteria(request)
 
         messages.success(self.request, _("Criteria have been saved."))
 
-        # Check if this is an HTMX request
         if request.headers.get("HX-Request"):
-            # Redirect to the payment method prices tab
-            from django.http import HttpResponse
-
-            response = HttpResponse()
-            response["HX-Redirect"] = reverse(
-                "lfs_manage_payment_method_prices", kwargs={"id": payment_price.payment_method.id}
-            )
-
-            return response
+            return criteria_saved(request, payment_price, "lfs_manage_payment_price_criteria")
 
         return HttpResponseRedirect(
             reverse("lfs_manage_payment_method_prices", kwargs={"id": payment_price.payment_method.id})
