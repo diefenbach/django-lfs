@@ -5,7 +5,7 @@
 <tr>
     <td class="text-nowrap">{{ mail.send_date|date:"SHORT_DATETIME_FORMAT" }}</td>
     <td><a href="{% url 'lfs_manage_order' mail.order_id %}">{{ mail.order.number|default:mail.order_id }}</a></td>
-    <td class="text-nowrap">{{ mail.order.created|date:"SHORT_DATE_FORMAT" }}</td>
+    <td class="text-nowrap">{{ mail.order.created|date:"SHORT_DATETIME_FORMAT" }}</td>
     <td>{{ mail.order.customer_firstname }} {{ mail.order.customer_lastname }}</td>
     <td><a href="mailto:{{ mail.order.customer_email }}">{{ mail.order.customer_email }}</a></td>
     <td class="text-end text-nowrap">{{ mail.order.price|currency:request }}</td>
