@@ -69,7 +69,7 @@ criteria are all met replaces the price of the ``Data`` tab. Here: shipping is f
 The Prices tab now shows the criteria beside the price. A cart of 19.50 pays 4.90 for shipping, a cart of 79.00
 nothing.
 
-To delete a price, click its trash button and then ``Save``.
+To delete a price with its criteria, click its trash button and then ``Save``.
 
 See Also
 ========
