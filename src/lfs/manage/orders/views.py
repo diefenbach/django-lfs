@@ -8,7 +8,7 @@ from django.urls import reverse
 from django.http import HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 from django.views.generic import TemplateView, FormView, RedirectView, DeleteView, View
 
 import lfs.core.utils
@@ -218,12 +218,12 @@ class ApplyOrderFiltersView(PermissionRequiredMixin, FormView):
 
         self.request.session["order-filters"] = order_filters
 
-        messages.success(self.request, _("Order filters have been updated."))
+        messages.success(self.request, pgettext_lazy("manage", "Order filters have been updated."))
         return HttpResponseRedirect(self.get_success_url())
 
     def form_invalid(self, form):
         """Keeps existing filters and informs the user about invalid input."""
-        messages.error(self.request, _("Invalid filter input. Please check the date fields."))
+        messages.error(self.request, pgettext_lazy("manage", "Invalid filter input. Please check the date fields."))
         return HttpResponseRedirect(self.get_success_url())
 
 
@@ -237,7 +237,7 @@ class ResetOrderFiltersView(PermissionRequiredMixin, RedirectView):
         if "order-filters" in self.request.session:
             del self.request.session["order-filters"]
 
-        messages.success(self.request, _("Order filters have been reset."))
+        messages.success(self.request, pgettext_lazy("manage", "Order filters have been reset."))
 
         # Redirect back to where we came from
         order_id = self.request.GET.get("order_id") or self.kwargs.get("order_id")
@@ -262,17 +262,17 @@ class ApplyPredefinedOrderFilterView(PermissionRequiredMixin, RedirectView):
         if filter_type == "today":
             # Start of today
             start_date = now.replace(hour=0, minute=0, second=0, microsecond=0)
-            filter_name = _("Today")
+            filter_name = pgettext_lazy("manage", "Today")
         elif filter_type == "week":
             # Last 7 days including today
             start_date = (now - timedelta(days=6)).replace(hour=0, minute=0, second=0, microsecond=0)
-            filter_name = _("Last 7 Days")
+            filter_name = pgettext_lazy("manage", "Last 7 Days")
         elif filter_type == "month":
             # Start of current month
             start_date = now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
-            filter_name = _("This Month")
+            filter_name = pgettext_lazy("manage", "This Month")
         else:
-            messages.error(self.request, _("Invalid filter type."))
+            messages.error(self.request, pgettext_lazy("manage", "Invalid filter type."))
             return (
                 reverse("lfs_manage_order", kwargs={"order_id": order_id}) if order_id else reverse("lfs_manage_orders")
             )
@@ -286,7 +286,9 @@ class ApplyPredefinedOrderFilterView(PermissionRequiredMixin, RedirectView):
             del order_filters["end"]
         self.request.session["order-filters"] = order_filters
 
-        messages.success(self.request, _("Filter applied: %(filter_name)s") % {"filter_name": filter_name})
+        messages.success(
+            self.request, pgettext_lazy("manage", "Filter applied: %(filter_name)s") % {"filter_name": filter_name}
+        )
 
         if order_id:
             return reverse("lfs_manage_order", kwargs={"order_id": order_id})
@@ -312,7 +314,7 @@ class OrderDeleteView(DirectDeleteMixin, SuccessMessageMixin, PermissionRequired
     model = Order
     pk_url_kwarg = "order_id"
     permission_required = "core.manage_shop"
-    success_message = _("Order has been deleted.")
+    success_message = pgettext_lazy("manage", "Order has been deleted.")
 
     def get_success_url(self):
         return reverse("lfs_manage_orders")
@@ -341,7 +343,7 @@ class SendOrderView(PermissionRequiredMixin, View):
         order_id = kwargs.get("order_id")
         order = lfs_get_object_or_404(Order, pk=order_id)
         mail_utils.send_order_received_mail(request, order)
-        messages.success(request, _("Order has been sent."))
+        messages.success(request, pgettext_lazy("manage", "Order has been sent."))
         return HttpResponseRedirect(reverse("lfs_manage_order", kwargs={"order_id": order.id}))
 
 
@@ -362,7 +364,7 @@ class ChangeOrderStateView(PermissionRequiredMixin, View):
         try:
             order.state = int(state_id)
         except ValueError:
-            messages.error(request, _("Invalid state selected."))
+            messages.error(request, pgettext_lazy("manage", "Invalid state selected."))
         else:
             order.state_modified = timezone.now()
             order.save()
@@ -374,6 +376,6 @@ class ChangeOrderStateView(PermissionRequiredMixin, View):
 
             lfs.core.signals.order_state_changed.send(sender=order, order=order, request=request, old_state=old_state)
 
-            messages.success(request, _("Order state has been changed"))
+            messages.success(request, pgettext_lazy("manage", "Order state has been changed"))
 
         return HttpResponseRedirect(reverse("lfs_manage_order", kwargs={"order_id": order_id}))

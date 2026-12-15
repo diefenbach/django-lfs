@@ -8,16 +8,16 @@
         <main class="col-12 p-4 pt-3 scrollable-content">
             <div class="padding-bottom-100">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h1 class="h4 mb-0">{% trans "Environment" %}</h1>
+                    <h1 class="h4 mb-0">{% translate "Environment" context "manage" %}</h1>
                     <div class="d-flex gap-2">
-                        <button type="button" class="btn btn-sm btn-primary" id="lfs-copy-environment" data-copied="{% trans 'Copied' %}" data-failed="{% trans 'Copy failed' %}">
+                        <button type="button" class="btn btn-sm btn-primary" id="lfs-copy-environment" data-copied="{% translate 'Copied' context "manage" %}" data-failed="{% translate 'Copy failed' context "manage" %}">
                             <i class="bi bi-clipboard me-1" aria-hidden="true"></i>
-                            <span data-label>{% trans "Copy for support" %}</span>
+                            <span data-label>{% translate "Copy for support" context "manage" %}</span>
                         </button>
                         <a class="btn btn-sm btn-outline-secondary" href="{% url 'lfs_shop_view' %}" target="_blank" rel="noopener">
                             <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
                             {% translate "View in shop" context "manage" %}
-                            <span class="visually-hidden">({% trans 'opens in a new tab' %})</span>
+                            <span class="visually-hidden">({% translate 'opens in a new tab' context "manage" %})</span>
                         </a>
                     </div>
                 </div>
@@ -43,7 +43,7 @@
                     </div>
                     <div class="col-6 col-lg-3">
                         <section class="card border-0 shadow-sm h-100">
-                            <div class="card-header bg-primary-subtle"><h2 class="h6 card-title mb-0"><i class="bi bi-database me-1"></i>{% trans "Database" %}</h2></div>
+                            <div class="card-header bg-primary-subtle"><h2 class="h6 card-title mb-0"><i class="bi bi-database me-1"></i>{% translate "Database" context "manage" %}</h2></div>
                             <div class="card-body"><p class="h4 fw-bold mb-0">{{ database }}</p></div>
                         </section>
                     </div>
@@ -70,7 +70,7 @@
                                                 {% if app.distribution %}
                                                     <span class="badge bg-primary-subtle text-primary-emphasis">{{ app.version }}</span>
                                                 {% else %}
-                                                    <span class="badge bg-secondary-subtle text-secondary-emphasis">{% trans "in project" %}{% if app.version %} {{ app.version }}{% endif %}</span>
+                                                    <span class="badge bg-secondary-subtle text-secondary-emphasis">{% translate "in project" context "manage" %}{% if app.version %} {{ app.version }}{% endif %}</span>
                                                 {% endif %}
                                             </li>
                                         {% endfor %}

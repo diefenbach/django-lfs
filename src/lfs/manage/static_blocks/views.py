@@ -7,7 +7,7 @@ from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 from django.views.generic import UpdateView, FormView, CreateView, DeleteView, RedirectView, TemplateView
 
 from lfs.catalog.models import StaticBlock, File
@@ -116,7 +116,7 @@ class StaticBlockDataView(PermissionRequiredMixin, StaticBlockTabMixin, UpdateVi
     def form_valid(self, form):
         """Saves and shows success message."""
         response = super().form_valid(form)
-        messages.success(self.request, _("Static block has been saved."))
+        messages.success(self.request, pgettext_lazy("manage", "Static block has been saved."))
         return response
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
@@ -161,15 +161,17 @@ class StaticBlockFilesView(PermissionRequiredMixin, StaticBlockTabMixin, FormVie
 
         self._refresh_file_positions()
 
-        messages.success(self.request, _("Files have been uploaded successfully."))
+        messages.success(self.request, pgettext_lazy("manage", "Files have been uploaded successfully."))
         return HttpResponseRedirect(self.get_success_url())
 
     def _handle_file_update(self, request: HttpRequest) -> HttpResponse:
         """Deletes the marked files (once confirmed) and saves the titles and the order of the others."""
         if save_sorted_items(self.get_static_block().files.all(), request.POST, {"title": 100}):
-            messages.success(self.request, _("Files have been updated successfully."))
+            messages.success(self.request, pgettext_lazy("manage", "Files have been updated successfully."))
         else:
-            messages.error(self.request, _("Deleting files must be confirmed. Nothing has been saved."))
+            messages.error(
+                self.request, pgettext_lazy("manage", "Deleting files must be confirmed. Nothing has been saved.")
+            )
         return HttpResponseRedirect(self.get_success_url())
 
     def _refresh_file_positions(self) -> None:
@@ -198,7 +200,7 @@ class StaticBlockCreateView(HtmxRedirectMixin, SuccessMessageMixin, PermissionRe
     fields = ["name"]
     template_name = "manage/static_blocks/add_static_block.html"
     permission_required = "core.manage_shop"
-    success_message = _("Static block has been created.")
+    success_message = pgettext_lazy("manage", "Static block has been created.")
 
     def get_success_url(self):
         return reverse("lfs_manage_static_block", kwargs={"id": self.object.id})
@@ -222,7 +224,7 @@ class StaticBlockDeleteView(DirectDeleteMixin, SuccessMessageMixin, PermissionRe
     model = StaticBlock
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
-    success_message = _("Static block has been deleted.")
+    success_message = pgettext_lazy("manage", "Static block has been deleted.")
 
     def get_success_url(self):
         return reverse("lfs_manage_static_blocks")

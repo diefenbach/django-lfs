@@ -13,7 +13,7 @@ URL name of a price's criteria modal; empty_icon, the Bootstrap icon of the empt
         <div class="d-flex justify-content-between align-items-center mb-4">
             <button type="button" class="btn btn-primary btn-sm d-flex align-items-center gap-2" data-add-price>
                 <i class="bi bi-plus-lg" aria-hidden="true"></i>
-                <span>{% trans 'Add Price' %}</span>
+                <span>{% translate 'Add Price' context "manage" %}</span>
             </button>
         </div>
 
@@ -21,10 +21,10 @@ URL name of a price's criteria modal; empty_icon, the Bootstrap icon of the empt
             <table class="table table-sm table-hover align-middle">
                 <thead>
                     <tr>
-                        <th>{% trans "Priority" %}</th>
-                        <th>{% trans "Price" %}</th>
-                        <th>{% trans "Criteria" %}</th>
-                        <th class="text-end"><span class="visually-hidden">{% trans "Actions" %}</span></th>
+                        <th>{% translate "Priority" context "manage" %}</th>
+                        <th>{% translate "Price" context "manage" %}</th>
+                        <th>{% translate "Criteria" context "manage" %}</th>
+                        <th class="text-end"><span class="visually-hidden">{% translate "Actions" context "manage" %}</span></th>
                     </tr>
                 </thead>
                 <tbody id="prices">
@@ -35,8 +35,8 @@ URL name of a price's criteria modal; empty_icon, the Bootstrap icon of the empt
                             <td colspan="4" class="text-center py-5 bg-body-tertiary">
                                 <div class="d-flex flex-column align-items-center">
                                     <i class="bi {{ empty_icon }} text-muted mb-3" style="font-size: 2.5rem; opacity: 0.5;" aria-hidden="true"></i>
-                                    <h6 class="text-muted mb-2">{% trans "No prices defined yet" %}</h6>
-                                    <p class="text-muted small mb-0">{% trans "Click 'Add Price' to create your first price" %}</p>
+                                    <h6 class="text-muted mb-2">{% translate "No prices defined yet" context "manage" %}</h6>
+                                    <p class="text-muted small mb-0">{% translate "Click 'Add Price' to create your first price" context "manage" %}</p>
                                 </div>
                             </td>
                         </tr>

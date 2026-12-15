@@ -10,7 +10,7 @@
             class="upload-form">
             {% csrf_token %}
             <div class="mb-4">
-                <label for="file-input" class="form-label">{% trans "Select Images" %}</label>
+                <label for="file-input" class="form-label">{% translate "Select Images" context "manage" %}</label>
                 <input 
                     class="form-control" 
                     type="file" 
@@ -20,14 +20,14 @@
                     id="file-input"
                 >
                 <div class="form-text">
-                    {% trans "Maximum file size: 10MB per image. You can select multiple files at once." %}
+                    {% translate "Maximum file size: 10MB per image. You can select multiple files at once." context "manage" %}
                 </div>
             </div>
             
             <div class="d-grid gap-2 d-md-flex justify-content-md-start">
                 <button type="submit" class="btn btn-primary">
                     <i class="bi bi-upload"></i>
-                    {% trans "Upload Images" %}
+                    {% translate "Upload Images" context "manage" %}
                 </button>
             </div>
         </form>
@@ -35,7 +35,7 @@
         <div id="upload-progress" class="mt-3" style="display: none;">
             <div class="card">
                 <div class="card-body">
-                    <h5 class="card-title">{% trans "Uploading..." %}</h5>
+                    <h5 class="card-title">{% translate "Uploading..." context "manage" %}</h5>
                     <div class="progress">
                         <div class="progress-bar progress-bar-striped progress-bar-animated" 
                              role="progressbar" 
@@ -45,7 +45,7 @@
                              aria-valuemax="100">
                         </div>
                     </div>
-                    <p class="progress-text mt-2">{% trans "Please wait while your images are being uploaded..." %}</p>
+                    <p class="progress-text mt-2">{% translate "Please wait while your images are being uploaded..." context "manage" %}</p>
                 </div>
             </div>
         </div>
@@ -53,7 +53,7 @@
         <div id="upload-results" class="mt-3" style="display: none;">
             <div class="card">
                 <div class="card-header">
-                    <h5 class="mb-0">{% trans "Upload Results" %}</h5>
+                    <h5 class="mb-0">{% translate "Upload Results" context "manage" %}</h5>
                 </div>
                 <div class="card-body">
                     <div id="upload-results-content"></div>
@@ -83,7 +83,7 @@ document.addEventListener('DOMContentLoaded', function() {
         
         const files = fileInput.files;
         if (files.length === 0) {
-            alert('{% trans "Please select at least one image file." %}');
+            alert('{% translate "Please select at least one image file." context "manage" %}');
             return;
         }
         
@@ -114,7 +114,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     if (result.success) {
                         html += `<div class="list-group-item list-group-item-success">
                             <i class="bi bi-check-circle-fill me-2"></i>
-                            <strong>${escapeHtml(result.name)}</strong> - {% trans "Uploaded successfully" %}
+                            <strong>${escapeHtml(result.name)}</strong> - {% translate "Uploaded successfully" context "manage" %}
                         </div>`;
                     } else {
                         html += `<div class="list-group-item list-group-item-danger">
@@ -128,7 +128,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 html += `<div class="mt-3">
                     <a href="{% url 'lfs_manage_images_list' %}" class="btn btn-primary">
                         <i class="bi bi-list"></i>
-                        {% trans "View Uploaded Images" %}
+                        {% translate "View Uploaded Images" context "manage" %}
                     </a>
                 </div>`;
                 
@@ -142,7 +142,7 @@ document.addEventListener('DOMContentLoaded', function() {
         .catch(error => {
             console.error('Upload error:', error);
             progressDiv.style.display = 'none';
-            alert('{% trans "An error occurred during upload. Please try again." %}');
+            alert('{% translate "An error occurred during upload. Please try again." context "manage" %}');
         });
     });
 });

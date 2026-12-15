@@ -12,8 +12,8 @@ are disabled, so not sent) until it is clicked again, and takes a row added on t
                 class="btn btn-sm btn-link text-body-secondary p-0 mt-2"
                 style="cursor: move;"
                 data-criterion-handle
-                title="{% trans 'Drag to move, or press Alt+Arrow up/down' %}"
-                aria-label="{% trans 'Move criterion (Alt+Arrow up/down)' %}">
+                title="{% translate 'Drag to move, or press Alt+Arrow up/down' context "manage" %}"
+                aria-label="{% translate 'Move criterion (Alt+Arrow up/down)' context "manage" %}">
             <i class="bi bi-grip-vertical" aria-hidden="true"></i>
         </button>
     </td>
@@ -64,8 +64,8 @@ are disabled, so not sent) until it is clicked again, and takes a row added on t
                     {% if selectable_values|length > 8 %}
                         <input type="search"
                                class="form-control form-control-sm mb-1"
-                               placeholder="{% trans 'Search' %}"
-                               aria-label="{% trans 'Search' %}"
+                               placeholder="{% translate 'Search' context "manage" %}"
+                               aria-label="{% translate 'Search' context "manage" %}"
                                data-criterion-filter>
                     {% endif %}
                     <div class="border rounded px-2 py-1 overflow-auto small" style="max-height: 12rem;">
@@ -87,15 +87,15 @@ are disabled, so not sent) until it is clicked again, and takes a row added on t
     </td>
     <td class="px-2 text-nowrap text-end">
         {% if new %}
-            <span class="badge text-bg-success">{% trans "New" %}</span>
+            <span class="badge text-bg-success">{% translate "New" context "manage" %}</span>
         {% endif %}
-        <span class="badge text-bg-danger" data-removed-badge hidden>{% trans "Will be removed" %}</span>
+        <span class="badge text-bg-danger" data-removed-badge hidden>{% translate "Will be removed" context "manage" %}</span>
         <button type="button"
                 class="btn btn-sm btn-outline-danger criterion-delete-button"
                 data-remove-criterion
-                title="{% trans 'Remove criterion' %}"
-                aria-label="{% trans 'Remove criterion' %}"
-                data-label-undo="{% trans 'Undo' %}">
+                title="{% translate 'Remove criterion' context "manage" %}"
+                aria-label="{% translate 'Remove criterion' context "manage" %}"
+                data-label-undo="{% translate 'Undo' context "manage" %}">
             <i class="bi bi-trash" aria-hidden="true"></i>
         </button>
     </td>

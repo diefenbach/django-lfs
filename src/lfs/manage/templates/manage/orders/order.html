@@ -8,13 +8,13 @@
     <div class="lfs-orders">
         <div class="row">
             <aside class="scrollable-content col-12 col-md-3 bg-body border-end p-4 pt-3">
-                <div class="mb-3 fw-semibold">{% trans "Orders" %} {% include "manage/snippets/list_count.html" with count=orders_page.paginator.count %}</div>
+                <div class="mb-3 fw-semibold">{% translate "Orders" context "manage" %} {% include "manage/snippets/list_count.html" with count=orders_page.paginator.count %}</div>
                 
                 <!-- Filter Form in Sidebar -->
                 <div class="card shadow mb-3">
                     <div class="card-header bg-primary-subtle p-2">
                         <h6 class="card-title mb-0">
-                            <i class="bi bi-funnel me-1"></i>{% trans "Filter" %}
+                            <i class="bi bi-funnel me-1"></i>{% translate "Filter" context "manage" %}
                         </h6>
                     </div>
                     <div class="card-body py-2">
@@ -22,15 +22,15 @@
                             <div class="btn-group w-100">
                                 <a href="{% url 'lfs_manage_apply_predefined_order_filter' 'today' %}" 
                                    class="btn btn-outline-primary btn-sm">
-                                    <i class="bi bi-calendar-day me-1"></i>{% trans "Today" %}
+                                    <i class="bi bi-calendar-day me-1"></i>{% translate "Today" context "manage" %}
                                 </a>
                                 <a href="{% url 'lfs_manage_apply_predefined_order_filter' 'week' %}" 
                                    class="btn btn-outline-primary btn-sm">
-                                    <i class="bi bi-calendar-week me-1"></i>{% trans "Week" %}
+                                    <i class="bi bi-calendar-week me-1"></i>{% translate "Week" context "manage" %}
                                 </a>
                                 <a href="{% url 'lfs_manage_apply_predefined_order_filter' 'month' %}" 
                                    class="btn btn-outline-primary btn-sm">
-                                    <i class="bi bi-calendar-month me-1"></i>{% trans "Month" %}
+                                    <i class="bi bi-calendar-month me-1"></i>{% translate "Month" context "manage" %}
                                 </a>
                             </div>
                         </div>
@@ -81,10 +81,10 @@
                             </div>
                             <div class="btn-group d-flex mt-2">
                                 <button type="submit" class="btn btn-primary btn-sm">
-                                    <i class="bi bi-check-circle me-1"></i>{% trans "Apply" %}
+                                    <i class="bi bi-check-circle me-1"></i>{% translate "Apply" context "manage" %}
                                 </button>
                                 <a href="{% url 'lfs_manage_reset_order_filters' %}?came-from=order;order-id={{ current_order.id }}" class="btn btn-outline-secondary btn-sm">
-                                    <i class="bi bi-arrow-clockwise me-1"></i>{% trans "Reset" %}
+                                    <i class="bi bi-arrow-clockwise me-1"></i>{% translate "Reset" context "manage" %}
                                 </a>
                             </div>
                         </form>
@@ -101,27 +101,27 @@
                 <div class="d-flex justify-content-between fw-semibold">
                     <nav aria-label="Breadcrumb" class="me-2">
                         <ol class="breadcrumb mb-0 small">
-                            <li class="breadcrumb-item">{% translate "Orders" %}</li>
+                            <li class="breadcrumb-item">{% translate "Orders" context "manage" %}</li>
                             <li class="breadcrumb-item active" aria-current="page">{{ current_order.number|default:current_order.id }}</li>
                         </ol>
                     </nav>
                     <div class="d-flex flex-wrap gap-2 mb-2">
                         <a href="{% url 'lfs_manage_orders' %}" class="btn btn-outline-primary btn-sm">
-                            <i class="bi bi-list"></i> {% trans "All Orders" %}
+                            <i class="bi bi-list"></i> {% translate "All Orders" context "manage" %}
                         </a>
                         <button class="btn btn-outline-primary btn-sm"
                             hx-get="{% url 'lfs_manage_send_order_confirm' current_order.id %}"
                             hx-target="#modal-body-lg"
                             hx-trigger="click"
                             hx-swap="innerHTML">
-                            <i class="bi bi-envelope"></i> {% trans "Resend Order" %}
+                            <i class="bi bi-envelope"></i> {% translate "Resend Order" context "manage" %}
                         </button>
                         <button class="btn btn-outline-danger btn-sm"
                             hx-get="{% url 'lfs_manage_delete_order_confirm' current_order.id %}"
                             hx-target="#modal-body-lg"
                             hx-trigger="click"
                             hx-swap="innerHTML">
-                            <i class="bi bi-trash"></i> {% trans "Delete Order" %}
+                            <i class="bi bi-trash"></i> {% translate "Delete Order" context "manage" %}
                         </button>
                     </div>
                 </div>
@@ -132,7 +132,7 @@
                         <div class="card-body">
                             <form action="{% url 'lfs_manage_change_order_state' %}" method="post" class="d-flex flex-wrap align-items-center gap-2">
                                 {% csrf_token %}
-                                <label class="form-label mb-0">{% trans "State" %}:</label>
+                                <label class="form-label mb-0">{% translate "State" context "manage" %}:</label>
                                 <select id="states-filter" name="new-state" class="form-select form-select-sm" style="width: auto;">
                                     {% for state in states %}
                                         <option value="{{ state.id }}" {% if state.selected_order %}selected="selected"{% endif %}>{{ state.name }}</option>
@@ -140,7 +140,7 @@
                                 </select>
                                 <input type="hidden" name="order-id" value="{{ current_order.id }}">
                                 <button type="submit" class="btn btn-primary btn-sm">
-                                    <i class="bi bi-check-circle me-1"></i>{% trans "Change" %}
+                                    <i class="bi bi-check-circle me-1"></i>{% translate "Change" context "manage" %}
                                 </button>
                             </form>
                         </div>
@@ -149,26 +149,26 @@
                     <!-- General Order Information -->
                     <div class="card shadow mb-4">
                         <div class="card-header bg-primary-subtle">
-                            <h5 class="card-title mb-0">{% trans "General Information" %}</h5>
+                            <h5 class="card-title mb-0">{% translate "General Information" context "manage" %}</h5>
                         </div>
                         <div class="card-body">
                             <div class="row">
                                 <div class="col-md-6">
                                     <table class="table table-borderless">
                                         <tr>
-                                            <td class="fw-bold" style="width: 40%;">{% trans 'Order number' %}:</td>
+                                            <td class="fw-bold" style="width: 40%;">{% translate 'Order number' context "manage" %}:</td>
                                             <td>{{ current_order.number|default:current_order.id }}</td>
                                         </tr>
                                         <tr>
-                                            <td class="fw-bold">{% trans 'Date' %}:</td>
+                                            <td class="fw-bold">{% translate 'Date' context "manage" %}:</td>
                                             <td>{{ current_order.created|date:_("DATETIME_FORMAT") }}</td>
                                         </tr>
                                         <tr>
-                                            <td class="fw-bold">{% trans 'E-mail' %}:</td>
+                                            <td class="fw-bold">{% translate 'E-mail' context "manage" %}:</td>
                                             <td><a href="mailto:{{ current_order.customer_email }}">{{ current_order.customer_email }}</a></td>
                                         </tr>
                                         <tr>
-                                            <td class="fw-bold">{% trans 'Phone' %}:</td>
+                                            <td class="fw-bold">{% translate 'Phone' context "manage" %}:</td>
                                             <td>{{ current_order.shipping_phone|default:"-" }}</td>
                                         </tr>
                                     </table>
@@ -176,22 +176,22 @@
                                 <div class="col-md-6">
                                     <table class="table table-borderless">
                                         <tr>
-                                            <td class="fw-bold" style="width: 40%;">{% trans 'State' %}:</td>
+                                            <td class="fw-bold" style="width: 40%;">{% translate 'State' context "manage" %}:</td>
                                             <td>{{ current_order.get_state_display }}</td>
                                         </tr>
                                         {% if current_order.state_modified %}
                                         <tr>
-                                            <td class="fw-bold">{% trans 'State modified' %}:</td>
+                                            <td class="fw-bold">{% translate 'State modified' context "manage" %}:</td>
                                             <td>{{ current_order.state_modified|date:_("DATETIME_FORMAT") }}</td>
                                         </tr>
                                         {% endif %}
                                         <tr>
-                                            <td class="fw-bold">{% trans 'Total' %}:</td>
+                                            <td class="fw-bold">{% translate 'Total' context "manage" %}:</td>
                                             <td>{{ current_order.price|currency:request }}</td>
                                         </tr>
                                         {% if current_order.delivery_time %}
                                         <tr>
-                                            <td class="fw-bold">{% trans 'Delivery time' %}:</td>
+                                            <td class="fw-bold">{% translate 'Delivery time' context "manage" %}:</td>
                                             <td>{{ current_order.delivery_time.round.as_string }}</td>
                                         </tr>
                                         {% endif %}
@@ -205,18 +205,18 @@
                     <!-- Addresses and Methods -->
                     <div class="card shadow mb-4">
                         <div class="card-header bg-primary-subtle">
-                            <h5 class="card-title mb-0">{% trans "Addresses & Methods" %}</h5>
+                            <h5 class="card-title mb-0">{% translate "Addresses & Methods" context "manage" %}</h5>
                         </div>
                         <div class="card-body">
                             <div class="row">
                                 <div class="col-md-6">
-                                    <h6>{% trans "Shipping Address" %}</h6>
+                                    <h6>{% translate "Shipping Address" context "manage" %}</h6>
                                     <div class="border rounded p-3 bg-body-tertiary">
                                         {{ current_order.shipping_address.as_html|safe }}
                                     </div>
                                 </div>
                                 <div class="col-md-6">
-                                    <h6>{% trans "Invoice Address" %}</h6>
+                                    <h6>{% translate "Invoice Address" context "manage" %}</h6>
                                     <div class="border rounded p-3 bg-body-tertiary">
                                         {{ current_order.invoice_address.as_html|safe }}
                                     </div>
@@ -224,23 +224,23 @@
                             </div>
                             <div class="row mt-3">
                                 <div class="col-md-6">
-                                    <h6>{% trans "Shipping Method" %}</h6>
+                                    <h6>{% translate "Shipping Method" context "manage" %}</h6>
                                     <div class="border rounded p-3 bg-body-tertiary">
                                         {{ current_order.shipping_method }}
                                     </div>
                                 </div>
                                 <div class="col-md-6">
-                                    <h6>{% trans "Payment Method" %}</h6>
+                                    <h6>{% translate "Payment Method" context "manage" %}</h6>
                                     <div class="border rounded p-3 bg-body-tertiary">
                                         {{ current_order.payment_method.name }}
                                     </div>
                                     {% if current_order.payment_method.id == 1 %}
                                         <div class="mt-2">
                                             <small class="text-muted">
-                                                <div>{% trans 'Account' %}: {{ current_order.account_number }}</div>
-                                                <div>{% trans 'BIC' %}: {{ current_order.bank_identification_code }}</div>
-                                                <div>{% trans 'Bank' %}: {{ current_order.bank_name }}</div>
-                                                <div>{% trans 'Depositor' %}: {{ current_order.depositor }}</div>
+                                                <div>{% translate 'Account' context "manage" %}: {{ current_order.account_number }}</div>
+                                                <div>{% translate 'BIC' context "manage" %}: {{ current_order.bank_identification_code }}</div>
+                                                <div>{% translate 'Bank' context "manage" %}: {{ current_order.bank_name }}</div>
+                                                <div>{% translate 'Depositor' context "manage" %}: {{ current_order.depositor }}</div>
                                             </small>
                                         </div>
                                     {% endif %}
@@ -252,7 +252,7 @@
                     <!-- Order Items & Summary -->
                     <div class="card shadow mb-4">
                         <div class="card-header bg-primary-subtle">
-                            <h5 class="card-title mb-0">{% trans "Order Items" %}</h5>
+                            <h5 class="card-title mb-0">{% translate "Order Items" context "manage" %}</h5>
                         </div>
                         <div class="card-body p-0">
                             <!-- Order Items Table with Summary -->
@@ -260,13 +260,13 @@
                                 <table class="table table-hover mb-0">
                                     <thead class="table-light">
                                         <tr>
-                                            <th>{% trans 'Image' %}</th>
-                                            <th style="width: 100px;">{% trans 'SKU' %}</th>
-                                            <th>{% trans 'Name' %}</th>
-                                            <th class="text-center">{% trans 'Amount' %}</th>
-                                            <th class="text-end">{% trans 'Price' %}</th>
-                                            <th class="text-end">{% trans 'VAT' %}</th>
-                                            <th class="text-end">{% trans 'Total' %}</th>
+                                            <th>{% translate 'Image' context "manage" %}</th>
+                                            <th style="width: 100px;">{% translate 'SKU' context "manage" %}</th>
+                                            <th>{% translate 'Name' context "manage" %}</th>
+                                            <th class="text-center">{% translate 'Amount' context "manage" %}</th>
+                                            <th class="text-end">{% translate 'Price' context "manage" %}</th>
+                                            <th class="text-end">{% translate 'VAT' context "manage" %}</th>
+                                            <th class="text-end">{% translate 'Total' context "manage" %}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -343,7 +343,7 @@
                                         <tr>
                                             <td></td>
                                             <td></td>
-                                            <td class="text-end fw-bold">{% trans 'Voucher' %} ({{ current_order.voucher_number }}):</td>
+                                            <td class="text-end fw-bold">{% translate 'Voucher' context "manage" %} ({{ current_order.voucher_number }}):</td>
                                             <td class="text-end">- {{ current_order.voucher_price|currency:request }}</td>
                                         </tr>
                                         {% endif %}
@@ -351,7 +351,7 @@
                                         <tr>
                                             <td></td>
                                             <td></td>
-                                            <td>{% trans 'Shipping' %} ({{ current_order.shipping_method }}):</td>
+                                            <td>{% translate 'Shipping' context "manage" %} ({{ current_order.shipping_method }}):</td>
                                             <td class="text-center">1</td>
                                             <td class="text-end">{{ current_order.shipping_price|currency:request }}</td>
                                             <td class="text-end">{{ current_order.shipping_tax|currency:request }}</td>
@@ -361,7 +361,7 @@
                                         <tr>
                                             <td></td>
                                             <td></td>
-                                            <td>{% trans 'Payment' %} ({{ current_order.payment_method }}):</td>
+                                            <td>{% translate 'Payment' context "manage" %} ({{ current_order.payment_method }}):</td>
                                             <td class="text-center">1</td>
                                             <td class="text-end">{{ current_order.payment_price|currency:request }}</td>
                                             <td class="text-end">{{ current_order.payment_tax|currency:request }}</td>
@@ -371,8 +371,8 @@
                                         
                                         <tr>
                                             <td colspan="7" class="text-end">
-                                                {% trans 'Total' %}: <span class="fw-bold">{{ current_order.price|currency:request }}</span><br>
-                                                <small class="text-muted">{% trans 'Inclusive VAT' %}: {{ current_order.tax|currency:request }}</small>
+                                                {% translate 'Total' context "manage" %}: <span class="fw-bold">{{ current_order.price|currency:request }}</span><br>
+                                                <small class="text-muted">{% translate 'Inclusive VAT' context "manage" %}: {{ current_order.tax|currency:request }}</small>
                                             </td>
                                         </tr>
                                     </tbody>
@@ -385,7 +385,7 @@
                     {% if current_order.message %}
                     <div class="card mb-4">
                         <div class="card-header">
-                            <h5 class="card-title mb-0">{% trans "Message from the customer" %}</h5>
+                            <h5 class="card-title mb-0">{% translate "Message from the customer" context "manage" %}</h5>
                         </div>
                         <div class="card-body">
                             <p class="mb-0">{{ current_order.message }}</p>
@@ -397,7 +397,7 @@
                     {% if current_order.paypalordertransaction_set.all %}
                     <div class="card mb-4">
                         <div class="card-header">
-                            <h5 class="card-title mb-0">{% trans "PayPal Transaction ID" %}</h5>
+                            <h5 class="card-title mb-0">{% translate "PayPal Transaction ID" context "manage" %}</h5>
                         </div>
                         <div class="card-body">
                             {% for ppt in current_order.paypalordertransaction_set.all %}

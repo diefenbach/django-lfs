@@ -6,7 +6,7 @@ from django.contrib.messages.views import SuccessMessageMixin
 from django.contrib.sessions.backends.base import SessionBase
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 from django.views.generic import FormView, DeleteView, RedirectView, TemplateView
 
 from reviews.models import Review
@@ -191,13 +191,13 @@ class ApplyReviewFiltersView(PermissionRequiredMixin, FormView):
             del review_filters["active"]
 
         self.request.session["review-filters"] = review_filters
-        messages.success(self.request, _("Review filters have been applied"))
+        messages.success(self.request, pgettext_lazy("manage", "Review filters have been applied"))
 
         return self.get_success_response()
 
     def form_invalid(self, form):
         """Handle invalid form."""
-        messages.error(self.request, _("Invalid filter data"))
+        messages.error(self.request, pgettext_lazy("manage", "Invalid filter data"))
         return self.get_success_response()
 
     def get_success_response(self):
@@ -220,7 +220,7 @@ class ResetReviewFiltersView(PermissionRequiredMixin, RedirectView):
         if "review-filters" in self.request.session:
             del self.request.session["review-filters"]
 
-        messages.success(self.request, _("Review filters have been reset"))
+        messages.success(self.request, pgettext_lazy("manage", "Review filters have been reset"))
 
         # Check if we came from a specific review
         review_id = self.request.GET.get("review_id")
@@ -281,7 +281,7 @@ class ReviewDeleteView(PermissionRequiredMixin, DirectDeleteMixin, SuccessMessag
     permission_required = "core.manage_shop"
     model = Review
     pk_url_kwarg = "id"
-    success_message = _("Review has been deleted")
+    success_message = pgettext_lazy("manage", "Review has been deleted")
 
     def get_success_url(self):
         """Redirect based on where the delete request came from."""
@@ -323,14 +323,14 @@ class SetReviewStateView(PermissionRequiredMixin, FormView):
             review = Review.objects.get(pk=review_id)
             review.active = int(form.cleaned_data["active"])
             review.save()
-            messages.success(self.request, _("Review state has been updated"))
+            messages.success(self.request, pgettext_lazy("manage", "Review state has been updated"))
         except Review.DoesNotExist:
-            messages.error(self.request, _("Review not found"))
+            messages.error(self.request, pgettext_lazy("manage", "Review not found"))
 
         return redirect("lfs_manage_review", id=review_id)
 
     def form_invalid(self, form):
         """Handle invalid form."""
         review_id = self.kwargs.get("id")
-        messages.error(self.request, _("Invalid state data"))
+        messages.error(self.request, pgettext_lazy("manage", "Invalid state data"))
         return redirect("lfs_manage_review", id=review_id)

@@ -11,7 +11,7 @@ while groups are removed asks first, as removing deletes the products' values fo
                 <span class="input-group-text bg-body"><i class="bi bi-search"></i></span>
                 <input type="search"
                        class="form-control"
-                       placeholder="{% trans 'Search property groups' %}"
+                       placeholder="{% translate 'Search property groups' context "manage" %}"
                        name="filter"
                        value="{{ filter }}"
                        hx-get="{{ request.path }}"
@@ -19,7 +19,7 @@ while groups are removed asks first, as removing deletes the products' values fo
                        hx-select="#offered-products"
                        hx-trigger="input changed delay:300ms, keyup[key=='Escape'] delay:100ms"
                        hx-swap="outerHTML"
-                       aria-label="{% trans 'Search property groups' %}">
+                       aria-label="{% translate 'Search property groups' context "manage" %}">
             </div>
         </div>
     </div>
@@ -30,15 +30,15 @@ while groups are removed asks first, as removing deletes the products' values fo
             <div class="col-6">
                 <div id="offered-products" class="card shadow product-list-card">
                     <div class="card-header bg-primary-subtle">
-                        <h2 class="h4 mb-0"><i class="bi bi-collection me-2"></i>{% trans 'Property Groups' %}</h2>
+                        <h2 class="h4 mb-0"><i class="bi bi-collection me-2"></i>{% translate 'Property Groups' context "manage" %}</h2>
                     </div>
                     <div class="card-body overflow-y-auto">
                         <div class="table-responsive">
                             <table class="table table-sm table-hover">
                                 <thead>
                                     <tr>
-                                        <th style="width: 1px;"><span class="visually-hidden">{% trans 'Sort' %}</span></th>
-                                        <th>{% trans 'Name' %}</th>
+                                        <th style="width: 1px;"><span class="visually-hidden">{% translate 'Sort' context "manage" %}</span></th>
+                                        <th>{% translate 'Name' context "manage" %}</th>
                                     </tr>
                                 </thead>
                                 <tbody id="products-table" data-unordered style="user-select: none;">
@@ -46,7 +46,7 @@ while groups are removed asks first, as removing deletes the products' values fo
                                         {% include "manage/properties/tabs/_property_group_row.html" with stored=False %}
                                     {% empty %}
                                         <tr class="no-products">
-                                            <td colspan="2" class="text-center text-muted py-4">{% trans "No property groups found." %}</td>
+                                            <td colspan="2" class="text-center text-muted py-4">{% translate "No property groups found." context "manage" %}</td>
                                         </tr>
                                     {% endfor %}
                                 </tbody>
@@ -58,15 +58,15 @@ while groups are removed asks first, as removing deletes the products' values fo
             <div class="col-6">
                 <div id="picked-products" class="card shadow product-list-card">
                     <div class="card-header bg-primary-subtle">
-                        <h2 class="h4 mb-0"><i class="bi bi-check-circle me-2"></i>{% trans 'Property groups of this property' %}</h2>
+                        <h2 class="h4 mb-0"><i class="bi bi-check-circle me-2"></i>{% translate 'Property groups of this property' context "manage" %}</h2>
                     </div>
                     <div class="card-body overflow-y-auto">
                         <div class="table-responsive">
                             <table class="table table-sm table-hover">
                                 <thead>
                                     <tr>
-                                        <th style="width: 1px;"><span class="visually-hidden">{% trans 'Sort' %}</span></th>
-                                        <th>{% trans 'Name' %}</th>
+                                        <th style="width: 1px;"><span class="visually-hidden">{% translate 'Sort' context "manage" %}</span></th>
+                                        <th>{% translate 'Name' context "manage" %}</th>
                                     </tr>
                                 </thead>
                                 <tbody id="sortable-table" data-unordered style="user-select: none;">

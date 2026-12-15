@@ -20,7 +20,7 @@
                     <line x1="0" y1="30" x2="576" y2="30" stroke="var(--bs-border-color)" stroke-width="0.5" vector-effect="non-scaling-stroke" stroke-dasharray="3 3"/>
                     {% for month in chart.months %}
                     <g transform="translate({{ month.x }} 0)">
-                        <title>{{ month.month|date:"F Y" }}: {{ month.revenue|currency }} ({% trans 'Previous year' %}: {{ month.previous|currency }})</title>
+                        <title>{{ month.month|date:"F Y" }}: {{ month.revenue|currency }} ({% translate 'Previous year' context "manage" %}: {{ month.previous|currency }})</title>
                         <rect class="previous-year" x="6" y="{{ month.previous_y }}" width="17" height="{{ month.previous_height }}" fill="var(--bs-secondary-bg)" stroke="var(--bs-secondary-color)" stroke-width="0.5" vector-effect="non-scaling-stroke"/>
                         <rect class="this-year" x="25" y="{{ month.y }}" width="17" height="{{ month.height }}" fill="var(--bs-primary)"/>
                     </g>
@@ -41,14 +41,14 @@
             </div>
         </div>
             <div class="small text-muted mt-3 text-end">
-                <span class="me-3"><span class="d-inline-block align-middle me-1" style="width: 0.8em; height: 0.8em; background: var(--bs-primary);"></span>{% trans 'Last 12 months' %}</span>
-                <span><span class="d-inline-block align-middle me-1" style="width: 0.8em; height: 0.8em; background: var(--bs-secondary-bg); border: 1px solid var(--bs-secondary-color);"></span>{% trans 'Previous year' %}</span>
+                <span class="me-3"><span class="d-inline-block align-middle me-1" style="width: 0.8em; height: 0.8em; background: var(--bs-primary);"></span>{% translate 'Last 12 months' context "manage" %}</span>
+                <span><span class="d-inline-block align-middle me-1" style="width: 0.8em; height: 0.8em; background: var(--bs-secondary-bg); border: 1px solid var(--bs-secondary-color);"></span>{% translate 'Previous year' context "manage" %}</span>
             </div>
         </div>
         <details class="mt-2">
-            <summary class="small">{% trans 'Show values' %}</summary>
+            <summary class="small">{% translate 'Show values' context "manage" %}</summary>
             <table class="table table-sm table-hover small mb-0">
-                <thead><tr><th>{% trans 'Month' %}</th><th class="text-end">{% trans 'Revenue' %}</th><th class="text-end">{% trans 'Previous year' %}</th><th class="text-end">{% trans 'Change' context 'difference in percent' %}</th></tr></thead>
+                <thead><tr><th>{% translate 'Month' context "manage" %}</th><th class="text-end">{% translate 'Revenue' context "manage" %}</th><th class="text-end">{% translate 'Previous year' context "manage" %}</th><th class="text-end">{% trans 'Change' context 'difference in percent' %}</th></tr></thead>
                 <tbody>
                     {% for month in chart.months %}
                     <tr><td>{{ month.month|date:"F Y" }}</td><td class="text-end">{{ month.revenue|currency }}</td><td class="text-end">{{ month.previous|currency }}</td><td class="text-end">{% include "manage/dashboard/tiles/change.html" with change=month.change %}</td></tr>
@@ -59,6 +59,6 @@
         {% endwith %}
     </div>
     <div class="card-footer text-end">
-        <a class="btn btn-outline-primary btn-sm" href="{% url 'lfs_manage_orders' %}">{% trans 'Show orders' %}</a>
+        <a class="btn btn-outline-primary btn-sm" href="{% url 'lfs_manage_orders' %}">{% translate 'Show orders' context "manage" %}</a>
     </div>
 </section>

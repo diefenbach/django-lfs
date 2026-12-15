@@ -4,7 +4,7 @@ from typing import Dict, List, Tuple, Any, Optional
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 from django.views.generic import RedirectView, TemplateView, UpdateView
 from django.views.generic import CreateView, DeleteView
 from django.contrib.messages.views import SuccessMessageMixin
@@ -118,7 +118,7 @@ class PaymentMethodDataView(PermissionRequiredMixin, PaymentMethodTabMixin, Upda
     def form_valid(self, form):
         """Saves and shows success message."""
         response = super().form_valid(form)
-        messages.success(self.request, _("Payment method has been saved."))
+        messages.success(self.request, pgettext_lazy("manage", "Payment method has been saved."))
         return response
 
     def get_context_data(self, **kwargs):
@@ -144,7 +144,7 @@ class PaymentMethodCriteriaView(PermissionRequiredMixin, PaymentMethodTabMixin, 
         payment_method = self.get_payment_method()
         payment_method.save_criteria(request)
 
-        messages.success(self.request, _("Criteria have been saved."))
+        messages.success(self.request, pgettext_lazy("manage", "Criteria have been saved."))
 
         # Check if this is an HTMX request
         if request.headers.get("HX-Request"):
@@ -189,7 +189,7 @@ class PaymentMethodPricesView(PermissionRequiredMixin, PaymentMethodTabMixin, Te
         saved, rows = save_prices(self.get_payment_method(), PaymentMethodPriceForm, request.POST)
         if not saved:
             return self.render_to_response(self.get_context_data(price_rows=rows))
-        messages.success(request, _("Prices have been saved."))
+        messages.success(request, pgettext_lazy("manage", "Prices have been saved."))
         return HttpResponseRedirect(self.get_success_url())
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
@@ -212,7 +212,7 @@ class PaymentMethodCreateView(HtmxRedirectMixin, PermissionRequiredMixin, Create
         """Saves payment method and redirects."""
         payment_method = form.save()
 
-        messages.success(self.request, _("Payment method has been created."))
+        messages.success(self.request, pgettext_lazy("manage", "Payment method has been created."))
         return HttpResponseRedirect(reverse("lfs_manage_payment_method", kwargs={"id": payment_method.id}))
 
     def get_success_url(self):
@@ -238,7 +238,7 @@ class PaymentMethodDeleteView(DirectDeleteMixin, SuccessMessageMixin, Permission
     model = PaymentMethod
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
-    success_message = _("Payment method has been deleted.")
+    success_message = pgettext_lazy("manage", "Payment method has been deleted.")
 
     def get_success_url(self):
         return reverse("lfs_manage_payment_methods")
@@ -292,7 +292,7 @@ class PaymentMethodPriceCriteriaSaveView(PermissionRequiredMixin, TemplateView):
         payment_price = get_object_or_404(PaymentMethodPrice, pk=self.kwargs["price_id"])
         payment_price.save_criteria(request)
 
-        messages.success(self.request, _("Criteria have been saved."))
+        messages.success(self.request, pgettext_lazy("manage", "Criteria have been saved."))
 
         if request.headers.get("HX-Request"):
             return criteria_saved(request, payment_price, "lfs_manage_payment_price_criteria")

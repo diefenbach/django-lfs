@@ -4,7 +4,6 @@ from django.forms.utils import ErrorList
 from django.forms.widgets import Select, HiddenInput
 from django.template.defaultfilters import slugify
 from django.urls import reverse
-from django.utils.translation import gettext_lazy as _
 from django.utils.translation import pgettext_lazy
 
 
@@ -46,41 +45,49 @@ class ProductFilterForm(forms.Form):
 
     name = forms.CharField(
         required=False,
-        widget=forms.TextInput(attrs={"class": "form-control form-control-sm", "placeholder": _("Product name")}),
-        label=_("Name"),
+        widget=forms.TextInput(
+            attrs={"class": "form-control form-control-sm", "placeholder": pgettext_lazy("manage", "Product name")}
+        ),
+        label=pgettext_lazy("manage", "Name"),
     )
     sku = forms.CharField(
         required=False,
-        widget=forms.TextInput(attrs={"class": "form-control form-control-sm", "placeholder": _("SKU")}),
-        label=_("SKU"),
+        widget=forms.TextInput(
+            attrs={"class": "form-control form-control-sm", "placeholder": pgettext_lazy("manage", "SKU")}
+        ),
+        label=pgettext_lazy("manage", "SKU"),
     )
     sub_type = forms.ChoiceField(
         required=False,
-        choices=[("", _("All Producttypes"))] + list(PRODUCT_TYPE_FORM_CHOICES),
+        choices=[("", pgettext_lazy("manage", "All Producttypes"))] + list(PRODUCT_TYPE_FORM_CHOICES),
         widget=forms.Select(attrs={"class": "form-control form-control-sm"}),
-        label=_("Product Type"),
+        label=pgettext_lazy("manage", "Product Type"),
     )
     price_calculator = forms.ChoiceField(
         required=False,
         choices=[],  # Will be populated in __init__
         widget=forms.Select(attrs={"class": "form-control form-control-sm"}),
-        label=_("Price Calculator"),
+        label=pgettext_lazy("manage", "Price Calculator"),
     )
     status = forms.ChoiceField(
         required=False,
         choices=[
-            ("", _("All Status")),
-            ("active", _("Active")),
-            ("inactive", _("Inactive")),
+            ("", pgettext_lazy("manage", "All Status")),
+            ("active", pgettext_lazy("manage", "Active")),
+            ("inactive", pgettext_lazy("manage", "Inactive")),
         ],
         widget=forms.Select(attrs={"class": "form-control form-control-sm"}),
-        label=_("Status"),
+        label=pgettext_lazy("manage", "Status"),
     )
     stock = forms.ChoiceField(
         required=False,
-        choices=[("", _("All stock")), ("out", _("Out of stock")), ("low", _("Low stock"))],
+        choices=[
+            ("", pgettext_lazy("manage", "All stock")),
+            ("out", pgettext_lazy("manage", "Out of stock")),
+            ("low", pgettext_lazy("manage", "Low stock")),
+        ],
         widget=forms.Select(attrs={"class": "form-control form-control-sm"}),
-        label=_("Stock"),
+        label=pgettext_lazy("manage", "Stock"),
     )
 
     def __init__(self, *args, **kwargs):
@@ -90,7 +97,7 @@ class ProductFilterForm(forms.Form):
         default_calc = lfs.core.utils.get_default_shop().price_calculator
 
         # Build price calculator choices with default indicator
-        calc_choices = [("", _("All Calculators"))]
+        calc_choices = [("", pgettext_lazy("manage", "All Calculators"))]
         for calc in lfs_setting("LFS_PRICE_CALCULATORS"):
             if calc[0] == default_calc:
                 label = f"{calc[1]} (Default)"
@@ -127,9 +134,9 @@ class ProductVariantSimpleForm(ModelForm):
             prop = prop_dict["property"]
             property_group = prop_dict["property_group"]
             property_group_id = property_group.pk if property_group else 0
-            property_group_name = property_group.name if property_group else _("Local")
+            property_group_name = property_group.name if property_group else pgettext_lazy("manage", "Local")
             field_label = '<span class="property-group-label">[%s]</span> %s' % (property_group_name, prop.name)
-            choices = [("all", _("All")), ("", "---")]
+            choices = [("all", pgettext_lazy("manage", "All")), ("", "---")]
             choices.extend(list(prop.options.values_list("pk", "name")))
             self.fields["property_%s_%s" % (property_group_id, prop.id)] = ChoiceField(
                 label=field_label, choices=choices, required=False
@@ -278,7 +285,9 @@ class ProductDataForm(CheckboxClassMixin, forms.ModelForm):
         )
 
     active_base_price = forms.IntegerField(
-        label=_("Active base price"), required=False, widget=LFSCheckboxInput(check_test=lambda v: v != 0)
+        label=pgettext_lazy("manage", "Active base price"),
+        required=False,
+        widget=LFSCheckboxInput(check_test=lambda v: v != 0),
     )
 
     def __init__(self, *args, **kwargs):
@@ -321,7 +330,7 @@ class ProductDataForm(CheckboxClassMixin, forms.ModelForm):
 
         if self.data.get("active_base_price", 0):
             if self.data.get("base_price_amount", "") == "":
-                self.errors["base_price_amount"] = ErrorList([_("This field is required.")])
+                self.errors["base_price_amount"] = ErrorList([pgettext_lazy("manage", "This field is required.")])
 
         return self.cleaned_data
 
@@ -361,7 +370,7 @@ class VariantDataForm(CheckboxClassMixin, forms.ModelForm):
             "base_price_amount",
         )
 
-    active_base_price = forms.IntegerField(label=_("Active base price"), required=False)
+    active_base_price = forms.IntegerField(label=pgettext_lazy("manage", "Active base price"), required=False)
 
     def __init__(self, *args, **kwargs):
         super(VariantDataForm, self).__init__(*args, **kwargs)
@@ -398,13 +407,13 @@ class VariantDataForm(CheckboxClassMixin, forms.ModelForm):
 
         if self.data.get("active_base_price") == str(CHOICES_YES):
             if self.data.get("base_price_amount", "") == "":
-                self.errors["base_price_amount"] = ErrorList([_("This field is required.")])
+                self.errors["base_price_amount"] = ErrorList([pgettext_lazy("manage", "This field is required.")])
 
         return self.cleaned_data
 
 
 class PaginationDataForm(forms.Form):
-    page = forms.IntegerField(label=_("Page"), widget=HiddenInput)
+    page = forms.IntegerField(label=pgettext_lazy("manage", "Page"), widget=HiddenInput)
 
 
 class ProductStockForm(CheckboxClassMixin, forms.ModelForm):

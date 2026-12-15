@@ -11,7 +11,7 @@
                 <div class="card shadow mb-3">
                     <div class="card-header bg-primary-subtle p-2">
                         <h6 class="card-title mb-0">
-                            <i class="bi bi-funnel me-1"></i>{% trans "Filter" %}
+                            <i class="bi bi-funnel me-1"></i>{% translate "Filter" context "manage" %}
                         </h6>
                     </div>
                     <div class="card-body py-2">
@@ -19,15 +19,15 @@
                             <div class="btn-group w-100">
                                 <a href="{% url 'lfs_apply_predefined_customer_filter_list' 'today' %}" 
                                    class="btn btn-outline-primary btn-sm">
-                                    <i class="bi bi-calendar-day me-1"></i>{% trans "Today" %}
+                                    <i class="bi bi-calendar-day me-1"></i>{% translate "Today" context "manage" %}
                                 </a>
                                 <a href="{% url 'lfs_apply_predefined_customer_filter_list' 'week' %}" 
                                    class="btn btn-outline-primary btn-sm">
-                                    <i class="bi bi-calendar-week me-1"></i>{% trans "Week" %}
+                                    <i class="bi bi-calendar-week me-1"></i>{% translate "Week" context "manage" %}
                                 </a>
                                 <a href="{% url 'lfs_apply_predefined_customer_filter_list' 'month' %}" 
                                    class="btn btn-outline-primary btn-sm">
-                                    <i class="bi bi-calendar-month me-1"></i>{% trans "Month" %}
+                                    <i class="bi bi-calendar-month me-1"></i>{% translate "Month" context "manage" %}
                                 </a>
                             </div>
                         </div>
@@ -58,13 +58,13 @@
                                     </div>
                                 {% endif %}
                             </div>
-                            <div class="form-text mb-2">{% trans "Only finds registered customers: guests have no registration date." %}</div>
+                            <div class="form-text mb-2">{% translate "Only finds registered customers: guests have no registration date." context "manage" %}</div>
                             <div class="btn-group d-flex mt-2">
                                 <button type="submit" class="btn btn-primary btn-sm">
-                                    <i class="bi bi-check-circle me-1"></i>{% trans "Apply" %}
+                                    <i class="bi bi-check-circle me-1"></i>{% translate "Apply" context "manage" %}
                                 </button>
                                 <a href="{% url 'lfs_reset_customer_filters' %}" class="btn btn-outline-secondary btn-sm">
-                                    <i class="bi bi-arrow-clockwise me-1"></i>{% trans "Reset" %}
+                                    <i class="bi bi-arrow-clockwise me-1"></i>{% translate "Reset" context "manage" %}
                                 </a>
                             </div>
                         </form>
@@ -80,7 +80,7 @@
                             <div class="d-flex justify-content-between align-items-center">
                                 <h2 class="h4 mb-0">
                                     <i class="bi bi-people me-2"></i>
-                                    {% trans 'Customers' %}
+                                    {% translate 'Customers' context "manage" %}
                                 </h2>
                                 {% include "manage/snippets/list_count.html" with count=customers_page.paginator.count %}
                             </div>
@@ -92,7 +92,7 @@
                                         <tr>
                                             <th>
                                                 <a href="{% url 'lfs_set_customer_ordering' 'id' %}" class="text-decoration-none">
-                                                    {% trans "ID" %}
+                                                    {% translate "ID" context "manage" %}
                                                     {% if ordering == 'id' %}
                                                         <i class="bi {% if ordering_order == '-' %}bi-sort-down{% else %}bi-sort-up{% endif %}"></i>
                                                     {% endif %}
@@ -100,7 +100,7 @@
                                             </th>
                                             <th>
                                                 <a href="{% url 'lfs_set_customer_ordering' 'lastname' %}" class="text-decoration-none">
-                                                    {% trans "Name" %}
+                                                    {% translate "Name" context "manage" %}
                                                     {% if ordering == 'lastname' %}
                                                         <i class="bi {% if ordering_order == '-' %}bi-sort-down{% else %}bi-sort-up{% endif %}"></i>
                                                     {% endif %}
@@ -108,23 +108,23 @@
                                             </th>
                                             <th>
                                                 <a href="{% url 'lfs_set_customer_ordering' 'email' %}" class="text-decoration-none">
-                                                    {% trans "Email" %}
+                                                    {% translate "Email" context "manage" %}
                                                     {% if ordering == 'email' %}
                                                         <i class="bi {% if ordering_order == '-' %}bi-sort-down{% else %}bi-sort-up{% endif %}"></i>
                                                     {% endif %}
                                                 </a>
                                             </th>
-                                            <th>{% trans "Orders" %}</th>
-                                            <th>{% trans "Cart Value" %}</th>
+                                            <th>{% translate "Orders" context "manage" %}</th>
+                                            <th>{% translate "Cart Value" context "manage" %}</th>
                                             <th>
                                                 <a href="{% url 'lfs_set_customer_ordering' 'date_joined' %}" class="text-decoration-none">
-                                                    {% trans "Date Joined" %}
+                                                    {% translate "Date Joined" context "manage" %}
                                                     {% if ordering == 'date_joined' %}
                                                         <i class="bi {% if ordering_order == '-' %}bi-sort-down{% else %}bi-sort-up{% endif %}"></i>
                                                     {% endif %}
                                                 </a>
                                             </th>
-                                            <th class="text-center">{% trans "Actions" %}</th>
+                                            <th class="text-center">{% translate "Actions" context "manage" %}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -140,10 +140,10 @@
                     <div class="card">
                         <div class="card-body text-center py-5">
                             <i class="bi bi-people display-1 text-muted"></i>
-                            <h4 class="mt-3">{% trans "No customers found" %}</h4>
-                            <p class="text-muted">{% trans "No customers match your current filter criteria." %}</p>
+                            <h4 class="mt-3">{% translate "No customers found" context "manage" %}</h4>
+                            <p class="text-muted">{% translate "No customers match your current filter criteria." context "manage" %}</p>
                             <a href="{% url 'lfs_reset_customer_filters' %}" class="btn btn-outline-primary">
-                                <i class="bi bi-arrow-clockwise me-1"></i>{% trans "Reset Filters" %}
+                                <i class="bi bi-arrow-clockwise me-1"></i>{% translate "Reset Filters" context "manage" %}
                             </a>
                         </div>
                     </div>

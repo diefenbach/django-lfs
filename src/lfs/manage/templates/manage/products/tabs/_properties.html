@@ -7,14 +7,14 @@ until saved, and saving asks first (ProductPropertyGroupRemoveConfirmView), as i
 <div class="tab-pane fade show active" id="properties-content" role="tabpanel">
     {% if has_property_groups %}
         <div class="mb-4" style="max-width: 32rem;">
-            <label for="property-group-search" class="form-label">{% trans "Add property group" %}</label>
+            <label for="property-group-search" class="form-label">{% translate "Add property group" context "manage" %}</label>
             <div class="input-group">
                 <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
                 <input type="search"
                        id="property-group-search"
                        name="q"
                        class="form-control"
-                       placeholder="{% trans 'Search property groups' %}"
+                       placeholder="{% translate 'Search property groups' context "manage" %}"
                        autocomplete="off"
                        hx-get="{% url 'lfs_manage_product_property_group_search' product.id %}"
                        hx-trigger="focus once, input changed delay:300ms, search"
@@ -30,12 +30,12 @@ until saved, and saving asks first (ProductPropertyGroupRemoveConfirmView), as i
         <input type="hidden" name="action" value="update_properties" />
 
         <section class="mb-4" aria-labelledby="property-groups-heading">
-            <h2 class="h5 mb-3" id="property-groups-heading">{% trans "Property groups" %}</h2>
+            <h2 class="h5 mb-3" id="property-groups-heading">{% translate "Property groups" context "manage" %}</h2>
 
             {% if not has_property_groups %}
                 <div class="alert alert-info">
                     <i class="bi bi-info-circle me-2"></i>
-                    {% trans "There are no property groups yet." %}
+                    {% translate "There are no property groups yet." context "manage" %}
                 </div>
             {% else %}
                 <ul class="list-group mb-3" id="property-group-list" aria-labelledby="property-groups-heading">
@@ -43,7 +43,7 @@ until saved, and saving asks first (ProductPropertyGroupRemoveConfirmView), as i
                         {% include "manage/products/tabs/_property_group_row.html" %}
                     {% endfor %}
                 </ul>
-                <p class="text-body-secondary lfs-empty-hint">{% trans "No property groups assigned yet." %}</p>
+                <p class="text-body-secondary lfs-empty-hint">{% translate "No property groups assigned yet." context "manage" %}</p>
             {% endif %}
         </section>
 
@@ -57,7 +57,7 @@ until saved, and saving asks first (ProductPropertyGroupRemoveConfirmView), as i
     </form>
 
     {% if product_variant_properties %}
-        <h5 class="border-bottom pb-2 mb-3">{% trans "Variant properties" %}</h5>
+        <h5 class="border-bottom pb-2 mb-3">{% translate "Variant properties" context "manage" %}</h5>
         {% for property_group in product_variant_properties %}
             <div class="card mb-3">
                 {% if property_group.property_group_name %}
@@ -78,10 +78,10 @@ until saved, and saving asks first (ProductPropertyGroupRemoveConfirmView), as i
 
     {% if has_property_groups and product.is_product_with_variants %}
         <div class="alert alert-info">
-            <h5 class="alert-heading">{% trans "Property values" %}</h5>
-            <p class="mb-2">{% trans "This product has variants. Enter the values of its properties for each variant, on its tab “Properties”." %}</p>
+            <h5 class="alert-heading">{% translate "Property values" context "manage" %}</h5>
+            <p class="mb-2">{% translate "This product has variants. Enter the values of its properties for each variant, on its tab “Properties”." context "manage" %}</p>
             <a href="{% url 'lfs_manage_product_variants' product.id %}" class="alert-link">
-                {% trans "To the variants" %} <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                {% translate "To the variants" context "manage" %} <i class="bi bi-arrow-right" aria-hidden="true"></i>
             </a>
         </div>
     {% endif %}

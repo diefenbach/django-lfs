@@ -7,13 +7,13 @@
     <div class="lfs-reviews">
         <div class="row">
             <aside class="scrollable-content col-12 col-md-3 bg-body border-end p-4 pt-3">
-                <div class="mb-3 fw-semibold">{% trans "Reviews" %} {% include "manage/snippets/list_count.html" with count=reviews_page.paginator.count %}</div>
+                <div class="mb-3 fw-semibold">{% translate "Reviews" context "manage" %} {% include "manage/snippets/list_count.html" with count=reviews_page.paginator.count %}</div>
                 
                 <!-- Filter Form in Sidebar -->
                 <div class="card shadow mb-3">
                     <div class="card-header bg-primary-subtle p-2">
                         <h6 class="card-title mb-0">
-                            <i class="bi bi-funnel me-1"></i>{% trans "Filter" %}
+                            <i class="bi bi-funnel me-1"></i>{% translate "Filter" context "manage" %}
                         </h6>
                     </div>
                     <div class="card-body py-2">
@@ -37,10 +37,10 @@
                             </div>
                             <div class="btn-group d-flex mt-2">
                                 <button type="submit" class="btn btn-primary btn-sm">
-                                    <i class="bi bi-check-circle me-1"></i>{% trans "Apply" %}
+                                    <i class="bi bi-check-circle me-1"></i>{% translate "Apply" context "manage" %}
                                 </button>
                                 <a href="{% url 'lfs_reset_review_filters' %}?review_id={{ review.id }}" class="btn btn-outline-secondary btn-sm">
-                                    <i class="bi bi-arrow-clockwise me-1"></i>{% trans "Reset" %}
+                                    <i class="bi bi-arrow-clockwise me-1"></i>{% translate "Reset" context "manage" %}
                                 </a>
                             </div>
                         </form>
@@ -57,19 +57,19 @@
                 <div class="d-flex justify-content-between fw-semibold">
                     <nav aria-label="Breadcrumb" class="me-2">
                         <ol class="breadcrumb mb-0 small">
-                            <li class="breadcrumb-item">{% translate "Reviews" %}</li>
+                            <li class="breadcrumb-item">{% translate "Reviews" context "manage" %}</li>
                             <li class="breadcrumb-item active" aria-current="page">{{ review.id }}</li>
                         </ol>
                     </nav>                                                
                     <div class="d-flex gap-2 mb-2">
                         <a href="{% url 'lfs_manage_reviews' %}" class="btn btn-outline-primary btn-sm">
-                            <i class="bi bi-list"></i> {% trans "All Reviews" %}
+                            <i class="bi bi-list"></i> {% translate "All Reviews" context "manage" %}
                         </a>
                         <button class="btn btn-outline-danger btn-sm" 
                                 hx-get="{% url 'lfs_manage_delete_review_confirm' review.id %}" 
                                 hx-target="#modal-body-lg"
                                 hx-swap="innerHTML">
-                            <i class="bi bi-trash"></i> {% trans "Delete Review" %}
+                            <i class="bi bi-trash"></i> {% translate "Delete Review" context "manage" %}
                         </button>
                     </div>
                 </div>

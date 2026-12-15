@@ -7,7 +7,7 @@
 
         <nav aria-label="Breadcrumb" class="mt-3 mb-3">
             <ol class="breadcrumb mb-0 small fw-semibold">
-                <li class="breadcrumb-item active">{% translate "Featured" %}</li>
+                <li class="breadcrumb-item active">{% translate "Featured" context "manage" %}</li>
             </ol>
         </nav>                                
 
@@ -27,7 +27,7 @@
                 </div>
 
                 <div class="col-6">
-                    {% trans "Featured Products" as title %}
+                    {% translate "Featured Products" context "manage" as title %}
                     {% include "manage/snippets/product_list_picked.html" with title=title icon="bi-star" %}
                 </div>
             </div>

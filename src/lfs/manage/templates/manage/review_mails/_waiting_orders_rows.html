@@ -6,7 +6,7 @@ mails), followed by the loader of the next page (manage/snippets/load_more.html)
 <tr>
     <td><a href="{% url 'lfs_manage_order' order.id %}">{{ order.number|default:order.id }}</a></td>
     <td class="text-nowrap">{{ order.state_modified|date:"SHORT_DATETIME_FORMAT" }}</td>
-    <td class="text-nowrap">{% if order.rating_mail_due <= now %}<span class="text-success fw-semibold">{% trans "now" %}</span>{% else %}{{ order.rating_mail_due|date:"SHORT_DATETIME_FORMAT" }}{% endif %}</td>
+    <td class="text-nowrap">{% if order.rating_mail_due <= now %}<span class="text-success fw-semibold">{% translate "now" context "manage" %}</span>{% else %}{{ order.rating_mail_due|date:"SHORT_DATETIME_FORMAT" }}{% endif %}</td>
     <td>{{ order.customer_firstname }} {{ order.customer_lastname }}</td>
     <td><a href="mailto:{{ order.customer_email }}">{{ order.customer_email }}</a></td>
     <td class="text-end text-nowrap">{{ order.price|currency:request }}</td>

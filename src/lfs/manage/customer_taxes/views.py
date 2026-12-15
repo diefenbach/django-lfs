@@ -8,7 +8,7 @@ from django.db.models import Q
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 from django.views.generic import UpdateView, CreateView, DeleteView, RedirectView, TemplateView
 
 # lfs imports
@@ -118,7 +118,7 @@ class CustomerTaxDataView(PermissionRequiredMixin, CustomerTaxTabMixin, UpdateVi
     def form_valid(self, form):
         """Saves and shows success message."""
         response = super().form_valid(form)
-        messages.success(self.request, _("Customer tax has been saved."))
+        messages.success(self.request, pgettext_lazy("manage", "Customer tax has been saved."))
         return response
 
 
@@ -139,7 +139,7 @@ class CustomerTaxCriteriaView(PermissionRequiredMixin, CustomerTaxTabMixin, Temp
         customer_tax = self.get_customer_tax()
         customer_tax.save_criteria(request)
 
-        messages.success(self.request, _("Criteria have been saved."))
+        messages.success(self.request, pgettext_lazy("manage", "Criteria have been saved."))
 
         # Check if this is an HTMX request
         if request.headers.get("HX-Request"):
@@ -175,7 +175,7 @@ class CustomerTaxCreateView(HtmxRedirectMixin, PermissionRequiredMixin, CreateVi
         """Saves customer tax and redirects."""
         customer_tax = form.save()
 
-        messages.success(self.request, _("Customer tax has been created."))
+        messages.success(self.request, pgettext_lazy("manage", "Customer tax has been created."))
         return HttpResponseRedirect(reverse("lfs_manage_customer_tax", kwargs={"id": customer_tax.id}))
 
     def get_success_url(self):
@@ -201,7 +201,7 @@ class CustomerTaxDeleteView(DirectDeleteMixin, SuccessMessageMixin, PermissionRe
     model = CustomerTax
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
-    success_message = _("Customer tax has been deleted.")
+    success_message = pgettext_lazy("manage", "Customer tax has been deleted.")
 
     def get_success_url(self):
         return reverse("lfs_manage_customer_taxes")

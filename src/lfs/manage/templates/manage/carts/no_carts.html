@@ -11,12 +11,12 @@
                     <div class="mb-4">
                         <i class="bi bi-cart-x display-1 text-muted"></i>
                     </div>
-                    <h2 class="h4 mb-3">{% trans "No Carts Found" %}</h2>
+                    <h2 class="h4 mb-3">{% translate "No Carts Found" context "manage" %}</h2>
                     <p class="text-muted mb-4">
-                        {% trans "There are currently no carts in the system. Carts will appear here when customers add items to their shopping carts." %}
+                        {% translate "There are currently no carts in the system. Carts will appear here when customers add items to their shopping carts." context "manage" %}
                     </p>
                     <a href="{% url 'lfs_manage_shop' %}" class="btn btn-primary">
-                        <i class="bi bi-arrow-left me-1"></i>{% trans "Back to Management" %}
+                        <i class="bi bi-arrow-left me-1"></i>{% translate "Back to Management" context "manage" %}
                     </a>
                 </div>
             </div>

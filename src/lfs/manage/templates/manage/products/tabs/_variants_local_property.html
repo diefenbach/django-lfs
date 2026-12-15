@@ -6,27 +6,27 @@ which products.js replaces by "new-<n>", and an input for its name. The checkbox
 order of the rows.
 {% endcomment %}
 <div class="local-property border rounded mb-3" data-sort-item="local-property" data-removable data-property-key="{{ key }}"
-     {% if new %}data-new{% else %}data-remove-label="{% blocktrans with name=prop.name %}Property „{{ name }}“ and its options{% endblocktrans %}"{% endif %}>
+     {% if new %}data-new{% else %}data-remove-label="{% blocktranslate context "manage" with name=prop.name %}Property „{{ name }}“ and its options{% endblocktranslate %}"{% endif %}>
     <input type="checkbox" name="local_property" value="{{ key }}" checked hidden>
     {% if not new %}<input type="checkbox" name="remove_local_property" value="{{ key }}" hidden data-remove-mark>{% endif %}
     <div class="d-flex align-items-center gap-2 px-2 py-2 border-bottom">
         <button type="button" class="btn btn-sm btn-link text-body-secondary p-0" style="cursor: move;"
                 data-sort-handle="local-property"
-                title="{% trans 'Drag to move, or press Alt+Arrow up/down' %}"
-                aria-label="{% trans 'Move property (Alt+Arrow up/down)' %}">
+                title="{% translate 'Drag to move, or press Alt+Arrow up/down' context "manage" %}"
+                aria-label="{% translate 'Move property (Alt+Arrow up/down)' context "manage" %}">
             <i class="bi bi-grip-vertical" aria-hidden="true"></i>
         </button>
         {% if new %}
             <input type="text" class="form-control form-control-sm fw-semibold" style="max-width: 20rem;"
-                   name="new_property_name-{{ key }}" aria-label="{% trans 'Property name' %}" required>
-            <span class="badge text-bg-success">{% trans "New" %}</span>
+                   name="new_property_name-{{ key }}" aria-label="{% translate 'Property name' context "manage" %}" required>
+            <span class="badge text-bg-success">{% translate "New" context "manage" %}</span>
         {% else %}
             <span class="fw-semibold" data-removable-name>{{ prop.name }}</span>
-            <span class="badge text-bg-danger" data-removed-badge hidden>{% trans "Will be removed" %}</span>
+            <span class="badge text-bg-danger" data-removed-badge hidden>{% translate "Will be removed" context "manage" %}</span>
         {% endif %}
         <button type="button" class="btn btn-sm btn-link text-danger ms-auto" data-remove-toggle
-                title="{% trans 'Remove' %}" aria-label="{% trans 'Remove' %}"
-                data-label-undo="{% trans 'Undo' %}">
+                title="{% translate 'Remove' context "manage" %}" aria-label="{% translate 'Remove' context "manage" %}"
+                data-label-undo="{% translate 'Undo' context "manage" %}">
             <i class="bi bi-trash" aria-hidden="true"></i>
         </button>
     </div>
@@ -41,8 +41,8 @@ order of the rows.
     </table>
     <div class="input-group input-group-sm p-2 border-top">
         <input type="text" class="form-control" data-new-option-names
-               placeholder="{% trans 'Option names, separated by semicolons' %}"
-               aria-label="{% trans 'Option names, separated by semicolons' %}">
-        <button class="btn btn-outline-primary" type="button" data-add-option>{% trans 'Add option' %}</button>
+               placeholder="{% translate 'Option names, separated by semicolons' context "manage" %}"
+               aria-label="{% translate 'Option names, separated by semicolons' context "manage" %}">
+        <button class="btn btn-outline-primary" type="button" data-add-option>{% translate 'Add option' context "manage" %}</button>
     </div>
 </div>

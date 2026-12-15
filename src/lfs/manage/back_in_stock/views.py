@@ -6,7 +6,7 @@ from django.http import HttpRequest, HttpResponse
 from django.contrib.messages.views import SuccessMessageMixin
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 from django.views.generic import DeleteView, TemplateView, View
 
 from lfs.catalog.models import BackInStockSubscription
@@ -77,7 +77,7 @@ class BackInStockDeleteView(DirectDeleteMixin, SuccessMessageMixin, PermissionRe
 
     model = BackInStockSubscription
     permission_required = "core.manage_shop"
-    success_message = _("The notification has been deleted.")
+    success_message = pgettext_lazy("manage", "The notification has been deleted.")
 
     def get_success_url(self) -> str:
         """The list of subscriptions."""

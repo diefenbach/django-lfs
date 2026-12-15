@@ -9,7 +9,7 @@
                 <input type="search"
                         id="search-input"
                         class="form-control"
-                        placeholder="{% trans 'Search images...' %}"
+                        placeholder="{% translate 'Search images...' context "manage" %}"
                         name="q"
                         value="{{ query }}"
                         hx-get="{% url 'lfs_manage_images_list' %}"
@@ -19,14 +19,14 @@
                         hx-select-oob="#images-count"
                         hx-swap="outerHTML"
                         hx-push-url="true"
-                        aria-label="{% trans 'Search images' %}">
+                        aria-label="{% translate 'Search images' context "manage" %}">
             </div>
         </div>
         <div class="col-4">
             {% if query %}
                 <a href="{% url 'lfs_manage_images_list' %}" class="btn btn-outline-secondary">
                     <i class="bi bi-x-circle"></i>
-                    {% trans "Clear" %}
+                    {% translate "Clear" context "manage" %}
                 </a>
             {% endif %}
         </div>
@@ -38,14 +38,14 @@
             <div class="d-flex justify-content-between align-items-center">
                 <h2 class="h4 mb-0">
                     <i class="bi bi-images me-2"></i>
-                    {% trans 'Global Images' %}
+                    {% translate 'Global Images' context "manage" %}
                 </h2>
                 <div class="d-flex align-items-center">
                     <span id="images-count">{% include "manage/snippets/list_count.html" with count=images_page.paginator.count %}</span>
                     <i class="bi bi-question-circle text-muted ms-2" 
                        data-bs-toggle="popover" 
                        data-bs-placement="top" 
-                       data-bs-content="{% trans 'These are global images that can be used throughout your shop within the WYSIWYG editors.' %}"
+                       data-bs-content="{% translate 'These are global images that can be used throughout your shop within the WYSIWYG editors.' context "manage" %}"
                        data-bs-trigger="hover"
                        style="cursor: help; font-size: 1.25rem;"></i>
                 </div>
@@ -65,18 +65,18 @@
                             <div class="mb-3">
                                 <i class="bi bi-images display-1 text-muted"></i>
                             </div>
-                            <h4>{% trans "No images found" %}</h4>
+                            <h4>{% translate "No images found" context "manage" %}</h4>
                             <p class="text-muted">
                                 {% if query %}
-                                    {% trans "No images match your search criteria." %}
+                                    {% translate "No images match your search criteria." context "manage" %}
                                     <a href="{% url 'lfs_manage_images_list' %}" class="btn btn-outline-primary btn-sm ms-2">
-                                        {% trans "Show all images" %}
+                                        {% translate "Show all images" context "manage" %}
                                     </a>
                                 {% else %}
-                                    {% trans "There are no images yet. Upload some images to get started." %}
+                                    {% translate "There are no images yet. Upload some images to get started." context "manage" %}
                                     <a href="{% url 'lfs_manage_images_upload' %}" class="btn btn-primary btn-sm ms-2">
                                         <i class="bi bi-upload"></i>
-                                        {% trans "Upload Images" %}
+                                        {% translate "Upload Images" context "manage" %}
                                     </a>
                                 {% endif %}
                             </p>
@@ -95,7 +95,7 @@
                         class="btn btn-outline-secondary btn-sm toggle-all"
                         data-target="images">
                         <i class="bi bi-check-square"></i>
-                        {% trans "Toggle all" %}
+                        {% translate "Toggle all" context "manage" %}
                     </button>
                     <button 
                         type="button" 
@@ -107,10 +107,10 @@
                         hx-include="[name='images']:checked"
                         disabled>
                         <i class="bi bi-trash"></i>
-                        {% trans 'Delete selected' %}
+                        {% translate 'Delete selected' context "manage" %}
                     </button>
                     <span class="text-muted small">
-                        <span id="selected-count">0</span> {% trans "selected" %}
+                        <span id="selected-count">0</span> {% translate "selected" context "manage" %}
                     </span>
                 </div>
             </form>

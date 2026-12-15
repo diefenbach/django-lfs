@@ -20,7 +20,7 @@
             <a href="{% url 'lfs_manage_order' order.id %}" 
                 class="btn btn-outline-primary btn-sm" 
                 onclick="event.stopPropagation();"
-                title="{% trans 'View Order' %}">
+                title="{% translate 'View Order' context "manage" %}">
                 <i class="bi bi-eye"></i>
             </a>
         </div>

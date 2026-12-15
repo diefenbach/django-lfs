@@ -9,10 +9,10 @@
             <table class="table table-sm table-hover mb-0">
                 <thead>
                     <tr>
-                        <th>{% trans 'Order number' %}</th>
-                        <th>{% trans 'Created' %}</th>
-                        <th class="text-end">{% trans 'Total' %}</th>
-                        <th class="text-end ps-4">{% trans 'State' %}</th>
+                        <th>{% translate 'Order number' context "manage" %}</th>
+                        <th>{% translate 'Created' context "manage" %}</th>
+                        <th class="text-end">{% translate 'Total' context "manage" %}</th>
+                        <th class="text-end ps-4">{% translate 'State' context "manage" %}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -30,10 +30,10 @@
             </table>
         </div>
         {% else %}
-        <p class="text-muted mb-0">{% trans 'No orders yet.' %}</p>
+        <p class="text-muted mb-0">{% translate 'No orders yet.' context "manage" %}</p>
         {% endif %}
     </div>
     <div class="card-footer text-end">
-        <a class="btn btn-outline-primary btn-sm" href="{% url 'lfs_manage_orders' %}">{% trans 'Show orders' %}</a>
+        <a class="btn btn-outline-primary btn-sm" href="{% url 'lfs_manage_orders' %}">{% translate 'Show orders' context "manage" %}</a>
     </div>
 </section>

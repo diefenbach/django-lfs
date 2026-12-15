@@ -20,8 +20,7 @@ from django.shortcuts import redirect, render
 from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils.functional import Promise
-from django.utils.translation import gettext
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import gettext, pgettext_lazy
 from django.views.generic import View
 
 import portlets.utils
@@ -342,7 +341,7 @@ class SavePortletsView(PermissionRequiredMixin, View):
             for slot_id in blocked:
                 PortletBlocking.objects.get_or_create(slot=slots[slot_id], content_type=object_ct, content_id=obj.id)
 
-        messages.success(request, _("Portlets have been saved."))
+        messages.success(request, pgettext_lazy("manage", "Portlets have been saved."))
         return redirect(get_portlet_management_url(obj))
 
 

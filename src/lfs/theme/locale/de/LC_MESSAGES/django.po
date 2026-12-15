@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 08:18+0100\n"
+"POT-Creation-Date: 2026-12-15 21:24+0100\n"
 "PO-Revision-Date: 2011-03-30 09:35+0100\n"
 "Last-Translator: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -28,6 +28,14 @@ msgstr "Die Seite die Sie angefordert haben existiert leider nicht."
 #: theme/templates/500.html:7
 msgid "An error has occured. Please try again in a minute."
 msgstr "Ein Fehler ist aufgetreten. Bitte versuchen Sie es später noch einmal."
+
+#: theme/templates/lfs/base.html:33
+#, fuzzy
+#| msgid "The notification could not be confirmed. Please try again."
+msgid "The request failed. Please try again."
+msgstr ""
+"Die Benachrichtigung konnte nicht bestätigt werden. Bitte versuchen Sie es "
+"noch einmal."
 
 #: theme/templates/lfs/base.html:40
 msgid "Skip to content"
@@ -291,7 +299,7 @@ msgstr "Noch einmal versuchen"
 #: theme/templates/lfs/catalog/back_in_stock/confirmed.html:13
 #: theme/templates/lfs/catalog/back_in_stock/unsubscribed.html:11
 #: theme/templates/reviews/already_rated.html:13
-#: theme/templates/reviews/review_form.html:60
+#: theme/templates/reviews/review_form.html:61
 #: theme/templates/reviews/thank_you.html:27
 msgid "Back to the product"
 msgstr "Zurück zum Produkt"
@@ -432,7 +440,7 @@ msgstr "Erste Seite"
 #: theme/templates/pagination/pagination.html:5
 #: theme/templates/pagination/pagination.html:7
 msgid "Previous page"
-msgstr "Vorhergende Seite"
+msgstr "Vorherige Seite"
 
 #: theme/templates/lfs/catalog/categories/product/products_navigation.html:46
 #: theme/templates/pagination/pagination.html:21
@@ -863,7 +871,7 @@ msgid "Please leave us a message. We will answer as soon as possible."
 msgstr "Bitte senden Sie uns eine Nachricht. Wir werden in Kürze antworten."
 
 #: theme/templates/lfs/contact/contact_form.html:41
-#: theme/templates/reviews/review_form.html:62
+#: theme/templates/reviews/review_form.html:63
 msgid "Send"
 msgstr "Absenden"
 
@@ -1677,7 +1685,7 @@ msgid "DATE_FORMAT"
 msgstr "DATE_FORMAT"
 
 #: theme/templates/lfs_theme/star_rating.html:2
-#: theme/templates/reviews/review_form.html:33
+#: theme/templates/reviews/review_form.html:34
 #, python-format
 msgid "%(score)s of 5 stars"
 msgstr "%(score)s von 5 Sternen"
@@ -1801,45 +1809,45 @@ msgstr "Bewertung"
 msgid "You have already rated this product."
 msgstr "Sie haben dieses Produkt bereits bewertet."
 
-#: theme/templates/reviews/review_form.html:8
+#: theme/templates/reviews/review_form.html:9
 msgid "Add Review"
 msgstr "Bewertung hinzufügen"
 
-#: theme/templates/reviews/review_form.html:12
+#: theme/templates/reviews/review_form.html:13
 #, python-format
 msgid "Add review for %(name)s"
 msgstr "Bewertung für %(name)s schreiben"
 
-#: theme/templates/reviews/review_form.html:39
+#: theme/templates/reviews/review_form.html:40
 msgid "Please choose a score."
 msgstr "Bitte eine Wertung wählen."
 
-#: theme/templates/reviews/review_form.html:62
-#: theme/templates/reviews/review_preview.html:9
+#: theme/templates/reviews/review_form.html:63
+#: theme/templates/reviews/review_preview.html:10
 msgid "Preview"
 msgstr "Vorschau"
 
-#: theme/templates/reviews/review_preview.html:15
+#: theme/templates/reviews/review_preview.html:16
 msgid "Your name"
 msgstr "Ihr Name"
 
-#: theme/templates/reviews/review_preview.html:21
+#: theme/templates/reviews/review_preview.html:22
 msgid "Your email"
 msgstr "Ihre E-Mail"
 
-#: theme/templates/reviews/review_preview.html:27
+#: theme/templates/reviews/review_preview.html:28
 msgid "Your score"
 msgstr "Ihre Bewertung"
 
-#: theme/templates/reviews/review_preview.html:33
+#: theme/templates/reviews/review_preview.html:34
 msgid "Your comment"
 msgstr "Ihr Kommentar"
 
-#: theme/templates/reviews/review_preview.html:63
+#: theme/templates/reviews/review_preview.html:64
 msgid "Edit"
 msgstr "Bearbeiten"
 
-#: theme/templates/reviews/review_preview.html:64
+#: theme/templates/reviews/review_preview.html:65
 msgid "Submit"
 msgstr "Absenden"
 

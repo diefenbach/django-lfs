@@ -8,7 +8,7 @@ from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
 from django.shortcuts import render
 from django.urls import reverse
 from django.utils import timezone
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 from django.views.generic.base import TemplateView, View
 from reviews.models import Review
 
@@ -97,17 +97,17 @@ class RatingMailSendView(PermissionRequiredMixin, View):
         sent_orders, failed = service.send_rating_mails_batch(due_orders, is_test=is_test, include_bcc=include_bcc)
 
         if is_test and failed:
-            message = _("Test mails sent to shop notification emails. {failed} could not be sent.").format(
-                failed=failed
-            )
+            message = pgettext_lazy(
+                "manage", "Test mails sent to shop notification emails. {failed} could not be sent."
+            ).format(failed=failed)
         elif is_test:
-            message = _("Test mails sent to shop notification emails.")
+            message = pgettext_lazy("manage", "Test mails sent to shop notification emails.")
         elif failed:
-            message = _("Rating mails sent to {sent} customers. {failed} could not be sent and stay due.").format(
-                sent=len(sent_orders), failed=failed
-            )
+            message = pgettext_lazy(
+                "manage", "Rating mails sent to {sent} customers. {failed} could not be sent and stay due."
+            ).format(sent=len(sent_orders), failed=failed)
         else:
-            message = _("Rating mails sent to {} customers.").format(len(sent_orders))
+            message = pgettext_lazy("manage", "Rating mails sent to {} customers.").format(len(sent_orders))
 
         if request.headers.get("HX-Request") == "true":
             # In place: the result, the list of the orders still due and the button with their number.

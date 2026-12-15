@@ -1,37 +1,37 @@
 {% load i18n lfs_tags %}
 
 <h5 id="modal-title-lg" class="modal-title" hx-swap-oob="true">
-    {% trans 'Delete Cart' %}
+    {% translate 'Delete Cart' context "manage" %}
 </h5>
 
 <div class="alert alert-danger">
     <i class="bi bi-exclamation-triangle me-2"></i>
-    {% trans 'Are you sure you want to delete this cart?' %}
+    {% translate 'Are you sure you want to delete this cart?' context "manage" %}
 </div>
 
 <div class="card mb-3">
     <div class="card-body">
-        <h6 class="card-title">{% trans "Cart Details" %}</h6>
+        <h6 class="card-title">{% translate "Cart Details" context "manage" %}</h6>
         <dl class="row mb-0">
-            <dt class="col-sm-4">{% trans "ID" %}:</dt>
+            <dt class="col-sm-4">{% translate "ID" context "manage" %}:</dt>
             <dd class="col-sm-8">#{{ cart.id }}</dd>
             
-            <dt class="col-sm-4">{% trans "User" %}:</dt>
+            <dt class="col-sm-4">{% translate "User" context "manage" %}:</dt>
             <dd class="col-sm-8">
                 {% if cart.user %}
                     {{ cart.user.get_full_name|default:cart.user.username }}
                 {% else %}
-                    {% trans "Anonymous" %}
+                    {% translate "Anonymous" context "manage" %}
                 {% endif %}
             </dd>
             
-            <dt class="col-sm-4">{% trans "Items" %}:</dt>
+            <dt class="col-sm-4">{% translate "Items" context "manage" %}:</dt>
             <dd class="col-sm-8">{{ cart.get_amount_of_items|floatformat }}</dd>
             
-            <dt class="col-sm-4">{% trans "Total" %}:</dt>
+            <dt class="col-sm-4">{% translate "Total" context "manage" %}:</dt>
             <dd class="col-sm-8">{{ cart_total|currency:request }}</dd>
             
-            <dt class="col-sm-4">{% trans "Created" %}:</dt>
+            <dt class="col-sm-4">{% translate "Created" context "manage" %}:</dt>
             <dd class="col-sm-8">{{ cart.creation_date|date:"SHORT_DATETIME_FORMAT" }}</dd>
         </dl>
     </div>
@@ -39,17 +39,17 @@
 
 <div class="alert alert-warning">
     <i class="bi bi-info-circle me-2"></i>
-    {% trans "This action cannot be undone. All cart items will be permanently deleted." %}
+    {% translate "This action cannot be undone. All cart items will be permanently deleted." context "manage" %}
 </div>
 
 <div class="d-flex justify-content-start gap-2">
     <form method="post" action="{% url 'lfs_manage_delete_cart' cart.id %}" class="d-inline">
         {% csrf_token %}
         <button type="submit" class="btn btn-danger">
-            <i class="bi bi-trash me-1"></i>{% trans 'Delete Cart' %}
+            <i class="bi bi-trash me-1"></i>{% translate 'Delete Cart' context "manage" %}
         </button>
     </form>
     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-        {% trans 'Cancel' %}
+        {% translate 'Cancel' context "manage" %}
     </button>
 </div>

@@ -8,7 +8,7 @@ from django.http import Http404
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
 from django.utils import timezone
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 from django.views.generic import FormView, RedirectView, TemplateView
 
 from lfs.customer.models import Customer
@@ -221,12 +221,12 @@ class ApplyCustomerFiltersView(PermissionRequiredMixin, FormView):
 
         self.request.session["customer-filters"] = customer_filters
 
-        messages.success(self.request, _("Customer filters have been updated."))
+        messages.success(self.request, pgettext_lazy("manage", "Customer filters have been updated."))
         return super().form_valid(form)
 
     def form_invalid(self, form):
         """Handle invalid form data by redirecting with error message."""
-        messages.error(self.request, _("Invalid filter data provided. Please check your input."))
+        messages.error(self.request, pgettext_lazy("manage", "Invalid filter data provided. Please check your input."))
         return super().form_valid(form)
 
 
@@ -240,7 +240,7 @@ class ResetCustomerFiltersView(PermissionRequiredMixin, RedirectView):
         if "customer-filters" in self.request.session:
             del self.request.session["customer-filters"]
 
-        messages.success(self.request, _("Customer filters have been reset."))
+        messages.success(self.request, pgettext_lazy("manage", "Customer filters have been reset."))
 
         # Redirect back to where we came from
         customer_id = self.request.GET.get("customer_id")
@@ -295,17 +295,17 @@ class ApplyPredefinedCustomerFilterView(PermissionRequiredMixin, RedirectView):
         if filter_type == "today":
             # Start of today
             start_date = now.replace(hour=0, minute=0, second=0, microsecond=0)
-            filter_name = _("Today")
+            filter_name = pgettext_lazy("manage", "Today")
         elif filter_type == "week":
             # Last 7 days including today
             start_date = (now - timedelta(days=6)).replace(hour=0, minute=0, second=0, microsecond=0)
-            filter_name = _("Last 7 Days")
+            filter_name = pgettext_lazy("manage", "Last 7 Days")
         elif filter_type == "month":
             # Start of current month
             start_date = now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
-            filter_name = _("This Month")
+            filter_name = pgettext_lazy("manage", "This Month")
         else:
-            messages.error(self.request, _("Invalid filter type."))
+            messages.error(self.request, pgettext_lazy("manage", "Invalid filter type."))
             return (
                 reverse("lfs_manage_customer", kwargs={"customer_id": customer_id})
                 if customer_id
@@ -321,7 +321,9 @@ class ApplyPredefinedCustomerFilterView(PermissionRequiredMixin, RedirectView):
             del customer_filters["end"]
         self.request.session["customer-filters"] = customer_filters
 
-        messages.success(self.request, _("Filter applied: %(filter_name)s") % {"filter_name": filter_name})
+        messages.success(
+            self.request, pgettext_lazy("manage", "Filter applied: %(filter_name)s") % {"filter_name": filter_name}
+        )
 
         if customer_id:
             return reverse("lfs_manage_customer", kwargs={"customer_id": customer_id})

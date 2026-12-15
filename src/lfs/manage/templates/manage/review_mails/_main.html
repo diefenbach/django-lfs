@@ -4,7 +4,7 @@ for a rating mail. Also the answer to the send form's htmx request (_sent.html).
 {% if display_orders_sent %}
     <div class="card shadow mb-4">
         <div class="card-header bg-primary-subtle">
-            <h2 class="h4 mb-0"><i class="bi bi-send-check me-2"></i>{% trans "Rating mails sent" %}</h2>
+            <h2 class="h4 mb-0"><i class="bi bi-send-check me-2"></i>{% translate "Rating mails sent" context "manage" %}</h2>
         </div>
         <div class="card-body">
             {% if sent_message %}<p{% if sent_warning %} class="alert alert-warning"{% endif %}>{{ sent_message }}</p>{% endif %}
@@ -13,13 +13,13 @@ for a rating mail. Also the answer to the send form's htmx request (_sent.html).
             <table class="table table-striped table-hover">
                 <thead class="table-dark">
                     <tr>
-                        <th scope="col">{% trans "Order number" %}</th>
-                        <th scope="col">{% trans "Name" %}</th>
-                        <th scope="col">{% trans "E-Mail" %}</th>
-                        <th scope="col">{% trans "Date" %}</th>
-                        <th scope="col">{% trans "Last change of state" %}</th>
-                        <th scope="col" class="text-end">{% trans "Price" %}</th>
-                        <th scope="col" class="text-center">{% trans "View" %}</th>
+                        <th scope="col">{% translate "Order number" context "manage" %}</th>
+                        <th scope="col">{% translate "Name" context "manage" %}</th>
+                        <th scope="col">{% translate "E-Mail" context "manage" %}</th>
+                        <th scope="col">{% translate "Date" context "manage" %}</th>
+                        <th scope="col">{% translate "Last change of state" context "manage" %}</th>
+                        <th scope="col" class="text-end">{% translate "Price" context "manage" %}</th>
+                        <th scope="col" class="text-center">{% translate "View" context "manage" %}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -48,7 +48,7 @@ for a rating mail. Also the answer to the send form's htmx request (_sent.html).
                             <td class="text-center">
                                 <a href="{% url 'lfs_manage_order' order.id %}" 
                                     class="btn btn-sm btn-outline-primary"
-                                    title="{% trans 'View order' %}">
+                                    title="{% translate 'View order' context "manage" %}">
                                     <i class="bi bi-eye"></i>
                                 </a>
                             </td>
@@ -60,7 +60,7 @@ for a rating mail. Also the answer to the send form's htmx request (_sent.html).
     {% else %}
         <div class="alert alert-light text-center">
             <i class="bi bi-inbox me-2"></i>
-            {% trans "No e-mails have been sent" %}
+            {% translate "No e-mails have been sent" context "manage" %}
         </div>
     {% endif %}
     </div>
@@ -68,10 +68,10 @@ for a rating mail. Also the answer to the send form's htmx request (_sent.html).
 {% endif %}
 <ul class="nav nav-tabs" role="tablist">
     <li class="nav-item" role="presentation">
-        <a class="nav-link{% if tab != 'sent' %} active{% endif %}" href="{% url 'lfs_manage_rating_mails' %}" role="tab" aria-selected="{% if tab != 'sent' %}true{% else %}false{% endif %}">{% trans "Waiting" %}</a>
+        <a class="nav-link{% if tab != 'sent' %} active{% endif %}" href="{% url 'lfs_manage_rating_mails' %}" role="tab" aria-selected="{% if tab != 'sent' %}true{% else %}false{% endif %}">{% translate "Waiting" context "manage" %}</a>
     </li>
     <li class="nav-item" role="presentation">
-        <a class="nav-link{% if tab == 'sent' %} active{% endif %}" href="{% url 'lfs_manage_rating_mails' %}?tab=sent" role="tab" aria-selected="{% if tab == 'sent' %}true{% else %}false{% endif %}">{% trans "Sent" %}</a>
+        <a class="nav-link{% if tab == 'sent' %} active{% endif %}" href="{% url 'lfs_manage_rating_mails' %}?tab=sent" role="tab" aria-selected="{% if tab == 'sent' %}true{% else %}false{% endif %}">{% translate "Sent" context "manage" %}</a>
     </li>
 </ul>
 {% if tab == 'sent' %}
@@ -79,7 +79,7 @@ for a rating mail. Also the answer to the send form's htmx request (_sent.html).
     <div class="card-header bg-primary-subtle rounded-0">
         <div class="d-flex justify-content-between align-items-center">
             <h2 class="h4 mb-0">
-                <i class="bi bi-send-check me-2"></i>{% trans "Sent rating mails" %}
+                <i class="bi bi-send-check me-2"></i>{% translate "Sent rating mails" context "manage" %}
             </h2>
             {% include "manage/snippets/list_count.html" with count=page.paginator.count %}
         </div>
@@ -90,13 +90,13 @@ for a rating mail. Also the answer to the send form's htmx request (_sent.html).
                 <table class="table table-striped table-hover mb-0">
                     <thead>
                         <tr>
-                            <th>{% trans "Sent at" %}</th>
-                            <th>{% trans "Order number" %}</th>
-                            <th>{% trans "Order date" %}</th>
-                            <th>{% trans "Customer" %}</th>
-                            <th>{% trans "E-mail" %}</th>
-                            <th class="text-end">{% trans "Total" %}</th>
-                            <th class="text-center">{% trans "Review" %}</th>
+                            <th>{% translate "Sent at" context "manage" %}</th>
+                            <th>{% translate "Order number" context "manage" %}</th>
+                            <th>{% translate "Order date" context "manage" %}</th>
+                            <th>{% translate "Customer" context "manage" %}</th>
+                            <th>{% translate "E-mail" context "manage" %}</th>
+                            <th class="text-end">{% translate "Total" context "manage" %}</th>
+                            <th class="text-center">{% translate "Review" context "manage" %}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -108,7 +108,7 @@ for a rating mail. Also the answer to the send form's htmx request (_sent.html).
     {% else %}
         <div class="card-body text-center py-5">
             <i class="bi bi-envelope display-1 text-muted"></i>
-            <h3 class="h4 mt-3">{% trans "No rating mails have been sent yet" %}</h3>
+            <h3 class="h4 mt-3">{% translate "No rating mails have been sent yet" context "manage" %}</h3>
         </div>
     {% endif %}
 </div>
@@ -117,7 +117,7 @@ for a rating mail. Also the answer to the send form's htmx request (_sent.html).
     <div class="card-header bg-primary-subtle rounded-0">
         <div class="d-flex justify-content-between align-items-center">
             <h2 class="h4 mb-0">
-                <i class="bi bi-envelope-check me-2"></i>{% trans "Waiting orders" %}
+                <i class="bi bi-envelope-check me-2"></i>{% translate "Waiting orders" context "manage" %}
             </h2>
             {% include "manage/snippets/list_count.html" with count=page.paginator.count %}
         </div>
@@ -128,12 +128,12 @@ for a rating mail. Also the answer to the send form's htmx request (_sent.html).
                 <table class="table table-striped table-hover mb-0">
                     <thead>
                         <tr>
-                            <th>{% trans "Order number" %}</th>
-                            <th>{% trans "State changed" %}</th>
-                            <th>{% trans "Due on" %}</th>
-                            <th>{% trans "Customer" %}</th>
-                            <th>{% trans "E-mail" %}</th>
-                            <th class="text-end">{% trans "Total" %}</th>
+                            <th>{% translate "Order number" context "manage" %}</th>
+                            <th>{% translate "State changed" context "manage" %}</th>
+                            <th>{% translate "Due on" context "manage" %}</th>
+                            <th>{% translate "Customer" context "manage" %}</th>
+                            <th>{% translate "E-mail" context "manage" %}</th>
+                            <th class="text-end">{% translate "Total" context "manage" %}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -145,8 +145,8 @@ for a rating mail. Also the answer to the send form's htmx request (_sent.html).
     {% else %}
         <div class="card-body text-center py-5">
             <i class="bi bi-envelope-slash display-1 text-muted"></i>
-            <h3 class="h4 mt-3">{% trans "No orders for rating mails" %}</h3>
-            <p class="text-muted mb-0">{% trans "Orders in the states chosen for rating mails appear here until their rating mail is sent." %}</p>
+            <h3 class="h4 mt-3">{% translate "No orders for rating mails" context "manage" %}</h3>
+            <p class="text-muted mb-0">{% translate "Orders in the states chosen for rating mails appear here until their rating mail is sent." context "manage" %}</p>
         </div>
     {% endif %}
 </div>

@@ -13,7 +13,7 @@ pill's form, so that filtering is no change to save.
             <input type="search"
                    id="offered-products-search"
                    class="form-control"
-                   placeholder="{% trans 'Search Products' %}"
+                   placeholder="{% translate 'Search Products' context "manage" %}"
                    name="filter"
                    value="{{ filter }}"
                    hx-get="{{ request.path }}"
@@ -23,7 +23,7 @@ pill's form, so that filtering is no change to save.
                    hx-swap="outerHTML"
                    hx-include="#product-filters"
                    hx-push-url="true"
-                   aria-label="{% trans 'Search products' %}">
+                   aria-label="{% translate 'Search products' context "manage" %}">
         </div>
     </div>
     <div class="col">
@@ -37,8 +37,8 @@ pill's form, so that filtering is no change to save.
                 hx-trigger="change"
                 hx-include="#product-filters"
                 hx-push-url="true">
-            <option value="All">{% trans "All Categories" %}</option>
-            <option value="None" {% if category_filter == "None" %}selected{% endif %}>{% trans "No Category" %}</option>
+            <option value="All">{% translate "All Categories" context "manage" %}</option>
+            <option value="None" {% if category_filter == "None" %}selected{% endif %}>{% translate "No Category" context "manage" %}</option>
             {% for category in categories %}
                 <option value="{{ category.id }}" data-path="{{ category.path }}"{% if category_filter == category.id|stringformat:"s" %} selected{% endif %}>{{ category.name }}</option>
             {% endfor %}
@@ -61,7 +61,7 @@ pill's form, so that filtering is no change to save.
                    hx-trigger="change"
                    hx-include="#product-filters"
                    hx-push-url="true">
-            <label class="form-check-label" for="only-active-filter">{% trans "Only active products" %}</label>
+            <label class="form-check-label" for="only-active-filter">{% translate "Only active products" context "manage" %}</label>
         </div>
     </div>
 </div>

@@ -1,7 +1,7 @@
 {% extends "manage/base.html" %}
 {% load i18n %}
 
-{% block title %}{% trans "No Shipping Methods" %}{% endblock %}
+{% block title %}{% translate "No Shipping Methods" context "manage" %}{% endblock %}
 {% block section %}no-shipping-mehods{% endblock %}
 {% block help_link %}user/management/shop/shipping_methods.html{% endblock %}
 {% block left-slot-wrapper %}{% endblock %}
@@ -12,15 +12,15 @@
             <div class="mb-4">
                 <i class="bi bi-truck display-1 text-muted"></i>
             </div>
-            <h2 class="h4 mb-3">{% trans "Shipping Methods" %}</h2>
-            <p class="text-muted mb-4">{% trans "There are no shipping methods yet." %}</p>
+            <h2 class="h4 mb-3">{% translate "Shipping Methods" context "manage" %}</h2>
+            <p class="text-muted mb-4">{% translate "There are no shipping methods yet." context "manage" %}</p>
             <button type="button" class="btn btn-primary"
                 hx-get="{% url 'lfs_manage_add_shipping_method' %}"
                 hx-target="#modal-body-lg"
                 hx-trigger="click"
                 hx-swap="innerHTML">
                 <i class="bi bi-plus-circle"></i>
-                {% trans "Add Shipping Method" %}
+                {% translate "Add Shipping Method" context "manage" %}
             </button>
         </div>
     </div>

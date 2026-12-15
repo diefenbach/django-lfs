@@ -14,7 +14,7 @@ removing deletes the products' values for them in this group.
                         <span class="input-group-text bg-body"><i class="bi bi-search"></i></span>
                         <input type="search"
                                class="form-control"
-                               placeholder="{% trans 'Search properties...' %}"
+                               placeholder="{% translate 'Search properties...' context "manage" %}"
                                name="filter"
                                value="{{ filter }}"
                                hx-get="{{ request.path }}"
@@ -24,7 +24,7 @@ removing deletes the products' values for them in this group.
                                hx-swap="outerHTML"
                                hx-include="#property-filters"
                                hx-push-url="true"
-                               aria-label="{% trans 'Search properties' %}">
+                               aria-label="{% translate 'Search properties' context "manage" %}">
                     </div>
                 </div>
                 <div class="col">
@@ -37,8 +37,8 @@ removing deletes the products' values for them in this group.
                             hx-trigger="change"
                             hx-include="#property-filters"
                             hx-push-url="true"
-                            aria-label="{% trans 'Property Type' %}">
-                        <option value="All">{% trans "All Types" %}</option>
+                            aria-label="{% translate 'Property Type' context "manage" %}">
+                        <option value="All">{% translate "All Types" context "manage" %}</option>
                         {% for value, label in type_choices %}
                             <option value="{{ value }}"{% if type_filter == value|stringformat:"s" %} selected{% endif %}>{{ label }}</option>
                         {% endfor %}
@@ -57,16 +57,16 @@ removing deletes the products' values for them in this group.
             <div class="col-6">
                 <div id="offered-products" class="card shadow product-list-card">
                     <div class="card-header bg-primary-subtle">
-                        <h2 class="h4 mb-0"><i class="bi bi-tags me-2"></i>{% trans 'Properties' %}</h2>
+                        <h2 class="h4 mb-0"><i class="bi bi-tags me-2"></i>{% translate 'Properties' context "manage" %}</h2>
                     </div>
                     <div class="card-body overflow-y-auto">
                         <div class="table-responsive">
                             <table class="table table-sm table-hover">
                                 <thead>
                                     <tr>
-                                        <th style="width: 1px;"><span class="visually-hidden">{% trans 'Sort' %}</span></th>
-                                        <th>{% trans 'Name' %}</th>
-                                        <th class="small">{% trans 'Type' %}</th>
+                                        <th style="width: 1px;"><span class="visually-hidden">{% translate 'Sort' context "manage" %}</span></th>
+                                        <th>{% translate 'Name' context "manage" %}</th>
+                                        <th class="small">{% translate 'Type' context "manage" %}</th>
                                     </tr>
                                 </thead>
                                 <tbody id="products-table" data-unordered style="user-select: none;">
@@ -74,7 +74,7 @@ removing deletes the products' values for them in this group.
                                         {% include "manage/property_groups/tabs/_property_row.html" with stored=False %}
                                     {% empty %}
                                         <tr class="no-products">
-                                            <td colspan="3" class="text-center text-muted py-4">{% trans "No properties found." %}</td>
+                                            <td colspan="3" class="text-center text-muted py-4">{% translate "No properties found." context "manage" %}</td>
                                         </tr>
                                     {% endfor %}
                                     {% if page and page.has_next %}
@@ -84,7 +84,7 @@ removing deletes the products' values for them in this group.
                                             hx-select="#products-table > tr"
                                             hx-target="this"
                                             hx-swap="outerHTML">
-                                            <td colspan="3" class="text-center text-muted small py-2">{% trans "Loading..." %}</td>
+                                            <td colspan="3" class="text-center text-muted small py-2">{% translate "Loading..." context "manage" %}</td>
                                         </tr>
                                     {% endif %}
                                 </tbody>
@@ -96,16 +96,16 @@ removing deletes the products' values for them in this group.
             <div class="col-6">
                 <div id="picked-products" class="card shadow product-list-card">
                     <div class="card-header bg-primary-subtle">
-                        <h2 class="h4 mb-0"><i class="bi bi-check-circle me-2"></i>{% trans 'Properties of this property group' %}</h2>
+                        <h2 class="h4 mb-0"><i class="bi bi-check-circle me-2"></i>{% translate 'Properties of this property group' context "manage" %}</h2>
                     </div>
                     <div class="card-body overflow-y-auto">
                         <div class="table-responsive">
                             <table class="table table-sm table-hover">
                                 <thead>
                                     <tr>
-                                        <th style="width: 1px;"><span class="visually-hidden">{% trans 'Sort' %}</span></th>
-                                        <th>{% trans 'Name' %}</th>
-                                        <th class="small">{% trans 'Type' %}</th>
+                                        <th style="width: 1px;"><span class="visually-hidden">{% translate 'Sort' context "manage" %}</span></th>
+                                        <th>{% translate 'Name' context "manage" %}</th>
+                                        <th class="small">{% translate 'Type' context "manage" %}</th>
                                     </tr>
                                 </thead>
                                 <tbody id="sortable-table" style="user-select: none;">

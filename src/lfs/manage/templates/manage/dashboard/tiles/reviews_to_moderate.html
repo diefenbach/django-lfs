@@ -10,7 +10,7 @@
         <form method="post" action="{% url 'lfs_apply_review_filters_list' %}">
             {% csrf_token %}
             <input type="hidden" name="active" value="0">
-            <button type="submit" class="btn btn-outline-primary btn-sm">{% trans 'Show inactive reviews' %}</button>
+            <button type="submit" class="btn btn-outline-primary btn-sm">{% translate 'Show inactive reviews' context "manage" %}</button>
         </form>
     </div>
 </section>

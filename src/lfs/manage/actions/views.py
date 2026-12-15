@@ -6,7 +6,7 @@ from django.contrib.messages.views import SuccessMessageMixin
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
 from django.urls import reverse, reverse_lazy
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 from django.views.generic.base import TemplateView
 from django.views.generic.edit import UpdateView, DeleteView, CreateView
 from django.views.generic import RedirectView
@@ -79,7 +79,7 @@ class ActionUpdateView(PermissionRequiredMixin, UpdateView):
         response = super().form_valid(form)
         _update_positions()
 
-        messages.success(self.request, _("Action has been saved."))
+        messages.success(self.request, pgettext_lazy("manage", "Action has been saved."))
 
         return response
 
@@ -122,7 +122,7 @@ class ActionCreateView(HtmxRedirectMixin, PermissionRequiredMixin, CreateView):
         response = super().form_valid(form)
         _update_positions()
 
-        messages.success(self.request, _("Action has been added."))
+        messages.success(self.request, pgettext_lazy("manage", "Action has been added."))
 
         return response
 
@@ -144,7 +144,7 @@ class ActionDeleteView(DirectDeleteMixin, SuccessMessageMixin, PermissionRequire
 
     model = Action
     permission_required = "core.manage_shop"
-    success_message = _("Action has been deleted.")
+    success_message = pgettext_lazy("manage", "Action has been deleted.")
 
     def get_success_url(self):
         """Return the URL to redirect to after successful deletion."""

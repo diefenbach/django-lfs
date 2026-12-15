@@ -10,7 +10,7 @@ from django.forms import Form
 from django.http import HttpRequest, HttpResponse, HttpResponseBadRequest, HttpResponseRedirect, QueryDict
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 from django.views.generic import UpdateView, CreateView, DeleteView, RedirectView, TemplateView
 
 from lfs.caching.listeners import invalidate_cache_group_id
@@ -184,7 +184,7 @@ class PropertyDataView(PermissionRequiredMixin, PropertyNavigationMixin, UpdateV
         invalidate_cache_group_id("global-properties-version")
 
         self._update_property_positions()
-        messages.success(self.request, _("Property has been saved."))
+        messages.success(self.request, pgettext_lazy("manage", "Property has been saved."))
         return response
 
     def _update_property_positions(self):
@@ -201,7 +201,7 @@ class PropertyCreateView(HtmxRedirectMixin, SuccessMessageMixin, PermissionRequi
     form_class = PropertyAddForm
     template_name = "manage/properties/add_property.html"
     permission_required = "core.manage_shop"
-    success_message = _("Property has been created.")
+    success_message = pgettext_lazy("manage", "Property has been created.")
 
     def get_success_url(self):
         return reverse("lfs_manage_property", kwargs={"id": self.object.id})
@@ -240,7 +240,7 @@ class PropertyDeleteView(DirectDeleteMixin, SuccessMessageMixin, PermissionRequi
     model = Property
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
-    success_message = _("Property has been deleted.")
+    success_message = pgettext_lazy("manage", "Property has been deleted.")
 
     def get_success_url(self):
         return reverse("lfs_manage_properties")
@@ -307,7 +307,7 @@ def _price(value: str) -> float:
     try:
         return abs(atof(value)) if value.strip() else 0.0
     except (TypeError, ValueError):
-        raise OptionsError(_("The price of an option must be a number.")) from None
+        raise OptionsError(pgettext_lazy("manage", "The price of an option must be a number.")) from None
 
 
 def _save_options(prop: Property, data: QueryDict) -> None:
@@ -320,13 +320,13 @@ def _save_options(prop: Property, data: QueryDict) -> None:
     options = {option.pk: option for option in prop.options.all()}
     removed_values = data.getlist("remove_option")
     if not all(value.isdigit() and int(value) in options for value in removed_values):
-        raise OptionsError(_("Unknown option."))
+        raise OptionsError(pgettext_lazy("manage", "Unknown option."))
     removed = [int(value) for value in removed_values]
     new_names, new_prices = data.getlist("new_option_name"), data.getlist("new_option_price")
     if len(new_names) != len(new_prices):
-        raise OptionsError(_("Unknown option."))
+        raise OptionsError(pgettext_lazy("manage", "Unknown option."))
     if removed and not data.get("confirmed"):
-        raise OptionsError(_("Removing options must be confirmed. Nothing has been saved."))
+        raise OptionsError(pgettext_lazy("manage", "Removing options must be confirmed. Nothing has been saved."))
     for option_id, option in options.items():
         if option_id in removed:
             option.delete()
@@ -336,12 +336,12 @@ def _save_options(prop: Property, data: QueryDict) -> None:
         option.name = data[f"option-{option_id}-name"].strip()
         option.price = _price(data.get(f"option-{option_id}-price", ""))
         if not option.name:
-            raise OptionsError(_("An option needs a name."))
+            raise OptionsError(pgettext_lazy("manage", "An option needs a name."))
         option.save()
     position = max([o.position for o in options.values()] + [0])
     for name, price in zip(new_names, new_prices):
         if not name.strip():
-            raise OptionsError(_("An option needs a name."))
+            raise OptionsError(pgettext_lazy("manage", "An option needs a name."))
         position += 10
         PropertyOption.objects.create(property=prop, name=name.strip(), price=_price(price), position=position)
     for i, option in enumerate(prop.options.all()):
@@ -417,7 +417,7 @@ class PropertyGroupsView(PermissionRequiredMixin, PropertyNavigationMixin, Templ
             _save_groups(prop, group_ids, bool(request.POST.get("confirmed")))
         except product_lists.InvalidIds as error:
             return HttpResponseBadRequest(str(error))
-        messages.success(request, _("The property groups of the property have been saved."))
+        messages.success(request, pgettext_lazy("manage", "The property groups of the property have been saved."))
         url = reverse("lfs_manage_property_property_groups", kwargs={"id": prop.pk})
         return HttpResponseRedirect(self.with_next(url + self._list_query()))
 

@@ -14,7 +14,7 @@ dragging their handle (criteria.js). Nothing is stored before the form is saved.
             hx-swap="beforeend"
             hx-on::after-request="event.detail.successful && this.parentElement.nextElementSibling.querySelector('.no-criteria-row')?.remove()">
         <i class="bi bi-plus-lg" aria-hidden="true"></i>
-        {% trans 'Add criterion' %}
+        {% translate 'Add criterion' context "manage" %}
     </button>
 </div>
 
@@ -22,11 +22,11 @@ dragging their handle (criteria.js). Nothing is stored before the form is saved.
     <table class="table table-sm">
         <thead>
             <tr>
-                <th><span class="visually-hidden">{% trans "Position" %}</span></th>
-                <th>{% trans "Type" %}</th>
-                <th>{% trans "Operator" %}</th>
-                <th>{% trans "Value" %}</th>
-                <th class="text-end">{% trans "Actions" %}</th>
+                <th><span class="visually-hidden">{% translate "Position" context "manage" %}</span></th>
+                <th>{% translate "Type" context "manage" %}</th>
+                <th>{% translate "Operator" context "manage" %}</th>
+                <th>{% translate "Value" context "manage" %}</th>
+                <th class="text-end">{% translate "Actions" context "manage" %}</th>
             </tr>
         </thead>
         <tbody class="criteria">
@@ -37,8 +37,8 @@ dragging their handle (criteria.js). Nothing is stored before the form is saved.
                     <td colspan="5" class="text-center py-5 bg-body-tertiary">
                         <div class="d-flex flex-column align-items-center">
                             <i class="bi bi-funnel text-muted mb-3" style="font-size: 2.5rem; opacity: 0.5;" aria-hidden="true"></i>
-                            <h6 class="text-muted mb-2">{% trans "No criteria defined yet" %}</h6>
-                            <p class="text-muted small mb-0">{% trans "Click 'Add criterion' to create your first condition" %}</p>
+                            <h6 class="text-muted mb-2">{% translate "No criteria defined yet" context "manage" %}</h6>
+                            <p class="text-muted small mb-0">{% translate "Click 'Add criterion' to create your first condition" context "manage" %}</p>
                         </div>
                     </td>
                 </tr>

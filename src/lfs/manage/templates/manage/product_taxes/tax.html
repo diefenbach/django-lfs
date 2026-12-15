@@ -7,7 +7,7 @@
         <div class="row">
             <aside class="col-12 col-md-3 bg-body border-end p-4 pt-3 scrollable-content">
                 <div class="padding-bottom-100">
-                    <div class="mb-3 fw-semibold">{% trans "Product Taxes" %}</div>
+                    <div class="mb-3 fw-semibold">{% translate "Product Taxes" context "manage" %}</div>
                     <div id="taxes-list" class="list-group">
                         {% for t in taxes %}
                             <a class="list-group-item list-group-item-action {% if t.id == tax.id %}active{% endif %}"
@@ -18,7 +18,7 @@
                                 {% endif %}
                             </a>
                         {% empty %}
-                            <div class="text-muted small">{% trans "No taxes found." %}</div>
+                            <div class="text-muted small">{% translate "No taxes found." context "manage" %}</div>
                         {% endfor %}
                     </div>
                 </div>                            
@@ -29,7 +29,7 @@
                     <div class="d-flex justify-content-between fw-semibold">
                         <nav aria-label="Breadcrumb" class="me-2">
                             <ol class="breadcrumb mb-0 small">
-                                <li class="breadcrumb-item">{% translate "Product Taxes" %}</li>
+                                <li class="breadcrumb-item">{% translate "Product Taxes" context "manage" %}</li>
                                 <li class="breadcrumb-item active" aria-current="page">{{ tax.rate }}%</li>
                             </ol>
                         </nav>                                
@@ -40,7 +40,7 @@
                                hx-trigger="click"
                                hx-swap="innerHTML">
                                 <i class="bi bi-plus-circle-fill"></i>
-                                {% trans 'Add Tax' %}
+                                {% translate 'Add Tax' context "manage" %}
                             </button>
                             <button type="button" class="btn btn-sm btn-outline-danger me-2"
                                hx-get="{% url 'lfs_manage_delete_tax_confirm' tax.id %}"
@@ -48,20 +48,20 @@
                                hx-trigger="click"
                                hx-swap="innerHTML">
                                 <i class="bi bi-trash"></i>
-                                {% trans 'Delete Tax' %}
+                                {% translate 'Delete Tax' context "manage" %}
                             </button>
                             <a class="btn btn-sm btn-outline-secondary"
                                href="{% url 'lfs_shop_view' %}" target="_blank" rel="noopener">
                                 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
                                 {% translate "View in shop" context "manage" %}
-                                <span class="visually-hidden">({% trans 'opens in a new tab' %})</span>
+                                <span class="visually-hidden">({% translate 'opens in a new tab' context "manage" %})</span>
                             </a>
                         </div>
                     </div>
 
                     <ul class="nav nav-tabs" id="taxesTabs" role="tablist" hx-swap-oob="true">
                         <li class="nav-item">
-                            <a class="nav-link active" href="#">{% trans "Data" %}</a>
+                            <a class="nav-link active" href="#">{% translate "Data" context "manage" %}</a>
                         </li>
                     </ul>
 

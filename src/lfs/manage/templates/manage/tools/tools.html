@@ -10,7 +10,7 @@
                 <div class="d-flex justify-content-between fw-semibold mb-3">
                     <nav aria-label="Breadcrumb" class="me-2">
                         <ol class="breadcrumb mb-0 small">
-                            <li class="breadcrumb-item active" aria-current="page">{% trans "Tools" %}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{% translate "Tools" context "manage" %}</li>
                         </ol>
                     </nav>                                
                     <div class="site-actions mb-2" id="site-actions">
@@ -18,7 +18,7 @@
                             href="{% url 'lfs_shop_view' %}" target="_blank" rel="noopener">
                             <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
                             {% translate "View in shop" context "manage" %}
-                            <span class="visually-hidden">({% trans 'opens in a new tab' %})</span>
+                            <span class="visually-hidden">({% translate 'opens in a new tab' context "manage" %})</span>
                         </a>
                     </div>
                 </div>
@@ -44,7 +44,7 @@
                                                     {% csrf_token %}
                                                     <button type="submit" class="btn btn-primary btn-sm w-100">
                                                         <i class="bi bi-play-circle me-1"></i>
-                                                        {% trans "Execute" %}
+                                                        {% translate "Execute" context "manage" %}
                                                     </button>
                                                 </form>
                                             </div>

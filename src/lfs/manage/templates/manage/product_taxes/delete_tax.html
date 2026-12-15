@@ -1,25 +1,25 @@
 {% load i18n %}
 
 <h5 id="modal-title-lg" class="modal-title" hx-swap-oob="true">
-    {% trans 'Delete Tax' %}
+    {% translate 'Delete Tax' context "manage" %}
 </h5>
 
 <div class="alert alert-danger">
     <i class="bi bi-exclamation-triangle me-2"></i>
-    {% trans 'Are you sure you want to delete this tax?' %}
+    {% translate 'Are you sure you want to delete this tax?' context "manage" %}
 </div>
 
 <div class="card mb-3">
     <div class="card-body">
-        <h6 class="card-title">{% trans "Tax Details" %}</h6>
+        <h6 class="card-title">{% translate "Tax Details" context "manage" %}</h6>
         <dl class="row mb-0">
-            <dt class="col-sm-4">{% trans "ID" %}:</dt>
+            <dt class="col-sm-4">{% translate "ID" context "manage" %}:</dt>
             <dd class="col-sm-8">#{{ tax.id }}</dd>
             
-            <dt class="col-sm-4">{% trans "Rate" %}:</dt>
+            <dt class="col-sm-4">{% translate "Rate" context "manage" %}:</dt>
             <dd class="col-sm-8">{{ tax.rate }}%</dd>
             
-            <dt class="col-sm-4">{% trans "Description" %}:</dt>
+            <dt class="col-sm-4">{% translate "Description" context "manage" %}:</dt>
             <dd class="col-sm-8">{{ tax.description|default:"-" }}</dd>
         </dl>
     </div>
@@ -27,17 +27,17 @@
 
 <div class="alert alert-warning">
     <i class="bi bi-info-circle me-2"></i>
-    {% trans 'This action cannot be undone. The tax will be removed from all products that currently use it.' %}
+    {% translate 'This action cannot be undone. The tax will be removed from all products that currently use it.' context "manage" %}
 </div>
 
 <div class="d-flex justify-content-start gap-2">
     <form method="post" action="{% url 'lfs_delete_tax' tax.id %}" class="d-inline">
         {% csrf_token %}
         <button type="submit" class="btn btn-danger">
-            <i class="bi bi-trash me-1"></i>{% trans 'Delete Tax' %}
+            <i class="bi bi-trash me-1"></i>{% translate 'Delete Tax' context "manage" %}
         </button>
     </form>
     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-        {% trans 'Cancel' %}
+        {% translate 'Cancel' context "manage" %}
     </button>
 </div>

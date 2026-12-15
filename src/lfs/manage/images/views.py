@@ -6,7 +6,7 @@ from django.contrib import messages
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect, JsonResponse
 from django.template.loader import render_to_string
 from django.urls import reverse
-from django.utils.translation import gettext_lazy as _, ngettext
+from django.utils.translation import npgettext, pgettext_lazy
 from django.views.generic import TemplateView, View
 
 from lfs.catalog.models import Image
@@ -105,7 +105,7 @@ class ImagePreviewView(PermissionRequiredMixin, View):
             image = Image.objects.get(pk=image_id, content_id=None)
         except Image.DoesNotExist:
             context = {
-                "error": _("Image not found"),
+                "error": pgettext_lazy("manage", "Image not found"),
             }
         else:
             context = {
@@ -113,7 +113,9 @@ class ImagePreviewView(PermissionRequiredMixin, View):
             }
 
         # Update modal title
-        modal_title = _("Image Preview") if "image" in context else _("Error")
+        modal_title = (
+            pgettext_lazy("manage", "Image Preview") if "image" in context else pgettext_lazy("manage", "Error")
+        )
 
         html = render_to_string("manage/images/image_preview_modal.html", context, request=request)
 
@@ -158,7 +160,8 @@ class DeleteImagesView(PermissionRequiredMixin, View):
             images.delete()
 
             # Add success message
-            message = ngettext(
+            message = npgettext(
+                "manage",
                 "%(count)d image has been successfully deleted.",
                 "%(count)d images have been successfully deleted.",
                 deleted_count,
@@ -166,7 +169,7 @@ class DeleteImagesView(PermissionRequiredMixin, View):
 
             messages.success(request, message)
         else:
-            messages.warning(request, _("No images were selected for deletion."))
+            messages.warning(request, pgettext_lazy("manage", "No images were selected for deletion."))
 
         return HttpResponseRedirect(reverse("lfs_manage_images_list"))
 
@@ -193,7 +196,11 @@ class AddImagesView(PermissionRequiredMixin, View):
                 image.delete()
                 logger.exception("Upload of image %s failed", file_content.name)
                 results.append(
-                    {"name": file_content.name, "error": str(_("The image could not be saved.")), "success": False}
+                    {
+                        "name": file_content.name,
+                        "error": str(pgettext_lazy("manage", "The image could not be saved.")),
+                        "success": False,
+                    }
                 )
 
         return JsonResponse({"results": results})

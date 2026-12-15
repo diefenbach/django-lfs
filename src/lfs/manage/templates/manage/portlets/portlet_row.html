@@ -21,21 +21,21 @@ forms) it carries the position it was dropped at.
         <div class="col">
             <span data-portlet-title>{{ row.title }}</span>
             {% if not row.stored %}
-                <span class="badge text-bg-success">{% trans "New" %}</span>
+                <span class="badge text-bg-success">{% translate "New" context "manage" %}</span>
             {% elif row.changed %}
-                <span class="badge text-bg-warning">{% trans "Changed" %}</span>
+                <span class="badge text-bg-warning">{% translate "Changed" context "manage" %}</span>
             {% endif %}
-            <span class="badge text-bg-danger" data-removed-badge hidden>{% trans "Will be removed" %}</span>
+            <span class="badge text-bg-danger" data-removed-badge hidden>{% translate "Will be removed" context "manage" %}</span>
         </div>
         <div class="col-auto">
             <div class="btn-group btn-group-sm" role="group">
-                <button type="button" class="btn btn-outline-primary" data-edit-portlet title="{% trans 'Edit' %}"
-                        aria-label="{% trans 'Edit' %}">
+                <button type="button" class="btn btn-outline-primary" data-edit-portlet title="{% translate 'Edit' context "manage" %}"
+                        aria-label="{% translate 'Edit' context "manage" %}">
                     <i class="bi bi-pencil" aria-hidden="true"></i>
                 </button>
                 <button type="button" class="btn btn-outline-danger" data-remove-portlet
-                        title="{% trans 'Remove' %}" aria-label="{% trans 'Remove' %}"
-                        data-label-remove="{% trans 'Remove' %}" data-label-undo="{% trans 'Undo' %}">
+                        title="{% translate 'Remove' context "manage" %}" aria-label="{% translate 'Remove' context "manage" %}"
+                        data-label-remove="{% translate 'Remove' context "manage" %}" data-label-undo="{% translate 'Undo' context "manage" %}">
                     <i class="bi bi-trash" aria-hidden="true"></i>
                 </button>
             </div>

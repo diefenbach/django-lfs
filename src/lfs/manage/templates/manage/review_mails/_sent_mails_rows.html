@@ -11,7 +11,7 @@
     <td class="text-end text-nowrap">{{ mail.order.price|currency:request }}</td>
     <td class="text-center">
         {% if mail.review_id %}
-            <a href="{% url 'lfs_manage_review' mail.review_id %}" title="{% trans 'Show review' %}"><i class="bi bi-star-fill text-warning" aria-hidden="true"></i><span class="visually-hidden">{% trans "Yes" %}</span></a>
+            <a href="{% url 'lfs_manage_review' mail.review_id %}" title="{% translate 'Show review' context "manage" %}"><i class="bi bi-star-fill text-warning" aria-hidden="true"></i><span class="visually-hidden">{% translate "Yes" context "manage" %}</span></a>
         {% else %}
             <span class="text-muted">–</span>
         {% endif %}

@@ -8,8 +8,8 @@
         <table class="table table-sm table-hover mb-0">
             <thead>
                 <tr>
-                    <th>{% trans 'Product' %}</th>
-                    <th class="text-end">{% trans 'Stock amount' %}</th>
+                    <th>{% translate 'Product' context "manage" %}</th>
+                    <th class="text-end">{% translate 'Stock amount' context "manage" %}</th>
                 </tr>
             </thead>
             <tbody>
@@ -23,7 +23,7 @@
             </tbody>
         </table>
         {% else %}
-        <p class="text-muted mb-0">{% blocktrans with threshold=data.threshold %}No products with a stock amount from 1 to {{ threshold }}.{% endblocktrans %}</p>
+        <p class="text-muted mb-0">{% blocktranslate context "manage" with threshold=data.threshold %}No products with a stock amount from 1 to {{ threshold }}.{% endblocktranslate %}</p>
         {% endif %}
     </div>
     {# The threshold belongs to the user's dashboard; changing it reloads this tile only. #}
@@ -31,7 +31,7 @@
         <form class="d-flex align-items-center justify-content-end gap-2 small" hx-post="{% url 'lfs_manage_dashboard_low_stock' %}"
               hx-trigger="change, submit" hx-target="#{{ tile.key }}" hx-swap="outerHTML">
             {% csrf_token %}
-            <label for="low-stock-threshold" class="text-muted">{% trans 'Stock amount up to' %}</label>
+            <label for="low-stock-threshold" class="text-muted">{% translate 'Stock amount up to' context "manage" %}</label>
             <input type="number" class="form-control form-control-sm" style="width: 5.5rem;" id="low-stock-threshold"
                    name="threshold" value="{{ data.threshold }}" min="1" max="{{ data.max_threshold }}" required>
         </form>

@@ -6,7 +6,7 @@
         {% csrf_token %}
         
         <fieldset class="lfs-form-section">
-            <legend>{% trans "General" %}</legend>
+            <legend>{% translate "General" context "manage" %}</legend>
             <div class="field mb-3">
                 {{ form.active }}
                 <label for="{{ form.active.id_for_label }}" class="form-label">
@@ -23,7 +23,7 @@
                 {% if type_change_unconfirmed and not form.sub_type.errors %}
                     {# Like a rejected save, so the save pill shows the values are not stored yet. #}
                     <div class="invalid-feedback d-block mt-n2 mb-3">
-                        {% trans "Not saved yet: the change of the type needs your confirmation." %}
+                        {% translate "Not saved yet: the change of the type needs your confirmation." context "manage" %}
                     </div>
                 {% endif %}
             {% endif %}
@@ -32,7 +32,7 @@
         </fieldset>
 
         <fieldset class="lfs-form-section">
-            <legend>{% trans "Article numbers" %}</legend>
+            <legend>{% translate "Article numbers" context "manage" %}</legend>
             {% include "manage/snippets/form_field.html" with field=form.sku parent=product.parent toggle=form.active_sku inherited=product.parent.sku %}
             {% if product.is_variant %}
                 <div class="mb-3">
@@ -50,7 +50,7 @@
         </fieldset>
 
         <fieldset class="lfs-form-section">
-            <legend>{% trans "Prices" %}</legend>
+            <legend>{% translate "Prices" context "manage" %}</legend>
             {% include "manage/snippets/form_field.html" with field=form.price parent=product.parent toggle=form.active_price inherited=product.parent.price|floatformat:"2g"|add:" €" %}
             {% if not product.is_variant %}
                 {% include "manage/snippets/form_field.html" with field=form.price_unit %}
@@ -59,7 +59,7 @@
             {% include "manage/snippets/form_field.html" with field=form.price_calculator parent=product.parent inherited=product.parent.get_price_calculator_display %}
 
             {% if product.is_variant %}
-                {% if product.parent.for_sale %}{% trans "Yes" as parent_for_sale %}{% else %}{% trans "No" as parent_for_sale %}{% endif %}
+                {% if product.parent.for_sale %}{% translate "Yes" context "manage" as parent_for_sale %}{% else %}{% translate "No" context "manage" as parent_for_sale %}{% endif %}
                 {% include "manage/snippets/form_field.html" with field=form.active_for_sale parent=product.parent inherited=parent_for_sale %}
                 {% include "manage/snippets/form_field.html" with field=form.for_sale_price parent=product.parent toggle=form.active_for_sale_price inherited=product.parent.for_sale_price|floatformat:"2g"|add:" €" %}
             {% else %}
@@ -77,7 +77,7 @@
 
         {% if product.is_configurable_product %}
             <fieldset class="lfs-form-section">
-                <legend>{% trans "Price calculation" %}</legend>
+                <legend>{% translate "Price calculation" context "manage" %}</legend>
                 <div class="field mb-3">
                     <div class="form-check">
                         {{ form.active_price_calculation }}
@@ -92,14 +92,14 @@
 
         {% if not product.is_variant %}
             <fieldset class="lfs-form-section">
-                <legend>{% trans "Quantity field" %}</legend>
+                <legend>{% translate "Quantity field" context "manage" %}</legend>
                 {% include "manage/snippets/form_field.html" with field=form.unit %}
                 {% include "manage/snippets/form_field.html" with field=form.type_of_quantity_field %}
             </fieldset>
         {% endif %}
 
         <fieldset class="lfs-form-section">
-            <legend>{% trans "Base price" %}</legend>
+            <legend>{% translate "Base price" context "manage" %}</legend>
             <div class="field mb-3">
                 <label for="{{ form.active_base_price.id_for_label }}" class="form-label">
                     {{ form.active_base_price.label }}
@@ -112,9 +112,9 @@
                     <div class="col-12 col-md-4">
                         <span class="form-control-plaintext">
                             {% if product.parent.active_base_price %}
-                                {% trans 'Yes' %}
+                                {% translate 'Yes' context "manage" %}
                             {% else %}
-                                {% trans 'No' %}
+                                {% translate 'No' context "manage" %}
                             {% endif %}
                         </span>
                     </div>
@@ -126,13 +126,13 @@
         </fieldset>
 
         <fieldset class="lfs-form-section">
-            <legend>{% trans "Content" %}</legend>
+            <legend>{% translate "Content" context "manage" %}</legend>
             {% include "manage/snippets/form_field.html" with field=form.short_description parent=product.parent toggle=form.active_short_description hide_inherited=True %}
             {% include "manage/snippets/form_field.html" with field=form.description parent=product.parent toggle=form.active_description hide_inherited=True %}
         </fieldset>
 
         <fieldset class="lfs-form-section">
-            <legend>{% trans "Appearance" %}</legend>
+            <legend>{% translate "Appearance" context "manage" %}</legend>
             {% include "manage/snippets/form_field.html" with field=form.static_block parent=product.parent toggle=form.active_static_block hide_inherited=True %}
             {% include "manage/snippets/form_field.html" with field=form.template %}
         </fieldset>
@@ -156,7 +156,7 @@
 
     {% if product.is_variant %}
         <div class="alert alert-info mt-3">
-            {% trans "You are editing a variant of a product." %}
+            {% translate "You are editing a variant of a product." context "manage" %}
         </div>
     {% endif %}
 </div>

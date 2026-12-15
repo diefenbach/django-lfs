@@ -7,7 +7,7 @@
             {% csrf_token %}
             <div class="form-check d-inline-block me-3">
                 <input class="form-check-input" type="checkbox" id="activeImages" name="active_images" {% if product.active_images %}checked{% endif %}>
-                <label class="form-check-label" for="activeImages">{% trans "Activate Images" %}</label>
+                <label class="form-check-label" for="activeImages">{% translate "Activate Images" context "manage" %}</label>
             </div>
             <button type="submit" name="toggle_active_images" value="1" class="btn btn-sm btn-outline-primary">
                 <i class="bi bi-check-lg me-1"></i> {% translate "Save" context "button" %}
@@ -33,9 +33,9 @@
                             </div>
                             <img src="{{ image.image.url_200x200 }}" alt="" class="card-img-top" style="height: 10rem; object-fit: contain;" draggable="false">
                             <div class="card-body p-2">
-                                <label class="form-label small mb-1" for="title-{{ image.id }}">{% trans 'Title' %}</label>
+                                <label class="form-label small mb-1" for="title-{{ image.id }}">{% translate 'Title' context "manage" %}</label>
                                 <input type="text" id="title-{{ image.id }}" name="title-{{ image.id }}" value="{{ image.title }}" class="form-control form-control-sm mb-2" />
-                                <label class="form-label small mb-1" for="alt-{{ image.id }}">{% trans 'Alt Text' %}</label>
+                                <label class="form-label small mb-1" for="alt-{{ image.id }}">{% translate 'Alt Text' context "manage" %}</label>
                                 <input type="text" id="alt-{{ image.id }}" name="alt-{{ image.id }}" value="{{ image.alt }}" class="form-control form-control-sm" />
                             </div>
                         </div>
@@ -48,14 +48,14 @@
         </form>
     {% else %}
         <div class="alert alert-info">
-            <i class="bi bi-info-circle me-2"></i> {% trans 'There are no images' %}
+            <i class="bi bi-info-circle me-2"></i> {% translate 'There are no images' context "manage" %}
         </div>
     {% endif %}
 </div>
 
 <hr class="my-4">
 
-<h3 class="h5 mb-3">{% trans 'Add images' %}</h3>
+<h3 class="h5 mb-3">{% translate 'Add images' context "manage" %}</h3>
 
 <div id="image-upload-section">
     <form id="image_upload" method="POST" enctype="multipart/form-data">
@@ -66,7 +66,7 @@
         </div>
         <button class="btn btn-primary" type="submit" name="action" value="upload">
             <i class="bi bi-upload me-1"></i>
-            {% trans 'Upload images' %}
+            {% translate 'Upload images' context "manage" %}
         </button>
     </form>
 </div>
