@@ -153,3 +153,27 @@
 .dropdown-item:not(.active) .lfs-theme-check {
     visibility: hidden;
 }
+
+// A page's messages (manage/snippets/messages.html) float at the top right below the header, not over its help and
+// user menu; 4.25rem is the header's height (57px and its 3px line) and a gap.
+.lfs-message {
+    position: fixed;
+    top: 4.25rem;
+    right: 1rem;
+    z-index: 1050;
+    max-width: calc(100vw - 2rem);
+}
+
+// On a phone (below md) the window scrolls instead of the columns (see .scrollable-content), and the footer, two or
+// three lines high there, would cover the end of every page and the buttons there. It stands below the content
+// instead, and the save pill floats near the bottom of the window.
+@media (max-width: 767.98px) {
+    .lfs-manage-footer.fixed-bottom {
+        position: static;
+    }
+
+    .lfs-action-bar {
+        bottom: 1rem;
+    }
+}
+

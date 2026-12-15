@@ -574,6 +574,22 @@
   visibility: hidden;
 }
 
+.lfs-message {
+  position: fixed;
+  top: 4.25rem;
+  right: 1rem;
+  z-index: 1050;
+  max-width: calc(100vw - 2rem);
+}
+
+@media (max-width: 767.98px) {
+  .lfs-manage-footer.fixed-bottom {
+    position: static;
+  }
+  .lfs-action-bar {
+    bottom: 1rem;
+  }
+}
 .lfs-portlets .portlet-slot-empty {
   min-height: 50px;
   border: 1px dashed var(--bs-border-color);
