@@ -3,7 +3,7 @@ from django.utils.translation import gettext_lazy as _
 
 
 class CustomerFilterForm(forms.Form):
-    """Form for filtering customers."""
+    """Form for filtering customers by name and by the day they registered (guests have no such day)."""
 
     name = forms.CharField(
         label=_("Name"),
@@ -18,23 +18,23 @@ class CustomerFilterForm(forms.Form):
     )
 
     start = forms.DateField(
-        label=_("Start Date"),
+        label=_("Registered from"),
         required=False,
         widget=forms.DateInput(
             attrs={
                 "class": "form-control form-control-sm dateinput",
-                "placeholder": _("Select start date"),
+                "placeholder": _("Registered from"),
             }
         ),
     )
 
     end = forms.DateField(
-        label=_("End Date"),
+        label=_("Registered until"),
         required=False,
         widget=forms.DateInput(
             attrs={
                 "class": "form-control form-control-sm dateinput",
-                "placeholder": _("Select end date"),
+                "placeholder": _("Registered until"),
             }
         ),
     )

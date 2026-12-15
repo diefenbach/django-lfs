@@ -38,7 +38,7 @@ def test_dashboard_shows_the_figures_and_its_links_lead_to_the_lists(
 
     page.get_by_role("button", name="Paid 1").click()
     orders = page.get_by_role("main").get_by_role("table")
-    expect(orders.get_by_text(f"#{paid.id}")).to_be_visible()
+    expect(orders.get_by_text(paid.number, exact=True)).to_be_visible()
     expect(orders.get_by_role("row")).to_have_count(2)  # the header and the paid order
 
     page.goto("/manage/dashboard/")

@@ -5,7 +5,7 @@
 </h5>
 
 <p>
-    {% blocktrans with order_id=order.id %}The order mail for order #{{ order_id }} is sent again to:{% endblocktrans %}
+    {% blocktrans with number=order.number|default:order.id %}The order mail for order number {{ number }} is sent again to:{% endblocktrans %}
 </p>
 <p class="fw-semibold">
     <i class="bi bi-envelope me-1"></i>{{ order.customer_email }}

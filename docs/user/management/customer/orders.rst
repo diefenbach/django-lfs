@@ -12,14 +12,18 @@ List
 .. image:: /images/manage_orders.png
    :alt: The list of orders with the filter on the left
 
-The list shows all orders, the newest first, with ``Order ID``, ``Customer``, ``Created`` and ``State``. Click an
-order to see its details.
+The list shows all orders, the newest first, with ``Order number``, ``Customer``, ``Created`` and ``State``. Click
+an order to see its details.
+
+The management shows an order by its order number, the number the customer knows from the order mail: in the
+lists, the breadcrumb, the dialogs, the dashboard, the rating mails and on the customer's page. An order from before
+order numbers existed has none; it is shown by its internal ID instead, also without ``#``.
 
 The number beside the heading counts all orders the filter finds. More orders load while you scroll down.
 
 Filter
-    Filter by customer name (first or last name), ``State`` and payment method, and by the date with ``Start`` and
-    ``End`` or the buttons ``Today``, ``Week`` and ``Month``. The state ``Open orders`` shows the orders that still
+    Filter by customer name (first or last name), ``State`` and payment method, and by the day it was created with
+    ``Created from`` and ``Created until`` or the buttons ``Today``, ``Week`` and ``Month``. The state ``Open orders`` shows the orders that still
     need you: ``Submitted``, ``Paid``, ``Prepared``, ``Payment Failed`` and ``Payment Flagged``. Click ``Apply`` to
     filter and ``Reset`` to show all orders again.
 

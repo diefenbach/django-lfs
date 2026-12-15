@@ -20,12 +20,13 @@ review form for every product of the order. LFS remembers which orders got a mai
 The page has two tabs:
 
 ``Waiting``
-    The orders without a rating mail, the earliest due first, with order, order date, the date and time the mail is
-    due (``Due on``; ``now`` for the orders that are due), customer, e-mail address and total. Only the orders shown as
+    The orders without a rating mail, the earliest due first, with order number, the date and time of the order's
+    last change of state (``State changed``), the date and time the mail is due (``Due on``, the ``Rating mail
+    delay`` later; ``now`` for the orders that are due), customer, e-mail address and total. Only the orders shown as
     ``now`` get a mail when you send; the others wait until they are due.
 
 ``Sent``
-    The rating mails sent, the newest first, with the time they were sent, the order, the customer and the total.
+    The rating mails sent, the newest first, with the time they were sent, the order number, the customer and the total.
     A star in the ``Review`` column shows that the customer wrote a review after the mail (with the same e-mail
     address); click it to open the review.
 
