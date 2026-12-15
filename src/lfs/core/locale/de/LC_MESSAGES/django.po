@@ -5286,6 +5286,10 @@ msgstr "Wartende Bestellungen"
 msgid "Due on"
 msgstr "Fällig am"
 
+#: manage/templates/manage/review_mails/_main.html:132
+msgid "State changed"
+msgstr "Status geändert am"
+
 #: manage/templates/manage/review_mails/_main.html:149
 msgid "No orders for rating mails"
 msgstr "Keine Bestellungen für Bewertungsmails"
