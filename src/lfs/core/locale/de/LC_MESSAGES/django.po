@@ -2899,7 +2899,7 @@ msgid ""
 "You haven't created any actions yet. Actions allow you to define custom "
 "behaviors and workflows for your store."
 msgstr ""
-"Sie haben noch keine Aktionen angelegt. Aktionen sind Links im Shop, z. B. im"
+"Sie haben noch keine Aktionen hinzugefügt. Aktionen sind Links im Shop, z. B. im"
 " Footer."
 
 #: manage/templates/manage/actions/no_actions.html:23
@@ -3683,7 +3683,7 @@ msgid ""
 "You haven't created any categories yet. Categories help organize your "
 "products and make them easier to find."
 msgstr ""
-"Sie haben noch keine Kategorien angelegt. Kategorien ordnen Ihre Produkte und"
+"Sie haben noch keine Kategorien hinzugefügt. Kategorien ordnen Ihre Produkte und"
 " machen sie leichter auffindbar."
 
 #: manage/templates/manage/categories/no_categories.html:22
@@ -3907,7 +3907,7 @@ msgid ""
 "You haven't created any customer taxes yet. Customer taxes allow you to apply"
 " different tax rates based on customer criteria."
 msgstr ""
-"Sie haben noch keine Kundensteuern angelegt. Damit gelten abhängig von "
+"Sie haben noch keine Kundensteuern hinzugefügt. Damit gelten abhängig von "
 "Kriterien des Kunden andere Steuersätze."
 
 #: manage/templates/manage/customer_taxes/no_customer_taxes.html:23
@@ -4361,7 +4361,7 @@ msgid ""
 "You haven't created any delivery times yet. Delivery times help customers "
 "understand when they can expect their orders to arrive."
 msgstr ""
-"Sie haben noch keine Lieferzeiten angelegt. Lieferzeiten zeigen Kunden, wann "
+"Sie haben noch keine Lieferzeiten hinzugefügt. Lieferzeiten zeigen Kunden, wann "
 "ihre Bestellung ankommt."
 
 #: manage/templates/manage/delivery_times/no_delivery_times.html:23
@@ -4414,7 +4414,7 @@ msgid ""
 "You haven't created any discounts yet. Discounts help you offer special "
 "pricing and promotional deals to your customers."
 msgstr ""
-"Sie haben noch keine Rabatte angelegt. Mit Rabatten bieten Sie Ihren Kunden "
+"Sie haben noch keine Rabatte hinzugefügt. Mit Rabatten bieten Sie Ihren Kunden "
 "Sonderpreise und Aktionen an."
 
 #: manage/templates/manage/discounts/no_discounts.html:25
@@ -4980,7 +4980,7 @@ msgid ""
 "You haven't created any pages yet. Pages hold content such as your terms and "
 "conditions or imprint."
 msgstr ""
-"Sie haben noch keine Seiten angelegt. Seiten enthalten Inhalte wie Ihre AGB "
+"Sie haben noch keine Seiten hinzugefügt. Seiten enthalten Inhalte wie Ihre AGB "
 "oder Ihr Impressum."
 
 #: manage/templates/manage/pages/no_pages.html:22
@@ -5028,7 +5028,7 @@ msgid ""
 "You haven't created any payment methods yet. Payment methods define how "
 "customers can pay for their orders."
 msgstr ""
-"Sie haben noch keine Zahlungsarten angelegt. Zahlungsarten legen fest, wie "
+"Sie haben noch keine Zahlungsarten hinzugefügt. Zahlungsarten legen fest, wie "
 "Kunden ihre Bestellungen bezahlen."
 
 #: manage/templates/manage/payment_methods/no_payment_methods.html:25
@@ -5180,7 +5180,7 @@ msgid ""
 "You haven't created any product taxes yet. Product taxes define the tax rates"
 " applied to your products."
 msgstr ""
-"Sie haben noch keine Produktsteuern angelegt. Sie legen die Steuersätze Ihrer"
+"Sie haben noch keine Produktsteuern hinzugefügt. Sie legen die Steuersätze Ihrer"
 " Produkte fest."
 
 #: manage/templates/manage/product_taxes/no_taxes.html:23
@@ -5283,7 +5283,7 @@ msgid ""
 "You haven't created any products yet. Products are the items you sell in your"
 " store."
 msgstr ""
-"Sie haben noch keine Produkte angelegt. Produkte sind die Artikel, die Sie in"
+"Sie haben noch keine Produkte hinzugefügt. Produkte sind die Artikel, die Sie in"
 " Ihrem Shop verkaufen."
 
 #: manage/templates/manage/products/no_products.html:23
@@ -5744,7 +5744,7 @@ msgid ""
 "You haven't created any properties yet. Properties define the characteristics"
 " of your products."
 msgstr ""
-"Sie haben noch keine Eigenschaften angelegt. Eigenschaften beschreiben die "
+"Sie haben noch keine Eigenschaften hinzugefügt. Eigenschaften beschreiben die "
 "Merkmale Ihrer Produkte."
 
 #: manage/templates/manage/properties/no_properties.html:22
@@ -5950,7 +5950,7 @@ msgid ""
 "You haven't created any property groups yet. Property groups help organize "
 "product properties and make them easier to manage."
 msgstr ""
-"Sie haben noch keine Eigenschaftsgruppen angelegt. Eigenschaftsgruppen "
+"Sie haben noch keine Eigenschaftsgruppen hinzugefügt. Eigenschaftsgruppen "
 "bündeln Eigenschaften und erleichtern ihre Verwaltung."
 
 #: manage/templates/manage/property_groups/no_property_groups.html:22
@@ -6588,7 +6588,7 @@ msgid ""
 "You haven't created any static blocks yet. Static blocks allow you to add "
 "custom HTML content to your store pages."
 msgstr ""
-"Sie haben noch keine statischen Blöcke angelegt. Mit statischen Blöcken fügen"
+"Sie haben noch keine statischen Blöcke hinzugefügt. Mit statischen Blöcken fügen"
 " Sie eigene HTML-Inhalte in Ihre Shopseiten ein."
 
 #: manage/templates/manage/static_blocks/no_static_blocks.html:22
@@ -6718,7 +6718,7 @@ msgid ""
 "You haven't created any voucher groups yet. Voucher groups help organize your"
 " discount vouchers and promotional codes."
 msgstr ""
-"Sie haben noch keine Gutscheingruppen angelegt. Gutscheingruppen ordnen Ihre "
+"Sie haben noch keine Gutscheingruppen hinzugefügt. Gutscheingruppen ordnen Ihre "
 "Gutscheine und Aktionscodes."
 
 #: manage/templates/manage/voucher/no_voucher_groups.html:22
@@ -7785,6 +7785,76 @@ msgstr "Verkauf"
 msgctxt "manage"
 msgid "System"
 msgstr "System"
+
+#: manage/templates/manage/actions/no_actions.html
+msgctxt "manage"
+msgid "No actions"
+msgstr "Keine Aktionen"
+
+#: manage/templates/manage/carts/no_carts.html
+msgctxt "manage"
+msgid "No carts"
+msgstr "Keine Warenkörbe"
+
+#: manage/templates/manage/customers/no_customers.html
+msgctxt "manage"
+msgid "No customers"
+msgstr "Keine Kunden"
+
+#: manage/templates/manage/delivery_times/no_delivery_times.html
+msgctxt "manage"
+msgid "No delivery times"
+msgstr "Keine Lieferzeiten"
+
+#: manage/templates/manage/discounts/no_discounts.html
+msgctxt "manage"
+msgid "No discounts"
+msgstr "Keine Rabatte"
+
+#: manage/templates/manage/manufacturers/no_manufacturers.html
+msgctxt "manage"
+msgid "No manufacturers"
+msgstr "Keine Hersteller"
+
+#: manage/templates/manage/pages/no_pages.html
+msgctxt "manage"
+msgid "No pages"
+msgstr "Keine Seiten"
+
+#: manage/templates/manage/products/no_products.html
+msgctxt "manage"
+msgid "No products"
+msgstr "Keine Produkte"
+
+#: manage/templates/manage/properties/no_properties.html
+msgctxt "manage"
+msgid "No properties"
+msgstr "Keine Eigenschaften"
+
+#: manage/templates/manage/property_groups/no_property_groups.html
+msgctxt "manage"
+msgid "No property groups"
+msgstr "Keine Eigenschaftsgruppen"
+
+#: manage/templates/manage/reviews/no_reviews.html
+msgctxt "manage"
+msgid "No reviews"
+msgstr "Keine Bewertungen"
+
+#: manage/templates/manage/static_blocks/no_static_blocks.html
+msgctxt "manage"
+msgid "No static blocks"
+msgstr "Keine statischen Blöcke"
+
+#: manage/templates/manage/voucher/no_voucher_groups.html
+msgctxt "manage"
+msgid "No voucher groups"
+msgstr "Keine Gutscheingruppen"
+
+#: manage/templates/manage/voucher/tabs/_vouchers.html
+msgctxt "manage"
+msgid "No vouchers"
+msgstr "Keine Gutscheine"
 
 #~ msgctxt "manage"
 #~ msgid "Customer tax has been created."

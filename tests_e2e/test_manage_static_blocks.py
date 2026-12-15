@@ -38,7 +38,7 @@ def file_titles(static_block: StaticBlock) -> list[str]:
 
 def test_manager_creates_first_static_block(manager_page: Page, shop) -> None:
     manager_page.goto("/manage/static-blocks")
-    manager_page.get_by_role("button", name="Create Your First Static Block").click()
+    manager_page.get_by_role("button", name="Add Static Block").click()
     dialog = manager_page.get_by_role("dialog")
     dialog.get_by_label("Name").fill("Shipping info")
     dialog.get_by_role("button", name="Add Static Block").click()

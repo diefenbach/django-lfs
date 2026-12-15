@@ -14,7 +14,7 @@ def test_product_created_by_manager_is_shown_to_visitors(manager_page: Page, vis
     garden = Category.objects.create(name="Garden", slug="garden")
 
     manager_page.goto("/manage/products/")
-    manager_page.get_by_role("button", name="Create Your First Product").click()
+    manager_page.get_by_role("button", name="Add Product").click()
     dialog = manager_page.get_by_role("dialog")
     dialog.get_by_label("Name").fill("Rose Bush")
     dialog.get_by_label("Slug").fill("rose-bush")

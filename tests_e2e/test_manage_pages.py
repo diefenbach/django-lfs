@@ -12,7 +12,7 @@ def test_manager_adds_a_page_without_script_errors(manager_page: Page, shop) -> 
     manager_page.on("pageerror", lambda error: errors.append(str(error)))
     manager_page.goto("/manage/no-pages")
 
-    manager_page.get_by_role("button", name="Add Your First Page").click()
+    manager_page.get_by_role("button", name="Add Page").click()
     modal = manager_page.locator("#lfs-modal-lg")
     modal.get_by_role("textbox", name="Title").fill("Imprint")
     modal.get_by_role("textbox", name="Slug").fill("imprint")

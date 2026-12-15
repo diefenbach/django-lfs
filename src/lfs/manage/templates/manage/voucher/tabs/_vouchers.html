@@ -142,9 +142,8 @@
             </div>
         </div>
     {% else %}
-        <div class="alert alert-info">
-            {% translate "No vouchers found." context "manage" %}
-        </div>
+        {% translate "No vouchers" context "manage" as empty_heading %}
+        {% include "manage/snippets/empty_state.html" with icon="bi-ticket-perforated" heading=empty_heading %}
     {% endif %}
 </div>
 
