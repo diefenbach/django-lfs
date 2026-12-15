@@ -15,6 +15,17 @@ Changed
   choose what happens to them: they move up one level, into the place of the deleted category (the default), or
   they are deleted with it, nested ones included. Before, they always moved to the top level of the catalog, also
   when the deleted category was a sub category itself. Products are never deleted.
+* The management shows an order by its order number (``Order number``, without ``#``) wherever it names one: the
+  order list, the list beside an order, the breadcrumb, the delete and resend dialogs, the dashboard, the rating mails
+  and the customer's page. Before, the order list, the list beside an order, the breadcrumb and the dialogs showed the
+  internal ID (``#20831``), which differs from the number the customer knows. An order without a number (from before
+  order numbers existed) is shown by its ID, without ``#``.
+* The ``Waiting`` tab of the rating mails shows when the state of each order changed last (``State changed``)
+  instead of the order date: the mail is due the ``Rating mail delay`` after that change, not after the order.
+* The date filters of the order, cart and customer lists name the date they filter by: ``Created from`` and
+  ``Created until`` for orders, ``Modified from`` and ``Modified until`` for carts, ``Registered from`` and
+  ``Registered until`` for customers, where a hint says that the date filter only finds registered customers.
+  Before, all three said ``Select start date`` and ``Select end date``.
 
 Fixed
 
