@@ -2101,7 +2101,7 @@ msgstr "Seite wurde gelöscht."
 
 #: manage/payment_methods/views.py:121
 msgid "Payment method has been saved."
-msgstr "Bezahlmethode wurde hinzugefügt."
+msgstr "Zahlungsweise wurde gespeichert."
 
 #: manage/payment_methods/views.py:199 manage/shipping_methods/views.py:195
 msgid "Invalid price value"

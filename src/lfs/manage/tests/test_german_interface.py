@@ -2,8 +2,11 @@
 
 import re
 
+import pytest
 from django.urls import reverse
+from reviews.models import Review
 
+from lfs.cart.models import Cart
 from lfs.catalog.models import Product
 
 
@@ -75,3 +78,53 @@ def test_the_save_button_says_speichern_not_the_admins_sichern(authenticated_cli
 
     assert "Speichern" in content
     assert "Sichern" not in content
+
+
+def _anonymous_review() -> Review:
+    """Create a review without the reviewer's name."""
+    lamp = Product.objects.create(name="Lamp", slug="lamp")
+    return Review.objects.create(content=lamp, user_name="", score=4, comment="Fine")
+
+
+def test_a_review_without_a_name_is_anonym_in_the_list_sidebar_and_delete_dialog(authenticated_client, settings):
+    settings.LANGUAGE_CODE = "de"
+    anonymous = _anonymous_review()
+
+    pages = [
+        reverse("lfs_manage_reviews"),
+        reverse("lfs_manage_review", args=[anonymous.id]),
+        reverse("lfs_manage_delete_review_confirm", args=[anonymous.id]),
+    ]
+
+    for page in pages:
+        content = authenticated_client.get(page).content.decode()
+        assert "Anonym" in content, page
+        assert "Anonymous" not in content, page
+
+
+def _sidebar_object(kind: str, request: pytest.FixtureRequest) -> tuple[str, int]:
+    """Create an object of the given kind and return the URL of its management page and its id."""
+    if kind == "order":
+        order = request.getfixturevalue("order")
+        return reverse("lfs_manage_order", args=[order.id]), order.id
+    if kind == "customer":
+        customer = request.getfixturevalue("customer")
+        return reverse("lfs_manage_customer", args=[customer.id]), customer.id
+    if kind == "cart":
+        cart = Cart.objects.create(session="session")
+        return reverse("lfs_manage_cart", args=[cart.id]), cart.id
+    review = _anonymous_review()
+    return reverse("lfs_manage_review", args=[review.id]), review.id
+
+
+@pytest.mark.parametrize(
+    "kind, german",
+    [("order", "Bestellung"), ("customer", "Kunde"), ("cart", "Warenkorb"), ("review", "Bewertung")],
+)
+def test_the_sidebar_names_each_entry_in_german(authenticated_client, settings, request, kind, german):
+    settings.LANGUAGE_CODE = "de"
+    url, obj_id = _sidebar_object(kind, request)
+
+    content = authenticated_client.get(url).content.decode()
+
+    assert f"<strong>{german} #{obj_id}</strong>" in content

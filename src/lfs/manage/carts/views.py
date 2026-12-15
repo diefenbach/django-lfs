@@ -190,9 +190,12 @@ class CartDeleteConfirmView(PermissionRequiredMixin, TemplateView):
     template_name = "manage/carts/delete_cart.html"
     permission_required = "core.manage_shop"
 
-    def get_context_data(self, **kwargs):
+    def get_context_data(self, **kwargs: Any) -> Dict[str, Any]:
+        """Add the cart and its total, computed as on the cart's page."""
         context = super().get_context_data(**kwargs)
-        context["cart"] = get_object_or_404(Cart, pk=self.kwargs["id"])
+        cart = get_object_or_404(Cart, pk=self.kwargs["id"])
+        context["cart"] = cart
+        context["cart_total"] = CartDataService().get_cart_summary(cart, self.request)["total"]
         return context
 
 

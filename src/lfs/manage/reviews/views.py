@@ -3,6 +3,7 @@ from typing import Dict, Any
 from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
+from django.contrib.sessions.backends.base import SessionBase
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
@@ -13,6 +14,14 @@ from lfs.manage.reviews.forms import ReviewFilterForm, ReviewStateForm
 from lfs.manage.reviews.services import ReviewFilterService, ReviewDataService
 from lfs.manage.load_on_scroll import LoadOnScrollMixin, get_page
 from lfs.manage.mixins import DirectDeleteMixin
+
+
+def get_review_ordering(session: SessionBase) -> tuple[str, str]:
+    """Return the column and direction ("" ascending, "-" descending) the reviews are ordered by.
+
+    Without a choice of the manager the newest reviews come first.
+    """
+    return session.get("review-ordering", "id"), session.get("review-ordering-order", "-")
 
 
 class ReviewListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
@@ -38,8 +47,7 @@ class ReviewListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
         filtered_reviews = filter_service.filter_reviews(queryset, review_filters)
 
         # Apply ordering
-        ordering = self.request.session.get("review-ordering", "id")
-        ordering_order = self.request.session.get("review-ordering-order", "")
+        ordering, ordering_order = get_review_ordering(self.request.session)
 
         if ordering == "product":
             # Special handling for product ordering (requires Python sorting)
@@ -117,8 +125,7 @@ class ReviewDataView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
         filtered_reviews = filter_service.filter_reviews(queryset, review_filters)
 
         # Apply ordering
-        ordering = self.request.session.get("review-ordering", "id")
-        ordering_order = self.request.session.get("review-ordering-order", "")
+        ordering, ordering_order = get_review_ordering(self.request.session)
 
         if ordering == "product":
             # Special handling for product ordering (requires Python sorting)
@@ -240,7 +247,7 @@ class SetReviewOrderingView(PermissionRequiredMixin, RedirectView):
         # The ordering is kept in the session; an unknown field would break every review page of this session.
         if ordering in REVIEW_ORDERINGS:
             # The same column again reverses the direction, another column starts ascending.
-            if ordering == session.get("review-ordering") and session.get("review-ordering-order", "") == "":
+            if (ordering, "") == get_review_ordering(session):
                 session["review-ordering-order"] = "-"
             else:
                 session["review-ordering-order"] = ""
@@ -289,10 +296,8 @@ class ReviewDeleteView(PermissionRequiredMixin, DirectDeleteMixin, SuccessMessag
             # This means it came from an individual review page
             # Try to find next review with same ordering
             try:
-                ordering = "%s%s" % (
-                    self.request.session.get("review-ordering-order", ""),
-                    self.request.session.get("review-ordering", "id"),
-                )
+                column, direction = get_review_ordering(self.request.session)
+                ordering = direction + column
                 # Exclude the current object being deleted from the query
                 current_id = self.kwargs.get(self.pk_url_kwarg)
                 next_review = Review.objects.exclude(id=current_id).order_by(ordering).first()
