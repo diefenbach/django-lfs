@@ -34,27 +34,27 @@
                             </ol>
                         </nav>                                
                         <div class="site-actions mb-2" id="site-actions">
-                            <a class="btn btn-sm btn-outline-primary me-2"
+                            <button type="button" class="btn btn-sm btn-outline-primary me-2"
                                hx-get="{% url 'lfs_manage_add_tax' %}"
                                hx-target="#modal-body-lg"
                                hx-trigger="click"
                                hx-swap="innerHTML">
                                 <i class="bi bi-plus-circle-fill"></i>
                                 {% trans 'Add Tax' %}
-                            </a>
-                            <a class="btn btn-sm btn-outline-danger me-2"
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-danger me-2"
                                hx-get="{% url 'lfs_manage_delete_tax_confirm' tax.id %}"
                                hx-target="#modal-body-lg"
                                hx-trigger="click"
-                               hx-swap="innerHTML"
-                               href="#">
+                               hx-swap="innerHTML">
                                 <i class="bi bi-trash"></i>
                                 {% trans 'Delete Tax' %}
-                            </a>
+                            </button>
                             <a class="btn btn-sm btn-outline-secondary"
-                               href="{% url 'lfs_shop_view' %}">
-                                <i class="bi bi-box-arrow-up-right"></i>
-                                {% trans 'View Shop' %}
+                               href="{% url 'lfs_shop_view' %}" target="_blank" rel="noopener">
+                                <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                                {% translate "View in shop" context "manage" %}
+                                <span class="visually-hidden">({% trans 'opens in a new tab' %})</span>
                             </a>
                         </div>
                     </div>

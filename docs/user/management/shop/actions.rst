@@ -21,8 +21,8 @@ Add action
 Delete action
     Deletes the selected action, after a confirmation.
 
-View Shop
-    Opens the shop.
+View in shop
+    Opens the shop in a new tab.
 
 Sort actions
     Drag an action in the list on the left to its new position, also into the other group. The new order is stored

@@ -32,7 +32,7 @@
                             </ol>
                         </nav>                                
                         <div class="site-actions mb-2" id="site-actions">
-                            <button class="btn btn-sm btn-outline-primary me-2"
+                            <button type="button" class="btn btn-sm btn-outline-primary me-2"
                                     hx-get="{% url 'lfs_manage_add_shipping_method' %}"
                                     hx-target="#modal-body-lg"
                                     hx-trigger="click"
@@ -40,15 +40,14 @@
                                 <i class="bi bi-plus-circle-fill"></i>
                                 {% trans 'Add Shipping Method' %}
                             </button>
-                            <a class="btn btn-sm btn-outline-danger me-2"
+                            <button type="button" class="btn btn-sm btn-outline-danger me-2"
                                hx-get="{% url 'lfs_manage_delete_shipping_method_confirm' shipping_method.id %}"
                                hx-target="#modal-body-lg"
                                hx-trigger="click"
-                               hx-swap="innerHTML"
-                               href="#">
+                               hx-swap="innerHTML">
                                 <i class="bi bi-trash"></i>
                                 {% trans 'Delete Shipping Method' %}
-                            </a>
+                            </button>
                         </div>
                     </div>
 

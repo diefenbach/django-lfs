@@ -117,7 +117,7 @@ Add Products
 
 #. Go to the ``Images`` tab, choose the images of the product, and click ``Upload images``.
 
-#. Click ``View Product`` to see the product in the shop.
+#. Click ``View in shop`` to see the product in the shop; it opens in a new tab.
 
 Set the Currency
 ================

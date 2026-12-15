@@ -1,6 +1,6 @@
 // The static block selects, which the widget marks with data-static-block-select: they get a search by block name
-// (Tom Select). The eye beside each one previews the chosen block in a modal, without leaving the page. The pencil
-// opens the saved block; while another block is chosen but not saved it is
+// (Tom Select). The preview button beside each one shows the chosen block in a modal, without leaving the page. The
+// pencil opens the saved block; while another block is chosen but not saved it is
 // disabled, as following it would leave the page and lose that choice. The "Also used in" text below, which names
 // the users of the saved block, shows only while the saved block is chosen.
 

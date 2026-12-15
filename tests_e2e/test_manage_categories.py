@@ -255,7 +255,7 @@ def test_actions_menu_adds_and_deletes_categories(manager_page: Page, shop) -> N
     manager_page.goto(f"/manage/category/{decking.id}/data")
     actions = manager_page.get_by_role("button", name="Actions")
 
-    expect(manager_page.get_by_role("link", name="View Category")).to_be_visible()
+    expect(manager_page.get_by_role("link", name="View in shop")).to_be_visible()
     expect(manager_page.get_by_role("button", name="Delete Category")).to_be_hidden()
 
     actions.click()

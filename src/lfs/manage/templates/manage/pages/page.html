@@ -51,7 +51,7 @@
                             </ol>
                         </nav>                                
                         <div class="site-actions mb-2" id="site-actions">
-                            <button class="btn btn-sm btn-outline-primary me-2" 
+                            <button type="button" class="btn btn-sm btn-outline-primary me-2" 
                                 hx-get="{% url 'lfs_add_page' %}?came_from={% url 'lfs_manage_page' page.id %}"
                                 hx-target="#modal-body-lg"
                                 hx-trigger="click" 
@@ -61,7 +61,7 @@
                             </button>
 
                             {% if not page.is_root %}
-                                <button class="btn btn-sm btn-outline-danger me-2"
+                                <button type="button" class="btn btn-sm btn-outline-danger me-2"
                                     hx-get="{% url 'lfs_delete_page_confirm' page.id %}"
                                     hx-target="#modal-body-lg"
                                     hx-trigger="click"
@@ -71,9 +71,10 @@
                                 </button>
 
                                 <a class="btn btn-sm btn-outline-secondary"
-                                    href="{% url 'lfs_page_view_by_id' page.id %}">
-                                    <i class="bi bi-box-arrow-up-right"></i>
-                                    {% trans 'View Page' %}
+                                    href="{% url 'lfs_page_view_by_id' page.id %}" target="_blank" rel="noopener">
+                                    <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                                    {% translate "View in shop" context "manage" %}
+                                    <span class="visually-hidden">({% trans 'opens in a new tab' %})</span>
                                 </a>
                             {% endif %}
                         </div>

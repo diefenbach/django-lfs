@@ -7,8 +7,8 @@
         <span class="drag-handle">⋮⋮</span>
         {% if search_query or category.id in open_category_ids %}{% firstof "expanded" as state %}{% else %}{% firstof "collapsed" as state %}{% endif %}
         {% if category.children %}
-            <button type="button" class="toggle-btn {{ state }}" data-category-id="{{ category.id }}" title="Ausklappen/Zuklappen">
-                <i class="bi {% if state == 'expanded' %}bi-chevron-down{% else %}bi-chevron-right{% endif %}"></i>
+            <button type="button" class="toggle-btn {{ state }}" data-category-id="{{ category.id }}" title="{% translate 'Expand or collapse subcategories' context 'manage' %}" aria-label="{% translate 'Expand or collapse subcategories' context 'manage' %}">
+                <i aria-hidden="true" class="bi {% if state == 'expanded' %}bi-chevron-down{% else %}bi-chevron-right{% endif %}"></i>
             </button>
         {% endif %}
         <a href="{% url 'lfs_manage_category' category.id %}{% if search_query %}?q={{ search_query }}{% endif %}"

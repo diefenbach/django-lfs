@@ -35,6 +35,11 @@ Upgrading from 1.18.5 to 1.18.6
    the criteria from ``manage/method_prices/price_criteria.html`` (its ``id`` ``price-criteria-<id>`` is the target),
    and the views ``lfs_manage_save_shipping_price_criteria`` and ``lfs_manage_save_payment_price_criteria`` answer an
    htmx request with ``manage/method_prices/price_criteria_saved.html`` instead of ``HX-Redirect``.
+#. The buttons that open the shop from the management are called ``View in shop`` and open a new tab; the static
+   block's preview is called ``Preview``. Tell your shop managers. A theme or add-on that overrides the header of a
+   management page (for example ``manage/static_blocks/static_block.html``) should write its htmx actions as
+   ``<button type="button">`` instead of ``<a>``, so they can be reached with the keyboard, and open the shop with
+   ``target="_blank" rel="noopener"``.
 
 Upgrading from 1.18.4 to 1.18.5
 ===============================
