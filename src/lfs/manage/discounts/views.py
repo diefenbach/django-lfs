@@ -13,6 +13,7 @@ from django.views.generic import UpdateView, CreateView, DeleteView, RedirectVie
 
 # lfs imports
 from lfs.discounts.models import Discount
+from lfs.discounts.settings import DISCOUNT_TYPE_PERCENTAGE
 from lfs.manage.discounts.forms import DiscountForm
 from lfs.manage.product_lists import offered_products, picked_products
 from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
@@ -246,9 +247,12 @@ class DiscountDeleteConfirmView(PermissionRequiredMixin, TemplateView):
     template_name = "manage/discounts/delete_discount.html"
     permission_required = "core.manage_shop"
 
-    def get_context_data(self, **kwargs):
+    def get_context_data(self, **kwargs: Any) -> Dict[str, Any]:
+        """Add the discount and whether its value is a percentage (else an amount in the shop's currency)."""
         context = super().get_context_data(**kwargs)
-        context["discount"] = get_object_or_404(Discount, pk=self.kwargs["id"])
+        discount = get_object_or_404(Discount, pk=self.kwargs["id"])
+        context["discount"] = discount
+        context["is_percentage"] = discount.type == DISCOUNT_TYPE_PERCENTAGE
         return context
 
 

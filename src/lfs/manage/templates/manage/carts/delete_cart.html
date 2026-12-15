@@ -1,4 +1,4 @@
-{% load i18n crispy_forms_tags %}
+{% load i18n lfs_tags %}
 
 <h5 id="modal-title-lg" class="modal-title" hx-swap-oob="true">
     {% trans 'Delete Cart' %}
@@ -26,19 +26,13 @@
             </dd>
             
             <dt class="col-sm-4">{% trans "Items" %}:</dt>
-            <dd class="col-sm-8">{{ cart.items.count }}</dd>
+            <dd class="col-sm-8">{{ cart.get_amount_of_items|floatformat }}</dd>
             
             <dt class="col-sm-4">{% trans "Total" %}:</dt>
-            <dd class="col-sm-8">
-                {% if cart.price %}
-                    {{ cart.price|floatformat:2 }} {{ cart.currency }}
-                {% else %}
-                    -
-                {% endif %}
-            </dd>
+            <dd class="col-sm-8">{{ cart_total|currency:request }}</dd>
             
             <dt class="col-sm-4">{% trans "Created" %}:</dt>
-            <dd class="col-sm-8">{{ cart.creation_date|date:"M d, Y H:i" }}</dd>
+            <dd class="col-sm-8">{{ cart.creation_date|date:"SHORT_DATETIME_FORMAT" }}</dd>
         </dl>
     </div>
 </div>
