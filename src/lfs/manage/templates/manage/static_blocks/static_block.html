@@ -47,31 +47,30 @@
                             </ol>
                         </nav>                                
                         <div class="site-actions mb-2" id="site-actions">
-                            <a class="btn btn-sm btn-outline-primary me-2"
+                            <button type="button" class="btn btn-sm btn-outline-primary me-2"
                                     hx-get="{% url 'lfs_manage_add_static_block' %}"
                                     hx-target="#modal-body-lg"
                                     hx-trigger="click"
                                     hx-swap="innerHTML">
                                 <i class="bi bi-plus-circle-fill"></i>
                                 {% trans 'Add Static Block' %}
-                            </a>
-                            <a class="btn btn-sm btn-outline-danger me-2"
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-danger me-2"
                                hx-get="{% url 'lfs_manage_delete_static_block_confirm' static_block.id %}"
                                hx-target="#modal-body-lg"
                                hx-trigger="click"
-                               hx-swap="innerHTML"
-                               href="#">
+                               hx-swap="innerHTML">
                                 <i class="bi bi-trash"></i>
                                 {% trans 'Delete Static Block' %}
-                            </a>
-                            <a class="btn btn-sm btn-outline-secondary"
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary"
                                     hx-get="{% url 'lfs_preview_static_block' static_block.id %}"
                                     hx-target="#modal-body-xl"
                                     hx-trigger="click"
                                     hx-swap="innerHTML">
-                                <i class="bi bi-eye"></i>
-                                {% trans 'Preview Static Block' %}
-                            </a>
+                                <i class="bi bi-window" aria-hidden="true"></i>
+                                {% translate "Preview" context "manage" %}
+                            </button>
                         </div>
                     </div>
 
