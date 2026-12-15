@@ -701,3 +701,44 @@ because the save pill sees a changed order by the order of the fields.
     the posted order; items that were not posted follow in their stored order. Ids of other objects are ignored.
     Deleting needs ``confirmed``: without it nothing is saved and the function returns ``False``, otherwise
     ``True``.
+
+.. _api_dialogs:
+
+Dialogs
+-------
+
+The dialogs of the management interface load with htmx into the shared large modal (``hx-target="#modal-body-lg"``)
+and send their title out of band into its header (``<h5 id="modal-title-lg" class="modal-title"
+hx-swap-oob="true">``). Their buttons stand in one order: ``Cancel`` on the left, the primary button on the right, as
+in the save pill; the primary button says what happens (``Add shipping method``, ``Save and remove``), never a bare
+``Save`` or ``Delete``. The snippet ``manage/snippets/dialog_buttons.html`` renders this row::
+
+    {% translate "Add shipping method" context "manage" as label %}
+    {% include "manage/snippets/dialog_buttons.html" with label=label icon="plus-circle" only %}
+
+``icon`` is a Bootstrap icon without ``bi-``. ``danger=True`` makes the button red, for what deletes or removes;
+``form_id`` names the form it submits when the row sits outside the form; ``confirmed=True`` submits with
+``confirmed=1`` and closes the modal, for the dialogs that confirm saving a tab. Include it with ``only``, so that a
+``form`` or ``label`` of the page does not leak into it.
+
+A delete dialog extends ``manage/snippets/delete_dialog.html`` and fills its blocks: ``title`` and ``submit_label``
+(both "Delete X"), ``question``, ``details`` (``<dt>``/``<dd>`` pairs of real fields of what is deleted),
+``consequences`` (optional: one sentence about what happens to dependent data), ``action`` (the URL the form posts
+to), and optionally ``choices`` (inputs with ``form="delete-dialog-form"``) and ``form_fields`` (hidden inputs). The
+snippet adds the note that the deletion cannot be undone and the buttons::
+
+    {% extends "manage/snippets/delete_dialog.html" %}
+    {% load i18n %}
+
+    {% block title %}{% translate "Delete shipping method" context "manage" %}{% endblock %}
+    {% block submit_label %}{% translate "Delete shipping method" context "manage" %}{% endblock %}
+    {% block question %}{% translate "Are you sure you want to delete this shipping method?" context "manage" %}{% endblock %}
+    {% block details %}
+        <dt class="col-sm-4">{% translate "Name" context "manage" %}:</dt>
+        <dd class="col-sm-8">{{ shipping_method.name }}</dd>
+    {% endblock %}
+    {% block action %}{% url 'lfs_manage_delete_shipping_method' shipping_method.id %}{% endblock %}
+
+The details show dates with ``SHORT_DATETIME_FORMAT``, money with the ``currency`` filter, percentages as ``19 %``,
+an empty value as ``–`` and the active state as a badge ``Active`` or ``Inactive``. Override the block ``dialog`` to
+show something else instead, such as a note when nothing is selected; ``{{ block.super }}`` renders the dialog.
