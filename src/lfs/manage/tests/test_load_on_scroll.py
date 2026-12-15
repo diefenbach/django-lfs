@@ -121,7 +121,7 @@ LISTS = [
     List("rating mails", 50, listed("lfs_manage_rating_mails", due_orders)),
     List("image browser", 20, listed("tinymce_image_browser", images)),
     List("property products", 25, property_products),
-    List("review sidebar", 10, detail("lfs_manage_review", "id", reviews, 0)),
+    List("review sidebar", 10, detail("lfs_manage_review", "id", reviews, -1)),
     List("order sidebar", 8, detail("lfs_manage_order", "order_id", orders, -1)),
     List("customer sidebar", 10, detail("lfs_manage_customer", "customer_id", customers, -1)),
     List("cart sidebar", 10, detail("lfs_manage_cart", "id", carts, -1)),
