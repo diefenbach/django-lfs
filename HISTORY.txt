@@ -21,6 +21,11 @@ Changed
   order meta title, meta description, meta keywords.
 * The Data tab of a product shows required fields, errors and help texts like the other management forms: required
   fields carry an asterisk, an error shows at its field with a red border, and the help texts show below the fields.
+* The buttons that open the shop from the management are all called ``View in shop`` and open the shop in a new
+  tab, as their arrow icon promises; before, they were called ``View Page``, ``View Product``, ``View Category``,
+  ``View Manufacturer`` or ``View Shop`` and opened the shop in the same tab. The preview of a static block is called
+  ``Preview`` and shows a window icon instead of the eye, which in the lists stands for the details in the
+  management.
 
 Fixed
 
@@ -43,6 +48,12 @@ Fixed
   its data is saved.
 * The review list in the management shows the newest reviews first, as the other lists do; before, the oldest came
   first.
+* The header actions of static blocks, delivery times and product taxes (add, preview) can be reached with
+  the keyboard; before, Tab skipped them. All htmx actions in the headers of the management are buttons now, also
+  the delete actions of actions, customer taxes, discounts, payment and shipping methods and voucher groups, which
+  were links.
+* Icon-only buttons in the category tree, the review list and the image browser have a name for screen readers, and
+  the button that expands a category in the tree is translated (it was always German).
 * ``Anonymous`` (a review without the reviewer's name) and the names of the entries in the lists beside an order,
   customer, cart and review (``Order #12``) are translated.
 

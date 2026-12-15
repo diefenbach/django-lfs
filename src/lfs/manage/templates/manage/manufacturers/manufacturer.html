@@ -64,9 +64,10 @@
                             </button>
 
                             <a class="btn btn-sm btn-outline-secondary"
-                                href="{% url 'lfs_manufacturer_by_id' manufacturer.id %}">
-                                <i class="bi bi-box-arrow-up-right"></i>
-                                {% trans 'View Manufacturer' %}
+                                href="{% url 'lfs_manufacturer_by_id' manufacturer.id %}" target="_blank" rel="noopener">
+                                <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                                {% translate "View in shop" context "manage" %}
+                                <span class="visually-hidden">({% trans 'opens in a new tab' %})</span>
                             </a>
                         </div>
                     </div>

@@ -21,8 +21,8 @@ Delete Manufacturer
     Deletes the selected manufacturer, after a confirmation. Its products stay; they just have no manufacturer
     any more.
 
-View Manufacturer
-    Opens the manufacturer's page in the shop.
+View in shop
+    Opens the manufacturer's page in the shop, in a new tab.
 
 .. _manufacturers_management_tabs:
 

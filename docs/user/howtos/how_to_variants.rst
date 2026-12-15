@@ -62,7 +62,7 @@ How the shop shows the variants
 
 ``Category variant`` decides which variant category pages show, e.g. the default variant or the cheapest one.
 
-Click ``View Product`` to see the napkin in the shop: the customer selects the colour, and the page shows that
+Click ``View in shop`` to see the napkin in the shop: the customer selects the colour, and the page shows that
 variant.
 
 See also

@@ -60,11 +60,11 @@ msgstr ""
 "Löscht den ausgewählten Hersteller nach einer Rückfrage. Seine Produkte "
 "bleiben erhalten; sie haben nur keinen Hersteller mehr."
 
-msgid "View Manufacturer"
-msgstr "Hersteller ansehen"
+msgid "View in shop"
+msgstr "Im Shop ansehen"
 
-msgid "Opens the manufacturer's page in the shop."
-msgstr "Öffnet die Seite des Herstellers im Shop."
+msgid "Opens the manufacturer's page in the shop, in a new tab."
+msgstr "Öffnet die Seite des Herstellers im Shop, in einem neuen Tab."
 
 msgid "Tabs"
 msgstr "Tabs"
@@ -349,4 +349,7 @@ msgstr ""
 #~ msgstr ""
 #~ "Öffnet einen Dialog, um einen Hersteller"
 #~ " mit ``Name`` und ``Slug`` hinzuzufügen."
+
+#~ msgid "View Manufacturer"
+#~ msgstr "Hersteller ansehen"
 

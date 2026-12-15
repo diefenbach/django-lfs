@@ -102,11 +102,11 @@ msgstr ""
 "Produkte werden nie gelöscht: Sie bleiben im Shop und werden nur aus den "
 "gelöschten Kategorien entfernt."
 
-msgid "View Category"
-msgstr "Kategorie ansehen"
+msgid "View in shop"
+msgstr "Im Shop ansehen"
 
-msgid "Opens the category in the shop."
-msgstr "Öffnet die Kategorie im Shop."
+msgid "Opens the category in the shop, in a new tab."
+msgstr "Öffnet die Kategorie im Shop, in einem neuen Tab."
 
 msgid "Category Tree"
 msgstr "Kategoriebaum"
@@ -512,4 +512,7 @@ msgstr ":ref:`Portlets allgemein <portlets_concepts>`"
 #~ "Sie sie einzeln. Die Produkte der "
 #~ "gelöschten Kategorie bleiben im Shop, "
 #~ "sind ihr aber nicht mehr zugeordnet."
+
+#~ msgid "View Category"
+#~ msgstr "Kategorie ansehen"
 

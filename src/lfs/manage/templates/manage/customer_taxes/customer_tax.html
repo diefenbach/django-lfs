@@ -32,7 +32,7 @@
                             </ol>
                         </nav>                                
                         <div class="site-actions mb-2" id="site-actions">
-                            <button class="btn btn-sm btn-outline-primary me-2"
+                            <button type="button" class="btn btn-sm btn-outline-primary me-2"
                                     hx-get="{% url 'lfs_manage_add_customer_tax' %}"
                                     hx-target="#modal-body-lg"
                                     hx-trigger="click"
@@ -40,15 +40,14 @@
                                 <i class="bi bi-plus-circle-fill"></i>
                                 {% trans 'Add Customer Tax' %}
                             </button>
-                            <a class="btn btn-sm btn-outline-danger me-2"
+                            <button type="button" class="btn btn-sm btn-outline-danger me-2"
                                hx-get="{% url 'lfs_manage_delete_customer_tax_confirm' customer_tax.id %}"
                                hx-target="#modal-body-lg"
                                hx-trigger="click"
-                               hx-swap="innerHTML"
-                               href="#">
+                               hx-swap="innerHTML">
                                 <i class="bi bi-trash"></i>
                                 {% trans 'Delete Customer Tax' %}
-                            </a>
+                            </button>
                         </div>
                     </div>
 

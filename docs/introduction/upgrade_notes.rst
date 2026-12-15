@@ -33,6 +33,11 @@ Upgrading from 1.18.5 to 1.18.6
    ``manage/products/tabs/_seo.html``, ``manage/categories/tabs/_seo.html`` or
    ``manage/manufacturers/tabs/_seo.html`` should do the same. The product's ``SEOForm`` no longer has a crispy
    ``helper``.
+#. The buttons that open the shop from the management are called ``View in shop`` and open a new tab; the static
+   block's preview is called ``Preview``. Tell your shop managers. A theme or add-on that overrides the header of a
+   management page (for example ``manage/static_blocks/static_block.html``) should write its htmx actions as
+   ``<button type="button">`` instead of ``<a>``, so they can be reached with the keyboard, and open the shop with
+   ``target="_blank" rel="noopener"``.
 
 Upgrading from 1.18.4 to 1.18.5
 ===============================

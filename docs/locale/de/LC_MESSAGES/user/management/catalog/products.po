@@ -123,11 +123,11 @@ msgstr ""
 "Varianten wird mit all seinen Varianten gelöscht; die Rückfrage nennt "
 "ihre Anzahl."
 
-msgid "View Product"
-msgstr "Produkt ansehen"
+msgid "View in shop"
+msgstr "Im Shop ansehen"
 
-msgid "Opens the product in the shop."
-msgstr "Öffnet das Produkt im Shop."
+msgid "Opens the product in the shop, in a new tab."
+msgstr "Öffnet das Produkt im Shop, in einem neuen Tab."
 
 msgid "Base Product"
 msgstr "Basisprodukt"
@@ -1519,6 +1519,9 @@ msgstr ":ref:`Eigenschaften allgemein <properties_concepts>`"
 
 #~ msgid "Deletes the selected product, after a confirmation."
 #~ msgstr "Löscht das ausgewählte Produkt nach einer Rückfrage."
+
+#~ msgid "View Product"
+#~ msgstr "Produkt ansehen"
 
 #~ msgid ""
 #~ "Displayed in the title tag of the"
