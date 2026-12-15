@@ -283,6 +283,11 @@ class TestDataTab:
         assert not Product.objects.filter(pk=product.pk).exists()
         assert response["Location"] == reverse("lfs_manage_products")
 
+    def test_delete_request_deletes_the_variants_too(self, manager, product, variant_product):
+        manager.delete(url("data", product))
+
+        assert not Product.objects.filter(pk=variant_product.pk).exists()
+
     def test_delete_request_on_a_variant_returns_to_its_parent(self, manager, variant_product):
         response = manager.delete(url("data", variant_product))
 
@@ -1200,6 +1205,41 @@ class TestDeleteProduct:
         response = manager.get(reverse("lfs_manage_delete_product_confirm", kwargs={"id": product.id}))
 
         assert response.context["product"] == product
+
+    def test_confirmation_page_shows_the_price_with_its_currency(self, manager, product):
+        content = manager.get(reverse("lfs_manage_delete_product_confirm", kwargs={"id": product.id})).content.decode()
+
+        assert "29.99 EUR" in content
+
+    def test_confirmation_page_says_the_variants_are_deleted_as_well(self, manager, shop):
+        parent, _ = with_variant()
+        variant(parent, "second")
+
+        content = manager.get(reverse("lfs_manage_delete_product_confirm", kwargs={"id": parent.id})).content.decode()
+
+        assert "Its 2 variants will be deleted as well." in content
+
+    def test_confirmation_page_of_a_product_without_variants_mentions_none(self, manager, product):
+        content = manager.get(reverse("lfs_manage_delete_product_confirm", kwargs={"id": product.id})).content.decode()
+
+        assert "will be deleted as well" not in content
+
+    def test_deleting_a_product_deletes_its_variants(self, manager, product, shop):
+        parent, own = with_variant()
+        other = variant(product, "other-variant")
+
+        manager.post(reverse("lfs_manage_delete_product", kwargs={"id": parent.id}))
+
+        assert not Product.objects.filter(pk__in=[parent.pk, own.pk]).exists()
+        assert Product.objects.filter(pk=other.pk, parent=product).exists()
+
+    def test_deleting_a_product_deletes_the_images_of_its_variants(self, manager, shop):
+        parent, own = with_variant()
+        Image.objects.create(content=own, title="Variant image")
+
+        manager.post(reverse("lfs_manage_delete_product", kwargs={"id": parent.id}))
+
+        assert not Image.objects.filter(title="Variant image").exists()
 
     def test_deleting_returns_to_the_product_list(self, manager, product):
         response = manager.post(reverse("lfs_manage_delete_product", kwargs={"id": product.id}))

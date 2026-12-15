@@ -6,6 +6,11 @@ HISTORY
 
 Fixed
 
+* Deleting a product with variants deletes its variants as well. Before, they stayed without a product, and the
+  shop failed with a server error when it calculated their price. The new command ``cleanup_orphaned_variants``
+  deletes the variants such deletions left behind.
+* The dialog for deleting a product shows the price with the currency and says how many variants are deleted with
+  the product.
 * The confirmation dialogs before deleting in the management show the real data: the customer's name and the total
   with currency of an order (before: ``Anonymous`` and a total without currency), the number of items, the total and
   the creation date in the shop's format of a cart (before: no items and no total), the type of a property and the

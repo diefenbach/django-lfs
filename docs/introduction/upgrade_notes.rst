@@ -7,6 +7,15 @@ Upgrade notes
 This page describes the changes you should know about when upgrading LFS to a newer version. The full list of
 changes is in the :doc:`release_notes`.
 
+Upgrading from 1.18.5 to 1.18.6
+===============================
+
+#. Deleting a product now deletes its variants as well (migration ``catalog.0024`` changes only what Django does on
+   delete, not the database). Variants that deleting a product left behind before stay until you remove them: run
+   ``python manage.py cleanup_orphaned_variants --dry-run`` to list them and ``python manage.py
+   cleanup_orphaned_variants`` to delete them, with their images and attachments. Code that deletes a product to
+   detach its variants should set ``parent`` of the variants to another product first.
+
 Upgrading from 1.18.4 to 1.18.5
 ===============================
 
