@@ -26,7 +26,7 @@ class Manufacturer(models.Model):
     product_rows = models.IntegerField(_("Product rows"), default=3)
     product_cols = models.IntegerField(_("Product cols"), default=3)
 
-    meta_title = models.CharField(_("Meta title"), max_length=100, default="<name>")
+    meta_title = models.CharField(_("Meta title"), blank=True, max_length=100, default="<name>")
     meta_keywords = models.TextField(_("Meta keywords"), blank=True)
     meta_description = models.TextField(_("Meta description"), blank=True)
 
@@ -61,9 +61,9 @@ class Manufacturer(models.Model):
                 return {"product_cols": shop.product_cols, "product_rows": shop.product_rows}
 
     def get_meta_title(self):
-        """Returns the meta keywords of the catgory."""
+        """Returns the meta title of the manufacturer; the name when the meta title is empty."""
         mt = self.meta_title.replace("<name>", self.name)
-        return mt
+        return mt or self.name
 
     def get_meta_keywords(self):
         """Returns the meta keywords of the catgory."""

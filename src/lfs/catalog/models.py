@@ -197,7 +197,7 @@ class Category(models.Model):
     product_cols = models.IntegerField(_("Product cols"), default=3)
     category_cols = models.IntegerField(_("Category cols"), default=3)
 
-    meta_title = models.CharField(_("Meta title"), max_length=100, default="<name>")
+    meta_title = models.CharField(_("Meta title"), blank=True, max_length=100, default="<name>")
     meta_keywords = models.TextField(_("Meta keywords"), blank=True)
     meta_description = models.TextField(_("Meta description"), blank=True)
 
@@ -300,10 +300,10 @@ class Category(models.Model):
 
     def get_meta_title(self):
         """
-        Returns the meta keywords of the catgory.
+        Returns the meta title of the category; the name when the meta title is empty.
         """
         mt = self.meta_title.replace("<name>", self.name)
-        return mt
+        return mt or self.name
 
     def get_meta_keywords(self):
         """
@@ -644,7 +644,7 @@ class Product(models.Model):
         "Image", verbose_name=_("Images"), object_id_field="content_id", content_type_field="content_type"
     )
 
-    meta_title = models.CharField(_("Meta title"), blank=True, default="<name>", max_length=80)
+    meta_title = models.CharField(_("Meta title"), blank=True, default="<name>", max_length=100)
     meta_keywords = models.TextField(_("Meta keywords"), blank=True)
     meta_description = models.TextField(_("Meta description"), blank=True)
 
@@ -1124,7 +1124,7 @@ class Product(models.Model):
             mt = self.meta_title
 
         mt = mt.replace("<name>", self.get_name())
-        return mt
+        return mt or self.get_name()
 
     def get_meta_keywords(self):
         """
