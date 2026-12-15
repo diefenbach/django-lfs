@@ -32,6 +32,8 @@ class Manufacturer(models.Model):
 
     class Meta:
         ordering = ("name",)
+        verbose_name = _("Manufacturer")
+        verbose_name_plural = _("Manufacturers")
         app_label = "manufacturer"
 
     def __str__(self):
