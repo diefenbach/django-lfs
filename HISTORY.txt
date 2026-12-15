@@ -9,6 +9,9 @@ Fixed
 * Search engines no longer index the review form (``/reviews/add/...``), which every product page links to. The form
   and its preview say ``noindex``, and ``robots.txt`` of the default theme allows search engines to fetch the form,
   so they can see it; before, it blocked them, and they indexed the bare URLs.
+* The rating mails page (``Management > Marketing > Rating mails``) shows the time of day in the column ``Due on``
+  of the waiting orders and in the order date of the sent mails, as it does in the order date of the waiting orders.
+  Before, both showed only the day.
 
 1.18.4 (2026-12-14)
 ===================
