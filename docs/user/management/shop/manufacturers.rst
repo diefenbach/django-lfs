@@ -120,7 +120,8 @@ This tab is used to optimize the manufacturer's page for search engines. As soon
 ``Cancel`` appear at the bottom of the screen: ``Save`` saves the changes, ``Cancel`` discards them.
 
 Meta title
-    Displayed in the title tag of the manufacturer's page. The default is ``<name>``, the name of the manufacturer.
+    Displayed in the title tag of the manufacturer's page, up to 100 characters. The default is ``<name>``, the name
+    of the manufacturer. Optional: when it is empty, the shop shows the name of the manufacturer.
 
 Meta description
     Displayed in the meta description tag of the manufacturer's page.

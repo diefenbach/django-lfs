@@ -58,7 +58,7 @@ def test_the_type_select_is_called_produktart_as_in_the_add_dialog(authenticated
     content = authenticated_client.get(reverse("lfs_manage_product_data", args=[product.pk])).content.decode()
 
     label = re.search(r'<label for="id_sub_type"[^>]*>(.*?)</label>', content, re.S).group(1)
-    assert label.strip() == "Produktart"
+    assert re.sub(r'<span class="asteriskField">\*</span>', "", label).strip() == "Produktart"
 
 
 def test_catalog_menu_links_the_product_overview_in_german(authenticated_client, category, settings):

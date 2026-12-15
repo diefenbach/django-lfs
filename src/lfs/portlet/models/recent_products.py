@@ -27,7 +27,7 @@ class RecentProductsPortlet(Portlet):
         limit = lfs_setting("LFS_RECENT_PRODUCTS_LIMIT")
         if current_product:
             ctype = ContentType.objects.get_for_model(current_product)
-            if ctype.name == "product":
+            if ctype.model == "product":
                 slug_not_to_display = current_product.slug
                 limit = lfs_setting("LFS_RECENT_PRODUCTS_LIMIT") + 1
 

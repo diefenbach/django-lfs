@@ -1,0 +1,23 @@
+{% load i18n %}
+{% comment %}
+The SEO tab of a product, category or manufacturer: meta title, description and keywords in this order.
+
+Parameters: form, action (the URL the form posts to); for a product also product, so a variant shows its checkboxes
+to use its own values and its parent's values beside the fields.
+{% endcomment %}
+<div class="tab-pane fade show active" id="seo-content" role="tabpanel" aria-labelledby="seo-tab">
+    <form class="lfs-form-width" method="post" action="{{ action }}">
+        {% csrf_token %}
+        {% include "manage/snippets/form_field.html" with field=form.meta_title parent=product.parent toggle=form.active_meta_title inherited=product.parent.meta_title|default:"-" %}
+        {% include "manage/snippets/form_field.html" with field=form.meta_description parent=product.parent toggle=form.active_meta_description inherited=product.parent.meta_description|default:"-" %}
+        {% include "manage/snippets/form_field.html" with field=form.meta_keywords parent=product.parent toggle=form.active_meta_keywords inherited=product.parent.meta_keywords|default:"-" %}
+
+        {% include "manage/snippets/save_pill.html" %}
+    </form>
+
+    {% if product.is_variant %}
+        <div class="alert alert-info mt-3">
+            {% trans "You are editing a variant of a product." %}
+        </div>
+    {% endif %}
+</div>

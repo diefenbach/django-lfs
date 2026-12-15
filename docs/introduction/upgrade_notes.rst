@@ -35,6 +35,13 @@ Upgrading from 1.18.5 to 1.18.6
    the criteria from ``manage/method_prices/price_criteria.html`` (its ``id`` ``price-criteria-<id>`` is the target),
    and the views ``lfs_manage_save_shipping_price_criteria`` and ``lfs_manage_save_payment_price_criteria`` answer an
    htmx request with ``manage/method_prices/price_criteria_saved.html`` instead of ``HX-Redirect``.
+#. The meta title of categories and manufacturers is no longer required, and a product's meta title holds up to 100
+   characters instead of 80 (migrations ``catalog.0026`` and ``manufacturer.0005`` change no stored values). When a
+   meta title is empty, ``get_meta_title()`` of a product, category or manufacturer returns the name. The SEO tabs of
+   the three include ``manage/snippets/seo_tab.html``; a theme or add-on that overrides
+   ``manage/products/tabs/_seo.html``, ``manage/categories/tabs/_seo.html`` or
+   ``manage/manufacturers/tabs/_seo.html`` should do the same. The product's ``SEOForm`` no longer has a crispy
+   ``helper``.
 #. The buttons that open the shop from the management are called ``View in shop`` and open a new tab; the static
    block's preview is called ``Preview``. Tell your shop managers. A theme or add-on that overrides the header of a
    management page (for example ``manage/static_blocks/static_block.html``) should write its htmx actions as
