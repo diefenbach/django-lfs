@@ -6,10 +6,6 @@
 <form method="post" action="{% url 'lfs_manage_add_voucher_group' %}" hx-post="{% url 'lfs_manage_add_voucher_group' %}" hx-target="#modal-body-lg" hx-swap="innerHTML">
     {% csrf_token %}
     {{ form|crispy }}
-    <div class="mt-3">
-        <button type="submit" class="btn btn-primary">{% translate "Save" context "button" %}</button>
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-            {% translate 'Cancel' context "manage" %}
-        </button>
-    </div>
+    {% translate "Add Voucher Group" context "manage" as label %}
+    {% include "manage/snippets/dialog_buttons.html" with label=label icon="plus-circle" only %}
 </form>

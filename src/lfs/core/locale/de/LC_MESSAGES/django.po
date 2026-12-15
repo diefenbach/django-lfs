@@ -5327,6 +5327,27 @@ msgctxt "manage"
 msgid "Save and remove"
 msgstr "Speichern und entfernen"
 
+#: manage/templates/manage/manufacturers/move_products.html:19
+msgctxt "manage"
+msgid "Save and move"
+msgstr "Speichern und verschieben"
+
+#: manage/templates/manage/criteria/criteria_modal.html:18
+msgctxt "manage"
+msgid "Save criteria"
+msgstr "Kriterien speichern"
+
+#: manage/templates/manage/portlets/portlet_add.html:36
+msgctxt "manage"
+msgid "Add portlet"
+msgstr "Portlet hinzufügen"
+
+#: manage/templates/manage/portlets/portlet_add.html:39
+#: manage/templates/manage/portlets/portlet_edit.html:26
+msgctxt "manage"
+msgid "Apply changes"
+msgstr "Änderungen übernehmen"
+
 #: manage/templates/manage/products/tabs/_attachments.html:13
 msgctxt "manage"
 msgid "File"

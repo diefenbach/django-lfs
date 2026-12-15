@@ -106,7 +106,7 @@ def test_saving_the_criteria_of_a_price_keeps_the_unsaved_changes_to_the_prices(
     dialog = manager_page.get_by_role("dialog")
     dialog.get_by_role("button", name="Add criterion").click()
     dialog.locator("tbody.criteria tr.criterion input[name^='value-']").fill("50")
-    dialog.get_by_role("button", name="Save", exact=True).click()
+    dialog.get_by_role("button", name="Save criteria").click()
 
     expect(dialog).to_be_hidden()
     expect(manager_page.get_by_text("Criteria have been saved.")).to_be_visible()

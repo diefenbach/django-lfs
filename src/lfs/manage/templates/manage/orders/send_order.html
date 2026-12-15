@@ -11,14 +11,8 @@
     <i class="bi bi-envelope me-1"></i>{{ order.customer_email }}
 </p>
 
-<div class="d-flex justify-content-start gap-2">
-    <form method="post" action="{% url 'lfs_manage_send_order' order.id %}" class="d-inline">
-        {% csrf_token %}
-        <button type="submit" class="btn btn-primary">
-            <i class="bi bi-envelope me-1"></i>{% translate 'Send again' context "manage" %}
-        </button>
-    </form>
-    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-        {% translate 'Cancel' context "manage" %}
-    </button>
-</div>
+<form method="post" action="{% url 'lfs_manage_send_order' order.id %}" id="send-order-form">
+    {% csrf_token %}
+</form>
+{% translate "Send again" context "manage" as label %}
+{% include "manage/snippets/dialog_buttons.html" with label=label icon="envelope" form_id="send-order-form" only %}
