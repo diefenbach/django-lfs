@@ -1,5 +1,5 @@
 {% extends "manage/snippets/delete_dialog.html" %}
-{% load i18n lfs_seo_tags %}
+{% load i18n lfs_seo_tags lfs_manage_tags %}
 
 {% block title %}{% translate "Delete notification" context "manage" %}{% endblock %}
 {% block submit_label %}{% translate "Delete notification" context "manage" %}{% endblock %}
@@ -14,7 +14,7 @@
     <dd class="col-sm-8">{{ subscription.product|variant_name }}</dd>
 
     <dt class="col-sm-4">{% translate "Created" context "manage" %}:</dt>
-    <dd class="col-sm-8">{{ subscription.created|date:"SHORT_DATETIME_FORMAT" }}</dd>
+    <dd class="col-sm-8">{{ subscription.created|short_datetime }}</dd>
 {% endblock %}
 
 {% block action %}{% url 'lfs_manage_delete_back_in_stock' subscription.pk %}{% endblock %}

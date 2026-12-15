@@ -1,5 +1,5 @@
 {% extends "manage/snippets/delete_dialog.html" %}
-{% load i18n %}
+{% load i18n lfs_manage_tags %}
 
 {% block title %}{% translate "Delete Static Block" context "manage" %}{% endblock %}
 {% block submit_label %}{% translate "Delete Static Block" context "manage" %}{% endblock %}
@@ -14,7 +14,7 @@
     <dd class="col-sm-8">{{ static_block.name }}</dd>
 
     <dt class="col-sm-4">{% translate "Active" context "manage" %}:</dt>
-    <dd class="col-sm-8">{% if static_block.active %}<span class="badge bg-success">{% translate "Active" context "manage" %}</span>{% else %}<span class="badge bg-secondary">{% translate "Inactive" context "manage" %}</span>{% endif %}</dd>
+    <dd class="col-sm-8">{{ static_block.active|active_badge }}</dd>
 {% endblock %}
 
 {% block action %}{% url 'lfs_delete_static_block' static_block.id %}{% endblock %}
