@@ -2837,6 +2837,22 @@ msgstr "Zum Shop"
 msgid "opens in a new tab"
 msgstr "öffnet in einem neuen Tab"
 
+#: lfs/manage/templates/manage/pages/page.html
+#: lfs/manage/templates/manage/tools/tools.html
+msgctxt "manage"
+msgid "View in shop"
+msgstr "Im Shop ansehen"
+
+#: lfs/manage/templates/manage/static_blocks/static_block.html
+msgctxt "manage"
+msgid "Preview"
+msgstr "Vorschau"
+
+#: lfs/manage/templates/manage/categories/sidebar/category_item.html
+msgctxt "manage"
+msgid "Expand or collapse subcategories"
+msgstr "Unterkategorien auf- oder zuklappen"
+
 #: manage/templates/manage/base.html:67
 msgid "Toggle navigation"
 msgstr "Navigation ein- und ausklappen"

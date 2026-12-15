@@ -26,8 +26,8 @@ class FileUploadForm(forms.Form):
 
 
 class SelectWithEditLink(forms.Select):
-    """A select with two buttons beside it: an eye that previews the chosen object, and a pencil that opens the
-    saved object for editing.
+    """A select with two buttons beside it: a preview button (window icon) that shows the chosen object, and a pencil
+    that opens the saved object for editing.
 
     ``preview_url`` holds ``{id}`` where the chosen object's id goes; the page shows the preview in a modal without
     leaving, so it works for an unsaved choice too. ``edit_url`` is the edit page of the saved object, or None when
@@ -51,7 +51,7 @@ class SelectWithEditLink(forms.Select):
         return format_html(
             '<div class="input-group">{}'
             '<button type="button" class="btn btn-outline-secondary" data-preview-url="{}" title="{}" '
-            'aria-label="{}"{}><i class="bi bi-eye" aria-hidden="true"></i></button>'
+            'aria-label="{}"{}><i class="bi bi-window" aria-hidden="true"></i></button>'
             '<a class="btn btn-outline-secondary d-flex align-items-center"{} '
             'title="{}" aria-label="{}" data-unsaved-title="{}"><i class="bi bi-pencil" aria-hidden="true"></i></a>'
             "</div>",
@@ -70,8 +70,8 @@ class SelectWithEditLink(forms.Select):
 def setup_static_block_field(form: forms.ModelForm, name: str, back_url: str) -> None:
     """Turn the static block field ``name`` of ``form`` into a searchable select of all blocks by name.
 
-    Beside it an eye previews the chosen block, and a pencil opens the saved block for editing, so the manager need
-    not search it in the list; after saving the block they come back to ``back_url``. Below it the help text names the other pages that show the saved block,
+    Beside it a preview button shows the chosen block, and a pencil opens the saved block for editing, so the manager
+    need not search it in the list; after saving the block they come back to ``back_url``. Below it the help text names the other pages that show the saved block,
     since a change to it shows there too; the select carries the saved block's id as ``data-saved-value`` so the page
     hides that text while another block is chosen.
     """

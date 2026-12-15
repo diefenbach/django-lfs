@@ -23,7 +23,7 @@ Delete Static Block
     Deletes the selected static block, after a confirmation. It disappears from the start page, the categories and
     the products that display it.
 
-Preview Static Block
+Preview
     Shows the static block in a dialog.
 
 .. _static_blocks_management_tabs:

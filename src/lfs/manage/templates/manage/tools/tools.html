@@ -15,9 +15,10 @@
                     </nav>                                
                     <div class="site-actions mb-2" id="site-actions">
                         <a class="btn btn-sm btn-outline-secondary"
-                            href="{% url 'lfs_shop_view' %}">
-                            <i class="bi bi-box-arrow-up-right"></i>
-                            {% trans 'View Shop' %}
+                            href="{% url 'lfs_shop_view' %}" target="_blank" rel="noopener">
+                            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                            {% translate "View in shop" context "manage" %}
+                            <span class="visually-hidden">({% trans 'opens in a new tab' %})</span>
                         </a>
                     </div>
                 </div>

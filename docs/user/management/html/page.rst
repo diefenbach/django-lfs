@@ -21,8 +21,8 @@ Add Page
 Delete Page
     Deletes the selected page, after a confirmation.
 
-View Page
-    Opens the page in the shop.
+View in shop
+    Opens the page in the shop, in a new tab.
 
 .. note::
 
