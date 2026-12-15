@@ -82,18 +82,18 @@ def test_the_order_sidebar_shows_the_open_order_marked_far_down(manager_page: Pa
     manager_page.goto(f"/manage/order/{oldest.id}/")
     sidebar = manager_page.locator("#navigation a[data-id]")
     current = manager_page.locator('#navigation [aria-current="page"]')
-    expect(current).to_contain_text(f"Order #{oldest.id}")
+    expect(current).to_contain_text(f"Order number {oldest.id}")
     expect(current).to_be_in_viewport()
     expect(sidebar).to_have_count(8)
 
     manager_page.get_by_role("link", name="Load previous").click()
 
     expect(sidebar).to_have_count(16)
-    expect(sidebar.first).to_contain_text(f"Order #{orders[15].id}")
-    expect(current).to_contain_text(f"Order #{oldest.id}")
+    expect(sidebar.first).to_contain_text(f"Order number {orders[15].id}")
+    expect(current).to_contain_text(f"Order number {oldest.id}")
 
-    sidebar.filter(has_text=f"Order #{orders[3].id}").click()
-    expect(current).to_contain_text(f"Order #{orders[3].id}")
+    sidebar.filter(has_text=f"Order number {orders[3].id}").click()
+    expect(current).to_contain_text(f"Order number {orders[3].id}")
 
 
 def test_toggle_all_selects_the_images_loaded_on_scroll(manager_page: Page, shop) -> None:

@@ -27,6 +27,7 @@ def order(shop: Shop) -> Order:
         email="jane@example.com",
     )
     order = Order.objects.create(
+        number="20824",  # differs from the ID, which the management does not show
         user=user,
         invoice_address=address,
         shipping_address=address,
@@ -88,7 +89,7 @@ def open_resend_modal(page: Page, order: Order) -> tuple[Locator, list[Dialog]]:
     page.goto(f"/manage/order/{order.id}/")
     page.get_by_role("button", name="Resend Order").click()
     modal = page.locator("#lfs-modal-lg")
-    expect(modal.get_by_text(f"The order mail for order #{order.id} is sent again to:")).to_be_visible()
+    expect(modal.get_by_text("The order mail for order number 20824 is sent again to:")).to_be_visible()
     return modal, dialogs
 
 

@@ -4,7 +4,7 @@
 {% for order in page.object_list %}
 <tr class="order-row" style="cursor: pointer;" onclick="window.location.href='{% url 'lfs_manage_order' order.id %}'">
     <td>
-        #{{ order.id }}
+        {{ order.number|default:order.id }}
     </td>
     <td>
         {{ order.customer_firstname }} {{ order.customer_lastname }}

@@ -102,11 +102,12 @@ def test_a_review_without_a_name_is_anonym_in_the_list_sidebar_and_delete_dialog
         assert "Anonymous" not in content, page
 
 
-def _sidebar_object(kind: str, request: pytest.FixtureRequest) -> tuple[str, int]:
-    """Create an object of the given kind and return the URL of its management page and its id."""
+def _sidebar_object(kind: str, request: pytest.FixtureRequest) -> tuple[str, int | str]:
+    """Create an object of the given kind and return the URL of its management page and what the sidebar names it
+    by: the order number of an order, the id of the others."""
     if kind == "order":
         order = request.getfixturevalue("order")
-        return reverse("lfs_manage_order", args=[order.id]), order.id
+        return reverse("lfs_manage_order", args=[order.id]), order.number or order.id
     if kind == "customer":
         customer = request.getfixturevalue("customer")
         return reverse("lfs_manage_customer", args=[customer.id]), customer.id
@@ -119,7 +120,7 @@ def _sidebar_object(kind: str, request: pytest.FixtureRequest) -> tuple[str, int
 
 @pytest.mark.parametrize(
     "kind, german",
-    [("order", "Bestellung"), ("customer", "Kunde"), ("cart", "Warenkorb"), ("review", "Bewertung")],
+    [("order", "Bestellnummer "), ("customer", "Kunde #"), ("cart", "Warenkorb #"), ("review", "Bewertung #")],
 )
 def test_the_sidebar_names_each_entry_in_german(authenticated_client, settings, request, kind, german):
     settings.LANGUAGE_CODE = "de"
@@ -127,4 +128,4 @@ def test_the_sidebar_names_each_entry_in_german(authenticated_client, settings, 
 
     content = authenticated_client.get(url).content.decode()
 
-    assert f"<strong>{german} #{obj_id}</strong>" in content
+    assert f"<strong>{german}{obj_id}</strong>" in content

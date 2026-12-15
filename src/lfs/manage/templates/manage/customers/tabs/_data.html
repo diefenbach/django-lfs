@@ -125,7 +125,7 @@
                     <table class="table table-sm">
                         <thead>
                             <tr>
-                                <th>{% trans "Order Number" %}</th>
+                                <th>{% trans "Order number" %}</th>
                                 <th>{% trans "Date" %}</th>
                                 <th>{% trans "State" %}</th>
                                 <th>{% trans "Price" %}</th>
@@ -136,7 +136,7 @@
                             {% for order in orders %}
                             <tr>
                                 <td>
-                                    <a href="{% url 'lfs_manage_order' order.id %}">#{{ order.number }}</a>
+                                    <a href="{% url 'lfs_manage_order' order.id %}">{{ order.number|default:order.id }}</a>
                                 </td>
                                 <td>{{ order.created|date:"SHORT_DATETIME_FORMAT" }}</td>
                                 <td>

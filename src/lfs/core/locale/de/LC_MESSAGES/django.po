@@ -4149,7 +4149,7 @@ msgstr "Allgemeine Informationen"
 
 #: manage/templates/manage/orders/order.html:159
 msgid "Order number"
-msgstr "Bestellungnummer"
+msgstr "Bestellnummer"
 
 #: manage/templates/manage/orders/order.html:164
 #: manage/templates/manage/orders/order.html:185
@@ -4227,9 +4227,9 @@ msgstr "Keine Bestellungen entsprechen den aktuellen Filterkriterien."
 
 #: manage/templates/manage/orders/send_order.html:8
 #, python-format
-msgid "The order mail for order #%(order_id)s is sent again to:"
+msgid "The order mail for order number %(number)s is sent again to:"
 msgstr ""
-"Die Bestellmail zur Bestellung #%(order_id)s wird noch einmal gesendet an:"
+"Die Bestellmail zur Bestellnummer %(number)s wird noch einmal gesendet an:"
 
 #: manage/templates/manage/orders/send_order.html:18
 msgid "Send again"

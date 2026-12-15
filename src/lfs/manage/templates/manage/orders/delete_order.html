@@ -13,8 +13,8 @@
     <div class="card-body">
         <h6 class="card-title">{% trans "Order Details" %}</h6>
         <dl class="row mb-0">
-            <dt class="col-sm-4">{% trans "Order ID" %}:</dt>
-            <dd class="col-sm-8">#{{ order.id }}</dd>
+            <dt class="col-sm-4">{% trans "Order number" %}:</dt>
+            <dd class="col-sm-8">{{ order.number|default:order.id }}</dd>
             
             <dt class="col-sm-4">{% trans "Customer" %}:</dt>
             <dd class="col-sm-8">
