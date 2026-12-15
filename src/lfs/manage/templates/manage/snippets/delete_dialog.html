@@ -1,0 +1,54 @@
+{% load i18n %}
+{% comment %}
+The confirmation dialog before something is deleted, loaded into the shared large modal (#modal-body-lg); its title
+goes out of band into #modal-title-lg. A delete dialog extends this template and fills its blocks:
+
+  title           "Delete X"; submit_label repeats it as the label of the delete button
+  question        the question, naming what is deleted
+  details         <dt>/<dd> pairs of real fields of what is deleted (dates, money, percent, "–" for empty, badges)
+  choices         optional: inputs that decide what happens to dependent data; they belong to the form through
+                  form="delete-dialog-form"
+  consequences    optional: one sentence about what happens to dependent data
+  action          the URL the form posts to
+  form_fields     optional: hidden inputs of the form
+
+The note that the deletion cannot be undone and the buttons come from here: [Cancel] on the left, the delete button on
+the right, as in the save pill (snippets/dialog_buttons.html has the same row for the other dialogs). Override the block
+"dialog" to show something else, e.g. a note when nothing is selected.
+{% endcomment %}
+<h5 id="modal-title-lg" class="modal-title" hx-swap-oob="true">{% block title %}{% endblock %}</h5>
+
+{% block dialog %}
+<div class="alert alert-danger">
+    <i class="bi bi-exclamation-triangle me-2" aria-hidden="true"></i>{% block question %}{% endblock %}
+</div>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <dl class="row mb-0">
+            {% block details %}{% endblock %}
+        </dl>
+    </div>
+</div>
+
+{% block choices %}{% endblock %}
+
+<div class="alert alert-warning">
+    <i class="bi bi-info-circle me-2" aria-hidden="true"></i>{% block consequences %}{% endblock %}
+    {% translate "This cannot be undone." context "manage" %}
+</div>
+
+<form method="post" action="{% block action %}{% endblock %}" id="delete-dialog-form">
+    {% csrf_token %}
+    {% block form_fields %}{% endblock %}
+</form>
+
+<div class="d-flex justify-content-end gap-2">
+    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+        {% translate "Cancel" context "manage" %}
+    </button>
+    <button type="submit" form="delete-dialog-form" class="btn btn-danger">
+        <i class="bi bi-trash me-1" aria-hidden="true"></i>{% block submit_label %}{% endblock %}
+    </button>
+</div>
+{% endblock %}
