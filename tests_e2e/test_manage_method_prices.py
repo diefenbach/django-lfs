@@ -87,3 +87,52 @@ def test_one_save_stores_a_new_price_and_deletes_a_removed_one(
     assert stored(method) == [(3.5, 10)]
     expect(rows(manager_page)).to_have_count(1)
     expect(rows(manager_page).nth(0).get_by_label("Price")).to_have_value("3.50")
+
+
+def test_saving_the_criteria_of_a_price_keeps_the_unsaved_changes_to_the_prices(
+    manager_page: Page, method_and_url: tuple[Model, str]
+) -> None:
+    """Catches a criteria save that loads the tab again, which dropped a changed price and an added row the manager
+    had not saved yet."""
+    method, url = method_and_url
+    price = method.prices.get()
+    manager_page.goto(url)
+    pill = manager_page.locator(".lfs-action-bar")
+    rows(manager_page).nth(0).get_by_label("Price").fill("2.75")
+    manager_page.get_by_role("button", name="Add Price").click()
+    rows(manager_page).nth(1).get_by_label("Price").fill("3.50")
+
+    rows(manager_page).nth(0).get_by_role("button", name="Edit Criteria").click()
+    dialog = manager_page.get_by_role("dialog")
+    dialog.get_by_role("button", name="Add criterion").click()
+    dialog.locator("tbody.criteria tr.criterion input[name^='value-']").fill("50")
+    dialog.get_by_role("button", name="Save", exact=True).click()
+
+    expect(dialog).to_be_hidden()
+    expect(manager_page.get_by_text("Criteria have been saved.")).to_be_visible()
+    [criterion] = price.get_criteria()
+    expect(rows(manager_page).nth(0)).to_contain_text(str(criterion))
+    expect(rows(manager_page).nth(0).get_by_label("Price")).to_have_value("2.75")
+    expect(rows(manager_page).nth(1).get_by_label("Price")).to_have_value("3.50")
+    expect(pill).to_be_visible()
+    assert stored(method) == [(2.0, 10)]
+
+    pill.get_by_role("button", name="Save", exact=True).click()
+
+    expect(manager_page.get_by_text("Prices have been saved.")).to_be_visible()
+    assert stored(method) == [(2.75, 10), (3.5, 20)]
+    assert [c.value for c in method.prices.get(priority=10).get_criteria()] == [50.0]
+
+
+def test_a_price_marked_for_removal_cannot_open_its_criteria(
+    manager_page: Page, method_and_url: tuple[Model, str]
+) -> None:
+    """Catches criteria being edited for a price that the next save deletes."""
+    _, url = method_and_url
+    manager_page.goto(url)
+    row = rows(manager_page).nth(0)
+
+    row.get_by_role("button", name="Remove").click()
+    expect(row.get_by_role("button", name="Edit Criteria")).to_be_disabled()
+    row.get_by_role("button", name="Undo").click()
+    expect(row.get_by_role("button", name="Edit Criteria")).to_be_enabled()

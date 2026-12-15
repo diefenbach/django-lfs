@@ -3,6 +3,7 @@ rows, edits them and marks rows for removal on the page, and one save with the s
 row is invalid, nothing. Both kinds of method behave the same, so every test runs for both.
 """
 
+import re
 from dataclasses import dataclass
 from typing import Callable
 
@@ -175,6 +176,26 @@ def test_an_invalid_stored_row_shows_the_error_at_that_row(manager: Client, kind
     assert 'value="5"' in first_row
     assert "is-invalid" in second_row
     assert "Ensure this value is greater than or equal to 0." in second_row
+
+
+def test_a_price_marked_for_removal_does_not_open_its_criteria(manager: Client, kind: Kind) -> None:
+    """Catches the criteria of a price that the next save deletes being editable, after a refused save that shows the
+    price still marked for removal."""
+    method = kind.method()
+    marked = kind.price(method, 1.0, priority=10)
+    kept = kind.price(method, 2.0, priority=20)
+
+    response = manager.post(
+        kind.url(method),
+        {"remove_price": [str(marked.id)], f"price-{kept.id}": "-1", f"priority-{kept.id}": "20"},
+    )
+
+    html = response.content.decode()
+    marked_row = html[html.index(f'id="price-row-{marked.id}"') : html.index(f'id="price-row-{kept.id}"')]
+    kept_row = html[html.index(f'id="price-row-{kept.id}"') : html.index("</tbody>")]
+    edit_button = re.compile(r"<button[^>]*data-edit-criteria[^>]*>")
+    assert re.search(r"\sdisabled\b", edit_button.search(marked_row).group())
+    assert not re.search(r"\sdisabled\b", edit_button.search(kept_row).group())
 
 
 def test_a_removed_row_is_not_validated(manager: Client, kind: Kind) -> None:

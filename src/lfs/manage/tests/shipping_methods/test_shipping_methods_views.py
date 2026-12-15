@@ -137,7 +137,7 @@ class TestCriteriaTab:
     def test_saves_a_criterion_of_a_price(self, manager, express):
         price = ShippingMethodPrice.objects.create(shipping_method=express, price=2.0)
 
-        response = manager.post(
+        manager.post(
             reverse("lfs_manage_save_shipping_price_criteria", kwargs={"price_id": price.id}),
             a_cart_price_criterion(CartPriceCriterion.GREATER_THAN, 100),
             HTTP_HX_REQUEST="true",
@@ -145,7 +145,6 @@ class TestCriteriaTab:
 
         [criterion] = price.get_criteria()
         assert (criterion.operator, criterion.value) == (CartPriceCriterion.GREATER_THAN, 100.0)
-        assert response["HX-Redirect"] == url("lfs_manage_shipping_method_prices", express)
 
 
 def test_delete_confirmation_names_the_method(manager, express):

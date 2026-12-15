@@ -5,6 +5,8 @@ The tab's form sends, for each stored price, its price and priority as ``price-<
 of the stored prices marked "Will be removed" as ``remove_price`` (their fields are disabled then), and for each row
 added on the page its price and priority as ``new_price`` and ``new_priority``, in pairs. Saving validates every row
 that is kept; when one is invalid nothing is stored and the tab shows the rows as sent with the errors at them.
+
+The criteria of a stored price are edited in a modal of their own and saved there at once (``criteria_saved``).
 """
 
 from dataclasses import dataclass
@@ -13,7 +15,8 @@ from typing import List, Optional, Tuple
 
 from django import forms
 from django.db import models, transaction
-from django.http import QueryDict
+from django.http import HttpRequest, HttpResponse, QueryDict
+from django.shortcuts import render
 
 
 class MethodPriceForm(forms.ModelForm):
@@ -89,3 +92,15 @@ def save_prices(
                 price.priority = position * 10
                 price.save(update_fields=["priority"])
     return True, rows
+
+
+def criteria_saved(request: HttpRequest, price: models.Model, criteria_url_name: str) -> HttpResponse:
+    """The htmx answer to saving the criteria of ``price`` in its modal: the criteria for the price's row on the Prices
+    tab and the request's messages, both out of band (manage/method_prices/price_criteria_saved.html). Only that part
+    of the tab changes, so changes to the prices that are not saved yet stay; ``criteria_url_name`` is the URL name of
+    the modal, for the row's button."""
+    return render(
+        request,
+        "manage/method_prices/price_criteria_saved.html",
+        {"price": price, "criteria_url_name": criteria_url_name},
+    )

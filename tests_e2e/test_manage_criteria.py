@@ -136,8 +136,8 @@ def test_the_order_of_a_shipping_prices_criteria_is_stored_from_its_modal(manage
     expect_types(rows, [CART_PRICE, WEIGHT])
     drag_above(manager_page, rows.nth(1), rows.nth(0))
     expect_types(rows, [WEIGHT, CART_PRICE])
-    with manager_page.expect_navigation():
-        dialog.get_by_role("button", name="Save", exact=True).click()
+    dialog.get_by_role("button", name="Save", exact=True).click()
+    expect(dialog).to_be_hidden()
 
     assert stored_types(price) == [WeightCriterion, CartPriceCriterion]
     manager_page.get_by_role("button", name="Edit Criteria").click()

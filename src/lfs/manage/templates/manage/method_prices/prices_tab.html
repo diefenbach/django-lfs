@@ -78,6 +78,8 @@ URL name of a price's criteria modal; empty_icon, the Bootstrap icon of the empt
                 field.disabled = removing;
             });
             row.querySelector('[name="remove_price"]').checked = removing;
+            // The criteria of a price that is to be removed are not edited.
+            row.querySelector("[data-edit-criteria]").disabled = removing;
             row.querySelector("[data-removed-badge]").hidden = !removing;
             const label = removing ? button.dataset.labelUndo : button.dataset.labelRemove;
             button.setAttribute("aria-label", label);
