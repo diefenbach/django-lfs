@@ -35,8 +35,8 @@ Delete Category
 
     Products are never deleted: they stay in the shop and are only removed from the deleted categories.
 
-View Category
-    Opens the category in the shop.
+View in shop
+    Opens the category in the shop, in a new tab.
 
 Category Tree
 =============

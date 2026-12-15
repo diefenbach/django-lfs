@@ -44,8 +44,8 @@ Delete Product
     Deletes the selected product, after a confirmation. A product with variants is deleted with all its variants;
     the confirmation says how many.
 
-View Product
-    Opens the product in the shop.
+View in shop
+    Opens the product in the shop, in a new tab.
 
 Base Product
     Only on a variant: opens the product the variant belongs to.

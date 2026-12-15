@@ -26,6 +26,11 @@ Upgrading from 1.18.5 to 1.18.6
    ``price-<id>`` and ``priority-<id>`` of each stored price, ``remove_price`` (the ids of the prices to delete) and
    ``new_price`` and ``new_priority`` (in pairs) of the new ones. Their context has ``price_rows`` instead of
    ``prices``.
+#. The buttons that open the shop from the management are called ``View in shop`` and open a new tab; the static
+   block's preview is called ``Preview``. Tell your shop managers. A theme or add-on that overrides the header of a
+   management page (for example ``manage/static_blocks/static_block.html``) should write its htmx actions as
+   ``<button type="button">`` instead of ``<a>``, so they can be reached with the keyboard, and open the shop with
+   ``target="_blank" rel="noopener"``.
 
 Upgrading from 1.18.4 to 1.18.5
 ===============================
