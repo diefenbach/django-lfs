@@ -19,9 +19,10 @@ Joined``. Click a column heading to sort by it, and a customer to see the detail
 The number beside the heading counts all customers the filter finds. More customers load while you scroll down.
 
 Filter
-    Filter by name (first or last name of the customer's addresses) and by the date with ``Start`` and ``End`` or
-    the buttons ``Today``, ``Week`` and ``Month``. Click ``Apply`` to filter and ``Reset`` to show all customers
-    again.
+    Filter by name (first or last name of the customer's addresses) and by the day the customer registered with
+    ``Registered from`` and ``Registered until`` or the buttons ``Today``, ``Week`` and ``Month``. The date filter
+    only finds registered customers: guests have no registration date. Click ``Apply`` to filter and ``Reset`` to
+    show all customers again.
 
 Details
 =======

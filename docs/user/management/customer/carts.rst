@@ -19,8 +19,8 @@ The list shows the carts with ``Cart ID``, ``Customer`` (or ``Anonymous``), ``Pr
 The number beside the heading counts all carts the filter finds. More carts load while you scroll down.
 
 Filter
-    Filter by the date of the last change with ``Start`` and ``End`` or the buttons ``Today``, ``Week`` and
-    ``Month``. Click ``Apply`` to filter and ``Reset`` to show all carts again.
+    Filter by the day of the last change with ``Modified from`` and ``Modified until`` or the buttons ``Today``,
+    ``Week`` and ``Month``. Click ``Apply`` to filter and ``Reset`` to show all carts again.
 
 Details
 =======

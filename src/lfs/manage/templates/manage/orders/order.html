@@ -102,7 +102,7 @@
                     <nav aria-label="Breadcrumb" class="me-2">
                         <ol class="breadcrumb mb-0 small">
                             <li class="breadcrumb-item">{% translate "Orders" %}</li>
-                            <li class="breadcrumb-item active" aria-current="page">{{ current_order.id }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ current_order.number|default:current_order.id }}</li>
                         </ol>
                     </nav>
                     <div class="d-flex flex-wrap gap-2 mb-2">
@@ -157,7 +157,7 @@
                                     <table class="table table-borderless">
                                         <tr>
                                             <td class="fw-bold" style="width: 40%;">{% trans 'Order number' %}:</td>
-                                            <td>{{ current_order.number|default_if_none:"-" }}</td>
+                                            <td>{{ current_order.number|default:current_order.id }}</td>
                                         </tr>
                                         <tr>
                                             <td class="fw-bold">{% trans 'Date' %}:</td>
