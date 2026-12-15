@@ -143,7 +143,7 @@ DIALOGS = {
         lambda: {"create-rate": "7"},
         "lfs_manage_tax",
         "pk",
-        "Tax has been added.",
+        "Product tax has been added.",
     ),
     "property": Dialog(
         "lfs_add_property",

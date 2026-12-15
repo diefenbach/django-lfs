@@ -8,7 +8,7 @@
         <div class="row">
             <aside class="col-12 col-md-3 bg-body border-end p-4 pt-3 scrollable-content">
                 <div class="padding-bottom-100">
-                    <div class="mb-3 fw-semibold">{% translate "Shipping Methods" context "manage" %}</div>
+                    <div class="mb-3 fw-semibold">{% translate "Shipping methods" context "manage" %}</div>
                     <div class="list-group">
                         {% for sm in shipping_methods %}
                             <a class="list-group-item list-group-item-action {% if shipping_method.id == sm.id %}active{% endif %}"
@@ -27,7 +27,7 @@
                     <div class="d-flex justify-content-between fw-semibold">
                         <nav aria-label="Breadcrumb" class="me-2">
                             <ol class="breadcrumb mb-0 small">
-                                <li class="breadcrumb-item">{% translate "Shipping" context "manage" %}</li>
+                                <li class="breadcrumb-item">{% translate "Shipping methods" context "manage" %}</li>
                                 <li class="breadcrumb-item active" aria-current="page">{{ shipping_method.name }}</li>
                             </ol>
                         </nav>                                
@@ -38,7 +38,7 @@
                                     hx-trigger="click"
                                     hx-swap="innerHTML">
                                 <i class="bi bi-plus-circle-fill"></i>
-                                {% translate 'Add Shipping Method' context "manage" %}
+                                {% translate "Add shipping method" context "manage" %}
                             </button>
                             <button type="button" class="btn btn-sm btn-outline-danger me-2"
                                hx-get="{% url 'lfs_manage_delete_shipping_method_confirm' shipping_method.id %}"
@@ -46,7 +46,7 @@
                                hx-trigger="click"
                                hx-swap="innerHTML">
                                 <i class="bi bi-trash"></i>
-                                {% translate 'Delete Shipping Method' context "manage" %}
+                                {% translate "Delete shipping method" context "manage" %}
                             </button>
                         </div>
                     </div>

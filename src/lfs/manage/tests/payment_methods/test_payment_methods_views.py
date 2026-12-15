@@ -102,7 +102,7 @@ class TestDataTab:
 
         response = manager.post(url("lfs_manage_payment_method", cod), data, follow=True)
 
-        assert "Zahlungsweise wurde gespeichert." in response.content.decode()
+        assert "Zahlungsart wurde gespeichert." in response.content.decode()
 
 
 class TestCriteriaTab:

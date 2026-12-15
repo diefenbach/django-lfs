@@ -11,7 +11,7 @@ from collections.abc import Callable
 from typing import Any
 
 from django.conf import settings
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import gettext_lazy as _, pgettext_lazy
 
 # Django apps, LFS, and the add-ons LFS needs, in an order that works. LFS's theme comes first, so its templates win
 # over those of Django's admin (registration/) and of the add-ons; a shop's own theme goes before all of them.
@@ -169,15 +169,15 @@ DEFAULTS: dict[str, Any] = {
         ["lfs.shipping.calculator.NetShippingMethodPriceCalculator", _("Price excludes tax")],
     ],
     "LFS_CRITERIA": [
-        ["lfs.criteria.models.CartPriceCriterion", _("Cart Price")],
-        ["lfs.criteria.models.CombinedLengthAndGirthCriterion", _("Combined Length and Girth")],
-        ["lfs.criteria.models.CountryCriterion", _("Country")],
-        ["lfs.criteria.models.HeightCriterion", _("Height")],
-        ["lfs.criteria.models.LengthCriterion", _("Length")],
-        ["lfs.criteria.models.WidthCriterion", _("Width")],
-        ["lfs.criteria.models.WeightCriterion", _("Weight")],
-        ["lfs.criteria.models.ShippingMethodCriterion", _("Shipping Method")],
-        ["lfs.criteria.models.PaymentMethodCriterion", _("Payment Method")],
+        ["lfs.criteria.models.CartPriceCriterion", pgettext_lazy("manage", "Cart price")],
+        ["lfs.criteria.models.CombinedLengthAndGirthCriterion", pgettext_lazy("manage", "Combined length and girth")],
+        ["lfs.criteria.models.CountryCriterion", pgettext_lazy("manage", "Country")],
+        ["lfs.criteria.models.HeightCriterion", pgettext_lazy("manage", "Height")],
+        ["lfs.criteria.models.LengthCriterion", pgettext_lazy("manage", "Length")],
+        ["lfs.criteria.models.WidthCriterion", pgettext_lazy("manage", "Width")],
+        ["lfs.criteria.models.WeightCriterion", pgettext_lazy("manage", "Weight")],
+        ["lfs.criteria.models.ShippingMethodCriterion", pgettext_lazy("manage", "Shipping method")],
+        ["lfs.criteria.models.PaymentMethodCriterion", pgettext_lazy("manage", "Payment method")],
     ],
 }
 

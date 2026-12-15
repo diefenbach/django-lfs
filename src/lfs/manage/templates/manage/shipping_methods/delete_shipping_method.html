@@ -1,7 +1,7 @@
 {% load i18n %}
 
 <h5 id="modal-title-lg" class="modal-title" hx-swap-oob="true">
-    {% translate 'Delete Shipping Method' context "manage" %}
+    {% translate "Delete shipping method" context "manage" %}
 </h5>
 
 <div class="alert alert-danger">
@@ -11,7 +11,7 @@
 
 <div class="card mb-3">
     <div class="card-body">
-        <h6 class="card-title">{% translate "Shipping Method Details" context "manage" %}</h6>
+        <h6 class="card-title">{% translate "Shipping method details" context "manage" %}</h6>
         <dl class="row mb-0">
             <dt class="col-sm-4">{% translate "ID" context "manage" %}:</dt>
             <dd class="col-sm-8">#{{ shipping_method.id }}</dd>
@@ -39,7 +39,7 @@
     <form method="post" action="{% url 'lfs_manage_delete_shipping_method' shipping_method.id %}" class="d-inline">
         {% csrf_token %}
         <button type="submit" class="btn btn-danger">
-            <i class="bi bi-trash me-1"></i>{% translate 'Delete Shipping Method' context "manage" %}
+            <i class="bi bi-trash me-1"></i>{% translate "Delete shipping method" context "manage" %}
         </button>
     </form>
     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">

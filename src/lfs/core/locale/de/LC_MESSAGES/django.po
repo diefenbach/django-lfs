@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 21:24+0100\n"
+"POT-Creation-Date: 2026-12-15 21:41+0100\n"
 "PO-Revision-Date: 2009-02-22 07:20+0100\n"
 "Last-Translator: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -53,7 +53,7 @@ msgstr "Stadt"
 msgid "State"
 msgstr "Status"
 
-#: addresses/models.py:53 settings.py:174
+#: addresses/models.py:53
 msgid "Country"
 msgstr "Land"
 
@@ -403,19 +403,19 @@ msgstr "Einheit der Verpackungseinheit"
 msgid "Static block"
 msgstr "Statischer Block"
 
-#: catalog/models.py:707 criteria/models.py:814 settings.py:178
+#: catalog/models.py:707 criteria/models.py:814
 msgid "Weight"
 msgstr "Gewicht"
 
-#: catalog/models.py:708 criteria/models.py:591 settings.py:175
+#: catalog/models.py:708 criteria/models.py:591
 msgid "Height"
 msgstr "Höhe"
 
-#: catalog/models.py:709 criteria/models.py:633 settings.py:176
+#: catalog/models.py:709 criteria/models.py:633
 msgid "Length"
 msgstr "Länge"
 
-#: catalog/models.py:710 criteria/models.py:856 settings.py:177
+#: catalog/models.py:710 criteria/models.py:856
 msgid "Width"
 msgstr "Breite"
 
@@ -423,7 +423,7 @@ msgstr "Breite"
 #: order/models.py:165 payment/models.py:76 shipping/models.py:79
 #: voucher/models.py:129
 msgid "Tax"
-msgstr "Mehrwertsteuer"
+msgstr "Steuer"
 
 #: catalog/models.py:714
 msgid "Subtype"
@@ -1107,11 +1107,11 @@ msgstr "Länder"
 
 #: criteria/models.py:675
 msgid "Payment methods"
-msgstr "Zahlungsweisen"
+msgstr "Zahlungsarten"
 
 #: criteria/models.py:742
 msgid "Shipping methods"
-msgstr "Lieferarten"
+msgstr "Versandarten"
 
 #: criteria/settings.py:18
 msgid "Less than or equal to"
@@ -1165,11 +1165,11 @@ msgstr "Die beiden Passwörter stimmen nicht überein."
 
 #: customer/models.py:36
 msgid "Selected shipping method"
-msgstr "Ausgewählte Lieferart"
+msgstr "Ausgewählte Versandart"
 
 #: customer/models.py:44
 msgid "Selected payment method"
-msgstr "Ausgewählte Bezahlmethode"
+msgstr "Ausgewählte Zahlungsart"
 
 #: customer/models.py:52
 msgid "Bank account"
@@ -1483,7 +1483,7 @@ msgstr "Kategorien wurden sortiert."
 #: manage/customer_taxes/views.py:121
 msgctxt "manage"
 msgid "Customer tax has been saved."
-msgstr "Kunden-Mwst. wurden gespeichert."
+msgstr "Kundensteuer wurde gespeichert."
 
 #: manage/customer_taxes/views.py:142 manage/discounts/views.py:148
 #: manage/payment_methods/views.py:147 manage/payment_methods/views.py:295
@@ -1500,7 +1500,7 @@ msgstr "Kunden-Mehrwertsteuer wurde angelegt."
 #: manage/customer_taxes/views.py:204
 msgctxt "manage"
 msgid "Customer tax has been deleted."
-msgstr "Kunden-Mehrwertsteuer wurde gelöscht."
+msgstr "Kundensteuer wurde gelöscht."
 
 #: manage/customers/forms.py:9 manage/products/forms.py:51
 #: manage/reviews/forms.py:9
@@ -1927,9 +1927,10 @@ msgid "Order State"
 msgstr "Bestellstatus"
 
 #: manage/orders/forms.py:36 manage/templates/manage/orders/order.html:233
+#: settings.py:180
 msgctxt "manage"
-msgid "Payment Method"
-msgstr "Zahlungsweise"
+msgid "Payment method"
+msgstr "Zahlungsart"
 
 #: manage/orders/forms.py:43 manage/orders/forms.py:48
 msgctxt "manage"
@@ -1948,8 +1949,8 @@ msgstr "Alle Status"
 
 #: manage/orders/forms.py:70
 msgctxt "manage"
-msgid "All Payment Methods"
-msgstr "Alle Bezahlmethoden"
+msgid "All payment methods"
+msgstr "Alle Zahlungsarten"
 
 #: manage/orders/views.py:221
 msgctxt "manage"
@@ -2004,7 +2005,7 @@ msgstr "Seite wurde gelöscht."
 #: manage/payment_methods/views.py:121
 msgctxt "manage"
 msgid "Payment method has been saved."
-msgstr "Zahlungsweise wurde gespeichert."
+msgstr "Zahlungsart wurde gespeichert."
 
 #: manage/payment_methods/views.py:192 manage/shipping_methods/views.py:188
 msgctxt "manage"
@@ -2019,7 +2020,7 @@ msgstr "Bezahlmethode wurde angelegt."
 #: manage/payment_methods/views.py:241
 msgctxt "manage"
 msgid "Payment method has been deleted."
-msgstr "Bezahlmethode wurde gelöscht."
+msgstr "Zahlungsart wurde gelöscht."
 
 #: manage/portlets/views.py:344
 msgctxt "manage"
@@ -2028,18 +2029,18 @@ msgstr "Die Portlets wurden gespeichert."
 
 #: manage/product_taxes/views.py:70
 msgctxt "manage"
-msgid "Tax has been saved."
-msgstr "Mehrwertsteuer wurde gespeichert."
+msgid "Product tax has been saved."
+msgstr "Produktsteuer wurde gespeichert."
 
 #: manage/product_taxes/views.py:109
 msgctxt "manage"
-msgid "Tax has been added."
-msgstr "Mehrwertsteuer wurde hinzugefügt."
+msgid "Product tax has been added."
+msgstr "Produktsteuer wurde hinzugefügt."
 
 #: manage/product_taxes/views.py:131
 msgctxt "manage"
-msgid "Tax has been deleted."
-msgstr "Mehrwertsteuer wurde gelöscht."
+msgid "Product tax has been deleted."
+msgstr "Produktsteuer wurde gelöscht."
 
 #: manage/products/forms.py:49
 msgctxt "manage"
@@ -2554,7 +2555,7 @@ msgstr "Ungültige Statusdaten"
 #: manage/shipping_methods/views.py:124
 msgctxt "manage"
 msgid "Shipping method has been saved."
-msgstr "Lieferart wurde gespeichert."
+msgstr "Versandart wurde gespeichert."
 
 #: manage/shipping_methods/views.py:210
 msgctxt "manage"
@@ -2564,7 +2565,7 @@ msgstr "Lieferart wurde angelegt."
 #: manage/shipping_methods/views.py:236
 msgctxt "manage"
 msgid "Shipping method has been deleted."
-msgstr "Lieferart wurde gelöscht."
+msgstr "Versandart wurde gelöscht."
 
 #: manage/shop/forms.py:34 manage/shop/forms.py:116
 #: manage/templates/manage/products/tabs/_data.html:9
@@ -3117,9 +3118,10 @@ msgstr "Hersteller"
 
 #: manage/templates/manage/base.html:83
 #: manage/templates/manage/payment_methods/payment_method.html:11
+#: manage/templates/manage/payment_methods/payment_method.html:30
 msgctxt "manage"
-msgid "Payment Methods"
-msgstr "Zahlungsweisen"
+msgid "Payment methods"
+msgstr "Zahlungsarten"
 
 #: manage/templates/manage/base.html:84
 msgctxt "manage"
@@ -3129,23 +3131,24 @@ msgstr "Einstellungen"
 #: manage/templates/manage/base.html:85
 #: manage/templates/manage/shipping_methods/no_shipping_methods.html:15
 #: manage/templates/manage/shipping_methods/shipping_method.html:11
+#: manage/templates/manage/shipping_methods/shipping_method.html:30
 msgctxt "manage"
-msgid "Shipping Methods"
-msgstr "Lieferarten"
+msgid "Shipping methods"
+msgstr "Versandarten"
 
 #: manage/templates/manage/base.html:86
 #: manage/templates/manage/product_taxes/tax.html:10
 #: manage/templates/manage/product_taxes/tax.html:32
 msgctxt "manage"
-msgid "Product Taxes"
-msgstr "MwSt. Produkt"
+msgid "Product taxes"
+msgstr "Produktsteuern"
 
 #: manage/templates/manage/base.html:87
 #: manage/templates/manage/customer_taxes/customer_tax.html:11
 #: manage/templates/manage/customer_taxes/customer_tax.html:30
 msgctxt "manage"
-msgid "Customer Taxes"
-msgstr "MwSt. Kunden"
+msgid "Customer taxes"
+msgstr "Kundensteuern"
 
 #: manage/templates/manage/base.html:93
 msgctxt "manage"
@@ -3833,20 +3836,20 @@ msgstr ""
 #: manage/templates/manage/customer_taxes/add_customer_tax.html:15
 #: manage/templates/manage/customer_taxes/customer_tax.html:41
 msgctxt "manage"
-msgid "Add Customer Tax"
-msgstr "Kunden-Mehrwertsteuer hinzufügen"
+msgid "Add customer tax"
+msgstr "Kundensteuer hinzufügen"
 
 #: manage/templates/manage/customer_taxes/customer_tax.html:19
 msgctxt "manage"
 msgid "No customer taxes found."
-msgstr "Keine Kunden-Mehrwertsteuern gefunden."
+msgstr "Keine Kundensteuern gefunden."
 
 #: manage/templates/manage/customer_taxes/customer_tax.html:49
 #: manage/templates/manage/customer_taxes/delete_customer_tax.html:4
 #: manage/templates/manage/customer_taxes/delete_customer_tax.html:32
 msgctxt "manage"
-msgid "Delete Customer Tax"
-msgstr "Kunden-Mehrwertsteuern löschen"
+msgid "Delete customer tax"
+msgstr "Kundensteuer löschen"
 
 #: manage/templates/manage/customer_taxes/customer_tax.html:59
 #: manage/templates/manage/discounts/discount.html:73
@@ -3860,12 +3863,12 @@ msgstr "Kriterien"
 #: manage/templates/manage/customer_taxes/delete_customer_tax.html:9
 msgctxt "manage"
 msgid "Are you sure you want to delete this customer tax?"
-msgstr "Wollen Sie diese Kunden-Mehrwertsteuer wirklich löschen?"
+msgstr "Wollen Sie diese Kundensteuer wirklich löschen?"
 
 #: manage/templates/manage/customer_taxes/delete_customer_tax.html:14
 msgctxt "manage"
-msgid "Customer Tax Details"
-msgstr "Details der Kunden-Mehrwertsteuer"
+msgid "Customer tax details"
+msgstr "Details der Kundensteuer"
 
 #: manage/templates/manage/customer_taxes/delete_customer_tax.html:19
 #: manage/templates/manage/product_taxes/delete_tax.html:19
@@ -3883,8 +3886,8 @@ msgstr "Beschreibung"
 
 #: manage/templates/manage/customer_taxes/no_customer_taxes.html:13
 msgctxt "manage"
-msgid "No Customer Taxes"
-msgstr "Keine Kunden-Mehrwertsteuern"
+msgid "No customer taxes"
+msgstr "Keine Kundensteuern"
 
 #: manage/templates/manage/customer_taxes/no_customer_taxes.html:15
 msgctxt "manage"
@@ -3892,13 +3895,13 @@ msgid ""
 "You haven't created any customer taxes yet. Customer taxes allow you to apply"
 " different tax rates based on customer criteria."
 msgstr ""
-"Sie haben noch keine Kunden-Mehrwertsteuern angelegt. Damit gelten abhängig "
-"von Kriterien des Kunden andere Steuersätze."
+"Sie haben noch keine Kundensteuern angelegt. Damit gelten abhängig von "
+"Kriterien des Kunden andere Steuersätze."
 
 #: manage/templates/manage/customer_taxes/no_customer_taxes.html:23
 msgctxt "manage"
-msgid "Create Your First Customer Tax"
-msgstr "Erste Kunden-Mehrwertsteuer anlegen"
+msgid "Create your first customer tax"
+msgstr "Erste Kundensteuer anlegen"
 
 #: manage/templates/manage/customers/_customer_rows.html:47
 msgctxt "manage"
@@ -4857,10 +4860,10 @@ msgctxt "manage"
 msgid "Addresses & Methods"
 msgstr "Adressen & Methoden"
 
-#: manage/templates/manage/orders/order.html:227
+#: manage/templates/manage/orders/order.html:227 settings.py:179
 msgctxt "manage"
-msgid "Shipping Method"
-msgstr "Lieferarten"
+msgid "Shipping method"
+msgstr "Versandart"
 
 #: manage/templates/manage/orders/order.html:240
 msgctxt "manage"
@@ -4909,16 +4912,14 @@ msgid "Voucher"
 msgstr "Gutschein"
 
 #: manage/templates/manage/orders/order.html:354
-#: manage/templates/manage/shipping_methods/shipping_method.html:30
 msgctxt "manage"
 msgid "Shipping"
-msgstr "Lieferart"
+msgstr "Versandart"
 
 #: manage/templates/manage/orders/order.html:364
-#: manage/templates/manage/payment_methods/payment_method.html:30
 msgctxt "manage"
 msgid "Payment"
-msgstr "Zahlungsweise"
+msgstr "Zahlungsart"
 
 #: manage/templates/manage/orders/order.html:375
 msgctxt "manage"
@@ -5004,30 +5005,30 @@ msgstr "Seiten suchen"
 #: manage/templates/manage/payment_methods/add_payment_method.html:15
 #: manage/templates/manage/payment_methods/payment_method.html:41
 msgctxt "manage"
-msgid "Add Payment Method"
-msgstr "Bezahlmethode hinzufügen"
+msgid "Add payment method"
+msgstr "Zahlungsart hinzufügen"
 
 #: manage/templates/manage/payment_methods/delete_payment_method.html:4
 #: manage/templates/manage/payment_methods/delete_payment_method.html:38
 #: manage/templates/manage/payment_methods/payment_method.html:49
 msgctxt "manage"
-msgid "Delete Payment Method"
-msgstr "Bezahlmethode löschen"
+msgid "Delete payment method"
+msgstr "Zahlungsart löschen"
 
 #: manage/templates/manage/payment_methods/delete_payment_method.html:9
 msgctxt "manage"
 msgid "Are you sure you want to delete this payment method?"
-msgstr "Wollen Sie diese Bezahlmethode wirklich löschen?"
+msgstr "Wollen Sie diese Zahlungsart wirklich löschen?"
 
 #: manage/templates/manage/payment_methods/delete_payment_method.html:14
 msgctxt "manage"
-msgid "Payment Method Details"
-msgstr "Details der Bezahlmethode"
+msgid "Payment method details"
+msgstr "Details der Zahlungsart"
 
 #: manage/templates/manage/payment_methods/no_payment_methods.html:15
 msgctxt "manage"
-msgid "No Payment Methods"
-msgstr "Keine Bezahlmethoden"
+msgid "No payment methods"
+msgstr "Keine Zahlungsarten"
 
 #: manage/templates/manage/payment_methods/no_payment_methods.html:17
 msgctxt "manage"
@@ -5035,18 +5036,18 @@ msgid ""
 "You haven't created any payment methods yet. Payment methods define how "
 "customers can pay for their orders."
 msgstr ""
-"Sie haben noch keine Bezahlmethoden angelegt. Bezahlmethoden legen fest, wie "
+"Sie haben noch keine Zahlungsarten angelegt. Zahlungsarten legen fest, wie "
 "Kunden ihre Bestellungen bezahlen."
 
 #: manage/templates/manage/payment_methods/no_payment_methods.html:25
 msgctxt "manage"
-msgid "Create Your First Payment Method"
-msgstr "Erste Bezahlmethode anlegen"
+msgid "Create your first payment method"
+msgstr "Erste Zahlungsart anlegen"
 
 #: manage/templates/manage/payment_methods/payment_method.html:19
 msgctxt "manage"
 msgid "No payment methods found."
-msgstr "Keine Bezahlmethoden gefunden."
+msgstr "Keine Zahlungsarten gefunden."
 
 #: manage/templates/manage/payment_methods/payment_method.html:59
 #: manage/templates/manage/products/tabs/_data.html:53
@@ -5147,39 +5148,39 @@ msgstr "Speichern und löschen"
 #: manage/templates/manage/product_taxes/add_tax.html:15
 #: manage/templates/manage/product_taxes/tax.html:43
 msgctxt "manage"
-msgid "Add Tax"
-msgstr "Mehrwertsteuer hinzufügen"
+msgid "Add product tax"
+msgstr "Produktsteuer hinzufügen"
 
 #: manage/templates/manage/product_taxes/delete_tax.html:4
 #: manage/templates/manage/product_taxes/delete_tax.html:37
 #: manage/templates/manage/product_taxes/tax.html:51
 msgctxt "manage"
-msgid "Delete Tax"
-msgstr "Mehrwertsteuer löschen"
+msgid "Delete product tax"
+msgstr "Produktsteuer löschen"
 
 #: manage/templates/manage/product_taxes/delete_tax.html:9
 msgctxt "manage"
-msgid "Are you sure you want to delete this tax?"
-msgstr "Wollen Sie diese Mehrwertsteuer wirklich löschen?"
+msgid "Are you sure you want to delete this product tax?"
+msgstr "Wollen Sie diese Produktsteuer wirklich löschen?"
 
 #: manage/templates/manage/product_taxes/delete_tax.html:14
 msgctxt "manage"
-msgid "Tax Details"
-msgstr "Mehrwertsteuerdetails"
+msgid "Product tax details"
+msgstr "Details der Produktsteuer"
 
 #: manage/templates/manage/product_taxes/delete_tax.html:30
 msgctxt "manage"
 msgid ""
-"This action cannot be undone. The tax will be removed from all products that "
-"currently use it."
+"This action cannot be undone. The product tax will be removed from all "
+"products that currently use it."
 msgstr ""
-"Dies kann nicht rückgängig gemacht werden. Die Mehrwertsteuer wird bei allen "
+"Dies kann nicht rückgängig gemacht werden. Die Produktsteuer wird bei allen "
 "Produkten entfernt, die sie verwenden."
 
 #: manage/templates/manage/product_taxes/no_taxes.html:13
 msgctxt "manage"
-msgid "No Product Taxes"
-msgstr "Keine Produkt-Mehrwertsteuern"
+msgid "No product taxes"
+msgstr "Keine Produktsteuern"
 
 #: manage/templates/manage/product_taxes/no_taxes.html:15
 msgctxt "manage"
@@ -5187,18 +5188,18 @@ msgid ""
 "You haven't created any product taxes yet. Product taxes define the tax rates"
 " applied to your products."
 msgstr ""
-"Sie haben noch keine Produkt-Mehrwertsteuern angelegt. Sie legen die "
-"Steuersätze Ihrer Produkte fest."
+"Sie haben noch keine Produktsteuern angelegt. Sie legen die Steuersätze Ihrer"
+" Produkte fest."
 
 #: manage/templates/manage/product_taxes/no_taxes.html:23
 msgctxt "manage"
-msgid "Create Your First Tax"
-msgstr "Erste Mehrwertsteuer anlegen"
+msgid "Create your first product tax"
+msgstr "Erste Produktsteuer anlegen"
 
 #: manage/templates/manage/product_taxes/tax.html:21
 msgctxt "manage"
-msgid "No taxes found."
-msgstr "Keine Mehrwertsteuern gefunden."
+msgid "No product taxes found."
+msgstr "Keine Produktsteuern gefunden."
 
 #: manage/templates/manage/products/_product_rows.html:37
 msgctxt "manage"
@@ -6424,25 +6425,25 @@ msgstr "SEO speichern"
 #: manage/templates/manage/shipping_methods/no_shipping_methods.html:23
 #: manage/templates/manage/shipping_methods/shipping_method.html:41
 msgctxt "manage"
-msgid "Add Shipping Method"
-msgstr "Lieferart hinzufügen"
+msgid "Add shipping method"
+msgstr "Versandart hinzufügen"
 
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:4
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:42
 #: manage/templates/manage/shipping_methods/shipping_method.html:49
 msgctxt "manage"
-msgid "Delete Shipping Method"
-msgstr "Lieferart löschen"
+msgid "Delete shipping method"
+msgstr "Versandart löschen"
 
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:9
 msgctxt "manage"
 msgid "Are you sure you want to delete this shipping method?"
-msgstr "Wollen Sie diese Lieferart wirklich löschen?"
+msgstr "Wollen Sie diese Versandart wirklich löschen?"
 
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:14
 msgctxt "manage"
-msgid "Shipping Method Details"
-msgstr "Details der Lieferart"
+msgid "Shipping method details"
+msgstr "Details der Versandart"
 
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:35
 msgctxt "manage"
@@ -6450,23 +6451,23 @@ msgid ""
 "This action cannot be undone. All customers using this shipping method will "
 "be switched to the default shipping method."
 msgstr ""
-"Dies kann nicht rückgängig gemacht werden. Alle Kunden mit dieser Lieferart "
-"erhalten die Standard-Lieferart."
+"Dies kann nicht rückgängig gemacht werden. Alle Kunden mit dieser Versandart "
+"erhalten die Standard-Versandart."
 
 #: manage/templates/manage/shipping_methods/no_shipping_methods.html:4
 msgctxt "manage"
-msgid "No Shipping Methods"
-msgstr "Keine Lieferarten"
+msgid "No shipping methods"
+msgstr "Keine Versandarten"
 
 #: manage/templates/manage/shipping_methods/no_shipping_methods.html:16
 msgctxt "manage"
 msgid "There are no shipping methods yet."
-msgstr "Es sind noch keine Lieferarten vorhanden."
+msgstr "Es sind noch keine Versandarten vorhanden."
 
 #: manage/templates/manage/shipping_methods/shipping_method.html:19
 msgctxt "manage"
 msgid "No shipping methods found."
-msgstr "Keine Lieferarten gefunden."
+msgstr "Keine Versandarten gefunden."
 
 #: manage/templates/manage/shop/shop.html:14
 msgctxt "manage"
@@ -7107,7 +7108,7 @@ msgstr "Mindestwarenwert, ab dem die Gutscheine gelten"
 #: manage/vouchers/forms.py:52
 msgctxt "manage"
 msgid "Tax"
-msgstr "Mehrwertsteuer"
+msgstr "Steuer"
 
 #: manage/vouchers/forms.py:54
 msgctxt "manage"
@@ -7209,29 +7210,29 @@ msgstr "Nachname"
 msgid "email"
 msgstr "E-Mail"
 
-#: order/models.py:88 settings.py:179
+#: order/models.py:88
 msgid "Shipping Method"
-msgstr "Lieferarten"
+msgstr "Versandart"
 
 #: order/models.py:90
 msgid "Shipping Price"
-msgstr "Preis Lieferung"
+msgstr "Preis Versandart"
 
 #: order/models.py:91
 msgid "Shipping Tax"
-msgstr "MwSt. Lieferung"
+msgstr "Steuer Versandart"
 
-#: order/models.py:94 settings.py:180
+#: order/models.py:94
 msgid "Payment Method"
-msgstr "Zahlungsweise"
+msgstr "Zahlungsart"
 
 #: order/models.py:96
 msgid "Payment Price"
-msgstr "Preise Zahlmethode"
+msgstr "Preis Zahlungsart"
 
 #: order/models.py:97
 msgid "Payment Tax"
-msgstr "MwSt Bezahlmethode"
+msgstr "Steuer Zahlungsart"
 
 #: order/models.py:100
 msgid "Bank identication code"
@@ -7247,7 +7248,7 @@ msgstr "Gutscheinwert"
 
 #: order/models.py:106
 msgid "Voucher tax"
-msgstr "Gutschein MwSt."
+msgstr "Steuer Gutschein"
 
 #: order/models.py:109
 msgid "pay_link"
@@ -7396,11 +7397,11 @@ msgstr "Durchschnittliche Bewertung"
 msgid "Zip Code"
 msgstr "PLZ"
 
-#: other_translations.py:17 settings.py:172
+#: other_translations.py:17
 msgid "Cart Price"
 msgstr "Preis Warenkorb"
 
-#: other_translations.py:18 settings.py:173
+#: other_translations.py:18
 msgid "Combined Length and Girth"
 msgstr "Gurtmaß"
 
@@ -7455,7 +7456,7 @@ msgstr "Modul"
 
 #: payment/models.py:125
 msgid "Payment method"
-msgstr "Zahlungsweise"
+msgstr "Zahlungsart"
 
 #: payment/settings.py:16
 msgid "Mastercard"
@@ -7546,6 +7547,41 @@ msgstr "Kategorie mit Produkten"
 msgid "Category with subcategories"
 msgstr "Kategorie mit Unterkategorien"
 
+#: settings.py:172
+msgctxt "manage"
+msgid "Cart price"
+msgstr "Preis Warenkorb"
+
+#: settings.py:173
+msgctxt "manage"
+msgid "Combined length and girth"
+msgstr "Gurtmaß"
+
+#: settings.py:174
+msgctxt "manage"
+msgid "Country"
+msgstr "Land"
+
+#: settings.py:175
+msgctxt "manage"
+msgid "Height"
+msgstr "Höhe"
+
+#: settings.py:176
+msgctxt "manage"
+msgid "Length"
+msgstr "Länge"
+
+#: settings.py:177
+msgctxt "manage"
+msgid "Width"
+msgstr "Breite"
+
+#: settings.py:178
+msgctxt "manage"
+msgid "Weight"
+msgstr "Gewicht"
+
 #: shipping/models.py:77
 msgid "Note"
 msgstr "Notiz"
@@ -7556,7 +7592,7 @@ msgstr "Preiskalkulator"
 
 #: shipping/models.py:163
 msgid "shipping_method"
-msgstr "Lieferart"
+msgstr "Versandart"
 
 #: voucher/models.py:32
 msgid "Inactive"
@@ -7830,6 +7866,66 @@ msgstr ""
 #: core/widgets/image.py:21
 msgid "Delete image"
 msgstr "Bild löschen"
+
+#~ msgctxt "manage"
+#~ msgid "Payment Method"
+#~ msgstr "Zahlungsweise"
+
+#~ msgctxt "manage"
+#~ msgid "Tax has been saved."
+#~ msgstr "Mehrwertsteuer wurde gespeichert."
+
+#~ msgctxt "manage"
+#~ msgid "Tax has been added."
+#~ msgstr "Mehrwertsteuer wurde hinzugefügt."
+
+#~ msgctxt "manage"
+#~ msgid "Tax has been deleted."
+#~ msgstr "Mehrwertsteuer wurde gelöscht."
+
+#~ msgctxt "manage"
+#~ msgid "Payment Methods"
+#~ msgstr "Zahlungsweisen"
+
+#~ msgctxt "manage"
+#~ msgid "Shipping Methods"
+#~ msgstr "Lieferarten"
+
+#~ msgctxt "manage"
+#~ msgid "Shipping Method"
+#~ msgstr "Lieferarten"
+
+#~ msgctxt "manage"
+#~ msgid "Delete Payment Method"
+#~ msgstr "Bezahlmethode löschen"
+
+#~ msgctxt "manage"
+#~ msgid "Add Tax"
+#~ msgstr "Mehrwertsteuer hinzufügen"
+
+#~ msgctxt "manage"
+#~ msgid "Delete Tax"
+#~ msgstr "Mehrwertsteuer löschen"
+
+#~ msgctxt "manage"
+#~ msgid "Are you sure you want to delete this tax?"
+#~ msgstr "Wollen Sie diese Mehrwertsteuer wirklich löschen?"
+
+#~ msgctxt "manage"
+#~ msgid "Tax Details"
+#~ msgstr "Mehrwertsteuerdetails"
+
+#~ msgctxt "manage"
+#~ msgid "Create Your First Tax"
+#~ msgstr "Erste Mehrwertsteuer anlegen"
+
+#~ msgctxt "manage"
+#~ msgid "No taxes found."
+#~ msgstr "Keine Mehrwertsteuern gefunden."
+
+#~ msgctxt "manage"
+#~ msgid "Delete Shipping Method"
+#~ msgstr "Lieferart löschen"
 
 #~ msgid "Select start date"
 #~ msgstr "Startdatum auswählen"

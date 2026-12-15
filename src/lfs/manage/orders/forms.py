@@ -33,7 +33,7 @@ class OrderFilterForm(forms.Form):
     )
 
     payment_method = forms.ChoiceField(
-        label=pgettext_lazy("manage", "Payment Method"),
+        label=pgettext_lazy("manage", "Payment method"),
         required=False,
         choices=[],
         widget=forms.Select(attrs={"class": "form-select form-select-sm"}),
@@ -67,7 +67,7 @@ class OrderFilterForm(forms.Form):
             ("", pgettext_lazy("manage", "All States")),
             (OPEN, pgettext_lazy("manage", "Open orders")),
         ] + list(lfs.order.settings.ORDER_STATES)
-        choices = [("", pgettext_lazy("manage", "All Payment Methods"))]
+        choices = [("", pgettext_lazy("manage", "All payment methods"))]
         for pm in PaymentMethod.objects.all().order_by("name"):
             choices.append((str(pm.id), pm.name))
         self.fields["payment_method"].choices = choices
