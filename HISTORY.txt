@@ -26,6 +26,12 @@ Changed
   ``Created until`` for orders, ``Modified from`` and ``Modified until`` for carts, ``Registered from`` and
   ``Registered until`` for customers, where a hint says that the date filter only finds registered customers.
   Before, all three said ``Select start date`` and ``Select end date``.
+* The SEO tabs of products, categories and manufacturers follow the same rules: the meta title is optional (the shop
+  shows the name when it is empty; before, categories and manufacturers required it, and an empty one of a product
+  left the title of its page empty), it holds up to 100 characters (a product's held 80), and the fields come in the
+  order meta title, meta description, meta keywords.
+* The Data tab of a product shows required fields, errors and help texts like the other management forms: required
+  fields carry an asterisk, an error shows at its field with a red border, and the help texts show below the fields.
 * The buttons that open the shop from the management are all called ``View in shop`` and open the shop in a new
   tab, as their arrow icon promises; before, they were called ``View Page``, ``View Product``, ``View Category``,
   ``View Manufacturer`` or ``View Shop`` and opened the shop in the same tab. The preview of a static block is called
@@ -34,6 +40,10 @@ Changed
 
 Fixed
 
+* Saving a variant with the slug of another product shows that error at the field instead of failing with a server
+  error.
+* The error about a slug that is already taken names a product or a manufacturer in the shop's language (German:
+  ``Produkt mit diesem Wert …`` instead of ``Product mit diesem Wert …``).
 * The dialog for deleting a category no longer claims that its sub categories are deleted too, which they were not.
 * Deleting a product with variants deletes its variants as well. Before, they stayed without a product, and the
   shop failed with a server error when it calculated their price. The new command ``cleanup_orphaned_variants``

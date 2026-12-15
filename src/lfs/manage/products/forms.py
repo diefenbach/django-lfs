@@ -7,8 +7,6 @@ from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import pgettext_lazy
 
-from crispy_forms.helper import FormHelper
-from crispy_forms.layout import Layout, Fieldset, Field, Div
 
 import lfs.core.utils
 from lfs.catalog.models import Product
@@ -390,6 +388,7 @@ class VariantDataForm(CheckboxClassMixin, forms.ModelForm):
                     field.widget.attrs["class"] = field.widget.attrs.get("class", "") + " form-select"
 
     def clean(self):
+        super().clean()  # also has the slug checked for uniqueness
         if self.instance:
             redirect_to = self.data.get("redirect_to", "")
             if redirect_to != "":
@@ -460,69 +459,15 @@ class ProductStockForm(CheckboxClassMixin, forms.ModelForm):
 
 
 class SEOForm(CheckboxClassMixin, ModelForm):
-    """Form to add/edit seo properties of a product."""
-
-    def __init__(self, *args, **kwargs):
-        super(SEOForm, self).__init__(*args, **kwargs)
-
-        # Add Bootstrap classes to form fields
-        for field_name, field in self.fields.items():
-            if hasattr(field.widget, "attrs"):
-                widget_class = field.widget.__class__.__name__
-                if widget_class in [
-                    "TextInput",
-                    "EmailInput",
-                    "URLInput",
-                    "NumberInput",
-                    "Textarea",
-                    "DateInput",
-                    "DateTimeInput",
-                ]:
-                    field.widget.attrs["class"] = field.widget.attrs.get("class", "") + " form-control"
-                elif widget_class in ["Select"]:
-                    field.widget.attrs["class"] = field.widget.attrs.get("class", "") + " form-select"
-
-        # Crispy forms helper for SEO data
-        self.helper = FormHelper()
-        self.helper.form_method = "post"
-        self.helper.form_tag = False  # Don't render form tag, template handles it
-        self.helper.layout = Layout(
-            Fieldset(
-                _("Meta Title"),
-                Div(
-                    Field("active_meta_title", wrapper_class="col-md-2"),
-                    Field("meta_title", wrapper_class="col-md-10"),
-                    css_class="row",
-                ),
-                css_class="lfs-form-section",
-            ),
-            Fieldset(
-                _("Meta Keywords"),
-                Div(
-                    Field("active_meta_keywords", wrapper_class="col-md-2"),
-                    Field("meta_keywords", wrapper_class="col-md-10"),
-                    css_class="row",
-                ),
-                css_class="lfs-form-section",
-            ),
-            Fieldset(
-                _("Meta Description"),
-                Div(
-                    Field("active_meta_description", wrapper_class="col-md-2"),
-                    Field("meta_description", wrapper_class="col-md-10"),
-                    css_class="row",
-                ),
-                css_class="lfs-form-section",
-            ),
-        )
+    """Form to edit the SEO data of a product; a variant uses its own values only where its checkbox is set."""
 
     class Meta:
         model = Product
         fields = (
             "active_meta_title",
             "meta_title",
-            "active_meta_keywords",
-            "meta_keywords",
             "active_meta_description",
             "meta_description",
+            "active_meta_keywords",
+            "meta_keywords",
         )
