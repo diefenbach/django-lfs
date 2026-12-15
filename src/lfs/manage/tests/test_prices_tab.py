@@ -11,7 +11,7 @@ from django.db.models import Model
 from django.test import Client
 from django.urls import reverse
 
-from lfs.criteria.models import CartPriceCriterion
+from lfs.criteria.models import CartPriceCriterion, Criterion
 from lfs.payment.models import PaymentMethod, PaymentMethodPrice
 from lfs.shipping.models import ShippingMethod, ShippingMethodPrice
 
@@ -26,6 +26,7 @@ class Kind:
     price_model: type[Model]
     method_field: str
     url_name: str
+    delete_url_name: str
 
     def method(self) -> Model:
         return self.create_method()
@@ -36,6 +37,9 @@ class Kind:
     def url(self, method: Model) -> str:
         return reverse(self.url_name, kwargs={"id": method.id})
 
+    def delete_url(self, method: Model) -> str:
+        return reverse(self.delete_url_name, kwargs={"id": method.id})
+
 
 @pytest.fixture(
     params=[
@@ -44,12 +48,14 @@ class Kind:
             ShippingMethodPrice,
             "shipping_method",
             "lfs_manage_shipping_method_prices",
+            "lfs_manage_delete_shipping_method",
         ),
         Kind(
             lambda: PaymentMethod.objects.create(name="Invoice", price=1.0),
             PaymentMethodPrice,
             "payment_method",
             "lfs_manage_payment_method_prices",
+            "lfs_manage_delete_payment_method",
         ),
     ],
     ids=["shipping", "payment"],
@@ -193,6 +199,34 @@ def test_saving_keeps_the_criteria_of_a_changed_price(manager: Client, kind: Kin
     assert price.price == 2.0
     [criterion] = price.get_criteria()
     assert criterion.value == 50
+
+
+def test_removing_a_price_deletes_its_criteria_and_keeps_those_of_the_others(manager: Client, kind: Kind) -> None:
+    """Catches criteria left in the database without their price, as deleting a price did before LFS 1.18.6."""
+    method = kind.method()
+    removed = kind.price(method, 1.0, priority=10)
+    kept = kind.price(method, 2.0, priority=20)
+    CartPriceCriterion.objects.create(content=removed, operator=CartPriceCriterion.GREATER_THAN, value=50)
+    CartPriceCriterion.objects.create(content=kept, operator=CartPriceCriterion.GREATER_THAN, value=80)
+
+    manager.post(
+        kind.url(method), {"remove_price": [str(removed.id)], f"price-{kept.id}": "2", f"priority-{kept.id}": "20"}
+    )
+
+    assert [criterion.value for criterion in CartPriceCriterion.objects.all()] == [80]
+    assert Criterion.objects.count() == 1
+
+
+def test_deleting_a_method_deletes_the_criteria_of_its_prices(manager: Client, kind: Kind) -> None:
+    """Catches criteria left in the database when a method is deleted with its prices."""
+    method = kind.method()
+    price = kind.price(method, 1.0)
+    CartPriceCriterion.objects.create(content=price, operator=CartPriceCriterion.GREATER_THAN, value=50)
+
+    manager.post(kind.delete_url(method))
+
+    assert not kind.price_model.objects.exists()
+    assert not Criterion.objects.exists() and not CartPriceCriterion.objects.exists()
 
 
 def test_shows_the_stored_prices_with_two_decimals_and_their_criteria(manager: Client, kind: Kind) -> None:
