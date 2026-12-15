@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 21:41+0100\n"
+"POT-Creation-Date: 2026-12-15 21:42+0100\n"
 "PO-Revision-Date: 2009-02-22 07:20+0100\n"
 "Last-Translator: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -2591,7 +2591,7 @@ msgctxt "manage"
 msgid "Back-in-stock notifications"
 msgstr "Benachrichtigungen bei Lieferbarkeit"
 
-#: manage/shop/forms.py:59
+#: manage/shop/forms.py:59 manage/templates/manage/base.html:139
 msgctxt "manage"
 msgid "Rating mails"
 msgstr "Bewertungsmails"
@@ -2994,6 +2994,8 @@ msgid "Products show no form and no mail goes out."
 msgstr "Produkte zeigen kein Formular, und es geht keine Mail hinaus."
 
 #: manage/templates/manage/back_in_stock/back_in_stock_list.html:46
+#: manage/templates/manage/base.html:84
+#: manage/templates/manage/shop/shop.html:14
 msgctxt "manage"
 msgid "Shop settings"
 msgstr "Shop-Einstellungen"
@@ -3105,7 +3107,7 @@ msgstr "Shop"
 #: manage/templates/manage/delivery_times/delivery_time.html:10
 #: manage/templates/manage/delivery_times/delivery_time.html:44
 msgctxt "manage"
-msgid "Delivery Times"
+msgid "Delivery times"
 msgstr "Lieferzeiten"
 
 #: manage/templates/manage/base.html:82
@@ -3122,11 +3124,6 @@ msgstr "Hersteller"
 msgctxt "manage"
 msgid "Payment methods"
 msgstr "Zahlungsarten"
-
-#: manage/templates/manage/base.html:84
-msgctxt "manage"
-msgid "Preferences"
-msgstr "Einstellungen"
 
 #: manage/templates/manage/base.html:85
 #: manage/templates/manage/shipping_methods/no_shipping_methods.html:15
@@ -3171,15 +3168,17 @@ msgstr "Produkte"
 
 #: manage/templates/manage/base.html:98
 msgctxt "manage"
-msgid "Products Overview"
+msgid "Product overview"
 msgstr "Produktübersicht"
 
 #: manage/templates/manage/base.html:107
+#: manage/templates/manage/products/tabs/_properties.html:33
+#: manage/templates/manage/properties/tabs/_products.html:10
 #: manage/templates/manage/properties/tabs/_property_groups.html:33
 #: manage/templates/manage/property_groups/property_group.html:11
 #: manage/templates/manage/property_groups/property_group.html:70
 msgctxt "manage"
-msgid "Property Groups"
+msgid "Property groups"
 msgstr "Eigenschaftsgruppen"
 
 #: manage/templates/manage/base.html:112
@@ -3196,6 +3195,7 @@ msgstr "Seiten"
 
 #: manage/templates/manage/base.html:116
 #: manage/templates/manage/static_blocks/static_block.html:11
+#: manage/templates/manage/static_blocks/static_block.html:45
 msgctxt "manage"
 msgid "Static blocks"
 msgstr "Statische Blöcke"
@@ -3243,21 +3243,24 @@ msgstr "Marketing"
 
 #: manage/templates/manage/base.html:135
 #: manage/templates/manage/featured/featured.html:10
+#: manage/templates/manage/featured/featured.html:30
+#: portlet/models/featured.py:21
 msgctxt "manage"
-msgid "Featured"
-msgstr "Herausgestellt"
+msgid "Featured products"
+msgstr "Herausgestellte Produkte"
 
 #: manage/templates/manage/base.html:136
+#: manage/templates/manage/topsellers/topseller.html:10
 msgctxt "manage"
-msgid "Topseller"
+msgid "Topsellers"
 msgstr "Topseller"
 
 #: manage/templates/manage/base.html:137
-#: manage/templates/manage/voucher/delete_voucher_group.html:22
-#: manage/templates/manage/voucher/voucher_group.html:74
+#: manage/templates/manage/voucher/voucher_group.html:11
+#: manage/templates/manage/voucher/voucher_group.html:45
 msgctxt "manage"
-msgid "Vouchers"
-msgstr "Gutscheine"
+msgid "Voucher groups"
+msgstr "Gutscheingruppen"
 
 #: manage/templates/manage/base.html:138
 #: manage/templates/manage/discounts/discount.html:11
@@ -3266,20 +3269,16 @@ msgctxt "manage"
 msgid "Discounts"
 msgstr "Rabatte"
 
-#: manage/templates/manage/base.html:139
-msgctxt "manage"
-msgid "Rating Mails"
-msgstr "Bewertungsmails"
-
 #: manage/templates/manage/base.html:145
 msgctxt "manage"
 msgid "Utils"
 msgstr "Werkzeuge"
 
 #: manage/templates/manage/base.html:148
+#: manage/templates/manage/tools/tools.html:13
 msgctxt "manage"
-msgid "Miscellaneous"
-msgstr "Verschiedenes"
+msgid "Tools"
+msgstr "Werkzeuge"
 
 #: manage/templates/manage/base.html:149
 #: manage/templates/manage/information/environment.html:11
@@ -4427,11 +4426,6 @@ msgctxt "manage"
 msgid "Search the products of this discount"
 msgstr "Produkte dieses Rabatts suchen"
 
-#: manage/templates/manage/featured/featured.html:30
-msgctxt "manage"
-msgid "Featured Products"
-msgstr "Herausgestellte Produkte"
-
 #: manage/templates/manage/image_browser/image_browser_modal.html:9
 msgctxt "manage"
 msgid "Select Image"
@@ -5473,12 +5467,6 @@ msgctxt "manage"
 msgid "Search property groups"
 msgstr "Eigenschaftsgruppen suchen"
 
-#: manage/templates/manage/products/tabs/_properties.html:33
-#: manage/templates/manage/properties/tabs/_products.html:10
-msgctxt "manage"
-msgid "Property groups"
-msgstr "Eigenschaftsgruppen"
-
 #: manage/templates/manage/products/tabs/_properties.html:38
 msgctxt "manage"
 msgid "There are no property groups yet."
@@ -6469,11 +6457,6 @@ msgctxt "manage"
 msgid "No shipping methods found."
 msgstr "Keine Versandarten gefunden."
 
-#: manage/templates/manage/shop/shop.html:14
-msgctxt "manage"
-msgid "Shop Settings"
-msgstr "Shop-Einstellungen"
-
 #: manage/templates/manage/shop/tabs/_unit_handle.html:6
 #: manage/templates/manage/snippets/sortable_item_handle.html:12
 msgctxt "manage"
@@ -6696,20 +6679,10 @@ msgctxt "manage"
 msgid "Upload files"
 msgstr "Dateien hochladen"
 
-#: manage/templates/manage/tools/tools.html:13
-msgctxt "manage"
-msgid "Tools"
-msgstr "Werkzeuge"
-
 #: manage/templates/manage/tools/tools.html:47
 msgctxt "manage"
 msgid "Execute"
 msgstr "Ausführen"
-
-#: manage/templates/manage/topsellers/topseller.html:10
-msgctxt "manage"
-msgid "Topsellers"
-msgstr "Topseller"
 
 #: manage/templates/manage/topsellers/topseller.html:30
 msgctxt "manage"
@@ -6738,6 +6711,12 @@ msgstr "Wollen Sie diese Gutscheingruppe wirklich löschen?"
 msgctxt "manage"
 msgid "Voucher Group Details"
 msgstr "Details der Gutscheingruppe"
+
+#: manage/templates/manage/voucher/delete_voucher_group.html:22
+#: manage/templates/manage/voucher/voucher_group.html:74
+msgctxt "manage"
+msgid "Vouchers"
+msgstr "Gutscheine"
 
 #: manage/templates/manage/voucher/delete_voucher_group.html:30
 msgctxt "manage"
@@ -6925,11 +6904,6 @@ msgctxt "manage"
 msgid "Add vouchers"
 msgstr "Gutscheine hinzufügen"
 
-#: manage/templates/manage/voucher/voucher_group.html:11
-msgctxt "manage"
-msgid "Voucher groups"
-msgstr "Gutscheingruppen"
-
 #: manage/templates/manage/voucher/voucher_group.html:25
 msgctxt "manage"
 msgid "Search voucher groups"
@@ -6939,11 +6913,6 @@ msgstr "Gutscheingruppen suchen"
 msgctxt "manage"
 msgid "No voucher groups found."
 msgstr "Keine Gutscheingruppen gefunden."
-
-#: manage/templates/manage/voucher/voucher_group.html:45
-msgctxt "manage"
-msgid "Voucher Groups"
-msgstr "Gutscheingruppen"
 
 #: manage/templates/manage/voucher/voucher_group.html:74
 msgctxt "manage"
@@ -7483,10 +7452,6 @@ msgid "The voucher has been used up meanwhile, please check your order."
 msgstr ""
 "Der Gutschein ist inzwischen aufgebraucht, bitte prüfen Sie Ihre Bestellung."
 
-#: portlet/models/featured.py:21
-msgid "Featured products"
-msgstr "Herausgestellte Produkte"
-
 #: portlet/models/featured.py:23 portlet/models/forsale.py:20
 #: portlet/models/latest.py:24
 msgid "Limit"
@@ -7515,10 +7480,12 @@ msgid "Show manufacturer filters"
 msgstr "Herstellerfilter anzeigen"
 
 #: portlet/models/forsale.py:18
+msgctxt "manage"
 msgid "Product Forsale"
 msgstr "Im Angebot"
 
 #: portlet/models/latest.py:22
+msgctxt "manage"
 msgid "Latest products"
 msgstr "Neueste Produkte"
 
@@ -7866,6 +7833,46 @@ msgstr ""
 #: core/widgets/image.py:21
 msgid "Delete image"
 msgstr "Bild löschen"
+
+#~ msgctxt "manage"
+#~ msgid "Delivery Times"
+#~ msgstr "Lieferzeiten"
+
+#~ msgctxt "manage"
+#~ msgid "Preferences"
+#~ msgstr "Einstellungen"
+
+#~ msgctxt "manage"
+#~ msgid "Property Groups"
+#~ msgstr "Eigenschaftsgruppen"
+
+#~ msgctxt "manage"
+#~ msgid "Featured"
+#~ msgstr "Herausgestellt"
+
+#~ msgctxt "manage"
+#~ msgid "Topseller"
+#~ msgstr "Topseller"
+
+#~ msgctxt "manage"
+#~ msgid "Rating Mails"
+#~ msgstr "Bewertungsmails"
+
+#~ msgctxt "manage"
+#~ msgid "Miscellaneous"
+#~ msgstr "Verschiedenes"
+
+#~ msgctxt "manage"
+#~ msgid "Featured Products"
+#~ msgstr "Herausgestellte Produkte"
+
+#~ msgctxt "manage"
+#~ msgid "Shop Settings"
+#~ msgstr "Shop-Einstellungen"
+
+#~ msgctxt "manage"
+#~ msgid "Voucher Groups"
+#~ msgstr "Gutscheingruppen"
 
 #~ msgctxt "manage"
 #~ msgid "Payment Method"

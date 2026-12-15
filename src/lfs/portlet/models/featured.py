@@ -2,7 +2,7 @@
 from django import forms
 from django.db import models
 from django.template.loader import render_to_string
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import gettext_lazy as _, pgettext_lazy
 
 # portlets imports
 from portlets.models import Portlet
@@ -18,7 +18,7 @@ class FeaturedPortlet(Portlet):
     class Meta:
         app_label = "portlet"
 
-    name = _("Featured products")
+    name = pgettext_lazy("manage", "Featured products")
 
     limit = models.IntegerField(_("Limit"), default=5)
     current_category = models.BooleanField(_("Use current category"), default=False)
