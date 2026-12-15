@@ -56,9 +56,30 @@ Changed
   only. Before, an app installed before ``lfs.core``, such as the default theme or Django's admin, replaced some of
   them with its own wording for the shop: German ``Letzte Bestellungen`` and ``Wertung`` on the dashboard,
   ``Empfohlene Produkte`` in the portlet palette, ``E-Mail-Adresse`` in the customer list.
+* The management shows each kind of value in one format: date and time in the language's short format without
+  weekday (``14.12.2026 08:50``; before also ``14. Dezember 2026 08:50`` on the order and review pages and
+  ``Mo, 14.12.2026`` on the dashboard), a date alone in the language's short date format (the vouchers showed
+  ``14.12.2026`` in every language), money with the shop's currency (the vouchers and the parent prices of a variant
+  showed ``€``), percentages as ``19 %`` (before ``19.0%``, ``19,0`` and ``5,00 %``; also the tax selects, as
+  ``str()`` of a tax), whole quantities without decimals in the carts, an empty value as ``–`` and the active state as
+  the badge ``Active``/``Inactive``. The cart list shows its products as names instead of a Python list, and the cart
+  page names its customer like the list instead of ``None/…``.
+* The lists of the management follow one set of rules: the newest entries first, 50 entries a page in every list
+  and every sidebar (before 22, 30, 50, 8 or 10), and the orders, carts, products, back-in-stock notifications and
+  sent rating mails can be ordered by their column headers like the customers and reviews. Filter selects offer
+  ``All``, the name fields say ``Filter by name...``, and every filter field has a label for screen readers. The
+  order list shows the ``Total`` and finds an order by its number, the cart list finds a cart by its customer's
+  name. A click on a rating mail's row opens its order. Rows offer no delete button any more (carts, reviews,
+  products): an entry is deleted on its own page; only the back-in-stock notifications, which have no page, keep
+  it. Prices and SKUs are plain text, and the product overview opens the shop with ``View in shop`` in a new tab.
+* The value of a criterion is a number input like the other number fields of the management: the browser shows the
+  number in its language and sends it with a decimal point.
 
 Fixed
 
+* Icon-only buttons in the lists of orders, customers, carts, reviews and products and on a customer's page have a
+  label for screen readers, and the page links of ``manage/snippets/pagination.html`` keep their ``href`` with htmx,
+  so the keyboard reaches them.
 * Saving a variant with the slug of another product shows that error at the field instead of failing with a server
   error.
 * The error about a slug that is already taken names a product or a manufacturer in the shop's language (German:

@@ -58,6 +58,19 @@ Upgrading from 1.18.5 to 1.18.6
    ``LFS_CRITERIA`` itself keeps its own labels and should do the same. Tell your shop managers about the German
    terms: ``Versandart``, ``Zahlungsart``, ``Produktsteuer``, ``Kundensteuer``, ``Shop-Einstellungen``,
    ``Werkzeuge`` and ``Gutscheingruppen``.
+#. The lists of the management show 50 entries a page and can be ordered by their column headers; rows no longer
+   have a delete button (carts, reviews, products): tell your shop managers that they delete an entry on its page. A
+   theme or add-on that overrides a list or row template of the management should take over the headers
+   (``manage/snippets/sortable_header.html``), the formats of ``lfs_manage_tags`` (``short_datetime``,
+   ``short_date``, ``currency``, ``percent``, ``quantity``, ``or_dash``, ``active_badge``) and the ``aria-label`` of
+   its icon buttons, and give the column ``Total`` to the order list (``manage/orders/_order_rows.html`` has six
+   columns now). The views ``SetCustomerOrderingView`` and ``SetReviewOrderingView`` keep their URLs; the functions
+   ``get_customer_ordering`` and ``get_review_ordering`` and the methods ``get_ordering`` of the customer and review
+   filter services are gone, use ``CUSTOMER_ORDERING`` and ``REVIEW_ORDERING`` (``lfs.manage.list_ordering``).
+#. ``str()`` of a tax is the rate in the active language, ``19 %`` (with a no-break space), instead of ``19.0%``.
+   Code that parses it should read ``rate`` instead.
+#. The order filter (``lfs.order.filters.filter_orders``) finds an order by its number too: ``name`` matches the
+   customer's names or the order number.
 
 Upgrading from 1.18.4 to 1.18.5
 ===============================

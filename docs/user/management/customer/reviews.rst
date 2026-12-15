@@ -13,7 +13,8 @@ List
    :alt: The list of reviews
 
 The list shows the reviews with ``ID``, ``Customer``, ``Product``, ``Rating``, ``Active`` and ``Created``, the newest
-first. Click a column heading to sort by it, and a review to see the details.
+first. Click a column heading to sort by it, and a review to see the details; you delete a review on its page (see
+:doc:`/user/management/lists`).
 
 The number beside the heading counts all reviews the filter finds. More reviews load while you scroll down.
 

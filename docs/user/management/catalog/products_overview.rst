@@ -18,7 +18,7 @@ Filter
 
 The filter on the left shows only the products that match all its fields:
 
-Product name
+Name (``Filter by name...``)
     Products whose name or short description contains the entered text.
 
 SKU
@@ -42,14 +42,14 @@ Stock
     products that manage their stock amount and have a stock amount from 1 up to the threshold you set at the tile (5
     until you change it), and products with a variant that does.
 
-Click ``Search`` to filter and ``Reset`` to show all products again.
+Click ``Search`` to filter and ``Reset`` to show all products again. A select set to ``All`` does not filter.
 
 Actions
 =======
 
-Click a row or the pencil (``Edit Product``) to open the product in the :ref:`product management
-<products_management>`. The arrow (``View Product``) opens the product in the shop, the trash can (``Delete
-Product``) deletes it, after a confirmation; a product with variants is deleted with its variants.
+Click a row or the eye (``Edit Product``) to open the product in the :ref:`product management
+<products_management>`; you delete a product there. The arrow out of a box (``View in shop``) opens the product in the
+shop, in a new tab. Click a column heading to sort by it (see :doc:`/user/management/lists`).
 
-The number above the table counts all products the filter finds. The table shows 22 products at first and loads more
+The number above the table counts all products the filter finds. The table shows 50 products at first and loads more
 while you scroll down.
