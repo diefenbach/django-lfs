@@ -9,7 +9,7 @@
        href="{% url 'lfs_manage_cart' c.id %}">
        <div class="d-flex justify-content-between align-items-center">
            <div>
-               <strong>Cart #{{ c.id }}</strong><br>
+               <strong>{% trans "Cart" %} #{{ c.id }}</strong><br>
                <small class="{% if cart.id == c.id %}text-white-50{% else %}text-muted{% endif %}">
                    {{ c.modification_date|date:"SHORT_DATETIME_FORMAT" }}
                </small>
