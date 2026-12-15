@@ -50,7 +50,7 @@ Add the product
 That's it
 =========
 
-Click ``View Product``: the product page has a select box ``Size`` with the options and their prices
+Click ``View in shop``: the product page has a select box ``Size`` with the options and their prices
 (``50 × 50 cm / 4.00 EUR``). In the cart the cushion costs its price plus the price of the selected size, e.g.
 32.90 for ``60 × 60 cm``.
 

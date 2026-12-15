@@ -21,8 +21,8 @@ Delete Delivery Time
     Deletes the selected delivery time, after a confirmation. Products, shipping methods and the shop's default
     delivery time (see :doc:`preferences`) that use it are left without a delivery time.
 
-View Shop
-    Opens the shop.
+View in shop
+    Opens the shop in a new tab.
 
 .. rst-class:: lfs-tab
 

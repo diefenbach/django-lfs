@@ -99,7 +99,7 @@ def test_manager_deletes_action(manager_page: Page, new_action) -> None:
     new_action("Contact", position=20)
 
     manager_page.goto(f"/manage/action/{action.id}/data")
-    manager_page.get_by_role("link", name="Delete action").click()
+    manager_page.get_by_role("button", name="Delete action").click()
     manager_page.get_by_role("dialog").get_by_role("button", name="Delete Action").click()
 
     sidebar = manager_page.get_by_role("complementary")

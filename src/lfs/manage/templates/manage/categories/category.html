@@ -21,14 +21,14 @@
                         <div class="fw-semibold">{% trans "Categories" %}</div>
                         <div class="d-flex gap-1">
                             <button type="button" class="btn btn-sm btn-outline-secondary" id="toggle-dnd"
-                                    title="{% trans 'Toggle drag & drop' %}">
+                                    title="{% trans 'Toggle drag & drop' %}" aria-label="{% trans 'Toggle drag & drop' %}">
                                 <i class="bi bi-lock"></i>
                                 <i class="bi bi-unlock"></i>
                             </button>
-                            <button type="button" class="btn btn-sm btn-outline-secondary" id="expand-all" title="{% trans 'Expand all categories' %}">
+                            <button type="button" class="btn btn-sm btn-outline-secondary" id="expand-all" title="{% trans 'Expand all categories' %}" aria-label="{% trans 'Expand all categories' %}">
                                 <i class="bi bi-arrows-expand"></i>
                             </button>
-                            <button type="button" class="btn btn-sm btn-outline-secondary" id="collapse-all" title="{% trans 'Collapse all categories' %}">
+                            <button type="button" class="btn btn-sm btn-outline-secondary" id="collapse-all" title="{% trans 'Collapse all categories' %}" aria-label="{% trans 'Collapse all categories' %}">
                                 <i class="bi bi-arrows-collapse"></i>
                             </button>
                         </div>
@@ -64,9 +64,10 @@
                     </nav>                                
                     <div class="site-actions mb-2 d-flex gap-2" id="site-actions">
                         <a class="btn btn-sm btn-outline-secondary"
-                            href="{% url 'lfs_manage_category_by_id' category.id %}">
-                            <i class="bi bi-box-arrow-up-right"></i>
-                            {% trans 'View Category' %}
+                            href="{% url 'lfs_manage_category_by_id' category.id %}" target="_blank" rel="noopener">
+                            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                            {% translate "View in shop" context "manage" %}
+                            <span class="visually-hidden">({% trans 'opens in a new tab' %})</span>
                         </a>
 
                         {# Adding and deleting in one menu keeps the header calm; deleting is last and set apart. #}

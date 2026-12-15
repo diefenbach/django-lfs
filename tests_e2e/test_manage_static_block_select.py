@@ -111,17 +111,19 @@ def test_after_a_rejected_save_the_text_follows_the_chosen_block(manager_page: P
     expect(manager_page.get_by_text("Also used in: Bulb")).to_be_hidden()
 
 
-def test_the_eye_shows_the_chosen_block_without_leaving_the_page(manager_page: Page, shop) -> None:
-    """The pencil opens only the saved block; the eye shows any chosen block, also an unsaved one, in place."""
+def test_the_preview_shows_the_chosen_block_without_leaving_the_page(manager_page: Page, shop) -> None:
+    """The pencil opens only the saved block; the preview shows any chosen block, also an unsaved one, in place."""
     guide = StaticBlock.objects.create(name="Guide", html="<p>Guide text</p>")
     StaticBlock.objects.create(name="Intro", html="<p>Intro text</p>")
     lamp = Product.objects.create(name="Lamp", slug="lamp", static_block=guide)
     back = reverse("lfs_manage_product_data", kwargs={"id": lamp.id})
 
     manager_page.goto(back)
-    eye = manager_page.locator("#id_static_block").locator("..").get_by_role("button", name="Preview Static Block")
+    preview_button = (
+        manager_page.locator("#id_static_block").locator("..").get_by_role("button", name="Preview Static Block")
+    )
     choose(manager_page, "Static block", "intro", "Intro")
-    eye.click()
+    preview_button.click()
 
     preview = manager_page.get_by_role("dialog")
     expect(preview.get_by_role("heading", name="Preview Static Block: Intro")).to_be_visible()
@@ -133,4 +135,4 @@ def test_the_eye_shows_the_chosen_block_without_leaving_the_page(manager_page: P
 
     # Nothing chosen: nothing to show.
     choose(manager_page, "Static block", "", "No static block")
-    expect(eye).to_be_hidden()
+    expect(preview_button).to_be_hidden()
