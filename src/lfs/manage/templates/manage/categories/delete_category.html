@@ -27,10 +27,10 @@
             <dd class="col-sm-8">{{ category.parent.name }}</dd>
             {% endif %}
             
-            {% if category.category_set.exists %}
+            {% if subcategories %}
             <dt class="col-sm-4">{% trans "Sub Categories" %}:</dt>
             <dd class="col-sm-8">
-                {% for subcategory in category.category_set.all %}
+                {% for subcategory in subcategories %}
                     <span class="badge bg-secondary me-1">{{ subcategory.name }}</span>
                 {% endfor %}
             </dd>
@@ -39,15 +39,41 @@
     </div>
 </div>
 
-{% if category.category_set.exists %}
-<div class="alert alert-warning">
+{% if subcategories %}
+<fieldset class="mb-3">
+    <legend class="fs-6 fw-semibold">{% trans "What should happen to the subcategories?" %}</legend>
+    <div class="form-check mb-2">
+        <input class="form-check-input" type="radio" form="delete-category-form" name="subcategories" value="move" checked id="delete-category-move">
+        <label class="form-check-label" for="delete-category-move">
+            {% if category.parent %}
+                {% blocktrans with parent=category.parent.name %}Move subcategories up one level (under “{{ parent }}”){% endblocktrans %}
+            {% else %}
+                {% trans "Move subcategories up one level (to the top level)" %}
+            {% endif %}
+            <div class="form-text">
+                {% blocktrans count counter=subcategories|length %}The {{ counter }} subcategory moves up one level, with its own subcategories, into the place of the deleted category.{% plural %}The {{ counter }} subcategories move up one level, with their own subcategories, into the place of the deleted category.{% endblocktrans %}
+            </div>
+        </label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" form="delete-category-form" name="subcategories" value="delete" id="delete-category-delete">
+        <label class="form-check-label" for="delete-category-delete">
+            {% trans "Delete subcategories as well" %}
+            <div class="form-text">
+                {% blocktrans count counter=all_subcategories_count %}The category is deleted together with its {{ counter }} subcategory, including nested ones.{% plural %}The category is deleted together with its {{ counter }} subcategories, including nested ones.{% endblocktrans %}
+            </div>
+        </label>
+    </div>
+</fieldset>
+
+<div class="alert alert-info">
     <i class="bi bi-info-circle me-2"></i>
-    {% trans "This category has sub categories that will also be deleted." %}
+    {% trans "Products are not deleted: they stay in the shop and are only removed from the deleted categories." %}
 </div>
 {% endif %}
 
 <div class="d-flex justify-content-start gap-2">
-    <form method="post" action="{% url 'lfs_manage_delete_category' category.id %}" class="d-inline">
+    <form method="post" action="{% url 'lfs_manage_delete_category' category.id %}" id="delete-category-form" class="d-inline">
         {% csrf_token %}
         <button type="submit" class="btn btn-danger">
             <i class="bi bi-trash me-1"></i>{% trans 'Delete Category' %}

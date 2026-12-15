@@ -4,7 +4,6 @@ from urllib.parse import urlencode
 from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
-from django.forms import Form
 from django.http import HttpRequest, HttpResponse, HttpResponseBadRequest, HttpResponseRedirect
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
@@ -14,13 +13,14 @@ from django.views.generic import UpdateView, CreateView, DeleteView, RedirectVie
 
 from lfs.caching.utils import lfs_get_object_or_404
 from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
-from lfs.manage.categories.forms import CategoryAddForm, CategoryForm, CategoryViewForm
+from lfs.manage.categories.forms import CategoryAddForm, CategoryDeleteForm, CategoryForm, CategoryViewForm
 from lfs.manage.portlets.views import PortletsInlineView
 from lfs.catalog.models import Category
 from lfs.core.signals import category_changed
 from lfs.manage.product_lists import offered_products, picked_products
 from lfs.marketing import product_lists
 from lfs.core.utils import set_category_levels
+from lfs.manage import utils as manage_utils
 from django.template.loader import render_to_string
 
 
@@ -369,9 +369,14 @@ class CategoryDeleteConfirmView(PermissionRequiredMixin, TemplateView):
     template_name = "manage/categories/delete_category.html"
     permission_required = "core.manage_shop"
 
-    def get_context_data(self, **kwargs):
+    def get_context_data(self, **kwargs: Any) -> Dict[str, Any]:
+        """Adds the category, its direct subcategories and the number of all its subcategories, nested ones
+        included, which the choice of the dialog names."""
         context = super().get_context_data(**kwargs)
-        context["category"] = get_object_or_404(Category, pk=self.kwargs["id"])
+        category = get_object_or_404(Category, pk=self.kwargs["id"])
+        context["category"] = category
+        context["subcategories"] = list(category.category_set.order_by("position"))
+        context["all_subcategories_count"] = len(_subcategory_ids(category))
         return context
 
 
@@ -383,24 +388,52 @@ class CategoryDeleteView(DirectDeleteMixin, SuccessMessageMixin, PermissionRequi
     permission_required = "core.manage_shop"
     success_message = _("Category has been deleted.")
 
+    form_class = CategoryDeleteForm
+
     def get_success_url(self):
         return reverse("lfs_manage_categories")
 
-    def form_valid(self, form: Form) -> HttpResponse:
-        """Deletes the category and renumbers its siblings. Its children become top-level categories
-        (``Category.parent`` is SET_NULL), so the top level is renumbered too and all levels are set again."""
-        parent = self.object.parent
-        has_children = self.object.category_set.exists()
+    def form_valid(self, form: CategoryDeleteForm) -> HttpResponse:
+        """Deletes the category and, as the manager chose, moves its subcategories up one level, into its place
+        among its siblings, or deletes them with it. Positions and levels are set again afterwards. Products are
+        never deleted; they only lose their assignments to the deleted categories."""
+        category = self.object
+        parent = category.parent
+
+        if form.cleaned_data["subcategories"] == CategoryDeleteForm.DELETE:
+            Category.objects.filter(pk__in=_subcategory_ids(category)).delete()
+            response = super().form_valid(form)
+            manage_utils.update_category_positions(parent)
+            return response
+
+        siblings = list(Category.objects.filter(parent=parent).order_by("position"))
+        index = siblings.index(category)
+        children = list(category.category_set.order_by("position"))
+        for position, sibling in enumerate(siblings[:index] + children + siblings[index + 1 :]):
+            sibling.parent = parent
+            sibling.position = position
+            sibling.save()
         response = super().form_valid(form)
-
-        from lfs.manage import utils as manage_utils
-
         manage_utils.update_category_positions(parent)
-        if has_children:
-            manage_utils.update_category_positions(None)
+        if children:
             set_category_levels()
-
         return response
+
+    def form_invalid(self, form: CategoryDeleteForm) -> HttpResponse:
+        """Rejects an unknown choice for the subcategories without deleting anything. The dialog posts only valid
+        values, so this answers only forged or broken requests."""
+        return HttpResponseBadRequest("Invalid choice for the subcategories.")
+
+
+def _subcategory_ids(category: Category) -> List[int]:
+    """Return the ids of all subcategories of ``category``, nested ones included, read from the database (not from
+    the cache of ``Category.get_all_children``)."""
+    ids: List[int] = []
+    level = [category.pk]
+    while level:
+        level = list(Category.objects.filter(parent__in=level).values_list("pk", flat=True))
+        ids.extend(level)
+    return ids
 
 
 class CategoryViewByIDView(PermissionRequiredMixin, RedirectView):
