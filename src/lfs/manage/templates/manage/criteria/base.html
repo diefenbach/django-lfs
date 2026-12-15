@@ -1,4 +1,4 @@
-{% load i18n static %}
+{% load i18n l10n static %}
 {% comment %}
 One row of a criteria form (manage/criteria/criteria_table.html, criteria.js), rendered by Criterion.render. The hidden
 input "criterion" sends the row's id in the order of the rows, which is the order the criteria are saved in; the handle
@@ -46,9 +46,9 @@ are disabled, so not sent) until it is clicked again, and takes a row added on t
         {% block values %}
             {% if value_type == criterion.INPUT %}
                 <input class="form-control form-control-sm criterion-value"
-                       type="text"
+                       type="number" step="any"
                        name="value-{{ id }}"
-                       value="{{ value }}" />
+                       value="{{ value|unlocalize }}" />
             {% endif %}
             {% if value_type == criterion.SELECT %}
                 <select name="value-{{ id }}"
