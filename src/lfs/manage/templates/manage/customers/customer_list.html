@@ -62,12 +62,12 @@
                             </div>
                             <div class="form-text mb-2">{% translate "Only finds registered customers: guests have no registration date." context "manage" %}</div>
                             <div class="btn-group d-flex mt-2">
-                                <button type="submit" class="btn btn-primary btn-sm">
-                                    <i class="bi bi-check-circle me-1"></i>{% translate "Apply" context "manage" %}
-                                </button>
                                 <a href="{% url 'lfs_reset_customer_filters' %}" class="btn btn-outline-secondary btn-sm">
                                     <i class="bi bi-arrow-clockwise me-1"></i>{% translate "Reset" context "manage" %}
                                 </a>
+                                <button type="submit" class="btn btn-primary btn-sm">
+                                    <i class="bi bi-check-circle me-1"></i>{% translate "Apply" context "manage" %}
+                                </button>
                             </div>
                         </form>
                     </div>

@@ -34,10 +34,10 @@ errors the form comes back, otherwise the portlet's row goes onto the tab; nothi
         {% if adding %}<input type="hidden" name="adding" value="1" />{% endif %}
     </form>
 </div>
-<div class="modal-footer">
-    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% translate 'Cancel' context "manage" %}</button>
-    <button type="submit" form="portlet-add-form" class="btn btn-primary">
-        <i class="bi bi-check-lg me-1" aria-hidden="true"></i>
-        {% translate 'Apply' context "manage" %}
-    </button>
-</div>
+{% if adding %}
+    {% translate "Add portlet" context "manage" as label %}
+    {% include "manage/snippets/dialog_buttons.html" with label=label icon="plus-circle" form_id="portlet-add-form" only %}
+{% else %}
+    {% translate "Apply changes" context "manage" as label %}
+    {% include "manage/snippets/dialog_buttons.html" with label=label icon="check-lg" form_id="portlet-add-form" only %}
+{% endif %}

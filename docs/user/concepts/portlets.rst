@@ -75,7 +75,7 @@ Add new portlet
 
 Edit a portlet
     Click the pencil beside the portlet. A dialog opens with the fields of the portlet type; change them and click
-    ``Apply``. A field with an invalid value keeps the dialog open and shows the error. A stored portlet is marked
+    ``Apply changes``. A field with an invalid value keeps the dialog open and shows the error. A stored portlet is marked
     ``Changed``. To move a portlet, drag it.
 
 Remove a portlet
