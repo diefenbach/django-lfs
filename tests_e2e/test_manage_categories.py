@@ -269,6 +269,25 @@ def test_actions_menu_adds_and_deletes_categories(manager_page: Page, shop) -> N
     expect(manager_page.get_by_role("dialog").get_by_text("Decking", exact=True)).to_be_visible()
 
 
+def test_deleting_a_category_with_the_choice_to_delete_its_subcategories_deletes_them(manager_page: Page, shop) -> None:
+    """The choice sits outside the dialog's form and is tied to it by its form attribute: if that were lost, the
+    browser would not post it and the subcategories would be moved instead of deleted."""
+    decking = Category.objects.create(name="Decking", slug="decking", level=1)
+    boards = Category.objects.create(name="Boards", slug="boards", parent=decking, level=2)
+    Category.objects.create(name="Screws", slug="screws", parent=boards, level=3)
+    manager_page.goto(f"/manage/category/{decking.id}/data")
+
+    manager_page.get_by_role("button", name="Actions").click()
+    manager_page.get_by_role("button", name="Delete Category").click()
+    dialog = manager_page.get_by_role("dialog")
+    expect(dialog.get_by_label("Move subcategories up one level (to the top level)")).to_be_checked()
+    dialog.get_by_label("Delete subcategories as well").check()
+    dialog.get_by_role("button", name="Delete Category").click()
+
+    expect(manager_page.get_by_text("Category has been deleted.")).to_be_visible()
+    assert not Category.objects.exists()
+
+
 def test_view_and_seo_tabs_have_the_save_pill_with_cancel(manager_page: Page, shop) -> None:
     """Every form tab of a category saves and cancels from the same pill at the bottom of the screen."""
     decking = Category.objects.create(name="Decking", slug="decking", meta_title="Old title")

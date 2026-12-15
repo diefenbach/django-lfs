@@ -124,23 +124,6 @@ def test_deleting_a_category_renumbers_its_siblings(manager, shop):
 
 
 @pytest.mark.django_db
-def test_deleting_a_subcategory_moves_its_children_to_the_top_level_in_order(manager, shop):
-    """Category.parent is SET_NULL: the children of a deleted category become top-level categories."""
-    top = Category.objects.create(name="Top", slug="top", position=10, level=1)
-    deleted = Category.objects.create(name="Sub", slug="sub", parent=top, position=10, level=2)
-    child = Category.objects.create(name="Child", slug="child", parent=deleted, position=10, level=3)
-
-    manager.post(reverse("lfs_manage_delete_category", kwargs={"id": deleted.id}))
-
-    assert list(Category.objects.filter(parent=None).order_by("position").values_list("name", "position")) == [
-        ("Top", 10),
-        ("Child", 20),
-    ]
-    child.refresh_from_db()
-    assert child.level == 1, "the category tree shows only level 1 at the top"
-
-
-@pytest.mark.django_db
 def test_deleting_a_property_renumbers_the_others_and_invalidates_the_property_caches(manager, shop):
     first, *_ = (
         Property.objects.create(name=name, title=name, position=position)

@@ -730,7 +730,7 @@ class Product(models.Model):
     # Product Variants
     variant_position = models.IntegerField(default=999)
     parent = models.ForeignKey(
-        "self", models.SET_NULL, blank=True, null=True, verbose_name=_("Parent"), related_name="variants"
+        "self", models.CASCADE, blank=True, null=True, verbose_name=_("Parent"), related_name="variants"
     )
     active_name = models.BooleanField(_("Active name"), default=False)
     active_sku = models.BooleanField(_("Active SKU"), default=False)

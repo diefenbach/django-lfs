@@ -61,7 +61,7 @@
 
                         <a class="btn btn-sm btn-outline-danger me-2"
                            hx-get="{% url 'lfs_manage_delete_action_confirm' action.id %}"
-                           hx-target="#modal-body-sm"
+                           hx-target="#modal-body-lg"
                            hx-trigger="click"
                            hx-swap="innerHTML"
                            href="#">
@@ -99,7 +99,6 @@
         </main>
     </div>
     {% include 'manage/snippets/modals/modal-lg.html' %}
-    {% include 'manage/snippets/modals/modal-sm.html' %}
 
     <script>
         window.LFS_SORT_ACTIONS_URL = '{% url "lfs_manage_sort_actions" %}';

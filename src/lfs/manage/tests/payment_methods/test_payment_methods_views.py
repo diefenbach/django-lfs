@@ -95,6 +95,15 @@ class TestDataTab:
         assert response["Location"] == url("lfs_manage_payment_method", cod)
         assert messages_of(response) == ["Payment method has been saved."]
 
+    def test_a_german_shop_says_the_method_was_saved_not_added(self, manager, cod, settings):
+        settings.LANGUAGE_CODE = "de"
+        form = manager.get(url("lfs_manage_payment_method", cod)).context["form"]
+        data = {n: v for n in form.fields if n != "image" and (v := form[n].value()) is not None and v is not False}
+
+        response = manager.post(url("lfs_manage_payment_method", cod), data, follow=True)
+
+        assert "Zahlungsweise wurde gespeichert." in response.content.decode()
+
 
 class TestCriteriaTab:
     def test_saves_a_criterion_of_the_method(self, manager, cod):

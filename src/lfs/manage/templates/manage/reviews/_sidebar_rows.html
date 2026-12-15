@@ -9,9 +9,9 @@
        href="{% url 'lfs_manage_review' r.id %}">
        <div class="d-flex justify-content-between align-items-center">
            <div>
-               <strong>Review #{{ r.id }}</strong><br>
+               <strong>{% trans "Review" %} #{{ r.id }}</strong><br>
                <small class="{% if review.id == r.id %}text-white-50{% else %}text-muted{% endif %}">
-                   {{ r.user_name|default:"Anonymous" }}
+                   {{ r.user_name|default:_("Anonymous") }}
                </small>
            </div>
            <div class="text-end">

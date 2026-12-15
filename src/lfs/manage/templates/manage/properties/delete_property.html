@@ -20,7 +20,7 @@
             <dd class="col-sm-8">{{ property.name }}</dd>
             
             <dt class="col-sm-4">{% trans "Type" %}:</dt>
-            <dd class="col-sm-8">{{ property.type|default:"-" }}</dd>
+            <dd class="col-sm-8">{{ property.get_type_display }}</dd>
             
             <dt class="col-sm-4">{% trans "Required" %}:</dt>
             <dd class="col-sm-8">
