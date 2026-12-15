@@ -38,18 +38,18 @@ class OrderFilterForm(forms.Form):
     )
 
     start = forms.DateField(
-        label=_("Start Date"),
+        label=_("Created from"),
         required=False,
         widget=forms.DateInput(
-            attrs={"class": "form-control form-control-sm dateinput", "placeholder": _("Select start date")},
+            attrs={"class": "form-control form-control-sm dateinput", "placeholder": _("Created from")},
         ),
     )
 
     end = forms.DateField(
-        label=_("End Date"),
+        label=_("Created until"),
         required=False,
         widget=forms.DateInput(
-            attrs={"class": "form-control form-control-sm dateinput", "placeholder": _("Select end date")},
+            attrs={"class": "form-control form-control-sm dateinput", "placeholder": _("Created until")},
         ),
     )
 

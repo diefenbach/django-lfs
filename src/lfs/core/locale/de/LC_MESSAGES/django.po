@@ -1643,6 +1643,35 @@ msgstr "Enddatum"
 msgid "Select end date"
 msgstr "Enddatum auswählen"
 
+#: manage/carts/forms.py:9
+msgid "Modified from"
+msgstr "Geändert ab"
+
+#: manage/carts/forms.py:16
+msgid "Modified until"
+msgstr "Geändert bis"
+
+#: manage/customers/forms.py:21
+msgid "Registered from"
+msgstr "Registriert ab"
+
+#: manage/customers/forms.py:32
+msgid "Registered until"
+msgstr "Registriert bis"
+
+#: manage/templates/manage/customers/customer.html:64
+#: manage/templates/manage/customers/customer_list.html:61
+msgid "Only finds registered customers: guests have no registration date."
+msgstr "Findet nur registrierte Kunden: Gäste haben kein Registrierungsdatum."
+
+#: manage/orders/forms.py:41
+msgid "Created from"
+msgstr "Erstellt ab"
+
+#: manage/orders/forms.py:49
+msgid "Created until"
+msgstr "Erstellt bis"
+
 #: manage/carts/views.py:183
 msgid "Cart filters have been updated."
 msgstr "Warenkorbfilter wurden aktualisiert."
