@@ -1,6 +1,20 @@
 HISTORY
 =======
 
+1.18.6 (unreleased)
+===================
+
+Changed
+
+* Deleting a category with sub categories (``Management > Catalog > Categories > Delete Category``) lets the manager
+  choose what happens to them: they move up one level, into the place of the deleted category (the default), or
+  they are deleted with it, nested ones included. Before, they always moved to the top level of the catalog, also
+  when the deleted category was a sub category itself. Products are never deleted.
+
+Fixed
+
+* The dialog for deleting a category no longer claims that its sub categories are deleted too, which they were not.
+
 1.18.5 (2026-12-15)
 ===================
 

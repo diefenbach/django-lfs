@@ -7,6 +7,13 @@ Upgrade notes
 This page describes the changes you should know about when upgrading LFS to a newer version. The full list of
 changes is in the :doc:`release_notes`.
 
+Upgrading from 1.18.5 to 1.18.6
+===============================
+
+#. Deleting a category with sub categories in the management interface moves them up one level by default, under
+   the parent of the deleted category; before, they always moved to the top level. The delete dialog now asks
+   whether to move them or to delete them as well. Nothing changes for categories without sub categories.
+
 Upgrading from 1.18.4 to 1.18.5
 ===============================
 
