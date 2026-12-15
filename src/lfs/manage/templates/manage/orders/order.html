@@ -1,6 +1,8 @@
 {% extends "manage/base.html" %}
 {% load i18n static crispy_forms_tags lfs_tags lfs_manage_tags %}
 
+{% block title %}{{ current_order.number|default:current_order.id }} – {% translate "Orders" context "manage" %} – {% endblock %}
+
 {% block help_link %}user/management/customer/orders.html{% endblock %}
 {% block section %}manage-order{% endblock %}
 
@@ -103,33 +105,17 @@
             </aside>
 
             <main class="col-12 col-md-9 p-4 pt-3 scrollable-content">
-                <div class="d-flex justify-content-between fw-semibold">
-                    <nav aria-label="Breadcrumb" class="me-2">
-                        <ol class="breadcrumb mb-0 small">
-                            <li class="breadcrumb-item">{% translate "Orders" context "manage" %}</li>
-                            <li class="breadcrumb-item active" aria-current="page">{{ current_order.number|default:current_order.id }}</li>
-                        </ol>
-                    </nav>
-                    <div class="d-flex flex-wrap gap-2 mb-2">
-                        <a href="{% url 'lfs_manage_orders' %}" class="btn btn-outline-primary btn-sm">
-                            <i class="bi bi-list"></i> {% translate "All Orders" context "manage" %}
-                        </a>
-                        <button class="btn btn-outline-primary btn-sm"
-                            hx-get="{% url 'lfs_manage_send_order_confirm' current_order.id %}"
-                            hx-target="#modal-body-lg"
-                            hx-trigger="click"
-                            hx-swap="innerHTML">
-                            <i class="bi bi-envelope"></i> {% translate "Resend Order" context "manage" %}
-                        </button>
-                        <button class="btn btn-outline-danger btn-sm"
-                            hx-get="{% url 'lfs_manage_delete_order_confirm' current_order.id %}"
-                            hx-target="#modal-body-lg"
-                            hx-trigger="click"
-                            hx-swap="innerHTML">
-                            <i class="bi bi-trash"></i> {% translate "Delete Order" context "manage" %}
-                        </button>
-                    </div>
-                </div>
+                {% url 'lfs_manage_orders' as header_orders_url %}
+                {% translate "Orders" context "manage" as header_section %}
+                {% url 'lfs_manage_delete_order_confirm' current_order.id as header_delete_url %}
+                {% translate "Delete Order" context "manage" as header_delete_label %}
+                {% page_header section=header_section title=current_order.number|default:current_order.id delete_url=header_delete_url delete_label=header_delete_label section_url=header_orders_url %}
+                    <button type="button" class="btn btn-sm btn-outline-primary"
+                            hx-get="{% url 'lfs_manage_send_order_confirm' current_order.id %}" hx-target="#modal-body-lg" hx-swap="innerHTML">
+                        <i class="bi bi-envelope" aria-hidden="true"></i>
+                        {% translate "Resend Order" context "manage" %}
+                    </button>
+                {% endpage_header %}
 
                 <div class="padding-bottom-100">
                     <!-- Order State Change -->

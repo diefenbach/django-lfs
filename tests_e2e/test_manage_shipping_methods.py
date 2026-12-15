@@ -24,7 +24,7 @@ def add_shipping_method(page: Page, name: str) -> None:
     dialog.get_by_role("textbox").fill(name)
     dialog.get_by_role("button", name="Add shipping method").click()
     # Wait for the browser to arrive before looking into the database: the click returns before the server has saved.
-    expect(page.get_by_role("navigation", name="Breadcrumb")).to_contain_text(name)
+    expect(page.get_by_role("heading", level=1)).to_contain_text(name)
 
 
 def test_adding_from_data_tab_creates_a_method_and_leaves_the_open_one_alone(

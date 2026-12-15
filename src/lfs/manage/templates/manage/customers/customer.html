@@ -1,5 +1,7 @@
 {% extends "manage/base.html" %}
-{% load i18n static crispy_forms_tags lfs_tags %}
+{% load i18n static crispy_forms_tags lfs_tags lfs_manage_tags %}
+
+{% block title %}{{ customer.id }} – {% translate "Customers" context "manage" %} – {% endblock %}
 
 {% block help_link %}user/management/customer/customers.html{% endblock %}
 
@@ -84,19 +86,9 @@
             </aside>
 
             <main class="col-12 col-md-9 p-4 pt-3 scrollable-content">
-                <div class="d-flex justify-content-between fw-semibold">
-                    <nav aria-label="Breadcrumb" class="me-2">
-                        <ol class="breadcrumb mb-0 small">
-                            <li class="breadcrumb-item">{% translate "Customers" context "manage" %}</li>
-                            <li class="breadcrumb-item active" aria-current="page">{{ customer.id }}</li>
-                        </ol>
-                    </nav>                                                
-                    <div class="d-flex gap-2 mb-2">
-                        <a href="{% url 'lfs_manage_customers' %}" class="btn btn-outline-primary btn-sm">
-                            <i class="bi bi-list"></i> {% translate "All Customers" context "manage" %}
-                        </a>
-                    </div>
-                </div>
+                {% url 'lfs_manage_customers' as header_customers_url %}
+                {% translate "Customers" context "manage" as header_section %}
+                {% page_header section=header_section title=customer.id section_url=header_customers_url %}{% endpage_header %}
 
                 <!-- Only Data Tab Content -->
                 {% include "manage/customers/tabs/_data.html" %}

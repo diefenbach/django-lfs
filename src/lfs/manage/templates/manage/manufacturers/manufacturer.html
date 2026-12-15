@@ -1,6 +1,8 @@
 {% extends "manage/base.html" %}
 {% load i18n static crispy_forms_tags lfs_manage_tags %}
 
+{% block title %}{{ manufacturer.name }} – {% translate "Manufacturers" context "manage" %} – {% endblock %}
+
 {% block help_link %}user/management/shop/manufacturers.html{% endblock %}
 {% block section %}manage-manufacturer{% endblock %}
 {% block content %}
@@ -37,40 +39,14 @@
 
             <main class="col-12 col-md-9 p-4 pt-3 scrollable-content">
                 <div class="padding-bottom-100">
-                    <div class="d-flex justify-content-between fw-semibold">
-                        <nav aria-label="Breadcrumb" class="me-2">
-                            <ol class="breadcrumb mb-0 small">
-                                <li class="breadcrumb-item">{% translate "Manufacturers" context "manage" %}</li>
-                                <li class="breadcrumb-item active" aria-current="page">{{ manufacturer.name }}</li>
-                            </ol>
-                        </nav>                                
-                        <div class="site-actions mb-2" id="site-actions">
-                            <button class="btn btn-sm btn-outline-primary me-2" 
-                                hx-get="{% url 'lfs_manage_add_manufacturer' %}?came_from={% url 'lfs_manage_manufacturer' manufacturer.id %}"
-                                hx-target="#modal-body-lg"
-                                hx-trigger="click" 
-                                hx-swap="innerHTML">
-                                <i class="bi bi-plus-circle-fill"></i>
-                                {% translate 'Add Manufacturer' context "manage" %}
-                            </button>
-
-                            <button class="btn btn-sm btn-outline-danger me-2"
-                                hx-get="{% url 'lfs_delete_manufacturer_confirm' manufacturer.id %}"
-                                hx-target="#modal-body-lg"
-                                hx-trigger="click"
-                                hx-swap="innerHTML">
-                                <i class="bi bi-trash"></i>
-                                {% translate 'Delete Manufacturer' context "manage" %}
-                            </button>
-
-                            <a class="btn btn-sm btn-outline-secondary"
-                                href="{% url 'lfs_manufacturer_by_id' manufacturer.id %}" target="_blank" rel="noopener">
-                                <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
-                                {% translate "View in shop" context "manage" %}
-                                <span class="visually-hidden">({% translate 'opens in a new tab' context "manage" %})</span>
-                            </a>
-                        </div>
-                    </div>
+                    {% url 'lfs_manage_manufacturer' manufacturer.id as header_manufacturer_url %}
+                    {% translate "Manufacturers" context "manage" as header_section %}
+                    {% url 'lfs_manage_add_manufacturer' as header_add_url %}
+                    {% translate "Add Manufacturer" context "manage" as header_add_label %}
+                    {% url 'lfs_delete_manufacturer_confirm' manufacturer.id as header_delete_url %}
+                    {% translate "Delete Manufacturer" context "manage" as header_delete_label %}
+                    {% url 'lfs_manufacturer_by_id' manufacturer.id as header_view_url %}
+                    {% page_header section=header_section title=manufacturer.name add_url=header_add_url|add:"?came_from="|add:header_manufacturer_url add_label=header_add_label delete_url=header_delete_url delete_label=header_delete_label view_url=header_view_url %}{% endpage_header %}
 
                     <ul class="nav nav-tabs" id="manufacturerTabs" role="tablist" hx-swap-oob="true">
                         {% for key, url in tabs %}

@@ -297,10 +297,9 @@ function showMessages(html) {
 // Shows an error message the way the server renders one, for a failed request whose answer brings no message.
 function showErrorMessage(text) {
     const alert = document.createElement('div');
-    alert.className = 'alert alert-danger position-fixed top-0 end-0 m-3 fade show';
+    alert.className = 'alert alert-danger lfs-message fade show';
     // Announced by screen readers, as it appears without a page load.
     alert.setAttribute('role', 'alert');
-    alert.style.zIndex = '1050';
     alert.dataset.autoDismiss = '';
     alert.textContent = text;
     document.body.append(alert);

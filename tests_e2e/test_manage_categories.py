@@ -249,22 +249,17 @@ def test_cancel_resets_the_category_data_to_the_stored_values(manager_page: Page
     assert (decking.name, decking.description) == ("Decking", "<p>Hard wood.</p>")
 
 
-def test_actions_menu_adds_and_deletes_categories(manager_page: Page, shop) -> None:
-    """Adding and deleting sit in one actions menu; viewing the category in the shop stays a button of its own."""
+def test_header_adds_and_deletes_categories(manager_page: Page, shop) -> None:
+    """Adding a top category, adding a subcategory and deleting are header buttons like on every other page."""
     decking = Category.objects.create(name="Decking", slug="decking")
     manager_page.goto(f"/manage/category/{decking.id}/data")
-    actions = manager_page.get_by_role("button", name="Actions")
 
     expect(manager_page.get_by_role("link", name="View in shop")).to_be_visible()
-    expect(manager_page.get_by_role("button", name="Delete Category")).to_be_hidden()
-
-    actions.click()
     expect(manager_page.get_by_role("button", name="Add Top Category")).to_be_visible()
-    manager_page.get_by_role("button", name="Add Category").click()
+    manager_page.get_by_role("button", name="Add Category", exact=True).click()
     expect(manager_page.get_by_role("dialog")).to_contain_text("Add Sub Category")
 
     manager_page.keyboard.press("Escape")
-    actions.click()
     manager_page.get_by_role("button", name="Delete Category").click()
     expect(manager_page.get_by_role("dialog").get_by_text("Decking", exact=True)).to_be_visible()
 
@@ -277,7 +272,6 @@ def test_deleting_a_category_with_the_choice_to_delete_its_subcategories_deletes
     Category.objects.create(name="Screws", slug="screws", parent=boards, level=3)
     manager_page.goto(f"/manage/category/{decking.id}/data")
 
-    manager_page.get_by_role("button", name="Actions").click()
     manager_page.get_by_role("button", name="Delete Category").click()
     dialog = manager_page.get_by_role("dialog")
     expect(dialog.get_by_label("Move subcategories up one level (to the top level)")).to_be_checked()

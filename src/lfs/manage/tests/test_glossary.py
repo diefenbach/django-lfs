@@ -28,8 +28,9 @@ def text(fragment: str) -> str:
 
 
 def breadcrumb_root(html: str) -> str:
-    """Return the text of the first breadcrumb item of a page."""
-    return text(re.search(r'<li class="breadcrumb-item[^"]*"[^>]*>(.*?)</li>', html, re.S).group(1))
+    """Return the text of the first breadcrumb item of a page's heading."""
+    heading = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S).group(1)
+    return text(re.search(r'class="breadcrumb-item[^"]*"[^>]*>(.*?)</(?:a|span)>', heading, re.S).group(1))
 
 
 def menu_items(html: str) -> dict[str, str]:

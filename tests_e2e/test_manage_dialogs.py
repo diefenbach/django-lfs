@@ -30,7 +30,7 @@ def test_manager_adds_a_shipping_method_with_the_keyboard(
     passed = tab_to(manager_page, dialog.get_by_role("button", name="Add shipping method"))
     manager_page.keyboard.press("Enter")
 
-    expect(manager_page.get_by_role("navigation", name="Breadcrumb")).to_contain_text("Express")
+    expect(manager_page.get_by_role("heading", level=1)).to_contain_text("Express")
     assert passed[-2:] == ["Cancel", "Add shipping method"]
     assert ShippingMethod.objects.filter(name="Express").exists()
 
@@ -48,6 +48,6 @@ def test_manager_deletes_a_shipping_method_with_the_keyboard(
     passed = tab_to(manager_page, dialog.get_by_role("button", name="Delete shipping method"))
     manager_page.keyboard.press("Enter")
 
-    expect(manager_page.get_by_role("navigation", name="Breadcrumb")).not_to_contain_text("Express")
+    expect(manager_page.get_by_role("heading", level=1)).not_to_contain_text("Express")
     assert passed[-2:] == ["Cancel", "Delete shipping method"]
     assert not ShippingMethod.objects.filter(pk=express.pk).exists()

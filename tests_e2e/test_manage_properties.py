@@ -26,7 +26,7 @@ from tests_e2e.test_manage_product_lists import drag, row
 
 def test_manager_adds_first_property_after_a_wrong_name(manager_page: Page, shop) -> None:
     manager_page.goto("/manage/properties")
-    manager_page.get_by_role("button", name="Add Your First Property").click()
+    manager_page.get_by_role("button", name="Add Property").click()
     dialog = manager_page.get_by_role("dialog")
 
     # Blanks pass the browser's check of the required field but not the server's, which strips them.
@@ -34,7 +34,7 @@ def test_manager_adds_first_property_after_a_wrong_name(manager_page: Page, shop
     dialog.get_by_role("button", name="Add Property").click()
 
     expect(dialog.get_by_text("This field is required.")).to_be_visible()
-    expect(manager_page.get_by_role("heading", name="No Properties Found")).to_be_visible()
+    expect(manager_page.get_by_role("heading", name="No properties")).to_be_visible()
     expect(manager_page).to_have_url(re.compile(r"/manage/no-properties$"))
 
     dialog.get_by_label("Name").fill("Size")

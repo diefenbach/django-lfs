@@ -56,6 +56,24 @@ Changed
   only. Before, an app installed before ``lfs.core``, such as the default theme or Django's admin, replaced some of
   them with its own wording for the shop: German ``Letzte Bestellungen`` and ``Wertung`` on the dashboard,
   ``Empfohlene Produkte`` in the portlet palette, ``E-Mail-Adresse`` in the customer list.
+* Every management page has the same head: a browser title "Object – Area – LFS" (``Imprint – Pages – LFS``; on a
+  list ``Orders – LFS``), before empty on almost every page; a heading that is the breadcrumb from the menu item to
+  the object, now also on the lists of orders, customers, carts, reviews, rating mails, back-in-stock notifications
+  and the product overview, which had none; and the header actions in the order add, delete, ``View in shop``.
+  On a window narrower than 992 pixels they fold into one ``Actions`` menu, so they take one line on a phone; the
+  categories' own ``Actions`` menu is gone. On an order, customer, cart or review the heading leads back to the list,
+  instead of the buttons ``All Orders``, ``All Customers``, ``All Carts`` and ``All Reviews``. Actions, delivery
+  times and product taxes no longer show a tab bar with the single tab ``Data``.
+* The management menu is grouped by task, in a fixed order: ``Catalog`` (with ``Manufacturers``, ``Images``,
+  ``Properties`` and ``Property groups``, before under ``Shop`` and ``Properties``), ``Sales`` (``Orders``,
+  ``Customers``, ``Carts``, ``Reviews`` and ``Rating mails``, before split between ``Customers`` and ``Marketing``),
+  ``Marketing``, ``Content`` (before ``HTML``), ``Shop`` and ``System`` (before ``Utils``). Within a group the items
+  are sorted alphabetically in the language of the management; before, the ``Shop`` menu was sorted by the English
+  names. No item repeats the name of its group any more (``Kunden › Kunden``, ``Werkzeuge › Werkzeuge``).
+* An area of the management without objects shows the same empty state everywhere: an icon, ``No pages`` (``Keine
+  Seiten``) and, where something can be added, ``Add Page`` like the header. Before, they said ``No Pages Found``,
+  ``Manufacturers`` or ``No Static Blocks`` and offered ``Create Your First …``, ``Add Your First …`` or ``Back to
+  Management``. A voucher group without vouchers shows it instead of a blue info box.
 * The management shows each kind of value in one format: date and time in the language's short format without
   weekday (``14.12.2026 08:50``; before also ``14. Dezember 2026 08:50`` on the order and review pages and
   ``Mo, 14.12.2026`` on the dashboard), a date alone in the language's short date format (the vouchers showed
@@ -87,6 +105,10 @@ Changed
 
 Fixed
 
+* On a phone the fixed footer of the management covered the end of every page, its last buttons and the save pill;
+  below 768 pixels it now stands below the content.
+* A message of the management (``… has been saved.``) covered the help and the user menu at the top right; it shows
+  below the header now.
 * Icon-only buttons in the lists of orders, customers, carts, reviews and products and on a customer's page have a
   label for screen readers, and the page links of ``manage/snippets/pagination.html`` keep their ``href`` with htmx,
   so the keyboard reaches them.

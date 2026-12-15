@@ -13,10 +13,10 @@ from lfs.page.models import Page as ShopPage
 
 # (page with the add button, add button, name field, submit button, model)
 DIALOGS = {
-    "product": ("/manage/products/", "Create Your First Product", "Name", "Add Product", Product),
-    "category": ("/manage/categories/no", "Create Your First Category", "Name", "Add Category", Category),
+    "product": ("/manage/products/", "Add Product", "Name", "Add Product", Product),
+    "category": ("/manage/categories/no", "Add Top Category", "Name", "Add Category", Category),
     "manufacturer": ("/manage/manufacturers/no", "Add Manufacturer", "Name", "Add Manufacturer", Manufacturer),
-    "page": ("/manage/no-pages", "Add Your First Page", "Title", "Add Page", ShopPage),
+    "page": ("/manage/no-pages", "Add Page", "Title", "Add Page", ShopPage),
 }
 
 

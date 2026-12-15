@@ -56,12 +56,11 @@ information for developers.
 
    user/management/dashboard.rst
    user/management/lists.rst
-   user/management/shop/index.rst
    user/management/catalog/index.rst
-   user/management/properties/index.rst
-   user/management/html/index.rst
    user/management/customer/index.rst
    user/management/marketing/index.rst
+   user/management/html/index.rst
+   user/management/shop/index.rst
    user/management/utils/index.rst
 
 .. _index_users_howtos:

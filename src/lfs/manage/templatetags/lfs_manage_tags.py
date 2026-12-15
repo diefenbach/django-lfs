@@ -9,8 +9,10 @@ import datetime
 from decimal import Decimal
 
 from django import template
+from django.template.base import FilterExpression, token_kwargs
 from django.template.defaultfilters import date as date_filter
 from django.utils.formats import get_format
+from django.utils.safestring import mark_safe
 from django.template.loader import render_to_string
 from django.utils.html import format_html
 from django.utils.safestring import SafeString
@@ -22,6 +24,7 @@ from lfs.core.templatetags.lfs_tags import currency, quantity
 from lfs.core.utils import format_percent
 from lfs.manage.utils import EMPTY
 from lfs.manufacturer.models import Manufacturer
+from lfs.manage.menu import MenuGroup, menu
 
 register = template.Library()
 
@@ -182,3 +185,65 @@ def picker_format(name: str) -> str:
     for code, token in PICKER_TOKENS.items():
         result = result.replace(code, token)
     return result
+
+
+@register.simple_tag
+def manage_menu() -> list[MenuGroup]:
+    """Return the groups of the management's main menu (lfs.manage.menu) for base.html."""
+    return menu()
+
+
+# The arguments the page header takes (manage/snippets/page_header.html describes them).
+PAGE_HEADER_ARGUMENTS = (
+    "section",
+    "section_url",
+    "title",
+    "count",
+    "add_url",
+    "add_label",
+    "delete_url",
+    "delete_label",
+    "view_url",
+    "preview_url",
+)
+
+
+class PageHeaderNode(template.Node):
+    """Renders manage/snippets/page_header.html with the tag's arguments; what stands between the tags is rendered as
+    further header actions, after adding and before deleting."""
+
+    def __init__(self, nodelist: template.NodeList, arguments: dict[str, FilterExpression]) -> None:
+        self.nodelist = nodelist
+        self.arguments = arguments
+
+    def render(self, context: template.Context) -> str:
+        values = {name: value.resolve(context) for name, value in self.arguments.items()}
+        values["more_actions"] = mark_safe(self.nodelist.render(context).strip())  # noqa: S308 (rendered template)
+        header = context.template.engine.get_template("manage/snippets/page_header.html")
+        with context.push(**values):
+            return header.render(context)
+
+
+@register.tag
+def page_header(parser: template.base.Parser, token: template.base.Token) -> PageHeaderNode:
+    """The header of a management page: the breadcrumb as the page's heading and the header actions.
+
+    Usage::
+
+        {% translate "Pages" context "manage" as section %}
+        {% page_header section=section title=page.title add_url=... add_label=... delete_url=... %}
+            <button type="button" class="btn btn-sm btn-outline-primary" hx-get="...">...</button>
+        {% endpage_header %}
+
+    Raises TemplateSyntaxError for an argument the header does not know or one without a name.
+    """
+    bits = token.split_contents()
+    arguments = token_kwargs(bits[1:], parser)
+    if len(arguments) != len(bits) - 1:
+        raise template.TemplateSyntaxError(f"'{bits[0]}' takes only named arguments")
+    unknown = set(arguments) - set(PAGE_HEADER_ARGUMENTS)
+    if unknown:
+        raise template.TemplateSyntaxError(f"'{bits[0]}' does not know {', '.join(sorted(unknown))}")
+    nodelist = parser.parse(("endpage_header",))
+    parser.delete_first_token()
+    return PageHeaderNode(nodelist, arguments)

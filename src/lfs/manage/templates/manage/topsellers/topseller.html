@@ -1,15 +1,14 @@
 {% extends "manage/base.html" %}
-{% load i18n static crispy_forms_tags lfs_tags %}
+{% load i18n static crispy_forms_tags lfs_tags lfs_manage_tags %}
+
+{% block title %}{% translate "Topsellers" context "manage" %} – {% endblock %}
 
 {% block help_link %}user/management/marketing/topseller.html{% endblock %}
 {% block content %}
-    <div class="lfs-topseller">
+    <div class="lfs-topseller pt-3">
 
-        <nav aria-label="Breadcrumb" class="mt-3 mb-3">
-            <ol class="breadcrumb mb-0 small fw-semibold">
-                <li class="breadcrumb-item active">{% translate "Topsellers" context "manage" %}</li>
-            </ol>
-        </nav>                                
+        {% translate "Topsellers" context "manage" as header_section %}
+        {% page_header section=header_section %}{% endpage_header %}
 
         <!-- Filters of the products, above their card -->
         <div class="row mb-2">

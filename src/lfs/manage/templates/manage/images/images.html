@@ -1,9 +1,10 @@
 {% extends "manage/base.html" %}
 {% load i18n static lfs_manage_tags %}
 
+{% block title %}{% translate "Images" context "manage" %} – {% endblock %}
+
 {% block help_link %}user/management/shop/images.html{% endblock %}
 
-{% block title %}{% translate "Manage images" context "manage" %}{% endblock %}
 {% block section %}manage-images{% endblock %}
 
 {% block javascript %}
@@ -14,13 +15,8 @@
     <div class="lfs-images">
         <div class="row">
             <main class="col-12 p-4 pt-3">
-                <div class="d-flex justify-content-between fw-semibold">
-                    <nav aria-label="Breadcrumb" class="me-2 mb-3">
-                        <ol class="breadcrumb mb-0 small">
-                            <li class="breadcrumb-item active" aria-current="page">{% translate "Images" context "manage" %}</li>
-                        </ol>
-                    </nav>
-                </div>
+                {% translate "Images" context "manage" as header_section %}
+                {% page_header section=header_section %}{% endpage_header %}
 
                 <ul class="nav nav-tabs" id="imagesTabs" role="tablist" hx-swap-oob="true">
                     {% for key, url in tabs %}
