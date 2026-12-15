@@ -6,6 +6,11 @@ HISTORY
 
 Changed
 
+* The Prices tab of a shipping or payment method is saved with the save pill, like its Criteria tab: ``Add Price``
+  adds a row on the page instead of storing a price 0.00 at once, the trash button of a price marks it ``Will be
+  removed`` instead of deleting the selected prices at once, and ``Save`` stores all changes in one go; ``Cancel``
+  discards them. Saving checks every row and shows the errors at the rows; before, an invalid price was stored as 0.
+  The buttons ``Update Prices`` and ``Delete Selected`` are gone.
 * Deleting a category with sub categories (``Management > Catalog > Categories > Delete Category``) lets the manager
   choose what happens to them: they move up one level, into the place of the deleted category (the default), or
   they are deleted with it, nested ones included. Before, they always moved to the top level of the catalog, also

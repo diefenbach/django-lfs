@@ -56,7 +56,7 @@ criteria are all met replaces the price of the ``Data`` tab. Here: shipping is f
 
 #. Go to the ``Prices`` tab and click ``Add Price``. A new row appears.
 
-#. Enter the ``Price`` ``0`` and the ``Priority`` ``10`` and click ``Update Prices``.
+#. Enter the ``Price`` ``0`` and the ``Priority`` ``10`` and click ``Save``.
 
 #. Click ``Edit Criteria`` beside the price. A dialog opens.
 
@@ -69,7 +69,7 @@ criteria are all met replaces the price of the ``Data`` tab. Here: shipping is f
 The Prices tab now shows the criteria beside the price. A cart of 19.50 pays 4.90 for shipping, a cart of 79.00
 nothing.
 
-To delete prices, select them and click ``Delete Selected``.
+To delete a price, click its trash button and then ``Save``.
 
 See Also
 ========

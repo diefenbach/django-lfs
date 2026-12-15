@@ -3,7 +3,8 @@ from django.forms import ModelForm
 
 # lfs imports
 from lfs.core.widgets.image import LFSImageInput
-from lfs.payment.models import PaymentMethod
+from lfs.manage.method_prices import MethodPriceForm
+from lfs.payment.models import PaymentMethod, PaymentMethodPrice
 
 
 class PaymentMethodForm(ModelForm):
@@ -24,3 +25,10 @@ class PaymentMethodAddForm(ModelForm):
     class Meta:
         model = PaymentMethod
         fields = ("name",)
+
+
+class PaymentMethodPriceForm(MethodPriceForm):
+    """The price and priority of a payment method's price, a row of its Prices tab."""
+
+    class Meta(MethodPriceForm.Meta):
+        model = PaymentMethodPrice

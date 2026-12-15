@@ -9,13 +9,13 @@ from django.views.generic import RedirectView, TemplateView, UpdateView
 from django.views.generic import CreateView, DeleteView
 from django.contrib.messages.views import SuccessMessageMixin
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
-from django.core.exceptions import ObjectDoesNotExist
 from django.contrib import messages
 
 # lfs imports
 from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
 from lfs.manage.utils import render_with_messages
-from lfs.manage.payment_methods.forms import PaymentMethodForm, PaymentMethodAddForm
+from lfs.manage.method_prices import price_rows, save_prices
+from lfs.manage.payment_methods.forms import PaymentMethodAddForm, PaymentMethodForm, PaymentMethodPriceForm
 from lfs.payment.models import PaymentMethod, PaymentMethodPrice
 
 
@@ -171,7 +171,9 @@ class PaymentMethodCriteriaView(PermissionRequiredMixin, PaymentMethodTabMixin, 
 
 
 class PaymentMethodPricesView(PermissionRequiredMixin, PaymentMethodTabMixin, TemplateView):
-    """View for prices tab of a Payment Method."""
+    """The Prices tab of a payment method: the manager adds rows, edits them and marks rows for removal on the page, and
+    one save with the save pill stores all of it (``lfs.manage.method_prices.save_prices``). A refused save shows the
+    rows as sent with the errors at them; nothing is stored then."""
 
     tab_name = "prices"
     help_anchor = "payment-methods-management-prices"
@@ -183,111 +185,18 @@ class PaymentMethodPricesView(PermissionRequiredMixin, PaymentMethodTabMixin, Te
         return reverse("lfs_manage_payment_method_prices", kwargs={"id": self.kwargs["id"]})
 
     def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
-        """Handles price operations (add/update/delete)."""
-        if "add_price" in request.POST:
-            return self._handle_add_price(request)
-        elif "action" in request.POST:
-            return self._handle_update_prices(request)
-
-        return super().post(request, *args, **kwargs)
-
-    def _handle_add_price(self, request: HttpRequest) -> HttpResponse:
-        """Handles adding a new price."""
-        try:
-            price_str = request.POST.get("price", "0")
-            if price_str in ("inf", "-inf", "nan"):
-                messages.error(self.request, _("Invalid price value"))
-                return HttpResponseRedirect(self.get_success_url())
-            price = float(price_str)
-            if price < 0:
-                messages.error(self.request, _("Price cannot be negative"))
-                return HttpResponseRedirect(self.get_success_url())
-        except (ValueError, TypeError):
-            price = 0.0
-
-        payment_method = self.get_payment_method()
-        payment_method.prices.create(price=price)
-        self._update_price_positions(payment_method)
-
-        messages.success(self.request, _("Price has been added"))
-
+        """Saves the prices as sent and goes back to the tab, or shows the tab again with the errors."""
+        saved, rows = save_prices(self.get_payment_method(), PaymentMethodPriceForm, request.POST)
+        if not saved:
+            return self.render_to_response(self.get_context_data(price_rows=rows))
+        messages.success(request, _("Prices have been saved."))
         return HttpResponseRedirect(self.get_success_url())
-
-    def _handle_update_prices(self, request: HttpRequest) -> HttpResponse:
-        """Handles updating or deleting prices."""
-        payment_method = self.get_payment_method()
-        action = request.POST.get("action")
-
-        if action == "delete":
-            message = _("Prices have been deleted")
-            for key in request.POST.keys():
-                if key.startswith("delete-"):
-                    try:
-                        parts = key.split("-")
-                        if len(parts) < 2:
-                            continue
-                        price_id = parts[1]
-                        if not price_id.isdigit():
-                            continue
-                        price = get_object_or_404(payment_method.prices, pk=price_id)
-                        price.delete()
-                    except (IndexError, ObjectDoesNotExist, ValueError):
-                        continue
-        elif action == "update":
-            message = _("Prices have been updated")
-            for key, value in request.POST.items():
-                if key.startswith("price-"):
-                    try:
-                        parts = key.split("-")
-                        if len(parts) < 2:
-                            continue
-                        price_id = parts[1]
-                        if not price_id.isdigit():
-                            continue
-                        price = get_object_or_404(payment_method.prices, pk=price_id)
-                        try:
-                            value = float(value)
-                            if value < 0:
-                                continue
-                        except (ValueError, TypeError):
-                            value = 0.0
-                        price.price = value
-                        priority_key = "priority-%s" % price_id
-                        try:
-                            priority = int(request.POST.get(priority_key, 0))
-                        except (ValueError, TypeError):
-                            priority = 0
-                        price.priority = priority
-                        price.save()
-                    except (IndexError, ObjectDoesNotExist, ValueError):
-                        continue
-        else:
-            message = _("No action specified")
-
-        self._update_price_positions(payment_method)
-        messages.success(self.request, message)
-
-        # Always redirect to prices tab for non-HTMX requests
-        return HttpResponseRedirect(self.get_success_url())
-
-    def _update_price_positions(self, payment_method):
-        """Updates price positions."""
-        for i, price in enumerate(payment_method.prices.all()):
-            price.priority = (i + 1) * 10
-            price.save()
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
-        """Extends context with prices."""
+        """Extends context with the rows of prices, as stored or as sent with a refused save (``price_rows``)."""
         ctx = super().get_context_data(**kwargs)
         ctx.update(self.get_tab_context_data())
-
-        payment_method = self.get_payment_method()
-
-        ctx.update(
-            {
-                "prices": payment_method.prices.all(),
-            }
-        )
+        ctx.setdefault("price_rows", price_rows(self.get_payment_method(), PaymentMethodPriceForm))
         return ctx
 
 
