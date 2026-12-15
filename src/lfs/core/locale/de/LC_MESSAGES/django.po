@@ -3205,9 +3205,60 @@ msgstr "Kategoriedetails"
 msgid "Sub Categories"
 msgstr "Unterkategorien"
 
-#: manage/templates/manage/categories/delete_category.html:45
-msgid "This category has sub categories that will also be deleted."
-msgstr "Diese Kategorie hat Unterkategorien, die ebenfalls gelöscht werden."
+#: manage/templates/manage/categories/delete_category.html
+msgid "What should happen to the subcategories?"
+msgstr "Was soll mit den Unterkategorien geschehen?"
+
+#: manage/templates/manage/categories/delete_category.html
+#, python-format
+msgid "Move subcategories up one level (under “%(parent)s”)"
+msgstr "Unterkategorien eine Ebene höher hängen (unter „%(parent)s“)"
+
+#: manage/templates/manage/categories/delete_category.html
+msgid "Move subcategories up one level (to the top level)"
+msgstr "Unterkategorien eine Ebene höher hängen (auf die oberste Ebene)"
+
+#: manage/templates/manage/categories/delete_category.html
+#, python-format
+msgid ""
+"The %(counter)s subcategory moves up one level, with its own subcategories, "
+"into the place of the deleted category."
+msgid_plural ""
+"The %(counter)s subcategories move up one level, with their own "
+"subcategories, into the place of the deleted category."
+msgstr[0] ""
+"Die %(counter)s Unterkategorie wandert mit ihren eigenen Unterkategorien eine "
+"Ebene höher, an die Stelle der gelöschten Kategorie."
+msgstr[1] ""
+"Die %(counter)s Unterkategorien wandern mit ihren eigenen Unterkategorien "
+"eine Ebene höher, an die Stelle der gelöschten Kategorie."
+
+#: manage/templates/manage/categories/delete_category.html
+msgid "Delete subcategories as well"
+msgstr "Unterkategorien ebenfalls löschen"
+
+#: manage/templates/manage/categories/delete_category.html
+#, python-format
+msgid ""
+"The category is deleted together with its %(counter)s subcategory, including "
+"nested ones."
+msgid_plural ""
+"The category is deleted together with its %(counter)s subcategories, "
+"including nested ones."
+msgstr[0] ""
+"Die Kategorie wird zusammen mit ihrer %(counter)s Unterkategorie gelöscht, "
+"verschachtelte eingeschlossen."
+msgstr[1] ""
+"Die Kategorie wird zusammen mit ihren %(counter)s Unterkategorien gelöscht, "
+"verschachtelte eingeschlossen."
+
+#: manage/templates/manage/categories/delete_category.html
+msgid ""
+"Products are not deleted: they stay in the shop and are only removed from the "
+"deleted categories."
+msgstr ""
+"Produkte werden nicht gelöscht: Sie bleiben im Shop und werden nur aus den "
+"gelöschten Kategorien entfernt."
 
 #: manage/templates/manage/categories/no_categories.html:12
 msgid "No Categories"

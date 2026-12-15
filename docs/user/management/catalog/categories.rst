@@ -22,13 +22,18 @@ Add Category
     Adds a sub category to the selected category, with the same dialog.
 
 Delete Category
-    Deletes the selected category, after a confirmation.
+    Deletes the selected category, after a confirmation. If the category has sub categories, the dialog asks what
+    should happen to them:
 
-    .. warning::
+    ``Move subcategories up one level``
+        The default. The sub categories, with their own sub categories, take the place of the deleted category in
+        the tree: under its parent category, or at the top level if the deleted category was a top-level category.
 
-        The sub categories of a deleted category are not deleted: they move to the top level of the catalog, with
-        their own sub categories. Move them to their new place in the tree afterwards, or delete them one by one.
-        The products of the deleted category stay in the shop but are no longer assigned to it.
+    ``Delete subcategories as well``
+        Deletes the category together with all its sub categories, nested ones included. The dialog shows how many
+        that are.
+
+    Products are never deleted: they stay in the shop and are only removed from the deleted categories.
 
 View Category
     Opens the category in the shop.

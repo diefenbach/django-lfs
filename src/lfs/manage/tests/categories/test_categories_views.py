@@ -1,7 +1,7 @@
 """The category management, tested through real requests as a shop manager: the tree and its search, saving the
 data (including the image), the view settings, SEO, portlets, viewing in the shop, and sorting the tree by drag and
 drop. The Products tab is tested in test_category_products.py, levels of new categories in test_category_level.py,
-deleting in lfs/manage/tests/test_delete_views.py."""
+deleting in test_category_delete.py and lfs/manage/tests/test_delete_views.py."""
 
 import io
 import os

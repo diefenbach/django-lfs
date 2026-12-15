@@ -55,3 +55,18 @@ class CategoryViewForm(forms.ModelForm):
             "template",
             "show_all_products",
         )
+
+
+class CategoryDeleteForm(forms.Form):
+    """The choice of the delete dialog (manage/categories/delete_category.html) for the subcategories of the category:
+    move them up one level (the default, also when nothing is posted) or delete them with it. Any other value makes
+    the form invalid."""
+
+    MOVE = "move"
+    DELETE = "delete"
+
+    subcategories = forms.ChoiceField(choices=[(MOVE, MOVE), (DELETE, DELETE)], required=False)
+
+    def clean_subcategories(self) -> str:
+        """Return the chosen action, ``move`` when none was posted."""
+        return self.cleaned_data["subcategories"] or self.MOVE
