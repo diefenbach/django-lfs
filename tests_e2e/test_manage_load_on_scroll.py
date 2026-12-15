@@ -45,7 +45,8 @@ def test_scrolling_the_reviews_loads_the_next_ones(manager_page: Page, shop) -> 
     scroll_to_end(rows)
 
     expect(rows).to_have_count(70)
-    expect(rows.last).to_contain_text("Reviewer 69")
+    expect(rows.first).to_contain_text("Reviewer 69")
+    expect(rows.last).to_contain_text("Reviewer 00")
     expect(manager_page.locator("[data-load-more]")).to_have_count(0)
 
 

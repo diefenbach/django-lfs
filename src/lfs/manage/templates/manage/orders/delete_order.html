@@ -1,4 +1,4 @@
-{% load i18n %}
+{% load i18n lfs_tags %}
 
 <h5 id="modal-title-lg" class="modal-title" hx-swap-oob="true">
     {% trans 'Delete Order' %}
@@ -18,15 +18,11 @@
             
             <dt class="col-sm-4">{% trans "Customer" %}:</dt>
             <dd class="col-sm-8">
-                {% if order.customer %}
-                    {{ order.customer.get_full_name|default:order.customer.username }}
-                {% else %}
-                    {{ order.customer_name|default:"Anonymous" }}
-                {% endif %}
+                {{ order.customer_firstname }} {{ order.customer_lastname }}
             </dd>
             
             <dt class="col-sm-4">{% trans "Total" %}:</dt>
-            <dd class="col-sm-8">{{ order.price|floatformat:"2g" }} {{ order.currency }}</dd>
+            <dd class="col-sm-8">{{ order.price|currency:request }}</dd>
             
             <dt class="col-sm-4">{% trans "Status" %}:</dt>
             <dd class="col-sm-8">{{ order.get_state_display }}</dd>

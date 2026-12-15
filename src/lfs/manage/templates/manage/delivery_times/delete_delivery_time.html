@@ -19,11 +19,14 @@
             <dt class="col-sm-4">{% trans "Name" %}:</dt>
             <dd class="col-sm-8">{{ delivery_time.name }}</dd>
             
-            <dt class="col-sm-4">{% trans "Min Days" %}:</dt>
-            <dd class="col-sm-8">{{ delivery_time.min|default:"-" }}</dd>
-            
-            <dt class="col-sm-4">{% trans "Max Days" %}:</dt>
-            <dd class="col-sm-8">{{ delivery_time.max|default:"-" }}</dd>
+            <dt class="col-sm-4">{% trans "Min" %}:</dt>
+            <dd class="col-sm-8">{{ delivery_time.min|floatformat }}</dd>
+
+            <dt class="col-sm-4">{% trans "Max" %}:</dt>
+            <dd class="col-sm-8">{{ delivery_time.max|floatformat }}</dd>
+
+            <dt class="col-sm-4">{% trans "Unit" %}:</dt>
+            <dd class="col-sm-8">{{ delivery_time.get_unit_display }}</dd>
         </dl>
     </div>
 </div>

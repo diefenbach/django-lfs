@@ -56,7 +56,7 @@
                             </a>
                             <a class="btn btn-sm btn-outline-danger me-2"
                                hx-get="{% url 'lfs_manage_delete_delivery_time_confirm' delivery_time.id %}"
-                               hx-target="#modal-body-sm"
+                               hx-target="#modal-body-lg"
                                hx-trigger="click"
                                hx-swap="innerHTML"
                                href="#">
@@ -93,5 +93,4 @@
     </div>
 
     {% include 'manage/snippets/modals/modal-lg.html' %}
-    {% include 'manage/snippets/modals/modal-sm.html' %}
 {% endblock %}

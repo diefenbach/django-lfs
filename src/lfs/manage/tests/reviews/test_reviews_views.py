@@ -38,9 +38,14 @@ class TestList:
         rows = manager.get(LIST).context["reviews_with_data"]
 
         assert [(r["product_name"], r["user_display"], r["rating_display"]) for r in rows] == [
-            ("Chair", "Anna", "★★★"),
             ("N/A", "Anonymous", ""),
+            ("Chair", "Anna", "★★★"),
         ]
+
+    def test_shows_the_newest_reviews_first(self, manager):
+        review("Anna"), review("Bob"), review("Carl")
+
+        assert listed(manager) == ["Carl", "Bob", "Anna"]
 
     def test_filters_by_name_and_state(self, manager):
         review("Anna")
@@ -108,6 +113,13 @@ class TestReview:
 
         assert (context["review"], context["review_data"]["product_name"]) == (anna, "Chair")
         assert context["state_form"].initial == {"active": "0"}
+
+    def test_the_reviews_beside_it_are_newest_first(self, manager):
+        anna, bob = review("Anna"), review("Bob")
+
+        page = manager.get(reverse("lfs_manage_review", kwargs={"id": anna.id})).context["reviews_page"]
+
+        assert list(page.object_list) == [bob, anna]
 
     def test_an_unknown_review_is_not_found(self, manager):
         assert manager.get(reverse("lfs_manage_review", kwargs={"id": 99999})).status_code == 404

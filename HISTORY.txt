@@ -1,6 +1,23 @@
 HISTORY
 =======
 
+1.18.6 (unreleased)
+===================
+
+Fixed
+
+* The confirmation dialogs before deleting in the management show the real data: the customer's name and the total
+  with currency of an order (before: ``Anonymous`` and a total without currency), the number of items, the total and
+  the creation date in the shop's format of a cart (before: no items and no total), the type of a property and the
+  group of an action as text, the minimum and maximum of a delivery time with its unit (before: always ``Days``), and
+  the value of a discount with ``%`` or the currency. The dialogs of actions and delivery times show their title again.
+* The German management says that a payment method was saved (``Zahlungsweise wurde gespeichert.``), not added, when
+  its data is saved.
+* The review list in the management shows the newest reviews first, as the other lists do; before, the oldest came
+  first.
+* ``Anonymous`` (a review without the reviewer's name) and the names of the entries in the lists beside an order,
+  customer, cart and review (``Order #12``) are translated.
+
 1.18.5 (2026-12-15)
 ===================
 

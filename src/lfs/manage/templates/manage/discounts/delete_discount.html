@@ -1,4 +1,4 @@
-{% load i18n %}
+{% load i18n lfs_tags %}
 
 <h5 id="modal-title-lg" class="modal-title" hx-swap-oob="true">
     {% trans 'Delete Discount' %}
@@ -21,11 +21,10 @@
             
             <dt class="col-sm-4">{% trans "Value" %}:</dt>
             <dd class="col-sm-8">
-                {% if discount.value %}
-                    {{ discount.value|floatformat:"2g" }}
-                    {% if discount.type == 'percentage' %}%{% else %}{{ discount.currency }}{% endif %}
+                {% if is_percentage %}
+                    {{ discount.value|floatformat:"2g" }} %
                 {% else %}
-                    -
+                    {{ discount.value|currency:request }}
                 {% endif %}
             </dd>
             
