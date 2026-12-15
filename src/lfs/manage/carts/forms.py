@@ -3,7 +3,16 @@ from django.utils.translation import pgettext_lazy
 
 
 class CartFilterForm(forms.Form):
-    """Form for filtering carts by the day they were last modified."""
+    """Form for filtering carts by their customer's name and the day they were last modified."""
+
+    name = forms.CharField(
+        label=pgettext_lazy("manage", "Name"),
+        required=False,
+        max_length=100,
+        widget=forms.TextInput(
+            attrs={"class": "form-control form-control-sm", "placeholder": pgettext_lazy("manage", "Filter by name...")}
+        ),
+    )
 
     start = forms.DateField(
         label=pgettext_lazy("manage", "Modified from"),

@@ -1,6 +1,7 @@
 from django import forms
 from django.utils.translation import pgettext_lazy
 
+from lfs.manage.utils import EMPTY
 from lfs.tax.models import Tax
 from lfs.voucher.models import VoucherGroup
 from lfs.voucher.models import VoucherOptions
@@ -66,8 +67,8 @@ class VoucherForm(forms.Form):
     def __init__(self, *args, **kwargs):
         super(VoucherForm, self).__init__(*args, **kwargs)
 
-        taxes = [["", "---"]]
-        taxes.extend([(t.id, t.rate) for t in Tax.objects.all()])
+        taxes = [("", EMPTY)]
+        taxes.extend([(t.id, str(t)) for t in Tax.objects.all()])
         self.fields["tax"].choices = taxes
         self.fields["start_date"].widget.attrs = {"class": "date-picker"}
         self.fields["end_date"].widget.attrs = {"class": "date-picker"}

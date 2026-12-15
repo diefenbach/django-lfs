@@ -1,4 +1,4 @@
-{% load i18n %}
+{% load i18n lfs_manage_tags %}
 
 <div class="tab-pane show active" id="data-content" role="tabpanel" aria-labelledby="data-tab">
     <form id="product-data-form"{% if not product.is_variant %} class="lfs-form-width"{% endif %} method="post" action="{% url 'lfs_manage_product_data' product.id %}{% if search_query %}?q={{ search_query|urlencode }}{% endif %}"
@@ -51,7 +51,7 @@
 
         <fieldset class="lfs-form-section">
             <legend>{% translate "Prices" context "manage" %}</legend>
-            {% include "manage/snippets/form_field.html" with field=form.price parent=product.parent toggle=form.active_price inherited=product.parent.price|floatformat:"2g"|add:" €" %}
+            {% include "manage/snippets/form_field.html" with field=form.price parent=product.parent toggle=form.active_price inherited=product.parent.price|currency %}
             {% if not product.is_variant %}
                 {% include "manage/snippets/form_field.html" with field=form.price_unit %}
                 {% include "manage/snippets/form_field.html" with field=form.tax %}
@@ -61,7 +61,7 @@
             {% if product.is_variant %}
                 {% if product.parent.for_sale %}{% translate "Yes" context "manage" as parent_for_sale %}{% else %}{% translate "No" context "manage" as parent_for_sale %}{% endif %}
                 {% include "manage/snippets/form_field.html" with field=form.active_for_sale parent=product.parent inherited=parent_for_sale %}
-                {% include "manage/snippets/form_field.html" with field=form.for_sale_price parent=product.parent toggle=form.active_for_sale_price inherited=product.parent.for_sale_price|floatformat:"2g"|add:" €" %}
+                {% include "manage/snippets/form_field.html" with field=form.for_sale_price parent=product.parent toggle=form.active_for_sale_price inherited=product.parent.for_sale_price|currency %}
             {% else %}
                 <div class="field mb-3">
                     <div class="form-check">

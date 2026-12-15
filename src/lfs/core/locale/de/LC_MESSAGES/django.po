@@ -1534,10 +1534,20 @@ msgctxt "manage"
 msgid "Name"
 msgstr "Name"
 
-#: manage/customers/forms.py:15 manage/reviews/forms.py:13
+#: manage/carts/forms.py manage/customers/forms.py manage/products/forms.py manage/reviews/forms.py
 msgctxt "manage"
 msgid "Filter by name..."
 msgstr "Nach Name filtern …"
+
+#: manage/orders/forms.py
+msgctxt "manage"
+msgid "Filter by name or order number..."
+msgstr "Nach Name oder Bestellnummer filtern …"
+
+#: manage/orders/forms.py
+msgctxt "manage"
+msgid "Name or order number"
+msgstr "Name oder Bestellnummer"
 
 #: manage/customers/forms.py:21 manage/customers/forms.py:26
 msgctxt "manage"

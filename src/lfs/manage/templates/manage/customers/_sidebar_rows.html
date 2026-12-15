@@ -17,7 +17,7 @@
                        {% if c.user %}
                            {{ c.user.email }}
                        {% else %}
-                           Anonymous
+                           {% translate "Anonymous" context "manage" %}
                        {% endif %}
                    {% endif %}
                </small>

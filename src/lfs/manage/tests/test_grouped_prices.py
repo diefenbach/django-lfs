@@ -56,8 +56,8 @@ def test_the_data_tab_of_a_variant_groups_the_prices_of_its_parent(manager):
 
     content = get_in_german(manager, reverse("lfs_manage_product_data", kwargs={"id": variant.id}))
 
-    assert "1.021,96 €" in content
-    assert "2.042,50 €" in content
+    assert "1.021,96 EUR" in content
+    assert "2.042,50 EUR" in content
 
 
 def test_the_vouchers_tab_groups_an_absolute_value(manager, voucher):
@@ -66,7 +66,7 @@ def test_the_vouchers_tab_groups_an_absolute_value(manager, voucher):
 
     content = get_in_german(manager, reverse("lfs_manage_voucher_group_vouchers", kwargs={"id": voucher.group.id}))
 
-    assert "1.021,96 €" in content
+    assert "1.021,96 EUR" in content
 
 
 def test_the_criteria_dialog_of_a_shipping_price_groups_the_price(manager, shipping_method):

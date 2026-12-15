@@ -13,7 +13,8 @@ from django.views.generic.base import TemplateView, View
 from reviews.models import Review
 
 # lfs imports
-from lfs.manage.load_on_scroll import LoadOnScrollMixin, get_page
+from lfs.manage.list_ordering import ListOrdering, SetListOrderingView
+from lfs.manage.load_on_scroll import LIST_PAGE_SIZE, LoadOnScrollMixin, get_page
 from lfs.marketing.models import OrderRatingMail
 from lfs.marketing.utils import get_orders_waiting_for_rating_mail
 from lfs.order.models import Order
@@ -24,6 +25,21 @@ from .services import RatingMailService
 
 # The session key of the orders the last sending mailed, shown once on the rating mails page.
 SENT_SESSION_KEY = "lfs_rating_mails_sent"
+
+# The columns the list of sent rating mails can be ordered by; the last sent mail comes first. The orders waiting for
+# a mail keep their order: the first due comes first, as the send button mails them.
+SENT_MAIL_ORDERING = ListOrdering(
+    "rating-mail",
+    {
+        "send_date": "send_date",
+        "number": "order__number",
+        "created": "order__created",
+        "customer": "order__customer_lastname",
+        "email": "order__customer_email",
+        "price": "order__price",
+    },
+    default="send_date",
+)
 
 
 def sent_rating_mails() -> QuerySet[OrderRatingMail]:
@@ -57,16 +73,20 @@ class RatingMailManageView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateV
         return f"manage/review_mails/_{'sent_mails' if self.tab == 'sent' else 'waiting_orders'}_rows.html"
 
     def get_context_data(self, **kwargs: object) -> dict[str, object]:
-        """Adds the open ``tab``, the requested page of its list as ``page`` (the sent mails, or the orders waiting
-        for a mail, due or not yet), the number of due orders (for the send button) as ``due_count``, and ``now``,
-        which tells the due orders from the others; for the settings card the ``shop`` and the names of its
-        ``rating_mail_states`` as ``rating_mail_state_names``."""
+        """Adds the open ``tab``, the requested page of its list as ``page`` (the sent mails in the chosen order,
+        ``ordering`` and ``ordering_order``, or the orders waiting for a mail, due or not yet), the number of due
+        orders (for the send button) as ``due_count``, and ``now``, which tells the due orders from the others; for
+        the settings card the ``shop`` and the names of its ``rating_mail_states`` as ``rating_mail_state_names``."""
         context = super().get_context_data(**kwargs)
         service = RatingMailService(request=self.request)
         context["tab"] = self.tab
         context["due_count"] = service.get_orders_for_rating_mails().count()
-        waiting = sent_rating_mails() if self.tab == "sent" else get_orders_waiting_for_rating_mail(service.shop)
-        context["page"] = get_page(self.request, waiting, 50)
+        if self.tab == "sent":
+            listed = SENT_MAIL_ORDERING.apply(sent_rating_mails(), self.request.session)
+            context.update(SENT_MAIL_ORDERING.context(self.request.session))
+        else:
+            listed = get_orders_waiting_for_rating_mail(service.shop)
+        context["page"] = get_page(self.request, listed, LIST_PAGE_SIZE)
         context["now"] = timezone.now()
         context["shop"] = service.shop
         context["rating_mail_state_names"] = [
@@ -130,3 +150,14 @@ class RatingMailSendView(PermissionRequiredMixin, View):
         else:
             messages.success(request, message)
         return HttpResponseRedirect(reverse("lfs_manage_rating_mails"), status=303)
+
+
+class SetRatingMailOrderingView(SetListOrderingView):
+    """Orders the list of sent rating mails by a column."""
+
+    list_ordering = SENT_MAIL_ORDERING
+    list_url_name = "lfs_manage_rating_mails"
+
+    def get_redirect_url(self, *args: object, **kwargs: object) -> str:
+        """Back to the tab of the sent mails."""
+        return f"{super().get_redirect_url(*args, **kwargs)}?tab=sent"

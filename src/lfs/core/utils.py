@@ -4,6 +4,7 @@ import urllib
 
 from collections import deque
 from datetime import date, datetime, time, timedelta
+from decimal import Decimal
 from itertools import count
 
 from typing import NotRequired, TypedDict
@@ -12,7 +13,7 @@ from django.conf import settings
 from django.core.paginator import Page
 from django.contrib.redirects.models import Redirect
 from django.http import HttpRequest, HttpResponse
-from django.utils import timezone
+from django.utils import formats, timezone
 from django.utils.functional import Promise
 from django.utils.encoding import force_str
 
@@ -64,6 +65,13 @@ def atof(value: str) -> float:
         value = value.replace(".", ",")
 
     return float(parse_decimal(value, locale=language_code))
+
+
+def format_percent(value: float | int | Decimal) -> str:
+    """Return the percentage ``value`` in the active language, without trailing zeros and with a no-break space
+    before the sign: ``19 %``, ``5,5 %`` in German, ``5.5 %`` in English."""
+    number = Decimal(str(value)).normalize()
+    return f"{formats.number_format(number, use_l10n=True)}\xa0%"
 
 
 def get_default_shop(request=None):

@@ -1,4 +1,5 @@
-"""Filtering orders by state, payment method, days and customer name, as the order list of the management does.
+"""Filtering orders by state, payment method, days and customer name or order number, as the order list of the
+management does.
 
 The management parses its form and session values and calls ``filter_orders``; add-ons call it with typed values, so
 both find the same orders.
@@ -26,11 +27,14 @@ def filter_orders(
     """Returns the ``orders`` that match every given filter; a filter that is None or empty is left open.
 
     ``state`` is a state code, or ``"open"`` for all ``OPEN_ORDER_STATES``. ``start`` and ``end`` are days in the
-    shop's time zone, both included. ``name`` matches the customer's first or last name, ignoring case.
+    shop's time zone, both included. ``name`` matches the customer's first or last name or the order number, ignoring
+    case.
     """
     name = name.strip()
     if name:
-        orders = orders.filter(Q(customer_lastname__icontains=name) | Q(customer_firstname__icontains=name))
+        orders = orders.filter(
+            Q(customer_lastname__icontains=name) | Q(customer_firstname__icontains=name) | Q(number__icontains=name)
+        )
     if state == "open":
         orders = orders.filter(state__in=lfs.order.settings.OPEN_ORDER_STATES)
     elif state is not None:

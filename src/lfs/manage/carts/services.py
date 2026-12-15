@@ -1,7 +1,7 @@
 from datetime import datetime, date
 from typing import Dict, Any, Optional, TypedDict
 
-from django.db.models import QuerySet
+from django.db.models import Q, QuerySet
 from django.http import HttpRequest
 
 from lfs.cart.models import Cart
@@ -16,12 +16,21 @@ class CartFilterService:
     def filter_carts(self, queryset: QuerySet, filters: Dict[str, Any]) -> QuerySet:
         """Filter carts based on session filters.
 
-        ``start`` and ``end`` are calendar days (YYYY-MM-DD) in the shop's time zone; both days are included.
-        An empty or invalid day leaves that side open.
+        ``name`` matches the first name, last name or user name of the cart's customer, ignoring case. ``start`` and
+        ``end`` are calendar days (YYYY-MM-DD) in the shop's time zone; both days are included. An empty or invalid
+        day leaves that side open.
         """
         # Handle case where filters might be a string (corrupted session data)
         if not isinstance(filters, dict):
             filters = {}
+
+        name = str(filters.get("name", "")).strip()
+        if name:
+            queryset = queryset.filter(
+                Q(user__first_name__icontains=name)
+                | Q(user__last_name__icontains=name)
+                | Q(user__username__icontains=name)
+            )
 
         start_dt, end_dt = day_range(
             self.parse_iso_date(filters.get("start", "")), self.parse_iso_date(filters.get("end", ""))

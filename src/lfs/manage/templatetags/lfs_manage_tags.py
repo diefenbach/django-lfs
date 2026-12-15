@@ -1,13 +1,72 @@
+"""Template tags and filters of the management.
+
+The formats of values live here, so that every list, sidebar and detail page shows a value the same way: load
+``lfs_manage_tags`` and use ``short_datetime``, ``short_date``, ``currency``, ``percent``, ``quantity``, ``or_dash``
+and ``active_badge``.
+"""
+
+import datetime
+from decimal import Decimal
+
 from django import template
+from django.template.defaultfilters import date as date_filter
 from django.utils.formats import get_format
 from django.template.loader import render_to_string
+from django.utils.html import format_html
+from django.utils.safestring import SafeString
 from django.utils.translation import gettext
-from django.utils.translation import pgettext_lazy
+from django.utils.translation import pgettext, pgettext_lazy
 
 from lfs.catalog.models import Category
+from lfs.core.templatetags.lfs_tags import currency, quantity
+from lfs.core.utils import format_percent
+from lfs.manage.utils import EMPTY
 from lfs.manufacturer.models import Manufacturer
 
 register = template.Library()
+
+# Money and quantities, registered here too so that the formats of the management are in one library.
+register.filter("currency", currency)
+register.filter("quantity", quantity)
+
+
+def _is_empty(value: object) -> bool:
+    return value is None or value == ""
+
+
+@register.filter(expects_localtime=True)
+def short_datetime(value: datetime.datetime | None) -> str:
+    """Date and time in the active language's ``SHORT_DATETIME_FORMAT`` and the shop's time zone (``14.12.2026
+    08:50``), without weekday; ``–`` without a value."""
+    return EMPTY if _is_empty(value) else date_filter(value, "SHORT_DATETIME_FORMAT")
+
+
+@register.filter(expects_localtime=True)
+def short_date(value: datetime.date | None) -> str:
+    """A date without time in the active language's ``SHORT_DATE_FORMAT`` (``14.12.2026``); ``–`` without a
+    value."""
+    return EMPTY if _is_empty(value) else date_filter(value, "SHORT_DATE_FORMAT")
+
+
+@register.filter
+def percent(value: float | int | Decimal | None) -> str:
+    """A percentage in the active language without trailing zeros (``19 %``, ``5,5 %``); ``–`` without a value."""
+    return EMPTY if _is_empty(value) else format_percent(value)  # type: ignore[arg-type]
+
+
+@register.filter
+def or_dash(value: object) -> object:
+    """The value, or ``–`` when it is empty (None or an empty string; 0 is a value)."""
+    return EMPTY if _is_empty(value) or (isinstance(value, str) and not value.strip()) else value
+
+
+@register.filter
+def active_badge(active: bool) -> SafeString:
+    """The active state as a badge: "Active" in green or "Inactive" in grey."""
+    if active:
+        return format_html('<span class="badge text-bg-success">{}</span>', pgettext("manage", "Active"))
+    return format_html('<span class="badge text-bg-secondary">{}</span>', pgettext("manage", "Inactive"))
+
 
 # Django writes its formats with Python's strftime codes (%d.%m.%Y), flatpickr with its own tokens (d.m.Y; minutes are
 # "i"). These are the codes in the first input formats of all Django locales.

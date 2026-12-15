@@ -1,14 +1,14 @@
-{% load i18n lfs_tags %}
+{% load i18n lfs_tags lfs_manage_tags %}
 {% comment %}A page of the rows of the orders waiting for a rating mail, each with the time of its last change of
 state and the time it becomes due, the shop's rating_mail_delay later ("now" for the due orders, which the send button
 mails), followed by the loader of the next page (manage/snippets/load_more.html).{% endcomment %}
 {% for order in page %}
-<tr>
+<tr style="cursor: pointer;" onclick="window.location.href='{% url 'lfs_manage_order' order.id %}'">
     <td><a href="{% url 'lfs_manage_order' order.id %}">{{ order.number|default:order.id }}</a></td>
-    <td class="text-nowrap">{{ order.state_modified|date:"SHORT_DATETIME_FORMAT" }}</td>
-    <td class="text-nowrap">{% if order.rating_mail_due <= now %}<span class="text-success fw-semibold">{% translate "now" context "manage" %}</span>{% else %}{{ order.rating_mail_due|date:"SHORT_DATETIME_FORMAT" }}{% endif %}</td>
+    <td class="text-nowrap">{{ order.state_modified|short_datetime }}</td>
+    <td class="text-nowrap">{% if order.rating_mail_due <= now %}<span class="text-success fw-semibold">{% translate "now" context "manage" %}</span>{% else %}{{ order.rating_mail_due|short_datetime }}{% endif %}</td>
     <td>{{ order.customer_firstname }} {{ order.customer_lastname }}</td>
-    <td><a href="mailto:{{ order.customer_email }}">{{ order.customer_email }}</a></td>
+    <td><a href="mailto:{{ order.customer_email }}" onclick="event.stopPropagation();">{{ order.customer_email }}</a></td>
     <td class="text-end text-nowrap">{{ order.price|currency:request }}</td>
 </tr>
 {% endfor %}

@@ -1,5 +1,5 @@
 {% extends "manage/base.html" %}
-{% load i18n static crispy_forms_tags %}
+{% load i18n static crispy_forms_tags lfs_manage_tags %}
 
 {% block help_link %}user/management/shop/product_taxes.html{% endblock %}
 {% block content %}
@@ -12,7 +12,7 @@
                         {% for t in taxes %}
                             <a class="list-group-item list-group-item-action {% if t.id == tax.id %}active{% endif %}"
                                href="{% url 'lfs_manage_tax' t.id %}?q={{ search_query }}">
-                                {{ t.rate }}%
+                                {{ t.rate|percent }}
                                 {% if t.description %}
                                     <small class="text-muted d-block">{{ t.description|truncatechars:30 }}</small>
                                 {% endif %}
@@ -30,7 +30,7 @@
                         <nav aria-label="Breadcrumb" class="me-2">
                             <ol class="breadcrumb mb-0 small">
                                 <li class="breadcrumb-item">{% translate "Product taxes" context "manage" %}</li>
-                                <li class="breadcrumb-item active" aria-current="page">{{ tax.rate }}%</li>
+                                <li class="breadcrumb-item active" aria-current="page">{{ tax.rate|percent }}</li>
                             </ol>
                         </nav>                                
                         <div class="site-actions mb-2" id="site-actions">

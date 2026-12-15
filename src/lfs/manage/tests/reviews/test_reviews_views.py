@@ -7,6 +7,7 @@ from django.urls import reverse
 from reviews.models import Review
 
 from lfs.catalog.models import Product
+from lfs.manage.load_on_scroll import LIST_PAGE_SIZE
 
 pytestmark = pytest.mark.django_db
 
@@ -97,11 +98,11 @@ class TestList:
         assert by_name_reversed == ["Carl", "Bob", "Anna"]
         assert by_product == ["Carl", "Bob", "Anna"]
 
-    def test_shows_30_reviews_per_page(self, manager):
-        for i in range(32):
+    def test_shows_a_list_page_of_reviews_per_page(self, manager):
+        for i in range(LIST_PAGE_SIZE + 2):
             review(f"Reviewer {i}")
 
-        assert len(listed(manager)) == 30
+        assert len(listed(manager)) == LIST_PAGE_SIZE
         assert len(listed(manager, page=2)) == 2
 
 

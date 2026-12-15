@@ -58,4 +58,4 @@ def test_the_filter_marks_the_shops_price_calculator_as_default(shop):
 
     choices = [str(label) for _, label in ProductFilterForm().fields["price_calculator"].choices]
 
-    assert choices == ["All Calculators", "Price includes tax", "Price excludes tax (Default)"]
+    assert choices == ["All", "Price includes tax", "Price excludes tax (Default)"]

@@ -1,5 +1,5 @@
 {% extends "manage/base.html" %}
-{% load i18n static crispy_forms_tags lfs_tags %}
+{% load i18n static crispy_forms_tags lfs_tags lfs_manage_tags %}
 
 {% block help_link %}user/management/customer/orders.html{% endblock %}
 {% block section %}manage-order{% endblock %}
@@ -40,6 +40,7 @@
                             <input type="hidden" name="came-from" value="order" />
                             <input type="hidden" name="order-id" value="{{ current_order.id }}" />
                             <div class="mb-2">
+                                <label class="visually-hidden" for="{{ filter_form.name.id_for_label }}">{{ filter_form.name.label }}</label>
                                 {{ filter_form.name }}
                                 {% if filter_form.name.errors %}
                                     <div class="invalid-feedback d-block">
@@ -48,6 +49,7 @@
                                 {% endif %}
                             </div>
                             <div class="mb-2">
+                                <label class="visually-hidden" for="{{ filter_form.start.id_for_label }}">{{ filter_form.start.label }}</label>
                                 {{ filter_form.start }}
                                 {% if filter_form.start.errors %}
                                     <div class="invalid-feedback d-block">
@@ -56,6 +58,7 @@
                                 {% endif %}
                             </div>
                             <div class="mb-2">
+                                <label class="visually-hidden" for="{{ filter_form.end.id_for_label }}">{{ filter_form.end.label }}</label>
                                 {{ filter_form.end }}
                                 {% if filter_form.end.errors %}
                                     <div class="invalid-feedback d-block">
@@ -64,6 +67,7 @@
                                 {% endif %}
                             </div>
                             <div class="mb-2">
+                                <label class="visually-hidden" for="{{ filter_form.state.id_for_label }}">{{ filter_form.state.label }}</label>
                                 {{ filter_form.state }}
                                 {% if filter_form.state.errors %}
                                     <div class="invalid-feedback d-block">
@@ -72,6 +76,7 @@
                                 {% endif %}
                             </div>
                             <div class="mb-2">
+                                <label class="visually-hidden" for="{{ filter_form.payment_method.id_for_label }}">{{ filter_form.payment_method.label }}</label>
                                 {{ filter_form.payment_method }}
                                 {% if filter_form.payment_method.errors %}
                                     <div class="invalid-feedback d-block">
@@ -161,7 +166,7 @@
                                         </tr>
                                         <tr>
                                             <td class="fw-bold">{% translate "Created" context "manage" %}:</td>
-                                            <td>{{ current_order.created|date:_("DATETIME_FORMAT") }}</td>
+                                            <td>{{ current_order.created|short_datetime }}</td>
                                         </tr>
                                         <tr>
                                             <td class="fw-bold">{% translate "Email" context "manage" %}:</td>
@@ -169,7 +174,7 @@
                                         </tr>
                                         <tr>
                                             <td class="fw-bold">{% translate 'Phone' context "manage" %}:</td>
-                                            <td>{{ current_order.shipping_phone|default:"-" }}</td>
+                                            <td>{{ current_order.shipping_phone|or_dash }}</td>
                                         </tr>
                                     </table>
                                 </div>
@@ -182,7 +187,7 @@
                                         {% if current_order.state_modified %}
                                         <tr>
                                             <td class="fw-bold">{% translate "Status changed" context "manage" %}:</td>
-                                            <td>{{ current_order.state_modified|date:_("DATETIME_FORMAT") }}</td>
+                                            <td>{{ current_order.state_modified|short_datetime }}</td>
                                         </tr>
                                         {% endif %}
                                         <tr>
@@ -280,7 +285,7 @@
                                                             class="img-thumbnail" style="max-width: 60px;" />
                                                     </a>
                                                 {% else %}
-                                                    <span class="text-muted">-</span>
+                                                    <span class="text-muted">–</span>
                                                 {% endif %}
                                             </td>
                                             <td>
