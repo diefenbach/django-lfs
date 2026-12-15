@@ -1,0 +1,71 @@
+{% load i18n l10n %}
+{% comment %}
+A row of the Prices tab of a shipping or payment method (manage/method_prices/prices_tab.html). A stored price
+(row.form.instance.pk) sends price-<id> and priority-<id>; its trash button marks it "Will be removed" (the hidden
+checkbox remove_price is checked and its fields are disabled), and again takes the mark back. A new price (also the
+template row that "Add Price" copies, with row None) sends new_price and new_priority; its trash button takes it out at
+once. Criteria are edited in the modal of a stored price; a new price gets them after it is saved. Errors of a refused
+save show at the fields.
+{% endcomment %}
+{% with form=row.form price=row.form.instance %}
+<tr data-price-row{% if price.pk %} id="price-row-{{ price.pk }}"{% else %} data-new{% endif %}{% if row.removed %} class="is-removed"{% endif %}>
+    <td>
+        <input type="number" step="1" required data-price-priority
+               name="{% if price.pk %}priority-{{ price.pk }}{% else %}new_priority{% endif %}" value="{{ form.priority.value|default_if_none:''|unlocalize }}"
+               class="form-control form-control-sm{% if form.priority.errors %} is-invalid{% endif %}"
+               aria-label="{% trans 'Priority' %}"{% if row.removed %} disabled{% endif %}>
+        {% for error in form.priority.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+    </td>
+    <td>
+        <input type="number" step="0.01" min="0" required
+               name="{% if price.pk %}price-{{ price.pk }}{% else %}new_price{% endif %}" value="{{ form.price.value|default_if_none:''|unlocalize }}"
+               class="form-control form-control-sm{% if form.price.errors %} is-invalid{% endif %}"
+               aria-label="{% trans 'Price' %}"{% if row.removed %} disabled{% endif %}>
+        {% for error in form.price.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+    </td>
+    <td>
+        {% if price.pk %}
+            <div class="d-flex flex-column gap-1">
+                <button type="button"
+                        class="btn btn-outline-primary btn-sm"
+                        hx-get="{% url criteria_url_name price.pk %}"
+                        hx-target="#modal-body-lg"
+                        hx-swap="innerHTML">
+                    <i class="bi bi-funnel" aria-hidden="true"></i>
+                    {% trans "Edit Criteria" %}
+                </button>
+                {% for criterion in price.get_criteria %}
+                    <small class="text-muted">
+                        <i class="bi bi-check-circle text-success" aria-hidden="true"></i>
+                        {{ criterion }}
+                    </small>
+                {% empty %}
+                    <small class="text-muted">
+                        <i class="bi bi-dash-circle text-muted" aria-hidden="true"></i>
+                        {% trans "No criteria" %}
+                    </small>
+                {% endfor %}
+            </div>
+        {% else %}
+            <small class="text-muted">{% trans "Criteria can be added after saving." %}</small>
+        {% endif %}
+    </td>
+    <td class="text-end text-nowrap">
+        {% if price.pk %}
+            <span class="badge text-bg-danger" data-removed-badge{% if not row.removed %} hidden{% endif %}>{% trans "Will be removed" %}</span>
+            <input type="checkbox" name="remove_price" value="{{ price.pk }}" class="d-none" tabindex="-1"{% if row.removed %} checked{% endif %}>
+            <button type="button" class="btn btn-sm btn-outline-danger" data-remove-price
+                    data-label-remove="{% trans 'Remove' %}" data-label-undo="{% trans 'Undo' %}"
+                    {% if row.removed %}title="{% trans 'Undo' %}" aria-label="{% trans 'Undo' %}"{% else %}title="{% trans 'Remove' %}" aria-label="{% trans 'Remove' %}"{% endif %}>
+                <i class="bi {% if row.removed %}bi-arrow-counterclockwise{% else %}bi-trash{% endif %}" aria-hidden="true"></i>
+            </button>
+        {% else %}
+            <span class="badge text-bg-success">{% trans "New" %}</span>
+            <button type="button" class="btn btn-sm btn-outline-danger" data-remove-price
+                    title="{% trans 'Remove' %}" aria-label="{% trans 'Remove' %}">
+                <i class="bi bi-trash" aria-hidden="true"></i>
+            </button>
+        {% endif %}
+    </td>
+</tr>
+{% endwith %}

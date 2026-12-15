@@ -1,5 +1,5 @@
 """The payment method management, tested through real requests as a shop manager: the start page, adding a method,
-the data tab, the criteria of a method and of its prices, and the prices tab."""
+the data tab, and the criteria of a method and of its prices; the prices tab is in ../test_prices_tab.py."""
 
 import pytest
 from django.contrib.messages import get_messages
@@ -146,48 +146,6 @@ class TestCriteriaTab:
         [criterion] = price.get_criteria()
         assert (criterion.operator, criterion.value) == (CartPriceCriterion.GREATER_THAN, 100.0)
         assert response["HX-Redirect"] == url("lfs_manage_payment_method_prices", cod)
-
-
-class TestPricesTab:
-    def test_lists_the_prices(self, manager, cod):
-        price = PaymentMethodPrice.objects.create(payment_method=cod, price=2.0)
-
-        assert list(manager.get(url("lfs_manage_payment_method_prices", cod)).context["prices"]) == [price]
-
-    def test_adds_a_price(self, manager, cod):
-        response = manager.post(url("lfs_manage_payment_method_prices", cod), {"add_price": "1", "price": "2.5"})
-
-        assert [p.price for p in cod.prices.all()] == [2.5]
-        assert messages_of(response) == ["Price has been added"]
-
-    @pytest.mark.parametrize("price", ["-1", "inf"])
-    def test_refuses_a_negative_or_infinite_price(self, manager, cod, price: str):
-        response = manager.post(url("lfs_manage_payment_method_prices", cod), {"add_price": "1", "price": price})
-
-        assert not cod.prices.exists()
-        assert messages_of(response) in (["Price cannot be negative"], ["Invalid price value"])
-
-    def test_updates_prices_and_renumbers_their_priorities(self, manager, cod):
-        first = PaymentMethodPrice.objects.create(payment_method=cod, price=1.0, priority=10)
-        second = PaymentMethodPrice.objects.create(payment_method=cod, price=2.0, priority=20)
-
-        manager.post(
-            url("lfs_manage_payment_method_prices", cod),
-            {"action": "update", f"price-{first.id}": "3", f"priority-{first.id}": "30", f"price-{second.id}": "4"},
-        )
-
-        assert [(p.id, p.price, p.priority) for p in cod.prices.all()] == [(second.id, 4.0, 10), (first.id, 3.0, 20)]
-
-    def test_deletes_selected_prices(self, manager, cod):
-        keep = PaymentMethodPrice.objects.create(payment_method=cod, price=1.0)
-        delete = PaymentMethodPrice.objects.create(payment_method=cod, price=2.0)
-
-        response = manager.post(
-            url("lfs_manage_payment_method_prices", cod), {"action": "delete", f"delete-{delete.id}": "on"}
-        )
-
-        assert list(cod.prices.all()) == [keep]
-        assert messages_of(response) == ["Prices have been deleted"]
 
 
 def test_delete_confirmation_names_the_method(manager, cod):

@@ -3,7 +3,8 @@ from django.forms import ModelForm
 
 # lfs imports
 from lfs.core.widgets.image import LFSImageInput
-from lfs.shipping.models import ShippingMethod
+from lfs.manage.method_prices import MethodPriceForm
+from lfs.shipping.models import ShippingMethod, ShippingMethodPrice
 
 
 class ShippingMethodForm(ModelForm):
@@ -24,3 +25,10 @@ class ShippingMethodAddForm(ModelForm):
     class Meta:
         model = ShippingMethod
         fields = ("name",)
+
+
+class ShippingMethodPriceForm(MethodPriceForm):
+    """The price and priority of a shipping method's price, a row of its Prices tab."""
+
+    class Meta(MethodPriceForm.Meta):
+        model = ShippingMethodPrice

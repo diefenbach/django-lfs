@@ -2119,6 +2119,14 @@ msgstr "Preis wurde hinzugefügt."
 msgid "Prices have been deleted"
 msgstr "Preis wurde gelöscht."
 
+#: manage/payment_methods/views.py:192 manage/shipping_methods/views.py:188
+msgid "Prices have been saved."
+msgstr "Preise wurden gespeichert."
+
+#: manage/templates/manage/method_prices/price_row.html:50
+msgid "Criteria can be added after saving."
+msgstr "Kriterien können nach dem Speichern hinzugefügt werden."
+
 #: manage/payment_methods/views.py:237 manage/shipping_methods/views.py:233
 msgid "Prices have been updated"
 msgstr "Preis wurde aktualisiert."
