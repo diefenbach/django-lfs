@@ -1,6 +1,17 @@
 HISTORY
 =======
 
+1.18.6 (unreleased)
+===================
+
+Fixed
+
+* Deleting a product with variants deletes its variants as well. Before, they stayed without a product, and the
+  shop failed with a server error when it calculated their price. The new command ``cleanup_orphaned_variants``
+  deletes the variants such deletions left behind.
+* The dialog for deleting a product shows the price with the currency and says how many variants are deleted with
+  the product.
+
 1.18.5 (2026-12-15)
 ===================
 
