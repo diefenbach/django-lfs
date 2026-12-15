@@ -551,13 +551,14 @@ This tab is used to optimize the product page for search engines. As soon as you
 ``Cancel`` appear at the bottom of the screen: ``Save`` saves the changes, ``Cancel`` discards them.
 
 Meta title
-    Displayed in the title tag of the product page. By default the name of the product.
-
-Meta keywords
-    Displayed in the meta keywords tag of the product page.
+    Displayed in the title tag of the product page, up to 100 characters. The default is ``<name>``, the name of the
+    product. Optional: when it is empty, the shop shows the name of the product.
 
 Meta description
     Displayed in the meta description tag of the product page.
+
+Meta keywords
+    Displayed in the meta keywords tag of the product page.
 
 .. note::
 

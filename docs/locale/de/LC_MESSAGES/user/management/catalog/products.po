@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-lfs 1.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 20:31+0100\n"
+"POT-Creation-Date: 2026-12-15 20:34+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: django-lfs\n"
 "Language: de\n"
@@ -1269,23 +1269,25 @@ msgid "Meta title"
 msgstr "Meta Title"
 
 msgid ""
-"Displayed in the title tag of the product page. By default the name of "
-"the product."
+"Displayed in the title tag of the product page, up to 100 characters. The"
+" default is ``<name>``, the name of the product. Optional: when it is "
+"empty, the shop shows the name of the product."
 msgstr ""
-"Wird im Title-Tag der Produktseite angezeigt. Standardmäßig der Name des "
-"Produkts."
-
-msgid "Meta keywords"
-msgstr "Meta Keywords"
-
-msgid "Displayed in the meta keywords tag of the product page."
-msgstr "Wird im Meta-Keywords-Tag der Produktseite angezeigt."
+"Wird im Title-Tag der Produktseite angezeigt, bis zu 100 Zeichen. "
+"Standard ist ``<name>``, der Name des Produkts. Optional: Ist er leer, "
+"zeigt der Shop den Namen des Produkts."
 
 msgid "Meta description"
 msgstr "Meta Description"
 
 msgid "Displayed in the meta description tag of the product page."
 msgstr "Wird im Meta-Description-Tag der Produktseite angezeigt."
+
+msgid "Meta keywords"
+msgstr "Meta Keywords"
+
+msgid "Displayed in the meta keywords tag of the product page."
+msgstr "Wird im Meta-Keywords-Tag der Produktseite angezeigt."
 
 msgid "You can use these placeholders in the fields:"
 msgstr "Diese Platzhalter können Sie in den Feldern verwenden:"
@@ -1520,4 +1522,13 @@ msgstr ":ref:`Eigenschaften allgemein <properties_concepts>`"
 
 #~ msgid "View Product"
 #~ msgstr "Produkt ansehen"
+
+#~ msgid ""
+#~ "Displayed in the title tag of the"
+#~ " product page. By default the name"
+#~ " of the product."
+#~ msgstr ""
+#~ "Wird im Title-Tag der Produktseite "
+#~ "angezeigt. Standardmäßig der Name des "
+#~ "Produkts."
 

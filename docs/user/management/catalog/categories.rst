@@ -173,7 +173,8 @@ SEO tab
 This tab is used to optimize the category page for search engines.
 
 Meta title
-    Displayed in the title tag of the category page. The default is ``<name>``, the name of the category.
+    Displayed in the title tag of the category page, up to 100 characters. The default is ``<name>``, the name of
+    the category. Optional: when it is empty, the shop shows the name of the category.
 
 Meta description
     Displayed in the meta description tag of the category page.
