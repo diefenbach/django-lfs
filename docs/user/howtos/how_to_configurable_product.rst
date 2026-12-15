@@ -29,7 +29,7 @@ Add the property
 Add the property group
 ======================
 
-#. Go to ``Properties / Property Groups``, click ``Add Property Group``, and name it ``Cushions``.
+#. Go to ``Properties / Property groups``, click ``Add Property Group``, and name it ``Cushions``.
 
 #. On the ``Properties`` tab select ``Size`` under ``Available Properties`` and click ``Add to Property Group``.
 

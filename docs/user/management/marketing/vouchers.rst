@@ -6,7 +6,7 @@
 Vouchers
 ========
 
-This section describes the management interface for vouchers (``Marketing / Vouchers``). Vouchers are created in
+This section describes the management interface for vouchers (``Marketing / Voucher groups``). Vouchers are created in
 voucher groups, e.g. one group per campaign.
 
 Site actions
@@ -58,16 +58,16 @@ Vouchers tab
 Add New Vouchers
     Fill in the form and click ``Add vouchers``:
 
-    Amount
+    Quantity
         How many vouchers to create.
 
     Value
-        The value of each voucher, an amount or a percentage depending on ``Kind of``.
+        The value of each voucher, an amount or a percentage depending on ``Type``.
 
     Start date / End date
         The period in which the vouchers can be redeemed.
 
-    Kind of
+    Type
         ``Absolute`` or ``Percentage``.
 
     Effective from

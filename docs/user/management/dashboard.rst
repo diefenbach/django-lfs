@@ -170,7 +170,7 @@ list.
 Greeting
     Greets you by the time of day (good morning from 5:00, good afternoon from 11:00, good evening from 18:00) and
     by your first name, or your user name when it is empty. Below it the weather at the shop's ``City`` (see
-    :ref:`Preferences <preferences>`): the temperature and the sky, from the free service
+    :ref:`Shop settings <preferences>`): the temperature and the sky, from the free service
     `Open-Meteo <https://open-meteo.com>`_, which gets the name of the city. The weather is fetched at most every
     half hour; without a city, or when the service does not answer, the tile shows no weather. Under
     ``To check today`` one line for each kind of task there is: orders to process, reviews to moderate, rating mails

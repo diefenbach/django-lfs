@@ -6,7 +6,7 @@
 Delivery times
 ==============
 
-This section describes the management interface for delivery times (``Shop / Delivery Times``).
+This section describes the management interface for delivery times (``Shop / Delivery times``).
 
 On the left are all delivery times, shortest first; the search finds them by min, max, unit and description. On
 the right is the selected delivery time.

@@ -2,11 +2,11 @@
 
 .. _preferences:
 
-===========
-Preferences
-===========
+=============
+Shop Settings
+=============
 
-This section describes the preferences of the shop (``Shop / Preferences``).
+This section describes the settings of the shop (``Shop / Shop settings``).
 
 .. _preferences_tabs:
 

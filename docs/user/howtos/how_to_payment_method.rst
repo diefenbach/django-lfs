@@ -11,10 +11,10 @@ In this how-to you set up cash on delivery: only for customers in Germany, and w
 Edit the payment method
 =======================
 
-``lfs_init`` has already created ``Cash on delivery``; other payment methods you add with ``Add Payment Method``
+``lfs_init`` has already created ``Cash on delivery``; other payment methods you add with ``Add payment method``
 in the same way.
 
-#. Go to ``Shop / Payment Methods`` and select ``Cash on delivery``.
+#. Go to ``Shop / Payment methods`` and select ``Cash on delivery``.
 
 #. On the ``Data`` tab check ``Active``, enter a ``Description`` for the checkout, the ``Price`` ``3.50`` (the
    fee), and select its ``Tax``. Leave ``Module`` empty: no online provider processes the payment. ``Type`` stays

@@ -89,7 +89,7 @@ Top sellers are the best-selling products of the shop. They are displayed with t
 * on other pages, only the top sellers chosen manually.
 
 The sales are counted from the orders. LFS does not update them by itself: run ``Reindex Topseller`` under
-:doc:`Utils / Miscellaneous </user/management/utils/miscellaneous>` to count them again. Sales of variants count
+:doc:`Utils / Tools </user/management/utils/miscellaneous>` to count them again. Sales of variants count
 for their product.
 
 In the :doc:`Topseller management interface </user/management/marketing/topseller>` you add products of your own

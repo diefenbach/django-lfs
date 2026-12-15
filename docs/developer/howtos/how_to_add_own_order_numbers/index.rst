@@ -64,7 +64,7 @@ And that's it
 =============
 
 You should now see your form in the ``Order Numbers`` tab of
-``Shop/Preference``, and the ``get_next`` method of your model should be
+``Shop / Shop settings``, and the ``get_next`` method of your model should be
 called to generate a new order number.
 
 Optionally add your own template

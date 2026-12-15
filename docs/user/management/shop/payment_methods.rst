@@ -6,7 +6,7 @@
 Payment methods
 ================
 
-This section describes the management interface of payment methods (``Shop / Payment Methods``).
+This section describes the management interface of payment methods (``Shop / Payment methods``).
 
 On the left are all payment methods in alphabetical order, on the right the selected payment method with its tabs.
 

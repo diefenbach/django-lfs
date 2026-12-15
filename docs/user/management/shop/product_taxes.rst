@@ -6,7 +6,7 @@
 Product Taxes
 =============
 
-This section describes the management interface for product taxes (``Shop / Product Taxes``): the tax rates you
+This section describes the management interface for product taxes (``Shop / Product taxes``): the tax rates you
 select for products, shipping and payment methods.
 
 On the left are all product taxes with their rate and description, lowest rate first; on the right the selected

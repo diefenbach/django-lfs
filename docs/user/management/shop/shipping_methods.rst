@@ -6,7 +6,7 @@
 Shipping methods
 ================
 
-This section describes the management interface of shipping methods (``Shop / Shipping Methods``).
+This section describes the management interface of shipping methods (``Shop / Shipping methods``).
 
 On the left are all shipping methods in alphabetical order, on the right the selected shipping method with its tabs.
 
