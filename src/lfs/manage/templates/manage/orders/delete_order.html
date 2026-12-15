@@ -1,5 +1,5 @@
 {% extends "manage/snippets/delete_dialog.html" %}
-{% load i18n lfs_tags %}
+{% load i18n lfs_tags lfs_manage_tags %}
 
 {% block title %}{% translate "Delete Order" context "manage" %}{% endblock %}
 {% block submit_label %}{% translate "Delete Order" context "manage" %}{% endblock %}
@@ -20,7 +20,7 @@
     <dd class="col-sm-8">{{ order.get_state_display }}</dd>
 
     <dt class="col-sm-4">{% translate "Created" context "manage" %}:</dt>
-    <dd class="col-sm-8">{{ order.created|date:"SHORT_DATETIME_FORMAT" }}</dd>
+    <dd class="col-sm-8">{{ order.created|short_datetime }}</dd>
 {% endblock %}
 
 {% block action %}{% url 'lfs_manage_delete_order' order.id %}{% endblock %}

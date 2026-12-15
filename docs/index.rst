@@ -55,6 +55,7 @@ information for developers.
    :titlesonly:
 
    user/management/dashboard.rst
+   user/management/lists.rst
    user/management/catalog/index.rst
    user/management/customer/index.rst
    user/management/marketing/index.rst

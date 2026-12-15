@@ -50,7 +50,7 @@ def test_shows_when_a_subscription_was_notified(manager):
 
     html = manager.get(LIST).content.decode()
 
-    assert "<th>Notified</th>" in html
+    assert "Notified" in html[html.index("<thead") : html.index("</thead>")]
     rows = {row.split("mailto:")[1].split('"')[0]: row for row in html.split("<tr>")[2:]}
     shown = date_format(timezone.localtime(notified_at), "SHORT_DATETIME_FORMAT")
     assert shown in rows["notified@example.com"]

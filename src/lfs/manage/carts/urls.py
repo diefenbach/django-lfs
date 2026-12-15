@@ -52,4 +52,9 @@ urlpatterns = [
         lfs.manage.carts.views.ResetCartFiltersView.as_view(),
         name="lfs_manage_reset_cart_filters",
     ),
+    path(
+        "carts/set-ordering/<str:ordering>/",
+        lfs.manage.carts.views.SetCartOrderingView.as_view(),
+        name="lfs_manage_set_cart_ordering",
+    ),
 ]

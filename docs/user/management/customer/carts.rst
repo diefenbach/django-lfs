@@ -14,12 +14,14 @@ List
    :alt: The list of carts
 
 The list shows the carts with ``Cart ID``, ``Customer`` (or ``Anonymous``), ``Products``, ``Items``, ``Total`` and
-``Modified``. Click a cart to see its details.
+``Modified``, the last modified first. Click a column heading to sort by it, and a cart to see its details; you
+delete a cart on its page (see :doc:`/user/management/lists`).
 
 The number beside the heading counts all carts the filter finds. More carts load while you scroll down.
 
 Filter
-    Filter by the day of the last change with ``Modified from`` and ``Modified until`` or the buttons ``Today``,
+    Filter by the customer's name (first, last or user name) and by the day of the last change with ``Modified
+    from`` and ``Modified until`` or the buttons ``Today``,
     ``Week`` and ``Month``. Click ``Apply`` to filter and ``Reset`` to show all carts again.
 
 Details

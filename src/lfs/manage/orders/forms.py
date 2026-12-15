@@ -17,11 +17,14 @@ class OrderFilterForm(forms.Form):
     """
 
     name = forms.CharField(
-        label=pgettext_lazy("manage", "Customer Name"),
+        label=pgettext_lazy("manage", "Name or order number"),
         required=False,
         max_length=100,
         widget=forms.TextInput(
-            attrs={"class": "form-control form-control-sm", "placeholder": pgettext_lazy("manage", "Customer name")}
+            attrs={
+                "class": "form-control form-control-sm",
+                "placeholder": pgettext_lazy("manage", "Filter by name or order number..."),
+            }
         ),
     )
 
@@ -64,10 +67,10 @@ class OrderFilterForm(forms.Form):
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
         self.fields["state"].choices = [
-            ("", pgettext_lazy("manage", "All States")),
+            ("", pgettext_lazy("manage", "All")),
             (OPEN, pgettext_lazy("manage", "Open orders")),
         ] + list(lfs.order.settings.ORDER_STATES)
-        choices = [("", pgettext_lazy("manage", "All payment methods"))]
+        choices = [("", pgettext_lazy("manage", "All"))]
         for pm in PaymentMethod.objects.all().order_by("name"):
             choices.append((str(pm.id), pm.name))
         self.fields["payment_method"].choices = choices

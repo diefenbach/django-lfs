@@ -13,8 +13,17 @@ from django.views.generic import FormView, DeleteView, RedirectView, TemplateVie
 from lfs.cart.models import Cart
 from lfs.manage.carts.forms import CartFilterForm
 from lfs.manage.carts.services import CartFilterService, CartDataService
-from lfs.manage.load_on_scroll import LoadOnScrollMixin, get_page
+from lfs.manage.list_ordering import ListOrdering, SetListOrderingView
+from lfs.manage.load_on_scroll import LIST_PAGE_SIZE, SIDEBAR_PAGE_SIZE, LoadOnScrollMixin, get_page
 from lfs.manage.mixins import DirectDeleteMixin
+
+
+# The columns the cart list can be ordered by; the last modified cart comes first.
+CART_ORDERING = ListOrdering(
+    "cart",
+    {"id": "id", "customer": "user__last_name", "modification_date": "modification_date"},
+    default="modification_date",
+)
 
 
 class CartListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
@@ -36,9 +45,10 @@ class CartListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
         cart_filters = self.request.session.get("cart-filters", {})
 
         # Filter carts
-        queryset = Cart.objects.all().order_by("-modification_date", "-id")
-        filtered_carts = filter_service.filter_carts(queryset, cart_filters)
-        carts_page = get_page(self.request, filtered_carts, 50)
+        filtered_carts = CART_ORDERING.apply(
+            filter_service.filter_carts(Cart.objects.select_related("user"), cart_filters), self.request.session
+        )
+        carts_page = get_page(self.request, filtered_carts, LIST_PAGE_SIZE)
 
         # Enrich carts with data
         carts_with_data = data_service.get_carts_with_data(carts_page, self.request)
@@ -53,6 +63,7 @@ class CartListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
                 "carts_with_data": carts_with_data,
                 "cart_filters": cart_filters,
                 "filter_form": filter_form,
+                **CART_ORDERING.context(self.request.session),
             }
         )
         return ctx
@@ -67,7 +78,7 @@ class CartListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
         if cart_filters.get("end"):
             end = filter_service.parse_iso_date(cart_filters["end"])
 
-        return {"start": start, "end": end}
+        return {"name": cart_filters.get("name", ""), "start": start, "end": end}
 
 
 class NoCartsView(PermissionRequiredMixin, TemplateView):
@@ -105,9 +116,10 @@ class CartDataView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
         cart_filters = self.request.session.get("cart-filters", {})
 
         # The carts beside it
-        queryset = Cart.objects.all().order_by("-modification_date", "-id")
-        filtered_carts = filter_service.filter_carts(queryset, cart_filters)
-        carts_page = get_page(self.request, filtered_carts, 10, current=cart)
+        filtered_carts = CART_ORDERING.apply(
+            filter_service.filter_carts(Cart.objects.select_related("user"), cart_filters), self.request.session
+        )
+        carts_page = get_page(self.request, filtered_carts, SIDEBAR_PAGE_SIZE, current=cart)
 
         # Get enriched cart data (summary + customer) via service
         cart_data = data_service.get_carts_with_data([cart], self.request)
@@ -142,7 +154,7 @@ class CartDataView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
         if cart_filters.get("end"):
             end = filter_service.parse_iso_date(cart_filters["end"])
 
-        return {"start": start, "end": end}
+        return {"name": cart_filters.get("name", ""), "start": start, "end": end}
 
 
 class ApplyCartFiltersView(PermissionRequiredMixin, FormView):
@@ -168,6 +180,12 @@ class ApplyCartFiltersView(PermissionRequiredMixin, FormView):
         end = form.cleaned_data.get("end")
 
         filter_service = CartFilterService()
+        name = form.cleaned_data.get("name", "").strip()
+        if name:
+            cart_filters["name"] = name
+        elif "name" in cart_filters:
+            del cart_filters["name"]
+
         if start:
             cart_filters["start"] = filter_service.format_iso_date(start)
         elif "start" in cart_filters:
@@ -276,3 +294,10 @@ class ApplyPredefinedCartFilterView(PermissionRequiredMixin, RedirectView):
             return reverse("lfs_manage_cart", kwargs={"id": cart_id})
         else:
             return reverse("lfs_manage_carts")
+
+
+class SetCartOrderingView(SetListOrderingView):
+    """Orders the cart list by a column."""
+
+    list_ordering = CART_ORDERING
+    list_url_name = "lfs_manage_carts"

@@ -1,7 +1,7 @@
 {% extends "manage/base.html" %}
 {% load i18n static crispy_forms_tags lfs_manage_tags %}
 
-{% block title %}{{ tax.rate|floatformat:"-2" }} % – {% translate "Product taxes" context "manage" %} – {% endblock %}
+{% block title %}{{ tax.rate|percent }} – {% translate "Product taxes" context "manage" %} – {% endblock %}
 
 {% block help_link %}user/management/shop/product_taxes.html{% endblock %}
 {% block content %}
@@ -14,7 +14,7 @@
                         {% for t in taxes %}
                             <a class="list-group-item list-group-item-action {% if t.id == tax.id %}active{% endif %}"
                                href="{% url 'lfs_manage_tax' t.id %}?q={{ search_query }}">
-                                {{ t.rate }}%
+                                {{ t.rate|percent }}
                                 {% if t.description %}
                                     <small class="text-muted d-block">{{ t.description|truncatechars:30 }}</small>
                                 {% endif %}
@@ -28,7 +28,7 @@
 
             <main class="col-12 col-md-9 p-4 pt-3 scrollable-content">
                 <div class="padding-bottom-100">
-                    {% with header_title=tax.rate|floatformat:"-2"|add:" %" %}
+                    {% with header_title=tax.rate|percent %}
                     {% translate "Product taxes" context "manage" as header_section %}
                     {% url 'lfs_manage_add_tax' as header_add_url %}
                     {% translate "Add product tax" context "manage" as header_add_label %}

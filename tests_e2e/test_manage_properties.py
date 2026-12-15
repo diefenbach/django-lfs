@@ -176,7 +176,9 @@ def test_manager_sees_the_groups_and_products_of_a_property(manager_page: Page, 
     row = manager_page.get_by_role("row").filter(has_text="Polo shirt")
     expect(row).to_contain_text("Shirts")
     row.get_by_role("link", name="Polo shirt").click()
-    expect(manager_page.get_by_label("Name", exact=True)).to_have_value("Polo shirt")
+    # The sidebar's filter has a field "Name" too; the product's name is the one described as such.
+    name = manager_page.get_by_role("textbox", name="Name", exact=True, description="The name of the product.")
+    expect(name).to_have_value("Polo shirt")
 
 
 def test_manager_puts_the_property_into_groups_and_takes_it_out_after_the_confirmation(

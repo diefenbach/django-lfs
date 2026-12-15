@@ -72,6 +72,19 @@ Upgrading from 1.18.5 to 1.18.6
    should take over the menu loop, the block ``title`` with ``LFS`` after it and the messages of
    ``manage/snippets/messages.html``, which use the class ``lfs-message`` (below the header) instead of
    ``position-fixed top-0``.
+#. The lists of the management show 50 entries a page and can be ordered by their column headers; rows no longer
+   have a delete button (carts, reviews, products): tell your shop managers that they delete an entry on its page. A
+   theme or add-on that overrides a list or row template of the management should take over the headers
+   (``manage/snippets/sortable_header.html``), the formats of ``lfs_manage_tags`` (``short_datetime``,
+   ``short_date``, ``currency``, ``percent``, ``quantity``, ``or_dash``, ``active_badge``) and the ``aria-label`` of
+   its icon buttons, and give the column ``Total`` to the order list (``manage/orders/_order_rows.html`` has six
+   columns now). The views ``SetCustomerOrderingView`` and ``SetReviewOrderingView`` keep their URLs; the functions
+   ``get_customer_ordering`` and ``get_review_ordering`` and the methods ``get_ordering`` of the customer and review
+   filter services are gone, use ``CUSTOMER_ORDERING`` and ``REVIEW_ORDERING`` (``lfs.manage.list_ordering``).
+#. ``str()`` of a tax is the rate in the active language, ``19 %`` (with a no-break space), instead of ``19.0%``.
+   Code that parses it should read ``rate`` instead.
+#. The order filter (``lfs.order.filters.filter_orders``) finds an order by its number too: ``name`` matches the
+   customer's names or the order number.
 #. The delete dialogs of the management extend ``manage/snippets/delete_dialog.html``, and the other dialogs render
    their buttons with ``manage/snippets/dialog_buttons.html`` (see :ref:`api_dialogs`): ``Cancel`` stands on the
    left, the primary button on the right and says what it does. A theme or add-on that overrides a delete dialog

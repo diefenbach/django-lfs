@@ -101,7 +101,7 @@ def test_the_product_lists_of_the_management_mark_it_inactive_until_a_variant_is
         html = client.get(reverse("lfs_manage_discount_products", kwargs={"id": discount.id})).content.decode()
         row = html[html.index(f'<tr data-id="{shirt.id}"') :]
         row = row[: row.index("</tr>")]
-        return "active" if "bi-check-circle-fill" in row else "inactive"
+        return "active" if ">Active</span>" in row else "inactive"
 
     assert mark() == "inactive"
     Product.objects.filter(slug="shirt-s").update(active=True)

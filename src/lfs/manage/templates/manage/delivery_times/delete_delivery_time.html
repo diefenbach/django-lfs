@@ -1,5 +1,5 @@
 {% extends "manage/snippets/delete_dialog.html" %}
-{% load i18n %}
+{% load i18n lfs_manage_tags %}
 
 {% block title %}{% translate "Delete Delivery Time" context "manage" %}{% endblock %}
 {% block submit_label %}{% translate "Delete Delivery Time" context "manage" %}{% endblock %}
@@ -11,7 +11,7 @@
     <dd class="col-sm-8">#{{ delivery_time.id }}</dd>
 
     <dt class="col-sm-4">{% translate "Name" context "manage" %}:</dt>
-    <dd class="col-sm-8">{{ delivery_time.name|default:"–" }}</dd>
+    <dd class="col-sm-8">{{ delivery_time.name|or_dash }}</dd>
 
     <dt class="col-sm-4">{% translate "Min" context "manage" %}:</dt>
     <dd class="col-sm-8">{{ delivery_time.min|floatformat }}</dd>

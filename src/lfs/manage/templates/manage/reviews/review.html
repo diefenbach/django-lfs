@@ -22,6 +22,7 @@
                         <form method="post" action="{% url 'lfs_apply_review_filters' review.id %}">
                             {% csrf_token %}
                             <div class="mb-2">
+                                <label class="visually-hidden" for="{{ filter_form.name.id_for_label }}">{{ filter_form.name.label }}</label>
                                 {{ filter_form.name }}
                                 {% if filter_form.name.errors %}
                                     <div class="invalid-feedback d-block">
@@ -30,6 +31,7 @@
                                 {% endif %}
                             </div>
                             <div class="mb-2">
+                                <label class="visually-hidden" for="{{ filter_form.active.id_for_label }}">{{ filter_form.active.label }}</label>
                                 {{ filter_form.active }}
                                 {% if filter_form.active.errors %}
                                     <div class="invalid-feedback d-block">

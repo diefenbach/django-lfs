@@ -37,6 +37,11 @@
                         <form method="post" action="{% url 'lfs_manage_apply_cart_filters_list' %}">
                             {% csrf_token %}
                             <div class="mb-2">
+                                <label class="visually-hidden" for="{{ filter_form.name.id_for_label }}">{{ filter_form.name.label }}</label>
+                                {{ filter_form.name }}
+                            </div>
+                            <div class="mb-2">
+                                <label class="visually-hidden" for="{{ filter_form.start.id_for_label }}">{{ filter_form.start.label }}</label>
                                 {{ filter_form.start }}
                                 {% if filter_form.start.errors %}
                                     <div class="invalid-feedback d-block">
@@ -45,6 +50,7 @@
                                 {% endif %}
                             </div>
                             <div class="mb-2">
+                                <label class="visually-hidden" for="{{ filter_form.end.id_for_label }}">{{ filter_form.end.label }}</label>
                                 {{ filter_form.end }}
                                 {% if filter_form.end.errors %}
                                     <div class="invalid-feedback d-block">
@@ -76,12 +82,15 @@
                                 <table class="table table-striped table-hover mb-0">
                                     <thead>
                                         <tr>
-                                            <th>{% translate "Cart ID" context "manage" %}</th>
-                                            <th>{% translate "Customer" context "manage" %}</th>
+                                            {% url 'lfs_manage_set_cart_ordering' 'id' as sort_url %}{% translate "Cart ID" context "manage" as sort_label %}
+                                            {% include "manage/snippets/sortable_header.html" with url=sort_url column="id" label=sort_label %}
+                                            {% url 'lfs_manage_set_cart_ordering' 'customer' as sort_url %}{% translate "Customer" context "manage" as sort_label %}
+                                            {% include "manage/snippets/sortable_header.html" with url=sort_url column="customer" label=sort_label %}
                                             <th>{% translate "Products" context "manage" %}</th>
                                             <th>{% translate "Items" context "manage" %}</th>
                                             <th>{% translate "Total" context "manage" %}</th>
-                                            <th>{% translate "Modified" context "manage" %}</th>
+                                            {% url 'lfs_manage_set_cart_ordering' 'modification_date' as sort_url %}{% translate "Modified" context "manage" as sort_label %}
+                                            {% include "manage/snippets/sortable_header.html" with url=sort_url column="modification_date" label=sort_label %}
                                             <th class="text-center">{% translate "Actions" context "manage" %}</th>
                                         </tr>
                                     </thead>

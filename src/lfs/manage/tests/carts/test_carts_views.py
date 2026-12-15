@@ -86,7 +86,7 @@ class TestList:
         context = manager.get(reverse("lfs_manage_carts")).context
 
         assert [r["cart"] for r in context["carts_with_data"]] == [cart]
-        assert context["filter_form"].initial == {"start": None, "end": datetime.date(2999, 12, 31)}
+        assert context["filter_form"].initial == {"name": "", "start": None, "end": datetime.date(2999, 12, 31)}
 
     def test_without_carts_lists_none(self, manager):
         assert manager.get(reverse("lfs_manage_carts")).context["carts_with_data"] == []

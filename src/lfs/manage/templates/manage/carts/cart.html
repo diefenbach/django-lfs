@@ -39,6 +39,11 @@
                         <form method="post" action="{% url 'lfs_manage_apply_cart_filters' cart.id %}">
                             {% csrf_token %}
                             <div class="mb-2">
+                                <label class="visually-hidden" for="{{ filter_form.name.id_for_label }}">{{ filter_form.name.label }}</label>
+                                {{ filter_form.name }}
+                            </div>
+                            <div class="mb-2">
+                                <label class="visually-hidden" for="{{ filter_form.start.id_for_label }}">{{ filter_form.start.label }}</label>
                                 {{ filter_form.start }}
                                 {% if filter_form.start.errors %}
                                     <div class="invalid-feedback d-block">
@@ -47,6 +52,7 @@
                                 {% endif %}
                             </div>
                             <div class="mb-2">
+                                <label class="visually-hidden" for="{{ filter_form.end.id_for_label }}">{{ filter_form.end.label }}</label>
                                 {{ filter_form.end }}
                                 {% if filter_form.end.errors %}
                                     <div class="invalid-feedback d-block">
@@ -87,9 +93,9 @@
                                 <h6 class="card-title">{% translate "Cart Details" context "manage" %}</h6>
                                 <div class="row g-2">
                                     <div class="col-6"><small class="text-muted">{% translate "ID" context "manage" %}:</small><br>{{ cart.id }}</div>
-                                    <div class="col-6"><small class="text-muted">{% translate "Items" context "manage" %}:</small><br>{{ cart.get_amount_of_items }}</div>
+                                    <div class="col-6"><small class="text-muted">{% translate "Items" context "manage" %}:</small><br>{{ cart.get_amount_of_items|quantity }}</div>
                                     <div class="col-6"><small class="text-muted">{% translate "Total" context "manage" %}:</small><br>{{ cart_total|currency:request }}</div>
-                                    <div class="col-6"><small class="text-muted">{% translate "Modified" context "manage" %}:</small><br>{{ cart.modification_date|date:"SHORT_DATETIME_FORMAT" }}</div>
+                                    <div class="col-6"><small class="text-muted">{% translate "Modified" context "manage" %}:</small><br>{{ cart.modification_date|short_datetime }}</div>
                                 </div>
                             </div>
                         </div>
@@ -101,15 +107,15 @@
                                 <div class="row g-2">
                                     <div class="col-12">
                                         <small class="text-muted">{% translate "Customer" context "manage" %}:</small><br>
-                                        {% if customer %}
-                                            {{ customer }}
+                                        {% if cart.user %}
+                                            {{ cart.user.get_full_name|default:cart.user.username }}
                                         {% else %}
                                             <span class="text-muted">{% translate "Anonymous" context "manage" %}</span>
                                         {% endif %}
                                     </div>
                                     <div class="col-12">
                                         <small class="text-muted">{% translate "Session" context "manage" %}:</small><br>
-                                        <code class="small">{{ cart.session|default:"-" }}</code>
+                                        <code class="small">{{ cart.session|or_dash }}</code>
                                     </div>
                                 </div>
                             </div>
@@ -139,7 +145,7 @@
                                     {% for item in cart_items %}
                                     <tr>
                                         <td><a href="{% url 'lfs_manage_product_data' item.product.id %}">{{ item.product.get_name }}</a></td>
-                                        <td class="text-end">{{ item.amount }}</td>
+                                        <td class="text-end">{{ item.amount|quantity }}</td>
                                         <td class="text-end">{{ item.product|get_price_gross:request|currency:request }}</td>
                                         <td class="text-end">{{ item|get_price_gross:request|currency:request }}</td>
                                     </tr>

@@ -1,5 +1,5 @@
 {% extends "manage/snippets/delete_dialog.html" %}
-{% load i18n %}
+{% load i18n lfs_manage_tags %}
 
 {% block title %}{% translate "Delete customer tax" context "manage" %}{% endblock %}
 {% block submit_label %}{% translate "Delete customer tax" context "manage" %}{% endblock %}
@@ -11,10 +11,10 @@
     <dd class="col-sm-8">#{{ customer_tax.id }}</dd>
 
     <dt class="col-sm-4">{% translate "Rate" context "manage" %}:</dt>
-    <dd class="col-sm-8">{{ customer_tax.rate|floatformat:"-2" }} %</dd>
+    <dd class="col-sm-8">{{ customer_tax.rate|percent }}</dd>
 
     <dt class="col-sm-4">{% translate "Description" context "manage" %}:</dt>
-    <dd class="col-sm-8">{{ customer_tax.description|default:"–" }}</dd>
+    <dd class="col-sm-8">{{ customer_tax.description|or_dash }}</dd>
 {% endblock %}
 
 {% block action %}{% url 'lfs_manage_delete_customer_tax' customer_tax.id %}{% endblock %}

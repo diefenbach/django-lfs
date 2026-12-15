@@ -1,4 +1,4 @@
-{% load i18n lfs_tags %}
+{% load i18n lfs_tags lfs_manage_tags %}
 <section id="{{ tile.key }}" class="card border-0 shadow-sm h-100">
     <div class="card-header bg-primary-subtle d-flex align-items-center gap-2">
         <h3 class="h6 card-title mb-0">{{ tile.title }}</h3>
@@ -21,7 +21,7 @@
                     {# column, which is as wide as the longest one, so all badges are of the same size. #}
                     <tr class="position-relative">
                         <td><a class="stretched-link text-reset text-decoration-none" href="{% url 'lfs_manage_order' order.id %}">{{ order.number|default:order.id }}</a></td>
-                        <td>{{ order.created|date:"D" }}, {{ order.created|date:"SHORT_DATETIME_FORMAT" }}</td>
+                        <td>{{ order.created|short_datetime }}</td>
                         <td class="text-end">{{ order.price|currency }}</td>
                         <td class="text-end ps-4"><span class="badge d-block bg-primary-subtle text-primary">{{ order.get_state_display }}</span></td>
                     </tr>

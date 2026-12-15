@@ -38,7 +38,8 @@ from lfs.catalog.settings import (
 )
 from lfs.manage.portlets.views import PortletsInlineView
 from lfs.manage.dashboard.tiles import get_low_stock_threshold
-from lfs.manage.load_on_scroll import LoadOnScrollMixin, get_page
+from lfs.manage.list_ordering import ListOrdering, SetListOrderingView
+from lfs.manage.load_on_scroll import LIST_PAGE_SIZE, SIDEBAR_PAGE_SIZE, LoadOnScrollMixin, get_page
 from lfs.manage.mixins import DirectDeleteMixin
 from lfs.manage.product_lists import offered_products
 from lfs.manage.products.services import ProductFilterService
@@ -66,8 +67,19 @@ from lfs.core.signals import product_removed_property_group
 PRODUCT_LIST_FILTERS = "product-filters"
 PRODUCT_PAGE_FILTERS = "product-page-filters"
 
-# The product list beside the product pages (the sidebar) loads this many products at a time.
-SIDEBAR_PAGE_SIZE = 50
+# The columns the product list can be ordered by; the newest product comes first.
+PRODUCT_ORDERING = ListOrdering(
+    "product",
+    {
+        "name": "name",
+        "sku": "sku",
+        "price": "price",
+        "stock": "stock_amount",
+        "active": "active",
+        "creation_date": "creation_date",
+    },
+    default="creation_date",
+)
 
 
 def _sidebar_slice(products: "QuerySet[Product]", start: int, stop: int, next_page: int) -> Dict[str, Any]:
@@ -98,11 +110,14 @@ class ProductListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
         product_filters = self.request.session.get(PRODUCT_LIST_FILTERS, {})
 
         # Filter products
-        queryset = Product.objects.exclude(sub_type=PRODUCT_VARIANT).order_by("-creation_date", "-id")
-        filtered_products = filter_service.filter_products(
-            queryset, product_filters, low_stock_threshold=get_low_stock_threshold(self.request.user)
+        queryset = Product.objects.exclude(sub_type=PRODUCT_VARIANT)
+        filtered_products = PRODUCT_ORDERING.apply(
+            filter_service.filter_products(
+                queryset, product_filters, low_stock_threshold=get_low_stock_threshold(self.request.user)
+            ),
+            self.request.session,
         )
-        products_page = get_page(self.request, filtered_products, 22)
+        products_page = get_page(self.request, filtered_products, LIST_PAGE_SIZE)
 
         # Enrich products with data
         products_with_data = []
@@ -131,6 +146,7 @@ class ProductListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
 
         ctx.update(
             {
+                **PRODUCT_ORDERING.context(self.request.session),
                 "products_page": products_page,
                 "products_with_data": products_with_data,
                 "product_filters": product_filters,
@@ -1791,6 +1807,13 @@ class ApplyProductFiltersView(PermissionRequiredMixin, FormView):
         else:
             url = reverse("lfs_manage_products_list")
         return HttpResponseRedirect(_url_with_search_query(self.request, url))
+
+
+class SetProductOrderingView(SetListOrderingView):
+    """Orders the product list by a column."""
+
+    list_ordering = PRODUCT_ORDERING
+    list_url_name = "lfs_manage_products_list"
 
 
 class ResetProductFiltersView(PermissionRequiredMixin, RedirectView):

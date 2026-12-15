@@ -70,7 +70,7 @@ def messages_of(response) -> list[str]:
 def rows_of(html: str) -> dict[str, str]:
     """Return the rows of the waiting list by the customer's e-mail address."""
     body = html.split("<tbody>")[-1].split("</tbody>")[0]  # the waiting list comes last
-    return {re.search(r'href="mailto:([^"]+)"', row).group(1): row for row in body.split("<tr>")[1:]}
+    return {re.search(r'href="mailto:([^"]+)"', row).group(1): row for row in re.split(r"<tr\b[^>]*>", body)[1:]}
 
 
 def test_lists_the_closed_orders_without_a_rating_mail_with_the_time_they_become_due(manager):

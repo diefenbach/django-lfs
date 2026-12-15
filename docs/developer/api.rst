@@ -634,7 +634,9 @@ view. A list of an add-on does the same with ``lfs.manage.load_on_scroll``:
     Returns the page of ``items`` (a queryset or a list) that the request asks for with its parameter ``page``.
     Without one it is the first page or, with ``current``, the page that holds this item, as in the lists beside a
     detail page. Give the queryset an unambiguous order (for instance ending with the id), so that no row is shown on
-    two pages.
+    two pages. Pass ``LIST_PAGE_SIZE`` as ``per_page`` for a list and ``SIDEBAR_PAGE_SIZE`` for the list beside a
+    detail page (both in ``lfs.manage.load_on_scroll``), so that every list of the management loads the same number
+    of rows.
 
 .. py:class:: lfs.manage.load_on_scroll.LoadOnScrollMixin
 
@@ -655,6 +657,61 @@ also includes the snippet with ``before=True`` before its rows, to load the page
 rows are rendered into the answer of another URL (an htmx action that shows the list again), ``list_path`` in the
 context names the list's path, so the next rows load from the list instead of that URL. The snippet
 ``manage/snippets/list_count.html`` with ``count=page.paginator.count`` shows the number of all rows.
+
+.. _api_list_ordering:
+
+Lists ordered by their column headers
+-------------------------------------
+
+The main lists of the management (orders, customers, carts, reviews, products, back-in-stock notifications and the
+sent rating mails) show the newest entries first and can be ordered by a click on a column header; a second click
+reverses the order. The choice is kept in the session per list, so the next rows and the list beside a detail page
+keep it. A list of an add-on does the same with ``lfs.manage.list_ordering``:
+
+.. py:class:: lfs.manage.list_ordering.ListOrdering(name, columns, default)
+
+    The columns a list can be ordered by: ``columns`` maps a column to the field it orders by, ``default`` is the
+    column of the order without a choice (descending: the newest first), and ``name`` keys the choice in the session.
+    ``apply(items, session)`` orders a queryset as chosen, ``context(session)`` returns ``ordering`` and
+    ``ordering_order`` for the headers, and ``choose(session, column)`` stores a click; an unknown column changes
+    nothing.
+
+.. py:class:: lfs.manage.list_ordering.SetListOrderingView
+
+    The view of a header's link, with a URL ``…/set-ordering/<str:ordering>/``: set ``list_ordering`` and
+    ``list_url_name``, the list it returns to.
+
+A header is the snippet ``manage/snippets/sortable_header.html``, which shows the direction of the ordered column and
+tells screen readers with ``aria-sort``::
+
+    {% url 'my_addon_set_ordering' 'created' as sort_url %}{% translate "Created" context "manage" as sort_label %}
+    {% include "manage/snippets/sortable_header.html" with url=sort_url column="created" label=sort_label %}
+
+.. _api_manage_formats:
+
+Formats of values
+-----------------
+
+The management shows each kind of value in one format, with the filters of the template library ``lfs_manage_tags``;
+use them in the templates of an add-on too::
+
+    {% load lfs_manage_tags %}
+    {{ order.created|short_datetime }}  {# 14.12.2026 08:50, 12/14/2026 8:50 a.m. #}
+    {{ voucher.start_date|short_date }}  {# 14.12.2026 #}
+    {{ order.price|currency }}           {# 1.021,96 EUR, with the shop's currency #}
+    {{ tax.rate|percent }}               {# 19 %, 5,5 % #}
+    {{ item.amount|quantity }}           {# 2, 2,5 #}
+    {{ product.sku|or_dash }}            {# – without a value #}
+    {{ product.active|active_badge }}    {# the badge Active or Inactive #}
+
+``short_datetime`` and ``short_date`` use the language's ``SHORT_DATETIME_FORMAT`` and ``SHORT_DATE_FORMAT`` in the
+shop's time zone, without weekday. Every filter but ``active_badge`` shows "–" for an empty value (``None`` or an
+empty string; 0 is a value). ``lfs.core.utils.format_percent`` is the percentage format for Python code, such as the
+``__str__`` of a tax.
+
+Number fields of the management are number inputs (``type="number"``): the browser shows the number in its language
+and sends it with a decimal point, as htmx and the scripts of the management read it. Render the value of such an input
+with ``unlocalize``.
 
 .. _api_sorted_lists:
 

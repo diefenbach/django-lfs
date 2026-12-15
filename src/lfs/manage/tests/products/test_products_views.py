@@ -42,6 +42,7 @@ from lfs.catalog.settings import (
 from lfs.catalog.stock import get_low_stock
 from lfs.core.models import Shop
 from lfs.manage.models import DashboardSettings
+from lfs.manage.load_on_scroll import LIST_PAGE_SIZE
 
 # The bulk prices filter uses the optional lfs_bulk_prices add-on.
 requires_bulk_prices = pytest.mark.skipif(
@@ -1690,17 +1691,17 @@ class TestProductList:
 
         assert [r["product"].name for r in self.list_page(manager).context["products_with_data"]] == ["Seven"]
 
-    def test_shows_22_products_per_page_newest_first(self, manager, shop):
+    def test_shows_a_list_page_of_products_per_page_newest_first(self, manager, shop):
         now = timezone.now()
-        for i in range(25):
+        for i in range(LIST_PAGE_SIZE + 3):
             product = Product.objects.create(name=f"Product {i}", slug=f"product-{i}")
             Product.objects.filter(pk=product.pk).update(creation_date=now - timezone.timedelta(days=i))
 
         first = self.list_page(manager).context["products_with_data"]
         second = self.list_page(manager, "?page=2").context["products_with_data"]
 
-        assert [r["product"].name for r in first] == [f"Product {i}" for i in range(22)]
-        assert [r["product"].name for r in second] == ["Product 22", "Product 23", "Product 24"]
+        assert [r["product"].name for r in first] == [f"Product {i}" for i in range(LIST_PAGE_SIZE)]
+        assert [r["product"].name for r in second] == [f"Product {LIST_PAGE_SIZE + i}" for i in range(3)]
 
     def test_lists_no_variants(self, manager, variant_product):
         rows = self.list_page(manager).context["products_with_data"]

@@ -25,7 +25,7 @@ from lfs.catalog.models import (
 from lfs.catalog.settings import PROPERTY_NUMBER_FIELD, PROPERTY_SELECT_FIELD, PROPERTY_TEXT_FIELD
 from lfs.core.signals import property_type_changed
 from lfs.core.utils import atof
-from lfs.manage.load_on_scroll import LoadOnScrollMixin, get_page
+from lfs.manage.load_on_scroll import LIST_PAGE_SIZE, LoadOnScrollMixin, get_page
 from lfs.manage.mixins import BackToProductMixin, DirectDeleteMixin, HtmxRedirectMixin
 from lfs.manage.properties.forms import PropertyAddForm, PropertyDataForm
 from lfs.marketing import product_lists
@@ -483,7 +483,7 @@ class PropertyProductsView(PermissionRequiredMixin, LoadOnScrollMixin, PropertyN
     permission_required = "core.manage_shop"
     tab_name = "products"
     help_anchor = "properties-management-products"
-    paginate_by = 25
+    paginate_by = LIST_PAGE_SIZE
     rows_template_name = "manage/properties/tabs/_product_rows.html"
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:

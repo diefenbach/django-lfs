@@ -39,10 +39,10 @@ for a rating mail, below the page header. Also the answer to the send form's htm
                                 </a>
                             </td>
                             <td>
-                                <small class="text-muted">{{ order.created|date:_("DATETIME_FORMAT") }}</small>
+                                <small class="text-muted">{{ order.created|short_datetime }}</small>
                             </td>
                             <td>
-                                <small class="text-muted">{{ order.state_modified|date:_("DATETIME_FORMAT") }}</small>
+                                <small class="text-muted">{{ order.state_modified|short_datetime }}</small>
                             </td>
                             <td class="text-end">
                                 <strong>{{ order.price|currency:request }}</strong>
@@ -92,12 +92,18 @@ for a rating mail, below the page header. Also the answer to the send form's htm
                 <table class="table table-striped table-hover mb-0">
                     <thead>
                         <tr>
-                            <th>{% translate "Sent at" context "manage" %}</th>
-                            <th>{% translate "Order number" context "manage" %}</th>
-                            <th>{% translate "Created" context "manage" %}</th>
-                            <th>{% translate "Customer" context "manage" %}</th>
-                            <th>{% translate "Email" context "manage" %}</th>
-                            <th class="text-end">{% translate "Total" context "manage" %}</th>
+                            {% url 'lfs_manage_set_rating_mail_ordering' 'send_date' as sort_url %}{% translate "Sent at" context "manage" as sort_label %}
+                            {% include "manage/snippets/sortable_header.html" with url=sort_url column="send_date" label=sort_label %}
+                            {% url 'lfs_manage_set_rating_mail_ordering' 'number' as sort_url %}{% translate "Order number" context "manage" as sort_label %}
+                            {% include "manage/snippets/sortable_header.html" with url=sort_url column="number" label=sort_label %}
+                            {% url 'lfs_manage_set_rating_mail_ordering' 'created' as sort_url %}{% translate "Created" context "manage" as sort_label %}
+                            {% include "manage/snippets/sortable_header.html" with url=sort_url column="created" label=sort_label %}
+                            {% url 'lfs_manage_set_rating_mail_ordering' 'customer' as sort_url %}{% translate "Customer" context "manage" as sort_label %}
+                            {% include "manage/snippets/sortable_header.html" with url=sort_url column="customer" label=sort_label %}
+                            {% url 'lfs_manage_set_rating_mail_ordering' 'email' as sort_url %}{% translate "Email" context "manage" as sort_label %}
+                            {% include "manage/snippets/sortable_header.html" with url=sort_url column="email" label=sort_label %}
+                            {% url 'lfs_manage_set_rating_mail_ordering' 'price' as sort_url %}{% translate "Total" context "manage" as sort_label %}
+                            {% include "manage/snippets/sortable_header.html" with url=sort_url column="price" label=sort_label class="text-end" %}
                             <th class="text-center">{% translate "Review" context "manage" %}</th>
                         </tr>
                     </thead>

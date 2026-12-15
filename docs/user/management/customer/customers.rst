@@ -14,7 +14,8 @@ List
    :alt: The list of customers
 
 The list shows the customers with ``ID``, ``Customer``, ``Email``, number of ``Orders``, ``Cart total`` and ``Date
-Joined``. Click a column heading to sort by it, and a customer to see the details.
+Joined``, the newest first. Click a column heading to sort by it, and a customer to see the details (see
+:doc:`/user/management/lists`).
 
 The number beside the heading counts all customers the filter finds. More customers load while you scroll down.
 

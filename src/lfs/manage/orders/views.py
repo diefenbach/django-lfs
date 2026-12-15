@@ -17,10 +17,25 @@ import lfs.order.settings
 from lfs.caching.utils import lfs_get_object_or_404
 from lfs.mail import utils as mail_utils
 from lfs.order.models import Order
-from lfs.manage.load_on_scroll import LoadOnScrollMixin, get_page
+from lfs.manage.list_ordering import ListOrdering, SetListOrderingView
+from lfs.manage.load_on_scroll import LIST_PAGE_SIZE, SIDEBAR_PAGE_SIZE, LoadOnScrollMixin, get_page
 from lfs.manage.mixins import DirectDeleteMixin
 from lfs.manage.orders.services import OrderFilterService, OrderDataService
 from lfs.manage.orders.forms import OrderFilterForm
+
+
+# The columns the order list can be ordered by; the newest order comes first.
+ORDER_ORDERING = ListOrdering(
+    "order",
+    {
+        "number": "number",
+        "customer": "customer_lastname",
+        "created": "created",
+        "price": "price",
+        "state": "state",
+    },
+    default="created",
+)
 
 
 class OrderListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
@@ -42,9 +57,10 @@ class OrderListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
         order_filters = self.request.session.get("order-filters", {})
 
         # Filter orders
-        queryset = Order.objects.all().order_by("-created", "-id")
-        filtered_orders = filter_service.filter_orders(queryset, order_filters)
-        orders_page = get_page(self.request, filtered_orders, 50)
+        filtered_orders = ORDER_ORDERING.apply(
+            filter_service.filter_orders(Order.objects.all(), order_filters), self.request.session
+        )
+        orders_page = get_page(self.request, filtered_orders, LIST_PAGE_SIZE)
 
         # Enrich orders with data
         orders_with_data = data_service.get_orders_with_data(orders_page)
@@ -70,6 +86,7 @@ class OrderListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
                 "name": order_filters.get("name", ""),
                 "order_filters": order_filters,
                 "filter_form": filter_form,
+                **ORDER_ORDERING.context(self.request.session),
             }
         )
         return ctx
@@ -121,9 +138,10 @@ class OrderDataView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
         order_filters = self.request.session.get("order-filters", {})
 
         # The orders beside it
-        queryset = Order.objects.all().order_by("-created", "-id")
-        filtered_orders = filter_service.filter_orders(queryset, order_filters)
-        orders_page = get_page(self.request, filtered_orders, 8, current=order)
+        filtered_orders = ORDER_ORDERING.apply(
+            filter_service.filter_orders(Order.objects.all(), order_filters), self.request.session
+        )
+        orders_page = get_page(self.request, filtered_orders, SIDEBAR_PAGE_SIZE, current=order)
 
         # Build states context for template compatibility
         states = []
@@ -379,3 +397,10 @@ class ChangeOrderStateView(PermissionRequiredMixin, View):
             messages.success(request, pgettext_lazy("manage", "Order state has been changed."))
 
         return HttpResponseRedirect(reverse("lfs_manage_order", kwargs={"order_id": order_id}))
+
+
+class SetOrderOrderingView(SetListOrderingView):
+    """Orders the order list by a column."""
+
+    list_ordering = ORDER_ORDERING
+    list_url_name = "lfs_manage_orders"

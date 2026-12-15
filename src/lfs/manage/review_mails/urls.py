@@ -15,4 +15,9 @@ urlpatterns = [
         views.RatingMailSendView.as_view(),
         name="lfs_send_rating_mails",
     ),
+    path(
+        "review-mails/set-ordering/<str:ordering>/",
+        views.SetRatingMailOrderingView.as_view(),
+        name="lfs_manage_set_rating_mail_ordering",
+    ),
 ]

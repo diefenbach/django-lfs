@@ -23,7 +23,7 @@ def test_product_created_by_manager_is_shown_to_visitors(manager_page: Page, vis
     manager_page.wait_for_url("**/data/")
     manager_page.get_by_label("Active", exact=True).check()
     manager_page.get_by_label("Price*", exact=True).fill("12.50")
-    manager_page.get_by_label("Tax", exact=True).select_option(label="19.0%")
+    manager_page.get_by_label("Tax", exact=True).select_option(label="19\xa0%")
     manager_page.get_by_role("button", name="Save", exact=True).click()
     expect(manager_page.get_by_text("Product data has been saved.")).to_be_visible()
 

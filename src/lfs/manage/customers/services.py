@@ -50,22 +50,6 @@ class CustomerFilterService:
 
         return queryset
 
-    def get_ordering(self, ordering: str, ordering_order: str = "") -> str:
-        """Get proper ordering string for queryset."""
-        if ordering == "lastname":
-            ordering = "addresses__lastname"
-        elif ordering == "firstname":
-            ordering = "addresses__firstname"
-        elif ordering == "email":
-            ordering = "user__email"
-        elif ordering == "date_joined":
-            ordering = "user__date_joined"
-        elif ordering == "creation_date":
-            # Customer model doesn't have creation_date field, use id instead
-            ordering = "id"
-
-        return f"{ordering_order}{ordering}"
-
     def parse_iso_date(self, date_string: str) -> Optional[date]:
         """Parse ISO format date string (YYYY-MM-DD) and return a date."""
         if not date_string or not str(date_string).strip():

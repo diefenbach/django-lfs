@@ -1,4 +1,4 @@
-{% load i18n %}
+{% load i18n lfs_manage_tags %}
 {% comment %}A page of the review list's rows, followed by the loader of the next page
 (manage/snippets/load_more.html).{% endcomment %}
 {% for review_data in reviews_with_data %}
@@ -7,39 +7,29 @@
         #{{ review_data.review.id }}
     </td>
     <td>
-        {{ review_data.user_display }}
+        {{ review_data.user_display|or_dash }}
     </td>
     <td>
-        {{ review_data.product_name|truncatechars:50 }}
+        {{ review_data.product_name|truncatechars:50|or_dash }}
     </td>
     <td>
         {{ review_data.rating_display }}
     </td>
     <td>
-        {% if review_data.review.active %}
-            <span class="badge bg-success"><i class="bi bi-check"></i></span>
-        {% else %}
-            <span class="badge bg-secondary"><i class="bi bi-x"></i></span>
-        {% endif %}
+        {{ review_data.review.active|active_badge }}
     </td>
     <td>
-        <div>{{ review_data.review.creation_date|date:"SHORT_DATETIME_FORMAT" }}</div>
+        {{ review_data.review.creation_date|short_datetime }}
     </td>
     <td class="text-center">
         <div class="btn-group btn-group-sm">
-            <a href="{% url 'lfs_manage_review' review_data.review.id %}" 
+            {% translate 'View Review' context "manage" as view_label %}
+            <a href="{% url 'lfs_manage_review' review_data.review.id %}"
                 class="btn btn-outline-primary btn-sm"
-                title="{% translate 'View Review' context "manage" %}" aria-label="{% translate 'View Review' context "manage" %}">
-                <i class="bi bi-eye"></i>
+                onclick="event.stopPropagation();"
+                title="{{ view_label }}" aria-label="{{ view_label }}">
+                <i class="bi bi-eye" aria-hidden="true"></i>
             </a>
-            <button type="button" class="btn btn-outline-danger btn-sm"
-                    onclick="event.stopPropagation();"
-                    hx-get="{% url 'lfs_manage_delete_review_confirm' review_data.review.id %}" 
-                    hx-target="#modal-body-lg"
-                    hx-swap="innerHTML"
-                    title="{% translate 'Delete Review' context "manage" %}" aria-label="{% translate 'Delete Review' context "manage" %}">
-                <i class="bi bi-trash"></i>
-            </button>
         </div>
     </td>
 </tr>

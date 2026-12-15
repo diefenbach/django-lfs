@@ -1,5 +1,5 @@
 {% extends "manage/snippets/delete_dialog.html" %}
-{% load i18n lfs_tags %}
+{% load i18n lfs_tags lfs_manage_tags %}
 
 {% block title %}{% translate "Delete Cart" context "manage" %}{% endblock %}
 {% block submit_label %}{% translate "Delete Cart" context "manage" %}{% endblock %}
@@ -20,13 +20,13 @@
     </dd>
 
     <dt class="col-sm-4">{% translate "Items" context "manage" %}:</dt>
-    <dd class="col-sm-8">{{ cart.get_amount_of_items|floatformat }}</dd>
+    <dd class="col-sm-8">{{ cart.get_amount_of_items|quantity }}</dd>
 
     <dt class="col-sm-4">{% translate "Total" context "manage" %}:</dt>
     <dd class="col-sm-8">{{ cart_total|currency:request }}</dd>
 
     <dt class="col-sm-4">{% translate "Created" context "manage" %}:</dt>
-    <dd class="col-sm-8">{{ cart.creation_date|date:"SHORT_DATETIME_FORMAT" }}</dd>
+    <dd class="col-sm-8">{{ cart.creation_date|short_datetime }}</dd>
 {% endblock %}
 
 {% block consequences %}{% translate "The items of the cart are deleted as well." context "manage" %}{% endblock %}
