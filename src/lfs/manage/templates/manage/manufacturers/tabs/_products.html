@@ -4,7 +4,7 @@ The Products tab of a manufacturer (ManufacturerProductsView). Saving while prod
 marked data-other-manufacturer) are added asks first in the large modal (ManufacturerProductsMoveConfirmView), whose
 Save submits the form with "confirmed"; its Cancel leaves the changes staged.
 {% endcomment %}
-{% trans "Search the products of this manufacturer" as picked_search_label %}
+{% translate "Search the products of this manufacturer" context "manage" as picked_search_label %}
 {% include "manage/snippets/product_list_changes.html" with picked_search_label=picked_search_label %}
 <script>
     (function () {

@@ -2,7 +2,7 @@
 
 from django.conf import settings
 from django.db import models
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 
 
 class DashboardSettings(models.Model):
@@ -14,14 +14,17 @@ class DashboardSettings(models.Model):
     """
 
     user = models.OneToOneField(
-        settings.AUTH_USER_MODEL, models.CASCADE, related_name="dashboard_settings", verbose_name=_("User")
+        settings.AUTH_USER_MODEL,
+        models.CASCADE,
+        related_name="dashboard_settings",
+        verbose_name=pgettext_lazy("manage", "User"),
     )
-    tiles = models.JSONField(_("Tiles"), default=list)
-    low_stock_threshold = models.PositiveIntegerField(_("Low stock threshold"), default=5)
+    tiles = models.JSONField(pgettext_lazy("manage", "Tiles"), default=list)
+    low_stock_threshold = models.PositiveIntegerField(pgettext_lazy("manage", "Low stock threshold"), default=5)
 
     class Meta:
-        verbose_name = _("Dashboard settings")
-        verbose_name_plural = _("Dashboard settings")
+        verbose_name = pgettext_lazy("manage", "Dashboard settings")
+        verbose_name_plural = pgettext_lazy("manage", "Dashboard settings")
 
     def __str__(self) -> str:
         return str(self.user)

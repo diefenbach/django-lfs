@@ -260,4 +260,4 @@ def test_shows_the_stored_prices_with_two_decimals_and_their_criteria(manager: C
 
     assert f'name="price-{price.id}" value="2.50"' in html
     assert f'name="priority-{price.id}" value="10"' in html
-    assert "Cart Price" in html
+    assert "Cart price" in html

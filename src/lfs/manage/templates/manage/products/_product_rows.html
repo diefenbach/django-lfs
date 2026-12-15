@@ -33,7 +33,7 @@
         {% if product_data.categories %}
             {{ product_data.categories }}
         {% else %}
-            <span class="text-muted">{% trans "No categories" %}</span>
+            <span class="text-muted">{% translate "No categories" context "manage" %}</span>
         {% endif %}
     </td>
     <td>
@@ -52,9 +52,9 @@
     </td>
     <td>
         {% if product_data.active %}
-            <span class="badge bg-success">{% trans "Active" %}</span>
+            <span class="badge bg-success">{% translate "Active" context "manage" %}</span>
         {% else %}
-            <span class="badge bg-secondary">{% trans "Inactive" %}</span>
+            <span class="badge bg-secondary">{% translate "Inactive" context "manage" %}</span>
         {% endif %}
     </td>
     <td class="text-center">
@@ -62,14 +62,14 @@
             <a href="{% url 'lfs_manage_product_data' product_data.product.id %}" 
                 class="btn btn-outline-primary btn-sm" 
                 onclick="event.stopPropagation();"
-                title="{% trans 'Edit Product' %}">
+                title="{% translate 'Edit Product' context "manage" %}">
                 <i class="bi bi-pencil"></i>
             </a>
             <a href="{% url 'lfs_product' product_data.product.slug %}" 
                 class="btn btn-outline-info btn-sm"
                 onclick="event.stopPropagation();"
                 target="_blank"
-                title="{% trans 'View Product' %}">
+                title="{% translate "View in shop" context "manage" %}">
                 <i class="bi bi-eye"></i>
             </a>
             <button class="btn btn-outline-danger btn-sm" 
@@ -77,7 +77,7 @@
                     hx-get="{% url 'lfs_manage_delete_product_confirm' product_data.product.id %}" 
                     hx-target="#modal-body-lg"
                     hx-swap="innerHTML"
-                    title="{% trans 'Delete Product' %}">
+                    title="{% translate 'Delete Product' context "manage" %}">
                 <i class="bi bi-trash"></i>
             </button>
         </div>

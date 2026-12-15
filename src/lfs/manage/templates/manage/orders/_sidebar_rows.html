@@ -9,7 +9,7 @@
        href="{% url 'lfs_manage_order' order.id %}">
        <div class="d-flex justify-content-between align-items-center">
            <div>
-               <strong>{% trans "Order number" %} {{ order.number|default:order.id }}</strong><br>
+               <strong>{% translate "Order number" context "manage" %} {{ order.number|default:order.id }}</strong><br>
                <small class="{% if current_order.id == order.id %}text-white-50{% else %}text-muted{% endif %}">
                    {{ order.customer_firstname }} {{ order.customer_lastname }}
                </small>
@@ -24,7 +24,7 @@
 {% empty %}
     <div class="text-center text-muted py-3">
         <i class="bi bi-box-seam"></i><br>
-        <small>{% trans "No orders found" %}</small>
+        <small>{% translate "No orders found" context "manage" %}</small>
     </div>
 {% endfor %}
 {% include "manage/snippets/load_more.html" with page=orders_page %}

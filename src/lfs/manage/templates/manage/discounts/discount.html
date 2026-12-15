@@ -8,12 +8,12 @@
         <div class="row">
             <aside class="col-12 col-md-3 bg-body border-end p-4 pt-3 scrollable-content">
                 <div class="padding-bottom-100">
-                    <div class="mb-3 fw-semibold">{% trans "Discounts" %}</div>
+                    <div class="mb-3 fw-semibold">{% translate "Discounts" context "manage" %}</div>
                     <div class="input-group mb-3">
                         <span class="input-group-text bg-body"><i class="bi bi-search"></i></span>
                         <input type="search"
                             class="form-control"
-                            placeholder="{% trans 'Search' %}"
+                            placeholder="{% translate 'Search' context "manage" %}"
                             name="q"
                             value="{{ search_query }}"
                             hx-get="{{ request.path }}"
@@ -22,7 +22,7 @@
                             hx-trigger="input changed delay:300ms, keyup[key=='Escape'] delay:100ms"
                             hx-include="this"
                             hx-push-url="true"
-                            aria-label="{% trans 'Search discounts' %}">
+                            aria-label="{% translate 'Search discounts' context "manage" %}">
                     </div>
                     <div class="list-group" id="discounts-list">
                         {% for d in discounts %}
@@ -31,7 +31,7 @@
                                 {{ d.name }}
                             </a>
                         {% empty %}
-                            <div class="text-muted small">{% trans "No discounts found." %}</div>
+                            <div class="text-muted small">{% translate "No discounts found." context "manage" %}</div>
                         {% endfor %}
                     </div>
                 </div>                            
@@ -41,7 +41,7 @@
                 <div class="d-flex justify-content-between fw-semibold">
                     <nav aria-label="Breadcrumb" class="me-2">
                         <ol class="breadcrumb mb-0 small">
-                            <li class="breadcrumb-item">{% translate "Discounts" %}</li>
+                            <li class="breadcrumb-item">{% translate "Discounts" context "manage" %}</li>
                             <li class="breadcrumb-item active" aria-current="page">{{ discount.name }}</li>
                         </ol>
                     </nav>                                
@@ -52,7 +52,7 @@
                                 hx-trigger="click"
                                 hx-swap="innerHTML">
                             <i class="bi bi-plus-circle-fill"></i>
-                            {% trans 'Add Discount' %}
+                            {% translate 'Add Discount' context "manage" %}
                         </button>
                         <button type="button" class="btn btn-sm btn-outline-danger me-2"
                             hx-get="{% url 'lfs_manage_delete_discount_confirm' discount.id %}"
@@ -60,7 +60,7 @@
                             hx-trigger="click"
                             hx-swap="innerHTML">
                             <i class="bi bi-trash"></i>
-                            {% trans 'Delete Discount' %}
+                            {% translate 'Delete Discount' context "manage" %}
                         </button>
                     </div>
                 </div>
@@ -70,7 +70,7 @@
                         <li class="nav-item">
                             <a class="nav-link {% if active_tab == key %}active{% endif %}" 
                                 href="{{ url }}">
-                                {% if key == "data" %}{% trans "Data" %}{% elif key == "criteria" %}{% trans "Criteria" %}{% elif key == "products" %}{% trans "Products" %}{% endif %}
+                                {% if key == "data" %}{% translate "Data" context "manage" %}{% elif key == "criteria" %}{% translate "Criteria" context "manage" %}{% elif key == "products" %}{% translate "Products" context "manage" %}{% endif %}
                             </a>
                         </li>
                     {% endfor %}

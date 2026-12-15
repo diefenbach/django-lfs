@@ -74,7 +74,7 @@ def test_a_dragged_order_of_images_is_stored_with_save(manager_page: Page, with_
     expect_titles(manager_page, ["pink", "red", "white"])
     expect(pill).to_be_visible()
     save(manager_page)
-    expect(manager_page.get_by_text("Images have been updated.")).to_be_visible()
+    expect(manager_page.get_by_text("Images have been saved.")).to_be_visible()
 
     manager_page.reload()
     expect_titles(manager_page, ["pink", "red", "white"])
@@ -133,7 +133,7 @@ def test_removing_an_image_is_marked_and_asked_for_at_save(manager_page: Page, w
 
     save(manager_page)
     manager_page.get_by_role("dialog").get_by_role("button", name="Save and remove").click()
-    expect(manager_page.get_by_text("Images have been updated.")).to_be_visible()
+    expect(manager_page.get_by_text("Images have been saved.")).to_be_visible()
     expect_titles(manager_page, ["red", "pink"])
     assert stored_images(with_images) == ["red", "pink"]
 
@@ -157,7 +157,7 @@ def test_a_dragged_order_of_attachments_is_stored_with_save(manager_page: Page, 
     drag_before(manager_page, item(manager_page, "Data sheet"), item(manager_page, "Care"))
     expect_titles(manager_page, ["Data sheet", "Care"])
     save(manager_page)
-    expect(manager_page.get_by_text("Attachment has been updated.")).to_be_visible()
+    expect(manager_page.get_by_text("Attachments have been saved.")).to_be_visible()
 
     expect_titles(manager_page, ["Data sheet", "Care"])
     assert list(rose_bush.attachments.values_list("title", flat=True)) == ["Data sheet", "Care"]
@@ -175,6 +175,6 @@ def test_static_block_files_are_sorted_and_removed_with_save(manager_page: Page,
     save(manager_page)
     manager_page.get_by_role("dialog").get_by_role("button", name="Save and remove").click()
 
-    expect(manager_page.get_by_text("Files have been updated successfully.")).to_be_visible()
+    expect(manager_page.get_by_text("Files have been saved.")).to_be_visible()
     expect_titles(manager_page, ["Map", "Terms"])
     assert list(block.files.values_list("title", flat=True)) == ["Map", "Terms"]

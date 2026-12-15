@@ -5,7 +5,7 @@ from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.http import Http404, HttpRequest, HttpResponse, HttpResponseRedirect, QueryDict
 from django.urls import reverse
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 from django.views.generic import UpdateView, TemplateView, View
 
 import lfs.core.utils
@@ -105,7 +105,7 @@ class ShopDataView(PermissionRequiredMixin, ShopTabMixin, UpdateView):
 
         response = super().form_valid(form)
         shop_changed.send(self.object)
-        messages.success(self.request, _("Shop data has been saved."))
+        messages.success(self.request, pgettext_lazy("manage", "Shop data has been saved."))
         return response
 
 
@@ -130,7 +130,7 @@ class ShopDefaultValuesView(PermissionRequiredMixin, ShopTabMixin, UpdateView):
         """Saves and shows success message."""
         response = super().form_valid(form)
         shop_changed.send(self.object)
-        messages.success(self.request, _("Shop default values have been saved."))
+        messages.success(self.request, pgettext_lazy("manage", "Shop default values have been saved."))
         return response
 
 
@@ -166,7 +166,7 @@ class ShopOrderNumbersView(PermissionRequiredMixin, ShopTabMixin, TemplateView):
         form = order_number.get_form(instance=order_number, data=request.POST)
 
         if not form.is_valid():
-            messages.error(request, _("Please correct the indicated errors."))
+            messages.error(request, pgettext_lazy("manage", "Please correct the indicated errors."))
             return self.render_to_response(self.get_context_data(order_numbers_form=form))
 
         try:
@@ -174,14 +174,15 @@ class ShopOrderNumbersView(PermissionRequiredMixin, ShopTabMixin, TemplateView):
         except CounterChanged:
             messages.error(
                 request,
-                _(
+                pgettext_lazy(
+                    "manage",
                     "The last order number has changed in the meantime, so nothing was saved. "
-                    "Please check it and save again."
+                    "Please check it and save again.",
                 ),
             )
         else:
             shop_changed.send(shop)
-            messages.success(request, _("Order numbers have been saved."))
+            messages.success(request, pgettext_lazy("manage", "Order numbers have been saved."))
         return HttpResponseRedirect(reverse("lfs_manage_shop_order_numbers"))
 
 
@@ -206,7 +207,7 @@ class ShopSEOTabView(PermissionRequiredMixin, ShopTabMixin, UpdateView):
         """Saves and shows success message."""
         response = super().form_valid(form)
         shop_changed.send(self.object)
-        messages.success(self.request, _("SEO data has been saved."))
+        messages.success(self.request, pgettext_lazy("manage", "SEO data has been saved."))
         return response
 
 
@@ -263,7 +264,7 @@ class ShopUnitsView(PermissionRequiredMixin, ShopTabMixin, TemplateView):
         except UnitsError as error:
             ctx = self.get_context_data(unit_rows=_unit_rows_as_sent(request.POST), units_error=str(error))
             return self.render_to_response(ctx)
-        messages.success(request, _("Units have been saved."))
+        messages.success(request, pgettext_lazy("manage", "Units have been saved."))
         return HttpResponseRedirect(reverse("lfs_manage_shop_units"))
 
 
@@ -277,12 +278,12 @@ def _sent_unit_rows(data: QueryDict) -> List[UnitRow]:
         if item == "new":
             name = next(new_names, None)
             if name is None:
-                raise UnitsError(_("Unknown unit."))
+                raise UnitsError(pgettext_lazy("manage", "Unknown unit."))
             rows.append(UnitRow(id=None, name=name))
         elif item.isdigit():
             rows.append(UnitRow(id=int(item), name=data.get(f"name-{item}", "")))
         else:
-            raise UnitsError(_("Unknown unit."))
+            raise UnitsError(pgettext_lazy("manage", "Unknown unit."))
     return rows + [UnitRow(id=unit_id, name="", remove=True) for unit_id in _removed_unit_ids(data)]
 
 

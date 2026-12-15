@@ -4,7 +4,7 @@
         <div class="d-flex align-items-center gap-1 py-1">
             {% if node.children %}
                 <button type="button" class="btn btn-link p-0 text-body" data-category-toggle
-                        aria-expanded="{{ node.open|yesno:'true,false' }}" aria-label="{% trans 'Show subcategories' %}">
+                        aria-expanded="{{ node.open|yesno:'true,false' }}" aria-label="{% translate 'Show subcategories' context "manage" %}">
                     <i class="bi {% if node.open %}bi-chevron-down{% else %}bi-chevron-right{% endif %}"></i>
                 </button>
             {% else %}

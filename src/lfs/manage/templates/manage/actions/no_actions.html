@@ -10,9 +10,9 @@
             <div class="mb-4">
                 <i class="bi bi-lightning display-1 text-muted"></i>
             </div>
-            <h2 class="h4 mb-3">{% trans "No Actions" %}</h2>
+            <h2 class="h4 mb-3">{% translate "No Actions" context "manage" %}</h2>
             <p class="text-muted mb-4">
-                {% trans "You haven't created any actions yet. Actions allow you to define custom behaviors and workflows for your store." %}
+                {% translate "You haven't created any actions yet. Actions allow you to define custom behaviors and workflows for your store." context "manage" %}
             </p>
             <button type="button" class="btn btn-primary" 
                 hx-get="{% url 'lfs_manage_add_action' %}"
@@ -20,7 +20,7 @@
                 hx-trigger="click" 
                 hx-swap="innerHTML">
                 <i class="bi bi-plus-circle"></i>
-                {% trans "Create Your First Action" %}
+                {% translate "Create Your First Action" context "manage" %}
             </button>
         </div>
     </div>

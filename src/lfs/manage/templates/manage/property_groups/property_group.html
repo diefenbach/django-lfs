@@ -8,14 +8,14 @@
         <div class="row">
             <aside class="col-12 col-md-3 bg-body border-end p-4 pt-3 scrollable-content">
                 <div class="padding-bottom-100">
-                    <div class="mb-3 fw-semibold">{% trans "Property Groups" %}</div>
+                    <div class="mb-3 fw-semibold">{% translate "Property groups" context "manage" %}</div>
                     {# Search and filter go into the query string, so the links of the list and the tabs keep them. #}
                     <form method="get" action="{{ request.path }}">
                         <div class="input-group mb-2">
                             <span class="input-group-text bg-body"><i class="bi bi-search"></i></span>
                             <input type="search"
                                 class="form-control"
-                                placeholder="{% trans 'Search' %}"
+                                placeholder="{% translate 'Search' context "manage" %}"
                                 name="q"
                                 value="{{ search_query }}"
                                 hx-get="{{ request.path }}"
@@ -25,7 +25,7 @@
                                 hx-trigger="input changed delay:300ms, keyup[key=='Escape'] delay:100ms"
                                 hx-include="closest form"
                                 hx-push-url="true"
-                                aria-label="{% trans 'Search property groups' %}">
+                                aria-label="{% translate 'Search property groups' context "manage" %}">
                         </div>
                         <select name="show"
                                 class="form-select form-select-sm mb-3"
@@ -36,10 +36,10 @@
                                 hx-trigger="change"
                                 hx-include="closest form"
                                 hx-push-url="true"
-                                aria-label="{% trans 'Filter property groups' %}">
-                            <option value="">{% trans "All" %}</option>
-                            <option value="without_products"{% if show == "without_products" %} selected{% endif %}>{% trans "Without products" %}</option>
-                            <option value="without_properties"{% if show == "without_properties" %} selected{% endif %}>{% trans "Without properties" %}</option>
+                                aria-label="{% translate 'Filter property groups' context "manage" %}">
+                            <option value="">{% translate "All" context "manage" %}</option>
+                            <option value="without_products"{% if show == "without_products" %} selected{% endif %}>{% translate "Without products" context "manage" %}</option>
+                            <option value="without_properties"{% if show == "without_properties" %} selected{% endif %}>{% translate "Without properties" context "manage" %}</option>
                         </select>
                     </form>
                     <div class="list-group" id="property-groups-list">
@@ -50,12 +50,12 @@
                                href="{% url 'lfs_manage_property_group' pg.id %}{{ list_query }}">
                                 <div class="text-break">{{ pg.name }}</div>
                                 <div class="d-flex gap-3 small opacity-75 mt-1">
-                                    <span title="{% trans 'Properties' %}"><i class="bi bi-tags" aria-hidden="true"></i> {{ pg.property_count }}</span>
-                                    <span title="{% trans 'Products' %}"><i class="bi bi-box" aria-hidden="true"></i> {{ pg.product_count }}</span>
+                                    <span title="{% translate 'Properties' context "manage" %}"><i class="bi bi-tags" aria-hidden="true"></i> {{ pg.property_count }}</span>
+                                    <span title="{% translate 'Products' context "manage" %}"><i class="bi bi-box" aria-hidden="true"></i> {{ pg.product_count }}</span>
                                 </div>
                             </a>
                         {% empty %}
-                            <div class="text-body-secondary small">{% trans "No property groups found." %}</div>
+                            <div class="text-body-secondary small">{% translate "No property groups found." context "manage" %}</div>
                         {% endfor %}
                     </div>
                 </div>
@@ -67,7 +67,7 @@
                     <div class="d-flex justify-content-between fw-semibold">
                         <nav aria-label="Breadcrumb" class="me-2">
                             <ol class="breadcrumb mb-0 small">
-                                <li class="breadcrumb-item">{% translate "Property Groups" %}</li>
+                                <li class="breadcrumb-item">{% translate "Property groups" context "manage" %}</li>
                                 <li class="breadcrumb-item active" aria-current="page">{{ property_group.name }}</li>
                             </ol>
                         </nav>                                
@@ -78,7 +78,7 @@
                                 hx-trigger="click" 
                                 hx-swap="innerHTML">
                                 <i class="bi bi-plus-circle-fill"></i>
-                                {% trans 'Add Property Group' %}
+                                {% translate 'Add Property Group' context "manage" %}
                             </button>
 
                             <button class="btn btn-sm btn-outline-danger me-2"
@@ -87,7 +87,7 @@
                                 hx-trigger="click"
                                 hx-swap="innerHTML">
                                 <i class="bi bi-trash"></i>
-                                {% trans 'Delete Property Group' %}
+                                {% translate 'Delete Property Group' context "manage" %}
                             </button>
                         </div>
                     </div>

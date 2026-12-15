@@ -18,13 +18,13 @@ data-other-manufacturer marks it, as saving it asks first (manufacturers/tabs/_p
     <td>
         <a href="{% url 'lfs_manage_product_data' product.id %}" class="text-decoration-none">
             <i class="bi {% if product.is_variant %}bi-box-seam{% elif product.is_product_with_variants %}bi-collection{% elif product.is_configurable_product %}bi-gear{% else %}bi-box{% endif %} me-2" title="{{ product.get_sub_type_display }}" role="img" aria-label="{{ product.get_sub_type_display }}"></i>{{ product.get_name|default:"---" }}</a>
-        <span class="badge text-bg-success" data-new-badge hidden>{% trans "New" %}</span>
-        <span class="badge text-bg-danger" data-removed-badge hidden>{% trans "Will be removed" %}</span>
+        <span class="badge text-bg-success" data-new-badge hidden>{% translate "New" context "manage" %}</span>
+        <span class="badge text-bg-danger" data-removed-badge hidden>{% translate "Will be removed" context "manage" %}</span>
         {% if product.variant_options %}
             <div class="small text-muted">{% for title, value, unit in product.variant_options %}{{ title }}: {{ value }}{% if unit %} {{ unit|safe }}{% endif %}{% if not forloop.last %}, {% endif %}{% endfor %}</div>
         {% endif %}
         {% if show_manufacturer and not stored and product.manufacturer %}
-            <div class="small text-muted" title="{% trans 'Manufacturer' %}"><i class="bi bi-building me-1" aria-hidden="true"></i>{{ product.manufacturer.name }}</div>
+            <div class="small text-muted" title="{% translate 'Manufacturer' context "manage" %}"><i class="bi bi-building me-1" aria-hidden="true"></i>{{ product.manufacturer.name }}</div>
         {% endif %}
     </td>
     <td class="small text-muted">{{ product.get_sku|default:"---" }}</td>
@@ -40,7 +40,7 @@ data-other-manufacturer marks it, as saving it asks first (manufacturers/tabs/_p
             <input type="number" name="quantity-{{ product.id }}" value="{{ product.list_quantity|default:1|unlocalize }}"
                    step="any" min="0" required{% if not stored %} disabled{% endif %} class="form-control form-control-sm"
                    style="width: 5rem;"
-                   aria-label="{% trans 'Quantity' %}">
+                   aria-label="{% translate 'Quantity' context "manage" %}">
         </td>
     {% endif %}
 </tr>

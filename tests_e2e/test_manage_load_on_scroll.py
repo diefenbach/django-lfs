@@ -38,7 +38,7 @@ def test_scrolling_the_reviews_loads_the_next_ones(manager_page: Page, shop) -> 
     manager_page.goto("/manage/reviews/")
     rows = manager_page.locator("tr.review-row")
     expect(rows).to_have_count(30)
-    expect(manager_page.locator("[data-list-count]")).to_have_text("Total: 70")
+    expect(manager_page.locator("[data-list-count]")).to_have_text("Count: 70")
 
     scroll_to_end(rows)
     expect(rows).to_have_count(60)
@@ -69,7 +69,7 @@ def test_scrolling_the_filtered_orders_loads_only_matching_ones(manager_page: Pa
     manager_page.get_by_role("button", name="Apply").click()
     rows = manager_page.locator("tr.order-row")
     expect(rows).to_have_count(50)
-    expect(manager_page.locator("[data-list-count]")).to_have_text("Total: 60")
+    expect(manager_page.locator("[data-list-count]")).to_have_text("Count: 60")
 
     scroll_to_end(rows)
 

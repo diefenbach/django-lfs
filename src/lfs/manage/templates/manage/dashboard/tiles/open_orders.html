@@ -21,7 +21,7 @@
         <form method="post" action="{% url 'lfs_manage_set_order_filter' %}">
             {% csrf_token %}
             <input type="hidden" name="state" value="open">
-            <button type="submit" class="btn btn-outline-primary btn-sm">{% trans 'Show open orders' %}</button>
+            <button type="submit" class="btn btn-outline-primary btn-sm">{% translate 'Show open orders' context "manage" %}</button>
         </form>
     </div>
 </section>

@@ -330,8 +330,8 @@ msgid ""
 "Implements the processing of the payment method. Returns a dictionary "
 "with several status codes, see below."
 msgstr ""
-"Implementiert die Verarbeitung der Zahlungsweise. Gibt ein Dictionary mit"
-" mehreren Statuscodes zurück, siehe unten."
+"Implementiert die Verarbeitung der Zahlungsart. Gibt ein Dictionary mit "
+"mehreren Statuscodes zurück, siehe unten."
 
 msgid "**Return Values:**"
 msgstr "**Rückgabewerte:**"
@@ -531,29 +531,29 @@ msgid ""
 "The base class all third-party shipping method price calculators should "
 "inherit from."
 msgstr ""
-"Die Basisklasse, von der alle Preiskalkulatoren für Lieferarten von "
+"Die Basisklasse, von der alle Preiskalkulatoren für Versandarten von "
 "Drittanbietern erben sollten."
 
 msgid "shipping_method"
 msgstr "shipping_method"
 
 msgid "The shipping method for which the price is calculated."
-msgstr "Die Lieferart, deren Preis berechnet wird."
+msgstr "Die Versandart, deren Preis berechnet wird."
 
 msgid "Returns the stored price without any calculations."
 msgstr "Gibt den gespeicherten Preis ohne Berechnungen zurück."
 
 msgid "Returns the gross price of the shipping method."
-msgstr "Gibt den Bruttopreis der Lieferart zurück."
+msgstr "Gibt den Bruttopreis der Versandart zurück."
 
 msgid "Returns the net price of the shipping method."
-msgstr "Gibt den Nettopreis der Lieferart zurück."
+msgstr "Gibt den Nettopreis der Versandart zurück."
 
 msgid "Returns the total tax of the shipping method."
-msgstr "Gibt die gesamte Steuer der Lieferart zurück."
+msgstr "Gibt die gesamte Steuer der Versandart zurück."
 
 msgid "Returns the tax rate of the shipping method."
-msgstr "Gibt den Steuersatz der Lieferart zurück."
+msgstr "Gibt den Steuersatz der Versandart zurück."
 
 msgid "Shop figures"
 msgstr "Kennzahlen des Shops"

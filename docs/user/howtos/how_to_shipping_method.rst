@@ -12,9 +12,9 @@ In this how-to you add a shipping method, restrict it with criteria, and give it
 Add the shipping method
 =======================
 
-#. Go to ``Shop / Shipping Methods`` and click ``Add Shipping Method``.
+#. Go to ``Shop / Shipping methods`` and click ``Add shipping method``.
 
-#. Enter the ``Name``, e.g. ``Parcel``, and click ``Add Shipping Method`` in the dialog. The ``Data`` tab of the new
+#. Enter the ``Name``, e.g. ``Parcel``, and click ``Add shipping method`` in the dialog. The ``Data`` tab of the new
    shipping method opens.
 
 #. Check ``Active``, enter a ``Description`` for the checkout, select the ``Tax`` and the ``Delivery time``, enter

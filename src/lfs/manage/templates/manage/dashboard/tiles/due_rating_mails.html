@@ -7,12 +7,12 @@
         <p class="h3 fw-bold mb-1">{{ data.count|floatformat:"0g" }}</p>
         {% if data.sent.last %}
             <p class="small text-muted mb-0">
-                <a class="text-reset" href="{% url 'lfs_manage_rating_mails' %}?tab=sent">{% trans "sent today" %}: {{ data.sent.today|floatformat:"0g" }}</a><br>
-                {% trans "last sent" %}: {{ data.sent.last|date:"SHORT_DATETIME_FORMAT" }}
+                <a class="text-reset" href="{% url 'lfs_manage_rating_mails' %}?tab=sent">{% translate "sent today" context "manage" %}: {{ data.sent.today|floatformat:"0g" }}</a><br>
+                {% translate "last sent" context "manage" %}: {{ data.sent.last|date:"SHORT_DATETIME_FORMAT" }}
             </p>
         {% endif %}
     </div>
     <div class="card-footer text-end">
-        <a class="btn btn-outline-primary btn-sm" href="{% url 'lfs_manage_rating_mails' %}">{% trans 'Show rating mails' %}</a>
+        <a class="btn btn-outline-primary btn-sm" href="{% url 'lfs_manage_rating_mails' %}">{% translate 'Show rating mails' context "manage" %}</a>
     </div>
 </section>

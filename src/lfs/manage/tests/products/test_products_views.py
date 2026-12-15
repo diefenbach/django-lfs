@@ -591,7 +591,7 @@ class TestImagesTab:
 
         product.refresh_from_db()
         assert product.active_images is True
-        assert messages_of(response) == ["Active images has been updated."]
+        assert messages_of(response) == ["Images have been saved."]
 
     def test_lists_the_images_in_their_stored_order(self, manager, product, images):
         images[0].position = 40
@@ -610,7 +610,7 @@ class TestImagesTab:
         )
 
         assert self.stored(product) == [("C", "", 10), ("a", "Red rose", 20), ("b", "", 30)]
-        assert messages_of(response) == ["Images have been updated."]
+        assert messages_of(response) == ["Images have been saved."]
 
     def test_images_left_out_of_the_order_come_after_the_posted_ones(self, manager, product, images):
         """An image uploaded in another tab while the list was open is not in the posted order."""
@@ -629,7 +629,7 @@ class TestImagesTab:
         )
 
         assert self.stored(product) == [("a", "", 10), ("c", "", 20)]
-        assert messages_of(response) == ["Images have been updated."]
+        assert messages_of(response) == ["Images have been saved."]
 
     def test_without_the_confirmation_nothing_is_deleted_or_saved(self, manager, product, images):
         a, b, c = images
@@ -713,7 +713,7 @@ class TestAttachmentsTab:
 
         # The title is cut to 50 characters.
         assert self.stored(product) == [("b", "Sheet", 10), ("x" * 50, "", 20)]
-        assert messages_of(response) == ["Attachment has been updated."]
+        assert messages_of(response) == ["Attachments have been saved."]
 
     def test_lists_the_attachments_in_their_stored_order(self, manager, product, attachments):
         attachments[0].position = 30
@@ -1177,7 +1177,7 @@ class TestVariantsTab:
         )
 
         assert group.products.filter(pk=product.pk).exists()
-        assert messages_of(response) == ["Property groups have been updated."]
+        assert messages_of(response) == ["Property groups have been saved."]
 
     def test_links_each_variant_to_its_management_and_shop_page(self, manager, product):
         stored = variant(product, "variant")
@@ -1530,7 +1530,7 @@ class TestProductSidebarPages:
 def product_count(html: str) -> str:
     """Return the number the pill beside the search field of the product list shows."""
     pill = re.search(r'id="product-count".*?data-list-count>(.*?)</span>\s*</span>', html, re.S).group(1)
-    return re.sub(r"<[^>]+>|Total:", "", pill).strip()
+    return re.sub(r"<[^>]+>|Count:", "", pill).strip()
 
 
 class TestProductCount:

@@ -13,36 +13,36 @@ marked for removal; a new price gets them after it is saved. Errors of a refused
         <input type="number" step="1" required data-price-priority
                name="{% if price.pk %}priority-{{ price.pk }}{% else %}new_priority{% endif %}" value="{{ form.priority.value|default_if_none:''|unlocalize }}"
                class="form-control form-control-sm{% if form.priority.errors %} is-invalid{% endif %}"
-               aria-label="{% trans 'Priority' %}"{% if row.removed %} disabled{% endif %}>
+               aria-label="{% translate 'Priority' context "manage" %}"{% if row.removed %} disabled{% endif %}>
         {% for error in form.priority.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
     </td>
     <td>
         <input type="number" step="0.01" min="0" required
                name="{% if price.pk %}price-{{ price.pk }}{% else %}new_price{% endif %}" value="{{ form.price.value|default_if_none:''|unlocalize }}"
                class="form-control form-control-sm{% if form.price.errors %} is-invalid{% endif %}"
-               aria-label="{% trans 'Price' %}"{% if row.removed %} disabled{% endif %}>
+               aria-label="{% translate 'Price' context "manage" %}"{% if row.removed %} disabled{% endif %}>
         {% for error in form.price.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
     </td>
     <td>
         {% if price.pk %}
             {% include "manage/method_prices/price_criteria.html" with removed=row.removed %}
         {% else %}
-            <small class="text-muted">{% trans "Criteria can be added after saving." %}</small>
+            <small class="text-muted">{% translate "Criteria can be added after saving." context "manage" %}</small>
         {% endif %}
     </td>
     <td class="text-end text-nowrap">
         {% if price.pk %}
-            <span class="badge text-bg-danger" data-removed-badge{% if not row.removed %} hidden{% endif %}>{% trans "Will be removed" %}</span>
+            <span class="badge text-bg-danger" data-removed-badge{% if not row.removed %} hidden{% endif %}>{% translate "Will be removed" context "manage" %}</span>
             <input type="checkbox" name="remove_price" value="{{ price.pk }}" class="d-none" tabindex="-1"{% if row.removed %} checked{% endif %}>
             <button type="button" class="btn btn-sm btn-outline-danger" data-remove-price
-                    data-label-remove="{% trans 'Remove' %}" data-label-undo="{% trans 'Undo' %}"
-                    {% if row.removed %}title="{% trans 'Undo' %}" aria-label="{% trans 'Undo' %}"{% else %}title="{% trans 'Remove' %}" aria-label="{% trans 'Remove' %}"{% endif %}>
+                    data-label-remove="{% translate 'Remove' context "manage" %}" data-label-undo="{% translate 'Undo' context "manage" %}"
+                    {% if row.removed %}title="{% translate 'Undo' context "manage" %}" aria-label="{% translate 'Undo' context "manage" %}"{% else %}title="{% translate 'Remove' context "manage" %}" aria-label="{% translate 'Remove' context "manage" %}"{% endif %}>
                 <i class="bi {% if row.removed %}bi-arrow-counterclockwise{% else %}bi-trash{% endif %}" aria-hidden="true"></i>
             </button>
         {% else %}
-            <span class="badge text-bg-success">{% trans "New" %}</span>
+            <span class="badge text-bg-success">{% translate "New" context "manage" %}</span>
             <button type="button" class="btn btn-sm btn-outline-danger" data-remove-price
-                    title="{% trans 'Remove' %}" aria-label="{% trans 'Remove' %}">
+                    title="{% translate 'Remove' context "manage" %}" aria-label="{% translate 'Remove' context "manage" %}">
                 <i class="bi bi-trash" aria-hidden="true"></i>
             </button>
         {% endif %}

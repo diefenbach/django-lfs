@@ -10,7 +10,7 @@
         {% if cart_data.customer.user %}
             {{ cart_data.customer.user.get_full_name|default:cart_data.customer.user.username }}
         {% else %}
-            <span class="text-muted">{% trans "Anonymous" %}</span>
+            <span class="text-muted">{% translate "Anonymous" context "manage" %}</span>
         {% endif %}
     </td>
     <td>
@@ -30,7 +30,7 @@
             <a href="{% url 'lfs_manage_cart' cart_data.cart.id %}" 
                 class="btn btn-outline-primary btn-sm" 
                 onclick="event.stopPropagation();"
-                title="{% trans 'View Cart' %}">
+                title="{% translate 'View Cart' context "manage" %}">
                 <i class="bi bi-eye"></i>
             </a>
             <button class="btn btn-outline-danger btn-sm" 
@@ -38,7 +38,7 @@
                     hx-get="{% url 'lfs_manage_delete_cart_confirm' cart_data.cart.id %}" 
                     hx-target="#modal-body-lg"
                     hx-swap="innerHTML"
-                    title="{% trans 'Delete Cart' %}">
+                    title="{% translate 'Delete Cart' context "manage" %}">
                 <i class="bi bi-trash"></i>
             </button>
         </div>

@@ -14,7 +14,7 @@ removed" (removed) cannot open the modal. Context: price, criteria_url_name, the
             hx-swap="innerHTML"{% if removed %}
             disabled{% endif %}>
         <i class="bi bi-funnel" aria-hidden="true"></i>
-        {% trans "Edit Criteria" %}
+        {% translate "Edit Criteria" context "manage" %}
     </button>
     {% for criterion in price.get_criteria %}
         <small class="text-muted">
@@ -24,7 +24,7 @@ removed" (removed) cannot open the modal. Context: price, criteria_url_name, the
     {% empty %}
         <small class="text-muted">
             <i class="bi bi-dash-circle text-muted" aria-hidden="true"></i>
-            {% trans "No criteria" %}
+            {% translate "No criteria" context "manage" %}
         </small>
     {% endfor %}
 </div>

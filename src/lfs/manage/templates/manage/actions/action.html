@@ -6,12 +6,12 @@
     <div class="lfs-actions">
         <div class="row">
             <aside class="scrollable-content col-12 col-md-3 bg-body border-end p-4 pt-3">
-                <div class="mb-3 fw-semibold">{% trans "Actions" %}</div>
+                <div class="mb-3 fw-semibold">{% translate "Actions" context "manage" %}</div>
                 <div class="input-group">
                     <span class="input-group-text bg-body"><i class="bi bi-search"></i></span>
                     <input type="search" 
                            class="form-control" 
-                           placeholder="{% trans 'Search' %}" 
+                           placeholder="{% translate 'Search' context "manage" %}" 
                            name="q"
                            value="{{ search_query }}"
                            hx-get="{{ request.path }}"
@@ -44,7 +44,7 @@
                 <div class="d-flex justify-content-between fw-semibold">
                     <nav aria-label="Breadcrumb" class="me-2">
                         <ol class="breadcrumb mb-0 small">
-                            <li class="breadcrumb-item">{% translate "Actions" %}</li>
+                            <li class="breadcrumb-item">{% translate "Actions" context "manage" %}</li>
                             <li class="breadcrumb-item active" aria-current="page">{{ action.title }}</li>
                         </ol>
                     </nav>                                
@@ -56,7 +56,7 @@
                             hx-swap="innerHTML" 
                             id="add-action-btn">
                             <i class="bi bi-plus-circle-fill"></i>
-                            {% trans 'Add action' %}
+                            {% translate 'Add action' context "manage" %}
                         </button>
 
                         <button type="button" class="btn btn-sm btn-outline-danger me-2"
@@ -65,21 +65,21 @@
                            hx-trigger="click"
                            hx-swap="innerHTML">
                             <i class="bi bi-trash"></i>
-                            {% trans 'Delete action' %}
+                            {% translate 'Delete action' context "manage" %}
                         </button>
 
                         <a class="btn btn-sm btn-outline-secondary"
                             href="{% url 'lfs_shop_view' %}" target="_blank" rel="noopener">
                             <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
                             {% translate "View in shop" context "manage" %}
-                            <span class="visually-hidden">({% trans 'opens in a new tab' %})</span>
+                            <span class="visually-hidden">({% translate 'opens in a new tab' context "manage" %})</span>
                         </a>
                     </div>
                 </div>
 
             <ul class="nav nav-tabs" id="actionTabs" role="tablist" hx-swap-oob="true">
                 <li class="nav-item" role="presentation">
-                    <button class="nav-link active" id="data-tab" data-bs-toggle="tab" data-bs-target="#data-content" type="button" role="tab" aria-controls="data-content" aria-selected="true">{% trans 'Data' %}</button>
+                    <button class="nav-link active" id="data-tab" data-bs-toggle="tab" data-bs-target="#data-content" type="button" role="tab" aria-controls="data-content" aria-selected="true">{% translate 'Data' context "manage" %}</button>
                 </li>
             </ul>
             

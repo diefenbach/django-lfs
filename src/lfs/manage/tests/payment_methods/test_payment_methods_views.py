@@ -73,7 +73,7 @@ class TestAddPaymentMethod:
 
         invoice = PaymentMethod.objects.get(name="Invoice")
         assert response["Location"] == url("lfs_manage_payment_method", invoice)
-        assert messages_of(response) == ["Payment method has been created."]
+        assert messages_of(response) == ["Payment method has been added."]
 
     def test_requires_a_name(self, manager):
         response = manager.post(reverse("lfs_manage_add_payment_method"), {"name": ""})
@@ -102,7 +102,7 @@ class TestDataTab:
 
         response = manager.post(url("lfs_manage_payment_method", cod), data, follow=True)
 
-        assert "Zahlungsweise wurde gespeichert." in response.content.decode()
+        assert "Zahlungsart wurde gespeichert." in response.content.decode()
 
 
 class TestCriteriaTab:

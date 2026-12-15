@@ -6,7 +6,7 @@ from django.contrib.messages.views import SuccessMessageMixin
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect, Http404, HttpResponseForbidden
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 from django.views.generic import UpdateView, CreateView, DeleteView, RedirectView, TemplateView
 
 from lfs.caching.utils import lfs_get_object_or_404
@@ -148,7 +148,7 @@ class PageDataView(PermissionRequiredMixin, PageTabMixin, UpdateView):
         """Saves and shows success message."""
         # Handle file deletion if checkbox is checked
         response = super().form_valid(form)
-        messages.success(self.request, _("Page has been saved."))
+        messages.success(self.request, pgettext_lazy("manage", "Page has been saved."))
         return response
 
 
@@ -169,7 +169,7 @@ class PageSEOView(PermissionRequiredMixin, PageTabMixin, UpdateView):
     def form_valid(self, form):
         """Saves and shows success message."""
         response = super().form_valid(form)
-        messages.success(self.request, _("SEO data has been saved."))
+        messages.success(self.request, pgettext_lazy("manage", "SEO data has been saved."))
         return response
 
     def get(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
@@ -207,7 +207,7 @@ class PageCreateView(HtmxRedirectMixin, SuccessMessageMixin, PermissionRequiredM
     form_class = PageAddForm
     template_name = "manage/pages/add_page.html"
     permission_required = "core.manage_shop"
-    success_message = _("Page has been created.")
+    success_message = pgettext_lazy("manage", "Page has been added.")
 
     def get_success_url(self):
         return reverse("lfs_manage_page", kwargs={"id": self.object.id})
@@ -242,7 +242,7 @@ class PageDeleteView(DirectDeleteMixin, SuccessMessageMixin, PermissionRequiredM
     model = Page
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
-    success_message = _("Page has been deleted.")
+    success_message = pgettext_lazy("manage", "Page has been deleted.")
 
     def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
         """Refuses the root page, which holds the portlets of all pages and cannot be deleted."""

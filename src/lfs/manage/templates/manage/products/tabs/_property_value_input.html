@@ -8,7 +8,7 @@ When they do not all fit, the list fades out at the bottom and a button shows al
 <div>
     {% if property.display_select_field and card.type != 1 %}
         <div class="form-label" id="property-{{ card.type }}-{{ property_group.id }}-{{ property.id }}-label">
-            <a href="{% url 'lfs_manage_property' property.id %}?next={{ tab_url|urlencode }}" class="link-underline link-underline-opacity-0 link-underline-opacity-100-hover" title="{% trans 'Edit property' %}">{{ property.title }} <i class="bi bi-pencil-square small" aria-hidden="true"></i></a>
+            <a href="{% url 'lfs_manage_property' property.id %}?next={{ tab_url|urlencode }}" class="link-underline link-underline-opacity-0 link-underline-opacity-100-hover" title="{% translate 'Edit property' context "manage" %}">{{ property.title }} <i class="bi bi-pencil-square small" aria-hidden="true"></i></a>
         </div>
         <div id="property-{{ card.type }}-{{ property_group.id }}-{{ property.id }}"
              class="lfs-option-list"
@@ -32,15 +32,15 @@ When they do not all fit, the list fades out at the bottom and a button shows al
         <div class="text-end" data-option-list-toggle hidden>
             <button type="button"
                     class="btn btn-link btn-sm px-0 text-decoration-none"
-                    data-label-fewer="{% trans 'Show fewer' %}"
+                    data-label-fewer="{% translate 'Show fewer' context "manage" %}"
                     aria-controls="property-{{ card.type }}-{{ property_group.id }}-{{ property.id }}"
                     aria-expanded="false">
-                {% blocktrans count counter=property.options|length %}Show all {{ counter }} option{% plural %}Show all {{ counter }} options{% endblocktrans %}
+                {% blocktranslate context "manage" count counter=property.options|length %}Show all {{ counter }} option{% plural %}Show all {{ counter }} options{% endblocktranslate %}
             </button>
         </div>
     {% else %}
         <label for="property-{{ card.type }}-{{ property_group.id }}-{{ property.id }}" class="form-label">
-            <a href="{% url 'lfs_manage_property' property.id %}?next={{ tab_url|urlencode }}" class="link-underline link-underline-opacity-0 link-underline-opacity-100-hover" title="{% trans 'Edit property' %}">{{ property.title }} <i class="bi bi-pencil-square small" aria-hidden="true"></i></a>
+            <a href="{% url 'lfs_manage_property' property.id %}?next={{ tab_url|urlencode }}" class="link-underline link-underline-opacity-0 link-underline-opacity-100-hover" title="{% translate 'Edit property' context "manage" %}">{{ property.title }} <i class="bi bi-pencil-square small" aria-hidden="true"></i></a>
         </label>
         {% if property.display_select_field %}
             <select id="property-{{ card.type }}-{{ property_group.id }}-{{ property.id }}" name="property-{{ card.type }}-{{ property_group.id }}-{{ property.id }}" class="form-select">

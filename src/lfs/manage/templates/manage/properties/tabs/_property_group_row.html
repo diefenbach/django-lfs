@@ -11,7 +11,7 @@ sends the group with the save pill's form while the row is in the property's lis
     </td>
     <td>
         <a href="{% url 'lfs_manage_property_group' group.id %}" class="text-decoration-none">{{ group.name }}</a>
-        <span class="badge text-bg-success" data-new-badge hidden>{% trans "New" %}</span>
-        <span class="badge text-bg-danger" data-removed-badge hidden>{% trans "Will be removed" %}</span>
+        <span class="badge text-bg-success" data-new-badge hidden>{% translate "New" context "manage" %}</span>
+        <span class="badge text-bg-danger" data-removed-badge hidden>{% translate "Will be removed" context "manage" %}</span>
     </td>
 </tr>

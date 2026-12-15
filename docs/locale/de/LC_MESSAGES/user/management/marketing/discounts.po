@@ -101,7 +101,7 @@ msgstr ""
 "Warenkorb)."
 
 msgid "Tax"
-msgstr "Mehrwertsteuer"
+msgstr "Steuer"
 
 msgid "The tax included in the discount (optional)."
 msgstr "Die im Rabatt enthaltene Mehrwertsteuer (optional)."

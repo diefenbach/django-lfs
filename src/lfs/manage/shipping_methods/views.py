@@ -7,7 +7,7 @@ from django.contrib.messages.views import SuccessMessageMixin
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 from django.views.generic import UpdateView, CreateView, DeleteView, RedirectView, TemplateView
 
 # lfs imports
@@ -121,7 +121,7 @@ class ShippingMethodDataView(PermissionRequiredMixin, ShippingMethodTabMixin, Up
     def form_valid(self, form):
         """Saves and shows success message."""
         response = super().form_valid(form)
-        messages.success(self.request, _("Shipping method has been saved."))
+        messages.success(self.request, pgettext_lazy("manage", "Shipping method has been saved."))
         return response
 
 
@@ -142,7 +142,7 @@ class ShippingMethodCriteriaView(PermissionRequiredMixin, ShippingMethodTabMixin
         shipping_method = self.get_shipping_method()
         shipping_method.save_criteria(request)
 
-        messages.success(self.request, _("Criteria have been saved."))
+        messages.success(self.request, pgettext_lazy("manage", "Criteria have been saved."))
 
         # Check if this is an HTMX request
         if request.headers.get("HX-Request"):
@@ -185,7 +185,7 @@ class ShippingMethodPricesView(PermissionRequiredMixin, ShippingMethodTabMixin, 
         saved, rows = save_prices(self.get_shipping_method(), ShippingMethodPriceForm, request.POST)
         if not saved:
             return self.render_to_response(self.get_context_data(price_rows=rows))
-        messages.success(request, _("Prices have been saved."))
+        messages.success(request, pgettext_lazy("manage", "Prices have been saved."))
         return HttpResponseRedirect(self.get_success_url())
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
@@ -207,7 +207,7 @@ class ShippingMethodCreateView(HtmxRedirectMixin, PermissionRequiredMixin, Creat
         """Saves shipping method and redirects."""
         shipping_method = form.save()
 
-        messages.success(self.request, _("Shipping method has been created."))
+        messages.success(self.request, pgettext_lazy("manage", "Shipping method has been added."))
         return HttpResponseRedirect(reverse("lfs_manage_shipping_method", kwargs={"id": shipping_method.id}))
 
     def get_success_url(self):
@@ -233,7 +233,7 @@ class ShippingMethodDeleteView(DirectDeleteMixin, SuccessMessageMixin, Permissio
     model = ShippingMethod
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
-    success_message = _("Shipping method has been deleted.")
+    success_message = pgettext_lazy("manage", "Shipping method has been deleted.")
 
     def get_success_url(self):
         return reverse("lfs_manage_shipping_methods")
@@ -287,7 +287,7 @@ class ShippingMethodPriceCriteriaSaveView(PermissionRequiredMixin, TemplateView)
         shipping_price = get_object_or_404(ShippingMethodPrice, pk=self.kwargs["price_id"])
         shipping_price.save_criteria(request)
 
-        messages.success(self.request, _("Criteria have been saved."))
+        messages.success(self.request, pgettext_lazy("manage", "Criteria have been saved."))
 
         if request.headers.get("HX-Request"):
             return criteria_saved(request, shipping_price, "lfs_manage_shipping_price_criteria")

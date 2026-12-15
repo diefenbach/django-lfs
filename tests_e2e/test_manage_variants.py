@@ -153,7 +153,7 @@ def test_manager_creates_variants_from_a_property_group_and_a_local_property(
     manager_page.get_by_label("Add property group").fill("Colours")
     manager_page.locator("#property-group-results").get_by_role("button", name="Colours").click()
     manager_page.get_by_role("button", name="Save", exact=True).click()
-    expect(manager_page.get_by_text("Properties have been updated.")).to_be_visible()
+    expect(manager_page.get_by_text("Properties have been saved.")).to_be_visible()
     expect(manager_page.locator("[data-assigned-property-group]")).to_contain_text("Colours")
 
     manager_page.goto(f"/manage/product/{shirt.id}/variants/")

@@ -4,7 +4,7 @@
 
 {# Existing Vouchers List #}
 <div class="mb-4">
-    <h3 class="h5">{% trans "Existing Vouchers" %}</h3>
+    <h3 class="h5">{% translate "Existing Vouchers" context "manage" %}</h3>
     
     {# Search and filter for vouchers #}
     <div class="row mb-3">
@@ -13,7 +13,7 @@
                 <span class="input-group-text bg-body"><i class="bi bi-search"></i></span>
                 <input type="search" 
                        class="form-control" 
-                       placeholder="{% trans 'Search vouchers...' %}" 
+                       placeholder="{% translate 'Search vouchers...' context "manage" %}" 
                        name="voucher_search"
                        value="{{ voucher_search }}"
                        hx-get="{{ request.path }}"
@@ -23,7 +23,7 @@
                        hx-trigger="input changed delay:300ms, keyup[key=='Escape'] delay:100ms"
                        hx-include="[name='usage_filter']"
                        hx-push-url="true"
-                       aria-label="{% trans 'Search vouchers' %}">
+                       aria-label="{% translate 'Search vouchers' context "manage" %}">
             </div>
         </div>
         <div class="col-md-4">
@@ -36,12 +36,12 @@
                     hx-trigger="change"
                     hx-include="[name='voucher_search']"
                     hx-push-url="true">
-                <option value="">{% trans 'All vouchers' %}</option>
+                <option value="">{% translate 'All vouchers' context "manage" %}</option>
                 <option value="used" {% if usage_filter == 'used' %}selected{% endif %}>
-                    {% trans 'Used vouchers' %}
+                    {% translate 'Used vouchers' context "manage" %}
                 </option>
                 <option value="unused" {% if usage_filter == 'unused' %}selected{% endif %}>
-                    {% trans 'Unused vouchers' %}
+                    {% translate 'Unused vouchers' context "manage" %}
                 </option>
             </select>
         </div>
@@ -53,25 +53,25 @@
             <div class="alert alert-info d-flex justify-content-between align-items-center">
                 <span>
                     <i class="bi bi-info-circle me-2"></i>
-                    {% blocktrans count counter=vouchers|length %}
+                    {% blocktranslate context "manage" count counter=vouchers|length %}
                         {{ counter }} voucher found
                     {% plural %}
                         {{ counter }} vouchers found
-                    {% endblocktrans %}
+                    {% endblocktranslate %}
                     {% if voucher_search %}
-                        {% trans "for" %} "<strong>{{ voucher_search }}</strong>"
+                        {% translate "for" context "manage" %} "<strong>{{ voucher_search }}</strong>"
                     {% endif %}
                     {% if usage_filter %}
                         {% if usage_filter == 'used' %}
-                            ({% trans "used only" %})
+                            ({% translate "used only" context "manage" %})
                         {% elif usage_filter == 'unused' %}
-                            ({% trans "unused only" %})
+                            ({% translate "unused only" context "manage" %})
                         {% endif %}
                     {% endif %}
                 </span>
                 <a href="{{ request.path }}" class="btn btn-sm btn-outline-secondary">
                     <i class="bi bi-x-circle me-1"></i>
-                    {% trans "Clear filters" %}
+                    {% translate "Clear filters" context "manage" %}
                 </a>
             </div>
         {% endif %}
@@ -84,14 +84,14 @@
                             <th>
                                 <input type="checkbox" id="select-all-vouchers" class="form-check-input">
                             </th>
-                            <th>{% trans "Number" %}</th>
-                            <th>{% trans "Kind" %}</th>
-                            <th>{% trans "Value" %}</th>
-                            <th>{% trans "Start Date" %}</th>
-                            <th>{% trans "End Date" %}</th>
-                            <th>{% trans "Status" %}</th>
-                            <th>{% trans "Uses" %}</th>
-                            <th>{% trans "Reserved" %}</th>
+                            <th>{% translate "Number" context "manage" %}</th>
+                            <th>{% translate "Type" context "manage" %}</th>
+                            <th>{% translate "Value" context "manage" %}</th>
+                            <th>{% translate "Start Date" context "manage" %}</th>
+                            <th>{% translate "End Date" context "manage" %}</th>
+                            <th>{% translate "Status" context "manage" %}</th>
+                            <th>{% translate "Uses" context "manage" %}</th>
+                            <th>{% translate "Reserved" context "manage" %}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -103,9 +103,9 @@
                                 <td>{{ voucher.number }}</td>
                                 <td>
                                     {% if voucher.kind_of == 0 %}
-                                        {% trans "Absolute" %}
+                                        {% translate "Absolute" context "manage" %}
                                     {% else %}
-                                        {% trans "Percentage" %}
+                                        {% translate "Percentage" context "manage" %}
                                     {% endif %}
                                 </td>
                                 <td>
@@ -137,27 +137,27 @@
                         hx-target="#modal-body-lg"
                         hx-swap="innerHTML">
                     <i class="bi bi-trash me-1"></i>
-                    {% trans "Delete selected vouchers" %}
+                    {% translate "Delete selected vouchers" context "manage" %}
                 </button>
             </div>
         </div>
     {% else %}
         <div class="alert alert-info">
-            {% trans "No vouchers found." %}
+            {% translate "No vouchers found." context "manage" %}
         </div>
     {% endif %}
 </div>
 
 {# Add New Vouchers Form #}
 <div class="border-top pt-4">
-    <h3 class="h5">{% trans "Add New Vouchers" %}</h3>
+    <h3 class="h5">{% translate "Add New Vouchers" context "manage" %}</h3>
     <form method="post">
         {% csrf_token %}
         {{ form|crispy }}
         <div class="buttons mt-3">
             <button type="submit" name="add_vouchers" class="btn btn-primary">
                 <i class="bi bi-plus-circle me-1"></i>
-                {% trans "Add vouchers" %}
+                {% translate "Add vouchers" context "manage" %}
             </button>
         </div>
     </form>

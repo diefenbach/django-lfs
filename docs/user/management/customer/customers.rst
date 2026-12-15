@@ -13,7 +13,7 @@ List
 .. image:: /images/manage_customers.png
    :alt: The list of customers
 
-The list shows the customers with ``ID``, ``Name``, ``Email``, number of ``Orders``, ``Cart Value`` and ``Date
+The list shows the customers with ``ID``, ``Customer``, ``Email``, number of ``Orders``, ``Cart total`` and ``Date
 Joined``. Click a column heading to sort by it, and a customer to see the details.
 
 The number beside the heading counts all customers the filter finds. More customers load while you scroll down.

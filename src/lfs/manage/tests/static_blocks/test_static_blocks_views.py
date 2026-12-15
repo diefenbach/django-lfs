@@ -60,7 +60,7 @@ class TestBlock:
 
         footer = StaticBlock.objects.get()
         assert response["HX-Redirect"] == reverse("lfs_manage_static_block", kwargs={"id": footer.id})
-        assert messages_of(response) == ["Static block has been created."]
+        assert messages_of(response) == ["Static block has been added."]
 
     def test_a_block_needs_a_name(self, manager):
         manager.post(reverse("lfs_manage_add_static_block"), {"name": ""})
@@ -160,7 +160,7 @@ class TestFiles:
 
         assert self.stored(block) == [("second", 10), ("Logo", 20)]
         assert response["Location"] == self.url(block)
-        assert messages_of(response) == ["Files have been updated successfully."]
+        assert messages_of(response) == ["Files have been saved."]
 
     def test_deletes_the_marked_files_with_the_confirmation_and_renumbers_the_rest(self, manager, block):
         first, second, third = attach(block, "first", 1), attach(block, "second", 2), attach(block, "third", 3)

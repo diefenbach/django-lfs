@@ -1,7 +1,7 @@
 from typing import Any
 
 from django import forms
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 
 import lfs.order.settings
 from lfs.payment.models import PaymentMethod
@@ -17,48 +17,57 @@ class OrderFilterForm(forms.Form):
     """
 
     name = forms.CharField(
-        label=_("Customer Name"),
+        label=pgettext_lazy("manage", "Customer Name"),
         required=False,
         max_length=100,
-        widget=forms.TextInput(attrs={"class": "form-control form-control-sm", "placeholder": _("Customer name")}),
+        widget=forms.TextInput(
+            attrs={"class": "form-control form-control-sm", "placeholder": pgettext_lazy("manage", "Customer name")}
+        ),
     )
 
     state = forms.ChoiceField(
-        label=_("Order State"),
+        label=pgettext_lazy("manage", "Order State"),
         required=False,
         choices=[],
         widget=forms.Select(attrs={"class": "form-select form-select-sm"}),
     )
 
     payment_method = forms.ChoiceField(
-        label=_("Payment Method"),
+        label=pgettext_lazy("manage", "Payment method"),
         required=False,
         choices=[],
         widget=forms.Select(attrs={"class": "form-select form-select-sm"}),
     )
 
     start = forms.DateField(
-        label=_("Created from"),
+        label=pgettext_lazy("manage", "Created from"),
         required=False,
         widget=forms.DateInput(
-            attrs={"class": "form-control form-control-sm dateinput", "placeholder": _("Created from")},
+            attrs={
+                "class": "form-control form-control-sm dateinput",
+                "placeholder": pgettext_lazy("manage", "Created from"),
+            },
         ),
     )
 
     end = forms.DateField(
-        label=_("Created until"),
+        label=pgettext_lazy("manage", "Created until"),
         required=False,
         widget=forms.DateInput(
-            attrs={"class": "form-control form-control-sm dateinput", "placeholder": _("Created until")},
+            attrs={
+                "class": "form-control form-control-sm dateinput",
+                "placeholder": pgettext_lazy("manage", "Created until"),
+            },
         ),
     )
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
-        self.fields["state"].choices = [("", _("All States")), (OPEN, _("Open orders"))] + list(
-            lfs.order.settings.ORDER_STATES
-        )
-        choices = [("", _("All Payment Methods"))]
+        self.fields["state"].choices = [
+            ("", pgettext_lazy("manage", "All States")),
+            (OPEN, pgettext_lazy("manage", "Open orders")),
+        ] + list(lfs.order.settings.ORDER_STATES)
+        choices = [("", pgettext_lazy("manage", "All payment methods"))]
         for pm in PaymentMethod.objects.all().order_by("name"):
             choices.append((str(pm.id), pm.name))
         self.fields["payment_method"].choices = choices

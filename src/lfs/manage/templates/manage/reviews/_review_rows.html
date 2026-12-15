@@ -29,7 +29,7 @@
         <div class="btn-group btn-group-sm">
             <a href="{% url 'lfs_manage_review' review_data.review.id %}" 
                 class="btn btn-outline-primary btn-sm"
-                title="{% trans 'View Review' %}" aria-label="{% trans 'View Review' %}">
+                title="{% translate 'View Review' context "manage" %}" aria-label="{% translate 'View Review' context "manage" %}">
                 <i class="bi bi-eye"></i>
             </a>
             <button type="button" class="btn btn-outline-danger btn-sm"
@@ -37,7 +37,7 @@
                     hx-get="{% url 'lfs_manage_delete_review_confirm' review_data.review.id %}" 
                     hx-target="#modal-body-lg"
                     hx-swap="innerHTML"
-                    title="{% trans 'Delete Review' %}" aria-label="{% trans 'Delete Review' %}">
+                    title="{% translate 'Delete Review' context "manage" %}" aria-label="{% translate 'Delete Review' context "manage" %}">
                 <i class="bi bi-trash"></i>
             </button>
         </div>

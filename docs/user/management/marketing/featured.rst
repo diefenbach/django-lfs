@@ -1,10 +1,10 @@
 .. index:: Featured
 
-========
-Featured
-========
+=================
+Featured Products
+=================
 
-This section describes the management interface for featured products (``Marketing / Featured``): products you
+This section describes the management interface for featured products (``Marketing / Featured products``): products you
 want to show prominently: the start page of the default theme shows the first four active ones, and the featured
 products portlet shows them too.
 

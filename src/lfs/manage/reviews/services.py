@@ -1,6 +1,6 @@
 from typing import Dict, Any, List
 from django.db.models import QuerySet
-from django.utils.translation import gettext as _
+from django.utils.translation import pgettext
 from reviews.models import Review
 
 
@@ -42,7 +42,7 @@ class ReviewDataService:
             review_data = {
                 "review": review,
                 "product_name": review.content.get_name() if review.content else "N/A",
-                "user_display": review.user_name or _("Anonymous"),
+                "user_display": review.user_name or pgettext("manage", "Anonymous"),
                 "rating_display": "★" * int(review.score) if hasattr(review, "score") else "N/A",
             }
             result.append(review_data)

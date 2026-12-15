@@ -23,7 +23,7 @@ Then run ``python manage.py migrate``.
 Usage
 =====
 
-Under ``Shop / Preferences`` the add-on adds the tab ``Carousel``:
+Under ``Shop / Shop settings`` the add-on adds the tab ``Carousel``:
 
 .. image:: /images/addon_carousel.png
    :alt: The Carousel tab of the shop preferences

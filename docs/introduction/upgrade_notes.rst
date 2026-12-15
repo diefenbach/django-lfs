@@ -47,6 +47,17 @@ Upgrading from 1.18.5 to 1.18.6
    management page (for example ``manage/static_blocks/static_block.html``) should write its htmx actions as
    ``<button type="button">`` instead of ``<a>``, so they can be reached with the keyboard, and open the shop with
    ``target="_blank" rel="noopener"``.
+#. The texts of the management have the translation context ``manage`` (``{% translate "…" context "manage" %}``,
+   ``pgettext("manage", …)``), so only django-lfs's catalog translates them and a theme can no longer change their
+   wording. A theme or add-on that overrides a management template should give the texts it keeps from LFS the same
+   context; without it, they are translated only where its own catalog or another app's catalog has them. A project
+   that translates management texts in its own catalog must add ``msgctxt "manage"`` to those entries. Several
+   English texts changed with the glossary (``Add Shipping Method`` is ``Add shipping method``, ``… has been
+   created.`` is ``… has been added.``, ``Preferences`` is ``Shop settings``); update own translations and tests that
+   look for them. The criteria types in ``LFS_CRITERIA`` use ``pgettext_lazy("manage", …)``; a project that sets
+   ``LFS_CRITERIA`` itself keeps its own labels and should do the same. Tell your shop managers about the German
+   terms: ``Versandart``, ``Zahlungsart``, ``Produktsteuer``, ``Kundensteuer``, ``Shop-Einstellungen``,
+   ``Werkzeuge`` and ``Gutscheingruppen``.
 
 Upgrading from 1.18.4 to 1.18.5
 ===============================

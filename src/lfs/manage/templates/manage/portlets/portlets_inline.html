@@ -9,7 +9,7 @@
                 {% if parent_for_portlets %}
                     <div class="card shadow mb-4">
                         <div class="card-header bg-primary-subtle">
-                            <h5 class="card-title mb-0">{% trans 'Blocked parent slots' %}</h5>
+                            <h5 class="card-title mb-0">{% translate 'Blocked parent slots' context "manage" %}</h5>
                         </div>
                         <div class="card-body">
                             {% for slot in slots.items %}
@@ -31,7 +31,7 @@
 
                 <div class="card shadow mb-4">
                     <div class="card-header bg-primary-subtle">
-                        <h5 class="card-title mb-0">{% trans 'Slots' %}</h5>
+                        <h5 class="card-title mb-0">{% translate 'Slots' context "manage" %}</h5>
                     </div>
                     <div class="card-body">
                         {% for slot in slots.items %}
@@ -42,7 +42,7 @@
                                     {% else %}
                                         <i class="bi bi-layout-sidebar-reverse me-2"></i>
                                     {% endif %}
-                                    {% trans 'Slot' %}: {% trans slot.name %}
+                                    {% translate 'Slot' context "manage" %}: {% trans slot.name %}
                                 </h6>
 
                                 {% if slot.inherited %}
@@ -54,9 +54,9 @@
                                                 <i class="bi {{ row.icon }}" title="{{ row.type_name }}" aria-label="{{ row.type_name }}" role="img"></i>
                                                 <span class="portlet-inherited-title">{{ row.title }}</span>
                                                 <span class="ms-auto">
-                                                    {% blocktranslate with url=row.owner_url owner=row.owner_name %}inherited from <a href="{{ url }}">{{ owner }}</a>{% endblocktranslate %}
+                                                    {% blocktranslate context "manage" with url=row.owner_url owner=row.owner_name %}inherited from <a href="{{ url }}">{{ owner }}</a>{% endblocktranslate %}
                                                 </span>
-                                                <span class="badge text-bg-secondary portlet-blocked-badge">{% translate 'Blocked' %}</span>
+                                                <span class="badge text-bg-secondary portlet-blocked-badge">{% translate 'Blocked' context "manage" %}</span>
                                             </li>
                                         {% endfor %}
                                     </ul>
@@ -64,7 +64,7 @@
                                 <div class="portlet-slot" data-list="{{ slot.id }}">
                                     <div class="portlet-empty-info d-none">
                                         <i class="bi bi-info-circle me-2"></i>
-                                        {% trans 'Portlets can be added here' %}
+                                        {% translate 'Portlets can be added here' context "manage" %}
                                     </div>
                                     {% for row in slot.rows %}
                                         {% include "manage/portlets/portlet_row.html" %}
@@ -82,10 +82,10 @@
         <div class="col-lg-4">
             <div class="card shadow portlet-palette-card">
                 <div class="card-header bg-primary-subtle">
-                    <h5 class="card-title mb-0">{% trans 'Add new portlet' %}</h5>
+                    <h5 class="card-title mb-0">{% translate 'Add new portlet' context "manage" %}</h5>
                 </div>
                 <div class="card-body">
-                    <p class="text-muted small mb-3">{% trans 'Drag a portlet into a slot, or click it to add it at the end.' %}</p>
+                    <p class="text-muted small mb-3">{% translate 'Drag a portlet into a slot, or click it to add it at the end.' context "manage" %}</p>
                     <div class="portlet-palette"
                          data-add-url="{% url 'lfs_add_portlet' object_type_id object.id %}">
                         {% for tile in portlet_tiles %}

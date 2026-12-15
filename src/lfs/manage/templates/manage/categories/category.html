@@ -18,17 +18,17 @@
             <aside class="col-12 col-md-3 bg-body border-end p-4 pt-3 scrollable-content">
                 <div class="padding-bottom-100">
                     <div class="d-flex justify-content-between align-items-center mb-3">
-                        <div class="fw-semibold">{% trans "Categories" %}</div>
+                        <div class="fw-semibold">{% translate "Categories" context "manage" %}</div>
                         <div class="d-flex gap-1">
                             <button type="button" class="btn btn-sm btn-outline-secondary" id="toggle-dnd"
-                                    title="{% trans 'Toggle drag & drop' %}" aria-label="{% trans 'Toggle drag & drop' %}">
+                                    title="{% translate 'Toggle drag & drop' context "manage" %}" aria-label="{% translate 'Toggle drag & drop' context "manage" %}">
                                 <i class="bi bi-lock"></i>
                                 <i class="bi bi-unlock"></i>
                             </button>
-                            <button type="button" class="btn btn-sm btn-outline-secondary" id="expand-all" title="{% trans 'Expand all categories' %}" aria-label="{% trans 'Expand all categories' %}">
+                            <button type="button" class="btn btn-sm btn-outline-secondary" id="expand-all" title="{% translate 'Expand all categories' context "manage" %}" aria-label="{% translate 'Expand all categories' context "manage" %}">
                                 <i class="bi bi-arrows-expand"></i>
                             </button>
-                            <button type="button" class="btn btn-sm btn-outline-secondary" id="collapse-all" title="{% trans 'Collapse all categories' %}" aria-label="{% trans 'Collapse all categories' %}">
+                            <button type="button" class="btn btn-sm btn-outline-secondary" id="collapse-all" title="{% translate 'Collapse all categories' context "manage" %}" aria-label="{% translate 'Collapse all categories' context "manage" %}">
                                 <i class="bi bi-arrows-collapse"></i>
                             </button>
                         </div>
@@ -37,7 +37,7 @@
                         <span class="input-group-text bg-body"><i class="bi bi-search"></i></span>
                         <input type="search" 
                             class="form-control" 
-                            placeholder="{% trans 'Search' %}" 
+                            placeholder="{% translate 'Search' context "manage" %}" 
                             name="q"
                             value="{{ search_query }}"
                             hx-get="{{ request.path }}"
@@ -46,7 +46,7 @@
                             hx-trigger="input changed delay:300ms, keyup[key=='Escape'] delay:100ms"
                             hx-include="this"
                             hx-push-url="true"
-                            aria-label="{% trans 'Search categories' %}">
+                            aria-label="{% translate 'Search categories' context "manage" %}">
                     </div>
                     <div id="categories-list" hx-swap-oob="true">
                         {% include "manage/categories/sidebar/hierarchical_categories.html" with current_category_id=category.id %}
@@ -58,7 +58,7 @@
                 <div class="d-flex justify-content-between fw-semibold">
                     <nav aria-label="Breadcrumb" class="me-2">
                         <ol class="breadcrumb mb-0 small">
-                            <li class="breadcrumb-item">{% translate "Categories" %}</li>
+                            <li class="breadcrumb-item">{% translate "Categories" context "manage" %}</li>
                             <li class="breadcrumb-item active" aria-current="page">{{ category.name }}</li>
                         </ol>
                     </nav>                                
@@ -67,14 +67,14 @@
                             href="{% url 'lfs_manage_category_by_id' category.id %}" target="_blank" rel="noopener">
                             <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
                             {% translate "View in shop" context "manage" %}
-                            <span class="visually-hidden">({% trans 'opens in a new tab' %})</span>
+                            <span class="visually-hidden">({% translate 'opens in a new tab' context "manage" %})</span>
                         </a>
 
                         {# Adding and deleting in one menu keeps the header calm; deleting is last and set apart. #}
                         <div class="dropdown">
                             <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button"
                                 data-bs-toggle="dropdown" aria-expanded="false">
-                                {% trans 'Actions' %}
+                                {% translate 'Actions' context "manage" %}
                             </button>
                             <ul class="dropdown-menu dropdown-menu-end">
                                 <li>
@@ -83,7 +83,7 @@
                                         hx-target="#modal-body-lg"
                                         hx-swap="innerHTML">
                                         <i class="bi bi-plus-circle"></i>
-                                        {% trans 'Add Top Category' %}
+                                        {% translate 'Add Top Category' context "manage" %}
                                     </button>
                                 </li>
                                 <li>
@@ -92,7 +92,7 @@
                                         hx-target="#modal-body-lg"
                                         hx-swap="innerHTML">
                                         <i class="bi bi-plus-circle"></i>
-                                        {% trans 'Add Category' %}
+                                        {% translate 'Add Category' context "manage" %}
                                     </button>
                                 </li>
                                 <li><hr class="dropdown-divider"></li>
@@ -102,7 +102,7 @@
                                         hx-target="#modal-body-lg"
                                         hx-swap="innerHTML">
                                         <i class="bi bi-trash"></i>
-                                        {% trans 'Delete Category' %}
+                                        {% translate 'Delete Category' context "manage" %}
                                     </button>
                                 </li>
                             </ul>

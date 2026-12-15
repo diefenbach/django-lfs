@@ -278,7 +278,7 @@ class TestSave:
         )
 
         assert response["Location"] == tab_url(product)
-        assert messages_of(response) == ["Properties have been updated."]
+        assert messages_of(response) == ["Properties have been saved."]
         shown = sorted((p["title"], p["value"]) for p in product.get_displayed_properties())
         assert shown == [("Colour", "Red, Blue"), ("Material", "Wool"), ("Weight", "250")]
         filters = {

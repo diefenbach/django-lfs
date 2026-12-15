@@ -76,7 +76,7 @@ msgid ""
 "shipping methods and the like."
 msgstr ""
 "Die Person, die Inhalte in den Shop einpflegt, etwa Produkte, Kategorien,"
-" Lieferarten und Ähnliches."
+" Versandarten und Ähnliches."
 
 msgid "Shop owner"
 msgstr "Shop owner"

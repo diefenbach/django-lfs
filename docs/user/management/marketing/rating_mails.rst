@@ -9,7 +9,7 @@ Rating Mails
 .. image:: /images/manage_rating_mails.png
    :alt: The rating mails page
 
-Here you invite customers to review the products they bought (``Marketing / Rating Mails``).
+Here you invite customers to review the products they bought (``Marketing / Rating mails``).
 
 An order is due for a rating mail when it has been in one of the ``Rating mail order states`` (``Closed`` unless you
 choose others) for the ``Rating mail delay`` (14 days unless you change it) and has not yet got a rating mail. Orders

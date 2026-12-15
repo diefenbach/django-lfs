@@ -1,7 +1,7 @@
 from django import forms
 from django.forms import ClearableFileInput
 from django.urls import reverse
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 from crispy_forms.helper import FormHelper
 from crispy_forms.layout import Field, Fieldset, Layout
 
@@ -31,32 +31,32 @@ class ShopDataForm(forms.ModelForm):
         self.helper.form_tag = False
         self.helper.layout = Layout(
             Fieldset(
-                _("General"),
+                pgettext_lazy("manage", "General"),
                 "name",
                 "shop_owner",
                 "city",
                 css_class="lfs-form-section",
             ),
             Fieldset(
-                _("E-Mails"),
+                pgettext_lazy("manage", "E-Mails"),
                 "from_email",
                 "notification_emails",
                 css_class="lfs-form-section",
             ),
             Fieldset(
-                _("Checkout"),
+                pgettext_lazy("manage", "Checkout"),
                 "checkout_type",
                 "confirm_toc",
                 css_class="lfs-form-section",
             ),
             Fieldset(
-                _("Back-in-stock notifications"),
+                pgettext_lazy("manage", "Back-in-stock notifications"),
                 "back_in_stock_notifications",
                 "privacy_policy_url",
                 css_class="lfs-form-section",
             ),
             Fieldset(
-                _("Rating mails"),
+                pgettext_lazy("manage", "Rating mails"),
                 "rating_mail_states",
                 "rating_mail_delay",
                 "rating_mail_max_age",
@@ -64,14 +64,14 @@ class ShopDataForm(forms.ModelForm):
                 css_id="rating-mails",  # the rating mails page links here
             ),
             Fieldset(
-                _("Google"),
+                pgettext_lazy("manage", "Google"),
                 "google_analytics_id",
                 "ga_site_tracking",
                 "ga_ecommerce_tracking",
                 css_class="lfs-form-section",
             ),
             Fieldset(
-                _("Content"),
+                pgettext_lazy("manage", "Content"),
                 "description",
                 "image",
                 "static_block",
@@ -113,21 +113,21 @@ class ShopDefaultValuesForm(forms.ModelForm):
         self.helper.form_tag = False
         self.helper.layout = Layout(
             Fieldset(
-                _("General"),
+                pgettext_lazy("manage", "General"),
                 "price_calculator",
                 "delivery_time",
                 "shipping_costs_page",
                 css_class="lfs-form-section",
             ),
             Fieldset(
-                _("Countries"),
+                pgettext_lazy("manage", "Countries"),
                 "default_country",
                 Field("invoice_countries", wrapper_class="lfs-checkbox-list"),
                 Field("shipping_countries", wrapper_class="lfs-checkbox-list"),
                 css_class="lfs-form-section",
             ),
             Fieldset(
-                _("Returns"),
+                pgettext_lazy("manage", "Returns"),
                 "return_days",
                 "return_fees",
                 "return_method",

@@ -10,12 +10,12 @@ refused save, a new unit as it was sent (row.name). Its trash button takes it ou
     </td>
     <td>
         <input class="form-control form-control-sm" type="text" name="new_name" value="{{ row.name }}" required maxlength="20"
-               aria-label="{% trans 'Name' %}">
+               aria-label="{% translate 'Name' context "manage" %}">
     </td>
     <td class="text-end text-nowrap">
-        <span class="badge text-bg-success">{% trans "New" %}</span>
+        <span class="badge text-bg-success">{% translate "New" context "manage" %}</span>
         <button type="button" class="btn btn-sm btn-outline-danger" data-remove-new
-                title="{% trans 'Remove' %}" aria-label="{% trans 'Remove' %}">
+                title="{% translate 'Remove' context "manage" %}" aria-label="{% translate 'Remove' context "manage" %}">
             <i class="bi bi-trash" aria-hidden="true"></i>
         </button>
     </td>

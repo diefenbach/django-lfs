@@ -228,7 +228,7 @@ class TestAdd:
         assert size.title == "Size"
         assert list(Property.objects.values_list("name", "position")) == [("Colour", 10), ("Size", 20)]
         assert response["Location"] == reverse("lfs_manage_property", kwargs={"id": size.id})
-        assert messages_of(response) == ["Property has been created."]
+        assert messages_of(response) == ["Property has been added."]
 
     def test_requires_a_name(self, manager):
         manager.post(reverse("lfs_add_property"), {"name": ""})
@@ -440,7 +440,7 @@ class TestOptions:
         assert list(colour.options.values_list("name", flat=True)) == ["Red"]
         assert Property.objects.get(pk=colour.pk).title == ""
         assert response.status_code == 200
-        assert "Removing options must be confirmed. Nothing has been saved." in response.content.decode()
+        assert "Deleting options must be confirmed. Nothing has been saved." in response.content.decode()
 
     @pytest.mark.parametrize(
         "data",

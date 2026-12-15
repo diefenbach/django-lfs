@@ -1,7 +1,7 @@
 {% extends "manage/base.html" %}
 {% load i18n static %}
 
-{% block title %}{% trans 'Dashboard' %}{% endblock %}
+{% block title %}{% translate 'Dashboard' context "manage" %}{% endblock %}
 {% block help_link %}user/management/dashboard.html{% endblock %}
 
 {% block javascript %}
@@ -20,16 +20,16 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="dashboard-default-title">{% trans 'Restore the default layout?' %}</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+                <h5 class="modal-title" id="dashboard-default-title">{% translate 'Restore the default layout?' context "manage" %}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% translate 'Close' context "manage" %}"></button>
             </div>
             <div class="modal-body">
-                {% trans 'Your layout is replaced by the default one: all tiles, in their default places and sizes.' %}
+                {% translate 'Your layout is replaced by the default one: all tiles, in their default places and sizes.' context "manage" %}
             </div>
             <form class="modal-footer" hx-post="{% url 'lfs_manage_dashboard_reset' %}" hx-target="#dashboard" hx-swap="outerHTML">
                 {% csrf_token %}
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans 'Cancel' %}</button>
-                <button type="submit" class="btn btn-primary" data-bs-dismiss="modal">{% trans 'Restore default' %}</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% translate 'Cancel' context "manage" %}</button>
+                <button type="submit" class="btn btn-primary" data-bs-dismiss="modal">{% translate 'Restore default' context "manage" %}</button>
             </form>
         </div>
     </div>

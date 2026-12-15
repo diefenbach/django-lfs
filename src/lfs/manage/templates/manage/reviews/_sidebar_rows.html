@@ -9,9 +9,9 @@
        href="{% url 'lfs_manage_review' r.id %}">
        <div class="d-flex justify-content-between align-items-center">
            <div>
-               <strong>{% trans "Review" %} #{{ r.id }}</strong><br>
+               <strong>{% translate "Review" context "manage" %} #{{ r.id }}</strong><br>
                <small class="{% if review.id == r.id %}text-white-50{% else %}text-muted{% endif %}">
-                   {{ r.user_name|default:_("Anonymous") }}
+                   {% translate "Anonymous" context "manage" as anonymous %}{{ r.user_name|default:anonymous }}
                </small>
            </div>
            <div class="text-end">
@@ -28,7 +28,7 @@
 {% empty %}
     <div class="text-center text-muted py-3">
         <i class="bi bi-star-fill"></i><br>
-        <small>{% trans "No reviews found" %}</small>
+        <small>{% translate "No reviews found" context "manage" %}</small>
     </div>
 {% endfor %}
 {% include "manage/snippets/load_more.html" with page=reviews_page %}

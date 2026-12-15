@@ -41,7 +41,7 @@ msgid ""
 "Click a cart to see its details."
 msgstr ""
 "Die Liste zeigt die Warenkörbe mit ``Warenkorb-ID``, ``Kunde`` (oder "
-"``Anonym``), ``Produkte``, ``Artikel``, ``Summe`` und ``Geändert``. "
+"``Anonym``), ``Produkte``, ``Artikel``, ``Summe`` und ``Geändert am``. "
 "Klicken Sie auf einen Warenkorb, um seine Details zu sehen."
 
 msgid ""

@@ -9,9 +9,9 @@
             <div class="mb-4">
                 <i class="bi bi-ticket-perforated display-1 text-muted"></i>
             </div>
-            <h2 class="h4 mb-3">{% trans "No Voucher Groups" %}</h2>
+            <h2 class="h4 mb-3">{% translate "No Voucher Groups" context "manage" %}</h2>
             <p class="text-muted mb-4">
-                {% trans "You haven't created any voucher groups yet. Voucher groups help organize your discount vouchers and promotional codes." %}
+                {% translate "You haven't created any voucher groups yet. Voucher groups help organize your discount vouchers and promotional codes." context "manage" %}
             </p>
             <button type="button" class="btn btn-primary" 
                 hx-get="{% url 'lfs_manage_add_voucher_group' %}"
@@ -19,7 +19,7 @@
                 hx-trigger="click" 
                 hx-swap="innerHTML">
                 <i class="bi bi-plus-circle"></i>
-                {% trans "Create Your First Voucher Group" %}
+                {% translate "Create Your First Voucher Group" context "manage" %}
             </button>
         </div>
     </div>

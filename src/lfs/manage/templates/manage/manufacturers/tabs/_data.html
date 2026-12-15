@@ -9,13 +9,13 @@
                 
                 {% if manufacturer.image %}
                     <div class="mb-3">
-                        <label class="form-label">{% trans "Current Image" %}</label>
+                        <label class="form-label">{% translate "Current Image" context "manage" %}</label>
                         <div>
                             <img src="{{ manufacturer.image.url }}" alt="{{ manufacturer.name }}" class="img-thumbnail" style="max-width: 200px;">
                             <div class="form-check mt-2">
                                 <input class="form-check-input" type="checkbox" name="delete_image" id="delete_image">
                                 <label class="form-check-label" for="delete_image">
-                                    {% trans "Delete image" %}
+                                    {% translate "Delete image" context "manage" %}
                                 </label>
                             </div>
                         </div>

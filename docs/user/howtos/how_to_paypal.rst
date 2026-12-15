@@ -42,7 +42,7 @@ Add the payment method
 A shop set up with ``lfs_init`` while lfs-paypal was installed already has the payment method ``PayPal``.
 Otherwise:
 
-#. Go to ``Shop / Payment Methods`` and click ``Add Payment Method``; name it ``PayPal``.
+#. Go to ``Shop / Payment methods`` and click ``Add payment method``; name it ``PayPal``.
 
 #. On the ``Data`` tab check ``Active``, select the ``Module`` ``PayPal``, and click ``Save`` at the bottom of the
    screen.

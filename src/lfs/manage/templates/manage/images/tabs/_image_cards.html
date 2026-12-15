@@ -17,7 +17,7 @@
                     hx-swap="innerHTML"
                     data-bs-toggle="modal"
                     data-bs-target="#lfs-modal-lg"
-                    title="{% trans 'Preview image' %}"
+                    title="{% translate 'Preview image' context "manage" %}"
                 />
                 <div class="position-absolute top-0 start-0 p-2">
                     <div class="form-check">
@@ -27,7 +27,7 @@
                             type="checkbox" 
                             name="images" 
                             value="{{ image.id }}"
-                            aria-label="{% trans 'Select image' %} {{ image.title }}"
+                            aria-label="{% translate 'Select image' context "manage" %} {{ image.title }}"
                             form="delete-images-form"
                         />
                     </div>

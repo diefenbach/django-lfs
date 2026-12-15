@@ -66,7 +66,7 @@ class TestPage:
 
         imprint = Page.objects.get(slug="imprint")
         assert response["Location"] == reverse("lfs_manage_page", kwargs={"id": imprint.id})
-        assert messages_of(response) == ["Page has been created."]
+        assert messages_of(response) == ["Page has been added."]
 
     def test_a_slug_must_be_unique(self, manager, imprint):
         response = manager.post(reverse("lfs_add_page"), {"title": "Imprint 2", "slug": "imprint"})

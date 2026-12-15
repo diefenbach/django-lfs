@@ -169,7 +169,7 @@ Featured Products
 ------------------
 
 This portlet displays products, which are selected within :doc:`Marketing /
-Featured </user/management/marketing/featured>`
+Featured products </user/management/marketing/featured>`
 
 Title
     The title of the portlet.

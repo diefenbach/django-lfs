@@ -7,7 +7,7 @@
 Customer Taxes
 ==============
 
-This section describes the management interface for customer taxes (``Shop / Customer Taxes``): tax rates that
+This section describes the management interface for customer taxes (``Shop / Customer taxes``): tax rates that
 apply instead of the product tax when their criteria are met, for instance for customers from another country.
 
 On the left are all customer taxes with their rate, lowest rate first; on the right the selected customer tax with

@@ -12,7 +12,7 @@
                 <div class="card shadow mb-3">
                     <div class="card-header bg-primary-subtle p-2">
                         <h6 class="card-title mb-0">
-                            <i class="bi bi-send me-1"></i>{% trans "Sending" %}
+                            <i class="bi bi-send me-1"></i>{% translate "Sending" context "manage" %}
                         </h6>
                     </div>
                     <div class="card-body py-2">
@@ -22,13 +22,13 @@
                             {% csrf_token %}
                             <div class="form-check form-switch mb-2">
                                 <input type="checkbox" class="form-check-input" role="switch" name="test" id="test-checkbox">
-                                <label class="form-check-label" for="test-checkbox">{% trans "Test" %}</label>
-                                <div class="form-text mt-0">{% trans "The mails go only to the shop's notification addresses." %}</div>
+                                <label class="form-check-label" for="test-checkbox">{% translate "Test" context "manage" %}</label>
+                                <div class="form-text mt-0">{% translate "The mails go only to the shop's notification addresses." context "manage" %}</div>
                             </div>
                             <div class="form-check form-switch mb-3">
                                 <input type="checkbox" class="form-check-input" role="switch" name="bcc" id="bcc-checkbox">
-                                <label class="form-check-label" for="bcc-checkbox">{% trans "Copy to the shop" %}</label>
-                                <div class="form-text mt-0">{% trans "The shop's notification addresses get a copy of each mail (not in a test)." %}</div>
+                                <label class="form-check-label" for="bcc-checkbox">{% translate "Copy to the shop" context "manage" %}</label>
+                                <div class="form-text mt-0">{% translate "The shop's notification addresses get a copy of each mail (not in a test)." context "manage" %}</div>
                             </div>
                             {% include "manage/review_mails/_send_button.html" %}
                         </form>
@@ -37,20 +37,20 @@
                 <div class="card shadow mb-3" id="rating-mail-settings">
                     <div class="card-header bg-primary-subtle p-2">
                         <h6 class="card-title mb-0">
-                            <i class="bi bi-gear me-1"></i>{% trans "Settings" %}
+                            <i class="bi bi-gear me-1"></i>{% translate "Settings" context "manage" %}
                         </h6>
                     </div>
                     <div class="card-body py-2">
                         <dl class="mb-2">
-                            <dt>{% trans "Delay" %}</dt>
-                            <dd>{% blocktrans count days=shop.rating_mail_delay %}{{ days }} day after the change of state{% plural %}{{ days }} days after the change of state{% endblocktrans %}</dd>
-                            <dt>{% trans "Maximum age" %}</dt>
-                            <dd>{% blocktrans count days=shop.rating_mail_max_age %}{{ days }} day{% plural %}{{ days }} days{% endblocktrans %}</dd>
-                            <dt>{% trans "Order states" %}</dt>
-                            <dd>{% if rating_mail_state_names %}{{ rating_mail_state_names|join:", " }}{% else %}{% trans "none, no mails are sent" %}{% endif %}</dd>
+                            <dt>{% translate "Delay" context "manage" %}</dt>
+                            <dd>{% blocktranslate context "manage" count days=shop.rating_mail_delay %}{{ days }} day after the change of state{% plural %}{{ days }} days after the change of state{% endblocktranslate %}</dd>
+                            <dt>{% translate "Maximum age" context "manage" %}</dt>
+                            <dd>{% blocktranslate context "manage" count days=shop.rating_mail_max_age %}{{ days }} day{% plural %}{{ days }} days{% endblocktranslate %}</dd>
+                            <dt>{% translate "Order states" context "manage" %}</dt>
+                            <dd>{% if rating_mail_state_names %}{{ rating_mail_state_names|join:", " }}{% else %}{% translate "none, no mails are sent" context "manage" %}{% endif %}</dd>
                         </dl>
                         <a href="{% url 'lfs_manage_shop_data' %}#rating-mails">
-                            <i class="bi bi-pencil me-1"></i>{% trans "Change settings" %}
+                            <i class="bi bi-pencil me-1"></i>{% translate "Change settings" context "manage" %}
                         </a>
                     </div>
                 </div>

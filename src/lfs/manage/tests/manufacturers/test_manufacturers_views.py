@@ -58,7 +58,7 @@ class TestManufacturer:
 
         acme = Manufacturer.objects.get()
         assert response["Location"] == reverse("lfs_manage_manufacturer", kwargs={"id": acme.id})
-        assert messages_of(response) == ["Manufacturer has been created."]
+        assert messages_of(response) == ["Manufacturer has been added."]
 
     def test_a_slug_must_be_unique(self, manager, acme):
         response = manager.post(reverse("lfs_manage_add_manufacturer"), {"name": "Acme 2", "slug": "acme"})

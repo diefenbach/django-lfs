@@ -56,7 +56,7 @@ class TestList:
 
         assert manager.session["review-filters"] == {"name": "ann", "active": "1"}
         assert response["Location"] == LIST
-        assert messages_of(response) == ["Review filters have been applied"]
+        assert messages_of(response) == ["Review filters have been applied."]
         assert listed(manager) == ["Anna"]
 
     def test_an_emptied_filter_is_removed(self, manager):
@@ -132,7 +132,7 @@ class TestReview:
 
         assert Review.objects.get(pk=anna.pk).active is active
         assert response["Location"] == reverse("lfs_manage_review", kwargs={"id": anna.id})
-        assert messages_of(response) == ["Review state has been updated"]
+        assert messages_of(response) == ["Review state has been updated."]
 
     def test_an_invalid_state_is_refused(self, manager):
         anna = review("Anna", active=True)

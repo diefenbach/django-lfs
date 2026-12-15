@@ -7,7 +7,7 @@ from django.contrib.messages.views import SuccessMessageMixin
 from django.http import HttpRequest, HttpResponse, HttpResponseBadRequest, HttpResponseRedirect
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 from django.views import View
 from django.views.generic import UpdateView, CreateView, DeleteView, RedirectView, TemplateView
 
@@ -201,7 +201,7 @@ class CategoryDataView(PermissionRequiredMixin, CategoryTabMixin, UpdateView):
             form.instance.image = None
 
         response = super().form_valid(form)
-        messages.success(self.request, _("Category data has been saved."))
+        messages.success(self.request, pgettext_lazy("manage", "Category data has been saved."))
         return response
 
 
@@ -222,7 +222,7 @@ class CategoryViewView(PermissionRequiredMixin, CategoryTabMixin, UpdateView):
     def form_valid(self, form):
         """Saves and shows success message."""
         response = super().form_valid(form)
-        messages.success(self.request, _("View data has been saved."))
+        messages.success(self.request, pgettext_lazy("manage", "View data has been saved."))
         return response
 
 
@@ -249,7 +249,7 @@ class CategoryProductsView(PermissionRequiredMixin, CategoryTabMixin, TemplateVi
         except product_lists.InvalidIds as error:
             return HttpResponseBadRequest(str(error))
         category_changed.send(category)
-        messages.success(request, _("The products of the category have been saved."))
+        messages.success(request, pgettext_lazy("manage", "The products of the category have been saved."))
         query = {"keep-filters": "1"}
         if request.GET.get("q"):
             query["q"] = request.GET["q"]
@@ -268,9 +268,11 @@ class CategoryProductsView(PermissionRequiredMixin, CategoryTabMixin, TemplateVi
         ctx.update(picked)
         ctx.update(
             {
-                "title": _("Products of this category"),
+                "title": pgettext_lazy("manage", "Products of this category"),
                 "icon": "bi-check-circle",
-                "help": _("The products shown in this category. The shop sorts them, so they are not sorted here."),
+                "help": pgettext_lazy(
+                    "manage", "The products shown in this category. The shop sorts them, so they are not sorted here."
+                ),
                 "unordered": True,
                 "changes": True,
             }
@@ -295,7 +297,7 @@ class CategorySEOView(PermissionRequiredMixin, CategoryTabMixin, UpdateView):
     def form_valid(self, form):
         """Saves and shows success message."""
         response = super().form_valid(form)
-        messages.success(self.request, _("SEO data has been saved."))
+        messages.success(self.request, pgettext_lazy("manage", "SEO data has been saved."))
         return response
 
 
@@ -321,7 +323,7 @@ class CategoryCreateView(HtmxRedirectMixin, SuccessMessageMixin, PermissionRequi
     form_class = CategoryAddForm
     template_name = "manage/categories/add_category.html"
     permission_required = "core.manage_shop"
-    success_message = _("Category has been created.")
+    success_message = pgettext_lazy("manage", "Category has been added.")
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -386,7 +388,7 @@ class CategoryDeleteView(DirectDeleteMixin, SuccessMessageMixin, PermissionRequi
     model = Category
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
-    success_message = _("Category has been deleted.")
+    success_message = pgettext_lazy("manage", "Category has been deleted.")
 
     form_class = CategoryDeleteForm
 
@@ -506,5 +508,5 @@ class SortCategoriesView(PermissionRequiredMixin, View):
         # Update category levels after all changes
         set_category_levels()
 
-        messages.success(request, _("The categories have been sorted."))
+        messages.success(request, pgettext_lazy("manage", "The categories have been sorted."))
         return render(request, "manage/snippets/messages.html")

@@ -251,7 +251,7 @@ class TestSave:
         response = save(manager, tab, host, chair, follow=True)
 
         assert [p.name for p in response.context["page"]] == ["Lamp"]
-        updated = "Accessories have been updated." if tab == "accessories" else "Related products have been updated."
+        updated = "Accessories have been saved." if tab == "accessories" else "Related products have been saved."
         assert updated in response.content.decode()
 
     @pytest.mark.parametrize("tab", TABS)

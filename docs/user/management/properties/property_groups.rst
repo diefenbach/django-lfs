@@ -6,7 +6,7 @@
 Property Groups
 ===============
 
-This section describes the management interface for property groups (``Properties / Property Groups``). A property
+This section describes the management interface for property groups (``Properties / Property groups``). A property
 group bundles properties; products get the properties of the groups they belong to.
 
 On the left are all property groups in alphabetical order, each with its number of properties and of products; on

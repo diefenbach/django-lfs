@@ -1,24 +1,24 @@
 {% load i18n %}
 
 <h5 id="modal-title-lg" class="modal-title" hx-swap-oob="true">
-    {% trans 'Delete Images' %}
+    {% translate 'Delete Images' context "manage" %}
 </h5>
 
 <div class="alert alert-danger">
     <i class="bi bi-exclamation-triangle me-2"></i>
-    {% trans 'Are you sure you want to delete the selected images?' %}
+    {% translate 'Are you sure you want to delete the selected images?' context "manage" %}
 </div>
 
 <div class="card mb-3">
     <div class="card-body">
-        <h6 class="card-title">{% trans "Image Details" %}</h6>
+        <h6 class="card-title">{% translate "Image Details" context "manage" %}</h6>
         <dl class="row mb-0">
-            <dt class="col-sm-4">{% trans "Selected Images" %}:</dt>
+            <dt class="col-sm-4">{% translate "Selected Images" context "manage" %}:</dt>
             <dd class="col-sm-8">
                 {% if selected_count %}
-                    <span class="badge bg-primary">{{ selected_count }} {% trans 'image' %}{{ selected_count|pluralize }}</span>
+                    <span class="badge bg-primary">{{ selected_count }} {% translate 'image' context "manage" %}{{ selected_count|pluralize }}</span>
                 {% else %}
-                    <span class="text-muted">{% trans 'No images selected' %}</span>
+                    <span class="text-muted">{% translate 'No images selected' context "manage" %}</span>
                 {% endif %}
             </dd>
         </dl>
@@ -28,7 +28,7 @@
 {% if selected_count %}
 <div class="alert alert-warning">
     <i class="bi bi-info-circle me-2"></i>
-    {% trans 'This action cannot be undone. All selected images will be permanently deleted.' %}
+    {% translate 'This action cannot be undone. All selected images will be permanently deleted.' context "manage" %}
 </div>
 
 <div class="d-flex justify-content-start gap-2">
@@ -38,17 +38,17 @@
             <input type="hidden" name="images" value="{{ image_id }}">
         {% endfor %}
         <button type="submit" class="btn btn-danger">
-            <i class="bi bi-trash me-1"></i>{% trans 'Delete Images' %}
+            <i class="bi bi-trash me-1"></i>{% translate 'Delete Images' context "manage" %}
         </button>
     </form>
     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-        {% trans 'Cancel' %}
+        {% translate 'Cancel' context "manage" %}
     </button>
 </div>
 {% else %}
 <div class="d-flex justify-content-start gap-2">
     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-        {% trans 'Close' %}
+        {% translate 'Close' context "manage" %}
     </button>
 </div>
 {% endif %}

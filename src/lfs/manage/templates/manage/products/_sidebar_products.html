@@ -4,11 +4,11 @@ replaces the last line.{% endcomment %}
 {% for p in products %}
     {% include "manage/products/_sidebar_product.html" %}
 {% empty %}
-    <div class="text-muted small">{% trans "No products found." %}</div>
+    <div class="text-muted small">{% translate "No products found." context "manage" %}</div>
 {% endfor %}
 {% if next_page %}
     <div class="list-group-item text-muted small"
          hx-get="{% url 'lfs_manage_product_sidebar' product.id %}?page={{ next_page }}{% if search_query %}&amp;q={{ search_query|urlencode }}{% endif %}"
          hx-trigger="intersect once"
-         hx-swap="outerHTML">{% trans "Loading..." %}</div>
+         hx-swap="outerHTML">{% translate "Loading..." context "manage" %}</div>
 {% endif %}

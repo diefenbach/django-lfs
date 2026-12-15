@@ -8,7 +8,7 @@ from django.forms import Form
 from django.http import HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.urls import reverse, reverse_lazy
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 from django.views.generic.base import TemplateView
 from django.views.generic.edit import UpdateView, DeleteView, CreateView
 
@@ -103,7 +103,7 @@ class DeliveryTimeUpdateView(PermissionRequiredMixin, UpdateView):
 
     def form_valid(self, form):
         response = super().form_valid(form)
-        messages.success(self.request, _("Delivery time has been saved."))
+        messages.success(self.request, pgettext_lazy("manage", "Delivery time has been saved."))
         return response
 
 
@@ -142,7 +142,7 @@ class DeliveryTimeCreateView(HtmxRedirectMixin, PermissionRequiredMixin, CreateV
 
     def form_valid(self, form):
         super().form_valid(form)
-        messages.success(self.request, _("Delivery time has been added."))
+        messages.success(self.request, pgettext_lazy("manage", "Delivery time has been added."))
         # Always redirect to the created delivery time to avoid blank HTMX renders
         return HttpResponseRedirect(self.get_success_url())
 
@@ -164,7 +164,7 @@ class DeliveryTimeDeleteView(DirectDeleteMixin, SuccessMessageMixin, PermissionR
 
     model = DeliveryTime
     permission_required = "core.manage_shop"
-    success_message = _("Delivery time has been deleted.")
+    success_message = pgettext_lazy("manage", "Delivery time has been deleted.")
 
     def get_success_url(self):
         """Return the URL to redirect to after successful deletion."""

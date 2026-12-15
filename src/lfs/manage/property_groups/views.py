@@ -13,7 +13,7 @@ from django.db import transaction
 from django.http import HttpRequest, HttpResponse, HttpResponseBadRequest, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 from django.views.generic import UpdateView, CreateView, DeleteView, RedirectView, TemplateView
 
 from lfs.catalog.settings import PROPERTY_FIELD_CHOICES
@@ -169,7 +169,7 @@ class PropertyGroupDataView(PermissionRequiredMixin, PropertyGroupTabMixin, Upda
     def form_valid(self, form):
         """Saves and shows success message."""
         response = super().form_valid(form)
-        messages.success(self.request, _("Property group has been saved."))
+        messages.success(self.request, pgettext_lazy("manage", "Property group has been saved."))
         return response
 
 
@@ -201,7 +201,7 @@ class PropertyGroupProductsView(PermissionRequiredMixin, PropertyGroupTabMixin, 
                     product_removed_property_group.send(sender=property_group, product=product)
         except product_lists.InvalidIds as error:
             return HttpResponseBadRequest(str(error))
-        messages.success(request, _("The products of the property group have been saved."))
+        messages.success(request, pgettext_lazy("manage", "The products of the property group have been saved."))
         return HttpResponseRedirect(self.saved_tab_url("lfs_manage_property_group_products", property_group))
 
     def get_context_data(self, **kwargs: Any) -> Dict[str, Any]:
@@ -218,7 +218,7 @@ class PropertyGroupProductsView(PermissionRequiredMixin, PropertyGroupTabMixin, 
         ctx.update(picked)
         ctx.update(
             {
-                "title": _("Products of this property group"),
+                "title": pgettext_lazy("manage", "Products of this property group"),
                 "icon": "bi-check-circle",
                 "unordered": True,
                 "changes": True,
@@ -249,7 +249,7 @@ class PropertyGroupPropertiesView(PermissionRequiredMixin, PropertyGroupTabMixin
             _save_properties(property_group, ids, bool(request.POST.get("confirmed")))
         except product_lists.InvalidIds as error:
             return HttpResponseBadRequest(str(error))
-        messages.success(request, _("The properties of the property group have been saved."))
+        messages.success(request, pgettext_lazy("manage", "The properties of the property group have been saved."))
         return HttpResponseRedirect(self.saved_tab_url("lfs_manage_property_group_properties", property_group))
 
     def get_context_data(self, **kwargs: Any) -> Dict[str, Any]:
@@ -370,7 +370,7 @@ class PropertyGroupCreateView(HtmxRedirectMixin, SuccessMessageMixin, Permission
     form_class = PropertyGroupForm
     template_name = "manage/property_groups/add_property_group.html"
     permission_required = "core.manage_shop"
-    success_message = _("Property group has been created.")
+    success_message = pgettext_lazy("manage", "Property group has been added.")
 
     def get_success_url(self):
         return reverse("lfs_manage_property_group", kwargs={"id": self.object.id})
@@ -404,7 +404,7 @@ class PropertyGroupDeleteView(DirectDeleteMixin, SuccessMessageMixin, Permission
     model = PropertyGroup
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
-    success_message = _("Property group has been deleted.")
+    success_message = pgettext_lazy("manage", "Property group has been deleted.")
 
     def get_success_url(self):
         return reverse("lfs_manage_property_groups")
@@ -425,7 +425,7 @@ def sort_property_groups(request):
 
     result = json.dumps(
         {
-            "message": _("The Property groups have been sorted."),
+            "message": pgettext_lazy("manage", "The Property groups have been sorted."),
         },
         cls=LazyEncoder,
     )

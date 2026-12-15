@@ -7,7 +7,7 @@ A fieldset, so that removing the group on the page disables its inputs and they 
 {% endcomment %}
 <fieldset class="mb-4" data-property-group-section="{{ property_group.id }}" aria-labelledby="property-values-{{ property_group.id }}">
     <h5 class="border-bottom pb-2 mb-3" id="property-values-{{ property_group.id }}">
-        <a href="{% url 'lfs_manage_property_group' property_group.id %}?next={{ tab_url|urlencode }}" class="link-underline link-underline-opacity-0 link-underline-opacity-100-hover" title="{% trans 'Edit property group' %}">{{ property_group.name }} <i class="bi bi-pencil-square small" aria-hidden="true"></i></a>
+        <a href="{% url 'lfs_manage_property_group' property_group.id %}?next={{ tab_url|urlencode }}" class="link-underline link-underline-opacity-0 link-underline-opacity-100-hover" title="{% translate 'Edit property group' context "manage" %}">{{ property_group.name }} <i class="bi bi-pencil-square small" aria-hidden="true"></i></a>
     </h5>
     <div class="lfs-value-grid" style="--lfs-cards: {{ property_group.cards|length }};">
         {% for card in property_group.cards %}

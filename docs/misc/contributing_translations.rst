@@ -37,6 +37,13 @@ Update and translate the catalog of django-lfs
 
 #. Commit the ``.po`` and ``.mo`` files and open a pull request.
 
+The texts of the management interface have the context ``manage``: ``{% translate "Save" context "manage" %}`` in
+templates, ``pgettext("manage", "…")`` or ``pgettext_lazy("manage", "…")`` in Python. In the catalog they are entries
+with ``msgctxt "manage"``. Apps installed before ``lfs.core``, such as the theme or Django's admin, have catalogs of
+their own and would otherwise win for the same English text, so a new text of the management needs the context too;
+a test checks that the management's templates use it. Texts of the shop have no context, so a theme can translate
+them its own way.
+
 For the default theme, run ``makemessages`` and ``compilemessages`` in ``src/lfs/theme``; its catalog is in the
 usual place, so no link is needed.
 

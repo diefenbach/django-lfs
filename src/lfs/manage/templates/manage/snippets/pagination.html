@@ -19,13 +19,13 @@
 {% endcomment %}
 
 {% if page_obj.paginator.num_pages > 1 %}
-<nav aria-label="{% trans 'Pagination' %}">
+<nav aria-label="{% translate 'Pagination' context "manage" %}">
     {% if page_info_position == 'above' %}
     <div class="text-center">
         <small class="text-muted">
-            {% blocktrans with current=page_obj.number total=page_obj.paginator.num_pages %}
+            {% blocktranslate context "manage" with current=page_obj.number total=page_obj.paginator.num_pages %}
             Page {{ current }} of {{ total }}
-            {% endblocktrans %}
+            {% endblocktranslate %}
         </small>
     </div>
     {% endif %}
@@ -35,14 +35,14 @@
             <li class="page-item">
                 <a class="page-link d-flex align-items-center justify-content-center"
                    {% if htmx_target %}hx-get="{% if url or url_params %}{% if url %}{{ url }}{% else %}{% url url_name url_params %}{% endif %}?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page=1{% else %}{% url url_name %}?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page=1{% endif %}" hx-target="{{ htmx_target }}" hx-swap="{{ htmx_swap }}"{% else %}href="{% if url or url_params %}{% if url %}{{ url }}{% else %}{% url url_name url_params %}{% endif %}?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page=1{% else %}{% url url_name %}?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page=1{% endif %}"{% endif %}
-                   title="{% trans 'First page' %}">
+                   title="{% translate 'First page' context "manage" %}">
                     <i class="bi bi-chevron-double-left"></i>
                 </a>
             </li>
             <li class="page-item">
                 <a class="page-link d-flex align-items-center justify-content-center"
                    {% if htmx_target %}hx-get="{% if url or url_params %}{% if url %}{{ url }}{% else %}{% url url_name url_params %}{% endif %}?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ page_obj.previous_page_number }}{% else %}{% url url_name %}?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ page_obj.previous_page_number }}{% endif %}" hx-target="{{ htmx_target }}" hx-swap="{{ htmx_swap }}"{% else %}href="{% if url or url_params %}{% if url %}{{ url }}{% else %}{% url url_name url_params %}{% endif %}?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ page_obj.previous_page_number }}{% else %}{% url url_name %}?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ page_obj.previous_page_number }}{% endif %}"{% endif %}
-                   title="{% trans 'Previous page' %}">
+                   title="{% translate 'Previous page' context "manage" %}">
                     <i class="bi bi-chevron-left"></i>
                 </a>
             </li>
@@ -122,14 +122,14 @@
             <li class="page-item">
                 <a class="page-link d-flex align-items-center justify-content-center"
                    {% if htmx_target %}hx-get="{% if url or url_params %}{% if url %}{{ url }}{% else %}{% url url_name url_params %}{% endif %}?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ page_obj.next_page_number }}{% else %}?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ page_obj.next_page_number }}{% endif %}" hx-target="{{ htmx_target }}" hx-swap="{{ htmx_swap }}"{% else %}href="{% if url or url_params %}{% if url %}{{ url }}{% else %}{% url url_name url_params %}{% endif %}?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ page_obj.next_page_number }}{% else %}?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ page_obj.next_page_number }}{% endif %}"{% endif %}
-                   title="{% trans 'Next page' %}">
+                   title="{% translate 'Next page' context "manage" %}">
                     <i class="bi bi-chevron-right"></i>
                 </a>
             </li>
             <li class="page-item">
                 <a class="page-link d-flex align-items-center justify-content-center"
                    {% if htmx_target %}hx-get="{% if url or url_params %}{% if url %}{{ url }}{% else %}{% url url_name url_params %}{% endif %}?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ page_obj.paginator.num_pages }}{% else %}?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ page_obj.paginator.num_pages }}{% endif %}" hx-target="{{ htmx_target }}" hx-swap="{{ htmx_swap }}"{% else %}href="{% if url or url_params %}{% if url %}{{ url }}{% else %}{% url url_name url_params %}{% endif %}?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ page_obj.paginator.num_pages }}{% else %}?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value }}&{% endif %}{% endfor %}page={{ page_obj.paginator.num_pages }}{% endif %}"{% endif %}
-                   title="{% trans 'Last page' %}">
+                   title="{% translate 'Last page' context "manage" %}">
                     <i class="bi bi-chevron-double-right"></i>
                 </a>
             </li>
@@ -139,9 +139,9 @@
         <li class="page-item disabled">
             <span class="page-link d-flex align-items-center justify-content-center text-muted">
                 <small>
-                    {% blocktrans with current=page_obj.number total=page_obj.paginator.num_pages %}
+                    {% blocktranslate context "manage" with current=page_obj.number total=page_obj.paginator.num_pages %}
                     Page {{ current }} of {{ total }}
-                    {% endblocktrans %}
+                    {% endblocktranslate %}
                 </small>
             </span>
         </li>
@@ -151,9 +151,9 @@
     {% if page_info_position == 'below' or page_info_position == '' %}
     <div class="text-center mt-2">
         <small class="text-muted">
-            {% blocktrans with current=page_obj.number total=page_obj.paginator.num_pages %}
+            {% blocktranslate context "manage" with current=page_obj.number total=page_obj.paginator.num_pages %}
             Page {{ current }} of {{ total }}
-            {% endblocktrans %}
+            {% endblocktranslate %}
         </small>
     </div>
     {% endif %}

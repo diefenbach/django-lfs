@@ -6,7 +6,7 @@
     </div>
     <div class="card-body d-flex align-items-start gap-3">
         {% if data.count %}
-        <p class="h3 fw-bold mb-0" title="{% trans 'Confirmed back-in-stock notifications.' %}">{{ data.count|floatformat:"0g" }}</p>
+        <p class="h3 fw-bold mb-0" title="{% translate 'Confirmed back-in-stock notifications.' context "manage" %}">{{ data.count|floatformat:"0g" }}</p>
         <ul class="list-unstyled small mb-0 flex-grow-1 dashboard-fit">
             {% for product in data.products %}
             <li class="d-flex align-items-center gap-2">
@@ -16,10 +16,10 @@
             {% endfor %}
         </ul>
         {% else %}
-        <p class="text-muted mb-0">{% trans 'No customer waits for a product.' %}</p>
+        <p class="text-muted mb-0">{% translate 'No customer waits for a product.' context "manage" %}</p>
         {% endif %}
     </div>
     <div class="card-footer text-end">
-        <a class="btn btn-outline-primary btn-sm" href="{% url 'lfs_manage_back_in_stock' %}">{% trans 'Show notifications' %}</a>
+        <a class="btn btn-outline-primary btn-sm" href="{% url 'lfs_manage_back_in_stock' %}">{% translate 'Show notifications' context "manage" %}</a>
     </div>
 </section>

@@ -1,13 +1,13 @@
 {% load i18n %}
 <div class="tab-pane show active" id="products-content" role="tabpanel">
     {% if products_page.object_list %}
-        <p class="text-muted">{% trans "The products that have this property through their property groups." %} {% include "manage/snippets/list_count.html" with count=products_page.paginator.count %}</p>
+        <p class="text-muted">{% translate "The products that have this property through their property groups." context "manage" %} {% include "manage/snippets/list_count.html" with count=products_page.paginator.count %}</p>
         <div class="table-responsive">
             <table class="table table-sm align-middle">
                 <thead>
                     <tr>
-                        <th>{% trans "Product" %}</th>
-                        <th>{% trans "Property groups" %}</th>
+                        <th>{% translate "Product" context "manage" %}</th>
+                        <th>{% translate "Property groups" context "manage" %}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -16,6 +16,6 @@
             </table>
         </div>
     {% else %}
-        <p class="text-muted mb-0">{% trans "No product has this property." %}</p>
+        <p class="text-muted mb-0">{% translate "No product has this property." context "manage" %}</p>
     {% endif %}
 </div>

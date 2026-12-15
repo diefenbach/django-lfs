@@ -33,7 +33,7 @@ sell to in Django's admin:
 Enter Shop Preferences
 ======================
 
-#. Go to ``Shop / Preferences``. The ``Data`` tab opens.
+#. Go to ``Shop / Shop settings``. The ``Data`` tab opens.
 
 #. Enter the ``Name``. This is the name of the shop, for instance ``ACME Inc``. It is used in several places,
    e.g. as part of the meta title of all HTML pages.
@@ -61,16 +61,16 @@ Enter Shop Preferences
 Add Product Taxes
 =================
 
-#. Go to ``Shop / Product Taxes`` and click ``Create Your First Tax``.
+#. Go to ``Shop / Product taxes`` and click ``Create your first product tax``.
 
 #. Enter the ``Rate`` in percent, for instance 19.0.
 
-#. Click ``Add Tax``.
+#. Click ``Add product tax``.
 
 Check the Delivery Time
 =======================
 
-#. Go to ``Shop / Delivery Times``. ``lfs_init`` has created a delivery time of 1 to 2 days.
+#. Go to ``Shop / Delivery times``. ``lfs_init`` has created a delivery time of 1 to 2 days.
 
 #. Change ``Min``, ``Max`` and ``Unit`` if your delivery takes longer, and click ``Save``.
 

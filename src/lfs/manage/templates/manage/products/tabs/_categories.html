@@ -6,21 +6,21 @@
         {% csrf_token %}
 
         <fieldset class="lfs-form-section">
-            <legend>{% trans "Assigned categories" %}</legend>
+            <legend>{% translate "Assigned categories" context "manage" %}</legend>
             <div class="d-flex flex-wrap gap-2 mb-2" data-category-chips></div>
-            <p class="text-muted mb-2" data-category-none hidden>{% trans "The product is not in any category." %}</p>
+            <p class="text-muted mb-2" data-category-none hidden>{% translate "The product is not in any category." context "manage" %}</p>
             <template data-category-chip>
                 <span class="badge rounded-pill bg-body-tertiary text-body border d-inline-flex align-items-center gap-2 fw-normal fs-6 text-wrap text-start mw-100">
                     <span data-chip-path></span>
-                    <button type="button" class="btn-close" style="font-size: 0.6rem" aria-label="{% trans 'Remove' %}"></button>
+                    <button type="button" class="btn-close" style="font-size: 0.6rem" aria-label="{% translate 'Remove' context "manage" %}"></button>
                 </span>
             </template>
         </fieldset>
 
         <fieldset class="lfs-form-section">
-            <legend>{% trans "All categories" %}</legend>
-            <input type="search" class="form-control mb-3" placeholder="{% trans 'Filter categories' %}"
-                   aria-label="{% trans 'Filter categories' %}" data-category-filter>
+            <legend>{% translate "All categories" context "manage" %}</legend>
+            <input type="search" class="form-control mb-3" placeholder="{% translate 'Filter categories' context "manage" %}"
+                   aria-label="{% translate 'Filter categories' context "manage" %}" data-category-filter>
             <ul class="list-unstyled mb-2">
                 {% include "manage/products/tabs/_categories_children.html" with children=category_tree %}
             </ul>

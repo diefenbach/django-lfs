@@ -15,7 +15,7 @@ from urllib.request import urlopen
 
 from django.core.cache import cache
 from django.utils.functional import Promise
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 
 logger = logging.getLogger(__name__)
 
@@ -37,16 +37,16 @@ class Weather(TypedDict):
 
 # The WMO weather codes Open-Meteo uses, grouped as https://open-meteo.com/en/docs describes them.
 _DESCRIPTIONS: list[tuple[range, Promise]] = [
-    (range(0, 1), _("Clear sky")),
-    (range(1, 3), _("Partly cloudy")),
-    (range(3, 4), _("Overcast")),
-    (range(45, 49), _("Fog")),
-    (range(51, 58), _("Drizzle")),
-    (range(61, 68), _("Rain")),
-    (range(71, 78), _("Snow")),
-    (range(80, 83), _("Rain showers")),
-    (range(85, 87), _("Snow showers")),
-    (range(95, 100), _("Thunderstorm")),
+    (range(0, 1), pgettext_lazy("manage", "Clear sky")),
+    (range(1, 3), pgettext_lazy("manage", "Partly cloudy")),
+    (range(3, 4), pgettext_lazy("manage", "Overcast")),
+    (range(45, 49), pgettext_lazy("manage", "Fog")),
+    (range(51, 58), pgettext_lazy("manage", "Drizzle")),
+    (range(61, 68), pgettext_lazy("manage", "Rain")),
+    (range(71, 78), pgettext_lazy("manage", "Snow")),
+    (range(80, 83), pgettext_lazy("manage", "Rain showers")),
+    (range(85, 87), pgettext_lazy("manage", "Snow showers")),
+    (range(95, 100), pgettext_lazy("manage", "Thunderstorm")),
 ]
 
 

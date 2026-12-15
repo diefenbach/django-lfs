@@ -3,12 +3,12 @@
 The trash button of an item of a list sorted by hand (sortable-items.js): it marks the item "Will be removed" until it
 is clicked again; saving deletes the marked items.
 {% endcomment %}
-<span class="badge text-bg-danger" data-removed-badge hidden>{% trans "Will be removed" %}</span>
+<span class="badge text-bg-danger" data-removed-badge hidden>{% translate "Will be removed" context "manage" %}</span>
 <button type="button"
         class="btn btn-sm btn-outline-danger"
         data-item-remove
-        title="{% trans 'Remove' %}"
-        aria-label="{% trans 'Remove' %}"
-        data-label-undo="{% trans 'Undo' %}">
+        title="{% translate 'Remove' context "manage" %}"
+        aria-label="{% translate 'Remove' context "manage" %}"
+        data-label-undo="{% translate 'Undo' context "manage" %}">
     <i class="bi bi-trash" aria-hidden="true"></i>
 </button>

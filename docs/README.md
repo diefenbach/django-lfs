@@ -99,10 +99,10 @@ readers find the menu entries and buttons; they address the reader with "Sie".
 | Property / Property group / Local property | Eigenschaft / Eigenschaftsgruppe / Lokale Eigenschaft |
 | Select field / Text field / Float field | Auswahlfeld / Textfeld / Dezimalfeld |
 | Criterion / Criteria | Kriterium / Kriterien |
-| Shipping method | Lieferart |
-| Payment method | Zahlungsweise |
+| Shipping method | Versandart |
+| Payment method | Zahlungsart |
 | Delivery time | Lieferzeit |
-| Tax / Product taxes / Customer tax(es) | Mehrwertsteuer / MwSt. Produkt / Kunden-Mehrwertsteuer (menu: MwSt. Kunden) |
+| Product tax(es) / Customer tax(es) | Produktsteuer(n) / Kundensteuer(n) |
 | Price calculator / Price includes tax / Price excludes tax | Preiskalkulator / Preis brutto / Preis netto |
 | SKU | Artikelnummer |
 | Stock | Lagerdaten |
@@ -112,16 +112,22 @@ readers find the menu entries and buttons; they address the reader with "Sie".
 | Portlet / Slot / Blocked parent slots | Portlet / Slot / Geblockte Slots |
 | Accessories / Related products | Zubehör / Zugehörige Produkte |
 | Discount / Voucher / Voucher group | Rabatt / Gutschein / Gutscheingruppe |
-| Featured (products) | Herausgestellt (Herausgestellte Produkte) |
+| Featured products | Herausgestellte Produkte |
 | Topseller | Topseller |
 | Rating mails / Review | Bewertungsmails / Bewertung |
 | Cart / Order / Customer | Warenkorb / Bestellung / Kunde |
-| Preferences | Einstellungen |
-| Utils / Environment / Miscellaneous | Werkzeuge / Umgebung / Verschiedenes |
+| Shop settings (Preferences) | Shop-Einstellungen |
+| Utils / Environment / Tools (Miscellaneous) | Werkzeuge / Umgebung / Werkzeuge |
 | Checkout | Kasse (tab in the preferences: Zur Kasse) |
 | Overview / See also | Überblick / Siehe auch |
 | Save / Cancel (the save pill at the bottom of the screen) | Speichern / Abbrechen |
 | Data tab (heading of a tab's section) | Tab Daten |
+| Created / Modified / Status changed | Erstellt am / Geändert am / Status geändert am |
+| Total (money) / Quantity, count | Summe / Anzahl |
+| Type / Email / Anonymous | Typ / E-Mail / Anonym |
+| Delete (the object is gone) / Remove (only an assignment) | Löschen / Entfernen |
+| Add → "X has been added." / Save → "X has been saved." | hinzufügen → „X wurde hinzugefügt.“ / Speichern → „X wurde gespeichert.“ |
+| View in shop | Im Shop ansehen |
 
 The terms in `glossary.rst` stay English in the German glossary (only their definitions are translated), because
 `:term:` links resolve the term's text; a German paragraph links with its own label, e.g.

@@ -11,7 +11,7 @@
                 <div class="card shadow mb-3">
                     <div class="card-header bg-primary-subtle p-2">
                         <h6 class="card-title mb-0">
-                            <i class="bi bi-funnel me-1"></i>{% trans "Filter" %}
+                            <i class="bi bi-funnel me-1"></i>{% translate "Filter" context "manage" %}
                         </h6>
                     </div>
                     <div class="card-body py-2">
@@ -20,10 +20,10 @@
                             {% include "manage/products/_filter_fields.html" %}
                             <div class="btn-group d-flex mt-2">
                                 <button type="submit" class="btn btn-primary btn-sm">
-                                    <i class="bi bi-search me-1"></i>{% trans "Search" %}
+                                    <i class="bi bi-search me-1"></i>{% translate "Search" context "manage" %}
                                 </button>
                                 <a href="{% url 'lfs_reset_product_filters_list' %}" class="btn btn-outline-secondary btn-sm">
-                                    <i class="bi bi-arrow-clockwise me-1"></i>{% trans "Reset" %}
+                                    <i class="bi bi-arrow-clockwise me-1"></i>{% translate "Reset" context "manage" %}
                                 </a>
                             </div>
                         </form>
@@ -39,7 +39,7 @@
                             <div class="d-flex justify-content-between align-items-center">
                                 <h2 class="h4 mb-0">
                                     <i class="bi bi-box me-2"></i>
-                                    {% trans 'Products' %}
+                                    {% translate 'Products' context "manage" %}
                                 </h2>
                                 {% include "manage/snippets/list_count.html" with count=products_page.paginator.count %}
                             </div>
@@ -49,15 +49,15 @@
                                 <table class="table table-striped table-hover mb-0">
                                     <thead>
                                         <tr>
-                                            <th>{% trans "Image" %}</th>
-                                            <th>{% trans "Name" %}</th>
-                                            <th>{% trans "SKU" %}</th>
-                                            <th>{% trans "Type" %}</th>
-                                            <th>{% trans "Categories" %}</th>
-                                            <th>{% trans "Price" %}</th>
-                                            <th>{% trans "Stock" %}</th>
-                                            <th>{% trans "Status" %}</th>
-                                            <th class="text-center">{% trans "Actions" %}</th>
+                                            <th>{% translate "Image" context "manage" %}</th>
+                                            <th>{% translate "Name" context "manage" %}</th>
+                                            <th>{% translate "SKU" context "manage" %}</th>
+                                            <th>{% translate "Type" context "manage" %}</th>
+                                            <th>{% translate "Categories" context "manage" %}</th>
+                                            <th>{% translate "Price" context "manage" %}</th>
+                                            <th>{% translate "Stock" context "manage" %}</th>
+                                            <th>{% translate "Status" context "manage" %}</th>
+                                            <th class="text-center">{% translate "Actions" context "manage" %}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -73,14 +73,14 @@
                     <div class="card">
                         <div class="card-body text-center py-5">
                             <i class="bi bi-box-seam display-1 text-muted"></i>
-                            <h4 class="mt-3">{% trans "No products found" %}</h4>
-                            <p class="text-muted">{% trans "No products match your current filter criteria." %}</p>
+                            <h4 class="mt-3">{% translate "No products found" context "manage" %}</h4>
+                            <p class="text-muted">{% translate "No products match your current filter criteria." context "manage" %}</p>
                             <div class="d-flex gap-2 justify-content-center">
                                 <a href="{% url 'lfs_reset_product_filters_list' %}" class="btn btn-outline-primary">
-                                    <i class="bi bi-arrow-clockwise me-1"></i>{% trans "Reset Filters" %}
+                                    <i class="bi bi-arrow-clockwise me-1"></i>{% translate "Reset Filters" context "manage" %}
                                 </a>
                                 <a href="{% url 'lfs_manage_add_product' %}" class="btn btn-primary">
-                                    <i class="bi bi-plus-circle me-1"></i>{% trans "Add Product" %}
+                                    <i class="bi bi-plus-circle me-1"></i>{% translate "Add Product" context "manage" %}
                                 </a>
                             </div>
                         </div>

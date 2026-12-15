@@ -11,9 +11,9 @@
                 <table class="table align-middle">
                     <thead>
                         <tr>
-                            <th scope="col" width="40"><span class="visually-hidden">{% trans 'Position' %}</span></th>
-                            <th scope="col">{% trans 'Title' %}</th>
-                            <th scope="col" class="text-end"><span class="visually-hidden">{% trans 'Actions' %}</span></th>
+                            <th scope="col" width="40"><span class="visually-hidden">{% translate 'Position' context "manage" %}</span></th>
+                            <th scope="col">{% translate 'Title' context "manage" %}</th>
+                            <th scope="col" class="text-end"><span class="visually-hidden">{% translate 'Actions' context "manage" %}</span></th>
                         </tr>
                     </thead>
                     <tbody data-sortable-items>
@@ -21,7 +21,7 @@
                             <tr data-item>
                                 <td>{% include "manage/snippets/sortable_item_handle.html" with id=file.id %}</td>
                                 <td>
-                                    <input type="text" name="title-{{ file.id }}" value="{{ file.title }}" class="form-control" aria-label="{% trans 'Title' %}" />
+                                    <input type="text" name="title-{{ file.id }}" value="{{ file.title }}" class="form-control" aria-label="{% translate 'Title' context "manage" %}" />
                                 </td>
                                 <td class="text-end text-nowrap">{% include "manage/snippets/sortable_item_remove.html" %}</td>
                             </tr>
@@ -35,14 +35,14 @@
         </form>
     {% else %}
         <div class="alert alert-info">
-            <i class="bi bi-info-circle me-2"></i> {% trans 'There are no files' %}
+            <i class="bi bi-info-circle me-2"></i> {% translate 'There are no files' context "manage" %}
         </div>
     {% endif %}
 </div>
 
 <hr class="my-4">
 
-<h3 class="h5 mb-3">{% trans 'Add files' %}</h3>
+<h3 class="h5 mb-3">{% translate 'Add files' context "manage" %}</h3>
 
 <div id="file-upload-section">
     <form id="file_upload" method="POST" enctype="multipart/form-data">
@@ -52,7 +52,7 @@
         </div>
         <button class="btn btn-primary" type="submit">
             <i class="bi bi-upload me-1"></i>
-            {% trans 'Upload files' %}
+            {% translate 'Upload files' context "manage" %}
         </button>
     </form>
 </div>

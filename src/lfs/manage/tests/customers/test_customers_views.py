@@ -223,7 +223,7 @@ class TestCustomer:
 
         assert response.context["cart_price"] == 40.0
         content = response.content.decode()
-        assert "Cart Value" in content and "Total Price" not in content
+        assert "Cart total" in content and "Total Price" not in content
 
     def test_the_sidebar_shows_the_newest_customer_first_by_default(self, manager):
         old = customer("Old")

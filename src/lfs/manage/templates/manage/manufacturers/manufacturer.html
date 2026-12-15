@@ -8,12 +8,12 @@
         <div class="row">
             <aside class="col-12 col-md-3 bg-body border-end p-4 pt-3 scrollable-content">
                 <div class="padding-bottom-100">
-                    <div class="mb-3 fw-semibold">{% trans "Manufacturers" %}</div>
+                    <div class="mb-3 fw-semibold">{% translate "Manufacturers" context "manage" %}</div>
                     <div class="input-group mb-3">
                         <span class="input-group-text bg-body"><i class="bi bi-search"></i></span>
                         <input type="search" 
                             class="form-control" 
-                            placeholder="{% trans 'Search' %}" 
+                            placeholder="{% translate 'Search' context "manage" %}" 
                             name="q"
                             value="{{ search_query }}"
                             hx-get="{{ request.path }}"
@@ -22,7 +22,7 @@
                             hx-trigger="input changed delay:300ms, keyup[key=='Escape'] delay:100ms"
                             hx-include="this"
                             hx-push-url="true"
-                            aria-label="{% trans 'Search manufacturers' %}">
+                            aria-label="{% translate 'Search manufacturers' context "manage" %}">
                     </div>
                     <div class="list-group" id="manufacturers-list">
                         {% for mfr in manufacturers %}
@@ -40,7 +40,7 @@
                     <div class="d-flex justify-content-between fw-semibold">
                         <nav aria-label="Breadcrumb" class="me-2">
                             <ol class="breadcrumb mb-0 small">
-                                <li class="breadcrumb-item">{% translate "Manufacturers" %}</li>
+                                <li class="breadcrumb-item">{% translate "Manufacturers" context "manage" %}</li>
                                 <li class="breadcrumb-item active" aria-current="page">{{ manufacturer.name }}</li>
                             </ol>
                         </nav>                                
@@ -51,7 +51,7 @@
                                 hx-trigger="click" 
                                 hx-swap="innerHTML">
                                 <i class="bi bi-plus-circle-fill"></i>
-                                {% trans 'Add Manufacturer' %}
+                                {% translate 'Add Manufacturer' context "manage" %}
                             </button>
 
                             <button class="btn btn-sm btn-outline-danger me-2"
@@ -60,14 +60,14 @@
                                 hx-trigger="click"
                                 hx-swap="innerHTML">
                                 <i class="bi bi-trash"></i>
-                                {% trans 'Delete Manufacturer' %}
+                                {% translate 'Delete Manufacturer' context "manage" %}
                             </button>
 
                             <a class="btn btn-sm btn-outline-secondary"
                                 href="{% url 'lfs_manufacturer_by_id' manufacturer.id %}" target="_blank" rel="noopener">
                                 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
                                 {% translate "View in shop" context "manage" %}
-                                <span class="visually-hidden">({% trans 'opens in a new tab' %})</span>
+                                <span class="visually-hidden">({% translate 'opens in a new tab' context "manage" %})</span>
                             </a>
                         </div>
                     </div>
