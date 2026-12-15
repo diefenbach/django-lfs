@@ -16,8 +16,8 @@
             <dt class="col-sm-4">{% translate "ID" context "manage" %}:</dt>
             <dd class="col-sm-8">#{{ review.id }}</dd>
             
-            <dt class="col-sm-4">{% translate "User" context "manage" %}:</dt>
-            <dd class="col-sm-8">{{ review.user_name|default:_("Anonymous") }}</dd>
+            <dt class="col-sm-4">{% translate "Customer" context "manage" %}:</dt>
+            <dd class="col-sm-8">{% translate "Anonymous" context "manage" as anonymous %}{{ review.user_name|default:anonymous }}</dd>
             
             <dt class="col-sm-4">{% translate "Product" context "manage" %}:</dt>
             <dd class="col-sm-8">

@@ -376,6 +376,6 @@ class ChangeOrderStateView(PermissionRequiredMixin, View):
 
             lfs.core.signals.order_state_changed.send(sender=order, order=order, request=request, old_state=old_state)
 
-            messages.success(request, pgettext_lazy("manage", "Order state has been changed"))
+            messages.success(request, pgettext_lazy("manage", "Order state has been changed."))
 
         return HttpResponseRedirect(reverse("lfs_manage_order", kwargs={"order_id": order_id}))

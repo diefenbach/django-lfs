@@ -100,7 +100,7 @@
                                             </th>
                                             <th>
                                                 <a href="{% url 'lfs_set_customer_ordering' 'lastname' %}" class="text-decoration-none">
-                                                    {% translate "Name" context "manage" %}
+                                                    {% translate "Customer" context "manage" %}
                                                     {% if ordering == 'lastname' %}
                                                         <i class="bi {% if ordering_order == '-' %}bi-sort-down{% else %}bi-sort-up{% endif %}"></i>
                                                     {% endif %}
@@ -115,7 +115,7 @@
                                                 </a>
                                             </th>
                                             <th>{% translate "Orders" context "manage" %}</th>
-                                            <th>{% translate "Cart Value" context "manage" %}</th>
+                                            <th>{% translate "Cart total" context "manage" %}</th>
                                             <th>
                                                 <a href="{% url 'lfs_set_customer_ordering' 'date_joined' %}" class="text-decoration-none">
                                                     {% translate "Date Joined" context "manage" %}

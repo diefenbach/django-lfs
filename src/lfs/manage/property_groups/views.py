@@ -370,7 +370,7 @@ class PropertyGroupCreateView(HtmxRedirectMixin, SuccessMessageMixin, Permission
     form_class = PropertyGroupForm
     template_name = "manage/property_groups/add_property_group.html"
     permission_required = "core.manage_shop"
-    success_message = pgettext_lazy("manage", "Property group has been created.")
+    success_message = pgettext_lazy("manage", "Property group has been added.")
 
     def get_success_url(self):
         return reverse("lfs_manage_property_group", kwargs={"id": self.object.id})

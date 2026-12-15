@@ -191,7 +191,7 @@ class ApplyReviewFiltersView(PermissionRequiredMixin, FormView):
             del review_filters["active"]
 
         self.request.session["review-filters"] = review_filters
-        messages.success(self.request, pgettext_lazy("manage", "Review filters have been applied"))
+        messages.success(self.request, pgettext_lazy("manage", "Review filters have been applied."))
 
         return self.get_success_response()
 
@@ -323,7 +323,7 @@ class SetReviewStateView(PermissionRequiredMixin, FormView):
             review = Review.objects.get(pk=review_id)
             review.active = int(form.cleaned_data["active"])
             review.save()
-            messages.success(self.request, pgettext_lazy("manage", "Review state has been updated"))
+            messages.success(self.request, pgettext_lazy("manage", "Review state has been updated."))
         except Review.DoesNotExist:
             messages.error(self.request, pgettext_lazy("manage", "Review not found"))
 

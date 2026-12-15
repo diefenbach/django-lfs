@@ -201,7 +201,7 @@ class PropertyCreateView(HtmxRedirectMixin, SuccessMessageMixin, PermissionRequi
     form_class = PropertyAddForm
     template_name = "manage/properties/add_property.html"
     permission_required = "core.manage_shop"
-    success_message = pgettext_lazy("manage", "Property has been created.")
+    success_message = pgettext_lazy("manage", "Property has been added.")
 
     def get_success_url(self):
         return reverse("lfs_manage_property", kwargs={"id": self.object.id})
@@ -326,7 +326,7 @@ def _save_options(prop: Property, data: QueryDict) -> None:
     if len(new_names) != len(new_prices):
         raise OptionsError(pgettext_lazy("manage", "Unknown option."))
     if removed and not data.get("confirmed"):
-        raise OptionsError(pgettext_lazy("manage", "Removing options must be confirmed. Nothing has been saved."))
+        raise OptionsError(pgettext_lazy("manage", "Deleting options must be confirmed. Nothing has been saved."))
     for option_id, option in options.items():
         if option_id in removed:
             option.delete()

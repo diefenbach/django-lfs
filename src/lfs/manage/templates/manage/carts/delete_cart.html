@@ -16,7 +16,7 @@
             <dt class="col-sm-4">{% translate "ID" context "manage" %}:</dt>
             <dd class="col-sm-8">#{{ cart.id }}</dd>
             
-            <dt class="col-sm-4">{% translate "User" context "manage" %}:</dt>
+            <dt class="col-sm-4">{% translate "Customer" context "manage" %}:</dt>
             <dd class="col-sm-8">
                 {% if cart.user %}
                     {{ cart.user.get_full_name|default:cart.user.username }}

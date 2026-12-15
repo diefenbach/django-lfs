@@ -70,7 +70,7 @@ DIALOGS = {
         lambda: {"name": "Shoes", "slug": "shoes"},
         "lfs_manage_category",
         "id",
-        "Category has been created.",
+        "Category has been added.",
     ),
     "sub category": Dialog(
         "lfs_manage_add_category",
@@ -79,7 +79,7 @@ DIALOGS = {
         lambda: {"name": "Shoes", "slug": "shoes"},
         "lfs_manage_category",
         "id",
-        "Category has been created.",
+        "Category has been added.",
         a_parent_category,
     ),
     "customer tax": Dialog(
@@ -89,7 +89,7 @@ DIALOGS = {
         lambda: {"rate": "7"},
         "lfs_manage_customer_tax",
         "id",
-        "Customer tax has been created.",
+        "Customer tax has been added.",
     ),
     "delivery time": Dialog(
         "lfs_manage_add_delivery_time",
@@ -107,7 +107,7 @@ DIALOGS = {
         lambda: {"name": "Spring", "value": "5", "type": str(DISCOUNT_TYPE_ABSOLUTE)},
         "lfs_manage_discount",
         "id",
-        "Discount has been created.",
+        "Discount has been added.",
     ),
     "manufacturer": Dialog(
         "lfs_manage_add_manufacturer",
@@ -116,7 +116,7 @@ DIALOGS = {
         lambda: {"name": "Acme", "slug": "acme"},
         "lfs_manage_manufacturer",
         "id",
-        "Manufacturer has been created.",
+        "Manufacturer has been added.",
     ),
     "page": Dialog(
         "lfs_add_page",
@@ -125,7 +125,7 @@ DIALOGS = {
         lambda: {"title": "Imprint", "slug": "imprint"},
         "lfs_manage_page",
         "id",
-        "Page has been created.",
+        "Page has been added.",
     ),
     "payment method": Dialog(
         "lfs_manage_add_payment_method",
@@ -134,7 +134,7 @@ DIALOGS = {
         lambda: {"name": "Invoice"},
         "lfs_manage_payment_method",
         "id",
-        "Payment method has been created.",
+        "Payment method has been added.",
     ),
     "product tax": Dialog(
         "lfs_manage_add_tax",
@@ -152,7 +152,7 @@ DIALOGS = {
         lambda: {"name": "Size"},
         "lfs_manage_property",
         "id",
-        "Property has been created.",
+        "Property has been added.",
     ),
     "property group": Dialog(
         "lfs_manage_add_property_group",
@@ -161,7 +161,7 @@ DIALOGS = {
         lambda: {"name": "Lamps"},
         "lfs_manage_property_group",
         "id",
-        "Property group has been created.",
+        "Property group has been added.",
     ),
     "shipping method": Dialog(
         "lfs_manage_add_shipping_method",
@@ -170,7 +170,7 @@ DIALOGS = {
         lambda: {"name": "Courier"},
         "lfs_manage_shipping_method",
         "id",
-        "Shipping method has been created.",
+        "Shipping method has been added.",
     ),
     "static block": Dialog(
         "lfs_manage_add_static_block",
@@ -179,7 +179,7 @@ DIALOGS = {
         lambda: {"name": "Footer"},
         "lfs_manage_static_block",
         "id",
-        "Static block has been created.",
+        "Static block has been added.",
     ),
     "voucher group": Dialog(
         "lfs_manage_add_voucher_group",
@@ -188,7 +188,7 @@ DIALOGS = {
         lambda: {"name": "Easter"},
         "lfs_manage_voucher_group",
         "id",
-        "Voucher group has been created.",
+        "Voucher group has been added.",
     ),
 }
 

@@ -41,7 +41,7 @@ def test_manager_adds_first_property_after_a_wrong_name(manager_page: Page, shop
     dialog.get_by_role("button", name="Add Property").click()
 
     expect(manager_page).to_have_url(re.compile(r"/manage/property/\d+/data$"))
-    expect(manager_page.get_by_text("Property has been created.")).to_be_visible()
+    expect(manager_page.get_by_text("Property has been added.")).to_be_visible()
     size = Property.objects.get(name="Size")
     assert manager_page.url.endswith(f"/manage/property/{size.id}/data")
 

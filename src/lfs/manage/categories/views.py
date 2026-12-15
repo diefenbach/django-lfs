@@ -323,7 +323,7 @@ class CategoryCreateView(HtmxRedirectMixin, SuccessMessageMixin, PermissionRequi
     form_class = CategoryAddForm
     template_name = "manage/categories/add_category.html"
     permission_required = "core.manage_shop"
-    success_message = pgettext_lazy("manage", "Category has been created.")
+    success_message = pgettext_lazy("manage", "Category has been added.")
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)

@@ -11,7 +11,7 @@
            <div>
                <strong>{% translate "Review" context "manage" %} #{{ r.id }}</strong><br>
                <small class="{% if review.id == r.id %}text-white-50{% else %}text-muted{% endif %}">
-                   {{ r.user_name|default:_("Anonymous") }}
+                   {% translate "Anonymous" context "manage" as anonymous %}{{ r.user_name|default:anonymous }}
                </small>
            </div>
            <div class="text-end">

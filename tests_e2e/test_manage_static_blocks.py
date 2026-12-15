@@ -100,7 +100,7 @@ def test_manager_deletes_several_files(manager_page: Page, static_block_with_fil
     expect(dialog).to_contain_text("Saving deletes the 2 files marked")
     dialog.get_by_role("button", name="Save and remove").click()
 
-    expect(manager_page.get_by_text("Files have been updated successfully.")).to_be_visible()
+    expect(manager_page.get_by_text("Files have been saved.")).to_be_visible()
     expect(files).to_have_count(1)
     assert file_titles(static_block_with_files) == ["File 2"]
 

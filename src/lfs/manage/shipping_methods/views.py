@@ -207,7 +207,7 @@ class ShippingMethodCreateView(HtmxRedirectMixin, PermissionRequiredMixin, Creat
         """Saves shipping method and redirects."""
         shipping_method = form.save()
 
-        messages.success(self.request, pgettext_lazy("manage", "Shipping method has been created."))
+        messages.success(self.request, pgettext_lazy("manage", "Shipping method has been added."))
         return HttpResponseRedirect(reverse("lfs_manage_shipping_method", kwargs={"id": shipping_method.id}))
 
     def get_success_url(self):

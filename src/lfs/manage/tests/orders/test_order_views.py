@@ -258,7 +258,7 @@ class TestState:
         jane.refresh_from_db()
         assert jane.state == CANCELED and jane.state_modified > at(1)
         assert response["Location"] == reverse("lfs_manage_order", kwargs={"order_id": jane.id})
-        assert messages_of(response) == ["Order state has been changed"]
+        assert messages_of(response) == ["Order state has been changed."]
         assert mail.outbox == []
 
     @pytest.mark.parametrize("state", [PAID, SENT])

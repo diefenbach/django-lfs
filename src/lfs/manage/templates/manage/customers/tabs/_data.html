@@ -13,7 +13,7 @@
                     <dt class="col-sm-4">{% translate "Customer ID" context "manage" %}:</dt>
                     <dd class="col-sm-8">{{ customer.id }}</dd>
                     
-                    <dt class="col-sm-4">{% translate "User" context "manage" %}:</dt>
+                    <dt class="col-sm-4">{% translate "User account" context "manage" %}:</dt>
                     <dd class="col-sm-8">
                         {% if customer.user %}
                             <a href="{% url 'admin:auth_user_change' customer.user.id %}">{{ customer.user.username }}</a>
@@ -26,7 +26,7 @@
                     <dt class="col-sm-4">{% translate "Session" context "manage" %}:</dt>
                     <dd class="col-sm-8">{{ customer.session|default:"-" }}</dd>
                     
-                    <dt class="col-sm-4">{% translate "Creation Date" context "manage" %}:</dt>
+                    <dt class="col-sm-4">{% translate "Created" context "manage" %}:</dt>
                     <dd class="col-sm-8">
                         {% if customer.user %}
                             {{ customer.user.date_joined|date:"DATETIME_FORMAT" }}
@@ -95,7 +95,7 @@
                     <dt class="col-sm-4">{% translate "Items" context "manage" %}:</dt>
                     <dd class="col-sm-8">{{ cart.get_amount_of_items }}</dd>
                     
-                    <dt class="col-sm-4">{% translate "Cart Value" context "manage" %}:</dt>
+                    <dt class="col-sm-4">{% translate "Cart total" context "manage" %}:</dt>
                     <dd class="col-sm-8">
                         {% if cart_price %}
                             {{ cart_price|currency }}
@@ -126,9 +126,9 @@
                         <thead>
                             <tr>
                                 <th>{% translate "Order number" context "manage" %}</th>
-                                <th>{% translate "Date" context "manage" %}</th>
+                                <th>{% translate "Created" context "manage" %}</th>
                                 <th>{% translate "State" context "manage" %}</th>
-                                <th>{% translate "Price" context "manage" %}</th>
+                                <th>{% translate "Total" context "manage" %}</th>
                                 <th>{% translate "Actions" context "manage" %}</th>
                             </tr>
                         </thead>

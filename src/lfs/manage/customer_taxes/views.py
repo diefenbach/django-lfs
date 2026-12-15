@@ -175,7 +175,7 @@ class CustomerTaxCreateView(HtmxRedirectMixin, PermissionRequiredMixin, CreateVi
         """Saves customer tax and redirects."""
         customer_tax = form.save()
 
-        messages.success(self.request, pgettext_lazy("manage", "Customer tax has been created."))
+        messages.success(self.request, pgettext_lazy("manage", "Customer tax has been added."))
         return HttpResponseRedirect(reverse("lfs_manage_customer_tax", kwargs={"id": customer_tax.id}))
 
     def get_success_url(self):

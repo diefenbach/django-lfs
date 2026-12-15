@@ -167,7 +167,7 @@ class StaticBlockFilesView(PermissionRequiredMixin, StaticBlockTabMixin, FormVie
     def _handle_file_update(self, request: HttpRequest) -> HttpResponse:
         """Deletes the marked files (once confirmed) and saves the titles and the order of the others."""
         if save_sorted_items(self.get_static_block().files.all(), request.POST, {"title": 100}):
-            messages.success(self.request, pgettext_lazy("manage", "Files have been updated successfully."))
+            messages.success(self.request, pgettext_lazy("manage", "Files have been saved."))
         else:
             messages.error(
                 self.request, pgettext_lazy("manage", "Deleting files must be confirmed. Nothing has been saved.")
@@ -200,7 +200,7 @@ class StaticBlockCreateView(HtmxRedirectMixin, SuccessMessageMixin, PermissionRe
     fields = ["name"]
     template_name = "manage/static_blocks/add_static_block.html"
     permission_required = "core.manage_shop"
-    success_message = pgettext_lazy("manage", "Static block has been created.")
+    success_message = pgettext_lazy("manage", "Static block has been added.")
 
     def get_success_url(self):
         return reverse("lfs_manage_static_block", kwargs={"id": self.object.id})

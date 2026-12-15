@@ -207,7 +207,7 @@ class PageCreateView(HtmxRedirectMixin, SuccessMessageMixin, PermissionRequiredM
     form_class = PageAddForm
     template_name = "manage/pages/add_page.html"
     permission_required = "core.manage_shop"
-    success_message = pgettext_lazy("manage", "Page has been created.")
+    success_message = pgettext_lazy("manage", "Page has been added.")
 
     def get_success_url(self):
         return reverse("lfs_manage_page", kwargs={"id": self.object.id})

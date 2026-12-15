@@ -590,7 +590,7 @@ class ProductImagesView(PermissionRequiredMixin, ProductTabMixin, TemplateView):
             product.active_images = bool(request.POST.get("active_images"))
             product.save()
             product_changed.send(product, request=request)
-            messages.success(self.request, pgettext_lazy("manage", "Active images has been updated."))
+            messages.success(self.request, pgettext_lazy("manage", "Images have been saved."))
             return self.get(request, *args, **kwargs)
 
         if request.FILES.getlist("files[]"):
@@ -610,7 +610,7 @@ class ProductImagesView(PermissionRequiredMixin, ProductTabMixin, TemplateView):
         if request.POST.get("action") == "update":
             if manage_utils.save_sorted_items(product.images.all(), request.POST, {"title": 100, "alt": 255}):
                 product_changed.send(product, request=request)
-                messages.success(self.request, pgettext_lazy("manage", "Images have been updated."))
+                messages.success(self.request, pgettext_lazy("manage", "Images have been saved."))
             else:
                 messages.error(
                     self.request, pgettext_lazy("manage", "Deleting files must be confirmed. Nothing has been saved.")
@@ -645,7 +645,7 @@ class ProductAttachmentsView(PermissionRequiredMixin, ProductTabMixin, TemplateV
             attachments = product.attachments.all()
             if manage_utils.save_sorted_items(attachments, request.POST, {"title": 50, "description": None}):
                 product_changed.send(product, request=request)
-                messages.success(self.request, pgettext_lazy("manage", "Attachment has been updated."))
+                messages.success(self.request, pgettext_lazy("manage", "Attachments have been saved."))
             else:
                 messages.error(
                     self.request, pgettext_lazy("manage", "Deleting files must be confirmed. Nothing has been saved.")
@@ -820,7 +820,7 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
                         pg.products.remove(product.pk)
                         product_removed_property_group.send(sender=pg, product=product)
             update_product_cache(product)
-            messages.success(self.request, pgettext_lazy("manage", "Property groups have been updated."))
+            messages.success(self.request, pgettext_lazy("manage", "Property groups have been saved."))
             return self.get(request, *args, **kwargs)
 
         if action == "preview_variants":
@@ -1257,7 +1257,7 @@ class ProductAccessoriesView(ProductListTabView):
     title = pgettext_lazy("manage", "Accessories")
     icon = "bi-check-circle"
     help = pgettext_lazy("manage", "Accessories are products that can be purchased together with this product.")
-    updated = pgettext_lazy("manage", "Accessories have been updated.")
+    updated = pgettext_lazy("manage", "Accessories have been saved.")
     quantities = True
 
     def listed(self, product: Product) -> list[Product]:
@@ -1285,7 +1285,7 @@ class ProductRelatedProductsView(ProductListTabView):
     title = pgettext_lazy("manage", "Related Products")
     icon = "bi-link"
     help = pgettext_lazy("manage", "Related products are shown to customers who view this product.")
-    updated = pgettext_lazy("manage", "Related products have been updated.")
+    updated = pgettext_lazy("manage", "Related products have been saved.")
     unordered = True
 
     def listed(self, product: Product) -> list[Product]:
@@ -1600,7 +1600,7 @@ class ProductPropertiesView(PermissionRequiredMixin, ProductTabMixin, TemplateVi
                 self._save_values(request, product, {group.id for group in wanted})
 
         update_product_cache(product)
-        messages.success(request, pgettext_lazy("manage", "Properties have been updated."))
+        messages.success(request, pgettext_lazy("manage", "Properties have been saved."))
         return HttpResponseRedirect(tab_url)
 
     def _save_values(self, request: HttpRequest, product: Product, group_ids: Set[int]) -> None:

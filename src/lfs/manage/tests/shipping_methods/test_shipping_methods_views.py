@@ -66,7 +66,7 @@ class TestAddShippingMethod:
 
         courier = ShippingMethod.objects.get(name="Courier")
         assert response["Location"] == url("lfs_manage_shipping_method", courier)
-        assert messages_of(response) == ["Shipping method has been created."]
+        assert messages_of(response) == ["Shipping method has been added."]
 
     def test_requires_a_name(self, manager):
         response = manager.post(reverse("lfs_manage_add_shipping_method"), {"name": ""})

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LFS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 21:42+0100\n"
+"POT-Creation-Date: 2026-12-15 21:35+0100\n"
 "PO-Revision-Date: 2009-02-22 07:20+0100\n"
 "Last-Translator: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
 "Language-Team: Kai Diefenbach <kai.diefenbach@iqpp.de>\n"
@@ -88,7 +88,7 @@ msgstr "Session"
 
 #: cart/models.py:75 cart/models.py:336 catalog/models.py:671
 msgid "Creation date"
-msgstr "Erstellungsdatum"
+msgstr "Erstellt am"
 
 #: cart/models.py:76 cart/models.py:337 catalog/models.py:672
 msgid "Modification date"
@@ -535,7 +535,7 @@ msgstr "Hersteller"
 
 #: catalog/models.py:774
 msgid "Type of quantity field"
-msgstr "Art des Anzahlfelds"
+msgstr "Typ des Anzahlfelds"
 
 #: catalog/models.py:2267
 msgid "Accessory"
@@ -1467,8 +1467,8 @@ msgstr "SEO Daten wurden gespeichert."
 
 #: manage/categories/views.py:326
 msgctxt "manage"
-msgid "Category has been created."
-msgstr "Kategorie wurde angelegt."
+msgid "Category has been added."
+msgstr "Kategorie wurde hinzugefügt."
 
 #: manage/categories/views.py:391
 msgctxt "manage"
@@ -1494,8 +1494,8 @@ msgstr "Kriterien wurden gespeichert."
 
 #: manage/customer_taxes/views.py:178
 msgctxt "manage"
-msgid "Customer tax has been created."
-msgstr "Kunden-Mehrwertsteuer wurde angelegt."
+msgid "Customer tax has been added."
+msgstr "Kundensteuer wurde hinzugefügt."
 
 #: manage/customer_taxes/views.py:204
 msgctxt "manage"
@@ -1505,7 +1505,6 @@ msgstr "Kundensteuer wurde gelöscht."
 #: manage/customers/forms.py:9 manage/products/forms.py:51
 #: manage/reviews/forms.py:9
 #: manage/templates/manage/categories/delete_category.html:19
-#: manage/templates/manage/customers/customer_list.html:103
 #: manage/templates/manage/delivery_times/delete_delivery_time.html:19
 #: manage/templates/manage/discounts/delete_discount.html:19
 #: manage/templates/manage/manufacturers/delete_manufacturer.html:19
@@ -1523,7 +1522,6 @@ msgstr "Kundensteuer wurde gelöscht."
 #: manage/templates/manage/property_groups/delete_property_group.html:19
 #: manage/templates/manage/property_groups/tabs/_properties.html:68
 #: manage/templates/manage/property_groups/tabs/_properties.html:107
-#: manage/templates/manage/review_mails/_main.html:18
 #: manage/templates/manage/shipping_methods/delete_shipping_method.html:19
 #: manage/templates/manage/shop/tabs/_new_unit_row.html:13
 #: manage/templates/manage/shop/tabs/_units.html:24
@@ -1800,8 +1798,8 @@ msgstr "Ohne Produkte gilt der Rabatt für den ganzen Warenkorb."
 
 #: manage/discounts/views.py:236
 msgctxt "manage"
-msgid "Discount has been created."
-msgstr "Rabatt wurde angelegt."
+msgid "Discount has been added."
+msgstr "Rabatt wurde hinzugefügt."
 
 #: manage/discounts/views.py:265
 msgctxt "manage"
@@ -1879,19 +1877,15 @@ msgstr "Produkte dieses Herstellers"
 
 #: manage/manufacturers/views.py:274
 msgctxt "manage"
-msgid "Manufacturer has been created."
-msgstr "Hersteller wurde angelegt."
+msgid "Manufacturer has been added."
+msgstr "Hersteller wurde hinzugefügt."
 
 #: manage/manufacturers/views.py:298
 msgctxt "manage"
 msgid "Manufacturer has been deleted."
 msgstr "Hersteller wurde gelöscht."
 
-#: manage/models.py:20 manage/templates/manage/carts/cart.html:115
-#: manage/templates/manage/carts/delete_cart.html:19
-#: manage/templates/manage/customers/tabs/_data.html:16
-#: manage/templates/manage/reviews/delete_review.html:19
-#: manage/templates/manage/reviews/review_list.html:76
+#: manage/models.py:20
 msgctxt "manage"
 msgid "User"
 msgstr "Benutzer"
@@ -1984,8 +1978,8 @@ msgstr "Ungültiger Status ausgewählt."
 
 #: manage/orders/views.py:379
 msgctxt "manage"
-msgid "Order state has been changed"
-msgstr "Bestellstatus wurde geändert"
+msgid "Order state has been changed."
+msgstr "Bestellstatus wurde geändert."
 
 #: manage/pages/views.py:151
 msgctxt "manage"
@@ -1994,8 +1988,8 @@ msgstr "Seite wurde gespeichert."
 
 #: manage/pages/views.py:210
 msgctxt "manage"
-msgid "Page has been created."
-msgstr "Seite wurde angelegt."
+msgid "Page has been added."
+msgstr "Seite wurde hinzugefügt."
 
 #: manage/pages/views.py:245
 msgctxt "manage"
@@ -2014,8 +2008,8 @@ msgstr "Preise wurden gespeichert."
 
 #: manage/payment_methods/views.py:215
 msgctxt "manage"
-msgid "Payment method has been created."
-msgstr "Bezahlmethode wurde angelegt."
+msgid "Payment method has been added."
+msgstr "Zahlungsart wurde hinzugefügt."
 
 #: manage/payment_methods/views.py:241
 msgctxt "manage"
@@ -2147,7 +2141,7 @@ msgstr "Seite"
 #: manage/products/views.py:168
 msgctxt "manage"
 msgid "Product has been added."
-msgstr "Produkt wurde angelegt."
+msgstr "Produkt wurde hinzugefügt."
 
 #: manage/products/views.py:175 manage/templates/manage/actions/action.html:82
 #: manage/templates/manage/customer_taxes/customer_tax.html:59
@@ -2239,20 +2233,15 @@ msgctxt "manage"
 msgid "Categories have been saved."
 msgstr "Kategorien wurden gespeichert."
 
-#: manage/products/views.py:593
+#: manage/products/views.py:593 manage/products/views.py:613
 msgctxt "manage"
-msgid "Active images has been updated."
-msgstr "Bilderstatus wurden aktualisiert."
+msgid "Images have been saved."
+msgstr "Bilder wurden gespeichert."
 
 #: manage/products/views.py:607
 msgctxt "manage"
 msgid "Images have been added."
 msgstr "Bilder wurden hinzugefügt."
-
-#: manage/products/views.py:613
-msgctxt "manage"
-msgid "Images have been updated."
-msgstr "Bilder wurden aktualisiert."
 
 #: manage/products/views.py:616 manage/products/views.py:651
 #: manage/static_blocks/views.py:173
@@ -2264,17 +2253,17 @@ msgstr ""
 #: manage/products/views.py:641
 msgctxt "manage"
 msgid "Attachments have been added."
-msgstr "Anhang wurden hinzugefügt."
+msgstr "Anhänge wurden hinzugefügt."
 
 #: manage/products/views.py:648
 msgctxt "manage"
-msgid "Attachment has been updated."
-msgstr "Anhang wurde aktualisiert."
+msgid "Attachments have been saved."
+msgstr "Anhänge wurden gespeichert."
 
 #: manage/products/views.py:823
 msgctxt "manage"
-msgid "Property groups have been updated."
-msgstr "Eigenschaftsgruppen wurden aktualisiert."
+msgid "Property groups have been saved."
+msgstr "Eigenschaftsgruppen wurden gespeichert."
 
 #: manage/products/views.py:838
 msgctxt "manage"
@@ -2310,8 +2299,8 @@ msgstr ""
 
 #: manage/products/views.py:1260
 msgctxt "manage"
-msgid "Accessories have been updated."
-msgstr "Zubehör wurde aktualisiert."
+msgid "Accessories have been saved."
+msgstr "Zubehör wurde gespeichert."
 
 #: manage/products/views.py:1284
 msgctxt "manage"
@@ -2330,8 +2319,8 @@ msgstr "Ähnliche Produkte werden Kunden angezeigt, die dieses Produkt ansehen."
 
 #: manage/products/views.py:1288
 msgctxt "manage"
-msgid "Related products have been updated."
-msgstr "Zugehörige Produkte wurden aktualisiert."
+msgid "Related products have been saved."
+msgstr "Ähnliche Produkte wurden gespeichert."
 
 #: manage/products/views.py:1518
 msgctxt "manage"
@@ -2357,8 +2346,8 @@ msgstr ""
 
 #: manage/products/views.py:1603
 msgctxt "manage"
-msgid "Properties have been updated."
-msgstr "Eigenschaften wurden aktualisiert."
+msgid "Properties have been saved."
+msgstr "Eigenschaften wurden gespeichert."
 
 #: manage/products/views.py:1788
 msgctxt "manage"
@@ -2372,8 +2361,8 @@ msgstr "Eigenschaft wurde gespeichert."
 
 #: manage/properties/views.py:204
 msgctxt "manage"
-msgid "Property has been created."
-msgstr "Eigenschaft wurde angelegt."
+msgid "Property has been added."
+msgstr "Eigenschaft wurde hinzugefügt."
 
 #: manage/properties/views.py:243
 msgctxt "manage"
@@ -2392,7 +2381,7 @@ msgstr "Unbekannte Option."
 
 #: manage/properties/views.py:329
 msgctxt "manage"
-msgid "Removing options must be confirmed. Nothing has been saved."
+msgid "Deleting options must be confirmed. Nothing has been saved."
 msgstr ""
 "Das Löschen von Optionen muss bestätigt werden. Es wurde nichts gespeichert."
 
@@ -2428,8 +2417,8 @@ msgstr "Die Eigenschaften der Eigenschaftsgruppe wurden gespeichert."
 
 #: manage/property_groups/views.py:373
 msgctxt "manage"
-msgid "Property group has been created."
-msgstr "Eigenschaftsgruppe wurde angelegt."
+msgid "Property group has been added."
+msgstr "Eigenschaftsgruppe wurde hinzugefügt."
 
 #: manage/property_groups/views.py:407
 msgctxt "manage"
@@ -2513,14 +2502,16 @@ msgstr "Nein"
 #: manage/templates/manage/carts/_cart_rows.html:14
 #: manage/templates/manage/carts/cart.html:119
 #: manage/templates/manage/carts/delete_cart.html:24
+#: manage/templates/manage/reviews/_sidebar_rows.html:15
+#: manage/templates/manage/reviews/delete_review.html:20
 msgctxt "manage"
 msgid "Anonymous"
 msgstr "Anonym"
 
 #: manage/reviews/views.py:194
 msgctxt "manage"
-msgid "Review filters have been applied"
-msgstr "Bewertungsfilter wurden angewendet"
+msgid "Review filters have been applied."
+msgstr "Bewertungsfilter wurden angewendet."
 
 #: manage/reviews/views.py:200
 msgctxt "manage"
@@ -2539,8 +2530,8 @@ msgstr "Bewertung wurde gelöscht"
 
 #: manage/reviews/views.py:326
 msgctxt "manage"
-msgid "Review state has been updated"
-msgstr "Bewertungsstatus wurde aktualisiert"
+msgid "Review state has been updated."
+msgstr "Bewertungsstatus wurde aktualisiert."
 
 #: manage/reviews/views.py:328
 msgctxt "manage"
@@ -2559,8 +2550,8 @@ msgstr "Versandart wurde gespeichert."
 
 #: manage/shipping_methods/views.py:210
 msgctxt "manage"
-msgid "Shipping method has been created."
-msgstr "Lieferart wurde angelegt."
+msgid "Shipping method has been added."
+msgstr "Versandart wurde hinzugefügt."
 
 #: manage/shipping_methods/views.py:236
 msgctxt "manage"
@@ -2704,18 +2695,18 @@ msgstr "Dateien wurden hochgeladen."
 
 #: manage/static_blocks/views.py:170
 msgctxt "manage"
-msgid "Files have been updated successfully."
-msgstr "Dateien wurden aktualisiert."
+msgid "Files have been saved."
+msgstr "Dateien wurden gespeichert."
 
 #: manage/static_blocks/views.py:203
 msgctxt "manage"
-msgid "Static block has been created."
-msgstr "Statischer Block wurde angelegt."
+msgid "Static block has been added."
+msgstr "Statischer Block wurde hinzugefügt."
 
 #: manage/static_blocks/views.py:227
 msgctxt "manage"
 msgid "Static block has been deleted."
-msgstr "Statischer Block wurde hinzugefügt."
+msgstr "Statischer Block wurde gelöscht."
 
 #: manage/templates/manage/_back_to_product.html:6
 #, python-format
@@ -2760,7 +2751,9 @@ msgstr "Aktion löschen"
 #: manage/templates/manage/manufacturers/manufacturer.html:69
 #: manage/templates/manage/pages/page.html:76
 #: manage/templates/manage/product_taxes/tax.html:56
+#: manage/templates/manage/products/_product_rows.html:73
 #: manage/templates/manage/products/product.html:98
+#: manage/templates/manage/products/tabs/_variant_row.html:33
 #: manage/templates/manage/tools/tools.html:20
 msgctxt "manage"
 msgid "View in shop"
@@ -3015,18 +3008,28 @@ msgid "Product"
 msgstr "Produkt"
 
 #: manage/templates/manage/back_in_stock/back_in_stock_list.html:68
+#: manage/templates/manage/customers/customer_list.html:111
 #: manage/templates/manage/orders/order.html:167
+#: manage/templates/manage/review_mails/_main.html:19
 #: manage/templates/manage/review_mails/_main.html:98
 #: manage/templates/manage/review_mails/_main.html:136
+#: manage/templates/manage/reviews/tabs/_data.html:19
 msgctxt "manage"
-msgid "E-mail"
+msgid "Email"
 msgstr "E-Mail"
 
 #: manage/templates/manage/back_in_stock/back_in_stock_list.html:69
 #: manage/templates/manage/carts/delete_cart.html:34
+#: manage/templates/manage/customers/tabs/_data.html:29
+#: manage/templates/manage/customers/tabs/_data.html:129
 #: manage/templates/manage/dashboard/tiles/latest_orders.html:13
+#: manage/templates/manage/dashboard/tiles/latest_reviews.html:12
+#: manage/templates/manage/orders/order.html:163
 #: manage/templates/manage/orders/order_list.html:112
+#: manage/templates/manage/review_mails/_main.html:20
+#: manage/templates/manage/review_mails/_main.html:96
 #: manage/templates/manage/reviews/review_list.html:101
+#: manage/templates/manage/reviews/tabs/_data.html:60
 msgctxt "manage"
 msgid "Created"
 msgstr "Erstellt am"
@@ -3410,14 +3413,15 @@ msgstr "Artikel"
 #: manage/templates/manage/carts/cart.html:147
 #: manage/templates/manage/carts/cart_list.html:88
 #: manage/templates/manage/carts/delete_cart.html:31
+#: manage/templates/manage/customers/tabs/_data.html:131
 #: manage/templates/manage/dashboard/tiles/latest_orders.html:14
 #: manage/templates/manage/orders/delete_order.html:24
 #: manage/templates/manage/orders/order.html:189
 #: manage/templates/manage/orders/order.html:269
 #: manage/templates/manage/orders/order.html:374
+#: manage/templates/manage/review_mails/_main.html:22
 #: manage/templates/manage/review_mails/_main.html:99
 #: manage/templates/manage/review_mails/_main.html:137
-#: manage/templates/manage/snippets/list_count.html:5
 msgctxt "manage"
 msgid "Total"
 msgstr "Summe"
@@ -3426,15 +3430,22 @@ msgstr "Summe"
 #: manage/templates/manage/carts/cart_list.html:89
 msgctxt "manage"
 msgid "Modified"
-msgstr "Geändert"
+msgstr "Geändert am"
 
 #: manage/templates/manage/carts/cart.html:112
+#: manage/templates/manage/carts/cart.html:115
 #: manage/templates/manage/carts/cart_list.html:85
+#: manage/templates/manage/carts/delete_cart.html:19
 #: manage/templates/manage/customers/_sidebar_rows.html:13
+#: manage/templates/manage/customers/customer_list.html:103
 #: manage/templates/manage/orders/delete_order.html:19
 #: manage/templates/manage/orders/order_list.html:111
+#: manage/templates/manage/review_mails/_main.html:18
 #: manage/templates/manage/review_mails/_main.html:97
 #: manage/templates/manage/review_mails/_main.html:135
+#: manage/templates/manage/reviews/delete_review.html:19
+#: manage/templates/manage/reviews/review_list.html:76
+#: manage/templates/manage/reviews/tabs/_data.html:16
 msgctxt "manage"
 msgid "Customer"
 msgstr "Kunde"
@@ -3452,15 +3463,16 @@ msgstr "Artikel im Warenkorb"
 
 #: manage/templates/manage/carts/cart.html:145
 #: manage/templates/manage/dashboard/tiles/top_products.html:12
+#: manage/templates/manage/orders/order.html:266
 #: manage/templates/manage/snippets/product_list_offered.html:23
 #: manage/templates/manage/snippets/product_list_picked.html:33
 #: manage/templates/manage/snippets/product_list_row.html:43
+#: manage/vouchers/forms.py:39
 msgctxt "manage"
 msgid "Quantity"
-msgstr "Menge"
+msgstr "Anzahl"
 
 #: manage/templates/manage/carts/cart.html:146
-#: manage/templates/manage/customers/tabs/_data.html:131
 #: manage/templates/manage/method_prices/price_row.html:23
 #: manage/templates/manage/method_prices/prices_tab.html:25
 #: manage/templates/manage/orders/order.html:267
@@ -3471,7 +3483,6 @@ msgstr "Menge"
 #: manage/templates/manage/properties/_options.html:20
 #: manage/templates/manage/properties/_options.html:35
 #: manage/templates/manage/properties/_options.html:60
-#: manage/templates/manage/review_mails/_main.html:22
 msgctxt "manage"
 msgid "Price"
 msgstr "Preis"
@@ -3803,6 +3814,8 @@ msgstr "Position"
 #: manage/templates/manage/properties/delete_property.html:22
 #: manage/templates/manage/property_groups/tabs/_properties.html:69
 #: manage/templates/manage/property_groups/tabs/_properties.html:108
+#: manage/templates/manage/voucher/tabs/_vouchers.html:88
+#: manage/vouchers/forms.py:46
 msgctxt "manage"
 msgid "Type"
 msgstr "Typ"
@@ -3925,16 +3938,11 @@ msgctxt "manage"
 msgid "All Customers"
 msgstr "Alle Kunden"
 
-#: manage/templates/manage/customers/customer_list.html:111
-msgctxt "manage"
-msgid "Email"
-msgstr "E-Mail"
-
 #: manage/templates/manage/customers/customer_list.html:118
 #: manage/templates/manage/customers/tabs/_data.html:98
 msgctxt "manage"
-msgid "Cart Value"
-msgstr "Warenwert"
+msgid "Cart total"
+msgstr "Warenkorbsumme"
 
 #: manage/templates/manage/customers/customer_list.html:121
 msgctxt "manage"
@@ -3966,11 +3974,10 @@ msgctxt "manage"
 msgid "Customer ID"
 msgstr "Kunden-ID"
 
-#: manage/templates/manage/customers/tabs/_data.html:29
-#: manage/templates/manage/reviews/tabs/_data.html:60
+#: manage/templates/manage/customers/tabs/_data.html:16
 msgctxt "manage"
-msgid "Creation Date"
-msgstr "Erstellungsdatum"
+msgid "User account"
+msgstr "Benutzerkonto"
 
 #: manage/templates/manage/customers/tabs/_data.html:49
 #: manage/templates/manage/orders/order.html:213
@@ -4011,14 +4018,6 @@ msgstr "Aktueller Warenkorb"
 msgctxt "manage"
 msgid "Order number"
 msgstr "Bestellnummer"
-
-#: manage/templates/manage/customers/tabs/_data.html:129
-#: manage/templates/manage/dashboard/tiles/latest_reviews.html:12
-#: manage/templates/manage/orders/order.html:163
-#: manage/templates/manage/review_mails/_main.html:20
-msgctxt "manage"
-msgid "Date"
-msgstr "Datum"
 
 #: manage/templates/manage/customers/tabs/_data.html:130
 #: manage/templates/manage/dashboard/tiles/latest_orders.html:15
@@ -4172,9 +4171,11 @@ msgid "No orders yet."
 msgstr "Noch keine Bestellungen."
 
 #: manage/templates/manage/dashboard/tiles/latest_reviews.html:14
+#: manage/templates/manage/reviews/review_list.html:90
+#: manage/templates/manage/reviews/tabs/_data.html:31
 msgctxt "manage"
-msgid "Score"
-msgstr "Sterne"
+msgid "Rating"
+msgstr "Bewertung"
 
 #: manage/templates/manage/dashboard/tiles/latest_reviews.html:25
 msgctxt "manage"
@@ -4840,9 +4841,11 @@ msgid "Phone"
 msgstr "Telefon"
 
 #: manage/templates/manage/orders/order.html:184
+#: manage/templates/manage/review_mails/_main.html:21
+#: manage/templates/manage/review_mails/_main.html:133
 msgctxt "manage"
-msgid "State modified"
-msgstr "Der Status wurde geändert"
+msgid "Status changed"
+msgstr "Status geändert am"
 
 #: manage/templates/manage/orders/order.html:194
 msgctxt "manage"
@@ -4889,11 +4892,6 @@ msgstr "Bestellpositionen"
 msgctxt "manage"
 msgid "Image"
 msgstr "Bild"
-
-#: manage/templates/manage/orders/order.html:266 manage/vouchers/forms.py:39
-msgctxt "manage"
-msgid "Amount"
-msgstr "Menge"
 
 #: manage/templates/manage/orders/order.html:268
 msgctxt "manage"
@@ -5204,11 +5202,6 @@ msgstr "Keine Kategorien"
 msgctxt "manage"
 msgid "Edit Product"
 msgstr "Produkt bearbeiten"
-
-#: manage/templates/manage/products/_product_rows.html:73
-msgctxt "manage"
-msgid "View Product"
-msgstr "Produkt ansehen"
 
 #: manage/templates/manage/products/_product_rows.html:81
 #: manage/templates/manage/products/delete_product.html:4
@@ -5581,11 +5574,6 @@ msgstr "Variante verschieben (Alt+Pfeil hoch/runter)"
 msgctxt "manage"
 msgid "Manage"
 msgstr "Verwalten"
-
-#: manage/templates/manage/products/tabs/_variant_row.html:33
-msgctxt "manage"
-msgid "View product"
-msgstr "Produkt ansehen"
 
 #: manage/templates/manage/products/tabs/_variants.html:17
 msgctxt "manage"
@@ -5982,7 +5970,7 @@ msgstr "Ohne Eigenschaften"
 
 #: manage/templates/manage/property_groups/remove_confirm.html:11
 msgctxt "manage"
-msgid "Remove options"
+msgid "Delete options"
 msgstr "Optionen löschen"
 
 #: manage/templates/manage/property_groups/remove_confirm.html:11
@@ -6119,16 +6107,6 @@ msgctxt "manage"
 msgid "Rating mails sent"
 msgstr "Bewertungsmails wurden versendet."
 
-#: manage/templates/manage/review_mails/_main.html:19
-msgctxt "manage"
-msgid "E-Mail"
-msgstr "E-Mail"
-
-#: manage/templates/manage/review_mails/_main.html:21
-msgctxt "manage"
-msgid "Last change of state"
-msgstr "Letzte Statusänderung"
-
 #: manage/templates/manage/review_mails/_main.html:23
 msgctxt "manage"
 msgid "View"
@@ -6159,11 +6137,6 @@ msgctxt "manage"
 msgid "Sent at"
 msgstr "Gesendet am"
 
-#: manage/templates/manage/review_mails/_main.html:96
-msgctxt "manage"
-msgid "Order date"
-msgstr "Bestelldatum"
-
 #: manage/templates/manage/review_mails/_main.html:100
 #: manage/templates/manage/reviews/_sidebar_rows.html:13
 msgctxt "manage"
@@ -6179,11 +6152,6 @@ msgstr "Es wurden noch keine Bewertungsmails gesendet"
 msgctxt "manage"
 msgid "Waiting orders"
 msgstr "Wartende Bestellungen"
-
-#: manage/templates/manage/review_mails/_main.html:133
-msgctxt "manage"
-msgid "State changed"
-msgstr "Status geändert am"
 
 #: manage/templates/manage/review_mails/_main.html:134
 msgctxt "manage"
@@ -6312,11 +6280,6 @@ msgctxt "manage"
 msgid "Delete Review"
 msgstr "Bewertung löschen"
 
-#: manage/templates/manage/reviews/_sidebar_rows.html:15
-#: manage/templates/manage/reviews/delete_review.html:20
-msgid "Anonymous"
-msgstr "Anonym"
-
 #: manage/templates/manage/reviews/_sidebar_rows.html:32
 #: manage/templates/manage/reviews/review_list.html:123
 msgctxt "manage"
@@ -6362,12 +6325,6 @@ msgctxt "manage"
 msgid "All Reviews"
 msgstr "Alle Bewertungen"
 
-#: manage/templates/manage/reviews/review_list.html:90
-#: manage/templates/manage/reviews/tabs/_data.html:31
-msgctxt "manage"
-msgid "Rating"
-msgstr "Bewertung"
-
 #: manage/templates/manage/reviews/review_list.html:124
 msgctxt "manage"
 msgid "No reviews match your current filter criteria."
@@ -6382,16 +6339,6 @@ msgstr "Bewertungsinformationen"
 msgctxt "manage"
 msgid "Review ID"
 msgstr "Bewertungs-ID"
-
-#: manage/templates/manage/reviews/tabs/_data.html:16
-msgctxt "manage"
-msgid "User Name"
-msgstr "Name"
-
-#: manage/templates/manage/reviews/tabs/_data.html:19
-msgctxt "manage"
-msgid "User Email"
-msgstr "E-Mail"
 
 #: manage/templates/manage/reviews/tabs/_data.html:54
 msgctxt "manage"
@@ -6506,6 +6453,11 @@ msgstr "Hier nicht möglich (falscher Dateityp):"
 msgctxt "manage"
 msgid "Please drop only one file here."
 msgstr "Bitte nur eine Datei hierher ziehen."
+
+#: manage/templates/manage/snippets/list_count.html:5
+msgctxt "manage"
+msgid "Count"
+msgstr "Anzahl"
 
 #: manage/templates/manage/snippets/load_more.html:21
 msgctxt "manage"
@@ -6854,11 +6806,6 @@ msgctxt "manage"
 msgid "Number"
 msgstr "Nummer"
 
-#: manage/templates/manage/voucher/tabs/_vouchers.html:88
-msgctxt "manage"
-msgid "Kind"
-msgstr "Art"
-
 #: manage/templates/manage/voucher/tabs/_vouchers.html:90
 msgctxt "manage"
 msgid "Start Date"
@@ -7059,11 +7006,6 @@ msgctxt "manage"
 msgid "End date"
 msgstr "Enddatum"
 
-#: manage/vouchers/forms.py:46
-msgctxt "manage"
-msgid "Kind of"
-msgstr "Art"
-
 #: manage/vouchers/forms.py:48
 msgctxt "manage"
 msgid "Effective from"
@@ -7122,8 +7064,8 @@ msgstr "Gutscheinoptionen wurden gespeichert."
 
 #: manage/vouchers/views.py:293
 msgctxt "manage"
-msgid "Voucher group has been created."
-msgstr "Gutscheingruppe wurde angelegt."
+msgid "Voucher group has been added."
+msgstr "Gutscheingruppe wurde hinzugefügt."
 
 #: manage/vouchers/views.py:348
 #, python-format
@@ -7835,12 +7777,96 @@ msgid "Delete image"
 msgstr "Bild löschen"
 
 #~ msgctxt "manage"
+#~ msgid "Customer tax has been created."
+#~ msgstr "Kunden-Mehrwertsteuer wurde angelegt."
+
+#~ msgctxt "manage"
+#~ msgid "Discount has been created."
+#~ msgstr "Rabatt wurde angelegt."
+
+#~ msgctxt "manage"
+#~ msgid "Payment Method"
+#~ msgstr "Zahlungsweise"
+
+#~ msgctxt "manage"
+#~ msgid "Page has been created."
+#~ msgstr "Seite wurde angelegt."
+
+#~ msgctxt "manage"
+#~ msgid "Payment method has been created."
+#~ msgstr "Bezahlmethode wurde angelegt."
+
+#~ msgctxt "manage"
+#~ msgid "Tax has been saved."
+#~ msgstr "Mehrwertsteuer wurde gespeichert."
+
+#~ msgctxt "manage"
+#~ msgid "Tax has been added."
+#~ msgstr "Mehrwertsteuer wurde hinzugefügt."
+
+#~ msgctxt "manage"
+#~ msgid "Tax has been deleted."
+#~ msgstr "Mehrwertsteuer wurde gelöscht."
+
+#~ msgctxt "manage"
+#~ msgid "Active images has been updated."
+#~ msgstr "Bilderstatus wurden aktualisiert."
+
+#~ msgctxt "manage"
+#~ msgid "Images have been updated."
+#~ msgstr "Bilder wurden aktualisiert."
+
+#~ msgctxt "manage"
+#~ msgid "Attachment has been updated."
+#~ msgstr "Anhang wurde aktualisiert."
+
+#~ msgctxt "manage"
+#~ msgid "Property groups have been updated."
+#~ msgstr "Eigenschaftsgruppen wurden aktualisiert."
+
+#~ msgctxt "manage"
+#~ msgid "Properties have been updated."
+#~ msgstr "Eigenschaften wurden aktualisiert."
+
+#~ msgctxt "manage"
+#~ msgid "Property has been created."
+#~ msgstr "Eigenschaft wurde angelegt."
+
+#~ msgctxt "manage"
+#~ msgid "Property group has been created."
+#~ msgstr "Eigenschaftsgruppe wurde angelegt."
+
+#~ msgctxt "manage"
+#~ msgid "Shipping method has been created."
+#~ msgstr "Lieferart wurde angelegt."
+
+#~ msgctxt "manage"
+#~ msgid "Files have been updated successfully."
+#~ msgstr "Dateien wurden aktualisiert."
+
+#~ msgctxt "manage"
+#~ msgid "Static block has been created."
+#~ msgstr "Statischer Block wurde angelegt."
+
+#~ msgctxt "manage"
+#~ msgid "E-mail"
+#~ msgstr "E-Mail"
+
+#~ msgctxt "manage"
 #~ msgid "Delivery Times"
 #~ msgstr "Lieferzeiten"
 
 #~ msgctxt "manage"
+#~ msgid "Payment Methods"
+#~ msgstr "Zahlungsweisen"
+
+#~ msgctxt "manage"
 #~ msgid "Preferences"
 #~ msgstr "Einstellungen"
+
+#~ msgctxt "manage"
+#~ msgid "Shipping Methods"
+#~ msgstr "Lieferarten"
 
 #~ msgctxt "manage"
 #~ msgid "Property Groups"
@@ -7863,44 +7889,36 @@ msgstr "Bild löschen"
 #~ msgstr "Verschiedenes"
 
 #~ msgctxt "manage"
+#~ msgid "Cart Value"
+#~ msgstr "Warenwert"
+
+#~ msgctxt "manage"
+#~ msgid "Creation Date"
+#~ msgstr "Erstellungsdatum"
+
+#~ msgctxt "manage"
+#~ msgid "Date"
+#~ msgstr "Datum"
+
+#~ msgctxt "manage"
+#~ msgid "Score"
+#~ msgstr "Sterne"
+
+#~ msgctxt "manage"
 #~ msgid "Featured Products"
 #~ msgstr "Herausgestellte Produkte"
 
 #~ msgctxt "manage"
-#~ msgid "Shop Settings"
-#~ msgstr "Shop-Einstellungen"
-
-#~ msgctxt "manage"
-#~ msgid "Voucher Groups"
-#~ msgstr "Gutscheingruppen"
-
-#~ msgctxt "manage"
-#~ msgid "Payment Method"
-#~ msgstr "Zahlungsweise"
-
-#~ msgctxt "manage"
-#~ msgid "Tax has been saved."
-#~ msgstr "Mehrwertsteuer wurde gespeichert."
-
-#~ msgctxt "manage"
-#~ msgid "Tax has been added."
-#~ msgstr "Mehrwertsteuer wurde hinzugefügt."
-
-#~ msgctxt "manage"
-#~ msgid "Tax has been deleted."
-#~ msgstr "Mehrwertsteuer wurde gelöscht."
-
-#~ msgctxt "manage"
-#~ msgid "Payment Methods"
-#~ msgstr "Zahlungsweisen"
-
-#~ msgctxt "manage"
-#~ msgid "Shipping Methods"
-#~ msgstr "Lieferarten"
+#~ msgid "State modified"
+#~ msgstr "Der Status wurde geändert"
 
 #~ msgctxt "manage"
 #~ msgid "Shipping Method"
 #~ msgstr "Lieferarten"
+
+#~ msgctxt "manage"
+#~ msgid "Amount"
+#~ msgstr "Menge"
 
 #~ msgctxt "manage"
 #~ msgid "Delete Payment Method"
@@ -7931,8 +7949,63 @@ msgstr "Bild löschen"
 #~ msgstr "Keine Mehrwertsteuern gefunden."
 
 #~ msgctxt "manage"
+#~ msgid "View Product"
+#~ msgstr "Produkt ansehen"
+
+#~ msgctxt "manage"
+#~ msgid "View product"
+#~ msgstr "Produkt ansehen"
+
+#~ msgctxt "manage"
+#~ msgid "Remove options"
+#~ msgstr "Optionen löschen"
+
+#~ msgctxt "manage"
+#~ msgid "E-Mail"
+#~ msgstr "E-Mail"
+
+#~ msgctxt "manage"
+#~ msgid "Last change of state"
+#~ msgstr "Letzte Statusänderung"
+
+#~ msgctxt "manage"
+#~ msgid "Order date"
+#~ msgstr "Bestelldatum"
+
+#~ msgid "Anonymous"
+#~ msgstr "Anonym"
+
+#~ msgctxt "manage"
+#~ msgid "User Name"
+#~ msgstr "Name"
+
+#~ msgctxt "manage"
+#~ msgid "User Email"
+#~ msgstr "E-Mail"
+
+#~ msgctxt "manage"
 #~ msgid "Delete Shipping Method"
 #~ msgstr "Lieferart löschen"
+
+#~ msgctxt "manage"
+#~ msgid "Shop Settings"
+#~ msgstr "Shop-Einstellungen"
+
+#~ msgctxt "manage"
+#~ msgid "Kind"
+#~ msgstr "Art"
+
+#~ msgctxt "manage"
+#~ msgid "Voucher Groups"
+#~ msgstr "Gutscheingruppen"
+
+#~ msgctxt "manage"
+#~ msgid "Kind of"
+#~ msgstr "Art"
+
+#~ msgctxt "manage"
+#~ msgid "Voucher group has been created."
+#~ msgstr "Gutscheingruppe wurde angelegt."
 
 #~ msgid "Select start date"
 #~ msgstr "Startdatum auswählen"
@@ -8079,9 +8152,6 @@ msgstr "Bild löschen"
 #~ msgid "Variants have been added."
 #~ msgstr "Varianten wurden hinzugefügt."
 
-#~ msgid "Property has been added."
-#~ msgstr "Eigenschaft wurde hinzugefügt."
-
 #~ msgid "Invalid data. Correct it and try again."
 #~ msgstr "Ungültige Daten. Bitte korrigieren und noch einmal versuchen."
 
@@ -8171,9 +8241,6 @@ msgstr "Bild löschen"
 
 #~ msgid "Properties have been assigned."
 #~ msgstr "Eigenschaften wurden aktualisiert."
-
-#~ msgid "Properties have been removed."
-#~ msgstr "Eigenschaften wurde gelöscht."
 
 #~ msgid "Save option"
 #~ msgstr "Option speichern"

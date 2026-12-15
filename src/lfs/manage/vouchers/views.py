@@ -290,7 +290,7 @@ class VoucherGroupCreateView(HtmxRedirectMixin, PermissionRequiredMixin, CreateV
         voucher_group.creator = self.request.user
         voucher_group.save()
 
-        messages.success(self.request, pgettext_lazy("manage", "Voucher group has been created."))
+        messages.success(self.request, pgettext_lazy("manage", "Voucher group has been added."))
         return HttpResponseRedirect(reverse("lfs_manage_voucher_group", kwargs={"id": voucher_group.id}))
 
     def get_success_url(self):

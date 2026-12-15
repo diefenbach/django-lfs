@@ -271,7 +271,7 @@ class ManufacturerCreateView(HtmxRedirectMixin, SuccessMessageMixin, PermissionR
     form_class = ManufacturerAddForm
     template_name = "manage/manufacturers/add_manufacturer.html"
     permission_required = "core.manage_shop"
-    success_message = pgettext_lazy("manage", "Manufacturer has been created.")
+    success_message = pgettext_lazy("manage", "Manufacturer has been added.")
 
     def get_success_url(self):
         return reverse("lfs_manage_manufacturer", kwargs={"id": self.object.id})

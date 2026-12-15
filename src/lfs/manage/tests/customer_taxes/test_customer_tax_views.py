@@ -51,7 +51,7 @@ class TestTax:
         tax = CustomerTax.objects.get()
         assert (tax.rate, tax.description) == (7.0, "Books")
         assert response["Location"] == reverse("lfs_manage_customer_tax", kwargs={"id": tax.id})
-        assert messages_of(response) == ["Customer tax has been created."]
+        assert messages_of(response) == ["Customer tax has been added."]
 
     def test_a_rate_must_be_a_number(self, manager):
         response = manager.post(reverse("lfs_manage_add_customer_tax"), {"rate": "seven"})

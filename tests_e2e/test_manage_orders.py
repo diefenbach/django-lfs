@@ -48,7 +48,7 @@ def change_state(page: Page, order: Order, state: str) -> None:
     # The state field has no label; it is the only select field next to the "Change" button.
     page.get_by_role("main").get_by_role("combobox").select_option(label=state)
     page.get_by_role("button", name="Change").click()
-    expect(page.get_by_text("Order state has been changed")).to_be_visible()
+    expect(page.get_by_text("Order state has been changed.")).to_be_visible()
 
 
 def test_marking_an_order_as_sent_mails_the_customer_and_shows_in_the_account(

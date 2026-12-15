@@ -233,7 +233,7 @@ class DiscountCreateView(HtmxRedirectMixin, PermissionRequiredMixin, CreateView)
         """Saves discount and redirects."""
         discount = form.save()
 
-        messages.success(self.request, pgettext_lazy("manage", "Discount has been created."))
+        messages.success(self.request, pgettext_lazy("manage", "Discount has been added."))
         return HttpResponseRedirect(reverse("lfs_manage_discount", kwargs={"id": discount.id}))
 
     def get_success_url(self):

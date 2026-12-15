@@ -36,14 +36,14 @@ class VoucherForm(forms.Form):
     """Form to add a Voucher."""
 
     amount = forms.IntegerField(
-        label=pgettext_lazy("manage", "Amount"),
+        label=pgettext_lazy("manage", "Quantity"),
         required=True,
         help_text=pgettext_lazy("manage", "Number of vouchers to create"),
     )
     value = forms.FloatField(label=pgettext_lazy("manage", "Value"), required=True)
     start_date = forms.DateField(label=pgettext_lazy("manage", "Start date"), required=True)
     end_date = forms.DateField(label=pgettext_lazy("manage", "End date"), required=True)
-    kind_of = forms.ChoiceField(label=pgettext_lazy("manage", "Kind of"), choices=KIND_OF_CHOICES, required=True)
+    kind_of = forms.ChoiceField(label=pgettext_lazy("manage", "Type"), choices=KIND_OF_CHOICES, required=True)
     effective_from = forms.FloatField(
         label=pgettext_lazy("manage", "Effective from"),
         required=True,

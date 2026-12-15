@@ -160,11 +160,11 @@
                                             <td>{{ current_order.number|default:current_order.id }}</td>
                                         </tr>
                                         <tr>
-                                            <td class="fw-bold">{% translate 'Date' context "manage" %}:</td>
+                                            <td class="fw-bold">{% translate "Created" context "manage" %}:</td>
                                             <td>{{ current_order.created|date:_("DATETIME_FORMAT") }}</td>
                                         </tr>
                                         <tr>
-                                            <td class="fw-bold">{% translate 'E-mail' context "manage" %}:</td>
+                                            <td class="fw-bold">{% translate "Email" context "manage" %}:</td>
                                             <td><a href="mailto:{{ current_order.customer_email }}">{{ current_order.customer_email }}</a></td>
                                         </tr>
                                         <tr>
@@ -181,7 +181,7 @@
                                         </tr>
                                         {% if current_order.state_modified %}
                                         <tr>
-                                            <td class="fw-bold">{% translate 'State modified' context "manage" %}:</td>
+                                            <td class="fw-bold">{% translate "Status changed" context "manage" %}:</td>
                                             <td>{{ current_order.state_modified|date:_("DATETIME_FORMAT") }}</td>
                                         </tr>
                                         {% endif %}
@@ -263,7 +263,7 @@
                                             <th>{% translate 'Image' context "manage" %}</th>
                                             <th style="width: 100px;">{% translate 'SKU' context "manage" %}</th>
                                             <th>{% translate 'Name' context "manage" %}</th>
-                                            <th class="text-center">{% translate 'Amount' context "manage" %}</th>
+                                            <th class="text-center">{% translate "Quantity" context "manage" %}</th>
                                             <th class="text-end">{% translate 'Price' context "manage" %}</th>
                                             <th class="text-end">{% translate 'VAT' context "manage" %}</th>
                                             <th class="text-end">{% translate 'Total' context "manage" %}</th>

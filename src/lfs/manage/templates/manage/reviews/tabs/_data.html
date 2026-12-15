@@ -13,10 +13,10 @@
                     <dt class="col-sm-4">{% translate "Review ID" context "manage" %}:</dt>
                     <dd class="col-sm-8">{{ review.id }}</dd>
                     
-                    <dt class="col-sm-4">{% translate "User Name" context "manage" %}:</dt>
+                    <dt class="col-sm-4">{% translate "Customer" context "manage" %}:</dt>
                     <dd class="col-sm-8">{{ review.user_name|default:"-" }}</dd>
                     
-                    <dt class="col-sm-4">{% translate "User Email" context "manage" %}:</dt>
+                    <dt class="col-sm-4">{% translate "Email" context "manage" %}:</dt>
                     <dd class="col-sm-8">{{ review.user_email|default:"-" }}</dd>
                     
                     <dt class="col-sm-4">{% translate "Product" context "manage" %}:</dt>
@@ -57,7 +57,7 @@
                         </form>
                     </dd>
                     
-                    <dt class="col-sm-4">{% translate "Creation Date" context "manage" %}:</dt>
+                    <dt class="col-sm-4">{% translate "Created" context "manage" %}:</dt>
                     <dd class="col-sm-8">{{ review.creation_date|date:"DATETIME_FORMAT" }}</dd>
                 </dl>
             </div>

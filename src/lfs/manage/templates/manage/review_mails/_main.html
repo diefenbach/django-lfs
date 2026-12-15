@@ -14,11 +14,11 @@ for a rating mail. Also the answer to the send form's htmx request (_sent.html).
                 <thead class="table-dark">
                     <tr>
                         <th scope="col">{% translate "Order number" context "manage" %}</th>
-                        <th scope="col">{% translate "Name" context "manage" %}</th>
-                        <th scope="col">{% translate "E-Mail" context "manage" %}</th>
-                        <th scope="col">{% translate "Date" context "manage" %}</th>
-                        <th scope="col">{% translate "Last change of state" context "manage" %}</th>
-                        <th scope="col" class="text-end">{% translate "Price" context "manage" %}</th>
+                        <th scope="col">{% translate "Customer" context "manage" %}</th>
+                        <th scope="col">{% translate "Email" context "manage" %}</th>
+                        <th scope="col">{% translate "Created" context "manage" %}</th>
+                        <th scope="col">{% translate "Status changed" context "manage" %}</th>
+                        <th scope="col" class="text-end">{% translate "Total" context "manage" %}</th>
                         <th scope="col" class="text-center">{% translate "View" context "manage" %}</th>
                     </tr>
                 </thead>
@@ -92,9 +92,9 @@ for a rating mail. Also the answer to the send form's htmx request (_sent.html).
                         <tr>
                             <th>{% translate "Sent at" context "manage" %}</th>
                             <th>{% translate "Order number" context "manage" %}</th>
-                            <th>{% translate "Order date" context "manage" %}</th>
+                            <th>{% translate "Created" context "manage" %}</th>
                             <th>{% translate "Customer" context "manage" %}</th>
-                            <th>{% translate "E-mail" context "manage" %}</th>
+                            <th>{% translate "Email" context "manage" %}</th>
                             <th class="text-end">{% translate "Total" context "manage" %}</th>
                             <th class="text-center">{% translate "Review" context "manage" %}</th>
                         </tr>
@@ -129,10 +129,10 @@ for a rating mail. Also the answer to the send form's htmx request (_sent.html).
                     <thead>
                         <tr>
                             <th>{% translate "Order number" context "manage" %}</th>
-                            <th>{% translate "State changed" context "manage" %}</th>
+                            <th>{% translate "Status changed" context "manage" %}</th>
                             <th>{% translate "Due on" context "manage" %}</th>
                             <th>{% translate "Customer" context "manage" %}</th>
-                            <th>{% translate "E-mail" context "manage" %}</th>
+                            <th>{% translate "Email" context "manage" %}</th>
                             <th class="text-end">{% translate "Total" context "manage" %}</th>
                         </tr>
                     </thead>

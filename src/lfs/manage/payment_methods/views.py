@@ -212,7 +212,7 @@ class PaymentMethodCreateView(HtmxRedirectMixin, PermissionRequiredMixin, Create
         """Saves payment method and redirects."""
         payment_method = form.save()
 
-        messages.success(self.request, pgettext_lazy("manage", "Payment method has been created."))
+        messages.success(self.request, pgettext_lazy("manage", "Payment method has been added."))
         return HttpResponseRedirect(reverse("lfs_manage_payment_method", kwargs={"id": payment_method.id}))
 
     def get_success_url(self):
