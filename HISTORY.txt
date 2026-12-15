@@ -74,6 +74,16 @@ Changed
   it. Prices and SKUs are plain text, and the product overview opens the shop with ``View in shop`` in a new tab.
 * The value of a criterion is a number input like the other number fields of the management: the browser shows the
   number in its language and sends it with a decimal point.
+* All dialogs of the management put ``Cancel`` on the left and the primary button on the right, as in the save pill,
+  and the primary button says what it does: ``Add Voucher Group`` instead of ``Save``, ``Save criteria``, ``Save and
+  move``, ``Add portlet``, ``Apply changes``, ``Delete notification`` and ``Delete selected vouchers`` instead of
+  ``Delete``. The filter cards put ``Reset`` on the left and ``Apply`` on the right; the product filter says
+  ``Apply`` instead of ``Search``.
+* Every delete dialog of the management is built the same way: the title ``Delete …``, the question, the details of
+  what is deleted, a sentence about what happens to dependent data where there is any, and always the note
+  ``This cannot be undone.``, in the large modal. The details show percentages as ``19 %``, an empty value as ``–``
+  and the active state as ``Active`` or ``Inactive`` (before ``Yes`` or ``No``); the notification, order and
+  vouchers dialogs show more details. The delete dialog of the images opened in the small modal with an empty header.
 
 Fixed
 

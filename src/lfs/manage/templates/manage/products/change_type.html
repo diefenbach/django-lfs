@@ -9,12 +9,12 @@
     {% blocktranslate context "manage" count counter=variants %}This product has {{ counter }} variant. It stays stored but is no longer shown in the shop; switching back to "Product with variants" shows it again.{% plural %}This product has {{ counter }} variants. They stay stored but are no longer shown in the shop; switching back to "Product with variants" shows them again.{% endblocktranslate %}
 </div>
 
-<div class="d-flex justify-content-start gap-2">
+<div class="d-flex justify-content-end gap-2">
+    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+        {% translate "Cancel" context "manage" %}
+    </button>
     {# Outside the data tab's form, but submits it with the confirmation. #}
     <button type="submit" form="product-data-form" name="confirm_type_change" value="1" class="btn btn-primary">
         {% translate "Change type" context "manage" %}
-    </button>
-    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-        {% translate "Cancel" context "manage" %}
     </button>
 </div>

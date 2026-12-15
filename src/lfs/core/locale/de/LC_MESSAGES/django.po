@@ -3522,13 +3522,10 @@ msgctxt "manage"
 msgid "Are you sure you want to delete this cart?"
 msgstr "Wollen Sie diesen Warenkorb wirklich löschen?"
 
-#: manage/templates/manage/carts/delete_cart.html:42
+#: manage/templates/manage/carts/delete_cart.html:31
 msgctxt "manage"
-msgid ""
-"This action cannot be undone. All cart items will be permanently deleted."
-msgstr ""
-"Dies kann nicht rückgängig gemacht werden. Alle Artikel des Warenkorbs werden"
-" endgültig gelöscht."
+msgid "The items of the cart are deleted as well."
+msgstr "Die Artikel des Warenkorbs werden ebenfalls gelöscht."
 
 #: manage/templates/manage/carts/no_carts.html:14
 msgctxt "manage"
@@ -4509,15 +4506,6 @@ msgctxt "manage"
 msgid "No images selected"
 msgstr "Keine Bilder ausgewählt"
 
-#: manage/templates/manage/images/delete_images_confirm.html:31
-msgctxt "manage"
-msgid ""
-"This action cannot be undone. All selected images will be permanently "
-"deleted."
-msgstr ""
-"Dies kann nicht rückgängig gemacht werden. Alle ausgewählten Bilder werden "
-"endgültig gelöscht."
-
 #: manage/templates/manage/images/image_preview_modal.html:19
 msgctxt "manage"
 msgid "Dimensions:"
@@ -5170,14 +5158,10 @@ msgctxt "manage"
 msgid "Product tax details"
 msgstr "Details der Produktsteuer"
 
-#: manage/templates/manage/product_taxes/delete_tax.html:30
+#: manage/templates/manage/product_taxes/delete_tax.html:21
 msgctxt "manage"
-msgid ""
-"This action cannot be undone. The product tax will be removed from all "
-"products that currently use it."
-msgstr ""
-"Dies kann nicht rückgängig gemacht werden. Die Produktsteuer wird bei allen "
-"Produkten entfernt, die sie verwenden."
+msgid "The product tax is removed from all products that use it."
+msgstr "Die Produktsteuer wird bei allen Produkten entfernt, die sie verwenden."
 
 #: manage/templates/manage/product_taxes/no_taxes.html:13
 msgctxt "manage"
@@ -5352,6 +5336,27 @@ msgstr "keine gespeicherten Werte"
 msgctxt "manage"
 msgid "Save and remove"
 msgstr "Speichern und entfernen"
+
+#: manage/templates/manage/manufacturers/move_products.html:19
+msgctxt "manage"
+msgid "Save and move"
+msgstr "Speichern und verschieben"
+
+#: manage/templates/manage/criteria/criteria_modal.html:18
+msgctxt "manage"
+msgid "Save criteria"
+msgstr "Kriterien speichern"
+
+#: manage/templates/manage/portlets/portlet_add.html:36
+msgctxt "manage"
+msgid "Add portlet"
+msgstr "Portlet hinzufügen"
+
+#: manage/templates/manage/portlets/portlet_add.html:39
+#: manage/templates/manage/portlets/portlet_edit.html:26
+msgctxt "manage"
+msgid "Apply changes"
+msgstr "Änderungen übernehmen"
 
 #: manage/templates/manage/products/tabs/_attachments.html:13
 msgctxt "manage"
@@ -6083,9 +6088,10 @@ msgid "no products have a value for it"
 msgstr "keine Produkte haben dafür einen Wert"
 
 #: manage/templates/manage/property_groups/remove_confirm.html:66
+#: manage/templates/manage/snippets/delete_dialog.html:41
 msgctxt "manage"
 msgid "This cannot be undone."
-msgstr "Das lässt sich nicht rückgängig machen."
+msgstr "Dies kann nicht rückgängig gemacht werden."
 
 #: manage/templates/manage/property_groups/tabs/_products.html:6
 msgctxt "manage"
@@ -6390,14 +6396,11 @@ msgctxt "manage"
 msgid "Shipping method details"
 msgstr "Details der Versandart"
 
-#: manage/templates/manage/shipping_methods/delete_shipping_method.html:35
+#: manage/templates/manage/shipping_methods/delete_shipping_method.html:22
 msgctxt "manage"
 msgid ""
-"This action cannot be undone. All customers using this shipping method will "
-"be switched to the default shipping method."
-msgstr ""
-"Dies kann nicht rückgängig gemacht werden. Alle Kunden mit dieser Versandart "
-"erhalten die Standard-Versandart."
+"Customers who chose this shipping method get the default shipping method."
+msgstr "Alle Kunden mit dieser Versandart erhalten die Standard-Versandart."
 
 #: manage/templates/manage/shipping_methods/no_shipping_methods.html:4
 msgctxt "manage"
@@ -6680,14 +6683,10 @@ msgctxt "manage"
 msgid "Vouchers"
 msgstr "Gutscheine"
 
-#: manage/templates/manage/voucher/delete_voucher_group.html:30
+#: manage/templates/manage/voucher/delete_voucher_group.html:21
 msgctxt "manage"
-msgid ""
-"This will also delete all vouchers in this group. This action cannot be "
-"undone."
-msgstr ""
-"Dabei werden auch alle Gutscheine dieser Gruppe gelöscht. Dies kann nicht "
-"rückgängig gemacht werden."
+msgid "All vouchers of this group are deleted as well."
+msgstr "Alle Gutscheine dieser Gruppe werden ebenfalls gelöscht."
 
 #: manage/templates/manage/voucher/delete_vouchers.html:4
 #: manage/templates/manage/voucher/tabs/_vouchers.html:140

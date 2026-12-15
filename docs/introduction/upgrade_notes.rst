@@ -71,6 +71,16 @@ Upgrading from 1.18.5 to 1.18.6
    Code that parses it should read ``rate`` instead.
 #. The order filter (``lfs.order.filters.filter_orders``) finds an order by its number too: ``name`` matches the
    customer's names or the order number.
+#. The delete dialogs of the management extend ``manage/snippets/delete_dialog.html``, and the other dialogs render
+   their buttons with ``manage/snippets/dialog_buttons.html`` (see :ref:`api_dialogs`): ``Cancel`` stands on the
+   left, the primary button on the right and says what it does. A theme or add-on that overrides a delete dialog
+   (``manage/*/delete_*.html``, ``manage/images/delete_images_confirm.html``) should extend the snippet; its form
+   now has the id ``delete-dialog-form``, so inputs outside it (such as the choice for the sub categories of a
+   category) need ``form="delete-dialog-form"``. The images list opens its delete dialog in the large modal like all
+   others. Several button texts changed: the dialogs say ``Add Voucher Group`` instead of ``Save``, ``Save criteria``
+   in the criteria of a price, ``Save and move`` when products change their manufacturer, ``Add portlet`` and
+   ``Apply changes`` in the portlet dialogs, and ``Delete notification`` and ``Delete selected vouchers`` instead of
+   ``Delete``; the product filter says ``Apply`` instead of ``Search``. Update tests that look for them.
 
 Upgrading from 1.18.4 to 1.18.5
 ===============================

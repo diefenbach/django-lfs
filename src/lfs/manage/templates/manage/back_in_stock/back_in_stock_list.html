@@ -19,12 +19,12 @@
                             <div class="mb-2"><label class="visually-hidden" for="{{ filter_form.search.id_for_label }}">{{ filter_form.search.label }}</label>{{ filter_form.search }}</div>
                             <div class="mb-2"><label class="visually-hidden" for="{{ filter_form.status.id_for_label }}">{{ filter_form.status.label }}</label>{{ filter_form.status }}</div>
                             <div class="btn-group d-flex mt-2">
-                                <button type="submit" class="btn btn-primary btn-sm">
-                                    <i class="bi bi-check-circle me-1"></i>{% translate "Apply" context "manage" %}
-                                </button>
                                 <a href="{% url 'lfs_manage_reset_back_in_stock_filters' %}" class="btn btn-outline-secondary btn-sm">
                                     <i class="bi bi-arrow-clockwise me-1"></i>{% translate "Reset" context "manage" %}
                                 </a>
+                                <button type="submit" class="btn btn-primary btn-sm">
+                                    <i class="bi bi-check-circle me-1"></i>{% translate "Apply" context "manage" %}
+                                </button>
                             </div>
                         </form>
                     </div>

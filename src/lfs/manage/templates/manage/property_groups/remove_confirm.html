@@ -65,9 +65,5 @@ back to the page with the changes still staged.
 </ul>
 <p class="fw-semibold">{% translate "This cannot be undone." context "manage" %}</p>
 
-<div class="d-flex justify-content-start gap-2">
-    <button type="submit" form="{{ form_id|default:'product-list-form' }}" name="confirmed" value="1" class="btn btn-danger" data-bs-dismiss="modal">
-        <i class="bi bi-save me-1" aria-hidden="true"></i>{% translate "Save and remove" context "manage" %}
-    </button>
-    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% translate "Cancel" context "manage" %}</button>
-</div>
+{% translate "Save and remove" context "manage" as label %}
+{% include "manage/snippets/dialog_buttons.html" with label=label icon="save" danger=True form_id=form_id|default:"product-list-form" confirmed=True only %}
