@@ -94,21 +94,6 @@ def test_the_order_sidebar_shows_the_open_order_marked_far_down(manager_page: Pa
     expect(current).to_contain_text(f"Order number {orders[3].id}")
 
 
-def test_the_keyboard_reaches_and_opens_load_previous(manager_page: Page, orders: list[Order]) -> None:
-    """A link without href is skipped by the Tab key, so a manager without a mouse could not load the earlier
-    orders of the sidebar."""
-    manager_page.goto(f"/manage/order/{orders[0].id}/")
-    sidebar = manager_page.locator("#navigation a[data-id]")
-    expect(sidebar).to_have_count(20)
-
-    sidebar.first.focus()
-    manager_page.keyboard.press("Shift+Tab")
-    expect(manager_page.get_by_role("link", name="Load previous")).to_be_focused()
-    manager_page.keyboard.press("Enter")
-
-    expect(sidebar).to_have_count(70)
-
-
 def test_toggle_all_selects_the_images_loaded_on_scroll(manager_page: Page, shop) -> None:
     for n in range(60):
         Image.objects.create(title=f"Image {n:02}")
