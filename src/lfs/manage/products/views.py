@@ -1703,13 +1703,16 @@ class ProductDeleteConfirmView(PermissionRequiredMixin, TemplateView):
     permission_required = "core.manage_shop"
 
     def get_context_data(self, **kwargs):
+        """Adds the product and the number of its variants, which are deleted with it."""
         context = super().get_context_data(**kwargs)
-        context["product"] = get_object_or_404(Product, pk=self.kwargs["id"])
+        product = get_object_or_404(Product, pk=self.kwargs["id"])
+        context["product"] = product
+        context["variant_count"] = product.variants.count()
         return context
 
 
 class ProductDeleteView(DirectDeleteMixin, SuccessMessageMixin, PermissionRequiredMixin, DeleteView):
-    """Deletes product with passed id."""
+    """Deletes product with passed id, and with it its variants."""
 
     model = Product
     pk_url_kwarg = "id"
