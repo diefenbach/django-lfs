@@ -27,10 +27,11 @@ The page has two tabs:
 
 ``Sent``
     The rating mails sent, the newest first, with the time they were sent, the order number, the customer and the total.
+    Click a column heading to sort by it (see :doc:`/user/management/lists`).
     A star in the ``Review`` column shows that the customer wrote a review after the mail (with the same e-mail
     address); click it to open the review.
 
-Both lists load further entries while you scroll.
+Both lists load further entries while you scroll; a click on a row opens its order.
 
 Sending
     In the sidebar. Choose the options and click ``Send rating mails``; the button names the number of due orders

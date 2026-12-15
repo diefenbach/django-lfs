@@ -1,5 +1,5 @@
 {% extends "manage/snippets/delete_dialog.html" %}
-{% load i18n lfs_tags %}
+{% load i18n lfs_tags lfs_manage_tags %}
 
 {% block title %}{% translate "Delete Product" context "manage" %}{% endblock %}
 {% block submit_label %}{% translate "Delete Product" context "manage" %}{% endblock %}
@@ -14,13 +14,13 @@
     <dd class="col-sm-8">{{ product.get_name }}</dd>
 
     <dt class="col-sm-4">{% translate "SKU" context "manage" %}:</dt>
-    <dd class="col-sm-8">{{ product.sku|default:"–" }}</dd>
+    <dd class="col-sm-8">{{ product.sku|or_dash }}</dd>
 
     <dt class="col-sm-4">{% translate "Price" context "manage" %}:</dt>
     <dd class="col-sm-8">{% if product.price %}{{ product.price|currency:request }}{% else %}–{% endif %}</dd>
 
     <dt class="col-sm-4">{% translate "Active" context "manage" %}:</dt>
-    <dd class="col-sm-8">{% if product.active %}<span class="badge bg-success">{% translate "Active" context "manage" %}</span>{% else %}<span class="badge bg-secondary">{% translate "Inactive" context "manage" %}</span>{% endif %}</dd>
+    <dd class="col-sm-8">{{ product.active|active_badge }}</dd>
 {% endblock %}
 
 {% block consequences %}{% if variant_count %}{% blocktranslate context "manage" count counter=variant_count %}Its variant will be deleted as well.{% plural %}Its {{ counter }} variants will be deleted as well.{% endblocktranslate %}{% endif %}{% endblock %}

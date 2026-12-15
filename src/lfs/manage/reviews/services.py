@@ -22,14 +22,6 @@ class ReviewFilterService:
 
         return queryset
 
-    def get_ordering(self, ordering: str, ordering_order: str = "") -> str:
-        """Get proper ordering string for queryset."""
-        if ordering == "product":
-            # Special handling for product ordering (done in view)
-            return ordering
-        else:
-            return f"{ordering_order}{ordering}"
-
 
 class ReviewDataService:
     """Service for handling review data calculations and enrichment."""

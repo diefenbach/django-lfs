@@ -10,7 +10,7 @@ from django.utils.translation import npgettext, pgettext_lazy
 from django.views.generic import TemplateView, View
 
 from lfs.catalog.models import Image
-from lfs.manage.load_on_scroll import LoadOnScrollMixin, get_page, is_rows_request
+from lfs.manage.load_on_scroll import LIST_PAGE_SIZE, LoadOnScrollMixin, get_page, is_rows_request
 
 logger = logging.getLogger(__name__)
 
@@ -63,7 +63,7 @@ class ImagesListView(PermissionRequiredMixin, LoadOnScrollMixin, ImagesTabMixin,
     rows_template_name = "manage/images/tabs/_image_cards.html"
     tab_name = "list"
     help_anchor = "global-images-management-list"
-    paginate_by = 50
+    paginate_by = LIST_PAGE_SIZE
 
     def get_queryset(self):
         """Get filtered queryset based on search query."""

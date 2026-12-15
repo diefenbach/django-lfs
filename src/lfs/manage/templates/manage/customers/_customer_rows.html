@@ -1,4 +1,4 @@
-{% load i18n lfs_tags %}
+{% load i18n lfs_tags lfs_manage_tags %}
 {% comment %}A page of the rows of the customer list, followed by the loader of the next page
 (manage/snippets/load_more.html).{% endcomment %}
 {% for customer_data in customers_with_data %}
@@ -7,44 +7,30 @@
         #{{ customer_data.customer.id }}
     </td>
     <td>
-        {% if customer_data.customer.addresses.all %}
-            {{ customer_data.customer.addresses.first.lastname }}, {{ customer_data.customer.addresses.first.firstname }}
-        {% else %}
-            -
-        {% endif %}
+        {% with address=customer_data.customer.addresses.first %}
+            {% if address.lastname and address.firstname %}{{ address.lastname }}, {{ address.firstname }}{% elif address.lastname or address.firstname %}{{ address.lastname }}{{ address.firstname }}{% else %}–{% endif %}
+        {% endwith %}
     </td>
     <td>
-        {% if customer_data.customer.user %}
-            {{ customer_data.customer.user.email }}
-        {% else %}
-            -
-        {% endif %}
+        {{ customer_data.customer.user.email|or_dash }}
     </td>
     <td>
-        <span>{{ customer_data.orders_count }}</span>
+        {{ customer_data.orders_count }}
     </td>
     <td>
-        {% if customer_data.cart_price %}
-            <span class="badge bg-primary-subtle text-primary">
-                {{ customer_data.cart_price|currency }}
-            </span>
-        {% else %}
-            -
-        {% endif %}
+        {% if customer_data.cart_price %}{{ customer_data.cart_price|currency }}{% else %}–{% endif %}
     </td>
     <td>
-        {% if customer_data.customer.user %}
-            {{ customer_data.customer.user.date_joined|date:"SHORT_DATETIME_FORMAT" }}
-        {% else %}
-            -
-        {% endif %}
+        {{ customer_data.customer.user.date_joined|short_datetime }}
     </td>
     <td class="text-center">
         <div class="btn-group btn-group-sm">
-            <a href="{% url 'lfs_manage_customer' customer_data.customer.id %}" 
+            {% translate 'View Customer' context "manage" as view_label %}
+            <a href="{% url 'lfs_manage_customer' customer_data.customer.id %}"
                 class="btn btn-outline-primary btn-sm"
-                title="{% translate 'View Customer' context "manage" %}">
-                <i class="bi bi-eye"></i>
+                onclick="event.stopPropagation();"
+                title="{{ view_label }}" aria-label="{{ view_label }}">
+                <i class="bi bi-eye" aria-hidden="true"></i>
             </a>
         </div>
     </td>

@@ -28,6 +28,8 @@ from lfs.catalog.settings import (
     PROPERTY_VALUE_TYPE_FILTER,
 )
 
+from lfs.manage.load_on_scroll import LIST_PAGE_SIZE
+
 pytestmark = pytest.mark.django_db
 
 
@@ -691,12 +693,12 @@ class TestGroupsAndProducts:
         assert "No product has this property." in response.content.decode()
 
     def test_pages_through_many_products(self, manager, colour):
-        products = [Product.objects.create(name=f"Shirt {i:02}", slug=f"shirt-{i}") for i in range(26)]
+        products = [Product.objects.create(name=f"Shirt {i:03}", slug=f"shirt-{i}") for i in range(LIST_PAGE_SIZE + 1)]
         group_with("Shirts", colour, *products)
 
         response = manager.get(reverse("lfs_manage_property_products", kwargs={"id": colour.id}), {"page": 2})
 
-        assert [p.name for p in response.context["products_page"].object_list] == ["Shirt 25"]
+        assert [p.name for p in response.context["products_page"].object_list] == [f"Shirt {LIST_PAGE_SIZE:03}"]
 
 
 class TestDelete:

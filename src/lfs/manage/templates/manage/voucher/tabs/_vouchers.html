@@ -1,4 +1,4 @@
-{% load i18n crispy_forms_tags %}
+{% load i18n crispy_forms_tags lfs_manage_tags %}
 
 {# Vouchers-Tab für VoucherGroup #}
 
@@ -110,13 +110,13 @@
                                 </td>
                                 <td>
                                     {% if voucher.kind_of == 0 %}
-                                        {{ voucher.value|floatformat:"2g" }} €
+                                        {{ voucher.value|currency }}
                                     {% else %}
-                                        {{ voucher.value|floatformat:2 }} %
+                                        {{ voucher.value|percent }}
                                     {% endif %}
                                 </td>
-                                <td>{{ voucher.start_date|date:"d.m.Y"|default:"-" }}</td>
-                                <td>{{ voucher.end_date|date:"d.m.Y"|default:"-" }}</td>
+                                <td>{{ voucher.start_date|short_date }}</td>
+                                <td>{{ voucher.end_date|short_date }}</td>
                                 <td>
                                     <span class="badge {% if voucher.status == 'valid' %}text-bg-success{% elif voucher.status == 'reserved' %}text-bg-warning{% elif voucher.status == 'used_up' %}text-bg-danger{% elif voucher.status == 'not_valid_yet' %}text-bg-info{% else %}text-bg-secondary{% endif %}">{{ voucher.status.label }}</span>
                                 </td>

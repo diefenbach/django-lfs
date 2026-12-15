@@ -1,4 +1,4 @@
-{% load i18n %}
+{% load i18n lfs_manage_tags %}
 <section id="{{ tile.key }}" class="card border-0 shadow-sm h-100">
     <div class="card-header bg-primary-subtle d-flex align-items-center gap-2">
         <h3 class="h6 card-title mb-0"><i class="bi bi-star me-1"></i>{{ tile.title }}</h3>
@@ -19,7 +19,7 @@
                 {% for review in data.reviews %}
                 {# The link stretches over the whole row: a click anywhere in it opens the review. #}
                 <tr class="position-relative">
-                    <td class="text-nowrap"><a class="stretched-link text-reset text-decoration-none" href="{% url 'lfs_manage_review' review.review_id %}">{{ review.created|date:"SHORT_DATE_FORMAT" }}</a></td>
+                    <td class="text-nowrap"><a class="stretched-link text-reset text-decoration-none" href="{% url 'lfs_manage_review' review.review_id %}">{{ review.created|short_date }}</a></td>
                     <td>{{ review.product|default:"–" }}</td>
                     <td class="text-nowrap text-warning" title="{{ review.score|floatformat:'-1' }}">{% for star in "12345" %}<i class="bi bi-star{% if forloop.counter <= review.score %}-fill{% endif %}"></i>{% endfor %}<span class="visually-hidden">{{ review.score|floatformat:'-1' }}</span></td>
                     <td class="ps-4">{% if review.active %}<span class="badge d-block bg-success-subtle text-success">{% translate 'Active' context "manage" %}</span>{% else %}<span class="badge d-block bg-warning-subtle text-warning-emphasis">{% translate 'To moderate' context "manage" %}</span>{% endif %}</td>

@@ -1,4 +1,4 @@
-{% load i18n lfs_tags %}
+{% load i18n lfs_tags lfs_manage_tags %}
 {% comment %}The carts beside a cart's page, one page of them, with the loaders before and after them
 (manage/snippets/load_more.html). The open cart is marked.{% endcomment %}
 {% include "manage/snippets/load_more.html" with page=carts_page before=True %}
@@ -11,7 +11,7 @@
            <div>
                <strong>{% translate "Cart" context "manage" %} #{{ c.id }}</strong><br>
                <small class="{% if cart.id == c.id %}text-white-50{% else %}text-muted{% endif %}">
-                   {{ c.modification_date|date:"SHORT_DATETIME_FORMAT" }}
+                   {{ c.modification_date|short_datetime }}
                </small>
            </div>
            <div class="text-end">

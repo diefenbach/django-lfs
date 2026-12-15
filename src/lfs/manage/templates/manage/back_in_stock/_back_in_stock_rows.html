@@ -1,19 +1,19 @@
-{% load i18n lfs_seo_tags %}
+{% load i18n lfs_seo_tags lfs_manage_tags %}
 {% comment %}A page of the rows of the back-in-stock list, followed by the loader of the next page
 (manage/snippets/load_more.html).{% endcomment %}
 {% for subscription in page %}
 <tr>
     <td><a href="{% url 'lfs_manage_product_data' subscription.product_id %}">{{ subscription.product|variant_name }}</a></td>
     <td><a href="mailto:{{ subscription.email }}">{{ subscription.email }}</a></td>
-    <td class="text-nowrap">{{ subscription.created|date:"SHORT_DATETIME_FORMAT" }}</td>
+    <td class="text-nowrap">{{ subscription.created|short_datetime }}</td>
     <td class="text-nowrap">
         {% if subscription.confirmed %}
-            {{ subscription.confirmed|date:"SHORT_DATETIME_FORMAT" }}
+            {{ subscription.confirmed|short_datetime }}
         {% else %}
             <span class="badge text-bg-secondary">{% translate "Not confirmed" context "manage" %}</span>
         {% endif %}
     </td>
-    <td class="text-nowrap">{{ subscription.notified|date:"SHORT_DATETIME_FORMAT" }}</td>
+    <td class="text-nowrap">{{ subscription.notified|short_datetime }}</td>
     <td class="text-center">
         <button class="btn btn-outline-danger btn-sm"
                 hx-get="{% url 'lfs_manage_delete_back_in_stock_confirm' subscription.pk %}"

@@ -37,11 +37,9 @@ def test_scrolling_the_reviews_loads_the_next_ones(manager_page: Page, shop) -> 
         Review.objects.create(content=lamp, user_name=f"Reviewer {n:02}", score=4, comment="Nice")
     manager_page.goto("/manage/reviews/")
     rows = manager_page.locator("tr.review-row")
-    expect(rows).to_have_count(30)
+    expect(rows).to_have_count(50)
     expect(manager_page.locator("[data-list-count]")).to_have_text("Count: 70")
 
-    scroll_to_end(rows)
-    expect(rows).to_have_count(60)
     scroll_to_end(rows)
 
     expect(rows).to_have_count(70)
@@ -65,7 +63,7 @@ def test_scrolling_the_orders_loads_the_next_ones(manager_page: Page, orders: li
 
 def test_scrolling_the_filtered_orders_loads_only_matching_ones(manager_page: Page, orders: list[Order]) -> None:
     manager_page.goto("/manage/orders/")
-    manager_page.get_by_placeholder("Customer name").fill("Jane")
+    manager_page.get_by_placeholder("Filter by name or order number...").fill("Jane")
     manager_page.get_by_role("button", name="Apply").click()
     rows = manager_page.locator("tr.order-row")
     expect(rows).to_have_count(50)
@@ -78,18 +76,18 @@ def test_scrolling_the_filtered_orders_loads_only_matching_ones(manager_page: Pa
 
 
 def test_the_order_sidebar_shows_the_open_order_marked_far_down(manager_page: Page, orders: list[Order]) -> None:
-    oldest = orders[0]  # the last of 120, on the last page of the sidebar
+    oldest = orders[0]  # the last of 120, on the last page of the sidebar (orders 19 to 0)
     manager_page.goto(f"/manage/order/{oldest.id}/")
     sidebar = manager_page.locator("#navigation a[data-id]")
     current = manager_page.locator('#navigation [aria-current="page"]')
     expect(current).to_contain_text(f"Order number {oldest.id}")
     expect(current).to_be_in_viewport()
-    expect(sidebar).to_have_count(8)
+    expect(sidebar).to_have_count(20)
 
     manager_page.get_by_role("link", name="Load previous").click()
 
-    expect(sidebar).to_have_count(16)
-    expect(sidebar.first).to_contain_text(f"Order number {orders[15].id}")
+    expect(sidebar).to_have_count(70)
+    expect(sidebar.first).to_contain_text(f"Order number {orders[69].id}")
     expect(current).to_contain_text(f"Order number {oldest.id}")
 
     sidebar.filter(has_text=f"Order number {orders[3].id}").click()

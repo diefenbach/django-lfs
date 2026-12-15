@@ -30,7 +30,8 @@ Back-in-stock notifications
     Whether the notifications are switched on (``On``) or off (``Off``); ``Shop settings`` leads to the preferences
     where you switch them.
 
-The list shows each notification, the newest first:
+The list shows each notification, the newest first; click a column heading to sort by it (see
+:doc:`/user/management/lists`):
 
 Product
     The product the customer waits for; a click opens it.
@@ -47,7 +48,7 @@ Confirmed
     :ref:`management_commands`).
 
 Notified
-    When the shop sent the mail that the product is deliverable again; empty while the notification waits. Notified
+    When the shop sent the mail that the product is deliverable again; ``–`` while the notification waits. Notified
     notifications are deleted 30 days after the mail by the command ``cleanup_back_in_stock``.
 
 Delete

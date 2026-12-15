@@ -1,4 +1,4 @@
-{% load i18n lfs_tags %}
+{% load i18n lfs_tags lfs_manage_tags %}
 
 <div class="row">
     <div class="col">
@@ -14,17 +14,17 @@
                     <dd class="col-sm-8">{{ review.id }}</dd>
                     
                     <dt class="col-sm-4">{% translate "Customer" context "manage" %}:</dt>
-                    <dd class="col-sm-8">{{ review.user_name|default:"-" }}</dd>
+                    <dd class="col-sm-8">{{ review.user_name|or_dash }}</dd>
                     
                     <dt class="col-sm-4">{% translate "Email" context "manage" %}:</dt>
-                    <dd class="col-sm-8">{{ review.user_email|default:"-" }}</dd>
+                    <dd class="col-sm-8">{{ review.user_email|or_dash }}</dd>
                     
                     <dt class="col-sm-4">{% translate "Product" context "manage" %}:</dt>
                     <dd class="col-sm-8">
                         {% if review.content %}
                             <a href="{% url 'lfs_manage_product_data' review.content.id %}">{{ review.content.get_name }}</a>
                         {% else %}
-                            -
+                            –
                         {% endif %}
                     </dd>
                     
@@ -40,7 +40,7 @@
                             {% endfor %}
                             ({{ review.score }}/5)
                         {% else %}
-                            -
+                            –
                         {% endif %}
                     </dd>
                     
@@ -58,7 +58,7 @@
                     </dd>
                     
                     <dt class="col-sm-4">{% translate "Created" context "manage" %}:</dt>
-                    <dd class="col-sm-8">{{ review.creation_date|date:"DATETIME_FORMAT" }}</dd>
+                    <dd class="col-sm-8">{{ review.creation_date|short_datetime }}</dd>
                 </dl>
             </div>
         </div>

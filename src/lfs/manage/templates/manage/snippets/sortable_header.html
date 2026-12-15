@@ -1,0 +1,17 @@
+{% load i18n %}
+{% comment %}
+The header of a list column the list can be ordered by (lfs.manage.list_ordering): a link that orders by the column,
+ascending, or reverses the order when the list is ordered by it already. The ordered column shows its direction and
+tells screen readers with aria-sort.
+
+Context: url (the list's set-ordering URL for the column), column, label, ordering and ordering_order (the list's
+current column and direction, "" or "-"), and class, the classes of the cell.
+{% endcomment %}
+<th{% if class %} class="{{ class }}"{% endif %}{% if ordering == column %} aria-sort="{% if ordering_order == '-' %}descending{% else %}ascending{% endif %}"{% endif %}>
+    <a href="{{ url }}" class="text-decoration-none">
+        {{ label }}
+        {% if ordering == column %}
+            <i class="bi {% if ordering_order == '-' %}bi-sort-down{% else %}bi-sort-up{% endif %}" aria-hidden="true"></i>
+        {% endif %}
+    </a>
+</th>

@@ -1,4 +1,4 @@
-{% load i18n lfs_tags %}
+{% load i18n lfs_tags lfs_manage_tags %}
 
 <div class="row">
     <div class="col">
@@ -19,20 +19,16 @@
                             <a href="{% url 'admin:auth_user_change' customer.user.id %}">{{ customer.user.username }}</a>
                             ({{ customer.user.email }})
                         {% else %}
-                            -
+                            –
                         {% endif %}
                     </dd>
                     
                     <dt class="col-sm-4">{% translate "Session" context "manage" %}:</dt>
-                    <dd class="col-sm-8">{{ customer.session|default:"-" }}</dd>
+                    <dd class="col-sm-8">{{ customer.session|or_dash }}</dd>
                     
                     <dt class="col-sm-4">{% translate "Created" context "manage" %}:</dt>
                     <dd class="col-sm-8">
-                        {% if customer.user %}
-                            {{ customer.user.date_joined|date:"DATETIME_FORMAT" }}
-                        {% else %}
-                            -
-                        {% endif %}
+                        {{ customer.user.date_joined|short_datetime }}
                     </dd>
                 </dl>
             </div>
@@ -100,7 +96,7 @@
                         {% if cart_price %}
                             {{ cart_price|currency }}
                         {% else %}
-                            -
+                            –
                         {% endif %}
                     </dd>
                 </dl>
@@ -138,14 +134,15 @@
                                 <td>
                                     <a href="{% url 'lfs_manage_order' order.id %}">{{ order.number|default:order.id }}</a>
                                 </td>
-                                <td>{{ order.created|date:"SHORT_DATETIME_FORMAT" }}</td>
+                                <td>{{ order.created|short_datetime }}</td>
                                 <td>
                                     {{ order.get_state_display }}
                                 </td>
                                 <td>{{ order.price|currency }}</td>
                                 <td>
-                                    <a href="{% url 'lfs_manage_order' order.id %}" class="btn btn-sm btn-outline-primary">
-                                        <i class="bi bi-eye"></i>
+                                    {% translate 'View Order' context "manage" as view_label %}
+                                    <a href="{% url 'lfs_manage_order' order.id %}" class="btn btn-sm btn-outline-primary" title="{{ view_label }}" aria-label="{{ view_label }}">
+                                        <i class="bi bi-eye" aria-hidden="true"></i>
                                     </a>
                                 </td>
                             </tr>

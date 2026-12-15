@@ -38,6 +38,7 @@
                             {% csrf_token %}
                             <input type="hidden" name="customer_id" value="{{ customer.id }}">
                             <div class="mb-2">
+                                <label class="visually-hidden" for="{{ filter_form.name.id_for_label }}">{{ filter_form.name.label }}</label>
                                 {{ filter_form.name }}
                                 {% if filter_form.name.errors %}
                                     <div class="invalid-feedback d-block">
@@ -46,6 +47,7 @@
                                 {% endif %}
                             </div>
                             <div class="mb-2">
+                                <label class="visually-hidden" for="{{ filter_form.start.id_for_label }}">{{ filter_form.start.label }}</label>
                                 {{ filter_form.start }}
                                 {% if filter_form.start.errors %}
                                     <div class="invalid-feedback d-block">
@@ -54,6 +56,7 @@
                                 {% endif %}
                             </div>
                             <div class="mb-2">
+                                <label class="visually-hidden" for="{{ filter_form.end.id_for_label }}">{{ filter_form.end.label }}</label>
                                 {{ filter_form.end }}
                                 {% if filter_form.end.errors %}
                                     <div class="invalid-feedback d-block">

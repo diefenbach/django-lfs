@@ -85,7 +85,7 @@ def test_delivery_time_dialog_shows_min_and_max_with_their_unit(authenticated_cl
     "discount_type, value, expected",
     [
         (DISCOUNT_TYPE_PERCENTAGE, 2, "2 %"),
-        (DISCOUNT_TYPE_PERCENTAGE, 7.5, "7,50 %"),
+        (DISCOUNT_TYPE_PERCENTAGE, 7.5, "7,5 %"),
         (DISCOUNT_TYPE_ABSOLUTE, 5, "5,00 EUR"),
     ],
 )

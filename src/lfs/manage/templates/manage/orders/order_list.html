@@ -37,6 +37,7 @@
                         <form method="post" action="{% url 'lfs_manage_set_order_filter' %}">
                             {% csrf_token %}
                             <div class="mb-2">
+                                <label class="visually-hidden" for="{{ filter_form.name.id_for_label }}">{{ filter_form.name.label }}</label>
                                 {{ filter_form.name }}
                                 {% if filter_form.name.errors %}
                                     <div class="invalid-feedback d-block">
@@ -45,6 +46,7 @@
                                 {% endif %}
                             </div>
                             <div class="mb-2">
+                                <label class="visually-hidden" for="{{ filter_form.start.id_for_label }}">{{ filter_form.start.label }}</label>
                                 {{ filter_form.start }}
                                 {% if filter_form.start.errors %}
                                     <div class="invalid-feedback d-block">
@@ -53,6 +55,7 @@
                                 {% endif %}
                             </div>
                             <div class="mb-2">
+                                <label class="visually-hidden" for="{{ filter_form.end.id_for_label }}">{{ filter_form.end.label }}</label>
                                 {{ filter_form.end }}
                                 {% if filter_form.end.errors %}
                                     <div class="invalid-feedback d-block">
@@ -61,6 +64,7 @@
                                 {% endif %}
                             </div>
                             <div class="mb-2">
+                                <label class="visually-hidden" for="{{ filter_form.state.id_for_label }}">{{ filter_form.state.label }}</label>
                                 {{ filter_form.state }}
                                 {% if filter_form.state.errors %}
                                     <div class="invalid-feedback d-block">
@@ -69,6 +73,7 @@
                                 {% endif %}
                             </div>
                             <div class="mb-2">
+                                <label class="visually-hidden" for="{{ filter_form.payment_method.id_for_label }}">{{ filter_form.payment_method.label }}</label>
                                 {{ filter_form.payment_method }}
                                 {% if filter_form.payment_method.errors %}
                                     <div class="invalid-feedback d-block">
@@ -107,10 +112,16 @@
                                 <table class="table table-striped table-hover mb-0">
                                     <thead>
                                         <tr>
-                                            <th>{% translate "Order number" context "manage" %}</th>
-                                            <th>{% translate "Customer" context "manage" %}</th>
-                                            <th>{% translate "Created" context "manage" %}</th>
-                                            <th>{% translate "State" context "manage" %}</th>
+                                            {% url 'lfs_manage_set_order_ordering' 'number' as sort_url %}{% translate "Order number" context "manage" as sort_label %}
+                                            {% include "manage/snippets/sortable_header.html" with url=sort_url column="number" label=sort_label %}
+                                            {% url 'lfs_manage_set_order_ordering' 'customer' as sort_url %}{% translate "Customer" context "manage" as sort_label %}
+                                            {% include "manage/snippets/sortable_header.html" with url=sort_url column="customer" label=sort_label %}
+                                            {% url 'lfs_manage_set_order_ordering' 'created' as sort_url %}{% translate "Created" context "manage" as sort_label %}
+                                            {% include "manage/snippets/sortable_header.html" with url=sort_url column="created" label=sort_label %}
+                                            {% url 'lfs_manage_set_order_ordering' 'price' as sort_url %}{% translate "Total" context "manage" as sort_label %}
+                                            {% include "manage/snippets/sortable_header.html" with url=sort_url column="price" label=sort_label class="text-end" %}
+                                            {% url 'lfs_manage_set_order_ordering' 'state' as sort_url %}{% translate "State" context "manage" as sort_label %}
+                                            {% include "manage/snippets/sortable_header.html" with url=sort_url column="state" label=sort_label %}
                                             <th class="text-center">{% translate "Actions" context "manage" %}</th>
                                         </tr>
                                     </thead>

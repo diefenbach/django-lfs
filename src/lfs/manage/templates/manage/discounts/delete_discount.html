@@ -1,5 +1,5 @@
 {% extends "manage/snippets/delete_dialog.html" %}
-{% load i18n lfs_tags %}
+{% load i18n lfs_tags lfs_manage_tags %}
 
 {% block title %}{% translate "Delete Discount" context "manage" %}{% endblock %}
 {% block submit_label %}{% translate "Delete Discount" context "manage" %}{% endblock %}
@@ -16,14 +16,14 @@
     <dt class="col-sm-4">{% translate "Value" context "manage" %}:</dt>
     <dd class="col-sm-8">
         {% if is_percentage %}
-            {{ discount.value|floatformat:"-2" }} %
+            {{ discount.value|percent }}
         {% else %}
             {{ discount.value|currency:request }}
         {% endif %}
     </dd>
 
     <dt class="col-sm-4">{% translate "Active" context "manage" %}:</dt>
-    <dd class="col-sm-8">{% if discount.active %}<span class="badge bg-success">{% translate "Active" context "manage" %}</span>{% else %}<span class="badge bg-secondary">{% translate "Inactive" context "manage" %}</span>{% endif %}</dd>
+    <dd class="col-sm-8">{{ discount.active|active_badge }}</dd>
 {% endblock %}
 
 {% block action %}{% url 'lfs_manage_delete_discount' discount.id %}{% endblock %}

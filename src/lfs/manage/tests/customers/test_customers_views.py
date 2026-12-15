@@ -16,6 +16,7 @@ from lfs.catalog.models import Product
 from lfs.customer.models import Customer
 from lfs.order.models import Order
 from lfs.shipping.models import ShippingMethod
+from lfs.manage.load_on_scroll import LIST_PAGE_SIZE
 
 pytestmark = pytest.mark.django_db
 
@@ -160,7 +161,7 @@ class TestList:
         content = manager.get(LIST).content.decode()
 
         assert shown_in_order(content, f"#{new.id}\n", f"#{old.id}\n")
-        assert '<i class="bi bi-sort-down"></i>' in content
+        assert '<i class="bi bi-sort-down" aria-hidden="true"></i>' in content
 
     def test_the_id_column_once_sorts_the_oldest_customer_first(self, manager):
         old = customer("Old")
@@ -170,7 +171,7 @@ class TestList:
         content = manager.get(LIST).content.decode()
 
         assert shown_in_order(content, f"#{old.id}\n", f"#{new.id}\n")
-        assert '<i class="bi bi-sort-up"></i>' in content
+        assert '<i class="bi bi-sort-up" aria-hidden="true"></i>' in content
 
     def test_ordering_by_a_column_and_again_reverses_it(self, manager):
         customer("Bob", lastname="Smith", email="b@example.com")
@@ -188,11 +189,11 @@ class TestList:
         assert by_lastname_reversed == ["anna", "bob", "carl"]
         assert by_email == ["carl", "bob", "anna"]
 
-    def test_shows_30_customers_per_page(self, manager):
-        for i in range(32):
+    def test_shows_a_list_page_of_customers_per_page(self, manager):
+        for i in range(LIST_PAGE_SIZE + 2):
             customer(f"Customer{i}")
 
-        assert len(listed(manager)) == 30
+        assert len(listed(manager)) == LIST_PAGE_SIZE
         assert len(listed(manager, page=2)) == 2
 
 

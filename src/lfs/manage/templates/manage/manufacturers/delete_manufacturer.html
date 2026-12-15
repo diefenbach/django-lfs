@@ -1,5 +1,5 @@
 {% extends "manage/snippets/delete_dialog.html" %}
-{% load i18n %}
+{% load i18n lfs_manage_tags %}
 
 {% block title %}{% translate "Delete Manufacturer" context "manage" %}{% endblock %}
 {% block submit_label %}{% translate "Delete Manufacturer" context "manage" %}{% endblock %}
@@ -14,7 +14,7 @@
     <dd class="col-sm-8">{{ manufacturer.name }}</dd>
 
     <dt class="col-sm-4">{% translate "Slug" context "manage" %}:</dt>
-    <dd class="col-sm-8">{{ manufacturer.slug|default:"–" }}</dd>
+    <dd class="col-sm-8">{{ manufacturer.slug|or_dash }}</dd>
 
     <dt class="col-sm-4">{% translate "Products" context "manage" %}:</dt>
     <dd class="col-sm-8">{{ manufacturer.products.count }}</dd>

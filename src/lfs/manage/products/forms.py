@@ -46,7 +46,7 @@ class ProductFilterForm(forms.Form):
     name = forms.CharField(
         required=False,
         widget=forms.TextInput(
-            attrs={"class": "form-control form-control-sm", "placeholder": pgettext_lazy("manage", "Product name")}
+            attrs={"class": "form-control form-control-sm", "placeholder": pgettext_lazy("manage", "Filter by name...")}
         ),
         label=pgettext_lazy("manage", "Name"),
     )
@@ -59,7 +59,7 @@ class ProductFilterForm(forms.Form):
     )
     sub_type = forms.ChoiceField(
         required=False,
-        choices=[("", pgettext_lazy("manage", "All Producttypes"))] + list(PRODUCT_TYPE_FORM_CHOICES),
+        choices=[("", pgettext_lazy("manage", "All"))] + list(PRODUCT_TYPE_FORM_CHOICES),
         widget=forms.Select(attrs={"class": "form-control form-control-sm"}),
         label=pgettext_lazy("manage", "Product Type"),
     )
@@ -72,7 +72,7 @@ class ProductFilterForm(forms.Form):
     status = forms.ChoiceField(
         required=False,
         choices=[
-            ("", pgettext_lazy("manage", "All Status")),
+            ("", pgettext_lazy("manage", "All")),
             ("active", pgettext_lazy("manage", "Active")),
             ("inactive", pgettext_lazy("manage", "Inactive")),
         ],
@@ -82,7 +82,7 @@ class ProductFilterForm(forms.Form):
     stock = forms.ChoiceField(
         required=False,
         choices=[
-            ("", pgettext_lazy("manage", "All stock")),
+            ("", pgettext_lazy("manage", "All")),
             ("out", pgettext_lazy("manage", "Out of stock")),
             ("low", pgettext_lazy("manage", "Low stock")),
         ],
@@ -97,7 +97,7 @@ class ProductFilterForm(forms.Form):
         default_calc = lfs.core.utils.get_default_shop().price_calculator
 
         # Build price calculator choices with default indicator
-        calc_choices = [("", pgettext_lazy("manage", "All Calculators"))]
+        calc_choices = [("", pgettext_lazy("manage", "All"))]
         for calc in lfs_setting("LFS_PRICE_CALCULATORS"):
             if calc[0] == default_calc:
                 label = f"{calc[1]} (Default)"

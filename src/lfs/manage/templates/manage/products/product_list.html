@@ -50,13 +50,18 @@
                                     <thead>
                                         <tr>
                                             <th>{% translate "Image" context "manage" %}</th>
-                                            <th>{% translate "Name" context "manage" %}</th>
-                                            <th>{% translate "SKU" context "manage" %}</th>
+                                            {% url 'lfs_manage_set_product_ordering' 'name' as sort_url %}{% translate "Name" context "manage" as sort_label %}
+                                            {% include "manage/snippets/sortable_header.html" with url=sort_url column="name" label=sort_label %}
+                                            {% url 'lfs_manage_set_product_ordering' 'sku' as sort_url %}{% translate "SKU" context "manage" as sort_label %}
+                                            {% include "manage/snippets/sortable_header.html" with url=sort_url column="sku" label=sort_label %}
                                             <th>{% translate "Type" context "manage" %}</th>
                                             <th>{% translate "Categories" context "manage" %}</th>
-                                            <th>{% translate "Price" context "manage" %}</th>
-                                            <th>{% translate "Stock" context "manage" %}</th>
-                                            <th>{% translate "Status" context "manage" %}</th>
+                                            {% url 'lfs_manage_set_product_ordering' 'price' as sort_url %}{% translate "Price" context "manage" as sort_label %}
+                                            {% include "manage/snippets/sortable_header.html" with url=sort_url column="price" label=sort_label %}
+                                            {% url 'lfs_manage_set_product_ordering' 'stock' as sort_url %}{% translate "Stock" context "manage" as sort_label %}
+                                            {% include "manage/snippets/sortable_header.html" with url=sort_url column="stock" label=sort_label %}
+                                            {% url 'lfs_manage_set_product_ordering' 'active' as sort_url %}{% translate "Status" context "manage" as sort_label %}
+                                            {% include "manage/snippets/sortable_header.html" with url=sort_url column="active" label=sort_label %}
                                             <th class="text-center">{% translate "Actions" context "manage" %}</th>
                                         </tr>
                                     </thead>

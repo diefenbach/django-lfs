@@ -8,6 +8,10 @@ from django.template.loader import render_to_string
 
 from lfs.catalog.models import Category
 
+# The empty value of the management: a cell or field without a value shows it, and so does the empty option of a
+# select (see the formats in lfs.manage.templatetags.lfs_manage_tags).
+EMPTY = "–"
+
 
 def get_current_page(request, objs, obj, amount):
     """Returns the current page of obj within objs."""

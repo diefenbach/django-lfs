@@ -1,4 +1,4 @@
-{% load i18n %}
+{% load i18n lfs_manage_tags %}
 {% comment %}The orders beside an order's page, one page of them, with the loaders before and after them
 (manage/snippets/load_more.html). The open order is marked.{% endcomment %}
 {% include "manage/snippets/load_more.html" with page=orders_page before=True %}
@@ -16,7 +16,7 @@
            </div>
            <div class="text-end">
                <small class="{% if current_order.id == order.id %}text-white-50{% else %}text-muted{% endif %}">
-                   {{ order.created|date:"SHORT_DATETIME_FORMAT" }}
+                   {{ order.created|short_datetime }}
                </small>
            </div>
        </div>
