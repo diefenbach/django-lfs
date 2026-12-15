@@ -17,9 +17,5 @@ Confirms saving the Products tab of a manufacturer while it moves products here 
     {% endfor %}
 </ul>
 
-<div class="d-flex justify-content-start gap-2">
-    <button type="submit" form="product-list-form" name="confirmed" value="1" class="btn btn-primary" data-bs-dismiss="modal">
-        <i class="bi bi-save me-1" aria-hidden="true"></i>{% translate "Save" context "button" %}
-    </button>
-    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% translate "Cancel" context "manage" %}</button>
-</div>
+{% translate "Save and move" context "manage" as label %}
+{% include "manage/snippets/dialog_buttons.html" with label=label icon="save" form_id="product-list-form" confirmed=True only %}

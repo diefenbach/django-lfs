@@ -23,14 +23,14 @@
                                 <input type="hidden" name="q" value="{{ search_query }}">
                                 {% include "manage/products/_filter_fields.html" %}
                                 <div class="btn-group d-flex mt-2">
-                                    <button type="submit" class="btn btn-primary btn-sm">
-                                        <i class="bi bi-check-circle me-1"></i>{% translate "Apply" context "manage" %}
-                                    </button>
                                     <a href="{% url 'lfs_reset_product_filters' product.id %}{% if search_query %}?q={{ search_query|urlencode }}{% endif %}"
                                        class="btn btn-outline-secondary btn-sm"
                                        onclick="var s=document.getElementById('product-search'); this.href=this.pathname+(s && s.value ? '?q='+encodeURIComponent(s.value) : '');">
                                         <i class="bi bi-arrow-clockwise me-1"></i>{% translate "Reset" context "manage" %}
                                     </a>
+                                    <button type="submit" class="btn btn-primary btn-sm">
+                                        <i class="bi bi-check-circle me-1"></i>{% translate "Apply" context "manage" %}
+                                    </button>
                                 </div>
                             </form>
                         </div>

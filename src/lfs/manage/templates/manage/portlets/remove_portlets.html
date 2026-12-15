@@ -14,9 +14,5 @@ The confirming button submits the tab's form (#portlets-form) with "confirmed".
     {% endfor %}
 </ul>
 
-<div class="d-flex justify-content-start gap-2">
-    <button type="submit" form="portlets-form" name="confirmed" value="1" class="btn btn-danger" data-bs-dismiss="modal">
-        <i class="bi bi-save me-1" aria-hidden="true"></i>{% translate "Save and delete" context "manage" %}
-    </button>
-    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% translate "Cancel" context "manage" %}</button>
-</div>
+{% translate "Save and delete" context "manage" as label %}
+{% include "manage/snippets/dialog_buttons.html" with label=label icon="save" danger=True form_id="portlets-form" confirmed=True only %}

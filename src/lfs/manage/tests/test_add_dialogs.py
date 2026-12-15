@@ -18,6 +18,7 @@ from lfs.core.models import Action, ActionGroup
 from lfs.customer_tax.models import CustomerTax
 from lfs.discounts.models import Discount
 from lfs.discounts.settings import DISCOUNT_TYPE_ABSOLUTE
+from lfs.manage.tests.test_delete_dialogs import _Dialog as DialogParser
 from lfs.page.models import Page
 from lfs.payment.models import PaymentMethod
 from lfs.shipping.models import ShippingMethod
@@ -230,3 +231,16 @@ def test_valid_input_sends_the_browser_to_the_new_object_with_its_message(manage
     [new] = dialog.model.objects.exclude(pk__in=before)
     assert response["HX-Redirect"].split("?")[0] == reverse(dialog.detail_url, kwargs={dialog.detail_kwarg: new.pk})
     assert dialog.message in manager.get(response["HX-Redirect"], follow=True).content.decode()
+
+
+@dialogs
+def test_dialog_has_cancel_on_the_left_and_a_button_that_says_what_it_adds(manager: Client, dialog: Dialog):
+    """Catches Cancel on the right of the primary button and a bare "Save" that does not say what happens."""
+    content = manager.get(dialog.url()).content.decode()
+    parsed = DialogParser()
+    parsed.feed(content)
+
+    *_, cancel, submit = parsed.buttons
+    assert (cancel["type"], cancel["text"], "data-bs-dismiss" in cancel) == ("button", "Cancel", True)
+    assert submit["type"] == "submit"
+    assert submit["text"].startswith("Add "), "the button does not say what it adds"

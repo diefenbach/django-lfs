@@ -15,13 +15,6 @@ tab, with prices not saved yet, stays as it is.
       hx-on::after-request="if (event.detail.elt === this && event.detail.successful) bootstrap.Modal.getInstance(this.closest('.modal'))?.hide()">
     {% csrf_token %}
     {% include "manage/criteria/criteria_table.html" %}
-    <div class="d-flex justify-content-end gap-2 mt-3">
-        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
-            {% translate 'Cancel' context "manage" %}
-        </button>
-        <button type="submit" class="btn btn-primary">
-            <i class="bi bi-save" aria-hidden="true"></i>
-            {% translate "Save" context "button" %}
-        </button>
-    </div>
+    {% translate "Save criteria" context "manage" as label %}
+    {% include "manage/snippets/dialog_buttons.html" with label=label icon="save" only %}
 </form>

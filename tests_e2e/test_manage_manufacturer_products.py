@@ -58,7 +58,7 @@ def test_a_product_of_another_manufacturer_dragged_in_moves_here_after_confirmin
 
     manager_page.locator(".lfs-action-bar").get_by_role("button", name="Save").click()
     with manager_page.expect_navigation():
-        dialog.get_by_role("button", name="Save").click()
+        dialog.get_by_role("button", name="Save and move").click()
     assert stored(acme) == ["Apple", "Lamp", "Pear"]
     assert stored(other) == ["Table"]
 

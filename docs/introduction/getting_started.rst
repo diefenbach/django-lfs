@@ -20,6 +20,11 @@ Log In
 The menu at the top leads to all areas of the management interface: ``Shop``, ``Catalog``, ``Properties``,
 ``HTML``, ``Customers``, ``Marketing`` and ``Utils``.
 
+Adding and deleting happen in dialogs. Their buttons are always in the same order: ``Cancel`` on the left closes the
+dialog without changes, the button on the right says what it does, such as ``Add shipping method`` or ``Delete
+shipping method``. Before something is deleted, the dialog shows what it is, says what happens to the data that
+depends on it, and reminds you that a deletion cannot be undone.
+
 Add Countries
 =============
 

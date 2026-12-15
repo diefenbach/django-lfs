@@ -1,43 +1,26 @@
+{% extends "manage/snippets/delete_dialog.html" %}
 {% load i18n lfs_tags %}
 
-<h5 id="modal-title-lg" class="modal-title" hx-swap-oob="true">
-    {% translate 'Delete Order' context "manage" %}
-</h5>
+{% block title %}{% translate "Delete Order" context "manage" %}{% endblock %}
+{% block submit_label %}{% translate "Delete Order" context "manage" %}{% endblock %}
 
-<div class="alert alert-danger">
-    <i class="bi bi-exclamation-triangle me-2"></i>
-    {% translate 'Are you sure you want to delete this order?' context "manage" %}
-</div>
+{% block question %}{% translate "Are you sure you want to delete this order?" context "manage" %}{% endblock %}
 
-<div class="card mb-3">
-    <div class="card-body">
-        <h6 class="card-title">{% translate "Order Details" context "manage" %}</h6>
-        <dl class="row mb-0">
-            <dt class="col-sm-4">{% translate "Order number" context "manage" %}:</dt>
-            <dd class="col-sm-8">{{ order.number|default:order.id }}</dd>
-            
-            <dt class="col-sm-4">{% translate "Customer" context "manage" %}:</dt>
-            <dd class="col-sm-8">
-                {{ order.customer_firstname }} {{ order.customer_lastname }}
-            </dd>
-            
-            <dt class="col-sm-4">{% translate "Total" context "manage" %}:</dt>
-            <dd class="col-sm-8">{{ order.price|currency:request }}</dd>
-            
-            <dt class="col-sm-4">{% translate "Status" context "manage" %}:</dt>
-            <dd class="col-sm-8">{{ order.get_state_display }}</dd>
-        </dl>
-    </div>
-</div>
+{% block details %}
+    <dt class="col-sm-4">{% translate "Order number" context "manage" %}:</dt>
+    <dd class="col-sm-8">{{ order.number|default:order.id }}</dd>
 
-<div class="d-flex justify-content-start gap-2">
-    <form method="post" action="{% url 'lfs_manage_delete_order' order.id %}" class="d-inline">
-        {% csrf_token %}
-        <button type="submit" class="btn btn-danger">
-            <i class="bi bi-trash me-1"></i>{% translate 'Delete Order' context "manage" %}
-        </button>
-    </form>
-    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-        {% translate 'Cancel' context "manage" %}
-    </button>
-</div>
+    <dt class="col-sm-4">{% translate "Customer" context "manage" %}:</dt>
+    <dd class="col-sm-8">{{ order.customer_firstname }} {{ order.customer_lastname }}</dd>
+
+    <dt class="col-sm-4">{% translate "Total" context "manage" %}:</dt>
+    <dd class="col-sm-8">{{ order.price|currency:request }}</dd>
+
+    <dt class="col-sm-4">{% translate "Status" context "manage" %}:</dt>
+    <dd class="col-sm-8">{{ order.get_state_display }}</dd>
+
+    <dt class="col-sm-4">{% translate "Created" context "manage" %}:</dt>
+    <dd class="col-sm-8">{{ order.created|date:"SHORT_DATETIME_FORMAT" }}</dd>
+{% endblock %}
+
+{% block action %}{% url 'lfs_manage_delete_order' order.id %}{% endblock %}
