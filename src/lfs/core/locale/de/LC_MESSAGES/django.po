@@ -7776,6 +7776,16 @@ msgstr ""
 msgid "Delete image"
 msgstr "Bild löschen"
 
+#: manage/menu.py
+msgctxt "manage"
+msgid "Sales"
+msgstr "Verkauf"
+
+#: manage/menu.py
+msgctxt "manage"
+msgid "System"
+msgstr "System"
+
 #~ msgctxt "manage"
 #~ msgid "Customer tax has been created."
 #~ msgstr "Kunden-Mehrwertsteuer wurde angelegt."

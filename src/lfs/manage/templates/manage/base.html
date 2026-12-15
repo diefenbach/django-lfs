@@ -72,83 +72,18 @@
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'lfs_manage_dashboard' %}">{% translate "Dashboard" context "manage" %}</a>
                     </li>
+                    {# The groups in a fixed order, their items in alphabetical order of the language (lfs.manage.menu). #}
+                    {% manage_menu as menu %}
+                    {% for group in menu %}
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="shopDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            {% translate 'Shop' context "manage" %}
-                        </a>
-                        <ul class="dropdown-menu" aria-labelledby="shopDropdown">
-                            <li><a class="dropdown-item" href="{% url 'lfs_manage_actions' %}">{% translate 'Actions' context "manage" %}</a></li>
-                            <li><a class="dropdown-item" href="{% url 'lfs_manage_delivery_times' %}">{% translate "Delivery times" context "manage" %}</a></li>
-                            <li><a class="dropdown-item" href="{% url 'lfs_manage_manufacturers' %}">{% translate 'Manufacturers' context "manage" %}</a></li>
-                            <li><a class="dropdown-item" href="{% url 'lfs_manage_payment_methods' %}">{% translate "Payment methods" context "manage" %}</a></li>
-                            <li><a class="dropdown-item" href="{% url 'lfs_manage_shop_data' %}">{% translate "Shop settings" context "manage" %}</a></li>
-                            <li><a class="dropdown-item" href="{% url 'lfs_manage_shipping' %}">{% translate "Shipping methods" context "manage" %}</a></li>
-                            <li><a class="dropdown-item" href="{% url 'lfs_manage_taxes' %}">{% translate "Product taxes" context "manage" %}</a></li>
-                            <li><a class="dropdown-item" href="{% url 'lfs_manage_customer_taxes' %}">{% translate "Customer taxes" context "manage" %}</a></li>
-                            <li><a class="dropdown-item" href="{% url 'lfs_manage_images_list' %}">{% translate 'Images' context "manage" %}</a></li>
+                        <a class="nav-link dropdown-toggle" href="#" id="{{ group.id }}Dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">{{ group.label }}</a>
+                        <ul class="dropdown-menu" aria-labelledby="{{ group.id }}Dropdown">
+                            {% for item in group.items %}
+                            <li><a class="dropdown-item" href="{{ item.url }}">{{ item.label }}</a></li>
+                            {% endfor %}
                         </ul>
                     </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="catalogDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            {% translate 'Catalog' context "manage" %}
-                        </a>
-                        <ul class="dropdown-menu" aria-labelledby="catalogDropdown">
-                            <li><a class="dropdown-item" href="{% url 'lfs_manage_categories' %}">{% translate 'Categories' context "manage" %}</a></li>
-                            <li><a class="dropdown-item" href="{% url 'lfs_manage_products' %}">{% translate 'Products' context "manage" %}</a></li>
-                            <li><a class="dropdown-item" href="{% url 'lfs_manage_products_list' %}">{% translate "Product overview" context "manage" %}</a></li>
-                        </ul>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="propertiesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            {% translate 'Properties' context "manage" %}
-                        </a>
-                        <ul class="dropdown-menu" aria-labelledby="propertiesDropdown">
-                            <li><a class="dropdown-item" href="{% url 'lfs_manage_properties' %}">{% translate 'Properties' context "manage" %}</a></li>
-                            <li><a class="dropdown-item" href="{% url 'lfs_manage_property_groups' %}">{% translate "Property groups" context "manage" %}</a></li>
-                        </ul>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="htmlDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            {% translate 'HTML' context "manage" %}
-                        </a>
-                        <ul class="dropdown-menu" aria-labelledby="htmlDropdown">
-                            <li><a class="dropdown-item" href="{% url 'lfs_manage_pages' %}">{% translate 'Pages' context "manage" %}</a></li>
-                            <li><a class="dropdown-item" href="{% url 'lfs_manage_static_blocks' %}">{% translate 'Static blocks' context "manage" %}</a></li>
-                        </ul>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="customersDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            {% translate 'Customers' context "manage" %}
-                        </a>
-                        <ul class="dropdown-menu" aria-labelledby="customersDropdown">
-                            <li><a class="dropdown-item" href="{% url 'lfs_manage_carts' %}">{% translate 'Carts' context "manage" %}</a></li>
-                            <li><a class="dropdown-item" href="{% url 'lfs_manage_customers' %}">{% translate 'Customers' context "manage" %}</a></li>
-                            <li><a class="dropdown-item" href="{% url 'lfs_manage_orders' %}">{% translate 'Orders' context "manage" %}</a></li>
-                            <li><a class="dropdown-item" href="{% url 'lfs_manage_reviews' %}">{% translate 'Reviews' context "manage" %}</a></li>
-                        </ul>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="marketingDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            {% translate 'Marketing' context "manage" %}
-                        </a>
-                        <ul class="dropdown-menu" aria-labelledby="marketingDropdown">
-                            <li><a class="dropdown-item" href="{% url 'lfs_manage_featured' %}">{% translate "Featured products" context "manage" %}</a></li>
-                            <li><a class="dropdown-item" href="{% url 'lfs_manage_topseller' %}">{% translate "Topsellers" context "manage" %}</a></li>
-                            <li><a class="dropdown-item" href="{% url 'lfs_manage_voucher_groups' %}">{% translate "Voucher groups" context "manage" %}</a></li>
-                            <li><a class="dropdown-item" href="{% url 'lfs_manage_discounts' %}">{% translate 'Discounts' context "manage" %}</a></li>
-                            <li><a class="dropdown-item" href="{% url 'lfs_manage_rating_mails' %}">{% translate "Rating mails" context "manage" %}</a></li>
-                            <li><a class="dropdown-item" href="{% url 'lfs_manage_back_in_stock' %}">{% translate 'Back-in-stock notifications' context "manage" %}</a></li>
-                        </ul>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="utilsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            {% translate 'Utils' context "manage" %}
-                        </a>
-                        <ul class="dropdown-menu" aria-labelledby="utilsDropdown">
-                            <li><a class="dropdown-item" href="{% url 'lfs_manage_tools' %}">{% translate "Tools" context "manage" %}</a></li>
-                            <li><a class="dropdown-item" href="{% url 'lfs_manage_environment' %}">{% translate 'Environment' context "manage" %}</a></li>
-                        </ul>
-                    </li>
+                    {% endfor %}
                 </ul>
                 {# The help link opens the page's help; on a page with tabs the section of the open tab (help_anchor of the tab's view). #}
                 {# Help and the user menu at the right edge: from lg to 1400 pixels only their icons (names as tooltips), so the header fits. #}

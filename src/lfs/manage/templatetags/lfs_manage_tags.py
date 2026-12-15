@@ -6,6 +6,7 @@ from django.utils.translation import pgettext_lazy
 
 from lfs.catalog.models import Category
 from lfs.manufacturer.models import Manufacturer
+from lfs.manage.menu import MenuGroup, menu
 
 register = template.Library()
 
@@ -123,3 +124,10 @@ def picker_format(name: str) -> str:
     for code, token in PICKER_TOKENS.items():
         result = result.replace(code, token)
     return result
+
+
+@register.simple_tag
+def manage_menu() -> list[MenuGroup]:
+    """Return the groups of the management's main menu (lfs.manage.menu) for base.html."""
+    return menu()
+
