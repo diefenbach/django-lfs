@@ -1,13 +1,14 @@
-=========
-Customers
-=========
+=====
+Sales
+=====
 
-This section describes the management interfaces of the ``Customers`` menu.
+This section describes the management interfaces of the ``Sales`` menu.
 
 .. toctree::
    :maxdepth: 2
 
-   carts.rst
-   customers.rst
    orders.rst
+   customers.rst
+   carts.rst
    reviews.rst
+   ../marketing/rating_mails.rst

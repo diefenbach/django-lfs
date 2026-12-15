@@ -1,8 +1,8 @@
-====
-HTML
-====
+=======
+Content
+=======
 
-This section describes the management interfaces of the ``HTML`` menu.
+This section describes the management interfaces of the ``Content`` menu.
 
 .. toctree::
    :maxdepth: 2

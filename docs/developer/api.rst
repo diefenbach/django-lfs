@@ -701,3 +701,54 @@ because the save pill sees a changed order by the order of the fields.
     the posted order; items that were not posted follow in their stored order. Ids of other objects are ignored.
     Deleting needs ``confirmed``: without it nothing is saved and the function returns ``False``, otherwise
     ``True``.
+
+.. _api_page_header:
+
+Page header, title and empty state
+----------------------------------
+
+Every management page has the same head, and a page of an add-on should have it too. Its browser title is
+"Object – Area – LFS" (on a list or a page of its own "Area – LFS"): the block ``title`` of the page ends with
+``" – "`` and ``manage/base.html`` adds ``LFS``::
+
+    {% block title %}{{ page.title }} – {% translate "Pages" context "manage" %} – {% endblock %}
+
+The header is the tag ``page_header`` of ``lfs_manage_tags``. It renders ``manage/snippets/page_header.html``: the
+breadcrumb as the page's only ``<h1>``, starting with ``section``, which is named like the page's menu item, and the
+header actions in the order add, further actions, delete, view in shop. From 992 pixels (``lg``) the actions stand
+in a row; on a narrower window they fold into one ``Actions`` menu. The tag takes named arguments only:
+
+``section``
+    The first item of the breadcrumb (required); ``section_url`` makes it a link, for example to the list.
+
+``title``
+    The object the page shows; left out on lists and pages of their own.
+
+``count``
+    The number of entries of a list, shown beside the heading.
+
+``add_url``, ``add_label``, ``delete_url``, ``delete_label``
+    The URLs of the dialogs to add an object and to delete this one, which open in ``#modal-body-lg``, and the
+    labels of their buttons.
+
+``view_url``
+    The object in the shop, opened in a new tab as ``View in shop``. ``preview_url`` shows a preview in
+    ``#modal-body-xl`` instead, where the object has no page in the shop.
+
+What stands between ``page_header`` and ``endpage_header`` is rendered as further actions after adding: buttons
+with the classes ``btn btn-sm btn-outline-primary`` and ``type="button"``. ::
+
+    {% load lfs_manage_tags %}
+    {% translate "Pages" context "manage" as header_section %}
+    {% url "lfs_add_page" as header_add_url %}
+    {% translate "Add Page" context "manage" as header_add_label %}
+    {% page_header section=header_section title=page.title add_url=header_add_url add_label=header_add_label %}
+        <button type="button" class="btn btn-sm btn-outline-primary" hx-get="…" hx-target="#modal-body-lg">…</button>
+    {% endpage_header %}
+
+An area without objects shows ``manage/snippets/empty_state.html`` below the header, with ``icon`` (a Bootstrap
+icon such as ``bi-file-earmark-text``), ``heading`` ("No pages"), an optional ``text`` and, where objects can be
+added, ``add_url`` and ``add_label``, labelled like the header's add action.
+
+The main menu comes from ``lfs.manage.menu``: its groups in a fixed order (catalog, sales, marketing, content, shop,
+system) and their items sorted by their names in the language of the management.

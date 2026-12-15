@@ -58,6 +58,20 @@ Upgrading from 1.18.5 to 1.18.6
    ``LFS_CRITERIA`` itself keeps its own labels and should do the same. Tell your shop managers about the German
    terms: ``Versandart``, ``Zahlungsart``, ``Produktsteuer``, ``Kundensteuer``, ``Shop-Einstellungen``,
    ``Werkzeuge`` and ``Gutscheingruppen``.
+#. The management pages have a common header, the tag ``page_header`` of ``lfs_manage_tags`` (see
+   :ref:`api_page_header`), and their browser title comes from the block ``title``, which ends with ``" – "``;
+   ``manage/base.html`` adds ``LFS``. A theme or add-on that overrides a management page (an object page, a list or
+   a ``no_*.html`` empty page) should use the tag and the snippet ``manage/snippets/empty_state.html`` too, and end
+   its block ``title`` with ``" – "``: a block ``title`` of its own without it now runs into ``LFS``. The header
+   actions keep the ``id`` ``site-actions``; the breadcrumb is an ``<h1>`` with ``<span>`` or ``<a>`` items instead
+   of a ``<nav>`` with an ``<ol>``, and the categories' ``Actions`` menu and the buttons ``All Orders``, ``All
+   Customers``, ``All Carts`` and ``All Reviews`` are gone; update tests that look for them.
+#. The main menu of ``manage/base.html`` is built from ``lfs.manage.menu`` and grouped anew: ``Catalog``, ``Sales``,
+   ``Marketing``, ``Content``, ``Shop`` and ``System``, each sorted alphabetically. Tell your shop managers where
+   manufacturers, images, properties, reviews and rating mails are now. A theme that overrides ``manage/base.html``
+   should take over the menu loop, the block ``title`` with ``LFS`` after it and the messages of
+   ``manage/snippets/messages.html``, which use the class ``lfs-message`` (below the header) instead of
+   ``position-fixed top-0``.
 
 Upgrading from 1.18.4 to 1.18.5
 ===============================

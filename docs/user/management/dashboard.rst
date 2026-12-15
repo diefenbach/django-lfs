@@ -20,7 +20,9 @@ Shop name
     point at it to see it in full.
 
 Menus
-    The areas of the management interface (``Shop``, ``Catalog``, ``Properties``, ...) and the ``Dashboard``.
+    The ``Dashboard`` and the areas of the management interface, always in this order: ``Catalog``, ``Sales``,
+    ``Marketing``, ``Content``, ``Shop`` and ``System``. Within an area the items are sorted alphabetically in the
+    language of the management interface. Each item is named like the first item of the heading of the page it opens.
 
 Help
     At the right edge, a question mark: opens the page of this documentation that describes the current page, in a
@@ -33,6 +35,33 @@ User menu
 On a window from 1400 pixels wide the icons of the help and the user menu show their names. On a narrower one they
 show only their icons, so the header fits; point at an icon to see its name. On a narrow window the header folds
 into a button that opens the menus and links, with their names; the shop name stays beside it.
+
+.. _dashboard_page_header:
+
+The head of a page
+==================
+
+Every page of the management interface starts the same way:
+
+Title
+    The browser tab and the history name the object and the area of the page, for example "Imprint – Pages – LFS";
+    a list or a page of its own is called after its area, for example "Orders – LFS".
+
+Heading
+    The path to the page, from its area (named like its menu item) to the object, for example "Pages / Imprint". On
+    the page of an order, customer, cart or review, the area leads back to its list. A list shows the number of its
+    entries beside it.
+
+Actions
+    The buttons of the page, always in this order: add (``Add Page``), further actions, delete (``Delete Page``),
+    and ``View in shop``, which opens the object in the shop in a new tab. On a narrow window, such as a phone, they
+    fold into one ``Actions`` button that opens them.
+
+An area without objects, for example a shop without pages, says so ("No pages") and offers a button to add the
+first one (``Add Page``). Carts, customers and reviews come from the shop, so their areas offer no button.
+
+A message after saving, adding or deleting appears at the top right below the header for two seconds. On a phone
+the footer stands below the end of the page, so it covers no buttons.
 
 .. _dashboard_request_failed:
 
