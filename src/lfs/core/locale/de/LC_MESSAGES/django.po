@@ -7815,10 +7815,16 @@ msgctxt "manage"
 msgid "Delete files"
 msgstr "Dateien löschen"
 
-#: manage/templates/manage/snippets/select_all_items.html:7
+#: manage/templates/manage/snippets/select_all_items.html:8
+#: manage/templates/manage/snippets/select_all_items.html:10
 msgctxt "manage"
 msgid "Select all"
 msgstr "Alle auswählen"
+
+#: manage/templates/manage/snippets/select_all_items.html:9
+msgctxt "manage"
+msgid "Deselect all"
+msgstr "Alle abwählen"
 
 #: manage/templates/manage/images/delete_images_confirm.html:27
 msgctxt "manage"

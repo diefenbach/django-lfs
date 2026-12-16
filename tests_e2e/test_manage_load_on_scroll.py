@@ -107,3 +107,21 @@ def test_select_all_marks_the_images_loaded_on_scroll(manager_page: Page, shop) 
 
     expect(manager_page.locator("[data-item].is-removed")).to_have_count(60)
     expect(manager_page.locator(".lfs-action-bar")).to_be_visible()
+
+
+def test_images_loaded_on_scroll_turn_deselect_all_back_into_select_all(manager_page: Page, shop) -> None:
+    """Catches a button that still says "Deselect all" after the next page of images arrived unmarked: clicking it
+    would unmark the first page instead of marking the new images."""
+    for n in range(60):
+        Image.objects.create(title=f"Image {n:02}")
+    manager_page.goto("/manage/images/")
+    images = manager_page.locator("[data-item]")
+    expect(images).to_have_count(50)
+    manager_page.get_by_role("button", name="Select all", exact=True).click()
+    expect(manager_page.get_by_role("button", name="Deselect all", exact=True)).to_be_visible()
+
+    manager_page.locator("[data-load-more]").scroll_into_view_if_needed()
+    expect(images).to_have_count(60)
+    manager_page.get_by_role("button", name="Select all", exact=True).click()
+
+    expect(manager_page.locator("[data-item].is-removed")).to_have_count(60)

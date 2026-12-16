@@ -7,7 +7,8 @@
  *   hidden input "item", so the form sends the items in the order shown, and that is the order they are saved in.
  * - The trash button ([data-item-remove]) marks an item "Will be deleted": its fields are disabled and its hidden
  *   input "delete-<id>" is enabled instead, so saving deletes it. Clicking again (Undo) takes the mark back.
- * - "Select all" ([data-items-select-all]) marks every item of its form that is not marked yet.
+ * - "Select all" ([data-items-select-all]) marks every item of its form that is not marked yet. While every item of
+ *   its form is marked it reads "Deselect all" and unmarks them all; its label follows every mark, Undo and htmx swap.
  * - Saving while items are marked asks first ([data-remove-confirm], a modal); its button submits with "confirmed".
  *
  * Nothing is stored before the form is saved. The save pill (shared.js) sees items moved by itself (the order of
@@ -63,12 +64,31 @@
         button.title = label;
         button.querySelector("i").className = removing ? "bi bi-arrow-counterclockwise" : "bi bi-trash";
         button.dispatchEvent(new Event("change", {bubbles: true}));
+        if (button.form) updateSelectAll(button.form);
     });
+
+    // Whether every item of the form is marked; a form without items has none to unmark.
+    function allMarked(form) {
+        const items = form.querySelectorAll(ITEM + " [data-item-remove]");
+        return items.length > 0 && form.querySelectorAll(ITEM + ":not(.is-removed) [data-item-remove]").length === 0;
+    }
+
+    // Shows "Deselect all" on the form's "Select all" while every item is marked, "Select all" otherwise.
+    function updateSelectAll(form) {
+        form.querySelectorAll("[data-items-select-all]").forEach(function (button) {
+            const deselect = allMarked(form);
+            button.querySelector("span").textContent = deselect
+                ? button.dataset.labelDeselect
+                : button.dataset.labelSelect;
+            button.querySelector("i").className = (deselect ? "bi bi-x-lg" : "bi bi-check2-all") + " me-1";
+        });
+    }
 
     document.addEventListener("click", function (event) {
         const button = event.target.closest("[data-items-select-all]");
         if (!button) return;
-        button.form.querySelectorAll(ITEM + ":not(.is-removed) [data-item-remove]").forEach(function (remove) {
+        const marked = allMarked(button.form) ? ".is-removed" : ":not(.is-removed)";
+        button.form.querySelectorAll(ITEM + marked + " [data-item-remove]").forEach(function (remove) {
             remove.click();
         });
     });
@@ -89,5 +109,9 @@
     });
     document.addEventListener("htmx:afterSettle", function (event) {
         initSortables(event.detail.elt);
+        // Loaded or replaced items change whether all are marked, also when the button is outside the swap.
+        document.querySelectorAll("[data-items-select-all]").forEach(function (button) {
+            if (button.form) updateSelectAll(button.form);
+        });
     });
 })();
