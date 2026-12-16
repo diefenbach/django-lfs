@@ -9,17 +9,20 @@ from decimal import Decimal
 
 import pytest
 from django.urls import reverse
+from django.utils import timezone
 from playwright.sync_api import Page, expect
 from reviews.models import Review
 
-from lfs.catalog.models import Category, Image, Product, Property, StaticBlock
+from lfs.catalog.models import BackInStockSubscription, Category, Image, Product, Property, StaticBlock
 from lfs.catalog.settings import PRODUCT_WITH_VARIANTS, PROPERTY_SELECT_FIELD, VARIANT
 from lfs.core.models import Shop
 from lfs.manufacturer.models import Manufacturer
 from lfs.page.models import Page as ShopPage
 from lfs.voucher.models import VoucherGroup
+from tests_e2e.test_manage_phone_width import horizontal_overflow
 
 HUGE = {"width": 2560, "height": 1300}
+PHONE = {"width": 390, "height": 844}
 
 # lfs-form-width: at most 48rem.
 FORM_MAX_WIDTH = 48 * 16
@@ -137,3 +140,18 @@ def test_a_variant_shows_its_parent_s_value_under_its_field(manager_page: Page, 
     box = parent_name.bounding_box()
     assert box["y"] >= name["y"] + name["height"]
     assert box["x"] == pytest.approx(name["x"], abs=1)
+
+
+def test_the_dashboard_fits_into_a_phone(manager_page: Page, shop: Shop) -> None:
+    long_name = "Garden gate made of larch planks, 100 x 100 cm, hinged on the right with a lock and a latch"
+    product = Product.objects.create(
+        name=long_name, slug="gate", active=True, manage_stock_amount=True, stock_amount=1, price=Decimal("249.90")
+    )
+    Review.objects.create(content=product, score=4, comment="Nice")
+    BackInStockSubscription.objects.create(product=product, email="w@example.com", confirmed=timezone.now())
+    manager_page.set_viewport_size(PHONE)
+
+    manager_page.goto(reverse("lfs_manage_dashboard"))
+    expect(manager_page.locator(".dashboard-cell[data-key]").first).to_be_visible()
+
+    assert horizontal_overflow(manager_page) == []

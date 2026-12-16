@@ -510,6 +510,10 @@ table:has(> tbody.criteria) {
   max-width: 32rem;
 }
 
+.table-responsive {
+  position: relative;
+}
+
 @media (min-width: 1920px) {
   .row.lfs-image-grid {
     display: grid;

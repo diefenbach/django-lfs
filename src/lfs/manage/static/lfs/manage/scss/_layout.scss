@@ -63,6 +63,13 @@
     max-width: 32rem;
 }
 
+// A table that scrolls sideways (.table-responsive) also holds its absolutely positioned content, such as the hidden
+// labels (.visually-hidden) in its cells: without a positioned box around them they stand where the wide table ends
+// and make a phone's page scroll sideways (the shop's carousel tab).
+.table-responsive {
+    position: relative;
+}
+
 // Image grids (the image library, a product's images) from 1920 pixels: as many columns as fit, so the cards keep
 // about the size they have at 1440 pixels instead of growing with the screen. Below, the row-cols classes apply.
 @media (min-width: 1920px) {
