@@ -349,7 +349,7 @@ Category variant
 
     ``Default variant``
         The default variant, with its name, image and price.
-    ``Cheapest variant``
+    ``Variant with the cheapest price``
         The variant with the lowest price, with its name, image and price.
     ``Variant with the cheapest base price``
         The variant with the lowest base price (for example per metre), with its name, image and price.

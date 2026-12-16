@@ -835,8 +835,8 @@ msgstr "``Standardvariante``"
 msgid "The default variant, with its name, image and price."
 msgstr "Die Standardvariante, mit ihrem Namen, Bild und Preis."
 
-msgid "``Cheapest variant``"
-msgstr "``Günstigste Variante``"
+msgid "``Variant with the cheapest price``"
+msgstr "``Variante mit günstigstem Preis``"
 
 msgid "The variant with the lowest price, with its name, image and price."
 msgstr "Die Variante mit dem niedrigsten Preis, mit ihrem Namen, Bild und Preis."
