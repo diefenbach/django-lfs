@@ -573,6 +573,10 @@ msgstr "Anhänge"
 msgid "Downloads"
 msgstr "Downloads"
 
+#: theme/templates/lfs/catalog/products/_download_row.html:15
+msgid "opens in a new tab"
+msgstr "öffnet in einem neuen Tab"
+
 #: theme/templates/lfs/catalog/sorting.html:8
 msgid "Sorting"
 msgstr "Sortierung"

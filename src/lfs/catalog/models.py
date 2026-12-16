@@ -1,5 +1,7 @@
 from html import unescape
+import logging
 import math
+import os
 import secrets
 import sys
 import uuid
@@ -71,6 +73,9 @@ from lfs.manufacturer.models import Manufacturer
 from reviews import utils as reviews_utils
 from lfs.settings import lfs_setting
 from lfs.core.fields.settings_choices import SettingsChoicesCharField, SettingsChoicesPositiveSmallIntegerField
+
+
+logger = logging.getLogger(__name__)
 
 
 PRODUCT_TEMPLATES_CHOICES = [(index, d["name"]) for (index, d) in enumerate(PRODUCT_TEMPLATES)]
@@ -2696,6 +2701,64 @@ class ProductPropertyValue(models.Model):
         super(ProductPropertyValue, self).save(*args, **kwargs)
 
 
+def readable_file_title(name: str, extension: str | None = None) -> str:
+    """A readable title made from a file name or a title: "MW_Bauplan_2021.pdf" gives "MW Bauplan 2021".
+
+    Removes ``extension`` from the end of ``name`` (case-insensitive) if it is there; without ``extension`` the
+    name's own extension (from the last dot on) is removed. Then underscores become spaces, repeated spaces collapse
+    and the ends are stripped. May return "".
+    """
+    if extension is None:
+        extension = os.path.splitext(name)[1]
+    if extension and name.lower().endswith(extension.lower()):
+        name = name[: -len(extension)]
+    return " ".join(name.replace("_", " ").split())
+
+
+class DownloadMixin:
+    """Name, readable title, type and size of the downloadable ``file`` of a model, as the shop shows them next to a
+    download."""
+
+    title: str
+    file: models.FileField
+
+    @property
+    def file_type(self) -> str:
+        """The upper-case extension of the file name without the dot ("PDF", "JPG"), or "" if it has none."""
+        return os.path.splitext(os.path.basename(self.file.name or ""))[1][1:].upper()
+
+    @property
+    def file_name(self) -> str:
+        """The name of the stored file without its folder ("manual_aB3xY9z.pdf"), or "" if there is no file."""
+        return os.path.basename(self.file.name or "")
+
+    @property
+    def display_title(self) -> str:
+        """The title made readable for the shop by ``readable_file_title``, without changing the stored title.
+
+        A trailing extension is removed only when it is the extension of the stored file. If nothing is left, the
+        file name made readable the same way is used.
+        """
+        return readable_file_title(self.title or "", os.path.splitext(self.file_name)[1]) or readable_file_title(
+            self.file_name
+        )
+
+    @property
+    def file_size(self) -> int | None:
+        """The size of the file in bytes, or None if there is no file or the storage cannot read it.
+
+        A file missing on the storage is logged as a warning instead of raising, so a page that lists it still
+        renders.
+        """
+        if not self.file.name:
+            return None
+        try:
+            return self.file.size
+        except OSError:
+            logger.warning("Cannot read the size of the file %s", self.file.name, exc_info=True)
+            return None
+
+
 class Image(models.Model):
     """
     An image with a title and several sizes. Can be part of a product or
@@ -2746,7 +2809,7 @@ class Image(models.Model):
         return self.title
 
 
-class File(models.Model):
+class File(DownloadMixin, models.Model):
     """
     A downloadable file.
 
@@ -3056,7 +3119,7 @@ class DeliveryTime(DeliveryTimeBase):
         app_label = "catalog"
 
 
-class ProductAttachment(models.Model):
+class ProductAttachment(DownloadMixin, models.Model):
     """
     Represents a downloadable attachment of a product.
 

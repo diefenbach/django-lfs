@@ -14,6 +14,7 @@ from django.views.generic import TemplateView, FormView, RedirectView, DeleteVie
 import lfs.core.utils
 import lfs.core.signals
 import lfs.order.settings
+from lfs.manage.order_states import order_states
 from lfs.caching.utils import lfs_get_object_or_404
 from lfs.mail import utils as mail_utils
 from lfs.order.models import Order
@@ -68,7 +69,7 @@ class OrderListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
         # Build states context for template compatibility
         states = []
         state_id = order_filters.get("state")
-        for state in lfs.order.settings.ORDER_STATES:
+        for state in order_states():
             states.append({"id": state[0], "name": state[1], "selected": state_id == str(state[0])})
 
         # Prepare filter form
@@ -146,7 +147,7 @@ class OrderDataView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
         # Build states context for template compatibility
         states = []
         state_id = order_filters.get("state")
-        for state in lfs.order.settings.ORDER_STATES:
+        for state in order_states():
             states.append(
                 {
                     "id": state[0],

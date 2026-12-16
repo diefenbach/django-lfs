@@ -136,6 +136,39 @@ VAT`` by the product's ``price_includes_tax``, linked to the shop's ``shipping_c
 when it is set, plain text otherwise. The product page (``lfs/catalog/products/product_inline.html``) links its note
 below the price the same way.
 
+Downloads on the product page
+=============================
+
+The product page lists the attachments of the product (tab ``Attachments``) and the files of its static block (below
+the block's HTML, if the block's ``display_files`` is on) with the same row,
+``lfs/catalog/products/_download_row.html``. It expects the attachment or file as ``download``, the address to link
+to as ``url`` and ``new_tab``: attachments link to their file and open in a new tab, static block files link to
+``lfs_file``, which sends them as a download. The row shows ``display_title`` (see below), never the file name; below it the description, if there is one, and
+the type and size of the file, for instance ``PDF · 1.2 MB``.
+
+Both ``lfs.catalog.models.ProductAttachment`` and ``lfs.catalog.models.File`` have these properties, so a theme can
+show them without Python of its own:
+
+``display_title``
+    The title made readable, without changing the stored title: a trailing extension is removed when it is the
+    extension of the stored file, underscores become spaces and repeated spaces collapse (``MW_Bauplan_2021.pdf``
+    gives ``MW Bauplan 2021``). If nothing is left, the file name made readable the same way. The rule is the
+    function ``lfs.catalog.models.readable_file_title(name, extension=None)``, which removes the name's own
+    extension when no ``extension`` is given.
+
+``file_name``
+    The name of the stored file without its folder, or ``""`` if there is no file.
+
+``file_type``
+    The upper-case extension of the file name without the dot (``"PDF"``, ``"JPG"``), or ``""`` if the name has
+    none.
+
+``file_size``
+    The size of the file in bytes, or ``None`` if there is no file or the storage cannot read it, for instance
+    because the file is missing. A missing file is logged as a warning instead of raising, so the page still
+    renders. Use it with ``filesizeformat``: ``{% if file.file_size is not None %}{{ file.file_size|filesizeformat
+    }}{% endif %}``. ``file.file.size`` raises for a missing file and breaks the page.
+
 Back-in-stock form
 ==================
 
