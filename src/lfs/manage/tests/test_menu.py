@@ -50,8 +50,9 @@ def test_no_menu_item_repeats_the_name_of_its_group(manager: Client, settings, l
 
 
 def test_menu_groups_what_belongs_together(manager: Client):
-    """Manufacturers and images were under "Shop" instead of with the products, and the reviews and their rating mails
-    were in two different groups."""
+    """Manufacturers were under "Shop" instead of with the products, the images of the texts were with the products
+    instead of with the pages and static blocks that use them, and the reviews and their rating mails were in two
+    different groups."""
     html = manager.get(reverse("lfs_manage_dashboard")).content.decode()
     group_of = {
         href: group
@@ -63,5 +64,6 @@ def test_menu_groups_what_belongs_together(manager: Client):
 
     products = group_of[reverse("lfs_manage_products")]
     assert group_of[reverse("lfs_manage_manufacturers")] == products
-    assert group_of[reverse("lfs_manage_images_list")] == products
+    assert group_of[reverse("lfs_manage_images_list")] == group_of[reverse("lfs_manage_pages")]
+    assert group_of[reverse("lfs_manage_static_blocks")] == group_of[reverse("lfs_manage_pages")]
     assert group_of[reverse("lfs_manage_rating_mails")] == group_of[reverse("lfs_manage_reviews")]
