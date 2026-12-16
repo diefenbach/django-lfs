@@ -325,20 +325,29 @@ Add Variants
 
 Variants list
     Shows all variants with ``Active``, ``Slug``, ``SKU``, ``Name``, their property values, ``Price`` and ``Default``
-    (the variant preselected on the product page). Without a default variant the shop shows the first active
-    variant in the list that is deliverable, and the first active one if none is; so a sold-out first variant does
-    not make the product look not deliverable. A default variant you check is shown even when it is sold out;
-    ``None (first deliverable variant)`` above the variants removes it again. The checkbox in a column heading
-    checks or unchecks the column for all variants. Every other field of a variant is changed on its own page (the
-    pencil); the arrow opens the variant in the shop.
+    (the variant preselected on the product page). A property column shows the property's name; hover over it to
+    see its property group. The checkbox before ``SKU``, ``Name`` and ``Price`` of a variant uses the variant's own
+    value; unchecked, the variant shows the parent product's. The checkbox in a column heading checks or unchecks the
+    column for all variants. Every other field of a variant is changed on its own page (the pencil); the arrow opens
+    the variant in the shop.
+
+Default
+    Leave ``Default`` on ``Automatic`` (above the variants): the shop then shows the first active variant in the
+    list that is deliverable, and the first active one if none is; so a sold-out first variant does not make the
+    product look not deliverable. Check a variant only for a reason, such as the most popular size: a default
+    variant you check is shown even when it is sold out. Only an active variant can be the default variant; the
+    radio of an inactive one is disabled, and unchecking ``Active`` of the default variant moves the choice back to
+    ``Automatic``. The shop passes over a default variant that became inactive anyway (saved before, or by an
+    import) as with ``Automatic``, and a warning below the variants says so.
 
 Category variant
     Which variant the category overviews display: ``Default`` (the default variant), ``Cheapest price``,
     ``Cheapest base price``, ``Cheapest prices`` (cheapest price and cheapest base price), or a selected variant.
     With ``Default`` and ``Cheapest prices`` (which shows the default variant's name and image) a warning below the
     field says when the chosen default variant is not deliverable: the shop then shows the product as not
-    deliverable. Choose ``None (first deliverable variant)`` or another variant in the column ``Default``. The
-    warning follows the saved settings.
+    deliverable. Choose ``Automatic`` or another variant in the column ``Default``. The warning follows the saved
+    settings. A new product starts with ``Cheapest prices``, so category pages show it "from" the cheapest price
+    and base price of its variants; products added before keep their setting.
 
     All settings look only at the deliverable variants: a sold-out variant is neither shown nor counted for the
     cheapest price or base price while another variant can be bought. If no variant is deliverable, all active

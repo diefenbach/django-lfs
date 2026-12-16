@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-lfs 1.11\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 02:07+0100\n"
+"POT-Creation-Date: 2026-12-16 02:45+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: django-lfs\n"
 "Language: de\n"
@@ -90,8 +90,20 @@ msgstr "Alle Dialoge der Verwaltung stellen ``Abbrechen`` links und den Hauptbut
 msgid "Every delete dialog of the management is built the same way: the title ``Delete …``, the question, the details of what is deleted, a sentence about what happens to dependent data where there is any, and always the note ``This cannot be undone.``, in the large modal. The details show percentages as ``19 %``, an empty value as ``–`` and the active state as ``Active`` or ``Inactive`` (before ``Yes`` or ``No``); the notification, order and vouchers dialogs show more details. The delete dialog of the images opened in the small modal with an empty header."
 msgstr "Jeder Löschdialog der Verwaltung ist gleich aufgebaut: der Titel ``… löschen``, die Frage, die Details dessen, was gelöscht wird, ein Satz dazu, was mit abhängigen Daten geschieht, wo es welche gibt, und immer der Hinweis ``Dies kann nicht rückgängig gemacht werden.``, im großen Modal. Die Details zeigen Prozente als ``19 %``, einen leeren Wert als ``–`` und den Aktiv-Status als ``Aktiv`` oder ``Inaktiv`` (vorher ``Ja`` oder ``Nein``); die Dialoge für Benachrichtigungen, Bestellungen und Gutscheine zeigen mehr Details. Der Löschdialog der Bilder öffnete sich im kleinen Modal mit leerem Kopf."
 
+msgid "The Variants tab of a product recommends leaving ``Default`` on ``Automatic`` (before ``None (first deliverable variant)``), which preselects the first deliverable variant, and fixing a variant only for a reason, as a help line above the variants says. The checkboxes before ``SKU``, ``Name`` and ``Price`` say what they do (use the variant's own value, otherwise the parent product's), and a property column shows only the property's name, its group as tooltip."
+msgstr "Der Tab Varianten eines Produkts empfiehlt, ``Standard`` auf ``Automatisch`` zu lassen (vorher ``Keine (erste lieferbare Variante)``), das die erste lieferbare Variante vorauswählt, und eine Variante nur aus einem Grund festzulegen, wie eine Hilfezeile über den Varianten sagt. Die Häkchen vor ``Artikelnummer``, ``Name`` und ``Preis`` sagen, was sie tun (den eigenen Wert der Variante verwenden, sonst den des Elternprodukts), und eine Eigenschaftsspalte zeigt nur den Namen der Eigenschaft, ihre Gruppe als Tooltip."
+
+msgid "New products start with the category variant ``Cheapest prices``: category pages show a product with variants \"from\" its cheapest price and base price. Existing products keep their setting."
+msgstr "Neue Produkte beginnen mit der Kategorievariante ``Günstigste Preise``: Kategorieseiten zeigen ein Produkt mit Varianten \"ab\" seinem günstigsten Preis und Grundpreis. Bestehende Produkte behalten ihre Einstellung."
+
 msgid "Fixed"
 msgstr "Behoben"
+
+msgid "An inactive default variant no longer stands for its product: the product page, category pages and the cart take the first deliverable active variant instead. Before, the product page preselected the inactive variant and showed its price, and adding the product to the cart failed. The Variants tab no longer saves an inactive variant as default variant (its radio is disabled) and warns about one saved before."
+msgstr "Eine inaktive Standardvariante steht nicht mehr für ihr Produkt: Produktseite, Kategorieseiten und Warenkorb nehmen stattdessen die erste lieferbare aktive Variante. Vorher wählte die Produktseite die inaktive Variante vor und zeigte ihren Preis, und das Produkt ließ sich nicht in den Warenkorb legen. Der Tab Varianten speichert keine inaktive Variante mehr als Standardvariante (ihr Auswahlknopf ist gesperrt) und weist auf eine früher gespeicherte hin."
+
+msgid "A product without variants whose category variant is ``Cheapest prices`` (a product switched from \"with variants\" to standard keeps it) shows its own prices on category pages; before, it showed 0."
+msgstr "Ein Produkt ohne Varianten, dessen Kategorievariante ``Günstigste Preise`` ist (ein Produkt, das von \"mit Varianten\" auf Standard umgestellt wurde, behält sie), zeigt auf Kategorieseiten seine eigenen Preise; vorher zeigte es 0."
 
 msgid "On a phone the fixed footer of the management covered the end of every page, its last buttons and the save pill; below 768 pixels it now stands below the content."
 msgstr "Auf dem Handy verdeckte der feste Footer der Verwaltung das Ende jeder Seite, ihre letzten Buttons und die Speichern-Leiste; unter 768 Pixeln steht er jetzt unter dem Inhalt."
@@ -2606,3 +2618,4 @@ msgstr "Erste öffentliche Beta-Version"
 
 #~ msgid "1.18.5 (unreleased)"
 #~ msgstr "1.18.5 (unveröffentlicht)"
+

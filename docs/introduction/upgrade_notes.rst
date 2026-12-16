@@ -96,6 +96,17 @@ Upgrading from 1.18.5 to 1.18.6
    in the criteria of a price, ``Save and move`` when products change their manufacturer, ``Add portlet`` and
    ``Apply changes`` in the portlet dialogs, and ``Delete notification`` and ``Delete selected vouchers`` instead of
    ``Delete``; the product filter says ``Apply`` instead of ``Search``. Update tests that look for them.
+#. A default variant that is inactive is passed over by the shop, which shows the first deliverable active variant
+   instead, as without a default variant; before, the product page preselected the inactive variant and showed its
+   price, though it could not be put into the cart. The Variants tab of a product no longer saves an inactive variant
+   as default variant and warns about one saved before; choose ``Automatic`` (before ``None (first deliverable
+   variant)``) or an active variant there. Code that reads ``Product.default_variant`` directly instead of
+   ``get_default_variant()`` should check ``active`` itself.
+#. New products start with the category variant ``Cheapest prices`` (migration ``catalog.0027`` changes only the
+   model default, no stored values), so category pages show a product with variants "from" its cheapest price and
+   base price. Existing products keep their setting; set ``Cheapest prices`` on the Variants tab of older products
+   where you want the same. Code and tests that create a product and expect the default variant on category pages
+   should set ``category_variant`` explicitly.
 
 Upgrading from 1.18.4 to 1.18.5
 ===============================
