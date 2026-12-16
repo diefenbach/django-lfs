@@ -5530,8 +5530,94 @@ msgstr "Standard"
 
 #: manage/templates/manage/products/tabs/_variants.html:95
 msgctxt "manage"
-msgid "None (first deliverable variant)"
-msgstr "Keine (erste lieferbare Variante)"
+msgid "Automatic"
+msgstr "Automatisch"
+
+#: manage/templates/manage/products/tabs/_variants.html
+msgctxt "manage"
+msgid "First deliverable variant"
+msgstr "Erste lieferbare Variante"
+
+#: manage/templates/manage/products/tabs/_variants.html
+msgctxt "manage"
+msgid ""
+"Leave “Default” on “Automatic”: the product page then preselects the first "
+"deliverable variant. Choose a variant only for a reason, such as the most "
+"popular size; it stays the default even when it is not deliverable. The "
+"checkboxes before SKU, Name and Price use the variant’s own value; unchecked, "
+"the parent product’s is used."
+msgstr ""
+"Lassen Sie „Standard“ auf „Automatisch“: Die Produktseite wählt dann die erste "
+"lieferbare Variante vor. Wählen Sie eine Variante nur aus einem Grund, etwa die "
+"meistgekaufte Größe; sie bleibt Standard, auch wenn sie nicht lieferbar ist. "
+"Die Häkchen vor Artikelnummer, Name und Preis verwenden den eigenen Wert der "
+"Variante; ohne Häkchen gilt der des Elternprodukts."
+
+#: manage/templates/manage/products/tabs/_variants.html
+msgctxt "manage"
+msgid "Use own SKU (otherwise the parent product’s) for all variants"
+msgstr ""
+"Eigene Artikelnummer verwenden (sonst die des Elternprodukts), für alle "
+"Varianten"
+
+#: manage/templates/manage/products/tabs/_variants.html
+msgctxt "manage"
+msgid "Use own name (otherwise the parent product’s) for all variants"
+msgstr ""
+"Eigenen Namen verwenden (sonst den des Elternprodukts), für alle Varianten"
+
+#: manage/templates/manage/products/tabs/_variants.html
+msgctxt "manage"
+msgid "Use own price (otherwise the parent product’s) for all variants"
+msgstr ""
+"Eigenen Preis verwenden (sonst den des Elternprodukts), für alle Varianten"
+
+#: manage/templates/manage/products/tabs/_variants.html
+#, python-format
+msgctxt "manage"
+msgid "Property group: %(name)s"
+msgstr "Eigenschaftsgruppe: %(name)s"
+
+#: manage/templates/manage/products/tabs/_variants.html
+#, python-format
+msgctxt "manage"
+msgid ""
+"The default variant “%(name)s” is inactive, so the shop shows the first "
+"deliverable variant instead, as with “Automatic”. Choose “Automatic” or an "
+"active variant in the column “Default”."
+msgstr ""
+"Die Standardvariante „%(name)s“ ist inaktiv, deshalb zeigt der Shop wie bei "
+"„Automatisch“ die erste lieferbare Variante. Wählen Sie in der Spalte "
+"„Standard“ „Automatisch“ oder eine aktive Variante."
+
+#: manage/templates/manage/products/tabs/_variant_row.html
+msgctxt "manage"
+msgid "Use own SKU (otherwise the parent product’s)"
+msgstr "Eigene Artikelnummer verwenden (sonst die des Elternprodukts)"
+
+#: manage/templates/manage/products/tabs/_variant_row.html
+msgctxt "manage"
+msgid "Use own name (otherwise the parent product’s)"
+msgstr "Eigenen Namen verwenden (sonst den des Elternprodukts)"
+
+#: manage/templates/manage/products/tabs/_variant_row.html
+msgctxt "manage"
+msgid "Use own price (otherwise the parent product’s)"
+msgstr "Eigenen Preis verwenden (sonst den des Elternprodukts)"
+
+#: manage/templates/manage/products/tabs/_variant_row.html
+msgctxt "manage"
+msgid "Only an active variant can be the default variant"
+msgstr "Nur eine aktive Variante kann Standardvariante sein"
+
+#: manage/products/views.py
+msgctxt "manage"
+msgid ""
+"Only an active variant can be the default variant. Choose “Automatic” or an "
+"active variant. Nothing has been saved."
+msgstr ""
+"Nur eine aktive Variante kann Standardvariante sein. Wählen Sie „Automatisch“ "
+"oder eine aktive Variante. Es wurde nichts gespeichert."
 
 #: manage/templates/manage/products/tabs/_variants.html:106
 msgctxt "manage"
@@ -5548,13 +5634,12 @@ msgstr "Kategorievariante"
 msgctxt "manage"
 msgid ""
 "The default variant “%(name)s” is not deliverable, so category pages and the "
-"product page show the product as not deliverable. Choose “None (first "
-"deliverable variant)” or another variant in the column “Default”."
+"product page show the product as not deliverable. Choose “Automatic” or "
+"another variant in the column “Default”."
 msgstr ""
 "Die Standardvariante „%(name)s“ ist nicht lieferbar, deshalb zeigen "
 "Kategorieseiten und die Produktseite das Produkt als nicht lieferbar. Wählen "
-"Sie in der Spalte „Standard“ „Keine (erste lieferbare Variante)“ oder eine "
-"andere Variante."
+"Sie in der Spalte „Standard“ „Automatisch“ oder eine andere Variante."
 
 #: manage/templates/manage/products/tabs/_variants.html:124
 msgctxt "manage"

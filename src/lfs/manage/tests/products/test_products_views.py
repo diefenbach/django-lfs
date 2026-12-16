@@ -881,7 +881,7 @@ class TestVariantsTab:
     def test_saving_none_removes_the_chosen_default_variant(self, manager, product):
         """The radio "None" in the column Default posts an empty value: the shop then shows the first deliverable
         variant again."""
-        stored = variant(product, "variant")
+        stored = variant(product, "variant", active=True)
         self.save(manager, product, {"variant": stored.id, "default_variant": str(stored.id)})
         product.refresh_from_db()
         assert product.default_variant_id == stored.id
@@ -902,6 +902,72 @@ class TestVariantsTab:
 
         assert "checked" in unchosen[0]
         assert "checked" not in chosen[0]
+
+    @pytest.mark.parametrize("posted", ["unchanged", "unchecked", "new"])
+    def test_saving_an_inactive_variant_as_default_variant_is_refused(self, manager, product, posted):
+        """Bug: an inactive variant could be saved as default variant without a word. The shop would preselect it,
+        though it cannot be bought. "unchanged": a stored inactive variant whose row is not posted; "unchecked": its
+        row is posted with Active unchecked; "new": a new row without Active."""
+        size = local_property(product, "Size", ("S",))
+        stored = variant(product, "variant", active=posted == "new")
+        key = "new-s" if posted == "new" else str(stored.id)
+        data = {"variant": [stored.id, *([key] if posted == "new" else [])], "default_variant": key}
+        data.update({f"variant-{stored.id}": "1", f"name-{stored.id}": "Changed"} if posted != "unchanged" else {})
+        if posted == "new":
+            data.update({f"variant-{key}": "1", f"new_variant_options-{key}": f"0|{size.id}|{size.options.get().id}"})
+
+        response = self.save(manager, product, data)
+
+        product.refresh_from_db()
+        assert product.default_variant_id is None
+        assert list(product.variants.values_list("name", flat=True)) == ["variant"]
+        assert messages_of(response) == [
+            "Only an active variant can be the default variant. Choose “Automatic” or an active variant. "
+            "Nothing has been saved."
+        ]
+
+    def test_deactivating_the_default_variant_is_refused(self, manager, product):
+        """The radio of a variant that is made inactive on the page is disabled, so it is not posted; the stored
+        default variant would then be kept, inactive."""
+        stored = variant(product, "variant", active=True)
+        product.default_variant = stored
+        product.save()
+
+        response = self.save(manager, product, {"variant": stored.id, f"variant-{stored.id}": "1"})
+
+        stored.refresh_from_db()
+        assert stored.active
+        assert "Nothing has been saved." in messages_of(response)[0]
+
+    def test_only_active_variants_can_be_chosen_as_default_variant(self, manager, product):
+        active, inactive = variant(product, "active", active=True), variant(product, "inactive", 20)
+
+        html = manager.get(url("variants", product)).content.decode()
+
+        radios = dict(re.findall(r'<input type="radio"[^>]*name="default_variant" value="(\d+)"([^>]*)>', html))
+        assert "disabled" not in radios[str(active.id)]
+        assert "disabled" in radios[str(inactive.id)]
+
+    def test_the_own_value_checkboxes_say_what_they_do(self, manager, product):
+        """Bug: the checkboxes before SKU, Name and Price had no label, so neither a mouse nor a screen reader user
+        could tell that they switch between the variant's own value and the parent product's."""
+        stored = variant(product, "variant")
+
+        html = manager.get(url("variants", product)).content.decode()
+
+        for field, label in (("sku", "SKU"), ("name", "name"), ("price", "price")):
+            checkbox = re.search(rf'<input [^>]*name="active_{field}-{stored.id}"[^>]*>', html)[0]
+            assert f'aria-label="Use own {label} (otherwise the parent product’s)"' in checkbox
+
+    def test_the_property_column_shows_the_property_name_and_its_group_as_tooltip(self, manager, product):
+        """Bug: the heading "[Group] Colour" crowded the table; the group only tells properties of the same name
+        apart."""
+        group, _colour = colour_group(product, "Red")
+        variant(product, "variant")
+
+        html = manager.get(url("variants", product)).content.decode()
+
+        assert f'<th title="Property group: {group.name}">Colour</th>' in html
 
     def test_saving_stores_the_display_type_and_the_category_variant(self, manager, product):
         stored = variant(product, "variant")

@@ -793,15 +793,43 @@ def _property_columns(
 
 
 def _undeliverable_default_variant(product: Product) -> Product | None:
-    """The chosen default variant if it is not deliverable while category pages show the default variant (``Default``,
-    which an unset category variant shows as, or ``Cheapest prices``, which shows its name, image and
-    deliverability): the shop then shows the product as not deliverable. Otherwise None."""
+    """The chosen default variant if it is active but not deliverable while category pages show the default variant
+    (``Default``, which an unset category variant shows as, or ``Cheapest prices``, which shows its name, image and
+    deliverability): the shop then shows the product as not deliverable. Otherwise None; the shop passes over an
+    inactive default variant (see ``_inactive_default_variant``)."""
     variant = product.default_variant
     if product.category_variant not in (CATEGORY_VARIANT_DEFAULT, None, CATEGORY_VARIANT_CHEAPEST_PRICES):
         return None
-    if variant is None or variant.is_deliverable():
+    if variant is None or not variant.active or variant.is_deliverable():
         return None
     return variant
+
+
+def _inactive_default_variant(product: Product) -> Product | None:
+    """The chosen default variant if it is inactive (saved before the tab refused it, or by an import): the shop
+    passes over it and shows the first deliverable variant, as with "Automatic". Otherwise None."""
+    variant = product.default_variant
+    return variant if variant is not None and not variant.active else None
+
+
+def _makes_default_variant_inactive(request: HttpRequest, product: Product, removed_variant_ids: List[int]) -> bool:
+    """Whether saving the posted Variants tab would leave the product with an inactive default variant: the chosen
+    one (radio ``default_variant``; the stored one if none is posted, as a disabled radio is not) is inactive after
+    the save, by its posted Active checkbox or, if its row is not posted, as stored. A stored default variant that is
+    inactive already is left alone, so that it does not block saving anything else; the tab warns about it."""
+    key = request.POST.get("default_variant")
+    if key == "" or (key is None and product.default_variant_id is None):
+        return False
+    key = key if key is not None else str(product.default_variant_id)
+    if key.startswith("new-"):
+        return key in request.POST.getlist("variant") and not request.POST.get(f"active-{key}")
+    variant = product.variants.exclude(pk__in=removed_variant_ids).filter(pk__in=_ids([key])).first()
+    if variant is None:
+        return False
+    active = bool(request.POST.get(f"active-{key}")) if f"variant-{key}" in request.POST else variant.active
+    if active:
+        return False
+    return not (variant.pk == product.default_variant_id and not variant.active)
 
 
 class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView):
@@ -902,8 +930,9 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
         the category variant and the display type. Properties, options and variants added on the page (keys
         ``new-<...>``) are created, all in one transaction; then the tab is loaded again.
 
-        Removing variants, local properties or options must be ``confirmed``; without it nothing is saved and the tab
-        is shown with an error message.
+        Removing variants, local properties or options must be ``confirmed``, and the default variant must stay
+        active (see ``_makes_default_variant_inactive``); otherwise nothing is saved and the tab is shown with an
+        error message.
         """
         local_rels = list(
             ProductsPropertiesRelation.objects.filter(product=product, property__local=True).select_related("property")
@@ -921,6 +950,17 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
             "confirmed"
         ):
             messages.error(request, pgettext_lazy("manage", "Removing must be confirmed. Nothing has been saved."))
+            return self.get(request, *args, **kwargs)
+
+        if _makes_default_variant_inactive(request, product, removed_variant_ids):
+            messages.error(
+                request,
+                pgettext_lazy(
+                    "manage",
+                    "Only an active variant can be the default variant. Choose “Automatic” or an active variant. "
+                    "Nothing has been saved.",
+                ),
+            )
             return self.get(request, *args, **kwargs)
 
         with transaction.atomic():
@@ -1035,7 +1075,7 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
 
                     variant.save()
 
-            # default variant; the radio "None" posts "": the shop shows the first deliverable variant
+            # default variant; the radio "Automatic" posts "": the shop shows the first deliverable variant
             dv = request.POST.get("default_variant")
             if dv in rows:
                 product.default_variant = rows[dv]
@@ -1172,6 +1212,7 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
                 "variants": variants,
                 "default_variant_id": product.default_variant_id,
                 "undeliverable_default_variant": _undeliverable_default_variant(product),
+                "inactive_default_variant": _inactive_default_variant(product),
                 "all_properties": props_dicts,
                 "local_properties": product.get_local_properties(),
                 "display_type_form": DisplayTypeForm(instance=product),

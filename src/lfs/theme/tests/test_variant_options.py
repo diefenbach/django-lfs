@@ -93,3 +93,30 @@ def test_option_leading_to_a_deliverable_variant_is_not_marked(client, board):
     texts = [text for texts in options(client, slug("2,15 m", "120 mm")).values() for text in texts]
 
     assert sorted(texts) == ["120 mm", "145 mm", "2,15 m", "2,44 m"]
+
+
+def selected(client, slug: str) -> dict[str, str]:
+    """The visible text of the selected option of each variant select box of the product page of ``slug``."""
+    html = client.get(reverse("lfs_product", kwargs={"slug": slug})).content.decode()
+    result = {}
+    for name, body in re.findall(r'<select class="property[^"]*"\s+name="([^"]+)"[^>]*>(.*?)</select>', html, re.S):
+        texts = re.findall(r"<option[^>]*\sselected[^>]*>(.*?)</option>", body, re.S)
+        result[name] = re.sub(r"\s+", " ", texts[0]).strip() if texts else ""
+    return result
+
+
+def test_the_parent_page_offers_and_preselects_only_active_variants_when_the_default_variant_is_inactive(client, board):
+    """Bug: with the chosen default variant (2,15 m × 120 mm) inactive, the product page showed it anyway: its length
+    was not offered (inactive variants are not), so nothing matched it, and its price was shown. The page must show
+    the first deliverable active variant instead, 2,44 m × 120 mm, with its options selected."""
+    Product.objects.filter(parent=board, slug__startswith="diele-215").update(active=False)
+
+    offered = options(client, "diele")
+    chosen = selected(client, "diele")
+
+    assert sorted(chosen.values()) == ["120 mm", "2,44 m"]
+    assert sorted(text for texts in offered.values() for text in texts) == [
+        "120 mm",
+        "145 mm (Nicht lieferbar)",
+        "2,44 m",
+    ]
