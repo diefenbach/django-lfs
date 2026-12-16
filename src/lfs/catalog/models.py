@@ -1788,10 +1788,10 @@ class Product(models.Model):
         This is the variant chosen as default (column Default of the Variants tab) if it is active. Otherwise
         ("Automatic", or a chosen variant that is inactive, as it cannot be bought) it follows the category variant
         setting, so that the product page opens with the variant category pages show: the cheapest variant
-        (``Cheapest variant``), the one with the cheapest base price (``Variant with the cheapest base price``), or
-        else the first of ``_variants_to_show`` (the first active variant that is deliverable, or the first active
-        one if none is). A chosen variant that is active but not deliverable is kept. If the product has no active
-        variants it is None.
+        (``Variant with the cheapest price``), the one with the cheapest base price (``Variant with the cheapest
+        base price``), or else the first of ``_variants_to_show`` (the first active variant that is deliverable, or
+        the first active one if none is). A chosen variant that is active but not deliverable is kept. If the product
+        has no active variants it is None.
 
         The result is cached; saving a product clears the cache (``lfs.caching.listeners``), so the default follows
         when an order or a manager changes a variant's stock or price.
@@ -1833,10 +1833,11 @@ class Product(models.Model):
         Returns the variant which is supposed to be displayed within category
         view.
 
-        This is the cheapest variant (``Cheapest variant``), the one with the cheapest base price (``Variant with the
-        cheapest base price``), or else the default variant (``get_default_variant``). Any other stored value, such
-        as the id of a single variant (a setting before 1.18.6), counts as ``Default variant``. ``request`` is not
-        used: the variant does not depend on the visitor, so that cached pages show every visitor the same one.
+        This is the cheapest variant (``Variant with the cheapest price``), the one with the cheapest base price
+        (``Variant with the cheapest base price``), or else the default variant (``get_default_variant``). Any other
+        stored value, such as the id of a single variant (a setting before 1.18.6), counts as ``Default variant``.
+        ``request`` is not used: the variant does not depend on the visitor, so that cached pages show every visitor
+        the same one.
         """
         if self.category_variant == CATEGORY_VARIANT_CHEAPEST_PRICE:
             return self.get_cheapest_variant()

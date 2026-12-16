@@ -722,8 +722,8 @@ msgstr "Standardvariante"
 
 #: catalog/settings.py
 msgctxt "manage"
-msgid "Cheapest variant"
-msgstr "Günstigste Variante"
+msgid "Variant with the cheapest price"
+msgstr "Variante mit günstigstem Preis"
 
 #: catalog/settings.py
 msgctxt "manage"

@@ -40,7 +40,7 @@ def test_category_variant_select_offers_the_four_settings_and_no_single_variants
     select = re.search(r'<select[^>]*name="category_variant".*?</select>', html, re.S)[0]
     assert re.findall(r'<option value="([^"]*)"[^>]*>([^<]*)</option>', select) == [
         ("-1", "Default variant"),
-        ("-2", "Cheapest variant"),
+        ("-2", "Variant with the cheapest price"),
         ("-3", "Variant with the cheapest base price"),
         ("-4", "From prices"),
     ]
