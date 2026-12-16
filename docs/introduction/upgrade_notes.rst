@@ -163,6 +163,15 @@ Upgrading from 1.18.5 to 1.18.6
    ``Notification emails``, ``Confirm terms and conditions``, ``Amount per packing unit``, ``Active packing unit``,
    ``Last order number``, and in German ``Meta-Titel``, ``Meta-Beschreibung`` and ``Meta-Keywords``; update tests
    that look for them and tell your shop managers.
+#. The choices of the management's forms (product types, price calculators, templates, order states, ...) have the
+   context ``manage`` as well. LFS's defaults of ``LFS_PRICE_CALCULATORS``, ``LFS_SHIPPING_METHOD_PRICE_CALCULATORS``,
+   ``CATEGORY_TEMPLATES`` and ``PRODUCT_TEMPLATES`` name their entries with ``pgettext_lazy("manage", …)``; a project
+   that sets these settings itself keeps its own names and should give them the same context. A project that
+   translates such a choice in its own catalog without context no longer changes the management; translate it with
+   ``msgctxt "manage"`` instead. The management names the order states itself: use the template filter
+   ``order_state`` of ``lfs_manage_tags`` instead of ``get_state_display`` in management templates of an add-on.
+   ``Payment Failed`` and ``Payment Flagged`` are ``Payment failed`` and ``Payment flagged`` in the English
+   management; update tests that look for them.
 
 Upgrading from 1.18.4 to 1.18.5
 ===============================

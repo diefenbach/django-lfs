@@ -168,7 +168,7 @@
                                     <table class="table table-borderless">
                                         <tr>
                                             <td class="fw-bold" style="width: 40%;">{% translate 'State' context "manage" %}:</td>
-                                            <td>{{ current_order.get_state_display }}</td>
+                                            <td>{{ current_order.state|order_state }}</td>
                                         </tr>
                                         {% if current_order.state_modified %}
                                         <tr>

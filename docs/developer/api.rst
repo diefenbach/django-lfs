@@ -703,11 +703,17 @@ use them in the templates of an add-on too::
     {{ item.amount|quantity }}           {# 2, 2,5 #}
     {{ product.sku|or_dash }}            {# – without a value #}
     {{ product.active|active_badge }}    {# the badge Active or Inactive #}
+    {{ order.state|order_state }}        {# Paid, the management's name of the state #}
 
 ``short_datetime`` and ``short_date`` use the language's ``SHORT_DATETIME_FORMAT`` and ``SHORT_DATE_FORMAT`` in the
-shop's time zone, without weekday. Every filter but ``active_badge`` shows "–" for an empty value (``None`` or an
-empty string; 0 is a value). ``lfs.core.utils.format_percent`` is the percentage format for Python code, such as the
-``__str__`` of a tax.
+shop's time zone, without weekday. Every filter but ``active_badge`` and ``order_state`` shows "–" for an empty value
+(``None`` or an empty string; 0 is a value). ``lfs.core.utils.format_percent`` is the percentage format for Python
+code, such as the ``__str__`` of a tax.
+
+``order_state`` names an order state in the management's words (context ``manage``; Python code uses
+``lfs.manage.order_states.order_state_name`` or ``order_states()``). ``order.get_state_display`` is the shop's name,
+which the theme may word for customers; a state a project adds (``LFS_EXTRA_ORDER_STATES``) keeps its own name in
+both.
 
 Number fields of the management are number inputs (``type="number"``): the browser shows the number in its language
 and sends it with a decimal point, as htmx and the scripts of the management read it. Render the value of such an input

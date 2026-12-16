@@ -18,7 +18,7 @@ from lfs.manage.load_on_scroll import LIST_PAGE_SIZE, LoadOnScrollMixin, get_pag
 from lfs.marketing.models import OrderRatingMail
 from lfs.marketing.utils import get_orders_waiting_for_rating_mail
 from lfs.order.models import Order
-from lfs.order.settings import ORDER_STATES
+from lfs.manage.order_states import order_states
 
 from .services import RatingMailService
 
@@ -90,7 +90,7 @@ class RatingMailManageView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateV
         context["now"] = timezone.now()
         context["shop"] = service.shop
         context["rating_mail_state_names"] = [
-            str(name) for state, name in ORDER_STATES if state in service.shop.rating_mail_states
+            str(name) for state, name in order_states() if state in service.shop.rating_mail_states
         ]
         sent = self.request.session.pop(SENT_SESSION_KEY, None)
         if sent is not None:

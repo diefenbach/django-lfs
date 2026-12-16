@@ -8,7 +8,7 @@ from crispy_forms.helper import FormHelper
 from crispy_forms.layout import Field, Fieldset, Layout
 
 from lfs.core.models import Shop
-from lfs.order.settings import ORDER_STATES
+from lfs.manage.order_states import order_states
 from lfs.manage.static_blocks.forms import setup_static_block_field
 
 DATA_LABELS = {
@@ -60,7 +60,7 @@ class ShopDataForm(forms.ModelForm):
             help_text=pgettext_lazy(
                 "manage", "Orders in these states get a rating mail; none chosen, no rating mails are sent."
             ),
-            choices=ORDER_STATES,
+            choices=order_states,
             coerce=int,
             required=False,
             widget=forms.CheckboxSelectMultiple,

@@ -1,5 +1,6 @@
 # django imports
 from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 
 DIRECT_DEBIT = 1
 CASH_ON_DELIVERY = 2
@@ -22,9 +23,9 @@ PM_BANK = 1
 PM_CREDIT_CARD = 2
 
 PAYMENT_METHOD_TYPES_CHOICES = (
-    (PM_PLAIN, _("Plain")),
-    (PM_BANK, _("Bank")),
-    (PM_CREDIT_CARD, _("Credit Card")),
+    (PM_PLAIN, pgettext_lazy("manage", "Plain")),
+    (PM_BANK, pgettext_lazy("manage", "Bank")),
+    (PM_CREDIT_CARD, pgettext_lazy("manage", "Credit Card")),
 )
 
 PM_ORDER_IMMEDIATELY = 0

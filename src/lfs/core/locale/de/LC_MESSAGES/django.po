@@ -2073,7 +2073,7 @@ msgstr "Artikelnummer"
 #: manage/products/forms.py:62
 msgctxt "manage"
 msgid "All product types"
-msgstr "Alle Produkttypen"
+msgstr "Alle Produktarten"
 
 #: manage/products/forms.py:64
 msgctxt "manage"
@@ -7200,6 +7200,7 @@ msgstr "Bezahlung ist markiert"
 
 #: order_numbers/forms.py:40
 #, python-format
+msgctxt "manage"
 msgid ""
 "This format cannot produce an order number. Use %d for the number, e.g. "
 "ACME-%04d."
@@ -7209,6 +7210,7 @@ msgstr ""
 
 #: order_numbers/forms.py:54
 #, python-format
+msgctxt "manage"
 msgid "The next order number would be %(number)s, which an order already has."
 msgstr ""
 "Die nächste Bestellnummer wäre %(number)s, die bereits eine Bestellung hat."
@@ -7239,7 +7241,7 @@ msgstr "Alle Preiskalkulatoren"
 
 #: other_translations.py:9
 msgid "All Producttypes"
-msgstr "Alle Produkttypen"
+msgstr "Alle Produktarten"
 
 #: other_translations.py:10
 msgid "Street / No"
@@ -8510,6 +8512,232 @@ msgstr "Preisfilter anzeigen"
 msgctxt "manage"
 msgid "Show manufacturer filters"
 msgstr "Herstellerfilter anzeigen"
+
+#: catalog/settings.py
+msgctxt "manage"
+msgid "Integer"
+msgstr "Ganzzahl"
+
+#: catalog/settings.py
+msgctxt "manage"
+msgid "Decimal 0.1"
+msgstr "Dezimalzahl 0,1"
+
+#: catalog/settings.py
+msgctxt "manage"
+msgid "Decimal 0.01"
+msgstr "Dezimalzahl 0,01"
+
+#: catalog/settings.py
+msgctxt "manage"
+msgid "Standard"
+msgstr "Standard"
+
+#: catalog/settings.py
+msgctxt "manage"
+msgid "Product with variants"
+msgstr "Produkt mit Varianten"
+
+#: catalog/settings.py
+msgctxt "manage"
+msgid "Variant"
+msgstr "Variante"
+
+#: catalog/settings.py
+msgctxt "manage"
+msgid "Configurable product"
+msgstr "Konfigurierbares Produkt"
+
+#: catalog/settings.py
+msgctxt "manage"
+msgid "List"
+msgstr "Liste"
+
+#: catalog/settings.py
+msgctxt "manage"
+msgid "Select"
+msgstr "Auswahlbox"
+
+#: catalog/settings.py
+msgctxt "manage"
+msgid "Float field"
+msgstr "Dezimalfeld"
+
+#: catalog/settings.py
+msgctxt "manage"
+msgid "Text field"
+msgstr "Textfeld"
+
+#: catalog/settings.py
+msgctxt "manage"
+msgid "Select field"
+msgstr "Auswahlfeld"
+
+#: catalog/settings.py
+msgctxt "manage"
+msgid "None"
+msgstr "Keins"
+
+#: catalog/settings.py
+msgctxt "manage"
+msgid "Size"
+msgstr "Größe"
+
+#: catalog/settings.py
+msgctxt "manage"
+msgid "Color"
+msgstr "Farbe"
+
+#: catalog/settings.py
+msgctxt "manage"
+msgid "Material"
+msgstr "Material"
+
+#: catalog/settings.py
+msgctxt "manage"
+msgid "Pattern"
+msgstr "Muster"
+
+#: catalog/settings.py
+msgctxt "manage"
+msgid "Fixed step"
+msgstr "Feste Schritte"
+
+#: catalog/settings.py
+msgctxt "manage"
+msgid "Manual steps"
+msgstr "Manuelle Schritte"
+
+#: checkout/settings.py
+msgctxt "manage"
+msgid "Anonymous and Authenticated"
+msgstr "Anonym und authentifiziert"
+
+#: checkout/settings.py
+msgctxt "manage"
+msgid "Anonymous only"
+msgstr "Nur anonym"
+
+#: checkout/settings.py
+msgctxt "manage"
+msgid "Authenticated only"
+msgstr "Nur authentifiziert"
+
+#: core/models.py
+msgctxt "manage"
+msgid "Free return"
+msgstr "Kostenlose Rücksendung"
+
+#: core/models.py
+msgctxt "manage"
+msgid "Customer pays the return"
+msgstr "Kunde trägt die Rücksendekosten"
+
+#: core/models.py
+msgctxt "manage"
+msgid "By mail"
+msgstr "Per Post"
+
+#: core/models.py
+msgctxt "manage"
+msgid "In store"
+msgstr "Im Laden"
+
+#: payment/settings.py
+msgctxt "manage"
+msgid "Plain"
+msgstr "Einfach"
+
+#: payment/settings.py
+msgctxt "manage"
+msgid "Credit Card"
+msgstr "Kreditkarte"
+
+#: settings.py
+msgctxt "manage"
+msgid "Price includes tax"
+msgstr "Preis brutto"
+
+#: settings.py
+msgctxt "manage"
+msgid "Price excludes tax"
+msgstr "Preis netto"
+
+#: settings.py
+msgctxt "manage"
+msgid "Category with products"
+msgstr "Kategorie mit Produkten"
+
+#: settings.py
+msgctxt "manage"
+msgid "Category with subcategories"
+msgstr "Kategorie mit Unterkategorien"
+
+#: manage/order_states.py
+msgctxt "manage"
+msgid "Submitted"
+msgstr "Eingereicht"
+
+#: manage/order_states.py
+msgctxt "manage"
+msgid "Paid"
+msgstr "Bezahlt"
+
+#: manage/order_states.py
+msgctxt "manage"
+msgid "Prepared"
+msgstr "Vorbereitet"
+
+#: manage/order_states.py
+msgctxt "manage"
+msgid "Closed"
+msgstr "Geschlossen"
+
+#: manage/order_states.py
+msgctxt "manage"
+msgid "Canceled"
+msgstr "Storniert"
+
+#: manage/order_states.py
+msgctxt "manage"
+msgid "Payment failed"
+msgstr "Bezahlung war nicht erfolgreich"
+
+#: manage/order_states.py
+msgctxt "manage"
+msgid "Payment flagged"
+msgstr "Bezahlung ist markiert"
+
+#: manage/categories/forms.py
+msgctxt "manage"
+msgid "Move subcategories up one level"
+msgstr "Unterkategorien eine Ebene höher hängen"
+
+#: manage/products/forms.py
+#, python-format
+msgctxt "manage"
+msgid "%(calculator)s (default)"
+msgstr "%(calculator)s (Standard)"
+
+#: manage/delivery_times/views.py
+msgctxt "manage"
+msgid "hours"
+msgstr "Stunden"
+
+#: manage/delivery_times/views.py
+msgctxt "manage"
+msgid "days"
+msgstr "Werktage"
+
+#: manage/delivery_times/views.py
+msgctxt "manage"
+msgid "weeks"
+msgstr "Wochen"
+
+#: manage/delivery_times/views.py
+msgctxt "manage"
+msgid "months"
+msgstr "Monate"
 
 #~ msgctxt "manage"
 #~ msgid "Customer tax has been created."

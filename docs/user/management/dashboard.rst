@@ -209,7 +209,7 @@ Greeting
 
 Open orders
     The number of orders in each state that still needs you: ``Submitted``, ``Paid``, ``Prepared``,
-    ``Payment Failed`` and ``Payment Flagged``. Sent, closed and canceled orders are done and not counted, nor are
+    ``Payment failed`` and ``Payment flagged``. Sent, closed and canceled orders are done and not counted, nor are
     custom order states. Click a state to see the order list filtered by that state, or ``Show open orders`` for all
     of them (this replaces the filter you set there before).
 
