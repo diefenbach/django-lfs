@@ -47,7 +47,7 @@ images (DeleteImagesConfirmView) in the large modal; nothing is deleted before i
         </div>
         <div id="files-list">
             {% if images %}
-                <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-xl-6 g-3">
+                <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-xl-6 g-3 lfs-image-grid">
                     {% include "manage/images/_image_cards.html" %}
                 </div>
             {% elif query %}

@@ -63,6 +63,19 @@
     max-width: 32rem;
 }
 
+// Image grids (the image library, a product's images) from 1920 pixels: as many columns as fit, so the cards keep
+// about the size they have at 1440 pixels instead of growing with the screen. Below, the row-cols classes apply.
+@media (min-width: 1920px) {
+    .row.lfs-image-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+
+        > * {
+            width: auto;
+        }
+    }
+}
+
 .padding-bottom-100 {
     padding-bottom: 100px;
 }

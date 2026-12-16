@@ -510,6 +510,15 @@ table:has(> tbody.criteria) {
   max-width: 32rem;
 }
 
+@media (min-width: 1920px) {
+  .row.lfs-image-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  }
+  .row.lfs-image-grid > * {
+    width: auto;
+  }
+}
 .padding-bottom-100 {
   padding-bottom: 100px;
 }

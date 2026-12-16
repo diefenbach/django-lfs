@@ -112,6 +112,21 @@ def test_the_list_on_the_left_has_a_fixed_width(manager_page: Page, shop: Shop, 
     assert main["x"] + main["width"] == pytest.approx(width, abs=1)
 
 
+def test_the_image_library_shows_more_columns_instead_of_bigger_cards(manager_page: Page, shop: Shop) -> None:
+    for i in range(12):
+        Image.objects.create(title=f"Image {i}")
+    manager_page.set_viewport_size({"width": 1440, "height": 900})
+    manager_page.goto(reverse("lfs_manage_images_list"))
+    card = manager_page.locator("#files-list .card").first
+    expect(card).to_be_visible()
+    width_at_1440 = card.bounding_box()["width"]
+
+    manager_page.set_viewport_size(HUGE)
+    manager_page.goto(reverse("lfs_manage_images_list"))
+
+    assert manager_page.locator("#files-list .card").first.bounding_box()["width"] <= width_at_1440 * 1.1
+
+
 def test_a_variant_shows_its_parent_s_value_under_its_field(manager_page: Page, shop: Shop) -> None:
     manager_page.set_viewport_size(HUGE)
     manager_page.goto(variant())
