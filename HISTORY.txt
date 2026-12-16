@@ -4,6 +4,13 @@ HISTORY
 1.18.6 (unreleased)
 ===================
 
+Added
+
+* ``ProductAttachment`` and ``File`` (the files of a static block) have the properties ``file_type`` (the upper-case
+  extension of the file name, for instance ``PDF``) and ``file_size`` (the size in bytes, or ``None`` if the file is
+  missing on the storage, logged as a warning), so a theme can show type and size without breaking the page for a
+  missing file.
+
 Changed
 
 * The Prices tab of a shipping or payment method is saved with the save pill, like its Criteria tab: ``Add Price``
@@ -162,6 +169,10 @@ Changed
   field (before ``Produkttyp``). Labels that were wrong or English in German are translated: the checkboxes of a
   variant's SEO tab (before ``Beschreibung`` and ``Zugewiesene Bilder``), the voucher options (``Number prefix``,
   ...), the categories portlet's ``Startebene`` and ``Aufklapptiefe`` and the help text of a property group's name.
+* The product page of the default theme lists the files of a product's static block (``Downloads``) like its
+  attachments, one row per file with an icon, and shows for both the type and size of the file (``PDF · 1.2 MB``).
+  Before, the static block files were a plain list of titles and the attachments showed no type or size. A file
+  missing on the storage shows without a size.
 
 Fixed
 
