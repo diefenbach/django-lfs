@@ -4,6 +4,14 @@ HISTORY
 1.18.6 (unreleased)
 ===================
 
+Added
+
+* ``ProductAttachment`` and ``File`` (the files of a static block) have the properties ``file_type`` (the upper-case
+  extension of the file name, for instance ``PDF``) and ``file_size`` (the size in bytes, or ``None`` if the file is
+  missing on the storage, logged as a warning), so a theme can show type and size without breaking the page for a
+  missing file. ``file_name`` is the name of the stored file and ``display_title`` the title made readable
+  (``MW_Bauplan_2021.pdf`` gives ``MW Bauplan 2021``) by the new function ``lfs.catalog.models.readable_file_title``.
+
 Changed
 
 * The management follows one width rule on every page: single-column forms, rich text editors, upload areas, single
@@ -171,6 +179,11 @@ Changed
   field (before ``Produkttyp``). Labels that were wrong or English in German are translated: the checkboxes of a
   variant's SEO tab (before ``Beschreibung`` and ``Zugewiesene Bilder``), the voucher options (``Number prefix``,
   ...), the categories portlet's ``Startebene`` and ``Aufklapptiefe`` and the help text of a property group's name.
+* The product page of the default theme lists the files of a product's static block (``Downloads``) like its
+  attachments, one row per file with an icon, and shows for both the type and size of the file (``PDF · 1.2 MB``).
+  Before, the static block files were a plain list of titles and the attachments showed no type or size. A file
+  missing on the storage shows without a size. The rows show the title made readable (``display_title``: without a
+  file extension at its end, underscores as spaces), never the file name.
 * The choices of the management's forms have the translation context ``manage`` too, so the theme or Django's admin
   no longer changes them: product types, price calculators, templates, the quantity field, the variants display,
   property types, Google aspects and step types, checkout types, return fees and methods, payment method types,
