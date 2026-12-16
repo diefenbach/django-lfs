@@ -13,7 +13,7 @@ def theme(page: Page) -> str | None:
 
 
 def mode_button(page: Page, mode: str) -> Locator:
-    """The button of a colour mode in the user menu (the main menu has a group "System" too)."""
+    """The button of a colour mode in the user menu."""
     return page.locator("ul.dropdown-menu-end").get_by_role("button", name=mode, exact=True)
 
 
@@ -43,14 +43,14 @@ def test_a_chosen_mode_applies_at_once_and_survives_a_reload(manager_page: Page,
 def test_the_menu_marks_the_chosen_mode(manager_page: Page, shop) -> None:
     manager_page.goto("/manage/dashboard/")
     manager_page.get_by_role("button", name="manager").click()
-    expect(mode_button(manager_page, "System")).to_have_attribute("aria-pressed", "true")
+    expect(mode_button(manager_page, "Auto")).to_have_attribute("aria-pressed", "true")
     expect(mode_button(manager_page, "Dark")).to_have_attribute("aria-pressed", "false")
 
     mode_button(manager_page, "Dark").click()
     manager_page.reload()
     manager_page.get_by_role("button", name="manager").click()
     expect(mode_button(manager_page, "Dark")).to_have_attribute("aria-pressed", "true")
-    expect(mode_button(manager_page, "System")).to_have_attribute("aria-pressed", "false")
+    expect(mode_button(manager_page, "Auto")).to_have_attribute("aria-pressed", "false")
 
 
 def test_without_a_choice_the_mode_follows_the_system(manager_page: Page, shop) -> None:
@@ -63,13 +63,13 @@ def test_without_a_choice_the_mode_follows_the_system(manager_page: Page, shop) 
     manager_page.wait_for_function("document.documentElement.getAttribute('data-bs-theme') === 'light'")
 
 
-def test_system_forgets_the_choice_and_follows_the_system_again(manager_page: Page, shop) -> None:
+def test_auto_forgets_the_choice_and_follows_the_system_again(manager_page: Page, shop) -> None:
     manager_page.emulate_media(color_scheme="dark")
     manager_page.goto("/manage/dashboard/")
     choose(manager_page, "Light")
     assert theme(manager_page) == "light"
 
-    choose(manager_page, "System")
+    choose(manager_page, "Auto")
     assert theme(manager_page) == "dark"
     manager_page.reload()
     assert theme(manager_page) == "dark"

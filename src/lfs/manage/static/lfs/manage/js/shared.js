@@ -6,9 +6,7 @@ document.addEventListener('htmx:afterSwap', evt => {
     let modalEl;
     
     // Target-based modal selection
-    if (targetId === "modal-body-sm") {
-        modalEl = document.getElementById('lfs-modal-sm');
-    } else if (targetId === "modal-body-lg") {
+    if (targetId === "modal-body-lg") {
         modalEl = document.getElementById('lfs-modal-lg');
     } else if (targetId === "modal-body-xl") {
         modalEl = document.getElementById('lfs-modal-xl');
@@ -136,7 +134,7 @@ function textEditorOptions() {
 // The text editors of a form loaded into a modal (e.g. the text portlet's): set up when the form comes in, removed
 // when it is replaced (Apply with errors) or the modal closes, so the next form gets editors of its own.
 function isModalBody(element) {
-    return element !== null && element.matches('#modal-body-sm, #modal-body-lg, #modal-body-xl');
+    return element !== null && element.matches('#modal-body-lg, #modal-body-xl');
 }
 
 function removeTextEditors(root) {

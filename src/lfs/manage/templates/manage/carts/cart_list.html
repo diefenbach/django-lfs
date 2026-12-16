@@ -101,19 +101,15 @@
                             </div>
                         </div>
                     </div>
-
+                {% elif cart_filters %}
+                    {% translate "No carts found" context "manage" as empty_heading %}
+                    {% translate "No carts match your current filter criteria." context "manage" as empty_text %}
+                    {% url 'lfs_manage_reset_cart_filters' as reset_url %}
+                    {% include "manage/snippets/empty_state.html" with icon="bi-cart-x" heading=empty_heading text=empty_text reset_url=reset_url %}
                 {% else %}
-                    <!-- No Carts Found -->
-                    <div class="card">
-                        <div class="card-body text-center py-5">
-                            <i class="bi bi-cart-x display-1 text-muted"></i>
-                            <h4 class="mt-3">{% translate "No carts found" context "manage" %}</h4>
-                            <p class="text-muted">{% translate "No carts match your current filter criteria." context "manage" %}</p>
-                            <a href="{% url 'lfs_manage_reset_cart_filters' %}" class="btn btn-outline-primary">
-                                <i class="bi bi-arrow-clockwise me-1"></i>{% translate "Reset Filters" context "manage" %}
-                            </a>
-                        </div>
-                    </div>
+                    {% translate "No carts" context "manage" as empty_heading %}
+                    {% translate "There are currently no carts in the system. Carts will appear here when customers add items to their shopping carts." context "manage" as empty_text %}
+                    {% include "manage/snippets/empty_state.html" with icon="bi-cart-x" heading=empty_heading text=empty_text %}
                 {% endif %}
             </main>
         </div>

@@ -87,7 +87,7 @@ a dark background. To choose a mode yourself, open the user menu at the right ed
 ``Dark``
     Always dark.
 
-``System``
+``Auto``
     Follows the system again, also when the system changes its mode while a page is open. This is the default.
 
 The menu marks the chosen mode with a check. The choice applies at once and is kept in this browser, for every page

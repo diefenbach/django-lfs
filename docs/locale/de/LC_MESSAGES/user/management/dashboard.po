@@ -223,8 +223,8 @@ msgstr "``Dunkel``"
 msgid "Always dark."
 msgstr "Immer dunkel."
 
-msgid "``System``"
-msgstr "``System``"
+msgid "``Auto``"
+msgstr "``Automatisch``"
 
 msgid ""
 "Follows the system again, also when the system changes its mode while a "
@@ -988,3 +988,5 @@ msgstr ""
 #~ "``Katalog``, ``Eigenschaften``, ...) und das"
 #~ " ``Dashboard``."
 
+#~ msgid "``System``"
+#~ msgstr "``System``"

@@ -108,19 +108,15 @@
                             </div>
                         </div>
                     </div>
-
+                {% elif customer_filters %}
+                    {% translate "No customers found" context "manage" as empty_heading %}
+                    {% translate "No customers match your current filter criteria." context "manage" as empty_text %}
+                    {% url 'lfs_reset_customer_filters' as reset_url %}
+                    {% include "manage/snippets/empty_state.html" with icon="bi-people" heading=empty_heading text=empty_text reset_url=reset_url %}
                 {% else %}
-                    <!-- No Customers Found -->
-                    <div class="card">
-                        <div class="card-body text-center py-5">
-                            <i class="bi bi-people display-1 text-muted"></i>
-                            <h4 class="mt-3">{% translate "No customers found" context "manage" %}</h4>
-                            <p class="text-muted">{% translate "No customers match your current filter criteria." context "manage" %}</p>
-                            <a href="{% url 'lfs_reset_customer_filters' %}" class="btn btn-outline-primary">
-                                <i class="bi bi-arrow-clockwise me-1"></i>{% translate "Reset Filters" context "manage" %}
-                            </a>
-                        </div>
-                    </div>
+                    {% translate "No customers" context "manage" as empty_heading %}
+                    {% translate "There are no customers in the system yet." context "manage" as empty_text %}
+                    {% include "manage/snippets/empty_state.html" with icon="bi-people" heading=empty_heading text=empty_text %}
                 {% endif %}
             </main>
         </div>
