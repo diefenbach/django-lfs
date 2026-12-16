@@ -169,6 +169,9 @@ Changed
   itself (filter, lists, order page, dashboard, rating mails); the shop's order history and mails keep the theme's
   names. English ``Payment failed`` and ``Payment flagged`` are in sentence case in the management. The product
   list's filters say ``Alle Produktarten`` (before ``Alle Produkttypen``).
+* The button ``Select all`` of the image library and of a product's Images tab is grey like the other secondary
+  buttons; before, it was red like a delete button, although it only marks the images. Red stays for the trash
+  buttons and the badge ``Will be deleted``.
 
 Fixed
 
