@@ -99,6 +99,19 @@ def test_forms_and_uploads_are_at_most_48rem_wide_on_a_huge_screen(manager_page:
     assert 0 < widest["width"] <= FORM_MAX_WIDTH + 1, widest
 
 
+@pytest.mark.parametrize(("width", "expected"), [(800, 15 * 16), (1440, 0.22 * 1440), (2560, 22 * 16)])
+def test_the_list_on_the_left_has_a_fixed_width(manager_page: Page, shop: Shop, width: int, expected: float) -> None:
+    url = FORM_PAGES["page data"]()
+    manager_page.set_viewport_size({"width": width, "height": 900})
+    manager_page.goto(url)
+
+    aside = manager_page.locator(".row > aside").first.bounding_box()
+    main = manager_page.locator(".row > main").first.bounding_box()
+    assert aside["width"] == pytest.approx(expected, abs=1)
+    # The content takes the rest of the row.
+    assert main["x"] + main["width"] == pytest.approx(width, abs=1)
+
+
 def test_a_variant_shows_its_parent_s_value_under_its_field(manager_page: Page, shop: Shop) -> None:
     manager_page.set_viewport_size(HUGE)
     manager_page.goto(variant())

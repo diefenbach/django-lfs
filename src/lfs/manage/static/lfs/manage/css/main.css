@@ -479,6 +479,12 @@ table:has(> tbody.criteria) {
   overflow-y: auto;
 }
 
+@media (min-width: 768px) {
+  .row > .lfs-sidebar {
+    flex: 0 0 auto;
+    width: clamp(15rem, 22vw, 22rem);
+  }
+}
 @media (max-width: 767.98px) {
   .scrollable-content {
     height: auto;

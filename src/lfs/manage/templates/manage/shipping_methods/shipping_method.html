@@ -8,7 +8,7 @@
 {% block content %}
     <div class="lfs-shipping">
         <div class="row">
-            <aside class="col-12 col-md-3 bg-body border-end p-4 pt-3 scrollable-content">
+            <aside class="col-12 lfs-sidebar bg-body border-end p-4 pt-3 scrollable-content">
                 <div class="padding-bottom-100">
                     <div class="mb-3 fw-semibold">{% translate "Shipping methods" context "manage" %}</div>
                     <div class="list-group">
@@ -24,7 +24,7 @@
                 </div>                            
             </aside>
 
-            <main class="col-12 col-md-9 p-4 pt-3 scrollable-content">
+            <main class="col-12 col-md p-4 pt-3 scrollable-content">
                 <div class="padding-bottom-100">
                     {% translate "Shipping methods" context "manage" as header_section %}
                     {% url 'lfs_manage_add_shipping_method' as header_add_url %}

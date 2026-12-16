@@ -16,8 +16,18 @@
     overflow-y: auto;
 }
 
-// On a phone (below md) the pages with a list on the left show the list above the content (col-12 col-md-3 and
-// col-12 col-md-9 in the templates). The window scrolls instead of each column; the list keeps its own scrolling
+// From md the list on the left of a page (aside.lfs-sidebar) has a fixed width, at least 15rem and at most 22rem,
+// instead of a quarter of the window, so the list of names does not grow with the screen; the content (main.col-md)
+// takes the rest of the row.
+@media (min-width: 768px) {
+    .row > .lfs-sidebar {
+        flex: 0 0 auto;
+        width: clamp(15rem, 22vw, 22rem);
+    }
+}
+
+// On a phone (below md) the pages with a list on the left show the list above the content (col-12 lfs-sidebar and
+// col-12 col-md in the templates). The window scrolls instead of each column; the list keeps its own scrolling
 // within half a screen, so the content is near, and a line below it instead of beside it.
 @media (max-width: 767.98px) {
     .scrollable-content {
