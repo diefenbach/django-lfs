@@ -130,11 +130,35 @@ def drop_at(page: Page, source: Locator, x: float, y: float) -> None:
     page.mouse.up()
 
 
+# Whether the dragged row stands on the wanted side of the target row in a sorted list; a target that is a list, or a
+# row of a list that is not sorted (the products), takes the row anywhere.
+IN_PLACE = """([row, target, below]) => {
+    if (target.tagName !== 'TR' || target.parentNode.hasAttribute('data-unordered')) return true;
+    if (row.parentNode !== target.parentNode) return false;
+    return Boolean(target.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING) === below;
+}"""
+
+
 def drag(page: Page, source: Locator, target: Locator, below: bool = True) -> None:
-    """Drag a row onto the lower (or upper) edge of a target row and drop it there."""
+    """Drag a row onto the lower (or upper) edge of a target row and drop it there.
+
+    Like a hand watching the list, it moves to the target's edge again until the row stands below (or above) it:
+    the first place SortableJS gives a row coming from the other list depends on where the pointer enters the target
+    (from above it goes above), and the target then slides away from under the pointer. On a slow runner the pointer
+    sometimes entered the target first in its upper half, and the row was dropped above it.
+    """
     end = target.bounding_box()
     assert end is not None
-    drop_at(page, source, end["x"] + end["width"] / 2, end["y"] + end["height"] - 3 if below else end["y"] + 3)
+    row, aim = source.element_handle(), target.element_handle()
+    move_to(page, source, end["x"] + end["width"] / 2, end["y"] + end["height"] - 3 if below else end["y"] + 3)
+    for _ in range(5):
+        if page.evaluate(IN_PLACE, [row, aim, below]):
+            break
+        box = target.bounding_box()
+        assert box is not None
+        page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] - 3 if below else box["y"] + 3, steps=5)
+        page.wait_for_function(ROWS_STAND_STILL)
+    page.mouse.up()
 
 
 def save(page: Page) -> None:
