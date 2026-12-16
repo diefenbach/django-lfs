@@ -923,6 +923,17 @@ tr.is-removed > td > .input-group + [data-removed-badge] {
   opacity: 1;
 }
 
+.lfs-item-remove.btn-outline-secondary {
+  --bs-btn-color: var(--bs-secondary-color);
+  --bs-btn-border-color: var(--bs-border-color);
+  --bs-btn-hover-color: var(--bs-danger);
+  --bs-btn-hover-bg: var(--bs-danger-bg-subtle);
+  --bs-btn-hover-border-color: var(--bs-danger);
+  --bs-btn-active-color: var(--bs-danger);
+  --bs-btn-active-bg: var(--bs-danger-bg-subtle);
+  --bs-btn-active-border-color: var(--bs-danger);
+}
+
 [data-sortable-items] [data-item] {
   cursor: grab;
 }

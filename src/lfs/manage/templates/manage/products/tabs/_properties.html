@@ -118,6 +118,7 @@ until saved, and saving asks first (ProductPropertyGroupRemoveConfirmView), as i
                 if (!button.dataset.labelRemove) button.dataset.labelRemove = button.querySelector("span").textContent;
                 button.querySelector("span").textContent = removing ? button.dataset.labelUndo : button.dataset.labelRemove;
                 button.querySelector("i").className = removing ? "bi bi-arrow-counterclockwise" : "bi bi-x-lg";
+                lfsMarkRemoveButton(button, removing);
                 if (section) section.disabled = removing;
                 checkbox.dispatchEvent(new Event("change", {bubbles: true}));
             });

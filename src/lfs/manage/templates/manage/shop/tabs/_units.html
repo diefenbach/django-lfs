@@ -40,7 +40,7 @@ rows are shown as they were sent (unit_rows), with the reason (units_error).
                                 </td>
                                 <td class="text-end text-nowrap">
                                     <span class="badge text-bg-danger" data-removed-badge{% if not row.removed %} hidden{% endif %}>{% translate "Will be deleted" context "manage" %}</span>
-                                    <button type="button" class="btn btn-sm btn-outline-danger" data-item-remove
+                                    <button type="button" class="btn btn-sm lfs-item-remove {% if row.removed %}btn-danger{% else %}btn-outline-secondary{% endif %}" data-item-remove
                                             data-label-remove="{% translate 'Delete' context "manage" %}" data-label-undo="{% translate 'Undo' context "manage" %}"
                                             {% if row.removed %}title="{% translate 'Undo' context "manage" %}" aria-label="{% translate 'Undo' context "manage" %}"{% else %}title="{% translate 'Delete' context "manage" %}" aria-label="{% translate 'Delete' context "manage" %}"{% endif %}>
                                         <i class="bi {% if row.removed %}bi-arrow-counterclockwise{% else %}bi-trash{% endif %}" aria-hidden="true"></i>

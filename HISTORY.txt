@@ -194,8 +194,17 @@ Changed
   names. English ``Payment failed`` and ``Payment flagged`` are in sentence case in the management. The product
   list's filters say ``Alle Produktarten`` (before ``Alle Produkttypen``).
 * The button ``Select all`` of the image library and of a product's Images tab is grey like the other secondary
-  buttons; before, it was red like a delete button, although it only marks the images. Red stays for the trash
-  buttons and the badge ``Will be deleted``.
+  buttons; before, it was red like a delete button, although it only marks the images. Red stays for the badge
+  ``Will be deleted``.
+* While every image of the list is marked, ``Select all`` says ``Deselect all`` and takes the marks back; it says
+  ``Select all`` again as soon as one image is not marked, also after more images were loaded. This holds for the
+  image library and a product's Images tab.
+* The trash buttons that mark a row or item ``Will be deleted`` or ``Will be removed`` are grey until the pointer or
+  the focus is on them, then red; a marked row's button is filled red. This holds for the image library, a product's
+  images, attachments, variants, local properties and their options, and property groups, the files of a static
+  block, the units, the options of a property, the prices and criteria of shipping and payment methods, discounts
+  and other criteria, and the portlets; also for the buttons that take an unsaved new row out again. Before, every
+  trash button was red and drew the eye away from the list. Buttons that open a delete dialog stay red.
 * The Files tab of a static block and the Attachments tab of a product look and work alike, like the Images tab: one
   card per file with its name, which opens the file in a new tab, its type and size (``PDF · 156.5 KB``), and the
   labelled fields ``Title`` and ``Description``; a static block's file had no description field before. Files dropped
