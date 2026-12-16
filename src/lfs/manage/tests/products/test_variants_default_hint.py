@@ -8,6 +8,7 @@ from django.urls import reverse
 
 from lfs.catalog.models import Product
 from lfs.catalog.settings import (
+    CATEGORY_VARIANT_CHEAPEST_BASE_PRICE,
     CATEGORY_VARIANT_CHEAPEST_PRICE,
     CATEGORY_VARIANT_CHEAPEST_PRICES,
     CATEGORY_VARIANT_DEFAULT,
@@ -70,12 +71,12 @@ def test_the_tab_does_not_warn_without_a_chosen_default_variant(client, admin_us
     assert "alert-warning" not in variants_tab(client, admin_user, parent)
 
 
-@pytest.mark.parametrize("category_variant", ["cheapest", "variant"])
+@pytest.mark.parametrize("category_variant", [CATEGORY_VARIANT_CHEAPEST_PRICE, CATEGORY_VARIANT_CHEAPEST_BASE_PRICE])
 def test_the_tab_does_not_warn_when_category_pages_do_not_show_the_default_variant(
     client, admin_user, product_with_variant, category_variant
 ):
     parent, variant = product_with_variant
-    choose(parent, CATEGORY_VARIANT_CHEAPEST_PRICE if category_variant == "cheapest" else variant.id, variant)
+    choose(parent, category_variant, variant)
     sell_out(variant)
 
     assert "alert-warning" not in variants_tab(client, admin_user, parent)
