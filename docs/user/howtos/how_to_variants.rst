@@ -60,7 +60,8 @@ How the shop shows the variants
 ``Display type`` at the bottom of the tab decides how customers choose: ``List`` shows all variants in a list,
 ``Select`` a select box per property. Select it and click ``Save``.
 
-``Category variant`` decides which variant category pages show, e.g. the default variant or the cheapest one.
+``Category variant`` decides which variant category pages show, e.g. the default variant or the cheapest one,
+and, with ``Automatic`` in the column ``Default``, which one the product page opens with.
 
 Click ``View in shop`` to see the napkin in the shop: the customer selects the colour, and the page shows that
 variant.
