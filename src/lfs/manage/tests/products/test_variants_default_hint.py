@@ -15,7 +15,7 @@ from lfs.catalog.settings import (
 
 pytestmark = pytest.mark.django_db
 
-HINT = "is not deliverable"
+HINT = "is not deliverable, so category pages"
 
 
 def variants_tab(client, admin_user, product) -> str:
@@ -51,7 +51,7 @@ def test_the_tab_warns_when_the_chosen_default_variant_is_not_deliverable(
 
     assert 'class="alert alert-warning' in html
     assert HINT in html
-    assert "None (first deliverable variant)" in html.split(HINT, 1)[1]
+    assert "“Automatic”" in html.split(HINT, 1)[1]
 
 
 def test_the_tab_does_not_warn_when_the_chosen_default_variant_is_deliverable(client, admin_user, product_with_variant):
@@ -79,3 +79,18 @@ def test_the_tab_does_not_warn_when_category_pages_do_not_show_the_default_varia
     sell_out(variant)
 
     assert "alert-warning" not in variants_tab(client, admin_user, parent)
+
+
+def test_the_tab_warns_when_the_saved_default_variant_is_inactive(client, admin_user, product_with_variant):
+    """Bug: an inactive default variant saved before (or by an import) went unnoticed. The shop passes over it like
+    "Automatic", so only this warning is shown, not the one about deliverability."""
+    parent, variant = product_with_variant
+    choose(parent, CATEGORY_VARIANT_DEFAULT, variant)
+    sell_out(variant)
+    variant.active = False
+    variant.save()
+
+    html = variants_tab(client, admin_user, parent)
+
+    assert "is inactive" in html
+    assert HINT not in html

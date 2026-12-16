@@ -112,8 +112,22 @@ Changed
 * An empty Prices or Criteria tab says ``Click “Add Price” to add the first price.`` and ``Click “Add criterion” to
   add the first criterion.`` (German ``hinzufügen`` instead of ``anlegen``), as the glossary says for adding things.
 
+* The Variants tab of a product recommends leaving ``Default`` on ``Automatic`` (before ``None (first deliverable
+  variant)``), which preselects the first deliverable variant, and fixing a variant only for a reason, as a help line
+  above the variants says. The checkboxes before ``SKU``, ``Name`` and ``Price`` say what they do (use the variant's
+  own value, otherwise the parent product's), and a property column shows only the property's name, its group as
+  tooltip.
+* New products start with the category variant ``Cheapest prices``: category pages show a product with variants
+  "from" its cheapest price and base price. Existing products keep their setting.
+
 Fixed
 
+* An inactive default variant no longer stands for its product: the product page, category pages and the cart take
+  the first deliverable active variant instead. Before, the product page preselected the inactive variant and showed
+  its price, and adding the product to the cart failed. The Variants tab no longer saves an inactive variant as
+  default variant (its radio is disabled) and warns about one saved before.
+* A product without variants whose category variant is ``Cheapest prices`` (a product switched from "with variants"
+  to standard keeps it) shows its own prices on category pages; before, it showed 0.
 * On a phone the fixed footer of the management covered the end of every page, its last buttons and the save pill;
   below 768 pixels it now stands below the content.
 * A message of the management (``… has been saved.``) covered the help and the user menu at the top right; it shows

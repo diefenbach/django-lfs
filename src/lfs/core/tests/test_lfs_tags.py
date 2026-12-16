@@ -192,6 +192,22 @@ class TestCategoryProductPrices:
 
         assert output == "10.0|-"
 
+    def test_a_product_without_variants_gets_its_own_prices_with_cheapest_prices(self, request_):
+        """Bug: a product without variants whose category variant is ``Cheapest prices`` (new products start with it,
+        and a product switched from "with variants" to standard keeps it) showed the cheapest price of its variants:
+        0, as it has none."""
+        product = Product.objects.create(
+            name="Shirt", slug="shirt", price=10, category_variant=CATEGORY_VARIANT_CHEAPEST_PRICES
+        )
+
+        output = render(
+            "{% category_product_prices_gross product.id %}{{ price }}|{{ price_starting_from }}",
+            product=product,
+            request=request_,
+        )
+
+        assert output == "10.0|False"
+
     def test_with_cheapest_prices_a_variant_shows_the_cheapest_variant_starting_from(self, request_):
         parent = Product.objects.create(
             name="Shirt",

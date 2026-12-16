@@ -40,13 +40,15 @@ rows.
     <td><input type="text" class="form-control form-control-sm" name="slug-{{ v.id }}" value="{{ v.slug }}"></td>
     <td>
         <div class="input-group input-group-sm">
-            <div class="input-group-text"><input class="form-check-input mt-0 select-sku" type="checkbox" name="active_sku-{{ v.id }}" {% if v.active_sku %}checked{% endif %}></div>
+            <div class="input-group-text"><input class="form-check-input mt-0 select-sku" type="checkbox" name="active_sku-{{ v.id }}" {% if v.active_sku %}checked{% endif %}
+                title="{% translate 'Use own SKU (otherwise the parent product’s)' context "manage" %}" aria-label="{% translate 'Use own SKU (otherwise the parent product’s)' context "manage" %}"></div>
             <input type="text" class="form-control" name="sku-{{ v.id }}" value="{{ v.sku }}">
         </div>
     </td>
     <td>
         <div class="input-group input-group-sm">
-            <div class="input-group-text"><input class="form-check-input mt-0 select-name" type="checkbox" name="active_name-{{ v.id }}" {% if v.active_name %}checked{% endif %}></div>
+            <div class="input-group-text"><input class="form-check-input mt-0 select-name" type="checkbox" name="active_name-{{ v.id }}" {% if v.active_name %}checked{% endif %}
+                title="{% translate 'Use own name (otherwise the parent product’s)' context "manage" %}" aria-label="{% translate 'Use own name (otherwise the parent product’s)' context "manage" %}"></div>
             <input type="text" class="form-control" name="name-{{ v.id }}" value="{{ v.name }}">
         </div>
         <span class="badge text-bg-danger mt-1" data-removed-badge hidden>{% translate "Will be removed" context "manage" %}</span>
@@ -63,11 +65,18 @@ rows.
     {% endfor %}
     <td>
         <div class="input-group input-group-sm">
-            <div class="input-group-text"><input class="form-check-input mt-0 select-price" type="checkbox" name="active_price-{{ v.id }}" {% if v.active_price %}checked{% endif %}></div>
+            <div class="input-group-text"><input class="form-check-input mt-0 select-price" type="checkbox" name="active_price-{{ v.id }}" {% if v.active_price %}checked{% endif %}
+                title="{% translate 'Use own price (otherwise the parent product’s)' context "manage" %}" aria-label="{% translate 'Use own price (otherwise the parent product’s)' context "manage" %}"></div>
             <input type="text" class="form-control" name="price-{{ v.id }}" value="{{ v.price }}">
         </div>
     </td>
-    <td class="text-center"><input type="radio" class="form-check-input" name="default_variant" value="{{ v.id }}" {% if not v.new and default_variant_id == v.id %}checked{% endif %}></td>
+    {% comment %}Only an active variant can be the default variant: the radio of an inactive one is disabled, and
+    products.js enables it when Active is checked on the page. A disabled radio shows no tooltip, so its cell does.{% endcomment %}
+    <td class="text-center" data-default-variant-cell data-inactive-title="{% translate 'Only an active variant can be the default variant' context "manage" %}"
+        {% if not v.active %}title="{% translate 'Only an active variant can be the default variant' context "manage" %}"{% endif %}>
+        <input type="radio" class="form-check-input" name="default_variant" value="{{ v.id }}"
+               aria-label="{% translate 'Default' context "manage" %}"
+               {% if not v.new and default_variant_id == v.id %}checked{% endif %} {% if not v.active %}disabled{% endif %}></td>
     <td class="text-end pe-2">
         <button type="button" class="btn btn-sm btn-link text-danger p-0" data-remove-toggle
                 title="{% translate 'Remove' context "manage" %}" aria-label="{% translate 'Remove' context "manage" %}"

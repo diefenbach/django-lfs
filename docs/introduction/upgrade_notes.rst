@@ -104,6 +104,17 @@ Upgrading from 1.18.5 to 1.18.6
    texts changed: ``Reset Filters`` is ``Reset filters``, the colour mode ``System`` is ``Auto``, the label of the
    products' name filter is ``Filter by name``, and the title of adding a sub category is ``Add subcategory to
    “…”``. Update own translations and tests that look for them.
+#. A default variant that is inactive is passed over by the shop, which shows the first deliverable active variant
+   instead, as without a default variant; before, the product page preselected the inactive variant and showed its
+   price, though it could not be put into the cart. The Variants tab of a product no longer saves an inactive variant
+   as default variant and warns about one saved before; choose ``Automatic`` (before ``None (first deliverable
+   variant)``) or an active variant there. Code that reads ``Product.default_variant`` directly instead of
+   ``get_default_variant()`` should check ``active`` itself.
+#. New products start with the category variant ``Cheapest prices`` (migration ``catalog.0027`` changes only the
+   model default, no stored values), so category pages show a product with variants "from" its cheapest price and
+   base price. Existing products keep their setting; set ``Cheapest prices`` on the Variants tab of older products
+   where you want the same. Code and tests that create a product and expect the default variant on category pages
+   should set ``category_variant`` explicitly.
 
 Upgrading from 1.18.4 to 1.18.5
 ===============================
