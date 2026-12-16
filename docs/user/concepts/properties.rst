@@ -103,7 +103,7 @@ For Variants
 
 .. note::
 
-    The settings ``Step type`` and ``Step`` under ``Step Properties`` of a float field are stored, but the filter
+    The settings ``Step type`` and ``Step`` under ``Step properties`` of a float field are stored, but the filter
     of the shop does not use them at the moment: it always offers a range from the smallest to the largest value.
 
 Local properties

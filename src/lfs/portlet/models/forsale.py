@@ -15,7 +15,7 @@ class ForsalePortlet(Portlet):
     class Meta:
         app_label = "portlet"
 
-    name = pgettext_lazy("manage", "Product Forsale")
+    name = pgettext_lazy("manage", "For sale")
 
     limit = models.IntegerField(_("Limit"), default=5)
     current_category = models.BooleanField(_("Use current category"), default=False)

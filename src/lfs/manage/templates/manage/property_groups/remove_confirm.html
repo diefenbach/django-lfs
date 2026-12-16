@@ -65,5 +65,5 @@ back to the page with the changes still staged.
 </ul>
 <p class="fw-semibold">{% translate "This cannot be undone." context "manage" %}</p>
 
-{% translate "Save and remove" context "manage" as label %}
+{% if mode == "options" %}{% translate "Save and delete" context "manage" as label %}{% else %}{% translate "Save and remove" context "manage" as label %}{% endif %}
 {% include "manage/snippets/dialog_buttons.html" with label=label icon="save" danger=True form_id=form_id|default:"product-list-form" confirmed=True only %}

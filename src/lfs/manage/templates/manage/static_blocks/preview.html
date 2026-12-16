@@ -1,6 +1,6 @@
 {% load i18n %}
 
-<h5 id="modal-title-xl" class="modal-title" hx-swap-oob="true">{% translate 'Preview Static Block' context "manage" %}: {{ static_block.name }}</h5>
+<h5 id="modal-title-xl" class="modal-title" hx-swap-oob="true">{% translate 'Preview static block' context "manage" %}: {{ static_block.name }}</h5>
 
 <div class="preview-content">
     {{ static_block.html|safe }}

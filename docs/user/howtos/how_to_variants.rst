@@ -10,10 +10,10 @@ selects a colour.
 Add the product
 ===============
 
-#. Go to ``Catalog / Products`` and click ``Add Product``.
+#. Go to ``Catalog / Products`` and click ``Add product``.
 
 #. Select the ``Subtype`` ``Product with variants``, enter the ``Name`` ``Linen napkin`` and the ``Slug``
-   ``linen-napkin``, and click ``Add Product``.
+   ``linen-napkin``, and click ``Add product``.
 
 #. On the ``Data`` tab enter the ``SKU`` (``NP-4040``) and the ``Price`` (``12.90``), select the ``Tax``, check
    ``Active``, and click ``Save`` at the bottom of the screen. Enter the price **before** you add the variants:

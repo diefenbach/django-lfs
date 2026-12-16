@@ -284,11 +284,11 @@ class ApplyPredefinedOrderFilterView(PermissionRequiredMixin, RedirectView):
         elif filter_type == "week":
             # Last 7 days including today
             start_date = (now - timedelta(days=6)).replace(hour=0, minute=0, second=0, microsecond=0)
-            filter_name = pgettext_lazy("manage", "Last 7 Days")
+            filter_name = pgettext_lazy("manage", "Last 7 days")
         elif filter_type == "month":
             # Start of current month
             start_date = now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
-            filter_name = pgettext_lazy("manage", "This Month")
+            filter_name = pgettext_lazy("manage", "This month")
         else:
             messages.error(self.request, pgettext_lazy("manage", "Invalid filter type."))
             return (

@@ -110,7 +110,7 @@ def test_a_file_dropped_beside_a_zone_is_not_opened_by_the_browser(manager_page:
     # dispatchEvent answers false when a listener prevented the default, which is the browser opening the file.
     opened = manager_page.evaluate(
         """(transfer) => ['dragover', 'drop'].map((type) =>
-            document.querySelector('h3').dispatchEvent(
+            document.querySelector('#images-list').dispatchEvent(
                 new DragEvent(type, {dataTransfer: transfer, bubbles: true, cancelable: true})))""",
         transfer,
     )

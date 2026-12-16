@@ -115,6 +115,23 @@ Upgrading from 1.18.5 to 1.18.6
    base price. Existing products keep their setting; set ``Cheapest prices`` on the Variants tab of older products
    where you want the same. Code and tests that create a product and expect the default variant on category pages
    should set ``category_variant`` explicitly.
+#. The global images moved in the menu from ``Catalog`` to ``Content`` and work like a product's images: the trash
+   button of an image marks it, ``Select all`` marks all, and ``Save`` opens the delete dialog, which names the texts
+   that still show them. The upload sits below the list; the upload tab and its URL ``manage/images/upload/``
+   (``lfs_manage_images_upload``) are gone, and the view ``lfs_manage_images_add`` answers with a redirect to the list
+   and messages instead of JSON. Tell your shop managers. A theme or add-on that overrides
+   ``manage/images/tabs/_list.html``, ``_image_cards.html`` or ``_upload.html`` must move to
+   ``manage/images/_list.html`` and ``manage/images/_image_cards.html``; the upload form of the list and of a
+   product's Images tab is ``manage/snippets/upload_images.html``.
+#. Where saving deletes the marked objects, the management says ``Delete`` and ``Will be deleted`` instead of
+   ``Remove`` and ``Will be removed``: the files of products and static blocks (their dialog says ``Save and delete``),
+   portlets, prices of shipping and payment methods, units, property options and criteria (``Delete criterion``).
+   ``Remove`` stays where only a link or an assignment goes away. The criteria operators say ``Less than or equal
+   to`` and ``Greater than or equal to`` and have the context ``manage`` (German ``Kleiner oder gleich``, ``Größer
+   oder gleich``, ``Gleich``, ``Enthält``). The English texts of the management are in sentence case (``Add
+   product``, ``Delete static block``, ``Start date``, ``Topsellers``), and the portlet types are called ``Average
+   rating``, ``Delivery time``, ``Recent products``, ``Related products``, ``Topsellers`` and ``For sale``. Update
+   own translations and tests that look for them.
 
 Upgrading from 1.18.4 to 1.18.5
 ===============================

@@ -2,7 +2,7 @@
 saving them in one go with the save pill.
 
 The tab's form sends, for each stored price, its price and priority as ``price-<id>`` and ``priority-<id>``, the ids
-of the stored prices marked "Will be removed" as ``remove_price`` (their fields are disabled then), and for each row
+of the stored prices marked "Will be deleted" as ``remove_price`` (their fields are disabled then), and for each row
 added on the page its price and priority as ``new_price`` and ``new_priority``, in pairs. Saving validates every row
 that is kept; when one is invalid nothing is stored and the tab shows the rows as sent with the errors at them.
 

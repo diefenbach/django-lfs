@@ -435,6 +435,10 @@
   z-index: 1035;
 }
 
+table:has(> tbody.criteria) {
+  min-width: 40rem;
+}
+
 .criteria > tr > td {
   padding-top: 0.75rem;
   padding-bottom: 0.75rem;
@@ -915,7 +919,11 @@ tr.is-removed > td > .input-group + [data-removed-badge] {
 [data-sortable-items] [data-item].is-removed img,
 [data-sortable-items] [data-item].is-removed input,
 [data-sortable-items] [data-item].is-removed textarea,
-[data-sortable-items] [data-item].is-removed .bi-file-earmark {
+[data-sortable-items] [data-item].is-removed .bi-file-earmark,
+.images-list [data-item].is-removed img,
+.images-list [data-item].is-removed input,
+.images-list [data-item].is-removed textarea,
+.images-list [data-item].is-removed .bi-file-earmark {
   opacity: 0.5;
 }
 

@@ -66,15 +66,15 @@
                     {% url 'lfs_manage_product_data' product.id as header_product_url %}
                     {% translate "Products" context "manage" as header_section %}
                     {% url 'lfs_manage_add_product' as header_add_url %}
-                    {% translate "Add Product" context "manage" as header_add_label %}
+                    {% translate "Add product" context "manage" as header_add_label %}
                     {% url 'lfs_manage_delete_product_confirm' product.id as header_delete_url %}
-                    {% translate "Delete Product" context "manage" as header_delete_label %}
+                    {% translate "Delete product" context "manage" as header_delete_label %}
                     {% page_header section=header_section title=product.get_name add_url=header_add_url add_label=header_add_label delete_url=header_delete_url delete_label=header_delete_label view_url=header_product_url|add:"?view=1" %}
                         {% if product.is_variant %}
                             <a class="btn btn-sm btn-outline-primary"
                                href="{% url 'lfs_manage_product_data' product.parent_id %}{% if search_query %}?q={{ search_query|urlencode }}{% endif %}">
                                 <i class="bi bi-arrow-left-circle" aria-hidden="true"></i>
-                                {% translate 'Base Product' context "manage" %}
+                                {% translate 'Base product' context "manage" %}
                             </a>
                         {% endif %}
                     {% endpage_header %}

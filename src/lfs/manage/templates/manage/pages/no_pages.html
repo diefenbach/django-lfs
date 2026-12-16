@@ -12,7 +12,7 @@
         {% translate "No pages" context "manage" as empty_heading %}
         {% translate "You haven't created any pages yet. Pages hold content such as your terms and conditions or imprint." context "manage" as empty_text %}
         {% url 'lfs_add_page' as empty_add_url %}
-        {% translate "Add Page" context "manage" as empty_add_label %}
+        {% translate "Add page" context "manage" as empty_add_label %}
         {% include "manage/snippets/empty_state.html" with icon="bi-file-earmark-text" heading=empty_heading text=empty_text add_url=empty_add_url add_label=empty_add_label %}
     </div>
     {% include 'manage/snippets/modals/modal-lg.html' %}

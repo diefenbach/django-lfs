@@ -41,7 +41,7 @@ The detail page of a customer shows:
 * The orders of the customer; click one to open it.
 * The current cart with its items, if there is one.
 
-``All Customers`` leads back to the list.
+``All customers`` leads back to the list.
 
 .. note::
 

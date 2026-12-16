@@ -42,9 +42,9 @@
                 <div class="padding-bottom-100">
                     {% translate "Delivery times" context "manage" as header_section %}
                     {% url 'lfs_manage_add_delivery_time' as header_add_url %}
-                    {% translate "Add Delivery Time" context "manage" as header_add_label %}
+                    {% translate "Add delivery time" context "manage" as header_add_label %}
                     {% url 'lfs_manage_delete_delivery_time_confirm' delivery_time.id as header_delete_url %}
-                    {% translate "Delete Delivery Time" context "manage" as header_delete_label %}
+                    {% translate "Delete delivery time" context "manage" as header_delete_label %}
                     {% url 'lfs_shop_view' as header_view_url %}
                     {% page_header section=header_section title=delivery_time.name add_url=header_add_url add_label=header_add_label delete_url=header_delete_url delete_label=header_delete_label view_url=header_view_url %}{% endpage_header %}
 

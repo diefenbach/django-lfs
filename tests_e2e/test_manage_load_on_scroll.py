@@ -94,16 +94,16 @@ def test_the_order_sidebar_shows_the_open_order_marked_far_down(manager_page: Pa
     expect(current).to_contain_text(f"Order number {orders[3].id}")
 
 
-def test_toggle_all_selects_the_images_loaded_on_scroll(manager_page: Page, shop) -> None:
+def test_select_all_marks_the_images_loaded_on_scroll(manager_page: Page, shop) -> None:
     for n in range(60):
         Image.objects.create(title=f"Image {n:02}")
     manager_page.goto("/manage/images/")
-    checkboxes = manager_page.locator("input.toggle-images")
-    expect(checkboxes).to_have_count(50)
+    images = manager_page.locator("[data-item]")
+    expect(images).to_have_count(50)
 
     manager_page.locator("[data-load-more]").scroll_into_view_if_needed()  # the end of the list
-    expect(checkboxes).to_have_count(60)
-    manager_page.get_by_role("button", name="Toggle all").click()
+    expect(images).to_have_count(60)
+    manager_page.get_by_role("button", name="Select all").click()
 
-    expect(manager_page.locator("#selected-count")).to_have_text("60")
-    expect(manager_page.get_by_role("button", name="Delete selected")).to_be_enabled()
+    expect(manager_page.locator("[data-item].is-removed")).to_have_count(60)
+    expect(manager_page.locator(".lfs-action-bar")).to_be_visible()

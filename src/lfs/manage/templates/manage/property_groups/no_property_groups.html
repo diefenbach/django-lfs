@@ -12,7 +12,7 @@
         {% translate "No property groups" context "manage" as empty_heading %}
         {% translate "You haven't created any property groups yet. Property groups help organize product properties and make them easier to manage." context "manage" as empty_text %}
         {% url 'lfs_manage_add_property_group' as empty_add_url %}
-        {% translate "Add Property Group" context "manage" as empty_add_label %}
+        {% translate "Add property group" context "manage" as empty_add_label %}
         {% include "manage/snippets/empty_state.html" with icon="bi-collection" heading=empty_heading text=empty_text add_url=empty_add_url add_label=empty_add_label %}
     </div>
     {% include 'manage/snippets/modals/modal-lg.html' %}

@@ -54,6 +54,12 @@
     z-index: 1035;
 }
 
+// The criteria table keeps its selects readable on a phone: it scrolls sideways in its .table-responsive instead of
+// squeezing them to a few pixels.
+table:has(> tbody.criteria) {
+    min-width: 40rem;
+}
+
 // Criteria rows have room between them; the last one has no line below it.
 .criteria > tr > td {
     padding-top: 0.75rem;

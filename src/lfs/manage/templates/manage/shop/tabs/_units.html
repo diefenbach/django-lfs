@@ -2,7 +2,7 @@
 {% comment %}
 The Units tab of the shop (ShopUnitsView): the units the product forms offer, in their order, all saved with the save
 pill. A row is dragged by its handle, or moved with Alt+Arrow on the focused handle (sortable-items.js), and sends its
-id in "item" in the order shown; a stored unit sends its name as name-<id>. Its trash button marks it "Will be removed"
+id in "item" in the order shown; a stored unit sends its name as name-<id>. Its trash button marks it "Will be deleted"
 (its name is disabled and delete-<id> is sent instead), and again takes the mark back. "Add" stages a new unit as a row
 that sends "new" in "item" and its name in new_name; its trash button takes it out at once. After a refused save the
 rows are shown as they were sent (unit_rows), with the reason (units_error).
@@ -39,10 +39,10 @@ rows are shown as they were sent (unit_rows), with the reason (units_error).
                                            required maxlength="30" aria-label="{% translate 'Name' context "manage" %}"{% if row.removed %} disabled{% endif %}>
                                 </td>
                                 <td class="text-end text-nowrap">
-                                    <span class="badge text-bg-danger" data-removed-badge{% if not row.removed %} hidden{% endif %}>{% translate "Will be removed" context "manage" %}</span>
+                                    <span class="badge text-bg-danger" data-removed-badge{% if not row.removed %} hidden{% endif %}>{% translate "Will be deleted" context "manage" %}</span>
                                     <button type="button" class="btn btn-sm btn-outline-danger" data-item-remove
-                                            data-label-remove="{% translate 'Remove' context "manage" %}" data-label-undo="{% translate 'Undo' context "manage" %}"
-                                            {% if row.removed %}title="{% translate 'Undo' context "manage" %}" aria-label="{% translate 'Undo' context "manage" %}"{% else %}title="{% translate 'Remove' context "manage" %}" aria-label="{% translate 'Remove' context "manage" %}"{% endif %}>
+                                            data-label-remove="{% translate 'Delete' context "manage" %}" data-label-undo="{% translate 'Undo' context "manage" %}"
+                                            {% if row.removed %}title="{% translate 'Undo' context "manage" %}" aria-label="{% translate 'Undo' context "manage" %}"{% else %}title="{% translate 'Delete' context "manage" %}" aria-label="{% translate 'Delete' context "manage" %}"{% endif %}>
                                         <i class="bi {% if row.removed %}bi-arrow-counterclockwise{% else %}bi-trash{% endif %}" aria-hidden="true"></i>
                                     </button>
                                 </td>

@@ -1,5 +1,5 @@
 // The lists of files sorted by hand (sortable-items.js): an item is dragged anywhere but its fields; an item marked
-// for removal is faded until the list is saved.
+// for deletion is faded until the list is saved, also in the image library, whose images are not sorted.
 [data-sortable-items] [data-item] {
   cursor: grab;
 
@@ -13,7 +13,8 @@
   opacity: 0.4;
 }
 
-[data-sortable-items] [data-item].is-removed {
+[data-sortable-items] [data-item].is-removed,
+.images-list [data-item].is-removed {
   img,
   input,
   textarea,

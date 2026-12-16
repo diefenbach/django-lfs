@@ -41,7 +41,7 @@
                                 aria-label="{% translate 'Filter properties' context "manage" %}">
                             <option value="">{% translate "All" context "manage" %}</option>
                             <optgroup label="{% translate 'Use' context 'property' %}">
-                                <option value="variants"{% if show == "variants" %} selected{% endif %}>{% translate "For Variants" context "manage" %}</option>
+                                <option value="variants"{% if show == "variants" %} selected{% endif %}>{% translate "For variants" context "manage" %}</option>
                                 <option value="filterable"{% if show == "filterable" %} selected{% endif %}>{% translate "Filterable" context "manage" %}</option>
                                 <option value="configurable"{% if show == "configurable" %} selected{% endif %}>{% translate "Configurable" context "manage" %}</option>
                                 <option value="display_on_product"{% if show == "display_on_product" %} selected{% endif %}>{% translate "Display on product" context "manage" %}</option>
@@ -69,7 +69,7 @@
                                 {% endif %}
                                 <div class="d-flex justify-content-between align-items-center small opacity-75 mt-1">
                                     <span class="d-flex gap-2">
-                                        {% if p.variants %}<i class="bi bi-diagram-3" role="img" title="{% translate 'For Variants' context "manage" %}" aria-label="{% translate 'For Variants' context "manage" %}"></i>{% endif %}
+                                        {% if p.variants %}<i class="bi bi-diagram-3" role="img" title="{% translate 'For variants' context "manage" %}" aria-label="{% translate 'For variants' context "manage" %}"></i>{% endif %}
                                         {% if p.filterable %}<i class="bi bi-funnel" role="img" title="{% translate 'Filterable' context "manage" %}" aria-label="{% translate 'Filterable' context "manage" %}"></i>{% endif %}
                                         {% if p.configurable %}<i class="bi bi-sliders" role="img" title="{% translate 'Configurable' context "manage" %}" aria-label="{% translate 'Configurable' context "manage" %}"></i>{% endif %}
                                         {% if p.display_on_product %}<i class="bi bi-eye" role="img" title="{% translate 'Display on product' context "manage" %}" aria-label="{% translate 'Display on product' context "manage" %}"></i>{% endif %}
@@ -90,9 +90,9 @@
                     {% url 'lfs_manage_property' property.id as header_property_url %}
                     {% translate "Properties" context "manage" as header_section %}
                     {% url 'lfs_add_property' as header_add_url %}
-                    {% translate "Add Property" context "manage" as header_add_label %}
+                    {% translate "Add property" context "manage" as header_add_label %}
                     {% url 'lfs_delete_property_confirm' property.id as header_delete_url %}
-                    {% translate "Delete Property" context "manage" as header_delete_label %}
+                    {% translate "Delete property" context "manage" as header_delete_label %}
                     {% page_header section=header_section title=property.name add_url=header_add_url|add:"?came_from="|add:header_property_url add_label=header_add_label delete_url=header_delete_url delete_label=header_delete_label %}{% endpage_header %}
 
                     <ul class="nav nav-tabs" id="propertyTabs" role="tablist">
@@ -162,11 +162,11 @@
                                     </label>
                                 </div>
                                 
-                                <h3 class="h5 mb-3">{% translate 'Field Type' context "manage" %}</h3>
+                                <h3 class="h5 mb-3">{% translate 'Field type' context "manage" %}</h3>
                                 {{ form.type|as_crispy_field }}
                                 
                                 <div id="select-field-options" data-property-type="{{ select_field_type }}" {% if not property.is_select_field %}hidden{% endif %}>
-                                    <h4 class="h6 mt-4 mb-3">{% translate 'Select Field Properties' context "manage" %}</h4>
+                                    <h4 class="h6 mt-4 mb-3">{% translate 'Select field properties' context "manage" %}</h4>
                                     <div class="form-check mb-3">
                                         {{ form.display_price }}
                                         <label class="form-check-label" for="{{ form.display_price.id_for_label }}">
@@ -183,7 +183,7 @@
                                 </div>
                                 
                                 <div id="number-field-options" data-property-type="{{ number_field_type }}" {% if not property.is_number_field %}hidden{% endif %}>
-                                    <h4 class="h6 mt-4 mb-3">{% translate 'Number Field Properties' context "manage" %}</h4>
+                                    <h4 class="h6 mt-4 mb-3">{% translate 'Number field properties' context "manage" %}</h4>
                                     {{ form.decimal_places|as_crispy_field }}
                                     {{ form.unit_min|as_crispy_field }}
                                     {{ form.unit_max|as_crispy_field }}
@@ -192,7 +192,7 @@
                                 
                                 {# The steps divide the values of a number field for its filter, so they matter only for a filterable one. #}
                                 <div id="step-options" data-property-type="{{ number_field_type }}" data-requires-filterable {% if not property.is_number_field or not property.filterable %}hidden{% endif %}>
-                                    <h4 class="h6 mt-4 mb-3">{% translate 'Step Properties' context "manage" %}</h4>
+                                    <h4 class="h6 mt-4 mb-3">{% translate 'Step properties' context "manage" %}</h4>
                                     {{ form.step_type|as_crispy_field }}
                                     {{ form.step|as_crispy_field }}
                                 </div>

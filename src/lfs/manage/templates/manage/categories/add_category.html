@@ -4,7 +4,7 @@
     {% if parent_id %}
         {% blocktranslate context "manage" with name=parent_name %}Add subcategory to “{{ name }}”{% endblocktranslate %}
     {% else %}
-        {% translate 'Add Top Category' context "manage" %}
+        {% translate 'Add top category' context "manage" %}
     {% endif %}
 </h5>
 
@@ -19,7 +19,7 @@
                 {% csrf_token %}
                 {{ form|crispy }}
                 
-                {% translate "Add Category" context "manage" as label %}
+                {% translate "Add category" context "manage" as label %}
                 {% include "manage/snippets/dialog_buttons.html" with label=label icon="plus-circle" only %}
             </form>
         </div>

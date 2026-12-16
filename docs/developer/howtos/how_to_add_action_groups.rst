@@ -45,9 +45,9 @@ Add actions to the group
 
 1. Go to ``Shop / Actions``.
 
-2. Click the ``Add Action`` button.
+2. Click the ``Add action`` button.
 
-3. Enter the title and the link, select your new group, and click ``Add Action``.
+3. Enter the title and the link, select your new group, and click ``Add action``.
 
 4. Check ``Active`` and click ``Save``.
 

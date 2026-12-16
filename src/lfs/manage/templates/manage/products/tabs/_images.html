@@ -7,7 +7,7 @@
             {% csrf_token %}
             <div class="form-check d-inline-block me-3">
                 <input class="form-check-input" type="checkbox" id="activeImages" name="active_images" {% if product.active_images %}checked{% endif %}>
-                <label class="form-check-label" for="activeImages">{% translate "Activate Images" context "manage" %}</label>
+                <label class="form-check-label" for="activeImages">{% translate "Activate images" context "manage" %}</label>
             </div>
             <button type="submit" name="toggle_active_images" value="1" class="btn btn-sm btn-outline-primary">
                 <i class="bi bi-check-lg me-1"></i> {% translate "Save" context "button" %}
@@ -21,6 +21,9 @@
         <form method="post" class="mb-4">
             {% csrf_token %}
             <input type="hidden" name="action" value="update">
+            <div class="d-flex justify-content-end mb-3">
+                {% include "manage/snippets/select_all_items.html" %}
+            </div>
             <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3" data-sortable-items>
                 {% for image in product.images.all %}
                     <div class="col" data-item>
@@ -35,7 +38,7 @@
                             <div class="card-body p-2">
                                 <label class="form-label small mb-1" for="title-{{ image.id }}">{% translate 'Title' context "manage" %}</label>
                                 <input type="text" id="title-{{ image.id }}" name="title-{{ image.id }}" value="{{ image.title }}" class="form-control form-control-sm mb-2" />
-                                <label class="form-label small mb-1" for="alt-{{ image.id }}">{% translate 'Alt Text' context "manage" %}</label>
+                                <label class="form-label small mb-1" for="alt-{{ image.id }}">{% translate 'Alt text' context "manage" %}</label>
                                 <input type="text" id="alt-{{ image.id }}" name="alt-{{ image.id }}" value="{{ image.alt }}" class="form-control form-control-sm" />
                             </div>
                         </div>
@@ -53,21 +56,4 @@
     {% endif %}
 </div>
 
-<hr class="my-4">
-
-<h3 class="h5 mb-3">{% translate 'Add images' context "manage" %}</h3>
-
-<div id="image-upload-section">
-    <form id="image_upload" method="POST" enctype="multipart/form-data">
-        {% csrf_token %}
-        
-        <div class="mb-3">
-            <input class="form-control" type="file" name="files[]" multiple accept="image/*">
-        </div>
-        <button class="btn btn-primary" type="submit" name="action" value="upload">
-            <i class="bi bi-upload me-1"></i>
-            {% translate 'Upload images' context "manage" %}
-        </button>
-    </form>
-</div>
-
+{% include "manage/snippets/upload_images.html" %}

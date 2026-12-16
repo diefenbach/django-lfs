@@ -37,7 +37,7 @@ Site Actions
 Add Product
     Opens a dialog to add a product. Select its ``Subtype`` (the :ref:`type of the product <product_types_label>`:
     ``Standard``, ``Product with variants`` or ``Configurable product``), enter its ``Name`` and ``Slug``, and click
-    ``Add Product``. The slug is filled from the name while you type it; once you change the slug yourself, it stays
+    ``Add product``. The slug is filled from the name while you type it; once you change the slug yourself, it stays
     as you wrote it. The type can be changed later on the :ref:`Data tab <products_management_data>`.
 
 Delete Product
@@ -232,8 +232,8 @@ Images tab
 The images are displayed on the product page. The first image is the default image of the product, also displayed
 in overviews like categories or the search result. The tab shows them as cards in their order.
 
-Add images
-    Under ``Add images`` drop one or more image files on the upload area, or click it to choose them, and click
+Upload images
+    Below the images drop one or more image files on the upload area, or click it to choose them, and click
     ``Upload images``.
 
 Sort images
@@ -241,16 +241,17 @@ Sort images
     Alt+Arrow keys to move the image one place.
 
 Change images
-    Change the ``Title`` or the ``Alt Text`` (the text for screen readers and search engines).
+    Change the ``Title`` or the ``Alt text`` (the text for screen readers and search engines).
 
 Delete images
-    Click the trash button of an image: it is marked ``Will be removed``. Click again (``Undo``) to keep it.
+    Click the trash button of an image: it is marked ``Will be deleted``. Click again (``Undo``) to keep it.
+    ``Select all`` marks all images.
 
 Nothing is stored until you click ``Save`` at the bottom of the screen; ``Cancel`` brings back the stored images. If
-images are marked for removal, LFS asks before deleting them: ``Save and remove`` saves and deletes them for good.
+images are marked for deletion, LFS asks before deleting them: ``Save and delete`` saves and deletes them for good.
 
 Variants
-    Show the images of their product. To give a variant images of its own, check ``Activate Images`` at the top of
+    Show the images of their product. To give a variant images of its own, check ``Activate images`` at the top of
     the tab and click ``Save``.
 
 .. _products_management_attachments:
@@ -276,10 +277,10 @@ Change attachments
     Change the ``Title`` or the ``Description``.
 
 Delete attachments
-    Click the trash button of an attachment: it is marked ``Will be removed``. Click again (``Undo``) to keep it.
+    Click the trash button of an attachment: it is marked ``Will be deleted``. Click again (``Undo``) to keep it.
 
 As on the Images tab, ``Save`` stores the changes, ``Cancel`` brings back the stored attachments, and deleting
-attachments is confirmed with ``Save and remove``.
+attachments is confirmed with ``Save and delete``.
 
 .. _products_management_variants:
 

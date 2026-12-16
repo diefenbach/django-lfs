@@ -62,13 +62,13 @@ class ProductFilterForm(forms.Form):
         required=False,
         choices=[("", pgettext_lazy("manage", "All"))] + list(PRODUCT_TYPE_FORM_CHOICES),
         widget=forms.Select(attrs={"class": "form-control form-control-sm"}),
-        label=pgettext_lazy("manage", "Product Type"),
+        label=pgettext_lazy("manage", "Product type"),
     )
     price_calculator = forms.ChoiceField(
         required=False,
         choices=[],  # Will be populated in __init__
         widget=forms.Select(attrs={"class": "form-control form-control-sm"}),
-        label=pgettext_lazy("manage", "Price Calculator"),
+        label=pgettext_lazy("manage", "Price calculator"),
     )
     status = forms.ChoiceField(
         required=False,
@@ -370,6 +370,8 @@ class VariantDataForm(CheckboxClassMixin, forms.ModelForm):
             "base_price_unit",
             "base_price_amount",
         )
+        # Named like the field of the parent, which the variant takes or overrides.
+        labels = {"active_for_sale": pgettext_lazy("manage", "For sale")}
 
     active_base_price = forms.IntegerField(label=pgettext_lazy("manage", "Active base price"), required=False)
 

@@ -1,6 +1,7 @@
 # django imports
 from django import forms
 from django.template.loader import render_to_string
+from django.utils.translation import pgettext_lazy
 
 # portlets imports
 from portlets.models import Portlet
@@ -11,6 +12,9 @@ import lfs.shipping.utils
 
 class DeliveryTimePortlet(Portlet):
     """Portlet to display delivery time."""
+
+    # The name of the portlet type in the management (lfs.manage.portlets.views.portlet_type_name).
+    name = pgettext_lazy("manage", "Delivery time")
 
     class Meta:
         app_label = "portlet"

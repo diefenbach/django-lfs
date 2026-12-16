@@ -44,9 +44,9 @@
                     {% url 'lfs_preview_static_block' static_block.id as header_preview_url %}
                     {% translate "Static blocks" context "manage" as header_section %}
                     {% url 'lfs_manage_add_static_block' as header_add_url %}
-                    {% translate "Add Static Block" context "manage" as header_add_label %}
+                    {% translate "Add static block" context "manage" as header_add_label %}
                     {% url 'lfs_manage_delete_static_block_confirm' static_block.id as header_delete_url %}
-                    {% translate "Delete Static Block" context "manage" as header_delete_label %}
+                    {% translate "Delete static block" context "manage" as header_delete_label %}
                     {% page_header section=header_section title=static_block.name add_url=header_add_url add_label=header_add_label delete_url=header_delete_url delete_label=header_delete_label preview_url=header_preview_url %}{% endpage_header %}
 
                     <ul class="nav nav-tabs">

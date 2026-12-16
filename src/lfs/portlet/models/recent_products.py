@@ -2,6 +2,7 @@
 from django import forms
 from django.contrib.contenttypes.models import ContentType
 from django.template.loader import render_to_string
+from django.utils.translation import pgettext_lazy
 
 # portlets imports
 from portlets.models import Portlet
@@ -13,6 +14,9 @@ from lfs.settings import lfs_setting
 
 class RecentProductsPortlet(Portlet):
     """Portlet to display recent visited products."""
+
+    # The name of the portlet type in the management (lfs.manage.portlets.views.portlet_type_name).
+    name = pgettext_lazy("manage", "Recent products")
 
     class Meta:
         app_label = "portlet"

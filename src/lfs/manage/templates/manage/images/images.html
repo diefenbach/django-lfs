@@ -18,26 +18,10 @@
                 {% translate "Images" context "manage" as header_section %}
                 {% page_header section=header_section %}{% endpage_header %}
 
-                <ul class="nav nav-tabs" id="imagesTabs" role="tablist" hx-swap-oob="true">
-                    {% for key, url in tabs %}
-                        <li class="nav-item" role="presentation">
-                            <a class="nav-link {% if active_tab == key %}active{% endif %}" 
-                            href="{{ url }}" 
-                            role="tab"
-                            aria-controls="{{ key }}-content"
-                            aria-selected="{% if active_tab == key %}true{% else %}false{% endif %}">
-                                {{ key|tab_label }}
-                            </a>
-                        </li>
-                    {% endfor %}
-                </ul>
-                
-                <div class="tab-content border border-top-0 bg-body p-4" id="imagesTabsContent">
-                    {% if active_tab == "list" %}
-                        {% include "manage/images/tabs/_list.html" %}
-                    {% elif active_tab == "upload" %}
-                        {% include "manage/images/tabs/_upload.html" %}
-                    {% endif %}
+                <div class="border bg-body p-4">
+                    {% include "manage/images/_list.html" %}
+                    {% url "lfs_manage_images_add" as upload_url %}
+                    {% include "manage/snippets/upload_images.html" with action=upload_url %}
                 </div>
             </main>
         </div>

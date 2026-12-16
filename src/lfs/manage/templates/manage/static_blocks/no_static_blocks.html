@@ -12,7 +12,7 @@
         {% translate "No static blocks" context "manage" as empty_heading %}
         {% translate "You haven't created any static blocks yet. Static blocks allow you to add custom HTML content to your store pages." context "manage" as empty_text %}
         {% url 'lfs_manage_add_static_block' as empty_add_url %}
-        {% translate "Add Static Block" context "manage" as empty_add_label %}
+        {% translate "Add static block" context "manage" as empty_add_label %}
         {% include "manage/snippets/empty_state.html" with icon="bi-layout-text-window" heading=empty_heading text=empty_text add_url=empty_add_url add_label=empty_add_label %}
     </div>
     {% include 'manage/snippets/modals/modal-lg.html' %}

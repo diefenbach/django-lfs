@@ -79,25 +79,46 @@ def test_manager_orders_describes_and_deletes_images(
     expect(visitor_page.get_by_role("img", name="A white rose").first).to_be_visible()
 
     red = cards.filter(has=manager_page.locator('input[value="red.png"]'))
-    red.get_by_role("button", name="Remove").click()
+    red.get_by_role("button", name="Delete").click()
     manager_page.locator(".lfs-action-bar").get_by_role("button", name="Save", exact=True).click()
-    manager_page.get_by_role("dialog").get_by_role("button", name="Save and remove").click()
+    manager_page.get_by_role("dialog").get_by_role("button", name="Save and delete").click()
 
     expect(cards).to_have_count(1)
     assert list(Image.objects.values_list("title", flat=True)) == ["white.png"]
     assert not any(path.name.startswith("red") for path in media_root.rglob("*"))
 
 
-def test_upload_results_show_a_file_name_with_html_as_text(
+def test_manager_deletes_library_images_through_the_save_pill_and_the_dialog(
     manager_page: Page, media_root: Path, tmp_path: Path
 ) -> None:
-    """A file name is the uploader's text; inserted as HTML it would run script on the upload page."""
-    name = "<img src=x onerror=window.injected=1>.png"
-    manager_page.goto("/manage/images/upload/")
-    manager_page.locator('input[type="file"]').set_input_files(str(picture(tmp_path, name, "red")))
-    manager_page.get_by_role("button", name="Upload Images").click()
+    """The image library marks images like a product's images do: nothing is deleted before the dialog, which names
+    the page that still shows an image."""
+    from lfs.page.models import Page as ShopPage
 
-    results = manager_page.locator("#upload-results-content")
-    expect(results.locator("strong")).to_have_text(name)
-    expect(results.locator("img")).to_have_count(0)
-    assert manager_page.evaluate("window.injected") is None
+    dialogs = []
+    manager_page.on("dialog", lambda browser_dialog: (dialogs.append(browser_dialog.type), browser_dialog.accept()))
+    manager_page.goto("/manage/images/")
+    upload(manager_page, picture(tmp_path, "beach.png", "yellow"), picture(tmp_path, "forest.png", "green"))
+    cards = manager_page.locator("[data-item]")
+    expect(cards).to_have_count(2)
+    ShopPage.objects.create(title="About", slug="about", body='<img src="/media/images/beach.200x200.png">')
+
+    beach = cards.filter(has=manager_page.get_by_title("beach.png"))
+    beach.get_by_role("button", name="Delete").click()
+    expect(beach.get_by_text("Will be deleted")).to_be_visible()
+    beach.get_by_role("button", name="Undo").click()
+    expect(beach.get_by_text("Will be deleted")).to_be_hidden()
+
+    manager_page.get_by_role("button", name="Select all").click()
+    expect(manager_page.get_by_text("Will be deleted")).to_have_count(2)
+    manager_page.locator(".lfs-action-bar").get_by_role("button", name="Save", exact=True).click()
+
+    dialog = manager_page.locator("#lfs-modal-lg")
+    expect(dialog).to_contain_text("1 page")
+    assert Image.objects.count() == 2
+    dialog.get_by_role("button", name="Delete images").click()
+
+    expect(manager_page.get_by_text("2 images have been successfully deleted.")).to_be_visible()
+    expect(cards).to_have_count(0)
+    assert not Image.objects.exists()
+    assert dialogs == [], "confirming the dialog asked whether to leave the page with unsaved changes"

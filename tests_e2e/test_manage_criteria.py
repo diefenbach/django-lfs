@@ -110,15 +110,15 @@ def test_removal_is_marked_can_be_undone_and_is_stored_with_save(manager_page: P
     pill = manager_page.locator(".lfs-action-bar")
     weight = rows.nth(1)
 
-    weight.get_by_role("button", name="Remove criterion").click()
-    expect(weight.get_by_text("Will be removed")).to_be_visible()
+    weight.get_by_role("button", name="Delete criterion").click()
+    expect(weight.get_by_text("Will be deleted")).to_be_visible()
     expect(weight.locator("select.criterion-type")).to_be_disabled()
     expect(pill).to_be_visible()
     weight.get_by_role("button", name="Undo").click()
-    expect(weight.get_by_text("Will be removed")).to_be_hidden()
+    expect(weight.get_by_text("Will be deleted")).to_be_hidden()
     expect(pill).to_be_hidden()
 
-    weight.get_by_role("button", name="Remove criterion").click()
+    weight.get_by_role("button", name="Delete criterion").click()
     pill.get_by_role("button", name="Save", exact=True).click()
 
     expect_types(rows, [CART_PRICE])

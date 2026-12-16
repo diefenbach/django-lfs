@@ -93,12 +93,12 @@ def test_manager_deletes_static_block(manager_page: Page, static_block: StaticBl
 def test_manager_deletes_several_files(manager_page: Page, static_block_with_files: StaticBlock) -> None:
     manager_page.goto(f"/manage/static-block/{static_block_with_files.id}/files/")
     files = manager_page.locator("[data-item]")
-    files.nth(0).get_by_role("button", name="Remove").click()
-    files.nth(2).get_by_role("button", name="Remove").click()
+    files.nth(0).get_by_role("button", name="Delete").click()
+    files.nth(2).get_by_role("button", name="Delete").click()
     manager_page.locator(".lfs-action-bar").get_by_role("button", name="Save", exact=True).click()
     dialog = manager_page.get_by_role("dialog")
     expect(dialog).to_contain_text("Saving deletes the 2 files marked")
-    dialog.get_by_role("button", name="Save and remove").click()
+    dialog.get_by_role("button", name="Save and delete").click()
 
     expect(manager_page.get_by_text("Files have been saved.")).to_be_visible()
     expect(files).to_have_count(1)

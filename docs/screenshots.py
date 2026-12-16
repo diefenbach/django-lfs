@@ -801,7 +801,6 @@ SHOTS: list[tuple[str, Callable[[], str]] | tuple[str, Callable[[], str], Callab
     ("manage_action_data", manage("lfs_manage_action", Action, title="Imprint")),
     ("manage_delivery_time_data", manage("lfs_manage_delivery_time", DeliveryTime)),
     ("manage_images_list", manage("lfs_manage_images_list")),
-    ("manage_images_upload", manage("lfs_manage_images_upload")),
     ("manage_manufacturer_data", manage("lfs_manage_manufacturer", Manufacturer, slug="nordlein")),
     ("manage_manufacturer_products", manage("lfs_manage_manufacturer_products", Manufacturer, slug="nordlein")),
     ("manage_manufacturer_seo", manage("lfs_manage_manufacturer_seo", Manufacturer, slug="nordlein")),

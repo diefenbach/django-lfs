@@ -1,0 +1,66 @@
+{% load i18n %}
+{% comment %}
+The images of the library with their search. Each image's trash button marks it "Will be deleted" (sortable-items.js,
+like the files of a product); "Select all" marks all images shown. Saving opens the delete dialog for the marked
+images (DeleteImagesConfirmView) in the large modal; nothing is deleted before it is confirmed there.
+{% endcomment %}
+<div class="images-list">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="input-group">
+                <span class="input-group-text bg-body"><i class="bi bi-search" aria-hidden="true"></i></span>
+                <input type="search"
+                        id="search-input"
+                        class="form-control"
+                        placeholder="{% translate 'Search images...' context "manage" %}"
+                        name="q"
+                        value="{{ query }}"
+                        hx-get="{% url 'lfs_manage_images_list' %}"
+                        hx-target="#files-list"
+                        hx-select="#files-list"
+                        hx-trigger="input changed delay:300ms, keyup[key=='Escape'] delay:100ms"
+                        hx-select-oob="#images-count"
+                        hx-swap="outerHTML"
+                        hx-push-url="true"
+                        aria-label="{% translate 'Search images' context "manage" %}">
+            </div>
+        </div>
+    </div>
+
+    <form id="images-form"
+          hx-get="{% url 'lfs_manage_images_delete_confirm' %}"
+          hx-target="#modal-body-lg"
+          hx-swap="innerHTML">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3 mb-3">
+            <div class="d-flex align-items-center">
+                <span id="images-count">{% include "manage/snippets/list_count.html" with count=images_page.paginator.count %}</span>
+                <i class="bi bi-question-circle text-body-secondary ms-2"
+                   data-bs-toggle="popover"
+                   data-bs-placement="top"
+                   data-bs-content="{% translate 'These are global images that can be used throughout your shop within the WYSIWYG editors.' context "manage" %}"
+                   data-bs-trigger="hover focus"
+                   tabindex="0"
+                   aria-label="{% translate 'These are global images that can be used throughout your shop within the WYSIWYG editors.' context "manage" %}"
+                   style="cursor: help;"></i>
+            </div>
+            {% include "manage/snippets/select_all_items.html" %}
+        </div>
+        <div id="files-list">
+            {% if images %}
+                <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-xl-6 g-3">
+                    {% include "manage/images/_image_cards.html" %}
+                </div>
+            {% elif query %}
+                {% translate "No images found" context "manage" as empty_heading %}
+                {% translate "No images match your search criteria." context "manage" as empty_text %}
+                {% url "lfs_manage_images_list" as reset_url %}
+                {% include "manage/snippets/empty_state.html" with icon="bi-images" heading=empty_heading text=empty_text reset_url=reset_url %}
+            {% else %}
+                {% translate "No images found" context "manage" as empty_heading %}
+                {% translate "There are no images yet. Upload some images to get started." context "manage" as empty_text %}
+                {% include "manage/snippets/empty_state.html" with icon="bi-images" heading=empty_heading text=empty_text %}
+            {% endif %}
+        </div>
+        {% include "manage/snippets/save_pill.html" %}
+    </form>
+</div>

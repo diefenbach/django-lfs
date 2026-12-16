@@ -1,7 +1,7 @@
 {% load i18n %}
 {% comment %}
 A portlet in a slot of the Portlets tab (PortletRow, for portlets.js), inside the tab's form. Its hidden checkbox
-"portlets" sends "<slot id>:<key>" with the save while the portlet stays (unchecked while it is marked for removal);
+"portlets" sends "<slot id>:<key>" with the save while the portlet stays (unchecked while it is marked for deletion);
 the order of the checkboxes is the order of the portlets. "data-<key>" holds the staged values of the portlet's form
 of an added or changed portlet. The badges mark what saving changes. Rendered alone (by Apply of the add and edit
 forms) it carries the position it was dropped at.
@@ -25,7 +25,7 @@ forms) it carries the position it was dropped at.
             {% elif row.changed %}
                 <span class="badge text-bg-warning">{% translate "Changed" context "manage" %}</span>
             {% endif %}
-            <span class="badge text-bg-danger" data-removed-badge hidden>{% translate "Will be removed" context "manage" %}</span>
+            <span class="badge text-bg-danger" data-removed-badge hidden>{% translate "Will be deleted" context "manage" %}</span>
         </div>
         <div class="col-auto">
             <div class="btn-group btn-group-sm" role="group">
@@ -34,8 +34,8 @@ forms) it carries the position it was dropped at.
                     <i class="bi bi-pencil" aria-hidden="true"></i>
                 </button>
                 <button type="button" class="btn btn-outline-danger" data-remove-portlet
-                        title="{% translate 'Remove' context "manage" %}" aria-label="{% translate 'Remove' context "manage" %}"
-                        data-label-remove="{% translate 'Remove' context "manage" %}" data-label-undo="{% translate 'Undo' context "manage" %}">
+                        title="{% translate 'Delete' context "manage" %}" aria-label="{% translate 'Delete' context "manage" %}"
+                        data-label-remove="{% translate 'Delete' context "manage" %}" data-label-undo="{% translate 'Undo' context "manage" %}">
                     <i class="bi bi-trash" aria-hidden="true"></i>
                 </button>
             </div>

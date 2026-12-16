@@ -61,15 +61,15 @@
                 {% url 'lfs_manage_add_category' category.id as header_add_sub_url %}
                 {% translate "Categories" context "manage" as header_section %}
                 {% url 'lfs_manage_add_top_category' as header_add_url %}
-                {% translate "Add Top Category" context "manage" as header_add_label %}
+                {% translate "Add top category" context "manage" as header_add_label %}
                 {% url 'lfs_manage_delete_category_confirm' category.id as header_delete_url %}
-                {% translate "Delete Category" context "manage" as header_delete_label %}
+                {% translate "Delete category" context "manage" as header_delete_label %}
                 {% url 'lfs_manage_category_by_id' category.id as header_view_url %}
                 {% page_header section=header_section title=category.name add_url=header_add_url|add:"?came_from="|add:header_category_url add_label=header_add_label delete_url=header_delete_url delete_label=header_delete_label view_url=header_view_url %}
                     <button type="button" class="btn btn-sm btn-outline-primary"
                             hx-get="{{ header_add_sub_url }}?came_from={{ header_category_url }}" hx-target="#modal-body-lg" hx-swap="innerHTML">
                         <i class="bi bi-plus-circle" aria-hidden="true"></i>
-                        {% translate 'Add Category' context "manage" %}
+                        {% translate 'Add category' context "manage" %}
                     </button>
                 {% endpage_header %}
 

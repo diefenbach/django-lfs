@@ -1,0 +1,17 @@
+{% load i18n %}
+{% comment %}
+The upload below a list of images (the image library, a product's Images tab): a drop zone (dropzone.js) for one or
+more image files and the button "Upload images". The form posts to "action", or to the page itself without one; the
+button sends action=upload.
+{% endcomment %}
+<hr class="my-4">
+
+<form id="image_upload" method="post" enctype="multipart/form-data"{% if action %} action="{{ action }}"{% endif %}>
+    {% csrf_token %}
+    <div class="mb-3">
+        <input class="form-control" type="file" name="files[]" multiple accept="image/*">
+    </div>
+    <button class="btn btn-primary" type="submit" name="action" value="upload">
+        <i class="bi bi-upload me-1" aria-hidden="true"></i>{% translate "Upload images" context "manage" %}
+    </button>
+</form>

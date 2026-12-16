@@ -96,7 +96,7 @@
                                             {% include "manage/snippets/sortable_header.html" with url=sort_url column="email" label=sort_label %}
                                             <th>{% translate "Orders" context "manage" %}</th>
                                             <th>{% translate "Cart total" context "manage" %}</th>
-                                            {% url 'lfs_set_customer_ordering' 'date_joined' as sort_url %}{% translate "Date Joined" context "manage" as sort_label %}
+                                            {% url 'lfs_set_customer_ordering' 'date_joined' as sort_url %}{% translate "Date joined" context "manage" as sort_label %}
                                             {% include "manage/snippets/sortable_header.html" with url=sort_url column="date_joined" label=sort_label %}
                                             <th class="text-center">{% translate "Actions" context "manage" %}</th>
                                         </tr>

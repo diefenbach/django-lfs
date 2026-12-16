@@ -5,7 +5,7 @@
         <div class="card shadow">
             <div class="card-header bg-primary-subtle">
                 <h5 class="card-title mb-0">
-                    <i class="bi bi-info-circle me-2"></i>{% translate "Customer Information" context "manage" %}
+                    <i class="bi bi-info-circle me-2"></i>{% translate "Customer information" context "manage" %}
                 </h5>
             </div>
             <div class="card-body">
@@ -42,7 +42,7 @@
         <div class="card shadow">
             <div class="card-header bg-primary-subtle">
                 <h5 class="card-title mb-0">
-                    <i class="bi bi-truck me-2"></i>{% translate "Shipping Address" context "manage" %}
+                    <i class="bi bi-truck me-2"></i>{% translate "Shipping address" context "manage" %}
                 </h5>
             </div>
             <div class="card-body">
@@ -59,7 +59,7 @@
         <div class="card shadow">
             <div class="card-header bg-primary-subtle">
                 <h5 class="card-title mb-0">
-                    <i class="bi bi-receipt me-2"></i>{% translate "Invoice Address" context "manage" %}
+                    <i class="bi bi-receipt me-2"></i>{% translate "Invoice address" context "manage" %}
                 </h5>
             </div>
             <div class="card-body">
@@ -80,7 +80,7 @@
         <div class="card shadow">
             <div class="card-header bg-primary-subtle">
                 <h5 class="card-title mb-0">
-                    <i class="bi bi-cart me-2"></i>{% translate "Current Cart" context "manage" %}
+                    <i class="bi bi-cart me-2"></i>{% translate "Current cart" context "manage" %}
                 </h5>
             </div>
             <div class="card-body">
@@ -140,7 +140,7 @@
                                 </td>
                                 <td>{{ order.price|currency }}</td>
                                 <td>
-                                    {% translate 'View Order' context "manage" as view_label %}
+                                    {% translate 'View order' context "manage" as view_label %}
                                     <a href="{% url 'lfs_manage_order' order.id %}" class="btn btn-sm btn-outline-primary" title="{{ view_label }}" aria-label="{{ view_label }}">
                                         <i class="bi bi-eye" aria-hidden="true"></i>
                                     </a>

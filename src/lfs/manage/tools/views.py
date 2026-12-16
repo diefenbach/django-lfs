@@ -22,13 +22,13 @@ class ToolsView(PermissionRequiredMixin, TemplateView):
         context = super().get_context_data(**kwargs)
         context["utilities"] = [
             {
-                "name": pgettext_lazy("manage", "Clear Cache"),
+                "name": pgettext_lazy("manage", "Clear cache"),
                 "description": pgettext_lazy("manage", "Clears the whole cache"),
                 "url": reverse("lfs_manage_clear_cache"),
                 "icon": "bi-arrow-clockwise",
             },
             {
-                "name": pgettext_lazy("manage", "Set Category Levels"),
+                "name": pgettext_lazy("manage", "Set category levels"),
                 "description": pgettext_lazy(
                     "manage", "Sets the category levels based on the position in category hierarchy"
                 ),
@@ -36,13 +36,13 @@ class ToolsView(PermissionRequiredMixin, TemplateView):
                 "icon": "bi-diagram-3",
             },
             {
-                "name": pgettext_lazy("manage", "Reindex Topseller"),
+                "name": pgettext_lazy("manage", "Reindex topsellers"),
                 "description": pgettext_lazy("manage", "Clears and reindexes the topsellers"),
                 "url": reverse("lfs_manage_reindex_topseller"),
                 "icon": "bi-star",
             },
             {
-                "name": pgettext_lazy("manage", "Update Effective Prices"),
+                "name": pgettext_lazy("manage", "Update effective prices"),
                 "description": pgettext_lazy("manage", "Saves the price or sale price to effective price"),
                 "url": reverse("lfs_manage_update_effective_price"),
                 "icon": "bi-currency-dollar",

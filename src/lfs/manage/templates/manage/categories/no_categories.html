@@ -12,7 +12,7 @@
         {% translate "No categories" context "manage" as empty_heading %}
         {% translate "You haven't created any categories yet. Categories help organize your products and make them easier to find." context "manage" as empty_text %}
         {% url 'lfs_manage_add_top_category' as empty_add_url %}
-        {% translate "Add Top Category" context "manage" as empty_add_label %}
+        {% translate "Add top category" context "manage" as empty_add_label %}
         {% include "manage/snippets/empty_state.html" with icon="bi-folder-x" heading=empty_heading text=empty_text add_url=empty_add_url add_label=empty_add_label %}
     </div>
     {% include 'manage/snippets/modals/modal-lg.html' %}

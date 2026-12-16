@@ -1,5 +1,6 @@
 from django import forms
 from django.urls import reverse
+from django.utils.translation import pgettext_lazy
 
 from lfs.catalog.models import Category
 from lfs.catalog.settings import CATEGORY_TEMPLATES
@@ -39,6 +40,11 @@ class CategoryForm(forms.ModelForm):
             "static_block_above",
             "static_block_below",
         )
+        # The model's labels are "Static block Above" and "Static block Below"; changing them needs a migration.
+        labels = {
+            "static_block_above": pgettext_lazy("manage", "Static block above"),
+            "static_block_below": pgettext_lazy("manage", "Static block below"),
+        }
 
 
 class CategoryViewForm(forms.ModelForm):

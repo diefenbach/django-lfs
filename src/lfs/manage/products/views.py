@@ -1339,7 +1339,7 @@ class ProductRelatedProductsView(ProductListTabView):
     help_anchor = "products-management-related-products"
     switch = "active_related_products"
     switch_label = pgettext_lazy("manage", "Active related products")
-    title = pgettext_lazy("manage", "Related Products")
+    title = pgettext_lazy("manage", "Related products")
     icon = "bi-link"
     help = pgettext_lazy("manage", "Related products are shown to customers who view this product.")
     updated = pgettext_lazy("manage", "Related products have been saved.")

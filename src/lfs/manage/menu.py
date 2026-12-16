@@ -40,7 +40,6 @@ GROUPS: list[tuple[str, Promise, list[tuple[Promise, str]]]] = [
             (pgettext_lazy("manage", "Manufacturers"), "lfs_manage_manufacturers"),
             (pgettext_lazy("manage", "Properties"), "lfs_manage_properties"),
             (pgettext_lazy("manage", "Property groups"), "lfs_manage_property_groups"),
-            (pgettext_lazy("manage", "Images"), "lfs_manage_images_list"),
         ],
     ),
     (
@@ -71,6 +70,7 @@ GROUPS: list[tuple[str, Promise, list[tuple[Promise, str]]]] = [
         [
             (pgettext_lazy("manage", "Pages"), "lfs_manage_pages"),
             (pgettext_lazy("manage", "Static blocks"), "lfs_manage_static_blocks"),
+            (pgettext_lazy("manage", "Images"), "lfs_manage_images_list"),
         ],
     ),
     (

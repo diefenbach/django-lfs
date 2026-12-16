@@ -113,10 +113,10 @@ def test_deleting_an_option_marks_it_and_saving_asks_how_many_products_lose_it(
     pill = manager_page.locator(".lfs-action-bar")
 
     option_row(manager_page, "Red").get_by_role("button", name="Delete option").click()
-    expect(option_row(manager_page, "Red").get_by_text("Will be removed")).to_be_visible()
+    expect(option_row(manager_page, "Red").get_by_text("Will be deleted")).to_be_visible()
     expect(pill).to_be_visible()
     option_row(manager_page, "Red").get_by_role("button", name="Undo").click()
-    expect(option_row(manager_page, "Red").get_by_text("Will be removed")).to_be_hidden()
+    expect(option_row(manager_page, "Red").get_by_text("Will be deleted")).to_be_hidden()
     expect(pill).to_be_hidden()
 
     option_row(manager_page, "Red").get_by_role("button", name="Delete option").click()
@@ -126,7 +126,7 @@ def test_deleting_an_option_marks_it_and_saving_asks_how_many_products_lose_it(
     expect(dialog).to_contain_text("This cannot be undone.")
     assert colour.options.count() == 2
     with manager_page.expect_navigation():
-        dialog.get_by_role("button", name="Save and remove").click()
+        dialog.get_by_role("button", name="Save and delete").click()
 
     assert list(colour.options.values_list("name", flat=True)) == ["Green"]
     assert not ProductPropertyValue.objects.exists()

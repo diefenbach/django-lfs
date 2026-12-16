@@ -1,6 +1,7 @@
 # django imports
 from django import forms
 from django.template.loader import render_to_string
+from django.utils.translation import pgettext_lazy
 
 # portlets imports
 from portlets.models import Portlet
@@ -8,6 +9,9 @@ from portlets.models import Portlet
 
 class RelatedProductsPortlet(Portlet):
     """Portlet to display related products."""
+
+    # The name of the portlet type in the management (lfs.manage.portlets.views.portlet_type_name).
+    name = pgettext_lazy("manage", "Related products")
 
     class Meta:
         app_label = "portlet"

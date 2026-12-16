@@ -15,7 +15,7 @@ Site Actions
 
 Add Top Category
     Adds a category to the root of the catalog. The dialog asks for the ``Name`` and the ``Slug`` (the unique last
-    part of the URL) of the new category; ``Add Category`` adds it and opens it. The slug is filled from the name
+    part of the URL) of the new category; ``Add category`` adds it and opens it. The slug is filled from the name
     while you type it; once you change the slug yourself, it stays as you wrote it.
 
 Add Category
