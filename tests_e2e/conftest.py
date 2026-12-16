@@ -47,7 +47,14 @@ def empty_cache() -> None:
 
 
 class _LiveServerRequests:
-    """Counts the requests the live server is answering, through Django's request signals.
+    """Counts the requests the live server is answering and lets it answer one at a time, through Django's request
+    signals.
+
+    The live server answers every request in a thread of its own, and with the in-memory SQLite database all these
+    threads share the test's one connection (Django's ``connections_override``). Two requests at the same time (a held
+    route let go while the page sends the next one, a page that loads two things at once) used that connection
+    together: SQLite failed with "bad parameter or other API misuse" and the page got a server error. A shop's server
+    gives every thread a connection of its own, so this is no fault of the shop.
 
     The live server's handlers are WSGI handlers; the test client's (``ClientHandler``) is not, and its requests end
     within the test anyway.
@@ -55,6 +62,9 @@ class _LiveServerRequests:
 
     def __init__(self) -> None:
         self._lock = threading.Lock()
+        # Held from the start of a request to its end. Both signals of a request come in the thread answering it.
+        self._answering = threading.Lock()
+        self._thread = threading.local()
         self.running = 0
         request_started.connect(self._started)
         request_finished.connect(self._finished)
@@ -63,9 +73,14 @@ class _LiveServerRequests:
         if issubclass(sender, WSGIHandler):
             with self._lock:
                 self.running += 1
+            self._answering.acquire()
+            self._thread.answering = True
 
     def _finished(self, sender: type | None, **kwargs: object) -> None:
         if sender is not None and issubclass(sender, WSGIHandler):
+            if getattr(self._thread, "answering", False):
+                self._thread.answering = False
+                self._answering.release()
             with self._lock:
                 self.running -= 1
 

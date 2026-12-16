@@ -192,6 +192,9 @@ msgstr "Die deutsche Seitennavigation des Standard-Themes sagt ``Vorherige Seite
 msgid "The title of the dialog for adding a sub category is translated as a whole: German ``Unterkategorie zu „Garten“ hinzufügen`` instead of ``Unterkategorie hinzufügen to Garten``."
 msgstr "Der Titel des Dialogs zum Hinzufügen einer Unterkategorie wird als Ganzes übersetzt: ``Unterkategorie zu „Garten“ hinzufügen`` statt ``Unterkategorie hinzufügen to Garten``."
 
+msgid "A drag in the category tree or in the lists that pick products (topsellers, featured products, accessories, the products and properties of a property group, ...) is no longer broken off when the page loads something else meanwhile, such as the image browser, which every management page loads right after it is shown. Before, a category dragged in that moment was not sorted, and dropped products stood in the list without being marked or saved."
+msgstr "Ein Ziehen im Kategoriebaum oder in den Listen, in die Produkte gewählt werden (Topseller, herausgestellte Produkte, Zubehör, die Produkte und Eigenschaften einer Eigenschaftsgruppe, ...), bricht nicht mehr ab, wenn die Seite in diesem Moment etwas anderes nachlädt, etwa die Bildauswahl, die jede Seite der Verwaltung gleich nach dem Anzeigen lädt. Bisher wurde eine in diesem Moment gezogene Kategorie nicht einsortiert, und abgelegte Produkte standen in der Liste, ohne markiert oder gespeichert zu werden."
+
 msgid "Removed"
 msgstr "Entfernt"
 

@@ -9,7 +9,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 import pytest
-from playwright.sync_api import Locator, Page, expect
+from playwright.sync_api import Locator, Page, Route, expect
 
 from lfs.catalog.models import Category, Product
 from lfs.catalog.settings import PRODUCT_WITH_VARIANTS, VARIANT
@@ -93,13 +93,22 @@ def click_row(page: Page, table: Locator, name: str, modifiers: list | None = No
     row(table, name).locator("td").nth(-2).click(modifiers=modifiers or [])
 
 
+# SortableJS lets moved rows slide into their new place (``animation`` in product-lists.js) and marks them with the
+# property ``animated`` meanwhile.
+ROWS_STAND_STILL = (
+    "() => ![...document.querySelectorAll('#products-table tr, #sortable-table tr')].some(row => row.animated)"
+)
+
+
 def move_to(page: Page, source: Locator, x: float, y: float) -> None:
     """Press the mouse on a row and move it to a point, without dropping.
 
     The mouse moves in steps: SortableJS only moves rows when it sees the pointer pass over them. It starts the drag
     a tick after the browser's dragstart and ignores the pointer until then; on a slow runner all steps could pass
     before that and the row stayed where it was, so the steps start once the row shows that it is dragged. At the
-    point it waits for the rows' animation and moves once more, as SortableJS ignores rows that are still moving.
+    point it waits until the rows stand still and moves once more, as SortableJS ignores the pointer over rows that
+    are still moving. A fixed wait for the animation (150 ms) was not enough on a slow runner, where its end comes
+    late: the row then stayed where SortableJS had put it on the way, above its target or outside the list.
     """
     start = source.bounding_box()
     assert start is not None
@@ -111,7 +120,7 @@ def move_to(page: Page, source: Locator, x: float, y: float) -> None:
     # The row itself; dragged without the browser's drag and drop, SortableJS shows a copy of it under the pointer.
     expect(page.locator(f'tr[data-id="{product_id}"].sortable-ghost')).to_have_count(1)
     page.mouse.move(x, y, steps=20)
-    page.wait_for_timeout(200)
+    page.wait_for_function(ROWS_STAND_STILL)
     page.mouse.move(x + 1, y, steps=2)
 
 
@@ -121,11 +130,35 @@ def drop_at(page: Page, source: Locator, x: float, y: float) -> None:
     page.mouse.up()
 
 
+# Whether the dragged row stands on the wanted side of the target row in a sorted list; a target that is a list, or a
+# row of a list that is not sorted (the products), takes the row anywhere.
+IN_PLACE = """([row, target, below]) => {
+    if (target.tagName !== 'TR' || target.parentNode.hasAttribute('data-unordered')) return true;
+    if (row.parentNode !== target.parentNode) return false;
+    return Boolean(target.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING) === below;
+}"""
+
+
 def drag(page: Page, source: Locator, target: Locator, below: bool = True) -> None:
-    """Drag a row onto the lower (or upper) edge of a target row and drop it there."""
+    """Drag a row onto the lower (or upper) edge of a target row and drop it there.
+
+    Like a hand watching the list, it moves to the target's edge again until the row stands below (or above) it:
+    the first place SortableJS gives a row coming from the other list depends on where the pointer enters the target
+    (from above it goes above), and the target then slides away from under the pointer. On a slow runner the pointer
+    sometimes entered the target first in its upper half, and the row was dropped above it.
+    """
     end = target.bounding_box()
     assert end is not None
-    drop_at(page, source, end["x"] + end["width"] / 2, end["y"] + end["height"] - 3 if below else end["y"] + 3)
+    row, aim = source.element_handle(), target.element_handle()
+    move_to(page, source, end["x"] + end["width"] / 2, end["y"] + end["height"] - 3 if below else end["y"] + 3)
+    for _ in range(5):
+        if page.evaluate(IN_PLACE, [row, aim, below]):
+            break
+        box = target.bounding_box()
+        assert box is not None
+        page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] - 3 if below else box["y"] + 3, steps=5)
+        page.wait_for_function(ROWS_STAND_STILL)
+    page.mouse.up()
 
 
 def save(page: Page) -> None:
@@ -246,6 +279,39 @@ def test_dragging_over_the_products_marks_them_instead_of_showing_where_a_row_wo
     expect(card).not_to_have_class(re.compile(r"\bdrop-target\b"))
 
 
+IMAGE_BROWSER = "**/manage/tinymce/image-browser/**"
+
+
+def answer_and_wait_for_the_swap(page: Page, route: Route) -> None:
+    """Lets a held htmx request go on and waits until htmx has swapped and settled its answer."""
+    page.evaluate("document.addEventListener('htmx:afterSettle', () => { window.lfsSettled = true; }, {once: true})")
+    route.continue_()
+    page.wait_for_function("window.lfsSettled === true")
+
+
+def test_a_drag_goes_on_while_the_page_swaps_in_something_else(manager_page: Page, list_page: ListPage) -> None:
+    """Every management page loads the image browser of the text editor once it is shown. Each swap of htmx set the
+    lists up anew, which broke off a drag started before that answer came: the dropped row stood in the list, but was
+    neither marked nor saved."""
+    picked(list_page, "Lamp")
+    product("Apple")
+    held: list[Route] = []
+    manager_page.route(IMAGE_BROWSER, lambda route: held.append(route))
+    manager_page.goto(list_page.url)
+
+    box = row(picks(manager_page), "Lamp").bounding_box()
+    assert box is not None
+    move_to(manager_page, row(products(manager_page), "Apple"), box["x"] + 50, box["y"] + box["height"] - 3)
+    assert len(held) == 1
+    answer_and_wait_for_the_swap(manager_page, held[0])
+    manager_page.mouse.up()
+
+    expect(row(picks(manager_page), "Apple").get_by_text("New")).to_be_visible()
+    expect(manager_page.locator(".lfs-action-bar")).to_be_visible()
+    save(manager_page)
+    assert stored(list_page) == ["Lamp", "Apple"]
+
+
 INDENTED = re.compile(r"\bindented\b")
 
 
@@ -313,7 +379,6 @@ def test_the_drag_image_shows_all_selected_rows(manager_page: Page, list_page: L
     manager_page.mouse.up()
 
 
-@pytest.mark.skip(reason="Flaky in CI (drag and drop timing), see private todo of 2026-12-11")
 def test_products_dropped_below_the_last_entry_are_added_at_the_end(manager_page: Page, list_page: ListPage) -> None:
     picked(list_page, "Lamp", "Table")
     product("Apple")
@@ -523,7 +588,6 @@ def test_dragging_without_the_browsers_drag_and_drop_moves_the_rows(manager_page
     assert stored(list_page) == ["Lamp", "Apple", "Cherry", "Table"]
 
 
-@pytest.mark.skip(reason="Flaky in CI (drag and drop timing), see private todo of 2026-12-11")
 def test_a_product_dragged_over_the_list_fits_its_columns(manager_page: Page, list_page: ListPage) -> None:
     """While dragging, the product's row stands in the list as a preview; with fewer cells it would be shifted."""
     picked(list_page, "Lamp")
