@@ -1,7 +1,7 @@
 """The management form of the default order number generator."""
 
 from django import forms
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import gettext_lazy as _, pgettext_lazy
 
 from lfs.order.models import Order
 from lfs.order_numbers.models import OrderNumberGenerator
@@ -24,6 +24,7 @@ class OrderNumberGeneratorForm(forms.ModelForm):
     class Meta:
         model = OrderNumberGenerator
         fields = ["last", "format"]
+        labels = {"last": pgettext_lazy("manage", "Last order number"), "format": pgettext_lazy("manage", "Format")}
 
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)

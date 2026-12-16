@@ -2070,7 +2070,7 @@ msgstr "Alle Produkttypen"
 #: manage/products/forms.py:64
 msgctxt "manage"
 msgid "Product type"
-msgstr "Produkttyp"
+msgstr "Produktart"
 
 #: manage/products/forms.py:70
 msgctxt "manage"
@@ -7957,6 +7957,536 @@ msgstr "Durchschnittliche Bewertung"
 msgctxt "manage"
 msgid "Recent products"
 msgstr "Kürzlich angesehene Produkte"
+
+#: manage/actions/views.py:24
+msgctxt "manage"
+msgid "Link"
+msgstr "Link"
+
+#: manage/categories/forms.py:13 manage/manufacturers/forms.py:12
+#: manage/products/forms.py:39
+msgctxt "manage"
+msgid "Short description"
+msgstr "Kurzbeschreibung"
+
+#: manage/categories/forms.py:15 manage/pages/forms.py:13
+msgctxt "manage"
+msgid "Exclude from navigation"
+msgstr "Von Navigation ausschließen"
+
+#: manage/categories/forms.py:20
+msgctxt "manage"
+msgid "Category template"
+msgstr "Kategorie-Schablone"
+
+#: manage/categories/forms.py:21
+msgctxt "manage"
+msgid "Show all products"
+msgstr "Alle Produkte anzeigen"
+
+#: manage/categories/forms.py:23
+msgctxt "manage"
+msgid "A category with this slug already exists."
+msgstr "Eine Kategorie mit diesem Slug existiert bereits."
+
+#: manage/discounts/forms.py:26
+msgctxt "manage"
+msgid "Sums up with other discounts and vouchers."
+msgstr "Mit anderen Rabatten und Gutscheinen summierbar."
+
+#: manage/forms.py:18
+msgctxt "manage"
+msgid "Meta title"
+msgstr "Meta-Titel"
+
+#: manage/forms.py:19
+msgctxt "manage"
+msgid "Meta description"
+msgstr "Meta-Beschreibung"
+
+#: manage/forms.py:20
+msgctxt "manage"
+msgid "Meta keywords"
+msgstr "Meta-Keywords"
+
+#: manage/manufacturers/forms.py:16
+msgctxt "manage"
+msgid "A manufacturer with this slug already exists."
+msgstr "Ein Hersteller mit diesem Slug existiert bereits."
+
+#: manage/pages/forms.py:14
+msgctxt "manage"
+msgid "Short text"
+msgstr "Kurztext"
+
+#: manage/pages/forms.py:15 portlet/models/text.py:41
+msgctxt "manage"
+msgid "Text"
+msgstr "Text"
+
+#: manage/pages/forms.py:18
+msgctxt "manage"
+msgid "A page with this slug already exists."
+msgstr "Eine Seite mit diesem Slug existiert bereits."
+
+#: manage/payment_methods/forms.py:15 manage/shipping_methods/forms.py:15
+msgctxt "manage"
+msgid "Note"
+msgstr "Notiz"
+
+#: manage/payment_methods/forms.py:19
+msgctxt "manage"
+msgid "Module"
+msgstr "Modul"
+
+#: manage/products/forms.py:35
+msgctxt "manage"
+msgid "Manufacturer SKU"
+msgstr "Artikelnummer des Herstellers"
+
+#: manage/products/forms.py:42
+msgctxt "manage"
+msgid "For sale price"
+msgstr "Angebotspreis"
+
+#: manage/products/forms.py:43 manage/shop/forms.py:22
+msgctxt "manage"
+msgid "Static block"
+msgstr "Statischer Block"
+
+#: manage/products/forms.py:44
+msgctxt "manage"
+msgid "Product template"
+msgstr "Produktschablone"
+
+#: manage/products/forms.py:45
+msgctxt "manage"
+msgid "Active price calculation"
+msgstr "Preisberechnung aktivieren"
+
+#: manage/products/forms.py:47
+msgctxt "manage"
+msgid "Price unit"
+msgstr "Preiseinheit"
+
+#: manage/products/forms.py:48
+msgctxt "manage"
+msgid "Quantity field unit"
+msgstr "Einheit des Anzahlfelds"
+
+#: manage/products/forms.py:49
+msgctxt "manage"
+msgid "Type of quantity field"
+msgstr "Typ des Anzahlfelds"
+
+#: manage/products/forms.py:50
+msgctxt "manage"
+msgid "Base price unit"
+msgstr "Grundpreiseinheit"
+
+#: manage/products/forms.py:51
+msgctxt "manage"
+msgid "Base price amount"
+msgstr "Grundpreismenge"
+
+#: manage/products/forms.py:53
+msgctxt "manage"
+msgid "Active name"
+msgstr "Name aktivieren"
+
+#: manage/products/forms.py:54
+msgctxt "manage"
+msgid "Active SKU"
+msgstr "Artikelnummer aktivieren"
+
+#: manage/products/forms.py:55
+msgctxt "manage"
+msgid "Active price"
+msgstr "Preis aktivieren"
+
+#: manage/products/forms.py:56
+msgctxt "manage"
+msgid "Active short description"
+msgstr "Kurzbeschreibung aktivieren"
+
+#: manage/products/forms.py:57
+msgctxt "manage"
+msgid "Active description"
+msgstr "Beschreibung aktivieren"
+
+#: manage/products/forms.py:60
+msgctxt "manage"
+msgid "Active for sale price"
+msgstr "Angebotspreis aktivieren"
+
+#: manage/products/forms.py:62
+msgctxt "manage"
+msgid "Active static block"
+msgstr "Statischen Block aktivieren"
+
+#: manage/products/forms.py:68
+msgctxt "manage"
+msgid "Manage stock amount"
+msgstr "Lagerbestand verwalten"
+
+#: manage/products/forms.py:70
+msgctxt "manage"
+msgid "Manual delivery time"
+msgstr "Manuelle Lieferzeit"
+
+#: manage/products/forms.py:72
+msgctxt "manage"
+msgid "Deliverable"
+msgstr "Lieferbar"
+
+#: manage/products/forms.py:73
+msgctxt "manage"
+msgid "Order time"
+msgstr "Bestelldauer"
+
+#: manage/products/forms.py:74
+msgctxt "manage"
+msgid "Ordered at"
+msgstr "Bestellt am"
+
+#: manage/products/forms.py:75
+msgctxt "manage"
+msgid "Active dimensions"
+msgstr "Abmessungen aktivieren"
+
+#: manage/products/forms.py:76
+msgctxt "manage"
+msgid "Amount per packing unit"
+msgstr "Anzahl pro Verpackungseinheit"
+
+#: manage/products/forms.py:77
+msgctxt "manage"
+msgid "Packing unit"
+msgstr "Einheit der Verpackungseinheit"
+
+#: manage/products/forms.py:78
+msgctxt "manage"
+msgid "Active packing unit"
+msgstr "Verpackungseinheit aktivieren"
+
+#: manage/products/forms.py:81
+msgctxt "manage"
+msgid "Active meta title"
+msgstr "Meta-Titel aktivieren"
+
+#: manage/products/forms.py:82
+msgctxt "manage"
+msgid "Active meta description"
+msgstr "Meta-Beschreibung aktivieren"
+
+#: manage/products/forms.py:83
+msgctxt "manage"
+msgid "Active meta keywords"
+msgstr "Meta-Keywords aktivieren"
+
+#: manage/products/forms.py:86
+msgctxt "manage"
+msgid "Variants display type"
+msgstr "Ansichtsart der Varianten"
+
+#: manage/products/forms.py:89
+msgctxt "manage"
+msgid "The name of the product."
+msgstr "Der Name des Produkts."
+
+#: manage/products/forms.py:90
+msgctxt "manage"
+msgid "The unique last part of the product's URL."
+msgstr "Der eindeutige letzte Teil der Produkt-URL."
+
+#: manage/products/forms.py:91
+msgctxt "manage"
+msgid "Your unique article number of the product."
+msgstr "Ihre eindeutige Artikelnummer des Produkts."
+
+#: manage/products/forms.py:93
+msgctxt "manage"
+msgid "A product with this slug already exists."
+msgstr "Ein Produkt mit diesem Slug existiert bereits."
+
+#: manage/properties/forms.py:15
+msgctxt "manage"
+msgid "Google attribute"
+msgstr "Google-Merkmal"
+
+#: manage/properties/forms.py:22
+msgctxt "manage"
+msgid "Decimal places"
+msgstr "Dezimalstellen"
+
+#: manage/properties/forms.py:25 manage/properties/forms.py:27
+msgctxt "manage"
+msgid "Step"
+msgstr "Schritt"
+
+#: manage/properties/forms.py:26
+msgctxt "manage"
+msgid "Step type"
+msgstr "Schritttyp"
+
+#: manage/properties/forms.py:67
+msgctxt "manage"
+msgid ""
+"What the values of the property are for Google. Variants differ by it in the "
+"structured data of the product page; without it the property only names the "
+"variant."
+msgstr ""
+"Was die Werte der Eigenschaft für Google sind. In den strukturierten Daten "
+"der Produktseite unterscheiden sich die Varianten danach; ohne Merkmal "
+"benennt die Eigenschaft nur die Variante."
+
+#: manage/property_groups/forms.py:19
+msgctxt "manage"
+msgid "Name of the property group"
+msgstr "Name der Eigenschaftsgruppe"
+
+#: manage/shop/forms.py:16
+msgctxt "manage"
+msgid "Shop owner"
+msgstr "Shopbetreiber"
+
+#: manage/shop/forms.py:17
+msgctxt "manage"
+msgid "City"
+msgstr "Stadt"
+
+#: manage/shop/forms.py:18
+msgctxt "manage"
+msgid "Sender email"
+msgstr "Absender-E-Mail"
+
+#: manage/shop/forms.py:19
+msgctxt "manage"
+msgid "Notification emails"
+msgstr "Benachrichtigungsadressen"
+
+#: manage/shop/forms.py:23
+msgctxt "manage"
+msgid "Checkout type"
+msgstr "Checkout-Typ"
+
+#: manage/shop/forms.py:24
+msgctxt "manage"
+msgid "Confirm terms and conditions"
+msgstr "AGB bestätigen"
+
+#: manage/shop/forms.py:26
+msgctxt "manage"
+msgid "Privacy policy page"
+msgstr "Seite mit der Datenschutzerklärung"
+
+#: manage/shop/forms.py:27
+msgctxt "manage"
+msgid "Rating mail delay (days)"
+msgstr "Wartezeit für Bewertungsmails (Tage)"
+
+#: manage/shop/forms.py:28
+msgctxt "manage"
+msgid "Rating mail maximum age (days)"
+msgstr "Höchstalter für Bewertungsmails (Tage)"
+
+#: manage/shop/forms.py:29
+msgctxt "manage"
+msgid "Google Analytics ID"
+msgstr "Google Analytics ID"
+
+#: manage/shop/forms.py:30
+msgctxt "manage"
+msgid "Google Analytics site tracking"
+msgstr "Google Analytics Site-Tracking"
+
+#: manage/shop/forms.py:31
+msgctxt "manage"
+msgid "Google Analytics e-commerce tracking"
+msgstr "Google Analytics E-Commerce-Tracking"
+
+#: manage/shop/forms.py:34
+msgctxt "manage"
+msgid "Where the shop is. The dashboard shows the weather there."
+msgstr "Wo der Shop ist. Das Dashboard zeigt das Wetter dort."
+
+#: manage/shop/forms.py:35
+msgctxt "manage"
+msgid ""
+"Customers can leave their email address on a product that is not deliverable "
+"and get one mail when it is deliverable again."
+msgstr ""
+"Kunden können bei einem nicht lieferbaren Produkt ihre E-Mail hinterlassen "
+"und erhalten eine Mail, sobald es wieder lieferbar ist."
+
+#: manage/shop/forms.py:40
+msgctxt "manage"
+msgid ""
+"Path or URL of the page with the privacy policy, e.g. /page/datenschutz/."
+msgstr ""
+"Pfad oder URL der Seite mit der Datenschutzerklärung, z. B. "
+"/page/datenschutz/."
+
+#: manage/shop/forms.py:43
+msgctxt "manage"
+msgid ""
+"Days after an order is closed until its customer is asked to rate the "
+"products."
+msgstr ""
+"Tage nach dem Abschluss einer Bestellung, bis der Kunde gebeten wird, die "
+"Produkte zu bewerten."
+
+#: manage/shop/forms.py:46
+msgctxt "manage"
+msgid "Orders closed longer ago than this get no rating mail."
+msgstr ""
+"Bestellungen, die länger als so viele Tage abgeschlossen sind, erhalten keine"
+" Bewertungsmail."
+
+#: manage/shop/forms.py:200
+msgctxt "manage"
+msgid "Default shipping country"
+msgstr "Standard-Lieferland"
+
+#: manage/shop/forms.py:201
+msgctxt "manage"
+msgid "Invoice countries"
+msgstr "Länder der Rechnungsadresse"
+
+#: manage/shop/forms.py:202
+msgctxt "manage"
+msgid "Shipping countries"
+msgstr "Länder der Lieferadresse"
+
+#: manage/shop/forms.py:204
+msgctxt "manage"
+msgid "Shipping costs page"
+msgstr "Seite mit den Versandkosten"
+
+#: manage/shop/forms.py:205
+msgctxt "manage"
+msgid "Return days"
+msgstr "Rückgabefrist in Tagen"
+
+#: manage/shop/forms.py:206
+msgctxt "manage"
+msgid "Return fees"
+msgstr "Rücksendekosten"
+
+#: manage/shop/forms.py:207
+msgctxt "manage"
+msgid "Return method"
+msgstr "Rückgabeweg"
+
+#: manage/shop/forms.py:208
+msgctxt "manage"
+msgid "Return policy page"
+msgstr "Seite mit der Widerrufsbelehrung"
+
+#: manage/shop/forms.py:211
+msgctxt "manage"
+msgid ""
+"The note \"inc. VAT\" below prices links to this page; without a page it is "
+"plain text."
+msgstr ""
+"Der Hinweis „inkl. MwSt. zzgl. Versand“ unter den Preisen verlinkt auf diese "
+"Seite; ohne Seite ist er reiner Text."
+
+#: manage/shop/forms.py:214
+msgctxt "manage"
+msgid "Days to return a product; 0 means no returns."
+msgstr ""
+"Tage, in denen ein Produkt zurückgegeben werden kann; 0 heißt keine Rückgabe."
+
+#: manage/shop/forms.py:215
+msgctxt "manage"
+msgid ""
+"Path or URL of the page with the return policy, e.g. "
+"/page/widerrufsbelehrung/."
+msgstr ""
+"Pfad oder URL der Seite mit der Widerrufsbelehrung, z. B. "
+"/page/widerrufsbelehrung/."
+
+#: manage/shop/forms.py:59
+msgctxt "manage"
+msgid "Rating mail order states"
+msgstr "Status für Bewertungsmails"
+
+#: manage/shop/forms.py:60
+msgctxt "manage"
+msgid ""
+"Orders in these states get a rating mail; none chosen, no rating mails are "
+"sent."
+msgstr ""
+"Bestellungen in diesen Status bekommen eine Bewertungsmail; ist keiner "
+"gewählt, gehen keine Bewertungsmails raus."
+
+#: manage/vouchers/forms.py:19
+msgctxt "manage"
+msgid "Number prefix"
+msgstr "Präfix der Nummer"
+
+#: manage/vouchers/forms.py:20
+msgctxt "manage"
+msgid "Number suffix"
+msgstr "Suffix der Nummer"
+
+#: manage/vouchers/forms.py:21
+msgctxt "manage"
+msgid "Number length"
+msgstr "Länge der Nummer"
+
+#: manage/vouchers/forms.py:22
+msgctxt "manage"
+msgid "Number letters"
+msgstr "Zeichen der Nummer"
+
+#: order_numbers/forms.py:27
+msgctxt "manage"
+msgid "Last order number"
+msgstr "Letzte Bestellnummer"
+
+#: order_numbers/forms.py:27
+msgctxt "manage"
+msgid "Format"
+msgstr "Format"
+
+#: portlet/models/categories.py:93
+msgctxt "manage"
+msgid "Start level"
+msgstr "Startebene"
+
+#: portlet/models/categories.py:94
+msgctxt "manage"
+msgid "Expand level"
+msgstr "Aufklapptiefe"
+
+#: portlet/models/featured.py:68 portlet/models/forsale.py:65
+#: portlet/models/latest.py:71
+msgctxt "manage"
+msgid "Use current category"
+msgstr "Aktuelle Kategorie benutzen"
+
+#: portlet/models/featured.py:69 portlet/models/forsale.py:66
+#: portlet/models/latest.py:72
+msgctxt "manage"
+msgid "Slideshow"
+msgstr "Slideshow"
+
+#: portlet/models/filter.py:98
+msgctxt "manage"
+msgid "Show product filters"
+msgstr "Produktfilter anzeigen"
+
+#: portlet/models/filter.py:99
+msgctxt "manage"
+msgid "Show price filters"
+msgstr "Preisfilter anzeigen"
+
+#: portlet/models/filter.py:100
+msgctxt "manage"
+msgid "Show manufacturer filters"
+msgstr "Herstellerfilter anzeigen"
 
 #~ msgctxt "manage"
 #~ msgid "Customer tax has been created."

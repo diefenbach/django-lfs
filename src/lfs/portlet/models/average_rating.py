@@ -54,3 +54,4 @@ class AverageRatingForm(forms.ModelForm):
     class Meta:
         model = AverageRatingPortlet
         exclude = ()
+        labels = {"title": pgettext_lazy("manage", "Title")}

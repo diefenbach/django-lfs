@@ -35,7 +35,7 @@ Site Actions
 ============
 
 Add Product
-    Opens a dialog to add a product. Select its ``Subtype`` (the :ref:`type of the product <product_types_label>`:
+    Opens a dialog to add a product. Select its ``Product type`` (the :ref:`type of the product <product_types_label>`:
     ``Standard``, ``Product with variants`` or ``Configurable product``), enter its ``Name`` and ``Slug``, and click
     ``Add product``. The slug is filled from the name while you type it; once you change the slug yourself, it stays
     as you wrote it. The type can be changed later on the :ref:`Data tab <products_management_data>`.
@@ -85,7 +85,7 @@ Active
     Only active products are displayed to customers, can be found, and can be bought. A product with variants also
     needs at least one active variant; without one it is treated as inactive, and the product list marks it so.
 
-Type
+Product type
     The :ref:`type of the product <product_types_label>`: ``Standard``, ``Product with variants`` or
     ``Configurable product``. Not shown for variants. Changing the type deletes nothing: when a product with
     variants becomes another type, its variants and their property values stay stored, but the shop no longer
@@ -105,7 +105,7 @@ SKU
 Manufacturer
     The :doc:`manufacturer </user/management/shop/manufacturers>` of the product.
 
-SKU Manufacturer
+Manufacturer SKU
     The product id of the manufacturer (external SKU).
 
 Price
@@ -171,9 +171,9 @@ Configurable products
     Have two more fields:
 
     Active price calculation
-        If checked, the price is calculated with the formula in ``Price Calculation``.
+        If checked, the price is calculated with the formula in ``Price calculation``.
 
-    Price Calculation
+    Price calculation
         A formula that calculates the price from the values the customer selects for the properties. If the
         formula fails, the product's price is taken.
 
@@ -535,11 +535,11 @@ Ordered at
 Packing
 ^^^^^^^
 
-Active packing
+Active packing unit
     If checked, the product is sold only in packings. For variants: ``Standard`` takes the setting of the product,
     ``Yes`` and ``No`` set it for the variant.
 
-Amount per packing
+Amount per packing unit
     The amount of products per packing.
 
 Packing unit

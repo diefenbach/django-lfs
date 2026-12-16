@@ -4,7 +4,7 @@ from django.db.models import Q
 from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
-from django.forms import Form
+from django.forms import Form, modelform_factory
 from django.http import HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.urls import reverse, reverse_lazy
@@ -15,9 +15,14 @@ from django.views.generic.edit import UpdateView, DeleteView, CreateView
 from lfs.catalog.models import DeliveryTime, Product
 from lfs.core.models import Shop
 from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
-
-
 from django.views.generic.base import RedirectView
+
+LABELS = {
+    "min": pgettext_lazy("manage", "Min"),
+    "max": pgettext_lazy("manage", "Max"),
+    "unit": pgettext_lazy("manage", "Unit"),
+    "description": pgettext_lazy("manage", "Description"),
+}
 
 
 class ManageDeliveryTimesView(PermissionRequiredMixin, RedirectView):
@@ -37,7 +42,7 @@ class ManageDeliveryTimesView(PermissionRequiredMixin, RedirectView):
 
 class DeliveryTimeUpdateView(PermissionRequiredMixin, UpdateView):
     model = DeliveryTime
-    fields = ("min", "max", "unit", "description")
+    form_class = modelform_factory(DeliveryTime, fields=("min", "max", "unit", "description"), labels=LABELS)
     template_name = "manage/delivery_times/delivery_time.html"
     permission_required = "core.manage_shop"
     context_object_name = "delivery_time"
@@ -118,7 +123,7 @@ class DeliveryTimeCreateView(HtmxRedirectMixin, PermissionRequiredMixin, CreateV
     """Provides a modal form to add a new delivery time."""
 
     model = DeliveryTime
-    fields = ("min", "max", "unit")
+    form_class = modelform_factory(DeliveryTime, fields=("min", "max", "unit"), labels=LABELS)
     template_name = "manage/delivery_times/add_delivery_time.html"
     permission_required = "core.manage_shop"
 

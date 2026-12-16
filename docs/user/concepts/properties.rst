@@ -96,7 +96,7 @@ Configurable
     before adding the product to the cart. If the property is ``Required``, the customer must do so. The value
     entered as ``Default value`` is preset on the product page.
 
-For Variants
+For variants
     The property can be used to create the variants of a product with variants: LFS creates a variant for each
     combination of options. The variants and the options they stand for are managed on the :ref:`Variants tab of
     the product <products_management_variants>`.

@@ -140,6 +140,16 @@ Changed
   tooltip.
 * New products start with the category variant ``Cheapest prices``: category pages show a product with variants
   "from" its cheapest price and base price. Existing products keep their setting.
+* The labels and help texts of the management's forms, its portlets included, have the translation context
+  ``manage`` like its other texts, so the theme or Django's admin no longer changes their wording; before, they came
+  from the models. Some follow the glossary and sentence case now: ``Product type`` (before ``Subtype`` and
+  ``Type``), ``Manufacturer SKU``, ``Sender email``, ``Notification emails``, ``Confirm terms and conditions``,
+  ``Amount per packing unit``, ``Active packing unit``, ``Last order number``; German ``Meta-Titel``,
+  ``Meta-Beschreibung``, ``Meta-Keywords``, ``Absender-E-Mail``, ``Benachrichtigungsadressen``, ``Lagerbestand
+  verwalten``, ``Artikelnummer des Herstellers``. The product list's filter says ``Produktart`` like the product's
+  field (before ``Produkttyp``). Labels that were wrong or English in German are translated: the checkboxes of a
+  variant's SEO tab (before ``Beschreibung`` and ``Zugewiesene Bilder``), the voucher options (``Number prefix``,
+  ...), the categories portlet's ``Startebene`` and ``Aufklapptiefe`` and the help text of a property group's name.
 
 Fixed
 
@@ -158,8 +168,9 @@ Fixed
   so the keyboard reaches them.
 * Saving a variant with the slug of another product shows that error at the field instead of failing with a server
   error.
-* The error about a slug that is already taken names a product or a manufacturer in the shop's language (German:
-  ``Produkt mit diesem Wert …`` instead of ``Product mit diesem Wert …``).
+* The error about a slug that is already taken names the product, category, manufacturer or page in the shop's
+  language (``A product with this slug already exists.``, German ``Ein Produkt mit diesem Slug existiert bereits.``
+  instead of ``Product mit diesem Wert …``).
 * The dialog for deleting a category no longer claims that its sub categories are deleted too, which they were not.
 * Deleting a product with variants deletes its variants as well. Before, they stayed without a product, and the
   shop failed with a server error when it calculated their price. The new command ``cleanup_orphaned_variants``

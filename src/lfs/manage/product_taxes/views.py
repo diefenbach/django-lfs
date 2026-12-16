@@ -4,6 +4,7 @@ from django.db.models import Q
 from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
+from django.forms import modelform_factory
 from django.http import HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.urls import reverse, reverse_lazy
@@ -13,9 +14,13 @@ from django.views.generic.edit import UpdateView, DeleteView, CreateView
 
 from lfs.tax.models import Tax
 from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
-
-
 from django.views.generic.base import RedirectView
+
+TaxForm = modelform_factory(
+    Tax,
+    fields=("rate", "description"),
+    labels={"rate": pgettext_lazy("manage", "Rate"), "description": pgettext_lazy("manage", "Description")},
+)
 
 
 class ManageTaxesView(PermissionRequiredMixin, RedirectView):
@@ -35,7 +40,7 @@ class ManageTaxesView(PermissionRequiredMixin, RedirectView):
 
 class TaxUpdateView(PermissionRequiredMixin, UpdateView):
     model = Tax
-    fields = ("rate", "description")
+    form_class = TaxForm
     template_name = "manage/product_taxes/tax.html"
     permission_required = "core.manage_shop"
     context_object_name = "tax"
@@ -82,7 +87,7 @@ class TaxCreateView(HtmxRedirectMixin, PermissionRequiredMixin, CreateView):
     """Provides a modal form to add a new product tax."""
 
     model = Tax
-    fields = ("rate", "description")
+    form_class = TaxForm
     template_name = "manage/product_taxes/add_tax.html"
     permission_required = "core.manage_shop"
 

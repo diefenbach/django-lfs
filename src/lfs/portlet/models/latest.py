@@ -65,3 +65,9 @@ class LatestForm(forms.ModelForm):
     class Meta:
         model = LatestPortlet
         exclude = ()
+        labels = {
+            "title": pgettext_lazy("manage", "Title"),
+            "limit": pgettext_lazy("manage", "Limit"),
+            "current_category": pgettext_lazy("manage", "Use current category"),
+            "slideshow": pgettext_lazy("manage", "Slideshow"),
+        }

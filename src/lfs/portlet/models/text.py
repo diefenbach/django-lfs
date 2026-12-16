@@ -2,7 +2,7 @@
 from django import forms
 from django.db import models
 from django.template.loader import render_to_string
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import gettext_lazy as _, pgettext_lazy
 
 # portlets imports
 from portlets.models import Portlet
@@ -36,3 +36,7 @@ class TextPortletForm(forms.ModelForm):
     class Meta:
         model = TextPortlet
         exclude = ()
+        labels = {
+            "title": pgettext_lazy("manage", "Title"),
+            "text": pgettext_lazy("manage", "Text"),
+        }

@@ -7,6 +7,21 @@ from lfs.catalog.settings import CATEGORY_TEMPLATES
 from lfs.core.widgets.image import LFSImageInput
 from lfs.manage.static_blocks.forms import setup_static_block_field
 
+LABELS = {
+    "name": pgettext_lazy("manage", "Name"),
+    "slug": pgettext_lazy("manage", "Slug"),
+    "short_description": pgettext_lazy("manage", "Short description"),
+    "description": pgettext_lazy("manage", "Description"),
+    "exclude_from_navigation": pgettext_lazy("manage", "Exclude from navigation"),
+    "image": pgettext_lazy("manage", "Image"),
+    # The model's labels are "Static block Above" and "Static block Below".
+    "static_block_above": pgettext_lazy("manage", "Static block above"),
+    "static_block_below": pgettext_lazy("manage", "Static block below"),
+    "template": pgettext_lazy("manage", "Category template"),
+    "show_all_products": pgettext_lazy("manage", "Show all products"),
+}
+ERRORS = {"slug": {"unique": pgettext_lazy("manage", "A category with this slug already exists.")}}
+
 
 class CategoryAddForm(forms.ModelForm):
     """Form to add a new category."""
@@ -15,6 +30,8 @@ class CategoryAddForm(forms.ModelForm):
         model = Category
         fields = ("name", "slug")
         widgets = {"slug": forms.TextInput(attrs={"data-slug-from": "name"})}
+        labels = LABELS
+        error_messages = ERRORS
 
 
 class CategoryForm(forms.ModelForm):
@@ -40,11 +57,8 @@ class CategoryForm(forms.ModelForm):
             "static_block_above",
             "static_block_below",
         )
-        # The model's labels are "Static block Above" and "Static block Below"; changing them needs a migration.
-        labels = {
-            "static_block_above": pgettext_lazy("manage", "Static block above"),
-            "static_block_below": pgettext_lazy("manage", "Static block below"),
-        }
+        labels = LABELS
+        error_messages = ERRORS
 
 
 class CategoryViewForm(forms.ModelForm):
@@ -61,6 +75,7 @@ class CategoryViewForm(forms.ModelForm):
             "template",
             "show_all_products",
         )
+        labels = LABELS
 
 
 class CategoryDeleteForm(forms.Form):
@@ -71,7 +86,9 @@ class CategoryDeleteForm(forms.Form):
     MOVE = "move"
     DELETE = "delete"
 
-    subcategories = forms.ChoiceField(choices=[(MOVE, MOVE), (DELETE, DELETE)], required=False)
+    subcategories = forms.ChoiceField(
+        label=pgettext_lazy("manage", "Subcategories"), choices=[(MOVE, MOVE), (DELETE, DELETE)], required=False
+    )
 
     def clean_subcategories(self) -> str:
         """Return the chosen action, ``move`` when none was posted."""

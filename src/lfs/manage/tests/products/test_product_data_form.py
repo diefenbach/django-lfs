@@ -9,6 +9,7 @@ from django.urls import reverse
 
 from lfs.catalog.models import Product
 from lfs.catalog.settings import PRODUCT_WITH_VARIANTS, VARIANT
+from lfs.manage.products.forms import HELP_TEXTS
 from lfs.manufacturer.models import Manufacturer
 
 pytestmark = pytest.mark.django_db
@@ -91,7 +92,7 @@ def test_a_duplicate_manufacturer_slug_names_the_manufacturer_in_german(manager,
 
     html = manufacturer_page_with_duplicate_slug(manager)
 
-    assert "Hersteller mit diesem Wert für das Feld Slug existiert bereits." in html
+    assert "Ein Hersteller mit diesem Slug existiert bereits." in html
 
 
 def test_a_duplicate_product_slug_names_the_product_in_german(manager, lamp, settings):
@@ -99,7 +100,7 @@ def test_a_duplicate_product_slug_names_the_product_in_german(manager, lamp, set
 
     html = product_page_with_duplicate_slug(manager, lamp)
 
-    assert "Produkt mit diesem Wert für das Feld Slug existiert bereits." in html
+    assert "Ein Produkt mit diesem Slug existiert bereits." in html
 
 
 @pytest.mark.parametrize("fixture", ["lamp", "red_lamp"])
@@ -120,11 +121,11 @@ def test_optional_fields_have_no_required_mark(manager, lamp):
 
 
 @pytest.mark.parametrize("field", ["name", "slug", "sku"])
-def test_shows_the_help_texts_of_the_model(manager, lamp, field):
+def test_shows_the_help_texts_of_the_fields(manager, lamp, field):
     html = manager.get(reverse("lfs_manage_product_data", kwargs={"id": lamp.id})).content.decode()
 
     help_text = re.search(rf'<div id="id_{field}_helptext" class="form-text">(.*?)</div>', html, re.S)
-    assert help_text and help_text.group(1).strip() == str(Product._meta.get_field(field).help_text)
+    assert help_text and help_text.group(1).strip() == str(HELP_TEXTS[field])
 
 
 def test_only_the_products_name_field_is_labelled_name(manager: Client):

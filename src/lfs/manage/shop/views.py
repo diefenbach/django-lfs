@@ -14,6 +14,7 @@ from lfs.catalog.units import UnitRow, UnitsError, save_units
 from lfs.core.models import Shop
 from lfs.core.signals import shop_changed
 from lfs.core.utils import import_symbol
+from lfs.manage.forms import seo_form
 from lfs.manage.portlets.views import PortletsInlineView
 from lfs.manage.shop.forms import ShopDataForm, ShopDefaultValuesForm
 from lfs.manage.shop.tabs import get_shop_tab, shop_tabs
@@ -190,7 +191,7 @@ class ShopSEOTabView(PermissionRequiredMixin, ShopTabMixin, UpdateView):
     """View for SEO tab of Shop."""
 
     model = Shop
-    fields = ["meta_title", "meta_description", "meta_keywords"]
+    form_class = seo_form(Shop)
     tab_name = "seo"
     help_anchor = "preferences-seo"
     permission_required = "core.manage_shop"

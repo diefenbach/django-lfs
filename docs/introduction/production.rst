@@ -19,7 +19,7 @@ Settings
   ``INSTALLED_APPS`` (the search then ignores accents).
 * **E-mail:** an SMTP server instead of the console (``EMAIL_HOST``, ``EMAIL_PORT``, ``EMAIL_HOST_USER``,
   ``EMAIL_HOST_PASSWORD``, ``EMAIL_USE_TLS``, without ``EMAIL_BACKEND``) and ``DEFAULT_FROM_EMAIL``. The shop sends
-  order confirmations and notifications; the sender of these e-mails is the ``From e-mail address`` in
+  order confirmations and notifications; the sender of these e-mails is the ``Sender email`` in
   ``Shop / Shop settings``, which the SMTP server must accept.
 * **Static files:** ``STATIC_ROOT`` and, for long browser caching, ``ManifestStaticFilesStorage``:
 

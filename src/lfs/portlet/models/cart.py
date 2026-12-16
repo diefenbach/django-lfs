@@ -2,6 +2,7 @@
 
 # django imports
 from django import forms
+from django.utils.translation import pgettext_lazy
 from django.template.loader import render_to_string
 
 from lfs.core.utils import atof
@@ -57,3 +58,4 @@ class CartPortletForm(forms.ModelForm):
     class Meta:
         model = CartPortlet
         exclude = ()
+        labels = {"title": pgettext_lazy("manage", "Title")}

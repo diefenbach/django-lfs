@@ -107,7 +107,7 @@ class VoucherGroupDataView(PermissionRequiredMixin, VoucherGroupTabMixin, Update
     """View for data tab of a VoucherGroup."""
 
     model = VoucherGroup
-    fields = ["name"]
+    form_class = VoucherGroupAddForm
     tab_name = "data"
     help_anchor = "vouchers-management-data"
     pk_url_kwarg = "id"

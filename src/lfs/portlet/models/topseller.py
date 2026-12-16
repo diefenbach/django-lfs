@@ -58,3 +58,7 @@ class TopsellerForm(forms.ModelForm):
     class Meta:
         model = TopsellerPortlet
         exclude = ()
+        labels = {
+            "title": pgettext_lazy("manage", "Title"),
+            "limit": pgettext_lazy("manage", "Limit"),
+        }

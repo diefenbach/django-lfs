@@ -17,13 +17,14 @@ from django import forms
 from django.db import models, transaction
 from django.http import HttpRequest, HttpResponse, QueryDict
 from django.shortcuts import render
+from django.utils.translation import pgettext_lazy
 
 
 class MethodPriceForm(forms.ModelForm):
     """The price and priority of one price of a shipping or payment method; subclasses name the model."""
 
-    price = forms.FloatField(min_value=0)
-    priority = forms.IntegerField()
+    price = forms.FloatField(label=pgettext_lazy("manage", "Price"), min_value=0)
+    priority = forms.IntegerField(label=pgettext_lazy("manage", "Priority"))
 
     class Meta:
         fields = ("price", "priority")

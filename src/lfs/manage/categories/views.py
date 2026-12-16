@@ -14,6 +14,7 @@ from django.views.generic import UpdateView, CreateView, DeleteView, RedirectVie
 from lfs.caching.utils import lfs_get_object_or_404
 from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
 from lfs.manage.categories.forms import CategoryAddForm, CategoryDeleteForm, CategoryForm, CategoryViewForm
+from lfs.manage.forms import seo_form
 from lfs.manage.portlets.views import PortletsInlineView
 from lfs.catalog.models import Category
 from lfs.core.signals import category_changed
@@ -284,7 +285,7 @@ class CategorySEOView(PermissionRequiredMixin, CategoryTabMixin, UpdateView):
     """View for SEO tab of a Category."""
 
     model = Category
-    fields = ["meta_title", "meta_description", "meta_keywords"]
+    form_class = seo_form(Category)
     tab_name = "seo"
     help_anchor = "categories-management-seo"
     pk_url_kwarg = "id"
