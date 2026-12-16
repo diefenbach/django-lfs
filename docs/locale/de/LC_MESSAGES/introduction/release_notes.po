@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-lfs 1.11\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 06:25+0100\n"
+"POT-Creation-Date: 2026-12-16 07:27+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: django-lfs\n"
 "Language-Team: German\n"
@@ -29,6 +29,10 @@ msgstr "1.18.6 (unveröffentlicht)"
 
 msgid "Changed"
 msgstr "Geändert"
+
+#, python-format
+msgid "The management follows one width rule on every page: single-column forms, rich text editors, upload areas, single search fields and small edit tables are at most 48rem wide (before, the data of pages, static blocks, categories, manufacturers, properties, the vouchers, the state of a review and the data of a variant ran over the whole screen, up to 1800 pixels on a wide one), while lists, data tables and grids keep the full width. The list on the left of a page is 22% of the window, at least 15rem and at most 22rem, instead of a quarter of it, and the content takes the rest. A variant shows the value of its product as a grey line under the field (``Base product: …``) instead of beside it, and the current image of a category or manufacturer stands above its upload field instead of below the static blocks. The image library and a product's Images tab show more columns on screens from 1920 pixels instead of bigger cards. On a phone the dashboard and the shop's carousel tab no longer scroll sideways."
+msgstr "Die Verwaltung folgt auf jeder Seite einer Breitenregel: Einspaltige Formulare, Rich-Text-Editoren, Upload-Bereiche, einzelne Suchfelder und kleine Bearbeitungstabellen sind höchstens 48rem breit (vorher liefen die Daten von Seiten, statischen Blöcken, Kategorien, Herstellern, Eigenschaften, die Gutscheine, der Status einer Bewertung und die Daten einer Variante über den ganzen Bildschirm, auf einem breiten bis zu 1800 Pixel), während Listen, Datentabellen und Raster die volle Breite behalten. Die Liste links auf einer Seite ist 22 % des Fensters breit, mindestens 15rem und höchstens 22rem, statt eines Viertels davon, und der Inhalt nimmt den Rest ein. Eine Variante zeigt den Wert ihres Produkts als graue Zeile unter dem Feld (``Basisprodukt: …``) statt daneben, und das aktuelle Bild einer Kategorie oder eines Herstellers steht über seinem Upload-Feld statt unter den statischen Blöcken. Das Bildarchiv und der Tab Bilder eines Produkts zeigen auf Bildschirmen ab 1920 Pixeln mehr Spalten statt größerer Karten. Auf einem Handy scrollen das Dashboard und der Karussell-Tab des Shops nicht mehr seitlich."
 
 msgid "The Prices tab of a shipping or payment method is saved with the save pill, like its Criteria tab: ``Add Price`` adds a row on the page instead of storing a price 0.00 at once, the trash button of a price marks it ``Will be removed`` instead of deleting the selected prices at once, and ``Save`` stores all changes in one go; ``Cancel`` discards them. Saving checks every row and shows the errors at the rows; before, an invalid price was stored as 0. The buttons ``Update Prices`` and ``Delete Selected`` are gone."
 msgstr "Der Reiter Preise einer Versand- oder Zahlungsart wird wie ihr Reiter Kriterien mit der Speichern-Leiste gespeichert: ``Preis hinzufügen`` fügt eine Zeile auf der Seite hinzu, statt sofort einen Preis 0,00 zu speichern, der Papierkorb eines Preises markiert ihn mit ``Wird entfernt``, statt die ausgewählten Preise sofort zu löschen, und ``Speichern`` speichert alle Änderungen auf einmal; ``Abbrechen`` verwirft sie. Beim Speichern wird jede Zeile geprüft, und die Fehler stehen an den Zeilen; bisher wurde ein ungültiger Preis als 0 gespeichert. Die Schaltflächen ``Preise aktualisieren`` und ``Ausgewählte löschen`` gibt es nicht mehr."

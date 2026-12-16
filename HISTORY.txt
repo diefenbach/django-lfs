@@ -6,6 +6,15 @@ HISTORY
 
 Changed
 
+* The management follows one width rule on every page: single-column forms, rich text editors, upload areas, single
+  search fields and small edit tables are at most 48rem wide (before, the data of pages, static blocks, categories,
+  manufacturers, properties, the vouchers, the state of a review and the data of a variant ran over the whole
+  screen, up to 1800 pixels on a wide one), while lists, data tables and grids keep the full width. The list on the
+  left of a page is 22% of the window, at least 15rem and at most 22rem, instead of a quarter of it, and the content
+  takes the rest. A variant shows the value of its product as a grey line under the field (``Base product: …``)
+  instead of beside it, and the current image of a category or manufacturer stands above its upload field instead
+  of below the static blocks. The image library and a product's Images tab show more columns on screens from 1920
+  pixels instead of bigger cards. On a phone the dashboard and the shop's carousel tab no longer scroll sideways.
 * The Prices tab of a shipping or payment method is saved with the save pill, like its Criteria tab: ``Add Price``
   adds a row on the page instead of storing a price 0.00 at once, the trash button of a price marks it ``Will be
   removed`` instead of deleting the selected prices at once, and ``Save`` stores all changes in one go; ``Cancel``
