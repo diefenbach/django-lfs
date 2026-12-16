@@ -1,8 +1,9 @@
 """Without a fixed default variant ("Automatic" in the column Default of the Variants tab) the product page opens with
 the variant the category variant setting chooses, so the category page, the product page reached from anywhere (a
-category, the search, a search engine on the parent's URL) and the cart agree: ``Cheapest variant`` opens with the
-cheapest deliverable variant, ``Variant with the cheapest base price`` with the one with the cheapest base price,
-``Default variant`` and ``From prices`` with the first deliverable one. A fixed (active) default variant wins."""
+category, the search, a search engine on the parent's URL) and the cart agree: ``Variant with the cheapest price``
+opens with the cheapest deliverable variant, ``Variant with the cheapest base price`` with the one with the cheapest
+base price, ``Default variant`` and ``From prices`` with the first deliverable one. A fixed (active) default variant
+wins."""
 
 import re
 
@@ -95,8 +96,8 @@ def category_card(client) -> str:
     ],
 )
 def test_the_product_page_opens_with_the_variant_the_category_page_shows(client, fence, category_variant, shown):
-    """Bug: with "Cheapest variant" the category page showed (and linked) the cheapest variant, but the product's
-    own URL, as a search engine or the shop search reach it, opened with the first one at another price."""
+    """Bug: with "Variant with the cheapest price" the category page showed (and linked) the cheapest variant, but the
+    product's own URL, as a search engine or the shop search reach it, opened with the first one at another price."""
     set_category_variant(fence, category_variant)
 
     assert (category_card(client), product_page(client)) == (shown, shown)

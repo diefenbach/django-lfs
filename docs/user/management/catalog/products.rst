@@ -337,8 +337,9 @@ Default
     ``Category variant`` chooses, the one category pages show, whether a customer comes from a category, the search
     or a search engine; with ``Default variant`` and ``From prices`` that is the first active variant in the list
     that is deliverable, and the first active one if none is, so a sold-out first variant does not make the product
-    look not deliverable. Check a variant only for a reason, such as the most popular size: a default
-    variant you check is shown even when it is sold out. Only an active variant can be the default variant; the
+    look not deliverable. Check a variant only for a reason, such as the most popular size, and best together with
+    ``Default variant`` or ``From prices`` (see the table under ``Category variant``): a default variant you check is
+    shown even when it is sold out. Only an active variant can be the default variant; the
     radio of an inactive one is disabled, and unchecking ``Active`` of the default variant moves the choice back to
     ``Automatic``. The shop passes over a default variant that became inactive anyway (saved before, or by an
     import) as with ``Automatic``, and a warning below the variants says so.
@@ -349,7 +350,7 @@ Category variant
 
     ``Default variant``
         The default variant, with its name, image and price.
-    ``Cheapest variant``
+    ``Variant with the cheapest price``
         The variant with the lowest price, with its name, image and price.
     ``Variant with the cheapest base price``
         The variant with the lowest base price (for example per metre), with its name, image and price.
@@ -357,8 +358,39 @@ Category variant
         The name and image of the default variant and "from" the lowest price and the lowest base price of the
         variants. The two can come from different variants.
 
-    A default variant checked in the column ``Default`` is shown on the product page with every setting. With
-    ``Default variant`` and ``From prices`` a warning below the field says when the checked default variant is not
+    The select decides what category pages show; the column ``Default`` decides which variant the product page opens
+    with. With ``Automatic``, the normal case, the product page follows the select, so both pages show the same
+    variant. A variant checked in the column ``Default`` wins on the product page with every setting: with ``Variant
+    with the cheapest price`` or ``Variant with the cheapest base price`` category pages still show (and link to) the
+    cheapest variant, but the product page reached any other way (the search, a search engine, a direct link) opens
+    with the checked variant. If both pages should agree, check a default variant only together with ``Default
+    variant`` or ``From prices``.
+
+    .. list-table::
+       :header-rows: 1
+
+       * - Category variant
+         - Category page shows
+         - Product page opens with, ``Automatic``
+         - Product page opens with, a checked default variant
+       * - ``Default variant``
+         - the default variant
+         - the first deliverable variant (the same)
+         - the checked variant (the same)
+       * - ``Variant with the cheapest price``
+         - the cheapest variant
+         - the cheapest variant (the same)
+         - the checked variant
+       * - ``Variant with the cheapest base price``
+         - the variant with the cheapest base price
+         - the variant with the cheapest base price (the same)
+         - the checked variant
+       * - ``From prices``
+         - name and image of the default variant, "from" prices
+         - the first deliverable variant (the same)
+         - the checked variant (the same)
+
+    With ``Default variant`` and ``From prices`` a warning below the field says when the checked default variant is not
     deliverable: the shop then shows the product as not deliverable. Choose ``Automatic`` or another variant in the
     column ``Default``. The warning follows the saved settings. A new product starts with ``From prices``, so
     category pages show it "from" the cheapest price and base price of its variants; products added before keep
