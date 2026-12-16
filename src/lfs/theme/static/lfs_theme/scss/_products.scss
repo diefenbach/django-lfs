@@ -761,7 +761,8 @@
     }
   }
 
-  // Attachments: one row per file like the accessory list; the whole row opens the file.
+  // Attachments and the files of the static block: one row per file like the accessory list; the whole row opens the
+  // file. Below the title the description, then the type and size ("PDF · 1.2 MB").
   .attachment-list {
     border: 1px solid $theme-border;
     border-radius: 0.5rem;
@@ -806,6 +807,12 @@
 
     small {
       color: $theme-muted;
+    }
+
+    .attachment-meta {
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
   }
 
