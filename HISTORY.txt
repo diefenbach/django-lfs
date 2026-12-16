@@ -9,7 +9,8 @@ Added
 * ``ProductAttachment`` and ``File`` (the files of a static block) have the properties ``file_type`` (the upper-case
   extension of the file name, for instance ``PDF``) and ``file_size`` (the size in bytes, or ``None`` if the file is
   missing on the storage, logged as a warning), so a theme can show type and size without breaking the page for a
-  missing file.
+  missing file. ``file_name`` is the name of the stored file and ``display_title`` the title made readable
+  (``MW_Bauplan_2021.pdf`` gives ``MW Bauplan 2021``) by the new function ``lfs.catalog.models.readable_file_title``.
 
 Changed
 

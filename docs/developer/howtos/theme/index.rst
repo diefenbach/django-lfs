@@ -146,8 +146,18 @@ to as ``url`` and ``new_tab``: attachments link to their file and open in a new 
 ``lfs_file``, which sends them as a download. Below the title the row shows the description, if there is one, and
 the type and size of the file, for instance ``PDF · 1.2 MB``.
 
-Both ``lfs.catalog.models.ProductAttachment`` and ``lfs.catalog.models.File`` have the properties ``file_type`` and
-``file_size`` for this, so a theme can show them without Python of its own:
+Both ``lfs.catalog.models.ProductAttachment`` and ``lfs.catalog.models.File`` have these properties, so a theme can
+show them without Python of its own:
+
+``display_title``
+    The title made readable, without changing the stored title: a trailing extension is removed when it is the
+    extension of the stored file, underscores become spaces and repeated spaces collapse (``MW_Bauplan_2021.pdf``
+    gives ``MW Bauplan 2021``). If nothing is left, the file name made readable the same way. The rule is the
+    function ``lfs.catalog.models.readable_file_title(name, extension=None)``, which removes the name's own
+    extension when no ``extension`` is given.
+
+``file_name``
+    The name of the stored file without its folder, or ``""`` if there is no file.
 
 ``file_type``
     The upper-case extension of the file name without the dot (``"PDF"``, ``"JPG"``), or ``""`` if the name has
