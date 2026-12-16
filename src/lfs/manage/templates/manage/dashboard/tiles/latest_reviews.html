@@ -6,27 +6,29 @@
     <div class="card-body">
         {% if data.reviews %}
         {# Without the reviewer's name, e-mail and comment: the dashboard shows no customer data. #}
-        <table class="table table-sm table-hover mb-0">
-            <thead>
-                <tr>
-                    <th>{% translate "Created" context "manage" %}</th>
-                    <th>{% translate 'Product' context "manage" %}</th>
-                    <th>{% translate "Rating" context "manage" %}</th>
-                    <th class="ps-4">{% translate 'State' context "manage" %}</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for review in data.reviews %}
-                {# The link stretches over the whole row: a click anywhere in it opens the review. #}
-                <tr class="position-relative">
-                    <td class="text-nowrap"><a class="stretched-link text-reset text-decoration-none" href="{% url 'lfs_manage_review' review.review_id %}">{{ review.created|short_date }}</a></td>
-                    <td>{{ review.product|default:"–" }}</td>
-                    <td class="text-nowrap text-warning" title="{{ review.score|floatformat:'-1' }}">{% for star in "12345" %}<i class="bi bi-star{% if forloop.counter <= review.score %}-fill{% endif %}"></i>{% endfor %}<span class="visually-hidden">{{ review.score|floatformat:'-1' }}</span></td>
-                    <td class="ps-4">{% if review.active %}<span class="badge d-block bg-success-subtle text-success">{% translate 'Active' context "manage" %}</span>{% else %}<span class="badge d-block bg-warning-subtle text-warning-emphasis">{% translate 'To moderate' context "manage" %}</span>{% endif %}</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table class="table table-sm table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>{% translate "Created" context "manage" %}</th>
+                        <th>{% translate 'Product' context "manage" %}</th>
+                        <th>{% translate "Rating" context "manage" %}</th>
+                        <th class="ps-4">{% translate 'State' context "manage" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for review in data.reviews %}
+                    {# The link stretches over the whole row: a click anywhere in it opens the review. #}
+                    <tr class="position-relative">
+                        <td class="text-nowrap"><a class="stretched-link text-reset text-decoration-none" href="{% url 'lfs_manage_review' review.review_id %}">{{ review.created|short_date }}</a></td>
+                        <td>{{ review.product|default:"–" }}</td>
+                        <td class="text-nowrap text-warning" title="{{ review.score|floatformat:'-1' }}">{% for star in "12345" %}<i class="bi bi-star{% if forloop.counter <= review.score %}-fill{% endif %}"></i>{% endfor %}<span class="visually-hidden">{{ review.score|floatformat:'-1' }}</span></td>
+                        <td class="ps-4">{% if review.active %}<span class="badge d-block bg-success-subtle text-success">{% translate 'Active' context "manage" %}</span>{% else %}<span class="badge d-block bg-warning-subtle text-warning-emphasis">{% translate 'To moderate' context "manage" %}</span>{% endif %}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
         {% else %}
         <p class="text-muted mb-0">{% translate 'No reviews yet.' context "manage" %}</p>
         {% endif %}

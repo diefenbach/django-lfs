@@ -10,6 +10,16 @@ changes is in the :doc:`release_notes`.
 Upgrading from 1.18.5 to 1.18.6
 ===============================
 
+#. The management has one width rule (see :ref:`api_manage_widths`). A theme or add-on that overrides a management
+   page with a list on the left should use ``col-12 lfs-sidebar`` on its ``<aside>`` and ``col-12 col-md`` on its
+   ``<main>`` instead of ``col-md-3`` and ``col-md-9``; with the old classes the page keeps the old widths. One that
+   overrides the Data tab of a page, static block, category, manufacturer, property or product
+   (``manage/pages/tabs/_data.html``, ``manage/static_blocks/tabs/_data.html``,
+   ``manage/categories/tabs/_data.html``, ``manage/manufacturers/tabs/_data.html``,
+   ``manage/properties/property.html``, ``manage/products/tabs/_data.html``), the vouchers
+   (``manage/voucher/tabs/_vouchers.html``), a review (``manage/reviews/tabs/_data.html``) or the snippet
+   ``manage/snippets/form_field.html`` should add the class ``lfs-form-width`` to its form, and show a variant's
+   inherited value with ``manage/snippets/inherited_value.html`` under the field. Nothing changes in the shop.
 #. Deleting a category with sub categories in the management interface moves them up one level by default, under
    the parent of the deleted category; before, they always moved to the top level. The delete dialog now asks
    whether to move them or to delete them as well. Nothing changes for categories without sub categories.

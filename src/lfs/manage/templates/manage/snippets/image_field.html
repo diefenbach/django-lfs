@@ -1,0 +1,22 @@
+{% load i18n crispy_forms_tags %}
+{% comment %}
+The image field of a form in the stack of fields (the category's and the manufacturer's Data tab): the current image
+with the checkbox to delete it above the upload field, both as wide as the other fields.
+
+Parameters: field (the form's image field), image (the stored image, may be empty) and alt (the image's alt text).
+{% endcomment %}
+{% if image %}
+    <div class="mb-3">
+        <label class="form-label">{% translate "Current image" context "manage" %}</label>
+        <div>
+            <img src="{{ image.url }}" alt="{{ alt }}" class="img-thumbnail" style="max-width: 200px;">
+            <div class="form-check mt-2">
+                <input class="form-check-input" type="checkbox" name="delete_image" id="delete_image">
+                <label class="form-check-label" for="delete_image">
+                    {% translate "Delete image" context "manage" %}
+                </label>
+            </div>
+        </div>
+    </div>
+{% endif %}
+{{ field|as_crispy_field }}

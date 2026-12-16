@@ -8,7 +8,7 @@
 {% block content %}
     <div class="lfs-properties">
         <div class="row">
-            <aside class="col-12 col-md-3 bg-body border-end p-4 pt-3 scrollable-content">
+            <aside class="col-12 lfs-sidebar bg-body border-end p-4 pt-3 scrollable-content">
                 <div class="padding-bottom-100">
                     <div class="mb-3 fw-semibold">{% translate "Properties" context "manage" %}</div>
                     {# Search and filter go into the query string, so the links of the list and the tabs keep them. #}
@@ -84,7 +84,7 @@
                 </div>
             </aside>
 
-            <main class="col-12 col-md-9 p-4 pt-3 scrollable-content">
+            <main class="col-12 col-md p-4 pt-3 scrollable-content">
                 <div class="padding-bottom-100">
                     {% include "manage/_back_to_product.html" %}
                     {% url 'lfs_manage_property' property.id as header_property_url %}
@@ -119,7 +119,7 @@
                                 id="data-content" 
                                 role="tabpanel" 
                                 aria-labelledby="data-tab">
-                            <form method="post" id="property-form">
+                            <form method="post" id="property-form" class="lfs-form-width">
                                 {% csrf_token %}
                                 {{ form.name|as_crispy_field }}
                                 {{ form.title|as_crispy_field }}

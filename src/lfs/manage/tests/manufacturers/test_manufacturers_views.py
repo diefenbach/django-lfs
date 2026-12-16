@@ -90,6 +90,17 @@ class TestManufacturer:
         assert not Manufacturer.objects.get(pk=acme.pk).image
         assert not os.path.exists(path)
 
+    def test_shows_the_current_image_with_its_delete_box_above_the_upload_field(self, manager, acme):
+        url = reverse("lfs_manage_manufacturer", kwargs={"id": acme.id})
+        manager.post(url, {"name": "Acme", "slug": "acme", "image": png()})
+
+        html = manager.get(url).content.decode()
+
+        image = html.index(f'src="{Manufacturer.objects.get(pk=acme.pk).image.url}"')
+        assert (
+            html.index('id="id_description"') < image < html.index('name="delete_image"') < html.index('id="id_image"')
+        )
+
     def test_saves_the_seo_data(self, manager, acme):
         url = reverse("lfs_manage_manufacturer_seo", kwargs={"id": acme.id})
 

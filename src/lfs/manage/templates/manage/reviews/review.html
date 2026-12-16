@@ -8,7 +8,7 @@
 {% block content %}
     <div class="lfs-reviews">
         <div class="row">
-            <aside class="scrollable-content col-12 col-md-3 bg-body border-end p-4 pt-3">
+            <aside class="scrollable-content col-12 lfs-sidebar bg-body border-end p-4 pt-3">
                 <div class="mb-3 fw-semibold">{% translate "Reviews" context "manage" %} {% include "manage/snippets/list_count.html" with count=reviews_page.paginator.count %}</div>
                 
                 <!-- Filter Form in Sidebar -->
@@ -57,7 +57,7 @@
                 </div>
             </aside>
 
-            <main class="col-12 col-md-9 p-4 pt-3 scrollable-content">
+            <main class="col-12 col-md p-4 pt-3 scrollable-content">
                 {% url 'lfs_manage_reviews' as header_reviews_url %}
                 {% translate "Reviews" context "manage" as header_section %}
                 {% url 'lfs_manage_delete_review_confirm' review.id as header_delete_url %}
