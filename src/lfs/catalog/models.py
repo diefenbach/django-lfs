@@ -1778,7 +1778,9 @@ class Product(models.Model):
         the product view.
 
         This is either the selected variant or the first of ``_variants_to_show``: the first active variant that is
-        deliverable, or the first active one if none is. If the product has no active variants it is None.
+        deliverable, or the first active one if none is. If the product has no active variants it is None. A selected
+        variant that is inactive is passed over like no selection, as it cannot be bought; one that is active but not
+        deliverable is kept.
 
         The result is cached; saving a product clears the cache (``lfs.caching.listeners``), so the default follows
         when an order or a manager changes a variant's stock.
@@ -1789,7 +1791,7 @@ class Product(models.Model):
         if default_variant is not None:
             return default_variant
 
-        if self.default_variant is not None:
+        if self.default_variant is not None and self.default_variant.active:
             default_variant = self.default_variant
         elif self.is_product_with_variants():
             variants = self._variants_to_show()

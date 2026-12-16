@@ -7,6 +7,7 @@ import re
 import pytest
 from django.urls import reverse
 
+from lfs.cart.models import CartItem
 from lfs.catalog.models import Category, Product
 from lfs.catalog.settings import PRODUCT_WITH_VARIANTS, VARIANT
 
@@ -94,3 +95,45 @@ def test_the_shown_variant_follows_the_stock_after_it_was_cached(client, fence):
 
     assert shown_in_category(client) == "medium"
     assert shown_on_product_page(client) == ("/product/medium/", True)
+
+
+def deactivate(slug: str, active: bool = False) -> None:
+    """Deactivates (or with ``active`` activates) the variant and saves it, as the management does."""
+    variant = Product.objects.get(slug=slug)
+    variant.active = active
+    variant.save()
+
+
+def test_an_inactive_default_variant_is_replaced_by_the_first_deliverable_active_one(client, fence):
+    """Bug: the shop preselected an inactive default variant on the product page and showed its price, though it
+    cannot be bought."""
+    fence.default_variant = Product.objects.get(slug="short")
+    fence.save()
+    deactivate("short")
+
+    assert shown_in_category(client) == "medium"
+    assert shown_on_product_page(client) == ("/product/medium/", True)
+
+
+def test_the_parent_of_an_inactive_default_variant_can_be_added_to_the_cart(client, fence):
+    """Bug: adding the parent put its inactive default variant forward, which add_to_cart refused with 404."""
+    fence.default_variant = Product.objects.get(slug="short")
+    fence.save()
+    deactivate("short")
+
+    client.post(reverse("lfs_add_to_cart"), {"action": "add-to-cart", "product_id": fence.id, "quantity": 1})
+
+    assert [item.product.slug for item in CartItem.objects.all()] == ["medium"]
+
+
+def test_the_shown_variant_follows_activating_and_deactivating_the_default_variant_after_it_was_cached(client, fence):
+    """The default variant is cached; (de)activating the chosen one must not leave the cached choice shown."""
+    fence.default_variant = Product.objects.get(slug="long")
+    fence.save()
+    assert shown_on_product_page(client) == ("/product/long/", True)
+
+    deactivate("long")
+    assert shown_on_product_page(client) == ("/product/short/", True)
+
+    deactivate("long", active=True)
+    assert shown_on_product_page(client) == ("/product/long/", True)
