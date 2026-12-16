@@ -2073,7 +2073,7 @@ msgstr "Artikelnummer"
 #: manage/products/forms.py:62
 msgctxt "manage"
 msgid "All product types"
-msgstr "Alle Produkttypen"
+msgstr "Alle Produktarten"
 
 #: manage/products/forms.py:64
 msgctxt "manage"
@@ -7235,7 +7235,7 @@ msgstr "Alle Preiskalkulatoren"
 
 #: other_translations.py:9
 msgid "All Producttypes"
-msgstr "Alle Produkttypen"
+msgstr "Alle Produktarten"
 
 #: other_translations.py:10
 msgid "Street / No"
