@@ -45,10 +45,10 @@ Enter Shop Preferences
 
 #. Enter the ``Shop owner``. This is the full name of the shop owner.
 
-#. Enter the ``From e-mail address``. This address is the sender of all e-mails the shop sends, e.g. the order
+#. Enter the ``Sender email``. This address is the sender of all e-mails the shop sends, e.g. the order
    confirmation for the customer.
 
-#. Enter the ``Notification email addresses``. All notifications go to these addresses, for example when an order
+#. Enter the ``Notification emails``. All notifications go to these addresses, for example when an order
    has been submitted.
 
 #. Click ``Save Shop Data``.

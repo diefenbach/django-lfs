@@ -265,7 +265,7 @@ msgstr ""
 " verwirft sie."
 
 msgid "Meta title"
-msgstr "Meta Title"
+msgstr "Meta-Titel"
 
 msgid ""
 "Displayed in the title tag of the manufacturer's page, up to 100 "
@@ -277,13 +277,13 @@ msgstr ""
 " er leer, zeigt der Shop den Namen des Herstellers."
 
 msgid "Meta description"
-msgstr "Meta Description"
+msgstr "Meta-Beschreibung"
 
 msgid "Displayed in the meta description tag of the manufacturer's page."
 msgstr "Wird im Meta-Description-Tag der Seite des Herstellers angezeigt."
 
 msgid "Meta keywords"
-msgstr "Meta Keywords"
+msgstr "Meta-Keywords"
 
 msgid "Displayed in the meta keywords tag of the manufacturer's page."
 msgstr "Wird im Meta-Keywords-Tag der Seite des Herstellers angezeigt."
@@ -301,8 +301,8 @@ msgid ""
 "The short description of the manufacturer (only in meta keywords and meta"
 " description)."
 msgstr ""
-"Die Kurzbeschreibung des Herstellers (nur in Meta Keywords und Meta "
-"Description)."
+"Die Kurzbeschreibung des Herstellers (nur in Meta-Keywords und Meta-"
+"Beschreibung)."
 
 msgid "Portlets tab"
 msgstr "Tab Portlets"

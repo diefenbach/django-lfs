@@ -36,8 +36,8 @@ Add the property group
 Add the product
 ===============
 
-#. Go to ``Catalog / Products`` and click ``Add product``. Select the ``Subtype`` ``Configurable product``, enter
-   the ``Name`` ``Linen cushion`` and the ``Slug``, and click ``Add product``. The subtype cannot be changed later.
+#. Go to ``Catalog / Products`` and click ``Add product``. Select the ``Product type`` ``Configurable product``, enter
+   the ``Name`` ``Linen cushion`` and the ``Slug``, and click ``Add product``. The product type cannot be changed later.
 
 #. On the ``Data`` tab enter the price of the smallest size (``24.90``), select the ``Tax``, check ``Active``, and
    click ``Save`` at the bottom of the screen.

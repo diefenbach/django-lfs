@@ -46,7 +46,7 @@ msgid "Products whose SKU contains the entered text."
 msgstr "Produkte, deren Artikelnummer den eingegebenen Text enthält."
 
 msgid "Product type"
-msgstr "Produkttyp"
+msgstr "Produktart"
 
 msgid "``Standard``, ``Product with variants`` or ``Configurable product``."
 msgstr "``Standard``, ``Produkt mit Varianten`` oder ``Konfigurierbares Produkt``."

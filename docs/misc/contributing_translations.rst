@@ -41,8 +41,11 @@ The texts of the management interface have the context ``manage``: ``{% translat
 templates, ``pgettext("manage", "…")`` or ``pgettext_lazy("manage", "…")`` in Python. In the catalog they are entries
 with ``msgctxt "manage"``. Apps installed before ``lfs.core``, such as the theme or Django's admin, have catalogs of
 their own and would otherwise win for the same English text, so a new text of the management needs the context too;
-a test checks that the management's templates use it. Texts of the shop have no context, so a theme can translate
-them its own way.
+a test checks that the management's templates use it. The same holds for the labels and help texts of the
+management's forms and the error for a slug that is already taken: the forms set them with the context
+(``Meta.labels``, ``Meta.help_texts``, ``Meta.error_messages``) instead of taking the model's ``verbose_name``, and a
+test checks every form of the management. Texts of the shop have no context, so a theme can translate them its own
+way.
 
 For the default theme, run ``makemessages`` and ``compilemessages`` in ``src/lfs/theme``; its catalog is in the
 usual place, so no link is needed.

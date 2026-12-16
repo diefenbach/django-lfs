@@ -132,6 +132,15 @@ Upgrading from 1.18.5 to 1.18.6
    product``, ``Delete static block``, ``Start date``, ``Topsellers``), and the portlet types are called ``Average
    rating``, ``Delivery time``, ``Recent products``, ``Related products``, ``Topsellers`` and ``For sale``. Update
    own translations and tests that look for them.
+#. The forms of the management set their labels, help texts and the error for a slug that is already taken
+   themselves, with the context ``manage``, instead of taking them from the models; the models are unchanged. A
+   project that translates a model's field in its own catalog (``verbose_name``) no longer changes the management
+   that way; translate the management's text with ``msgctxt "manage"`` instead. An add-on whose management forms
+   should not follow the theme should do the same (``Meta.labels`` with ``pgettext_lazy("manage", …)``). Some labels
+   changed: ``Product type`` (before ``Subtype`` and ``Type``), ``Manufacturer SKU``, ``Sender email``,
+   ``Notification emails``, ``Confirm terms and conditions``, ``Amount per packing unit``, ``Active packing unit``,
+   ``Last order number``, and in German ``Meta-Titel``, ``Meta-Beschreibung`` and ``Meta-Keywords``; update tests
+   that look for them and tell your shop managers.
 
 Upgrading from 1.18.4 to 1.18.5
 ===============================

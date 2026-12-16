@@ -374,7 +374,7 @@ msgid "This tab is used to optimize the category page for search engines."
 msgstr "In diesem Tab optimieren Sie die Kategorieseite für Suchmaschinen."
 
 msgid "Meta title"
-msgstr "Meta Title"
+msgstr "Meta-Titel"
 
 msgid ""
 "Displayed in the title tag of the category page, up to 100 characters. "
@@ -386,13 +386,13 @@ msgstr ""
 "zeigt der Shop den Namen der Kategorie."
 
 msgid "Meta description"
-msgstr "Meta Description"
+msgstr "Meta-Beschreibung"
 
 msgid "Displayed in the meta description tag of the category page."
 msgstr "Wird im Meta-Description-Tag der Kategorieseite angezeigt."
 
 msgid "Meta keywords"
-msgstr "Meta Keywords"
+msgstr "Meta-Keywords"
 
 msgid "Displayed in the meta keywords tag of the category page."
 msgstr "Wird im Meta-Keywords-Tag der Kategorieseite angezeigt."
@@ -413,8 +413,8 @@ msgid ""
 "The short description of the category (only in meta keywords and meta "
 "description)."
 msgstr ""
-"Die Kurzbeschreibung der Kategorie (nur in Meta Keywords und Meta "
-"Description)."
+"Die Kurzbeschreibung der Kategorie (nur in Meta-Keywords und Meta-"
+"Beschreibung)."
 
 msgid "Portlets tab"
 msgstr "Tab Portlets"

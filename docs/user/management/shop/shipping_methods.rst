@@ -64,7 +64,7 @@ Price
 Delivery time
     The delivery time of the shipping method, see :doc:`delivery_times`.
 
-Price Calculator
+Price calculator
     Whether the price includes the tax (``Price includes tax``) or excludes it (``Price excludes tax``).
 
 As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the

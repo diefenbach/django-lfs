@@ -68,7 +68,7 @@ Unit
     The unit of the property, e.g. ``cm`` or ``kg``. It is displayed after the value; LFS does not calculate with
     it.
 
-For Variants
+For variants
     If checked, the property can be used to create variants. Only select fields can be used for variants.
 
 Google attribute
