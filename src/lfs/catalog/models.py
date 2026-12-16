@@ -717,10 +717,13 @@ class Product(models.Model):
     default_variant = models.ForeignKey(
         "self", models.SET_NULL, verbose_name=_("Default variant"), blank=True, null=True
     )
+    # New products show "from" the cheapest price and base price of their variants on category pages; existing ones
+    # keep theirs (None is treated as CATEGORY_VARIANT_DEFAULT).
     category_variant = models.SmallIntegerField(
         _("Category variant"),
         blank=True,
         null=True,
+        default=CATEGORY_VARIANT_CHEAPEST_PRICES,
     )
 
     variants_display_type = models.IntegerField(
