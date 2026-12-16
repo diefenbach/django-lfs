@@ -141,17 +141,17 @@ Changed
 * New products start with the category variant ``Cheapest prices``: category pages show a product with variants
   "from" its cheapest price and base price. Existing products keep their setting.
 * Without a fixed default variant (``Automatic`` in the column ``Default`` of the Variants tab) the product page opens
-  with the variant the ``Category variant`` chooses: with ``Cheapest variant`` the cheapest deliverable variant, with
-  ``Variant with the cheapest base price`` the one with the cheapest base price, so a customer coming from a category,
-  the search or a search engine sees the variant and price the category page shows, and the cart, the sorting by
-  price and the tracking take that variant too. Before, the product page always opened with the first deliverable
-  variant. ``Default variant`` and ``From prices`` keep it; a default variant checked in the column ``Default`` still
-  wins.
+  with the variant the ``Category variant`` chooses: with ``Variant with the cheapest price`` the cheapest deliverable
+  variant, with ``Variant with the cheapest base price`` the one with the cheapest base price, so a customer coming
+  from a category, the search or a search engine sees the variant and price the category page shows, and the cart,
+  the sorting by price and the tracking take that variant too. Before, the product page always opened with the first
+  deliverable variant. ``Default variant`` and ``From prices`` keep it; a default variant checked in the column
+  ``Default`` still wins.
 * The settings of the ``Category variant`` are named for what they show: ``Default variant`` (before ``Default``),
-  ``Cheapest variant`` (``Cheapest price``), ``Variant with the cheapest base price`` (``Cheapest base price``) and
-  ``From prices`` (``Cheapest prices``); a help text below the field says what it decides. The single variants are
-  no longer offered (migration ``catalog.0028`` sets ``Default variant`` where one was chosen); check the variant in
-  the column ``Default`` instead.
+  ``Variant with the cheapest price`` (``Cheapest price``), ``Variant with the cheapest base price`` (``Cheapest base
+  price``) and ``From prices`` (``Cheapest prices``); a help text below the field says what it decides. The single
+  variants are no longer offered (migration ``catalog.0028`` sets ``Default variant`` where one was chosen); check the
+  variant in the column ``Default`` instead.
 * The labels and help texts of the management's forms, its portlets included, have the translation context
   ``manage`` like its other texts, so the theme or Django's admin no longer changes their wording; before, they came
   from the models. Some follow the glossary and sentence case now: ``Product type`` (before ``Subtype`` and

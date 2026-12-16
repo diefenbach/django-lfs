@@ -59,10 +59,10 @@ Upgrading from 1.18.5 to 1.18.6
    ``LFS_CRITERIA`` itself keeps its own labels and should do the same. Tell your shop managers about the German
    terms: ``Versandart``, ``Zahlungsart``, ``Produktsteuer``, ``Kundensteuer``, ``Shop-Einstellungen``,
    ``Werkzeuge`` and ``Gutscheingruppen``.
-#. Products whose category variant is ``Cheapest variant`` (before ``Cheapest price``) or ``Variant with the
-   cheapest base price`` (before ``Cheapest base price``) and that have no default variant checked (``Automatic``)
-   now open with that variant on the product page, from everywhere: categories, the search, search engines and
-   links to the product's own URL. Adding the product to the cart and sorting by price take that variant too. Check
+#. Products whose category variant is ``Variant with the cheapest price`` (before ``Cheapest price``) or ``Variant
+   with the cheapest base price`` (before ``Cheapest base price``) and that have no default variant checked
+   (``Automatic``) now open with that variant on the product page, from everywhere: categories, the search, search
+   engines and links to the product's own URL. Adding the product to the cart and sorting by price take that variant too. Check
    a variant in the column ``Default`` where the product page should keep opening with another one.
 #. The Variants tab no longer offers single variants as category variant; migration ``catalog.0028`` sets
    ``Default variant`` on every product that had one, whether the variant is active, inactive or gone (an inactive
