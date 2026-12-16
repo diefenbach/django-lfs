@@ -286,7 +286,7 @@ class ProductVariantCreateForm(ModelForm):
 class CategoryVariantForm(ModelForm):
     """Form to choose which variant of a product category pages show (and, without a fixed default variant, which
     one the product page opens with): one of ``CATEGORY_VARIANT_CHOICES``. Any other value, such as the id of a
-    single variant (offered before 1.18.6), is invalid."""
+    single variant (offered before 1.19.0), is invalid."""
 
     category_variant = forms.TypedChoiceField(
         label=LABELS["category_variant"],

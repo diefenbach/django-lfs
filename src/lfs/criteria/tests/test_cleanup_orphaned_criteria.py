@@ -1,5 +1,5 @@
 """The command cleanup_orphaned_criteria deletes the criteria whose owner (shipping or payment method, their prices,
-discount, customer tax) is gone, as deleting an owner left them behind before LFS 1.18.6, and leaves the criteria of
+discount, customer tax) is gone, as deleting an owner left them behind before LFS 1.19.0, and leaves the criteria of
 every living owner alone."""
 
 import io
@@ -37,7 +37,7 @@ def _criterion(owner: Model, value: int) -> Criterion:
 
 
 def _remove(owner: Model) -> None:
-    """Delete ``owner`` without its criteria, as deleting it did before LFS 1.18.6."""
+    """Delete ``owner`` without its criteria, as deleting it did before LFS 1.19.0."""
     type(owner).objects.filter(pk=owner.pk)._raw_delete(using="default")
 
 

@@ -1,5 +1,5 @@
 """Deletes the variants whose parent product is gone. Deleting a product left its variants behind without a parent
-before LFS 1.18.6; now its variants are deleted with it, so the command is run once after upgrading."""
+before LFS 1.19.0; now its variants are deleted with it, so the command is run once after upgrading."""
 
 from typing import Any
 

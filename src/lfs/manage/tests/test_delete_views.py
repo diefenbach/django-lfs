@@ -191,7 +191,7 @@ CRITERIA_OWNERS: dict[str, Callable[[], Model]] = {
 @pytest.mark.parametrize("name", CRITERIA_OWNERS)
 def test_deleting_an_owner_of_criteria_deletes_its_criteria_and_keeps_those_of_the_others(manager, shop, name: str):
     """Catches criteria left in the database without their owner, as deleting a shipping or payment method, a discount
-    or a customer tax did before LFS 1.18.6."""
+    or a customer tax did before LFS 1.19.0."""
     deleted, kept = CRITERIA_OWNERS[name](), CRITERIA_OWNERS[name]()
     CartPriceCriterion.objects.create(content=deleted, operator=CartPriceCriterion.GREATER_THAN, value=50)
     CartPriceCriterion.objects.create(content=kept, operator=CartPriceCriterion.GREATER_THAN, value=80)

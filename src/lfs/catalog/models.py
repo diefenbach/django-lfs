@@ -1840,7 +1840,7 @@ class Product(models.Model):
 
         This is the cheapest variant (``Variant with the cheapest price``), the one with the cheapest base price
         (``Variant with the cheapest base price``), or else the default variant (``get_default_variant``). Any other
-        stored value, such as the id of a single variant (a setting before 1.18.6), counts as ``Default variant``.
+        stored value, such as the id of a single variant (a setting before 1.19.0), counts as ``Default variant``.
         ``request`` is not used: the variant does not depend on the visitor, so that cached pages show every visitor
         the same one.
         """
