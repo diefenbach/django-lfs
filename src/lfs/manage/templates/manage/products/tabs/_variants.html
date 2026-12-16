@@ -56,6 +56,7 @@ of "Add variants" belong to the empty form #add-variants-form, so they are not p
         </section>
 
         <div class="table-responsive border rounded p-3 mb-4">
+            <p class="form-text mt-0" id="variants-help">{% translate "Leave “Default” on “Automatic”: the product page then preselects the first deliverable variant. Choose a variant only for a reason, such as the most popular size; it stays the default even when it is not deliverable. The checkboxes before SKU, Name and Price use the variant’s own value; unchecked, the parent product’s is used." context "manage" %}</p>
             <table class="table table-sm align-middle mb-0">
                 <thead>
                     <tr>
@@ -67,18 +68,24 @@ of "Add variants" belong to the empty form #add-variants-form, so they are not p
                         </th>
                         <th style="width:10rem;">Slug</th>
                         <th style="width:14rem;">
-                            <input type="checkbox" class="form-check-input select-all-sku" />
+                            <input type="checkbox" class="form-check-input select-all-sku"
+                                   title="{% translate 'Use own SKU (otherwise the parent product’s) for all variants' context "manage" %}"
+                                   aria-label="{% translate 'Use own SKU (otherwise the parent product’s) for all variants' context "manage" %}" />
                             SKU
                         </th>
                         <th>
-                            <input type="checkbox" class="form-check-input select-all-name" />
+                            <input type="checkbox" class="form-check-input select-all-name"
+                                   title="{% translate 'Use own name (otherwise the parent product’s) for all variants' context "manage" %}"
+                                   aria-label="{% translate 'Use own name (otherwise the parent product’s) for all variants' context "manage" %}" />
                             {% translate "Name" context "manage" %}
                         </th>
                         {% for prop_dict in all_properties %}
-                            <th>{% if prop_dict.property_group %}[{{ prop_dict.property_group.name }}]{% endif %} {{ prop_dict.property.name }}</th>
+                            <th{% if prop_dict.property_group %} title="{% blocktranslate context "manage" with name=prop_dict.property_group.name %}Property group: {{ name }}{% endblocktranslate %}"{% endif %}>{{ prop_dict.property.name }}</th>
                         {% endfor %}
                         <th style="width:8rem;">
-                            <input type="checkbox" class="form-check-input select-all-price" />
+                            <input type="checkbox" class="form-check-input select-all-price"
+                                   title="{% translate 'Use own price (otherwise the parent product’s) for all variants' context "manage" %}"
+                                   aria-label="{% translate 'Use own price (otherwise the parent product’s) for all variants' context "manage" %}" />
                             {% translate "Price" context "manage" %}
                         </th>
                         <th style="width:6rem;">{% translate "Default" context "manage" %}</th>
@@ -86,12 +93,12 @@ of "Add variants" belong to the empty form #add-variants-form, so they are not p
                     </tr>
                 </thead>
                 {% if variants %}
-                    {% comment %}Not sortable: "None" in the column Default removes the chosen default variant. The label spans
+                    {% comment %}Not sortable: "Automatic" in the column Default removes the chosen default variant. The label spans
                     the columns before Default (variant_columns counts one column more than the rows have).{% endcomment %}
                     <tbody>
                         <tr>
                             <td colspan="{{ variant_columns|add:-3 }}" class="text-end text-muted">
-                                <label for="default-variant-none">{% translate "None (first deliverable variant)" context "manage" %}</label>
+                                <label for="default-variant-none" title="{% translate "First deliverable variant" context "manage" %}">{% translate "Automatic" context "manage" %}</label>
                             </td>
                             <td class="text-center"><input type="radio" class="form-check-input" id="default-variant-none" name="default_variant" value="" {% if not default_variant_id %}checked{% endif %}></td>
                             <td></td>
@@ -106,6 +113,12 @@ of "Add variants" belong to the empty form #add-variants-form, so they are not p
                     {% endfor %}
                 </tbody>
             </table>
+            {% if inactive_default_variant %}
+                <div class="alert alert-warning mt-3 mb-0">
+                    <i class="bi bi-exclamation-triangle me-2" aria-hidden="true"></i>
+                    {% blocktranslate context "manage" with name=inactive_default_variant.get_name|default:inactive_default_variant.slug %}The default variant “{{ name }}” is inactive, so the shop shows the first deliverable variant instead, as with “Automatic”. Choose “Automatic” or an active variant in the column “Default”.{% endblocktranslate %}
+                </div>
+            {% endif %}
         </div>
 
         <div class="row g-4">
@@ -115,7 +128,7 @@ of "Add variants" belong to the empty form #add-variants-form, so they are not p
                 {% if undeliverable_default_variant %}
                     <div class="alert alert-warning mt-2 mb-0">
                         <i class="bi bi-exclamation-triangle me-2" aria-hidden="true"></i>
-                        {% blocktranslate context "manage" with name=undeliverable_default_variant.get_name|default:undeliverable_default_variant.slug %}The default variant “{{ name }}” is not deliverable, so category pages and the product page show the product as not deliverable. Choose “None (first deliverable variant)” or another variant in the column “Default”.{% endblocktranslate %}
+                        {% blocktranslate context "manage" with name=undeliverable_default_variant.get_name|default:undeliverable_default_variant.slug %}The default variant “{{ name }}” is not deliverable, so category pages and the product page show the product as not deliverable. Choose “Automatic” or another variant in the column “Default”.{% endblocktranslate %}
                     </div>
                 {% endif %}
             </div>

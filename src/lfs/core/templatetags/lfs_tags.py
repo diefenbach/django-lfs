@@ -419,7 +419,9 @@ class CategoryProductPricesGrossNode(Node):
         # A price that excludes tax is shown net, as the product page and the "exc. VAT" below it say (#194).
         kind = "gross" if product.price_includes_tax(request) else "net"
 
-        if parent.category_variant == CATEGORY_VARIANT_CHEAPEST_PRICES:
+        # Only a product with variants has cheapest prices; one without keeps its own (new products start with
+        # "Cheapest prices", and a product switched to standard keeps its setting).
+        if parent.category_variant == CATEGORY_VARIANT_CHEAPEST_PRICES and parent.is_product_with_variants():
             if product.get_for_sale():
                 info = parent.get_cheapest_price(request, f"standard_price_{kind}")
                 context["standard_price"] = info["price"]

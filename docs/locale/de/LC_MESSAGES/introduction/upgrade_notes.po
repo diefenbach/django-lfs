@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-lfs 1.11\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 22:25+0100\n"
+"POT-Creation-Date: 2026-12-16 02:41+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: django-lfs\n"
 "Language: de\n"
@@ -102,6 +102,12 @@ msgstr ""
 "Produkte ist ``Filter by name``, und der Titel beim Hinzufügen einer "
 "Unterkategorie ist ``Add subcategory to “…”``. Passen Sie eigene "
 "Übersetzungen und Tests an, die danach suchen."
+
+msgid "A default variant that is inactive is passed over by the shop, which shows the first deliverable active variant instead, as without a default variant; before, the product page preselected the inactive variant and showed its price, though it could not be put into the cart. The Variants tab of a product no longer saves an inactive variant as default variant and warns about one saved before; choose ``Automatic`` (before ``None (first deliverable variant)``) or an active variant there. Code that reads ``Product.default_variant`` directly instead of ``get_default_variant()`` should check ``active`` itself."
+msgstr "Eine inaktive Standardvariante übergeht der Shop und zeigt stattdessen die erste lieferbare aktive Variante, wie ohne Standardvariante; vorher wählte die Produktseite die inaktive Variante vor und zeigte ihren Preis, obwohl sie sich nicht in den Warenkorb legen ließ. Der Tab Varianten eines Produkts speichert keine inaktive Variante mehr als Standardvariante und weist auf eine früher gespeicherte hin; wählen Sie dort ``Automatisch`` (vorher ``Keine (erste lieferbare Variante)``) oder eine aktive Variante. Code, der ``Product.default_variant`` direkt liest statt ``get_default_variant()``, sollte ``active`` selbst prüfen."
+
+msgid "New products start with the category variant ``Cheapest prices`` (migration ``catalog.0027`` changes only the model default, no stored values), so category pages show a product with variants \"from\" its cheapest price and base price. Existing products keep their setting; set ``Cheapest prices`` on the Variants tab of older products where you want the same. Code and tests that create a product and expect the default variant on category pages should set ``category_variant`` explicitly."
+msgstr "Neue Produkte beginnen mit der Kategorievariante ``Günstigste Preise`` (Migration ``catalog.0027`` ändert nur den Default des Modells, keine gespeicherten Werte), sodass Kategorieseiten ein Produkt mit Varianten \"ab\" seinem günstigsten Preis und Grundpreis zeigen. Bestehende Produkte behalten ihre Einstellung; setzen Sie ``Günstigste Preise`` im Tab Varianten älterer Produkte, wo Sie dasselbe möchten. Code und Tests, die ein Produkt anlegen und auf Kategorieseiten die Standardvariante erwarten, sollten ``category_variant`` ausdrücklich setzen."
 
 msgid "Upgrading from 1.18.4 to 1.18.5"
 msgstr "Upgrade von 1.18.4 auf 1.18.5"
@@ -633,3 +639,4 @@ msgstr "Von 0.9 auf 0.10 und höher: LFS verwendet die Migrationen von Django; s
 
 msgid "From 0.5–0.8: upgrade to 0.9 first with its command ``lfs_migrate``, then continue as above."
 msgstr "Von 0.5–0.8: Aktualisieren Sie zuerst auf 0.9 mit dessen Befehl ``lfs_migrate`` und machen Sie dann wie oben weiter."
+
