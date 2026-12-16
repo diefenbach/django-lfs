@@ -1,12 +1,12 @@
 {% load i18n %}
 {# One download row on the product page: a product attachment or a file of the static block (download). #}
-{# url is where the row links to; new_tab opens it in a new tab. Type and size come from the file; a file missing #}
-{# on the storage has no size. #}
+{# Shows the readable title (display_title), never the file name. url is where the row links to; new_tab opens it #}
+{# in a new tab. Type and size come from the file; a file missing on the storage has no size. #}
 {% with file_type=download.file_type file_size=download.file_size %}
     <a class="attachment-row" href="{{ url }}"{% if new_tab %} target="_blank" rel="noopener"{% endif %}>
         <i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i>
         <span class="attachment-text">
-            <span class="attachment-title">{{ download.title }}</span>
+            <span class="attachment-title">{{ download.display_title }}</span>
             {% if download.description %}<small>{{ download.description }}</small>{% endif %}
             {% if file_type or file_size is not None %}
                 <small class="attachment-meta">{{ file_type }}{% if file_type and file_size is not None %} · {% endif %}{% if file_size is not None %}{{ file_size|filesizeformat }}{% endif %}</small>

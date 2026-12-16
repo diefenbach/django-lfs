@@ -144,3 +144,14 @@ class TestTypeAndSize:
         assert "Operating manual" in attachment_row
         assert "Safety sheet" in file_row
         assert meta(attachment_row) == meta(file_row) == "PDF"
+
+    def test_rows_show_the_readable_title_without_extension_and_underscores(self, client, drill):
+        self.attach(drill, "MW_Bauplan_Terrasse_2021.pdf", "plan.pdf", b"%PDF")
+        self.block_file(drill, "Sicherheits_Datenblatt.pdf", "sheet.pdf", b"%PDF")
+
+        html = self.page(client)
+
+        [attachment_row] = list_rows(html, "attachments")
+        [file_row] = list_rows(html, "static-block-files")
+        assert '<span class="attachment-title">MW Bauplan Terrasse 2021</span>' in attachment_row
+        assert '<span class="attachment-title">Sicherheits Datenblatt</span>' in file_row
