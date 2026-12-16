@@ -14,7 +14,7 @@ from django.views.generic import UpdateView, FormView, CreateView, DeleteView, R
 from lfs.catalog.models import StaticBlock, File
 from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
 from lfs.manage.static_blocks.forms import FileUploadForm
-from lfs.manage.utils import save_sorted_items
+from lfs.manage.utils import save_sorted_items, upload_title
 
 LABELS = {"name": pgettext_lazy("manage", "Name"), "html": pgettext_lazy("manage", "HTML")}
 
@@ -156,10 +156,10 @@ class StaticBlockFilesView(PermissionRequiredMixin, StaticBlockTabMixin, FormVie
         return super().post(request, *args, **kwargs)
 
     def _handle_file_upload(self, request: HttpRequest) -> HttpResponse:
-        """Handles file upload."""
+        """Stores the uploaded files at the end of the list, titled readably after their names."""
         static_block = self.get_static_block()
         for file_content in request.FILES.getlist("files[]"):
-            file = File(content=static_block, title=file_content.name)
+            file = File(content=static_block, title=upload_title(file_content.name, 100))
             file.file.save(file_content.name, file_content, save=True)
 
         self._refresh_file_positions()

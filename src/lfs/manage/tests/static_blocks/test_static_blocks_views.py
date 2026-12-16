@@ -131,19 +131,25 @@ class TestFiles:
         html = manager.get(self.url(block)).content.decode()
 
         assert f'href="{file.file.url}"' in html and ">Terms.txt</a>" in html
+        assert "TXT · 7\xa0bytes" in html
         assert f'<label class="form-label small mb-1" for="title-{file.id}">Title</label>' in html
         assert f'<label class="form-label small mb-1" for="description-{file.id}">Description</label>' in html
 
-    def test_uploads_files_named_after_the_upload_and_numbers_them(self, manager, block):
+    def test_uploads_files_titled_readably_after_their_names_and_numbers_them(self, manager, block):
         attach(block, "existing", position=5)
 
         response = manager.post(
             self.url(block),
-            {"files[]": [SimpleUploadedFile("a.png", b"a"), SimpleUploadedFile("b.png", b"b")]},
+            {"files[]": [SimpleUploadedFile("MW_Bauplan_Terrasse_2021.pdf", b"a"), SimpleUploadedFile(".pdf", b"b")]},
         )
 
-        assert list(block.files.values_list("title", "position")) == [("existing", 10), ("a.png", 20), ("b.png", 30)]
-        assert block.files.get(title="a.png").file.read() == b"a"
+        # A readable title from the file name; a name with nothing readable keeps the name.
+        assert list(block.files.values_list("title", "position")) == [
+            ("existing", 10),
+            ("MW Bauplan Terrasse 2021", 20),
+            (".pdf", 30),
+        ]
+        assert block.files.get(position=20).file.read() == b"a"
         assert response["Location"] == self.url(block)
         assert messages_of(response) == ["Files have been uploaded successfully."]
 
