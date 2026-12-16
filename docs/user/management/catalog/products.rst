@@ -265,8 +265,9 @@ Attachments tab
    :alt: The Attachments tab of a product with a PDF file
 
 Attachments are files the customer can download on the product page, for instance data sheets.
-In the default theme they are listed on the product page in the tab ``Attachments``: each with its title, its
-description, and the type and size of the file (``PDF · 1.2 MB``). A click opens the file in a new tab.
+In the default theme they are listed on the product page in the tab ``Attachments``: each with its title (without a
+file extension at its end, underscores shown as spaces), its description, and the type and size of the file
+(``PDF · 1.2 MB``). A click opens the file in a new tab.
 
 Add attachments
     Under ``Add attachments`` drop one or more files on the upload area, or click it to choose them, and click

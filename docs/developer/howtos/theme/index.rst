@@ -143,7 +143,7 @@ The product page lists the attachments of the product (tab ``Attachments``) and 
 the block's HTML, if the block's ``display_files`` is on) with the same row,
 ``lfs/catalog/products/_download_row.html``. It expects the attachment or file as ``download``, the address to link
 to as ``url`` and ``new_tab``: attachments link to their file and open in a new tab, static block files link to
-``lfs_file``, which sends them as a download. Below the title the row shows the description, if there is one, and
+``lfs_file``, which sends them as a download. The row shows ``display_title`` (see below), never the file name; below it the description, if there is one, and
 the type and size of the file, for instance ``PDF · 1.2 MB``.
 
 Both ``lfs.catalog.models.ProductAttachment`` and ``lfs.catalog.models.File`` have these properties, so a theme can

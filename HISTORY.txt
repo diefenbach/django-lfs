@@ -173,7 +173,8 @@ Changed
 * The product page of the default theme lists the files of a product's static block (``Downloads``) like its
   attachments, one row per file with an icon, and shows for both the type and size of the file (``PDF · 1.2 MB``).
   Before, the static block files were a plain list of titles and the attachments showed no type or size. A file
-  missing on the storage shows without a size.
+  missing on the storage shows without a size. The rows show the title made readable (``display_title``: without a
+  file extension at its end, underscores as spaces), never the file name.
 
 Fixed
 
