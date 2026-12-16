@@ -420,14 +420,14 @@ def test_customize_stays_in_view_while_the_page_scrolls(manager_page: Page) -> N
     expect(page.locator("#dashboard-sidebar")).to_be_visible()
 
 
-@pytest.mark.skip(
-    reason="Flaky in CI (the checkbox sometimes does not change its state under load), see private todo of 2026-12-08"
-)
 def test_a_laptop_window_has_the_grid_with_its_edges(manager_page: Page) -> None:
     page = manager_page
     page.set_viewport_size({"width": 1000, "height": 900})  # from 992 pixels the dashboard is a grid of four columns
     page.goto("/manage/dashboard/")
     page.get_by_role("button", name="Customize").click()
+    expect(page.locator("#dashboard-sidebar")).to_be_visible()
+    # The sidebar slides in and the tiles glide aside; a click on a switch still moving missed it on a slow runner.
+    page.wait_for_function("document.getAnimations().length === 0")
     page.locator("#dashboard-sidebar").get_by_role("switch", name="Quick links").uncheck()
     expect(free_cell(page, 2, 3)).to_be_visible()
 
