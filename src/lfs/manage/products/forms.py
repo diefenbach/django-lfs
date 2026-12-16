@@ -48,7 +48,8 @@ class ProductFilterForm(forms.Form):
         widget=forms.TextInput(
             attrs={"class": "form-control form-control-sm", "placeholder": pgettext_lazy("manage", "Filter by name...")}
         ),
-        label=pgettext_lazy("manage", "Name"),
+        # Not "Name": the product pages show this filter beside the product's own field "Name".
+        label=pgettext_lazy("manage", "Filter by name"),
     )
     sku = forms.CharField(
         required=False,
