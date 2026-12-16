@@ -20,7 +20,7 @@ Add Customer Tax
     Opens a dialog to add a customer tax with its ``Rate`` and ``Description``.
 
 Delete Customer Tax
-    Deletes the selected customer tax, after a confirmation.
+    Deletes the selected customer tax, after a confirmation. Its criteria are deleted as well.
 
 .. _customer_taxes_management_tabs:
 

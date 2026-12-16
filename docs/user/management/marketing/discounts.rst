@@ -16,7 +16,7 @@ Add Discount
     Adds a discount.
 
 Delete Discount
-    Deletes the selected discount, after a confirmation.
+    Deletes the selected discount, after a confirmation. Its criteria are deleted as well.
 
 .. _discounts_management_tabs:
 

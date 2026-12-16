@@ -18,7 +18,8 @@ Add Shipping Method
 
 Delete Shipping Method
     Deletes the selected shipping method, after a confirmation. Customers who had selected it get the default
-    shipping method. Existing orders keep their shipping costs but no longer name the shipping method.
+    shipping method. Existing orders keep their shipping costs but no longer name the shipping method. Its criteria
+    and its prices, with their criteria, are deleted as well.
 
 .. _shipping_methods_management_tabs:
 
