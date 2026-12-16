@@ -370,6 +370,8 @@ class VariantDataForm(CheckboxClassMixin, forms.ModelForm):
             "base_price_unit",
             "base_price_amount",
         )
+        # Named like the field of the parent, which the variant takes or overrides.
+        labels = {"active_for_sale": pgettext_lazy("manage", "For sale")}
 
     active_base_price = forms.IntegerField(label=pgettext_lazy("manage", "Active base price"), required=False)
 
