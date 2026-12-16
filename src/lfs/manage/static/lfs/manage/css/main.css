@@ -435,6 +435,10 @@
   z-index: 1035;
 }
 
+table:has(> tbody.criteria) {
+  min-width: 40rem;
+}
+
 .criteria > tr > td {
   padding-top: 0.75rem;
   padding-bottom: 0.75rem;
