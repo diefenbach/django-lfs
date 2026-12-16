@@ -279,48 +279,15 @@ class ActionsNode(Node):
 
 @register.tag("actions")
 def do_actions(parser, token):
-    """
-    Returns the actions for the group with the given id.
+    """Put the active actions of the action group with the given name into the context as ``actions``.
+
+    Usage: ``{% actions Footer %}``. The name is a single word without quotes; the tag renders nothing itself.
     """
     bits = token.contents.split()
     len_bits = len(bits)
     if len_bits != 2:
         raise TemplateSyntaxError(_("%s tag needs group id as argument") % bits[0])
     return ActionsNode(bits[1])
-
-
-def _link_matches_path(link: str, path: str) -> bool:
-    """Return whether a tab with ``link`` belongs to the page at ``path``: the same page or one below it.
-
-    "/" belongs only to the home page; "/page" belongs to "/page/imprint" but not to "/pages-archive".
-    """
-    return path == link or (link != "/" and path.startswith(link.rstrip("/") + "/"))
-
-
-@register.inclusion_tag("lfs/shop/tabs.html", takes_context=True)
-def tabs(context, obj=None):
-    """ """
-    if obj is None:
-        obj = context.get("product") or context.get("category")
-
-    request = context.get("request")
-    tabs = Action.objects.filter(active=True, group=1)
-    if isinstance(obj, (Product, Category)):
-        top_category = lfs.catalog.utils.get_current_top_category(request, obj)
-        if top_category:
-            for tab in tabs:
-                if _link_matches_path(tab.link, top_category.get_absolute_url()):
-                    tab.selected = True
-                    break
-    else:
-        for tab in tabs:
-            if _link_matches_path(tab.link, request.path):
-                tab.selected = True
-                break
-
-    return {
-        "tabs": tabs,
-    }
 
 
 # TODO: Move this to shop utils or similar

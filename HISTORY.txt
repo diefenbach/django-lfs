@@ -16,6 +16,8 @@ Added
 
 Changed
 
+* The image browser of the text editor loads its images when it opens the first time; before, every management page
+  requested them on load, also pages without a text editor.
 * The management follows one width rule on every page: single-column forms, rich text editors, upload areas, single
   search fields and small edit tables are at most 48rem wide (before, the data of pages, static blocks, categories,
   manufacturers, properties, the vouchers, the state of a review and the data of a variant ran over the whole
@@ -278,6 +280,10 @@ Fixed
 
 Removed
 
+* The template tag ``{% tabs %}`` and its template ``lfs/shop/tabs.html``: the default theme does not show tabs, and the
+  tag found its group by the fixed ID 1. A theme shows the actions of a group with ``{% actions <name> %}``.
+  ``lfs_init`` no longer creates the action group ``Tabs`` with its ``Contact`` action; existing groups and actions
+  stay.
 * The unused small modal of the management, ``manage/snippets/modals/modal-sm.html`` (``#lfs-modal-sm``), which
   eight pages still included; ``shared.js`` no longer opens it for ``#modal-body-sm``.
 * The upload tab of the global images (``manage/images/upload/``) and its template ``manage/images/tabs/_upload.html``;

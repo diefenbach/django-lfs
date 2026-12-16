@@ -172,6 +172,12 @@ Upgrading from 1.18.5 to 1.18.6
    ``order_state`` of ``lfs_manage_tags`` instead of ``get_state_display`` in management templates of an add-on.
    ``Payment Failed`` and ``Payment Flagged`` are ``Payment failed`` and ``Payment flagged`` in the English
    management; update tests that look for them.
+#. The template tag ``{% tabs %}`` and its template ``lfs/shop/tabs.html`` are gone. A theme that calls ``{% tabs %}``
+   shows the same links with ``{% actions Tabs %}`` and a loop over ``actions`` (see
+   :ref:`how_to_add_own_action_groups`); mark the link of the current page in the theme itself. The action group
+   ``Tabs`` and its actions stay in an existing shop: delete them in ``Shop / Actions`` and in the Django shell
+   (``ActionGroup.objects.filter(name="Tabs").delete()``), or keep the group for a menu of your theme. New shops no
+   longer get it from ``lfs_init``.
 #. A file uploaded to a static block or a product gets a readable title (``MW_Bauplan_2021.pdf`` gives ``MW Bauplan
    2021``) instead of its file name; before, the title was the file name. To give the files uploaded before the same
    title, run ``python manage.py clean_file_titles --dry-run`` to see what would change and ``python manage.py

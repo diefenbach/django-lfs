@@ -7,7 +7,7 @@ Actions
 =======
 
 This section describes the management interface for :ref:`actions <actions_concepts>` (``Shop / Actions``): the
-links of the shop's menus, e.g. in the tabs at the top or in the footer.
+links of the shop's menus, e.g. in the footer.
 
 On the left are all actions, by group; on the right the selected action.
 
@@ -15,8 +15,8 @@ Site Actions
 ============
 
 Add action
-    Opens a dialog to add an action: its ``Title``, ``Link`` and ``Group`` (``Tabs`` for the menu at the top,
-    ``Footer`` for the footer).
+    Opens a dialog to add an action: its ``Title``, ``Link`` and ``Group`` (``Footer`` for the footer, or a group
+    a developer has added for the theme).
 
 Delete action
     Deletes the selected action, after a confirmation.

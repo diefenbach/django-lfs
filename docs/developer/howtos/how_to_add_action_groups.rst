@@ -7,38 +7,41 @@ How to add your own action groups
 Overview
 ========
 
-In this how-to you will learn how to add new ``Action Groups`` and how to use
-them in your templates.
+An action group is a list of links (actions) that a theme shows in one place, for instance in the footer or in a
+sidebar. LFS creates one group, ``Footer``; it is the only group the default theme shows. In this how-to you will
+learn how to add your own group and show its actions in your theme.
+
+The work is split three ways:
+
+* the developer creates the group, in code: the management interface cannot add, rename or delete groups;
+* the shop manager maintains the actions of the group in ``Shop / Actions``;
+* the theme shows the actions of the group with the template tag ``actions``.
 
 Add a new action group
 ======================
 
-Action groups are not part of the management interface; create one in the Django shell::
+Create the group with a data migration in your own app, so that every installation of your shop gets it:
 
-    $ python manage.py shell -c "from lfs.core.models import ActionGroup; ActionGroup.objects.create(name='Sidebar')"
+.. code-block:: python
 
-Display the actions in your templates
-=====================================
+    from django.db import migrations
 
-Insert the ``actions`` tag of ``lfs_tags`` into your template:
 
-.. code-block:: html
+    def add_sidebar(apps, schema_editor):
+        ActionGroup = apps.get_model("core", "ActionGroup")
+        ActionGroup.objects.get_or_create(name="Sidebar")
 
-    {% load lfs_tags %}
 
-    {% actions Sidebar %}
-    {% for action in actions %}
-        <div>
-            <a href="{{ action.link }}">
-                {{ action.title }}
-            </a>
-        </div>
-    {% endfor %}
+    class Migration(migrations.Migration):
+        dependencies = [("core", "0012_prefill_shop_shipping_costs_page")]
 
-.. note::
+        operations = [migrations.RunPython(add_sidebar, migrations.RunPython.noop)]
 
-    We pass the group name given above to the ``actions`` tag, in this case
-    ``Sidebar``.
+For a single shop, the Django shell does the same::
+
+    $ python manage.py shell -c "from lfs.core.models import ActionGroup; ActionGroup.objects.get_or_create(name='Sidebar')"
+
+The name has to be unique and must not contain spaces, since the template tag takes it as a single word.
 
 Add actions to the group
 ========================
@@ -50,6 +53,32 @@ Add actions to the group
 3. Enter the title and the link, select your new group, and click ``Add action``.
 
 4. Check ``Active`` and click ``Save``.
+
+Display the actions in your templates
+=====================================
+
+The tag ``{% actions <name> %}`` of ``lfs_tags`` renders nothing itself: it puts the active actions of the group
+into the template context as ``actions``, ordered by their position. Each action has the attributes ``title`` and
+``link``. Loop over them where the links belong:
+
+.. code-block:: html+django
+
+    {% load lfs_tags %}
+
+    {% actions Sidebar %}
+    {% if actions %}
+        <nav aria-label="Sidebar">
+            {% for action in actions %}
+                <a href="{{ action.link }}">{{ action.title }}</a>
+            {% endfor %}
+        </nav>
+    {% endif %}
+
+The name is written without quotes. A group that does not exist, or has no active actions, gives an empty list.
+``actions`` replaces a variable of that name set before, so call the tag right before the loop.
+
+The default theme calls ``{% actions Footer %}`` in ``lfs/base.html``. To show a group of your own, override that
+template, or the template of the place where the links belong, in your theme.
 
 See also
 ========

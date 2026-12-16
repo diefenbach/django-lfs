@@ -402,8 +402,8 @@
         const list = document.getElementById("sortable-table");
         const lists = document.querySelector("[data-product-lists]") && products && list ? [products, list] : [];
         // The lists are set up anew only when they were swapped in. Every swap of htmx calls this, also one elsewhere
-        // on the page (the image browser, which every page loads once it is shown); setting up the same lists anew
-        // broke off a drag going on: the dropped rows stood in the list, but were neither marked nor saved.
+        // on the page (such as the images of the image browser); setting up the same lists anew broke off a drag going
+        // on: the dropped rows stood in the list, but were neither marked nor saved.
         const same = lists.length && sortables.length === 2 && sortables.every(function (sortable, index) {
             return sortable.el === lists[index];
         });

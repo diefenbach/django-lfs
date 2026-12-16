@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-lfs 1.11\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 07:12+0100\n"
+"POT-Creation-Date: 2026-12-16 07:48+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: django-lfs\n"
 "Language: de\n"
@@ -105,6 +105,10 @@ msgstr "Auch die Auswahlmöglichkeiten der Formulare der Verwaltung (Produktarte
 
 msgid "A file uploaded to a static block or a product gets a readable title (``MW_Bauplan_2021.pdf`` gives ``MW Bauplan 2021``) instead of its file name; before, the title was the file name. To give the files uploaded before the same title, run ``python manage.py clean_file_titles --dry-run`` to see what would change and ``python manage.py clean_file_titles`` to save it. Titles written by hand stay as they are. A theme or add-on that overrides ``manage/static_blocks/tabs/_files.html`` or ``manage/products/tabs/_attachments.html`` should include ``manage/snippets/sortable_files.html``: both tabs post ``action=update`` (the Files tab before ``update``) and save the ``description-<id>`` of each file too."
 msgstr "Eine Datei, die zu einem statischen Block oder einem Produkt hochgeladen wird, bekommt einen lesbaren Titel (aus ``MW_Bauplan_2021.pdf`` wird ``MW Bauplan 2021``) statt ihres Dateinamens; bisher war der Titel der Dateiname. Um den vorher hochgeladenen Dateien denselben Titel zu geben, führen Sie ``python manage.py clean_file_titles --dry-run`` aus, um zu sehen, was sich ändern würde, und ``python manage.py clean_file_titles``, um es zu speichern. Von Hand geschriebene Titel bleiben, wie sie sind. Ein Theme oder Add-on, das ``manage/static_blocks/tabs/_files.html`` oder ``manage/products/tabs/_attachments.html`` überschreibt, sollte ``manage/snippets/sortable_files.html`` einbinden: Beide Reiter senden ``action=update`` (der Reiter Dateien bisher ``update``) und speichern auch die ``description-<id>`` jeder Datei."
+
+#, python-brace-format
+msgid "The template tag ``{% tabs %}`` and its template ``lfs/shop/tabs.html`` are gone. A theme that calls ``{% tabs %}`` shows the same links with ``{% actions Tabs %}`` and a loop over ``actions`` (see :ref:`how_to_add_own_action_groups`); mark the link of the current page in the theme itself. The action group ``Tabs`` and its actions stay in an existing shop: delete them in ``Shop / Actions`` and in the Django shell (``ActionGroup.objects.filter(name=\"Tabs\").delete()``), or keep the group for a menu of your theme. New shops no longer get it from ``lfs_init``."
+msgstr "Das Template-Tag ``{% tabs %}`` und sein Template ``lfs/shop/tabs.html`` entfallen. Ein Theme, das ``{% tabs %}`` aufruft, zeigt dieselben Links mit ``{% actions Tabs %}`` und einer Schleife über ``actions`` (siehe :ref:`how_to_add_own_action_groups`); den Link der aktuellen Seite markiert das Theme selbst. Die Aktionsgruppe ``Tabs`` und ihre Aktionen bleiben in einem bestehenden Shop erhalten: Löschen Sie sie unter ``Shop / Aktionen`` und in der Django-Shell (``ActionGroup.objects.filter(name=\"Tabs\").delete()``), oder behalten Sie die Gruppe für ein Menü Ihres Themes. Neue Shops erhalten sie nicht mehr von ``lfs_init``."
 
 msgid "Upgrading from 1.18.4 to 1.18.5"
 msgstr "Upgrade von 1.18.4 auf 1.18.5"

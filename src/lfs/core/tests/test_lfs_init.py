@@ -1,10 +1,11 @@
-"""lfs_init sets up a new shop: slots for portlets but no portlets, since the theme navigates with menus, and PayPal
-only when lfs_paypal is installed."""
+"""lfs_init sets up a new shop: slots for portlets but no portlets, since the theme navigates with menus, only the
+action group the theme shows, and PayPal only when lfs_paypal is installed."""
 
 import pytest
 from django.core.management import call_command
 from portlets.models import PortletAssignment, Slot
 
+from lfs.core.models import Action, ActionGroup
 from lfs.core.utils import import_symbol
 from lfs.payment.models import PaymentMethod
 from lfs.tests.utils import requires_addon
@@ -16,6 +17,16 @@ def test_lfs_init_creates_the_slots_but_assigns_no_portlets():
 
     assert sorted(Slot.objects.values_list("name", flat=True)) == ["Left", "Right"]
     assert PortletAssignment.objects.count() == 0
+
+
+@pytest.mark.django_db
+def test_lfs_init_creates_only_the_footer_actions_the_theme_shows():
+    """The theme shows no "Tabs" group: a new shop got one with a "Contact" action that appeared nowhere."""
+    call_command("lfs_init")
+
+    assert list(ActionGroup.objects.values_list("name", flat=True)) == ["Footer"]
+    actions = Action.objects.order_by("group__name", "position").values_list("group__name", "title")
+    assert list(actions) == [("Footer", "Terms and Conditions"), ("Footer", "Imprint")]
 
 
 @requires_addon("lfs_paypal")
