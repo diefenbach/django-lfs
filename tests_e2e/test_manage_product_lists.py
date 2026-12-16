@@ -93,13 +93,22 @@ def click_row(page: Page, table: Locator, name: str, modifiers: list | None = No
     row(table, name).locator("td").nth(-2).click(modifiers=modifiers or [])
 
 
+# SortableJS lets moved rows slide into their new place (``animation`` in product-lists.js) and marks them with the
+# property ``animated`` meanwhile.
+ROWS_STAND_STILL = (
+    "() => ![...document.querySelectorAll('#products-table tr, #sortable-table tr')].some(row => row.animated)"
+)
+
+
 def move_to(page: Page, source: Locator, x: float, y: float) -> None:
     """Press the mouse on a row and move it to a point, without dropping.
 
     The mouse moves in steps: SortableJS only moves rows when it sees the pointer pass over them. It starts the drag
     a tick after the browser's dragstart and ignores the pointer until then; on a slow runner all steps could pass
     before that and the row stayed where it was, so the steps start once the row shows that it is dragged. At the
-    point it waits for the rows' animation and moves once more, as SortableJS ignores rows that are still moving.
+    point it waits until the rows stand still and moves once more, as SortableJS ignores the pointer over rows that
+    are still moving. A fixed wait for the animation (150 ms) was not enough on a slow runner, where its end comes
+    late: the row then stayed where SortableJS had put it on the way, above its target or outside the list.
     """
     start = source.bounding_box()
     assert start is not None
@@ -111,7 +120,7 @@ def move_to(page: Page, source: Locator, x: float, y: float) -> None:
     # The row itself; dragged without the browser's drag and drop, SortableJS shows a copy of it under the pointer.
     expect(page.locator(f'tr[data-id="{product_id}"].sortable-ghost')).to_have_count(1)
     page.mouse.move(x, y, steps=20)
-    page.wait_for_timeout(200)
+    page.wait_for_function(ROWS_STAND_STILL)
     page.mouse.move(x + 1, y, steps=2)
 
 
@@ -346,7 +355,6 @@ def test_the_drag_image_shows_all_selected_rows(manager_page: Page, list_page: L
     manager_page.mouse.up()
 
 
-@pytest.mark.skip(reason="Flaky in CI (drag and drop timing), see private todo of 2026-12-11")
 def test_products_dropped_below_the_last_entry_are_added_at_the_end(manager_page: Page, list_page: ListPage) -> None:
     picked(list_page, "Lamp", "Table")
     product("Apple")
@@ -556,7 +564,6 @@ def test_dragging_without_the_browsers_drag_and_drop_moves_the_rows(manager_page
     assert stored(list_page) == ["Lamp", "Apple", "Cherry", "Table"]
 
 
-@pytest.mark.skip(reason="Flaky in CI (drag and drop timing), see private todo of 2026-12-11")
 def test_a_product_dragged_over_the_list_fits_its_columns(manager_page: Page, list_page: ListPage) -> None:
     """While dragging, the product's row stands in the list as a preview; with fewer cells it would be shifted."""
     picked(list_page, "Lamp")
