@@ -6,13 +6,13 @@ from lfs.catalog.models import Image, StaticBlock
 
 
 def test_management_page_does_not_load_the_image_browser(manager_page: Page, shop) -> None:
-    requests: list[str] = []
-    manager_page.on("request", lambda request: requests.append(request.url))
+    urls: list[str] = []
+    manager_page.on("request", lambda sent: urls.append(sent.url))
 
     manager_page.goto("/manage/static-blocks")
     manager_page.wait_for_load_state("networkidle")
 
-    assert [url for url in requests if "/tinymce/image-browser/" in url] == []
+    assert [url for url in urls if "/tinymce/image-browser/" in url] == []
 
 
 def test_manager_opens_the_image_browser_from_the_text_editor(manager_page: Page, shop) -> None:
