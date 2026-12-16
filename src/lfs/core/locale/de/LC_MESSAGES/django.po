@@ -1407,13 +1407,13 @@ msgstr "Heute"
 #: manage/carts/views.py:253 manage/customers/views.py:302
 #: manage/orders/views.py:269
 msgctxt "manage"
-msgid "Last 7 Days"
+msgid "Last 7 days"
 msgstr "Letzte 7 Tage"
 
 #: manage/carts/views.py:257 manage/customers/views.py:306
 #: manage/orders/views.py:273
 msgctxt "manage"
-msgid "This Month"
+msgid "This month"
 msgstr "Diesen Monat"
 
 #: manage/carts/views.py:259 manage/customers/views.py:308
@@ -1829,7 +1829,7 @@ msgstr "Bild nicht gefunden"
 
 #: manage/images/views.py:117
 msgctxt "manage"
-msgid "Image Preview"
+msgid "Image preview"
 msgstr "Bildvorschau"
 
 #: manage/images/views.py:117
@@ -1852,8 +1852,8 @@ msgstr "Es wurden keine Bilder zum Löschen ausgewählt."
 
 #: manage/images/views.py:201
 msgctxt "manage"
-msgid "The image could not be saved."
-msgstr "Das Bild konnte nicht gespeichert werden."
+msgid "The image %(name)s could not be saved."
+msgstr "Das Bild %(name)s konnte nicht gespeichert werden."
 
 #: manage/information/views.py:100
 #: manage/templates/manage/information/environment.html:73
@@ -1921,11 +1921,6 @@ msgctxt "manage"
 msgid "Dashboard settings"
 msgstr "Dashboard-Einstellungen"
 
-#: manage/orders/forms.py:20
-msgctxt "manage"
-msgid "Customer Name"
-msgstr "Kundenname"
-
 #: manage/orders/forms.py:24
 msgctxt "manage"
 msgid "Customer name"
@@ -1933,7 +1928,7 @@ msgstr "Kundenname"
 
 #: manage/orders/forms.py:29
 msgctxt "manage"
-msgid "Order State"
+msgid "Order state"
 msgstr "Bestellstatus"
 
 #: manage/orders/forms.py:36 manage/templates/manage/orders/order.html:233
@@ -1954,7 +1949,7 @@ msgstr "Erstellt bis"
 
 #: manage/orders/forms.py:67
 msgctxt "manage"
-msgid "All States"
+msgid "All states"
 msgstr "Alle Status"
 
 #: manage/orders/forms.py:70
@@ -2069,22 +2064,22 @@ msgstr "Artikelnummer"
 
 #: manage/products/forms.py:62
 msgctxt "manage"
-msgid "All Producttypes"
+msgid "All product types"
 msgstr "Alle Produkttypen"
 
 #: manage/products/forms.py:64
 msgctxt "manage"
-msgid "Product Type"
+msgid "Product type"
 msgstr "Produkttyp"
 
 #: manage/products/forms.py:70
 msgctxt "manage"
-msgid "Price Calculator"
+msgid "Price calculator"
 msgstr "Preiskalkulator"
 
 #: manage/products/forms.py:75
 msgctxt "manage"
-msgid "All Status"
+msgid "All status"
 msgstr "Alle Status"
 
 #: manage/products/forms.py:76 manage/reviews/forms.py:18
@@ -2126,7 +2121,7 @@ msgstr "Lagerdaten"
 
 #: manage/products/forms.py:100
 msgctxt "manage"
-msgid "All Calculators"
+msgid "All calculators"
 msgstr "Alle Preiskalkulatoren"
 
 #: manage/products/forms.py:137
@@ -2323,11 +2318,6 @@ msgctxt "manage"
 msgid "Active related products"
 msgstr "Zugehörige Produkte aktivieren"
 
-#: manage/products/views.py:1285
-msgctxt "manage"
-msgid "Related Products"
-msgstr "Zugehörige Produkte"
-
 #: manage/products/views.py:1287
 msgctxt "manage"
 msgid "Related products are shown to customers who view this product."
@@ -2443,7 +2433,7 @@ msgstr "Eigenschaftsgruppe wurde gelöscht."
 
 #: manage/property_groups/views.py:428
 msgctxt "manage"
-msgid "The Property groups have been sorted."
+msgid "The property groups have been sorted."
 msgstr "Eigenschaftsgruppe wurde sortiert."
 
 #: manage/review_mails/services.py:144
@@ -2665,7 +2655,7 @@ msgstr "Unbekannte Einheit."
 #: manage/static_blocks/forms.py:48
 #: manage/templates/manage/static_blocks/preview.html:3
 msgctxt "manage"
-msgid "Preview Static Block"
+msgid "Preview static block"
 msgstr "Vorschau des statischen Blocks"
 
 #: manage/static_blocks/forms.py:49
@@ -2789,12 +2779,6 @@ msgctxt "manage"
 msgid "opens in a new tab"
 msgstr "öffnet in einem neuen Tab"
 
-#: manage/templates/manage/actions/add_action.html:4
-#: manage/templates/manage/actions/add_action.html:15
-msgctxt "manage"
-msgid "Add Action"
-msgstr "Aktion hinzufügen"
-
 #: manage/templates/manage/actions/add_action.html:19
 #: manage/templates/manage/actions/delete_action.html:45
 #: manage/templates/manage/back_in_stock/delete_back_in_stock.html:20
@@ -2848,12 +2832,6 @@ msgctxt "manage"
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: manage/templates/manage/actions/delete_action.html:4
-#: manage/templates/manage/actions/delete_action.html:41
-msgctxt "manage"
-msgid "Delete Action"
-msgstr "Aktion löschen"
-
 #: manage/templates/manage/actions/delete_action.html:9
 msgctxt "manage"
 msgid "Are you sure you want to delete this action?"
@@ -2861,7 +2839,7 @@ msgstr "Wollen Sie diese Aktion wirklich löschen?"
 
 #: manage/templates/manage/actions/delete_action.html:14
 msgctxt "manage"
-msgid "Action Details"
+msgid "Action details"
 msgstr "Aktionsdetails"
 
 #: manage/templates/manage/actions/delete_action.html:16
@@ -2903,11 +2881,6 @@ msgstr "Titel"
 msgctxt "manage"
 msgid "Group"
 msgstr "Gruppe"
-
-#: manage/templates/manage/actions/no_actions.html:13
-msgctxt "manage"
-msgid "No Actions"
-msgstr "Keine Aktionen"
 
 #: manage/templates/manage/actions/no_actions.html:15
 msgctxt "manage"
@@ -3359,7 +3332,7 @@ msgstr "BSD-Lizenz"
 
 #: manage/templates/manage/carts/_cart_rows.html:34
 msgctxt "manage"
-msgid "View Cart"
+msgid "View cart"
 msgstr "Warenkorb ansehen"
 
 #: manage/templates/manage/carts/_cart_rows.html:42
@@ -3367,7 +3340,7 @@ msgstr "Warenkorb ansehen"
 #: manage/templates/manage/carts/delete_cart.html:4
 #: manage/templates/manage/carts/delete_cart.html:49
 msgctxt "manage"
-msgid "Delete Cart"
+msgid "Delete cart"
 msgstr "Warenkorb löschen"
 
 #: manage/templates/manage/carts/_sidebar_rows.html:13
@@ -3404,13 +3377,13 @@ msgstr "Monat"
 
 #: manage/templates/manage/carts/cart.html:83
 msgctxt "manage"
-msgid "All Carts"
+msgid "All carts"
 msgstr "Alle Warenkörbe"
 
 #: manage/templates/manage/carts/cart.html:99
 #: manage/templates/manage/carts/delete_cart.html:14
 msgctxt "manage"
-msgid "Cart Details"
+msgid "Cart details"
 msgstr "Warenkorbdetails"
 
 #: manage/templates/manage/carts/cart.html:102
@@ -3470,7 +3443,7 @@ msgstr "Session"
 
 #: manage/templates/manage/carts/cart.html:136
 msgctxt "manage"
-msgid "Cart Items"
+msgid "Cart items"
 msgstr "Artikel im Warenkorb"
 
 #: manage/templates/manage/carts/cart.html:145
@@ -3529,11 +3502,6 @@ msgctxt "manage"
 msgid "The items of the cart are deleted as well."
 msgstr "Die Artikel des Warenkorbs werden ebenfalls gelöscht."
 
-#: manage/templates/manage/carts/no_carts.html:14
-msgctxt "manage"
-msgid "No Carts Found"
-msgstr "Keine Warenkörbe gefunden"
-
 #: manage/templates/manage/carts/no_carts.html:16
 msgctxt "manage"
 msgid ""
@@ -3545,7 +3513,7 @@ msgstr ""
 
 #: manage/templates/manage/carts/no_carts.html:19
 msgctxt "manage"
-msgid "Back to Management"
+msgid "Back to management"
 msgstr "Zurück zur Verwaltung"
 
 #: manage/templates/manage/categories/add_category.html:5
@@ -3557,13 +3525,13 @@ msgstr "Unterkategorie zu „%(name)s“ hinzufügen"
 #: manage/templates/manage/categories/add_category.html:7
 #: manage/templates/manage/categories/category.html:86
 msgctxt "manage"
-msgid "Add Top Category"
+msgid "Add top category"
 msgstr "Hauptkategorie hinzufügen"
 
 #: manage/templates/manage/categories/add_category.html:25
 #: manage/templates/manage/categories/category.html:95
 msgctxt "manage"
-msgid "Add Category"
+msgid "Add category"
 msgstr "Kategorie hinzufügen"
 
 #: manage/templates/manage/categories/category.html:24
@@ -3590,7 +3558,7 @@ msgstr "Kategorien suchen"
 #: manage/templates/manage/categories/delete_category.html:4
 #: manage/templates/manage/categories/delete_category.html:79
 msgctxt "manage"
-msgid "Delete Category"
+msgid "Delete category"
 msgstr "Kategorie löschen"
 
 #: manage/templates/manage/categories/delete_category.html:9
@@ -3600,7 +3568,7 @@ msgstr "Wollen Sie diese Kategorie wirklich löschen?"
 
 #: manage/templates/manage/categories/delete_category.html:14
 msgctxt "manage"
-msgid "Category Details"
+msgid "Category details"
 msgstr "Kategoriedetails"
 
 #: manage/templates/manage/categories/delete_category.html:22
@@ -3617,7 +3585,7 @@ msgstr "Kategorie"
 
 #: manage/templates/manage/categories/delete_category.html:31
 msgctxt "manage"
-msgid "Sub Categories"
+msgid "Subcategories"
 msgstr "Unterkategorien"
 
 #: manage/templates/manage/categories/delete_category.html:44
@@ -3682,11 +3650,6 @@ msgstr ""
 "Produkte werden nicht gelöscht: Sie bleiben im Shop und werden nur aus den "
 "gelöschten Kategorien entfernt."
 
-#: manage/templates/manage/categories/no_categories.html:12
-msgctxt "manage"
-msgid "No Categories"
-msgstr "Keine Kategorien"
-
 #: manage/templates/manage/categories/no_categories.html:14
 msgctxt "manage"
 msgid ""
@@ -3710,7 +3673,7 @@ msgstr "Die Kategorien konnten nicht sortiert werden."
 #: manage/templates/manage/categories/tabs/_data.html:12
 #: manage/templates/manage/manufacturers/tabs/_data.html:12
 msgctxt "manage"
-msgid "Current Image"
+msgid "Current image"
 msgstr "Aktuelles Bild"
 
 #: manage/templates/manage/categories/tabs/_data.html:18
@@ -3773,8 +3736,8 @@ msgstr "Wird entfernt"
 #: manage/templates/manage/criteria/base.html:96
 #: manage/templates/manage/criteria/base.html:97
 msgctxt "manage"
-msgid "Remove criterion"
-msgstr "Kriterium entfernen"
+msgid "Delete criterion"
+msgstr "Kriterium löschen"
 
 #: manage/templates/manage/criteria/base.html:98
 #: manage/templates/manage/method_prices/price_row.html:38
@@ -3919,7 +3882,7 @@ msgstr ""
 
 #: manage/templates/manage/customers/_customer_rows.html:47
 msgctxt "manage"
-msgid "View Customer"
+msgid "View customer"
 msgstr "Kunde ansehen"
 
 #: manage/templates/manage/customers/_sidebar_rows.html:40
@@ -3937,7 +3900,7 @@ msgstr "Findet nur registrierte Kunden: Gäste haben kein Registrierungsdatum."
 
 #: manage/templates/manage/customers/customer.html:93
 msgctxt "manage"
-msgid "All Customers"
+msgid "All customers"
 msgstr "Alle Kunden"
 
 #: manage/templates/manage/customers/customer_list.html:118
@@ -3948,7 +3911,7 @@ msgstr "Warenkorbsumme"
 
 #: manage/templates/manage/customers/customer_list.html:121
 msgctxt "manage"
-msgid "Date Joined"
+msgid "Date joined"
 msgstr "Registriert am"
 
 #: manage/templates/manage/customers/customer_list.html:144
@@ -3963,12 +3926,12 @@ msgstr "Es gibt noch keine Kunden."
 
 #: manage/templates/manage/customers/no_customers.html:15
 msgctxt "manage"
-msgid "Back to Customers"
+msgid "Back to customers"
 msgstr "Zurück zu den Kunden"
 
 #: manage/templates/manage/customers/tabs/_data.html:8
 msgctxt "manage"
-msgid "Customer Information"
+msgid "Customer information"
 msgstr "Kundeninformationen"
 
 #: manage/templates/manage/customers/tabs/_data.html:13
@@ -3984,7 +3947,7 @@ msgstr "Benutzerkonto"
 #: manage/templates/manage/customers/tabs/_data.html:49
 #: manage/templates/manage/orders/order.html:213
 msgctxt "manage"
-msgid "Shipping Address"
+msgid "Shipping address"
 msgstr "Lieferadresse"
 
 #: manage/templates/manage/customers/tabs/_data.html:56
@@ -3995,7 +3958,7 @@ msgstr "Keine Lieferadresse hinterlegt"
 #: manage/templates/manage/customers/tabs/_data.html:66
 #: manage/templates/manage/orders/order.html:219
 msgctxt "manage"
-msgid "Invoice Address"
+msgid "Invoice address"
 msgstr "Rechnungsadresse"
 
 #: manage/templates/manage/customers/tabs/_data.html:73
@@ -4005,7 +3968,7 @@ msgstr "Keine Rechnungsadresse hinterlegt"
 
 #: manage/templates/manage/customers/tabs/_data.html:87
 msgctxt "manage"
-msgid "Current Cart"
+msgid "Current cart"
 msgstr "Aktueller Warenkorb"
 
 #: manage/templates/manage/customers/tabs/_data.html:128
@@ -4307,14 +4270,14 @@ msgstr "In den letzten 30 Tagen wurden keine Produkte verkauft."
 #: manage/templates/manage/delivery_times/add_delivery_time.html:15
 #: manage/templates/manage/delivery_times/delivery_time.html:55
 msgctxt "manage"
-msgid "Add Delivery Time"
+msgid "Add delivery time"
 msgstr "Lieferzeit hinzufügen"
 
 #: manage/templates/manage/delivery_times/delete_delivery_time.html:4
 #: manage/templates/manage/delivery_times/delete_delivery_time.html:38
 #: manage/templates/manage/delivery_times/delivery_time.html:63
 msgctxt "manage"
-msgid "Delete Delivery Time"
+msgid "Delete delivery time"
 msgstr "Lieferzeit löschen"
 
 #: manage/templates/manage/delivery_times/delete_delivery_time.html:9
@@ -4324,7 +4287,7 @@ msgstr "Wollen Sie diese Lieferzeit wirklich löschen?"
 
 #: manage/templates/manage/delivery_times/delete_delivery_time.html:14
 msgctxt "manage"
-msgid "Delivery Time Details"
+msgid "Delivery time details"
 msgstr "Lieferzeitdetails"
 
 #: manage/templates/manage/delivery_times/delete_delivery_time.html:22
@@ -4352,11 +4315,6 @@ msgctxt "manage"
 msgid "No delivery times found."
 msgstr "Keine Lieferzeiten gefunden."
 
-#: manage/templates/manage/delivery_times/no_delivery_times.html:13
-msgctxt "manage"
-msgid "No Delivery Times"
-msgstr "Keine Lieferzeiten"
-
 #: manage/templates/manage/delivery_times/no_delivery_times.html:15
 msgctxt "manage"
 msgid ""
@@ -4371,14 +4329,14 @@ msgstr ""
 #: manage/templates/manage/discounts/add_discount.html:15
 #: manage/templates/manage/discounts/discount.html:55
 msgctxt "manage"
-msgid "Add Discount"
+msgid "Add discount"
 msgstr "Rabatt hinzufügen"
 
 #: manage/templates/manage/discounts/delete_discount.html:4
 #: manage/templates/manage/discounts/delete_discount.html:47
 #: manage/templates/manage/discounts/discount.html:63
 msgctxt "manage"
-msgid "Delete Discount"
+msgid "Delete discount"
 msgstr "Rabatt löschen"
 
 #: manage/templates/manage/discounts/delete_discount.html:9
@@ -4388,7 +4346,7 @@ msgstr "Wollen Sie diesen Rabatt wirklich löschen?"
 
 #: manage/templates/manage/discounts/delete_discount.html:14
 msgctxt "manage"
-msgid "Discount Details"
+msgid "Discount details"
 msgstr "Rabattdetails"
 
 #: manage/templates/manage/discounts/discount.html:25
@@ -4400,11 +4358,6 @@ msgstr "Rabatte suchen"
 msgctxt "manage"
 msgid "No discounts found."
 msgstr "Keine Rabatte gefunden."
-
-#: manage/templates/manage/discounts/no_discounts.html:15
-msgctxt "manage"
-msgid "No Discounts"
-msgstr "Keine Rabatte"
 
 #: manage/templates/manage/discounts/no_discounts.html:17
 msgctxt "manage"
@@ -4420,11 +4373,6 @@ msgstr ""
 msgctxt "manage"
 msgid "Search the products of this discount"
 msgstr "Produkte dieses Rabatts suchen"
-
-#: manage/templates/manage/image_browser/image_browser_modal.html:9
-msgctxt "manage"
-msgid "Select Image"
-msgstr "Bild auswählen"
 
 #: manage/templates/manage/image_browser/image_browser_modal.html:24
 #: manage/templates/manage/images/tabs/_list.html:12
@@ -4465,7 +4413,7 @@ msgstr "Keine Bilder vorhanden."
 #: manage/templates/manage/images/delete_images_confirm.html:4
 #: manage/templates/manage/images/delete_images_confirm.html:41
 msgctxt "manage"
-msgid "Delete Images"
+msgid "Delete images"
 msgstr "Bilder löschen"
 
 #: manage/templates/manage/images/delete_images_confirm.html:9
@@ -4475,12 +4423,12 @@ msgstr "Wollen Sie die ausgewählten Bilder wirklich löschen?"
 
 #: manage/templates/manage/images/delete_images_confirm.html:14
 msgctxt "manage"
-msgid "Image Details"
+msgid "Image details"
 msgstr "Bilddetails"
 
 #: manage/templates/manage/images/delete_images_confirm.html:16
 msgctxt "manage"
-msgid "Selected Images"
+msgid "Selected images"
 msgstr "Ausgewählte Bilder"
 
 #: manage/templates/manage/images/delete_images_confirm.html:19
@@ -4525,7 +4473,7 @@ msgstr "Leeren"
 
 #: manage/templates/manage/images/tabs/_list.html:41
 msgctxt "manage"
-msgid "Global Images"
+msgid "Global images"
 msgstr "Globale Bilder"
 
 #: manage/templates/manage/images/tabs/_list.html:48
@@ -4556,12 +4504,6 @@ msgctxt "manage"
 msgid "There are no images yet. Upload some images to get started."
 msgstr "Es gibt noch keine Bilder. Laden Sie Bilder hoch, um zu beginnen."
 
-#: manage/templates/manage/images/tabs/_list.html:79
-#: manage/templates/manage/images/tabs/_upload.html:30
-msgctxt "manage"
-msgid "Upload Images"
-msgstr "Bilder hochladen"
-
 #: manage/templates/manage/images/tabs/_list.html:98
 msgctxt "manage"
 msgid "Toggle all"
@@ -4579,7 +4521,7 @@ msgstr "ausgewählt"
 
 #: manage/templates/manage/images/tabs/_upload.html:13
 msgctxt "manage"
-msgid "Select Images"
+msgid "Select images"
 msgstr "Bilder auswählen"
 
 #: manage/templates/manage/images/tabs/_upload.html:23
@@ -4602,7 +4544,7 @@ msgstr "Bitte warten, Ihre Bilder werden hochgeladen …"
 
 #: manage/templates/manage/images/tabs/_upload.html:56
 msgctxt "manage"
-msgid "Upload Results"
+msgid "Upload results"
 msgstr "Ergebnis des Hochladens"
 
 #: manage/templates/manage/images/tabs/_upload.html:86
@@ -4617,7 +4559,7 @@ msgstr "Erfolgreich hochgeladen"
 
 #: manage/templates/manage/images/tabs/_upload.html:131
 msgctxt "manage"
-msgid "View Uploaded Images"
+msgid "View uploaded images"
 msgstr "Hochgeladene Bilder ansehen"
 
 #: manage/templates/manage/images/tabs/_upload.html:145
@@ -4651,14 +4593,14 @@ msgstr "Datenbank"
 #: manage/templates/manage/manufacturers/manufacturer.html:54
 #: manage/templates/manage/manufacturers/no_manufacturers.html:22
 msgctxt "manage"
-msgid "Add Manufacturer"
+msgid "Add manufacturer"
 msgstr "Hersteller hinzufügen"
 
 #: manage/templates/manage/manufacturers/delete_manufacturer.html:4
 #: manage/templates/manage/manufacturers/delete_manufacturer.html:42
 #: manage/templates/manage/manufacturers/manufacturer.html:63
 msgctxt "manage"
-msgid "Delete Manufacturer"
+msgid "Delete manufacturer"
 msgstr "Hersteller löschen"
 
 #: manage/templates/manage/manufacturers/delete_manufacturer.html:9
@@ -4668,7 +4610,7 @@ msgstr "Wollen Sie diesen Hersteller wirklich löschen?"
 
 #: manage/templates/manage/manufacturers/delete_manufacturer.html:14
 msgctxt "manage"
-msgid "Manufacturer Details"
+msgid "Manufacturer details"
 msgstr "Herstellerdetails"
 
 #: manage/templates/manage/manufacturers/delete_manufacturer.html:34
@@ -4769,11 +4711,6 @@ msgctxt "manage"
 msgid "No orders"
 msgstr "Keine Bestellungen"
 
-#: manage/templates/manage/orders/_order_rows.html:24
-msgctxt "manage"
-msgid "View Order"
-msgstr "Bestellung ansehen"
-
 #: manage/templates/manage/orders/_sidebar_rows.html:28
 #: manage/templates/manage/orders/order_list.html:130
 msgctxt "manage"
@@ -4784,7 +4721,7 @@ msgstr "Keine Bestellungen gefunden"
 #: manage/templates/manage/orders/delete_order.html:37
 #: manage/templates/manage/orders/order.html:124
 msgctxt "manage"
-msgid "Delete Order"
+msgid "Delete order"
 msgstr "Bestellung löschen"
 
 #: manage/templates/manage/orders/delete_order.html:9
@@ -4794,18 +4731,18 @@ msgstr "Wollen Sie diese Bestellung wirklich löschen?"
 
 #: manage/templates/manage/orders/delete_order.html:14
 msgctxt "manage"
-msgid "Order Details"
+msgid "Order details"
 msgstr "Bestelldetails"
 
 #: manage/templates/manage/orders/order.html:110
 msgctxt "manage"
-msgid "All Orders"
+msgid "All orders"
 msgstr "Alle Bestellungen"
 
 #: manage/templates/manage/orders/order.html:117
 #: manage/templates/manage/orders/send_order.html:4
 msgctxt "manage"
-msgid "Resend Order"
+msgid "Resend order"
 msgstr "Bestellung erneut senden"
 
 #: manage/templates/manage/orders/order.html:143
@@ -4815,7 +4752,7 @@ msgstr "Ändern"
 
 #: manage/templates/manage/orders/order.html:152
 msgctxt "manage"
-msgid "General Information"
+msgid "General information"
 msgstr "Allgemeine Informationen"
 
 #: manage/templates/manage/orders/order.html:164
@@ -4844,7 +4781,7 @@ msgstr "Lieferzeit"
 
 #: manage/templates/manage/orders/order.html:208
 msgctxt "manage"
-msgid "Addresses & Methods"
+msgid "Addresses & methods"
 msgstr "Adressen & Methoden"
 
 #: manage/templates/manage/orders/order.html:227 settings.py:179
@@ -4874,7 +4811,7 @@ msgstr "Kontoinhaber"
 
 #: manage/templates/manage/orders/order.html:255
 msgctxt "manage"
-msgid "Order Items"
+msgid "Order items"
 msgstr "Bestellpositionen"
 
 #: manage/templates/manage/orders/order.html:263
@@ -4915,7 +4852,7 @@ msgstr "Nachricht vom Kunden"
 
 #: manage/templates/manage/orders/order.html:400
 msgctxt "manage"
-msgid "PayPal Transaction ID"
+msgid "PayPal transaction ID"
 msgstr "PayPal-Transaktions-ID"
 
 #: manage/templates/manage/orders/order_list.html:131
@@ -4939,14 +4876,14 @@ msgstr "Erneut senden"
 #: manage/templates/manage/pages/add_page.html:15
 #: manage/templates/manage/pages/page.html:60
 msgctxt "manage"
-msgid "Add Page"
+msgid "Add page"
 msgstr "Seite hinzufügen"
 
 #: manage/templates/manage/pages/delete_page.html:4
 #: manage/templates/manage/pages/delete_page.html:41
 #: manage/templates/manage/pages/page.html:70
 msgctxt "manage"
-msgid "Delete Page"
+msgid "Delete page"
 msgstr "Seite löschen"
 
 #: manage/templates/manage/pages/delete_page.html:9
@@ -4956,12 +4893,12 @@ msgstr "Wollen Sie diese Seite wirklich löschen?"
 
 #: manage/templates/manage/pages/delete_page.html:14
 msgctxt "manage"
-msgid "Page Details"
+msgid "Page details"
 msgstr "Seitendetails"
 
 #: manage/templates/manage/pages/no_pages.html:12
 msgctxt "manage"
-msgid "No Pages Found"
+msgid "No pages found"
 msgstr "Keine Seiten gefunden"
 
 #: manage/templates/manage/pages/no_pages.html:14
@@ -5174,7 +5111,7 @@ msgstr "Keine Kategorien"
 
 #: manage/templates/manage/products/_product_rows.html:66
 msgctxt "manage"
-msgid "Edit Product"
+msgid "Edit product"
 msgstr "Produkt bearbeiten"
 
 #: manage/templates/manage/products/_product_rows.html:81
@@ -5182,7 +5119,7 @@ msgstr "Produkt bearbeiten"
 #: manage/templates/manage/products/delete_product.html:53
 #: manage/templates/manage/products/product.html:93
 msgctxt "manage"
-msgid "Delete Product"
+msgid "Delete product"
 msgstr "Produkt löschen"
 
 #: manage/templates/manage/products/_sidebar_products.html:8
@@ -5196,7 +5133,7 @@ msgstr "Es wurden keine Produkte gefunden."
 #: manage/templates/manage/products/product.html:85
 #: manage/templates/manage/products/product_list.html:83
 msgctxt "manage"
-msgid "Add Product"
+msgid "Add product"
 msgstr "Produkt hinzufügen"
 
 #: manage/templates/manage/products/change_type.html:4
@@ -5243,13 +5180,8 @@ msgstr[1] "Die %(counter)s Varianten werden ebenfalls gelöscht."
 
 #: manage/templates/manage/products/delete_product.html:17
 msgctxt "manage"
-msgid "Product Details"
+msgid "Product details"
 msgstr "Produktdetails"
-
-#: manage/templates/manage/products/no_products.html:13
-msgctxt "manage"
-msgid "No Products"
-msgstr "Keine Produkte"
 
 #: manage/templates/manage/products/no_products.html:15
 msgctxt "manage"
@@ -5269,7 +5201,7 @@ msgstr "Produkte suchen"
 
 #: manage/templates/manage/products/product.html:76
 msgctxt "manage"
-msgid "Base Product"
+msgid "Base product"
 msgstr "Basisprodukt"
 
 #: manage/templates/manage/products/product_list.html:76
@@ -5415,12 +5347,12 @@ msgstr "Sie bearbeiten eine Variante eines Produkts."
 
 #: manage/templates/manage/products/tabs/_images.html:10
 msgctxt "manage"
-msgid "Activate Images"
+msgid "Activate images"
 msgstr "Bilder aktivieren"
 
 #: manage/templates/manage/products/tabs/_images.html:38
 msgctxt "manage"
-msgid "Alt Text"
+msgid "Alt text"
 msgstr "Alt-Text"
 
 #: manage/templates/manage/products/tabs/_images.html:51
@@ -5532,12 +5464,12 @@ msgstr[1] "Alle %(counter)s Optionen anzeigen"
 
 #: manage/templates/manage/products/tabs/_stock.html:8
 msgctxt "manage"
-msgid "Dimensions & Weight"
+msgid "Dimensions & weight"
 msgstr "Maße & Gewicht"
 
 #: manage/templates/manage/products/tabs/_stock.html:115
 msgctxt "manage"
-msgid "Stock Management"
+msgid "Stock management"
 msgstr "Lagerverwaltung"
 
 #: manage/templates/manage/products/tabs/_stock.html:158
@@ -5695,18 +5627,11 @@ msgctxt "manage"
 msgid "Add"
 msgstr "Hinzufügen"
 
-#: manage/templates/manage/properties/add_property.html:4
-#: manage/templates/manage/properties/add_property.html:15
-#: manage/templates/manage/properties/property.html:102
-msgctxt "manage"
-msgid "Add Property"
-msgstr "Eigenschaft hinzufügen"
-
 #: manage/templates/manage/properties/delete_property.html:4
 #: manage/templates/manage/properties/delete_property.html:41
 #: manage/templates/manage/properties/property.html:111
 msgctxt "manage"
-msgid "Delete Property"
+msgid "Delete property"
 msgstr "Eigenschaft löschen"
 
 #: manage/templates/manage/properties/delete_property.html:9
@@ -5716,7 +5641,7 @@ msgstr "Wollen Sie diese Eigenschaft wirklich löschen?"
 
 #: manage/templates/manage/properties/delete_property.html:14
 msgctxt "manage"
-msgid "Property Details"
+msgid "Property details"
 msgstr "Eigenschaftsdetails"
 
 #: manage/templates/manage/properties/delete_property.html:25
@@ -5726,7 +5651,7 @@ msgstr "Erforderlich"
 
 #: manage/templates/manage/properties/no_properties.html:12
 msgctxt "manage"
-msgid "No Properties Found"
+msgid "No properties found"
 msgstr "Keine Eigenschaften gefunden"
 
 #: manage/templates/manage/properties/no_properties.html:14
@@ -5758,7 +5683,7 @@ msgstr "Verwendung"
 #: manage/templates/manage/properties/property.html:42
 #: manage/templates/manage/properties/property.html:70
 msgctxt "manage"
-msgid "For Variants"
+msgid "For variants"
 msgstr "Für Varianten"
 
 #: manage/templates/manage/properties/property.html:43
@@ -5842,12 +5767,12 @@ msgstr "Keine Eigenschaften gefunden."
 
 #: manage/templates/manage/properties/property.html:183
 msgctxt "manage"
-msgid "Field Type"
+msgid "Field type"
 msgstr "Feldtyp"
 
 #: manage/templates/manage/properties/property.html:187
 msgctxt "manage"
-msgid "Select Field Properties"
+msgid "Select field properties"
 msgstr "Eigenschaften des Auswahlfelds"
 
 #: manage/templates/manage/properties/property.html:191
@@ -5862,12 +5787,12 @@ msgstr "Preis hinzufügen"
 
 #: manage/templates/manage/properties/property.html:204
 msgctxt "manage"
-msgid "Number Field Properties"
+msgid "Number field properties"
 msgstr "Eigenschaften des Zahlenfelds"
 
 #: manage/templates/manage/properties/property.html:213
 msgctxt "manage"
-msgid "Step Properties"
+msgid "Step properties"
 msgstr "Eigenschaften der Schritte"
 
 #: manage/templates/manage/properties/tabs/_products.html:4
@@ -5902,18 +5827,11 @@ msgctxt "manage"
 msgid "Property groups of this property"
 msgstr "Eigenschaftsgruppen dieser Eigenschaft"
 
-#: manage/templates/manage/property_groups/add_property_group.html:4
-#: manage/templates/manage/property_groups/add_property_group.html:10
-#: manage/templates/manage/property_groups/property_group.html:81
-msgctxt "manage"
-msgid "Add Property Group"
-msgstr "Eigenschaftsgruppe hinzufügen"
-
 #: manage/templates/manage/property_groups/delete_property_group.html:4
 #: manage/templates/manage/property_groups/delete_property_group.html:32
 #: manage/templates/manage/property_groups/property_group.html:90
 msgctxt "manage"
-msgid "Delete Property Group"
+msgid "Delete property group"
 msgstr "Eigenschaftsgruppe löschen"
 
 #: manage/templates/manage/property_groups/delete_property_group.html:9
@@ -5923,13 +5841,8 @@ msgstr "Wollen Sie diese Eigenschaftsgruppe wirklich löschen?"
 
 #: manage/templates/manage/property_groups/delete_property_group.html:14
 msgctxt "manage"
-msgid "Property Group Details"
+msgid "Property group details"
 msgstr "Details der Eigenschaftsgruppe"
-
-#: manage/templates/manage/property_groups/no_property_groups.html:12
-msgctxt "manage"
-msgid "No Property Groups"
-msgstr "Keine Eigenschaftsgruppen"
 
 #: manage/templates/manage/property_groups/no_property_groups.html:14
 msgctxt "manage"
@@ -6073,12 +5986,12 @@ msgstr "Eigenschaften suchen …"
 
 #: manage/templates/manage/property_groups/tabs/_properties.html:40
 msgctxt "manage"
-msgid "Property Type"
+msgid "Property type"
 msgstr "Eigenschaftstyp"
 
 #: manage/templates/manage/property_groups/tabs/_properties.html:41
 msgctxt "manage"
-msgid "All Types"
+msgid "All types"
 msgstr "Alle Typen"
 
 #: manage/templates/manage/property_groups/tabs/_properties.html:99
@@ -6253,7 +6166,7 @@ msgstr "Einstellungen ändern"
 
 #: manage/templates/manage/reviews/_review_rows.html:33
 msgctxt "manage"
-msgid "View Review"
+msgid "View review"
 msgstr "Bewertung ansehen"
 
 #: manage/templates/manage/reviews/_review_rows.html:41
@@ -6261,7 +6174,7 @@ msgstr "Bewertung ansehen"
 #: manage/templates/manage/reviews/delete_review.html:43
 #: manage/templates/manage/reviews/review.html:72
 msgctxt "manage"
-msgid "Delete Review"
+msgid "Delete review"
 msgstr "Bewertung löschen"
 
 #: manage/templates/manage/reviews/_sidebar_rows.html:32
@@ -6277,7 +6190,7 @@ msgstr "Wollen Sie diese Bewertung wirklich löschen?"
 
 #: manage/templates/manage/reviews/delete_review.html:14
 msgctxt "manage"
-msgid "Review Details"
+msgid "Review details"
 msgstr "Bewertungsdetails"
 
 #: manage/templates/manage/reviews/delete_review.html:32
@@ -6287,7 +6200,7 @@ msgstr "Kommentar"
 
 #: manage/templates/manage/reviews/no_reviews.html:13
 msgctxt "manage"
-msgid "No Reviews Available"
+msgid "No reviews available"
 msgstr "Keine Bewertungen vorhanden"
 
 #: manage/templates/manage/reviews/no_reviews.html:15
@@ -6301,12 +6214,12 @@ msgstr ""
 
 #: manage/templates/manage/reviews/no_reviews.html:18
 msgctxt "manage"
-msgid "Manage Products"
+msgid "Manage products"
 msgstr "Produkte verwalten"
 
 #: manage/templates/manage/reviews/review.html:66
 msgctxt "manage"
-msgid "All Reviews"
+msgid "All reviews"
 msgstr "Alle Bewertungen"
 
 #: manage/templates/manage/reviews/review_list.html:124
@@ -6316,7 +6229,7 @@ msgstr "Keine Bewertungen entsprechen den aktuellen Filterkriterien."
 
 #: manage/templates/manage/reviews/tabs/_data.html:8
 msgctxt "manage"
-msgid "Review Information"
+msgid "Review information"
 msgstr "Bewertungsinformationen"
 
 #: manage/templates/manage/reviews/tabs/_data.html:13
@@ -6331,7 +6244,7 @@ msgstr "Aktualisieren"
 
 #: manage/templates/manage/reviews/tabs/_data.html:74
 msgctxt "manage"
-msgid "Review Comment"
+msgid "Review comment"
 msgstr "Kommentar"
 
 #: manage/templates/manage/seo/seo.html:12
@@ -6500,19 +6413,9 @@ msgstr ""
 "                    Seite %(current)s von %(total)s\n"
 "                    "
 
-#: manage/templates/manage/snippets/product_list_filters.html:16
-msgctxt "manage"
-msgid "Search Products"
-msgstr "Produkte suchen"
-
-#: manage/templates/manage/snippets/product_list_filters.html:40
-msgctxt "manage"
-msgid "All Categories"
-msgstr "Alle Kategorien"
-
 #: manage/templates/manage/snippets/product_list_filters.html:41
 msgctxt "manage"
-msgid "No Category"
+msgid "No category"
 msgstr "Ohne Kategorie"
 
 #: manage/templates/manage/snippets/product_list_filters.html:64
@@ -6529,23 +6432,21 @@ msgstr "Hersteller"
 msgctxt "manage"
 msgid ""
 "Saving deletes the <strong data-remove-count></strong> files marked “Will be "
-"removed”. This cannot be undone."
-msgstr ""
-"Speichern löscht die <strong data-remove-count></strong> als „Wird entfernt“ "
-"markierten Dateien. Das kann nicht rückgängig gemacht werden."
+"deleted”. This cannot be undone."
+msgstr "Speichern löscht die <strong data-remove-count></strong> als „Wird gelöscht“ markierten Dateien. Dies kann nicht rückgängig gemacht werden."
 
 #: manage/templates/manage/static_blocks/add_static_block.html:4
 #: manage/templates/manage/static_blocks/add_static_block.html:15
 #: manage/templates/manage/static_blocks/static_block.html:56
 msgctxt "manage"
-msgid "Add Static Block"
+msgid "Add static block"
 msgstr "Statischen Block hinzufügen"
 
 #: manage/templates/manage/static_blocks/delete_static_block.html:4
 #: manage/templates/manage/static_blocks/delete_static_block.html:38
 #: manage/templates/manage/static_blocks/static_block.html:64
 msgctxt "manage"
-msgid "Delete Static Block"
+msgid "Delete static block"
 msgstr "Statischen Block löschen"
 
 #: manage/templates/manage/static_blocks/delete_static_block.html:9
@@ -6555,13 +6456,8 @@ msgstr "Wollen Sie diesen statischen Block wirklich löschen?"
 
 #: manage/templates/manage/static_blocks/delete_static_block.html:14
 msgctxt "manage"
-msgid "Static Block Details"
+msgid "Static block details"
 msgstr "Details des statischen Blocks"
-
-#: manage/templates/manage/static_blocks/no_static_blocks.html:12
-msgctxt "manage"
-msgid "No Static Blocks"
-msgstr "Keine statischen Blöcke"
 
 #: manage/templates/manage/static_blocks/no_static_blocks.html:14
 msgctxt "manage"
@@ -6613,22 +6509,17 @@ msgctxt "manage"
 msgid "Execute"
 msgstr "Ausführen"
 
-#: manage/templates/manage/topsellers/topseller.html:30
-msgctxt "manage"
-msgid "Topseller Products"
-msgstr "Topseller"
-
 #: manage/templates/manage/voucher/add_voucher_group.html:4
 #: manage/templates/manage/voucher/voucher_group.html:56
 msgctxt "manage"
-msgid "Add Voucher Group"
+msgid "Add voucher group"
 msgstr "Gutscheingruppe hinzufügen"
 
 #: manage/templates/manage/voucher/delete_voucher_group.html:4
 #: manage/templates/manage/voucher/delete_voucher_group.html:37
 #: manage/templates/manage/voucher/voucher_group.html:64
 msgctxt "manage"
-msgid "Delete Voucher Group"
+msgid "Delete voucher group"
 msgstr "Gutscheingruppe löschen"
 
 #: manage/templates/manage/voucher/delete_voucher_group.html:9
@@ -6638,7 +6529,7 @@ msgstr "Wollen Sie diese Gutscheingruppe wirklich löschen?"
 
 #: manage/templates/manage/voucher/delete_voucher_group.html:14
 msgctxt "manage"
-msgid "Voucher Group Details"
+msgid "Voucher group details"
 msgstr "Details der Gutscheingruppe"
 
 #: manage/templates/manage/voucher/delete_voucher_group.html:22
@@ -6680,11 +6571,6 @@ msgid "Please select the vouchers you want to delete first."
 msgstr ""
 "Bitte wählen Sie zuerst die Gutscheine aus, die gelöscht werden sollen."
 
-#: manage/templates/manage/voucher/no_voucher_groups.html:12
-msgctxt "manage"
-msgid "No Voucher Groups"
-msgstr "Keine Gutscheingruppen"
-
 #: manage/templates/manage/voucher/no_voucher_groups.html:14
 msgctxt "manage"
 msgid ""
@@ -6702,7 +6588,7 @@ msgstr "Diese Optionen gelten für alle Gutscheingruppen."
 
 #: manage/templates/manage/voucher/tabs/_vouchers.html:7
 msgctxt "manage"
-msgid "Existing Vouchers"
+msgid "Existing vouchers"
 msgstr "Vorhandene Gutscheine"
 
 #: manage/templates/manage/voucher/tabs/_vouchers.html:16
@@ -6775,16 +6661,6 @@ msgctxt "manage"
 msgid "Number"
 msgstr "Nummer"
 
-#: manage/templates/manage/voucher/tabs/_vouchers.html:90
-msgctxt "manage"
-msgid "Start Date"
-msgstr "Startdatum"
-
-#: manage/templates/manage/voucher/tabs/_vouchers.html:91
-msgctxt "manage"
-msgid "End Date"
-msgstr "Enddatum"
-
 #: manage/templates/manage/voucher/tabs/_vouchers.html:93
 msgctxt "manage"
 msgid "Uses"
@@ -6812,7 +6688,7 @@ msgstr "Keine Gutscheine gefunden."
 
 #: manage/templates/manage/voucher/tabs/_vouchers.html:153
 msgctxt "manage"
-msgid "Add New Vouchers"
+msgid "Add new vouchers"
 msgstr "Neue Gutscheine hinzufügen"
 
 #: manage/templates/manage/voucher/tabs/_vouchers.html:160
@@ -6902,7 +6778,7 @@ msgstr "Ansicht"
 
 #: manage/tools/views.py:25
 msgctxt "manage"
-msgid "Clear Cache"
+msgid "Clear cache"
 msgstr "Cache leeren"
 
 #: manage/tools/views.py:26
@@ -6912,7 +6788,7 @@ msgstr "Leert den gesamten Cache"
 
 #: manage/tools/views.py:31
 msgctxt "manage"
-msgid "Set Category Levels"
+msgid "Set category levels"
 msgstr "Kategorielevels setzen"
 
 #: manage/tools/views.py:33
@@ -6922,7 +6798,7 @@ msgstr "Setzt die Kategorielevels anhand der Position im Kategoriebaum"
 
 #: manage/tools/views.py:39
 msgctxt "manage"
-msgid "Reindex Topseller"
+msgid "Reindex topsellers"
 msgstr "Topseller neu berechnen"
 
 #: manage/tools/views.py:40
@@ -6932,7 +6808,7 @@ msgstr "Leert die Topseller und berechnet sie neu"
 
 #: manage/tools/views.py:45
 msgctxt "manage"
-msgid "Update Effective Prices"
+msgid "Update effective prices"
 msgstr "Effektive Preise aktualisieren"
 
 #: manage/tools/views.py:46
@@ -7017,7 +6893,7 @@ msgstr "Gutscheingruppe wurde gespeichert."
 
 #: manage/vouchers/views.py:170
 msgctxt "manage"
-msgid "Unable to create unique Vouchers for the options specified."
+msgid "Unable to create unique vouchers for the options specified."
 msgstr ""
 "Es können keine eindeutigen Gutschein für diese Optionen erstellt werden."
 
@@ -7392,7 +7268,7 @@ msgstr "Herstellerfilter anzeigen"
 
 #: portlet/models/forsale.py:18
 msgctxt "manage"
-msgid "Product Forsale"
+msgid "For sale"
 msgstr "Im Angebot"
 
 #: portlet/models/latest.py:22
@@ -7824,6 +7700,178 @@ msgstr "Keine Gutscheingruppen"
 msgctxt "manage"
 msgid "No vouchers"
 msgstr "Keine Gutscheine"
+
+#: manage/templates/manage/snippets/sortable_item_remove.html:6
+msgctxt "manage"
+msgid "Will be deleted"
+msgstr "Wird gelöscht"
+
+#: manage/templates/manage/snippets/sortable_items_confirm.html:11
+msgctxt "manage"
+msgid "Delete files"
+msgstr "Dateien löschen"
+
+#: manage/templates/manage/snippets/select_all_items.html:7
+msgctxt "manage"
+msgid "Select all"
+msgstr "Alle auswählen"
+
+#: manage/templates/manage/images/delete_images_confirm.html:27
+msgctxt "manage"
+msgid "Used in"
+msgstr "Verwendet in"
+
+#: manage/templates/manage/images/delete_images_confirm.html:32
+msgctxt "manage"
+msgid "These texts will show a missing image instead."
+msgstr "Diese Texte zeigen dann ein fehlendes Bild an."
+
+#: manage/images/usages.py
+msgctxt "manage"
+msgid "%(count)d page"
+msgid_plural "%(count)d pages"
+msgstr[0] "%(count)d Seite"
+msgstr[1] "%(count)d Seiten"
+
+#: manage/images/usages.py
+msgctxt "manage"
+msgid "%(count)d static block"
+msgid_plural "%(count)d static blocks"
+msgstr[0] "%(count)d statischer Block"
+msgstr[1] "%(count)d statische Blöcke"
+
+#: manage/images/usages.py
+msgctxt "manage"
+msgid "%(count)d product"
+msgid_plural "%(count)d products"
+msgstr[0] "%(count)d Produkt"
+msgstr[1] "%(count)d Produkte"
+
+#: manage/images/usages.py
+msgctxt "manage"
+msgid "%(count)d category"
+msgid_plural "%(count)d categories"
+msgstr[0] "%(count)d Kategorie"
+msgstr[1] "%(count)d Kategorien"
+
+#: manage/images/usages.py
+msgctxt "manage"
+msgid "%(count)d manufacturer"
+msgid_plural "%(count)d manufacturers"
+msgstr[0] "%(count)d Hersteller"
+msgstr[1] "%(count)d Hersteller"
+
+#: manage/images/usages.py
+msgctxt "manage"
+msgid "%(count)d text portlet"
+msgid_plural "%(count)d text portlets"
+msgstr[0] "%(count)d Text-Portlet"
+msgstr[1] "%(count)d Text-Portlets"
+
+#: manage/images/usages.py
+msgctxt "manage"
+msgid "%(count)d payment method"
+msgid_plural "%(count)d payment methods"
+msgstr[0] "%(count)d Zahlungsart"
+msgstr[1] "%(count)d Zahlungsarten"
+
+#: manage/images/usages.py
+msgctxt "manage"
+msgid "%(count)d shipping method"
+msgid_plural "%(count)d shipping methods"
+msgstr[0] "%(count)d Versandart"
+msgstr[1] "%(count)d Versandarten"
+
+#: manage/images/usages.py
+msgctxt "manage"
+msgid "%(count)d delivery time"
+msgid_plural "%(count)d delivery times"
+msgstr[0] "%(count)d Lieferzeit"
+msgstr[1] "%(count)d Lieferzeiten"
+
+#: manage/images/usages.py
+msgctxt "manage"
+msgid "%(count)d product tax"
+msgid_plural "%(count)d product taxes"
+msgstr[0] "%(count)d Produktsteuer"
+msgstr[1] "%(count)d Produktsteuern"
+
+#: manage/images/usages.py
+msgctxt "manage"
+msgid "%(count)d customer tax"
+msgid_plural "%(count)d customer taxes"
+msgstr[0] "%(count)d Kundensteuer"
+msgstr[1] "%(count)d Kundensteuern"
+
+#: criteria/models.py:131
+msgctxt "manage"
+msgid "Equal to"
+msgstr "Gleich"
+
+#: criteria/models.py:132
+msgctxt "manage"
+msgid "Less than"
+msgstr "Kleiner als"
+
+#: criteria/models.py:133
+msgctxt "manage"
+msgid "Less than or equal to"
+msgstr "Kleiner oder gleich"
+
+#: criteria/models.py:134
+msgctxt "manage"
+msgid "Greater than"
+msgstr "Größer als"
+
+#: criteria/models.py:135
+msgctxt "manage"
+msgid "Greater than or equal to"
+msgstr "Größer oder gleich"
+
+#: criteria/models.py:139
+msgctxt "manage"
+msgid "Is selected"
+msgstr "Ist ausgewählt"
+
+#: criteria/models.py:140
+msgctxt "manage"
+msgid "Is not selected"
+msgstr "Ist nicht ausgewählt"
+
+#: criteria/models.py:144
+msgctxt "manage"
+msgid "Is valid"
+msgstr "Ist gültig"
+
+#: criteria/models.py:145
+msgctxt "manage"
+msgid "Is not valid"
+msgstr "Ist nicht gültig"
+
+#: criteria/models.py:150
+msgctxt "manage"
+msgid "Contains"
+msgstr "Enthält"
+
+#: manage/categories/forms.py:46
+msgctxt "manage"
+msgid "Static block above"
+msgstr "Statischer Block oben"
+
+#: manage/categories/forms.py:47
+msgctxt "manage"
+msgid "Static block below"
+msgstr "Statischer Block unten"
+
+#: portlet/models/average_rating.py:18
+msgctxt "manage"
+msgid "Average rating"
+msgstr "Durchschnittliche Bewertung"
+
+#: portlet/models/recent_products.py:19
+msgctxt "manage"
+msgid "Recent products"
+msgstr "Kürzlich angesehene Produkte"
 
 #~ msgctxt "manage"
 #~ msgid "Customer tax has been created."
