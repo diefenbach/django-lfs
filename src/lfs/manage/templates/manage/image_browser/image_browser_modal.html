@@ -35,9 +35,10 @@
                     </div>
                 </div>
 
+                {# The images load when the browser opens the first time, not with every management page. #}
                 <div id="imageContainer" 
                      hx-get="{% url 'tinymce_image_browser' %}" 
-                     hx-trigger="load"
+                     hx-trigger="show.bs.modal from:#imageBrowserModal once"
                      hx-indicator="#loadingIndicator">
                     <div id="loadingIndicator" class="htmx-indicator text-center py-5">
                         <div class="spinner-border" role="status">
