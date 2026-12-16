@@ -24,6 +24,15 @@ msgstr "Versionshinweise"
 msgid "All changes of every LFS release, newest first. What to do when you upgrade is in :doc:`upgrade_notes`."
 msgstr "Alle Änderungen jeder LFS-Version, die neueste zuerst. Was beim Aktualisieren zu tun ist, steht in den :doc:`upgrade_notes`."
 
+msgid "1.19.1 (unreleased)"
+msgstr "1.19.1 (unveröffentlicht)"
+
+msgid "The ``Only active products`` switch of the pages that pick products into a list (topsellers, featured products, a product's accessories and related products, the products of a category, a manufacturer, a discount or a property group) takes effect when it is switched back on; before, the inactive products stayed in the list."
+msgstr "Der Schalter ``Nur aktive Produkte`` der Seiten, auf denen Produkte in eine Liste gewählt werden (Topseller, herausgestellte Produkte, Zubehör und zugehörige Produkte eines Produkts, die Produkte einer Kategorie, eines Herstellers, eines Rabatts oder einer Eigenschaftsgruppe), wirkt, wenn er wieder eingeschaltet wird; bisher blieben die inaktiven Produkte in der Liste."
+
+msgid "With ``Only active products`` on, these pages no longer offer products they mark ``Inactive``: a variant of an inactive product (or of a product that no longer has variants) and a product with variants none of which is active. ``Product.active_q()`` now covers variants as well, by the same rule as ``Product.is_active()``; the ``For sale`` portlet, which uses it, no longer shows such a variant either."
+msgstr "Mit ``Nur aktive Produkte`` bieten diese Seiten keine Produkte mehr an, die sie als ``Inaktiv`` markieren: eine Variante eines inaktiven Produkts (oder eines Produkts, das keine Varianten mehr hat) und ein Produkt mit Varianten, von denen keine aktiv ist. ``Product.active_q()`` deckt jetzt auch Varianten ab, nach derselben Regel wie ``Product.is_active()``; das Portlet ``Im Angebot``, das es verwendet, zeigt eine solche Variante ebenfalls nicht mehr."
+
 msgid "1.19.0 (2026-12-16)"
 msgstr "1.19.0 (2026-12-16)"
 

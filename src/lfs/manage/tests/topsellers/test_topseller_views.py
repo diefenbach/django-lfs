@@ -185,12 +185,12 @@ class TestList:
         assert re.search(r'name="topseller_only_active"[^>]*value="1"[^>]*checked', response.content.decode())
 
     def test_shows_inactive_products_too_when_switched_off(self, manager):
-        """Switched off, the form sends only the hidden "0"; switched on, the checkbox's "1" comes after it."""
+        """Switched off, the form sends only the hidden "0"; switched on, htmx sends the switch's "1" before it."""
         lamp, chair = product("Lamp"), product("Chair", active=False)
 
         everything = manager.get(PAGE, {"topseller_only_active": "0"}).context["page"]
         kept = manager.get(PAGE, {"keep-filters": "1"}).context["page"]
-        active = manager.get(PAGE, {"topseller_only_active": ["0", "1"]}).context["page"]
+        active = manager.get(PAGE, {"topseller_only_active": ["1", "0"]}).context["page"]
 
         assert set(everything) == {lamp, chair}
         assert set(kept) == {lamp, chair}

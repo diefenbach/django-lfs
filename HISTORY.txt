@@ -1,6 +1,19 @@
 HISTORY
 =======
 
+1.19.1 (unreleased)
+===================
+
+Fixed
+
+* The ``Only active products`` switch of the pages that pick products into a list (topsellers, featured products, a
+  product's accessories and related products, the products of a category, a manufacturer, a discount or a property
+  group) takes effect when it is switched back on; before, the inactive products stayed in the list.
+* With ``Only active products`` on, these pages no longer offer products they mark ``Inactive``: a variant of an
+  inactive product (or of a product that no longer has variants) and a product with variants none of which is
+  active. ``Product.active_q()`` now covers variants as well, by the same rule as ``Product.is_active()``; the
+  ``For sale`` portlet, which uses it, no longer shows such a variant either.
+
 1.19.0 (2026-12-16)
 ===================
 

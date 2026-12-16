@@ -502,6 +502,25 @@ def test_the_products_are_limited_to_active_ones_until_switched_off(manager_page
     expect(row(products(manager_page), "Cherry")).to_have_count(0)
 
 
+def test_switching_only_active_back_on_hides_the_inactive_products_again(
+    manager_page: Page, list_page: ListPage
+) -> None:
+    product("Apple")
+    Product.objects.create(name="Apricot", slug="apricot", active=False)
+    manager_page.goto(list_page.url)
+    switch = manager_page.get_by_label("Only active products")
+    switch.uncheck()
+    expect(row(products(manager_page), "Apricot")).to_be_visible()
+
+    switch.check()
+    expect(row(products(manager_page), "Apricot")).to_have_count(0)
+    expect(row(products(manager_page), "Apple")).to_be_visible()
+
+    manager_page.reload()  # the address holds the switch
+    expect(manager_page.get_by_label("Only active products")).to_be_checked()
+    expect(row(products(manager_page), "Apricot")).to_have_count(0)
+
+
 def test_the_products_load_their_next_rows_when_scrolled_to_the_end(manager_page: Page, list_page: ListPage) -> None:
     for i in range(60):
         product(f"Item {i:02}")

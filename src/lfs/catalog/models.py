@@ -2123,10 +2123,14 @@ class Product(models.Model):
 
     @staticmethod
     def active_q() -> models.Q:
-        """The filter for products that are not variants and that ``is_active`` calls active, for filtering in the
-        database: active, and a product with variants only with an active variant (#98). Keep both rules in step."""
+        """The filter for the products that ``is_active`` calls active, for filtering in the database: active, a
+        product with variants only with an active variant (#98), and a variant only while its parent is an active
+        product with variants. Keep both rules in step."""
+        variant = models.Q(sub_type=VARIANT, parent__active=True, parent__sub_type=PRODUCT_WITH_VARIANTS)
         return models.Q(active=True) & (
-            ~models.Q(sub_type=PRODUCT_WITH_VARIANTS) | models.Q(Product.active_variant_exists())
+            ~models.Q(sub_type__in=[PRODUCT_WITH_VARIANTS, VARIANT])
+            | models.Q(sub_type=PRODUCT_WITH_VARIANTS) & models.Q(Product.active_variant_exists())
+            | variant
         )
 
     def is_deliverable(self):
