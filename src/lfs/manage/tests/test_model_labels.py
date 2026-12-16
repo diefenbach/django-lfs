@@ -23,6 +23,8 @@ from django.views.generic.edit import ModelFormMixin
 import lfs.manage
 import lfs.order_numbers.forms
 import lfs.portlet.models
+from lfs.catalog.models import Product
+from lfs.catalog.settings import PRODUCT_WITH_VARIANTS
 from lfs.manufacturer.models import Manufacturer
 
 pytestmark = pytest.mark.django_db
@@ -41,11 +43,16 @@ def german_catalogs(settings, mocker) -> list[dict]:
     return catalogs
 
 
+# The management's contexts: "manage", and "back-in-stock state" for the state "Notified" of the back-in-stock
+# filter, whose English word the list's column (German "Benachrichtigt am") already has in "manage".
+MANAGEMENT_CONTEXTS = ("manage\x04", "back-in-stock state\x04")
+
+
 def mark_management_texts(catalogs: list[dict]) -> None:
-    """Prefix every translation with the context "manage", so a text shows whether it was looked up with it."""
+    """Prefix every translation with a context of the management, so a text shows whether it was looked up with it."""
     for catalog in catalogs:
         for key, value in list(catalog.items()):
-            if isinstance(key, str) and key.startswith("manage\x04"):
+            if isinstance(key, str) and key.startswith(MANAGEMENT_CONTEXTS):
                 catalog[key] = MARK + value
 
 
@@ -117,7 +124,7 @@ def test_every_label_and_help_text_of_a_management_form_has_the_context(german_c
             if not text.startswith(MARK)
         ]
 
-    assert missing == []
+    assert missing == [], "\n".join(missing)
 
 
 def test_every_unique_field_of_a_management_form_has_its_own_duplicate_error(german_catalogs):
@@ -141,7 +148,7 @@ def test_every_unique_field_of_a_management_form_has_its_own_duplicate_error(ger
                     if not str(message).startswith(MARK):
                         missing.append(f"{cls.__module__}.{cls.__name__}.{name}")
 
-    assert missing == []
+    assert missing == [], "\n".join(missing)
 
 
 def test_a_theme_translation_of_a_field_name_does_not_change_the_management_form(manager, german_catalogs):
@@ -152,3 +159,67 @@ def test_a_theme_translation_of_a_field_name_does_not_change_the_management_form
     content = manager.get(reverse("lfs_manage_manufacturer", kwargs={"id": acme.id})).content.decode()
 
     assert "Theme-Name" not in content
+
+
+def visible_choices(cls: type[forms.BaseForm]) -> Iterator[tuple[str, str]]:
+    """Yield (where, text) for each option of a choice field a form shows; options from the database (a model
+    choice field's objects) are data, not texts of the management, and the empty option is left out."""
+    try:
+        fields = cls().fields
+    except Exception:  # forms that need an object to work on
+        fields = cls.base_fields
+    for name, field in fields.items():
+        if field.widget.is_hidden or isinstance(field, forms.ModelChoiceField):
+            continue
+        if not isinstance(field, (forms.ChoiceField, forms.TypedChoiceField)):
+            continue
+        for value, text in field.choices:
+            options = text if isinstance(text, (list, tuple)) else [(value, text)]
+            for option_value, option_text in options:
+                if option_value not in ("", None) and str(option_text).strip("-"):
+                    yield f"{cls.__module__}.{cls.__name__}.{name}={option_value!r}", str(option_text)
+
+
+def test_every_option_of_a_management_form_has_the_context(german_catalogs):
+    """Catches a choice of a management form that comes from a list in the settings or a model, translated without
+    context, so the theme's catalog can replace it (a theme that says "Standard" for something else renames the
+    product type), or is not translated at all."""
+    mark_management_texts(german_catalogs)
+
+    with translation.override("de"):
+        missing = [
+            f"{where}: {text}"
+            for cls in management_form_classes()
+            for where, text in visible_choices(cls)
+            if not text.startswith(MARK)
+        ]
+
+    assert missing == [], "\n".join(missing)
+
+
+def test_a_theme_translation_of_a_product_type_does_not_change_the_management(manager, german_catalogs):
+    """The theme may say "Produkt mit Varianten" its own way for the shop; the product's data tab keeps the
+    management's word for the product type."""
+    german_catalogs[0]["Product with variants"] = "Theme-Variantenprodukt"
+    product = Product.objects.create(name="Bench", slug="bench", sub_type=PRODUCT_WITH_VARIANTS)
+
+    content = manager.get(reverse("lfs_manage_product_data", kwargs={"id": product.id})).content.decode()
+
+    assert "Theme-Variantenprodukt" not in content
+    assert "Produkt mit Varianten" in content
+
+
+def test_a_theme_translation_of_an_order_state_changes_the_shop_but_not_the_management(manager, german_catalogs, order):
+    """The shop's order history and mails name the state in the theme's words; the management's order list, order
+    page and state filter keep their own."""
+    german_catalogs[0]["Paid"] = "Theme-Bezahlt"
+
+    listed = manager.get(reverse("lfs_manage_orders")).content.decode()
+    shown = manager.get(reverse("lfs_manage_order", kwargs={"order_id": order.id})).content.decode()
+
+    assert "Theme-Bezahlt" not in listed + shown
+    assert ">Bezahlt</span>" in listed
+    assert '<option value="1">Bezahlt</option>' in listed
+    with translation.override("de"):
+        assert order.get_state_display() == "Theme-Bezahlt"
+

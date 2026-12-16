@@ -26,6 +26,7 @@ from lfs.marketing.utils import get_orders_due_for_rating_mail
 from lfs.order.figures import a_year_earlier, percent_change, revenue_orders
 from lfs.order.models import Order
 import lfs.order.settings
+from lfs.manage.order_states import order_states
 
 CHART_DAYS = 30
 # The line chart of the revenue per day, in SVG user units: one point every CHART_STEP, the best day CHART_PADDING
@@ -153,7 +154,7 @@ def get_open_orders() -> list[OpenOrders]:
         .annotate(count=Count("id"))
         .values_list("state", "count")
     )
-    names = dict(lfs.order.settings.ORDER_STATES)
+    names = dict(order_states())
     return [{"state": state, "name": str(names[state]), "count": counts.get(state, 0)} for state in open_states]
 
 

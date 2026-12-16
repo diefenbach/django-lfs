@@ -650,8 +650,8 @@ def test_an_empty_shop_shows_empty_states(manager, admin_user):
             (SUBMITTED, "Submitted"),
             (PAID, "Paid"),
             (PREPARED, "Prepared"),
-            (PAYMENT_FAILED, "Payment Failed"),
-            (PAYMENT_FLAGGED, "Payment Flagged"),
+            (PAYMENT_FAILED, "Payment failed"),
+            (PAYMENT_FLAGGED, "Payment flagged"),
         ]
     ]
     assert [tile(response, key)["count"] for key in ("reviews-to-moderate", "out-of-stock", "due-rating-mails")] == [

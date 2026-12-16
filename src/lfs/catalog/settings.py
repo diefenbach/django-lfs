@@ -8,18 +8,18 @@ QUANTITY_FIELD_DECIMAL_1 = 1
 QUANTITY_FIELD_DECIMAL_2 = 2
 
 QUANTITY_FIELD_TYPES = [
-    (QUANTITY_FIELD_INTEGER, _("Integer")),
-    (QUANTITY_FIELD_DECIMAL_1, _("Decimal 0.1")),
-    (QUANTITY_FIELD_DECIMAL_2, _("Decimal 0.01")),
+    (QUANTITY_FIELD_INTEGER, pgettext_lazy("manage", "Integer")),
+    (QUANTITY_FIELD_DECIMAL_1, pgettext_lazy("manage", "Decimal 0.1")),
+    (QUANTITY_FIELD_DECIMAL_2, pgettext_lazy("manage", "Decimal 0.01")),
 ]
 
 CHOICES_STANDARD = 0
 CHOICES_YES = 2
 CHOICES_NO = 3
 CHOICES = [
-    (CHOICES_STANDARD, _("Standard")),
-    (CHOICES_YES, _("Yes")),
-    (CHOICES_NO, _("No")),
+    (CHOICES_STANDARD, pgettext_lazy("manage", "Standard")),
+    (CHOICES_YES, pgettext_lazy("manage", "Yes")),
+    (CHOICES_NO, pgettext_lazy("manage", "No")),
 ]
 
 STANDARD_PRODUCT = "0"
@@ -28,23 +28,23 @@ VARIANT = "2"
 CONFIGURABLE_PRODUCT = "3"
 
 PRODUCT_TYPE_LOOKUP = {
-    STANDARD_PRODUCT: _("Standard"),
-    PRODUCT_WITH_VARIANTS: _("Product with variants"),
-    VARIANT: _("Variant"),
-    CONFIGURABLE_PRODUCT: _("Configurable product"),
+    STANDARD_PRODUCT: pgettext_lazy("manage", "Standard"),
+    PRODUCT_WITH_VARIANTS: pgettext_lazy("manage", "Product with variants"),
+    VARIANT: pgettext_lazy("manage", "Variant"),
+    CONFIGURABLE_PRODUCT: pgettext_lazy("manage", "Configurable product"),
 }
 
 PRODUCT_TYPE_CHOICES = [
-    (STANDARD_PRODUCT, _("Standard")),
-    (PRODUCT_WITH_VARIANTS, _("Product with variants")),
-    (VARIANT, _("Variant")),
-    (CONFIGURABLE_PRODUCT, _("Configurable product")),
+    (STANDARD_PRODUCT, pgettext_lazy("manage", "Standard")),
+    (PRODUCT_WITH_VARIANTS, pgettext_lazy("manage", "Product with variants")),
+    (VARIANT, pgettext_lazy("manage", "Variant")),
+    (CONFIGURABLE_PRODUCT, pgettext_lazy("manage", "Configurable product")),
 ]
 
 PRODUCT_TYPE_FORM_CHOICES = [
-    (STANDARD_PRODUCT, _("Standard")),
-    (PRODUCT_WITH_VARIANTS, _("Product with variants")),
-    (CONFIGURABLE_PRODUCT, _("Configurable product")),
+    (STANDARD_PRODUCT, pgettext_lazy("manage", "Standard")),
+    (PRODUCT_WITH_VARIANTS, pgettext_lazy("manage", "Product with variants")),
+    (CONFIGURABLE_PRODUCT, pgettext_lazy("manage", "Configurable product")),
 ]
 
 CATEGORY_VARIANT_DEFAULT = -1
@@ -63,8 +63,8 @@ CATEGORY_VARIANT_CHOICES = [
 LIST = 0
 SELECT = 1
 VARIANTS_DISPLAY_TYPE_CHOICES = [
-    (LIST, _("List")),
-    (SELECT, _("Select")),
+    (LIST, pgettext_lazy("manage", "List")),
+    (SELECT, pgettext_lazy("manage", "Select")),
 ]
 
 CONTENT_PRODUCTS = 1
@@ -104,20 +104,20 @@ PROPERTY_TEXT_FIELD = 2
 PROPERTY_SELECT_FIELD = 3
 
 PROPERTY_FIELD_CHOICES = (
-    (PROPERTY_NUMBER_FIELD, _("Float field")),
-    (PROPERTY_TEXT_FIELD, _("Text field")),
-    (PROPERTY_SELECT_FIELD, _("Select field")),
+    (PROPERTY_NUMBER_FIELD, pgettext_lazy("manage", "Float field")),
+    (PROPERTY_TEXT_FIELD, pgettext_lazy("manage", "Text field")),
+    (PROPERTY_SELECT_FIELD, pgettext_lazy("manage", "Select field")),
 )
 
 # What a property's values are to Google: the schema.org property a ProductGroup's variants differ by (variesBy).
 # Only the ones Google supports there and LFS can state as plain text on a variant; suggestedAge and suggestedGender
 # would need an audience with fixed values.
 PROPERTY_GOOGLE_ASPECT_CHOICES = (
-    ("", _("None")),
-    ("size", _("Size")),
-    ("color", _("Color")),
-    ("material", _("Material")),
-    ("pattern", _("Pattern")),
+    ("", pgettext_lazy("manage", "None")),
+    ("size", pgettext_lazy("manage", "Size")),
+    ("color", pgettext_lazy("manage", "Color")),
+    ("material", pgettext_lazy("manage", "Material")),
+    ("pattern", pgettext_lazy("manage", "Pattern")),
 )
 
 PROPERTY_STEP_TYPE_AUTOMATIC = 1
@@ -125,9 +125,9 @@ PROPERTY_STEP_TYPE_FIXED_STEP = 2
 PROPERTY_STEP_TYPE_MANUAL_STEPS = 3
 
 PROPERTY_STEP_TYPE_CHOICES = (
-    (PROPERTY_STEP_TYPE_AUTOMATIC, _("Automatic")),
-    (PROPERTY_STEP_TYPE_FIXED_STEP, _("Fixed step")),
-    (PROPERTY_STEP_TYPE_MANUAL_STEPS, _("Manual steps")),
+    (PROPERTY_STEP_TYPE_AUTOMATIC, pgettext_lazy("manage", "Automatic")),
+    (PROPERTY_STEP_TYPE_FIXED_STEP, pgettext_lazy("manage", "Fixed step")),
+    (PROPERTY_STEP_TYPE_MANUAL_STEPS, pgettext_lazy("manage", "Manual steps")),
 )
 
 
