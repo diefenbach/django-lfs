@@ -270,12 +270,16 @@ In the default theme they are listed on the product page in the tab ``Attachment
 file extension at its end, underscores shown as spaces), its description, and the type and size of the file
 (``PDF · 1.2 MB``). A click opens the file in a new tab.
 
-Add attachments
-    Under ``Add attachments`` drop one or more files on the upload area, or click it to choose them, and click
-    ``Upload attachments``.
+Each attachment has a card: the name of its file, which opens the file in a new tab, its type and size
+(``PDF · 156.5 KB``), and the fields ``Title`` and ``Description``.
+
+Upload attachments
+    Under ``Upload files`` drop one or more files on the upload area, or click it to choose them: they are uploaded
+    at once and appear at the end of the list. Each gets a title made from its file name, without the extension and
+    with underscores as spaces (``MW_Bauplan_2021.pdf`` gives ``MW Bauplan 2021``); change it as you like.
 
 Sort attachments
-    Drag a row to its new place, or move the focus to its handle and press Alt+Arrow up or down.
+    Drag a card to its new place, or move the focus to its handle and press Alt+Arrow up or down.
 
 Change attachments
     Change the ``Title`` or the ``Description``.

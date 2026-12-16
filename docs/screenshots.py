@@ -366,7 +366,13 @@ def create_shop_content(tax: Tax, germany: Country) -> None:
     block = StaticBlock.objects.create(
         name="Shipping info", html="<p>Free shipping in Germany from 50 € – delivered in 1–2 working days.</p>"
     )
-    file = File(content=block, title="Shipping rates", slug="shipping-rates", position=10)
+    file = File(
+        content=block,
+        title="Shipping rates",
+        description="Rates by country and weight.",
+        slug="shipping-rates",
+        position=10,
+    )
     file.file.save("shipping-rates.pdf", pdf_file("Shipping rates"), save=True)
     for title, colour in [
         ("Linen close-up", (190, 170, 140)),

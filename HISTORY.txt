@@ -11,6 +11,8 @@ Added
   missing on the storage, logged as a warning), so a theme can show type and size without breaking the page for a
   missing file. ``file_name`` is the name of the stored file and ``display_title`` the title made readable
   (``MW_Bauplan_2021.pdf`` gives ``MW Bauplan 2021``) by the new function ``lfs.catalog.models.readable_file_title``.
+* The management command ``clean_file_titles`` gives files of static blocks and product attachments uploaded before
+  the readable title a new upload gets, where their title is still the file name; ``--dry-run`` lists the changes.
 
 Changed
 
@@ -203,6 +205,13 @@ Changed
   block, the units, the options of a property, the prices and criteria of shipping and payment methods, discounts
   and other criteria, and the portlets; also for the buttons that take an unsaved new row out again. Before, every
   trash button was red and drew the eye away from the list. Buttons that open a delete dialog stay red.
+* The Files tab of a static block and the Attachments tab of a product look and work alike, like the Images tab: one
+  card per file with its name, which opens the file in a new tab, its type and size (``PDF · 156.5 KB``), and the
+  labelled fields ``Title`` and ``Description``; a static block's file had no description field before. Files dropped
+  on the upload area ``Upload files``, or chosen by clicking it, are uploaded at once; the buttons ``Upload files``
+  and ``Upload attachments`` are gone. The Files tab no longer offers only images in the file dialog. An uploaded
+  file gets a readable title (``MW_Bauplan_2021.pdf`` gives ``MW Bauplan 2021``) instead of its file name, and new
+  attachments come after the stored ones; before, they went to the top of the list.
 
 Fixed
 
