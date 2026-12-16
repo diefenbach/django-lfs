@@ -25,7 +25,10 @@ import lfs.order_numbers.forms
 import lfs.portlet.models
 from lfs.catalog.models import Product
 from lfs.catalog.settings import PRODUCT_WITH_VARIANTS
+from lfs.manage.tests.shop.test_shop_views import page_form_data
 from lfs.manufacturer.models import Manufacturer
+from lfs.order.models import Order
+from lfs.order_numbers.models import OrderNumberGenerator
 
 pytestmark = pytest.mark.django_db
 
@@ -223,3 +226,34 @@ def test_a_theme_translation_of_an_order_state_changes_the_shop_but_not_the_mana
     with translation.override("de"):
         assert order.get_state_display() == "Theme-Bezahlt"
 
+
+@pytest.mark.parametrize(
+    "change, msgid, german",
+    [
+        (
+            {"format": "Order {}"},
+            "This format cannot produce an order number. Use %d for the number, e.g. ACME-%04d.",
+            "Mit diesem Format lässt sich keine Bestellnummer bilden.",
+        ),
+        (
+            {"last": "100"},
+            "The next order number would be %(number)s, which an order already has.",
+            "Die nächste Bestellnummer wäre LFS-101, die bereits eine Bestellung hat.",
+        ),
+    ],
+)
+def test_a_theme_translation_does_not_change_the_errors_of_the_order_numbers(
+    manager, german_catalogs, order, change, msgid, german
+):
+    """The errors of the order number form are the management's; a theme translating the same English sentence for
+    something of its own does not replace them."""
+    german_catalogs[0][msgid] = "Theme-Fehler"
+    OrderNumberGenerator.objects.create(id="order_number", last=105, format="LFS-%d")
+    Order.objects.filter(id=order.id).update(number="LFS-101")
+    url = reverse("lfs_manage_shop_order_numbers")
+    data = page_form_data(manager.get(url).content.decode()) | change
+
+    content = manager.post(url, data, follow=True).content.decode()
+
+    assert "Theme-Fehler" not in content
+    assert german in content

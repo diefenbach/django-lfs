@@ -7194,6 +7194,7 @@ msgstr "Bezahlung ist markiert"
 
 #: order_numbers/forms.py:40
 #, python-format
+msgctxt "manage"
 msgid ""
 "This format cannot produce an order number. Use %d for the number, e.g. "
 "ACME-%04d."
@@ -7203,6 +7204,7 @@ msgstr ""
 
 #: order_numbers/forms.py:54
 #, python-format
+msgctxt "manage"
 msgid "The next order number would be %(number)s, which an order already has."
 msgstr ""
 "Die nächste Bestellnummer wäre %(number)s, die bereits eine Bestellung hat."
