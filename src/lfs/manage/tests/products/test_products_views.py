@@ -761,7 +761,9 @@ class TestAttachmentsTab:
         other.refresh_from_db()
         assert (other.title, other.position) == ("o", 10)
 
-    def test_uploading_adds_the_attachments_titled_readably_after_their_names(self, manager, product, attachments, media_root):
+    def test_uploading_adds_the_attachments_titled_readably_after_their_names(
+        self, manager, product, attachments, media_root
+    ):
         response = manager.post(
             url("attachments", product), {"files[]": [SimpleUploadedFile("Data_sheet__rose.pdf", b"%PDF")]}
         )
