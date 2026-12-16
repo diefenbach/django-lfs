@@ -76,7 +76,8 @@ fields ``Title`` and ``Description``.
 
 Upload files
     Under ``Upload files`` drop one or more files on the upload area, or click it to choose them: they are uploaded
-    at once and appear at the end of the list.
+    at once and appear at the end of the list. Each gets a title made from its file name, without the extension and
+    with underscores as spaces (``MW_Bauplan_2021.pdf`` gives ``MW Bauplan 2021``); change it as you like.
 
 Sort files
     Drag a card to its new place, or move the focus to its handle and press Alt+Arrow up or down.
