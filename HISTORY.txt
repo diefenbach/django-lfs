@@ -170,6 +170,11 @@ Fixed
 * The default theme's German pagination says ``Vorherige Seite`` instead of ``Vorhergende Seite``.
 * The title of the dialog for adding a sub category is translated as a whole: German ``Unterkategorie zu „Garten“
   hinzufügen`` instead of ``Unterkategorie hinzufügen to Garten``.
+* A drag in the category tree or in the lists that pick products (topsellers, featured products, accessories, the
+  products and properties of a property group, ...) is no longer broken off when the page loads something else
+  meanwhile, such as the image browser, which every management page loads right after it is shown. Before, a
+  category dragged in that moment was not sorted, and dropped products stood in the list without being marked or
+  saved.
 
 Removed
 

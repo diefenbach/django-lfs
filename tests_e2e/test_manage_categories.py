@@ -3,10 +3,10 @@ with the lock button, and the browser remembers the choice across page loads) an
 
 from collections.abc import Callable
 
-import pytest
 from playwright.sync_api import Locator, Page, Response, Route, expect
 
 from lfs.catalog.models import Category
+from tests_e2e.test_manage_product_lists import IMAGE_BROWSER, answer_and_wait_for_the_swap
 
 
 def category(name: str, position: int) -> Category:
@@ -41,7 +41,14 @@ TREE_IS_STILL = "() => ![...document.querySelectorAll('#level-1 li')].some(li =>
 
 
 def drag_to_upper_edge(page: Page, source: Locator, target: Locator) -> None:
-    """Drags a category by its handle to the upper edge of a target, so that it lands above it.
+    """Drags a category by its handle to the upper edge of a target, so that it lands above it (see
+    `move_to_upper_edge`)."""
+    move_to_upper_edge(page, source, target)
+    page.mouse.up()
+
+
+def move_to_upper_edge(page: Page, source: Locator, target: Locator) -> None:
+    """Moves a category by its handle to the upper edge of a target, without dropping it yet.
 
     The mouse moves in steps, because SortableJS only moves an item when it sees the pointer pass over the other
     items, and like a hand it waits after each step until the tree stands still: SortableJS ignores the pointer over
@@ -60,7 +67,6 @@ def drag_to_upper_edge(page: Page, source: Locator, target: Locator) -> None:
     for step in range(1, steps + 1):
         page.wait_for_function(TREE_IS_STILL)
         page.mouse.move(x + dx * step, y + dy * step)
-    page.mouse.up()
 
 
 def drag_above(page: Page, source: Locator, target: Locator) -> None:
@@ -145,7 +151,6 @@ def test_search_results_cannot_be_sorted(manager_page: Page, shop) -> None:
     assert parents() == {"Garden": None, "Kitchen": None, "Tools": "Garden", "Plants": "Garden", "Spades": "Tools"}
 
 
-@pytest.mark.skip(reason="flaky in CI: the dragged category sometimes is not moved after a search")
 def test_the_tree_can_be_sorted_again_after_a_search(manager_page: Page, shop) -> None:
     garden, kitchen, tools, plants = garden_tree()
     manager_page.goto(f"/manage/category/{garden.id}/data")
@@ -183,6 +188,29 @@ def test_sorting_reports_that_it_was_saved(manager_page: Page, shop) -> None:
         manager_page.locator(f"#category_{lights.id}"),
     )
     expect(manager_page.get_by_text("The categories have been sorted.")).to_be_visible()
+
+
+def test_a_drag_goes_on_while_the_page_swaps_in_something_else(manager_page: Page, shop) -> None:
+    """Every management page loads the image browser of the text editor once it is shown. Each swap of htmx set the
+    tree up anew, which broke off a drag started before that answer came: the category was not sorted."""
+    lights = category("Lights", position=10)
+    furniture = category("Furniture", position=20)
+    held: list[Route] = []
+    manager_page.route(IMAGE_BROWSER, lambda route: held.append(route))
+    manager_page.goto(f"/manage/category/{lights.id}/data")
+    manager_page.locator("#toggle-dnd").click()
+
+    move_to_upper_edge(
+        manager_page,
+        manager_page.locator(f"#category_{furniture.id} .drag-handle"),
+        manager_page.locator(f"#category_{lights.id}"),
+    )
+    assert len(held) == 1
+    answer_and_wait_for_the_swap(manager_page, held[0])
+    with manager_page.expect_response(SORT_URL):
+        manager_page.mouse.up()
+
+    assert list(Category.objects.order_by("position").values_list("name", flat=True)) == ["Furniture", "Lights"]
 
 
 def test_sorting_that_fails_says_so_and_shows_the_stored_tree_again(manager_page: Page, shop) -> None:
