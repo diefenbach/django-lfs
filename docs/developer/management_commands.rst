@@ -90,11 +90,12 @@ cleanup_orphaned_variants
         $ python manage.py cleanup_orphaned_variants --dry-run
         $ python manage.py cleanup_orphaned_variants
 
-cleanup_orphaned_price_criteria
-    Not run by ``lfs_cleanup``. Deletes the criteria of shipping and payment method prices that have been deleted:
-    before LFS 1.18.6, deleting a price left its criteria behind; now they are deleted with it. Criteria of anything
-    else (methods, discounts, customer taxes) are left alone. The command lists each criterion (id, criterion, price
-    it belonged to); ``--dry-run`` only lists them::
+cleanup_orphaned_criteria
+    Not run by ``lfs_cleanup``. Deletes the criteria whose owner has been deleted: before LFS 1.18.6, deleting a
+    shipping or payment method, one of their prices, a discount or a customer tax left its criteria behind; now they
+    are deleted with it. Criteria of living owners are left alone, and so are the criteria of a model that is not
+    installed (an add-on removed from ``INSTALLED_APPS``), as their owners cannot be checked. The command prints the
+    number of orphaned criteria per kind of owner and the total; ``--dry-run`` only counts them::
 
-        $ python manage.py cleanup_orphaned_price_criteria --dry-run
-        $ python manage.py cleanup_orphaned_price_criteria
+        $ python manage.py cleanup_orphaned_criteria --dry-run
+        $ python manage.py cleanup_orphaned_criteria
