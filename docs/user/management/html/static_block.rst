@@ -68,15 +68,18 @@ Files tab
 Files attached to the static block are offered as ``Downloads`` where the static block appears on a product (in
 the default theme a tab of its own on the product page); on the start page and on categories only the HTML is shown.
 
-Add files
-    Under ``Add files`` drop one or more files on the upload area, or click it to choose them, and click
-    ``Upload files``.
+Each file has a card: its name, which opens the file in a new tab, its type and size (``PDF · 156.5 KB``), and the
+fields ``Title`` and ``Description``.
+
+Upload files
+    Under ``Upload files`` drop one or more files on the upload area, or click it to choose them: they are uploaded
+    at once and appear at the end of the list.
 
 Sort files
-    Drag a row to its new place, or move the focus to its handle and press Alt+Arrow up or down.
+    Drag a card to its new place, or move the focus to its handle and press Alt+Arrow up or down.
 
 Change files
-    Change the ``Title``.
+    Change the ``Title`` or the ``Description``.
 
 Delete files
     Click the trash button of a file: it is marked ``Will be deleted``. Click again (``Undo``) to keep it.

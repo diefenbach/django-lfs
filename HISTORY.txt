@@ -162,6 +162,11 @@ Changed
   field (before ``Produkttyp``). Labels that were wrong or English in German are translated: the checkboxes of a
   variant's SEO tab (before ``Beschreibung`` and ``Zugewiesene Bilder``), the voucher options (``Number prefix``,
   ...), the categories portlet's ``Startebene`` and ``Aufklapptiefe`` and the help text of a property group's name.
+* The Files tab of a static block and the Attachments tab of a product look and work alike, like the Images tab: one
+  card per file with its name, which opens the file in a new tab, its type and size (``PDF · 156.5 KB``), and the
+  labelled fields ``Title`` and ``Description``; a static block's file had no description field before. Files dropped
+  on the upload area ``Upload files``, or chosen by clicking it, are uploaded at once; the buttons ``Upload files``
+  and ``Upload attachments`` are gone. The Files tab no longer offers only images in the file dialog.
 
 Fixed
 

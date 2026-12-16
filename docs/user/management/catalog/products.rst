@@ -266,12 +266,15 @@ Attachments tab
 
 Attachments are files the customer can download on the product page, for instance data sheets.
 
-Add attachments
-    Under ``Add attachments`` drop one or more files on the upload area, or click it to choose them, and click
-    ``Upload attachments``.
+Each attachment has a card: the name of its file, which opens the file in a new tab, its type and size
+(``PDF · 156.5 KB``), and the fields ``Title`` and ``Description``.
+
+Upload attachments
+    Under ``Upload files`` drop one or more files on the upload area, or click it to choose them: they are uploaded
+    at once and appear at the end of the list.
 
 Sort attachments
-    Drag a row to its new place, or move the focus to its handle and press Alt+Arrow up or down.
+    Drag a card to its new place, or move the focus to its handle and press Alt+Arrow up or down.
 
 Change attachments
     Change the ``Title`` or the ``Description``.
