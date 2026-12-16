@@ -127,6 +127,17 @@ class TestOffered:
         assert re.search(rf'name="{tab}_only_active"[^>]*value="1"[^>]*checked', response.content.decode())
         assert set(everything) == {lamp, chair}
 
+    def test_switching_back_on_offers_only_active_products_again(self, manager, host, tab):
+        """htmx sends the switch's own "1" first and the hidden "0" it includes after it."""
+        lamp, _ = product("Lamp"), product("Chair", active=False)
+        manager.get(page(tab, host), {f"{tab}_only_active": "0"})
+
+        response = manager.get(page(tab, host), {f"{tab}_only_active": ["1", "0"]})
+        reloaded = manager.get(page(tab, host), {"keep-filters": "1"})
+
+        assert list(response.context["page"]) == [lamp]
+        assert list(reloaded.context["page"]) == [lamp]
+
     def test_the_products_end_with_a_row_that_loads_the_next_ones_with_the_same_filters(self, manager, host, tab):
         for i in range(51):
             product(f"Lamp {i:02}")

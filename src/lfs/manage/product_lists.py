@@ -124,7 +124,8 @@ def _search(search: str) -> Q:
 
 
 def _only_active(data: QueryDict, key: str, default: bool) -> bool:
-    """Whether to offer only active products. The switch sends a hidden "0" and, when it is on, "1" after it; without
-    either the default applies."""
+    """Whether to offer only active products. The switch sends a hidden "0" and, when it is on, also "1" (htmx puts
+    the switch's own value first, the form after it), so a "1" means on in any order; without either the default
+    applies."""
     values = data.getlist(key)
-    return values[-1] == "1" if values else default
+    return "1" in values if values else default
