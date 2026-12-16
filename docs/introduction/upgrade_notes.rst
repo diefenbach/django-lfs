@@ -59,6 +59,18 @@ Upgrading from 1.18.5 to 1.18.6
    ``LFS_CRITERIA`` itself keeps its own labels and should do the same. Tell your shop managers about the German
    terms: ``Versandart``, ``Zahlungsart``, ``Produktsteuer``, ``Kundensteuer``, ``Shop-Einstellungen``,
    ``Werkzeuge`` and ``Gutscheingruppen``.
+#. Products whose category variant is ``Cheapest variant`` (before ``Cheapest price``) or ``Variant with the
+   cheapest base price`` (before ``Cheapest base price``) and that have no default variant checked (``Automatic``)
+   now open with that variant on the product page, from everywhere: categories, the search, search engines and
+   links to the product's own URL. Adding the product to the cart and sorting by price take that variant too. Check
+   a variant in the column ``Default`` where the product page should keep opening with another one.
+#. The Variants tab no longer offers single variants as category variant; migration ``catalog.0028`` sets
+   ``Default variant`` on every product that had one, whether the variant is active, inactive or gone (an inactive
+   one was shown on category pages before). Where a certain variant should be shown, check it in the column
+   ``Default`` of the Variants tab. ``Product.get_variant_for_category`` takes any value other than the four
+   settings as ``Default variant``. ``Product.get_cheapest_variant()`` and ``get_cheapest_variant_by_base_price()``
+   no longer take a request: they compare the net prices without customer taxes, the same for every visitor, since
+   the result is cached; code that passes a request must drop it.
 #. The management pages have a common header, the tag ``page_header`` of ``lfs_manage_tags`` (see
    :ref:`api_page_header`), and their browser title comes from the block ``title``, which ends with ``" – "``;
    ``manage/base.html`` adds ``LFS``. A theme or add-on that overrides a management page (an object page, a list or

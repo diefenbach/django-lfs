@@ -970,12 +970,39 @@ class TestVariantsTab:
         assert f'<th title="Property group: {group.name}">Colour</th>' in html
 
     def test_saving_stores_the_display_type_and_the_category_variant(self, manager, product):
-        stored = variant(product, "variant")
+        variant(product, "variant")
 
-        self.save(manager, product, {"variants_display_type": "1", "category_variant": str(stored.id)})
+        self.save(manager, product, {"variants_display_type": "1", "category_variant": "-2"})
 
         product.refresh_from_db()
-        assert (product.variants_display_type, product.category_variant) == (1, stored.id)
+        assert (product.variants_display_type, product.category_variant) == (1, -2)
+
+    def test_a_single_variant_can_no_longer_be_saved_as_category_variant(self, manager, product):
+        """Bug: a variant's id was accepted, and category pages showed that variant even when it was inactive."""
+        stored = variant(product, "variant")
+        product.category_variant = -4
+        product.save()
+
+        self.save(manager, product, {"category_variant": str(stored.id)})
+
+        product.refresh_from_db()
+        assert product.category_variant == -4
+
+    def test_the_tab_says_that_automatic_follows_the_category_variant(self, manager, product):
+        """Without a fixed default variant the product page opens with the variant the category variant chooses; the
+        tab said it preselected the first deliverable one."""
+        variant(product, "variant")
+
+        html = manager.get(url("variants", product)).content.decode()
+
+        assert "the product page then opens with the variant that “Category variant” below chooses" in html
+        assert '<label for="default-variant-none" title="Follows “Category variant”">Automatic</label>' in html
+        help_id = re.search(r'<select[^>]*name="category_variant"[^>]*aria-describedby="([^"]+)"', html)[1]
+        assert re.search(
+            rf'id="{help_id}"[^>]*>Decides which variant category pages show and which one the product page opens '
+            r"with.<",
+            html,
+        )
 
     def test_saving_creates_new_local_properties_and_options_in_the_order_shown(self, manager, product):
         size = local_property(product, "Size", ("M",))

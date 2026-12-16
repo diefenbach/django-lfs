@@ -56,7 +56,7 @@ of "Add variants" belong to the empty form #add-variants-form, so they are not p
         </section>
 
         <div class="table-responsive border rounded p-3 mb-4">
-            <p class="form-text mt-0" id="variants-help">{% translate "Leave “Default” on “Automatic”: the product page then preselects the first deliverable variant. Choose a variant only for a reason, such as the most popular size; it stays the default even when it is not deliverable. The checkboxes before SKU, Name and Price use the variant’s own value; unchecked, the parent product’s is used." context "manage" %}</p>
+            <p class="form-text mt-0" id="variants-help">{% translate "Leave “Default” on “Automatic”: the product page then opens with the variant that “Category variant” below chooses. Choose a variant only for a reason, such as the most popular size; it stays the default even when it is not deliverable. The checkboxes before SKU, Name and Price use the variant’s own value; unchecked, the parent product’s is used." context "manage" %}</p>
             <table class="table table-sm align-middle mb-0">
                 <thead>
                     <tr>
@@ -98,7 +98,7 @@ of "Add variants" belong to the empty form #add-variants-form, so they are not p
                     <tbody>
                         <tr>
                             <td colspan="{{ variant_columns|add:-3 }}" class="text-end text-muted">
-                                <label for="default-variant-none" title="{% translate "First deliverable variant" context "manage" %}">{% translate "Automatic" context "manage" %}</label>
+                                <label for="default-variant-none" title="{% translate "Follows “Category variant”" context "manage" %}">{% translate "Automatic" context "manage" %}</label>
                             </td>
                             <td class="text-center"><input type="radio" class="form-check-input" id="default-variant-none" name="default_variant" value="" {% if not default_variant_id %}checked{% endif %}></td>
                             <td></td>
@@ -116,7 +116,7 @@ of "Add variants" belong to the empty form #add-variants-form, so they are not p
             {% if inactive_default_variant %}
                 <div class="alert alert-warning mt-3 mb-0">
                     <i class="bi bi-exclamation-triangle me-2" aria-hidden="true"></i>
-                    {% blocktranslate context "manage" with name=inactive_default_variant.get_name|default:inactive_default_variant.slug %}The default variant “{{ name }}” is inactive, so the shop shows the first deliverable variant instead, as with “Automatic”. Choose “Automatic” or an active variant in the column “Default”.{% endblocktranslate %}
+                    {% blocktranslate context "manage" with name=inactive_default_variant.get_name|default:inactive_default_variant.slug %}The default variant “{{ name }}” is inactive, so the shop chooses the variant as with “Automatic”. Choose “Automatic” or an active variant in the column “Default”.{% endblocktranslate %}
                 </div>
             {% endif %}
         </div>
@@ -125,6 +125,7 @@ of "Add variants" belong to the empty form #add-variants-form, so they are not p
             <div class="col-md-6">
                 <label class="form-label" for="{{ category_variant_form.category_variant.id_for_label }}">{% translate "Category variant" context "manage" %}</label>
                 {{ category_variant_form.category_variant }}
+                <div class="form-text" id="category-variant-help">{% translate "Decides which variant category pages show and which one the product page opens with." context "manage" %}</div>
                 {% if undeliverable_default_variant %}
                     <div class="alert alert-warning mt-2 mb-0">
                         <i class="bi bi-exclamation-triangle me-2" aria-hidden="true"></i>

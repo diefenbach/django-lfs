@@ -51,11 +51,13 @@ CATEGORY_VARIANT_DEFAULT = -1
 CATEGORY_VARIANT_CHEAPEST_PRICE = -2
 CATEGORY_VARIANT_CHEAPEST_BASE_PRICE = -3
 CATEGORY_VARIANT_CHEAPEST_PRICES = -4
+# Which variant category pages show and, without a fixed default variant, which one the product page opens with
+# (see Product.get_default_variant). Shown on the Variants tab of the management only.
 CATEGORY_VARIANT_CHOICES = [
-    (CATEGORY_VARIANT_DEFAULT, _("Default")),
-    (CATEGORY_VARIANT_CHEAPEST_PRICE, _("Cheapest price")),
-    (CATEGORY_VARIANT_CHEAPEST_BASE_PRICE, _("Cheapest base price")),
-    (CATEGORY_VARIANT_CHEAPEST_PRICES, _("Cheapest prices")),
+    (CATEGORY_VARIANT_DEFAULT, pgettext_lazy("manage", "Default variant")),
+    (CATEGORY_VARIANT_CHEAPEST_PRICE, pgettext_lazy("manage", "Cheapest variant")),
+    (CATEGORY_VARIANT_CHEAPEST_BASE_PRICE, pgettext_lazy("manage", "Variant with the cheapest base price")),
+    (CATEGORY_VARIANT_CHEAPEST_PRICES, pgettext_lazy("manage", "From prices")),
 ]
 
 LIST = 0
