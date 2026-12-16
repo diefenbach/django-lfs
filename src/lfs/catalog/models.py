@@ -1,5 +1,6 @@
 from html import unescape
 import math
+import os
 import secrets
 import sys
 import uuid
@@ -3093,6 +3094,11 @@ class ProductAttachment(models.Model):
         if self.file.url:
             return self.file.url
         return None
+
+    @property
+    def file_type(self) -> str:
+        """The upper-case extension of the file name without the dot ("PDF", "JPG"), or "" if it has none."""
+        return os.path.splitext(os.path.basename(self.file.name or ""))[1][1:].upper()
 
 
 class Unit(models.Model):
