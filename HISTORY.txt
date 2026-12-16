@@ -197,9 +197,12 @@ Changed
 * While every image of the list is marked, ``Select all`` says ``Deselect all`` and takes the marks back; it says
   ``Select all`` again as soon as one image is not marked, also after more images were loaded. This holds for the
   image library and a product's Images tab.
-* The trash buttons of the lists that mark items ``Will be deleted`` (the image library, a product's images and
-  attachments, the files of a static block, the units) are grey until the pointer or the focus is on them, then red;
-  a marked item's button is filled red. Before, every trash button was red and drew the eye away from the list.
+* The trash buttons that mark a row or item ``Will be deleted`` or ``Will be removed`` are grey until the pointer or
+  the focus is on them, then red; a marked row's button is filled red. This holds for the image library, a product's
+  images, attachments, variants, local properties and their options, and property groups, the files of a static
+  block, the units, the options of a property, the prices and criteria of shipping and payment methods, discounts
+  and other criteria, and the portlets; also for the buttons that take an unsaved new row out again. Before, every
+  trash button was red and drew the eye away from the list. Buttons that open a delete dialog stay red.
 
 Fixed
 
