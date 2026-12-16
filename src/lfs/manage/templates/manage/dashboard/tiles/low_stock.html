@@ -5,23 +5,25 @@
     </div>
     <div class="card-body">
         {% if data.products %}
-        <table class="table table-sm table-hover mb-0">
-            <thead>
-                <tr>
-                    <th>{% translate 'Product' context "manage" %}</th>
-                    <th class="text-end">{% translate 'Stock amount' context "manage" %}</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for product in data.products %}
-                {# The link stretches over the whole row: a click anywhere in it opens the product. #}
-                <tr class="position-relative">
-                    <td class="dashboard-name text-truncate"><a class="stretched-link text-reset text-decoration-none" href="{% url 'lfs_manage_product_data' product.product_id %}" title="{{ product.name }}">{{ product.name }}</a></td>
-                    <td class="text-end">{{ product.stock|floatformat:"-2g" }}</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table class="table table-sm table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>{% translate 'Product' context "manage" %}</th>
+                        <th class="text-end">{% translate 'Stock amount' context "manage" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in data.products %}
+                    {# The link stretches over the whole row: a click anywhere in it opens the product. #}
+                    <tr class="position-relative">
+                        <td class="dashboard-name text-truncate"><a class="stretched-link text-reset text-decoration-none" href="{% url 'lfs_manage_product_data' product.product_id %}" title="{{ product.name }}">{{ product.name }}</a></td>
+                        <td class="text-end">{{ product.stock|floatformat:"-2g" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
         {% else %}
         <p class="text-muted mb-0">{% blocktranslate context "manage" with threshold=data.threshold %}No products with a stock amount from 1 to {{ threshold }}.{% endblocktranslate %}</p>
         {% endif %}

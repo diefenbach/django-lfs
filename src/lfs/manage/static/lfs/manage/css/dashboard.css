@@ -14,6 +14,13 @@
     display: none;
 }
 
+/* A tile's list and a name in it that is cut off with an ellipsis give way on every width; without this a long name
+   makes its tile, and on a phone the whole page, wider than the window. */
+.dashboard-fit,
+.dashboard-fit .text-truncate {
+    min-width: 0;
+}
+
 /* Room below the last row for the footer, which stays fixed at the bottom of the window and would cover it. */
 #dashboard {
     padding-bottom: 3rem;
@@ -67,10 +74,6 @@
     .dashboard-cell .dashboard-name {
         max-width: 0;
         width: 100%;
-    }
-
-    .dashboard-fit {
-        min-width: 0;
     }
 
     /* A hidden entry stays hidden also when a utility class (d-flex) sets its display. */

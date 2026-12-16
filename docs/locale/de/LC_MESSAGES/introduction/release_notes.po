@@ -7,15 +7,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-lfs 1.11\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 07:22+0100\n"
+"POT-Creation-Date: 2026-12-16 07:27+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: django-lfs\n"
-"Language: de\n"
 "Language-Team: German\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.19.0\n"
 
 msgid "Release notes"
@@ -27,14 +27,12 @@ msgstr "Alle Änderungen jeder LFS-Version, die neueste zuerst. Was beim Aktuali
 msgid "1.18.6 (unreleased)"
 msgstr "1.18.6 (unveröffentlicht)"
 
-msgid "Added"
-msgstr "Hinzugefügt"
-
-msgid "``ProductAttachment`` and ``File`` (the files of a static block) have the properties ``file_type`` (the upper-case extension of the file name, for instance ``PDF``) and ``file_size`` (the size in bytes, or ``None`` if the file is missing on the storage, logged as a warning), so a theme can show type and size without breaking the page for a missing file. ``file_name`` is the name of the stored file and ``display_title`` the title made readable (``MW_Bauplan_2021.pdf`` gives ``MW Bauplan 2021``) by the new function ``lfs.catalog.models.readable_file_title``."
-msgstr "``ProductAttachment`` und ``File`` (die Dateien eines statischen Blocks) haben die Properties ``file_type`` (die Endung des Dateinamens in Großbuchstaben, zum Beispiel ``PDF``) und ``file_size`` (die Größe in Bytes, oder ``None``, wenn die Datei im Speicher fehlt, als Warnung protokolliert), sodass ein Theme Typ und Größe anzeigen kann, ohne dass eine fehlende Datei die Seite scheitern lässt. ``file_name`` ist der Name der gespeicherten Datei und ``display_title`` der Titel, lesbar gemacht (``MW_Bauplan_2021.pdf`` ergibt ``MW Bauplan 2021``) von der neuen Funktion ``lfs.catalog.models.readable_file_title``."
-
 msgid "Changed"
 msgstr "Geändert"
+
+#, python-format
+msgid "The management follows one width rule on every page: single-column forms, rich text editors, upload areas, single search fields and small edit tables are at most 48rem wide (before, the data of pages, static blocks, categories, manufacturers, properties, the vouchers, the state of a review and the data of a variant ran over the whole screen, up to 1800 pixels on a wide one), while lists, data tables and grids keep the full width. The list on the left of a page is 22% of the window, at least 15rem and at most 22rem, instead of a quarter of it, and the content takes the rest. A variant shows the value of its product as a grey line under the field (``Base product: …``) instead of beside it, and the current image of a category or manufacturer stands above its upload field instead of below the static blocks. The image library and a product's Images tab show more columns on screens from 1920 pixels instead of bigger cards. On a phone the dashboard and the shop's carousel tab no longer scroll sideways."
+msgstr "Die Verwaltung folgt auf jeder Seite einer Breitenregel: Einspaltige Formulare, Rich-Text-Editoren, Upload-Bereiche, einzelne Suchfelder und kleine Bearbeitungstabellen sind höchstens 48rem breit (vorher liefen die Daten von Seiten, statischen Blöcken, Kategorien, Herstellern, Eigenschaften, die Gutscheine, der Status einer Bewertung und die Daten einer Variante über den ganzen Bildschirm, auf einem breiten bis zu 1800 Pixel), während Listen, Datentabellen und Raster die volle Breite behalten. Die Liste links auf einer Seite ist 22 % des Fensters breit, mindestens 15rem und höchstens 22rem, statt eines Viertels davon, und der Inhalt nimmt den Rest ein. Eine Variante zeigt den Wert ihres Produkts als graue Zeile unter dem Feld (``Basisprodukt: …``) statt daneben, und das aktuelle Bild einer Kategorie oder eines Herstellers steht über seinem Upload-Feld statt unter den statischen Blöcken. Das Bildarchiv und der Tab Bilder eines Produkts zeigen auf Bildschirmen ab 1920 Pixeln mehr Spalten statt größerer Karten. Auf einem Handy scrollen das Dashboard und der Karussell-Tab des Shops nicht mehr seitlich."
 
 msgid "The Prices tab of a shipping or payment method is saved with the save pill, like its Criteria tab: ``Add Price`` adds a row on the page instead of storing a price 0.00 at once, the trash button of a price marks it ``Will be removed`` instead of deleting the selected prices at once, and ``Save`` stores all changes in one go; ``Cancel`` discards them. Saving checks every row and shows the errors at the rows; before, an invalid price was stored as 0. The buttons ``Update Prices`` and ``Delete Selected`` are gone."
 msgstr "Der Reiter Preise einer Versand- oder Zahlungsart wird wie ihr Reiter Kriterien mit der Speichern-Leiste gespeichert: ``Preis hinzufügen`` fügt eine Zeile auf der Seite hinzu, statt sofort einen Preis 0,00 zu speichern, der Papierkorb eines Preises markiert ihn mit ``Wird entfernt``, statt die ausgewählten Preise sofort zu löschen, und ``Speichern`` speichert alle Änderungen auf einmal; ``Abbrechen`` verwirft sie. Beim Speichern wird jede Zeile geprüft, und die Fehler stehen an den Zeilen; bisher wurde ein ungültiger Preis als 0 gespeichert. Die Schaltflächen ``Preise aktualisieren`` und ``Ausgewählte löschen`` gibt es nicht mehr."
@@ -378,6 +376,12 @@ msgstr "Das Paket auf PyPI enthält wieder die Templates und statischen Dateien 
 
 msgid "1.18.0 (2026-12-12)"
 msgstr "1.18.0 (2026-12-12)"
+
+msgid "Added"
+msgstr "Hinzugefügt"
+
+msgid "``ProductAttachment`` and ``File`` (the files of a static block) have the properties ``file_type`` (the upper-case extension of the file name, for instance ``PDF``) and ``file_size`` (the size in bytes, or ``None`` if the file is missing on the storage, logged as a warning), so a theme can show type and size without breaking the page for a missing file. ``file_name`` is the name of the stored file and ``display_title`` the title made readable (``MW_Bauplan_2021.pdf`` gives ``MW Bauplan 2021``) by the new function ``lfs.catalog.models.readable_file_title``."
+msgstr "``ProductAttachment`` und ``File`` (die Dateien eines statischen Blocks) haben die Properties ``file_type`` (die Endung des Dateinamens in Großbuchstaben, zum Beispiel ``PDF``) und ``file_size`` (die Größe in Bytes, oder ``None``, wenn die Datei im Speicher fehlt, als Warnung protokolliert), sodass ein Theme Typ und Größe anzeigen kann, ohne dass eine fehlende Datei die Seite scheitern lässt. ``file_name`` ist der Name der gespeicherten Datei und ``display_title`` der Titel, lesbar gemacht (``MW_Bauplan_2021.pdf`` ergibt ``MW Bauplan 2021``) von der neuen Funktion ``lfs.catalog.models.readable_file_title``."
 
 msgid "Sandbox for developers: a clone of django-lfs runs a shop with demo data. ``bin/setup`` creates the SQLite database in ``sandbox/``, the shop (``lfs_init``), the demo data (``lfs_seed``) and the user ``admin`` (password ``admin``); ``bin/run`` starts it on http://127.0.0.1:8042/. ``bin/setup --empty`` leaves out the demo data. Add-ons join through ``SANDBOX_APPS``. The sandbox is only in the repository, not in the package."
 msgstr "Sandbox für Entwickler: Ein Klon von django-lfs betreibt einen Shop mit Demodaten. ``bin/setup`` legt die SQLite-Datenbank in ``sandbox/`` an, den Shop (``lfs_init``), die Demodaten (``lfs_seed``) und den Benutzer ``admin`` (Passwort ``admin``); ``bin/run`` startet sie auf http://127.0.0.1:8042/. ``bin/setup --empty`` lässt die Demodaten weg. Add-ons kommen über ``SANDBOX_APPS`` dazu. Die Sandbox liegt nur im Repository, nicht im Paket."
@@ -2690,4 +2694,3 @@ msgstr "Erste öffentliche Beta-Version"
 
 #~ msgid "1.18.5 (unreleased)"
 #~ msgstr "1.18.5 (unveröffentlicht)"
-

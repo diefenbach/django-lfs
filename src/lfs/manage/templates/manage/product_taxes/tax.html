@@ -7,7 +7,7 @@
 {% block content %}
     <div class="lfs-taxes">
         <div class="row">
-            <aside class="col-12 col-md-3 bg-body border-end p-4 pt-3 scrollable-content">
+            <aside class="col-12 lfs-sidebar bg-body border-end p-4 pt-3 scrollable-content">
                 <div class="padding-bottom-100">
                     <div class="mb-3 fw-semibold">{% translate "Product taxes" context "manage" %}</div>
                     <div id="taxes-list" class="list-group">
@@ -26,7 +26,7 @@
                 </div>                            
             </aside>
 
-            <main class="col-12 col-md-9 p-4 pt-3 scrollable-content">
+            <main class="col-12 col-md p-4 pt-3 scrollable-content">
                 <div class="padding-bottom-100">
                     {% with header_title=tax.rate|percent %}
                     {% translate "Product taxes" context "manage" as header_section %}

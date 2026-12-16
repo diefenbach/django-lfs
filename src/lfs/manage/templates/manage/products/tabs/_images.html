@@ -24,7 +24,7 @@
             <div class="d-flex justify-content-end mb-3">
                 {% include "manage/snippets/select_all_items.html" %}
             </div>
-            <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3" data-sortable-items>
+            <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3 lfs-image-grid" data-sortable-items>
                 {% for image in product.images.all %}
                     <div class="col" data-item>
                         <div class="card h-100 lfs-sortable-card">

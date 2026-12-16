@@ -770,6 +770,27 @@ global images and a product's Images tab), with the parameter ``action`` for the
     Deleting needs ``confirmed``: without it nothing is saved and the function returns ``False``, otherwise
     ``True``.
 
+.. _api_manage_widths:
+
+Widths of the management pages
+------------------------------
+
+The management uses one width rule, and a page of an add-on should follow it:
+
+* A single column of fields (labels above the fields), also with a rich text editor, an upload area or a single
+  search field, and a small edit table with one or two text columns (files, carousel, property options) stand in a
+  container with the class ``lfs-form-width``: as wide as the window on a phone, at most 48rem on a wider screen.
+  There are no forms with two columns: a variant shows its product's value under its field
+  (``manage/snippets/inherited_value.html``), and the current image of a category or manufacturer stands above its
+  upload field (``manage/snippets/image_field.html``).
+* Data tables, lists, pickers and grids take the full width of the content. A table stands in a ``<div
+  class="table-responsive">``, so that it scrolls sideways on a phone instead of the page.
+* A page with a list on the left has the classes ``col-12 lfs-sidebar`` on its ``<aside>`` and ``col-12 col-md`` on
+  its ``<main>``: from 768 pixels (``md``) the list is 22% of the window wide, at least 15rem and at most 22rem, and
+  the content takes the rest. On a phone the list stands above the content.
+* An image grid (``row row-cols-…`` with the class ``lfs-image-grid``) shows as many columns as fit from 1920 pixels,
+  so that its cards keep about the size they have at 1440 pixels.
+
 .. _api_page_header:
 
 Page header, title and empty state

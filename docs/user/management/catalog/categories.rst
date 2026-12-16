@@ -92,8 +92,8 @@ Exclude from navigation
 
 Image
     The image of the category, displayed in category overviews and on the category page. Drop an image file on the
-    upload area or click it to choose one; it is stored with ``Save``. Check ``Delete image`` beside the ``Current
-    Image`` to remove it.
+    upload area or click it to choose one; it is stored with ``Save``. The ``Current image`` stands above the upload
+    area; check ``Delete image`` below it to remove it.
 
 Static block Above / Static block Below
     An optional :ref:`static block <static_blocks_concepts>`, displayed above resp. below the products or sub
