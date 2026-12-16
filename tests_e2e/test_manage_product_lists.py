@@ -9,7 +9,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 import pytest
-from playwright.sync_api import Locator, Page, Route, expect
+from playwright.sync_api import Locator, Page, expect
 
 from lfs.catalog.models import Category, Product
 from lfs.catalog.settings import PRODUCT_WITH_VARIANTS, VARIANT
@@ -279,31 +279,28 @@ def test_dragging_over_the_products_marks_them_instead_of_showing_where_a_row_wo
     expect(card).not_to_have_class(re.compile(r"\bdrop-target\b"))
 
 
-IMAGE_BROWSER = "**/manage/tinymce/image-browser/**"
-
-
-def answer_and_wait_for_the_swap(page: Page, route: Route) -> None:
-    """Lets a held htmx request go on and waits until htmx has swapped and settled its answer."""
-    page.evaluate("document.addEventListener('htmx:afterSettle', () => { window.lfsSettled = true; }, {once: true})")
-    route.continue_()
-    page.wait_for_function("window.lfsSettled === true")
+def swap_in_something_else(page: Page) -> None:
+    """Lets htmx swap the images of the image browser into its closed dialog, elsewhere on the page, and waits until
+    htmx has settled them."""
+    page.evaluate(
+        """() => new Promise((resolve) => {
+            document.addEventListener('htmx:afterSettle', resolve, {once: true});
+            htmx.ajax('GET', '/manage/tinymce/image-browser/', '#imageContainer');
+        })"""
+    )
 
 
 def test_a_drag_goes_on_while_the_page_swaps_in_something_else(manager_page: Page, list_page: ListPage) -> None:
-    """Every management page loads the image browser of the text editor once it is shown. Each swap of htmx set the
-    lists up anew, which broke off a drag started before that answer came: the dropped row stood in the list, but was
-    neither marked nor saved."""
+    """Each swap of htmx, also one elsewhere on the page, set the lists up anew, which broke off a drag going on: the
+    dropped row stood in the list, but was neither marked nor saved."""
     picked(list_page, "Lamp")
     product("Apple")
-    held: list[Route] = []
-    manager_page.route(IMAGE_BROWSER, lambda route: held.append(route))
     manager_page.goto(list_page.url)
 
     box = row(picks(manager_page), "Lamp").bounding_box()
     assert box is not None
     move_to(manager_page, row(products(manager_page), "Apple"), box["x"] + 50, box["y"] + box["height"] - 3)
-    assert len(held) == 1
-    answer_and_wait_for_the_swap(manager_page, held[0])
+    swap_in_something_else(manager_page)
     manager_page.mouse.up()
 
     expect(row(picks(manager_page), "Apple").get_by_text("New")).to_be_visible()

@@ -320,8 +320,8 @@ if (document.readyState === 'loading') {
 
 // The sidebar search swaps the list of categories; the new list needs its own Sortables, at once when it is swapped
 // in (htmx settles it a moment later, when a drag may have begun). Only a new list: every swap of htmx comes here,
-// also one elsewhere on the page (the image browser, which every page loads once it is shown), and setting up the
-// same list anew broke off a drag going on.
+// also one elsewhere on the page (such as the images of the image browser), and setting up the same list anew broke
+// off a drag going on.
 document.addEventListener('htmx:afterSwap', () => {
     if (isDnDEnabled() && !document.getElementById('level-1')?.sortable) initAllSortables();
 });

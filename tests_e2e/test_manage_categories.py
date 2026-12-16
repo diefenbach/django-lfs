@@ -6,7 +6,7 @@ from collections.abc import Callable
 from playwright.sync_api import Locator, Page, Response, Route, expect
 
 from lfs.catalog.models import Category
-from tests_e2e.test_manage_product_lists import IMAGE_BROWSER, answer_and_wait_for_the_swap
+from tests_e2e.test_manage_product_lists import swap_in_something_else
 
 
 def category(name: str, position: int) -> Category:
@@ -191,12 +191,10 @@ def test_sorting_reports_that_it_was_saved(manager_page: Page, shop) -> None:
 
 
 def test_a_drag_goes_on_while_the_page_swaps_in_something_else(manager_page: Page, shop) -> None:
-    """Every management page loads the image browser of the text editor once it is shown. Each swap of htmx set the
-    tree up anew, which broke off a drag started before that answer came: the category was not sorted."""
+    """Each swap of htmx, also one elsewhere on the page, set the tree up anew, which broke off a drag going on: the
+    category was not sorted."""
     lights = category("Lights", position=10)
     furniture = category("Furniture", position=20)
-    held: list[Route] = []
-    manager_page.route(IMAGE_BROWSER, lambda route: held.append(route))
     manager_page.goto(f"/manage/category/{lights.id}/data")
     manager_page.locator("#toggle-dnd").click()
 
@@ -205,8 +203,7 @@ def test_a_drag_goes_on_while_the_page_swaps_in_something_else(manager_page: Pag
         manager_page.locator(f"#category_{furniture.id} .drag-handle"),
         manager_page.locator(f"#category_{lights.id}"),
     )
-    assert len(held) == 1
-    answer_and_wait_for_the_swap(manager_page, held[0])
+    swap_in_something_else(manager_page)
     with manager_page.expect_response(SORT_URL):
         manager_page.mouse.up()
 
