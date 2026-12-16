@@ -1,8 +1,12 @@
 {% extends "manage/snippets/delete_dialog.html" %}
 {% load i18n %}
+{% comment %}
+The delete dialog for the images marked on the list of the library (DeleteImagesConfirmView): their number, and the
+texts that still show some of them ("usages", lfs.manage.images.usages), which would show a broken image.
+{% endcomment %}
 
-{% block title %}{% translate "Delete Images" context "manage" %}{% endblock %}
-{% block submit_label %}{% translate "Delete Images" context "manage" %}{% endblock %}
+{% block title %}{% translate "Delete images" context "manage" %}{% endblock %}
+{% block submit_label %}{% translate "Delete images" context "manage" %}{% endblock %}
 
 {% block dialog %}
     {% if selected_count %}
@@ -18,9 +22,15 @@
 {% block question %}{% translate "Are you sure you want to delete the selected images?" context "manage" %}{% endblock %}
 
 {% block details %}
-    <dt class="col-sm-4">{% translate "Selected Images" context "manage" %}:</dt>
+    <dt class="col-sm-4">{% translate "Images" context "manage" %}</dt>
     <dd class="col-sm-8">{{ selected_count }}</dd>
+    {% if usages %}
+        <dt class="col-sm-4">{% translate "Used in" context "manage" %}</dt>
+        <dd class="col-sm-8">{% for usage in usages %}{{ usage.label }}{% if not forloop.last %}, {% endif %}{% endfor %}</dd>
+    {% endif %}
 {% endblock %}
+
+{% block consequences %}{% if usages %}{% translate "These texts will show a missing image instead." context "manage" %}{% endif %}{% endblock %}
 
 {% block action %}{% url 'lfs_manage_images_delete' %}{% endblock %}
 

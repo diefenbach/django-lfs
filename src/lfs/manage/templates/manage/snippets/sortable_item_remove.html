@@ -1,14 +1,14 @@
 {% load i18n %}
 {% comment %}
-The trash button of an item of a list sorted by hand (sortable-items.js): it marks the item "Will be removed" until it
+The trash button of an item of a list sorted by hand (sortable-items.js): it marks the item "Will be deleted" until it
 is clicked again; saving deletes the marked items.
 {% endcomment %}
-<span class="badge text-bg-danger" data-removed-badge hidden>{% translate "Will be removed" context "manage" %}</span>
+<span class="badge text-bg-danger" data-removed-badge hidden>{% translate "Will be deleted" context "manage" %}</span>
 <button type="button"
         class="btn btn-sm btn-outline-danger"
         data-item-remove
-        title="{% translate 'Remove' context "manage" %}"
-        aria-label="{% translate 'Remove' context "manage" %}"
+        title="{% translate 'Delete' context "manage" %}"
+        aria-label="{% translate 'Delete' context "manage" %}"
         data-label-undo="{% translate 'Undo' context "manage" %}">
     <i class="bi bi-trash" aria-hidden="true"></i>
 </button>

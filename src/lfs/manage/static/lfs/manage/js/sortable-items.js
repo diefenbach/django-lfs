@@ -5,8 +5,9 @@
  * - The items of [data-sortable-items] ([data-item]) are sorted by dragging them (SortableJS); with the keyboard,
  *   Alt+Arrow on the focused handle ([data-item-handle]) moves its item one place. Each item sends its id in the
  *   hidden input "item", so the form sends the items in the order shown, and that is the order they are saved in.
- * - The trash button ([data-item-remove]) marks an item "Will be removed": its fields are disabled and its hidden
+ * - The trash button ([data-item-remove]) marks an item "Will be deleted": its fields are disabled and its hidden
  *   input "delete-<id>" is enabled instead, so saving deletes it. Clicking again (Undo) takes the mark back.
+ * - "Select all" ([data-items-select-all]) marks every item of its form that is not marked yet.
  * - Saving while items are marked asks first ([data-remove-confirm], a modal); its button submits with "confirmed".
  *
  * Nothing is stored before the form is saved. The save pill (shared.js) sees items moved by itself (the order of
@@ -62,6 +63,14 @@
         button.title = label;
         button.querySelector("i").className = removing ? "bi bi-arrow-counterclockwise" : "bi bi-trash";
         button.dispatchEvent(new Event("change", {bubbles: true}));
+    });
+
+    document.addEventListener("click", function (event) {
+        const button = event.target.closest("[data-items-select-all]");
+        if (!button) return;
+        button.form.querySelectorAll(ITEM + ":not(.is-removed) [data-item-remove]").forEach(function (remove) {
+            remove.click();
+        });
     });
 
     document.addEventListener("submit", function (event) {

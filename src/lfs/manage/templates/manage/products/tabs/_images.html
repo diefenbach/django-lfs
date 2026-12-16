@@ -21,6 +21,9 @@
         <form method="post" class="mb-4">
             {% csrf_token %}
             <input type="hidden" name="action" value="update">
+            <div class="d-flex justify-content-end mb-3">
+                {% include "manage/snippets/select_all_items.html" %}
+            </div>
             <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3" data-sortable-items>
                 {% for image in product.images.all %}
                     <div class="col" data-item>
@@ -53,21 +56,4 @@
     {% endif %}
 </div>
 
-<hr class="my-4">
-
-<h3 class="h5 mb-3">{% translate 'Add images' context "manage" %}</h3>
-
-<div id="image-upload-section">
-    <form id="image_upload" method="POST" enctype="multipart/form-data">
-        {% csrf_token %}
-        
-        <div class="mb-3">
-            <input class="form-control" type="file" name="files[]" multiple accept="image/*">
-        </div>
-        <button class="btn btn-primary" type="submit" name="action" value="upload">
-            <i class="bi bi-upload me-1"></i>
-            {% translate 'Upload images' context "manage" %}
-        </button>
-    </form>
-</div>
-
+{% include "manage/snippets/upload_images.html" %}
