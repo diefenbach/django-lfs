@@ -3,6 +3,7 @@ from typing import Dict, List, Tuple, Any, Optional
 from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
+from django.forms import modelform_factory
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
@@ -14,6 +15,8 @@ from lfs.catalog.models import StaticBlock, File
 from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
 from lfs.manage.static_blocks.forms import FileUploadForm
 from lfs.manage.utils import save_sorted_items
+
+LABELS = {"name": pgettext_lazy("manage", "Name"), "html": pgettext_lazy("manage", "HTML")}
 
 
 class ManageStaticBlocksView(PermissionRequiredMixin, RedirectView):
@@ -97,7 +100,7 @@ class StaticBlockDataView(PermissionRequiredMixin, StaticBlockTabMixin, UpdateVi
     """View for data tab of a StaticBlock."""
 
     model = StaticBlock
-    fields = ["name", "html"]
+    form_class = modelform_factory(StaticBlock, fields=("name", "html"), labels=LABELS)
     tab_name = "data"
     help_anchor = "static-blocks-management-data"
     pk_url_kwarg = "id"
@@ -197,7 +200,7 @@ class StaticBlockCreateView(HtmxRedirectMixin, SuccessMessageMixin, PermissionRe
     """Provides a modal form to add a new static block."""
 
     model = StaticBlock
-    fields = ["name"]
+    form_class = modelform_factory(StaticBlock, fields=("name",), labels=LABELS)
     template_name = "manage/static_blocks/add_static_block.html"
     permission_required = "core.manage_shop"
     success_message = pgettext_lazy("manage", "Static block has been added.")

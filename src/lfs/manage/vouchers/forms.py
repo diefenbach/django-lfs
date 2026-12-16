@@ -15,6 +15,12 @@ class VoucherOptionsForm(forms.ModelForm):
     class Meta:
         model = VoucherOptions
         exclude = ()
+        labels = {
+            "number_prefix": pgettext_lazy("manage", "Number prefix"),
+            "number_suffix": pgettext_lazy("manage", "Number suffix"),
+            "number_length": pgettext_lazy("manage", "Number length"),
+            "number_letters": pgettext_lazy("manage", "Number letters"),
+        }
 
 
 class VoucherGroupAddForm(forms.ModelForm):
@@ -23,6 +29,7 @@ class VoucherGroupAddForm(forms.ModelForm):
     class Meta:
         model = VoucherGroup
         fields = ("name",)
+        labels = {"name": pgettext_lazy("manage", "Name")}
 
 
 class VoucherGroupForm(forms.ModelForm):
@@ -31,6 +38,7 @@ class VoucherGroupForm(forms.ModelForm):
     class Meta:
         model = VoucherGroup
         fields = ("name", "position")
+        labels = {"name": pgettext_lazy("manage", "Name"), "position": pgettext_lazy("manage", "Position")}
 
 
 class VoucherForm(forms.Form):

@@ -13,6 +13,7 @@ from django.views.generic import UpdateView, CreateView, DeleteView, RedirectVie
 from lfs.caching.utils import lfs_get_object_or_404
 from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
 from lfs.manage.manufacturers.forms import ManufacturerAddForm, ManufacturerForm
+from lfs.manage.forms import seo_form
 from lfs.manage.portlets.views import PortletsInlineView
 from lfs.catalog.models import Product
 from lfs.catalog.settings import VARIANT
@@ -232,7 +233,7 @@ class ManufacturerSEOView(PermissionRequiredMixin, ManufacturerTabMixin, UpdateV
     """View for SEO tab of a Manufacturer."""
 
     model = Manufacturer
-    fields = ["meta_title", "meta_description", "meta_keywords"]
+    form_class = seo_form(Manufacturer)
     tab_name = "seo"
     help_anchor = "manufacturers-management-seo"
     pk_url_kwarg = "id"

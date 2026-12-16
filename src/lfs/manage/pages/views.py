@@ -12,6 +12,7 @@ from django.views.generic import UpdateView, CreateView, DeleteView, RedirectVie
 from lfs.caching.utils import lfs_get_object_or_404
 from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
 from lfs.manage.pages.forms import PageAddForm, PageForm
+from lfs.manage.forms import seo_form
 from lfs.manage.portlets.views import PortletsInlineView
 from lfs.page.models import Page
 
@@ -156,7 +157,7 @@ class PageSEOView(PermissionRequiredMixin, PageTabMixin, UpdateView):
     """View for SEO tab of a Page."""
 
     model = Page
-    fields = ["meta_title", "meta_description", "meta_keywords"]
+    form_class = seo_form(Page)
     tab_name = "seo"
     help_anchor = "pages-management-seo"
     pk_url_kwarg = "id"

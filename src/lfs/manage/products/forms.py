@@ -1,3 +1,5 @@
+"""Forms of a product's tabs in the management, and of its variants."""
+
 from django import forms
 from django.forms import ModelForm, ChoiceField
 from django.forms.utils import ErrorList
@@ -18,9 +20,77 @@ from lfs.catalog.settings import CATEGORY_VARIANT_CHOICES
 from lfs.catalog.settings import PRODUCT_TEMPLATES
 from lfs.catalog.settings import PRODUCT_TYPE_FORM_CHOICES
 from lfs.core.widgets.checkbox import LFSCheckboxInput
-from lfs.manage.forms import CheckboxClassMixin
+from lfs.manage.forms import SEO_LABELS, CheckboxClassMixin
 from lfs.manage.static_blocks.forms import setup_static_block_field
 from lfs.settings import lfs_setting
+
+# The labels of a product's fields in every product form of the management.
+LABELS = {
+    "active": pgettext_lazy("manage", "Active"),
+    "sub_type": pgettext_lazy("manage", "Product type"),
+    "name": pgettext_lazy("manage", "Name"),
+    "slug": pgettext_lazy("manage", "Slug"),
+    "manufacturer": pgettext_lazy("manage", "Manufacturer"),
+    "sku": pgettext_lazy("manage", "SKU"),
+    "sku_manufacturer": pgettext_lazy("manage", "Manufacturer SKU"),
+    "price": pgettext_lazy("manage", "Price"),
+    "tax": pgettext_lazy("manage", "Tax"),
+    "price_calculator": pgettext_lazy("manage", "Price calculator"),
+    "short_description": pgettext_lazy("manage", "Short description"),
+    "description": pgettext_lazy("manage", "Description"),
+    "for_sale": pgettext_lazy("manage", "For sale"),
+    "for_sale_price": pgettext_lazy("manage", "For sale price"),
+    "static_block": pgettext_lazy("manage", "Static block"),
+    "template": pgettext_lazy("manage", "Product template"),
+    "active_price_calculation": pgettext_lazy("manage", "Active price calculation"),
+    "price_calculation": pgettext_lazy("manage", "Price calculation"),
+    "price_unit": pgettext_lazy("manage", "Price unit"),
+    "unit": pgettext_lazy("manage", "Quantity field unit"),
+    "type_of_quantity_field": pgettext_lazy("manage", "Type of quantity field"),
+    "base_price_unit": pgettext_lazy("manage", "Base price unit"),
+    "base_price_amount": pgettext_lazy("manage", "Base price amount"),
+    # A variant's checkboxes: use its own value instead of the parent's.
+    "active_name": pgettext_lazy("manage", "Active name"),
+    "active_sku": pgettext_lazy("manage", "Active SKU"),
+    "active_price": pgettext_lazy("manage", "Active price"),
+    "active_short_description": pgettext_lazy("manage", "Active short description"),
+    "active_description": pgettext_lazy("manage", "Active description"),
+    # Named like the field of the parent, which the variant takes or overrides.
+    "active_for_sale": pgettext_lazy("manage", "For sale"),
+    "active_for_sale_price": pgettext_lazy("manage", "Active for sale price"),
+    "active_related_products": pgettext_lazy("manage", "Active related products"),
+    "active_static_block": pgettext_lazy("manage", "Active static block"),
+    # Stock tab
+    "weight": pgettext_lazy("manage", "Weight"),
+    "width": pgettext_lazy("manage", "Width"),
+    "height": pgettext_lazy("manage", "Height"),
+    "length": pgettext_lazy("manage", "Length"),
+    "manage_stock_amount": pgettext_lazy("manage", "Manage stock amount"),
+    "stock_amount": pgettext_lazy("manage", "Stock amount"),
+    "manual_delivery_time": pgettext_lazy("manage", "Manual delivery time"),
+    "delivery_time": pgettext_lazy("manage", "Delivery time"),
+    "deliverable": pgettext_lazy("manage", "Deliverable"),
+    "order_time": pgettext_lazy("manage", "Order time"),
+    "ordered_at": pgettext_lazy("manage", "Ordered at"),
+    "active_dimensions": pgettext_lazy("manage", "Active dimensions"),
+    "packing_unit": pgettext_lazy("manage", "Amount per packing unit"),
+    "packing_unit_unit": pgettext_lazy("manage", "Packing unit"),
+    "active_packing_unit": pgettext_lazy("manage", "Active packing unit"),
+    # SEO tab
+    **SEO_LABELS,
+    "active_meta_title": pgettext_lazy("manage", "Active meta title"),
+    "active_meta_description": pgettext_lazy("manage", "Active meta description"),
+    "active_meta_keywords": pgettext_lazy("manage", "Active meta keywords"),
+    # Variants tab
+    "category_variant": pgettext_lazy("manage", "Category variant"),
+    "variants_display_type": pgettext_lazy("manage", "Variants display type"),
+}
+HELP_TEXTS = {
+    "name": pgettext_lazy("manage", "The name of the product."),
+    "slug": pgettext_lazy("manage", "The unique last part of the product's URL."),
+    "sku": pgettext_lazy("manage", "Your unique article number of the product."),
+}
+ERRORS = {"slug": {"unique": pgettext_lazy("manage", "A product with this slug already exists.")}}
 
 
 def setup_unit_fields(form: forms.ModelForm) -> None:
@@ -115,6 +185,7 @@ class PropertyOptionForm(ModelForm):
     class Meta:
         model = PropertyOption
         fields = ("name",)
+        labels = {"name": pgettext_lazy("manage", "Name")}
 
 
 class PropertyForm(ModelForm):
@@ -123,6 +194,7 @@ class PropertyForm(ModelForm):
     class Meta:
         model = Property
         fields = ("name",)
+        labels = {"name": pgettext_lazy("manage", "Name")}
 
 
 class ProductVariantSimpleForm(ModelForm):
@@ -151,6 +223,9 @@ class ProductVariantSimpleForm(ModelForm):
             "name",
             "price",
         )
+        labels = LABELS
+        help_texts = HELP_TEXTS
+        error_messages = ERRORS
 
 
 class ProductVariantCreateForm(ModelForm):
@@ -203,6 +278,9 @@ class ProductVariantCreateForm(ModelForm):
             "slug",
             "name",
         )
+        labels = LABELS
+        help_texts = HELP_TEXTS
+        error_messages = ERRORS
 
 
 class CategoryVariantForm(ModelForm):
@@ -225,6 +303,9 @@ class CategoryVariantForm(ModelForm):
     class Meta:
         model = Product
         fields = ("category_variant",)
+        labels = LABELS
+        help_texts = HELP_TEXTS
+        error_messages = ERRORS
 
 
 class DisplayTypeForm(ModelForm):
@@ -233,6 +314,9 @@ class DisplayTypeForm(ModelForm):
     class Meta:
         model = Product
         fields = ("variants_display_type",)
+        labels = LABELS
+        help_texts = HELP_TEXTS
+        error_messages = ERRORS
         widgets = {"variants_display_type": Select(attrs={"class": "form-select"})}
 
 
@@ -248,6 +332,9 @@ class ProductAddForm(forms.ModelForm):
     class Meta:
         model = Product
         fields = ("sub_type", "name", "slug")
+        labels = LABELS
+        help_texts = HELP_TEXTS
+        error_messages = ERRORS
         widgets = {"slug": forms.TextInput(attrs={"data-slug-from": "name"})}
 
 
@@ -284,6 +371,9 @@ class ProductDataForm(CheckboxClassMixin, forms.ModelForm):
             "base_price_unit",
             "base_price_amount",
         )
+        labels = LABELS
+        help_texts = HELP_TEXTS
+        error_messages = ERRORS
 
     active_base_price = forms.IntegerField(
         label=pgettext_lazy("manage", "Active base price"),
@@ -295,7 +385,6 @@ class ProductDataForm(CheckboxClassMixin, forms.ModelForm):
         super(ProductDataForm, self).__init__(*args, **kwargs)
 
         self.fields["sub_type"].choices = PRODUCT_TYPE_FORM_CHOICES
-        self.fields["sub_type"].label = pgettext_lazy("Product", "Type")
         choices = [(index, d["name"]) for (index, d) in enumerate(PRODUCT_TEMPLATES)]
         self.fields["template"].widget = forms.Select(choices=choices)
         setup_static_block_field(
@@ -370,8 +459,9 @@ class VariantDataForm(CheckboxClassMixin, forms.ModelForm):
             "base_price_unit",
             "base_price_amount",
         )
-        # Named like the field of the parent, which the variant takes or overrides.
-        labels = {"active_for_sale": pgettext_lazy("manage", "For sale")}
+        labels = LABELS
+        help_texts = HELP_TEXTS
+        error_messages = ERRORS
 
     active_base_price = forms.IntegerField(label=pgettext_lazy("manage", "Active base price"), required=False)
 
@@ -467,6 +557,9 @@ class ProductStockForm(CheckboxClassMixin, forms.ModelForm):
             "packing_unit_unit",
             "active_packing_unit",
         )
+        labels = LABELS
+        help_texts = HELP_TEXTS
+        error_messages = ERRORS
         widgets = {"active_packing_unit": LFSCheckboxInput(check_test=lambda v: v != 0)}
 
 
@@ -483,3 +576,6 @@ class SEOForm(CheckboxClassMixin, ModelForm):
             "active_meta_keywords",
             "meta_keywords",
         )
+        labels = LABELS
+        help_texts = HELP_TEXTS
+        error_messages = ERRORS

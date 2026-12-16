@@ -52,3 +52,4 @@ class DeliveryTimeForm(forms.ModelForm):
     class Meta:
         model = DeliveryTimePortlet
         exclude = ()
+        labels = {"title": pgettext_lazy("manage", "Title")}

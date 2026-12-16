@@ -46,3 +46,4 @@ class RelatedProductsForm(forms.ModelForm):
     class Meta:
         model = RelatedProductsPortlet
         exclude = ()
+        labels = {"title": pgettext_lazy("manage", "Title")}
