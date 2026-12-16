@@ -172,6 +172,13 @@ Upgrading from 1.18.5 to 1.18.6
    ``order_state`` of ``lfs_manage_tags`` instead of ``get_state_display`` in management templates of an add-on.
    ``Payment Failed`` and ``Payment Flagged`` are ``Payment failed`` and ``Payment flagged`` in the English
    management; update tests that look for them.
+#. A file uploaded to a static block or a product gets a readable title (``MW_Bauplan_2021.pdf`` gives ``MW Bauplan
+   2021``) instead of its file name; before, the title was the file name. To give the files uploaded before the same
+   title, run ``python manage.py clean_file_titles --dry-run`` to see what would change and ``python manage.py
+   clean_file_titles`` to save it. Titles written by hand stay as they are. A theme or add-on that overrides
+   ``manage/static_blocks/tabs/_files.html`` or ``manage/products/tabs/_attachments.html`` should include
+   ``manage/snippets/sortable_files.html``: both tabs post ``action=update`` (the Files tab before ``update``) and
+   save the ``description-<id>`` of each file too.
 
 Upgrading from 1.18.4 to 1.18.5
 ===============================

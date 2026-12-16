@@ -90,6 +90,16 @@ cleanup_orphaned_variants
         $ python manage.py cleanup_orphaned_variants --dry-run
         $ python manage.py cleanup_orphaned_variants
 
+clean_file_titles
+    Not run by ``lfs_cleanup``. Gives the files of static blocks and the attachments of products uploaded before LFS
+    1.18.6 the readable title a new upload gets (``MW_Bauplan_2021.pdf`` gives ``MW Bauplan 2021``, see
+    ``display_title``). It changes only titles that are still the file name: empty, the name of the stored file, or
+    ending with its extension; titles written by hand stay as they are. The command lists each change (id, old and
+    new title) and prints the counts; ``--dry-run`` only lists them::
+
+        $ python manage.py clean_file_titles --dry-run
+        $ python manage.py clean_file_titles
+
 cleanup_orphaned_criteria
     Not run by ``lfs_cleanup``. Deletes the criteria whose owner has been deleted: before LFS 1.18.6, deleting a
     shipping or payment method, one of their prices, a discount or a customer tax left its criteria behind; now they

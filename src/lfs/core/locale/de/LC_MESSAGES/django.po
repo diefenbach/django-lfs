@@ -5290,16 +5290,6 @@ msgctxt "manage"
 msgid "There are no attachments"
 msgstr "Es sind keine Anhänge vorhanden"
 
-#: manage/templates/manage/products/tabs/_attachments.html:58
-msgctxt "manage"
-msgid "Add attachments"
-msgstr "Anhänge hinzufügen"
-
-#: manage/templates/manage/products/tabs/_attachments.html:69
-msgctxt "manage"
-msgid "Upload attachments"
-msgstr "Anhänge hochladen"
-
 #: manage/templates/manage/products/tabs/_categories.html:9
 msgctxt "manage"
 msgid "Assigned categories"
@@ -6601,11 +6591,6 @@ msgstr "Dateien"
 msgctxt "manage"
 msgid "There are no files"
 msgstr "Es sind keine Dateien vorhanden"
-
-#: manage/templates/manage/static_blocks/tabs/_files.html:45
-msgctxt "manage"
-msgid "Add files"
-msgstr "Dateien hinzufügen"
 
 #: manage/templates/manage/static_blocks/tabs/_files.html:55
 msgctxt "manage"

@@ -761,13 +761,27 @@ class TestAttachmentsTab:
         other.refresh_from_db()
         assert (other.title, other.position) == ("o", 10)
 
-    def test_uploading_adds_the_attachments(self, manager, product, attachments, media_root):
-        response = manager.post(url("attachments", product), {"files[]": [SimpleUploadedFile("sheet.pdf", b"%PDF")]})
+    def test_uploading_adds_the_attachments_titled_readably_after_their_names(
+        self, manager, product, attachments, media_root
+    ):
+        response = manager.post(
+            url("attachments", product), {"files[]": [SimpleUploadedFile("Data_sheet__rose.pdf", b"%PDF")]}
+        )
 
-        assert sorted(title for title, _, _ in self.stored(product)) == ["a", "b", "sheet.pdf"]
-        assert [position for _, _, position in self.stored(product)] == [10, 20, 30]
-        assert product.attachments.get(title="sheet.pdf").file.read() == b"%PDF"
+        assert self.stored(product) == [("a", "", 10), ("b", "", 20), ("Data sheet rose", "", 30)]
+        assert product.attachments.get(title="Data sheet rose").file.read() == b"%PDF"
         assert messages_of(response) == ["Attachments have been added."]
+
+    def test_lists_each_attachment_with_its_name_as_a_link_and_its_fields(self, manager, product, media_root):
+        attachment = ProductAttachment(product=product, title="Care")
+        attachment.file.save("care.pdf", io.BytesIO(b"%PDF"), save=True)
+
+        html = manager.get(url("attachments", product)).content.decode()
+
+        assert f'href="{attachment.file.url}"' in html and ">care.pdf</a>" in html
+        assert "PDF · 4\xa0bytes" in html
+        assert f'<label class="form-label small mb-1" for="title-{attachment.id}">Title</label>' in html
+        assert f'<label class="form-label small mb-1" for="description-{attachment.id}">Description</label>' in html
 
     def test_needs_the_permission_to_manage_the_shop(self, client, regular_user, product, attachments):
         client.force_login(regular_user)

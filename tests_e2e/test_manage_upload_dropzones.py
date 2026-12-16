@@ -1,5 +1,6 @@
 """A shop manager drops files on the upload zones of the management (dropzone.js): on the product's Images tab the
-dropped images fill the selection that Upload stores, on a form's single file field the dropped file is stored with
+dropped images fill the selection that Upload stores, on a static block's Files tab and a product's Attachments tab
+dropped files are uploaded at once, on a form's single file field the dropped file is stored with
 Save and forgotten with Cancel. Files the field does not accept are refused with a message, and a file dropped beside
 a zone does not make the browser open it."""
 
@@ -11,7 +12,7 @@ import pytest
 from PIL import Image as PILImage
 from playwright.sync_api import JSHandle, Locator, Page, expect
 
-from lfs.catalog.models import Category, Image, Product
+from lfs.catalog.models import Category, Image, Product, StaticBlock
 from lfs.payment.models import PaymentMethod
 from lfs.shipping.models import ShippingMethod
 
@@ -68,6 +69,33 @@ def test_images_dropped_on_the_product_images_tab_are_uploaded(
 
     expect(manager_page.locator("[data-item]")).to_have_count(2)
     assert sorted(image.title for image in Image.objects.all()) == ["rose.png", "tulip.png"]
+
+
+def test_files_dropped_on_the_files_tab_of_a_static_block_are_uploaded_at_once(
+    manager_page: Page, shop, media_root: Path
+) -> None:
+    block = StaticBlock.objects.create(name="Shipping info")
+    manager_page.goto(f"/manage/static-block/{block.id}/files/")
+
+    drop(
+        manager_page.get_by_text(DROP_FILES), files(manager_page, ("terms_of_delivery.pdf", "application/pdf", b"%PDF"))
+    )
+
+    expect(manager_page.get_by_text("Files have been uploaded successfully.")).to_be_visible()
+    expect(manager_page.locator("[data-item]").get_by_role("link", name="terms_of_delivery.pdf")).to_be_visible()
+    assert list(block.files.values_list("title", flat=True)) == ["terms of delivery"]
+
+
+def test_files_dropped_on_the_attachments_tab_are_uploaded_at_once(
+    manager_page: Page, rose_bush: Product, media_root: Path
+) -> None:
+    manager_page.goto(f"/manage/product/{rose_bush.id}/attachments/")
+
+    drop(manager_page.get_by_text(DROP_FILES), files(manager_page, ("care.pdf", "application/pdf", b"%PDF")))
+
+    expect(manager_page.get_by_text("Attachments have been added.")).to_be_visible()
+    expect(manager_page.locator("[data-item]").get_by_role("link", name="care.pdf")).to_be_visible()
+    assert list(rose_bush.attachments.values_list("title", flat=True)) == ["care"]
 
 
 def test_a_dropped_file_the_field_does_not_accept_is_refused(
