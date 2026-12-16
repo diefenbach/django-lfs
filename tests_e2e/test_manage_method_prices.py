@@ -2,6 +2,7 @@
 the trash button only change the page, the save pill stores all of it in one go, and Cancel brings back the stored
 prices. Both kinds of method behave the same."""
 
+import re
 from typing import Callable
 
 import pytest
@@ -136,3 +137,21 @@ def test_a_price_marked_for_removal_cannot_open_its_criteria(
     expect(row.get_by_role("button", name="Edit Criteria")).to_be_disabled()
     row.get_by_role("button", name="Undo").click()
     expect(row.get_by_role("button", name="Edit Criteria")).to_be_enabled()
+
+
+def test_the_trash_button_of_a_price_is_muted_until_the_price_is_marked(
+    manager_page: Page, method_and_url: tuple[Model, str]
+) -> None:
+    """Catches a red trash button at rest, which draws the eye from the prices, and a marked price whose button does
+    not stand out. The lists outside sortable-items.js share the style of the image lists."""
+    _, url = method_and_url
+    manager_page.goto(url)
+    row = rows(manager_page).nth(0)
+    muted = re.compile(r"\bbtn-outline-secondary\b")
+    marked = re.compile(r"\bbtn-danger\b")
+
+    expect(row.get_by_role("button", name="Delete")).to_have_class(muted)
+    row.get_by_role("button", name="Delete").click()
+    expect(row.get_by_role("button", name="Undo")).to_have_class(marked)
+    row.get_by_role("button", name="Undo").click()
+    expect(row.get_by_role("button", name="Delete")).to_have_class(muted)

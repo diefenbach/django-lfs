@@ -37,7 +37,7 @@ the form with "confirmed": removing an option deletes the products' values that 
                             <td class="text-nowrap text-end">
                                 <span class="badge text-bg-danger" data-removed-badge{% if not option.removed %} hidden{% endif %}>{% translate "Will be deleted" context "manage" %}</span>
                                 <input type="checkbox" name="remove_option" value="{{ option.id }}" class="d-none" tabindex="-1"{% if option.removed %} checked{% endif %}>
-                                <button type="button" class="btn btn-sm btn-outline-danger" data-remove-option
+                                <button type="button" class="btn btn-sm lfs-item-remove {% if option.removed %}btn-danger{% else %}btn-outline-secondary{% endif %}" data-remove-option
                                         data-label-remove="{% translate 'Delete option' context "manage" %}" data-label-undo="{% translate 'Undo' context "manage" %}"
                                         {% if option.removed %}title="{% translate 'Undo' context "manage" %}" aria-label="{% translate 'Undo' context "manage" %}"{% else %}title="{% translate 'Delete option' context "manage" %}" aria-label="{% translate 'Delete option' context "manage" %}"{% endif %}>
                                     <i class="bi {% if option.removed %}bi-arrow-counterclockwise{% else %}bi-trash{% endif %}" aria-hidden="true"></i>
@@ -124,6 +124,7 @@ the form with "confirmed": removing an option deletes the products' values that 
             button.setAttribute("aria-label", label);
             button.title = label;
             button.querySelector("i").className = removing ? "bi bi-arrow-counterclockwise" : "bi bi-trash";
+            lfsMarkRemoveButton(button, removing);
             button.dispatchEvent(new Event("change", {bubbles: true}));
         });
 

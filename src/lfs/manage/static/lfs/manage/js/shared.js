@@ -365,3 +365,14 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () 
         applyThemeMode('system');
     }
 });
+
+
+/**
+ * Shows whether the trash button of a row or item (class lfs-item-remove) marks it for deletion: filled red
+ * (btn-danger) while marked, muted (btn-outline-secondary) otherwise. Every list that marks rows for deletion calls
+ * it, so their buttons look the same.
+ */
+window.lfsMarkRemoveButton = function (button, marked) {
+    button.classList.toggle('btn-danger', marked);
+    button.classList.toggle('btn-outline-secondary', !marked);
+};

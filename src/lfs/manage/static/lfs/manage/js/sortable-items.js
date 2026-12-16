@@ -64,8 +64,7 @@
         button.setAttribute("aria-label", label);
         button.title = label;
         button.querySelector("i").className = removing ? "bi bi-arrow-counterclockwise" : "bi bi-trash";
-        button.classList.toggle("btn-danger", removing);
-        button.classList.toggle("btn-outline-secondary", !removing);
+        lfsMarkRemoveButton(button, removing);
         button.dispatchEvent(new Event("change", {bubbles: true}));
         if (button.form) updateSelectAll(button.form);
     });

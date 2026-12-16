@@ -60,6 +60,7 @@
         button.setAttribute("aria-label", label);
         button.title = label;
         button.querySelector("i").className = removing ? "bi bi-arrow-counterclockwise" : "bi bi-trash";
+        lfsMarkRemoveButton(button, removing);
         button.dispatchEvent(new Event("change", {bubbles: true}));
     });
 
