@@ -188,12 +188,12 @@ def test_manager_removes_a_portlet_and_confirms_at_save(manager_page: Page, impr
     manager_page.goto(reverse("lfs_manage_page_portlets", kwargs={"id": imprint.id}))
     contact = left_slot(manager_page).locator(".portlet-item").nth(1)
 
-    contact.get_by_role("button", name="Remove").click()
-    expect(contact).to_contain_text("Will be removed")
+    contact.get_by_role("button", name="Delete").click()
+    expect(contact).to_contain_text("Will be deleted")
     contact.get_by_role("button", name="Undo").click()
-    expect(contact.get_by_text("Will be removed")).to_be_hidden()
+    expect(contact.get_by_text("Will be deleted")).to_be_hidden()
     expect(save_pill(manager_page)).to_be_hidden()
-    contact.get_by_role("button", name="Remove").click()
+    contact.get_by_role("button", name="Delete").click()
     save_pill(manager_page).get_by_role("button", name="Save").click()
 
     dialog = manager_page.get_by_role("dialog")

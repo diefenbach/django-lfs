@@ -79,9 +79,9 @@ def test_manager_orders_describes_and_deletes_images(
     expect(visitor_page.get_by_role("img", name="A white rose").first).to_be_visible()
 
     red = cards.filter(has=manager_page.locator('input[value="red.png"]'))
-    red.get_by_role("button", name="Remove").click()
+    red.get_by_role("button", name="Delete").click()
     manager_page.locator(".lfs-action-bar").get_by_role("button", name="Save", exact=True).click()
-    manager_page.get_by_role("dialog").get_by_role("button", name="Save and remove").click()
+    manager_page.get_by_role("dialog").get_by_role("button", name="Save and delete").click()
 
     expect(cards).to_have_count(1)
     assert list(Image.objects.values_list("title", flat=True)) == ["white.png"]

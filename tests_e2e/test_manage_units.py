@@ -54,8 +54,8 @@ def test_adds_moves_renames_and_removes_units_with_one_save(manager_page: Page, 
     handle.press("Alt+ArrowUp")
     expect_names(manager_page, ["Stück", "Paket(e)", "lfm", "qm"])
     row(manager_page, "Paket(e)").locator('input[type="text"]').fill("Paket")
-    row(manager_page, "Stück").get_by_role("button", name="Remove").click()
-    expect(row(manager_page, "Stück").get_by_text("Will be removed")).to_be_visible()
+    row(manager_page, "Stück").get_by_role("button", name="Delete").click()
+    expect(row(manager_page, "Stück").get_by_text("Will be deleted")).to_be_visible()
 
     pill.get_by_role("button", name="Save", exact=True).click()
 

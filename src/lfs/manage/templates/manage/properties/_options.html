@@ -1,7 +1,7 @@
 {% load i18n l10n %}
 {% comment %}
 The options of a select field on the Data tab of a property, part of the save pill's form (PropertyDataView). A stored
-option sends its name and price (option-<id>-name, option-<id>-price); its trash button marks it "Will be removed"
+option sends its name and price (option-<id>-name, option-<id>-price); its trash button marks it "Will be deleted"
 (the hidden checkbox remove_option is checked and its fields are disabled), and again takes the mark back. "Add"
 stages a new option as a row that sends new_option_name and new_option_price; its trash button takes it out at once.
 Saving while options are removed asks first in the large modal (PropertyOptionsRemoveConfirmView), whose Save submits
@@ -35,7 +35,7 @@ the form with "confirmed": removing an option deletes the products' values that 
                                        aria-label="{% translate 'Price' context "manage" %}"{% if option.removed %} disabled{% endif %}>
                             </td>
                             <td class="text-nowrap text-end">
-                                <span class="badge text-bg-danger" data-removed-badge{% if not option.removed %} hidden{% endif %}>{% translate "Will be removed" context "manage" %}</span>
+                                <span class="badge text-bg-danger" data-removed-badge{% if not option.removed %} hidden{% endif %}>{% translate "Will be deleted" context "manage" %}</span>
                                 <input type="checkbox" name="remove_option" value="{{ option.id }}" class="d-none" tabindex="-1"{% if option.removed %} checked{% endif %}>
                                 <button type="button" class="btn btn-sm btn-outline-danger" data-remove-option
                                         data-label-remove="{% translate 'Delete option' context "manage" %}" data-label-undo="{% translate 'Undo' context "manage" %}"

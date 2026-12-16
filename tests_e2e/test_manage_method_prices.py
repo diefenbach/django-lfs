@@ -77,8 +77,8 @@ def test_one_save_stores_a_new_price_and_deletes_a_removed_one(
 
     manager_page.get_by_role("button", name="Add Price").click()
     rows(manager_page).nth(1).get_by_label("Price").fill("3.50")
-    rows(manager_page).nth(0).get_by_role("button", name="Remove").click()
-    expect(rows(manager_page).nth(0).get_by_text("Will be removed")).to_be_visible()
+    rows(manager_page).nth(0).get_by_role("button", name="Delete").click()
+    expect(rows(manager_page).nth(0).get_by_text("Will be deleted")).to_be_visible()
     assert stored(method) == [(2.0, 10)]
 
     pill.get_by_role("button", name="Save", exact=True).click()
@@ -132,7 +132,7 @@ def test_a_price_marked_for_removal_cannot_open_its_criteria(
     manager_page.goto(url)
     row = rows(manager_page).nth(0)
 
-    row.get_by_role("button", name="Remove").click()
+    row.get_by_role("button", name="Delete").click()
     expect(row.get_by_role("button", name="Edit Criteria")).to_be_disabled()
     row.get_by_role("button", name="Undo").click()
     expect(row.get_by_role("button", name="Edit Criteria")).to_be_enabled()

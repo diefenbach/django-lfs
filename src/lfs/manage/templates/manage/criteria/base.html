@@ -2,7 +2,7 @@
 {% comment %}
 One row of a criteria form (manage/criteria/criteria_table.html, criteria.js), rendered by Criterion.render. The hidden
 input "criterion" sends the row's id in the order of the rows, which is the order the criteria are saved in; the handle
-drags the row, or moves it with Alt+Arrow up/down. The trash button marks a stored row "Will be removed" (its fields
+drags the row, or moves it with Alt+Arrow up/down. The trash button marks a stored row "Will be deleted" (its fields
 are disabled, so not sent) until it is clicked again, and takes a row added on the page (new) out.
 {% endcomment %}
 <tr class="criterion" id="criterion-{{ id }}"{% if new %} data-new{% endif %}>
@@ -89,12 +89,12 @@ are disabled, so not sent) until it is clicked again, and takes a row added on t
         {% if new %}
             <span class="badge text-bg-success">{% translate "New" context "manage" %}</span>
         {% endif %}
-        <span class="badge text-bg-danger" data-removed-badge hidden>{% translate "Will be removed" context "manage" %}</span>
+        <span class="badge text-bg-danger" data-removed-badge hidden>{% translate "Will be deleted" context "manage" %}</span>
         <button type="button"
                 class="btn btn-sm btn-outline-danger criterion-delete-button"
                 data-remove-criterion
-                title="{% translate 'Remove criterion' context "manage" %}"
-                aria-label="{% translate 'Remove criterion' context "manage" %}"
+                title="{% translate 'Delete criterion' context "manage" %}"
+                aria-label="{% translate 'Delete criterion' context "manage" %}"
                 data-label-undo="{% translate 'Undo' context "manage" %}">
             <i class="bi bi-trash" aria-hidden="true"></i>
         </button>
