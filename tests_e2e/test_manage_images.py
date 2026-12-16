@@ -1,6 +1,7 @@
 """A shop manager uploads, describes, orders and deletes a product's images, and visitors see them on the
 product page."""
 
+import re
 from pathlib import Path
 
 import pytest
@@ -122,3 +123,34 @@ def test_manager_deletes_library_images_through_the_save_pill_and_the_dialog(
     expect(cards).to_have_count(0)
     assert not Image.objects.exists()
     assert dialogs == [], "confirming the dialog asked whether to leave the page with unsaved changes"
+
+
+def test_select_all_becomes_deselect_all_while_every_image_is_marked(manager_page: Page, shop) -> None:
+    """Catches a "Select all" that cannot be taken back: once every image is marked, the button says "Deselect all"
+    and unmarks them, and it says "Select all" again as soon as one image is unmarked by its own button. Also catches
+    a red trash button at rest, which draws the eye, and a marked image whose button does not stand out."""
+    for title in ("Beach", "Forest"):
+        Image.objects.create(title=title)
+    manager_page.goto("/manage/images/")
+    marked = manager_page.locator("[data-item].is-removed")
+    cards = manager_page.locator("[data-item]")
+    expect(cards).to_have_count(2)
+
+    manager_page.get_by_role("button", name="Select all", exact=True).click()
+    expect(marked).to_have_count(2)
+    manager_page.get_by_role("button", name="Deselect all", exact=True).click()
+    expect(marked).to_have_count(0)
+    expect(manager_page.get_by_role("button", name="Select all", exact=True)).to_be_visible()
+
+    manager_page.get_by_role("button", name="Select all", exact=True).click()
+    beach = cards.filter(has=manager_page.get_by_title("Beach"))
+    beach.get_by_role("button", name="Undo").click()
+    expect(marked).to_have_count(1)
+    # The trash button is muted at rest and filled red once its image is marked.
+    expect(beach.get_by_role("button", name="Delete")).to_have_class(re.compile(r"\bbtn-outline-secondary\b"))
+    expect(cards.filter(has=manager_page.get_by_title("Forest")).get_by_role("button", name="Undo")).to_have_class(
+        re.compile(r"\bbtn-danger\b")
+    )
+    expect(manager_page.get_by_role("button", name="Deselect all", exact=True)).to_have_count(0)
+    manager_page.get_by_role("button", name="Select all", exact=True).click()
+    expect(marked).to_have_count(2)

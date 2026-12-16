@@ -24,7 +24,7 @@ order of the rows.
             <span class="fw-semibold" data-removable-name>{{ prop.name }}</span>
             <span class="badge text-bg-danger" data-removed-badge hidden>{% translate "Will be removed" context "manage" %}</span>
         {% endif %}
-        <button type="button" class="btn btn-sm btn-link text-danger ms-auto" data-remove-toggle
+        <button type="button" class="btn btn-sm btn-outline-secondary lfs-item-remove ms-auto" data-remove-toggle
                 title="{% translate 'Remove' context "manage" %}" aria-label="{% translate 'Remove' context "manage" %}"
                 data-label-undo="{% translate 'Undo' context "manage" %}">
             <i class="bi bi-trash" aria-hidden="true"></i>

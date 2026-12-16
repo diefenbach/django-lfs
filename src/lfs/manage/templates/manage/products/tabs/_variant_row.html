@@ -78,7 +78,7 @@ rows.
                aria-label="{% translate 'Default' context "manage" %}"
                {% if not v.new and default_variant_id == v.id %}checked{% endif %} {% if not v.active %}disabled{% endif %}></td>
     <td class="text-end pe-2">
-        <button type="button" class="btn btn-sm btn-link text-danger p-0" data-remove-toggle
+        <button type="button" class="btn btn-sm btn-outline-secondary lfs-item-remove" data-remove-toggle
                 title="{% translate 'Remove' context "manage" %}" aria-label="{% translate 'Remove' context "manage" %}"
                 data-label-undo="{% translate 'Undo' context "manage" %}">
             <i class="bi bi-trash" aria-hidden="true"></i>

@@ -34,14 +34,14 @@ marked for removal; a new price gets them after it is saved. Errors of a refused
         {% if price.pk %}
             <span class="badge text-bg-danger" data-removed-badge{% if not row.removed %} hidden{% endif %}>{% translate "Will be deleted" context "manage" %}</span>
             <input type="checkbox" name="remove_price" value="{{ price.pk }}" class="d-none" tabindex="-1"{% if row.removed %} checked{% endif %}>
-            <button type="button" class="btn btn-sm btn-outline-danger" data-remove-price
+            <button type="button" class="btn btn-sm lfs-item-remove {% if row.removed %}btn-danger{% else %}btn-outline-secondary{% endif %}" data-remove-price
                     data-label-remove="{% translate 'Delete' context "manage" %}" data-label-undo="{% translate 'Undo' context "manage" %}"
                     {% if row.removed %}title="{% translate 'Undo' context "manage" %}" aria-label="{% translate 'Undo' context "manage" %}"{% else %}title="{% translate 'Delete' context "manage" %}" aria-label="{% translate 'Delete' context "manage" %}"{% endif %}>
                 <i class="bi {% if row.removed %}bi-arrow-counterclockwise{% else %}bi-trash{% endif %}" aria-hidden="true"></i>
             </button>
         {% else %}
             <span class="badge text-bg-success">{% translate "New" context "manage" %}</span>
-            <button type="button" class="btn btn-sm btn-outline-danger" data-remove-price
+            <button type="button" class="btn btn-sm btn-outline-secondary lfs-item-remove" data-remove-price
                     title="{% translate 'Remove' context "manage" %}" aria-label="{% translate 'Remove' context "manage" %}">
                 <i class="bi bi-trash" aria-hidden="true"></i>
             </button>
