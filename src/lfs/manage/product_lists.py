@@ -63,7 +63,7 @@ def offered_products(
 
     filters = _search(search) if search else Q()
     if only_active:
-        filters &= Q(active=True)
+        filters &= Product.active_q()
     if category_filter == "None":
         filters &= Q(categories=None)
     elif category_filter and category_filter != "All":

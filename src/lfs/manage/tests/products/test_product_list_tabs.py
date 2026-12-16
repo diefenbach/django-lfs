@@ -138,6 +138,22 @@ class TestOffered:
         assert list(response.context["page"]) == [lamp]
         assert list(reloaded.context["page"]) == [lamp]
 
+    def test_only_active_leaves_out_what_the_list_marks_inactive(self, manager, host, tab):
+        """A variant of an inactive product and a product with variants without an active variant are marked
+        inactive, so the filter leaves them out too."""
+        lamp = product("Lamp")
+        sofa = product("Sofa", active=False, sub_type=PRODUCT_WITH_VARIANTS)
+        product("Sofa Red", parent=sofa, sub_type=VARIANT)
+        shirt = product("Shirt", sub_type=PRODUCT_WITH_VARIANTS)
+        product("Shirt S", active=False, parent=shirt, sub_type=VARIANT)
+        table = product("Table", sub_type=PRODUCT_WITH_VARIANTS)
+        oak = product("Table Oak", parent=table, sub_type=VARIANT)
+
+        offered = list(manager.get(page(tab, host)).context["page"])
+
+        assert offered == [lamp, table, oak]
+        assert all(p.is_active() for p in offered)
+
     def test_the_products_end_with_a_row_that_loads_the_next_ones_with_the_same_filters(self, manager, host, tab):
         for i in range(51):
             product(f"Lamp {i:02}")
