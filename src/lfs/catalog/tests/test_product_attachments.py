@@ -3,7 +3,7 @@
 import pytest
 from django.core.files.base import ContentFile
 
-from lfs.catalog.models import File, ProductAttachment
+from lfs.catalog.models import File, ProductAttachment, readable_file_title
 
 FILE_NAMES = [
     ("files/manual.pdf", "PDF"),
@@ -78,3 +78,25 @@ class TestFileNameAndDisplayTitle:
     @pytest.mark.parametrize("model", [ProductAttachment, File])
     def test_display_title_is_the_title_without_extension_and_underscores(self, model, title, name, expected):
         assert model(title=title, file=name).display_title == expected
+
+
+class TestReadableFileTitle:
+    """The rule behind display_title, also for a title made from the name of an uploaded file."""
+
+    @pytest.mark.parametrize(
+        "name, expected",
+        [
+            ("MW_Bauplan_Terrasse_2021.pdf", "MW Bauplan Terrasse 2021"),
+            ("Montageanleitung.PDF", "Montageanleitung"),
+            ("Leistungserklärung Winkel", "Leistungserklärung Winkel"),
+            ("archive.tar.gz", "archive.tar"),
+            ("_.pdf", ""),
+        ],
+    )
+    def test_without_extension_given_removes_the_names_own(self, name, expected):
+        assert readable_file_title(name) == expected
+
+    def test_with_an_extension_given_removes_only_that_one(self):
+        assert readable_file_title("Preisliste.pdf", ".xlsx") == "Preisliste.pdf"
+        assert readable_file_title("Preisliste.pdf", ".PDF") == "Preisliste"
+        assert readable_file_title("Bauplan v1.2", "") == "Bauplan v1.2"

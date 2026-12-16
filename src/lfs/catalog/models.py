@@ -2700,6 +2700,20 @@ class ProductPropertyValue(models.Model):
         super(ProductPropertyValue, self).save(*args, **kwargs)
 
 
+def readable_file_title(name: str, extension: str | None = None) -> str:
+    """A readable title made from a file name or a title: "MW_Bauplan_2021.pdf" gives "MW Bauplan 2021".
+
+    Removes ``extension`` from the end of ``name`` (case-insensitive) if it is there; without ``extension`` the
+    name's own extension (from the last dot on) is removed. Then underscores become spaces, repeated spaces collapse
+    and the ends are stripped. May return "".
+    """
+    if extension is None:
+        extension = os.path.splitext(name)[1]
+    if extension and name.lower().endswith(extension.lower()):
+        name = name[: -len(extension)]
+    return " ".join(name.replace("_", " ").split())
+
+
 class DownloadMixin:
     """Name, readable title, type and size of the downloadable ``file`` of a model, as the shop shows them next to a
     download."""
@@ -2719,20 +2733,14 @@ class DownloadMixin:
 
     @property
     def display_title(self) -> str:
-        """The title made readable for the shop, without changing the stored title.
+        """The title made readable for the shop by ``readable_file_title``, without changing the stored title.
 
-        A trailing extension is removed when it is the extension of the file ("Manual.pdf" for a PDF), underscores
-        become spaces and repeated spaces collapse ("MW_Bauplan_2021.pdf" gives "MW Bauplan 2021"). If nothing is
-        left, the file name without its extension is used the same way.
+        A trailing extension is removed only when it is the extension of the stored file. If nothing is left, the
+        file name made readable the same way is used.
         """
-        title = self.title or ""
-        extension = os.path.splitext(self.file_name)[1]
-        if extension and title.lower().endswith(extension.lower()):
-            title = title[: -len(extension)]
-        readable = " ".join(title.replace("_", " ").split())
-        if readable:
-            return readable
-        return " ".join(os.path.splitext(self.file_name)[0].replace("_", " ").split())
+        return readable_file_title(self.title or "", os.path.splitext(self.file_name)[1]) or readable_file_title(
+            self.file_name
+        )
 
     @property
     def file_size(self) -> int | None:
