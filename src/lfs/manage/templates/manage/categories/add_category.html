@@ -2,7 +2,7 @@
 
 <h5 id="modal-title-lg" class="modal-title" hx-swap-oob="true">
     {% if parent_id %}
-        {% translate 'Add Sub Category' context "manage" %} to {{ parent_name }}
+        {% blocktranslate context "manage" with name=parent_name %}Add subcategory to “{{ name }}”{% endblocktranslate %}
     {% else %}
         {% translate 'Add Top Category' context "manage" %}
     {% endif %}
