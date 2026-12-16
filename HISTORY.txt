@@ -6,6 +6,8 @@ HISTORY
 
 Changed
 
+* The image browser of the text editor loads its images when it opens the first time; before, every management page
+  requested them on load, also pages without a text editor.
 * The Prices tab of a shipping or payment method is saved with the save pill, like its Criteria tab: ``Add Price``
   adds a row on the page instead of storing a price 0.00 at once, the trash button of a price marks it ``Will be
   removed`` instead of deleting the selected prices at once, and ``Save`` stores all changes in one go; ``Cancel``
@@ -238,6 +240,10 @@ Fixed
 
 Removed
 
+* The template tag ``{% tabs %}`` and its template ``lfs/shop/tabs.html``: the default theme does not show tabs, and the
+  tag found its group by the fixed ID 1. A theme shows the actions of a group with ``{% actions <name> %}``.
+  ``lfs_init`` no longer creates the action group ``Tabs`` with its ``Contact`` action; existing groups and actions
+  stay.
 * The unused small modal of the management, ``manage/snippets/modals/modal-sm.html`` (``#lfs-modal-sm``), which
   eight pages still included; ``shared.js`` no longer opens it for ``#modal-body-sm``.
 * The upload tab of the global images (``manage/images/upload/``) and its template ``manage/images/tabs/_upload.html``;
