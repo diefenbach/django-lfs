@@ -17,7 +17,7 @@
     <dd class="col-sm-8">{{ order.price|currency:request }}</dd>
 
     <dt class="col-sm-4">{% translate "Status" context "manage" %}:</dt>
-    <dd class="col-sm-8">{{ order.get_state_display }}</dd>
+    <dd class="col-sm-8">{{ order.state|order_state }}</dd>
 
     <dt class="col-sm-4">{% translate "Created" context "manage" %}:</dt>
     <dd class="col-sm-8">{{ order.created|short_datetime }}</dd>

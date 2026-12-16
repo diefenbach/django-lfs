@@ -1,8 +1,8 @@
 """Template tags and filters of the management.
 
 The formats of values live here, so that every list, sidebar and detail page shows a value the same way: load
-``lfs_manage_tags`` and use ``short_datetime``, ``short_date``, ``currency``, ``percent``, ``quantity``, ``or_dash``
-and ``active_badge``.
+``lfs_manage_tags`` and use ``short_datetime``, ``short_date``, ``currency``, ``percent``, ``quantity``, ``or_dash``,
+``active_badge`` and ``order_state``.
 """
 
 import datetime
@@ -22,6 +22,7 @@ from django.utils.translation import pgettext, pgettext_lazy
 from lfs.catalog.models import Category
 from lfs.core.templatetags.lfs_tags import currency, quantity
 from lfs.core.utils import format_percent
+from lfs.manage.order_states import order_state_name
 from lfs.manage.utils import EMPTY
 from lfs.manufacturer.models import Manufacturer
 from lfs.manage.menu import MenuGroup, menu
@@ -69,6 +70,12 @@ def active_badge(active: bool) -> SafeString:
     if active:
         return format_html('<span class="badge text-bg-success">{}</span>', pgettext("manage", "Active"))
     return format_html('<span class="badge text-bg-secondary">{}</span>', pgettext("manage", "Inactive"))
+
+
+@register.filter
+def order_state(state: int) -> str:
+    """The management's name of an order state (``Order.get_state_display`` is the shop's)."""
+    return order_state_name(state)
 
 
 # Django writes its formats with Python's strftime codes (%d.%m.%Y), flatpickr with its own tokens (d.m.Y; minutes are

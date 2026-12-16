@@ -3,7 +3,7 @@ from typing import Any
 from django import forms
 from django.utils.translation import pgettext_lazy
 
-import lfs.order.settings
+from lfs.manage.order_states import order_states
 from lfs.payment.models import PaymentMethod
 
 # The value of the state filter that shows all open orders (lfs.order.settings.OPEN_ORDER_STATES).
@@ -69,7 +69,7 @@ class OrderFilterForm(forms.Form):
         self.fields["state"].choices = [
             ("", pgettext_lazy("manage", "All")),
             (OPEN, pgettext_lazy("manage", "Open orders")),
-        ] + list(lfs.order.settings.ORDER_STATES)
+        ] + order_states()
         choices = [("", pgettext_lazy("manage", "All"))]
         for pm in PaymentMethod.objects.all().order_by("name"):
             choices.append((str(pm.id), pm.name))

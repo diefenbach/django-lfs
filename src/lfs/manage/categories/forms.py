@@ -87,7 +87,12 @@ class CategoryDeleteForm(forms.Form):
     DELETE = "delete"
 
     subcategories = forms.ChoiceField(
-        label=pgettext_lazy("manage", "Subcategories"), choices=[(MOVE, MOVE), (DELETE, DELETE)], required=False
+        label=pgettext_lazy("manage", "Subcategories"),
+        choices=[
+            (MOVE, pgettext_lazy("manage", "Move subcategories up one level")),
+            (DELETE, pgettext_lazy("manage", "Delete subcategories as well")),
+        ],
+        required=False,
     )
 
     def clean_subcategories(self) -> str:
