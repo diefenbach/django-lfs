@@ -67,6 +67,9 @@ Files tab
 
 Files attached to the static block are offered as ``Downloads`` where the static block appears on a product (in
 the default theme a tab of its own on the product page); on the start page and on categories only the HTML is shown.
+The product page lists them like the attachments of a product: each with its title (without a file extension
+at its end, underscores shown as spaces) and the type and size of the file (``PDF · 1.2 MB``). A click downloads the
+file.
 
 Add files
     Under ``Add files`` drop one or more files on the upload area, or click it to choose them, and click
