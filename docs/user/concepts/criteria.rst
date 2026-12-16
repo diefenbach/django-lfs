@@ -64,7 +64,7 @@ Less than
     The criterion is true, if the gross cart price is less than the entered
     value.
 
-Less than equal to
+Less than or equal to
     The criterion is true, if the gross cart price is less than or equal to
     the entered value.
 
@@ -72,7 +72,7 @@ Greater than
     The criterion is true, if the gross cart price is greater than the entered
     value.
 
-Greater than equal to
+Greater than or equal to
     The criterion is true, if the gross cart price is greater than or equal to
     the entered value.
 
@@ -188,15 +188,15 @@ Equal to
 Less than
     The criterion is true, if the total clag is less than the entered value.
 
-Less than equal to
-    The criterion is true, if the total clag is less than equal to the entered
+Less than or equal to
+    The criterion is true, if the total clag is less than or equal to the entered
     value.
 
 Greater than
     The criterion is true, if the total clag is greater than the entered value.
 
-Greater than equal to
-    The criterion is true, if the total clag is greater than equal to the
+Greater than or equal to
+    The criterion is true, if the total clag is greater than or equal to the
     entered value.
 
 Height
@@ -223,17 +223,17 @@ Less than
     The criterion is true, if the total height of all products within the cart
     is less than the entered value.
 
-Less than equal to
+Less than or equal to
     The criterion is true, if the total height of all products within the cart
-    is less than equal to the entered value.
+    is less than or equal to the entered value.
 
 Greater than
     The criterion is true, if the total height of all products within the cart
     is greater than the entered value.
 
-Greater than equal to
+Greater than or equal to
     The criterion is true, if the total height of all products within the cart
-    is greater than equal to the entered value.
+    is greater than or equal to the entered value.
 
 Length
 ------
@@ -259,17 +259,17 @@ Less than
     The criterion is true, if the maximum length of all products within the cart
     is less than the entered value.
 
-Less than equal to
+Less than or equal to
     The criterion is true, if the maximum length of all products within the cart
-    is less than equal to the entered value.
+    is less than or equal to the entered value.
 
 Greater than
     The criterion is true, if the maximum length of all products within the cart
     is greater than the entered value.
 
-Greater than equal to
+Greater than or equal to
     The criterion is true, if the maximum length of all products within the cart
-    is greater than equal to the entered value.
+    is greater than or equal to the entered value.
 
 Weight
 ------
@@ -295,17 +295,17 @@ Less than
     The criterion is true, if the total weight of all products within the cart
     is less than the entered value.
 
-Less than equal to
+Less than or equal to
     The criterion is true, if the total weight of all products within the cart
-    is less than equal to the entered value.
+    is less than or equal to the entered value.
 
 Greater than
     The criterion is true, if the total weight of all products within the cart
     is greater than the entered value.
 
-Greater than equal to
+Greater than or equal to
     The criterion is true, if the total weight of all products within the cart
-    is greater than equal to the entered value.
+    is greater than or equal to the entered value.
 
 Width
 -----
@@ -331,14 +331,14 @@ Less than
     The criterion is true, if the maximum width of all products within the cart
     is less than the entered value.
 
-Less than equal to
+Less than or equal to
     The criterion is true, if the maximum width of all products within the cart
-    is less than equal to the entered value.
+    is less than or equal to the entered value.
 
 Greater than
     The criterion is true, if the maximum width of all products within the cart
     is greater than the entered value.
 
-Greater than equal to
+Greater than or equal to
     The criterion is true, if the maximum width of all products within the cart
-    is greater than equal to the entered value.
+    is greater than or equal to the entered value.

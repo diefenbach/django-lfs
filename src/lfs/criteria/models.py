@@ -6,7 +6,7 @@ from django.core.cache import cache
 from django.db import models
 from django.http import HttpRequest
 from django.utils.encoding import force_str
-from django.utils.translation import gettext_lazy as _, gettext
+from django.utils.translation import gettext_lazy as _, gettext, pgettext_lazy
 from django.template.loader import render_to_string
 
 import lfs.cart.utils
@@ -59,11 +59,11 @@ class Criterion(models.Model):
         .. code-block:: python
 
             [
-                [EQUAL, _(u"Equal to")],
-                [LESS_THAN, _(u"Less than")],
-                [LESS_THAN_EQUAL, _(u"Less than equal to")],
-                [GREATER_THAN, _(u"Greater than")],
-                [GREATER_THAN_EQUAL, _(u"Greater than equal to")],
+                [EQUAL, pgettext_lazy("manage", "Equal to")],
+                [LESS_THAN, pgettext_lazy("manage", "Less than")],
+                [LESS_THAN_EQUAL, pgettext_lazy("manage", "Less than or equal to")],
+                [GREATER_THAN, pgettext_lazy("manage", "Greater than")],
+                [GREATER_THAN_EQUAL, pgettext_lazy("manage", "Greater than or equal to")],
             ]
 
 
@@ -73,8 +73,8 @@ class Criterion(models.Model):
         .. code-block:: python
 
             [
-                [IS_SELECTED, _(u"Is selected")],
-                [IS_NOT_SELECTED, _(u"Is not selected")],
+                [IS_SELECTED, pgettext_lazy("manage", "Is selected")],
+                [IS_NOT_SELECTED, pgettext_lazy("manage", "Is not selected")],
             ]
 
     VALID_OPERATORS
@@ -83,8 +83,8 @@ class Criterion(models.Model):
         .. code-block:: python
 
             [
-                [IS_VALID, _(u"Is valid")],
-                [IS_NOT_VALID, _(u"Is not valid")],
+                [IS_VALID, pgettext_lazy("manage", "Is valid")],
+                [IS_NOT_VALID, pgettext_lazy("manage", "Is not valid")],
             ]
 
     STRING_OPERATORS
@@ -93,8 +93,8 @@ class Criterion(models.Model):
         .. code-block:: python
 
             [
-                [EQUAL, _(u"Equal to")],
-                [CONTAINS, _(u"Contains")],
+                [EQUAL, pgettext_lazy("manage", "Equal to")],
+                [CONTAINS, pgettext_lazy("manage", "Contains")],
             ]
     """
 
@@ -127,27 +127,28 @@ class Criterion(models.Model):
     SELECT = 1
     MULTIPLE_SELECT = 2
 
+    # The operators are shown to the shop manager only, in the criteria tabs of the management.
     NUMBER_OPERATORS = [
-        [EQUAL, _("Equal to")],
-        [LESS_THAN, _("Less than")],
-        [LESS_THAN_EQUAL, _("Less than equal to")],
-        [GREATER_THAN, _("Greater than")],
-        [GREATER_THAN_EQUAL, _("Greater than equal to")],
+        [EQUAL, pgettext_lazy("manage", "Equal to")],
+        [LESS_THAN, pgettext_lazy("manage", "Less than")],
+        [LESS_THAN_EQUAL, pgettext_lazy("manage", "Less than or equal to")],
+        [GREATER_THAN, pgettext_lazy("manage", "Greater than")],
+        [GREATER_THAN_EQUAL, pgettext_lazy("manage", "Greater than or equal to")],
     ]
 
     SELECTION_OPERATORS = [
-        [IS_SELECTED, _("Is selected")],
-        [IS_NOT_SELECTED, _("Is not selected")],
+        [IS_SELECTED, pgettext_lazy("manage", "Is selected")],
+        [IS_NOT_SELECTED, pgettext_lazy("manage", "Is not selected")],
     ]
 
     VALID_OPERATORS = [
-        [IS_VALID, _("Is valid")],
-        [IS_NOT_VALID, _("Is not valid")],
+        [IS_VALID, pgettext_lazy("manage", "Is valid")],
+        [IS_NOT_VALID, pgettext_lazy("manage", "Is not valid")],
     ]
 
     STRING_OPERATORS = [
-        [EQUAL, _("Equal to")],
-        [CONTAINS, _("Contains")],
+        [EQUAL, pgettext_lazy("manage", "Equal to")],
+        [CONTAINS, pgettext_lazy("manage", "Contains")],
     ]
 
     def __str__(self):
@@ -218,11 +219,11 @@ class Criterion(models.Model):
         .. code-block:: python
 
             [
-                [0, _(u"Equal to")],
-                [1, _(u"Less than")],
-                [2, _(u"Less than equal to")],
-                [3, _(u"Greater than")],
-                [4, _(u"Greater than equal to")],
+                [0, pgettext_lazy("manage", "Equal to")],
+                [1, pgettext_lazy("manage", "Less than")],
+                [2, pgettext_lazy("manage", "Less than or equal to")],
+                [3, pgettext_lazy("manage", "Greater than")],
+                [4, pgettext_lazy("manage", "Greater than or equal to")],
             ]
 
         .. note::

@@ -53,9 +53,9 @@ Criterion
             [
                 [EQUAL, _(u"Equal to")],
                 [LESS_THAN, _(u"Less than")],
-                [LESS_THAN_EQUAL, _(u"Less than equal to")],
+                [LESS_THAN_EQUAL, _(u"Less than or equal to")],
                 [GREATER_THAN, _(u"Greater than")],
-                [GREATER_THAN_EQUAL, _(u"Greater than equal to")],
+                [GREATER_THAN_EQUAL, _(u"Greater than or equal to")],
             ]
 
 
@@ -101,9 +101,9 @@ Criterion
             [
                 [0, _(u"Equal to")],
                 [1, _(u"Less than")],
-                [2, _(u"Less than equal to")],
+                [2, _(u"Less than or equal to")],
                 [3, _(u"Greater than")],
-                [4, _(u"Greater than equal to")],
+                [4, _(u"Greater than or equal to")],
             ]
 
         .. note::

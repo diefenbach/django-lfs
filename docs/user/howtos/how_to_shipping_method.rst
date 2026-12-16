@@ -35,7 +35,7 @@ The shipping method is offered only if all its criteria are met. Here: the weigh
 
 #. Go to the ``Criteria`` tab and click ``Add criterion``. A new row appears.
 
-#. Select the ``Type`` ``Weight``, the ``Operator`` ``Less than equal to``, and enter the ``Value`` ``30``.
+#. Select the ``Type`` ``Weight``, the ``Operator`` ``Less than or equal to``, and enter the ``Value`` ``30``.
 
 #. Click ``Save`` at the bottom of the screen.
 
@@ -63,7 +63,7 @@ criteria are all met replaces the price of the ``Data`` tab. Here: shipping is f
    .. image:: /images/howto_shipping_price_criteria.png
       :alt: The dialog with the criteria of a price
 
-#. Click ``Add criterion``, select the ``Type`` ``Cart Price``, the ``Operator`` ``Greater than equal to``, enter
+#. Click ``Add criterion``, select the ``Type`` ``Cart Price``, the ``Operator`` ``Greater than or equal to``, enter
    the ``Value`` ``50``, and click ``Save``.
 
 The Prices tab now shows the criteria beside the price. A cart of 19.50 pays 4.90 for shipping, a cart of 79.00
