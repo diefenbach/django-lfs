@@ -1,4 +1,5 @@
 from html import unescape
+import logging
 import math
 import os
 import secrets
@@ -72,6 +73,9 @@ from lfs.manufacturer.models import Manufacturer
 from reviews import utils as reviews_utils
 from lfs.settings import lfs_setting
 from lfs.core.fields.settings_choices import SettingsChoicesCharField, SettingsChoicesPositiveSmallIntegerField
+
+
+logger = logging.getLogger(__name__)
 
 
 PRODUCT_TEMPLATES_CHOICES = [(index, d["name"]) for (index, d) in enumerate(PRODUCT_TEMPLATES)]
@@ -2696,6 +2700,32 @@ class ProductPropertyValue(models.Model):
         super(ProductPropertyValue, self).save(*args, **kwargs)
 
 
+class DownloadMixin:
+    """Type and size of the downloadable ``file`` of a model, as the shop shows them next to a download."""
+
+    file: models.FileField
+
+    @property
+    def file_type(self) -> str:
+        """The upper-case extension of the file name without the dot ("PDF", "JPG"), or "" if it has none."""
+        return os.path.splitext(os.path.basename(self.file.name or ""))[1][1:].upper()
+
+    @property
+    def file_size(self) -> int | None:
+        """The size of the file in bytes, or None if there is no file or the storage cannot read it.
+
+        A file missing on the storage is logged as a warning instead of raising, so a page that lists it still
+        renders.
+        """
+        if not self.file.name:
+            return None
+        try:
+            return self.file.size
+        except OSError:
+            logger.warning("Cannot read the size of the file %s", self.file.name, exc_info=True)
+            return None
+
+
 class Image(models.Model):
     """
     An image with a title and several sizes. Can be part of a product or
@@ -2746,7 +2776,7 @@ class Image(models.Model):
         return self.title
 
 
-class File(models.Model):
+class File(DownloadMixin, models.Model):
     """
     A downloadable file.
 
@@ -3056,7 +3086,7 @@ class DeliveryTime(DeliveryTimeBase):
         app_label = "catalog"
 
 
-class ProductAttachment(models.Model):
+class ProductAttachment(DownloadMixin, models.Model):
     """
     Represents a downloadable attachment of a product.
 
@@ -3094,11 +3124,6 @@ class ProductAttachment(models.Model):
         if self.file.url:
             return self.file.url
         return None
-
-    @property
-    def file_type(self) -> str:
-        """The upper-case extension of the file name without the dot ("PDF", "JPG"), or "" if it has none."""
-        return os.path.splitext(os.path.basename(self.file.name or ""))[1][1:].upper()
 
 
 class Unit(models.Model):
