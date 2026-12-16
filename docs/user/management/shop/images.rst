@@ -21,10 +21,11 @@ its size.
 
 Delete images
     Click the trash button of an image: it is marked ``Will be deleted``. Click again (``Undo``) to keep it.
-    ``Select all`` marks all images shown so far. Nothing is deleted until you click ``Save`` at the bottom of the
-    screen; ``Cancel`` takes the marks back. ``Save`` opens the dialog ``Delete images`` with the number of marked
-    images. If texts still show some of them, the dialog says where (``Used in``: e.g. ``2 pages, 1 static block``):
-    these texts would show a missing image. ``Delete images`` deletes them for good.
+    ``Select all`` marks all images shown so far; while all of them are marked, the button says ``Deselect all`` and
+    takes the marks back. Nothing is deleted until you click ``Save`` at the bottom of the screen; ``Cancel`` takes
+    the marks back. ``Save`` opens the dialog ``Delete images`` with the number of marked images. If texts still show
+    some of them, the dialog says where (``Used in``: e.g. ``2 pages, 1 static block``): these texts would show a
+    missing image. ``Delete images`` deletes them for good.
 
     The dialog finds the images in the texts written with the text editor: pages, static blocks, the descriptions of
     products, categories, manufacturers, payment and shipping methods, delivery times and taxes, the shop's

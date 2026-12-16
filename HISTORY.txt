@@ -170,8 +170,14 @@ Changed
   names. English ``Payment failed`` and ``Payment flagged`` are in sentence case in the management. The product
   list's filters say ``Alle Produktarten`` (before ``Alle Produkttypen``).
 * The button ``Select all`` of the image library and of a product's Images tab is grey like the other secondary
-  buttons; before, it was red like a delete button, although it only marks the images. Red stays for the trash
-  buttons and the badge ``Will be deleted``.
+  buttons; before, it was red like a delete button, although it only marks the images. Red stays for the badge
+  ``Will be deleted``.
+* While every image of the list is marked, ``Select all`` says ``Deselect all`` and takes the marks back; it says
+  ``Select all`` again as soon as one image is not marked, also after more images were loaded. This holds for the
+  image library and a product's Images tab.
+* The trash buttons of the lists that mark items ``Will be deleted`` (the image library, a product's images and
+  attachments, the files of a static block, the units) are grey until the pointer or the focus is on them, then red;
+  a marked item's button is filled red. Before, every trash button was red and drew the eye away from the list.
 
 Fixed
 

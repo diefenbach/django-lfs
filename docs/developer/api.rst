@@ -751,15 +751,18 @@ The list is an element with ``data-sortable-items`` inside the form of the save 
 ``sortable_item_handle.html`` holds the handle, which moves the item with Alt+Arrow keys, the hidden input ``item``,
 which sends the ids in the order shown, and ``delete-<id>``, which is sent while the item is marked for deletion.
 ``sortable_item_remove.html`` is the trash button with the badge "Will be deleted"; a marked item's fields are
-disabled. ``sortable_items_confirm.html`` is the modal that asks before saving while items are marked; its button
-submits the form with ``confirmed``. Include it after the save pill: Enter in a field submits the form with its first
-submit button. The items are dragged anywhere but on their fields; give the list fields of its own (such as a title),
-because the save pill sees a changed order by the order of the fields.
+disabled. The button is grey (``btn-outline-secondary lfs-item-remove``) and turns red on hover and focus; while its
+item is marked, ``sortable-items.js`` makes it ``btn-danger``. ``sortable_items_confirm.html`` is the modal that asks
+before saving while items are marked; its button submits the form with ``confirmed``. Include it after the save pill:
+Enter in a field submits the form with its first submit button. The items are dragged anywhere but on their fields;
+give the list fields of its own (such as a title), because the save pill sees a changed order by the order of the
+fields.
 
-``select_all_items.html`` is the button ``Select all``, which marks every item of its form. A list that is not sorted
-(the global images) uses the trash button alone: its items carry ``data-item`` and a field with ``data-item-delete``
-that is enabled while the item is marked. ``upload_images.html`` is the upload form below a list of images (the
-global images and a product's Images tab), with the parameter ``action`` for the URL it posts to.
+``select_all_items.html`` is the button ``Select all``, which marks every item of its form. While every item is
+marked it says ``Deselect all`` and takes the marks back; its label follows each mark and each htmx swap. A list
+that is not sorted (the global images) uses the trash button alone: its items carry ``data-item`` and a field with
+``data-item-delete`` that is enabled while the item is marked. ``upload_images.html`` is the upload form below a list
+of images (the global images and a product's Images tab), with the parameter ``action`` for the URL it posts to.
 
 .. py:function:: lfs.manage.utils.save_sorted_items(items, data, fields)
 

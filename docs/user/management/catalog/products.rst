@@ -245,7 +245,8 @@ Change images
 
 Delete images
     Click the trash button of an image: it is marked ``Will be deleted``. Click again (``Undo``) to keep it.
-    ``Select all`` marks all images.
+    ``Select all`` marks all images; while all are marked, the button says ``Deselect all`` and takes the marks
+    back.
 
 Nothing is stored until you click ``Save`` at the bottom of the screen; ``Cancel`` brings back the stored images. If
 images are marked for deletion, LFS asks before deleting them: ``Save and delete`` saves and deletes them for good.
