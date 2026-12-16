@@ -119,7 +119,7 @@
                                 id="data-content" 
                                 role="tabpanel" 
                                 aria-labelledby="data-tab">
-                            <form method="post" id="property-form">
+                            <form method="post" id="property-form" class="lfs-form-width">
                                 {% csrf_token %}
                                 {{ form.name|as_crispy_field }}
                                 {{ form.title|as_crispy_field }}

@@ -41,8 +41,10 @@
 }
 
 // Forms of labels and fields read badly when a field runs over a wide screen: they take the full width on a phone
-// and at most this much on a wide one. Simple lists (like the units) are narrower still. Tables with many columns
-// and the editors for the main texts (products, categories, pages, static blocks) stay wide.
+// and at most this much on a wide one. This is the one width of the management for every single-column form, also
+// with rich text editors, for uploads, single search fields and small edit tables (files, attachments, carousel,
+// property options). Simple lists (like the units) are narrower still. Data tables, lists, pickers and grids take
+// the full width.
 .lfs-form-width {
     max-width: 48rem;
 }
