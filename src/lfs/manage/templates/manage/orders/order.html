@@ -108,12 +108,12 @@
                 {% url 'lfs_manage_orders' as header_orders_url %}
                 {% translate "Orders" context "manage" as header_section %}
                 {% url 'lfs_manage_delete_order_confirm' current_order.id as header_delete_url %}
-                {% translate "Delete Order" context "manage" as header_delete_label %}
+                {% translate "Delete order" context "manage" as header_delete_label %}
                 {% page_header section=header_section title=current_order.number|default:current_order.id delete_url=header_delete_url delete_label=header_delete_label section_url=header_orders_url %}
                     <button type="button" class="btn btn-sm btn-outline-primary"
                             hx-get="{% url 'lfs_manage_send_order_confirm' current_order.id %}" hx-target="#modal-body-lg" hx-swap="innerHTML">
                         <i class="bi bi-envelope" aria-hidden="true"></i>
-                        {% translate "Resend Order" context "manage" %}
+                        {% translate "Resend order" context "manage" %}
                     </button>
                 {% endpage_header %}
 
@@ -140,7 +140,7 @@
                     <!-- General Order Information -->
                     <div class="card shadow mb-4">
                         <div class="card-header bg-primary-subtle">
-                            <h5 class="card-title mb-0">{% translate "General Information" context "manage" %}</h5>
+                            <h5 class="card-title mb-0">{% translate "General information" context "manage" %}</h5>
                         </div>
                         <div class="card-body">
                             <div class="row">
@@ -196,18 +196,18 @@
                     <!-- Addresses and Methods -->
                     <div class="card shadow mb-4">
                         <div class="card-header bg-primary-subtle">
-                            <h5 class="card-title mb-0">{% translate "Addresses & Methods" context "manage" %}</h5>
+                            <h5 class="card-title mb-0">{% translate "Addresses & methods" context "manage" %}</h5>
                         </div>
                         <div class="card-body">
                             <div class="row">
                                 <div class="col-md-6">
-                                    <h6>{% translate "Shipping Address" context "manage" %}</h6>
+                                    <h6>{% translate "Shipping address" context "manage" %}</h6>
                                     <div class="border rounded p-3 bg-body-tertiary">
                                         {{ current_order.shipping_address.as_html|safe }}
                                     </div>
                                 </div>
                                 <div class="col-md-6">
-                                    <h6>{% translate "Invoice Address" context "manage" %}</h6>
+                                    <h6>{% translate "Invoice address" context "manage" %}</h6>
                                     <div class="border rounded p-3 bg-body-tertiary">
                                         {{ current_order.invoice_address.as_html|safe }}
                                     </div>
@@ -243,7 +243,7 @@
                     <!-- Order Items & Summary -->
                     <div class="card shadow mb-4">
                         <div class="card-header bg-primary-subtle">
-                            <h5 class="card-title mb-0">{% translate "Order Items" context "manage" %}</h5>
+                            <h5 class="card-title mb-0">{% translate "Order items" context "manage" %}</h5>
                         </div>
                         <div class="card-body p-0">
                             <!-- Order Items Table with Summary -->
@@ -388,7 +388,7 @@
                     {% if current_order.paypalordertransaction_set.all %}
                     <div class="card mb-4">
                         <div class="card-header">
-                            <h5 class="card-title mb-0">{% translate "PayPal Transaction ID" context "manage" %}</h5>
+                            <h5 class="card-title mb-0">{% translate "PayPal transaction ID" context "manage" %}</h5>
                         </div>
                         <div class="card-body">
                             {% for ppt in current_order.paypalordertransaction_set.all %}

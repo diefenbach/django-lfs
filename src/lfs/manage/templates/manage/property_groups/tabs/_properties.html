@@ -37,8 +37,8 @@ removing deletes the products' values for them in this group.
                             hx-trigger="change"
                             hx-include="#property-filters"
                             hx-push-url="true"
-                            aria-label="{% translate 'Property Type' context "manage" %}">
-                        <option value="All">{% translate "All Types" context "manage" %}</option>
+                            aria-label="{% translate 'Property type' context "manage" %}">
+                        <option value="All">{% translate "All types" context "manage" %}</option>
                         {% for value, label in type_choices %}
                             <option value="{{ value }}"{% if type_filter == value|stringformat:"s" %} selected{% endif %}>{{ label }}</option>
                         {% endfor %}

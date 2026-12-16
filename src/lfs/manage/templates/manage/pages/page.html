@@ -47,10 +47,10 @@
                 <div class="padding-bottom-100">
                     {% url 'lfs_manage_page' page.id as header_page_url %}
                     {% if not page.is_root %}{% url 'lfs_delete_page_confirm' page.id as header_delete_url %}{% url 'lfs_page_view_by_id' page.id as header_view_url %}{% endif %}
-                    {% translate 'Delete Page' context "manage" as header_delete_label %}
+                    {% translate 'Delete page' context "manage" as header_delete_label %}
                     {% translate "Pages" context "manage" as header_section %}
                     {% url 'lfs_add_page' as header_add_url %}
-                    {% translate "Add Page" context "manage" as header_add_label %}
+                    {% translate "Add page" context "manage" as header_add_label %}
                     {% page_header section=header_section title=page.title add_url=header_add_url|add:"?came_from="|add:header_page_url add_label=header_add_label delete_url=header_delete_url delete_label=header_delete_label view_url=header_view_url %}{% endpage_header %}
 
                     <ul class="nav nav-tabs" id="pageTabs" role="tablist" hx-swap-oob="true">

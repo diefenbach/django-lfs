@@ -4,7 +4,7 @@
 
 {# Existing Vouchers List #}
 <div class="mb-4">
-    <h3 class="h5">{% translate "Existing Vouchers" context "manage" %}</h3>
+    <h3 class="h5">{% translate "Existing vouchers" context "manage" %}</h3>
     
     {# Search and filter for vouchers #}
     <div class="row mb-3">
@@ -87,8 +87,8 @@
                             <th>{% translate "Number" context "manage" %}</th>
                             <th>{% translate "Type" context "manage" %}</th>
                             <th>{% translate "Value" context "manage" %}</th>
-                            <th>{% translate "Start Date" context "manage" %}</th>
-                            <th>{% translate "End Date" context "manage" %}</th>
+                            <th>{% translate "Start date" context "manage" %}</th>
+                            <th>{% translate "End date" context "manage" %}</th>
                             <th>{% translate "Status" context "manage" %}</th>
                             <th>{% translate "Uses" context "manage" %}</th>
                             <th>{% translate "Reserved" context "manage" %}</th>
@@ -149,7 +149,7 @@
 
 {# Add New Vouchers Form #}
 <div class="border-top pt-4">
-    <h3 class="h5">{% translate "Add New Vouchers" context "manage" %}</h3>
+    <h3 class="h5">{% translate "Add new vouchers" context "manage" %}</h3>
     <form method="post">
         {% csrf_token %}
         {{ form|crispy }}

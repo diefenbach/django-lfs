@@ -1,7 +1,7 @@
 {% load i18n crispy_forms_tags %}
 
 <h5 id="modal-title-lg" class="modal-title" hx-swap-oob="true">
-    {% translate 'Add Action' context "manage" %}
+    {% translate 'Add action' context "manage" %}
 </h5>
 
 <div class="row">
@@ -9,7 +9,7 @@
         <form method="post" action="{% url 'lfs_manage_add_action' %}" hx-post="{% url 'lfs_manage_add_action' %}" hx-target="#modal-body-lg" hx-swap="innerHTML">
             {% csrf_token %}
             {{ form|crispy }}
-            {% translate "Add Action" context "manage" as label %}
+            {% translate "Add action" context "manage" as label %}
             {% include "manage/snippets/dialog_buttons.html" with label=label icon="plus-circle" only %}
         </form>
     </div>

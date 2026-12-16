@@ -159,7 +159,7 @@ class TestCreatingVouchers:
         response = manager.post(tab("lfs_manage_voucher_group_vouchers", xmas), new_vouchers(amount="3"))
 
         assert xmas.vouchers.count() == 1
-        assert "Unable to create unique Vouchers for the options specified." in messages_of(response)
+        assert "Unable to create unique vouchers for the options specified." in messages_of(response)
 
 
 class TestListingAndDeletingVouchers:

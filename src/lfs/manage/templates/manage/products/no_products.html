@@ -13,7 +13,7 @@
         {% translate "No products" context "manage" as empty_heading %}
         {% translate "You haven't created any products yet. Products are the items you sell in your store." context "manage" as empty_text %}
         {% url 'lfs_manage_add_product' as empty_add_url %}
-        {% translate "Add Product" context "manage" as empty_add_label %}
+        {% translate "Add product" context "manage" as empty_add_label %}
         {% include "manage/snippets/empty_state.html" with icon="bi-box" heading=empty_heading text=empty_text add_url=empty_add_url add_label=empty_add_label %}
     </div>
     {% include 'manage/snippets/modals/modal-lg.html' %}

@@ -43,9 +43,9 @@
                 <div class="padding-bottom-100">
                     {% translate "Voucher groups" context "manage" as header_section %}
                     {% url 'lfs_manage_add_voucher_group' as header_add_url %}
-                    {% translate "Add Voucher Group" context "manage" as header_add_label %}
+                    {% translate "Add voucher group" context "manage" as header_add_label %}
                     {% url 'lfs_manage_delete_voucher_group_confirm' voucher_group.id as header_delete_url %}
-                    {% translate "Delete Voucher Group" context "manage" as header_delete_label %}
+                    {% translate "Delete voucher group" context "manage" as header_delete_label %}
                     {% page_header section=header_section title=voucher_group.name add_url=header_add_url add_label=header_add_label delete_url=header_delete_url delete_label=header_delete_label %}{% endpage_header %}
 
                     <ul class="nav nav-tabs">

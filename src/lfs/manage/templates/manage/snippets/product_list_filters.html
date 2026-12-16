@@ -13,7 +13,7 @@ pill's form, so that filtering is no change to save.
             <input type="search"
                    id="offered-products-search"
                    class="form-control"
-                   placeholder="{% translate 'Search Products' context "manage" %}"
+                   placeholder="{% translate 'Search products' context "manage" %}"
                    name="filter"
                    value="{{ filter }}"
                    hx-get="{{ request.path }}"
@@ -37,8 +37,8 @@ pill's form, so that filtering is no change to save.
                 hx-trigger="change"
                 hx-include="#product-filters"
                 hx-push-url="true">
-            <option value="All">{% translate "All Categories" context "manage" %}</option>
-            <option value="None" {% if category_filter == "None" %}selected{% endif %}>{% translate "No Category" context "manage" %}</option>
+            <option value="All">{% translate "All categories" context "manage" %}</option>
+            <option value="None" {% if category_filter == "None" %}selected{% endif %}>{% translate "No category" context "manage" %}</option>
             {% for category in categories %}
                 <option value="{{ category.id }}" data-path="{{ category.path }}"{% if category_filter == category.id|stringformat:"s" %} selected{% endif %}>{{ category.name }}</option>
             {% endfor %}

@@ -29,7 +29,7 @@ class OrderFilterForm(forms.Form):
     )
 
     state = forms.ChoiceField(
-        label=pgettext_lazy("manage", "Order State"),
+        label=pgettext_lazy("manage", "Order state"),
         required=False,
         choices=[],
         widget=forms.Select(attrs={"class": "form-select form-select-sm"}),

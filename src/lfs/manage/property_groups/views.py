@@ -425,7 +425,7 @@ def sort_property_groups(request):
 
     result = json.dumps(
         {
-            "message": pgettext_lazy("manage", "The Property groups have been sorted."),
+            "message": pgettext_lazy("manage", "The property groups have been sorted."),
         },
         cls=LazyEncoder,
     )

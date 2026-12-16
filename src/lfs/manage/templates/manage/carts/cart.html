@@ -82,7 +82,7 @@
                 {% url 'lfs_manage_carts' as header_carts_url %}
                 {% translate "Carts" context "manage" as header_section %}
                 {% url 'lfs_manage_delete_cart_confirm' cart.id as header_delete_url %}
-                {% translate "Delete Cart" context "manage" as header_delete_label %}
+                {% translate "Delete cart" context "manage" as header_delete_label %}
                 {% page_header section=header_section title=cart.id delete_url=header_delete_url delete_label=header_delete_label section_url=header_carts_url %}{% endpage_header %}
 
                 <!-- Cart Information -->
@@ -90,7 +90,7 @@
                     <div class="col-md-6">
                         <div class="card">
                             <div class="card-body">
-                                <h6 class="card-title">{% translate "Cart Details" context "manage" %}</h6>
+                                <h6 class="card-title">{% translate "Cart details" context "manage" %}</h6>
                                 <div class="row g-2">
                                     <div class="col-6"><small class="text-muted">{% translate "ID" context "manage" %}:</small><br>{{ cart.id }}</div>
                                     <div class="col-6"><small class="text-muted">{% translate "Items" context "manage" %}:</small><br>{{ cart.get_amount_of_items|quantity }}</div>
@@ -127,7 +127,7 @@
                 <div class="card">
                     <div class="card-header">
                         <h6 class="card-title mb-0">
-                            <i class="bi bi-list-ul me-2"></i>{% translate "Cart Items" context "manage" %}
+                            <i class="bi bi-list-ul me-2"></i>{% translate "Cart items" context "manage" %}
                         </h6>
                     </div>
                     <div class="card-body">

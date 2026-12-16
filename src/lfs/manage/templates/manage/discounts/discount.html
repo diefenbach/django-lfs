@@ -42,9 +42,9 @@
             <main class="col-12 col-md-9 p-4 pt-3">
                 {% translate "Discounts" context "manage" as header_section %}
                 {% url 'lfs_manage_add_discount' as header_add_url %}
-                {% translate "Add Discount" context "manage" as header_add_label %}
+                {% translate "Add discount" context "manage" as header_add_label %}
                 {% url 'lfs_manage_delete_discount_confirm' discount.id as header_delete_url %}
-                {% translate "Delete Discount" context "manage" as header_delete_label %}
+                {% translate "Delete discount" context "manage" as header_delete_label %}
                 {% page_header section=header_section title=discount.name add_url=header_add_url add_label=header_add_label delete_url=header_delete_url delete_label=header_delete_label %}{% endpage_header %}
 
                 <ul class="nav nav-tabs" id="discountTabs" role="tablist" hx-swap-oob="true">

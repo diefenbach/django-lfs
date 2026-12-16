@@ -45,7 +45,7 @@ class SelectWithEditLink(forms.Select):
     ) -> str:
         """Return the select and the buttons in one input group."""
         select = super().render(name, value, attrs, renderer)
-        preview = pgettext_lazy("manage", "Preview Static Block")
+        preview = pgettext_lazy("manage", "Preview static block")
         edit = pgettext_lazy("manage", "Edit static block")
         link = format_html(' href="{}"', self.edit_url) if self.edit_url else mark_safe(" hidden")
         return format_html(

@@ -76,7 +76,7 @@ class ImagePreviewView(PermissionRequiredMixin, View):
 
         # Update modal title
         modal_title = (
-            pgettext_lazy("manage", "Image Preview") if "image" in context else pgettext_lazy("manage", "Error")
+            pgettext_lazy("manage", "Image preview") if "image" in context else pgettext_lazy("manage", "Error")
         )
 
         html = render_to_string("manage/images/image_preview_modal.html", context, request=request)

@@ -62,13 +62,13 @@ class ProductFilterForm(forms.Form):
         required=False,
         choices=[("", pgettext_lazy("manage", "All"))] + list(PRODUCT_TYPE_FORM_CHOICES),
         widget=forms.Select(attrs={"class": "form-control form-control-sm"}),
-        label=pgettext_lazy("manage", "Product Type"),
+        label=pgettext_lazy("manage", "Product type"),
     )
     price_calculator = forms.ChoiceField(
         required=False,
         choices=[],  # Will be populated in __init__
         widget=forms.Select(attrs={"class": "form-control form-control-sm"}),
-        label=pgettext_lazy("manage", "Price Calculator"),
+        label=pgettext_lazy("manage", "Price calculator"),
     )
     status = forms.ChoiceField(
         required=False,

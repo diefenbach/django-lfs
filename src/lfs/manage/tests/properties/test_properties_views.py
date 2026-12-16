@@ -124,7 +124,7 @@ class TestSidebar:
         assert "Shoe size" in entry
         assert "Größe" in entry
         assert ">Select<" in entry
-        assert 'title="For Variants"' in entry
+        assert 'title="For variants"' in entry
         assert 'title="Filterable"' in entry
         assert 'title="Configurable"' not in entry
         assert 'title="Display on product"' not in entry

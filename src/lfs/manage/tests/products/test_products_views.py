@@ -267,11 +267,11 @@ class TestDataTab:
     def test_variant_links_to_its_base_product(self, manager, variant_product):
         content = manager.get(url("data", variant_product)).content.decode()
 
-        assert "Base Product" in content
+        assert "Base product" in content
         assert url("data", variant_product.parent) in content
 
     def test_standard_product_has_no_base_product_link(self, manager, product):
-        assert "Base Product" not in manager.get(url("data", product)).content.decode()
+        assert "Base product" not in manager.get(url("data", product)).content.decode()
 
     def test_view_parameter_opens_the_product_in_the_shop(self, manager, product):
         response = manager.get(url("data", product) + "?view=1")

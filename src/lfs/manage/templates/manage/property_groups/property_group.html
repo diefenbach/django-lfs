@@ -69,9 +69,9 @@
                     {% url 'lfs_manage_property_group' property_group.id as header_property_group_url %}
                     {% translate "Property groups" context "manage" as header_section %}
                     {% url 'lfs_manage_add_property_group' as header_add_url %}
-                    {% translate "Add Property Group" context "manage" as header_add_label %}
+                    {% translate "Add property group" context "manage" as header_add_label %}
                     {% url 'lfs_delete_property_group_confirm' property_group.id as header_delete_url %}
-                    {% translate "Delete Property Group" context "manage" as header_delete_label %}
+                    {% translate "Delete property group" context "manage" as header_delete_label %}
                     {% page_header section=header_section title=property_group.name add_url=header_add_url|add:"?came_from="|add:header_property_group_url add_label=header_add_label delete_url=header_delete_url delete_label=header_delete_label %}{% endpage_header %}
 
                         <ul class="nav nav-tabs" id="propertyGroupTabs" role="tablist">

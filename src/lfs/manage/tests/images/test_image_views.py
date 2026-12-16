@@ -217,7 +217,6 @@ class TestDeleteDialog:
 
 
 class TestDelete:
-
     def test_deletes_the_selected_images(self, manager):
         a, b, c = library_image("A"), library_image("B"), library_image("C")
 

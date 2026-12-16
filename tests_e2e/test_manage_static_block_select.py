@@ -75,8 +75,8 @@ def test_the_search_finds_a_block_by_name_and_saving_stores_it(manager_page: Pag
     pencil = pencil_of(manager_page, "id_static_block_below")
     expect(pencil).to_be_hidden()
 
-    manager_page.get_by_role("combobox", name="Static block Below", exact=True).fill("guide")
-    results = manager_page.get_by_role("listbox", name="Static block Below", exact=True).get_by_role("option")
+    manager_page.get_by_role("combobox", name="Static block below", exact=True).fill("guide")
+    results = manager_page.get_by_role("listbox", name="Static block below", exact=True).get_by_role("option")
     expect(results).to_have_text(["Garden guide", "Lamp guide"])  # in the order of the list, by name
     results.filter(has_text="Lamp guide").click()
     expect(pencil).to_have_attribute("aria-disabled", "true")

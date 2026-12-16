@@ -1,6 +1,7 @@
 # django imports
 from django import forms
 from django.template.loader import render_to_string
+from django.utils.translation import pgettext_lazy
 
 # portlets imports
 from portlets.models import Portlet
@@ -12,6 +13,9 @@ import reviews.utils
 class AverageRatingPortlet(Portlet):
     """Portlet to display the average rating for a product; for a variant, the rating of its parent, which the
     reviews belong to."""
+
+    # The name of the portlet type in the management (lfs.manage.portlets.views.portlet_type_name).
+    name = pgettext_lazy("manage", "Average rating")
 
     class Meta:
         app_label = "portlet"

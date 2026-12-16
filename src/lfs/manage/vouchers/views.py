@@ -167,7 +167,7 @@ class VoucherGroupVouchersView(PermissionRequiredMixin, VoucherGroupTabMixin, Fo
                 if counter == 100:
                     messages.error(
                         self.request,
-                        pgettext_lazy("manage", "Unable to create unique Vouchers for the options specified."),
+                        pgettext_lazy("manage", "Unable to create unique vouchers for the options specified."),
                     )
                     break
 
