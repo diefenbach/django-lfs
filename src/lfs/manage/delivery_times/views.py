@@ -1,10 +1,11 @@
+from typing import Any
 from urllib.parse import urlencode
 
 from django.db.models import Q
 from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
-from django.forms import Form, modelform_factory
+from django.forms import Form, ModelForm, modelform_factory
 from django.http import HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.urls import reverse, reverse_lazy
@@ -13,6 +14,12 @@ from django.views.generic.base import TemplateView
 from django.views.generic.edit import UpdateView, DeleteView, CreateView
 
 from lfs.catalog.models import DeliveryTime, Product
+from lfs.catalog.settings import (
+    DELIVERY_TIME_UNIT_DAYS,
+    DELIVERY_TIME_UNIT_HOURS,
+    DELIVERY_TIME_UNIT_MONTHS,
+    DELIVERY_TIME_UNIT_WEEKS,
+)
 from lfs.core.models import Shop
 from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
 from django.views.generic.base import RedirectView
@@ -23,6 +30,22 @@ LABELS = {
     "unit": pgettext_lazy("manage", "Unit"),
     "description": pgettext_lazy("manage", "Description"),
 }
+
+# The units in the management's words; the shop names them with the context "Delivery time".
+UNIT_CHOICES = [
+    (DELIVERY_TIME_UNIT_HOURS, pgettext_lazy("manage", "hours")),
+    (DELIVERY_TIME_UNIT_DAYS, pgettext_lazy("manage", "days")),
+    (DELIVERY_TIME_UNIT_WEEKS, pgettext_lazy("manage", "weeks")),
+    (DELIVERY_TIME_UNIT_MONTHS, pgettext_lazy("manage", "months")),
+]
+
+
+class DeliveryTimeForm(ModelForm):
+    """A delivery time as the management edits it, with its own names of the units."""
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        self.fields["unit"].choices = UNIT_CHOICES
 
 
 class ManageDeliveryTimesView(PermissionRequiredMixin, RedirectView):
@@ -42,7 +65,9 @@ class ManageDeliveryTimesView(PermissionRequiredMixin, RedirectView):
 
 class DeliveryTimeUpdateView(PermissionRequiredMixin, UpdateView):
     model = DeliveryTime
-    form_class = modelform_factory(DeliveryTime, fields=("min", "max", "unit", "description"), labels=LABELS)
+    form_class = modelform_factory(
+        DeliveryTime, form=DeliveryTimeForm, fields=("min", "max", "unit", "description"), labels=LABELS
+    )
     template_name = "manage/delivery_times/delivery_time.html"
     permission_required = "core.manage_shop"
     context_object_name = "delivery_time"
@@ -64,22 +89,12 @@ class DeliveryTimeUpdateView(PermissionRequiredMixin, UpdateView):
                 Q(min__icontains=search_query) | Q(max__icontains=search_query) | Q(description__icontains=search_query)
             )
 
-            # Search in unit display values (translated units)
-            from lfs.catalog.settings import (
-                DELIVERY_TIME_UNIT_HOURS,
-                DELIVERY_TIME_UNIT_DAYS,
-                DELIVERY_TIME_UNIT_WEEKS,
-                DELIVERY_TIME_UNIT_MONTHS,
-                DELIVERY_TIME_UNIT_CHOICES,
-            )
-            from django.utils.translation import gettext
-
-            # Get translated unit names
-            unit_choices_dict = dict(DELIVERY_TIME_UNIT_CHOICES)
-            translated_hours = gettext(unit_choices_dict[DELIVERY_TIME_UNIT_HOURS])
-            translated_days = gettext(unit_choices_dict[DELIVERY_TIME_UNIT_DAYS])
-            translated_weeks = gettext(unit_choices_dict[DELIVERY_TIME_UNIT_WEEKS])
-            translated_months = gettext(unit_choices_dict[DELIVERY_TIME_UNIT_MONTHS])
+            # Search in the names of the units, as the form shows them
+            unit_choices_dict = dict(UNIT_CHOICES)
+            translated_hours = str(unit_choices_dict[DELIVERY_TIME_UNIT_HOURS])
+            translated_days = str(unit_choices_dict[DELIVERY_TIME_UNIT_DAYS])
+            translated_weeks = str(unit_choices_dict[DELIVERY_TIME_UNIT_WEEKS])
+            translated_months = str(unit_choices_dict[DELIVERY_TIME_UNIT_MONTHS])
 
             unit_filters = Q()
             search_lower = search_query.lower()
@@ -123,7 +138,7 @@ class DeliveryTimeCreateView(HtmxRedirectMixin, PermissionRequiredMixin, CreateV
     """Provides a modal form to add a new delivery time."""
 
     model = DeliveryTime
-    form_class = modelform_factory(DeliveryTime, fields=("min", "max", "unit"), labels=LABELS)
+    form_class = modelform_factory(DeliveryTime, form=DeliveryTimeForm, fields=("min", "max", "unit"), labels=LABELS)
     template_name = "manage/delivery_times/add_delivery_time.html"
     permission_required = "core.manage_shop"
 

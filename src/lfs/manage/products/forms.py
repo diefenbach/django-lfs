@@ -6,7 +6,7 @@ from django.forms.utils import ErrorList
 from django.forms.widgets import Select, HiddenInput
 from django.template.defaultfilters import slugify
 from django.urls import reverse
-from django.utils.translation import pgettext_lazy
+from django.utils.translation import pgettext, pgettext_lazy
 
 
 import lfs.core.utils
@@ -171,7 +171,7 @@ class ProductFilterForm(forms.Form):
         calc_choices = [("", pgettext_lazy("manage", "All"))]
         for calc in lfs_setting("LFS_PRICE_CALCULATORS"):
             if calc[0] == default_calc:
-                label = f"{calc[1]} (Default)"
+                label = pgettext("manage", "%(calculator)s (default)") % {"calculator": calc[1]}
             else:
                 label = calc[1]
             calc_choices.append((calc[0], label))

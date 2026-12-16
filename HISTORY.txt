@@ -162,12 +162,23 @@ Changed
   field (before ``Produkttyp``). Labels that were wrong or English in German are translated: the checkboxes of a
   variant's SEO tab (before ``Beschreibung`` and ``Zugewiesene Bilder``), the voucher options (``Number prefix``,
   ...), the categories portlet's ``Startebene`` and ``Aufklapptiefe`` and the help text of a property group's name.
+* The choices of the management's forms have the translation context ``manage`` too, so the theme or Django's admin
+  no longer changes them: product types, price calculators, templates, the quantity field, the variants display,
+  property types, Google aspects and step types, checkout types, return fees and methods, payment method types,
+  discount and voucher types, delivery time units and the order states. The management names the order states
+  itself (filter, lists, order page, dashboard, rating mails); the shop's order history and mails keep the theme's
+  names. English ``Payment failed`` and ``Payment flagged`` are in sentence case in the management. The product
+  list's filters say ``Alle Produktarten`` (before ``Alle Produkttypen``).
 * The button ``Select all`` of the image library and of a product's Images tab is grey like the other secondary
   buttons; before, it was red like a delete button, although it only marks the images. Red stays for the trash
   buttons and the badge ``Will be deleted``.
 
 Fixed
 
+* The errors of the order number form (a format that cannot produce an order number, a next number an order already
+  has) have the translation context ``manage``, so the theme no longer changes them. The default price calculator in
+  the product list's filter is marked ``(default)`` in the management's language (German ``(Standard)``) instead of
+  always in English.
 * A category variant naming a single variant no longer shows that variant on category pages when it is inactive or
   gone; ``Product.get_variant_for_category`` takes such a value as ``Default variant``.
 * An inactive default variant no longer stands for its product: the product page, category pages and the cart take

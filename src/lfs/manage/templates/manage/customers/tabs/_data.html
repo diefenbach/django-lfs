@@ -136,7 +136,7 @@
                                 </td>
                                 <td>{{ order.created|short_datetime }}</td>
                                 <td>
-                                    {{ order.get_state_display }}
+                                    {{ order.state|order_state }}
                                 </td>
                                 <td>{{ order.price|currency }}</td>
                                 <td>

@@ -24,7 +24,7 @@ The number beside the heading counts all orders the filter finds. More orders lo
 Filter
     Filter by customer name (first or last name) or order number, ``State`` and payment method, and by the day it
     was created with ``Created from`` and ``Created until`` or the buttons ``Today``, ``Week`` and ``Month``. The
-    state ``Open orders`` shows the orders that still need you: ``Submitted``, ``Paid``, ``Prepared``, ``Payment Failed`` and ``Payment Flagged``. Click ``Apply`` to
+    state ``Open orders`` shows the orders that still need you: ``Submitted``, ``Paid``, ``Prepared``, ``Payment failed`` and ``Payment flagged``. Click ``Apply`` to
     filter and ``Reset`` to show all orders again.
 
 Details
@@ -52,7 +52,7 @@ All Orders
 
 Change state
     Select the new ``State`` and click ``Change``. The states are ``Submitted``, ``Paid``, ``Prepared``, ``Sent``,
-    ``Closed``, ``Canceled``, ``Payment Failed`` and ``Payment Flagged``.
+    ``Closed``, ``Canceled``, ``Payment failed`` and ``Payment flagged``.
 
 Resend Order
     Sends the order confirmation to the customer again. A dialog shows the address it goes to; it is sent only when

@@ -7,15 +7,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-lfs 1.11\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 06:25+0100\n"
+"POT-Creation-Date: 2026-12-16 07:12+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: django-lfs\n"
-"Language-Team: German\n"
 "Language: de\n"
+"Language-Team: German\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.19.0\n"
 
 msgid "Release notes"
@@ -141,8 +141,14 @@ msgstr "Die Beschriftungen und Hilfetexte der Formulare der Verwaltung, auch die
 msgid "The button ``Select all`` of the image library and of a product's Images tab is grey like the other secondary buttons; before, it was red like a delete button, although it only marks the images. Red stays for the trash buttons and the badge ``Will be deleted``."
 msgstr "Der Button ``Alle auswählen`` der Bildbibliothek und des Tabs Bilder eines Produkts ist grau wie die anderen sekundären Buttons; vorher war er rot wie ein Lösch-Button, obwohl er die Bilder nur markiert. Rot bleiben die Papierkorb-Buttons und das Badge ``Wird gelöscht``."
 
+msgid "The choices of the management's forms have the translation context ``manage`` too, so the theme or Django's admin no longer changes them: product types, price calculators, templates, the quantity field, the variants display, property types, Google aspects and step types, checkout types, return fees and methods, payment method types, discount and voucher types, delivery time units and the order states. The management names the order states itself (filter, lists, order page, dashboard, rating mails); the shop's order history and mails keep the theme's names. English ``Payment failed`` and ``Payment flagged`` are in sentence case in the management. The product list's filters say ``Alle Produktarten`` (before ``Alle Produkttypen``)."
+msgstr "Auch die Auswahlmöglichkeiten der Formulare der Verwaltung haben den Übersetzungskontext ``manage``, sodass das Theme oder der Django-Admin sie nicht mehr ändern: Produktarten, Preiskalkulatoren, Schablonen, das Mengenfeld, die Variantenanzeige, Eigenschaftstypen, Google-Merkmale und Schrittarten, Checkout-Arten, Rücksendekosten und -wege, Zahlungsarttypen, Rabatt- und Gutscheinarten, Einheiten der Lieferzeiten und die Bestellstatus. Die Verwaltung benennt die Bestellstatus selbst (Filter, Listen, Bestellseite, Dashboard, Bewertungsmails); Bestellhistorie und Mails des Shops behalten die Namen des Themes. Englisch heißen ``Payment failed`` und ``Payment flagged`` in der Verwaltung jetzt in Satzschreibung. Die Filter der Produktliste sagen ``Alle Produktarten`` (bisher ``Alle Produkttypen``)."
+
 msgid "Fixed"
 msgstr "Behoben"
+
+msgid "The errors of the order number form (a format that cannot produce an order number, a next number an order already has) have the translation context ``manage``, so the theme no longer changes them. The default price calculator in the product list's filter is marked ``(default)`` in the management's language (German ``(Standard)``) instead of always in English."
+msgstr "Die Fehlermeldungen des Formulars der Bestellnummern (ein Format, mit dem sich keine Bestellnummer bilden lässt, eine nächste Nummer, die bereits eine Bestellung hat) haben den Übersetzungskontext ``manage``, sodass das Theme sie nicht mehr ändert. Der Standard-Preiskalkulator im Filter der Produktliste ist in der Sprache der Verwaltung mit ``(Standard)`` markiert statt immer englisch mit ``(Default)``."
 
 msgid "A category variant naming a single variant no longer shows that variant on category pages when it is inactive or gone; ``Product.get_variant_for_category`` takes such a value as ``Default variant``."
 msgstr "Eine Kategorievariante, die eine einzelne Variante nennt, zeigt diese Variante auf Kategorieseiten nicht mehr, wenn sie inaktiv oder gelöscht ist; ``Product.get_variant_for_category`` nimmt einen solchen Wert als ``Standardvariante``."
@@ -2678,3 +2684,4 @@ msgstr "Erste öffentliche Beta-Version"
 
 #~ msgid "1.18.5 (unreleased)"
 #~ msgstr "1.18.5 (unveröffentlicht)"
+

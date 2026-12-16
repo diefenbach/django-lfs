@@ -1,4 +1,4 @@
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 
 from lfs.settings import settings_module_getattr
 
@@ -6,9 +6,9 @@ CHECKOUT_TYPE_SELECT = 0
 CHECKOUT_TYPE_ANON = 1
 CHECKOUT_TYPE_AUTH = 2
 CHECKOUT_TYPES = (
-    (CHECKOUT_TYPE_SELECT, _("Anonymous and Authenticated")),
-    (CHECKOUT_TYPE_ANON, _("Anonymous only")),
-    (CHECKOUT_TYPE_AUTH, _("Authenticated only")),
+    (CHECKOUT_TYPE_SELECT, pgettext_lazy("manage", "Anonymous and Authenticated")),
+    (CHECKOUT_TYPE_ANON, pgettext_lazy("manage", "Anonymous only")),
+    (CHECKOUT_TYPE_AUTH, pgettext_lazy("manage", "Authenticated only")),
 )
 SHIPPING_PREFIX = "shipping"
 INVOICE_PREFIX = "invoice"
