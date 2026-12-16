@@ -51,3 +51,30 @@ class TestFileSize:
     def test_is_none_without_a_file(self, model, caplog):
         assert model().file_size is None
         assert caplog.records == []
+
+
+class TestFileNameAndDisplayTitle:
+    @pytest.mark.parametrize("model", [ProductAttachment, File])
+    def test_file_name_is_the_name_of_the_stored_file_without_its_folder(self, model):
+        assert (
+            model(file="files/MW_Bauplan_Terrasse_2021_aB3xY9z.pdf").file_name == "MW_Bauplan_Terrasse_2021_aB3xY9z.pdf"
+        )
+        assert model().file_name == ""
+
+    @pytest.mark.parametrize(
+        "title, name, expected",
+        [
+            ("MW_Bauplan_Terrasse_2021.pdf", "files/MW_Bauplan_Terrasse_2021.pdf", "MW Bauplan Terrasse 2021"),
+            ("Montageanleitung.pdf", "files/montage.pdf", "Montageanleitung"),
+            ("Montageanleitung.PDF", "files/montage.pdf", "Montageanleitung"),
+            ("Leistungserklärung Winkel", "files/le.pdf", "Leistungserklärung Winkel"),
+            ("  Pflege__und   Reinigung_ ", "files/pflege.pdf", "Pflege und Reinigung"),
+            ("Bauplan v1.2", "files/bauplan.pdf", "Bauplan v1.2"),
+            ("Preisliste.pdf", "files/preisliste.xlsx", "Preisliste.pdf"),
+            ("", "files/MW_Bauplan_Terrasse.pdf", "MW Bauplan Terrasse"),
+            ("_.pdf", "files/Datenblatt.pdf", "Datenblatt"),
+        ],
+    )
+    @pytest.mark.parametrize("model", [ProductAttachment, File])
+    def test_display_title_is_the_title_without_extension_and_underscores(self, model, title, name, expected):
+        assert model(title=title, file=name).display_title == expected

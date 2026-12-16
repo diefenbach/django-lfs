@@ -2701,14 +2701,38 @@ class ProductPropertyValue(models.Model):
 
 
 class DownloadMixin:
-    """Type and size of the downloadable ``file`` of a model, as the shop shows them next to a download."""
+    """Name, readable title, type and size of the downloadable ``file`` of a model, as the shop shows them next to a
+    download."""
 
+    title: str
     file: models.FileField
 
     @property
     def file_type(self) -> str:
         """The upper-case extension of the file name without the dot ("PDF", "JPG"), or "" if it has none."""
         return os.path.splitext(os.path.basename(self.file.name or ""))[1][1:].upper()
+
+    @property
+    def file_name(self) -> str:
+        """The name of the stored file without its folder ("manual_aB3xY9z.pdf"), or "" if there is no file."""
+        return os.path.basename(self.file.name or "")
+
+    @property
+    def display_title(self) -> str:
+        """The title made readable for the shop, without changing the stored title.
+
+        A trailing extension is removed when it is the extension of the file ("Manual.pdf" for a PDF), underscores
+        become spaces and repeated spaces collapse ("MW_Bauplan_2021.pdf" gives "MW Bauplan 2021"). If nothing is
+        left, the file name without its extension is used the same way.
+        """
+        title = self.title or ""
+        extension = os.path.splitext(self.file_name)[1]
+        if extension and title.lower().endswith(extension.lower()):
+            title = title[: -len(extension)]
+        readable = " ".join(title.replace("_", " ").split())
+        if readable:
+            return readable
+        return " ".join(os.path.splitext(self.file_name)[0].replace("_", " ").split())
 
     @property
     def file_size(self) -> int | None:
