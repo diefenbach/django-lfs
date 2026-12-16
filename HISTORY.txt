@@ -145,6 +145,11 @@ Fixed
 * After deleting a static block, the German management says ``Statischer Block wurde gelöscht.``; before, it said
   ``Statischer Block wurde hinzugefügt.``.
 * The default theme's German pagination says ``Vorherige Seite`` instead of ``Vorhergende Seite``.
+* A drag in the category tree or in the lists that pick products (topsellers, featured products, accessories, the
+  products and properties of a property group, ...) is no longer broken off when the page loads something else
+  meanwhile, such as the image browser, which every management page loads right after it is shown. Before, a
+  category dragged in that moment was not sorted, and dropped products stood in the list without being marked or
+  saved.
 
 1.18.5 (2026-12-15)
 ===================

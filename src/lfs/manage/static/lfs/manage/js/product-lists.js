@@ -398,14 +398,22 @@
     }
 
     function init() {
-        sortables.forEach(function (sortable) {
-            sortable.destroy();
-        });
-        sortables = [];
-
         const products = document.getElementById("products-table");
         const list = document.getElementById("sortable-table");
-        if (!document.querySelector("[data-product-lists]") || !products || !list) {
+        const lists = document.querySelector("[data-product-lists]") && products && list ? [products, list] : [];
+        // The lists are set up anew only when they were swapped in. Every swap of htmx calls this, also one elsewhere
+        // on the page (the image browser, which every page loads once it is shown); setting up the same lists anew
+        // broke off a drag going on: the dropped rows stood in the list, but were neither marked nor saved.
+        const same = lists.length && sortables.length === 2 && sortables.every(function (sortable, index) {
+            return sortable.el === lists[index];
+        });
+        if (!same) {
+            sortables.forEach(function (sortable) {
+                sortable.destroy();
+            });
+            sortables = [];
+        }
+        if (!lists.length) {
             return;
         }
         updateProducts(products, list);
@@ -415,6 +423,12 @@
         document.querySelectorAll('#picked-products [data-bs-toggle="popover"]').forEach(function (help) {
             bootstrap.Popover.getOrCreateInstance(help);
         });
+        if (same) {
+            // Rows loaded into a list (on scrolling) change the room left below them.
+            addDropSpace(products);
+            addDropSpace(list);
+            return;
+        }
         sortables.push(create(products, { sort: false }));
         sortables.push(create(list, { sort: !unordered(list) }));
     }
