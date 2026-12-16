@@ -223,6 +223,19 @@ class TestCategory:
         assert not Category.objects.get(pk=lights.pk).image
         assert not os.path.exists(path)
 
+    def test_shows_the_current_image_with_its_delete_box_above_the_upload_field(self, manager):
+        """In the stack of fields, not below the static blocks: the image and its upload belong together."""
+        lights = category("Lights")
+        url = reverse("lfs_manage_category", kwargs={"id": lights.id})
+        manager.post(url, {"name": "Lights", "slug": "lights", "image": png()})
+
+        html = manager.get(url).content.decode()
+
+        image = html.index(f'src="{Category.objects.get(pk=lights.pk).image.url}"')
+        assert html.index('id="id_exclude_from_navigation"') < image
+        assert image < html.index('name="delete_image"') < html.index('id="id_image"')
+        assert html.index('id="id_image"') < html.index('id="id_static_block_above"')
+
     def test_saves_the_view_settings(self, manager):
         lights = category("Lights")
         url = reverse("lfs_manage_category_view", kwargs={"id": lights.id})

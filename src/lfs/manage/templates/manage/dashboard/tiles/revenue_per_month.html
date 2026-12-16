@@ -47,14 +47,16 @@
         </div>
         <details class="mt-2">
             <summary class="small">{% translate 'Show values' context "manage" %}</summary>
-            <table class="table table-sm table-hover small mb-0">
-                <thead><tr><th>{% translate 'Month' context "manage" %}</th><th class="text-end">{% translate 'Revenue' context "manage" %}</th><th class="text-end">{% translate 'Previous year' context "manage" %}</th><th class="text-end">{% trans 'Change' context 'difference in percent' %}</th></tr></thead>
-                <tbody>
-                    {% for month in chart.months %}
-                    <tr><td>{{ month.month|date:"F Y" }}</td><td class="text-end">{{ month.revenue|currency }}</td><td class="text-end">{{ month.previous|currency }}</td><td class="text-end">{% include "manage/dashboard/tiles/change.html" with change=month.change %}</td></tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+            <div class="table-responsive">
+                <table class="table table-sm table-hover small mb-0">
+                    <thead><tr><th>{% translate 'Month' context "manage" %}</th><th class="text-end">{% translate 'Revenue' context "manage" %}</th><th class="text-end">{% translate 'Previous year' context "manage" %}</th><th class="text-end">{% trans 'Change' context 'difference in percent' %}</th></tr></thead>
+                    <tbody>
+                        {% for month in chart.months %}
+                        <tr><td>{{ month.month|date:"F Y" }}</td><td class="text-end">{{ month.revenue|currency }}</td><td class="text-end">{{ month.previous|currency }}</td><td class="text-end">{% include "manage/dashboard/tiles/change.html" with change=month.change %}</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
         </details>
         {% endwith %}
     </div>

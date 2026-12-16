@@ -73,7 +73,7 @@ the view's context (``form``, ``shop`` and what the view adds). Post the form to
 
 The class ``lfs-form-width`` makes the form as wide as the window on a phone and at most 48rem on a wider screen, like
 the forms of LFS; ``lfs-form-width-narrow`` (at most 32rem) suits a short list such as the units. Leave a wide table
-without either.
+without either. See :ref:`api_manage_widths` for the width rule of the whole management.
 
 A form with several groups of fields shows each group as a light card with its heading inside: a ``<fieldset
 class="lfs-form-section">`` with a ``<legend>``, or in a crispy layout ``Fieldset(_("General"), "name", "city",

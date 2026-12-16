@@ -1,29 +1,17 @@
 {% load i18n crispy_forms_tags %}
 
 <div class="tab-pane fade show active" id="data-content" role="tabpanel" aria-labelledby="data-tab">
-    <form method="post" enctype="multipart/form-data" action="{% url 'lfs_manage_manufacturer' manufacturer.id %}">
+    <form class="lfs-form-width" method="post" enctype="multipart/form-data" action="{% url 'lfs_manage_manufacturer' manufacturer.id %}">
         {% csrf_token %}
-        <div class="row">
-            <div class="col-md-8">                
-                {{ form|crispy }}
-                
-                {% if manufacturer.image %}
-                    <div class="mb-3">
-                        <label class="form-label">{% translate "Current image" context "manage" %}</label>
-                        <div>
-                            <img src="{{ manufacturer.image.url }}" alt="{{ manufacturer.name }}" class="img-thumbnail" style="max-width: 200px;">
-                            <div class="form-check mt-2">
-                                <input class="form-check-input" type="checkbox" name="delete_image" id="delete_image">
-                                <label class="form-check-label" for="delete_image">
-                                    {% translate "Delete image" context "manage" %}
-                                </label>
-                            </div>
-                        </div>
-                    </div>
-                {% endif %}
-            </div>
-        </div>
-        
+        {% include "bootstrap5/errors.html" %}
+        {% for field in form %}
+            {% if field.name == "image" %}
+                {% include "manage/snippets/image_field.html" with image=manufacturer.image alt=manufacturer.name %}
+            {% else %}
+                {{ field|as_crispy_field }}
+            {% endif %}
+        {% endfor %}
+
         {% include "manage/snippets/save_pill.html" %}
     </form>
 </div>

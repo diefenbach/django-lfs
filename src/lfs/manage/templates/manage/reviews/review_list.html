@@ -8,7 +8,7 @@
 {% block content %}
     <div class="lfs-reviews">
         <div class="row">
-            <aside class="col-12 col-md-3 bg-body border-end p-4">  
+            <aside class="col-12 lfs-sidebar bg-body border-end p-4">  
                 <div class="card shadow mb-3">
                     <div class="card-header bg-primary-subtle p-2">
                         <h6 class="card-title mb-0">
@@ -49,7 +49,7 @@
                 </div>
             </aside>
 
-            <main class="col p-4 pt-3">
+            <main class="col-12 col-md p-4 pt-3">
                 {% translate "Reviews" context "manage" as header_section %}
                 {% page_header section=header_section count=reviews_page.paginator.count %}{% endpage_header %}
                 <!-- Reviews Table -->

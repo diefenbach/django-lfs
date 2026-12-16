@@ -19,7 +19,7 @@
 
         <fieldset class="lfs-form-section">
             <legend>{% translate "All categories" context "manage" %}</legend>
-            <input type="search" class="form-control mb-3" placeholder="{% translate 'Filter categories' context "manage" %}"
+            <input type="search" class="form-control mb-3 lfs-form-width" placeholder="{% translate 'Filter categories' context "manage" %}"
                    aria-label="{% translate 'Filter categories' context "manage" %}" data-category-filter>
             <ul class="list-unstyled mb-2">
                 {% include "manage/products/tabs/_categories_children.html" with children=category_tree %}

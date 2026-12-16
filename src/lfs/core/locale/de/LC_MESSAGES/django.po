@@ -5212,6 +5212,12 @@ msgctxt "manage"
 msgid "Base product"
 msgstr "Basisprodukt"
 
+#: manage/templates/manage/snippets/inherited_value.html:3
+#, python-format
+msgctxt "manage"
+msgid "Base product: %(value)s"
+msgstr "Basisprodukt: %(value)s"
+
 #: manage/templates/manage/products/product_list.html:76
 msgctxt "manage"
 msgid "No products found"
