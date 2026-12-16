@@ -7,7 +7,7 @@ from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
 from django.db import transaction
-from django.db.models import Count, OuterRef, Q, QuerySet, Subquery
+from django.db.models import Count, Max, OuterRef, Q, QuerySet, Subquery
 from django.db.models.functions import Coalesce
 from django.http import Http404, HttpRequest, HttpResponse, HttpResponseBadRequest, HttpResponseRedirect
 from django.shortcuts import get_object_or_404, render
@@ -646,8 +646,12 @@ class ProductAttachmentsView(PermissionRequiredMixin, ProductTabMixin, TemplateV
         product = self.get_product()
 
         if request.FILES.getlist("files[]"):
-            for file_content in request.FILES.getlist("files[]"):
-                att = ProductAttachment(product=product, title=file_content.name[:50])
+            # New attachments come after the stored ones, titled readably after their names.
+            last = product.attachments.aggregate(last=Max("position"))["last"] or 0
+            for offset, file_content in enumerate(request.FILES.getlist("files[]"), start=1):
+                att = ProductAttachment(
+                    product=product, title=manage_utils.upload_title(file_content.name, 50), position=last + offset
+                )
                 att.file.save(file_content.name, file_content, save=True)
             # Refresh positions
             for i, a in enumerate(product.attachments.all()):

@@ -71,15 +71,19 @@ The product page lists them like the attachments of a product: each with its tit
 at its end, underscores shown as spaces) and the type and size of the file (``PDF · 1.2 MB``). A click downloads the
 file.
 
-Add files
-    Under ``Add files`` drop one or more files on the upload area, or click it to choose them, and click
-    ``Upload files``.
+Each file has a card: its name, which opens the file in a new tab, its type and size (``PDF · 156.5 KB``), and the
+fields ``Title`` and ``Description``.
+
+Upload files
+    Under ``Upload files`` drop one or more files on the upload area, or click it to choose them: they are uploaded
+    at once and appear at the end of the list. Each gets a title made from its file name, without the extension and
+    with underscores as spaces (``MW_Bauplan_2021.pdf`` gives ``MW Bauplan 2021``); change it as you like.
 
 Sort files
-    Drag a row to its new place, or move the focus to its handle and press Alt+Arrow up or down.
+    Drag a card to its new place, or move the focus to its handle and press Alt+Arrow up or down.
 
 Change files
-    Change the ``Title``.
+    Change the ``Title`` or the ``Description``.
 
 Delete files
     Click the trash button of a file: it is marked ``Will be deleted``. Click again (``Undo``) to keep it.
