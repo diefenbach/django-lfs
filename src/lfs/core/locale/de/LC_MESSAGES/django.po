@@ -715,17 +715,25 @@ msgstr "Konfigurierbares Produkt"
 msgid "Default"
 msgstr "Standard"
 
-#: catalog/settings.py:56
-msgid "Cheapest price"
-msgstr "Günstigster Preis"
+#: catalog/settings.py
+msgctxt "manage"
+msgid "Default variant"
+msgstr "Standardvariante"
 
-#: catalog/settings.py:57
-msgid "Cheapest base price"
-msgstr "Günstigster Grundpreis"
+#: catalog/settings.py
+msgctxt "manage"
+msgid "Cheapest variant"
+msgstr "Günstigste Variante"
 
-#: catalog/settings.py:58
-msgid "Cheapest prices"
-msgstr "Günstigste Preise"
+#: catalog/settings.py
+msgctxt "manage"
+msgid "Variant with the cheapest base price"
+msgstr "Variante mit günstigstem Grundpreis"
+
+#: catalog/settings.py
+msgctxt "manage"
+msgid "From prices"
+msgstr "Ab-Preise"
 
 #: catalog/settings.py:64
 msgid "List"
@@ -5535,20 +5543,20 @@ msgstr "Automatisch"
 
 #: manage/templates/manage/products/tabs/_variants.html
 msgctxt "manage"
-msgid "First deliverable variant"
-msgstr "Erste lieferbare Variante"
+msgid "Follows “Category variant”"
+msgstr "Folgt der „Kategorievariante“"
 
 #: manage/templates/manage/products/tabs/_variants.html
 msgctxt "manage"
 msgid ""
-"Leave “Default” on “Automatic”: the product page then preselects the first "
-"deliverable variant. Choose a variant only for a reason, such as the most "
-"popular size; it stays the default even when it is not deliverable. The "
-"checkboxes before SKU, Name and Price use the variant’s own value; unchecked, "
-"the parent product’s is used."
+"Leave “Default” on “Automatic”: the product page then opens with the variant "
+"that “Category variant” below chooses. Choose a variant only for a reason, "
+"such as the most popular size; it stays the default even when it is not "
+"deliverable. The checkboxes before SKU, Name and Price use the variant’s own "
+"value; unchecked, the parent product’s is used."
 msgstr ""
-"Lassen Sie „Standard“ auf „Automatisch“: Die Produktseite wählt dann die erste "
-"lieferbare Variante vor. Wählen Sie eine Variante nur aus einem Grund, etwa die "
+"Lassen Sie „Standard“ auf „Automatisch“: Die Produktseite öffnet dann mit der "
+"Variante, die unten die „Kategorievariante“ bestimmt. Wählen Sie eine Variante nur aus einem Grund, etwa die "
 "meistgekaufte Größe; sie bleibt Standard, auch wenn sie nicht lieferbar ist. "
 "Die Häkchen vor Artikelnummer, Name und Preis verwenden den eigenen Wert der "
 "Variante; ohne Häkchen gilt der des Elternprodukts."
@@ -5582,12 +5590,12 @@ msgstr "Eigenschaftsgruppe: %(name)s"
 #, python-format
 msgctxt "manage"
 msgid ""
-"The default variant “%(name)s” is inactive, so the shop shows the first "
-"deliverable variant instead, as with “Automatic”. Choose “Automatic” or an "
-"active variant in the column “Default”."
+"The default variant “%(name)s” is inactive, so the shop chooses the variant "
+"as with “Automatic”. Choose “Automatic” or an active variant in the column "
+"“Default”."
 msgstr ""
-"Die Standardvariante „%(name)s“ ist inaktiv, deshalb zeigt der Shop wie bei "
-"„Automatisch“ die erste lieferbare Variante. Wählen Sie in der Spalte "
+"Die Standardvariante „%(name)s“ ist inaktiv, deshalb wählt der Shop die "
+"Variante wie bei „Automatisch“. Wählen Sie in der Spalte "
 "„Standard“ „Automatisch“ oder eine aktive Variante."
 
 #: manage/templates/manage/products/tabs/_variant_row.html
@@ -5628,6 +5636,15 @@ msgstr "Keine Varianten"
 msgctxt "manage"
 msgid "Category variant"
 msgstr "Kategorievariante"
+
+#: manage/templates/manage/products/tabs/_variants.html
+msgctxt "manage"
+msgid ""
+"Decides which variant category pages show and which one the product page "
+"opens with."
+msgstr ""
+"Bestimmt, welche Variante Kategorieseiten zeigen und mit welcher die "
+"Produktseite öffnet."
 
 #: manage/templates/manage/products/tabs/_variants.html:119
 #, python-format
