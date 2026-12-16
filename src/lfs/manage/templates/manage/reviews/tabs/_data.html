@@ -46,7 +46,7 @@
                     
                     <dt class="col-sm-4">{% translate "Active" context "manage" %}:</dt>
                     <dd class="col-sm-8">
-                        <form method="post" action="{% url 'lfs_set_review_state' review.id %}" class="d-inline">
+                        <form method="post" action="{% url 'lfs_set_review_state' review.id %}" class="lfs-form-width-narrow">
                             {% csrf_token %}
                             <div class="d-flex align-items-center gap-2 flex-nowrap">
                                 {{ state_form.active }}

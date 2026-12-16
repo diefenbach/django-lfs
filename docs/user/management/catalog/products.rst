@@ -196,9 +196,9 @@ Configurable products
 Variants
     Have no tax and no quantity fields; they take them from their product. A variant takes its name, SKU, price,
     descriptions and static block from its product, too, unless you check the box beside the field and enter its
-    own value. ``Active for sale`` and ``Active base price`` have three values: ``Standard`` takes the setting of
-    the product, ``Yes`` and ``No`` set it for the variant (then with the for sale price, base price unit and amount
-    of the variant).
+    own value. The product's value shows as a grey line under the field, such as ``Base product: Bench``. ``Active
+    for sale`` and ``Active base price`` have three values: ``Standard`` takes the setting of the product, ``Yes``
+    and ``No`` set it for the variant (then with the for sale price, base price unit and amount of the variant).
 
 .. _products_management_categories:
 

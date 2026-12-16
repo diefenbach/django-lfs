@@ -6,7 +6,7 @@ button sends action=upload.
 {% endcomment %}
 <hr class="my-4">
 
-<form id="image_upload" method="post" enctype="multipart/form-data"{% if action %} action="{{ action }}"{% endif %}>
+<form id="image_upload" class="lfs-form-width" method="post" enctype="multipart/form-data"{% if action %} action="{{ action }}"{% endif %}>
     {% csrf_token %}
     <div class="mb-3">
         <input class="form-control" type="file" name="files[]" multiple accept="image/*">

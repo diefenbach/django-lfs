@@ -8,7 +8,7 @@
 {% block content %}
     <div class="lfs-discounts">
         <div class="row">
-            <aside class="col-12 col-md-3 bg-body border-end p-4 pt-3 scrollable-content">
+            <aside class="col-12 lfs-sidebar bg-body border-end p-4 pt-3 scrollable-content">
                 <div class="padding-bottom-100">
                     <div class="mb-3 fw-semibold">{% translate "Discounts" context "manage" %}</div>
                     <div class="input-group mb-3">
@@ -39,7 +39,7 @@
                 </div>                            
             </aside>
 
-            <main class="col-12 col-md-9 p-4 pt-3">
+            <main class="col-12 col-md p-4 pt-3">
                 {% translate "Discounts" context "manage" as header_section %}
                 {% url 'lfs_manage_add_discount' as header_add_url %}
                 {% translate "Add discount" context "manage" as header_add_label %}

@@ -7,7 +7,7 @@
     <h3 class="h5">{% translate "Existing vouchers" context "manage" %}</h3>
     
     {# Search and filter for vouchers #}
-    <div class="row mb-3">
+    <div class="row mb-3 lfs-form-width">
         <div class="col-md-8">
             <div class="input-group">
                 <span class="input-group-text bg-body"><i class="bi bi-search"></i></span>
@@ -150,7 +150,7 @@
 {# Add New Vouchers Form #}
 <div class="border-top pt-4">
     <h3 class="h5">{% translate "Add new vouchers" context "manage" %}</h3>
-    <form method="post">
+    <form method="post" class="lfs-form-width">
         {% csrf_token %}
         {{ form|crispy }}
         <div class="buttons mt-3">
