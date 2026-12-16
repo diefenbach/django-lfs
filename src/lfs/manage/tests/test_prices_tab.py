@@ -223,7 +223,7 @@ def test_saving_keeps_the_criteria_of_a_changed_price(manager: Client, kind: Kin
 
 
 def test_removing_a_price_deletes_its_criteria_and_keeps_those_of_the_others(manager: Client, kind: Kind) -> None:
-    """Catches criteria left in the database without their price, as deleting a price did before LFS 1.18.6."""
+    """Catches criteria left in the database without their price, as deleting a price did before LFS 1.19.0."""
     method = kind.method()
     removed = kind.price(method, 1.0, priority=10)
     kept = kind.price(method, 2.0, priority=20)

@@ -82,7 +82,7 @@ cleanup_back_in_stock
         0 3 * * * cd /path/to/shop && python manage.py lfs_cleanup
 
 cleanup_orphaned_variants
-    Not run by ``lfs_cleanup``. Deletes the variants whose product has been deleted: before LFS 1.18.6, deleting a
+    Not run by ``lfs_cleanup``. Deletes the variants whose product has been deleted: before LFS 1.19.0, deleting a
     product left its variants behind without a parent; now they are deleted with it. The variants are deleted like
     any product, with their images, attachments and cart items; orders keep their items. The command lists each
     variant (id, SKU, name); ``--dry-run`` only lists them::
@@ -92,7 +92,7 @@ cleanup_orphaned_variants
 
 clean_file_titles
     Not run by ``lfs_cleanup``. Gives the files of static blocks and the attachments of products uploaded before LFS
-    1.18.6 the readable title a new upload gets (``MW_Bauplan_2021.pdf`` gives ``MW Bauplan 2021``, see
+    1.19.0 the readable title a new upload gets (``MW_Bauplan_2021.pdf`` gives ``MW Bauplan 2021``, see
     ``display_title``). It changes only titles that are still the file name: empty, the name of the stored file, or
     ending with its extension; titles written by hand stay as they are. The command lists each change (id, old and
     new title) and prints the counts; ``--dry-run`` only lists them::
@@ -101,7 +101,7 @@ clean_file_titles
         $ python manage.py clean_file_titles
 
 cleanup_orphaned_criteria
-    Not run by ``lfs_cleanup``. Deletes the criteria whose owner has been deleted: before LFS 1.18.6, deleting a
+    Not run by ``lfs_cleanup``. Deletes the criteria whose owner has been deleted: before LFS 1.19.0, deleting a
     shipping or payment method, one of their prices, a discount or a customer tax left its criteria behind; now they
     are deleted with it. Criteria of living owners are left alone, and so are the criteria of a model that is not
     installed (an add-on removed from ``INSTALLED_APPS``), as their owners cannot be checked. The command prints the

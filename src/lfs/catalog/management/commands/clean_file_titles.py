@@ -1,6 +1,6 @@
 """Makes the titles of static block files and product attachments readable where they are still the raw file name.
 
-Before LFS 1.18.6 an upload was titled with its file name (``MW_Bauplan_2021.pdf``); now it gets a readable title
+Before LFS 1.19.0 an upload was titled with its file name (``MW_Bauplan_2021.pdf``); now it gets a readable title
 (``MW Bauplan 2021``). The command gives the files uploaded before the same title, once after upgrading.
 """
 

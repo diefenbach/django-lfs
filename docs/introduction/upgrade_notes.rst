@@ -7,7 +7,7 @@ Upgrade notes
 This page describes the changes you should know about when upgrading LFS to a newer version. The full list of
 changes is in the :doc:`release_notes`.
 
-Upgrading from 1.18.5 to 1.18.6
+Upgrading from 1.18.5 to 1.19.0
 ===============================
 
 #. The management has one width rule (see :ref:`api_manage_widths`). A theme or add-on that overrides a management

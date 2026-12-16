@@ -1,5 +1,5 @@
 """The command cleanup_orphaned_variants deletes variants whose parent product is gone (left behind by deleting a
-product with variants before LFS 1.18.6), with their images, and leaves every other product alone."""
+product with variants before LFS 1.19.0), with their images, and leaves every other product alone."""
 
 import io
 

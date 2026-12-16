@@ -1,5 +1,5 @@
 """Deletes the criteria whose owner is gone. Deleting a shipping or payment method, one of their prices, a discount or
-a customer tax left its criteria behind before LFS 1.18.6; now they are deleted with it, so the command is run once
+a customer tax left its criteria behind before LFS 1.19.0; now they are deleted with it, so the command is run once
 after upgrading."""
 
 from typing import Any
