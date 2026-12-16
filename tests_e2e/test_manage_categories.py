@@ -285,7 +285,7 @@ def test_header_adds_and_deletes_categories(manager_page: Page, shop) -> None:
     expect(manager_page.get_by_role("link", name="View in shop")).to_be_visible()
     expect(manager_page.get_by_role("button", name="Add Top Category")).to_be_visible()
     manager_page.get_by_role("button", name="Add Category", exact=True).click()
-    expect(manager_page.get_by_role("dialog")).to_contain_text("Add Sub Category")
+    expect(manager_page.get_by_role("dialog")).to_contain_text("Add subcategory to “Decking”")
 
     manager_page.keyboard.press("Escape")
     manager_page.get_by_role("button", name="Delete Category").click()

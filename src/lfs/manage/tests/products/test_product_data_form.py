@@ -125,3 +125,15 @@ def test_shows_the_help_texts_of_the_model(manager, lamp, field):
 
     help_text = re.search(rf'<div id="id_{field}_helptext" class="form-text">(.*?)</div>', html, re.S)
     assert help_text and help_text.group(1).strip() == str(Product._meta.get_field(field).help_text)
+
+
+def test_only_the_products_name_field_is_labelled_name(manager: Client):
+    """The filter of the product list beside the form had the label "Name" too, so a screen reader (and a test that
+    looks a field up by its label) found two fields called "Name" on every product page."""
+    product = Product.objects.create(name="Shirt", slug="shirt")
+
+    html = manager.get(reverse("lfs_manage_product_data", kwargs={"id": product.id})).content.decode()
+
+    labels = [squash(re.sub(r"<[^>]+>", " ", text)) for text in re.findall(r"<label\b.*?</label>", html, re.S)]
+    assert labels.count("Name") == 1
+    assert "Filter by name" in labels

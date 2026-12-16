@@ -26,9 +26,10 @@ Upgrading from 1.18.5 to 1.18.6
    ``price-<id>`` and ``priority-<id>`` of each stored price, ``remove_price`` (the ids of the prices to delete) and
    ``new_price`` and ``new_priority`` (in pairs) of the new ones. Their context has ``price_rows`` instead of
    ``prices``.
-#. Deleting a shipping or payment method price now deletes its criteria as well. Criteria that deleting a price left
-   behind before stay until you remove them: run ``python manage.py cleanup_orphaned_price_criteria --dry-run`` to
-   list them and ``python manage.py cleanup_orphaned_price_criteria`` to delete them. They have no effect in the shop.
+#. Deleting a shipping or payment method, one of their prices, a discount or a customer tax now deletes its criteria
+   as well. Criteria that such deletions left behind before stay until you remove them: run ``python manage.py
+   cleanup_orphaned_criteria --dry-run`` to count them and ``python manage.py cleanup_orphaned_criteria`` to delete
+   them. They have no effect in the shop.
 #. Saving the criteria of a price in its dialog on the Prices tab no longer loads the tab again: the answer replaces
    only the criteria beside the price, so price changes not saved yet stay. A theme or add-on that overrides
    ``manage/method_prices/price_row.html`` or ``manage/criteria/criteria_modal.html`` must follow: the row includes
@@ -95,6 +96,14 @@ Upgrading from 1.18.5 to 1.18.6
    in the criteria of a price, ``Save and move`` when products change their manufacturer, ``Add portlet`` and
    ``Apply changes`` in the portlet dialogs, and ``Delete notification`` and ``Delete selected vouchers`` instead of
    ``Delete``; the product filter says ``Apply`` instead of ``Search``. Update tests that look for them.
+#. The small modal ``manage/snippets/modals/modal-sm.html`` (``#lfs-modal-sm`` with ``#modal-body-sm``) is gone. A
+   template of a theme or add-on that includes it fails with ``TemplateDoesNotExist``: remove the include, and load
+   its dialogs into the large modal (``hx-target="#modal-body-lg"``).
+#. A list whose filter matches nothing shows ``manage/snippets/empty_state.html`` with ``reset_url``; a theme or
+   add-on that overrides a list template of orders, customers, carts, reviews or products should do the same. Some
+   texts changed: ``Reset Filters`` is ``Reset filters``, the colour mode ``System`` is ``Auto``, the label of the
+   products' name filter is ``Filter by name``, and the title of adding a sub category is ``Add subcategory to
+   “…”``. Update own translations and tests that look for them.
 
 Upgrading from 1.18.4 to 1.18.5
 ===============================

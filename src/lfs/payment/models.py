@@ -85,6 +85,11 @@ class PaymentMethod(models.Model, Criteria):
     )
     objects = ActivePaymentMethodManager()
 
+    # Deleting the method deletes its criteria; they are edited through Criteria.
+    criteria_objects = GenericRelation(
+        "criteria.Criterion", content_type_field="content_type", object_id_field="content_id"
+    )
+
     class Meta:
         ordering = ("priority",)
         app_label = "payment"

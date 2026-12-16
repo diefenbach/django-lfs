@@ -263,6 +263,16 @@ class TestCategory:
 
         assert response.context["parent_name"] == "Lights"
 
+    def test_the_title_of_adding_a_sub_category_is_translated_as_a_whole(self, manager, settings):
+        """The German title said "Unterkategorie hinzufügen to Lights": the "to" was English text in the template."""
+        settings.LANGUAGE_CODE = "de"
+        lights = category("Lights")
+
+        html = manager.get(reverse("lfs_manage_add_category", kwargs={"parent_id": lights.id})).content.decode()
+
+        title = re.search(r'<h5 id="modal-title-lg"[^>]*>(.*?)</h5>', html, re.S).group(1)
+        assert " ".join(title.split()) == "Unterkategorie zu „Lights“ hinzufügen"
+
 
 class TestSort:
     def test_stores_the_new_order_parents_and_levels(self, manager):

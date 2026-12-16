@@ -805,7 +805,8 @@ with the classes ``btn btn-sm btn-outline-primary`` and ``type="button"``. ::
 
 An area without objects shows ``manage/snippets/empty_state.html`` below the header, with ``icon`` (a Bootstrap
 icon such as ``bi-file-earmark-text``), ``heading`` ("No pages"), an optional ``text`` and, where objects can be
-added, ``add_url`` and ``add_label``, labelled like the header's add action.
+added, ``add_url`` and ``add_label``, labelled like the header's add action. A list whose filter matches nothing
+shows the snippet too and passes ``reset_url``, the view that resets its filter, for the button ``Reset filters``.
 
 The main menu comes from ``lfs.manage.menu``: its groups in a fixed order (catalog, sales, marketing, content, shop,
 system) and their items sorted by their names in the language of the management.

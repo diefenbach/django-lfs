@@ -18,7 +18,8 @@ Add Payment Method
 
 Delete Payment Method
     Deletes the selected payment method, after a confirmation. Customers who had selected it get the default
-    payment method. Existing orders keep their payment costs but no longer name the payment method.
+    payment method. Existing orders keep their payment costs but no longer name the payment method. Its criteria
+    and its prices, with their criteria, are deleted as well.
 
 .. _payment_methods_management_tabs:
 
