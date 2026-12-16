@@ -6,6 +6,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PLAYWRIGHT="playwright>=1.56,<2"
-ADDONS=(--with "lfs-bulk-prices>=2,<3" --with "lfs-carousel>=2,<3")
+# --with-editable . keeps this checkout's lfs ahead of the django-lfs that the add-ons pull in from PyPI.
+ADDONS=(--with "lfs-bulk-prices>=2,<3" --with "lfs-carousel>=2,<3" --with-editable .)
 uv run -q --with "$PLAYWRIGHT" playwright install chromium-headless-shell ffmpeg
 exec uv run -q --with "$PLAYWRIGHT" "${ADDONS[@]}" python docs/screenshots.py "$@"

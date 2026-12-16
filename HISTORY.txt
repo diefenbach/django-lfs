@@ -175,6 +175,9 @@ Changed
   Before, the static block files were a plain list of titles and the attachments showed no type or size. A file
   missing on the storage shows without a size. The rows show the title made readable (``display_title``: without a
   file extension at its end, underscores as spaces), never the file name.
+* The button ``Select all`` of the image library and of a product's Images tab is grey like the other secondary
+  buttons; before, it was red like a delete button, although it only marks the images. Red stays for the trash
+  buttons and the badge ``Will be deleted``.
 
 Fixed
 
