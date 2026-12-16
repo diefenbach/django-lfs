@@ -3,6 +3,7 @@ import math
 import secrets
 import sys
 import uuid
+from collections.abc import Callable
 from typing import TypedDict
 
 from django.contrib.contenttypes.fields import GenericForeignKey
@@ -61,7 +62,6 @@ from lfs.catalog.settings import VARIANTS_DISPLAY_TYPE_CHOICES
 from lfs.catalog.settings import CATEGORY_VARIANT_CHEAPEST_PRICE
 from lfs.catalog.settings import CATEGORY_VARIANT_CHEAPEST_BASE_PRICE
 from lfs.catalog.settings import CATEGORY_VARIANT_CHEAPEST_PRICES
-from lfs.catalog.settings import CATEGORY_VARIANT_DEFAULT
 from lfs.catalog.settings import SELECT
 
 from lfs.tax.models import Tax
@@ -808,16 +808,21 @@ class Product(models.Model):
             self.effective_price = 0.0
 
         if self.is_variant():
-            dv = self.parent.get_default_variant()
-            # if this is default variant
-            if dv and self.pk == dv.pk:
-                # trigger effective price calculation for parent to have it set to price of default variant
-                super(Product, self).save(*args, **kwargs)
-                self.parent.save()
-            else:
-                super(Product, self).save(*args, **kwargs)
+            # The parent's effective price is the price of its default variant. Saving a variant can change which
+            # one that is (stock, price, with a category variant that picks the cheapest one), so the parent is
+            # saved again when the variant is the default one before or after the save. The parent is read anew:
+            # saving the instance in ``self.parent`` would write back fields changed since it was loaded.
+            was_default = self._is_default_variant()
+            super(Product, self).save(*args, **kwargs)
+            if was_default or self._is_default_variant():
+                Product.objects.get(pk=self.parent_id).save()
         else:
             super(Product, self).save(*args, **kwargs)
+
+    def _is_default_variant(self) -> bool:
+        """Whether this variant is the default variant of its parent (``get_default_variant``), as stored."""
+        default_variant = Product.objects.get(pk=self.parent_id).get_default_variant()
+        return self.pk is not None and default_variant is not None and default_variant.pk == self.pk
 
     def get_absolute_url(self):
         """
@@ -1775,18 +1780,21 @@ class Product(models.Model):
 
         return related_products
 
-    def get_default_variant(self):
+    def get_default_variant(self) -> "Product | None":
         """
         Returns the default variant, which is supposed to be displayed within
         the product view.
 
-        This is either the selected variant or the first of ``_variants_to_show``: the first active variant that is
-        deliverable, or the first active one if none is. If the product has no active variants it is None. A selected
-        variant that is inactive is passed over like no selection, as it cannot be bought; one that is active but not
-        deliverable is kept.
+        This is the variant chosen as default (column Default of the Variants tab) if it is active. Otherwise
+        ("Automatic", or a chosen variant that is inactive, as it cannot be bought) it follows the category variant
+        setting, so that the product page opens with the variant category pages show: the cheapest variant
+        (``Cheapest variant``), the one with the cheapest base price (``Variant with the cheapest base price``), or
+        else the first of ``_variants_to_show`` (the first active variant that is deliverable, or the first active
+        one if none is). A chosen variant that is active but not deliverable is kept. If the product has no active
+        variants it is None.
 
         The result is cached; saving a product clears the cache (``lfs.caching.listeners``), so the default follows
-        when an order or a manager changes a variant's stock.
+        when an order or a manager changes a variant's stock or price.
         """
         cache_key = "%s-default-variant-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, self.id)
         default_variant = cache.get(cache_key)
@@ -1800,7 +1808,11 @@ class Product(models.Model):
             variants = self._variants_to_show()
             if not variants:
                 return None
-            default_variant = variants[0]
+            if self.category_variant == CATEGORY_VARIANT_CHEAPEST_PRICE:
+                default_variant = self.get_cheapest_variant()
+            elif self.category_variant == CATEGORY_VARIANT_CHEAPEST_BASE_PRICE:
+                default_variant = self.get_cheapest_variant_by_base_price()
+            default_variant = default_variant or variants[0]
 
         cache.set(cache_key, default_variant)
         return default_variant
@@ -1816,61 +1828,44 @@ class Product(models.Model):
         variants = list(self.variants.filter(active=True).order_by("variant_position", "name", "id"))
         return [variant for variant in variants if variant.is_deliverable()] or variants
 
-    def get_variant_for_category(self, request):
+    def get_variant_for_category(self, request) -> "Product | None":
         """
         Returns the variant which is supposed to be displayed within category
         view.
 
-        This is either the cheapest variant, the default variant, an explicitly
-        selected one or None.
+        This is the cheapest variant (``Cheapest variant``), the one with the cheapest base price (``Variant with the
+        cheapest base price``), or else the default variant (``get_default_variant``). Any other stored value, such
+        as the id of a single variant (a setting before 1.18.6), counts as ``Default variant``. ``request`` is not
+        used: the variant does not depend on the visitor, so that cached pages show every visitor the same one.
         """
         if self.category_variant == CATEGORY_VARIANT_CHEAPEST_PRICE:
-            return self.get_cheapest_variant(request)
+            return self.get_cheapest_variant()
         elif self.category_variant == CATEGORY_VARIANT_CHEAPEST_BASE_PRICE:
-            return self.get_cheapest_variant_by_base_price(request)
-        elif self.category_variant == CATEGORY_VARIANT_CHEAPEST_PRICES:
-            return self.get_default_variant()
-        elif self.category_variant == CATEGORY_VARIANT_DEFAULT:
-            return self.get_default_variant()
-        elif self.category_variant is None:
-            return self.get_default_variant()
-        else:
-            try:
-                return Product.objects.get(pk=self.category_variant)
-            except Product.DoesNotExist:
-                return self.get_default_variant()
+            return self.get_cheapest_variant_by_base_price()
+        return self.get_default_variant()
 
-    def get_cheapest_variant(self, request):
+    def get_cheapest_variant(self) -> "Product | None":
         """
-        Returns the cheapest variant by gross price among ``_variants_to_show`` (the deliverable ones, if any).
-        """
-        cheapest_variant = None
-        min_price = None
-        for variant in self._variants_to_show():
-            price = variant.get_price_gross(request)
-            if price == 0:
-                continue
-            if (min_price is None) or (price < min_price):
-                cheapest_variant = variant
-                min_price = price
+        Returns the variant with the cheapest price among ``_variants_to_show`` (the deliverable ones, if any), or
+        None if there is none with a price.
 
-        return cheapest_variant
-
-    def get_cheapest_variant_by_base_price(self, request):
+        The prices are compared net, without a request: the shop's default prices before customer taxes, the same
+        for every visitor, as the result is cached (``get_default_variant``) and shown on cached category pages.
+        Variants have their parent's product tax, so the order is the same as by the gross prices a visitor sees.
         """
-        Returns the cheapest variant by base gross price among ``_variants_to_show`` (the deliverable ones, if any).
-        """
-        cheapest_variant = None
-        min_price = None
-        for variant in self._variants_to_show():
-            price = variant.get_base_price_gross(request, amount=sys.maxsize)
-            if price == 0:
-                continue
-            if (min_price is None) or (price < min_price):
-                cheapest_variant = variant
-                min_price = price
+        return self._cheapest_variant(lambda variant: variant.get_price_net(None))
 
-        return cheapest_variant
+    def get_cheapest_variant_by_base_price(self) -> "Product | None":
+        """
+        Returns the variant with the cheapest base price among ``_variants_to_show`` (the deliverable ones, if any),
+        or None if there is none with a base price. Compared as in ``get_cheapest_variant``.
+        """
+        return self._cheapest_variant(lambda variant: variant.get_base_price_net(None, amount=sys.maxsize))
+
+    def _cheapest_variant(self, price_of: "Callable[[Product], float]") -> "Product | None":
+        """The first of ``_variants_to_show`` with the lowest ``price_of``; a price of 0 (no price) does not count."""
+        prices = [(price, variant) for variant in self._variants_to_show() if (price := price_of(variant)) != 0]
+        return min(prices, key=lambda pair: pair[0], default=(None, None))[1]
 
     def get_cheapest_for_sale_price_gross(self, request):
         """
