@@ -1,0 +1,55 @@
+{% load i18n %}
+{% comment %}
+The files of an object as a list sorted by hand (a static block's Files tab, a product's Attachments tab): one card per
+file with its handle, its name as a link that opens it, its type and size, the trash button and the fields Title and
+Description; the save pill stores them, deleting asks first (manage/utils.py: save_sorted_items, action=update).
+Then the upload zone (manage/snippets/upload_files.html).
+
+Context: files; action, the URL the list and the upload post to (the page itself without one); title_maxlength and
+description_maxlength, the lengths the fields hold (description_maxlength left out for a text without limit);
+empty_text, what the tab says while there are no files.
+{% endcomment %}
+<div id="files-list">
+    {% if files %}
+        <form method="post" class="mb-4"{% if action %} action="{{ action }}"{% endif %}>
+            {% csrf_token %}
+            <input type="hidden" name="action" value="update">
+            <div class="d-flex flex-column gap-3" data-sortable-items>
+                {% for file in files %}
+                    <div class="card lfs-sortable-card" data-item>
+                        <div class="d-flex align-items-center gap-2 px-2 py-1 border-bottom">
+                            {% include "manage/snippets/sortable_item_handle.html" with id=file.id %}
+                            <i class="bi bi-file-earmark text-body-secondary" aria-hidden="true"></i>
+                            <div class="text-truncate me-auto">
+                                {% if file.file %}
+                                    <a href="{{ file.file.url }}" target="_blank" rel="noopener">{{ file.file_name }}</a>
+                                {% endif %}
+                                {% with file_type=file.file_type file_size=file.file_size %}
+                                    {% if file_type or file_size is not None %}
+                                        <small class="text-body-secondary ms-2">{{ file_type }}{% if file_type and file_size is not None %} · {% endif %}{% if file_size is not None %}{{ file_size|filesizeformat }}{% endif %}</small>
+                                    {% endif %}
+                                {% endwith %}
+                            </div>
+                            {% include "manage/snippets/sortable_item_remove.html" %}
+                        </div>
+                        <div class="card-body p-2">
+                            <label class="form-label small mb-1" for="title-{{ file.id }}">{% translate 'Title' context "manage" %}</label>
+                            <input type="text" id="title-{{ file.id }}" name="title-{{ file.id }}" value="{{ file.title }}" maxlength="{{ title_maxlength }}" class="form-control form-control-sm mb-2" />
+                            <label class="form-label small mb-1" for="description-{{ file.id }}">{% translate 'Description' context "manage" %}</label>
+                            <textarea id="description-{{ file.id }}" name="description-{{ file.id }}" rows="2"{% if description_maxlength %} maxlength="{{ description_maxlength }}"{% endif %} class="form-control form-control-sm">{{ file.description }}</textarea>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            {% include "manage/snippets/save_pill.html" %}
+            {# After the save pill: Enter in a field submits with the first submit button of the form. #}
+            {% include "manage/snippets/sortable_items_confirm.html" %}
+        </form>
+    {% else %}
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle me-2" aria-hidden="true"></i> {{ empty_text }}
+        </div>
+    {% endif %}
+</div>
+
+{% include "manage/snippets/upload_files.html" %}

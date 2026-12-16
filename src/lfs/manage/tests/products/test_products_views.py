@@ -769,6 +769,16 @@ class TestAttachmentsTab:
         assert product.attachments.get(title="sheet.pdf").file.read() == b"%PDF"
         assert messages_of(response) == ["Attachments have been added."]
 
+    def test_lists_each_attachment_with_its_name_as_a_link_and_its_fields(self, manager, product, media_root):
+        attachment = ProductAttachment(product=product, title="Care")
+        attachment.file.save("care.pdf", io.BytesIO(b"%PDF"), save=True)
+
+        html = manager.get(url("attachments", product)).content.decode()
+
+        assert f'href="{attachment.file.url}"' in html and ">care.pdf</a>" in html
+        assert f'<label class="form-label small mb-1" for="title-{attachment.id}">Title</label>' in html
+        assert f'<label class="form-label small mb-1" for="description-{attachment.id}">Description</label>' in html
+
     def test_needs_the_permission_to_manage_the_shop(self, client, regular_user, product, attachments):
         client.force_login(regular_user)
 

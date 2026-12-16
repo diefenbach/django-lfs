@@ -150,7 +150,7 @@ class StaticBlockFilesView(PermissionRequiredMixin, StaticBlockTabMixin, FormVie
         # Handle file operations (upload/update/delete)
         if "files[]" in request.FILES:
             return self._handle_file_upload(request)
-        elif "update" in request.POST:
+        elif request.POST.get("action") == "update":
             return self._handle_file_update(request)
 
         return super().post(request, *args, **kwargs)
@@ -168,8 +168,8 @@ class StaticBlockFilesView(PermissionRequiredMixin, StaticBlockTabMixin, FormVie
         return HttpResponseRedirect(self.get_success_url())
 
     def _handle_file_update(self, request: HttpRequest) -> HttpResponse:
-        """Deletes the marked files (once confirmed) and saves the titles and the order of the others."""
-        if save_sorted_items(self.get_static_block().files.all(), request.POST, {"title": 100}):
+        """Deletes the marked files (once confirmed) and saves the titles, descriptions and order of the others."""
+        if save_sorted_items(self.get_static_block().files.all(), request.POST, {"title": 100, "description": 100}):
             messages.success(self.request, pgettext_lazy("manage", "Files have been saved."))
         else:
             messages.error(

@@ -125,6 +125,15 @@ class TestFiles:
 
         assert "footer-logo" in page and "header-logo" not in page
 
+    def test_lists_each_file_with_its_name_as_a_link_and_its_fields(self, manager, block):
+        file = attach(block, "Terms")
+
+        html = manager.get(self.url(block)).content.decode()
+
+        assert f'href="{file.file.url}"' in html and ">Terms.txt</a>" in html
+        assert f'<label class="form-label small mb-1" for="title-{file.id}">Title</label>' in html
+        assert f'<label class="form-label small mb-1" for="description-{file.id}">Description</label>' in html
+
     def test_uploads_files_named_after_the_upload_and_numbers_them(self, manager, block):
         attach(block, "existing", position=5)
 
@@ -151,14 +160,22 @@ class TestFiles:
 
         assert re.findall(r'name="item" value="(\d+)"', html) == [str(second.id), str(first.id)]
 
-    def test_saves_the_order_and_the_titles(self, manager, block):
+    def test_saves_the_order_titles_and_descriptions(self, manager, block):
         first, second = attach(block, "first", 10), attach(block, "second", 20)
 
         response = manager.post(
-            self.update_url(block), {"update": "1", "item": [second.id, first.id], f"title-{first.id}": "Logo"}
+            self.update_url(block),
+            {
+                "action": "update",
+                "item": [second.id, first.id],
+                f"title-{first.id}": "Logo",
+                f"description-{second.id}": "x" * 120,
+            },
         )
 
         assert self.stored(block) == [("second", 10), ("Logo", 20)]
+        # The description is cut to the 100 characters the field holds.
+        assert list(block.files.values_list("description", flat=True)) == ["x" * 100, ""]
         assert response["Location"] == self.url(block)
         assert messages_of(response) == ["Files have been saved."]
 
@@ -167,7 +184,7 @@ class TestFiles:
 
         manager.post(
             self.update_url(block),
-            {"update": "1", "item": [first.id, second.id, third.id], f"delete-{second.id}": "1", "confirmed": "1"},
+            {"action": "update", "item": [first.id, second.id, third.id], f"delete-{second.id}": "1", "confirmed": "1"},
         )
 
         assert self.stored(block) == [("first", 10), ("third", 20)]
@@ -176,7 +193,7 @@ class TestFiles:
         first, second = attach(block, "first", 10), attach(block, "second", 20)
 
         response = manager.post(
-            self.update_url(block), {"update": "1", "item": [second.id, first.id], f"delete-{first.id}": "1"}
+            self.update_url(block), {"action": "update", "item": [second.id, first.id], f"delete-{first.id}": "1"}
         )
 
         assert self.stored(block) == [("first", 10), ("second", 20)]
@@ -186,7 +203,7 @@ class TestFiles:
         attach(block, "first", 10)
 
         response = manager.post(
-            self.update_url(block), {"update": "1", "item": ["abc", ""], "delete-abc": "1", "confirmed": "1"}
+            self.update_url(block), {"action": "update", "item": ["abc", ""], "delete-abc": "1", "confirmed": "1"}
         )
 
         assert response.status_code == 302
@@ -196,7 +213,7 @@ class TestFiles:
         file = attach(block, "first", 10)
         client.force_login(regular_user)
 
-        client.post(self.update_url(block), {"update": "1", f"delete-{file.id}": "1", "confirmed": "1"})
+        client.post(self.update_url(block), {"action": "update", f"delete-{file.id}": "1", "confirmed": "1"})
 
         assert self.stored(block) == [("first", 10)]
 
@@ -210,7 +227,7 @@ class TestFilesOfOtherBlocks:
         manager.post(
             reverse("lfs_manage_update_files_sb", kwargs={"id": block.id}),
             {
-                "update": "1",
+                "action": "update",
                 "item": [other.id],
                 f"title-{other.id}": "Hacked",
                 f"delete-{other.id}": "1",
