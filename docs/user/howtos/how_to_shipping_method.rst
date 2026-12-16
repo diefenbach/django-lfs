@@ -18,7 +18,7 @@ Add the shipping method
    shipping method opens.
 
 #. Check ``Active``, enter a ``Description`` for the checkout, select the ``Tax`` and the ``Delivery time``, enter
-   the ``Price`` (``4.90``), and select the ``Price Calculator`` (whether the price includes the tax).
+   the ``Price`` (``4.90``), and select the ``Price calculator`` (whether the price includes the tax).
 
 #. Click ``Save`` at the bottom of the screen.
 

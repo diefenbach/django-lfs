@@ -9,3 +9,4 @@ This section describes the management interfaces of the ``Content`` menu.
 
    page.rst
    static_block.rst
+   ../shop/images.rst

@@ -13,4 +13,3 @@ This section describes the management interfaces of the ``Catalog`` menu.
    ../shop/manufacturers.rst
    ../properties/properties.rst
    ../properties/property_groups.rst
-   ../shop/images.rst

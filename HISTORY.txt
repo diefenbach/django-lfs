@@ -111,6 +111,27 @@ Changed
   called ``Name`` only.
 * An empty Prices or Criteria tab says ``Click “Add Price” to add the first price.`` and ``Click “Add criterion” to
   add the first criterion.`` (German ``hinzufügen`` instead of ``anlegen``), as the glossary says for adding things.
+* The global images (``Content > Images``, before under ``Catalog``) are deleted like a product's images: the trash
+  button marks an image ``Will be deleted``, ``Select all`` marks all images, and ``Save`` opens the delete dialog.
+  The dialog names the texts that still show the images (``Used in: 2 pages, 1 static block``): pages, static blocks,
+  the descriptions of products, categories, manufacturers, payment and shipping methods, delivery times and taxes,
+  the shop's description and text portlets. Before, images were selected with checkboxes, ``Toggle all`` and
+  ``Delete selected``, and the dialog did not warn. The upload sits below the list, with the same drop zone and
+  button (``Upload images``) as a product's Images tab, which gets ``Select all`` too.
+* Where saving deletes what is marked, the management says ``Delete`` and ``Will be deleted`` (the files of products
+  and static blocks, portlets, prices, units, property options, criteria); ``Remove`` and ``Will be removed`` stay
+  where only a link or an assignment goes away.
+* The criteria operators read naturally: ``Less than or equal to`` and ``Greater than or equal to`` (before ``Less
+  than equal to``), German ``Gleich``, ``Kleiner als``, ``Kleiner oder gleich``, ``Größer als``, ``Größer oder
+  gleich`` and ``Enthält`` (before ``Gleich wie``, ``Weniger als oder gleich wie``, ``Beinhaltet``).
+* The English texts of the management are in sentence case throughout (``Add product``, ``Delete static block``,
+  ``Start date``); ``Topseller Products`` and the portlet ``Product Forsale`` are called ``Topsellers`` and ``For
+  sale``, the portlet types ``Average rating``, ``Delivery time``, ``Recent products`` and ``Related products``.
+* A variant's ``For sale`` field is named like its parent's (German ``Im Angebot``, before ``Im Angebot
+  aktivieren``).
+* An empty Prices tab of a payment method shows the credit card of the payment methods instead of a dollar sign.
+* On a phone the criteria table scrolls sideways instead of squeezing its selects, and the rating mails show their
+  list before sending and the settings.
 
 Fixed
 
@@ -161,6 +182,8 @@ Removed
 
 * The unused small modal of the management, ``manage/snippets/modals/modal-sm.html`` (``#lfs-modal-sm``), which
   eight pages still included; ``shared.js`` no longer opens it for ``#modal-body-sm``.
+* The upload tab of the global images (``manage/images/upload/``) and its template ``manage/images/tabs/_upload.html``;
+  the upload sits below the list.
 
 1.18.5 (2026-12-15)
 ===================

@@ -79,7 +79,7 @@ Edit a portlet
     ``Changed``. To move a portlet, drag it.
 
 Remove a portlet
-    Click the trash can beside the portlet: it is marked ``Will be removed``; click again to keep it. A portlet added
+    Click the trash can beside the portlet: it is marked ``Will be deleted``; click again to keep it. A portlet added
     since the last save is taken out right away. ``Save`` lists the portlets it will delete and deletes them after
     ``Save and delete``. Only the portlet of this object is deleted; the portlets of other objects are not affected.
 

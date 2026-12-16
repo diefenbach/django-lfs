@@ -47,7 +47,7 @@ Click ``Apply`` to filter and ``Reset`` to show all products again. A select set
 Actions
 =======
 
-Click a row or the eye (``Edit Product``) to open the product in the :ref:`product management
+Click a row or the eye (``Edit product``) to open the product in the :ref:`product management
 <products_management>`; you delete a product there. The arrow out of a box (``View in shop``) opens the product in the
 shop, in a new tab. Click a column heading to sort by it (see :doc:`/user/management/lists`).
 

@@ -53,12 +53,12 @@ Heading
     entries beside it.
 
 Actions
-    The buttons of the page, always in this order: add (``Add Page``), further actions, delete (``Delete Page``),
+    The buttons of the page, always in this order: add (``Add page``), further actions, delete (``Delete page``),
     and ``View in shop``, which opens the object in the shop in a new tab. On a narrow window, such as a phone, they
     fold into one ``Actions`` button that opens them.
 
 An area without objects, for example a shop without pages, says so ("No pages") and offers a button to add the
-first one (``Add Page``). Carts, customers and reviews come from the shop, so their areas offer no button.
+first one (``Add page``). Carts, customers and reviews come from the shop, so their areas offer no button.
 
 A message after saving, adding or deleting appears at the top right below the header for two seconds. On a phone
 the footer stands below the end of the page, so it covers no buttons.

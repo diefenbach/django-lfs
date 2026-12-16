@@ -283,7 +283,7 @@ Reorder
     Drag a unit by its handle to another place, or focus the handle and press Alt+Arrow up or down.
 
 Delete
-    Click the trash button of a unit; it is marked ``Will be removed`` until you click the button again. A unit that
+    Click the trash button of a unit; it is marked ``Will be deleted`` until you click the button again. A unit that
     products still use cannot be deleted: saving is refused with the number of these products, and nothing is
     changed. Choose another unit for these products first.
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-lfs 1.11\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 22:25+0100\n"
+"POT-Creation-Date: 2026-12-16 03:08+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: django-lfs\n"
 "Language: de\n"
@@ -90,47 +90,38 @@ msgstr "Alle Dialoge der Verwaltung stellen ``Abbrechen`` links und den Hauptbut
 msgid "Every delete dialog of the management is built the same way: the title ``Delete …``, the question, the details of what is deleted, a sentence about what happens to dependent data where there is any, and always the note ``This cannot be undone.``, in the large modal. The details show percentages as ``19 %``, an empty value as ``–`` and the active state as ``Active`` or ``Inactive`` (before ``Yes`` or ``No``); the notification, order and vouchers dialogs show more details. The delete dialog of the images opened in the small modal with an empty header."
 msgstr "Jeder Löschdialog der Verwaltung ist gleich aufgebaut: der Titel ``… löschen``, die Frage, die Details dessen, was gelöscht wird, ein Satz dazu, was mit abhängigen Daten geschieht, wo es welche gibt, und immer der Hinweis ``Dies kann nicht rückgängig gemacht werden.``, im großen Modal. Die Details zeigen Prozente als ``19 %``, einen leeren Wert als ``–`` und den Aktiv-Status als ``Aktiv`` oder ``Inaktiv`` (vorher ``Ja`` oder ``Nein``); die Dialoge für Benachrichtigungen, Bestellungen und Gutscheine zeigen mehr Details. Der Löschdialog der Bilder öffnete sich im kleinen Modal mit leerem Kopf."
 
-msgid ""
-"A list of orders, customers, carts, reviews or products whose filter "
-"matches nothing shows the empty state of the other areas, with ``Reset "
-"filters``. Before, it showed a card of its own; and an empty list of "
-"orders, customers, carts or reviews without a filter claimed that nothing"
-" matched the filter and offered to reset it."
-msgstr ""
-"Eine Liste der Bestellungen, Kunden, Warenkörbe, Bewertungen oder "
-"Produkte, deren Filter nichts findet, zeigt den leeren Zustand der "
-"anderen Bereiche, mit ``Filter zurücksetzen``. Vorher zeigte sie eine "
-"eigene Karte; und eine leere Liste der Bestellungen, Kunden, Warenkörbe "
-"oder Bewertungen ohne Filter behauptete, dass nichts zum Filter passe, "
-"und bot an, ihn zurückzusetzen."
+msgid "A list of orders, customers, carts, reviews or products whose filter matches nothing shows the empty state of the other areas, with ``Reset filters``. Before, it showed a card of its own; and an empty list of orders, customers, carts or reviews without a filter claimed that nothing matched the filter and offered to reset it."
+msgstr "Eine Liste der Bestellungen, Kunden, Warenkörbe, Bewertungen oder Produkte, deren Filter nichts findet, zeigt den leeren Zustand der anderen Bereiche, mit ``Filter zurücksetzen``. Vorher zeigte sie eine eigene Karte; und eine leere Liste der Bestellungen, Kunden, Warenkörbe oder Bewertungen ohne Filter behauptete, dass nichts zum Filter passe, und bot an, ihn zurückzusetzen."
 
-msgid ""
-"The colour mode that follows the system is called ``Auto`` (German "
-"``Automatisch``) in the user menu, so it is no longer named like the menu"
-" group ``System``."
-msgstr ""
-"Der Farbmodus, der dem System folgt, heißt im Benutzermenü "
-"``Automatisch`` (englisch ``Auto``) und damit nicht mehr wie die "
-"Menügruppe ``System``."
+msgid "The colour mode that follows the system is called ``Auto`` (German ``Automatisch``) in the user menu, so it is no longer named like the menu group ``System``."
+msgstr "Der Farbmodus, der dem System folgt, heißt im Benutzermenü ``Automatisch`` (englisch ``Auto``) und damit nicht mehr wie die Menügruppe ``System``."
 
-msgid ""
-"The name filter of the products is called ``Filter by name`` for screen "
-"readers, so a product page has one field called ``Name`` only."
-msgstr ""
-"Der Namensfilter der Produkte heißt für Screenreader ``Nach Name "
-"filtern``, sodass eine Produktseite nur ein Feld namens ``Name`` hat."
+msgid "The name filter of the products is called ``Filter by name`` for screen readers, so a product page has one field called ``Name`` only."
+msgstr "Der Namensfilter der Produkte heißt für Screenreader ``Nach Name filtern``, sodass eine Produktseite nur ein Feld namens ``Name`` hat."
 
-msgid ""
-"An empty Prices or Criteria tab says ``Click “Add Price” to add the first"
-" price.`` and ``Click “Add criterion” to add the first criterion.`` "
-"(German ``hinzufügen`` instead of ``anlegen``), as the glossary says for "
-"adding things."
-msgstr ""
-"Ein leerer Tab Preise oder Kriterien sagt ``Klicken Sie auf „Preis "
-"hinzufügen“, um den ersten Preis hinzuzufügen.`` und ``Klicken Sie auf "
-"„Kriterium hinzufügen“, um das erste Kriterium hinzuzufügen.`` "
-"(``hinzufügen`` statt ``anlegen``), wie es das Glossar für das Hinzufügen"
-" vorsieht."
+msgid "An empty Prices or Criteria tab says ``Click “Add Price” to add the first price.`` and ``Click “Add criterion” to add the first criterion.`` (German ``hinzufügen`` instead of ``anlegen``), as the glossary says for adding things."
+msgstr "Ein leerer Tab Preise oder Kriterien sagt ``Klicken Sie auf „Preis hinzufügen“, um den ersten Preis hinzuzufügen.`` und ``Klicken Sie auf „Kriterium hinzufügen“, um das erste Kriterium hinzuzufügen.`` (``hinzufügen`` statt ``anlegen``), wie es das Glossar für das Hinzufügen vorsieht."
+
+msgid "The global images (``Content > Images``, before under ``Catalog``) are deleted like a product's images: the trash button marks an image ``Will be deleted``, ``Select all`` marks all images, and ``Save`` opens the delete dialog. The dialog names the texts that still show the images (``Used in: 2 pages, 1 static block``): pages, static blocks, the descriptions of products, categories, manufacturers, payment and shipping methods, delivery times and taxes, the shop's description and text portlets. Before, images were selected with checkboxes, ``Toggle all`` and ``Delete selected``, and the dialog did not warn. The upload sits below the list, with the same drop zone and button (``Upload images``) as a product's Images tab, which gets ``Select all`` too."
+msgstr "Die globalen Bilder (``Inhalt > Bilder``, vorher unter ``Katalog``) werden gelöscht wie die Bilder eines Produkts: Der Papierkorb markiert ein Bild mit ``Wird gelöscht``, ``Alle auswählen`` markiert alle Bilder, und ``Speichern`` öffnet den Löschdialog. Der Dialog nennt die Texte, die die Bilder noch zeigen (``Verwendet in: 2 Seiten, 1 statischer Block``): Seiten, statische Blöcke, die Beschreibungen von Produkten, Kategorien, Herstellern, Zahlungs- und Versandarten, Lieferzeiten und Steuern, die Beschreibung des Shops und Text-Portlets. Vorher wurden Bilder mit Checkboxen, ``Alle auswählen`` und ``Ausgewählte löschen`` ausgewählt, und der Dialog warnte nicht. Der Upload steht unter der Liste, mit derselben Drop-Zone und demselben Button (``Bilder hochladen``) wie im Tab Bilder eines Produkts, der ebenfalls ``Alle auswählen`` bekommt."
+
+msgid "Where saving deletes what is marked, the management says ``Delete`` and ``Will be deleted`` (the files of products and static blocks, portlets, prices, units, property options, criteria); ``Remove`` and ``Will be removed`` stay where only a link or an assignment goes away."
+msgstr "Wo das Speichern das Markierte löscht, sagt die Verwaltung ``Löschen`` und ``Wird gelöscht`` (die Dateien von Produkten und statischen Blöcken, Portlets, Preise, Einheiten, Optionen von Eigenschaften, Kriterien); ``Entfernen`` und ``Wird entfernt`` bleiben, wo nur eine Verknüpfung oder Zuordnung wegfällt."
+
+msgid "The criteria operators read naturally: ``Less than or equal to`` and ``Greater than or equal to`` (before ``Less than equal to``), German ``Gleich``, ``Kleiner als``, ``Kleiner oder gleich``, ``Größer als``, ``Größer oder gleich`` and ``Enthält`` (before ``Gleich wie``, ``Weniger als oder gleich wie``, ``Beinhaltet``)."
+msgstr "Die Operatoren der Kriterien lesen sich natürlich: ``Less than or equal to`` und ``Greater than or equal to`` (vorher ``Less than equal to``), deutsch ``Gleich``, ``Kleiner als``, ``Kleiner oder gleich``, ``Größer als``, ``Größer oder gleich`` und ``Enthält`` (vorher ``Gleich wie``, ``Weniger als oder gleich wie``, ``Beinhaltet``)."
+
+msgid "The English texts of the management are in sentence case throughout (``Add product``, ``Delete static block``, ``Start date``); ``Topseller Products`` and the portlet ``Product Forsale`` are called ``Topsellers`` and ``For sale``, the portlet types ``Average rating``, ``Delivery time``, ``Recent products`` and ``Related products``."
+msgstr "Die englischen Texte der Verwaltung sind durchgehend in Satzschreibung (``Add product``, ``Delete static block``, ``Start date``); ``Topseller Products`` und das Portlet ``Product Forsale`` heißen ``Topsellers`` und ``For sale``, die Portlet-Typen ``Average rating``, ``Delivery time``, ``Recent products`` und ``Related products``."
+
+msgid "A variant's ``For sale`` field is named like its parent's (German ``Im Angebot``, before ``Im Angebot aktivieren``)."
+msgstr "Das Feld ``Im Angebot`` einer Variante heißt wie das ihres Elternprodukts (vorher ``Im Angebot aktivieren``)."
+
+msgid "An empty Prices tab of a payment method shows the credit card of the payment methods instead of a dollar sign."
+msgstr "Ein leerer Tab Preise einer Zahlungsart zeigt die Kreditkarte der Zahlungsarten statt eines Dollarzeichens."
+
+msgid "On a phone the criteria table scrolls sideways instead of squeezing its selects, and the rating mails show their list before sending and the settings."
+msgstr "Auf dem Handy scrollt die Kriterientabelle seitwärts, statt ihre Auswahlfelder zusammenzudrücken, und die Bewertungsmails zeigen ihre Liste vor dem Versand und den Einstellungen."
 
 msgid "Fixed"
 msgstr "Behoben"
@@ -186,26 +177,17 @@ msgstr "Nach dem Löschen eines statischen Blocks meldet die deutsche Verwaltung
 msgid "The default theme's German pagination says ``Vorherige Seite`` instead of ``Vorhergende Seite``."
 msgstr "Die deutsche Seitennavigation des Standard-Themes sagt ``Vorherige Seite`` statt ``Vorhergende Seite``."
 
-msgid ""
-"The title of the dialog for adding a sub category is translated as a "
-"whole: German ``Unterkategorie zu „Garten“ hinzufügen`` instead of "
-"``Unterkategorie hinzufügen to Garten``."
-msgstr ""
-"Der Titel des Dialogs zum Hinzufügen einer Unterkategorie wird als Ganzes"
-" übersetzt: ``Unterkategorie zu „Garten“ hinzufügen`` statt "
-"``Unterkategorie hinzufügen to Garten``."
+msgid "The title of the dialog for adding a sub category is translated as a whole: German ``Unterkategorie zu „Garten“ hinzufügen`` instead of ``Unterkategorie hinzufügen to Garten``."
+msgstr "Der Titel des Dialogs zum Hinzufügen einer Unterkategorie wird als Ganzes übersetzt: ``Unterkategorie zu „Garten“ hinzufügen`` statt ``Unterkategorie hinzufügen to Garten``."
 
 msgid "Removed"
 msgstr "Entfernt"
 
-msgid ""
-"The unused small modal of the management, ``manage/snippets/modals/modal-"
-"sm.html`` (``#lfs-modal-sm``), which eight pages still included; "
-"``shared.js`` no longer opens it for ``#modal-body-sm``."
-msgstr ""
-"Das ungenutzte kleine Modal der Verwaltung, ``manage/snippets/modals"
-"/modal-sm.html`` (``#lfs-modal-sm``), das acht Seiten noch einbanden; "
-"``shared.js`` öffnet es nicht mehr für ``#modal-body-sm``."
+msgid "The unused small modal of the management, ``manage/snippets/modals/modal-sm.html`` (``#lfs-modal-sm``), which eight pages still included; ``shared.js`` no longer opens it for ``#modal-body-sm``."
+msgstr "Das ungenutzte kleine Modal der Verwaltung, ``manage/snippets/modals/modal-sm.html`` (``#lfs-modal-sm``), das acht Seiten noch einbanden; ``shared.js`` öffnet es nicht mehr für ``#modal-body-sm``."
+
+msgid "The upload tab of the global images (``manage/images/upload/``) and its template ``manage/images/tabs/_upload.html``; the upload sits below the list."
+msgstr "Der Tab Hochladen der globalen Bilder (``manage/images/upload/``) und sein Template ``manage/images/tabs/_upload.html``; der Upload steht unter der Liste."
 
 msgid "1.18.5 (2026-12-15)"
 msgstr "1.18.5 (2026-12-15)"
@@ -327,7 +309,7 @@ msgstr "1.18.2 (2026-12-12)"
 msgid "Saving the Order Numbers tab of the preferences no longer sets the last order number back to the value the page showed when it was opened. Orders placed meanwhile got the same numbers again. The number now changes only when the manager edits it, and only if no order was placed since the page was loaded; a number whose next order number already belongs to an order is refused."
 msgstr "Das Speichern des Tabs Bestellnummern der Shop-Einstellungen setzt die letzte Bestellnummer nicht mehr auf den Wert zurück, den die Seite beim Öffnen zeigte. Bestellungen, die in der Zwischenzeit eingingen, erhielten sonst dieselben Nummern noch einmal. Die Nummer ändert sich jetzt nur, wenn der Manager sie bearbeitet, und nur, wenn seit dem Laden der Seite keine Bestellung eingegangen ist; eine Nummer, deren nächste Bestellnummer bereits eine Bestellung hat, wird abgewiesen."
 
-#, python-format, python-brace-format
+#, python-brace-format, python-format
 msgid "The Order Numbers tab refuses a format that cannot produce an order number (e.g. ``Order {}`` or ``%d-%d``) with an error message. Before, it was saved and every checkout failed with a server error. A format stored before this fix no longer breaks the checkout: the order gets the plain number and the error is logged."
 msgstr "Der Tab Bestellnummern weist ein Format, das keine Bestellnummer erzeugen kann (z. B. ``Order {}`` oder ``%d-%d``), mit einer Fehlermeldung zurück. Vorher wurde es gespeichert, und jede Bestellung im Checkout scheiterte mit einem Serverfehler. Ein vor dieser Korrektur gespeichertes Format legt den Checkout nicht mehr lahm: Die Bestellung erhält die reine Nummer, und der Fehler wird protokolliert."
 
@@ -1052,7 +1034,7 @@ msgstr "Benötigt django-reviews 3.1. Fügen Sie ``REVIEWS_MODELS = [\"catalog.p
 msgid "Remove ``SESSION_SERIALIZER = \"lfs.core.pickle_serializer.PickleSerializer\"`` from your settings; sessions are stored as JSON. Sessions stored before the upgrade are lost (customers log in again, filters and sorting are reset; carts stay). ``request.session[\"order\"]`` holds the order's id instead of the order."
 msgstr "Entfernen Sie ``SESSION_SERIALIZER = \"lfs.core.pickle_serializer.PickleSerializer\"`` aus Ihren Einstellungen; Sessions werden als JSON gespeichert. Vor dem Upgrade gespeicherte Sessions gehen verloren (Kunden melden sich erneut an, Filter und Sortierung werden zurückgesetzt; Warenkörbe bleiben). ``request.session[\"order\"]`` enthält die ID der Bestellung statt der Bestellung."
 
-#, python-format, python-brace-format
+#, python-brace-format, python-format
 msgid "Shop notices use Django's messages framework: keep ``MessageMiddleware`` and the messages context processor, and a theme that overrides ``lfs/base.html`` renders ``messages`` instead of ``{% cookie_message %}``."
 msgstr "Hinweise im Shop verwenden Djangos Messages-Framework: Behalten Sie ``MessageMiddleware`` und den Messages-Context-Processor, und ein Theme, das ``lfs/base.html`` überschreibt, gibt ``messages`` statt ``{% cookie_message %}`` aus."
 
@@ -1327,7 +1309,7 @@ msgstr "Die Tracking-Schnappschüsse für Analytics-Add-ons (Produkt, Artikellis
 msgid "``get_price_filters`` also returns ``lower`` and ``upper``, the price range of the products the other filters leave, so a price slider can widen a set price filter again."
 msgstr "``get_price_filters`` liefert auch ``lower`` und ``upper``, die Preisspanne der Produkte, die die anderen Filter übrig lassen, sodass ein Preisschieberegler einen gesetzten Preisfilter wieder erweitern kann."
 
-#, python-format, python-brace-format
+#, python-brace-format, python-format
 msgid "Template tag ``{% lfs_slots_information %}``: sets ``Slot<name>`` for every slot to whether one of its portlets shows something. A theme can leave out an empty side column even if the slot has portlets that render nothing."
 msgstr "Template-Tag ``{% lfs_slots_information %}``: setzt ``Slot<name>`` für jeden Slot darauf, ob eines seiner Portlets etwas anzeigt. Ein Theme kann eine leere Seitenspalte weglassen, auch wenn der Slot Portlets hat, die nichts ausgeben."
 
@@ -2666,3 +2648,4 @@ msgstr "Erste öffentliche Beta-Version"
 
 #~ msgid "1.18.5 (unreleased)"
 #~ msgstr "1.18.5 (unveröffentlicht)"
+
