@@ -22,7 +22,8 @@ Loading
 
 Filter
     The filter of a list is on the left. A select that does not filter shows ``All``; the name field says what it
-    filters by, for instance ``Filter by name...``.
+    filters by, for instance ``Filter by name...``. When the filter matches nothing, the list says so and offers
+    ``Reset filters``; a list without entries and without a filter says that there are none yet.
 
 Rows
     A click on a row opens the entry in the management, as does the eye button. A button with an arrow out of a box
