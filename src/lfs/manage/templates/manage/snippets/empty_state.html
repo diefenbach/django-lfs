@@ -4,12 +4,19 @@ What a management area or list shows while it has no objects. Include it with:
 - heading: "No X" ("Keine X");
 - text: optional, a sentence on what the objects are for;
 - add_url, add_label: optional, the dialog to add the first object, labelled like the header's add action
-  ("Add X", "X hinzufügen"); left out where objects cannot be added in the management (carts, customers, reviews).
+  ("Add X", "X hinzufügen"); left out where objects cannot be added in the management (carts, customers, reviews);
+- reset_url: optional, for a list whose filter matches nothing: the view that resets the filter ("Reset filters").
 {% endcomment %}
+{% load i18n %}
 <div class="lfs-empty-state text-center py-5 mx-auto" style="max-width: 36rem;">
     <i class="bi {{ icon }} display-1 text-body-secondary" aria-hidden="true"></i>
     <h2 class="h4 mt-3 mb-3">{{ heading }}</h2>
     {% if text %}<p class="text-body-secondary mb-4">{{ text }}</p>{% endif %}
+    {% if reset_url %}
+        <a href="{{ reset_url }}" class="btn btn-outline-primary">
+            <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>{% translate "Reset filters" context "manage" %}
+        </a>
+    {% endif %}
     {% if add_url %}
         <button type="button" class="btn btn-primary"
                 hx-get="{{ add_url }}" hx-target="#modal-body-lg" hx-swap="innerHTML">

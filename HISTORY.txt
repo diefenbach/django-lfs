@@ -102,6 +102,15 @@ Changed
   ``This cannot be undone.``, in the large modal. The details show percentages as ``19 %``, an empty value as ``–``
   and the active state as ``Active`` or ``Inactive`` (before ``Yes`` or ``No``); the notification, order and
   vouchers dialogs show more details. The delete dialog of the images opened in the small modal with an empty header.
+* A list of orders, customers, carts, reviews or products whose filter matches nothing shows the empty state of the
+  other areas, with ``Reset filters``. Before, it showed a card of its own; and an empty list of orders, customers,
+  carts or reviews without a filter claimed that nothing matched the filter and offered to reset it.
+* The colour mode that follows the system is called ``Auto`` (German ``Automatisch``) in the user menu, so it is no
+  longer named like the menu group ``System``.
+* The name filter of the products is called ``Filter by name`` for screen readers, so a product page has one field
+  called ``Name`` only.
+* An empty Prices or Criteria tab says ``Click “Add Price” to add the first price.`` and ``Click “Add criterion” to
+  add the first criterion.`` (German ``hinzufügen`` instead of ``anlegen``), as the glossary says for adding things.
 
 Fixed
 
@@ -145,6 +154,13 @@ Fixed
 * After deleting a static block, the German management says ``Statischer Block wurde gelöscht.``; before, it said
   ``Statischer Block wurde hinzugefügt.``.
 * The default theme's German pagination says ``Vorherige Seite`` instead of ``Vorhergende Seite``.
+* The title of the dialog for adding a sub category is translated as a whole: German ``Unterkategorie zu „Garten“
+  hinzufügen`` instead of ``Unterkategorie hinzufügen to Garten``.
+
+Removed
+
+* The unused small modal of the management, ``manage/snippets/modals/modal-sm.html`` (``#lfs-modal-sm``), which
+  eight pages still included; ``shared.js`` no longer opens it for ``#modal-body-sm``.
 
 1.18.5 (2026-12-15)
 ===================

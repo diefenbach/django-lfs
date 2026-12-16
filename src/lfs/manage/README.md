@@ -237,7 +237,6 @@ The management interface uses a size-specific modal system to provide optimal us
 
 ```
 modals/
-├── modal-sm.html     # Small modals (confirmations, alerts)
 ├── modal-lg.html     # Large modals (forms, data entry)
 └── modal-xl.html     # Extra large modals (previews, complex content)
 ```
@@ -269,9 +268,7 @@ document.addEventListener('htmx:afterSwap', evt => {
     let modalEl;
     
     // Target-based modal selection
-    if (targetId === "modal-body-sm") {
-        modalEl = document.getElementById('lfs-modal-sm');
-    } else if (targetId === "modal-body-lg") {
+    if (targetId === "modal-body-lg") {
         modalEl = document.getElementById('lfs-modal-lg');
     } else if (targetId === "modal-body-xl") {
         modalEl = document.getElementById('lfs-modal-xl');
@@ -352,7 +349,6 @@ document.addEventListener('htmx:afterSwap', evt => {
 
 **2. Semantic Sizing**
 - Each modal size has a clear purpose:
-  - `modal-sm`: Quick confirmations, alerts
   - `modal-lg`: Standard forms, data entry
   - `modal-xl`: Content-heavy previews, complex displays
 
@@ -372,8 +368,8 @@ document.addEventListener('htmx:afterSwap', evt => {
 
 ### Implementation Notes
 
-- Each modal has unique IDs (`lfs-modal-sm`, `lfs-modal-lg`, `lfs-modal-xl`)
-- Modal titles use size-specific IDs (`modal-title-sm`, `modal-title-lg`, `modal-title-xl`)
+- Each modal has unique IDs (`lfs-modal-lg`, `lfs-modal-xl`)
+- Modal titles use size-specific IDs (`modal-title-lg`, `modal-title-xl`)
 - HTMX `hx-swap-oob="true"` updates modal titles dynamically
 - JavaScript automatically detects target and shows appropriate modal
 

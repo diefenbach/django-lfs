@@ -96,6 +96,14 @@ Upgrading from 1.18.5 to 1.18.6
    in the criteria of a price, ``Save and move`` when products change their manufacturer, ``Add portlet`` and
    ``Apply changes`` in the portlet dialogs, and ``Delete notification`` and ``Delete selected vouchers`` instead of
    ``Delete``; the product filter says ``Apply`` instead of ``Search``. Update tests that look for them.
+#. The small modal ``manage/snippets/modals/modal-sm.html`` (``#lfs-modal-sm`` with ``#modal-body-sm``) is gone. A
+   template of a theme or add-on that includes it fails with ``TemplateDoesNotExist``: remove the include, and load
+   its dialogs into the large modal (``hx-target="#modal-body-lg"``).
+#. A list whose filter matches nothing shows ``manage/snippets/empty_state.html`` with ``reset_url``; a theme or
+   add-on that overrides a list template of orders, customers, carts, reviews or products should do the same. Some
+   texts changed: ``Reset Filters`` is ``Reset filters``, the colour mode ``System`` is ``Auto``, the label of the
+   products' name filter is ``Filter by name``, and the title of adding a sub category is ``Add subcategory to
+   “…”``. Update own translations and tests that look for them.
 
 Upgrading from 1.18.4 to 1.18.5
 ===============================

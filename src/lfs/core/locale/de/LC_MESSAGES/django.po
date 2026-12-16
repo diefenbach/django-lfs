@@ -1534,7 +1534,13 @@ msgctxt "manage"
 msgid "Name"
 msgstr "Name"
 
+#: manage/products/forms.py:52
+msgctxt "manage"
+msgid "Filter by name"
+msgstr "Nach Name filtern"
+
 #: manage/customers/forms.py:15 manage/reviews/forms.py:13
+#: manage/products/forms.py:49
 msgctxt "manage"
 msgid "Filter by name..."
 msgstr "Nach Name filtern …"
@@ -2912,10 +2918,6 @@ msgstr ""
 "Sie haben noch keine Aktionen hinzugefügt. Aktionen sind Links im Shop, z. B. im"
 " Footer."
 
-#: manage/templates/manage/actions/no_actions.html:23
-msgctxt "manage"
-msgid "Create Your First Action"
-msgstr "Erste Aktion anlegen"
 
 #: manage/templates/manage/back_in_stock/_back_in_stock_rows.html:14
 msgctxt "manage"
@@ -3322,8 +3324,8 @@ msgstr "Dunkel"
 
 #: manage/templates/manage/base.html:167
 msgctxt "colour mode"
-msgid "System"
-msgstr "System"
+msgid "Auto"
+msgstr "Automatisch"
 
 #: manage/templates/manage/base.html:172
 msgctxt "manage"
@@ -3514,7 +3516,7 @@ msgstr "Keine Warenkörbe entsprechen den aktuellen Filterkriterien."
 #: manage/templates/manage/products/product_list.html:80
 #: manage/templates/manage/reviews/review_list.html:126
 msgctxt "manage"
-msgid "Reset Filters"
+msgid "Reset filters"
 msgstr "Filter zurücksetzen"
 
 #: manage/templates/manage/carts/delete_cart.html:9
@@ -3547,9 +3549,10 @@ msgid "Back to Management"
 msgstr "Zurück zur Verwaltung"
 
 #: manage/templates/manage/categories/add_category.html:5
+#, python-format
 msgctxt "manage"
-msgid "Add Sub Category"
-msgstr "Unterkategorie hinzufügen"
+msgid "Add subcategory to “%(name)s”"
+msgstr "Unterkategorie zu „%(name)s“ hinzufügen"
 
 #: manage/templates/manage/categories/add_category.html:7
 #: manage/templates/manage/categories/category.html:86
@@ -3693,10 +3696,6 @@ msgstr ""
 "Sie haben noch keine Kategorien hinzugefügt. Kategorien ordnen Ihre Produkte und"
 " machen sie leichter auffindbar."
 
-#: manage/templates/manage/categories/no_categories.html:22
-msgctxt "manage"
-msgid "Create Your First Category"
-msgstr "Erste Kategorie anlegen"
 
 #: manage/templates/manage/categories/sidebar/category_item.html:10
 msgctxt "manage"
@@ -3847,9 +3846,9 @@ msgstr "Noch keine Kriterien festgelegt"
 
 #: manage/templates/manage/criteria/criteria_table.html:41
 msgctxt "manage"
-msgid "Click 'Add criterion' to create your first condition"
+msgid "Click “Add criterion” to add the first criterion."
 msgstr ""
-"Klicken Sie auf „Kriterium hinzufügen“, um die erste Bedingung anzulegen"
+"Klicken Sie auf „Kriterium hinzufügen“, um das erste Kriterium hinzuzufügen."
 
 #: manage/templates/manage/customer_taxes/add_customer_tax.html:4
 #: manage/templates/manage/customer_taxes/add_customer_tax.html:15
@@ -3917,10 +3916,6 @@ msgstr ""
 "Sie haben noch keine Kundensteuern hinzugefügt. Damit gelten abhängig von "
 "Kriterien des Kunden andere Steuersätze."
 
-#: manage/templates/manage/customer_taxes/no_customer_taxes.html:23
-msgctxt "manage"
-msgid "Create your first customer tax"
-msgstr "Erste Kundensteuer anlegen"
 
 #: manage/templates/manage/customers/_customer_rows.html:47
 msgctxt "manage"
@@ -4371,10 +4366,6 @@ msgstr ""
 "Sie haben noch keine Lieferzeiten hinzugefügt. Lieferzeiten zeigen Kunden, wann "
 "ihre Bestellung ankommt."
 
-#: manage/templates/manage/delivery_times/no_delivery_times.html:23
-msgctxt "manage"
-msgid "Create Your First Delivery Time"
-msgstr "Erste Lieferzeit anlegen"
 
 #: manage/templates/manage/discounts/add_discount.html:4
 #: manage/templates/manage/discounts/add_discount.html:15
@@ -4424,10 +4415,6 @@ msgstr ""
 "Sie haben noch keine Rabatte hinzugefügt. Mit Rabatten bieten Sie Ihren Kunden "
 "Sonderpreise und Aktionen an."
 
-#: manage/templates/manage/discounts/no_discounts.html:25
-msgctxt "manage"
-msgid "Create Your First Discount"
-msgstr "Ersten Rabatt anlegen"
 
 #: manage/templates/manage/discounts/tabs/_products.html:4
 msgctxt "manage"
@@ -4774,8 +4761,13 @@ msgstr "Noch keine Preise festgelegt"
 
 #: manage/templates/manage/method_prices/prices_tab.html:39
 msgctxt "manage"
-msgid "Click 'Add Price' to create your first price"
-msgstr "Klicken Sie auf „Preis hinzufügen“, um den ersten Preis anzulegen"
+msgid "Click “Add Price” to add the first price."
+msgstr "Klicken Sie auf „Preis hinzufügen“, um den ersten Preis hinzuzufügen."
+
+#: manage/templates/manage/orders/order_list.html
+msgctxt "manage"
+msgid "No orders"
+msgstr "Keine Bestellungen"
 
 #: manage/templates/manage/orders/_order_rows.html:24
 msgctxt "manage"
@@ -4981,10 +4973,6 @@ msgstr ""
 "Sie haben noch keine Seiten hinzugefügt. Seiten enthalten Inhalte wie Ihre AGB "
 "oder Ihr Impressum."
 
-#: manage/templates/manage/pages/no_pages.html:22
-msgctxt "manage"
-msgid "Add Your First Page"
-msgstr "Erste Seite anlegen"
 
 #: manage/templates/manage/pages/page.html:25
 msgctxt "manage"
@@ -5029,10 +5017,6 @@ msgstr ""
 "Sie haben noch keine Zahlungsarten hinzugefügt. Zahlungsarten legen fest, wie "
 "Kunden ihre Bestellungen bezahlen."
 
-#: manage/templates/manage/payment_methods/no_payment_methods.html:25
-msgctxt "manage"
-msgid "Create your first payment method"
-msgstr "Erste Zahlungsart anlegen"
 
 #: manage/templates/manage/payment_methods/payment_method.html:19
 msgctxt "manage"
@@ -5177,10 +5161,6 @@ msgstr ""
 "Sie haben noch keine Produktsteuern hinzugefügt. Sie legen die Steuersätze Ihrer"
 " Produkte fest."
 
-#: manage/templates/manage/product_taxes/no_taxes.html:23
-msgctxt "manage"
-msgid "Create your first product tax"
-msgstr "Erste Produktsteuer anlegen"
 
 #: manage/templates/manage/product_taxes/tax.html:21
 msgctxt "manage"
@@ -5280,10 +5260,6 @@ msgstr ""
 "Sie haben noch keine Produkte hinzugefügt. Produkte sind die Artikel, die Sie in"
 " Ihrem Shop verkaufen."
 
-#: manage/templates/manage/products/no_products.html:23
-msgctxt "manage"
-msgid "Create Your First Product"
-msgstr "Erstes Produkt anlegen"
 
 #: manage/templates/manage/products/product.html:53
 #: manage/templates/manage/snippets/product_list_filters.html:26
@@ -5762,10 +5738,6 @@ msgstr ""
 "Sie haben noch keine Eigenschaften hinzugefügt. Eigenschaften beschreiben die "
 "Merkmale Ihrer Produkte."
 
-#: manage/templates/manage/properties/no_properties.html:22
-msgctxt "manage"
-msgid "Add Your First Property"
-msgstr "Erste Eigenschaft anlegen"
 
 #: manage/templates/manage/properties/property.html:28
 #: manage/templates/manage/property_groups/tabs/_properties.html:27
@@ -5968,10 +5940,6 @@ msgstr ""
 "Sie haben noch keine Eigenschaftsgruppen hinzugefügt. Eigenschaftsgruppen "
 "bündeln Eigenschaften und erleichtern ihre Verwaltung."
 
-#: manage/templates/manage/property_groups/no_property_groups.html:22
-msgctxt "manage"
-msgid "Create Your First Property Group"
-msgstr "Erste Eigenschaftsgruppe anlegen"
 
 #: manage/templates/manage/property_groups/property_group.html:39
 msgctxt "manage"
@@ -6604,10 +6572,6 @@ msgstr ""
 "Sie haben noch keine statischen Blöcke hinzugefügt. Mit statischen Blöcken fügen"
 " Sie eigene HTML-Inhalte in Ihre Shopseiten ein."
 
-#: manage/templates/manage/static_blocks/no_static_blocks.html:22
-msgctxt "manage"
-msgid "Create Your First Static Block"
-msgstr "Ersten statischen Block anlegen"
 
 #: manage/templates/manage/static_blocks/static_block.html:25
 msgctxt "manage"
@@ -6730,10 +6694,6 @@ msgstr ""
 "Sie haben noch keine Gutscheingruppen hinzugefügt. Gutscheingruppen ordnen Ihre "
 "Gutscheine und Aktionscodes."
 
-#: manage/templates/manage/voucher/no_voucher_groups.html:22
-msgctxt "manage"
-msgid "Create Your First Voucher Group"
-msgstr "Erste Gutscheingruppe anlegen"
 
 #: manage/templates/manage/voucher/tabs/_options.html:6
 msgctxt "manage"
@@ -6853,7 +6813,7 @@ msgstr "Keine Gutscheine gefunden."
 #: manage/templates/manage/voucher/tabs/_vouchers.html:153
 msgctxt "manage"
 msgid "Add New Vouchers"
-msgstr "Neue Gutscheine anlegen"
+msgstr "Neue Gutscheine hinzufügen"
 
 #: manage/templates/manage/voucher/tabs/_vouchers.html:160
 msgctxt "manage"
