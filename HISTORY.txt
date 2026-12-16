@@ -162,6 +162,9 @@ Changed
   field (before ``Produkttyp``). Labels that were wrong or English in German are translated: the checkboxes of a
   variant's SEO tab (before ``Beschreibung`` and ``Zugewiesene Bilder``), the voucher options (``Number prefix``,
   ...), the categories portlet's ``Startebene`` and ``Aufklapptiefe`` and the help text of a property group's name.
+* The button ``Select all`` of the image library and of a product's Images tab is grey like the other secondary
+  buttons; before, it was red like a delete button, although it only marks the images. Red stays for the trash
+  buttons and the badge ``Will be deleted``.
 
 Fixed
 
