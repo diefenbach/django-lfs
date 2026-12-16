@@ -6,7 +6,8 @@
  *   Alt+Arrow on the focused handle ([data-item-handle]) moves its item one place. Each item sends its id in the
  *   hidden input "item", so the form sends the items in the order shown, and that is the order they are saved in.
  * - The trash button ([data-item-remove]) marks an item "Will be deleted": its fields are disabled and its hidden
- *   input "delete-<id>" is enabled instead, so saving deletes it. Clicking again (Undo) takes the mark back.
+ *   input "delete-<id>" is enabled instead, so saving deletes it. Clicking again (Undo) takes the mark back. The
+ *   button is muted (btn-outline-secondary) at rest and filled red (btn-danger) while its item is marked.
  * - "Select all" ([data-items-select-all]) marks every item of its form that is not marked yet. While every item of
  *   its form is marked it reads "Deselect all" and unmarks them all; its label follows every mark, Undo and htmx swap.
  * - Saving while items are marked asks first ([data-remove-confirm], a modal); its button submits with "confirmed".
@@ -63,6 +64,8 @@
         button.setAttribute("aria-label", label);
         button.title = label;
         button.querySelector("i").className = removing ? "bi bi-arrow-counterclockwise" : "bi bi-trash";
+        button.classList.toggle("btn-danger", removing);
+        button.classList.toggle("btn-outline-secondary", !removing);
         button.dispatchEvent(new Event("change", {bubbles: true}));
         if (button.form) updateSelectAll(button.form);
     });

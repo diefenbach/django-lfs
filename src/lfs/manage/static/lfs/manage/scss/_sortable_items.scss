@@ -22,3 +22,17 @@
     opacity: 0.5;
   }
 }
+
+// The trash button of an item is muted at rest, so it does not draw the eye, and turns red on hover and focus
+// (Bootstrap's focus-visible uses the hover colours); while its item is marked it is filled red (btn-danger, set by
+// sortable-items.js).
+.lfs-item-remove.btn-outline-secondary {
+  --bs-btn-color: var(--bs-secondary-color);
+  --bs-btn-border-color: var(--bs-border-color);
+  --bs-btn-hover-color: var(--bs-danger);
+  --bs-btn-hover-bg: var(--bs-danger-bg-subtle);
+  --bs-btn-hover-border-color: var(--bs-danger);
+  --bs-btn-active-color: var(--bs-danger);
+  --bs-btn-active-bg: var(--bs-danger-bg-subtle);
+  --bs-btn-active-border-color: var(--bs-danger);
+}
