@@ -77,7 +77,9 @@ def test_files_dropped_on_the_files_tab_of_a_static_block_are_uploaded_at_once(
     block = StaticBlock.objects.create(name="Shipping info")
     manager_page.goto(f"/manage/static-block/{block.id}/files/")
 
-    drop(manager_page.get_by_text(DROP_FILES), files(manager_page, ("terms_of_delivery.pdf", "application/pdf", b"%PDF")))
+    drop(
+        manager_page.get_by_text(DROP_FILES), files(manager_page, ("terms_of_delivery.pdf", "application/pdf", b"%PDF"))
+    )
 
     expect(manager_page.get_by_text("Files have been uploaded successfully.")).to_be_visible()
     expect(manager_page.locator("[data-item]").get_by_role("link", name="terms_of_delivery.pdf")).to_be_visible()
