@@ -602,15 +602,35 @@ Stock
 
 Only products that manage their stock count; a product with variants counts through its variants.
 
+.. py:function:: lfs.catalog.stock.out_of_stock()
+.. py:function:: lfs.catalog.stock.low_stock(threshold)
+
+    The rules as ``Q`` objects: the active products and variants (``Product.active_q()``, products with variants
+    left out) that manage their stock and have none left, or more than none and at most ``threshold``.
+
 .. py:function:: lfs.catalog.stock.get_products_out_of_stock()
 
     Returns the number of products out of stock as the product list shows them (a product with variants once when one
     of its variants is out of stock), or ``None`` when no product manages its stock.
 
-.. py:function:: lfs.catalog.stock.get_low_stock(threshold, limit=10)
+.. py:function:: lfs.catalog.stock.count_out_of_stock()
+.. py:function:: lfs.catalog.stock.count_low_stock(threshold)
 
-    Returns the ``limit`` active products with the least stock above zero and up to ``threshold``, as
-    ``{"product_id", "name", "stock"}``, least first.
+    Return the number of products and variants out of stock or running low, each variant on its own, as the
+    dashboard's tiles count them; ``count_out_of_stock`` returns ``None`` when no product manages its stock.
+
+.. py:function:: lfs.catalog.stock.get_out_of_stock(limit=8)
+.. py:function:: lfs.catalog.stock.get_low_stock(threshold, limit=8)
+
+    Return the ``limit`` (``None``: all) products and variants out of stock or running low with the least stock, as
+    ``{"product_id", "name", "stock"}``, least first, then by name and in the order of the variants; a variant is
+    named with its options (``Shirt – Size M``).
+
+.. py:function:: lfs.catalog.stock.get_stock_variants(rule, product_ids)
+
+    Returns, for each of the products ``product_ids`` with a variant that ``rule`` (``out_of_stock()`` or
+    ``low_stock(threshold)``) matches, ``{"variants": [{"product_id", "options", "stock"}, ...], "total": n}``: these
+    variants, least stock first, and the number of all its variants. The product list filtered by stock shows them.
 
 .. py:function:: lfs.catalog.stock.get_shelf_warmers(days=90)
 

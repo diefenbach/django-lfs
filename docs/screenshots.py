@@ -344,9 +344,13 @@ def create_product_details(colour: Property, tax: Tax) -> None:
         meta_keywords="apron, linen, kitchen",
         meta_description="Apron of heavy washed linen in sage, with an adjustable neck strap and two pockets.",
     )
-    # Stock for the dashboard: one product out of stock, one running low.
+    # Stock for the dashboard and the product list filtered by it: a product and a variant out of stock, the other
+    # variants and a product in stock, and one product running low.
     Product.objects.filter(slug="chefs-knife-20").update(manage_stock_amount=True, stock_amount=0)
     Product.objects.filter(slug="stoneware-bowl-15").update(manage_stock_amount=True, stock_amount=3)
+    napkins = Product.objects.filter(parent__slug="linen-napkin").order_by("variant_position")
+    napkins.update(manage_stock_amount=True, stock_amount=40)
+    napkins.filter(pk=napkins[1].pk).update(stock_amount=0)
     for position, slug in enumerate(["stoneware-plate-27", "tea-towel-set", "bread-knife-21"]):
         Topseller.objects.create(product=Product.objects.get(slug=slug), position=(position + 1) * 10)
 
@@ -761,6 +765,12 @@ PREPAYMENT = {"name": "Prepayment"}
 CASH = {"name": "Cash on delivery"}
 
 
+def show_all_out_of_stock(page: "Page") -> None:
+    """Click ``Show all`` in the tile "Out of stock": the product list filtered by the products out of stock."""
+    page.locator("#out-of-stock .card-footer button[type=submit]").click()
+    page.wait_for_load_state("networkidle")
+
+
 def dark_mode(page: "Page") -> None:
     """Show the page in dark mode, as with a system in dark mode (take_screenshots goes back to light)."""
     page.emulate_media(color_scheme="dark")
@@ -785,6 +795,7 @@ SHOTS: list[tuple[str, Callable[[], str]] | tuple[str, Callable[[], str], Callab
     ("manage_product_seo", manage("lfs_manage_product_seo", Product, **APRON)),
     ("manage_product_portlets", manage("lfs_manage_product_portlets", Product, **APRON)),
     ("manage_products_overview", manage("lfs_manage_products_list")),
+    ("manage_products_overview_out_of_stock", manage("lfs_manage_dashboard"), show_all_out_of_stock),
     ("manage_category_data", manage("lfs_manage_category", Category, **TEXTILES)),
     ("manage_category_view", manage("lfs_manage_category_view", Category, **TEXTILES)),
     ("manage_category_products", manage("lfs_manage_category_products", Category, **TEXTILES)),
@@ -956,7 +967,8 @@ def centre(page: "Page", selector: str) -> tuple[float, float]:
 
 
 def customize_dashboard(page: "Page") -> None:
-    """Show the dashboard and customize it: switch "Out of stock" on, move it, let "Latest orders" grow, and Done."""
+    """Show the dashboard and customize it: switch "Due rating mails" on, move it, let "Latest orders" grow, and
+    Done."""
     from playwright.sync_api import TimeoutError as PlaywrightTimeout
 
     page.wait_for_timeout(1500)
@@ -966,19 +978,19 @@ def customize_dashboard(page: "Page") -> None:
     page.mouse.up()
     page.wait_for_selector(".dashboard-editing")
     page.wait_for_timeout(1800)
-    switch = "#tile-out-of-stock"
+    switch = "#tile-due-rating-mails"
     glide(page, *centre(page, switch))
     page.wait_for_timeout(600)
     page.mouse.down()
     page.mouse.up()
-    page.wait_for_selector(".dashboard-cell[data-key='out-of-stock']")
+    page.wait_for_selector(".dashboard-cell[data-key='due-rating-mails']")
     page.wait_for_timeout(1800)
     # Drag the new tile onto the free cell at the end of its row. The headless browser now and then misses the start
     # of a drag while it records; then the tile stays where it is, and the drag is tried again.
-    moved = ".dashboard-cell[data-key='out-of-stock'][data-col='3']"
+    moved = ".dashboard-cell[data-key='due-rating-mails'][data-col='3']"
     for _attempt in range(3):
         # Grab it beside its figure, where there is no text that the press could start to select.
-        tile = box(page, ".dashboard-cell[data-key='out-of-stock']")
+        tile = box(page, ".dashboard-cell[data-key='due-rating-mails']")
         x, y = tile["x"] + tile["width"] * 0.7, tile["y"] + tile["height"] * 0.35
         glide(page, x, y)
         page.wait_for_timeout(500)

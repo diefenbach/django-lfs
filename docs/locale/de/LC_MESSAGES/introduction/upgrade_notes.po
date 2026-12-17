@@ -24,6 +24,15 @@ msgstr "Upgrade-Hinweise"
 msgid "This page describes the changes you should know about when upgrading LFS to a newer version. The full list of changes is in the :doc:`release_notes`."
 msgstr "Diese Seite beschreibt die Änderungen, die Sie kennen sollten, wenn Sie LFS auf eine neuere Version aktualisieren. Die vollständige Liste der Änderungen steht in den :doc:`release_notes`."
 
+msgid "Upgrading from 1.19.1 to 1.19.2"
+msgstr "Upgrade von 1.19.1 auf 1.19.2"
+
+msgid "The dashboard tile ``Out of stock`` lists the products and variants out of stock and is two columns wide and two rows high by default, ``Quick links`` two rows high. A dashboard a user has customized keeps its layout, with ``Out of stock`` in its old size of one cell; the user can make it larger in the customize mode (see :ref:`dashboard_management`), or restore the default layout with ``Default``."
+msgstr "Die Dashboard-Kachel ``Nicht vorrätig`` listet die nicht vorrätigen Produkte und Varianten auf und ist standardmäßig zwei Spalten breit und zwei Zeilen hoch, ``Schnellzugriff`` zwei Zeilen hoch. Ein Dashboard, das ein Benutzer angepasst hat, behält sein Layout, mit ``Nicht vorrätig`` in seiner alten Größe von einer Zelle; der Benutzer kann die Kachel im Anpassen-Modus vergrößern (siehe :ref:`dashboard_management`) oder mit ``Standard`` das Standardlayout wiederherstellen."
+
+msgid "Inactive products and variants no longer count as out of stock: in the tile ``Out of stock``, the greeting and the product list's filter ``Out of stock`` (as before for ``Low stock``). ``lfs.catalog.stock.get_low_stock`` names a variant with its options and returns 8 products by default instead of 10."
+msgstr "Inaktive Produkte und Varianten zählen nicht mehr als nicht vorrätig: in der Kachel ``Nicht vorrätig``, der Begrüßung und dem Filter ``Nicht vorrätig`` der Produktliste (wie bisher schon bei ``Niedriger Bestand``). ``lfs.catalog.stock.get_low_stock`` nennt eine Variante mit ihren Optionen und gibt standardmäßig 8 statt 10 Produkte zurück."
+
 msgid "Upgrading from 1.18.5 to 1.19.0"
 msgstr "Upgrade von 1.18.5 auf 1.19.0"
 

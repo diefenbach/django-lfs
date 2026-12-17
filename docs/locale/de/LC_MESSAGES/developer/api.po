@@ -406,12 +406,22 @@ msgstr "Bestand"
 msgid "Only products that manage their stock count; a product with variants counts through its variants."
 msgstr "Es zählen nur Produkte, die ihren Bestand verwalten; ein Produkt mit Varianten zählt über seine Varianten."
 
+msgid "The rules as ``Q`` objects: the active products and variants (``Product.active_q()``, products with variants left out) that manage their stock and have none left, or more than none and at most ``threshold``."
+msgstr "Die Regeln als ``Q``-Objekte: die aktiven Produkte und Varianten (``Product.active_q()``, ohne Produkte mit Varianten), die ihren Lagerbestand verwalten und keinen mehr haben, oder mehr als keinen und höchstens ``threshold``."
+
 msgid "Returns the number of products out of stock as the product list shows them (a product with variants once when one of its variants is out of stock), or ``None`` when no product manages its stock."
 msgstr "Gibt die Anzahl der nicht vorrätigen Produkte so zurück, wie die Produktliste sie zeigt (ein Produkt mit Varianten einmal, wenn eine seiner Varianten nicht vorrätig ist), oder ``None``, wenn kein Produkt seinen Bestand verwaltet."
 
+msgid "Return the number of products and variants out of stock or running low, each variant on its own, as the dashboard's tiles count them; ``count_out_of_stock`` returns ``None`` when no product manages its stock."
+msgstr "Geben die Zahl der Produkte und Varianten zurück, die nicht vorrätig sind oder deren Bestand zur Neige geht, jede Variante für sich, wie die Kacheln des Dashboards sie zählen; ``count_out_of_stock`` gibt ``None`` zurück, wenn kein Produkt seinen Lagerbestand verwaltet."
+
 #, python-brace-format
-msgid "Returns the ``limit`` active products with the least stock above zero and up to ``threshold``, as ``{\"product_id\", \"name\", \"stock\"}``, least first."
-msgstr "Gibt die ``limit`` aktiven Produkte mit dem geringsten Bestand über null und bis ``threshold`` als ``{\"product_id\", \"name\", \"stock\"}`` zurück, das mit dem geringsten zuerst."
+msgid "Return the ``limit`` (``None``: all) products and variants out of stock or running low with the least stock, as ``{\"product_id\", \"name\", \"stock\"}``, least first, then by name and in the order of the variants; a variant is named with its options (``Shirt – Size M``)."
+msgstr "Geben die ``limit`` (``None``: alle) nicht vorrätigen oder knapp werdenden Produkte und Varianten mit dem geringsten Bestand zurück, als ``{\"product_id\", \"name\", \"stock\"}``, der geringste zuerst, dann nach Name und in der Reihenfolge der Varianten; eine Variante heißt mit ihren Optionen (``Shirt – Size M``)."
+
+#, python-brace-format
+msgid "Returns, for each of the products ``product_ids`` with a variant that ``rule`` (``out_of_stock()`` or ``low_stock(threshold)``) matches, ``{\"variants\": [{\"product_id\", \"options\", \"stock\"}, ...], \"total\": n}``: these variants, least stock first, and the number of all its variants. The product list filtered by stock shows them."
+msgstr "Gibt für jedes der Produkte ``product_ids`` mit einer Variante, auf die ``rule`` (``out_of_stock()`` oder ``low_stock(threshold)``) zutrifft, ``{\"variants\": [{\"product_id\", \"options\", \"stock\"}, ...], \"total\": n}`` zurück: diese Varianten, der geringste Bestand zuerst, und die Zahl aller seiner Varianten. Die nach Bestand gefilterte Produktliste zeigt sie."
 
 #, python-brace-format
 msgid "Returns the five active products with the most stock that no revenue order of the last ``days`` days contains and that exist for ``days`` days at least, as ``{\"product_id\", \"name\", \"stock\", \"last_sold\"}``; ``last_sold`` is ``None`` when the product never sold."
@@ -576,4 +586,3 @@ msgstr "Die Details zeigen Datumsangaben mit ``SHORT_DATETIME_FORMAT``, Geldbetr
 
 #~ msgid "Renders the criterion as HTML to display it in the management form."
 #~ msgstr "Gibt das Kriterium als HTML aus, um es im Formular der Verwaltung anzuzeigen."
-

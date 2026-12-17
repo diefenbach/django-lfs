@@ -66,11 +66,17 @@ msgstr "Aktive (``Aktiv``) oder inaktive (``Inaktiv``) Produkte."
 msgid "Stock"
 msgstr "Bestand"
 
-msgid "``Out of stock``: products that manage their stock amount and have a stock amount of zero or less, and products with a variant that does."
-msgstr "``Nicht vorrätig``: Produkte, die ihren Lagerbestand verwalten und einen Lagerbestand von null oder weniger haben, und Produkte mit einer Variante, auf die das zutrifft."
+msgid "``Out of stock``: active products that manage their stock amount and have a stock amount of zero or less, and products with such a variant."
+msgstr "``Nicht vorrätig``: aktive Produkte, die ihren Lagerbestand verwalten und einen Lagerbestand von null oder weniger haben, und Produkte mit einer solchen Variante."
 
-msgid "``Low stock``: the products of the tile ``Low stock`` of the :ref:`dashboard <dashboard_management>`: active products that manage their stock amount and have a stock amount from 1 up to the threshold you set at the tile (5 until you change it), and products with a variant that does."
-msgstr "``Niedriger Bestand``: die Produkte der Kachel ``Niedriger Bestand`` des :ref:`Dashboards <dashboard_management>`: aktive Produkte, die ihren Lagerbestand verwalten und einen Lagerbestand von 1 bis zu der Schwelle haben, die Sie an der Kachel einstellen (5, bis Sie sie ändern), und Produkte mit einer Variante, auf die das zutrifft."
+msgid "``Low stock``: the products of the tile ``Low stock`` of the :ref:`dashboard <dashboard_management>`: active products that manage their stock amount and have a stock amount from 1 up to the threshold you set at the tile (5 until you change it), and products with such a variant."
+msgstr "``Niedriger Bestand``: die Produkte der Kachel ``Niedriger Bestand`` des :ref:`Dashboards <dashboard_management>`: aktive Produkte, die ihren Lagerbestand verwalten und einen Lagerbestand von 1 bis zu der Schwelle haben, die Sie an der Kachel einstellen (5, bis Sie sie ändern), und Produkte mit einer solchen Variante."
+
+msgid "With a stock filter, a product with variants is followed by the variants the filter finds, indented, each with its options and stock amount; click one to open the variant. Its ``Stock`` column says how many of its variants these are (``2 of 3 variants``). Above the table a line counts the articles (products and variants) the filter finds, as the tiles of the dashboard count them, and the products they belong to (``Out of stock: 33 articles in 13 products``)."
+msgstr "Mit einem Bestandsfilter folgen auf ein Produkt mit Varianten eingerückt die Varianten, die der Filter findet, jede mit ihren Optionen und ihrem Lagerbestand; klicken Sie auf eine, um die Variante zu öffnen. Seine Spalte ``Lagerdaten`` sagt, wie viele seiner Varianten das sind (``2 von 3 Varianten``). Über der Tabelle zählt eine Zeile die Artikel (Produkte und Varianten), die der Filter findet, so wie die Kacheln des Dashboards sie zählen, und die Produkte, zu denen sie gehören (``Nicht vorrätig: 33 Artikel in 13 Produkten``)."
+
+msgid "The products overview filtered by Out of stock, with the variants under their product"
+msgstr "Die Produktübersicht, gefiltert nach Nicht vorrätig, mit den Varianten unter ihrem Produkt"
 
 msgid "Click ``Apply`` to filter and ``Reset`` to show all products again. A select set to ``All`` does not filter."
 msgstr "Klicken Sie auf ``Anwenden``, um zu filtern, und auf ``Zurücksetzen``, um wieder alle Produkte zu zeigen. Eine Auswahl auf ``Alle`` filtert nicht."
@@ -92,4 +98,3 @@ msgstr "Die Zahl über der Tabelle zählt alle Produkte, die der Filter findet. 
 
 #~ msgid "Click ``Apply`` to filter and ``Reset`` to show all products again."
 #~ msgstr "Klicken Sie auf ``Anwenden``, um zu filtern, und auf ``Zurücksetzen``, um wieder alle Produkte zu zeigen."
-
