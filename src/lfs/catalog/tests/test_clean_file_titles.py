@@ -76,6 +76,16 @@ def test_completes_titles_cut_off_when_they_were_stored():
     assert "Cleaned 3 titles (1 static block files, 2 product attachments)" in out
 
 
+def test_completes_attachment_titles_cut_at_60_characters():
+    # Up to LFS 1.19.3 an attachment's title held 60 characters, so clean_file_titles cut longer ones there.
+    name = "Leistungserklaerung_megawood_Barfussdiele_Classic_Plus_Dielen_und_Unterkonstruktion_2024"
+    cut = attachment(name.replace("_", " ")[:60], f"{name}.pdf")
+
+    run()
+
+    assert title_of(cut) == name.replace("_", " ")
+
+
 def test_completes_cut_off_titles_without_the_suffix_django_added_to_the_file_name():
     # Django stores a second upload of the same name as name_<7 random characters>.pdf; the title was cut from the
     # uploaded name, so it is compared with and completed from the name without the suffix.

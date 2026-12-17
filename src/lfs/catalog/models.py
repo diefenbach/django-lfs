@@ -3145,7 +3145,7 @@ class ProductAttachment(DownloadMixin, models.Model):
         The position of the attachment within a product.
     """
 
-    title = models.CharField(_("Title"), max_length=60)
+    title = models.CharField(_("Title"), max_length=100)
     description = models.TextField(_("Description"), blank=True)
     file = models.FileField(upload_to="files", max_length=500)
     product = models.ForeignKey(
