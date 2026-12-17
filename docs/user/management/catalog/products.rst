@@ -199,6 +199,7 @@ Variants
     own value. The product's value shows as a grey line under the field, such as ``Base product: Bench``. ``Active
     for sale`` and ``Active base price`` have three values: ``Standard`` takes the setting of the product, ``Yes``
     and ``No`` set it for the variant (then with the for sale price, base price unit and amount of the variant).
+    A variant for sale without a for sale price of its own costs the for sale price entered at the product.
 
 .. _products_management_categories:
 

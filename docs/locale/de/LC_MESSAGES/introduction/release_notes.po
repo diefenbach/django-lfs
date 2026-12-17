@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-lfs 1.11\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 09:03+0100\n"
+"POT-Creation-Date: 2026-12-17 17:08+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: django-lfs\n"
 "Language: de\n"
@@ -24,6 +24,21 @@ msgstr "Versionshinweise"
 msgid "All changes of every LFS release, newest first. What to do when you upgrade is in :doc:`upgrade_notes`."
 msgstr "Alle Änderungen jeder LFS-Version, die neueste zuerst. Was beim Aktualisieren zu tun ist, steht in den :doc:`upgrade_notes`."
 
+msgid "1.19.4 (unreleased)"
+msgstr "1.19.4 (unveröffentlicht)"
+
+msgid "Changed"
+msgstr "Geändert"
+
+msgid "The title of a product attachment holds 100 characters instead of 60, like the title of a static block file; an upload is titled after its file name up to 100 characters, and the management's field takes 100 characters instead of 50. ``clean_file_titles`` completes titles that it cut at 60 characters before (see the upgrade notes)."
+msgstr "Der Titel eines Anhangs eines Produkts fasst 100 statt 60 Zeichen, wie der Titel einer Datei eines statischen Blocks; ein Upload bekommt seinen Titel nach dem Dateinamen bis zu 100 Zeichen, und das Feld im Management nimmt 100 statt 50 Zeichen. ``clean_file_titles`` vervollständigt Titel, die er zuvor bei 60 Zeichen abgeschnitten hat (siehe Upgrade-Hinweise)."
+
+msgid "Fixed"
+msgstr "Behoben"
+
+msgid "A product with variants showing ``Variant with the cheapest price`` raised a ``RecursionError`` on its product page, its variants' pages and its categories' pages, and when it was saved, if one of its variants was for sale without a for sale price of its own. Such a variant costs the for sale price entered at the product, no longer the for sale price of the product's default variant."
+msgstr "Ein Produkt mit Varianten und der Einstellung ``Variante mit günstigstem Preis`` löste auf seiner Produktseite, den Seiten seiner Varianten und den Seiten seiner Kategorien sowie beim Speichern einen ``RecursionError`` aus, wenn eine seiner Varianten im Angebot war, ohne einen eigenen Angebotspreis zu haben. Eine solche Variante kostet den Angebotspreis, der beim Produkt eingetragen ist, nicht mehr den Angebotspreis der Standardvariante des Produkts."
+
 msgid "1.19.3 (2026-12-17)"
 msgstr "1.19.3 (2026-12-17)"
 
@@ -35,6 +50,24 @@ msgstr "Die Upgrade-Hinweise für LFS 1.0 nennen die URL ``lfs_manage_product``,
 
 msgid "1.19.2 (2026-12-17)"
 msgstr "1.19.2 (2026-12-17)"
+
+msgid "Added"
+msgstr "Hinzugefügt"
+
+msgid "``lfs.catalog.stock`` has ``out_of_stock()``, ``get_out_of_stock()``, ``count_out_of_stock()``, ``count_low_stock()`` and ``get_stock_variants()``, so add-ons count and list stock as the dashboard does."
+msgstr "``lfs.catalog.stock`` hat ``out_of_stock()``, ``get_out_of_stock()``, ``count_out_of_stock()``, ``count_low_stock()`` und ``get_stock_variants()``, damit Add-ons den Bestand so zählen und auflisten wie das Dashboard."
+
+msgid "The dashboard tile ``Out of stock`` lists the products and variants out of stock (8 rows, each variant on its own with its options, linked to it) instead of showing only their number, and counts them all in its header; it is two columns wide and two rows high by default, and ``Quick links`` two rows high. ``Low stock`` lists 8 rows instead of 10, names a variant with its options and counts them all in its header. Both tiles lead with ``Show all`` to the product list filtered by their stock. Customized dashboards keep their layout (see the upgrade notes)."
+msgstr "Die Dashboard-Kachel ``Nicht vorrätig`` listet die nicht vorrätigen Produkte und Varianten auf (8 Zeilen, jede Variante für sich mit ihren Optionen, verlinkt), statt nur ihre Zahl zu zeigen, und zählt sie alle in ihrem Kopf; sie ist standardmäßig zwei Spalten breit und zwei Zeilen hoch, ``Schnellzugriff`` zwei Zeilen hoch. ``Niedriger Bestand`` listet 8 statt 10 Zeilen, nennt eine Variante mit ihren Optionen und zählt alle in ihrem Kopf. Beide Kacheln führen mit ``Alle anzeigen`` zur Produktliste, gefiltert nach ihrem Bestand. Angepasste Dashboards behalten ihr Layout (siehe die Upgrade-Hinweise)."
+
+msgid "The product list filtered by ``Out of stock`` or ``Low stock`` shows under each product with variants the variants the filter finds (options, stock amount, linked to the variant), how many of its variants these are, and above the list how many articles in how many products the filter finds."
+msgstr "Die nach ``Nicht vorrätig`` oder ``Niedriger Bestand`` gefilterte Produktliste zeigt unter jedem Produkt mit Varianten die Varianten, die der Filter findet (Optionen, Lagerbestand, verlinkt zur Variante), wie viele seiner Varianten das sind, und über der Liste, wie viele Artikel in wie vielen Produkten der Filter findet."
+
+msgid "Inactive products and variants no longer count as out of stock: in the tile ``Out of stock``, the greeting and the product list's filter."
+msgstr "Inaktive Produkte und Varianten zählen nicht mehr als nicht vorrätig: in der Kachel ``Nicht vorrätig``, der Begrüßung und dem Filter der Produktliste."
+
+msgid "The product list's column of the product type says ``Product type`` (German ``Produktart``) like the product's field and the list's filter; before, it said ``Type`` (``Typ``)."
+msgstr "Die Spalte der Produktart in der Produktliste heißt ``Produktart`` (englisch ``Product type``) wie das Feld des Produkts und der Filter der Liste; bisher hieß sie ``Typ`` (``Type``)."
 
 msgid "1.19.1 (2026-12-16)"
 msgstr "1.19.1 (2026-12-16)"
@@ -48,32 +81,11 @@ msgstr "Mit ``Nur aktive Produkte`` bieten diese Seiten keine Produkte mehr an, 
 msgid "1.19.0 (2026-12-16)"
 msgstr "1.19.0 (2026-12-16)"
 
-msgid "Added"
-msgstr "Hinzugefügt"
-
-msgid "``lfs.catalog.stock`` has ``out_of_stock()``, ``get_out_of_stock()``, ``count_out_of_stock()``, ``count_low_stock()`` and ``get_stock_variants()``, so add-ons count and list stock as the dashboard does."
-msgstr "``lfs.catalog.stock`` hat ``out_of_stock()``, ``get_out_of_stock()``, ``count_out_of_stock()``, ``count_low_stock()`` und ``get_stock_variants()``, damit Add-ons den Bestand so zählen und auflisten wie das Dashboard."
-
 msgid "``ProductAttachment`` and ``File`` (the files of a static block) have the properties ``file_type`` (the upper-case extension of the file name, for instance ``PDF``) and ``file_size`` (the size in bytes, or ``None`` if the file is missing on the storage, logged as a warning), so a theme can show type and size without breaking the page for a missing file. ``file_name`` is the name of the stored file and ``display_title`` the title made readable (``MW_Bauplan_2021.pdf`` gives ``MW Bauplan 2021``) by the new function ``lfs.catalog.models.readable_file_title``."
 msgstr "``ProductAttachment`` und ``File`` (die Dateien eines statischen Blocks) haben die Properties ``file_type`` (die Endung des Dateinamens in Großbuchstaben, zum Beispiel ``PDF``) und ``file_size`` (die Größe in Bytes, oder ``None``, wenn die Datei im Speicher fehlt, als Warnung protokolliert), sodass ein Theme Typ und Größe anzeigen kann, ohne dass eine fehlende Datei die Seite scheitern lässt. ``file_name`` ist der Name der gespeicherten Datei und ``display_title`` der Titel, lesbar gemacht (``MW_Bauplan_2021.pdf`` ergibt ``MW Bauplan 2021``) von der neuen Funktion ``lfs.catalog.models.readable_file_title``."
 
 msgid "The management command ``clean_file_titles`` gives files of static blocks and product attachments uploaded before the readable title a new upload gets, where their title is still the file name; ``--dry-run`` lists the changes."
 msgstr "Der Management-Befehl ``clean_file_titles`` gibt Dateien statischer Blöcke und Anhängen von Produkten, die vorher hochgeladen wurden, den lesbaren Titel, den ein neuer Upload bekommt, wo ihr Titel noch der Dateiname ist; ``--dry-run`` listet die Änderungen."
-
-msgid "Changed"
-msgstr "Geändert"
-
-msgid "The dashboard tile ``Out of stock`` lists the products and variants out of stock (8 rows, each variant on its own with its options, linked to it) instead of showing only their number, and counts them all in its header; it is two columns wide and two rows high by default, and ``Quick links`` two rows high. ``Low stock`` lists 8 rows instead of 10, names a variant with its options and counts them all in its header. Both tiles lead with ``Show all`` to the product list filtered by their stock. Customized dashboards keep their layout (see the upgrade notes)."
-msgstr "Die Dashboard-Kachel ``Nicht vorrätig`` listet die nicht vorrätigen Produkte und Varianten auf (8 Zeilen, jede Variante für sich mit ihren Optionen, verlinkt), statt nur ihre Zahl zu zeigen, und zählt sie alle in ihrem Kopf; sie ist standardmäßig zwei Spalten breit und zwei Zeilen hoch, ``Schnellzugriff`` zwei Zeilen hoch. ``Niedriger Bestand`` listet 8 statt 10 Zeilen, nennt eine Variante mit ihren Optionen und zählt alle in ihrem Kopf. Beide Kacheln führen mit ``Alle anzeigen`` zur Produktliste, gefiltert nach ihrem Bestand. Angepasste Dashboards behalten ihr Layout (siehe die Upgrade-Hinweise)."
-
-msgid "The product list filtered by ``Out of stock`` or ``Low stock`` shows under each product with variants the variants the filter finds (options, stock amount, linked to the variant), how many of its variants these are, and above the list how many articles in how many products the filter finds."
-msgstr "Die nach ``Nicht vorrätig`` oder ``Niedriger Bestand`` gefilterte Produktliste zeigt unter jedem Produkt mit Varianten die Varianten, die der Filter findet (Optionen, Lagerbestand, verlinkt zur Variante), wie viele seiner Varianten das sind, und über der Liste, wie viele Artikel in wie vielen Produkten der Filter findet."
-
-msgid "Inactive products and variants no longer count as out of stock: in the tile ``Out of stock``, the greeting and the product list's filter."
-msgstr "Inaktive Produkte und Varianten zählen nicht mehr als nicht vorrätig: in der Kachel ``Nicht vorrätig``, der Begrüßung und dem Filter der Produktliste."
-
-msgid "The product list's column of the product type says ``Product type`` (German ``Produktart``) like the product's field and the list's filter; before, it said ``Type`` (``Typ``)."
-msgstr "Die Spalte der Produktart in der Produktliste heißt ``Produktart`` (englisch ``Product type``) wie das Feld des Produkts und der Filter der Liste; bisher hieß sie ``Typ`` (``Type``)."
 
 msgid "The image browser of the text editor loads its images when it opens the first time; before, every management page requested them on load, also pages without a text editor."
 msgstr "Der Bildbrowser des Texteditors lädt seine Bilder, wenn er zum ersten Mal geöffnet wird; bisher hat jede Seite der Verwaltung sie beim Laden abgerufen, auch Seiten ohne Texteditor."
@@ -207,9 +219,6 @@ msgstr "Die Papierkorb-Buttons, die eine Zeile oder einen Eintrag als ``Wird gel
 
 msgid "The Files tab of a static block and the Attachments tab of a product look and work alike, like the Images tab: one card per file with its name, which opens the file in a new tab, its type and size (``PDF · 156.5 KB``), and the labelled fields ``Title`` and ``Description``; a static block's file had no description field before. Files dropped on the upload area ``Upload files``, or chosen by clicking it, are uploaded at once; the buttons ``Upload files`` and ``Upload attachments`` are gone. The Files tab no longer offers only images in the file dialog. An uploaded file gets a readable title (``MW_Bauplan_2021.pdf`` gives ``MW Bauplan 2021``) instead of its file name, and new attachments come after the stored ones; before, they went to the top of the list."
 msgstr "Der Reiter Dateien eines statischen Blocks und der Reiter Anhänge eines Produkts sehen gleich aus und funktionieren gleich, wie der Reiter Bilder: eine Karte je Datei mit ihrem Namen, der die Datei in einem neuen Tab öffnet, ihrem Typ und ihrer Größe (``PDF · 156,5 KB``) und den beschrifteten Feldern ``Titel`` und ``Beschreibung``; die Datei eines statischen Blocks hatte bisher kein Feld für die Beschreibung. Dateien, die auf den Upload-Bereich ``Dateien hochladen`` gezogen oder per Klick darauf ausgewählt werden, werden sofort hochgeladen; die Schaltflächen ``Dateien hochladen`` und ``Anhänge hochladen`` gibt es nicht mehr. Der Reiter Dateien bietet im Dateidialog nicht mehr nur Bilder an. Eine hochgeladene Datei bekommt statt ihres Dateinamens einen lesbaren Titel (aus ``MW_Bauplan_2021.pdf`` wird ``MW Bauplan 2021``), und neue Anhänge kommen nach den gespeicherten; bisher standen sie am Anfang der Liste."
-
-msgid "Fixed"
-msgstr "Behoben"
 
 msgid "The errors of the order number form (a format that cannot produce an order number, a next number an order already has) have the translation context ``manage``, so the theme no longer changes them. The default price calculator in the product list's filter is marked ``(default)`` in the management's language (German ``(Standard)``) instead of always in English."
 msgstr "Die Fehlermeldungen des Formulars der Bestellnummern (ein Format, mit dem sich keine Bestellnummer bilden lässt, eine nächste Nummer, die bereits eine Bestellung hat) haben den Übersetzungskontext ``manage``, sodass das Theme sie nicht mehr ändert. Der Standard-Preiskalkulator im Filter der Produktliste ist in der Sprache der Verwaltung mit ``(Standard)`` markiert statt immer englisch mit ``(Default)``."
@@ -2755,3 +2764,4 @@ msgstr "Erste öffentliche Beta-Version"
 
 #~ msgid "1.18.6 (unreleased)"
 #~ msgstr "1.18.6 (unveröffentlicht)"
+
