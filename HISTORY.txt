@@ -1,6 +1,15 @@
 HISTORY
 =======
 
+1.19.3 (unreleased)
+===================
+
+Fixed
+
+* The management command ``clean_file_titles`` also completes the titles of static block files and product
+  attachments that were cut to 50 characters when they were stored and end in the middle of a word
+  (``MW_Bauplan_20`` or ``MW_Bauplan_2021.pd`` give ``MW Bauplan 2021``); titles written by hand stay as they are.
+
 1.19.2 (2026-12-17)
 ===================
 

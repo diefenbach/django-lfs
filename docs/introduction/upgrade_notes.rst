@@ -7,6 +7,14 @@ Upgrade notes
 This page describes the changes you should know about when upgrading LFS to a newer version. The full list of
 changes is in the :doc:`release_notes`.
 
+Upgrading from 1.19.2 to 1.19.3
+===============================
+
+#. ``clean_file_titles`` also completes the titles of static block files and product attachments that were cut to 50
+   characters when they were stored (``MW_Bauplan_20`` gives ``MW Bauplan 2021``). Run it again after upgrading,
+   first with ``--dry-run`` to see what would change: ``python manage.py clean_file_titles --dry-run`` and ``python
+   manage.py clean_file_titles``.
+
 Upgrading from 1.19.1 to 1.19.2
 ===============================
 

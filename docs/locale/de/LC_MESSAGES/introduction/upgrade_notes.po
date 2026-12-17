@@ -24,6 +24,12 @@ msgstr "Upgrade-Hinweise"
 msgid "This page describes the changes you should know about when upgrading LFS to a newer version. The full list of changes is in the :doc:`release_notes`."
 msgstr "Diese Seite beschreibt die Änderungen, die Sie kennen sollten, wenn Sie LFS auf eine neuere Version aktualisieren. Die vollständige Liste der Änderungen steht in den :doc:`release_notes`."
 
+msgid "Upgrading from 1.19.2 to 1.19.3"
+msgstr "Upgrade von 1.19.2 auf 1.19.3"
+
+msgid "``clean_file_titles`` also completes the titles of static block files and product attachments that were cut to 50 characters when they were stored (``MW_Bauplan_20`` gives ``MW Bauplan 2021``). Run it again after upgrading, first with ``--dry-run`` to see what would change: ``python manage.py clean_file_titles --dry-run`` and ``python manage.py clean_file_titles``."
+msgstr "``clean_file_titles`` vervollständigt auch die Titel von Dateien statischer Blöcke und Anhängen von Produkten, die beim Speichern auf 50 Zeichen gekürzt wurden (aus ``MW_Bauplan_20`` wird ``MW Bauplan 2021``). Führen Sie ihn nach dem Upgrade erneut aus, zuerst mit ``--dry-run``, um zu sehen, was sich ändern würde: ``python manage.py clean_file_titles --dry-run`` und ``python manage.py clean_file_titles``."
+
 msgid "Upgrading from 1.19.1 to 1.19.2"
 msgstr "Upgrade von 1.19.1 auf 1.19.2"
 
