@@ -958,6 +958,11 @@ theme and several add-ons are packages of their own.
 #. Review the templates that override LFS templates, above all those of the management interface: it has been
    rewritten with Bootstrap 5 and htmx.
 
+#. The URL name ``lfs_manage_product`` no longer exists. A template that still uses ``{% url 'lfs_manage_product'
+   product.id %}`` (for example a theme's ``lfs/customer/order.html`` with links to the management for superusers)
+   raises ``NoReverseMatch``. Link to a product in the management with ``{% url 'lfs_manage_product_data' product.id
+   %}``, the product's Data tab (``product/<id>/data/`` in the management).
+
 #. Check the shop on the copy before you switch: prices, shipping costs, the checkout with every payment method,
    the order mails, and the management interface.
 

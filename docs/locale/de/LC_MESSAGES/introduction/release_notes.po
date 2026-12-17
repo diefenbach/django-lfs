@@ -30,6 +30,9 @@ msgstr "1.19.3 (unveröffentlicht)"
 msgid "The management command ``clean_file_titles`` also completes the titles of static block files and product attachments that were cut to 50 characters when they were stored and end in the middle of a word (``MW_Bauplan_20`` or ``MW_Bauplan_2021.pd`` give ``MW Bauplan 2021``); titles written by hand stay as they are."
 msgstr "Der Management-Befehl ``clean_file_titles`` vervollständigt auch die Titel von Dateien statischer Blöcke und Anhängen von Produkten, die beim Speichern auf 50 Zeichen gekürzt wurden und mitten im Wort enden (aus ``MW_Bauplan_20`` oder ``MW_Bauplan_2021.pd`` wird ``MW Bauplan 2021``); von Hand geschriebene Titel bleiben, wie sie sind."
 
+msgid "The upgrade notes for LFS 1.0 name the URL ``lfs_manage_product``, removed in 1.0.0: a theme that still uses it raises ``NoReverseMatch`` and links to ``lfs_manage_product_data`` instead."
+msgstr "Die Upgrade-Hinweise für LFS 1.0 nennen die URL ``lfs_manage_product``, die in 1.0.0 entfernt wurde: Ein Theme, das sie noch verwendet, löst ``NoReverseMatch`` aus und verlinkt stattdessen auf ``lfs_manage_product_data``."
+
 msgid "1.19.2 (2026-12-17)"
 msgstr "1.19.2 (2026-12-17)"
 
